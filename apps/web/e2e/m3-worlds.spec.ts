@@ -3,7 +3,7 @@
 // Session, Progress and Settings in every world (light and dark), and the ES proof: es-azulejo with Lola, an ES
 // session end to end and the mosaic on Progress.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, runSession, trackForeignRequests } from './helpers';
+import { onboard, runSession, trackForeignRequests, pickPlace } from './helpers';
 import { axe } from './aiHelpers';
 
 /** Theme stylesheets attached to the page (Vite names the CSS file after the theme). */
@@ -58,6 +58,8 @@ test.describe(() => {
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
 
     // UI_SPEC §4.1: after a restart the attributes are set before the app code runs (app bundle blocked here)
+    // the last world is stored after the switch settles; wait for it before the restart (seen under full-suite load)
+    await expect.poll(() => page.evaluate(() => (JSON.parse(localStorage.getItem('lingua-worlds:world') ?? '{}') as { world?: string }).world)).toBe('es');
     await page.route(/\/assets\/index-[^/]+\.js$/, (r) => r.abort());
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
@@ -159,7 +161,7 @@ test('ES proof: es-azulejo with Lola, an ES session end to end, the mosaic on Pr
   await expect(page.locator('main')).toHaveAttribute('data-skin', 'home');
   await axe(page);
 
-  await page.getByRole('button', { name: 'desk' }).click();
+  await pickPlace(page, 'desk');
   await page.getByRole('button', { name: /Start/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
   const r = await runSession(page, 'es');

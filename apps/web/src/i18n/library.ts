@@ -1,7 +1,6 @@
 // Library UI strings (UI_SPEC §3.17a). Loaded with the Library screen only (loadLibraryCatalog), not at start-up;
 // split per language like worlds.ts. Copy rules (UI_SPEC §11): calm, honest, no guilt, no invented numbers.
 export const libraryEn = {
-  'library.home': 'Home',
   'library.sections': 'Sections',
   'library.tab.grammar': 'Grammar',
   'library.tab.words': 'Vocabulary',

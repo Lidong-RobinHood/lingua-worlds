@@ -1,5 +1,6 @@
 import { readerZh } from './reader.zh';
 import { worldsZh } from './worlds.zh';
+import { shellZh } from './shell.zh';
 import { aiZh } from './ai.zh';
 import type { MessageKey } from './en';
 
@@ -402,4 +403,5 @@ export const zh: Record<MessageKey, string> = {
   "exam.timeUp": "时间到了，剩下的题目记为未作答。",
   "exam.again": "再练一次",
   ...worldsZh,
+  ...shellZh,
 };

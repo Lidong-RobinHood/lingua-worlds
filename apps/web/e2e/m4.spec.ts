@@ -2,7 +2,7 @@
 // items without any mastery; an ES jump-ahead challenge passes into probation and starts the 7-day cooldown.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, runSession } from './helpers';
+import { correctAnswer, dump, onboard, runSession, tab, pickPlace } from './helpers';
 
 const LANG = 'es';
 type Ev = { kind: string; rating?: number; masteryEligible: boolean };
@@ -63,7 +63,7 @@ test('M4 ES placement: 10 minutes over skill and topic cells → rulers move, kn
 test('M4 ES jump-ahead challenge from Progress: a pass puts the items on probation; the scope then rests 7 days', async ({ page }) => {
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: 'Progress' }).click();
+  await tab(page, 'Me');
   const entry = page.getByTestId(`progress-${LANG}`).getByTestId('challenge-entry');
   await entry.waitFor();
   await axe(page);
@@ -97,9 +97,8 @@ test('M4 ES 30-minute deep session at a desk, sound off: why-lines on Home, §11
   test.setTimeout(240_000);
   await page.clock.install();
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await page.getByRole('group', { name: 'Where are you?' }).getByRole('button', { name: 'desk', exact: true }).click();
+  await pickPlace(page, 'desk', '🔇 Sound off');
   await page.getByRole('group', { name: 'How much time do you have?' }).getByRole('button', { name: '30 min', exact: true }).click();
-  await page.getByRole('button', { name: '🔇 Sound off' }).click();
   await expect(page.getByTestId('home-deep')).toContainText('Deep session');
   await axe(page);
   await page.getByRole('button', { name: '▶ Start' }).click();
@@ -132,7 +131,7 @@ test('M4 ES Progress: practice trail (days practised, no loss copy), honest-mast
   await page.getByRole('button', { name: '▶ Start' }).click();
   await runSession(page, LANG); // every second answer is wrong-and-unsure, then "I was right"
   await page.getByRole('button', { name: 'Done' }).click();
-  await page.getByRole('button', { name: 'Progress' }).click();
+  await tab(page, 'Me');
   await expect(page.getByTestId('trail')).toContainText('days practised: 1');
   await expect(page.getByTestId('trail')).toContainText('1 of the last 7 days');
   await expect(page.getByTestId(`progress-${LANG}`).getByTestId('honest-rate')).toContainText('not enough yet for a rate (n = 0)');

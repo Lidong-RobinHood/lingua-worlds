@@ -9,6 +9,7 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { RestoreBackup } from './RestoreBackup';
 import { Appearance } from './Appearance';
+import { Icon } from '../../ui/components/Icon';
 
 function dateStr(ms: number, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(ms);
@@ -55,13 +56,6 @@ export function Settings() {
     return true;
   }
 
-  async function setRole(lang: string, role: 'study' | 'trial') {
-    const row = langs.find((l) => l.lang === lang);
-    if (!row) return;
-    await s.repos.core.putProfileLang({ ...row, role, updatedAt: s.clock.now().getTime() });
-    await reload();
-  }
-
   async function changeUiLang(l: string) {
     setLang(l);
     await s.repos.core.putProfile({ ...profile!, uiLang: l, updatedAt: s.clock.now().getTime() });
@@ -83,27 +77,24 @@ export function Settings() {
       <h2>{t('settings.profile')}</h2>
       <p>{t('settings.uiLang')}</p>
       <Pills label={t('settings.uiLang')} options={s.uiLangs} value={uiLang} onChange={(l) => void changeUiLang(l)} render={(l) => languageName(l, l)} />
-      <p>{t('settings.packs')}</p>
-      {langs.map((l) => {
-        const m = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest;
-        return (
-          <div key={l.lang} className="row">
-            <strong lang={m?.bcp47}>{m?.displayName.native ?? l.lang}</strong>
-            <span className="muted">
-              {t(l.role === 'study' ? 'settings.role.study' : 'settings.role.trial')}
-              {l.selfRatedLevel ? ` · ${l.selfRatedLevel}` : ''}
-            </span>
-            <button type="button" className="linkbtn" onClick={() => void setRole(l.lang, l.role === 'study' ? 'trial' : 'study')}>
-              {t(l.role === 'study' ? 'settings.makeTrial' : 'settings.makeStudy')}
-            </button>
-            {l.role === 'study' && (
-              <button type="button" className="linkbtn" onClick={() => nav.go(`/placement/${l.lang}`)}>
-                {t('placement.check')}
-              </button>
-            )}
-          </div>
-        );
-      })}
+      <div className="card flush">
+        <button type="button" className="list-row" onClick={() => nav.go('/languages')}>
+          <Icon name="globe" />
+          <span className="grow">{t('langs.title')}</span>
+          <span className="muted small">
+            {langs
+              .filter((l) => l.enabled)
+              .map((l) => s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest.displayName.native ?? l.lang)
+              .join(' · ')}
+          </span>
+          <Icon name="chevron" />
+        </button>
+        <button type="button" className="list-row" onClick={() => nav.go('/about')}>
+          <Icon name="info" />
+          <span className="grow">{t('home.about')}</span>
+          <Icon name="chevron" />
+        </button>
+      </div>
 
       <Appearance />
 

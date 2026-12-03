@@ -1,7 +1,7 @@
 // UI_SPEC §3.11 Progress v1 / ALGORITHMS §8.4: counters use only `mastered`, "needs refresh" beside them,
 // receptive-only units counted apart ("mastered for reading/listening"), S on the spoken track only.
 import { describe, expect, it } from 'vitest';
-import { progressSummary, rulerTicks } from '../../src';
+import { progressSummary, rulerTicks, unitStates } from '../../src';
 import type { FacetCode, ReviewEvent, SpokenRoute } from '../../src';
 
 const DAY = 86_400_000;
@@ -74,5 +74,24 @@ describe('rulerTicks', () => {
       { position: 50, label: '≈ B1' },
       { position: 62, label: '≈ N2 (B1–B2)' },
     ]);
+  });
+});
+
+describe('unitStates (path map, UI_SPEC §3.18)', () => {
+  it('maps each unit to new / learning / mastered / needs-refresh with the same fold as the counters', () => {
+    const units = [{ id: 'a', kind: 'grammar' }, { id: 'b', kind: 'grammar' }, { id: 'c', kind: 'grammar' }, { id: 'd', kind: 'grammar' }];
+    const events = [...master('a', 'W'), ev('b', 'W', 0), ...master('d', 'W'), ev('d', 'W', 30, { correct: false, rating: 1 })];
+    expect(unitStates({ units, events, dayOf })).toEqual({ a: 'mastered', b: 'learning', c: 'new', d: 'needs-refresh' });
+  });
+  it('agrees with the progressSummary counters', () => {
+    const units = [{ id: 'a', kind: 'grammar' }, { id: 'b', kind: 'grammar' }];
+    const events = [...master('a', 'W'), ev('b', 'W', 0)];
+    const st = Object.values(unitStates({ units, events, dayOf }));
+    const s = progressSummary({ units, events, dayOf });
+    expect(st.filter((x) => x === 'learning').length).toBe(s.learning);
+    expect(st.filter((x) => x === 'mastered').length).toBe(s.productive.mastered + s.receptive.mastered);
+  });
+  it('a short context pool keeps a unit learning', () => {
+    expect(unitStates({ units: [{ id: 'g', kind: 'grammar' }], events: master('g', 'W'), dayOf, poolStatus: () => 'learning' })).toEqual({ g: 'learning' });
   });
 });

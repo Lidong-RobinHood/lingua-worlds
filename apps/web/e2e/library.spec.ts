@@ -1,9 +1,9 @@
-// UI_SPEC §3.17a Library, ES proof (golden rule 2): open from Home, filter A1, open a grammar point (TL example with
+// UI_SPEC §3.17a Library, ES proof (golden rule 2): open from the Library tab, filter A1, open a grammar point (TL example with
 // lang="es-ES", honest status, practice sentences only), a B2 point outside the pilot ("not in your course yet"),
 // search a word and open it, capture a word that is not in the course, axe clean in light and dark.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, trackForeignRequests } from './helpers';
+import { dump, onboard, tab, trackForeignRequests } from './helpers';
 
 const LANG = 'es';
 
@@ -27,7 +27,7 @@ test('Library (ES): levels, grammar detail, word search and detail, capture; axe
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
 
-  await page.getByTestId('home-library').click();
+  await tab(page, 'Library');
   await expect(page.getByTestId('library')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-world', LANG);
   // level chips are the pack's own labels

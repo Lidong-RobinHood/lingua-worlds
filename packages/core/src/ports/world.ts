@@ -98,9 +98,11 @@ export interface AppearancePrefs {
   contrast: 'auto' | 'normal' | 'high';
   motion: 'auto' | 'full' | 'reduced';
   mascot: 'on' | 'off';
+  /** UI_SPEC §3.16 sfx (ADR-0048): short reward sounds; off unless the learner turns them on. */
+  sfx: 'on' | 'off';
 }
 
-export const DEFAULT_APPEARANCE: AppearancePrefs = { world: 'auto', mode: 'auto', contrast: 'auto', motion: 'auto', mascot: 'on' };
+export const DEFAULT_APPEARANCE: AppearancePrefs = { world: 'auto', mode: 'auto', contrast: 'auto', motion: 'auto', mascot: 'on', sfx: 'off' };
 
 /** The record the pre-paint script reads (UI_SPEC §4.1). */
 export interface AppliedWorld {

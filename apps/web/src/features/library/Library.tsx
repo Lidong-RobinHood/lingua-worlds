@@ -73,8 +73,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
           title={sectionTitle}
           skin={entry?.pack.world?.id}
           {...(detail ? { back: { label: title, onClick: () => nav.go(listPath) } } : {})}
-          // top-level tab screen: no Back; a quiet Home link until the bottom tab bar carries the Library
-          {...(!detail ? { actions: <button type="button" className="linkbtn" onClick={() => nav.go('/')}>{tLib('library.home')}</button> } : {})}
+          // top-level tab screen (ADR-0048 tab bar): no Back on the index
         >
           {body}
         </Screen>

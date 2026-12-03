@@ -38,7 +38,7 @@ export function About() {
     })();
   }, [s, lang]);
   return (
-    <Screen title={t('about.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+    <Screen title={t('about.title')} back={{ label: t('common.back'), onClick: () => nav.go('/settings/profile') }}>
       <p>{t('about.version', { v: s.appVersion })}</p>
       <p>{t('about.privacy')}</p>
       <h2>{t('about.packs')}</h2>

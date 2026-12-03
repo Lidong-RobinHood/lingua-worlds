@@ -3,7 +3,7 @@
 // still advance in real time.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, runSession } from './helpers';
+import { dump, onboard, runSession, pickPlace } from './helpers';
 
 const LANG = 'es';
 type Ev = { kind: string; rating?: number; evidenceWeight: number; mode: string; pickerContext?: string; sessionId?: string; ts: number };
@@ -16,7 +16,7 @@ async function seedCards(page: Page) {
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
 }
 async function startEpisode(page: Page, ctx: string, minutes: number) {
-  await page.getByRole('group', { name: 'Where are you?' }).getByRole('button', { name: ctx, exact: true }).click();
+  await pickPlace(page, ctx);
   await page.getByRole('group', { name: 'How much time do you have?' }).getByRole('button', { name: `${minutes} min`, exact: true }).click();
   await page.getByRole('button', { name: '▶ Start' }).click();
   await page.getByTestId('commute-start').click();
@@ -54,7 +54,7 @@ test('E6: transit-audio episode — metadata, again in the window, skip = exposu
   await expect.poll(async () => (await audioEvents(page)).length, { timeout: 10_000 }).toBe(3);
   expect((await audioEvents(page))[2]!.kind).toBe('exposure');
   // end early → recap at the next screen use
-  await page.getByRole('button', { name: '← End episode' }).click();
+  await page.getByRole('button', { name: 'End episode' }).click();
   await page.getByTestId('commute-done').waitFor();
   await page.getByRole('button', { name: 'Back to home' }).click();
   const recap = page.getByTestId('recap');
@@ -83,7 +83,7 @@ test('E6: walk episode says "aloud"; on-screen "Knew it" in the window = Hard 0.
 test('E7: car — safety line, no grading or response controls, only play/pause and skip; AAA contrast', async ({ page }) => {
   test.setTimeout(180_000);
   await seedCards(page);
-  await page.getByRole('group', { name: 'Where are you?' }).getByRole('button', { name: 'car', exact: true }).click();
+  await pickPlace(page, 'car');
   await expect(page.getByText('Car: passive listening only. Nothing to tap while driving.')).toBeVisible();
   await page.getByRole('button', { name: '▶ Start' }).click();
   await page.getByTestId('commute-start').click();

@@ -3,7 +3,7 @@
 // (self-compare, fake microphone); E12 accessibility sweep of the M3 routes (light/dark, reduced motion, high
 // contrast). Chromium cannot decode AAC: the listening transcript then unlocks with the "cannot play" note.
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, trackForeignRequests } from './helpers';
+import { dump, onboard, trackForeignRequests, tab } from './helpers';
 import { axe } from './aiHelpers';
 
 const LANG = 'es';
@@ -18,8 +18,10 @@ async function start(page: Page) {
 }
 
 test('E8: reader list with coverage badges, tap-lookup from pack glosses, culture note, capture inbox → "learning" unit', async ({ page }) => {
+  test.setTimeout(60_000); // onboarding has more (short) steps since ADR-0048, and the list renders ~1,600 rows
   const foreign = trackForeignRequests(page);
   await start(page);
+  await tab(page, 'Practice');
   await page.getByRole('button', { name: 'Read & listen' }).click();
   await page.getByRole('heading', { name: 'Read & listen' }).waitFor();
   const items = page.getByTestId('reader-text');
@@ -59,7 +61,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await expect(sheet.getByText('In your word inbox.')).toBeVisible();
 
   // capture inbox: add one (user unit "learning", 1 of 3 sentences), let the other go
-  await page.goto('./#/');
+  await page.goto('./#/practice');
   await page.getByRole('button', { name: 'Word inbox' }).click();
   await page.getByRole('heading', { name: 'Word inbox' }).waitFor();
   await expect(page.getByTestId('capture-item')).toHaveCount(2);

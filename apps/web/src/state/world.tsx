@@ -19,6 +19,8 @@ export interface WorldState {
   setPrefs(patch: Partial<AppearancePrefs>): void;
   /** The study language chosen on Home (§4.5 "on language switch"). */
   setActiveLang(lang: string | undefined): void;
+  /** The study language last reported by Home / a screen (tab bar links to Learn and Library use it). */
+  activeLang?: string;
   mascotOn: boolean;
   /** True during the mascot wave before a world change. */
   waving: boolean;
@@ -131,14 +133,15 @@ export function WorldProvider({ routeLang, neutralRoute, announce, children }: {
       setPrefsState((prev) => {
         const next = { ...prev, ...patch };
         s.appearance.savePrefs(next);
+        s.sfx.setEnabled(next.sfx === 'on');
         return next;
       }),
     [s],
   );
 
   const value = useMemo<WorldState>(
-    () => ({ worldId: shown.worldId, ...(shown.def ? { def: shown.def } : {}), ...(shown.art ? { art: shown.art } : {}), prefs, setPrefs, setActiveLang, mascotOn: prefs.mascot === 'on', waving, artFor, worlds, announcement }),
-    [shown, prefs, setPrefs, waving, artFor, worlds, announcement],
+    () => ({ worldId: shown.worldId, ...(shown.def ? { def: shown.def } : {}), ...(shown.art ? { art: shown.art } : {}), prefs, setPrefs, setActiveLang, ...(activeLang ? { activeLang } : {}), mascotOn: prefs.mascot === 'on', waving, artFor, worlds, announcement }),
+    [shown, prefs, setPrefs, activeLang, waving, artFor, worlds, announcement],
   );
   return (
     <WorldContext.Provider value={value}>

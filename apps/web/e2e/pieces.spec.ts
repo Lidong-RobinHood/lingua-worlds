@@ -3,7 +3,7 @@
 // from retrievals; with the setting off no pieces are offered. axe on the pieces screen.
 import AxeBuilder from '@axe-core/playwright';
 import { devices, expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, runSession, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, pickPlace, runSession, typeAnswer } from './helpers';
 
 const LANG = 'es';
 
@@ -93,7 +93,7 @@ async function toPiecesRecall(page: Page): Promise<number> {
 test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible); Type instead; setting off → no pieces', async ({ page, browser }) => {
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: 'desk' }).click();
+  await pickPlace(page, 'desk');
   await page.getByRole('button', { name: '15 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
   let typedSkips = await toPiecesRecall(page);

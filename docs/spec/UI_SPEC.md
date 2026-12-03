@@ -12,7 +12,8 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 4. **No guilt.** No hearts/lives, no streak-loss copy, no red for errors (`--c-retry` amber/brown), no overdue counts, no nagging, no leaderboards.
 5. **Screen-light and one-thumb.** Primary actions in the bottom third; targets ≥ 44 px (study buttons ≥ 56 px, commute player ≥ 96 px, car auto layout ≥ 120 px).
 6. **Target language first.** Every session opens with TL audio (immersion floor). UI chrome follows the UI language; instructions follow the immersion dial.
-7. **Honest numbers.** Progress shows mastered (audited), learning, input hours, θ with uncertainty, honest-mastery rate; never XP.
+7. **Honest numbers.** Progress shows mastered (audited), learning, input hours, θ with uncertainty, honest-mastery rate; never XP. The only reward meter is the self-chosen **daily minutes ring** (today only, it only fills; ADR-0048).
+8. **Minimal and rewarding (ADR-0048).** One primary action per screen, white space, few colours, progressive disclosure ("More"), short copy; reward = press bounce, a gentle tone (opt-in, never on a miss), the ring filling, a mascot reaction, a calm finish.
 
 ---
 
@@ -21,7 +22,10 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | Route | Screen |
 |---|---|
 | `#/welcome`, `#/onboarding/:step` | Onboarding (§3.1) |
-| `#/` | Home (§3.2) |
+| `#/` | Today (Home, §3.2) |
+| `#/learn/:lang?` | Path (§3.18) |
+| `#/practice` | Practice hub (§3.19) |
+| `#/languages?add=1` | My languages (§3.16) |
 | `#/play?minutes=15&context=transit-audio&lang=<pack>` | Deep link: start a session or episode directly (Shortcuts/Routines, .ics) |
 | `#/session/:id` | Session runner (§3.3) |
 | `#/commute/:episodeId` | Commute player, incl. the car auto layout (§9); there is no separate drive route |
@@ -43,11 +47,15 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | `#/about` | About, credits, licences, provenance (§3.17) |
 | `#/library/:lang`, `#/library/:lang/grammar/:id`, `#/library/:lang/word/:id` | Library: grammar, vocabulary, can-dos by level (§3.17a) |
 
+**Bottom tab bar (ADR-0048):** Today · Path · Practice · Library · Me (Me = Progress, with Settings and My languages). It is shown on the top-level screens only; lessons, onboarding, placement, challenge and the commute player are full-screen without it. Tabs are ≥ 48 px, carry `aria-current="page"`, and never show counts or badges.
+
 ---
 
 ## 3. Screens
 
 ### 3.1 Onboarding (≤ 6 minutes; every step skippable except language choice; nothing leaves the device)
+**Order since ADR-0048 ("first win first", owner's decision):** welcome (mascot, one Start, restore-a-backup link) → **what do you want to learn?** (big cards; Learn it / Just try it; Continue disabled with a visible hint until one is picked) → **your level now** (pills: "Just starting", "Not sure — check later", the pack's labels) → a **2-minute first lesson** (normal engine session, immersion floor intact; "Skip for now" possible) → its finish with a "first win" card → short optional steps, one per screen with a progress bar and a "Later" link: daily goal minutes → your languages (chips with level pills, "+ Add a language" sheet with search) → explanation languages → keep your data (persistence) → app language → done (Home or "Check my level"). Stopping halfway leaves safe defaults (repertoire = app language native, support languages derived from it). The detailed contents below still apply; steps 6, 7 and 9 stay where they are offered today (Home place sheet, Progress, calendar). No points.
+
 1. **Welcome**: what the app is, "your data stays on this device", install-to-home-screen instructions per platform (detected by the platform adapter), then `StoragePersistence.persist()` request with a plain explanation.
 2. **UI language** (en / de / zh at launch).
 3. **Your languages** (repertoire): add every language you know with a level (native, C2…A1), whether it is learned or native, whether you still use it, scripts you read (e.g. Chinese: simplified/traditional). Free choice of any language from the typology registry.
@@ -60,6 +68,8 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 10. **Done**: Home with the first 5-minute session suggested.
 
 ### 3.2 Home — "How much time do you have?"
+**Today (ADR-0048):** app bar with the language switcher (pack names), "+ Add a language" and Settings; one **plan card** (daily minutes ring — tap to change the goal — pack name, plan line, deep-session why-lines) with **one ▶ Start**, the time pills, and a "Place: … · Sound …" chip that opens a sheet with "Where are you?" and the sound choice. Everything else (quests, calendar, culture shelf, story, exam practice, collectibles) sits behind **More for you**; the plateau notice stays visible. Read & listen, Word inbox and Write & talk moved to the Practice hub; Progress is the Me tab. The sketch below shows the content, not the layout.
+
 ```
 +----------------------------------------------+
 | (mascot 72px)  Good evening!          [⚙]    |
@@ -117,6 +127,8 @@ after check (incorrect): "Almost / おしい / Presque / Casi" (copy from pack) 
 - First-encounter sequence for new grammar and chunks (ALGORITHMS §26.1): **guess first** (one typed attempt, "I don't know" allowed, no feedback colour) → 1-screen explanation (support language per dial; collapsed to one line after a correct and sure guess), the "you already know this from X" note, contrast card for interference items → **notice step** (2 sentences; tap the part that means "…"; then hear it) → the first typed attempt. A deeper spiral pass may be preceded by the 2-minute clean run ("Quick check of what you know" with "Show it anyway").
 - Cue line: the gloss/cue under a prompt rotates between the learner's support languages and modes (ALGORITHMS §26.6); a small language tag shows which one.
 - Session end: mascot (large), one summary line ("14 retrievals, 2 new, 1 hook made"), collectible if earned, [One more mini-round?] [Done]. No "come back tomorrow" pressure.
+- **Full-screen lesson (ADR-0048):** top bar with ✕ ("End session"), a thin progress bar (no score), no tab bar. After a check, a **bottom feedback panel** slides up: "✓ Right" on a calm tint, or the pack's `copy.almost` on an **amber** panel (never red), with the explanation, "I was right" and **Next/Continue always in the same place**. A soft tone plays only on a right answer when sounds are on; never on a miss.
+- **Finish (ADR-0048):** "Nice work", the mascot reacting, confetti (none in calm/focus mode or with reduced motion), three honest facts (minutes, recalled, new), the daily minutes ring, [Done] as the primary action and [One more mini-round] as the optional next step (hidden after the first lesson, which shows a "first win" card instead). A next-review line is planned.
 
 ### 3.4 Placement probing
 (M2a ships the minimal version described in onboarding step 8: same item screen and controls, no length choice, no yes/no check, result = the two rulers. The full version below arrives in M4.)
@@ -179,9 +191,16 @@ Framework-shaped sets (pack `examFrameworks`), timed or untimed "practice raid",
 ### 3.16 Settings
 Sections: Profile & languages (repertoire, support languages, packs with **study / trial** role, self-rated level, profiles, deadlines, dial, slang, listening-first entry, contrast modules); Sessions (default time/context, transit listen/screen default, cadence, "New items in the evening", interference cooldown info); Appearance (dark/light/auto, text size S/M/L/XL, high contrast, reduced motion, calm mode, focus default, mascot on/off, sfx/haptics; extra world themes are [P]); Audio & offline (download shards with sizes, storage used/quota, persistence status); AI & speech providers (per kind: chain order — suggested Mistral → Groq; keys; test connection; data-use notes; "free tier may train on your text" badges; "terms checked on <date>" with a link per provider; Gemini shows "Google's API terms allow only paid use for apps offered to users in the EEA, Switzerland or the UK — use a paid key"; speech: Groq Whisper key, the **speech-recognition check** per pack); Privacy (network request log, hidden items, error log, delete all data); Backup (export, import, last backup date; Gist sync is [P]); About.
 
+**My languages** (`#/languages`, ADR-0048; from Me, Settings and the Today "+"): one card per active language (role pills Learn it / Just try it, "Check my level", "Stop studying"), a "+ Add a language" sheet with the onboarding cards and level pills (content installs through the existing ensure-content path), and a "Paused" list with "Study again". "Stop studying" asks in a sheet and sets the language inactive; no data is deleted. The last active language cannot be stopped. Settings itself lists My languages and About as rows; Appearance adds **Sounds** (off by default).
+
 ### 3.17 About
 App version, pack versions, provenance summary per pack ("AI-assisted, reviewed: 12 %; AI-drafted, unreviewed: 88 %"), the content ceiling per pack ("≈ B2 now"), CREDITS and NOTICE rendered, JMdict/EDRDG and other required attributions, VOICEVOX character credits, licence texts, DESIGN_PROVENANCE link.
 
+### 3.18 Path (`#/learn/:lang`, ADR-0048)
+A winding column of round nodes, a view of the learner's frontier in course order: each node groups up to 8 units, five nodes make a chapter ("3 / 5 mastered"). Node states are honest and come from the mastery fold (ALGORITHMS §8): new, learning, mastered, needs refresh; the next node is highlighted. **Nothing is locked.** A hero card with the mascot offers ▶ Continue. Tapping a node opens a sheet with its units (state per unit), a note that practice is a mixed session, ▶ Practise, and "Test me out of this" (the jump-ahead challenge, §3.4b). Continue and Practise start a **normal mixed session** (ALGORITHMS §8.1 rule 6), never a single-topic lesson. Trial packs have no path (ADR-0029).
+
+### 3.19 Practice hub (`#/practice`, ADR-0048)
+Shelves of large tiles: **Listen** (audio episode per study language, story), **Read** (Read & listen, Word inbox, calendar), **Speak & write** (Write & talk, only when a pack has writing tasks or scenarios), **Play** (quest board, exam practice per language). Empty shelves are hidden.
 
 ### 3.17a Library (ADR-0049 Proposed)
 A dictionary of the pack's curriculum, joined with the learner's own evidence. It is a top-level screen (a bottom tab in the app shell); detail pages have Back. Generic: everything comes from the pack's `library` capability, and nothing in the UI names a language or a level.
@@ -286,6 +305,7 @@ Font loading: preload one critical file per world; JP tiered subsets (kana + cor
 
 | Mode | Effect |
 |---|---|
+| Motion tokens (ADR-0048) | `--d-instant` 80 ms, `--d-fast` 140, `--d-base` 240, `--d-slow` 420, `--d-reward` 900; spring press, screen enter, lifting cards, bars and ring fill, panel slide, mascot reaction, confetti, skeletons — CSS only. |
 | Reduced motion (`data-motion="reduced"` or OS) | durations ≤ 80 ms or 0; slides/bounces → cross-fades; idle loops off (mascot, petals, bulbs, waves); reward = static badge; no shake on retry (icon + text). |
 | Calm mode (`data-calm="on"`) | hides surprise rewards, wardrobe, quests, games tab; keeps story, skill map, collectibles page (no pop-ups); sfx off unless enabled separately. |
 | Focus mode (`data-focus="on"`, per session type) | removes pattern, ornaments, mascot (tiny static icon), confetti, streak toasts; keeps card, answer controls, "12 / 20" text + thin bar, pause/finish; body font only, ×1.1 text, flat elevation; optional chrome dim after 8 s; soft break prompt at 25 min (dismissible). |

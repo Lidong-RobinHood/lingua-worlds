@@ -2,7 +2,6 @@
 import type { LibraryKey } from './library';
 
 export const libraryDe: Record<LibraryKey, string> = {
-  'library.home': 'Start',
   'library.sections': 'Bereiche',
   'library.tab.grammar': 'Grammatik',
   'library.tab.words': 'Wortschatz',

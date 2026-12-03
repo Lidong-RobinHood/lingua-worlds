@@ -40,7 +40,7 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
   return (
     <Screen
       title={t('reader.title')}
-      back={{ label: t('common.back'), onClick: () => nav.go('/') }}
+      back={{ label: t('common.back'), onClick: () => nav.go('/practice') }}
       actions={
         <button type="button" className="linkbtn" onClick={() => nav.go('/capture')}>
           {t('home.capture')}

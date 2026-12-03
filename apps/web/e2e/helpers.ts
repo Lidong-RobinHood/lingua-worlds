@@ -44,27 +44,48 @@ export interface OnboardOpts {
   placement?: boolean;
 }
 
+/** Level pill text in the first-win onboarding: 'beginner' → "Just starting"; others are the pack labels ("A1", "N2 (≈ B1–B2)"). */
+const levelPill = (l: string) => (l === 'beginner' ? 'Just starting' : l);
+
+/**
+ * UI_SPEC §3.1 "first win first" (ADR-0048): welcome → pick languages → level → "Skip for now" (tests start without a
+ * session) → goal → languages you know → explanations → keep data → app language → done.
+ */
 export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.goto('./');
   await page.getByRole('heading', { name: 'Welcome' }).waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'App language' }).waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'Your languages' }).waitFor();
-  for (const l of o.extraLangs ?? []) {
-    await page.getByLabel('Add a language').selectOption({ label: l.name });
-    const card = page.locator('.card', { hasText: l.name });
-    await card.getByLabel('Level').selectOption(l.level);
-    if (!l.native) await card.getByLabel('How you got it').selectOption('learned');
-  }
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Let’s start' }).click();
   for (const p of o.packs) {
     const card = page.getByTestId(`pack-${p.id}`);
-    await card.getByRole('button', { name: p.role === 'study' ? 'Learn it' : 'Just try it' }).click();
-    if (p.level) await card.getByLabel('Your level now').selectOption({ label: p.level });
+    await card.locator('button.choice').click();
+    if (p.role === 'trial') await card.getByRole('button', { name: 'Just try it' }).click();
+  }
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('heading', { name: 'Where are you now?' }).waitFor();
+  for (const p of o.packs) {
+    if (p.role === 'study' && p.level) await page.getByTestId(`level-${p.id}`).getByRole('button', { name: levelPill(p.level), exact: true }).click();
+  }
+  const skip = page.getByRole('button', { name: 'Skip for now' });
+  if (await skip.isVisible()) await skip.click();
+  else await page.getByRole('button', { name: 'Continue' }).click();
+  // daily goal
+  await page.getByRole('heading', { name: 'Daily goal' }).waitFor();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  // languages you know (the app language is already there as native)
+  await page.getByRole('heading', { name: 'Your languages' }).waitFor();
+  for (const l of o.extraLangs ?? []) {
+    await page.getByRole('button', { name: 'Add a language' }).click();
+    const sheet = page.getByTestId('add-known');
+    await sheet.getByLabel('Search languages').fill(l.name);
+    await sheet.getByRole('button', { name: l.name, exact: true }).click();
+    await page.getByRole('group', { name: `Level: ${l.name}` }).getByRole('button', { name: l.level, exact: true }).click();
   }
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'Explanations in' }).waitFor();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('heading', { name: 'Keep your data' }).waitFor();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('heading', { name: 'App language' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
   if (o.placement) {
     await page.getByRole('button', { name: 'Check my level' }).click();
@@ -74,6 +95,27 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   }
   await page.getByRole('button', { name: 'Go to home' }).click();
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+}
+
+/** Today: the place and sound pills live in a sheet behind the place chip (ADR-0048). */
+export async function pickPlace(page: Page, place: string, sound?: string): Promise<void> {
+  await page.getByTestId('place-chip').click();
+  const sheet = page.getByTestId('place-sheet');
+  await sheet.getByRole('button', { name: place, exact: true }).click();
+  if (sound) await sheet.getByRole('button', { name: sound, exact: true }).click();
+  await sheet.getByRole('button', { name: 'Done', exact: true }).click();
+  await sheet.waitFor({ state: 'detached' });
+}
+
+/** Today: "More for you" reveals quests, calendar, culture, story, exam practice and collectibles. */
+export async function openMore(page: Page): Promise<void> {
+  const t = page.getByTestId('home-more-toggle');
+  if ((await t.getAttribute('aria-expanded')) !== 'true') await t.click();
+}
+
+/** Bottom tab bar (ADR-0048): Today · Path · Practice · Library · Me. */
+export async function tab(page: Page, name: 'Today' | 'Path' | 'Practice' | 'Library' | 'Me'): Promise<void> {
+  await page.getByTestId('tabbar').getByRole('button', { name, exact: true }).click();
 }
 
 /** ADR-0047: new and fragile items open with word pieces; switch to the typed input when they do. */

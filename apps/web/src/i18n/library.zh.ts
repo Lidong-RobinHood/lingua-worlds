@@ -2,7 +2,6 @@
 import type { LibraryKey } from './library';
 
 export const libraryZh: Record<LibraryKey, string> = {
-  'library.home': '首页',
   'library.sections': '栏目',
   'library.tab.grammar': '语法',
   'library.tab.words': '词汇',

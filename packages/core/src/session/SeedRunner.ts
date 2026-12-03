@@ -32,7 +32,7 @@ import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
 import { MODEL_SKILLS, SKILL_OF, rulerFor, type ModelSkill } from '../engine/LearnerModel';
 import { nextProbe, type ProbeAnswer } from '../engine/MiniPlacement';
-import { progressSummary, rulerTicks, type ProgressSummary } from '../engine/ProgressSummary';
+import { progressSummary, rulerTicks, unitStates, type ProgressSummary } from '../engine/ProgressSummary';
 import { buildLearnerModel, levelSeed } from '../engine/LearnerReplay';
 import { backlogRatio, guardOrder, nextGuardState, remainingNewToday, type GuardState } from '../engine/Workload';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
@@ -700,6 +700,16 @@ export class SeedRunner {
     const pool = await this.poolStatuses(repo, rows, events);
     const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
     return { rulers, ticks: rulerTicks(args.manifest.levels), summary };
+  }
+
+  /** Path map (UI_SPEC §3.18): the units in curriculum order with their honest-mastery state (read-only). */
+  async pathUnits(args: { profileId: string; lang: string }): Promise<{ row: ContentUnitRow; order: number; state: UnitMasteryState }[]> {
+    const repo = await this.repos.lang(args.lang);
+    const [rows, events] = await Promise.all([repo.listUnits(), repo.listEvents(args.profileId)]);
+    const pool = await this.poolStatuses(repo, rows, events);
+    const units = rows.map(seedUnitOf);
+    const states = unitStates({ units, events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
+    return rows.map((row, k) => ({ row, order: units[k]!.order, state: states[row.id] ?? 'new' })).sort((a, b) => a.order - b.order || (a.row.id < b.row.id ? -1 : 1));
   }
 
   /** UI_SPEC §3.17a Library (read-only): the §8.4 state of every course unit, by the same fold and pool rule as Progress. */
