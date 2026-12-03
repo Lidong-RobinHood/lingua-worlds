@@ -8,6 +8,7 @@
 
 ## Art
 - Spike icon (`spike/public/*.png`): own drawing, see `DESIGN_PROVENANCE.md`.
+- World art (M3): mascots Kitsu-tan, Pigeon and Lola la Salamanquesa, stamp-book stamps, carnet stickers, mosaic tiles, ornaments and pattern tiles: own work (CC BY 4.0), see `DESIGN_PROVENANCE.md`. No third-party fonts: worlds use the device's system fonts.
 
 ## Software
 The app is built with open-source software, each under its own licence: React and React DOM (MIT), Dexie.js (Apache-2.0), ts-fsrs (MIT), Zod (MIT), Workbox and workbox-window (MIT), Vite and vite-plugin-pwa (MIT, build only).

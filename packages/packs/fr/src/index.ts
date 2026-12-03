@@ -2,15 +2,18 @@ import { makeChecker } from '@lw/core';
 import type { LanguagePack } from '@lw/core';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
+import { world } from './world';
 import { alwaysKnown, lemmaCandidates } from './capabilities/lookup';
 
-export { manifest };
+export { manifest, world };
 export const pack: LanguagePack = {
   manifest,
   // M3: §3.1 closed class (coverage) and §3.2 basic lemma candidates (tap-lookup)
   text: { typography, normalise, alwaysKnown, lemmaCandidates },
   // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
   input: { ime: false, accentBar: ['é', 'è', 'ê', 'ë', 'à', 'â', 'ô', 'û', 'ù', 'ç', 'œ', 'ï', 'î', '«', '»'], handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
+  // M3: §3.16 world (UI_SPEC §4)
+  world,
   check: makeChecker(normalise),
 };
 
