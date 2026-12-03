@@ -1,15 +1,17 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { BackupService, CommuteService, PlacementService, ReaderService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter, FunService, MockExamService } from '@lw/core';
+import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
 import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort } from '@lw/core';
 import { GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebSpeechSTT } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
+import { lazyService } from './lazyService';
 import type { TestableLlm } from './aiFacade';
 import * as es from '@lw/pack-es';
 import * as fr from '@lw/pack-fr';
 import * as ja from '@lw/pack-ja';
 import credits from '../../../../CREDITS.md?raw';
-import { CATALOGS, UI_LANGS } from '../i18n';
+import type { MessageKey } from '../i18n';
+import { FALLBACK_CATALOG, FALLBACK_UI_LANG, UI_LANGS, loadCatalog } from '../i18n';
 import type { PackEntry, Services } from '../state/services';
 
 interface PackModule {
@@ -34,6 +36,7 @@ function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
     },
     async loadFloor() {
       const lang = mod.pack.manifest.lang;
+      await clips.prepare?.(lang);
       const keep = <T extends { audio?: { clipHash: string } }>(xs: T[]): T[] => xs.map(({ audio, ...rest }) => (audio && clips.has(lang, audio.clipHash) ? { ...rest, audio } : rest) as T);
       const [scenes, natural, culture] = await Promise.all([get('floor/scenes.json'), get('floor/natural.json'), get('floor/culture.json')]);
       return { scenes: keep(scenes as FloorContent['scenes']), natural: keep(natural as FloorContent['natural']), culture: keep(culture as FloorContent['culture']) };
@@ -92,8 +95,14 @@ function composeAi(p: PlatformDeps) {
 }
 
 export function compose(p: PlatformDeps): Services {
-  const sched = new SchedulerService({ maxIntervalDays: MAX_INTERVAL_DAYS, fuzz: ENABLE_FUZZ, shortTerm: ENABLE_SHORT_TERM });
-  const runner = new SeedRunner(p.repos, sched, p.clock, p.rng);
+  // UI_SPEC §10: the engine (scheduler, session runner, services) is one chunk, requested here at once so it loads in
+  // parallel with the first render; screens call it through async stand-ins.
+  const engine = import('@lw/core/lazy').then((m) => {
+    const sched = new m.SchedulerService({ maxIntervalDays: MAX_INTERVAL_DAYS, fuzz: ENABLE_FUZZ, shortTerm: ENABLE_SHORT_TERM });
+    return { m, sched, runner: new m.SeedRunner(p.repos, sched, p.clock, p.rng) };
+  });
+  const runner = lazyService(async () => (await engine).runner);
+  const catalogs: Record<string, Record<MessageKey, string>> = { [FALLBACK_UI_LANG]: FALLBACK_CATALOG };
   return {
     appVersion: __APP_VERSION__,
     repos: p.repos,
@@ -104,16 +113,19 @@ export function compose(p: PlatformDeps): Services {
     clips: p.clips,
     persistence: p.persistence,
     runner,
-    placement: new PlacementService(p.repos, runner, p.clock, p.rng),
-    commute: new CommuteService(p.repos, sched, p.clock, p.rng),
+    placement: lazyService(async () => { const e = await engine; return new e.m.PlacementService(p.repos, e.runner, p.clock, p.rng); }),
+    commute: lazyService(async () => { const e = await engine; return new e.m.CommuteService(p.repos, e.sched, p.clock, p.rng); }),
     episodePlayer: p.episodePlayer,
-    reader: new ReaderService(p.repos, sched, p.clock, p.rng, () => runner.deviceId()),
-    backup: new BackupService(p.repos, sched, p.sha, p.clock, __APP_VERSION__),
-    fun: new FunService(p.repos, p.clock, p.rng),
-    mockExam: new MockExamService(p.repos, p.clock, p.rng, () => runner.deviceId()),
+    reader: lazyService(async () => { const e = await engine; return new e.m.ReaderService(p.repos, e.sched, p.clock, p.rng, () => e.runner.deviceId()); }),
+    backup: lazyService(async () => { const e = await engine; return new e.m.BackupService(p.repos, e.sched, p.sha, p.clock, __APP_VERSION__); }),
+    fun: lazyService(async () => new (await engine).m.FunService(p.repos, p.clock, p.rng)),
+    mockExam: lazyService(async () => { const e = await engine; return new e.m.MockExamService(p.repos, p.clock, p.rng, () => e.runner.deviceId()); }),
     deviceRegion: p.deviceRegion,
     packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
-    catalogs: CATALOGS,
+    catalogs,
+    async loadCatalog(lang: string) {
+      catalogs[lang] ??= await loadCatalog(lang);
+    },
     uiLangs: UI_LANGS,
     deviceUiLangs: p.deviceUiLangs,
     credits,

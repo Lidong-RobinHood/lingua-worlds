@@ -1,21 +1,63 @@
 // ClipPlayer over one reused HTMLAudioElement (iOS: media plays only from a tap, and a single element keeps
-// the audio session; CLAUDE.md known traps). Clip URLs are build-time asset URLs (lang → clipHash → url).
+// the audio session; CLAUDE.md known traps). Clips are served at `<base><lang>/<clipHash>.m4a` with a per-pack
+// `<lang>/index.json` list, loaded with the pack's content, so no clip table sits in the start-up bundle (UI_SPEC §10).
 import type { BlobLike, ClipPlayer, PlayOpts } from '@lw/core';
 import { sharedAudio } from './sharedAudio';
+
+/** Where clips live and which exist (injected so tests need no network). */
+export interface ClipSource {
+  url(lang: string, clipHash: string): string;
+  list(lang: string): Promise<readonly string[]>;
+}
+
+/** Same-origin static clips under `base` (e.g. "./clips/"); a missing list means "no clips for this pack". */
+export function staticClipSource(base: string, fetchJson: (url: string) => Promise<unknown> = defaultFetchJson): ClipSource {
+  return {
+    url: (lang, h) => `${base}${lang}/${h}.m4a`,
+    list: async (lang) => {
+      try {
+        const v = await fetchJson(`${base}${lang}/index.json`);
+        return Array.isArray(v) ? (v as string[]) : [];
+      } catch {
+        return [];
+      }
+    },
+  };
+}
+async function defaultFetchJson(url: string): Promise<unknown> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+
+/** A fixed lang → clipHash → url table (tests, tools). */
+export function mapClipSource(urls: Record<string, Record<string, string>>): ClipSource {
+  return { url: (lang, h) => urls[lang]?.[h] ?? '', list: async (lang) => Object.keys(urls[lang] ?? {}) };
+}
 
 export class WebClipPlayer implements ClipPlayer {
   private el: HTMLAudioElement | undefined;
   private ended: (() => void) | undefined;
-  constructor(private readonly urls: Record<string, Record<string, string>>) {}
+  private readonly known = new Map<string, Set<string>>();
+  private readonly loading = new Map<string, Promise<void>>();
+  constructor(private readonly source: ClipSource) {}
 
+  prepare(lang: string): Promise<void> {
+    let p = this.loading.get(lang);
+    if (!p) {
+      p = this.source.list(lang).then((hs) => void this.known.set(lang, new Set(hs)));
+      this.loading.set(lang, p);
+    }
+    return p;
+  }
   url(lang: string, clipHash: string): string | undefined {
-    return this.urls[lang]?.[clipHash];
+    return this.has(lang, clipHash) ? this.source.url(lang, clipHash) : undefined;
   }
   has(lang: string, clipHash: string): boolean {
-    return !!this.urls[lang]?.[clipHash];
+    return !!this.known.get(lang)?.has(clipHash);
   }
   async play(lang: string, clipHash: string, opts: PlayOpts = {}): Promise<boolean> {
-    const url = this.urls[lang]?.[clipHash];
+    const url = this.url(lang, clipHash);
     if (!url) return false;
     return this.start(url, opts);
   }
@@ -64,14 +106,4 @@ export class WebClipPlayer implements ClipPlayer {
     // the element is shared with the episode player: leave it at normal speed
     this.el.playbackRate = this.el.defaultPlaybackRate = 1;
   }
-}
-
-/** Groups Vite glob results ("…/packs/<lang>/audio/<hash>.m4a" → url) by pack folder and clip hash. */
-export function groupClipUrls(glob: Record<string, string>): Record<string, Record<string, string>> {
-  const out: Record<string, Record<string, string>> = {};
-  for (const [path, url] of Object.entries(glob)) {
-    const m = /\/packs\/([^/]+)\/audio\/([0-9a-f]+)\.m4a$/.exec(path);
-    if (m) (out[m[1]!] ??= {})[m[2]!] = url;
-  }
-  return out;
 }

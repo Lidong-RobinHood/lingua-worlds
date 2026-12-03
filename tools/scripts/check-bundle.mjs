@@ -6,7 +6,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const DIST = join(new URL('../..', import.meta.url).pathname, 'apps/web/dist');
+const DIST = process.env.DIST ?? join(new URL('../..', import.meta.url).pathname, 'apps/web/dist');
 const KB = 1024;
 const BUDGET = {
   html: 14 * KB, // HTML + critical CSS (gz)

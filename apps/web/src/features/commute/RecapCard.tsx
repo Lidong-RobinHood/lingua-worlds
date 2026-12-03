@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import type { Profile } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useServices } from '../../state/services';
-import { RECAP_KEY, type PendingRecap } from './CommutePlayer';
+import { RECAP_KEY, type PendingRecap } from './recap';
 
 export function RecapCard({ profileId, profileFor }: { profileId: string; profileFor(lang: string): Profile | undefined }) {
   const s = useServices();

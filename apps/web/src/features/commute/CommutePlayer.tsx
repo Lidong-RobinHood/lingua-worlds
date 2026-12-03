@@ -4,18 +4,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { episodeEntries } from '@lw/core';
 import type { Cadence, EpisodeChapter, EpisodeContext, EpisodeMinutes, FloorContent, RenderedEpisode } from '@lw/core';
-import type { Episode, RecapItem } from '@lw/core';
+import type { Episode } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
+import { RECAP_KEY, type PendingRecap } from './recap';
 
-export const RECAP_KEY = 'commuteRecap';
-export interface PendingRecap {
-  episode: Episode;
-  items: (RecapItem & { text: string })[];
-}
 const EPISODE_CTX: readonly EpisodeContext[] = ['transit-audio', 'walk', 'gym', 'car', 'home'];
 
 export function CommutePlayer({ query }: { query: Record<string, string> }) {
@@ -135,7 +131,7 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
     epRef.current = undefined;
     player.stop();
     await s.commute.finish({ episode: e, endedEarly });
-    const items = s.commute.recapItems(e);
+    const items = await s.commute.recapItems(e);
     // the recap lists the drilled items actually reached (acted on or played to their end)
     const heard = new Set(e.plan.chapters.filter((c) => acted.current.has(c.id)).map((c) => `${c.unitId}|${c.facet}`));
     const recap: PendingRecap = { episode: e, items: items.filter((it) => heard.has(`${it.unitId}|${it.facet}`)).map((it) => ({ ...it, text: texts[it.contextId] ?? '' })) };

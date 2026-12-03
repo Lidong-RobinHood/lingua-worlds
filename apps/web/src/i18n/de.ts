@@ -1,6 +1,6 @@
-import { readerDe } from './reader';
-import { worldsDe } from './worlds';
-import { aiDe } from './ai';
+import { readerDe } from './reader.de';
+import { worldsDe } from './worlds.de';
+import { aiDe } from './ai.de';
 import type { MessageKey } from './en';
 
 export const de: Record<MessageKey, string> = {

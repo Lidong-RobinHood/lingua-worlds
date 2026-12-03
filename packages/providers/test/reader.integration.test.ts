@@ -47,7 +47,7 @@ describe('ReaderService (ES seed content)', () => {
       introduceUnit(seedUnitOf(u), 'p1', now).map((c) => ({ ...c, status: 'active' as const, facet: c.facet, state: 2 as const, reps: 4, stability: 60, difficulty: 4, lastReview: now.getTime() - 86_400_000, due: now.getTime() + 30 * 86_400_000 })),
     );
     await repo.putCards(cards);
-    svc.invalidate();
+    await svc.invalidate();
     const after = (await svc.coverageFor('p1', pack, [target]))[target.id]!;
     expect(after.lexical).toBeGreaterThan(before.lexical);
     expect(after.newPer100).toBeCloseTo(100 * (1 - after.lexical));

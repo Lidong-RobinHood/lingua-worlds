@@ -43,7 +43,9 @@ export interface Services {
   /** device region for the culture calendar (ADR-0010); the per-pack override wins. */
   deviceRegion(): string | undefined;
   packs: PackEntry[];
+  /** Loaded UI catalogs (English always; others after `loadCatalog`). */
   catalogs: Record<string, Record<MessageKey, string>>;
+  loadCatalog(lang: string): Promise<void>;
   uiLangs: string[];
   deviceUiLangs: string[];
   credits: string;

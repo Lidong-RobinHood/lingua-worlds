@@ -1,7 +1,8 @@
 // The small AI facade the UI uses (ROADMAP M5, PROMPTS §0.1, PRIVACY §3–§4). It only decides and wires; the
 // adapters live in providers and the orchestration in core. Nothing here calls a provider by itself: every
 // call starts from a learner action in a screen, after `resolveLlm`/`resolveStt` returned `ready`.
-import { AI_CONSENT_SETTINGS_KEY, PROVIDERS, PROVIDER_IDS, configFor, requestWritingFeedback, resolveChain, suggestedProviderConfigs, withConsent } from '@lw/core';
+import { AI_CONSENT_SETTINGS_KEY, PROVIDERS, PROVIDER_IDS, configFor, resolveChain, suggestedProviderConfigs, withConsent } from '@lw/core';
+import type { requestWritingFeedback } from '@lw/core';
 import type { AiTask, CallThrottle, ChainResolution, Clock, ConsentRecord, ConversationSession, CoreRepo, KeyVault, LLM, ProviderConfig, ProviderConfigRow, ProviderErrorCode, STT, WritingRequest } from '@lw/core';
 
 export type TestResult = { ok: true } | { ok: false; code: ProviderErrorCode; detail: string };
@@ -173,7 +174,8 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
       as(profileId);
       return llm.testConnection();
     },
-    runWriting: (chain, req) => requestWritingFeedback(chain, req, { throttle: d.throttle }),
+    // prompts (and their schema library) load with the first writing request (UI_SPEC §10)
+    runWriting: async (chain, req) => (await import('./aiRuntime')).requestWritingFeedback(chain, req, { throttle: d.throttle }),
     runTurn: (session, chain, text, opts = {}) => session.send(chain, text, { ...opts, throttle: d.throttle }),
     runReport: (session, chain) => session.finish(chain, { throttle: d.throttle }),
     runNativeSay: (session, chain, line) => session.nativeSay(chain, line, { throttle: d.throttle }),

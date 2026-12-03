@@ -39,6 +39,7 @@ jobs:
         run: pnpm build
         env:
           VITE_BASE: /lingua-worlds/
+      - run: pnpm check:bundle
       - name: Install Playwright browsers
         run: pnpm --filter @lw/web exec playwright install --with-deps chromium webkit
       - name: E2E (Chromium Pixel + WebKit iPhone)

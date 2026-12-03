@@ -1,7 +1,7 @@
 // PRIVACY P7 (request log), §4 (KeyVault), PackStore, sha256, clock.
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { BundledPackStore, DexieRepos, FetchHttp, PassphraseRequiredError, WebClipPlayer, WebCryptoKeyVault, groupClipUrls, sha256Hex, systemClock } from '../src';
+import { BundledPackStore, DexieRepos, FetchHttp, PassphraseRequiredError, WebClipPlayer, WebCryptoKeyVault, mapClipSource, staticClipSource, sha256Hex, systemClock } from '../src';
 import { freshIdb } from './helpers';
 
 describe('FetchHttp', () => {
@@ -74,16 +74,33 @@ describe('small adapters', () => {
   });
 });
 
-describe('groupClipUrls', () => {
-  it('groups glob results by pack folder and clip hash, ignoring other files', () => {
-    const g = groupClipUrls({
-      '../../../../packages/packs/xx/audio/ab12.m4a': '/assets/ab12-1.m4a',
-      '../../../../packages/packs/yy/audio/cd34.m4a': '/assets/cd34-2.m4a',
-      '../../../../packages/packs/yy/audio/readme.txt': '/x',
-    });
-    expect(g).toEqual({ xx: { ab12: '/assets/ab12-1.m4a' }, yy: { cd34: '/assets/cd34-2.m4a' } });
-    const p = new WebClipPlayer(g);
+describe('WebClipPlayer', () => {
+  it('answers has/url only after prepare(lang)', async () => {
+    const g = { xx: { ab12: '/assets/ab12-1.m4a' }, yy: { cd34: '/assets/cd34-2.m4a' } };
+    const p = new WebClipPlayer(mapClipSource(g));
+    expect(p.has('xx', 'ab12')).toBe(false); // not prepared yet
+    await p.prepare('xx');
     expect(p.has('xx', 'ab12')).toBe(true);
     expect(p.has('xx', 'cd34')).toBe(false);
+    expect(p.url('xx', 'ab12')).toBe('/assets/ab12-1.m4a');
+  });
+});
+
+describe('staticClipSource', () => {
+  it('builds <base><lang>/<hash>.m4a and reads <lang>/index.json; a failed list means no clips', async () => {
+    const seen: string[] = [];
+    const src = staticClipSource('./clips/', async (u) => {
+      seen.push(u);
+      if (u.includes('/yy/')) throw new Error('404');
+      return ['ab12'];
+    });
+    expect(src.url('xx', 'ab12')).toBe('./clips/xx/ab12.m4a');
+    expect(await src.list('xx')).toEqual(['ab12']);
+    expect(await src.list('yy')).toEqual([]);
+    expect(seen).toEqual(['./clips/xx/index.json', './clips/yy/index.json']);
+    const p = new WebClipPlayer(src);
+    await Promise.all([p.prepare('xx'), p.prepare('xx')]);
+    expect(seen.filter((u) => u.includes('/xx/'))).toHaveLength(2); // one list call per pack (the earlier one was list())
+    expect(p.has('xx', 'ab12')).toBe(true);
   });
 });

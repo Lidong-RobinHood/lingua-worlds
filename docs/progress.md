@@ -262,3 +262,12 @@ To try it: Settings → Appearance → World / Light or dark / Contrast / Motion
 - Open questions: approve ADR-0044 (world follows the language, pinning, device-only appearance settings); run a reverse-image check of the three mascots; a cultural look at the world art and collectible phrases (all "AI-drafted, unreviewed").
 
 **One set of collectibles (merge of worlds and M6).** The worlds work and the M6 fun work each brought their own collectibles. Now there is one set: the drawn pieces of each world (12 stamps, carnet stickers or mosaic tiles). Quests and Home still award them as before, and Progress shows the album with the pieces you have earned. The plain symbol-only designs were removed from the pack data. A pack without a world can still declare them.
+
+**The app now starts with less than half the code (UI_SPEC §10).** The code loaded before the first screen went from ≈ 322 KB to ≈ 143 KB compressed, under the 150 KB budget. `pnpm check:bundle` now runs in CI. What changed:
+- Every screen except Home loads when you first open it.
+- The engine (scheduler, session runner and the other services) loads alongside the first screen instead of before it.
+- Only your interface language's texts load at start; German and Chinese load when chosen.
+- The audio clips no longer need a long list of addresses in the app: each pack has a small clip list under `clips/<lang>/`, and the clips keep their names.
+- The data checker (zod) loads only when you restore a backup or ask for writing feedback.
+
+Nothing should look or behave differently. To try: `pnpm build && pnpm check:bundle`, then open the app and use it as usual.

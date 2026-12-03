@@ -5,9 +5,9 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance } from '@lw/providers';
+import { pickUiLang } from '../i18n';
 import { App } from './App';
-import { CLIP_URLS } from './audioUrls';
 import { PACK_WORLDS, compose } from './compose';
 import { preloadWorld } from '../state/world';
 import '../ui/tokens/base.css';
@@ -44,7 +44,7 @@ async function main() {
     rng: systemRng(),
     sha: sha256Hex,
     files,
-    clips: new WebClipPlayer(CLIP_URLS),
+    clips: new WebClipPlayer(staticClipSource(`${import.meta.env.BASE_URL}clips/`)),
     episodePlayer: new WebEpisodePlayer(),
     persistence: new WebStoragePersistence(),
     deviceUiLangs: deviceUiLanguages(),
@@ -67,6 +67,8 @@ async function main() {
       apply: () => void updateSW(true),
     },
   });
+  // UI_SPEC §10: only the starting UI language's catalog is loaded before the first render
+  await services.loadCatalog(uiLang ?? pickUiLang(deviceUiLanguages()));
   // PRIVACY §4: the passphrase vault locks when the app is closed or hidden away (page hide).
   window.addEventListener('pagehide', () => void services.ai.vault.lock());
   function Shell() {

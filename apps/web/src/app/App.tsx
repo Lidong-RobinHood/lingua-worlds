@@ -1,37 +1,39 @@
 // Root: contexts, content loading for enabled packs, hash routes (UI_SPEC §2, M1 subset).
-import { useContext, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useContext, useEffect, useMemo, useState } from 'react';
 import type { ContentContextRow, ContentUnitRow } from '@lw/core';
-import { About } from '../features/about/About';
-import { Challenge } from '../features/challenge/Challenge';
-import { CommutePlayer } from '../features/commute/CommutePlayer';
 import { Home } from '../features/home/Home';
-import { Onboarding } from '../features/onboarding/Onboarding';
-import { SessionRunner } from '../features/session/SessionRunner';
-import { Placement } from '../features/placement/Placement';
-import { Progress } from '../features/progress/Progress';
-import { QuestBoard } from '../features/quests/QuestBoard';
-import { CalendarView } from '../features/culture/Calendar';
-import { CultureShelf } from '../features/culture/CultureShelf';
-import { MockExam } from '../features/exam/MockExam';
-import { Settings } from '../features/settings/Settings';
-import { AiSettings } from '../features/settings/AiSettings';
-import { NetworkLog } from '../features/settings/NetworkLog';
-import { PracticeList } from '../features/write/WriteList';
-import { WritingCoach } from '../features/write/WritingCoach';
-import { Conversation } from '../features/talk/Conversation';
-import { SttCheck } from '../features/speech/SttCheck';
-import { ReaderList } from '../features/reader/ReaderList';
-import { Reader } from '../features/reader/Reader';
-import { CaptureInbox } from '../features/capture/CaptureInbox';
-import { Listening } from '../features/listen/Listening';
-import { Dictation } from '../features/listen/Dictation';
-import { Shadowing } from '../features/listen/Shadowing';
 import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
 import { I18nContext, makeT } from '../state/i18n';
 import { ProfileContext, useProfileLoader } from '../state/profile';
 import { NavContext, parsePath } from '../state/router';
 import { ServicesContext, type Nav, type Services } from '../state/services';
 import { WorldProvider } from '../state/world';
+
+// UI_SPEC §10: every screen but Home is its own chunk, loaded when first opened.
+const Onboarding = lazy(() => import('../features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
+const About = lazy(() => import('../features/about/About').then((m) => ({ default: m.About })));
+const Challenge = lazy(() => import('../features/challenge/Challenge').then((m) => ({ default: m.Challenge })));
+const CommutePlayer = lazy(() => import('../features/commute/CommutePlayer').then((m) => ({ default: m.CommutePlayer })));
+const SessionRunner = lazy(() => import('../features/session/SessionRunner').then((m) => ({ default: m.SessionRunner })));
+const Placement = lazy(() => import('../features/placement/Placement').then((m) => ({ default: m.Placement })));
+const Progress = lazy(() => import('../features/progress/Progress').then((m) => ({ default: m.Progress })));
+const QuestBoard = lazy(() => import('../features/quests/QuestBoard').then((m) => ({ default: m.QuestBoard })));
+const CalendarView = lazy(() => import('../features/culture/Calendar').then((m) => ({ default: m.CalendarView })));
+const CultureShelf = lazy(() => import('../features/culture/CultureShelf').then((m) => ({ default: m.CultureShelf })));
+const MockExam = lazy(() => import('../features/exam/MockExam').then((m) => ({ default: m.MockExam })));
+const Settings = lazy(() => import('../features/settings/Settings').then((m) => ({ default: m.Settings })));
+const AiSettings = lazy(() => import('../features/settings/AiSettings').then((m) => ({ default: m.AiSettings })));
+const NetworkLog = lazy(() => import('../features/settings/NetworkLog').then((m) => ({ default: m.NetworkLog })));
+const PracticeList = lazy(() => import('../features/write/WriteList').then((m) => ({ default: m.PracticeList })));
+const WritingCoach = lazy(() => import('../features/write/WritingCoach').then((m) => ({ default: m.WritingCoach })));
+const Conversation = lazy(() => import('../features/talk/Conversation').then((m) => ({ default: m.Conversation })));
+const SttCheck = lazy(() => import('../features/speech/SttCheck').then((m) => ({ default: m.SttCheck })));
+const ReaderList = lazy(() => import('../features/reader/ReaderList').then((m) => ({ default: m.ReaderList })));
+const Reader = lazy(() => import('../features/reader/Reader').then((m) => ({ default: m.Reader })));
+const CaptureInbox = lazy(() => import('../features/capture/CaptureInbox').then((m) => ({ default: m.CaptureInbox })));
+const Listening = lazy(() => import('../features/listen/Listening').then((m) => ({ default: m.Listening })));
+const Dictation = lazy(() => import('../features/listen/Dictation').then((m) => ({ default: m.Dictation })));
+const Shadowing = lazy(() => import('../features/listen/Shadowing').then((m) => ({ default: m.Shadowing })));
 
 export function App({ services, nav, initialUiLang }: { services: Services; nav: Nav; initialUiLang: string | null }) {
   return (
@@ -53,6 +55,16 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
     const stored = profile.profile?.uiLang;
     if (stored) setUiLang(stored);
   }, [profile.profile?.uiLang]);
+  // a UI language other than the preloaded one (e.g. the stored profile's) loads its catalog, then re-renders
+  const [, setCatalogTick] = useState(0);
+  useEffect(() => {
+    if (s.services.catalogs[uiLang]) return;
+    let live = true;
+    void s.services.loadCatalog(uiLang).then(() => live && setCatalogTick((n) => n + 1));
+    return () => {
+      live = false;
+    };
+  }, [uiLang, s.services]);
   const i18n = useMemo(
     () => ({
       lang: uiLang,
@@ -72,6 +84,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
     void (async () => {
       for (const lang of langKey.split(',').filter(Boolean)) {
         const e = s.services.packs.find((p) => p.pack.manifest.lang === lang);
+        await s.services.clips.prepare?.(lang); // clip list with the content: `has` is ready on every screen
         if (e) await s.services.runner.ensureContent(lang, e.contentVersion, async () => (await e.loadContent()) as { units: ContentUnitRow[]; contexts: ContentContextRow[] });
       }
       if (live) setContentReady(true);
@@ -129,7 +142,9 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
     <I18nContext.Provider value={i18n}>
       <ProfileContext.Provider value={profile}>
         <WorldProvider {...(routeLang ? { routeLang } : {})} neutralRoute={neutralRoute} announce={announce}>
-          <div lang={uiLang}>{screen}</div>
+          <div lang={uiLang}>
+            <Suspense fallback={<p>{i18n.t('common.loading')}</p>}>{screen}</Suspense>
+          </div>
         </WorldProvider>
       </ProfileContext.Provider>
     </I18nContext.Provider>

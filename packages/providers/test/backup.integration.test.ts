@@ -45,7 +45,7 @@ describe('backup round trip', () => {
     const b = await DexieRepos.open(deps);
     const parsed = await parseBundle(text, sha);
     if (!parsed.ok) throw new Error(parsed.error);
-    expect(new BackupService(b, sched, sha, clock, '0.1.0').preview(parsed.bundle).langs[0]!.events).toBe(4);
+    expect((await new BackupService(b, sched, sha, clock, '0.1.0').preview(parsed.bundle)).langs[0]!.events).toBe(4);
     await new BackupService(b, sched, sha, clock, '0.1.0').import(parsed.bundle);
     const lb = await b.lang('xx');
     expect(await lb.listEvents('p1')).toEqual(beforeEvents);

@@ -1,6 +1,6 @@
-import { readerZh } from './reader';
-import { worldsZh } from './worlds';
-import { aiZh } from './ai';
+import { readerZh } from './reader.zh';
+import { worldsZh } from './worlds.zh';
+import { aiZh } from './ai.zh';
 import type { MessageKey } from './en';
 
 export const zh: Record<MessageKey, string> = {

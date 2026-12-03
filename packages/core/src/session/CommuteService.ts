@@ -87,7 +87,7 @@ export class CommuteService {
   }
 
   /** §12 recap: the episode's drilled items, once each, in first-heard order. */
-  recapItems(ep: Episode): RecapItem[] {
+  async recapItems(ep: Episode): Promise<RecapItem[]> {
     const seen = new Set<string>();
     const out: RecapItem[] = [];
     for (const c of ep.plan.chapters) {

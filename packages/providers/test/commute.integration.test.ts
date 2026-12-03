@@ -90,7 +90,7 @@ describe('CommuteService (§12, M2b)', () => {
   it('recap: knew → Hard 0.6, not yet → again, untouched → no event; drilled items listed once', async () => {
     const { svc, repo } = await setup(() => 3);
     const ep = await svc.plan({ profileId: 'p1', lang: LANG, minutes: 10, ctx: 'transit-audio', cadence: 'normal', floor });
-    const items = svc.recapItems(ep);
+    const items = await svc.recapItems(ep);
     expect(new Set(items.map((i) => `${i.unitId}|${i.facet}`)).size).toBe(items.length);
     t += 3_600_000;
     await svc.recap({ episode: ep, choices: [{ item: items[0]!, choice: 'knew' }, { item: items[1]!, choice: 'notYet' }, { item: items[2]!, choice: undefined }], profile: 'grow' });

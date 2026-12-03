@@ -98,7 +98,7 @@ export class ReaderService {
   }
 
   /** Drops cached coverage (after a session changed cards). */
-  invalidate(): void {
+  async invalidate(): Promise<void> {
     this.cache.clear();
   }
 

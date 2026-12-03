@@ -101,6 +101,8 @@ export interface PlayOpts {
   onEnded?(): void;
 }
 export interface ClipPlayer {
+  /** Loads the pack's clip list (once); `has` answers for that pack only after it resolved. */
+  prepare?(lang: string): Promise<void>;
   has(lang: string, clipHash: string): boolean;
   /** Resolves false when the clip is missing or the platform refused to play. */
   play(lang: string, clipHash: string, opts?: PlayOpts): Promise<boolean>;
