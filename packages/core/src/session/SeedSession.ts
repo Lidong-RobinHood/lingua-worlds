@@ -97,9 +97,9 @@ export interface RecallTask {
 }
 
 /** W facet → typed cloze of the target span; R facet → meaning recall in the first support language. */
-export function buildRecallTask(u: SeedUnit, facet: FacetCode, ctx: ContentContextRow, supportLangs: string[]): RecallTask {
+export function buildRecallTask(u: SeedUnit, facet: FacetCode, ctx: ContentContextRow, supportLangs: string[], preferredCueLang?: string): RecallTask {
   const span = (ctx.json as { targetSpan?: [number, number] } | null)?.targetSpan ?? [0, ctx.text.length];
-  const cueLang = supportLangs.find((l) => ctx.gloss[l]) ?? Object.keys(ctx.gloss)[0] ?? '';
+  const cueLang = (preferredCueLang && ctx.gloss[preferredCueLang] ? preferredCueLang : undefined) ?? supportLangs.find((l) => ctx.gloss[l]) ?? Object.keys(ctx.gloss)[0] ?? '';
   const base = { unitId: u.id, facet, contextId: ctx.id, text: ctx.text, cue: ctx.gloss[cueLang] ?? '', cueLang, situation: ctx.situation, unreviewed: ctx.review !== 'approved', ...(ctx.audio ? { clipHash: ctx.audio.clipHash } : {}) };
   if (facet === 'W') return { ...base, taskType: 'seed-cloze', blank: span, expected: [ctx.text.slice(span[0], span[1])], checkWith: 'pack' };
   const glossLang = supportLangs.find((l) => u.glosses?.[l]) ?? cueLang;

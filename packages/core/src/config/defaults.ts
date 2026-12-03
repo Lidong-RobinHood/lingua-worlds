@@ -21,6 +21,7 @@ export const OVERDUE_GUARANTEE_DAYS = 3;
 export const ROTATION_RECENT_K = 3;
 export const PRODUCTION_ADJACENT_AFTER = 2;
 export const REGISTER_TRAP_PROB = 0.05;
+export const CUE_ROTATION_BONUS = 0.3;
 
 export const EST_SEC: Record<FacetCode, number> = { R: 8, L: 10, W: 20, S: 15, D: 10, V: 15, A: 6, C: 25, P: 30, H: 25 };
 

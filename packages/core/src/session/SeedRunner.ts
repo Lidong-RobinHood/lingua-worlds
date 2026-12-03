@@ -13,6 +13,7 @@ import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, leakedUnits } from '../scheduler/SiblingService';
 import { rotateContext } from '../engine/ContextRotator';
+import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
 import {
   buildRecallTask,
@@ -87,6 +88,7 @@ interface TaskCtx {
   repo: LangRepo;
   profileId: string;
   supportLangs: string[];
+  cueLangs: string[];
   rng: Rng;
   slang: 'off' | 'recognition' | 'on';
   events: ReviewEvent[];
@@ -147,7 +149,9 @@ export class SeedRunner {
     const steps: SessionStep[] = [];
     const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === args.lang);
     const events = await repo.listEvents(args.profileId);
-    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, rng: this.rng.fork('ctx'), slang: pl?.slang ?? 'recognition', events, cards };
+    const prof = await this.repos.core.getProfile(args.profileId);
+    const cueLangs = cueLanguages(args.supportLangs, prof?.repertoire.languages ?? []);
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: cueLangs.length ? cueLangs : args.supportLangs, rng: this.rng.fork('ctx'), slang: pl?.slang ?? 'recognition', events, cards };
     for (const c of plan.reviews) {
       const u = byId.get(c.unitId);
       const t = u && (await this.taskFor(tc, u, c.facet));
@@ -167,7 +171,11 @@ export class SeedRunner {
     const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
     const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
     const ctx = rotateContext({ unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, purpose: 'practice', slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng });
-    return ctx ? buildRecallTask(u, facet, ctx, tc.supportLangs) : undefined;
+    if (!ctx) return undefined;
+    // §26.6: rotate the cue language away from the unit's last cue (text mode only until paraphrases/pictures exist).
+    const lastEv = tc.events.filter((e) => e.unitId === u.id && e.cueLang).sort((a, b) => b.ts - a.ts)[0];
+    const cue = chooseCue({ langs: tc.cueLangs.filter((l) => ctx.gloss[l]), modes: ['text'], ...(lastEv?.cueLang ? { last: { lang: lastEv.cueLang, mode: 'text' as const } } : {}), rng: tc.rng });
+    return buildRecallTask(u, facet, ctx, tc.supportLangs, cue.lang || undefined);
   }
 
   /** Checks the answer with the pack (TL) or the gloss normaliser (meaning recall). */
