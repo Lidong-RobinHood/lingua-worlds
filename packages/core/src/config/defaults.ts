@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 1;
+export const ENGINE_PARAMS_VERSION = 2;
 
 export const DAY_START_HOUR = 4;
 

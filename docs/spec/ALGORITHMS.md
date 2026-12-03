@@ -93,6 +93,21 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `CAR_MIN_STABILITY_DAYS` | 7 | §9, §12 |
 | `IMMERSION_DIAL_DEFAULT` | from pack manifest (ja 3, fr 2, es 2) | §9 |
 | `CULTURE_NEW_PER_SESSION` / `PER_DAY` | 1 / 3 | §9 |
+| *Added in M4 (`ENGINE_PARAMS_VERSION` 2; values from the section texts unless marked ADR-0039)* | | |
+| `COVERAGE_KNOWN_R` / `COVERAGE_BANDS` / `COVERAGE_GRAMMAR_K` / `COVERAGE_GRAMMAR_SLACK` | 0.90 / `{comfort: 0.98, standard: 0.95, intensive: 0.90}` / 0.6 / 0.05 | §7 |
+| `ERROR_FOCUS_WINDOW_DAYS` / `ERROR_FOCUS_TOP` / `ERROR_RECURRENCE_PIECES` / `ERROR_FEEDBACK_MAX_CATEGORIES` | 28 / 3 / 3 / 3 | §13 |
+| `FORECAST_HORIZON_DAYS` / `FORECAST_PEAK_DAYS` / `FORECAST_PEAK_FACTOR` / `NEW_CARD_INTRO_REVIEWS` / `NEW_CARD_AGAIN_DEPTH` | 30 / 7 / 1.5 / 2 / 3 | §15 |
+| `AUDIT_SHARE` / `AUDIT_MIN` / `AUDIT_MAX` / `AUDIT_PER_SESSION` / `FALSE_FRIEND_AUDIT_WEIGHT` | 0.05 / 3 / 10 / 2 / 2.0 | §17 |
+| `AUDIT_AGE_DAYS` / `AUDIT_FRESH_CONTEXT_DAYS` / `AUDIT_RATE_WEEKS` | 30 / 30 / 12 | §17 |
+| `PLATEAU` | `{practisingShare 0.7, tagMinCount 3, topTags 3, masteredMinB 10, masteredDropShare 0.5, maxActions 2, stretchTarget 0.8, stretchDays 7}` | §18 |
+| `WHY_UNIT_KINDS` / `WHY_LEARNER_WEIGHT` | grammar, variant, pragmatics, chunk / `{self 0.3, ok/partial/wrong 1.0}` (ADR-0039) | §19 |
+| `PLACEMENT` | `{minutes [10,20,40], cellBudgetItems 4 (6 for global skill cells, ADR-0039), ancestorNearDist 3, ancestorKNear 0.85, ancestorKFar 0.75, seedStabilityDays 10, descendantKCap 0.3, spotCheckFailures 2, knowThisK 0.85, reprobeEveryDays [28,42]}` | §6.4 |
+| `JUMP_AHEAD` / `CLEAN_RUN` / `YESNO_TEST` | `{items 10–15, pass 0.8, probationDays 14, cooldownDays 7}` / `{seconds 120, items 4–6, postponeDays 2}` / `{real 48, pseudo 12, every 28–35 d, maxFalseAlarm 0.25}` | §26 |
+| `EPISODE_MINUTES` / `MAX_BLOCKS` / `FLOOR_OVERHEAD_MIN` / `MIN_BLOCK_MINUTES` / `INTERFERENCE_COOLDOWN_HOURS` | `[10,15,20,30,45]` / per budget / per budget / 5 (2 in micro) / 4 | §10, §12 |
+| `ALLOCATOR_SCORE` / `PROFILE_WEIGHT` / `LANG_SWITCH_BUFFER_SEC` / `DEEP_*` | see `defaults.ts`; deep 30-min scaling in ADR-0039 | §10, §11 |
+| `REGISTER_VARIANT_NEW_SHARE` / `SLANG_PER_SESSION` / `REGISTER_GATE_D_STABILITY_DAYS` | 0.15 / 2 / 7 | §20 |
+| `CALENDAR_WINDOW_DAYS` / `TRAIL_RUN` / `QUESTS_PER_WEEK` | `{before 7, after 3}` / `{windowDays 7, minDays 5}` / 3 | §21, §22 |
+| `TRANSFER_*` | see `defaults.ts`; `TRANSFER_MORPH_DIST` and `TRANSFER_PRON_WEIGHT` steps chosen in ADR-0039 | §23 |
 
 ---
 

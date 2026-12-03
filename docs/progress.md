@@ -111,3 +111,23 @@ Changes you can see:
   - Ruler uncertainty band and hours estimate (M4).
 
 **M2b — commute player (ALGORITHMS §12).** Home now has four audio choices under "Where are you?": transit · audio, walking, gym and car. Picking one switches the time choices to episode lengths of 10, 15, 20, 30 or 45 minutes, and Start opens the new audio episode screen. An episode is one playlist: a scene opener in the target language, practice items from your reviewed cards (you hear the sentence, a pause to answer, then the sentence again), a natural-speed moment at about 40 %, a culture item at about 70 %, and a goodbye scene. Weak items come back 20–60 seconds and 3–5 minutes after their first drill. Headset and lock-screen buttons work: "previous" during the answer pause means "not yet" (counted as Again) and replays the item; "next" skips (counted only as listening, never as "knew"); an item you just let play is also counted only as listening. The screen has big one-thumb buttons and a "Knew it" button (counted as Hard). In transit the pause says "Answer in your head"; elsewhere "Say it aloud". Car and gym only navigate (nothing is graded). Car shows a safety line and no text. When you next open the app, a short recap lists the drilled items with "knew / not yet" toggles; nothing is recorded unless you tap one. Audio evidence never counts towards mastery. To try it: after a few screen sessions, choose "walking", 10 min, Start, then "Start episode". The episode runs the drills straight from the example sentences at runtime, so no separate episode-script generator was needed for the seed slices.
+
+**M4 — engine completion, part 1: the remaining engine rules are built and tested (not yet visible in the app).** The engine now contains every non-parked rule from ALGORITHMS that was still missing:
+- §7: how much of a text you already know.
+- §13: an error bank that groups your mistakes and finds your top three problem areas.
+- §15: a new-item budget based on a 30-day forecast of your review load.
+- §17: weekly audits of mastered items. A failed audit takes the mastery away again.
+- §18: a plateau detector that suggests a new challenge only when you practise enough and still stall.
+- §19: "Why?" questions that never schedule anything.
+- §6.4: full placement in 10, 20 or 40 minutes.
+- §26.2: a jump-ahead challenge with a two-week probation.
+- §26.3: a two-minute "clean run" of earlier items.
+- §26.7: a yes/no vocabulary-size check with made-up words, so guessing is caught.
+- §10: the full time allocator across languages and contexts. Two study languages that interfere are never mixed, plus a 4-hour cooldown.
+- §11: the 30-, 45- and 60-minute deep-session template.
+- §20: register rules.
+- §21: a culture calendar engine.
+- §22: a practice trail (counted days, no streak loss), collectibles and weekly quests.
+- §23: the transfer engine, which uses the languages you already know to speed up, warn or explain.
+
+About 210 new unit and property tests cover these rules, including the Spanish placement proof. Where the spec was silent or contradicted itself, ADR-0039 lists what the code does (proposed, waiting for your review). The engine parameter version is now 2, and the new parameters are listed in ALGORITHMS §0. Next: connect these rules to the app screens.
