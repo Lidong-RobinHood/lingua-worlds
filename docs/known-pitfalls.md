@@ -24,3 +24,6 @@ The spec expects it to be unavailable. The M0 owner report says it passed, but t
 
 ### ts-fsrs 5.4.2: fuzz can exceed `maximum_interval` (found M1)
 With `enable_fuzz: true`, a property test produced `scheduled_days` 367 although `maximum_interval` was 365. `SchedulerService.apply` clamps `scheduledDays` to `MAX_INTERVAL_DAYS` and moves `due` to `now + max days`. The property test (TEST_PLAN §4.1 #3) guards it; re-check when ts-fsrs is upgraded.
+
+## Playwright WebKit: reload while offline fails (found 3 Dec 2026, CI)
+`context.setOffline(true)` followed by `page.reload()` in Playwright's WebKit (iPhone profile) throws "WebKit encountered an internal error", even though the service worker is active. Chromium reloads from the service worker as expected. E11 therefore runs on Chromium only in CI; offline use on a real iPhone (installed PWA, airplane mode) stays on the M2a on-device checklist.

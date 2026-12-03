@@ -1,5 +1,5 @@
 // UI_SPEC §3.2, M1 subset: screen contexts, 2 / 5 min, one study language, plan line, Start; trial packs apart.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pills, Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -27,11 +27,12 @@ export function Home() {
   const trial = langs.filter((l) => l.enabled && l.role === 'trial');
   const [prefs, setPrefs] = useState<HomePrefs>({ context: 'home', minutes: 5 });
   const [estMin, setEstMin] = useState<number | undefined>();
+  const touched = useRef(false);
   const lang = study.find((l) => l.lang === prefs.lang)?.lang ?? study[0]?.lang;
 
   useEffect(() => {
     if (!profile) return;
-    void s.repos.core.getSetting<HomePrefs>(profile.id, 'home').then((p) => p && setPrefs(p));
+    void s.repos.core.getSetting<HomePrefs>(profile.id, 'home').then((p) => p && !touched.current && setPrefs(p));
   }, [s, profile]);
 
   useEffect(() => {
@@ -47,9 +48,14 @@ export function Home() {
   }, [s, profile, langs, lang, prefs.minutes]);
 
   if (!profile) return null;
-  const save = (p: HomePrefs) => {
-    setPrefs(p);
-    void s.repos.core.putSetting({ profileId: profile.id, key: 'home', value: p, updatedAt: s.clock.now().getTime() });
+  // functional update: quick taps in a row each build on the latest choice (a stale copy lost the language on WebKit)
+  const save = (patch: Partial<HomePrefs>) => {
+    touched.current = true;
+    setPrefs((prev) => {
+      const next = { ...prev, ...patch };
+      void s.repos.core.putSetting({ profileId: profile.id, key: 'home', value: next, updatedAt: s.clock.now().getTime() });
+      return next;
+    });
   };
   const start = (l: string) => nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
   const packName = (l: string) => s.packs.find((p) => p.pack.manifest.lang === l)?.pack.manifest;
@@ -72,10 +78,10 @@ export function Home() {
       }
     >
       <h2>{t('home.where')}</h2>
-      <Pills<(typeof CONTEXTS)[number]> label={t('home.where')} options={CONTEXTS} value={prefs.context} onChange={(context) => save({ ...prefs, context })} render={(c) => t(`home.ctx.${c}`)} />
+      <Pills<(typeof CONTEXTS)[number]> label={t('home.where')} options={CONTEXTS} value={prefs.context} onChange={(context) => save({ context })} render={(c) => t(`home.ctx.${c}`)} />
       <h2>{t('home.time')}</h2>
-      <Pills label={t('home.time')} options={MINUTES} value={prefs.minutes} onChange={(minutes) => save({ ...prefs, minutes })} render={(n) => t('home.min', { n })} />
-      <Pills<(typeof SOUND)[number]> label={t('home.sound')} options={SOUND} value={prefs.sound ?? 'on'} onChange={(sound) => save({ ...prefs, sound })} render={(v) => t(`home.sound.${v}`)} />
+      <Pills label={t('home.time')} options={MINUTES} value={prefs.minutes} onChange={(minutes) => save({ minutes })} render={(n) => t('home.min', { n })} />
+      <Pills<(typeof SOUND)[number]> label={t('home.sound')} options={SOUND} value={prefs.sound ?? 'on'} onChange={(sound) => save({ sound })} render={(v) => t(`home.sound.${v}`)} />
       {study.length > 1 && (
         <>
           <h2>{t('home.lang')}</h2>
@@ -83,7 +89,7 @@ export function Home() {
             label={t('home.lang')}
             options={study.map((l) => l.lang)}
             value={lang}
-            onChange={(l) => save({ ...prefs, lang: l })}
+            onChange={(l) => save({ lang: l })}
             render={(l) => packName(l)?.displayName.native ?? l}
           />
         </>

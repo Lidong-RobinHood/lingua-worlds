@@ -77,10 +77,19 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
 /** Answers the current recall card correctly by reading its context from lang-<id> (target span). */
 export async function correctAnswer(page: Page, lang: string, testId = 'recall'): Promise<string> {
   const card = page.getByTestId(testId);
-  const ctxId = await card.getAttribute('data-context');
-  const check = await card.getAttribute('data-check');
   const rows = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_contexts')) as { id: string; text: string; unitIds: string[]; json: { targetSpan?: [number, number] } }[];
-  const ctx = rows.find((r) => r.id === ctxId)!;
+  // the card can re-render between screens (seen on WebKit): read until its context id names a stored context
+  let ctxId: string | null = null;
+  let check: string | null = null;
+  for (let k = 0; k < 50; k++) {
+    await card.waitFor();
+    ctxId = await card.getAttribute('data-context');
+    check = await card.getAttribute('data-check');
+    if (rows.some((r) => r.id === ctxId)) break;
+    await page.waitForTimeout(100);
+  }
+  const ctx = rows.find((r) => r.id === ctxId);
+  if (!ctx) throw new Error(`no stored context for card context ${String(ctxId)}`);
   if (check === 'pack') {
     const [a, b] = ctx.json.targetSpan ?? [0, ctx.text.length];
     return ctx.text.slice(a, b);
