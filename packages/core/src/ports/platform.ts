@@ -1,0 +1,114 @@
+// ARCHITECTURE §7 platform ports. Implemented in packages/providers.
+import type { AbortSignalLike, BlobLike, FileLike } from './binary';
+
+export interface Clock {
+  now(): Date;
+  /** "YYYY-MM-DD" of the local day, with the day starting at DAY_START_HOUR. */
+  localDayKey(d: Date): string;
+}
+
+/** Seeded, deterministic in tests. */
+export interface Rng {
+  next(): number; // [0, 1)
+  fork(label: string): Rng;
+}
+
+export interface HttpRequest {
+  url: string;
+  method: 'GET' | 'POST';
+  headers?: Record<string, string>;
+  body?: string | BlobLike;
+  signal?: AbortSignalLike;
+  /** Why the request is made; shown in Settings → Privacy → Network log. */
+  purpose: string;
+  providerId?: string;
+}
+export interface HttpResponse {
+  status: number;
+  ok: boolean;
+  headers: Record<string, string>;
+  text(): Promise<string>;
+  json<T = unknown>(): Promise<T>;
+  blob(): Promise<BlobLike>;
+}
+/** The ONLY network path. Every call appends to the local request log. */
+export interface Http {
+  request(req: HttpRequest): Promise<HttpResponse>;
+}
+
+export interface KeyVault {
+  get(providerId: string): Promise<string | undefined>;
+  set(providerId: string, key: string): Promise<void>;
+  remove(providerId: string): Promise<void>;
+  lock(): Promise<void>;
+  unlock(passphrase?: string): Promise<boolean>;
+  isPassphraseProtected(): Promise<boolean>;
+}
+
+export interface StoragePersistence {
+  persist(): Promise<boolean>;
+  persisted(): Promise<boolean>;
+  estimate(): Promise<{ usage: number; quota: number }>;
+}
+
+export interface FilePort {
+  saveFile(name: string, data: BlobLike): Promise<'saved' | 'shared' | 'cancelled'>;
+  pickFile(accept: string[]): Promise<FileLike | null>;
+  share?(data: { text?: string; files?: FileLike[] }): Promise<boolean>;
+}
+
+export interface LocaleRegion {
+  uiLanguages(): string[];
+  region(): string | undefined;
+  timeZone(): string;
+  hemisphere(): 'N' | 'S';
+}
+
+export interface Recorder {
+  start(opts?: { maxMs?: number }): Promise<void>;
+  stop(): Promise<BlobLike>;
+  isAvailable(): Promise<boolean>;
+}
+
+export interface WakeLock {
+  acquire(): Promise<void>;
+  release(): Promise<void>;
+}
+
+/** Minimal pack manifest view used by PackStore (full shape: LANGUAGE_PACK_SPEC §2). */
+export interface PackIndex {
+  id: string;
+  lang: string;
+  version: string;
+  contentHash: string;
+  shards: { id: string; path: string; bytes: number }[];
+}
+
+export interface PackStore {
+  manifest(lang: string): Promise<PackIndex | null>;
+  installShard(lang: string, shardId: string, onProgress?: (p: number) => void): Promise<void>;
+  isInstalled(lang: string, shardId: string): Promise<boolean>;
+  getJson<T>(lang: string, path: string): Promise<T>;
+  getAudio(lang: string, clipHash: string): Promise<BlobLike | null>;
+}
+
+export interface EpisodeChapterAction {
+  action: 'next' | 'previous';
+  chapterIndex: number;
+  atSec: number;
+}
+export interface RenderedEpisode {
+  id: string;
+  entries: { url: string; durSec: number; chapter: number }[];
+  chapters: { title: string; subtitle?: string }[];
+}
+export interface EpisodePlayer {
+  load(ep: RenderedEpisode): Promise<void>;
+  play(): Promise<void>;
+  pause(): void;
+  seek(sec: number): void;
+  onChapterAction(cb: (a: EpisodeChapterAction) => void): void;
+  onPosition(cb: (sec: number) => void): void;
+  onEnded(cb: () => void): void;
+  strategy: 'playlist' | 'single-file'; // ADR-0016: playlist
+}

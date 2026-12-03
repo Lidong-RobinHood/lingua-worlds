@@ -1,0 +1,246 @@
+// DATA_MODEL §2–§3 row types: the single source for Dexie and the backup schemas.
+import type {
+  CardStatus,
+  FacetCode,
+  FsrsState,
+  KnownLevel,
+  Mode,
+  PackRole,
+  PickerContext,
+  Profile,
+} from './enums';
+
+export interface KnownLanguage {
+  lang: string;
+  level: KnownLevel;
+  scripts?: string[];
+  skills?: Partial<Record<'reading' | 'listening' | 'speaking' | 'writing', 'native' | 'strong' | 'medium' | 'weak'>>;
+  source: 'self' | 'pack';
+  acquisition: 'native' | 'learned';
+  lastActiveAt?: number;
+}
+export interface LanguageBackground {
+  languages: KnownLanguage[];
+}
+
+interface Mutable {
+  updatedAt: number;
+  deletedAt?: number;
+}
+
+// ---------------------------------------------------------------- core DB
+export interface MetaRow {
+  key: 'deviceId' | 'schemaVersion' | 'firstRunAt' | 'persistGranted' | 'lastBackupAt' | 'activeProfileId';
+  value: unknown;
+}
+
+export interface ProfileRow extends Mutable {
+  id: string;
+  displayName: string;
+  repertoire: LanguageBackground;
+  supportLangs: string[];
+  uiLang: string;
+  goals: string[];
+  contexts: PickerContext[];
+  defaultMinutes: number;
+  createdAt: number;
+}
+
+export interface ProfileLangRow extends Mutable {
+  profileId: string;
+  lang: string;
+  enabled: boolean;
+  role: PackRole;
+  profile: Profile;
+  selfRatedLevel?: string;
+  lexemeEntry: 'read' | 'listen';
+  targetD: number;
+  targetLabel?: string;
+  deadline?: number;
+  weeklyMinutesTarget: number;
+  strandTargets: { input: number; output: number; language: number; fluency: number };
+  immersionDial: 1 | 2 | 3 | 4;
+  slang: 'off' | 'recognition' | 'on';
+  furigana: 'always' | 'tap' | 'never' | 'auto-known';
+  accentStrictness: 'strict' | 'lenient';
+  worldTheme: string;
+  mascotId: string;
+  calendarRegion?: string;
+  contrastModules: string[];
+  transferProfile?: unknown; // ALGORITHMS §23 (M4)
+  placement: 'none' | 'running' | 'done';
+  startedAt: number;
+}
+
+export interface SettingRow {
+  profileId: string;
+  key: string;
+  value: unknown;
+  updatedAt: number;
+}
+
+export interface BlockSummary {
+  id: string;
+  kind: string;
+  lang?: string;
+  minutes: number;
+  items: number;
+}
+
+export type FloorSlot = 'voiceFirst' | 'scene' | 'natural' | 'culture' | 'output';
+export interface FloorReport {
+  slots: Partial<Record<FloorSlot, string>>;
+  voiceFirst: 'audio' | 'text-fallback';
+  naturalSource: 'tts' | 'human' | 'pd-recording' | 'text';
+  output: 'verified' | 'prompted';
+}
+
+export interface SessionRow {
+  id: string;
+  profileId: string;
+  dayKey: string;
+  startedAt: number;
+  endedAt?: number;
+  plannedMinutes: number;
+  actualMinutes: number;
+  context: PickerContext;
+  mode: Mode;
+  langs: string[];
+  explicitLang?: string;
+  soundOff: boolean;
+  blocks: BlockSummary[];
+  floor?: FloorReport; // enforced from M2a
+  explanation: string[];
+  completed: boolean;
+  endedEarly: boolean;
+  engineParamsVersion?: number;
+}
+
+export interface RequestLogRow {
+  seq?: number;
+  ts: number;
+  providerId?: string;
+  purpose: string;
+  origin: string;
+  method: string;
+  bytesOut: number;
+  status: number | 'error';
+}
+
+export interface AppErrorRow {
+  seq?: number;
+  ts: number;
+  where: string;
+  message: string;
+  stack?: string;
+}
+
+export interface BackupMetaRow {
+  id: string;
+  ts: number;
+  kind: 'file' | 'gist';
+  bytes: number;
+  includedSecrets: boolean;
+}
+
+export interface SecretRow {
+  profileId: string;
+  providerId: string;
+  ciphertext: ArrayBuffer;
+  iv: Uint8Array;
+  keyRef: 'device' | 'passphrase';
+  salt?: Uint8Array;
+  createdAt: number;
+}
+
+export interface PackInstalledRow {
+  lang: string;
+  shardId: string;
+  version: string;
+  contentHash: string;
+  bytes: number;
+  installedAt: number;
+}
+
+// ---------------------------------------------------------------- language DBs
+export interface CardRow {
+  profileId: string;
+  unitId: string;
+  facet: FacetCode;
+  status: CardStatus;
+  state: FsrsState;
+  due: number;
+  stability: number;
+  difficulty: number;
+  elapsedDays: number;
+  scheduledDays: number;
+  reps: number;
+  lapses: number;
+  learningSteps: number;
+  lastReview?: number;
+  introducedAt?: number;
+  unlockedAt?: number;
+  buriedUntilDay?: string;
+  parkedUntil?: number;
+  seededBy?: 'probe' | 'placement' | 'transfer' | 'challenge';
+  probationUntil?: number;
+  schedulerVersion: string;
+  paramsGroup: string;
+  lapseRescueOffered: number;
+  updatedAt: number;
+}
+
+export interface CardSnapshot {
+  state: FsrsState;
+  due: number;
+  stability: number;
+  difficulty: number;
+  reps: number;
+  lapses: number;
+}
+
+export interface ContextSeenRow {
+  profileId: string;
+  unitId: string;
+  contextId: string;
+  facet: FacetCode;
+  lastShownAt: number;
+  count: number;
+  lastResult: 'ok' | 'fail';
+}
+
+export interface HiddenItemRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  targetType: 'sentence' | 'capsule' | 'hook' | 'audio' | 'gloss';
+  targetId: string;
+}
+
+/** c_units row: content, replaced on pack upgrade. */
+export interface ContentUnitRow {
+  id: string;
+  kind: string;
+  difficulty: number;
+  clusterId?: string;
+  variantGroupId?: string;
+  lemmaKey?: string;
+  register?: string;
+  json: unknown;
+}
+
+/** c_contexts row (DATA_MODEL §3.1). */
+export interface ContentContextRow {
+  id: string;
+  unitIds: string[];
+  heldOutFor?: string[];
+  text: string;
+  register: string;
+  situation: string;
+  medium: 'speech' | 'chat' | 'email' | 'story' | 'news';
+  heldOut: boolean;
+  audio?: { clipHash: string; durMs: number; naturalClipHash?: string };
+  gloss: Record<string, string>;
+  review: 'approved' | 'unreviewed';
+  json: unknown;
+}

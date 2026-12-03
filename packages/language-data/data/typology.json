@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "note": "Typology for any language a learner may know (LANGUAGE_PACK_SPEC §8.1). Values from the spec examples. Data only: no code path names a language.",
+  "scriptReaders": [
+    { "script": "Hans", "reads": ["Hani"], "transfers": ["meaning", "form"], "note": "simplified-Chinese readers read kanji for meaning (forms partly differ)" },
+    { "script": "Hant", "reads": ["Hani"], "transfers": ["meaning", "form"], "note": "traditional-Chinese readers read kanji for meaning (forms close to kyujitai)" }
+  ],
+  "languages": [
+    { "lang": "ja", "family": "Japonic", "scripts": [{ "id": "Hira", "name": "hiragana" }, { "id": "Kana", "name": "katakana" }, { "id": "Hani", "name": "kanji" }],
+      "borrowedScripts": [{ "targetScript": "Hani", "sourceScript": "Hani", "transfers": ["meaning", "form"], "note": "readings (on/kun) do not transfer; shinjitai vs simplified forms differ" }],
+      "wordOrder": "SOV", "morphology": "agglutinative", "prosody": ["pitch-accent", "mora-timed"], "gender": "none", "honorifics": "grammaticalised",
+      "articles": "none", "caseMarking": "particles", "proDrop": true, "cognateFamilies": ["Sino-xenic", "English-loans"] },
+    { "lang": "fr", "family": "Indo-European", "branch": "Romance", "scripts": [{ "id": "Latn", "name": "Latin" }], "borrowedScripts": [],
+      "wordOrder": "SVO", "morphology": "fusional", "prosody": ["stress", "syllable-timed"], "gender": "m-f", "honorifics": "T-V",
+      "articles": "def+indef", "caseMarking": "none", "proDrop": false, "cognateFamilies": ["Latin", "Greek", "Germanic"] },
+    { "lang": "es", "family": "Indo-European", "branch": "Romance", "scripts": [{ "id": "Latn", "name": "Latin" }], "borrowedScripts": [],
+      "wordOrder": "SVO", "morphology": "fusional", "prosody": ["stress", "syllable-timed"], "gender": "m-f", "honorifics": "T-V",
+      "articles": "def+indef", "caseMarking": "none", "proDrop": true, "cognateFamilies": ["Latin", "Greek", "Arabic"] },
+    { "lang": "zh", "family": "Sino-Tibetan", "branch": "Sinitic", "scripts": [{ "id": "Hans", "name": "simplified" }, { "id": "Hant", "name": "traditional" }], "borrowedScripts": [],
+      "wordOrder": "SVO", "morphology": "isolating", "prosody": ["tone", "syllable-timed"], "gender": "none", "honorifics": "none",
+      "articles": "none", "caseMarking": "none", "proDrop": true, "cognateFamilies": ["Sino-xenic"] },
+    { "lang": "de", "family": "Indo-European", "branch": "Germanic", "scripts": [{ "id": "Latn", "name": "Latin" }], "borrowedScripts": [],
+      "wordOrder": "V2", "morphology": "fusional", "prosody": ["stress", "stress-timed"], "gender": "m-f-n", "honorifics": "T-V",
+      "articles": "def+indef", "caseMarking": "inflectional", "proDrop": false, "cognateFamilies": ["Germanic", "Latin", "Greek"] },
+    { "lang": "en", "family": "Indo-European", "branch": "Germanic", "scripts": [{ "id": "Latn", "name": "Latin" }], "borrowedScripts": [],
+      "wordOrder": "SVO", "morphology": "fusional", "prosody": ["stress", "stress-timed"], "gender": "none", "honorifics": "none",
+      "articles": "def+indef", "caseMarking": "none", "proDrop": false, "cognateFamilies": ["Germanic", "Latin", "Greek"] }
+  ]
+}
