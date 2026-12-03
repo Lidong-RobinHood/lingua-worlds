@@ -4,7 +4,7 @@
 - **VOICEVOX:四国めたん** — the Japanese sentence audio uses the VOICEVOX voice 四国めたん (Shikoku Metan, SSS LLC), under its voice terms (`assets/LICENSES/voice-shikoku-metan-terms.txt`).
 - **VOICEVOX** by Hiroshiba Kazuyuki — the free speech engine used to render the Japanese audio (`assets/LICENSES/voicevox-software-terms.txt`).
 - **Kokoro-82M** by hexgrad — Apache-2.0 (`assets/LICENSES/kokoro-82m.txt`). The French sentence audio uses the voice `ff_siwis`, trained on the **SIWIS French Speech Synthesis Database** (CC BY 4.0, `assets/LICENSES/cc-by-4.0.txt`).
-- Kokoro-82M was also used for the Spanish test clips of the M0 device spike (voice `ef_dora`), rendered with kokoro-onnx (MIT).
+- The Spanish sentence audio uses the Kokoro-82M voice `ef_dora` (Apache-2.0); it was also used for the Spanish test clips of the M0 device spike. Rendered with kokoro-onnx (MIT).
 
 ## Art
 - Spike icon (`spike/public/*.png`): own drawing, see `DESIGN_PROVENANCE.md`.

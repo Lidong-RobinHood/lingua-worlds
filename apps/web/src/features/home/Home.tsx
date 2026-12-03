@@ -1,18 +1,24 @@
 // UI_SPEC §3.2, M1 subset: screen contexts, 2 / 5 min, one study language, plan line, Start; trial packs apart.
 import { useEffect, useRef, useState } from 'react';
+import { EPISODE_MINUTES } from '@lw/core';
 import { Pills, Screen } from '../../ui/components/Screen';
+import { RecapCard } from '../commute/RecapCard';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 
-const CONTEXTS = ['transit-screen', 'home', 'desk'] as const;
+const CONTEXTS = ['transit-screen', 'home', 'desk', 'transit-audio', 'walk', 'gym', 'car'] as const;
+/** §12: audio contexts open the commute player (episodes of 10–45 min). */
+const AUDIO_CONTEXTS: readonly string[] = ['transit-audio', 'walk', 'gym', 'car'];
 const MINUTES = [2, 5, 15] as const;
 const SOUND = ['on', 'off'] as const;
 
 interface HomePrefs {
   context: (typeof CONTEXTS)[number];
   minutes: number;
+  /** §12 episode length for the audio contexts. */
+  episode?: number;
   lang?: string;
   /** UI_SPEC §3.2: off → text-first session (floor fallback). */
   sound?: (typeof SOUND)[number];
@@ -29,6 +35,8 @@ export function Home() {
   const [estMin, setEstMin] = useState<number | undefined>();
   const touched = useRef(false);
   const lang = study.find((l) => l.lang === prefs.lang)?.lang ?? study[0]?.lang;
+  const audio = AUDIO_CONTEXTS.includes(prefs.context);
+  const episode = prefs.episode ?? 15;
 
   useEffect(() => {
     if (!profile) return;
@@ -57,7 +65,8 @@ export function Home() {
       return next;
     });
   };
-  const start = (l: string) => nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
+  const start = (l: string) =>
+    audio ? nav.go(`/commute?lang=${encodeURIComponent(l)}&minutes=${episode}&context=${prefs.context}`) : nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
   const packName = (l: string) => s.packs.find((p) => p.pack.manifest.lang === l)?.pack.manifest;
 
   return (
@@ -77,11 +86,19 @@ export function Home() {
         </div>
       }
     >
+      <RecapCard profileId={profile.id} profileFor={(l) => langs.find((x) => x.lang === l)?.profile} />
       <h2>{t('home.where')}</h2>
       <Pills<(typeof CONTEXTS)[number]> label={t('home.where')} options={CONTEXTS} value={prefs.context} onChange={(context) => save({ context })} render={(c) => t(`home.ctx.${c}`)} />
       <h2>{t('home.time')}</h2>
-      <Pills label={t('home.time')} options={MINUTES} value={prefs.minutes} onChange={(minutes) => save({ minutes })} render={(n) => t('home.min', { n })} />
-      <Pills<(typeof SOUND)[number]> label={t('home.sound')} options={SOUND} value={prefs.sound ?? 'on'} onChange={(sound) => save({ sound })} render={(v) => t(`home.sound.${v}`)} />
+      {audio ? (
+        <Pills label={t('home.time')} options={EPISODE_MINUTES} value={episode} onChange={(n) => save({ episode: n })} render={(n) => t('home.min', { n })} />
+      ) : (
+        <>
+          <Pills label={t('home.time')} options={MINUTES} value={prefs.minutes} onChange={(minutes) => save({ minutes })} render={(n) => t('home.min', { n })} />
+          <Pills<(typeof SOUND)[number]> label={t('home.sound')} options={SOUND} value={prefs.sound ?? 'on'} onChange={(sound) => save({ sound })} render={(v) => t(`home.sound.${v}`)} />
+        </>
+      )}
+      {audio && <p className="muted">{t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint')}</p>}
       {study.length > 1 && (
         <>
           <h2>{t('home.lang')}</h2>
@@ -98,11 +115,11 @@ export function Home() {
         <div className="card" aria-live="polite">
           <strong lang={packName(lang)?.bcp47}>{packName(lang)?.displayName.native}</strong>
           {packName(lang)?.tier === 'pilot' && <span className="badge"> {t('common.pilot')}</span>}
-          <p className="muted">{estMin === undefined ? t('common.loading') : estMin > 0 ? t('home.plan', { n: estMin }) : t('home.planNothing')}</p>
+          <p className="muted">{audio ? t('home.episode', { n: episode }) : estMin === undefined ? t('common.loading') : estMin > 0 ? t('home.plan', { n: estMin }) : t('home.planNothing')}</p>
         </div>
       )}
       {lang && (
-        <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => start(lang)} disabled={estMin === 0}>
+        <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => start(lang)} disabled={!audio && estMin === 0}>
           ▶ {t('home.start')}
         </button>
       )}

@@ -16,6 +16,7 @@ export interface VoiceDef {
 export const VOICES: Record<string, VoiceDef> = {
   ja: { engine: 'voicevox', voiceId: 'voicevox:2', voice: '2', engineVersion: 'voicevox-engine-0.26.2', credit: 'VOICEVOX:四国めたん' },
   fr: { engine: 'kokoro', voiceId: 'kokoro:ff_siwis', voice: 'ff_siwis', lang: 'fr-fr', engineVersion: 'kokoro-v1.0-onnx', credit: 'Kokoro-82M (hexgrad, Apache-2.0), voice ff_siwis trained on SIWIS (CC BY 4.0)' },
+  es: { engine: 'kokoro', voiceId: 'kokoro:ef_dora', voice: 'ef_dora', lang: 'es', engineVersion: 'kokoro-v1.0-onnx', credit: 'Spanish audio synthesised with Kokoro-82M by hexgrad (Apache-2.0), voice ef_dora' },
 };
 
 export const AUDIO_RATE = 1.0;

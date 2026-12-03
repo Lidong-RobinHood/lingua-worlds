@@ -100,6 +100,8 @@ export interface ClipPlayer {
   /** Resolves false when the clip is missing or the platform refused to play. */
   play(lang: string, clipHash: string): Promise<boolean>;
   stop(): void;
+  /** Playable URL of a bundled clip (the episode playlist uses it). */
+  url(lang: string, clipHash: string): string | undefined;
 }
 
 export interface EpisodeChapterAction {
@@ -121,4 +123,11 @@ export interface EpisodePlayer {
   onPosition(cb: (sec: number) => void): void;
   onEnded(cb: () => void): void;
   strategy: 'playlist' | 'single-file'; // ADR-0016: playlist
+  /** On-screen buttons take the same path as the headset (fires onChapterAction). */
+  chapterAction(action: 'next' | 'previous'): void;
+  seekChapter(chapterIndex: number): void;
+  currentChapter(): number;
+  position(): number;
+  duration(): number;
+  stop(): void;
 }

@@ -1,6 +1,6 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { BackupService, ClipPlayer, FloorContent, Clock, FilePort, LanguagePack, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
 import type { MessageKey } from '../i18n';
 
 export interface PackEntry {
@@ -27,6 +27,9 @@ export interface Services {
   clips: ClipPlayer;
   persistence: StoragePersistence;
   runner: SeedRunner;
+  /** §12 commute episodes (M2b). */
+  commute: CommuteService;
+  episodePlayer: EpisodePlayer;
   backup: BackupService;
   packs: PackEntry[];
   catalogs: Record<string, Record<MessageKey, string>>;

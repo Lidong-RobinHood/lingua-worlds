@@ -203,3 +203,20 @@ export function recapOutcome(choice: 'knew' | 'notYet' | undefined): { kind: 'se
   if (choice === 'notYet') return { kind: 'self_report', selfReport: 'again' };
   return undefined;
 }
+
+/** One playlist entry per segment (ADR-0016 playlist): a pack clip or a silence of `ms`. */
+export type EpisodeEntry = { kind: 'clip'; hash: string; durSec: number; chapter: number } | { kind: 'silence'; ms: number; durSec: number; chapter: number };
+export function episodeEntries(p: EpisodePlan): EpisodeEntry[] {
+  return p.chapters.flatMap((c, chapter) =>
+    c.segs.map((s): EpisodeEntry => ('clip' in s ? { kind: 'clip', hash: s.clip.hash, durSec: s.clip.durMs / 1000, chapter } : { kind: 'silence', ms: s.silenceMs, durSec: s.silenceMs / 1000, chapter })),
+  );
+}
+/** Chapter start times (s) for the player's position → chapter mapping. */
+export function chapterStarts(p: EpisodePlan): number[] {
+  let t = 0;
+  return p.chapters.map((c) => {
+    const s = t;
+    t += c.durMs / 1000;
+    return s;
+  });
+}

@@ -27,3 +27,9 @@ With `enable_fuzz: true`, a property test produced `scheduled_days` 367 although
 
 ## Playwright WebKit: reload while offline fails (found 3 Dec 2026, CI)
 `context.setOffline(true)` followed by `page.reload()` in Playwright's WebKit (iPhone profile) throws "WebKit encountered an internal error", even though the service worker is active. Chromium reloads from the service worker as expected. E11 therefore runs on Chromium only in CI; offline use on a real iPhone (installed PWA, airplane mode) stays on the M2a on-device checklist.
+
+### ffmpeg: `areverse` + linear `loudnorm` in one filter graph can hang (found 3 Dec 2026, build machine)
+While rendering the Spanish clips, the second loudnorm pass (`silenceremove,areverse,…,loudnorm=…:linear=true` plus `-ar 48000` and AAC) hung forever on some inputs (sleeping, no CPU). The same filters in two passes (trim to a WAV first, then loudnorm + `aresample`) finish at once. `render_audio.py` now trims in its own pass, passes `-nostdin`, and gives every ffmpeg call a 120 s timeout so a hang fails loudly.
+
+### Commute player on iPhone: `play()` must run in the tap's own task (M2b, to check on device)
+The commute player loads the playlist and calls `audio.play()` synchronously inside the "Start episode" tap (no `await` in between), on the one shared `<audio>` element. If a clip cannot be decoded, the player waits the clip's length and moves on (used by the Chromium tests, which cannot decode AAC). On-device check still open: locked screen, headset previous/next, car Bluetooth, 15- and 30-minute episodes.

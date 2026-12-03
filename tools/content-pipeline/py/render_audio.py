@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def run(args, **kw):
-    return subprocess.run(args, check=True, capture_output=True, text=True, **kw)
+    return subprocess.run(args, check=True, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120, **kw)
 
 
 def voicevox(text: str, style: str, wav: Path):
@@ -59,10 +59,13 @@ def kokoro(text: str, voice: str, lang: str, wav: Path):
 
 def post(wav: Path, out: Path) -> tuple[int, float]:
     trim = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.1,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.1,areverse"
-    probe = run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af", f"{trim},loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]).stderr
+    # trim in its own pass: ffmpeg 6 can hang when areverse and linear loudnorm share one graph (seen on es clips)
+    trimmed = wav.with_name("trimmed.wav")
+    run(["ffmpeg", "-hide_banner", "-nostdin", "-y", "-i", str(wav), "-af", trim, str(trimmed)])
+    probe = run(["ffmpeg", "-hide_banner", "-nostdin", "-i", str(trimmed), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]).stderr
     m = json.loads(probe[probe.rindex("{"): probe.rindex("}") + 1])
     ln = f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
-    run(["ffmpeg", "-hide_banner", "-y", "-i", str(wav), "-af", f"{trim},{ln}", "-ar", "48000", "-ac", "1", "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", str(out)])
+    run(["ffmpeg", "-hide_banner", "-nostdin", "-y", "-i", str(trimmed), "-af", f"{ln},aresample=48000", "-ac", "1", "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", str(out)])
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)]).stdout.strip())
     lufs = run(["ffmpeg", "-hide_banner", "-i", str(out), "-af", "ebur128", "-f", "null", "-"]).stderr
     integrated = float(lufs[lufs.rindex("I:"):].split()[1])

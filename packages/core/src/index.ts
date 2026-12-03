@@ -32,6 +32,7 @@ export * from './engine/EveningMorning';
 export * from './engine/MiniPlacement';
 export * from './engine/ProgressSummary';
 export * from './session/EpisodePlanner';
+export * from './session/CommuteService';
 export * from './backup/tables';
 export * from './backup/canonical';
 export * from './backup/bundle';

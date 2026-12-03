@@ -3,7 +3,7 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, WebClipPlayer, WebFilePort, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, sha256Hex, systemClock, systemRng, webHashNav } from '@lw/providers';
+import { DexieRepos, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, sha256Hex, systemClock, systemRng, webHashNav } from '@lw/providers';
 import { App } from './App';
 import { CLIP_URLS } from './audioUrls';
 import { compose } from './compose';
@@ -32,6 +32,7 @@ async function main() {
     sha: sha256Hex,
     files: new WebFilePort(),
     clips: new WebClipPlayer(CLIP_URLS),
+    episodePlayer: new WebEpisodePlayer(),
     persistence: new WebStoragePersistence(),
     deviceUiLangs: deviceUiLanguages(),
     deleteAll: () => deleteAllData(repos),

@@ -77,3 +77,10 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .accent-bar { flex-wrap: wrap; gap: var(--s-1); }
 .accent-key { min-width: 44px; min-height: 44px; border: var(--bw) solid var(--c-line); border-radius: var(--r-sm); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--t-lg); cursor: pointer; }
 .accent-key:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+/* commute player (§12): large one-thumb targets; the car screen shows only the safety line and big controls */
+.commute-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); }
+.btn-big { min-height: 72px; font-size: var(--t-lg); border-radius: var(--r-lg); padding: 0 var(--s-2); }
+.safety { border-left: 6px solid var(--c-accent); font-size: var(--t-lg); }
+.tl-line { font-size: var(--fs-reading); line-height: 1.7; }
+.recap-list { list-style: none; padding: 0; margin: 0; }
+.recap-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) 0; border-bottom: var(--bw) solid var(--c-line); }
