@@ -1,5 +1,5 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack, PackCalendar, PackFun, PackStorySeason } from '@lw/core';
+import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackStorySeason } from '@lw/core';
 import type { PackPdText } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
@@ -33,6 +33,13 @@ export const pack: LanguagePack = {
     load: async (seasonId) => {
       if (seasonId !== 'es.story.s1') throw new Error(`unknown story season ${seasonId}`);
       return (await import('../content/story/season-1.json')).default as PackStorySeason;
+    },
+  },
+  // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
+  library: {
+    load: async () => {
+      const [meta, grammar, words] = await Promise.all([import('../content/library/meta.json'), import('../content/library/grammar.json'), import('../content/library/words.json')]);
+      return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
     },
   },
   // §3 pdTexts (CONTENT_PIPELINE §6.2, ADR-0050 Proposed): own-words graded retellings of public-domain works, on demand

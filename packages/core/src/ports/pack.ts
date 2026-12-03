@@ -1,6 +1,7 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
 import type { FacetCode, RegisterValue } from '../model/enums';
 import type { WorldDefinition } from './world';
+import type { PackLibrary } from '../library/Library';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -207,6 +208,8 @@ export interface LanguagePack {
    * sentences into one running text (e.g. a space, or nothing for scripts written without spaces).
    */
   pdTexts?: { sentenceSeparator: string; load(): Promise<PackPdText[]> };
+  /** UI_SPEC §3.17a Library (ADR-0049 Proposed): build-time trimmed curriculum reference, loaded on demand (not bundled up front). */
+  library?: { load(): Promise<PackLibrary> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */

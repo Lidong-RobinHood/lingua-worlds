@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ReplayService, SchedulerService, SeedRunner, makeChecker, seededRng } from '@lw/core';
+import { ReplayService, SchedulerService, SeedRunner, makeChecker, piecesFit, seededRng } from '@lw/core';
 import type { Clock, FloorContent, ContentContextRow, ContentUnitRow, LanguagePack, NormaliseResult } from '@lw/core';
 import { DexieRepos } from '../src';
 import { freshIdb } from './helpers';
@@ -218,5 +218,90 @@ describe('SeedRunner on the ES fixture', () => {
     expect(after.summary.learning).toBe(new Set(steps.map((s) => s.task.unitId)).size);
     expect(after.summary.productive.mastered + after.summary.receptive.mastered).toBe(0);
     expect(after.rulers.reading.label).toMatch(/≈ A1|< /);
+  });
+
+  it('ADR-0047 word pieces: offered for new items on screen, never in audio contexts or with the setting off; a right build is Hard 0.5, not eligible', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(11));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    expect(steps.length).toBeGreaterThan(0);
+    for (const s of steps) {
+      // comfort cap: answers needing more than PIECES_MAX_NEEDED pieces stay typed
+      if (!piecesFit(s.task.expected[0] ?? '')) {
+        expect(s.pieces).toBeUndefined();
+        continue;
+      }
+      expect(s.pieces).toBeDefined();
+      expect(s.pieces!.options.length).toBeGreaterThanOrEqual(3);
+    }
+    expect(steps.some((s) => s.pieces)).toBe(true);
+    // deterministic for a seed
+    const repos2 = await DexieRepos.open(freshIdb());
+    const r2 = new SeedRunner(repos2, sched, clock, seededRng(11));
+    await r2.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    expect((await r2.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] })).steps.map((s) => s.pieces)).toEqual(steps.map((s) => s.pieces));
+    expect((await r2.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'], context: 'car' })).steps.every((s) => !s.pieces)).toBe(true);
+    await repos2.core.putSetting({ profileId: 'p1', key: 'offerPieces', value: false, updatedAt: t });
+    expect((await r2.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] })).steps.every((s) => !s.pieces)).toBe(true);
+
+    const s0 = steps.find((s) => s.pieces)!;
+    t += 20_000;
+    const ok = await r.submit({ step: s0, pack, profileId: 'p1', sessionId: 'sp1', profile: 'grow', response: s0.task.expected[0]!, confidence: 'sure', rtMs: 3000, hintsUsed: 0, format: 'pieces' });
+    expect(ok.check.correct).toBe(true);
+    expect(ok.event).toMatchObject({ taskFormat: 'pieces', rating: 2, evidenceWeight: 0.5, masteryEligible: false });
+    // a sure-but-wrong build is a misconception; its re-ask is offered pieces again (when it fits the comfort cap)
+    let s1 = s0;
+    let wrong: Awaited<ReturnType<typeof r.submit>> | undefined;
+    for (const cand of steps.filter((s) => s !== s0 && s.pieces)) {
+      t += 20_000;
+      const res = await r.submit({ step: cand, pack, profileId: 'p1', sessionId: 'sp1', profile: 'grow', response: 'zzz', confidence: 'sure', rtMs: 3000, hintsUsed: 0, format: 'pieces' });
+      expect(res.event).toMatchObject({ taskFormat: 'pieces', rating: 1, evidenceWeight: 1, misconception: true });
+      if (res.reask && piecesFit(res.reask.task.expected[0] ?? '')) {
+        s1 = cand;
+        wrong = res;
+        break;
+      }
+    }
+    expect(wrong?.reask?.pieces).toBeDefined();
+    const fixed = await r.override({ step: s1, result: wrong!, pack, sessionId: 'sp1', profile: 'grow' });
+    expect(fixed.event).toMatchObject({ taskFormat: 'pieces', rating: 2, masteryEligible: false });
+    // typing stays the default: a typed answer on a step with pieces is a normal typed recall
+    const s2 = steps.find((s) => s !== s0 && s !== s1);
+    if (s2) {
+      t += 20_000;
+      const typed = await r.submit({ step: s2, pack, profileId: 'p1', sessionId: 'sp1', profile: 'grow', response: s2.task.expected[0]!, confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+      expect(typed.event.taskFormat).toBe('typedShort');
+    }
+    // reviews: pieces only while stability < 2 days
+    const repo = await repos.lang(LANG);
+    const cards = await repo.listCards('p1');
+    t += 3 * 86_400_000;
+    const later = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    const reviews = later.steps.filter((x) => !x.intro && !x.audit);
+    expect(reviews.length).toBeGreaterThan(0);
+    for (const st of reviews) {
+      const c = cards.find((x) => x.unitId === st.task.unitId && x.facet === st.task.facet)!;
+      expect(!!st.pieces).toBe(c.stability < 2);
+    }
+  });
+
+  it('Library statuses: every course unit "new" before practice; after a session the same units as Progress are "learning"', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(11));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const before = await r.unitStatuses({ profileId: 'p1', lang: LANG });
+    expect(Object.keys(before).length).toBe(units.length);
+    expect(new Set(Object.values(before))).toEqual(new Set(['new']));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'sl', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const after = await r.unitStatuses({ profileId: 'p1', lang: LANG });
+    const learning = Object.entries(after).filter(([, v]) => v === 'learning').map(([k]) => k);
+    expect(new Set(learning)).toEqual(new Set(steps.map((s) => s.task.unitId)));
+    const prog = await r.progress({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
+    expect(prog.summary.learning).toBe(learning.length);
   });
 });

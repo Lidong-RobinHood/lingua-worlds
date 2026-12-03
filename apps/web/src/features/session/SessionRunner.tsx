@@ -14,6 +14,7 @@ import { FloorCard } from './FloorCards';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
+import { countAnswer, emptyStats } from './sessionStats';
 import { MascotLine } from '../../ui/components/Mascot';
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
@@ -51,7 +52,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [overridden, setOverridden] = useState(false);
   const [busy, setBusy] = useState(false);
   const [explicit, setExplicit] = useState(false);
-  const [stats, setStats] = useState({ retrievals: 0, fresh: 0 });
+  const [stats, setStats] = useState(emptyStats);
   /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
   const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
@@ -67,7 +68,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const soundOff = query.sound === 'off';
     void (async () => {
       const floor = await entry.loadFloor();
-      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff, context: (query.context ?? 'home') as PickerContext });
+      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff, context: (query.context ?? 'home') as PickerContext, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
       const list: DeepItem[] = p.deep ? p.deep.items : p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
@@ -159,7 +160,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   };
   const close = { label: t('session.close'), onClick: () => nav.go('/') };
 
-  async function submit(answer: string, confidence: 'sure' | 'unsure') {
+  async function submit(answer: string, confidence: 'sure' | 'unsure', format: 'typed' | 'pieces' = 'typed') {
     if (!step || !profile || !pl) return;
     setBusy(true);
     try {
@@ -174,6 +175,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         rtMs: s.clock.now().getTime() - shownAt.current,
         hintsUsed: hints,
         mode: pl.accentStrictness,
+        format,
+        context: (query.context ?? 'home') as PickerContext,
       });
       setResult(r);
       if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
@@ -181,7 +184,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         const re: PlanItem = { kind: 'review', id: `reask:${r.reask.task.unitId}|${r.reask.task.facet}`, step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
         setItems((xs) => insertReask<DeepItem>(xs, i, reaskOffset(s.rng), re));
       }
-      setStats((x) => ({ retrievals: x.retrievals + 1, fresh: x.fresh + (step.intro ? 1 : 0) }));
+      setStats((x) => countAnswer(x, { format: format === 'pieces' && step.pieces ? 'pieces' : 'typed', isNew: !!step.intro }));
       setPhase('feedback');
     } finally {
       setBusy(false);
@@ -271,6 +274,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <Screen title={t('session.endTitle')}>
         <p aria-live="polite">{t('session.endSummary', { r: stats.retrievals, n: stats.fresh })}</p>
+        {stats.pieces > 0 && <p className="muted small" data-testid="end-pieces">{t('session.endPieces', { p: stats.pieces })}</p>}
         <MascotLine event="sessionEnd" reaction="celebrate" />
         <button type="button" className="btn btn-wide" onClick={() => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}`)}>
           {t('session.oneMore')}
@@ -436,7 +440,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <Screen title={progress} back={close}>
         {breakNote}
         {situation}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c) => void submit(a, c)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} onHint={() => setHints(1)} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} />
         {footer}
       </Screen>
     );

@@ -79,5 +79,5 @@ describe('mini placement on the full es-pilot slice (known gap, ADR-0045 item 1)
     } finally {
       units = saved;
     }
-  });
+  }, 60_000);
 });

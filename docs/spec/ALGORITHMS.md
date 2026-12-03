@@ -108,6 +108,12 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `REGISTER_VARIANT_NEW_SHARE` / `SLANG_PER_SESSION` / `REGISTER_GATE_D_STABILITY_DAYS` | 0.15 / 2 / 7 | §20 |
 | `CALENDAR_WINDOW_DAYS` / `TRAIL_RUN` / `QUESTS_PER_WEEK` | `{before 7, after 3}` / `{windowDays 7, minDays 5}` / 3 | §21, §22 |
 | `TRANSFER_*` | see `defaults.ts`; `TRANSFER_MORPH_DIST` and `TRANSFER_PRON_WEIGHT` steps chosen in ADR-0039 | §23 |
+| *Added for word pieces (`ENGINE_PARAMS_VERSION` 3, ADR-0047)* | | |
+| `EVIDENCE_WEIGHT.pieces` | 0.5 (a correct `pieces` answer: Hard, never mastery-eligible) | §3.3, §8.1 |
+| `PIECES_MAX_STABILITY_DAYS` | 2 (reviews below this stability are offered pieces on screen) | §8.1 |
+| `PIECES_DISTRACTORS` / `PIECES_CHUNK` | `{min: 2, max: 3}` (2 for answers of ≤ 2 pieces) / `{singleUpTo: 4, size: 2, maxChunks: 6}` graphemes for one-token answers | §8.1 |
+| `PIECES_MAX_NEEDED` | 8 (answers needing more pieces stay typed: learner comfort, ADR-0047 addendum) | §8.1 |
+| `COLD_RT_MEDIAN_MS.pieces` / `ABS_SLOW_MS.pieces` | 9000 / 30000 (recorded only; a pieces rating ignores RT) | §3 |
 
 ---
 
@@ -226,7 +232,7 @@ Unit tests:
 **[Decision ADR-0002]** Ratings are derived, never chosen with four buttons.
 
 ### 3.1 Inputs
-`Grade = { kind, facet, taskFormat: 'choice'|'typedShort'|'typedSentence'|'spoken', spokenRoute?: 'stt'|'typedConfirm'|'selfCompare', reorderTask?, correct?, partial?, confidence?, rtMs?, hintsUsed, replays, overridden, mode, pickerContext, selfReport? }`.
+`Grade = { kind, facet, taskFormat: 'choice'|'typedShort'|'typedSentence'|'spoken'|'pieces', spokenRoute?: 'stt'|'typedConfirm'|'selfCompare', reorderTask?, correct?, partial?, confidence?, rtMs?, hintsUsed, replays, overridden, mode, pickerContext, selfReport? }`.
 Correctness comes from the pack's answer checker (`normalise` + accepted variants + inflection engine), or the LLM grader for free production (PROMPTS §3, §5), or — for spoken recall — one of three routes **[ADR-0034]**:
 - `stt`: only for items on the pack's **transcript-sensitive list** (`LanguagePack.speech.transcriptSensitive`, LANGUAGE_PACK_SPEC §3.4: items where a learner error would change the words in the transcript, e.g. a wrong verb or particle, not silent agreement or a homophone). Correct = exact normalised target present in the transcript. No browser confidence score is required or used. Speech-graded recalls are **not mastery-eligible** until the per-pack accuracy check (`STT_CHECK`, run by the owner in M5 with their own voice and provider; result stored locally per pack × provider) has passed.
 - `typedConfirm`: the learner says the answer aloud, then types the key form; the typed part is auto-checked. Weight 1.0, eligible like a typed recall of the S facet.
@@ -265,6 +271,7 @@ evaluate(g: Grade, rt: RtClass): { rating?: Rating; weight: number; masteryEligi
   // review | audit | transfer
   if (!g.correct) return { rating: 1, weight: 1.0, masteryEligible: false,
                            misconception: g.confidence === 'sure' };                               // sure + wrong = misconception (§26.4)
+  if (g.taskFormat === 'pieces') return { rating: 2, weight: EVIDENCE_WEIGHT.pieces, masteryEligible: false }; // ADR-0047
   const weak = g.confidence !== 'sure' || g.hintsUsed > 0 || g.overridden || g.partial != null;
   if (weak) return { rating: 2, weight: g.overridden ? EVIDENCE_WEIGHT.self_report : 1.0, masteryEligible: false };
   if (rt === 'slow') return { rating: 2, weight: EVIDENCE_WEIGHT.slowCorrect, masteryEligible: false };
@@ -521,7 +528,7 @@ Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; an unk
 ## 8. Honest mastery (`engine/MasteryService.ts`)
 
 ### 8.1 Rules (binding)
-1. **No tiles, no word banks.** Production tasks are typed or spoken.
+1. **No tiles, no word banks.** Production tasks are typed or spoken. Exception (ADR-0047): the `pieces` easier step — screen only, offered for a new item's first typed attempt, the re-ask after a miss and reviews with stability < `PIECES_MAX_STABILITY_DAYS`, profile setting "Offer word pieces"; a correct build is Hard at `EVIDENCE_WEIGHT.pieces` and never a mastery recall or transfer.
 2. **MC only for perception** (facet A and audio-discrimination formats), always with ≥ 1 near-miss distractor (differs by one feature: pitch pattern, vowel length, nasal quality, voicing, homophone kanji). Other MC exists only in Mock-Exam mode **[ADR-0005]**.
 3. **Context rotation** over the unit's context pool including register (§5; tiers: 6–10 own contexts for tracked units, own + borrowed for receptive-only lexemes, ≥ 3 for user units).
 4. **Mixed clusters, no revealing headers** (§6.3, §9).

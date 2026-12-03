@@ -76,6 +76,20 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
 }
 
+/** ADR-0047: new and fragile items open with word pieces; switch to the typed input when they do. */
+export async function ensureTyping(page: Page): Promise<void> {
+  await page.locator('#answer, [data-testid="type-instead"]').first().waitFor();
+  const ti = page.getByTestId('type-instead');
+  if (await ti.isVisible()) await ti.click();
+  await page.locator('#answer').waitFor();
+}
+
+/** Types an answer into the current card (switching away from word pieces first). */
+export async function typeAnswer(page: Page, text: string): Promise<void> {
+  await ensureTyping(page);
+  await page.getByLabel('Your answer').fill(text);
+}
+
 /** Answers the current recall card correctly by reading its context from lang-<id> (target span). */
 export async function correctAnswer(page: Page, lang: string, testId = 'recall'): Promise<string> {
   const card = page.getByTestId(testId);
@@ -210,7 +224,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     if (await recall.isVisible()) {
       const wrong = items % 2 === 1;
       const answer = wrong ? 'zzz' : await correctAnswer(page, lang);
-      await page.getByLabel('Your answer').fill(answer);
+      await typeAnswer(page, answer);
       await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
       items++;
       if (wrong) {

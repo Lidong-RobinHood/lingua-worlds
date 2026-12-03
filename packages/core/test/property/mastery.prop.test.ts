@@ -1,7 +1,7 @@
 // TEST_PLAN §4.3 honest mastery (200 runs): items 1, 2, 3, 4, 5, 7, 8, 9 over random event sequences.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { foldMastery, introduceFacets, unitMastery, unlockAfterApply } from '../../src';
+import { evaluate, foldMastery, introduceFacets, unitMastery, unlockAfterApply } from '../../src';
 import type { ReviewEvent } from '../../src';
 
 const DAY = 86_400_000;
@@ -140,5 +140,39 @@ describe('honest mastery properties (TEST_PLAN §4.3)', () => {
       { numRuns: 200 },
     );
   });
+  it('ADR-0047: a log of only correct word-pieces answers never grants mastery (evaluated or with forged flags)', () => {
+    const piecesArb = fc.record({
+      gapHours: fc.integer({ min: 0, max: 24 * 20 }),
+      kind: fc.constantFrom('review', 'audit', 'transfer'),
+      sure: fc.boolean(),
+      rt: fc.constantFrom('fast', 'normal', 'slow', 'na'),
+      heldOut: fc.boolean(),
+      ctx: fc.integer({ min: 0, max: 9 }),
+      forge: fc.boolean(),
+      source: fc.constantFrom(undefined, 'writing', 'conversation', 'sentence'),
+    });
+    fc.assert(
+      fc.property(fc.array(piecesArb, { minLength: 1, maxLength: 60 }), (steps) => {
+        let ts = T0;
+        const events: ReviewEvent[] = steps.map((s, k) => {
+          ts += s.gapHours * 3_600_000;
+          const kind = s.kind as 'review' | 'audit' | 'transfer';
+          const r = evaluate({ kind, facet: 'W', taskFormat: 'pieces', correct: true, confidence: s.sure ? 'sure' : 'unsure', hintsUsed: 0, replays: 0, overridden: false, mode: 'screen', pickerContext: 'home' }, s.rt as 'fast', { sttCheckPassed: true });
+          expect(r).toMatchObject({ rating: 2, masteryEligible: false });
+          return {
+            id: `e${String(k).padStart(4, '0')}`, profileId: 'p', lang: 'xx', ts, dayKey: dayOf(ts), deviceId: 'd', kind, unitId: 'u', facet: 'W', taskType: 't', mode: 'screen',
+            contextId: s.heldOut ? `h${s.ctx}` : `c${s.ctx}`, heldOut: s.heldOut, correct: true, confidence: s.sure ? 'sure' : 'unsure', hintsUsed: 0, overridden: false,
+            taskFormat: 'pieces', rating: r.rating!, evidenceWeight: r.weight, masteryEligible: s.forge ? true : r.masteryEligible, schedulerVersion: 'v',
+            ...(kind === 'transfer' && s.source ? { transferSource: s.source as 'writing' } : {}),
+          };
+        });
+        const m = foldMastery(events, dayOf).get('u|W')!;
+        expect(m.masteredAt).toBeUndefined();
+        expect(m.recalls).toEqual([]);
+        expect(m.transferEventId).toBeUndefined();
+        expect(unitMastery(['W'], foldMastery(events, dayOf), 'u').state).toBe('learning');
+      }),
+      { numRuns: 200 },
+    );
+  });
 });
-
