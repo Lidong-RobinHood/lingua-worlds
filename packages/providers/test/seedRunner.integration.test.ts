@@ -113,4 +113,31 @@ describe('SeedRunner on the ES fixture', () => {
     expect(unsure.reask).toBeUndefined();
     expect(await (await repos.lang(LANG)).listErrorBank('p1')).toHaveLength(1);
   });
+
+  it('§26.1: new grammar gets a pretest and 2 notice items in other contexts; their events never schedule', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(6));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    const g = steps.find((s) => s.intro?.kind === 'grammar')!;
+    expect(g.pretest).toBeDefined();
+    expect(g.pretest!.contextId).not.toBe(g.task.contextId);
+    expect(g.notice).toHaveLength(2);
+    for (const n of g.notice!) {
+      expect(n.contextId).not.toBe(g.task.contextId);
+      expect(n.span[1]).toBeGreaterThan(n.span[0]);
+      expect(n.meaning).not.toBe('');
+    }
+    t += 10_000;
+    const pre = await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: g.pretest!.expected[0]!, confidence: 'sure', rtMs: 5000 });
+    expect(pre).toEqual({ correct: true, collapse: true });
+    t += 1000;
+    await r.notice({ step: g, pack, notice: g.notice![0]!, hit: true, profileId: 'p1', sessionId: 's7', rtMs: 3000 });
+    t += 1000;
+    await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: null, rtMs: 1000 });
+    const repo = await repos.lang(LANG);
+    const ev = await repo.listEvents('p1');
+    expect(ev.map((e) => [e.kind, e.facet, e.evidenceWeight])).toEqual([['pretest', 'W', 0.3], ['exposure', 'R', 0.15], ['pretest', 'W', 0.3]]);
+    expect(await repo.listCards('p1')).toEqual([]);
+  });
 });

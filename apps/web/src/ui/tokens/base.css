@@ -64,3 +64,6 @@ select { font-size: var(--t-md); }
 pre.credits { white-space: pre-wrap; font-family: var(--font-text); font-size: var(--t-sm); }
 table { border-collapse: collapse; width: 100%; font-size: var(--t-xs); }
 td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text-align: left; }
+.seg { background: none; border: 0; border-bottom: 1px dashed var(--c-line); padding: 0 1px; margin: 0; font: inherit; color: inherit; cursor: pointer; min-height: 32px; }
+.seg:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 1px; }
+.seg[aria-pressed='true'] { border-bottom: 2px solid var(--c-primary); }

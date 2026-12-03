@@ -11,6 +11,7 @@ import { snap, type SchedulerService } from '../scheduler/SchedulerService';
 import { introduceFacets } from '../scheduler/FacetService';
 import { isBuried } from '../scheduler/SiblingService';
 import { uuidv7 } from '../util/ids';
+import type { NoticeTask } from './FirstEncounter';
 
 export interface SeedUnit {
   id: string;
@@ -235,4 +236,8 @@ export interface SessionStep {
   task: RecallTask;
   /** Present when the unit is new: show the intro, then create its cards on the first submit. */
   intro?: SeedUnit;
+  /** §26.1 guess-first item (new grammar/chunks): typed, "I don't know" allowed, FSRS untouched. */
+  pretest?: RecallTask;
+  /** §26.1 notice items: tap the span that carries the meaning (exposure on R). */
+  notice?: NoticeTask[];
 }

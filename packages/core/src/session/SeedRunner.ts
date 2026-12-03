@@ -7,12 +7,13 @@ import type { CheckMode, CheckResult, LanguagePack, PackManifestLite } from '../
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import type { SchedulerService } from '../scheduler/SchedulerService';
-import { ENGINE_PARAMS_VERSION } from '../config/defaults';
+import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
 import { normaliseGloss } from '../engine/answerCheck';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
-import { rotateContext } from '../engine/ContextRotator';
+import { isHeldOutFor, rotateContext } from '../engine/ContextRotator';
+import { evidenceOnlyEvent, explanationCollapsed, firstEncounterEnabled, type NoticeTask } from './FirstEncounter';
 import { errorBankEntry, needsUnseenContext } from '../engine/Misconception';
 import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
@@ -222,7 +223,10 @@ export class SeedRunner {
     }
     for (const u of plan.newUnits) {
       const t = await this.taskFor(tc, u, entryFacet(u));
-      if (t) steps.push({ task: nearestIds.has(u.id) ? { ...t, nearest: true } : t, intro: u });
+      if (!t) continue;
+      const step: SessionStep = { task: nearestIds.has(u.id) ? { ...t, nearest: true } : t, intro: u };
+      if (firstEncounterEnabled(u)) Object.assign(step, await this.firstEncounter(tc, u, t));
+      steps.push(step);
     }
     const kept = dropLeaked(steps);
     const explicitConfidence = await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]);
@@ -272,6 +276,47 @@ export class SeedRunner {
     const lastEv = tc.events.filter((e) => e.unitId === u.id && e.cueLang).sort((a, b) => b.ts - a.ts)[0];
     const cue = chooseCue({ langs: tc.cueLangs.filter((l) => ctx.gloss[l]), modes: ['text'], ...(lastEv?.cueLang ? { last: { lang: lastEv.cueLang, mode: 'text' as const } } : {}), rng: tc.rng });
     return buildRecallTask(u, facet, ctx, tc.supportLangs, cue.lang || undefined);
+  }
+
+  /** §26.1: pretest in another practice context + NOTICE_ITEMS span-tap items (other contexts when available). */
+  private async firstEncounter(tc: TaskCtx, u: SeedUnit, entry: RecallTask): Promise<Pick<SessionStep, 'pretest' | 'notice'>> {
+    const pretest = await this.taskFor(tc, u, entry.facet, entry.contextId);
+    const glossLang = tc.supportLangs.find((l) => u.glosses?.[l]);
+    const meaning = glossLang ? u.glosses![glossLang]! : (u.meaning ?? '');
+    const meaningLang = glossLang ?? Object.keys(u.glosses ?? {})[0] ?? '';
+    if (!meaning) return pretest ? { pretest } : {};
+    const contexts = (await tc.repo.contextsForUnit(u.id)).filter((c) => !isHeldOutFor(c, u.id) && c.id !== entry.contextId && (c.json as { targetSpan?: unknown } | null)?.targetSpan);
+    const order = [...contexts].map((c) => ({ c, k: tc.rng.next() + (c.id === pretest?.contextId ? 1 : 0) })).sort((a, b) => a.k - b.k);
+    const notice: NoticeTask[] = order.slice(0, NOTICE_ITEMS).map(({ c }) => ({
+      unitId: u.id,
+      contextId: c.id,
+      text: c.text,
+      span: (c.json as { targetSpan: [number, number] }).targetSpan,
+      meaning,
+      meaningLang,
+      ...(c.audio ? { clipHash: c.audio.clipHash } : {}),
+    }));
+    return { ...(pretest ? { pretest } : {}), ...(notice.length ? { notice } : {}) };
+  }
+
+  /** §26.1 step 1: logs the guess (`response` null = "I don't know"); FSRS untouched, no card created. */
+  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode }): Promise<{ correct: boolean; collapse: boolean }> {
+    const task = args.step.pretest;
+    if (!task) throw new Error('step has no pretest');
+    const correct = args.response !== null && this.check(task, args.pack, args.response, args.mode).correct;
+    const confidence = args.response !== null ? args.confidence : undefined;
+    const repo = await this.repos.lang(args.pack.manifest.lang);
+    const ev = evidenceOnlyEvent({ kind: 'pretest', clock: this.clock, rng: this.rng, profileId: args.profileId, lang: args.pack.manifest.lang, deviceId: await this.deviceId(), sessionId: args.sessionId, unitId: task.unitId, facet: task.facet, contextId: task.contextId, taskType: task.taskType, correct, ...(confidence ? { confidence } : {}), response: args.response ?? '', rtMs: args.rtMs });
+    await repo.recordReview(ev, []);
+    return { correct, collapse: explanationCollapsed({ correct, ...(confidence ? { confidence } : {}) }) };
+  }
+
+  /** §26.1 step 3: a span tap is exposure on R (not recall evidence; any span may be tapped). */
+  async notice(args: { step: SessionStep; pack: LanguagePack; notice: NoticeTask; hit: boolean; profileId: string; sessionId: string; rtMs: number }): Promise<void> {
+    const lang = args.pack.manifest.lang;
+    const repo = await this.repos.lang(lang);
+    const ev = evidenceOnlyEvent({ kind: 'exposure', clock: this.clock, rng: this.rng, profileId: args.profileId, lang, deviceId: await this.deviceId(), sessionId: args.sessionId, unitId: args.notice.unitId, facet: 'R', contextId: args.notice.contextId, taskType: 'notice', correct: args.hit, rtMs: args.rtMs });
+    await repo.recordReview(ev, []);
   }
 
   /** Checks the answer with the pack (TL) or the gloss normaliser (meaning recall). */

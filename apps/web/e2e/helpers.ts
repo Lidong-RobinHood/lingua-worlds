@@ -85,8 +85,10 @@ export async function correctAnswer(page: Page, lang: string): Promise<string> {
 }
 
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string): Promise<{ items: number; sawIntro: boolean; floor: string[] }> {
+export async function runSession(page: Page, lang: string): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number }> {
   const floor: string[] = [];
+  let pretests = 0;
+  let notices = 0;
   let items = 0;
   let sawIntro = false;
   for (let guard = 0; guard < 80; guard++) {
@@ -95,6 +97,32 @@ export async function runSession(page: Page, lang: string): Promise<{ items: num
     if (await gotIt.isVisible()) {
       sawIntro = true;
       await gotIt.click();
+      continue;
+    }
+    if (await page.getByTestId('pretest').isVisible()) {
+      pretests++;
+      await page.getByRole('button', { name: "I don't know" }).click();
+      await page.getByTestId('pretest').waitFor({ state: 'detached' });
+      continue;
+    }
+    const notice = page.getByTestId('notice');
+    if (await notice.isVisible()) {
+      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) {
+        await notice.getByRole('button', { name: 'Continue' }).click();
+        continue;
+      }
+      const [a, b] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
+      const segs = notice.locator('button.seg');
+      const n = await segs.count();
+      for (let k = 0; k < n; k++) {
+        const st = Number(await segs.nth(k).getAttribute('data-start'));
+        if (st >= a! && st < b!) {
+          await segs.nth(k).click();
+          break;
+        }
+      }
+      notices++;
+      await notice.getByText('✓ Right').waitFor();
       continue;
     }
     const echo = page.getByTestId('floor-echo');
@@ -130,5 +158,5 @@ export async function runSession(page: Page, lang: string): Promise<{ items: num
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro, floor };
+  return { items, sawIntro, floor, pretests, notices };
 }

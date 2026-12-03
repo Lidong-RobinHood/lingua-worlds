@@ -30,7 +30,8 @@ export function Sentence({ pack, task, reveal }: { pack: LanguagePack; task: Rec
 }
 
 /** `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged). */
-export function RecallCard({ pack, task, onSubmit, disabled, explicit = false }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void }) {
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void; onDontKnow?: () => void }) {
+  const testId = onDontKnow ? 'pretest' : 'recall';
   const { t } = useI18n();
   const [value, setValue] = useState('');
   const ref = useRef<HTMLInputElement>(null);
@@ -67,7 +68,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false }:
   };
   const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
   return (
-    <div className="stack" data-testid="recall" data-context={task.contextId} data-check={task.checkWith}>
+    <div className="stack" data-testid={testId} data-context={task.contextId} data-check={task.checkWith}>
       <p className="muted small">{task.taskType === 'seed-cloze' ? t('session.fill') : t('session.meaning')}</p>
       <Sentence pack={pack} task={task} />
       {task.checkWith === 'pack' && task.cue && (
@@ -101,6 +102,11 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false }:
           {t('session.checkUnsure')}
         </button>
       </div>
+      {onDontKnow && (
+        <button type="button" className="linkbtn" onClick={onDontKnow} disabled={disabled}>
+          {t('pretest.dontKnow')}
+        </button>
+      )}
       {explicit ? <p className="muted small" data-testid="explicit-tip">{t('session.explicitTip')}</p> : <p className="muted small">{t('session.keys')}</p>}
     </div>
   );

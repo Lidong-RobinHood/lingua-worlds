@@ -9,9 +9,10 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
 import { FloorCard } from './FloorCards';
+import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 
-type Phase = 'loading' | 'floor' | 'intro' | 'ask' | 'feedback' | 'end' | 'empty';
+type Phase = 'loading' | 'floor' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
 const stepOf = (x: PlanItem | undefined): SessionStep | undefined => (x && (x.kind === 'review' || x.kind === 'new') ? x.step : undefined);
 const DAY = 86_400_000;
@@ -29,6 +30,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const startedAt = useRef(s.clock.now().getTime());
   const [items, setItems] = useState<PlanItem[]>([]);
   const [floorReport, setFloorReport] = useState<FloorReport | undefined>();
+  const [collapsed, setCollapsed] = useState(false);
+  const [noticeIdx, setNoticeIdx] = useState(0);
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
@@ -80,7 +83,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (st.intro) {
       const repo = await s.repos.lang(lang);
       setUnit(await repo.getUnit(st.task.unitId));
-      setPhase('intro');
+      setCollapsed(false);
+      setNoticeIdx(0);
+      shownAt.current = s.clock.now().getTime();
+      setPhase(st.pretest ? 'pretest' : 'intro');
     } else {
       setPhase('ask');
       shownAt.current = s.clock.now().getTime();
@@ -117,6 +123,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const step = stepOf(item);
   const next = () => {
     s.clips.stop();
+    setPhase('loading');
     setI(i + 1);
     void enter(items, i + 1);
   };
@@ -148,6 +155,23 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     } finally {
       setBusy(false);
     }
+  }
+
+  async function pretest(answer: string | null, confidence?: 'sure' | 'unsure') {
+    if (!step || !profile || !pl) return;
+    setBusy(true);
+    try {
+      const r = await s.runner.pretest({ step, pack, profileId: profile.id, sessionId: sessionId.current, response: answer, ...(confidence ? { confidence } : {}), rtMs: s.clock.now().getTime() - shownAt.current, mode: pl.accentStrictness });
+      setCollapsed(r.collapse);
+      setPhase('intro');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function toAsk() {
+    setPhase('ask');
+    shownAt.current = s.clock.now().getTime();
   }
 
   async function override() {
@@ -190,6 +214,38 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
 
   const situation = step ? <p className="muted">{t('session.situation', { s: step.task.situation })}</p> : null;
 
+  if (phase === 'pretest' && step?.pretest)
+    return (
+      <Screen title={progress} back={close}>
+        <span className="badge">{t('pretest.title')}</span>
+        <p className="muted">{t('session.situation', { s: step.pretest.situation })}</p>
+        <RecallCard pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c) => void pretest(a, c)} onDontKnow={() => void pretest(null)} disabled={busy} />
+        {footer}
+      </Screen>
+    );
+
+  if (phase === 'notice' && step?.notice?.[noticeIdx]) {
+    const n = step.notice[noticeIdx]!;
+    return (
+      <Screen title={progress} back={close}>
+        <NoticeCard
+          key={`${i}:${noticeIdx}`}
+          task={n}
+          pack={pack}
+          clips={s.clips}
+          now={() => s.clock.now().getTime()}
+          onTapped={(hit, rtMs) => void s.runner.notice({ step, pack, notice: n, hit, profileId: profile.id, sessionId: sessionId.current, rtMs })}
+          onDone={() => {
+            s.clips.stop();
+            if (noticeIdx + 1 < (step.notice?.length ?? 0)) setNoticeIdx(noticeIdx + 1);
+            else toAsk();
+          }}
+        />
+        {footer}
+      </Screen>
+    );
+  }
+
   if (phase === 'intro' && step) {
     const info = unit ? introOf(unit, profile.supportLangs) : undefined;
     return (
@@ -200,15 +256,23 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             <strong>{info?.headline}</strong>
             {info?.reading && <span className="muted"> · {info.reading}</span>}
           </p>
-          <p lang={info?.meaningLang}>{info?.meaning}</p>
+          {collapsed ? (
+            <button type="button" className="linkbtn" onClick={() => setCollapsed(false)}>
+              {t('intro.familiar')}
+            </button>
+          ) : (
+            <p lang={info?.meaningLang}>{info?.meaning}</p>
+          )}
         </div>
         {footer}
         <button
           type="button"
           className="btn btn-primary btn-wide bottom"
           onClick={() => {
-            setPhase('ask');
-            shownAt.current = s.clock.now().getTime();
+            if (step.notice?.length) {
+              setNoticeIdx(0);
+              setPhase('notice');
+            } else toAsk();
           }}
         >
           {t('session.introGotIt')}
