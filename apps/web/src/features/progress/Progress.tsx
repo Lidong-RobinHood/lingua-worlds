@@ -98,6 +98,11 @@ export function Progress() {
           <section key={l.lang} className="stack" data-testid={`progress-${l.lang}`}>
             <Ornament name="divider" />
             <h2 lang={m?.bcp47}>{m?.displayName.native ?? l.lang}</h2>
+            {entry?.pack.library && (
+              <button type="button" className="linkbtn" data-testid="progress-library" onClick={() => nav.go(`/library/${encodeURIComponent(l.lang)}`)}>
+                {t('library.link', { lang: m?.displayName.native ?? l.lang })}
+              </button>
+            )}
             {!d ? (
               <p className="muted">{t('common.loading')}</p>
             ) : (

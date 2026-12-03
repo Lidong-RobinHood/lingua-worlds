@@ -34,6 +34,7 @@ const Reader = lazy(() => import('../features/reader/Reader').then((m) => ({ def
 const CaptureInbox = lazy(() => import('../features/capture/CaptureInbox').then((m) => ({ default: m.CaptureInbox })));
 const Listening = lazy(() => import('../features/listen/Listening').then((m) => ({ default: m.Listening })));
 const Dictation = lazy(() => import('../features/listen/Dictation').then((m) => ({ default: m.Dictation })));
+const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })));
 const Shadowing = lazy(() => import('../features/listen/Shadowing').then((m) => ({ default: m.Shadowing })));
 
 export function App({ services, nav, initialUiLang }: { services: Services; nav: Nav; initialUiLang: string | null }) {
@@ -125,6 +126,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'read' && arg) screen = <Reader key={`${arg}-${query.lang}`} textId={decodeURIComponent(arg)} query={query} />;
   else if (head === 'read') screen = <ReaderList key={query.lang ?? ''} query={query} />;
   else if (head === 'capture') screen = <CaptureInbox />;
+  // UI_SPEC §3.17a Library: index and detail pages share one instance per language (data stays loaded)
+  else if (head === 'library' && arg) screen = <Library key={arg} lang={arg} rest={segments.slice(2)} query={query} />;
   else if ((head === 'listen' || head === 'dictation' || head === 'shadow') && arg) {
     const P = head === 'listen' ? Listening : head === 'dictation' ? Dictation : Shadowing;
     screen = <P key={`${head}-${arg}`} textId={decodeURIComponent(arg)} query={query} />;
@@ -133,7 +136,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
 
   // UI_SPEC §4: the world follows the language in use (route ?lang= or a language argument, else Home's choice);
   // Settings, About and onboarding stay neutral unless a world is pinned.
-  const routeLang = query.lang ?? (head === 'placement' || head === 'challenge' || head === 'speech-check' ? arg : undefined);
+  const routeLang = query.lang ?? (head === 'placement' || head === 'challenge' || head === 'speech-check' || head === 'library' ? arg : undefined);
   const neutralRoute = !profile.profile || head === 'settings' || head === 'about' || head === 'welcome' || head === 'onboarding';
   const announce = (w: { id: string; name: Record<string, string> } | undefined) => {
     const m = w && s.services.packs.find((p) => p.pack.world?.id === w.id)?.pack.manifest;

@@ -285,4 +285,23 @@ describe('SeedRunner on the ES fixture', () => {
       expect(!!st.pieces).toBe(c.stability < 2);
     }
   });
+
+  it('Library statuses: every course unit "new" before practice; after a session the same units as Progress are "learning"', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(11));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const before = await r.unitStatuses({ profileId: 'p1', lang: LANG });
+    expect(Object.keys(before).length).toBe(units.length);
+    expect(new Set(Object.values(before))).toEqual(new Set(['new']));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'sl', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const after = await r.unitStatuses({ profileId: 'p1', lang: LANG });
+    const learning = Object.entries(after).filter(([, v]) => v === 'learning').map(([k]) => k);
+    expect(new Set(learning)).toEqual(new Set(steps.map((s) => s.task.unitId)));
+    const prog = await r.progress({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
+    expect(prog.summary.learning).toBe(learning.length);
+  });
 });
