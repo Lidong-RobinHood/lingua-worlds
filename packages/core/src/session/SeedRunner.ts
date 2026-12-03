@@ -15,9 +15,10 @@ import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingServ
 import { contextPoolStatus, isHeldOutFor, rotateContext } from '../engine/ContextRotator';
 import { evidenceOnlyEvent, explanationCollapsed, firstEncounterEnabled, type NoticeTask } from './FirstEncounter';
 import { needsUnseenContext } from '../engine/Misconception';
-import { addError } from '../engine/ErrorBank';
+import { addError, focusCategories } from '../engine/ErrorBank';
+import { practiceTrail, type TrailState } from '../fun/PracticeTrail';
 import { forecastNewBudget } from '../engine/NewItemBudget';
-import { auditCandidates, closeWeek, forSession, isScreenContext, isoWeekKey, onAuditEvent, pickAuditContext, scheduleWeek, type AuditRow, type AuditStats } from '../engine/AuditService';
+import { auditCandidates, closeWeek, forSession, honestMasteryRate, isScreenContext, isoWeekKey, onAuditEvent, pickAuditContext, scheduleWeek, type AuditRow, type AuditStats } from '../engine/AuditService';
 import { foldMastery, type FacetMastery } from '../engine/MasteryService';
 import { localDayStart } from '../util/day';
 import { buildCleanRun, deeperPassAllowed, judgeCleanRun, needsCleanRun, probationReview, type CleanRunResult } from '../engine/ChallengeService';
@@ -237,6 +238,30 @@ export class SeedRunner {
       await this.repos.core.setMeta('deviceId', id);
     }
     return id;
+  }
+
+  /** Progress (§17, §13): the honest-mastery rate of the recent weekly audits (with n) and the top error-bank tags. */
+  async insights(args: { profileId: string; lang: string }): Promise<{ honest: { rate: number | null; passes: number; fails: number; n: number }; focus: { tag: string; category: string }[] }> {
+    const repo = await this.repos.lang(args.lang);
+    const now = this.clock.now();
+    const [audits, bank] = await Promise.all([repo.listAudits(args.profileId), repo.listErrorBank(args.profileId)]);
+    const honest = honestMasteryRate(audits, isoWeekKey(this.clock.localDayKey(now)));
+    const focus = focusCategories(bank, now.getTime()).map((tag) => ({ tag, category: bank.find((r) => r.tag === tag)?.category ?? tag }));
+    return { honest, focus };
+  }
+
+  /** §22 practice trail over all completed sessions; the cumulative day count is kept monotone in a setting. */
+  async trail(profileId: string): Promise<TrailState> {
+    const today = this.clock.localDayKey(this.clock.now());
+    const sessions = await this.repos.core.listSessions(profileId, 5000);
+    const prev = await this.repos.core.getSetting<{ totalDays: number }>(profileId, 'practiceTrail');
+    const st = practiceTrail(
+      sessions.filter((r) => r.completed).map((r) => r.dayKey),
+      today,
+      prev,
+    );
+    if (!prev || prev.totalDays !== st.totalDays) await this.repos.core.putSetting({ profileId, key: 'practiceTrail', value: { totalDays: st.totalDays }, updatedAt: this.clock.now().getTime() });
+    return st;
   }
 
   /** §11 close block: a captured word or phrase goes into the capture inbox (turning it into a card comes later). */

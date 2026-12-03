@@ -152,3 +152,9 @@ To try it: Settings → a study language → "Check my level" → 10 min → Beg
 - Home shows "Why?" with one or two short reasons from the planner (for example "about 6 min of reviews keep what you know fresh"). The session record stores these reasons as short codes, so they can be shown again in any language.
 - Not yet: the packs have no long reading texts or writing prompts of their own, so the reading block reuses the natural-speed lines and the writing prompt is a general one; the AI feedback ladder, and two languages in one 30/60-minute session. Choices are listed in ADR-0040 items 11–16.
 To try it: Home → desk → 30 min → (Sound off for writing) → Start.
+
+**M4 wiring, step 4a — Progress: honest mastery, practice trail, focus areas (ALGORITHMS §13, §17, §22; UI_SPEC §3.2).**
+- Progress now starts with the practice trail: how many days you have practised in total (this number only ever grows) and a small strip of the last 7 days. After a longer pause it simply says "Welcome back!", never anything about a lost streak.
+- Each language shows how the weekly checks of mastered items went over the last weeks, with the count, for example "3 of 4 still known (75 %)". With no checks yet it says so and shows n = 0.
+- "Worth a look (last 4 weeks)" lists up to three error types from your error bank (for example Grammar, Accents and marks), with the pack's own tag in brackets.
+To try it: Home → Progress.

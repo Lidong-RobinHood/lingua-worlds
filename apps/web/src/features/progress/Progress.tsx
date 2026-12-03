@@ -3,7 +3,7 @@
 // for reading/listening, learning, speaking track). Same data in every world; no guilt copy, no red.
 import { useEffect, useState } from 'react';
 import { MODEL_SKILLS } from '@lw/core';
-import type { ModelSkill, ProgressSummary } from '@lw/core';
+import type { ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -16,6 +16,8 @@ interface LangProgress {
   summary: ProgressSummary;
   /** §26.2 "Test me out of this" scopes above the writing position. */
   scopes: { label: string; band: [number, number] }[];
+  /** §17 honest-mastery rate (with n) and §13 top-3 error-bank focus. */
+  insights: Awaited<ReturnType<SeedRunner['insights']>>;
 }
 
 const pct = (x: number) => `${Math.max(0, Math.min(100, x))}%`;
@@ -44,6 +46,7 @@ export function Progress() {
   const { profile, langs } = useProfile();
   const study = langs.filter((l) => l.enabled && l.role === 'study');
   const [data, setData] = useState<Record<string, LangProgress>>({});
+  const [trail, setTrail] = useState<TrailState | undefined>();
   const studyKey = study.map((l) => l.lang).join(',');
 
   useEffect(() => {
@@ -55,9 +58,12 @@ export function Progress() {
         const entry = s.packs.find((p) => p.pack.manifest.lang === l.lang);
         if (!entry) continue;
         const args = { profileId: profile.id, lang: l.lang, manifest: entry.pack.manifest };
-        out[l.lang] = { ...(await s.runner.progress(args)), scopes: await s.placement.challengeScopes(args) };
+        out[l.lang] = { ...(await s.runner.progress(args)), scopes: await s.placement.challengeScopes(args), insights: await s.runner.insights(args) };
       }
-      if (live) setData(out);
+      const tr = await s.runner.trail(profile.id);
+      if (!live) return;
+      setData(out);
+      setTrail(tr);
     })();
     return () => {
       live = false;
@@ -67,6 +73,18 @@ export function Progress() {
   if (!profile) return null;
   return (
     <Screen title={t('progress.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+      {trail && trail.totalDays > 0 && (
+        <div className="card stack" data-testid="trail">
+          {trail.welcomeBack && <p>{t('progress.welcomeBack')}</p>}
+          <p>{t('progress.trail', { n: trail.totalDays })}</p>
+          <p className="muted small">
+            <span aria-hidden="true" className="trail-strip">
+              {trail.week.map((d) => (d ? '▇' : '·')).join(' ')}
+            </span>{' '}
+            {t('progress.trailWeek', { n: trail.week.filter(Boolean).length })}
+          </p>
+        </div>
+      )}
       {study.map((l) => {
         const m = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest;
         const d = data[l.lang];
@@ -106,8 +124,23 @@ export function Progress() {
                   </p>
                   <p>{t('progress.learning', { n: d.summary.learning })}</p>
                   <p>{t('progress.speaking', { self: d.summary.spoken.selfChecked, verified: d.summary.spoken.verified })}</p>
+                  <p data-testid="honest-rate">
+                    {d.insights.honest.rate === null ? t('progress.honestNone', { n: d.insights.honest.n }) : t('progress.honest', { passes: d.insights.honest.passes, n: d.insights.honest.n, rate: Math.round(d.insights.honest.rate * 100) })}
+                  </p>
                   <p className="muted small">{t('progress.masteryHelp')}</p>
                 </div>
+                {d.insights.focus.length > 0 && (
+                  <div className="card stack" data-testid="focus">
+                    <p>{t('progress.focus')}</p>
+                    <ul>
+                      {d.insights.focus.map((f) => (
+                        <li key={f.tag}>
+                          {t(`errorCat.${f.category as ErrorCategory}`)} <span className="muted small">({f.tag})</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </>
             )}
           </section>

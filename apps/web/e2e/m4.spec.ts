@@ -125,3 +125,18 @@ test('M4 ES 30-minute deep session at a desk, sound off: why-lines on Home, §11
   const captures = (await dump(page, `lingua-worlds:lang-${LANG}`, 'captures')) as { text: string; status: string; source: string }[];
   expect(captures).toEqual([expect.objectContaining({ text: 'test', status: 'inbox', source: 'manual' })]);
 });
+
+test('M4 ES Progress: practice trail (days practised, no loss copy), honest-mastery line with n (focus list: integration test)', async ({ page }) => {
+  test.setTimeout(180_000);
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
+  await page.getByRole('button', { name: '▶ Start' }).click();
+  await runSession(page, LANG); // every second answer is wrong-and-unsure, then "I was right"
+  await page.getByRole('button', { name: 'Done' }).click();
+  await page.getByRole('button', { name: 'Progress' }).click();
+  await expect(page.getByTestId('trail')).toContainText('days practised: 1');
+  await expect(page.getByTestId('trail')).toContainText('1 of the last 7 days');
+  await expect(page.getByTestId(`progress-${LANG}`).getByTestId('honest-rate')).toContainText('not enough yet for a rate (n = 0)');
+  const text = (await page.locator('main, body').first().textContent()) ?? '';
+  expect(text).not.toMatch(/streak|lost|overdue|missed/i);
+  await axe(page);
+});
