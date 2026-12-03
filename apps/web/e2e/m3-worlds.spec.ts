@@ -58,6 +58,8 @@ test.describe(() => {
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
 
     // UI_SPEC §4.1: after a restart the attributes are set before the app code runs (app bundle blocked here)
+    // the last world is stored after the switch settles; wait for it before the restart (seen under full-suite load)
+    await expect.poll(() => page.evaluate(() => (JSON.parse(localStorage.getItem('lingua-worlds:world') ?? '{}') as { world?: string }).world)).toBe('es');
     await page.route(/\/assets\/index-[^/]+\.js$/, (r) => r.abort());
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');

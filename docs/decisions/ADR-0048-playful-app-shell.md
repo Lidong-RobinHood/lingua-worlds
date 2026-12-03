@@ -8,7 +8,7 @@ The owner found that the app "looks too much like a browser": text links, native
 
 ## Decision
 1. **Original look, own assets.** Chunky rounded buttons that press down (3-D edge from `--c-primary-edge`), big cards, soft tints, one 24-px stroke icon set drawn for this app (`ui/components/Icon.tsx`), the pack mascots (Kitsu-tan, Pigeon, Lola) and the worlds (ja-sakura, fr-cafe, es-azulejo) as colour themes. No other product's names, logos, characters or brand colours.
-2. **Bottom tab bar: Today · Path · Practice · Library · Me.** Progress lives in Me, together with Settings and "My languages". Library links to `#/library/<lang>` (that screen arrives with another branch). Full-screen lessons, onboarding and the commute player have no tab bar.
+2. **Bottom tab bar: Today · Path · Practice · Library · Me.** Progress lives in Me, together with Settings and "My languages". Library opens `#/library/<lang>` (ADR-0049; merged from work/m1, its temporary Home link and the Home "Library" link were removed because the tab replaces them; Me keeps a per-language Library link). Full-screen lessons, onboarding and the commute player have no tab bar.
 3. **Today = one plan card and one Start.** The last language, minutes and place are remembered. Place and sound live in a sheet behind a "Place" chip. Quests, calendar, culture shelf, story, exam practice and collectibles are behind "More for you". The language switcher (pack names, never flags) and "Add a language" sit in the app bar.
 4. **Daily minutes ring only; no XP anywhere (owner's decision).** The learner picks the minutes (5/10/15/20/30). The ring shows today only and only fills. A missed day is an empty ring with no comment. Trial packs do not count (ADR-0029).
 5. **Path = a view of the frontier.** Units in course order, grouped into steps and chapters, with honest states (new, learning, mastered, needs refresh) from the existing mastery fold. Nothing is locked. "Continue" and "Practise" start a **normal mixed session** (ALGORITHMS §8.1 rule 6: no single-topic lessons), so focused single-node lessons are not supported, by design. Jumping ahead uses the existing challenge route (`#/challenge/<lang>/<scope>`, ALGORITHMS §23).
@@ -24,5 +24,6 @@ These patterns are common across language apps and mobile design: a bottom tab b
 
 ## Consequences
 - Several e2e paths changed: Progress is now the Me tab, About is in Settings, Write & talk / Read & listen / Word inbox are on Practice, place and sound are in a sheet, and quests and friends are behind "More". The shared `onboard` helper follows the new order and uses "Skip for now", so tests still start without a session.
-- Initial JS stays inside the 150 KB budget; the new screens are lazy.
+- Initial JS stays inside the 150 KB budget (148.4 KB after the merge with word pieces and the Library); the new screens are lazy.
+- Word pieces (ADR-0047) use the chunky press style; the screen-enter motion is translate-only so text never starts semi-transparent.
 - A next-review line on the finish screen (product review) is not built yet; it needs a small engine read and comes in a later step.

@@ -121,7 +121,8 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .iconbtn:active { background: var(--c-surface-2); }
 .icon { width: 24px; height: 24px; flex: none; }
 .screen { animation: lw-screen-in var(--d-base) var(--ease-world) both; }
-@keyframes lw-screen-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* translate only, no fade: text keeps full contrast from the first frame (axe, low-vision readers) */
+@keyframes lw-screen-in { from { transform: translateY(10px); } to { transform: none; } }
 
 /* ---------- bottom tab bar (hidden in lessons, commute and car) ---------- */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky); display: flex; justify-content: center;
@@ -224,6 +225,9 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 @keyframes lw-confetti { 0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); } 100% { opacity: 0; transform: translate3d(var(--dx, 0), 105vh, 0) rotate(var(--rot, 540deg)); } }
 :root[data-motion='reduced'] .confetti, :root[data-calm='on'] .confetti, :root[data-focus='on'] .confetti, .calm .confetti { display: none; }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } .skeleton { animation: none; } }
+/* ADR-0048: reduced motion = no entrance pops or staggers (a delayed 0-ms animation would otherwise hold its "from" frame) */
+@media (prefers-reduced-motion: reduce) { .stat, .screen, .step-done, .choice-check, .finish-goal, .fb-panel { animation: none !important; } }
+:root[data-motion='reduced'] :is(.stat, .screen, .step-done, .choice-check, .finish-goal, .fb-panel) { animation: none !important; }
 
 /* ---------- learning path map ---------- */
 .path { position: relative; padding: var(--s-2) 0 var(--s-8); }

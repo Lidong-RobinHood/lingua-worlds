@@ -1,7 +1,7 @@
 // ADR-0048 screenshots for docs/screenshots (iPhone 14 viewport, device scale 2, ES world). Not part of the normal run:
 //   SHOTS=1 E2E_PORT=4191 pnpm exec playwright test screenshots --project=chromium
 import { devices, test } from '@playwright/test';
-import { onboard, runSession, tab } from './helpers';
+import { onboard, runSession, tab, typeAnswer } from './helpers';
 
 const { viewport, userAgent } = devices['iPhone 14'];
 test.use({ viewport, userAgent, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
@@ -14,6 +14,7 @@ test('ES world: Today, path map, lesson feedback panel, finish', async ({ page }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.getByTestId('goal-ring').waitFor();
+  await page.getByText(/Today’s plan fits \d+ min/).waitFor();
   await page.screenshot({ path: out('es-today') });
   await tab(page, 'Path');
   await page.getByTestId('path-node').first().waitFor();
@@ -43,7 +44,7 @@ test('ES world: Today, path map, lesson feedback panel, finish', async ({ page }
     }
     await page.waitForTimeout(150);
   }
-  await page.getByLabel('Your answer').fill('el');
+  await typeAnswer(page, 'el'); // word pieces open first on new items (ADR-0047): switch to typing
   await page.getByRole('button', { name: 'Check · not sure' }).click();
   await page.getByTestId('feedback').waitFor();
   await page.screenshot({ path: out('es-lesson-feedback') });
