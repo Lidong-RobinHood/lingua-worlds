@@ -1,6 +1,6 @@
 # ADR-0037: minimal placement probe uses bisection and a stricter bracket
 
-- Status: Proposed. Waiting for the owner's approval; the code is implemented behind the spec's own test target.
+- Status: Accepted (owner decision, 3 Dec 2026)
 - Amends: `docs/spec/ALGORITHMS.md` §6.4a (item selection and the θ rule after the probe).
 
 ## Decision

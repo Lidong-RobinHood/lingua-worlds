@@ -1,6 +1,6 @@
 # ADR-0038: backlog guard puts cards overdue > 3 days first
 
-- Status: Proposed. Waiting for the owner's approval; implemented so that the spec's own guarantee holds.
+- Status: Accepted (owner decision, 3 Dec 2026)
 - Amends: `docs/spec/ALGORITHMS.md` §16 (due-queue order under a guard).
 
 ## Decision
