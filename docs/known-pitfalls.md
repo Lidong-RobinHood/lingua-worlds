@@ -18,3 +18,6 @@ The LAME encoder adds about 25–45 ms of padding (a 1.000 s silence becomes 1.0
 
 ### Web Speech on iPhone Home Screen apps (open)
 The spec expects it to be unavailable. The M0 owner report says it passed, but the detailed result was not captured. Keep treating it as absent on iPhone. Re-check with the spike's "Copy results" before M5.
+
+### Curriculum data: JA grammar `priority: "V"` is outside the schema (found M1)
+206 items in `docs/curriculum/ja/grammar.json` carry `priority: "V"`, but `schema.ts` allows only `"A" | "B" | "C" | null`. The schema is not edited from app work (golden rule 12). `fromCurriculum` treats priority as opaque metadata. The curriculum-schema test pins the count (206) so a rebuild that changes it is noticed. Open question for the owner/curriculum builder: fix the data or widen the schema (ADR).

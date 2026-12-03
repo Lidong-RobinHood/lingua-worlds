@@ -1,0 +1,43 @@
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+// Base path from env (ARCHITECTURE §9 rule 2; ADR-0035): CI sets VITE_BASE=/lingua-worlds/.
+const base = process.env.VITE_BASE ?? './';
+
+export default defineConfig({
+  base,
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'prompt', // never reload mid-session (CLAUDE.md known traps)
+      injectRegister: false, // registration happens in providers (no browser API in the app)
+      includeAssets: ['icons/*.png'],
+      manifest: {
+        name: 'Lingua Worlds',
+        short_name: 'Lingua Worlds',
+        description: 'Offline-first language learning.',
+        id: './',
+        start_url: './#/',
+        scope: './',
+        display: 'standalone',
+        background_color: '#fbf7ef',
+        theme_color: '#264653',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        cacheId: 'lingua-worlds', // shared origin: every cache name carries the app prefix (PRIVACY §3.4)
+        globPatterns: ['**/*.{js,css,html,png,svg,webmanifest,json}'],
+        navigateFallback: 'index.html',
+        // The spike and the packs folder are separate sites under the same origin.
+        navigateFallbackDenylist: [/\/spike\//, /\/packs\//],
+        cleanupOutdatedCaches: true,
+      },
+    }),
+  ],
+  build: { target: 'es2020', sourcemap: false },
+});

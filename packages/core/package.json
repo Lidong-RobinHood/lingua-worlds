@@ -1,0 +1,19 @@
+{
+  "name": "@lw/core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lw/curriculum-schema": "workspace:*",
+    "@lw/language-data": "workspace:*",
+    "ts-fsrs": "^5.2.0",
+    "zod": "^3.25.0"
+  }
+}

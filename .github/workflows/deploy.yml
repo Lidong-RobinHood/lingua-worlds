@@ -1,5 +1,7 @@
-# Deploys to GitHub Pages (https://lidong-robinhood.github.io/lingua-worlds/).
-# M0: only the device spike (/spike/) plus a placeholder root page. M1 adds the real app here.
+# Deploys to GitHub Pages (https://lidong-robinhood.github.io/lingua-worlds/, ADR-0035).
+#   /            the app (VITE_BASE=/lingua-worlds/)
+#   /spike/      the M0 device spike (kept for the per-release on-device checks)
+#   /packs/      built pack content (packs-dist/, when present; ADR-0015)
 name: Deploy to GitHub Pages
 
 on:
@@ -28,19 +30,25 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          cache-dependency-path: spike/pnpm-lock.yaml
+      - name: Build app
+        env:
+          VITE_BASE: /lingua-worlds/
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
       - name: Build spike
         working-directory: spike
         env:
           VITE_BASE: /lingua-worlds/spike/
         run: |
-          pnpm install --frozen-lockfile
+          pnpm install --frozen-lockfile --ignore-workspace
           pnpm build
       - name: Assemble site
         run: |
           mkdir -p _site/spike
+          cp -r apps/web/dist/. _site/
           cp -r spike/dist/. _site/spike/
-          cp spike/root-index.html _site/index.html
+          if [ -d packs-dist ]; then mkdir -p _site/packs && cp -r packs-dist/. _site/packs/; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
