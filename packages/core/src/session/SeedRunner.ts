@@ -3,7 +3,7 @@
 import type { FacetCode, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
 import type { CardRow, ContentContextRow, ContentUnitRow, SessionRow } from '../model/rows';
-import type { CheckMode, CheckResult, LanguagePack } from '../ports/pack';
+import type { CheckMode, CheckResult, LanguagePack, PackManifestLite } from '../ports/pack';
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import type { SchedulerService } from '../scheduler/SchedulerService';
@@ -14,6 +14,10 @@ import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, leakedUnits } from '../scheduler/SiblingService';
 import { rotateContext } from '../engine/ContextRotator';
 import { chooseCue, cueLanguages } from '../engine/CueRotation';
+import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
+import { SKILL_OF } from '../engine/LearnerModel';
+import { buildLearnerModel, levelSeed } from '../engine/LearnerReplay';
+import { NEW_CAP } from '../config/defaults';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
 import {
   buildRecallTask,
@@ -42,6 +46,9 @@ export function seedUnitOf(row: ContentUnitRow): SeedUnit {
     ...(typeof rec.active === 'boolean' ? { active: rec.active } : {}),
     ...(reg?.recognitionOnly ? { recognitionOnly: true } : {}),
     ...(row.register ? { register: row.register } : {}),
+    difficulty: row.difficulty,
+    ...(row.clusterId ? { clusterId: row.clusterId } : {}),
+    ...(Array.isArray(rec.prereqs) ? { prereqs: (rec.prereqs as unknown[]).filter((x): x is string => typeof x === 'string') } : {}),
   };
 }
 
@@ -109,6 +116,43 @@ export function dropLeaked(steps: SessionStep[]): SessionStep[] {
   return kept;
 }
 
+export type FrontierPick = Picked & { unit: FrontierUnit & { seed: SeedUnit } };
+
+/** Learner model from the self-rated seed + review log, then §6.3 selectNew over the units not yet introduced. */
+export function frontierPick(i: { manifest: PackManifestLite; units: SeedUnit[]; cards: CardRow[]; events: ReviewEvent[]; selfRated: string | undefined; n: number; now: Date; rng: Rng; retrievability: (c: CardRow, now: Date) => number }): FrontierPick[] {
+  const byId = new Map(i.units.map((u) => [u.id, u]));
+  const model = buildLearnerModel({
+    params: i.manifest.frontier,
+    d0: levelSeed(i.manifest.levels, i.selfRated),
+    receptionOnly: i.manifest.levelsReceptionOnly,
+    events: i.events,
+    unitOf: (id) => {
+      const u = byId.get(id);
+      return u ? { id, difficulty: u.difficulty ?? 0, ...(u.clusterId ? { clusterId: u.clusterId } : {}) } : undefined;
+    },
+  });
+  const introduced = new Set(i.cards.map((c) => c.unitId));
+  const K = (unitId: string, skill: string) => {
+    const c = i.cards.find((x) => x.unitId === unitId && x.status === 'active' && SKILL_OF[x.facet] === skill);
+    return c ? i.retrievability(c, i.now) : 0;
+  };
+  const fus = i.units
+    .filter((u) => !introduced.has(u.id))
+    .map((u) => ({
+      id: u.id,
+      difficulty: u.difficulty ?? 0,
+      kind: u.kind,
+      entryFacet: entryFacet(u),
+      prereqs: (u.prereqs ?? []).filter((p) => byId.has(p)), // prerequisites outside the installed slices cannot be studied here
+      hasContent: true, // assembled seed content always has its contexts (QC Q22)
+      ...(u.clusterId ? { clusterId: u.clusterId } : {}),
+      ...(u.register ? { register: u.register } : {}),
+      seed: u,
+    }));
+  return selectNew({ units: fus, model, n: i.n, K, rng: i.rng }) as FrontierPick[];
+}
+
+
 export class SeedRunner {
   constructor(
     private readonly repos: Repos,
@@ -137,7 +181,7 @@ export class SeedRunner {
   }
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[] }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -145,10 +189,18 @@ export class SeedRunner {
     const units = rows.map(seedUnitOf);
     const byId = new Map(units.map((u) => [u.id, u]));
     const newToday = new Set(cards.filter((c) => c.introducedAt !== undefined && this.clock.localDayKey(new Date(c.introducedAt)) === today).map((c) => c.unitId)).size;
-    const plan = planSeedSession({ units, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today });
-    const steps: SessionStep[] = [];
     const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === args.lang);
     const events = await repo.listEvents(args.profileId);
+    // ALGORITHMS §6: new units come from the frontier of the learner model (curriculum order without a manifest).
+    let candidates = units;
+    const nearestIds = new Set<string>();
+    if (args.manifest) {
+      const frontier = frontierPick({ manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: Math.max(0, NEW_CAP[args.profile] - newToday), now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
+      candidates = frontier.map((x, k) => ({ ...x.unit.seed, order: k }));
+      for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
+    }
+    const plan = planSeedSession({ units: candidates, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today });
+    const steps: SessionStep[] = [];
     const prof = await this.repos.core.getProfile(args.profileId);
     const cueLangs = cueLanguages(args.supportLangs, prof?.repertoire.languages ?? []);
     const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: cueLangs.length ? cueLangs : args.supportLangs, rng: this.rng.fork('ctx'), slang: pl?.slang ?? 'recognition', events, cards };
@@ -159,7 +211,7 @@ export class SeedRunner {
     }
     for (const u of plan.newUnits) {
       const t = await this.taskFor(tc, u, entryFacet(u));
-      if (t) steps.push({ task: t, intro: u });
+      if (t) steps.push({ task: nearestIds.has(u.id) ? { ...t, nearest: true } : t, intro: u });
     }
     return { steps: dropLeaked(steps), estSec: plan.estSec, explicitConfidence: await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]) };
   }

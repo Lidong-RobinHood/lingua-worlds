@@ -39,10 +39,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   }, [id, nav, lang, minutes, query.context]);
 
   useEffect(() => {
-    if (!profile || !pl) return;
+    if (!profile || !pl || !entry) return;
     let live = true;
     const calibrationLangs = langs.filter((l) => l.role === 'study').map((l) => l.lang);
-    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs }).then((p) => {
+    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest }).then((p) => {
       if (!live) return;
       setExplicit(p.explicitConfidence);
       setSteps(p.steps);

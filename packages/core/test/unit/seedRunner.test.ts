@@ -8,7 +8,7 @@ const gram: ContentUnitRow = { id: 'xx.gram.G1', kind: 'grammar', difficulty: 50
 
 describe('seedUnitOf / introOf', () => {
   it('maps the record fields and the slice order', () => {
-    expect(seedUnitOf(lex)).toEqual({ id: 'xx.lexeme.a', kind: 'lexeme', order: 4, glosses: { en: 'to place an order', de: 'bestellen' }, active: true });
+    expect(seedUnitOf(lex)).toEqual({ id: 'xx.lexeme.a', kind: 'lexeme', order: 4, glosses: { en: 'to place an order', de: 'bestellen' }, active: true, difficulty: 70 });
     expect(seedUnitOf(gram)).toMatchObject({ order: 1, form: '~X', meaning: 'only X', recognitionOnly: true });
   });
   it('shows the gloss in the first support language that has one', () => {

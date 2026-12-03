@@ -24,6 +24,9 @@ export interface SeedUnit {
   active?: boolean;
   recognitionOnly?: boolean;
   register?: string;
+  difficulty?: number;
+  clusterId?: string;
+  prereqs?: string[];
 }
 
 /** ALGORITHMS §2.2 entry facet (M1 kinds). */
@@ -94,6 +97,8 @@ export interface RecallTask {
   unreviewed: boolean;
   /** Pre-rendered clip of the whole TL sentence (played after the answer: it contains the target). */
   clipHash?: string;
+  /** §6.3a: entry-facet answer on a nearest-content unit. */
+  nearest?: boolean;
 }
 
 /** W facet → typed cloze of the target span; R facet → meaning recall in the first support language. */
@@ -166,6 +171,7 @@ export function gradeRecall(args: {
     taskFormat: 'typedShort',
     cueLang: task.cueLang,
     cueMode: 'text',
+    ...(task.nearest ? { nearest: true } : {}),
     response: { text: answer.responseText },
     correct: answer.correct,
     partial: answer.partial,
