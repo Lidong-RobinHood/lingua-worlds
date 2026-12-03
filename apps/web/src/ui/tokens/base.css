@@ -72,3 +72,8 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .ruler { position: relative; height: 10px; border-radius: var(--r-pill); background: var(--c-surface-2); border: var(--bw) solid var(--c-line); margin: var(--s-1) 0 var(--s-3); }
 .ruler-tick { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--c-text-muted); transform: translateX(-1px); }
 .ruler-mark { position: absolute; top: -5px; width: 18px; height: 18px; border-radius: 50%; background: var(--c-primary); border: 2px solid var(--c-surface); transform: translateX(-9px); }
+
+/* Accent bar (UI_SPEC §5 AnswerInput) */
+.accent-bar { flex-wrap: wrap; gap: var(--s-1); }
+.accent-key { min-width: 44px; min-height: 44px; border: var(--bw) solid var(--c-line); border-radius: var(--r-sm); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--t-lg); cursor: pointer; }
+.accent-key:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 1px; }

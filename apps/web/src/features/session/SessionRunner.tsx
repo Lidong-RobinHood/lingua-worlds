@@ -46,8 +46,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const shownAt = useRef(0);
 
   useEffect(() => {
-    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}`, { replace: true });
-  }, [id, nav, lang, minutes, query.context]);
+    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}`, { replace: true });
+  }, [id, nav, lang, minutes, query.context, query.sound]);
 
   useEffect(() => {
     if (!profile || !pl || !entry) return;
@@ -316,8 +316,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <Screen title={progress} back={close}>
         <div className="card stack" aria-live="polite">
           <p className={ok ? 'ok' : 'retry'}>
-            <strong>{ok ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
+            <strong>{ok && !result.check.partial ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
           </p>
+          {ok && result.check.partial && <p data-testid="partial">{t(`session.partial.${result.check.partial}`)}</p>}
           <Sentence pack={pack} task={step.task} reveal />
           {step.task.clipHash && s.clips.has(pack.manifest.lang, step.task.clipHash) && (
             <button type="button" className="btn" data-testid="listen" onClick={() => void s.clips.play(pack.manifest.lang, step.task.clipHash!)}>

@@ -65,8 +65,20 @@ export interface PackManifestLite {
   copy: { almost: string };
 }
 
+/** LANGUAGE_PACK_SPEC §3.9 input method. */
+export interface InputMethod {
+  /** Inputs must ignore Enter while composing (IME languages). */
+  ime: boolean;
+  /** Characters offered under typed answers (tap inserts at the cursor). */
+  accentBar?: string[];
+  handwriting: 'none' | 'optional';
+  inputAttrs: { lang: string; autocapitalize: 'off'; autocorrect: 'off'; spellcheck: false };
+}
+
 export interface LanguagePack {
   manifest: PackManifestLite;
+  /** §3.9 (optional until every pack declares it). */
+  input?: InputMethod;
   text: { typography: Typography; normalise(input: string): NormaliseResult };
   check: AnswerChecker;
   /** LANGUAGE_PACK_SPEC §3 MemoryAids (subset): the pack's hook pool for the §14 rescue sheet. */

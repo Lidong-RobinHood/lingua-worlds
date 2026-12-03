@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { CheckMode, ClipPlayer, LanguagePack, PlanItem } from '@lw/core';
 import { useI18n } from '../../state/i18n';
+import { AccentBar } from '../../ui/components/AccentBar';
 
 type Glossed = { text: string; gloss: Record<string, string>; audio?: { clipHash: string } };
 
@@ -69,7 +70,7 @@ export function FloorCard({ item, pack, clips, support, mode, onDone }: { item: 
   );
   if (item.kind === 'opener')
     return (
-      <div className="stack" data-testid="floor-opener">
+      <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>
         <span className="badge">{t('floor.scene')}</span>
         <Listenable pack={pack} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} />
         {cont}
@@ -101,6 +102,7 @@ export function FloorCard({ item, pack, clips, support, mode, onDone }: { item: 
 function Echo({ text, pack, mode, onDone }: { text: string; pack: LanguagePack; mode: CheckMode; onDone(): void }) {
   const { t } = useI18n();
   const [value, setValue] = useState('');
+  const echoRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<'ask' | 'ok' | 'almost'>('ask');
   const check = () => {
     if (!value.trim()) return;
@@ -121,7 +123,8 @@ function Echo({ text, pack, mode, onDone }: { text: string; pack: LanguagePack; 
         {pack.text.typography.display(text)}
       </p>
       <label htmlFor="echo">{t('floor.echoPrompt')}</label>
-      <input id="echo" type="text" lang={pack.manifest.bcp47} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKey} autoFocus />
+      <input id="echo" ref={echoRef} type="text" lang={pack.manifest.bcp47} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKey} autoFocus />
+      {state === 'ask' && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={echoRef} value={value} onChange={setValue} label={t('session.accents')} />}
       {state === 'ask' && (
         <button type="button" className="btn btn-primary btn-wide" onClick={check} disabled={!value.trim()}>
           {t('floor.check')}

@@ -7,6 +7,8 @@ export { manifest };
 export const pack: LanguagePack = {
   manifest,
   text: { typography, normalise },
+  // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
+  input: { ime: false, accentBar: ['é', 'è', 'ê', 'ë', 'à', 'â', 'ô', 'û', 'ù', 'ç', 'œ', 'ï', 'î', '«', '»'], handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
   check: makeChecker(normalise),
 };
 

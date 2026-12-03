@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { LanguagePack, RecallTask } from '@lw/core';
 import { useI18n } from '../../state/i18n';
+import { AccentBar } from '../../ui/components/AccentBar';
 
 const MARK = '⁣'; // invisible separator: survives typography, split afterwards
 
@@ -113,6 +114,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
         onKeyDown={onKey}
         disabled={disabled}
       />
+      {task.checkWith === 'pack' && !disabled && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={ref} value={value} onChange={setValue} label={t('session.accents')} />}
       <div className="row" onKeyDown={onChoiceKey}>
         <button ref={sureRef} type="button" className="btn btn-primary btn-study" onClick={() => submit('sure')} disabled={disabled || !value.trim()}>
           {t('session.checkSure')}

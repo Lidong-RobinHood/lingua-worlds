@@ -78,3 +78,17 @@ Not yet:
 - The immersion floor is checked against the real Japanese, French and Spanish starter sets for 2, 5 and 15 minutes, sound on and off: complete floor, time budget, short opener in later sessions, natural-speed minimum, items from the starter set.
 
 One fix came out of this. When reviews pile up, items overdue by more than 3 days now always come first, oldest first, so they cannot be pushed back day after day by newer items. This needs your OK (ADR-0038) because the spec's formula alone could not keep its own "within 2 days" promise.
+
+**M2a acceptance — end-to-end scenarios and small app fixes.** New browser tests:
+- E3: full Japanese and French sessions, voice first.
+- E4: typing with a Japanese input method, and the accent bar.
+- E5: memory-hook rescue.
+- E11: offline after install.
+- E16: a trial language stays out of your plans.
+- E17: sound off.
+- E20: floor screens carry the "AI-drafted, unreviewed" note.
+
+Changes you can see:
+- Home offers 15 minutes and a "Sound on / Sound off" switch. Sound off starts the session with text instead of audio. A bug had silently dropped this setting when the session opened; it is fixed.
+- French and Spanish answers have a row of accent keys (é, ç, ñ, ¿ …) under the answer box. A tap inserts the letter where the cursor is.
+- With lenient accent checking, an answer that only misses an accent now says "Presque/Casi — counted as right. Mind the accents." instead of a plain "✓ Right". It still counts as correct and is logged with the accent tag.

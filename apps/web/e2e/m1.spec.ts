@@ -38,7 +38,7 @@ test('E1 (reduced): owner repertoire, ja + fr study, es not enabled; no third-pa
 test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in lang-es', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.getByRole('button', { name: 'desk' }).click();
-  await page.getByRole('button', { name: '5 min' }).click();
+  await page.getByRole('button', { name: '5 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
   // §9 floor: the session opens with a TL scene (text first: the ES pilot has no audio)
   await page.getByTestId('floor-opener').waitFor();
@@ -75,7 +75,7 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
 
 test('E10: export → delete all data → import gives the same cards and events', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: '5 min' }).click();
+  await page.getByRole('button', { name: '5 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
   await runSession(page, 'es');
   await page.getByRole('button', { name: 'Done' }).click();

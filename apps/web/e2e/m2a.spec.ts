@@ -10,7 +10,7 @@ async function axe(page: Page) {
 
 test('M2a floor: a JA session opens voice-first (Listen, text hidden until asked)', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
-  await page.getByRole('button', { name: '5 min' }).click();
+  await page.getByRole('button', { name: '5 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
   const opener = page.getByTestId('floor-opener');
   await opener.waitFor();
@@ -22,13 +22,15 @@ test('M2a floor: a JA session opens voice-first (Listen, text hidden until asked
   await axe(page);
 });
 
-test('M2a §26.4 + §14: sure-but-wrong is re-asked; a second miss offers a hook; the re-test shows it', async ({ page }) => {
+test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own hook stored; re-test 3–5 items later shows it', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: '5 min' }).click();
+  await page.getByRole('button', { name: '5 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
   let target: string | undefined;
   let rescued = false;
   let sawHook = false;
+  let between = 0;
+  let clipped = false;
   for (let guard = 0; guard < 120 && !sawHook; guard++) {
     if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
     if (await page.getByTestId('pretest').isVisible()) {
@@ -62,6 +64,7 @@ test('M2a §26.4 + §14: sure-but-wrong is re-asked; a second miss offers a hook
     if (await echo.isVisible()) {
       await page.getByLabel('Type this line').fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
+      if (rescued) between++;
       continue;
     }
     const recall = page.getByTestId('recall');
@@ -70,7 +73,23 @@ test('M2a §26.4 + §14: sure-but-wrong is re-asked; a second miss offers a hook
       if (rescued && unit === target) {
         await expect(page.getByTestId('hook')).toContainText('my own hook');
         sawHook = true;
+        if (between < 3) {
+          // the re-test never goes past the natural/culture tail (§9.4): then the natural moment comes next
+          await page.getByLabel('Your answer').fill(await correctAnswer(page, 'es'));
+          await page.getByRole('button', { name: 'Check · sure' }).click();
+          await page.getByRole('button', { name: 'Next', exact: true }).click();
+          await page.getByTestId('floor-natural').waitFor({ timeout: 5000 });
+          clipped = true;
+        }
         break;
+      }
+      if (rescued) {
+        // items between the save and the re-test: answered right so no new re-asks are inserted
+        between++;
+        await page.getByLabel('Your answer').fill(await correctAnswer(page, 'es'));
+        await page.getByRole('button', { name: 'Check · sure' }).click();
+        await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
+        continue;
       }
       target ??= unit;
       await page.getByLabel('Your answer').fill('zzz');
@@ -91,6 +110,10 @@ test('M2a §26.4 + §14: sure-but-wrong is re-asked; a second miss offers a hook
   }
   expect(rescued).toBe(true);
   expect(sawHook).toBe(true);
+  expect(between).toBeGreaterThanOrEqual(clipped ? 0 : 3);
+  expect(between).toBeLessThanOrEqual(5);
+  const hooks = (await dump(page, 'lingua-worlds:lang-es', 'mnemonics')) as { unitId: string; text: string; status: string }[];
+  expect(hooks).toEqual([expect.objectContaining({ unitId: target, text: 'my own hook', status: 'mine' })]);
 });
 
 test('E19 (M2a): owner profile → "Check my level" → JA answered correctly and sure → θ_written above the seed, no cards, new JA grammar next', async ({ page }) => {
