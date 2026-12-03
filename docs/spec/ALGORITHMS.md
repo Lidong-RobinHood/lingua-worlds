@@ -114,6 +114,8 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `PIECES_DISTRACTORS` / `PIECES_CHUNK` | `{min: 2, max: 3}` (2 for answers of ≤ 2 pieces) / `{singleUpTo: 4, size: 2, maxChunks: 6}` graphemes for one-token answers | §8.1 |
 | `PIECES_MAX_NEEDED` | 8 (answers needing more pieces stay typed: learner comfort, ADR-0047 addendum) | §8.1 |
 | `COLD_RT_MEDIAN_MS.pieces` / `ABS_SLOW_MS.pieces` | 9000 / 30000 (recorded only; a pieces rating ignores RT) | §3 |
+| *Added for the daily goal ring (`ENGINE_PARAMS_VERSION` 4, ADR-0048)* | | |
+| `DAILY_GOAL_DEFAULT_MIN` | 10 (daily minutes when the learner chose none; one value, never a sum of weekly targets) | UI_SPEC §3.2 |
 
 ---
 

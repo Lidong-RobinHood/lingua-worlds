@@ -31,7 +31,7 @@ test('E1 (reduced): owner repertoire, ja + fr study, es not enabled; no third-pa
   ]);
   const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { repertoire: { languages: { lang: string; level: string }[] } }[];
   expect(profile!.repertoire.languages.map((l) => `${l.lang}:${l.level}`).sort()).toEqual(['de:native', 'en:native', 'fr:B1', 'zh:native']);
-  await expect(page.getByText(/Today’s plan fits \d+ min/)).toBeVisible();
+  await expect(page.getByText(/session is ready|A short one today/)).toBeVisible();
   expect(foreign).toEqual([]);
 });
 

@@ -4,7 +4,7 @@
 // keep-my-data, app language, then "Check my level" or Home. Nothing of §3.1 is dropped; defaults are safe when the
 // learner stops halfway (repertoire = app language native, support languages from it, persistence asked later).
 import { useEffect, useMemo, useState } from 'react';
-import { defaultSupportLangs, newProfile, uuidv7 } from '@lw/core';
+import { DAILY_GOAL_DEFAULT_MIN, defaultSupportLangs, newProfile, uuidv7 } from '@lw/core';
 import type { KnownLanguage, KnownLevel, PackRole } from '@lw/core';
 import { knownLanguages } from '@lw/language-data';
 import { Pills, Sheet } from '../../ui/components/Screen';
@@ -234,7 +234,7 @@ function PostSteps({ cur, next, back, setUiLang }: { cur: (typeof POST)[number];
   const { t, lang: uiLang } = useI18n();
   const nav = useNav();
   const { profile, langs, reload } = useProfile();
-  const [goal, setGoal] = useState<number>(10);
+  const [goal, setGoal] = useState<number>(DAILY_GOAL_DEFAULT_MIN);
   const [rep, setRep] = useState<KnownLanguage[]>(profile?.repertoire.languages ?? []);
   const [support, setSupport] = useState<string[] | undefined>();
   const [persist, setPersist] = useState<boolean | undefined>();

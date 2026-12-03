@@ -488,7 +488,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
               {step.task.cue}
             </p>
           )}
-          {ok && <p className="muted small">{days >= 1 ? t('session.seeYou', { n: days }) : t('session.seeYouSoon')}</p>}
+          {ok && <p className="muted small" data-testid="see-you">{days > 1 ? t('session.seeYou', { n: days }) : days === 1 ? t('session.seeYouOne') : t('session.seeYouSoon')}</p>}
           {!ok && !overridden && (
             <button type="button" className="linkbtn" onClick={() => void override()}>
               {t('session.wasRight')}

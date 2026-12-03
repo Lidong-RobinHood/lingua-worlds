@@ -49,6 +49,8 @@ test('onboarding first win (ES, taps only): welcome → language → level → 2
   await page.getByRole('button', { name: 'Continue' }).click();
   await runSession(page, 'es');
   await expect(page.getByTestId('first-win')).toContainText('first lesson');
+  // one source of truth for the daily goal: before the goal step the ring shows the single default (finding 2)
+  await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '10');
   await expect(page.getByRole('button', { name: 'One more' })).toHaveCount(0);
   await axeBoth(page);
   const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as { completed: boolean; plannedMinutes: number; langs: string[] }[];
@@ -57,6 +59,7 @@ test('onboarding first win (ES, taps only): welcome → language → level → 2
   // the remaining questions, one per screen, with a progress bar
   await page.getByRole('heading', { name: 'Daily goal' }).waitFor();
   await expect(page.getByRole('progressbar')).toBeVisible();
+  await expect(page.getByRole('radio', { name: /10 min/ })).toHaveAttribute('aria-checked', 'true');
   await page.getByRole('radio', { name: /15 min/ }).click();
   await axeBoth(page);
   await page.getByRole('button', { name: 'Continue' }).click();
@@ -120,6 +123,10 @@ test('daily goal ring: self-chosen minutes from the Today sheet', async ({ page 
   const ring = page.getByTestId('goal-ring');
   await expect(ring).toHaveAttribute('data-done', '0');
   await expect(ring).toHaveAttribute('data-goal', '10'); // the onboarding default
+  // the plan line talks about the chosen session length, not a second minutes number (finding 2)
+  await expect(page.getByTestId('plan-line')).toHaveText(/^(Your 5-minute session is ready|A short one today: about \d+ min is ready)$/);
+  await page.getByRole('button', { name: '15 min', exact: true }).click();
+  await expect(page.getByTestId('plan-line')).toHaveText(/^(Your 15-minute session is ready|A short one today: about \d+ min is ready)$/);
   await page.getByRole('button', { name: 'Daily goal — change' }).click();
   const sheet = page.getByTestId('goal-sheet');
   await sheet.getByRole('button', { name: '20 min', exact: true }).click();
@@ -152,6 +159,8 @@ test('My languages: add Spanish after onboarding and start a session with it', a
   await page.goto('./#/');
   const group = page.getByRole('group', { name: 'Language' });
   await expect(group.getByRole('button', { name: 'español', exact: true })).toBeVisible();
+  // adding a language never changes the daily goal (it used to jump to the summed weekly targets)
+  await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '10');
 });
 
 test('My languages: "Stop studying" keeps the data, leaves the plan, and "Study again" brings it back', async ({ page }) => {

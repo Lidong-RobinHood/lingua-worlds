@@ -24,6 +24,8 @@ const CONTEXTS = ['transit-screen', 'home', 'desk', 'transit-audio', 'walk', 'gy
 const AUDIO_CONTEXTS: readonly string[] = ['transit-audio', 'walk', 'gym', 'car'];
 const MINUTES = [2, 5, 15, 30, 60] as const;
 const SOUND = ['on', 'off'] as const;
+/** below this share of the chosen length the plan line says "a short one today" (display wording only) */
+const PLAN_SHORT_SHARE = 0.8;
 
 interface HomePrefs {
   context: (typeof CONTEXTS)[number];
@@ -104,6 +106,10 @@ export function Home() {
     })
     .slice(0, 2);
   const m = lang ? packName(lang) : undefined;
+  /** Finding 2: the line speaks about THIS session (the chosen length), never a second "minutes" number next to the
+   * daily ring; only when clearly less is ready does it say so, calmly. */
+  const planLine = (est: number | undefined, chosen: number) =>
+    est === undefined ? t('common.loading') : est === 0 ? t('home.planNothing') : est < chosen - 1 && est < chosen * PLAN_SHORT_SHARE ? t('home.planShort', { n: est }) : t('home.plan', { min: chosen });
 
   return (
     <Screen
@@ -141,7 +147,7 @@ export function Home() {
             <div>
               <strong lang={m?.bcp47}>{m?.displayName.native}</strong>
               {m?.tier === 'pilot' && <span className="badge"> {t('common.pilot')}</span>}
-              <p className="muted">{audio ? t('home.episode', { n: episode }) : estMin === undefined ? t('common.loading') : estMin > 0 ? t('home.plan', { n: estMin }) : t('home.planNothing')}</p>
+              <p className="muted" data-testid="plan-line">{audio ? t('home.episode', { n: episode }) : planLine(estMin, prefs.minutes)}</p>
             </div>
           </div>
           {deep && estMin !== undefined && estMin > 0 && (

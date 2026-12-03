@@ -14,7 +14,7 @@ test('ES world: Today, path map, lesson feedback panel, finish', async ({ page }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.getByTestId('goal-ring').waitFor();
-  await page.getByText(/Today’s plan fits \d+ min/).waitFor();
+  await page.getByText(/session is ready|A short one today/).waitFor();
   await page.screenshot({ path: out('es-today') });
   await tab(page, 'Path');
   await page.getByTestId('path-node').first().waitFor();
