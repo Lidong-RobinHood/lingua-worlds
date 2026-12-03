@@ -83,3 +83,15 @@ export const MINI_PLACEMENT = { minutes: 5, itemsPerSkill: 6, skills: ['written_
 export const MAX_CLUSTER_RUN = 3;
 export const NEW_SYNONYM_MIN_GAP = 3;
 export const RECEPTION_ONLY_PRODUCTIVE_DISCOUNT = 10;
+
+// ---- workload (ALGORITHMS §14–§16)
+export const REVIEW_SHARE_CAP = 0.65;
+export const BACKLOG_MILD = 1.0;
+export const BACKLOG_SEVERE = 2.0;
+export const BACKLOG_EXIT_OK_DAYS = 3;
+export const RESCUE_AT_LAPSES = 2;
+export const LEECH_AT_LAPSES = 3;
+export const RESCUE_PER_SESSION = 3;
+export const RESCUE_PER_DAY = 5;
+export const PARK_DAYS = 7;
+export const HINT_FADE_REVIEWS = 2;

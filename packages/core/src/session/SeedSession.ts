@@ -1,7 +1,7 @@
 // M1 sessions (ROADMAP M1): due reviews first, then new units in curriculum order. The frontier, allocator
 // and immersion floor replace this in M2a. Pure functions; repositories and UI call them.
-import { EST_SEC, NEW_CAP, RETENTION } from '../config/defaults';
-import type { FacetCode, Profile } from '../model/enums';
+import { EST_SEC, NEW_CAP } from '../config/defaults';
+import type { BacklogLevel, FacetCode, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
 import type { CardRow, ContentContextRow } from '../model/rows';
 import type { Clock, Rng } from '../ports/platform';
@@ -51,12 +51,27 @@ export interface SeedPlan {
 }
 
 /** Fills `minutes` with due reviews (oldest due first), then new units in order (cost: intro + first try). */
-export function planSeedSession(input: { units: SeedUnit[]; cards: CardRow[]; now: Date; minutes: number; profile: Profile; newToday: number; todayKey?: string }): SeedPlan {
+export function planSeedSession(input: {
+  units: SeedUnit[];
+  cards: CardRow[];
+  now: Date;
+  minutes: number;
+  profile: Profile;
+  newToday: number;
+  todayKey?: string;
+  /** §15 remaining new units today (overrides NEW_CAP − newToday). */
+  newBudget?: number;
+  /** §16 under a backlog guard: due queue ordered by this priority (highest first). */
+  priority?: (c: CardRow) => number;
+}): SeedPlan {
   const budget = input.minutes * 60;
   const now = input.now.getTime();
   let used = 0;
   const reviews: CardRow[] = [];
-  const due = input.cards.filter((c) => c.status === 'active' && c.due <= now && !(input.todayKey && isBuried(c, input.todayKey))).sort((a, b) => a.due - b.due || (a.unitId < b.unitId ? -1 : 1));
+  const pr = input.priority;
+  const due = input.cards
+    .filter((c) => c.status === 'active' && c.due <= now && !(input.todayKey && isBuried(c, input.todayKey)))
+    .sort((a, b) => (pr ? pr(b) - pr(a) : 0) || a.due - b.due || (a.unitId < b.unitId ? -1 : 1));
   for (const c of due) {
     const cost = EST_SEC[c.facet];
     if (used + cost > budget * 1.1 && reviews.length > 0) break;
@@ -65,7 +80,7 @@ export function planSeedSession(input: { units: SeedUnit[]; cards: CardRow[]; no
   }
   const known = new Set(input.cards.map((c) => c.unitId));
   const newUnits: SeedUnit[] = [];
-  let cap = Math.max(0, NEW_CAP[input.profile] - input.newToday);
+  let cap = input.newBudget ?? Math.max(0, NEW_CAP[input.profile] - input.newToday);
   for (const u of [...input.units].sort((a, b) => a.order - b.order)) {
     if (cap <= 0) break;
     if (known.has(u.id)) continue;
@@ -127,6 +142,8 @@ export function gradeRecall(args: {
   task: RecallTask;
   card: CardRow;
   answer: AnswerInput;
+  /** §16: severe backlog lowers DR for newly scheduled intervals (floor 0.80). */
+  guard?: BacklogLevel;
   sched: SchedulerService;
   clock: Clock;
   rng: Rng;
@@ -151,7 +168,7 @@ export function gradeRecall(args: {
     mode: 'screen',
   };
   const ev = evaluate(grade, rtClass(grade, { n: 0, median: 0, q25: 0, q90: 0 }, answer.responseText.length), { sttCheckPassed: false });
-  const dr = RETENTION[args.profile];
+  const dr = sched.retentionFor(args.profile, task.facet, args.guard ?? 'ok');
   const applied = ev.rating !== undefined ? sched.apply(card, ev.rating, now, dr) : undefined;
   const event: ReviewEvent = {
     id: uuidv7(clock, rng),

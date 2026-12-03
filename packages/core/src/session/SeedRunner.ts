@@ -1,6 +1,6 @@
 // M1 session service (ROADMAP M1): wires SeedSession's pure functions to the repositories.
 // Content load, plan, task queue, submit (event before card, one transaction), "I was right", session row.
-import type { FacetCode, Profile } from '../model/enums';
+import type { BacklogLevel, FacetCode, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
 import type { CardRow, ContentContextRow, ContentUnitRow, SessionRow } from '../model/rows';
 import type { CheckMode, CheckResult, LanguagePack, PackManifestLite } from '../ports/pack';
@@ -11,13 +11,13 @@ import { ENGINE_PARAMS_VERSION } from '../config/defaults';
 import { normaliseGloss } from '../engine/answerCheck';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
-import { buryAfterReview, leakedUnits } from '../scheduler/SiblingService';
+import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
 import { rotateContext } from '../engine/ContextRotator';
 import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
 import { SKILL_OF } from '../engine/LearnerModel';
 import { buildLearnerModel, levelSeed } from '../engine/LearnerReplay';
-import { NEW_CAP } from '../config/defaults';
+import { backlogPriority, backlogRatio, dailyNewBudget, nextGuardState, remainingNewToday, type GuardState } from '../engine/Workload';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
 import {
   buildRecallTask,
@@ -154,6 +154,8 @@ export function frontierPick(i: { manifest: PackManifestLite; units: SeedUnit[];
 
 
 export class SeedRunner {
+  /** §16 guard level per language from the last plan (applied to newly scheduled intervals). */
+  private readonly guards = new Map<string, BacklogLevel>();
   constructor(
     private readonly repos: Repos,
     private readonly sched: SchedulerService,
@@ -192,14 +194,22 @@ export class SeedRunner {
     const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === args.lang);
     const events = await repo.listEvents(args.profileId);
     // ALGORITHMS §6: new units come from the frontier of the learner model (curriculum order without a manifest).
+    // §16 backlog guard (state kept per language, exit after 3 ok days) and §15 new-item budget.
+    const guardKey = `backlogGuard:${args.lang}`;
+    const prevGuard = await this.repos.core.getSetting<GuardState>(args.profileId, guardKey);
+    const guard = nextGuardState(prevGuard, backlogRatio(cards.filter((c) => !isBuried(c, today)), now.getTime(), pl?.weeklyMinutesTarget ?? 140), today);
+    if (!prevGuard || prevGuard.level !== guard.level || prevGuard.okDays !== guard.okDays || prevGuard.lastDay !== guard.lastDay) await this.repos.core.putSetting({ profileId: args.profileId, key: guardKey, value: guard, updatedAt: now.getTime() });
+    this.guards.set(args.lang, guard.level);
+    const newBudget = remainingNewToday(dailyNewBudget(args.profile, guard.level), newToday, 0);
     let candidates = units;
     const nearestIds = new Set<string>();
     if (args.manifest) {
-      const frontier = frontierPick({ manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: Math.max(0, NEW_CAP[args.profile] - newToday), now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
+      const frontier = frontierPick({ manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
       candidates = frontier.map((x, k) => ({ ...x.unit.seed, order: k }));
       for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
     }
-    const plan = planSeedSession({ units: candidates, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today });
+    const priority = guard.level === 'ok' ? undefined : (c: CardRow) => backlogPriority(c, now.getTime(), (x) => this.sched.retrievability(x, now));
+    const plan = planSeedSession({ units: candidates, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today, newBudget, ...(priority ? { priority } : {}) });
     const steps: SessionStep[] = [];
     const prof = await this.repos.core.getProfile(args.profileId);
     const cueLangs = cueLanguages(args.supportLangs, prof?.repertoire.languages ?? []);
@@ -271,7 +281,7 @@ export class SeedRunner {
       errorTags: check.errorTags,
     };
     const deviceId = await this.deviceId();
-    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile });
+    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok' });
     const others = introduced.filter((c) => c.facet !== step.task.facet);
     // §2.3: a card that reached the unlock stability makes its locked target facets `ready` (same transaction).
     const allCards = await repo.listCards(args.profileId);
