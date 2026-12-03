@@ -34,7 +34,7 @@ const langArb = (id: string) =>
     }),
   );
 const langsArb = fc.tuple(...IDS.map(langArb));
-const pairArb = fc.dictionary(fc.constantFrom('xa,xb', 'xa,xc', 'xa,xd', 'xb,xc', 'xb,xd', 'xc,xd'), fc.constantFrom<InterferenceLevel>('none', 'low', 'medium', 'high'));
+const pairArb = fc.dictionary(fc.constantFrom('xa,xb', 'xa,xc', 'xa,xd', 'xb,xc', 'xb,xd', 'xc,xd'), fc.constantFrom<InterferenceLevel>('none', 'medium', 'high'));
 const screenCtx: PickerContext[] = ['transit-screen', 'home', 'desk'];
 const audioCtx: PickerContext[] = ['transit-audio', 'walk', 'gym', 'car', 'home'];
 const budgetCtxArb = fc.oneof(

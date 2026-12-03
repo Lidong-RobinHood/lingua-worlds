@@ -38,7 +38,8 @@ import type { Clock } from '../ports/platform';
 
 export type Strand = 'input' | 'output' | 'language' | 'fluency';
 export const STRANDS: readonly Strand[] = ['input', 'output', 'language', 'fluency'];
-export type InterferenceLevel = 'none' | 'low' | 'medium' | 'high';
+import type { InterferenceLevel } from '../transfer/types';
+export type { InterferenceLevel };
 export type BudgetMinutes = 2 | 5 | 10 | 15 | 20 | 30 | 45 | 60;
 
 /** Per-language allocator input (§10 `LangState`). Minutes are planning minutes (Σ EST_SEC / 60). */
@@ -123,7 +124,7 @@ export interface Allocation {
 }
 
 const AUDIO_CONTEXTS: ReadonlySet<PickerContext> = new Set(['transit-audio', 'walk', 'gym', 'car']);
-const RANK: Record<InterferenceLevel, number> = { none: 0, low: 1, medium: 2, high: 3 };
+const RANK: Record<InterferenceLevel, number> = { none: 0, medium: 2, high: 3 };
 const WEEK_MS = 7 * 24 * 3600 * 1000;
 
 /** §9.2 strands each context can serve (input = listening/reading, output, language-focused, fluency). */

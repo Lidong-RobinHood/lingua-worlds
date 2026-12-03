@@ -75,7 +75,7 @@ describe('planAllocation (§10)', () => {
     }
   });
   it('watch "low" does not separate', () => {
-    const a = planAllocation(input({ budgetMin: 15, langs: [lang('xa'), lang('xb')], interference: () => 'low' }));
+    const a = planAllocation(input({ budgetMin: 15, langs: [lang('xa'), lang('xb')], interference: () => 'none' }));
     expect(a.blocks.map((b) => b.lang).sort()).toEqual(['xa', 'xb']);
   });
   it('soft cooldown: a close study pack studied < 4 h ago lowers the score; after 4 h it does not', () => {
