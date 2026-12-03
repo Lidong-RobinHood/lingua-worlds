@@ -1,0 +1,88 @@
+// Root: contexts, content loading for enabled packs, hash routes (UI_SPEC §2, M1 subset).
+import { useContext, useEffect, useMemo, useState } from 'react';
+import type { ContentContextRow, ContentUnitRow } from '@lw/core';
+import { About } from '../features/about/About';
+import { Home } from '../features/home/Home';
+import { Onboarding } from '../features/onboarding/Onboarding';
+import { SessionRunner } from '../features/session/SessionRunner';
+import { Settings } from '../features/settings/Settings';
+import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
+import { I18nContext, makeT } from '../state/i18n';
+import { ProfileContext, useProfileLoader } from '../state/profile';
+import { NavContext, parsePath } from '../state/router';
+import { ServicesContext, type Nav, type Services } from '../state/services';
+
+export function App({ services, nav, initialUiLang }: { services: Services; nav: Nav; initialUiLang: string | null }) {
+  return (
+    <ServicesContext.Provider value={services}>
+      <NavContext.Provider value={nav}>
+        <Root initialUiLang={initialUiLang} />
+      </NavContext.Provider>
+    </ServicesContext.Provider>
+  );
+}
+
+function Root({ initialUiLang }: { initialUiLang: string | null }) {
+  const s = useMemoServices();
+  const profile = useProfileLoader();
+  const [uiLang, setUiLang] = useState(initialUiLang ?? pickUiLang(s.services.deviceUiLangs));
+  const [contentReady, setContentReady] = useState(false);
+  useEffect(() => {
+    // follow the stored profile when it loads or changes
+    const stored = profile.profile?.uiLang;
+    if (stored) setUiLang(stored);
+  }, [profile.profile?.uiLang]);
+  const i18n = useMemo(
+    () => ({
+      lang: uiLang,
+      t: makeT(s.services.catalogs[uiLang] ?? s.services.catalogs[FALLBACK_UI_LANG]!, s.services.catalogs[FALLBACK_UI_LANG]!),
+      setLang: (l: string) => {
+        setUiLang(l);
+        s.services.savePref('uiLang', l);
+      },
+    }),
+    [uiLang, s.services],
+  );
+  const langKey = profile.loading ? '' : profile.langs.filter((x) => x.enabled).map((x) => x.lang).sort().join(',');
+  useEffect(() => {
+    if (profile.loading) return;
+    let live = true;
+    setContentReady(false);
+    void (async () => {
+      for (const lang of langKey.split(',').filter(Boolean)) {
+        const e = s.services.packs.find((p) => p.pack.manifest.lang === lang);
+        if (e) await s.services.runner.ensureContent(lang, e.contentVersion, async () => (await e.loadContent()) as { units: ContentUnitRow[]; contexts: ContentContextRow[] });
+      }
+      if (live) setContentReady(true);
+    })();
+    return () => {
+      live = false;
+    };
+  }, [profile.loading, langKey, s.services]);
+
+  const { segments, query } = parsePath(s.path);
+  const [head, arg] = segments;
+  let screen;
+  if (profile.loading) screen = null;
+  else if (!profile.profile) screen = <Onboarding step={head === 'onboarding' ? arg : undefined} />;
+  else if (head === 'welcome' || head === 'onboarding') screen = <Onboarding step={arg} />;
+  else if (!contentReady) screen = <p>{i18n.t('common.loading')}</p>;
+  else if (head === 'session' && arg) screen = <SessionRunner key={arg === 'new' ? `new-${query.lang}` : arg} id={arg} query={query} />;
+  else if (head === 'settings') screen = <Settings />;
+  else if (head === 'about') screen = <About />;
+  else screen = <Home />;
+
+  return (
+    <I18nContext.Provider value={i18n}>
+      <ProfileContext.Provider value={profile}>
+        <div lang={uiLang}>{screen}</div>
+      </ProfileContext.Provider>
+    </I18nContext.Provider>
+  );
+}
+
+function useMemoServices() {
+  const services = useContext(ServicesContext)!;
+  const nav = useContext(NavContext)!;
+  return { services, path: nav.path };
+}

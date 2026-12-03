@@ -1,0 +1,60 @@
+// ALGORITHMS §0: the single source of engine parameters. Changing any default bumps
+// ENGINE_PARAMS_VERSION and updates ALGORITHMS §0 (golden rule 13).
+// Only the parameters used by code built so far are listed; later milestones add theirs.
+import type { FacetCode, Profile, TaskFormat } from '../model/enums';
+
+export const ENGINE_PARAMS_VERSION = 1;
+
+export const DAY_START_HOUR = 4;
+
+export const RETENTION: Record<Profile, number> = { grow: 0.9, maintain: 0.85, pause: 0.8 };
+export const RETENTION_FLOOR = 0.8;
+export const CULTURE_RETENTION_DELTA = -0.05;
+export const BACKLOG_RETENTION_DROP = 0.03;
+export const MAX_INTERVAL_DAYS = 365;
+export const ENABLE_FUZZ = true;
+export const ENABLE_SHORT_TERM = true;
+
+export const FACET_UNLOCK_STABILITY_DAYS = 7;
+
+export const EST_SEC: Record<FacetCode, number> = { R: 8, L: 10, W: 20, S: 15, D: 10, V: 15, A: 6, C: 25, P: 30, H: 25 };
+
+export const COLD_RT_MEDIAN_MS: Record<TaskFormat, number> = { choice: 4000, typedShort: 9000, typedSentence: 20000, spoken: 12000 };
+export const ABS_SLOW_MS: Record<TaskFormat, number> = { choice: 15000, typedShort: 30000, typedSentence: 90000, spoken: 40000 };
+export const RT_WINDOW = 200;
+export const RT_FAST_Q = 0.25;
+export const RT_SLOW_Q = 0.9;
+export const RT_LENGTH_FACTOR_PER_CHAR = 0.04;
+/** Below this many correct responses, cold-start medians are used (ALGORITHMS §3.2). */
+export const RT_MIN_SAMPLES = 30;
+
+export const EVIDENCE_WEIGHT = {
+  review: 1.0,
+  audit: 1.0,
+  transfer: 1.0,
+  probe: 1.0,
+  challenge: 1.0,
+  self_report: 0.6,
+  selfCompare: 0.6,
+  pretest: 0.3,
+  exposure: 0.15,
+  mock: 0.3,
+  slowCorrect: 0.7,
+} as const;
+
+export const OVERCONFIDENCE = { window: 100, alertRate: 0.15, explicitAnswers: 50 } as const;
+
+export const MASTERY_RECALLS = 2;
+export const MASTERY_MIN_GAP_DAYS = 7;
+export const MASTERY_TRANSFERS = 1;
+
+export const MIN_CONTEXTS = { tracked: 6, receptiveOwn: 2, user: 3 } as const;
+
+/** M1 sessions: due reviews first, then new units in curriculum order (ROADMAP M1). */
+export const SESSION_MINUTES_SCREEN = [2, 5, 15, 30, 60] as const;
+export const NEW_CAP: Record<Profile, number> = { grow: 20, maintain: 6, pause: 0 };
+export const CAR_MIN_STABILITY_DAYS = 7;
+
+/** Ring-buffer sizes (DATA_MODEL §2). */
+export const REQUEST_LOG_MAX = 1000;
+export const APP_ERRORS_MAX = 500;

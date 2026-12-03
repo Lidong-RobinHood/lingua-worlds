@@ -1,0 +1,12 @@
+{
+ "typography": [["そうですね, わかりました.", "そうですね、わかりました。"], ["本当?", "本当？"], ["OK, fine.", "OK, fine."]],
+ "checks": [
+  ["にかぎって", ["にかぎって"], "strict", true, null],
+  ["にかぎって。", ["にかぎって"], "strict", true, null],
+  [" に 限って ", ["に限って"], "strict", true, null],
+  ["ニカギッテ", ["にかぎって"], "lenient", true, "minor"],
+  ["ニカギッテ", ["にかぎって"], "strict", false, "minor"],
+  ["ｶﾞﾁ", ["ガチ"], "strict", true, null],
+  ["にもかかわらず", ["に限って"], "lenient", false, null]
+ ]
+}

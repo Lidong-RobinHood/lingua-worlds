@@ -1,0 +1,471 @@
+{
+  "promptVersion": "floor@1",
+  "scenes": [
+    {
+      "id": "es.scene.001",
+      "text": "Es por la mañana y el mercado ya está abierto; hay fruta, pan y mucha gente.",
+      "setting": "market",
+      "gloss": {
+        "en": "It's morning and the market is already open; there's fruit, bread and lots of people.",
+        "de": "Es ist Morgen und der Markt hat schon geöffnet; es gibt Obst, Brot und viele Leute.",
+        "zh": "现在是早上，市场已经开门了，有水果、面包，还有很多人。"
+      }
+    },
+    {
+      "id": "es.scene.002",
+      "text": "Ahora estamos en la estación; el tren llega en cinco minutos y hace frío.",
+      "setting": "train station",
+      "gloss": {
+        "en": "Now we're at the station; the train arrives in five minutes and it's cold.",
+        "de": "Jetzt sind wir am Bahnhof; der Zug kommt in fünf Minuten an und es ist kalt.",
+        "zh": "现在我们在火车站，火车五分钟后到，天气很冷。"
+      }
+    },
+    {
+      "id": "es.scene.003",
+      "text": "En la cocina de la abuela huele a café y hay agua en el fuego.",
+      "setting": "grandmother's kitchen",
+      "gloss": {
+        "en": "Grandma's kitchen smells of coffee and there's water on the stove.",
+        "de": "In Omas Küche riecht es nach Kaffee und auf dem Herd steht Wasser.",
+        "zh": "奶奶的厨房里飘着咖啡香，炉子上烧着水。"
+      }
+    },
+    {
+      "id": "es.scene.004",
+      "text": "Es lunes y en la oficina todos llegan con su abrigo y un café en la mano.",
+      "setting": "office",
+      "gloss": {
+        "en": "It's Monday and everyone arrives at the office with their coat and a coffee in hand.",
+        "de": "Es ist Montag und im Büro kommen alle mit Mantel und einem Kaffee in der Hand an.",
+        "zh": "今天是星期一，办公室里每个人都穿着大衣、手里拿着一杯咖啡来上班。"
+      }
+    },
+    {
+      "id": "es.scene.005",
+      "text": "Esta noche hay fiesta en la plaza del pueblo; allí hay música, luces y niños jugando.",
+      "setting": "village festival",
+      "gloss": {
+        "en": "Tonight there's a festival in the village square; there's music, lights and children playing there.",
+        "de": "Heute Abend ist Fest auf dem Dorfplatz; dort gibt es Musik, Lichter und spielende Kinder.",
+        "zh": "今晚村里的广场上有节日活动，那里有音乐、灯光，还有玩耍的孩子们。"
+      }
+    }
+  ],
+  "natural": [
+    {
+      "id": "es.nat.001",
+      "kind": "line",
+      "text": "—Hola, buenos días. ¿Me pone un café con leche, por favor? —Claro. ¿Algo más? —Sí, una tostada con tomate. —Muy bien. Son tres euros con cincuenta. —Aquí tiene. Gracias.",
+      "situation": "ordering breakfast at a café counter",
+      "lemmas": [
+        "bueno",
+        "día",
+        "poner",
+        "café",
+        "leche",
+        "claro",
+        "más",
+        "tostada",
+        "tomate",
+        "bien",
+        "ser",
+        "euro",
+        "aquí",
+        "tener"
+      ],
+      "gloss": {
+        "en": "\"Hello, good morning. Could I have a white coffee, please?\" \"Sure. Anything else?\" \"Yes, a piece of toast with tomato.\" \"Very good. That's three euros fifty.\" \"Here you are. Thanks.\"",
+        "de": "„Hallo, guten Morgen. Einen Milchkaffee, bitte.“ „Gern. Sonst noch etwas?“ „Ja, ein Toast mit Tomate.“ „Sehr gut. Das macht drei Euro fünfzig.“ „Bitte schön. Danke.“",
+        "zh": "“你好，早上好。请给我一杯牛奶咖啡。”“好的。还要别的吗？”“要，一片番茄吐司。”“好的，一共三欧五十。”“给您。谢谢。”"
+      }
+    },
+    {
+      "id": "es.nat.002",
+      "kind": "line",
+      "text": "—Perdone, ¿la farmacia está abierta ahora? —Sí, está abierta hasta las nueve. Está allí, al lado del banco. —¿Al lado del banco? Muchas gracias. —De nada. ¡Adiós!",
+      "situation": "asking a passer-by for directions",
+      "lemmas": [
+        "perdonar",
+        "farmacia",
+        "estar",
+        "abierto",
+        "ahora",
+        "allí",
+        "lado",
+        "banco",
+        "mucho"
+      ],
+      "gloss": {
+        "en": "\"Excuse me, is the pharmacy open now?\" \"Yes, it's open until nine. It's over there, next to the bank.\" \"Next to the bank? Thank you very much.\" \"You're welcome. Bye!\"",
+        "de": "„Entschuldigung, hat die Apotheke jetzt geöffnet?“ „Ja, sie hat bis neun Uhr geöffnet. Sie ist dort, neben der Bank.“ „Neben der Bank? Vielen Dank.“ „Gern geschehen. Tschüss!“",
+        "zh": "“打扰一下，药店现在开门吗？”“开着，营业到九点。就在那儿，银行旁边。”“银行旁边？非常感谢。”“不客气。再见！”"
+      }
+    },
+    {
+      "id": "es.nat.003",
+      "kind": "line",
+      "text": "—Mamá, ¿dónde está mi abrigo? —Está en tu habitación, encima de la cama. Hoy hace mucho frío, así que llévalo. —Vale. ¿Y tú vas a casa de la abuela? —Sí, a las seis.",
+      "situation": "a parent and child at home before going out",
+      "lemmas": [
+        "mamá",
+        "dónde",
+        "estar",
+        "abrigo",
+        "habitación",
+        "encima",
+        "cama",
+        "hoy",
+        "hacer",
+        "mucho",
+        "frío",
+        "así",
+        "llevar",
+        "vale",
+        "ir",
+        "casa",
+        "abuela"
+      ],
+      "gloss": {
+        "en": "\"Mum, where's my coat?\" \"It's in your room, on the bed. It's very cold today, so take it.\" \"OK. And are you going to Grandma's?\" \"Yes, at six.\"",
+        "de": "„Mama, wo ist mein Mantel?“ „Er ist in deinem Zimmer, auf dem Bett. Heute ist es sehr kalt, also nimm ihn mit.“ „Okay. Und gehst du zu Oma?“ „Ja, um sechs.“",
+        "zh": "“妈妈，我的大衣在哪儿？”“在你房间里，床上。今天很冷，所以穿上吧。”“好的。那你去奶奶家吗？”“去，六点去。”"
+      }
+    },
+    {
+      "id": "es.nat.004",
+      "kind": "line",
+      "text": "Yo trabajo en una oficina en el centro. Normalmente voy en metro, pero a veces voy andando porque me gusta. Llego a las nueve, tomo un café con mis compañeros y empiezo a trabajar.",
+      "situation": "someone describing their morning routine",
+      "lemmas": [
+        "trabajar",
+        "oficina",
+        "centro",
+        "normalmente",
+        "ir",
+        "metro",
+        "a veces",
+        "andar",
+        "gustar",
+        "llegar",
+        "tomar",
+        "café",
+        "compañero",
+        "empezar"
+      ],
+      "gloss": {
+        "en": "I work in an office in the centre. I usually go by metro, but sometimes I walk because I like it. I arrive at nine, have a coffee with my colleagues and start working.",
+        "de": "Ich arbeite in einem Büro im Zentrum. Normalerweise fahre ich mit der U-Bahn, aber manchmal gehe ich zu Fuß, weil es mir gefällt. Ich komme um neun an, trinke mit meinen Kollegen einen Kaffee und fange an zu arbeiten.",
+        "zh": "我在市中心的一间办公室工作。我一般坐地铁去，但有时候走路去，因为我喜欢走路。我九点到，和同事喝杯咖啡，然后开始工作。"
+      }
+    },
+    {
+      "id": "es.nat.005",
+      "kind": "line",
+      "text": "—¿Qué queréis beber? —Yo, agua, por favor. —Y yo, un zumo de naranja. —Muy bien. ¿Y para comer? —¿Qué nos recomienda? —Hoy la paella está muy buena. —Pues dos paellas, entonces.",
+      "situation": "two friends ordering at a restaurant",
+      "lemmas": [
+        "querer",
+        "beber",
+        "agua",
+        "zumo",
+        "naranja",
+        "bien",
+        "comer",
+        "recomendar",
+        "hoy",
+        "paella",
+        "estar",
+        "bueno",
+        "entonces"
+      ],
+      "gloss": {
+        "en": "\"What would you like to drink?\" \"Water for me, please.\" \"And an orange juice for me.\" \"Very good. And to eat?\" \"What do you recommend?\" \"The paella is very good today.\" \"Two paellas, then.\"",
+        "de": "„Was möchtet ihr trinken?“ „Für mich Wasser, bitte.“ „Und für mich einen Orangensaft.“ „Sehr gut. Und zum Essen?“ „Was empfehlen Sie uns?“ „Heute ist die Paella sehr gut.“ „Dann zwei Paellas.“",
+        "zh": "“你们想喝点什么？”“我要水，谢谢。”“我要一杯橙汁。”“好的。吃点什么呢？”“您推荐什么？”“今天的海鲜饭很好吃。”“那就两份海鲜饭吧。”"
+      }
+    },
+    {
+      "id": "es.nat.006",
+      "kind": "passage",
+      "text": "Hola, Lucía, soy Marta. Te llamo porque el sábado es el cumpleaños de mi abuela y vamos a hacer una comida en su casa, en el pueblo. Empezamos a las dos, más o menos. Mi madre va a hacer una tortilla de patatas muy grande y mi hermano lleva el pan y la fruta. ¿Puedes venir? Mi abuela siempre pregunta por ti y dice que eres muy simpática. Mis primos también van, con los niños. Si quieres, voy a tu casa en coche a las doce y vamos juntas. El viaje es de una hora, más o menos. Ah, y lleva un abrigo, porque allí por la tarde hace frío. Si no puedes, no pasa nada, de verdad. Llámame esta noche o mañana por la mañana, ¿vale? Un beso muy fuerte. ¡Adiós!",
+      "situation": "a voicemail inviting a friend to a family lunch",
+      "lemmas": [
+        "llamar",
+        "sábado",
+        "ser",
+        "cumpleaños",
+        "abuela",
+        "ir",
+        "hacer",
+        "comida",
+        "casa",
+        "pueblo",
+        "empezar",
+        "más",
+        "menos",
+        "madre",
+        "tortilla",
+        "patata",
+        "grande",
+        "hermano",
+        "llevar",
+        "pan",
+        "fruta",
+        "poder",
+        "venir",
+        "siempre",
+        "preguntar",
+        "querer",
+        "coche",
+        "junto",
+        "viaje",
+        "hora",
+        "abrigo",
+        "allí",
+        "tarde",
+        "frío",
+        "pasar",
+        "nada",
+        "verdad",
+        "noche",
+        "mañana",
+        "vale",
+        "beso",
+        "fuerte",
+        "decir",
+        "simpático",
+        "primo",
+        "también",
+        "niño"
+      ],
+      "gloss": {
+        "en": "Hi Lucía, it's Marta. I'm calling because on Saturday it's my grandmother's birthday and we're having a lunch at her house in the village. We start at two, more or less. My mother is going to make a very big potato omelette and my brother is bringing the bread and the fruit. Can you come? My grandmother always asks about you and says you are very nice. My cousins are coming too, with the kids. If you like, I'll come to your place by car at twelve and we can go together. The trip takes about an hour. Oh, and bring a coat, because it gets cold there in the afternoon. If you can't, it's no problem, really. Call me tonight or tomorrow morning, OK? Lots of love. Bye!",
+        "de": "Hallo Lucía, hier ist Marta. Ich rufe an, weil am Samstag meine Oma Geburtstag hat und wir bei ihr im Dorf ein Mittagessen machen. Wir fangen ungefähr um zwei an. Meine Mutter macht eine sehr große Kartoffeltortilla und mein Bruder bringt Brot und Obst mit. Kannst du kommen? Meine Oma fragt immer nach dir und sagt, dass du sehr nett bist. Meine Cousins kommen auch, mit den Kindern. Wenn du willst, komme ich um zwölf mit dem Auto zu dir und wir fahren zusammen. Die Fahrt dauert ungefähr eine Stunde. Ach, und nimm einen Mantel mit, denn dort ist es nachmittags kalt. Wenn du nicht kannst, ist das kein Problem, wirklich. Ruf mich heute Abend oder morgen früh an, okay? Ganz liebe Grüße. Tschüss!",
+        "zh": "嗨，露西娅，我是玛尔塔。我打电话是因为星期六是我奶奶的生日，我们要在她村里的家里吃午饭。大概两点开始。我妈妈要做一个很大的土豆饼，我哥哥带面包和水果。你能来吗？我奶奶总是问起你，说你人很好。我的表兄弟姐妹也会带着孩子们来。如果你愿意，我十二点开车去你家接你，我们一起去。路上大概一个小时。哦，记得带件大衣，因为那边下午很冷。如果你来不了也没关系，真的。今晚或者明天早上给我回个电话，好吗？抱抱你。再见！"
+      }
+    },
+    {
+      "id": "es.nat.007",
+      "kind": "passage",
+      "text": "Buenos días, señoras y señores. Bienvenidos a la estación. Les informamos de que el tren con destino a Valencia sale hoy con veinte minutos de retraso. El tren va a salir del andén número cuatro, no del andén dos. Repetimos: el tren a Valencia sale del andén cuatro. Por favor, vayan allí con tiempo. La cafetería de la estación está abierta y hay agua y comida para el viaje. Los servicios están al lado de la cafetería. Les recordamos que no deben dejar sus maletas solas en ningún momento. Si necesitan ayuda, pueden hablar con el personal de la estación; llevan un abrigo azul. Sentimos mucho las molestias. Muchas gracias por su atención y buen viaje.",
+      "situation": "a station announcement about a delayed train",
+      "lemmas": [
+        "bueno",
+        "día",
+        "señora",
+        "señor",
+        "bienvenido",
+        "estación",
+        "informar",
+        "tren",
+        "destino",
+        "salir",
+        "hoy",
+        "minuto",
+        "retraso",
+        "ir",
+        "andén",
+        "número",
+        "repetir",
+        "allí",
+        "tiempo",
+        "cafetería",
+        "estar",
+        "abierto",
+        "haber",
+        "agua",
+        "comida",
+        "viaje",
+        "servicio",
+        "lado",
+        "recordar",
+        "deber",
+        "dejar",
+        "maleta",
+        "solo",
+        "ninguno",
+        "momento",
+        "necesitar",
+        "ayuda",
+        "poder",
+        "hablar",
+        "personal",
+        "llevar",
+        "abrigo",
+        "azul",
+        "sentir",
+        "mucho",
+        "molestia",
+        "atención"
+      ],
+      "gloss": {
+        "en": "Good morning, ladies and gentlemen. Welcome to the station. Please note that the train to Valencia is leaving twenty minutes late today. The train will leave from platform four, not platform two. We repeat: the train to Valencia leaves from platform four. Please go there in good time. The station café is open and there is water and food for the journey. The toilets are next to the café. Please remember not to leave your suitcases unattended at any time. If you need help, you can speak to the station staff; they wear a blue coat. We apologise for the inconvenience. Thank you for your attention and have a good journey.",
+        "de": "Guten Morgen, meine Damen und Herren. Willkommen am Bahnhof. Wir informieren Sie, dass der Zug nach Valencia heute mit zwanzig Minuten Verspätung abfährt. Der Zug fährt von Gleis vier ab, nicht von Gleis zwei. Wir wiederholen: Der Zug nach Valencia fährt von Gleis vier ab. Bitte gehen Sie rechtzeitig dorthin. Die Bahnhofscafeteria ist geöffnet, und es gibt Wasser und Essen für die Reise. Die Toiletten befinden sich neben der Cafeteria. Wir erinnern Sie daran, Ihre Koffer zu keinem Zeitpunkt unbeaufsichtigt zu lassen. Wenn Sie Hilfe brauchen, wenden Sie sich an das Bahnhofspersonal; es trägt einen blauen Mantel. Wir bitten um Entschuldigung für die Unannehmlichkeiten. Vielen Dank für Ihre Aufmerksamkeit und gute Reise.",
+        "zh": "女士们，先生们，早上好。欢迎来到本站。现通知您，今天开往瓦伦西亚的列车将晚点二十分钟发车。列车将从四号站台发车，而不是二号站台。重复一遍：开往瓦伦西亚的列车从四号站台发车。请提前前往。车站咖啡厅正在营业，有旅途用的饮用水和食物。洗手间在咖啡厅旁边。请注意，任何时候都不要让您的行李无人看管。如需帮助，请联系车站工作人员，他们穿着蓝色大衣。给您带来不便，我们深表歉意。感谢您的关注，祝您旅途愉快。"
+      }
+    },
+    {
+      "id": "es.nat.008",
+      "kind": "passage",
+      "text": "Todos los domingos voy a casa de mi abuela. Vive en un piso pequeño, cerca del mercado. Cuando llego, siempre está en la cocina. Allí huele a café y a pan. Mi abuela tiene ochenta años, pero es muy activa: por la mañana va al mercado, compra fruta y verdura y habla con todos los vecinos. Ella dice que el mercado es su periódico. A veces cocinamos juntas. Ella hace la sopa y yo preparo la ensalada. Mientras cocinamos, me cuenta historias de cuando era niña en el pueblo. Después comemos tranquilamente y bebemos agua fresca, porque ella no bebe vino. Por la tarde vemos la televisión un rato o damos un paseo por el parque. Cuando me voy, siempre me dice lo mismo: «Lleva el abrigo, que hace frío». Y yo siempre le contesto: «Sí, abuela. ¡Adiós, hasta el domingo!».",
+      "situation": "a short story about Sunday visits to a grandmother",
+      "lemmas": [
+        "domingo",
+        "ir",
+        "casa",
+        "abuela",
+        "vivir",
+        "piso",
+        "pequeño",
+        "cerca",
+        "mercado",
+        "llegar",
+        "siempre",
+        "estar",
+        "cocina",
+        "allí",
+        "oler",
+        "café",
+        "pan",
+        "tener",
+        "año",
+        "ser",
+        "activo",
+        "mañana",
+        "comprar",
+        "fruta",
+        "verdura",
+        "hablar",
+        "vecino",
+        "decir",
+        "periódico",
+        "a veces",
+        "cocinar",
+        "junto",
+        "hacer",
+        "sopa",
+        "preparar",
+        "ensalada",
+        "contar",
+        "historia",
+        "niña",
+        "pueblo",
+        "después",
+        "comer",
+        "tranquilamente",
+        "beber",
+        "agua",
+        "fresco",
+        "vino",
+        "tarde",
+        "ver",
+        "televisión",
+        "rato",
+        "dar",
+        "paseo",
+        "parque",
+        "mismo",
+        "llevar",
+        "abrigo",
+        "frío",
+        "contestar"
+      ],
+      "gloss": {
+        "en": "Every Sunday I go to my grandmother's. She lives in a small flat near the market. When I arrive, she's always in the kitchen. It smells of coffee and bread there. My grandmother is eighty, but she's very active: in the morning she goes to the market, buys fruit and vegetables and talks to all the neighbours. She says the market is her newspaper. Sometimes we cook together. She makes the soup and I make the salad. While we cook, she tells me stories from when she was a girl in the village. Then we eat slowly and drink cool water, because she doesn't drink wine. In the afternoon we watch TV for a while or go for a walk in the park. When I leave, she always tells me the same thing: \"Take your coat, it's cold.\" And I always answer: \"Yes, Grandma. Bye, see you on Sunday!\"",
+        "de": "Jeden Sonntag gehe ich zu meiner Oma. Sie wohnt in einer kleinen Wohnung in der Nähe des Marktes. Wenn ich ankomme, ist sie immer in der Küche. Dort riecht es nach Kaffee und Brot. Meine Oma ist achtzig Jahre alt, aber sehr aktiv: Morgens geht sie auf den Markt, kauft Obst und Gemüse und redet mit allen Nachbarn. Sie sagt, der Markt ist ihre Zeitung. Manchmal kochen wir zusammen. Sie macht die Suppe und ich bereite den Salat zu. Während wir kochen, erzählt sie mir Geschichten aus ihrer Kindheit im Dorf. Danach essen wir in Ruhe und trinken frisches Wasser, denn sie trinkt keinen Wein. Am Nachmittag sehen wir ein bisschen fern oder gehen im Park spazieren. Wenn ich gehe, sagt sie immer dasselbe: „Nimm den Mantel mit, es ist kalt.“ Und ich antworte immer: „Ja, Oma. Tschüss, bis Sonntag!“",
+        "zh": "每个星期天我都去奶奶家。她住在市场附近的一套小公寓里。我到的时候，她总是在厨房里。那里飘着咖啡和面包的香味。我奶奶八十岁了，但是很有活力：早上她去市场买水果和蔬菜，还和所有邻居聊天。她说市场就是她的报纸。有时候我们一起做饭。她做汤，我做沙拉。我们做饭的时候，她给我讲她小时候在村里的故事。然后我们慢慢地吃饭，喝凉水，因为她不喝酒。下午我们看一会儿电视，或者去公园散散步。我走的时候，她总是说同一句话：“把大衣穿上，天冷。”我总是回答：“好的，奶奶。再见，星期天见！”"
+      }
+    }
+  ],
+  "culture": [
+    {
+      "id": "es.cul.001",
+      "kind": "proverb",
+      "text": "Más vale tarde que nunca.",
+      "note": "A common saying meaning it is better to do something late than not at all.",
+      "gloss": {
+        "en": "Better late than never.",
+        "de": "Besser spät als nie.",
+        "zh": "迟做总比不做好。"
+      }
+    },
+    {
+      "id": "es.cul.002",
+      "kind": "proverb",
+      "text": "En boca cerrada no entran moscas.",
+      "note": "A popular saying advising that it is sometimes wiser to keep quiet.",
+      "gloss": {
+        "en": "No flies get into a closed mouth.",
+        "de": "In einen geschlossenen Mund fliegen keine Fliegen.",
+        "zh": "闭着嘴，苍蝇飞不进去（言多必失）。"
+      }
+    },
+    {
+      "id": "es.cul.003",
+      "kind": "capsule",
+      "text": "En España, la comida principal del día es a mediodía, normalmente entre las dos y las tres.",
+      "note": "In Spain the main meal is lunch, usually eaten later than in many other countries.",
+      "gloss": {
+        "en": "In Spain, the main meal of the day is at midday, usually between two and three.",
+        "de": "In Spanien ist die Hauptmahlzeit des Tages mittags, normalerweise zwischen zwei und drei Uhr.",
+        "zh": "在西班牙，一天中的正餐是午饭，通常在两点到三点之间。"
+      }
+    },
+    {
+      "id": "es.cul.004",
+      "kind": "capsule",
+      "text": "En muchas ciudades, algunas tiendas pequeñas cierran a mediodía y están abiertas otra vez por la tarde.",
+      "note": "Some small shops in Spain close for a long midday break and reopen in the late afternoon.",
+      "gloss": {
+        "en": "In many towns, some small shops close at midday and are open again in the afternoon.",
+        "de": "In vielen Städten schließen manche kleinen Läden mittags und haben am Nachmittag wieder geöffnet.",
+        "zh": "在很多城市，一些小商店中午关门，下午再开门。"
+      }
+    },
+    {
+      "id": "es.cul.005",
+      "kind": "pragmatics",
+      "text": "En un bar, para pedir algo, es normal decir «¿Me pone un café, por favor?».",
+      "note": "In Spain, \"¿Me pone…?\" is the usual friendly way to order at a bar or café.",
+      "gloss": {
+        "en": "In a bar, to order something, it's normal to say \"Could I have a coffee, please?\"",
+        "de": "In einer Bar sagt man zum Bestellen normalerweise: „Bekomme ich einen Kaffee, bitte?“",
+        "zh": "在酒吧点东西时，通常说：“请给我来杯咖啡，好吗？”"
+      }
+    },
+    {
+      "id": "es.cul.006",
+      "kind": "pragmatics",
+      "text": "Con una persona mayor o en una situación formal, usamos «usted»; con amigos, usamos «tú».",
+      "note": "Spanish uses \"usted\" for politeness and \"tú\" for friends and family.",
+      "gloss": {
+        "en": "With an older person or in a formal situation, we use \"usted\"; with friends, we use \"tú\".",
+        "de": "Mit einer älteren Person oder in einer formellen Situation benutzen wir „usted“ (Sie); mit Freunden benutzen wir „tú“ (du).",
+        "zh": "对老人或在正式场合，我们用“usted”（您）；对朋友，我们用“tú”（你）。"
+      }
+    },
+    {
+      "id": "es.cul.007",
+      "kind": "calendar",
+      "text": "En Nochevieja, mucha gente come doce uvas con las doce campanadas de medianoche.",
+      "note": "Eating twelve grapes at midnight on New Year's Eve is a well-known Spanish tradition for good luck.",
+      "gloss": {
+        "en": "On New Year's Eve, many people eat twelve grapes with the twelve chimes of midnight.",
+        "de": "An Silvester essen viele Leute zwölf Weintrauben zu den zwölf Glockenschlägen um Mitternacht.",
+        "zh": "在除夕夜，很多人会随着午夜的十二下钟声吃十二颗葡萄。"
+      }
+    },
+    {
+      "id": "es.cul.008",
+      "kind": "calendar",
+      "text": "El Día de Reyes, los niños reciben regalos y la familia come roscón.",
+      "note": "On Epiphany (Three Kings' Day), Spanish children get presents and families share a ring-shaped cake called roscón.",
+      "gloss": {
+        "en": "On Three Kings' Day, children receive presents and the family eats roscón (a ring-shaped cake).",
+        "de": "Am Dreikönigstag bekommen die Kinder Geschenke und die Familie isst Roscón (einen ringförmigen Kuchen).",
+        "zh": "在三王节，孩子们会收到礼物，全家人一起吃国王蛋糕（环形面包）。"
+      }
+    }
+  ]
+}

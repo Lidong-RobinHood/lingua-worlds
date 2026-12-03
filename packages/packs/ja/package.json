@@ -1,0 +1,17 @@
+{
+  "name": "@lw/pack-ja",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lw/core": "workspace:*",
+    "@lw/curriculum-schema": "workspace:*"
+  }
+}

@@ -1,0 +1,132 @@
+// CONTENT_PIPELINE §4: the QC checks of the M1 minimal seed script (Q3, Q13, Q14, Q20, Q21, Q22) and coverageAt.
+import type { GrammarItem, LexemeItem } from '../lib/curriculum.ts';
+import type { S1Context } from './schemas.ts';
+
+export type Severity = 'blocker' | 'warn';
+export interface Finding {
+  check: string;
+  severity: Severity;
+  unitId?: string;
+  itemId?: string;
+  message: string;
+}
+
+/** Character trigrams of a whitespace- and punctuation-normalised string. */
+export function trigrams(s: string): Set<string> {
+  const t = s.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]+/gu, ' ').trim();
+  const out = new Set<string>();
+  for (let i = 0; i + 3 <= t.length; i++) out.add(t.slice(i, i + 3));
+  if (out.size === 0 && t) out.add(t);
+  return out;
+}
+export function similarity(a: string, b: string): number {
+  const [x, y] = [trigrams(a), trigrams(b)];
+  let inter = 0;
+  for (const g of x) if (y.has(g)) inter++;
+  return inter / Math.max(1, Math.min(x.size, y.size));
+}
+
+/** Q21: teaching fields usable (not empty, not a slug, not a copy of the form). */
+export function q21(item: GrammarItem): Finding[] {
+  const bad = (v: string | null | undefined) => !v || v.trim().length < 3 || /^[a-z0-9]+([_-][a-z0-9]+)+$/.test(v.trim()) || v.trim() === item.form.trim();
+  return (['meaning', 'examplePattern', 'commonError'] as const)
+    .filter((f) => bad(item[f]))
+    .map((f) => ({ check: 'Q21', severity: 'blocker' as const, unitId: item.id, message: `teaching field ${f} missing or unusable` }));
+}
+
+/** Q22: tracked units need ≥ 6 own contexts with ≥ 1 held-out (≥ 2 when ≥ 9). */
+export function q22(unitId: string, ctx: S1Context[]): Finding[] {
+  const held = ctx.filter((c) => c.heldOut).length;
+  const out: Finding[] = [];
+  if (ctx.length < 6) out.push({ check: 'Q22', severity: 'blocker', unitId, message: `only ${ctx.length} contexts` });
+  if (held < (ctx.length >= 9 ? 2 : 1)) out.push({ check: 'Q22', severity: 'blocker', unitId, message: `${held} held-out contexts` });
+  return out;
+}
+
+/** Q20: every context has a gloss in every support language. */
+export function q20(unitId: string, ctx: S1Context[], langs: string[]): Finding[] {
+  return ctx.flatMap((c, i) =>
+    langs.filter((l) => !(c.gloss as Record<string, string>)[l]?.trim()).map((l) => ({ check: 'Q20', severity: 'blocker' as const, unitId, message: `context ${i + 1} lacks gloss ${l}` })),
+  );
+}
+
+/** Literal fragments of a curriculum `form` (e.g. "~に限って / ~に限り" → ["に限って", "に限り"]). */
+export function formFragments(form: string): string[] {
+  return form
+    .replace(/\(.*?\)|（.*?）/g, '')
+    .split(/[/／]|\s+or\s+/)
+    .map((p) => p.replace(/[~〜…・]/g, ' ').trim())
+    .flatMap((p) => p.split(/\s+/))
+    .filter((p) => p.length >= 2 && !/^[A-Za-z]/.test(p));
+}
+
+/**
+ * Q3 (minimal, before the pack inflection engines of M3): the target span is valid; lexemes appear by lemma
+ * or stem; grammar forms with literal fragments (kana patterns) show a fragment prefix. Pattern misses are
+ * warnings, invalid spans blockers.
+ */
+export function q3(unit: { id: string; grammar?: GrammarItem; lexeme?: LexemeItem }, ctx: S1Context[]): Finding[] {
+  const out: Finding[] = [];
+  ctx.forEach((c, i) => {
+    const [s, e] = c.targetSpan;
+    if (!(s < e && e <= c.text.length)) {
+      out.push({ check: 'Q3', severity: 'blocker', unitId: unit.id, message: `context ${i + 1}: invalid targetSpan [${s}, ${e}]` });
+      return;
+    }
+    const fold = (x: string) => x.normalize('NFKC').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, "'");
+    const norm = fold(c.text);
+    if (unit.lexeme) {
+      const lemma = fold(unit.lexeme.lemma).replace(/^s'|^se /, '');
+      const stem = lemma.length > 3 ? lemma.slice(0, Math.max(2, lemma.length - 2)) : lemma.slice(0, Math.max(1, lemma.length - 1));
+      const head = lemma.split(/\s+/)[0]!;
+      if (!norm.includes(lemma) && !norm.includes(stem) && !norm.includes(head.slice(0, Math.max(2, head.length - 2))) && !(unit.lexeme.reading && norm.includes(unit.lexeme.reading)))
+        out.push({ check: 'Q3', severity: 'warn', unitId: unit.id, message: `context ${i + 1}: lemma "${unit.lexeme.lemma}" not found` });
+    } else if (unit.grammar) {
+      // Latin-script curricula describe forms in prose; their pattern check needs the M3 inflection engines.
+      const frags = /[A-Za-z]{3,}/.test(unit.grammar.form) ? [] : formFragments(unit.grammar.form);
+      if (frags.length && !frags.some((f) => norm.includes(fold(f).slice(0, Math.min(2, f.length)))))
+        out.push({ check: 'Q3', severity: 'warn', unitId: unit.id, message: `context ${i + 1}: no fragment of "${unit.grammar.form}"` });
+    }
+  });
+  return out;
+}
+
+/** Q13: held-out contexts must not resemble practice contexts of the same unit (similarity ≥ 0.8). */
+export function q13(unitId: string, ctx: S1Context[]): Finding[] {
+  const out: Finding[] = [];
+  for (const h of ctx.filter((c) => c.heldOut))
+    for (const p of ctx.filter((c) => !c.heldOut)) {
+      const sim = similarity(h.text, p.text);
+      if (sim >= 0.8) out.push({ check: 'Q13', severity: 'blocker', unitId, message: `held-out too similar (${sim.toFixed(2)}) to "${p.text}"` });
+    }
+  return out;
+}
+
+/** Q14: exact duplicates anywhere are blockers; near-duplicates (≥ 0.9) across units are warnings. */
+export function q14(all: { unitId: string; text: string }[]): Finding[] {
+  const out: Finding[] = [];
+  const seen = new Map<string, string>();
+  for (const c of all) {
+    const key = c.text.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
+    const prev = seen.get(key);
+    if (prev !== undefined) out.push({ check: 'Q14', severity: 'blocker', unitId: c.unitId, message: `duplicate sentence (also in ${prev}): ${c.text}` });
+    else seen.set(key, c.unitId);
+  }
+  for (let i = 0; i < all.length; i++)
+    for (let j = i + 1; j < all.length; j++) {
+      const [a, b] = [all[i]!, all[j]!];
+      if (a.unitId !== b.unitId && a.text.length > 12 && similarity(a.text, b.text) >= 0.9) out.push({ check: 'Q14', severity: 'warn', unitId: b.unitId, message: `near-duplicate of a sentence in ${a.unitId}` });
+    }
+  return out;
+}
+
+/**
+ * ALGORITHMS §9.1 build-time label: the lowest learner position d at which ≥ 95 % of the passage's content
+ * lemmas have difficulty ≤ d. Lemmas missing from the lexicon slice count as known (difficulty 0; provisional
+ * until the §7 coverage estimator replaces the label in M4).
+ */
+export function coverageAt(lemmas: string[], difficultyOf: (lemma: string) => number | undefined): number {
+  const ds = lemmas.map((l) => difficultyOf(l) ?? 0).sort((a, b) => a - b);
+  if (ds.length === 0) return 0;
+  return ds[Math.max(0, Math.ceil(0.95 * ds.length) - 1)]!;
+}

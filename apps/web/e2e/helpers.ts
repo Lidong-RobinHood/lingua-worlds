@@ -1,0 +1,118 @@
+import type { Page } from '@playwright/test';
+
+export const APP_ORIGIN = 'http://localhost:4174';
+
+/** Every request to another origin (TEST_PLAN E15). */
+export function trackForeignRequests(page: Page): string[] {
+  const foreign: string[] = [];
+  page.on('request', (r) => {
+    const u = r.url();
+    if (!u.startsWith(APP_ORIGIN) && !u.startsWith('data:') && !u.startsWith('blob:')) foreign.push(u);
+  });
+  return foreign;
+}
+
+/** Reads every row of a store (test-only: e2e code may use browser APIs). */
+export async function dump(page: Page, db: string, store: string): Promise<unknown[]> {
+  return page.evaluate(
+    ([dbName, storeName]) =>
+      new Promise<unknown[]>((resolve, reject) => {
+        const req = indexedDB.open(dbName!);
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const d = req.result;
+          if (!d.objectStoreNames.contains(storeName!)) {
+            d.close();
+            return resolve([]);
+          }
+          const all = d.transaction(storeName!, 'readonly').objectStore(storeName!).getAll();
+          all.onsuccess = () => {
+            resolve(all.result);
+            d.close();
+          };
+          all.onerror = () => reject(all.error);
+        };
+      }),
+    [db, store],
+  );
+}
+
+export interface OnboardOpts {
+  extraLangs?: { name: string; level: string; native?: boolean }[];
+  packs: { id: string; role: 'study' | 'trial'; level?: string }[];
+}
+
+export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
+  await page.goto('./');
+  await page.getByRole('heading', { name: 'Welcome' }).waitFor();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('heading', { name: 'App language' }).waitFor();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('heading', { name: 'Your languages' }).waitFor();
+  for (const l of o.extraLangs ?? []) {
+    await page.getByLabel('Add a language').selectOption({ label: l.name });
+    const card = page.locator('.card', { hasText: l.name });
+    await card.getByLabel('Level').selectOption(l.level);
+    if (!l.native) await card.getByLabel('How you got it').selectOption('learned');
+  }
+  await page.getByRole('button', { name: 'Continue' }).click();
+  for (const p of o.packs) {
+    const card = page.getByTestId(`pack-${p.id}`);
+    await card.getByRole('button', { name: p.role === 'study' ? 'Learn it' : 'Just try it' }).click();
+    if (p.level) await card.getByLabel('Your level now').selectOption({ label: p.level });
+  }
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('heading', { name: 'Explanations in' }).waitFor();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Go to home' }).click();
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+}
+
+/** Answers the current recall card correctly by reading its context from lang-<id> (target span). */
+export async function correctAnswer(page: Page, lang: string): Promise<string> {
+  const card = page.getByTestId('recall');
+  const ctxId = await card.getAttribute('data-context');
+  const check = await card.getAttribute('data-check');
+  const rows = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_contexts')) as { id: string; text: string; unitIds: string[]; json: { targetSpan?: [number, number] } }[];
+  const ctx = rows.find((r) => r.id === ctxId)!;
+  if (check === 'pack') {
+    const [a, b] = ctx.json.targetSpan ?? [0, ctx.text.length];
+    return ctx.text.slice(a, b);
+  }
+  const units = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_units')) as { id: string; json: { record: { glosses?: Record<string, string> } } }[];
+  const g = units.find((u) => u.id === ctx.unitIds[0])!.json.record.glosses?.en ?? '';
+  return g.split(/[;,/]/)[0]!.replace(/\(.*?\)/g, '').trim();
+}
+
+/** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
+export async function runSession(page: Page, lang: string): Promise<{ items: number; sawIntro: boolean }> {
+  let items = 0;
+  let sawIntro = false;
+  for (let guard = 0; guard < 80; guard++) {
+    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
+    const gotIt = page.getByRole('button', { name: 'Got it' });
+    if (await gotIt.isVisible()) {
+      sawIntro = true;
+      await gotIt.click();
+      continue;
+    }
+    const recall = page.getByTestId('recall');
+    if (await recall.isVisible()) {
+      const wrong = items % 2 === 1;
+      const answer = wrong ? 'zzz' : await correctAnswer(page, lang);
+      await page.getByLabel('Your answer').fill(answer);
+      await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
+      items++;
+      if (wrong) {
+        await page.getByRole('button', { name: 'I was right' }).click();
+        await page.getByText('Counted as right.').waitFor();
+      } else {
+        await page.getByText('✓ Right').waitFor();
+      }
+      await page.getByRole('button', { name: 'Next' }).click();
+      continue;
+    }
+    await page.waitForTimeout(100);
+  }
+  return { items, sawIntro };
+}

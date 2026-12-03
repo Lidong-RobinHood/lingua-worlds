@@ -1,0 +1,50 @@
+// M1 session helpers: content-row mapping, meaning-recall check, onboarding defaults.
+import { describe, expect, it } from 'vitest';
+import { checkGloss, defaultSupportLangs, introOf, newProfile, seedUnitOf } from '../../src';
+import type { ContentUnitRow, PackManifestLite } from '../../src';
+
+const lex: ContentUnitRow = { id: 'xx.lexeme.a', kind: 'lexeme', difficulty: 70, json: { record: { lemma: 'kaba', reading: 'ka-ba', glosses: { en: 'to place an order', de: 'bestellen' }, active: true }, order: 4 } };
+const gram: ContentUnitRow = { id: 'xx.gram.G1', kind: 'grammar', difficulty: 50, json: { record: { form: '~X', meaning: 'only X', glosses: { en: 'only X' }, register: { recognitionOnly: true } }, order: 1 } };
+
+describe('seedUnitOf / introOf', () => {
+  it('maps the record fields and the slice order', () => {
+    expect(seedUnitOf(lex)).toEqual({ id: 'xx.lexeme.a', kind: 'lexeme', order: 4, glosses: { en: 'to place an order', de: 'bestellen' }, active: true });
+    expect(seedUnitOf(gram)).toMatchObject({ order: 1, form: '~X', meaning: 'only X', recognitionOnly: true });
+  });
+  it('shows the gloss in the first support language that has one', () => {
+    expect(introOf(lex, ['zz', 'de'])).toEqual({ headline: 'kaba', reading: 'ka-ba', meaning: 'bestellen', meaningLang: 'de' });
+    expect(introOf(gram, ['de'])).toMatchObject({ headline: '~X', meaning: 'only X', meaningLang: 'en' });
+  });
+});
+
+describe('checkGloss (meaning recall)', () => {
+  const alts = ['place an order', 'order'];
+  it('accepts an alternative, ignoring case, articles, punctuation and accents', () => {
+    expect(checkGloss('Order!', alts).correct).toBe(true);
+    expect(checkGloss('to place an order', alts).correct).toBe(true);
+    expect(checkGloss('ordér', alts).correct).toBe(true);
+  });
+  it('accepts a whole-word alternative inside a longer answer, not a fragment', () => {
+    expect(checkGloss('an order for parts', alts).correct).toBe(true);
+    expect(checkGloss('ordering', alts).correct).toBe(false);
+    expect(checkGloss('', alts).correct).toBe(false);
+  });
+});
+
+describe('onboarding defaults', () => {
+  const m = (lang: string, support: string[]): PackManifestLite => ({ id: lang, lang, bcp47: lang, displayName: {}, tier: 'full', supportLanguages: support, lexemeEntry: 'read', releaseSlices: [], levels: [], copy: { almost: '' } });
+  it('support languages = repertoire languages every pack supports, strongest first', () => {
+    const rep = [
+      { lang: 'aa', level: 'B2' as const, source: 'self' as const, acquisition: 'learned' as const },
+      { lang: 'bb', level: 'native' as const, source: 'self' as const, acquisition: 'native' as const },
+      { lang: 'cc', level: 'C1' as const, source: 'self' as const, acquisition: 'learned' as const },
+    ];
+    expect(defaultSupportLangs(rep, [['aa', 'bb', 'cc'], ['aa', 'bb']], 'aa')).toEqual(['bb', 'aa']);
+    expect(defaultSupportLangs([], [['aa']], 'aa')).toEqual(['aa']);
+  });
+  it('creates one profile-language row per pack with the role and level', () => {
+    const { profile, langs } = newProfile({ id: 'p1', now: 5, uiLang: 'aa', repertoire: [], supportLangs: ['aa'], packs: [{ manifest: m('xx', ['aa']), role: 'study', selfRatedLevel: 'L2' }, { manifest: m('yy', ['aa']), role: 'trial' }] });
+    expect(profile.supportLangs).toEqual(['aa']);
+    expect(langs.map((l) => [l.lang, l.role, l.selfRatedLevel ?? null, l.accentStrictness])).toEqual([['xx', 'study', 'L2', 'lenient'], ['yy', 'trial', null, 'lenient']]);
+  });
+});

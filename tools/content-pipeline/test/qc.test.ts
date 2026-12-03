@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest';
+import { coverageAt, formFragments, q13, q14, q20, q21, q22, q3, similarity } from '../src/qc/checks.ts';
+import { pickGrammar, pickSeedLexemes } from '../src/seed/selectSlice.ts';
+import type { GrammarItem, LexemeItem } from '../src/lib/curriculum.ts';
+import type { S1Context } from '../src/qc/schemas.ts';
+
+const ctx = (text: string, heldOut = false, span: [number, number] = [0, 1]): S1Context => ({ text, register: 'neutral', situation: 's', medium: 'speech', heldOut, targetSpan: span, gloss: { en: 'e', de: 'd', zh: 'z' } });
+const gram = (over: Partial<GrammarItem>): GrammarItem => ({ id: 'xx.g1', kind: 'grammar', clusterId: 'c1', form: '~ものの', meaning: 'although', examplePattern: 'x y z', commonError: 'a b c', difficulty: 60, prereqs: [], ...over });
+
+describe('QC checks', () => {
+  it('Q21 flags empty, slug or copied teaching fields', () => {
+    expect(q21(gram({}))).toEqual([]);
+    expect(q21(gram({ meaning: 'mono_no' })).map((f) => f.message)).toEqual(['teaching field meaning missing or unusable']);
+    expect(q21(gram({ examplePattern: null, commonError: '~ものの' }))).toHaveLength(2);
+  });
+  it('Q22 needs 6 contexts and a held-out', () => {
+    expect(q22('u', [1, 2, 3, 4, 5].map(() => ctx('a')).concat(ctx('b', true)))).toEqual([]);
+    expect(q22('u', [ctx('a')]).map((f) => f.check)).toEqual(['Q22', 'Q22']);
+  });
+  it('Q20 needs every support language', () => {
+    expect(q20('u', [{ ...ctx('a'), gloss: { en: 'e', de: '', zh: 'z' } }], ['en', 'de', 'zh'])).toHaveLength(1);
+  });
+  it('Q3: invalid span is a blocker; missing lemma a warning', () => {
+    const lex: LexemeItem = { id: 'xx.l', lemma: 'livraison', reading: null, pos: 'nf', glosses: {}, domain: 'd', active: true, seed: true, difficulty: 50 };
+    expect(q3({ id: 'xx.l', lexeme: lex }, [ctx('La livraison arrive.', false, [3, 12])])).toEqual([]);
+    expect(q3({ id: 'xx.l', lexeme: lex }, [ctx('Les livraisons arrivent.', false, [4, 14])])).toEqual([]);
+    expect(q3({ id: 'xx.l', lexeme: lex }, [ctx('Rien ici.', false, [0, 4])])[0]!.severity).toBe('warn');
+    expect(q3({ id: 'xx.l', lexeme: lex }, [ctx('abc', false, [2, 9])])[0]!.severity).toBe('blocker');
+    expect(q3({ id: 'g', grammar: gram({}) }, [ctx('高いものの、買った。', false, [2, 5])])).toEqual([]);
+    expect(q3({ id: 'g', grammar: gram({}) }, [ctx('高いけど、買った。', false, [2, 4])])[0]!.severity).toBe('warn');
+  });
+  it('formFragments splits alternatives and drops descriptions', () => {
+    expect(formFragments('~に限って / ~に限り')).toEqual(['に限って', 'に限り']);
+    expect(formFragments('~(さ)せられる')).toEqual(['せられる']);
+    expect(formFragments('COD vs COI (le/la/les vs lui/leur)')).toEqual([]);
+  });
+  it('Q13 blocks a held-out that copies a practice sentence', () => {
+    expect(q13('u', [ctx('Je pense que tu as raison.'), ctx('Je pense que tu as raison !', true)])).toHaveLength(1);
+    expect(q13('u', [ctx('Je pense que tu as raison.'), ctx('Le train part à huit heures.', true)])).toEqual([]);
+  });
+  it('Q14 finds exact and near duplicates', () => {
+    const f = q14([{ unitId: 'a', text: 'Bonjour à tous.' }, { unitId: 'b', text: 'bonjour  à tous.' }, { unitId: 'c', text: 'Nous avons reçu la commande hier soir.' }, { unitId: 'd', text: 'Nous avons reçu la commande hier soir !' }]);
+    expect(f.filter((x) => x.severity === 'blocker')).toHaveLength(1);
+    expect(f.some((x) => x.severity === 'warn' && x.unitId === 'd')).toBe(true);
+    expect(similarity('abc', 'xyz')).toBe(0);
+  });
+  it('coverageAt is the 95th percentile of lemma difficulty', () => {
+    const d = new Map(Object.entries({ a: 10, b: 20, c: 70 }));
+    expect(coverageAt(['a', 'b', 'x'], (l) => d.get(l))).toBe(20);
+    expect(coverageAt(['a', 'c'], (l) => d.get(l))).toBe(70);
+    expect(coverageAt([], () => 0)).toBe(0);
+  });
+});
+
+describe('slice selection', () => {
+  it('seed lexemes: list order with domain round-robin', () => {
+    const e = (id: string, domain: string): LexemeItem => ({ id, lemma: id, reading: null, pos: 'n', glosses: {}, domain, active: true, seed: true, difficulty: 50 });
+    const m = new Map([e('a1', 'A'), e('a2', 'A'), e('a3', 'A'), e('b1', 'B'), e('c1', 'C')].map((x) => [x.id, x]));
+    expect(pickSeedLexemes(['a1', 'a2', 'a3', 'b1', 'c1'], m, 4)).toEqual(['a1', 'b1', 'c1', 'a2']);
+    expect(() => pickSeedLexemes(['zz'], m, 1)).toThrow();
+  });
+  it('grammar: range, threaded first, prereqs inside the slice come first', () => {
+    const items = [
+      gram({ id: 'g1', difficulty: 66, clusterId: 'c1' }),
+      gram({ id: 'g2', difficulty: 64, clusterId: 'c2', prereqs: ['g3'] }),
+      gram({ id: 'g3', difficulty: 65, clusterId: 'c2' }),
+      gram({ id: 'g4', difficulty: 90 }),
+      gram({ id: 'g5', difficulty: 63, kind: 'module' }),
+    ];
+    expect(pickGrammar(items, { dFrom: 63, dTo: 80, count: 3 })).toEqual(['g3', 'g2', 'g1']);
+  });
+});

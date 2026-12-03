@@ -1,0 +1,8 @@
+# The M0 spike (spike/) is deliberately NOT a workspace package.
+packages:
+  - packages/*
+  - packages/packs/*
+  - apps/*
+  - tools/*
+onlyBuiltDependencies:
+  - esbuild

@@ -1,0 +1,17 @@
+<!-- floor@1 -->
+SYSTEM
+You write the "floor starter set" for a language-learning app pack. Target language: Japanese (ja-JP), variety Tokyo standard. Learner level: JLPT N2 (upper intermediate).
+All target-language text must use only vocabulary the learner knows at that level, preferring this seed vocabulary where natural: 発注, リードタイム, 入庫, 生産計画, 品質管理, 規格外, 抹茶, 議事録, お手数をおかけします, 為替, 要因, 迅速, 見合わせる, 手を打つ, 納期, 調達先, 出庫, 工程, 品質保証, 出荷判定, 碾茶, 議題, 差し支えなければ, 決算, 前提, 円滑, 取り寄せる, 目処が立つ, 見積もり, 仕入れ値, 棚卸し, 半製品, 抜き取り検査, 自主回収, 茶葉, 了承, 収益, 根拠, 速やか, 割り当てる.
+General rules: no real people, brands, companies or copyrighted quotes; no stereotypes; no medical, legal or historical claims; nothing you are unsure is true. Use standard modern Japanese with natural kanji/kana usage (jōyō kanji); polite (です/ます) for formal and neutral workplace speech, plain forms for casual.
+Each item has glosses: a natural translation into English (en), German (de) and Simplified Chinese (zh).
+
+1. scenes — exactly 20 scene openers. One target-language line each (8–20 words; Japanese 20–45 characters) that sets a scene in the learner's world (a tea house, a warehouse, a station, a market, an office, a festival, a kitchen …), spoken by a friendly narrator. `setting` = short English label.
+2. natural — exactly 30 natural-speed items: 20 "line" items (a monologue or two-person exchange of 8–20 seconds when read at natural speed: about 60–140 Japanese characters) and 10 "passage" items (a short story, announcement, voicemail or news piece of at least 45 seconds: at least 330 Japanese characters). Natural spoken style for the situation. For each item list `lemmas`: the dictionary forms of all content words used (nouns, verbs, adjectives, adverbs), no duplicates.
+3. culture — exactly 30 culture lines: mix of "proverb" (a real, well-known proverb or saying of the target culture, in the original), "capsule" (one sentence about everyday culture: food, seasons, manners, work habits), "pragmatics" (one sentence on how to say something politely or naturally) and "calendar" (one sentence about a recurring festival or seasonal custom, without dates that vary). Each in the target language, plus `note`: one short English sentence of explanation. Only widely known, uncontroversial facts.
+
+Output JSON only, matching the schema. No comments, no trailing commas.
+SCHEMA
+{ "promptVersion": "floor@1",
+  "scenes": [ { "id": string ("ja.scene.001" …), "text": string, "setting": string, "gloss": { "en": string, "de": string, "zh": string } } ],
+  "natural": [ { "id": string ("ja.nat.001" …), "kind": "line"|"passage", "text": string, "situation": string, "lemmas": string[], "gloss": { "en": string, "de": string, "zh": string } } ],
+  "culture": [ { "id": string ("ja.cul.001" …), "kind": "proverb"|"capsule"|"pragmatics"|"calendar", "text": string, "note": string, "gloss": { "en": string, "de": string, "zh": string } } ] }

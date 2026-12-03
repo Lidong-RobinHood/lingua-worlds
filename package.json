@@ -1,0 +1,39 @@
+{
+  "name": "lingua-worlds",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @lw/web dev",
+    "build": "pnpm --filter @lw/web build",
+    "preview": "pnpm --filter @lw/web preview",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "lint:lang-literals": "eslint --no-config-lookup -c eslint.lang-literals.config.js --max-warnings 0 --no-error-on-unmatched-pattern packages/core/src packages/providers/src apps/web/src/features apps/web/src/ui/components apps/web/src/state && node tools/scripts/check-lang-compare.mjs",
+    "depcheck": "depcruise packages apps --config .dependency-cruiser.cjs",
+    "test": "vitest run --project unit",
+    "test:golden": "vitest run --project golden --passWithNoTests",
+    "test:prop": "vitest run --project prop --passWithNoTests",
+    "test:coverage": "vitest run --project unit --coverage",
+    "e2e": "pnpm --filter @lw/web e2e",
+    "check:licences": "node tools/scripts/check-licences.mjs",
+    "check:packs": "node tools/scripts/check-packs.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^3.2.7",
+    "dependency-cruiser": "^16.10.4",
+    "eslint": "^9.39.5",
+    "fast-check": "^4.11.0",
+    "globals": "^16.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.2.7"
+  }
+}

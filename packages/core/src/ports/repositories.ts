@@ -1,0 +1,82 @@
+// ARCHITECTURE §7 repository ports (Dexie implementation in providers/platform/storage).
+// Methods cover what is built so far; later milestones add theirs.
+import type { ReviewEvent } from '../model/events';
+import type {
+  AppErrorRow,
+  BackupMetaRow,
+  CardRow,
+  ContentContextRow,
+  ContentUnitRow,
+  ContextSeenRow,
+  MetaRow,
+  ProfileLangRow,
+  ProfileRow,
+  RequestLogRow,
+  SessionRow,
+  SettingRow,
+} from '../model/rows';
+
+export interface CoreRepo {
+  getMeta<T = unknown>(key: MetaRow['key']): Promise<T | undefined>;
+  setMeta(key: MetaRow['key'], value: unknown): Promise<void>;
+
+  getProfile(id: string): Promise<ProfileRow | undefined>;
+  listProfiles(): Promise<ProfileRow[]>;
+  putProfile(row: ProfileRow): Promise<void>;
+
+  listProfileLangs(profileId: string): Promise<ProfileLangRow[]>;
+  putProfileLang(row: ProfileLangRow): Promise<void>;
+
+  getSetting<T = unknown>(profileId: string, key: string): Promise<T | undefined>;
+  putSetting(row: SettingRow): Promise<void>;
+
+  putSession(row: SessionRow): Promise<void>;
+  listSessions(profileId: string, limit?: number): Promise<SessionRow[]>;
+
+  appendRequestLog(row: RequestLogRow): Promise<void>;
+  listRequestLog(limit?: number): Promise<RequestLogRow[]>;
+  clearRequestLog(): Promise<void>;
+
+  appendAppError(row: AppErrorRow): Promise<void>;
+  putBackupMeta(row: BackupMetaRow): Promise<void>;
+
+  /** Export: every row of the named user tables (secrets, deviceKeys and requestLog excluded unless asked). */
+  dumpTables(tables: string[]): Promise<Record<string, unknown[]>>;
+  /** Import: bulk put rows (merge already applied by core/backup). */
+  loadTables(tables: Record<string, unknown[]>): Promise<void>;
+  /** "Delete all data": core DB only; the caller deletes the language DBs. */
+  deleteDatabase(): Promise<void>;
+}
+
+export interface LangRepo {
+  readonly lang: string;
+  // content (c_*)
+  replaceContent(content: { units: ContentUnitRow[]; contexts: ContentContextRow[]; meta: Record<string, unknown> }): Promise<void>;
+  contentMeta(): Promise<Record<string, unknown> | undefined>;
+  listUnits(): Promise<ContentUnitRow[]>;
+  getUnit(id: string): Promise<ContentUnitRow | undefined>;
+  contextsForUnit(unitId: string): Promise<ContentContextRow[]>;
+
+  // user state
+  getCard(profileId: string, unitId: string, facet: string): Promise<CardRow | undefined>;
+  listCards(profileId: string): Promise<CardRow[]>;
+  dueCards(profileId: string, dueBefore: number): Promise<CardRow[]>;
+  putCards(rows: CardRow[]): Promise<void>;
+  /** Append-only evidence (golden rule 5): writes the event, then the card cache, in ONE transaction. */
+  recordReview(event: ReviewEvent, cards: CardRow[]): Promise<void>;
+  listEvents(profileId: string): Promise<ReviewEvent[]>;
+  putContextSeen(row: ContextSeenRow): Promise<void>;
+  listContextsSeen(profileId: string, unitId: string): Promise<ContextSeenRow[]>;
+
+  dumpUserTables(): Promise<Record<string, unknown[]>>;
+  loadUserTables(tables: Record<string, unknown[]>): Promise<void>;
+  deleteDatabase(): Promise<void>;
+}
+
+export interface Repos {
+  core: CoreRepo;
+  /** Opens lang-<code> lazily. */
+  lang(lang: string): Promise<LangRepo>;
+  /** Language DBs that exist on this device. */
+  langDbNames(): Promise<string[]>;
+}
