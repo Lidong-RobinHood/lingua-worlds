@@ -1,5 +1,6 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
 import type { FacetCode, RegisterValue } from '../model/enums';
+import type { WorldDefinition } from './world';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -104,6 +105,8 @@ export interface PackManifestLite {
   frontier: FrontierParams;
   /** Pack copy shown by generic screens (UI_SPEC §3.3, §11). */
   copy: { almost: string };
+  /** LANGUAGE_PACK_SPEC §2 world summary: the pack's default world (data-world = id) and theme (M3). */
+  world?: { id: string; defaultTheme: string; themes: string[]; mascots: string[]; defaultMascot: string };
 }
 
 /** LANGUAGE_PACK_SPEC §3.9 input method. */
@@ -186,4 +189,6 @@ export interface LanguagePack {
   readingAids?: ReadingAids;
   /** Licensed dictionary for tap-lookup after the pack's own unit glosses (M3; optional). */
   dictionary?: Dictionary;
+  /** §3.16 world: theme tokens, mascot, progress metaphor, transition, mascot copy (M3; optional until every pack declares it). */
+  world?: WorldDefinition;
 }
