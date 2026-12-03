@@ -134,7 +134,7 @@ export function Home() {
         <section className="hero stack" aria-live="polite" data-testid="plan-card">
           <div className="goal">
             {goal && (
-              <button type="button" className="iconbtn" style={{ width: 'auto', height: 'auto', borderRadius: '50%' }} aria-label={t('goal.change')} onClick={() => setSheet('goal')}>
+              <button type="button" className="iconbtn" style={{ width: 'auto', height: 'auto', borderRadius: '50%' }} aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
                 <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} unit={t('goal.unit')} />
               </button>
             )}

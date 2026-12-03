@@ -263,7 +263,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const progress = items.length ? t('session.progress', { i: Math.min(i + 1, items.length), n: items.length }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
-  const shell = { i, n: items.length, label: progress, closeLabel: close.label, onClose: close.onClick };
+  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>

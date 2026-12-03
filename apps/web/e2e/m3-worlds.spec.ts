@@ -3,7 +3,7 @@
 // Session, Progress and Settings in every world (light and dark), and the ES proof: es-azulejo with Lola, an ES
 // session end to end and the mosaic on Progress.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, runSession, trackForeignRequests } from './helpers';
+import { onboard, runSession, trackForeignRequests, pickPlace } from './helpers';
 import { axe } from './aiHelpers';
 
 /** Theme stylesheets attached to the page (Vite names the CSS file after the theme). */
@@ -159,7 +159,7 @@ test('ES proof: es-azulejo with Lola, an ES session end to end, the mosaic on Pr
   await expect(page.locator('main')).toHaveAttribute('data-skin', 'home');
   await axe(page);
 
-  await page.getByRole('button', { name: 'desk' }).click();
+  await pickPlace(page, 'desk');
   await page.getByRole('button', { name: /Start/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
   const r = await runSession(page, 'es');

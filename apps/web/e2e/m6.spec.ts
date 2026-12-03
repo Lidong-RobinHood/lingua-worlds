@@ -2,7 +2,7 @@
 // message, quests and collectibles (step 1); calendar (step 2), culture shelf (step 3) and the practice mock (step 4).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, runSession } from './helpers';
+import { dump, onboard, runSession, openMore, tab } from './helpers';
 
 const LANG = 'es';
 
@@ -36,7 +36,8 @@ async function put(page: Page, db: string, store: string, rows: unknown[]): Prom
 test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, collectibles shown calmly, calm mode', async ({ page }) => {
   test.setTimeout(120_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
-  // quests (§22): ≤ 3, optional, for the ES study pack
+  // quests (§22): ≤ 3, optional, for the ES study pack (behind "More for you", ADR-0048)
+  await openMore(page);
   const quests = page.getByTestId('home-quests').getByTestId('quest');
   await expect(quests.first()).toBeVisible();
   expect(await quests.count()).toBeLessThanOrEqual(3);
@@ -46,6 +47,7 @@ test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, co
   expect(rows.every((r) => r.params.lang === LANG && r.status === 'offered')).toBe(true);
 
   // quest board: accept one (no debt; accepting is optional)
+  await openMore(page);
   await page.getByRole('button', { name: 'Quest board' }).click();
   await page.getByRole('heading', { name: 'Quests this week' }).waitFor();
   await page.getByRole('button', { name: "I'm in" }).first().click();
@@ -62,6 +64,7 @@ test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, co
   const plateau = page.getByTestId('plateau');
   await expect(plateau).toContainText('Time for a new challenge?');
   expect(await plateau.getByRole('button').count()).toBe(3); // 2 actions + "Not now"
+  await openMore(page);
   await expect(page.getByTestId('collectible-new')).toContainText('New in your collection');
   await expect(page.getByTestId('home-collectibles')).toContainText('Mosaic: 1');
   await axe(page);
@@ -73,16 +76,18 @@ test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, co
   expect(settings.find((r) => r.key === `stretch:${LANG}`)!.value.until).toBeGreaterThan(Date.now());
 
   // collectibles page (Progress): the mosaic piece with its micro-lesson
-  await page.getByRole('button', { name: 'Progress' }).click();
+  await tab(page, 'Me');
   // one collectible source (the world's drawn pieces): exactly one mosaic tile is earned
   await expect(page.getByTestId('metaphor').locator('.metaphor-slot[data-earned="true"]')).toHaveCount(1);
   await axe(page);
-  await page.getByRole('button', { name: 'Back' }).click();
+  await tab(page, 'Today');
 
   // calm mode hides quests and surprise rewards; Progress keeps the collection
+  await openMore(page);
   await page.getByRole('button', { name: 'Quest board' }).click();
   await page.getByLabel('Calm mode (hides quests and surprise rewards)').check();
   await page.getByRole('button', { name: 'Back' }).click();
+  await openMore(page);
   await expect(page.getByRole('button', { name: 'Calm mode is on' })).toBeVisible();
   await expect(page.getByTestId('home-quests')).toHaveCount(0);
   await expect(page.getByTestId('collectible-new')).toHaveCount(0);
@@ -92,6 +97,7 @@ test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, co
 test('M6 ES: a finished screen session moves the "screen sessions" quest', async ({ page }) => {
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
+  await openMore(page);
   await page.getByRole('button', { name: 'Quest board' }).click();
   const board = page.getByTestId('quest');
   await board.first().waitFor();
@@ -102,6 +108,7 @@ test('M6 ES: a finished screen session moves the "screen sessions" quest', async
   await runSession(page, LANG);
   await page.getByRole('button', { name: 'Done' }).click();
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await openMore(page);
   if (had) await expect(page.getByTestId('home-quests').filter({ hasText: 'screen session' })).toContainText('1 / 3');
 });
 
@@ -110,6 +117,7 @@ test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via
   await page.clock.install({ time: new Date('2027-01-03T10:00:00') });
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
   // the test device reports a non-Spanish region: pick Spain for the ES calendar
+  await openMore(page);
   await page.getByRole('button', { name: 'Calendar · español' }).click();
   await page.getByLabel('Region').selectOption('ES');
   const reyes = page.getByTestId('calendar-now').getByTestId('calendar-event').filter({ hasText: 'Día de Reyes' });
@@ -139,6 +147,7 @@ test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via
 test('M6 ES culture shelf: the session culture line is on the shelf, re-readable and re-listenable; first culture piece', async ({ page }) => {
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
+  await openMore(page);
   await page.getByRole('button', { name: 'Culture shelf · español' }).click();
   await expect(page.getByTestId('shelf-empty')).toBeVisible();
   await axe(page);
@@ -154,6 +163,7 @@ test('M6 ES culture shelf: the session culture line is on the shelf, re-readable
   await page.getByRole('button', { name: 'Done' }).click();
   const seen = (await dump(page, `lingua-worlds:lang-${LANG}`, 'seen')) as { contentId: string; count: number }[];
   expect(seen).toHaveLength(1);
+  await openMore(page);
   await page.getByRole('button', { name: 'Culture shelf · español' }).click();
   const item = page.getByTestId('shelf-item');
   await expect(item).toHaveCount(1);
@@ -170,6 +180,7 @@ test('M6 ES culture shelf: the session culture line is on the shelf, re-readable
   expect(((await dump(page, `lingua-worlds:lang-${LANG}`, 'seen')) as { count: number }[])[0]!.count).toBe(seen[0]!.count);
   await page.getByRole('button', { name: 'Back' }).click();
   // the first culture line met is a variety collectible
+  await openMore(page);
   await expect(page.getByTestId('home-collectibles')).toContainText('Mosaic: 1');
   const col = (await dump(page, 'lingua-worlds:core', 'collectibles')) as { source: string }[];
   expect(col.map((c) => c.source)).toContain('first-culture-session');
@@ -192,6 +203,7 @@ test('M6 ES mock exam: MC only in the exam room; answers are mock events (weight
   const profileId = await seedMet(page);
   const cardsBefore = JSON.stringify(await dump(page, `lingua-worlds:lang-${LANG}`, 'cards'));
   const logBefore = ((await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as unknown[]).length;
+  await openMore(page);
   await page.getByRole('button', { name: 'Exam practice · español' }).click();
   await expect(page.getByTestId('exam-banner')).toHaveText('Exam practice does not change your reviews or mastery.');
   await expect(page.getByText('A practice mock, not an official exam format.')).toBeVisible();
@@ -229,6 +241,7 @@ test('M6 ES mock exam, timed: an answer after the deadline ends the set calmly a
   await page.clock.install({ time: new Date('2026-12-03T10:00:00') });
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
   await seedMet(page);
+  await openMore(page);
   await page.getByRole('button', { name: 'Exam practice · español' }).click();
   await page.getByLabel(/Timed/).check();
   await page.getByTestId('exam-start').click();
@@ -244,6 +257,7 @@ test('M6 ES mock exam, timed: an answer after the deadline ends the set calmly a
 test('M6 ES proof: story season — chapters never locked, chapter 1 playable incl. audio, skip to scene, done/skipped marks; no evidence', async ({ page }) => {
   test.setTimeout(120_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
+  await openMore(page);
   await page.getByTestId('home-story').click();
   await expect(page.getByTestId('story-season')).toBeVisible();
   const chapters = page.getByTestId('story-chapter');

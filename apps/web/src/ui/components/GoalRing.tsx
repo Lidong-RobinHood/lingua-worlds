@@ -13,7 +13,7 @@ export function GoalRing({ done, goal, label, unit }: { done: number; goal: numb
       </svg>
       <span className="goal-num" aria-hidden="true">
         <span>
-          {done}
+          {done}{' '}
           <small>{goal > 0 ? `/ ${goal} ${unit}` : unit}</small>
         </span>
       </span>
