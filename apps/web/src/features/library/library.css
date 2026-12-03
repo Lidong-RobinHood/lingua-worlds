@@ -2,7 +2,7 @@
    duration tokens; data-motion='reduced' (modes.css) and prefers-reduced-motion turn it off. No red (UI_SPEC §1). */
 
 .lib-root { --lib-stagger: 28ms; }
-.lib-view { animation: lib-enter var(--d-slow) var(--ease-world) both; }
+.lib-view { animation: lib-enter var(--d-slow) var(--ease-world) backwards; }
 @keyframes lib-enter { from { opacity: 0; transform: translateY(calc(10px * var(--motion-energy))); } to { opacity: 1; transform: none; } }
 
 /* Section switch: segmented control with a sliding ink */
