@@ -144,7 +144,25 @@ test('path map (ES): honest node states, nothing locked; a node opens its sheet 
   await expect(sheet).toBeVisible();
   await expect(sheet.getByRole('listitem').first()).toBeVisible();
   await expect(sheet.getByRole('button', { name: 'Test me out of this' })).toBeVisible();
+  // a real bottom sheet (finding 4): pinned to the bottom edge, actions on screen without scrolling, a close button,
+  // the backdrop covers the full width and closes it, Escape closes it
+  await expect(sheet.getByRole('button', { name: /Practise/ })).toBeInViewport({ ratio: 1 });
+  await expect(sheet.getByRole('button', { name: 'Test me out of this' })).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => sheet.evaluate((el) => Math.round(window.innerHeight - el.getBoundingClientRect().bottom))).toBe(0);
+  const bd = (await page.getByTestId('sheet-backdrop').boundingBox())!;
+  expect(bd.x).toBeLessThanOrEqual(0);
+  expect(bd.y).toBeLessThanOrEqual(0);
+  expect(bd.width).toBeGreaterThanOrEqual(page.viewportSize()!.width);
   await axeBoth(page);
+  await sheet.getByRole('button', { name: 'Close' }).click();
+  await expect(sheet).toHaveCount(0);
+  await nodes.nth(1).click();
+  await page.mouse.click(10, 10);
+  await expect(sheet).toHaveCount(0);
+  await nodes.nth(1).click();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  await nodes.nth(1).click();
   await sheet.getByRole('button', { name: /Practise/ }).click();
   await page.getByTestId('floor-opener').waitFor(); // a normal mixed session (floor intact)
 });

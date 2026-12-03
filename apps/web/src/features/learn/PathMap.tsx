@@ -128,8 +128,21 @@ export function PathMap({ lang: routeLang }: { lang?: string }) {
         ))}
       </div>
       {open && entry && (
-        <Sheet label={t('path.node', { n: open.n, state: t(STATE_KEY[open.state]) })} onClose={() => setOpen(undefined)} testId="path-sheet">
-          <h2 style={{ marginTop: 0 }}>{t('path.step', { n: open.n })}</h2>
+        <Sheet label={t('path.node', { n: open.n, state: t(STATE_KEY[open.state]) })} onClose={() => setOpen(undefined)} testId="path-sheet"
+          actions={
+            <>
+              <button type="button" className="btn btn-primary btn-wide" onClick={startMixed}>
+                ▶ {t('path.practise')}
+              </button>
+              {open.state !== 'mastered' && (
+                <button type="button" className="btn btn-wide" onClick={() => nav.go(`/challenge/${encodeURIComponent(entry.pack.manifest.lang)}/${open.band[0]}-${open.band[1]}`)}>
+                  {t('path.testOut')}
+                </button>
+              )}
+            </>
+          }
+        >
+          <h2>{t('path.step', { n: open.n })}</h2>
           <p className="muted small">{t(STATE_KEY[open.state])}</p>
           <ul className="card flush plain" aria-label={t('path.inside')}>
             {open.units.map((u) => {
@@ -151,14 +164,6 @@ export function PathMap({ lang: routeLang }: { lang?: string }) {
             })}
           </ul>
           <p className="muted small">{t('path.mixedNote')}</p>
-          <button type="button" className="btn btn-primary btn-wide" onClick={startMixed}>
-            ▶ {t('path.practise')}
-          </button>
-          {open.state !== 'mastered' && (
-            <button type="button" className="btn btn-wide" onClick={() => nav.go(`/challenge/${encodeURIComponent(entry.pack.manifest.lang)}/${open.band[0]}-${open.band[1]}`)}>
-              {t('path.testOut')}
-            </button>
-          )}
         </Sheet>
       )}
     </Screen>
