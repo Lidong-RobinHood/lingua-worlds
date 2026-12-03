@@ -31,7 +31,7 @@ export function NoticeCard({ task, pack, clips, now, onTapped, onDone }: { task:
           {show(sg.text)}
         </span>
       ) : (
-        <button key={k} type="button" className="seg" data-start={sg.start} aria-pressed={tapped === k} onClick={() => tap(k)}>
+        <button key={k} type="button" className="seg seg-tap" data-start={sg.start} aria-pressed={tapped === k} onClick={() => tap(k)}>
           {show(sg.text)}
         </button>
       ),

@@ -31,6 +31,11 @@ for (const c of CASES) {
     await expect(page.getByTestId('reader-body')).toHaveAttribute('lang', new RegExp(`^${c.bcp}`));
     const sentences = page.getByTestId('reader-sentence');
     expect(await sentences.count()).toBeGreaterThanOrEqual(10);
+    // tap targets ≥ 44 px (learner verification, finding 5): the sentence ▶ and the tappable words
+    const play = (await sentences.first().getByRole('button', { name: /^Listen to this sentence/ }).boundingBox())!;
+    expect(play.width).toBeGreaterThanOrEqual(44);
+    expect(play.height).toBeGreaterThanOrEqual(44);
+    for (const b of await sentences.nth(1).locator('button.seg').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 
     // one sentence plays its own clip
     const clip = page.waitForRequest((r) => /\/[0-9a-f]{32}\.m4a$/.test(r.url()));

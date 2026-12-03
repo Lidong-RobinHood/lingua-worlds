@@ -3,7 +3,7 @@
 // until they have CAPTURE_LEARNING_CONTEXTS example sentences; dictation is logged as exposure only (weight 0.15,
 // no rating, never mastery-eligible).
 import { CAPTURE_LEARNING_CONTEXTS } from '../config/defaults';
-import { coverage, createCoverageCache } from '../engine/CoverageEstimator';
+import { coverage, createCoverageCache, levelPriorKnown } from '../engine/CoverageEstimator';
 import type { Coverage, CoverageChannel } from '../engine/CoverageEstimator';
 import type { CaptureRow, ContentContextRow, UserUnitRow } from '../model/rows';
 import type { LanguagePack, PackPdText } from '../ports/pack';
@@ -72,7 +72,11 @@ export class ReaderService {
     const repo = await this.repos.lang(lang);
     const lx = await this.lexicon(pack);
     const now = this.clock.now();
-    const [cards, knowledge] = await Promise.all([repo.listCards(profileId), repo.listKnowledge(profileId)]);
+    const [cards, knowledge, profileLangs, units] = await Promise.all([repo.listCards(profileId), repo.listKnowledge(profileId), this.repos.core.listProfileLangs(profileId), repo.listUnits()]);
+    // §7 level prior: units below the learner's self-rated level count as known until real evidence exists
+    const selfRated = profileLangs.find((l) => l.lang === lang)?.selfRatedLevel;
+    const difficulty = new Map(units.map((u) => [u.id, u.difficulty]));
+    const prior = levelPriorKnown(pack.manifest.levels ?? [], selfRated, (id) => difficulty.get(id));
     const facetCards = new Map(cards.filter((c) => c.status === 'active').map((c) => [`${c.unitId}\u0000${c.facet}`, c]));
     const k = new Map(knowledge.map((r) => [`${r.unitId}\u0000${r.skill}`, r.K]));
     const fold = foldOf(pack);
@@ -85,11 +89,12 @@ export class ReaderService {
       },
       knowledgeK: (unitId: string, skill: string) => k.get(`${unitId}\u0000${skill}`),
       grammarK: () => undefined,
+      ...(prior ? { levelPrior: prior } : {}),
     };
     const day = this.clock.localDayKey(now);
     const out: Record<string, Coverage> = {};
     for (const t of texts) {
-      out[t.id] = this.cache.get(`${profileId}\u0000${lang}\u0000${t.id}`, channel, day, () => {
+      out[t.id] = this.cache.get(`${profileId}\u0000${lang}\u0000${selfRated ?? ''}\u0000${t.id}`, channel, day, () => {
         const counts = textLemmaCounts(t.text, segmentsOf(pack, t.text), lx, { fold, ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}) });
         return coverage({ lemmaCounts: counts }, channel, deps);
       });

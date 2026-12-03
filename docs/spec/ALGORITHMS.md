@@ -116,6 +116,7 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `COLD_RT_MEDIAN_MS.pieces` / `ABS_SLOW_MS.pieces` | 9000 / 30000 (recorded only; a pieces rating ignores RT) | §3 |
 | *Added for the daily goal ring (`ENGINE_PARAMS_VERSION` 4, ADR-0048)* | | |
 | `DAILY_GOAL_DEFAULT_MIN` | 10 (daily minutes when the learner chose none; one value, never a sum of weekly targets) | UI_SPEC §3.2 |
+| `COVERAGE_LEVEL_PRIOR` | `{enabled: true, marginD: 0}` (no card and no K cell: a unit with difficulty < self-rated level d0 − marginD counts as known) | §7 |
 
 ---
 
@@ -509,6 +510,7 @@ isKnown(lemmaKey, channel: 'read'|'listen', now): boolean {
   if (card) return R(card, now) >= COVERAGE_KNOWN_R;
   const k = knowledge(unit.id, channel === 'read' ? 'reading' : 'listening');
   if (k && k.K >= COVERAGE_KNOWN_R) return true;
+  if (!k && levelPrior(unit)) return true;                          // v4: no evidence yet and unit.difficulty < d0(self-rated level) − COVERAGE_LEVEL_PRIOR.marginD
   if (TransferEngine.meaningKnownViaTransfer(unit.id, channel)) return true;   // §23: e.g. shared-script meaning (hanzi→kanji) for reading, strong cognates
   return false;
 }
@@ -523,7 +525,9 @@ coverage(text, channel, now): { lexical: number; grammar: number; newPer100: num
 ```
 Use: input blocks pick `standard`; fluency blocks and car/gym episodes pick `comfort`; desk intensive reading may pick `intensive`; `challenging` appears only when the learner chooses it. Results are cached per (text, channel, dayKey).
 
-Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; an unknown lemma with K_inferred 0.92 counts; listening ignores reading-only transfer (`TransferEngine.meaningKnownViaTransfer(_, 'listen')` is false for shared-script meaning); grammar coverage caps the band.
+Level prior (ENGINE_PARAMS_VERSION 4, learner verification): a learner who rated themselves at a level has, before any evidence, a prior for units below that level, so beginner texts are not shown as "challenging" to an upper-level learner. Any card or K cell overrides it; the lowest level gives no prior; no self-rated level → no prior. Placement writes K cells, which then decide.
+
+Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the level prior counts only without evidence; an unknown lemma with K_inferred 0.92 counts; listening ignores reading-only transfer (`TransferEngine.meaningKnownViaTransfer(_, 'listen')` is false for shared-script meaning); grammar coverage caps the band.
 
 ---
 
