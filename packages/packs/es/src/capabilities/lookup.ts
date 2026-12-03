@@ -46,7 +46,8 @@ export function lemmaCandidates(surface: string): string[] {
   for (const [re, rep] of NOMINAL) if (re.test(s)) add(s.replace(re, rep));
   // verb forms → infinitive guesses
   const verbs = (w: string) => {
-    for (const [re, infs] of VERB) if (re.test(w)) for (const inf of infs) add(w.replace(re, '') + inf);
+    // a verb ending never leaves an empty stem (es ↛ ir); one letter is a real stem (da → dar)
+    for (const [re, infs] of VERB) if (re.test(w) && w.replace(re, '')) for (const inf of infs) add(w.replace(re, '') + inf);
   };
   verbs(s);
   // enclitic pronouns (dámelo → da + me + lo)

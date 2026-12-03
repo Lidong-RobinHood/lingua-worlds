@@ -80,6 +80,7 @@ export * from './ai';
 export type * from './ports/providerKinds';
 export * from './reader/ReaderText';
 export * from './reader/Lookup';
+export * from './reader/Glossary';
 export * from './reader/Dictation';
 export * from './reader/ReaderService';
 // M6: fun and culture wiring (ADR-0041)

@@ -6,7 +6,7 @@ import { CAPTURE_LEARNING_CONTEXTS } from '../config/defaults';
 import { coverage, createCoverageCache } from '../engine/CoverageEstimator';
 import type { Coverage, CoverageChannel } from '../engine/CoverageEstimator';
 import type { CaptureRow, ContentContextRow, UserUnitRow } from '../model/rows';
-import type { LanguagePack, PackPdText } from '../ports/pack';
+import type { LanguagePack, PackPdText, PreToken } from '../ports/pack';
 import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
 import type { SchedulerService } from '../scheduler/SchedulerService';
@@ -15,6 +15,8 @@ import { evidenceOnlyEvent, tapSegments } from '../session/FirstEncounter';
 import { uuidv7 } from '../util/ids';
 import { buildLexicon, textLemmaCounts } from './Lookup';
 import type { Lexicon } from './Lookup';
+// Glossary code is loaded with the reader only (dynamic import), so it stays out of the app's first download
+import type { GlossaryIndex } from './Glossary';
 import { readerTexts } from './ReaderText';
 import type { ReaderText } from './ReaderText';
 
@@ -36,6 +38,8 @@ export const foldOf = (pack: LanguagePack) => (s: string) => s.normalize('NFC').
 
 export class ReaderService {
   private lex = new Map<string, Lexicon>();
+  private gloss = new Map<string, Promise<GlossaryIndex | undefined>>();
+  private toks = new Map<string, Promise<Record<string, PreToken[]> | undefined>>();
   private cache = createCoverageCache();
 
   constructor(
@@ -66,13 +70,36 @@ export class ReaderService {
     return lx;
   }
 
+  /** ADR-0051: the pack glossary (loaded once per pack, on first use); undefined when the pack has none. */
+  glossary(pack: LanguagePack): Promise<GlossaryIndex | undefined> {
+    const lang = pack.manifest.lang;
+    let g = this.gloss.get(lang);
+    if (!g) {
+      const load = pack.glossary?.load;
+      g = load ? Promise.all([load(), import('./Glossary')]).then(([d, m]) => m.indexGlossary(d, foldOf(pack)), () => undefined) : Promise.resolve(undefined);
+      this.gloss.set(lang, g);
+    }
+    return g;
+  }
+
+  /** ADR-0051 / LANGUAGE_PACK_SPEC §3.1: the pack's build-time tokens by text id; undefined when it has none. */
+  tokens(pack: LanguagePack): Promise<Record<string, PreToken[]> | undefined> {
+    const lang = pack.manifest.lang;
+    let t = this.toks.get(lang);
+    if (!t) {
+      t = pack.tokens ? pack.tokens.load().catch(() => undefined) : Promise.resolve(undefined);
+      this.toks.set(lang, t);
+    }
+    return t;
+  }
+
   /** ALGORITHMS §7 coverage of each text for the learner now (cached per text, channel and local day). */
   async coverageFor(profileId: string, pack: LanguagePack, texts: readonly ReaderText[], channel: CoverageChannel = 'read'): Promise<Record<string, Coverage>> {
     const lang = pack.manifest.lang;
     const repo = await this.repos.lang(lang);
     const lx = await this.lexicon(pack);
     const now = this.clock.now();
-    const [cards, knowledge] = await Promise.all([repo.listCards(profileId), repo.listKnowledge(profileId)]);
+    const [cards, knowledge, tokens, { readerSegmentsOf }] = await Promise.all([repo.listCards(profileId), repo.listKnowledge(profileId), this.tokens(pack), import('./Glossary')]);
     const facetCards = new Map(cards.filter((c) => c.status === 'active').map((c) => [`${c.unitId}\u0000${c.facet}`, c]));
     const k = new Map(knowledge.map((r) => [`${r.unitId}\u0000${r.skill}`, r.K]));
     const fold = foldOf(pack);
@@ -90,7 +117,7 @@ export class ReaderService {
     const out: Record<string, Coverage> = {};
     for (const t of texts) {
       out[t.id] = this.cache.get(`${profileId}\u0000${lang}\u0000${t.id}`, channel, day, () => {
-        const counts = textLemmaCounts(t.text, segmentsOf(pack, t.text), lx, { fold, ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}) });
+        const counts = textLemmaCounts(t.text, readerSegmentsOf(pack, t, tokens), lx, { fold, ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}) });
         return coverage({ lemmaCounts: counts }, channel, deps);
       });
     }

@@ -8,9 +8,9 @@ import { onboard, trackForeignRequests } from './helpers';
 import { axe } from './aiHelpers';
 
 const CASES = [
-  { lang: 'es', level: 'beginner', bcp: 'es', id: 'es.pd.lechera.a2', title: 'La lechera', credit: /Retelling inspired by “La lechera” by Félix María de Samaniego/ },
-  { lang: 'fr', level: 'B1', bcp: 'fr', id: 'fr.pd.chevre-seguin.b2', title: 'La Chèvre de M. Seguin', credit: /Retelling inspired by “La Chèvre de M. Seguin” by Alphonse Daudet/ },
-  { lang: 'ja', level: 'N2 (≈ B1–B2)', bcp: 'ja', id: 'ja.pd.kaguya.n2', title: 'かぐや姫', credit: /Retelling inspired by “竹取物語”/ },
+  { lang: 'es', level: 'beginner', bcp: 'es', id: 'es.pd.lechera.a2', title: 'La lechera', credit: /Retelling inspired by “La lechera” by Félix María de Samaniego/, tap: { sentence: 0, word: 'cántaro', gloss: /jug|pitcher/, reading: '' } },
+  { lang: 'fr', level: 'B1', bcp: 'fr', id: 'fr.pd.chevre-seguin.b2', title: 'La Chèvre de M. Seguin', credit: /Retelling inspired by “La Chèvre de M. Seguin” by Alphonse Daudet/, tap: { sentence: 0, word: 'chèvres', gloss: /goat/, reading: '' } },
+  { lang: 'ja', level: 'N2 (≈ B1–B2)', bcp: 'ja', id: 'ja.pd.kaguya.n2', title: 'かぐや姫', credit: /Retelling inspired by “竹取物語”/, tap: { sentence: 1, word: '光っている', gloss: /shine/, reading: 'ひかる' } },
 ] as const;
 
 for (const c of CASES) {
@@ -49,9 +49,15 @@ for (const c of CASES) {
     await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
     await axe(page);
 
-    // tap-lookup works inside a sentence (a word may or may not be a pack unit; the sheet never invents a gloss)
-    await sentences.nth(1).locator('button.seg').first().click();
-    await expect(page.getByTestId('lookup')).toBeVisible();
+    // ADR-0051: a tapped word finds an entry (units, then the pack glossary); ja taps are words with a reading
+    const word = sentences.nth(c.tap.sentence).getByRole('button', { name: c.tap.word, exact: true });
+    await word.click();
+    const sheet = page.getByTestId('lookup');
+    await expect(sheet).toBeVisible();
+    await expect(sheet).not.toHaveAttribute('data-via', 'none');
+    await expect(sheet.getByTestId('lookup-gloss').first()).toHaveText(c.tap.gloss);
+    if (c.tap.reading) await expect(sheet.getByText(`Reading: ${c.tap.reading}`)).toBeVisible();
+    await axe(page);
     expect(foreign).toEqual([]);
   });
 }

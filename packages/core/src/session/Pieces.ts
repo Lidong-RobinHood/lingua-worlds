@@ -89,7 +89,7 @@ export function chunkWord(word: string): string[] {
  * Word pieces that cover the whole text, so joining them gives the text back. The text between two segments is cut
  * at its last space: what comes before stays on the previous word (",", "、"), what follows goes to the next ("¿").
  */
-function coverPieces(text: string, segs: readonly Pick<WordSegment, 'start' | 'end'>[]): string[] {
+function coverPieces(text: string, segs: readonly Pick<WordSegment, 'start' | 'end'>[], spacedOnly = false): string[] {
   if (segs.length === 0) return [];
   const sorted = [...segs].sort((a, b) => a.start - b.start);
   const cuts = [0];
@@ -97,6 +97,8 @@ function coverPieces(text: string, segs: readonly Pick<WordSegment, 'start' | 'e
     const gapStart = sorted[k - 1]!.end;
     const gap = text.slice(gapStart, sorted[k]!.start);
     const ws = gap.search(/\s\S*$/);
+    // pieces joined by a space are cut only at a space (a segmenter that splits l'eau or dis-moi keeps them whole)
+    if (spacedOnly && ws < 0) continue;
     cuts.push(ws >= 0 ? gapStart + ws : sorted[k]!.start);
   }
   cuts.push(text.length);
@@ -111,7 +113,7 @@ export function splitAnswer(answer: string, tokenize?: (text: string) => WordSeg
   const text = answer.trim();
   const spaced = /\s/.test(text);
   const segs = tokenize ? tokenize(text) : spaced ? tapSegments(text) : [];
-  const words = coverPieces(text, segs);
+  const words = coverPieces(text, segs, spaced);
   if (words.length >= 2) return { pieces: words, join: spaced ? ' ' : '' };
   return { pieces: text ? chunkWord(text.replace(/\s+/g, '')) : [], join: '' };
 }

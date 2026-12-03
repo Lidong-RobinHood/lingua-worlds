@@ -1,18 +1,19 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun } from '@lw/core';
-import type { PackPdText } from '@lw/core';
+import type { PackGlossary, PackPdText } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
 import { world } from './world';
 import { alwaysKnown, lemmaCandidates } from './capabilities/lookup';
+import { segmentWords } from './capabilities/segment';
 
 export { manifest, world };
 export const pack: LanguagePack = {
   manifest,
-  // M3: §3.1 closed class (coverage) and §3.2 basic lemma candidates (tap-lookup)
-  text: { typography, normalise, alwaysKnown, lemmaCandidates },
+  // M3: §3.1 closed class (coverage), rule segmenter (elision, clitics; ADR-0051) and §3.2 basic lemma candidates (tap-lookup)
+  text: { typography, normalise, segmentWords, alwaysKnown, lemmaCandidates },
   // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
   input: { ime: false, accentBar: ['é', 'è', 'ê', 'ë', 'à', 'â', 'ô', 'û', 'ù', 'ç', 'œ', 'ï', 'î', '«', '»'], handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
   // LANGUAGE_PACK_SPEC §3.16 world: progress metaphor, collectibles and quest templates (AI-drafted, unreviewed)
@@ -32,6 +33,8 @@ export const pack: LanguagePack = {
   // §3 pdTexts (CONTENT_PIPELINE §6.2, ADR-0050 Proposed): own-words graded retellings of public-domain works, on demand
   // (sentences are joined with a space; provenance in content/pd/PROVENANCE.md)
   pdTexts: { sentenceSeparator: ' ', load: async () => (await import('../content/pd/retellings.json')).default as PackPdText[] },
+  // ADR-0051 (Proposed): reader tap-lookup glossary (curriculum lexicon + AI-drafted glosses of the reader texts), on demand
+  glossary: { load: async () => (await import('../content/lookup/glossary.json')).default as PackGlossary },
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */

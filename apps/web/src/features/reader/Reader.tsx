@@ -1,9 +1,10 @@
 // UI_SPEC §3.5 (M3): one text with tap-lookup, coverage badge, toolbar (text size, the pack's reading-aid modes
 // when it declares them, audio, translation), inline culture note and the "AI-drafted, unreviewed" footer.
-// Lookup order (ADR-0042): the pack's unit glosses, then a licensed pack dictionary, else "not in the list yet".
+// Lookup order (ADR-0042, ADR-0051): the pack's unit glosses, then the pack glossary, then a licensed pack dictionary,
+// else "not in the list yet". Tap words come from the pack's build-time tokens where it has them (§3.1).
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { foldOf, lookupAt, segmentsOf } from '@lw/core';
-import type { Lexicon, LookupHit, ReaderText } from '@lw/core';
+import { foldOf, lookupAt, readerSegmentsOf } from '@lw/core';
+import type { GlossaryIndex, Lexicon, LookupHit, PreToken, ReaderText } from '@lw/core';
 import { Pills, Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
@@ -24,6 +25,8 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
   const one = useMemo(() => (text ? [text] : undefined), [text]);
   const cov = useCoverage(entry, one);
   const [lx, setLx] = useState<Lexicon | undefined>();
+  const [gx, setGx] = useState<GlossaryIndex | undefined>();
+  const [tokens, setTokens] = useState<Record<string, PreToken[]> | undefined>();
   const [size, setSize] = useState<(typeof SIZES)[number]>('M');
   const [aid, setAid] = useState<string | undefined>(entry?.pack.readingAids?.defaultMode);
   const [showGloss, setShowGloss] = useState(false);
@@ -40,6 +43,8 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
     if (!entry) return;
     let live = true;
     void s.reader.lexicon(entry.pack).then((l) => live && setLx(l));
+    void s.reader.glossary(entry.pack).then((g) => live && setGx(g));
+    void s.reader.tokens(entry.pack).then((x) => live && setTokens(x));
     return () => {
       live = false;
     };
@@ -56,7 +61,7 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
     );
   const tl = pack.manifest.bcp47;
   const show = (x: string) => pack.text.typography.display(x);
-  const segs = segmentsOf(pack, text.text);
+  const segs = readerSegmentsOf(pack, text, tokens);
   const playable = !!text.audio && s.clips.has(pack.manifest.lang, text.audio.clipHash);
   const aids = pack.readingAids;
   const notes = aid && aids ? aids.annotate(text.text, aid) : undefined;
@@ -65,7 +70,7 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
   const tap = (k: number, el: HTMLButtonElement) => {
     if (!lx) return;
     lastTap.current = el;
-    setHit({ k, hit: lookupAt(text.text, segs, k, lx, { fold: foldOf(pack), ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}), ...(pack.dictionary ? { dictionary: pack.dictionary } : {}) }) });
+    setHit({ k, hit: lookupAt(text.text, segs, k, lx, { fold: foldOf(pack), ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}), ...(gx ? { glossary: gx } : {}), ...(pack.dictionary ? { dictionary: pack.dictionary } : {}) }) });
   };
   const segButton = (sg: (typeof segs)[number], k: number) => {
     const inHit = !!hit && sg.start >= hit.hit.start && sg.end <= hit.hit.end;
