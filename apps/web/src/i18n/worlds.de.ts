@@ -29,6 +29,7 @@ export const worldsDe: Record<keyof typeof worldsEn, string> = {
   'metaphor.back': 'Rückseite dieses Stücks',
   'metaphor.close': 'Schließen',
   'story.link': 'Geschichte · {lang}',
+  'library.link': 'Bibliothek · {lang}',
   'story.none': 'Für diese Sprache gibt es noch keine Geschichte.',
   'story.failed': 'Die Geschichte lässt sich gerade nicht öffnen. Versuch es später noch einmal.',
   'story.help': 'Kapitel sind nie gesperrt: Öffne sie in beliebiger Reihenfolge. Hören und Lesen hier ändert nie deine Wiederholungen.',

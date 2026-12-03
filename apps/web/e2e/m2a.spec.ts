@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M2a: the §9 immersion floor in the app (voice-first opener with bundled clips) + axe.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, tab } from './helpers';
+import { correctAnswer, dump, onboard, tab, typeAnswer } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -75,7 +75,7 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
         sawHook = true;
         if (between < 3) {
           // the re-test never goes past the natural/culture tail (§9.4): then the natural moment comes next
-          await page.getByLabel('Your answer').fill(await correctAnswer(page, 'es'));
+          await typeAnswer(page, await correctAnswer(page, 'es'));
           await page.getByRole('button', { name: 'Check · sure' }).click();
           await page.getByRole('button', { name: 'Next', exact: true }).click();
           await page.getByTestId('floor-natural').waitFor({ timeout: 5000 });
@@ -86,13 +86,13 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
       if (rescued) {
         // items between the save and the re-test: answered right so no new re-asks are inserted
         between++;
-        await page.getByLabel('Your answer').fill(await correctAnswer(page, 'es'));
+        await typeAnswer(page, await correctAnswer(page, 'es'));
         await page.getByRole('button', { name: 'Check · sure' }).click();
         await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
         continue;
       }
       target ??= unit;
-      await page.getByLabel('Your answer').fill('zzz');
+      await typeAnswer(page, 'zzz');
       await page.getByRole('button', { name: 'Check · sure' }).click();
       await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
       if (!rescued && (await page.getByTestId('rescue').isVisible())) {

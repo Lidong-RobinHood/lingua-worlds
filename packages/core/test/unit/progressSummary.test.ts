@@ -24,6 +24,13 @@ const master = (unitId: string, facet: FacetCode, d = 0, spokenRoute?: SpokenRou
 };
 
 describe('progressSummary (Progress v1)', () => {
+  it('ADR-0047: the same log built from word pieces counts nothing as mastered (all "learning")', () => {
+    const pieces = master('lx', 'R').map((e) => ({ ...e, taskFormat: 'pieces' as const, rating: 2 as const, evidenceWeight: 0.5 }));
+    const s = progressSummary({ units: [{ id: 'lx', kind: 'lexeme' }], events: pieces, dayOf });
+    expect(s.receptive).toEqual({ mastered: 0, needsRefresh: 0 });
+    expect(s.productive).toEqual({ mastered: 0, needsRefresh: 0 });
+    expect(s.learning).toBe(1);
+  });
   it('a passive lexeme with R mastered counts as mastered for reading/listening, not productive', () => {
     const s = progressSummary({ units: [{ id: 'lx', kind: 'lexeme' }], events: master('lx', 'R'), dayOf });
     expect(s.receptive).toEqual({ mastered: 1, needsRefresh: 0 });

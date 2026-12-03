@@ -1,7 +1,7 @@
 // TEST_PLAN §7 E-scenarios of the M2a acceptance list (ROADMAP M2a): E3, E4, E11, E16, E17, E20 (E2, E5, E19 elsewhere).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, runSession, pickPlace, tab } from './helpers';
+import { correctAnswer, dump, ensureTyping, onboard, runSession, pickPlace, tab, typeAnswer } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -51,6 +51,7 @@ test('E4 (ja): Enter during IME composition does not submit', async ({ page }) =
   await page.getByRole('button', { name: /Start/ }).click();
   await page.getByTestId('floor-opener').waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
+  await ensureTyping(page);
   const input = page.getByLabel('Your answer');
   await input.waitFor();
   await input.fill('か');
@@ -107,7 +108,7 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Cas
       }
       const answer = await correctAnswer(page, 'es');
       const folded = answer.normalize('NFD').replace(/\p{M}/gu, '');
-      await page.getByLabel('Your answer').fill(folded === answer ? answer : folded);
+      await typeAnswer(page, folded === answer ? answer : folded);
       await page.getByRole('button', { name: 'Check · sure' }).click();
       await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
       if (folded !== answer) {

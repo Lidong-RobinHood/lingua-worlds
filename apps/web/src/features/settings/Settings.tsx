@@ -27,6 +27,7 @@ export function Settings() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [update, setUpdate] = useState(false);
   const [evening, setEvening] = useState(true);
+  const [pieces, setPieces] = useState(true);
 
   useEffect(() => {
     void s.persistence.persisted().then(setPersisted);
@@ -36,6 +37,7 @@ export function Settings() {
   }, [s]);
   useEffect(() => {
     if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'eveningNew').then((v) => setEvening(v ?? true));
+    if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'offerPieces').then((v) => setPieces(v ?? true));
   }, [s, profile]);
 
   if (!profile) return null;
@@ -109,6 +111,19 @@ export function Settings() {
         <span>{t('settings.eveningNew')}</span>
       </label>
       <p className="muted small">{t('settings.eveningNewHelp')}</p>
+      <label className="row">
+        <input
+          type="checkbox"
+          data-testid="offer-pieces"
+          checked={pieces}
+          onChange={(e) => {
+            setPieces(e.target.checked);
+            void s.repos.core.putSetting({ profileId: profile.id, key: 'offerPieces', value: e.target.checked, updatedAt: s.clock.now().getTime() });
+          }}
+        />
+        <span>{t('settings.offerPieces')}</span>
+      </label>
+      <p className="muted small">{t('settings.offerPiecesHelp')}</p>
 
       <h2>{t('settings.backup')}</h2>
       <p className="muted small">{t('settings.lastBackup', { date: lastBackup ? dateStr(lastBackup, uiLang) : t('settings.never') })}</p>

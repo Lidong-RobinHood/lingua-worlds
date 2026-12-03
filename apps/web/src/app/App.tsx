@@ -39,6 +39,7 @@ const Dictation = lazy(() => import('../features/listen/Dictation').then((m) => 
 const PathMap = lazy(() => import('../features/learn/PathMap').then((m) => ({ default: m.PathMap })));
 const PracticeHub = lazy(() => import('../features/practice/PracticeHub').then((m) => ({ default: m.PracticeHub })));
 const MyLanguages = lazy(() => import('../features/settings/MyLanguages').then((m) => ({ default: m.MyLanguages })));
+const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })));
 const Shadowing = lazy(() => import('../features/listen/Shadowing').then((m) => ({ default: m.Shadowing })));
 
 export function App({ services, nav, initialUiLang }: { services: Services; nav: Nav; initialUiLang: string | null }) {
@@ -133,6 +134,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'read' && arg) screen = <Reader key={`${arg}-${query.lang}`} textId={decodeURIComponent(arg)} query={query} />;
   else if (head === 'read') screen = <ReaderList key={query.lang ?? ''} query={query} />;
   else if (head === 'capture') screen = <CaptureInbox />;
+  // UI_SPEC §3.17a Library: index and detail pages share one instance per language (data stays loaded)
+  else if (head === 'library' && arg) screen = <Library key={arg} lang={arg} rest={segments.slice(2)} query={query} />;
   else if ((head === 'listen' || head === 'dictation' || head === 'shadow') && arg) {
     const P = head === 'listen' ? Listening : head === 'dictation' ? Dictation : Shadowing;
     screen = <P key={`${head}-${arg}`} textId={decodeURIComponent(arg)} query={query} />;

@@ -9,7 +9,7 @@ import { useServices } from '../../state/services';
 import { MascotLine } from '../../ui/components/Mascot';
 import { GoalRing } from '../../ui/components/GoalRing';
 
-export function SessionFinish({ sessionId, minutes, retrievals, fresh, onMore, onDone, firstFor }: { sessionId: string; minutes: number; retrievals: number; fresh: number; onMore(): void; onDone(): void; firstFor?: string }) {
+export function SessionFinish({ sessionId, minutes, retrievals, fresh, pieces = 0, onMore, onDone, firstFor }: { sessionId: string; minutes: number; retrievals: number; fresh: number; pieces?: number; onMore(): void; onDone(): void; firstFor?: string }) {
   const s = useServices();
   const { t } = useI18n();
   const { profile } = useProfile();
@@ -32,6 +32,11 @@ export function SessionFinish({ sessionId, minutes, retrievals, fresh, onMore, o
       <p className="sr-only" aria-live="polite">
         {t('session.endSummary', { r: retrievals, n: fresh })}
       </p>
+      {pieces > 0 && (
+        <p className="muted small" data-testid="end-pieces">
+          {t('session.endPieces', { p: pieces })}
+        </p>
+      )}
       <div className="finish-stats" aria-hidden="true">
         <div className="stat">
           <strong>{minutes}</strong>

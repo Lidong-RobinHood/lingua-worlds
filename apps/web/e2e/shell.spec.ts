@@ -6,7 +6,6 @@ import { dump, onboard, runSession, tab } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
-  if (process.env.AXE_DEBUG) for (const v of r.violations) console.log(v.id, JSON.stringify(v.nodes.map((n) => [n.target, n.failureSummary?.slice(0, 200)])));
   expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 }
 /** Axe in light and dark; waits for the mode switch and its colour transitions (≤ 240 ms) to settle first. */

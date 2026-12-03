@@ -1,6 +1,7 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
 import type { FacetCode, RegisterValue } from '../model/enums';
 import type { WorldDefinition } from './world';
+import type { PackLibrary } from '../library/Library';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -201,6 +202,8 @@ export interface LanguagePack {
   world?: WorldDefinition;
   /** `storySeasons` (CONTENT_PIPELINE §5.3, ADR-0045 Proposed): season ids and a lazy loader (not bundled up front). */
   story?: { seasonIds: string[]; load(seasonId: string): Promise<PackStorySeason> };
+  /** UI_SPEC §3.17a Library (ADR-0049 Proposed): build-time trimmed curriculum reference, loaded on demand (not bundled up front). */
+  library?: { load(): Promise<PackLibrary> };
 }
 
 /** TL text with support-language glosses; `audio` when a clip was rendered (DATA_MODEL §3.1 audio shape). */

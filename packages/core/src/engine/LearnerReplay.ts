@@ -12,7 +12,8 @@ export function levelSeed(levels: readonly { label: string; d0: number }[], self
 
 function formatOf(e: ReviewEvent): GuessFormat {
   if (e.taskFormat === 'spoken') return 'spoken';
-  if (e.taskFormat === 'choice') return 'mc4';
+  // ADR-0047: pieces are given, so a correct build is treated with the choice guess rate (weaker evidence)
+  if (e.taskFormat === 'choice' || e.taskFormat === 'pieces') return 'mc4';
   return 'typed';
 }
 

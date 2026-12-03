@@ -86,6 +86,8 @@ export function evaluate(g: Grade, rt: RtClass, ctx: { sttCheckPassed: boolean }
       break;
   }
   if (!g.correct) return { rating: 1, weight: 1.0, masteryEligible: false, misconception: g.confidence === 'sure' };
+  // ADR-0047: word pieces are an easier step — a correct build is Hard at reduced weight and never a mastery recall
+  if (g.taskFormat === 'pieces') return { rating: 2, weight: EVIDENCE_WEIGHT.pieces, masteryEligible: false };
   const weak = g.confidence !== 'sure' || g.hintsUsed > 0 || g.overridden || g.partial != null;
   if (weak) return { rating: 2, weight: g.overridden ? EVIDENCE_WEIGHT.self_report : 1.0, masteryEligible: false };
   if (rt === 'slow') return { rating: 2, weight: EVIDENCE_WEIGHT.slowCorrect, masteryEligible: false };

@@ -25,7 +25,6 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | `#/` | Today (Home, §3.2) |
 | `#/learn/:lang?` | Path (§3.18) |
 | `#/practice` | Practice hub (§3.19) |
-| `#/library/:lang` | Library (tab target; screen specified with its own branch) |
 | `#/languages?add=1` | My languages (§3.16) |
 | `#/play?minutes=15&context=transit-audio&lang=<pack>` | Deep link: start a session or episode directly (Shortcuts/Routines, .ics) |
 | `#/session/:id` | Session runner (§3.3) |
@@ -46,6 +45,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | `#/exam/:lang` | Mock-Exam room (§3.15) |
 | `#/settings/:section` | Settings (§3.16) |
 | `#/about` | About, credits, licences, provenance (§3.17) |
+| `#/library/:lang`, `#/library/:lang/grammar/:id`, `#/library/:lang/word/:id` | Library: grammar, vocabulary, can-dos by level (§3.17a) |
 
 **Bottom tab bar (ADR-0048):** Today · Path · Practice · Library · Me (Me = Progress, with Settings and My languages). It is shown on the top-level screens only; lessons, onboarding, placement, challenge and the commute player are full-screen without it. Tabs are ≥ 48 px, carry `aria-current="page"`, and never show counts or badges.
 
@@ -116,6 +116,7 @@ after check (correct):  "✓"  + model answer + natural variant toggle + tip chi
 after check (incorrect): "Almost / おしい / Presque / Casi" (copy from pack) + diff highlight + explanation + [I was right]
 ```
 - "I was right" is a text link (not a button) and logs an override (ALGORITHMS §3).
+- **Word pieces** (ADR-0047): for a new item's first typed attempt, the re-ask after a miss and reviews with stability < 2 d (screen only, setting "Offer word pieces", default on) the answer area starts as an answer line plus a bank of chunky piece buttons (≥ 48 px, `lang` set, pack typography on labels); tapping a piece places it, tapping a placed piece returns it; the same two Check buttons submit. A calm caption says it is an easier step that does not count towards mastered, and a "Type instead" link is always visible (the typed input then offers "Use pieces"). Pieces answers are listed apart on the session end ("1 built from pieces"), never as retrievals.
 - **Over-confidence rule** (ALGORITHMS §3.4): while active, Enter alone does nothing; keys 1 = sure, 2 = not sure; a one-line tip explains why. Progress shows the calibration line.
 - **Sure but wrong** (misconception, ALGORITHMS §26.4): after the normal feedback a small contrast card shows "you wrote X — here it is Y, because …"; no colour change, no penalty copy.
 - **Spoken items without speech recognition** (offline route, ALGORITHMS §3.1): type the answer → [● Record] say it → [▶ mine] [▶ model] → "Matched" / "Not yet". With a transcript-sensitive item and an enabled STT provider the recording is transcribed instead; the screen shows "checked by speech recognition" only after the pack's accuracy check passed.
@@ -200,6 +201,19 @@ A winding column of round nodes, a view of the learner's frontier in course orde
 
 ### 3.19 Practice hub (`#/practice`, ADR-0048)
 Shelves of large tiles: **Listen** (audio episode per study language, story), **Read** (Read & listen, Word inbox, calendar), **Speak & write** (Write & talk, only when a pack has writing tasks or scenarios), **Play** (quest board, exam practice per language). Empty shelves are hidden.
+
+### 3.17a Library (ADR-0049 Proposed)
+A dictionary of the pack's curriculum, joined with the learner's own evidence. It is a top-level screen (a bottom tab in the app shell); detail pages have Back. Generic: everything comes from the pack's `library` capability, and nothing in the UI names a language or a level.
+- **Index** (`#/library/:lang?tab=&level=&q=&group=`; the filters stay in the URL, so Back from a detail page keeps them): language pills (enabled packs that have a library), a segmented **Grammar | Vocabulary | Can-do** switch, a search box (form, word, reading, example, meaning in any support language; accents folded, other scripts kept), and **level chips** with the pack's own labels plus the manifest's `≈ CEFR` when it differs ("N2 ≈ B1–B2"). One bar per level (or one for the chosen level) shows real counts only: "12 of 40 learning · 3 mastered", needs-refresh and in-course counts beside it. Searching covers every level.
+- **Grammar list**: by level, then cluster; each card shows the form, a short meaning in the first support language that has one, and a status badge. A chevron opens the example inline.
+- **Vocabulary list**: by frequency band (labelled as an estimate) or by topic; each card shows the lemma (pack typography, `lang` set), the reading if the pack has one, the meaning, the status, and ▶ (a practice-sentence clip) when the build has one.
+- **Can-do**: the curriculum's can-do statements by level and skill (reference only; nothing is tested here).
+- **Status words** (from the §8.4 fold, same as Progress): *not in your course yet* (not a pack unit), *new*, *learning*, *mastered*, *needs refresh*. Each has a badge with an icon and a text, never colour alone, never red. Detail pages explain the status in plain words, using the real mastery rule.
+- **Grammar detail**: form and meaning, the curriculum example (TL `lang`) with its translation, up to 3 of the unit's **practice** contexts (never held-out ones) with ▶ when a clip exists, "watch out" (common error), "compare", "often confused with", **Builds on** / **Leads to** links, related can-dos, the status card, the "AI-drafted, not yet reviewed" note, and **one primary action**: *Practise now* (a normal session; the note says extra practice does not count as mastery by itself). For a unit not met yet, a secondary link offers the jump-ahead challenge (§3.4b) for its level band when one is open.
+- **Word detail**: lemma, reading, meaning, badges (false friend for one of your languages, reading/listening only, register), band and topic, practice sentences, status, and one primary action: *Practise now* for course words, or *Capture to my words* (to the capture inbox, §3.10) for words not in the course.
+- **How we track this**: a fold-out with spaced repetition (FSRS) and the honest-mastery rule in plain words; no other numbers.
+- **Motion**: content fades and slides in with a short stagger, chips pop, the section switch slides, level bars fill, cards expand, and a skeleton shows while loading. Everything uses the duration tokens; reduced motion (OS or `data-motion`), calm and focus modes switch the motion and decoration off.
+- **Loading**: the data, strings and styles load with the route (§10); only the "Library · {lang}" link (Home, Progress) is in the start-up bundle.
 
 ---
 
