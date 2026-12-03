@@ -158,8 +158,10 @@ export async function correctAnswer(page: Page, lang: string, testId = 'recall')
 }
 
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void> } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number }> {
+export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void> } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; reactions: string[] }> {
   const floor: string[] = [];
+  /** mascot reaction class shown in each recall feedback panel (ADR-0048 addendum) */
+  const reactions: string[] = [];
   let introExamples = 0;
   let pretests = 0;
   let notices = 0;
@@ -275,6 +277,9 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       await typeAnswer(page, answer);
       await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
       items++;
+      await page.getByTestId('feedback').waitFor();
+      const m = page.getByTestId('feedback').getByTestId('mascot');
+      if (await m.count()) reactions.push(((await m.getAttribute('class')) ?? '').replace('mascot-slot', '').trim());
       if (garbage) {
         await page.getByTestId('feedback').waitFor();
         await expect(page.getByTestId('was-right')).toHaveCount(0);
@@ -289,7 +294,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro, floor, pretests, notices, introExamples };
+  return { items, sawIntro, floor, pretests, notices, introExamples, reactions };
 }
 
 /** Leaves a running lesson the way a learner does (PRODUCT_REVIEW §7): X, then "End for now" in the close sheet.

@@ -9,6 +9,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { EmptyState } from '../../ui/components/EmptyState';
 
 export function QuestBoard() {
   const s = useServices();
@@ -33,7 +34,7 @@ export function QuestBoard() {
       {(
         <>
           <p className="muted small">{t('quest.help')}</p>
-          {quests.length === 0 && <p data-testid="quests-empty">{t('quest.none')}</p>}
+          {quests.length === 0 && <EmptyState testId="quests-empty">{t('quest.none')}</EmptyState>}
           <ul className="stack">
             {quests.map((v) => (
               <li key={v.quest.id} className="card stack" data-testid="quest" data-status={v.quest.status}>

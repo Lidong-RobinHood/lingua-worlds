@@ -10,7 +10,7 @@ import { Icon } from '../../ui/components/Icon';
 import { GoalRing } from '../../ui/components/GoalRing';
 import { RecapCard } from '../commute/RecapCard';
 import { HomeFun } from './HomeFun';
-import { CultureStrip } from '../culture/Calendar';
+import { CultureStrip } from '../culture/CultureStrip';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';

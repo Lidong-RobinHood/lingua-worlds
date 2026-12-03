@@ -52,7 +52,6 @@ export interface Services {
   loadCatalog(lang: string): Promise<void>;
   uiLangs: string[];
   deviceUiLangs: string[];
-  credits: string;
   deleteAll(): Promise<void>;
   reload(): void;
   savePref(key: string, value: string): void;

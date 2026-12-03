@@ -180,6 +180,9 @@ test('ES proof: es-azulejo with Lola, an ES session end to end, the mosaic on Pr
   await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
   const r = await runSession(page, 'es');
   expect(r.items).toBeGreaterThan(0);
+  // ADR-0048 addendum: Lola celebrates the first win and gives a gentle pose on "almost" (never a shake)
+  expect(r.reactions[0]).toBe('celebrate');
+  expect(r.reactions).toContain('react-retry');
   await expect(page.getByRole('heading', { name: 'Nice work' })).toBeVisible();
   await expect(page.getByTestId('mascot-line')).toHaveAttribute('data-event', 'sessionEnd');
   await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
@@ -193,4 +196,40 @@ test('ES proof: es-azulejo with Lola, an ES session end to end, the mosaic on Pr
   await expect(page.locator('main')).toHaveAttribute('data-skin', 'progress');
   await axe(page);
   expect(foreign).toEqual([]);
+});
+
+test('one coherent cartoon look: same shapes, outlines, shadows and heading type in every world; illustrated empty state', async ({ page }) => {
+  await onboard(page, {
+    packs: [
+      { id: 'ja', role: 'study', level: 'N5 (≈ A1)' },
+      { id: 'fr', role: 'study', level: 'A1' },
+      { id: 'es', role: 'study', level: 'beginner' },
+    ],
+  });
+  const langs = page.getByRole('group', { name: 'Language' });
+  const look = () =>
+    page.evaluate(() => {
+      const card = document.querySelector('main .card') as HTMLElement;
+      const btn = document.querySelector('main .btn-primary') as HTMLElement;
+      const h1 = document.querySelector('main h1') as HTMLElement;
+      const c = getComputedStyle(card);
+      const b = getComputedStyle(btn);
+      // shadow geometry only (colours follow the world)
+      const geo = (s: string) => s.replace(/rgba?\([^)]*\)|#[0-9a-f]+|color\([^)]*\)/gi, '').trim();
+      return { radius: c.borderRadius, border: c.borderWidth, shadow: geo(c.boxShadow), btnRadius: b.borderRadius, btnShadow: geo(b.boxShadow), heading: getComputedStyle(h1).fontFamily };
+    });
+  const seen = [];
+  for (const [name, world] of [['日本語', 'ja'], ['français', 'fr'], ['español', 'es']] as const) {
+    await langs.getByRole('button', { name, exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-world', world);
+    await expect(page.locator('html')).not.toHaveAttribute('data-transition', /./);
+    seen.push(await look());
+  }
+  expect(seen[1]).toEqual(seen[0]);
+  expect(seen[2]).toEqual(seen[0]);
+  // an empty shelf shows the world's mascot on its island with the message in a bubble
+  await page.goto('./#/culture/es');
+  await expect(page.getByTestId('shelf-empty')).toBeVisible();
+  await expect(page.locator('.empty-state').getByTestId('mascot')).toHaveAttribute('data-expr', 'thinking');
+  await axe(page);
 });

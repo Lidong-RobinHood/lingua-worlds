@@ -26,7 +26,7 @@ export function LessonShell({ i, n, label, closeLabel, onClose, children, overla
 }
 
 /** Slide-up feedback (correct / not quite) with the right answer and one big Continue button. */
-export function FeedbackPanel({ tone, title, children, action }: { tone: 'ok' | 'retry'; title: string; children: ReactNode; action: ReactNode }) {
+export function FeedbackPanel({ tone, title, children, action, mascot }: { tone: 'ok' | 'retry'; title: string; children: ReactNode; action: ReactNode; mascot?: ReactNode }) {
   return (
     <>
       <div className="lesson-spacer" aria-hidden="true" />
@@ -36,6 +36,7 @@ export function FeedbackPanel({ tone, title, children, action }: { tone: 'ok' | 
             <Icon name={tone === 'ok' ? 'check' : 'sparkle'} size={28} />
           </span>
           <strong className={tone === 'ok' ? 'ok' : 'retry'}>{title}</strong>
+          {mascot && <span className="fb-mascot">{mascot}</span>}
         </p>
         {children}
         {action}

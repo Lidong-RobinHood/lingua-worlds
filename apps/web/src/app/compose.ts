@@ -9,7 +9,6 @@ import type { TestableLlm } from './aiFacade';
 import * as es from '@lw/pack-es';
 import * as fr from '@lw/pack-fr';
 import * as ja from '@lw/pack-ja';
-import credits from '../../../../CREDITS.md?raw';
 import type { MessageKey } from '../i18n';
 import { FALLBACK_CATALOG, FALLBACK_UI_LANG, UI_LANGS, loadCatalog } from '../i18n';
 import type { PackEntry, Services } from '../state/services';
@@ -139,7 +138,6 @@ export function compose(p: PlatformDeps): Services {
     },
     uiLangs: UI_LANGS,
     deviceUiLangs: p.deviceUiLangs,
-    credits,
     deleteAll: p.deleteAll,
     reload: p.reload,
     savePref: p.savePref,

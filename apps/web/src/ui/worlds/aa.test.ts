@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE_SCALE_TOKENS, COLOUR_TOKENS, OTHER_TOKENS, checkPairs, tokensOf, type PairResult } from './contrast';
+import { BASE_SCALE_TOKENS, COLOUR_TOKENS, OTHER_TOKENS, SHARED_LOOK_TOKENS, checkPairs, tokensOf, type PairResult } from './contrast';
 
 const ROOT = join(__dirname, '../../../../..');
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
@@ -80,11 +80,18 @@ describe('world token sets (UI_SPEC §4.2)', () => {
     const t = tokensOf(read(BASE), ':root');
     for (const k of BASE_SCALE_TOKENS) expect(t[k], k).toBeDefined();
   });
+  it('base.css defines the shared cartoon look once (ADR-0048 addendum)', () => {
+    const t = tokensOf(read(BASE), ':root');
+    for (const k of SHARED_LOOK_TOKENS) expect(t[k], k).toBeDefined();
+  });
   for (const w of WORLDS) {
-    it(`${w.theme} defines every colour token in light and dark and every shape/type/motion/pattern token`, () => {
+    it(`${w.theme} defines every colour token in light and dark, its reading type and pattern, and no shared-look token`, () => {
       const { light, darkOwn } = modes(w);
       for (const k of [...COLOUR_TOKENS, ...OTHER_TOKENS]) expect(light[k], `${w.theme} light ${k}`).toBeDefined();
       for (const k of COLOUR_TOKENS) expect(darkOwn[k], `${w.theme} dark ${k}`).toBeDefined();
+      if (w.file === BASE) return;
+      const css = read(w.file).replace(/\/\*[\s\S]*?\*\//g, '');
+      for (const k of SHARED_LOOK_TOKENS) expect(css.includes(`${k}:`), `${w.theme} must not set ${k}`).toBe(false);
     });
   }
 });

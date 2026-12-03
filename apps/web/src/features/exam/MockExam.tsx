@@ -9,6 +9,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { EmptyState } from '../../ui/components/EmptyState';
 
 type Answer = { item: MockItem; choice: string | null };
 type Run = { sessionId: string; items: MockItem[]; idx: number; answers: Answer[]; shownAt: number; deadline?: number; picked?: string; timeUp?: boolean };
@@ -75,7 +76,7 @@ export function MockExam({ lang }: { lang: string }) {
   let body;
   if (!run) {
     body = empty ? (
-      <p data-testid="exam-empty">{t('exam.empty')}</p>
+      <EmptyState testId="exam-empty">{t('exam.empty')}</EmptyState>
     ) : (
       <div className="stack">
         <p>{t('exam.help', { n: MOCK_ITEMS })}</p>

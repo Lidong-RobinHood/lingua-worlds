@@ -4,6 +4,8 @@ import { Screen } from '../../ui/components/Screen';
 import { languageName, useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+// bundled with this lazy screen, not the Today bundle (UI_SPEC §10 initial-JS budget)
+import credits from '../../../../../CREDITS.md?raw';
 
 interface PackInfo {
   id: string;
@@ -46,7 +48,7 @@ export function About() {
         <p key={p.id}>{t('about.provenance', { name: p.name, units: p.units, pct: p.pct })}</p>
       ))}
       <h2>{t('about.credits')}</h2>
-      <pre className="credits">{s.credits}</pre>
+      <pre className="credits">{credits}</pre>
     </Screen>
   );
 }

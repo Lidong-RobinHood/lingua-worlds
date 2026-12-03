@@ -17,7 +17,10 @@ import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { countAnswer, emptyStats } from './sessionStats';
+import { mascotMood, nextMoodState, startMood } from './mascotMood';
+import { MascotSlot } from '../../ui/components/Mascot';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
+import { EmptyState } from '../../ui/components/EmptyState';
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
@@ -58,6 +61,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
   const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
+  const mood = useRef(startMood());
   /** the calm close sheet (X or browser back); answers are already saved, so leaving loses nothing */
   const [leaving, setLeaving] = useState(false);
   const guardLeave = nav.guardLeave;
@@ -210,6 +214,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         format,
         context: (query.context ?? 'home') as PickerContext,
       });
+      mood.current = nextMoodState(mood.current, r.check.correct);
       setResult(r);
       if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
       if (r.reask) {
@@ -260,6 +265,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     setBusy(true);
     try {
       const r = await s.runner.submit({ step: { task }, pack, profileId: profile.id, sessionId: sessionId.current, profile: pl.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: 0, mode: pl.accentStrictness, cleanRun: true });
+      mood.current = nextMoodState(mood.current, r.check.correct);
       setClean({ idx: clean.idx, results: [...clean.results, r] });
       setStats((x) => ({ ...x, retrievals: x.retrievals + 1 }));
       if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
@@ -307,7 +313,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   if (phase === 'empty')
     return (
       <LessonShell {...shell} label={pack.manifest.displayName.native ?? lang}>
-        <p>{t('session.empty')}</p>
+        <EmptyState testId="session-empty">{t('session.empty')}</EmptyState>
       </LessonShell>
     );
   if (phase === 'end')
@@ -388,6 +394,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <FeedbackPanel
           tone={r?.check.correct ? 'ok' : 'retry'}
           title={r?.check.correct ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
+          mascot={<MascotSlot {...mascotMood(mood.current, !!r?.check.correct)} />}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={() => void cleanNext()}>
               {t('session.next')}
@@ -516,6 +523,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <FeedbackPanel
           tone={ok ? 'ok' : 'retry'}
           title={ok && !result.check.partial ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
+          mascot={<MascotSlot {...mascotMood(mood.current, ok)} />}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={next}>
               {t('session.next')}
