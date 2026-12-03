@@ -8,6 +8,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { Icon } from '../../ui/components/Icon';
 
 export function QuestLine({ v }: { v: QuestView }) {
   const s = useServices();
@@ -34,6 +35,7 @@ export function HomeFun() {
   const [plateau, setPlateau] = useState<PlateauNotice[]>([]);
   const [quests, setQuests] = useState<QuestView[]>([]);
   const [col, setCol] = useState<{ all: CollectibleRow[]; fresh: CollectibleRow[] } | undefined>();
+  const [more, setMore] = useState(false);
   const packs = s.packs.map((p) => p.pack);
 
   useEffect(() => {
@@ -103,6 +105,15 @@ export function HomeFun() {
           </div>
         </div>
       )}
+      <button type="button" className="list-row card" aria-expanded={more} aria-controls="home-more" data-testid="home-more-toggle" onClick={() => setMore(!more)}>
+        <Icon name="sparkle" />
+        <span className="grow">{t('home.more')}</span>
+        <span aria-hidden="true" className={more ? 'chev open' : 'chev'}>
+          <Icon name="chevron" />
+        </span>
+      </button>
+      {more && (
+      <div id="home-more" className="stack screen">
       {!calm && fresh && freshDesign && (
         <p className="muted small" data-testid="collectible-new">
           {t('fun.newCollectible')} {freshDesign.symbol && <span aria-hidden="true">{freshDesign.symbol}</span>}{' '}
@@ -123,51 +134,53 @@ export function HomeFun() {
           </ul>
         </div>
       )}
-      <div className="row small">
+      <div className="card flush">
         {!calm && (
-          <button type="button" className="linkbtn" onClick={() => nav.go('/quests')}>
+          <button type="button" className="list-row" onClick={() => nav.go('/quests')}>
             {t('quest.board')}
           </button>
         )}
         {calm && (
-          <button type="button" className="linkbtn" onClick={() => nav.go('/quests')}>
+          <button type="button" className="list-row" onClick={() => nav.go('/quests')}>
             {t('fun.calmOn')}
           </button>
         )}
         {langs
           .filter((l) => l.enabled && l.role === 'study' && packOf(l.lang)?.calendar)
           .map((l) => (
-            <button key={`cal-${l.lang}`} type="button" className="linkbtn" onClick={() => nav.go(`/calendar/${encodeURIComponent(l.lang)}`)}>
+            <button key={`cal-${l.lang}`} type="button" className="list-row" onClick={() => nav.go(`/calendar/${encodeURIComponent(l.lang)}`)}>
               {t('calendar.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
             </button>
           ))}
         {langs
           .filter((l) => l.enabled && l.role === 'study')
           .map((l) => (
-            <button key={`shelf-${l.lang}`} type="button" className="linkbtn" onClick={() => nav.go(`/culture/${encodeURIComponent(l.lang)}`)}>
+            <button key={`shelf-${l.lang}`} type="button" className="list-row" onClick={() => nav.go(`/culture/${encodeURIComponent(l.lang)}`)}>
               {t('shelf.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
             </button>
           ))}
         {langs
           .filter((l) => l.enabled && l.role === 'study' && packOf(l.lang)?.story)
           .map((l) => (
-            <button key={`story-${l.lang}`} type="button" className="linkbtn" data-testid="home-story" onClick={() => nav.go(`/story/${encodeURIComponent(l.lang)}`)}>
+            <button key={`story-${l.lang}`} type="button" className="list-row" data-testid="home-story" onClick={() => nav.go(`/story/${encodeURIComponent(l.lang)}`)}>
               {t('story.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
             </button>
           ))}
         {langs
           .filter((l) => l.enabled && l.role === 'study')
           .map((l) => (
-            <button key={`exam-${l.lang}`} type="button" className="linkbtn" onClick={() => nav.go(`/exam/${encodeURIComponent(l.lang)}`)}>
+            <button key={`exam-${l.lang}`} type="button" className="list-row" onClick={() => nav.go(`/exam/${encodeURIComponent(l.lang)}`)}>
               {t('exam.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
             </button>
           ))}
         {metaphors.length > 0 && (
-          <button type="button" className="linkbtn" data-testid="home-collectibles" onClick={() => nav.go('/progress')}>
+          <button type="button" className="list-row" data-testid="home-collectibles" onClick={() => nav.go('/progress')}>
             {metaphors.join(' · ')}
           </button>
         )}
       </div>
+      </div>
+      )}
     </div>
   );
 }

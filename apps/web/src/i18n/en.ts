@@ -1,6 +1,7 @@
 // UI strings (UI_SPEC §11 copy rules). Keys are shared by every catalog; en is the reference.
 import { readerEn } from './reader';
 import { worldsEn } from './worlds';
+import { shellEn } from './shell';
 import { aiEn } from './ai';
 export const en = {
   ...aiEn,
@@ -390,5 +391,6 @@ export const en = {
   "exam.timeUp": "Time is up; the questions left are counted as not answered.",
   "exam.again": "Practise again",
   ...worldsEn,
+  ...shellEn,
 } as const;
 export type MessageKey = keyof typeof en;

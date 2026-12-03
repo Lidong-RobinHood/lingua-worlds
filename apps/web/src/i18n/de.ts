@@ -1,5 +1,6 @@
 import { readerDe } from './reader.de';
 import { worldsDe } from './worlds.de';
+import { shellDe } from './shell.de';
 import { aiDe } from './ai.de';
 import type { MessageKey } from './en';
 
@@ -391,4 +392,5 @@ export const de: Record<MessageKey, string> = {
   "exam.timeUp": "Die Zeit ist um; die übrigen Fragen zählen als nicht beantwortet.",
   "exam.again": "Noch einmal üben",
   ...worldsDe,
+  ...shellDe,
 };

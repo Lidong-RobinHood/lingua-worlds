@@ -26,4 +26,8 @@ describe('dailyGoal', () => {
   it('no weekly target → goal 0 and fraction 0 (the ring just shows minutes)', () => {
     expect(dailyGoal({ langs: [lang('a', 0)], sessions: [ses('d1', 5)], todayKey: 'd1' })).toEqual({ goalMin: 0, doneMin: 5, fraction: 0 });
   });
+  it('a self-chosen daily goal replaces the weekly-target default', () => {
+    expect(dailyGoal({ langs: [lang('a', 70)], sessions: [ses('d1', 5)], todayKey: 'd1', chosenMin: 20 })).toEqual({ goalMin: 20, doneMin: 5, fraction: 0.25 });
+    expect(dailyGoal({ langs: [lang('a', 70)], sessions: [], todayKey: 'd1', chosenMin: 0 }).goalMin).toBe(10);
+  });
 });
