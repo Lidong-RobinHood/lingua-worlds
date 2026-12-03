@@ -1,6 +1,6 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { BackupService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM } from '@lw/core';
-import type { ClipPlayer, Clock, FloorContent, FilePort, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { ClipPlayer, Clock, FloorContent, LanguagePack, FilePort, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
 import type { DexieRepos } from '@lw/providers';
 import * as es from '@lw/pack-es';
 import * as fr from '@lw/pack-fr';
@@ -9,9 +9,14 @@ import credits from '../../../../CREDITS.md?raw';
 import { CATALOGS, UI_LANGS } from '../i18n';
 import type { PackEntry, Services } from '../state/services';
 
-const PACK_MODULES = [ja, fr, es];
+interface PackModule {
+  pack: LanguagePack;
+  contentVersion: string;
+  seedFiles: Record<string, () => Promise<unknown>>;
+}
+const PACK_MODULES: PackModule[] = [ja, fr, es];
 
-function packEntry(mod: typeof ja, clips: ClipPlayer): PackEntry {
+function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
   const get = async (path: string) => {
     const m = (await mod.seedFiles[path]!()) as { default?: unknown[] } | unknown[];
     return (Array.isArray(m) ? m : (m.default ?? [])) as unknown[];
