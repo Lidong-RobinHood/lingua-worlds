@@ -131,3 +131,10 @@ Changes you can see:
 - §23: the transfer engine, which uses the languages you already know to speed up, warn or explain.
 
 About 210 new unit and property tests cover these rules, including the Spanish placement proof. Where the spec was silent or contradicted itself, ADR-0039 lists what the code does (proposed, waiting for your review). The engine parameter version is now 2, and the new parameters are listed in ALGORITHMS §0. Next: connect these rules to the app screens.
+
+**M4 wiring, step 1 — budget, error bank and weekly audits in the daily session (ALGORITHMS §13, §15, §17).**
+- New items per day now follow the 30-day forecast: the app looks at the reviews already coming up over the next month and only adds as many new items as keep that load inside your weekly time. A light week brings more new items (up to the profile cap), a heavy one brings fewer or none. Nothing else changes: the backlog guard still halves or pauses new items when reviews pile up.
+- Wrong-and-sure answers go into the error bank with the new grouping (one row per error type and answer; repeats raise the count). The Progress screen will show your top three focus areas in a later step.
+- Weekly audits: once a week, the app picks a few items you have mastered and asks them again inside a normal screen session, in a sentence you have not practised (a "held-out" sentence when there is one). They look like any other review; there is no label. A miss takes the mastery away again; "I was right" undoes that. Audio sessions never contain audits. If a week passes without the audit coming up, it is simply skipped (no penalty).
+- Storage: the language databases move to version 2 (one new index for audits). Your data is kept as is; an automatic test checks the upgrade with sample rows.
+To try it: nothing to do, it runs in every screen session. Audits only appear once something is mastered (two recalls a week apart plus a use in a new sentence), so expect them after a few weeks of use.

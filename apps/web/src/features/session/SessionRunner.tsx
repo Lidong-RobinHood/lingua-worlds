@@ -56,7 +56,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const soundOff = query.sound === 'off';
     void (async () => {
       const floor = await entry.loadFloor();
-      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff });
+      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff, context: (query.context ?? 'home') as PickerContext });
       if (!live) return;
       setExplicit(p.explicitConfidence);
       const list: PlanItem[] = p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));

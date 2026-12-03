@@ -218,6 +218,28 @@ export interface ErrorBankRow {
   updatedAt: number;
 }
 
+/**
+ * DATA_MODEL §3.2 mastery (lang-<id>): the cached §8 fold of one facet plus the §17 audit counters. The fold is
+ * reproducible from the review log; the audit counters are stored here (AuditService.onAuditEvent).
+ */
+export interface MasteryRow {
+  profileId: string;
+  unitId: string;
+  facet: FacetCode;
+  track: 'unit' | 'spoken';
+  recalls: { eventId: string; ts: number; contextId?: string }[];
+  transferEventId?: string;
+  masteredAt?: number;
+  needsRefreshSince?: number;
+  refreshedAt?: number;
+  revokedAt?: number;
+  usedHeldOutIds: string[];
+  lastAuditAt?: number;
+  auditPasses: number;
+  auditFails: number;
+  updatedAt: number;
+}
+
 export interface ContextSeenRow {
   profileId: string;
   unitId: string;

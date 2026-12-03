@@ -1,6 +1,7 @@
 // ARCHITECTURE §7 repository ports (Dexie implementation in providers/platform/storage).
 // Methods cover what is built so far; later milestones add theirs.
 import type { ReviewEvent } from '../model/events';
+import type { AuditRow, AuditStatus } from '../engine/AuditService';
 import type {
   AppErrorRow,
   BackupMetaRow,
@@ -9,6 +10,7 @@ import type {
   ContentUnitRow,
   ContextSeenRow,
   ErrorBankRow,
+  MasteryRow,
   MnemonicRow,
   MetaRow,
   ProfileLangRow,
@@ -17,6 +19,12 @@ import type {
   SessionRow,
   SettingRow,
 } from '../model/rows';
+
+/** Rows written in the same transaction as a review event, after it (golden rule 5). */
+export interface ReviewSideWrites {
+  audits?: AuditRow[];
+  mastery?: MasteryRow[];
+}
 
 export interface CoreRepo {
   getMeta<T = unknown>(key: MetaRow['key']): Promise<T | undefined>;
@@ -65,13 +73,18 @@ export interface LangRepo {
   dueCards(profileId: string, dueBefore: number): Promise<CardRow[]>;
   putCards(rows: CardRow[]): Promise<void>;
   /** Append-only evidence (golden rule 5): writes the event, then the card cache, in ONE transaction. */
-  recordReview(event: ReviewEvent, cards: CardRow[]): Promise<void>;
+  recordReview(event: ReviewEvent, cards: CardRow[], extra?: ReviewSideWrites): Promise<void>;
   listEvents(profileId: string): Promise<ReviewEvent[]>;
   putContextSeen(row: ContextSeenRow): Promise<void>;
   listContextsSeen(profileId: string, unitId: string): Promise<ContextSeenRow[]>;
   putErrorEntry(row: ErrorBankRow): Promise<void>;
   listErrorBank(profileId: string): Promise<ErrorBankRow[]>;
   putMnemonic(row: MnemonicRow): Promise<void>;
+  // §17 audits and the mastery cache (audit counters)
+  /** All audit rows of the profile, or only those with `status`. */
+  listAudits(profileId: string, status?: AuditStatus): Promise<AuditRow[]>;
+  putAudits(rows: AuditRow[]): Promise<void>;
+  listMastery(profileId: string): Promise<MasteryRow[]>;
   listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;

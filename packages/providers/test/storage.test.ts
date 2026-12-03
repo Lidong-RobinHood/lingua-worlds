@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { CORE_BACKUP_TABLES, LANG_BACKUP_TABLES, REQUEST_LOG_MAX, newCardRow } from '@lw/core';
 import type { CardRow, ReviewEvent } from '@lw/core';
-import { CORE_STORES, DexieRepos, LANG_STORES, primaryKeyFields } from '../src';
+import { CORE_STORES, DexieRepos, LANG_DB_VERSION, LANG_STORES, primaryKeyFields } from '../src';
 import { freshIdb } from './helpers';
 
 const ev = (id: string, ts: number, over: Partial<ReviewEvent> = {}): ReviewEvent => ({
@@ -22,7 +22,7 @@ describe('schema', () => {
     const names = (await deps.indexedDB.databases()).map((d) => d.name).sort();
     expect(names).toEqual(['lingua-worlds:core', 'lingua-worlds:lang-xx']);
     expect(await repos.langDbNames()).toEqual(['xx']);
-    expect(await repos.core.getMeta('schemaVersion')).toEqual({ core: 1, 'lang-xx': 1 });
+    expect(await repos.core.getMeta('schemaVersion')).toEqual({ core: 1, 'lang-xx': LANG_DB_VERSION });
     repos.close();
   });
 });
