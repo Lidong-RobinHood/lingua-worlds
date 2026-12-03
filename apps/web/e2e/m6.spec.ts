@@ -134,3 +134,42 @@ test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via
   await expect(page.getByTestId('calendar-now')).toHaveCount(0);
   await expect(page.getByText('Nothing special around now.')).toBeVisible();
 });
+
+test('M6 ES culture shelf: the session culture line is on the shelf, re-readable and re-listenable; first culture piece', async ({ page }) => {
+  test.setTimeout(180_000);
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
+  await page.getByRole('button', { name: 'Culture shelf · español' }).click();
+  await expect(page.getByTestId('shelf-empty')).toBeVisible();
+  await axe(page);
+  await page.getByRole('button', { name: 'Back' }).click();
+  let cultureText = '';
+  await page.getByRole('button', { name: '▶ Start' }).click();
+  const r = await runSession(page, LANG, {
+    onFloor: async (kind) => {
+      if (kind === 'culture') cultureText = (await page.getByTestId('floor-culture').locator('.tl').first().textContent()) ?? '';
+    },
+  });
+  expect(r.floor).toContain('culture');
+  await page.getByRole('button', { name: 'Done' }).click();
+  const seen = (await dump(page, `lingua-worlds:lang-${LANG}`, 'seen')) as { contentId: string; count: number }[];
+  expect(seen).toHaveLength(1);
+  await page.getByRole('button', { name: 'Culture shelf · español' }).click();
+  const item = page.getByTestId('shelf-item');
+  await expect(item).toHaveCount(1);
+  if (cultureText) await expect(item.locator('.tl')).toHaveText(cultureText);
+  await expect(item.locator('.tl')).toHaveAttribute('lang', 'es-ES');
+  const listen = item.getByRole('button', { name: '▶ Listen' });
+  if (await listen.isVisible()) {
+    await listen.click();
+    await expect(listen).toBeEnabled({ timeout: 15_000 });
+  }
+  await item.getByText('Meaning').click();
+  await axe(page);
+  // re-reading changes nothing
+  expect(((await dump(page, `lingua-worlds:lang-${LANG}`, 'seen')) as { count: number }[])[0]!.count).toBe(seen[0]!.count);
+  await page.getByRole('button', { name: 'Back' }).click();
+  // the first culture line met is a variety collectible
+  await expect(page.getByTestId('home-collectibles')).toContainText('Mosaic: 1');
+  const col = (await dump(page, 'lingua-worlds:core', 'collectibles')) as { source: string }[];
+  expect(col.map((c) => c.source)).toContain('first-culture-session');
+});

@@ -140,6 +140,13 @@ export function HomeFun() {
               {t('calendar.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
             </button>
           ))}
+        {langs
+          .filter((l) => l.enabled && l.role === 'study')
+          .map((l) => (
+            <button key={`shelf-${l.lang}`} type="button" className="linkbtn" onClick={() => nav.go(`/culture/${encodeURIComponent(l.lang)}`)}>
+              {t('shelf.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
+            </button>
+          ))}
         {metaphors.length > 0 && (
           <button type="button" className="linkbtn" data-testid="home-collectibles" onClick={() => nav.go('/progress')}>
             {metaphors.join(' · ')}

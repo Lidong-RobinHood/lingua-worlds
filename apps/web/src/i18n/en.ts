@@ -356,5 +356,13 @@ export const en = {
   "calendar.today": "today",
   "calendar.inDays": "in {n} days ({date})",
   "calendar.daysAgo": "{n} days ago ({date})",
+  "shelf.link": "Culture shelf · {lang}",
+  "shelf.title": "Culture shelf · {lang}",
+  "shelf.help": "Culture notes you have met in your sessions. Read and listen again as often as you like; this never changes your reviews.",
+  "shelf.empty": "Nothing here yet. Culture notes appear here after you meet them in a session.",
+  "shelf.kind.proverb": "Proverbs and sayings",
+  "shelf.kind.capsule": "Culture capsules",
+  "shelf.kind.pragmatics": "How people say it",
+  "shelf.kind.calendar": "Through the year",
 } as const;
 export type MessageKey = keyof typeof en;

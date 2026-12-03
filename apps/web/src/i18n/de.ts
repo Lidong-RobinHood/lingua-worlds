@@ -357,4 +357,12 @@ export const de: Record<MessageKey, string> = {
   "calendar.today": "heute",
   "calendar.inDays": "in {n} Tagen ({date})",
   "calendar.daysAgo": "vor {n} Tagen ({date})",
+  "shelf.link": "Kulturregal · {lang}",
+  "shelf.title": "Kulturregal · {lang}",
+  "shelf.help": "Kulturnotizen aus deinen Einheiten. Lies und hör sie so oft du willst; das ändert nie deine Wiederholungen.",
+  "shelf.empty": "Noch leer. Kulturnotizen erscheinen hier, sobald du sie in einer Einheit triffst.",
+  "shelf.kind.proverb": "Sprichwörter und Redensarten",
+  "shelf.kind.capsule": "Kulturkapseln",
+  "shelf.kind.pragmatics": "Wie man es sagt",
+  "shelf.kind.calendar": "Im Lauf des Jahres",
 };

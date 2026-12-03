@@ -357,4 +357,12 @@ export const zh: Record<MessageKey, string> = {
   "calendar.today": "今天",
   "calendar.inDays": "{n}天后（{date}）",
   "calendar.daysAgo": "{n}天前（{date}）",
+  "shelf.link": "文化书架 · {lang}",
+  "shelf.title": "文化书架 · {lang}",
+  "shelf.help": "你在学习中遇到过的文化小知识。可以随时重读、重听，不会影响你的复习。",
+  "shelf.empty": "这里还是空的。在学习中遇到文化小知识后，它们会出现在这里。",
+  "shelf.kind.proverb": "谚语和俗语",
+  "shelf.kind.capsule": "文化小知识",
+  "shelf.kind.pragmatics": "怎么说才得体",
+  "shelf.kind.calendar": "一年四季",
 };
