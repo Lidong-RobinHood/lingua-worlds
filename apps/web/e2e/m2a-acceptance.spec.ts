@@ -120,7 +120,10 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Cas
   expect(events.some((e) => e.correct === true && e.partial === 'accent' && e.errorTags?.includes('ACC'))).toBe(true);
 });
 
-test('E11: offline after install → a session still runs', async ({ page, context }) => {
+test('E11: offline after install → a session still runs', async ({ page, context, browserName }) => {
+  // Playwright's WebKit fails `page.reload()` while offline with a service worker ("internal error"); see
+  // docs/known-pitfalls.md. Offline on iPhone is part of the on-device checklist instead.
+  test.skip(browserName === 'webkit', 'Playwright WebKit cannot reload offline with a service worker');
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
