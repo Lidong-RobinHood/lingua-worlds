@@ -1,0 +1,234 @@
+// ALGORITHMS §9 session builder for screen contexts (M2a: transit-screen, home, desk; 2/5/15 min) with the
+// immersion floor enforced from the pack's floor starter set (N-3). Pure: the runner supplies queues and content.
+import { EST_SEC, FLOOR_EST_SEC, NATURAL_MOMENT_MIN, OPENER_SEC } from '../config/defaults';
+import type { FacetCode } from '../model/enums';
+import type { FloorReport, FloorSlot } from '../model/rows';
+import type { Rng } from '../ports/platform';
+import type { SessionStep } from './SeedRunner';
+
+export interface FloorAudio {
+  clipHash: string;
+  durMs: number;
+}
+export interface FloorScene {
+  id: string;
+  text: string;
+  gloss: Record<string, string>;
+  audio?: FloorAudio;
+}
+export interface FloorNatural {
+  id: string;
+  kind: 'line' | 'passage';
+  text: string;
+  gloss: Record<string, string>;
+  /** build-time coverage label: eligible when the learner's reading position ≥ coverageAt (§9.1). */
+  coverageAt: number;
+  situation?: string;
+  audio?: FloorAudio;
+}
+export interface FloorCulture {
+  id: string;
+  kind: string;
+  text: string;
+  note?: string;
+  gloss: Record<string, string>;
+  audio?: FloorAudio;
+}
+export interface FloorContent {
+  scenes: FloorScene[];
+  natural: FloorNatural[];
+  culture: FloorCulture[];
+}
+
+export type PlanItem =
+  | { kind: 'opener'; id: string; scenes: FloorScene[]; textFirst: boolean; seconds: number }
+  | { kind: 'review'; id: string; step: SessionStep; production: boolean; seconds: number }
+  | { kind: 'new'; id: string; step: SessionStep; production: boolean; seconds: number }
+  | { kind: 'natural'; id: string; items: FloorNatural[]; textFirst: boolean; seconds: number; tokens: number }
+  | { kind: 'culture'; id: string; item: FloorCulture; seconds: number }
+  | { kind: 'echo'; id: string; line: { id: string; text: string }; seconds: number };
+
+export interface SessionPlan {
+  minutes: number;
+  items: PlanItem[];
+  floor: FloorReport;
+}
+
+export interface ScreenPlanInput {
+  minutes: number;
+  /** due reviews in priority order. */
+  reviews: SessionStep[];
+  /** entry steps of frontier-selected new units, in order. */
+  newSteps: SessionStep[];
+  floor: FloorContent;
+  soundOff: boolean;
+  firstOfDay: boolean;
+  /** displayed reading position (θ_reading − offset) for the coverage labels. */
+  readingPosition: number;
+  rng: Rng;
+}
+
+export class FloorViolation extends Error {
+  constructor(readonly missing: FloorSlot[]) {
+    super(`immersion floor violated: ${missing.join(', ')}`);
+  }
+}
+
+const PRODUCTION: ReadonlySet<FacetCode> = new Set(['W', 'S', 'V', 'P', 'H']);
+const TEXT_SEC_PER_TOKEN = 0.4;
+
+/** Generic token count: words when the text has spaces, else about two characters per token. */
+export function countTokens(text: string): number {
+  const t = text.trim();
+  if (!t) return 0;
+  return /\s/.test(t) ? t.split(/\s+/).length : Math.ceil([...t].length / 2);
+}
+
+function textSeconds(text: string): number {
+  return Math.max(2, Math.round(countTokens(text) * TEXT_SEC_PER_TOKEN));
+}
+
+function shuffle<T>(xs: readonly T[], rng: Rng): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng.next() * (i + 1));
+    [a[i], a[j]] = [a[j]!, a[i]!];
+  }
+  return a;
+}
+
+/** §26.1 cost of a new unit: grammar/chunks run pretest + explanation + 2 notice items + entry task. */
+export function newStepSeconds(st: SessionStep): number {
+  const entry = EST_SEC[st.task.facet];
+  const guessFirst = st.intro && (st.intro.kind === 'grammar' || st.intro.kind === 'chunk');
+  return FLOOR_EST_SEC.explanation + entry + (guessFirst ? EST_SEC.W + 2 * FLOOR_EST_SEC.notice : 0);
+}
+
+export function planSeconds(p: SessionPlan): number {
+  return p.items.reduce((s, i) => s + i.seconds, 0);
+}
+
+function opener(floor: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: Rng): PlanItem {
+  const withAudio = floor.scenes.filter((s) => s.audio);
+  const textFirst = soundOff || withAudio.length === 0;
+  if (textFirst) {
+    const s = shuffle(floor.scenes, rng)[0]!;
+    return { kind: 'opener', id: 'opener', scenes: [s], textFirst, seconds: textSeconds(s.text) };
+  }
+  const sec = (s: FloorScene) => s.audio!.durMs / 1000;
+  if (firstOfDay) {
+    const [lo, hi] = OPENER_SEC.firstOfDay;
+    const picked: FloorScene[] = [];
+    let total = 0;
+    for (const s of shuffle(withAudio, rng)) {
+      if (total >= lo) break;
+      if (picked.length && total + sec(s) > hi) continue;
+      picked.push(s);
+      total += sec(s);
+    }
+    return { kind: 'opener', id: 'opener', scenes: picked, textFirst, seconds: Math.round(total) };
+  }
+  const short = withAudio.filter((s) => sec(s) <= OPENER_SEC.later[1]);
+  const s = short.length ? shuffle(short, rng)[0]! : [...withAudio].sort((a, b) => sec(a) - sec(b))[0]!;
+  return { kind: 'opener', id: 'opener', scenes: [s], textFirst, seconds: Math.round(sec(s)) };
+}
+
+function naturalMoment(floor: FloorContent, minutes: number, soundOff: boolean, position: number, rng: Rng): PlanItem {
+  const key = minutes <= 2 ? 2 : minutes <= 5 ? 5 : 'long';
+  const minSec = NATURAL_MOMENT_MIN.audioSec[key];
+  const minTok = NATURAL_MOMENT_MIN.textTokens[key];
+  const eligible = shuffle(floor.natural.filter((n) => n.coverageAt <= position), rng);
+  const rest = floor.natural.filter((n) => n.coverageAt > position).sort((a, b) => a.coverageAt - b.coverageAt || (a.id < b.id ? -1 : 1));
+  const ordered = [...eligible, ...rest];
+  const take = (pool: FloorNatural[], measure: (n: FloorNatural) => number, min: number) => {
+    // prefer the shortest eligible item that meets the minimum on its own (keeps the plan inside its time budget)
+    const head = pool.filter((n) => eligible.includes(n));
+    const single = head.filter((n) => measure(n) >= min).sort((a, b) => measure(a) - measure(b))[0];
+    if (single) return [single];
+    // otherwise accumulate in order: eligible items first, then the least-beyond-coverage items
+    const out: FloorNatural[] = [];
+    let total = 0;
+    for (const n of pool) {
+      if (total >= min) break;
+      out.push(n);
+      total += measure(n);
+    }
+    return total >= min ? out : undefined;
+  };
+  if (!soundOff) {
+    const audioPool = ordered.filter((n) => n.audio);
+    const got = take(audioPool, (n) => n.audio!.durMs / 1000, minSec);
+    if (got) {
+      const seconds = Math.round(got.reduce((s, n) => s + n.audio!.durMs / 1000, 0));
+      return { kind: 'natural', id: 'natural', items: got, textFirst: false, seconds, tokens: got.reduce((s, n) => s + countTokens(n.text), 0) };
+    }
+  }
+  const got = take(ordered, (n) => countTokens(n.text), minTok);
+  if (!got) throw new FloorViolation(['natural']);
+  const tokens = got.reduce((s, n) => s + countTokens(n.text), 0);
+  return { kind: 'natural', id: 'natural', items: got, textFirst: true, seconds: Math.round(tokens * TEXT_SEC_PER_TOKEN), tokens };
+}
+
+/** §9.3 recipes for 2 / 5 / 15-minute screen sessions + §9.5 enforcement. Throws FloorViolation (a bug) on a gap. */
+export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
+  if (!i.floor.scenes.length) throw new FloorViolation(['voiceFirst', 'scene']);
+  if (!i.floor.culture.length) throw new FloorViolation(['culture']);
+  const open = opener(i.floor, i.soundOff, i.firstOfDay, i.rng);
+  const nat = naturalMoment(i.floor, i.minutes, i.soundOff, i.readingPosition, i.rng);
+  const cultureItem = shuffle(i.floor.culture, i.rng)[0]!;
+  const cul: PlanItem = { kind: 'culture', id: 'culture', item: cultureItem, seconds: cultureItem.audio ? Math.round(cultureItem.audio.durMs / 1000) + 5 : FLOOR_EST_SEC.culture };
+  const target = i.minutes * 60;
+  const budget = target * 1.1 - open.seconds - nat.seconds - cul.seconds;
+  const maxItems = i.minutes <= 2 ? 8 : Infinity;
+  const maxNew = i.minutes <= 2 ? 0 : i.minutes <= 5 ? 2 : Infinity;
+  // mix: first new item after ≥ 2 reviews (when reviews exist), then one new per two reviews
+  const news = i.newSteps.slice(0, maxNew === Infinity ? undefined : maxNew);
+  const mixed: { st: SessionStep; isNew: boolean }[] = [];
+  let r = 0;
+  let n = 0;
+  while (r < i.reviews.length || n < news.length) {
+    const reviewsBefore = mixed.filter((x) => !x.isNew).length;
+    const wantNew = n < news.length && (r >= i.reviews.length || (reviewsBefore >= 2 && (mixed.length === 0 || mixed[mixed.length - 1]!.isNew === false) && reviewsBefore >= 2 * (n + 1)));
+    if (wantNew) mixed.push({ st: news[n++]!, isNew: true });
+    else if (r < i.reviews.length) mixed.push({ st: i.reviews[r++]!, isNew: false });
+    else mixed.push({ st: news[n++]!, isNew: true });
+  }
+  const core: PlanItem[] = [];
+  let used = 0;
+  for (const x of mixed) {
+    if (core.length >= maxItems) break;
+    const seconds = x.isNew ? newStepSeconds(x.st) : EST_SEC[x.st.task.facet];
+    if (used + seconds > budget && core.length > 0) {
+      if (x.isNew) continue; // a cheaper review may still fit
+      continue;
+    }
+    const id = `${x.isNew ? 'n' : 'r'}:${x.st.task.unitId}|${x.st.task.facet}`;
+    core.push(x.isNew ? { kind: 'new', id, step: x.st, production: PRODUCTION.has(x.st.task.facet), seconds } : { kind: 'review', id, step: x.st, production: PRODUCTION.has(x.st.task.facet), seconds });
+    used += seconds;
+  }
+  // OUTPUT: a verified production; swap one in from the queue, else an echo (copy-type a TL line just heard/seen)
+  let output = core.find((c) => (c.kind === 'review' || c.kind === 'new') && c.production);
+  if (!output) {
+    const cand = i.reviews.find((s) => PRODUCTION.has(s.task.facet) && !core.some((c) => c.kind === 'review' && c.step === s));
+    if (cand) {
+      const item: PlanItem = { kind: 'review', id: `r:${cand.task.unitId}|${cand.task.facet}`, step: cand, production: true, seconds: EST_SEC[cand.task.facet] };
+      if (core.length) core[core.length - 1] = item;
+      else core.push(item);
+      output = item;
+    } else {
+      const line = open.kind === 'opener' ? open.scenes[0]! : i.floor.scenes[0]!;
+      output = { kind: 'echo', id: 'echo', line: { id: line.id, text: line.text }, seconds: FLOOR_EST_SEC.echo };
+      core.push(output);
+    }
+  }
+  const items: PlanItem[] = [open, ...core, nat, cul];
+  const floor: FloorReport = {
+    slots: { voiceFirst: open.id, scene: open.id, natural: nat.id, culture: cul.id, output: output.id },
+    voiceFirst: open.kind === 'opener' && !open.textFirst ? 'audio' : 'text-fallback',
+    naturalSource: nat.kind === 'natural' && !nat.textFirst ? 'tts' : 'text',
+    output: 'verified',
+  };
+  const missing = (['voiceFirst', 'scene', 'natural', 'culture', 'output'] as FloorSlot[]).filter((s) => !floor.slots[s]);
+  if (missing.length || items[0]!.kind !== 'opener') throw new FloorViolation(missing);
+  return { minutes: i.minutes, items, floor };
+}

@@ -95,3 +95,9 @@ export const RESCUE_PER_SESSION = 3;
 export const RESCUE_PER_DAY = 5;
 export const PARK_DAYS = 7;
 export const HINT_FADE_REVIEWS = 2;
+
+// ---- session builder and immersion floor (ALGORITHMS §9)
+export const OPENER_SEC = { firstOfDay: [10, 20], later: [0, 5] } as const;
+export const NATURAL_MOMENT_MIN = { audioSec: { 2: 8, 5: 15, long: 45 }, textTokens: { 2: 25, 5: 50, long: 150 } } as const;
+/** Planning estimates for floor items (§9.5 filler durations) and the §26.1 first-encounter steps. */
+export const FLOOR_EST_SEC = { culture: 10, echo: 20, explanation: 20, notice: 8 } as const;

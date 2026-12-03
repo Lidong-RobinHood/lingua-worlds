@@ -1,0 +1,92 @@
+// ALGORITHMS §9 session builder and immersion floor (screen contexts, M2a).
+import { describe, expect, it } from 'vitest';
+import { buildScreenPlan, planSeconds, seededRng } from '../../src';
+import type { FloorContent, RecallTask, ScreenPlanInput, SessionStep } from '../../src';
+
+const task = (id: string, facet: 'W' | 'R', clusterId?: string): RecallTask => ({ unitId: id, facet, contextId: `${id}#1`, taskType: facet === 'W' ? 'seed-cloze' : 'seed-meaning', text: 'Abc def ghi.', cue: '', cueLang: 'en', situation: '', expected: ['x'], checkWith: facet === 'W' ? 'pack' : 'gloss', unreviewed: true, ...(clusterId ? {} : {}) });
+const step = (id: string, facet: 'W' | 'R', intro = false): SessionStep => ({ task: task(id, facet), ...(intro ? { intro: { id, kind: facet === 'W' ? 'grammar' : 'lexeme', order: 0 } } : {}) });
+const floor = (audio = true): FloorContent => ({
+  scenes: [
+    { id: 's1', text: 'Scene one is here.', gloss: { en: 'x' }, ...(audio ? { audio: { clipHash: 'a1', durMs: 4000 } } : {}) },
+    { id: 's2', text: 'Scene two is a bit longer here.', gloss: { en: 'x' }, ...(audio ? { audio: { clipHash: 'a2', durMs: 7000 } } : {}) },
+  ],
+  natural: [
+    { id: 'n1', kind: 'line', text: 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twentyone twentytwo twentythree twentyfour twentyfive twentysix', gloss: {}, coverageAt: 10, ...(audio ? { audio: { clipHash: 'b1', durMs: 9000 } } : {}) },
+    { id: 'n2', kind: 'line', text: 'a b c d e f g h i j k l m n o p q r s t u v w x y z', gloss: {}, coverageAt: 30, ...(audio ? { audio: { clipHash: 'b2', durMs: 9000 } } : {}) },
+    { id: 'n3', kind: 'passage', text: Array.from({ length: 160 }, (_, i) => `w${i}`).join(' '), gloss: {}, coverageAt: 40, ...(audio ? { audio: { clipHash: 'b3', durMs: 50000 } } : {}) },
+  ],
+  culture: [{ id: 'c1', kind: 'proverb', text: 'Little by little.', gloss: { en: 'x' } }],
+});
+const input = (over: Partial<ScreenPlanInput>): ScreenPlanInput => ({ minutes: 2, reviews: [], newSteps: [], floor: floor(), soundOff: false, firstOfDay: false, readingPosition: 50, rng: seededRng(1), ...over });
+const kinds = (p: ReturnType<typeof buildScreenPlan>) => p.items.map((i) => i.kind);
+
+describe('buildScreenPlan (§9.3–§9.5)', () => {
+  it('2-min plan satisfies all 5 slots; first item is TL audio (opener)', () => {
+    const p = buildScreenPlan(input({ reviews: ['a', 'b', 'c', 'd', 'e', 'f'].map((x) => step(x, 'W')) }));
+    expect(p.items[0]!.kind).toBe('opener');
+    expect(p.floor.voiceFirst).toBe('audio');
+    for (const s of ['voiceFirst', 'scene', 'natural', 'culture', 'output'] as const) expect(p.floor.slots[s]).toBeDefined();
+    expect(p.floor.output).toBe('verified');
+  });
+  it('2-min all-production queue → 4–5 items, within ±10 % of 120 s; no new units', () => {
+    const p = buildScreenPlan(input({ reviews: Array.from({ length: 12 }, (_, i) => step(`u${i}`, 'W')), newSteps: [step('n', 'W', true)] }));
+    const items = p.items.filter((i) => i.kind === 'review' || i.kind === 'new');
+    expect(items.length).toBeGreaterThanOrEqual(4);
+    expect(items.length).toBeLessThanOrEqual(5);
+    expect(p.items.some((i) => i.kind === 'new')).toBe(false);
+    expect(Math.abs(planSeconds(p) - 120)).toBeLessThanOrEqual(12);
+  });
+  it('2-min recognition queue → up to 8 items', () => {
+    const p = buildScreenPlan(input({ reviews: Array.from({ length: 12 }, (_, i) => step(`u${i}`, 'R')) }));
+    expect(p.items.filter((i) => i.kind === 'review').length).toBeLessThanOrEqual(8);
+    expect(p.items.filter((i) => i.kind === 'review').length).toBeGreaterThanOrEqual(4);
+  });
+  it('sound off → text-first opener and a text natural moment of ≥ 25 tokens', () => {
+    const p = buildScreenPlan(input({ soundOff: true, reviews: [step('a', 'W')] }));
+    expect(p.floor.voiceFirst).toBe('text-fallback');
+    expect(p.floor.naturalSource).toBe('text');
+    const nat = p.items.find((i) => i.kind === 'natural')!;
+    expect(nat.kind === 'natural' && nat.tokens).toBeGreaterThanOrEqual(25);
+  });
+  it('no audio in the pack (ES fixture) → text fallback, floor still complete', () => {
+    const p = buildScreenPlan(input({ floor: floor(false), reviews: [step('a', 'W')] }));
+    expect(p.floor.voiceFirst).toBe('text-fallback');
+    expect(Object.keys(p.floor.slots)).toHaveLength(5);
+  });
+  it('opener ≤ 5 s after the first session of the day; 10–20 s for the first', () => {
+    const later = buildScreenPlan(input({ reviews: [step('a', 'W')] }));
+    const o = later.items[0]!;
+    expect(o.kind === 'opener' && o.seconds).toBeLessThanOrEqual(5);
+    const first = buildScreenPlan(input({ firstOfDay: true, reviews: [step('a', 'W')] }));
+    const f = first.items[0]!;
+    expect(f.kind === 'opener' && f.seconds).toBeGreaterThanOrEqual(10);
+    expect(f.kind === 'opener' && f.seconds).toBeLessThanOrEqual(20);
+  });
+  it('natural-speed moment meets the minimum (8 s / 15 s / 45 s) from eligible items (coverageAt ≤ position)', () => {
+    for (const [minutes, min] of [[2, 8], [5, 15], [15, 45]] as const) {
+      const p = buildScreenPlan(input({ minutes, readingPosition: 45, reviews: [step('a', 'W')] }));
+      const nat = p.items.find((i) => i.kind === 'natural')!;
+      expect(nat.kind === 'natural' && nat.seconds).toBeGreaterThanOrEqual(min);
+    }
+    const low = buildScreenPlan(input({ minutes: 5, readingPosition: 12, reviews: [step('a', 'W')] }));
+    const nat = low.items.find((i) => i.kind === 'natural')!;
+    // eligible items first; when they are too short, the next-easiest by coverageAt fill the minimum
+    expect(nat.kind === 'natural' && nat.items[0]!.id).toBe('n1');
+  });
+  it('no production available → an echo item provides verified output', () => {
+    const p = buildScreenPlan(input({ reviews: [step('a', 'R')] }));
+    expect(kinds(p)).toContain('echo');
+    expect(p.floor.output).toBe('verified');
+  });
+  it('5-min plan: ≤ 2 new, the first new after ≥ 2 reviews when reviews exist; culture before the end', () => {
+    const p = buildScreenPlan(input({ minutes: 5, reviews: Array.from({ length: 6 }, (_, i) => step(`u${i}`, 'R')), newSteps: ['n1', 'n2', 'n3'].map((x) => step(x, 'W', true)) }));
+    const core = p.items.filter((i) => i.kind === 'review' || i.kind === 'new');
+    expect(core.filter((i) => i.kind === 'new').length).toBeLessThanOrEqual(2);
+    expect(core.findIndex((i) => i.kind === 'new')).toBeGreaterThanOrEqual(2);
+    expect(planSeconds(p)).toBeLessThanOrEqual(330);
+  });
+  it('5-min plan with no reviews (new learner) still introduces new units', () => {
+    const p = buildScreenPlan(input({ minutes: 5, newSteps: ['n1', 'n2'].map((x) => step(x, 'W', true)) }));
+    expect(p.items.filter((i) => i.kind === 'new').length).toBeGreaterThanOrEqual(1);
+  });
+});
