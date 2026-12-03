@@ -7,6 +7,7 @@ import type { FacetCode } from '../model/enums';
 import type { FloorReport } from '../model/rows';
 import type { Rng } from '../ports/platform';
 import type { FloorContent } from './SessionBuilder';
+import { SLOW_REPEAT_GAP_MS } from '../config/defaults';
 
 export type EpisodeContext = 'transit-audio' | 'walk' | 'gym' | 'car' | 'home';
 export type Cadence = 'slow' | 'normal' | 'fast';
@@ -49,7 +50,6 @@ export interface EpisodePlan {
   floor: FloorReport;
 }
 
-const SLOW_REPEAT_GAP_MS = 800;
 const durOf = (segs: Seg[]) => segs.reduce((s, x) => s + ('clip' in x ? x.clip.durMs : x.silenceMs), 0);
 
 /** §12 gap after the cue: clamp(f × answerMs + 1000, 2000, 9000), f = 1.5 slow / 1.35 normal / 1.2 fast. */

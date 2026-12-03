@@ -27,7 +27,8 @@ export interface Services {
   files: FilePort;
   clips: ClipPlayer;
   persistence: StoragePersistence;
-  runner: SeedRunner;
+  /** a lazy stand-in (compose.ts): only the async members are offered; `check` is synchronous, use `pack.check`. */
+  runner: Omit<SeedRunner, 'check'>;
   /** §6.4 placement and §26.2 challenges (M4). */
   placement: PlacementService;
   /** §12 commute episodes (M2b). */

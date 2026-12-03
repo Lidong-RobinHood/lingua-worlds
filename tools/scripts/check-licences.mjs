@@ -1,7 +1,16 @@
-// `pnpm check:licences` (PRIVACY_AND_LICENSES §5.1): every ledger row has its licence file; no
-// non-commercial data is committed; every file under assets/ (except the licence texts) and every
-// committed audio file is covered by a ledger row path prefix in its notes or id map below.
+// `pnpm check:licences` (PRIVACY_AND_LICENSES §5.1): every ledger row has its licence file; no non-commercial data
+// is committed; every committed pack clip is listed in its pack's audio manifest and its voice maps to a ledger row
+// (VOICE_ROWS); every other committed audio file sits under a ledger-covered path (PATH_ROWS); every committed image
+// or font has a DESIGN_PROVENANCE.md entry or a ledger row; NOTICE and CREDITS exist.
+import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+
+/** pack audio manifest voiceId → ledger row id. A new voice needs a row here and in the ledger. */
+const VOICE_ROWS = { 'voicevox:2': 'voicevox-shikoku-metan', 'kokoro:ff_siwis': 'kokoro-82m-fr', 'kokoro:ef_dora': 'kokoro-82m-es' };
+/** committed path prefix → ledger row id, for files outside the pack audio folders. */
+const PATH_ROWS = { 'spike/public/audio/': 'kokoro-82m-spike-es' };
+const AUDIO = /\.(m4a|mp3|ogg|opus|wav|flac)$/i;
+const ART = /\.(png|jpe?g|gif|webp|svg|avif|woff2?|ttf|otf)$/i;
 
 function parseCsv(text) {
   const rows = [];
@@ -28,8 +37,37 @@ for (const r of rows) {
   if (r[col('nc')] === 'y' && r[col('class')] === 'commit') errors.push(`${id}: NC data must not be committed`);
   if (!r[col('verified_on')]) errors.push(`${id}: verified_on empty`);
 }
+const ids = new Set(rows.map((r) => r[col('id')]));
+const files = execSync('git ls-files', { encoding: 'utf8' }).split('\n').filter(Boolean);
+const manifests = new Map();
+const manifestOf = (pack) => {
+  if (!manifests.has(pack)) {
+    const p = `packages/packs/${pack}/content/audio/manifest.json`;
+    manifests.set(pack, existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {});
+  }
+  return manifests.get(pack);
+};
+let clips = 0;
+for (const f of files.filter((x) => AUDIO.test(x))) {
+  const m = /^packages\/packs\/([^/]+)\/audio\/([^/]+)\.[a-z0-9]+$/i.exec(f);
+  if (m) {
+    const entry = manifestOf(m[1])[m[2]];
+    if (!entry) errors.push(`${f}: not in packages/packs/${m[1]}/content/audio/manifest.json`);
+    else if (!ids.has(VOICE_ROWS[entry.voiceId])) errors.push(`${f}: voice ${entry.voiceId} has no ledger row (VOICE_ROWS)`);
+    clips++;
+    continue;
+  }
+  const prefix = Object.keys(PATH_ROWS).find((p) => f.startsWith(p));
+  if (!prefix || !ids.has(PATH_ROWS[prefix])) errors.push(`${f}: audio not covered by a ledger row`);
+}
+const provenance = readFileSync('DESIGN_PROVENANCE.md', 'utf8');
+for (const f of files.filter((x) => ART.test(x) && !x.startsWith('assets/LICENSES/'))) {
+  const name = f.split('/').pop();
+  if (!provenance.includes(f) && !provenance.includes(name)) errors.push(`${f}: no DESIGN_PROVENANCE.md entry`);
+}
+for (const f of ['NOTICE', 'CREDITS.md']) if (!existsSync(f)) errors.push(`${f} missing`);
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`licences: ${rows.length} ledger rows ok`);
+console.log(`licences: ${rows.length} ledger rows ok; ${clips} pack clips covered; art and fonts have provenance`);

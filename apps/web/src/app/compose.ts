@@ -97,11 +97,20 @@ function composeAi(p: PlatformDeps) {
 export function compose(p: PlatformDeps): Services {
   // UI_SPEC §10: the engine (scheduler, session runner, services) is one chunk, requested here at once so it loads in
   // parallel with the first render; screens call it through async stand-ins.
-  const engine = import('@lw/core/lazy').then((m) => {
-    const sched = new m.SchedulerService({ maxIntervalDays: MAX_INTERVAL_DAYS, fuzz: ENABLE_FUZZ, shortTerm: ENABLE_SHORT_TERM });
-    return { m, sched, runner: new m.SeedRunner(p.repos, sched, p.clock, p.rng) };
-  });
-  const runner = lazyService(async () => (await engine).runner);
+  const loadEngine = () =>
+    import('@lw/core/lazy').then((m) => {
+      const sched = new m.SchedulerService({ maxIntervalDays: MAX_INTERVAL_DAYS, fuzz: ENABLE_FUZZ, shortTerm: ENABLE_SHORT_TERM });
+      return { m, sched, runner: new m.SeedRunner(p.repos, sched, p.clock, p.rng) };
+    });
+  // started at once; a failed load (offline before the chunk was cached) is retried on the next use
+  let enginePromise = loadEngine();
+  enginePromise.catch(() => undefined);
+  const engineNow = () =>
+    enginePromise.catch(() => {
+      enginePromise = loadEngine();
+      return enginePromise;
+    });
+  const runner = lazyService(async () => (await engineNow()).runner);
   const catalogs: Record<string, Record<MessageKey, string>> = { [FALLBACK_UI_LANG]: FALLBACK_CATALOG };
   return {
     appVersion: __APP_VERSION__,
@@ -113,13 +122,13 @@ export function compose(p: PlatformDeps): Services {
     clips: p.clips,
     persistence: p.persistence,
     runner,
-    placement: lazyService(async () => { const e = await engine; return new e.m.PlacementService(p.repos, e.runner, p.clock, p.rng); }),
-    commute: lazyService(async () => { const e = await engine; return new e.m.CommuteService(p.repos, e.sched, p.clock, p.rng); }),
+    placement: lazyService(async () => { const e = await engineNow(); return new e.m.PlacementService(p.repos, e.runner, p.clock, p.rng); }),
+    commute: lazyService(async () => { const e = await engineNow(); return new e.m.CommuteService(p.repos, e.sched, p.clock, p.rng); }),
     episodePlayer: p.episodePlayer,
-    reader: lazyService(async () => { const e = await engine; return new e.m.ReaderService(p.repos, e.sched, p.clock, p.rng, () => e.runner.deviceId()); }),
-    backup: lazyService(async () => { const e = await engine; return new e.m.BackupService(p.repos, e.sched, p.sha, p.clock, __APP_VERSION__); }),
-    fun: lazyService(async () => new (await engine).m.FunService(p.repos, p.clock, p.rng)),
-    mockExam: lazyService(async () => { const e = await engine; return new e.m.MockExamService(p.repos, p.clock, p.rng, () => e.runner.deviceId()); }),
+    reader: lazyService(async () => { const e = await engineNow(); return new e.m.ReaderService(p.repos, e.sched, p.clock, p.rng, () => e.runner.deviceId()); }),
+    backup: lazyService(async () => { const e = await engineNow(); return new e.m.BackupService(p.repos, e.sched, p.sha, p.clock, __APP_VERSION__); }),
+    fun: lazyService(async () => new (await engineNow()).m.FunService(p.repos, p.clock, p.rng)),
+    mockExam: lazyService(async () => { const e = await engineNow(); return new e.m.MockExamService(p.repos, p.clock, p.rng, () => e.runner.deviceId()); }),
     deviceRegion: p.deviceRegion,
     packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
     catalogs,

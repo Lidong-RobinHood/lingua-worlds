@@ -10,23 +10,22 @@ export interface ClipSource {
   list(lang: string): Promise<readonly string[]>;
 }
 
-/** Same-origin static clips under `base` (e.g. "./clips/"); a missing list means "no clips for this pack". */
+/** Same-origin static clips under `base` (e.g. "./clips/"). A missing list (HTTP error) means "no clips for this
+ * pack"; a network failure rejects, so the player can try again later (it is not remembered).
+ * This same-origin read of the app's own static files is not a third-party call and stays out of the request log,
+ * like the app's script chunks (ADR-0046). */
 export function staticClipSource(base: string, fetchJson: (url: string) => Promise<unknown> = defaultFetchJson): ClipSource {
   return {
     url: (lang, h) => `${base}${lang}/${h}.m4a`,
     list: async (lang) => {
-      try {
-        const v = await fetchJson(`${base}${lang}/index.json`);
-        return Array.isArray(v) ? (v as string[]) : [];
-      } catch {
-        return [];
-      }
+      const v = await fetchJson(`${base}${lang}/index.json`);
+      return Array.isArray(v) ? (v as string[]) : [];
     },
   };
 }
 async function defaultFetchJson(url: string): Promise<unknown> {
   const r = await fetch(url);
-  if (!r.ok) throw new Error(String(r.status));
+  if (!r.ok) return undefined;
   return r.json();
 }
 
@@ -45,7 +44,10 @@ export class WebClipPlayer implements ClipPlayer {
   prepare(lang: string): Promise<void> {
     let p = this.loading.get(lang);
     if (!p) {
-      p = this.source.list(lang).then((hs) => void this.known.set(lang, new Set(hs)));
+      p = this.source.list(lang).then(
+        (hs) => void this.known.set(lang, new Set(hs)),
+        () => void this.loading.delete(lang), // offline before the SW cached the list: try again next time
+      );
       this.loading.set(lang, p);
     }
     return p;
@@ -103,6 +105,9 @@ export class WebClipPlayer implements ClipPlayer {
   stop(): void {
     if (!this.el) return;
     this.el.pause();
+    // the element is shared with the episode player: a stopped clip must not call its `onEnded` later
+    if (this.ended) this.el.removeEventListener('ended', this.ended);
+    this.ended = undefined;
     // the element is shared with the episode player: leave it at normal speed
     this.el.playbackRate = this.el.defaultPlaybackRate = 1;
   }

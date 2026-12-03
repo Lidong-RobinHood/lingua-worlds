@@ -4,8 +4,9 @@ import type { FacetCode } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
 import type { ErrorBankRow, ErrorCategory } from '../model/rows';
 import type { Rng } from '../ports/platform';
+import { REASK_AFTER } from '../config/defaults';
+export { REASK_AFTER };
 
-export const REASK_AFTER: readonly [number, number] = [3, 5];
 const UNSEEN_REVIEWS = 2;
 const CATEGORIES: ReadonlySet<string> = new Set<ErrorCategory>(['OR', 'PU', 'GR', 'LX', 'RG', 'CD', 'PR', 'TK', 'SP', 'ACC', 'INT']);
 

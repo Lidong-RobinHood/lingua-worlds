@@ -87,11 +87,11 @@ describe('WebClipPlayer', () => {
 });
 
 describe('staticClipSource', () => {
-  it('builds <base><lang>/<hash>.m4a and reads <lang>/index.json; a failed list means no clips', async () => {
+  it('builds <base><lang>/<hash>.m4a and reads <lang>/index.json; a missing list (404) means no clips', async () => {
     const seen: string[] = [];
     const src = staticClipSource('./clips/', async (u) => {
       seen.push(u);
-      if (u.includes('/yy/')) throw new Error('404');
+      if (u.includes('/yy/')) return undefined;
       return ['ab12'];
     });
     expect(src.url('xx', 'ab12')).toBe('./clips/xx/ab12.m4a');
@@ -104,3 +104,21 @@ describe('staticClipSource', () => {
     expect(p.has('xx', 'ab12')).toBe(true);
   });
 });
+
+describe('WebClipPlayer failures and stop (verification S2, S7)', () => {
+  it('a failed list load is not remembered: the next prepare() tries again', async () => {
+    let fail = true;
+    const src = staticClipSource('./clips/', async () => {
+      if (fail) throw new TypeError('offline');
+      return ['ab12'];
+    });
+    await expect(src.list('xx')).rejects.toThrow('offline');
+    const p = new WebClipPlayer(src);
+    await p.prepare('xx'); // resolves; the pack just has no known clips yet
+    expect(p.has('xx', 'ab12')).toBe(false);
+    fail = false;
+    await p.prepare('xx');
+    expect(p.has('xx', 'ab12')).toBe(true);
+  });
+});
+

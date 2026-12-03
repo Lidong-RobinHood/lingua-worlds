@@ -5,6 +5,7 @@ import type { FacetCode } from '../model/enums';
 import type { FloorReport, FloorSlot } from '../model/rows';
 import type { Rng } from '../ports/platform';
 import type { SessionStep } from './SeedSession';
+import { TEXT_SEC_PER_TOKEN } from '../config/defaults';
 
 export interface FloorAudio {
   clipHash: string;
@@ -75,7 +76,6 @@ export class FloorViolation extends Error {
 }
 
 const PRODUCTION: ReadonlySet<FacetCode> = new Set(['W', 'S', 'V', 'P', 'H']);
-const TEXT_SEC_PER_TOKEN = 0.4;
 
 /** Generic token count: words when the text has spaces, else about two characters per token. */
 export function countTokens(text: string): number {

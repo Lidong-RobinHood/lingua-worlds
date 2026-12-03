@@ -20,16 +20,21 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
   const sid = seasonId ?? story?.seasonIds[0];
   const [season, setSeason] = useState<PackStorySeason | undefined>();
   const [marks, setMarks] = useState<Record<string, ChapterState>>({});
+  const [failed, setFailed] = useState(false);
   const sceneRefs = useRef<Record<string, HTMLElement | null>>({});
 
   useEffect(() => {
     if (!story || !sid || !profile) return;
     let live = true;
     void (async () => {
-      const [se, pr] = await Promise.all([story.load(sid), s.fun.storyProgress({ profileId: profile.id, lang }), s.clips.prepare?.(lang)]);
-      if (!live) return;
-      setSeason(se);
-      setMarks(pr);
+      try {
+        const [se, pr] = await Promise.all([story.load(sid), s.fun.storyProgress({ profileId: profile.id, lang }), s.clips.prepare?.(lang)]);
+        if (!live) return;
+        setSeason(se);
+        setMarks(pr);
+      } catch {
+        if (live) setFailed(true);
+      }
     })();
     return () => {
       live = false;
@@ -47,18 +52,22 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
   };
   const tl = (x: StoryText) => pack.text.typography.display(x.text);
   const base = `/story/${encodeURIComponent(lang)}/${encodeURIComponent(sid ?? '')}`;
-  if (!story || !sid) {
+  if (!story || !sid || failed) {
     return (
       <Screen title={t('story.link', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
-        <p data-testid="story-none">{t('story.none')}</p>
+        <p data-testid="story-none">{failed ? t('story.failed') : t('story.none')}</p>
       </Screen>
     );
   }
   if (!season) return <p className="muted">{t('common.loading')}</p>;
   const ch = chapter ? season.chapters.find((c) => String(c.n) === chapter) : undefined;
   const mark = async (c: PackStoryChapter, state: ChapterState) => {
-    await s.fun.markChapter({ profileId: profile.id, lang, chapterId: c.id, state });
-    setMarks((m) => ({ ...m, [c.id]: state }));
+    try {
+      await s.fun.markChapter({ profileId: profile.id, lang, chapterId: c.id, state });
+      setMarks((m) => ({ ...m, [c.id]: state }));
+    } catch {
+      // the mark is a convenience; the reading itself is not lost
+    }
   };
   const unreviewed = season.review !== 'approved' && <p className="muted small">{t('common.unreviewed')}</p>;
 
@@ -163,7 +172,7 @@ function Gloss({ x, pick, label }: { x: StoryText; pick: Pick; label: string }) 
   );
 }
 
-function Line({ x, lang, bcp, tl, pick, speaker }: { x: StoryText; lang: string; bcp: string; tl: Tl; pick: Pick; speaker?: string }) {
+function Line({ x, lang, bcp, tl, pick, speaker, onListen }: { x: StoryText; lang: string; bcp: string; tl: Tl; pick: Pick; speaker?: string; onListen?(): void }) {
   const s = useServices();
   const { t } = useI18n();
   const canPlay = !!x.audio && s.clips.has(lang, x.audio.clipHash);
@@ -177,7 +186,12 @@ function Line({ x, lang, bcp, tl, pick, speaker }: { x: StoryText; lang: string;
       </p>
       <div className="row small">
         {canPlay && (
-          <button type="button" className="linkbtn" aria-label={`${t('session.listen')}: ${tl(x)}`} onClick={() => void s.clips.play(lang, x.audio!.clipHash)}>
+          <button type="button" className="linkbtn" aria-label={`${t('session.listen')}: ${tl(x)}`}
+            onClick={() => {
+              onListen?.(); // a single line ends a running episode play-through first
+              void s.clips.play(lang, x.audio!.clipHash);
+            }}
+          >
             ▶ {t('session.listen')}
           </button>
         )}
@@ -207,7 +221,7 @@ function Episode({ sectionRef, lines, lang, bcp, cast, tl, pick }: { sectionRef:
       if (!l) return setAt(undefined);
       setAt(i);
       void s.clips.play(lang, l.audio!.clipHash, { onEnded: () => step(i + 1) }).then((ok) => {
-        if (!ok) step(i + 1);
+        if (!ok && id === run.current) step(i + 1);
       });
     };
     step(k);
@@ -232,7 +246,7 @@ function Episode({ sectionRef, lines, lang, bcp, cast, tl, pick }: { sectionRef:
       <ol className="stack" aria-live="off">
         {lines.map((l) => (
           <li key={l.id} data-testid="story-line" aria-current={current === l.id ? 'true' : undefined} className={current === l.id ? 'current' : undefined}>
-            <Line x={l} lang={lang} bcp={bcp} tl={tl} pick={pick} speaker={l.speaker ? (cast.get(l.speaker) ?? l.speaker) : undefined} />
+            <Line x={l} lang={lang} bcp={bcp} tl={tl} pick={pick} speaker={l.speaker ? (cast.get(l.speaker) ?? l.speaker) : undefined} onListen={stop} />
           </li>
         ))}
       </ol>

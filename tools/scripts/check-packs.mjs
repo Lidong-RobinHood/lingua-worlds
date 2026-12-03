@@ -68,7 +68,10 @@ else {
 check('floor: coverageAt label on every natural item', natural.every((n) => typeof n.coverageAt === 'number'));
 check('floor: culture lines', near(culture.length, TARGET.culture), `${culture.length} (≈ ${TARGET.culture})`);
 const checked = resolve(dir, 'floor/CHECKED.md');
-check('owner check recorded (content/floor/CHECKED.md)', existsSync(checked) && /checked/i.test(readFileSync(checked, 'utf8')));
+const checkedText = existsSync(checked) ? readFileSync(checked, 'utf8') : '';
+check('owner check recorded (content/floor/CHECKED.md)', /checked/i.test(checkedText));
+// a recorded check may cover only part of the pack (e.g. the M1 seed); later additions waiting for review are named
+if (/not checked yet/i.test(checkedText)) console.log('NOTE content added after the recorded check is still waiting for review (see CHECKED.md)');
 
 // M6 (LANGUAGE_PACK_SPEC §4 "Seasonal calendar", † pilot/seed: ≥ 10 events): date rule + region scope + TL name +
 // support notes on every event, visibly unreviewed until the owner approves; no table-based rule without its table.

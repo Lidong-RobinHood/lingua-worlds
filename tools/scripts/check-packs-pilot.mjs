@@ -114,6 +114,10 @@ export function pilotChecks(id, dir, read) {
   check('story: chapter target units are in the slice', !!s1 && badTargets.length === 0, badTargets.join(', '));
 
   for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
+  // human review state (verification S9): automatic checks never stand in for the native-speaker review
+  const ck = resolve(dir, 'floor/CHECKED.md');
+  const ckText = existsSync(ck) ? readFileSync(ck, 'utf8') : '';
+  console.log(/not checked yet/i.test(ckText) ? '\nOWNER pilot content is not yet reviewed by the owner or a native speaker (content/floor/CHECKED.md; docs/review/M7-es-pilot-sample.md)' : '\nOWNER review state: see content/floor/CHECKED.md');
   console.log('\nnot automated here (LANGUAGE_PACK_SPEC §4; checked by their own tests or by the owner):');
   for (const l of [
     'receptive-only lexemes (2–3 own contexts + borrowed pool) — the pilot slice ships tracked units only (ADR-0045)',

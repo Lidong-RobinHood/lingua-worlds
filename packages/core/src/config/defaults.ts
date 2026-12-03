@@ -354,3 +354,25 @@ export const HOOK_PHONETIC_MIN = 0.5;
 export const LLM_TIMEOUT_MS = 30_000;
 export const STT_TIMEOUT_MS = 30_000;
 export const PROVIDER_RATE_LIMIT = { perMinute: 20, cooldownSecAfter429: 60 } as const;
+
+// Engine tuning constants moved here from their modules (golden rule 13; values unchanged, so no version bump).
+/** ALGORITHMS §6.4a / ADR-0037: mini-placement probe step and bracket width (d_eff points). */
+export const PROBE_STEP = 4;
+export const PROBE_BRACKET = 8;
+/** ADR-0037: largest gap between bracketing probes that still sets θ between them. */
+export const BRACKET_MAX_GAP = 8;
+/** ADR-0037: with no correct-and-sure probe, θ goes this far below the easiest missed d_eff (= PROBE_STEP). */
+export const BELOW_MISS = 4;
+/** UI_SPEC §3.15 mock exam: items per set, options per item, longest blank used as an option, seconds per item when timed. */
+export const MOCK_ITEMS = 10;
+export const MOCK_OPTIONS = 4;
+export const MOCK_MAX_SPAN = 24;
+export const MOCK_SEC_PER_ITEM = 45;
+/** M1: a typed cloze whose gap covers more than this share of the sentence is unfair to type. */
+export const MAX_CLOZE_GAP_SHARE = 0.5;
+/** ALGORITHMS §26.4: a sure-but-wrong item is re-asked 3–5 items later. */
+export const REASK_AFTER = [3, 5] as readonly [number, number];
+/** ALGORITHMS §9: reading-time estimate per token for text items (seconds). */
+export const TEXT_SEC_PER_TOKEN = 0.4;
+/** ALGORITHMS §12: silence between a clip and its slow repeat (ms). */
+export const SLOW_REPEAT_GAP_MS = 800;

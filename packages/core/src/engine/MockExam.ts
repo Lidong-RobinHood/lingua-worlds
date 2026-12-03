@@ -7,13 +7,9 @@ import { EVIDENCE_WEIGHT } from '../config/defaults';
 import type { ReviewEvent } from '../model/events';
 import type { ContentContextRow, ContentUnitRow } from '../model/rows';
 import type { Rng } from '../ports/platform';
+import { MOCK_ITEMS, MOCK_OPTIONS, MOCK_MAX_SPAN, MOCK_SEC_PER_ITEM } from '../config/defaults';
+export { MOCK_ITEMS, MOCK_OPTIONS, MOCK_MAX_SPAN, MOCK_SEC_PER_ITEM };
 
-export const MOCK_ITEMS = 10;
-export const MOCK_OPTIONS = 4;
-/** blanks longer than this make poor options (seed clozes can blank half a sentence). */
-export const MOCK_MAX_SPAN = 24;
-/** optional time limit of a timed "practice raid" (seconds per item). */
-export const MOCK_SEC_PER_ITEM = 45;
 
 export type MockSection = 'words' | 'grammar';
 
