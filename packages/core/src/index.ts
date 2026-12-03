@@ -41,3 +41,13 @@ export * from './engine/answerCheck';
 export * from './session/SeedSession';
 export * from './session/SeedRunner';
 export * from './profile/newProfile';
+// M4: transfer / register / calendar / fun (ALGORITHMS §20–§23)
+export type * from './transfer/types';
+export { EXPLANATION_TYPES } from './transfer/types';
+export * from './transfer/distance';
+export * from './transfer/TransferEngine';
+export * from './register/RegisterService';
+export * from './culture/CalendarEngine';
+export * from './fun/PracticeTrail';
+export * from './fun/Collectibles';
+export * from './fun/Quests';
