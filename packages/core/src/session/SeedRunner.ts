@@ -20,6 +20,9 @@ import { forecastNewBudget } from '../engine/NewItemBudget';
 import { auditCandidates, closeWeek, forSession, isScreenContext, isoWeekKey, onAuditEvent, pickAuditContext, scheduleWeek, type AuditRow, type AuditStats } from '../engine/AuditService';
 import { foldMastery, type FacetMastery } from '../engine/MasteryService';
 import { localDayStart } from '../util/day';
+import { buildCleanRun, deeperPassAllowed, judgeCleanRun, needsCleanRun, probationReview, type CleanRunResult } from '../engine/ChallengeService';
+import { applyKnowledgeWrites, type KnowledgeWrite } from '../engine/KnowledgeEffects';
+import type { KnowledgeRow } from '../model/rows';
 import { hookHidden, parkCard, rescueDecision, unparkDue } from '../engine/LapseRescue';
 import { morningBonus, newWeightAt } from '../engine/EveningMorning';
 import { chooseCue, cueLanguages } from '../engine/CueRotation';
@@ -99,6 +102,7 @@ export function seedUnitOf(row: ContentUnitRow): SeedUnit {
     difficulty: row.difficulty,
     ...(row.clusterId ? { clusterId: row.clusterId } : {}),
     ...(Array.isArray(rec.prereqs) ? { prereqs: (rec.prereqs as unknown[]).filter((x): x is string => typeof x === 'string') } : {}),
+    ...(typeof rec.spiralOf === 'string' ? { spiralOf: rec.spiralOf } : {}),
   };
 }
 
@@ -279,10 +283,15 @@ export class SeedRunner {
       const hook = await this.hookFor(repo, args.profileId, c.unitId, c.facet, events);
       steps.push({ task: t, ...(hook ? { hook } : {}) });
     }
+    const postponed = (await this.repos.core.getSetting<Record<string, number>>(args.profileId, `cleanRun:${args.lang}`)) ?? {};
     for (const u of plan.newUnits) {
       const t = await this.taskFor(tc, u, entryFacet(u));
       if (!t) continue;
       const step: SessionStep = { task: nearestIds.has(u.id) ? { ...t, nearest: true } : t, intro: u };
+      // §26.3: a deeper spiral pass waits while its postponement runs; otherwise a clean run may come first
+      const cr = await this.cleanRunFor(tc, u, cards, byId, postponed, now.getTime());
+      if (cr === 'postponed') continue;
+      if (cr) step.cleanRun = cr;
       if (firstEncounterEnabled(u)) Object.assign(step, await this.firstEncounter(tc, u, t));
       steps.push(step);
     }
@@ -370,13 +379,73 @@ export class SeedRunner {
     return { audits: [r.audit], mastery: [masteryRowOf(profileId, audit.unitId, audit.facet, r.mastery, r.stats, event.ts)] };
   }
 
-  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoid?: string, audit = false): Promise<RecallTask | undefined> {
+  /**
+   * §26.3 for a new unit with an earlier spiral pass that is already introduced: 'postponed' while a failed clean run
+   * holds it back, else the clean-run tasks (4–6 typed items over the earlier pass, different contexts).
+   */
+  private async cleanRunFor(tc: TaskCtx, u: SeedUnit, cards: CardRow[], byId: Map<string, SeedUnit>, postponed: Record<string, number>, now: number): Promise<RecallTask[] | 'postponed' | undefined> {
+    const earlier = u.spiralOf ? byId.get(u.spiralOf) : undefined;
+    if (!earlier || !cards.some((c) => c.unitId === earlier.id)) return undefined;
+    if (!needsCleanRun({ unit: u, introduced: cards.some((c) => c.unitId === u.id) })) return undefined;
+    const until = postponed[u.id];
+    if (!deeperPassAllowed({ now, ...(until !== undefined ? { postponedUntil: until } : {}) })) return 'postponed';
+    const facet: FacetCode = earlier.recognitionOnly || earlier.kind === 'chunk' ? entryFacet(earlier) : 'W';
+    const block = buildCleanRun({ earlier: [{ unitId: earlier.id }], rng: tc.rng });
+    const tasks: RecallTask[] = [];
+    for (const _ of block.items) {
+      const t = await this.taskFor(tc, earlier, facet, tasks[tasks.length - 1]?.contextId);
+      if (t) tasks.push(t);
+    }
+    return tasks.length ? tasks : undefined;
+  }
+
+  /**
+   * §26.3 after the clean-run items: clean (every item correct, sure, not slow → rating ≥ Good) introduces the deeper
+   * pass now; otherwise it is postponed 2 days (stored per unit) and the caller leaves it out of this session.
+   */
+  async cleanRunDone(args: { profileId: string; lang: string; unitId: string; results: SubmitResult[] }): Promise<CleanRunResult> {
+    const now = this.clock.now().getTime();
+    const r = judgeCleanRun(
+      args.results.map((x) => ({ unitId: x.event.unitId, correct: !!x.check.correct, sure: x.event.confidence === 'sure', rt: (x.event.rating ?? 0) >= 3 ? 'normal' : 'slow' })),
+      now,
+    );
+    if (!r.clean) {
+      const key = `cleanRun:${args.lang}`;
+      const cur = (await this.repos.core.getSetting<Record<string, number>>(args.profileId, key)) ?? {};
+      await this.repos.core.putSetting({ profileId: args.profileId, key, value: { ...cur, [args.unitId]: r.postponedUntil }, updatedAt: now });
+    }
+    return r;
+  }
+
+  /** Writes §6.4/§26 knowledge effects (raise / cap / set) onto the stored K values. */
+  async applyKnowledge(repo: LangRepo, profileId: string, writes: readonly KnowledgeWrite[]): Promise<void> {
+    if (!writes.length) return;
+    const now = this.clock.now().getTime();
+    const stored = new Map((await repo.listKnowledge(profileId)).map((k) => [`${k.unitId}|${k.skill}`, k]));
+    const next = applyKnowledgeWrites(new Map([...stored].map(([key, k]) => [key, k.K])), writes);
+    const rows: KnowledgeRow[] = [];
+    for (const w of writes) {
+      const key = `${w.unitId}|${w.skill}`;
+      if (rows.some((r) => `${r.unitId}|${r.skill}` === key)) continue;
+      rows.push({ profileId, unitId: w.unitId, skill: w.skill, K: next.get(key) ?? w.K, source: w.source, inferred: w.inferred, confidence: w.confidence, updatedAt: now });
+    }
+    await repo.putKnowledge(rows);
+  }
+
+  /** A recall task for one unit/facet (practice context rotation); used by placement and challenges. */
+  async taskForUnit(args: { profileId: string; lang: string; unit: SeedUnit; facet: FacetCode; supportLangs: string[]; avoid?: string; preferUnseen?: boolean }): Promise<RecallTask | undefined> {
+    const repo = await this.repos.lang(args.lang);
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('unit-task'), slang: 'recognition', events: await repo.listEvents(args.profileId), cards: await repo.listCards(args.profileId) };
+    return this.taskFor(tc, args.unit, args.facet, args.avoid, false, args.preferUnseen);
+  }
+
+  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoid?: string, audit = false, preferUnseen = false): Promise<RecallTask | undefined> {
     const [contexts, seen] = await Promise.all([tc.repo.contextsForUnit(u.id), tc.repo.listContextsSeen(tc.profileId, u.id)]);
     const byCtx = new Map(contexts.map((c) => [c.id, c]));
     const voided = new Set(tc.events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
     const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
     const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
-    const requireUnseen = needsUnseenContext(tc.events, u.id, facet);
+    const requireUnseen = preferUnseen || needsUnseenContext(tc.events, u.id, facet);
     const rot = { unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) };
     // §17: an audit uses a held-out context when the unit has one, else one not shown recently
     const picked = audit ? pickAuditContext({ ...rot, now: this.clock.now().getTime() }) : { context: rotateContext({ ...rot, purpose: 'practice' }), heldOut: false };
@@ -455,7 +524,7 @@ export class SeedRunner {
     }
   }
 
-  private async modelFor(repo: LangRepo, profileId: string, lang: string, manifest: PackManifestLite) {
+  async modelFor(repo: LangRepo, profileId: string, lang: string, manifest: PackManifestLite) {
     const [rows, events, langs] = await Promise.all([repo.listUnits(), repo.listEvents(profileId), this.repos.core.listProfileLangs(profileId)]);
     const units = rows.map(seedUnitOf);
     const byId = new Map(units.map((u) => [u.id, u]));
@@ -504,21 +573,24 @@ export class SeedRunner {
   }
 
   /** §6.4a next probe item for one global skill cell (ADR-0037); undefined = this skill is done. */
-  async probeNext(args: { profileId: string; lang: string; manifest: PackManifestLite; skill: 'written_production' | 'reading'; sessionId: string; supportLangs: string[] }): Promise<{ task: RecallTask } | undefined> {
+  async probeNext(args: { profileId: string; lang: string; manifest: PackManifestLite; skill: 'written_production' | 'reading'; sessionId: string; supportLangs: string[]; asked?: string[]; budget?: number }): Promise<{ task: RecallTask } | undefined> {
     const repo = await this.repos.lang(args.lang);
     const { units, events, model, unitOf } = await this.modelFor(repo, args.profileId, args.lang, args.manifest);
     const facet: FacetCode = args.skill === 'reading' ? 'R' : 'W';
-    const eligible = units.filter((u) => (facet === 'W' ? !u.recognitionOnly && u.kind !== 'chunk' : Object.keys(u.glosses ?? {}).length > 0));
+    // §6.4 cells (`asked` given): only this cell's answers form its history; units probed in other cells are left out
+    const inSession = events.filter((e) => e.kind === 'probe' && e.sessionId === args.sessionId);
+    const elsewhere = args.asked ? new Set(inSession.filter((e) => !args.asked!.includes(e.unitId)).map((e) => e.unitId)) : new Set<string>();
+    const eligible = units.filter((u) => !elsewhere.has(u.id) && (facet === 'W' ? !u.recognitionOnly && u.kind !== 'chunk' : Object.keys(u.glosses ?? {}).length > 0));
     const probeUnits = eligible.map((u) => ({ id: u.id, dEff: model.dEff(unitOf(u.id)!, facet) }));
-    const history: ProbeAnswer[] = events
-      .filter((e) => e.kind === 'probe' && e.sessionId === args.sessionId && e.facet === facet)
+    const history: ProbeAnswer[] = inSession
+      .filter((e) => e.facet === facet && (!args.asked || args.asked.includes(e.unitId)))
       .sort((a, b) => a.ts - b.ts)
       .map((e) => ({ unitId: e.unitId, dEff: model.dEff(unitOf(e.unitId) ?? { id: e.unitId, difficulty: 0 }, facet), correct: !!e.correct, sure: e.confidence === 'sure' }));
     const theta = model.theta(`skill:${args.skill}`);
     const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('probe'), slang: 'recognition', events, cards: [] };
     const skipped = new Set<string>();
     for (let guard = 0; guard < 5; guard++) {
-      const next = nextProbe({ units: probeUnits.filter((u) => !skipped.has(u.id)), history, p0: (u) => model.predictAt(theta, unitOf(u.id)!, facet, 'typed') });
+      const next = nextProbe({ units: probeUnits.filter((u) => !skipped.has(u.id)), history, p0: (u) => model.predictAt(theta, unitOf(u.id)!, facet, 'typed'), ...(args.budget ? { budget: args.budget } : {}) });
       if (!next) return undefined;
       const t = await this.taskFor(tc, eligible.find((u) => u.id === next.id)!, facet);
       if (t) return { task: t };
@@ -618,6 +690,8 @@ export class SeedRunner {
     rtMs: number;
     hintsUsed: number;
     mode?: CheckMode;
+    /** §26.3 clean-run item (normal review, never mastery-eligible). */
+    cleanRun?: boolean;
   }): Promise<SubmitResult> {
     const { step, pack } = args;
     const lang = pack.manifest.lang;
@@ -645,7 +719,10 @@ export class SeedRunner {
     // §17: an audit item still open this week is logged as kind 'audit' and updates the audit row and counters
     const auditOpen = step.audit ? (await repo.listAudits(args.profileId, 'scheduled')).some((a) => a.id === step.audit!.auditId) : false;
     const priorEvents = auditOpen ? await repo.listEvents(args.profileId) : [];
-    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}) });
+    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun ? { cleanRun: true } : {}) });
+    // §26.2 probation: an Again before probationUntil on a challenge-seeded card resets it to New (ADR-0039 item 4)
+    const probation = g.event.rating !== undefined ? probationReview({ card, rating: g.event.rating, ts: g.event.ts }) : undefined;
+    if (probation?.reset && probation.card) g.card = probation.card;
     const side = auditOpen && step.audit ? await this.auditWrites(repo, args.profileId, step.audit.auditId, g.event, priorEvents) : undefined;
     const others = introduced.filter((c) => c.facet !== step.task.facet);
     // §2.3: a card that reached the unlock stability makes its locked target facets `ready` (same transaction).
@@ -660,6 +737,7 @@ export class SeedRunner {
     const siblingUnits = (await repo.listUnits()).map((r) => ({ id: r.id, ...(r.variantGroupId ? { variantGroupId: r.variantGroupId } : {}) }));
     const buried = buryAfterReview(g.card, allCards, siblingUnits, this.clock, reviewedToday).filter((b) => !merged.some((m) => m.facet === b.facet && m.unitId === b.unitId));
     await repo.recordReview(g.event, [g.card, ...merged, ...buried], side ?? {});
+    if (probation?.knowledge.length) await this.applyKnowledge(repo, args.profileId, probation.knowledge);
     const prevSeen = (await repo.listContextsSeen(args.profileId, step.task.unitId)).find((s) => s.contextId === step.task.contextId && s.facet === step.task.facet);
     await repo.putContextSeen({
       profileId: args.profileId,

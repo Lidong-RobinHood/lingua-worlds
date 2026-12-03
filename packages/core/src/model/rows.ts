@@ -240,6 +240,30 @@ export interface MasteryRow {
   updatedAt: number;
 }
 
+/** DATA_MODEL §3.2 knowledge (lang-<id>): K per unit and skill from probes, challenges and priors (§6.4, §26). */
+export interface KnowledgeRow {
+  profileId: string;
+  unitId: string;
+  skill: string;
+  K: number;
+  source: 'fsrs' | 'probe' | 'inferred' | 'manual' | 'transfer';
+  inferred: 0 | 1;
+  confidence: 'normal' | 'low';
+  updatedAt: number;
+}
+
+/** DATA_MODEL §3.2 challenges (lang-<id>): one row per jump-ahead challenge or "I know this" (§26.2; cooldown per scope). */
+export interface ChallengeRow {
+  id: string;
+  profileId: string;
+  scopeKey: string;
+  ts: number;
+  itemIds: string[];
+  score: number;
+  passed: boolean;
+  probationUntil?: number;
+}
+
 export interface ContextSeenRow {
   profileId: string;
   unitId: string;

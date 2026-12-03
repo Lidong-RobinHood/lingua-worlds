@@ -67,7 +67,9 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.getByRole('heading', { name: 'Explanations in' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
   if (o.placement) {
-    await page.getByRole('button', { name: 'Check my level, about 5 minutes' }).click();
+    await page.getByRole('button', { name: 'Check my level' }).click();
+    // UI_SPEC §3.4 (M4): length choice; the quick 5-minute check is preselected
+    await page.getByRole('button', { name: 'Begin' }).click();
     return;
   }
   await page.getByRole('button', { name: 'Go to home' }).click();
@@ -138,6 +140,17 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       }
       notices++;
       await notice.getByText('✓ Right').waitFor();
+      continue;
+    }
+    // §26.3 clean run before a deeper spiral pass: answered correctly and sure (so the new part follows)
+    if (await page.getByTestId('cleanrun').isVisible()) {
+      await page.getByLabel('Your answer').fill(await correctAnswer(page, lang, 'cleanrun'));
+      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Next' }).click();
+      continue;
+    }
+    if (await page.getByTestId('cleanrun-later').isVisible()) {
+      await page.getByRole('button', { name: 'Next' }).click();
       continue;
     }
     const echo = page.getByTestId('floor-echo');

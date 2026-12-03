@@ -28,6 +28,8 @@ export interface SeedUnit {
   difficulty?: number;
   clusterId?: string;
   prereqs?: string[];
+  /** §26.3: the earlier spiral pass this unit deepens (a clean run may precede its first introduction). */
+  spiralOf?: string;
 }
 
 /** ALGORITHMS §2.2 entry facet (M1 kinds). */
@@ -163,6 +165,8 @@ export function gradeRecall(args: {
   profile: Profile;
   /** §17: an audit item is graded like a review (FSRS applies its rating) but logged as kind 'audit'. */
   kind?: 'review' | 'audit';
+  /** §26.3 clean-run item: a normal review (FSRS moves) that is never mastery-eligible (single thread). */
+  cleanRun?: boolean;
 }): { event: ReviewEvent; card: CardRow } {
   const { task, card, answer, sched, clock, rng } = args;
   const kind = args.kind ?? 'review';
@@ -180,7 +184,8 @@ export function gradeRecall(args: {
     overridden: answer.overridden,
     mode: 'screen',
   };
-  const ev = evaluate(grade, rtClass(grade, { n: 0, median: 0, q25: 0, q90: 0 }, answer.responseText.length), { sttCheckPassed: false });
+  const ev0 = evaluate(grade, rtClass(grade, { n: 0, median: 0, q25: 0, q90: 0 }, answer.responseText.length), { sttCheckPassed: false });
+  const ev = args.cleanRun ? { ...ev0, masteryEligible: false } : ev0;
   const dr = sched.retentionFor(args.profile, task.facet, args.guard ?? 'ok');
   const applied = ev.rating !== undefined ? sched.apply(card, ev.rating, now, dr) : undefined;
   const event: ReviewEvent = {
@@ -256,4 +261,6 @@ export interface SessionStep {
   hook?: { text: string; hidden: boolean };
   /** §17 weekly audit of a mastered facet (never labelled on screen; screen sessions only). */
   audit?: { auditId: string };
+  /** §26.3 clean run before the first introduction of a deeper spiral pass: quick typed items over the earlier pass. */
+  cleanRun?: RecallTask[];
 }

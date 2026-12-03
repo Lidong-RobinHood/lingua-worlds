@@ -1,7 +1,7 @@
 // LangRepo on Dexie (DATA_MODEL §3).
 import type Dexie from 'dexie';
 import { LANG_BACKUP_TABLES } from '@lw/core';
-import type { AuditRow, AuditStatus, CardRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites } from '@lw/core';
+import type { AuditRow, AuditStatus, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites } from '@lw/core';
 
 const C_TABLES = ['c_meta', 'c_units', 'c_contexts'] as const;
 
@@ -86,6 +86,19 @@ export class DexieLangRepo implements LangRepo {
   }
   listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]> {
     return this.db.table<MnemonicRow>('mnemonics').where('[profileId+unitId]').equals([profileId, unitId]).toArray();
+  }
+
+  listKnowledge(profileId: string): Promise<KnowledgeRow[]> {
+    return this.db.table<KnowledgeRow>('knowledge').where('[profileId+unitId+skill]').between([profileId, '', ''], [profileId, '\uffff', '\uffff']).toArray();
+  }
+  async putKnowledge(rows: KnowledgeRow[]): Promise<void> {
+    if (rows.length) await this.db.table('knowledge').bulkPut(rows);
+  }
+  listChallenges(profileId: string): Promise<ChallengeRow[]> {
+    return this.db.table<ChallengeRow>('challenges').where('[profileId+scopeKey]').between([profileId, ''], [profileId, '\uffff']).toArray();
+  }
+  async putChallenge(row: ChallengeRow): Promise<void> {
+    await this.db.table('challenges').put(row);
   }
 
   async dumpUserTables(): Promise<Record<string, unknown[]>> {

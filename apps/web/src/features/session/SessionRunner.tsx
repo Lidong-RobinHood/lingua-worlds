@@ -13,7 +13,7 @@ import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 
-type Phase = 'loading' | 'floor' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
+type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
 const stepOf = (x: PlanItem | undefined): SessionStep | undefined => (x && (x.kind === 'review' || x.kind === 'new') ? x.step : undefined);
 const DAY = 86_400_000;
@@ -43,6 +43,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [busy, setBusy] = useState(false);
   const [explicit, setExplicit] = useState(false);
   const [stats, setStats] = useState({ retrievals: 0, fresh: 0 });
+  /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
+  const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
 
   useEffect(() => {
@@ -91,6 +93,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       setCollapsed(false);
       setNoticeIdx(0);
       shownAt.current = s.clock.now().getTime();
+      if (st.cleanRun?.length) {
+        setClean({ idx: 0, results: [] });
+        setPhase('cleanrun');
+        return;
+      }
       setPhase(st.pretest ? 'pretest' : 'intro');
     } else {
       setPhase('ask');
@@ -187,6 +194,39 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     setSheet('saved');
   }
 
+  /** After the clean run (or "Show it anyway"): the unit's first-encounter sequence starts. */
+  function toFirstEncounter() {
+    shownAt.current = s.clock.now().getTime();
+    setPhase(step?.pretest ? 'pretest' : 'intro');
+  }
+
+  async function cleanSubmit(answer: string, confidence: 'sure' | 'unsure') {
+    const task = step?.cleanRun?.[clean.idx];
+    if (!task || !profile || !pl) return;
+    setBusy(true);
+    try {
+      const r = await s.runner.submit({ step: { task }, pack, profileId: profile.id, sessionId: sessionId.current, profile: pl.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: 0, mode: pl.accentStrictness, cleanRun: true });
+      setClean({ idx: clean.idx, results: [...clean.results, r] });
+      setStats((x) => ({ ...x, retrievals: x.retrievals + 1 }));
+      setPhase('cleanfb');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function cleanNext() {
+    if (!step?.cleanRun || !profile) return;
+    if (clean.idx + 1 < step.cleanRun.length) {
+      setClean({ ...clean, idx: clean.idx + 1 });
+      shownAt.current = s.clock.now().getTime();
+      setPhase('cleanrun');
+      return;
+    }
+    const judged = await s.runner.cleanRunDone({ profileId: profile.id, lang, unitId: step.task.unitId, results: clean.results });
+    if (judged.clean) toFirstEncounter();
+    else setPhase('cleanlater');
+  }
+
   function toAsk() {
     setPhase('ask');
     shownAt.current = s.clock.now().getTime();
@@ -231,6 +271,53 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     );
 
   const situation = step ? <p className="muted">{t('session.situation', { s: step.task.situation })}</p> : null;
+
+  if (phase === 'cleanrun' && step?.cleanRun?.[clean.idx]) {
+    const task = step.cleanRun[clean.idx]!;
+    return (
+      <Screen title={progress} back={close}>
+        <span className="badge">{t('cleanRun.title')}</span>
+        <p className="muted small">{t('cleanRun.intro', { i: clean.idx + 1, n: step.cleanRun.length })}</p>
+        <p className="muted">{t('session.situation', { s: task.situation })}</p>
+        <RecallCard pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void cleanSubmit(a, c)} disabled={busy} testId="cleanrun" />
+        <button type="button" className="linkbtn" onClick={toFirstEncounter}>
+          {t('cleanRun.showAnyway')}
+        </button>
+        {task.unreviewed && <p className="muted small">{t('common.unreviewed')}</p>}
+      </Screen>
+    );
+  }
+
+  if (phase === 'cleanfb' && step?.cleanRun?.[clean.idx]) {
+    const task = step.cleanRun[clean.idx]!;
+    const r = clean.results[clean.results.length - 1];
+    return (
+      <Screen title={progress} back={close}>
+        <div className="card stack" aria-live="polite">
+          <p>
+            <strong>{r?.check.correct ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
+          </p>
+          <Sentence pack={pack} task={task} reveal />
+          <p lang={task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang}>{t('session.answerWas', { a: task.expected.join(' · ') })}</p>
+        </div>
+        <button type="button" className="btn btn-primary btn-wide bottom" autoFocus onClick={() => void cleanNext()}>
+          {t('session.next')}
+        </button>
+      </Screen>
+    );
+  }
+
+  if (phase === 'cleanlater')
+    return (
+      <Screen title={progress} back={close}>
+        <div className="card stack" aria-live="polite" data-testid="cleanrun-later">
+          <p>{t('cleanRun.later')}</p>
+        </div>
+        <button type="button" className="btn btn-primary btn-wide bottom" autoFocus onClick={next}>
+          {t('session.next')}
+        </button>
+      </Screen>
+    );
 
   if (phase === 'pretest' && step?.pretest)
     return (

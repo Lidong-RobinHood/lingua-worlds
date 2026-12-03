@@ -6,10 +6,12 @@ import type {
   AppErrorRow,
   BackupMetaRow,
   CardRow,
+  ChallengeRow,
   ContentContextRow,
   ContentUnitRow,
   ContextSeenRow,
   ErrorBankRow,
+  KnowledgeRow,
   MasteryRow,
   MnemonicRow,
   MetaRow,
@@ -85,6 +87,11 @@ export interface LangRepo {
   listAudits(profileId: string, status?: AuditStatus): Promise<AuditRow[]>;
   putAudits(rows: AuditRow[]): Promise<void>;
   listMastery(profileId: string): Promise<MasteryRow[]>;
+  // §6.4 / §26.2 probes and challenges
+  listKnowledge(profileId: string): Promise<KnowledgeRow[]>;
+  putKnowledge(rows: KnowledgeRow[]): Promise<void>;
+  listChallenges(profileId: string): Promise<ChallengeRow[]>;
+  putChallenge(row: ChallengeRow): Promise<void>;
   listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;

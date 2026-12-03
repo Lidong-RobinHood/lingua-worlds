@@ -1,5 +1,5 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { BackupService, CommuteService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM } from '@lw/core';
+import { BackupService, CommuteService, PlacementService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM } from '@lw/core';
 import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, LanguagePack, FilePort, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
 import type { DexieRepos } from '@lw/providers';
 import * as es from '@lw/pack-es';
@@ -54,6 +54,7 @@ export interface PlatformDeps {
 
 export function compose(p: PlatformDeps): Services {
   const sched = new SchedulerService({ maxIntervalDays: MAX_INTERVAL_DAYS, fuzz: ENABLE_FUZZ, shortTerm: ENABLE_SHORT_TERM });
+  const runner = new SeedRunner(p.repos, sched, p.clock, p.rng);
   return {
     appVersion: __APP_VERSION__,
     repos: p.repos,
@@ -63,7 +64,8 @@ export function compose(p: PlatformDeps): Services {
     files: p.files,
     clips: p.clips,
     persistence: p.persistence,
-    runner: new SeedRunner(p.repos, sched, p.clock, p.rng),
+    runner,
+    placement: new PlacementService(p.repos, runner, p.clock, p.rng),
     commute: new CommuteService(p.repos, sched, p.clock, p.rng),
     episodePlayer: p.episodePlayer,
     backup: new BackupService(p.repos, sched, p.sha, p.clock, __APP_VERSION__),

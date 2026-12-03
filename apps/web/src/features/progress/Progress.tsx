@@ -14,6 +14,8 @@ interface LangProgress {
   rulers: Record<ModelSkill, { position: number; label: string }>;
   ticks: { position: number; label: string }[];
   summary: ProgressSummary;
+  /** §26.2 "Test me out of this" scopes above the writing position. */
+  scopes: { label: string; band: [number, number] }[];
 }
 
 const pct = (x: number) => `${Math.max(0, Math.min(100, x))}%`;
@@ -51,7 +53,9 @@ export function Progress() {
       const out: Record<string, LangProgress> = {};
       for (const l of study) {
         const entry = s.packs.find((p) => p.pack.manifest.lang === l.lang);
-        if (entry) out[l.lang] = await s.runner.progress({ profileId: profile.id, lang: l.lang, manifest: entry.pack.manifest });
+        if (!entry) continue;
+        const args = { profileId: profile.id, lang: l.lang, manifest: entry.pack.manifest };
+        out[l.lang] = { ...(await s.runner.progress(args)), scopes: await s.placement.challengeScopes(args) };
       }
       if (live) setData(out);
     })();
@@ -78,6 +82,18 @@ export function Progress() {
                     <Ruler key={k} name={t(`progress.skill.${k}`)} position={d.rulers[k].position} label={d.rulers[k].label} ticks={d.ticks} />
                   ))}
                   <p className="muted small">{t('progress.estimate')}</p>
+                  {d.scopes.length > 0 && (
+                    <div className="stack" data-testid="challenge-entry">
+                      <p className="muted small">{t('challenge.offer')}</p>
+                      <div className="row">
+                        {d.scopes.map((sc) => (
+                          <button key={sc.band.join('-')} type="button" className="btn" onClick={() => nav.go(`/challenge/${encodeURIComponent(l.lang)}/${Math.round(sc.band[0])}-${Math.round(sc.band[1])}`)}>
+                            {t('challenge.testMe', { level: sc.label })}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <div className="card stack" data-testid="mastery">
                   <p>

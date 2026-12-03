@@ -42,6 +42,7 @@ export type * from './ports/pack';
 export * from './engine/answerCheck';
 export * from './session/SeedSession';
 export * from './session/SeedRunner';
+export * from './session/PlacementService';
 export * from './profile/newProfile';
 export * from './engine/AuditService';
 export * from './engine/PlateauDetector';
