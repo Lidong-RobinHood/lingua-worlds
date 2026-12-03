@@ -1,0 +1,1438 @@
+{
+ "promptVersion": "story@1",
+ "id": "es.story.s1",
+ "cast": [
+  {
+   "id": "lucia",
+   "name": "Lucía",
+   "role": {
+    "en": "young woman from Madrid, curious",
+    "de": "junge Frau aus Madrid, neugierig",
+    "zh": "来自马德里的年轻姑娘，好奇心强"
+   },
+   "voiceProfile": {
+    "register": "casual",
+    "fillers": [
+     "pues",
+     "oye",
+     "a ver"
+    ],
+    "avoid": [
+     "vos",
+     "slang from outside Spain"
+    ]
+   }
+  },
+  {
+   "id": "carmen",
+   "name": "Carmen",
+   "role": {
+    "en": "Lucía's aunt, runs the café",
+    "de": "Lucías Tante, führt das Café",
+    "zh": "露西娅的姑姑，经营咖啡馆"
+   },
+   "voiceProfile": {
+    "register": "neutral",
+    "fillers": [
+     "bueno",
+     "mira",
+     "hija"
+    ],
+    "avoid": [
+     "swearing"
+    ]
+   }
+  },
+  {
+   "id": "mateo",
+   "name": "Mateo",
+   "role": {
+    "en": "neighbour, repairs bikes",
+    "de": "Nachbar, repariert Fahrräder",
+    "zh": "邻居，修自行车"
+   },
+   "voiceProfile": {
+    "register": "casual",
+    "fillers": [
+     "tío",
+     "venga",
+     "vale"
+    ],
+    "avoid": [
+     "technical jargon"
+    ]
+   }
+  },
+  {
+   "id": "ramon",
+   "name": "Ramón",
+   "role": {
+    "en": "retired fisherman, tells stories",
+    "de": "Fischer im Ruhestand, erzählt Geschichten",
+    "zh": "退休渔夫，爱讲故事"
+   },
+   "voiceProfile": {
+    "register": "neutral, a little old-fashioned",
+    "fillers": [
+     "pues mire",
+     "ya ves"
+    ],
+    "avoid": [
+     "slang"
+    ]
+   }
+  },
+  {
+   "id": "pilar",
+   "name": "Pilar",
+   "role": {
+    "en": "an old friend of Carmen's",
+    "de": "eine alte Freundin von Carmen",
+    "zh": "卡门的老朋友"
+   },
+   "voiceProfile": {
+    "register": "neutral",
+    "fillers": [
+     "bueno",
+     "la verdad"
+    ],
+    "avoid": [
+     "slang"
+    ]
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "id": "es.story.s1.c1",
+   "n": 1,
+   "title": {
+    "text": "La llegada",
+    "gloss": {
+     "en": "The arrival",
+     "de": "Die Ankunft",
+     "zh": "抵达"
+    }
+   },
+   "targetUnitIds": [
+    "es.lexeme.tren",
+    "es.lexeme.tía",
+    "es.lexeme.pueblo",
+    "es.lexeme.hola",
+    "es.gram.ES148",
+    "es.gram.ES044"
+   ],
+   "episode": [
+    {
+     "id": "es.story.s1.c1.e01",
+     "speaker": "carmen",
+     "text": "¡Lucía! ¡Aquí, hija, aquí!",
+     "gloss": {
+      "en": "Lucía! Over here, love, over here!",
+      "de": "Lucía! Hier, Schatz, hier!",
+      "zh": "露西娅！这儿，孩子，这儿！"
+     }
+    },
+    {
+     "id": "es.story.s1.c1.e02",
+     "speaker": "lucia",
+     "text": "¡Hola, tía! ¡Qué calor hace aquí!",
+     "gloss": {
+      "en": "Hi, auntie! It's so hot here!",
+      "de": "Hallo, Tante! Ist das heiß hier!",
+      "zh": "姑姑好！这里好热啊！"
+     }
+    },
+    {
+     "id": "es.story.s1.c1.e03",
+     "speaker": "carmen",
+     "text": "Bienvenida a Puerto Alba. ¿Qué tal el viaje?",
+     "gloss": {
+      "en": "Welcome to Puerto Alba. How was the trip?",
+      "de": "Willkommen in Puerto Alba. Wie war die Fahrt?",
+      "zh": "欢迎来到阿尔巴港。路上怎么样？"
+     }
+    },
+    {
+     "id": "es.story.s1.c1.e04",
+     "speaker": "lucia",
+     "text": "Bien, pero el tren llegó tarde y tengo mucha hambre.",
+     "gloss": {
+      "en": "Fine, but the train was late and I'm really hungry.",
+      "de": "Gut, aber der Zug kam zu spät und ich habe großen Hunger.",
+      "zh": "还好，不过火车晚点了，我好饿。"
+     }
+    },
+    {
+     "id": "es.story.s1.c1.e05",
+     "speaker": "carmen",
+     "text": "Pues vamos a casa. Hay tortilla y gazpacho en la nevera.",
+     "gloss": {
+      "en": "Then let's go home. There's tortilla and gazpacho in the fridge.",
+      "de": "Dann gehen wir nach Hause. Im Kühlschrank gibt es Tortilla und Gazpacho.",
+      "zh": "那我们回家吧。冰箱里有土豆饼和西班牙冷汤。"
+     }
+    },
+    {
+     "id": "es.story.s1.c1.e06",
+     "speaker": "lucia",
+     "text": "¡Genial! ¿El café está lejos?",
+     "gloss": {
+      "en": "Great! Is the café far?",
+      "de": "Super! Ist das Café weit weg?",
+      "zh": "太好了！咖啡馆远吗？"
+     }
+    },
+    {
+     "id": "es.story.s1.c1.e07",
+     "speaker": "carmen",
+     "text": "No, está al lado del puerto. Mañana empiezas a trabajar, ¿eh?",
+     "gloss": {
+      "en": "No, it's next to the harbour. Tomorrow you start work, all right?",
+      "de": "Nein, es ist neben dem Hafen. Morgen fängst du an zu arbeiten, ja?",
+      "zh": "不远，就在港口旁边。明天你就开始上班，好吗？"
+     }
+    },
+    {
+     "id": "es.story.s1.c1.e08",
+     "speaker": "lucia",
+     "text": "Vale, vale. Pero hoy, playa.",
+     "gloss": {
+      "en": "OK, OK. But today, the beach.",
+      "de": "Okay, okay. Aber heute: Strand.",
+      "zh": "好的好的。不过今天先去海滩。"
+     }
+    }
+   ],
+   "reading": [
+    {
+     "id": "es.story.s1.c1.r01",
+     "text": "Puerto Alba es un pueblo pequeño, blanco y tranquilo. Las calles bajan hasta el mar.",
+     "gloss": {
+      "en": "Puerto Alba is a small, white, quiet town. The streets go down to the sea.",
+      "de": "Puerto Alba ist ein kleiner, weißer, ruhiger Ort. Die Straßen führen hinunter zum Meer.",
+      "zh": "阿尔巴港是一个安静的白色小镇，街道一直延伸到海边。"
+     }
+    },
+    {
+     "id": "es.story.s1.c1.r02",
+     "text": "La Tetera Azul tiene cinco mesas dentro y tres fuera, en una terraza con vistas al puerto.",
+     "gloss": {
+      "en": "La Tetera Azul has five tables inside and three outside, on a terrace overlooking the harbour.",
+      "de": "La Tetera Azul hat fünf Tische drinnen und drei draußen, auf einer Terrasse mit Blick auf den Hafen.",
+      "zh": "蓝茶壶店里有五张桌子，外面露台上还有三张，可以看到港口。"
+     }
+    },
+    {
+     "id": "es.story.s1.c1.r03",
+     "text": "Encima del mostrador, Lucía ve una postal con una foto del faro. No tiene nombre.",
+     "gloss": {
+      "en": "On the counter, Lucía sees a postcard with a photo of the lighthouse. It has no name.",
+      "de": "Auf der Theke sieht Lucía eine Postkarte mit einem Foto des Leuchtturms. Sie hat keinen Namen.",
+      "zh": "露西娅在柜台上看到一张印着灯塔照片的明信片，上面没有署名。"
+     }
+    }
+   ],
+   "culturalBeat": {
+    "text": "En muchos pueblos de la costa, la gente saluda con dos besos cuando conoce a alguien en un ambiente informal.",
+    "gloss": {
+     "en": "In many coastal towns, people greet with two kisses when they meet someone in an informal setting.",
+     "de": "In vielen Küstenorten begrüßt man sich in lockerer Runde mit zwei Küsschen.",
+     "zh": "在许多海边小镇，人们在非正式场合认识新朋友时会互相贴面两次。"
+    }
+   },
+   "speaking": {
+    "prompt": {
+     "text": "Te presentas a tu tía: di cómo te llamas, de dónde vienes y qué tal ha ido el viaje.",
+     "gloss": {
+      "en": "Introduce yourself to your aunt: say your name, where you come from and how the trip went.",
+      "de": "Stell dich deiner Tante vor: Sag, wie du heißt, woher du kommst und wie die Reise war.",
+      "zh": "向姑姑介绍自己：说说你叫什么、从哪里来、路上怎么样。"
+     }
+    },
+    "model": {
+     "text": "Hola, soy Lucía. Vengo de Madrid y el viaje ha ido bien, pero estoy cansada.",
+     "gloss": {
+      "en": "Hi, I'm Lucía. I come from Madrid and the trip went well, but I'm tired.",
+      "de": "Hallo, ich bin Lucía. Ich komme aus Madrid, die Reise war gut, aber ich bin müde.",
+      "zh": "你好，我是露西娅。我从马德里来，路上挺顺利的，不过我有点累。"
+     }
+    }
+   },
+   "hook": {
+    "text": "¿Quién escribe una postal sin poner su nombre?",
+    "gloss": {
+     "en": "Who writes a postcard without putting their name?",
+     "de": "Wer schreibt eine Postkarte, ohne seinen Namen daraufzusetzen?",
+     "zh": "谁会写一张不署名的明信片呢？"
+    }
+   }
+  },
+  {
+   "id": "es.story.s1.c2",
+   "n": 2,
+   "title": {
+    "text": "El primer día",
+    "gloss": {
+     "en": "The first day",
+     "de": "Der erste Tag",
+     "zh": "第一天"
+    }
+   },
+   "targetUnitIds": [
+    "es.lexeme.café",
+    "es.lexeme.té",
+    "es.lexeme.por favor",
+    "es.lexeme.mesa",
+    "es.gram.ES045",
+    "es.gram.ES019"
+   ],
+   "episode": [
+    {
+     "id": "es.story.s1.c2.e01",
+     "speaker": "carmen",
+     "text": "Mira, los cafés se preparan aquí y los tés, en esa máquina.",
+     "gloss": {
+      "en": "Look, coffees are made here and teas on that machine.",
+      "de": "Schau, die Kaffees macht man hier und die Tees an der Maschine dort.",
+      "zh": "看，咖啡在这里做，茶用那台机器泡。"
+     }
+    },
+    {
+     "id": "es.story.s1.c2.e02",
+     "speaker": "ramon",
+     "text": "Buenos días. ¿Me pones un café solo, guapa?",
+     "gloss": {
+      "en": "Good morning. Can I have a black coffee, love?",
+      "de": "Guten Morgen. Machst du mir einen Espresso, Schätzchen?",
+      "zh": "早上好。给我来杯黑咖啡好吗，姑娘？"
+     }
+    },
+    {
+     "id": "es.story.s1.c2.e03",
+     "speaker": "lucia",
+     "text": "Claro. ¿Algo más?",
+     "gloss": {
+      "en": "Of course. Anything else?",
+      "de": "Klar. Sonst noch etwas?",
+      "zh": "好的。还要别的吗？"
+     }
+    },
+    {
+     "id": "es.story.s1.c2.e04",
+     "speaker": "ramon",
+     "text": "Una tostada con aceite, por favor. Tú eres la sobrina de Carmen, ¿verdad?",
+     "gloss": {
+      "en": "A piece of toast with olive oil, please. You're Carmen's niece, aren't you?",
+      "de": "Einen Toast mit Olivenöl, bitte. Du bist Carmens Nichte, oder?",
+      "zh": "一片橄榄油吐司，谢谢。你是卡门的侄女吧？"
+     }
+    },
+    {
+     "id": "es.story.s1.c2.e05",
+     "speaker": "lucia",
+     "text": "Sí, soy Lucía. Vengo a ayudar todo el verano.",
+     "gloss": {
+      "en": "Yes, I'm Lucía. I've come to help all summer.",
+      "de": "Ja, ich bin Lucía. Ich helfe den ganzen Sommer.",
+      "zh": "是的，我叫露西娅。我整个夏天都来帮忙。"
+     }
+    },
+    {
+     "id": "es.story.s1.c2.e06",
+     "speaker": "ramon",
+     "text": "Pues bienvenida. Yo vengo todas las mañanas a la misma mesa.",
+     "gloss": {
+      "en": "Well, welcome. I come every morning to the same table.",
+      "de": "Na dann willkommen. Ich komme jeden Morgen an denselben Tisch.",
+      "zh": "那欢迎你。我每天早上都坐同一张桌子。"
+     }
+    },
+    {
+     "id": "es.story.s1.c2.e07",
+     "speaker": "carmen",
+     "text": "Don Ramón es parte del café, Lucía. Como las tazas.",
+     "gloss": {
+      "en": "Don Ramón is part of the café, Lucía. Like the cups.",
+      "de": "Don Ramón gehört zum Café, Lucía. Wie die Tassen.",
+      "zh": "拉蒙先生是咖啡馆的一部分，露西娅。就像这些杯子一样。"
+     }
+    },
+    {
+     "id": "es.story.s1.c2.e08",
+     "speaker": "ramon",
+     "text": "Eso, eso. Y las tazas no se quejan.",
+     "gloss": {
+      "en": "That's right. And the cups don't complain.",
+      "de": "Genau, genau. Und die Tassen beschweren sich nicht.",
+      "zh": "没错没错。而且杯子从不抱怨。"
+     }
+    }
+   ],
+   "reading": [
+    {
+     "id": "es.story.s1.c2.r01",
+     "text": "A las once el café está lleno. Lucía sirve cafés, zumos y tés de menta.",
+     "gloss": {
+      "en": "At eleven the café is full. Lucía serves coffees, juices and mint teas.",
+      "de": "Um elf ist das Café voll. Lucía serviert Kaffee, Säfte und Pfefferminztee.",
+      "zh": "十一点，咖啡馆坐满了。露西娅端上咖啡、果汁和薄荷茶。"
+     }
+    },
+    {
+     "id": "es.story.s1.c2.r02",
+     "text": "Al final del día le duelen los pies, pero está contenta.",
+     "gloss": {
+      "en": "At the end of the day her feet hurt, but she's happy.",
+      "de": "Am Ende des Tages tun ihr die Füße weh, aber sie ist zufrieden.",
+      "zh": "一天结束时，她的脚很疼，但心情很好。"
+     }
+    },
+    {
+     "id": "es.story.s1.c2.r03",
+     "text": "Por la tarde llega otra postal. Solo dice: «Todavía me acuerdo del faro».",
+     "gloss": {
+      "en": "In the afternoon another postcard arrives. It only says: \"I still remember the lighthouse.\"",
+      "de": "Am Nachmittag kommt noch eine Postkarte. Darauf steht nur: „Ich erinnere mich noch an den Leuchtturm.“",
+      "zh": "下午又来了一张明信片，上面只写着：“我还记得那座灯塔。”"
+     }
+    }
+   ],
+   "culturalBeat": {
+    "text": "En un bar o una cafetería es normal pedir con «¿Me pone…?» o «¿Me pones…?»; suena amable y nada brusco.",
+    "gloss": {
+     "en": "In a bar or café it's normal to order with \"¿Me pone…?\" or \"¿Me pones…?\"; it sounds friendly, not abrupt.",
+     "de": "In einer Bar oder einem Café bestellt man ganz normal mit „¿Me pone…?“ oder „¿Me pones…?“; das klingt freundlich, nicht schroff.",
+     "zh": "在酒吧或咖啡馆，点单时常说“¿Me pone…?”或“¿Me pones…?”，听起来友好而不生硬。"
+    }
+   },
+   "speaking": {
+    "prompt": {
+     "text": "Un cliente entra en el café. Salúdalo y pregúntale qué quiere tomar.",
+     "gloss": {
+      "en": "A customer comes into the café. Greet them and ask what they would like.",
+      "de": "Ein Gast kommt ins Café. Begrüße ihn und frag, was er trinken möchte.",
+      "zh": "一位客人走进咖啡馆。跟他打招呼，问他想喝点什么。"
+     }
+    },
+    "model": {
+     "text": "Buenos días. ¿Qué le pongo? Tenemos café, té y zumo de naranja.",
+     "gloss": {
+      "en": "Good morning. What can I get you? We have coffee, tea and orange juice.",
+      "de": "Guten Morgen. Was darf es sein? Wir haben Kaffee, Tee und Orangensaft.",
+      "zh": "早上好。您要点什么？我们有咖啡、茶和橙汁。"
+     }
+    }
+   },
+   "hook": {
+    "text": "Don Ramón mira la postal y se queda callado.",
+    "gloss": {
+     "en": "Don Ramón looks at the postcard and falls silent.",
+     "de": "Don Ramón schaut die Postkarte an und wird still.",
+     "zh": "拉蒙先生看着明信片，沉默了。"
+    }
+   }
+  },
+  {
+   "id": "es.story.s1.c3",
+   "n": 3,
+   "title": {
+    "text": "El mercado",
+    "gloss": {
+     "en": "The market",
+     "de": "Der Markt",
+     "zh": "市场"
+    }
+   },
+   "targetUnitIds": [
+    "es.lexeme.mercado",
+    "es.lexeme.precio",
+    "es.lexeme.fruta",
+    "es.lexeme.pescado",
+    "es.gram.ES125",
+    "es.gram.ES009"
+   ],
+   "episode": [
+    {
+     "id": "es.story.s1.c3.e01",
+     "speaker": "mateo",
+     "text": "¿Tú eres Lucía? Soy Mateo, el de las bicis. Carmen me ha pedido que te acompañe.",
+     "gloss": {
+      "en": "Are you Lucía? I'm Mateo, the bike guy. Carmen asked me to go with you.",
+      "de": "Bist du Lucía? Ich bin Mateo, der mit den Fahrrädern. Carmen hat mich gebeten, dich zu begleiten.",
+      "zh": "你是露西娅吗？我是马特奥，修自行车的。卡门让我陪你去。"
+     }
+    },
+    {
+     "id": "es.story.s1.c3.e02",
+     "speaker": "lucia",
+     "text": "Encantada. Tengo una lista enorme: fruta, pescado, pan…",
+     "gloss": {
+      "en": "Nice to meet you. I've got a huge list: fruit, fish, bread…",
+      "de": "Freut mich. Ich habe eine riesige Liste: Obst, Fisch, Brot…",
+      "zh": "很高兴认识你。我的清单好长：水果、鱼、面包……"
+     }
+    },
+    {
+     "id": "es.story.s1.c3.e03",
+     "speaker": "mateo",
+     "text": "Venga, empezamos por la fruta. ¿A cuánto están los melocotones?",
+     "gloss": {
+      "en": "Come on, let's start with the fruit. How much are the peaches?",
+      "de": "Los, wir fangen mit dem Obst an. Was kosten die Pfirsiche?",
+      "zh": "走吧，先买水果。桃子多少钱？"
+     }
+    },
+    {
+     "id": "es.story.s1.c3.e04",
+     "speaker": "lucia",
+     "text": "Dos euros el kilo. Son más baratos que en Madrid.",
+     "gloss": {
+      "en": "Two euros a kilo. They're cheaper than in Madrid.",
+      "de": "Zwei Euro das Kilo. Sie sind billiger als in Madrid.",
+      "zh": "两欧一公斤，比马德里便宜。"
+     }
+    },
+    {
+     "id": "es.story.s1.c3.e05",
+     "speaker": "mateo",
+     "text": "Y mucho mejores, tía. Aquí todo viene de la huerta.",
+     "gloss": {
+      "en": "And much better, mate. Everything here comes from the local gardens.",
+      "de": "Und viel besser, echt. Hier kommt alles aus den Gärten der Umgebung.",
+      "zh": "而且好吃多了。这里的东西都是本地菜园种的。"
+     }
+    },
+    {
+     "id": "es.story.s1.c3.e06",
+     "speaker": "lucia",
+     "text": "Oye, ¿tú conoces a alguien que escriba postales sin firmar?",
+     "gloss": {
+      "en": "Hey, do you know anyone who writes unsigned postcards?",
+      "de": "Du, kennst du jemanden, der Postkarten ohne Unterschrift schreibt?",
+      "zh": "喂，你认识写明信片不署名的人吗？"
+     }
+    },
+    {
+     "id": "es.story.s1.c3.e07",
+     "speaker": "mateo",
+     "text": "¿Postales? Hoy nadie escribe postales. Solo mensajes.",
+     "gloss": {
+      "en": "Postcards? Nobody writes postcards these days. Only messages.",
+      "de": "Postkarten? Heute schreibt keiner mehr Postkarten. Nur Nachrichten.",
+      "zh": "明信片？现在没人写明信片了，都发消息。"
+     }
+    },
+    {
+     "id": "es.story.s1.c3.e08",
+     "speaker": "lucia",
+     "text": "Pues alguien sí. Y conoce muy bien el faro.",
+     "gloss": {
+      "en": "Well, someone does. And they know the lighthouse very well.",
+      "de": "Doch, jemand schon. Und dieser Jemand kennt den Leuchtturm sehr gut.",
+      "zh": "可就是有人写。而且那人对灯塔很熟悉。"
+     }
+    }
+   ],
+   "reading": [
+    {
+     "id": "es.story.s1.c3.r01",
+     "text": "El mercado huele a fruta, a pan y a mar. Los vendedores hablan muy rápido.",
+     "gloss": {
+      "en": "The market smells of fruit, bread and the sea. The sellers talk very fast.",
+      "de": "Der Markt riecht nach Obst, Brot und Meer. Die Verkäufer sprechen sehr schnell.",
+      "zh": "市场里弥漫着水果、面包和大海的味道。摊贩们说话很快。"
+     }
+    },
+    {
+     "id": "es.story.s1.c3.r02",
+     "text": "Lucía compra dos kilos de tomates, una docena de huevos y medio kilo de gambas.",
+     "gloss": {
+      "en": "Lucía buys two kilos of tomatoes, a dozen eggs and half a kilo of prawns.",
+      "de": "Lucía kauft zwei Kilo Tomaten, ein Dutzend Eier und ein halbes Kilo Garnelen.",
+      "zh": "露西娅买了两公斤番茄、一打鸡蛋和半公斤虾。"
+     }
+    },
+    {
+     "id": "es.story.s1.c3.r03",
+     "text": "Al volver, Mateo dice que Don Ramón trabajó en el faro hace muchos años.",
+     "gloss": {
+      "en": "On the way back, Mateo says that Don Ramón worked at the lighthouse many years ago.",
+      "de": "Auf dem Rückweg erzählt Mateo, dass Don Ramón vor vielen Jahren am Leuchtturm gearbeitet hat.",
+      "zh": "回来的路上，马特奥说拉蒙先生很多年前在灯塔工作过。"
+     }
+    }
+   ],
+   "culturalBeat": {
+    "text": "En muchos mercados se compra por kilos o por piezas, y es normal preguntar «¿A cuánto está…?».",
+    "gloss": {
+     "en": "At many markets people buy by the kilo or by the piece, and it's normal to ask \"¿A cuánto está…?\" (how much is…?).",
+     "de": "Auf vielen Märkten kauft man nach Kilo oder Stück, und man fragt ganz normal „¿A cuánto está…?“.",
+     "zh": "在许多市场里，按公斤或按个买东西，常问“¿A cuánto está…?”（……多少钱？）。"
+    }
+   },
+   "speaking": {
+    "prompt": {
+     "text": "Estás en un puesto de fruta. Pregunta el precio de algo y pide una cantidad.",
+     "gloss": {
+      "en": "You're at a fruit stall. Ask the price of something and ask for an amount.",
+      "de": "Du bist an einem Obststand. Frag nach dem Preis von etwas und bestell eine Menge.",
+      "zh": "你在水果摊前。问一样东西的价格，再说要多少。"
+     }
+    },
+    "model": {
+     "text": "Perdone, ¿a cuánto están las naranjas? Póngame un kilo, por favor.",
+     "gloss": {
+      "en": "Excuse me, how much are the oranges? A kilo, please.",
+      "de": "Entschuldigung, was kosten die Orangen? Ein Kilo, bitte.",
+      "zh": "请问橙子多少钱？给我来一公斤，谢谢。"
+     }
+    }
+   },
+   "hook": {
+    "text": "Don Ramón trabajó en el faro… ¿y no ha dicho nada?",
+    "gloss": {
+     "en": "Don Ramón worked at the lighthouse… and he hasn't said anything?",
+     "de": "Don Ramón hat am Leuchtturm gearbeitet… und nichts gesagt?",
+     "zh": "拉蒙先生在灯塔工作过……却什么都没说？"
+    }
+   }
+  },
+  {
+   "id": "es.story.s1.c4",
+   "n": 4,
+   "title": {
+    "text": "La tormenta",
+    "gloss": {
+     "en": "The storm",
+     "de": "Das Unwetter",
+     "zh": "暴风雨"
+    }
+   },
+   "targetUnitIds": [
+    "es.lexeme.noche",
+    "es.lexeme.ventana",
+    "es.gram.ES039",
+    "es.gram.ES058",
+    "es.gram.ES060"
+   ],
+   "episode": [
+    {
+     "id": "es.story.s1.c4.e01",
+     "speaker": "carmen",
+     "text": "Cierra las ventanas, Lucía, que viene tormenta.",
+     "gloss": {
+      "en": "Close the windows, Lucía, there's a storm coming.",
+      "de": "Mach die Fenster zu, Lucía, es kommt ein Gewitter.",
+      "zh": "把窗户关上，露西娅，暴风雨要来了。"
+     }
+    },
+    {
+     "id": "es.story.s1.c4.e02",
+     "speaker": "lucia",
+     "text": "¡Uy! Se ha ido la luz.",
+     "gloss": {
+      "en": "Oops! The power's gone out.",
+      "de": "Oh! Der Strom ist weg.",
+      "zh": "哎呀！停电了。"
+     }
+    },
+    {
+     "id": "es.story.s1.c4.e03",
+     "speaker": "ramon",
+     "text": "Tranquilas. Aquí tengo unas velas. Esto pasaba mucho antes.",
+     "gloss": {
+      "en": "Don't worry. I've got some candles here. This used to happen a lot.",
+      "de": "Keine Sorge. Ich habe hier Kerzen. Das passierte früher oft.",
+      "zh": "别慌，我这儿有蜡烛。以前这种事常有。"
+     }
+    },
+    {
+     "id": "es.story.s1.c4.e04",
+     "speaker": "lucia",
+     "text": "Don Ramón, ¿es verdad que usted trabajaba en el faro?",
+     "gloss": {
+      "en": "Don Ramón, is it true that you used to work at the lighthouse?",
+      "de": "Don Ramón, stimmt es, dass Sie am Leuchtturm gearbeitet haben?",
+      "zh": "拉蒙先生，您以前真的在灯塔工作吗？"
+     }
+    },
+    {
+     "id": "es.story.s1.c4.e05",
+     "speaker": "ramon",
+     "text": "Sí, hija. Cuando era joven, subía cada noche a encender la luz.",
+     "gloss": {
+      "en": "Yes, love. When I was young, I used to climb up every night to switch on the light.",
+      "de": "Ja, mein Kind. Als ich jung war, bin ich jede Nacht hinaufgestiegen, um das Licht anzumachen.",
+      "zh": "是啊，孩子。我年轻的时候，每天晚上都爬上去点灯。"
+     }
+    },
+    {
+     "id": "es.story.s1.c4.e06",
+     "speaker": "ramon",
+     "text": "Una noche de tormenta como esta, dos chicas se quedaron allí arriba conmigo.",
+     "gloss": {
+      "en": "One stormy night like this one, two girls stayed up there with me.",
+      "de": "In einer Gewitternacht wie heute blieben zwei Mädchen dort oben bei mir.",
+      "zh": "在一个像今晚这样的暴风雨夜，有两个女孩和我一起待在上面。"
+     }
+    },
+    {
+     "id": "es.story.s1.c4.e07",
+     "speaker": "carmen",
+     "text": "Ramón, por favor… eso fue hace mucho tiempo.",
+     "gloss": {
+      "en": "Ramón, please… that was a long time ago.",
+      "de": "Ramón, bitte… das ist lange her.",
+      "zh": "拉蒙，别说了……那是很久以前的事了。"
+     }
+    },
+    {
+     "id": "es.story.s1.c4.e08",
+     "speaker": "lucia",
+     "text": "¿Dos chicas? ¿Quiénes eran?",
+     "gloss": {
+      "en": "Two girls? Who were they?",
+      "de": "Zwei Mädchen? Wer waren sie?",
+      "zh": "两个女孩？她们是谁？"
+     }
+    }
+   ],
+   "reading": [
+    {
+     "id": "es.story.s1.c4.r01",
+     "text": "Llueve con fuerza y el viento mueve los toldos de la terraza.",
+     "gloss": {
+      "en": "It's raining hard and the wind is shaking the terrace awnings.",
+      "de": "Es regnet heftig und der Wind rüttelt an den Markisen der Terrasse.",
+      "zh": "雨下得很大，风吹得露台的遮阳篷直晃。"
+     }
+    },
+    {
+     "id": "es.story.s1.c4.r02",
+     "text": "A la luz de las velas, el café parece otro lugar, más antiguo y más pequeño.",
+     "gloss": {
+      "en": "By candlelight, the café looks like another place, older and smaller.",
+      "de": "Im Kerzenlicht wirkt das Café wie ein anderer Ort, älter und kleiner.",
+      "zh": "在烛光下，咖啡馆像是另一个地方，更古老，也更小。"
+     }
+    },
+    {
+     "id": "es.story.s1.c4.r03",
+     "text": "La tía Carmen no habla. Mira por la ventana hacia el faro.",
+     "gloss": {
+      "en": "Aunt Carmen doesn't speak. She looks out of the window towards the lighthouse.",
+      "de": "Tante Carmen sagt nichts. Sie schaut aus dem Fenster zum Leuchtturm.",
+      "zh": "卡门姑姑一言不发，望着窗外的灯塔。"
+     }
+    }
+   ],
+   "culturalBeat": {
+    "text": "En verano, algunas tardes de calor terminan con una tormenta corta y fuerte; después el aire está más fresco.",
+    "gloss": {
+     "en": "In summer, some hot afternoons end with a short, heavy storm; afterwards the air is cooler.",
+     "de": "Im Sommer enden manche heiße Nachmittage mit einem kurzen, heftigen Gewitter; danach ist die Luft frischer.",
+     "zh": "夏天有些炎热的午后会来一场短暂而猛烈的暴风雨，之后空气就凉爽多了。"
+    }
+   },
+   "speaking": {
+    "prompt": {
+     "text": "Cuenta qué hacías tú en verano cuando eras pequeño o pequeña.",
+     "gloss": {
+      "en": "Tell what you used to do in summer when you were little.",
+      "de": "Erzähl, was du im Sommer gemacht hast, als du klein warst.",
+      "zh": "说说你小时候夏天常做什么。"
+     }
+    },
+    "model": {
+     "text": "Cuando era pequeña, iba a la playa con mis primos y comíamos helado todas las tardes.",
+     "gloss": {
+      "en": "When I was little, I used to go to the beach with my cousins and we ate ice cream every afternoon.",
+      "de": "Als ich klein war, ging ich mit meinen Cousins an den Strand und wir aßen jeden Nachmittag Eis.",
+      "zh": "我小时候常和表兄弟姐妹去海边，每天下午都吃冰淇淋。"
+     }
+    }
+   },
+   "hook": {
+    "text": "Una de esas dos chicas era la tía Carmen. ¿Y la otra?",
+    "gloss": {
+     "en": "One of those two girls was Aunt Carmen. And the other one?",
+     "de": "Eines der beiden Mädchen war Tante Carmen. Und das andere?",
+     "zh": "那两个女孩中有一个是卡门姑姑。那另一个呢？"
+    }
+   }
+  },
+  {
+   "id": "es.story.s1.c5",
+   "n": 5,
+   "title": {
+    "text": "La fiesta del pueblo",
+    "gloss": {
+     "en": "The town festival",
+     "de": "Das Dorffest",
+     "zh": "镇上的节日"
+    }
+   },
+   "targetUnitIds": [
+    "es.lexeme.fin de semana",
+    "es.lexeme.gente",
+    "es.lexeme.amigo",
+    "es.gram.ES112",
+    "es.gram.ES047"
+   ],
+   "episode": [
+    {
+     "id": "es.story.s1.c5.e01",
+     "speaker": "mateo",
+     "text": "¡Lucía! ¿Vienes a la fiesta esta noche? Toca una orquesta en la plaza.",
+     "gloss": {
+      "en": "Lucía! Are you coming to the festival tonight? There's a band playing in the square.",
+      "de": "Lucía! Kommst du heute Abend zum Fest? Auf dem Platz spielt eine Band.",
+      "zh": "露西娅！今晚来参加节日吗？广场上有乐队演出。"
+     }
+    },
+    {
+     "id": "es.story.s1.c5.e02",
+     "speaker": "lucia",
+     "text": "¡Claro que sí! ¿Hasta qué hora dura?",
+     "gloss": {
+      "en": "Of course! Until what time does it go on?",
+      "de": "Na klar! Bis wann geht das?",
+      "zh": "当然去！持续到几点？"
+     }
+    },
+    {
+     "id": "es.story.s1.c5.e03",
+     "speaker": "mateo",
+     "text": "Hasta que se acabe la gente. A las cinco, chocolate con churros.",
+     "gloss": {
+      "en": "Until people run out of steam. At five, hot chocolate and churros.",
+      "de": "Bis keiner mehr kann. Um fünf gibt es Schokolade mit Churros.",
+      "zh": "一直到人都散了为止。五点还有热巧克力配吉事果。"
+     }
+    },
+    {
+     "id": "es.story.s1.c5.e04",
+     "speaker": "lucia",
+     "text": "¡Qué bien! Voy a avisar a mi tía.",
+     "gloss": {
+      "en": "Great! I'm going to tell my aunt.",
+      "de": "Super! Ich sage meiner Tante Bescheid.",
+      "zh": "太好了！我去告诉姑姑。"
+     }
+    },
+    {
+     "id": "es.story.s1.c5.e05",
+     "speaker": "carmen",
+     "text": "Id vosotros. Yo estoy cansada… y no me apetece bailar.",
+     "gloss": {
+      "en": "You two go. I'm tired… and I don't feel like dancing.",
+      "de": "Geht ihr. Ich bin müde… und habe keine Lust zu tanzen.",
+      "zh": "你们去吧。我累了……也不想跳舞。"
+     }
+    },
+    {
+     "id": "es.story.s1.c5.e06",
+     "speaker": "ramon",
+     "text": "Carmen, antes eras la primera en bailar. Tú y Pilar.",
+     "gloss": {
+      "en": "Carmen, you used to be the first to dance. You and Pilar.",
+      "de": "Carmen, früher warst du die Erste beim Tanzen. Du und Pilar.",
+      "zh": "卡门，你以前总是第一个跳舞的。你和皮拉尔。"
+     }
+    },
+    {
+     "id": "es.story.s1.c5.e07",
+     "speaker": "lucia",
+     "text": "¿Pilar? ¿Quién es Pilar?",
+     "gloss": {
+      "en": "Pilar? Who is Pilar?",
+      "de": "Pilar? Wer ist Pilar?",
+      "zh": "皮拉尔？皮拉尔是谁？"
+     }
+    },
+    {
+     "id": "es.story.s1.c5.e08",
+     "speaker": "carmen",
+     "text": "Una amiga. Una amiga de antes.",
+     "gloss": {
+      "en": "A friend. A friend from the old days.",
+      "de": "Eine Freundin. Eine Freundin von früher.",
+      "zh": "一个朋友。以前的一个朋友。"
+     }
+    }
+   ],
+   "reading": [
+    {
+     "id": "es.story.s1.c5.r01",
+     "text": "La plaza está llena de luces de colores. Hay niños corriendo y abuelos sentados en las sillas.",
+     "gloss": {
+      "en": "The square is full of coloured lights. There are children running and grandparents sitting on the chairs.",
+      "de": "Der Platz ist voller bunter Lichter. Kinder rennen herum und Großeltern sitzen auf den Stühlen.",
+      "zh": "广场上挂满了彩灯，孩子们跑来跑去，老人们坐在椅子上。"
+     }
+    },
+    {
+     "id": "es.story.s1.c5.r02",
+     "text": "Lucía baila con Mateo y con media plaza. Nunca había bailado tanto.",
+     "gloss": {
+      "en": "Lucía dances with Mateo and with half the square. She had never danced so much.",
+      "de": "Lucía tanzt mit Mateo und dem halben Platz. Sie hatte noch nie so viel getanzt.",
+      "zh": "露西娅和马特奥跳舞，还和半个广场的人一起跳。她从来没跳过这么多舞。"
+     }
+    },
+    {
+     "id": "es.story.s1.c5.r03",
+     "text": "A las tres de la mañana, una señora le pregunta por Carmen y luego desaparece entre la gente.",
+     "gloss": {
+      "en": "At three in the morning, a woman asks her about Carmen and then disappears into the crowd.",
+      "de": "Um drei Uhr morgens fragt eine Frau sie nach Carmen und verschwindet dann in der Menge.",
+      "zh": "凌晨三点，一位女士向她打听卡门，然后消失在人群中。"
+     }
+    }
+   ],
+   "culturalBeat": {
+    "text": "En verano, muchos pueblos celebran sus fiestas con música en la plaza, comidas populares y baile hasta tarde.",
+    "gloss": {
+     "en": "In summer, many towns hold their festivities with music in the square, shared meals and dancing until late.",
+     "de": "Im Sommer feiern viele Orte ihre Feste mit Musik auf dem Platz, gemeinsamen Essen und Tanz bis spät.",
+     "zh": "夏天，许多小镇都会举办节庆：广场上有音乐、大家一起聚餐，跳舞到很晚。"
+    }
+   },
+   "speaking": {
+    "prompt": {
+     "text": "Invita a un amigo o una amiga a una fiesta: di cuándo es, dónde y qué vais a hacer.",
+     "gloss": {
+      "en": "Invite a friend to a party: say when it is, where, and what you're going to do.",
+      "de": "Lade einen Freund oder eine Freundin zu einem Fest ein: Sag, wann es ist, wo und was ihr machen werdet.",
+      "zh": "邀请一个朋友参加聚会：说说时间、地点和你们要做什么。"
+     }
+    },
+    "model": {
+     "text": "¿Te vienes a la fiesta del sábado? Es en la plaza a las diez y vamos a bailar.",
+     "gloss": {
+      "en": "Are you coming to the party on Saturday? It's in the square at ten and we're going to dance.",
+      "de": "Kommst du am Samstag mit zum Fest? Es ist um zehn auf dem Platz und wir gehen tanzen.",
+      "zh": "周六的聚会你来吗？十点在广场，我们要跳舞。"
+     }
+    }
+   },
+   "hook": {
+    "text": "¿Quién era la señora que preguntó por Carmen?",
+    "gloss": {
+     "en": "Who was the woman who asked about Carmen?",
+     "de": "Wer war die Frau, die nach Carmen gefragt hat?",
+     "zh": "那位打听卡门的女士是谁？"
+    }
+   }
+  },
+  {
+   "id": "es.story.s1.c6",
+   "n": 6,
+   "title": {
+    "text": "El faro",
+    "gloss": {
+     "en": "The lighthouse",
+     "de": "Der Leuchtturm",
+     "zh": "灯塔"
+    }
+   },
+   "targetUnitIds": [
+    "es.lexeme.puerta",
+    "es.lexeme.viejo",
+    "es.lexeme.mismo",
+    "es.gram.ES054",
+    "es.gram.ES104"
+   ],
+   "episode": [
+    {
+     "id": "es.story.s1.c6.e01",
+     "speaker": "mateo",
+     "text": "Ya hemos llegado. El faro está cerrado desde hace años.",
+     "gloss": {
+      "en": "We've arrived. The lighthouse has been closed for years.",
+      "de": "Wir sind da. Der Leuchtturm ist seit Jahren geschlossen.",
+      "zh": "我们到了。灯塔已经关了好几年了。"
+     }
+    },
+    {
+     "id": "es.story.s1.c6.e02",
+     "speaker": "lucia",
+     "text": "Mira, la puerta de atrás está abierta.",
+     "gloss": {
+      "en": "Look, the back door is open.",
+      "de": "Schau, die Hintertür ist offen.",
+      "zh": "看，后门开着。"
+     }
+    },
+    {
+     "id": "es.story.s1.c6.e03",
+     "speaker": "mateo",
+     "text": "¿Entramos? Pero con cuidado, que la escalera es muy vieja.",
+     "gloss": {
+      "en": "Shall we go in? But carefully, the stairs are very old.",
+      "de": "Gehen wir rein? Aber vorsichtig, die Treppe ist sehr alt.",
+      "zh": "进去吗？不过小心点，楼梯很旧了。"
+     }
+    },
+    {
+     "id": "es.story.s1.c6.e04",
+     "speaker": "lucia",
+     "text": "¡Mateo! Aquí hay una caja de metal debajo de la ventana.",
+     "gloss": {
+      "en": "Mateo! There's a metal box under the window here.",
+      "de": "Mateo! Hier unter dem Fenster ist eine Metallkiste.",
+      "zh": "马特奥！窗户下面有个铁盒子。"
+     }
+    },
+    {
+     "id": "es.story.s1.c6.e05",
+     "speaker": "mateo",
+     "text": "¿Qué hay dentro?",
+     "gloss": {
+      "en": "What's inside?",
+      "de": "Was ist drin?",
+      "zh": "里面有什么？"
+     }
+    },
+    {
+     "id": "es.story.s1.c6.e06",
+     "speaker": "lucia",
+     "text": "Fotos y cartas. En esta foto salen dos chicas… y una es mi tía.",
+     "gloss": {
+      "en": "Photos and letters. In this photo there are two girls… and one is my aunt.",
+      "de": "Fotos und Briefe. Auf diesem Foto sind zwei Mädchen… und eine ist meine Tante.",
+      "zh": "照片和信。这张照片上有两个女孩……其中一个是我姑姑。"
+     }
+    },
+    {
+     "id": "es.story.s1.c6.e07",
+     "speaker": "mateo",
+     "text": "La otra tiene la misma sonrisa que la señora de la fiesta.",
+     "gloss": {
+      "en": "The other one has the same smile as the woman at the festival.",
+      "de": "Die andere hat dasselbe Lächeln wie die Frau vom Fest.",
+      "zh": "另一个女孩的笑容和节日上那位女士一模一样。"
+     }
+    },
+    {
+     "id": "es.story.s1.c6.e08",
+     "speaker": "lucia",
+     "text": "Y la letra de las cartas es la misma que la de las postales.",
+     "gloss": {
+      "en": "And the handwriting in the letters is the same as on the postcards.",
+      "de": "Und die Schrift in den Briefen ist dieselbe wie auf den Postkarten.",
+      "zh": "而且信上的笔迹和明信片上的一样。"
+     }
+    }
+   ],
+   "reading": [
+    {
+     "id": "es.story.s1.c6.r01",
+     "text": "El camino al faro sube entre rocas y plantas secas. Desde arriba se ve todo el pueblo.",
+     "gloss": {
+      "en": "The path to the lighthouse climbs between rocks and dry plants. From the top you can see the whole town.",
+      "de": "Der Weg zum Leuchtturm führt zwischen Felsen und trockenen Pflanzen hinauf. Von oben sieht man den ganzen Ort.",
+      "zh": "通往灯塔的小路在岩石和干枯的植物间蜿蜒而上，从上面能看到整个小镇。"
+     }
+    },
+    {
+     "id": "es.story.s1.c6.r02",
+     "text": "Dentro hace fresco y huele a sal. En las paredes hay nombres y fechas escritos a mano.",
+     "gloss": {
+      "en": "Inside it's cool and smells of salt. On the walls there are names and dates written by hand.",
+      "de": "Drinnen ist es kühl und riecht nach Salz. An den Wänden stehen handgeschriebene Namen und Daten.",
+      "zh": "里面很凉爽，有股咸咸的味道。墙上有手写的名字和日期。"
+     }
+    },
+    {
+     "id": "es.story.s1.c6.r03",
+     "text": "Lucía guarda la caja en su mochila. Esta noche quiere leer las cartas con calma.",
+     "gloss": {
+      "en": "Lucía puts the box in her rucksack. Tonight she wants to read the letters calmly.",
+      "de": "Lucía packt die Kiste in ihren Rucksack. Heute Abend will sie die Briefe in Ruhe lesen.",
+      "zh": "露西娅把盒子放进背包。今晚她想好好读一读这些信。"
+     }
+    }
+   ],
+   "culturalBeat": {
+    "text": "Para dar un paseo largo, mucha gente sale temprano o al atardecer, cuando el sol no quema tanto.",
+    "gloss": {
+     "en": "For a long walk, many people go out early or at dusk, when the sun isn't so strong.",
+     "de": "Für einen langen Spaziergang gehen viele früh oder in der Abenddämmerung los, wenn die Sonne nicht so brennt.",
+     "zh": "很多人会在清晨或傍晚太阳不那么晒的时候出门长距离散步。"
+    }
+   },
+   "speaking": {
+    "prompt": {
+     "text": "Cuenta qué has hecho hoy: dónde has estado y qué has visto.",
+     "gloss": {
+      "en": "Tell what you've done today: where you've been and what you've seen.",
+      "de": "Erzähl, was du heute gemacht hast: wo du warst und was du gesehen hast.",
+      "zh": "说说你今天做了什么：去了哪里，看到了什么。"
+     }
+    },
+    "model": {
+     "text": "Hoy he subido al faro con un amigo y hemos encontrado una caja con fotos antiguas.",
+     "gloss": {
+      "en": "Today I climbed up to the lighthouse with a friend and we found a box of old photos.",
+      "de": "Heute bin ich mit einem Freund zum Leuchtturm hinaufgestiegen und wir haben eine Kiste mit alten Fotos gefunden.",
+      "zh": "今天我和一个朋友爬上了灯塔，还找到了一个装着老照片的盒子。"
+     }
+    }
+   },
+   "hook": {
+    "text": "Las cartas están firmadas con una sola letra: «P».",
+    "gloss": {
+     "en": "The letters are signed with a single letter: \"P\".",
+     "de": "Die Briefe sind mit einem einzigen Buchstaben unterschrieben: „P“.",
+     "zh": "信上的署名只有一个字母：“P”。"
+    }
+   }
+  },
+  {
+   "id": "es.story.s1.c7",
+   "n": 7,
+   "title": {
+    "text": "Las cartas",
+    "gloss": {
+     "en": "The letters",
+     "de": "Die Briefe",
+     "zh": "那些信"
+    }
+   },
+   "targetUnitIds": [
+    "es.lexeme.siempre",
+    "es.lexeme.todavía",
+    "es.lexeme.último",
+    "es.gram.ES114",
+    "es.gram.ES062"
+   ],
+   "episode": [
+    {
+     "id": "es.story.s1.c7.e01",
+     "speaker": "lucia",
+     "text": "Tía, tenemos que hablar. Encontré esto en el faro.",
+     "gloss": {
+      "en": "Auntie, we need to talk. I found this at the lighthouse.",
+      "de": "Tante, wir müssen reden. Das habe ich im Leuchtturm gefunden.",
+      "zh": "姑姑，我们得谈谈。这是我在灯塔里找到的。"
+     }
+    },
+    {
+     "id": "es.story.s1.c7.e02",
+     "speaker": "carmen",
+     "text": "Ay, Lucía… Pensaba que esa caja ya no existía.",
+     "gloss": {
+      "en": "Oh, Lucía… I thought that box didn't exist any more.",
+      "de": "Ach, Lucía… Ich dachte, diese Kiste gibt es nicht mehr.",
+      "zh": "唉，露西娅……我还以为那个盒子早就没了。"
+     }
+    },
+    {
+     "id": "es.story.s1.c7.e03",
+     "speaker": "lucia",
+     "text": "¿Quién es «P»? ¿Es Pilar?",
+     "gloss": {
+      "en": "Who is \"P\"? Is it Pilar?",
+      "de": "Wer ist „P“? Ist das Pilar?",
+      "zh": "“P”是谁？是皮拉尔吗？"
+     }
+    },
+    {
+     "id": "es.story.s1.c7.e04",
+     "speaker": "carmen",
+     "text": "Sí. Era mi mejor amiga. Siempre íbamos juntas a todas partes.",
+     "gloss": {
+      "en": "Yes. She was my best friend. We always went everywhere together.",
+      "de": "Ja. Sie war meine beste Freundin. Wir waren immer überall zusammen.",
+      "zh": "是的。她是我最好的朋友。我们以前总是形影不离。"
+     }
+    },
+    {
+     "id": "es.story.s1.c7.e05",
+     "speaker": "carmen",
+     "text": "Un verano discutimos por una tontería y ella se fue a vivir lejos.",
+     "gloss": {
+      "en": "One summer we argued over something silly and she went to live far away.",
+      "de": "In einem Sommer haben wir uns wegen einer Kleinigkeit gestritten und sie ist weit weggezogen.",
+      "zh": "有一年夏天，我们为一件小事吵了架，后来她搬到很远的地方去了。"
+     }
+    },
+    {
+     "id": "es.story.s1.c7.e06",
+     "speaker": "lucia",
+     "text": "En su última carta dice que todavía te echa de menos.",
+     "gloss": {
+      "en": "In her last letter she says she still misses you.",
+      "de": "In ihrem letzten Brief schreibt sie, dass sie dich immer noch vermisst.",
+      "zh": "她在最后一封信里说，她还是很想你。"
+     }
+    },
+    {
+     "id": "es.story.s1.c7.e07",
+     "speaker": "carmen",
+     "text": "¿Eso dice? Yo nunca le contesté. Me daba vergüenza.",
+     "gloss": {
+      "en": "Does she say that? I never answered her. I was embarrassed.",
+      "de": "Das schreibt sie? Ich habe ihr nie geantwortet. Ich habe mich geschämt.",
+      "zh": "她这么说？我从没回过信，我觉得不好意思。"
+     }
+    },
+    {
+     "id": "es.story.s1.c7.e08",
+     "speaker": "lucia",
+     "text": "Pues las postales dicen que quiere volver. Y creo que ya está aquí.",
+     "gloss": {
+      "en": "Well, the postcards say she wants to come back. And I think she's already here.",
+      "de": "Die Postkarten sagen, dass sie zurückkommen will. Und ich glaube, sie ist schon hier.",
+      "zh": "明信片上说她想回来。我觉得她已经到了。"
+     }
+    }
+   ],
+   "reading": [
+    {
+     "id": "es.story.s1.c7.r01",
+     "text": "Las cartas hablan de veranos en la playa, de canciones y de secretos de adolescentes.",
+     "gloss": {
+      "en": "The letters talk about summers on the beach, songs and teenage secrets.",
+      "de": "Die Briefe erzählen von Sommern am Strand, von Liedern und Teenager-Geheimnissen.",
+      "zh": "信里写着海滩上的夏天、歌曲，还有少女时代的秘密。"
+     }
+    },
+    {
+     "id": "es.story.s1.c7.r02",
+     "text": "En la última, Pilar escribe que había esperado una respuesta durante meses.",
+     "gloss": {
+      "en": "In the last one, Pilar writes that she had waited months for an answer.",
+      "de": "Im letzten schreibt Pilar, dass sie monatelang auf eine Antwort gewartet hatte.",
+      "zh": "在最后一封信里，皮拉尔写道，她曾经等了好几个月的回信。"
+     }
+    },
+    {
+     "id": "es.story.s1.c7.r03",
+     "text": "Carmen llora un poco y después se ríe. «Qué tontas fuimos», dice.",
+     "gloss": {
+      "en": "Carmen cries a little and then laughs. \"How silly we were,\" she says.",
+      "de": "Carmen weint ein bisschen und lacht dann. „Wie dumm wir waren“, sagt sie.",
+      "zh": "卡门哭了一会儿，然后笑了。“我们那时候真傻。”她说。"
+     }
+    }
+   ],
+   "culturalBeat": {
+    "text": "Entre amigos, una disculpa sencilla y directa, como «Lo siento, me equivoqué», suele valer más que una explicación larga.",
+    "gloss": {
+     "en": "Between friends, a simple, direct apology like \"Lo siento, me equivoqué\" (I'm sorry, I was wrong) is often worth more than a long explanation.",
+     "de": "Unter Freunden ist eine einfache, direkte Entschuldigung wie „Lo siento, me equivoqué“ oft mehr wert als eine lange Erklärung.",
+     "zh": "朋友之间，一句简单直接的“对不起，我错了”往往比长篇解释更有用。"
+    }
+   },
+   "speaking": {
+    "prompt": {
+     "text": "Cuenta lo que te dijo un amigo o una amiga la última vez que hablasteis.",
+     "gloss": {
+      "en": "Tell what a friend said to you the last time you spoke.",
+      "de": "Erzähl, was ein Freund oder eine Freundin dir beim letzten Gespräch gesagt hat.",
+      "zh": "说说上次和朋友聊天时，他（她）跟你说了什么。"
+     }
+    },
+    "model": {
+     "text": "Mi amiga me dijo que estaba muy contenta con su trabajo nuevo y que quería verme pronto.",
+     "gloss": {
+      "en": "My friend told me she was very happy with her new job and wanted to see me soon.",
+      "de": "Meine Freundin hat mir gesagt, dass sie mit ihrer neuen Arbeit sehr zufrieden ist und mich bald sehen will.",
+      "zh": "我朋友跟我说她对新工作很满意，想尽快见我。"
+     }
+    }
+   },
+   "hook": {
+    "text": "Al día siguiente, alguien entra en La Tetera Azul y pide un té de menta.",
+    "gloss": {
+     "en": "The next day, someone comes into La Tetera Azul and orders a mint tea.",
+     "de": "Am nächsten Tag kommt jemand in La Tetera Azul und bestellt einen Pfefferminztee.",
+     "zh": "第二天，有人走进蓝茶壶，点了一杯薄荷茶。"
+    }
+   }
+  },
+  {
+   "id": "es.story.s1.c8",
+   "n": 8,
+   "title": {
+    "text": "El reencuentro",
+    "gloss": {
+     "en": "The reunion",
+     "de": "Das Wiedersehen",
+     "zh": "重逢"
+    }
+   },
+   "targetUnitIds": [
+    "es.lexeme.adiós",
+    "es.lexeme.pronto",
+    "es.lexeme.año",
+    "es.gram.ES066",
+    "es.gram.ES077"
+   ],
+   "episode": [
+    {
+     "id": "es.story.s1.c8.e01",
+     "speaker": "pilar",
+     "text": "Buenos días. ¿Me pone un té de menta, por favor?",
+     "gloss": {
+      "en": "Good morning. Could I have a mint tea, please?",
+      "de": "Guten Morgen. Einen Pfefferminztee, bitte.",
+      "zh": "早上好。请给我来一杯薄荷茶。"
+     }
+    },
+    {
+     "id": "es.story.s1.c8.e02",
+     "speaker": "carmen",
+     "text": "¿Pilar? ¿Eres tú?",
+     "gloss": {
+      "en": "Pilar? Is that you?",
+      "de": "Pilar? Bist du das?",
+      "zh": "皮拉尔？是你吗？"
+     }
+    },
+    {
+     "id": "es.story.s1.c8.e03",
+     "speaker": "pilar",
+     "text": "Hola, Carmen. Treinta años… y sigues haciendo el mejor té del pueblo.",
+     "gloss": {
+      "en": "Hi, Carmen. Thirty years… and you still make the best tea in town.",
+      "de": "Hallo, Carmen. Dreißig Jahre… und du machst immer noch den besten Tee im Ort.",
+      "zh": "你好，卡门。三十年了……你泡的茶还是镇上最好的。"
+     }
+    },
+    {
+     "id": "es.story.s1.c8.e04",
+     "speaker": "carmen",
+     "text": "Lo siento, Pilar. Debí contestarte hace mucho.",
+     "gloss": {
+      "en": "I'm sorry, Pilar. I should have answered you a long time ago.",
+      "de": "Es tut mir leid, Pilar. Ich hätte dir schon vor langer Zeit antworten sollen.",
+      "zh": "对不起，皮拉尔。我早就该给你回信的。"
+     }
+    },
+    {
+     "id": "es.story.s1.c8.e05",
+     "speaker": "pilar",
+     "text": "Yo también lo siento. Por eso he vuelto.",
+     "gloss": {
+      "en": "I'm sorry too. That's why I've come back.",
+      "de": "Mir tut es auch leid. Deshalb bin ich zurückgekommen.",
+      "zh": "我也很抱歉。所以我回来了。"
+     }
+    },
+    {
+     "id": "es.story.s1.c8.e06",
+     "speaker": "ramon",
+     "text": "¡Por fin! Esto hay que celebrarlo. ¡Invita la casa!",
+     "gloss": {
+      "en": "At last! This calls for a celebration. It's on the house!",
+      "de": "Endlich! Das muss gefeiert werden. Das geht aufs Haus!",
+      "zh": "终于！这得庆祝一下。今天店里请客！"
+     }
+    },
+    {
+     "id": "es.story.s1.c8.e07",
+     "speaker": "lucia",
+     "text": "Tía, el verano se acaba y tengo que volver a Madrid.",
+     "gloss": {
+      "en": "Auntie, the summer's ending and I have to go back to Madrid.",
+      "de": "Tante, der Sommer ist vorbei und ich muss nach Madrid zurück.",
+      "zh": "姑姑，夏天要结束了，我得回马德里了。"
+     }
+    },
+    {
+     "id": "es.story.s1.c8.e08",
+     "speaker": "carmen",
+     "text": "Pues el año que viene te esperamos. Espero que vuelvas pronto.",
+     "gloss": {
+      "en": "Then we'll expect you next year. I hope you come back soon.",
+      "de": "Dann erwarten wir dich nächstes Jahr. Ich hoffe, du kommst bald wieder.",
+      "zh": "那我们明年等你。希望你早点回来。"
+     }
+    }
+   ],
+   "reading": [
+    {
+     "id": "es.story.s1.c8.r01",
+     "text": "El último día, Lucía se despide de todos: de Don Ramón, de Mateo y de las dos amigas.",
+     "gloss": {
+      "en": "On the last day, Lucía says goodbye to everyone: to Don Ramón, to Mateo and to the two friends.",
+      "de": "Am letzten Tag verabschiedet sich Lucía von allen: von Don Ramón, von Mateo und von den beiden Freundinnen.",
+      "zh": "最后一天，露西娅向大家告别：拉蒙先生、马特奥，还有那两位好朋友。"
+     }
+    },
+    {
+     "id": "es.story.s1.c8.r02",
+     "text": "Desde el tren ve el faro por última vez. Esta vez, alguien ha encendido una luz arriba.",
+     "gloss": {
+      "en": "From the train she sees the lighthouse one last time. This time, someone has switched on a light at the top.",
+      "de": "Vom Zug aus sieht sie den Leuchtturm ein letztes Mal. Diesmal hat jemand oben ein Licht angemacht.",
+      "zh": "在火车上，她最后一次望向灯塔。这一次，有人在顶上点亮了一盏灯。"
+     }
+    },
+    {
+     "id": "es.story.s1.c8.r03",
+     "text": "En su mochila lleva una postal nueva. Esta sí tiene nombre: «Carmen y Pilar».",
+     "gloss": {
+      "en": "In her rucksack she carries a new postcard. This one does have a name: \"Carmen y Pilar\".",
+      "de": "In ihrem Rucksack hat sie eine neue Postkarte. Diese hat einen Namen: „Carmen y Pilar“.",
+      "zh": "她的背包里有一张新明信片。这张有署名：“卡门和皮拉尔”。"
+     }
+    }
+   ],
+   "culturalBeat": {
+    "text": "Al despedirse, mucha gente dice «¡Hasta pronto!» o «¡Nos vemos!», y a veces se despide varias veces antes de irse de verdad.",
+    "gloss": {
+     "en": "When saying goodbye, many people say \"¡Hasta pronto!\" or \"¡Nos vemos!\", and sometimes say goodbye several times before actually leaving.",
+     "de": "Beim Abschied sagen viele „¡Hasta pronto!“ oder „¡Nos vemos!“ und verabschieden sich manchmal mehrmals, bevor sie wirklich gehen.",
+     "zh": "告别时很多人会说“¡Hasta pronto!”或“¡Nos vemos!”，有时要说好几次再见才真正离开。"
+    }
+   },
+   "speaking": {
+    "prompt": {
+     "text": "Despídete de alguien al final de un viaje: da las gracias y di qué harás el año que viene.",
+     "gloss": {
+      "en": "Say goodbye to someone at the end of a trip: thank them and say what you'll do next year.",
+      "de": "Verabschiede dich am Ende einer Reise von jemandem: Bedanke dich und sag, was du nächstes Jahr machen wirst.",
+      "zh": "旅行结束时向某人告别：表示感谢，并说说你明年要做什么。"
+     }
+    },
+    "model": {
+     "text": "Muchas gracias por todo. Ha sido un verano precioso. El año que viene volveré, seguro.",
+     "gloss": {
+      "en": "Thank you so much for everything. It's been a lovely summer. Next year I'll be back, for sure.",
+      "de": "Vielen Dank für alles. Es war ein wunderschöner Sommer. Nächstes Jahr komme ich bestimmt wieder.",
+      "zh": "非常感谢你们的一切。这个夏天太美好了。明年我一定会回来。"
+     }
+    }
+   },
+   "hook": {
+    "text": "Fin de la primera temporada. ¿Volverá Lucía a Puerto Alba?",
+    "gloss": {
+     "en": "End of the first season. Will Lucía come back to Puerto Alba?",
+     "de": "Ende der ersten Staffel. Kommt Lucía nach Puerto Alba zurück?",
+     "zh": "第一季完。露西娅还会回到阿尔巴港吗？"
+    }
+   }
+  }
+ ],
+ "title": {
+  "text": "Un verano en Puerto Alba",
+  "gloss": {
+   "en": "A summer in Puerto Alba",
+   "de": "Ein Sommer in Puerto Alba",
+   "zh": "阿尔巴港的夏天"
+  }
+ },
+ "premise": {
+  "text": "Lucía, una chica de Madrid, pasa el verano ayudando a su tía Carmen en La Tetera Azul, un pequeño café junto al mar. Cada semana llega una postal sin nombre, y Lucía quiere saber quién la escribe.",
+  "gloss": {
+   "en": "Lucía, a young woman from Madrid, spends the summer helping her aunt Carmen at La Tetera Azul, a small café by the sea. Every week a postcard arrives with no name, and Lucía wants to know who writes it.",
+   "de": "Lucía, eine junge Frau aus Madrid, verbringt den Sommer damit, ihrer Tante Carmen in La Tetera Azul zu helfen, einem kleinen Café am Meer. Jede Woche kommt eine Postkarte ohne Namen, und Lucía will wissen, wer sie schreibt.",
+   "zh": "露西娅是马德里的一个姑娘，她在海边的小咖啡馆“蓝茶壶”帮姑姑卡门度过一个夏天。每周都会寄来一张没有署名的明信片，露西娅想知道是谁写的。"
+  }
+ }
+}

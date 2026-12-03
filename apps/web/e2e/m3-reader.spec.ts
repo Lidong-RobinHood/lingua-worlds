@@ -50,8 +50,8 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await sheet.getByRole('button', { name: '+ Keep in inbox' }).click();
   await expect(sheet.getByText('In your word inbox.')).toBeVisible();
   await sheet.getByRole('button', { name: 'Close' }).click();
-  // a word with no unit says so, never invents a gloss, and can still be kept
-  await page.getByTestId('reader-body').getByRole('button', { name: 'tren', exact: true }).click();
+  // a word with no unit says so, never invents a gloss, and can still be kept ("tren" became a unit in es-pilot)
+  await page.getByTestId('reader-body').getByRole('button', { name: 'cafetería', exact: true }).click();
   await expect(sheet).toHaveAttribute('data-via', 'none');
   await expect(sheet.getByText(/Not in the word list of this language yet/)).toBeVisible();
   await expect(sheet.getByTestId('lookup-gloss')).toHaveCount(0);
@@ -69,7 +69,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await expect(page.getByRole('status')).toHaveText(/stays “learning” until it has 3 example sentences/);
   await expect(page.getByTestId('captured-unit')).toHaveAttribute('data-status', 'learning');
   await expect(page.getByTestId('captured-unit')).toContainText('learning · 1 of 3 example sentences');
-  await page.getByRole('button', { name: 'Let it go: tren' }).click();
+  await page.getByRole('button', { name: 'Let it go: cafetería' }).click();
   await expect(page.getByText('Your inbox is empty.', { exact: false })).toBeVisible();
   await axe(page);
 
@@ -78,7 +78,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   const caps = (await dump(page, `lingua-worlds:lang-${LANG}`, 'captures')) as { text: string; status: string; source: string }[];
   expect(caps.map((c) => [c.text, c.status, c.source]).sort()).toEqual([
     ['agua', 'added', 'reader'],
-    ['tren', 'dismissed', 'reader'],
+    ['cafetería', 'dismissed', 'reader'],
   ]);
   // a capture never creates cards or review events by itself
   expect(await dump(page, `lingua-worlds:lang-${LANG}`, 'cards')).toEqual([]);

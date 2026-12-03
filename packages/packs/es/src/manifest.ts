@@ -9,7 +9,10 @@ export const manifest: PackManifestLite = {
   tier: 'pilot',
   supportLanguages: ['en', 'de', 'zh'],
   lexemeEntry: 'read',
-  releaseSlices: [{ id: 'es-fixture', milestone: 'M1' }],
+  // §9.1: es-fixture (M1) is superseded by es-pilot (M7): grammar d ≤ 62 + active lexemes (ADR-0045 Proposed)
+  releaseSlices: [{ id: 'es-pilot', milestone: 'M7' }],
+  // §9.4: honest coverage claim shown in pack settings
+  contentCeiling: { label: '≈ B1 (pilot slice A1–B1)', d: 62, note: 'Grammar to d 62 and 193 everyday words; B2+ items and receptive-only words are not in the pilot.' },
   levels: [
     { label: 'A1', cefrApprox: 'A1', d0: 12 },
     { label: 'A2', cefrApprox: 'A2', d0: 35 },
