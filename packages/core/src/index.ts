@@ -15,6 +15,7 @@ export * from './model/fromCurriculum';
 export * from './scheduler/EvidenceService';
 export * from './scheduler/SchedulerService';
 export * from './scheduler/ReplayService';
+export * from './scheduler/FacetService';
 export * from './backup/tables';
 export * from './backup/canonical';
 export * from './backup/bundle';

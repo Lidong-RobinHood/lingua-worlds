@@ -16,6 +16,7 @@ export const ENABLE_FUZZ = true;
 export const ENABLE_SHORT_TERM = true;
 
 export const FACET_UNLOCK_STABILITY_DAYS = 7;
+export const UNLOCKED_FACET_NEW_COST = 0.5;
 
 export const EST_SEC: Record<FacetCode, number> = { R: 8, L: 10, W: 20, S: 15, D: 10, V: 15, A: 6, C: 25, P: 30, H: 25 };
 

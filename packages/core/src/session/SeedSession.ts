@@ -7,7 +7,8 @@ import type { CardRow, ContentContextRow, ContextSeenRow } from '../model/rows';
 import type { Clock, Rng } from '../ports/platform';
 import { glossAlternatives } from '../engine/answerCheck';
 import { evaluate, rtClass, type Grade } from '../scheduler/EvidenceService';
-import { newCardRow, snap, type SchedulerService } from '../scheduler/SchedulerService';
+import { snap, type SchedulerService } from '../scheduler/SchedulerService';
+import { introduceFacets } from '../scheduler/FacetService';
 import { uuidv7 } from '../util/ids';
 
 export interface SeedUnit {
@@ -35,8 +36,7 @@ export function lockedFacets(u: Pick<SeedUnit, 'kind' | 'active' | 'recognitionO
 }
 /** ALGORITHMS §2.3 introduceUnit: entry facet active, the rest locked. */
 export function introduceUnit(u: SeedUnit, profileId: string, now: Date): CardRow[] {
-  const entry = { ...newCardRow(profileId, u.id, entryFacet(u), now), introducedAt: now.getTime() };
-  return [entry, ...lockedFacets(u).map((f) => newCardRow(profileId, u.id, f, now, 'locked'))];
+  return introduceFacets(u, profileId, now, {});
 }
 
 export interface SeedPlan {

@@ -10,6 +10,7 @@ import type { SchedulerService } from '../scheduler/SchedulerService';
 import { ENGINE_PARAMS_VERSION } from '../config/defaults';
 import { normaliseGloss } from '../engine/answerCheck';
 import { uuidv7 } from '../util/ids';
+import { unlockAfterApply } from '../scheduler/FacetService';
 import {
   buildRecallTask,
   entryFacet,
@@ -179,7 +180,12 @@ export class SeedRunner {
     const deviceId = await this.deviceId();
     const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile });
     const others = introduced.filter((c) => c.facet !== step.task.facet);
-    await repo.recordReview(g.event, [g.card, ...others]);
+    // §2.3: a card that reached the unlock stability makes its locked target facets `ready` (same transaction).
+    const unitCards = introduced.length ? introduced : (await repo.listCards(args.profileId)).filter((c) => c.unitId === step.task.unitId);
+    const unit = step.intro ?? (await this.unitOf(repo, step.task.unitId));
+    const unlocked = unit ? unlockAfterApply(unit, g.card, unitCards, now, {}) : [];
+    const merged = [...others.filter((o) => !unlocked.some((u) => u.facet === o.facet)), ...unlocked];
+    await repo.recordReview(g.event, [g.card, ...merged]);
     const prevSeen = (await repo.listContextsSeen(args.profileId, step.task.unitId)).find((s) => s.contextId === step.task.contextId && s.facet === step.task.facet);
     await repo.putContextSeen({
       profileId: args.profileId,
@@ -223,6 +229,11 @@ export class SeedRunner {
     });
     await repo.recordReview(g.event, [g.card]);
     return { ...args.result, check: { ...args.result.check, correct: true }, event: g.event, cardAfter: g.card };
+  }
+
+  private async unitOf(repo: LangRepo, unitId: string): Promise<SeedUnit | undefined> {
+    const row = (await repo.listUnits()).find((r) => r.id === unitId);
+    return row ? seedUnitOf(row) : undefined;
   }
 
   async finish(row: Omit<SessionRow, 'engineParamsVersion'>): Promise<void> {
