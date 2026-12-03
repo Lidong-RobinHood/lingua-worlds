@@ -1,0 +1,134 @@
+{
+ "world": "ja-sakura",
+ "metaphor": {
+  "id": "stamp-book",
+  "label": {
+   "en": "Stamp book",
+   "de": "Stempelbuch",
+   "zh": "印章册"
+  }
+ },
+ "collectibles": [
+  {
+   "id": "ja.stamp.kotoba",
+   "category": "vocab",
+   "symbol": "✿",
+   "text": "言葉",
+   "gloss": {
+    "en": "words",
+    "de": "Wörter",
+    "zh": "词语"
+   }
+  },
+  {
+   "id": "ja.stamp.mimi",
+   "category": "listening",
+   "symbol": "◎",
+   "text": "耳を澄ます",
+   "gloss": {
+    "en": "to listen closely",
+    "de": "genau hinhören",
+    "zh": "侧耳倾听"
+   }
+  },
+  {
+   "id": "ja.stamp.dokusho",
+   "category": "reading",
+   "symbol": "▣",
+   "text": "読書",
+   "gloss": {
+    "en": "reading (books)",
+    "de": "Lesen (von Büchern)",
+    "zh": "读书"
+   }
+  },
+  {
+   "id": "ja.stamp.hanasu",
+   "category": "speaking",
+   "symbol": "❖",
+   "text": "話してみよう",
+   "gloss": {
+    "en": "Let's try speaking.",
+    "de": "Versuchen wir zu sprechen.",
+    "zh": "试着说说看吧。"
+   }
+  },
+  {
+   "id": "ja.stamp.ippo",
+   "category": "grammar",
+   "symbol": "△",
+   "text": "一歩ずつ",
+   "gloss": {
+    "en": "step by step",
+    "de": "Schritt für Schritt",
+    "zh": "一步一步"
+   }
+  },
+  {
+   "id": "ja.stamp.itadakimasu",
+   "category": "culture",
+   "symbol": "❀",
+   "text": "いただきます",
+   "gloss": {
+    "en": "said before a meal",
+    "de": "sagt man vor dem Essen",
+    "zh": "饭前说的话"
+   }
+  },
+  {
+   "id": "ja.stamp.iroiro",
+   "category": "variety",
+   "symbol": "✦",
+   "text": "いろいろ",
+   "gloss": {
+    "en": "all sorts",
+    "de": "allerlei",
+    "zh": "各种各样"
+   }
+  }
+ ],
+ "quests": [
+  {
+   "id": "ja.quest.listen",
+   "deficit": "input",
+   "goal": {
+    "kind": "sessions",
+    "mode": "audio",
+    "count": 2
+   },
+   "tl": "聞いてみよう"
+  },
+  {
+   "id": "ja.quest.use",
+   "deficit": "output",
+   "goal": {
+    "kind": "sessions",
+    "mode": "screen",
+    "count": 1,
+    "minMinutes": 30
+   },
+   "tl": "使ってみよう"
+  },
+  {
+   "id": "ja.quest.review",
+   "deficit": "language",
+   "goal": {
+    "kind": "sessions",
+    "mode": "screen",
+    "count": 3
+   },
+   "tl": "復習しよう"
+  },
+  {
+   "id": "ja.quest.more",
+   "deficit": "fluency",
+   "goal": {
+    "kind": "sessions",
+    "mode": "audio",
+    "count": 1,
+    "minMinutes": 15
+   },
+   "tl": "もう少し聞こう"
+  }
+ ]
+}

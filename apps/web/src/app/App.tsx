@@ -9,6 +9,7 @@ import { Onboarding } from '../features/onboarding/Onboarding';
 import { SessionRunner } from '../features/session/SessionRunner';
 import { Placement } from '../features/placement/Placement';
 import { Progress } from '../features/progress/Progress';
+import { QuestBoard } from '../features/quests/QuestBoard';
 import { Settings } from '../features/settings/Settings';
 import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
 import { I18nContext, makeT } from '../state/i18n';
@@ -76,6 +77,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
   else if (head === 'progress') screen = <Progress />;
+  else if (head === 'quests') screen = <QuestBoard />;
   else if (head === 'settings') screen = <Settings />;
   else if (head === 'about') screen = <About />;
   else screen = <Home />;

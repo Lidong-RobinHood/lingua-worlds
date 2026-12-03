@@ -72,3 +72,6 @@ export * from './config/providers.config';
 export * from './prompts';
 export * from './ai';
 export type * from './ports/providerKinds';
+// M6: fun and culture wiring (ADR-0041)
+export * from './fun/FunWiring';
+export * from './fun/FunService';

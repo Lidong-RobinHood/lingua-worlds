@@ -3,7 +3,7 @@
 // for reading/listening, learning, speaking track). Same data in every world; no guilt copy, no red.
 import { useEffect, useState } from 'react';
 import { MODEL_SKILLS } from '@lw/core';
-import type { ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
+import type { CollectibleRow, ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -41,10 +41,11 @@ function Ruler({ name, position, label, ticks }: { name: string; position: numbe
 
 export function Progress() {
   const s = useServices();
-  const { t } = useI18n();
+  const { t, lang: uiLang } = useI18n();
   const nav = useNav();
   const { profile, langs } = useProfile();
   const study = langs.filter((l) => l.enabled && l.role === 'study');
+  const [collectibles, setCollectibles] = useState<CollectibleRow[]>([]);
   const [data, setData] = useState<Record<string, LangProgress>>({});
   const [trail, setTrail] = useState<TrailState | undefined>();
   const studyKey = study.map((l) => l.lang).join(',');
@@ -61,7 +62,9 @@ export function Progress() {
         out[l.lang] = { ...(await s.runner.progress(args)), scopes: await s.placement.challengeScopes(args), insights: await s.runner.insights(args) };
       }
       const tr = await s.runner.trail(profile.id);
+      const col = await s.repos.core.listCollectibles(profile.id);
       if (!live) return;
+      setCollectibles(col);
       setData(out);
       setTrail(tr);
     })();
@@ -129,6 +132,39 @@ export function Progress() {
                   </p>
                   <p className="muted small">{t('progress.masteryHelp')}</p>
                 </div>
+                {(() => {
+                  // UI_SPEC §3.11 progress metaphor with collectibles (cumulative; shown calmly, also in calm mode)
+                  const fun = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.fun;
+                  if (!fun) return null;
+                  const mine = collectibles.filter((r) => r.world === fun.world);
+                  return (
+                    <div className="card stack" data-testid={`collectibles-${l.lang}`}>
+                      <p>
+                        <strong>{fun.metaphor.label[uiLang] ?? Object.values(fun.metaphor.label)[0]}</strong> <span className="muted small">{t('fun.collected', { n: mine.length })}</span>
+                      </p>
+                      {mine.length === 0 ? (
+                        <p className="muted small">{t('fun.collectHelp')}</p>
+                      ) : (
+                        <ul className="collectibles">
+                          {mine.map((r) => {
+                            const d = fun.collectibles.find((x) => x.id === r.designId);
+                            if (!d) return null;
+                            const gl = d.gloss[uiLang] ?? Object.values(d.gloss)[0];
+                            return (
+                              <li key={r.id} data-testid="collectible">
+                                <span className="collectible-symbol" aria-hidden="true">
+                                  {d.symbol}
+                                </span>{' '}
+                                <span lang={m?.bcp47}>{d.text}</span> <span className="muted small">— {gl}</span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                      <p className="muted small">{t('common.unreviewed')}</p>
+                    </div>
+                  );
+                })()}
                 {d.insights.focus.length > 0 && (
                   <div className="card stack" data-testid="focus">
                     <p>{t('progress.focus')}</p>

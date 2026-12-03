@@ -1,5 +1,6 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack } from '@lw/core';
+import type { LanguagePack, PackFun } from '@lw/core';
+import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
 
@@ -9,6 +10,8 @@ export const pack: LanguagePack = {
   text: { typography, normalise },
   // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
   input: { ime: true, handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
+  // LANGUAGE_PACK_SPEC §3.16 world: progress metaphor, collectibles and quest templates (AI-drafted, unreviewed)
+  fun: funData as PackFun,
   check: makeChecker(normalise, { partial: 'minor', tag: 'OR' }),
 };
 

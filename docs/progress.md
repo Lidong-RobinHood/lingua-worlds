@@ -172,3 +172,10 @@ To try it: Home → desk → 30 min → (Sound off for writing) → Start.
 - Each language shows how the weekly checks of mastered items went over the last weeks, with the count, for example "3 of 4 still known (75 %)". With no checks yet it says so and shows n = 0.
 - "Worth a look (last 4 weeks)" lists up to three error types from your error bank (for example Grammar, Accents and marks), with the pack's own tag in brackets.
 To try it: Home → Progress.
+
+**M6 step 1 — Home: "Time for a new challenge?", quests and collectibles (ALGORITHMS §18, §22; UI_SPEC §3.2, §3.14).**
+- Once a week the app checks each language for a plateau: you practised enough but your level, mastered items or a recurring error stayed flat for two weeks in a row. Then Home shows a friendly "Time for a new challenge?" with up to two ideas (for example a "stretch week" where new items are a bit harder for 7 days, an audio episode, or checking your level again) and "Not now". Whatever you pick, the message rests for two weeks. If you are not practising much, nothing is shown.
+- Home now lists up to three optional quests for the week, for example "¡A repasar! Do 3 screen sessions in español. 1 / 3". They count by themselves after each finished session; "I'm in" on the quest board is optional. Old quests disappear quietly at the end of the week. Trial languages never get quests.
+- Collectibles: your first audio episode, first culture note, first longer reading or writing block and real milestones (for example 100 mastered words, or an item that slipped and is mastered again) add a piece to your world's collection (stamp book, notebook or mosaic). Each piece has a short phrase with its meaning. Home shows one quiet line and a count; Progress lists the pieces. Nothing pops up, and nothing is ever taken away.
+- Calm mode (on the quest board for now) hides quests and the "new piece" line.
+Choices the spec left open are in ADR-0041 (waiting for your review). To try it: Home → look below Start; tap "Quest board".

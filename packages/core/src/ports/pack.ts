@@ -42,6 +42,8 @@ export interface Typography {
 }
 
 import type { FrontierParams } from '../engine/LearnerModel';
+import type { CalendarEvent, CalendarTables } from '../culture/CalendarEngine';
+import type { CollectibleCategory } from '../fun/Collectibles';
 
 export interface PackManifestLite {
   id: string;
@@ -83,4 +85,55 @@ export interface LanguagePack {
   check: AnswerChecker;
   /** LANGUAGE_PACK_SPEC §3 MemoryAids (subset): the pack's hook pool for the §14 rescue sheet. */
   aids?: { mnemonicPool: PoolHook[] };
+  /** LANGUAGE_PACK_SPEC §3.15 culture data: the seasonal calendar (M6). */
+  calendar?: PackCalendar;
+  /** LANGUAGE_PACK_SPEC §3.16 world: progress metaphor with collectibles, and the quest templates (ALGORITHMS §22). */
+  fun?: PackFun;
+}
+
+/** §3.15 calendar event with its TL name and a short support-language note (no medical, legal or historical claims). */
+export interface PackCalendarEvent extends CalendarEvent {
+  /** TL name, shown with `lang` set. */
+  name: string;
+  /** support-language note keyed by language code. */
+  note: Record<string, string>;
+  /** content state; every event is visibly flagged until reviewed (PRIVACY_AND_LICENSES, CONTENT_PIPELINE §5.5). */
+  review: 'unreviewed' | 'approved';
+}
+export interface PackCalendar {
+  events: PackCalendarEvent[];
+  /** precomputed date tables (ALGORITHMS §21; none needed when every rule is fixed, weekday or Easter-based). */
+  tables: CalendarTables;
+}
+
+/** A measurable quest goal: completed sessions of a mode in this pack since the quest was offered. */
+export interface QuestGoal {
+  kind: 'sessions';
+  mode: 'screen' | 'audio';
+  /** only sessions planned for at least this many minutes count. */
+  minMinutes?: number;
+  count: number;
+}
+/** ALGORITHMS §22 quest template (pack data): addresses one strand deficit; `tl` is a short TL title. */
+export interface PackQuestTemplate {
+  id: string;
+  deficit: 'input' | 'output' | 'language' | 'fluency';
+  goal: QuestGoal;
+  tl: string;
+}
+/** §3.16 collectible design: a symbol (no artwork) with a micro-lesson on the back (TL phrase + support gloss). */
+export interface PackCollectibleDesign {
+  id: string;
+  category: CollectibleCategory;
+  symbol: string;
+  text: string;
+  gloss: Record<string, string>;
+}
+export interface PackFun {
+  /** world id (UI_SPEC §4.3), used as the collectible `world`. */
+  world: string;
+  /** progress metaphor (stamp book / carnet / mosaic …) with its name per UI language. */
+  metaphor: { id: string; label: Record<string, string> };
+  collectibles: PackCollectibleDesign[];
+  quests: PackQuestTemplate[];
 }

@@ -1,7 +1,7 @@
 // LangRepo on Dexie (DATA_MODEL §3).
 import type Dexie from 'dexie';
 import { LANG_BACKUP_TABLES } from '@lw/core';
-import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites } from '@lw/core';
+import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, PlateauRow, ReviewEvent, SeenRow, ReviewSideWrites } from '@lw/core';
 
 const C_TABLES = ['c_meta', 'c_units', 'c_contexts'] as const;
 
@@ -105,6 +105,19 @@ export class DexieLangRepo implements LangRepo {
   }
   async putCapture(row: CaptureRow): Promise<void> {
     await this.db.table('captures').put(row);
+  }
+
+  listPlateau(profileId: string): Promise<PlateauRow[]> {
+    return this.db.table<PlateauRow>('plateauState').where('[profileId+skill]').between([profileId, ''], [profileId, '\uffff']).toArray();
+  }
+  async putPlateau(rows: PlateauRow[]): Promise<void> {
+    if (rows.length) await this.db.table('plateauState').bulkPut(rows);
+  }
+  listSeen(profileId: string): Promise<SeenRow[]> {
+    return this.db.table<SeenRow>('seen').where('profileId').equals(profileId).toArray();
+  }
+  async putSeen(row: SeenRow): Promise<void> {
+    await this.db.table('seen').put(row);
   }
 
   async dumpUserTables(): Promise<Record<string, unknown[]>> {

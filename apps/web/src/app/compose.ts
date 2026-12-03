@@ -1,5 +1,5 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { BackupService, CommuteService, PlacementService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM } from '@lw/core';
+import { BackupService, CommuteService, FunService, PlacementService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM } from '@lw/core';
 import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, LanguagePack, FilePort, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
 import type { DexieRepos } from '@lw/providers';
 import * as es from '@lw/pack-es';
@@ -46,6 +46,7 @@ export interface PlatformDeps {
   episodePlayer: EpisodePlayer;
   persistence: StoragePersistence;
   deviceUiLangs: string[];
+  deviceRegion(): string | undefined;
   deleteAll(): Promise<void>;
   reload(): void;
   savePref(key: string, value: string): void;
@@ -69,6 +70,8 @@ export function compose(p: PlatformDeps): Services {
     commute: new CommuteService(p.repos, sched, p.clock, p.rng),
     episodePlayer: p.episodePlayer,
     backup: new BackupService(p.repos, sched, p.sha, p.clock, __APP_VERSION__),
+    fun: new FunService(p.repos, p.clock, p.rng),
+    deviceRegion: p.deviceRegion,
     packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
     catalogs: CATALOGS,
     uiLangs: UI_LANGS,

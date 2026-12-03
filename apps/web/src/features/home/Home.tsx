@@ -5,6 +5,7 @@ import { EPISODE_MINUTES, deepBudgetOf, parseExplain } from '@lw/core';
 import type { PickerContext } from '@lw/core';
 import { Pills, Screen } from '../../ui/components/Screen';
 import { RecapCard } from '../commute/RecapCard';
+import { HomeFun } from './HomeFun';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -155,6 +156,7 @@ export function Home() {
           ▶ {t('home.start')}
         </button>
       )}
+      <HomeFun />
       {trial.length > 0 && (
         <>
           <h2>{t('home.trial')}</h2>
