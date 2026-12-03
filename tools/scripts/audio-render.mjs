@@ -7,6 +7,10 @@ const pack = process.argv[2];
 if (!pack) throw new Error('usage: pnpm audio:render <pack>');
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { stdio: 'inherit', cwd });
 const cp = new URL('../content-pipeline/', import.meta.url).pathname;
+// assemble first: the job list is read from the pack content, so edited lines must be there before rendering
+run('node', ['src/seed/assemble.ts', pack], cp);
+run('node', ['src/pd/assemble.ts', pack], cp);
 run('node', ['src/audio/jobs.ts', pack], cp);
 run('uv', ['run', 'py/render_audio.py', pack], cp);
 run('node', ['src/seed/assemble.ts', pack], cp);
+run('node', ['src/pd/assemble.ts', pack], cp);

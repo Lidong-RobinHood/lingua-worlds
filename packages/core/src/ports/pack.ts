@@ -202,8 +202,30 @@ export interface LanguagePack {
   world?: WorldDefinition;
   /** `storySeasons` (CONTENT_PIPELINE §5.3, ADR-0045 Proposed): season ids and a lazy loader (not bundled up front). */
   story?: { seasonIds: string[]; load(seasonId: string): Promise<PackStorySeason> };
+  /**
+   * `pdTexts` (LANGUAGE_PACK_SPEC §3 capability list, CONTENT_PIPELINE §6.2; ADR-0050 Proposed): graded own-words
+   * retellings of public-domain works for the reader (UI_SPEC §3.5), loaded on demand. `sentenceSeparator` joins the
+   * sentences into one running text (e.g. a space, or nothing for scripts written without spaces).
+   */
+  pdTexts?: { sentenceSeparator: string; load(): Promise<PackPdText[]> };
   /** UI_SPEC §3.17a Library (ADR-0049 Proposed): build-time trimmed curriculum reference, loaded on demand (not bundled up front). */
   library?: { load(): Promise<PackLibrary> };
+}
+
+/** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */
+export interface PackPdText {
+  /** `<lang>.pd.<work>.<levelTag>`; sentence ids `<id>.sNN`. */
+  id: string;
+  workId: string;
+  /** Level label of the pack's framework (e.g. a CEFR or JLPT range), shown as is. */
+  level: string;
+  /** The source work, in the target language (title as commonly known; author when there is one). */
+  work: { title: string; author?: string };
+  title: StoryText;
+  /** Culture note per support language: why the story matters, where people meet it today. */
+  note: Record<string, string>;
+  sentences: StoryLine[];
+  review: 'unreviewed' | 'approved';
 }
 
 /** TL text with support-language glosses; `audio` when a clip was rendered (DATA_MODEL §3.1 audio shape). */

@@ -85,6 +85,10 @@ if (existsSync(resolve(dir, 'culture/calendar.json'))) {
   check('calendar: unique ids', new Set(ev.map((e) => e.id)).size === ev.length);
 } else check('calendar: content/culture/calendar.json present', false);
 
+// ADR-0050 (Proposed): PD retellings, when the pack ships them
+const { pdChecks } = await import('./check-packs-pd.mjs');
+pdChecks(dir, check);
+
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
 const failed = results.filter((r) => !r.ok).length;
 console.log(failed ? `\n${failed} check(s) failed for ${id} (tier ${tier}).` : `\nall checks passed for ${id} (tier ${tier}).`);

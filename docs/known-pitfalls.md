@@ -48,3 +48,7 @@ The commute player loads the playlist and calls `audio.play()` synchronously ins
 
 ## Playwright: Chromium-only launch flags break WebKit (CI, 3 Dec 2026)
 `--use-fake-ui-for-media-stream` / `--use-fake-device-for-media-stream` set with `test.use({ launchOptions })` in a spec file apply to every project; WebKit then refuses to start ("Unknown option") and every test of that file fails on the WebKit iPhone profile. The fake microphone now lives on the Chromium project in `playwright.config.ts`; specs that record audio skip the recording step on WebKit.
+
+## Audio rendering in the cloud container (3 Dec 2026)
+- **The Docker daemon is not running after a container restart**, although the VOICEVOX image (`voicevox/voicevox_engine:cpu-latest`, engine 0.26.2) is still cached. Start it with `dockerd &`, then `docker run -d --rm -p 50021:50021 voicevox/voicevox_engine:cpu-latest`; `curl --noproxy '*' http://127.0.0.1:50021/version` answers when ready (about 10 s).
+- **`pnpm audio:render` used to list clip jobs from the assembled pack content before assembling it**, so an edited story line was skipped on the first run ("0 to render") and rendered only on a second run. The script now assembles first, then lists jobs, renders, and assembles again.

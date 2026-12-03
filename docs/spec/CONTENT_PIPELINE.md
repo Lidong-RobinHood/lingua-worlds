@@ -162,6 +162,8 @@ A work is bundled only if: (EU/FR) life+70 expired incl. French extensions; Spai
 
 Steps: fetch → strip markup, keep credits → segment into 100–300-word scenes → tokenise (§3 or pack segmenter) → difficulty estimate → glosses (S2) → **graded retelling** (`retelling.md`: own words, same plot, at a target band; labelled "retelling inspired by <work>", never presented as the author's text) → QC (Q2–Q9) → provenance (`pd_basis` per jurisdiction, source URL, revision, date retrieved).
 
+Clarified (ADR-0050, Proposed): a retelling may ship **without** its original — then no original text is bundled or quoted, no triple-test ledger row is needed, and the pack records the source work and its PD status in `content/pd/PROVENANCE.md`. Source file `generated/<id>/pd-retellings.json` → `node src/pd/assemble.ts <id>` → `content/pd/retellings.json` (pack capability `pdTexts`); every sentence is voiced by `pnpm audio:render <id>`.
+
 ---
 
 ## 7. Audio pre-generation (`pnpm audio:render <id> [--shard <s>]`)

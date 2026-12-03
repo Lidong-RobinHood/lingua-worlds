@@ -21,8 +21,16 @@ export function useReaderTexts(lang: string | undefined): { entry?: PackEntry; t
     if (!entry || !lang) return;
     let live = true;
     void (async () => {
-      const floor = await entry.loadFloor();
-      const t = await s.reader.texts(lang, floor);
+      // ADR-0050 (Proposed): the pack's PD retellings (capability `pdTexts`), loaded on demand; clips the device
+      // cannot find are dropped like the floor's, so no ▶ is offered for them
+      const pd = entry.pack.pdTexts;
+      const [floor, pdTexts] = await Promise.all([entry.loadFloor(), pd ? pd.load() : undefined]);
+      const known = (h: string) => s.clips.has(lang, h);
+      const t = await s.reader.texts(
+        lang,
+        floor,
+        pd && pdTexts ? { sentenceSeparator: pd.sentenceSeparator, texts: pdTexts.map((r) => ({ ...r, sentences: r.sentences.map(({ audio, ...x }) => (audio && known(audio.clipHash) ? { ...x, audio } : x)) })) } : undefined,
+      );
       if (live) setTexts(t);
     })();
     return () => {

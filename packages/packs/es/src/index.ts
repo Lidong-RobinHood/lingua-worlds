@@ -1,5 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackStorySeason } from '@lw/core';
+import type { PackPdText } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
@@ -41,6 +42,9 @@ export const pack: LanguagePack = {
       return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
     },
   },
+  // §3 pdTexts (CONTENT_PIPELINE §6.2, ADR-0050 Proposed): own-words graded retellings of public-domain works, on demand
+  // (sentences are joined with a space; provenance in content/pd/PROVENANCE.md)
+  pdTexts: { sentenceSeparator: ' ', load: async () => (await import('../content/pd/retellings.json')).default as PackPdText[] },
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */
@@ -53,4 +57,4 @@ export const seedFiles: Record<string, () => Promise<unknown>> = {
 };
 
 /** Bump whenever the bundled seed content changes (the app then reloads c_* on the device). */
-export const contentVersion = 'pilot-2026-12-03.1';
+export const contentVersion = 'pilot-2026-12-03.2';
