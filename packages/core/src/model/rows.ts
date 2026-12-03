@@ -199,6 +199,25 @@ export interface CardSnapshot {
   lapses: number;
 }
 
+export type ErrorCategory = 'OR' | 'PU' | 'GR' | 'LX' | 'RG' | 'CD' | 'PR' | 'TK' | 'SP' | 'ACC' | 'INT';
+/** DATA_MODEL §3.2 errorBank (lang-<id>); ALGORITHMS §13, §26.4. */
+export interface ErrorBankRow {
+  id: string;
+  profileId: string;
+  category: ErrorCategory;
+  tag: string;
+  unitId?: string;
+  source: 'writing' | 'conversation' | 'review' | 'dictation' | 'speaking';
+  original: string;
+  corrected: string;
+  explanation: string;
+  errorClozeUnitId?: string;
+  occurrences: number;
+  firstSeen: number;
+  lastSeen: number;
+  updatedAt: number;
+}
+
 export interface ContextSeenRow {
   profileId: string;
   unitId: string;

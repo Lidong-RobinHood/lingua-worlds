@@ -92,4 +92,25 @@ describe('SeedRunner on the ES fixture', () => {
     expect(sp.items.filter((i) => i.kind === 'new').length).toBeGreaterThanOrEqual(1);
     expect(sp.items.filter((i) => i.kind === 'new').length).toBeLessThanOrEqual(2);
   });
+
+  it('sure + wrong → error-bank row and a re-ask step in a different context (§26.4)', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(5));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    const multi = steps.find((s) => contexts.filter((c) => c.unitIds[0] === s.task.unitId && !c.heldOut).length >= 2)!;
+    t += 20_000;
+    const wrong = await r.submit({ step: multi, pack, profileId: 'p1', sessionId: 's9', profile: 'grow', response: 'zzz', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    expect(wrong.event.misconception).toBe(true);
+    expect(wrong.reask).toBeDefined();
+    expect(wrong.reask!.task.unitId).toBe(multi.task.unitId);
+    expect(wrong.reask!.task.contextId).not.toBe(multi.task.contextId);
+    expect(wrong.reask!.intro).toBeUndefined();
+    const bank = await (await repos.lang(LANG)).listErrorBank('p1');
+    expect(bank).toEqual([expect.objectContaining({ unitId: multi.task.unitId, source: 'review', original: 'zzz', occurrences: 1 })]);
+    t += 20_000;
+    const unsure = await r.submit({ step: wrong.reask!, pack, profileId: 'p1', sessionId: 's9', profile: 'grow', response: 'zzz', confidence: 'unsure', rtMs: 7000, hintsUsed: 0 });
+    expect(unsure.reask).toBeUndefined();
+    expect(await (await repos.lang(LANG)).listErrorBank('p1')).toHaveLength(1);
+  });
 });

@@ -1,7 +1,7 @@
 // UI_SPEC §3.3 session runner: the §9 screen plan (opener → reviews/new → natural moment → culture, echo when needed);
 // new units get a one-screen intro; feedback; session end with the floor report.
 import { useEffect, useRef, useState } from 'react';
-import { introOf, uuidv7 } from '@lw/core';
+import { insertReask, introOf, reaskOffset, uuidv7 } from '@lw/core';
 import type { ContentUnitRow, FloorReport, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
@@ -139,6 +139,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         mode: pl.accentStrictness,
       });
       setResult(r);
+      if (r.reask) {
+        const re: PlanItem = { kind: 'review', id: `reask:${r.reask.task.unitId}|${r.reask.task.facet}`, step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
+        setItems((xs) => insertReask(xs, i, reaskOffset(s.rng), re));
+      }
       setStats((x) => ({ retrievals: x.retrievals + 1, fresh: x.fresh + (step.intro ? 1 : 0) }));
       setPhase('feedback');
     } finally {
@@ -149,6 +153,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   async function override() {
     if (!step || !result || !pl) return;
     setResult(await s.runner.override({ step, result, pack, sessionId: sessionId.current, profile: pl.profile }));
+    if (result.reask) setItems((xs) => xs.filter((x, k) => k <= i || stepOf(x) !== result.reask));
     setOverridden(true);
   }
 

@@ -13,6 +13,7 @@ import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
 import { rotateContext } from '../engine/ContextRotator';
+import { errorBankEntry, needsUnseenContext } from '../engine/Misconception';
 import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
 import { SKILL_OF } from '../engine/LearnerModel';
@@ -87,6 +88,8 @@ export interface SubmitResult {
   cardBefore: CardRow;
   cardAfter: CardRow;
   expected: string;
+  /** §26.4: a sure-but-wrong answer is asked again 3–5 items later in a different context. */
+  reask?: SessionStep;
 }
 
 interface TaskCtx {
@@ -256,14 +259,15 @@ export class SeedRunner {
     return model.theta('skill:reading') - (manifest.frontier.skillOffsets.reading ?? 0);
   }
 
-  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode): Promise<RecallTask | undefined> {
+  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoid?: string): Promise<RecallTask | undefined> {
     const [contexts, seen] = await Promise.all([tc.repo.contextsForUnit(u.id), tc.repo.listContextsSeen(tc.profileId, u.id)]);
     const byCtx = new Map(contexts.map((c) => [c.id, c]));
     const voided = new Set(tc.events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
     const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
     const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
-    const ctx = rotateContext({ unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, purpose: 'practice', slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng });
-    if (!ctx) return undefined;
+    const requireUnseen = needsUnseenContext(tc.events, u.id, facet);
+    const ctx = rotateContext({ unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, purpose: 'practice', slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}) });
+    if (!ctx || ctx.id === avoid) return undefined;
     // §26.6: rotate the cue language away from the unit's last cue (text mode only until paraphrases/pictures exist).
     const lastEv = tc.events.filter((e) => e.unitId === u.id && e.cueLang).sort((a, b) => b.ts - a.ts)[0];
     const cue = chooseCue({ langs: tc.cueLangs.filter((l) => ctx.gloss[l]), modes: ['text'], ...(lastEv?.cueLang ? { last: { lang: lastEv.cueLang, mode: 'text' as const } } : {}), rng: tc.rng });
@@ -335,7 +339,18 @@ export class SeedRunner {
       count: (prevSeen?.count ?? 0) + 1,
       lastResult: check.correct ? 'ok' : 'fail',
     });
-    return { check, event: g.event, cardBefore: card, cardAfter: g.card, expected: step.task.expected[0] ?? '' };
+    const out: SubmitResult = { check, event: g.event, cardBefore: card, cardAfter: g.card, expected: step.task.expected[0] ?? '' };
+    if (!g.event.misconception || !unit) return out;
+    // §26.4 (4) error bank, (2) re-ask in a different context (the caller places it 3–5 items later)
+    const bankRow = errorBankEntry({ event: g.event, expected: out.expected, kind: unit.kind, explanation: '', existing: await repo.listErrorBank(args.profileId), id: uuidv7(this.clock, this.rng) });
+    if (bankRow) await repo.putErrorEntry(bankRow);
+    const prof = await this.repos.core.getProfile(args.profileId);
+    const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === lang);
+    const events = await repo.listEvents(args.profileId);
+    const cueLangs = cueLanguages(step.task.cueLang ? [step.task.cueLang] : [], prof?.repertoire.languages ?? []);
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: prof?.supportLangs ?? [step.task.cueLang], cueLangs: cueLangs.length ? cueLangs : [step.task.cueLang], rng: this.rng.fork('reask'), slang: pl?.slang ?? 'recognition', events, cards: await repo.listCards(args.profileId) };
+    const t = await this.taskFor(tc, unit, step.task.facet, step.task.contextId);
+    return t ? { ...out, reask: { task: t } } : out;
   }
 
   /** "I was right" (UI_SPEC §3.3): void the event, re-grade from the earlier card as an override. */

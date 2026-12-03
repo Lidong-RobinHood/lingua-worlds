@@ -24,6 +24,10 @@ export interface RotationInput {
   /** the unit's V facet is active (register trap). */
   variantActive: boolean;
   rng: Rng;
+  /** §26.4: after a misconception the next two reviews use a context never shown before (when one exists). */
+  requireUnseen?: boolean;
+  /** §26.4 re-ask: never the context just answered (when the unit has another one). */
+  avoidId?: string;
 }
 
 export function isHeldOutFor(c: ContentContextRow, unitId: string): boolean {
@@ -39,6 +43,7 @@ export function rotateContext(i: RotationInput): ContentContextRow | null {
   const uid = i.unit.id;
   let pool = i.contexts.filter((c) => (i.purpose === 'practice' ? !isHeldOutFor(c, uid) : isHeldOutFor(c, uid)));
   if (pool.length === 0) return null;
+  if (i.avoidId && pool.some((c) => c.id !== i.avoidId)) pool = pool.filter((c) => c.id !== i.avoidId);
   const production = PRODUCTION.has(i.facet);
   if (production) pool = pool.filter((c) => c.register !== 'vulgar');
   if (i.slang !== 'on' && production) pool = pool.filter((c) => c.register !== 'slang');
@@ -54,7 +59,8 @@ export function rotateContext(i: RotationInput): ContentContextRow | null {
   const bySeen = [...i.seen].sort((a, b) => b.lastShownAt - a.lastShownAt);
   const recentIds: string[] = [];
   for (const s of bySeen) if (!recentIds.includes(s.contextId) && recentIds.length < ROTATION_RECENT_K) recentIds.push(s.contextId);
-  let cand = pool.filter((c) => !recentIds.includes(c.id));
+  const unseen = i.requireUnseen ? pool.filter((c) => !i.seen.some((s) => s.contextId === c.id)) : [];
+  let cand = unseen.length ? unseen : pool.filter((c) => !recentIds.includes(c.id));
   if (cand.length === 0) cand = pool;
   if (cand.length === 0) return null;
   if (production && i.variantActive && i.rng.next() < REGISTER_TRAP_PROB) {
