@@ -6,6 +6,7 @@ import { Home } from '../features/home/Home';
 import { Onboarding } from '../features/onboarding/Onboarding';
 import { SessionRunner } from '../features/session/SessionRunner';
 import { Placement } from '../features/placement/Placement';
+import { Progress } from '../features/progress/Progress';
 import { Settings } from '../features/settings/Settings';
 import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
 import { I18nContext, makeT } from '../state/i18n';
@@ -70,6 +71,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (!contentReady) screen = <p>{i18n.t('common.loading')}</p>;
   else if (head === 'session' && arg) screen = <SessionRunner key={arg === 'new' ? `new-${query.lang}` : arg} id={arg} query={query} />;
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
+  else if (head === 'progress') screen = <Progress />;
   else if (head === 'settings') screen = <Settings />;
   else if (head === 'about') screen = <About />;
   else screen = <Home />;

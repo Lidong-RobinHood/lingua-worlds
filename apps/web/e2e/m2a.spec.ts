@@ -125,3 +125,16 @@ test('E19 (M2a): owner profile → "Check my level" → JA answered correctly an
   await page.getByRole('button', { name: 'Skip' }).click();
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
 });
+
+test('Progress v1 (M2a): owner profile ja + fr → rulers with level ticks, "≈ N2 (B1–B2)" for JA reading, counters at 0, axe clean', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }, { id: 'fr', role: 'study', level: 'B1' }, { id: 'es', role: 'trial' }] });
+  await page.getByRole('button', { name: 'Progress' }).click();
+  const ja = page.getByTestId('progress-ja');
+  await ja.getByTestId('mastery').waitFor();
+  await expect(ja.getByRole('img', { name: 'Reading: ≈ N2 (B1–B2)' })).toBeVisible();
+  await expect(ja.getByTestId('ruler')).toHaveCount(5);
+  await expect(ja.getByText('Mastered: 0')).toBeVisible();
+  await expect(page.getByTestId('progress-fr').getByTestId('mastery')).toBeVisible();
+  await expect(page.getByTestId('progress-es')).toHaveCount(0); // trial packs stay out (ADR-0029)
+  await axe(page);
+});

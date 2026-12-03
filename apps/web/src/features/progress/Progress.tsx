@@ -1,0 +1,102 @@
+// UI_SPEC §3.11, Progress v1 (ROADMAP M2a): per study language, skill rulers on the 0–100 scale with the pack's
+// level ticks ("≈ N2 (B1–B2)"), and the honest-mastery counters (mastered, needs refresh beside it, mastered
+// for reading/listening, learning, speaking track). Same data in every world; no guilt copy, no red.
+import { useEffect, useState } from 'react';
+import { MODEL_SKILLS } from '@lw/core';
+import type { ModelSkill, ProgressSummary } from '@lw/core';
+import { Screen } from '../../ui/components/Screen';
+import { useI18n } from '../../state/i18n';
+import { useProfile } from '../../state/profile';
+import { useNav } from '../../state/router';
+import { useServices } from '../../state/services';
+
+interface LangProgress {
+  rulers: Record<ModelSkill, { position: number; label: string }>;
+  ticks: { position: number; label: string }[];
+  summary: ProgressSummary;
+}
+
+const pct = (x: number) => `${Math.max(0, Math.min(100, x))}%`;
+
+function Ruler({ name, position, label, ticks }: { name: string; position: number; label: string; ticks: LangProgress['ticks'] }) {
+  return (
+    <div className="ruler-row" data-testid="ruler">
+      <div className="row">
+        <span>{name}</span>
+        <strong>{label}</strong>
+      </div>
+      <div className="ruler" role="img" aria-label={`${name}: ${label}`}>
+        {ticks.map((tk) => (
+          <span key={tk.position} className="ruler-tick" style={{ left: pct(tk.position) }} title={tk.label} />
+        ))}
+        <span className="ruler-mark" style={{ left: pct(position) }} />
+      </div>
+    </div>
+  );
+}
+
+export function Progress() {
+  const s = useServices();
+  const { t } = useI18n();
+  const nav = useNav();
+  const { profile, langs } = useProfile();
+  const study = langs.filter((l) => l.enabled && l.role === 'study');
+  const [data, setData] = useState<Record<string, LangProgress>>({});
+  const studyKey = study.map((l) => l.lang).join(',');
+
+  useEffect(() => {
+    if (!profile) return;
+    let live = true;
+    void (async () => {
+      const out: Record<string, LangProgress> = {};
+      for (const l of study) {
+        const entry = s.packs.find((p) => p.pack.manifest.lang === l.lang);
+        if (entry) out[l.lang] = await s.runner.progress({ profileId: profile.id, lang: l.lang, manifest: entry.pack.manifest });
+      }
+      if (live) setData(out);
+    })();
+    return () => {
+      live = false;
+    };
+  }, [s, profile, studyKey]); // study is derived from studyKey
+
+  if (!profile) return null;
+  return (
+    <Screen title={t('progress.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+      {study.map((l) => {
+        const m = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest;
+        const d = data[l.lang];
+        return (
+          <section key={l.lang} className="stack" data-testid={`progress-${l.lang}`}>
+            <h2 lang={m?.bcp47}>{m?.displayName.native ?? l.lang}</h2>
+            {!d ? (
+              <p className="muted">{t('common.loading')}</p>
+            ) : (
+              <>
+                <div className="card stack">
+                  {MODEL_SKILLS.map((k) => (
+                    <Ruler key={k} name={t(`progress.skill.${k}`)} position={d.rulers[k].position} label={d.rulers[k].label} ticks={d.ticks} />
+                  ))}
+                  <p className="muted small">{t('progress.estimate')}</p>
+                </div>
+                <div className="card stack" data-testid="mastery">
+                  <p>
+                    {t('progress.mastered', { n: d.summary.productive.mastered })}
+                    {d.summary.productive.needsRefresh > 0 && <span className="muted"> · {t('progress.needsRefresh', { n: d.summary.productive.needsRefresh })}</span>}
+                  </p>
+                  <p>
+                    {t('progress.masteredReceptive', { n: d.summary.receptive.mastered })}
+                    {d.summary.receptive.needsRefresh > 0 && <span className="muted"> · {t('progress.needsRefresh', { n: d.summary.receptive.needsRefresh })}</span>}
+                  </p>
+                  <p>{t('progress.learning', { n: d.summary.learning })}</p>
+                  <p>{t('progress.speaking', { self: d.summary.spoken.selfChecked, verified: d.summary.spoken.verified })}</p>
+                  <p className="muted small">{t('progress.masteryHelp')}</p>
+                </div>
+              </>
+            )}
+          </section>
+        );
+      })}
+    </Screen>
+  );
+}

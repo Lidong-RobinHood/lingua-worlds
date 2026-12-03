@@ -56,3 +56,15 @@ Content note: some seed clozes blank more than half the sentence (ES 50/180, FR 
 **M2a — "Check my level" (ALGORITHMS §6.4a).** If your self-rating was off, you can now check your level in about 5 minutes. The last onboarding screen has a "Check my level, about 5 minutes" button, and Settings → each study language has a "Check my level" link. For writing and then reading, the app asks up to 6 items. It starts at an item you should get about half the time, then narrows in between the hardest item you got right and sure and the easiest one you missed. You can skip at any point. The result screen shows your new estimate next to the old one. These answers never schedule cards or count towards mastery. Simulated learners end within 4 points of their true level in at least 90 % of 200 runs, across the whole range of the Japanese, French and Spanish starter content.
 Needs your OK (ADR-0037): the spec's step-by-4 rule reached only about 37 % on that test. The app therefore uses the narrowing-in rule, counts "right but unsure" as a miss, and places you just below the easiest item if you miss everything (the spec kept your self-rating in that case).
 Also fixed: a rare Unicode input could make the Japanese answer normaliser give a different result when run twice. It now repeats its steps until the result is stable.
+
+**M2a — Progress screen v1 (UI_SPEC §3.11).** Home now has a "Progress" link. For each language you study, it shows five rulers: reading, listening, speaking, conversation and writing. Each ruler marks your estimated position on the 0–100 scale against the pack's level steps, labelled like "≈ N2 (B1–B2)" or "≈ B1". Below the rulers come the honest counters:
+- Mastered.
+- Mastered for reading/listening, for words you only need to understand.
+- "Needs refresh", shown beside a count when an item slipped once.
+- Learning.
+- Speaking as its own track ("self-checked" / "verified").
+
+Mastered follows the strict rule: recalled on two days at least a week apart, in different sentences, plus one use in a new sentence. Trial languages do not appear. To try it, tap Home → Progress.
+Not yet:
+- The uncertainty band and the "hours to the next level" estimate (they need the transfer profile, M4).
+- The other §3.11 panels (grammar map, vocabulary size, hours, error profile), which belong to later milestones.

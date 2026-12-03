@@ -67,3 +67,8 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .seg { background: none; border: 0; border-bottom: 1px dashed var(--c-line); padding: 0 1px; margin: 0; font: inherit; color: inherit; cursor: pointer; min-height: 32px; }
 .seg:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 1px; }
 .seg[aria-pressed='true'] { border-bottom: 2px solid var(--c-primary); }
+
+/* Progress rulers (UI_SPEC §3.11) */
+.ruler { position: relative; height: 10px; border-radius: var(--r-pill); background: var(--c-surface-2); border: var(--bw) solid var(--c-line); margin: var(--s-1) 0 var(--s-3); }
+.ruler-tick { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--c-text-muted); transform: translateX(-1px); }
+.ruler-mark { position: absolute; top: -5px; width: 18px; height: 18px; border-radius: 50%; background: var(--c-primary); border: 2px solid var(--c-surface); transform: translateX(-9px); }

@@ -56,6 +56,9 @@ export function Home() {
       title={t('home.greeting')}
       actions={
         <div className="row">
+          <button type="button" className="linkbtn" onClick={() => nav.go('/progress')}>
+            {t('home.progress')}
+          </button>
           <button type="button" className="linkbtn" onClick={() => nav.go('/about')}>
             {t('home.about')}
           </button>

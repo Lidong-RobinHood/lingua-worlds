@@ -21,6 +21,7 @@ import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
 import { MODEL_SKILLS, SKILL_OF, rulerFor, type ModelSkill } from '../engine/LearnerModel';
 import { nextProbe, type ProbeAnswer } from '../engine/MiniPlacement';
+import { progressSummary, rulerTicks, type ProgressSummary } from '../engine/ProgressSummary';
 import { buildLearnerModel, levelSeed } from '../engine/LearnerReplay';
 import { backlogPriority, backlogRatio, dailyNewBudget, nextGuardState, remainingNewToday, type GuardState } from '../engine/Workload';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
@@ -382,6 +383,18 @@ export class SeedRunner {
       out[s] = { theta, position, label: rulerFor(position, args.manifest.levels).label };
     }
     return out;
+  }
+
+  /** UI_SPEC §3.11 Progress v1: rulers (position, label, ticks) and the honest-mastery counters. */
+  async progress(args: { profileId: string; lang: string; manifest: PackManifestLite }): Promise<{
+    rulers: Record<ModelSkill, { theta: number; position: number; label: string }>;
+    ticks: { position: number; label: string }[];
+    summary: ProgressSummary;
+  }> {
+    const repo = await this.repos.lang(args.lang);
+    const [rulers, rows, events] = await Promise.all([this.levels(args), repo.listUnits(), repo.listEvents(args.profileId)]);
+    const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)) });
+    return { rulers, ticks: rulerTicks(args.manifest.levels), summary };
   }
 
   /** §6.4a next probe item for one global skill cell (ADR-0037); undefined = this skill is done. */

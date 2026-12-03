@@ -196,4 +196,23 @@ describe('SeedRunner on the ES fixture', () => {
     expect(after.written_production.position).toBeGreaterThan(before.written_production.position);
     expect(after.reading.label).toMatch(/^≈ /);
   });
+
+  it('Progress v1: rulers with ticks and counters; a fresh session leaves everything "learning", nothing mastered', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(10));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const manifest = { ...pack.manifest, levels: [{ label: 'A2', cefrApprox: 'A2', d0: 35 }, { label: 'A1', cefrApprox: 'A1', d0: 12 }] };
+    const empty = await r.progress({ profileId: 'p1', lang: LANG, manifest });
+    expect(empty.ticks.map((x) => x.label)).toEqual(['≈ A1', '≈ A2']);
+    expect(empty.summary).toEqual({ productive: { mastered: 0, needsRefresh: 0 }, receptive: { mastered: 0, needsRefresh: 0 }, learning: 0, spoken: { selfChecked: 0, verified: 0 } });
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'sp', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const after = await r.progress({ profileId: 'p1', lang: LANG, manifest });
+    expect(after.summary.learning).toBe(new Set(steps.map((s) => s.task.unitId)).size);
+    expect(after.summary.productive.mastered + after.summary.receptive.mastered).toBe(0);
+    expect(after.rulers.reading.label).toMatch(/≈ A1|< /);
+  });
 });
