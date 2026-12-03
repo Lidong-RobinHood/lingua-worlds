@@ -380,5 +380,7 @@ export interface CaptureRow {
   source: 'reader' | 'watch' | 'conversation' | 'episode' | 'manual';
   sourceRef?: string;
   note?: string;
+  /** M3: the sentence the word was captured from (becomes the user unit's first context, UI_SPEC §3.10). */
+  context?: string;
   status: 'inbox' | 'added' | 'dismissed';
 }

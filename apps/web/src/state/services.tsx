@@ -1,6 +1,6 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
 import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
 
@@ -33,6 +33,8 @@ export interface Services {
   /** §12 commute episodes (M2b). */
   commute: CommuteService;
   episodePlayer: EpisodePlayer;
+  /** M3 reader, capture inbox, dictation evidence (UI_SPEC §3.5, §3.6, §3.10). */
+  reader: ReaderService;
   backup: BackupService;
   packs: PackEntry[];
   catalogs: Record<string, Record<MessageKey, string>>;

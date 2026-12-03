@@ -72,3 +72,7 @@ export * from './config/providers.config';
 export * from './prompts';
 export * from './ai';
 export type * from './ports/providerKinds';
+export * from './reader/ReaderText';
+export * from './reader/Lookup';
+export * from './reader/Dictation';
+export * from './reader/ReaderService';

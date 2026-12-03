@@ -111,6 +111,8 @@ export interface LangRepo {
   listWritings(profileId: string): Promise<WritingRow[]>;
   putConversation(row: ConversationRow): Promise<void>;
   putUserUnit(row: UserUnitRow): Promise<void>;
+  /** M3: the capture inbox lists captured user units (existing `userUnits` store, index profileId). */
+  listUserUnits(profileId: string): Promise<UserUnitRow[]>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;
   loadUserTables(tables: Record<string, unknown[]>): Promise<void>;

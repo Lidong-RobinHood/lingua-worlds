@@ -1,3 +1,4 @@
+import { readerDe } from './reader';
 import { aiDe } from './ai';
 import type { MessageKey } from './en';
 
@@ -319,4 +320,6 @@ export const de: Record<MessageKey, string> = {
   "errorCat.SP": "Aussprache",
   "errorCat.ACC": "Akzente und Zeichen",
   "errorCat.INT": "Verwechslungen mit einer anderen Sprache",
+  // M3 reader, capture inbox, listening, dictation, shadowing
+  ...readerDe,
 };

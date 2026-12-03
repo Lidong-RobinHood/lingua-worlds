@@ -36,14 +36,14 @@ function blocks(file) {
   return res;
 }
 
-const ai = blocks('ai.ts');
-const merge = (...maps) => new Map(maps.flatMap((m) => [...m]));
-const catalogs = {
-  en: merge(ai.aiEn, blocks('en.ts').en),
-  de: merge(ai.aiDe, blocks('de.ts').de),
-  zh: merge(ai.aiZh, blocks('zh.ts').zh),
-};
-
+// Every `export const xxEn|xxDe|xxZh` (spread-in parts like ai.ts, reader.ts) and `en|de|zh` block counts.
+const catalogs = { en: new Map(), de: new Map(), zh: new Map() };
+for (const f of readdirSync(I18N).filter((n) => n.endsWith('.ts') && n !== 'index.ts')) {
+  for (const [name, map] of Object.entries(blocks(f))) {
+    const lang = (/^(en|de|zh)$/.exec(name) ?? /(En|De|Zh)$/.exec(name))?.[1]?.toLowerCase();
+    if (lang) for (const [k, v] of map) catalogs[lang].set(k, v);
+  }
+}
 const errors = unparsed.map((l) => `entry not on one line (cannot check): ${l}`);
 const ph = (s) => new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
 const en = catalogs.en;

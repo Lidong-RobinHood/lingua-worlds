@@ -223,3 +223,19 @@ Still open: the "Speak" entry in study-session spoken items. That screen belongs
 
 - Next 3 tasks: your decisions on ADR-0043; first device builds and the native on-device checklist (`docs/mobile.md`); after M2b, the native background-audio episode player if the device check needs it.
 - Open questions: the app id (it cannot change later); whether the 99 USD/year Apple programme for TestFlight is worth it, or the free 7-day installs are enough.
+
+**M3 — Reader with tap-lookup, coverage badge and word inbox (UI_SPEC §3.5, §3.10, TEST_PLAN E8; ADR-0042).** Home now has a "Read & listen" link. It lists the texts of your study language: the natural-speed passages, culture lines and scenes, then the example sentences (sentences kept back for checks are never shown). Each text shows a badge such as "≈ 72 % known · challenging". It is worked out from your own study items as they stand today, and it rises as your reviews get stronger.
+- Open a text and tap any word. A sheet shows the meaning from the language's own study items (also the reading for Japanese and the IPA for French when the item has one). For a different form of the word, for example "abiertas", the sheet shows the base form ("abierto"). A word that is not in the list yet says so plainly; the app never makes up a meaning. "+ Keep in inbox" keeps the word with its sentence.
+- The toolbar has text size, "Listen" and "Show translation". Culture lines have a small ✦ marker that opens the culture note.
+- Furigana and French liaison marks are prepared as a pack option, but switched off: they need the build-time word data, which is not there yet.
+- **Word inbox** (Home → "Word inbox"): "Add to my words" turns a kept word into one of your own study words, with its sentence as the first example. It is labelled "learning · 1 of 3 example sentences" until it has three. "Let it go" removes it from the inbox. Own words are not yet scheduled for review; that is the next step.
+
+To try it: Home → "Read & listen" → a text → tap a word → "+ Keep in inbox" → Home → "Word inbox".
+
+**M3 — Listening, dictation and shadowing (UI_SPEC §3.6; ADR-0042).** A text with audio has three practice buttons under it:
+- **Listening:** play at 0.75×, 1× or 1.25×. The text appears only after the first listen (or right away if this device cannot play the audio), then the translation.
+- **Dictation:** type what you hear, then "Check". You see which words were right, missing or extra, and a short list such as "Accents and marks" or "Word boundaries". It counts as light listening practice for the sentence's study items. It never changes your review schedule and never counts towards mastery.
+- **Shadowing:** play the model (normal or slow), record yourself, play yours, then choose "Matched" or "Not yet". The recording stays on your phone, is not kept and is never sent. Nothing judges your pronunciation automatically.
+Not yet: loop and A–B repeat, the pitch overlay, dictionaries.
+
+**Dictionaries (ROADMAP M3 item 4): blocked.** The build machine's network refused the dictionary sites (JMdict at EDRDG, Wiktextract at kaikki.org, Lexique), so nothing was downloaded and no licence rows were added. The lookup already has its slot for a dictionary, with a credit line under each entry. It is tested with a small self-written sample. New browser test `m3-reader.spec.ts` (Spanish): E8, listening/dictation/shadowing, and E12 (accessibility of the new screens in light, dark, reduced motion and high contrast).

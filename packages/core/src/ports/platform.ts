@@ -95,10 +95,17 @@ export interface PackStore {
 }
 
 /** Plays one pre-rendered pack clip at a time (a single media element: iOS plays only after a tap). */
+/** M3 listening/shadowing (UI_SPEC §3.6): speed 0.75–1.25× (pitch kept where the platform can) and an end callback. */
+export interface PlayOpts {
+  rate?: number;
+  onEnded?(): void;
+}
 export interface ClipPlayer {
   has(lang: string, clipHash: string): boolean;
   /** Resolves false when the clip is missing or the platform refused to play. */
-  play(lang: string, clipHash: string): Promise<boolean>;
+  play(lang: string, clipHash: string, opts?: PlayOpts): Promise<boolean>;
+  /** Plays a local recording (shadowing self-compare); absent where the platform cannot. Nothing is stored. */
+  playBlob?(blob: BlobLike, opts?: PlayOpts): Promise<boolean>;
   stop(): void;
   /** Playable URL of a bundled clip (the episode playlist uses it). */
   url(lang: string, clipHash: string): string | undefined;

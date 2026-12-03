@@ -97,6 +97,8 @@ export function Home() {
       actions={
         <div className="row">
           <button type="button" className="linkbtn" onClick={() => nav.go('/write')}>{t('home.writeTalk')}</button>
+          <button type="button" className="linkbtn" onClick={() => nav.go('/read')}>{t('home.readListen')}</button>
+          <button type="button" className="linkbtn" onClick={() => nav.go('/capture')}>{t('home.capture')}</button>
           <button type="button" className="linkbtn" onClick={() => nav.go('/progress')}>
             {t('home.progress')}
           </button>

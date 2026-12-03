@@ -153,6 +153,8 @@ export const COVERAGE_BANDS = { comfort: 0.98, standard: 0.95, intensive: 0.9 } 
 /** ALGORITHMS §7: a grammar point counts as known at K ≥ 0.6; the band uses min(lexical, grammar + 0.05). */
 export const COVERAGE_GRAMMAR_K = 0.6;
 export const COVERAGE_GRAMMAR_SLACK = 0.05;
+/** TEST_PLAN E8 (M3, ADR-0042): a captured word stays "learning" until it has this many example sentences. */
+export const CAPTURE_LEARNING_CONTEXTS = 3;
 /** ALGORITHMS §13: error-cloze sources, focus window / top-N, recurrence threshold (pieces > 3), feedback cap per piece. */
 export const ERROR_CLOZE_SOURCES: readonly string[] = ['writing', 'conversation', 'speaking'];
 export const ERROR_FOCUS_WINDOW_DAYS = 28;

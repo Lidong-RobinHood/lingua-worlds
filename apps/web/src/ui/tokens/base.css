@@ -86,3 +86,12 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .recap-list { list-style: none; padding: 0; margin: 0; }
 .recap-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) 0; border-bottom: var(--bw) solid var(--c-line); }
 .err { text-decoration: underline wavy var(--c-retry); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+/* M3 reader, lookup sheet, capture inbox (UI_SPEC §3.5, §3.10) */
+.plain { list-style: none; padding: 0; margin: 0; }
+.reader-item { display: block; text-align: left; width: 100%; font: inherit; color: inherit; cursor: pointer; }
+.reader-preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.reader-text { line-height: 1.9; hyphens: auto; }
+.reader-text ruby rt { font-size: 0.55em; user-select: none; }
+.note-marker { min-width: 44px; min-height: 44px; border: var(--bw) solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface-2); color: var(--c-text); font: inherit; cursor: pointer; }
+.sheet { position: sticky; bottom: var(--s-2); z-index: 20; box-shadow: var(--e-3); }
+ins { text-decoration: none; }
