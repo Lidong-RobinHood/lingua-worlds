@@ -98,6 +98,8 @@ export function pilotChecks(id, dir, read) {
   // loudness-normalised clip (CommuteService; ADR-0045), so a drill = such a context
   const [lo, hi] = PILOT.loudness;
   const drills = contexts.filter((c) => !c.heldOut && c.audio?.clipHash && audio[c.audio.clipHash] && audio[c.audio.clipHash].loudness >= lo && audio[c.audio.clipHash].loudness <= hi);
+  const loud = Object.entries(audio).filter(([, r]) => !(r.loudness >= lo && r.loudness <= hi));
+  check(`audio: every rendered clip is loudness-normalised (${(lo + hi) / 2} ± 1 LUFS)`, loud.length === 0, loud.length ? `${loud.length} of ${Object.keys(audio).length} outside, e.g. ${loud[0][0]} at ${loud[0][1].loudness}` : `${Object.keys(audio).length} clips`);
   check(`commute: ≥ ${PILOT.drills} drill sources (practice contexts with a clip at ${(lo + hi) / 2} ± 1 LUFS)`, drills.length >= PILOT.drills, `${drills.length}`);
 
   // ---- story season (§7 matrix: 8 chapters, chapter 1 playable incl. audio episode)

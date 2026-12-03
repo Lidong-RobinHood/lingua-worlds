@@ -66,10 +66,24 @@ def post(wav: Path, out: Path) -> tuple[int, float]:
     m = json.loads(probe[probe.rindex("{"): probe.rindex("}") + 1])
     ln = f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
     run(["ffmpeg", "-hide_banner", "-nostdin", "-y", "-i", str(trimmed), "-af", f"{ln},aresample=48000", "-ac", "1", "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", str(out)])
+    integrated = measure(out)
+    # linear loudnorm cannot add gain past the true-peak ceiling: peaky clips came out at -18…-25 LUFS (seen on es
+    # Kokoro clips). Then apply the missing gain and a peak limiter instead, and correct once more if still off.
+    db = -16 - float(m["input_i"])
+    for attempt in range(2):
+        if abs(integrated + 16) <= 0.7:
+            break
+        if attempt:
+            db += -16 - integrated
+        run(["ffmpeg", "-hide_banner", "-nostdin", "-y", "-i", str(trimmed), "-af", f"volume={db:.2f}dB,alimiter=limit=0.84:attack=5:release=50:level=false,aresample=48000", "-ac", "1", "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", str(out)])
+        integrated = measure(out)
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)]).stdout.strip())
-    lufs = run(["ffmpeg", "-hide_banner", "-i", str(out), "-af", "ebur128", "-f", "null", "-"]).stderr
-    integrated = float(lufs[lufs.rindex("I:"):].split()[1])
     return round(dur * 1000), integrated
+
+
+def measure(out: Path) -> float:
+    lufs = run(["ffmpeg", "-hide_banner", "-i", str(out), "-af", "ebur128", "-f", "null", "-"]).stderr
+    return float(lufs[lufs.rindex("I:"):].split()[1])
 
 
 def main():
