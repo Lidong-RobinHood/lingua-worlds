@@ -38,6 +38,14 @@ describe('splitAnswer', () => {
     ];
     expect(splitAnswer('abcdef', seg)).toEqual({ pieces: ['ab', 'cdef'], join: '' });
   });
+  it('spaced text with a segmenter that splits inside a word (elision) keeps space-joined pieces whole', () => {
+    const seg = (): WordSegment[] => [
+      { text: "l'", start: 0, end: 2 },
+      { text: 'eau', start: 2, end: 5 },
+      { text: 'froide', start: 6, end: 12 },
+    ];
+    expect(splitAnswer("l'eau froide", seg)).toEqual({ pieces: ["l'eau", 'froide'], join: ' ' });
+  });
 });
 
 describe('buildPieces', () => {

@@ -13,6 +13,10 @@
 ## Software
 The app is built with open-source software, each under its own licence: React and React DOM (MIT), Dexie.js (Apache-2.0), ts-fsrs (MIT), Zod (MIT), Workbox and workbox-window (MIT), Vite and vite-plugin-pwa (MIT, build only).
 
+## Dictionaries and word data
+- **UniDic** 2.1.2 by the UniDic Consortium (BSD licence, `assets/LICENSES/unidic-bsd.txt`) — the Japanese reader's word boundaries and kana readings come from UniDic at build time (run with fugashi, MIT); the dictionary itself is not shipped.
+- The reader's word lists ("From this language's word list") are our own: the project curriculum lexicon plus glosses drafted with AI assistance for the words of the reader texts (CC BY 4.0, "AI-drafted, unreviewed").
+
 ## Content
 The recorded sentence audio files are not covered by the code's MIT licence: they may only be reused under the voice terms above.
 
