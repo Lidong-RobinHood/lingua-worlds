@@ -1,5 +1,5 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { BackupService, CommuteService, PlacementService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
+import { BackupService, CommuteService, PlacementService, ReaderService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
 import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
 import { GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebSpeechSTT } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
@@ -102,6 +102,7 @@ export function compose(p: PlatformDeps): Services {
     placement: new PlacementService(p.repos, runner, p.clock, p.rng),
     commute: new CommuteService(p.repos, sched, p.clock, p.rng),
     episodePlayer: p.episodePlayer,
+    reader: new ReaderService(p.repos, sched, p.clock, p.rng, () => runner.deviceId()),
     backup: new BackupService(p.repos, sched, p.sha, p.clock, __APP_VERSION__),
     packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
     catalogs: CATALOGS,

@@ -1,3 +1,4 @@
+import { readerZh } from './reader';
 import { aiZh } from './ai';
 import type { MessageKey } from './en';
 
@@ -319,4 +320,6 @@ export const zh: Record<MessageKey, string> = {
   "errorCat.SP": "发音",
   "errorCat.ACC": "重音符号和标记",
   "errorCat.INT": "与其他语言混淆",
+  // M3 reader, capture inbox, listening, dictation, shadowing
+  ...readerZh,
 };

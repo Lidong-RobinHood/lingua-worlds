@@ -16,6 +16,12 @@ import { PracticeList } from '../features/write/WriteList';
 import { WritingCoach } from '../features/write/WritingCoach';
 import { Conversation } from '../features/talk/Conversation';
 import { SttCheck } from '../features/speech/SttCheck';
+import { ReaderList } from '../features/reader/ReaderList';
+import { Reader } from '../features/reader/Reader';
+import { CaptureInbox } from '../features/capture/CaptureInbox';
+import { Listening } from '../features/listen/Listening';
+import { Dictation } from '../features/listen/Dictation';
+import { Shadowing } from '../features/listen/Shadowing';
 import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
 import { I18nContext, makeT } from '../state/i18n';
 import { ProfileContext, useProfileLoader } from '../state/profile';
@@ -91,6 +97,14 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'settings' && arg === 'netlog') screen = <NetworkLog />;
   else if (head === 'settings') screen = <Settings />;
   else if (head === 'about') screen = <About />;
+  // M3 (UI_SPEC §3.5, §3.6, §3.10): reader, capture inbox, listening, dictation, shadowing
+  else if (head === 'read' && arg) screen = <Reader key={`${arg}-${query.lang}`} textId={decodeURIComponent(arg)} query={query} />;
+  else if (head === 'read') screen = <ReaderList key={query.lang ?? ''} query={query} />;
+  else if (head === 'capture') screen = <CaptureInbox />;
+  else if ((head === 'listen' || head === 'dictation' || head === 'shadow') && arg) {
+    const P = head === 'listen' ? Listening : head === 'dictation' ? Dictation : Shadowing;
+    screen = <P key={`${head}-${arg}`} textId={decodeURIComponent(arg)} query={query} />;
+  }
   else screen = <Home />;
 
   return (
