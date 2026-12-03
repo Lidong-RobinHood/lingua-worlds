@@ -82,6 +82,7 @@ export const zh: Record<MessageKey, string> = {
   'session.seeYou': '约 {n} 天后再见',
   'session.seeYouSoon': '很快再见',
   'session.next': '下一个',
+  'session.listen': '听一听',
   'session.empty': '这门语言现在没有要练习的内容。',
   'session.endTitle': '做得好',
   'session.endSummary': '{r} 次回忆，{n} 个新内容',

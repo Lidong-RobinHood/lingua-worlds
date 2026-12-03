@@ -22,7 +22,8 @@
     "test:coverage": "vitest run --project unit --coverage",
     "e2e": "pnpm --filter @lw/web e2e",
     "check:licences": "node tools/scripts/check-licences.mjs",
-    "check:packs": "node tools/scripts/check-packs.mjs"
+    "check:packs": "node tools/scripts/check-packs.mjs",
+    "audio:render": "node tools/scripts/audio-render.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

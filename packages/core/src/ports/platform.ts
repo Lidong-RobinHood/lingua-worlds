@@ -92,6 +92,14 @@ export interface PackStore {
   getAudio(lang: string, clipHash: string): Promise<BlobLike | null>;
 }
 
+/** Plays one pre-rendered pack clip at a time (a single media element: iOS plays only after a tap). */
+export interface ClipPlayer {
+  has(lang: string, clipHash: string): boolean;
+  /** Resolves false when the clip is missing or the platform refused to play. */
+  play(lang: string, clipHash: string): Promise<boolean>;
+  stop(): void;
+}
+
 export interface EpisodeChapterAction {
   action: 'next' | 'previous';
   chapterIndex: number;

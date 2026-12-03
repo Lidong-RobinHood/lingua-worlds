@@ -82,6 +82,7 @@ export const de: Record<MessageKey, string> = {
   'session.seeYou': 'bis in ~{n} Tagen',
   'session.seeYouSoon': 'bis bald wieder',
   'session.next': 'Weiter',
+  'session.listen': 'Anhören',
   'session.empty': 'In dieser Sprache gibt es gerade nichts zu üben.',
   'session.endTitle': 'Gut gemacht',
   'session.endSummary': '{r} Abrufe, {n} neu',

@@ -199,6 +199,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             <strong>{ok ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
           </p>
           <Sentence pack={pack} task={step.task} reveal />
+          {step.task.clipHash && s.clips.has(pack.manifest.lang, step.task.clipHash) && (
+            <button type="button" className="btn" data-testid="listen" onClick={() => void s.clips.play(pack.manifest.lang, step.task.clipHash!)}>
+              ▶ {t('session.listen')}
+            </button>
+          )}
           <p lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang}>{t('session.answerWas', { a: step.task.expected.join(' · ') })}</p>
           {!ok && result.event.misconception && <p>{t('session.youWrote', { x: typed, y: result.expected })}</p>}
           {step.task.cue && (
@@ -220,6 +225,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
           className="btn btn-primary btn-wide bottom"
           autoFocus
           onClick={() => {
+            s.clips.stop();
             setI(i + 1);
             void enter(steps, i + 1);
           }}

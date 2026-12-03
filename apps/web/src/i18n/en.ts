@@ -81,6 +81,7 @@ export const en = {
   'session.seeYou': 'see you in ~{n} days',
   'session.seeYouSoon': 'see you again soon',
   'session.next': 'Next',
+  'session.listen': 'Listen',
   'session.empty': 'Nothing to practise in this language right now.',
   'session.endTitle': 'Nice work',
   'session.endSummary': '{r} retrievals, {n} new',

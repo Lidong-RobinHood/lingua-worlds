@@ -57,6 +57,11 @@ describe('contexts and tasks', () => {
     expect(w).toMatchObject({ taskType: 'seed-cloze', blank: [3, 12], expected: ['livraison'], cueLang: 'de', checkWith: 'pack', unreviewed: true });
     const r = buildRecallTask(units[2]!, 'R', ctx('a'), ['en']);
     expect(r).toMatchObject({ taskType: 'seed-meaning', highlight: [3, 12], expected: ['delivery', 'shipment'], checkWith: 'gloss' });
+    expect(r.clipHash).toBeUndefined();
+  });
+  it('carries the context clip when the context has rendered audio', () => {
+    const t = buildRecallTask(units[1]!, 'W', { ...ctx('a'), audio: { clipHash: 'abc', durMs: 1200 } }, ['en']);
+    expect(t.clipHash).toBe('abc');
   });
 });
 

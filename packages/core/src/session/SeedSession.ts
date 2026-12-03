@@ -115,13 +115,15 @@ export interface RecallTask {
   /** 'pack' = pack AnswerChecker (TL answer); 'gloss' = generic support-language normaliser. */
   checkWith: 'pack' | 'gloss';
   unreviewed: boolean;
+  /** Pre-rendered clip of the whole TL sentence (played after the answer: it contains the target). */
+  clipHash?: string;
 }
 
 /** W facet → typed cloze of the target span; R facet → meaning recall in the first support language. */
 export function buildRecallTask(u: SeedUnit, facet: FacetCode, ctx: ContentContextRow, supportLangs: string[]): RecallTask {
   const span = (ctx.json as { targetSpan?: [number, number] } | null)?.targetSpan ?? [0, ctx.text.length];
   const cueLang = supportLangs.find((l) => ctx.gloss[l]) ?? Object.keys(ctx.gloss)[0] ?? '';
-  const base = { unitId: u.id, facet, contextId: ctx.id, text: ctx.text, cue: ctx.gloss[cueLang] ?? '', cueLang, situation: ctx.situation, unreviewed: ctx.review !== 'approved' };
+  const base = { unitId: u.id, facet, contextId: ctx.id, text: ctx.text, cue: ctx.gloss[cueLang] ?? '', cueLang, situation: ctx.situation, unreviewed: ctx.review !== 'approved', ...(ctx.audio ? { clipHash: ctx.audio.clipHash } : {}) };
   if (facet === 'W') return { ...base, taskType: 'seed-cloze', blank: span, expected: [ctx.text.slice(span[0], span[1])], checkWith: 'pack' };
   const glossLang = supportLangs.find((l) => u.glosses?.[l]) ?? cueLang;
   return { ...base, taskType: 'seed-meaning', highlight: span, expected: glossAlternatives(u.glosses?.[glossLang] ?? ''), checkWith: 'gloss' };
