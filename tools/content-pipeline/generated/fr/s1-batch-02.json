@@ -1,0 +1,2025 @@
+{
+ "promptVersion": "contexts@1",
+ "units": [
+  {
+   "unitId": "fr.gram.PT01",
+   "contexts": [
+    {
+     "text": "Le fournisseur m'a écrit : les palettes sont arrivées hier soir à l'entrepôt.",
+     "register": "casual",
+     "situation": "supplier email",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      40,
+      53
+     ],
+     "gloss": {
+      "en": "The supplier wrote to me: the pallets arrived at the warehouse last night.",
+      "de": "Der Lieferant hat mir geschrieben: Die Paletten sind gestern Abend im Lager angekommen.",
+      "zh": "供应商给我写信说：托盘昨晚已经到达仓库了。"
+     }
+    },
+    {
+     "text": "Lors du contrôle qualité, nous nous sommes aperçus d'un défaut sur deux lots.",
+     "register": "formal",
+     "situation": "quality meeting",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      26,
+      50
+     ],
+     "gloss": {
+      "en": "During the quality check, we noticed a defect in two batches.",
+      "de": "Bei der Qualitätskontrolle haben wir einen Mangel an zwei Chargen bemerkt.",
+      "zh": "在质量检查中，我们发现两个批次有缺陷。"
+     }
+    },
+    {
+     "text": "Pour info, Claire est rentrée de vacances hier et elle est passée au bureau ce matin.",
+     "register": "neutral",
+     "situation": "office small talk",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      18,
+      65
+     ],
+     "gloss": {
+      "en": "FYI, Claire got back from holiday yesterday and she came by the office this morning.",
+      "de": "Zur Info: Claire ist gestern aus dem Urlaub zurückgekommen und heute Morgen im Büro vorbeigekommen.",
+      "zh": "告诉大家一下，克莱尔昨天休假回来了，今天早上她来过办公室。"
+     }
+    },
+    {
+     "text": "Hier soir, on est allés au petit restaurant du quartier et on s'est régalés.",
+     "register": "casual",
+     "situation": "restaurant",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      75
+     ],
+     "gloss": {
+      "en": "Last night we went to the little restaurant in the neighbourhood and had a wonderful meal.",
+      "de": "Gestern Abend sind wir in das kleine Restaurant im Viertel gegangen und haben richtig geschlemmt.",
+      "zh": "昨晚我们去了街区的小餐馆，吃得非常开心。"
+     }
+    },
+    {
+     "text": "Samedi, de nombreux consommateurs se sont rendus dans les magasins dès l'ouverture des soldes.",
+     "register": "formal",
+     "situation": "shopping",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      34,
+      48
+     ],
+     "gloss": {
+      "en": "On Saturday, many consumers went to the shops as soon as the sales opened.",
+      "de": "Am Samstag sind zahlreiche Verbraucher gleich zum Beginn des Schlussverkaufs in die Geschäfte gegangen.",
+      "zh": "周六，打折季一开始，众多消费者就涌向了商店。"
+     }
+    },
+    {
+     "text": "La neige est tombée toute la nuit, et les températures sont descendues sous zéro.",
+     "register": "neutral",
+     "situation": "weather and seasons",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      9,
+      70
+     ],
+     "gloss": {
+      "en": "Snow fell all night, and temperatures dropped below zero.",
+      "de": "Der Schnee ist die ganze Nacht gefallen, und die Temperaturen sind unter null gesunken.",
+      "zh": "雪下了一整夜，气温降到了零度以下。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.PV01",
+   "contexts": [
+    {
+     "text": "Le chiffre d'affaires de notre filiale au Mexique a augmenté, alors que la croissance ralentit en Allemagne.",
+     "register": "formal",
+     "situation": "news about the economy",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      39,
+      107
+     ],
+     "gloss": {
+      "en": "Turnover at our subsidiary in Mexico has risen, while growth is slowing in Germany.",
+      "de": "Der Umsatz unserer Tochtergesellschaft in Mexiko ist gestiegen, während sich das Wachstum in Deutschland verlangsamt.",
+      "zh": "我们墨西哥子公司的营业额增长了，而德国的增长却在放缓。"
+     }
+    },
+    {
+     "text": "Pour le week-end, nous sommes partis en famille à Marseille, chez mon oncle.",
+     "register": "neutral",
+     "situation": "family weekend",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      48,
+      59
+     ],
+     "gloss": {
+      "en": "For the weekend, we went as a family to Marseille, to my uncle's.",
+      "de": "Übers Wochenende sind wir mit der Familie nach Marseille zu meinem Onkel gefahren.",
+      "zh": "周末我们全家去了马赛，住在我叔叔家。"
+     }
+    },
+    {
+     "text": "Tu as vu ? Léa part travailler aux États-Unis en septembre !",
+     "register": "casual",
+     "situation": "friend chat",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      31,
+      45
+     ],
+     "gloss": {
+      "en": "Did you see? Léa is going to work in the United States in September!",
+      "de": "Hast du gesehen? Léa geht im September zum Arbeiten in die USA!",
+      "zh": "你看到了吗？莉亚九月要去美国工作了！"
+     }
+    },
+    {
+     "text": "Je voudrais un rendez-vous avant le 10, car je pars au Maroc pour trois semaines.",
+     "register": "formal",
+     "situation": "doctor appointment booking",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      52,
+      60
+     ],
+     "gloss": {
+      "en": "I would like an appointment before the 10th, because I'm going to Morocco for three weeks.",
+      "de": "Ich hätte gern einen Termin vor dem 10., denn ich fahre für drei Wochen nach Marokko.",
+      "zh": "我想在10号之前预约，因为我要去摩洛哥三个星期。"
+     }
+    },
+    {
+     "text": "Produit fabriqué en Espagne et livré à Toulouse en trois jours : je suis très satisfait.",
+     "register": "neutral",
+     "situation": "online review of a product",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      17,
+      47
+     ],
+     "gloss": {
+      "en": "Product made in Spain and delivered to Toulouse in three days: I'm very satisfied.",
+      "de": "Produkt in Spanien hergestellt und in drei Tagen nach Toulouse geliefert: Ich bin sehr zufrieden.",
+      "zh": "产品在西班牙制造，三天就送到了图卢兹：我非常满意。"
+     }
+    },
+    {
+     "text": "Salut, le conteneur est bloqué à la douane au Havre, donc la livraison en Suisse aura du retard.",
+     "register": "casual",
+     "situation": "logistics update",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      43,
+      80
+     ],
+     "gloss": {
+      "en": "Hi, the container is stuck at customs in Le Havre, so the delivery to Switzerland will be late.",
+      "de": "Hallo, der Container hängt in Le Havre beim Zoll fest, deshalb verspätet sich die Lieferung in die Schweiz.",
+      "zh": "你好，集装箱在勒阿弗尔被海关扣住了，所以发往瑞士的货会延误。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.CD01",
+   "contexts": [
+    {
+     "text": "Plusieurs clients mécontents souhaiteraient être remboursés, selon l'association de consommateurs.",
+     "register": "neutral",
+     "situation": "customer complaint",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      29,
+      43
+     ],
+     "gloss": {
+      "en": "Several unhappy customers would like to be refunded, according to the consumer association.",
+      "de": "Mehrere unzufriedene Kunden möchten laut dem Verbraucherverband ihr Geld zurück.",
+      "zh": "据消费者协会称，几位不满的顾客希望获得退款。"
+     }
+    },
+    {
+     "text": "Tu pourrais apporter ta guitare samedi ? Ça ferait plaisir à tout le club.",
+     "register": "casual",
+     "situation": "hobby club",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      50
+     ],
+     "gloss": {
+      "en": "Could you bring your guitar on Saturday? The whole club would love it.",
+      "de": "Könntest du am Samstag deine Gitarre mitbringen? Das würde den ganzen Verein freuen.",
+      "zh": "你周六能带上吉他吗？全俱乐部的人都会很高兴的。"
+     }
+    },
+    {
+     "text": "Nous aimerions recevoir votre devis d'ici vendredi afin de pouvoir lancer la commande.",
+     "register": "formal",
+     "situation": "supplier email",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      5,
+      14
+     ],
+     "gloss": {
+      "en": "We would like to receive your quote by Friday so that we can place the order.",
+      "de": "Wir würden Ihr Angebot gern bis Freitag erhalten, um die Bestellung auslösen zu können.",
+      "zh": "我们希望在周五前收到您的报价，以便下单。"
+     }
+    },
+    {
+     "text": "D'après l'audit, il faudrait revoir les critères de contrôle qualité avant la prochaine production.",
+     "register": "neutral",
+     "situation": "quality meeting",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      20,
+      28
+     ],
+     "gloss": {
+      "en": "According to the audit, the quality control criteria should be reviewed before the next production run.",
+      "de": "Laut dem Audit müsste man die Kriterien der Qualitätskontrolle vor der nächsten Produktion überarbeiten.",
+      "zh": "根据审核结果，下一次生产前应该重新审视质量控制标准。"
+     }
+    },
+    {
+     "text": "À la pause café, Julien rêvait tout haut : il achèterait bien une maison à la campagne.",
+     "register": "casual",
+     "situation": "office small talk",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      46,
+      56
+     ],
+     "gloss": {
+      "en": "At the coffee break, Julien was daydreaming out loud: he would happily buy a house in the country.",
+      "de": "In der Kaffeepause träumte Julien laut: Er würde gern ein Haus auf dem Land kaufen.",
+      "zh": "喝咖啡休息时，朱利安大声幻想：他很想在乡下买栋房子。"
+     }
+    },
+    {
+     "text": "Le nouveau restaurant du centre-ville ouvrirait ses portes en mars, selon la mairie.",
+     "register": "formal",
+     "situation": "restaurant",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      38,
+      47
+     ],
+     "gloss": {
+      "en": "The new restaurant in the town centre is said to be opening in March, according to the town hall.",
+      "de": "Das neue Restaurant in der Innenstadt soll laut Rathaus im März eröffnen.",
+      "zh": "据市政府消息，市中心的新餐厅可能会在三月开业。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.PT09",
+   "contexts": [
+    {
+     "text": "Je viens de passer la commande, tu vas recevoir la confirmation dans une minute.",
+     "register": "casual",
+     "situation": "purchase order call",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      47
+     ],
+     "gloss": {
+      "en": "I've just placed the order, you're going to get the confirmation in a minute.",
+      "de": "Ich habe gerade die Bestellung aufgegeben, du bekommst gleich die Bestätigung.",
+      "zh": "我刚下了订单，你马上就会收到确认。"
+     }
+    },
+    {
+     "text": "Nous venons de valider le planning : la fabrication du nouveau lot va commencer lundi.",
+     "register": "formal",
+     "situation": "production planning",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      5,
+      79
+     ],
+     "gloss": {
+      "en": "We have just approved the schedule: production of the new batch will start on Monday.",
+      "de": "Wir haben soeben den Zeitplan freigegeben: Die Fertigung der neuen Charge beginnt am Montag.",
+      "zh": "我们刚刚批准了计划：新批次的生产将于周一开始。"
+     }
+    },
+    {
+     "text": "La banque centrale vient d'annoncer une baisse des taux, et les marchés vont sans doute réagir.",
+     "register": "neutral",
+     "situation": "news about the economy",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      19,
+      94
+     ],
+     "gloss": {
+      "en": "The central bank has just announced a rate cut, and the markets are no doubt going to react.",
+      "de": "Die Zentralbank hat gerade eine Zinssenkung angekündigt, und die Märkte werden wohl gleich reagieren.",
+      "zh": "央行刚刚宣布降息，市场想必会有所反应。"
+     }
+    },
+    {
+     "text": "Grande nouvelle : ma sœur vient d'avoir un bébé, on va lui rendre visite ce week-end !",
+     "register": "casual",
+     "situation": "family weekend",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      26,
+      65
+     ],
+     "gloss": {
+      "en": "Big news: my sister has just had a baby, we're going to visit her this weekend!",
+      "de": "Große Neuigkeit: Meine Schwester hat gerade ein Baby bekommen, wir besuchen sie dieses Wochenende!",
+      "zh": "大新闻：我姐姐刚生了宝宝，这个周末我们要去看她！"
+     }
+    },
+    {
+     "text": "Je viens d'apprendre la nouvelle et je vais vous écrire ce soir pour vous féliciter.",
+     "register": "formal",
+     "situation": "friend chat",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      55
+     ],
+     "gloss": {
+      "en": "I've just heard the news and I'm going to write to you tonight to congratulate you.",
+      "de": "Ich habe die Neuigkeit gerade erfahren und werde Ihnen heute Abend schreiben, um Ihnen zu gratulieren.",
+      "zh": "我刚听到这个消息，今晚我会给您写信表示祝贺。"
+     }
+    },
+    {
+     "text": "Je viens d'appeler le cabinet : le médecin va me rappeler cet après-midi.",
+     "register": "neutral",
+     "situation": "doctor appointment booking",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      3,
+      57
+     ],
+     "gloss": {
+      "en": "I've just called the practice: the doctor is going to call me back this afternoon.",
+      "de": "Ich habe gerade in der Praxis angerufen: Der Arzt ruft mich heute Nachmittag zurück.",
+      "zh": "我刚给诊所打了电话：医生今天下午会给我回电话。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.AR02",
+   "contexts": [
+    {
+     "text": "Lors de ce déplacement, la directrice a rencontré beaucoup de partenaires, mais elle n'a pas eu de temps libre.",
+     "register": "formal",
+     "situation": "business trip",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      50,
+      98
+     ],
+     "gloss": {
+      "en": "On this trip, the director met a lot of partners, but she had no free time.",
+      "de": "Auf dieser Reise hat die Direktorin viele Partner getroffen, aber sie hatte keine Freizeit.",
+      "zh": "这次出差，女总监见了很多合作伙伴，但她一点空闲时间都没有。"
+     }
+    },
+    {
+     "text": "En raison de la grève, il y aura moins de trains et pas de service de restauration à bord.",
+     "register": "neutral",
+     "situation": "train announcement",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      33,
+      58
+     ],
+     "gloss": {
+      "en": "Because of the strike, there will be fewer trains and no catering service on board.",
+      "de": "Wegen des Streiks wird es weniger Züge und keinen Bordservice geben.",
+      "zh": "由于罢工，列车班次将减少，车上也不提供餐饮服务。"
+     }
+    },
+    {
+     "text": "J'ai commandé trois kilos de pommes, mais il n'y avait pas de facture dans le colis !",
+     "register": "casual",
+     "situation": "customer complaint",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      20,
+      61
+     ],
+     "gloss": {
+      "en": "I ordered three kilos of apples, but there was no invoice in the parcel!",
+      "de": "Ich habe drei Kilo Äpfel bestellt, aber im Paket war keine Rechnung!",
+      "zh": "我订了三公斤苹果，可包裹里没有发票！"
+     }
+    },
+    {
+     "text": "Nous avons reçu peu de candidatures cette année ; n'hésitez pas à en parler autour de vous.",
+     "register": "formal",
+     "situation": "hobby club",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      16,
+      22
+     ],
+     "gloss": {
+      "en": "We have received few applications this year; feel free to tell people around you.",
+      "de": "Wir haben dieses Jahr wenige Bewerbungen erhalten; erzählen Sie gern in Ihrem Umfeld davon.",
+      "zh": "今年我们收到的申请很少，欢迎向身边的人宣传。"
+     }
+    },
+    {
+     "text": "Nous avons encore assez de matière première, mais nous n'avons plus d'emballages.",
+     "register": "neutral",
+     "situation": "supplier email",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      18,
+      70
+     ],
+     "gloss": {
+      "en": "We still have enough raw material, but we have no packaging left.",
+      "de": "Wir haben noch genug Rohstoff, aber keine Verpackungen mehr.",
+      "zh": "我们的原材料还够，但包装材料已经用完了。"
+     }
+    },
+    {
+     "text": "Au contrôle, on a trouvé trop de défauts sur ce lot, alors on n'a pas d'autre choix que de le retourner.",
+     "register": "casual",
+     "situation": "quality meeting",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      25,
+      72
+     ],
+     "gloss": {
+      "en": "At inspection we found too many defects in this batch, so we have no choice but to send it back.",
+      "de": "Bei der Kontrolle haben wir zu viele Mängel an dieser Charge gefunden, also bleibt uns nichts anderes übrig, als sie zurückzuschicken.",
+      "zh": "检查时我们发现这批货缺陷太多，所以只能退货。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.CN01",
+   "contexts": [
+    {
+     "text": "Comme il faisait très beau, nous avons mangé dehors.",
+     "register": "neutral",
+     "situation": "weather and seasons",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      5
+     ],
+     "gloss": {
+      "en": "As the weather was lovely, we ate outside.",
+      "de": "Da das Wetter sehr schön war, haben wir draußen gegessen.",
+      "zh": "因为天气很好，我们在外面吃了饭。"
+     }
+    },
+    {
+     "text": "Puisque tu habites à côté, tu peux arroser mes plantes ce week-end ?",
+     "register": "casual",
+     "situation": "neighbourhood",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      7
+     ],
+     "gloss": {
+      "en": "Since you live next door, can you water my plants this weekend?",
+      "de": "Da du ja nebenan wohnst, kannst du dieses Wochenende meine Pflanzen gießen?",
+      "zh": "既然你就住在隔壁，这个周末能帮我浇花吗？"
+     }
+    },
+    {
+     "text": "Nous devons reporter la livraison, car notre transporteur est en grève cette semaine.",
+     "register": "formal",
+     "situation": "purchase order call",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      35,
+      38
+     ],
+     "gloss": {
+      "en": "We have to postpone the delivery, as our carrier is on strike this week.",
+      "de": "Wir müssen die Lieferung verschieben, denn unser Spediteur streikt diese Woche.",
+      "zh": "我们不得不推迟交货，因为我们的承运商本周罢工。"
+     }
+    },
+    {
+     "text": "Comme la matière première est arrivée en retard, l'usine a dû revoir tout le planning.",
+     "register": "neutral",
+     "situation": "production planning",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      5
+     ],
+     "gloss": {
+      "en": "As the raw material arrived late, the factory had to rework the whole schedule.",
+      "de": "Da der Rohstoff verspätet ankam, musste das Werk den gesamten Zeitplan überarbeiten.",
+      "zh": "由于原材料到货晚了，工厂不得不重新调整整个计划。"
+     }
+    },
+    {
+     "text": "Tout coûte plus cher, parce que le transport et l'énergie ont encore augmenté.",
+     "register": "casual",
+     "situation": "news about the economy",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      22,
+      31
+     ],
+     "gloss": {
+      "en": "Everything costs more, because transport and energy have gone up again.",
+      "de": "Alles wird teurer, weil Transport und Energie schon wieder teurer geworden sind.",
+      "zh": "什么都变贵了，因为运输和能源又涨价了。"
+     }
+    },
+    {
+     "text": "Comme mes parents fêtent leurs quarante ans de mariage, nous nous réunirons tous ce week-end.",
+     "register": "formal",
+     "situation": "family weekend",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      0,
+      5
+     ],
+     "gloss": {
+      "en": "As my parents are celebrating their fortieth wedding anniversary, we will all gather this weekend.",
+      "de": "Da meine Eltern ihren vierzigsten Hochzeitstag feiern, kommen wir alle an diesem Wochenende zusammen.",
+      "zh": "因为我父母要庆祝结婚四十周年，这个周末我们全家会聚在一起。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.SJ08",
+   "contexts": [
+    {
+     "text": "Salut, pendant que tu prépares les colis, j'appelle le transporteur.",
+     "register": "casual",
+     "situation": "logistics update",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      7,
+      30
+     ],
+     "gloss": {
+      "en": "Hi, while you get the parcels ready, I'll call the carrier.",
+      "de": "Hallo, während du die Pakete vorbereitest, rufe ich den Spediteur an.",
+      "zh": "嗨，你准备包裹的时候，我给承运商打电话。"
+     }
+    },
+    {
+     "text": "Après que le maître de thé a servi le thé vert, chacun l'a goûté en silence.",
+     "register": "formal",
+     "situation": "tea tasting",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      34
+     ],
+     "gloss": {
+      "en": "After the tea master had served the green tea, everyone tasted it in silence.",
+      "de": "Nachdem der Teemeister den grünen Tee serviert hatte, kostete ihn jeder schweigend.",
+      "zh": "茶艺师奉上绿茶之后，大家都静静地品尝。"
+     }
+    },
+    {
+     "text": "Alors que les ventes progressent en Asie, l'entreprise envoie davantage de commerciaux sur place.",
+     "register": "neutral",
+     "situation": "business trip",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      32
+     ],
+     "gloss": {
+      "en": "As sales grow in Asia, the company is sending more sales staff out there.",
+      "de": "Während der Absatz in Asien wächst, schickt das Unternehmen mehr Vertriebsmitarbeiter vor Ort.",
+      "zh": "随着亚洲销售额的增长，公司正派更多销售人员前往当地。"
+     }
+    },
+    {
+     "text": "Bon, le train a encore du retard, alors que j'ai un rendez-vous dans une heure.",
+     "register": "casual",
+     "situation": "train announcement",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      34,
+      48
+     ],
+     "gloss": {
+      "en": "Well, the train is late again, even though I have an appointment in an hour.",
+      "de": "Na toll, der Zug hat schon wieder Verspätung, obwohl ich in einer Stunde einen Termin habe.",
+      "zh": "唉，火车又晚点了，可我一个小时后还有个约会。"
+     }
+    },
+    {
+     "text": "Nous avons reçu la facture après que vous avez annulé la commande, ce qui n'est pas normal.",
+     "register": "formal",
+     "situation": "customer complaint",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      27,
+      53
+     ],
+     "gloss": {
+      "en": "We received the invoice after you had cancelled the order, which is not right.",
+      "de": "Wir haben die Rechnung erhalten, nachdem Sie die Bestellung storniert hatten, und das ist nicht in Ordnung.",
+      "zh": "在您取消订单之后我们还收到了发票，这很不正常。"
+     }
+    },
+    {
+     "text": "Tandis que certains membres aiment la randonnée, d'autres préfèrent le vélo.",
+     "register": "neutral",
+     "situation": "hobby club",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      0,
+      34
+     ],
+     "gloss": {
+      "en": "While some members like hiking, others prefer cycling.",
+      "de": "Während einige Mitglieder gern wandern, fahren andere lieber Rad.",
+      "zh": "有些会员喜欢徒步，而另一些则更喜欢骑自行车。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.DR01",
+   "contexts": [
+    {
+     "text": "Le chef a déclaré que son restaurant fermerait pendant tout le mois d'août.",
+     "register": "formal",
+     "situation": "restaurant",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      46
+     ],
+     "gloss": {
+      "en": "The chef stated that his restaurant would close for the whole of August.",
+      "de": "Der Koch erklärte, sein Restaurant werde den ganzen August über schließen.",
+      "zh": "主厨表示，他的餐厅整个八月都将停业。"
+     }
+    },
+    {
+     "text": "La vendeuse m'a dit que la taille au-dessus était en rupture de stock.",
+     "register": "neutral",
+     "situation": "shopping",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      49
+     ],
+     "gloss": {
+      "en": "The shop assistant told me that the next size up was out of stock.",
+      "de": "Die Verkäuferin hat mir gesagt, dass die nächste Größe ausverkauft sei.",
+      "zh": "店员告诉我大一号的已经缺货了。"
+     }
+    },
+    {
+     "text": "La météo a dit qu'il pleuvrait tout le week-end, donc on reste à la maison.",
+     "register": "casual",
+     "situation": "weather and seasons",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      30
+     ],
+     "gloss": {
+      "en": "The forecast said it would rain all weekend, so we're staying home.",
+      "de": "Der Wetterbericht hat gesagt, dass es das ganze Wochenende regnen würde, also bleiben wir zu Hause.",
+      "zh": "天气预报说整个周末都会下雨，所以我们待在家里。"
+     }
+    },
+    {
+     "text": "Le maire nous a annoncé que les travaux dans le quartier avaient pris du retard.",
+     "register": "formal",
+     "situation": "neighbourhood",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      69
+     ],
+     "gloss": {
+      "en": "The mayor informed us that the works in the neighbourhood had fallen behind schedule.",
+      "de": "Der Bürgermeister hat uns mitgeteilt, dass sich die Bauarbeiten im Viertel verzögert hätten.",
+      "zh": "市长通知我们，街区的施工已经延误了。"
+     }
+    },
+    {
+     "text": "Au téléphone, le fournisseur m'a assuré qu'il livrerait la commande avant jeudi.",
+     "register": "neutral",
+     "situation": "purchase order call",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      31,
+      55
+     ],
+     "gloss": {
+      "en": "On the phone, the supplier assured me he would deliver the order before Thursday.",
+      "de": "Am Telefon hat mir der Lieferant versichert, dass er die Bestellung vor Donnerstag liefern würde.",
+      "zh": "电话里，供应商向我保证会在周四之前交货。"
+     }
+    },
+    {
+     "text": "Le chef d'équipe nous a dit que la nouvelle machine arriverait lundi, finalement.",
+     "register": "casual",
+     "situation": "production planning",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      22,
+      62
+     ],
+     "gloss": {
+      "en": "The team leader told us the new machine would arrive on Monday after all.",
+      "de": "Der Teamleiter hat uns gesagt, dass die neue Maschine nun doch am Montag ankommen würde.",
+      "zh": "班组长告诉我们，新机器最终会在周一到。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.MR01",
+   "contexts": [
+    {
+     "text": "C'est jeudi que j'ai rendez-vous chez le médecin, pas mercredi.",
+     "register": "neutral",
+     "situation": "doctor appointment booking",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      15
+     ],
+     "gloss": {
+      "en": "It's on Thursday that I have my doctor's appointment, not Wednesday.",
+      "de": "Am Donnerstag habe ich den Arzttermin, nicht am Mittwoch.",
+      "zh": "我是周四去看医生，不是周三。"
+     }
+    },
+    {
+     "text": "C'est la livraison qui m'a déçu, pas le produit lui-même.",
+     "register": "casual",
+     "situation": "online review of a product",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      22
+     ],
+     "gloss": {
+      "en": "It was the delivery that disappointed me, not the product itself.",
+      "de": "Enttäuscht hat mich die Lieferung, nicht das Produkt selbst.",
+      "zh": "让我失望的是配送，而不是产品本身。"
+     }
+    },
+    {
+     "text": "C'est le transporteur qui a égaré les deux palettes, et non notre entrepôt.",
+     "register": "formal",
+     "situation": "logistics update",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      25
+     ],
+     "gloss": {
+      "en": "It was the carrier that lost the two pallets, not our warehouse.",
+      "de": "Der Spediteur hat die zwei Paletten verlegt, nicht unser Lager.",
+      "zh": "弄丢那两个托盘的是承运商，而不是我们的仓库。"
+     }
+    },
+    {
+     "text": "C'est en mai que le thé vert de la nouvelle récolte arrive sur le marché.",
+     "register": "neutral",
+     "situation": "tea tasting",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      16
+     ],
+     "gloss": {
+      "en": "It is in May that green tea from the new harvest comes onto the market.",
+      "de": "Im Mai kommt der grüne Tee der neuen Ernte auf den Markt.",
+      "zh": "新一季的绿茶是在五月上市的。"
+     }
+    },
+    {
+     "text": "C'est toi qui réserves l'hôtel pour Lyon, ou c'est moi ?",
+     "register": "casual",
+     "situation": "business trip",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      13
+     ],
+     "gloss": {
+      "en": "Are you the one booking the hotel for Lyon, or am I?",
+      "de": "Buchst du das Hotel für Lyon oder ich?",
+      "zh": "里昂的酒店是你订还是我订？"
+     }
+    },
+    {
+     "text": "C'est du quai 4 que partira le train à destination de Lille.",
+     "register": "formal",
+     "situation": "train announcement",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      0,
+      19
+     ],
+     "gloss": {
+      "en": "It is from platform 4 that the train to Lille will depart.",
+      "de": "Der Zug nach Lille fährt von Gleis 4 ab.",
+      "zh": "开往里尔的列车将从4号站台发车。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.PR09",
+   "contexts": [
+    {
+     "text": "Pendant la réunion qualité, c'est elle qui a trouvé l'erreur, pas moi.",
+     "register": "casual",
+     "situation": "quality meeting",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      34,
+      69
+     ],
+     "gloss": {
+      "en": "During the quality meeting, she was the one who found the mistake, not me.",
+      "de": "In der Qualitätsbesprechung hat sie den Fehler gefunden, nicht ich.",
+      "zh": "质量会议上，发现错误的是她，不是我。"
+     }
+    },
+    {
+     "text": "Le directeur, lui, souhaite que les équipes reviennent au bureau trois jours par semaine.",
+     "register": "formal",
+     "situation": "office small talk",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      17
+     ],
+     "gloss": {
+      "en": "The director, for his part, wants the teams to come back to the office three days a week.",
+      "de": "Der Direktor seinerseits möchte, dass die Teams drei Tage pro Woche ins Büro zurückkommen.",
+      "zh": "而总监本人则希望团队每周回办公室上班三天。"
+     }
+    },
+    {
+     "text": "Pour moi, ce sera le poisson, et pour lui, la salade.",
+     "register": "neutral",
+     "situation": "restaurant",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      41
+     ],
+     "gloss": {
+      "en": "For me, the fish, and for him, the salad.",
+      "de": "Für mich bitte den Fisch und für ihn den Salat.",
+      "zh": "我要鱼，他要沙拉。"
+     }
+    },
+    {
+     "text": "Tu viens avec moi au marché ? Toi, tu choisis les fruits.",
+     "register": "casual",
+     "situation": "shopping",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      33
+     ],
+     "gloss": {
+      "en": "Are you coming to the market with me? You pick the fruit.",
+      "de": "Kommst du mit mir auf den Markt? Du suchst das Obst aus.",
+      "zh": "你跟我一起去市场吗？水果由你来挑。"
+     }
+    },
+    {
+     "text": "Chez nous, il neige déjà, alors que chez eux, au bord de la mer, il fait encore doux.",
+     "register": "formal",
+     "situation": "weather and seasons",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      44
+     ],
+     "gloss": {
+      "en": "Where we are it's already snowing, whereas where they are, by the sea, it's still mild.",
+      "de": "Bei uns schneit es schon, während es bei ihnen am Meer noch mild ist.",
+      "zh": "我们这儿已经下雪了，而他们那边在海边，天气还很温和。"
+     }
+    },
+    {
+     "text": "Nos nouveaux voisins sont très gentils ; eux aussi ont un chien.",
+     "register": "neutral",
+     "situation": "neighbourhood",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      41,
+      50
+     ],
+     "gloss": {
+      "en": "Our new neighbours are very nice; they have a dog too.",
+      "de": "Unsere neuen Nachbarn sind sehr nett; sie haben auch einen Hund.",
+      "zh": "我们的新邻居人很好，他们也养了一条狗。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.NG02",
+   "contexts": [
+    {
+     "text": "Merci pour l'invitation : nous n'avons pas de projet ce week-end, nous viendrons avec plaisir.",
+     "register": "formal",
+     "situation": "family weekend",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      39,
+      52
+     ],
+     "gloss": {
+      "en": "Thank you for the invitation: we have no plans this weekend, we will be happy to come.",
+      "de": "Danke für die Einladung: Wir haben an diesem Wochenende nichts vor und kommen gern.",
+      "zh": "谢谢邀请：这个周末我们没有安排，很乐意过来。"
+     }
+    },
+    {
+     "text": "Je n'ai jamais de temps libre le lundi, mais mardi, c'est possible.",
+     "register": "neutral",
+     "situation": "friend chat",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      23
+     ],
+     "gloss": {
+      "en": "I never have any free time on Mondays, but Tuesday is possible.",
+      "de": "Montags habe ich nie freie Zeit, aber Dienstag geht.",
+      "zh": "我周一从来没空，不过周二可以。"
+     }
+    },
+    {
+     "text": "Il n'y a plus de place cette semaine ? Pas grave, je prends lundi prochain.",
+     "register": "casual",
+     "situation": "doctor appointment booking",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      22
+     ],
+     "gloss": {
+      "en": "No more slots this week? No problem, I'll take next Monday.",
+      "de": "Diese Woche ist kein Termin mehr frei? Kein Problem, ich nehme nächsten Montag.",
+      "zh": "这周已经约满了？没关系，我约下周一。"
+     }
+    },
+    {
+     "text": "Ce n'est pas un mauvais produit, mais il n'y avait pas de notice dans l'emballage.",
+     "register": "formal",
+     "situation": "online review of a product",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      64
+     ],
+     "gloss": {
+      "en": "It isn't a bad product, but there were no instructions in the packaging.",
+      "de": "Es ist kein schlechtes Produkt, aber in der Verpackung lag keine Anleitung.",
+      "zh": "这不是个差产品，只是包装里没有说明书。"
+     }
+    },
+    {
+     "text": "Il n'y aura pas de livraison le 1er mai, car les entrepôts seront fermés.",
+     "register": "neutral",
+     "situation": "logistics update",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      12,
+      28
+     ],
+     "gloss": {
+      "en": "There will be no deliveries on 1 May, as the warehouses will be closed.",
+      "de": "Am 1. Mai gibt es keine Lieferung, da die Lager geschlossen sind.",
+      "zh": "5月1日不送货，因为仓库将关闭。"
+     }
+    },
+    {
+     "text": "Ce n'est pas un thé noir, c'est un thé vert, et il n'y a pas de sucre dedans.",
+     "register": "casual",
+     "situation": "tea tasting",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      0,
+      69
+     ],
+     "gloss": {
+      "en": "It's not a black tea, it's a green tea, and there's no sugar in it.",
+      "de": "Das ist kein Schwarztee, sondern ein grüner Tee, und es ist kein Zucker drin.",
+      "zh": "这不是红茶，是绿茶，而且里面没有糖。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.OR01",
+   "contexts": [
+    {
+     "text": "Vous avez oublié votre écharpe au club ; vous pouvez passer la chercher jeudi.",
+     "register": "neutral",
+     "situation": "hobby club",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      10,
+      71
+     ],
+     "gloss": {
+      "en": "You left your scarf at the club; you can come by and pick it up on Thursday.",
+      "de": "Sie haben Ihren Schal im Verein vergessen; Sie können ihn am Donnerstag abholen.",
+      "zh": "您把围巾落在俱乐部了，周四可以过来取。"
+     }
+    },
+    {
+     "text": "Mon chef m'a demandé de commander les échantillons, mais je les avais déjà commandés.",
+     "register": "casual",
+     "situation": "supplier email",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      24,
+      84
+     ],
+     "gloss": {
+      "en": "My boss asked me to order the samples, but I had already ordered them.",
+      "de": "Mein Chef hat mich gebeten, die Muster zu bestellen, aber ich hatte sie schon bestellt.",
+      "zh": "老板让我订购样品，可我早就订好了。"
+     }
+    },
+    {
+     "text": "Le responsable qualité a annoncé qu'il fallait contrôler chaque lot avant l'expédition.",
+     "register": "formal",
+     "situation": "quality meeting",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      25,
+      56
+     ],
+     "gloss": {
+      "en": "The quality manager announced that every batch had to be checked before shipping.",
+      "de": "Der Qualitätsverantwortliche hat angekündigt, dass jede Charge vor dem Versand geprüft werden muss.",
+      "zh": "质量负责人宣布，每个批次在发货前都必须检查。"
+     }
+    },
+    {
+     "text": "Tu as réussi à terminer ton rapport ? Moi, je voulais le finir hier.",
+     "register": "neutral",
+     "situation": "office small talk",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      6,
+      62
+     ],
+     "gloss": {
+      "en": "Did you manage to finish your report? I wanted to finish mine yesterday.",
+      "de": "Hast du deinen Bericht fertigbekommen? Ich wollte meinen gestern fertig machen.",
+      "zh": "你的报告写完了吗？我本来想昨天写完的。"
+     }
+    },
+    {
+     "text": "Vous voulez réserver pour ce soir ? J'ai déjà appelé, c'était complet.",
+     "register": "casual",
+     "situation": "restaurant",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      5,
+      52
+     ],
+     "gloss": {
+      "en": "You want to book for tonight? I already called, it was full.",
+      "de": "Ihr wollt für heute Abend reservieren? Ich habe schon angerufen, es war ausgebucht.",
+      "zh": "你们想订今晚的位子？我已经打过电话了，都订满了。"
+     }
+    },
+    {
+     "text": "Vous trouverez ci-joint la facture des articles que vous avez achetés samedi.",
+     "register": "formal",
+     "situation": "shopping",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      5,
+      69
+     ],
+     "gloss": {
+      "en": "Please find attached the invoice for the items you bought on Saturday.",
+      "de": "Anbei finden Sie die Rechnung für die Artikel, die Sie am Samstag gekauft haben.",
+      "zh": "附件是您周六所购商品的发票。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.PP01",
+   "contexts": [
+    {
+     "text": "Les machines qu'on a commandées en mars arrivent seulement en juin, apparemment.",
+     "register": "casual",
+     "situation": "production planning",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      13,
+      31
+     ],
+     "gloss": {
+      "en": "The machines we ordered in March are only arriving in June, apparently.",
+      "de": "Die Maschinen, die wir im März bestellt haben, kommen anscheinend erst im Juni.",
+      "zh": "我们三月订的机器，好像要到六月才到。"
+     }
+    },
+    {
+     "text": "Les mesures que le gouvernement a annoncées hier devraient soutenir le pouvoir d'achat.",
+     "register": "formal",
+     "situation": "news about the economy",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      12,
+      43
+     ],
+     "gloss": {
+      "en": "The measures the government announced yesterday should support purchasing power.",
+      "de": "Die Maßnahmen, die die Regierung gestern angekündigt hat, dürften die Kaufkraft stützen.",
+      "zh": "政府昨天宣布的措施应该会支撑购买力。"
+     }
+    },
+    {
+     "text": "Tu as goûté la tarte que ma mère a faite ? Elle est délicieuse.",
+     "register": "neutral",
+     "situation": "family weekend",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      21,
+      40
+     ],
+     "gloss": {
+      "en": "Did you taste the tart my mother made? It's delicious.",
+      "de": "Hast du den Kuchen probiert, den meine Mutter gebacken hat? Er ist köstlich.",
+      "zh": "你尝过我妈妈做的馅饼吗？特别好吃。"
+     }
+    },
+    {
+     "text": "Les photos que tu m'as envoyées sont superbes, merci !",
+     "register": "casual",
+     "situation": "friend chat",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      11,
+      31
+     ],
+     "gloss": {
+      "en": "The photos you sent me are gorgeous, thanks!",
+      "de": "Die Fotos, die du mir geschickt hast, sind super, danke!",
+      "zh": "你发给我的照片太棒了，谢谢！"
+     }
+    },
+    {
+     "text": "La secrétaire a confirmé l'heure de rendez-vous qu'elle m'avait proposée au téléphone.",
+     "register": "formal",
+     "situation": "doctor appointment booking",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      48,
+      72
+     ],
+     "gloss": {
+      "en": "The receptionist confirmed the appointment time she had suggested to me on the phone.",
+      "de": "Die Sekretärin hat die Terminzeit bestätigt, die sie mir am Telefon vorgeschlagen hatte.",
+      "zh": "秘书确认了她之前在电话里给我建议的预约时间。"
+     }
+    },
+    {
+     "text": "Les chaussures que j'ai reçues sont conformes à la description, je les recommande.",
+     "register": "neutral",
+     "situation": "online review of a product",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      15,
+      30
+     ],
+     "gloss": {
+      "en": "The shoes I received match the description, I recommend them.",
+      "de": "Die Schuhe, die ich bekommen habe, entsprechen der Beschreibung, ich empfehle sie.",
+      "zh": "我收到的鞋子与描述相符，推荐购买。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.PT02",
+   "contexts": [
+    {
+     "text": "Les personnes qui sont descendues à Dijon peuvent prendre le train suivant sans supplément.",
+     "register": "formal",
+     "situation": "train announcement",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      18,
+      33
+     ],
+     "gloss": {
+      "en": "People who got off at Dijon may take the next train at no extra charge.",
+      "de": "Fahrgäste, die in Dijon ausgestiegen sind, können ohne Aufpreis den nächsten Zug nehmen.",
+      "zh": "在第戎下车的旅客可免费乘坐下一班列车。"
+     }
+    },
+    {
+     "text": "Les deux boîtes sont arrivées abîmées, et la commande est partie avec une semaine de retard.",
+     "register": "neutral",
+     "situation": "customer complaint",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      16,
+      64
+     ],
+     "gloss": {
+      "en": "Both boxes arrived damaged, and the order was sent out a week late.",
+      "de": "Die zwei Kartons sind beschädigt angekommen, und die Bestellung ist mit einer Woche Verspätung verschickt worden.",
+      "zh": "两个箱子到的时候都坏了，而且订单晚了一周才发出。"
+     }
+    },
+    {
+     "text": "Samedi, les filles du club sont allées randonner et elles sont rentrées très tard.",
+     "register": "casual",
+     "situation": "hobby club",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      27,
+      71
+     ],
+     "gloss": {
+      "en": "On Saturday, the girls from the club went hiking and they got back very late.",
+      "de": "Am Samstag sind die Mädchen aus dem Verein wandern gegangen und sehr spät zurückgekommen.",
+      "zh": "周六，俱乐部的女孩们去徒步，很晚才回来。"
+     }
+    },
+    {
+     "text": "Les nouvelles normes sont entrées en vigueur le 1er janvier pour tous les fournisseurs.",
+     "register": "formal",
+     "situation": "supplier email",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      21,
+      33
+     ],
+     "gloss": {
+      "en": "The new standards came into force on 1 January for all suppliers.",
+      "de": "Die neuen Normen sind am 1. Januar für alle Lieferanten in Kraft getreten.",
+      "zh": "新标准已于1月1日对所有供应商生效。"
+     }
+    },
+    {
+     "text": "Avec Sophie, nous sommes allées vérifier l'entrepôt, et tout était conforme.",
+     "register": "neutral",
+     "situation": "quality meeting",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      18,
+      31
+     ],
+     "gloss": {
+      "en": "Sophie and I went to check the warehouse, and everything was compliant.",
+      "de": "Sophie und ich sind das Lager prüfen gegangen, und alles war in Ordnung.",
+      "zh": "我和索菲去检查了仓库，一切都合规。"
+     }
+    },
+    {
+     "text": "Marie et Chloé sont revenues de vacances hier, elles se sont bien reposées.",
+     "register": "casual",
+     "situation": "office small talk",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      15,
+      74
+     ],
+     "gloss": {
+      "en": "Marie and Chloé came back from holiday yesterday, they had a good rest.",
+      "de": "Marie und Chloé sind gestern aus dem Urlaub zurückgekommen, sie haben sich gut erholt.",
+      "zh": "玛丽和克洛埃昨天休假回来了，她们休息得很好。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.PV02",
+   "contexts": [
+    {
+     "text": "À la réunion de quartier, les voisins ont parlé au maire du bruit dans la rue.",
+     "register": "neutral",
+     "situation": "neighbourhood",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      42,
+      59
+     ],
+     "gloss": {
+      "en": "At the neighbourhood meeting, the residents talked to the mayor about the noise in the street.",
+      "de": "Bei der Anwohnerversammlung haben die Nachbarn mit dem Bürgermeister über den Lärm auf der Straße gesprochen.",
+      "zh": "在街区会议上，邻居们跟市长谈了街上的噪音问题。"
+     }
+    },
+    {
+     "text": "Qu'est-ce que tu penses de leur nouveau tarif ? Moi, je le trouve trop cher.",
+     "register": "casual",
+     "situation": "purchase order call",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      17,
+      26
+     ],
+     "gloss": {
+      "en": "What do you think of their new price? I find it too expensive.",
+      "de": "Was hältst du von ihrem neuen Preis? Ich finde ihn zu teuer.",
+      "zh": "你觉得他们的新价格怎么样？我觉得太贵了。"
+     }
+    },
+    {
+     "text": "Pensez à prévenir l'usine avant de modifier le planning de production.",
+     "register": "formal",
+     "situation": "production planning",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      8
+     ],
+     "gloss": {
+      "en": "Remember to inform the factory before changing the production schedule.",
+      "de": "Denken Sie daran, das Werk zu informieren, bevor Sie den Produktionsplan ändern.",
+      "zh": "修改生产计划前，请记得通知工厂。"
+     }
+    },
+    {
+     "text": "Que pensez-vous de la hausse des taux annoncée ce matin ?",
+     "register": "neutral",
+     "situation": "news about the economy",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      4,
+      18
+     ],
+     "gloss": {
+      "en": "What do you think of the rate rise announced this morning?",
+      "de": "Was halten Sie von der heute Morgen angekündigten Zinserhöhung?",
+      "zh": "您怎么看今天早上宣布的加息？"
+     }
+    },
+    {
+     "text": "Pense à apporter le gâteau samedi, et parle à mamie de notre voyage !",
+     "register": "casual",
+     "situation": "family weekend",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      54
+     ],
+     "gloss": {
+      "en": "Remember to bring the cake on Saturday, and tell grandma about our trip!",
+      "de": "Denk daran, am Samstag den Kuchen mitzubringen, und erzähl Oma von unserer Reise!",
+      "zh": "周六记得带蛋糕，还要跟奶奶说说我们的旅行！"
+     }
+    },
+    {
+     "text": "Elle a souvent pensé à son amie d'enfance et a fini par lui parler de son projet.",
+     "register": "formal",
+     "situation": "friend chat",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      15,
+      69
+     ],
+     "gloss": {
+      "en": "She often thought about her childhood friend and finally talked to her about her plan.",
+      "de": "Sie hat oft an ihre Kindheitsfreundin gedacht und ihr schließlich von ihrem Vorhaben erzählt.",
+      "zh": "她常常想起儿时的朋友，最后跟她谈了自己的计划。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.RL02",
+   "contexts": [
+    {
+     "text": "C'est le thé vert dont je t'ai parlé, goûte-le !",
+     "register": "casual",
+     "situation": "tea tasting",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      18,
+      22
+     ],
+     "gloss": {
+      "en": "This is the green tea I told you about, taste it!",
+      "de": "Das ist der grüne Tee, von dem ich dir erzählt habe, probier mal!",
+      "zh": "这就是我跟你说过的绿茶，尝尝！"
+     }
+    },
+    {
+     "text": "Voici le dossier dont vous aurez besoin pour le rendez-vous à Genève.",
+     "register": "formal",
+     "situation": "business trip",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      17,
+      21
+     ],
+     "gloss": {
+      "en": "Here is the file you will need for the meeting in Geneva.",
+      "de": "Hier ist die Akte, die Sie für den Termin in Genf brauchen werden.",
+      "zh": "这是您在日内瓦会面时需要的资料。"
+     }
+    },
+    {
+     "text": "Les voyageurs dont le train a été annulé peuvent demander un remboursement.",
+     "register": "neutral",
+     "situation": "train announcement",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      18
+     ],
+     "gloss": {
+      "en": "Passengers whose train was cancelled can request a refund.",
+      "de": "Reisende, deren Zug ausgefallen ist, können eine Erstattung beantragen.",
+      "zh": "列车被取消的旅客可以申请退款。"
+     }
+    },
+    {
+     "text": "Le colis dont j'avais tant besoin est arrivé avec deux semaines de retard.",
+     "register": "casual",
+     "situation": "customer complaint",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      13
+     ],
+     "gloss": {
+      "en": "The parcel I needed so badly arrived two weeks late.",
+      "de": "Das Paket, das ich so dringend gebraucht hatte, kam zwei Wochen zu spät.",
+      "zh": "我急需的包裹晚了两个星期才到。"
+     }
+    },
+    {
+     "text": "Le club, dont les membres se réunissent chaque jeudi, organise une exposition en juin.",
+     "register": "formal",
+     "situation": "hobby club",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      13
+     ],
+     "gloss": {
+      "en": "The club, whose members meet every Thursday, is organising an exhibition in June.",
+      "de": "Der Verein, dessen Mitglieder sich jeden Donnerstag treffen, organisiert im Juni eine Ausstellung.",
+      "zh": "该俱乐部的成员每周四聚会，六月将举办一场展览。"
+     }
+    },
+    {
+     "text": "Le fournisseur dont nous sommes satisfaits nous propose une remise de cinq pour cent.",
+     "register": "neutral",
+     "situation": "supplier email",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      15,
+      19
+     ],
+     "gloss": {
+      "en": "The supplier we are satisfied with is offering us a five percent discount.",
+      "de": "Der Lieferant, mit dem wir zufrieden sind, bietet uns fünf Prozent Rabatt an.",
+      "zh": "我们很满意的那家供应商给我们提供了百分之五的折扣。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.RG01",
+   "contexts": [
+    {
+     "text": "Salut, j'ai pas trouvé ta taille au magasin, je t'envoie le lien du site.",
+     "register": "casual",
+     "situation": "shopping",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      7,
+      15
+     ],
+     "gloss": {
+      "en": "Hi, I didn't find your size in the shop, I'll send you the link to the website.",
+      "de": "Hi, ich hab deine Größe im Laden nicht gefunden, ich schick dir den Link zur Website.",
+      "zh": "嗨，店里没找到你的尺码，我把网站链接发给你。"
+     }
+    },
+    {
+     "text": "«Il fait pas chaud ce matin», a dit mon voisin en fermant son manteau.",
+     "register": "neutral",
+     "situation": "weather and seasons",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      4,
+      12
+     ],
+     "gloss": {
+      "en": "\"It's not warm this morning,\" my neighbour said, buttoning up his coat.",
+      "de": "„Ganz schön kalt heute Morgen“, sagte mein Nachbar und machte seinen Mantel zu.",
+      "zh": "“今天早上可不暖和啊。”我的邻居一边扣上大衣一边说。"
+     }
+    },
+    {
+     "text": "T'as vu ? Y a plus de boulangerie dans le quartier, elle a fermé.",
+     "register": "casual",
+     "situation": "neighbourhood",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      10,
+      18
+     ],
+     "gloss": {
+      "en": "Did you see? There's no bakery left in the neighbourhood, it's closed down.",
+      "de": "Hast du gesehen? Es gibt keine Bäckerei mehr im Viertel, sie hat zugemacht.",
+      "zh": "你看到了吗？街区里已经没有面包店了，关门了。"
+     }
+    },
+    {
+     "text": "Je sais pas si la commande est partie, je vérifie et je te rappelle.",
+     "register": "neutral",
+     "situation": "purchase order call",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      11
+     ],
+     "gloss": {
+      "en": "I don't know if the order has gone out, I'll check and call you back.",
+      "de": "Ich weiß nicht, ob die Bestellung raus ist, ich schau nach und ruf dich zurück.",
+      "zh": "我不知道订单发出去没有，我查一下再给你回电话。"
+     }
+    },
+    {
+     "text": "On pourra pas tout livrer lundi, l'usine a du retard.",
+     "register": "neutral",
+     "situation": "production planning",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      13
+     ],
+     "gloss": {
+      "en": "We won't be able to deliver everything on Monday, the factory is behind.",
+      "de": "Wir können am Montag nicht alles liefern, das Werk ist im Verzug.",
+      "zh": "周一我们没法全部交货，工厂进度落后了。"
+     }
+    },
+    {
+     "text": "Avec l'inflation, on peut plus rien acheter, c'est fou !",
+     "register": "casual",
+     "situation": "news about the economy",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      21,
+      30
+     ],
+     "gloss": {
+      "en": "With inflation, you can't buy anything any more, it's crazy!",
+      "de": "Mit der Inflation kann man sich gar nichts mehr leisten, verrückt!",
+      "zh": "通货膨胀太厉害了，什么都买不起了，真疯狂！"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.SX01",
+   "contexts": [
+    {
+     "text": "Je pense que ce produit vaut vraiment son prix.",
+     "register": "neutral",
+     "situation": "online review of a product",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      28
+     ],
+     "gloss": {
+      "en": "I think this product is really worth its price.",
+      "de": "Ich finde, dass dieses Produkt seinen Preis wirklich wert ist.",
+      "zh": "我认为这个产品真的物有所值。"
+     }
+    },
+    {
+     "text": "Je sais que le camion est parti, mais je ne sais pas quand il arrivera.",
+     "register": "casual",
+     "situation": "logistics update",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      70
+     ],
+     "gloss": {
+      "en": "I know the truck has left, but I don't know when it will arrive.",
+      "de": "Ich weiß, dass der Lkw losgefahren ist, aber ich weiß nicht, wann er ankommt.",
+      "zh": "我知道卡车已经出发了，但不知道什么时候到。"
+     }
+    },
+    {
+     "text": "Nous vous informons que la dégustation de thé commencera à quinze heures.",
+     "register": "formal",
+     "situation": "tea tasting",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      20,
+      56
+     ],
+     "gloss": {
+      "en": "We would like to inform you that the tea tasting will begin at 3 p.m.",
+      "de": "Wir teilen Ihnen mit, dass die Teeverkostung um fünfzehn Uhr beginnt.",
+      "zh": "特此通知，品茶活动将于下午三点开始。"
+     }
+    },
+    {
+     "text": "Je vous écris parce que mon vol a été annulé et que je dois changer d'hôtel.",
+     "register": "neutral",
+     "situation": "business trip",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      75
+     ],
+     "gloss": {
+      "en": "I'm writing to you because my flight was cancelled and I have to change hotels.",
+      "de": "Ich schreibe Ihnen, weil mein Flug annulliert wurde und ich das Hotel wechseln muss.",
+      "zh": "我给您写信，是因为我的航班被取消了，我得换酒店。"
+     }
+    },
+    {
+     "text": "Tout le monde a soupiré quand on a annoncé que le train partait avec vingt minutes de retard.",
+     "register": "casual",
+     "situation": "train announcement",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      24,
+      63
+     ],
+     "gloss": {
+      "en": "Everyone sighed when it was announced that the train was leaving twenty minutes late.",
+      "de": "Alle seufzten, als angekündigt wurde, dass der Zug mit zwanzig Minuten Verspätung abfuhr.",
+      "zh": "广播宣布火车晚点二十分钟发车时，大家都叹了口气。"
+     }
+    },
+    {
+     "text": "L'association affirme que de nombreux clients n'ont jamais reçu leur remboursement.",
+     "register": "formal",
+     "situation": "customer complaint",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      22,
+      63
+     ],
+     "gloss": {
+      "en": "The association states that many customers never received their refund.",
+      "de": "Der Verband erklärt, dass zahlreiche Kunden ihre Erstattung nie erhalten haben.",
+      "zh": "该协会称，许多顾客从未收到退款。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.AR03",
+   "contexts": [
+    {
+     "text": "Moi, j'adore le café le matin, mais je déteste le thé.",
+     "register": "casual",
+     "situation": "office small talk",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      13,
+      53
+     ],
+     "gloss": {
+      "en": "Personally, I love coffee in the morning, but I hate tea.",
+      "de": "Ich liebe Kaffee am Morgen, aber ich hasse Tee.",
+      "zh": "我早上特别爱喝咖啡，但很讨厌茶。"
+     }
+    },
+    {
+     "text": "Notre établissement privilégie la qualité et la fraîcheur des produits locaux.",
+     "register": "formal",
+     "situation": "restaurant",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      31,
+      57
+     ],
+     "gloss": {
+      "en": "Our restaurant puts quality and the freshness of local produce first.",
+      "de": "Unser Haus legt Wert auf Qualität und die Frische regionaler Produkte.",
+      "zh": "本店注重品质和本地食材的新鲜。"
+     }
+    },
+    {
+     "text": "Claire préfère le commerce de proximité, car elle aime le contact avec les vendeurs.",
+     "register": "neutral",
+     "situation": "shopping",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      15,
+      65
+     ],
+     "gloss": {
+      "en": "Claire prefers local shops, because she likes contact with the shopkeepers.",
+      "de": "Claire bevorzugt kleine Läden in der Nähe, weil sie den Kontakt mit den Verkäufern mag.",
+      "zh": "克莱尔更喜欢家门口的小店，因为她喜欢和店员打交道。"
+     }
+    },
+    {
+     "text": "Tout le monde aime le printemps, mais personne n'aime la pluie de ce mois d'avril !",
+     "register": "casual",
+     "situation": "weather and seasons",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      19,
+      62
+     ],
+     "gloss": {
+      "en": "Everyone loves spring, but nobody likes the rain this April!",
+      "de": "Alle lieben den Frühling, aber niemand mag den Regen in diesem April!",
+      "zh": "大家都喜欢春天，可没人喜欢今年四月的雨！"
+     }
+    },
+    {
+     "text": "La sécurité et la propreté du quartier sont nos priorités cette année.",
+     "register": "formal",
+     "situation": "neighbourhood",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      26
+     ],
+     "gloss": {
+      "en": "Safety and cleanliness in the neighbourhood are our priorities this year.",
+      "de": "Sicherheit und Sauberkeit im Viertel sind dieses Jahr unsere Prioritäten.",
+      "zh": "街区的安全和整洁是我们今年的工作重点。"
+     }
+    },
+    {
+     "text": "Pour nous, la fiabilité compte plus que le prix dans le choix d'un fournisseur.",
+     "register": "neutral",
+     "situation": "purchase order call",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      11,
+      47
+     ],
+     "gloss": {
+      "en": "For us, reliability matters more than price when choosing a supplier.",
+      "de": "Für uns zählt bei der Wahl eines Lieferanten Zuverlässigkeit mehr als der Preis.",
+      "zh": "对我们来说，选择供应商时可靠性比价格更重要。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "fr.gram.CD03",
+   "contexts": [
+    {
+     "text": "Si vous passez par Lyon le mois prochain, nous dînerons ensemble avec plaisir.",
+     "register": "formal",
+     "situation": "friend chat",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      55
+     ],
+     "gloss": {
+      "en": "If you come through Lyon next month, we'll be delighted to have dinner together.",
+      "de": "Wenn Sie nächsten Monat durch Lyon kommen, essen wir gern zusammen zu Abend.",
+      "zh": "如果您下个月路过里昂，我们很乐意一起吃晚饭。"
+     }
+    },
+    {
+     "text": "Si vous ne pouvez pas venir à votre rendez-vous, prévenez le cabinet 24 heures à l'avance.",
+     "register": "neutral",
+     "situation": "doctor appointment booking",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      57
+     ],
+     "gloss": {
+      "en": "If you cannot come to your appointment, let the practice know 24 hours in advance.",
+      "de": "Wenn Sie Ihren Termin nicht wahrnehmen können, sagen Sie der Praxis 24 Stunden vorher Bescheid.",
+      "zh": "如果您无法按时就诊，请提前24小时通知诊所。"
+     }
+    },
+    {
+     "text": "Si tu cherches un bon aspirateur, prends celui-là, tu ne le regretteras pas.",
+     "register": "casual",
+     "situation": "online review of a product",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      71
+     ],
+     "gloss": {
+      "en": "If you're looking for a good vacuum cleaner, get this one, you won't regret it.",
+      "de": "Wenn du einen guten Staubsauger suchst, nimm den hier, du wirst es nicht bereuen.",
+      "zh": "如果你想找台好吸尘器，就买这款吧，你不会后悔的。"
+     }
+    },
+    {
+     "text": "Si la marchandise arrive avant midi, nous l'expédierons le jour même.",
+     "register": "formal",
+     "situation": "logistics update",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      55
+     ],
+     "gloss": {
+      "en": "If the goods arrive before noon, we will ship them the same day.",
+      "de": "Wenn die Ware vor zwölf Uhr eintrifft, versenden wir sie noch am selben Tag.",
+      "zh": "如果货物在中午前到达，我们当天就发货。"
+     }
+    },
+    {
+     "text": "Si vous aimez le thé vert, vous adorerez notre dégustation de samedi.",
+     "register": "neutral",
+     "situation": "tea tasting",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      40
+     ],
+     "gloss": {
+      "en": "If you like green tea, you'll love our tasting on Saturday.",
+      "de": "Wenn Sie grünen Tee mögen, werden Sie unsere Verkostung am Samstag lieben.",
+      "zh": "如果您喜欢绿茶，一定会爱上我们周六的品茶会。"
+     }
+    },
+    {
+     "text": "Si le vol part à l'heure, j'arriverai à Montréal juste à temps pour la réunion.",
+     "register": "casual",
+     "situation": "business trip",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      0,
+      37
+     ],
+     "gloss": {
+      "en": "If the flight leaves on time, I'll get to Montreal just in time for the meeting.",
+      "de": "Wenn der Flug pünktlich startet, komme ich gerade rechtzeitig zum Meeting in Montreal an.",
+      "zh": "如果航班准点起飞，我刚好能赶到蒙特利尔开会。"
+     }
+    }
+   ]
+  }
+ ]
+}
