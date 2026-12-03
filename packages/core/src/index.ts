@@ -19,3 +19,4 @@ export * from './backup/tables';
 export * from './backup/canonical';
 export * from './backup/bundle';
 export * from './backup/merge';
+export * from './backup/BackupService';
