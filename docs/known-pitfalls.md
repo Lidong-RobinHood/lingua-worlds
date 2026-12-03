@@ -1,0 +1,20 @@
+# Known pitfalls (platform quirks and on-device results)
+
+## On-device results
+| Date | Milestone | Phones | Result | Details |
+|---|---|---|---|---|
+| 2026-12-03 | M0 spike | owner's iPhone + Android phone | all M0 items passed (owner's report; measured values not captured) | `docs/spike-report.md` |
+
+## Quirks
+### Service worker + audio: answer Range requests with 206 (found M0)
+Safari's media stack requests audio with `Range: bytes=…`. A service worker that returns a cached full `200` response can make playback fail on iOS. Return `206 Partial Content` with `Content-Range` (spike: `spike/public/sw.js`; app: Workbox range-requests plugin).
+
+### MP3 clips are longer than their nominal length (found M0)
+The LAME encoder adds about 25–45 ms of padding (a 1.000 s silence becomes 1.045 s; a 1.749 s clip becomes 1.776 s). Episode timing and chapter positions must use the measured duration of the encoded file. AAC (.m4a) carries gapless metadata, and its durations are closer to the source.
+
+### GitHub Pages and the cloud build environment (found M0)
+- Pages deploys only from `main` (the `github-pages` environment allows the default branch). Every deploy therefore follows an owner-approved merge.
+- From the Claude Code cloud environment, the Pages settings API and `*.github.io` are not reachable. Claude checks deploys through the Actions run and the deployment status; the owner checks the live site.
+
+### Web Speech on iPhone Home Screen apps (open)
+The spec expects it to be unavailable. The M0 owner report says it passed, but the detailed result was not captured. Keep treating it as absent on iPhone. Re-check with the spike's "Copy results" before M5.

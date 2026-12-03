@@ -5,6 +5,7 @@
 **How to try it.** After the deploy, open the link on your iPhone (Safari) and Android phone (Chrome), add it to the Home Screen, work through the cards and tap "Copy results".
 
 - Done: spike page, Spanish audio, deploy workflow, licence row.
-- In progress: device tests on both phones (owner).
-- Next 3 tasks: write `docs/spike-report.md` from the results; propose ADR-0016 (episode player) and the speech note; start M1.
-- Open questions: training-data credits for Kokoro (model card unreachable from the build environment; check before packs use Kokoro audio).
+- Device tests: the owner reported every M0 item passed on both phones (measured values not captured). `docs/spike-report.md` and `docs/known-pitfalls.md` were written from that report.
+- In progress: owner approval of ADR-0016 (playlist player) and the speech note.
+- Next 3 tasks: write the two approved ADRs; merge `work/m0`; start M1 (monorepo, CI, `deploy.yml` for the app).
+- Open questions: Web Speech on the iPhone Home Screen app reported as passed although the spec expects it to be unavailable (unconfirmed, re-check before M5); training-data credits for Kokoro (model card unreachable from the build environment; check before packs use Kokoro audio).
