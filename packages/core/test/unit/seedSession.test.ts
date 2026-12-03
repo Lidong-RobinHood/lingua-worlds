@@ -1,6 +1,6 @@
 // ROADMAP M1 session rules + ALGORITHMS §2.2/§2.3 introduction (M1 subset).
 import { describe, expect, it } from 'vitest';
-import { ReplayService, SchedulerService, buildRecallTask, entryFacet, gradeRecall, introduceUnit, lockedFacets, newCardRow, pickContext, planSeedSession, seededRng, voidEvent } from '../../src';
+import { ReplayService, SchedulerService, buildRecallTask, entryFacet, gradeRecall, introduceUnit, lockedFacets, newCardRow, planSeedSession, seededRng, voidEvent } from '../../src';
 import type { CardRow, Clock, ContentContextRow, SeedUnit } from '../../src';
 
 const T = Date.UTC(2026, 0, 10, 9);
@@ -46,12 +46,6 @@ describe('planSeedSession', () => {
 });
 
 describe('contexts and tasks', () => {
-  it('never picks a held-out; prefers the least shown context', () => {
-    const c = [ctx('a'), ctx('b'), ctx('h', true)];
-    const seen = [{ profileId: 'p1', unitId: 'xx.l1', contextId: 'a', facet: 'R' as const, lastShownAt: 5, count: 1, lastResult: 'ok' as const }];
-    expect(pickContext(c, seen, 'R', seededRng(1))!.id).toBe('b');
-    expect(pickContext([ctx('h', true)], [], 'R', seededRng(1))).toBeUndefined();
-  });
   it('builds a cloze for W and a meaning recall for R', () => {
     const w = buildRecallTask(units[1]!, 'W', ctx('a'), ['de', 'en']);
     expect(w).toMatchObject({ taskType: 'seed-cloze', blank: [3, 12], expected: ['livraison'], cueLang: 'de', checkWith: 'pack', unreviewed: true });
@@ -94,11 +88,3 @@ describe('gradeRecall', () => {
   });
 });
 
-describe('pickContext gap fairness', () => {
-  it('prefers clozes whose gap is at most half the sentence, falling back when none is', () => {
-    const long = { ...ctx('xx.l1#1'), json: { targetSpan: [0, 20] } };
-    const fair = { ...ctx('xx.l1#2'), json: { targetSpan: [3, 12] } };
-    for (let i = 0; i < 5; i++) expect(pickContext([long, fair], [], 'W', seededRng(i))!.id).toBe('xx.l1#2');
-    expect(pickContext([long], [], 'W', seededRng(1))!.id).toBe('xx.l1#1');
-  });
-});

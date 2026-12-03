@@ -3,7 +3,7 @@
 import { EST_SEC, NEW_CAP, RETENTION } from '../config/defaults';
 import type { FacetCode, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
-import type { CardRow, ContentContextRow, ContextSeenRow } from '../model/rows';
+import type { CardRow, ContentContextRow } from '../model/rows';
 import type { Clock, Rng } from '../ports/platform';
 import { glossAlternatives } from '../engine/answerCheck';
 import { evaluate, rtClass, type Grade } from '../scheduler/EvidenceService';
@@ -23,6 +23,7 @@ export interface SeedUnit {
   meaning?: string;
   active?: boolean;
   recognitionOnly?: boolean;
+  register?: string;
 }
 
 /** ALGORITHMS §2.2 entry facet (M1 kinds). */
@@ -72,31 +73,6 @@ export function planSeedSession(input: { units: SeedUnit[]; cards: CardRow[]; no
     cap--;
   }
   return { reviews, newUnits, estSec: used };
-}
-
-const MAX_CLOZE_GAP_SHARE = 0.5;
-function gapShare(c: ContentContextRow): number {
-  const span = (c.json as { targetSpan?: [number, number] } | null)?.targetSpan;
-  return span && c.text.length ? (span[1] - span[0]) / c.text.length : 1;
-}
-
-/** Context rotation: practice contexts only (held-outs are reserved, ADR-0008); least shown, then oldest. */
-export function pickContext(contexts: ContentContextRow[], seen: ContextSeenRow[], facet: FacetCode, rng: Rng): ContentContextRow | undefined {
-  const practice = contexts.filter((c) => !c.heldOut);
-  // A typed cloze whose gap covers more than half the sentence is unfair to type: prefer shorter gaps when any exist.
-  const fair = facet === 'W' ? practice.filter((c) => gapShare(c) <= MAX_CLOZE_GAP_SHARE) : practice;
-  const pool = fair.length ? fair : practice;
-  if (pool.length === 0) return undefined;
-  const stat = new Map(seen.filter((s) => s.facet === facet).map((s) => [s.contextId, s]));
-  const key = (c: ContentContextRow) => [stat.get(c.id)?.count ?? 0, stat.get(c.id)?.lastShownAt ?? -1] as const;
-  const best = pool.reduce<ContentContextRow[]>((acc, c) => {
-    if (acc.length === 0) return [c];
-    const [a, b] = [key(acc[0]!), key(c)];
-    if (b[0] < a[0] || (b[0] === a[0] && b[1] < a[1])) return [c];
-    if (b[0] === a[0] && b[1] === a[1]) acc.push(c);
-    return acc;
-  }, []);
-  return best[Math.floor(rng.next() * best.length)];
 }
 
 export interface RecallTask {

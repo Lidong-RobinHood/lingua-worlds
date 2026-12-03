@@ -18,6 +18,9 @@ export const ENABLE_SHORT_TERM = true;
 export const FACET_UNLOCK_STABILITY_DAYS = 7;
 export const UNLOCKED_FACET_NEW_COST = 0.5;
 export const OVERDUE_GUARANTEE_DAYS = 3;
+export const ROTATION_RECENT_K = 3;
+export const PRODUCTION_ADJACENT_AFTER = 2;
+export const REGISTER_TRAP_PROB = 0.05;
 
 export const EST_SEC: Record<FacetCode, number> = { R: 8, L: 10, W: 20, S: 15, D: 10, V: 15, A: 6, C: 25, P: 30, H: 25 };
 

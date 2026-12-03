@@ -12,13 +12,13 @@ import { normaliseGloss } from '../engine/answerCheck';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, leakedUnits } from '../scheduler/SiblingService';
+import { rotateContext } from '../engine/ContextRotator';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
 import {
   buildRecallTask,
   entryFacet,
   gradeRecall,
   introduceUnit,
-  pickContext,
   planSeedSession,
   voidEvent,
   type AnswerInput,
@@ -40,6 +40,7 @@ export function seedUnitOf(row: ContentUnitRow): SeedUnit {
     ...(typeof rec.meaning === 'string' ? { meaning: rec.meaning } : {}),
     ...(typeof rec.active === 'boolean' ? { active: rec.active } : {}),
     ...(reg?.recognitionOnly ? { recognitionOnly: true } : {}),
+    ...(row.register ? { register: row.register } : {}),
   };
 }
 
@@ -80,6 +81,16 @@ export interface SubmitResult {
   cardBefore: CardRow;
   cardAfter: CardRow;
   expected: string;
+}
+
+interface TaskCtx {
+  repo: LangRepo;
+  profileId: string;
+  supportLangs: string[];
+  rng: Rng;
+  slang: 'off' | 'recognition' | 'on';
+  events: ReviewEvent[];
+  cards: CardRow[];
 }
 
 /** §4 leakage: a step whose TL answer already appeared in an earlier shown sentence is left for a later session. */
@@ -134,23 +145,29 @@ export class SeedRunner {
     const newToday = new Set(cards.filter((c) => c.introducedAt !== undefined && this.clock.localDayKey(new Date(c.introducedAt)) === today).map((c) => c.unitId)).size;
     const plan = planSeedSession({ units, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today });
     const steps: SessionStep[] = [];
-    const rng = this.rng.fork('ctx');
+    const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === args.lang);
+    const events = await repo.listEvents(args.profileId);
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, rng: this.rng.fork('ctx'), slang: pl?.slang ?? 'recognition', events, cards };
     for (const c of plan.reviews) {
       const u = byId.get(c.unitId);
-      const t = u && (await this.taskFor(repo, args.profileId, u, c.facet, args.supportLangs, rng));
+      const t = u && (await this.taskFor(tc, u, c.facet));
       if (t) steps.push({ task: t });
     }
     for (const u of plan.newUnits) {
-      const t = await this.taskFor(repo, args.profileId, u, entryFacet(u), args.supportLangs, rng);
+      const t = await this.taskFor(tc, u, entryFacet(u));
       if (t) steps.push({ task: t, intro: u });
     }
     return { steps: dropLeaked(steps), estSec: plan.estSec, explicitConfidence: await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]) };
   }
 
-  private async taskFor(repo: LangRepo, profileId: string, u: SeedUnit, facet: FacetCode, supportLangs: string[], rng: Rng): Promise<RecallTask | undefined> {
-    const [contexts, seen] = await Promise.all([repo.contextsForUnit(u.id), repo.listContextsSeen(profileId, u.id)]);
-    const ctx = pickContext(contexts, seen, facet, rng);
-    return ctx ? buildRecallTask(u, facet, ctx, supportLangs) : undefined;
+  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode): Promise<RecallTask | undefined> {
+    const [contexts, seen] = await Promise.all([tc.repo.contextsForUnit(u.id), tc.repo.listContextsSeen(tc.profileId, u.id)]);
+    const byCtx = new Map(contexts.map((c) => [c.id, c]));
+    const voided = new Set(tc.events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
+    const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
+    const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
+    const ctx = rotateContext({ unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, purpose: 'practice', slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng });
+    return ctx ? buildRecallTask(u, facet, ctx, tc.supportLangs) : undefined;
   }
 
   /** Checks the answer with the pack (TL) or the gloss normaliser (meaning recall). */
