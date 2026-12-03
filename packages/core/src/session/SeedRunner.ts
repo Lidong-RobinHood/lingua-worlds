@@ -19,7 +19,8 @@ import { addError, focusCategories } from '../engine/ErrorBank';
 import { practiceTrail, type TrailState } from '../fun/PracticeTrail';
 import { forecastNewBudget } from '../engine/NewItemBudget';
 import { auditCandidates, closeWeek, forSession, honestMasteryRate, isScreenContext, isoWeekKey, onAuditEvent, pickAuditContext, scheduleWeek, type AuditRow, type AuditStats } from '../engine/AuditService';
-import { foldMastery, type FacetMastery } from '../engine/MasteryService';
+import { foldMastery, type FacetMastery, type UnitMasteryState } from '../engine/MasteryService';
+import { libraryStatuses } from '../library/Library';
 import { localDayStart } from '../util/day';
 import { buildCleanRun, deeperPassAllowed, judgeCleanRun, needsCleanRun, probationReview, type CleanRunResult } from '../engine/ChallengeService';
 import { applyKnowledgeWrites, type KnowledgeWrite } from '../engine/KnowledgeEffects';
@@ -625,7 +626,22 @@ export class SeedRunner {
   }> {
     const repo = await this.repos.lang(args.lang);
     const [rulers, rows, events] = await Promise.all([this.levels(args), repo.listUnits(), repo.listEvents(args.profileId)]);
-    // §5 tiers: pack flag `contextPoolShort`, or a user unit (< 3 contexts / no held-out) → "learning"
+    const pool = await this.poolStatuses(repo, rows, events);
+    const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
+    return { rulers, ticks: rulerTicks(args.manifest.levels), summary };
+  }
+
+  /** UI_SPEC §3.17a Library (read-only): the §8.4 state of every course unit, by the same fold and pool rule as Progress. */
+  async unitStatuses(args: { profileId: string; lang: string }): Promise<Record<string, UnitMasteryState>> {
+    const repo = await this.repos.lang(args.lang);
+    const [rows, events] = await Promise.all([repo.listUnits(), repo.listEvents(args.profileId)]);
+    const pool = await this.poolStatuses(repo, rows, events);
+    const st = libraryStatuses({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
+    return Object.fromEntries(st);
+  }
+
+  /** §5 tiers: pack flag `contextPoolShort`, or a user unit (< 3 contexts / no held-out) → "learning" (units with evidence only). */
+  private async poolStatuses(repo: LangRepo, rows: readonly ContentUnitRow[], events: readonly ReviewEvent[]): Promise<Map<string, 'learning' | 'ok'>> {
     const pool = new Map<string, 'learning' | 'ok'>();
     const seen = new Set(events.map((e) => e.unitId));
     for (const r of rows) {
@@ -635,8 +651,7 @@ export class SeedRunner {
       const probe = contextPoolStatus(unit, []);
       pool.set(r.id, probe === 'learning' && !unit.contextPoolShort ? contextPoolStatus(unit, await repo.contextsForUnit(r.id)) : probe);
     }
-    const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
-    return { rulers, ticks: rulerTicks(args.manifest.levels), summary };
+    return pool;
   }
 
   /** §6.4a next probe item for one global skill cell (ADR-0037); undefined = this skill is done. */
