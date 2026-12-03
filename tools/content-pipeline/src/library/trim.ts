@@ -5,14 +5,42 @@ type Rec = Record<string, unknown>;
 
 const str = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
 
-/** Research-file references ("(W17 §3.3)") and the default-off cross-language contrast module are not learner copy. */
-export function cleanNote(v: unknown): string | undefined {
+/** "en, de, zh" → "English, German and Chinese" (names in the notes language, from Intl; no language list here). */
+function groupName(codes: string[], notesLang: string): string {
+  const names = new Intl.DisplayNames([notesLang], { type: 'language' });
+  const n = codes.map((c) => names.of(c.toLowerCase()) ?? c);
+  return n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n[0]!;
+}
+
+/**
+ * Curriculum learner-group tags ("[all] …", "[EN/DE] …") are internal: "[all]" is dropped, a language tag becomes
+ * "English and German speakers: …". Phonetic brackets ("[sis]", "[eː]") are not tags and stay.
+ */
+function untag(s: string, notesLang: string): string {
+  const out = s
+    .replace(/\[all\]\s*/g, '')
+    .replace(/\[((?:[A-Z]{2})(?:\/[A-Z]{2})*)\]\s*/g, (_m, codes: string) => `${groupName(codes.split('/'), notesLang)} speakers: `)
+    // abbreviated languages in "vs EN/DE: …", "in EN" and a trailing "(EN)" are spelled out too
+    .replace(/\b(vs|in) ((?:[A-Z]{2})(?:\/[A-Z]{2})*)\b/g, (_m, w: string, codes: string) => `${w} ${groupName(codes.split('/'), notesLang)}`)
+    .replace(/\s*\(((?:[A-Z]{2})(?:\/[A-Z]{2})*)\)$/, '');
+  return /^\[all\]/.test(s) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+}
+
+/**
+ * Research-file references ("(W17 §3.3)"), learner-group tags and the default-off cross-language contrast module are
+ * not learner copy. `notesLang`: language of the curriculum notes (schema: English).
+ */
+export function cleanNote(v: unknown, notesLang = 'en'): string | undefined {
   const s = str(v);
   if (!s) return undefined;
-  const out = s
-    .replace(/\s*(?:—\s*)?[A-Z]{2}<->[A-Z]{2} \(optional module, default off\):.*$/, '')
-    .replace(/\s*\(W\d+[^)]*\)/g, '')
-    .trim();
+  const out = untag(
+    s
+      .replace(/\s*(?:—\s*)?[A-Z]{2}<->[A-Z]{2} \(optional module, default off\):.*$/, '')
+      .replace(/\s*\(W\d+[^)]*\)/g, '')
+      .replace(/\s+in W\d+(?: [A-Z]-[A-Z])?$/, '')
+      .trim(),
+    notesLang,
+  ).trim();
   return out || undefined;
 }
 
@@ -39,9 +67,9 @@ export function trimGrammar(g: Rec, notesLang: string) {
   if (meaning && !gloss[notesLang]) gloss[notesLang] = meaning;
   const example = str(g.examplePattern);
   const tr = str(g.exampleTranslation);
-  const error = cleanNote(g.commonError);
-  const contrast = cleanNote(g.contrastNote);
-  const confusedWith = str(g.confusedWith);
+  const error = cleanNote(g.commonError, notesLang);
+  const contrast = cleanNote(g.contrastNote, notesLang);
+  const confusedWith = cleanNote(g.confusedWith, notesLang);
   return {
     id: String(g.id),
     clusterId: String(g.clusterId ?? ''),

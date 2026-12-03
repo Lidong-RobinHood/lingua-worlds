@@ -39,4 +39,8 @@ describe('ja library', async () => {
     const ids = new Set([...lib.grammar, ...lib.words].map((x) => x.id));
     expect(units.filter((u) => !ids.has(u.id)).map((u) => u.id)).toEqual([]);
   });
+  it('learner-facing notes carry no internal tags ("[all]", "[EN/DE]") or research-file references', () => {
+    const internal = /\[(?:all|[A-Z]{2}(?:\/[A-Z]{2})*)\]|\bW\d+\b|<->/;
+    for (const g of lib.grammar) for (const s of [g.error, g.contrast, g.confusedWith]) if (s) expect(s).not.toMatch(internal);
+  });
 });
