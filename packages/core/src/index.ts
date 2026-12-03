@@ -41,3 +41,7 @@ export * from './engine/answerCheck';
 export * from './session/SeedSession';
 export * from './session/SeedRunner';
 export * from './profile/newProfile';
+export * from './engine/KnowledgeEffects';
+export * from './engine/ProbeService';
+export * from './engine/ChallengeService';
+export * from './engine/VocabSizeTest';
