@@ -27,3 +27,28 @@ These patterns are common across language apps and mobile design: a bottom tab b
 - Initial JS stays inside the 150 KB budget (148.4 KB after the merge with word pieces and the Library); the new screens are lazy.
 - Word pieces (ADR-0047) use the chunky press style; the screen-enter motion is translate-only so text never starts semi-transparent.
 - A next-review line on the finish screen (product review) is not built yet; it needs a small engine read and comes in a later step.
+
+## Addendum — one coherent look, appearance follows the system (owner decision, 3 Dec 2026)
+After a learner-perspective check the owner decided:
+
+1. **Settings → Appearance keeps only the sound-effects switch.** The world always follows the language in use (the
+   neutral world only before a profile exists); dark mode, high contrast and reduced motion follow the operating
+   system. The choices for world (pin / plain), light/dark, contrast, motion and mascot on/off are removed, and the
+   calm-mode switch is removed (confetti, quests and surprise rewards always show; reduced motion still hides the
+   motion). Older stored choices are **ignored** on read (`normalizeAppearance`, unit-tested); nothing is migrated.
+2. **One coherent, more fun cartoon style on every screen and in every world.** Shapes (radii), chunky 2-px outlines,
+   hard offset shadows, rounded heading type, the heading accent bar and short bouncy motion are defined **once** in
+   `ui/tokens/base.css`; a world theme may set only its colours, the reading typeface for its target language
+   (UI_SPEC §6) and its scene pattern. `aa.test.ts` fails if a world sets a shared-look token. Per-world flavour rules
+   (italic or letter-spaced headings, awning and tile rules) are gone. Per-world differences: accent colours, mascot
+   and scene art.
+3. **Mascot reactions at key moments:** the first right answer of a session and every 3rd right answer in a row
+   celebrate; other right answers get a happy hop; "almost" shows a gentle, encouraging pose (a tilt, never a shake);
+   the finish celebrates; empty states show the mascot thinking. Purely visual: no counts, no streak copy, nothing is
+   "lost" on a miss (UI_SPEC §1, §11).
+4. **Illustrated empty states** (session with nothing due, quests, culture shelf, mock exam, word inbox): the mascot
+   on a small drawn island with sparkles and the message in a speech bubble — CSS only, own work
+   (DESIGN_PROVENANCE.md).
+5. Budgets hold: initial JS 148.7 / 150 KB gz (the credits text and the calendar screen moved out of the Today
+   bundle), each world CSS 0.6 / 12 KB gz, every text pair ≥ 4.5:1 in every world, light and dark.
+
