@@ -89,4 +89,10 @@ describe('buildScreenPlan (§9.3–§9.5)', () => {
     const p = buildScreenPlan(input({ minutes: 5, newSteps: ['n1', 'n2'].map((x) => step(x, 'W', true)) }));
     expect(p.items.filter((i) => i.kind === 'new').length).toBeGreaterThanOrEqual(1);
   });
+  it('ADR-0036: a 2-min plan with nothing due offers exactly one new unit; with reviews due, none', () => {
+    const empty = buildScreenPlan(input({ newSteps: [step('n1', 'W', true), step('n2', 'W', true)] }));
+    expect(empty.items.filter((i) => i.kind === 'new').map((i) => i.id)).toEqual(['n:n1|W']);
+    const due = buildScreenPlan(input({ reviews: [step('a', 'W')], newSteps: [step('n1', 'W', true)] }));
+    expect(due.items.some((i) => i.kind === 'new')).toBe(false);
+  });
 });

@@ -180,7 +180,8 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   const target = i.minutes * 60;
   const budget = target * 1.1 - open.seconds - nat.seconds - cul.seconds;
   const maxItems = i.minutes <= 2 ? 8 : Infinity;
-  const maxNew = i.minutes <= 2 ? 0 : i.minutes <= 5 ? 2 : Infinity;
+  // ADR-0036: a 2-min plan gets no new units unless nothing is due, then exactly one
+  const maxNew = i.minutes <= 2 ? (i.reviews.length === 0 ? 1 : 0) : i.minutes <= 5 ? 2 : Infinity;
   // mix: first new item after ≥ 2 reviews (when reviews exist), then one new per two reviews
   const news = i.newSteps.slice(0, maxNew === Infinity ? undefined : maxNew);
   const mixed: { st: SessionStep; isNew: boolean }[] = [];
