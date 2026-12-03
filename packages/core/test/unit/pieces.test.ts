@@ -1,6 +1,6 @@
 // ADR-0047 word pieces: splitting, distractors, determinism, check and the offering rule (synthetic data).
 import { describe, expect, it } from 'vitest';
-import { buildPieces, checkPieces, chunkWord, graphemes, joinPieces, makeChecker, piecesDistractorCount, piecesOffered, seededRng, splitAnswer } from '../../src';
+import { PIECES_MAX_NEEDED, piecesFit, buildPieces, checkPieces, chunkWord, graphemes, joinPieces, makeChecker, piecesDistractorCount, piecesOffered, seededRng, splitAnswer } from '../../src';
 import type { NormaliseResult, WordSegment } from '../../src';
 
 const norm = (s: string): NormaliseResult => {
@@ -101,3 +101,13 @@ describe('piecesOffered (ADR-0047 §2)', () => {
     expect(piecesOffered({ ...on, kind: 'new', enabled: false })).toBe(false);
   });
 });
+
+describe('pieces cap (comfort: no wall of pieces)', () => {
+  it('an answer needing more than PIECES_MAX_NEEDED pieces gets no pieces (stays typed)', () => {
+    const long = 'uno dos tres cuatro cinco seis siete ocho nueve';
+    expect(piecesFit(long)).toBe(false);
+    expect(piecesFit('uno dos tres cuatro cinco seis siete ocho')).toBe(true);
+    expect(PIECES_MAX_NEEDED).toBe(8);
+  });
+});
+

@@ -2,8 +2,8 @@
 // event (Hard, weight 0.5, never mastery-eligible); "Type instead" works; the finish screen keeps pieces apart
 // from retrievals; with the setting off no pieces are offered. axe on the pieces screen.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, runSession } from './helpers';
+import { devices, expect, test, type Page } from '@playwright/test';
+import { correctAnswer, dump, onboard, runSession, typeAnswer } from './helpers';
 
 const LANG = 'es';
 
@@ -73,13 +73,30 @@ async function buildWithPieces(page: Page, answer: string): Promise<void> {
   }
 }
 
-test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible); Type instead; setting off → no pieces', async ({ page }) => {
-  test.setTimeout(120_000);
+/** Long answers stay typed (comfort cap PIECES_MAX_NEEDED): types those correctly until an item offers pieces.
+ * Returns how many typed retrievals it answered on the way. */
+async function toPiecesRecall(page: Page): Promise<number> {
+  let typed = 0;
+  for (let guard = 0; guard < 12; guard++) {
+    await toRecall(page);
+    await page.locator('#answer, [data-testid="pieces"]').first().waitFor();
+    if (await page.getByTestId('recall').getByTestId('pieces').isVisible()) return typed;
+    await typeAnswer(page, await correctAnswer(page, LANG));
+    await page.getByRole('button', { name: 'Check · sure' }).click();
+    await page.getByText('✓ Right').waitFor();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    typed++;
+  }
+  throw new Error('no item with pieces');
+}
+
+test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible); Type instead; setting off → no pieces', async ({ page, browser }) => {
+  test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await page.getByRole('button', { name: 'desk' }).click();
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
+  await page.getByRole('button', { name: '15 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
-  await toRecall(page);
+  let typedSkips = await toPiecesRecall(page);
 
   // 1) a new item opens with pieces, an "easier step" caption and an always-visible "Type instead"
   const recall = page.getByTestId('recall');
@@ -112,8 +129,8 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   expect(last).toMatchObject({ taskFormat: 'pieces', rating: 2, evidenceWeight: 0.5, masteryEligible: false });
   await page.getByRole('button', { name: 'Next', exact: true }).click();
 
-  // 2) the next recall item: "Type instead" switches to the typed input, "Use pieces" switches back
-  await toRecall(page);
+  // 2) the next recall item with pieces: "Type instead" switches to the typed input, "Use pieces" switches back
+  typedSkips += await toPiecesRecall(page);
   await page.getByTestId('type-instead').click();
   await expect(page.locator('#answer')).toBeVisible();
   await expect(page.getByTestId('use-pieces')).toBeVisible();
@@ -129,23 +146,27 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
 
   // 3) finish: the pieces answer is counted apart, never as a retrieval
   const r = await runSession(page, LANG);
-  await expect(page.getByText(new RegExp(`^${r.items + 1} retrievals`))).toBeVisible();
+  await expect(page.getByText(new RegExp(`^${r.items + 1 + typedSkips} retrievals`))).toBeVisible();
   await expect(page.getByTestId('end-pieces')).toContainText('1 built from pieces');
   await page.getByRole('button', { name: 'Done' }).click();
 
-  // 4) setting off → the next session offers no pieces
-  await page.goto('./#/settings');
-  const toggle = page.getByTestId('offer-pieces');
+  // 4) setting off → no pieces (a fresh profile: this one has used up today's new items)
+  const ctx = await browser.newContext({ ...devices['Pixel 7'], baseURL: test.info().project.use.baseURL });
+  const fresh = await ctx.newPage();
+  await onboard(fresh, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
+  await fresh.goto('./#/settings');
+  const toggle = fresh.getByTestId('offer-pieces');
   await expect(toggle).toBeChecked();
-  await axe(page);
+  await axe(fresh);
   await toggle.uncheck();
-  await expect.poll(async () => ((await dump(page, 'lingua-worlds:core', 'settings')) as { key: string; value: unknown }[]).find((s) => s.key === 'offerPieces')?.value).toBe(false);
-  await page.goto('./');
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
-  await toRecall(page);
-  await expect(page.locator('#answer')).toBeVisible();
-  await expect(page.getByTestId('pieces')).toHaveCount(0);
-  await expect(page.getByTestId('type-instead')).toHaveCount(0);
+  await expect.poll(async () => ((await dump(fresh, 'lingua-worlds:core', 'settings')) as { key: string; value: unknown }[]).find((s) => s.key === 'offerPieces')?.value).toBe(false);
+  await fresh.goto('./');
+  await fresh.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await fresh.getByRole('button', { name: '5 min', exact: true }).click();
+  await fresh.getByRole('button', { name: /Start/ }).click();
+  await toRecall(fresh);
+  await expect(fresh.locator('#answer')).toBeVisible();
+  await expect(fresh.getByTestId('pieces')).toHaveCount(0);
+  await expect(fresh.getByTestId('type-instead')).toHaveCount(0);
+  await ctx.close();
 });

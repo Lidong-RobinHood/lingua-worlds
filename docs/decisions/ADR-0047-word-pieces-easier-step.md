@@ -17,3 +17,9 @@ The owner wants learning to feel less hard: "whenever I learn it, I can write it
 - Early practice is easier and faster; mastery numbers stay comparable with earlier data.
 - `ReviewEvent.taskFormat` gains `'pieces'`; no index change, so no Dexie version bump (old events stay valid).
 - ES proof: pieces must work for ES (accents are pieces, not typed) — covered by the ES fixture tests.
+
+## Addendum (implementation, 3 Dec 2026)
+- **Comfort cap:** an answer that would need more than `PIECES_MAX_NEEDED` (8) pieces stays typed, so the learner never faces a wall of pieces.
+- **Level estimate:** a correct pieces answer updates θ with the multiple-choice guess rate (a pieces answer is partly recognition), so easy pieces answers do not push new items too hard.
+- **Not offered** on audits, clean runs and pretests (they measure unaided recall). Meaning-recall answers get support-language pieces so new words can use the easier step too.
+

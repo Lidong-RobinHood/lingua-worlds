@@ -1,7 +1,8 @@
 // ADR-0047 word pieces: an easier step where the learner builds the answer by tapping pieces into order.
 // Pure and language-agnostic: the pack's tokeniser (or core tap segments) cuts the answer into word pieces; a
 // one-token answer is cut into grapheme chunks; distractors come from other answers of the same pack.
-import { PIECES_CHUNK, PIECES_DISTRACTORS, PIECES_MAX_STABILITY_DAYS } from '../config/defaults';
+import { PIECES_CHUNK, PIECES_DISTRACTORS, PIECES_MAX_NEEDED, PIECES_MAX_STABILITY_DAYS } from '../config/defaults';
+export { PIECES_MAX_NEEDED };
 import type { Mode, PickerContext } from '../model/enums';
 import type { CheckMode, CheckResult, WordSegment } from '../ports/pack';
 import type { Rng } from '../ports/platform';
@@ -147,6 +148,11 @@ export function buildPieces(i: { answer: string; tokenize?: (text: string) => Wo
   let options = shuffle([...answer, ...distractors], i.rng);
   if (options.length > 1 && answer.every((p, k) => options[k] === p)) options = [...options.slice(1), options[0]!];
   return { options, answer, join };
+}
+
+/** Comfort cap: false when the answer needs more than PIECES_MAX_NEEDED pieces (it stays typed). */
+export function piecesFit(answer: string, tokenize?: (text: string) => WordSegment[]): boolean {
+  return splitAnswer(answer, tokenize).pieces.length <= PIECES_MAX_NEEDED;
 }
 
 /** The learner's built answer as one string (word pieces with single spaces, chunks without). */

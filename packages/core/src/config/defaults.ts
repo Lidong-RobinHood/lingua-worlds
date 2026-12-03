@@ -55,6 +55,8 @@ export const PIECES_MAX_STABILITY_DAYS = 2;
 /** ADR-0047: distractor pieces added to the answer's own pieces (2 for answers of ≤ 2 pieces, else 3). */
 export const PIECES_DISTRACTORS = { min: 2, max: 3 } as const;
 /** ADR-0047: a one-token answer is cut into chunks of this many graphemes (single graphemes up to `singleUpTo`). */
+/** ADR-0047 comfort cap (owner: learner comfort): answers needing more pieces than this stay typed. */
+export const PIECES_MAX_NEEDED = 8;
 export const PIECES_CHUNK = { singleUpTo: 4, size: 2, maxChunks: 6 } as const;
 
 export const OVERCONFIDENCE = { window: 100, alertRate: 0.15, explicitAnswers: 50 } as const;
