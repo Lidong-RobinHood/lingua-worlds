@@ -1,5 +1,6 @@
 // `node src/seed/assemble.ts <pack>`: QC (Q1, Q3, Q13, Q14, Q20, Q21, Q22) over generated/<pack>/*, then writes
-// packages/packs/<pack>/content/seed/{units,contexts}.json and content/floor/*.json, plus reports/<pack>-seed.json.
+// packages/packs/<pack>/content/seed/{units,contexts}.json, content/floor/*.json and content/story/*.json (S4 seasons,
+// when generated/<pack>/story-*.json exist), plus reports/<pack>-<slice>.json (e.g. es-pilot.json, ja-seed.json).
 // Exit code 1 when any blocker remains (nothing is written then).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -7,7 +8,7 @@ import { resolve } from 'node:path';
 import { grammarOf, lexiconOf, loadJson } from '../lib/curriculum.ts';
 import { PIPELINE, generatedDir, packDir } from '../lib/paths.ts';
 import { coverageAt, q13, q14, q20, q21, q22, q3, type Finding } from '../qc/checks.ts';
-import { floorOutputSchema, s1OutputSchema, type S1Context } from '../qc/schemas.ts';
+import { floorOutputSchema, s1OutputSchema, storyOutputSchema, type S1Context, type StoryOutput } from '../qc/schemas.ts';
 import { SEED_SLICES } from './slices.ts';
 import { VOICES, clipHash, type AudioManifestRow } from '../audio/voices.ts';
 
@@ -86,10 +87,28 @@ if (floor) {
   findings.push(...q14([...floor.scenes, ...floor.natural, ...floor.culture].map((x) => ({ unitId: x.id, text: x.text }))));
 }
 
+// ---- S4 story seasons (CONTENT_PIPELINE §5.3, ADR-0045 Proposed): schema, target units in the slice, speakers in the cast
+const stories: { file: string; season: StoryOutput }[] = [];
+for (const f of readdirSync(dir).filter((x) => /^story-[\w-]+\.json$/.test(x)).sort()) {
+  const p = storyOutputSchema.safeParse(JSON.parse(readFileSync(resolve(dir, f), 'utf8')));
+  if (!p.success) {
+    findings.push({ check: 'Q1', severity: 'blocker', itemId: f, message: p.error.issues.slice(0, 3).map((i) => `${i.path.join('.')}: ${i.message}`).join('; ') });
+    continue;
+  }
+  const cast = new Set(p.data.cast.map((c) => c.id));
+  for (const ch of p.data.chapters) {
+    for (const u of ch.targetUnitIds) if (!ids.includes(u)) findings.push({ check: 'Q1', severity: 'blocker', itemId: ch.id, message: `target unit ${u} not in the slice` });
+    for (const e of ch.episode) if (!e.speaker || !cast.has(e.speaker)) findings.push({ check: 'Q1', severity: 'blocker', itemId: e.id, message: `speaker ${e.speaker ?? '(none)'} not in the cast` });
+  }
+  findings.push(...q14(p.data.chapters.flatMap((ch) => [...ch.episode, ...ch.reading].map((x) => ({ unitId: x.id, text: x.text })))));
+  stories.push({ file: f.replace(/^story-/, ''), season: p.data });
+}
+
 const blockers = findings.filter((f) => f.severity === 'blocker');
 const report = { pack, sliceId: slice.sliceId, generatedOn: today, units: ids.length, contexts: ids.reduce((n, id) => n + (byUnit.get(id)?.ctx.length ?? 0), 0), blockers: blockers.length, warnings: findings.length - blockers.length, findings };
 mkdirSync(resolve(PIPELINE, 'reports'), { recursive: true });
-writeFileSync(resolve(PIPELINE, 'reports', `${pack}-seed.json`), JSON.stringify(report, null, 1) + '\n');
+const reportTag = slice.sliceId.startsWith(`${pack}-`) ? slice.sliceId.slice(pack.length + 1) : 'seed';
+writeFileSync(resolve(PIPELINE, 'reports', `${pack}-${reportTag}.json`), JSON.stringify(report, null, 1) + '\n');
 console.log(`${pack}: ${report.units} units, ${report.contexts} contexts, ${report.blockers} blockers, ${report.warnings} warnings`);
 if (blockers.length) {
   for (const b of blockers.slice(0, 20)) console.log(`  BLOCKER ${b.check} ${b.unitId ?? b.itemId ?? ''}: ${b.message}`);
@@ -151,4 +170,16 @@ const label = <T extends { text: string }>(x: T) => ({ ...x, ...audioOf(x.text),
 writeFileSync(resolve(floorOut, 'scenes.json'), JSON.stringify(floor!.scenes.map((s) => label({ ...s, illustration: 'placeholder' })), null, 1) + '\n');
 writeFileSync(resolve(floorOut, 'natural.json'), JSON.stringify(floor!.natural.map((n) => label({ ...n, speed: 1.0, coverageAt: coverageAt(n.lemmas, (x) => lemmaD.get(x)) })), null, 1) + '\n');
 writeFileSync(resolve(floorOut, 'culture.json'), JSON.stringify(floor!.culture.map((c) => label(c)), null, 1) + '\n');
-console.log(`${pack}: wrote content/seed and content/floor`);
+
+// story seasons: every TL line that is heard (episode, reading, cultural beat, hook) carries its clip once rendered
+if (stories.length) {
+  const storyOut = resolve(packDir(pack), 'content/story');
+  mkdirSync(storyOut, { recursive: true });
+  const t = <T extends { text: string }>(x: T) => ({ ...x, ...audioOf(x.text) });
+  for (const { file, season } of stories) {
+    const { promptVersion: _pv, ...rest } = season;
+    const out = { ...rest, chapters: season.chapters.map((ch) => ({ ...ch, culturalBeat: t(ch.culturalBeat), episode: ch.episode.map(t), reading: ch.reading.map(t), hook: t(ch.hook) })), review: 'unreviewed', provenance: prov('story@1', season) };
+    writeFileSync(resolve(storyOut, file), JSON.stringify(out, null, 1) + '\n');
+  }
+}
+console.log(`${pack}: wrote content/seed, content/floor${stories.length ? ' and content/story' : ''}`);

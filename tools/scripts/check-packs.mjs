@@ -1,17 +1,26 @@
-// `pnpm check:packs <id> [--tier seed]` (ROADMAP M1 acceptance; LANGUAGE_PACK_SPEC §9.1): seed slice units with
-// 6 contexts (≥ 1 held out) and audio, lexemes from seedList only, floor starter set in the stated sizes, and the
-// owner's check recorded in content/floor/CHECKED.md. Prints a pass/fail list; exits 1 on any failure.
+// `pnpm check:packs <id> [--tier seed|pilot]` (LANGUAGE_PACK_SPEC §4, §9.1). The tier defaults to the shipped slice
+// (content/seed/slice.json: `<id>-pilot` → pilot, anything else → seed).
+// seed (ROADMAP M1 acceptance): seed slice units with 6 contexts (≥ 1 held out) and audio, lexemes from seedList only,
+// floor starter set in the stated sizes, and the owner's check recorded in content/floor/CHECKED.md.
+// pilot (ROADMAP M7, ES pilot): the §4 content lines with the † values a pilot pack may use; lines that are not content
+// (transfer, world, budgets, code capabilities) are listed as "not automated here" and do not pass or fail.
+// Prints a pass/fail list; exits 1 on any failure.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const [id, ...rest] = process.argv.slice(2);
-const tier = rest.includes('--tier') ? rest[rest.indexOf('--tier') + 1] : 'seed';
-if (!id || tier !== 'seed') {
-  console.error('usage: pnpm check:packs <id> --tier seed   (other tiers arrive with M3)');
+const dir = resolve('packages/packs', id ?? '', 'content');
+const read = (p) => JSON.parse(readFileSync(resolve(dir, p), 'utf8'));
+const sliceId = id && existsSync(resolve(dir, 'seed/slice.json')) ? read('seed/slice.json').sliceId : undefined;
+const tier = rest.includes('--tier') ? rest[rest.indexOf('--tier') + 1] : sliceId === `${id}-pilot` ? 'pilot' : 'seed';
+if (!id || !['seed', 'pilot'].includes(tier)) {
+  console.error('usage: pnpm check:packs <id> [--tier seed|pilot]   (full tier arrives with the first full release)');
   process.exit(2);
 }
-const dir = resolve('packages/packs', id, 'content');
-const read = (p) => JSON.parse(readFileSync(resolve(dir, p), 'utf8'));
+if (tier === 'pilot') {
+  const { pilotChecks } = await import('./check-packs-pilot.mjs');
+  process.exit(pilotChecks(id, dir, read));
+}
 // ROADMAP M1: ≈ sizes per pack (units; floor scenes / natural lines + passages / culture). ±10 % tolerance.
 const TARGET = {
   ja: { units: 100, scenes: 20, lines: 20, passages: 10, culture: 30 },
