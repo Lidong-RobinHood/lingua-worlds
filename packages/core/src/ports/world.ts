@@ -104,6 +104,14 @@ export interface AppearancePrefs {
 
 export const DEFAULT_APPEARANCE: AppearancePrefs = { world: 'auto', mode: 'auto', contrast: 'auto', motion: 'auto', mascot: 'on', sfx: 'off' };
 
+/** ADR-0048 addendum (owner decision, 3 Dec 2026): one coherent look; the only appearance choice left is sound effects.
+ * Older stored choices (pinned / plain world, forced light or dark, contrast, motion, mascot off) are ignored on read:
+ * the world follows the active language, the OS decides dark mode, contrast and reduced motion. */
+export function normalizeAppearance(raw: unknown): AppearancePrefs {
+  const sfx = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as { sfx?: unknown }).sfx : undefined;
+  return { ...DEFAULT_APPEARANCE, sfx: sfx === 'on' ? 'on' : 'off' };
+}
+
 /** The record the pre-paint script reads (UI_SPEC §4.1). */
 export interface AppliedWorld {
   world: string;

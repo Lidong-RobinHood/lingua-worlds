@@ -77,4 +77,5 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'appearance.sfx.on': 'An',
   'appearance.sfx.off': 'Aus',
   'appearance.sfxHelp': 'Ein sanfter Ton bei einer richtigen Antwort und am Ende. Nie bei einem Fehler, nie im Auto.',
+  'appearance.system': 'Das Aussehen folgt der Sprache, die du lernst. Dunkelmodus, Kontrast und reduzierte Bewegung folgen den Einstellungen deines Handys.',
 };

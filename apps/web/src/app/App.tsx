@@ -143,9 +143,9 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else screen = <Home />;
 
   // UI_SPEC §4: the world follows the language in use (route ?lang= or a language argument, else Home's choice);
-  // Settings, About and onboarding stay neutral unless a world is pinned.
+  // every screen uses that world (ADR-0048 addendum: one coherent look); only before a profile exists is it neutral.
   const routeLang = query.lang ?? (head === 'placement' || head === 'challenge' || head === 'speech-check' || head === 'learn' || head === 'library' ? arg && decodeURIComponent(arg) : undefined);
-  const neutralRoute = !profile.profile || head === 'settings' || head === 'about' || head === 'languages' || head === 'welcome' || head === 'onboarding';
+  const neutralRoute = !profile.profile;
   const announce = (w: { id: string; name: Record<string, string> } | undefined) => {
     const m = w && s.services.packs.find((p) => p.pack.world?.id === w.id)?.pack.manifest;
     return i18n.t('worlds.loaded', { name: m?.displayName.native ?? w?.name[uiLang] ?? i18n.t('appearance.world.neutral') });

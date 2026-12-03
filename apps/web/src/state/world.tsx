@@ -50,7 +50,7 @@ export async function preloadWorld(s: WithWorlds & Pick<Services, 'appearance'>)
   if (def) await def.loadTheme(last?.theme ?? def.defaultTheme).catch(() => undefined);
 }
 
-export function WorldProvider({ routeLang, neutralRoute, announce, children }: { routeLang?: string; neutralRoute: boolean; announce(world: WorldDefinition | undefined): string; children: ReactNode }) {
+export function WorldProvider({ routeLang, neutralRoute, announce, children }: { routeLang?: string; /** true before a profile exists (welcome): the neutral look */ neutralRoute: boolean; announce(world: WorldDefinition | undefined): string; children: ReactNode }) {
   const s = useServices();
   const worlds = useMemo(() => worldsOf(s), [s]);
   const [prefs, setPrefsState] = useState<AppearancePrefs>(() => s.appearance.readPrefs());
@@ -73,10 +73,10 @@ export function WorldProvider({ routeLang, neutralRoute, announce, children }: {
   const worldOfLang = (lang: string | undefined) => s.packs.find((p) => p.pack.manifest.lang === lang)?.pack.world?.id;
   const known = (id: string | undefined) => (id && worlds.some((w) => w.id === id) ? id : undefined);
   const lang = routeLang ?? activeLang;
-  // the world of the language in use: the learner's pinned world, else the pack's default world (LANGUAGE_PACK_SPEC §2)
-  const langWorld = prefs.world !== 'auto' ? (known(prefs.world) ?? NEUTRAL) : (worldOfLang(lang) ?? known(lastPackWorld.current) ?? NEUTRAL);
-  // §4.2: Settings/About use the neutral world unless a world is pinned
-  const target = prefs.world === 'auto' && neutralRoute ? NEUTRAL : langWorld;
+  // the world always follows the language in use: the pack's default world (LANGUAGE_PACK_SPEC §2; ADR-0048 addendum —
+  // one coherent look on every screen, no pinned or plain world); before any language, the neutral look
+  const langWorld = worldOfLang(lang) ?? known(lastPackWorld.current) ?? NEUTRAL;
+  const target = neutralRoute ? NEUTRAL : langWorld;
 
   const artFor = useCallback(
     (id: string) => {

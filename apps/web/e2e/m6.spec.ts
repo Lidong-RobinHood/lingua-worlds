@@ -33,7 +33,7 @@ async function put(page: Page, db: string, store: string, rows: unknown[]): Prom
   );
 }
 
-test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, collectibles shown calmly, calm mode', async ({ page }) => {
+test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, collectibles shown calmly, no calm-mode switch', async ({ page }) => {
   test.setTimeout(120_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
   // quests (§22): ≤ 3, optional, for the ES study pack (behind "More for you", ADR-0048)
@@ -82,15 +82,10 @@ test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, co
   await axe(page);
   await tab(page, 'Today');
 
-  // calm mode hides quests and surprise rewards; Progress keeps the collection
+  // the in-app calm-mode switch is gone (ADR-0048 addendum): the quest board has no such toggle
   await openMore(page);
   await page.getByRole('button', { name: 'Quest board' }).click();
-  await page.getByLabel('Calm mode (hides quests and surprise rewards)').check();
-  await page.getByRole('button', { name: 'Back' }).click();
-  await openMore(page);
-  await expect(page.getByRole('button', { name: 'Calm mode is on' })).toBeVisible();
-  await expect(page.getByTestId('home-quests')).toHaveCount(0);
-  await expect(page.getByTestId('collectible-new')).toHaveCount(0);
+  await expect(page.getByLabel(/Calm mode/)).toHaveCount(0);
   await axe(page);
 });
 

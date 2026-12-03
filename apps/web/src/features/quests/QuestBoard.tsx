@@ -1,6 +1,6 @@
 // UI_SPEC §3.14 quest board (M6): at most 3 optional quests per week for study packs (ALGORITHMS §22), accept or
-// ignore, no debt; quests of earlier weeks leave no trace. Calm mode (UI_SPEC §8) hides quests and surprise rewards;
-// its switch lives here until Settings → Appearance exists (ADR-0041).
+// ignore, no debt; quests of earlier weeks leave no trace. The in-app calm-mode switch was removed (ADR-0048 addendum:
+// no appearance customisation; reduced motion follows the phone); a stored 'calm' setting is ignored.
 import { useCallback, useEffect, useState } from 'react';
 import type { QuestView } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
@@ -15,14 +15,11 @@ export function QuestBoard() {
   const { t } = useI18n();
   const nav = useNav();
   const { profile, langs } = useProfile();
-  const [calm, setCalm] = useState<boolean | undefined>();
-  const [quests, setQuests] = useState<QuestView[]>([]);
+  const [quests, setQuests] = useState<QuestView[] | undefined>();
 
   const load = useCallback(
     async (profileId: string) => {
-      const [c, q] = await Promise.all([s.repos.core.getSetting<boolean>(profileId, 'calm'), s.fun.quests({ profileId, langs, packs: s.packs.map((p) => p.pack) })]);
-      setCalm(c ?? false);
-      setQuests(q);
+      setQuests(await s.fun.quests({ profileId, langs, packs: s.packs.map((p) => p.pack) }));
     },
     [s, langs],
   );
@@ -30,19 +27,10 @@ export function QuestBoard() {
     if (profile) void load(profile.id);
   }, [profile, load]);
 
-  if (!profile || calm === undefined) return null;
-  const setCalmMode = async (on: boolean) => {
-    setCalm(on);
-    await s.repos.core.putSetting({ profileId: profile.id, key: 'calm', value: on, updatedAt: s.clock.now().getTime() });
-  };
+  if (!profile || quests === undefined) return null;
   return (
     <Screen title={t('quest.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
-      <label className="row">
-        <input type="checkbox" checked={calm} onChange={(e) => void setCalmMode(e.target.checked)} />
-        <span>{t('fun.calmMode')}</span>
-      </label>
-      <p className="muted small">{t('fun.calmHelp')}</p>
-      {!calm && (
+      {(
         <>
           <p className="muted small">{t('quest.help')}</p>
           {quests.length === 0 && <p data-testid="quests-empty">{t('quest.none')}</p>}

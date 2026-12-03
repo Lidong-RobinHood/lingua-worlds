@@ -1,9 +1,8 @@
 // UI_SPEC §3.3 session end, ADR-0048: calm and rewarding — mascot (large), three honest facts (minutes, reviews, new
 // items), the daily ring filling up, [One more mini-round?] [Done]. No "come back tomorrow" pressure, no score.
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useI18n } from '../../state/i18n';
 import { useDailyGoal } from '../../state/goal';
-import { useProfile } from '../../state/profile';
 import { Confetti } from './Lesson';
 import { useServices } from '../../state/services';
 import { MascotLine } from '../../ui/components/Mascot';
@@ -12,16 +11,13 @@ import { GoalRing } from '../../ui/components/GoalRing';
 export function SessionFinish({ sessionId, minutes, retrievals, fresh, pieces = 0, onMore, onDone, firstFor }: { sessionId: string; minutes: number; retrievals: number; fresh: number; pieces?: number; onMore(): void; onDone(): void; firstFor?: string }) {
   const s = useServices();
   const { t } = useI18n();
-  const { profile } = useProfile();
   const goal = useDailyGoal({ id: sessionId, minutes });
-  const [calm, setCalm] = useState(true);
   useEffect(() => {
     s.sfx.play('complete');
-    if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'calm').then((c) => setCalm(c ?? false));
-  }, [s, profile]);
+  }, [s]);
   return (
     <main className="screen finish" data-testid="session-finish">
-      {!calm && <Confetti />}
+      <Confetti />
       <h1>{t('session.endTitle')}</h1>
       <MascotLine event="sessionEnd" reaction="celebrate" size={120} />
       {firstFor && (

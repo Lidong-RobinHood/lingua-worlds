@@ -284,3 +284,11 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
   }
   return { items, sawIntro, floor, pretests, notices, introExamples };
 }
+
+/** Leaves a running lesson the way a learner does (PRODUCT_REVIEW §7): X, then "End for now" in the close sheet.
+ * A running lesson keeps its route on a hash change (browser back opens the sheet), so tests end it before `goto`. */
+export async function endLesson(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'End session' }).click();
+  await page.getByTestId('leave-sheet').getByRole('button', { name: 'End for now' }).click();
+  await page.getByTestId('lesson').waitFor({ state: 'detached' });
+}

@@ -77,4 +77,5 @@ export const shellEn = {
   'appearance.sfx.on': 'On',
   'appearance.sfx.off': 'Off',
   'appearance.sfxHelp': 'A soft tone when you get one right and when you finish. Never on a miss, never in the car.',
+  'appearance.system': 'The look follows the language you study. Dark mode, contrast and reduced motion follow your phone\'s settings.',
 } as const;
