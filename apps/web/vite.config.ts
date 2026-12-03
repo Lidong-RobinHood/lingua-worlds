@@ -43,5 +43,6 @@ export default defineConfig({
       },
     }),
   ],
-  build: { target: 'es2020', sourcemap: false },
+  // manifest: lets tools/scripts/check-bundle.mjs tell initial, route and pack chunks apart (UI_SPEC §10)
+  build: { target: 'es2020', sourcemap: false, manifest: true },
 });

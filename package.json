@@ -23,6 +23,8 @@
     "e2e": "pnpm --filter @lw/web e2e",
     "check:licences": "node tools/scripts/check-licences.mjs",
     "check:packs": "node tools/scripts/check-packs.mjs",
+    "check:bundle": "node tools/scripts/check-bundle.mjs",
+    "check:i18n": "node tools/scripts/check-i18n.mjs",
     "audio:render": "node tools/scripts/audio-render.mjs"
   },
   "devDependencies": {
