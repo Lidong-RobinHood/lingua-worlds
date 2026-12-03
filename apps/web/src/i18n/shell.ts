@@ -67,6 +67,7 @@ export const shellEn = {
   'onb.level.title': 'Where are you now?',
   'onb.level.starting': 'Just starting',
   'onb.level.notSure': 'Not sure — check later',
+  'onb.level.coverage': 'Starter content here is around {range}; beginner units are coming.',
   'onb.level.trialOnly': 'Trial languages need no level.',
   'onb.firstLesson': 'Start my first lesson',
   'onb.skipLesson': 'Skip for now',

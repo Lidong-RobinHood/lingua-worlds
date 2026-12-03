@@ -17,6 +17,7 @@ import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { countAnswer, emptyStats } from './sessionStats';
+import { LevelCoverageNote } from '../onboarding/LevelNote';
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
@@ -339,6 +340,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         {breakNote}
+        {query.first === '1' && i === 0 && <LevelCoverageNote entry={entry} chosen={pl.selfRatedLevel} />}
         {isDeepOnly(item) ? (
           <DeepCard
             key={i}

@@ -1,6 +1,6 @@
 // Level labels of graded texts ("A1–A2", "N5–N4", "B1") against the pack's own level list (generic: opaque labels).
 import { describe, expect, it } from 'vitest';
-import { levelIndex, levelSpan, nearLevel } from '../../src';
+import { contentLevels, levelIndex, levelSpan, nearLevel, startsAbove } from '../../src';
 
 const levels = [{ label: 'L1' }, { label: 'L2' }, { label: 'L3' }, { label: 'L4' }, { label: 'L5' }];
 
@@ -25,5 +25,22 @@ describe('levelSpan / levelIndex / nearLevel', () => {
     expect(nearLevel('L5', 2, levels)).toBe(false);
     expect(nearLevel(undefined, 2, levels)).toBe(true);
     expect(nearLevel('zz', 2, levels)).toBe(true);
+  });
+});
+
+describe('contentLevels (pack coverage of its own levels, learner verification finding 9)', () => {
+  const lv = [{ label: 'L1', d0: 12 }, { label: 'L2', d0: 35 }, { label: 'L3', d0: 44 }, { label: 'L4', d0: 62 }, { label: 'L5', d0: 80 }];
+  it('maps the content difficulty range (10th percentile → max) to level indexes', () => {
+    expect(contentLevels(lv, [63, 64, 68, 70, 84, 66, 65, 64, 67, 69])).toEqual({ from: 3, to: 4 });
+    expect(contentLevels(lv, [3, 9, 9, 9, 9, 9, 9, 9, 40, 61])).toEqual({ from: 0, to: 2 });
+    expect(contentLevels(lv, [])).toBeUndefined();
+  });
+  it('startsAbove: the chosen start lies below the content (beginner = the first level); unknown choice → false', () => {
+    const c = { from: 3, to: 4 };
+    expect(startsAbove(c, 0)).toBe(true);
+    expect(startsAbove(c, 2)).toBe(true);
+    expect(startsAbove(c, 3)).toBe(false);
+    expect(startsAbove(c, undefined)).toBe(false);
+    expect(startsAbove(undefined, 0)).toBe(false);
   });
 });

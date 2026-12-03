@@ -67,6 +67,7 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'onb.level.title': 'Wo stehst du gerade?',
   'onb.level.starting': 'Ganz am Anfang',
   'onb.level.notSure': 'Unsicher — später prüfen',
+  'onb.level.coverage': 'Die Startinhalte liegen hier etwa bei {range}; Einheiten für Anfänger kommen noch.',
   'onb.level.trialOnly': 'Für Schnupper-Sprachen braucht es kein Niveau.',
   'onb.firstLesson': 'Erste Lektion starten',
   'onb.skipLesson': 'Erst einmal überspringen',

@@ -16,6 +16,7 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { GOAL_CHOICES } from '../../state/goal';
 import { RestoreBackup } from '../settings/RestoreBackup';
+import { LevelCoverageNote } from './LevelNote';
 
 const PRE = ['welcome', 'learn', 'level'] as const;
 const POST = ['goal', 'languages', 'support', 'storage', 'ui', 'done'] as const;
@@ -218,6 +219,7 @@ export function Onboarding({ step }: { step: string | undefined }) {
                 {m.displayName.native}
               </h2>
               <Pills label={t('onb.packs.level')} options={[BEGINNER, NOT_SURE, ...m.levels.map((l) => l.label)]} value={c.level || undefined} onChange={(level) => setChoices((p) => ({ ...p, [m.lang]: { ...c, level } }))} render={(v) => (v === BEGINNER ? t('onb.level.starting') : v === NOT_SURE ? t('onb.level.notSure') : levelLabel(m.levels.find((l) => l.label === v)!))} />
+              {c.level && <LevelCoverageNote entry={s.packs.find((p) => p.pack.manifest.lang === m.lang)} chosen={c.level === BEGINNER || c.level === NOT_SURE ? undefined : c.level} />}
             </section>
           );
         })}

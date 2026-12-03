@@ -49,3 +49,26 @@ test('ES: Practice lists Write & talk; Settings Back returns to Me when opened f
   await page.getByRole('button', { name: /Back/ }).click();
   await expect(page.getByTestId('progress-es')).toBeVisible();
 });
+
+test('level step honesty: a pack whose content starts above the chosen level says so (JA), ES beginners see nothing; first lesson repeats it', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Let’s start' }).click();
+  await page.getByTestId('pack-ja').locator('button.choice').click();
+  await page.getByTestId('pack-es').locator('button.choice').click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByTestId('level-ja').getByRole('button', { name: 'Just starting', exact: true }).click();
+  await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
+  await expect(page.getByTestId('level-ja').getByTestId('level-coverage')).toHaveText(/^Starter content here is around N\d(–N\d)?; beginner units are coming\.$/);
+  await expect(page.getByTestId('level-es').getByTestId('level-coverage')).toHaveCount(0);
+  // every level stays offered
+  await expect(page.getByTestId('level-ja').getByRole('button', { name: /N5/ })).toBeVisible();
+  await axe(page);
+  // choosing a covered level removes the note
+  await page.getByTestId('level-ja').getByRole('button', { name: /^N1/ }).click();
+  await expect(page.getByTestId('level-ja').getByTestId('level-coverage')).toHaveCount(0);
+  await page.getByTestId('level-ja').getByRole('button', { name: 'Just starting', exact: true }).click();
+  await page.getByRole('button', { name: /Start my first lesson/ }).click();
+  await page.getByTestId('floor-opener').waitFor();
+  await expect(page.getByTestId('level-coverage')).toBeVisible();
+});
