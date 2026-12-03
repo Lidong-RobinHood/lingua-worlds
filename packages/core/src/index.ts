@@ -46,3 +46,6 @@ export * from './profile/newProfile';
 export * from './engine/AuditService';
 export * from './engine/PlateauDetector';
 export * from './engine/WhyProbeService';
+export * from './engine/CoverageEstimator';
+export * from './engine/ErrorBank';
+export * from './engine/NewItemBudget';

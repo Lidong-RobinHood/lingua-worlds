@@ -145,3 +145,23 @@ export const WHY_UNIT_COOLDOWN_DAYS = 14;
 export const WHY_UNIT_KINDS: readonly string[] = ['grammar', 'variant', 'pragmatics', 'chunk'];
 /** §19: learner-model weight of the logged 'why' event (it never carries a rating, so FSRS and mastery ignore it). */
 export const WHY_LEARNER_WEIGHT = { self: 0.3, ok: 1.0, partial: 1.0, wrong: 1.0 } as const;
+// M4: coverage / error bank / budget
+/** ALGORITHMS §7: a lemma counts as known when R (or K) ≥ this. */
+export const COVERAGE_KNOWN_R = 0.9;
+/** ALGORITHMS §7 lower bounds of the bands (below `intensive` = challenging). */
+export const COVERAGE_BANDS = { comfort: 0.98, standard: 0.95, intensive: 0.9 } as const;
+/** ALGORITHMS §7: a grammar point counts as known at K ≥ 0.6; the band uses min(lexical, grammar + 0.05). */
+export const COVERAGE_GRAMMAR_K = 0.6;
+export const COVERAGE_GRAMMAR_SLACK = 0.05;
+/** ALGORITHMS §13: error-cloze sources, focus window / top-N, recurrence threshold (pieces > 3), feedback cap per piece. */
+export const ERROR_CLOZE_SOURCES: readonly string[] = ['writing', 'conversation', 'speaking'];
+export const ERROR_FOCUS_WINDOW_DAYS = 28;
+export const ERROR_FOCUS_TOP = 3;
+export const ERROR_RECURRENCE_PIECES = 3;
+export const ERROR_FEEDBACK_MAX_CATEGORIES = 3;
+/** ALGORITHMS §15 forecast: horizon, week-1 peak ≤ 1.5 × review budget, a new card = 2 reviews on day 0, Again depth ≤ 3. */
+export const FORECAST_HORIZON_DAYS = 30;
+export const FORECAST_PEAK_DAYS = 7;
+export const FORECAST_PEAK_FACTOR = 1.5;
+export const NEW_CARD_INTRO_REVIEWS = 2;
+export const NEW_CARD_AGAIN_DEPTH = 3;
