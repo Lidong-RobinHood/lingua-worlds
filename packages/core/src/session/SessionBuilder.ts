@@ -219,7 +219,9 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
     } else {
       const line = open.kind === 'opener' ? open.scenes[0]! : i.floor.scenes[0]!;
       output = { kind: 'echo', id: 'echo', line: { id: line.id, text: line.text }, seconds: FLOOR_EST_SEC.echo };
-      core.push(output);
+      // the 2-min cap holds: at the cap the echo takes the last item's place
+      if (core.length >= maxItems) core[core.length - 1] = output;
+      else core.push(output);
     }
   }
   const items: PlanItem[] = [open, ...core, nat, cul];
