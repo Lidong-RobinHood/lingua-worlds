@@ -264,6 +264,19 @@ export interface ChallengeRow {
   probationUntil?: number;
 }
 
+/** DATA_MODEL §3.2 captures (lang-<id>): one-tap capture inbox (the §11 close block writes `manual` rows). */
+export interface CaptureRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  text: string;
+  lemmaKey?: string;
+  source: 'reader' | 'watch' | 'conversation' | 'episode' | 'manual';
+  sourceRef?: string;
+  note?: string;
+  status: 'inbox' | 'added' | 'dismissed';
+}
+
 export interface ContextSeenRow {
   profileId: string;
   unitId: string;

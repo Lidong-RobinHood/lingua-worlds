@@ -3,6 +3,7 @@
 import type { ReviewEvent } from '../model/events';
 import type { AuditRow, AuditStatus } from '../engine/AuditService';
 import type {
+  CaptureRow,
   AppErrorRow,
   BackupMetaRow,
   CardRow,
@@ -92,6 +93,9 @@ export interface LangRepo {
   putKnowledge(rows: KnowledgeRow[]): Promise<void>;
   listChallenges(profileId: string): Promise<ChallengeRow[]>;
   putChallenge(row: ChallengeRow): Promise<void>;
+  // §11 close block: the capture inbox
+  listCaptures(profileId: string): Promise<CaptureRow[]>;
+  putCapture(row: CaptureRow): Promise<void>;
   listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;

@@ -2,7 +2,7 @@
 // Content load, plan, task queue, submit (event before card, one transaction), "I was right", session row.
 import type { BacklogLevel, FacetCode, PickerContext, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
-import type { CardRow, ContentContextRow, ContentUnitRow, MasteryRow, MnemonicRow, SessionRow } from '../model/rows';
+import type { CaptureRow, CardRow, ContentContextRow, ContentUnitRow, MasteryRow, MnemonicRow, SessionRow } from '../model/rows';
 import type { CheckMode, CheckResult, LanguagePack, PackManifestLite } from '../ports/pack';
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
@@ -47,6 +47,9 @@ import {
 } from './SeedSession';
 export type { SessionStep } from './SeedSession';
 import { buildScreenPlan, type FloorContent, type SessionPlan } from './SessionBuilder';
+import { planAllocation, weekFractionOf, type Allocation } from './Allocator';
+import { buildDeepPlan, deepPlanSeconds, type DeepSessionPlan } from './DeepSessionTemplate';
+import { deepBudgetOf, explainCode, langStateOf } from './DeepSession';
 
 const statsOf = (m: Pick<MasteryRow, 'lastAuditAt' | 'auditPasses' | 'auditFails'>): AuditStats => ({ auditPasses: m.auditPasses, auditFails: m.auditFails, ...(m.lastAuditAt !== undefined ? { lastAuditAt: m.lastAuditAt } : {}) });
 
@@ -236,8 +239,18 @@ export class SeedRunner {
     return id;
   }
 
+  /** §11 close block: a captured word or phrase goes into the capture inbox (turning it into a card comes later). */
+  async capture(args: { profileId: string; lang: string; text: string; sessionId: string }): Promise<CaptureRow | undefined> {
+    const text = args.text.trim();
+    if (!text) return undefined;
+    const row: CaptureRow = { id: uuidv7(this.clock, this.rng), profileId: args.profileId, ts: this.clock.now().getTime(), text, source: 'manual', sourceRef: `session:${args.sessionId}`, status: 'inbox' };
+    await (await this.repos.lang(args.lang)).putCapture(row);
+    return row;
+  }
+
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; soundOff?: boolean; context?: PickerContext }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan }> {
+  /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -311,10 +324,37 @@ export class SeedRunner {
       if (auditSteps.length) kept = mixAudits(kept, auditSteps, this.rng.fork('audit-place'));
     }
     const explicitConfidence = await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]);
-    if (!args.floor || kept.length === 0) return { steps: kept, estSec: plan.estSec, explicitConfidence };
+    // §10 allocator for the deep budgets: Home starts one language at a time (explicitLang), so the shape is 'deep'
+    const budget = deepBudgetOf(args.minutes);
+    let allocation: Allocation | undefined;
+    if (budget && isScreenContext({ mode: 'screen', context })) {
+      const sessions = await this.repos.core.listSessions(args.profileId, 200);
+      const state = langStateOf({ lang: args.lang, pl, cards, sessions, now, todayKey: today, retrievability: (c, t) => this.sched.retrievability(c, t), backlog: guard.level });
+      allocation = planAllocation({ budgetMin: budget, context, mode: 'screen', explicitLang: args.lang, now, langs: [state], weekFraction: weekFractionOf(this.clock, now) });
+    }
+    const explain = allocation ? { allocation, explanation: allocation.explanation.map(explainCode) } : {};
+    if (!args.floor || kept.length === 0) return { steps: kept, estSec: allocation && kept.length ? budget! * 60 : plan.estSec, explicitConfidence, ...explain };
     // §9: screen plan with the immersion floor; reading position = θ_reading − reading offset (§9.1 coverage labels)
     const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
     const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
+    if (budget && allocation?.shape === 'deep') {
+      // §11: no pack ships deep input texts or output prompts yet, so the input block uses natural-speed clips
+      const deep = buildDeepPlan({
+        minutes: budget,
+        reviews: kept.filter((x) => !x.intro),
+        newSteps: kept.filter((x) => x.intro),
+        floor: args.floor,
+        soundOff: args.soundOff ?? false,
+        firstOfDay,
+        readingPosition,
+        canSpeak: context === 'home' || context === 'desk',
+        llmAvailable: args.llmAvailable ?? false,
+        ...(budget === 60 ? { extension: { kind: 'secondInput' as const } } : {}),
+        rng: this.rng.fork('deep'),
+      });
+      const inDeep = deep.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
+      return { steps: inDeep, estSec: deepPlanSeconds(deep), explicitConfidence, deep, ...explain };
+    }
     const screen = buildScreenPlan({
       minutes: args.minutes,
       reviews: kept.filter((x) => !x.intro),

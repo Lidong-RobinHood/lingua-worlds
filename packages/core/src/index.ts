@@ -52,6 +52,7 @@ export * from './engine/ErrorBank';
 export * from './engine/NewItemBudget';
 export * from './session/Allocator';
 export * from './session/DeepSessionTemplate';
+export * from './session/DeepSession';
 export * from './engine/KnowledgeEffects';
 export * from './engine/ProbeService';
 export * from './engine/ChallengeService';

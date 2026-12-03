@@ -1,7 +1,7 @@
 // LangRepo on Dexie (DATA_MODEL §3).
 import type Dexie from 'dexie';
 import { LANG_BACKUP_TABLES } from '@lw/core';
-import type { AuditRow, AuditStatus, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites } from '@lw/core';
+import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites } from '@lw/core';
 
 const C_TABLES = ['c_meta', 'c_units', 'c_contexts'] as const;
 
@@ -99,6 +99,12 @@ export class DexieLangRepo implements LangRepo {
   }
   async putChallenge(row: ChallengeRow): Promise<void> {
     await this.db.table('challenges').put(row);
+  }
+  async listCaptures(profileId: string): Promise<CaptureRow[]> {
+    return (await this.db.table<CaptureRow>('captures').orderBy('ts').toArray()).filter((r) => r.profileId === profileId);
+  }
+  async putCapture(row: CaptureRow): Promise<void> {
+    await this.db.table('captures').put(row);
   }
 
   async dumpUserTables(): Promise<Record<string, unknown[]>> {

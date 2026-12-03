@@ -2,7 +2,7 @@
 // items without any mastery; an ES jump-ahead challenge passes into probation and starts the 7-day cooldown.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard } from './helpers';
+import { correctAnswer, dump, onboard, runSession } from './helpers';
 
 const LANG = 'es';
 type Ev = { kind: string; rating?: number; masteryEligible: boolean };
@@ -91,4 +91,37 @@ test('M4 ES jump-ahead challenge from Progress: a pass puts the items on probati
   await page.getByRole('button', { name: 'Done' }).click();
   await page.getByTestId(`progress-${LANG}`).getByRole('button', { name: label }).click();
   await expect(page.getByTestId('challenge-later')).toContainText('can be taken again from');
+});
+
+test('M4 ES 30-minute deep session at a desk, sound off: why-lines on Home, §11 blocks, written self-review, break prompt, stored blocks', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.clock.install();
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
+  await page.getByRole('group', { name: 'Where are you?' }).getByRole('button', { name: 'desk', exact: true }).click();
+  await page.getByRole('group', { name: 'How much time do you have?' }).getByRole('button', { name: '30 min', exact: true }).click();
+  await page.getByRole('button', { name: '🔇 Sound off' }).click();
+  await expect(page.getByTestId('home-deep')).toContainText('Deep session');
+  await axe(page);
+  await page.getByRole('button', { name: '▶ Start' }).click();
+  let jumped = false;
+  const r = await runSession(page, LANG, {
+    onFloor: async (kind) => {
+      if (kind === 'deep-input' || kind === 'deep-output' || kind === 'deep-selfreview' || kind === 'deep-cando') await axe(page);
+      // §11 break prompt: 26 minutes pass during the input block
+      if (kind === 'deep-input' && !jumped) {
+        jumped = true;
+        await page.clock.fastForward('26:00');
+      }
+    },
+  });
+  for (const k of ['opener', 'natural', 'deep-input', 'deep-output', 'culture', 'deep-capture', 'deep-cando', 'break']) expect(r.floor).toContain(k);
+  expect(r.floor).not.toContain('deep-fluency'); // 30 min drops fluency (§11)
+  type Row = { plannedMinutes: number; blocks: { kind: string }[]; explanation: string[]; floor?: { output: string } };
+  const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as Row[];
+  const row = sessions.find((x) => x.plannedMinutes === 30)!;
+  expect(row.blocks.map((b) => b.kind)).toEqual(['opener', 'warmup', 'input', 'language', 'output', 'close']);
+  expect(row.explanation[0]).toBe(`explicit|${LANG}|study`);
+  expect(row.floor?.output).toBe('verified');
+  const captures = (await dump(page, `lingua-worlds:lang-${LANG}`, 'captures')) as { text: string; status: string; source: string }[];
+  expect(captures).toEqual([expect.objectContaining({ text: 'test', status: 'inbox', source: 'manual' })]);
 });
