@@ -178,7 +178,7 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
           {t('commute.carSafety')}
         </p>
       )}
-      <p className="muted">
+      <p className={car ? undefined : 'muted'}>
         {t('commute.meta', { n: minutes, ctx: t(`home.ctx.${ctx}`) })} · {graded ? t('commute.graded') : t('commute.auto')}
       </p>
       {phase === 'loading' && <p>{t('common.loading')}</p>}
@@ -190,7 +190,7 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
       {(phase === 'playing' || phase === 'paused') && cur && (
         <>
           <div className="card commute-now" data-testid="commute-chapter" data-kind={cur.kind} data-index={ch}>
-            <p className="muted">
+            <p className={car ? undefined : 'muted'}>
               {t(`commute.ch.${cur.kind}`)} · {t('session.progress', { i: ch + 1, n: chapters.length })}
             </p>
             {cur.rehearsal && <p data-testid="rehearsal">{t(cur.rehearsal === 'silent' ? 'commute.silent' : 'commute.aloud')}</p>}
