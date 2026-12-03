@@ -22,6 +22,7 @@ export * from './engine/CueRotation';
 export * from './engine/LearnerModel';
 export * from './engine/FrontierSelector';
 export * from './engine/LearnerReplay';
+export * from './engine/MasteryService';
 export * from './backup/tables';
 export * from './backup/canonical';
 export * from './backup/bundle';

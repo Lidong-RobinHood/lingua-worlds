@@ -1,0 +1,105 @@
+// TEST_PLAN §4.3 honest mastery (200 runs): items 1, 2, 3, 7, 8 over random event sequences.
+import fc from 'fast-check';
+import { describe, expect, it } from 'vitest';
+import { foldMastery, unitMastery } from '../../src';
+import type { ReviewEvent } from '../../src';
+
+const DAY = 86_400_000;
+const T0 = Date.UTC(2026, 0, 1, 9);
+const dayOf = (ts: number) => new Date(ts).toISOString().slice(0, 10);
+
+const stepArb = fc.record({
+  gapHours: fc.integer({ min: 0, max: 24 * 12 }),
+  kind: fc.constantFrom('review', 'review', 'review', 'audit', 'transfer', 'exposure', 'pretest', 'self_report', 'challenge', 'mock'),
+  correct: fc.boolean(),
+  sure: fc.boolean(),
+  hints: fc.constantFrom(0, 0, 0, 1),
+  overridden: fc.constantFrom(false, false, false, true),
+  slow: fc.constantFrom(false, false, true),
+  choice: fc.constantFrom(false, false, false, true),
+  heldOut: fc.constantFrom(false, false, true),
+  ctx: fc.integer({ min: 0, max: 5 }),
+  source: fc.constantFrom(undefined, 'writing', 'conversation'),
+});
+
+type Step = typeof stepArb extends fc.Arbitrary<infer T> ? T : never;
+
+function toEvents(steps: Step[]): ReviewEvent[] {
+  let ts = T0;
+  return steps.map((s, k) => {
+    ts += s.gapHours * 3_600_000;
+    const graded = s.kind === 'review' || s.kind === 'audit' || s.kind === 'transfer';
+    const eligible = graded && s.kind !== 'transfer' && s.correct && s.sure && !s.hints && !s.overridden && !s.slow && !s.choice && !s.heldOut;
+    const e: ReviewEvent = {
+      id: `e${String(k).padStart(4, '0')}`, profileId: 'p', lang: 'xx', ts, dayKey: dayOf(ts), deviceId: 'd', kind: s.kind as ReviewEvent['kind'], unitId: 'u', facet: 'W', taskType: 't', mode: 'screen',
+      contextId: s.heldOut ? `h${s.ctx}` : `c${s.ctx}`, heldOut: s.heldOut, correct: s.correct, confidence: s.sure ? 'sure' : 'unsure', hintsUsed: s.hints, overridden: s.overridden,
+      taskFormat: s.choice ? 'choice' : 'typedShort', evidenceWeight: 1, masteryEligible: eligible, schedulerVersion: 'v',
+      ...(graded ? { rating: (s.correct ? (s.sure && !s.hints && !s.overridden ? 3 : 2) : 1) as 1 | 2 | 3 } : {}),
+      ...(s.kind === 'transfer' && s.source ? { transferSource: s.source as 'writing' | 'conversation' } : {}),
+    };
+    return e;
+  });
+}
+
+describe('honest mastery properties (TEST_PLAN §4.3)', () => {
+  it('1 + 2: mastered ⇒ ≥ 2 eligible recalls ≥ 7 d apart in distinct contexts + a transfer; ineligible events never are recalls', () => {
+    fc.assert(
+      fc.property(fc.array(stepArb, { minLength: 1, maxLength: 60 }), (steps) => {
+        const events = toEvents(steps);
+        const byId = new Map(events.map((e) => [e.id, e]));
+        const m = foldMastery(events, dayOf).get('u|W');
+        if (!m) return;
+        for (const r of m.recalls) expect(byId.get(r.eventId)!.masteryEligible).toBe(true);
+        if (m.masteredAt !== undefined) {
+          expect(m.recalls.length).toBeGreaterThanOrEqual(2);
+          for (let k = 1; k < m.recalls.length; k++) expect(m.recalls[k]!.ts - m.recalls[k - 1]!.ts).toBeGreaterThanOrEqual(7 * DAY);
+          expect(new Set(m.recalls.map((r) => r.contextId)).size).toBe(m.recalls.length);
+          expect(m.transferEventId).toBeDefined();
+        }
+      }),
+      { numRuns: 200 },
+    );
+  });
+  it('3: needs-refresh transitions (same-day misses keep it; later-day lapse or failed audit revokes)', () => {
+    fc.assert(
+      fc.property(fc.array(stepArb, { minLength: 2, maxLength: 60 }), (steps) => {
+        const events = toEvents(steps);
+        for (let k = 1; k < events.length; k++) {
+          const before = foldMastery(events.slice(0, k), dayOf).get('u|W');
+          const after = foldMastery(events.slice(0, k + 1), dayOf).get('u|W')!;
+          const e = events[k]!;
+          if (!before || before.masteredAt === undefined) continue;
+          if (e.kind === 'audit' && e.correct === false) expect(after.masteredAt).toBeUndefined();
+          else if (e.rating === 1 && before.needsRefreshSince === undefined && before.refreshedAt === undefined) {
+            expect(after.needsRefreshSince).toBe(e.ts);
+            expect(after.recalls).toEqual(before.recalls);
+          } else if (e.rating === 1 && before.needsRefreshSince !== undefined) {
+            if (dayOf(e.ts) === dayOf(before.needsRefreshSince)) {
+              expect(after.masteredAt).toBeDefined();
+              expect(after.recalls).toEqual(before.recalls);
+            } else expect(after.masteredAt).toBeUndefined();
+          }
+        }
+      }),
+      { numRuns: 200 },
+    );
+  });
+  it('7 + 8: unit mastery ignores S; LLM-verified transfer needs no confidence, held-out transfer needs sure', () => {
+    fc.assert(
+      fc.property(fc.array(stepArb, { minLength: 1, maxLength: 40 }), (steps) => {
+        const events = toEvents(steps);
+        const sEvents = events.map((e) => ({ ...e, facet: 'S' as const, id: `s${e.id}` }));
+        const withS = foldMastery([...events, ...sEvents], dayOf);
+        const without = foldMastery(events, dayOf);
+        expect(unitMastery(['W'], withS, 'u')).toEqual(unitMastery(['W'], without, 'u'));
+        const m = without.get('u|W');
+        if (m?.transferEventId) {
+          const t = events.find((e) => e.id === m.transferEventId)!;
+          const llmVerified = t.kind === 'transfer' && !!t.transferSource;
+          if (!llmVerified) expect(t.heldOut === true && t.confidence === 'sure').toBe(true);
+        }
+      }),
+      { numRuns: 200 },
+    );
+  });
+});

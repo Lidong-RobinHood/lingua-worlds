@@ -53,6 +53,8 @@ export const OVERCONFIDENCE = { window: 100, alertRate: 0.15, explicitAnswers: 5
 export const MASTERY_RECALLS = 2;
 export const MASTERY_MIN_GAP_DAYS = 7;
 export const MASTERY_TRANSFERS = 1;
+export const MASTERY_RELAPSE_WINDOW_DAYS = 30;
+export const PERCEPTION_MASTERY = { minGapDays: 7, minTrials: 10, minAccuracy: 0.9, minTalkers: 2, transferAccuracy: 0.8 } as const;
 
 export const MIN_CONTEXTS = { tracked: 6, receptiveOwn: 2, user: 3 } as const;
 
