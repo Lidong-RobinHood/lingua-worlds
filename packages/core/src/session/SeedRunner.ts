@@ -2,7 +2,7 @@
 // Content load, plan, task queue, submit (event before card, one transaction), "I was right", session row.
 import type { BacklogLevel, FacetCode, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
-import type { CardRow, ContentContextRow, ContentUnitRow, SessionRow } from '../model/rows';
+import type { CardRow, ContentContextRow, ContentUnitRow, MnemonicRow, SessionRow } from '../model/rows';
 import type { CheckMode, CheckResult, LanguagePack, PackManifestLite } from '../ports/pack';
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
@@ -15,6 +15,7 @@ import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingServ
 import { isHeldOutFor, rotateContext } from '../engine/ContextRotator';
 import { evidenceOnlyEvent, explanationCollapsed, firstEncounterEnabled, type NoticeTask } from './FirstEncounter';
 import { errorBankEntry, needsUnseenContext } from '../engine/Misconception';
+import { hookHidden, parkCard, rescueDecision, unparkDue } from '../engine/LapseRescue';
 import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
 import { SKILL_OF } from '../engine/LearnerModel';
@@ -91,6 +92,8 @@ export interface SubmitResult {
   expected: string;
   /** §26.4: a sure-but-wrong answer is asked again 3–5 items later in a different context. */
   reask?: SessionStep;
+  /** §14: show the rescue sheet ("keeps escaping") or the leech options. */
+  rescue?: 'offer' | 'leech';
 }
 
 interface TaskCtx {
@@ -102,6 +105,7 @@ interface TaskCtx {
   slang: 'off' | 'recognition' | 'on';
   events: ReviewEvent[];
   cards: CardRow[];
+  simpler?: ReadonlySet<string>;
 }
 
 /** §4 leakage: a step whose TL answer already appeared in an earlier shown sentence is left for a later session. */
@@ -189,7 +193,11 @@ export class SeedRunner {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
-    const [rows, cards] = await Promise.all([repo.listUnits(), repo.listCards(args.profileId)]);
+    const [rows, stored] = await Promise.all([repo.listUnits(), repo.listCards(args.profileId)]);
+    // §14 parked cards come back with their FSRS state after PARK_DAYS
+    const back = unparkDue(stored, now);
+    if (back.length) await repo.putCards(back);
+    const cards = stored.map((c) => back.find((b) => b.unitId === c.unitId && b.facet === c.facet) ?? c);
     const units = rows.map(seedUnitOf);
     const byId = new Map(units.map((u) => [u.id, u]));
     const newToday = new Set(cards.filter((c) => c.introducedAt !== undefined && this.clock.localDayKey(new Date(c.introducedAt)) === today).map((c) => c.unitId)).size;
@@ -215,11 +223,13 @@ export class SeedRunner {
     const steps: SessionStep[] = [];
     const prof = await this.repos.core.getProfile(args.profileId);
     const cueLangs = cueLanguages(args.supportLangs, prof?.repertoire.languages ?? []);
-    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: cueLangs.length ? cueLangs : args.supportLangs, rng: this.rng.fork('ctx'), slang: pl?.slang ?? 'recognition', events, cards };
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: cueLangs.length ? cueLangs : args.supportLangs, rng: this.rng.fork('ctx'), slang: pl?.slang ?? 'recognition', events, cards, simpler: new Set((await this.repos.core.getSetting<string[]>(args.profileId, `simplerContext:${args.lang}`)) ?? []) };
     for (const c of plan.reviews) {
       const u = byId.get(c.unitId);
       const t = u && (await this.taskFor(tc, u, c.facet));
-      if (t) steps.push({ task: t });
+      if (!t) continue;
+      const hook = await this.hookFor(repo, args.profileId, c.unitId, c.facet, events);
+      steps.push({ task: t, ...(hook ? { hook } : {}) });
     }
     for (const u of plan.newUnits) {
       const t = await this.taskFor(tc, u, entryFacet(u));
@@ -270,12 +280,78 @@ export class SeedRunner {
     const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
     const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
     const requireUnseen = needsUnseenContext(tc.events, u.id, facet);
-    const ctx = rotateContext({ unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, purpose: 'practice', slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}) });
+    const ctx = rotateContext({ unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, purpose: 'practice', slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) });
     if (!ctx || ctx.id === avoid) return undefined;
     // §26.6: rotate the cue language away from the unit's last cue (text mode only until paraphrases/pictures exist).
     const lastEv = tc.events.filter((e) => e.unitId === u.id && e.cueLang).sort((a, b) => b.ts - a.ts)[0];
     const cue = chooseCue({ langs: tc.cueLangs.filter((l) => ctx.gloss[l]), modes: ['text'], ...(lastEv?.cueLang ? { last: { lang: lastEv.cueLang, mode: 'text' as const } } : {}), rng: tc.rng });
     return buildRecallTask(u, facet, ctx, tc.supportLangs, cue.lang || undefined);
+  }
+
+  private readonly sessionRescues = new Map<string, number>();
+
+  /** §14 decision after an Again; an offer marks the card (lapseRescueOffered = 1) and counts against the caps. */
+  private async rescueFor(repo: LangRepo, profileId: string, lang: string, sessionId: string, card: CardRow, today: string): Promise<'offer' | 'leech' | undefined> {
+    const events = await repo.listEvents(profileId);
+    const voided = new Set(events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
+    const sessionFails = events.filter((e) => e.sessionId === sessionId && e.unitId === card.unitId && e.facet === card.facet && e.kind === 'review' && e.correct === false && !voided.has(e.id)).length;
+    const dayKey = `rescues:${lang}`;
+    const day = (await this.repos.core.getSetting<{ day: string; n: number }>(profileId, dayKey)) ?? { day: today, n: 0 };
+    const dayRescues = day.day === today ? day.n : 0;
+    const never = ((await this.repos.core.getSetting<string[]>(profileId, `noRescue:${lang}`)) ?? []).includes(`${card.unitId}|${card.facet}`);
+    const d = rescueDecision({ card, rating: 1, sessionFails, sessionRescues: this.sessionRescues.get(sessionId) ?? 0, dayRescues, never, mode: 'screen' });
+    if (d === 'offer') {
+      await repo.putCards([{ ...card, lapseRescueOffered: 1 }]);
+      this.sessionRescues.set(sessionId, (this.sessionRescues.get(sessionId) ?? 0) + 1);
+      await this.repos.core.putSetting({ profileId, key: dayKey, value: { day: today, n: dayRescues + 1 }, updatedAt: this.clock.now().getTime() });
+      return 'offer';
+    }
+    return d === 'leech' ? 'leech' : undefined;
+  }
+
+  private async hookFor(repo: LangRepo, profileId: string, unitId: string, facet: FacetCode, events: ReviewEvent[]): Promise<SessionStep['hook']> {
+    const mine = (await repo.listMnemonics(profileId, unitId)).filter((m) => m.status === 'mine').sort((a, b) => b.updatedAt - a.updatedAt)[0];
+    if (!mine) return undefined;
+    const hidden = mine.hiddenBehindHint || hookHidden(mine, events.filter((e) => e.unitId === unitId), facet);
+    if (hidden && !mine.hiddenBehindHint) await repo.putMnemonic({ ...mine, hiddenBehindHint: true, updatedAt: this.clock.now().getTime() });
+    return { text: mine.text, hidden };
+  }
+
+  /** §14 rescue choice: saves the hook (status 'mine') and returns the re-test step (caller places it 3–5 items later). */
+  async saveHook(args: { pack: LanguagePack; profileId: string; unitId: string; facet: FacetCode; type: MnemonicRow['type']; text: string; source: MnemonicRow['source']; supportLangs: string[] }): Promise<SessionStep | undefined> {
+    const repo = await this.repos.lang(args.pack.manifest.lang);
+    const now = this.clock.now().getTime();
+    await repo.putMnemonic({ id: uuidv7(this.clock, this.rng), profileId: args.profileId, unitId: args.unitId, type: args.type, text: args.text.trim(), status: 'mine', source: args.source, hiddenBehindHint: false, createdAt: now, updatedAt: now });
+    const unit = await this.unitOf(repo, args.unitId);
+    if (!unit) return undefined;
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('retest'), slang: 'recognition', events: await repo.listEvents(args.profileId), cards: await repo.listCards(args.profileId) };
+    const t = await this.taskFor(tc, unit, args.facet);
+    return t ? { task: t, hook: { text: args.text.trim(), hidden: false } } : undefined;
+  }
+
+  /** "Not now" keeps the one-time offer used; "Never for this item" also stops future offers. */
+  async declineRescue(args: { lang: string; profileId: string; unitId: string; facet: FacetCode; never: boolean }): Promise<void> {
+    if (!args.never) return;
+    const key = `noRescue:${args.lang}`;
+    const list = (await this.repos.core.getSetting<string[]>(args.profileId, key)) ?? [];
+    await this.repos.core.putSetting({ profileId: args.profileId, key, value: [...new Set([...list, `${args.unitId}|${args.facet}`])], updatedAt: this.clock.now().getTime() });
+  }
+
+  /** §14 leech options: park PARK_DAYS (manual event, FSRS intact), simpler context, or keep as is. */
+  async leechChoice(args: { pack: LanguagePack; profileId: string; unitId: string; facet: FacetCode; choice: 'park' | 'simpler' | 'keep'; sessionId: string }): Promise<void> {
+    const lang = args.pack.manifest.lang;
+    const repo = await this.repos.lang(lang);
+    const now = this.clock.now();
+    if (args.choice === 'park') {
+      const card = await repo.getCard(args.profileId, args.unitId, args.facet);
+      if (!card) return;
+      const ev: ReviewEvent = { id: uuidv7(this.clock, this.rng), profileId: args.profileId, lang, ts: now.getTime(), dayKey: this.clock.localDayKey(now), sessionId: args.sessionId, deviceId: await this.deviceId(), kind: 'manual', unitId: args.unitId, facet: args.facet, taskType: 'park', mode: 'screen', evidenceWeight: 0, masteryEligible: false, schedulerVersion: card.schedulerVersion };
+      await repo.recordReview(ev, [parkCard(card, now)]);
+    } else if (args.choice === 'simpler') {
+      const key = `simplerContext:${lang}`;
+      const list = (await this.repos.core.getSetting<string[]>(args.profileId, key)) ?? [];
+      await this.repos.core.putSetting({ profileId: args.profileId, key, value: [...new Set([...list, `${args.unitId}|${args.facet}`])], updatedAt: now.getTime() });
+    }
   }
 
   /** §26.1: pretest in another practice context + NOTICE_ITEMS span-tap items (other contexts when available). */
@@ -384,7 +460,11 @@ export class SeedRunner {
       count: (prevSeen?.count ?? 0) + 1,
       lastResult: check.correct ? 'ok' : 'fail',
     });
-    const out: SubmitResult = { check, event: g.event, cardBefore: card, cardAfter: g.card, expected: step.task.expected[0] ?? '' };
+    let out: SubmitResult = { check, event: g.event, cardBefore: card, cardAfter: g.card, expected: step.task.expected[0] ?? '' };
+    if (g.event.rating === 1) {
+      const rescue = await this.rescueFor(repo, args.profileId, lang, args.sessionId, g.card, today);
+      if (rescue) out = { ...out, rescue, cardAfter: rescue === 'offer' ? { ...g.card, lapseRescueOffered: 1 } : g.card };
+    }
     if (!g.event.misconception || !unit) return out;
     // §26.4 (4) error bank, (2) re-ask in a different context (the caller places it 3–5 items later)
     const bankRow = errorBankEntry({ event: g.event, expected: out.expected, kind: unit.kind, explanation: '', existing: await repo.listErrorBank(args.profileId), id: uuidv7(this.clock, this.rng) });

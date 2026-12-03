@@ -228,6 +228,20 @@ export interface ContextSeenRow {
   lastResult: 'ok' | 'fail';
 }
 
+/** DATA_MODEL §3.2 mnemonics (lang-<id>); ALGORITHMS §14. */
+export interface MnemonicRow {
+  id: string;
+  profileId: string;
+  unitId: string;
+  type: 'keyword' | 'component' | 'personal' | 'own' | 'chant' | 'palace' | 'image';
+  text: string;
+  status: 'mine' | 'suggested' | 'accepted' | 'retired';
+  source: 'pack' | 'llm' | 'user';
+  hiddenBehindHint: boolean;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface HiddenItemRow {
   id: string;
   profileId: string;

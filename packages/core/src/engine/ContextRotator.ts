@@ -28,6 +28,8 @@ export interface RotationInput {
   requireUnseen?: boolean;
   /** §26.4 re-ask: never the context just answered (when the unit has another one). */
   avoidId?: string;
+  /** §14 leech option "simpler context": the shortest eligible sentence. */
+  preferSimple?: boolean;
 }
 
 export function isHeldOutFor(c: ContentContextRow, unitId: string): boolean {
@@ -67,6 +69,7 @@ export function rotateContext(i: RotationInput): ContentContextRow | null {
     const trap = cand.find((c) => c.situation === 'ambiguous');
     if (trap) return trap;
   }
+  if (i.preferSimple) return [...cand].sort((a, b) => a.text.length - b.text.length || (a.id < b.id ? -1 : 1))[0] ?? null;
   const last = i.contexts.find((c) => c.id === bySeen[0]?.contextId);
   const shown = (id: string) => i.seen.filter((s) => s.contextId === id).reduce((n, s) => n + s.count, 0);
   const score = (c: ContentContextRow) =>

@@ -30,10 +30,11 @@ export function Sentence({ pack, task, reveal }: { pack: LanguagePack; task: Rec
 }
 
 /** `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged). */
-export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void; onDontKnow?: () => void }) {
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void }) {
   const testId = onDontKnow ? 'pretest' : 'recall';
   const { t } = useI18n();
   const [value, setValue] = useState('');
+  const [hintShown, setHintShown] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   const sureRef = useRef<HTMLButtonElement>(null);
   const onChoiceKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -45,6 +46,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   };
   useEffect(() => {
     setValue('');
+    setHintShown(false);
     ref.current?.focus();
   }, [task.contextId, task.facet]);
   const submit = (c: 'sure' | 'unsure') => {
@@ -75,6 +77,23 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
         <p className="muted" lang={task.cueLang}>
           {task.cue}
         </p>
+      )}
+      {hook && (!hook.hidden || hintShown) && (
+        <p className="muted small" data-testid="hook">
+          {t('hook.label')}: {hook.text}
+        </p>
+      )}
+      {hook?.hidden && !hintShown && (
+        <button
+          type="button"
+          className="linkbtn"
+          onClick={() => {
+            setHintShown(true);
+            onHint?.();
+          }}
+        >
+          {t('hook.hint')}
+        </button>
       )}
       <label className="sr-only" htmlFor="answer">
         {t('session.answer')}

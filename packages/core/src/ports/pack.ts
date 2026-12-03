@@ -1,6 +1,14 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
 import type { FacetCode, RegisterValue } from '../model/enums';
 
+/** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
+export interface PoolHook {
+  unitId: string;
+  type: 'keyword' | 'component' | 'chant' | 'image';
+  text: Record<string, string>;
+  status: 'suggested';
+}
+
 export type CheckMode = 'strict' | 'lenient';
 export type Partial3 = null | 'register' | 'accent' | 'minor';
 
@@ -61,4 +69,6 @@ export interface LanguagePack {
   manifest: PackManifestLite;
   text: { typography: Typography; normalise(input: string): NormaliseResult };
   check: AnswerChecker;
+  /** LANGUAGE_PACK_SPEC §3 MemoryAids (subset): the pack's hook pool for the §14 rescue sheet. */
+  aids?: { mnemonicPool: PoolHook[] };
 }

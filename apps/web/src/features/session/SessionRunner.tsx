@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report.
 import { useEffect, useRef, useState } from 'react';
 import { insertReask, introOf, reaskOffset, uuidv7 } from '@lw/core';
-import type { ContentUnitRow, FloorReport, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
+import type { ContentUnitRow, FloorReport, MnemonicRow, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -11,6 +11,7 @@ import { usePack, useServices } from '../../state/services';
 import { FloorCard } from './FloorCards';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
+import { LeechSheet, RescueSheet } from './RescueSheet';
 
 type Phase = 'loading' | 'floor' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
@@ -32,6 +33,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [floorReport, setFloorReport] = useState<FloorReport | undefined>();
   const [collapsed, setCollapsed] = useState(false);
   const [noticeIdx, setNoticeIdx] = useState(0);
+  const [hints, setHints] = useState(0);
+  const [sheet, setSheet] = useState<'rescue' | 'leech' | 'saved' | 'done' | undefined>();
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
@@ -71,6 +74,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const item = list[idx];
     setResult(undefined);
     setOverridden(false);
+    setHints(0);
+    setSheet(undefined);
     if (!item) {
       setPhase(list.length ? 'end' : 'empty');
       return;
@@ -142,10 +147,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         response: answer,
         confidence,
         rtMs: s.clock.now().getTime() - shownAt.current,
-        hintsUsed: 0,
+        hintsUsed: hints,
         mode: pl.accentStrictness,
       });
       setResult(r);
+      if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
       if (r.reask) {
         const re: PlanItem = { kind: 'review', id: `reask:${r.reask.task.unitId}|${r.reask.task.facet}`, step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
         setItems((xs) => insertReask(xs, i, reaskOffset(s.rng), re));
@@ -167,6 +173,18 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     } finally {
       setBusy(false);
     }
+  }
+
+  async function saveHook(type: MnemonicRow['type'], text: string, source: MnemonicRow['source']) {
+    if (!step || !profile) return;
+    const re = await s.runner.saveHook({ pack, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, type, text, source, supportLangs: profile.supportLangs });
+    if (re) {
+      const item: PlanItem = { kind: 'review', id: `retest:${re.task.unitId}|${re.task.facet}`, step: re, production: re.task.checkWith === 'pack', seconds: 0 };
+      // the hooked re-test replaces a pending re-ask of the same card
+      const same = (x: PlanItem, k: number) => k > i && x.kind === 'review' && x.step.task.unitId === re.task.unitId && x.step.task.facet === re.task.facet;
+      setItems((xs) => insertReask(xs.filter((x, k) => !same(x, k)), i, reaskOffset(s.rng), item));
+    }
+    setSheet('saved');
   }
 
   function toAsk() {
@@ -285,7 +303,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <Screen title={progress} back={close}>
         {situation}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c) => void submit(a, c)} disabled={busy} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c) => void submit(a, c)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} onHint={() => setHints(1)} />
         {footer}
       </Screen>
     );
@@ -321,6 +339,28 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
         </div>
+        {sheet === 'rescue' && (
+          <RescueSheet
+            pack={pack}
+            unitId={step.task.unitId}
+            support={profile.supportLangs}
+            onSave={(type, text, source) => void saveHook(type, text, source)}
+            onDecline={(never) => {
+              void s.runner.declineRescue({ lang, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, never });
+              setSheet(undefined);
+            }}
+          />
+        )}
+        {sheet === 'leech' && (
+          <LeechSheet
+            onChoose={(choice) => {
+              void s.runner.leechChoice({ pack, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, choice, sessionId: sessionId.current });
+              setSheet(choice === 'keep' ? undefined : 'done');
+            }}
+          />
+        )}
+        {sheet === 'saved' && <p role="status">{t('rescue.saved')}</p>}
+        {sheet === 'done' && <p role="status">{t('leech.done')}</p>}
         {footer}
         <button
           type="button"

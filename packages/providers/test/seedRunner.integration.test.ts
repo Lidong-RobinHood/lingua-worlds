@@ -140,4 +140,32 @@ describe('SeedRunner on the ES fixture', () => {
     expect(ev.map((e) => [e.kind, e.facet, e.evidenceWeight])).toEqual([['pretest', 'W', 0.3], ['exposure', 'R', 0.15], ['pretest', 'W', 0.3]]);
     expect(await repo.listCards('p1')).toEqual([]);
   });
+
+  it('§14: second fail in a session offers a rescue once; a saved hook returns a re-test and shows on later tasks; park', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(8));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    const st = steps[0]!;
+    const sub = (resp: string) => {
+      t += 20_000;
+      return r.submit({ step: st, pack, profileId: 'p1', sessionId: 's10', profile: 'grow', response: resp, confidence: 'unsure', rtMs: 7000, hintsUsed: 0 });
+    };
+    expect((await sub('zzz')).rescue).toBeUndefined();
+    expect((await sub('zzz')).rescue).toBe('offer');
+    expect((await sub('zzz')).rescue).toBeUndefined();
+    const repo = await repos.lang(LANG);
+    expect((await repo.getCard('p1', st.task.unitId, st.task.facet))!.lapseRescueOffered).toBe(1);
+    const re = await r.saveHook({ pack, profileId: 'p1', unitId: st.task.unitId, facet: st.task.facet, type: 'own', text: 'my hook', source: 'user', supportLangs: ['en'] });
+    expect(re?.task.unitId).toBe(st.task.unitId);
+    expect(re?.hook).toEqual({ text: 'my hook', hidden: false });
+    expect(await repo.listMnemonics('p1', st.task.unitId)).toEqual([expect.objectContaining({ status: 'mine', type: 'own', source: 'user', hiddenBehindHint: false })]);
+    await r.leechChoice({ pack, profileId: 'p1', unitId: st.task.unitId, facet: st.task.facet, choice: 'park', sessionId: 's10' });
+    const parked = (await repo.getCard('p1', st.task.unitId, st.task.facet))!;
+    expect(parked.status).toBe('parked');
+    expect((await repo.listEvents('p1')).some((e) => e.kind === 'manual')).toBe(true);
+    t += 8 * 86_400_000;
+    await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    expect((await repo.getCard('p1', st.task.unitId, st.task.facet))!.status).toBe('active');
+  });
 });

@@ -240,4 +240,6 @@ export interface SessionStep {
   pretest?: RecallTask;
   /** §26.1 notice items: tap the span that carries the meaning (exposure on R). */
   notice?: NoticeTask[];
+  /** §14 the learner's own memory hook; `hidden` = faded behind the hint link. */
+  hook?: { text: string; hidden: boolean };
 }
