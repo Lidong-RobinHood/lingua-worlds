@@ -20,3 +20,6 @@ export * from './backup/canonical';
 export * from './backup/bundle';
 export * from './backup/merge';
 export * from './backup/BackupService';
+export type * from './ports/pack';
+export * from './engine/answerCheck';
+export * from './session/SeedSession';

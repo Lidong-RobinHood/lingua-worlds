@@ -1,1 +1,20 @@
-export {};
+import { makeChecker } from '@lw/core';
+import type { LanguagePack } from '@lw/core';
+import { normalise, typography } from './capabilities/text';
+import { manifest } from './manifest';
+
+export { manifest };
+export const pack: LanguagePack = {
+  manifest,
+  text: { typography, normalise },
+  check: makeChecker(normalise, { partial: 'minor', tag: 'OR' }),
+};
+
+/** Seed content loaders (bundled with the app in M1; BundledPackStore). */
+export const seedFiles: Record<string, () => Promise<unknown>> = {
+  'seed/units.json': () => import('../content/seed/units.json'),
+  'seed/contexts.json': () => import('../content/seed/contexts.json'),
+  'floor/scenes.json': () => import('../content/floor/scenes.json'),
+  'floor/natural.json': () => import('../content/floor/natural.json'),
+  'floor/culture.json': () => import('../content/floor/culture.json'),
+};

@@ -1,0 +1,51 @@
+// LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
+import type { FacetCode, RegisterValue } from '../model/enums';
+
+export type CheckMode = 'strict' | 'lenient';
+export type Partial3 = null | 'register' | 'accent' | 'minor';
+
+export interface NormaliseResult {
+  /** Comparison key in strict mode. */
+  strict: string;
+  /** Comparison key with accents/variants folded (lenient mode). */
+  folded: string;
+}
+
+export interface Expected {
+  forms: string[];
+  unitId: string;
+  facet: FacetCode;
+  register?: RegisterValue;
+  allowKana?: boolean;
+}
+export interface CheckResult {
+  correct: boolean;
+  partial: Partial3;
+  acceptedAs?: string;
+  errorTags: string[];
+}
+export interface AnswerChecker {
+  check(answer: string, expected: Expected, opts: { mode: CheckMode }): CheckResult;
+}
+
+export interface Typography {
+  /** Display only; never applied to stored data (LANGUAGE_PACK_SPEC §3.6). */
+  display(text: string): string;
+}
+
+export interface PackManifestLite {
+  id: string;
+  lang: string;
+  bcp47: string;
+  displayName: Record<string, string>;
+  tier: 'full' | 'pilot';
+  supportLanguages: string[];
+  lexemeEntry: 'read' | 'listen';
+  releaseSlices: { id: string; milestone: string }[];
+}
+
+export interface LanguagePack {
+  manifest: PackManifestLite;
+  text: { typography: Typography; normalise(input: string): NormaliseResult };
+  check: AnswerChecker;
+}

@@ -1,0 +1,11 @@
+{
+ "typography": [["¿ Qué tal ?", "¿Qué tal?"], ["¡ Hola !", "¡Hola!"], ["Dijo \"sí\".", "Dijo «sí»."], ["- Vamos.", "—Vamos."]],
+ "checks": [
+  ["Están", ["están"], "strict", true, null],
+  ["¿dónde?", ["dónde"], "strict", true, null],
+  ["donde", ["dónde"], "lenient", true, "accent"],
+  ["donde", ["dónde"], "strict", false, "accent"],
+  ["nino", ["niño"], "lenient", true, "accent"],
+  ["ser", ["estar"], "lenient", false, null]
+ ]
+}
