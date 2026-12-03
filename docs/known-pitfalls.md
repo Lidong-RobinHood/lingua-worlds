@@ -33,3 +33,12 @@ While rendering the Spanish clips, the second loudnorm pass (`silenceremove,arev
 
 ### Commute player on iPhone: `play()` must run in the tap's own task (M2b, to check on device)
 The commute player loads the playlist and calls `audio.play()` synchronously inside the "Start episode" tap (no `await` in between), on the one shared `<audio>` element. If a clip cannot be decoded, the player waits the clip's length and moves on (used by the Chromium tests, which cannot decode AAC). On-device check still open: locked screen, headset previous/next, car Bluetooth, 15- and 30-minute episodes.
+
+## Capacitor shells: found while preparing M8 (3 Dec 2026, cloud environment, not yet on a device)
+- **`<a download>` does nothing in the iOS and Android web views.** Backup export would fail silently inside a shell. `NativeFilePort` writes the file to the app cache and opens the share sheet instead (ADR-0043 §6). Import keeps `<input type=file>`, which both web views support.
+- **No service worker in the shells.** iOS WKWebView does not run service workers on the `capacitor://` scheme, and Android's asset loader does not route the worker's requests. The bootstrap skips `registerSW` when the native bridge is present (ADR-0043 §4). Nothing in the core needs the worker (ARCHITECTURE §9 rule 3).
+- **Status bar and notch.** The iOS shell runs under the status bar (`contentInset: 'never'`), and Android 15+ is edge-to-edge. `#root` now pads with `env(safe-area-inset-*)` on all four sides; before, it padded only the bottom.
+- **pnpm paths in generated native files.** `cap add`/`cap sync` write pnpm store paths (with versions) into `android/capacitor.settings.gradle` and `ios/App/CapApp-SPM/Package.swift`. They are regenerated on every sync; never edit them by hand.
+- **Shell size.** The bundled clips (about 44 MB of AAC) make each native project about 46 MB before compilation. They are inside the app, so they play offline from the first start.
+- **Open, check on the device:** whether the iOS `capacitor://` scheme handler answers audio Range requests (seek and replay); whether WebCrypto (`crypto.subtle`, used for backup checksums) is available on `capacitor://localhost`; whether Android keeps `<audio>` playing with the screen locked without a foreground service (ADR-0043 §8).
+- **Capacitor CLI telemetry** was off by default in the non-interactive cloud run. On the Mac, run `npx cap telemetry off` once (docs/mobile.md).

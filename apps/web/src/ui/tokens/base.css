@@ -27,7 +27,8 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--c-bg); color: var(--c-text); font-family: var(--font-ui); font-size: max(var(--fs-body-min), var(--t-md)); line-height: var(--lh-text); }
 body { min-height: 100dvh; }
-#root { max-width: 560px; margin: 0 auto; padding: var(--s-4) var(--s-4) calc(var(--s-8) + env(safe-area-inset-bottom)); }
+/* Safe areas on every side (ARCHITECTURE §9 rule 8): the Capacitor iOS shell runs under the status bar, and landscape notches cut the sides. */
+#root { max-width: 560px; margin: 0 auto; padding: calc(var(--s-4) + env(safe-area-inset-top, 0px)) calc(var(--s-4) + env(safe-area-inset-right, 0px)) calc(var(--s-8) + env(safe-area-inset-bottom, 0px)) calc(var(--s-4) + env(safe-area-inset-left, 0px)); }
 h1, h2, h3 { line-height: var(--lh-heading); font-family: var(--font-display); }
 h1 { font-size: var(--t-xl); margin: var(--s-4) 0 var(--s-3); }
 h2 { font-size: var(--t-lg); margin: var(--s-6) 0 var(--s-2); }

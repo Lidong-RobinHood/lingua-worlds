@@ -5,12 +5,14 @@
   "type": "module",
   "license": "MIT",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./native": "./src/native.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@capacitor/core": "8.6.2",
     "@lw/core": "workspace:*",
     "dexie": "^4.0.11"
   },

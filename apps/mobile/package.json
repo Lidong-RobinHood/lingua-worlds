@@ -1,0 +1,24 @@
+{
+  "name": "@lw/mobile",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Capacitor shells (iOS/Android) around the web build in ../web/dist (ROADMAP M8, ADR-0043).",
+  "scripts": {
+    "build:web": "VITE_BASE=./ pnpm --filter @lw/web build",
+    "sync": "pnpm run build:web && cap sync",
+    "doctor": "cap doctor",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/ios": "8.6.2",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2"
+  }
+}
