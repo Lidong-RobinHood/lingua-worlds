@@ -22,3 +22,19 @@ export function nextDayKey(key: string): string {
   const t = new Date(Date.UTC(y, m - 1, d + 1));
   return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(t.getUTCDate()).padStart(2, '0')}`;
 }
+
+/**
+ * Start (epoch ms, to the minute) of the local day that contains `now`, found from the Clock's day keys alone
+ * (core never reads the device time zone). Used for day-indexed forecasts (ALGORITHMS §15).
+ */
+export function localDayStart(dayKeyOf: (d: Date) => string, now: Date): number {
+  const key = dayKeyOf(now);
+  let lo = now.getTime() - 30 * 3_600_000; // certainly the previous local day
+  let hi = now.getTime(); // in today
+  while (hi - lo > 60_000) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (dayKeyOf(new Date(mid)) === key) hi = mid;
+    else lo = mid;
+  }
+  return hi;
+}

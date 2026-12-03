@@ -1,7 +1,7 @@
 // LangRepo on Dexie (DATA_MODEL §3).
 import type Dexie from 'dexie';
 import { LANG_BACKUP_TABLES } from '@lw/core';
-import type { CardRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MnemonicRow, ReviewEvent } from '@lw/core';
+import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites } from '@lw/core';
 
 const C_TABLES = ['c_meta', 'c_units', 'c_contexts'] as const;
 
@@ -47,11 +47,24 @@ export class DexieLangRepo implements LangRepo {
     await this.db.table('cards').bulkPut(rows);
   }
   /** Golden rule 5: the event is written first, then the card cache, in one transaction. */
-  async recordReview(event: ReviewEvent, cards: CardRow[]): Promise<void> {
-    await this.db.transaction('rw', ['reviewLog', 'cards'], async () => {
+  async recordReview(event: ReviewEvent, cards: CardRow[], extra: ReviewSideWrites = {}): Promise<void> {
+    await this.db.transaction('rw', ['reviewLog', 'cards', 'audits', 'mastery'], async () => {
       await this.db.table('reviewLog').add(event);
       if (cards.length) await this.db.table('cards').bulkPut(cards);
+      if (extra.audits?.length) await this.db.table('audits').bulkPut(extra.audits);
+      if (extra.mastery?.length) await this.db.table('mastery').bulkPut(extra.mastery);
     });
+  }
+  /** With `status`, uses the v2 [profileId+status] index (e.g. open audits of earlier weeks). */
+  listAudits(profileId: string, status?: AuditStatus): Promise<AuditRow[]> {
+    if (status) return this.db.table<AuditRow>('audits').where('[profileId+status]').equals([profileId, status]).toArray();
+    return this.db.table<AuditRow>('audits').where('[profileId+weekKey]').between([profileId, ''], [profileId, '\uffff']).toArray();
+  }
+  async putAudits(rows: AuditRow[]): Promise<void> {
+    if (rows.length) await this.db.table('audits').bulkPut(rows);
+  }
+  listMastery(profileId: string): Promise<MasteryRow[]> {
+    return this.db.table<MasteryRow>('mastery').where('[profileId+unitId+facet]').between([profileId, '', ''], [profileId, '\uffff', '\uffff']).toArray();
   }
   listEvents(profileId: string): Promise<ReviewEvent[]> {
     return this.db.table<ReviewEvent>('reviewLog').where('[profileId+ts]').between([profileId, -Infinity], [profileId, Infinity]).toArray();
@@ -73,6 +86,25 @@ export class DexieLangRepo implements LangRepo {
   }
   listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]> {
     return this.db.table<MnemonicRow>('mnemonics').where('[profileId+unitId]').equals([profileId, unitId]).toArray();
+  }
+
+  listKnowledge(profileId: string): Promise<KnowledgeRow[]> {
+    return this.db.table<KnowledgeRow>('knowledge').where('[profileId+unitId+skill]').between([profileId, '', ''], [profileId, '\uffff', '\uffff']).toArray();
+  }
+  async putKnowledge(rows: KnowledgeRow[]): Promise<void> {
+    if (rows.length) await this.db.table('knowledge').bulkPut(rows);
+  }
+  listChallenges(profileId: string): Promise<ChallengeRow[]> {
+    return this.db.table<ChallengeRow>('challenges').where('[profileId+scopeKey]').between([profileId, ''], [profileId, '\uffff']).toArray();
+  }
+  async putChallenge(row: ChallengeRow): Promise<void> {
+    await this.db.table('challenges').put(row);
+  }
+  async listCaptures(profileId: string): Promise<CaptureRow[]> {
+    return (await this.db.table<CaptureRow>('captures').orderBy('ts').toArray()).filter((r) => r.profileId === profileId);
+  }
+  async putCapture(row: CaptureRow): Promise<void> {
+    await this.db.table('captures').put(row);
   }
 
   async dumpUserTables(): Promise<Record<string, unknown[]>> {

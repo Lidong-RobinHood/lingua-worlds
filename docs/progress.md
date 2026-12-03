@@ -145,3 +145,30 @@ Every test uses fake providers. Still yours to do:
 - re-read the provider terms and record the date (`packages/core/src/config/providers.config.ts`);
 - correct and extend the small Spanish gold sets (TEST_PLAN §5 wants 30/20/30/30 per language);
 - run the speech-recognition accuracy check with your own voice.
+
+**M4 wiring, step 1 — budget, error bank and weekly audits in the daily session (ALGORITHMS §13, §15, §17).**
+- New items per day now follow the 30-day forecast: the app looks at the reviews already coming up over the next month and only adds as many new items as keep that load inside your weekly time. A light week brings more new items (up to the profile cap), a heavy one brings fewer or none. Nothing else changes: the backlog guard still halves or pauses new items when reviews pile up.
+- Wrong-and-sure answers go into the error bank with the new grouping (one row per error type and answer; repeats raise the count). The Progress screen will show your top three focus areas in a later step.
+- Weekly audits: once a week, the app picks a few items you have mastered and asks them again inside a normal screen session, in a sentence you have not practised (a "held-out" sentence when there is one). They look like any other review; there is no label. A miss takes the mastery away again; "I was right" undoes that. Audio sessions never contain audits. If a week passes without the audit coming up, it is simply skipped (no penalty).
+- Storage: the language databases move to version 2 (one new index for audits). Your data is kept as is; an automatic test checks the upgrade with sample rows.
+To try it: nothing to do, it runs in every screen session. Audits only appear once something is mastered (two recalls a week apart plus a use in a new sentence), so expect them after a few weeks of use.
+
+**M4 wiring, step 2 — level check in 10 / 20 / 40 minutes, "Test me out of this", clean run (ALGORITHMS §6.4, §26.2, §26.3).**
+- "Check my level" (last onboarding screen, and Settings → each study language) now first asks how long: Quick · 5 min (the check you already know), 10, 20 or 40 minutes. The longer checks ask writing and reading overall, then topic by topic. Items you clearly know (right and sure) are marked as known: they skip the "new" stage and come back for a check in about 10 days. The result shows the rulers and how many items were marked known. Nothing here counts towards mastery.
+- Progress → each language now offers "Test me out of <level>" for the next level steps above you. You get 10–15 typed items, no headers, no timer, "I don't know" allowed. Pass (80 % right and sure) → "Welcome to this level"; those items go on a two-week probation: they appear in your reviews, and one you miss in that time starts again from the beginning. Not passed → "Not yet — these are the ones to look at" with the list. Each level can be tested once a week.
+- Clean run: before the deeper second pass of a grammar topic, a short "Quick check of what you know" asks a few items of the first pass. All right and sure → the new part follows at once. Otherwise it waits two days, and you practise the first part meanwhile. "Show it anyway" skips the check.
+- Not yet: "I know this" and "Show me easier" inside the level check, spot checks, and the yes/no vocabulary check (the packs do not have their made-up word lists yet). Choices made on the way are listed in ADR-0040 (waiting for your review).
+To try it: Settings → a study language → "Check my level" → 10 min → Begin. Then Home → Progress → "Test me out of …".
+
+**M4 wiring, step 3 — 30- and 60-minute screen sessions (ALGORITHMS §10, §11; UI_SPEC §3.2, §3.3).**
+- Home now offers 2 / 5 / 15 / 30 / 60 minutes on screen. 30 and 60 minutes are a "deep session": scene and warm-up, a longer reading/listening block (open the meaning only when you need it; up to three questions, nothing graded), the usual new items and reviews, then your own output (write about 120–200 words, or speak 3–4 minutes at home or at a desk with sound on) and a self-review where you rewrite the two sentences you like least. 60 minutes adds a fluency activity (listen again, speak along, or re-read with your own timer) and a second reading/listening block. The close has the culture touch, "Keep something" (a word or phrase goes to your capture inbox) and "Today I can…" with the situations you practised.
+- After 25 minutes a calm note suggests a short break; "Carry on" hides it. Nothing stops.
+- Home shows "Why?" with one or two short reasons from the planner (for example "about 6 min of reviews keep what you know fresh"). The session record stores these reasons as short codes, so they can be shown again in any language.
+- Not yet: the packs have no long reading texts or writing prompts of their own, so the reading block reuses the natural-speed lines and the writing prompt is a general one; the AI feedback ladder, and two languages in one 30/60-minute session. Choices are listed in ADR-0040 items 11–16.
+To try it: Home → desk → 30 min → (Sound off for writing) → Start.
+
+**M4 wiring, step 4a — Progress: honest mastery, practice trail, focus areas (ALGORITHMS §13, §17, §22; UI_SPEC §3.2).**
+- Progress now starts with the practice trail: how many days you have practised in total (this number only ever grows) and a small strip of the last 7 days. After a longer pause it simply says "Welcome back!", never anything about a lost streak.
+- Each language shows how the weekly checks of mastered items went over the last weeks, with the count, for example "3 of 4 still known (75 %)". With no checks yet it says so and shows n = 0.
+- "Worth a look (last 4 weeks)" lists up to three error types from your error bank (for example Grammar, Accents and marks), with the pack's own tag in brackets.
+To try it: Home → Progress.

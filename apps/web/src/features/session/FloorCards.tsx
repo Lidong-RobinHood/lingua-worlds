@@ -19,7 +19,7 @@ function Meaning({ item, support }: { item: Glossed; support: string[] }) {
 }
 
 /** Voice first: the TL text stays hidden until the clips were played (or the learner asks for it). */
-function Listenable({ pack, clips, items, textFirst, support }: { pack: LanguagePack; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[] }) {
+export function Listenable({ pack, clips, items, textFirst, support }: { pack: LanguagePack; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[] }) {
   const { t } = useI18n();
   const lang = pack.manifest.lang;
   const playable = items.filter((x) => x.audio && clips.has(lang, x.audio.clipHash));

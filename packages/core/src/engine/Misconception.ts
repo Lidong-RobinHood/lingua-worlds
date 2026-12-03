@@ -4,7 +4,6 @@ import type { FacetCode } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
 import type { ErrorBankRow, ErrorCategory } from '../model/rows';
 import type { Rng } from '../ports/platform';
-import type { PlanItem } from '../session/SessionBuilder';
 
 export const REASK_AFTER: readonly [number, number] = [3, 5];
 const UNSEEN_REVIEWS = 2;
@@ -16,8 +15,9 @@ export function reaskOffset(rng: Rng): number {
 }
 
 /** Inserts the re-ask `offset` items after `current`, but never into the natural/culture tail of the plan. */
-export function insertReask(items: readonly PlanItem[], current: number, offset: number, item: PlanItem): PlanItem[] {
-  let tail = items.findIndex((x, k) => k > current && (x.kind === 'natural' || x.kind === 'culture'));
+export function insertReask<T extends { kind: string }>(items: readonly T[], current: number, offset: number, item: T): T[] {
+  // the re-ask stays inside the current practice stretch: before the next floor or deep-session block item
+  let tail = items.findIndex((x, k) => k > current && x.kind !== 'review' && x.kind !== 'new' && x.kind !== 'echo');
   if (tail < 0) tail = items.length;
   const at = Math.min(current + 1 + offset, tail);
   return [...items.slice(0, at), item, ...items.slice(at)];

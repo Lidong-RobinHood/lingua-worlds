@@ -9,9 +9,11 @@ async function axe(page: Page) {
 }
 const OWNER = { extraLangs: [{ name: 'French', level: 'B1' }], packs: [{ id: 'ja', role: 'study' as const, level: 'N2 (≈ B1–B2)' }, { id: 'fr', role: 'study' as const, level: 'B1' }] };
 const NATIVE: Record<string, string> = { ja: '日本語', fr: 'français', es: 'español' };
+/** OWNER studies two packs, so Home shows the language choice; wait for it (the profile can still be loading). */
 async function pickLang(page: Page, lang: string) {
-  const g = page.getByRole('group', { name: 'Language' });
-  if (await g.isVisible()) await g.getByRole('button', { name: NATIVE[lang]!, exact: true }).click();
+  const b = page.getByRole('group', { name: 'Language' }).getByRole('button', { name: NATIVE[lang]!, exact: true });
+  await b.click();
+  await expect(b).toHaveAttribute('aria-pressed', 'true');
 }
 type SessionRow = { completed: boolean; langs: string[]; floor?: { slots: Record<string, string>; voiceFirst: string } };
 

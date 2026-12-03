@@ -2,6 +2,7 @@
 import { useContext, useEffect, useMemo, useState } from 'react';
 import type { ContentContextRow, ContentUnitRow } from '@lw/core';
 import { About } from '../features/about/About';
+import { Challenge } from '../features/challenge/Challenge';
 import { CommutePlayer } from '../features/commute/CommutePlayer';
 import { Home } from '../features/home/Home';
 import { Onboarding } from '../features/onboarding/Onboarding';
@@ -72,6 +73,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (!contentReady) screen = <p>{i18n.t('common.loading')}</p>;
   else if (head === 'session' && arg) screen = <SessionRunner key={arg === 'new' ? `new-${query.lang}` : arg} id={arg} query={query} />;
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
+  else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
   else if (head === 'progress') screen = <Progress />;
   else if (head === 'settings') screen = <Settings />;

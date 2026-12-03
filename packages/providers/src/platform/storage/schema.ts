@@ -1,4 +1,4 @@
-// DATA_MODEL §2 and §3, schema version 1. Never edit a released version block; add version 2 (DATA_MODEL §5.1).
+// DATA_MODEL §2 and §3, schema versions (core 1, lang 2). Never edit a released version block; add version 2 (DATA_MODEL §5.1).
 // Shared origin (ADR-0035): every database name starts with `lingua-worlds:`.
 export const DB_PREFIX = 'lingua-worlds:';
 export const CORE_DB_NAME = `${DB_PREFIX}core`;
@@ -63,6 +63,12 @@ export const LANG_STORES: Record<number, Record<string, string>> = {
     challenges: 'id, [profileId+scopeKey], ts',
     vocabTests: 'id, [profileId+ts]',
   },
+};
+// v2 (M4, ALGORITHMS §17): audits gain [profileId+status] so open ("scheduled") audits of earlier weeks can be
+// closed without scanning every week. Stores not listed keep their v1 definition (Dexie carries them over).
+LANG_STORES[2] = {
+  ...LANG_STORES[1]!,
+  audits: 'id, [profileId+weekKey], [profileId+status], unitId',
 };
 
 export const CORE_DB_VERSION = Math.max(...Object.keys(CORE_STORES).map(Number));

@@ -67,7 +67,9 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.getByRole('heading', { name: 'Explanations in' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
   if (o.placement) {
-    await page.getByRole('button', { name: 'Check my level, about 5 minutes' }).click();
+    await page.getByRole('button', { name: 'Check my level' }).click();
+    // UI_SPEC §3.4 (M4): length choice; the quick 5-minute check is preselected
+    await page.getByRole('button', { name: 'Begin' }).click();
     return;
   }
   await page.getByRole('button', { name: 'Go to home' }).click();
@@ -106,8 +108,45 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
   let notices = 0;
   let items = 0;
   let sawIntro = false;
-  for (let guard = 0; guard < 80; guard++) {
+  for (let guard = 0; guard < 160; guard++) {
     if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
+    // §11 soft break prompt (30/60-min sessions): dismissed
+    if (await page.getByTestId('break-prompt').isVisible()) {
+      floor.push('break');
+      await page.getByRole('button', { name: 'Carry on' }).click();
+      continue;
+    }
+    // §11 deep blocks: output is written (or spoken) then self-reviewed; capture keeps one phrase; others continue
+    const out = page.getByTestId('deep-output');
+    if (await out.isVisible()) {
+      floor.push('deep-output');
+      await opts.onFloor?.('deep-output');
+      if ((await out.getAttribute('data-mode')) === 'write') await page.getByLabel('Your text').fill('test one. test two. test three.');
+      await page.getByRole('button', { name: 'Look it over' }).click();
+      await page.getByTestId('deep-selfreview').waitFor();
+      await opts.onFloor?.('deep-selfreview');
+      await page.getByRole('button', { name: 'Continue' }).click();
+      continue;
+    }
+    if (await page.getByTestId('deep-capture').isVisible()) {
+      floor.push('deep-capture');
+      await page.getByLabel('Word or phrase').fill('test');
+      await page.getByRole('button', { name: 'Keep', exact: true }).click();
+      await page.getByTestId('deep-capture').getByRole('listitem').first().waitFor();
+      await page.getByRole('button', { name: 'Continue' }).click();
+      continue;
+    }
+    let deepHit = false;
+    for (const k of ['input', 'fluency', 'cando'] as const) {
+      if (await page.getByTestId(`deep-${k}`).isVisible()) {
+        floor.push(`deep-${k}`);
+        await opts.onFloor?.(`deep-${k}`);
+        await page.getByRole('button', { name: 'Continue' }).click();
+        deepHit = true;
+        break;
+      }
+    }
+    if (deepHit) continue;
     const gotIt = page.getByRole('button', { name: 'Got it' });
     if (await gotIt.isVisible()) {
       sawIntro = true;
@@ -138,6 +177,17 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       }
       notices++;
       await notice.getByText('✓ Right').waitFor();
+      continue;
+    }
+    // §26.3 clean run before a deeper spiral pass: answered correctly and sure (so the new part follows)
+    if (await page.getByTestId('cleanrun').isVisible()) {
+      await page.getByLabel('Your answer').fill(await correctAnswer(page, lang, 'cleanrun'));
+      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Next' }).click();
+      continue;
+    }
+    if (await page.getByTestId('cleanrun-later').isVisible()) {
+      await page.getByRole('button', { name: 'Next' }).click();
       continue;
     }
     const echo = page.getByTestId('floor-echo');

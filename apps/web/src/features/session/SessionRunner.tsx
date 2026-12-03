@@ -1,22 +1,26 @@
 // UI_SPEC §3.3 session runner: the §9 screen plan (opener → reviews/new → natural moment → culture, echo when needed);
-// new units get a one-screen intro; feedback; session end with the floor report.
+// new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
+// §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { useEffect, useRef, useState } from 'react';
 import { insertReask, introOf, reaskOffset, uuidv7 } from '@lw/core';
-import type { ContentUnitRow, FloorReport, MnemonicRow, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
+import type { BlockSummary, ContentUnitRow, DeepItem, FloorReport, MnemonicRow, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
+import { DeepCard, isDeepOnly } from './DeepCards';
 import { FloorCard } from './FloorCards';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 
-type Phase = 'loading' | 'floor' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
+type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
-const stepOf = (x: PlanItem | undefined): SessionStep | undefined => (x && (x.kind === 'review' || x.kind === 'new') ? x.step : undefined);
+const stepOf = (x: DeepItem | undefined): SessionStep | undefined => (x && (x.kind === 'review' || x.kind === 'new') ? x.step : undefined);
 const DAY = 86_400_000;
+/** situation line of a practised item (the "today I can…" close). */
+const situationOf = (x: DeepItem): string | undefined => stepOf(x)?.task.situation;
 
 export function SessionRunner({ id, query }: { id: string; query: Record<string, string> }) {
   const s = useServices();
@@ -29,7 +33,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
   const startedAt = useRef(s.clock.now().getTime());
-  const [items, setItems] = useState<PlanItem[]>([]);
+  const [items, setItems] = useState<DeepItem[]>([]);
+  /** §11 deep plan (30/60 min): stored block summaries and the allocator's explanation codes. */
+  const deepMeta = useRef<{ blocks: BlockSummary[]; breakAtSec?: number } | undefined>(undefined);
+  const explanation = useRef<string[]>([]);
+  const [breakPrompt, setBreakPrompt] = useState<'pending' | 'shown' | 'dismissed'>('pending');
   const [floorReport, setFloorReport] = useState<FloorReport | undefined>();
   const [collapsed, setCollapsed] = useState(false);
   const [noticeIdx, setNoticeIdx] = useState(0);
@@ -43,6 +51,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [busy, setBusy] = useState(false);
   const [explicit, setExplicit] = useState(false);
   const [stats, setStats] = useState({ retrievals: 0, fresh: 0 });
+  /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
+  const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
 
   useEffect(() => {
@@ -56,11 +66,17 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const soundOff = query.sound === 'off';
     void (async () => {
       const floor = await entry.loadFloor();
-      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff });
+      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff, context: (query.context ?? 'home') as PickerContext });
       if (!live) return;
       setExplicit(p.explicitConfidence);
-      const list: PlanItem[] = p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
-      setFloorReport(p.screen?.floor);
+      const list: DeepItem[] = p.deep ? p.deep.items : p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
+      setFloorReport(p.deep?.floor ?? p.screen?.floor);
+      explanation.current = p.explanation ?? [];
+      if (p.deep)
+        deepMeta.current = {
+          blocks: p.deep.blocks.map((b) => ({ id: b.id, kind: b.kind, lang, minutes: Math.round(b.seconds / 6) / 10, items: b.items.length })),
+          ...(p.deep.breakPromptAtSec !== undefined ? { breakAtSec: p.deep.breakPromptAtSec } : {}),
+        };
       setItems(list);
       setI(0);
       void enter(list, 0);
@@ -70,8 +86,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     };
   }, [profile?.id, pl?.lang, sessionId.current]);
 
-  async function enter(list: PlanItem[], idx: number) {
+  async function enter(list: DeepItem[], idx: number) {
     const item = list[idx];
+    // §11 soft break prompt: shown once at the next screen after 25 minutes, dismissible
+    const breakAt = deepMeta.current?.breakAtSec;
+    if (breakAt !== undefined && s.clock.now().getTime() - startedAt.current >= breakAt * 1000) setBreakPrompt((b) => (b === 'pending' ? 'shown' : b));
     setResult(undefined);
     setOverridden(false);
     setHints(0);
@@ -91,6 +110,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       setCollapsed(false);
       setNoticeIdx(0);
       shownAt.current = s.clock.now().getTime();
+      if (st.cleanRun?.length) {
+        setClean({ idx: 0, results: [] });
+        setPhase('cleanrun');
+        return;
+      }
       setPhase(st.pretest ? 'pretest' : 'intro');
     } else {
       setPhase('ask');
@@ -115,8 +139,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       explicitLang: lang,
       soundOff: query.sound === 'off',
       ...(floorReport ? { floor: floorReport } : {}),
-      blocks: [{ id: 'recall', kind: 'recall', lang, minutes, items: stats.retrievals }],
-      explanation: [],
+      blocks: deepMeta.current?.blocks ?? [{ id: 'recall', kind: 'recall', lang, minutes, items: stats.retrievals }],
+      explanation: explanation.current,
       completed: true,
       endedEarly: false,
     });
@@ -154,7 +178,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
       if (r.reask) {
         const re: PlanItem = { kind: 'review', id: `reask:${r.reask.task.unitId}|${r.reask.task.facet}`, step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
-        setItems((xs) => insertReask(xs, i, reaskOffset(s.rng), re));
+        setItems((xs) => insertReask<DeepItem>(xs, i, reaskOffset(s.rng), re));
       }
       setStats((x) => ({ retrievals: x.retrievals + 1, fresh: x.fresh + (step.intro ? 1 : 0) }));
       setPhase('feedback');
@@ -181,10 +205,43 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (re) {
       const item: PlanItem = { kind: 'review', id: `retest:${re.task.unitId}|${re.task.facet}`, step: re, production: re.task.checkWith === 'pack', seconds: 0 };
       // the hooked re-test replaces a pending re-ask of the same card
-      const same = (x: PlanItem, k: number) => k > i && x.kind === 'review' && x.step.task.unitId === re.task.unitId && x.step.task.facet === re.task.facet;
-      setItems((xs) => insertReask(xs.filter((x, k) => !same(x, k)), i, reaskOffset(s.rng), item));
+      const same = (x: DeepItem, k: number) => k > i && x.kind === 'review' && x.step.task.unitId === re.task.unitId && x.step.task.facet === re.task.facet;
+      setItems((xs) => insertReask<DeepItem>(xs.filter((x, k) => !same(x, k)), i, reaskOffset(s.rng), item));
     }
     setSheet('saved');
+  }
+
+  /** After the clean run (or "Show it anyway"): the unit's first-encounter sequence starts. */
+  function toFirstEncounter() {
+    shownAt.current = s.clock.now().getTime();
+    setPhase(step?.pretest ? 'pretest' : 'intro');
+  }
+
+  async function cleanSubmit(answer: string, confidence: 'sure' | 'unsure') {
+    const task = step?.cleanRun?.[clean.idx];
+    if (!task || !profile || !pl) return;
+    setBusy(true);
+    try {
+      const r = await s.runner.submit({ step: { task }, pack, profileId: profile.id, sessionId: sessionId.current, profile: pl.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: 0, mode: pl.accentStrictness, cleanRun: true });
+      setClean({ idx: clean.idx, results: [...clean.results, r] });
+      setStats((x) => ({ ...x, retrievals: x.retrievals + 1 }));
+      setPhase('cleanfb');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function cleanNext() {
+    if (!step?.cleanRun || !profile) return;
+    if (clean.idx + 1 < step.cleanRun.length) {
+      setClean({ ...clean, idx: clean.idx + 1 });
+      shownAt.current = s.clock.now().getTime();
+      setPhase('cleanrun');
+      return;
+    }
+    const judged = await s.runner.cleanRunDone({ profileId: profile.id, lang, unitId: step.task.unitId, results: clean.results });
+    if (judged.clean) toFirstEncounter();
+    else setPhase('cleanlater');
   }
 
   function toAsk() {
@@ -222,15 +279,88 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       </Screen>
     );
 
+  const breakNote =
+    breakPrompt === 'shown' ? (
+      <div className="card stack" role="status" data-testid="break-prompt">
+        <p>{t('deep.break')}</p>
+        <button type="button" className="linkbtn" onClick={() => setBreakPrompt('dismissed')}>
+          {t('deep.breakDismiss')}
+        </button>
+      </div>
+    ) : null;
+
   if (phase === 'floor' && item)
     return (
       <Screen title={progress} back={close}>
-        <FloorCard key={i} item={item} pack={pack} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} />
+        {breakNote}
+        {isDeepOnly(item) ? (
+          <DeepCard
+            key={i}
+            item={item}
+            all={items}
+            pack={pack}
+            clips={s.clips}
+            support={profile.supportLangs}
+            situations={[...new Set(items.flatMap((x) => { const sit = situationOf(x); return sit ? [sit] : []; }))]}
+            now={() => s.clock.now().getTime()}
+            onCapture={async (text) => void (await s.runner.capture({ profileId: profile.id, lang, text, sessionId: sessionId.current }))}
+            onDone={next}
+          />
+        ) : (
+          <FloorCard key={i} item={item as PlanItem} pack={pack} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} />
+        )}
         <p className="muted small">{t('common.unreviewed')}</p>
       </Screen>
     );
 
   const situation = step ? <p className="muted">{t('session.situation', { s: step.task.situation })}</p> : null;
+
+  if (phase === 'cleanrun' && step?.cleanRun?.[clean.idx]) {
+    const task = step.cleanRun[clean.idx]!;
+    return (
+      <Screen title={progress} back={close}>
+        <span className="badge">{t('cleanRun.title')}</span>
+        <p className="muted small">{t('cleanRun.intro', { i: clean.idx + 1, n: step.cleanRun.length })}</p>
+        <p className="muted">{t('session.situation', { s: task.situation })}</p>
+        <RecallCard pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void cleanSubmit(a, c)} disabled={busy} testId="cleanrun" />
+        <button type="button" className="linkbtn" onClick={toFirstEncounter}>
+          {t('cleanRun.showAnyway')}
+        </button>
+        {task.unreviewed && <p className="muted small">{t('common.unreviewed')}</p>}
+      </Screen>
+    );
+  }
+
+  if (phase === 'cleanfb' && step?.cleanRun?.[clean.idx]) {
+    const task = step.cleanRun[clean.idx]!;
+    const r = clean.results[clean.results.length - 1];
+    return (
+      <Screen title={progress} back={close}>
+        <div className="card stack" aria-live="polite">
+          <p>
+            <strong>{r?.check.correct ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
+          </p>
+          <Sentence pack={pack} task={task} reveal />
+          <p lang={task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang}>{t('session.answerWas', { a: task.expected.join(' · ') })}</p>
+        </div>
+        <button type="button" className="btn btn-primary btn-wide bottom" autoFocus onClick={() => void cleanNext()}>
+          {t('session.next')}
+        </button>
+      </Screen>
+    );
+  }
+
+  if (phase === 'cleanlater')
+    return (
+      <Screen title={progress} back={close}>
+        <div className="card stack" aria-live="polite" data-testid="cleanrun-later">
+          <p>{t('cleanRun.later')}</p>
+        </div>
+        <button type="button" className="btn btn-primary btn-wide bottom" autoFocus onClick={next}>
+          {t('session.next')}
+        </button>
+      </Screen>
+    );
 
   if (phase === 'pretest' && step?.pretest)
     return (
@@ -302,6 +432,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   if (phase === 'ask' && step)
     return (
       <Screen title={progress} back={close}>
+        {breakNote}
         {situation}
         <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c) => void submit(a, c)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} onHint={() => setHints(1)} />
         {footer}

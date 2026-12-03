@@ -218,6 +218,65 @@ export interface ErrorBankRow {
   updatedAt: number;
 }
 
+/**
+ * DATA_MODEL §3.2 mastery (lang-<id>): the cached §8 fold of one facet plus the §17 audit counters. The fold is
+ * reproducible from the review log; the audit counters are stored here (AuditService.onAuditEvent).
+ */
+export interface MasteryRow {
+  profileId: string;
+  unitId: string;
+  facet: FacetCode;
+  track: 'unit' | 'spoken';
+  recalls: { eventId: string; ts: number; contextId?: string }[];
+  transferEventId?: string;
+  masteredAt?: number;
+  needsRefreshSince?: number;
+  refreshedAt?: number;
+  revokedAt?: number;
+  usedHeldOutIds: string[];
+  lastAuditAt?: number;
+  auditPasses: number;
+  auditFails: number;
+  updatedAt: number;
+}
+
+/** DATA_MODEL §3.2 knowledge (lang-<id>): K per unit and skill from probes, challenges and priors (§6.4, §26). */
+export interface KnowledgeRow {
+  profileId: string;
+  unitId: string;
+  skill: string;
+  K: number;
+  source: 'fsrs' | 'probe' | 'inferred' | 'manual' | 'transfer';
+  inferred: 0 | 1;
+  confidence: 'normal' | 'low';
+  updatedAt: number;
+}
+
+/** DATA_MODEL §3.2 challenges (lang-<id>): one row per jump-ahead challenge or "I know this" (§26.2; cooldown per scope). */
+export interface ChallengeRow {
+  id: string;
+  profileId: string;
+  scopeKey: string;
+  ts: number;
+  itemIds: string[];
+  score: number;
+  passed: boolean;
+  probationUntil?: number;
+}
+
+/** DATA_MODEL §3.2 captures (lang-<id>): one-tap capture inbox (the §11 close block writes `manual` rows). */
+export interface CaptureRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  text: string;
+  lemmaKey?: string;
+  source: 'reader' | 'watch' | 'conversation' | 'episode' | 'manual';
+  sourceRef?: string;
+  note?: string;
+  status: 'inbox' | 'added' | 'dismissed';
+}
+
 export interface ContextSeenRow {
   profileId: string;
   unitId: string;
