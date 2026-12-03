@@ -1,7 +1,8 @@
 // ADR-0051 (Proposed): reader tap-lookup over the pack's own glossary and build-time tokens (UI_SPEC §3.5,
 // LANGUAGE_PACK_SPEC §3.1). Generic: the pack supplies the data (headwords, readings, form → entry lists, tokens per
 // text id); core only indexes and matches. Nothing is guessed: a surface without an entry stays "not found".
-import type { PackGlossary, PackGlossaryEntry, PreToken, WordSegment } from '../ports/pack';
+import type { LanguagePack, PackGlossary, PackGlossaryEntry, PreToken, WordSegment } from '../ports/pack';
+import { tapSegments } from '../session/FirstEncounter';
 import type { ReaderText } from './ReaderText';
 
 export interface GlossaryIndex {
@@ -67,3 +68,7 @@ export function readerSegments(text: Pick<ReaderText, 'id' | 'text' | 'sentences
   if (text.sentences?.length) return text.sentences.flatMap((se) => span(se.id, se.start, se.end));
   return span(text.id, 0, text.text.length);
 }
+
+/** Tap segments of a reader text for a pack: its build-time tokens where it has them, else its segmenter (ADR-0051). */
+export const readerSegmentsOf = (pack: LanguagePack, text: Pick<ReaderText, 'id' | 'text' | 'sentences'>, tokens?: Readonly<Record<string, readonly PreToken[]>>): WordSegment[] =>
+  readerSegments(text, tokens, (s) => pack.text.segmentWords?.(s) ?? tapSegments(s));

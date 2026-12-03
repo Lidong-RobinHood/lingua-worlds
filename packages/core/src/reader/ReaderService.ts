@@ -6,7 +6,7 @@ import { CAPTURE_LEARNING_CONTEXTS } from '../config/defaults';
 import { coverage, createCoverageCache } from '../engine/CoverageEstimator';
 import type { Coverage, CoverageChannel } from '../engine/CoverageEstimator';
 import type { CaptureRow, ContentContextRow, UserUnitRow } from '../model/rows';
-import type { LanguagePack, PackPdText, PreToken, WordSegment } from '../ports/pack';
+import type { LanguagePack, PackPdText, PreToken } from '../ports/pack';
 import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
 import type { SchedulerService } from '../scheduler/SchedulerService';
@@ -15,7 +15,7 @@ import { evidenceOnlyEvent, tapSegments } from '../session/FirstEncounter';
 import { uuidv7 } from '../util/ids';
 import { buildLexicon, textLemmaCounts } from './Lookup';
 import type { Lexicon } from './Lookup';
-import { indexGlossary, readerSegments } from './Glossary';
+// Glossary code is loaded with the reader only (dynamic import), so it stays out of the app's first download
 import type { GlossaryIndex } from './Glossary';
 import { readerTexts } from './ReaderText';
 import type { ReaderText } from './ReaderText';
@@ -35,9 +35,6 @@ export function capturedStatus(j: CapturedUnitJson): CapturedStatus {
 
 export const segmentsOf = (pack: LanguagePack, text: string) => pack.text.segmentWords?.(text) ?? tapSegments(text);
 export const foldOf = (pack: LanguagePack) => (s: string) => s.normalize('NFC').toLocaleLowerCase(pack.manifest.bcp47);
-/** Tap segments of a reader text: the pack's build-time tokens where it has them, else its segmenter (ADR-0051). */
-export const readerSegmentsOf = (pack: LanguagePack, text: Pick<ReaderText, 'id' | 'text' | 'sentences'>, tokens?: Readonly<Record<string, readonly PreToken[]>>): WordSegment[] =>
-  readerSegments(text, tokens, (s) => segmentsOf(pack, s));
 
 export class ReaderService {
   private lex = new Map<string, Lexicon>();
@@ -78,7 +75,8 @@ export class ReaderService {
     const lang = pack.manifest.lang;
     let g = this.gloss.get(lang);
     if (!g) {
-      g = pack.glossary ? pack.glossary.load().then((d) => indexGlossary(d, foldOf(pack)), () => undefined) : Promise.resolve(undefined);
+      const load = pack.glossary?.load;
+      g = load ? Promise.all([load(), import('./Glossary')]).then(([d, m]) => m.indexGlossary(d, foldOf(pack)), () => undefined) : Promise.resolve(undefined);
       this.gloss.set(lang, g);
     }
     return g;
@@ -101,7 +99,7 @@ export class ReaderService {
     const repo = await this.repos.lang(lang);
     const lx = await this.lexicon(pack);
     const now = this.clock.now();
-    const [cards, knowledge, tokens] = await Promise.all([repo.listCards(profileId), repo.listKnowledge(profileId), this.tokens(pack)]);
+    const [cards, knowledge, tokens, { readerSegmentsOf }] = await Promise.all([repo.listCards(profileId), repo.listKnowledge(profileId), this.tokens(pack), import('./Glossary')]);
     const facetCards = new Map(cards.filter((c) => c.status === 'active').map((c) => [`${c.unitId}\u0000${c.facet}`, c]));
     const k = new Map(knowledge.map((r) => [`${r.unitId}\u0000${r.skill}`, r.K]));
     const fold = foldOf(pack);

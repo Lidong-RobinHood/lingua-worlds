@@ -19,7 +19,7 @@ The lookup only searched the learner's installed **units** (about 100 seed lexem
 
 ## Results (3 Dec 2026)
 Retellings, every tap word through the app's own code (pack golden tests): ja 3,848/3,848, fr 3,250/3,250, es 985/985 (100 %; target ≥ 90 % of content-word taps). Other reader texts (floor passages, example sentences) are not fully glossed yet: build estimate ja ≈ 71 %, fr ≈ 77–79 %, es ≈ 83–86 % of words; the rest shows the honest fallback with the sentence translation.
-Sizes (raw / gzip, loaded only when the reader opens): ja glossary 132 KB / ~45 KB, tokens 264 KB / ~50 KB; fr glossary 95 KB; es glossary 58 KB. Initial JS +≈ 0.5 KB gz.
+Sizes (raw / gzip, loaded only when the reader opens): ja glossary 132 KB / ~45 KB, tokens 264 KB / ~50 KB; fr glossary 95 KB; es glossary 58 KB. Initial JS +≈ 0.7 KB gz (fr segmenter, the extra lookup step, three UI strings); the glossary code itself loads with the reader. `pnpm check:bundle` is over its 150 KB initial-JS budget (150.9 KB; work/m1 alone was already at 150.2 KB before this change) — needs a separate trim.
 
 ## Open for the owner
 - Accept AI-drafted glosses in the reader (labelled) until a licensed dictionary (JMdict/Lexique/Wiktextract, CC BY-SA) is fetched and approved.
