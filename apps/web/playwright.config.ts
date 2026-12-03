@@ -6,7 +6,8 @@ const only = process.env.E2E_PROJECTS?.split(',');
 // E2E_PORT lets parallel checkouts run their own preview server (default 4174).
 const port = Number(process.env.E2E_PORT ?? 4174);
 const projects = [
-  { name: 'chromium', use: { ...devices['Pixel 7'] } },
+  // fake microphone for push-to-talk and shadowing: Chromium-only flags (WebKit refuses to start with them)
+  { name: 'chromium', use: { ...devices['Pixel 7'], permissions: ['microphone'], launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } } },
   { name: 'webkit', use: { ...devices['iPhone 14'] } },
 ].filter((p) => !only || only.includes(p.name));
 

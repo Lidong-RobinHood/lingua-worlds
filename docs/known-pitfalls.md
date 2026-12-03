@@ -45,3 +45,6 @@ The commute player loads the playlist and calls `audio.play()` synchronously ins
 - **Shell size.** The bundled clips (about 44 MB of AAC) make each native project about 46 MB before compilation. They are inside the app, so they play offline from the first start.
 - **Open, check on the device:** whether the iOS `capacitor://` scheme handler answers audio Range requests (seek and replay); whether WebCrypto (`crypto.subtle`, used for backup checksums) is available on `capacitor://localhost`; whether Android keeps `<audio>` playing with the screen locked without a foreground service (ADR-0043 §8).
 - **Capacitor CLI telemetry** was off by default in the non-interactive cloud run. On the Mac, run `npx cap telemetry off` once (docs/mobile.md).
+
+## Playwright: Chromium-only launch flags break WebKit (CI, 3 Dec 2026)
+`--use-fake-ui-for-media-stream` / `--use-fake-device-for-media-stream` set with `test.use({ launchOptions })` in a spec file apply to every project; WebKit then refuses to start ("Unknown option") and every test of that file fails on the WebKit iPhone profile. The fake microphone now lives on the Chromium project in `playwright.config.ts`; specs that record audio skip the recording step on WebKit.

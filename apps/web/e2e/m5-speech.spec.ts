@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 import { dump, onboard } from './helpers';
 import { axe, mockProviders, setupKey } from './aiHelpers';
 
-test.use({ permissions: ['microphone'], launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } });
+// the fake microphone is set on the Chromium project (playwright.config.ts)
 
 test('speech check (ES): hidden until STT is set up, consent, 40 prompts, stored result; push-to-talk in conversation', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'fake microphone flags are Chromium-only');

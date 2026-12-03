@@ -29,11 +29,14 @@ for (const lang of ['ja', 'fr']) {
     await expect(opener.getByTestId('floor-listen')).toBeVisible(); // first content: TL audio
     await axe(page);
     const r = await runSession(page, lang);
-    expect(r.pretests).toBeGreaterThanOrEqual(1);
     expect(r.notices).toBeGreaterThanOrEqual(1);
     expect(r.floor).toEqual(expect.arrayContaining(['opener', 'natural', 'culture']));
-    const events = (await dump(page, `lingua-worlds:lang-${lang}`, 'reviewLog')) as { kind: string; confidence?: string }[];
-    expect(events.some((e) => e.kind === 'pretest')).toBe(true);
+    const events = (await dump(page, `lingua-worlds:lang-${lang}`, 'reviewLog')) as { kind: string; unitId: string; confidence?: string }[];
+    // §26.1: the guess-first pretest is for grammar and chunk units only (PRETEST_KINDS; lexemes: off); a plan may introduce only words
+    const kindOf = new Map(((await dump(page, `lingua-worlds:lang-${lang}`, 'c_units')) as { id: string; kind: string }[]).map((u) => [u.id, u.kind]));
+    const newGrammar = events.some((e) => e.kind === 'review' && ['grammar', 'chunk'].includes(kindOf.get(e.unitId) ?? ''));
+    expect(r.pretests >= 1).toBe(newGrammar);
+    expect(events.some((e) => e.kind === 'pretest')).toBe(newGrammar);
     expect(events.some((e) => e.kind === 'review' && e.confidence === 'sure')).toBe(true);
     const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as SessionRow[];
     expect(sessions).toEqual([expect.objectContaining({ completed: true, langs: [lang] })]);
@@ -143,6 +146,7 @@ test('E11: offline after install → a session still runs', async ({ page, conte
 });
 
 test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; opening ES runs a single-language session', async ({ page }) => {
+  test.setTimeout(90_000); // 50 plan checks take most of the default 30 s on WebKit
   await onboard(page, { ...OWNER, packs: [...OWNER.packs, { id: 'es', role: 'trial' }] });
   const ctxs = ['transit', 'home', 'desk'];
   const mins = ['2 min', '5 min', '15 min'];

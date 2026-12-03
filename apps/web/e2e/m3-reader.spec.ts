@@ -11,7 +11,7 @@ const AGUA = 'es.gram.ES002#1'; // "Ya estoy en el tren. Hay una cafetería, per
 const href = (kind: string, id: string) => `#/${kind}/${encodeURIComponent(id)}?lang=${LANG}`;
 type Ev = { kind: string; facet: string; taskType: string; rating?: number; evidenceWeight: number; masteryEligible: boolean };
 
-test.use({ permissions: ['microphone'], launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } });
+// the fake microphone is set on the Chromium project (playwright.config.ts)
 
 async function start(page: Page) {
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
@@ -85,7 +85,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   expect(foreign).toEqual([]);
 });
 
-test('listening reveal ladder, dictation diff logged as exposure only, shadowing self-compare', async ({ page }) => {
+test('listening reveal ladder, dictation diff logged as exposure only, shadowing self-compare', async ({ page, browserName }) => {
   const foreign = trackForeignRequests(page);
   await start(page);
   await page.goto(`./${href('read', AGUA)}`);
@@ -124,13 +124,16 @@ test('listening reveal ladder, dictation diff logged as exposure only, shadowing
   await page.goto(`./${href('shadow', AGUA)}`);
   await page.getByRole('heading', { name: 'Shadowing' }).waitFor();
   await page.getByTestId('shadow-model').click();
-  await page.getByTestId('shadow-record').click();
-  await page.waitForTimeout(600);
-  await page.getByTestId('shadow-stop').click();
-  await expect(page.getByRole('button', { name: '▶ Play mine' })).toBeVisible();
-  await page.getByRole('button', { name: '▶ Play mine' }).click();
-  await page.getByRole('button', { name: '✓ Matched' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Nice' })).toBeVisible();
+  // recording needs the fake microphone, which only the Chromium project has
+  if (browserName === 'chromium') {
+    await page.getByTestId('shadow-record').click();
+    await page.waitForTimeout(600);
+    await page.getByTestId('shadow-stop').click();
+    await expect(page.getByRole('button', { name: '▶ Play mine' })).toBeVisible();
+    await page.getByRole('button', { name: '▶ Play mine' }).click();
+    await page.getByRole('button', { name: '✓ Matched' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Nice' })).toBeVisible();
+  }
   await axe(page);
   // nothing recorded is stored, nothing logged
   expect((await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as Ev[]).toHaveLength(1);
