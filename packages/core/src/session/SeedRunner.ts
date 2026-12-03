@@ -16,6 +16,7 @@ import { isHeldOutFor, rotateContext } from '../engine/ContextRotator';
 import { evidenceOnlyEvent, explanationCollapsed, firstEncounterEnabled, type NoticeTask } from './FirstEncounter';
 import { errorBankEntry, needsUnseenContext } from '../engine/Misconception';
 import { hookHidden, parkCard, rescueDecision, unparkDue } from '../engine/LapseRescue';
+import { morningBonus, newWeightAt } from '../engine/EveningMorning';
 import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
 import { SKILL_OF } from '../engine/LearnerModel';
@@ -219,7 +220,9 @@ export class SeedRunner {
       for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
     }
     const priority = guard.level === 'ok' ? undefined : (c: CardRow) => backlogPriority(c, now.getTime(), (x) => this.sched.retrievability(x, now));
-    const plan = planSeedSession({ units: candidates, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today, newBudget, ...(priority ? { priority } : {}) });
+    // §26.5 evening new / morning review (setting "eveningNew", default on)
+    const evening = (await this.repos.core.getSetting<boolean>(args.profileId, 'eveningNew')) ?? true;
+    const plan = planSeedSession({ units: candidates, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today, newBudget, ...(priority ? { priority } : {}), bonus: (c) => morningBonus(this.clock, now, c, evening), newWeight: newWeightAt(this.clock, now, evening) });
     const steps: SessionStep[] = [];
     const prof = await this.repos.core.getProfile(args.profileId);
     const cueLangs = cueLanguages(args.supportLangs, prof?.repertoire.languages ?? []);

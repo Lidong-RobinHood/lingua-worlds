@@ -28,6 +28,7 @@ export * from './session/SessionBuilder';
 export * from './engine/Misconception';
 export * from './session/FirstEncounter';
 export * from './engine/LapseRescue';
+export * from './engine/EveningMorning';
 export * from './backup/tables';
 export * from './backup/canonical';
 export * from './backup/bundle';

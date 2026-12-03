@@ -64,18 +64,25 @@ export function planSeedSession(input: {
   newBudget?: number;
   /** §16 under a backlog guard: due queue ordered by this priority (highest first). */
   priority?: (c: CardRow) => number;
+  /** §26.5 morning bonus added to the due-queue order. */
+  bonus?: (c: CardRow) => number;
+  /** §26.5 evening weight on the new-item share: reviews may use at most budget ÷ weight. */
+  newWeight?: number;
 }): SeedPlan {
   const budget = input.minutes * 60;
   const now = input.now.getTime();
   let used = 0;
   const reviews: CardRow[] = [];
   const pr = input.priority;
+  const bonus = input.bonus;
+  const key = (c: CardRow) => (pr ? pr(c) : 0) + (bonus ? bonus(c) : 0);
   const due = input.cards
     .filter((c) => c.status === 'active' && c.due <= now && !(input.todayKey && isBuried(c, input.todayKey)))
-    .sort((a, b) => (pr ? pr(b) - pr(a) : 0) || a.due - b.due || (a.unitId < b.unitId ? -1 : 1));
+    .sort((a, b) => key(b) - key(a) || a.due - b.due || (a.unitId < b.unitId ? -1 : 1));
+  const reviewBudget = (budget * 1.1) / (input.newWeight ?? 1);
   for (const c of due) {
     const cost = EST_SEC[c.facet];
-    if (used + cost > budget * 1.1 && reviews.length > 0) break;
+    if (used + cost > reviewBudget && reviews.length > 0) break;
     reviews.push(c);
     used += cost;
   }

@@ -5,6 +5,8 @@ export interface Clock {
   now(): Date;
   /** "YYYY-MM-DD" of the local day, with the day starting at DAY_START_HOUR. */
   localDayKey(d: Date): string;
+  /** Local wall-clock hour 0–23 (§26.5); adapters provide it, core falls back to UTC hours. */
+  localHour?(d: Date): number;
 }
 
 /** Seeded, deterministic in tests. */

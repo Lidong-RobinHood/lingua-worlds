@@ -106,3 +106,6 @@ export const FLOOR_EST_SEC = { culture: 10, echo: 20, explanation: 20, notice: 8
 export const PRETEST_KINDS: readonly string[] = ['grammar', 'chunk'];
 /** ALGORITHMS §26.1: recognition-in-context items before the first typed attempt on new grammar. */
 export const NOTICE_ITEMS = 2;
+
+/** ALGORITHMS §26.5 evening new / morning review (soft preference; setting "New items in the evening", default on). */
+export const EVENING = { eveningFromHour: 17, morningUntilHour: 12, newWeight: 1.2, morningFirstReviewBonus: 0.3 } as const;
