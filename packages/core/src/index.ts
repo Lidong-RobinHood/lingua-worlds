@@ -41,3 +41,6 @@ export * from './engine/answerCheck';
 export * from './session/SeedSession';
 export * from './session/SeedRunner';
 export * from './profile/newProfile';
+export * from './engine/CoverageEstimator';
+export * from './engine/ErrorBank';
+export * from './engine/NewItemBudget';
