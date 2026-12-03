@@ -525,7 +525,7 @@ coverage(text, channel, now): { lexical: number; grammar: number; newPer100: num
 ```
 Use: input blocks pick `standard`; fluency blocks and car/gym episodes pick `comfort`; desk intensive reading may pick `intensive`; `challenging` appears only when the learner chooses it. Results are cached per (text, channel, dayKey).
 
-Level prior (ENGINE_PARAMS_VERSION 4, learner verification): a learner who rated themselves at a level has, before any evidence, a prior for units below that level, so beginner texts are not shown as "challenging" to an upper-level learner. Any card or K cell overrides it; the lowest level gives no prior; no self-rated level → no prior. Placement writes K cells, which then decide.
+Level prior (ENGINE_PARAMS_VERSION 4, learner verification): a learner who rated themselves at a level has, before any evidence, a prior for units below that level, so beginner texts are not shown as "challenging" to an upper-level learner. Any card or K cell overrides it; the lowest level gives no prior; no self-rated level → no prior. A graded text whose level label lies entirely below the self-rated level also counts the lemmas the pack has no unit for as known (they were graded for that level). Placement writes K cells, which then decide.
 
 Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the level prior counts only without evidence; an unknown lemma with K_inferred 0.92 counts; listening ignores reading-only transfer (`TransferEngine.meaningKnownViaTransfer(_, 'listen')` is false for shared-script meaning); grammar coverage caps the band.
 

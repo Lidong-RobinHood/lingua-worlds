@@ -4,6 +4,7 @@
 // no rating, never mastery-eligible).
 import { CAPTURE_LEARNING_CONTEXTS } from '../config/defaults';
 import { coverage, createCoverageCache, levelPriorKnown } from '../engine/CoverageEstimator';
+import { levelIndex, levelSpan } from './levels';
 import type { Coverage, CoverageChannel } from '../engine/CoverageEstimator';
 import type { CaptureRow, ContentContextRow, UserUnitRow } from '../model/rows';
 import type { LanguagePack, PackPdText, PreToken } from '../ports/pack';
@@ -104,6 +105,7 @@ export class ReaderService {
     const selfRated = profileLangs.find((l) => l.lang === lang)?.selfRatedLevel;
     const difficulty = new Map(units.map((u) => [u.id, u.difficulty]));
     const prior = levelPriorKnown(pack.manifest.levels ?? [], selfRated, (id) => difficulty.get(id));
+    const learnerIdx = levelIndex(selfRated, pack.manifest.levels ?? []);
     const facetCards = new Map(cards.filter((c) => c.status === 'active').map((c) => [`${c.unitId}\u0000${c.facet}`, c]));
     const k = new Map(knowledge.map((r) => [`${r.unitId}\u0000${r.skill}`, r.K]));
     const fold = foldOf(pack);
@@ -123,7 +125,9 @@ export class ReaderService {
     for (const t of texts) {
       out[t.id] = this.cache.get(`${profileId}\u0000${lang}\u0000${selfRated ?? ''}\u0000${t.id}`, channel, day, () => {
         const counts = textLemmaCounts(t.text, readerSegmentsOf(pack, t, tokens), lx, { fold, ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}) });
-        return coverage({ lemmaCounts: counts }, channel, deps);
+        const span = levelSpan(t.level, pack.manifest.levels ?? []);
+        const gradedBelowLearner = learnerIdx !== undefined && span !== undefined && span[1] < learnerIdx;
+        return coverage({ lemmaCounts: counts, ...(gradedBelowLearner ? { gradedBelowLearner } : {}) }, channel, deps);
       });
     }
     return out;

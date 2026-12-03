@@ -33,6 +33,9 @@ export interface CoverageDeps {
 export interface CoverageText {
   lemmaCounts: ReadonlyMap<string, number> | Readonly<Record<string, number>>;
   grammarIds?: readonly string[];
+  /** §7 level prior: the text is graded entirely below the learner's self-rated level, so lemmas the pack has no unit
+   * for count as known (units still follow their evidence or the unit prior). */
+  gradedBelowLearner?: boolean;
 }
 
 const skillFor = (channel: CoverageChannel): Skill => (channel === 'read' ? 'reading' : 'listening');
@@ -74,7 +77,7 @@ export function coverage(text: CoverageText, channel: CoverageChannel, d: Covera
   let known = 0;
   for (const [lemma, count] of entries) {
     total += count;
-    if (count > 0 && isKnown(lemma, channel, d)) known += count;
+    if (count > 0 && (isKnown(lemma, channel, d) || (text.gradedBelowLearner === true && d.unitByLemma(lemma) === undefined))) known += count;
   }
   if (total <= 0) return { lexical: 1, grammar: 1, newPer100: 0, band: 'comfort' };
   const lexical = known / total;

@@ -134,4 +134,11 @@ describe('level prior (learner verification, finding 6)', () => {
     expect(coverage(t, 'read', deps()).band).toBe('challenging');
     expect(coverage(t, 'read', deps({ levelPrior: () => true })).band).toBe('comfort');
   });
+  it('a text graded below the learner\'s level: lemmas the pack has no unit for count as known (they were graded for that level)', () => {
+    const t = { lemmaCounts: { zz1: 40, zz2: 40, u1: 20 } };
+    expect(coverage(t, 'read', deps()).lexical).toBe(0);
+    expect(coverage({ ...t, gradedBelowLearner: true }, 'read', deps()).lexical).toBeCloseTo(0.8);
+    // units still follow their own evidence / prior
+    expect(coverage({ ...t, gradedBelowLearner: true }, 'read', deps({ levelPrior: () => true })).lexical).toBe(1);
+  });
 });
