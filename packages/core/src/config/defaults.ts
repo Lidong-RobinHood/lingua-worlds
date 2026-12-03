@@ -109,3 +109,39 @@ export const NOTICE_ITEMS = 2;
 
 /** ALGORITHMS §26.5 evening new / morning review (soft preference; setting "New items in the evening", default on). */
 export const EVENING = { eveningFromHour: 17, morningUntilHour: 12, newWeight: 1.2, morningFirstReviewBonus: 0.3 } as const;
+
+// M4: audits / plateau / why
+/** ALGORITHMS §17 weekly audits: n = clamp(round(AUDIT_SHARE · mastered), AUDIT_MIN, AUDIT_MAX) (all when fewer than AUDIT_MIN). */
+export const AUDIT_SHARE = 0.05;
+export const AUDIT_MIN = 3;
+export const AUDIT_MAX = 10;
+export const AUDIT_PER_SESSION = 2;
+/** §17, §23: sampling weight multiplier for interference (false-friend) items. */
+export const FALSE_FRIEND_AUDIT_WEIGHT = 2.0;
+/** §17 sampling weight: (1 + daysSince(lastAuditAt ?? masteredAt) / AUDIT_AGE_DAYS) · (1 + 1 / (1 + auditPasses)). */
+export const AUDIT_AGE_DAYS = 30;
+/** §17: units without held-out contexts are audited with a context not shown in the last N days. */
+export const AUDIT_FRESH_CONTEXT_DAYS = 30;
+/** §17: honestMasteryRate looks at the last N ISO weeks. */
+export const AUDIT_RATE_WEEKS = 12;
+/** ALGORITHMS §18 plateau detector. */
+export const PLATEAU_WINDOW_DAYS = 28;
+export const PLATEAU_THETA_SLOPE = 1.0;
+export const PLATEAU_COOLDOWN_DAYS = 14;
+export const PLATEAU = {
+  practisingShare: 0.7,
+  tagMinCount: 3,
+  topTags: 3,
+  masteredMinB: 10,
+  masteredDropShare: 0.5,
+  maxActions: 2,
+  stretchTarget: 0.8,
+  stretchDays: 7,
+} as const;
+/** ALGORITHMS §19 "Why?" probes. */
+export const WHY_PROB = 0.15;
+export const WHY_MAX_PER_SESSION = 2;
+export const WHY_UNIT_COOLDOWN_DAYS = 14;
+export const WHY_UNIT_KINDS: readonly string[] = ['grammar', 'variant', 'pragmatics', 'chunk'];
+/** §19: learner-model weight of the logged 'why' event (it never carries a rating, so FSRS and mastery ignore it). */
+export const WHY_LEARNER_WEIGHT = { self: 0.3, ok: 1.0, partial: 1.0, wrong: 1.0 } as const;
