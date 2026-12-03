@@ -31,6 +31,7 @@ export * from './engine/LapseRescue';
 export * from './engine/EveningMorning';
 export * from './engine/MiniPlacement';
 export * from './engine/ProgressSummary';
+export * from './session/EpisodePlanner';
 export * from './backup/tables';
 export * from './backup/canonical';
 export * from './backup/bundle';
