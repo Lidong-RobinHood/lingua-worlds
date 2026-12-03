@@ -1,6 +1,6 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { BackupService, ClipPlayer, CommuteService, FunService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { BackupService, ClipPlayer, CommuteService, FunService, MockExamService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
 import type { MessageKey } from '../i18n';
 
 export interface PackEntry {
@@ -35,6 +35,8 @@ export interface Services {
   backup: BackupService;
   /** §18 plateau, §22 quests and collectibles, culture shelf (M6). */
   fun: FunService;
+  /** UI_SPEC §3.15 practice mock: MC only here, 'mock' events (weight 0.3), never FSRS or mastery (M6). */
+  mockExam: MockExamService;
   /** device region for the culture calendar (ADR-0010); the per-pack override wins. */
   deviceRegion(): string | undefined;
   packs: PackEntry[];

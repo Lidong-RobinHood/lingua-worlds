@@ -12,6 +12,7 @@ import { Progress } from '../features/progress/Progress';
 import { QuestBoard } from '../features/quests/QuestBoard';
 import { CalendarView } from '../features/culture/Calendar';
 import { CultureShelf } from '../features/culture/CultureShelf';
+import { MockExam } from '../features/exam/MockExam';
 import { Settings } from '../features/settings/Settings';
 import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
 import { I18nContext, makeT } from '../state/i18n';
@@ -82,6 +83,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'quests') screen = <QuestBoard />;
   else if (head === 'calendar' && arg) screen = <CalendarView key={arg} lang={arg} />;
   else if (head === 'culture' && arg) screen = <CultureShelf key={arg} lang={arg} />;
+  else if (head === 'exam' && arg) screen = <MockExam key={arg} lang={arg} />;
   else if (head === 'settings') screen = <Settings />;
   else if (head === 'about') screen = <About />;
   else screen = <Home />;

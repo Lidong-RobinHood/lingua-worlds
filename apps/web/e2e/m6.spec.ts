@@ -1,5 +1,5 @@
 // M6 fun and culture layer, ES proof in the browser (ROADMAP M6 acceptance; TEST_PLAN E8, E12): Home plateau
-// message, quests and collectibles (step 1); calendar, culture shelf and mock exam are added by later steps.
+// message, quests and collectibles (step 1); calendar (step 2), culture shelf (step 3) and the practice mock (step 4).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { dump, onboard, runSession } from './helpers';
@@ -172,4 +172,68 @@ test('M6 ES culture shelf: the session culture line is on the shelf, re-readable
   await expect(page.getByTestId('home-collectibles')).toContainText('Mosaic: 1');
   const col = (await dump(page, 'lingua-worlds:core', 'collectibles')) as { source: string }[];
   expect(col.map((c) => c.source)).toContain('first-culture-session');
+});
+
+/** Marks every ES seed unit as met (cards) so the practice mock has enough material without running many sessions. */
+async function seedMet(page: Page): Promise<string> {
+  const profileId = ((await dump(page, 'lingua-worlds:core', 'profiles')) as { id: string }[])[0]!.id;
+  const units = (await dump(page, `lingua-worlds:lang-${LANG}`, 'c_units')) as { id: string }[];
+  const now = Date.now();
+  await put(page, `lingua-worlds:lang-${LANG}`, 'cards', units.map((u) => ({ profileId, unitId: u.id, facet: 'R', status: 'active', state: 2, due: now + 5 * 86_400_000, stability: 5, difficulty: 5, elapsedDays: 1, scheduledDays: 5, reps: 2, lapses: 0, learningSteps: 0, lastReview: now - 86_400_000, schedulerVersion: 'e2e', paramsGroup: 'default', lapseRescueOffered: 0, updatedAt: now })));
+  return profileId;
+}
+
+test('M6 ES mock exam: MC only in the exam room; answers are mock events (weight 0.3), cards and mastery unchanged', async ({ page }) => {
+  test.setTimeout(120_000);
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
+  const profileId = await seedMet(page);
+  const cardsBefore = JSON.stringify(await dump(page, `lingua-worlds:lang-${LANG}`, 'cards'));
+  const logBefore = ((await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as unknown[]).length;
+  await page.getByRole('button', { name: 'Exam practice · español' }).click();
+  await expect(page.getByTestId('exam-banner')).toHaveText('Exam practice does not change your reviews or mastery.');
+  await expect(page.getByText('A practice mock, not an official exam format.')).toBeVisible();
+  await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+  await axe(page);
+  await page.getByTestId('exam-start').click();
+  await page.getByTestId('exam-item').waitFor();
+  await expect(page.getByTestId('exam-prompt')).toHaveAttribute('lang', 'es-ES');
+  await axe(page);
+  let asked = 0;
+  while (await page.getByTestId('exam-item').isVisible()) {
+    const opts = page.getByTestId('exam-option');
+    await expect(opts).toHaveCount(4);
+    await opts.first().click();
+    await page.getByTestId('exam-feedback').waitFor();
+    if (asked === 0) await axe(page);
+    asked++;
+    await page.getByTestId('exam-next').click();
+  }
+  expect(asked).toBeGreaterThanOrEqual(5);
+  await expect(page.getByTestId('exam-result')).toBeVisible();
+  await expect(page.getByTestId('exam-section-words')).toBeVisible();
+  await axe(page);
+  const log = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string; evidenceWeight: number; masteryEligible: boolean; rating?: number; taskFormat?: string; profileId: string }[];
+  const mocks = log.slice(logBefore);
+  expect(mocks).toHaveLength(asked);
+  for (const e of mocks) expect(e).toMatchObject({ kind: 'mock', evidenceWeight: 0.3, masteryEligible: false, taskFormat: 'choice', profileId });
+  expect(mocks.every((e) => e.rating === undefined)).toBe(true);
+  expect(JSON.stringify(await dump(page, `lingua-worlds:lang-${LANG}`, 'cards'))).toBe(cardsBefore);
+  expect(await dump(page, `lingua-worlds:lang-${LANG}`, 'mastery')).toEqual([]);
+});
+
+test('M6 ES mock exam, timed: an answer after the deadline ends the set calmly and records nothing more', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.clock.install({ time: new Date('2026-12-03T10:00:00') });
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
+  await seedMet(page);
+  await page.getByRole('button', { name: 'Exam practice · español' }).click();
+  await page.getByLabel(/Timed/).check();
+  await page.getByTestId('exam-start').click();
+  await page.getByTestId('exam-item').waitFor();
+  await page.clock.fastForward('20:00');
+  await page.getByTestId('exam-option').first().click();
+  await expect(page.getByTestId('exam-result')).toContainText('Time is up');
+  await axe(page);
+  const log = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string }[];
+  expect(log.filter((e) => e.kind === 'mock')).toHaveLength(0);
 });

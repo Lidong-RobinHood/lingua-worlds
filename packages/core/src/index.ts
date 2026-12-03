@@ -75,3 +75,5 @@ export type * from './ports/providerKinds';
 // M6: fun and culture wiring (ADR-0041)
 export * from './fun/FunWiring';
 export * from './fun/FunService';
+export * from './engine/MockExam';
+export * from './session/MockExamService';
