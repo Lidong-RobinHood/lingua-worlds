@@ -163,6 +163,18 @@ export function archivedEvents(events: readonly CalendarEvent[], todayKey: strin
   return out.sort((a, b) => a.offsetDays - b.offsetDays || (a.event.id < b.event.id ? -1 : 1));
 }
 
+/** Calendar view: the next occurrence of each event that starts after today within `days`, soonest first. */
+export function upcomingEvents(events: readonly CalendarEvent[], todayKey: string, region: string | undefined, tables: CalendarTables = {}, days = 366): ActiveEvent[] {
+  const t = dayNumberOfKey(todayKey);
+  const out: ActiveEvent[] = [];
+  for (const e of events) {
+    if (!regionMatches(e.regionScope, region)) continue;
+    const next = occurrences(e, t, tables).filter((o) => o.n > t && o.n - t <= days).sort((a, b) => a.n - b.n)[0];
+    if (next) out.push({ event: e, date: next.date, offsetDays: t - next.n });
+  }
+  return out.sort((a, b) => b.offsetDays - a.offsetDays || (a.event.id < b.event.id ? -1 : 1));
+}
+
 /** Pack check: table-based events whose table lacks one of the `years` years starting at `fromYear` (5-year tables per release). */
 export function missingTableYears(events: readonly CalendarEvent[], tables: CalendarTables, fromYear: number, years = 5): { eventId: string; year: number }[] {
   const out: { eventId: string; year: number }[] = [];

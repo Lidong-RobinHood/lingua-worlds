@@ -1,5 +1,5 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { BackupService, CommuteService, PlacementService, ReaderService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
+import { BackupService, CommuteService, PlacementService, ReaderService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter, FunService, MockExamService } from '@lw/core';
 import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
 import { GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebSpeechSTT } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
@@ -49,6 +49,7 @@ export interface PlatformDeps {
   episodePlayer: EpisodePlayer;
   persistence: StoragePersistence;
   deviceUiLangs: string[];
+  deviceRegion(): string | undefined;
   deleteAll(): Promise<void>;
   reload(): void;
   savePref(key: string, value: string): void;
@@ -104,6 +105,9 @@ export function compose(p: PlatformDeps): Services {
     episodePlayer: p.episodePlayer,
     reader: new ReaderService(p.repos, sched, p.clock, p.rng, () => runner.deviceId()),
     backup: new BackupService(p.repos, sched, p.sha, p.clock, __APP_VERSION__),
+    fun: new FunService(p.repos, p.clock, p.rng),
+    mockExam: new MockExamService(p.repos, p.clock, p.rng, () => runner.deviceId()),
+    deviceRegion: p.deviceRegion,
     packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
     catalogs: CATALOGS,
     uiLangs: UI_LANGS,

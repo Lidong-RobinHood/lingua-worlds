@@ -61,6 +61,18 @@ check('floor: culture lines', near(culture.length, TARGET.culture), `${culture.l
 const checked = resolve(dir, 'floor/CHECKED.md');
 check('owner check recorded (content/floor/CHECKED.md)', existsSync(checked) && /checked/i.test(readFileSync(checked, 'utf8')));
 
+// M6 (LANGUAGE_PACK_SPEC §4 "Seasonal calendar", † pilot/seed: ≥ 10 events): date rule + region scope + TL name +
+// support notes on every event, visibly unreviewed until the owner approves; no table-based rule without its table.
+if (existsSync(resolve(dir, 'culture/calendar.json'))) {
+  const cal = read('culture/calendar.json');
+  const ev = cal.events ?? [];
+  const okRule = (r) => (r?.kind === 'fixed' && r.month >= 1 && r.month <= 12 && r.day >= 1 && r.day <= 31) || (r?.kind === 'weekday' && r.weekday >= 0 && r.weekday <= 6 && (r.nth === -1 || (r.nth >= 1 && r.nth <= 5))) || (r?.kind === 'computed' && (r.base === 'easter' || (r.base === 'table' && cal.tables?.[r.tableId])));
+  check('calendar: ≥ 10 events', ev.length >= 10, `${ev.length} events`);
+  const bad = ev.filter((e) => !okRule(e.rule) || !Array.isArray(e.regionScope) || e.regionScope.length === 0 || !e.name || !e.note || Object.keys(e.note).length === 0 || !['unreviewed', 'approved'].includes(e.review));
+  check('calendar: every event has a date rule, region scope, TL name, notes and a review state', bad.length === 0, bad.map((e) => e.id).join(', '));
+  check('calendar: unique ids', new Set(ev.map((e) => e.id)).size === ev.length);
+} else check('calendar: content/culture/calendar.json present', false);
+
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
 const failed = results.filter((r) => !r.ok).length;
 console.log(failed ? `\n${failed} check(s) failed for ${id} (tier ${tier}).` : `\nall checks passed for ${id} (tier ${tier}).`);

@@ -3,6 +3,8 @@
 import type { ProviderConfigRow } from '../ai/AiAccess';
 import type { ReviewEvent } from '../model/events';
 import type { AuditRow, AuditStatus } from '../engine/AuditService';
+import type { CollectibleRow } from '../fun/Collectibles';
+import type { QuestRow } from '../fun/Quests';
 import type {
   AppErrorRow,
   BackupMetaRow,
@@ -18,7 +20,9 @@ import type {
   MasteryRow,
   MnemonicRow,
   MetaRow,
+  PlateauRow,
   ProfileLangRow,
+  SeenRow,
   ProfileRow,
   RequestLogRow,
   SessionRow,
@@ -55,6 +59,12 @@ export interface CoreRepo {
   clearRequestLog(): Promise<void>;
 
   appendAppError(row: AppErrorRow): Promise<void>;
+  // ALGORITHMS §22 quests and collectibles (M6)
+  listQuests(profileId: string): Promise<QuestRow[]>;
+  putQuests(rows: QuestRow[]): Promise<void>;
+  listCollectibles(profileId: string): Promise<CollectibleRow[]>;
+  /** Adds only ids that do not exist yet: collectibles are never removed or overwritten. */
+  putCollectibles(rows: CollectibleRow[]): Promise<void>;
   putBackupMeta(row: BackupMetaRow): Promise<void>;
 
   // M5: Settings → AI provider chains (DATA_MODEL §3.1 `providerConfigs`)
@@ -105,6 +115,11 @@ export interface LangRepo {
   listCaptures(profileId: string): Promise<CaptureRow[]>;
   putCapture(row: CaptureRow): Promise<void>;
   listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]>;
+  // §18 plateau state and the culture shelf's `seen` rows (M6)
+  listPlateau(profileId: string): Promise<PlateauRow[]>;
+  putPlateau(rows: PlateauRow[]): Promise<void>;
+  listSeen(profileId: string): Promise<SeenRow[]>;
+  putSeen(row: SeenRow): Promise<void>;
 
   // M5: writing coach, conversation, error clozes, capture inbox (DATA_MODEL §3.2)
   putWriting(row: WritingRow): Promise<void>;

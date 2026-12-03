@@ -384,3 +384,31 @@ export interface CaptureRow {
   context?: string;
   status: 'inbox' | 'added' | 'dismissed';
 }
+
+/** DATA_MODEL §3.2 plateauState (lang-<id>): one row per (profile, skill); ALGORITHMS §18 weekly state. The cursor,
+ *  cooldown end, chosen actions and the evaluated ISO week are kept with the row so the weekly step is replayable. */
+export interface PlateauRow {
+  profileId: string;
+  skill: string;
+  status: 'none' | 'suspected' | 'active' | 'cooldown';
+  since?: number;
+  /** action kinds chosen when the state became active (at most 2). */
+  actions: string[];
+  /** error tag of an 'error-drill' action. */
+  drillTag?: string;
+  cooldownUntil?: number;
+  actionCursor: number;
+  /** ISO week of the last weekly step ("YYYY-Www"). */
+  weekKey: string;
+  updatedAt: number;
+}
+
+/** DATA_MODEL §3.2 seen (lang-<id>): culture items and other floor content the learner has met (culture shelf). */
+export interface SeenRow {
+  profileId: string;
+  contentId: string;
+  firstSeenAt: number;
+  count: number;
+  /** last time it was shown in a session (re-reads on the shelf do not count). */
+  lastSeenAt?: number;
+}

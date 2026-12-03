@@ -61,8 +61,13 @@ export function Listenable({ pack, clips, items, textFirst, support }: { pack: L
   );
 }
 
-export function FloorCard({ item, pack, clips, support, mode, onDone }: { item: PlanItem; pack: LanguagePack; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void }) {
+export function FloorCard({ item, pack, clips, support, mode, onDone, onSeen }: { item: PlanItem; pack: LanguagePack; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void }) {
   const { t } = useI18n();
+  // UI_SPEC §3.12: a culture item shown in a session goes onto the culture shelf (`seen`)
+  const seenId = item.kind === 'culture' ? item.item.id : undefined;
+  useEffect(() => {
+    if (seenId) onSeen?.(seenId);
+  }, [seenId]); // once per culture screen
   const cont = (
     <button type="button" className="btn btn-primary btn-wide bottom" onClick={onDone}>
       {t('common.continue')}

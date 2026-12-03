@@ -177,7 +177,7 @@ export function dropLeaked(steps: SessionStep[]): SessionStep[] {
 export type FrontierPick = Picked & { unit: FrontierUnit & { seed: SeedUnit } };
 
 /** Learner model from the self-rated seed + review log, then §6.3 selectNew over the units not yet introduced. */
-export function frontierPick(i: { manifest: PackManifestLite; units: SeedUnit[]; cards: CardRow[]; events: ReviewEvent[]; selfRated: string | undefined; n: number; now: Date; rng: Rng; retrievability: (c: CardRow, now: Date) => number }): FrontierPick[] {
+export function frontierPick(i: { plateauStretch?: boolean; manifest: PackManifestLite; units: SeedUnit[]; cards: CardRow[]; events: ReviewEvent[]; selfRated: string | undefined; n: number; now: Date; rng: Rng; retrievability: (c: CardRow, now: Date) => number }): FrontierPick[] {
   const byId = new Map(i.units.map((u) => [u.id, u]));
   const model = buildLearnerModel({
     params: i.manifest.frontier,
@@ -207,7 +207,7 @@ export function frontierPick(i: { manifest: PackManifestLite; units: SeedUnit[];
       ...(u.register ? { register: u.register } : {}),
       seed: u,
     }));
-  return selectNew({ units: fus, model, n: i.n, K, rng: i.rng }) as FrontierPick[];
+  return selectNew({ units: fus, model, n: i.n, K, rng: i.rng, ...(i.plateauStretch ? { plateauStretch: true } : {}) }) as FrontierPick[];
 }
 
 
@@ -302,7 +302,9 @@ export class SeedRunner {
     let candidates = units;
     const nearestIds = new Set<string>();
     if (args.manifest) {
-      const frontier = frontierPick({ manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
+      // §18 'stretch-week' plateau action: new items aim at 80 % success while it lasts (ADR-0041)
+      const stretch = await this.repos.core.getSetting<{ until: number }>(args.profileId, `stretch:${args.lang}`);
+      const frontier = frontierPick({ plateauStretch: !!stretch && now.getTime() < stretch.until, manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
       candidates = frontier.map((x, k) => ({ ...x.unit.seed, order: k }));
       for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
     }

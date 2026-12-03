@@ -95,3 +95,8 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .note-marker { min-width: 44px; min-height: 44px; border: var(--bw) solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface-2); color: var(--c-text); font: inherit; cursor: pointer; }
 .sheet { position: sticky; bottom: var(--s-2); z-index: 20; box-shadow: var(--e-3); }
 ins { text-decoration: none; }
+
+/* M6 fun and culture (UI_SPEC §3.11, §3.12, §3.14): calm lists, no pop-ups */
+.collectibles { list-style: none; padding: 0; margin: 0; }
+.collectibles li { padding: var(--s-1) 0; }
+.collectible-symbol { display: inline-block; min-width: 1.6em; text-align: center; color: var(--c-ornament-2); font-size: var(--t-lg); }

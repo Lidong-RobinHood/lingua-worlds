@@ -1,5 +1,7 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack } from '@lw/core';
+import type { LanguagePack, PackCalendar, PackFun } from '@lw/core';
+import calendarData from '../content/culture/calendar.json';
+import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
 import { alwaysKnown, lemmaCandidates } from './capabilities/lookup';
@@ -12,6 +14,10 @@ export const pack: LanguagePack = {
   text: { typography, normalise, alwaysKnown, lemmaCandidates },
   // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
   input: { ime: false, accentBar: ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'], handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
+  // LANGUAGE_PACK_SPEC §3.16 world: progress metaphor, collectibles and quest templates (AI-drafted, unreviewed)
+  fun: funData as PackFun,
+  // LANGUAGE_PACK_SPEC §3.15 seasonal calendar: fixed, nth-weekday and Easter-based rules only (AI-drafted, unreviewed)
+  calendar: calendarData as PackCalendar,
   check: makeChecker(normalise),
   // M5: §3.12 error taxonomy, §3.14 AI profile, §3.4 transcript-sensitive list (AI-drafted, unreviewed)
   ai,

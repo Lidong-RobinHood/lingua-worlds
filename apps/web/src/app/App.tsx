@@ -9,6 +9,10 @@ import { Onboarding } from '../features/onboarding/Onboarding';
 import { SessionRunner } from '../features/session/SessionRunner';
 import { Placement } from '../features/placement/Placement';
 import { Progress } from '../features/progress/Progress';
+import { QuestBoard } from '../features/quests/QuestBoard';
+import { CalendarView } from '../features/culture/Calendar';
+import { CultureShelf } from '../features/culture/CultureShelf';
+import { MockExam } from '../features/exam/MockExam';
 import { Settings } from '../features/settings/Settings';
 import { AiSettings } from '../features/settings/AiSettings';
 import { NetworkLog } from '../features/settings/NetworkLog';
@@ -95,6 +99,10 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'talk') screen = <PracticeList key="talk" kind="talk" />;
   else if (head === 'settings' && arg === 'ai') screen = <AiSettings />;
   else if (head === 'settings' && arg === 'netlog') screen = <NetworkLog />;
+  else if (head === 'quests') screen = <QuestBoard />;
+  else if (head === 'calendar' && arg) screen = <CalendarView key={arg} lang={arg} />;
+  else if (head === 'culture' && arg) screen = <CultureShelf key={arg} lang={arg} />;
+  else if (head === 'exam' && arg) screen = <MockExam key={arg} lang={arg} />;
   else if (head === 'settings') screen = <Settings />;
   else if (head === 'about') screen = <About />;
   // M3 (UI_SPEC §3.5, §3.6, §3.10): reader, capture inbox, listening, dictation, shadowing

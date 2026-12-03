@@ -5,6 +5,8 @@ import { EPISODE_MINUTES, deepBudgetOf, parseExplain } from '@lw/core';
 import type { PickerContext } from '@lw/core';
 import { Pills, Screen } from '../../ui/components/Screen';
 import { RecapCard } from '../commute/RecapCard';
+import { HomeFun } from './HomeFun';
+import { CultureStrip } from '../culture/Calendar';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -111,6 +113,7 @@ export function Home() {
         </div>
       }
     >
+      <CultureStrip />
       <RecapCard profileId={profile.id} profileFor={(l) => langs.find((x) => x.lang === l)?.profile} />
       <h2>{t('home.where')}</h2>
       <Pills<(typeof CONTEXTS)[number]> label={t('home.where')} options={CONTEXTS} value={prefs.context} onChange={(context) => save({ context })} render={(c) => t(`home.ctx.${c}`)} />
@@ -158,6 +161,7 @@ export function Home() {
           ▶ {t('home.start')}
         </button>
       )}
+      <HomeFun />
       {trial.length > 0 && (
         <>
           <h2>{t('home.trial')}</h2>

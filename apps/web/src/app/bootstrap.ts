@@ -5,7 +5,7 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, systemClock, systemRng, webHashNav } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, systemClock, systemRng, webHashNav, deviceRegion } from '@lw/providers';
 import { App } from './App';
 import { CLIP_URLS } from './audioUrls';
 import { compose } from './compose';
@@ -42,6 +42,7 @@ async function main() {
     episodePlayer: new WebEpisodePlayer(),
     persistence: new WebStoragePersistence(),
     deviceUiLangs: deviceUiLanguages(),
+    deviceRegion,
     deleteAll: () => deleteAllData(repos),
     reload: () => window.location.reload(),
     savePref: (k, v) => {
