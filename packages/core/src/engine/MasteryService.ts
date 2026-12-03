@@ -18,6 +18,7 @@ export interface FacetMastery {
 }
 
 function isTransfer(e: ReviewEvent, m: FacetMastery): boolean {
+  if (e.taskFormat === 'pieces') return false; // ADR-0047: built from given pieces, never a transfer
   if (!e.correct || (e.hintsUsed ?? 0) > 0 || e.overridden) return false;
   const heldOut = (e.kind === 'transfer' || e.kind === 'review' || e.kind === 'audit') && e.heldOut === true && e.confidence === 'sure';
   if (heldOut) return !(e.contextId && m.usedHeldOutIds.includes(e.contextId));
@@ -65,12 +66,12 @@ function step(m: FacetMastery, e: ReviewEvent, prevRated: number | undefined, da
     m.needsRefreshSince = e.ts;
     return;
   }
-  if (m.needsRefreshSince !== undefined && e.masteryEligible && e.ts > m.needsRefreshSince && dayOf(e.ts) !== dayOf(m.needsRefreshSince)) {
+  if (m.needsRefreshSince !== undefined && e.masteryEligible && e.taskFormat !== 'pieces' && e.ts > m.needsRefreshSince && dayOf(e.ts) !== dayOf(m.needsRefreshSince)) {
     delete m.needsRefreshSince;
     m.refreshedAt = e.ts;
     return;
   }
-  if (e.masteryEligible && (e.kind === 'review' || e.kind === 'audit')) {
+  if (e.masteryEligible && e.taskFormat !== 'pieces' && (e.kind === 'review' || e.kind === 'audit')) {
     const gapOk = prevRated !== undefined && daysBetween(prevRated, e.ts) >= MASTERY_MIN_GAP_DAYS;
     const last = m.recalls[m.recalls.length - 1];
     const spaced = !last || daysBetween(last.ts, e.ts) >= MASTERY_MIN_GAP_DAYS;

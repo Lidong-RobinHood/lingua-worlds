@@ -30,6 +30,11 @@ describe('buildLearnerModel', () => {
     expect(build([ev('e', true)]).theta('skill:written_production')).toBeGreaterThan(58);
     expect(build([ev('e', true, { evidenceWeight: 0.6 })]).theta('skill:written_production')).toBeLessThan(build([ev('e', true)]).theta('skill:written_production'));
   });
+  it('ADR-0047: a correct word-pieces answer moves θ less than the same typed answer at the same weight (choice-like guess rate)', () => {
+    const th = (extra: Partial<ReviewEvent>) => build([ev('e', true, { evidenceWeight: 0.5, ...extra })]).theta('skill:written_production');
+    expect(th({ taskFormat: 'pieces' })).toBeLessThan(th({}));
+    expect(th({ taskFormat: 'pieces' })).toBeCloseTo(th({ taskFormat: 'choice' }));
+  });
   it('exposure counts as outcome 1 with its small weight', () => {
     const m = build([ev('e', false, { kind: 'exposure', facet: 'L', evidenceWeight: 0.15, correct: undefined })]);
     expect(m.theta('skill:listening')).toBeGreaterThan(66);

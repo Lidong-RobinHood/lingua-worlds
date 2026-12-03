@@ -41,6 +41,7 @@ export * from './backup/BackupService';
 export type * from './ports/pack';
 export * from './engine/answerCheck';
 export * from './session/SeedSession';
+export * from './session/Pieces';
 export * from './session/SeedRunner';
 export * from './session/PlacementService';
 export * from './profile/newProfile';

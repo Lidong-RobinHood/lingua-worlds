@@ -77,6 +77,13 @@ describe('foldMastery (§8.2)', () => {
     expect(state([...again, { ...transfer(44), contextId: 'h15' }]).masteredAt).toBeUndefined();
     expect(state([...again, transfer(45)]).masteredAt).toBeDefined();
   });
+  it('word pieces (ADR-0047): pieces events are never recalls and never the transfer, even if flagged eligible', () => {
+    const pieces = { taskFormat: 'pieces' as const };
+    const s = state([ev(0, { masteryEligible: false, ...pieces }), ev(7, pieces), ev(14, pieces), ev(21, { ...pieces, heldOut: true, contextId: 'h21' })]);
+    expect(s.recalls).toHaveLength(0);
+    expect(s.transferEventId).toBeUndefined();
+    expect(s.masteredAt).toBeUndefined();
+  });
   it('voided events are ignored', () => {
     const l = lapse(20);
     expect(state([...base(), transfer(15), l, ev(20, { voidsEventId: l.id, masteryEligible: false })]).needsRefreshSince).toBeUndefined();
