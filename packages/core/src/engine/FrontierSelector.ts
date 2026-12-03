@@ -29,6 +29,18 @@ export interface Picked {
 const PRODUCTION: ReadonlySet<FacetCode> = new Set(['S', 'W', 'V', 'P', 'H']);
 const READING_CHANNEL: ReadonlySet<FacetCode> = new Set(['R', 'W', 'C', 'H']);
 
+/** Cells in §6.3a fallback mode for these units (no un-introduced unit of the cell lies in the wide band). */
+export function fallbackCells(units: readonly FrontierUnit[], model: LearnerModel, format: GuessFormat = 'typed'): Set<string> {
+  const all = new Set<string>();
+  const live = new Set<string>();
+  for (const u of units) {
+    const k = model.keyFor(u, u.entryFacet);
+    all.add(k);
+    if (inBand(model.predict(u, u.entryFacet, format), model.params.widenTo)) live.add(k);
+  }
+  return new Set([...all].filter((k) => !live.has(k)));
+}
+
 /**
  * §6.2. `kRecog(id)` = K in the facet's receptive channel (reading for R/W/C/H, listening otherwise);
  * `kOwn(id)` = K in the facet's own skill.
@@ -100,9 +112,12 @@ export function selectNew(i: SelectNewInput): Picked[] {
     if (violatesDose(picked, x.u, i.n)) continue;
     picked.push({ unit: x.u, p: x.p, status: x.st as Picked['status'] });
   }
-  if (picked.length < i.n && !scored.some((x) => inBand(x.p, params.widenTo))) {
+  // §6.3a per learner-model cell: a cell whose units have no wide-band candidate is in fallback mode.
+  const cellOf = (x: Scored) => i.model.keyFor(x.u, x.u.entryFacet);
+  const liveCells = new Set(scored.filter((x) => inBand(x.p, params.widenTo)).map(cellOf));
+  if (picked.length < i.n) {
     const gap = (x: Scored) => i.model.dEff(x.u, x.u.entryFacet) - i.model.thetaFor(x.u, x.u.entryFacet);
-    const above = scored.filter((x) => x.u.hasContent && gap(x) > 0).sort((a, b) => gap(a) - gap(b) || (a.u.id < b.u.id ? -1 : a.u.id > b.u.id ? 1 : 0));
+    const above = scored.filter((x) => !liveCells.has(cellOf(x)) && x.u.hasContent && gap(x) > 0 && !picked.some((y) => y.unit === x.u)).sort((a, b) => gap(a) - gap(b) || (a.u.id < b.u.id ? -1 : a.u.id > b.u.id ? 1 : 0));
     for (const x of above) {
       if (picked.length >= i.n) break;
       if (violatesDose(picked, x.u, i.n)) continue;

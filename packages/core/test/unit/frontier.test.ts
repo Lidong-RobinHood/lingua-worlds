@@ -116,3 +116,13 @@ describe('applyNearestJumps (§6.3a early recalibration)', () => {
     expect(m.theta('skill:written_production')).toBe(58);
   });
 });
+
+describe('§6.3a fallback is per learner-model cell', () => {
+  it('a reading cell with wide-band lexemes does not stop the written cell from falling back', () => {
+    const lex = (id: string, d: number): FrontierUnit => ({ id, difficulty: d, kind: 'lexeme', entryFacet: 'R', prereqs: [], hasContent: true });
+    const units = [lex('l1', 60), g('g1', 63)]; // reading θ 52: l1 d_eff 60 in the wide band; written θ 58: g1 d_eff 69 out of it
+    const out = selectNew({ units, model: model(58), n: 3, K: () => 0, rng: seededRng(4) });
+    expect(out.map((x) => x.unit.id).sort()).toEqual(['g1', 'l1']);
+    expect(out.find((x) => x.unit.id === 'g1')!.reason).toBe('nearest-content');
+  });
+});

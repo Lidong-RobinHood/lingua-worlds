@@ -17,7 +17,7 @@ const norm = (s: string): NormaliseResult => {
   return { strict, folded: strict.normalize('NFD').replace(/\p{M}/gu, '') };
 };
 const pack: LanguagePack = {
-  manifest: { id: LANG, lang: LANG, bcp47: LANG, displayName: {}, tier: 'pilot', supportLanguages: ['x1'], lexemeEntry: 'read', releaseSlices: [], levels: [], copy: { almost: '…' } },
+  manifest: { id: LANG, lang: LANG, bcp47: LANG, displayName: {}, tier: 'pilot', supportLanguages: ['x1'], lexemeEntry: 'read', releaseSlices: [], levels: [], levelsReceptionOnly: false, frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, written_production: 6 }, skillOffsetOverrides: {} },  copy: { almost: '…' } },
   text: { typography: { display: (s) => s }, normalise: norm },
   check: makeChecker(norm),
 };

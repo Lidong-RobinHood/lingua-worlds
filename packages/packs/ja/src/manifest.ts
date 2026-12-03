@@ -11,11 +11,14 @@ export const manifest: PackManifestLite = {
   lexemeEntry: 'read',
   releaseSlices: [{ id: 'ja-seed', milestone: 'M1' }],
   levels: [
-    { label: 'N5', cefrApprox: 'A1' },
-    { label: 'N4', cefrApprox: 'A2' },
-    { label: 'N3', cefrApprox: 'A2–B1' },
-    { label: 'N2', cefrApprox: 'B1–B2' },
-    { label: 'N1', cefrApprox: 'B2–C1' },
+    { label: 'N5', cefrApprox: 'A1', d0: 12 },
+    { label: 'N4', cefrApprox: 'A2', d0: 35 },
+    { label: 'N3', cefrApprox: 'A2–B1', d0: 44 },
+    { label: 'N2', cefrApprox: 'B1–B2', d0: 62 },
+    { label: 'N1', cefrApprox: 'B2–C1', d0: 80 },
   ],
+  levelsReceptionOnly: true,
+  // curriculum manifest values (docs/curriculum/<lang>/manifest.json)
+  frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, listening: 4, spoken_interaction: 8, spoken_production: 8, written_production: 6 }, skillOffsetOverrides: {} },
   copy: { almost: 'おしい' },
 };

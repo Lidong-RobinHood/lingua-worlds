@@ -33,6 +33,8 @@ export interface Typography {
   display(text: string): string;
 }
 
+import type { FrontierParams } from '../engine/LearnerModel';
+
 export interface PackManifestLite {
   id: string;
   lang: string;
@@ -42,8 +44,15 @@ export interface PackManifestLite {
   supportLanguages: string[];
   lexemeEntry: 'read' | 'listen';
   releaseSlices: { id: string; milestone: string }[];
-  /** Self-rated level choices (LANGUAGE_PACK_SPEC §3.18 ExamMapping subset): label + official CEFR range. */
-  levels: { label: string; cefrApprox: string }[];
+  /**
+   * Self-rated level choices (LANGUAGE_PACK_SPEC §3.18 ExamMapping subset): label, official CEFR range and the seed
+   * `d0` on the shared continuity scale (ALGORITHMS §6.5 table).
+   */
+  levels: { label: string; cefrApprox: string; d0: number }[];
+  /** The levels' framework tests reception only (e.g. JLPT): productive seeds −10 (§6.5). */
+  levelsReceptionOnly: boolean;
+  /** Curriculum manifest `frontier` + `skillOffsets` (+ overrides), ALGORITHMS §6. */
+  frontier: FrontierParams;
   /** Pack copy shown by generic screens (UI_SPEC §3.3, §11). */
   copy: { almost: string };
 }

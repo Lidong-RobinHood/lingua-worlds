@@ -32,7 +32,7 @@ describe('checkGloss (meaning recall)', () => {
 });
 
 describe('onboarding defaults', () => {
-  const m = (lang: string, support: string[]): PackManifestLite => ({ id: lang, lang, bcp47: lang, displayName: {}, tier: 'full', supportLanguages: support, lexemeEntry: 'read', releaseSlices: [], levels: [], copy: { almost: '' } });
+  const m = (lang: string, support: string[]): PackManifestLite => ({ id: lang, lang, bcp47: lang, displayName: {}, tier: 'full', supportLanguages: support, lexemeEntry: 'read', releaseSlices: [], levels: [], levelsReceptionOnly: false, frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, written_production: 6 }, skillOffsetOverrides: {} },  copy: { almost: '' } });
   it('support languages = repertoire languages every pack supports, strongest first', () => {
     const rep = [
       { lang: 'aa', level: 'B2' as const, source: 'self' as const, acquisition: 'learned' as const },

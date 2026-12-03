@@ -11,12 +11,15 @@ export const manifest: PackManifestLite = {
   lexemeEntry: 'read',
   releaseSlices: [{ id: 'es-fixture', milestone: 'M1' }],
   levels: [
-    { label: 'A1', cefrApprox: 'A1' },
-    { label: 'A2', cefrApprox: 'A2' },
-    { label: 'B1', cefrApprox: 'B1' },
-    { label: 'B2', cefrApprox: 'B2' },
-    { label: 'C1', cefrApprox: 'C1' },
-    { label: 'C2', cefrApprox: 'C2' },
+    { label: 'A1', cefrApprox: 'A1', d0: 12 },
+    { label: 'A2', cefrApprox: 'A2', d0: 35 },
+    { label: 'B1', cefrApprox: 'B1', d0: 53 },
+    { label: 'B2', cefrApprox: 'B2', d0: 71 },
+    { label: 'C1', cefrApprox: 'C1', d0: 89 },
+    { label: 'C2', cefrApprox: 'C2', d0: 98 },
   ],
+  levelsReceptionOnly: false,
+  // curriculum manifest values (docs/curriculum/<lang>/manifest.json)
+  frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, listening: 4, spoken_interaction: 8, spoken_production: 8, written_production: 6 }, skillOffsetOverrides: {} },
   copy: { almost: 'Casi' },
 };
