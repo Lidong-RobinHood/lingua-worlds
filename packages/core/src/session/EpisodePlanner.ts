@@ -2,6 +2,7 @@
 // one render per episode (TL-only cues: the packs ship no support-language audio yet), no branching ([P]).
 // Pure: the caller passes the drill sources (cards with an audio context), the floor content and an Rng.
 import { CAR_MIN_STABILITY_DAYS, NATURAL_MOMENT_MIN } from '../config/defaults';
+import type { EPISODE_MINUTES } from '../config/defaults';
 import type { FacetCode } from '../model/enums';
 import type { FloorReport } from '../model/rows';
 import type { Rng } from '../ports/platform';
@@ -9,8 +10,7 @@ import type { FloorContent } from './SessionBuilder';
 
 export type EpisodeContext = 'transit-audio' | 'walk' | 'gym' | 'car' | 'home';
 export type Cadence = 'slow' | 'normal' | 'fast';
-export type EpisodeMinutes = 10 | 15 | 20 | 30 | 45;
-export const EPISODE_MINUTES: readonly EpisodeMinutes[] = [10, 15, 20, 30, 45];
+export type EpisodeMinutes = (typeof EPISODE_MINUTES)[number];
 
 export type Seg = { clip: { hash: string; durMs: number } } | { silenceMs: number };
 
