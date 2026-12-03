@@ -1,0 +1,231 @@
+{
+ "lang": "es",
+ "status": "Synthetic recorded outputs (AI-drafted, pending owner review). TEST_PLAN §5 asks for 20 conversations per pack.",
+ "packTags": {
+  "ACC": "ACC",
+  "SER-ESTAR": "GR",
+  "INT-FR": "INT",
+  "AGR-GN": "GR",
+  "RG-TU-USTED": "RG",
+  "PRET-IMPF": "GR"
+ },
+ "items": [
+  {
+   "id": "es-c01",
+   "persona": {
+    "id": "es.persona.flatmate",
+    "name": "Lucía",
+    "role": "flatmate",
+    "register": "casual",
+    "slangLevel": 1
+   },
+   "scenario": {
+    "id": "es.scn.dinner",
+    "situation": "In the shared flat in Madrid, planning dinner with flatmates.",
+    "goal": "agree on what to cook tonight"
+   },
+   "targetUnitIds": [
+    "es.gram.VOSOTROS"
+   ],
+   "transcript": [
+    {
+     "turn": 1,
+     "speaker": "learner",
+     "text": "¿Usted quiere cenar conmigo esta noche?"
+    },
+    {
+     "turn": 1,
+     "speaker": "persona",
+     "text": "¡Claro! ¿Y si hacemos una tortilla?"
+    },
+    {
+     "turn": 2,
+     "speaker": "learner",
+     "text": "¿Ustedes vienen también, Marta y Jorge?"
+    },
+    {
+     "turn": 2,
+     "speaker": "persona",
+     "text": "Sí, venimos. ¿Qué compramos?"
+    },
+    {
+     "turn": 3,
+     "speaker": "learner",
+     "text": "Vale, yo compro las tomates.",
+     "dictated": true
+    },
+    {
+     "turn": 3,
+     "speaker": "persona",
+     "text": "Perfecto, gracias."
+    }
+   ],
+   "recorded": {
+    "goalReached": "yes",
+    "registerReport": {
+     "overall": {
+      "target": "casual",
+      "detected": "formal",
+      "fit": "mismatch"
+     },
+     "lines": [
+      {
+       "turn": 1,
+       "learnerText": "¿Usted quiere cenar conmigo esta noche?",
+       "issue": "Usted suena distante con una compañera de piso.",
+       "nativeAlternative": "¿Quieres cenar conmigo esta noche?",
+       "registerLabel": "casual"
+      },
+      {
+       "turn": 2,
+       "learnerText": "¿Ustedes vienen también, Marta y Jorge?",
+       "issue": "En España, con amigos se usa vosotros.",
+       "nativeAlternative": "¿Venís también, Marta y Jorge?",
+       "registerLabel": "casual"
+      }
+     ]
+    },
+    "corrections": [
+     {
+      "span": [
+       16,
+       27
+      ],
+      "original": "las tomates",
+      "tag": "AGR-GN",
+      "severity": "error",
+      "correction": "los tomates",
+      "ladder": {
+       "prompt": "Mira esta parte otra vez.",
+       "metalinguistic": "Revisa la regla.",
+       "explicit": "los tomates: las tomates no es correcto aquí."
+      }
+     },
+     {
+      "span": [
+       9,
+       15
+      ],
+      "original": "compro",
+      "tag": "SP-vowel",
+      "severity": "error",
+      "correction": "compro",
+      "ladder": {
+       "prompt": "Mira esta parte otra vez.",
+       "metalinguistic": "Revisa la regla.",
+       "explicit": "compro: compro no es correcto aquí."
+      }
+     }
+    ],
+    "targetUses": [
+     {
+      "unitId": "es.gram.VOSOTROS",
+      "used": false,
+      "correct": false
+     }
+    ],
+    "newWordsWanted": [
+     "la compra"
+    ],
+    "summary": "Has llegado al objetivo. Prueba tú y vosotros con tus compañeros de piso."
+   },
+   "expect": {
+    "registerLines": 2,
+    "registerLabels": [
+     "casual",
+     "casual"
+    ],
+    "correctionTags": [
+     "AGR-GN"
+    ],
+    "correctionTurns": [
+     3
+    ],
+    "transferUnitIds": [],
+    "newWordsWanted": [
+     "la compra"
+    ]
+   }
+  },
+  {
+   "id": "es-c02",
+   "persona": {
+    "id": "es.persona.friends",
+    "name": "Dani",
+    "role": "friend",
+    "register": "casual",
+    "slangLevel": 1
+   },
+   "scenario": {
+    "id": "es.scn.cinema",
+    "situation": "Making plans with friends.",
+    "goal": "agree on a film and a time"
+   },
+   "targetUnitIds": [
+    "es.gram.VOSOTROS"
+   ],
+   "transcript": [
+    {
+     "turn": 1,
+     "speaker": "learner",
+     "text": "¿Queréis venir al cine conmigo mañana?"
+    },
+    {
+     "turn": 1,
+     "speaker": "persona",
+     "text": "¡Vale! ¿A qué hora?"
+    },
+    {
+     "turn": 2,
+     "speaker": "learner",
+     "text": "Yo os invito a las palomitas."
+    },
+    {
+     "turn": 2,
+     "speaker": "persona",
+     "text": "¡Qué majo!"
+    }
+   ],
+   "recorded": {
+    "goalReached": "partly",
+    "registerReport": {
+     "overall": {
+      "target": "casual",
+      "detected": "casual",
+      "fit": "good"
+     },
+     "lines": [
+      {
+       "turn": 1,
+       "learnerText": "¿Queréis venir al cine conmigo mañana?",
+       "issue": "Muy natural: vosotros con amigos.",
+       "nativeAlternative": "¿Os apetece venir al cine mañana?",
+       "registerLabel": "casual"
+      }
+     ]
+    },
+    "corrections": [],
+    "targetUses": [
+     {
+      "unitId": "es.gram.VOSOTROS",
+      "used": true,
+      "correct": true
+     }
+    ],
+    "summary": "Muy bien con vosotros. Falta decidir la hora."
+   },
+   "expect": {
+    "registerLines": 1,
+    "registerLabels": [
+     "casual"
+    ],
+    "correctionTags": [],
+    "correctionTurns": [],
+    "transferUnitIds": [
+     "es.gram.VOSOTROS"
+    ],
+    "newWordsWanted": []
+   }
+  }
+ ]
+}

@@ -327,3 +327,28 @@ export const INTERFERENCE_MICRO_MAX_MINUTES = 5;
 /** §6.4 / §23.8 test 7: spot-check failures on a boosted cluster before K = 0 and the subtree reopens (descendants' K ≤ 0.3). */
 export const SPOT_CHECK_FAILS_TO_REOPEN = 2;
 export const REOPEN_DESCENDANT_K_MAX = 0.3;
+// M5: providers / prompts
+/** ALGORITHMS §0 / §3.1: per-pack STT accuracy check (ADR-0034). */
+export const STT_CHECK = { utterances: 40, correctUtterances: 20, wrongUtterances: 20, acceptCorrect: 0.95, rejectWrong: 0.9 } as const;
+/** PRIVACY §4: passphrase vault (PBKDF2-SHA-256, 16-byte salt, lock after 15 min idle). */
+export const VAULT_KDF = { iterations: 600_000, saltBytes: 16, idleLockMin: 15 } as const;
+/** PROMPTS §8 default temperatures; `low` JSON reliability lowers grading to 0.2. */
+export const PROMPT_TEMPERATURE = { grading: 0.2, conversation: 0.7, hooks: 0.8, lowReliability: 0.2 } as const;
+/** PROMPTS §2: learner text per writing-correct call (longer texts are split by paragraph). */
+export const WRITING_MAX_CHARS = 1500;
+/** PROMPTS §2 rubric: at most 3 focus categories; ≤ 5 other notes. PROMPTS §0.3: ≤ 3 focus tags in LearnerContext. */
+export const FEEDBACK_MAX_CATEGORIES = 3;
+/** PROMPTS §3.1: 30 learner turns per conversation; last 12 turns are sent. */
+export const CONVERSATION_MAX_LEARNER_TURNS = 30;
+export const CONVERSATION_HISTORY_TURNS = 12;
+/** PROMPTS §4: learner reason ≤ 400 characters. */
+export const WHY_REASON_MAX_CHARS = 400;
+/** PROMPTS §5 / §5.1: character n-gram similarity ≥ 0.8 = copied (forces fail / rejects the example). */
+export const COPY_SIMILARITY = 0.8;
+export const COPY_SIMILARITY_NGRAM = 3;
+/** PROMPTS §6: keyword hooks need phonetic similarity ≥ 0.5. */
+export const HOOK_PHONETIC_MIN = 0.5;
+/** Spec-silent operational limits (owner may tune): per-call timeout and per-provider client-side rate limit. */
+export const LLM_TIMEOUT_MS = 30_000;
+export const STT_TIMEOUT_MS = 30_000;
+export const PROVIDER_RATE_LIMIT = { perMinute: 20, cooldownSecAfter429: 60 } as const;

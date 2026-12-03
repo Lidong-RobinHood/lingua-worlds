@@ -65,3 +65,8 @@ export * from './culture/CalendarEngine';
 export * from './fun/PracticeTrail';
 export * from './fun/Collectibles';
 export * from './fun/Quests';
+// M5: providers / prompts / AI services
+export * from './config/providers.config';
+export * from './prompts';
+export * from './ai';
+export type * from './ports/providerKinds';

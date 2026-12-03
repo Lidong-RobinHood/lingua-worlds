@@ -131,3 +131,17 @@ Changes you can see:
 - §23: the transfer engine, which uses the languages you already know to speed up, warn or explain.
 
 About 210 new unit and property tests cover these rules, including the Spanish placement proof. Where the spec was silent or contradicted itself, ADR-0039 lists what the code does (proposed, waiting for your review). The engine parameter version is now 2, and the new parameters are listed in ALGORITHMS §0. Next: connect these rules to the app screens.
+
+**M5 — AI providers, part 1: adapters and prompts are built and tested (no screens yet, no real calls made).** The app now has code for the optional AI helpers. They stay off until you switch one on in Settings and enter your own key, and they only send something when you press a button.
+- **Text providers:** Mistral, Groq, OpenRouter and Gemini.
+- **Speech recognition:** Groq Whisper, plus the browser's own speech recognition where it exists.
+- **How every call is made:** it reads the key from the encrypted key vault, goes through the request log, sends only the minimum data, and never puts the key into logs or error messages.
+- **Passphrase:** the key vault now has a passphrase mode. It locks after 15 minutes idle, and keys are never stored or exported in plain text.
+- **Prompts:** eight versioned prompts (writing correction, conversation turn and report, "say it like a native", "Why?" grading, transfer grading, more examples, memory hooks).
+- **Checking replies:** each reply is checked against a strict format, repaired or retried once, and then the next provider is tried.
+- **On top of this:** a writing coach (prompt → rule → correction ladder), a conversation service (30 turns maximum), and speech grading. Speech grading only grades the words of the pack's transcript-sensitive items and never judges pronunciation.
+
+Every test uses fake providers. Still yours to do:
+- re-read the provider terms and record the date (`packages/core/src/config/providers.config.ts`);
+- correct and extend the small Spanish gold sets (TEST_PLAN §5 wants 30/20/30/30 per language);
+- run the speech-recognition accuracy check with your own voice.

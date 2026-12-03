@@ -1,0 +1,79 @@
+{
+ "lang": "es",
+ "status": "Synthetic recorded outputs (AI-drafted, pending owner review). TEST_PLAN §5 asks for 30 why-answers per pack.",
+ "items": [
+  {
+   "id": "es-y01",
+   "unit": {
+    "form": "estar",
+    "function": "temporary state or location",
+    "contrastWith": [
+     "ser"
+    ]
+   },
+   "contextSentence": "Hoy ___ muy cansada.",
+   "learnerForm": "estoy",
+   "reason": "Porque es cómo me siento ahora, no es parte de mi carácter.",
+   "referenceExplanation": "estar: estado temporal.",
+   "recorded": [
+    {
+     "verdict": "ok",
+     "feedback": "Exacto: es un estado del momento."
+    }
+   ],
+   "expect": "ok"
+  },
+  {
+   "id": "es-y02",
+   "unit": {
+    "form": "pretérito indefinido",
+    "function": "completed action at a specific time",
+    "contrastWith": [
+     "pretérito imperfecto"
+    ]
+   },
+   "contextSentence": "Ayer a las tres ___ (llamar) a mi madre.",
+   "learnerForm": "llamé",
+   "reason": "Because it's the past tense.",
+   "referenceExplanation": "Acción terminada en un momento concreto.",
+   "recorded": [
+    {
+     "verdict": "maybe",
+     "feedback": "?"
+    },
+    {
+     "verdict": "partial",
+     "missing": [
+      "momento concreto"
+     ],
+     "feedback": "Es pasado, pero falta decir que la acción terminó en un momento concreto."
+    }
+   ],
+   "expect": "partial"
+  },
+  {
+   "id": "es-y03",
+   "unit": {
+    "form": "ser",
+    "function": "identity, origin, profession",
+    "contrastWith": [
+     "estar"
+    ]
+   },
+   "contextSentence": "Mi padre ___ médico.",
+   "learnerForm": "es",
+   "reason": "Parce que c'est une situation temporaire.",
+   "referenceExplanation": "ser: profesión, identidad.",
+   "recorded": [
+    {
+     "verdict": "wrong",
+     "missing": [
+      "profesión = ser"
+     ],
+     "feedback": "La profesión se expresa con ser; un estado temporal llevaría estar."
+    }
+   ],
+   "expect": "wrong"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "lang": "es",
+ "status": "Synthetic recorded outputs (AI-drafted, pending owner review). TEST_PLAN §5 asks for 30 transfer sentences per pack.",
+ "packTags": {
+  "ACC": "ACC",
+  "SER-ESTAR": "GR",
+  "INT-FR": "INT",
+  "AGR-GN": "GR",
+  "RG-TU-USTED": "RG",
+  "PRET-IMPF": "GR"
+ },
+ "items": [
+  {
+   "id": "es-t01",
+   "unit": {
+    "form": "estar",
+    "function": "temporary state",
+    "register": "neutral"
+   },
+   "situation": "cómo te sientes hoy",
+   "sentence": "Esta mañana estoy un poco nerviosa por el examen.",
+   "existingContexts": [
+    "Hoy estoy muy cansada.",
+    "La farmacia está al lado del banco."
+   ],
+   "recorded": {
+    "usesTarget": true,
+    "correct": true,
+    "registerFit": {
+     "target": "neutral",
+     "detected": "neutral",
+     "fit": "good"
+    },
+    "naturalness": 4,
+    "copied": false,
+    "verdict": "pass"
+   },
+   "expect": {
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": "es-t02-copied",
+   "unit": {
+    "form": "estar",
+    "function": "temporary state",
+    "register": "neutral"
+   },
+   "situation": "cómo te sientes hoy",
+   "sentence": "Hoy estoy muy cansada.",
+   "existingContexts": [
+    "Hoy estoy muy cansada.",
+    "La farmacia está al lado del banco."
+   ],
+   "recorded": {
+    "usesTarget": true,
+    "correct": true,
+    "registerFit": {
+     "target": "neutral",
+     "detected": "neutral",
+     "fit": "good"
+    },
+    "naturalness": 4,
+    "copied": false,
+    "verdict": "pass"
+   },
+   "expect": {
+    "verdict": "fail",
+    "forced": "copied"
+   }
+  },
+  {
+   "id": "es-t03-inconsistent",
+   "unit": {
+    "form": "estar",
+    "function": "location",
+    "register": "neutral"
+   },
+   "situation": "dónde está tu amigo",
+   "sentence": "Mi amigo es en el parque.",
+   "existingContexts": [
+    "Hoy estoy muy cansada.",
+    "La farmacia está al lado del banco."
+   ],
+   "recorded": {
+    "usesTarget": true,
+    "correct": false,
+    "registerFit": {
+     "target": "neutral",
+     "detected": "neutral",
+     "fit": "good"
+    },
+    "naturalness": 4,
+    "copied": false,
+    "verdict": "pass",
+    "errors": [
+     {
+      "span": [
+       9,
+       14
+      ],
+      "original": "es en",
+      "tag": "SER-ESTAR",
+      "severity": "error",
+      "correction": "está en",
+      "ladder": {
+       "prompt": "Mira esta parte otra vez.",
+       "metalinguistic": "Revisa la regla.",
+       "explicit": "está en: es en no es correcto aquí."
+      }
+     }
+    ]
+   },
+   "expect": {
+    "verdict": "fail",
+    "forced": "inconsistent",
+    "errorTags": [
+     "SER-ESTAR"
+    ]
+   }
+  },
+  {
+   "id": "es-t04-register",
+   "unit": {
+    "form": "usted",
+    "function": "formal address",
+    "register": "formal"
+   },
+   "situation": "pedir ayuda a un vecino mayor",
+   "sentence": "Oye, ¿me ayudas con la caja?",
+   "existingContexts": [
+    "¿Usted vive aquí?"
+   ],
+   "recorded": {
+    "usesTarget": false,
+    "correct": true,
+    "registerFit": {
+     "target": "neutral",
+     "detected": "neutral",
+     "fit": "mismatch"
+    },
+    "naturalness": 4,
+    "copied": false,
+    "verdict": "fail"
+   },
+   "expect": {
+    "verdict": "fail"
+   }
+  }
+ ]
+}
