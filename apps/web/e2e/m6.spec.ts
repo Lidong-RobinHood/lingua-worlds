@@ -74,7 +74,8 @@ test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, co
 
   // collectibles page (Progress): the mosaic piece with its micro-lesson
   await page.getByRole('button', { name: 'Progress' }).click();
-  await expect(page.getByTestId(`collectibles-${LANG}`).getByTestId('collectible')).toHaveCount(1);
+  // one collectible source (the world's drawn pieces): exactly one mosaic tile is earned
+  await expect(page.getByTestId('metaphor').locator('.metaphor-slot[data-earned="true"]')).toHaveCount(1);
   await axe(page);
   await page.getByRole('button', { name: 'Back' }).click();
 
@@ -163,7 +164,7 @@ test('M6 ES culture shelf: the session culture line is on the shelf, re-readable
     await listen.click();
     await expect(listen).toBeEnabled({ timeout: 15_000 });
   }
-  await item.getByText('Meaning').click();
+  await item.getByText('Meaning', { exact: true }).click();
   await axe(page);
   // re-reading changes nothing
   expect(((await dump(page, `lingua-worlds:lang-${LANG}`, 'seen')) as { count: number }[])[0]!.count).toBe(seen[0]!.count);
