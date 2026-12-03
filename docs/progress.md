@@ -109,3 +109,10 @@ Changes you can see:
   - Leech "split".
   - Seed clozes with very large blanks.
   - Ruler uncertainty band and hours estimate (M4).
+
+## 2026-12-03 — M8 preparation: Capacitor shells (work/m8-prep)
+**What changed.** The groundwork for the native iPhone and Android apps (M8) is in place. The web app on GitHub Pages behaves as before. A new folder `apps/mobile` holds the Capacitor settings. `pnpm mobile:sync` builds the web app with relative paths and copies it into the native projects. Two fixes make the web app ready for those shells: (1) inside a native app, the offline helper (service worker) is no longer started, because the app files are already on the phone; (2) the screen keeps clear of the status bar and the notch on all sides, not only at the bottom. Backup export inside a native app now opens the phone's share sheet, because the browser-style download does nothing there. A tested key store for the iOS Keychain and Android Keystore is ready, but not switched on until M5 adds key entry. The cloud environment has no Mac or Android tools, so the native projects were generated and synced there only as a test: nothing was built or run on a phone.
+**How to try it.** On your Mac, follow `docs/mobile.md` (Xcode with a free Apple ID, Android Studio over USB). Decisions waiting for you are in `docs/decisions/ADR-0043-capacitor-shells.md`: the app id, the secure-storage plugin, background audio on Android, TestFlight (paid) or free installs.
+
+- Next 3 tasks: your decisions on ADR-0043; first device builds and the native on-device checklist (`docs/mobile.md`); after M2b, the native background-audio episode player if the device check needs it.
+- Open questions: the app id (it cannot change later); whether the 99 USD/year Apple programme for TestFlight is worth it, or the free 7-day installs are enough.
