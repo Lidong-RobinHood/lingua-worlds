@@ -171,3 +171,11 @@ When you have written your text, there are two buttons:
 The Spanish pack now also has an error list (ACC, SER-ESTAR, POR-PARA, RG-TU-USTED, INT-FR …, each tied to one of the core groups), two conversation characters, and a first speech-recognition word list. All of it is AI-drafted and waits for your review. Japanese and French do not have writing tasks yet.
 
 To try it: Home → "Write & talk" → a Spanish task. New browser test `m5-writing.spec.ts` covers E9 on the Spanish pack and the offline path. It checks that nothing is sent without a provider. Browser tests can now run on another port (`E2E_PORT=…`), so parallel checkouts do not share a preview server.
+
+**M5 — Conversation (UI_SPEC §3.8, PROMPTS §3).** "Write & talk" → "Conversation practice" lists scenario cards. A card shows the character, the register and the goal. Spanish has two: weekend plans with your flatmate Lucía (tú, vosotros) and a hotel check-in (usted).
+- **Talking:** type a line and press "Send". The first time, the consent sheet comes first. The character replies in one to three short sentences, and a chip shows which provider you are talking to. Each of your lines has "How would a native say that?". A line shows how many turns are left (30 at most).
+- **Speaking:** if speech recognition is set up, a "Speak" button records your voice. The transcript lands in the text box, where you can correct it before sending.
+- **Feedback:** "Finish & get feedback" gives a report: whether you reached the goal, a register report with natural alternatives, corrections, a short summary and "words you may want". Corrections go into your error bank. A word goes into your capture inbox only when you tap "Add to my words". The conversation is saved on this device.
+- **Without a provider:** "Send" explains what is needed and sends nothing.
+
+To try it: Home → "Write & talk" → "Conversation practice". New browser test `m5-conversation.spec.ts` (Spanish pack, Groq mocked) checks consent, turns, the "native" button, the report with register lines, the error bank, the capture inbox and the network log.

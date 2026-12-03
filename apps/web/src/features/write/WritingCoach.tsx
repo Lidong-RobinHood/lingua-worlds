@@ -225,7 +225,7 @@ function Coach({ pack, task }: { pack: LanguagePack; task: WritingTaskDef }) {
       {phase === 'done' && (
         <section className="stack" data-testid="write-done">
           <h2>{t('write.doneTitle')}</h2>
-          <p role="status">{added > 0 ? t('write.added', { n: added }) : t('write.saved')}</p>
+          <p role="status">{added > 1 ? t('write.added', { n: added }) : added === 1 ? t('write.addedOne') : t('write.saved')}</p>
           <button type="button" className="btn btn-primary btn-study" onClick={() => nav.go('/write')}>
             {t('common.done')}
           </button>
