@@ -127,6 +127,7 @@ export class WebEpisodePlayer implements EpisodePlayer {
     }
     this.idx++;
     this.setSrc();
+    this.posCb(this.position());
     if (this.playing) void this.el.play().catch(this.onErrorEl);
   }
 
@@ -152,6 +153,7 @@ export class WebEpisodePlayer implements EpisodePlayer {
     if (i < 0) i = sec <= 0 ? 0 : this.ep.entries.length - 1;
     this.idx = i;
     this.setSrc(sec - this.starts[i]!);
+    this.posCb(this.position());
     if (this.playing) void this.el.play().catch(this.onErrorEl);
   }
   stop(): void {
