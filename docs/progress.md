@@ -322,3 +322,7 @@ Nothing should look or behave differently. To try: `pnpm build && pnpm check:bun
 - Not done here (needs engine/UI work, see open questions): the new-item card shows only the name and a short label, never the example that every unit already has; the "Tap the part that means …" prompt uses that label; odd word pieces like "-mo" come from cutting hyphenated answers (« Envoie-le-moi ») into 3-letter chunks.
 - Next 3 tasks: show the unit's example (and its translation) on the new-item card; let the notice prompt name a form instead of the label; cut word pieces at hyphens and apostrophes.
 - Open questions: should a short learner explanation (one sentence per grammar unit) be added, and where should it live (curriculum field vs pack file)? That needs your decision and an ADR.
+
+## 2026-12-03 — Word pieces cut at hyphens and apostrophes (ADR-0047 addendum)
+**What changed.** A one-word answer such as « Envoie-le-moi » or « J'ai » used to be cut into letter chunks like "Env / oie / -mo / i". It is now cut at its hyphens and apostrophes, so the pieces are real parts: "Envoie / -le / -moi", "J' / ai", "après / -midi". Found in the learner review.
+**How to try it.** Start a French session; when a new item offers word pieces for a hyphenated answer, the pieces are whole parts.
