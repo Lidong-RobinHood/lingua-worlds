@@ -89,3 +89,4 @@ export * from './fun/FunWiring';
 export * from './fun/FunService';
 export * from './engine/MockExam';
 export * from './session/MockExamService';
+export * from './session/overrideOffer';

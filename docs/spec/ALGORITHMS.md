@@ -290,7 +290,7 @@ evaluate(g: Grade, rt: RtClass): { rating?: Rating; weight: number; masteryEligi
 ```
 - `RECALL_FORMATS = {typedShort, typedSentence, spoken}`; `choice` is never mastery-eligible except under the perception rule (§8.3). `isRecallFacet(f) = f !== 'A'` (facet A uses §8.3).
 - Correct-but-unsure counts as weak (Hard) and never as a mastery recall (binding).
-- "I was right" override: the learner may override an auto-check; the event gets `overridden: true`, rating Hard, weight 0.6, never eligible.
+- "I was right" override: the learner may override an auto-check; the event gets `overridden: true`, rating Hard, weight 0.6, never eligible. It is not offered when the answer shares no letter or character with any accepted answer after normalisation (clearly unrelated input such as "zzz"; `session/overrideOffer.ts`, learner verification 3 Dec 2026).
 - A `why?` probe (§19) may downgrade the rating before it is applied.
 - `reorderTask` = typed reordering tasks (curriculum `core.grammar.sentence_build`, LANGUAGE_PACK_SPEC §3.13a): they train word order and move FSRS, but all words are given, so they are never mastery recalls.
 - Headset buttons can only produce `self_report: 'again'` (Again) or a skip (exposure); "knew" exists only on on-screen buttons and in the 10-second recap (§12) **[ADR-0007]**.

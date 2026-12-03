@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 export const APP_ORIGIN = `http://localhost:${process.env.E2E_PORT ?? 4174}`;
 
@@ -267,11 +267,18 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     const recall = page.getByTestId('recall');
     if (await recall.isVisible()) {
       const wrong = items % 2 === 1;
-      const answer = wrong ? 'zzz' : await correctAnswer(page, lang);
+      // wrong answers share a letter with the right one (so "I was right" is offered), except the 4th item: "zzz" is
+      // clearly unrelated and gets no override (ALGORITHMS §3 garbage guard)
+      const garbage = items === 3;
+      const right = await correctAnswer(page, lang);
+      const answer = !wrong ? right : garbage ? 'zzz' : `${[...right][0] ?? ''}zzz`;
       await typeAnswer(page, answer);
       await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
       items++;
-      if (wrong) {
+      if (garbage) {
+        await page.getByTestId('feedback').waitFor();
+        await expect(page.getByTestId('was-right')).toHaveCount(0);
+      } else if (wrong) {
         await page.getByRole('button', { name: 'I was right' }).click();
         await page.getByText('Counted as right.').waitFor();
       } else {

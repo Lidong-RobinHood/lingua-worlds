@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { useEffect, useRef, useState } from 'react';
-import { insertReask, introOf, reaskOffset, uuidv7 } from '@lw/core';
+import { insertReask, introOf, overrideOffered, reaskOffset, uuidv7 } from '@lw/core';
 import type { BlockSummary, ContentUnitRow, DeepItem, FloorReport, MnemonicRow, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
@@ -536,8 +536,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </p>
           )}
           {ok && <p className="muted small" data-testid="see-you">{days > 1 ? t('session.seeYou', { n: days }) : days === 1 ? t('session.seeYouOne') : t('session.seeYouSoon')}</p>}
-          {!ok && !overridden && (
-            <button type="button" className="linkbtn" onClick={() => void override()}>
+          {!ok && !overridden && overrideOffered(typed, step.task.expected, step.task.checkWith === 'pack' ? (x) => pack.text.normalise(x).folded : (x) => x.normalize('NFKC').toLocaleLowerCase()) && (
+            <button type="button" className="linkbtn" data-testid="was-right" onClick={() => void override()}>
               {t('session.wasRight')}
             </button>
           )}
