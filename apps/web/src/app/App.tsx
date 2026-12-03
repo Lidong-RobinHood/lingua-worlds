@@ -11,6 +11,8 @@ import { Progress } from '../features/progress/Progress';
 import { Settings } from '../features/settings/Settings';
 import { AiSettings } from '../features/settings/AiSettings';
 import { NetworkLog } from '../features/settings/NetworkLog';
+import { PracticeList } from '../features/write/WriteList';
+import { WritingCoach } from '../features/write/WritingCoach';
 import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
 import { I18nContext, makeT } from '../state/i18n';
 import { ProfileContext, useProfileLoader } from '../state/profile';
@@ -76,6 +78,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
   else if (head === 'progress') screen = <Progress />;
+  else if (head === 'write' && arg) screen = <WritingCoach key={arg} taskId={arg} lang={query.lang ?? ''} />;
+  else if (head === 'write') screen = <PracticeList key="write" kind="write" />;
   else if (head === 'settings' && arg === 'ai') screen = <AiSettings />;
   else if (head === 'settings' && arg === 'netlog') screen = <NetworkLog />;
   else if (head === 'settings') screen = <Settings />;

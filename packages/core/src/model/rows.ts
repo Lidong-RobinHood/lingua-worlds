@@ -277,3 +277,49 @@ export interface ContentContextRow {
   review: 'approved' | 'unreviewed';
   json: unknown;
 }
+
+// ---------------------------------------------------------------- M5 (DATA_MODEL §3.2): writings, conversations, user units, captures
+export interface WritingRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  taskId: string;
+  text: string;
+  situation: string;
+  /** PROMPTS §2 output (as shown); absent on the offline self-review path. */
+  feedback?: unknown;
+  ladderStep: 0 | 1 | 2 | 3;
+  revisions: { text: string; ts: number }[];
+  providerIds: string[];
+}
+export interface ConversationRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  personaId: string;
+  scenarioId: string;
+  transcript: { role: 'learner' | 'persona'; text: string; ts: number; dictated?: boolean }[];
+  registerReport?: unknown;
+  corrections?: unknown[];
+  providerIds: string[];
+}
+export interface UserUnitRow {
+  id: string;
+  profileId: string;
+  kind: 'errorCloze' | 'mined' | 'captured';
+  lemmaKey?: string;
+  json: unknown;
+  createdAt: number;
+  updatedAt: number;
+}
+export interface CaptureRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  text: string;
+  lemmaKey?: string;
+  source: 'reader' | 'watch' | 'conversation' | 'episode' | 'manual';
+  sourceRef?: string;
+  note?: string;
+  status: 'inbox' | 'added' | 'dismissed';
+}

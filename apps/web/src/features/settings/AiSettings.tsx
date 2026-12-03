@@ -26,6 +26,7 @@ export function AiSettings() {
   const pid = profile?.id ?? '';
   const [vault, setVault] = useState<VaultState | null>(null);
   const [rows, setRows] = useState<ProviderConfigRow[]>([]);
+  const [suggested, setSuggested] = useState(true);
   const [keys, setKeys] = useState<Record<string, boolean>>({});
   const [consent, setConsent] = useState<ConsentRecord>({});
   const [webSpeech, setWebSpeech] = useState(false);
@@ -37,7 +38,9 @@ export function AiSettings() {
   const refresh = useCallback(async () => {
     if (!pid) return;
     setVault({ protected: await ai.vault.isPassphraseProtected(), unlocked: ai.vault.isUnlocked() });
-    setRows((await ai.configsOrSuggested(pid)).rows);
+    const c = await ai.configsOrSuggested(pid);
+    setRows(c.rows);
+    setSuggested(c.suggested);
     const k: Record<string, boolean> = {};
     for (const p of ai.providers) if (p.meta.needsKey) k[p.keyId] = await ai.hasKey(pid, p.keyId);
     setKeys(k);
@@ -56,6 +59,11 @@ export function AiSettings() {
 
   const rowOf = (kind: ProviderKind) => rows.find((r) => r.kind === kind && r.task === 'default');
   const inChain = (kind: ProviderKind, id: string) => !!rowOf(kind)?.enabled && !!rowOf(kind)?.chain.includes(id);
+  // the speech check is offered only once an STT provider is really usable (saved, switched on, key present)
+  const sttUsable = !suggested && !!rowOf('stt')?.enabled && (rowOf('stt')?.chain ?? []).some((id) => {
+    const c = ai.providers.find((p) => p.meta.id === id);
+    return !!c && (!c.meta.needsKey || !!keys[c.keyId]);
+  });
   const say = (id: string, text: string) => setMsg((m) => ({ ...m, [id]: text }));
 
   async function saveRow(kind: ProviderKind, change: (r: ProviderConfigRow) => ProviderConfigRow) {
@@ -168,7 +176,7 @@ export function AiSettings() {
             {p.meta.needsKey && <p className="small muted">{keys[p.keyId] ? t('ai.stt.sharedKeySaved') : t('ai.stt.sharedKey')}</p>}
           </section>
         ))}
-      {rowOf('stt')?.enabled && (rowOf('stt')?.chain.length ?? 0) > 0 && (
+      {sttUsable && (
         <>
           <h3>{t('stt.check.title')}</h3>
           <p className="muted small">{t('stt.check.help')}</p>

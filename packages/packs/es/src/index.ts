@@ -2,6 +2,7 @@ import { makeChecker } from '@lw/core';
 import type { LanguagePack } from '@lw/core';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
+import { ai, errors, speech } from './capabilities/ai';
 
 export { manifest };
 export const pack: LanguagePack = {
@@ -10,6 +11,10 @@ export const pack: LanguagePack = {
   // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
   input: { ime: false, accentBar: ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'], handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
   check: makeChecker(normalise),
+  // M5: §3.12 error taxonomy, §3.14 AI profile, §3.4 transcript-sensitive list (AI-drafted, unreviewed)
+  ai,
+  errors,
+  speech,
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */

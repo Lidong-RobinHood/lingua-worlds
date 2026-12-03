@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-export const APP_ORIGIN = 'http://localhost:4174';
+export const APP_ORIGIN = `http://localhost:${process.env.E2E_PORT ?? 4174}`;
 
 /** Every request to another origin (TEST_PLAN E15). */
 export function trackForeignRequests(page: Page): string[] {

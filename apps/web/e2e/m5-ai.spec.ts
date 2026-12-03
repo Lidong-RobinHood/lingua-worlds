@@ -13,7 +13,7 @@ test('Settings → AI: passphrase, key, consent, test connection, network log, l
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Set up AI & speech' }).click();
-  await page.getByRole('heading', { name: 'AI & speech providers' }).waitFor();
+  await page.getByRole('heading', { name: 'AI & speech providers', level: 1 }).waitFor();
   await axe(page);
 
   // pre-filled suggestion, badges, terms not yet checked, Gemini region note, OpenRouter needs a model

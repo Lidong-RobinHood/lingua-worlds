@@ -75,6 +75,49 @@ export interface InputMethod {
   inputAttrs: { lang: string; autocapitalize: 'off'; autocorrect: 'off'; spellcheck: false };
 }
 
+import type { CoreErrorGroup, FewShot, Persona, RegisterLevel } from '../prompts/shared';
+import type { SpeechData } from '../ai/SpeechGrading';
+
+/** §3.14 writing task card (UI_SPEC §3.7): situation + register target; `modelAnswer` feeds the offline path. */
+export interface WritingTaskDef {
+  id: string;
+  /** Task prompt in the target language. */
+  prompt: string;
+  /** Situation line (target language), also sent to the writing prompt. */
+  situation: string;
+  register: RegisterLevel;
+  targetUnitIds: string[];
+  modelAnswer: string;
+  /** Short help per support language (optional). */
+  help?: Record<string, string>;
+}
+/** §3.14 / PROMPTS §3 scenario card ("cartes du jour"): persona + situation + goal. */
+export interface ScenarioDef {
+  id: string;
+  personaId: string;
+  /** Card title in the target language. */
+  title: string;
+  situation: string;
+  goal: string;
+  targetUnitIds: string[];
+  help?: Record<string, string>;
+}
+/** LANGUAGE_PACK_SPEC §3.14 AI profile (persona records inline instead of `personaIds`). */
+export interface AiProfile {
+  tutorNotes: Record<string, string>;
+  registerDefault: string;
+  forbiddenProduction: string[];
+  varietyRule: string;
+  personas: Persona[];
+  scenarios: ScenarioDef[];
+  writingTasks: WritingTaskDef[];
+  correctionExamples: FewShot[];
+}
+/** LANGUAGE_PACK_SPEC §3.12 error taxonomy: every pack tag maps to a core group. */
+export interface ErrorTaxonomy {
+  tags: Record<string, { group: CoreErrorGroup; label: Record<string, string> }>;
+}
+
 export interface LanguagePack {
   manifest: PackManifestLite;
   /** §3.9 (optional until every pack declares it). */
@@ -83,4 +126,10 @@ export interface LanguagePack {
   check: AnswerChecker;
   /** LANGUAGE_PACK_SPEC §3 MemoryAids (subset): the pack's hook pool for the §14 rescue sheet. */
   aids?: { mnemonicPool: PoolHook[] };
+  /** §3.14 (M5; optional until every pack declares it). */
+  ai?: AiProfile;
+  /** §3.12 (M5; optional until every pack declares it). */
+  errors?: ErrorTaxonomy;
+  /** §3.4 transcript-sensitive list for STT grading (empty until the owner checked it). */
+  speech?: SpeechData & { note: string };
 }

@@ -5,10 +5,12 @@ import type { ReviewEvent } from '../model/events';
 import type {
   AppErrorRow,
   BackupMetaRow,
+  CaptureRow,
   CardRow,
   ContentContextRow,
   ContentUnitRow,
   ContextSeenRow,
+  ConversationRow,
   ErrorBankRow,
   MnemonicRow,
   MetaRow,
@@ -17,6 +19,8 @@ import type {
   RequestLogRow,
   SessionRow,
   SettingRow,
+  UserUnitRow,
+  WritingRow,
 } from '../model/rows';
 
 export interface CoreRepo {
@@ -78,6 +82,13 @@ export interface LangRepo {
   listErrorBank(profileId: string): Promise<ErrorBankRow[]>;
   putMnemonic(row: MnemonicRow): Promise<void>;
   listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]>;
+
+  // M5: writing coach, conversation, error clozes, capture inbox (DATA_MODEL §3.2)
+  putWriting(row: WritingRow): Promise<void>;
+  listWritings(profileId: string): Promise<WritingRow[]>;
+  putConversation(row: ConversationRow): Promise<void>;
+  putUserUnit(row: UserUnitRow): Promise<void>;
+  putCapture(row: CaptureRow): Promise<void>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;
   loadUserTables(tables: Record<string, unknown[]>): Promise<void>;

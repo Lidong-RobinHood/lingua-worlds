@@ -157,3 +157,17 @@ Every test uses fake providers. Still yours to do:
 - **Network log:** Settings → Privacy → "Open the network log" lists every request with time, provider, purpose, address, size and result. Keys and texts are never logged.
 
 To try it: Settings → "Set up AI & speech". New browser test `m5-ai.spec.ts` mocks every provider address. It checks that nothing is sent before you switch a provider on, confirm and press a button, that every call shows in the log, and that no plaintext key ends up in the database, local storage or the backup file.
+
+**M5 — Writing coach (UI_SPEC §3.7, PROMPTS §2, TEST_PLAN E9).** Home now has a "Write & talk" link. It lists the writing tasks of your study languages. Each task card shows the situation, the target register and the task in the target language. The Spanish pack has two tasks: a casual message to a friend and a formal email to a hotel.
+
+When you have written your text, there are two buttons:
+- **Get feedback** sends your text and the task to your text provider. The first time, the consent sheet comes first. The feedback then works in three steps:
+  1. Hints only, with the spots underlined in amber.
+  2. You edit your text. The app checks your changes itself with the language's strict spelling rules (accents count). Spots you have fixed get a tick; the others now show the rule.
+  3. The correction, a natural version of your text and a register line ("Target: casual · yours sounds: neutral").
+  When you tap "Finish", each error goes into your error bank, with a practice cloze. The screen says "N items added to your practice".
+- **Compare with model answer** never sends anything. It shows your text next to a model answer and saves your text on this device. With no provider set up, "Get feedback" says so and points you to this path.
+
+The Spanish pack now also has an error list (ACC, SER-ESTAR, POR-PARA, RG-TU-USTED, INT-FR …, each tied to one of the core groups), two conversation characters, and a first speech-recognition word list. All of it is AI-drafted and waits for your review. Japanese and French do not have writing tasks yet.
+
+To try it: Home → "Write & talk" → a Spanish task. New browser test `m5-writing.spec.ts` covers E9 on the Spanish pack and the offline path. It checks that nothing is sent without a provider. Browser tests can now run on another port (`E2E_PORT=…`), so parallel checkouts do not share a preview server.
