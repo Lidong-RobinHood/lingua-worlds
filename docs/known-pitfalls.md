@@ -21,3 +21,6 @@ The spec expects it to be unavailable. The M0 owner report says it passed, but t
 
 ### Curriculum data: JA grammar `priority: "V"` is outside the schema (found M1)
 206 items in `docs/curriculum/ja/grammar.json` carry `priority: "V"`, but `schema.ts` allows only `"A" | "B" | "C" | null`. The schema is not edited from app work (golden rule 12). `fromCurriculum` treats priority as opaque metadata. The curriculum-schema test pins the count (206) so a rebuild that changes it is noticed. Open question for the owner/curriculum builder: fix the data or widen the schema (ADR).
+
+### ts-fsrs 5.4.2: fuzz can exceed `maximum_interval` (found M1)
+With `enable_fuzz: true`, a property test produced `scheduled_days` 367 although `maximum_interval` was 365. `SchedulerService.apply` clamps `scheduledDays` to `MAX_INTERVAL_DAYS` and moves `due` to `now + max days`. The property test (TEST_PLAN §4.1 #3) guards it; re-check when ts-fsrs is upgraded.

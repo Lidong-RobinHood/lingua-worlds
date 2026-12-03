@@ -12,3 +12,6 @@ export * from './util/day';
 export * from './util/ids';
 export * from './util/rng';
 export * from './model/fromCurriculum';
+export * from './scheduler/EvidenceService';
+export * from './scheduler/SchedulerService';
+export * from './scheduler/ReplayService';
