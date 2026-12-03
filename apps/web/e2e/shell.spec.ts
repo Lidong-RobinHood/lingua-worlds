@@ -98,6 +98,37 @@ test('tab bar: Today · Path · Practice · Library · Me; Library links to #/li
   await expect(bar).toHaveCount(0);
 });
 
+test('leaving a lesson: X and browser back open a calm close sheet; Keep going stays, End for now goes to Today (PRODUCT_REVIEW §7)', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await page.getByRole('button', { name: /Start/ }).click();
+  await page.getByTestId('floor-opener').waitFor();
+  const at = page.url();
+  // X → sheet; Keep going closes it and the lesson is still there
+  await page.getByRole('button', { name: 'End session' }).click();
+  const sheet = page.getByTestId('leave-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toContainText('saved');
+  await axeBoth(page);
+  await sheet.getByRole('button', { name: 'Keep going' }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByTestId('floor-opener')).toBeVisible();
+  // Escape and the backdrop close it too
+  await page.getByRole('button', { name: 'End session' }).click();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  // browser back → the lesson stays and asks
+  await page.goBack();
+  await expect(sheet).toBeVisible();
+  await expect(page.getByTestId('lesson')).toBeVisible();
+  expect(page.url()).toBe(at);
+  await page.mouse.click(5, 5); // the backdrop (full width, above the lesson bar)
+  await expect(sheet).toHaveCount(0);
+  await page.getByRole('button', { name: 'End session' }).click();
+  await sheet.getByRole('button', { name: 'End for now' }).click();
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await expect(page.getByTestId('tabbar')).toBeVisible();
+});
+
 test('path map (ES): honest node states, nothing locked; a node opens its sheet with a mixed session and a test-out link', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await tab(page, 'Path');
@@ -155,6 +186,8 @@ test('My languages: add Spanish after onboarding and start a session with it', a
   await page.getByTestId('lang-added').getByRole('button', { name: /Start a lesson/ }).click();
   await page.getByTestId('floor-opener').waitFor({ timeout: 30_000 });
   await page.getByRole('button', { name: 'End session' }).click();
+  await page.getByTestId('leave-sheet').getByRole('button', { name: 'End for now' }).click();
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
   // Today now offers both languages in the switcher
   await page.goto('./#/');
   const group = page.getByRole('group', { name: 'Language' });

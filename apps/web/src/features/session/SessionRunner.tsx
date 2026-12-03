@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { insertReask, introOf, reaskOffset, uuidv7 } from '@lw/core';
 import type { BlockSummary, ContentUnitRow, DeepItem, FloorReport, MnemonicRow, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
-import { Skeleton } from '../../ui/components/Screen';
+import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
 import { SessionFinish } from './SessionFinish';
 import { useI18n } from '../../state/i18n';
@@ -57,6 +57,19 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
   const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
+  /** the calm close sheet (X or browser back); answers are already saved, so leaving loses nothing */
+  const [leaving, setLeaving] = useState(false);
+  const guardLeave = nav.guardLeave;
+  const guarded = id !== 'new' && phase !== 'end' && phase !== 'empty';
+  useEffect(() => {
+    if (!guarded || !guardLeave) return;
+    guardLeave((to) => {
+      if (to.startsWith('/session/')) return true;
+      setLeaving(true);
+      return false;
+    });
+    return () => guardLeave(undefined);
+  }, [guarded, guardLeave]);
 
   useEffect(() => {
     if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}`, { replace: true });
@@ -159,7 +172,24 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     setI(i + 1);
     void enter(items, i + 1);
   };
-  const close = { label: t('session.close'), onClick: () => nav.go('/') };
+  const endNow = () => {
+    nav.guardLeave?.(undefined);
+    s.clips.stop();
+    nav.go('/');
+  };
+  const close = { label: t('session.close'), onClick: () => setLeaving(true) };
+  const leaveSheet = leaving ? (
+    <Sheet label={t('session.leaveTitle')} onClose={() => setLeaving(false)} testId="leave-sheet">
+      <h2>{t('session.leaveTitle')}</h2>
+      <p className="muted">{t('session.leaveSaved')}</p>
+      <button type="button" className="btn btn-primary btn-wide" onClick={() => setLeaving(false)}>
+        {t('session.keepGoing')}
+      </button>
+      <button type="button" className="btn btn-wide" onClick={endNow}>
+        {t('session.endNow')}
+      </button>
+    </Sheet>
+  ) : null;
 
   async function submit(answer: string, confidence: 'sure' | 'unsure', format: 'typed' | 'pieces' = 'typed') {
     if (!step || !profile || !pl) return;
@@ -266,7 +296,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const progress = items.length ? t('session.progress', { i: Math.min(i + 1, items.length), n: items.length }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
-  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick };
+  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>

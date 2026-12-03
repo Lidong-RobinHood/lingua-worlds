@@ -16,6 +16,9 @@ export interface PackEntry {
 export interface Nav {
   path: string;
   go(path: string, opts?: { replace?: boolean }): void;
+  /** A screen that must not be left silently (a running lesson) registers a guard: it gets the target path of a
+   * browser back / hash change and returns false to stay (the route is restored and the screen asks). `undefined` clears. */
+  guardLeave?(guard: ((to: string) => boolean) | undefined): void;
 }
 
 export interface Services {

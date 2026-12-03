@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { Icon } from '../../ui/components/Icon';
 
-export function LessonShell({ i, n, label, closeLabel, onClose, children }: { i: number; n: number; label: string; closeLabel: string; onClose(): void; children: ReactNode }) {
+export function LessonShell({ i, n, label, closeLabel, onClose, children, overlay }: { i: number; n: number; label: string; closeLabel: string; onClose(): void; children: ReactNode; overlay?: ReactNode }) {
   const pct = n > 0 ? Math.round((Math.min(i, n) / n) * 100) : 0;
   return (
     <main className="lesson" data-testid="lesson">
@@ -20,6 +20,7 @@ export function LessonShell({ i, n, label, closeLabel, onClose, children }: { i:
       </div>
       <h1 className="sr-only">{label}</h1>
       <div className="lesson-body stack">{children}</div>
+      {overlay}
     </main>
   );
 }
