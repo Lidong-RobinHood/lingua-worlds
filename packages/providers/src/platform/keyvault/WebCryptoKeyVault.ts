@@ -110,6 +110,11 @@ export class WebCryptoKeyVault implements KeyVault {
     return this.decrypt(key, row.iv, row.ciphertext);
   }
 
+  /** True when a key is saved for this provider (no decryption: works while the vault is locked). */
+  async has(providerId: string): Promise<boolean> {
+    return (await this.db.table<SecretRow>('secrets').get([this.profileId(), providerId])) !== undefined;
+  }
+
   async set(providerId: string, key: string): Promise<void> {
     const meta = await this.meta();
     let row: SecretRow;

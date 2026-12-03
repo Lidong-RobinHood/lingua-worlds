@@ -1,6 +1,7 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
 
 export interface PackEntry {
@@ -41,6 +42,10 @@ export interface Services {
   savePref(key: string, value: string): void;
   /** Set when the service worker has a new version waiting (registerType 'prompt'). */
   updateReady: { subscribe(cb: (ready: boolean) => void): () => void; apply(): void };
+  /** M5: optional AI providers (Settings → AI); nothing is sent without enable + consent + a learner action. */
+  ai: AiFacade;
+  /** Push-to-talk microphone, when the platform has one. */
+  recorder?: Recorder;
 }
 
 export const ServicesContext = createContext<Services | null>(null);

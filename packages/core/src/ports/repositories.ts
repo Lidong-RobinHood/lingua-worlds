@@ -1,5 +1,6 @@
 // ARCHITECTURE §7 repository ports (Dexie implementation in providers/platform/storage).
 // Methods cover what is built so far; later milestones add theirs.
+import type { ProviderConfigRow } from '../ai/AiAccess';
 import type { ReviewEvent } from '../model/events';
 import type {
   AppErrorRow,
@@ -41,6 +42,10 @@ export interface CoreRepo {
 
   appendAppError(row: AppErrorRow): Promise<void>;
   putBackupMeta(row: BackupMetaRow): Promise<void>;
+
+  // M5: Settings → AI provider chains (DATA_MODEL §3.1 `providerConfigs`)
+  listProviderConfigs(profileId: string): Promise<ProviderConfigRow[]>;
+  putProviderConfig(row: ProviderConfigRow): Promise<void>;
 
   /** Export: every row of the named user tables (secrets, deviceKeys and requestLog excluded unless asked). */
   dumpTables(tables: string[]): Promise<Record<string, unknown[]>>;

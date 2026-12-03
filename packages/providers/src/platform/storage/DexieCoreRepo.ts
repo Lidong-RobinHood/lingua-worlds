@@ -1,7 +1,7 @@
 // CoreRepo on Dexie (DATA_MODEL §2).
 import type Dexie from 'dexie';
 import { APP_ERRORS_MAX, REQUEST_LOG_MAX } from '@lw/core';
-import type { AppErrorRow, BackupMetaRow, CoreRepo, MetaRow, ProfileLangRow, ProfileRow, RequestLogRow, SessionRow, SettingRow } from '@lw/core';
+import type { AppErrorRow, BackupMetaRow, CoreRepo, MetaRow, ProfileLangRow, ProfileRow, ProviderConfigRow, RequestLogRow, SessionRow, SettingRow } from '@lw/core';
 
 async function appendRing<T>(db: Dexie, table: string, row: T, max: number): Promise<void> {
   await db.transaction('rw', table, async () => {
@@ -75,6 +75,13 @@ export class DexieCoreRepo implements CoreRepo {
   }
   async putBackupMeta(row: BackupMetaRow): Promise<void> {
     await this.db.table('backupsMeta').put(row);
+  }
+
+  listProviderConfigs(profileId: string): Promise<ProviderConfigRow[]> {
+    return this.db.table<ProviderConfigRow>('providerConfigs').where('profileId').equals(profileId).toArray();
+  }
+  async putProviderConfig(row: ProviderConfigRow): Promise<void> {
+    await this.db.table('providerConfigs').put(row);
   }
 
   async dumpTables(tables: string[]): Promise<Record<string, unknown[]>> {

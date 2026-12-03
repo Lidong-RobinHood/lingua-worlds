@@ -1,7 +1,10 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { BackupService, CommuteService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, LanguagePack, FilePort, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
-import type { DexieRepos } from '@lw/providers';
+import { BackupService, CommuteService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
+import { GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebSpeechSTT } from '@lw/providers';
+import type { AdapterDeps, DexieRepos } from '@lw/providers';
+import { createAiFacade } from './aiFacade';
+import type { TestableLlm } from './aiFacade';
 import * as es from '@lw/pack-es';
 import * as fr from '@lw/pack-fr';
 import * as ja from '@lw/pack-ja';
@@ -50,6 +53,37 @@ export interface PlatformDeps {
   reload(): void;
   savePref(key: string, value: string): void;
   updateReady: Services['updateReady'];
+  /** The only network path (FetchHttp with the request log, PRIVACY P7). */
+  http: Http;
+  /** Push-to-talk microphone (MediaRecorder); absent where the platform has none. */
+  recorder?: Recorder;
+}
+
+/** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
+function composeAi(p: PlatformDeps) {
+  let vaultProfile = '';
+  const vault = new WebCryptoKeyVault(p.repos.core.db, () => vaultProfile, { requirePassphrase: true, now: () => p.clock.now().getTime() });
+  const deps = (model: string | undefined): AdapterDeps => ({ http: p.http, vault, ...(model ? { model } : {}) });
+  const makeLlm = (cfg: ProviderConfig, model: string | undefined): TestableLlm | undefined => {
+    switch (cfg.meta.id) {
+      case PROVIDER_IDS.mistral:
+        return new MistralLLM(deps(model));
+      case PROVIDER_IDS.groq:
+        return new GroqLLM(deps(model));
+      case PROVIDER_IDS.openrouter:
+        return new OpenRouterLLM(deps(model));
+      case PROVIDER_IDS.gemini:
+        return new GeminiLLM(deps(model));
+      default:
+        return undefined;
+    }
+  };
+  const makeStt = (cfg: ProviderConfig, model: string | undefined) => {
+    if (cfg.meta.id === PROVIDER_IDS.groqWhisper) return new GroqWhisperSTT({ ...deps(model), ...(p.recorder ? { recorder: p.recorder } : {}) });
+    if (cfg.meta.id === PROVIDER_IDS.webSpeech) return new WebSpeechSTT({ log: (row) => p.repos.core.appendRequestLog(row), now: () => p.clock.now().getTime() });
+    return undefined;
+  };
+  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock) });
 }
 
 export function compose(p: PlatformDeps): Services {
@@ -76,5 +110,7 @@ export function compose(p: PlatformDeps): Services {
     reload: p.reload,
     savePref: p.savePref,
     updateReady: p.updateReady,
+    ai: composeAi(p),
+    ...(p.recorder ? { recorder: p.recorder } : {}),
   };
 }
