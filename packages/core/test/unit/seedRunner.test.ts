@@ -1,7 +1,7 @@
 // M1 session helpers: content-row mapping, meaning-recall check, onboarding defaults.
 import { describe, expect, it } from 'vitest';
-import { checkGloss, defaultSupportLangs, introOf, newProfile, seedUnitOf } from '../../src';
-import type { ContentUnitRow, PackManifestLite } from '../../src';
+import { checkGloss, defaultSupportLangs, dropLeaked, introOf, newProfile, seedUnitOf } from '../../src';
+import type { ContentUnitRow, PackManifestLite, RecallTask } from '../../src';
 
 const lex: ContentUnitRow = { id: 'xx.lexeme.a', kind: 'lexeme', difficulty: 70, json: { record: { lemma: 'kaba', reading: 'ka-ba', glosses: { en: 'to place an order', de: 'bestellen' }, active: true }, order: 4 } };
 const gram: ContentUnitRow = { id: 'xx.gram.G1', kind: 'grammar', difficulty: 50, json: { record: { form: '~X', meaning: 'only X', glosses: { en: 'only X' }, register: { recognitionOnly: true } }, order: 1 } };
@@ -46,5 +46,15 @@ describe('onboarding defaults', () => {
     const { profile, langs } = newProfile({ id: 'p1', now: 5, uiLang: 'aa', repertoire: [], supportLangs: ['aa'], packs: [{ manifest: m('xx', ['aa']), role: 'study', selfRatedLevel: 'L2' }, { manifest: m('yy', ['aa']), role: 'trial' }] });
     expect(profile.supportLangs).toEqual(['aa']);
     expect(langs.map((l) => [l.lang, l.role, l.selfRatedLevel ?? null, l.accentStrictness])).toEqual([['xx', 'study', 'L2', 'lenient'], ['yy', 'trial', null, 'lenient']]);
+  });
+});
+
+describe('dropLeaked (§4 leakage)', () => {
+  it('drops a later step whose answer appears in an earlier sentence; keeps other units', () => {
+    const task = (unitId: string, text: string, blank: [number, number]) => ({ task: { unitId, facet: 'W', contextId: unitId, taskType: 'seed-cloze', text, blank, cue: '', cueLang: 'en', situation: '', expected: [text.slice(...blank)], checkWith: 'pack', unreviewed: true } as RecallTask });
+    const a = task('a', 'Le colis arrive demain.', [3, 8]);
+    const b = task('b', 'Il part demain.', [8, 14]);
+    const c = task('c', 'Elle chante bien.', [5, 11]);
+    expect(dropLeaked([a, b, c]).map((s) => s.task.unitId)).toEqual(['a', 'c']);
   });
 });

@@ -11,6 +11,7 @@ import { ENGINE_PARAMS_VERSION } from '../config/defaults';
 import { normaliseGloss } from '../engine/answerCheck';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
+import { buryAfterReview, leakedUnits } from '../scheduler/SiblingService';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
 import {
   buildRecallTask,
@@ -81,6 +82,20 @@ export interface SubmitResult {
   expected: string;
 }
 
+/** §4 leakage: a step whose TL answer already appeared in an earlier shown sentence is left for a later session. */
+export function dropLeaked(steps: SessionStep[]): SessionStep[] {
+  const kept: SessionStep[] = [];
+  const surface = (t: RecallTask) => {
+    const span = t.blank ?? t.highlight;
+    return span ? [t.text.slice(span[0], span[1])] : [];
+  };
+  for (const st of steps) {
+    const leaked = kept.some((k) => leakedUnits(k.task.text, k.task.unitId, [{ unitId: st.task.unitId, surfaces: surface(st.task) }]).length > 0);
+    if (!leaked) kept.push(st);
+  }
+  return kept;
+}
+
 export class SeedRunner {
   constructor(
     private readonly repos: Repos,
@@ -117,7 +132,7 @@ export class SeedRunner {
     const units = rows.map(seedUnitOf);
     const byId = new Map(units.map((u) => [u.id, u]));
     const newToday = new Set(cards.filter((c) => c.introducedAt !== undefined && this.clock.localDayKey(new Date(c.introducedAt)) === today).map((c) => c.unitId)).size;
-    const plan = planSeedSession({ units, cards, now, minutes: args.minutes, profile: args.profile, newToday });
+    const plan = planSeedSession({ units, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today });
     const steps: SessionStep[] = [];
     const rng = this.rng.fork('ctx');
     for (const c of plan.reviews) {
@@ -129,7 +144,7 @@ export class SeedRunner {
       const t = await this.taskFor(repo, args.profileId, u, entryFacet(u), args.supportLangs, rng);
       if (t) steps.push({ task: t, intro: u });
     }
-    return { steps, estSec: plan.estSec, explicitConfidence: await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]) };
+    return { steps: dropLeaked(steps), estSec: plan.estSec, explicitConfidence: await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]) };
   }
 
   private async taskFor(repo: LangRepo, profileId: string, u: SeedUnit, facet: FacetCode, supportLangs: string[], rng: Rng): Promise<RecallTask | undefined> {
@@ -182,11 +197,17 @@ export class SeedRunner {
     const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile });
     const others = introduced.filter((c) => c.facet !== step.task.facet);
     // §2.3: a card that reached the unlock stability makes its locked target facets `ready` (same transaction).
-    const unitCards = introduced.length ? introduced : (await repo.listCards(args.profileId)).filter((c) => c.unitId === step.task.unitId);
+    const allCards = await repo.listCards(args.profileId);
+    const unitCards = introduced.length ? introduced : allCards.filter((c) => c.unitId === step.task.unitId);
     const unit = step.intro ?? (await this.unitOf(repo, step.task.unitId));
     const unlocked = unit ? unlockAfterApply(unit, g.card, unitCards, now, {}) : [];
     const merged = [...others.filter((o) => !unlocked.some((u) => u.facet === o.facet)), ...unlocked];
-    await repo.recordReview(g.event, [g.card, ...merged]);
+    // §4: siblings due today wait until tomorrow (written in the same transaction; FSRS state unchanged).
+    const today = this.clock.localDayKey(now);
+    const reviewedToday = new Set((await repo.listEvents(args.profileId)).filter((e) => e.dayKey === today).map((e) => `${e.unitId}|${e.facet}`));
+    const siblingUnits = (await repo.listUnits()).map((r) => ({ id: r.id, ...(r.variantGroupId ? { variantGroupId: r.variantGroupId } : {}) }));
+    const buried = buryAfterReview(g.card, allCards, siblingUnits, this.clock, reviewedToday).filter((b) => !merged.some((m) => m.facet === b.facet && m.unitId === b.unitId));
+    await repo.recordReview(g.event, [g.card, ...merged, ...buried]);
     const prevSeen = (await repo.listContextsSeen(args.profileId, step.task.unitId)).find((s) => s.contextId === step.task.contextId && s.facet === step.task.facet);
     await repo.putContextSeen({
       profileId: args.profileId,

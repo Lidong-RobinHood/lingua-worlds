@@ -9,6 +9,7 @@ import { glossAlternatives } from '../engine/answerCheck';
 import { evaluate, rtClass, type Grade } from '../scheduler/EvidenceService';
 import { snap, type SchedulerService } from '../scheduler/SchedulerService';
 import { introduceFacets } from '../scheduler/FacetService';
+import { isBuried } from '../scheduler/SiblingService';
 import { uuidv7 } from '../util/ids';
 
 export interface SeedUnit {
@@ -46,12 +47,12 @@ export interface SeedPlan {
 }
 
 /** Fills `minutes` with due reviews (oldest due first), then new units in order (cost: intro + first try). */
-export function planSeedSession(input: { units: SeedUnit[]; cards: CardRow[]; now: Date; minutes: number; profile: Profile; newToday: number }): SeedPlan {
+export function planSeedSession(input: { units: SeedUnit[]; cards: CardRow[]; now: Date; minutes: number; profile: Profile; newToday: number; todayKey?: string }): SeedPlan {
   const budget = input.minutes * 60;
   const now = input.now.getTime();
   let used = 0;
   const reviews: CardRow[] = [];
-  const due = input.cards.filter((c) => c.status === 'active' && c.due <= now).sort((a, b) => a.due - b.due || (a.unitId < b.unitId ? -1 : 1));
+  const due = input.cards.filter((c) => c.status === 'active' && c.due <= now && !(input.todayKey && isBuried(c, input.todayKey))).sort((a, b) => a.due - b.due || (a.unitId < b.unitId ? -1 : 1));
   for (const c of due) {
     const cost = EST_SEC[c.facet];
     if (used + cost > budget * 1.1 && reviews.length > 0) break;
