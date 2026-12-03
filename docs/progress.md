@@ -92,3 +92,20 @@ Changes you can see:
 - Home offers 15 minutes and a "Sound on / Sound off" switch. Sound off starts the session with text instead of audio. A bug had silently dropped this setting when the session opened; it is fixed.
 - French and Spanish answers have a row of accent keys (é, ç, ñ, ¿ …) under the answer box. A tap inserts the letter where the cursor is.
 - With lenient accent checking, an answer that only misses an accent now says "Presque/Casi — counted as right. Mind the accents." instead of a plain "✓ Right". It still counts as correct and is logged with the accent tag.
+
+**Status at end of session (3 Dec 2026, work/m1).**
+- Done: all M2a deliverables and the automatic part of the M2a acceptance list, including the Spanish proof. Checklist below.
+- Open questions for the owner:
+  1. Approve ADR-0037 (narrowing-in level check).
+  2. Approve ADR-0038 (old overdue items first when reviews pile up).
+  3. Say "merge" to deploy `work/m1` to `main`.
+- Next 3 tasks:
+  1. On-device M2a check on both phones (iPhone Safari PWA + Android): a 5-minute JA and FR session with audio, sound off, and "Check my level". Record the results in `known-pitfalls.md`.
+  2. Run the e2e suite on WebKit in CI (only Chromium runs locally).
+  3. Start M2b (commute player).
+- Backlog:
+  - `check:bundle` and `check:i18n` scripts.
+  - Voice-note hooks.
+  - Leech "split".
+  - Seed clozes with very large blanks.
+  - Ruler uncertainty band and hours estimate (M4).
