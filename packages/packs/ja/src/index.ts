@@ -2,11 +2,13 @@ import { makeChecker } from '@lw/core';
 import type { LanguagePack } from '@lw/core';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
+import { alwaysKnown } from './capabilities/lookup';
 
 export { manifest };
 export const pack: LanguagePack = {
   manifest,
-  text: { typography, normalise },
+  // M3: §3.1 closed class (coverage); reading aids (furigana) wait for build-time tokens (ADR-0042)
+  text: { typography, normalise, alwaysKnown },
   // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
   input: { ime: true, handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
   check: makeChecker(normalise, { partial: 'minor', tag: 'OR' }),

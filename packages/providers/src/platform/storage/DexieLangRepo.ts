@@ -136,4 +136,7 @@ export class DexieLangRepo implements LangRepo {
   async putUserUnit(row: UserUnitRow): Promise<void> {
     await this.db.table('userUnits').put(row);
   }
+  listUserUnits(profileId: string): Promise<UserUnitRow[]> {
+    return this.db.table<UserUnitRow>('userUnits').where('profileId').equals(profileId).toArray();
+  }
 }

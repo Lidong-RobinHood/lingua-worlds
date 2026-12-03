@@ -36,6 +36,47 @@ export interface AnswerChecker {
   check(answer: string, expected: Expected, opts: { mode: CheckMode }): CheckResult;
 }
 
+/** LANGUAGE_PACK_SPEC §3.1 tap target: [start, end) offsets into the text. */
+export interface WordSegment {
+  text: string;
+  start: number;
+  end: number;
+}
+
+/** LANGUAGE_PACK_SPEC §3.7 inline reading aid on a display text (ruby, IPA, liaison mark …). */
+export interface ReadingAnnotation {
+  start: number;
+  end: number;
+  /** Text shown above/next to the span (e.g. furigana, IPA). */
+  ruby: string;
+}
+/**
+ * LANGUAGE_PACK_SPEC §3.7 reading aids (hook, M3). A pack declares only modes it has data for; `annotate` returns
+ * undefined when it has no data for this text, and the reader then shows the plain text (never invented aids).
+ */
+export interface ReadingAids {
+  /** Mode ids (e.g. furigana always/tap/never/auto-known); labels are UI keys `reader.aidMode.<id>`. */
+  modes: string[];
+  defaultMode: string;
+  annotate(text: string, mode: string): ReadingAnnotation[] | undefined;
+}
+
+/** A licensed dictionary entry (PRIVACY_AND_LICENSES §5; JMdict / Wiktextract subsets in M3 when fetched). */
+export interface DictionaryEntry {
+  headword: string;
+  reading?: string;
+  /** Senses per support language. */
+  senses: Record<string, string[]>;
+}
+/** Optional pack dictionary: only shipped when its licence is clear and the ledger row exists. */
+export interface Dictionary {
+  /** Ledger id of the data set (licence-ledger.csv). */
+  ledgerId: string;
+  /** Credit line shown under each entry. */
+  credit: string;
+  lookup(lemma: string): DictionaryEntry[];
+}
+
 export interface Typography {
   /** Display only; never applied to stored data (LANGUAGE_PACK_SPEC §3.6). */
   display(text: string): string;
@@ -122,7 +163,16 @@ export interface LanguagePack {
   manifest: PackManifestLite;
   /** §3.9 (optional until every pack declares it). */
   input?: InputMethod;
-  text: { typography: Typography; normalise(input: string): NormaliseResult };
+  text: {
+    typography: Typography;
+    normalise(input: string): NormaliseResult;
+    /** §3.1 tap targets for any text; default: core `tapSegments` (words with spaces, else characters). */
+    segmentWords?(text: string): WordSegment[];
+    /** §3.2 deinflection (basic): lemma candidates for a surface form; only candidates the pack knows are used. */
+    lemmaCandidates?(surface: string): string[];
+    /** §3.1 / ALGORITHMS §7: closed-class words that always count as known (lower-case surface). */
+    alwaysKnown?(surface: string): boolean;
+  };
   check: AnswerChecker;
   /** LANGUAGE_PACK_SPEC §3 MemoryAids (subset): the pack's hook pool for the §14 rescue sheet. */
   aids?: { mnemonicPool: PoolHook[] };
@@ -132,4 +182,8 @@ export interface LanguagePack {
   errors?: ErrorTaxonomy;
   /** §3.4 transcript-sensitive list for STT grading (empty until the owner checked it). */
   speech?: SpeechData & { note: string };
+  /** §3.7 reading aids (furigana modes, IPA, liaison) — declared only with real data. */
+  readingAids?: ReadingAids;
+  /** Licensed dictionary for tap-lookup after the pack's own unit glosses (M3; optional). */
+  dictionary?: Dictionary;
 }
