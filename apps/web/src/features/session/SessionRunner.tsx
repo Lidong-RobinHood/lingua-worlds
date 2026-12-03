@@ -457,7 +457,22 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
               {t('intro.familiar')}
             </button>
           ) : (
-            <p lang={info?.meaningLang}>{info?.meaning}</p>
+            <>
+              <p lang={info?.meaningLang}>{info?.meaning}</p>
+              {info?.example && (
+                <div className="intro-example" data-testid="intro-example">
+                  <p className="muted small">{t('intro.example')}</p>
+                  <p className="tl" lang={pack.manifest.bcp47}>
+                    {pack.text.typography.display(info.example)}
+                  </p>
+                  {info.exampleTranslation && (
+                    <p className="muted" {...(info.exampleTranslationLang ? { lang: info.exampleTranslationLang } : {})} data-testid="intro-example-tr">
+                      {info.exampleTranslation}
+                    </p>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
         {footer}

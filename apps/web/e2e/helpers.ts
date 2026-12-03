@@ -158,8 +158,9 @@ export async function correctAnswer(page: Page, lang: string, testId = 'recall')
 }
 
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void> } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number }> {
+export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void> } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number }> {
   const floor: string[] = [];
+  let introExamples = 0;
   let pretests = 0;
   let notices = 0;
   let items = 0;
@@ -206,6 +207,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     const gotIt = page.getByRole('button', { name: 'Got it' });
     if (await gotIt.isVisible()) {
       sawIntro = true;
+      if (await page.getByTestId('intro-example').isVisible()) introExamples++;
       await gotIt.click();
       continue;
     }
@@ -280,5 +282,5 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro, floor, pretests, notices };
+  return { items, sawIntro, floor, pretests, notices, introExamples };
 }

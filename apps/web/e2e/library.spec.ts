@@ -78,6 +78,10 @@ test('Library (ES): levels, grammar detail, word search and detail, capture; axe
 
   // vocabulary: search a course word, open it
   await page.getByTestId('lib-tab-words').click();
+  // levels with no words in this pack are left out of the level list (ES has none at B1–C1 by design)
+  await page.goto('./#/library/es?tab=words');
+  await expect(page.getByTestId('lib-levelbar').first()).toBeVisible();
+  for (const t of await page.getByTestId('lib-levelbar').allTextContents()) expect(t).not.toMatch(/(^|\D)0 words/);
   await page.getByTestId('lib-search').fill('abuela');
   const word = page.getByTestId('lib-word-card').filter({ hasText: 'abuela' }).first();
   await expect(word).toBeVisible();
