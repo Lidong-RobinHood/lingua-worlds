@@ -27,3 +27,9 @@
 
 - Next 3 tasks: (1) your content check (delete doubtful lines, record `content/floor/CHECKED.md`), (2) render audio for the checked lines and add `check:packs --tier seed`, (3) the M1 acceptance checklist and the merge to `main` with your approval.
 - Open questions: see the end-of-M1 summary.
+
+## 2026-12-03 — M1 content check (work/m1)
+**What changed.** On your instruction, Claude did the content check in your place: independent review agents read the check sheet (10 random units per language plus every floor line) and marked 26 lines as doubtful (JA 11, FR 7, ES 8). They were deleted, not fixed, and are listed with reasons in `tools/content-pipeline/generated/<pack>/deleted.json`, which the content builder always leaves out from now on. The gaps (items below 6 sentences, two missing held-back sentences, 3 natural-speed items each in JA and FR) were filled with newly drafted lines, which passed the automatic checks and a separate review; 3 of them were flagged there and replaced again. Each pack's `content/floor/CHECKED.md` records the check and says plainly that it was Claude, not you. Phones reload the content automatically (content version bumped).
+**How to try it.** `pnpm check:packs ja` / `fr` / `es`: everything passes except audio for JA and FR, which is the next step.
+
+- Next 3 tasks: render the seed audio (Kokoro/Piper, licence rows for the voices); your three real 5-minute sessions on the phone; then M2a.

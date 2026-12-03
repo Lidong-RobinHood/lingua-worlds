@@ -81,7 +81,7 @@ if (floor) {
   const want = def.floorStarter;
   floor = { ...floor, scenes: floor.scenes.filter((x) => !deleted.has(x.id)), natural: floor.natural.filter((x) => !deleted.has(x.id)), culture: floor.culture.filter((x) => !deleted.has(x.id)) };
   if (floor.scenes.length !== want.scenes || floor.natural.length !== want.natural || floor.culture.length !== want.culture)
-    findings.push({ check: 'Q1', severity: 'warning', itemId: 'floor.json', message: `sizes ${floor.scenes.length}/${floor.natural.length}/${floor.culture.length}, want ${want.scenes}/${want.natural}/${want.culture}` });
+    findings.push({ check: 'Q1', severity: 'warn', itemId: 'floor.json', message: `sizes ${floor.scenes.length}/${floor.natural.length}/${floor.culture.length}, want ${want.scenes}/${want.natural}/${want.culture}` });
   findings.push(...q14([...floor.scenes, ...floor.natural, ...floor.culture].map((x) => ({ unitId: x.id, text: x.text }))));
 }
 

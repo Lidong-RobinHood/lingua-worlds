@@ -20,4 +20,4 @@ export const seedFiles: Record<string, () => Promise<unknown>> = {
 };
 
 /** Bump whenever the bundled seed content changes (the app then reloads c_* on the device). */
-export const contentVersion = 'seed-2026-12-03.1';
+export const contentVersion = 'seed-2026-12-03.2';
