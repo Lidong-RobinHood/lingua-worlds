@@ -27,6 +27,7 @@ import { I18nContext, makeT } from '../state/i18n';
 import { ProfileContext, useProfileLoader } from '../state/profile';
 import { NavContext, parsePath } from '../state/router';
 import { ServicesContext, type Nav, type Services } from '../state/services';
+import { WorldProvider } from '../state/world';
 
 export function App({ services, nav, initialUiLang }: { services: Services; nav: Nav; initialUiLang: string | null }) {
   return (
@@ -107,10 +108,21 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   }
   else screen = <Home />;
 
+  // UI_SPEC §4: the world follows the language in use (route ?lang= or a language argument, else Home's choice);
+  // Settings, About and onboarding stay neutral unless a world is pinned.
+  const routeLang = query.lang ?? (head === 'placement' || head === 'challenge' || head === 'speech-check' ? arg : undefined);
+  const neutralRoute = !profile.profile || head === 'settings' || head === 'about' || head === 'welcome' || head === 'onboarding';
+  const announce = (w: { id: string; name: Record<string, string> } | undefined) => {
+    const m = w && s.services.packs.find((p) => p.pack.world?.id === w.id)?.pack.manifest;
+    return i18n.t('worlds.loaded', { name: m?.displayName.native ?? w?.name[uiLang] ?? i18n.t('appearance.world.neutral') });
+  };
+
   return (
     <I18nContext.Provider value={i18n}>
       <ProfileContext.Provider value={profile}>
-        <div lang={uiLang}>{screen}</div>
+        <WorldProvider {...(routeLang ? { routeLang } : {})} neutralRoute={neutralRoute} announce={announce}>
+          <div lang={uiLang}>{screen}</div>
+        </WorldProvider>
       </ProfileContext.Provider>
     </I18nContext.Provider>
   );

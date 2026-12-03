@@ -8,6 +8,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { RestoreBackup } from './RestoreBackup';
+import { Appearance } from './Appearance';
 
 function dateStr(ms: number, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(ms);
@@ -101,6 +102,8 @@ export function Settings() {
           </div>
         );
       })}
+
+      <Appearance />
 
       <h2>{t('settings.study')}</h2>
       <label className="row">

@@ -9,6 +9,8 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { MetaphorAlbum } from '../../ui/components/Collectibles';
+import { Ornament } from '../../ui/components/Mascot';
 
 interface LangProgress {
   rulers: Record<ModelSkill, { position: number; label: string }>;
@@ -72,7 +74,7 @@ export function Progress() {
 
   if (!profile) return null;
   return (
-    <Screen title={t('progress.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+    <Screen title={t('progress.title')} skin="progress" back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
       {trail && trail.totalDays > 0 && (
         <div className="card stack" data-testid="trail">
           {trail.welcomeBack && <p>{t('progress.welcomeBack')}</p>}
@@ -86,10 +88,12 @@ export function Progress() {
         </div>
       )}
       {study.map((l) => {
-        const m = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest;
+        const entry = s.packs.find((p) => p.pack.manifest.lang === l.lang);
+        const m = entry?.pack.manifest;
         const d = data[l.lang];
         return (
           <section key={l.lang} className="stack" data-testid={`progress-${l.lang}`}>
+            <Ornament name="divider" />
             <h2 lang={m?.bcp47}>{m?.displayName.native ?? l.lang}</h2>
             {!d ? (
               <p className="muted">{t('common.loading')}</p>
@@ -129,6 +133,8 @@ export function Progress() {
                   </p>
                   <p className="muted small">{t('progress.masteryHelp')}</p>
                 </div>
+                {/* §3.11 progress metaphor (stamp book / carnet / mosaic); M6 passes the earned designs from the collectibles store */}
+                {entry && <MetaphorAlbum pack={entry.pack} earned={[]} glossLang={profile.supportLangs[0] ?? m?.supportLanguages[0] ?? ''} />}
                 {d.insights.focus.length > 0 && (
                   <div className="card stack" data-testid="focus">
                     <p>{t('progress.focus')}</p>

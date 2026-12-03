@@ -1,4 +1,5 @@
 import { readerZh } from './reader';
+import { worldsZh } from './worlds';
 import { aiZh } from './ai';
 import type { MessageKey } from './en';
 
@@ -322,4 +323,5 @@ export const zh: Record<MessageKey, string> = {
   "errorCat.INT": "与其他语言混淆",
   // M3 reader, capture inbox, listening, dictation, shadowing
   ...readerZh,
+  ...worldsZh,
 };
