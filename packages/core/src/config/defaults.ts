@@ -206,3 +206,54 @@ export const DEEP_OUTPUT = { words: [120, 200], speakMinutes: [3, 4], rewriteWor
 export const DEEP_INPUT = { maxQuestions: 3, questionSec: 30 } as const;
 /** ALGORITHMS §11 close block planning estimates (capture captured items, one-line "today I can…"). */
 export const DEEP_CLOSE_SEC = { capture: 15, canDo: 20 } as const;
+// M4: placement / challenge / vocab test
+/**
+ * ALGORITHMS §6.4 full placement. The numbers are the ones written in §6.4's text (the §0 table names only
+ * SPOT_CHECK_SHARE); `minutes` are the onboarding choices, `cellBudgetItems` the runCell default.
+ */
+export const PLACEMENT = {
+  minutes: [10, 20, 40],
+  cellBudgetItems: 4,
+  ancestorNearDist: 3,
+  ancestorKNear: 0.85,
+  ancestorKFar: 0.75,
+  seedStabilityDays: 10,
+  seedDifficulty: 5,
+  descendantKCap: 0.3,
+  spotCheckFailures: 2,
+  remedialMinutes: [3, 5],
+  knowThisK: 0.85,
+  showEasierStep: 5,
+  reprobeEveryDays: [28, 42],
+  reprobeMinutes: 10,
+} as const;
+/** ALGORITHMS §0 / §26.2 jump-ahead challenge (`items` 10–15 → itemsMin/itemsMax); extra fields from §26.2's text. */
+export const JUMP_AHEAD = {
+  itemsMin: 10,
+  itemsMax: 15,
+  pass: 0.8,
+  probationDays: 14,
+  seedStabilityDays: 10,
+  cooldownDays: 7,
+  ancestorK: 0.75,
+  probationFailK: 0.3,
+  missedFrontierWeight: 1.5,
+  missedBoostDays: 14,
+} as const;
+/** ALGORITHMS §0 / §26.3 clean run (`items` 4–6 → itemsMin/itemsMax). */
+export const CLEAN_RUN = { seconds: 120, itemsMin: 4, itemsMax: 6, postponeDays: 2 } as const;
+/**
+ * ALGORITHMS §0 / §26.7 yes/no vocabulary test (`offerEveryDays` 28–35 → min/max). `modelWeight` and `minutes`
+ * are from §26.7's text; `rangeZ` sets the displayed estimate range (normal approximation, ≈ 95 %).
+ */
+export const YESNO_TEST = {
+  real: 48,
+  pseudo: 12,
+  offerEveryDaysMin: 28,
+  offerEveryDaysMax: 35,
+  maxFalseAlarm: 0.25,
+  priorK: 0.6,
+  modelWeight: 0.5,
+  minutes: 3,
+  rangeZ: 1.96,
+} as const;
