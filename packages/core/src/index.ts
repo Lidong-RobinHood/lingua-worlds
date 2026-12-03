@@ -41,3 +41,5 @@ export * from './engine/answerCheck';
 export * from './session/SeedSession';
 export * from './session/SeedRunner';
 export * from './profile/newProfile';
+export * from './session/Allocator';
+export * from './session/DeepSessionTemplate';
