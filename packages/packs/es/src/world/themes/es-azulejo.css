@@ -1,0 +1,30 @@
+/* es-azulejo (ADR-0014): whitewash and cobalt tiles, saffron accent, crisp square corners.
+   UI_SPEC §4.2 token set; §4.3 selector form. Own work (DESIGN_PROVENANCE.md). AA report: docs/worlds/AA-es-azulejo.md */
+[data-theme='es-azulejo'][data-mode='light'] {
+  --c-bg: #f5f8fc; --c-surface: #ffffff; --c-surface-2: #e6eef8; --c-text: #14213d; --c-text-muted: #485673;
+  --c-primary: #1d4e9e; --c-on-primary: #ffffff; --c-accent: #f2b632; --c-on-accent: #14213d;
+  --c-ok: #276843; --c-retry: #835412; --c-line: #d2ddec; --c-focus: #0d6584; --c-ornament: #3a76cf; --c-ornament-2: #f2b632;
+  --r-sm: 2px; --r-md: 6px; --r-lg: 10px; --r-pill: 999px; --bw: 1px;
+  --e-1: 0 1px 2px rgb(20 33 61 / 9%); --e-2: 0 3px 10px rgb(20 33 61 / 11%); --e-3: 0 10px 28px rgb(20 33 61 / 15%);
+  --frame-style: solid;
+  --font-display: 'Avenir Next', 'Segoe UI', 'Trebuchet MS', system-ui, sans-serif;
+  --font-text: system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans', sans-serif;
+  --font-script: var(--font-display); --font-ui: var(--font-text);
+  --lh-text: 1.6; --lh-heading: 1.2; --fs-body-min: 17px; --fs-reading: 1.15rem;
+  --ease-world: cubic-bezier(0.2, 0.9, 0.3, 1.1); --motion-energy: 1; --reward-style: tile;
+  --pattern-opacity: 0.6;
+  --pattern-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23dde7f4' stroke-width='1.5'%3E%3Crect x='0.75' y='0.75' width='54.5' height='54.5'/%3E%3Cpath d='M28 8l20 20-20 20L8 28z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: light;
+}
+[data-theme='es-azulejo'][data-mode='dark'] {
+  --c-bg: #0f1626; --c-surface: #172138; --c-surface-2: #1f2c48; --c-text: #eef3fb; --c-text-muted: #b0bdd4;
+  --c-primary: #8db4ff; --c-on-primary: #0b1530; --c-accent: #f5c451; --c-on-accent: #14213d;
+  --c-ok: #86d1a6; --c-retry: #e8b56a; --c-line: #33415f; --c-focus: #ffd27a; --c-ornament: #4d86e0; --c-ornament-2: #e0b040;
+  --e-1: 0 1px 2px rgb(0 0 0 / 30%); --e-2: 0 3px 10px rgb(0 0 0 / 35%); --e-3: 0 10px 28px rgb(0 0 0 / 45%);
+  --pattern-opacity: 0.5;
+  --pattern-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%231c2740' stroke-width='1.5'%3E%3Crect x='0.75' y='0.75' width='54.5' height='54.5'/%3E%3Cpath d='M28 8l20 20-20 20L8 28z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+/* world flavour: a tile border under h1 */
+[data-world='es'] .world-skin h1::after { content: ''; display: block; height: 8px; width: 96px; margin-top: var(--s-2);
+  background: repeating-linear-gradient(90deg, var(--c-ornament) 0 8px, var(--c-ornament-2) 8px 12px, var(--c-ornament) 12px 20px, transparent 20px 24px); }
