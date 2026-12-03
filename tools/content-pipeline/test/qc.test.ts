@@ -29,6 +29,16 @@ describe('QC checks', () => {
     expect(q3({ id: 'g', grammar: gram({}) }, [ctx('高いものの、買った。', false, [2, 5])])).toEqual([]);
     expect(q3({ id: 'g', grammar: gram({}) }, [ctx('高いけど、買った。', false, [2, 4])])[0]!.severity).toBe('warn');
   });
+  it('Q3: a gap that is a clause or a sentence is a blocker (≤ 30 chars, ≤ 5 words, ≤ 60 % of the sentence)', () => {
+    const g = gram({ form: 'passé récent' });
+    const t = "La banque centrale vient d'annoncer une baisse des taux, et les marchés vont sans doute réagir.";
+    expect(q3({ id: 'g', grammar: g }, [ctx(t, false, [19, 35])])).toEqual([]);
+    const long = q3({ id: 'g', grammar: g }, [ctx(t, false, [19, t.length - 1])]);
+    expect(long.map((f) => [f.check, f.severity])).toEqual([['Q3', 'blocker']]);
+    expect(q3({ id: 'g', grammar: g }, [ctx('Si vienes el domingo, trae el postre.', false, [0, 26])])[0]!.severity).toBe('blocker');
+    expect(q3({ id: 'g', grammar: g }, [ctx('Hoy llueve y hace viento mucho en la costa.', false, [0, 29])])[0]!.message).toMatch(/words/);
+    expect(q3({ id: 'g', grammar: g }, [ctx('Buenos días.', false, [0, 11])])[0]!.message).toMatch(/sentence/);
+  });
   it('formFragments splits alternatives and drops descriptions', () => {
     expect(formFragments('~に限って / ~に限り')).toEqual(['に限って', 'に限り']);
     expect(formFragments('~(さ)せられる')).toEqual(['せられる']);

@@ -61,7 +61,24 @@ export function formFragments(form: string): string[] {
 }
 
 /**
- * Q3 (minimal, before the pack inflection engines of M3): the target span is valid; lexemes appear by lemma
+ * Cloze gap caps (learner verification 2026-12-03): the target span is the form the unit teaches, never a clause or
+ * the whole sentence. Same caps as the packs' clozeGap tests: ≤ 30 characters, ≤ 5 space-separated words,
+ * ≤ 60 % of the sentence. Returns the broken caps, or '' when the gap is fine.
+ */
+export const GAP_MAX_CHARS = 30;
+export const GAP_MAX_WORDS = 5;
+export const GAP_MAX_SHARE = 0.6;
+export function gapTooLong(text: string, [s, e]: [number, number]): string {
+  const gap = text.slice(s, e);
+  const issues: string[] = [];
+  if ([...gap].length > GAP_MAX_CHARS) issues.push(`> ${GAP_MAX_CHARS} chars`);
+  if (gap.trim().split(/\s+/).length > GAP_MAX_WORDS) issues.push(`> ${GAP_MAX_WORDS} words`);
+  if ([...gap].length > GAP_MAX_SHARE * [...text].length) issues.push(`> ${GAP_MAX_SHARE * 100} % of the sentence`);
+  return issues.join(', ');
+}
+
+/**
+ * Q3 (minimal,before the pack inflection engines of M3): the target span is valid; lexemes appear by lemma
  * or stem; grammar forms with literal fragments (kana patterns) show a fragment prefix. Pattern misses are
  * warnings, invalid spans blockers.
  */
@@ -73,7 +90,9 @@ export function q3(unit: { id: string; grammar?: GrammarItem; lexeme?: LexemeIte
       out.push({ check: 'Q3', severity: 'blocker', unitId: unit.id, message: `context ${i + 1}: invalid targetSpan [${s}, ${e}]` });
       return;
     }
-    const fold = (x: string) => x.normalize('NFKC').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, "'");
+    const gapIssue = gapTooLong(c.text, c.targetSpan);
+    if (gapIssue) out.push({ check: 'Q3', severity: 'blocker', unitId: unit.id, message: `context ${i + 1}: cloze gap too long (${gapIssue}): "${c.text.slice(s, e)}"` });
+    const fold =(x: string) => x.normalize('NFKC').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, "'");
     const norm = fold(c.text);
     if (unit.lexeme) {
       const lemma = fold(unit.lexeme.lemma).replace(/^s'|^se /, '');
