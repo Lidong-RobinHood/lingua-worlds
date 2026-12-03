@@ -74,6 +74,7 @@ export const de: Record<MessageKey, string> = {
   'session.checkSure': 'Prüfen · sicher',
   'session.checkUnsure': 'Prüfen · nicht sicher',
   'session.keys': 'Enter = sicher · Umschalt+Enter = nicht sicher',
+  'session.explicitTip': 'Bitte wähle eine Zeit lang jedes Mal „sicher“ oder „nicht sicher“ (Enter, dann 1 = sicher, 2 = nicht sicher). So bleiben deine „sicher“-Antworten verlässlich.',
   'session.correct': 'Richtig',
   'session.answerWas': 'Antwort: {a}',
   'session.youWrote': 'Du hast „{x}“ geschrieben – hier heißt es „{y}“.',

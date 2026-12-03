@@ -29,10 +29,19 @@ export function Sentence({ pack, task, reveal }: { pack: LanguagePack; task: Rec
   );
 }
 
-export function RecallCard({ pack, task, onSubmit, disabled }: { pack: LanguagePack; task: RecallTask; disabled: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void }) {
+/** `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged). */
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void }) {
   const { t } = useI18n();
   const [value, setValue] = useState('');
   const ref = useRef<HTMLInputElement>(null);
+  const sureRef = useRef<HTMLButtonElement>(null);
+  const onChoiceKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!explicit || e.target === ref.current) return;
+    if (e.key === '1' || e.key === '2') {
+      e.preventDefault();
+      submit(e.key === '1' ? 'sure' : 'unsure');
+    }
+  };
   useEffect(() => {
     setValue('');
     ref.current?.focus();
@@ -43,6 +52,14 @@ export function RecallCard({ pack, task, onSubmit, disabled }: { pack: LanguageP
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
     // Japanese and Chinese IMEs confirm with Enter: never treat that as a submit (CLAUDE.md known traps).
     if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+    if (explicit) {
+      // Enter only leaves the field; the choice is made with 1 / 2 (or the buttons).
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sureRef.current?.focus();
+      }
+      return;
+    }
     if (e.key === 'Enter') {
       e.preventDefault();
       submit(e.shiftKey ? 'unsure' : 'sure');
@@ -76,15 +93,15 @@ export function RecallCard({ pack, task, onSubmit, disabled }: { pack: LanguageP
         onKeyDown={onKey}
         disabled={disabled}
       />
-      <div className="row">
-        <button type="button" className="btn btn-primary btn-study" onClick={() => submit('sure')} disabled={disabled || !value.trim()}>
+      <div className="row" onKeyDown={onChoiceKey}>
+        <button ref={sureRef} type="button" className="btn btn-primary btn-study" onClick={() => submit('sure')} disabled={disabled || !value.trim()}>
           {t('session.checkSure')}
         </button>
         <button type="button" className="btn btn-study" onClick={() => submit('unsure')} disabled={disabled || !value.trim()}>
           {t('session.checkUnsure')}
         </button>
       </div>
-      <p className="muted small">{t('session.keys')}</p>
+      {explicit ? <p className="muted small" data-testid="explicit-tip">{t('session.explicitTip')}</p> : <p className="muted small">{t('session.keys')}</p>}
     </div>
   );
 }

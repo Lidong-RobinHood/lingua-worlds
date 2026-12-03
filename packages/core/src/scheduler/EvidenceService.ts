@@ -8,6 +8,7 @@ import {
   RT_MIN_SAMPLES,
 } from '../config/defaults';
 import type { Confidence, EvidenceKind, FacetCode, Mode, PickerContext, Rating, SpokenRoute, TaskFormat } from '../model/enums';
+import type { ReviewEvent } from '../model/events';
 
 export interface Grade {
   kind: EvidenceKind;
@@ -153,4 +154,19 @@ export class OverconfidenceTracker {
   toJSON(): { window: boolean[]; explicitRemaining: number } {
     return { window: [...this.window], explicitRemaining: this.explicitRemaining };
   }
+}
+
+const CALIBRATED_KINDS = new Set(['review', 'audit', 'transfer']);
+
+/** §3.4 calibration rebuilt from review events (any languages), oldest first; voided events are skipped. */
+export function overconfidenceFrom(events: readonly ReviewEvent[]): OverconfidenceTracker {
+  const voided = new Set(events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
+  const t = new OverconfidenceTracker();
+  for (const e of [...events].sort((a, b) => a.ts - b.ts || (a.id < b.id ? -1 : 1))) {
+    if (e.voidsEventId || voided.has(e.id) || !CALIBRATED_KINDS.has(e.kind) || e.correct === undefined) continue;
+    const wasExplicit = t.explicitRequired();
+    if (wasExplicit) t.recordAnswer();
+    if (e.confidence === 'sure') t.recordSure(e.correct);
+  }
+  return t;
 }

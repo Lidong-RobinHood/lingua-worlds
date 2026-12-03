@@ -73,6 +73,7 @@ export const en = {
   'session.checkSure': 'Check · sure',
   'session.checkUnsure': 'Check · not sure',
   'session.keys': 'Enter = sure · Shift+Enter = not sure',
+  'session.explicitTip': 'For a while, please choose sure or not sure each time (Enter, then 1 = sure, 2 = not sure). It keeps your "sure" answers trustworthy.',
   'session.correct': 'Right',
   'session.answerWas': 'Answer: {a}',
   'session.youWrote': 'You wrote “{x}” — here it is “{y}”.',

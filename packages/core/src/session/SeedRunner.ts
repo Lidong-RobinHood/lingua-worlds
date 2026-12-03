@@ -11,6 +11,7 @@ import { ENGINE_PARAMS_VERSION } from '../config/defaults';
 import { normaliseGloss } from '../engine/answerCheck';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
+import { overconfidenceFrom } from '../scheduler/EvidenceService';
 import {
   buildRecallTask,
   entryFacet,
@@ -108,7 +109,7 @@ export class SeedRunner {
   }
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[] }): Promise<{ steps: SessionStep[]; estSec: number }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[] }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -128,7 +129,7 @@ export class SeedRunner {
       const t = await this.taskFor(repo, args.profileId, u, entryFacet(u), args.supportLangs, rng);
       if (t) steps.push({ task: t, intro: u });
     }
-    return { steps, estSec: plan.estSec };
+    return { steps, estSec: plan.estSec, explicitConfidence: await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]) };
   }
 
   private async taskFor(repo: LangRepo, profileId: string, u: SeedUnit, facet: FacetCode, supportLangs: string[], rng: Rng): Promise<RecallTask | undefined> {
@@ -232,8 +233,14 @@ export class SeedRunner {
   }
 
   private async unitOf(repo: LangRepo, unitId: string): Promise<SeedUnit | undefined> {
-    const row = (await repo.listUnits()).find((r) => r.id === unitId);
+    const row = await repo.getUnit(unitId);
     return row ? seedUnitOf(row) : undefined;
+  }
+
+  /** §3.4: explicit sure/unsure choice required (rolling calibration over the learner's study languages). */
+  async explicitConfidence(profileId: string, langs: string[]): Promise<boolean> {
+    const events = (await Promise.all(langs.map(async (l) => (await this.repos.lang(l)).listEvents(profileId)))).flat();
+    return overconfidenceFrom(events).explicitRequired();
   }
 
   async finish(row: Omit<SessionRow, 'engineParamsVersion'>): Promise<void> {

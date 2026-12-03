@@ -74,6 +74,7 @@ export const zh: Record<MessageKey, string> = {
   'session.checkSure': '检查 · 确定',
   'session.checkUnsure': '检查 · 不确定',
   'session.keys': 'Enter = 确定 · Shift+Enter = 不确定',
+  'session.explicitTip': '接下来一段时间，请每次选择“确定”或“不确定”（按 Enter，然后 1 = 确定，2 = 不确定）。这样你的“确定”回答更可靠。',
   'session.correct': '答对了',
   'session.answerWas': '答案：{a}',
   'session.youWrote': '你写的是“{x}”——这里应该是“{y}”。',

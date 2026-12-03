@@ -30,6 +30,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [result, setResult] = useState<SubmitResult | undefined>();
   const [overridden, setOverridden] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [explicit, setExplicit] = useState(false);
   const [stats, setStats] = useState({ retrievals: 0, fresh: 0 });
   const shownAt = useRef(0);
 
@@ -40,8 +41,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   useEffect(() => {
     if (!profile || !pl) return;
     let live = true;
-    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs }).then((p) => {
+    const calibrationLangs = langs.filter((l) => l.role === 'study').map((l) => l.lang);
+    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs }).then((p) => {
       if (!live) return;
+      setExplicit(p.explicitConfidence);
       setSteps(p.steps);
       setI(0);
       void enter(p.steps, 0);
@@ -183,7 +186,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <Screen title={progress} back={close}>
         {situation}
-        <RecallCard pack={pack} task={step.task} onSubmit={(a, c) => void submit(a, c)} disabled={busy} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c) => void submit(a, c)} disabled={busy} />
         {footer}
       </Screen>
     );
