@@ -82,6 +82,7 @@ export * from './reader/ReaderText';
 export * from './reader/Lookup';
 export * from './reader/Dictation';
 export * from './reader/ReaderService';
+export * from './reader/levels';
 // M6: fun and culture wiring (ADR-0041)
 export * from './fun/FunWiring';
 export * from './fun/FunService';

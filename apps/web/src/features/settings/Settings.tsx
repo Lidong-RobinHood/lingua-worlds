@@ -5,7 +5,7 @@ import type { RequestLogRow } from '@lw/core';
 import { Pills, Screen } from '../../ui/components/Screen';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
-import { useNav } from '../../state/router';
+import { parsePath, useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { RestoreBackup } from './RestoreBackup';
 import { Appearance } from './Appearance';
@@ -28,6 +28,8 @@ export function Settings() {
   const [update, setUpdate] = useState(false);
   const [evening, setEvening] = useState(true);
   const [pieces, setPieces] = useState(true);
+  /** Back returns where Settings was opened from: Me (the Progress tab) or Today */
+  const backTo = parsePath(nav.path).query.from === 'me' ? '/progress' : '/';
 
   useEffect(() => {
     void s.persistence.persisted().then(setPersisted);
@@ -63,7 +65,7 @@ export function Settings() {
   }
 
   return (
-    <Screen title={t('settings.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+    <Screen title={t('settings.title')} back={{ label: t('common.back'), onClick: () => nav.go(backTo) }}>
       {msg && <p role="status">{msg}</p>}
       {update && (
         <div className="card row">
