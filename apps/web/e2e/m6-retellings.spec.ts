@@ -9,8 +9,8 @@ import { axe } from './aiHelpers';
 
 const CASES = [
   { lang: 'es', level: 'beginner', bcp: 'es', id: 'es.pd.lechera.a2', title: 'La lechera', credit: /Retelling inspired by “La lechera” by Félix María de Samaniego/ },
-  { lang: 'fr', level: 'B1', bcp: 'fr', id: 'fr.pd.corbeau-renard.b1', title: 'Le Corbeau et le Renard', credit: /Retelling inspired by “Le Corbeau et le Renard” by Jean de La Fontaine/ },
-  { lang: 'ja', level: 'N2 (≈ B1–B2)', bcp: 'ja', id: 'ja.pd.momotaro.n5', title: '桃太郎', credit: /Retelling inspired by “桃太郎”/ },
+  { lang: 'fr', level: 'B1', bcp: 'fr', id: 'fr.pd.chevre-seguin.b2', title: 'La Chèvre de M. Seguin', credit: /Retelling inspired by “La Chèvre de M. Seguin” by Alphonse Daudet/ },
+  { lang: 'ja', level: 'N2 (≈ B1–B2)', bcp: 'ja', id: 'ja.pd.kaguya.n2', title: 'かぐや姫', credit: /Retelling inspired by “竹取物語”/ },
 ] as const;
 
 for (const c of CASES) {
