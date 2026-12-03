@@ -41,6 +41,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | `#/exam/:lang` | Mock-Exam room (§3.15) |
 | `#/settings/:section` | Settings (§3.16) |
 | `#/about` | About, credits, licences, provenance (§3.17) |
+| `#/library/:lang`, `#/library/:lang/grammar/:id`, `#/library/:lang/word/:id` | Library: grammar, vocabulary, can-dos by level (§3.17a) |
 
 ---
 
@@ -179,6 +180,20 @@ Sections: Profile & languages (repertoire, support languages, packs with **study
 
 ### 3.17 About
 App version, pack versions, provenance summary per pack ("AI-assisted, reviewed: 12 %; AI-drafted, unreviewed: 88 %"), the content ceiling per pack ("≈ B2 now"), CREDITS and NOTICE rendered, JMdict/EDRDG and other required attributions, VOICEVOX character credits, licence texts, DESIGN_PROVENANCE link.
+
+
+### 3.17a Library (ADR-0049 Proposed)
+A dictionary of the pack's curriculum, joined with the learner's own evidence. It is a top-level screen (a bottom tab in the app shell); detail pages have Back. Generic: everything comes from the pack's `library` capability, and nothing in the UI names a language or a level.
+- **Index** (`#/library/:lang?tab=&level=&q=&group=`; the filters stay in the URL, so Back from a detail page keeps them): language pills (enabled packs that have a library), a segmented **Grammar | Vocabulary | Can-do** switch, a search box (form, word, reading, example, meaning in any support language; accents folded, other scripts kept), and **level chips** with the pack's own labels plus the manifest's `≈ CEFR` when it differs ("N2 ≈ B1–B2"). One bar per level (or one for the chosen level) shows real counts only: "12 of 40 learning · 3 mastered", needs-refresh and in-course counts beside it. Searching covers every level.
+- **Grammar list**: by level, then cluster; each card shows the form, a short meaning in the first support language that has one, and a status badge. A chevron opens the example inline.
+- **Vocabulary list**: by frequency band (labelled as an estimate) or by topic; each card shows the lemma (pack typography, `lang` set), the reading if the pack has one, the meaning, the status, and ▶ (a practice-sentence clip) when the build has one.
+- **Can-do**: the curriculum's can-do statements by level and skill (reference only; nothing is tested here).
+- **Status words** (from the §8.4 fold, same as Progress): *not in your course yet* (not a pack unit), *new*, *learning*, *mastered*, *needs refresh*. Each has a badge with an icon and a text, never colour alone, never red. Detail pages explain the status in plain words, using the real mastery rule.
+- **Grammar detail**: form and meaning, the curriculum example (TL `lang`) with its translation, up to 3 of the unit's **practice** contexts (never held-out ones) with ▶ when a clip exists, "watch out" (common error), "compare", "often confused with", **Builds on** / **Leads to** links, related can-dos, the status card, the "AI-drafted, not yet reviewed" note, and **one primary action**: *Practise now* (a normal session; the note says extra practice does not count as mastery by itself). For a unit not met yet, a secondary link offers the jump-ahead challenge (§3.4b) for its level band when one is open.
+- **Word detail**: lemma, reading, meaning, badges (false friend for one of your languages, reading/listening only, register), band and topic, practice sentences, status, and one primary action: *Practise now* for course words, or *Capture to my words* (to the capture inbox, §3.10) for words not in the course.
+- **How we track this**: a fold-out with spaced repetition (FSRS) and the honest-mastery rule in plain words; no other numbers.
+- **Motion**: content fades and slides in with a short stagger, chips pop, the section switch slides, level bars fill, cards expand, and a skeleton shows while loading. Everything uses the duration tokens; reduced motion (OS or `data-motion`), calm and focus modes switch the motion and decoration off.
+- **Loading**: the data, strings and styles load with the route (§10); only the "Library · {lang}" link (Home, Progress) is in the start-up bundle.
 
 ---
 
