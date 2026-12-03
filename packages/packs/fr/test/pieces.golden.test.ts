@@ -31,7 +31,7 @@ describe('fr word pieces (ADR-0047)', () => {
   });
   it('golden: elision and accents stay inside their pieces', () => {
     expect(buildPieces({ answer: 'je lui réponds', pool: [], rng: seededRng(1), n: 0 })).toMatchObject({ answer: ['je', 'lui', 'réponds'], join: ' ' });
-    expect(buildPieces({ answer: "J'ai", pool: [], rng: seededRng(1), n: 0 }).answer).toEqual(['J', "'", 'a', 'i']);
-    expect(buildPieces({ answer: 'après-midi', pool: [], rng: seededRng(1), n: 0 }).answer).toEqual(['ap', 'rè', 's-', 'mi', 'di']);
+    expect(buildPieces({ answer: "J'ai", pool: [], rng: seededRng(1), n: 0 }).answer).toEqual(["J'", 'ai']);
+    expect(buildPieces({ answer: 'après-midi', pool: [], rng: seededRng(1), n: 0 }).answer).toEqual(['après', '-midi']);
   });
 });

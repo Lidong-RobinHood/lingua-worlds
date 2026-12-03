@@ -23,3 +23,4 @@ The owner wants learning to feel less hard: "whenever I learn it, I can write it
 - **Level estimate:** a correct pieces answer updates θ with the multiple-choice guess rate (a pieces answer is partly recognition), so easy pieces answers do not push new items too hard.
 - **Not offered** on audits, clean runs and pretests (they measure unaided recall). Meaning-recall answers get support-language pieces so new words can use the easier step too.
 
+- **Cuts inside a word:** a one-word answer with hyphens or apostrophes is cut there first ("Envoie-le-moi" → Envoie / -le / -moi, "l'homme" → l' / homme), so pieces are meaningful parts, never fragments like "-mo" (found in the learner review).

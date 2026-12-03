@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackStorySeason } from '@lw/core';
-import type { PackPdText } from '@lw/core';
+import type { PackGlossary, PackPdText } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
@@ -45,6 +45,8 @@ export const pack: LanguagePack = {
   // §3 pdTexts (CONTENT_PIPELINE §6.2, ADR-0050 Proposed): own-words graded retellings of public-domain works, on demand
   // (sentences are joined with a space; provenance in content/pd/PROVENANCE.md)
   pdTexts: { sentenceSeparator: ' ', load: async () => (await import('../content/pd/retellings.json')).default as PackPdText[] },
+  // ADR-0051 (Proposed): reader tap-lookup glossary (curriculum lexicon + AI-drafted glosses of the reader texts), on demand
+  glossary: { load: async () => (await import('../content/lookup/glossary.json')).default as PackGlossary },
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */

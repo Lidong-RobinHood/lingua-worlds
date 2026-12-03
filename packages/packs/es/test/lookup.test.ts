@@ -24,6 +24,8 @@ describe('es lemma candidates (golden)', () => {
     ['dámelo', 'dar'],
     ['casita', 'casa'],
   ])('%s → includes %s', (form, lemma) => expect(lemmaCandidates(form)).toContain(lemma));
+  // a verb ending never leaves an empty stem (es ↛ ir, ADR-0051 audit)
+  it.each([['es', 'ir']])('%s → never %s', (form, lemma) => expect(lemmaCandidates(form)).not.toContain(lemma));
   it('always offers the surface itself first, lower-cased', () => expect(lemmaCandidates('Agua')[0]).toBe('agua'));
 });
 

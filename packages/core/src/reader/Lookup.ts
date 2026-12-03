@@ -1,8 +1,10 @@
 // UI_SPEC §3.5 tap-lookup (M3) and the lemma counts the coverage badge needs (ALGORITHMS §7).
-// Order (ADR-0042): the pack's own unit glosses (longest unit form covering the tap, then the pack's lemma
-// candidates), then a licensed pack dictionary if one ships, else "not in your units yet" — never an invented gloss.
+// Order (ADR-0042, ADR-0051): the pack's own unit glosses (longest unit form covering the tap, then the token lemma
+// and the pack's lemma candidates), then the pack glossary (own data), then a licensed pack dictionary if one ships,
+// else "not in the word list yet" — never an invented gloss.
 import type { ContentUnitRow } from '../model/rows';
-import type { Dictionary, DictionaryEntry, WordSegment } from '../ports/pack';
+import type { Dictionary, DictionaryEntry, PackGlossaryEntry, WordSegment } from '../ports/pack';
+import type { GlossaryIndex } from './Glossary';
 
 export interface LexEntry {
   unitId: string;
@@ -24,6 +26,7 @@ export interface Lexicon {
 export interface LookupOpts {
   fold(s: string): string;
   lemmaCandidates?(surface: string): string[];
+  glossary?: GlossaryIndex;
   dictionary?: Dictionary;
 }
 
@@ -32,7 +35,12 @@ export interface LookupHit {
   end: number;
   surface: string;
   entries: LexEntry[];
-  via: 'unit' | 'deinflect' | 'dictionary' | 'none';
+  via: 'unit' | 'deinflect' | 'glossary' | 'dictionary' | 'none';
+  /** Reading of the tapped word's lemma from the build-time tokens (shown even when nothing else is found). */
+  reading?: string;
+  gloss?: PackGlossaryEntry[];
+  /** The glossary entry was found only through a pack lemma-candidate guess (shown as "possible base form"). */
+  guessed?: boolean;
   dict?: DictionaryEntry[];
 }
 
@@ -75,10 +83,13 @@ function unitMatch(text: string, segs: readonly WordSegment[], i: number, j: num
   return lx.byHead.get(key(fold, text.slice(segs[i]!.start, segs[j]!.end)));
 }
 
-function viaCandidates(surface: string, lx: Lexicon, o: LookupOpts): LexEntry[] {
+/** The token lemma (build-time tokens) first, then the pack's lemma candidates for the surface. */
+const candidatesOf = (seg: WordSegment, o: LookupOpts) => [...(seg.lemma ? [seg.lemma] : []), ...(o.lemmaCandidates?.(seg.text) ?? [])];
+
+function viaCandidates(seg: WordSegment, lx: Lexicon, o: LookupOpts): LexEntry[] {
   const seen = new Set<string>();
   const out: LexEntry[] = [];
-  for (const c of o.lemmaCandidates?.(surface) ?? []) {
+  for (const c of candidatesOf(seg, o)) {
     for (const e of lx.byHead.get(key(o.fold, c)) ?? []) {
       if (seen.has(e.unitId)) continue;
       seen.add(e.unitId);
@@ -103,11 +114,16 @@ export function lookupAt(text: string, segs: readonly WordSegment[], k: number, 
     const end = segs[best.j]!.end;
     return { start, end, surface: text.slice(start, end), entries: best.entries, via: 'unit' };
   }
-  const base = { start: seg.start, end: seg.end, surface: seg.text };
-  const cand = viaCandidates(seg.text, lx, o);
+  const base = { start: seg.start, end: seg.end, surface: seg.text, ...(seg.reading ? { reading: seg.reading } : {}) };
+  const cand = viaCandidates(seg, lx, o);
   if (cand.length) return { ...base, entries: cand, via: 'deinflect' };
+  // the surface or token lemma first; a lemma-candidate guess is marked so the sheet can say "possible base form"
+  const direct = o.glossary?.find([seg.text, seg.lemma], seg.reading) ?? [];
+  if (direct.length) return { ...base, entries: [], via: 'glossary', gloss: direct };
+  const guessed = o.glossary?.find(o.lemmaCandidates?.(seg.text) ?? [], seg.reading) ?? [];
+  if (guessed.length) return { ...base, entries: [], via: 'glossary', gloss: guessed, guessed: true };
   if (o.dictionary) {
-    const forms = [seg.text, key(o.fold, seg.text), ...(o.lemmaCandidates?.(seg.text) ?? [])];
+    const forms = [seg.text, key(o.fold, seg.text), ...candidatesOf(seg, o)];
     for (const f of forms) {
       const d = o.dictionary.lookup(f);
       if (d.length) return { ...base, entries: [], via: 'dictionary', dict: d };
@@ -134,7 +150,7 @@ export function textLemmaCounts(text: string, segs: readonly WordSegment[], lx: 
       i = hit.j + 1;
       continue;
     }
-    const cand = viaCandidates(segs[i]!.text, lx, o);
+    const cand = viaCandidates(segs[i]!, lx, o);
     add(cand.length ? cand[0]!.lemmaKey : `~${key(o.fold, segs[i]!.text)}`);
     i++;
   }

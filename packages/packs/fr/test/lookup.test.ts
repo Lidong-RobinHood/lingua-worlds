@@ -17,6 +17,11 @@ describe('fr lemma candidates (golden)', () => {
     ['journaux', 'journal'],
     ['créatives', 'créatif'],
   ])('%s → includes %s', (form, lemma) => expect(lemmaCandidates(form)).toContain(lemma));
+  // a verb ending never leaves a one-letter stem (mais ↛ mer, ADR-0051 audit)
+  it.each([
+    ['mais', 'mer'],
+    ['mes', 'mer'],
+  ])('%s → never %s', (form, lemma) => expect(lemmaCandidates(form)).not.toContain(lemma));
 });
 
 describe('fr closed class', () => {
@@ -30,7 +35,9 @@ describe('fr tap-lookup over the seed lexicon', () => {
     const text = "Nous attendons l'échéance et les devis des fournisseurs.";
     const segs = segmentsOf(pack, text);
     const at = (w: string) => lookupAt(text, segs, segs.findIndex((s) => s.text === w), lx, { fold: foldOf(pack), lemmaCandidates });
-    expect(at("l'échéance")).toMatchObject({ via: 'deinflect', entries: [{ unitId: 'fr.lexeme.échéance' }] });
+    // the rule segmenter splits elision (ADR-0051): "l'" and "échéance" are separate taps
+    expect(segs.map((s) => s.text)).toContain("l'");
+    expect(at('échéance')).toMatchObject({ via: 'unit', entries: [{ unitId: 'fr.lexeme.échéance' }] });
     expect(at('fournisseurs').entries[0]!.ipa).toBeTruthy();
   });
 });

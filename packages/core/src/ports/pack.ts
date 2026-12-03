@@ -43,6 +43,30 @@ export interface WordSegment {
   text: string;
   start: number;
   end: number;
+  /** Dictionary form from the pack's build-time tokens (ADR-0051), when it differs from `text`. */
+  lemma?: string;
+  /** Reading of the lemma from the build-time tokens (e.g. kana), never from an LLM (§3.1). */
+  reading?: string;
+}
+
+/**
+ * LANGUAGE_PACK_SPEC §3.1 build-time tokens of one of the pack's own texts (ADR-0051): tap words in text order as
+ * `[surface, lemma ("" or absent = surface), reading?]`; punctuation is left out. Keyed by text or sentence id.
+ */
+export type PreToken = [string, string?, string?];
+
+/** One entry of the pack glossary (ADR-0051): headword, optional reading, glosses per support language. */
+export interface PackGlossaryEntry {
+  h: string;
+  r?: string;
+  g: Record<string, string>;
+  /** `curriculum`: the pack's curriculum lexicon; `drafted`: glossed for the pack's reader texts (AI-drafted). */
+  src: 'curriculum' | 'drafted';
+}
+/** Pack glossary for tap-lookup after the learner's units (ADR-0051): entries + surface form → entry indexes. */
+export interface PackGlossary {
+  entries: PackGlossaryEntry[];
+  forms: Record<string, number[]>;
 }
 
 /** LANGUAGE_PACK_SPEC §3.7 inline reading aid on a display text (ruby, IPA, liaison mark …). */
@@ -210,6 +234,10 @@ export interface LanguagePack {
   pdTexts?: { sentenceSeparator: string; load(): Promise<PackPdText[]> };
   /** UI_SPEC §3.17a Library (ADR-0049 Proposed): build-time trimmed curriculum reference, loaded on demand (not bundled up front). */
   library?: { load(): Promise<PackLibrary> };
+  /** ADR-0051 (Proposed): own-data glossary for reader tap-lookup (curriculum lexicon + AI-drafted glosses), on demand. */
+  glossary?: { load(): Promise<PackGlossary> };
+  /** ADR-0051 / §3.1: build-time tokens of the pack's reader texts (by text or sentence id), on demand. */
+  tokens?: { load(): Promise<Record<string, PreToken[]>> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */

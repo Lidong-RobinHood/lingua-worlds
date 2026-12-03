@@ -22,6 +22,15 @@ describe('fr calendar golden dates', () => {
   ])('%s in %i = %s', (id, year, date) => {
     expect(at(id, year)).toBe(date);
   });
+  it('early December is not empty: Saint-Nicolas, Fête des Lumières and the Christmas markets', () => {
+    const ids = (day: string) => activeEvents(cal.events, day, 'FR', cal.tables).map((a) => a.event.id);
+    expect(ids('2026-12-03')).toEqual(expect.arrayContaining(['fr.cal.saintnicolas', 'fr.cal.lumieres', 'fr.cal.marchesnoel']));
+    expect(ids('2026-11-26')).toContain('fr.cal.marchesnoel');
+    expect(ids('2026-12-20')).toEqual(expect.arrayContaining(['fr.cal.marchesnoel', 'fr.cal.noel']));
+    expect(ids('2026-12-27')).not.toContain('fr.cal.marchesnoel');
+    expect(at('fr.cal.saintnicolas', 2027)).toBe('2027-12-06');
+    expect(at('fr.cal.lumieres', 2027)).toBe('2027-12-08');
+  });
   it('the Chandeleur is in the window in late January; events are complete', () => {
     expect(activeEvents(cal.events, '2027-01-28', 'FR', cal.tables).map((a) => a.event.id)).toContain('fr.cal.chandeleur');
     expect(cal.events.length).toBeGreaterThanOrEqual(10);

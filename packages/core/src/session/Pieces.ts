@@ -67,8 +67,17 @@ export function graphemes(text: string): string[] {
   return out;
 }
 
-/** Chunks of graphemes: single graphemes for short words, else ~PIECES_CHUNK.size, at most maxChunks chunks. */
+/** Cut points inside a token: after an apostrophe (it stays with the left part), before a hyphen (it starts the right part). */
+const INNER_CUT = /(?<=['’])|(?=-)/u;
+
+/**
+ * Pieces of one token. A token with hyphens or apostrophes is cut there first and the parts are the pieces
+ * ("Envoie-le-moi" → Envoie / -le / -moi), so no meaningless fragments like "-mo". Otherwise chunks of graphemes:
+ * single graphemes for short words, else ~PIECES_CHUNK.size, at most maxChunks chunks.
+ */
 export function chunkWord(word: string): string[] {
+  const parts = word.split(INNER_CUT).filter(Boolean);
+  if (parts.length >= 2 && parts.length <= PIECES_CHUNK.maxChunks && parts.every((p) => /[\p{L}\p{N}]/u.test(p))) return parts;
   const g = graphemes(word);
   const size = g.length <= PIECES_CHUNK.singleUpTo ? 1 : Math.max(PIECES_CHUNK.size, Math.ceil(g.length / PIECES_CHUNK.maxChunks));
   const out: string[] = [];
@@ -80,7 +89,7 @@ export function chunkWord(word: string): string[] {
  * Word pieces that cover the whole text, so joining them gives the text back. The text between two segments is cut
  * at its last space: what comes before stays on the previous word (",", "、"), what follows goes to the next ("¿").
  */
-function coverPieces(text: string, segs: readonly Pick<WordSegment, 'start' | 'end'>[]): string[] {
+function coverPieces(text: string, segs: readonly Pick<WordSegment, 'start' | 'end'>[], spacedOnly = false): string[] {
   if (segs.length === 0) return [];
   const sorted = [...segs].sort((a, b) => a.start - b.start);
   const cuts = [0];
@@ -88,6 +97,8 @@ function coverPieces(text: string, segs: readonly Pick<WordSegment, 'start' | 'e
     const gapStart = sorted[k - 1]!.end;
     const gap = text.slice(gapStart, sorted[k]!.start);
     const ws = gap.search(/\s\S*$/);
+    // pieces joined by a space are cut only at a space (a segmenter that splits l'eau or dis-moi keeps them whole)
+    if (spacedOnly && ws < 0) continue;
     cuts.push(ws >= 0 ? gapStart + ws : sorted[k]!.start);
   }
   cuts.push(text.length);
@@ -102,7 +113,7 @@ export function splitAnswer(answer: string, tokenize?: (text: string) => WordSeg
   const text = answer.trim();
   const spaced = /\s/.test(text);
   const segs = tokenize ? tokenize(text) : spaced ? tapSegments(text) : [];
-  const words = coverPieces(text, segs);
+  const words = coverPieces(text, segs, spaced);
   if (words.length >= 2) return { pieces: words, join: spaced ? ' ' : '' };
   return { pieces: text ? chunkWord(text.replace(/\s+/g, '')) : [], join: '' };
 }

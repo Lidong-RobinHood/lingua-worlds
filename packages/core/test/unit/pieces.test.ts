@@ -30,6 +30,13 @@ describe('splitAnswer', () => {
     expect(chunkWord('canción')).toEqual(['ca', 'nc', 'ió', 'n']);
     expect(chunkWord('abcdefghijklmnopqrstuvwxyz').length).toBeLessThanOrEqual(6);
   });
+  it('hyphens and apostrophes cut first: the parts are the pieces (no "-mo" fragments)', () => {
+    expect(chunkWord('Envoie-le-moi')).toEqual(['Envoie', '-le', '-moi']);
+    expect(chunkWord("l'homme")).toEqual(["l'", 'homme']);
+    expect(chunkWord('aujourd’hui')).toEqual(['aujourd’', 'hui']);
+    expect(splitAnswer('dímelo-tú')).toEqual({ pieces: ['dímelo', '-tú'], join: '' });
+    expect(chunkWord('-le')).toEqual(['-', 'l', 'e']);
+  });
   it('unspaced text without a pack segmenter → chunks; with one → its segments', () => {
     expect(splitAnswer('abcdef').join).toBe('');
     const seg = (t: string): WordSegment[] => [
@@ -37,6 +44,14 @@ describe('splitAnswer', () => {
       { text: t.slice(2), start: 2, end: t.length },
     ];
     expect(splitAnswer('abcdef', seg)).toEqual({ pieces: ['ab', 'cdef'], join: '' });
+  });
+  it('spaced text with a segmenter that splits inside a word (elision) keeps space-joined pieces whole', () => {
+    const seg = (): WordSegment[] => [
+      { text: "l'", start: 0, end: 2 },
+      { text: 'eau', start: 2, end: 5 },
+      { text: 'froide', start: 6, end: 12 },
+    ];
+    expect(splitAnswer("l'eau froide", seg)).toEqual({ pieces: ["l'eau", 'froide'], join: ' ' });
   });
 });
 

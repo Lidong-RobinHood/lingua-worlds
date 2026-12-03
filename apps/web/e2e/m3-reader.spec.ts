@@ -57,6 +57,10 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await expect(sheet).toHaveAttribute('data-via', 'none');
   await expect(sheet.getByText(/Not in the word list of this language yet/)).toBeVisible();
   await expect(sheet.getByTestId('lookup-gloss')).toHaveCount(0);
+  // ADR-0051: instead of a silent no-op, the sheet shows what the whole sentence means
+  await expect(sheet.getByTestId('lookup-sentence')).toContainText('The whole sentence:');
+  await expect(sheet.getByTestId('lookup-sentence').locator('span')).toHaveAttribute('lang', 'en');
+  await axe(page);
   await sheet.getByRole('button', { name: '+ Keep in inbox' }).click();
   await expect(sheet.getByText('In your word inbox.')).toBeVisible();
 
