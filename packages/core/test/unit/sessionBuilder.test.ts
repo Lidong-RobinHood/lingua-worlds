@@ -36,6 +36,13 @@ describe('buildScreenPlan (§9.3–§9.5)', () => {
     expect(p.items.some((i) => i.kind === 'new')).toBe(false);
     expect(Math.abs(planSeconds(p) - 120)).toBeLessThanOrEqual(12);
   });
+  it('2-min plan already at the 8-item cap with no production in the queue: the echo replaces the last item (never 9)', () => {
+    const p = buildScreenPlan(input({ reviews: Array.from({ length: 12 }, (_, i) => step(`u${i}`, 'R')) }));
+    const core = p.items.filter((i) => i.kind === 'review' || i.kind === 'new' || i.kind === 'echo');
+    expect(core.length).toBeLessThanOrEqual(8);
+    expect(core.some((i) => i.kind === 'echo')).toBe(true);
+    expect(p.floor.slots.output).toBe('echo');
+  });
   it('2-min recognition queue → up to 8 items', () => {
     const p = buildScreenPlan(input({ reviews: Array.from({ length: 12 }, (_, i) => step(`u${i}`, 'R')) }));
     expect(p.items.filter((i) => i.kind === 'review').length).toBeLessThanOrEqual(8);

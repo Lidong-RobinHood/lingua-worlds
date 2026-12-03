@@ -16,7 +16,7 @@ const DETERMINISM = [
 ];
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', 'spike/**', 'docs/**', '**/coverage/**', '**/playwright-report/**', '**/test-results/**', 'tools/content-pipeline/py/**'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', 'spike/**', '.claude/**', 'docs/**', '**/coverage/**', '**/playwright-report/**', '**/test-results/**', 'tools/content-pipeline/py/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -37,5 +37,7 @@ export default tseslint.config(
     rules: { 'no-restricted-globals': ['error', ...BROWSER_GLOBALS] },
   },
   { files: ['packages/providers/src/**/*.ts', 'apps/web/src/app/bootstrap.ts'], languageOptions: { globals: globals.browser } },
+  // UI_SPEC §4.1 pre-paint script: a classic script outside the bundle (like bootstrap.ts, it may touch the DOM)
+  { files: ['apps/web/public/boot-world.js'], languageOptions: { globals: globals.browser, sourceType: 'script' } },
   { files: ['**/test/**', '**/*.test.ts', '**/*.test.tsx', 'apps/web/e2e/**'], rules: { 'no-restricted-syntax': 'off' } },
 );

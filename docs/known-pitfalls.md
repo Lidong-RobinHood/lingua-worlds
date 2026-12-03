@@ -27,3 +27,21 @@ With `enable_fuzz: true`, a property test produced `scheduled_days` 367 although
 
 ## Playwright WebKit: reload while offline fails (found 3 Dec 2026, CI)
 `context.setOffline(true)` followed by `page.reload()` in Playwright's WebKit (iPhone profile) throws "WebKit encountered an internal error", even though the service worker is active. Chromium reloads from the service worker as expected. E11 therefore runs on Chromium only in CI; offline use on a real iPhone (installed PWA, airplane mode) stays on the M2a on-device checklist.
+
+### ffmpeg: `areverse` + linear `loudnorm` in one filter graph can hang (found 3 Dec 2026, build machine)
+While rendering the Spanish clips, the second loudnorm pass (`silenceremove,areverse,…,loudnorm=…:linear=true` plus `-ar 48000` and AAC) hung forever on some inputs (sleeping, no CPU). The same filters in two passes (trim to a WAV first, then loudnorm + `aresample`) finish at once. `render_audio.py` now trims in its own pass, passes `-nostdin`, and gives every ffmpeg call a 120 s timeout so a hang fails loudly.
+
+### ffmpeg: linear `loudnorm` silently stays quiet on peaky clips (found 3 Dec 2026, build machine, M7 ES pilot)
+Linear mode only adds gain up to the true-peak ceiling (TP −1.5). Many short Kokoro `ef_dora` clips peak high at a low integrated loudness, so 1,250 of 2,071 clips came out at −18…−25 LUFS instead of −16, with no error. `render_audio.py` now measures every output and, when it is more than 0.7 LU off, applies the missing gain with a peak limiter (`volume`, `alimiter`), corrects once more if needed, and stores the measured value. `pnpm check:packs <id>` (pilot tier) fails if any clip is outside −16 ± 1 LUFS.
+
+### Commute player on iPhone: `play()` must run in the tap's own task (M2b, to check on device)
+The commute player loads the playlist and calls `audio.play()` synchronously inside the "Start episode" tap (no `await` in between), on the one shared `<audio>` element. If a clip cannot be decoded, the player waits the clip's length and moves on (used by the Chromium tests, which cannot decode AAC). On-device check still open: locked screen, headset previous/next, car Bluetooth, 15- and 30-minute episodes.
+
+## Capacitor shells: found while preparing M8 (3 Dec 2026, cloud environment, not yet on a device)
+- **`<a download>` does nothing in the iOS and Android web views.** Backup export would fail silently inside a shell. `NativeFilePort` writes the file to the app cache and opens the share sheet instead (ADR-0043 §6). Import keeps `<input type=file>`, which both web views support.
+- **No service worker in the shells.** iOS WKWebView does not run service workers on the `capacitor://` scheme, and Android's asset loader does not route the worker's requests. The bootstrap skips `registerSW` when the native bridge is present (ADR-0043 §4). Nothing in the core needs the worker (ARCHITECTURE §9 rule 3).
+- **Status bar and notch.** The iOS shell runs under the status bar (`contentInset: 'never'`), and Android 15+ is edge-to-edge. `#root` now pads with `env(safe-area-inset-*)` on all four sides; before, it padded only the bottom.
+- **pnpm paths in generated native files.** `cap add`/`cap sync` write pnpm store paths (with versions) into `android/capacitor.settings.gradle` and `ios/App/CapApp-SPM/Package.swift`. They are regenerated on every sync; never edit them by hand.
+- **Shell size.** The bundled clips (about 44 MB of AAC) make each native project about 46 MB before compilation. They are inside the app, so they play offline from the first start.
+- **Open, check on the device:** whether the iOS `capacitor://` scheme handler answers audio Range requests (seek and replay); whether WebCrypto (`crypto.subtle`, used for backup checksums) is available on `capacitor://localhost`; whether Android keeps `<audio>` playing with the screen locked without a foreground service (ADR-0043 §8).
+- **Capacitor CLI telemetry** was off by default in the non-interactive cloud run. On the Mac, run `npx cap telemetry off` once (docs/mobile.md).

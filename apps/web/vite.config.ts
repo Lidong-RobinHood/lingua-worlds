@@ -1,7 +1,9 @@
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
+import { packClipsPlugin } from './build/packClips';
 
 // Base path from env (ARCHITECTURE §9 rule 2; ADR-0035): CI sets VITE_BASE=/lingua-worlds/.
 const base = process.env.VITE_BASE ?? './';
@@ -11,6 +13,7 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   plugins: [
     react(),
+    packClipsPlugin(fileURLToPath(new URL('../../packages/packs', import.meta.url))),
     VitePWA({
       registerType: 'prompt', // never reload mid-session (CLAUDE.md known traps)
       injectRegister: false, // registration happens in providers (no browser API in the app)
@@ -43,5 +46,6 @@ export default defineConfig({
       },
     }),
   ],
-  build: { target: 'es2020', sourcemap: false },
+  // manifest: lets tools/scripts/check-bundle.mjs tell initial, route and pack chunks apart (UI_SPEC §10)
+  build: { target: 'es2020', sourcemap: false, manifest: true },
 });

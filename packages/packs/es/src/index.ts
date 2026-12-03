@@ -1,15 +1,39 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack } from '@lw/core';
+import type { LanguagePack, PackCalendar, PackFun, PackStorySeason } from '@lw/core';
+import calendarData from '../content/culture/calendar.json';
+import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
+import { world } from './world';
+import { alwaysKnown, lemmaCandidates } from './capabilities/lookup';
+import { ai, errors, speech } from './capabilities/ai';
 
-export { manifest };
+export { manifest, world };
 export const pack: LanguagePack = {
   manifest,
-  text: { typography, normalise },
+  // M3: §3.1 closed class (coverage) and §3.2 basic lemma candidates (tap-lookup)
+  text: { typography, normalise, alwaysKnown, lemmaCandidates },
   // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
   input: { ime: false, accentBar: ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'], handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
+  // LANGUAGE_PACK_SPEC §3.16 world: progress metaphor, collectibles and quest templates (AI-drafted, unreviewed)
+  fun: funData as PackFun,
+  // LANGUAGE_PACK_SPEC §3.15 seasonal calendar: fixed, nth-weekday and Easter-based rules only (AI-drafted, unreviewed)
+  calendar: calendarData as PackCalendar,
+  // M3: §3.16 world (UI_SPEC §4)
+  world,
   check: makeChecker(normalise),
+  // M5: §3.12 error taxonomy, §3.14 AI profile, §3.4 transcript-sensitive list (AI-drafted, unreviewed)
+  ai,
+  errors,
+  speech,
+  // §3 storySeasons (CONTENT_PIPELINE §5.3, ADR-0045 Proposed): "Un verano en Puerto Alba", 8 chapters, loaded on demand
+  story: {
+    seasonIds: ['es.story.s1'],
+    load: async (seasonId) => {
+      if (seasonId !== 'es.story.s1') throw new Error(`unknown story season ${seasonId}`);
+      return (await import('../content/story/season-1.json')).default as PackStorySeason;
+    },
+  },
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */
@@ -22,4 +46,4 @@ export const seedFiles: Record<string, () => Promise<unknown>> = {
 };
 
 /** Bump whenever the bundled seed content changes (the app then reloads c_* on the device). */
-export const contentVersion = 'seed-2026-12-03.2';
+export const contentVersion = 'pilot-2026-12-03.1';

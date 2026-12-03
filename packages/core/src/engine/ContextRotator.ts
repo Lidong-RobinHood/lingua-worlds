@@ -4,12 +4,11 @@ import { MIN_CONTEXTS, PRODUCTION_ADJACENT_AFTER, REGISTER_TRAP_PROB, ROTATION_R
 import type { FacetCode } from '../model/enums';
 import type { ContentContextRow, ContextSeenRow } from '../model/rows';
 import type { Rng } from '../ports/platform';
+import { MAX_CLOZE_GAP_SHARE } from '../config/defaults';
 
 const RANK: Record<string, number> = { formal: 0, neutral: 1, casual: 2, slang: 3, vulgar: 4 };
 const rank = (r: string | undefined) => RANK[r ?? 'neutral'] ?? 1;
 const PRODUCTION: ReadonlySet<FacetCode> = new Set(['S', 'W', 'V', 'P']);
-/** M1 addition kept: a typed cloze whose gap covers more than half the sentence is unfair to type. */
-const MAX_CLOZE_GAP_SHARE = 0.5;
 
 export interface RotationInput {
   unit: { id: string; register?: string };

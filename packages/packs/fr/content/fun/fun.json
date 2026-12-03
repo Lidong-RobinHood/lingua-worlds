@@ -1,0 +1,47 @@
+{
+  "world": "fr-cafe",
+  "quests": [
+    {
+      "id": "fr.quest.ecoute",
+      "deficit": "input",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 2
+      },
+      "tl": "On écoute !"
+    },
+    {
+      "id": "fr.quest.exprime",
+      "deficit": "output",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 1,
+        "minMinutes": 30
+      },
+      "tl": "On s'exprime !"
+    },
+    {
+      "id": "fr.quest.revise",
+      "deficit": "language",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 3
+      },
+      "tl": "On révise !"
+    },
+    {
+      "id": "fr.quest.encore",
+      "deficit": "fluency",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 1,
+        "minMinutes": 15
+      },
+      "tl": "On écoute encore !"
+    }
+  ]
+}

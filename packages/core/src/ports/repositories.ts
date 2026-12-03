@@ -1,22 +1,41 @@
 // ARCHITECTURE §7 repository ports (Dexie implementation in providers/platform/storage).
 // Methods cover what is built so far; later milestones add theirs.
+import type { ProviderConfigRow } from '../ai/AiAccess';
 import type { ReviewEvent } from '../model/events';
+import type { AuditRow, AuditStatus } from '../engine/AuditService';
+import type { CollectibleRow } from '../fun/Collectibles';
+import type { QuestRow } from '../fun/Quests';
 import type {
   AppErrorRow,
   BackupMetaRow,
+  CaptureRow,
   CardRow,
+  ChallengeRow,
   ContentContextRow,
   ContentUnitRow,
   ContextSeenRow,
+  ConversationRow,
   ErrorBankRow,
+  KnowledgeRow,
+  MasteryRow,
   MnemonicRow,
   MetaRow,
+  PlateauRow,
   ProfileLangRow,
+  SeenRow,
   ProfileRow,
   RequestLogRow,
   SessionRow,
   SettingRow,
+  UserUnitRow,
+  WritingRow,
 } from '../model/rows';
+
+/** Rows written in the same transaction as a review event, after it (golden rule 5). */
+export interface ReviewSideWrites {
+  audits?: AuditRow[];
+  mastery?: MasteryRow[];
+}
 
 export interface CoreRepo {
   getMeta<T = unknown>(key: MetaRow['key']): Promise<T | undefined>;
@@ -40,7 +59,17 @@ export interface CoreRepo {
   clearRequestLog(): Promise<void>;
 
   appendAppError(row: AppErrorRow): Promise<void>;
+  // ALGORITHMS §22 quests and collectibles (M6)
+  listQuests(profileId: string): Promise<QuestRow[]>;
+  putQuests(rows: QuestRow[]): Promise<void>;
+  listCollectibles(profileId: string): Promise<CollectibleRow[]>;
+  /** Adds only ids that do not exist yet: collectibles are never removed or overwritten. */
+  putCollectibles(rows: CollectibleRow[]): Promise<void>;
   putBackupMeta(row: BackupMetaRow): Promise<void>;
+
+  // M5: Settings → AI provider chains (DATA_MODEL §3.1 `providerConfigs`)
+  listProviderConfigs(profileId: string): Promise<ProviderConfigRow[]>;
+  putProviderConfig(row: ProviderConfigRow): Promise<void>;
 
   /** Export: every row of the named user tables (secrets, deviceKeys and requestLog excluded unless asked). */
   dumpTables(tables: string[]): Promise<Record<string, unknown[]>>;
@@ -65,14 +94,40 @@ export interface LangRepo {
   dueCards(profileId: string, dueBefore: number): Promise<CardRow[]>;
   putCards(rows: CardRow[]): Promise<void>;
   /** Append-only evidence (golden rule 5): writes the event, then the card cache, in ONE transaction. */
-  recordReview(event: ReviewEvent, cards: CardRow[]): Promise<void>;
+  recordReview(event: ReviewEvent, cards: CardRow[], extra?: ReviewSideWrites): Promise<void>;
   listEvents(profileId: string): Promise<ReviewEvent[]>;
   putContextSeen(row: ContextSeenRow): Promise<void>;
   listContextsSeen(profileId: string, unitId: string): Promise<ContextSeenRow[]>;
   putErrorEntry(row: ErrorBankRow): Promise<void>;
   listErrorBank(profileId: string): Promise<ErrorBankRow[]>;
   putMnemonic(row: MnemonicRow): Promise<void>;
+  // §17 audits and the mastery cache (audit counters)
+  /** All audit rows of the profile, or only those with `status`. */
+  listAudits(profileId: string, status?: AuditStatus): Promise<AuditRow[]>;
+  putAudits(rows: AuditRow[]): Promise<void>;
+  listMastery(profileId: string): Promise<MasteryRow[]>;
+  // §6.4 / §26.2 probes and challenges
+  listKnowledge(profileId: string): Promise<KnowledgeRow[]>;
+  putKnowledge(rows: KnowledgeRow[]): Promise<void>;
+  listChallenges(profileId: string): Promise<ChallengeRow[]>;
+  putChallenge(row: ChallengeRow): Promise<void>;
+  // §11 close block: the capture inbox
+  listCaptures(profileId: string): Promise<CaptureRow[]>;
+  putCapture(row: CaptureRow): Promise<void>;
   listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]>;
+  // §18 plateau state and the culture shelf's `seen` rows (M6)
+  listPlateau(profileId: string): Promise<PlateauRow[]>;
+  putPlateau(rows: PlateauRow[]): Promise<void>;
+  listSeen(profileId: string): Promise<SeenRow[]>;
+  putSeen(row: SeenRow): Promise<void>;
+
+  // M5: writing coach, conversation, error clozes, capture inbox (DATA_MODEL §3.2)
+  putWriting(row: WritingRow): Promise<void>;
+  listWritings(profileId: string): Promise<WritingRow[]>;
+  putConversation(row: ConversationRow): Promise<void>;
+  putUserUnit(row: UserUnitRow): Promise<void>;
+  /** M3: the capture inbox lists captured user units (existing `userUnits` store, index profileId). */
+  listUserUnits(profileId: string): Promise<UserUnitRow[]>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;
   loadUserTables(tables: Record<string, unknown[]>): Promise<void>;

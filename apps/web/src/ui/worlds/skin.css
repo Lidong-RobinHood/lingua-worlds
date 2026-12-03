@@ -1,0 +1,30 @@
+/* World skin (UI_SPEC §1.1, §3.2, §3.11, §4): generic rules that read only semantic tokens, so every world skins
+   Home and Progress the same way with its own values. Pack theme files add the world's small flavour rules. */
+
+/* the world pattern sits behind everything (html paints the page colour, body stays transparent) */
+html { background-color: var(--c-bg); }
+body { background: transparent; }
+html::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: var(--pattern-bg); opacity: var(--pattern-opacity); }
+
+/* WCAG 1.4.11: input borders ≥ 3:1 in every world (checked in aa.test.ts as --c-text-muted on --c-surface) */
+input[type='text'], textarea, select { border-color: var(--c-text-muted); }
+
+.world-skin .card { border-style: var(--frame-style); }
+/* a double frame needs ≥ 3 px to show */
+:root:not([data-world='neutral']) .world-skin .card { border-width: calc(var(--bw) * 3); }
+.world-skin h1, .world-skin h2 { font-family: var(--font-display); }
+
+.orn-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ornament { display: block; color: var(--c-ornament); width: 120px; height: 12px; margin: var(--s-2) auto; }
+
+/* progress metaphor album (stamp book / carnet / mosaic …) */
+.metaphor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--s-2); list-style: none; padding: 0; margin: 0; }
+.metaphor-slot { display: block; width: 100%; aspect-ratio: 1; min-height: 44px; padding: var(--s-1); border: var(--bw) solid var(--c-line); border-radius: var(--r-md);
+  background: var(--c-surface-2); color: var(--c-text); line-height: 0; cursor: pointer; font: inherit; }
+.metaphor-slot svg { width: 100%; height: 100%; }
+.metaphor-slot[data-earned='false'] { cursor: default; }
+.metaphor-slot[data-earned='false'] svg { opacity: 0.28; filter: grayscale(1); }
+.metaphor-back { border-left: 4px solid var(--c-ornament); }
+
+/* §4.5 world change: an overlay in the new --c-bg fades/wipes/flips away; it never takes a tap */
+.world-overlay { position: fixed; inset: 0; z-index: var(--z-modal); pointer-events: none; background: var(--c-bg); transform-origin: 0 50%; }

@@ -19,7 +19,7 @@ function Meaning({ item, support }: { item: Glossed; support: string[] }) {
 }
 
 /** Voice first: the TL text stays hidden until the clips were played (or the learner asks for it). */
-function Listenable({ pack, clips, items, textFirst, support }: { pack: LanguagePack; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[] }) {
+export function Listenable({ pack, clips, items, textFirst, support }: { pack: LanguagePack; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[] }) {
   const { t } = useI18n();
   const lang = pack.manifest.lang;
   const playable = items.filter((x) => x.audio && clips.has(lang, x.audio.clipHash));
@@ -61,8 +61,13 @@ function Listenable({ pack, clips, items, textFirst, support }: { pack: Language
   );
 }
 
-export function FloorCard({ item, pack, clips, support, mode, onDone }: { item: PlanItem; pack: LanguagePack; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void }) {
+export function FloorCard({ item, pack, clips, support, mode, onDone, onSeen }: { item: PlanItem; pack: LanguagePack; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void }) {
   const { t } = useI18n();
+  // UI_SPEC §3.12: a culture item shown in a session goes onto the culture shelf (`seen`)
+  const seenId = item.kind === 'culture' ? item.item.id : undefined;
+  useEffect(() => {
+    if (seenId) onSeen?.(seenId);
+  }, [seenId]); // once per culture screen
   const cont = (
     <button type="button" className="btn btn-primary btn-wide bottom" onClick={onDone}>
       {t('common.continue')}

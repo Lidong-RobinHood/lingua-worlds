@@ -1,0 +1,47 @@
+{
+  "world": "ja-sakura",
+  "quests": [
+    {
+      "id": "ja.quest.listen",
+      "deficit": "input",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 2
+      },
+      "tl": "聞いてみよう"
+    },
+    {
+      "id": "ja.quest.use",
+      "deficit": "output",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 1,
+        "minMinutes": 30
+      },
+      "tl": "使ってみよう"
+    },
+    {
+      "id": "ja.quest.review",
+      "deficit": "language",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 3
+      },
+      "tl": "復習しよう"
+    },
+    {
+      "id": "ja.quest.more",
+      "deficit": "fluency",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 1,
+        "minMinutes": 15
+      },
+      "tl": "もう少し聞こう"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { RestoreBackup } from './RestoreBackup';
+import { Appearance } from './Appearance';
 
 function dateStr(ms: number, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(ms);
@@ -102,6 +103,8 @@ export function Settings() {
         );
       })}
 
+      <Appearance />
+
       <h2>{t('settings.study')}</h2>
       <label className="row">
         <input
@@ -133,8 +136,17 @@ export function Settings() {
       <h2>{t('settings.storage')}</h2>
       <p className="muted small">{persisted ? t('settings.persisted') : t('settings.notPersisted')}</p>
 
+      <h2>{t('ai.settings.title')}</h2>
+      <p className="muted small">{t('ai.settings.short')}</p>
+      <button type="button" className="btn" onClick={() => nav.go('/settings/ai')}>
+        {t('ai.settings.open')}
+      </button>
+
       <h2>{t('settings.privacy')}</h2>
       <h3>{t('settings.netlog')}</h3>
+      <button type="button" className="linkbtn" onClick={() => nav.go('/settings/netlog')}>
+        {t('netlog.open')}
+      </button>
       {log.length === 0 ? (
         <p className="muted small">{t('settings.netlogEmpty')}</p>
       ) : (

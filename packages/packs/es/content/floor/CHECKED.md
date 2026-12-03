@@ -20,3 +20,7 @@ Deleted:
 - `es.gram.ES016#7` — Marked part runs across a question mark into the next sentence.
 - `es.gram.ES005#7` — Marked part includes words that are not the possessive target.
 - `es.gram.ES005#8` — Marked part includes words that are not the possessive target.
+
+## M7 es-pilot additions — not checked yet
+
+The check above covers only the 30 M1 fixture units and the M1 floor lines (5 scenes, 8 natural items, 7 culture lines). The M7 pilot content added on 2026-12-03 has **not** been checked by the owner or a native speaker: 290 new units (1,740 sentences), scenes `es.scene.006`–`012`, natural items `es.nat.009`–`020`, culture lines `es.cul.009`–`016` and the story season `content/story/season-1.json`. It passed the automatic QC only (`tools/content-pipeline/reports/es-pilot.json`) and stays labelled "AI-drafted, unreviewed". The review sheet is `docs/review/M7-es-pilot-sample.md` (risk-weighted sample, ADR-0045).

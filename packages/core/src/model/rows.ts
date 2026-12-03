@@ -218,6 +218,65 @@ export interface ErrorBankRow {
   updatedAt: number;
 }
 
+/**
+ * DATA_MODEL §3.2 mastery (lang-<id>): the cached §8 fold of one facet plus the §17 audit counters. The fold is
+ * reproducible from the review log; the audit counters are stored here (AuditService.onAuditEvent).
+ */
+export interface MasteryRow {
+  profileId: string;
+  unitId: string;
+  facet: FacetCode;
+  track: 'unit' | 'spoken';
+  recalls: { eventId: string; ts: number; contextId?: string }[];
+  transferEventId?: string;
+  masteredAt?: number;
+  needsRefreshSince?: number;
+  refreshedAt?: number;
+  revokedAt?: number;
+  usedHeldOutIds: string[];
+  lastAuditAt?: number;
+  auditPasses: number;
+  auditFails: number;
+  updatedAt: number;
+}
+
+/** DATA_MODEL §3.2 knowledge (lang-<id>): K per unit and skill from probes, challenges and priors (§6.4, §26). */
+export interface KnowledgeRow {
+  profileId: string;
+  unitId: string;
+  skill: string;
+  K: number;
+  source: 'fsrs' | 'probe' | 'inferred' | 'manual' | 'transfer';
+  inferred: 0 | 1;
+  confidence: 'normal' | 'low';
+  updatedAt: number;
+}
+
+/** DATA_MODEL §3.2 challenges (lang-<id>): one row per jump-ahead challenge or "I know this" (§26.2; cooldown per scope). */
+export interface ChallengeRow {
+  id: string;
+  profileId: string;
+  scopeKey: string;
+  ts: number;
+  itemIds: string[];
+  score: number;
+  passed: boolean;
+  probationUntil?: number;
+}
+
+/** DATA_MODEL §3.2 captures (lang-<id>): one-tap capture inbox (the §11 close block writes `manual` rows). */
+export interface CaptureRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  text: string;
+  lemmaKey?: string;
+  source: 'reader' | 'watch' | 'conversation' | 'episode' | 'manual';
+  sourceRef?: string;
+  note?: string;
+  status: 'inbox' | 'added' | 'dismissed';
+}
+
 export interface ContextSeenRow {
   profileId: string;
   unitId: string;
@@ -276,4 +335,80 @@ export interface ContentContextRow {
   gloss: Record<string, string>;
   review: 'approved' | 'unreviewed';
   json: unknown;
+}
+
+// ---------------------------------------------------------------- M5 (DATA_MODEL §3.2): writings, conversations, user units, captures
+export interface WritingRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  taskId: string;
+  text: string;
+  situation: string;
+  /** PROMPTS §2 output (as shown); absent on the offline self-review path. */
+  feedback?: unknown;
+  ladderStep: 0 | 1 | 2 | 3;
+  revisions: { text: string; ts: number }[];
+  providerIds: string[];
+}
+export interface ConversationRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  personaId: string;
+  scenarioId: string;
+  transcript: { role: 'learner' | 'persona'; text: string; ts: number; dictated?: boolean }[];
+  registerReport?: unknown;
+  corrections?: unknown[];
+  providerIds: string[];
+}
+export interface UserUnitRow {
+  id: string;
+  profileId: string;
+  kind: 'errorCloze' | 'mined' | 'captured';
+  lemmaKey?: string;
+  json: unknown;
+  createdAt: number;
+  updatedAt: number;
+}
+export interface CaptureRow {
+  id: string;
+  profileId: string;
+  ts: number;
+  text: string;
+  lemmaKey?: string;
+  source: 'reader' | 'watch' | 'conversation' | 'episode' | 'manual';
+  sourceRef?: string;
+  note?: string;
+  /** M3: the sentence the word was captured from (becomes the user unit's first context, UI_SPEC §3.10). */
+  context?: string;
+  status: 'inbox' | 'added' | 'dismissed';
+}
+
+/** DATA_MODEL §3.2 plateauState (lang-<id>): one row per (profile, skill); ALGORITHMS §18 weekly state. The cursor,
+ *  cooldown end, chosen actions and the evaluated ISO week are kept with the row so the weekly step is replayable. */
+export interface PlateauRow {
+  profileId: string;
+  skill: string;
+  status: 'none' | 'suspected' | 'active' | 'cooldown';
+  since?: number;
+  /** action kinds chosen when the state became active (at most 2). */
+  actions: string[];
+  /** error tag of an 'error-drill' action. */
+  drillTag?: string;
+  cooldownUntil?: number;
+  actionCursor: number;
+  /** ISO week of the last weekly step ("YYYY-Www"). */
+  weekKey: string;
+  updatedAt: number;
+}
+
+/** DATA_MODEL §3.2 seen (lang-<id>): culture items and other floor content the learner has met (culture shelf). */
+export interface SeenRow {
+  profileId: string;
+  contentId: string;
+  firstSeenAt: number;
+  count: number;
+  /** last time it was shown in a session (re-reads on the shelf do not count). */
+  lastSeenAt?: number;
 }

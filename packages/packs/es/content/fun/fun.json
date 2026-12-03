@@ -1,0 +1,47 @@
+{
+  "world": "es-azulejo",
+  "quests": [
+    {
+      "id": "es.quest.escuchar",
+      "deficit": "input",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 2
+      },
+      "tl": "¡A escuchar!"
+    },
+    {
+      "id": "es.quest.expresarse",
+      "deficit": "output",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 1,
+        "minMinutes": 30
+      },
+      "tl": "¡A expresarse!"
+    },
+    {
+      "id": "es.quest.repasar",
+      "deficit": "language",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 3
+      },
+      "tl": "¡A repasar!"
+    },
+    {
+      "id": "es.quest.seguir",
+      "deficit": "fluency",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 1,
+        "minMinutes": 15
+      },
+      "tl": "¡A seguir escuchando!"
+    }
+  ]
+}

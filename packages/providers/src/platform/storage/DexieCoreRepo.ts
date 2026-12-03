@@ -1,7 +1,7 @@
 // CoreRepo on Dexie (DATA_MODEL §2).
 import type Dexie from 'dexie';
 import { APP_ERRORS_MAX, REQUEST_LOG_MAX } from '@lw/core';
-import type { AppErrorRow, BackupMetaRow, CoreRepo, MetaRow, ProfileLangRow, ProfileRow, RequestLogRow, SessionRow, SettingRow } from '@lw/core';
+import type { AppErrorRow, BackupMetaRow, CoreRepo, MetaRow, ProfileLangRow, ProfileRow, ProviderConfigRow, RequestLogRow, SessionRow, SettingRow, CollectibleRow, QuestRow } from '@lw/core';
 
 async function appendRing<T>(db: Dexie, table: string, row: T, max: number): Promise<void> {
   await db.transaction('rw', table, async () => {
@@ -73,8 +73,33 @@ export class DexieCoreRepo implements CoreRepo {
   appendAppError(row: AppErrorRow): Promise<void> {
     return appendRing(this.db, 'appErrors', row, APP_ERRORS_MAX);
   }
+  listQuests(profileId: string): Promise<QuestRow[]> {
+    return this.db.table<QuestRow>('quests').where('[profileId+weekKey]').between([profileId, ''], [profileId, '\uffff']).toArray();
+  }
+  async putQuests(rows: QuestRow[]): Promise<void> {
+    if (rows.length) await this.db.table('quests').bulkPut(rows);
+  }
+  listCollectibles(profileId: string): Promise<CollectibleRow[]> {
+    return this.db.table<CollectibleRow>('collectibles').where('[profileId+earnedAt]').between([profileId, -Infinity], [profileId, Infinity]).toArray();
+  }
+  async putCollectibles(rows: CollectibleRow[]): Promise<void> {
+    if (!rows.length) return;
+    await this.db.transaction('rw', 'collectibles', async () => {
+      const t = this.db.table<CollectibleRow>('collectibles');
+      const have = new Set((await t.bulkGet(rows.map((r) => r.id))).flatMap((r) => (r ? [r.id] : [])));
+      const fresh = rows.filter((r) => !have.has(r.id));
+      if (fresh.length) await t.bulkAdd(fresh);
+    });
+  }
   async putBackupMeta(row: BackupMetaRow): Promise<void> {
     await this.db.table('backupsMeta').put(row);
+  }
+
+  listProviderConfigs(profileId: string): Promise<ProviderConfigRow[]> {
+    return this.db.table<ProviderConfigRow>('providerConfigs').where('profileId').equals(profileId).toArray();
+  }
+  async putProviderConfig(row: ProviderConfigRow): Promise<void> {
+    await this.db.table('providerConfigs').put(row);
   }
 
   async dumpTables(tables: string[]): Promise<Record<string, unknown[]>> {

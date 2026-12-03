@@ -1,10 +1,10 @@
 // DATA_MODEL §6.1: the backup file. formatVersion 1; secrets are never included in v1 ([P]).
-import { z } from 'zod';
 import { canonicalJson, type Sha256Hex } from './canonical';
-import { CORE_BACKUP_TABLES, LANG_BACKUP_TABLES, type CoreBackupTable, type LangBackupTable } from './tables';
+import type { CoreBackupTable, LangBackupTable } from './tables';
 
-export const BACKUP_FORMAT = 'lingua-worlds-backup';
-export const BACKUP_FORMAT_VERSION = 1;
+import { BACKUP_FORMAT, BACKUP_FORMAT_VERSION } from './format';
+
+export { BACKUP_FORMAT, BACKUP_FORMAT_VERSION };
 
 type Rows = Record<string, unknown>[];
 export interface BackupBundle {
@@ -18,22 +18,6 @@ export interface BackupBundle {
   langs: Record<string, { schemaVersion: number; packVersion: string; tables: Partial<Record<LangBackupTable, Rows>> }>;
   checksums: Record<string, string>;
 }
-
-const rows = z.array(z.record(z.unknown()));
-const tablesOf = <T extends Record<string, unknown>>(spec: T) =>
-  z.object(Object.fromEntries(Object.keys(spec).map((k) => [k, rows.optional()])) as Record<keyof T & string, z.ZodOptional<typeof rows>>).strict();
-
-export const backupBundleSchema = z.object({
-  format: z.literal(BACKUP_FORMAT),
-  formatVersion: z.literal(BACKUP_FORMAT_VERSION),
-  appVersion: z.string(),
-  createdAt: z.number(),
-  deviceId: z.string(),
-  scope: z.object({ profileIds: z.array(z.string()), langs: z.array(z.string()) }),
-  core: z.object({ schemaVersion: z.number().int(), tables: tablesOf(CORE_BACKUP_TABLES) }),
-  langs: z.record(z.object({ schemaVersion: z.number().int(), packVersion: z.string(), tables: tablesOf(LANG_BACKUP_TABLES) })),
-  checksums: z.record(z.string()),
-});
 
 async function checksumsOf(b: Pick<BackupBundle, 'core' | 'langs'>, sha: Sha256Hex): Promise<Record<string, string>> {
   const out: Record<string, string> = {};
@@ -60,6 +44,8 @@ export async function parseBundle(text: string, sha: Sha256Hex): Promise<ParseRe
   const head = raw as { format?: unknown; formatVersion?: unknown } | null;
   if (!head || head.format !== BACKUP_FORMAT) return { ok: false, error: 'unknown-format' };
   if (typeof head.formatVersion === 'number' && head.formatVersion > BACKUP_FORMAT_VERSION) return { ok: false, error: 'newer-format' };
+  // the schema (and zod) load only when a backup is restored (UI_SPEC §10)
+  const { backupBundleSchema } = await import('./bundleSchema');
   const parsed = backupBundleSchema.safeParse(raw);
   if (!parsed.success) return { ok: false, error: 'invalid', detail: parsed.error.issues[0]?.path.join('.') };
   const bundle = parsed.data as BackupBundle;

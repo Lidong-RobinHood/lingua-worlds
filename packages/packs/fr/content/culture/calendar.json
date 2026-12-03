@@ -1,0 +1,294 @@
+{
+ "events": [
+  {
+   "id": "fr.cal.nouvelan",
+   "name": "le jour de l'An",
+   "rule": {
+    "kind": "fixed",
+    "month": 1,
+    "day": 1
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "New Year's Day. People wish each other « Bonne année ! ».",
+    "de": "Neujahr. Man wünscht sich « Bonne année ! ».",
+    "zh": "元旦。人们互相祝愿“Bonne année !”（新年快乐）。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.chandeleur",
+   "name": "la Chandeleur",
+   "rule": {
+    "kind": "fixed",
+    "month": 2,
+    "day": 2
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Candlemas. Many people make crêpes.",
+    "de": "Mariä Lichtmess. Viele backen Crêpes.",
+    "zh": "圣烛节。很多人做可丽饼。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.mardigras",
+   "name": "Mardi gras",
+   "rule": {
+    "kind": "computed",
+    "base": "easter",
+    "offsetDays": -47
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Shrove Tuesday: carnival time, often with crêpes or beignets.",
+    "de": "Faschingsdienstag: Karnevalszeit, oft mit Crêpes oder Beignets.",
+    "zh": "狂欢节星期二：狂欢的日子，常吃可丽饼或炸面圈。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.paques",
+   "name": "Pâques",
+   "rule": {
+    "kind": "computed",
+    "base": "easter"
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Easter. Chocolate eggs are hidden for children to find.",
+    "de": "Ostern. Für die Kinder werden Schokoladeneier versteckt.",
+    "zh": "复活节。大人把巧克力蛋藏起来让孩子们找。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.lundipaques",
+   "name": "le lundi de Pâques",
+   "rule": {
+    "kind": "computed",
+    "base": "easter",
+    "offsetDays": 1
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Easter Monday, a public holiday.",
+    "de": "Ostermontag, ein Feiertag.",
+    "zh": "复活节星期一，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.travail",
+   "name": "la fête du Travail",
+   "rule": {
+    "kind": "fixed",
+    "month": 5,
+    "day": 1
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Labour Day. People often give each other a sprig of lily of the valley (muguet).",
+    "de": "Tag der Arbeit. Man schenkt sich oft ein Maiglöckchen (muguet).",
+    "zh": "劳动节。人们常互赠一小枝铃兰。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.ascension",
+   "name": "l'Ascension",
+   "rule": {
+    "kind": "computed",
+    "base": "easter",
+    "offsetDays": 39
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Ascension Day, a public holiday that always falls on a Thursday.",
+    "de": "Christi Himmelfahrt, ein Feiertag, immer an einem Donnerstag.",
+    "zh": "耶稣升天节，公休日，总在星期四。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.peres",
+   "name": "la fête des Pères",
+   "rule": {
+    "kind": "weekday",
+    "month": 6,
+    "weekday": 0,
+    "nth": 3
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Father's Day, on the third Sunday of June.",
+    "de": "Vatertag, am dritten Sonntag im Juni.",
+    "zh": "父亲节，在六月的第三个星期日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.musique",
+   "name": "la fête de la Musique",
+   "rule": {
+    "kind": "fixed",
+    "month": 6,
+    "day": 21
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Music Day. Free concerts in streets and squares.",
+    "de": "Fest der Musik. Kostenlose Konzerte auf Straßen und Plätzen.",
+    "zh": "音乐节。街头和广场上有免费音乐会。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.quatorze",
+   "name": "le 14 Juillet",
+   "rule": {
+    "kind": "fixed",
+    "month": 7,
+    "day": 14
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "National Day, with parades and fireworks.",
+    "de": "Nationalfeiertag, mit Paraden und Feuerwerk.",
+    "zh": "国庆日，有游行和烟花。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.assomption",
+   "name": "l'Assomption",
+   "rule": {
+    "kind": "fixed",
+    "month": 8,
+    "day": 15
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Assumption Day, a public holiday in the middle of the summer holidays.",
+    "de": "Mariä Himmelfahrt, ein Feiertag mitten in den Sommerferien.",
+    "zh": "圣母升天节，暑假中间的公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.toussaint",
+   "name": "la Toussaint",
+   "rule": {
+    "kind": "fixed",
+    "month": 11,
+    "day": 1
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "All Saints' Day. Many families bring chrysanthemums to the cemetery.",
+    "de": "Allerheiligen. Viele Familien bringen Chrysanthemen auf den Friedhof.",
+    "zh": "诸圣节。很多家庭带菊花去墓地。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.armistice",
+   "name": "le 11 Novembre",
+   "rule": {
+    "kind": "fixed",
+    "month": 11,
+    "day": 11
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Armistice Day, a public holiday.",
+    "de": "Waffenstillstandstag, ein Feiertag.",
+    "zh": "停战纪念日，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.beaujolais",
+   "name": "le beaujolais nouveau",
+   "rule": {
+    "kind": "weekday",
+    "month": 11,
+    "weekday": 4,
+    "nth": 3
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "The new Beaujolais wine goes on sale on the third Thursday of November.",
+    "de": "Der neue Beaujolais kommt am dritten Donnerstag im November in den Handel.",
+    "zh": "新博若莱葡萄酒在十一月的第三个星期四上市。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.noel",
+   "name": "Noël",
+   "rule": {
+    "kind": "fixed",
+    "month": 12,
+    "day": 25
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "Christmas. Many families share a big meal on the evening of the 24th.",
+    "de": "Weihnachten. Viele Familien essen am Abend des 24. groß zusammen.",
+    "zh": "圣诞节。很多家庭在24日晚上一起吃大餐。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "fr.cal.sylvestre",
+   "name": "la Saint-Sylvestre",
+   "rule": {
+    "kind": "fixed",
+    "month": 12,
+    "day": 31
+   },
+   "regionScope": [
+    "FR"
+   ],
+   "note": {
+    "en": "New Year's Eve.",
+    "de": "Silvester.",
+    "zh": "除夕（12月31日）。"
+   },
+   "review": "unreviewed"
+  }
+ ],
+ "tables": {}
+}

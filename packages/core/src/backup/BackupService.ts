@@ -57,7 +57,7 @@ export class BackupService {
   }
 
   /** §6.2 step 2. */
-  preview(b: BackupBundle): BackupPreview {
+  async preview(b: BackupBundle): Promise<BackupPreview> {
     return {
       createdAt: b.createdAt,
       deviceId: b.deviceId,

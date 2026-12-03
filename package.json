@@ -12,6 +12,8 @@
     "dev": "pnpm --filter @lw/web dev",
     "build": "pnpm --filter @lw/web build",
     "preview": "pnpm --filter @lw/web preview",
+    "mobile:build": "pnpm --filter @lw/mobile build:web",
+    "mobile:sync": "pnpm --filter @lw/mobile sync",
     "typecheck": "pnpm -r --parallel typecheck",
     "lint": "eslint . --max-warnings 0",
     "lint:lang-literals": "eslint --no-config-lookup -c eslint.lang-literals.config.js --max-warnings 0 --no-error-on-unmatched-pattern packages/core/src packages/providers/src apps/web/src/features apps/web/src/ui/components apps/web/src/state && node tools/scripts/check-lang-compare.mjs",
@@ -23,6 +25,8 @@
     "e2e": "pnpm --filter @lw/web e2e",
     "check:licences": "node tools/scripts/check-licences.mjs",
     "check:packs": "node tools/scripts/check-packs.mjs",
+    "check:bundle": "node tools/scripts/check-bundle.mjs",
+    "check:i18n": "node tools/scripts/check-i18n.mjs",
     "audio:render": "node tools/scripts/audio-render.mjs"
   },
   "devDependencies": {

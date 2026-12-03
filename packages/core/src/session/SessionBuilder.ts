@@ -5,6 +5,7 @@ import type { FacetCode } from '../model/enums';
 import type { FloorReport, FloorSlot } from '../model/rows';
 import type { Rng } from '../ports/platform';
 import type { SessionStep } from './SeedSession';
+import { TEXT_SEC_PER_TOKEN } from '../config/defaults';
 
 export interface FloorAudio {
   clipHash: string;
@@ -75,7 +76,6 @@ export class FloorViolation extends Error {
 }
 
 const PRODUCTION: ReadonlySet<FacetCode> = new Set(['W', 'S', 'V', 'P', 'H']);
-const TEXT_SEC_PER_TOKEN = 0.4;
 
 /** Generic token count: words when the text has spaces, else about two characters per token. */
 export function countTokens(text: string): number {
@@ -219,7 +219,9 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
     } else {
       const line = open.kind === 'opener' ? open.scenes[0]! : i.floor.scenes[0]!;
       output = { kind: 'echo', id: 'echo', line: { id: line.id, text: line.text }, seconds: FLOOR_EST_SEC.echo };
-      core.push(output);
+      // the 2-min cap holds: at the cap the echo takes the last item's place
+      if (core.length >= maxItems) core[core.length - 1] = output;
+      else core.push(output);
     }
   }
   const items: PlanItem[] = [open, ...core, nat, cul];

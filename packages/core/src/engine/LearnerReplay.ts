@@ -3,10 +3,8 @@
 import type { ReviewEvent } from '../model/events';
 import { applyNearestJumps, type NearestAnswer } from './FrontierSelector';
 import { LearnerModel, SKILL_OF, seedThetas, type FrontierParams, type GuessFormat, type ModelSkill, type ModelUnit } from './LearnerModel';
+import { BRACKET_MAX_GAP, BELOW_MISS } from '../config/defaults';
 
-const BRACKET_MAX_GAP = 8;
-/** ADR-0037: with no correct-and-sure probe, θ goes this far below the easiest missed d_eff (= PROBE_STEP). */
-const BELOW_MISS = 4;
 
 export function levelSeed(levels: readonly { label: string; d0: number }[], selfRated: string | undefined): number {
   return levels.find((l) => l.label === selfRated)?.d0 ?? 0;

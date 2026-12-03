@@ -3,6 +3,8 @@ import { defineConfig, devices } from '@playwright/test';
 // TEST_PLAN §7: WebKit iPhone + Chromium Pixel profiles. Locally only Chromium may be installed;
 // set E2E_PROJECTS=chromium to run one engine. CI installs both.
 const only = process.env.E2E_PROJECTS?.split(',');
+// E2E_PORT lets parallel checkouts run their own preview server (default 4174).
+const port = Number(process.env.E2E_PORT ?? 4174);
 const projects = [
   { name: 'chromium', use: { ...devices['Pixel 7'] } },
   { name: 'webkit', use: { ...devices['iPhone 14'] } },
@@ -13,12 +15,12 @@ export default defineConfig({
   timeout: 30_000,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: 'http://localhost:4174/lingua-worlds/', trace: 'off' },
+  use: { baseURL: `http://localhost:${port}/lingua-worlds/`, trace: 'off' },
   projects,
   webServer: {
-    command: 'pnpm build && pnpm preview --port 4174 --strictPort',
+    command: `pnpm build && pnpm preview --port ${port} --strictPort`,
     env: { VITE_BASE: '/lingua-worlds/' },
-    url: 'http://localhost:4174/lingua-worlds/',
+    url: `http://localhost:${port}/lingua-worlds/`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },

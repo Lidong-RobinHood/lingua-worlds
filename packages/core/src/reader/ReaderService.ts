@@ -1,0 +1,175 @@
+// M3 reader / capture inbox / dictation services over the repositories (UI_SPEC §3.5, §3.6, §3.10; ADR-0042).
+// Coverage uses live card data (R at `now`) and learner-model K; captures become user units labelled "learning"
+// until they have CAPTURE_LEARNING_CONTEXTS example sentences; dictation is logged as exposure only (weight 0.15,
+// no rating, never mastery-eligible).
+import { CAPTURE_LEARNING_CONTEXTS } from '../config/defaults';
+import { coverage, createCoverageCache } from '../engine/CoverageEstimator';
+import type { Coverage, CoverageChannel } from '../engine/CoverageEstimator';
+import type { CaptureRow, ContentContextRow, UserUnitRow } from '../model/rows';
+import type { LanguagePack } from '../ports/pack';
+import type { Clock, Rng } from '../ports/platform';
+import type { Repos } from '../ports/repositories';
+import type { SchedulerService } from '../scheduler/SchedulerService';
+import type { FloorContent } from '../session/SessionBuilder';
+import { evidenceOnlyEvent, tapSegments } from '../session/FirstEncounter';
+import { uuidv7 } from '../util/ids';
+import { buildLexicon, textLemmaCounts } from './Lookup';
+import type { Lexicon } from './Lookup';
+import { readerTexts } from './ReaderText';
+import type { ReaderText } from './ReaderText';
+
+/** `json` of a user unit of kind 'captured'. */
+export interface CapturedUnitJson {
+  text: string;
+  /** Pack unit the capture matched at lookup time, if any. */
+  unitId?: string;
+  contexts: { text: string; sourceRef?: string; ts: number }[];
+}
+
+export type CapturedStatus = 'learning' | 'ready';
+export function capturedStatus(j: CapturedUnitJson): CapturedStatus {
+  return j.contexts.length >= CAPTURE_LEARNING_CONTEXTS ? 'ready' : 'learning';
+}
+
+export const segmentsOf = (pack: LanguagePack, text: string) => pack.text.segmentWords?.(text) ?? tapSegments(text);
+export const foldOf = (pack: LanguagePack) => (s: string) => s.normalize('NFC').toLocaleLowerCase(pack.manifest.bcp47);
+
+export class ReaderService {
+  private lex = new Map<string, Lexicon>();
+  private cache = createCoverageCache();
+
+  constructor(
+    private readonly repos: Repos,
+    private readonly sched: SchedulerService,
+    private readonly clock: Clock,
+    private readonly rng: Rng,
+    private readonly deviceId: () => Promise<string>,
+  ) {}
+
+  private async contexts(lang: string): Promise<ContentContextRow[]> {
+    const repo = await this.repos.lang(lang);
+    const units = await repo.listUnits();
+    return (await Promise.all(units.map((u) => repo.contextsForUnit(u.id)))).flat();
+  }
+
+  async texts(lang: string, floor: FloorContent): Promise<ReaderText[]> {
+    return readerTexts(floor, await this.contexts(lang));
+  }
+
+  async lexicon(pack: LanguagePack): Promise<Lexicon> {
+    const lang = pack.manifest.lang;
+    let lx = this.lex.get(lang);
+    if (!lx) {
+      lx = buildLexicon(await (await this.repos.lang(lang)).listUnits(), foldOf(pack));
+      this.lex.set(lang, lx);
+    }
+    return lx;
+  }
+
+  /** ALGORITHMS §7 coverage of each text for the learner now (cached per text, channel and local day). */
+  async coverageFor(profileId: string, pack: LanguagePack, texts: readonly ReaderText[], channel: CoverageChannel = 'read'): Promise<Record<string, Coverage>> {
+    const lang = pack.manifest.lang;
+    const repo = await this.repos.lang(lang);
+    const lx = await this.lexicon(pack);
+    const now = this.clock.now();
+    const [cards, knowledge] = await Promise.all([repo.listCards(profileId), repo.listKnowledge(profileId)]);
+    const facetCards = new Map(cards.filter((c) => c.status === 'active').map((c) => [`${c.unitId}\u0000${c.facet}`, c]));
+    const k = new Map(knowledge.map((r) => [`${r.unitId}\u0000${r.skill}`, r.K]));
+    const fold = foldOf(pack);
+    const deps = {
+      alwaysKnown: lx.alwaysKnownKey(pack.text.alwaysKnown),
+      unitByLemma: lx.unitByLemma,
+      cardR: (unitId: string, facet: 'R' | 'L') => {
+        const c = facetCards.get(`${unitId}\u0000${facet}`);
+        return c ? this.sched.retrievability(c, now) : undefined;
+      },
+      knowledgeK: (unitId: string, skill: string) => k.get(`${unitId}\u0000${skill}`),
+      grammarK: () => undefined,
+    };
+    const day = this.clock.localDayKey(now);
+    const out: Record<string, Coverage> = {};
+    for (const t of texts) {
+      out[t.id] = this.cache.get(`${profileId}\u0000${lang}\u0000${t.id}`, channel, day, () => {
+        const counts = textLemmaCounts(t.text, segmentsOf(pack, t.text), lx, { fold, ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}) });
+        return coverage({ lemmaCounts: counts }, channel, deps);
+      });
+    }
+    return out;
+  }
+
+  /** Drops cached coverage (after a session changed cards). */
+  async invalidate(): Promise<void> {
+    this.cache.clear();
+  }
+
+  /** Reader "+ capture": the word or phrase goes to the inbox with the sentence it came from. */
+  async capture(a: { profileId: string; lang: string; text: string; lemmaKey?: string; context?: string; source: CaptureRow['source']; sourceRef?: string }): Promise<CaptureRow | undefined> {
+    const text = a.text.trim();
+    if (!text) return undefined;
+    const row: CaptureRow = {
+      id: uuidv7(this.clock, this.rng),
+      profileId: a.profileId,
+      ts: this.clock.now().getTime(),
+      text,
+      ...(a.lemmaKey ? { lemmaKey: a.lemmaKey } : {}),
+      source: a.source,
+      ...(a.sourceRef ? { sourceRef: a.sourceRef } : {}),
+      ...(a.context ? { context: a.context } : {}),
+      status: 'inbox',
+    };
+    await (await this.repos.lang(a.lang)).putCapture(row);
+    return row;
+  }
+
+  async inbox(profileId: string, lang: string): Promise<CaptureRow[]> {
+    return (await (await this.repos.lang(lang)).listCaptures(profileId)).filter((c) => c.status === 'inbox');
+  }
+
+  async capturedUnits(profileId: string, lang: string): Promise<UserUnitRow[]> {
+    return (await (await this.repos.lang(lang)).listUserUnits(profileId)).filter((u) => u.kind === 'captured');
+  }
+
+  /**
+   * UI_SPEC §3.10 "add": creates (or extends) a user unit of kind 'captured' with the captured sentence as its
+   * first context. The same word captured again from another sentence adds that sentence.
+   */
+  async addCapture(profileId: string, lang: string, capture: CaptureRow, unitId?: string): Promise<UserUnitRow> {
+    const repo = await this.repos.lang(lang);
+    const now = this.clock.now().getTime();
+    const same = (u: UserUnitRow) => (capture.lemmaKey ? u.lemmaKey === capture.lemmaKey : (u.json as CapturedUnitJson).text.toLocaleLowerCase() === capture.text.toLocaleLowerCase());
+    const existing = (await this.capturedUnits(profileId, lang)).find(same);
+    const ctx = capture.context ? [{ text: capture.context, ...(capture.sourceRef ? { sourceRef: capture.sourceRef } : {}), ts: capture.ts }] : [];
+    let row: UserUnitRow;
+    if (existing) {
+      const j = existing.json as CapturedUnitJson;
+      const contexts = [...j.contexts, ...ctx.filter((c) => !j.contexts.some((x) => x.text === c.text))];
+      row = { ...existing, json: { ...j, contexts }, updatedAt: now };
+    } else {
+      const json: CapturedUnitJson = { text: capture.text, ...(unitId ? { unitId } : {}), contexts: ctx };
+      row = { id: uuidv7(this.clock, this.rng), profileId, kind: 'captured', ...(capture.lemmaKey ? { lemmaKey: capture.lemmaKey } : {}), json, createdAt: now, updatedAt: now };
+    }
+    await repo.putUserUnit(row);
+    await repo.putCapture({ ...capture, status: 'added' });
+    return row;
+  }
+
+  async dismissCapture(lang: string, capture: CaptureRow): Promise<void> {
+    await (await this.repos.lang(lang)).putCapture({ ...capture, status: 'dismissed' });
+  }
+
+  /**
+   * Dictation result as evidence (ADR-0042): one exposure event (L facet, weight 0.15, no rating, never
+   * mastery-eligible) per unit the text was written for. Floor passages have no units and log nothing.
+   */
+  async dictationExposure(a: { profileId: string; lang: string; text: ReaderText; correct: boolean; response: string; rtMs: number }): Promise<number> {
+    if (a.text.source !== 'context' || a.text.unitIds.length === 0) return 0;
+    const repo = await this.repos.lang(a.lang);
+    const deviceId = await this.deviceId();
+    for (const unitId of a.text.unitIds) {
+      const ev = evidenceOnlyEvent({ kind: 'exposure', clock: this.clock, rng: this.rng, profileId: a.profileId, lang: a.lang, deviceId, sessionId: `dictation:${a.text.id}`, unitId, facet: 'L', contextId: a.text.id, taskType: 'dictation', correct: a.correct, response: a.response, rtMs: a.rtMs });
+      await repo.recordReview({ ...ev, taskFormat: 'typedSentence' }, []);
+    }
+    this.cache.clear();
+    return a.text.unitIds.length;
+  }
+}

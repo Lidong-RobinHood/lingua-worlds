@@ -3,17 +3,23 @@
 // for reading/listening, learning, speaking track). Same data in every world; no guilt copy, no red.
 import { useEffect, useState } from 'react';
 import { MODEL_SKILLS } from '@lw/core';
-import type { ModelSkill, ProgressSummary } from '@lw/core';
+import type { CollectibleRow, ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { MetaphorAlbum } from '../../ui/components/Collectibles';
+import { Ornament } from '../../ui/components/Mascot';
 
 interface LangProgress {
   rulers: Record<ModelSkill, { position: number; label: string }>;
   ticks: { position: number; label: string }[];
   summary: ProgressSummary;
+  /** §26.2 "Test me out of this" scopes above the writing position. */
+  scopes: { label: string; band: [number, number] }[];
+  /** §17 honest-mastery rate (with n) and §13 top-3 error-bank focus. */
+  insights: Awaited<ReturnType<SeedRunner['insights']>>;
 }
 
 const pct = (x: number) => `${Math.max(0, Math.min(100, x))}%`;
@@ -41,7 +47,9 @@ export function Progress() {
   const nav = useNav();
   const { profile, langs } = useProfile();
   const study = langs.filter((l) => l.enabled && l.role === 'study');
+  const [collectibles, setCollectibles] = useState<CollectibleRow[]>([]);
   const [data, setData] = useState<Record<string, LangProgress>>({});
+  const [trail, setTrail] = useState<TrailState | undefined>();
   const studyKey = study.map((l) => l.lang).join(',');
 
   useEffect(() => {
@@ -51,9 +59,16 @@ export function Progress() {
       const out: Record<string, LangProgress> = {};
       for (const l of study) {
         const entry = s.packs.find((p) => p.pack.manifest.lang === l.lang);
-        if (entry) out[l.lang] = await s.runner.progress({ profileId: profile.id, lang: l.lang, manifest: entry.pack.manifest });
+        if (!entry) continue;
+        const args = { profileId: profile.id, lang: l.lang, manifest: entry.pack.manifest };
+        out[l.lang] = { ...(await s.runner.progress(args)), scopes: await s.placement.challengeScopes(args), insights: await s.runner.insights(args) };
       }
-      if (live) setData(out);
+      const tr = await s.runner.trail(profile.id);
+      const col = await s.repos.core.listCollectibles(profile.id);
+      if (!live) return;
+      setCollectibles(col);
+      setData(out);
+      setTrail(tr);
     })();
     return () => {
       live = false;
@@ -62,12 +77,26 @@ export function Progress() {
 
   if (!profile) return null;
   return (
-    <Screen title={t('progress.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+    <Screen title={t('progress.title')} skin="progress" back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+      {trail && trail.totalDays > 0 && (
+        <div className="card stack" data-testid="trail">
+          {trail.welcomeBack && <p>{t('progress.welcomeBack')}</p>}
+          <p>{t('progress.trail', { n: trail.totalDays })}</p>
+          <p className="muted small">
+            <span aria-hidden="true" className="trail-strip">
+              {trail.week.map((d) => (d ? '▇' : '·')).join(' ')}
+            </span>{' '}
+            {t('progress.trailWeek', { n: trail.week.filter(Boolean).length })}
+          </p>
+        </div>
+      )}
       {study.map((l) => {
-        const m = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest;
+        const entry = s.packs.find((p) => p.pack.manifest.lang === l.lang);
+        const m = entry?.pack.manifest;
         const d = data[l.lang];
         return (
           <section key={l.lang} className="stack" data-testid={`progress-${l.lang}`}>
+            <Ornament name="divider" />
             <h2 lang={m?.bcp47}>{m?.displayName.native ?? l.lang}</h2>
             {!d ? (
               <p className="muted">{t('common.loading')}</p>
@@ -78,6 +107,18 @@ export function Progress() {
                     <Ruler key={k} name={t(`progress.skill.${k}`)} position={d.rulers[k].position} label={d.rulers[k].label} ticks={d.ticks} />
                   ))}
                   <p className="muted small">{t('progress.estimate')}</p>
+                  {d.scopes.length > 0 && (
+                    <div className="stack" data-testid="challenge-entry">
+                      <p className="muted small">{t('challenge.offer')}</p>
+                      <div className="row">
+                        {d.scopes.map((sc) => (
+                          <button key={sc.band.join('-')} type="button" className="btn" onClick={() => nav.go(`/challenge/${encodeURIComponent(l.lang)}/${Math.round(sc.band[0])}-${Math.round(sc.band[1])}`)}>
+                            {t('challenge.testMe', { level: sc.label })}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <div className="card stack" data-testid="mastery">
                   <p>
@@ -90,8 +131,25 @@ export function Progress() {
                   </p>
                   <p>{t('progress.learning', { n: d.summary.learning })}</p>
                   <p>{t('progress.speaking', { self: d.summary.spoken.selfChecked, verified: d.summary.spoken.verified })}</p>
+                  <p data-testid="honest-rate">
+                    {d.insights.honest.rate === null ? t('progress.honestNone', { n: d.insights.honest.n }) : t('progress.honest', { passes: d.insights.honest.passes, n: d.insights.honest.n, rate: Math.round(d.insights.honest.rate * 100) })}
+                  </p>
                   <p className="muted small">{t('progress.masteryHelp')}</p>
                 </div>
+                {/* §3.11 progress metaphor (stamp book / carnet / mosaic) with the earned pieces (cumulative, also in calm mode) */}
+                {entry && <MetaphorAlbum pack={entry.pack} earned={collectibles.filter((r) => r.world === entry.pack.fun?.world).map((r) => r.designId)} glossLang={profile.supportLangs[0] ?? m?.supportLanguages[0] ?? ''} />}
+                {d.insights.focus.length > 0 && (
+                  <div className="card stack" data-testid="focus">
+                    <p>{t('progress.focus')}</p>
+                    <ul>
+                      {d.insights.focus.map((f) => (
+                        <li key={f.tag}>
+                          {t(`errorCat.${f.category as ErrorCategory}`)} <span className="muted small">({f.tag})</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </>
             )}
           </section>

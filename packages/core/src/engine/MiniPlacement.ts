@@ -2,9 +2,9 @@
 // MINI_PLACEMENT.itemsPerSkill items per skill; answers are `probe` events (weight 1, FSRS and mastery untouched).
 // The bracket rule (θ := hardest correct-and-sure d_eff when a harder miss lies ≤ 8 above) lives in LearnerReplay.
 import { MINI_PLACEMENT } from '../config/defaults';
+import { PROBE_STEP, PROBE_BRACKET } from '../config/defaults';
+export { PROBE_STEP, PROBE_BRACKET };
 
-export const PROBE_STEP = 4;
-export const PROBE_BRACKET = 8;
 
 export interface ProbeUnit {
   id: string;

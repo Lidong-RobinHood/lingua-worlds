@@ -1,5 +1,6 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
 import type { FacetCode, RegisterValue } from '../model/enums';
+import type { WorldDefinition } from './world';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -36,12 +37,55 @@ export interface AnswerChecker {
   check(answer: string, expected: Expected, opts: { mode: CheckMode }): CheckResult;
 }
 
+/** LANGUAGE_PACK_SPEC §3.1 tap target: [start, end) offsets into the text. */
+export interface WordSegment {
+  text: string;
+  start: number;
+  end: number;
+}
+
+/** LANGUAGE_PACK_SPEC §3.7 inline reading aid on a display text (ruby, IPA, liaison mark …). */
+export interface ReadingAnnotation {
+  start: number;
+  end: number;
+  /** Text shown above/next to the span (e.g. furigana, IPA). */
+  ruby: string;
+}
+/**
+ * LANGUAGE_PACK_SPEC §3.7 reading aids (hook, M3). A pack declares only modes it has data for; `annotate` returns
+ * undefined when it has no data for this text, and the reader then shows the plain text (never invented aids).
+ */
+export interface ReadingAids {
+  /** Mode ids (e.g. furigana always/tap/never/auto-known); labels are UI keys `reader.aidMode.<id>`. */
+  modes: string[];
+  defaultMode: string;
+  annotate(text: string, mode: string): ReadingAnnotation[] | undefined;
+}
+
+/** A licensed dictionary entry (PRIVACY_AND_LICENSES §5; JMdict / Wiktextract subsets in M3 when fetched). */
+export interface DictionaryEntry {
+  headword: string;
+  reading?: string;
+  /** Senses per support language. */
+  senses: Record<string, string[]>;
+}
+/** Optional pack dictionary: only shipped when its licence is clear and the ledger row exists. */
+export interface Dictionary {
+  /** Ledger id of the data set (licence-ledger.csv). */
+  ledgerId: string;
+  /** Credit line shown under each entry. */
+  credit: string;
+  lookup(lemma: string): DictionaryEntry[];
+}
+
 export interface Typography {
   /** Display only; never applied to stored data (LANGUAGE_PACK_SPEC §3.6). */
   display(text: string): string;
 }
 
 import type { FrontierParams } from '../engine/LearnerModel';
+import type { CalendarEvent, CalendarTables } from '../culture/CalendarEngine';
+import type { CollectibleCategory } from '../fun/Collectibles';
 
 export interface PackManifestLite {
   id: string;
@@ -52,6 +96,8 @@ export interface PackManifestLite {
   supportLanguages: string[];
   lexemeEntry: 'read' | 'listen';
   releaseSlices: { id: string; milestone: string }[];
+  /** LANGUAGE_PACK_SPEC §9.4: honest coverage claim shown in pack settings (optional until every pack states it). */
+  contentCeiling?: { label: string; d: number; note: string };
   /**
    * Self-rated level choices (LANGUAGE_PACK_SPEC §3.18 ExamMapping subset): label, official CEFR range and the seed
    * `d0` on the shared continuity scale (ALGORITHMS §6.5 table).
@@ -63,6 +109,8 @@ export interface PackManifestLite {
   frontier: FrontierParams;
   /** Pack copy shown by generic screens (UI_SPEC §3.3, §11). */
   copy: { almost: string };
+  /** LANGUAGE_PACK_SPEC §2 world summary: the pack's default world (data-world = id) and theme (M3). */
+  world?: { id: string; defaultTheme: string; themes: string[]; mascots: string[]; defaultMascot: string };
 }
 
 /** LANGUAGE_PACK_SPEC §3.9 input method. */
@@ -75,12 +123,165 @@ export interface InputMethod {
   inputAttrs: { lang: string; autocapitalize: 'off'; autocorrect: 'off'; spellcheck: false };
 }
 
+import type { CoreErrorGroup, FewShot, Persona, RegisterLevel } from '../prompts/shared';
+import type { SpeechData } from '../ai/SpeechGrading';
+
+/** §3.14 writing task card (UI_SPEC §3.7): situation + register target; `modelAnswer` feeds the offline path. */
+export interface WritingTaskDef {
+  id: string;
+  /** Task prompt in the target language. */
+  prompt: string;
+  /** Situation line (target language), also sent to the writing prompt. */
+  situation: string;
+  register: RegisterLevel;
+  targetUnitIds: string[];
+  modelAnswer: string;
+  /** Short help per support language (optional). */
+  help?: Record<string, string>;
+}
+/** §3.14 / PROMPTS §3 scenario card ("cartes du jour"): persona + situation + goal. */
+export interface ScenarioDef {
+  id: string;
+  personaId: string;
+  /** Card title in the target language. */
+  title: string;
+  situation: string;
+  goal: string;
+  targetUnitIds: string[];
+  help?: Record<string, string>;
+}
+/** LANGUAGE_PACK_SPEC §3.14 AI profile (persona records inline instead of `personaIds`). */
+export interface AiProfile {
+  tutorNotes: Record<string, string>;
+  registerDefault: string;
+  forbiddenProduction: string[];
+  varietyRule: string;
+  personas: Persona[];
+  scenarios: ScenarioDef[];
+  writingTasks: WritingTaskDef[];
+  correctionExamples: FewShot[];
+}
+/** LANGUAGE_PACK_SPEC §3.12 error taxonomy: every pack tag maps to a core group. */
+export interface ErrorTaxonomy {
+  tags: Record<string, { group: CoreErrorGroup; label: Record<string, string> }>;
+}
+
 export interface LanguagePack {
   manifest: PackManifestLite;
   /** §3.9 (optional until every pack declares it). */
   input?: InputMethod;
-  text: { typography: Typography; normalise(input: string): NormaliseResult };
+  text: {
+    typography: Typography;
+    normalise(input: string): NormaliseResult;
+    /** §3.1 tap targets for any text; default: core `tapSegments` (words with spaces, else characters). */
+    segmentWords?(text: string): WordSegment[];
+    /** §3.2 deinflection (basic): lemma candidates for a surface form; only candidates the pack knows are used. */
+    lemmaCandidates?(surface: string): string[];
+    /** §3.1 / ALGORITHMS §7: closed-class words that always count as known (lower-case surface). */
+    alwaysKnown?(surface: string): boolean;
+  };
   check: AnswerChecker;
   /** LANGUAGE_PACK_SPEC §3 MemoryAids (subset): the pack's hook pool for the §14 rescue sheet. */
   aids?: { mnemonicPool: PoolHook[] };
+  /** §3.14 (M5; optional until every pack declares it). */
+  ai?: AiProfile;
+  /** §3.12 (M5; optional until every pack declares it). */
+  errors?: ErrorTaxonomy;
+  /** §3.4 transcript-sensitive list for STT grading (empty until the owner checked it). */
+  speech?: SpeechData & { note: string };
+  /** §3.7 reading aids (furigana modes, IPA, liaison) — declared only with real data. */
+  readingAids?: ReadingAids;
+  /** Licensed dictionary for tap-lookup after the pack's own unit glosses (M3; optional). */
+  dictionary?: Dictionary;
+  /** LANGUAGE_PACK_SPEC §3.15 culture data: the seasonal calendar (M6). */
+  calendar?: PackCalendar;
+  /** LANGUAGE_PACK_SPEC §3.16 world: progress metaphor with collectibles, and the quest templates (ALGORITHMS §22). */
+  fun?: PackFun;
+  /** §3.16 world: theme tokens, mascot, progress metaphor, transition, mascot copy (M3; optional until every pack declares it). */
+  world?: WorldDefinition;
+  /** `storySeasons` (CONTENT_PIPELINE §5.3, ADR-0045 Proposed): season ids and a lazy loader (not bundled up front). */
+  story?: { seasonIds: string[]; load(seasonId: string): Promise<PackStorySeason> };
+}
+
+/** TL text with support-language glosses; `audio` when a clip was rendered (DATA_MODEL §3.1 audio shape). */
+export interface StoryText {
+  text: string;
+  gloss: Record<string, string>;
+  audio?: { clipHash: string; durMs: number };
+}
+/** One story line (episode script or reading scene); ids are stable `<season>.c<n>.e<NN>` / `.r<NN>`. */
+export interface StoryLine extends StoryText {
+  id: string;
+  /** cast id for episode lines; reading lines have none. */
+  speaker?: string;
+}
+/** CONTENT_PIPELINE §5.3 chapter: target units, one cultural beat, one audio episode script, one reading scene,
+ * one speaking scene and one curiosity hook. No branching (branchingAudio is parked). */
+export interface PackStoryChapter {
+  id: string;
+  n: number;
+  title: StoryText;
+  targetUnitIds: string[];
+  culturalBeat: StoryText;
+  episode: StoryLine[];
+  reading: StoryLine[];
+  speaking: { prompt: StoryText; model: StoryText };
+  hook: StoryText;
+}
+/** CONTENT_PIPELINE §5.3 season frame: premise and original cast with a voice profile; visibly unreviewed until checked. */
+export interface PackStorySeason {
+  id: string;
+  title: StoryText;
+  premise: StoryText;
+  cast: { id: string; name: string; role: Record<string, string>; voiceProfile: { register: string; fillers: string[]; avoid: string[] } }[];
+  chapters: PackStoryChapter[];
+  review: 'unreviewed' | 'approved';
+}
+
+/** §3.15 calendar event with its TL name and a short support-language note (no medical, legal or historical claims). */
+export interface PackCalendarEvent extends CalendarEvent {
+  /** TL name, shown with `lang` set. */
+  name: string;
+  /** support-language note keyed by language code. */
+  note: Record<string, string>;
+  /** content state; every event is visibly flagged until reviewed (PRIVACY_AND_LICENSES, CONTENT_PIPELINE §5.5). */
+  review: 'unreviewed' | 'approved';
+}
+export interface PackCalendar {
+  events: PackCalendarEvent[];
+  /** precomputed date tables (ALGORITHMS §21; none needed when every rule is fixed, weekday or Easter-based). */
+  tables: CalendarTables;
+}
+
+/** A measurable quest goal: completed sessions of a mode in this pack since the quest was offered. */
+export interface QuestGoal {
+  kind: 'sessions';
+  mode: 'screen' | 'audio';
+  /** only sessions planned for at least this many minutes count. */
+  minMinutes?: number;
+  count: number;
+}
+/** ALGORITHMS §22 quest template (pack data): addresses one strand deficit; `tl` is a short TL title. */
+export interface PackQuestTemplate {
+  id: string;
+  deficit: 'input' | 'output' | 'language' | 'fluency';
+  goal: QuestGoal;
+  tl: string;
+}
+/** §3.16 collectible design: a symbol (no artwork) with a micro-lesson on the back (TL phrase + support gloss). */
+export interface PackCollectibleDesign {
+  id: string;
+  category: CollectibleCategory;
+  symbol: string;
+  text: string;
+  gloss: Record<string, string>;
+}
+export interface PackFun {
+  /** world id (UI_SPEC §4.3), used as the collectible `world`. */
+  world: string;
+  /** progress metaphor name per UI language; packs with a `world` take it from `world.progressMetaphor` instead. */
+  metaphor?: { id: string; label: Record<string, string> };
+  /** symbol-only designs for packs without a `world`; with a world, its drawn `progressMetaphor.collectibles` are used. */
+  collectibles?: PackCollectibleDesign[];
+  quests: PackQuestTemplate[];
 }

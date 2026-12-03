@@ -1,48 +1,10 @@
-import { z } from 'zod';
 import raw from '../data/typology.json';
+import type { Typology, TypologyRegistry } from './schema';
 
-/** LANGUAGE_PACK_SPEC §8.1. */
-export const typologySchema = z.object({
-  lang: z.string().min(2),
-  family: z.string(),
-  branch: z.string().optional(),
-  scripts: z.array(z.object({ id: z.string(), name: z.string() })).min(1),
-  borrowedScripts: z.array(
-    z.object({
-      targetScript: z.string(),
-      sourceScript: z.string(),
-      transfers: z.array(z.enum(['meaning', 'form', 'reading'])),
-      note: z.string(),
-    }),
-  ),
-  wordOrder: z.enum(['SVO', 'SOV', 'VSO', 'V2', 'free']),
-  morphology: z.enum(['isolating', 'agglutinative', 'fusional', 'polysynthetic']),
-  prosody: z.array(z.enum(['tone', 'pitch-accent', 'stress', 'syllable-timed', 'stress-timed', 'mora-timed'])).min(1),
-  gender: z.enum(['none', 'm-f', 'm-f-n', 'noun-classes']),
-  honorifics: z.enum(['none', 'T-V', 'grammaticalised']),
-  articles: z.enum(['none', 'definite', 'def+indef']),
-  caseMarking: z.enum(['none', 'particles', 'inflectional']),
-  proDrop: z.boolean(),
-  cognateFamilies: z.array(z.string()),
-});
-export type Typology = z.infer<typeof typologySchema>;
+export type { ScriptReader, Typology, TypologyRegistry } from './schema';
 
-export const scriptReaderSchema = z.object({
-  script: z.string(),
-  reads: z.array(z.string()),
-  transfers: z.array(z.enum(['meaning', 'form', 'reading'])),
-  note: z.string(),
-});
-export type ScriptReader = z.infer<typeof scriptReaderSchema>;
-
-export const typologyRegistrySchema = z.object({
-  version: z.string(),
-  note: z.string(),
-  scriptReaders: z.array(scriptReaderSchema),
-  languages: z.array(typologySchema),
-});
-
-const registry = typologyRegistrySchema.parse(raw);
+// Shape checked by test/typology.test.ts against `typologyRegistrySchema` (no zod at runtime).
+const registry = raw as TypologyRegistry;
 const byLang = new Map(registry.languages.map((t) => [t.lang, t]));
 
 /** Typology of any language in the registry, keyed by BCP-47 primary tag; undefined if unknown. */

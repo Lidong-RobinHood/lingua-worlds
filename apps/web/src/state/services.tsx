@@ -1,6 +1,7 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { BackupService, ClipPlayer, FloorContent, Clock, FilePort, LanguagePack, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, AppearancePort } from '@lw/core';
+import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
 
 export interface PackEntry {
@@ -26,10 +27,26 @@ export interface Services {
   files: FilePort;
   clips: ClipPlayer;
   persistence: StoragePersistence;
-  runner: SeedRunner;
+  /** a lazy stand-in (compose.ts): only the async members are offered; `check` is synchronous, use `pack.check`. */
+  runner: Omit<SeedRunner, 'check'>;
+  /** §6.4 placement and §26.2 challenges (M4). */
+  placement: PlacementService;
+  /** §12 commute episodes (M2b). */
+  commute: CommuteService;
+  episodePlayer: EpisodePlayer;
+  /** M3 reader, capture inbox, dictation evidence (UI_SPEC §3.5, §3.6, §3.10). */
+  reader: ReaderService;
   backup: BackupService;
+  /** §18 plateau, §22 quests and collectibles, culture shelf (M6). */
+  fun: FunService;
+  /** UI_SPEC §3.15 practice mock: MC only here, 'mock' events (weight 0.3), never FSRS or mastery (M6). */
+  mockExam: MockExamService;
+  /** device region for the culture calendar (ADR-0010); the per-pack override wins. */
+  deviceRegion(): string | undefined;
   packs: PackEntry[];
+  /** Loaded UI catalogs (English always; others after `loadCatalog`). */
   catalogs: Record<string, Record<MessageKey, string>>;
+  loadCatalog(lang: string): Promise<void>;
   uiLangs: string[];
   deviceUiLangs: string[];
   credits: string;
@@ -38,6 +55,12 @@ export interface Services {
   savePref(key: string, value: string): void;
   /** Set when the service worker has a new version waiting (registerType 'prompt'). */
   updateReady: { subscribe(cb: (ready: boolean) => void): () => void; apply(): void };
+  /** M5: optional AI providers (Settings → AI); nothing is sent without enable + consent + a learner action. */
+  ai: AiFacade;
+  /** Push-to-talk microphone, when the platform has one. */
+  recorder?: Recorder;
+  /** M3 worlds: root attributes and world transitions (UI_SPEC §4.1, §4.5). */
+  appearance: AppearancePort;
 }
 
 export const ServicesContext = createContext<Services | null>(null);

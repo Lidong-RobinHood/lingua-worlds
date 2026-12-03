@@ -149,7 +149,7 @@ db.version(1).stores({
   learnerCells: '[profileId+cellKey], profileId',
   knowledge:    '[profileId+unitId+skill], [profileId+inferred]',
   mastery:      '[profileId+unitId+facet], [profileId+masteredAt], [profileId+lastAuditAt]',
-  audits:       'id, [profileId+weekKey], unitId',
+  audits:       'id, [profileId+weekKey], [profileId+status], unitId',   // v2 (M4): [profileId+status]
   errorBank:    'id, [profileId+category], [profileId+tag], unitId, updatedAt',
   contextsSeen: '[profileId+unitId+contextId], [profileId+unitId]',
   mnemonics:    'id, [profileId+unitId], status, updatedAt',
@@ -291,11 +291,12 @@ Rules:
 - Upgrades MUST be idempotent and MUST NOT delete user rows; obsolete fields are left in place until a later cleanup version.
 - `core` and each `lang-*` DB version independently. The current versions are recorded in `core.meta.schemaVersion` as `{core: 1, "lang-ja": 1, ...}` for diagnostics and backups.
 
-### 5.2 Planned upgrade path (examples, not implemented in v1)
-| Version | Change |
-|---|---|
-| lang v2 | Add `[profileId+lastReview]` index for plateau windows if profiling shows a need. |
-| lang v3 | Split `knowledge` per cluster if probing tables grow. |
+### 5.2 Upgrade path
+| Version | Change | Status |
+|---|---|---|
+| lang v2 | Add `audits` index `[profileId+status]` (open audits of earlier weeks are closed on plan, ALGORITHMS §17). No row changes. | Done (M4) |
+| later | Add `[profileId+lastReview]` index for plateau windows if profiling shows a need. | Planned |
+| later | Split `knowledge` per cluster if probing tables grow. | Planned |
 
 ### 5.3 Pack content upgrades
 Until the ES pilot, pack releases **only add or edit** units and never remove or rename ids, so steps 1–2 suffice; the `idMap` path (steps 3–5) is **[P]** and is built before the first release that must rename or remove an id.

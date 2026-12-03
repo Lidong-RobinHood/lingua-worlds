@@ -1,4 +1,5 @@
-/* UI_SPEC §4.2 token names; neutral world values (M1). Worlds override these from M3. */
+/* UI_SPEC §4.2 token names; neutral world values (M1). Pack worlds override them from their theme CSS (M3, §4.3);
+   modes.css adds reduced motion, focus, calm, high contrast and forced colours. */
 :root {
   --c-bg: #fbf7ef; --c-surface: #ffffff; --c-surface-2: #f2ece0; --c-text: #1f2a30; --c-text-muted: #55636b;
   --c-primary: #264653; --c-on-primary: #ffffff; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
@@ -13,13 +14,23 @@
   --ease-world: cubic-bezier(0.2, 0.8, 0.2, 1); --motion-energy: 0.8;
   --d-instant: 80ms; --d-fast: 140ms; --d-base: 240ms; --d-slow: 420ms; --d-reward: 900ms;
   --s-0: 0; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 40px;
-  color-scheme: light dark;
+  --frame-style: solid; --reward-style: badge; --pattern-bg: none; --pattern-opacity: 0;
+  --z-base: 0; --z-sticky: 10; --z-sheet: 20; --z-toast: 30; --z-modal: 40;
+  color-scheme: light;
+}
+/* neutral dark: data-mode is set before first paint (§4.1); the media query covers a page without it */
+:root[data-world='neutral'][data-mode='dark'] {
+  --c-bg: #141a1e; --c-surface: #1d252a; --c-surface-2: #253037; --c-text: #eef2f3; --c-text-muted: #a9b6bc;
+  --c-primary: #8ecae6; --c-on-primary: #10202a; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
+  --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6; --c-ornament: #b8953f; --c-ornament-2: #5fb3a8;
+  color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mode]) {
     --c-bg: #141a1e; --c-surface: #1d252a; --c-surface-2: #253037; --c-text: #eef2f3; --c-text-muted: #a9b6bc;
     --c-primary: #8ecae6; --c-on-primary: #10202a; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
-    --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6;
+    --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6; --c-ornament: #b8953f; --c-ornament-2: #5fb3a8;
+    color-scheme: dark;
   }
 }
 @media (prefers-reduced-motion: reduce) { :root { --d-fast: 0ms; --d-base: 0ms; --d-slow: 0ms; --d-reward: 0ms; } }
@@ -27,7 +38,8 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--c-bg); color: var(--c-text); font-family: var(--font-ui); font-size: max(var(--fs-body-min), var(--t-md)); line-height: var(--lh-text); }
 body { min-height: 100dvh; }
-#root { max-width: 560px; margin: 0 auto; padding: var(--s-4) var(--s-4) calc(var(--s-8) + env(safe-area-inset-bottom)); }
+/* Safe areas on every side (ARCHITECTURE §9 rule 8): the Capacitor iOS shell runs under the status bar, and landscape notches cut the sides. */
+#root { max-width: 560px; margin: 0 auto; padding: calc(var(--s-4) + env(safe-area-inset-top, 0px)) calc(var(--s-4) + env(safe-area-inset-right, 0px)) calc(var(--s-8) + env(safe-area-inset-bottom, 0px)) calc(var(--s-4) + env(safe-area-inset-left, 0px)); }
 h1, h2, h3 { line-height: var(--lh-heading); font-family: var(--font-display); }
 h1 { font-size: var(--t-xl); margin: var(--s-4) 0 var(--s-3); }
 h2 { font-size: var(--t-lg); margin: var(--s-6) 0 var(--s-2); }
@@ -77,3 +89,25 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .accent-bar { flex-wrap: wrap; gap: var(--s-1); }
 .accent-key { min-width: 44px; min-height: 44px; border: var(--bw) solid var(--c-line); border-radius: var(--r-sm); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--t-lg); cursor: pointer; }
 .accent-key:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+/* commute player (§12): large one-thumb targets; the car screen shows only the safety line and big controls */
+.commute-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); }
+.btn-big { min-height: 72px; font-size: var(--t-lg); border-radius: var(--r-lg); padding: 0 var(--s-2); }
+.safety { border-left: 6px solid var(--c-accent); font-size: var(--t-lg); }
+.tl-line { font-size: var(--fs-reading); line-height: 1.7; }
+.recap-list { list-style: none; padding: 0; margin: 0; }
+.recap-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) 0; border-bottom: var(--bw) solid var(--c-line); }
+.err { text-decoration: underline wavy var(--c-retry); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+/* M3 reader, lookup sheet, capture inbox (UI_SPEC §3.5, §3.10) */
+.plain { list-style: none; padding: 0; margin: 0; }
+.reader-item { display: block; text-align: left; width: 100%; font: inherit; color: inherit; cursor: pointer; }
+.reader-preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.reader-text { line-height: 1.9; hyphens: auto; }
+.reader-text ruby rt { font-size: 0.55em; user-select: none; }
+.note-marker { min-width: 44px; min-height: 44px; border: var(--bw) solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface-2); color: var(--c-text); font: inherit; cursor: pointer; }
+.sheet { position: sticky; bottom: var(--s-2); z-index: 20; box-shadow: var(--e-3); }
+ins { text-decoration: none; }
+
+/* M6 fun and culture (UI_SPEC §3.11, §3.12, §3.14): calm lists, no pop-ups */
+.collectibles { list-style: none; padding: 0; margin: 0; }
+.collectibles li { padding: var(--s-1) 0; }
+.collectible-symbol { display: inline-block; min-width: 1.6em; text-align: center; color: var(--c-ornament-2); font-size: var(--t-lg); }

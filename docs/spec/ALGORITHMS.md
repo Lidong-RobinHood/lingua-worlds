@@ -93,6 +93,21 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `CAR_MIN_STABILITY_DAYS` | 7 | §9, §12 |
 | `IMMERSION_DIAL_DEFAULT` | from pack manifest (ja 3, fr 2, es 2) | §9 |
 | `CULTURE_NEW_PER_SESSION` / `PER_DAY` | 1 / 3 | §9 |
+| *Added in M4 (`ENGINE_PARAMS_VERSION` 2; values from the section texts unless marked ADR-0039)* | | |
+| `COVERAGE_KNOWN_R` / `COVERAGE_BANDS` / `COVERAGE_GRAMMAR_K` / `COVERAGE_GRAMMAR_SLACK` | 0.90 / `{comfort: 0.98, standard: 0.95, intensive: 0.90}` / 0.6 / 0.05 | §7 |
+| `ERROR_FOCUS_WINDOW_DAYS` / `ERROR_FOCUS_TOP` / `ERROR_RECURRENCE_PIECES` / `ERROR_FEEDBACK_MAX_CATEGORIES` | 28 / 3 / 3 / 3 | §13 |
+| `FORECAST_HORIZON_DAYS` / `FORECAST_PEAK_DAYS` / `FORECAST_PEAK_FACTOR` / `NEW_CARD_INTRO_REVIEWS` / `NEW_CARD_AGAIN_DEPTH` | 30 / 7 / 1.5 / 2 / 3 | §15 |
+| `AUDIT_SHARE` / `AUDIT_MIN` / `AUDIT_MAX` / `AUDIT_PER_SESSION` / `FALSE_FRIEND_AUDIT_WEIGHT` | 0.05 / 3 / 10 / 2 / 2.0 | §17 |
+| `AUDIT_AGE_DAYS` / `AUDIT_FRESH_CONTEXT_DAYS` / `AUDIT_RATE_WEEKS` | 30 / 30 / 12 | §17 |
+| `PLATEAU` | `{practisingShare 0.7, tagMinCount 3, topTags 3, masteredMinB 10, masteredDropShare 0.5, maxActions 2, stretchTarget 0.8, stretchDays 7}` | §18 |
+| `WHY_UNIT_KINDS` / `WHY_LEARNER_WEIGHT` | grammar, variant, pragmatics, chunk / `{self 0.3, ok/partial/wrong 1.0}` (ADR-0039) | §19 |
+| `PLACEMENT` | `{minutes [10,20,40], cellBudgetItems 4 (6 for global skill cells, ADR-0039), ancestorNearDist 3, ancestorKNear 0.85, ancestorKFar 0.75, seedStabilityDays 10, descendantKCap 0.3, spotCheckFailures 2, knowThisK 0.85, reprobeEveryDays [28,42]}` | §6.4 |
+| `JUMP_AHEAD` / `CLEAN_RUN` / `YESNO_TEST` | `{items 10–15, pass 0.8, probationDays 14, cooldownDays 7}` / `{seconds 120, items 4–6, postponeDays 2}` / `{real 48, pseudo 12, every 28–35 d, maxFalseAlarm 0.25}` | §26 |
+| `EPISODE_MINUTES` / `MAX_BLOCKS` / `FLOOR_OVERHEAD_MIN` / `MIN_BLOCK_MINUTES` / `INTERFERENCE_COOLDOWN_HOURS` | `[10,15,20,30,45]` / per budget / per budget / 5 (2 in micro) / 4 | §10, §12 |
+| `ALLOCATOR_SCORE` / `PROFILE_WEIGHT` / `LANG_SWITCH_BUFFER_SEC` / `DEEP_*` | see `defaults.ts`; deep 30-min scaling in ADR-0039 | §10, §11 |
+| `REGISTER_VARIANT_NEW_SHARE` / `SLANG_PER_SESSION` / `REGISTER_GATE_D_STABILITY_DAYS` | 0.15 / 2 / 7 | §20 |
+| `CALENDAR_WINDOW_DAYS` / `TRAIL_RUN` / `QUESTS_PER_WEEK` | `{before 7, after 3}` / `{windowDays 7, minDays 5}` / 3 | §21, §22 |
+| `TRANSFER_*` | see `defaults.ts`; `TRANSFER_MORPH_DIST` and `TRANSFER_PRON_WEIGHT` steps chosen in ADR-0039 | §23 |
 
 ---
 
@@ -460,7 +475,7 @@ The full placement above (10/20/40 min, transfer-ordered cells, ancestor inferen
 - Offered once at the end of onboarding ("Check my level, about 5 minutes") and any time from Settings → Languages; skippable; never forced.
 - Per study pack, for the skills in `MINI_PLACEMENT.skills` (written production, reading) and only on the **global skill cell**: `ProbeService.runCell(skill, budgetItems = MINI_PLACEMENT.itemsPerSkill)` over the units of the installed slices that have content, ordered by d_eff; first item = the unit whose predicted p is closest to 0.5 at the seed θ; production formats for written production, typed meaning recall for reading; after 2 correct-and-sure answers step up to the next unit at least 4 points harder (d_eff), after an error step down to the next unit at least 4 points easier; stop at the budget or when bracketed (a correct-and-sure unit and a failed unit ≤ 8 points apart).
 - Every answer updates θ with weight 1.0 (`LearnerModel.update`). On a bracket, θ is set to the d_eff of the hardest unit answered correctly and sure. If the learner answers the easiest installed unit wrong, θ stays at the seed and §6.3a applies.
-- *Amended by ADR-0037 (proposed): items are chosen by bisection between the hardest correct-and-sure unit and the easiest miss above it (miss = not correct-and-sure, confirmed once), and when nothing is correct-and-sure after ≥ 2 misses θ := min(θ, easiest miss − 4) instead of staying at the seed. The step rule above reached ≈ 37 % on the simulation target.*
+- *Amended by ADR-0037 (accepted): items are chosen by bisection between the hardest correct-and-sure unit and the easiest miss above it (miss = not correct-and-sure, confirmed once), and when nothing is correct-and-sure after ≥ 2 misses θ := min(θ, easiest miss − 4) instead of staying at the seed. The step rule above reached ≈ 37 % on the simulation target.*
 - Not in the minimal probe: ancestor inference, card seeding, spot checks, cluster cells, transfer probe order, listening and speaking cells. Probe answers never change FSRS fields or mastery (TEST_PLAN §4.1 item 2).
 
 ### 6.5 Starting position and ruler display (F-01, F-23)
@@ -848,7 +863,7 @@ priority(card, now): number =
   + (overdueDays(card, now) > OVERDUE_GUARANTEE_DAYS ? 0.5 : 0);
 ```
 Effects: `mild` → new budget × 0.5; due queue ordered by priority and cut to the day's review minutes (the rest simply stays due; FSRS state untouched). `severe` → new budget 0, DR −0.03 for newly scheduled intervals (floor 0.80, recorded per event), culture facet C and maintain-language recognition facets moved to the end. Exit after 3 consecutive days with ratio ≤ 1.0. Copy: "Today's plan fits 15 minutes." Never show an overdue count.
-*Amended by ADR-0038 (proposed): under a guard, cards overdue > `OVERDUE_GUARANTEE_DAYS` are ordered first (oldest first), the rest by `priority`, so the 2-day guarantee below holds whenever those cards fit into the cut.*
+*Amended by ADR-0038 (accepted): under a guard, cards overdue > `OVERDUE_GUARANTEE_DAYS` are ordered first (oldest first), the rest by `priority`, so the 2-day guarantee below holds whenever those cards fit into the cut.*
 Unit tests: ratio thresholds; overdue > 3 d always within the first 2 days' cut; ordering; DR floor; exit rule.
 
 ---

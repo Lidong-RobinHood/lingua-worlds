@@ -1,17 +1,26 @@
-// `pnpm check:packs <id> [--tier seed]` (ROADMAP M1 acceptance; LANGUAGE_PACK_SPEC §9.1): seed slice units with
-// 6 contexts (≥ 1 held out) and audio, lexemes from seedList only, floor starter set in the stated sizes, and the
-// owner's check recorded in content/floor/CHECKED.md. Prints a pass/fail list; exits 1 on any failure.
+// `pnpm check:packs <id> [--tier seed|pilot]` (LANGUAGE_PACK_SPEC §4, §9.1). The tier defaults to the shipped slice
+// (content/seed/slice.json: `<id>-pilot` → pilot, anything else → seed).
+// seed (ROADMAP M1 acceptance): seed slice units with 6 contexts (≥ 1 held out) and audio, lexemes from seedList only,
+// floor starter set in the stated sizes, and the owner's check recorded in content/floor/CHECKED.md.
+// pilot (ROADMAP M7, ES pilot): the §4 content lines with the † values a pilot pack may use; lines that are not content
+// (transfer, world, budgets, code capabilities) are listed as "not automated here" and do not pass or fail.
+// Prints a pass/fail list; exits 1 on any failure.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const [id, ...rest] = process.argv.slice(2);
-const tier = rest.includes('--tier') ? rest[rest.indexOf('--tier') + 1] : 'seed';
-if (!id || tier !== 'seed') {
-  console.error('usage: pnpm check:packs <id> --tier seed   (other tiers arrive with M3)');
+const dir = resolve('packages/packs', id ?? '', 'content');
+const read = (p) => JSON.parse(readFileSync(resolve(dir, p), 'utf8'));
+const sliceId = id && existsSync(resolve(dir, 'seed/slice.json')) ? read('seed/slice.json').sliceId : undefined;
+const tier = rest.includes('--tier') ? rest[rest.indexOf('--tier') + 1] : sliceId === `${id}-pilot` ? 'pilot' : 'seed';
+if (!id || !['seed', 'pilot'].includes(tier)) {
+  console.error('usage: pnpm check:packs <id> [--tier seed|pilot]   (full tier arrives with the first full release)');
   process.exit(2);
 }
-const dir = resolve('packages/packs', id, 'content');
-const read = (p) => JSON.parse(readFileSync(resolve(dir, p), 'utf8'));
+if (tier === 'pilot') {
+  const { pilotChecks } = await import('./check-packs-pilot.mjs');
+  process.exit(pilotChecks(id, dir, read));
+}
 // ROADMAP M1: ≈ sizes per pack (units; floor scenes / natural lines + passages / culture). ±10 % tolerance.
 const TARGET = {
   ja: { units: 100, scenes: 20, lines: 20, passages: 10, culture: 30 },
@@ -59,7 +68,22 @@ else {
 check('floor: coverageAt label on every natural item', natural.every((n) => typeof n.coverageAt === 'number'));
 check('floor: culture lines', near(culture.length, TARGET.culture), `${culture.length} (≈ ${TARGET.culture})`);
 const checked = resolve(dir, 'floor/CHECKED.md');
-check('owner check recorded (content/floor/CHECKED.md)', existsSync(checked) && /checked/i.test(readFileSync(checked, 'utf8')));
+const checkedText = existsSync(checked) ? readFileSync(checked, 'utf8') : '';
+check('owner check recorded (content/floor/CHECKED.md)', /checked/i.test(checkedText));
+// a recorded check may cover only part of the pack (e.g. the M1 seed); later additions waiting for review are named
+if (/not checked yet/i.test(checkedText)) console.log('NOTE content added after the recorded check is still waiting for review (see CHECKED.md)');
+
+// M6 (LANGUAGE_PACK_SPEC §4 "Seasonal calendar", † pilot/seed: ≥ 10 events): date rule + region scope + TL name +
+// support notes on every event, visibly unreviewed until the owner approves; no table-based rule without its table.
+if (existsSync(resolve(dir, 'culture/calendar.json'))) {
+  const cal = read('culture/calendar.json');
+  const ev = cal.events ?? [];
+  const okRule = (r) => (r?.kind === 'fixed' && r.month >= 1 && r.month <= 12 && r.day >= 1 && r.day <= 31) || (r?.kind === 'weekday' && r.weekday >= 0 && r.weekday <= 6 && (r.nth === -1 || (r.nth >= 1 && r.nth <= 5))) || (r?.kind === 'computed' && (r.base === 'easter' || (r.base === 'table' && cal.tables?.[r.tableId])));
+  check('calendar: ≥ 10 events', ev.length >= 10, `${ev.length} events`);
+  const bad = ev.filter((e) => !okRule(e.rule) || !Array.isArray(e.regionScope) || e.regionScope.length === 0 || !e.name || !e.note || Object.keys(e.note).length === 0 || !['unreviewed', 'approved'].includes(e.review));
+  check('calendar: every event has a date rule, region scope, TL name, notes and a review state', bad.length === 0, bad.map((e) => e.id).join(', '));
+  check('calendar: unique ids', new Set(ev.map((e) => e.id)).size === ev.length);
+} else check('calendar: content/culture/calendar.json present', false);
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
 const failed = results.filter((r) => !r.ok).length;

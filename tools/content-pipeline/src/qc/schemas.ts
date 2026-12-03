@@ -27,3 +27,34 @@ export const floorOutputSchema = z
   })
   .strict();
 export type FloorOutput = z.infer<typeof floorOutputSchema>;
+
+// S4 story season (CONTENT_PIPELINE §5.3; shape recorded in ADR-0045, Proposed): one file per season, no branching.
+const storyText = z.object({ text: z.string().min(2), gloss }).strict();
+const storyLine = z.object({ id: z.string(), speaker: z.string().optional(), text: z.string().min(2), gloss }).strict();
+export const storyOutputSchema = z
+  .object({
+    promptVersion: z.literal('story@1'),
+    id: z.string(),
+    title: storyText,
+    premise: storyText,
+    cast: z.array(z.object({ id: z.string(), name: z.string(), role: gloss, voiceProfile: z.object({ register: z.string(), fillers: z.array(z.string()), avoid: z.array(z.string()) }).strict() }).strict()).min(1),
+    chapters: z
+      .array(
+        z
+          .object({
+            id: z.string(),
+            n: z.number().int().positive(),
+            title: storyText,
+            targetUnitIds: z.array(z.string()).min(1),
+            culturalBeat: storyText,
+            episode: z.array(storyLine).min(1),
+            reading: z.array(storyLine).min(1),
+            speaking: z.object({ prompt: storyText, model: storyText }).strict(),
+            hook: storyText,
+          })
+          .strict(),
+      )
+      .min(1),
+  })
+  .strict();
+export type StoryOutput = z.infer<typeof storyOutputSchema>;

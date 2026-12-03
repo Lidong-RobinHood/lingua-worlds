@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 1;
+export const ENGINE_PARAMS_VERSION = 2;
 
 export const DAY_START_HOUR = 4;
 
@@ -109,3 +109,270 @@ export const NOTICE_ITEMS = 2;
 
 /** ALGORITHMS §26.5 evening new / morning review (soft preference; setting "New items in the evening", default on). */
 export const EVENING = { eveningFromHour: 17, morningUntilHour: 12, newWeight: 1.2, morningFirstReviewBonus: 0.3 } as const;
+
+// M4: audits / plateau / why
+/** ALGORITHMS §17 weekly audits: n = clamp(round(AUDIT_SHARE · mastered), AUDIT_MIN, AUDIT_MAX) (all when fewer than AUDIT_MIN). */
+export const AUDIT_SHARE = 0.05;
+export const AUDIT_MIN = 3;
+export const AUDIT_MAX = 10;
+export const AUDIT_PER_SESSION = 2;
+/** §17, §23: sampling weight multiplier for interference (false-friend) items. */
+export const FALSE_FRIEND_AUDIT_WEIGHT = 2.0;
+/** §17 sampling weight: (1 + daysSince(lastAuditAt ?? masteredAt) / AUDIT_AGE_DAYS) · (1 + 1 / (1 + auditPasses)). */
+export const AUDIT_AGE_DAYS = 30;
+/** §17: units without held-out contexts are audited with a context not shown in the last N days. */
+export const AUDIT_FRESH_CONTEXT_DAYS = 30;
+/** §17: honestMasteryRate looks at the last N ISO weeks. */
+export const AUDIT_RATE_WEEKS = 12;
+/** ALGORITHMS §18 plateau detector. */
+export const PLATEAU_WINDOW_DAYS = 28;
+export const PLATEAU_THETA_SLOPE = 1.0;
+export const PLATEAU_COOLDOWN_DAYS = 14;
+export const PLATEAU = {
+  practisingShare: 0.7,
+  tagMinCount: 3,
+  topTags: 3,
+  masteredMinB: 10,
+  masteredDropShare: 0.5,
+  maxActions: 2,
+  stretchTarget: 0.8,
+  stretchDays: 7,
+} as const;
+/** ALGORITHMS §19 "Why?" probes. */
+export const WHY_PROB = 0.15;
+export const WHY_MAX_PER_SESSION = 2;
+export const WHY_UNIT_COOLDOWN_DAYS = 14;
+export const WHY_UNIT_KINDS: readonly string[] = ['grammar', 'variant', 'pragmatics', 'chunk'];
+/** §19: learner-model weight of the logged 'why' event (it never carries a rating, so FSRS and mastery ignore it). */
+export const WHY_LEARNER_WEIGHT = { self: 0.3, ok: 1.0, partial: 1.0, wrong: 1.0 } as const;
+// M4: coverage / error bank / budget
+/** ALGORITHMS §7: a lemma counts as known when R (or K) ≥ this. */
+export const COVERAGE_KNOWN_R = 0.9;
+/** ALGORITHMS §7 lower bounds of the bands (below `intensive` = challenging). */
+export const COVERAGE_BANDS = { comfort: 0.98, standard: 0.95, intensive: 0.9 } as const;
+/** ALGORITHMS §7: a grammar point counts as known at K ≥ 0.6; the band uses min(lexical, grammar + 0.05). */
+export const COVERAGE_GRAMMAR_K = 0.6;
+export const COVERAGE_GRAMMAR_SLACK = 0.05;
+/** TEST_PLAN E8 (M3, ADR-0042): a captured word stays "learning" until it has this many example sentences. */
+export const CAPTURE_LEARNING_CONTEXTS = 3;
+/** ALGORITHMS §13: error-cloze sources, focus window / top-N, recurrence threshold (pieces > 3), feedback cap per piece. */
+export const ERROR_CLOZE_SOURCES: readonly string[] = ['writing', 'conversation', 'speaking'];
+export const ERROR_FOCUS_WINDOW_DAYS = 28;
+export const ERROR_FOCUS_TOP = 3;
+export const ERROR_RECURRENCE_PIECES = 3;
+export const ERROR_FEEDBACK_MAX_CATEGORIES = 3;
+/** ALGORITHMS §15 forecast: horizon, week-1 peak ≤ 1.5 × review budget, a new card = 2 reviews on day 0, Again depth ≤ 3. */
+export const FORECAST_HORIZON_DAYS = 30;
+export const FORECAST_PEAK_DAYS = 7;
+export const FORECAST_PEAK_FACTOR = 1.5;
+export const NEW_CARD_INTRO_REVIEWS = 2;
+export const NEW_CARD_AGAIN_DEPTH = 3;
+// M4: allocator / deep template
+/** ALGORITHMS §0 / §9.3: audio episode budgets (ADR-0003). */
+export const EPISODE_MINUTES = [10, 15, 20, 30, 45] as const;
+/** ALGORITHMS §0: language blocks per session budget (one language per block). */
+export const MAX_BLOCKS: Readonly<Record<number, number>> = { 2: 1, 5: 1, 10: 1, 15: 2, 20: 2, 30: 2, 45: 3, 60: 3 };
+/** ALGORITHMS §0: minutes the floor slots cost per budget (subtracted before strand minutes are assigned). */
+export const FLOOR_OVERHEAD_MIN: Readonly<Record<number, number>> = { 2: 0.4, 5: 0.8, 10: 1, 15: 1.2, 20: 1.5, 30: 2, 45: 2.5, 60: 3 };
+/** ALGORITHMS §0: smallest strand chunk; MIN_BLOCK_MINUTES_MICRO when the budget is ≤ MICRO_BUDGET_MAX. */
+export const MIN_BLOCK_MINUTES = 5;
+export const MIN_BLOCK_MINUTES_MICRO = 2;
+export const MICRO_BUDGET_MAX = 5;
+/** ALGORITHMS §0 / §10 deadline ramp: starts 10 weeks before, weight up to 1 + RAMP_MAX. */
+export const RAMP_START_WEEKS = 10;
+export const RAMP_MAX = 1.0;
+/** ALGORITHMS §0 / §10 / ADR-0017: soft cooldown between study packs with interference watch ≥ medium. */
+export const INTERFERENCE_COOLDOWN_HOURS = 4;
+/** ALGORITHMS §10 score weights: 0.5·risk + 0.3·deficit·pw + 0.2·deadline − 0.3 when a cooldown is active. */
+export const ALLOCATOR_SCORE = { risk: 0.5, deficit: 0.3, deadline: 0.2, cooldownPenalty: 0.3 } as const;
+/** ALGORITHMS §10 profile weight `pw`. */
+export const PROFILE_WEIGHT: Readonly<Record<Profile, number>> = { grow: 1.0, maintain: 0.5, pause: 0.25 };
+/** ALGORITHMS §10: pause languages get half review weight in the review split. */
+export const PAUSE_REVIEW_WEIGHT = 0.5;
+/** ALGORITHMS §10: buffer between two language blocks. */
+export const LANG_SWITCH_BUFFER_SEC = 30;
+/** ALGORITHMS §10: "Explain" returns 1–3 short sentences. */
+export const EXPLAIN_MAX_LINES = 3;
+/** ALGORITHMS §11 deep-session template time boxes in minutes (45-min core; 30 min = no fluency, input 10 min,
+ *  the other boxes scaled to fit 30 — see the module header of session/DeepSessionTemplate.ts). */
+export const DEEP_TEMPLATE_MIN = {
+  45: { opener: 1, warmup: 4, input: 15, language: 10, output: 10, fluency: 4, close: 1 },
+  30: { opener: 1, warmup: 3, input: 10, language: 7.5, output: 7.5, fluency: 0, close: 1 },
+} as const;
+/** ALGORITHMS §11: a 60-min session = 45-min core + a 15-min second input block or second-language block. */
+export const DEEP_EXTENSION_MIN = 15;
+/** ALGORITHMS §11: soft, dismissible break prompt. */
+export const DEEP_BREAK_PROMPT_MIN = 25;
+/** ALGORITHMS §11 meaning-focused input and output blocks. */
+export const DEEP_OUTPUT = { words: [120, 200], speakMinutes: [3, 4], rewriteWorst: 2 } as const;
+export const DEEP_INPUT = { maxQuestions: 3, questionSec: 30 } as const;
+/** ALGORITHMS §11 close block planning estimates (capture captured items, one-line "today I can…"). */
+export const DEEP_CLOSE_SEC = { capture: 15, canDo: 20 } as const;
+// M4: placement / challenge / vocab test
+/**
+ * ALGORITHMS §6.4 full placement. The numbers are the ones written in §6.4's text (the §0 table names only
+ * SPOT_CHECK_SHARE); `minutes` are the onboarding choices, `cellBudgetItems` the runCell default.
+ */
+export const PLACEMENT = {
+  minutes: [10, 20, 40],
+  cellBudgetItems: 4,
+  ancestorNearDist: 3,
+  ancestorKNear: 0.85,
+  ancestorKFar: 0.75,
+  seedStabilityDays: 10,
+  seedDifficulty: 5,
+  descendantKCap: 0.3,
+  spotCheckFailures: 2,
+  remedialMinutes: [3, 5],
+  knowThisK: 0.85,
+  showEasierStep: 5,
+  reprobeEveryDays: [28, 42],
+  reprobeMinutes: 10,
+} as const;
+/** ALGORITHMS §0 / §26.2 jump-ahead challenge (`items` 10–15 → itemsMin/itemsMax); extra fields from §26.2's text. */
+export const JUMP_AHEAD = {
+  itemsMin: 10,
+  itemsMax: 15,
+  pass: 0.8,
+  probationDays: 14,
+  seedStabilityDays: 10,
+  cooldownDays: 7,
+  ancestorK: 0.75,
+  probationFailK: 0.3,
+  missedFrontierWeight: 1.5,
+  missedBoostDays: 14,
+} as const;
+/** ALGORITHMS §0 / §26.3 clean run (`items` 4–6 → itemsMin/itemsMax). */
+export const CLEAN_RUN = { seconds: 120, itemsMin: 4, itemsMax: 6, postponeDays: 2 } as const;
+/**
+ * ALGORITHMS §0 / §26.7 yes/no vocabulary test (`offerEveryDays` 28–35 → min/max). `modelWeight` and `minutes`
+ * are from §26.7's text; `rangeZ` sets the displayed estimate range (normal approximation, ≈ 95 %).
+ */
+export const YESNO_TEST = {
+  real: 48,
+  pseudo: 12,
+  offerEveryDaysMin: 28,
+  offerEveryDaysMax: 35,
+  maxFalseAlarm: 0.25,
+  priorK: 0.6,
+  modelWeight: 0.5,
+  minutes: 3,
+  rangeZ: 1.96,
+} as const;
+// M4: register / calendar / fun / transfer
+// ---- register service (ALGORITHMS §20; §0 REGISTER_VARIANT_NEW_SHARE / SLANG_PER_SESSION, PRODUCTION_ADJACENT_AFTER)
+export const REGISTER_VARIANT_NEW_SHARE = 0.15;
+export const SLANG_PER_SESSION = 2;
+/** §20 production gate: D stability (either route) in days. */
+export const REGISTER_GATE_D_STABILITY_DAYS = 7;
+/** §20 "How natives say it" default layer by displayed listening position: < 20 textbook first; 20–50 natural first; > 50 natural only. */
+export const NATURAL_LAYER_POSITION = { textbookBelow: 20, naturalOnlyAbove: 50 } as const;
+
+// ---- culture calendar (ALGORITHMS §21; CONTENT_PIPELINE §5.6 window [-7, +3])
+export const CALENDAR_WINDOW_DAYS = { before: 7, after: 3 } as const;
+
+// ---- practice trail, collectibles, quests (ALGORITHMS §22)
+/** A run continues while every rolling 7-day window has ≥ 5 practised days (≤ 2 automatic rest days). */
+export const TRAIL_RUN = { windowDays: 7, minDays: 5 } as const;
+export const QUESTS_PER_WEEK = 3;
+/** §22 real-milestone collectibles: mastered-word counts (spec example: 100) and the first conversation of ≥ 10 minutes. */
+export const COLLECTIBLE_MASTERED_WORDS: readonly number[] = [100];
+export const COLLECTIBLE_CONVERSATION_MINUTES = 10;
+
+// ---- transfer engine (ALGORITHMS §0 and §23.1–§23.8)
+export const TRANSFER_PRIOR_K = { cognateHigh: 0.7, cognateMed: 0.55, sharedScriptMeaning: 0.75, grammarSkip: 0.65, grammarAccelerate: 0.5 } as const;
+export const TRANSFER_SEED_STABILITY_DAYS = { cognateHigh: 4, sharedScriptMeaning: 6 } as const;
+export const TRANSFER_THETA_BOOST_MAX = 15;
+/** §23.1 LEVEL_WEIGHT. */
+export const TRANSFER_LEVEL_WEIGHT = { native: 1.0, C2: 1.0, C1: 0.9, B2: 0.75, B1: 0.55, A2: 0.35, A1: 0.2 } as const;
+/** §23.1 distance weights (sum 1). */
+export const TRANSFER_DISTANCE_WEIGHTS = { family: 0.3, script: 0.2, wordOrder: 0.15, morphology: 0.1, prosody: 0.1, gender: 0.05, honorifics: 0.05, articles: 0.05 } as const;
+/** §23.1 familyDist / scriptDist values. */
+export const TRANSFER_FAMILY_DIST = { sameBranch: 0, sameFamily: 0.4, unrelated: 1 } as const;
+export const TRANSFER_SCRIPT_DIST = { same: 0, borrowedMeaning: 0.3, unrelated: 1 } as const;
+/**
+ * §23.1 morphDist matrix (spec names the matrix, not its cells): identical 0; agglutinative–fusional 0.5;
+ * agglutinative–polysynthetic 0.5; fusional–polysynthetic 0.75; isolating vs any other type 1.
+ * Reproduces the spec's worked value zh→ja d ≈ 0.76 (F-24).
+ */
+export const TRANSFER_MORPH_DIST = { aggFus: 0.5, aggPoly: 0.5, fusPoly: 0.75, isolatingOther: 1 } as const;
+/** §23.1 closeness(d): ≤ 0.35 close, ≤ 0.65 medium, else distant. */
+export const TRANSFER_CLOSENESS = { close: 0.35, medium: 0.65 } as const;
+/** §23.2 step 6: FSI-like category upper bounds of dMin for categories 1–4 (else 5); sources with weight ≥ 0.75. */
+export const TRANSFER_HOURS_CATEGORY = { maxD: [0.25, 0.4, 0.55, 0.7], minWeight: 0.75 } as const;
+/** §23.2 step 7: interference watch thresholds (high also needs a shared script). */
+export const TRANSFER_INTERFERENCE_D = { high: 0.25, medium: 0.4 } as const;
+/** §23.2 step 8: intake multiplier. */
+export const TRANSFER_INTAKE = { close: 1.25, medium: 1.0, distant: 0.85, manyCognates: 500, manyCognatesFactor: 1.1, min: 0.85, max: 1.25 } as const;
+/** §23.2 step 2 / §23.3 b: cognate fast-track threshold and the cognateHigh cut. */
+export const TRANSFER_COGNATE = { minConfidence: 0.5, highFrom: 0.8 } as const;
+/** §23.2 step 9: θ boost coefficients (× coverage share; +8 reading for a meaningKnown track); written ≤ MAX/2. */
+export const TRANSFER_THETA_BOOST_COEF = { reading: 10, readingMeaningKnown: 8, listening: 6, writtenProduction: 4 } as const;
+/**
+ * §23.2 step 4: pronunciation weight = 1 + Σ source weight × delta(difficulty), clamped to [0.5, 2.0].
+ * The clamp is from the spec; the per-difficulty deltas are not specified there (reported as an open question).
+ */
+export const TRANSFER_PRON_WEIGHT = { min: 0.5, max: 2.0, hard: 0.5, interference: 0.75, easy: -0.5 } as const;
+/** §23.4 buildSupportPolicy score = 0.6 (1 − d) + 0.3 level weight + 0.1 preferred support language; minimum level B2. */
+export const TRANSFER_SUPPORT_SCORE = { closeness: 0.6, level: 0.3, preferred: 0.1, minLevel: 'B2' } as const;
+/** §23.2 step 3: a source must know a language at ≥ A2 for its false friends to count; script tracks need ≥ B1. */
+export const TRANSFER_MIN_LEVEL = { falseFriend: 'A2', scriptReader: 'B1' } as const;
+/** §23.3 quick check failed (wrong or unsure): card back to New, K = 0.3. Seed difficulty of transfer cards. */
+export const TRANSFER_QUICKCHECK_FAIL_K = 0.3;
+export const TRANSFER_SEED_DIFFICULTY = 4;
+/** §23.5 interference items: frontier weight once prerequisites hold. */
+export const INTERFERENCE_FRONTIER_WEIGHT = 1.3;
+/** §23.6 INT-<lang> errors per 100 productions above which new contrastive items pause and the contrast lab is offered. */
+export const INTERFERENCE_PAUSE_PER_100 = 8;
+/** §23.6 "medium" interference: separation only for micro sessions (≤ 5 min). */
+export const INTERFERENCE_MICRO_MAX_MINUTES = 5;
+/** §6.4 / §23.8 test 7: spot-check failures on a boosted cluster before K = 0 and the subtree reopens (descendants' K ≤ 0.3). */
+export const SPOT_CHECK_FAILS_TO_REOPEN = 2;
+export const REOPEN_DESCENDANT_K_MAX = 0.3;
+// M5: providers / prompts
+/** ALGORITHMS §0 / §3.1: per-pack STT accuracy check (ADR-0034). */
+export const STT_CHECK = { utterances: 40, correctUtterances: 20, wrongUtterances: 20, acceptCorrect: 0.95, rejectWrong: 0.9 } as const;
+/** PRIVACY §4: passphrase vault (PBKDF2-SHA-256, 16-byte salt, lock after 15 min idle). */
+export const VAULT_KDF = { iterations: 600_000, saltBytes: 16, idleLockMin: 15 } as const;
+/** PROMPTS §8 default temperatures; `low` JSON reliability lowers grading to 0.2. */
+export const PROMPT_TEMPERATURE = { grading: 0.2, conversation: 0.7, hooks: 0.8, lowReliability: 0.2 } as const;
+/** PROMPTS §2: learner text per writing-correct call (longer texts are split by paragraph). */
+export const WRITING_MAX_CHARS = 1500;
+/** PROMPTS §2 rubric: at most 3 focus categories; ≤ 5 other notes. PROMPTS §0.3: ≤ 3 focus tags in LearnerContext. */
+export const FEEDBACK_MAX_CATEGORIES = 3;
+/** PROMPTS §3.1: 30 learner turns per conversation; last 12 turns are sent. */
+export const CONVERSATION_MAX_LEARNER_TURNS = 30;
+export const CONVERSATION_HISTORY_TURNS = 12;
+/** PROMPTS §4: learner reason ≤ 400 characters. */
+export const WHY_REASON_MAX_CHARS = 400;
+/** PROMPTS §5 / §5.1: character n-gram similarity ≥ 0.8 = copied (forces fail / rejects the example). */
+export const COPY_SIMILARITY = 0.8;
+export const COPY_SIMILARITY_NGRAM = 3;
+/** PROMPTS §6: keyword hooks need phonetic similarity ≥ 0.5. */
+export const HOOK_PHONETIC_MIN = 0.5;
+/** Spec-silent operational limits (owner may tune): per-call timeout and per-provider client-side rate limit. */
+export const LLM_TIMEOUT_MS = 30_000;
+export const STT_TIMEOUT_MS = 30_000;
+export const PROVIDER_RATE_LIMIT = { perMinute: 20, cooldownSecAfter429: 60 } as const;
+
+// Engine tuning constants moved here from their modules (golden rule 13; values unchanged, so no version bump).
+/** ALGORITHMS §6.4a / ADR-0037: mini-placement probe step and bracket width (d_eff points). */
+export const PROBE_STEP = 4;
+export const PROBE_BRACKET = 8;
+/** ADR-0037: largest gap between bracketing probes that still sets θ between them. */
+export const BRACKET_MAX_GAP = 8;
+/** ADR-0037: with no correct-and-sure probe, θ goes this far below the easiest missed d_eff (= PROBE_STEP). */
+export const BELOW_MISS = 4;
+/** UI_SPEC §3.15 mock exam: items per set, options per item, longest blank used as an option, seconds per item when timed. */
+export const MOCK_ITEMS = 10;
+export const MOCK_OPTIONS = 4;
+export const MOCK_MAX_SPAN = 24;
+export const MOCK_SEC_PER_ITEM = 45;
+/** M1: a typed cloze whose gap covers more than this share of the sentence is unfair to type. */
+export const MAX_CLOZE_GAP_SHARE = 0.5;
+/** ALGORITHMS §26.4: a sure-but-wrong item is re-asked 3–5 items later. */
+export const REASK_AFTER = [3, 5] as readonly [number, number];
+/** ALGORITHMS §9: reading-time estimate per token for text items (seconds). */
+export const TEXT_SEC_PER_TOKEN = 0.4;
+/** ALGORITHMS §12: silence between a clip and its slow repeat (ms). */
+export const SLOW_REPEAT_GAP_MS = 800;
