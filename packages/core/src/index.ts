@@ -19,6 +19,7 @@ export * from './scheduler/FacetService';
 export * from './scheduler/SiblingService';
 export * from './engine/ContextRotator';
 export * from './engine/CueRotation';
+export * from './engine/LearnerModel';
 export * from './backup/tables';
 export * from './backup/canonical';
 export * from './backup/bundle';

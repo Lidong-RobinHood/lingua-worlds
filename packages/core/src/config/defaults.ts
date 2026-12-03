@@ -64,3 +64,20 @@ export const CAR_MIN_STABILITY_DAYS = 7;
 /** Ring-buffer sizes (DATA_MODEL §2). */
 export const REQUEST_LOG_MAX = 1000;
 export const APP_ERRORS_MAX = 500;
+
+// ---- learner model and frontier (ALGORITHMS §6; pack values come from the curriculum manifest `frontier`)
+export const FRONTIER_TAU = 7;
+export const GUESS = { mc4: 0.25, mc2: 0.5, typed: 0.02, spoken: 0.02 } as const;
+export const SLIP = 0.03;
+export const THETA_K = { early: 4, late: 2, floor: 1.5 } as const;
+/** Fallback per facet when the pack has no skill offset (ALGORITHMS §0). */
+export const SKILL_OFFSET_FALLBACK = { R: 0, L: 4, W: 6, S: 8, D: 4, V: 6, A: 2, C: 0, P: 8, H: 10 } as const;
+export const STRETCH_LOW_DEFAULT = 0.4;
+export const PREREQ_K_OWN_DEFAULT = 0.4;
+export const STRETCH_MAX_SHARE = 0.1;
+export const SPOT_CHECK_SHARE = 0.125;
+export const NEAREST_FALLBACK = { jumpEvery: 3, jumpMinCorrect: 2, jumpMax: 8 } as const;
+export const MINI_PLACEMENT = { minutes: 5, itemsPerSkill: 6, skills: ['written_production', 'reading'] } as const;
+export const MAX_CLUSTER_RUN = 3;
+export const NEW_SYNONYM_MIN_GAP = 3;
+export const RECEPTION_ONLY_PRODUCTIVE_DISCOUNT = 10;
