@@ -23,7 +23,8 @@ export type EvidenceKind =
   | 'mock'
   | 'manual'
   | 'void';
-export type TaskFormat = 'choice' | 'typedShort' | 'typedSentence' | 'spoken';
+/** `pieces` (ADR-0047): the answer built by tapping pieces into order — an easier step, never mastery-eligible. */
+export type TaskFormat = 'choice' | 'typedShort' | 'typedSentence' | 'spoken' | 'pieces';
 export type SpokenRoute = 'stt' | 'typedConfirm' | 'selfCompare';
 export type Confidence = 'sure' | 'unsure';
 export type BacklogLevel = 'ok' | 'mild' | 'severe';
