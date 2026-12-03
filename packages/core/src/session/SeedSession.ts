@@ -1,7 +1,7 @@
 // M1 sessions (ROADMAP M1): due reviews first, then new units in curriculum order. The frontier, allocator
 // and immersion floor replace this in M2a. Pure functions; repositories and UI call them.
 import { EST_SEC, NEW_CAP } from '../config/defaults';
-import type { BacklogLevel, FacetCode, Profile } from '../model/enums';
+import type { BacklogLevel, FacetCode, Profile, TaskFormat } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
 import type { CardRow, ContentContextRow } from '../model/rows';
 import type { Clock, Rng } from '../ports/platform';
@@ -12,6 +12,7 @@ import { introduceFacets } from '../scheduler/FacetService';
 import { isBuried } from '../scheduler/SiblingService';
 import { uuidv7 } from '../util/ids';
 import type { NoticeTask } from './FirstEncounter';
+import type { PiecesJoin } from './Pieces';
 
 export interface SeedUnit {
   id: string;
@@ -167,14 +168,17 @@ export function gradeRecall(args: {
   kind?: 'review' | 'audit';
   /** §26.3 clean-run item: a normal review (FSRS moves) that is never mastery-eligible (single thread). */
   cleanRun?: boolean;
+  /** ADR-0047: 'pieces' when the answer was built from word pieces (default typed). */
+  taskFormat?: Extract<TaskFormat, 'typedShort' | 'pieces'>;
 }): { event: ReviewEvent; card: CardRow } {
   const { task, card, answer, sched, clock, rng } = args;
   const kind = args.kind ?? 'review';
+  const taskFormat = args.taskFormat ?? 'typedShort';
   const now = clock.now();
   const grade: Grade = {
     kind,
     facet: task.facet,
-    taskFormat: 'typedShort',
+    taskFormat,
     correct: answer.correct,
     partial: answer.partial,
     confidence: answer.confidence,
@@ -203,7 +207,7 @@ export function gradeRecall(args: {
     contextId: task.contextId,
     heldOut: task.heldOut ?? false,
     mode: 'screen',
-    taskFormat: 'typedShort',
+    taskFormat,
     cueLang: task.cueLang,
     cueMode: 'text',
     ...(task.nearest ? { nearest: true } : {}),
@@ -263,4 +267,6 @@ export interface SessionStep {
   audit?: { auditId: string };
   /** §26.3 clean run before the first introduction of a deeper spiral pass: quick typed items over the earlier pass. */
   cleanRun?: RecallTask[];
+  /** ADR-0047: word pieces offered for this step's typed answer (screen only); "Type instead" stays available. */
+  pieces?: { options: string[]; join: PiecesJoin };
 }

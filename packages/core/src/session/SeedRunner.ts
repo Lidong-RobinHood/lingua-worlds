@@ -3,12 +3,13 @@
 import type { BacklogLevel, FacetCode, PickerContext, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
 import type { CaptureRow, CardRow, ContentContextRow, ContentUnitRow, MasteryRow, MnemonicRow, SessionRow } from '../model/rows';
-import type { CheckMode, CheckResult, LanguagePack, PackManifestLite } from '../ports/pack';
+import type { CheckMode, CheckResult, LanguagePack, PackManifestLite, WordSegment } from '../ports/pack';
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
 import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
-import { normaliseGloss } from '../engine/answerCheck';
+import { glossAlternatives, normaliseGloss } from '../engine/answerCheck';
+import { buildPieces, piecesOffered, type PiecePoolEntry } from './Pieces';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
@@ -160,6 +161,26 @@ interface TaskCtx {
   simpler?: ReadonlySet<string>;
 }
 
+/** ADR-0047: what `attachPieces` needs to find distractors. */
+interface PiecesCtx {
+  repo: LangRepo;
+  rows: ContentUnitRow[];
+  steps: SessionStep[];
+  supportLangs: string[];
+  rng: Rng;
+  tokenize?: (text: string) => WordSegment[];
+}
+/** Units of the same cluster/kind looked at for near-miss distractors. */
+const PIECES_NEAR_UNITS = 4;
+function shuffled<T>(xs: readonly T[], rng: Rng): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng.next() * (i + 1));
+    [a[i], a[j]] = [a[j]!, a[i]!];
+  }
+  return a;
+}
+
 /** §4 leakage: a step whose TL answer already appeared in an earlier shown sentence is left for a later session. */
 export function dropLeaked(steps: SessionStep[]): SessionStep[] {
   const kept: SessionStep[] = [];
@@ -275,7 +296,7 @@ export class SeedRunner {
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
   /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[] }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -349,6 +370,15 @@ export class SeedRunner {
         if (t) auditSteps.push({ task: t, audit: { auditId: a.auditId } });
       }
       if (auditSteps.length) kept = mixAudits(kept, auditSteps, this.rng.fork('audit-place'));
+    }
+    // ADR-0047: word pieces for new items and fragile reviews on screen (never audits, never audio/car)
+    if (await this.piecesEnabled(args.profileId)) {
+      const pc: PiecesCtx = { repo, rows, steps: kept, supportLangs: args.supportLangs, rng: this.rng.fork('pieces'), ...(args.tokenize ? { tokenize: args.tokenize } : {}) };
+      for (const st of kept) {
+        if (st.audit) continue;
+        const card = cards.find((c) => c.unitId === st.task.unitId && c.facet === st.task.facet);
+        if (piecesOffered({ enabled: true, mode: 'screen', context, kind: st.intro ? 'new' : 'review', stability: card?.stability ?? 0 })) await this.attachPieces(pc, st);
+      }
     }
     const explicitConfidence = await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]);
     // §10 allocator for the deep budgets: Home starts one language at a time (explicitLang), so the shape is 'deep'
@@ -499,6 +529,43 @@ export class SeedRunner {
     await repo.putKnowledge(rows);
   }
 
+  /** ADR-0047 profile setting "Offer word pieces" (default on). */
+  async piecesEnabled(profileId: string): Promise<boolean> {
+    return (await this.repos.core.getSetting<boolean>(profileId, 'offerPieces')) ?? true;
+  }
+
+  /**
+   * ADR-0047 §1: pieces for the step's first expected answer; distractors from other answers of the same pack —
+   * near-miss first (same cluster, then same kind), then the other answers of this session.
+   */
+  private async attachPieces(pc: PiecesCtx, st: SessionStep): Promise<void> {
+    const answer = st.task.expected[0];
+    if (!answer) return;
+    const self = pc.rows.find((r) => r.id === st.task.unitId);
+    const others = pc.rows.filter((r) => r.id !== st.task.unitId);
+    const sameCluster = self?.clusterId ? others.filter((r) => r.clusterId === self.clusterId) : [];
+    const sameKind = others.filter((r) => r.kind === self?.kind && !sameCluster.includes(r));
+    const nearRows = [...shuffled(sameCluster, pc.rng), ...shuffled(sameKind, pc.rng)].slice(0, PIECES_NEAR_UNITS);
+    const pool: PiecePoolEntry[] = [];
+    if (st.task.checkWith === 'pack') {
+      for (const r of nearRows) {
+        const ctx = (await pc.repo.contextsForUnit(r.id))[0];
+        const span = (ctx?.json as { targetSpan?: [number, number] } | null)?.targetSpan;
+        if (ctx && span) pool.push({ text: ctx.text.slice(span[0], span[1]), near: true });
+      }
+    } else {
+      for (const r of nearRows) {
+        const glosses = (((r.json ?? {}) as { record?: { glosses?: Record<string, string> } }).record?.glosses ?? {}) as Record<string, string>;
+        const lang = pc.supportLangs.find((l) => glosses[l]) ?? st.task.cueLang;
+        const g = glossAlternatives(glosses[lang] ?? '')[0];
+        if (g) pool.push({ text: g, near: true });
+      }
+    }
+    for (const o of pc.steps) if (o !== st && o.task.checkWith === st.task.checkWith && o.task.expected[0]) pool.push({ text: o.task.expected[0] });
+    const set = buildPieces({ answer, pool, rng: pc.rng, ...(st.task.checkWith === 'pack' && pc.tokenize ? { tokenize: pc.tokenize } : {}) });
+    if (set.options.length >= 2) st.pieces = { options: set.options, join: set.join };
+  }
+
   /** A recall task for one unit/facet (practice context rotation); used by placement and challenges. */
   async taskForUnit(args: { profileId: string; lang: string; unit: SeedUnit; facet: FacetCode; supportLangs: string[]; avoid?: string; preferUnseen?: boolean }): Promise<RecallTask | undefined> {
     const repo = await this.repos.lang(args.lang);
@@ -563,7 +630,11 @@ export class SeedRunner {
     if (!unit) return undefined;
     const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('retest'), slang: 'recognition', events: await repo.listEvents(args.profileId), cards: await repo.listCards(args.profileId) };
     const t = await this.taskFor(tc, unit, args.facet);
-    return t ? { task: t, hook: { text: args.text.trim(), hidden: false } } : undefined;
+    if (!t) return undefined;
+    const step: SessionStep = { task: t, hook: { text: args.text.trim(), hidden: false } };
+    // ADR-0047: the re-test after a miss may be built from pieces (screen session)
+    if (await this.piecesEnabled(args.profileId)) await this.attachPieces({ repo, rows: await repo.listUnits(), steps: [], supportLangs: args.supportLangs, rng: this.rng.fork('pieces'), ...(args.pack.text.segmentWords ? { tokenize: args.pack.text.segmentWords } : {}) }, step);
+    return step;
   }
 
   /** "Not now" keeps the one-time offer used; "Never for this item" also stops future offers. */
@@ -759,6 +830,10 @@ export class SeedRunner {
     mode?: CheckMode;
     /** §26.3 clean-run item (normal review, never mastery-eligible). */
     cleanRun?: boolean;
+    /** ADR-0047: 'pieces' = `response` was built from the step's word pieces (checked leniently, never eligible). */
+    format?: 'typed' | 'pieces';
+    /** Picker context of the session (word pieces on the re-ask only on screen). */
+    context?: PickerContext;
   }): Promise<SubmitResult> {
     const { step, pack } = args;
     const lang = pack.manifest.lang;
@@ -771,7 +846,8 @@ export class SeedRunner {
       card = introduced.find((c) => c.facet === step.task.facet)!;
     }
     if (!card) throw new Error(`no card for ${step.task.unitId}/${step.task.facet}`);
-    const check = this.check(step.task, pack, args.response, args.mode);
+    const pieces = args.format === 'pieces' && !!step.pieces && !args.cleanRun;
+    const check = this.check(step.task, pack, args.response, pieces ? 'lenient' : args.mode);
     const answer: AnswerInput = {
       correct: check.correct,
       partial: check.partial,
@@ -786,7 +862,7 @@ export class SeedRunner {
     // §17: an audit item still open this week is logged as kind 'audit' and updates the audit row and counters
     const auditOpen = step.audit ? (await repo.listAudits(args.profileId, 'scheduled')).some((a) => a.id === step.audit!.auditId) : false;
     const priorEvents = auditOpen ? await repo.listEvents(args.profileId) : [];
-    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun ? { cleanRun: true } : {}) });
+    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
     // §26.2 probation: an Again before probationUntil on a challenge-seeded card resets it to New (ADR-0039 item 4)
     const probation = g.event.rating !== undefined ? probationReview({ card, rating: g.event.rating, ts: g.event.ts }) : undefined;
     if (probation?.reset && probation.card) g.card = probation.card;
@@ -832,7 +908,12 @@ export class SeedRunner {
     const cueLangs = cueLanguages(step.task.cueLang ? [step.task.cueLang] : [], prof?.repertoire.languages ?? []);
     const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: prof?.supportLangs ?? [step.task.cueLang], cueLangs: cueLangs.length ? cueLangs : [step.task.cueLang], rng: this.rng.fork('reask'), slang: pl?.slang ?? 'recognition', events, cards: await repo.listCards(args.profileId) };
     const t = await this.taskFor(tc, unit, step.task.facet, step.task.contextId);
-    return t ? { ...out, reask: { task: t } } : out;
+    if (!t) return out;
+    const reask: SessionStep = { task: t };
+    // ADR-0047: the re-ask after a miss may be built from pieces (screen only)
+    if ((await this.piecesEnabled(args.profileId)) && piecesOffered({ enabled: true, mode: 'screen', context: args.context ?? 'home', kind: 'reask' }))
+      await this.attachPieces({ repo, rows: await repo.listUnits(), steps: [], supportLangs: tc.supportLangs, rng: this.rng.fork('pieces'), ...(pack.text.segmentWords ? { tokenize: pack.text.segmentWords } : {}) }, reask);
+    return { ...out, reask };
   }
 
   /** "I was right" (UI_SPEC §3.3): void the event, re-grade from the earlier card as an override. */
@@ -863,6 +944,7 @@ export class SeedRunner {
       sessionId: args.sessionId,
       profile: args.profile,
       ...(args.result.event.kind === 'audit' ? { kind: 'audit' as const } : {}),
+      ...(args.result.event.taskFormat === 'pieces' ? { taskFormat: 'pieces' as const } : {}),
     });
     const pid = args.result.event.profileId;
     const side = args.step.audit && args.result.event.kind === 'audit' ? await this.auditWrites(repo, pid, args.step.audit.auditId, g.event, await repo.listEvents(pid), args.result.event) : undefined;

@@ -219,4 +219,56 @@ describe('SeedRunner on the ES fixture', () => {
     expect(after.summary.productive.mastered + after.summary.receptive.mastered).toBe(0);
     expect(after.rulers.reading.label).toMatch(/≈ A1|< /);
   });
+
+  it('ADR-0047 word pieces: offered for new items on screen, never in audio contexts or with the setting off; a right build is Hard 0.5, not eligible', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(11));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    expect(steps.length).toBeGreaterThan(0);
+    for (const s of steps) {
+      expect(s.pieces).toBeDefined();
+      expect(s.pieces!.options.length).toBeGreaterThanOrEqual(3);
+    }
+    // deterministic for a seed
+    const repos2 = await DexieRepos.open(freshIdb());
+    const r2 = new SeedRunner(repos2, sched, clock, seededRng(11));
+    await r2.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    expect((await r2.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] })).steps.map((s) => s.pieces)).toEqual(steps.map((s) => s.pieces));
+    expect((await r2.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'], context: 'car' })).steps.every((s) => !s.pieces)).toBe(true);
+    await repos2.core.putSetting({ profileId: 'p1', key: 'offerPieces', value: false, updatedAt: t });
+    expect((await r2.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] })).steps.every((s) => !s.pieces)).toBe(true);
+
+    const s0 = steps[0]!;
+    t += 20_000;
+    const ok = await r.submit({ step: s0, pack, profileId: 'p1', sessionId: 'sp1', profile: 'grow', response: s0.task.expected[0]!, confidence: 'sure', rtMs: 3000, hintsUsed: 0, format: 'pieces' });
+    expect(ok.check.correct).toBe(true);
+    expect(ok.event).toMatchObject({ taskFormat: 'pieces', rating: 2, evidenceWeight: 0.5, masteryEligible: false });
+    // a sure-but-wrong build is a misconception; its re-ask is offered pieces again
+    const s1 = steps.find((s) => s !== s0 && contexts.filter((c) => c.unitIds[0] === s.task.unitId && !c.heldOut).length >= 2) ?? s0;
+    t += 20_000;
+    const wrong = await r.submit({ step: s1, pack, profileId: 'p1', sessionId: 'sp1', profile: 'grow', response: 'zzz', confidence: 'sure', rtMs: 3000, hintsUsed: 0, format: 'pieces' });
+    expect(wrong.event).toMatchObject({ taskFormat: 'pieces', rating: 1, evidenceWeight: 1, misconception: true });
+    expect(wrong.reask?.pieces).toBeDefined();
+    const fixed = await r.override({ step: s1, result: wrong, pack, sessionId: 'sp1', profile: 'grow' });
+    expect(fixed.event).toMatchObject({ taskFormat: 'pieces', rating: 2, masteryEligible: false });
+    // typing stays the default: a typed answer on a step with pieces is a normal typed recall
+    const s2 = steps.find((s) => s !== s0 && s !== s1);
+    if (s2) {
+      t += 20_000;
+      const typed = await r.submit({ step: s2, pack, profileId: 'p1', sessionId: 'sp1', profile: 'grow', response: s2.task.expected[0]!, confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+      expect(typed.event.taskFormat).toBe('typedShort');
+    }
+    // reviews: pieces only while stability < 2 days
+    const repo = await repos.lang(LANG);
+    const cards = await repo.listCards('p1');
+    t += 3 * 86_400_000;
+    const later = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    const reviews = later.steps.filter((x) => !x.intro && !x.audit);
+    expect(reviews.length).toBeGreaterThan(0);
+    for (const st of reviews) {
+      const c = cards.find((x) => x.unitId === st.task.unitId && x.facet === st.task.facet)!;
+      expect(!!st.pieces).toBe(c.stability < 2);
+    }
+  });
 });
