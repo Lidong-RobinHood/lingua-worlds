@@ -67,6 +67,7 @@ export const shellEn = {
   'onb.level.title': 'Where are you now?',
   'onb.level.starting': 'Just starting',
   'onb.level.notSure': 'Not sure — check later',
+  'onb.level.coverage': 'Starter content here is around {range}; beginner units are coming.',
   'onb.level.trialOnly': 'Trial languages need no level.',
   'onb.firstLesson': 'Start my first lesson',
   'onb.skipLesson': 'Skip for now',
@@ -77,4 +78,5 @@ export const shellEn = {
   'appearance.sfx.on': 'On',
   'appearance.sfx.off': 'Off',
   'appearance.sfxHelp': 'A soft tone when you get one right and when you finish. Never on a miss, never in the car.',
+  'appearance.system': 'The look follows the language you study. Dark mode, contrast and reduced motion follow your phone\'s settings.',
 } as const;

@@ -36,6 +36,8 @@ for (const lang of ['ja', 'fr']) {
     const kindOf = new Map(((await dump(page, `lingua-worlds:lang-${lang}`, 'c_units')) as { id: string; kind: string }[]).map((u) => [u.id, u.kind]));
     const newGrammar = events.some((e) => e.kind === 'review' && ['grammar', 'chunk'].includes(kindOf.get(e.unitId) ?? ''));
     expect(r.pretests >= 1).toBe(newGrammar);
+    // a new grammar/chunk card teaches: its example sentence (+ translation) is shown (seed units all carry one)
+    if (newGrammar) expect(r.introExamples).toBeGreaterThanOrEqual(1);
     expect(events.some((e) => e.kind === 'pretest')).toBe(newGrammar);
     expect(events.some((e) => e.kind === 'review' && e.confidence === 'sure')).toBe(true);
     const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as SessionRow[];

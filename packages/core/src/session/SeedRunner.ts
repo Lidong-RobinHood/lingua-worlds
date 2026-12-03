@@ -113,14 +113,38 @@ export function seedUnitOf(row: ContentUnitRow): SeedUnit {
 }
 
 /** Text shown when a unit is met for the first time (grammar: form + meaning; lexeme: lemma + reading + gloss). */
-export function introOf(row: ContentUnitRow, supportLangs: string[]): { headline: string; reading?: string; meaning: string; meaningLang: string } {
+export interface UnitIntro {
+  headline: string;
+  reading?: string;
+  meaning: string;
+  meaningLang: string;
+  /** The unit's own example sentence (curriculum `examplePattern`, target language). */
+  example?: string;
+  /** Its translation (curriculum `exampleTranslation`), written in the language of `meaning`. */
+  exampleTranslation?: string;
+  /** That language: the gloss key whose text equals `meaning` (no language literal needed); absent when none matches. */
+  exampleTranslationLang?: string;
+}
+
+export function introOf(row: ContentUnitRow, supportLangs: string[]): UnitIntro {
   const rec = ((row.json ?? {}) as { record?: Record<string, unknown> }).record ?? {};
   const glosses = (rec.glosses ?? {}) as Record<string, string>;
   const meaningLang = supportLangs.find((l) => glosses[l]) ?? Object.keys(glosses)[0] ?? '';
   const meaning = glosses[meaningLang] ?? (typeof rec.meaning === 'string' ? rec.meaning : '');
   const headline = String(rec.form ?? rec.lemma ?? row.id);
   const reading = typeof rec.reading === 'string' && rec.reading !== headline ? rec.reading : undefined;
-  return { headline, ...(reading ? { reading } : {}), meaning, meaningLang };
+  const example = typeof rec.examplePattern === 'string' && rec.examplePattern.trim() ? rec.examplePattern.trim() : undefined;
+  const translation = example && typeof rec.exampleTranslation === 'string' && rec.exampleTranslation.trim() ? rec.exampleTranslation.trim() : undefined;
+  const translationLang = translation && typeof rec.meaning === 'string' ? Object.keys(glosses).find((l) => glosses[l] === rec.meaning) : undefined;
+  return {
+    headline,
+    ...(reading ? { reading } : {}),
+    meaning,
+    meaningLang,
+    ...(example ? { example } : {}),
+    ...(translation ? { exampleTranslation: translation } : {}),
+    ...(translationLang ? { exampleTranslationLang: translationLang } : {}),
+  };
 }
 
 /** Meaning recall (R): any gloss alternative, accents folded; a whole-word alternative inside the answer counts. */

@@ -114,6 +114,9 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `PIECES_DISTRACTORS` / `PIECES_CHUNK` | `{min: 2, max: 3}` (2 for answers of ≤ 2 pieces) / `{singleUpTo: 4, size: 2, maxChunks: 6}` graphemes for one-token answers | §8.1 |
 | `PIECES_MAX_NEEDED` | 8 (answers needing more pieces stay typed: learner comfort, ADR-0047 addendum) | §8.1 |
 | `COLD_RT_MEDIAN_MS.pieces` / `ABS_SLOW_MS.pieces` | 9000 / 30000 (recorded only; a pieces rating ignores RT) | §3 |
+| *Added for the daily goal ring (`ENGINE_PARAMS_VERSION` 4, ADR-0048)* | | |
+| `DAILY_GOAL_DEFAULT_MIN` | 10 (daily minutes when the learner chose none; one value, never a sum of weekly targets) | UI_SPEC §3.2 |
+| `COVERAGE_LEVEL_PRIOR` | `{enabled: true, marginD: 0}` (no card and no K cell: a unit with difficulty < self-rated level d0 − marginD counts as known) | §7 |
 
 ---
 
@@ -287,7 +290,7 @@ evaluate(g: Grade, rt: RtClass): { rating?: Rating; weight: number; masteryEligi
 ```
 - `RECALL_FORMATS = {typedShort, typedSentence, spoken}`; `choice` is never mastery-eligible except under the perception rule (§8.3). `isRecallFacet(f) = f !== 'A'` (facet A uses §8.3).
 - Correct-but-unsure counts as weak (Hard) and never as a mastery recall (binding).
-- "I was right" override: the learner may override an auto-check; the event gets `overridden: true`, rating Hard, weight 0.6, never eligible.
+- "I was right" override: the learner may override an auto-check; the event gets `overridden: true`, rating Hard, weight 0.6, never eligible. It is not offered when the answer shares no letter or character with any accepted answer after normalisation (clearly unrelated input such as "zzz"; `session/overrideOffer.ts`, learner verification 3 Dec 2026).
 - A `why?` probe (§19) may downgrade the rating before it is applied.
 - `reorderTask` = typed reordering tasks (curriculum `core.grammar.sentence_build`, LANGUAGE_PACK_SPEC §3.13a): they train word order and move FSRS, but all words are given, so they are never mastery recalls.
 - Headset buttons can only produce `self_report: 'again'` (Again) or a skip (exposure); "knew" exists only on on-screen buttons and in the 10-second recap (§12) **[ADR-0007]**.
@@ -507,6 +510,7 @@ isKnown(lemmaKey, channel: 'read'|'listen', now): boolean {
   if (card) return R(card, now) >= COVERAGE_KNOWN_R;
   const k = knowledge(unit.id, channel === 'read' ? 'reading' : 'listening');
   if (k && k.K >= COVERAGE_KNOWN_R) return true;
+  if (!k && levelPrior(unit)) return true;                          // v4: no evidence yet and unit.difficulty < d0(self-rated level) − COVERAGE_LEVEL_PRIOR.marginD
   if (TransferEngine.meaningKnownViaTransfer(unit.id, channel)) return true;   // §23: e.g. shared-script meaning (hanzi→kanji) for reading, strong cognates
   return false;
 }
@@ -521,7 +525,9 @@ coverage(text, channel, now): { lexical: number; grammar: number; newPer100: num
 ```
 Use: input blocks pick `standard`; fluency blocks and car/gym episodes pick `comfort`; desk intensive reading may pick `intensive`; `challenging` appears only when the learner chooses it. Results are cached per (text, channel, dayKey).
 
-Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; an unknown lemma with K_inferred 0.92 counts; listening ignores reading-only transfer (`TransferEngine.meaningKnownViaTransfer(_, 'listen')` is false for shared-script meaning); grammar coverage caps the band.
+Level prior (ENGINE_PARAMS_VERSION 4, learner verification): a learner who rated themselves at a level has, before any evidence, a prior for units below that level, so beginner texts are not shown as "challenging" to an upper-level learner. Any card or K cell overrides it; the lowest level gives no prior; no self-rated level → no prior. A graded text whose level label lies entirely below the self-rated level also counts the lemmas the pack has no unit for as known (they were graded for that level). Placement writes K cells, which then decide.
+
+Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the level prior counts only without evidence; an unknown lemma with K_inferred 0.92 counts; listening ignores reading-only transfer (`TransferEngine.meaningKnownViaTransfer(_, 'listen')` is false for shared-script meaning); grammar coverage caps the band.
 
 ---
 

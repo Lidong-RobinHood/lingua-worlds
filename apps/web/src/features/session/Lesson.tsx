@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { Icon } from '../../ui/components/Icon';
 
-export function LessonShell({ i, n, label, closeLabel, onClose, children }: { i: number; n: number; label: string; closeLabel: string; onClose(): void; children: ReactNode }) {
+export function LessonShell({ i, n, label, closeLabel, onClose, children, overlay }: { i: number; n: number; label: string; closeLabel: string; onClose(): void; children: ReactNode; overlay?: ReactNode }) {
   const pct = n > 0 ? Math.round((Math.min(i, n) / n) * 100) : 0;
   return (
     <main className="lesson" data-testid="lesson">
@@ -20,12 +20,13 @@ export function LessonShell({ i, n, label, closeLabel, onClose, children }: { i:
       </div>
       <h1 className="sr-only">{label}</h1>
       <div className="lesson-body stack">{children}</div>
+      {overlay}
     </main>
   );
 }
 
 /** Slide-up feedback (correct / not quite) with the right answer and one big Continue button. */
-export function FeedbackPanel({ tone, title, children, action }: { tone: 'ok' | 'retry'; title: string; children: ReactNode; action: ReactNode }) {
+export function FeedbackPanel({ tone, title, children, action, mascot }: { tone: 'ok' | 'retry'; title: string; children: ReactNode; action: ReactNode; mascot?: ReactNode }) {
   return (
     <>
       <div className="lesson-spacer" aria-hidden="true" />
@@ -35,6 +36,7 @@ export function FeedbackPanel({ tone, title, children, action }: { tone: 'ok' | 
             <Icon name={tone === 'ok' ? 'check' : 'sparkle'} size={28} />
           </span>
           <strong className={tone === 'ok' ? 'ok' : 'retry'}>{title}</strong>
+          {mascot && <span className="fb-mascot">{mascot}</span>}
         </p>
         {children}
         {action}

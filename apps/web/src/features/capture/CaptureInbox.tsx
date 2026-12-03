@@ -9,6 +9,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { EmptyState } from '../../ui/components/EmptyState';
 
 interface LangInbox {
   lang: string;
@@ -59,7 +60,7 @@ export function CaptureInbox() {
         {status}
       </p>
       {!data && <p>{t('common.loading')}</p>}
-      {empty && <p className="muted">{t('capture.empty')}</p>}
+      {empty && <EmptyState>{t('capture.empty')}</EmptyState>}
       {data?.map((d) => (
         <section key={d.lang} aria-labelledby={data.length > 1 ? `cap-${d.lang}` : undefined} className="stack">
           {data.length > 1 && (

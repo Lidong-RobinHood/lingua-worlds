@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 3;
+export const ENGINE_PARAMS_VERSION = 4;
 
 export const DAY_START_HOUR = 4;
 
@@ -387,3 +387,11 @@ export const REASK_AFTER = [3, 5] as readonly [number, number];
 export const TEXT_SEC_PER_TOKEN = 0.4;
 /** ALGORITHMS §12: silence between a clip and its slow repeat (ms). */
 export const SLOW_REPEAT_GAP_MS = 800;
+
+/** ADR-0048 daily goal ring: minutes per day when the learner has not chosen a goal (one value, never a sum over
+ * languages; ENGINE_PARAMS_VERSION 4). The onboarding goal step pre-selects it. */
+export const DAILY_GOAL_DEFAULT_MIN = 10;
+
+/** ALGORITHMS §7 level prior (ENGINE_PARAMS_VERSION 4): with no card and no K cell, a unit whose difficulty is below
+ * (self-rated level d0 − marginD) counts as known for coverage. Evidence always wins over the prior. */
+export const COVERAGE_LEVEL_PRIOR = { enabled: true, marginD: 0 } as const;

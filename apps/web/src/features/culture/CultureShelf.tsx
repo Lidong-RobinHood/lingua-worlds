@@ -8,6 +8,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { EmptyState } from '../../ui/components/EmptyState';
 
 const KIND_KEYS = ['proverb', 'capsule', 'pragmatics', 'calendar'] as const;
 type KnownKind = (typeof KIND_KEYS)[number];
@@ -60,7 +61,7 @@ export function CultureShelf({ lang }: { lang: string }) {
       {items === undefined ? (
         <p className="muted">{t('common.loading')}</p>
       ) : items.length === 0 ? (
-        <p data-testid="shelf-empty">{t('shelf.empty')}</p>
+        <EmptyState testId="shelf-empty">{t('shelf.empty')}</EmptyState>
       ) : (
         kinds.map((k) => (
           <section key={k} className="stack">

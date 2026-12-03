@@ -53,6 +53,20 @@ describe('ReaderService (ES seed content)', () => {
     expect(after.newPer100).toBeCloseTo(100 * (1 - after.lexical));
   });
 
+  it('a self-rated level gives a prior for units below it (no evidence yet): coverage rises, the cache keeps profiles apart', async () => {
+    const { svc, repos } = await setup();
+    const leveled = { ...pack, manifest: { ...pack.manifest, levels: [{ label: 'low', cefrApprox: 'A1', d0: 0 }, { label: 'top', cefrApprox: 'C2', d0: 1000 }] } } as unknown as LanguagePack;
+    const texts = await svc.texts(LANG, floor);
+    const target = texts.find((x) => x.source === 'context' && x.text.toLowerCase().includes('agua'))!;
+    const before = (await svc.coverageFor('p1', leveled, [target]))[target.id]!;
+    await repos.core.putProfileLang({ profileId: 'p2', lang: LANG, role: 'study', enabled: true, profile: 'grow', weeklyMinutesTarget: 70, selfRatedLevel: 'top' } as never);
+    const after = (await svc.coverageFor('p2', leveled, [target]))[target.id]!;
+    expect(after.lexical).toBeGreaterThan(before.lexical);
+    // the lowest level: nothing lies below it, so no change
+    await repos.core.putProfileLang({ profileId: 'p3', lang: LANG, role: 'study', enabled: true, profile: 'grow', weeklyMinutesTarget: 70, selfRatedLevel: 'low' } as never);
+    expect((await svc.coverageFor('p3', leveled, [target]))[target.id]!.lexical).toBe(before.lexical);
+  });
+
   it('capture → add → captured user unit stays "learning" until it has 3 sentences', async () => {
     const { svc, repo } = await setup();
     const caps = [];

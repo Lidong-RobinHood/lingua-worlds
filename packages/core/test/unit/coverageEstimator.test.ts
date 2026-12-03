@@ -1,6 +1,6 @@
 // ALGORITHMS §7 known-word coverage. Data is generic (lemma keys are opaque strings, as from any pack).
 import { describe, expect, it } from 'vitest';
-import { coverage, coverageBand, createCoverageCache, isKnown, type CoverageDeps } from '../../src';
+import { COVERAGE_LEVEL_PRIOR, coverage, coverageBand, createCoverageCache, isKnown, levelPriorKnown, type CoverageDeps } from '../../src';
 
 /** Lemmas `k0..k(n-1)` are known via an R card ≥ 0.90; `u*` lemmas have units but nothing known. */
 function deps(extra: Partial<CoverageDeps> = {}): CoverageDeps {
@@ -101,5 +101,44 @@ describe('coverage (§7)', () => {
     cache.get('text-1', 'read', '2026-01-02', () => coverage(t, 'read', d));
     cache.get('text-1', 'listen', '2026-01-02', () => coverage(t, 'listen', d));
     expect(calls).toBe(3);
+  });
+});
+
+describe('level prior (learner verification, finding 6)', () => {
+  it('levelPriorKnown: a unit clearly below the learner\'s self-rated level counts as known; at or above it does not; no level → no prior', () => {
+    const levels = [{ label: 'L1', d0: 12 }, { label: 'L2', d0: 35 }, { label: 'L3', d0: 62 }];
+    const diff = (id: string) => ({ easy: 10, mid: 40, hard: 70 })[id];
+    const prior = levelPriorKnown(levels, 'L3', diff);
+    expect(prior).toBeDefined();
+    expect(prior!('easy')).toBe(true);
+    expect(prior!('mid')).toBe(true);
+    expect(prior!('hard')).toBe(false);
+    expect(prior!('unknown-unit')).toBe(false);
+    expect(levelPriorKnown(levels, undefined, diff)).toBeUndefined();
+    expect(levelPriorKnown(levels, 'not-a-level', diff)).toBeUndefined();
+    // the lowest level gives no prior (nothing is below it)
+    expect(levelPriorKnown(levels, 'L1', diff)!('easy')).toBe(10 < 12 - COVERAGE_LEVEL_PRIOR.marginD);
+  });
+  it('isKnown uses the prior only when there is no card and no K evidence; real evidence always wins', () => {
+    const prior = () => true;
+    expect(isKnown('u1', 'read', deps({ levelPrior: prior }))).toBe(true);
+    expect(isKnown('u1', 'read', deps())).toBe(false);
+    // a card with low R or a K cell below the threshold is evidence: the prior does not override it
+    expect(isKnown('u1', 'read', deps({ levelPrior: prior, cardR: () => 0.5 }))).toBe(false);
+    expect(isKnown('u1', 'read', deps({ levelPrior: prior, knowledgeK: () => 0.3 }))).toBe(false);
+    // a lemma without a unit stays unknown
+    expect(isKnown('zzz', 'read', deps({ levelPrior: prior }))).toBe(false);
+  });
+  it('a text of units below the chosen level reads as comfortable instead of challenging', () => {
+    const t = text({ u1: 50, u2: 45, '.': 5 });
+    expect(coverage(t, 'read', deps()).band).toBe('challenging');
+    expect(coverage(t, 'read', deps({ levelPrior: () => true })).band).toBe('comfort');
+  });
+  it('a text graded below the learner\'s level: lemmas the pack has no unit for count as known (they were graded for that level)', () => {
+    const t = { lemmaCounts: { zz1: 40, zz2: 40, u1: 20 } };
+    expect(coverage(t, 'read', deps()).lexical).toBe(0);
+    expect(coverage({ ...t, gradedBelowLearner: true }, 'read', deps()).lexical).toBeCloseTo(0.8);
+    // units still follow their own evidence / prior
+    expect(coverage({ ...t, gradedBelowLearner: true }, 'read', deps({ levelPrior: () => true })).lexical).toBe(1);
   });
 });

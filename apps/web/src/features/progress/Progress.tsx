@@ -82,7 +82,7 @@ export function Progress() {
       title={t('progress.title')}
       skin="progress"
       actions={
-        <button type="button" className="iconbtn" aria-label={t('home.settings')} onClick={() => nav.go('/settings/profile')}>
+        <button type="button" className="iconbtn" aria-label={t('home.settings')} onClick={() => nav.go('/settings/profile?from=me')}>
           <Icon name="settings" />
         </button>
       }

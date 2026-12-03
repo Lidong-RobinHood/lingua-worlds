@@ -2,9 +2,9 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { useEffect, useRef, useState } from 'react';
-import { insertReask, introOf, reaskOffset, uuidv7 } from '@lw/core';
+import { insertReask, introOf, overrideOffered, reaskOffset, uuidv7 } from '@lw/core';
 import type { BlockSummary, ContentUnitRow, DeepItem, FloorReport, MnemonicRow, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
-import { Skeleton } from '../../ui/components/Screen';
+import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
 import { SessionFinish } from './SessionFinish';
 import { useI18n } from '../../state/i18n';
@@ -17,6 +17,10 @@ import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { countAnswer, emptyStats } from './sessionStats';
+import { mascotMood, nextMoodState, startMood } from './mascotMood';
+import { MascotSlot } from '../../ui/components/Mascot';
+import { LevelCoverageNote } from '../onboarding/LevelNote';
+import { EmptyState } from '../../ui/components/EmptyState';
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
@@ -57,6 +61,20 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
   const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
+  const mood = useRef(startMood());
+  /** the calm close sheet (X or browser back); answers are already saved, so leaving loses nothing */
+  const [leaving, setLeaving] = useState(false);
+  const guardLeave = nav.guardLeave;
+  const guarded = id !== 'new' && phase !== 'end' && phase !== 'empty';
+  useEffect(() => {
+    if (!guarded || !guardLeave) return;
+    guardLeave((to) => {
+      if (to.startsWith('/session/')) return true;
+      setLeaving(true);
+      return false;
+    });
+    return () => guardLeave(undefined);
+  }, [guarded, guardLeave]);
 
   useEffect(() => {
     if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}`, { replace: true });
@@ -159,7 +177,24 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     setI(i + 1);
     void enter(items, i + 1);
   };
-  const close = { label: t('session.close'), onClick: () => nav.go('/') };
+  const endNow = () => {
+    nav.guardLeave?.(undefined);
+    s.clips.stop();
+    nav.go('/');
+  };
+  const close = { label: t('session.close'), onClick: () => setLeaving(true) };
+  const leaveSheet = leaving ? (
+    <Sheet label={t('session.leaveTitle')} onClose={() => setLeaving(false)} testId="leave-sheet">
+      <h2>{t('session.leaveTitle')}</h2>
+      <p className="muted">{t('session.leaveSaved')}</p>
+      <button type="button" className="btn btn-primary btn-wide" onClick={() => setLeaving(false)}>
+        {t('session.keepGoing')}
+      </button>
+      <button type="button" className="btn btn-wide" onClick={endNow}>
+        {t('session.endNow')}
+      </button>
+    </Sheet>
+  ) : null;
 
   async function submit(answer: string, confidence: 'sure' | 'unsure', format: 'typed' | 'pieces' = 'typed') {
     if (!step || !profile || !pl) return;
@@ -179,6 +214,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         format,
         context: (query.context ?? 'home') as PickerContext,
       });
+      mood.current = nextMoodState(mood.current, r.check.correct);
       setResult(r);
       if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
       if (r.reask) {
@@ -229,6 +265,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     setBusy(true);
     try {
       const r = await s.runner.submit({ step: { task }, pack, profileId: profile.id, sessionId: sessionId.current, profile: pl.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: 0, mode: pl.accentStrictness, cleanRun: true });
+      mood.current = nextMoodState(mood.current, r.check.correct);
       setClean({ idx: clean.idx, results: [...clean.results, r] });
       setStats((x) => ({ ...x, retrievals: x.retrievals + 1 }));
       if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
@@ -266,7 +303,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const progress = items.length ? t('session.progress', { i: Math.min(i + 1, items.length), n: items.length }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
-  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick };
+  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>
@@ -276,7 +313,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   if (phase === 'empty')
     return (
       <LessonShell {...shell} label={pack.manifest.displayName.native ?? lang}>
-        <p>{t('session.empty')}</p>
+        <EmptyState testId="session-empty">{t('session.empty')}</EmptyState>
       </LessonShell>
     );
   if (phase === 'end')
@@ -309,6 +346,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         {breakNote}
+        {query.first === '1' && i === 0 && <LevelCoverageNote entry={entry} chosen={pl.selfRatedLevel} />}
         {isDeepOnly(item) ? (
           <DeepCard
             key={i}
@@ -356,6 +394,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <FeedbackPanel
           tone={r?.check.correct ? 'ok' : 'retry'}
           title={r?.check.correct ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
+          mascot={<MascotSlot {...mascotMood(mood.current, !!r?.check.correct)} />}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={() => void cleanNext()}>
               {t('session.next')}
@@ -427,7 +466,22 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
               {t('intro.familiar')}
             </button>
           ) : (
-            <p lang={info?.meaningLang}>{info?.meaning}</p>
+            <>
+              <p lang={info?.meaningLang}>{info?.meaning}</p>
+              {info?.example && (
+                <div className="intro-example" data-testid="intro-example">
+                  <p className="muted small">{t('intro.example')}</p>
+                  <p className="tl" lang={pack.manifest.bcp47}>
+                    {pack.text.typography.display(info.example)}
+                  </p>
+                  {info.exampleTranslation && (
+                    <p className="muted" {...(info.exampleTranslationLang ? { lang: info.exampleTranslationLang } : {})} data-testid="intro-example-tr">
+                      {info.exampleTranslation}
+                    </p>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
         {footer}
@@ -469,6 +523,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <FeedbackPanel
           tone={ok ? 'ok' : 'retry'}
           title={ok && !result.check.partial ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
+          mascot={<MascotSlot {...mascotMood(mood.current, ok)} />}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={next}>
               {t('session.next')}
@@ -488,9 +543,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
               {step.task.cue}
             </p>
           )}
-          {ok && <p className="muted small">{days >= 1 ? t('session.seeYou', { n: days }) : t('session.seeYouSoon')}</p>}
-          {!ok && !overridden && (
-            <button type="button" className="linkbtn" onClick={() => void override()}>
+          {ok && <p className="muted small" data-testid="see-you">{days > 1 ? t('session.seeYou', { n: days }) : days === 1 ? t('session.seeYouOne') : t('session.seeYouSoon')}</p>}
+          {!ok && !overridden && overrideOffered(typed, step.task.expected, step.task.checkWith === 'pack' ? (x) => pack.text.normalise(x).folded : (x) => x.normalize('NFKC').toLocaleLowerCase()) && (
+            <button type="button" className="linkbtn" data-testid="was-right" onClick={() => void override()}>
               {t('session.wasRight')}
             </button>
           )}

@@ -1,6 +1,6 @@
 // Appearance adapter (UI_SPEC §4.1, §4.5, §7, §8): the only code that writes the root theming attributes after start.
 // public/boot-world.js does the same before first paint from the same `lingua-worlds:` keys (keep both in step).
-import { DEFAULT_APPEARANCE } from '@lw/core';
+import { normalizeAppearance } from '@lw/core';
 import type { AppearancePort, AppearancePrefs, AppliedWorld, RootAttrs, WorldDefinition } from '@lw/core';
 
 const KEY_PREFS = 'lingua-worlds:appearance';
@@ -33,10 +33,10 @@ const QUERIES = ['(prefers-color-scheme: dark)', '(prefers-reduced-motion: reduc
 
 export class WebAppearance implements AppearancePort {
   readPrefs(): AppearancePrefs {
-    return { ...DEFAULT_APPEARANCE, ...(readJson<Partial<AppearancePrefs>>(KEY_PREFS) ?? {}) };
+    return normalizeAppearance(readJson<unknown>(KEY_PREFS));
   }
   savePrefs(p: AppearancePrefs): void {
-    writeJson(KEY_PREFS, p);
+    writeJson(KEY_PREFS, normalizeAppearance(p));
   }
   resolve(p: AppearancePrefs): Pick<RootAttrs, 'mode' | 'motion' | 'contrast'> {
     return {

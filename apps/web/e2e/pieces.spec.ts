@@ -73,6 +73,18 @@ async function buildWithPieces(page: Page, answer: string): Promise<void> {
   }
 }
 
+/** Finding 1 (learner verification): after Check the whole feedback panel (verdict, answer, Next) is on screen,
+ * the page did not jump, and focus sits on Next. */
+async function panelInView(page: Page): Promise<void> {
+  const fb = page.getByTestId('feedback');
+  await expect(fb).toBeInViewport({ ratio: 1 });
+  await expect(fb.locator('.fb-head')).toBeInViewport({ ratio: 1 });
+  await expect(fb.getByRole('button', { name: 'Next', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(fb.getByRole('button', { name: 'Next', exact: true })).toBeFocused();
+  // pinned to the bottom edge of the viewport (it used to sit at the end of the lesson body, which made the jump)
+  await expect.poll(async () => fb.evaluate((el) => Math.round(window.innerHeight - el.getBoundingClientRect().bottom))).toBe(0);
+}
+
 /** Long answers stay typed (comfort cap PIECES_MAX_NEEDED): types those correctly until an item offers pieces.
  * Returns how many typed retrievals it answered on the way. */
 async function toPiecesRecall(page: Page): Promise<number> {
@@ -124,6 +136,7 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   await axe(page);
   await page.getByRole('button', { name: 'Check · sure' }).click();
   await page.getByText('✓ Right').waitFor();
+  await panelInView(page);
   let events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string; taskFormat?: string; rating?: number; evidenceWeight: number; masteryEligible: boolean; ts: number }[];
   const last = events.filter((e) => e.kind === 'review').sort((a, b) => b.ts - a.ts)[0]!;
   expect(last).toMatchObject({ taskFormat: 'pieces', rating: 2, evidenceWeight: 0.5, masteryEligible: false });
@@ -140,6 +153,7 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   await page.getByLabel('Your answer').fill(await correctAnswer(page, LANG));
   await page.getByRole('button', { name: 'Check · sure' }).click();
   await page.getByText('✓ Right').waitFor();
+  await panelInView(page);
   events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as typeof events;
   expect(events.filter((e) => e.kind === 'review').sort((a, b) => b.ts - a.ts)[0]!.taskFormat).toBe('typedShort');
   await page.getByRole('button', { name: 'Next', exact: true }).click();

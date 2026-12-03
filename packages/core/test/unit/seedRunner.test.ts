@@ -15,6 +15,17 @@ describe('seedUnitOf / introOf', () => {
     expect(introOf(lex, ['zz', 'de'])).toEqual({ headline: 'kaba', reading: 'ka-ba', meaning: 'bestellen', meaningLang: 'de' });
     expect(introOf(gram, ['de'])).toMatchObject({ headline: '~X', meaning: 'only X', meaningLang: 'en' });
   });
+  it('passes the unit example and its translation through; the translation language is the one whose gloss equals `meaning`', () => {
+    const ex: ContentUnitRow = { id: 'xx.gram.G2', kind: 'grammar', difficulty: 50, json: { record: { form: 'X-po', meaning: 'only X', glosses: { yy: 'nur X', qq: 'only X' }, examplePattern: 'Tako-po bala.', exampleTranslation: 'Only octopus, please.' } } };
+    expect(introOf(ex, ['yy'])).toEqual({ headline: 'X-po', meaning: 'nur X', meaningLang: 'yy', example: 'Tako-po bala.', exampleTranslation: 'Only octopus, please.', exampleTranslationLang: 'qq' });
+    // no example (or an empty one) → no example fields; a translation without an example is dropped
+    expect(introOf(gram, ['de'])).not.toHaveProperty('example');
+    const noEx: ContentUnitRow = { id: 'xx.gram.G3', kind: 'grammar', difficulty: 50, json: { record: { form: 'Y', meaning: 'm', glosses: { qq: 'm' }, examplePattern: ' ', exampleTranslation: 'T' } } };
+    expect(introOf(noEx, ['qq'])).toEqual({ headline: 'Y', meaning: 'm', meaningLang: 'qq' });
+    // example without a translation: shown alone
+    const exOnly: ContentUnitRow = { id: 'xx.gram.G4', kind: 'grammar', difficulty: 50, json: { record: { form: 'Z', meaning: 'm', glosses: { qq: 'm' }, examplePattern: 'Zo.', exampleTranslation: null } } };
+    expect(introOf(exOnly, ['qq'])).toEqual({ headline: 'Z', meaning: 'm', meaningLang: 'qq', example: 'Zo.' });
+  });
 });
 
 describe('checkGloss (meaning recall)', () => {

@@ -3,7 +3,7 @@
 // Session, Progress and Settings in every world (light and dark), and the ES proof: es-azulejo with Lola, an ES
 // session end to end and the mosaic on Progress.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, runSession, trackForeignRequests, pickPlace } from './helpers';
+import { endLesson, onboard, runSession, trackForeignRequests, pickPlace } from './helpers';
 import { axe } from './aiHelpers';
 
 /** Theme stylesheets attached to the page (Vite names the CSS file after the theme). */
@@ -51,9 +51,10 @@ test.describe(() => {
     expect(await themeSheets(page)).toEqual(['es-azulejo', 'fr-cafe', 'ja-sakura']);
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#1d4e9e');
 
-    // Settings stays neutral while following the language (UI_SPEC §4.2); Home brings the world back
+    // one coherent look (ADR-0048 addendum): Settings keeps the language's world
     await page.getByRole('button', { name: 'Settings' }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-world', 'neutral');
+    await page.getByTestId('appearance').waitFor();
+    await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
     await page.getByRole('button', { name: /Back/ }).click();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
 
@@ -73,7 +74,7 @@ test.describe(() => {
   });
 });
 
-test('E13 (reduced motion): the switch is instant and still announced; mascot off gives text-only lines', async ({ page }) => {
+test('E13 (reduced motion): the switch is instant and still announced; Settings offers only sounds; old stored looks are ignored', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await onboard(page, {
     packs: [
@@ -89,18 +90,30 @@ test('E13 (reduced motion): the switch is instant and still announced; mascot of
   expect(Date.now() - t0).toBeLessThan(1500);
   await expect(page.getByTestId('world-live')).toHaveText('español – world loaded');
 
+  // ADR-0048 addendum: no world pin, light/dark, contrast, motion or mascot choices — only sound effects
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('group', { name: 'Mascot' }).getByRole('button', { name: 'Text only' }).click();
-  await page.getByRole('button', { name: /Back/ }).click();
-  await expect(page.getByTestId('mascot-line')).toBeVisible();
-  await expect(page.getByTestId('mascot')).toHaveCount(0);
+  const ap = page.getByTestId('appearance');
+  await expect(ap.getByRole('group')).toHaveCount(1);
+  await expect(ap.getByRole('group', { name: 'Sounds' })).toBeVisible();
+  for (const gone of ['World', 'Light or dark', 'Contrast', 'Motion', 'Mascot']) await expect(page.getByRole('group', { name: gone, exact: true })).toHaveCount(0);
+  // preferences stored by an older version (pinned world, forced dark, mascot off) are ignored; sounds are kept
+  await page.evaluate(() => localStorage.setItem('lingua-worlds:appearance', JSON.stringify({ world: 'ja-sakura', mode: 'dark', contrast: 'high', motion: 'full', mascot: 'off', sfx: 'on' })));
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
+  await page.goto('./#/');
+  await page.reload();
+  await expectWorld(page, 'es', 'es-azulejo', 'lola');
+  await expect(page.locator('html')).toHaveAttribute('data-mode', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+  await expect(page.locator('html')).toHaveAttribute('data-contrast', 'normal');
+  await page.goto('./#/settings');
+  await expect(page.getByTestId('appearance').getByRole('button', { name: 'On', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
+// the world follows the language (ADR-0048 addendum: no pinned or plain world)
 const WORLDS = [
-  { pin: 'Sakura', world: 'ja', theme: 'ja-sakura', lang: 'ja' },
-  { pin: 'Café', world: 'fr', theme: 'fr-cafe', lang: 'fr' },
-  { pin: 'Azulejo', world: 'es', theme: 'es-azulejo', lang: 'es' },
-  { pin: 'Plain', world: 'neutral', theme: 'neutral', lang: 'es' },
+  { name: '日本語', world: 'ja', theme: 'ja-sakura', lang: 'ja' },
+  { name: 'français', world: 'fr', theme: 'fr-cafe', lang: 'fr' },
+  { name: 'español', world: 'es', theme: 'es-azulejo', lang: 'es' },
 ] as const;
 
 async function sweep(page: Page, w: (typeof WORLDS)[number], mode: string) {
@@ -124,6 +137,7 @@ async function sweep(page: Page, w: (typeof WORLDS)[number], mode: string) {
       return el ? getComputedStyle(el).outlineStyle : 'none';
     });
     expect(outline, `${r} ${where}`).not.toBe('none');
+    if (r.includes('/session/')) await endLesson(page);
   }
 }
 
@@ -138,8 +152,8 @@ test('E12 per world: axe on Home, Session, Progress and Settings in every world,
   });
   for (const w of WORLDS) {
     await page.emulateMedia({ colorScheme: 'light' });
-    await page.goto('./#/settings');
-    await page.getByRole('group', { name: 'World' }).getByRole('button', { name: w.pin, exact: true }).click();
+    await page.goto('./#/');
+    await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: w.name, exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-world', w.world);
     for (const mode of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: mode });
@@ -166,6 +180,9 @@ test('ES proof: es-azulejo with Lola, an ES session end to end, the mosaic on Pr
   await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
   const r = await runSession(page, 'es');
   expect(r.items).toBeGreaterThan(0);
+  // ADR-0048 addendum: Lola celebrates the first win and gives a gentle pose on "almost" (never a shake)
+  expect(r.reactions[0]).toBe('celebrate');
+  expect(r.reactions).toContain('react-retry');
   await expect(page.getByRole('heading', { name: 'Nice work' })).toBeVisible();
   await expect(page.getByTestId('mascot-line')).toHaveAttribute('data-event', 'sessionEnd');
   await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
@@ -179,4 +196,40 @@ test('ES proof: es-azulejo with Lola, an ES session end to end, the mosaic on Pr
   await expect(page.locator('main')).toHaveAttribute('data-skin', 'progress');
   await axe(page);
   expect(foreign).toEqual([]);
+});
+
+test('one coherent cartoon look: same shapes, outlines, shadows and heading type in every world; illustrated empty state', async ({ page }) => {
+  await onboard(page, {
+    packs: [
+      { id: 'ja', role: 'study', level: 'N5 (≈ A1)' },
+      { id: 'fr', role: 'study', level: 'A1' },
+      { id: 'es', role: 'study', level: 'beginner' },
+    ],
+  });
+  const langs = page.getByRole('group', { name: 'Language' });
+  const look = () =>
+    page.evaluate(() => {
+      const card = document.querySelector('main .card') as HTMLElement;
+      const btn = document.querySelector('main .btn-primary') as HTMLElement;
+      const h1 = document.querySelector('main h1') as HTMLElement;
+      const c = getComputedStyle(card);
+      const b = getComputedStyle(btn);
+      // shadow geometry only (colours follow the world)
+      const geo = (s: string) => s.replace(/rgba?\([^)]*\)|#[0-9a-f]+|color\([^)]*\)/gi, '').trim();
+      return { radius: c.borderRadius, border: c.borderWidth, shadow: geo(c.boxShadow), btnRadius: b.borderRadius, btnShadow: geo(b.boxShadow), heading: getComputedStyle(h1).fontFamily };
+    });
+  const seen = [];
+  for (const [name, world] of [['日本語', 'ja'], ['français', 'fr'], ['español', 'es']] as const) {
+    await langs.getByRole('button', { name, exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-world', world);
+    await expect(page.locator('html')).not.toHaveAttribute('data-transition', /./);
+    seen.push(await look());
+  }
+  expect(seen[1]).toEqual(seen[0]);
+  expect(seen[2]).toEqual(seen[0]);
+  // an empty shelf shows the world's mascot on its island with the message in a bubble
+  await page.goto('./#/culture/es');
+  await expect(page.getByTestId('shelf-empty')).toBeVisible();
+  await expect(page.locator('.empty-state').getByTestId('mascot')).toHaveAttribute('data-expr', 'thinking');
+  await axe(page);
 });

@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 export const APP_ORIGIN = `http://localhost:${process.env.E2E_PORT ?? 4174}`;
 
@@ -158,8 +158,11 @@ export async function correctAnswer(page: Page, lang: string, testId = 'recall')
 }
 
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void> } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number }> {
+export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void> } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; reactions: string[] }> {
   const floor: string[] = [];
+  /** mascot reaction class shown in each recall feedback panel (ADR-0048 addendum) */
+  const reactions: string[] = [];
+  let introExamples = 0;
   let pretests = 0;
   let notices = 0;
   let items = 0;
@@ -206,6 +209,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     const gotIt = page.getByRole('button', { name: 'Got it' });
     if (await gotIt.isVisible()) {
       sawIntro = true;
+      if (await page.getByTestId('intro-example').isVisible()) introExamples++;
       await gotIt.click();
       continue;
     }
@@ -265,11 +269,21 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     const recall = page.getByTestId('recall');
     if (await recall.isVisible()) {
       const wrong = items % 2 === 1;
-      const answer = wrong ? 'zzz' : await correctAnswer(page, lang);
+      // wrong answers share a letter with the right one (so "I was right" is offered), except the 4th item: "zzz" is
+      // clearly unrelated and gets no override (ALGORITHMS §3 garbage guard)
+      const garbage = items === 3;
+      const right = await correctAnswer(page, lang);
+      const answer = !wrong ? right : garbage ? 'zzz' : `${[...right][0] ?? ''}zzz`;
       await typeAnswer(page, answer);
       await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
       items++;
-      if (wrong) {
+      await page.getByTestId('feedback').waitFor();
+      const m = page.getByTestId('feedback').getByTestId('mascot');
+      if (await m.count()) reactions.push(((await m.getAttribute('class')) ?? '').replace('mascot-slot', '').trim());
+      if (garbage) {
+        await page.getByTestId('feedback').waitFor();
+        await expect(page.getByTestId('was-right')).toHaveCount(0);
+      } else if (wrong) {
         await page.getByRole('button', { name: 'I was right' }).click();
         await page.getByText('Counted as right.').waitFor();
       } else {
@@ -280,5 +294,13 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro, floor, pretests, notices };
+  return { items, sawIntro, floor, pretests, notices, introExamples, reactions };
+}
+
+/** Leaves a running lesson the way a learner does (PRODUCT_REVIEW §7): X, then "End for now" in the close sheet.
+ * A running lesson keeps its route on a hash change (browser back opens the sheet), so tests end it before `goto`. */
+export async function endLesson(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'End session' }).click();
+  await page.getByTestId('leave-sheet').getByRole('button', { name: 'End for now' }).click();
+  await page.getByTestId('lesson').waitFor({ state: 'detached' });
 }

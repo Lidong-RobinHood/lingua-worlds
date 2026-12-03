@@ -31,7 +31,7 @@ export function HomeFun() {
   const { t, lang: uiLang } = useI18n();
   const nav = useNav();
   const { profile, langs } = useProfile();
-  const [calm, setCalm] = useState<boolean | undefined>();
+  const [loaded, setLoaded] = useState(false);
   const [plateau, setPlateau] = useState<PlateauNotice[]>([]);
   const [quests, setQuests] = useState<QuestView[]>([]);
   const [col, setCol] = useState<{ all: CollectibleRow[]; fresh: CollectibleRow[] } | undefined>();
@@ -42,10 +42,9 @@ export function HomeFun() {
     if (!profile) return;
     let live = true;
     void (async () => {
-      const c = (await s.repos.core.getSetting<boolean>(profile.id, 'calm')) ?? false;
       const [p, q, k] = await Promise.all([s.fun.plateau({ profileId: profile.id, langs, packs }), s.fun.quests({ profileId: profile.id, langs, packs }), s.fun.collectibles({ profileId: profile.id, langs, packs })]);
       if (!live) return;
-      setCalm(c);
+      setLoaded(true);
       setPlateau(p);
       setQuests(q);
       setCol(k);
@@ -55,7 +54,7 @@ export function HomeFun() {
     };
   }, [s, profile, langs]); // packs come from services
 
-  if (!profile || calm === undefined) return null;
+  if (!profile || !loaded) return null;
   const notice = plateau[0];
   const packOf = (l: string) => s.packs.find((p) => p.pack.manifest.lang === l)?.pack;
   const dismiss = async () => {
@@ -114,13 +113,13 @@ export function HomeFun() {
       </button>
       {more && (
       <div id="home-more" className="stack screen">
-      {!calm && fresh && freshDesign && (
+      {fresh && freshDesign && (
         <p className="muted small" data-testid="collectible-new">
           {t('fun.newCollectible')} {freshDesign.symbol && <span aria-hidden="true">{freshDesign.symbol}</span>}{' '}
           <span lang={packs.find((p) => p.fun?.world === fresh.world)?.manifest.bcp47}>{freshDesign.text}</span>
         </p>
       )}
-      {!calm && quests.length > 0 && (
+      {quests.length > 0 && (
         <div className="card stack" data-testid="home-quests">
           <p>
             <strong>{t('quest.title')}</strong> <span className="muted small">{t('quest.optional')}</span>
@@ -135,16 +134,9 @@ export function HomeFun() {
         </div>
       )}
       <div className="card flush">
-        {!calm && (
-          <button type="button" className="list-row" onClick={() => nav.go('/quests')}>
-            {t('quest.board')}
-          </button>
-        )}
-        {calm && (
-          <button type="button" className="list-row" onClick={() => nav.go('/quests')}>
-            {t('fun.calmOn')}
-          </button>
-        )}
+        <button type="button" className="list-row" onClick={() => nav.go('/quests')}>
+          {t('quest.board')}
+        </button>
         {langs
           .filter((l) => l.enabled && l.role === 'study' && packOf(l.lang)?.calendar)
           .map((l) => (

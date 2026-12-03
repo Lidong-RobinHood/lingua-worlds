@@ -87,7 +87,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | └───────────────────────────────────────────┘ |
 | [ ▶ Start ]                                   |  56 px, bottom third
 | Practice trail: 23 days · this week ▇▇▂▇▅··  |  cumulative; no loss copy
-| Quests (2 open) · Story: chapter 4 · Watch    |  quiet links; hidden in calm mode
+| Quests (2 open) · Story: chapter 4 · Watch    |  quiet links
 +----------------------------------------------+
 ```
 - Defaults preselect the last used time/context (or inferred from time of day). Transit defaults to **listen** (`transit-audio`).
@@ -128,7 +128,7 @@ after check (incorrect): "Almost / おしい / Presque / Casi" (copy from pack) 
 - Cue line: the gloss/cue under a prompt rotates between the learner's support languages and modes (ALGORITHMS §26.6); a small language tag shows which one.
 - Session end: mascot (large), one summary line ("14 retrievals, 2 new, 1 hook made"), collectible if earned, [One more mini-round?] [Done]. No "come back tomorrow" pressure.
 - **Full-screen lesson (ADR-0048):** top bar with ✕ ("End session"), a thin progress bar (no score), no tab bar. After a check, a **bottom feedback panel** slides up: "✓ Right" on a calm tint, or the pack's `copy.almost` on an **amber** panel (never red), with the explanation, "I was right" and **Next/Continue always in the same place**. A soft tone plays only on a right answer when sounds are on; never on a miss.
-- **Finish (ADR-0048):** "Nice work", the mascot reacting, confetti (none in calm/focus mode or with reduced motion), three honest facts (minutes, recalled, new), the daily minutes ring, [Done] as the primary action and [One more mini-round] as the optional next step (hidden after the first lesson, which shows a "first win" card instead). A next-review line is planned.
+- **Finish (ADR-0048):** "Nice work", the mascot celebrating (ADR-0048 addendum), confetti (none in focus mode or with reduced motion), three honest facts (minutes, recalled, new), the daily minutes ring, [Done] as the primary action and [One more mini-round] as the optional next step (hidden after the first lesson, which shows a "first win" card instead). A next-review line is planned.
 
 ### 3.4 Placement probing
 (M2a ships the minimal version described in onboarding step 8: same item screen and controls, no length choice, no yes/no check, result = the two rulers. The full version below arrives in M4.)
@@ -183,13 +183,13 @@ Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view fo
 Season card (cover from world ornaments), chapter list (open/done/skipped; never locked by time), chapter page: audio episode (opens commute player), reading scene (reader), speaking scene, curiosity hook; [Skip to scene] always available. Dialogue-wave status is [P].
 
 ### 3.14 Quests and games
-Quest board: ≤ 3 optional quests per week; accept/ignore; no debt. Games: typed word games (wordle-like, crossword from known items, speed round over items with R ≥ 0.9), branching visual-novel dialogue with production responses. Games log events with their format's evidence rules (speed round never mastery-eligible). Hidden in calm mode except story.
+Quest board: ≤ 3 optional quests per week; accept/ignore; no debt. Games: typed word games (wordle-like, crossword from known items, speed round over items with R ≥ 0.9), branching visual-novel dialogue with production responses. Games log events with their format's evidence rules (speed round never mastery-eligible).
 
 ### 3.15 Mock-Exam room
 Framework-shaped sets (pack `examFrameworks`), timed or untimed "practice raid", result as a skill map. Banner: "Exam practice does not change your reviews or mastery" (ADR-0005). Only frameworks whose official sample papers the owner has checked manually are offered (F-34).
 
 ### 3.16 Settings
-Sections: Profile & languages (repertoire, support languages, packs with **study / trial** role, self-rated level, profiles, deadlines, dial, slang, listening-first entry, contrast modules); Sessions (default time/context, transit listen/screen default, cadence, "New items in the evening", interference cooldown info); Appearance (dark/light/auto, text size S/M/L/XL, high contrast, reduced motion, calm mode, focus default, mascot on/off, sfx/haptics; extra world themes are [P]); Audio & offline (download shards with sizes, storage used/quota, persistence status); AI & speech providers (per kind: chain order — suggested Mistral → Groq; keys; test connection; data-use notes; "free tier may train on your text" badges; "terms checked on <date>" with a link per provider; Gemini shows "Google's API terms allow only paid use for apps offered to users in the EEA, Switzerland or the UK — use a paid key"; speech: Groq Whisper key, the **speech-recognition check** per pack); Privacy (network request log, hidden items, error log, delete all data); Backup (export, import, last backup date; Gist sync is [P]); About.
+Sections: Profile & languages (repertoire, support languages, packs with **study / trial** role, self-rated level, profiles, deadlines, dial, slang, listening-first entry, contrast modules); Sessions (default time/context, transit listen/screen default, cadence, "New items in the evening", interference cooldown info); Appearance (ADR-0048 addendum, owner decision 3 Dec 2026: **only the sound-effects switch**; the world follows the language in use, dark mode, high contrast and reduced motion follow the operating system, and older stored appearance choices are ignored; text size follows the OS text size); Audio & offline (download shards with sizes, storage used/quota, persistence status); AI & speech providers (per kind: chain order — suggested Mistral → Groq; keys; test connection; data-use notes; "free tier may train on your text" badges; "terms checked on <date>" with a link per provider; Gemini shows "Google's API terms allow only paid use for apps offered to users in the EEA, Switzerland or the UK — use a paid key"; speech: Groq Whisper key, the **speech-recognition check** per pack); Privacy (network request log, hidden items, error log, delete all data); Backup (export, import, last backup date; Gist sync is [P]); About.
 
 **My languages** (`#/languages`, ADR-0048; from Me, Settings and the Today "+"): one card per active language (role pills Learn it / Just try it, "Check my level", "Stop studying"), a "+ Add a language" sheet with the onboarding cards and level pills (content installs through the existing ensure-content path), and a "Paused" list with "Study again". "Stop studying" asks in a sheet and sets the language inactive; no data is deleted. The last active language cannot be stopped. Settings itself lists My languages and About as rows; Appearance adds **Sounds** (off by default).
 
@@ -212,7 +212,7 @@ A dictionary of the pack's curriculum, joined with the learner's own evidence. I
 - **Grammar detail**: form and meaning, the curriculum example (TL `lang`) with its translation, up to 3 of the unit's **practice** contexts (never held-out ones) with ▶ when a clip exists, "watch out" (common error), "compare", "often confused with", **Builds on** / **Leads to** links, related can-dos, the status card, the "AI-drafted, not yet reviewed" note, and **one primary action**: *Practise now* (a normal session; the note says extra practice does not count as mastery by itself). For a unit not met yet, a secondary link offers the jump-ahead challenge (§3.4b) for its level band when one is open.
 - **Word detail**: lemma, reading, meaning, badges (false friend for one of your languages, reading/listening only, register), band and topic, practice sentences, status, and one primary action: *Practise now* for course words, or *Capture to my words* (to the capture inbox, §3.10) for words not in the course.
 - **How we track this**: a fold-out with spaced repetition (FSRS) and the honest-mastery rule in plain words; no other numbers.
-- **Motion**: content fades and slides in with a short stagger, chips pop, the section switch slides, level bars fill, cards expand, and a skeleton shows while loading. Everything uses the duration tokens; reduced motion (OS or `data-motion`), calm and focus modes switch the motion and decoration off.
+- **Motion**: content fades and slides in with a short stagger, chips pop, the section switch slides, level bars fill, cards expand, and a skeleton shows while loading. Everything uses the duration tokens; reduced motion (OS) and focus mode switch the motion and decoration off.
 - **Loading**: the data, strings and styles load with the route (§10); only the "Library · {lang}" link (Home, Progress) is in the start-up bundle.
 
 ---
@@ -222,11 +222,12 @@ A dictionary of the pack's curriculum, joined with the learner's own evidence. I
 ### 4.1 Root attributes (set before first paint by the bootstrap script from local settings)
 `<html lang="<uiLang>" data-world="<packId|neutral>" data-theme="<themeId>" data-mode="light|dark" data-motion="full|reduced" data-focus="off|on" data-calm="off|on" data-contrast="normal|high">` plus `<meta name="theme-color">` per world/mode. Content blocks carry their own `lang` attributes (TL, support language).
 
-### 4.2 Token set every world MUST define (names fixed; values per world; W7b §6.2)
-- Colour: `--c-bg --c-surface --c-surface-2 --c-text --c-text-muted --c-primary --c-on-primary --c-accent --c-on-accent --c-ok --c-retry --c-line --c-focus --c-ornament --c-ornament-2` (light and dark).
-- Shape: `--r-sm --r-md --r-lg --r-pill --bw --e-1 --e-2 --e-3 --frame-style`.
-- Type: `--font-display --font-text --font-script --font-ui --lh-text --lh-heading --fs-body-min --fs-reading`; global scale `--t-xs … --t-hero` and `--text-scale: 1 | 1.15 | 1.3 | 1.5`.
-- Motion: `--ease-world`, `--motion-energy` (0.6 calm … 1.2 bouncy), durations `--d-instant 80ms --d-fast 140ms --d-base 240ms --d-slow 420ms --d-reward 900ms`, `--reward-style`.
+### 4.2 Token set (names fixed; W7b §6.2)
+ADR-0048 addendum (owner decision, 3 Dec 2026): **one coherent cartoon look.** Shape, the shared type tokens and motion are defined once in `base.css`; a world defines only the colour tokens, its reading type (`--font-text --lh-text --fs-reading`) and its pattern. A world never overrides a shape, outline, shadow, UI/heading type or motion token (checked in `aa.test.ts`).
+- Colour (every world, light and dark): `--c-bg --c-surface --c-surface-2 --c-text --c-text-muted --c-primary --c-on-primary --c-accent --c-on-accent --c-ok --c-retry --c-line --c-focus --c-ornament --c-ornament-2` (light and dark).
+- Shape (base.css only): `--r-sm --r-md --r-lg --r-pill --bw --e-1 --e-2 --e-3 --frame-style` and the app-shell tokens `--r-btn --r-card --r-sheet --depth --bw-chunky`; elevation is a hard offset shadow in `--c-line-edge` (cartoon outline language).
+- Type: `--font-display --font-script --font-ui --lh-heading --fs-body-min` (base.css only; rounded display face) and `--font-text --lh-text --fs-reading` (per world: the reading face for the target language, §6); global scale `--t-xs … --t-hero` and `--text-scale: 1 | 1.15 | 1.3 | 1.5`.
+- Motion (base.css only): `--ease-world` (short bouncy spring), `--motion-energy` (1), durations `--d-instant 80ms --d-fast 140ms --d-base 240ms --d-slow 420ms --d-reward 900ms`, `--reward-style`.
 - Pattern: `--pattern-bg`, `--pattern-opacity`. Spacing `--s-0 … --s-8` (4 px base). Z-layers: base 0 / sticky 10 / sheet 20 / toast 30 / modal 40.
 - Neutral world (`data-world="neutral"`) for Settings/About when no pack is pinned.
 
@@ -301,13 +302,14 @@ Font loading: preload one critical file per world; JP tiered subsets (kana + cor
 
 ---
 
-## 8. Reduced motion, calm mode, focus mode
+## 8. Motion, reduced motion, focus mode
 
 | Mode | Effect |
 |---|---|
 | Motion tokens (ADR-0048) | `--d-instant` 80 ms, `--d-fast` 140, `--d-base` 240, `--d-slow` 420, `--d-reward` 900; spring press, screen enter, lifting cards, bars and ring fill, panel slide, mascot reaction, confetti, skeletons — CSS only. |
 | Reduced motion (`data-motion="reduced"` or OS) | durations ≤ 80 ms or 0; slides/bounces → cross-fades; idle loops off (mascot, petals, bulbs, waves); reward = static badge; no shake on retry (icon + text). |
-| Calm mode (`data-calm="on"`) | hides surprise rewards, wardrobe, quests, games tab; keeps story, skill map, collectibles page (no pop-ups); sfx off unless enabled separately. |
+| Calm mode | **removed** (ADR-0048 addendum, owner decision 3 Dec 2026): there is no calm switch; rewards, quests and confetti always show, and the OS reduced-motion setting still turns motion and confetti off. |
+| Mascot reactions (ADR-0048 addendum) | first right answer of a session and every 3rd right answer in a row: celebrate (`wow`, double hop); other right answers: happy hop; "almost": gentle encouraging pose (`oops-kind`, a tilt, never a shake); finish: celebrate; empty states: `thinking` on a drawn island. Visual only — no counts or streak copy. Reduced motion: static expression swap. |
 | Focus mode (`data-focus="on"`, per session type) | removes pattern, ornaments, mascot (tiny static icon), confetti, streak toasts; keeps card, answer controls, "12 / 20" text + thin bar, pause/finish; body font only, ×1.1 text, flat elevation; optional chrome dim after 8 s; soft break prompt at 25 min (dismissible). |
 
 ---

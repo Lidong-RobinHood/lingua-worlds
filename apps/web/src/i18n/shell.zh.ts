@@ -67,6 +67,7 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'onb.level.title': '你现在的水平？',
   'onb.level.starting': '刚开始',
   'onb.level.notSure': '不确定——以后再测',
+  'onb.level.coverage': '这里的入门内容大约在 {range}；初学者单元即将推出。',
   'onb.level.trialOnly': '试用语言不需要选水平。',
   'onb.firstLesson': '开始第一课',
   'onb.skipLesson': '先跳过',
@@ -77,4 +78,5 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'appearance.sfx.on': '开',
   'appearance.sfx.off': '关',
   'appearance.sfxHelp': '答对和完成时有一声轻柔的提示音。答错时没有声音，在车里也没有。',
+  'appearance.system': '界面风格跟随你正在学习的语言。深色模式、对比度和减少动态效果跟随手机设置。',
 };
