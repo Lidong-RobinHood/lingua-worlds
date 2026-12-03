@@ -9,6 +9,8 @@ import { SessionRunner } from '../features/session/SessionRunner';
 import { Placement } from '../features/placement/Placement';
 import { Progress } from '../features/progress/Progress';
 import { Settings } from '../features/settings/Settings';
+import { AiSettings } from '../features/settings/AiSettings';
+import { NetworkLog } from '../features/settings/NetworkLog';
 import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
 import { I18nContext, makeT } from '../state/i18n';
 import { ProfileContext, useProfileLoader } from '../state/profile';
@@ -74,6 +76,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
   else if (head === 'progress') screen = <Progress />;
+  else if (head === 'settings' && arg === 'ai') screen = <AiSettings />;
+  else if (head === 'settings' && arg === 'netlog') screen = <NetworkLog />;
   else if (head === 'settings') screen = <Settings />;
   else if (head === 'about') screen = <About />;
   else screen = <Home />;

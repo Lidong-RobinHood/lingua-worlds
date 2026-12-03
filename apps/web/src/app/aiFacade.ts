@@ -1,7 +1,7 @@
 // The small AI facade the UI uses (ROADMAP M5, PROMPTS §0.1, PRIVACY §3–§4). It only decides and wires; the
 // adapters live in providers and the orchestration in core. Nothing here calls a provider by itself: every
 // call starts from a learner action in a screen, after `resolveLlm`/`resolveStt` returned `ready`.
-import { AI_CONSENT_SETTINGS_KEY, PROVIDERS, configFor, requestWritingFeedback, resolveChain, suggestedProviderConfigs, withConsent } from '@lw/core';
+import { AI_CONSENT_SETTINGS_KEY, PROVIDERS, PROVIDER_IDS, configFor, requestWritingFeedback, resolveChain, suggestedProviderConfigs, withConsent } from '@lw/core';
 import type { AiTask, CallThrottle, ChainResolution, Clock, ConsentRecord, ConversationSession, CoreRepo, KeyVault, LLM, ProviderConfig, ProviderConfigRow, ProviderErrorCode, STT, WritingRequest } from '@lw/core';
 
 export type TestResult = { ok: true } | { ok: false; code: ProviderErrorCode; detail: string };
@@ -31,6 +31,12 @@ export interface AiDeps {
 
 export interface AiFacade {
   providers: readonly ProviderConfig[];
+  /** Text providers in the order they are offered (suggested chain first). */
+  llmProviders: readonly ProviderConfig[];
+  /** Speech-recognition providers. */
+  sttProviders: readonly ProviderConfig[];
+  /** Runtime availability (Web Speech exists only in some browsers; never assumed on iPhone). */
+  sttAvailable(providerId: string, lang: string): Promise<boolean>;
   throttle: CallThrottle;
   vault: {
     isPassphraseProtected(): Promise<boolean>;
@@ -89,8 +95,16 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
     return r;
   }
 
+  const pick = (ids: string[]) => ids.flatMap((id) => providers.filter((p) => p.meta.id === id));
   return {
     providers,
+    llmProviders: pick([PROVIDER_IDS.mistral, PROVIDER_IDS.groq, PROVIDER_IDS.openrouter, PROVIDER_IDS.gemini]),
+    sttProviders: pick([PROVIDER_IDS.groqWhisper, PROVIDER_IDS.webSpeech]),
+    async sttAvailable(providerId, lang) {
+      const cfg = cfgOf(providerId);
+      const stt = cfg ? d.makeStt(cfg, cfg.defaultModel) : undefined;
+      return stt ? stt.isAvailable(lang) : false;
+    },
     throttle: d.throttle,
     vault: {
       isPassphraseProtected: () => d.vault.isPassphraseProtected(),
