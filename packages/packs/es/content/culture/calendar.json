@@ -1,0 +1,338 @@
+{
+ "events": [
+  {
+   "id": "es.cal.anonuevo",
+   "name": "Año Nuevo",
+   "rule": {
+    "kind": "fixed",
+    "month": 1,
+    "day": 1
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "New Year's Day, a public holiday.",
+    "de": "Neujahr, ein Feiertag.",
+    "zh": "元旦，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.reyes",
+   "name": "Día de Reyes",
+   "rule": {
+    "kind": "fixed",
+    "month": 1,
+    "day": 6
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Epiphany (Three Kings' Day). Children get presents; on the evening of 5 January many towns hold a parade (cabalgata).",
+    "de": "Dreikönigstag. Kinder bekommen Geschenke; am Abend des 5. Januar gibt es in vielen Orten einen Umzug (cabalgata).",
+    "zh": "三王节。孩子们收到礼物；1月5日晚上很多城镇有游行（cabalgata）。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.fallas",
+   "name": "las Fallas",
+   "rule": {
+    "kind": "fixed",
+    "month": 3,
+    "day": 19
+   },
+   "regionScope": [
+    "ES-VC"
+   ],
+   "note": {
+    "en": "In Valencia, Las Fallas end on 19 March, when the big figures are burnt.",
+    "de": "In Valencia enden die Fallas am 19. März, wenn die großen Figuren verbrannt werden.",
+    "zh": "在瓦伦西亚，法雅节在3月19日结束，那天会烧掉大型人偶。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.semanasanta",
+   "name": "Semana Santa",
+   "rule": {
+    "kind": "computed",
+    "base": "easter",
+    "offsetDays": -7
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Holy Week, from Palm Sunday to Easter Sunday. Many towns hold processions.",
+    "de": "Karwoche, von Palmsonntag bis Ostersonntag. In vielen Orten gibt es Prozessionen.",
+    "zh": "圣周，从圣枝主日到复活节。很多城镇有宗教游行。"
+   },
+   "review": "unreviewed",
+   "window": [
+    -7,
+    8
+   ]
+  },
+  {
+   "id": "es.cal.viernessanto",
+   "name": "Viernes Santo",
+   "rule": {
+    "kind": "computed",
+    "base": "easter",
+    "offsetDays": -2
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Good Friday, a public holiday.",
+    "de": "Karfreitag, ein Feiertag.",
+    "zh": "耶稣受难日，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.santjordi",
+   "name": "Sant Jordi",
+   "rule": {
+    "kind": "fixed",
+    "month": 4,
+    "day": 23
+   },
+   "regionScope": [
+    "ES-CT"
+   ],
+   "note": {
+    "en": "In Catalonia people give each other books and roses on this day.",
+    "de": "In Katalonien schenkt man sich an diesem Tag Bücher und Rosen.",
+    "zh": "在加泰罗尼亚，人们在这一天互赠书和玫瑰。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.trabajo",
+   "name": "Día del Trabajo",
+   "rule": {
+    "kind": "fixed",
+    "month": 5,
+    "day": 1
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Labour Day, a public holiday.",
+    "de": "Tag der Arbeit, ein Feiertag.",
+    "zh": "劳动节，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.madre",
+   "name": "Día de la Madre",
+   "rule": {
+    "kind": "weekday",
+    "month": 5,
+    "weekday": 0,
+    "nth": 1
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Mother's Day in Spain, on the first Sunday of May.",
+    "de": "Muttertag in Spanien, am ersten Sonntag im Mai.",
+    "zh": "西班牙的母亲节，在五月的第一个星期日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.sanfermin",
+   "name": "San Fermín",
+   "rule": {
+    "kind": "fixed",
+    "month": 7,
+    "day": 6
+   },
+   "regionScope": [
+    "ES-NA"
+   ],
+   "note": {
+    "en": "Pamplona's San Fermín festival runs from 6 to 14 July.",
+    "de": "Das Fest San Fermín in Pamplona dauert vom 6. bis 14. Juli.",
+    "zh": "潘普洛纳的圣费尔明节从7月6日持续到14日。"
+   },
+   "review": "unreviewed",
+   "window": [
+    -7,
+    8
+   ]
+  },
+  {
+   "id": "es.cal.asuncion",
+   "name": "la Asunción",
+   "rule": {
+    "kind": "fixed",
+    "month": 8,
+    "day": 15
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Assumption Day, a public holiday.",
+    "de": "Mariä Himmelfahrt, ein Feiertag.",
+    "zh": "圣母升天节，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.fiestanacional",
+   "name": "Fiesta Nacional de España",
+   "rule": {
+    "kind": "fixed",
+    "month": 10,
+    "day": 12
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Spain's National Day, a public holiday.",
+    "de": "Spanischer Nationalfeiertag, ein Feiertag.",
+    "zh": "西班牙国庆日，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.todoslossantos",
+   "name": "Todos los Santos",
+   "rule": {
+    "kind": "fixed",
+    "month": 11,
+    "day": 1
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "All Saints' Day, a public holiday.",
+    "de": "Allerheiligen, ein Feiertag.",
+    "zh": "诸圣节，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.muertos",
+   "name": "Día de Muertos",
+   "rule": {
+    "kind": "fixed",
+    "month": 11,
+    "day": 2
+   },
+   "regionScope": [
+    "MX"
+   ],
+   "note": {
+    "en": "In Mexico, families remember their dead with altars, flowers and food.",
+    "de": "In Mexiko gedenken Familien ihrer Toten mit Altären, Blumen und Essen.",
+    "zh": "在墨西哥，家人用祭坛、鲜花和食物纪念逝者。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.constitucion",
+   "name": "Día de la Constitución",
+   "rule": {
+    "kind": "fixed",
+    "month": 12,
+    "day": 6
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Constitution Day, a public holiday.",
+    "de": "Tag der Verfassung, ein Feiertag.",
+    "zh": "宪法日，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.inmaculada",
+   "name": "la Inmaculada",
+   "rule": {
+    "kind": "fixed",
+    "month": 12,
+    "day": 8
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Feast of the Immaculate Conception, a public holiday.",
+    "de": "Mariä Empfängnis, ein Feiertag.",
+    "zh": "圣母无染原罪节，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.nochebuena",
+   "name": "Nochebuena",
+   "rule": {
+    "kind": "fixed",
+    "month": 12,
+    "day": 24
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Christmas Eve, often with a big family dinner.",
+    "de": "Heiligabend, oft mit einem großen Familienessen.",
+    "zh": "平安夜，家人常一起吃大餐。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.navidad",
+   "name": "Navidad",
+   "rule": {
+    "kind": "fixed",
+    "month": 12,
+    "day": 25
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "Christmas Day, a public holiday.",
+    "de": "Weihnachten, ein Feiertag.",
+    "zh": "圣诞节，公休日。"
+   },
+   "review": "unreviewed"
+  },
+  {
+   "id": "es.cal.nochevieja",
+   "name": "Nochevieja",
+   "rule": {
+    "kind": "fixed",
+    "month": 12,
+    "day": 31
+   },
+   "regionScope": [
+    "ES"
+   ],
+   "note": {
+    "en": "New Year's Eve. Many people eat twelve grapes at midnight, one for each chime of the clock.",
+    "de": "Silvester. Viele essen um Mitternacht zwölf Trauben, eine pro Glockenschlag.",
+    "zh": "除夕。很多人在午夜吃十二颗葡萄，钟每敲一下吃一颗。"
+   },
+   "review": "unreviewed"
+  }
+ ],
+ "tables": {}
+}

@@ -1,7 +1,8 @@
 // ALGORITHMS §21 unit tests: Easter 2027 = 28 March; third Thursday of November 2026 = 19 November; window membership;
 // region filter; precomputed table events (synthetic fixture table — real tables are pack data).
 import { describe, expect, it } from 'vitest';
-import { activeEvents, archivedEvents, calendarRegion, easterSunday, eventDate, missingTableYears, nthWeekday, regionMatches } from '../../src';
+import { activeEvents, archivedEvents,
+  upcomingEvents, calendarRegion, easterSunday, eventDate, missingTableYears, nthWeekday, regionMatches } from '../../src';
 import type { CalendarEvent, CalendarTables } from '../../src';
 
 const TABLES: CalendarTables = { 'lunar-new-year': { 2026: '02-17', 2027: '02-06', 2028: '01-26', 2029: '02-13', 2030: '02-03' } };
@@ -70,5 +71,14 @@ describe('§21 activeEvents', () => {
     const locale = { region: () => 'AT' };
     expect(calendarRegion(undefined, locale)).toBe('AT');
     expect(calendarRegion('ES', locale)).toBe('ES');
+  });
+  it('upcoming: the next start of each event after today within a year, soonest first', () => {
+    const evs: CalendarEvent[] = [
+      { id: 'a', rule: { kind: 'fixed', month: 3, day: 8 }, regionScope: [] },
+      { id: 'b', rule: { kind: 'fixed', month: 1, day: 2 }, regionScope: [] },
+      { id: 'c', rule: { kind: 'fixed', month: 3, day: 10 }, regionScope: ['ZZ'] },
+    ];
+    const got = upcomingEvents(evs, '2027-03-10', 'YY');
+    expect(got.map((g) => [g.event.id, g.date])).toEqual([['b', '2028-01-02'], ['a', '2028-03-08']]);
   });
 });

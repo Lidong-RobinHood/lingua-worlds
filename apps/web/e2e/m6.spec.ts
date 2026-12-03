@@ -103,3 +103,34 @@ test('M6 ES: a finished screen session moves the "screen sessions" quest', async
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
   if (had) await expect(page.getByTestId('home-quests').filter({ hasText: 'screen session' })).toContainText('1 / 3');
 });
+
+test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via the Easter rule, archive open', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.clock.install({ time: new Date('2027-01-03T10:00:00') });
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
+  // the test device reports a non-Spanish region: pick Spain for the ES calendar
+  await page.getByRole('button', { name: 'Calendar · español' }).click();
+  await page.getByLabel('Region').selectOption('ES');
+  const reyes = page.getByTestId('calendar-now').getByTestId('calendar-event').filter({ hasText: 'Día de Reyes' });
+  await expect(reyes).toBeVisible();
+  await expect(reyes).toContainText('in 3 days');
+  await expect(page.getByTestId('calendar-next')).toContainText('Semana Santa');
+  await expect(page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: 'Semana Santa' })).toContainText(/March 21|21 March/);
+  await expect(page.getByTestId('calendar-next')).not.toContainText('Día de Muertos');
+  await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+  await page.getByText('Earlier (still open)').click();
+  await expect(page.getByTestId('calendar-archive')).toContainText('Navidad');
+  await axe(page);
+  const pl = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; calendarRegion?: string }[];
+  expect(pl.find((r) => r.lang === LANG)!.calendarRegion).toBe('ES');
+  await page.getByRole('button', { name: 'Back' }).click();
+  const strip = page.getByTestId('culture-strip');
+  await expect(strip).toContainText('This week:');
+  await expect(strip.getByRole('button', { name: 'Día de Reyes' })).toHaveAttribute('lang', 'es-ES');
+  await axe(page);
+  // Mexico: Reyes is Spain-scoped in this pack, so it leaves the strip
+  await strip.getByRole('button', { name: 'Día de Reyes' }).click();
+  await page.getByLabel('Region').selectOption('MX');
+  await expect(page.getByTestId('calendar-now')).toHaveCount(0);
+  await expect(page.getByText('Nothing special around now.')).toBeVisible();
+});

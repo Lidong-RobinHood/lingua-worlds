@@ -32,8 +32,8 @@ export function QuestBoard() {
 
   if (!profile || calm === undefined) return null;
   const setCalmMode = async (on: boolean) => {
-    await s.repos.core.putSetting({ profileId: profile.id, key: 'calm', value: on, updatedAt: s.clock.now().getTime() });
     setCalm(on);
+    await s.repos.core.putSetting({ profileId: profile.id, key: 'calm', value: on, updatedAt: s.clock.now().getTime() });
   };
   return (
     <Screen title={t('quest.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>

@@ -133,6 +133,13 @@ export function HomeFun() {
             {t('fun.calmOn')}
           </button>
         )}
+        {langs
+          .filter((l) => l.enabled && l.role === 'study' && packOf(l.lang)?.calendar)
+          .map((l) => (
+            <button key={`cal-${l.lang}`} type="button" className="linkbtn" onClick={() => nav.go(`/calendar/${encodeURIComponent(l.lang)}`)}>
+              {t('calendar.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
+            </button>
+          ))}
         {metaphors.length > 0 && (
           <button type="button" className="linkbtn" data-testid="home-collectibles" onClick={() => nav.go('/progress')}>
             {metaphors.join(' · ')}
