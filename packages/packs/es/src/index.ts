@@ -4,10 +4,11 @@ import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
+import { world } from './world';
 import { alwaysKnown, lemmaCandidates } from './capabilities/lookup';
 import { ai, errors, speech } from './capabilities/ai';
 
-export { manifest };
+export { manifest, world };
 export const pack: LanguagePack = {
   manifest,
   // M3: §3.1 closed class (coverage) and §3.2 basic lemma candidates (tap-lookup)
@@ -18,6 +19,8 @@ export const pack: LanguagePack = {
   fun: funData as PackFun,
   // LANGUAGE_PACK_SPEC §3.15 seasonal calendar: fixed, nth-weekday and Easter-based rules only (AI-drafted, unreviewed)
   calendar: calendarData as PackCalendar,
+  // M3: §3.16 world (UI_SPEC §4)
+  world,
   check: makeChecker(normalise),
   // M5: §3.12 error taxonomy, §3.14 AI profile, §3.4 transcript-sensitive list (AI-drafted, unreviewed)
   ai,

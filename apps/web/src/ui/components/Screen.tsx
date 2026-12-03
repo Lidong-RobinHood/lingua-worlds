@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 
-export function Screen({ title, back, children, actions }: { title: string; back?: { label: string; onClick(): void }; actions?: ReactNode; children: ReactNode }) {
+/** `skin` wraps the screen in the world skin (UI_SPEC §3.2, §3.11): same content, world tokens and ornaments. */
+export function Screen({ title, back, children, actions, skin, mascot }: { title: string; back?: { label: string; onClick(): void }; actions?: ReactNode; children: ReactNode; skin?: string; mascot?: ReactNode }) {
   return (
-    <main>
+    <main {...(skin ? { className: `world-skin skin-${skin}`, 'data-skin': skin } : {})}>
       <div className="topbar">
         {back ? (
           <button type="button" className="linkbtn" onClick={back.onClick}>
@@ -14,6 +15,7 @@ export function Screen({ title, back, children, actions }: { title: string; back
         {actions}
       </div>
       <h1>{title}</h1>
+      {mascot}
       <div className="stack">{children}</div>
     </main>
   );

@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FunService, isoWeekKey, seededRng } from '@lw/core';
+import { FunService, collectibleDesigns, isoWeekKey, seededRng } from '@lw/core';
 import type { Clock, ContentContextRow, ContentUnitRow, LanguagePack, PackFun, ProfileLangRow, SessionRow } from '@lw/core';
 import { DexieRepos } from '../src';
 import { freshIdb } from './helpers';
@@ -16,7 +16,10 @@ const LANG = units[0]!.id.split('.')[0]!;
 const TRIAL = 'tt';
 const DAY = 86_400_000;
 const manifest = { id: LANG, lang: LANG, bcp47: LANG, displayName: {}, tier: 'pilot' as const, supportLanguages: [], lexemeEntry: 'read' as const, releaseSlices: [], levels: [], levelsReceptionOnly: false, frontier: { targetSuccess: 0.85, band: [0.8, 0.9] as [number, number], widenTo: [0.7, 0.95] as [number, number], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: {}, skillOffsetOverrides: {} }, copy: { almost: '' } };
-const pack = { manifest, fun } as unknown as LanguagePack;
+// a world with one drawn piece per category (the pack's real world lives in @lw/pack-es; providers may not import packs)
+const CATS = ['vocab', 'grammar', 'listening', 'reading', 'speaking', 'culture', 'variety'] as const;
+const world = { id: LANG, progressMetaphor: { id: 'album', name: { en: 'Album' }, collectibles: CATS.map((c) => ({ id: `piece-${c}`, category: c, phrase: c, backText: { en: c } })) } };
+const pack = { manifest, fun, world } as unknown as LanguagePack;
 const trialPack = { manifest: { ...manifest, id: TRIAL, lang: TRIAL }, fun: { ...fun, world: 'other' } } as unknown as LanguagePack;
 
 const pl = (lang: string, role: 'study' | 'trial'): ProfileLangRow =>
@@ -64,7 +67,7 @@ describe('M6 fun wiring on the ES pack data', () => {
     expect((await env.svc.listSeen({ profileId: 'p1', lang: LANG }))[0]).toMatchObject({ contentId: 'es.cul.001', count: 2 });
     const r1 = await env.svc.collectibles({ profileId: 'p1', langs, packs: [pack, trialPack] });
     expect(r1.fresh.map((c) => c.source).sort()).toEqual(['first-audio-session', 'first-culture-session']);
-    expect(r1.fresh.every((c) => c.world === fun.world && fun.collectibles.some((d) => d.id === c.designId))).toBe(true);
+    expect(r1.fresh.every((c) => c.world === fun.world && collectibleDesigns(pack).some((d) => d.id === c.designId))).toBe(true);
     const r2 = await env.svc.collectibles({ profileId: 'p1', langs, packs: [pack, trialPack] });
     expect(r2.fresh).toEqual([]);
     expect(r2.all).toHaveLength(2);

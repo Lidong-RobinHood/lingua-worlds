@@ -11,6 +11,8 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { useWorldLang } from '../../state/world';
+import { MascotLine } from '../../ui/components/Mascot';
 
 const CONTEXTS = ['transit-screen', 'home', 'desk', 'transit-audio', 'walk', 'gym', 'car'] as const;
 /** §12: audio contexts open the commute player (episodes of 10–45 min). */
@@ -43,6 +45,7 @@ export function Home() {
   const lang = study.find((l) => l.lang === prefs.lang)?.lang ?? study[0]?.lang;
   const audio = AUDIO_CONTEXTS.includes(prefs.context);
   const episode = prefs.episode ?? 15;
+  useWorldLang(lang); // UI_SPEC §4.5: the chosen study language sets the world
 
   useEffect(() => {
     if (!profile) return;
@@ -96,6 +99,8 @@ export function Home() {
   return (
     <Screen
       title={t('home.greeting')}
+      skin="home"
+      mascot={<MascotLine event="greet" size={120} />}
       actions={
         <div className="row">
           <button type="button" className="linkbtn" onClick={() => nav.go('/write')}>{t('home.writeTalk')}</button>

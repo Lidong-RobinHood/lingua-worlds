@@ -3,7 +3,7 @@
 import { PLATEAU_WINDOW_DAYS } from '../config/defaults';
 import type { ReviewEvent } from '../model/events';
 import type { MasteryRow, PlateauRow, ProfileLangRow, SessionRow } from '../model/rows';
-import type { PackCollectibleDesign, PackQuestTemplate } from '../ports/pack';
+import type { LanguagePack, PackCollectibleDesign, PackQuestTemplate } from '../ports/pack';
 import { plateauWindows, plateauWeekly, dismissPlateau, type PlateauInput, type PlateauState } from '../engine/PlateauDetector';
 import type { ModelSkill } from '../engine/LearnerModel';
 import { isoWeekKey } from '../engine/AuditService';
@@ -179,4 +179,19 @@ export function designFor(designs: readonly PackCollectibleDesign[], category: C
   let h = 0;
   for (const ch of triggerKey) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return from[h % from.length]!.id;
+}
+
+/** One source of collectible designs per pack: the world's drawn progress-metaphor pieces (UI_SPEC §4.4) when the pack
+ *  declares a world, else the symbol-only `fun.collectibles`. */
+export function collectibleDesigns(pack: LanguagePack): PackCollectibleDesign[] {
+  const w = pack.world?.progressMetaphor.collectibles;
+  if (w?.length) return w.map((c) => ({ id: c.id, category: c.category, symbol: '', text: c.phrase, gloss: c.backText }));
+  return pack.fun?.collectibles ?? [];
+}
+/** The progress metaphor's name in the UI language (world first, then `fun.metaphor`). */
+export function metaphorName(pack: LanguagePack, uiLang: string): string | undefined {
+  const w = pack.world?.progressMetaphor;
+  if (w) return w.name[uiLang] ?? Object.values(w.name)[0] ?? w.id;
+  const m = pack.fun?.metaphor;
+  return m ? (m.label[uiLang] ?? Object.values(m.label)[0] ?? m.id) : undefined;
 }

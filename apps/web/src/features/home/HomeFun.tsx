@@ -2,7 +2,7 @@
 // week's optional quests (§22: ≤ 3, no debt, silent expiry), collectibles shown calmly (no pop-ups; calm mode hides
 // quests and surprise rewards). No counts of missed things, no loss copy (golden rule 11).
 import { useEffect, useState } from 'react';
-import { PLATEAU } from '@lw/core';
+import { PLATEAU, collectibleDesigns, metaphorName } from '@lw/core';
 import type { CollectibleRow, PlateauNotice, QuestView } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -72,14 +72,15 @@ export function HomeFun() {
     else if (a === 're-probe') nav.go(`/placement/${l}`);
   };
   const fresh = col?.fresh[0];
-  const freshDesign = fresh ? packs.flatMap((p) => p.fun?.collectibles ?? []).find((d) => d.id === fresh.designId) : undefined;
+  const freshDesign = fresh ? packs.flatMap((p) => collectibleDesigns(p)).find((d) => d.id === fresh.designId) : undefined;
   const metaphors = langs
     .filter((l) => l.enabled && l.role === 'study')
     .flatMap((l) => {
-      const f = packOf(l.lang)?.fun;
-      if (!f) return [];
-      const n = (col?.all ?? []).filter((r) => r.world === f.world).length;
-      return [`${f.metaphor.label[uiLang] ?? Object.values(f.metaphor.label)[0] ?? f.metaphor.id}: ${n}`];
+      const p = packOf(l.lang);
+      const name = p && metaphorName(p, uiLang);
+      if (!p?.fun || !name) return [];
+      const n = (col?.all ?? []).filter((r) => r.world === p.fun!.world).length;
+      return [`${name}: ${n}`];
     });
 
   return (
@@ -104,7 +105,7 @@ export function HomeFun() {
       )}
       {!calm && fresh && freshDesign && (
         <p className="muted small" data-testid="collectible-new">
-          {t('fun.newCollectible')} <span aria-hidden="true">{freshDesign.symbol}</span>{' '}
+          {t('fun.newCollectible')} {freshDesign.symbol && <span aria-hidden="true">{freshDesign.symbol}</span>}{' '}
           <span lang={packs.find((p) => p.fun?.world === fresh.world)?.manifest.bcp47}>{freshDesign.text}</span>
         </p>
       )}

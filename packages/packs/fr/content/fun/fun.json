@@ -1,134 +1,47 @@
 {
- "world": "fr-cafe",
- "metaphor": {
-  "id": "carnet",
-  "label": {
-   "en": "Notebook",
-   "de": "Notizheft",
-   "zh": "小本子"
-  }
- },
- "collectibles": [
-  {
-   "id": "fr.carnet.mot",
-   "category": "vocab",
-   "symbol": "✿",
-   "text": "un mot",
-   "gloss": {
-    "en": "a word",
-    "de": "ein Wort",
-    "zh": "一个词"
-   }
-  },
-  {
-   "id": "fr.carnet.ecouter",
-   "category": "listening",
-   "symbol": "◎",
-   "text": "écouter",
-   "gloss": {
-    "en": "to listen",
-    "de": "zuhören",
-    "zh": "听"
-   }
-  },
-  {
-   "id": "fr.carnet.lecture",
-   "category": "reading",
-   "symbol": "▣",
-   "text": "la lecture",
-   "gloss": {
-    "en": "reading",
-    "de": "das Lesen",
-    "zh": "阅读"
-   }
-  },
-  {
-   "id": "fr.carnet.parole",
-   "category": "speaking",
-   "symbol": "❖",
-   "text": "prendre la parole",
-   "gloss": {
-    "en": "to speak up",
-    "de": "das Wort ergreifen",
-    "zh": "发言"
-   }
-  },
-  {
-   "id": "fr.carnet.petit",
-   "category": "grammar",
-   "symbol": "△",
-   "text": "petit à petit",
-   "gloss": {
-    "en": "little by little",
-    "de": "nach und nach",
-    "zh": "一点一点地"
-   }
-  },
-  {
-   "id": "fr.carnet.appetit",
-   "category": "culture",
-   "symbol": "❀",
-   "text": "bon appétit",
-   "gloss": {
-    "en": "enjoy your meal",
-    "de": "guten Appetit",
-    "zh": "祝你胃口好"
-   }
-  },
-  {
-   "id": "fr.carnet.tout",
-   "category": "variety",
-   "symbol": "✦",
-   "text": "un peu de tout",
-   "gloss": {
-    "en": "a bit of everything",
-    "de": "von allem ein bisschen",
-    "zh": "什么都有一点"
-   }
-  }
- ],
- "quests": [
-  {
-   "id": "fr.quest.ecoute",
-   "deficit": "input",
-   "goal": {
-    "kind": "sessions",
-    "mode": "audio",
-    "count": 2
-   },
-   "tl": "On écoute !"
-  },
-  {
-   "id": "fr.quest.exprime",
-   "deficit": "output",
-   "goal": {
-    "kind": "sessions",
-    "mode": "screen",
-    "count": 1,
-    "minMinutes": 30
-   },
-   "tl": "On s'exprime !"
-  },
-  {
-   "id": "fr.quest.revise",
-   "deficit": "language",
-   "goal": {
-    "kind": "sessions",
-    "mode": "screen",
-    "count": 3
-   },
-   "tl": "On révise !"
-  },
-  {
-   "id": "fr.quest.encore",
-   "deficit": "fluency",
-   "goal": {
-    "kind": "sessions",
-    "mode": "audio",
-    "count": 1,
-    "minMinutes": 15
-   },
-   "tl": "On écoute encore !"
-  }
- ]
+  "world": "fr-cafe",
+  "quests": [
+    {
+      "id": "fr.quest.ecoute",
+      "deficit": "input",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 2
+      },
+      "tl": "On écoute !"
+    },
+    {
+      "id": "fr.quest.exprime",
+      "deficit": "output",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 1,
+        "minMinutes": 30
+      },
+      "tl": "On s'exprime !"
+    },
+    {
+      "id": "fr.quest.revise",
+      "deficit": "language",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 3
+      },
+      "tl": "On révise !"
+    },
+    {
+      "id": "fr.quest.encore",
+      "deficit": "fluency",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 1,
+        "minMinutes": 15
+      },
+      "tl": "On écoute encore !"
+    }
+  ]
 }

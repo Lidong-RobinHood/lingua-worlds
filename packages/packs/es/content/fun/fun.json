@@ -1,134 +1,47 @@
 {
- "world": "es-azulejo",
- "metaphor": {
-  "id": "mosaic",
-  "label": {
-   "en": "Mosaic",
-   "de": "Mosaik",
-   "zh": "马赛克拼贴"
-  }
- },
- "collectibles": [
-  {
-   "id": "es.azulejo.palabra",
-   "category": "vocab",
-   "symbol": "✿",
-   "text": "la palabra",
-   "gloss": {
-    "en": "word",
-    "de": "das Wort",
-    "zh": "词"
-   }
-  },
-  {
-   "id": "es.azulejo.escuchar",
-   "category": "listening",
-   "symbol": "◎",
-   "text": "escuchar",
-   "gloss": {
-    "en": "to listen",
-    "de": "zuhören",
-    "zh": "听"
-   }
-  },
-  {
-   "id": "es.azulejo.lectura",
-   "category": "reading",
-   "symbol": "▣",
-   "text": "la lectura",
-   "gloss": {
-    "en": "reading",
-    "de": "das Lesen",
-    "zh": "阅读"
-   }
-  },
-  {
-   "id": "es.azulejo.palabra2",
-   "category": "speaking",
-   "symbol": "❖",
-   "text": "tomar la palabra",
-   "gloss": {
-    "en": "to speak up",
-    "de": "das Wort ergreifen",
-    "zh": "发言"
-   }
-  },
-  {
-   "id": "es.azulejo.poco",
-   "category": "grammar",
-   "symbol": "△",
-   "text": "poco a poco",
-   "gloss": {
-    "en": "little by little",
-    "de": "nach und nach",
-    "zh": "一点一点地"
-   }
-  },
-  {
-   "id": "es.azulejo.provecho",
-   "category": "culture",
-   "symbol": "❀",
-   "text": "¡Buen provecho!",
-   "gloss": {
-    "en": "Enjoy your meal!",
-    "de": "Guten Appetit!",
-    "zh": "请慢用！"
-   }
-  },
-  {
-   "id": "es.azulejo.todo",
-   "category": "variety",
-   "symbol": "✦",
-   "text": "un poco de todo",
-   "gloss": {
-    "en": "a bit of everything",
-    "de": "von allem ein bisschen",
-    "zh": "什么都有一点"
-   }
-  }
- ],
- "quests": [
-  {
-   "id": "es.quest.escuchar",
-   "deficit": "input",
-   "goal": {
-    "kind": "sessions",
-    "mode": "audio",
-    "count": 2
-   },
-   "tl": "¡A escuchar!"
-  },
-  {
-   "id": "es.quest.expresarse",
-   "deficit": "output",
-   "goal": {
-    "kind": "sessions",
-    "mode": "screen",
-    "count": 1,
-    "minMinutes": 30
-   },
-   "tl": "¡A expresarse!"
-  },
-  {
-   "id": "es.quest.repasar",
-   "deficit": "language",
-   "goal": {
-    "kind": "sessions",
-    "mode": "screen",
-    "count": 3
-   },
-   "tl": "¡A repasar!"
-  },
-  {
-   "id": "es.quest.seguir",
-   "deficit": "fluency",
-   "goal": {
-    "kind": "sessions",
-    "mode": "audio",
-    "count": 1,
-    "minMinutes": 15
-   },
-   "tl": "¡A seguir escuchando!"
-  }
- ]
+  "world": "es-azulejo",
+  "quests": [
+    {
+      "id": "es.quest.escuchar",
+      "deficit": "input",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 2
+      },
+      "tl": "¡A escuchar!"
+    },
+    {
+      "id": "es.quest.expresarse",
+      "deficit": "output",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 1,
+        "minMinutes": 30
+      },
+      "tl": "¡A expresarse!"
+    },
+    {
+      "id": "es.quest.repasar",
+      "deficit": "language",
+      "goal": {
+        "kind": "sessions",
+        "mode": "screen",
+        "count": 3
+      },
+      "tl": "¡A repasar!"
+    },
+    {
+      "id": "es.quest.seguir",
+      "deficit": "fluency",
+      "goal": {
+        "kind": "sessions",
+        "mode": "audio",
+        "count": 1,
+        "minMinutes": 15
+      },
+      "tl": "¡A seguir escuchando!"
+    }
+  ]
 }

@@ -4,7 +4,7 @@
 import type { CollectibleRow } from './Collectibles';
 import { awardCollectibles } from './Collectibles';
 import { chooseQuests, expireQuests, visibleQuests, type QuestRow } from './Quests';
-import { collectibleSignals, designFor, plateauDismissed, plateauInputOf, plateauStep, questDeficits, questUpdates } from './FunWiring';
+import { collectibleDesigns, collectibleSignals, designFor, plateauDismissed, plateauInputOf, plateauStep, questDeficits, questUpdates } from './FunWiring';
 import { MODEL_SKILLS, type ModelSkill } from '../engine/LearnerModel';
 import { buildLearnerModel, levelSeed } from '../engine/LearnerReplay';
 import type { CollectibleCategory } from './Collectibles';
@@ -166,7 +166,7 @@ export class FunService {
         categoryOf: (id) => CATEGORY_OF_KIND[kindOf.get(id) ?? ''] ?? 'variety',
         cultureSeen: seen.length,
       });
-      const designs = pack.fun.collectibles;
+      const designs = collectibleDesigns(pack);
       fresh.push(...awardCollectibles({ signals, existing: [...existing, ...fresh], profileId: args.profileId, world: pack.fun.world, now, designFor: (c, k) => designFor(designs, c, k) }));
     }
     await this.repos.core.putCollectibles(fresh);

@@ -1,5 +1,6 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
 import type { FacetCode, RegisterValue } from '../model/enums';
+import type { WorldDefinition } from './world';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -106,6 +107,8 @@ export interface PackManifestLite {
   frontier: FrontierParams;
   /** Pack copy shown by generic screens (UI_SPEC §3.3, §11). */
   copy: { almost: string };
+  /** LANGUAGE_PACK_SPEC §2 world summary: the pack's default world (data-world = id) and theme (M3). */
+  world?: { id: string; defaultTheme: string; themes: string[]; mascots: string[]; defaultMascot: string };
 }
 
 /** LANGUAGE_PACK_SPEC §3.9 input method. */
@@ -192,6 +195,8 @@ export interface LanguagePack {
   calendar?: PackCalendar;
   /** LANGUAGE_PACK_SPEC §3.16 world: progress metaphor with collectibles, and the quest templates (ALGORITHMS §22). */
   fun?: PackFun;
+  /** §3.16 world: theme tokens, mascot, progress metaphor, transition, mascot copy (M3; optional until every pack declares it). */
+  world?: WorldDefinition;
 }
 
 /** §3.15 calendar event with its TL name and a short support-language note (no medical, legal or historical claims). */
@@ -235,8 +240,9 @@ export interface PackCollectibleDesign {
 export interface PackFun {
   /** world id (UI_SPEC §4.3), used as the collectible `world`. */
   world: string;
-  /** progress metaphor (stamp book / carnet / mosaic …) with its name per UI language. */
-  metaphor: { id: string; label: Record<string, string> };
-  collectibles: PackCollectibleDesign[];
+  /** progress metaphor name per UI language; packs with a `world` take it from `world.progressMetaphor` instead. */
+  metaphor?: { id: string; label: Record<string, string> };
+  /** symbol-only designs for packs without a `world`; with a world, its drawn `progressMetaphor.collectibles` are used. */
+  collectibles?: PackCollectibleDesign[];
   quests: PackQuestTemplate[];
 }

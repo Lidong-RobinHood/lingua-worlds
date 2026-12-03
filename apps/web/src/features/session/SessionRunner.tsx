@@ -14,6 +14,7 @@ import { FloorCard } from './FloorCards';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
+import { MascotLine } from '../../ui/components/Mascot';
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
@@ -270,6 +271,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <Screen title={t('session.endTitle')}>
         <p aria-live="polite">{t('session.endSummary', { r: stats.retrievals, n: stats.fresh })}</p>
+        <MascotLine event="sessionEnd" reaction="celebrate" />
         <button type="button" className="btn btn-wide" onClick={() => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}`)}>
           {t('session.oneMore')}
         </button>

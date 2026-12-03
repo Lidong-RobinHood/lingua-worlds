@@ -67,6 +67,9 @@ export * from './culture/CalendarEngine';
 export * from './fun/PracticeTrail';
 export * from './fun/Collectibles';
 export * from './fun/Quests';
+export * from './fun/worldDesigns';
+// M3 worlds (LANGUAGE_PACK_SPEC §3.16, UI_SPEC §4)
+export * from './ports/world';
 // M5: providers / prompts / AI services
 export * from './config/providers.config';
 export * from './prompts';

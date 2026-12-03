@@ -1,4 +1,5 @@
-/* UI_SPEC §4.2 token names; neutral world values (M1). Worlds override these from M3. */
+/* UI_SPEC §4.2 token names; neutral world values (M1). Pack worlds override them from their theme CSS (M3, §4.3);
+   modes.css adds reduced motion, focus, calm, high contrast and forced colours. */
 :root {
   --c-bg: #fbf7ef; --c-surface: #ffffff; --c-surface-2: #f2ece0; --c-text: #1f2a30; --c-text-muted: #55636b;
   --c-primary: #264653; --c-on-primary: #ffffff; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
@@ -13,13 +14,23 @@
   --ease-world: cubic-bezier(0.2, 0.8, 0.2, 1); --motion-energy: 0.8;
   --d-instant: 80ms; --d-fast: 140ms; --d-base: 240ms; --d-slow: 420ms; --d-reward: 900ms;
   --s-0: 0; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 40px;
-  color-scheme: light dark;
+  --frame-style: solid; --reward-style: badge; --pattern-bg: none; --pattern-opacity: 0;
+  --z-base: 0; --z-sticky: 10; --z-sheet: 20; --z-toast: 30; --z-modal: 40;
+  color-scheme: light;
+}
+/* neutral dark: data-mode is set before first paint (§4.1); the media query covers a page without it */
+:root[data-world='neutral'][data-mode='dark'] {
+  --c-bg: #141a1e; --c-surface: #1d252a; --c-surface-2: #253037; --c-text: #eef2f3; --c-text-muted: #a9b6bc;
+  --c-primary: #8ecae6; --c-on-primary: #10202a; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
+  --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6; --c-ornament: #b8953f; --c-ornament-2: #5fb3a8;
+  color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mode]) {
     --c-bg: #141a1e; --c-surface: #1d252a; --c-surface-2: #253037; --c-text: #eef2f3; --c-text-muted: #a9b6bc;
     --c-primary: #8ecae6; --c-on-primary: #10202a; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
-    --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6;
+    --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6; --c-ornament: #b8953f; --c-ornament-2: #5fb3a8;
+    color-scheme: dark;
   }
 }
 @media (prefers-reduced-motion: reduce) { :root { --d-fast: 0ms; --d-base: 0ms; --d-slow: 0ms; --d-reward: 0ms; } }

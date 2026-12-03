@@ -1,0 +1,32 @@
+/* Mascot rig (UI_SPEC §4.4): one SVG per mascot, expressions as `data-x` lists, reactions as classes; §8 reduced
+   motion turns every loop off (static swap). Generic: no world names here. */
+.mascot-slot { display: inline-block; flex: none; width: var(--mascot-size, 56px); height: var(--mascot-size, 56px); line-height: 0; }
+.mascot-slot svg { width: 100%; height: 100%; overflow: visible; }
+.mascot-slot [data-x] { display: none; }
+.mascot-slot[data-expr='neutral'] [data-x~='neutral'],
+.mascot-slot[data-expr='happy'] [data-x~='happy'],
+.mascot-slot[data-expr='wow'] [data-x~='wow'],
+.mascot-slot[data-expr='oops-kind'] [data-x~='oops-kind'],
+.mascot-slot[data-expr='thinking'] [data-x~='thinking'],
+.mascot-slot[data-expr='sleepy'] [data-x~='sleepy'] { display: inline; }
+.mascot-slot[data-size='56'] { --mascot-size: 56px; }
+.mascot-slot[data-size='120'] { --mascot-size: 120px; }
+.mascot-slot[data-size='240'] { --mascot-size: 240px; }
+
+.mascot-slot.idle svg { animation: lw-breathe calc(3.2s / max(var(--motion-energy), 0.1)) var(--ease-world) infinite; transform-origin: 50% 90%; }
+.mascot-slot.react-correct svg { animation: lw-hop var(--d-slow) var(--ease-world) 1; transform-origin: 50% 100%; }
+.mascot-slot.react-retry svg { animation: lw-tilt var(--d-slow) var(--ease-world) 1; transform-origin: 50% 100%; }
+.mascot-slot.celebrate svg { animation: lw-hop var(--d-slow) var(--ease-world) 2; transform-origin: 50% 100%; }
+.mascot-slot.wave svg { animation: lw-wave 120ms ease-out 1; transform-origin: 50% 100%; }
+@keyframes lw-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025, 0.985); } }
+@keyframes lw-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(calc(-8% * var(--motion-energy))); } }
+/* retry: a gentle tilt, never a shake (UI_SPEC §8) */
+@keyframes lw-tilt { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
+@keyframes lw-wave { 0% { transform: rotate(0); } 50% { transform: rotate(8deg); } 100% { transform: rotate(0); } }
+:root[data-motion='reduced'] .mascot-slot svg { animation: none !important; }
+
+.mascot-row { display: flex; align-items: flex-end; gap: var(--s-3); }
+.mascot-bubble { position: relative; flex: 1; background: var(--c-surface); color: var(--c-text); border: var(--bw) var(--frame-style) var(--c-line);
+  border-radius: var(--r-lg); padding: var(--s-2) var(--s-4); box-shadow: var(--e-1); }
+.mascot-bubble::before { content: ''; position: absolute; left: -7px; bottom: 14px; width: 12px; height: 12px; background: var(--c-surface);
+  border-left: var(--bw) solid var(--c-line); border-bottom: var(--bw) solid var(--c-line); transform: rotate(45deg); }

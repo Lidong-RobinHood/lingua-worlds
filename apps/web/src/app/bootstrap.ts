@@ -5,11 +5,15 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, systemClock, systemRng, webHashNav, deviceRegion } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance } from '@lw/providers';
 import { App } from './App';
 import { CLIP_URLS } from './audioUrls';
-import { compose } from './compose';
+import { PACK_WORLDS, compose } from './compose';
+import { preloadWorld } from '../state/world';
 import '../ui/tokens/base.css';
+import '../ui/tokens/modes.css';
+import '../ui/worlds/skin.css';
+import '../ui/worlds/mascot.css';
 
 const listeners = new Set<(ready: boolean) => void>();
 let ready = false;
@@ -27,8 +31,10 @@ const updateSW = native
 async function main() {
   const uiLang = localPrefs.get('uiLang');
   if (uiLang) document.documentElement.lang = uiLang;
-  document.documentElement.dataset.world = 'neutral';
-  const repos = await DexieRepos.open();
+  // UI_SPEC §4.1: public/boot-world.js set the root attributes before first paint; the world's token CSS loads in
+  // parallel with the database so the first render already has it.
+  const appearance = new WebAppearance();
+  const [repos] = await Promise.all([DexieRepos.open(), preloadWorld({ packs: PACK_WORLDS, appearance })]);
   const hash = webHashNav();
   const webFiles = new WebFilePort();
   const files = native ? (await import('@lw/providers/native')).nativeAdapters({ files: webFiles }).files : webFiles;
@@ -51,6 +57,7 @@ async function main() {
     },
     http: new FetchHttp(repos.core),
     recorder: new WebRecorder(),
+    appearance,
     updateReady: {
       subscribe(cb) {
         listeners.add(cb);

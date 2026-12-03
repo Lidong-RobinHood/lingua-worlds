@@ -1,6 +1,6 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { BackupService, CommuteService, PlacementService, ReaderService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter, FunService, MockExamService } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort } from '@lw/core';
 import { GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebSpeechSTT } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
@@ -18,6 +18,8 @@ interface PackModule {
   seedFiles: Record<string, () => Promise<unknown>>;
 }
 const PACK_MODULES: PackModule[] = [ja, fr, es];
+/** The packs' worlds, readable before compose (bootstrap preloads the last world's CSS, UI_SPEC §4.1). */
+export const PACK_WORLDS = PACK_MODULES.map((m) => ({ pack: m.pack }));
 
 function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
   const get = async (path: string) => {
@@ -58,6 +60,8 @@ export interface PlatformDeps {
   http: Http;
   /** Push-to-talk microphone (MediaRecorder); absent where the platform has none. */
   recorder?: Recorder;
+  /** Root theming attributes and world transitions (UI_SPEC §4). */
+  appearance: AppearancePort;
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
@@ -118,6 +122,7 @@ export function compose(p: PlatformDeps): Services {
     savePref: p.savePref,
     updateReady: p.updateReady,
     ai: composeAi(p),
+    appearance: p.appearance,
     ...(p.recorder ? { recorder: p.recorder } : {}),
   };
 }
