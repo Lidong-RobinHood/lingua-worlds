@@ -3,7 +3,7 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, sha256Hex, systemClock, systemRng, webHashNav } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, sha256Hex, systemClock, systemRng, webHashNav } from '@lw/providers';
 import { App } from './App';
 import { CLIP_URLS } from './audioUrls';
 import { compose } from './compose';
@@ -41,6 +41,8 @@ async function main() {
       localPrefs.set(k, v);
       if (k === 'uiLang') document.documentElement.lang = v;
     },
+    http: new FetchHttp(repos.core),
+    recorder: new WebRecorder(),
     updateReady: {
       subscribe(cb) {
         listeners.add(cb);
@@ -50,6 +52,8 @@ async function main() {
       apply: () => void updateSW(true),
     },
   });
+  // PRIVACY §4: the passphrase vault locks when the app is closed or hidden away (page hide).
+  window.addEventListener('pagehide', () => void services.ai.vault.lock());
   function Shell() {
     const [path, setPath] = useState(hash.current());
     useEffect(() => hash.subscribe(setPath), []);

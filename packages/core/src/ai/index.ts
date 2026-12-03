@@ -5,3 +5,4 @@ export * from './WritingCoach';
 export * from './ConversationService';
 export * from './GradingServices';
 export * from './SpeechGrading';
+export * from './CoachPersistence';

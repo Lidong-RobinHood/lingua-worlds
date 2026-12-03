@@ -16,5 +16,6 @@ export * from './platform/web/locale';
 export * from './platform/web/WebClipPlayer';
 export * from './platform/web/sharedAudio';
 export * from './platform/web/WebEpisodePlayer';
+export * from './platform/web/WebRecorder';
 // M5: AI adapters
 export * from './ai';

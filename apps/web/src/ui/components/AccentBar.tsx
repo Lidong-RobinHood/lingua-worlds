@@ -2,7 +2,7 @@
 // character at the cursor of the given input and keeps focus there. Generic: the characters come from the pack.
 import type { RefObject } from 'react';
 
-export function AccentBar({ chars, lang, target, value, onChange, label }: { chars?: string[]; lang: string; target: RefObject<HTMLInputElement | null>; value: string; onChange(v: string): void; label: string }) {
+export function AccentBar({ chars, lang, target, value, onChange, label }: { chars?: string[]; lang: string; target: RefObject<HTMLInputElement | HTMLTextAreaElement | null>; value: string; onChange(v: string): void; label: string }) {
   if (!chars?.length) return null;
   const insert = (ch: string) => {
     const el = target.current;

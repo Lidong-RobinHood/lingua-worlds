@@ -1,6 +1,8 @@
+import { aiZh } from './ai';
 import type { MessageKey } from './en';
 
 export const zh: Record<MessageKey, string> = {
+  ...aiZh,
   'app.name': 'Lingua Worlds',
   'common.continue': '继续',
   'common.back': '返回',

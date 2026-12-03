@@ -1,16 +1,18 @@
 // ARCHITECTURE §7 repository ports (Dexie implementation in providers/platform/storage).
 // Methods cover what is built so far; later milestones add theirs.
+import type { ProviderConfigRow } from '../ai/AiAccess';
 import type { ReviewEvent } from '../model/events';
 import type { AuditRow, AuditStatus } from '../engine/AuditService';
 import type {
-  CaptureRow,
   AppErrorRow,
   BackupMetaRow,
+  CaptureRow,
   CardRow,
   ChallengeRow,
   ContentContextRow,
   ContentUnitRow,
   ContextSeenRow,
+  ConversationRow,
   ErrorBankRow,
   KnowledgeRow,
   MasteryRow,
@@ -21,6 +23,8 @@ import type {
   RequestLogRow,
   SessionRow,
   SettingRow,
+  UserUnitRow,
+  WritingRow,
 } from '../model/rows';
 
 /** Rows written in the same transaction as a review event, after it (golden rule 5). */
@@ -52,6 +56,10 @@ export interface CoreRepo {
 
   appendAppError(row: AppErrorRow): Promise<void>;
   putBackupMeta(row: BackupMetaRow): Promise<void>;
+
+  // M5: Settings → AI provider chains (DATA_MODEL §3.1 `providerConfigs`)
+  listProviderConfigs(profileId: string): Promise<ProviderConfigRow[]>;
+  putProviderConfig(row: ProviderConfigRow): Promise<void>;
 
   /** Export: every row of the named user tables (secrets, deviceKeys and requestLog excluded unless asked). */
   dumpTables(tables: string[]): Promise<Record<string, unknown[]>>;
@@ -97,6 +105,12 @@ export interface LangRepo {
   listCaptures(profileId: string): Promise<CaptureRow[]>;
   putCapture(row: CaptureRow): Promise<void>;
   listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]>;
+
+  // M5: writing coach, conversation, error clozes, capture inbox (DATA_MODEL §3.2)
+  putWriting(row: WritingRow): Promise<void>;
+  listWritings(profileId: string): Promise<WritingRow[]>;
+  putConversation(row: ConversationRow): Promise<void>;
+  putUserUnit(row: UserUnitRow): Promise<void>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;
   loadUserTables(tables: Record<string, unknown[]>): Promise<void>;

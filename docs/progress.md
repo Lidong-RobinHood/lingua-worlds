@@ -172,3 +172,45 @@ To try it: Home → desk → 30 min → (Sound off for writing) → Start.
 - Each language shows how the weekly checks of mastered items went over the last weeks, with the count, for example "3 of 4 still known (75 %)". With no checks yet it says so and shows n = 0.
 - "Worth a look (last 4 weeks)" lists up to three error types from your error bank (for example Grammar, Accents and marks), with the pack's own tag in brackets.
 To try it: Home → Progress.
+
+**M5 — AI providers, part 2a: wiring inside the app (no screens yet, nothing is sent).** The app now builds the AI helpers when it starts: the encrypted key vault, the four text providers, Groq Whisper, the browser's speech recognition and a push-to-talk microphone. Every request goes through the network path that writes the network log. The screens reach all of this through one small "AI" service. It answers "which providers may I use now?" with one of four replies: none set up, consent still needed, vault locked (enter your passphrase), or ready. Only "ready" allows a call, and only after you press a button. Your first key also saves the suggested order, Mistral first and then Groq. The vault locks when the app is closed or hidden. The page's security policy now lists exactly the four provider addresses and nothing else; a test checks that this list matches the provider settings. Nothing to try yet: the Settings → AI screen comes next.
+
+**M5 — Settings → AI & speech providers, consent sheet and network log.** Settings now has an "AI & speech providers" screen.
+- **Passphrase first:** before your first key you choose a passphrase (8 characters or more). Keys are stored encrypted; the screen says plainly what that protects and what it does not.
+- **Providers:** Mistral and Groq are ticked as the suggestion; OpenRouter and Gemini can be added. Each card shows the data-use badge ("may use your text to improve their models: unknown") and "Terms checked on: not yet checked" until you record the date, with a link to the terms. Gemini shows the warning about Google's terms for users in the EEA, Switzerland and the UK. OpenRouter asks for a model; it is skipped until you enter one.
+- **Test connection:** the first time you press it for a provider, a sheet says what is sent and where; only after "Allow and continue" is one tiny request made. You confirm once per provider.
+- **Locking:** the keys lock when the app is closed or hidden, and after 15 minutes idle; the app then asks for the passphrase. "Forgot passphrase?" deletes the passphrase and every saved key (your learning data stays).
+- **Speech recognition:** Groq Whisper uses your Groq key; the browser's recogniser is offered only where the browser has one.
+- **Network log:** Settings → Privacy → "Open the network log" lists every request with time, provider, purpose, address, size and result. Keys and texts are never logged.
+
+To try it: Settings → "Set up AI & speech". New browser test `m5-ai.spec.ts` mocks every provider address. It checks that nothing is sent before you switch a provider on, confirm and press a button, that every call shows in the log, and that no plaintext key ends up in the database, local storage or the backup file.
+
+**M5 — Writing coach (UI_SPEC §3.7, PROMPTS §2, TEST_PLAN E9).** Home now has a "Write & talk" link. It lists the writing tasks of your study languages. Each task card shows the situation, the target register and the task in the target language. The Spanish pack has two tasks: a casual message to a friend and a formal email to a hotel.
+
+When you have written your text, there are two buttons:
+- **Get feedback** sends your text and the task to your text provider. The first time, the consent sheet comes first. The feedback then works in three steps:
+  1. Hints only, with the spots underlined in amber.
+  2. You edit your text. The app checks your changes itself with the language's strict spelling rules (accents count). Spots you have fixed get a tick; the others now show the rule.
+  3. The correction, a natural version of your text and a register line ("Target: casual · yours sounds: neutral").
+  When you tap "Finish", each error goes into your error bank, with a practice cloze. The screen says "N items added to your practice".
+- **Compare with model answer** never sends anything. It shows your text next to a model answer and saves your text on this device. With no provider set up, "Get feedback" says so and points you to this path.
+
+The Spanish pack now also has an error list (ACC, SER-ESTAR, POR-PARA, RG-TU-USTED, INT-FR …, each tied to one of the core groups), two conversation characters, and a first speech-recognition word list. All of it is AI-drafted and waits for your review. Japanese and French do not have writing tasks yet.
+
+To try it: Home → "Write & talk" → a Spanish task. New browser test `m5-writing.spec.ts` covers E9 on the Spanish pack and the offline path. It checks that nothing is sent without a provider. Browser tests can now run on another port (`E2E_PORT=…`), so parallel checkouts do not share a preview server.
+
+**M5 — Conversation (UI_SPEC §3.8, PROMPTS §3).** "Write & talk" → "Conversation practice" lists scenario cards. A card shows the character, the register and the goal. Spanish has two: weekend plans with your flatmate Lucía (tú, vosotros) and a hotel check-in (usted).
+- **Talking:** type a line and press "Send". The first time, the consent sheet comes first. The character replies in one to three short sentences, and a chip shows which provider you are talking to. Each of your lines has "How would a native say that?". A line shows how many turns are left (30 at most).
+- **Speaking:** if speech recognition is set up, a "Speak" button records your voice. The transcript lands in the text box, where you can correct it before sending.
+- **Feedback:** "Finish & get feedback" gives a report: whether you reached the goal, a register report with natural alternatives, corrections, a short summary and "words you may want". Corrections go into your error bank. A word goes into your capture inbox only when you tap "Add to my words". The conversation is saved on this device.
+- **Without a provider:** "Send" explains what is needed and sends nothing.
+
+To try it: Home → "Write & talk" → "Conversation practice". New browser test `m5-conversation.spec.ts` (Spanish pack, Groq mocked) checks consent, turns, the "native" button, the report with register lines, the error bank, the capture inbox and the network log.
+
+**M5 — Speech-recognition check (ALGORITHMS §3.1, ADR-0034, UI_SPEC §3.16).** Speech recognition tends to "fix" your mistakes. So the app will not let it grade answers that count towards mastery until it has passed a short accuracy check for that language and that provider. You find the check under Settings → AI & speech. It only appears once a speech-recognition provider (for example Groq Whisper) is switched on and has a key.
+
+The check has 40 sentences from the pack's list of sound-alike words. You say 20 of them as written and 20 with a deliberate word change. Grading looks only at the transcript, never at your pronunciation. Recording sends nothing until you tap "Speak". The first time, the consent sheet asks first. The result is saved for that pack and provider, and you can run the check again at any time. Until it passes, answers graded by speech recognition count as practice only.
+
+To try it: Settings → AI & speech → set up Groq → "Run the check". New browser test `m5-speech.spec.ts` (Spanish pack, Groq Whisper mocked, fake microphone) runs all 40 prompts. It checks the consent sheet, the "passed" result, the saved setting and one request-log row per recording. It also covers the "Speak" button in conversation.
+
+Still open: the "Speak" entry in study-session spoken items. That screen belongs to the other work stream; the component is ready.

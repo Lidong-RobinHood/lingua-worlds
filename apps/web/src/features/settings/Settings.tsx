@@ -133,8 +133,17 @@ export function Settings() {
       <h2>{t('settings.storage')}</h2>
       <p className="muted small">{persisted ? t('settings.persisted') : t('settings.notPersisted')}</p>
 
+      <h2>{t('ai.settings.title')}</h2>
+      <p className="muted small">{t('ai.settings.short')}</p>
+      <button type="button" className="btn" onClick={() => nav.go('/settings/ai')}>
+        {t('ai.settings.open')}
+      </button>
+
       <h2>{t('settings.privacy')}</h2>
       <h3>{t('settings.netlog')}</h3>
+      <button type="button" className="linkbtn" onClick={() => nav.go('/settings/netlog')}>
+        {t('netlog.open')}
+      </button>
       {log.length === 0 ? (
         <p className="muted small">{t('settings.netlogEmpty')}</p>
       ) : (

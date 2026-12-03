@@ -1,6 +1,8 @@
+import { aiDe } from './ai';
 import type { MessageKey } from './en';
 
 export const de: Record<MessageKey, string> = {
+  ...aiDe,
   'app.name': 'Lingua Worlds',
   'common.continue': 'Weiter',
   'common.back': 'Zurück',

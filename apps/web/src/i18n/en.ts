@@ -1,5 +1,7 @@
 // UI strings (UI_SPEC §11 copy rules). Keys are shared by every catalog; en is the reference.
+import { aiEn } from './ai';
 export const en = {
+  ...aiEn,
   'app.name': 'Lingua Worlds',
   'common.continue': 'Continue',
   'common.back': 'Back',

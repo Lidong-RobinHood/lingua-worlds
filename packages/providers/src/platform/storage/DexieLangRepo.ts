@@ -1,7 +1,7 @@
 // LangRepo on Dexie (DATA_MODEL §3).
 import type Dexie from 'dexie';
 import { LANG_BACKUP_TABLES } from '@lw/core';
-import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites } from '@lw/core';
+import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ConversationRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites, UserUnitRow, WritingRow } from '@lw/core';
 
 const C_TABLES = ['c_meta', 'c_units', 'c_contexts'] as const;
 
@@ -121,5 +121,19 @@ export class DexieLangRepo implements LangRepo {
   }
   async deleteDatabase(): Promise<void> {
     await this.db.delete();
+  }
+
+  // M5: writing coach, conversation, error clozes, capture inbox (existing v1 stores, no schema change)
+  async putWriting(row: WritingRow): Promise<void> {
+    await this.db.table('writings').put(row);
+  }
+  listWritings(profileId: string): Promise<WritingRow[]> {
+    return this.db.table<WritingRow>('writings').where('[profileId+ts]').between([profileId, -Infinity], [profileId, Infinity]).toArray();
+  }
+  async putConversation(row: ConversationRow): Promise<void> {
+    await this.db.table('conversations').put(row);
+  }
+  async putUserUnit(row: UserUnitRow): Promise<void> {
+    await this.db.table('userUnits').put(row);
   }
 }
