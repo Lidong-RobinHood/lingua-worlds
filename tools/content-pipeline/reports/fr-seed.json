@@ -3,10 +3,16 @@
  "sliceId": "fr-seed",
  "generatedOn": "2026-12-03",
  "units": 80,
- "contexts": 480,
- "blockers": 0,
+ "contexts": 477,
+ "blockers": 2,
  "warnings": 13,
  "findings": [
+  {
+   "check": "Q22",
+   "severity": "blocker",
+   "unitId": "fr.gram.MD01",
+   "message": "only 5 contexts"
+  },
   {
    "check": "Q3",
    "severity": "warn",
@@ -80,10 +86,16 @@
    "message": "context 6: lemma \"s'appuyer sur\" not found"
   },
   {
-   "check": "Q14",
-   "severity": "warn",
-   "unitId": "fr.cul.018",
-   "message": "near-duplicate of a sentence in fr.nat.027"
+   "check": "Q22",
+   "severity": "blocker",
+   "unitId": "fr.lexeme.chance",
+   "message": "only 4 contexts"
+  },
+  {
+   "check": "Q1",
+   "severity": "warning",
+   "itemId": "floor.json",
+   "message": "sizes 20/26/30, want 20/30/30"
   }
  ]
 }

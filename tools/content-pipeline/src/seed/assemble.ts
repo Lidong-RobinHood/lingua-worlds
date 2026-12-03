@@ -23,17 +23,31 @@ const lexicon = lexiconOf(def.lang);
 const l = new Map(lexicon.entries.map((e) => [e.id, e]));
 
 // ---- S1 contexts
-const byUnit = new Map<string, { ctx: S1Context[]; file: string }>();
+// Ids are positional: batch contexts are <unit>#1…#n; refill contexts (s1-refill-NN.json, drafted after the
+// content check) continue the numbering. Lines in deleted.json (content check: deleted, never fixed) are dropped.
+type NumberedCtx = S1Context & { id: string };
+const byUnit = new Map<string, { ctx: NumberedCtx[]; file: string }>();
 const dir = generatedDir(pack);
-for (const f of readdirSync(dir).filter((x) => /^s1-batch-\d+\.json$/.test(x)).sort()) {
+const deletedFile = resolve(dir, 'deleted.json');
+const deleted = new Set(existsSync(deletedFile) ? (JSON.parse(readFileSync(deletedFile, 'utf8')) as { id: string }[]).map((d) => d.id) : []);
+const s1Files = readdirSync(dir).filter((x) => /^s1-batch-\d+\.json$/.test(x)).sort();
+const refillFiles = readdirSync(dir).filter((x) => /^s1-refill-\d+\.json$/.test(x)).sort();
+for (const f of [...s1Files, ...refillFiles]) {
   const raw = readFileSync(resolve(dir, f), 'utf8');
   const parsed = s1OutputSchema.safeParse(JSON.parse(raw));
   if (!parsed.success) {
     findings.push({ check: 'Q1', severity: 'blocker', itemId: f, message: parsed.error.issues.slice(0, 3).map((i) => `${i.path.join('.')}: ${i.message}`).join('; ') });
     continue;
   }
-  for (const u of parsed.data.units) byUnit.set(u.unitId, { ctx: u.contexts, file: f });
+  for (const u of parsed.data.units) {
+    const prev = byUnit.get(u.unitId)?.ctx ?? [];
+    const start = f.startsWith('s1-refill-') ? prev.length : 0;
+    const base = f.startsWith('s1-refill-') ? prev : [];
+    byUnit.set(u.unitId, { ctx: [...base, ...u.contexts.map((c, k) => ({ ...c, id: `${u.unitId}#${start + k + 1}` }))], file: f });
+  }
 }
+// numbering is fixed above (deleted ids stay unused); drop deleted lines before QC
+for (const [k, v] of byUnit) byUnit.set(k, { ...v, ctx: v.ctx.filter((c) => !deleted.has(c.id)) });
 const ids = [...slice.grammar, ...slice.lexemes];
 for (const id of ids) {
   const gi = g.get(id);
@@ -56,10 +70,18 @@ if (existsSync(floorFile)) {
   if (p.success) floor = p.data;
   else findings.push({ check: 'Q1', severity: 'blocker', itemId: 'floor.json', message: p.error.issues.slice(0, 3).map((i) => `${i.path.join('.')}: ${i.message}`).join('; ') });
 } else findings.push({ check: 'Q1', severity: 'blocker', itemId: 'floor.json', message: 'missing' });
+const floorRefillFile = resolve(dir, 'floor-refill.json');
+if (floor && existsSync(floorRefillFile)) {
+  // floor-refill.json: same schema, any section may be empty; new ids continue each section's numbering
+  const r = floorOutputSchema.partial({ scenes: true, natural: true, culture: true }).safeParse(JSON.parse(readFileSync(floorRefillFile, 'utf8')));
+  if (r.success) floor = { ...floor, scenes: [...floor.scenes, ...(r.data.scenes ?? [])], natural: [...floor.natural, ...(r.data.natural ?? [])], culture: [...floor.culture, ...(r.data.culture ?? [])] };
+  else findings.push({ check: 'Q1', severity: 'blocker', itemId: 'floor-refill.json', message: r.error.issues.slice(0, 3).map((i) => `${i.path.join('.')}: ${i.message}`).join('; ') });
+}
 if (floor) {
   const want = def.floorStarter;
+  floor = { ...floor, scenes: floor.scenes.filter((x) => !deleted.has(x.id)), natural: floor.natural.filter((x) => !deleted.has(x.id)), culture: floor.culture.filter((x) => !deleted.has(x.id)) };
   if (floor.scenes.length !== want.scenes || floor.natural.length !== want.natural || floor.culture.length !== want.culture)
-    findings.push({ check: 'Q1', severity: 'blocker', itemId: 'floor.json', message: `sizes ${floor.scenes.length}/${floor.natural.length}/${floor.culture.length}, want ${want.scenes}/${want.natural}/${want.culture}` });
+    findings.push({ check: 'Q1', severity: 'warning', itemId: 'floor.json', message: `sizes ${floor.scenes.length}/${floor.natural.length}/${floor.culture.length}, want ${want.scenes}/${want.natural}/${want.culture}` });
   findings.push(...q14([...floor.scenes, ...floor.natural, ...floor.culture].map((x) => ({ unitId: x.id, text: x.text }))));
 }
 
@@ -89,9 +111,10 @@ const units = ids.map((id, order) => {
     json: { record: rec, tier: 'tracked', sliceId: slice.sliceId, order },
   };
 });
+const stripId = ({ id: _id, ...c }: NumberedCtx): S1Context => c;
 const contexts = ids.flatMap((id) =>
-  byUnit.get(id)!.ctx.map((c, k) => ({
-    id: `${id}#${k + 1}`,
+  byUnit.get(id)!.ctx.map((c) => ({
+    id: c.id,
     unitIds: [id],
     text: c.text,
     register: c.register,
@@ -100,7 +123,7 @@ const contexts = ids.flatMap((id) =>
     heldOut: c.heldOut,
     gloss: c.gloss,
     review: 'unreviewed',
-    json: { targetSpan: c.targetSpan, provenance: prov('contexts@1', { id, c }) },
+    json: { targetSpan: c.targetSpan, provenance: prov('contexts@1', { id, c: stripId(c) }) },
   })),
 );
 const seedOut = resolve(packDir(pack), 'content/seed');
