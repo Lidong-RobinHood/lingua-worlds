@@ -65,6 +65,7 @@ export * from './transfer/TransferEngine';
 export * from './register/RegisterService';
 export * from './culture/CalendarEngine';
 export * from './fun/PracticeTrail';
+export * from './fun/DailyGoal';
 export * from './fun/Collectibles';
 export * from './fun/Quests';
 export * from './fun/worldDesigns';

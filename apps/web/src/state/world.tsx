@@ -131,6 +131,7 @@ export function WorldProvider({ routeLang, neutralRoute, announce, children }: {
       setPrefsState((prev) => {
         const next = { ...prev, ...patch };
         s.appearance.savePrefs(next);
+        s.sfx.setEnabled(next.sfx === 'on');
         return next;
       }),
     [s],

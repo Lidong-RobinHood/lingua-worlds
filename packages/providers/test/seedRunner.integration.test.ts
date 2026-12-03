@@ -218,5 +218,11 @@ describe('SeedRunner on the ES fixture', () => {
     expect(after.summary.learning).toBe(new Set(steps.map((s) => s.task.unitId)).size);
     expect(after.summary.productive.mastered + after.summary.receptive.mastered).toBe(0);
     expect(after.rulers.reading.label).toMatch(/≈ A1|< /);
+    // UI_SPEC §3.18 path map: every unit in curriculum order, states agree with the counters
+    const path = await r.pathUnits({ profileId: 'p1', lang: LANG });
+    expect(path.length).toBe(units.length);
+    expect(path.map((p) => p.order)).toEqual([...path.map((p) => p.order)].sort((a, b) => a - b));
+    expect(path.filter((p) => p.state === 'learning').length).toBe(after.summary.learning);
+    expect(path.filter((p) => p.state === 'mastered').length).toBe(0);
   });
 });

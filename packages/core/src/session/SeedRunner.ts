@@ -19,7 +19,7 @@ import { addError, focusCategories } from '../engine/ErrorBank';
 import { practiceTrail, type TrailState } from '../fun/PracticeTrail';
 import { forecastNewBudget } from '../engine/NewItemBudget';
 import { auditCandidates, closeWeek, forSession, honestMasteryRate, isScreenContext, isoWeekKey, onAuditEvent, pickAuditContext, scheduleWeek, type AuditRow, type AuditStats } from '../engine/AuditService';
-import { foldMastery, type FacetMastery } from '../engine/MasteryService';
+import { foldMastery, type FacetMastery, type UnitMasteryState } from '../engine/MasteryService';
 import { localDayStart } from '../util/day';
 import { buildCleanRun, deeperPassAllowed, judgeCleanRun, needsCleanRun, probationReview, type CleanRunResult } from '../engine/ChallengeService';
 import { applyKnowledgeWrites, type KnowledgeWrite } from '../engine/KnowledgeEffects';
@@ -30,7 +30,7 @@ import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
 import { MODEL_SKILLS, SKILL_OF, rulerFor, type ModelSkill } from '../engine/LearnerModel';
 import { nextProbe, type ProbeAnswer } from '../engine/MiniPlacement';
-import { progressSummary, rulerTicks, type ProgressSummary } from '../engine/ProgressSummary';
+import { progressSummary, rulerTicks, unitStates, type ProgressSummary } from '../engine/ProgressSummary';
 import { buildLearnerModel, levelSeed } from '../engine/LearnerReplay';
 import { backlogRatio, guardOrder, nextGuardState, remainingNewToday, type GuardState } from '../engine/Workload';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
@@ -625,7 +625,23 @@ export class SeedRunner {
   }> {
     const repo = await this.repos.lang(args.lang);
     const [rulers, rows, events] = await Promise.all([this.levels(args), repo.listUnits(), repo.listEvents(args.profileId)]);
-    // §5 tiers: pack flag `contextPoolShort`, or a user unit (< 3 contexts / no held-out) → "learning"
+    const pool = await this.poolOf(repo, rows, events);
+    const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
+    return { rulers, ticks: rulerTicks(args.manifest.levels), summary };
+  }
+
+  /** Path map (UI_SPEC §3.18): the units in curriculum order with their honest-mastery state (read-only). */
+  async pathUnits(args: { profileId: string; lang: string }): Promise<{ row: ContentUnitRow; order: number; state: UnitMasteryState }[]> {
+    const repo = await this.repos.lang(args.lang);
+    const [rows, events] = await Promise.all([repo.listUnits(), repo.listEvents(args.profileId)]);
+    const pool = await this.poolOf(repo, rows, events);
+    const units = rows.map(seedUnitOf);
+    const states = unitStates({ units, events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
+    return rows.map((row, k) => ({ row, order: units[k]!.order, state: states[row.id] ?? 'new' })).sort((a, b) => a.order - b.order || (a.row.id < b.row.id ? -1 : 1));
+  }
+
+  /** §5 tiers: pack flag `contextPoolShort`, or a user unit (< 3 contexts / no held-out) → "learning". */
+  private async poolOf(repo: LangRepo, rows: readonly ContentUnitRow[], events: readonly ReviewEvent[]): Promise<Map<string, 'learning' | 'ok'>> {
     const pool = new Map<string, 'learning' | 'ok'>();
     const seen = new Set(events.map((e) => e.unitId));
     for (const r of rows) {
@@ -635,8 +651,7 @@ export class SeedRunner {
       const probe = contextPoolStatus(unit, []);
       pool.set(r.id, probe === 'learning' && !unit.contextPoolShort ? contextPoolStatus(unit, await repo.contextsForUnit(r.id)) : probe);
     }
-    const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
-    return { rulers, ticks: rulerTicks(args.manifest.levels), summary };
+    return pool;
   }
 
   /** §6.4a next probe item for one global skill cell (ADR-0037); undefined = this skill is done. */

@@ -5,7 +5,7 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
 import { pickUiLang } from '../i18n';
 import { App } from './App';
 import { PACK_WORLDS, compose } from './compose';
@@ -58,6 +58,7 @@ async function main() {
     http: new FetchHttp(repos.core),
     recorder: new WebRecorder(),
     appearance,
+    sfx: new WebSfx(appearance.readPrefs().sfx === 'on'),
     updateReady: {
       subscribe(cb) {
         listeners.add(cb);

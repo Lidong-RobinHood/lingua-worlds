@@ -72,6 +72,14 @@ export interface Recorder {
   isAvailable(): Promise<boolean>;
 }
 
+/** UI_SPEC §8, ADR-0048: short reward sounds. Off by default; never in car mode or audio episodes. */
+export type SfxCue = 'correct' | 'notQuite' | 'complete' | 'tap';
+export interface Sfx {
+  /** Plays the cue if sounds are on and the platform can; never throws, never waits. */
+  play(cue: SfxCue): void;
+  setEnabled(on: boolean): void;
+}
+
 export interface WakeLock {
   acquire(): Promise<void>;
   release(): Promise<void>;
