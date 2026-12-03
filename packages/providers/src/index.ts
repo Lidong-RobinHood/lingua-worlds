@@ -3,3 +3,8 @@ export * from './platform/storage/db';
 export * from './platform/storage/DexieCoreRepo';
 export * from './platform/storage/DexieLangRepo';
 export * from './platform/storage/DexieRepos';
+export * from './platform/http/FetchHttp';
+export * from './platform/crypto/sha256';
+export * from './platform/clock/SystemClock';
+export * from './platform/keyvault/WebCryptoKeyVault';
+export * from './platform/packstore/BundledPackStore';
