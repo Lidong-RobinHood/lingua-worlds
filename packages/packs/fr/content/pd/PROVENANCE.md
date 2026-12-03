@@ -4,8 +4,12 @@
 
 Facts in the culture notes are general bibliographic knowledge; the build network could not reach Wikipedia or other reference sites, so they were **not re-checked against a source in this session** — check them at review.
 
+The B1/B2 versions and the two added works were written in the same way (Claude Code session, 3 Dec 2026). B2 versions narrate in the passé simple (the culture note says so); B1 versions in the passé composé/imparfait, except the earlier B1 Corbeau, which already used the passé simple. Lines that are famous in the original (La Fontaine's morals, the ant's reply, the wolf's answers, « Anne, ma sœur Anne… », Daudet's last sentence) were reworded so that no original verse or sentence is reproduced. Fixed at the same time: the culture note of « Le Corbeau et le Renard » said it opened the *Fables*; it is fable 2 of book I, after « La Cigale et la Fourmi ».
+
 | workId | Source work | Status | Retellings |
 |---|---|---|---|
-| `fr.pd.corbeau-renard` | « Le Corbeau et le Renard », Jean de La Fontaine (1621–1695), *Fables*, livre I (1668); after Aesop | PD everywhere: author died 1695; published 1668 | A1–A2, B1 |
-| `fr.pd.cigale-fourmi` | « La Cigale et la Fourmi », Jean de La Fontaine, *Fables*, livre I (1668); after Aesop | PD everywhere | A1–A2 |
-| `fr.pd.chaperon-rouge` | « Le Petit Chaperon rouge », Charles Perrault (1628–1703), *Histoires ou contes du temps passé* (1697); the hunter ending mentioned in the last sentence comes from the Brothers Grimm, *Kinder- und Hausmärchen* (1812) | PD everywhere: both authors died long before 1900; published before 1931 | A1–A2 |
+| `fr.pd.corbeau-renard` | « Le Corbeau et le Renard », Jean de La Fontaine (1621–1695), *Fables*, livre I, fable 2 (1668); after Aesop | PD everywhere: author died 1695; published 1668 | A1–A2, B1, B2 |
+| `fr.pd.cigale-fourmi` | « La Cigale et la Fourmi », Jean de La Fontaine, *Fables*, livre I (1668); after Aesop | PD everywhere | A1–A2, B1, B2 |
+| `fr.pd.chaperon-rouge` | « Le Petit Chaperon rouge », Charles Perrault (1628–1703), *Histoires ou contes du temps passé* (1697); the hunter ending mentioned in the last sentence comes from the Brothers Grimm, *Kinder- und Hausmärchen* (1812) | PD everywhere: both authors died long before 1900; published before 1931 | A1–A2, B1 (Grimm ending), B2 (Perrault ending and moral, paraphrased) |
+| `fr.pd.barbe-bleue` | « La Barbe bleue », Charles Perrault, *Histoires ou contes du temps passé* (1697) | PD everywhere: author died 1703; published 1697. The sister-Anne refrain and Bluebeard's lines are paraphrased, not quoted | B1 |
+| `fr.pd.chevre-seguin` | « La Chèvre de M. Seguin », Alphonse Daudet (1840–1897), *Lettres de mon moulin* (press 1866, book 1869 — dates not re-checked) | PD-A: author died 1897 (EU life+70 incl. French war extensions long expired); published before 1931 (US). The famous last line and Daudet's descriptions are paraphrased, not quoted; the Gringoire letter frame is only mentioned in the culture note | B2 |

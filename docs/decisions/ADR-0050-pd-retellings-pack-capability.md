@@ -14,3 +14,10 @@
 - Accept the format (or ask for chapters/one file per work as LANGUAGE_PACK_SPEC §6 shows for built packs: `pd/<workId>.json`).
 - Choice of works and levels; more B1 versions? (The owner's JA and FR seed levels are above A2, so the N3/B1 versions may be the useful ones.)
 - The culture notes state author dates and first publications from general knowledge; the build network could not reach reference sites to re-check them.
+
+## Addendum (3 Dec 2026, second session): versions at the owner's level
+Owner request: JA ≈ N2 and FR ≈ B1, so more upper-level versions. Added, same format and rules (own words, nothing quoted, "AI-drafted, unreviewed", every sentence voiced):
+- JA: 桃太郎 N3 + N2, 浦島太郎 N2, 鶴の恩返し N3 + N2; new works かぐや姫 (竹取物語, anonymous, N2) and 「蜘蛛の糸」 (芥川龍之介, 1918, N3; PD-A by the triple test, plot only). N2 versions use plain written narration, keigo in dialogue and onomatopoeia.
+- FR: La Cigale et la Fourmi B1 + B2, Le Corbeau et le Renard B2, Le Petit Chaperon rouge B1 (Grimm ending) + B2 (Perrault ending and paraphrased moral); new works « La Barbe bleue » (Perrault, B1) and « La Chèvre de M. Seguin » (Daudet, B2). B2 versions narrate in the passé simple; the culture note says so, since the reader has no per-sentence notes.
+- ES (proof pack, light): «El Ratón Pérez» B1.
+Works now have one to three versions, so "every work has an A1–A2 version" (Decision 1) no longer holds for the added works; the pack tests pin the expected levels per work instead. The reader lists all versions; there is no level filter yet (open for the owner).
