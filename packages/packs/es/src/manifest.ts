@@ -10,4 +10,13 @@ export const manifest: PackManifestLite = {
   supportLanguages: ['en', 'de', 'zh'],
   lexemeEntry: 'read',
   releaseSlices: [{ id: 'es-fixture', milestone: 'M1' }],
+  levels: [
+    { label: 'A1', cefrApprox: 'A1' },
+    { label: 'A2', cefrApprox: 'A2' },
+    { label: 'B1', cefrApprox: 'B1' },
+    { label: 'B2', cefrApprox: 'B2' },
+    { label: 'C1', cefrApprox: 'C1' },
+    { label: 'C2', cefrApprox: 'C2' },
+  ],
+  copy: { almost: 'Casi' },
 };

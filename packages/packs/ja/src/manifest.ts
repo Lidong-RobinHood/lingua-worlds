@@ -10,4 +10,12 @@ export const manifest: PackManifestLite = {
   supportLanguages: ['en', 'de', 'zh'],
   lexemeEntry: 'read',
   releaseSlices: [{ id: 'ja-seed', milestone: 'M1' }],
+  levels: [
+    { label: 'N5', cefrApprox: 'A1' },
+    { label: 'N4', cefrApprox: 'A2' },
+    { label: 'N3', cefrApprox: 'A2–B1' },
+    { label: 'N2', cefrApprox: 'B1–B2' },
+    { label: 'N1', cefrApprox: 'B2–C1' },
+  ],
+  copy: { almost: 'おしい' },
 };

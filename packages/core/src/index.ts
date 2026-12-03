@@ -23,3 +23,5 @@ export * from './backup/BackupService';
 export type * from './ports/pack';
 export * from './engine/answerCheck';
 export * from './session/SeedSession';
+export * from './session/SeedRunner';
+export * from './profile/newProfile';

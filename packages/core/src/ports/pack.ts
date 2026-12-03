@@ -42,6 +42,10 @@ export interface PackManifestLite {
   supportLanguages: string[];
   lexemeEntry: 'read' | 'listen';
   releaseSlices: { id: string; milestone: string }[];
+  /** Self-rated level choices (LANGUAGE_PACK_SPEC §3.18 ExamMapping subset): label + official CEFR range. */
+  levels: { label: string; cefrApprox: string }[];
+  /** Pack copy shown by generic screens (UI_SPEC §3.3, §11). */
+  copy: { almost: string };
 }
 
 export interface LanguagePack {

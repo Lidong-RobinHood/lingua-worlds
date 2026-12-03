@@ -1,0 +1,78 @@
+// ROADMAP M1 ES proof at service level: es-fixture content → lang-es populated → a 2-minute session runs end
+// to end; events precede cards; "I was right" voids and re-grades; replay reproduces the card cache.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ReplayService, SchedulerService, SeedRunner, makeChecker, seededRng } from '@lw/core';
+import type { Clock, ContentContextRow, ContentUnitRow, LanguagePack, NormaliseResult } from '@lw/core';
+import { DexieRepos } from '../src';
+import { freshIdb } from './helpers';
+
+const dir = resolve(__dirname, '../../packs/es/content/seed');
+const units = JSON.parse(readFileSync(resolve(dir, 'units.json'), 'utf8')) as ContentUnitRow[];
+const contexts = JSON.parse(readFileSync(resolve(dir, 'contexts.json'), 'utf8')) as ContentContextRow[];
+const LANG = units[0]!.id.split('.')[0]!;
+const norm = (s: string): NormaliseResult => {
+  const strict = s.normalize('NFC').toLowerCase().trim();
+  return { strict, folded: strict.normalize('NFD').replace(/\p{M}/gu, '') };
+};
+const pack: LanguagePack = {
+  manifest: { id: LANG, lang: LANG, bcp47: LANG, displayName: {}, tier: 'pilot', supportLanguages: ['x1'], lexemeEntry: 'read', releaseSlices: [], levels: [], copy: { almost: '…' } },
+  text: { typography: { display: (s) => s }, normalise: norm },
+  check: makeChecker(norm),
+};
+let t = Date.UTC(2026, 2, 2, 9);
+const clock: Clock = { now: () => new Date(t), localDayKey: (d) => d.toISOString().slice(0, 10) };
+const sched = new SchedulerService({ maxIntervalDays: 365, fuzz: false, shortTerm: true });
+
+describe('SeedRunner on the ES fixture', () => {
+  it('loads content once per version', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(1));
+    expect(await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }))).toBe(true);
+    expect(await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }))).toBe(false);
+    expect((await (await repos.lang(LANG)).listUnits()).length).toBe(units.length);
+  });
+
+  it('runs a 2-minute session: new units in order, events logged, replay equals cache, override voids', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(2));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    expect(steps.length).toBeGreaterThan(0);
+    expect(steps.every((s) => s.intro)).toBe(true);
+    const order = units.map((u) => u.id);
+    expect(steps.map((s) => order.indexOf(s.task.unitId))).toEqual([...steps.map((s) => order.indexOf(s.task.unitId))].sort((a, b) => a - b));
+    for (const s of steps) expect(contexts.find((c) => c.id === s.task.contextId)!.heldOut).toBe(false);
+
+    const results = [];
+    for (const s of steps) {
+      t += 20_000;
+      results.push(await r.submit({ step: s, pack, profileId: 'p1', sessionId: 's1', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 }));
+    }
+    expect(results.every((x) => x.check.correct)).toBe(true);
+    t += 20_000;
+    const wrong = await r.submit({ step: steps[0]!, pack, profileId: 'p1', sessionId: 's1', profile: 'grow', response: 'zzz', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    expect(wrong.check.correct).toBe(false);
+    expect(wrong.event.misconception).toBe(true);
+    const fixed = await r.override({ step: steps[0]!, result: wrong, pack, sessionId: 's1', profile: 'grow' });
+    expect(fixed.event.overridden).toBe(true);
+    expect(fixed.event.evidenceWeight).toBeCloseTo(0.6);
+
+    const repo = await repos.lang(LANG);
+    const events = await repo.listEvents('p1');
+    expect(events.filter((e) => e.kind === 'void').map((e) => e.voidsEventId)).toEqual([wrong.event.id]);
+    const cards = await repo.listCards('p1');
+    const rebuilt = new ReplayService(sched).rebuild(cards, events);
+    for (const c of cards) {
+      const b = rebuilt.find((x) => x.unitId === c.unitId && x.facet === c.facet)!;
+      expect([b.due, b.stability, b.reps]).toEqual([c.due, c.stability, c.reps]);
+    }
+    expect(cards.filter((c) => c.status === 'locked').length).toBeGreaterThan(0);
+    expect((await repo.listContextsSeen('p1', steps[0]!.task.unitId))[0]!.count).toBe(2);
+
+    // the next plan the same day has no new units beyond the cap and nothing due yet besides learning steps
+    const again = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    expect(again.steps.every((s) => !steps.slice(1).some((p) => p.task.unitId === s.task.unitId && s.intro))).toBe(true);
+  });
+});

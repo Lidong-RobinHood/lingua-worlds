@@ -8,3 +8,8 @@ export * from './platform/crypto/sha256';
 export * from './platform/clock/SystemClock';
 export * from './platform/keyvault/WebCryptoKeyVault';
 export * from './platform/packstore/BundledPackStore';
+export * from './platform/web/WebFilePort';
+export * from './platform/web/WebStoragePersistence';
+export * from './platform/web/hashNav';
+export * from './platform/web/deleteAllData';
+export * from './platform/web/locale';
