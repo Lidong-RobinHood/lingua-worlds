@@ -149,6 +149,13 @@ export function HomeFun() {
             </button>
           ))}
         {langs
+          .filter((l) => l.enabled && l.role === 'study' && packOf(l.lang)?.story)
+          .map((l) => (
+            <button key={`story-${l.lang}`} type="button" className="linkbtn" data-testid="home-story" onClick={() => nav.go(`/story/${encodeURIComponent(l.lang)}`)}>
+              {t('story.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
+            </button>
+          ))}
+        {langs
           .filter((l) => l.enabled && l.role === 'study')
           .map((l) => (
             <button key={`exam-${l.lang}`} type="button" className="linkbtn" onClick={() => nav.go(`/exam/${encodeURIComponent(l.lang)}`)}>

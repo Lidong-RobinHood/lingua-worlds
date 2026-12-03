@@ -164,7 +164,7 @@ export class FunService {
         mastery,
         lexemeIds: new Set(units.filter((u) => u.kind === 'lexeme').map((u) => u.id)),
         categoryOf: (id) => CATEGORY_OF_KIND[kindOf.get(id) ?? ''] ?? 'variety',
-        cultureSeen: seen.length,
+        cultureSeen: seen.filter((r) => !isStoryRow(r)).length,
       });
       const designs = collectibleDesigns(pack);
       fresh.push(...awardCollectibles({ signals, existing: [...existing, ...fresh], profileId: args.profileId, world: pack.fun.world, now, designFor: (c, k) => designFor(designs, c, k) }));
@@ -183,6 +183,29 @@ export class FunService {
   }
 
   async listSeen(args: { profileId: string; lang: string }): Promise<SeenRow[]> {
-    return (await this.repos.lang(args.lang)).listSeen(args.profileId);
+    return (await (await this.repos.lang(args.lang)).listSeen(args.profileId)).filter((r) => !isStoryRow(r));
+  }
+
+  /** UI_SPEC §3.13: a story chapter was finished or skipped (never locked, no evidence; the last mark wins). Kept in
+   * the pack's `seen` store under a `story:` id so it travels with backups; culture counts ignore these rows. */
+  async markChapter(args: { profileId: string; lang: string; chapterId: string; state: ChapterState }): Promise<void> {
+    await this.markSeen({ profileId: args.profileId, lang: args.lang, contentId: `${STORY_PREFIX}${args.chapterId}:${args.state}` });
+  }
+
+  /** Chapter id → its latest mark; chapters never marked are open. */
+  async storyProgress(args: { profileId: string; lang: string }): Promise<Record<string, ChapterState>> {
+    const rows = (await (await this.repos.lang(args.lang)).listSeen(args.profileId)).filter(isStoryRow);
+    rows.sort((a, b) => (a.lastSeenAt ?? a.firstSeenAt) - (b.lastSeenAt ?? b.firstSeenAt));
+    const out: Record<string, ChapterState> = {};
+    for (const r of rows) {
+      const body = r.contentId.slice(STORY_PREFIX.length);
+      const cut = body.lastIndexOf(':');
+      out[body.slice(0, cut)] = body.slice(cut + 1) as ChapterState;
+    }
+    return out;
   }
 }
+
+export type ChapterState = 'done' | 'skipped';
+const STORY_PREFIX = 'story:';
+const isStoryRow = (r: SeenRow): boolean => r.contentId.startsWith(STORY_PREFIX);

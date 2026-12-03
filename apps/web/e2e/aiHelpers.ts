@@ -86,7 +86,8 @@ export async function storesContain(page: Page, needle: string): Promise<boolean
 /** Settings → AI: sets the passphrase and saves one key for the provider card `providerId`. */
 export async function setupKey(page: Page, providerId: string, key: string, passphrase = 'correct horse battery'): Promise<void> {
   const title = page.getByRole('heading', { name: 'AI & speech providers', level: 1 });
-  if (!(await title.isVisible())) {
+  // screens are lazy (UI_SPEC §10): give a just-opened AI screen a moment to render before navigating to it
+  if (!(await title.waitFor({ timeout: 5_000 }).then(() => true, () => false))) {
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.getByRole('button', { name: 'Set up AI & speech' }).click();
     await title.waitFor();

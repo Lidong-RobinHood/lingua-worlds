@@ -240,3 +240,38 @@ test('M6 ES mock exam, timed: an answer after the deadline ends the set calmly a
   const log = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string }[];
   expect(log.filter((e) => e.kind === 'mock')).toHaveLength(0);
 });
+
+test('M6 ES proof: story season — chapters never locked, chapter 1 playable incl. audio, skip to scene, done/skipped marks; no evidence', async ({ page }) => {
+  test.setTimeout(120_000);
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
+  await page.getByTestId('home-story').click();
+  await expect(page.getByTestId('story-season')).toBeVisible();
+  const chapters = page.getByTestId('story-chapter');
+  await expect(chapters).toHaveCount(8);
+  await expect(chapters.first()).toHaveAttribute('data-state', 'open');
+  await axe(page);
+  // never locked by time: the last chapter opens straight away
+  await chapters.last().getByRole('button').click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('8');
+  await page.getByTestId('story-skip').click();
+  await expect(chapters.last()).toHaveAttribute('data-state', 'skipped');
+  // chapter 1: episode lines with TL lang, audio plays line by line
+  await chapters.first().getByRole('button').click();
+  const line = page.getByTestId('story-line').first();
+  await expect(line.locator('.tl')).toHaveAttribute('lang', 'es-ES');
+  await page.getByTestId('story-play').click();
+  await expect(page.getByTestId('story-line').first()).toHaveAttribute('aria-current', 'true');
+  await expect(page.getByTestId('story-line').nth(1)).toHaveAttribute('aria-current', 'true', { timeout: 15_000 });
+  await page.getByTestId('story-stop').click();
+  await page.getByRole('button', { name: 'Speaking scene' }).first().click();
+  await page.getByTestId('story-model').click();
+  await expect(page.getByTestId('story-speaking').locator('.tl')).toHaveCount(2);
+  await expect(page.getByTestId('story-reading').locator('.tl').first()).toBeVisible();
+  await axe(page);
+  await page.getByTestId('story-done').click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('2');
+  await page.getByRole('button', { name: /Un verano|Back/ }).first().click();
+  await expect(chapters.first()).toHaveAttribute('data-state', 'done');
+  // listening and reading wrote no evidence and no culture-shelf row
+  expect(await dump(page, `lingua-worlds:lang-${LANG}`, 'events')).toHaveLength(0);
+});

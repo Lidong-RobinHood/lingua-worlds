@@ -20,6 +20,7 @@ const Progress = lazy(() => import('../features/progress/Progress').then((m) => 
 const QuestBoard = lazy(() => import('../features/quests/QuestBoard').then((m) => ({ default: m.QuestBoard })));
 const CalendarView = lazy(() => import('../features/culture/Calendar').then((m) => ({ default: m.CalendarView })));
 const CultureShelf = lazy(() => import('../features/culture/CultureShelf').then((m) => ({ default: m.CultureShelf })));
+const Story = lazy(() => import('../features/story/Story').then((m) => ({ default: m.Story })));
 const MockExam = lazy(() => import('../features/exam/MockExam').then((m) => ({ default: m.MockExam })));
 const Settings = lazy(() => import('../features/settings/Settings').then((m) => ({ default: m.Settings })));
 const AiSettings = lazy(() => import('../features/settings/AiSettings').then((m) => ({ default: m.AiSettings })));
@@ -117,6 +118,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'calendar' && arg) screen = <CalendarView key={arg} lang={arg} />;
   else if (head === 'culture' && arg) screen = <CultureShelf key={arg} lang={arg} />;
   else if (head === 'exam' && arg) screen = <MockExam key={arg} lang={arg} />;
+  else if (head === 'story' && arg) screen = <Story key={`${arg}/${segments[2] ?? ''}/${segments[3] ?? ''}`} lang={arg} {...(segments[2] ? { seasonId: decodeURIComponent(segments[2]) } : {})} {...(segments[3] ? { chapter: segments[3] } : {})} />;
   else if (head === 'settings') screen = <Settings />;
   else if (head === 'about') screen = <About />;
   // M3 (UI_SPEC §3.5, §3.6, §3.10): reader, capture inbox, listening, dictation, shadowing

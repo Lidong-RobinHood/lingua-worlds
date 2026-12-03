@@ -88,4 +88,17 @@ describe('M6 fun wiring on the ES pack data', () => {
     expect((await repo.listPlateau('p1')).find((r) => r.skill === rows[0]!.skill)!.status).toBe('cooldown');
     expect(await env.svc.plateau({ profileId: 'p1', langs, packs: [pack] })).toEqual([]);
   });
+
+  it('UI_SPEC §3.13 story progress: done/skipped per chapter, last mark wins, never counted as culture seen', async () => {
+    const env = await setup(Date.UTC(2026, 10, 30, 10));
+    expect(await env.svc.storyProgress({ profileId: 'p1', lang: LANG })).toEqual({});
+    await env.svc.markChapter({ profileId: 'p1', lang: LANG, chapterId: 'x.s1.c1', state: 'skipped' });
+    await env.svc.markChapter({ profileId: 'p1', lang: LANG, chapterId: 'x.s1.c2', state: 'done' });
+    env.advance(1000);
+    await env.svc.markChapter({ profileId: 'p1', lang: LANG, chapterId: 'x.s1.c1', state: 'done' });
+    expect(await env.svc.storyProgress({ profileId: 'p1', lang: LANG })).toEqual({ 'x.s1.c1': 'done', 'x.s1.c2': 'done' });
+    // the culture shelf and the culture collectible count only culture items
+    expect((await env.svc.listSeen({ profileId: 'p1', lang: LANG })).length).toBe(0);
+  });
 });
+
