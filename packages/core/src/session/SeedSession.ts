@@ -73,9 +73,18 @@ export function planSeedSession(input: { units: SeedUnit[]; cards: CardRow[]; no
   return { reviews, newUnits, estSec: used };
 }
 
+const MAX_CLOZE_GAP_SHARE = 0.5;
+function gapShare(c: ContentContextRow): number {
+  const span = (c.json as { targetSpan?: [number, number] } | null)?.targetSpan;
+  return span && c.text.length ? (span[1] - span[0]) / c.text.length : 1;
+}
+
 /** Context rotation: practice contexts only (held-outs are reserved, ADR-0008); least shown, then oldest. */
 export function pickContext(contexts: ContentContextRow[], seen: ContextSeenRow[], facet: FacetCode, rng: Rng): ContentContextRow | undefined {
-  const pool = contexts.filter((c) => !c.heldOut);
+  const practice = contexts.filter((c) => !c.heldOut);
+  // A typed cloze whose gap covers more than half the sentence is unfair to type: prefer shorter gaps when any exist.
+  const fair = facet === 'W' ? practice.filter((c) => gapShare(c) <= MAX_CLOZE_GAP_SHARE) : practice;
+  const pool = fair.length ? fair : practice;
   if (pool.length === 0) return undefined;
   const stat = new Map(seen.filter((s) => s.facet === facet).map((s) => [s.contextId, s]));
   const key = (c: ContentContextRow) => [stat.get(c.id)?.count ?? 0, stat.get(c.id)?.lastShownAt ?? -1] as const;

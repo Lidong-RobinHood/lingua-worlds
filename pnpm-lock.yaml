@@ -44,6 +44,9 @@ importers:
       '@lw/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@lw/language-data':
+        specifier: workspace:*
+        version: link:../../packages/language-data
       '@lw/pack-es':
         specifier: workspace:*
         version: link:../../packages/packs/es
@@ -62,6 +65,9 @@ importers:
       react-dom:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
+      workbox-window:
+        specifier: ^7.4.1
+        version: 7.4.1
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.14.1

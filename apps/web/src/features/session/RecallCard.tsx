@@ -1,0 +1,90 @@
+// UI_SPEC §3.3 recall card: situation line, TL sentence (pack typography), cue, IME-safe input, sure / not sure.
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import type { LanguagePack, RecallTask } from '@lw/core';
+import { useI18n } from '../../state/i18n';
+
+const MARK = '⁣'; // invisible separator: survives typography, split afterwards
+
+/** Splits the display string around the [start, end) span after the pack's typography ran on the whole sentence. */
+export function displayParts(pack: LanguagePack, text: string, span: [number, number] | undefined, blank: boolean): [string, string, string] {
+  if (!span) return [pack.text.typography.display(text), '', ''];
+  const inner = blank ? '▁' : text.slice(span[0], span[1]);
+  const shown = pack.text.typography.display(text.slice(0, span[0]) + MARK + inner + MARK + text.slice(span[1]));
+  const [a = '', b = '', c = ''] = shown.split(MARK);
+  return [a, blank ? '' : b, c];
+}
+
+export function Sentence({ pack, task, reveal }: { pack: LanguagePack; task: RecallTask; reveal?: boolean }) {
+  const span = task.blank ?? task.highlight;
+  const isBlank = !!task.blank && !reveal;
+  const [a, b, c] = displayParts(pack, task.text, span, isBlank);
+  return (
+    <p className="tl" lang={pack.manifest.bcp47}>
+      {a}
+      {isBlank ? <span className="gap">
+          <span className="sr-only">___</span>
+        </span> : span ? <mark className="mark">{b}</mark> : null}
+      {c}
+    </p>
+  );
+}
+
+export function RecallCard({ pack, task, onSubmit, disabled }: { pack: LanguagePack; task: RecallTask; disabled: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void }) {
+  const { t } = useI18n();
+  const [value, setValue] = useState('');
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    setValue('');
+    ref.current?.focus();
+  }, [task.contextId, task.facet]);
+  const submit = (c: 'sure' | 'unsure') => {
+    if (!disabled && value.trim()) onSubmit(value, c);
+  };
+  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    // Japanese and Chinese IMEs confirm with Enter: never treat that as a submit (CLAUDE.md known traps).
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submit(e.shiftKey ? 'unsure' : 'sure');
+    }
+  };
+  const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
+  return (
+    <div className="stack" data-testid="recall" data-context={task.contextId} data-check={task.checkWith}>
+      <p className="muted small">{task.taskType === 'seed-cloze' ? t('session.fill') : t('session.meaning')}</p>
+      <Sentence pack={pack} task={task} />
+      {task.checkWith === 'pack' && task.cue && (
+        <p className="muted" lang={task.cueLang}>
+          {task.cue}
+        </p>
+      )}
+      <label className="sr-only" htmlFor="answer">
+        {t('session.answer')}
+      </label>
+      <input
+        id="answer"
+        ref={ref}
+        type="text"
+        lang={answerLang}
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        placeholder={t('session.answer')}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        onKeyDown={onKey}
+        disabled={disabled}
+      />
+      <div className="row">
+        <button type="button" className="btn btn-primary btn-study" onClick={() => submit('sure')} disabled={disabled || !value.trim()}>
+          {t('session.checkSure')}
+        </button>
+        <button type="button" className="btn btn-study" onClick={() => submit('unsure')} disabled={disabled || !value.trim()}>
+          {t('session.checkUnsure')}
+        </button>
+      </div>
+      <p className="muted small">{t('session.keys')}</p>
+    </div>
+  );
+}

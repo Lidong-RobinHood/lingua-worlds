@@ -18,3 +18,6 @@ export const seedFiles: Record<string, () => Promise<unknown>> = {
   'floor/natural.json': () => import('../content/floor/natural.json'),
   'floor/culture.json': () => import('../content/floor/culture.json'),
 };
+
+/** Bump whenever the bundled seed content changes (the app then reloads c_* on the device). */
+export const contentVersion = 'seed-2026-12-03.1';

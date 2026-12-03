@@ -1,0 +1,50 @@
+// Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
+import { createContext, useContext } from 'react';
+import type { BackupService, Clock, FilePort, LanguagePack, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { MessageKey } from '../i18n';
+
+export interface PackEntry {
+  pack: LanguagePack;
+  /** Bundled content version (replaces c_* when it changes). */
+  contentVersion: string;
+  loadContent(): Promise<{ units: unknown[]; contexts: unknown[] }>;
+}
+
+export interface Nav {
+  path: string;
+  go(path: string, opts?: { replace?: boolean }): void;
+}
+
+export interface Services {
+  appVersion: string;
+  repos: Repos;
+  clock: Clock;
+  rng: Rng;
+  sha: Sha256Hex;
+  files: FilePort;
+  persistence: StoragePersistence;
+  runner: SeedRunner;
+  backup: BackupService;
+  packs: PackEntry[];
+  catalogs: Record<string, Record<MessageKey, string>>;
+  uiLangs: string[];
+  deviceUiLangs: string[];
+  credits: string;
+  deleteAll(): Promise<void>;
+  reload(): void;
+  savePref(key: string, value: string): void;
+  /** Set when the service worker has a new version waiting (registerType 'prompt'). */
+  updateReady: { subscribe(cb: (ready: boolean) => void): () => void; apply(): void };
+}
+
+export const ServicesContext = createContext<Services | null>(null);
+
+export function useServices(): Services {
+  const s = useContext(ServicesContext);
+  if (!s) throw new Error('ServicesContext missing');
+  return s;
+}
+
+export function usePack(lang: string): PackEntry | undefined {
+  return useServices().packs.find((p) => p.pack.manifest.lang === lang);
+}

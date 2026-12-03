@@ -88,3 +88,12 @@ describe('gradeRecall', () => {
     expect(rebuilt[0]!.due).toBe(over.card.due);
   });
 });
+
+describe('pickContext gap fairness', () => {
+  it('prefers clozes whose gap is at most half the sentence, falling back when none is', () => {
+    const long = { ...ctx('xx.l1#1'), json: { targetSpan: [0, 20] } };
+    const fair = { ...ctx('xx.l1#2'), json: { targetSpan: [3, 12] } };
+    for (let i = 0; i < 5; i++) expect(pickContext([long, fair], [], 'W', seededRng(i))!.id).toBe('xx.l1#2');
+    expect(pickContext([long], [], 'W', seededRng(1))!.id).toBe('xx.l1#1');
+  });
+});
