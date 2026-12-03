@@ -50,6 +50,10 @@ describe('progressSummary (Progress v1)', () => {
     const s = progressSummary({ units: [{ id: 'g', kind: 'grammar' }], events: [...master('g', 'W'), ev('g', 'W', 30, { correct: false, rating: 1 })], dayOf });
     expect(s.productive).toEqual({ mastered: 0, needsRefresh: 1 });
   });
+  it('a mastered unit with a short context pool counts as learning (§5, TEST_PLAN §4.3 item 9)', () => {
+    const s = progressSummary({ units: [{ id: 'g', kind: 'grammar' }], events: master('g', 'W'), dayOf, poolStatus: () => 'learning' });
+    expect(s).toMatchObject({ learning: 1, productive: { mastered: 0, needsRefresh: 0 } });
+  });
   it('units without evidence are new (not counted); units with some evidence are learning', () => {
     const s = progressSummary({ units: [{ id: 'g', kind: 'grammar' }, { id: 'h', kind: 'grammar' }], events: [ev('h', 'W', 0)], dayOf });
     expect(s).toMatchObject({ learning: 1, productive: { mastered: 0 }, receptive: { mastered: 0 } });

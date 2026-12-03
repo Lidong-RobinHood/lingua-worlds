@@ -68,3 +68,13 @@ Mastered follows the strict rule: recalled on two days at least a week apart, in
 Not yet:
 - The uncertainty band and the "hours to the next level" estimate (they need the transfer profile, M4).
 - The other §3.11 panels (grammar map, vocabulary size, hours, error profile), which belong to later milestones.
+
+**M2a acceptance — property suites completed (TEST_PLAN §4.1–§4.3, 200 runs each).** New automatic checks:
+- Burying never touches the schedule and ends the next day.
+- Facets unlock only forwards, and only after 7 days of stability.
+- Probes, pretests and challenges can never grant mastery.
+- Recognition-only items never get typing or speaking cards.
+- An item with too few example sentences is shown as "learning", never mastered. The engine now enforces this too.
+- The immersion floor is checked against the real Japanese, French and Spanish starter sets for 2, 5 and 15 minutes, sound on and off: complete floor, time budget, short opener in later sessions, natural-speed minimum, items from the starter set.
+
+One fix came out of this. When reviews pile up, items overdue by more than 3 days now always come first, oldest first, so they cannot be pushed back day after day by newer items. This needs your OK (ADR-0038) because the spec's formula alone could not keep its own "within 2 days" promise.

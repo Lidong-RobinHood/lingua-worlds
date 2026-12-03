@@ -12,7 +12,7 @@ import { normaliseGloss } from '../engine/answerCheck';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
-import { isHeldOutFor, rotateContext } from '../engine/ContextRotator';
+import { contextPoolStatus, isHeldOutFor, rotateContext } from '../engine/ContextRotator';
 import { evidenceOnlyEvent, explanationCollapsed, firstEncounterEnabled, type NoticeTask } from './FirstEncounter';
 import { errorBankEntry, needsUnseenContext } from '../engine/Misconception';
 import { hookHidden, parkCard, rescueDecision, unparkDue } from '../engine/LapseRescue';
@@ -23,7 +23,7 @@ import { MODEL_SKILLS, SKILL_OF, rulerFor, type ModelSkill } from '../engine/Lea
 import { nextProbe, type ProbeAnswer } from '../engine/MiniPlacement';
 import { progressSummary, rulerTicks, type ProgressSummary } from '../engine/ProgressSummary';
 import { buildLearnerModel, levelSeed } from '../engine/LearnerReplay';
-import { backlogPriority, backlogRatio, dailyNewBudget, nextGuardState, remainingNewToday, type GuardState } from '../engine/Workload';
+import { backlogRatio, guardOrder, dailyNewBudget, nextGuardState, remainingNewToday, type GuardState } from '../engine/Workload';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
 import {
   buildRecallTask,
@@ -221,7 +221,7 @@ export class SeedRunner {
       candidates = frontier.map((x, k) => ({ ...x.unit.seed, order: k }));
       for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
     }
-    const priority = guard.level === 'ok' ? undefined : (c: CardRow) => backlogPriority(c, now.getTime(), (x) => this.sched.retrievability(x, now));
+    const priority = guard.level === 'ok' ? undefined : (c: CardRow) => guardOrder(c, now.getTime(), (x) => this.sched.retrievability(x, now));
     // §26.5 evening new / morning review (setting "eveningNew", default on)
     const evening = (await this.repos.core.getSetting<boolean>(args.profileId, 'eveningNew')) ?? true;
     const plan = planSeedSession({ units: candidates, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today, newBudget, ...(priority ? { priority } : {}), bonus: (c) => morningBonus(this.clock, now, c, evening), newWeight: newWeightAt(this.clock, now, evening) });
@@ -393,7 +393,17 @@ export class SeedRunner {
   }> {
     const repo = await this.repos.lang(args.lang);
     const [rulers, rows, events] = await Promise.all([this.levels(args), repo.listUnits(), repo.listEvents(args.profileId)]);
-    const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)) });
+    // §5 tiers: pack flag `contextPoolShort`, or a user unit (< 3 contexts / no held-out) → "learning"
+    const pool = new Map<string, 'learning' | 'ok'>();
+    const seen = new Set(events.map((e) => e.unitId));
+    for (const r of rows) {
+      if (!seen.has(r.id)) continue;
+      const j = (r.json ?? {}) as { contextPoolShort?: boolean; record?: { contextPoolShort?: boolean } };
+      const unit = { id: r.id, kind: r.kind, contextPoolShort: !!(j.contextPoolShort ?? j.record?.contextPoolShort) };
+      const probe = contextPoolStatus(unit, []);
+      pool.set(r.id, probe === 'learning' && !unit.contextPoolShort ? contextPoolStatus(unit, await repo.contextsForUnit(r.id)) : probe);
+    }
+    const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
     return { rulers, ticks: rulerTicks(args.manifest.levels), summary };
   }
 

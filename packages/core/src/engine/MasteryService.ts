@@ -86,10 +86,15 @@ function step(m: FacetMastery, e: ReviewEvent, prevRated: number | undefined, da
 
 export type UnitMasteryState = 'new' | 'learning' | 'mastered' | 'needs-refresh';
 
-/** §8.4: unit mastered ⇔ every mastery facet (S excluded by the facet plan) is mastered; "needs refresh" shown apart. */
-export function unitMastery(masteryFacets: readonly FacetCode[], states: ReadonlyMap<string, FacetMastery>, unitId: string): { state: UnitMasteryState } {
+/**
+ * §8.4: unit mastered ⇔ every mastery facet (S excluded by the facet plan) is mastered; "needs refresh" shown apart.
+ * `poolShort` (§5 tiers, TEST_PLAN §4.3 item 9): a user unit with < 3 contexts or a pack unit flagged
+ * `contextPoolShort` is never mastered and shows as "learning".
+ */
+export function unitMastery(masteryFacets: readonly FacetCode[], states: ReadonlyMap<string, FacetMastery>, unitId: string, opts: { poolShort?: boolean } = {}): { state: UnitMasteryState } {
   const ms = masteryFacets.map((f) => states.get(`${unitId}|${f}`));
   if (ms.every((m) => !m)) return { state: 'new' };
+  if (opts.poolShort) return { state: 'learning' };
   if (ms.every((m) => m?.masteredAt !== undefined)) return { state: ms.some((m) => m!.needsRefreshSince !== undefined) ? 'needs-refresh' : 'mastered' };
   return { state: 'learning' };
 }

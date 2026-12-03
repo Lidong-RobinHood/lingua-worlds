@@ -1,7 +1,7 @@
-// TEST_PLAN §4.3 honest mastery (200 runs): items 1, 2, 3, 7, 8 over random event sequences.
+// TEST_PLAN §4.3 honest mastery (200 runs): items 1, 2, 3, 4, 5, 7, 8, 9 over random event sequences.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { foldMastery, unitMastery } from '../../src';
+import { foldMastery, introduceFacets, unitMastery, unlockAfterApply } from '../../src';
 import type { ReviewEvent } from '../../src';
 
 const DAY = 86_400_000;
@@ -102,4 +102,43 @@ describe('honest mastery properties (TEST_PLAN §4.3)', () => {
       { numRuns: 200 },
     );
   });
+
+  it('4: probes, challenges, exposures, pretests and mock answers never set masteredAt, whatever their flags', () => {
+    fc.assert(
+      fc.property(fc.array(stepArb, { minLength: 1, maxLength: 60 }), fc.constantFrom('probe', 'challenge', 'exposure', 'pretest', 'mock'), (steps, kind) => {
+        const events = toEvents(steps).map((e) => ({ ...e, kind: kind as ReviewEvent['kind'], masteryEligible: true, heldOut: true, confidence: 'sure' as const, correct: true }));
+        expect(foldMastery(events, dayOf).get('u|W')?.masteredAt).toBeUndefined();
+      }),
+      { numRuns: 200 },
+    );
+  });
+
+  it('5: recognition-only units never get S, W or V cards, through introduction or unlocking', () => {
+    fc.assert(
+      fc.property(fc.constantFrom('lexeme', 'chunk', 'grammar', 'variant', 'proverb', 'mined', 'captured'), fc.boolean(), fc.boolean(), (kind, active, kept) => {
+        const u = { id: 'u', kind, active, kept, recognitionOnly: true };
+        let cards = introduceFacets(u, 'p', new Date(T0), { productionAllowed: () => true });
+        for (let round = 0; round < 3; round++)
+          for (const c of cards.filter((x) => x.status !== 'locked')) {
+            const out = unlockAfterApply(u, { ...c, stability: 30 }, cards, new Date(T0), { productionAllowed: () => true });
+            cards = cards.map((x) => out.find((o) => o.facet === x.facet) ?? x);
+          }
+        expect(cards.map((c) => c.facet).filter((f) => f === 'S' || f === 'W' || f === 'V')).toEqual([]);
+      }),
+      { numRuns: 200 },
+    );
+  });
+
+  it('9: a unit whose context pool is short is never mastered and shows as "learning"', () => {
+    fc.assert(
+      fc.property(fc.array(stepArb, { minLength: 1, maxLength: 60 }), (steps) => {
+        const states = foldMastery(toEvents(steps), dayOf);
+        const st = unitMastery(['W'], states, 'u', { poolShort: true }).state;
+        expect(st === 'mastered' || st === 'needs-refresh').toBe(false);
+        if (states.has('u|W')) expect(st).toBe('learning');
+      }),
+      { numRuns: 200 },
+    );
+  });
 });
+

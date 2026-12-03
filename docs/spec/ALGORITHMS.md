@@ -848,6 +848,7 @@ priority(card, now): number =
   + (overdueDays(card, now) > OVERDUE_GUARANTEE_DAYS ? 0.5 : 0);
 ```
 Effects: `mild` → new budget × 0.5; due queue ordered by priority and cut to the day's review minutes (the rest simply stays due; FSRS state untouched). `severe` → new budget 0, DR −0.03 for newly scheduled intervals (floor 0.80, recorded per event), culture facet C and maintain-language recognition facets moved to the end. Exit after 3 consecutive days with ratio ≤ 1.0. Copy: "Today's plan fits 15 minutes." Never show an overdue count.
+*Amended by ADR-0038 (proposed): under a guard, cards overdue > `OVERDUE_GUARANTEE_DAYS` are ordered first (oldest first), the rest by `priority`, so the 2-day guarantee below holds whenever those cards fit into the cut.*
 Unit tests: ratio thresholds; overdue > 3 d always within the first 2 days' cut; ordering; DR floor; exit rule.
 
 ---

@@ -49,3 +49,17 @@ export function backlogPriority(c: CardRow, now: number, retrievability: (c: Car
     (overdueDays > OVERDUE_GUARANTEE_DAYS ? 0.5 : 0)
   );
 }
+
+/** Tier above every formula value for the overdue guarantee (ADR-0038). */
+const GUARANTEE_TIER = 1000;
+
+/**
+ * §16 due-queue order under a guard (highest first). ADR-0038: cards overdue > OVERDUE_GUARANTEE_DAYS come before
+ * every other card, oldest first, so they always land in the first 2 days' cut ("Unit tests" line of §16); the
+ * rest keep the §16 priority formula.
+ */
+export function guardOrder(c: CardRow, now: number, retrievability: (c: CardRow) => number): number {
+  const overdueDays = (now - c.due) / DAY;
+  return overdueDays > OVERDUE_GUARANTEE_DAYS ? GUARANTEE_TIER + overdueDays : backlogPriority(c, now, retrievability);
+}
+

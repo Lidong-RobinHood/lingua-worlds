@@ -1,6 +1,6 @@
 // ALGORITHMS §15 new-item budget (M2a: cap × intake only) and §16 backlog guard.
 import { describe, expect, it } from 'vitest';
-import { backlogPriority, backlogRatio, dailyNewBudget, newCardRow, nextGuardState, remainingNewToday, reviewBudgetMinPerDay } from '../../src';
+import { backlogPriority, backlogRatio, guardOrder, planSeedSession, dailyNewBudget, newCardRow, nextGuardState, remainingNewToday, reviewBudgetMinPerDay } from '../../src';
 import type { CardRow } from '../../src';
 
 const DAY = 86_400_000;
@@ -50,5 +50,21 @@ describe('backlog guard (§16)', () => {
     expect(backlogPriority(card({ due: T, lapses: 2 }), T, R)).toBeGreaterThan(base);
     const od = backlogPriority(card({ due: T - 4 * DAY }), T, R);
     expect(od).toBeGreaterThan(backlogPriority(card({ due: T - 2 * DAY }), T, R) + 0.4);
+  });
+  it('guard order (ADR-0038): overdue > 3 d comes before any other card, oldest first; the rest by priority', () => {
+    const R = () => 0.1;
+    const old = card({ due: T - 5 * DAY, stability: 30, unitId: 'old' });
+    const older = card({ due: T - 9 * DAY, stability: 30, unitId: 'older' });
+    const hot = card({ due: T - 1 * DAY, stability: 0.5, lapses: 5, facet: 'W', unitId: 'hot' });
+    expect(backlogPriority(hot, T, R)).toBeGreaterThan(backlogPriority(old, T, R)); // the formula alone would starve `old`
+    const order = [hot, old, older].sort((a, b) => guardOrder(b, T, R) - guardOrder(a, T, R)).map((c) => c.unitId);
+    expect(order).toEqual(['older', 'old', 'hot']);
+  });
+  it("§16 unit test: a card overdue > 3 d is within the first 2 days' cut", () => {
+    const R = () => 0.2;
+    const hotCards = Array.from({ length: 12 }, (_, k) => card({ due: T - DAY / 2, stability: 0.5, lapses: 5, facet: 'W', unitId: `hot${k}` }));
+    const old = card({ due: T - 4 * DAY, stability: 40, unitId: 'old' });
+    const plan = planSeedSession({ units: [], cards: [...hotCards, old], now: new Date(T), minutes: 2, profile: 'grow', newToday: 0, newBudget: 0, priority: (c) => guardOrder(c, T, R) });
+    expect(plan.reviews.map((c) => c.unitId)).toContain('old');
   });
 });

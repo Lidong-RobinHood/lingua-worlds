@@ -23,13 +23,13 @@ export interface ProgressSummary {
   spoken: { selfChecked: number; verified: number };
 }
 
-export function progressSummary(i: { units: readonly FacetUnit[]; events: readonly ReviewEvent[]; dayOf: (ts: number) => string; flags?: FacetFlags }): ProgressSummary {
+export function progressSummary(i: { units: readonly FacetUnit[]; events: readonly ReviewEvent[]; dayOf: (ts: number) => string; flags?: FacetFlags; poolStatus?: (unitId: string) => 'learning' | 'ok' }): ProgressSummary {
   const states = foldMastery(i.events, i.dayOf);
   const byId = new Map(i.events.map((e) => [e.id, e]));
   const out: ProgressSummary = { productive: { mastered: 0, needsRefresh: 0 }, receptive: { mastered: 0, needsRefresh: 0 }, learning: 0, spoken: { selfChecked: 0, verified: 0 } };
   for (const u of i.units) {
     const facets = masteryFacetsOf(u, i.flags ?? {});
-    const { state } = unitMastery(facets, states, u.id);
+    const { state } = unitMastery(facets, states, u.id, { poolShort: i.poolStatus?.(u.id) === 'learning' });
     if (state === 'learning') out.learning++;
     else if (state !== 'new') {
       const bucket = facets.some((f) => PRODUCTIVE.includes(f)) ? out.productive : out.receptive;
