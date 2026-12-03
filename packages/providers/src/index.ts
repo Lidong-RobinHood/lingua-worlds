@@ -14,3 +14,5 @@ export * from './platform/web/hashNav';
 export * from './platform/web/deleteAllData';
 export * from './platform/web/locale';
 export * from './platform/web/WebClipPlayer';
+// M5: AI adapters
+export * from './ai';

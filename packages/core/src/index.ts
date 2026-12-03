@@ -41,3 +41,8 @@ export * from './engine/answerCheck';
 export * from './session/SeedSession';
 export * from './session/SeedRunner';
 export * from './profile/newProfile';
+// M5: providers / prompts / AI services
+export * from './config/providers.config';
+export * from './prompts';
+export * from './ai';
+export type * from './ports/providerKinds';
