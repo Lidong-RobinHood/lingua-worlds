@@ -1,0 +1,65 @@
+{
+ "id": "shared.register_model",
+ "version": "1.0",
+ "source": "W18 §2",
+ "values": [
+  {
+   "value": "formal",
+   "rank": 0
+  },
+  {
+   "value": "neutral",
+   "rank": 1
+  },
+  {
+   "value": "casual",
+   "rank": 2
+  },
+  {
+   "value": "slang",
+   "rank": 3
+  },
+  {
+   "value": "vulgar",
+   "rank": 4
+  }
+ ],
+ "flags": [
+  "written",
+  "spoken",
+  "literary",
+  "business",
+  "youth",
+  "regional",
+  "gender_coded",
+  "age_coded",
+  "online_only",
+  "dated"
+ ],
+ "fitSituations": [
+  "friends chat",
+  "family",
+  "colleague same rank",
+  "boss meeting",
+  "customer",
+  "shop",
+  "text message",
+  "formal email",
+  "essay",
+  "story character"
+ ],
+ "rules": [
+  "vulgar => recognitionOnly; never rotated into production",
+  "a casual/slang variant enters PRODUCTION only when the group's base variant is known (base is an ancestor in the prereq graph) and the learner setting allows it; recognition may come any time",
+  "production prompts always carry a situation line; grading = correctness + register fit; wrong register = partially correct (FSRS max 'Hard')",
+  "context rotation: recognition rotates registers freely; production starts in the unit's own register and rotates to an adjacent register after two successes",
+  "dose: <= 10-15% register-variant items and <= 2 slang items per session; vulgar only as recognition in story context",
+  "default when unsure: neutral polite"
+ ],
+ "variantFacets": {
+  "R": "recognise at natural speed",
+  "L": "decode reduced form to full form",
+  "P": "produce in matching situation",
+  "V": "choose the right variant"
+ }
+}

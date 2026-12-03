@@ -1,0 +1,170 @@
+{
+ "id": "es.pack",
+ "lang": "es",
+ "name": "Spanish (Castilian; LatAm recognition)",
+ "version": "0.1.0",
+ "built": "2026-12-02",
+ "status": "pilot pack; ceiling ≈ B1; A1-B2 from W17, B2+/C1 skeleton (11 proposed patch items); ai-drafted teaching fields; lexicon slice A1-A2",
+ "milestones": "../shared/milestones.json",
+ "taskTaxonomy": "../shared/task_taxonomy.json",
+ "registerModel": "../shared/register_model.json",
+ "scaleTransform": {
+  "source": "W17",
+  "knots": {
+   "W17": [
+    [
+     0,
+     0
+    ],
+    [
+     2.5,
+     7.5
+    ],
+    [
+     17.5,
+     24.5
+    ],
+    [
+     29,
+     36.5
+    ],
+    [
+     37.5,
+     44.5
+    ],
+    [
+     46.5,
+     55.5
+    ],
+    [
+     55.5,
+     62.5
+    ],
+    [
+     65,
+     73.5
+    ],
+    [
+     75,
+     80.5
+    ],
+    [
+     90,
+     97.5
+    ],
+    [
+     100,
+     100
+    ]
+   ]
+  }
+ },
+ "frameworks": [
+  "CEFR",
+  "DELE"
+ ],
+ "scripts": [
+  "latin"
+ ],
+ "branchFlags": {
+  "variety": [
+   "es-ES",
+   "es-419"
+  ],
+  "frContrastModule": [
+   "off",
+   "on"
+  ]
+ },
+ "skillOffsets": {
+  "reading": 0,
+  "listening": 4,
+  "spoken_interaction": 8,
+  "spoken_production": 8,
+  "written_production": 6
+ },
+ "skillOffsetOverrides": {},
+ "frontier": {
+  "targetSuccess": 0.85,
+  "band": [
+   0.8,
+   0.9
+  ],
+  "widenTo": [
+   0.7,
+   0.95
+  ],
+  "prereqThreshold": 0.7,
+  "delta": 13.5,
+  "thetaMax": 108,
+  "note": "θ = d_eff predicts 85 % (FRONTIER_DELTA 13.5, ALGORITHMS §6.1, ADR-0025); thetaMax = 100 + the pack's largest skill offset, so every non-recognition unit satisfies d + offset <= thetaMax (validator V21); prereqThreshold per-pack source values kept, harmonise after calibration (SPINE.md §8)"
+ },
+ "immersionFloor": {
+  "minTargetLanguageShare": "every session offers a natural-speed moment as defined in ALGORITHMS §9.1 (ADR-0030): target-language audio at 1.0x from a full-sentence recording or render, >= 8 / 15 / 45 s in 2-min / 5-min / >=10-min sessions, or in text-first fallback >= 25 / 50 / 150 TL tokens without glosses, with lexical coverage for the learner >= 0.95",
+  "source": "ALGORITHMS §9.1 NATURAL_SPEED_MOMENT; project principle 7"
+ },
+ "contentCeiling": {
+  "label": "≈ B1 (pilot)",
+  "d": 62,
+  "note": "pilot slice A1-B1; 4 B2+ and 13 C1 items (incl. 11 proposed patch items) form a skeleton only; lexicon slice A1-A2"
+ },
+ "files": [
+  "grammar.json",
+  "clusters.json",
+  "spirals.json",
+  "vocab_bands.json",
+  "task_types.json",
+  "cando.json",
+  "culture_strands.json",
+  "register_variants.json",
+  "pronunciation.json",
+  "lexicon_slice.json",
+  "script_units.json"
+ ],
+ "sourceFiles": [
+  "W17_spanish.md"
+ ],
+ "counts": {
+  "grammarItems": 160,
+  "bySource": {
+   "W17": 146,
+   "proposed": 14
+  },
+  "proposed": 14,
+  "aiDraftedItems": 160,
+  "lexiconSlice": 792,
+  "taskFormats": {
+   "choice": 5,
+   "free": 5,
+   "spoken": 3,
+   "typedSentence": 8,
+   "typedShort": 24
+  },
+  "clusters": 12,
+  "clustersContinuous": 8,
+  "spiralThreads": 40,
+  "spiralOfLinks": 66,
+  "vocabBands": 7,
+  "taskTypes": 45,
+  "canDos": 43,
+  "cultureStrands": 25,
+  "variantGroups": 4,
+  "pronunciationTargets": 6,
+  "scriptUnits": 3,
+  "byLabel": {
+   "A1": 37,
+   "A2": 35,
+   "A2+": 18,
+   "B1": 21,
+   "B1+": 13,
+   "B2": 16,
+   "B2+": 4,
+   "C1": 13,
+   "Pre-A1": 3
+  }
+ },
+ "verification": {
+  "status": "ai-drafted",
+  "basis": "structure from model knowledge in the research files (unverified); grammar teaching fields and lexicon slice ai-drafted by the curriculum-data builder 2026-12-02; validate.py checks structure and field presence, not correctness; needs native review"
+ }
+}

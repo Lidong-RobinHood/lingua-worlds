@@ -1,0 +1,2424 @@
+{
+ "lang": "ja",
+ "schema": "TaskType",
+ "taxonomy": "shared/task_taxonomy.json",
+ "count": 78,
+ "taskTypes": [
+  {
+   "id": "ja.task.T01",
+   "code": "T01",
+   "lang": "ja",
+   "name": "Reading-first kanji card (KJ1)",
+   "coreType": "core.script.reading_card",
+   "extension": "ja.ext.kanji",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R (S)",
+   "modality": "screen; audio-only variant by speaking",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "typed kana or spoken; accent shown on reveal",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T01"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T02",
+   "code": "T02",
+   "lang": "ja",
+   "name": "Audio-to-kanji: type the word with the IME (homophone candidates) (KJ2)",
+   "coreType": "core.script.reading_card",
+   "extension": "ja.ext.kanji",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L→R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "homophone distractors",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T02"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T03",
+   "code": "T03",
+   "lang": "ja",
+   "name": "Jukujikun / rendaku reading (KJ5-6)",
+   "coreType": "core.script.reading_card",
+   "extension": "ja.ext.kanji",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "rule note on reveal",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T03"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T04",
+   "code": "T04",
+   "lang": "ja",
+   "name": "Heteronym in context (KJ7)",
+   "coreType": "core.script.reading_card",
+   "extension": "ja.ext.kanji",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T04"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T05",
+   "code": "T05",
+   "lang": "ja",
+   "name": "Vocabulary recognition in sentence (V1)",
+   "coreType": "core.vocab.recognition",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "meaning recall: TL -> gloss (R facet)",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T05"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T06",
+   "code": "T06",
+   "lang": "ja",
+   "name": "Vocabulary listening card (V2)",
+   "coreType": "core.vocab.listening",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "audio -> gloss or transcription (L facet)",
+   "skillsRaw": "L",
+   "modality": "audio-only, screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T06"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T07",
+   "code": "T07",
+   "lang": "ja",
+   "name": "Pitch-pattern card (choose type, mark drop)",
+   "coreType": "core.pron.prosody_card",
+   "extension": "ja.ext.pitch",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "L/S",
+   "modality": "screen, audio-only choice",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "particle test",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T07"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T08",
+   "code": "T08",
+   "lang": "ja",
+   "name": "Minimal-pair identification (HVPT)",
+   "coreType": "core.pron.minimal_pair",
+   "extension": "ja.ext.pitch",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "L",
+   "modality": "audio-only, screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "pitch, long/short, geminate; multi-voice",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T08"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T09",
+   "code": "T09",
+   "lang": "ja",
+   "name": "Contour card: say the word, compare contour",
+   "coreType": "core.pron.contour_production",
+   "extension": "ja.ext.pitch",
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "grading self; visual pitch aid only",
+   "skillsRaw": "S",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "pitch track overlay; feedback not a score",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T09"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T10",
+   "code": "T10",
+   "lang": "ja",
+   "name": "Conjugation-accent card",
+   "coreType": "core.pron.prosody_card",
+   "extension": "ja.ext.pitch",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "S/R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "uses accent data",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T10"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T11",
+   "code": "T11",
+   "lang": "ja",
+   "name": "Compound-accent card",
+   "coreType": "core.pron.prosody_card",
+   "extension": "ja.ext.pitch",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "S/R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "data-derived",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T11"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T12",
+   "code": "T12",
+   "lang": "ja",
+   "name": "Phrase-contour shadowing",
+   "coreType": "core.pron.shadowing",
+   "extension": "ja.ext.pitch",
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "grading self; exposure, not eligible",
+   "skillsRaw": "S",
+   "modality": "screen",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "Sh3",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T12"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T13",
+   "code": "T13",
+   "lang": "ja",
+   "name": "Speech sample with checked words",
+   "coreType": "core.speak.prompt_response",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "spoken; LLM or self",
+   "skillsRaw": "S",
+   "modality": "screen, audio-only",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "ASR + 10 target words",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T13"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T14",
+   "code": "T14",
+   "lang": "ja",
+   "name": "Cloze grammar production (typed)",
+   "coreType": "core.grammar.cloze",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "G-id tagged; accepts alternates",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T14"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T15",
+   "code": "T15",
+   "lang": "ja",
+   "name": "Contrast pair: type the form that fits (confused-with partner shown on reveal)",
+   "coreType": "core.grammar.contrast_choice",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right member in context; no options shown",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "e.g. G001 vs G002",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T15"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T16",
+   "code": "T16",
+   "lang": "ja",
+   "name": "Sentence ordering with ★ blank, typed (N1 sentence-composition style)",
+   "coreType": "core.grammar.sentence_build",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": true,
+   "mockOnly": false,
+   "formatNote": "scrambled chunks shown as plain, non-tappable text; learner types the whole sentence; never mastery-eligible",
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "N1 sentence-composition style",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T16"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T17",
+   "code": "T17",
+   "lang": "ja",
+   "name": "Keigo transform (K2)",
+   "coreType": "core.register.rewrite",
+   "extension": "ja.ext.keigo",
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "accepted variants; LLM when enabled",
+   "skillsRaw": "W/S",
+   "modality": "screen, audio-only",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "LLM checks; rule-based for core pairs",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T17"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T18",
+   "code": "T18",
+   "lang": "ja",
+   "name": "Register rewrite (R1↔R4)",
+   "coreType": "core.register.rewrite",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "accepted variants; LLM when enabled",
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "LLM judge + rubric",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T18"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T19",
+   "code": "T19",
+   "lang": "ja",
+   "name": "Error spotting and fixing",
+   "coreType": "core.grammar.error_fix",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "one planted error",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T19"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T20",
+   "code": "T20",
+   "lang": "ja",
+   "name": "Collocation production (noun→verb)",
+   "coreType": "core.vocab.collocation",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/S",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T20"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T21",
+   "code": "T21",
+   "lang": "ja",
+   "name": "Mimetic scene card: type the mimetic that fits, then describe the scene",
+   "coreType": "core.vocab.recognition",
+   "extension": "ja.ext.mimetic",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "meaning recall: TL -> gloss (R facet)",
+   "skillsRaw": "R/S",
+   "modality": "screen, audio-only",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "choose, then describe",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T21"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T22",
+   "code": "T22",
+   "lang": "ja",
+   "name": "Yojijukugo reading/ cloze",
+   "coreType": "core.vocab.idiom",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "complete/produce the expression in context",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T22"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T23",
+   "code": "T23",
+   "lang": "ja",
+   "name": "Katakana loan production (source language → JA form)",
+   "coreType": "core.vocab.loanword",
+   "extension": "ja.ext.kana",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/S",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "German/English hint",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T23"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T24",
+   "code": "T24",
+   "lang": "ja",
+   "name": "Dictation (D1-D6)",
+   "coreType": "core.listen.dictation",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/W",
+   "modality": "screen",
+   "session": "both",
+   "autoGrade": "yes",
+   "notes": "normalisation table",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T24"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T25",
+   "code": "T25",
+   "lang": "ja",
+   "name": "Fix-the-transcript",
+   "coreType": "core.listen.dictation",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/R",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T25"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T26",
+   "code": "T26",
+   "lang": "ja",
+   "name": "Quick response (即時応答 style): say a natural reply",
+   "coreType": "core.listen.quick_response",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "answer the audio question",
+   "skillsRaw": "L",
+   "modality": "audio-only, screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "pick the natural reply",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T26"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T27",
+   "code": "T27",
+   "lang": "ja",
+   "name": "Aizuchi listening: type the function you heard (comprehension rule)",
+   "coreType": "core.listen.discourse_function",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "comprehension rule",
+   "skillsRaw": "L",
+   "modality": "audio-only, screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T27"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T28",
+   "code": "T28",
+   "lang": "ja",
+   "name": "Aizuchi production (insert at pauses)",
+   "coreType": "core.speak.backchannel_production",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "S/L",
+   "modality": "audio-only",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "recorded response",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T28"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T29",
+   "code": "T29",
+   "lang": "ja",
+   "name": "Contraction decoding (spoken→full form)",
+   "coreType": "core.register.reduced_form_decode",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "D facet, text or audio route (ALGORITHMS §20)",
+   "skillsRaw": "L/W",
+   "modality": "audio-only, screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T29"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T30",
+   "code": "T30",
+   "lang": "ja",
+   "name": "Pragmatic inference listening",
+   "coreType": "core.listen.pragmatic_inference",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "comprehension rule",
+   "skillsRaw": "L",
+   "modality": "audio-only, screen",
+   "session": "both",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T30"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T31",
+   "code": "T31",
+   "lang": "ja",
+   "name": "Pause-shadowing / lag shadowing (Sh1-2)",
+   "coreType": "core.pron.shadowing",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "grading self; exposure, not eligible",
+   "skillsRaw": "S/L",
+   "modality": "audio-only",
+   "session": "both",
+   "autoGrade": "no",
+   "notes": "self-rated or ASR proximity",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T31"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T32",
+   "code": "T32",
+   "lang": "ja",
+   "name": "Timed reading with comprehension",
+   "coreType": "core.read.timed",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "comprehension rule; timer only in Mock-Exam",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "yes",
+   "notes": "chars/min plus questions",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T32"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T33",
+   "code": "T33",
+   "lang": "ja",
+   "name": "Information retrieval (flyer/table)",
+   "coreType": "core.read.info_retrieval",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "find and type the information",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "JLPT 情報検索 style",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T33"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T34",
+   "code": "T34",
+   "lang": "ja",
+   "name": "Integrated reading (two texts)",
+   "coreType": "core.read.integrated",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "comprehension rule",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T34"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T35",
+   "code": "T35",
+   "lang": "ja",
+   "name": "Summary in 3 sentences",
+   "coreType": "core.write.summary",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "LLM + key-point match",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T35"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T36",
+   "code": "T36",
+   "lang": "ja",
+   "name": "Retell in 60 s",
+   "coreType": "core.speak.retell",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "spoken",
+   "skillsRaw": "S/R",
+   "modality": "audio-only, screen",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "key-point coverage by LLM",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T36"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T37",
+   "code": "T37",
+   "lang": "ja",
+   "name": "4/3/2 solo",
+   "coreType": "core.speak.fluency_432",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "spoken, grading self; not eligible",
+   "skillsRaw": "S",
+   "modality": "audio-only",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "WPM and pause metrics",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T37"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T38",
+   "code": "T38",
+   "lang": "ja",
+   "name": "Opinion monologue (PREP, 2 min)",
+   "coreType": "core.speak.prompt_response",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "spoken; LLM or self",
+   "skillsRaw": "S",
+   "modality": "audio-only, screen",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "rubric 6.4",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T38"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T39",
+   "code": "T39",
+   "lang": "ja",
+   "name": "LLM role-play (voice): refusal, persuasion, meeting",
+   "coreType": "core.speak.roleplay",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "LLM",
+   "skillsRaw": "S/L",
+   "modality": "audio-only, screen",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "goal-based success",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T39"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T40",
+   "code": "T40",
+   "lang": "ja",
+   "name": "Phone role-play and phone cloze",
+   "coreType": "core.speak.roleplay",
+   "extension": "ja.ext.keigo",
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "LLM",
+   "skillsRaw": "S/L",
+   "modality": "audio-only",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "K-E",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T40"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T41",
+   "code": "T41",
+   "lang": "ja",
+   "name": "Business email writing with feedback",
+   "coreType": "core.write.email_letter",
+   "extension": "ja.ext.keigo",
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "slots K-D",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T41"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T42",
+   "code": "T42",
+   "lang": "ja",
+   "name": "Opinion essay 400-800字",
+   "coreType": "core.write.essay",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "W",
+   "modality": "screen, paper",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "genkō counter; 3 tags per piece",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T42"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T43",
+   "code": "T43",
+   "lang": "ja",
+   "name": "Genkō formatting card (kinsoku, indent)",
+   "coreType": "core.write.format_conventions",
+   "extension": "ja.ext.genko",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen, paper",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T43"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T44",
+   "code": "T44",
+   "lang": "ja",
+   "name": "Connective cloze / repair (typed)",
+   "coreType": "core.grammar.connector",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T44"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T45",
+   "code": "T45",
+   "lang": "ja",
+   "name": "IME homophone selection (KJ10)",
+   "coreType": "core.script.typing",
+   "extension": "ja.ext.kanji",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T45"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T46",
+   "code": "T46",
+   "lang": "ja",
+   "name": "Same-character-different-meaning (KJ8) and shinjitai trap (KJ9)",
+   "coreType": "core.vocab.false_friend",
+   "extension": "ja.ext.kanji",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right TL word in a context that triggers the false friend",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T46"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T47",
+   "code": "T47",
+   "lang": "ja",
+   "name": "N1 mock section (timed, JLPT shape)",
+   "coreType": "core.assess.mock_section",
+   "extension": null,
+   "format": "choice",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "formatNote": "Mock-Exam mode only",
+   "skillsRaw": "R/L",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "yes",
+   "notes": "sections per 0 and 5.6",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T47"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T48",
+   "code": "T48",
+   "lang": "ja",
+   "name": "Error-bank re-test (learner's own errors)",
+   "coreType": "core.grammar.error_bank",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/S",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "cloze from own sentences",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T48"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T49",
+   "code": "T49",
+   "lang": "ja",
+   "name": "Extensive reading with one-tap capture",
+   "coreType": "core.read.extensive_capture",
+   "extension": null,
+   "format": "readOnly",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "reader with tap-to-capture; exposure",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "no",
+   "notes": "adds cards; reading log",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T49"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T50",
+   "code": "T50",
+   "lang": "ja",
+   "name": "Extensive listening episode (audio-only)",
+   "coreType": "core.listen.extensive",
+   "extension": null,
+   "format": "listenOnly",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "exposure (+ optional comprehension-rule question)",
+   "skillsRaw": "L",
+   "modality": "audio-only",
+   "session": "deep",
+   "autoGrade": "no",
+   "notes": "15-30 min; spoken checks",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8",
+     "row": "T50"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T51",
+   "code": "T51",
+   "lang": "ja",
+   "name": "Kana recognition (audio -> kana choice with near-miss glyphs; kana -> type the reading)",
+   "coreType": "core.script.recognition",
+   "extension": "ja.ext.kana",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "pack override of core default typedShort; glyph -> type the reading; audio -> glyph variant = choice with perception=true (near-miss glyphs)",
+   "skillsRaw": "L/R",
+   "modality": "screen, audio-only",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "SC-H/K nodes",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T51"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T52",
+   "code": "T52",
+   "lang": "ja",
+   "name": "Kana typing (IME, romaji or kana input)",
+   "coreType": "core.script.typing",
+   "extension": "ja.ext.kana",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "SC-IME",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T52"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T53",
+   "code": "T53",
+   "lang": "ja",
+   "name": "Special-mora dictation (long vowel, geminate, nasal)",
+   "coreType": "core.listen.dictation",
+   "extension": "ja.ext.kana",
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "PA-F3; normalisation table",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T53"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T54",
+   "code": "T54",
+   "lang": "ja",
+   "name": "Pitch-by-particle card for beginner nouns",
+   "coreType": "core.pron.prosody_card",
+   "extension": "ja.ext.pitch",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "L/S",
+   "modality": "screen, audio-only",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "simplified T07",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T54"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T55",
+   "code": "T55",
+   "lang": "ja",
+   "name": "Counter production (number + counter, audio and typed)",
+   "coreType": "core.morph.counter_number",
+   "extension": "ja.ext.counter",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/S",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "rule table 5.5",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T55"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T56",
+   "code": "T56",
+   "lang": "ja",
+   "name": "Conjugation drill (engine-driven, any form on demand)",
+   "coreType": "core.morph.conjugation_typed",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "5.3 test vectors",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T56"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T57",
+   "code": "T57",
+   "lang": "ja",
+   "name": "Particle cloze (は/が/を/に/で/へ/と/も), typed",
+   "coreType": "core.grammar.cloze",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "pri A rows",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T57"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T58",
+   "code": "T58",
+   "lang": "ja",
+   "name": "Sentence builder (typed reordering, kana or kanji)",
+   "coreType": "core.grammar.sentence_build",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": true,
+   "mockOnly": false,
+   "formatNote": "scrambled chunks shown as plain, non-tappable text; learner types the whole sentence; never mastery-eligible",
+   "skillsRaw": "W/R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T58"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T59",
+   "code": "T59",
+   "lang": "ja",
+   "name": "Transitive/intransitive pair: type the verb that fits",
+   "coreType": "core.grammar.contrast_choice",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right member in context; no options shown",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "GF230",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T59"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T60",
+   "code": "T60",
+   "lang": "ja",
+   "name": "Dialogue completion (type the reply)",
+   "coreType": "core.write.dialogue_completion",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T60"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T61",
+   "code": "T61",
+   "lang": "ja",
+   "name": "Self-introduction record (ASR + checklist)",
+   "coreType": "core.speak.prompt_response",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "spoken; LLM or self",
+   "skillsRaw": "S",
+   "modality": "audio-only",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "A1 checkpoint",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T61"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T62",
+   "code": "T62",
+   "lang": "ja",
+   "name": "Picture description (3-6 sentences)",
+   "coreType": "core.speak.picture_description",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "S/W",
+   "modality": "screen",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "uses spiral clusters",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T62"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T63",
+   "code": "T63",
+   "lang": "ja",
+   "name": "Simple notice/menu/timetable retrieval",
+   "coreType": "core.read.info_retrieval",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "find and type the information",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "W9 T33 precursor",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T63"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T64",
+   "code": "T64",
+   "lang": "ja",
+   "name": "Reading-first kanji card for hanzi-native (word-level, kana typed)",
+   "coreType": "core.script.reading_card",
+   "extension": "ja.ext.kanji",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "= KJ1 at B1-B3",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T64"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T65",
+   "code": "T65",
+   "lang": "ja",
+   "name": "Kanji component builder (kanji-new branch)",
+   "coreType": "core.script.component",
+   "extension": "ja.ext.kanji",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "type the character via IME or handwriting from a component description; nothing is assembled from tappable pieces",
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "KF prereq graph",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T65"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T66",
+   "code": "T66",
+   "lang": "ja",
+   "name": "Frontier probe item (adaptive, from sentinel/graph)",
+   "coreType": "core.assess.probe",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "production by default (ALGORITHMS §6.4); choice only for perception cells",
+   "skillsRaw": "R/L/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "section 8",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T66"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T67",
+   "code": "T67",
+   "lang": "ja",
+   "name": "Counter-sound minimal pairs (さんぼん vs さんほん, いっぷん vs いちふん)",
+   "coreType": "core.pron.minimal_pair",
+   "extension": "ja.ext.counter",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "L",
+   "modality": "audio-only, screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T67"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.T68",
+   "code": "T68",
+   "lang": "ja",
+   "name": "Spiral link-back card (compare pass 1 and pass 2 of a chain)",
+   "coreType": "core.grammar.spiral_linkback",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the earlier-pass form, then the new one, in two contexts",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "section 1.3",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§6.4",
+     "row": "T68"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.K1",
+   "code": "K1",
+   "lang": "ja",
+   "name": "Keigo verb-pair production",
+   "coreType": "core.register.rewrite",
+   "extension": "ja.ext.keigo",
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "accepted variants; LLM when enabled",
+   "skillsRaw": "",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "W9 keigo card subset",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8 (keigo card subset)",
+     "row": "K1"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.K2",
+   "code": "K2",
+   "lang": "ja",
+   "name": "Keigo transform (= T17)",
+   "coreType": "core.register.rewrite",
+   "extension": "ja.ext.keigo",
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "accepted variants; LLM when enabled",
+   "skillsRaw": "",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "W9 keigo card subset",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8 (keigo card subset)",
+     "row": "K2"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.K3",
+   "code": "K3",
+   "lang": "ja",
+   "name": "Who-is-raised / who-is-lowered: say the keigo form for the situation",
+   "coreType": "core.register.situation_choice",
+   "extension": "ja.ext.keigo",
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "pack override of core default typedSentence; say what you would say; native options shown afterwards",
+   "skillsRaw": "",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "W9 keigo card subset",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8 (keigo card subset)",
+     "row": "K3"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.K4",
+   "code": "K4",
+   "lang": "ja",
+   "name": "Email-slot cloze",
+   "coreType": "core.grammar.cloze",
+   "extension": "ja.ext.keigo",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "W9 keigo card subset",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8 (keigo card subset)",
+     "row": "K4"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.K5",
+   "code": "K5",
+   "lang": "ja",
+   "name": "Phone cloze (audio)",
+   "coreType": "core.grammar.cloze",
+   "extension": "ja.ext.keigo",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "W9 keigo card subset",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8 (keigo card subset)",
+     "row": "K5"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.K6",
+   "code": "K6",
+   "lang": "ja",
+   "name": "Double-honorific error spotting",
+   "coreType": "core.grammar.error_fix",
+   "extension": "ja.ext.keigo",
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "W9 keigo card subset",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8 (keigo card subset)",
+     "row": "K6"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.K7",
+   "code": "K7",
+   "lang": "ja",
+   "name": "Keigo role-play (= T39)",
+   "coreType": "core.speak.roleplay",
+   "extension": "ja.ext.keigo",
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "LLM",
+   "skillsRaw": "",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "W9 keigo card subset",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8 (keigo card subset)",
+     "row": "K7"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.K8",
+   "code": "K8",
+   "lang": "ja",
+   "name": "Cushion phrase: say the cushion phrase for the situation",
+   "coreType": "core.register.situation_choice",
+   "extension": "ja.ext.keigo",
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "pack override of core default typedSentence; say what you would say; native options shown afterwards",
+   "skillsRaw": "",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "W9 keigo card subset",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§8 (keigo card subset)",
+     "row": "K8"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.task.TP01",
+   "code": "TP01",
+   "lang": "ja",
+   "name": "Reading-strategy card (skim, scan, infer, predict; Quartet-style strategy list)",
+   "coreType": "core.read.strategy_card",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "comprehension rule; not eligible",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "proposed patch",
+   "optional": false,
+   "gapRef": "W11 §2 JA reading strategies",
+   "sources": [
+    {
+     "file": "W11_curriculum_benchmark.md",
+     "section": "§2"
+    }
+   ],
+   "verification": {
+    "status": "proposed",
+    "basis": "patch item added by the spine builder from the W11 gap diff; content from model knowledge; needs review"
+   }
+  },
+  {
+   "id": "ja.task.TP02",
+   "code": "TP02",
+   "lang": "ja",
+   "name": "Describe a chart or figure (presentation and lecture with data)",
+   "coreType": "core.speak.data_description",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "S/L",
+   "modality": "screen",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "proposed patch",
+   "optional": false,
+   "gapRef": "W11 §2 JA speaking/listening with graphs",
+   "sources": [
+    {
+     "file": "W11_curriculum_benchmark.md",
+     "section": "§2"
+    }
+   ],
+   "verification": {
+    "status": "proposed",
+    "basis": "patch item added by the spine builder from the W11 gap diff; content from model knowledge; needs review"
+   }
+  }
+ ]
+}

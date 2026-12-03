@@ -1,0 +1,7150 @@
+{
+ "built": "2026-12-02",
+ "fixCounts": {
+  "shared:core-format": 31,
+  "ja:teaching-field-corrected": 47,
+  "fr:teaching-field-corrected": 48,
+  "es:teaching-field-corrected": 22,
+  "ja:task-renamed": 14,
+  "ja:task-format-override": 3,
+  "ja:variant-base-added-to-prereqs": 1,
+  "ja:prereq-pass-added": 153,
+  "ja:lexicon-band-lowered": 802,
+  "fr:task-renamed": 5,
+  "fr:spiralOf-added-to-prereqs": 40,
+  "fr:difficulty-raised": 8,
+  "es:task-renamed": 6,
+  "es:spiralOf-added-to-prereqs": 5,
+  "es:variant-base-added-to-prereqs": 3
+ },
+ "fixes": [
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.script.recognition",
+   "detail": "W11 mcq -> typedShort; glyph -> type the reading; audio -> glyph variant = choice with perception=true (near-miss glyphs)"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.script.component",
+   "detail": "W11 mcq -> typedShort; type the character via IME or handwriting from a component description; nothing is assembled from tappable pieces"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.vocab.recognition",
+   "detail": "W11 mcq -> typedShort; meaning recall: TL -> gloss (R facet)"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.vocab.listening",
+   "detail": "W11 mcq -> typedShort; audio -> gloss or transcription (L facet)"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.vocab.idiom",
+   "detail": "W11 mcq -> typedSentence; complete/produce the expression in context"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.vocab.false_friend",
+   "detail": "W11 mcq -> typedShort; produce the right TL word in a context that triggers the false friend"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.morph.form_spotter",
+   "detail": "W11 mcq -> typedShort; produce the irregular form"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.grammar.contrast_choice",
+   "detail": "W11 mcq -> typedShort; produce the right member in context; no options shown"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.grammar.sentence_build",
+   "detail": "W11 mcq -> typedSentence; scrambled chunks shown as plain, non-tappable text; learner types the whole sentence; never mastery-eligible"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.grammar.spiral_linkback",
+   "detail": "W11 mcq -> typedShort; produce the earlier-pass form, then the new one, in two contexts"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.register.situation_choice",
+   "detail": "W11 mcq -> typedSentence; say what you would say; native options shown afterwards"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.pron.minimal_pair",
+   "detail": "W11 mcq -> choice (perception); perception (facet A)"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.pron.prosody_card",
+   "detail": "W11 mcq -> choice (perception); perception (facet A)"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.pron.accent_variety_id",
+   "detail": "W11 mcq -> choice (perception); perception"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.listen.quick_response",
+   "detail": "W11 mcq -> spoken; answer the audio question"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.listen.discourse_function",
+   "detail": "W11 mcq -> typedShort; comprehension rule"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.listen.pragmatic_inference",
+   "detail": "W11 mcq -> typedShort; comprehension rule"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.listen.exam_mc",
+   "detail": "W11 mcq -> choice (mockOnly); Mock-Exam mode only (ADR-0005)"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.listen.extensive",
+   "detail": "W11 mcq -> listenOnly; exposure (+ optional comprehension-rule question)"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.read.timed",
+   "detail": "W11 mcq -> typedShort; comprehension rule; timer only in Mock-Exam"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.read.info_retrieval",
+   "detail": "W11 mcq -> typedShort; find and type the information"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.read.integrated",
+   "detail": "W11 mcq -> typedSentence; comprehension rule"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.read.exam_mc",
+   "detail": "W11 mcq -> choice (mockOnly); Mock-Exam mode only (ADR-0005)"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.read.extensive_capture",
+   "detail": "W11 mcq -> readOnly; reader with tap-to-capture; exposure"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.read.strategy_card",
+   "detail": "W11 mcq -> typedShort; comprehension rule; not eligible"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.assess.probe",
+   "detail": "W11 mcq -> typedShort; production by default (ALGORITHMS §6.4); choice only for perception cells"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.assess.mock_section",
+   "detail": "W11 mcq -> choice (mockOnly); Mock-Exam mode only"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.culture.capsule",
+   "detail": "W11 mcq -> typedShort; comprehension rule (C facet)"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.culture.pragmatics_card",
+   "detail": "W11 mcq -> spoken; P facet: say what you would say; native options afterwards"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.aid.encoding",
+   "detail": "W11 mcq -> readOnly; aid shown; the normal recall task follows; no evidence"
+  },
+  {
+   "lang": "shared",
+   "fix": "core-format",
+   "item": "core.aid.mnemonic",
+   "detail": "W11 mcq -> readOnly; rescue hook shown; re-test follows; no evidence"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF012",
+   "detail": "form: D: stray N after ある (REVIEW_FABLE_CONFIRMATION §3.1) (teach_fixes.txt row 10); was: NがあるN / Nがいる"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF136",
+   "detail": "commonError: B: old text starred a correct phrase and invented *寒いだみたい (§3.1) (teach_fixes.txt row 11); was: [all] *寒いみたいな天気 ok, but *寒いだみたい"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF243",
+   "detail": "contrastNote: E: note called all three honorific (§3.1) (teach_fixes.txt row 12); was: vs てもらう/くれる: honorific versions"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.G263",
+   "detail": "glosses.de: E: 'demütig' is the wrong register word (§3.1) (teach_fixes.txt row 13); was: darf ich (demütig)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.G263",
+   "detail": "commonError: E: the common さ-insertion error was missing (§3.1) (teach_fixes.txt row 14); was: [all] overuses させていただく for actions needing no permission"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.G078",
+   "detail": "contrastNote: E: called 想像 and 夢 verbs; 夢 is a noun (§3.2) (teach_fixes.txt row 15); was: vs すら: だに follows only a few verbs (想像, 夢)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF014",
+   "detail": "form: D: stray N after すきだ (same typo as GF012) (teach_fixes.txt row 17); was: NがすきだN / ~がわかる / ~がほしい / ~ができる"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF011",
+   "detail": "commonError: A: 行くか is grammatical; starred (teach_fixes.txt row 18); was: [EN] adds か to casual plain questions where rising の/intonation is used (*行くか? sounds blunt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF015",
+   "detail": "commonError: A: *この町の緑は多い is a correct sentence (teach_fixes.txt row 19); was: [EN/DE] rewrites as possessive (*この町の緑は多い) and loses the topic frame"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF016",
+   "detail": "commonError: A: 私のもの is correct (teach_fixes.txt row 20); was: [EN] says *私のもの everywhere or omits の (*これは私です for 'mine')"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF029",
+   "detail": "commonError: B: starred the correct 行かなかった (teach_fixes.txt row 21); was: [all] *行かなかった is fine but *ありない, *来らない appear by over-regularising"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF044",
+   "detail": "commonError: B: garbled wording (teach_fixes.txt row 22); was: [all] uses の after 趣味は…です or こと with 見る/聞く perception verbs"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF046",
+   "detail": "commonError: A: 大きいものを is correct (teach_fixes.txt row 23); was: [all] *大きいものを for concrete choices where の is natural"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF053",
+   "detail": "commonError: C: not a ZH-specific error (teach_fixes.txt row 24); was: [ZH] reads 4時 as *よんじ and 9時 as *きゅうじ; 一万 grouping errors (EN/DE)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF055",
+   "detail": "commonError: A: 三階 can be read さんかい or さんがい (teach_fixes.txt row 25); was: [all] confuses 階 and 回 (*三かい for both, but 三階 = さんがい)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF078",
+   "detail": "commonError: B: *雨でも降って garbled (teach_fixes.txt row 26); was: [all] *雨でも降って / wrong form after nouns (*学生ても)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF079",
+   "detail": "commonError: B: wording unclear (teach_fixes.txt row 27); was: [EN/DE] uses わりに with a person as standard (*子どもわりに)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF088",
+   "detail": "commonError: B: '*来れば for 来る is ok' contradicted itself (teach_fixes.txt row 28); was: [all] wrong ば-form (*安いれば, *来れば for 来る is ok, *するれば)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF094",
+   "detail": "commonError: B: starred an acceptable form and called it ok (teach_fixes.txt row 29); was: [all] uses ぐらい with clock times (*三時ぐらいに is ok but ごろ is standard)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF098",
+   "detail": "commonError: A: できるだけに is grammatical in another sense (teach_fixes.txt row 30); was: [all] *できるだけに / *できるぐらい早く"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF104",
+   "detail": "commonError: B: *中国語話せる garbled (teach_fixes.txt row 31); was: [all] drops も in the second half (*中国語話せる)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF105",
+   "detail": "commonError: B: starred English (teach_fixes.txt row 32); was: [EN/DE] reads も as 'also' (*also one hour)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF117",
+   "detail": "commonError: A: 寝るほうがいい is grammatical (teach_fixes.txt row 33); was: [all] uses dictionary form for positive advice (*寝るほうがいい is softer/less natural)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF118",
+   "detail": "commonError: A: 来ないでもいい is acceptable colloquially (teach_fixes.txt row 34); was: [all] *来ないでもいい"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF121",
+   "detail": "commonError: B: starred both correct forms (teach_fixes.txt row 35); was: [all] *するべき vs すべき both fine; *守るべきじゃない vs べきではない register"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF135",
+   "detail": "commonError: B: starred the correct 降るかもしれないです (teach_fixes.txt row 36); was: [all] *降るかもしれないです fine, but *降るかもしれる"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF137",
+   "detail": "commonError: A: きれいそう is used in some contexts (teach_fixes.txt row 37); was: [all] *きれいそう for 'looks pretty' (should be きれいだ/きれいに見える); *いいそう for よさそう"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF155",
+   "detail": "commonError: A: 練習するほど上手になる is grammatical (teach_fixes.txt row 38); was: [all] *練習するほど上手 without ば; mismatched verbs"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF157",
+   "detail": "commonError: B: wording unclear (teach_fixes.txt row 39); was: [all] uses だらけ for positive abundance (*花だらけ is odd)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF175",
+   "detail": "commonError: A: 登ることがある is grammatical (teach_fixes.txt row 40); was: [ZH] uses dictionary form (*登ることがある = sometimes climb)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF177",
+   "detail": "commonError: B: needs the context to be an error (teach_fixes.txt row 41); was: [all] uses ように with volitional same-subject goals (*留学するように)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF178",
+   "detail": "commonError: A: the starred sentence was a correct direct quote (teach_fixes.txt row 42); was: [all] uses てください inside reported requests (*飲まないでくださいと言われた is direct quote)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF186",
+   "detail": "commonError: A: 本は読みます is grammatical (teach_fixes.txt row 43); was: [ZH] misses that stressed は implies contrast (*本は読みます sounds like 'but not others')"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF193",
+   "detail": "commonError: B: starred and called ok in one phrase (teach_fixes.txt row 44); was: [all] uses で for transformed materials (*米で作られる is ok-ish; から is standard)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF199",
+   "detail": "commonError: B: wording unclear (teach_fixes.txt row 45); was: [ZH] copies 比 order (*東京より大阪大きい reversed)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF207",
+   "detail": "commonError: E: 觉得 means 'think', not 'want to' (teach_fixes.txt row 46); was: [ZH] uses と思う for 'I want to' (觉得) and だ before と with nouns is dropped (*学生と思う)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF212",
+   "detail": "commonError: B: starred the correct 来るのかどうか (teach_fixes.txt row 47); was: [all] *来るのかどうか ok; *来るかないか"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF221",
+   "detail": "commonError: B: starred the correct 見よう (teach_fixes.txt row 48); was: [all] wrong volitional (*見よう for godan, *行きよう)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF230",
+   "detail": "commonError: A: ドアを開いた (ひらいた) is grammatical (teach_fixes.txt row 49); was: [ZH/EN] uses the transitive verb for natural events (*ドアを開いた)"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF238",
+   "detail": "commonError: B: starred and called ok in one phrase (teach_fixes.txt row 50); was: [ZH] restricts passive to adversity like 被; [all] *先生から褒められた is ok but に is default"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.GF247",
+   "detail": "commonError: B: starred the correct 習わせられた (teach_fixes.txt row 51); was: [all] *習わせられた fine but *習わされられた"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.G037",
+   "detail": "commonError: E: clearer (teach_fixes.txt row 52); was: [all] *反対するものなら in this sense"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.G045",
+   "detail": "commonError: B: vague (teach_fixes.txt row 53); was: [all] *さえ…なら with wrong pairing"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.G106",
+   "detail": "commonError: B: starred both correct forms (teach_fixes.txt row 54); was: [all] *するべきではない vs すべきでない both fine; uses べき with physical necessity"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.G140",
+   "detail": "commonError: B: starred the correct するまい (teach_fixes.txt row 55); was: [all] *行かまい / *するまい ok but *来まい variants confuse"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.G232",
+   "detail": "commonError: E: clearer (teach_fixes.txt row 56); was: [all] *言うばかり"
+  },
+  {
+   "lang": "ja",
+   "fix": "teaching-field-corrected",
+   "item": "ja.gram.KG-A",
+   "detail": "commonError: C: not ZH-specific (teach_fixes.txt row 57); was: [ZH] uses 尊敬語 for one's own boss to outsiders (*田中部長はいらっしゃいません)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.GR04",
+   "detail": "commonError: A: 'après manger' is established French (§3.1) (teach_fixes.txt row 60); was: [EN] uses après + infinitive present (*après manger)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.SJ02",
+   "detail": "commonError: E: *que je vas is not what learners write (§3.2) (teach_fixes.txt row 61); was: [all] regularises (*que je suis, *que je vas)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.SJ08",
+   "detail": "examplePattern: E: example was a fragment (§3.2) (teach_fixes.txt row 62); was: Après qu'il est parti…"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.SJ08",
+   "detail": "exampleTranslation: E: matches the full example (teach_fixes.txt row 63); was: After he left …"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.PR07",
+   "detail": "form: E: label described the rule the wrong way round (§3.1) (teach_fixes.txt row 64); was: Negative imperative (ne … pas before pronouns)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.PR07",
+   "detail": "exampleTranslation: E: dropped le (§3.1) (teach_fixes.txt row 65); was: Don't tell me!"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.NG08",
+   "detail": "commonError: E: *sans pas rien is not a plausible error (§3.2) (teach_fixes.txt row 66); was: *sans pas rien* (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF004",
+   "detail": "commonError: B: garbled (teach_fixes.txt row 68); was: regularising: *il va*→*il alle* is rare; typical *vous faisez*"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF007",
+   "detail": "commonError: A: starred the correct vous faites (teach_fixes.txt row 69); was: vous *disez*, *vous faites* forms (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF009",
+   "detail": "commonError: B: 'or never (cinq)' wrong (teach_fixes.txt row 70); was: [EN/DE] pronounces final consonants before consonants (*six [sis] livres) or never (cinq)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF010",
+   "detail": "commonError: A: septante is correct in BE / CH (teach_fixes.txt row 71); was: *septante* outside CH/BE; vigesimal logic (EN, DE; ZH decimal is easier)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF011",
+   "detail": "commonError: A: lowercase days are correct French (teach_fixes.txt row 72); was: dates written *3. März*-style; days lowercase (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF012",
+   "detail": "commonError: B: unclear (teach_fixes.txt row 73); was: *deux cent* + s rule; billion vs milliard (EN)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF013",
+   "detail": "commonError: B: *je viens de zu manger mixed German into French (teach_fixes.txt row 74); was: [DE] adds zu (*je viens de zu manger); [EN] uses passé composé + juste (*j'ai juste mangé) for 'just'"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF014",
+   "detail": "commonError: B: vague (teach_fixes.txt row 75); was: *il y a* vs *pour* (EN 'for')"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF024",
+   "detail": "commonError: B: *il faut zu mixed German into French (teach_fixes.txt row 76); was: *il faut zu* (DE)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF030",
+   "detail": "commonError: B: vague (teach_fixes.txt row 77); was: EN postposition; DE case instinct (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF037",
+   "detail": "commonError: A: starred the correct mapping man → on (teach_fixes.txt row 78); was: *man* mapped to *on* is right (DE ok), EN 'they/people'"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF043",
+   "detail": "commonError: B: remanger is a valid word (teach_fixes.txt row 79); was: [EN] uses re- with every verb (*rémanger is rare)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF044",
+   "detail": "commonError: A: pas rouge mais bleu is correct (teach_fixes.txt row 80); was: [EN/DE] uses mais after a negative where 'sondern/rather' is meant (*pas lui mais elle is fine, but *pas rouge mais bleu needs mais plutôt)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF045",
+   "detail": "commonError: B: *weil* is German (teach_fixes.txt row 81); was: *weil*+V-final (DE)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF047",
+   "detail": "commonError: A: 'Après, …' at the start is correct French (teach_fixes.txt row 82); was: [EN] uses après as an adverb at sentence start for 'afterwards' in writing (*Après, …) where ensuite is better"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF048",
+   "detail": "commonError: B: *pour zu mixed German into French (teach_fixes.txt row 83); was: *pour zu* (DE)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF050",
+   "detail": "commonError: B: vague (teach_fixes.txt row 84); was: Konjunktiv I habit (DE)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF057",
+   "detail": "commonError: C: 'answering oui/ja (both)' was wrong for DE (teach_fixes.txt row 85); was: answering oui/ja (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF065",
+   "detail": "commonError: B: garbled (teach_fixes.txt row 86); was: Dear→Cher; Sehr geehrte"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF071",
+   "detail": "commonError: E: no example (teach_fixes.txt row 87); was: ce before vowel (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF079",
+   "detail": "commonError: B: *next of* is English (teach_fixes.txt row 88); was: *next of* (EN)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF093",
+   "detail": "commonError: E: unclear (teach_fixes.txt row 89); was: [EN] confuses the letter names e/i and g/j; [DE] says 'e' for i"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF101",
+   "detail": "commonError: C: DE says 'Hunger haben', not 'sein' (teach_fixes.txt row 90); was: *je suis froid* (EN, DE)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FF104",
+   "detail": "commonError: B: *besoin to* is English (teach_fixes.txt row 91); was: *besoin to* (EN)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.NG09",
+   "detail": "commonError: C: same as FF057 (teach_fixes.txt row 92); was: answering oui/ja (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.PR11",
+   "detail": "commonError: A: je ne l'ai pas pu faire is accepted (clitic climbing) (teach_fixes.txt row 93); was: [all] *je ne l'ai pas pu faire"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.PS08",
+   "detail": "commonError: E: normative, not an error in speech (teach_fixes.txt row 94); was: [all] *je me rappelle de son nom (normative: se rappeler qc)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.NM04",
+   "detail": "commonError: B: garbled (teach_fixes.txt row 95); was: [EN] uses wrong prefix forms (*inpossible, *malheureux spelled with two l)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.NM06",
+   "detail": "commonError: A: starred a correct sentence (teach_fixes.txt row 96); was: [EN/DE] uses the infinitive alone as subject in long sentences (*partir tôt ne change rien is ok but le fait de is clearer)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.NM08",
+   "detail": "commonError: E: faire un débat is used colloquially (teach_fixes.txt row 97); was: [EN/DE] uses faire with every abstract noun (*faire un débat)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.CN03",
+   "detail": "commonError: B: garbled (teach_fixes.txt row 98); was: de sorte que with wrong mood; \"so … that\" mapped to *si … que* ok (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.CD06",
+   "detail": "commonError: E: clearer (teach_fixes.txt row 99); was: [EN] says *tu devrais m'avoir appelé"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.DR04",
+   "detail": "commonError: A: dire que + subjunctive is correct for commands (teach_fixes.txt row 100); was: [EN] uses que + subjunctive after dire for requests"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.MR04",
+   "detail": "commonError: A: starred the correct c'est ça dont je parle (teach_fixes.txt row 101); was: [all] *c'est ça dont je parle / *c'est de ça dont"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.AR08",
+   "detail": "commonError: E: no example (teach_fixes.txt row 102); was: *ma main* (EN)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.AJ08",
+   "detail": "commonError: A: c'est facile de comprendre ça is correct (teach_fixes.txt row 103); was: [all] *c'est facile de comprendre ça (vs facile à comprendre)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.SX05",
+   "detail": "commonError: A: Paris, la capitale de… is correct (teach_fixes.txt row 104); was: [EN] adds an article inside the apposition (*Paris, la capitale de…) where none is needed, or forgets commas"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.SX06",
+   "detail": "commonError: A: il reste à savoir is correct (teach_fixes.txt row 105); was: [all] adds il at the start (*il reste à savoir) in contexts needing the elliptic form, or misreads the subject"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.OR06",
+   "detail": "commonError: E: missing star (teach_fixes.txt row 106); was: l'haricot (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.MD01",
+   "detail": "commonError: B: garbled (teach_fixes.txt row 107); was: *il doit être* meaning \"he must\" for obligation only (both)"
+  },
+  {
+   "lang": "fr",
+   "fix": "teaching-field-corrected",
+   "item": "fr.gram.FRP02",
+   "detail": "commonError: B: starred a correct sentence (teach_fixes.txt row 108); was: [EN/DE] translates idioms literally (*il y avait un monde fou means 'crazy world')"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES035",
+   "detail": "commonError: C: German 'Hunger haben' matches 'tener hambre', so it is no DE trap (§3.1) (teach_fixes.txt row 111); was: [EN/DE] uses estar (*estoy hambre)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES009",
+   "detail": "commonError: E: missing star (teach_fixes.txt row 113); was: [EN] *más bueno for mejor; [all] más que dos (should be más de dos)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES013",
+   "detail": "commonError: A: la que aprendes is grammatical (teach_fixes.txt row 114); was: [EN/DE] uses el or la (*el mejor de esto, *la que aprendes)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES015",
+   "detail": "commonError: B: starred the correct claramente y lentamente (teach_fixes.txt row 115); was: [all] *claramente y lentamente is fine but *claromente (masculine base)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES016",
+   "detail": "commonError: A: the sentences are grammatical (teach_fixes.txt row 116); was: [EN/DE] uses subject pronouns everywhere (*yo soy, yo tengo, yo voy)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES025",
+   "detail": "commonError: B: starred and called accepted in one phrase (teach_fixes.txt row 117); was: [EN/DE] omits le (*di el libro a Juan is accepted but le is standard)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES028",
+   "detail": "commonError: A: dejé caer el vaso is grammatical (teach_fixes.txt row 118); was: [EN/DE] *dejé caer el vaso for accidents; *se me olvidé"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES046",
+   "detail": "commonError: A: estoy trabajando aquí desde 2020 is acceptable (teach_fixes.txt row 119); was: [EN] overuses progressive for habits (*estoy trabajando aquí desde 2020)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES050",
+   "detail": "commonError: A: llegó nervioso is grammatical (teach_fixes.txt row 120); was: [EN/DE] uses one verb for all (*llegó nervioso)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES054",
+   "detail": "commonError: E: clearer (teach_fixes.txt row 121); was: [all] *he comida (no agreement)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES061",
+   "detail": "commonError: B: wording (teach_fixes.txt row 122); was: [all] ignores the change (*conocí = I knew)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES075",
+   "detail": "commonError: B: *hablas without context (teach_fixes.txt row 123); was: [all] uses the same vowel (*hablas)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES084",
+   "detail": "commonError: B: starred the correct fuéramos (teach_fixes.txt row 124); was: [all] *fuéramos without accent, *que vaya after past"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES092",
+   "detail": "commonError: A: voseo forms (decime) are correct in their varieties (teach_fixes.txt row 125); was: [all] *¡veni!, *¡decime! (voseo) in Spain; *¡haga! for tú"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES114",
+   "detail": "commonError: A: dijo que está cansado is acceptable (teach_fixes.txt row 126); was: [EN/DE] keeps present after a past verb (*dijo que está cansado)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES115",
+   "detail": "commonError: A: me pidió venir is acceptable (teach_fixes.txt row 127); was: [all] *me pidió venir for a different subject"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES122",
+   "detail": "commonError: A: se dice is correct for 'man sagt' (teach_fixes.txt row 128); was: [DE] calques man as *se dice for everything"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES125",
+   "detail": "commonError: A: uno de mayo and primero de mayo are both correct (teach_fixes.txt row 129); was: [EN] uses a comma for thousands; [all] *uno de mayo vs primero"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES129",
+   "detail": "commonError: B: '*vamos with b' garbled (teach_fixes.txt row 130); was: [all] *vamos with b, *zena"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ES143",
+   "detail": "commonError: A: la médica is standard (teach_fixes.txt row 131); was: [DE/EN] uses masculine forms for women (*la presidente is accepted, *la médica debated)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ESP12",
+   "detail": "commonError: B: starred and called fine in one phrase (teach_fixes.txt row 132); was: [EN] *no sabes qué difícil es is fine, but *no sabes lo difícil es (missing que)"
+  },
+  {
+   "lang": "es",
+   "fix": "teaching-field-corrected",
+   "item": "es.gram.ESP13",
+   "detail": "commonError: A: the sentence is grammatical (teach_fixes.txt row 133); was: [all] *se vieron salir (reads as reciprocal)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T02",
+   "detail": "'Audio-to-kanji choice (KJ2)' -> 'Audio-to-kanji: type the word with the IME (homophone candidates) (KJ2)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T15",
+   "detail": "'Contrast pair choice (confused-with)' -> 'Contrast pair: type the form that fits (confused-with partner shown on reveal)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T16",
+   "detail": "'Sentence ordering with ★ blank' -> 'Sentence ordering with ★ blank, typed (N1 sentence-composition style)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T21",
+   "detail": "'Mimetic scene card' -> 'Mimetic scene card: type the mimetic that fits, then describe the scene' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T26",
+   "detail": "'Quick response (即時応答 style)' -> 'Quick response (即時応答 style): say a natural reply' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T27",
+   "detail": "'Aizuchi listening (function identification)' -> 'Aizuchi listening: type the function you heard (comprehension rule)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T44",
+   "detail": "'Connective choice / repair' -> 'Connective cloze / repair (typed)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-format-override",
+   "item": "ja.task.T51",
+   "detail": "typedShort -> choice (listed alternative or stricter format, LANGUAGE_PACK_SPEC §3.13a)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T51",
+   "detail": "'Kana recognition (audio -> kana, kana -> audio choice)' -> 'Kana recognition (audio -> kana choice with near-miss glyphs; kana -> type the reading)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T57",
+   "detail": "'Particle cloze (は/が/を/に/で/へ/と/も) with trap options' -> 'Particle cloze (は/が/を/に/で/へ/と/も), typed' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T58",
+   "detail": "'Sentence builder (word tiles, kana or kanji)' -> 'Sentence builder (typed reordering, kana or kanji)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T59",
+   "detail": "'Transitive/intransitive pair choice' -> 'Transitive/intransitive pair: type the verb that fits' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.T60",
+   "detail": "'Dialogue completion (choose or type reply)' -> 'Dialogue completion (type the reply)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-format-override",
+   "item": "ja.task.K3",
+   "detail": "typedSentence -> spoken (listed alternative or stricter format, LANGUAGE_PACK_SPEC §3.13a)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.K3",
+   "detail": "'Who-is-raised / who-is-lowered diagram choice' -> 'Who-is-raised / who-is-lowered: say the keigo form for the situation' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-format-override",
+   "item": "ja.task.K8",
+   "detail": "typedSentence -> spoken (listed alternative or stricter format, LANGUAGE_PACK_SPEC §3.13a)"
+  },
+  {
+   "lang": "ja",
+   "fix": "task-renamed",
+   "item": "ja.task.K8",
+   "detail": "'Cushion-phrase selection' -> 'Cushion phrase: say the cushion phrase for the situation' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "ja",
+   "fix": "variant-base-added-to-prereqs",
+   "item": "ja.gram.GF253",
+   "detail": "ja.gram.GF126"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G005",
+   "detail": "ja.gram.G004"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G008",
+   "detail": "ja.gram.G007"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G011",
+   "detail": "ja.gram.G010"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G014",
+   "detail": "ja.gram.G015"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G016",
+   "detail": "ja.gram.G015"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G017",
+   "detail": "ja.gram.G014"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G018",
+   "detail": "ja.gram.G006"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G021",
+   "detail": "ja.gram.G023"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G022",
+   "detail": "ja.gram.G021"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G026",
+   "detail": "ja.gram.G025"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G030",
+   "detail": "ja.gram.G020"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G034",
+   "detail": "ja.gram.G031"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G035",
+   "detail": "ja.gram.G021"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G035",
+   "detail": "ja.gram.G020"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G036",
+   "detail": "ja.gram.G025"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G033",
+   "detail": "ja.gram.G041"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G042",
+   "detail": "ja.gram.G041"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G040",
+   "detail": "ja.gram.G039"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G043",
+   "detail": "ja.gram.G039"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G046",
+   "detail": "ja.gram.G044"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G047",
+   "detail": "ja.gram.G044"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G048",
+   "detail": "ja.gram.G049"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G050",
+   "detail": "ja.gram.G044"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G051",
+   "detail": "ja.gram.G039"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G052",
+   "detail": "ja.gram.G013"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G053",
+   "detail": "ja.gram.G110"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G055",
+   "detail": "ja.gram.G054"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G056",
+   "detail": "ja.gram.G055"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G058",
+   "detail": "ja.gram.G057"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G059",
+   "detail": "ja.gram.G056"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G062",
+   "detail": "ja.gram.G061"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G063",
+   "detail": "ja.gram.G061"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G067",
+   "detail": "ja.gram.G069"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G069",
+   "detail": "ja.gram.G068"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G070",
+   "detail": "ja.gram.G068"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G071",
+   "detail": "ja.gram.G067"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G072",
+   "detail": "ja.gram.G067"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G075",
+   "detail": "ja.gram.G067"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G074",
+   "detail": "ja.gram.G073"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G077",
+   "detail": "ja.gram.G076"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G078",
+   "detail": "ja.gram.G077"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G080",
+   "detail": "ja.gram.G079"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G084",
+   "detail": "ja.gram.G083"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G085",
+   "detail": "ja.gram.G076"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G086",
+   "detail": "ja.gram.G085"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G087",
+   "detail": "ja.gram.G086"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G089",
+   "detail": "ja.gram.G076"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G219",
+   "detail": "ja.gram.G088"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G090",
+   "detail": "ja.gram.G091"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G093",
+   "detail": "ja.gram.G092"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G095",
+   "detail": "ja.gram.G094"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G096",
+   "detail": "ja.gram.G094"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G097",
+   "detail": "ja.gram.G092"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G099",
+   "detail": "ja.gram.G092"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G100",
+   "detail": "ja.gram.G101"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G103",
+   "detail": "ja.gram.G100"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G104",
+   "detail": "ja.gram.G100"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G107",
+   "detail": "ja.gram.G106"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G108",
+   "detail": "ja.gram.G106"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G111",
+   "detail": "ja.gram.G110"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G112",
+   "detail": "ja.gram.G111"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G113",
+   "detail": "ja.gram.G107"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G115",
+   "detail": "ja.gram.G114"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G116",
+   "detail": "ja.gram.G114"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G117",
+   "detail": "ja.gram.G116"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G118",
+   "detail": "ja.gram.G117"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G119",
+   "detail": "ja.gram.G116"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G120",
+   "detail": "ja.gram.G114"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G122",
+   "detail": "ja.gram.G121"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G123",
+   "detail": "ja.gram.G114"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G124",
+   "detail": "ja.gram.G115"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G125",
+   "detail": "ja.gram.G115"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G126",
+   "detail": "ja.gram.G116"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G127",
+   "detail": "ja.gram.G126"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G128",
+   "detail": "ja.gram.G111"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G129",
+   "detail": "ja.gram.G110"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G130",
+   "detail": "ja.gram.G108"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G132",
+   "detail": "ja.gram.G131"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G133",
+   "detail": "ja.gram.G131"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G138",
+   "detail": "ja.gram.G139"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G143",
+   "detail": "ja.gram.G139"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G145",
+   "detail": "ja.gram.G144"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G146",
+   "detail": "ja.gram.G145"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G147",
+   "detail": "ja.gram.G144"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G148",
+   "detail": "ja.gram.G149"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G150",
+   "detail": "ja.gram.G149"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G151",
+   "detail": "ja.gram.G146"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G155",
+   "detail": "ja.gram.G156"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G157",
+   "detail": "ja.gram.G154"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G158",
+   "detail": "ja.gram.G161"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G159",
+   "detail": "ja.gram.G158"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G160",
+   "detail": "ja.gram.G161"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G163",
+   "detail": "ja.gram.G162"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G164",
+   "detail": "ja.gram.G162"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G165",
+   "detail": "ja.gram.G161"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G166",
+   "detail": "ja.gram.G161"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G167",
+   "detail": "ja.gram.G161"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G170",
+   "detail": "ja.gram.G169"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G032",
+   "detail": "ja.gram.G165"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G173",
+   "detail": "ja.gram.G172"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G175",
+   "detail": "ja.gram.G174"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G176",
+   "detail": "ja.gram.G172"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G178",
+   "detail": "ja.gram.G177"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G179",
+   "detail": "ja.gram.G177"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G180",
+   "detail": "ja.gram.G173"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G181",
+   "detail": "ja.gram.G060"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G183",
+   "detail": "ja.gram.G184"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G188",
+   "detail": "ja.gram.G185"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G190",
+   "detail": "ja.gram.G189"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G192",
+   "detail": "ja.gram.G189"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G193",
+   "detail": "ja.gram.G194"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G196",
+   "detail": "ja.gram.G193"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G199",
+   "detail": "ja.gram.G198"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G200",
+   "detail": "ja.gram.G198"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G201",
+   "detail": "ja.gram.G202"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G205",
+   "detail": "ja.gram.G203"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G207",
+   "detail": "ja.gram.G206"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G209",
+   "detail": "ja.gram.G208"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G211",
+   "detail": "ja.gram.G199"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G213",
+   "detail": "ja.gram.G209"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G213",
+   "detail": "ja.gram.G048"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G214",
+   "detail": "ja.gram.G215"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G217",
+   "detail": "ja.gram.G218"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G222",
+   "detail": "ja.gram.G221"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G225",
+   "detail": "ja.gram.G224"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G226",
+   "detail": "ja.gram.G224"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G228",
+   "detail": "ja.gram.G227"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G229",
+   "detail": "ja.gram.G230"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G231",
+   "detail": "ja.gram.G230"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G233",
+   "detail": "ja.gram.G232"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G235",
+   "detail": "ja.gram.G234"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G237",
+   "detail": "ja.gram.G236"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G239",
+   "detail": "ja.gram.G238"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G240",
+   "detail": "ja.gram.G236"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G241",
+   "detail": "ja.gram.G236"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G242",
+   "detail": "ja.gram.G236"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G243",
+   "detail": "ja.gram.G236"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G244",
+   "detail": "ja.gram.G052"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G245",
+   "detail": "ja.gram.G236"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G246",
+   "detail": "ja.gram.G236"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G248",
+   "detail": "ja.gram.G247"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G251",
+   "detail": "ja.gram.G250"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G252",
+   "detail": "ja.gram.G250"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G253",
+   "detail": "ja.gram.G137"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G256",
+   "detail": "ja.gram.G250"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G257",
+   "detail": "ja.gram.G250"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G261",
+   "detail": "ja.gram.G254"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G261",
+   "detail": "ja.gram.G132"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G263",
+   "detail": "ja.gram.G262"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G266",
+   "detail": "ja.gram.G265"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G273",
+   "detail": "ja.gram.G272"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G279",
+   "detail": "ja.gram.G278"
+  },
+  {
+   "lang": "ja",
+   "fix": "prereq-pass-added",
+   "item": "ja.gram.G282",
+   "detail": "ja.gram.G278"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.取引",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.契約",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.条件",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.価格",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.値上げ",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.交渉",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.支払い",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.在庫",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.依頼",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.問い合わせ",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.回答",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.予算",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.費用",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.削減",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.利益",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.売上",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.赤字",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見通し",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.需要",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.供給",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.市場",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.担当",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.担当者",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.責任者",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.業務",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.業績",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.実績",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.評価",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.検討",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.提案",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.合意",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.更新",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.保証",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.損害",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.苦情",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.対応",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.期限",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.延期",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.変更",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.修正",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.確定",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.仮",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.正式",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.物流",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.輸送",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.配送",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.送料",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.倉庫",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.荷物",
+   "detail": "B06 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.税関",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.関税",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.輸入",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.輸出",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.到着",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.数量",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.重量",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.容量",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.単位",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.交換",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.生産",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.製造",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.工程",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.工場",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.製品",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.原料",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.原材料",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.資材",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.部品",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.量産",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.稼働",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.設備",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.装置",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.機械",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.自動化",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.効率",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.効率化",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.改善",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.廃棄",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.計画",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.予定表",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.日程",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.人手不足",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.委託",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.賞味期限",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.消費期限",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.品質",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.品質管理",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.検査",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.規格",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.仕様",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.基準",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.不良品",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.不具合",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.原因",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.報告書",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.記録",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.証明書",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.分析",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.成分",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.表示",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.原産地",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.監査",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.認証",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.衛生",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.微生物",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.抹茶",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.産地",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.生産者",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.農家",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.収穫",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.粉末",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.風味",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.香り",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.苦味",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.鮮度",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.酸化",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.湿気",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.冷蔵",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.冷凍",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.常温",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.食品",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.飲料",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.添加物",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.栄養",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.カフェイン",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.小売",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.販売店",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.棚",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.打ち合わせ",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.会議",
+   "detail": "B06 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.資料",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.書類",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.報告",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.連絡",
+   "detail": "B06 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.相談",
+   "detail": "B06 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.共有",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.確認",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.承知",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.申し訳",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ご迷惑",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.念のため",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.出張",
+   "detail": "B06 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.研修",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.人事",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.上司",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.部下",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.同僚",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.署名",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.添付",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.返信",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.日時",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.都合",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.調整",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.課題",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.対策",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.方針",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.目標",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.景気",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.不況",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.物価",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.インフレ",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.円安",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.円高",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.為替",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.為替レート",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.金利",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.株価",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.株式",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.投資",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.資金",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.資本",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.借金",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.決算",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.収益",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.損失",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.税金",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.消費税",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.所得",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.賃金",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.給料",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.雇用",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.失業",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.企業",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.中小企業",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.経営",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.経営者",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.戦略",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.競争",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.独占",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.貿易",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.輸入品",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.進出",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.撤退",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.合併",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.買収",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.倒産",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.景気回復",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.成長率",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.指標",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.統計",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.割合",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.比率",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.増加",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.減少",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.急増",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.政府",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.首相",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.内閣",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.与党",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.野党",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.国会",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.選挙",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.投票",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.法案",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.可決",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.政策",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.制度",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.改正",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.規制",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.条例",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.法律",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.違反",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.罰金",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.裁判",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.訴訟",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.判決",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.容疑者",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.逮捕",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.事件",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.事故",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.災害",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.被害",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.被災地",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.避難",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.救助",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.復興",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.声明",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.会見",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.発表",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.報道",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.世論",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.調査",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.外交",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.条約",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.首脳",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.紛争",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.抗議",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.支持",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.反発",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.批判",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.責任",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.辞任",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.権利",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.義務",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.自治体",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.行政",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.手続き",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.申請",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.許可",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.届け出",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.少子化",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.高齢化",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.格差",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.貧困",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.福祉",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.年金",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.介護",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.育児",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.共働き",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.在宅勤務",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.多様性",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.差別",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.偏見",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.人権",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.地域",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.環境",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.温暖化",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.気候変動",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.排出",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.二酸化炭素",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.省エネ",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.資源",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.廃棄物",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.リサイクル",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.プラスチック",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.汚染",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.保護",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.医療",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.診断",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.治療",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.予防",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.症状",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.副作用",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.感染",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.免疫",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.健康診断",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.体調",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.睡眠",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.運動不足",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.生活習慣",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.アレルギー",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.食生活",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.仮説",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.検証",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.実験",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.研究",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.開発",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.人工知能",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.普及",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.導入",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.運用",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.仕組み",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.データ",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.個人情報",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.設定",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.入力",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.出力",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.保存",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.削除",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.障害",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.復旧",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.端末",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.通信",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.回線",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.画面",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.操作",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.観点",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.視点",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.要素",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.前提",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.根拠",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.主張",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見解",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.反論",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.議論",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.結論",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.傾向",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.現象",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.現状",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.状況",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.段階",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.過程",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.背景",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.意義",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.価値",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.価値観",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.本質",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.特徴",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.性質",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.規模",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.範囲",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.限界",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.水準",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.程度",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.比較",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.矛盾",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.対立",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.妥協",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.具体的",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.客観的",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.主観的",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.合理的",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.論理的",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.適切",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.曖昧",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.明確",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.深刻",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.微妙",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.大幅",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.若干",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.相当",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.極めて",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.依然",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.一層",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.次第に",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.徐々に",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.推測",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.想定",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.予測",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.把握",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.認識",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.意識",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.配慮",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.考慮",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.重視",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.無視",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.尊重",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.貢献",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.影響",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.効果",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.成果",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.利点",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.欠点",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.長所",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.短所",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.危機",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.取り組み",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.措置",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.試み",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.工夫",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.挑戦",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.努力",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.継続",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.維持",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.確保",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.促進",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.強化",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.拡大",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.縮小",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.実施",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.実現",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.達成",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.中断",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.廃止",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見直し",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.発展",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.是非",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.遵守",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.当事者",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.関係者",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.趣旨",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.概要",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.詳細",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.大半",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.過半数",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.いずれ",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.なお",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.及び",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.もしくは",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.したがって",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.一方",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ただし",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.にもかかわらず",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見極める",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見落とす",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見逃す",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見合わせる",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見込む",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.取り組む",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.取り扱う",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.取り寄せる",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.取り消す",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.取り入れる",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.取り替える",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.取り決める",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.引き受ける",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.引き上げる",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.引き下げる",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.引き渡す",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.差し控える",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.申し込む",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.申し出る",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.問い合わせる",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.打ち切る",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.打ち明ける",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.繰り返す",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.繰り越す",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.持ち込む",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.持ち越す",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.乗り越える",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.立ち上げる",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.立て替える",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.割り当てる",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.組み込む",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.組み立てる",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.仕分ける",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.絞り込む",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.食い違う",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.行き詰まる",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.追いつく",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.踏まえる",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見なす",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.備える",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.整える",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.携わる",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.省く",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.促す",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.妨げる",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.損なう",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.怠る",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.滞る",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.伴う",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.及ぶ",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.至る",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.基づく",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.異なる",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.占める",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.定める",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.設ける",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.図る",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.努める",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.務める",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.勤める",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.挑む",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.誇る",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.悟る",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.甘える",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.戸惑う",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ためらう",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.こだわる",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.はかどる",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ずれ込む",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ばらつく",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.穏やか",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.慎重",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.余計",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.面倒",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.気軽",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.勝手",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.無駄",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.あいにく",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.かえって",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.すでに",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.せめて",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.とりあえず",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.なるべく",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.むしろ",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ようやく",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.わざわざ",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.わずか",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.とっくに",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.気まずい",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.照れる",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.むなしい",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.悔しい",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.惜しい",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.切ない",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.懐かしい",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.羨ましい",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.恨む",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.憧れる",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.焦る",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.怯える",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.腹が立つ",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.気が利く",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.気を遣う",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.気配り",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.思いやり",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.遠慮",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.謙虚",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.誠実",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.頑固",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.生意気",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.臆病",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.短気",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.内気",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.陽気",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.機嫌",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.世話",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.邪魔",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.苦手",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.得意",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.信頼",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.絆",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.付き合い",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.人間関係",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.本音",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.建前",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.きらきら",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ふらふら",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぐっすり",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぼんやり",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぺこぺこ",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ほっと",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ふわふわ",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.どきどき",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.わくわく",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.いらいら",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.すっきり",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.うんざり",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.がっかり",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.くよくよ",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.そわそわ",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.はらはら",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.のんびり",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ゆったり",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぶらぶら",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.うろうろ",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ふらっと",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ばたばた",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ばらばら",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.さっと",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぱっと",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぐんぐん",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.だらだら",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぺらぺら",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぶつぶつ",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.にこにこ",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.にやにや",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.すっかり",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ちゃんと",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.きちんと",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.しっかり",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.はっきり",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぴったり",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぎりぎり",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぎっしり",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.そっくり",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.たっぷり",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ごちゃごちゃ",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.めちゃくちゃ",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ぼろぼろ",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.きっぱり",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.こっそり",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.じっくり",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.うっかり",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.さっぱり",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.エビデンス",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.コンプライアンス",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.リソース",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.キャパ",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.フィードバック",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.サステナブル",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ダイバーシティ",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.インフラ",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ニーズ",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ターゲット",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.リスケ",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.アポ",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.プライオリティ",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.メリット",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.デメリット",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.タスク",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.スケジュール",
+   "detail": "B09 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ノルマ",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.サンプル",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ラベル",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.パッケージ",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ブランド",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.マーケティング",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.プロモーション",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.キャンペーン",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.シェア",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.コスト",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.リスク",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.トラブル",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.マンション",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.コンセント",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.サービス",
+   "detail": "B09 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.テンション",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.スマート",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ナイーブ",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.リフォーム",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.リストラ",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ノートパソコン",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ペットボトル",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.サラリーマン",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ワンパターン",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.アルバイト",
+   "detail": "B09 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.エネルギー",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.テーマ",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.カルテ",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ゼミ",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.リュック",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.イデオロギー",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ワクチン",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ホルモン",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.レントゲン",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.勉強",
+   "detail": "B08 -> B01 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.手紙",
+   "detail": "B08 -> B01 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.大丈夫",
+   "detail": "B08 -> B01 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.新聞",
+   "detail": "B08 -> B01 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.迷惑",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.愛人",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.汽車",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.経理",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.無理",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.留守",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.丈夫",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.怪我",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.約束",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.結構",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.質問",
+   "detail": "B08 -> B01 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.人間",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.大家",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.野菜",
+   "detail": "B08 -> B01 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.看病",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.熱心",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.出世",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.喧嘩",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.大変",
+   "detail": "B08 -> B01 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.結局",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.全然",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.平気",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.反省",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.用意",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.運転",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.大事",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.工事",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.調子",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.丁寧",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.感心",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.立派",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.老舗",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.受付",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.立場",
+   "detail": "B08 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.場合",
+   "detail": "B08 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.お世話になっております",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.お手数をおかけします",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.お忙しいところ",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.恐れ入りますが",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ご確認ください",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.よろしくお願いいたします",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ご無沙汰しております",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.お先に失礼します",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.お疲れ様です",
+   "detail": "B07 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.承知いたしました",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.かしこまりました",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.差し支えなければ",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.とんでもないです",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.手間",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.手が空く",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.手に入れる",
+   "detail": "B07 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.目を通す",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.目安",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.責任を負う",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.注文を受ける",
+   "detail": "B07 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.期限を守る",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.信用を失う",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.成果を上げる",
+   "detail": "B07 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.提携",
+   "detail": "B10 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.相変わらず",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.言い訳",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.居眠り",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.受け入れる",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.大げさ",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.片付ける",
+   "detail": "B06 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.勘違い",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.仕方",
+   "detail": "B06 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.締め切り",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.素直",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.節約",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.頼り",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.悩み",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.寝坊",
+   "detail": "B06 -> B02 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.励ます",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.はまる",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.張り切る",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.控える",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.雰囲気",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.振り返る",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.本気",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.目立つ",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.役立つ",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.油断",
+   "detail": "B06 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.余裕",
+   "detail": "B06 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.繰り上げ",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.見直す",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.差額",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.保留",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.回収",
+   "detail": "B08 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.放射性物質",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.変色",
+   "detail": "B08 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.劣化",
+   "detail": "B08 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.簡潔",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.基盤",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.拠点",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.極端",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.経路",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.厳格",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.錯覚",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.示唆",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.指摘",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.柔軟性",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.熟練",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.循環",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.衝突",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.推進",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.是非とも",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.摂取",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.選択肢",
+   "detail": "B09 -> B04 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.蓄積",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.着実",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.停滞",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.適応",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.統合",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.匿名",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.突破",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.配分",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.破綻",
+   "detail": "B09 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.反映",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.頻繁",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.不備",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.変動",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.無償",
+   "detail": "B09 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.要請",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.流通",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.了解",
+   "detail": "B09 -> B03 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.連携",
+   "detail": "B09 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.いたわる",
+   "detail": "B10 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.うつむく",
+   "detail": "B10 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.かばう",
+   "detail": "B10 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.くつろぐ",
+   "detail": "B10 -> B05 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.しくじる",
+   "detail": "B10 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.そらす",
+   "detail": "B10 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.たどる",
+   "detail": "B10 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.なだめる",
+   "detail": "B10 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.もたらす",
+   "detail": "B10 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ささやか",
+   "detail": "B10 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ひたすら",
+   "detail": "B10 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.おおやけ",
+   "detail": "B10 -> B07 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "ja",
+   "fix": "lexicon-band-lowered",
+   "item": "ja.lexeme.ゆとり",
+   "detail": "B10 -> B06 (build/data/ja_band_fix.txt)"
+  },
+  {
+   "lang": "fr",
+   "fix": "task-renamed",
+   "item": "fr.task.T01",
+   "detail": "'Gender-with-article card (hear/see noun, choose le/la/un/une; type article+noun)' -> 'Gender-with-article card (hear/see noun; type article + noun)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "fr",
+   "fix": "task-renamed",
+   "item": "fr.task.T05",
+   "detail": "'Subjonctif trigger cloze (choose/produce form)' -> 'Subjonctif trigger cloze (type the form)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "fr",
+   "fix": "task-renamed",
+   "item": "fr.task.T06",
+   "detail": "'Mood choice: indicatif vs subjonctif vs infinitif' -> 'Mood choice: type the verb in indicatif, subjonctif or infinitif' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "fr",
+   "fix": "task-renamed",
+   "item": "fr.task.T07",
+   "detail": "'Faux-ami trap card (reject the L1-calque option)' -> 'Faux-ami trap card (produce the right word in a context that triggers the faux ami)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "fr",
+   "fix": "task-renamed",
+   "item": "fr.task.T10",
+   "detail": "'Connector cloze (pick the relation-appropriate connector)' -> 'Connector cloze (type the relation-appropriate connector)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.FF023",
+   "detail": "fr.gram.FF021"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.FF036",
+   "detail": "fr.gram.FF035"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.FF049",
+   "detail": "fr.gram.FF047"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.FF062",
+   "detail": "fr.gram.FF061"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.FF065",
+   "detail": "fr.gram.FF061"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.PT06",
+   "detail": "fr.gram.PT04"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.FU03",
+   "detail": "fr.gram.FF049"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.SJ03",
+   "detail": "fr.gram.FF025"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.SJ05",
+   "detail": "fr.gram.SJ04"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.SJ11",
+   "detail": "fr.gram.SJ05"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.CD04",
+   "detail": "fr.gram.CD03"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.CD10",
+   "detail": "fr.gram.CD02"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.PR06",
+   "detail": "fr.gram.FF033"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.PR07",
+   "detail": "fr.gram.PR06"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.PR18",
+   "detail": "fr.gram.FF053"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.RL06",
+   "detail": "fr.gram.FF035"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.RL08",
+   "detail": "fr.gram.RL01"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.PS04",
+   "detail": "fr.gram.FF058"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.CN03",
+   "detail": "fr.gram.FF046"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.CN05",
+   "detail": "fr.gram.FF044"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.CN07",
+   "detail": "fr.gram.FF048"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.CN08",
+   "detail": "fr.gram.FF047"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.CN09",
+   "detail": "fr.gram.FF049"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.CN11",
+   "detail": "fr.gram.FF047"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.CN12",
+   "detail": "fr.gram.CN08"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.MR07",
+   "detail": "fr.gram.MR03"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.GR01",
+   "detail": "fr.gram.FF060"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.RG02",
+   "detail": "fr.gram.FF063"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.RG06",
+   "detail": "fr.gram.FF063"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.RG08",
+   "detail": "fr.gram.FF062"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.AR04",
+   "detail": "fr.gram.FF074"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.AJ01",
+   "detail": "fr.gram.FF082"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.AJ03",
+   "detail": "fr.gram.FF086"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.AJ07",
+   "detail": "fr.gram.AJ04"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.AJ08",
+   "detail": "fr.gram.FF058"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.OR04",
+   "detail": "fr.gram.FF095"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.MD01",
+   "detail": "fr.gram.FF099"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.MD03",
+   "detail": "fr.gram.MD01"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.MD04",
+   "detail": "fr.gram.MD02"
+  },
+  {
+   "lang": "fr",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "fr.gram.MD06",
+   "detail": "fr.gram.FF014"
+  },
+  {
+   "lang": "fr",
+   "fix": "difficulty-raised",
+   "item": "fr.gram.FF036",
+   "detail": "31 -> 32 (max prereq)"
+  },
+  {
+   "lang": "fr",
+   "fix": "difficulty-raised",
+   "item": "fr.gram.FF050",
+   "detail": "30 -> 32 (max prereq)"
+  },
+  {
+   "lang": "fr",
+   "fix": "difficulty-raised",
+   "item": "fr.gram.FF052",
+   "detail": "10 -> 11 (max prereq)"
+  },
+  {
+   "lang": "fr",
+   "fix": "difficulty-raised",
+   "item": "fr.gram.FF055",
+   "detail": "16 -> 20 (max prereq)"
+  },
+  {
+   "lang": "fr",
+   "fix": "difficulty-raised",
+   "item": "fr.gram.FF063",
+   "detail": "26 -> 27 (max prereq)"
+  },
+  {
+   "lang": "fr",
+   "fix": "difficulty-raised",
+   "item": "fr.gram.FF099",
+   "detail": "16 -> 17 (max prereq)"
+  },
+  {
+   "lang": "fr",
+   "fix": "difficulty-raised",
+   "item": "fr.gram.FF100",
+   "detail": "15 -> 18 (max prereq)"
+  },
+  {
+   "lang": "fr",
+   "fix": "difficulty-raised",
+   "item": "fr.gram.FF103",
+   "detail": "28 -> 30 (max prereq)"
+  },
+  {
+   "lang": "es",
+   "fix": "task-renamed",
+   "item": "es.task.ST04",
+   "detail": "'Stem-change/irregular spotter (pick correct form)' -> 'Stem-change/irregular spotter (type the correct form)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "es",
+   "fix": "task-renamed",
+   "item": "es.task.ST07",
+   "detail": "'Perfecto vs indefinido (Spain rule: time marker → choose)' -> 'Perfecto vs indefinido: type the form the time marker requires (LatAm toggle)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "es",
+   "fix": "task-renamed",
+   "item": "es.task.ST09",
+   "detail": "'Subjunctive trigger: choose mood' -> 'Subjunctive trigger: type the verb in the right mood' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "es",
+   "fix": "task-renamed",
+   "item": "es.task.ST11",
+   "detail": "'cuando + subj/ind decision (EN/DE present-for-future trap)' -> 'cuando + subj/ind: type the verb (EN/DE present-for-future trap)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "es",
+   "fix": "task-renamed",
+   "item": "es.task.ST13",
+   "detail": "'Leísmo/leísmo-accept (accept le for masculine DO, reject laísmo)' -> 'Leísmo norm: type the object pronoun (le accepted for masculine DO, laísmo rejected)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "es",
+   "fix": "task-renamed",
+   "item": "es.task.ST18",
+   "detail": "'OPTIONAL FR↔ES contrast card (module off by default, 2.7)' -> 'OPTIONAL FR<->ES contrast card: type the Spanish form (module off by default, 2.7)' (F-06: no choice or tiles outside perception)"
+  },
+  {
+   "lang": "es",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "es.gram.ES086",
+   "detail": "es.gram.ES078"
+  },
+  {
+   "lang": "es",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "es.gram.ES087",
+   "detail": "es.gram.ES086"
+  },
+  {
+   "lang": "es",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "es.gram.ES107",
+   "detail": "es.gram.ES106"
+  },
+  {
+   "lang": "es",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "es.gram.ES121",
+   "detail": "es.gram.ES027"
+  },
+  {
+   "lang": "es",
+   "fix": "spiralOf-added-to-prereqs",
+   "item": "es.gram.ESP11",
+   "detail": "es.gram.ES045"
+  },
+  {
+   "lang": "es",
+   "fix": "variant-base-added-to-prereqs",
+   "item": "es.gram.ES138",
+   "detail": "es.gram.ES102"
+  },
+  {
+   "lang": "es",
+   "fix": "variant-base-added-to-prereqs",
+   "item": "es.gram.ES136",
+   "detail": "es.gram.ES069"
+  },
+  {
+   "lang": "es",
+   "fix": "variant-base-added-to-prereqs",
+   "item": "es.gram.ES135",
+   "detail": "es.gram.ES118"
+  }
+ ]
+}

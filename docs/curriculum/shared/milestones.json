@@ -1,0 +1,461 @@
+{
+ "id": "shared.milestones",
+ "version": "1.0",
+ "built": "2026-12-02",
+ "scale": {
+  "min": 0,
+  "max": 100,
+  "integer": true
+ },
+ "bands": [
+  {
+   "label": "Pre-A1",
+   "from": 0,
+   "to": 7,
+   "reserved": false
+  },
+  {
+   "label": "A1",
+   "from": 8,
+   "to": 24,
+   "reserved": false
+  },
+  {
+   "label": "A2",
+   "from": 25,
+   "to": 36,
+   "reserved": false
+  },
+  {
+   "label": "A2+",
+   "from": 37,
+   "to": 44,
+   "reserved": false
+  },
+  {
+   "label": "B1",
+   "from": 45,
+   "to": 55,
+   "reserved": false
+  },
+  {
+   "label": "B1+",
+   "from": 56,
+   "to": 62,
+   "reserved": false
+  },
+  {
+   "label": "B2",
+   "from": 63,
+   "to": 73,
+   "reserved": false
+  },
+  {
+   "label": "B2+",
+   "from": 74,
+   "to": 80,
+   "reserved": false
+  },
+  {
+   "label": "C1",
+   "from": 81,
+   "to": 97,
+   "reserved": false
+  },
+  {
+   "label": "C2",
+   "from": 98,
+   "to": 100,
+   "reserved": true
+  }
+ ],
+ "mainMilestones": [
+  {
+   "label": "Pre-A1",
+   "point": 7,
+   "meaning": "attainment (upper bound of the band)"
+  },
+  {
+   "label": "A1",
+   "point": 24,
+   "meaning": "attainment (upper bound of the band)"
+  },
+  {
+   "label": "A2",
+   "point": 44,
+   "meaning": "attainment (upper bound of the band)"
+  },
+  {
+   "label": "B1",
+   "point": 62,
+   "meaning": "attainment (upper bound of the band)"
+  },
+  {
+   "label": "B2",
+   "point": 80,
+   "meaning": "attainment (upper bound of the band)"
+  },
+  {
+   "label": "C1",
+   "point": 97,
+   "meaning": "attainment (upper bound of the band)"
+  }
+ ],
+ "continuityBands": [
+  {
+   "label": "A1",
+   "from": 0,
+   "to": 24
+  },
+  {
+   "label": "A2",
+   "from": 25,
+   "to": 44
+  },
+  {
+   "label": "B1",
+   "from": 45,
+   "to": 62
+  },
+  {
+   "label": "B2",
+   "from": 63,
+   "to": 80
+  },
+  {
+   "label": "C1",
+   "from": 81,
+   "to": 97
+  }
+ ],
+ "checkpointRule": "a checkpoint for label X sits at the upper bound of X's (sub)band; in ladders without plus rows the main band is meant",
+ "frameworks": [
+  {
+   "id": "JLPT",
+   "langs": [
+    "ja"
+   ],
+   "labels": [
+    {
+     "code": "N5",
+     "point": 24,
+     "cefr": "A1",
+     "cefrRange": [
+      "A1"
+     ]
+    },
+    {
+     "code": "N4",
+     "point": 44,
+     "cefr": "A2",
+     "cefrRange": [
+      "A2"
+     ]
+    },
+    {
+     "code": "N3",
+     "point": 62,
+     "cefr": "A2–B1",
+     "cefrRange": [
+      "A2",
+      "B1"
+     ]
+    },
+    {
+     "code": "N2",
+     "point": 80,
+     "cefr": "B1–B2",
+     "cefrRange": [
+      "B1",
+      "B2"
+     ]
+    },
+    {
+     "code": "N1",
+     "point": 97,
+     "cefr": "B2–C1",
+     "cefrRange": [
+      "B2",
+      "C1"
+     ]
+    }
+   ],
+   "receptionOnly": true,
+   "confidence": "approximate",
+   "note": "point = content-completion point of community lists on the shared scale; cefr/cefrRange = the official JPF score-based range (N3 A2–B1, N2 B1–B2, N1 B2–C1); JLPT tests reception only (CHANGES_AFTER_REVIEW §3.3)"
+  },
+  {
+   "id": "DELF_DALF",
+   "langs": [
+    "fr"
+   ],
+   "labels": [
+    {
+     "code": "A1",
+     "point": 24,
+     "cefr": "A1"
+    },
+    {
+     "code": "A2",
+     "point": 44,
+     "cefr": "A2"
+    },
+    {
+     "code": "B1",
+     "point": 62,
+     "cefr": "B1"
+    },
+    {
+     "code": "B2",
+     "point": 80,
+     "cefr": "B2"
+    },
+    {
+     "code": "C1",
+     "point": 97,
+     "cefr": "C1"
+    }
+   ],
+   "confidence": "official-alignment",
+   "note": "CEFR-designed exams; DALF C1 for C1"
+  },
+  {
+   "id": "DELE",
+   "langs": [
+    "es"
+   ],
+   "labels": [
+    {
+     "code": "A1",
+     "point": 24,
+     "cefr": "A1"
+    },
+    {
+     "code": "A2",
+     "point": 44,
+     "cefr": "A2"
+    },
+    {
+     "code": "B1",
+     "point": 62,
+     "cefr": "B1"
+    },
+    {
+     "code": "B2",
+     "point": 80,
+     "cefr": "B2"
+    },
+    {
+     "code": "C1",
+     "point": 97,
+     "cefr": "C1"
+    }
+   ],
+   "confidence": "official-alignment",
+   "note": "CEFR-labelled exams (W17 §1.2, partly unverified)"
+  },
+  {
+   "id": "ACTFL",
+   "langs": [
+    "ja",
+    "fr",
+    "es"
+   ],
+   "labels": [
+    {
+     "code": "Novice High",
+     "point": 24
+    },
+    {
+     "code": "Intermediate Low",
+     "point": 36
+    },
+    {
+     "code": "Intermediate Mid",
+     "point": 44
+    },
+    {
+     "code": "Intermediate High",
+     "point": 55
+    },
+    {
+     "code": "Advanced Low",
+     "point": 62
+    },
+    {
+     "code": "Advanced Mid",
+     "point": 73
+    },
+    {
+     "code": "Advanced High",
+     "point": 80
+    },
+    {
+     "code": "Superior",
+     "point": 97
+    }
+   ],
+   "confidence": "informal",
+   "note": "W17 A.1 crosswalk placed on unified sub-band upper bounds; unverified"
+  }
+ ],
+ "sourceTransforms": {
+  "W15": {
+   "knots": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "note": "identity: W15 boundaries 24/44/62 already are the unified A1/A2/B1 attainment points"
+  },
+  "W9-derived": {
+   "knots": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "note": "W9 had no d; computed directly on the unified scale with the W15 1.1 rule 3 (N2 62-78, N1 80-97)"
+  },
+  "W16": {
+   "knots": [
+    [
+     0,
+     0
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     24,
+     24
+    ],
+    [
+     38,
+     37
+    ],
+    [
+     44,
+     45
+    ],
+    [
+     55,
+     56
+    ],
+    [
+     62,
+     63
+    ],
+    [
+     75,
+     74
+    ],
+    [
+     85,
+     81
+    ],
+    [
+     97,
+     97
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "note": "W16 entry points (A2+ 38, B1 45 incl. its 44 'B1' items, B1+ 55, B2 62, B2+ 75, C1 85) moved onto unified entries (37, 45, 56, 63, 74, 81); B2/B2+ compressed from 62-85 to 63-81"
+  },
+  "W17": {
+   "knots": [
+    [
+     0,
+     0
+    ],
+    [
+     2.5,
+     7.5
+    ],
+    [
+     17.5,
+     24.5
+    ],
+    [
+     29,
+     36.5
+    ],
+    [
+     37.5,
+     44.5
+    ],
+    [
+     46.5,
+     55.5
+    ],
+    [
+     55.5,
+     62.5
+    ],
+    [
+     65,
+     73.5
+    ],
+    [
+     75,
+     80.5
+    ],
+    [
+     90,
+     97.5
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "note": "W17 milestone values (A1 10, A2 25, A2+ 33, B1 42, B1+ 51, B2 60, B2+ 70, C1 80) are 'nearest-milestone' centres; band edges are the midpoints between them (A0|A1 2.5 from the A0 on-ramp items at d 1-2, C1|C2 90 because W17 places C1 genres up to 90) mapped onto unified edges"
+  },
+  "W18": {
+   "knots": [
+    [
+     0,
+     0
+    ],
+    [
+     15,
+     24.5
+    ],
+    [
+     30,
+     44.5
+    ],
+    [
+     50,
+     62.5
+    ],
+    [
+     70,
+     80.5
+    ],
+    [
+     90,
+     97.5
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "note": "W18 assumed A1 0-15, A2 15-30, B1 30-50, B2 50-70, C1 70-90; boundaries mapped onto unified edges"
+  }
+ }
+}

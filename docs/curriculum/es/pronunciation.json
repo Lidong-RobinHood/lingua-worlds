@@ -1,0 +1,301 @@
+{
+ "lang": "es",
+ "schema": "PronunciationTarget",
+ "targets": [
+  {
+   "id": "es.pron.P1",
+   "lang": "es",
+   "kind": "phoneme",
+   "label": "five pure vowels; hiatus and diphthongs",
+   "method": null,
+   "difficulty": 9,
+   "difficultySource": {
+    "value": 4,
+    "scale": "W17",
+    "method": "builder placement on the W17 scale (W17 gives none); rescaled"
+   },
+   "prereqs": [],
+   "spiralOf": null,
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 4
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "es.task.ST32",
+    "es.task.ST35"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.4",
+     "row": "P1"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.pron.P2",
+   "lang": "es",
+   "kind": "phoneme",
+   "label": "tap vs trill; approximant b/d/g; /x/",
+   "method": null,
+   "difficulty": 14,
+   "difficultySource": {
+    "value": 8,
+    "scale": "W17",
+    "method": "builder placement on the W17 scale (W17 gives none); rescaled"
+   },
+   "prereqs": [
+    "es.pron.P1"
+   ],
+   "spiralOf": null,
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 4
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "es.task.ST32",
+    "es.task.ST35"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.4",
+     "row": "P2"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.pron.P3",
+   "lang": "es",
+   "kind": "phoneme",
+   "label": "distinción /θ/ vs /s/; /tʃ ɲ ʎ ʝ/ (yeísmo)",
+   "method": null,
+   "difficulty": 18,
+   "difficultySource": {
+    "value": 12,
+    "scale": "W17",
+    "method": "builder placement on the W17 scale (W17 gives none); rescaled"
+   },
+   "prereqs": [
+    "es.pron.P2"
+   ],
+   "spiralOf": null,
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 4
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "es.task.ST32",
+    "es.task.ST35"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.4",
+     "row": "P3"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.pron.P4",
+   "lang": "es",
+   "kind": "stress",
+   "label": "lexical stress, accent-mark mapping, sinalefa and linking",
+   "method": null,
+   "difficulty": 23,
+   "difficultySource": {
+    "value": 16,
+    "scale": "W17",
+    "method": "builder placement on the W17 scale (W17 gives none); rescaled"
+   },
+   "prereqs": [
+    "es.pron.P1"
+   ],
+   "spiralOf": null,
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 4
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "es.task.ST21",
+    "es.task.ST32"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.4",
+     "row": "P4"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.pron.P5",
+   "lang": "es",
+   "kind": "prosody",
+   "label": "syllable-timed rhythm and intonation contours",
+   "method": null,
+   "difficulty": 27,
+   "difficultySource": {
+    "value": 20,
+    "scale": "W17",
+    "method": "builder placement on the W17 scale (W17 gives none); rescaled"
+   },
+   "prereqs": [
+    "es.pron.P4"
+   ],
+   "spiralOf": null,
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 4
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "es.task.ST34",
+    "es.task.ST35"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A2",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.4",
+     "row": "P5"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.pron.P6",
+   "lang": "es",
+   "kind": "prosody",
+   "label": "variants for listening: seseo, ceceo, s-aspiration, -d weakening, voseo/sheísmo, Mexican vowel reduction",
+   "method": null,
+   "difficulty": 58,
+   "difficultySource": {
+    "value": 50,
+    "scale": "W17",
+    "method": "builder placement on the W17 scale (W17 gives none); rescaled"
+   },
+   "prereqs": [
+    "es.pron.P3",
+    "es.pron.P5"
+   ],
+   "spiralOf": null,
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 4
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "es.task.ST33",
+    "es.task.ST30"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B1+",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [
+    "es.culture.S11"
+   ],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.4",
+     "row": "P6"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  }
+ ]
+}

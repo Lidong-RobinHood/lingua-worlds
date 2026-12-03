@@ -1,0 +1,171 @@
+{
+ "id": "fr.pack",
+ "lang": "fr",
+ "name": "French",
+ "version": "0.1.0",
+ "built": "2026-12-02",
+ "status": "A1-B2 grammar spine (unverified) with ai-drafted teaching fields; ceiling ≈ B2 (C1 thin: 16 items); lexicon slice B1-B2",
+ "milestones": "../shared/milestones.json",
+ "taskTaxonomy": "../shared/task_taxonomy.json",
+ "registerModel": "../shared/register_model.json",
+ "scaleTransform": {
+  "source": "W16",
+  "knots": {
+   "W16": [
+    [
+     0,
+     0
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     24,
+     24
+    ],
+    [
+     38,
+     37
+    ],
+    [
+     44,
+     45
+    ],
+    [
+     55,
+     56
+    ],
+    [
+     62,
+     63
+    ],
+    [
+     75,
+     74
+    ],
+    [
+     85,
+     81
+    ],
+    [
+     97,
+     97
+    ],
+    [
+     100,
+     100
+    ]
+   ]
+  }
+ },
+ "frameworks": [
+  "CEFR",
+  "DELF_DALF"
+ ],
+ "scripts": [
+  "latin"
+ ],
+ "branchFlags": {},
+ "skillOffsets": {
+  "reading": 0,
+  "listening": 2,
+  "spoken_interaction": 4,
+  "spoken_production": 4,
+  "written_production": 4
+ },
+ "skillOffsetOverrides": {
+  "cluster:OR,AR,AJ": {
+   "written_production": 8
+  },
+  "cluster:PP": {
+   "written_production": 12
+  }
+ },
+ "frontier": {
+  "targetSuccess": 0.85,
+  "band": [
+   0.8,
+   0.9
+  ],
+  "widenTo": [
+   0.7,
+   0.95
+  ],
+  "prereqThreshold": 0.6,
+  "delta": 13.5,
+  "thetaMax": 112,
+  "note": "θ = d_eff predicts 85 % (FRONTIER_DELTA 13.5, ALGORITHMS §6.1, ADR-0025); thetaMax = 100 + the pack's largest skill offset, so every non-recognition unit satisfies d + offset <= thetaMax (validator V21); prereqThreshold per-pack source values kept, harmonise after calibration (SPINE.md §8)"
+ },
+ "immersionFloor": {
+  "minTargetLanguageShare": "every session offers a natural-speed moment as defined in ALGORITHMS §9.1 (ADR-0030): target-language audio at 1.0x from a full-sentence recording or render, >= 8 / 15 / 45 s in 2-min / 5-min / >=10-min sessions, or in text-first fallback >= 25 / 50 / 150 TL tokens without glosses, with lexical coverage for the learner >= 0.95",
+  "source": "ALGORITHMS §9.1 NATURAL_SPEED_MOMENT; project principle 7"
+ },
+ "contentCeiling": {
+  "label": "≈ B2",
+  "d": 80,
+  "note": "only 16 C1 items (hardest d 89); 8 of 23 clusters continuous A1-C1; C1 needs the French C1 authoring pass before any content with d >= 81"
+ },
+ "files": [
+  "grammar.json",
+  "clusters.json",
+  "spirals.json",
+  "vocab_bands.json",
+  "task_types.json",
+  "cando.json",
+  "culture_strands.json",
+  "register_variants.json",
+  "pronunciation.json",
+  "lexicon_slice.json",
+  "script_units.json"
+ ],
+ "sourceFiles": [
+  "W16_french_foundation.md",
+  "W10_french_curriculum.md"
+ ],
+ "counts": {
+  "grammarItems": 319,
+  "bySource": {
+   "W16": 104,
+   "W10": 206,
+   "proposed": 9
+  },
+  "proposed": 9,
+  "aiDraftedItems": 319,
+  "lexiconSlice": 1463,
+  "taskFormats": {
+   "choice": 5,
+   "free": 11,
+   "readOnly": 1,
+   "spoken": 4,
+   "typedSentence": 13,
+   "typedShort": 15
+  },
+  "clusters": 23,
+  "clustersContinuous": 8,
+  "spiralThreads": 62,
+  "spiralOfLinks": 257,
+  "vocabBands": 8,
+  "taskTypes": 49,
+  "canDos": 59,
+  "cultureStrands": 25,
+  "variantGroups": 4,
+  "pronunciationTargets": 18,
+  "scriptUnits": 3,
+  "byLabel": {
+   "A1": 45,
+   "A2": 53,
+   "A2+": 3,
+   "B1": 27,
+   "B1+": 34,
+   "B2": 109,
+   "B2+": 29,
+   "C1": 16,
+   "Pre-A1": 3
+  }
+ },
+ "verification": {
+  "status": "ai-drafted",
+  "basis": "structure from model knowledge in the research files (unverified); grammar teaching fields and lexicon slice ai-drafted by the curriculum-data builder 2026-12-02; validate.py checks structure and field presence, not correctness; needs native review"
+ }
+}

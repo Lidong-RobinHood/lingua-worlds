@@ -1,0 +1,329 @@
+# UI_SPEC.md — screens, components, tokens, worlds, accessibility, commute player
+
+Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `apps/web/src/{features,ui,state}`. Visual direction from W7/W7b; everything here is generic: a world is a pack-provided token set + flavour kit (ADR-0021). Screens never branch on a language code; they ask the active pack (`usePack()`) for typography, reading aids, input method, world and copy.
+
+---
+
+## 1. Principles
+
+1. **One component system, many worlds.** Components read only semantic tokens. A world (pack `WorldDefinition`) supplies tokens, ornaments, mascot, progress metaphor, sound kit, scenes, transition style.
+2. **Fun for adults, in moments.** Reward moments (correct, session end, collectible) carry the fun; study surfaces stay calm.
+3. **Decoration never in the reading path.** Display/script fonts only in headings, rewards, empty states. Study text, answers, chat and furigana use the text font.
+4. **No guilt.** No hearts/lives, no streak-loss copy, no red for errors (`--c-retry` amber/brown), no overdue counts, no nagging, no leaderboards.
+5. **Screen-light and one-thumb.** Primary actions in the bottom third; targets ≥ 44 px (study buttons ≥ 56 px, commute player ≥ 96 px, car auto layout ≥ 120 px).
+6. **Target language first.** Every session opens with TL audio (immersion floor). UI chrome follows the UI language; instructions follow the immersion dial.
+7. **Honest numbers.** Progress shows mastered (audited), learning, input hours, θ with uncertainty, honest-mastery rate; never XP.
+
+---
+
+## 2. Routes (hash routing)
+
+| Route | Screen |
+|---|---|
+| `#/welcome`, `#/onboarding/:step` | Onboarding (§3.1) |
+| `#/` | Home (§3.2) |
+| `#/play?minutes=15&context=transit-audio&lang=<pack>` | Deep link: start a session or episode directly (Shortcuts/Routines, .ics) |
+| `#/session/:id` | Session runner (§3.3) |
+| `#/commute/:episodeId` | Commute player, incl. the car auto layout (§9); there is no separate drive route |
+| `#/placement/:lang` | Placement probing (§3.4) |
+| `#/read/:textId`, `#/read/paste` | Reader; paste mode (§3.5; word blending is [P]) |
+| `#/listen/:id`, `#/shadow/:id`, `#/dictation/:id` | Listening, shadowing, dictation (§3.6) |
+| `#/write/:taskId` | Writing coach (§3.7) |
+| `#/talk/:scenarioId` | AI conversation (§3.8) |
+| `#/watch`, `#/watch/:itemId` | Watch Library (§3.9) |
+| `#/capture` | Capture inbox (§3.10) |
+| `#/progress/:lang` | Progress (§3.11) |
+| `#/challenge/:lang/:scope` | Jump-ahead challenge (§3.4b) |
+| `#/vocab-test/:lang` | Yes/no vocabulary test (§3.4) |
+| `#/culture/:lang`, `#/calendar/:lang` | Culture shelf and seasonal calendar (§3.12) |
+| `#/story/:lang/:seasonId` | Story season (§3.13) |
+| `#/quests`, `#/games/:gameId` | Quest board, games (§3.14) |
+| `#/exam/:lang` | Mock-Exam room (§3.15) |
+| `#/settings/:section` | Settings (§3.16) |
+| `#/about` | About, credits, licences, provenance (§3.17) |
+
+---
+
+## 3. Screens
+
+### 3.1 Onboarding (≤ 6 minutes; every step skippable except language choice; nothing leaves the device)
+1. **Welcome**: what the app is, "your data stays on this device", install-to-home-screen instructions per platform (detected by the platform adapter), then `StoragePersistence.persist()` request with a plain explanation.
+2. **UI language** (en / de / zh at launch).
+3. **Your languages** (repertoire): add every language you know with a level (native, C2…A1), whether it is learned or native, whether you still use it, scripts you read (e.g. Chinese: simplified/traditional). Free choice of any language from the typology registry.
+4. **Support languages**: ordered list for explanations (default from step 3 by the transfer engine; editable).
+5. **What do you want to learn?** Pack chips (pilot packs show a "Pilot" badge). Each chip offers **Learn it** (`role: 'study'`) or **Just try it** (`role: 'trial'`: never in your plan, opened only when you choose; ADR-0029). Packs not chosen stay hidden. Per study pack: **your level now** (the pack's framework labels shown with their official CEFR range, e.g. "N2 (≈ B1–B2)", plus "beginner" / "not sure"; seeds the starting point, ALGORITHMS §6.5), goal (free text), profile (Grow / Maintain / Pause), optional target label + deadline, weekly minutes, immersion dial (default from pack, explained with a live preview), slang setting, furigana/reading-aid default if the pack has one, "learn new words by ear first" (listening-first entry).
+6. **When and where do you practise?** Context chips (transit, walk, gym, home, desk, car); transit asks "Listen with earphones (default) or use the screen?" (`transit-audio` / `transit-screen`); typical session lengths; optional if-then plans ("If I start my walk, then I play an episode") → offers .ics/Shortcut deep links.
+7. **Transfer preview** (per pack): "What your languages give you here" — script track, cognate fast track size, expected hours as a range with source, interference watch with other targets. Wording: "may help / may interfere". Editable assumptions ("I don't read traditional characters").
+8. **Placement** (optional now, recommended): 10 / 20 / 40 minutes (§3.4); or "Start easy and let the app find my level". **Until M4** only the minimal probe exists: "Check my level (about 5 minutes)" (ALGORITHMS §6.4a; written production and reading, 6 items each per study pack), also offered under Settings → Languages; the 10/20/40-minute choice appears from M4.
+9. **Region** for the calendar: detected from the device, shown for confirmation, changeable.
+10. **Done**: Home with the first 5-minute session suggested.
+
+### 3.2 Home — "How much time do you have?"
+```
++----------------------------------------------+
+| (mascot 72px)  Good evening!          [⚙]    |
+| this week: 節分 · Chandeleur · Reyes strip    |  culture strip from CalendarEngine (current packs)
+| Where are you?                               |
+|  (transit ▸ listen|screen)(walk)(gym)(home)(desk)(car·secondary)
+| How much time do you have?                   |
+|  [2] [5] [15] [30] [60] min      (screen)     |  big segmented pills
+|  [10] [15] [20] [30] [45] min    (audio)      |  shown instead when the context is audio
+|  (🔈 Sound on / off)                          |  off → text-first session (floor fallback)
+| ┌ Today's plan · fits 15 min ───────────────┐ |
+| │ 日本語 · 6 min reviews + 9 min listening  │ |  allocator output (one line per block)
+| │ why? "18 cards are fading; listening is   │ |  1–2 explanation lines
+| │  behind this week"     [Swap language ▾]  │ |
+| └───────────────────────────────────────────┘ |
+| [ ▶ Start ]                                   |  56 px, bottom third
+| Practice trail: 23 days · this week ▇▇▂▇▅··  |  cumulative; no loss copy
+| Quests (2 open) · Story: chapter 4 · Watch    |  quiet links; hidden in calm mode
++----------------------------------------------+
+```
+- Defaults preselect the last used time/context (or inferred from time of day). Transit defaults to **listen** (`transit-audio`).
+- Screen contexts show 2/5/15/30/60 min; audio contexts (`transit-audio`, walk, gym, car, home with audio) show the episode lengths 10/15/20/30/45 min (ADR-0003).
+- Language chips use the pack's own name (日本語 · Français · Español) and mascot head, never flags. Pilot badge where applicable. **Trial packs** never appear in "Today's plan"; the "Swap language" menu lists them under "Trial packs" and opening one starts a single-language session.
+- Car context shows a safety line: "Start before driving. No taps needed. Only when it is safe and legal."
+- No due counts anywhere; at most "Today's plan fits N minutes".
+
+### 3.3 Session runner and task renderers
+Layout: thin progress (`7 / 20`, no score), focus toggle, close. Blocks render through the **task renderer registry** (`TaskDef.renderer` → React component). Every renderer receives `{ item, pack, onEvidence }` and never computes ratings (core does).
+
+**Recall card (typed/spoken)**
+```
++------------------------------+
+| 7 / 20                [◐] [✕]|
+| situation: "You text a friend"|  situation line, never a grammar header
+|  明日、映画を見に＿＿？         |  context sentence (pack typography, ruby per mode)
+|  [▶ audio]                    |  TL audio auto-plays on first card (floor)
+|  ┌──────────────────────────┐ |
+|  │ answer…                  │ |  AnswerInput: IME-safe, accent bar from pack.input
+|  └──────────────────────────┘ |
+|  [ Check · sure ] [ Check · not sure ] |  two submit buttons (ADR-0002); Enter = sure, Shift+Enter = not sure
+|  AI-drafted, unreviewed   (footer, small) |  only on items whose content is not reviewed (ADR-0032)
++------------------------------+
+after check (correct):  "✓"  + model answer + natural variant toggle + tip chip (if any) + "see you in ~4 days" (small)
+after check (incorrect): "Almost / おしい / Presque / Casi" (copy from pack) + diff highlight + explanation + [I was right]
+```
+- "I was right" is a text link (not a button) and logs an override (ALGORITHMS §3).
+- **Over-confidence rule** (ALGORITHMS §3.4): while active, Enter alone does nothing; keys 1 = sure, 2 = not sure; a one-line tip explains why. Progress shows the calibration line.
+- **Sure but wrong** (misconception, ALGORITHMS §26.4): after the normal feedback a small contrast card shows "you wrote X — here it is Y, because …"; no colour change, no penalty copy.
+- **Spoken items without speech recognition** (offline route, ALGORITHMS §3.1): type the answer → [● Record] say it → [▶ mine] [▶ model] → "Matched" / "Not yet". With a transcript-sensitive item and an enabled STT provider the recording is transcribed instead; the screen shows "checked by speech recognition" only after the pack's accuracy check passed.
+- Hints: a "hint" link reveals the first character or the mnemonic (if faded); using it caps the rating at Hard.
+- Perception tasks (minimal pairs, pitch pattern, "tap the words you heard") show choice buttons only for perception (pack `perception: true`), always with near-miss distractors.
+- "Why?" probe sheet (ALGORITHMS §19): bottom sheet with a text/voice field "Why this form here?" and [Check my reason] (LLM) or [Show the reason] (offline self-compare).
+- Lapse-rescue sheet (§14): "This one keeps escaping. Want a memory hook?" with three option cards (suggested hooks / my sentence / my own hook) and "Not now", "Never for this item".
+- First-encounter sequence for new grammar and chunks (ALGORITHMS §26.1): **guess first** (one typed attempt, "I don't know" allowed, no feedback colour) → 1-screen explanation (support language per dial; collapsed to one line after a correct and sure guess), the "you already know this from X" note, contrast card for interference items → **notice step** (2 sentences; tap the part that means "…"; then hear it) → the first typed attempt. A deeper spiral pass may be preceded by the 2-minute clean run ("Quick check of what you know" with "Show it anyway").
+- Cue line: the gloss/cue under a prompt rotates between the learner's support languages and modes (ALGORITHMS §26.6); a small language tag shows which one.
+- Session end: mascot (large), one summary line ("14 retrievals, 2 new, 1 hook made"), collectible if earned, [One more mini-round?] [Done]. No "come back tomorrow" pressure.
+
+### 3.4 Placement probing
+(M2a ships the minimal version described in onboarding step 8: same item screen and controls, no length choice, no yes/no check, result = the two rulers. The full version below arrives in M4.)
+One item at a time, production formats by default, a visible "I don't know" (no penalty), "I know this" and "Show me easier" controls, a time bar (soft). Lengths 10 / 20 / 40 minutes. Optional 3-minute yes/no vocabulary check with made-up words (ALGORITHMS §26.7; also offered monthly, never forced; result "≈ 6,000–7,500 words (estimate)"). Result: per-skill ruler with milestone ticks (official CEFR ranges) and uncertainty, gap list, suggested profile; "This is a starting guess; the app keeps adjusting."
+
+### 3.4b Jump-ahead challenge ("no cut-off at levels")
+Every cluster, milestone band and single unit page — including ones far above the learner's frontier — has **"Test me out of this"** (ALGORITHMS §26.2): 10–15 mixed items across skills (production and listening), no headers, no timer. Pass (≥ 80 % correct and sure) → "Welcome to this level. These items are on probation for two weeks."; fail → "Not yet — these are the ones to look at" with the list. Any unit can also simply be opened and studied (soft prerequisites, bridge card).
+
+### 3.5 Reader (pack texts, PD originals, retellings, pasted text)
+- Toolbar: text size, reading-aid mode (pack-specific: furigana always/tap/never/auto-known; IPA; liaison marks; stress marks), audio (reading-while-listening, sentence highlight), focus, "how natives say it" toggle for dialogues.
+- Tap a word → bottom-sheet lookup (pack dictionary, deinflection) with [▶] [+ capture] [✓ known]; long-press sentence → translation in support language.
+- Coverage badge before opening ("≈ 96 % known · standard"), from CoverageEstimator.
+- Inline culture notes: a small marker at the end of the anchored dialogue line; tap → note card (counts as culture touch).
+- PD originals show the credit block and "public domain" note; retellings are labelled "retelling inspired by …".
+- **Paste mode**: paste TL text (tokenised locally) for tap-lookup and capture. Word blending of a known-language article is **[P]** (ALGORITHMS §25).
+
+### 3.6 Listening, dictation, shadowing
+- Listening player: speed 0.75–1.25×, loop sentence, A–B repeat, reveal ladder (no text → TL transcript → support translation); transcript hidden until first listen ends.
+- Dictation: type what you hear; diff with normalisation; error classes (contraction, segmentation, homophone, accent).
+- Shadowing: model ▶, slow, loop, hold-to-record; waveform/pitch overlay (PitchyScorer) for packs with prosody `full`; qualitative feedback (✓ / ✓✓ / ✓✓✓), never a percentage gate. Recordings stay local.
+
+### 3.7 Writing coach
+Task card (situation + register target) → editor with accent bar / IME-safe input, word count → [Get feedback] (needs an LLM provider; otherwise [Compare with model answer]) → feedback ladder (PROMPTS §2): step 1 hints on underlined spans → learner edits → step 2 rule → step 3 explicit correction → natural rewrite + register slider ("formal ⟵ you ⟶ casual") → errors to error bank (learner sees "3 items added to your practice").
+
+### 3.8 AI conversation
+- Scenario cards ("cartes du jour") with persona, register, goal; push-to-talk or typing; STT transcript editable before send.
+- Bubbles follow the world's bubble skin; text uses the text font; every word tappable for lookup; ruby per message for packs with reading aids.
+- [How would a native say that?] on each learner line; [Finish & get feedback] → report (goal reached, register report lines, corrections, words wanted → capture inbox).
+- Visible "talking to: <provider>" chip; first-use consent sheet (PROMPTS §0.1).
+
+### 3.9 Watch Library (YouTube and others are a library)
+List of items the learner added (URL + own label + level/topic tags + moments). Item page: [Open in YouTube] (deep link to the app/site, ADR-0012), timestamps "save moment" with notes, mined sentences typed or dictated by the learner (→ capture inbox), input-minutes logger ("I watched ≈ 25 min"; shown on Progress beside the natural-speed minutes, never counted as the floor slot). Seed suggestions from the pack media canon (links only). No embeds, no thumbnails fetched, no API.
+
+### 3.10 Capture inbox
+Captured words/phrases with source; actions: add (creates `mined`/`captured` unit with the captured sentence as first context), dismiss, edit. Batch "add all".
+
+### 3.11 Progress (world-skinned, same data in every world)
+- **Skill rulers**: the frontier position per skill (θ − skill offset, ALGORITHMS §6.5) on the 0–100 scale with milestone ticks from the pack carrying the official CEFR range ("≈ N2 (B1–B2)", "≈ N3 (A2–B1)", "≈ B1"), uncertainty band, and the expected-hours range to the next milestone (transfer profile; "estimate").
+- **Mastered** (productive) and **mastered for reading/listening**, with "needs refresh: n" beside them; **Speaking** as a separate track ("self-checked" / "verified"); honest-mastery audit rate (with n); learning (incl. "needs more example sentences"), known (unverified); calibration line ("When you say *sure*, you are right 93 % of the time").
+- **Grammar map** colours: a unit is coloured "strong" at K ≥ 0.75 — a display threshold, not mastery (F-19).
+- **Vocabulary size** estimate from the latest yes/no test (range, date).
+- **Input/output hours**, four-strand balance this week vs target, eyes-free minutes; natural-speed minutes with their source (TTS / human / public-domain recording) and, beside them, logged Watch Library minutes (never counted as the floor slot).
+- **Progress metaphor** (pack): stamp book / carnet / mosaic / … with collectibles (cumulative).
+- **Culture can-dos** ladder (Notice → Name → Explain → Compare → Mediate) and "future me" card.
+- **Error profile**: top tags this month with trend; interference meter per source language ("French influence on Spanish: 4 per 100 productions").
+- Plateau message (if active): "Time for a new challenge?" with the chosen actions.
+
+### 3.12 Culture shelf and seasonal calendar
+Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view for the region (detected/overridden) with upcoming events and archive (nothing locked by date); per-language toggle "calendar skin on/off".
+
+### 3.13 Story season
+Season card (cover from world ornaments), chapter list (open/done/skipped; never locked by time), chapter page: audio episode (opens commute player), reading scene (reader), speaking scene, curiosity hook; [Skip to scene] always available. Dialogue-wave status is [P].
+
+### 3.14 Quests and games
+Quest board: ≤ 3 optional quests per week; accept/ignore; no debt. Games: typed word games (wordle-like, crossword from known items, speed round over items with R ≥ 0.9), branching visual-novel dialogue with production responses. Games log events with their format's evidence rules (speed round never mastery-eligible). Hidden in calm mode except story.
+
+### 3.15 Mock-Exam room
+Framework-shaped sets (pack `examFrameworks`), timed or untimed "practice raid", result as a skill map. Banner: "Exam practice does not change your reviews or mastery" (ADR-0005). Only frameworks whose official sample papers the owner has checked manually are offered (F-34).
+
+### 3.16 Settings
+Sections: Profile & languages (repertoire, support languages, packs with **study / trial** role, self-rated level, profiles, deadlines, dial, slang, listening-first entry, contrast modules); Sessions (default time/context, transit listen/screen default, cadence, "New items in the evening", interference cooldown info); Appearance (dark/light/auto, text size S/M/L/XL, high contrast, reduced motion, calm mode, focus default, mascot on/off, sfx/haptics; extra world themes are [P]); Audio & offline (download shards with sizes, storage used/quota, persistence status); AI & speech providers (per kind: chain order — suggested Mistral → Groq; keys; test connection; data-use notes; "free tier may train on your text" badges; "terms checked on <date>" with a link per provider; Gemini shows "Google's API terms allow only paid use for apps offered to users in the EEA, Switzerland or the UK — use a paid key"; speech: Groq Whisper key, the **speech-recognition check** per pack); Privacy (network request log, hidden items, error log, delete all data); Backup (export, import, last backup date; Gist sync is [P]); About.
+
+### 3.17 About
+App version, pack versions, provenance summary per pack ("AI-assisted, reviewed: 12 %; AI-drafted, unreviewed: 88 %"), the content ceiling per pack ("≈ B2 now"), CREDITS and NOTICE rendered, JMdict/EDRDG and other required attributions, VOICEVOX character credits, licence texts, DESIGN_PROVENANCE link.
+
+---
+
+## 4. Worlds, tokens and theming
+
+### 4.1 Root attributes (set before first paint by the bootstrap script from local settings)
+`<html lang="<uiLang>" data-world="<packId|neutral>" data-theme="<themeId>" data-mode="light|dark" data-motion="full|reduced" data-focus="off|on" data-calm="off|on" data-contrast="normal|high">` plus `<meta name="theme-color">` per world/mode. Content blocks carry their own `lang` attributes (TL, support language).
+
+### 4.2 Token set every world MUST define (names fixed; values per world; W7b §6.2)
+- Colour: `--c-bg --c-surface --c-surface-2 --c-text --c-text-muted --c-primary --c-on-primary --c-accent --c-on-accent --c-ok --c-retry --c-line --c-focus --c-ornament --c-ornament-2` (light and dark).
+- Shape: `--r-sm --r-md --r-lg --r-pill --bw --e-1 --e-2 --e-3 --frame-style`.
+- Type: `--font-display --font-text --font-script --font-ui --lh-text --lh-heading --fs-body-min --fs-reading`; global scale `--t-xs … --t-hero` and `--text-scale: 1 | 1.15 | 1.3 | 1.5`.
+- Motion: `--ease-world`, `--motion-energy` (0.6 calm … 1.2 bouncy), durations `--d-instant 80ms --d-fast 140ms --d-base 240ms --d-slow 420ms --d-reward 900ms`, `--reward-style`.
+- Pattern: `--pattern-bg`, `--pattern-opacity`. Spacing `--s-0 … --s-8` (4 px base). Z-layers: base 0 / sticky 10 / sheet 20 / toast 30 / modal 40.
+- Neutral world (`data-world="neutral"`) for Settings/About when no pack is pinned.
+
+### 4.3 Files
+```
+apps/web/src/ui/tokens/base.css            # world-neutral scales
+apps/web/src/ui/tokens/modes.css           # reduced motion, focus, calm, high contrast, forced-colors
+packages/packs/<id>/src/world/themes/<themeId>.css   # [data-theme="<themeId>"][data-mode="light|dark"] { … }
+```
+Default themes (ADR-0014): `ja-sakura`, `fr-cafe`, `es-azulejo` — one theme and one mascot per world until after the ES pilot; extra themes (`ja-tokyo`, `ja-manga`, `fr-nouveau`, `fr-provence`, `es-verbena`, `es-costa`) are [P]. Only the active world's CSS, ornaments, fonts and sfx are loaded; others are prefetched on idle (not with Save-Data).
+
+### 4.4 Mascots, collectibles, originality
+- Mascot rig slots: `#body #head #eyes #mouth #brows #cheeks #prop-left #prop-right #accessory #fx #speech-anchor`; 6 expressions (neutral, happy, wow, oops-kind, thinking, sleepy); CSS classes `idle react-correct react-retry celebrate`; sizes 56 / 120 / 240 px; ≤ 10 KB; `aria-hidden`.
+- Mascot appears on Home, feedback toasts, session end, empty states; never inside the study card (unless "companion in cards" is on). Can be switched off ("text-only feedback").
+- Collectibles carry a micro-lesson on the back (phrase/proverb in TL + support gloss).
+- Originality guard-rails (W7 §0.1): geometric primitives, no franchise resemblance, reverse-image check, `DESIGN_PROVENANCE.md` entry; AI imagery only for mood boards, then hand-redrawn SVG.
+
+### 4.5 World transitions
+On language switch: mascot wave → `data-world` change after 120 ms → View Transitions cross-fade (or overlay fade in the new `--c-bg`) → pack transition style (`wipe | flip | fade`) ≤ 450 ms → `aria-live` "Español – world loaded"; reduced motion: instant cross-fade ≤ 80 ms.
+
+---
+
+## 5. Key components (`apps/web/src/ui/components`)
+
+| Component | Props (abridged) | Rules |
+|---|---|---|
+| `TlText` | `text, lang, tokens?, aids?, natural?` | sets `lang`; applies `pack.text.typography.display` (display only); renders ruby/IPA/stress via pack reading aids; tap-to-lookup segments |
+| `RubyText` | `segments, mode` | native `<ruby>`, `rt` 0.5–0.55 em, `user-select: none` on `rt`, reserved height in tap mode |
+| `AnswerInput` | `pack, mode, onSubmit(sure: boolean)` | IME-safe (ignore Enter while composing / until `compositionend`), accent bar from `pack.input.accentBar`, `autocapitalize/autocorrect/spellcheck` off, `lang` attr |
+| `SubmitPair` | `onSure, onUnsure, disabled` | two 56 px buttons, labelled text (not colour only) |
+| `TaskRenderer` | `item, pack, onEvidence` | registry lookup by `TaskDef.renderer`; renderers never compute ratings |
+| `ChoiceGrid` | `options, perception: true` | refuses to render if `perception` is false and not in Mock-Exam mode (dev assertion) |
+| `NoticeSpans` | `context, targetSpan, meaning` | recognition step (ALGORITHMS §26.1): any span tappable, no options; logs exposure only |
+| `SelfCompare` | `modelClip, onResult` | record → play mine / play model → "Matched" / "Not yet" (offline spoken route) |
+| `ReviewFooter` | `review` | "AI-drafted, unreviewed" for unreviewed content |
+| `AudioControls` | `clip, speeds, loop, ab` | uses `TTS`/player ports only |
+| `RecorderButton` | `onBlob` | hold-to-record; mic permission explained; local only |
+| `TipChip` | `unitId, tips, defaultSource` | one chip; "Tips for speakers of: [de ▾]" switcher; "may help / may interfere" wording |
+| `CultureNoteMarker` | `noteId` | anchored to a dialogue line; opens a note card |
+| `RegisterSlider` | `target, detected` | "formal ⟵ you ⟶ casual" |
+| `NaturalToggle` | `careful, natural, audio` | swaps text and audio together |
+| `SkillRuler` | `theta, offset, se, milestones` | shows θ − offset; milestone ticks labelled "≈ N2 (B1–B2)" with the official range; uncertainty band |
+| `ImmersionDial` | `value 1–4, preview` | live preview of instruction language |
+| `MascotSlot` | `expression, size` | reduced motion → static swap |
+| `Sheet`, `Toast`, `Stamp`, `ProgressBar`, `Segmented`, `Chip`, `Card`, `Button`, `EmptyState` | — | W7 §3.8 inventory |
+
+i18n: all UI strings in `apps/web/src/i18n/{en,de,zh}.json` (keys checked in CI); mascot copy comes from the pack per UI language.
+
+---
+
+## 6. Typography rules (pack-provided; values from W7 §4 and W7b §3.2, §6.7)
+
+| Script / pack | Reading size | Line-height | Rules |
+|---|---|---|---|
+| Japanese | 18–20 px body (never < 16), study targets 28–40 px | 1.8–2.0; ≥ 2.1 with ruby | `lang="ja"` everywhere (correct Han glyph forms for a Chinese reader); full-width punctuation; `line-break: strict`; `palt` headings only; romaji hidden by default; decorative fonts ≤ 8 chars in headings; system-font option |
+| French | 17–19 px serif | 1.55–1.65 | `frTypo` NNBSP rules on display strings; « » quotes; `hyphens: auto` in reader; script fonts only in headings |
+| Spanish | 17–19 px | 1.55–1.65 | `esTypo` (¿¡ paired, no inner space, « », raya —); no space before ? ! (never reuse `frTypo`); accent bar |
+| Any new script | from the pack (W7b §6.7) | — | `Intl.Segmenter` for tap-lookup where no spaces; logical CSS properties for RTL from day 1 |
+Font loading: preload one critical file per world; JP tiered subsets (kana + core kanji tier 0, N2 tier 1 lazy, rest system); Latin `latin` + `latin-ext`; `font-display: swap`; `size-adjust` fallbacks. Each font ships its licence file.
+
+---
+
+## 7. Accessibility (WCAG 2.2 AA minimum)
+
+- Contrast ≥ 4.5:1 text, ≥ 3:1 UI/large text, AA tables per theme in the pack; high-contrast option (AAA 7:1); never colour alone (gender edges also use a shape/icon; correct/incorrect also use text and icon).
+- Targets ≥ 44 × 44 px (study 56, commute player 96, car auto layout ≥ 120).
+- Focus ring 3 px, offset 2 px, `--c-focus` ≥ 3:1; full keyboard support (1–4 for perception options, Enter/Shift+Enter for sure/unsure, Space for audio).
+- Screen readers: `lang` on every TL/support node; ruby read order base→rt; mascots `aria-hidden`; reward and world changes announced via polite `aria-live`; audio-only content has transcripts in screen mode.
+- Respect `prefers-reduced-motion`, `prefers-contrast`, `prefers-reduced-transparency`, `forced-colors` (ornament hidden, borders via `CanvasText`), OS text scaling; in-app text size S/M/L/XL.
+- Dyslexia-friendly UI font option (Atkinson Hyperlegible) for Latin UI text.
+- No time limits on practice items by default; timers only in Mock-Exam and speed round, both optional.
+
+---
+
+## 8. Reduced motion, calm mode, focus mode
+
+| Mode | Effect |
+|---|---|
+| Reduced motion (`data-motion="reduced"` or OS) | durations ≤ 80 ms or 0; slides/bounces → cross-fades; idle loops off (mascot, petals, bulbs, waves); reward = static badge; no shake on retry (icon + text). |
+| Calm mode (`data-calm="on"`) | hides surprise rewards, wardrobe, quests, games tab; keeps story, skill map, collectibles page (no pop-ups); sfx off unless enabled separately. |
+| Focus mode (`data-focus="on"`, per session type) | removes pattern, ornaments, mascot (tiny static icon), confetti, streak toasts; keeps card, answer controls, "12 / 20" text + thin bar, pause/finish; body font only, ×1.1 text, flat elevation; optional chrome dim after 8 s; soft break prompt at 25 min (dismissible). |
+
+---
+
+## 9. Commute player (flagship) — transit-audio, walk, gym, home audio, car
+
+### 9.1 Commute player (`#/commute/:episodeId`)
+```
++------------------------------------------+
+| 日本語 · Transit · 15 min                  |  context: transit-audio (default for transit)
+| Chapter 6 / 22 · "突然 — drill"           |
+|   ┌──────────────────────────────────┐   |
+|   │            ▶ / ❚❚                │   |  96 px
+|   └──────────────────────────────────┘   |
+|  [⟲ Again]          [Knew it ✓]          |  on-screen one-thumb buttons, active in the grading window
+|  [🐢 Cadence: standard ▾]  [Chapters ▾]  |
+|  Headset: ⏮ = again · ⏭ = skip · ⏯ = pause |
++------------------------------------------+
+```
+- Build flow: Home picks context × episode length (10/15/20/30/45) → `EpisodePlanner.plan` → playlist of pack clips and silence files (progress "Preparing your episode…") → `EpisodePlayer.load` → play on the learner's tap (user gesture for iOS). Pre-building the next day's episode is a v2 option (M4).
+- Media Session: title = episode name, artist = pack name + world, album = chapter title, artwork = world icon; handlers `play`, `pause`, `previoustrack`, `nexttrack`, `seekto` (if supported). Chapter semantics per ALGORITHMS §12: **headset ⏮ = again** (the only audio grade), **⏭ = skip** (logged as exposure, never as "knew"), no action = exposure.
+- "Knew it" exists only as the on-screen button above (glance and one thumb, never required) and in the recap.
+- `transit-audio`: glance-only screen; gaps say "answer in your head" (silent rehearsal); nothing requires speaking aloud.
+- Screen can be locked. Wake lock is NOT requested for audio episodes.
+- End: a 10-second optional on-screen recap at the next screen use: the episode's drilled items with two toggles "knew / not yet" (nothing selected = no event; "knew" → self-report weight 0.6; "not yet" → again).
+- Story-branch choices **[P]** never occur inside drill chapters; when built, each choice window starts with a distinct audio cue.
+
+### 9.2 Car (auto mode of the commute player; no separate drive mode, ADR-0027)
+- Started before driving (Home with context car, a Shortcut/Routine deep link, or a Bluetooth-connect automation set up by the learner).
+- The same route shows the **car auto layout**: high contrast (AAA), one full-width ▶/❚❚ (≥ 120 px), no grading buttons, no ornament, animation or sfx.
+- Episode is `auto`: no grading, no required responses, no new items, only items with stability ≥ 7 days, comfort-band content, constant loudness, predictable cadence, say-aloud gaps optional. Never mastery-eligible.
+- Safety copy on entry (once per session, dismissible before starting): "Hands-free only. Start before you drive. Follow local law."
+- Steering-wheel/headset buttons: play/pause; next/previous only move between chapters.
+
+## 10. Performance budgets (W7 §6.1)
+
+| Item | Budget |
+|---|---|
+| HTML + critical CSS | ≤ 14 KB |
+| Initial JS (shell + React + router) | ≤ 150 KB gz (React; route-level code-split; providers lazy) |
+| World CSS | ≤ 12 KB gz per world |
+| Fonts on first load | ≤ 150 KB WOFF2 |
+| Mascot / ornaments | ≤ 10 KB / ≤ 15 KB per theme |
+| SFX per world | ≤ 150 KB |
+| LCP / TTI (throttled 4G mid phone) | < 2.0 s / < 3.0 s |
+| Precached install (no packs) | ≤ 1.5 MB |
+Lighthouse (performance, accessibility, best practices) ≥ 90 in CI.
+
+---
+
+## 11. Copy rules
+- Wrong answer: "Almost" family from the pack copy + the reason; never "Wrong!", never red.
+- Missed days: "Welcome back" only. Never mention streak loss or overdue counts.
+- AI and estimates: "may", "estimate", "≈"; never promise levels by a date.
+- Privacy: say what is sent and where, in one sentence, before it happens.

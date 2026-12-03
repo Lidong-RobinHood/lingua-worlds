@@ -1,0 +1,1789 @@
+{
+ "lang": "fr",
+ "schema": "Cluster",
+ "count": 23,
+ "clusters": [
+  {
+   "id": "fr.cl.VB",
+   "lang": "fr",
+   "code": "VB",
+   "name": "Verb morphology (foundation only)",
+   "foundationOnly": true,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    }
+   ],
+   "categoryIds": [
+    "cat.verb_morphology"
+   ],
+   "itemCount": 8,
+   "difficultySpan": [
+    9,
+    32
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF001",
+     "fr.gram.FF002",
+     "fr.gram.FF003",
+     "fr.gram.FF004",
+     "fr.gram.FF005"
+    ],
+    "A2": [
+     "fr.gram.FF006",
+     "fr.gram.FF007",
+     "fr.gram.FF008"
+    ],
+    "B1": [],
+    "B2": [],
+    "C1": []
+   },
+   "thread": [
+    "fr.gram.FF001",
+    "fr.gram.FF002",
+    "fr.gram.FF003",
+    "fr.gram.FF004",
+    "fr.gram.FF005",
+    "fr.gram.FF006",
+    "fr.gram.FF007",
+    "fr.gram.FF008"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "B1",
+     "B2",
+     "C1"
+    ],
+    "flags": [
+     {
+      "band": "B1",
+      "kind": "intentional",
+      "reason": "foundation-only cluster (W16 §7.2): verb/number forms feed PT, FU, SJ, CD, MD, AR07, PT08"
+     },
+     {
+      "band": "B2",
+      "kind": "intentional",
+      "reason": "foundation-only cluster (W16 §7.2): verb/number forms feed PT, FU, SJ, CD, MD, AR07, PT08"
+     },
+     {
+      "band": "C1",
+      "kind": "intentional",
+      "reason": "foundation-only cluster (W16 §7.2): verb/number forms feed PT, FU, SJ, CD, MD, AR07, PT08"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.NU",
+   "lang": "fr",
+   "code": "NU",
+   "name": "Numbers, time, dates (foundation only)",
+   "foundationOnly": true,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    }
+   ],
+   "categoryIds": [
+    "cat.numbers_time"
+   ],
+   "itemCount": 4,
+   "difficultySpan": [
+    6,
+    29
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF009",
+     "fr.gram.FF010",
+     "fr.gram.FF011"
+    ],
+    "A2": [
+     "fr.gram.FF012"
+    ],
+    "B1": [],
+    "B2": [],
+    "C1": []
+   },
+   "thread": [
+    "fr.gram.FF009",
+    "fr.gram.FF010",
+    "fr.gram.FF011",
+    "fr.gram.FF012"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "B1",
+     "B2",
+     "C1"
+    ],
+    "flags": [
+     {
+      "band": "B1",
+      "kind": "intentional",
+      "reason": "foundation-only cluster (W16 §7.2): verb/number forms feed PT, FU, SJ, CD, MD, AR07, PT08"
+     },
+     {
+      "band": "B2",
+      "kind": "intentional",
+      "reason": "foundation-only cluster (W16 §7.2): verb/number forms feed PT, FU, SJ, CD, MD, AR07, PT08"
+     },
+     {
+      "band": "C1",
+      "kind": "intentional",
+      "reason": "foundation-only cluster (W16 §7.2): verb/number forms feed PT, FU, SJ, CD, MD, AR07, PT08"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.PT",
+   "lang": "fr",
+   "code": "PT",
+   "name": "Past tenses and time",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.tense_aspect_narration",
+    "cat.time_sequence"
+   ],
+   "itemCount": 23,
+   "difficultySpan": [
+    27,
+    89
+   ],
+   "bands": {
+    "A1": [],
+    "A2": [
+     "fr.gram.FF013",
+     "fr.gram.FF015",
+     "fr.gram.FF014",
+     "fr.gram.FF016",
+     "fr.gram.FF017",
+     "fr.gram.FF018",
+     "fr.gram.FF019",
+     "fr.gram.FF020"
+    ],
+    "B1": [
+     "fr.gram.PT03",
+     "fr.gram.PT01",
+     "fr.gram.PT09",
+     "fr.gram.PT02",
+     "fr.gram.PT04",
+     "fr.gram.PT06",
+     "fr.gram.PT08",
+     "fr.gram.PT05",
+     "fr.gram.PT13"
+    ],
+    "B2": [
+     "fr.gram.PT07",
+     "fr.gram.PT10",
+     "fr.gram.PT14",
+     "fr.gram.PT12",
+     "fr.gram.PT11"
+    ],
+    "C1": [
+     "fr.gram.FRP07"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF013",
+    "fr.gram.FF015",
+    "fr.gram.FF014",
+    "fr.gram.FF016",
+    "fr.gram.FF017",
+    "fr.gram.FF018",
+    "fr.gram.FF019",
+    "fr.gram.FF020",
+    "fr.gram.PT03",
+    "fr.gram.PT01",
+    "fr.gram.PT09",
+    "fr.gram.PT02",
+    "fr.gram.PT04",
+    "fr.gram.PT06",
+    "fr.gram.PT08",
+    "fr.gram.PT05",
+    "fr.gram.PT13",
+    "fr.gram.PT07",
+    "fr.gram.PT10",
+    "fr.gram.PT14",
+    "fr.gram.PT12",
+    "fr.gram.PT11",
+    "fr.gram.FRP07"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "A1"
+    ],
+    "flags": [
+     {
+      "band": "A1",
+      "kind": "intentional",
+      "reason": "past narration starts at A2 (CEFR A1 has no past-narration descriptor); A1 uses present + time markers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.FU",
+   "lang": "fr",
+   "code": "FU",
+   "name": "Future",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.future_intention"
+   ],
+   "itemCount": 7,
+   "difficultySpan": [
+    20,
+    75
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF021",
+     "fr.gram.FF022"
+    ],
+    "A2": [
+     "fr.gram.FF023"
+    ],
+    "B1": [
+     "fr.gram.FU01"
+    ],
+    "B2": [
+     "fr.gram.FU02",
+     "fr.gram.FU03",
+     "fr.gram.FU04"
+    ],
+    "C1": []
+   },
+   "thread": [
+    "fr.gram.FF021",
+    "fr.gram.FF022",
+    "fr.gram.FF023",
+    "fr.gram.FU01",
+    "fr.gram.FU02",
+    "fr.gram.FU03",
+    "fr.gram.FU04"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "C1"
+    ],
+    "flags": [
+     {
+      "band": "C1",
+      "kind": "intentional",
+      "reason": "closed system complete by B2+; C1 work in this area happens in lexis/style nodes (CN, NM, SX, RG) and in proposed C1 patches elsewhere"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.SJ",
+   "lang": "fr",
+   "code": "SJ",
+   "name": "Subjonctif and mood",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.mood_modality"
+   ],
+   "itemCount": 18,
+   "difficultySpan": [
+    26,
+    88
+   ],
+   "bands": {
+    "A1": [],
+    "A2": [
+     "fr.gram.FF024",
+     "fr.gram.FF025"
+    ],
+    "B1": [
+     "fr.gram.SJ01",
+     "fr.gram.SJ02",
+     "fr.gram.SJ03",
+     "fr.gram.SJ04",
+     "fr.gram.SJ07",
+     "fr.gram.SJ09",
+     "fr.gram.SJ08"
+    ],
+    "B2": [
+     "fr.gram.SJ05",
+     "fr.gram.SJ06",
+     "fr.gram.SJ10",
+     "fr.gram.SJ11",
+     "fr.gram.SJ12",
+     "fr.gram.SJ15",
+     "fr.gram.SJ13",
+     "fr.gram.SJ14"
+    ],
+    "C1": [
+     "fr.gram.SJ16"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF024",
+    "fr.gram.FF025",
+    "fr.gram.SJ01",
+    "fr.gram.SJ02",
+    "fr.gram.SJ03",
+    "fr.gram.SJ04",
+    "fr.gram.SJ07",
+    "fr.gram.SJ09",
+    "fr.gram.SJ08",
+    "fr.gram.SJ05",
+    "fr.gram.SJ06",
+    "fr.gram.SJ10",
+    "fr.gram.SJ11",
+    "fr.gram.SJ12",
+    "fr.gram.SJ15",
+    "fr.gram.SJ13",
+    "fr.gram.SJ14",
+    "fr.gram.SJ16"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "A1"
+    ],
+    "flags": [
+     {
+      "band": "A1",
+      "kind": "intentional",
+      "reason": "mood starts with the A2 chunk il faut + infinitive (FF024)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.CD",
+   "lang": "fr",
+   "code": "CD",
+   "name": "Conditionnel and si-clauses",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.hypotheticals"
+   ],
+   "itemCount": 13,
+   "difficultySpan": [
+    25,
+    87
+   ],
+   "bands": {
+    "A1": [],
+    "A2": [
+     "fr.gram.FF026",
+     "fr.gram.FF027"
+    ],
+    "B1": [
+     "fr.gram.CD01",
+     "fr.gram.CD03",
+     "fr.gram.CD02",
+     "fr.gram.CD04"
+    ],
+    "B2": [
+     "fr.gram.CD05",
+     "fr.gram.CD06",
+     "fr.gram.CD07",
+     "fr.gram.CD10",
+     "fr.gram.CD08",
+     "fr.gram.CD09"
+    ],
+    "C1": [
+     "fr.gram.FRP04"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF026",
+    "fr.gram.FF027",
+    "fr.gram.CD01",
+    "fr.gram.CD03",
+    "fr.gram.CD02",
+    "fr.gram.CD04",
+    "fr.gram.CD05",
+    "fr.gram.CD06",
+    "fr.gram.CD07",
+    "fr.gram.CD10",
+    "fr.gram.CD08",
+    "fr.gram.CD09",
+    "fr.gram.FRP04"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "A1"
+    ],
+    "flags": [
+     {
+      "band": "A1",
+      "kind": "intentional",
+      "reason": "je voudrais is taught as a lexical chunk in A1 themes (TH04) before the CD node FF026 at A2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.PR",
+   "lang": "fr",
+   "code": "PR",
+   "name": "Pronouns and order",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.reference"
+   ],
+   "itemCount": 25,
+   "difficultySpan": [
+    18,
+    88
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF028",
+     "fr.gram.FF029"
+    ],
+    "A2": [
+     "fr.gram.FF030",
+     "fr.gram.FF031",
+     "fr.gram.FF032",
+     "fr.gram.FF033",
+     "fr.gram.FF034"
+    ],
+    "B1": [
+     "fr.gram.PR01",
+     "fr.gram.PR02",
+     "fr.gram.PR03",
+     "fr.gram.PR04",
+     "fr.gram.PR05",
+     "fr.gram.PR06",
+     "fr.gram.PR07",
+     "fr.gram.PR09"
+    ],
+    "B2": [
+     "fr.gram.PR14",
+     "fr.gram.PR10",
+     "fr.gram.PR11",
+     "fr.gram.PR12",
+     "fr.gram.PR08",
+     "fr.gram.PR15",
+     "fr.gram.PR17",
+     "fr.gram.PR16",
+     "fr.gram.PR13"
+    ],
+    "C1": [
+     "fr.gram.PR18"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF028",
+    "fr.gram.FF029",
+    "fr.gram.FF030",
+    "fr.gram.FF031",
+    "fr.gram.FF032",
+    "fr.gram.FF033",
+    "fr.gram.FF034",
+    "fr.gram.PR01",
+    "fr.gram.PR02",
+    "fr.gram.PR03",
+    "fr.gram.PR04",
+    "fr.gram.PR05",
+    "fr.gram.PR06",
+    "fr.gram.PR07",
+    "fr.gram.PR09",
+    "fr.gram.PR14",
+    "fr.gram.PR10",
+    "fr.gram.PR11",
+    "fr.gram.PR12",
+    "fr.gram.PR08",
+    "fr.gram.PR15",
+    "fr.gram.PR17",
+    "fr.gram.PR16",
+    "fr.gram.PR13",
+    "fr.gram.PR18"
+   ],
+   "continuity": {
+    "status": "continuous",
+    "missingBands": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "fr.cl.RL",
+   "lang": "fr",
+   "code": "RL",
+   "name": "Relatives and complex clauses",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.clause_linking"
+   ],
+   "itemCount": 13,
+   "difficultySpan": [
+    27,
+    85
+   ],
+   "bands": {
+    "A1": [],
+    "A2": [
+     "fr.gram.FF035",
+     "fr.gram.FF036"
+    ],
+    "B1": [
+     "fr.gram.RL01",
+     "fr.gram.RL02"
+    ],
+    "B2": [
+     "fr.gram.RL03",
+     "fr.gram.RL05",
+     "fr.gram.RL06",
+     "fr.gram.RL07",
+     "fr.gram.RL10",
+     "fr.gram.RL04",
+     "fr.gram.RL08",
+     "fr.gram.RL09"
+    ],
+    "C1": [
+     "fr.gram.FRP08"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF035",
+    "fr.gram.FF036",
+    "fr.gram.RL01",
+    "fr.gram.RL02",
+    "fr.gram.RL03",
+    "fr.gram.RL05",
+    "fr.gram.RL06",
+    "fr.gram.RL07",
+    "fr.gram.RL10",
+    "fr.gram.RL04",
+    "fr.gram.RL08",
+    "fr.gram.RL09",
+    "fr.gram.FRP08"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "A1"
+    ],
+    "flags": [
+     {
+      "band": "A1",
+      "kind": "intentional",
+      "reason": "relative clauses start at A2 (où, qui/que)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.PS",
+   "lang": "fr",
+   "code": "PS",
+   "name": "Passive, voice and se faire",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.voice_valency"
+   ],
+   "itemCount": 11,
+   "difficultySpan": [
+    27,
+    85
+   ],
+   "bands": {
+    "A1": [],
+    "A2": [
+     "fr.gram.FF037",
+     "fr.gram.FF038"
+    ],
+    "B1": [
+     "fr.gram.PS01"
+    ],
+    "B2": [
+     "fr.gram.PS02",
+     "fr.gram.PS03",
+     "fr.gram.PS04",
+     "fr.gram.PS08",
+     "fr.gram.PS05",
+     "fr.gram.PS06",
+     "fr.gram.PS07"
+    ],
+    "C1": [
+     "fr.gram.FRP05"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF037",
+    "fr.gram.FF038",
+    "fr.gram.PS01",
+    "fr.gram.PS02",
+    "fr.gram.PS03",
+    "fr.gram.PS04",
+    "fr.gram.PS08",
+    "fr.gram.PS05",
+    "fr.gram.PS06",
+    "fr.gram.PS07",
+    "fr.gram.FRP05"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "A1"
+    ],
+    "flags": [
+     {
+      "band": "A1",
+      "kind": "intentional",
+      "reason": "voice starts at A2 (on, être + participle as state)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.PP",
+   "lang": "fr",
+   "code": "PP",
+   "name": "Participle agreement",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.verb_morphology",
+    "cat.orthography_script"
+   ],
+   "itemCount": 8,
+   "difficultySpan": [
+    33,
+    77
+   ],
+   "bands": {
+    "A1": [],
+    "A2": [
+     "fr.gram.FF039",
+     "fr.gram.FF040"
+    ],
+    "B1": [
+     "fr.gram.PP01",
+     "fr.gram.PP02"
+    ],
+    "B2": [
+     "fr.gram.PP03",
+     "fr.gram.PP04",
+     "fr.gram.PP05",
+     "fr.gram.PP06"
+    ],
+    "C1": []
+   },
+   "thread": [
+    "fr.gram.FF039",
+    "fr.gram.FF040",
+    "fr.gram.PP01",
+    "fr.gram.PP02",
+    "fr.gram.PP03",
+    "fr.gram.PP04",
+    "fr.gram.PP05",
+    "fr.gram.PP06"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "A1",
+     "C1"
+    ],
+    "flags": [
+     {
+      "band": "A1",
+      "kind": "intentional",
+      "reason": "agreement needs the passé composé (A2)"
+     },
+     {
+      "band": "C1",
+      "kind": "intentional",
+      "reason": "closed system complete by B2+; C1 work in this area happens in lexis/style nodes (CN, NM, SX, RG) and in proposed C1 patches elsewhere"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.NM",
+   "lang": "fr",
+   "code": "NM",
+   "name": "Nominalisation and word formation",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.word_formation",
+    "cat.clause_linking"
+   ],
+   "itemCount": 12,
+   "difficultySpan": [
+    20,
+    84
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF041"
+    ],
+    "A2": [
+     "fr.gram.FF042",
+     "fr.gram.FF043"
+    ],
+    "B1": [
+     "fr.gram.FRP09"
+    ],
+    "B2": [
+     "fr.gram.NM01",
+     "fr.gram.NM03",
+     "fr.gram.NM02",
+     "fr.gram.NM07",
+     "fr.gram.NM04",
+     "fr.gram.NM05",
+     "fr.gram.NM06"
+    ],
+    "C1": [
+     "fr.gram.NM08"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF041",
+    "fr.gram.FF042",
+    "fr.gram.FF043",
+    "fr.gram.FRP09",
+    "fr.gram.NM01",
+    "fr.gram.NM03",
+    "fr.gram.NM02",
+    "fr.gram.NM07",
+    "fr.gram.NM04",
+    "fr.gram.NM05",
+    "fr.gram.NM06",
+    "fr.gram.NM08"
+   ],
+   "continuity": {
+    "status": "continuous",
+    "missingBands": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "fr.cl.CN",
+   "lang": "fr",
+   "code": "CN",
+   "name": "Connecteurs logiques",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.discourse_cohesion",
+    "cat.cause_purpose",
+    "cat.concession_contrast"
+   ],
+   "itemCount": 22,
+   "difficultySpan": [
+    9,
+    85
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF044",
+     "fr.gram.FF045",
+     "fr.gram.FF046",
+     "fr.gram.FF047"
+    ],
+    "A2": [
+     "fr.gram.FF048",
+     "fr.gram.FF049"
+    ],
+    "B1": [
+     "fr.gram.CN01"
+    ],
+    "B2": [
+     "fr.gram.CN02",
+     "fr.gram.CN03",
+     "fr.gram.CN05",
+     "fr.gram.CN06",
+     "fr.gram.CN04",
+     "fr.gram.CN07",
+     "fr.gram.CN08",
+     "fr.gram.CN09",
+     "fr.gram.CN10",
+     "fr.gram.CN11",
+     "fr.gram.CN12",
+     "fr.gram.CN13",
+     "fr.gram.CN14"
+    ],
+    "C1": [
+     "fr.gram.CN15",
+     "fr.gram.CN16"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF044",
+    "fr.gram.FF045",
+    "fr.gram.FF046",
+    "fr.gram.FF047",
+    "fr.gram.FF048",
+    "fr.gram.FF049",
+    "fr.gram.CN01",
+    "fr.gram.CN02",
+    "fr.gram.CN03",
+    "fr.gram.CN05",
+    "fr.gram.CN06",
+    "fr.gram.CN04",
+    "fr.gram.CN07",
+    "fr.gram.CN08",
+    "fr.gram.CN09",
+    "fr.gram.CN10",
+    "fr.gram.CN11",
+    "fr.gram.CN12",
+    "fr.gram.CN13",
+    "fr.gram.CN14",
+    "fr.gram.CN15",
+    "fr.gram.CN16"
+   ],
+   "continuity": {
+    "status": "continuous",
+    "missingBands": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "fr.cl.DR",
+   "lang": "fr",
+   "code": "DR",
+   "name": "Discours rapporté and tense sequence",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.reported_speech"
+   ],
+   "itemCount": 12,
+   "difficultySpan": [
+    32,
+    86
+   ],
+   "bands": {
+    "A1": [],
+    "A2": [
+     "fr.gram.FF050",
+     "fr.gram.FF051"
+    ],
+    "B1": [
+     "fr.gram.DR01",
+     "fr.gram.DR02"
+    ],
+    "B2": [
+     "fr.gram.DR03",
+     "fr.gram.DR06",
+     "fr.gram.DR04",
+     "fr.gram.DR05",
+     "fr.gram.DR08",
+     "fr.gram.DR07",
+     "fr.gram.DR09"
+    ],
+    "C1": [
+     "fr.gram.FRP03"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF050",
+    "fr.gram.FF051",
+    "fr.gram.DR01",
+    "fr.gram.DR02",
+    "fr.gram.DR03",
+    "fr.gram.DR06",
+    "fr.gram.DR04",
+    "fr.gram.DR05",
+    "fr.gram.DR08",
+    "fr.gram.DR07",
+    "fr.gram.DR09",
+    "fr.gram.FRP03"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "A1"
+    ],
+    "flags": [
+     {
+      "band": "A1",
+      "kind": "intentional",
+      "reason": "reported speech starts at A2 (dire que)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.MR",
+   "lang": "fr",
+   "code": "MR",
+   "name": "Mise en relief",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.addition_focus"
+   ],
+   "itemCount": 9,
+   "difficultySpan": [
+    11,
+    88
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF052"
+    ],
+    "A2": [
+     "fr.gram.FF053"
+    ],
+    "B1": [
+     "fr.gram.MR01"
+    ],
+    "B2": [
+     "fr.gram.MR02",
+     "fr.gram.MR03",
+     "fr.gram.MR04",
+     "fr.gram.MR06",
+     "fr.gram.MR05"
+    ],
+    "C1": [
+     "fr.gram.MR07"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF052",
+    "fr.gram.FF053",
+    "fr.gram.MR01",
+    "fr.gram.MR02",
+    "fr.gram.MR03",
+    "fr.gram.MR04",
+    "fr.gram.MR06",
+    "fr.gram.MR05",
+    "fr.gram.MR07"
+   ],
+   "continuity": {
+    "status": "continuous",
+    "missingBands": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "fr.cl.NG",
+   "lang": "fr",
+   "code": "NG",
+   "name": "Negation",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.negation"
+   ],
+   "itemCount": 14,
+   "difficultySpan": [
+    12,
+    88
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF054",
+     "fr.gram.FF055"
+    ],
+    "A2": [
+     "fr.gram.FF056",
+     "fr.gram.FF057"
+    ],
+    "B1": [
+     "fr.gram.NG01",
+     "fr.gram.NG02"
+    ],
+    "B2": [
+     "fr.gram.NG03",
+     "fr.gram.NG04",
+     "fr.gram.NG06",
+     "fr.gram.NG07",
+     "fr.gram.NG08",
+     "fr.gram.NG09",
+     "fr.gram.NG05"
+    ],
+    "C1": [
+     "fr.gram.FRP06"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF054",
+    "fr.gram.FF055",
+    "fr.gram.FF056",
+    "fr.gram.FF057",
+    "fr.gram.NG01",
+    "fr.gram.NG02",
+    "fr.gram.NG03",
+    "fr.gram.NG04",
+    "fr.gram.NG06",
+    "fr.gram.NG07",
+    "fr.gram.NG08",
+    "fr.gram.NG09",
+    "fr.gram.NG05",
+    "fr.gram.FRP06"
+   ],
+   "continuity": {
+    "status": "continuous",
+    "missingBands": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "fr.cl.GR",
+   "lang": "fr",
+   "code": "GR",
+   "name": "Gérondif, participe présent, infinitive constructions",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.clause_linking",
+    "cat.time_sequence"
+   ],
+   "itemCount": 13,
+   "difficultySpan": [
+    18,
+    88
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF058"
+    ],
+    "A2": [
+     "fr.gram.FF059",
+     "fr.gram.FF060"
+    ],
+    "B1": [
+     "fr.gram.GR05",
+     "fr.gram.GR01"
+    ],
+    "B2": [
+     "fr.gram.GR02",
+     "fr.gram.GR04",
+     "fr.gram.GR06",
+     "fr.gram.GR03",
+     "fr.gram.GR07",
+     "fr.gram.FRP01",
+     "fr.gram.GR08"
+    ],
+    "C1": [
+     "fr.gram.GR09"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF058",
+    "fr.gram.FF059",
+    "fr.gram.FF060",
+    "fr.gram.GR05",
+    "fr.gram.GR01",
+    "fr.gram.GR02",
+    "fr.gram.GR04",
+    "fr.gram.GR06",
+    "fr.gram.GR03",
+    "fr.gram.GR07",
+    "fr.gram.FRP01",
+    "fr.gram.GR08",
+    "fr.gram.GR09"
+   ],
+   "continuity": {
+    "status": "continuous",
+    "missingBands": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "fr.cl.RG",
+   "lang": "fr",
+   "code": "RG",
+   "name": "Register, spoken French and interrogation",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.politeness_register",
+    "cat.interrogation"
+   ],
+   "itemCount": 19,
+   "difficultySpan": [
+    8,
+    89
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF061",
+     "fr.gram.FF062"
+    ],
+    "A2": [
+     "fr.gram.FF063",
+     "fr.gram.FF064",
+     "fr.gram.FF065"
+    ],
+    "B1": [
+     "fr.gram.RG01",
+     "fr.gram.RG02",
+     "fr.gram.RG03"
+    ],
+    "B2": [
+     "fr.gram.RG04",
+     "fr.gram.RG06",
+     "fr.gram.RG07",
+     "fr.gram.RG08",
+     "fr.gram.RG05",
+     "fr.gram.RG09",
+     "fr.gram.RG10",
+     "fr.gram.RG12",
+     "fr.gram.RG11"
+    ],
+    "C1": [
+     "fr.gram.RG13",
+     "fr.gram.RG14"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF061",
+    "fr.gram.FF062",
+    "fr.gram.FF063",
+    "fr.gram.FF064",
+    "fr.gram.FF065",
+    "fr.gram.RG01",
+    "fr.gram.RG02",
+    "fr.gram.RG03",
+    "fr.gram.RG04",
+    "fr.gram.RG06",
+    "fr.gram.RG07",
+    "fr.gram.RG08",
+    "fr.gram.RG05",
+    "fr.gram.RG09",
+    "fr.gram.RG10",
+    "fr.gram.RG12",
+    "fr.gram.RG11",
+    "fr.gram.RG13",
+    "fr.gram.RG14"
+   ],
+   "continuity": {
+    "status": "continuous",
+    "missingBands": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "fr.cl.AR",
+   "lang": "fr",
+   "code": "AR",
+   "name": "Articles, determiners, quantifiers",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.noun_phrase"
+   ],
+   "itemCount": 20,
+   "difficultySpan": [
+    8,
+    72
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF066",
+     "fr.gram.FF067",
+     "fr.gram.FF068",
+     "fr.gram.FF069",
+     "fr.gram.FF070",
+     "fr.gram.FF071",
+     "fr.gram.FF072"
+    ],
+    "A2": [
+     "fr.gram.FF073",
+     "fr.gram.FF074",
+     "fr.gram.FF075"
+    ],
+    "B1": [
+     "fr.gram.AR01",
+     "fr.gram.AR02",
+     "fr.gram.AR03",
+     "fr.gram.AR04"
+    ],
+    "B2": [
+     "fr.gram.AR05",
+     "fr.gram.AR06",
+     "fr.gram.AR07",
+     "fr.gram.AR08",
+     "fr.gram.AR09",
+     "fr.gram.AR10"
+    ],
+    "C1": []
+   },
+   "thread": [
+    "fr.gram.FF066",
+    "fr.gram.FF067",
+    "fr.gram.FF068",
+    "fr.gram.FF069",
+    "fr.gram.FF070",
+    "fr.gram.FF071",
+    "fr.gram.FF072",
+    "fr.gram.FF073",
+    "fr.gram.FF074",
+    "fr.gram.FF075",
+    "fr.gram.AR01",
+    "fr.gram.AR02",
+    "fr.gram.AR03",
+    "fr.gram.AR04",
+    "fr.gram.AR05",
+    "fr.gram.AR06",
+    "fr.gram.AR07",
+    "fr.gram.AR08",
+    "fr.gram.AR09",
+    "fr.gram.AR10"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "C1"
+    ],
+    "flags": [
+     {
+      "band": "C1",
+      "kind": "intentional",
+      "reason": "closed system complete by B2+; C1 work in this area happens in lexis/style nodes (CN, NM, SX, RG) and in proposed C1 patches elsewhere"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.PV",
+   "lang": "fr",
+   "code": "PV",
+   "name": "Prepositions and verb government",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.argument_marking",
+    "cat.topic_viewpoint"
+   ],
+   "itemCount": 16,
+   "difficultySpan": [
+    12,
+    77
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF076",
+     "fr.gram.FF077",
+     "fr.gram.FF078",
+     "fr.gram.FF079"
+    ],
+    "A2": [
+     "fr.gram.FF080",
+     "fr.gram.FF081"
+    ],
+    "B1": [
+     "fr.gram.PV01",
+     "fr.gram.PV02"
+    ],
+    "B2": [
+     "fr.gram.PV04",
+     "fr.gram.PV03",
+     "fr.gram.PV05",
+     "fr.gram.PV06",
+     "fr.gram.PV07",
+     "fr.gram.PV09",
+     "fr.gram.PV10",
+     "fr.gram.PV08"
+    ],
+    "C1": []
+   },
+   "thread": [
+    "fr.gram.FF076",
+    "fr.gram.FF077",
+    "fr.gram.FF078",
+    "fr.gram.FF079",
+    "fr.gram.FF080",
+    "fr.gram.FF081",
+    "fr.gram.PV01",
+    "fr.gram.PV02",
+    "fr.gram.PV04",
+    "fr.gram.PV03",
+    "fr.gram.PV05",
+    "fr.gram.PV06",
+    "fr.gram.PV07",
+    "fr.gram.PV09",
+    "fr.gram.PV10",
+    "fr.gram.PV08"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "C1"
+    ],
+    "flags": [
+     {
+      "band": "C1",
+      "kind": "intentional",
+      "reason": "closed system complete by B2+; C1 work in this area happens in lexis/style nodes (CN, NM, SX, RG) and in proposed C1 patches elsewhere"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.AJ",
+   "lang": "fr",
+   "code": "AJ",
+   "name": "Adjectives, adverbs, comparison",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.comparison_degree",
+    "cat.noun_phrase"
+   ],
+   "itemCount": 15,
+   "difficultySpan": [
+    15,
+    77
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF082",
+     "fr.gram.FF083",
+     "fr.gram.FF084"
+    ],
+    "A2": [
+     "fr.gram.FF085",
+     "fr.gram.FF086",
+     "fr.gram.FF087"
+    ],
+    "B1": [
+     "fr.gram.AJ01",
+     "fr.gram.AJ02",
+     "fr.gram.AJ03"
+    ],
+    "B2": [
+     "fr.gram.AJ04",
+     "fr.gram.AJ05",
+     "fr.gram.FRP02",
+     "fr.gram.AJ07",
+     "fr.gram.AJ08",
+     "fr.gram.AJ06"
+    ],
+    "C1": []
+   },
+   "thread": [
+    "fr.gram.FF082",
+    "fr.gram.FF083",
+    "fr.gram.FF084",
+    "fr.gram.FF085",
+    "fr.gram.FF086",
+    "fr.gram.FF087",
+    "fr.gram.AJ01",
+    "fr.gram.AJ02",
+    "fr.gram.AJ03",
+    "fr.gram.AJ04",
+    "fr.gram.AJ05",
+    "fr.gram.FRP02",
+    "fr.gram.AJ07",
+    "fr.gram.AJ08",
+    "fr.gram.AJ06"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "C1"
+    ],
+    "flags": [
+     {
+      "band": "C1",
+      "kind": "intentional",
+      "reason": "closed system complete by B2+; C1 work in this area happens in lexis/style nodes (CN, NM, SX, RG) and in proposed C1 patches elsewhere"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.SX",
+   "lang": "fr",
+   "code": "SX",
+   "name": "Syntax, impersonals and sentence structure",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.clause_linking",
+    "cat.discourse_cohesion"
+   ],
+   "itemCount": 12,
+   "difficultySpan": [
+    7,
+    88
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF088",
+     "fr.gram.FF089",
+     "fr.gram.FF090"
+    ],
+    "A2": [
+     "fr.gram.FF091",
+     "fr.gram.FF092"
+    ],
+    "B1": [
+     "fr.gram.SX01"
+    ],
+    "B2": [
+     "fr.gram.SX02",
+     "fr.gram.SX03",
+     "fr.gram.SX07",
+     "fr.gram.SX04",
+     "fr.gram.SX05"
+    ],
+    "C1": [
+     "fr.gram.SX06"
+    ]
+   },
+   "thread": [
+    "fr.gram.FF088",
+    "fr.gram.FF089",
+    "fr.gram.FF090",
+    "fr.gram.FF091",
+    "fr.gram.FF092",
+    "fr.gram.SX01",
+    "fr.gram.SX02",
+    "fr.gram.SX03",
+    "fr.gram.SX07",
+    "fr.gram.SX04",
+    "fr.gram.SX05",
+    "fr.gram.SX06"
+   ],
+   "continuity": {
+    "status": "continuous",
+    "missingBands": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "fr.cl.OR",
+   "lang": "fr",
+   "code": "OR",
+   "name": "Orthography and homophones",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.orthography_script"
+   ],
+   "itemCount": 13,
+   "difficultySpan": [
+    6,
+    77
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF093",
+     "fr.gram.FF094",
+     "fr.gram.FF095",
+     "fr.gram.FF096"
+    ],
+    "A2": [
+     "fr.gram.FF097",
+     "fr.gram.FF098"
+    ],
+    "B1": [
+     "fr.gram.OR01",
+     "fr.gram.OR02",
+     "fr.gram.OR03"
+    ],
+    "B2": [
+     "fr.gram.OR04",
+     "fr.gram.OR05",
+     "fr.gram.OR06",
+     "fr.gram.OR07"
+    ],
+    "C1": []
+   },
+   "thread": [
+    "fr.gram.FF093",
+    "fr.gram.FF094",
+    "fr.gram.FF095",
+    "fr.gram.FF096",
+    "fr.gram.FF097",
+    "fr.gram.FF098",
+    "fr.gram.OR01",
+    "fr.gram.OR02",
+    "fr.gram.OR03",
+    "fr.gram.OR04",
+    "fr.gram.OR05",
+    "fr.gram.OR06",
+    "fr.gram.OR07"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "C1"
+    ],
+    "flags": [
+     {
+      "band": "C1",
+      "kind": "intentional",
+      "reason": "closed system complete by B2+; C1 work in this area happens in lexis/style nodes (CN, NM, SX, RG) and in proposed C1 patches elsewhere"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr.cl.MD",
+   "lang": "fr",
+   "code": "MD",
+   "name": "Modal and lexical-grammar points",
+   "foundationOnly": false,
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§2, §7.2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§2"
+    }
+   ],
+   "categoryIds": [
+    "cat.mood_modality"
+   ],
+   "itemCount": 12,
+   "difficultySpan": [
+    17,
+    71
+   ],
+   "bands": {
+    "A1": [
+     "fr.gram.FF099",
+     "fr.gram.FF101",
+     "fr.gram.FF100",
+     "fr.gram.FF102"
+    ],
+    "A2": [
+     "fr.gram.FF103",
+     "fr.gram.FF104"
+    ],
+    "B1": [
+     "fr.gram.MD01",
+     "fr.gram.MD02"
+    ],
+    "B2": [
+     "fr.gram.MD03",
+     "fr.gram.MD04",
+     "fr.gram.MD05",
+     "fr.gram.MD06"
+    ],
+    "C1": []
+   },
+   "thread": [
+    "fr.gram.FF099",
+    "fr.gram.FF101",
+    "fr.gram.FF100",
+    "fr.gram.FF102",
+    "fr.gram.FF103",
+    "fr.gram.FF104",
+    "fr.gram.MD01",
+    "fr.gram.MD02",
+    "fr.gram.MD03",
+    "fr.gram.MD04",
+    "fr.gram.MD05",
+    "fr.gram.MD06"
+   ],
+   "continuity": {
+    "status": "flagged",
+    "missingBands": [
+     "C1"
+    ],
+    "flags": [
+     {
+      "band": "C1",
+      "kind": "intentional",
+      "reason": "closed system complete by B2+; C1 work in this area happens in lexis/style nodes (CN, NM, SX, RG) and in proposed C1 patches elsewhere"
+     }
+    ]
+   }
+  }
+ ]
+}

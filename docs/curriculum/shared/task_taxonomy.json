@@ -1,0 +1,1280 @@
+{
+ "id": "shared.task_taxonomy",
+ "version": "1.1",
+ "formats": [
+  "choice",
+  "typedShort",
+  "typedSentence",
+  "spoken",
+  "listenOnly",
+  "readOnly",
+  "free"
+ ],
+ "formatSource": "LANGUAGE_PACK_SPEC §3.13a (binding, ADR-0028)",
+ "formatRule": "no tappable-piece or word-list answer formats; format 'choice' only with perception=true or mockOnly=true; sentence builders are typedSentence with reorder=true; a pack task keeps the mapping, a listed alternative or a stricter production format (typedShort -> typedSentence -> spoken/free) (REVIEW_FABLE F-06)",
+ "coreTypes": [
+  {
+   "id": "core.script.recognition",
+   "name": "Script recognition (letter/kana <-> sound)",
+   "format": "typedShort",
+   "formatAlternatives": [
+    "choice"
+   ],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "glyph -> type the reading; audio -> glyph variant = choice with perception=true (near-miss glyphs)",
+   "defaultSkills": [
+    "reading",
+    "listening"
+   ]
+  },
+  {
+   "id": "core.script.typing",
+   "name": "Script typing (IME, accents, diacritics)",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.script.reading_card",
+   "name": "Reading-first word card (e.g. kanji reading)",
+   "format": "typedShort",
+   "formatAlternatives": [
+    "spoken"
+   ],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.script.component",
+   "name": "Character component builder",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "type the character via IME or handwriting from a component description; nothing is assembled from tappable pieces",
+   "defaultSkills": [
+    "reading",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.vocab.recognition",
+   "name": "Vocabulary recognition in context",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "meaning recall: TL -> gloss (R facet)",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.vocab.listening",
+   "name": "Vocabulary listening card",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "audio -> gloss or transcription (L facet)",
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.vocab.gender_article",
+   "name": "Gender/article card",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "reading",
+    "written_production",
+    "listening"
+   ]
+  },
+  {
+   "id": "core.vocab.collocation",
+   "name": "Collocation cloze/production",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "reading",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.vocab.idiom",
+   "name": "Idiom / set expression card",
+   "format": "typedSentence",
+   "formatAlternatives": [
+    "spoken"
+   ],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "complete/produce the expression in context",
+   "defaultSkills": [
+    "reading",
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.vocab.false_friend",
+   "name": "False-friend trap card",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "produce the right TL word in a context that triggers the false friend",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.vocab.loanword",
+   "name": "Loanword form mapping (source language -> target form)",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.morph.conjugation_typed",
+   "name": "Conjugation / form production, typed",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.morph.conjugation_oral",
+   "name": "Conjugation by ear, spoken",
+   "format": "spoken",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": "route per ALGORITHMS §3.1",
+   "defaultSkills": [
+    "spoken_production",
+    "listening"
+   ]
+  },
+  {
+   "id": "core.morph.form_spotter",
+   "name": "Irregular/stem-change form spotter",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "produce the irregular form",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.morph.counter_number",
+   "name": "Numbers and counters production",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production",
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.grammar.cloze",
+   "name": "Grammar cloze production",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production",
+    "reading"
+   ]
+  },
+  {
+   "id": "core.grammar.contrast_choice",
+   "name": "Contrast / confusable-pair choice",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "produce the right member in context; no options shown",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.grammar.transform",
+   "name": "Structural transform (pronouns, voice, reported speech, merge)",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.grammar.sentence_build",
+   "name": "Sentence ordering / builder",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": true,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "scrambled chunks shown as plain, non-tappable text; learner types the whole sentence; never mastery-eligible",
+   "defaultSkills": [
+    "reading",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.grammar.error_fix",
+   "name": "Find and fix the error",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "reading",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.grammar.error_bank",
+   "name": "Error-bank repair (learner's own errors)",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production",
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.grammar.connector",
+   "name": "Connector cloze / rewrite",
+   "format": "typedShort",
+   "formatAlternatives": [
+    "typedSentence"
+   ],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "reading",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.grammar.spiral_linkback",
+   "name": "Spiral link-back card (earlier pass vs new pass)",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "produce the earlier-pass form, then the new one, in two contexts",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.register.rewrite",
+   "name": "Register rewrite (casual <-> neutral <-> formal)",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "essay",
+   "formatNote": "accepted variants; LLM when enabled",
+   "defaultSkills": [
+    "written_production",
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.register.situation_choice",
+   "name": "Register / social-map situation choice",
+   "format": "typedSentence",
+   "formatAlternatives": [
+    "spoken"
+   ],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "say what you would say; native options shown afterwards",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.register.reduced_form_decode",
+   "name": "Reduced/contracted form decoding",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "dictation",
+   "formatNote": "D facet, text or audio route (ALGORITHMS §20)",
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.pron.minimal_pair",
+   "name": "Minimal-pair identification (HVPT)",
+   "format": "choice",
+   "formatAlternatives": [],
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "perception (facet A)",
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.pron.prosody_card",
+   "name": "Prosody card (pitch, stress, intonation, liaison marking)",
+   "format": "choice",
+   "formatAlternatives": [],
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "perception (facet A)",
+   "defaultSkills": [
+    "listening",
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.pron.contour_production",
+   "name": "Say it and compare (contour / read-aloud ASR)",
+   "format": "spoken",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "shadowing",
+   "formatNote": "grading self; visual pitch aid only",
+   "defaultSkills": [
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.pron.shadowing",
+   "name": "Shadowing",
+   "format": "spoken",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "shadowing",
+   "formatNote": "grading self; exposure, not eligible",
+   "defaultSkills": [
+    "spoken_production",
+    "listening"
+   ]
+  },
+  {
+   "id": "core.pron.accent_variety_id",
+   "name": "Accent / variety identification",
+   "format": "choice",
+   "formatAlternatives": [],
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "perception",
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.listen.dictation",
+   "name": "Dictation",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "dictation",
+   "formatNote": null,
+   "defaultSkills": [
+    "listening",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.listen.partial_dictation_native",
+   "name": "Partial dictation of native clip",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "dictation",
+   "formatNote": null,
+   "defaultSkills": [
+    "listening",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.listen.numbers_audio",
+   "name": "Numbers, dates, names: audio to typed",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "dictation",
+   "formatNote": null,
+   "defaultSkills": [
+    "listening",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.listen.quick_response",
+   "name": "Quick response / audio quiz",
+   "format": "spoken",
+   "formatAlternatives": [
+    "typedShort"
+   ],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "answer the audio question",
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.listen.discourse_function",
+   "name": "Back-channel / discourse-function listening",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "comprehension rule",
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.listen.pragmatic_inference",
+   "name": "Pragmatic inference listening",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "comprehension rule",
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.listen.gist_detail",
+   "name": "Gist and detail after audio",
+   "format": "typedSentence",
+   "formatAlternatives": [
+    "free"
+   ],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "summary",
+   "formatNote": null,
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.listen.exam_mc",
+   "name": "Exam-style listening MC",
+   "format": "choice",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "w11Shape": "mcq",
+   "formatNote": "Mock-Exam mode only (ADR-0005)",
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.listen.extensive",
+   "name": "Extensive listening episode",
+   "format": "listenOnly",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "exposure (+ optional comprehension-rule question)",
+   "defaultSkills": [
+    "listening"
+   ]
+  },
+  {
+   "id": "core.read.timed",
+   "name": "Timed reading with comprehension",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "comprehension rule; timer only in Mock-Exam",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.read.info_retrieval",
+   "name": "Information retrieval (flyer, table, notice)",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "find and type the information",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.read.integrated",
+   "name": "Integrated reading (two texts)",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "comprehension rule",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.read.exam_mc",
+   "name": "Exam-style reading MC",
+   "format": "choice",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "w11Shape": "mcq",
+   "formatNote": "Mock-Exam mode only (ADR-0005)",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.read.extensive_capture",
+   "name": "Extensive reading with tap-to-capture",
+   "format": "readOnly",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "reader with tap-to-capture; exposure",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.read.strategy_card",
+   "name": "Reading-strategy card (skim, scan, infer, predict)",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "comprehension rule; not eligible",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.speak.prompt_response",
+   "name": "Spoken answer to a prompt with a structure target",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "oral_presentation",
+   "formatNote": "spoken; LLM or self",
+   "defaultSkills": [
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.speak.retell",
+   "name": "Retell / summarise orally",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "summary",
+   "formatNote": "spoken",
+   "defaultSkills": [
+    "spoken_production",
+    "reading"
+   ]
+  },
+  {
+   "id": "core.speak.fluency_432",
+   "name": "4/3/2 fluency repetition",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "oral_presentation",
+   "formatNote": "spoken, grading self; not eligible",
+   "defaultSkills": [
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.speak.backchannel_production",
+   "name": "Back-channel production (insert at pauses)",
+   "format": "spoken",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "roleplay",
+   "formatNote": null,
+   "defaultSkills": [
+    "spoken_interaction"
+   ]
+  },
+  {
+   "id": "core.speak.roleplay",
+   "name": "Role-play with AI partner (incl. phone)",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "roleplay",
+   "formatNote": "LLM",
+   "defaultSkills": [
+    "spoken_interaction"
+   ]
+  },
+  {
+   "id": "core.speak.oral_exam_mock",
+   "name": "Oral exam mock (document, prep, monologue, exchange)",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "w11Shape": "oral_presentation",
+   "formatNote": "Mock-Exam mode",
+   "defaultSkills": [
+    "spoken_production",
+    "spoken_interaction"
+   ]
+  },
+  {
+   "id": "core.speak.debate",
+   "name": "Debate with challenges",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "debate",
+   "formatNote": null,
+   "defaultSkills": [
+    "spoken_interaction"
+   ]
+  },
+  {
+   "id": "core.speak.picture_description",
+   "name": "Picture / scene description",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "oral_presentation",
+   "formatNote": null,
+   "defaultSkills": [
+    "spoken_production",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.speak.data_description",
+   "name": "Describe a chart or figure (presentation with data)",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "oral_presentation",
+   "formatNote": null,
+   "defaultSkills": [
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.write.email_letter",
+   "name": "Email / letter / message writing",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "essay",
+   "formatNote": "typed; writing coach",
+   "defaultSkills": [
+    "written_interaction",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.write.essay",
+   "name": "Essay / argumentative text",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "essay",
+   "formatNote": "typed; writing coach",
+   "defaultSkills": [
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.write.summary",
+   "name": "Written summary / compte rendu",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "summary",
+   "formatNote": "typed; writing coach",
+   "defaultSkills": [
+    "written_production",
+    "reading"
+   ]
+  },
+  {
+   "id": "core.write.synthesis",
+   "name": "Synthesis of several documents",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "summary",
+   "formatNote": "typed; writing coach",
+   "defaultSkills": [
+    "written_production",
+    "reading"
+   ]
+  },
+  {
+   "id": "core.write.format_conventions",
+   "name": "Writing conventions (manuscript, punctuation, typography)",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.write.dialogue_completion",
+   "name": "Dialogue completion",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "reading",
+    "written_interaction"
+   ]
+  },
+  {
+   "id": "core.write.paraphrase",
+   "name": "Paraphrase / reformulation",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "cloze",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production",
+    "spoken_production"
+   ]
+  },
+  {
+   "id": "core.write.translation_check",
+   "name": "Short translation with LLM check",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "essay",
+   "formatNote": null,
+   "defaultSkills": [
+    "written_production",
+    "mediation"
+   ]
+  },
+  {
+   "id": "core.mediation.relay",
+   "name": "Mediation: relay or summarise across languages",
+   "format": "free",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mediation_relay",
+   "formatNote": null,
+   "defaultSkills": [
+    "mediation"
+   ]
+  },
+  {
+   "id": "core.assess.probe",
+   "name": "Frontier probe item",
+   "format": "typedShort",
+   "formatAlternatives": [
+    "typedSentence",
+    "spoken",
+    "choice"
+   ],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "production by default (ALGORITHMS §6.4); choice only for perception cells",
+   "defaultSkills": [
+    "reading",
+    "listening",
+    "written_production"
+   ]
+  },
+  {
+   "id": "core.assess.mock_section",
+   "name": "Timed exam mock section",
+   "format": "choice",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "w11Shape": "mcq",
+   "formatNote": "Mock-Exam mode only",
+   "defaultSkills": [
+    "reading",
+    "listening"
+   ]
+  },
+  {
+   "id": "core.culture.capsule",
+   "name": "Culture capsule (60 s) with retrieval items",
+   "format": "typedShort",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "comprehension rule (C facet)",
+   "defaultSkills": [
+    "reading",
+    "listening"
+   ]
+  },
+  {
+   "id": "core.culture.pragmatics_card",
+   "name": "Pragmatics card: what would a native do/say?",
+   "format": "spoken",
+   "formatAlternatives": [
+    "typedSentence"
+   ],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "P facet: say what you would say; native options afterwards",
+   "defaultSkills": [
+    "reading",
+    "listening"
+   ]
+  },
+  {
+   "id": "core.aid.encoding",
+   "name": "Memory aid: image/audio/example (W13 tier A)",
+   "format": "readOnly",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "aid shown; the normal recall task follows; no evidence",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.aid.mnemonic",
+   "name": "Memory aid: mnemonic story or chant (W13 tier B/C, rescue)",
+   "format": "readOnly",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "mcq",
+   "formatNote": "rescue hook shown; re-test follows; no evidence",
+   "defaultSkills": [
+    "reading"
+   ]
+  },
+  {
+   "id": "core.aid.personal_sentence",
+   "name": "Memory aid: personal sentence (W13)",
+   "format": "typedSentence",
+   "formatAlternatives": [],
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "w11Shape": "essay",
+   "formatNote": "LLM-checked when enabled",
+   "defaultSkills": [
+    "written_production"
+   ]
+  }
+ ],
+ "extensions": [
+  {
+   "id": "ja.ext.kana",
+   "covers": "kana systems, special mora"
+  },
+  {
+   "id": "ja.ext.kanji",
+   "covers": "kanji readings, shinjitai, IME homophones, false friends (hanzi branch)"
+  },
+  {
+   "id": "ja.ext.pitch",
+   "covers": "pitch accent"
+  },
+  {
+   "id": "ja.ext.keigo",
+   "covers": "keigo social map and forms"
+  },
+  {
+   "id": "ja.ext.counter",
+   "covers": "counters and sound changes"
+  },
+  {
+   "id": "ja.ext.mimetic",
+   "covers": "onomatopoeia and mimetics"
+  },
+  {
+   "id": "ja.ext.genko",
+   "covers": "genkō yōshi manuscript conventions"
+  },
+  {
+   "id": "fr.ext.gender",
+   "covers": "noun gender"
+  },
+  {
+   "id": "fr.ext.liaison",
+   "covers": "liaison and enchaînement"
+  },
+  {
+   "id": "fr.ext.subjonctif",
+   "covers": "mood choice"
+  },
+  {
+   "id": "fr.ext.agreement",
+   "covers": "participle and adjective agreement"
+  },
+  {
+   "id": "es.ext.tilde",
+   "covers": "accent-mark (tilde) rules"
+  },
+  {
+   "id": "es.ext.ser_estar",
+   "covers": "ser/estar"
+  },
+  {
+   "id": "es.ext.por_para",
+   "covers": "por/para"
+  },
+  {
+   "id": "es.ext.vosotros",
+   "covers": "vosotros/ustedes/vos"
+  },
+  {
+   "id": "es.ext.leismo",
+   "covers": "leísmo norm"
+  },
+  {
+   "id": "es.ext.variety",
+   "covers": "Spain/LatAm variety"
+  },
+  {
+   "id": "es.ext.fr_contrast",
+   "covers": "optional FR<->ES contrast module (default off)"
+  }
+ ],
+ "memoryAidMatrix": {
+  "source": "W13 §2.2 (card-type matrix); legend F=first encounter, L=after 2 lapses, H=hint on demand, P=periodic, '-'=not used",
+  "rows": [
+   {
+    "itemClass": "concrete vocabulary",
+    "langs": [
+     "ja",
+     "fr",
+     "es"
+    ],
+    "image": "F",
+    "mnemonic": "L",
+    "personalSentence": "P",
+    "audio": "F+every review",
+    "gesture": "H"
+   },
+   {
+    "itemClass": "abstract vocabulary",
+    "langs": [
+     "ja",
+     "fr",
+     "es"
+    ],
+    "image": "F (scene)",
+    "mnemonic": "F if hard else L",
+    "personalSentence": "F",
+    "audio": "F",
+    "gesture": "-"
+   },
+   {
+    "itemClass": "kanji reading",
+    "langs": [
+     "ja"
+    ],
+    "image": "-",
+    "mnemonic": "F (readings)",
+    "personalSentence": "L",
+    "audio": "F",
+    "gesture": "H"
+   },
+   {
+    "itemClass": "kanji compound",
+    "langs": [
+     "ja"
+    ],
+    "image": "-",
+    "mnemonic": "L",
+    "personalSentence": "-",
+    "audio": "F",
+    "gesture": "-"
+   },
+   {
+    "itemClass": "grammar pattern",
+    "langs": [
+     "ja",
+     "fr",
+     "es"
+    ],
+    "image": "-",
+    "mnemonic": "L (chant for closed paradigms)",
+    "personalSentence": "F",
+    "audio": "F",
+    "gesture": "H (timeline)"
+   },
+   {
+    "itemClass": "gender",
+    "langs": [
+     "fr",
+     "es"
+    ],
+    "image": "colour edge + F image for exceptions",
+    "mnemonic": "L",
+    "personalSentence": "-",
+    "audio": "F",
+    "gesture": "-"
+   },
+   {
+    "itemClass": "pronunciation target",
+    "langs": [
+     "ja",
+     "fr",
+     "es"
+    ],
+    "image": "contour/mouth icon",
+    "mnemonic": "F (phonetic)",
+    "personalSentence": "-",
+    "audio": "F (minimal pairs)",
+    "gesture": "H"
+   },
+   {
+    "itemClass": "false friend",
+    "langs": [
+     "ja",
+     "fr",
+     "es"
+    ],
+    "image": "-",
+    "mnemonic": "F (trap story)",
+    "personalSentence": "L",
+    "audio": "F",
+    "gesture": "-"
+   },
+   {
+    "itemClass": "counters / irregular readings",
+    "langs": [
+     "ja"
+    ],
+    "image": "-",
+    "mnemonic": "L",
+    "personalSentence": "-",
+    "audio": "F + chant",
+    "gesture": "-"
+   },
+   {
+    "itemClass": "listening / dictation",
+    "langs": [
+     "ja",
+     "fr",
+     "es"
+    ],
+    "image": "-",
+    "mnemonic": "-",
+    "personalSentence": "-",
+    "audio": "core",
+    "gesture": "-"
+   },
+   {
+    "itemClass": "collocation / chunk",
+    "langs": [
+     "ja",
+     "fr",
+     "es"
+    ],
+    "image": "-",
+    "mnemonic": "L",
+    "personalSentence": "F",
+    "audio": "F",
+    "gesture": "-"
+   }
+  ],
+  "note": "ES rows are extrapolated from the FR column by the spine builder (W13 has JA/FR only)."
+ }
+}

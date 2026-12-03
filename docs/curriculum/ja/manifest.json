@@ -1,0 +1,148 @@
+{
+ "id": "ja.pack",
+ "lang": "ja",
+ "name": "Japanese",
+ "version": "0.1.0",
+ "built": "2026-12-02",
+ "status": "A1-C1 grammar spine (unverified) with ai-drafted teaching fields; ceiling ≈ N1; lexicon slice N2-N1",
+ "milestones": "../shared/milestones.json",
+ "taskTaxonomy": "../shared/task_taxonomy.json",
+ "registerModel": "../shared/register_model.json",
+ "scaleTransform": {
+  "source": "W15 (identity) + W9-derived",
+  "knots": {
+   "W15": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "W9-derived": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     100
+    ]
+   ]
+  }
+ },
+ "frameworks": [
+  "CEFR",
+  "JLPT",
+  "W9-stage"
+ ],
+ "scripts": [
+  "kana",
+  "kanji"
+ ],
+ "branchFlags": {
+  "scriptBranch": [
+   "hanzi-native",
+   "kanji-new",
+   "kana-only-for-now"
+  ]
+ },
+ "skillOffsets": {
+  "reading": 0,
+  "listening": 4,
+  "spoken_interaction": 8,
+  "spoken_production": 8,
+  "written_production": 6
+ },
+ "skillOffsetOverrides": {},
+ "frontier": {
+  "targetSuccess": 0.85,
+  "band": [
+   0.8,
+   0.9
+  ],
+  "widenTo": [
+   0.7,
+   0.95
+  ],
+  "prereqThreshold": 0.7,
+  "delta": 13.5,
+  "thetaMax": 108,
+  "note": "θ = d_eff predicts 85 % (FRONTIER_DELTA 13.5, ALGORITHMS §6.1, ADR-0025); thetaMax = 100 + the pack's largest skill offset, so every non-recognition unit satisfies d + offset <= thetaMax (validator V21); prereqThreshold per-pack source values kept, harmonise after calibration (SPINE.md §8)"
+ },
+ "immersionFloor": {
+  "minTargetLanguageShare": "every session offers a natural-speed moment as defined in ALGORITHMS §9.1 (ADR-0030): target-language audio at 1.0x from a full-sentence recording or render, >= 8 / 15 / 45 s in 2-min / 5-min / >=10-min sessions, or in text-first fallback >= 25 / 50 / 150 TL tokens without glosses, with lexical coverage for the learner >= 0.95",
+  "source": "ALGORITHMS §9.1 NATURAL_SPEED_MOMENT; project principle 7"
+ },
+ "contentCeiling": {
+  "label": "≈ N1 (grammar); vocabulary to rank 10,000",
+  "d": 97,
+  "note": "548 grammar items to C1; N2-N1 prerequisites now include a first item-level pass (build/ja_prereq_pass.py, ai-drafted); lexicon slice of about 1,500 lemmas (about 820 in ranks 5,001-10,000 after the band correction, about 300 hand-curated seed lexemes); vocabulary beyond the slice is band-only until S0 ranks exist (M3)"
+ },
+ "files": [
+  "grammar.json",
+  "clusters.json",
+  "spirals.json",
+  "vocab_bands.json",
+  "task_types.json",
+  "cando.json",
+  "culture_strands.json",
+  "register_variants.json",
+  "pronunciation.json",
+  "lexicon_slice.json",
+  "script_units.json"
+ ],
+ "sourceFiles": [
+  "W15_japanese_foundation.md",
+  "W9_japanese_curriculum.md"
+ ],
+ "counts": {
+  "grammarItems": 548,
+  "bySource": {
+   "W15": 256,
+   "W9": 285,
+   "W9-keigo": 5,
+   "proposed": 2
+  },
+  "proposed": 2,
+  "aiDraftedItems": 548,
+  "lexiconSlice": 1515,
+  "taskFormats": {
+   "choice": 8,
+   "free": 13,
+   "listenOnly": 1,
+   "readOnly": 1,
+   "spoken": 7,
+   "typedSentence": 14,
+   "typedShort": 34
+  },
+  "clusters": 27,
+  "clustersContinuous": 15,
+  "spiralThreads": 103,
+  "spiralOfLinks": 146,
+  "vocabBands": 11,
+  "taskTypes": 78,
+  "canDos": 41,
+  "cultureStrands": 25,
+  "variantGroups": 9,
+  "pronunciationTargets": 15,
+  "scriptUnits": 13,
+  "byLabel": {
+   "A1": 71,
+   "A2": 64,
+   "A2+": 31,
+   "B1": 57,
+   "B1+": 16,
+   "B2": 105,
+   "B2+": 54,
+   "C1": 133,
+   "Pre-A1": 17
+  }
+ },
+ "verification": {
+  "status": "ai-drafted",
+  "basis": "structure from model knowledge in the research files (unverified); grammar teaching fields and lexicon slice ai-drafted by the curriculum-data builder 2026-12-02; validate.py checks structure and field presence, not correctness; needs native review"
+ }
+}

@@ -1,0 +1,1415 @@
+{
+ "id": "shared.cluster_categories",
+ "version": "1.0",
+ "rule": "every language cluster maps to >= 1 category (first = primary); a new pack adds its own clusters and one mapping row each",
+ "categories": [
+  {
+   "id": "cat.verb_morphology",
+   "name": "Verb and predicate forms (conjugation, politeness morphology, te-/non-finite forms)",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C24",
+      "ja.cl.C25"
+     ],
+     "primaryOf": [
+      "ja.cl.C24",
+      "ja.cl.C25"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.VB",
+      "fr.cl.PP"
+     ],
+     "primaryOf": [
+      "fr.cl.VB",
+      "fr.cl.PP"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.VB",
+      "es.cl.IM"
+     ],
+     "primaryOf": [
+      "es.cl.VB",
+      "es.cl.IM"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.argument_marking",
+   "name": "Case marking, particles, prepositions and verb government",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C23"
+     ],
+     "primaryOf": [
+      "ja.cl.C23"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.PV"
+     ],
+     "primaryOf": [
+      "fr.cl.PV"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.PP"
+     ],
+     "primaryOf": [
+      "es.cl.PP"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.reference",
+   "name": "Pronouns, deixis and reference",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C30"
+     ],
+     "primaryOf": [
+      "ja.cl.C30"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.PR"
+     ],
+     "primaryOf": [
+      "fr.cl.PR"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.PR"
+     ],
+     "primaryOf": [
+      "es.cl.PR"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.noun_phrase",
+   "name": "Noun phrase: determiners, gender/number, agreement, modification",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C27"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.AR",
+      "fr.cl.AJ"
+     ],
+     "primaryOf": [
+      "fr.cl.AR"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.NO"
+     ],
+     "primaryOf": [
+      "es.cl.NO"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.numbers_time",
+   "name": "Numbers, counters, dates and clock time",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C30"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.NU"
+     ],
+     "primaryOf": [
+      "fr.cl.NU"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.SX"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.tense_aspect_narration",
+   "name": "Tense, aspect and past narration",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C21",
+      "ja.cl.C24"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.PT"
+     ],
+     "primaryOf": [
+      "fr.cl.PT"
+     ],
+     "bandsCovered": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.PAST"
+     ],
+     "primaryOf": [
+      "es.cl.PAST"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.future_intention",
+   "name": "Future, plans, intention and decision",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C02"
+     ],
+     "primaryOf": [
+      "ja.cl.C02"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.FU"
+     ],
+     "primaryOf": [
+      "fr.cl.FU"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.FC"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.hypotheticals",
+   "name": "Conditionals and hypotheticals",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C04"
+     ],
+     "primaryOf": [
+      "ja.cl.C04"
+     ],
+     "bandsCovered": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.CD"
+     ],
+     "primaryOf": [
+      "fr.cl.CD"
+     ],
+     "bandsCovered": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.FC"
+     ],
+     "primaryOf": [
+      "es.cl.FC"
+     ],
+     "bandsCovered": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.mood_modality",
+   "name": "Mood and modality (necessity, obligation, permission, possibility, inference, desire, emotion)",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C02",
+      "ja.cl.C08",
+      "ja.cl.C09",
+      "ja.cl.C11",
+      "ja.cl.C20",
+      "ja.cl.C25"
+     ],
+     "primaryOf": [
+      "ja.cl.C08",
+      "ja.cl.C09",
+      "ja.cl.C11",
+      "ja.cl.C20"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.SJ",
+      "fr.cl.MD"
+     ],
+     "primaryOf": [
+      "fr.cl.SJ",
+      "fr.cl.MD"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.VB",
+      "es.cl.SJ"
+     ],
+     "primaryOf": [
+      "es.cl.SJ"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.negation",
+   "name": "Negation and denial",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C10"
+     ],
+     "primaryOf": [
+      "ja.cl.C10"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.NG"
+     ],
+     "primaryOf": [
+      "fr.cl.NG"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.SX"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.cause_purpose",
+   "name": "Cause, consequence and purpose",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C01",
+      "ja.cl.C14"
+     ],
+     "primaryOf": [
+      "ja.cl.C01"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.CN"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.SX"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.concession_contrast",
+   "name": "Concession and contrast",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C03",
+      "ja.cl.C17"
+     ],
+     "primaryOf": [
+      "ja.cl.C03"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.CN"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.SJ"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.addition_focus",
+   "name": "Addition, limitation, emphasis and focus (incl. clefts)",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C05",
+      "ja.cl.C06",
+      "ja.cl.C07"
+     ],
+     "primaryOf": [
+      "ja.cl.C05",
+      "ja.cl.C06",
+      "ja.cl.C07"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.MR"
+     ],
+     "primaryOf": [
+      "fr.cl.MR"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.SX"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.time_sequence",
+   "name": "Time relations and sequence of events",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C13",
+      "ja.cl.C14"
+     ],
+     "primaryOf": [
+      "ja.cl.C13",
+      "ja.cl.C14"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.PT",
+      "fr.cl.GR"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.SX"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.clause_linking",
+   "name": "Subordination, relative clauses, nominalisation and non-finite clauses",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C27"
+     ],
+     "primaryOf": [
+      "ja.cl.C27"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.RL",
+      "fr.cl.NM",
+      "fr.cl.GR",
+      "fr.cl.SX"
+     ],
+     "primaryOf": [
+      "fr.cl.RL",
+      "fr.cl.GR",
+      "fr.cl.SX"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.PR",
+      "es.cl.IM"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.voice_valency",
+   "name": "Voice, valency, causatives, giving/receiving, se-constructions",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C21"
+     ],
+     "primaryOf": [
+      "ja.cl.C21"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.PS"
+     ],
+     "primaryOf": [
+      "fr.cl.PS"
+     ],
+     "bandsCovered": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.PR"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.reported_speech",
+   "name": "Quotation and reported speech",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C18"
+     ],
+     "primaryOf": [
+      "ja.cl.C18"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.DR"
+     ],
+     "primaryOf": [
+      "fr.cl.DR"
+     ],
+     "bandsCovered": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.SX"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.comparison_degree",
+   "name": "Comparison, degree, tendency and change of state",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C12",
+      "ja.cl.C17"
+     ],
+     "primaryOf": [
+      "ja.cl.C12",
+      "ja.cl.C17"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.AJ"
+     ],
+     "primaryOf": [
+      "fr.cl.AJ"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.NO"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.politeness_register",
+   "name": "Politeness and register (formal, neutral, casual, spoken vs written)",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C19",
+      "ja.cl.C21",
+      "ja.cl.C22",
+      "ja.cl.C24"
+     ],
+     "primaryOf": [
+      "ja.cl.C19",
+      "ja.cl.C22"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.RG"
+     ],
+     "primaryOf": [
+      "fr.cl.RG"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.RG"
+     ],
+     "primaryOf": [
+      "es.cl.RG"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.orthography_script",
+   "name": "Script, orthography and spelling",
+   "languages": {
+    "ja": {
+     "clusters": [],
+     "primaryOf": [],
+     "bandsCovered": []
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.PP",
+      "fr.cl.OR"
+     ],
+     "primaryOf": [
+      "fr.cl.OR"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.OR",
+      "es.cl.A0"
+     ],
+     "primaryOf": [
+      "es.cl.OR",
+      "es.cl.A0"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.topic_viewpoint",
+   "name": "Topic, viewpoint, relation and basis",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C15",
+      "ja.cl.C16"
+     ],
+     "primaryOf": [
+      "ja.cl.C15",
+      "ja.cl.C16"
+     ],
+     "bandsCovered": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.PV"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.PP"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.discourse_cohesion",
+   "name": "Discourse organisation, connectors and cohesion",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C06",
+      "ja.cl.C20"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.CN",
+      "fr.cl.SX"
+     ],
+     "primaryOf": [
+      "fr.cl.CN"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.SX"
+     ],
+     "primaryOf": [
+      "es.cl.SX"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.interrogation",
+   "name": "Questions and interrogation",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C23",
+      "ja.cl.C30"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.RG"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.SX"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cat.word_formation",
+   "name": "Word formation and derivation",
+   "languages": {
+    "ja": {
+     "clusters": [
+      "ja.cl.C12"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "fr": {
+     "clusters": [
+      "fr.cl.NM"
+     ],
+     "primaryOf": [
+      "fr.cl.NM"
+     ],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    },
+    "es": {
+     "clusters": [
+      "es.cl.OR"
+     ],
+     "primaryOf": [],
+     "bandsCovered": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+     ]
+    }
+   }
+  }
+ ],
+ "mapping": {
+  "ja": {
+   "C01": [
+    "cat.cause_purpose"
+   ],
+   "C02": [
+    "cat.future_intention",
+    "cat.mood_modality"
+   ],
+   "C03": [
+    "cat.concession_contrast"
+   ],
+   "C04": [
+    "cat.hypotheticals"
+   ],
+   "C05": [
+    "cat.addition_focus"
+   ],
+   "C06": [
+    "cat.addition_focus",
+    "cat.discourse_cohesion"
+   ],
+   "C07": [
+    "cat.addition_focus"
+   ],
+   "C08": [
+    "cat.mood_modality"
+   ],
+   "C09": [
+    "cat.mood_modality"
+   ],
+   "C10": [
+    "cat.negation"
+   ],
+   "C11": [
+    "cat.mood_modality"
+   ],
+   "C12": [
+    "cat.comparison_degree",
+    "cat.word_formation"
+   ],
+   "C13": [
+    "cat.time_sequence"
+   ],
+   "C14": [
+    "cat.time_sequence",
+    "cat.cause_purpose"
+   ],
+   "C15": [
+    "cat.topic_viewpoint"
+   ],
+   "C16": [
+    "cat.topic_viewpoint"
+   ],
+   "C17": [
+    "cat.comparison_degree",
+    "cat.concession_contrast"
+   ],
+   "C18": [
+    "cat.reported_speech"
+   ],
+   "C19": [
+    "cat.politeness_register"
+   ],
+   "C20": [
+    "cat.mood_modality",
+    "cat.discourse_cohesion"
+   ],
+   "C21": [
+    "cat.voice_valency",
+    "cat.tense_aspect_narration",
+    "cat.politeness_register"
+   ],
+   "C22": [
+    "cat.politeness_register"
+   ],
+   "C23": [
+    "cat.argument_marking",
+    "cat.interrogation"
+   ],
+   "C24": [
+    "cat.verb_morphology",
+    "cat.politeness_register",
+    "cat.tense_aspect_narration"
+   ],
+   "C25": [
+    "cat.verb_morphology",
+    "cat.mood_modality"
+   ],
+   "C27": [
+    "cat.clause_linking",
+    "cat.noun_phrase"
+   ],
+   "C30": [
+    "cat.reference",
+    "cat.numbers_time",
+    "cat.interrogation"
+   ]
+  },
+  "fr": {
+   "VB": [
+    "cat.verb_morphology"
+   ],
+   "NU": [
+    "cat.numbers_time"
+   ],
+   "PT": [
+    "cat.tense_aspect_narration",
+    "cat.time_sequence"
+   ],
+   "FU": [
+    "cat.future_intention"
+   ],
+   "SJ": [
+    "cat.mood_modality"
+   ],
+   "CD": [
+    "cat.hypotheticals"
+   ],
+   "PR": [
+    "cat.reference"
+   ],
+   "RL": [
+    "cat.clause_linking"
+   ],
+   "PS": [
+    "cat.voice_valency"
+   ],
+   "PP": [
+    "cat.verb_morphology",
+    "cat.orthography_script"
+   ],
+   "NM": [
+    "cat.word_formation",
+    "cat.clause_linking"
+   ],
+   "CN": [
+    "cat.discourse_cohesion",
+    "cat.cause_purpose",
+    "cat.concession_contrast"
+   ],
+   "DR": [
+    "cat.reported_speech"
+   ],
+   "MR": [
+    "cat.addition_focus"
+   ],
+   "NG": [
+    "cat.negation"
+   ],
+   "GR": [
+    "cat.clause_linking",
+    "cat.time_sequence"
+   ],
+   "RG": [
+    "cat.politeness_register",
+    "cat.interrogation"
+   ],
+   "AR": [
+    "cat.noun_phrase"
+   ],
+   "PV": [
+    "cat.argument_marking",
+    "cat.topic_viewpoint"
+   ],
+   "AJ": [
+    "cat.comparison_degree",
+    "cat.noun_phrase"
+   ],
+   "SX": [
+    "cat.clause_linking",
+    "cat.discourse_cohesion"
+   ],
+   "OR": [
+    "cat.orthography_script"
+   ],
+   "MD": [
+    "cat.mood_modality"
+   ]
+  },
+  "es": {
+   "NO": [
+    "cat.noun_phrase",
+    "cat.comparison_degree"
+   ],
+   "PR": [
+    "cat.reference",
+    "cat.voice_valency",
+    "cat.clause_linking"
+   ],
+   "VB": [
+    "cat.verb_morphology",
+    "cat.mood_modality"
+   ],
+   "PAST": [
+    "cat.tense_aspect_narration"
+   ],
+   "FC": [
+    "cat.hypotheticals",
+    "cat.future_intention"
+   ],
+   "SJ": [
+    "cat.mood_modality",
+    "cat.concession_contrast"
+   ],
+   "IM": [
+    "cat.verb_morphology",
+    "cat.clause_linking"
+   ],
+   "PP": [
+    "cat.argument_marking",
+    "cat.topic_viewpoint"
+   ],
+   "SX": [
+    "cat.discourse_cohesion",
+    "cat.interrogation",
+    "cat.negation",
+    "cat.reported_speech",
+    "cat.numbers_time",
+    "cat.cause_purpose",
+    "cat.addition_focus",
+    "cat.time_sequence"
+   ],
+   "OR": [
+    "cat.orthography_script",
+    "cat.word_formation"
+   ],
+   "RG": [
+    "cat.politeness_register"
+   ],
+   "A0": [
+    "cat.orthography_script"
+   ]
+  }
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "lang": "es",
+ "schema": "VocabBand",
+ "bands": [
+  {
+   "id": "es.vocab.B01",
+   "lang": "es",
+   "legacyIds": [
+    "W17:S0"
+   ],
+   "rankFrom": 1,
+   "rankTo": 500,
+   "difficultyWindow": [
+    0,
+    18
+   ],
+   "difficulty": 0,
+   "exitLabel": "A1",
+   "approxSize": 500,
+   "coverage": null,
+   "notes": null,
+   "difficultySource": {
+    "value": [
+     0,
+     12
+    ],
+    "scale": "W17",
+    "method": "W17 §3.3 d range; rescaled"
+   },
+   "prereqs": [],
+   "spiralOf": null,
+   "taskTypes": [
+    "es.task.ST01",
+    "es.task.ST23"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "Pre-A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.3",
+     "row": "S0"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.vocab.B02",
+   "lang": "es",
+   "legacyIds": [
+    "W17:S1"
+   ],
+   "rankFrom": 501,
+   "rankTo": 1500,
+   "difficultyWindow": [
+    18,
+    35
+   ],
+   "difficulty": 18,
+   "exitLabel": "A2",
+   "approxSize": 1000,
+   "coverage": null,
+   "notes": null,
+   "difficultySource": {
+    "value": [
+     12,
+     28
+    ],
+    "scale": "W17",
+    "method": "W17 §3.3 d range; rescaled"
+   },
+   "prereqs": [
+    "es.vocab.B01"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "es.task.ST01",
+    "es.task.ST23"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [
+    "es.culture.S04",
+    "es.culture.S06"
+   ],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.3",
+     "row": "S1"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.vocab.B03",
+   "lang": "es",
+   "legacyIds": [
+    "W17:S2"
+   ],
+   "rankFrom": 1501,
+   "rankTo": 3000,
+   "difficultyWindow": [
+    35,
+    50
+   ],
+   "difficulty": 35,
+   "exitLabel": "B1",
+   "approxSize": 1500,
+   "coverage": null,
+   "notes": null,
+   "difficultySource": {
+    "value": [
+     28,
+     42
+    ],
+    "scale": "W17",
+    "method": "W17 §3.3 d range; rescaled"
+   },
+   "prereqs": [
+    "es.vocab.B02"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "es.task.ST01",
+    "es.task.ST23",
+    "es.task.ST19"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A2",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.3",
+     "row": "S2"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.vocab.B04",
+   "lang": "es",
+   "legacyIds": [
+    "W17:S3"
+   ],
+   "rankFrom": 3001,
+   "rankTo": 5000,
+   "difficultyWindow": [
+    50,
+    65
+   ],
+   "difficulty": 50,
+   "exitLabel": "B2",
+   "approxSize": 2000,
+   "coverage": null,
+   "notes": null,
+   "difficultySource": {
+    "value": [
+     42,
+     58
+    ],
+    "scale": "W17",
+    "method": "W17 §3.3 d range; rescaled"
+   },
+   "prereqs": [
+    "es.vocab.B03"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "es.task.ST01",
+    "es.task.ST23",
+    "es.task.ST19"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.3",
+     "row": "S3"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.vocab.B05",
+   "lang": "es",
+   "legacyIds": [
+    "W17:S4"
+   ],
+   "rankFrom": 5001,
+   "rankTo": 8000,
+   "difficultyWindow": [
+    65,
+    78
+   ],
+   "difficulty": 65,
+   "exitLabel": "B2+",
+   "approxSize": 3000,
+   "coverage": null,
+   "notes": null,
+   "difficultySource": {
+    "value": [
+     58,
+     72
+    ],
+    "scale": "W17",
+    "method": "W17 §3.3 d range; rescaled"
+   },
+   "prereqs": [
+    "es.vocab.B04"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "es.task.ST01",
+    "es.task.ST23",
+    "es.task.ST19"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B2",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.3",
+     "row": "S4"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.vocab.B06",
+   "lang": "es",
+   "legacyIds": [
+    "W17:S5"
+   ],
+   "rankFrom": 8001,
+   "rankTo": 12000,
+   "difficultyWindow": [
+    78,
+    93
+   ],
+   "difficulty": 78,
+   "exitLabel": "C1",
+   "approxSize": 4000,
+   "coverage": null,
+   "notes": null,
+   "difficultySource": {
+    "value": [
+     72,
+     86
+    ],
+    "scale": "W17",
+    "method": "W17 §3.3 d range; rescaled"
+   },
+   "prereqs": [
+    "es.vocab.B05"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "es.task.ST01",
+    "es.task.ST23",
+    "es.task.ST19"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B2+",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.3",
+     "row": "S5"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.vocab.B07",
+   "lang": "es",
+   "legacyIds": [
+    "W17:S6"
+   ],
+   "rankFrom": 12001,
+   "rankTo": 20000,
+   "difficultyWindow": [
+    93,
+    100
+   ],
+   "difficulty": 93,
+   "exitLabel": "C2",
+   "approxSize": 8000,
+   "coverage": null,
+   "notes": "open-ended top band",
+   "difficultySource": {
+    "value": [
+     86,
+     100
+    ],
+    "scale": "W17",
+    "method": "W17 §3.3 d range; rescaled"
+   },
+   "prereqs": [
+    "es.vocab.B06"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "es.task.ST01",
+    "es.task.ST23",
+    "es.task.ST19"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "C1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.3",
+     "row": "S6"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  }
+ ],
+ "lexicalSets": [
+  {
+   "id": "es.lex.LATAM_PAIRS",
+   "lang": "es",
+   "name": "Spain-LatAm lexical pairs (40 planned, W17 §3.3)",
+   "difficultyWindow": [
+    43,
+    81
+   ],
+   "status": "source",
+   "gapRef": null,
+   "cultureRefs": [
+    "es.culture.S21"
+   ],
+   "taskTypes": [
+    "es.task.ST33"
+   ],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.3"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.lex.IDIOMS24",
+   "lang": "es",
+   "name": "Fixed expressions and idioms, 24 for B1-B2 (W17 §3.3)",
+   "difficultyWindow": [
+    48,
+    74
+   ],
+   "status": "source",
+   "gapRef": null,
+   "cultureRefs": [
+    "es.culture.S17"
+   ],
+   "taskTypes": [
+    "es.task.ST24"
+   ],
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.3"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  }
+ ]
+}

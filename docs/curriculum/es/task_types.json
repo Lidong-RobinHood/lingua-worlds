@@ -1,0 +1,1402 @@
+{
+ "lang": "es",
+ "schema": "TaskType",
+ "taxonomy": "shared/task_taxonomy.json",
+ "count": 45,
+ "taskTypes": [
+  {
+   "id": "es.task.ST01",
+   "code": "ST01",
+   "lang": "es",
+   "name": "Gender/article card (el/la; heard or seen)",
+   "coreType": "core.vocab.gender_article",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W/L",
+   "modality": "screen, A",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "-ma/-aje exceptions; DE gender-clash set",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST01"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST02",
+   "code": "ST02",
+   "lang": "es",
+   "name": "Conjugation production (tense/person typed)",
+   "coreType": "core.morph.conjugation_typed",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "engine in section 4",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST02"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST03",
+   "code": "ST03",
+   "lang": "es",
+   "name": "Conjugation by ear (say the form)",
+   "coreType": "core.morph.conjugation_oral",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "route per ALGORITHMS §3.1",
+   "skillsRaw": "S/L",
+   "modality": "A",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "hands-free",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST03"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST04",
+   "code": "ST04",
+   "lang": "es",
+   "name": "Stem-change/irregular spotter (type the correct form)",
+   "coreType": "core.morph.form_spotter",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the irregular form",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "classes in 4.3",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST04"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST05",
+   "code": "ST05",
+   "lang": "es",
+   "name": "ser/estar cloze (with meaning change)",
+   "coreType": "core.grammar.cloze",
+   "extension": "es.ext.ser_estar",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES033–ES038",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST05"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST06",
+   "code": "ST06",
+   "lang": "es",
+   "name": "por/para cloze",
+   "coreType": "core.grammar.cloze",
+   "extension": "es.ext.por_para",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES102–ES103",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST06"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST07",
+   "code": "ST07",
+   "lang": "es",
+   "name": "Perfecto vs indefinido: type the form the time marker requires (LatAm toggle)",
+   "coreType": "core.grammar.contrast_choice",
+   "extension": "es.ext.variety",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right member in context; no options shown",
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES059; LatAm toggle",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST07"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST08",
+   "code": "ST08",
+   "lang": "es",
+   "name": "Indefinido vs imperfecto narrative cloze",
+   "coreType": "core.grammar.cloze",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro/deep",
+   "autoGrade": "yes",
+   "notes": "ES060, ES063",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST08"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST09",
+   "code": "ST09",
+   "lang": "es",
+   "name": "Subjunctive trigger: type the verb in the right mood",
+   "coreType": "core.grammar.contrast_choice",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right member in context; no options shown",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES077–ES083",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST09"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST10",
+   "code": "ST10",
+   "lang": "es",
+   "name": "Subjunctive production (typed, given trigger)",
+   "coreType": "core.grammar.cloze",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST10"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST11",
+   "code": "ST11",
+   "lang": "es",
+   "name": "cuando + subj/ind: type the verb (EN/DE present-for-future trap)",
+   "coreType": "core.grammar.contrast_choice",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right member in context; no options shown",
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES080",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST11"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST12",
+   "code": "ST12",
+   "lang": "es",
+   "name": "Pronoun transform (nouns → clitics, order, placement)",
+   "coreType": "core.grammar.transform",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES020–ES026",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST12"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST13",
+   "code": "ST13",
+   "lang": "es",
+   "name": "Leísmo norm: type the object pronoun (le accepted for masculine DO, laísmo rejected)",
+   "coreType": "core.grammar.contrast_choice",
+   "extension": "es.ext.leismo",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right member in context; no options shown",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "Spain norm",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST13"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST14",
+   "code": "ST14",
+   "lang": "es",
+   "name": "se transform (impersonal, accidental, reflexive)",
+   "coreType": "core.grammar.transform",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "ES027–ES029",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST14"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST15",
+   "code": "ST15",
+   "lang": "es",
+   "name": "Personal a: add/omit",
+   "coreType": "core.grammar.cloze",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES021",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST15"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST16",
+   "code": "ST16",
+   "lang": "es",
+   "name": "Clitic placement with infinitive/gerund/imperative + accent mark",
+   "coreType": "core.grammar.transform",
+   "extension": "es.ext.tilde",
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES024, ES095",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST16"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST17",
+   "code": "ST17",
+   "lang": "es",
+   "name": "vosotros transformation (ustedes ↔ vosotros: forms + pronouns + possessive)",
+   "coreType": "core.grammar.transform",
+   "extension": "es.ext.vosotros",
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES017, ES094",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST17"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST18",
+   "code": "ST18",
+   "lang": "es",
+   "name": "OPTIONAL FR<->ES contrast card: type the Spanish form (module off by default, 2.7)",
+   "coreType": "core.grammar.contrast_choice",
+   "extension": "es.ext.fr_contrast",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right member in context; no options shown",
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "only if enabled, after stability gate",
+   "optional": true,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST18"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST19",
+   "code": "ST19",
+   "lang": "es",
+   "name": "False-friend trap card (reject EN/DE calque)",
+   "coreType": "core.vocab.false_friend",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right TL word in a context that triggers the false friend",
+   "skillsRaw": "R/W",
+   "modality": "screen/A",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "2.3",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST19"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST20",
+   "code": "ST20",
+   "lang": "es",
+   "name": "Accent-mark typing (add tildes)",
+   "coreType": "core.script.typing",
+   "extension": "es.ext.tilde",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "4.5",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST20"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST21",
+   "code": "ST21",
+   "lang": "es",
+   "name": "Syllabify and mark stress",
+   "coreType": "core.pron.prosody_card",
+   "extension": "es.ext.tilde",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES127–ES128",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST21"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST22",
+   "code": "ST22",
+   "lang": "es",
+   "name": "Tilde diacrítica cloze (él/el, tú/tu, sí/si)",
+   "coreType": "core.grammar.cloze",
+   "extension": "es.ext.tilde",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES128",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST22"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST23",
+   "code": "ST23",
+   "lang": "es",
+   "name": "Collocation cloze",
+   "coreType": "core.vocab.collocation",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "3.3",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST23"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST24",
+   "code": "ST24",
+   "lang": "es",
+   "name": "Idiom: situation → expression",
+   "coreType": "core.vocab.idiom",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "complete/produce the expression in context",
+   "skillsRaw": "R/S",
+   "modality": "screen/A",
+   "session": "micro",
+   "autoGrade": "yes/partial",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST24"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST25",
+   "code": "ST25",
+   "lang": "es",
+   "name": "Connector cloze / rewrite (merge with required relation)",
+   "coreType": "core.grammar.connector",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen/P",
+   "session": "micro/deep",
+   "autoGrade": "partial",
+   "notes": "ES117–ES119",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST25"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST26",
+   "code": "ST26",
+   "lang": "es",
+   "name": "Register switch (tú ↔ usted, colloquial ↔ formal)",
+   "coreType": "core.register.rewrite",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "accepted variants; LLM when enabled",
+   "skillsRaw": "W/S",
+   "modality": "screen",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "ES133–ES136",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST26"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST27",
+   "code": "ST27",
+   "lang": "es",
+   "name": "Reported-speech transform",
+   "coreType": "core.grammar.transform",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES114–ES115",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST27"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST28",
+   "code": "ST28",
+   "lang": "es",
+   "name": "Si-clause pairing",
+   "coreType": "core.grammar.cloze",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES071–ES074",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST28"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST29",
+   "code": "ST29",
+   "lang": "es",
+   "name": "Dictado (word → sentence → paragraph)",
+   "coreType": "core.listen.dictation",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/W",
+   "modality": "screen, A",
+   "session": "both",
+   "autoGrade": "yes",
+   "notes": "tilde-sensitive diff",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST29"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST30",
+   "code": "ST30",
+   "lang": "es",
+   "name": "Partial dictation of native clip",
+   "coreType": "core.listen.partial_dictation_native",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/W",
+   "modality": "screen",
+   "session": "both",
+   "autoGrade": "yes",
+   "notes": "W8 link rules",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST30"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST31",
+   "code": "ST31",
+   "lang": "es",
+   "name": "Reduced-form spotter (pa', to, na)",
+   "coreType": "core.register.reduced_form_decode",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "D facet, text or audio route (ALGORITHMS §20)",
+   "skillsRaw": "L",
+   "modality": "A/screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "3.5",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST31"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST32",
+   "code": "ST32",
+   "lang": "es",
+   "name": "HVPT minimal pair (2AFC, multi-voice)",
+   "coreType": "core.pron.minimal_pair",
+   "extension": null,
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "L",
+   "modality": "A/screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "3.4",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST32"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST33",
+   "code": "ST33",
+   "lang": "es",
+   "name": "Accent identification (seseo vs distinción; Spain vs Mexico vs Argentina)",
+   "coreType": "core.pron.accent_variety_id",
+   "extension": "es.ext.variety",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception",
+   "skillsRaw": "L",
+   "modality": "A/screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "recognition",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST33"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST34",
+   "code": "ST34",
+   "lang": "es",
+   "name": "Shadowing (3 speeds, with/without script)",
+   "coreType": "core.pron.shadowing",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "grading self; exposure, not eligible",
+   "skillsRaw": "S/L",
+   "modality": "A",
+   "session": "both",
+   "autoGrade": "no",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST34"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST35",
+   "code": "ST35",
+   "lang": "es",
+   "name": "Read-aloud with ASR key-word check (r/rr, θ, x)",
+   "coreType": "core.pron.contour_production",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "grading self; visual pitch aid only",
+   "skillsRaw": "S",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "low trust",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST35"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST36",
+   "code": "ST36",
+   "lang": "es",
+   "name": "DELE/SIELE-style listening (adaptive speed)",
+   "coreType": "core.listen.exam_mc",
+   "extension": null,
+   "format": "choice",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "formatNote": "Mock-Exam mode only (ADR-0005)",
+   "skillsRaw": "L",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "yes (MC)",
+   "notes": "3.5",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST36"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST37",
+   "code": "ST37",
+   "lang": "es",
+   "name": "DELE/SIELE-style reading, time-boxed",
+   "coreType": "core.read.exam_mc",
+   "extension": null,
+   "format": "choice",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "formatNote": "Mock-Exam mode only (ADR-0005)",
+   "skillsRaw": "R",
+   "modality": "screen/P",
+   "session": "deep",
+   "autoGrade": "yes (MC)",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST37"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST38",
+   "code": "ST38",
+   "lang": "es",
+   "name": "Speaking: 60-second answer with structure target",
+   "coreType": "core.speak.prompt_response",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "spoken; LLM or self",
+   "skillsRaw": "S",
+   "modality": "A/screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "rubric 3.6",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST38"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST39",
+   "code": "ST39",
+   "lang": "es",
+   "name": "Oral exam mock with LLM examiner (document, prep, monologue, exchange)",
+   "coreType": "core.speak.oral_exam_mock",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "formatNote": "Mock-Exam mode",
+   "skillsRaw": "S",
+   "modality": "screen+mic",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST39"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST40",
+   "code": "ST40",
+   "lang": "es",
+   "name": "Essay (250 words), formal letter, reclamación",
+   "coreType": "core.write.essay",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "W",
+   "modality": "screen/P",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "3.8",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST40"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST41",
+   "code": "ST41",
+   "lang": "es",
+   "name": "Summary/compte rendu; synthesis (C1)",
+   "coreType": "core.write.synthesis",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "R/W",
+   "modality": "screen/P",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST41"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST42",
+   "code": "ST42",
+   "lang": "es",
+   "name": "Mediation: summarise a DE/EN text in Spanish (or reverse)",
+   "coreType": "core.mediation.relay",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W/S",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "CEFR mediation; from B1+",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST42"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST43",
+   "code": "ST43",
+   "lang": "es",
+   "name": "Error-bank repair (redo last wrong sentence; tagged)",
+   "coreType": "core.grammar.error_bank",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/S",
+   "modality": "screen/A",
+   "session": "micro",
+   "autoGrade": "yes/partial",
+   "notes": "one card per tag",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST43"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.ST44",
+   "code": "ST44",
+   "lang": "es",
+   "name": "Numbers, dates, prices (audio → type)",
+   "coreType": "core.listen.numbers_audio",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/W",
+   "modality": "A/screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "ES125",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9",
+     "row": "ST44"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "es.task.STP01",
+   "code": "STP01",
+   "lang": "es",
+   "name": "Receptive reading card: read the form in a sentence, type its meaning or neutral equivalent",
+   "coreType": "core.vocab.recognition",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "meaning recall: TL -> gloss (R facet)",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "proposed patch (F-06): typed meaning-recall route for recognition-only items, whose only other task (ST37) is mock-exam MC",
+   "optional": false,
+   "gapRef": "REVIEW_FABLE F-06: recognition-only ES items had only an exam-MC task",
+   "sources": [
+    {
+     "file": "W17_spanish.md",
+     "section": "§3.9 (gap)"
+    }
+   ],
+   "verification": {
+    "status": "proposed",
+    "basis": "patch item added by the spine builder from the W11 gap diff; content from model knowledge; needs review"
+   }
+  }
+ ]
+}

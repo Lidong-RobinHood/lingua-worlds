@@ -1,0 +1,698 @@
+{
+ "lang": "ja",
+ "schema": "PronunciationTarget",
+ "targets": [
+  {
+   "id": "ja.pron.PA-F1",
+   "lang": "ja",
+   "kind": "prosody",
+   "label": "Mora timing and pitch as high/low (not stress); the word-level \"one fall at most, no rise after the fall\" idea",
+   "method": "Clapping and listening to 2-3 mora words; draw the contour",
+   "difficulty": 1,
+   "difficultySource": null,
+   "prereqs": [],
+   "spiralOf": null,
+   "continuesTo": "ja.pron.W9-P1",
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T07"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "Pre-A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§3.2",
+     "row": "PA-F1"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.PA-F2",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Four accent types (heiban, atamadaka, nakadaka, odaka) in 2-3 mora nouns",
+   "method": "Particle test: word + が/は; every new noun card shows the type digit",
+   "difficulty": 3,
+   "difficultySource": null,
+   "prereqs": [
+    "ja.pron.PA-F1"
+   ],
+   "spiralOf": null,
+   "continuesTo": "ja.pron.W9-P1",
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T07"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "Pre-A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§3.2",
+     "row": "PA-F2"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.PA-F3",
+   "lang": "ja",
+   "kind": "prosody",
+   "label": "Special mora: long vowels, geminates, moraic nasal; vowel devoicing (です, ます, 好き)",
+   "method": "Long/short minimal pairs from dictionary data (おばさん/おばあさん, ビル/ビール, 来て/切って)",
+   "difficulty": 5,
+   "difficultySource": null,
+   "prereqs": [
+    "ja.pron.PA-F2"
+   ],
+   "spiralOf": null,
+   "continuesTo": "ja.pron.W9-P2",
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T08",
+    "ja.task.T24"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "Pre-A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§3.2",
+     "row": "PA-F3"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.PA-F4",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Minimal pairs by accent (橋/箸/端; 雨/飴; 花/鼻; 神/紙, numbers to be verified against data)",
+   "method": "HVPT, multiple voices",
+   "difficulty": 7,
+   "difficultySource": null,
+   "prereqs": [
+    "ja.pron.PA-F3"
+   ],
+   "spiralOf": null,
+   "continuesTo": "ja.pron.W9-P2",
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T08"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "Pre-A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§3.2",
+     "row": "PA-F4"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.PA-F5",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Word production with contour feedback; do not raise on every syllable (tone-transfer warning card)",
+   "method": "Say word + が, compare with reference",
+   "difficulty": 10,
+   "difficultySource": null,
+   "prereqs": [
+    "ja.pron.PA-F4"
+   ],
+   "spiralOf": null,
+   "continuesTo": "ja.pron.W9-P3",
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T09"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§3.2",
+     "row": "PA-F5"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.PA-F6",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Accent of verbs and i-adjectives in ます and plain forms (accented / unaccented verb classes)",
+   "method": "OJAD-style tables from data",
+   "difficulty": 14,
+   "difficultySource": null,
+   "prereqs": [
+    "ja.pron.PA-F5"
+   ],
+   "spiralOf": null,
+   "continuesTo": "ja.pron.W9-P4",
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T10"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§3.2",
+     "row": "PA-F6"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.PA-F7",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Particle and phrase pitch: accent phrase, sentence-final ね/よ/か rising",
+   "method": "Phrase shadowing",
+   "difficulty": 22,
+   "difficultySource": null,
+   "prereqs": [
+    "ja.pron.PA-F6"
+   ],
+   "spiralOf": null,
+   "continuesTo": "ja.pron.W9-P6",
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T12"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§3.2",
+     "row": "PA-F7"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.PA-F8",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Counters and number accent patterns (いっぽん / にほん ...); compounds by data class",
+   "method": "Data-driven",
+   "difficulty": 30,
+   "difficultySource": null,
+   "prereqs": [
+    "ja.pron.PA-F7"
+   ],
+   "spiralOf": null,
+   "continuesTo": "ja.pron.W9-P5",
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T11"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A2",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W15_japanese_foundation.md",
+     "section": "§3.2",
+     "row": "PA-F8"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.W9-P1",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Four accent types (review at N2 depth)",
+   "method": null,
+   "difficulty": 40,
+   "difficultySource": {
+    "value": null,
+    "scale": "builder",
+    "method": "W9 P-stage placed after its W15 PA-F precursor across B1-B2 (W9 gives no d)"
+   },
+   "prereqs": [
+    "ja.pron.PA-F2"
+   ],
+   "spiralOf": "ja.pron.PA-F2",
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T07"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A2+",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§6.3",
+     "row": "P1"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.W9-P2",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Perception of contrasts (HVPT, multi-speaker)",
+   "method": null,
+   "difficulty": 44,
+   "difficultySource": {
+    "value": null,
+    "scale": "builder",
+    "method": "W9 P-stage placed after its W15 PA-F precursor across B1-B2 (W9 gives no d)"
+   },
+   "prereqs": [
+    "ja.pron.PA-F4",
+    "ja.pron.W9-P1"
+   ],
+   "spiralOf": "ja.pron.PA-F4",
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T08"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A2+",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§6.3",
+     "row": "P2"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.W9-P3",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Word production with feedback",
+   "method": null,
+   "difficulty": 48,
+   "difficultySource": {
+    "value": null,
+    "scale": "builder",
+    "method": "W9 P-stage placed after its W15 PA-F precursor across B1-B2 (W9 gives no d)"
+   },
+   "prereqs": [
+    "ja.pron.PA-F5",
+    "ja.pron.W9-P2"
+   ],
+   "spiralOf": "ja.pron.PA-F5",
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T09"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§6.3",
+     "row": "P3"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.W9-P4",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Verb and adjective accent classes",
+   "method": null,
+   "difficulty": 52,
+   "difficultySource": {
+    "value": null,
+    "scale": "builder",
+    "method": "W9 P-stage placed after its W15 PA-F precursor across B1-B2 (W9 gives no d)"
+   },
+   "prereqs": [
+    "ja.pron.PA-F6",
+    "ja.pron.W9-P3"
+   ],
+   "spiralOf": "ja.pron.PA-F6",
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T10"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§6.3",
+     "row": "P4"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.W9-P5",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Compound and suffix accent",
+   "method": null,
+   "difficulty": 60,
+   "difficultySource": {
+    "value": null,
+    "scale": "builder",
+    "method": "W9 P-stage placed after its W15 PA-F precursor across B1-B2 (W9 gives no d)"
+   },
+   "prereqs": [
+    "ja.pron.PA-F8",
+    "ja.pron.W9-P4"
+   ],
+   "spiralOf": "ja.pron.PA-F8",
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T11"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B1+",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§6.3",
+     "row": "P5"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.W9-P6",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Phrase level: downstep, phrase reset, final intonation",
+   "method": null,
+   "difficulty": 66,
+   "difficultySource": {
+    "value": null,
+    "scale": "builder",
+    "method": "W9 P-stage placed after its W15 PA-F precursor across B1-B2 (W9 gives no d)"
+   },
+   "prereqs": [
+    "ja.pron.PA-F7",
+    "ja.pron.W9-P5"
+   ],
+   "spiralOf": "ja.pron.PA-F7",
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T12"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B2",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§6.3",
+     "row": "P6"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "ja.pron.W9-P7",
+   "lang": "ja",
+   "kind": "pitch_accent",
+   "label": "Free speech self-check of target words",
+   "method": null,
+   "difficulty": 74,
+   "difficultySource": {
+    "value": null,
+    "scale": "builder",
+    "method": "W9 P-stage placed after its W15 PA-F precursor across B1-B2 (W9 gives no d)"
+   },
+   "prereqs": [
+    "ja.pron.W9-P6"
+   ],
+   "spiralOf": null,
+   "continuesTo": null,
+   "skills": {
+    "listening": {
+     "offset": 0
+    },
+    "spoken_production": {
+     "offset": 8
+    }
+   },
+   "taskTypes": [
+    "ja.task.T13"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B2+",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W9_japanese_curriculum.md",
+     "section": "§6.3",
+     "row": "P7"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  }
+ ]
+}

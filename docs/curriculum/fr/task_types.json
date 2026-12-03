@@ -1,0 +1,1526 @@
+{
+ "lang": "fr",
+ "schema": "TaskType",
+ "taxonomy": "shared/task_taxonomy.json",
+ "count": 49,
+ "taskTypes": [
+  {
+   "id": "fr.task.T01",
+   "code": "T01",
+   "lang": "fr",
+   "name": "Gender-with-article card (hear/see noun; type article + noun)",
+   "coreType": "core.vocab.gender_article",
+   "extension": "fr.ext.gender",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W/L",
+   "modality": "screen, audio-only variant",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "suffix-rule hints after errors; DE-gender-clash set",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T01"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T02",
+   "code": "T02",
+   "lang": "fr",
+   "name": "Conjugation production (typed, given tense/person)",
+   "coreType": "core.morph.conjugation_typed",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "irregular verbs list; Lexique forms",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T02"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T03",
+   "code": "T03",
+   "lang": "fr",
+   "name": "Conjugation by ear (hear pronoun + infinitive, say the form)",
+   "coreType": "core.morph.conjugation_oral",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "route per ALGORITHMS §3.1",
+   "skillsRaw": "S/L",
+   "modality": "audio-only",
+   "session": "micro",
+   "autoGrade": "partial (ASR, tolerant)",
+   "notes": "hands-free SRS",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T03"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T04",
+   "code": "T04",
+   "lang": "fr",
+   "name": "Pronoun-order transform (replace nouns with pronouns, typed)",
+   "coreType": "core.grammar.transform",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "PR01–PR12",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T04"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T05",
+   "code": "T05",
+   "lang": "fr",
+   "name": "Subjonctif trigger cloze (type the form)",
+   "coreType": "core.grammar.cloze",
+   "extension": "fr.ext.subjonctif",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "SJ03–SJ08",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T05"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T06",
+   "code": "T06",
+   "lang": "fr",
+   "name": "Mood choice: type the verb in indicatif, subjonctif or infinitif",
+   "coreType": "core.grammar.contrast_choice",
+   "extension": "fr.ext.subjonctif",
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right member in context; no options shown",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "includes avoidance SJ09",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T06"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T07",
+   "code": "T07",
+   "lang": "fr",
+   "name": "Faux-ami trap card (produce the right word in a context that triggers the faux ami)",
+   "coreType": "core.vocab.false_friend",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "produce the right TL word in a context that triggers the false friend",
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "tag EN/DE",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T07"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T08",
+   "code": "T08",
+   "lang": "fr",
+   "name": "Collocation cloze (verb or adjective given noun)",
+   "coreType": "core.vocab.collocation",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "3.4",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T08"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T09",
+   "code": "T09",
+   "lang": "fr",
+   "name": "Idiom: situation → expression, expression → meaning",
+   "coreType": "core.vocab.idiom",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "complete/produce the expression in context",
+   "skillsRaw": "R/S",
+   "modality": "screen/audio-only",
+   "session": "micro",
+   "autoGrade": "yes (MC) / partial (typed)",
+   "notes": "3.5",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T09"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T10",
+   "code": "T10",
+   "lang": "fr",
+   "name": "Connector cloze (type the relation-appropriate connector)",
+   "coreType": "core.grammar.connector",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "CN cluster",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T10"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T11",
+   "code": "T11",
+   "lang": "fr",
+   "name": "Connector rewrite (merge two sentences with a required relation)",
+   "coreType": "core.grammar.connector",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen/paper",
+   "session": "deep",
+   "autoGrade": "partial (LLM + rules)",
+   "notes": "also checks mood",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T11"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T12",
+   "code": "T12",
+   "lang": "fr",
+   "name": "Register switch (rewrite familiar → formal, or reverse)",
+   "coreType": "core.register.rewrite",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "accepted variants; LLM when enabled",
+   "skillsRaw": "W/S",
+   "modality": "screen/audio",
+   "session": "both",
+   "autoGrade": "partial (LLM)",
+   "notes": "RG06",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T12"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T13",
+   "code": "T13",
+   "lang": "fr",
+   "name": "Nominalisation transform (clause → nominal group)",
+   "coreType": "core.grammar.transform",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial (rules + LLM)",
+   "notes": "NM03",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T13"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T14",
+   "code": "T14",
+   "lang": "fr",
+   "name": "Active ↔ passive / pronominal-passive rewrite",
+   "coreType": "core.grammar.transform",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "PS cluster",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T14"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T15",
+   "code": "T15",
+   "lang": "fr",
+   "name": "Reported-speech transform (direct → indirect with tense shifts)",
+   "coreType": "core.grammar.transform",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "DR cluster, tolerant to variants",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T15"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T16",
+   "code": "T16",
+   "lang": "fr",
+   "name": "Participle agreement correction",
+   "coreType": "core.grammar.error_fix",
+   "extension": "fr.ext.agreement",
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "PP cluster",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T16"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T17",
+   "code": "T17",
+   "lang": "fr",
+   "name": "Find and fix the error (sentence-level, tagged)",
+   "coreType": "core.grammar.error_fix",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "built from the learner's error bank",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T17"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T18",
+   "code": "T18",
+   "lang": "fr",
+   "name": "Relative-pronoun merge (join two sentences with dont/lequel/où)",
+   "coreType": "core.grammar.transform",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes (accepts options)",
+   "notes": "RL cluster",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T18"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T19",
+   "code": "T19",
+   "lang": "fr",
+   "name": "Si-clause completion (tense pairing)",
+   "coreType": "core.grammar.cloze",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "CD cluster",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T19"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T20",
+   "code": "T20",
+   "lang": "fr",
+   "name": "Translation EN/DE/ZH → FR (short) with LLM check",
+   "coreType": "core.write.translation_check",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W",
+   "modality": "screen",
+   "session": "both",
+   "autoGrade": "partial",
+   "notes": "use sparingly; calque detection",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T20"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T21",
+   "code": "T21",
+   "lang": "fr",
+   "name": "Dictée (sentence, then paragraph)",
+   "coreType": "core.listen.dictation",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/W",
+   "modality": "screen, audio-only for listening part",
+   "session": "both",
+   "autoGrade": "yes (diff)",
+   "notes": "5.3",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T21"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T22",
+   "code": "T22",
+   "lang": "fr",
+   "name": "Partial dictation of a native clip",
+   "coreType": "core.listen.partial_dictation_native",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/W",
+   "modality": "screen",
+   "session": "both",
+   "autoGrade": "yes",
+   "notes": "W3 sources linked, user-device only",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T22"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T23",
+   "code": "T23",
+   "lang": "fr",
+   "name": "Reduced-form spotter (chais pas → je ne sais pas)",
+   "coreType": "core.register.reduced_form_decode",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "D facet, text or audio route (ALGORITHMS §20)",
+   "skillsRaw": "L",
+   "modality": "audio-only/screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "5.2",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T23"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T24",
+   "code": "T24",
+   "lang": "fr",
+   "name": "Minimal-pair HVPT (2AFC, multi-talker)",
+   "coreType": "core.pron.minimal_pair",
+   "extension": null,
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "L",
+   "modality": "audio-only/screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "4.3",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T24"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T25",
+   "code": "T25",
+   "lang": "fr",
+   "name": "Liaison marking (tap the liaison points in a sentence heard)",
+   "coreType": "core.pron.prosody_card",
+   "extension": "fr.ext.liaison",
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "L/R",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "4.2 taxonomy",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T25"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T26",
+   "code": "T26",
+   "lang": "fr",
+   "name": "Rhythm group and intonation choice (statement vs question; group boundaries)",
+   "coreType": "core.pron.prosody_card",
+   "extension": null,
+   "format": "choice",
+   "perception": true,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "perception (facet A)",
+   "skillsRaw": "L",
+   "modality": "audio-only/screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "4.4",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T26"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T27",
+   "code": "T27",
+   "lang": "fr",
+   "name": "Shadowing (script then no script, three speeds)",
+   "coreType": "core.pron.shadowing",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "grading self; exposure, not eligible",
+   "skillsRaw": "S/L",
+   "modality": "audio-only",
+   "session": "both",
+   "autoGrade": "no (self-compare)",
+   "notes": "contour overlay optional",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T27"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T28",
+   "code": "T28",
+   "lang": "fr",
+   "name": "Read-aloud with ASR check on key words",
+   "coreType": "core.pron.contour_production",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "grading self; visual pitch aid only",
+   "skillsRaw": "S",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial (ASR confidence; caution)",
+   "notes": "W1: do not over-trust ASR",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T28"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T29",
+   "code": "T29",
+   "lang": "fr",
+   "name": "DELF-style listening MC (two documents, 1–2 plays)",
+   "coreType": "core.listen.exam_mc",
+   "extension": null,
+   "format": "choice",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "formatNote": "Mock-Exam mode only (ADR-0005)",
+   "skillsRaw": "L",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "yes (MC)",
+   "notes": "5.4",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T29"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T30",
+   "code": "T30",
+   "lang": "fr",
+   "name": "Gist and detail short-answer after audio",
+   "coreType": "core.listen.gist_detail",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/W",
+   "modality": "screen/audio-only",
+   "session": "both",
+   "autoGrade": "partial (LLM)",
+   "notes": "include implied meaning",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T30"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T31",
+   "code": "T31",
+   "lang": "fr",
+   "name": "Audio quiz: question read aloud, answer by voice",
+   "coreType": "core.listen.quick_response",
+   "extension": null,
+   "format": "spoken",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "answer the audio question",
+   "skillsRaw": "L/S",
+   "modality": "audio-only",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "hands-free",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T31"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T32",
+   "code": "T32",
+   "lang": "fr",
+   "name": "DELF-style reading MC (two texts, time-boxed)",
+   "coreType": "core.read.exam_mc",
+   "extension": null,
+   "format": "choice",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "formatNote": "Mock-Exam mode only (ADR-0005)",
+   "skillsRaw": "R",
+   "modality": "screen/paper",
+   "session": "deep",
+   "autoGrade": "yes",
+   "notes": "mock",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T32"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T33",
+   "code": "T33",
+   "lang": "fr",
+   "name": "Speed read with comprehension check (wpm tracker)",
+   "coreType": "core.read.timed",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "comprehension rule; timer only in Mock-Exam",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "micro/deep",
+   "autoGrade": "yes",
+   "notes": "reading speed targets 1.2",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T33"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T34",
+   "code": "T34",
+   "lang": "fr",
+   "name": "Extensive reading with tap-to-capture (adds items to SRS)",
+   "coreType": "core.read.extensive_capture",
+   "extension": null,
+   "format": "readOnly",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "reader with tap-to-capture; exposure",
+   "skillsRaw": "R",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "no (capture only)",
+   "notes": "95% coverage rule",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T34"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T35",
+   "code": "T35",
+   "lang": "fr",
+   "name": "Sentence production prompt (speak one sentence with required structure)",
+   "coreType": "core.speak.prompt_response",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "spoken; LLM or self",
+   "skillsRaw": "S",
+   "modality": "audio-only/screen",
+   "session": "micro",
+   "autoGrade": "partial (ASR + LLM)",
+   "notes": "structure tags",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T35"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T36",
+   "code": "T36",
+   "lang": "fr",
+   "name": "60-second spoken answer to a prompt, LLM rubric",
+   "coreType": "core.speak.prompt_response",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "spoken; LLM or self",
+   "skillsRaw": "S",
+   "modality": "audio-only/screen",
+   "session": "micro/deep",
+   "autoGrade": "partial (LLM on transcript)",
+   "notes": "6.4 rubric",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T36"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T37",
+   "code": "T37",
+   "lang": "fr",
+   "name": "Argumentative monologue from a document (DELF format, 30 min prep)",
+   "coreType": "core.speak.oral_exam_mock",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": true,
+   "formatNote": "Mock-Exam mode",
+   "skillsRaw": "S",
+   "modality": "screen + mic",
+   "session": "deep",
+   "autoGrade": "partial (LLM)",
+   "notes": "6.2",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T37"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T38",
+   "code": "T38",
+   "lang": "fr",
+   "name": "Debate with LLM examiner (challenges, concede/maintain)",
+   "coreType": "core.speak.debate",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "S",
+   "modality": "screen/audio-only",
+   "session": "deep",
+   "autoGrade": "partial (LLM)",
+   "notes": "turn-by-turn feedback after",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T38"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T39",
+   "code": "T39",
+   "lang": "fr",
+   "name": "4/3/2 fluency repetition",
+   "coreType": "core.speak.fluency_432",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "spoken, grading self; not eligible",
+   "skillsRaw": "S",
+   "modality": "audio-only/screen",
+   "session": "deep",
+   "autoGrade": "no (rate metrics only)",
+   "notes": "W1 section 5",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T39"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T40",
+   "code": "T40",
+   "lang": "fr",
+   "name": "Formal email / letter writing (task brief, LanguageTool + LLM)",
+   "coreType": "core.write.email_letter",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "W",
+   "modality": "screen/paper",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "RG07",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T40"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T41",
+   "code": "T41",
+   "lang": "fr",
+   "name": "Essai argumentatif, 250 words, 60 min",
+   "coreType": "core.write.essay",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "W",
+   "modality": "screen/paper",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "7.3",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T41"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T42",
+   "code": "T42",
+   "lang": "fr",
+   "name": "Lettre de réclamation",
+   "coreType": "core.write.email_letter",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "W",
+   "modality": "screen/paper",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "7.1",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T42"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T43",
+   "code": "T43",
+   "lang": "fr",
+   "name": "Compte rendu / text summary (own words)",
+   "coreType": "core.write.summary",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "W/R",
+   "modality": "screen/paper",
+   "session": "deep",
+   "autoGrade": "partial",
+   "notes": "DR08",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T43"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T44",
+   "code": "T44",
+   "lang": "fr",
+   "name": "Synthèse of 2–3 documents (C1)",
+   "coreType": "core.write.synthesis",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "typed; writing coach",
+   "skillsRaw": "W/R",
+   "modality": "screen/paper",
+   "session": "deep",
+   "autoGrade": "partial (LLM, sources checked)",
+   "notes": "only B2+ and after",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T44"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T45",
+   "code": "T45",
+   "lang": "fr",
+   "name": "Paraphrase / reformulation (say it another way, same register)",
+   "coreType": "core.write.paraphrase",
+   "extension": null,
+   "format": "typedSentence",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/S",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "connectors, synonyms",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T45"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T46",
+   "code": "T46",
+   "lang": "fr",
+   "name": "Error-bank repair (re-do the sentence you got wrong last time)",
+   "coreType": "core.grammar.error_bank",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "W/S",
+   "modality": "screen/audio",
+   "session": "micro",
+   "autoGrade": "yes/partial",
+   "notes": "one card per tagged error",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T46"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T47",
+   "code": "T47",
+   "lang": "fr",
+   "name": "Numbers, dates, names (audio → type)",
+   "coreType": "core.listen.numbers_audio",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "L/W",
+   "modality": "audio-only/screen",
+   "session": "micro",
+   "autoGrade": "yes",
+   "notes": "French numbers 70–99 and 'septante' variants",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T47"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.T48",
+   "code": "T48",
+   "lang": "fr",
+   "name": "Mediation: summarise a French text in EN/DE/ZH or the reverse",
+   "coreType": "core.mediation.relay",
+   "extension": null,
+   "format": "free",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": null,
+   "skillsRaw": "R/W/S",
+   "modality": "screen",
+   "session": "deep",
+   "autoGrade": "partial (LLM)",
+   "notes": "CEFR mediation; optional",
+   "optional": false,
+   "gapRef": null,
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§8",
+     "row": "T48"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.task.TP01",
+   "code": "TP01",
+   "lang": "fr",
+   "name": "Learning-strategy card (Beacco 'stratégies d'apprentissage': cognate inference, reformulation, note-taking)",
+   "coreType": "core.read.strategy_card",
+   "extension": null,
+   "format": "typedShort",
+   "perception": false,
+   "reorder": false,
+   "mockOnly": false,
+   "formatNote": "comprehension rule; not eligible",
+   "skillsRaw": "R/L",
+   "modality": "screen",
+   "session": "micro",
+   "autoGrade": "partial",
+   "notes": "proposed patch",
+   "optional": false,
+   "gapRef": "W11 §2 FR culture/strategies (Beacco chapter)",
+   "sources": [
+    {
+     "file": "W11_curriculum_benchmark.md",
+     "section": "§2"
+    }
+   ],
+   "verification": {
+    "status": "proposed",
+    "basis": "patch item added by the spine builder from the W11 gap diff; content from model knowledge; needs review"
+   }
+  }
+ ]
+}

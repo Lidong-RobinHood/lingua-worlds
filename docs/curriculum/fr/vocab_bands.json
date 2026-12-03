@@ -1,0 +1,541 @@
+{
+ "lang": "fr",
+ "schema": "VocabBand",
+ "bands": [
+  {
+   "id": "fr.vocab.B01",
+   "lang": "fr",
+   "legacyIds": [
+    "W16:V-3",
+    "W10:V0"
+   ],
+   "rankFrom": 1,
+   "rankTo": 150,
+   "difficultyWindow": [
+    0,
+    8
+   ],
+   "difficulty": 0,
+   "exitLabel": "A1",
+   "approxSize": 150,
+   "coverage": null,
+   "notes": "W16 §3.1 rank->d anchors (apply the W16 transform after the anchor function)",
+   "difficultySource": {
+    "value": [
+     0,
+     8
+    ],
+    "scale": "W16",
+    "method": "W16 §3.1 d range; rescaled"
+   },
+   "prereqs": [],
+   "spiralOf": null,
+   "taskTypes": [
+    "fr.task.T01",
+    "fr.task.T08"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "Pre-A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§3.1",
+     "row": "V-3"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.1",
+     "row": "V0"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.vocab.B02",
+   "lang": "fr",
+   "legacyIds": [
+    "W16:V-2",
+    "W10:V0"
+   ],
+   "rankFrom": 151,
+   "rankTo": 600,
+   "difficultyWindow": [
+    8,
+    22
+   ],
+   "difficulty": 8,
+   "exitLabel": "A1",
+   "approxSize": 450,
+   "coverage": null,
+   "notes": "W16 §3.1 rank->d anchors (apply the W16 transform after the anchor function)",
+   "difficultySource": {
+    "value": [
+     8,
+     22
+    ],
+    "scale": "W16",
+    "method": "W16 §3.1 d range; rescaled"
+   },
+   "prereqs": [
+    "fr.vocab.B01"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "fr.task.T01",
+    "fr.task.T08"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§3.1",
+     "row": "V-2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.1",
+     "row": "V0"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.vocab.B03",
+   "lang": "fr",
+   "legacyIds": [
+    "W16:V-1",
+    "W10:V0",
+    "W10:V1"
+   ],
+   "rankFrom": 601,
+   "rankTo": 1500,
+   "difficultyWindow": [
+    22,
+    37
+   ],
+   "difficulty": 22,
+   "exitLabel": "A2+",
+   "approxSize": 900,
+   "coverage": null,
+   "notes": "W16 §3.1 rank->d anchors (apply the W16 transform after the anchor function)",
+   "difficultySource": {
+    "value": [
+     22,
+     38
+    ],
+    "scale": "W16",
+    "method": "W16 §3.1 d range; rescaled"
+   },
+   "prereqs": [
+    "fr.vocab.B02"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "fr.task.T01",
+    "fr.task.T08",
+    "fr.task.T07"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [
+    "fr.culture.S01"
+   ],
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§3.1",
+     "row": "V-1"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.1",
+     "row": "V0,V1"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.vocab.B04",
+   "lang": "fr",
+   "legacyIds": [
+    "W16:V0",
+    "W10:V1"
+   ],
+   "rankFrom": 1501,
+   "rankTo": 2500,
+   "difficultyWindow": [
+    37,
+    47
+   ],
+   "difficulty": 37,
+   "exitLabel": "B1",
+   "approxSize": 1000,
+   "coverage": null,
+   "notes": "W16 §3.1 rank->d anchors (apply the W16 transform after the anchor function)",
+   "difficultySource": {
+    "value": [
+     38,
+     46
+    ],
+    "scale": "W16",
+    "method": "W16 §3.1 d range; rescaled"
+   },
+   "prereqs": [
+    "fr.vocab.B03"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "fr.task.T01",
+    "fr.task.T08",
+    "fr.task.T07"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "A2+",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§3.1",
+     "row": "V0"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.1",
+     "row": "V1"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.vocab.B05",
+   "lang": "fr",
+   "legacyIds": [
+    "W16:V1",
+    "W10:V2"
+   ],
+   "rankFrom": 2501,
+   "rankTo": 3500,
+   "difficultyWindow": [
+    47,
+    55
+   ],
+   "difficulty": 47,
+   "exitLabel": "B1",
+   "approxSize": 1000,
+   "coverage": null,
+   "notes": "W16 §3.1 rank->d anchors (apply the W16 transform after the anchor function)",
+   "difficultySource": {
+    "value": [
+     46,
+     54
+    ],
+    "scale": "W16",
+    "method": "W16 §3.1 d range; rescaled"
+   },
+   "prereqs": [
+    "fr.vocab.B04"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "fr.task.T01",
+    "fr.task.T08",
+    "fr.task.T07",
+    "fr.task.T34"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§3.1",
+     "row": "V1"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.1",
+     "row": "V2"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.vocab.B06",
+   "lang": "fr",
+   "legacyIds": [
+    "W16:V2",
+    "W10:V3"
+   ],
+   "rankFrom": 3501,
+   "rankTo": 5000,
+   "difficultyWindow": [
+    55,
+    65
+   ],
+   "difficulty": 55,
+   "exitLabel": "B2",
+   "approxSize": 1500,
+   "coverage": null,
+   "notes": "W16 §3.1 rank->d anchors (apply the W16 transform after the anchor function)",
+   "difficultySource": {
+    "value": [
+     54,
+     64
+    ],
+    "scale": "W16",
+    "method": "W16 §3.1 d range; rescaled"
+   },
+   "prereqs": [
+    "fr.vocab.B05"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "fr.task.T01",
+    "fr.task.T08",
+    "fr.task.T07",
+    "fr.task.T34"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B1",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§3.1",
+     "row": "V2"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.1",
+     "row": "V3"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.vocab.B07",
+   "lang": "fr",
+   "legacyIds": [
+    "W16:V3",
+    "W10:V4"
+   ],
+   "rankFrom": 5001,
+   "rankTo": 7000,
+   "difficultyWindow": [
+    65,
+    73
+   ],
+   "difficulty": 65,
+   "exitLabel": "B2",
+   "approxSize": 2000,
+   "coverage": null,
+   "notes": "W16 §3.1 rank->d anchors (apply the W16 transform after the anchor function)",
+   "difficultySource": {
+    "value": [
+     64,
+     74
+    ],
+    "scale": "W16",
+    "method": "W16 §3.1 d range; rescaled"
+   },
+   "prereqs": [
+    "fr.vocab.B06"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "fr.task.T01",
+    "fr.task.T08",
+    "fr.task.T07",
+    "fr.task.T34"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B2",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§3.1",
+     "row": "V3"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.1",
+     "row": "V4"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.vocab.B08",
+   "lang": "fr",
+   "legacyIds": [
+    "W16:V4",
+    "W10:V5"
+   ],
+   "rankFrom": 7001,
+   "rankTo": 10000,
+   "difficultyWindow": [
+    73,
+    82
+   ],
+   "difficulty": 73,
+   "exitLabel": "C1",
+   "approxSize": 3000,
+   "coverage": null,
+   "notes": "W16 §3.1 rank->d anchors (apply the W16 transform after the anchor function)",
+   "difficultySource": {
+    "value": [
+     74,
+     86
+    ],
+    "scale": "W16",
+    "method": "W16 §3.1 d range; rescaled"
+   },
+   "prereqs": [
+    "fr.vocab.B07"
+   ],
+   "spiralOf": null,
+   "taskTypes": [
+    "fr.task.T01",
+    "fr.task.T08",
+    "fr.task.T07",
+    "fr.task.T34"
+   ],
+   "frameworkLabels": [
+    {
+     "framework": "CEFR",
+     "label": "B2",
+     "confidence": "derived-from-difficulty"
+    }
+   ],
+   "cultureRefs": [],
+   "sources": [
+    {
+     "file": "W16_french_foundation.md",
+     "section": "§3.1",
+     "row": "V4"
+    },
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.1",
+     "row": "V5"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  }
+ ],
+ "lexicalSets": [
+  {
+   "id": "fr.lex.IDIOMS150",
+   "lang": "fr",
+   "name": "Expressions idiomatiques 150 (W10 §3.5)",
+   "difficultyWindow": [
+    56,
+    90
+   ],
+   "status": "source",
+   "gapRef": null,
+   "cultureRefs": [],
+   "taskTypes": [
+    "fr.task.T09"
+   ],
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.5"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  },
+  {
+   "id": "fr.lex.CONNECTORS90",
+   "lang": "fr",
+   "name": "Connector inventory about 90 (W10 §3.7)",
+   "difficultyWindow": [
+    9,
+    88
+   ],
+   "status": "source",
+   "gapRef": null,
+   "cultureRefs": [],
+   "taskTypes": [
+    "fr.task.T10"
+   ],
+   "sources": [
+    {
+     "file": "W10_french_curriculum.md",
+     "section": "§3.7"
+    }
+   ],
+   "verification": {
+    "status": "unverified",
+    "basis": "model knowledge in the source research file; not checked against a published inventory"
+   }
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+# Corrections to grammar teaching fields (REVIEW_FABLE_CONFIRMATION §3 and the commonError sweep of 2026-12-02).
+# Applied by teach.py after the teaching rows, so a rebuild reproduces them; every row is logged in build/build_log.json
+# ("teaching-field-corrected") and the field's fieldSources entry says "ai-drafted, corrected 2026-12-02 (teach_fixes.txt)".
+# Format: lang|item id (short)|field|new value|reason
+# field: form | commonError | examplePattern | exampleTranslation | contrastNote | glosses.de
+# Problem classes found by the sweep: (A) a correct sentence starred as an error; (B) garbled or self-contradicting text
+# ("X is fine, but *X"); (C) wrong L1 tag; (D) typo in the form; (E) wrong or incomplete gloss, note or example.
+
+# ---------------- ja (supervisor items) ----------------
+ja|GF012|form|Nがある / Nがいる|D: stray N after ある (REVIEW_FABLE_CONFIRMATION §3.1)
+ja|GF136|commonError|[all] puts だ before みたい after nouns and な-adjectives (*学生だみたい → 学生みたい; *静かだみたい → 静かみたい)|B: old text starred a correct phrase and invented *寒いだみたい (§3.1)
+ja|GF243|contrastNote|vs てもらう / てくれる / てあげる: ていただく is humble (I receive from a superior), てくださる is honorific (a superior gives), てさしあげる is humble giving and often sounds patronising|E: note called all three honorific (§3.1)
+ja|G263|glosses.de|darf ich … (bescheiden, sehr höflich)|E: 'demütig' is the wrong register word (§3.1)
+ja|G263|commonError|[all] overuses させていただく for actions needing no permission; inserts さ with godan verbs (*帰らさせていただく → 帰らせていただく)|E: the common さ-insertion error was missing (§3.1)
+ja|G078|contrastNote|vs すら: だに follows only a few nouns, mostly verbal nouns (想像だにしない, 夢にだに思わない) and is literary|E: called 想像 and 夢 verbs; 夢 is a noun (§3.2)
+# ---------------- ja (sweep) ----------------
+ja|GF014|form|Nが好きだ / ~がわかる / ~がほしい / ~ができる|D: stray N after すきだ (same typo as GF012)
+ja|GF011|commonError|[EN] adds か to casual plain questions (行くか? sounds blunt or male; natural: 行く? / 行くの?)|A: 行くか is grammatical; starred
+ja|GF015|commonError|[EN/DE] avoids the は-が frame and makes everything possessive (象の鼻は長い is grammatical but talks about the nose, not about elephants: 象は鼻が長い)|A: *この町の緑は多い is a correct sentence
+ja|GF016|commonError|[EN] omits の for 'mine' (*これは私です → これは私のです) or overuses 私のもの where 私の is natural|A: 私のもの is correct
+ja|GF029|commonError|[all] over-regularises irregular negatives (*ありない → ない; *来らない → 来ない; *するない → しない)|B: starred the correct 行かなかった
+ja|GF044|commonError|[all] uses の where こと is required (*趣味は本を読むのです → 読むことです) and こと with perception verbs (*歌うことを聞いた → 歌うのを聞いた)|B: garbled wording
+ja|GF046|commonError|[all] drops の after adjectives (*赤いをください → 赤いのをください) or repeats the noun where の replaces it|A: 大きいものを is correct
+ja|GF053|commonError|[all] reads 4時 as *よんじ and 9時 as *きゅうじ (→ よじ, くじ); [EN/DE] groups large numbers in thousands instead of 万 (10,000)|C: not a ZH-specific error
+ja|GF055|commonError|[all] misses the sound changes of these counters (*さんひき → さんびき, *ろくはい → ろっぱい, *さんけん → さんげん)|A: 三階 can be read さんかい or さんがい
+ja|GF078|commonError|[all] uses the wrong form after nouns and adjectives (*学生ても → 学生でも, *静かくても → 静かでも)|B: *雨でも降って garbled
+ja|GF079|commonError|[all] drops の after nouns (*子どもわりに → 子どものわりに) or uses わりに for a fixed standard where にしては fits|B: wording unclear
+ja|GF088|commonError|[all] wrong ば-forms (*安いれば → 安ければ, *するれば → すれば, *来るれば → 来れば)|B: '*来れば for 来る is ok' contradicted itself
+ja|GF094|commonError|[all] puts ぐらい after clock times where careful speech uses ごろ (三時ごろ; 三時ぐらい is colloquial) and ごろ after durations (*三時間ごろ → 三時間ぐらい)|B: starred an acceptable form and called it ok
+ja|GF098|commonError|[all] uses ぐらい or まで for 'as … as possible' (*できるまで早く → できるだけ早く)|A: できるだけに is grammatical in another sense
+ja|GF104|commonError|[all] drops も in the second half (英語だけでなく中国語が話せる sounds unfinished → 中国語も話せる)|B: *中国語話せる garbled
+ja|GF105|commonError|[EN/DE] reads 三時間も as 'also three hours' and misses the emphasis 'as much as three hours'|B: starred English
+ja|GF117|commonError|[all] uses the dictionary form for advice (寝るほうがいい is possible but general; advice is 早く寝たほうがいい)|A: 寝るほうがいい is grammatical
+ja|GF118|commonError|[all] builds the form from ない + ても (*来ないてもいい → 来なくてもいい)|A: 来ないでもいい is acceptable colloquially
+ja|GF121|commonError|[all] attaches べき to the wrong form (*守るないべき → 守るべきではない; *したべきだった → するべきだった)|B: starred both correct forms
+ja|GF135|commonError|[all] makes しれる positive (*降るかもしれる) or adds だ after nouns (*学生だかもしれない → 学生かもしれない)|B: starred the correct 降るかもしれないです
+ja|GF137|commonError|[all] *いいそう / *ないそう for よさそう / なさそう; uses そう for looks-adjectives (かわいそう means 'pitiable', not 'looks cute')|A: きれいそう is used in some contexts
+ja|GF155|commonError|[all] mismatches the two halves (*練習すれば練習ほど → 練習すればするほど)|A: 練習するほど上手になる is grammatical
+ja|GF157|commonError|[all] uses だらけ for welcome abundance where いっぱい fits (宝石だらけの部屋 sounds messy, not rich)|B: wording unclear
+ja|GF175|commonError|[ZH] uses the dictionary form for experience (登ることがある means 'I sometimes climb', not 'I have climbed' → 登ったことがある)|A: 登ることがある is grammatical
+ja|GF177|commonError|[all] uses ように with a volitional same-subject goal (*留学するように貯金する → 留学するために / 留学できるように)|B: needs the context to be an error
+ja|GF178|commonError|[all] keeps てください inside an indirect request (*飲まないでくださいように言われた → 飲まないように言われた)|A: the starred sentence was a correct direct quote
+ja|GF186|commonError|[ZH] puts は on objects without meaning contrast (本は読みます implies 'but not other things')|A: 本は読みます is grammatical
+ja|GF193|commonError|[all] mixes で (material still visible: 木で作った机) and から (material transformed: 米から作る酒); learners use で for both|B: starred and called ok in one phrase
+ja|GF199|commonError|[ZH] copies the 比 order (东京比大阪大 → *東京より大阪大きい, which reads 'Osaka is bigger'; correct 東京は大阪より大きい)|B: wording unclear
+ja|GF207|commonError|[ZH] uses と思う for 想 'want to' (*行くと思う for 'I want to go' → 行きたい) and drops だ after nouns (*学生と思う → 学生だと思う)|E: 觉得 means 'think', not 'want to'
+ja|GF212|commonError|[all] *来るかないか → 来るか来ないか / 来るかどうか|B: starred the correct 来るのかどうか
+ja|GF221|commonError|[all] wrong volitional forms of godan verbs (*行きよう → 行こう, *書きよう → 書こう; ichidan 見よう is right)|B: starred the correct 見よう
+ja|GF230|commonError|[ZH/EN] uses the transitive verb for events that just happen ('the door opened' → ドアが開いた, not ドアを開けた)|A: ドアを開いた (ひらいた) is grammatical
+ja|GF238|commonError|[ZH] restricts the passive to adversity like 被; [all] marks the agent with が (*先生が褒められた for 'I was praised by the teacher' → 先生に褒められた)|B: starred and called ok in one phrase
+ja|GF247|commonError|[all] stacks both forms (*習わされられた → 習わせられた / 習わされた) or shortens る-verbs (*食べさされた → 食べさせられた)|B: starred the correct 習わせられた
+ja|G037|commonError|[all] uses the dictionary form (*反対するものなら → 反対しようものなら)|E: clearer
+ja|G045|commonError|[all] puts さえ on the wrong part (*時間がありさえば → 時間さえあれば / 時間がありさえすれば)|B: vague
+ja|G106|commonError|[all] uses べき for rules or physical necessity where なければならない fits (*切符を買うべきです for 'you need a ticket')|B: starred both correct forms
+ja|G140|commonError|[all] attaches まい to the negative stem of godan verbs (*行かまい → 行くまい) and is unsure of the する / 来る forms (するまい / すまい, 来るまい / こまい)|B: starred the correct するまい
+ja|G232|commonError|[all] uses the plain form (*言うばかりに → 言わんばかりに)|E: clearer
+ja|KG-A|commonError|[all] uses 尊敬語 for one's own boss to outsiders (*田中部長はいらっしゃいません → 田中は席を外しております)|C: not ZH-specific
+
+# ---------------- fr (supervisor items) ----------------
+fr|GR04|commonError|[EN] uses après + present infinitive (*après finir le travail, *après arriver → après avoir fini, après être arrivé); après manger / après boire are accepted fixed exceptions|A: 'après manger' is established French (§3.1)
+fr|SJ02|commonError|[all] uses the indicative stem (*que je suis → que je sois; *que je vais → que j'aille) or regularises (*que j'alle, *que je fais → que je fasse)|E: *que je vas is not what learners write (§3.2)
+fr|SJ08|examplePattern|Après qu'il est parti, nous avons fermé le bureau.|E: example was a fragment (§3.2)
+fr|SJ08|exampleTranslation|After he had left, we closed the office.|E: matches the full example
+fr|PR07|form|Negative imperative (pronouns before the verb: ne + pronouns + verb + pas)|E: label described the rule the wrong way round (§3.1)
+fr|PR07|exampleTranslation|Don't tell me (that).|E: dropped le (§3.1)
+fr|NG08|commonError|[all] adds ne or pas after sans (*sans ne rien dire, *sans pas parler → sans rien dire, sans parler)|E: *sans pas rien is not a plausible error (§3.2)
+# ---------------- fr (sweep) ----------------
+fr|FF004|commonError|[all] regularises irregular forms (*vous faisez → vous faites; *ils allent → ils vont)|B: garbled
+fr|FF007|commonError|[all] regularises (*vous disez → vous dites; *ils voyent → ils voient)|A: starred the correct vous faites
+fr|FF009|commonError|[EN/DE] pronounces the final consonant of six / dix before a consonant (*six [sis] livres → [si])|B: 'or never (cinq)' wrong
+fr|FF010|commonError|[all] writes *quatre-vingt for 80 and *quatre-vingts-deux for 82; confuses soixante-dix and quatre-vingt-dix when listening|A: septante is correct in BE / CH
+fr|FF011|commonError|[DE] writes dates German-style (*le 3. mars → le 3 mars); [EN/DE] capitalises days and months (*Lundi, *Mars)|A: lowercase days are correct French
+fr|FF012|commonError|[all] drops the s of a final multiple (*deux cent euros → deux cents euros) or keeps it before another number (*deux cents trois → deux cent trois); [EN] maps billion to billion (French billion = 10^12, milliard = 10^9)|B: unclear
+fr|FF013|commonError|[EN] uses passé composé + juste for 'just' (*j'ai juste mangé, which means 'I only ate' → je viens de manger)|B: *je viens de zu manger mixed German into French
+fr|FF014|commonError|[EN] uses pour for a past duration (*j'ai habité là pour deux ans → pendant deux ans) and confuses il y a (ago) with depuis|B: vague
+fr|FF024|commonError|[DE] adds de after il faut (*il faut de partir → il faut partir)|B: *il faut zu mixed German into French
+fr|FF030|commonError|[EN] puts the object pronoun after the verb (*je vois le → je le vois)|B: vague
+fr|FF037|commonError|[EN] uses ils or les gens where on is natural (*ils parlent français ici → on parle français ici)|A: starred the correct mapping man → on
+fr|FF043|commonError|[EN] writes ré- where re- is needed and vice versa (*rémanger → remanger, *refléchir → réfléchir)|B: remanger is a valid word
+fr|FF044|commonError|[DE] hunts for a separate word for 'sondern' and uses *sinon (French simply uses mais: pas rouge mais bleu)|A: pas rouge mais bleu is correct
+fr|FF045|commonError|[DE] puts the verb at the end after parce que (*parce qu'il malade est → parce qu'il est malade)|B: *weil* is German
+fr|FF047|commonError|[EN/DE] drops de between avant and an infinitive (*avant partir → avant de partir)|A: 'Après, …' at the start is correct French
+fr|FF048|commonError|[DE/EN] adds de or à after pour (*pour de travailler → pour travailler)|B: *pour zu mixed German into French
+fr|FF050|commonError|[DE] uses the subjunctive in reported speech by analogy with Konjunktiv I (*il dit qu'il soit malade → qu'il est malade)|B: vague
+fr|FF057|commonError|[EN] answers oui to a negative question where si is needed (Tu ne viens pas ? — *Oui, je viens → Si); [DE] has doch and transfers well|C: 'answering oui/ja (both)' was wrong for DE
+fr|FF065|commonError|[EN] opens formal mail with Cher Monsieur Dupont (calque of 'Dear'); [DE] translates 'Sehr geehrte' as *Très honoré(e) (→ Madame, Monsieur,)|B: garbled
+fr|FF071|commonError|[all] uses ce before a vowel (*ce ami → cet ami)|E: no example
+fr|FF079|commonError|[EN] drops de (*près la gare, *à côté la banque → près de la gare, à côté de la banque)|B: *next of* is English
+fr|FF093|commonError|[EN] confuses the letter names e / i and g / j; [DE] says [eː] for e (heard as é) and mixes g [ʒe] and j [ʒi]|E: unclear
+fr|FF101|commonError|[EN] *je suis froid / *je suis faim (→ j'ai froid, j'ai faim); [DE] calques mir ist kalt (*il m'est froid)|C: DE says 'Hunger haben', not 'sein'
+fr|FF104|commonError|[EN] drops de or adds pour (*j'ai besoin un stylo, *besoin pour → besoin d'un stylo)|B: *besoin to* is English
+fr|NG09|commonError|[EN] answers oui to a negative question where si is needed (*Oui → Si); [DE] has doch and transfers well|C: same as FF057
+fr|PR11|commonError|[all] attaches the pronoun to the wrong verb in modern French (*je peux faire le → je peux le faire)|A: je ne l'ai pas pu faire is accepted (clitic climbing)
+fr|PS08|commonError|[all] je me rappelle de son nom is common in speech; the written norm is je me rappelle son nom (se souvenir de)|E: normative, not an error in speech
+fr|NM04|commonError|[EN] keeps in- before p / b / m and l / r (*inpossible → impossible, *inlégal → illégal)|B: garbled
+fr|NM06|commonError|[EN/DE] starts long written sentences with a bare infinitive where le fait de + infinitive is clearer (Partir tôt ne change rien is fine in short sentences)|A: starred a correct sentence
+fr|NM08|commonError|[EN/DE] uses faire with every abstract noun (*faire une décision → prendre une décision)|E: faire un débat is used colloquially
+fr|CN03|commonError|[all] uses de sorte que with the indicative for purpose (needs the subjunctive) or with the subjunctive for result (needs the indicative)|B: garbled
+fr|CD06|commonError|[EN] says tu devrais m'avoir appelé (rare, unnatural) for 'you should have called me' (→ tu aurais dû m'appeler)|E: clearer
+fr|DR04|commonError|[EN] calques 'tell someone to' with a bare infinitive (*je lui ai dit venir → je lui ai dit de venir)|A: dire que + subjunctive is correct for commands
+fr|MR04|commonError|[all] doubles the preposition (*c'est de ça dont je parle → c'est de ça que je parle / c'est ça dont je parle)|A: starred the correct c'est ça dont je parle
+fr|AR08|commonError|[EN] uses possessives for body parts (*je me lave mes mains → je me lave les mains)|E: no example
+fr|AJ08|commonError|[all] uses de after a subject noun (*ce texte est facile de comprendre → facile à comprendre) and à in the impersonal frame (*il est facile à comprendre ce texte → il est facile de comprendre ce texte)|A: c'est facile de comprendre ça is correct
+fr|SX05|commonError|[EN/DE] forgets the commas around an apposition or uses a relative clause where French writing prefers the bare apposition (Paris, capitale de la France, …)|A: Paris, la capitale de… is correct
+fr|SX06|commonError|[all] misreads elliptic openings (Reste à savoir si…, Encore faut-il que…) because the subject is missing or inverted|A: il reste à savoir is correct
+fr|OR06|commonError|[all] elides or links before h aspiré (*l'haricot → le haricot; *les‿haricots without liaison)|E: missing star
+fr|MD01|commonError|[all] reads il doit être only as obligation and misses the probability sense (il doit être fatigué = 'he must be tired')|B: garbled
+fr|FRP02|commonError|[EN/DE] reads intensifying idioms literally (il y avait un monde fou = 'it was packed', not 'a crazy world')|B: starred a correct sentence
+
+# ---------------- es (supervisor item) ----------------
+es|ES035|commonError|[EN] uses estar or ser (*estoy hambre, *soy frío → tengo hambre, tengo frío); [DE] transfers Hunger / Durst haben well but calques mir ist kalt (*me es frío → tengo frío)|C: German 'Hunger haben' matches 'tener hambre', so it is no DE trap (§3.1)
+# ---------------- es (sweep) ----------------
+es|ES009|commonError|[EN] *más bueno → mejor; [all] *más que dos → más de dos (before numbers)|E: missing star
+es|ES013|commonError|[EN/DE] uses el / eso where neuter lo is needed (*el importante es → lo importante es; *que dices es verdad → lo que dices)|A: la que aprendes is grammatical
+es|ES015|commonError|[all] builds -mente on the masculine form (*claromente → claramente); in formal writing coordinated adverbs drop the first -mente (clara y lentamente)|B: starred the correct claramente y lentamente
+es|ES016|commonError|[EN/DE] uses subject pronouns everywhere (Yo soy Ana. Yo tengo… Yo voy… sounds emphatic; drop yo)|A: the sentences are grammatical
+es|ES025|commonError|[EN/DE] omits the doubled pronoun where it is required (*a mí gusta → a mí me gusta); di el libro a Juan is possible, le di el libro a Juan is usual|B: starred and called accepted in one phrase
+es|ES028|commonError|[EN/DE] says dejé caer el vaso (sounds deliberate) for an accident (→ se me cayó el vaso); [all] conjugates for the person (*se me olvidé → se me olvidó)|A: dejé caer el vaso is grammatical
+es|ES046|commonError|[EN] uses the progressive for states (*estoy teniendo un coche → tengo un coche)|A: estoy trabajando aquí desde 2020 is acceptable
+es|ES050|commonError|[EN/DE] uses one verb for every change (*se hizo nervioso → se puso nervioso; *se puso médico → se hizo médico)|A: llegó nervioso is grammatical
+es|ES054|commonError|[all] makes the participle agree after haber (*he comida → he comido; the participle is invariable)|E: clearer
+es|ES061|commonError|[all] ignores the meaning change (conocí = 'I met', not 'I knew'; supe = 'I found out')|B: wording
+es|ES075|commonError|[all] keeps the indicative vowel (*que tú hablas → que tú hables; *que él come → que él coma)|B: *hablas without context
+es|ES084|commonError|[all] drops the tilde (*fueramos → fuéramos) or keeps the present subjunctive after a past verb (*quería que vaya → quería que fuera)|B: starred the correct fuéramos
+es|ES092|commonError|[all] uses the usted form for tú (*¡haga! → ¡haz!) or regularises irregular forms (*¡hace! → ¡haz!, *¡dice! → ¡di!)|A: voseo forms (decime) are correct in their varieties
+es|ES114|commonError|[EN/DE] keeps the present after a past reporting verb when the content is no longer current (dijo que estaba cansado; está only if it is still true)|A: dijo que está cansado is acceptable
+es|ES115|commonError|[all] uses an infinitive where que + subjunctive is needed (*le dije venir → le dije que viniera)|A: me pidió venir is acceptable
+es|ES122|commonError|[DE] uses se for every 'man', also with reflexive verbs where uno is needed (*se se levanta temprano → uno se levanta temprano)|A: se dice is correct for 'man sagt'
+es|ES125|commonError|[EN] writes thousands with a comma (Spain: 1.000 or 1 000; decimals with a comma); [all] reads years in pairs (*diecinueve noventa → mil novecientos noventa)|A: uno de mayo and primero de mayo are both correct
+es|ES129|commonError|[all] confuses b / v and c / z spelling (*bamos → vamos, *zena → cena)|B: '*vamos with b' garbled
+es|ES143|commonError|[DE/EN] uses masculine forms for women (*la doctor → la doctora; *el médico for a woman → la médica); la presidenta and la presidente both occur|A: la médica is standard
+es|ESP12|commonError|[EN] drops que after lo + adjective (*no sabes lo difícil es → no sabes lo difícil que es)|B: starred and called fine in one phrase
+es|ESP13|commonError|[all] misreads se vieron salir a los ministros as reciprocal ('they saw each other leave') instead of impersonal|A: the sentence is grammatical
