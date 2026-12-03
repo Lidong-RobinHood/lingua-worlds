@@ -4,6 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { normalise } from '../src/capabilities/text';
 
 describe('ja normalise', () => {
+  it('regression: NFKC whitespace + combining mark (U+FE74) is idempotent', () => {
+    const n = normalise('\u{1D15E}\uFE74');
+    expect(normalise(n.strict).strict).toBe(n.strict);
+  });
   it('is idempotent on strict and folded keys', () => {
     fc.assert(
       fc.property(fc.string({ unit: 'grapheme', maxLength: 30 }), (s) => {

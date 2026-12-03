@@ -40,6 +40,8 @@ export async function dump(page: Page, db: string, store: string): Promise<unkno
 export interface OnboardOpts {
   extraLangs?: { name: string; level: string; native?: boolean }[];
   packs: { id: string; role: 'study' | 'trial'; level?: string }[];
+  /** end on "Check my level" instead of "Go to home". */
+  placement?: boolean;
 }
 
 export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
@@ -64,13 +66,17 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'Explanations in' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
+  if (o.placement) {
+    await page.getByRole('button', { name: 'Check my level, about 5 minutes' }).click();
+    return;
+  }
   await page.getByRole('button', { name: 'Go to home' }).click();
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
 }
 
 /** Answers the current recall card correctly by reading its context from lang-<id> (target span). */
-export async function correctAnswer(page: Page, lang: string): Promise<string> {
-  const card = page.getByTestId('recall');
+export async function correctAnswer(page: Page, lang: string, testId = 'recall'): Promise<string> {
+  const card = page.getByTestId(testId);
   const ctxId = await card.getAttribute('data-context');
   const check = await card.getAttribute('data-check');
   const rows = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_contexts')) as { id: string; text: string; unitIds: string[]; json: { targetSpan?: [number, number] } }[];

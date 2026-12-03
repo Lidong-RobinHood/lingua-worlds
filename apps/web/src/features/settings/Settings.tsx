@@ -93,6 +93,11 @@ export function Settings() {
             <button type="button" className="linkbtn" onClick={() => void setRole(l.lang, l.role === 'study' ? 'trial' : 'study')}>
               {t(l.role === 'study' ? 'settings.makeTrial' : 'settings.makeStudy')}
             </button>
+            {l.role === 'study' && (
+              <button type="button" className="linkbtn" onClick={() => nav.go(`/placement/${l.lang}`)}>
+                {t('placement.check')}
+              </button>
+            )}
           </div>
         );
       })}

@@ -168,4 +168,32 @@ describe('SeedRunner on the ES fixture', () => {
     await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
     expect((await repo.getCard('p1', st.task.unitId, st.task.facet))!.status).toBe('active');
   });
+
+  it('§6.4a mini placement: ≤ 6 probe items per skill, probe events only, no cards; the level moves', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(9));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const manifest = { ...pack.manifest, levels: [{ label: 'A1', cefrApprox: 'A1', d0: 12 }, { label: 'A2', cefrApprox: 'A2', d0: 35 }, { label: 'B1', cefrApprox: 'B1', d0: 53 }] };
+    const before = await r.levels({ profileId: 'p1', lang: LANG, manifest });
+    for (const skill of ['written_production', 'reading'] as const) {
+      let n = 0;
+      for (;;) {
+        const step = await r.probeNext({ profileId: 'p1', lang: LANG, manifest, skill, sessionId: 'pl1', supportLangs: ['en'] });
+        if (!step) break;
+        n++;
+        expect(step.task.facet).toBe(skill === 'reading' ? 'R' : 'W');
+        t += 5000;
+        await r.probeSubmit({ task: step.task, pack, profileId: 'p1', sessionId: 'pl1', response: step.task.expected[0]!, confidence: 'sure', rtMs: 4000 });
+      }
+      expect(n).toBeGreaterThan(0);
+      expect(n).toBeLessThanOrEqual(6);
+    }
+    const repo = await repos.lang(LANG);
+    const ev = await repo.listEvents('p1');
+    expect(ev.every((e) => e.kind === 'probe' && e.rating === undefined && !e.masteryEligible)).toBe(true);
+    expect(await repo.listCards('p1')).toEqual([]);
+    const after = await r.levels({ profileId: 'p1', lang: LANG, manifest });
+    expect(after.written_production.position).toBeGreaterThan(before.written_production.position);
+    expect(after.reading.label).toMatch(/^≈ /);
+  });
 });

@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M2a: the §9 immersion floor in the app (voice-first opener with bundled clips) + axe.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { onboard } from './helpers';
+import { correctAnswer, dump, onboard } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -91,4 +91,37 @@ test('M2a §26.4 + §14: sure-but-wrong is re-asked; a second miss offers a hook
   }
   expect(rescued).toBe(true);
   expect(sawHook).toBe(true);
+});
+
+test('E19 (M2a): owner profile → "Check my level" → JA answered correctly and sure → θ_written above the seed, no cards, new JA grammar next', async ({ page }) => {
+  await onboard(page, {
+    extraLangs: [{ name: 'French', level: 'B1' }],
+    packs: [
+      { id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' },
+      { id: 'fr', role: 'study', level: 'B1' },
+    ],
+    placement: true,
+  });
+  await page.getByTestId('placement').waitFor();
+  await axe(page);
+  for (let k = 0; k < 14; k++) {
+    await page.locator('[data-testid="placement"], [data-testid="placement-result"]').first().waitFor();
+    if (await page.getByTestId('placement-result').isVisible()) break;
+    const card = page.getByTestId('placement');
+    const ctx = await card.getAttribute('data-context');
+    await page.getByLabel('Your answer').fill(await correctAnswer(page, 'ja', 'placement'));
+    await page.getByRole('button', { name: 'Check · sure' }).click();
+    await page.waitForFunction((c) => document.querySelector('[data-testid="placement"]')?.getAttribute('data-context') !== c || !!document.querySelector('[data-testid="placement-result"]'), ctx);
+  }
+  await page.getByTestId('placement-result').waitFor();
+  await axe(page);
+  await expect(page.getByTestId('placement-result')).toContainText('was ');
+  const events = (await dump(page, 'lingua-worlds:lang-ja', 'reviewLog')) as { kind: string }[];
+  expect(events.length).toBeGreaterThan(0);
+  expect(events.every((e) => e.kind === 'probe')).toBe(true);
+  expect(await dump(page, 'lingua-worlds:lang-ja', 'cards')).toEqual([]);
+  // FR placement follows; skip it
+  await page.getByRole('button', { name: 'Next language' }).click();
+  await page.getByRole('button', { name: 'Skip' }).click();
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
 });

@@ -6,7 +6,7 @@ import type { CardRow, ContentContextRow, ContentUnitRow, MnemonicRow, SessionRo
 import type { CheckMode, CheckResult, LanguagePack, PackManifestLite } from '../ports/pack';
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
-import type { SchedulerService } from '../scheduler/SchedulerService';
+import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
 import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
 import { normaliseGloss } from '../engine/answerCheck';
 import { uuidv7 } from '../util/ids';
@@ -19,7 +19,8 @@ import { hookHidden, parkCard, rescueDecision, unparkDue } from '../engine/Lapse
 import { morningBonus, newWeightAt } from '../engine/EveningMorning';
 import { chooseCue, cueLanguages } from '../engine/CueRotation';
 import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
-import { SKILL_OF } from '../engine/LearnerModel';
+import { MODEL_SKILLS, SKILL_OF, rulerFor, type ModelSkill } from '../engine/LearnerModel';
+import { nextProbe, type ProbeAnswer } from '../engine/MiniPlacement';
 import { buildLearnerModel, levelSeed } from '../engine/LearnerReplay';
 import { backlogPriority, backlogRatio, dailyNewBudget, nextGuardState, remainingNewToday, type GuardState } from '../engine/Workload';
 import { overconfidenceFrom } from '../scheduler/EvidenceService';
@@ -355,6 +356,89 @@ export class SeedRunner {
       const list = (await this.repos.core.getSetting<string[]>(args.profileId, key)) ?? [];
       await this.repos.core.putSetting({ profileId: args.profileId, key, value: [...new Set([...list, `${args.unitId}|${args.facet}`])], updatedAt: now.getTime() });
     }
+  }
+
+  private async modelFor(repo: LangRepo, profileId: string, lang: string, manifest: PackManifestLite) {
+    const [rows, events, langs] = await Promise.all([repo.listUnits(), repo.listEvents(profileId), this.repos.core.listProfileLangs(profileId)]);
+    const units = rows.map(seedUnitOf);
+    const byId = new Map(units.map((u) => [u.id, u]));
+    const unitOf = (id: string) => {
+      const u = byId.get(id);
+      return u ? { id, difficulty: u.difficulty ?? 0, ...(u.clusterId ? { clusterId: u.clusterId } : {}) } : undefined;
+    };
+    const selfRated = langs.find((l) => l.lang === lang)?.selfRatedLevel;
+    const model = buildLearnerModel({ params: manifest.frontier, d0: levelSeed(manifest.levels, selfRated), receptionOnly: manifest.levelsReceptionOnly, events, unitOf });
+    return { units, events, model, unitOf };
+  }
+
+  /** §6.5 rulers: θ, displayed position (θ − offset) and the tick label per skill. */
+  async levels(args: { profileId: string; lang: string; manifest: PackManifestLite }): Promise<Record<ModelSkill, { theta: number; position: number; label: string }>> {
+    const repo = await this.repos.lang(args.lang);
+    const { model } = await this.modelFor(repo, args.profileId, args.lang, args.manifest);
+    const out = {} as Record<ModelSkill, { theta: number; position: number; label: string }>;
+    for (const s of MODEL_SKILLS) {
+      const theta = model.theta(`skill:${s}`);
+      const position = theta - (args.manifest.frontier.skillOffsets[s] ?? 0);
+      out[s] = { theta, position, label: rulerFor(position, args.manifest.levels).label };
+    }
+    return out;
+  }
+
+  /** §6.4a next probe item for one global skill cell (ADR-0037); undefined = this skill is done. */
+  async probeNext(args: { profileId: string; lang: string; manifest: PackManifestLite; skill: 'written_production' | 'reading'; sessionId: string; supportLangs: string[] }): Promise<{ task: RecallTask } | undefined> {
+    const repo = await this.repos.lang(args.lang);
+    const { units, events, model, unitOf } = await this.modelFor(repo, args.profileId, args.lang, args.manifest);
+    const facet: FacetCode = args.skill === 'reading' ? 'R' : 'W';
+    const eligible = units.filter((u) => (facet === 'W' ? !u.recognitionOnly && u.kind !== 'chunk' : Object.keys(u.glosses ?? {}).length > 0));
+    const probeUnits = eligible.map((u) => ({ id: u.id, dEff: model.dEff(unitOf(u.id)!, facet) }));
+    const history: ProbeAnswer[] = events
+      .filter((e) => e.kind === 'probe' && e.sessionId === args.sessionId && e.facet === facet)
+      .sort((a, b) => a.ts - b.ts)
+      .map((e) => ({ unitId: e.unitId, dEff: model.dEff(unitOf(e.unitId) ?? { id: e.unitId, difficulty: 0 }, facet), correct: !!e.correct, sure: e.confidence === 'sure' }));
+    const theta = model.theta(`skill:${args.skill}`);
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('probe'), slang: 'recognition', events, cards: [] };
+    const skipped = new Set<string>();
+    for (let guard = 0; guard < 5; guard++) {
+      const next = nextProbe({ units: probeUnits.filter((u) => !skipped.has(u.id)), history, p0: (u) => model.predictAt(theta, unitOf(u.id)!, facet, 'typed') });
+      if (!next) return undefined;
+      const t = await this.taskFor(tc, eligible.find((u) => u.id === next.id)!, facet);
+      if (t) return { task: t };
+      skipped.add(next.id); // no usable context: skip the unit
+    }
+    return undefined;
+  }
+
+  /** §6.4a probe answer: `probe` event, weight 1, never FSRS or mastery; `response` null = "I don't know". */
+  async probeSubmit(args: { task: RecallTask; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode }): Promise<{ correct: boolean }> {
+    const lang = args.pack.manifest.lang;
+    const repo = await this.repos.lang(lang);
+    const correct = args.response !== null && this.check(args.task, args.pack, args.response, args.mode).correct;
+    const now = this.clock.now();
+    const ev: ReviewEvent = {
+      id: uuidv7(this.clock, this.rng),
+      profileId: args.profileId,
+      lang,
+      ts: now.getTime(),
+      dayKey: this.clock.localDayKey(now),
+      sessionId: args.sessionId,
+      deviceId: await this.deviceId(),
+      kind: 'probe',
+      unitId: args.task.unitId,
+      facet: args.task.facet,
+      taskType: args.task.taskType,
+      contextId: args.task.contextId,
+      mode: 'screen',
+      taskFormat: 'typedShort',
+      response: { text: args.response ?? '' },
+      correct,
+      ...(args.response !== null && args.confidence ? { confidence: args.confidence } : {}),
+      rtMs: args.rtMs,
+      evidenceWeight: 1,
+      masteryEligible: false,
+      schedulerVersion: schedulerVersion(),
+    };
+    await repo.recordReview(ev, []);
+    return { correct };
   }
 
   /** §26.1: pretest in another practice context + NOTICE_ITEMS span-tap items (other contexts when available). */

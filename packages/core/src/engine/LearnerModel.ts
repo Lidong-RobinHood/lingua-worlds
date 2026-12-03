@@ -177,3 +177,11 @@ export function seedThetas(d0: number, offsets: Partial<Record<Skill, number>>, 
 export function rulerLabel(level: { label: string; cefrApprox: string }): string {
   return level.label === level.cefrApprox ? `≈ ${level.label}` : `≈ ${level.label} (${level.cefrApprox})`;
 }
+
+/** §6.5 ruler tick for a displayed position: the highest level whose d0 ≤ position ("≈ N2 (B1–B2)"). */
+export function rulerFor(position: number, levels: readonly { label: string; cefrApprox: string; d0: number }[]): { label: string; level?: string } {
+  const sorted = [...levels].sort((a, b) => a.d0 - b.d0);
+  const at = [...sorted].reverse().find((l) => l.d0 <= position + 1e-9);
+  if (at) return { label: rulerLabel(at), level: at.label };
+  return sorted[0] ? { label: `< ${rulerLabel(sorted[0])}` } : { label: `≈ ${Math.round(position)}` };
+}

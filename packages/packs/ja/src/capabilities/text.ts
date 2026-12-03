@@ -3,11 +3,21 @@ import type { NormaliseResult } from '@lw/core';
 
 const kataToHira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 
-export function normalise(input: string): NormaliseResult {
-  const strict = input
+const step = (s: string) =>
+  s
     .normalize('NFKC')
     .replace(/\s+/g, '')
     .replace(/[。．.！!？?、,]+$/u, '');
+
+export function normalise(input: string): NormaliseResult {
+  // NFKC can emit whitespace (e.g. U+FE74 → space + mark); removing it may enable a new composition,
+  // so repeat until stable (idempotence, LANGUAGE_PACK_SPEC §4).
+  let strict = step(input);
+  for (let k = 0; k < 4; k++) {
+    const again = step(strict);
+    if (again === strict) break;
+    strict = again;
+  }
   return { strict, folded: kataToHira(strict) };
 }
 
