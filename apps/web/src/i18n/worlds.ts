@@ -28,6 +28,7 @@ export const worldsEn = {
   'metaphor.back': 'Back of this piece',
   'metaphor.close': 'Close',
   'story.link': 'Story · {lang}',
+  'library.link': 'Library · {lang}',
   'story.none': 'This language has no story season yet.',
   'story.failed': 'Could not open the story right now. Try again later.',
   'story.help': 'Chapters are never locked: open any of them, in any order. Listening and reading here never change your reviews.',

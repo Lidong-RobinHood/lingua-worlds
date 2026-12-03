@@ -29,6 +29,7 @@ export const worldsZh: Record<keyof typeof worldsEn, string> = {
   'metaphor.back': '这一件的背面',
   'metaphor.close': '关闭',
   'story.link': '故事 · {lang}',
+  'library.link': '资料库 · {lang}',
   'story.none': '这门语言还没有故事。',
   'story.failed': '现在无法打开故事，请稍后再试。',
   'story.help': '章节从不锁定，可按任意顺序打开。在这里听和读不会改变你的复习。',

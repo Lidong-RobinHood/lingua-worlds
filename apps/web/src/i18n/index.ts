@@ -1,6 +1,7 @@
 // UI catalogs (UI_SPEC §3.1 step 2: en / de / zh at launch). Language codes live here, not in features.
 // English is the reference and the fallback and ships in the start-up bundle; the others load on demand (UI_SPEC §10).
 import { en, type MessageKey } from './en';
+import type { LibraryKey } from './library';
 
 export type { MessageKey };
 export type Catalog = Record<MessageKey, string>;
@@ -22,4 +23,11 @@ export function pickUiLang(device: string[]): string {
     if (UI_LANGS.includes(base)) return base;
   }
   return FALLBACK_UI_LANG;
+}
+
+/** UI_SPEC §3.17a: the Library's own strings, loaded with the Library screen (not part of the start-up catalog). */
+export async function loadLibraryCatalog(lang: string): Promise<Record<LibraryKey, string>> {
+  if (lang === 'de') return (await import('./library.de')).libraryDe;
+  if (lang === 'zh') return (await import('./library.zh')).libraryZh;
+  return (await import('./library')).libraryEn;
 }
