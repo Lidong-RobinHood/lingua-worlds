@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ReplayService, SchedulerService, SeedRunner, makeChecker, seededRng } from '@lw/core';
-import type { Clock, ContentContextRow, ContentUnitRow, LanguagePack, NormaliseResult } from '@lw/core';
+import type { Clock, FloorContent, ContentContextRow, ContentUnitRow, LanguagePack, NormaliseResult } from '@lw/core';
 import { DexieRepos } from '../src';
 import { freshIdb } from './helpers';
 
@@ -76,13 +76,17 @@ describe('SeedRunner on the ES fixture', () => {
     expect(again.steps.every((s) => !steps.slice(1).some((p) => p.task.unitId === s.task.unitId && s.intro))).toBe(true);
   });
 
-  it('with floor content the plan carries a §9 screen plan whose floor report is complete (text fallback, no audio)', async () => {
+  it('with floor content the plan carries a §9 screen plan whose floor report is complete (text fallback without clips, voice first with them)', async () => {
     const repos = await DexieRepos.open(freshIdb());
     const r = new SeedRunner(repos, sched, clock, seededRng(4));
     await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
     const fdir = resolve(__dirname, '../../packs/es/content/floor');
-    const read = (f: string) => JSON.parse(readFileSync(resolve(fdir, f), 'utf8'));
-    const floor = { scenes: read('scenes.json'), natural: read('natural.json'), culture: read('culture.json') };
+    // without bundled clips (audio stripped) the floor falls back to text first; with them it is voice first
+    const read = (f: string) => (JSON.parse(readFileSync(resolve(fdir, f), 'utf8')) as Record<string, unknown>[]).map(({ audio: _a, ...rest }) => rest);
+    const floor = { scenes: read('scenes.json'), natural: read('natural.json'), culture: read('culture.json') } as unknown as FloorContent;
+    const withAudio = { scenes: JSON.parse(readFileSync(resolve(fdir, 'scenes.json'), 'utf8')), natural: JSON.parse(readFileSync(resolve(fdir, 'natural.json'), 'utf8')), culture: JSON.parse(readFileSync(resolve(fdir, 'culture.json'), 'utf8')) };
+    const pa = await new SeedRunner(repos, sched, clock, seededRng(4)).plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'], floor: withAudio, soundOff: false });
+    expect(pa.screen!.floor.voiceFirst).toBe('audio');
     const p = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'], floor, soundOff: false });
     expect(p.screen).toBeDefined();
     const sp = p.screen!;
