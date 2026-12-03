@@ -15,3 +15,11 @@ describe('typology registry', () => {
     expect(readsScript(typologyOf('de')!, typologyOf('es')!.scripts[0]!.id)).toBe(true);
   });
 });
+
+describe('typology registry data', () => {
+  it('matches the schema (the app reads it without validating)', async () => {
+    const { typologyRegistrySchema } = await import('../src/schema');
+    const raw = (await import('../data/typology.json')).default;
+    expect(typologyRegistrySchema.safeParse(raw).success).toBe(true);
+  });
+});
