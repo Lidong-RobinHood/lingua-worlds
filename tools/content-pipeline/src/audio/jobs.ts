@@ -1,6 +1,7 @@
 // `node src/audio/jobs.ts <pack>`: lists every TL line of the assembled seed + floor content that needs a clip
-// (contexts, scene openers, natural-speed items, culture lines) → generated/<pack>/audio-jobs.json for py/render_audio.py.
-import { readFileSync, writeFileSync } from 'node:fs';
+// (contexts, scene openers, natural-speed items, culture lines, story lines that are heard) → generated/<pack>/audio-jobs.json
+// for py/render_audio.py.
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { generatedDir, packDir } from '../lib/paths.ts';
 import { VOICES, clipHash } from './voices.ts';
@@ -11,6 +12,14 @@ if (!v) throw new Error(`no voice configured for ${pack}`);
 const read = (p: string) => JSON.parse(readFileSync(resolve(packDir(pack), 'content', p), 'utf8')) as { text: string }[];
 const texts = new Set<string>();
 for (const f of ['seed/contexts.json', 'floor/scenes.json', 'floor/natural.json', 'floor/culture.json']) for (const r of read(f)) texts.add(r.text);
+// story seasons (written by assemble.ts): episode script, reading scene, cultural beat and hook are voiced
+type T = { text: string };
+const storyDir = resolve(packDir(pack), 'content/story');
+if (existsSync(storyDir))
+  for (const f of readdirSync(storyDir).filter((x) => x.endsWith('.json')).sort()) {
+    const s = JSON.parse(readFileSync(resolve(storyDir, f), 'utf8')) as { chapters: { culturalBeat: T; episode: T[]; reading: T[]; hook: T }[] };
+    for (const ch of s.chapters) for (const x of [...ch.episode, ...ch.reading, ch.culturalBeat, ch.hook]) texts.add(x.text);
+  }
 const jobs = [...texts].map((text) => ({ clipHash: clipHash(v, text), text }));
 writeFileSync(resolve(generatedDir(pack), 'audio-jobs.json'), JSON.stringify({ pack, voice: v, jobs }, null, 1) + '\n');
 console.log(`${pack}: ${jobs.length} clips (${v.voiceId})`);

@@ -96,6 +96,8 @@ export interface PackManifestLite {
   supportLanguages: string[];
   lexemeEntry: 'read' | 'listen';
   releaseSlices: { id: string; milestone: string }[];
+  /** LANGUAGE_PACK_SPEC §9.4: honest coverage claim shown in pack settings (optional until every pack states it). */
+  contentCeiling?: { label: string; d: number; note: string };
   /**
    * Self-rated level choices (LANGUAGE_PACK_SPEC §3.18 ExamMapping subset): label, official CEFR range and the seed
    * `d0` on the shared continuity scale (ALGORITHMS §6.5 table).
@@ -197,6 +199,43 @@ export interface LanguagePack {
   fun?: PackFun;
   /** §3.16 world: theme tokens, mascot, progress metaphor, transition, mascot copy (M3; optional until every pack declares it). */
   world?: WorldDefinition;
+  /** `storySeasons` (CONTENT_PIPELINE §5.3, ADR-0045 Proposed): season ids and a lazy loader (not bundled up front). */
+  story?: { seasonIds: string[]; load(seasonId: string): Promise<PackStorySeason> };
+}
+
+/** TL text with support-language glosses; `audio` when a clip was rendered (DATA_MODEL §3.1 audio shape). */
+export interface StoryText {
+  text: string;
+  gloss: Record<string, string>;
+  audio?: { clipHash: string; durMs: number };
+}
+/** One story line (episode script or reading scene); ids are stable `<season>.c<n>.e<NN>` / `.r<NN>`. */
+export interface StoryLine extends StoryText {
+  id: string;
+  /** cast id for episode lines; reading lines have none. */
+  speaker?: string;
+}
+/** CONTENT_PIPELINE §5.3 chapter: target units, one cultural beat, one audio episode script, one reading scene,
+ * one speaking scene and one curiosity hook. No branching (branchingAudio is parked). */
+export interface PackStoryChapter {
+  id: string;
+  n: number;
+  title: StoryText;
+  targetUnitIds: string[];
+  culturalBeat: StoryText;
+  episode: StoryLine[];
+  reading: StoryLine[];
+  speaking: { prompt: StoryText; model: StoryText };
+  hook: StoryText;
+}
+/** CONTENT_PIPELINE §5.3 season frame: premise and original cast with a voice profile; visibly unreviewed until checked. */
+export interface PackStorySeason {
+  id: string;
+  title: StoryText;
+  premise: StoryText;
+  cast: { id: string; name: string; role: Record<string, string>; voiceProfile: { register: string; fillers: string[]; avoid: string[] } }[];
+  chapters: PackStoryChapter[];
+  review: 'unreviewed' | 'approved';
 }
 
 /** §3.15 calendar event with its TL name and a short support-language note (no medical, legal or historical claims). */

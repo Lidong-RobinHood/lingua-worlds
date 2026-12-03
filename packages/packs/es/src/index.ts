@@ -1,5 +1,5 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack, PackCalendar, PackFun } from '@lw/core';
+import type { LanguagePack, PackCalendar, PackFun, PackStorySeason } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
@@ -26,6 +26,14 @@ export const pack: LanguagePack = {
   ai,
   errors,
   speech,
+  // §3 storySeasons (CONTENT_PIPELINE §5.3, ADR-0045 Proposed): "Un verano en Puerto Alba", 8 chapters, loaded on demand
+  story: {
+    seasonIds: ['es.story.s1'],
+    load: async (seasonId) => {
+      if (seasonId !== 'es.story.s1') throw new Error(`unknown story season ${seasonId}`);
+      return (await import('../content/story/season-1.json')).default as PackStorySeason;
+    },
+  },
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */
@@ -38,4 +46,4 @@ export const seedFiles: Record<string, () => Promise<unknown>> = {
 };
 
 /** Bump whenever the bundled seed content changes (the app then reloads c_* on the device). */
-export const contentVersion = 'seed-2026-12-03.2';
+export const contentVersion = 'pilot-2026-12-03.1';

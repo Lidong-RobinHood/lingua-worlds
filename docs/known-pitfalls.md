@@ -31,6 +31,9 @@ With `enable_fuzz: true`, a property test produced `scheduled_days` 367 although
 ### ffmpeg: `areverse` + linear `loudnorm` in one filter graph can hang (found 3 Dec 2026, build machine)
 While rendering the Spanish clips, the second loudnorm pass (`silenceremove,areverse,…,loudnorm=…:linear=true` plus `-ar 48000` and AAC) hung forever on some inputs (sleeping, no CPU). The same filters in two passes (trim to a WAV first, then loudnorm + `aresample`) finish at once. `render_audio.py` now trims in its own pass, passes `-nostdin`, and gives every ffmpeg call a 120 s timeout so a hang fails loudly.
 
+### ffmpeg: linear `loudnorm` silently stays quiet on peaky clips (found 3 Dec 2026, build machine, M7 ES pilot)
+Linear mode only adds gain up to the true-peak ceiling (TP −1.5). Many short Kokoro `ef_dora` clips peak high at a low integrated loudness, so 1,250 of 2,071 clips came out at −18…−25 LUFS instead of −16, with no error. `render_audio.py` now measures every output and, when it is more than 0.7 LU off, applies the missing gain with a peak limiter (`volume`, `alimiter`), corrects once more if needed, and stores the measured value. `pnpm check:packs <id>` (pilot tier) fails if any clip is outside −16 ± 1 LUFS.
+
 ### Commute player on iPhone: `play()` must run in the tap's own task (M2b, to check on device)
 The commute player loads the playlist and calls `audio.play()` synchronously inside the "Start episode" tap (no `await` in between), on the one shared `<audio>` element. If a clip cannot be decoded, the player waits the clip's length and moves on (used by the Chromium tests, which cannot decode AAC). On-device check still open: locked screen, headset previous/next, car Bluetooth, 15- and 30-minute episodes.
 
