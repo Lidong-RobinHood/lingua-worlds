@@ -30,6 +30,13 @@ describe('splitAnswer', () => {
     expect(chunkWord('canción')).toEqual(['ca', 'nc', 'ió', 'n']);
     expect(chunkWord('abcdefghijklmnopqrstuvwxyz').length).toBeLessThanOrEqual(6);
   });
+  it('hyphens and apostrophes cut first: the parts are the pieces (no "-mo" fragments)', () => {
+    expect(chunkWord('Envoie-le-moi')).toEqual(['Envoie', '-le', '-moi']);
+    expect(chunkWord("l'homme")).toEqual(["l'", 'homme']);
+    expect(chunkWord('aujourd’hui')).toEqual(['aujourd’', 'hui']);
+    expect(splitAnswer('dímelo-tú')).toEqual({ pieces: ['dímelo', '-tú'], join: '' });
+    expect(chunkWord('-le')).toEqual(['-', 'l', 'e']);
+  });
   it('unspaced text without a pack segmenter → chunks; with one → its segments', () => {
     expect(splitAnswer('abcdef').join).toBe('');
     const seg = (t: string): WordSegment[] => [

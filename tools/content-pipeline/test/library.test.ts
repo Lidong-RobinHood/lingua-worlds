@@ -25,6 +25,18 @@ describe('library trimmer (ADR-0049)', () => {
     expect(cleanNote('  ')).toBeUndefined();
   });
 
+  it('cleanNote turns internal learner-group tags into plain words; phonetic brackets stay', () => {
+    expect(cleanNote('[all] tries to produce subjunctive forms after espero que')).toBe('Tries to produce subjunctive forms after espero que');
+    expect(cleanNote('[EN/DE] pronounces the final consonant of six [sis]')).toBe('English and German speakers: pronounces the final consonant of six [sis]');
+    expect(cleanNote('[EN] confuses e / i; [DE] says [eː] for é')).toBe('English speakers: confuses e / i; German speakers: says [eː] for é');
+    expect(cleanNote('[ZH/EN] drops the article; [all] mixes du/de la')).toBe('Chinese and English speakers: drops the article; mixes du/de la');
+    expect(cleanNote('[EN/DE/ZH] x')).toBe('English, German and Chinese speakers: x');
+    expect(cleanNote('vs EN/DE: no preposition with écouter')).toBe('vs English and German: no preposition with écouter');
+    expect(cleanNote("gerund in EN: *j'aime dansant* (EN)")).toBe("gerund in English: *j'aime dansant*");
+    expect(cleanNote('~つつある (W9)')).toBe('~つつある');
+    expect(cleanNote('bikago in W9 K-A')).toBe('bikago');
+  });
+
   it('trimGrammar keeps only the shown fields; English translation keyed by the notes language', () => {
     const g = trimGrammar(
       {
@@ -35,7 +47,7 @@ describe('library trimmer (ADR-0049)', () => {
       },
       'en',
     );
-    expect(g).toEqual({ id: 'xx.gram.1', clusterId: 'xx.cl.A', form: 'f', gloss: { en: 'm', de: 'md' }, d: 12, example: 'Ex.', exampleGloss: { en: 'Tr.' }, error: '[EN] err', prereqs: ['xx.gram.0'], review: 'ai-drafted' });
+    expect(g).toEqual({ id: 'xx.gram.1', clusterId: 'xx.cl.A', form: 'f', gloss: { en: 'm', de: 'md' }, d: 12, example: 'Ex.', exampleGloss: { en: 'Tr.' }, error: 'English speakers: err', prereqs: ['xx.gram.0'], review: 'ai-drafted' });
     expect(trimGrammar({ id: 'a', clusterId: 'c', form: 'f', meaning: 'm', difficulty: 1, prereqs: [], register: { value: 'formal' } }, 'en')).toEqual({ id: 'a', clusterId: 'c', form: 'f', gloss: { en: 'm' }, d: 1, prereqs: [], register: 'formal' });
   });
 
