@@ -179,3 +179,11 @@ To try it: Home → "Write & talk" → a Spanish task. New browser test `m5-writ
 - **Without a provider:** "Send" explains what is needed and sends nothing.
 
 To try it: Home → "Write & talk" → "Conversation practice". New browser test `m5-conversation.spec.ts` (Spanish pack, Groq mocked) checks consent, turns, the "native" button, the report with register lines, the error bank, the capture inbox and the network log.
+
+**M5 — Speech-recognition check (ALGORITHMS §3.1, ADR-0034, UI_SPEC §3.16).** Speech recognition tends to "fix" your mistakes. So the app will not let it grade answers that count towards mastery until it has passed a short accuracy check for that language and that provider. You find the check under Settings → AI & speech. It only appears once a speech-recognition provider (for example Groq Whisper) is switched on and has a key.
+
+The check has 40 sentences from the pack's list of sound-alike words. You say 20 of them as written and 20 with a deliberate word change. Grading looks only at the transcript, never at your pronunciation. Recording sends nothing until you tap "Speak". The first time, the consent sheet asks first. The result is saved for that pack and provider, and you can run the check again at any time. Until it passes, answers graded by speech recognition count as practice only.
+
+To try it: Settings → AI & speech → set up Groq → "Run the check". New browser test `m5-speech.spec.ts` (Spanish pack, Groq Whisper mocked, fake microphone) runs all 40 prompts. It checks the consent sheet, the "passed" result, the saved setting and one request-log row per recording. It also covers the "Speak" button in conversation.
+
+Still open: the "Speak" entry in study-session spoken items. That screen belongs to the other work stream; the component is ready.
