@@ -1,5 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackCalendar, PackFun, PackStorySeason } from '@lw/core';
+import type { PackPdText } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
@@ -34,6 +35,9 @@ export const pack: LanguagePack = {
       return (await import('../content/story/season-1.json')).default as PackStorySeason;
     },
   },
+  // §3 pdTexts (CONTENT_PIPELINE §6.2, ADR-0050 Proposed): own-words graded retellings of public-domain works, on demand
+  // (sentences are joined with a space; provenance in content/pd/PROVENANCE.md)
+  pdTexts: { sentenceSeparator: ' ', load: async () => (await import('../content/pd/retellings.json')).default as PackPdText[] },
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */

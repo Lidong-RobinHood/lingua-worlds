@@ -1,4 +1,4 @@
-// UI_SPEC §3.5 (M3): the reader's text list — the pack's natural-speed, culture and scene passages, then seed
+// UI_SPEC §3.5 (M3): the reader's text list — the pack's PD retellings (ADR-0050), natural-speed, culture and scene passages, then seed
 // example sentences — each with its coverage badge before opening (ALGORITHMS §7, live card data).
 import type { ReaderText } from '@lw/core';
 import { Pills, Screen } from '../../ui/components/Screen';
@@ -28,12 +28,14 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
           <CoverageBadge c={cov[x.id]} />
         </span>
         <span className="tl reader-preview" lang={tl}>
-          {pack?.text.typography.display(x.text)}
+          {pack?.text.typography.display(x.title?.text ?? x.text)}
         </span>
+        {x.level && <span className="small muted">{t('reader.level', { level: x.level })}</span>}
       </button>
     </li>
   );
-  const passages = texts?.filter((x) => x.source !== 'context') ?? [];
+  const stories = texts?.filter((x) => x.source === 'retelling') ?? [];
+  const passages = texts?.filter((x) => x.source !== 'context' && x.source !== 'retelling') ?? [];
   const contexts = texts?.filter((x) => x.source === 'context') ?? [];
   return (
     <Screen
@@ -51,6 +53,12 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
         <p>{t('common.loading')}</p>
       ) : (
         <>
+          {stories.length > 0 && (
+            <>
+              <h2>{t('reader.stories')}</h2>
+              <ul className="plain stack">{stories.map(item)}</ul>
+            </>
+          )}
           <h2>{t('reader.passages')}</h2>
           <ul className="plain stack">{passages.map(item)}</ul>
           <h2>{t('reader.contexts')}</h2>

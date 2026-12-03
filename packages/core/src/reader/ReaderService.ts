@@ -6,7 +6,7 @@ import { CAPTURE_LEARNING_CONTEXTS } from '../config/defaults';
 import { coverage, createCoverageCache } from '../engine/CoverageEstimator';
 import type { Coverage, CoverageChannel } from '../engine/CoverageEstimator';
 import type { CaptureRow, ContentContextRow, UserUnitRow } from '../model/rows';
-import type { LanguagePack } from '../ports/pack';
+import type { LanguagePack, PackPdText } from '../ports/pack';
 import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
 import type { SchedulerService } from '../scheduler/SchedulerService';
@@ -52,8 +52,8 @@ export class ReaderService {
     return (await Promise.all(units.map((u) => repo.contextsForUnit(u.id)))).flat();
   }
 
-  async texts(lang: string, floor: FloorContent): Promise<ReaderText[]> {
-    return readerTexts(floor, await this.contexts(lang));
+  async texts(lang: string, floor: FloorContent, pd?: { sentenceSeparator: string; texts: readonly PackPdText[] }): Promise<ReaderText[]> {
+    return readerTexts(floor, await this.contexts(lang), pd);
   }
 
   async lexicon(pack: LanguagePack): Promise<Lexicon> {

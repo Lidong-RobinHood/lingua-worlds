@@ -17,3 +17,8 @@ The app is built with open-source software, each under its own licence: React an
 The recorded sentence audio files are not covered by the code's MIT licence: they may only be reused under the voice terms above.
 
 Seed sentences, glosses and floor starter lines were drafted with AI assistance from the project curriculum and are labelled "AI-drafted, unreviewed" until reviewed.
+
+Story retellings in the reader ("Well-known stories") are our own words (CC BY 4.0, "AI-drafted, unreviewed"), inspired by public-domain works; no original text is quoted. Sources per work: `packages/packs/<lang>/content/pd/PROVENANCE.md`.
+- Spanish: «La lechera» after Félix María de Samaniego's fable (1781–1784); «El Ratón Pérez» after Luis Coloma's tale (1894); «La ratita presumida», traditional folk tale.
+- French: « Le Corbeau et le Renard » and « La Cigale et la Fourmi » after Jean de La Fontaine's *Fables* (1668); « Le Petit Chaperon rouge » after Charles Perrault (1697).
+- Japanese: 桃太郎, 浦島太郎 and 鶴の恩返し, traditional folk tales (昔話).
