@@ -1,0 +1,58 @@
+// ALGORITHMS §6.4a / TEST_PLAN §4.5 item 7 simulation: a learner with true θ* inside the slice range ends within
+// 4 points after ≤ 6 items over the es seed units in ≥ 90 % of 200 seeded runs. Simulated learner: correct with
+// p = predict(θ*), sure when correct and p ≥ 0.8.
+import { describe, expect, it } from 'vitest';
+import { LearnerModel, MINI_PLACEMENT, buildLearnerModel, levelSeed, nextProbe, seedUnitOf, seededRng } from '@lw/core';
+import type { ContentUnitRow, ProbeAnswer, ReviewEvent } from '@lw/core';
+import rows from '../content/seed/units.json';
+import { manifest } from '../src/manifest';
+
+const units = (rows as ContentUnitRow[]).map(seedUnitOf);
+const byId = new Map(units.map((u) => [u.id, u]));
+const unitOf = (id: string) => {
+  const u = byId.get(id);
+  return u ? { id, difficulty: u.difficulty ?? 0 } : undefined;
+};
+
+function run(seed: number, thetaStar: number): { theta: number; items: number } {
+  const rng = seededRng(seed);
+  const ref = new LearnerModel(manifest.frontier);
+  const d0 = levelSeed(manifest.levels, 'A1');
+  const events: ReviewEvent[] = [];
+  const history: ProbeAnswer[] = [];
+  const probeUnits = units.map((u) => ({ id: u.id, dEff: ref.dEff({ id: u.id, difficulty: u.difficulty ?? 0 }, 'W') }));
+  for (;;) {
+    const model = buildLearnerModel({ params: manifest.frontier, d0, receptionOnly: manifest.levelsReceptionOnly, events, unitOf });
+    const theta = model.theta('skill:written_production');
+    const next = nextProbe({ units: probeUnits, history, p0: (u) => model.predictAt(theta, unitOf(u.id)!, 'W', 'typed') });
+    if (!next) return { theta, items: history.length };
+    const pStar = ref.predictAt(thetaStar, unitOf(next.id)!, 'W', 'typed');
+    const correct = rng.next() < pStar;
+    const sure = correct && pStar >= 0.8;
+    history.push({ unitId: next.id, dEff: next.dEff, correct, sure });
+    events.push({ id: `e${history.length}`, profileId: 'p', lang: 'es', ts: history.length, dayKey: 'd', sessionId: 'probe', deviceId: 'x', kind: 'probe', unitId: next.id, facet: 'W', taskType: 'seed-cloze', mode: 'screen', taskFormat: 'typedShort', correct, ...(correct ? { confidence: sure ? 'sure' : 'unsure' } : {}), evidenceWeight: 1, masteryEligible: false, schedulerVersion: 'v' } as ReviewEvent);
+  }
+}
+
+describe('mini placement (§6.4a, ADR-0037) on es-seed', () => {
+  const hitRate = (thetaStar: number) => {
+    let hits = 0;
+    for (let s = 0; s < 200; s++) {
+      const r = run(s, thetaStar);
+      expect(r.items).toBeLessThanOrEqual(MINI_PLACEMENT.itemsPerSkill);
+      if (Math.abs(r.theta - thetaStar) <= 4) hits++;
+    }
+    return hits / 200;
+  };
+  it('θ* at the middle of the range → within 4 points (ALGORITHMS §6.4a)', () => {
+    const ref = new LearnerModel(manifest.frontier);
+    const d = units.map((u) => ref.dEff({ id: u.id, difficulty: u.difficulty ?? 0 }, 'W'));
+    expect(hitRate(Math.round((Math.min(...d) + Math.max(...d)) / 2))).toBeGreaterThanOrEqual(0.9);
+  });
+  it('θ* anywhere inside the slice d_eff range → same bound (TEST_PLAN §4.5 item 7)', () => {
+    const ref = new LearnerModel(manifest.frontier);
+    const d = units.map((u) => ref.dEff({ id: u.id, difficulty: u.difficulty ?? 0 }, 'W'));
+    const [lo, hi] = [Math.min(...d), Math.max(...d)];
+    for (let ts = lo; ts <= hi; ts += 3) expect(hitRate(ts), `θ* = ${ts}`).toBeGreaterThanOrEqual(0.9);
+  });
+});

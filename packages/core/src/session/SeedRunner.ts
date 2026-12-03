@@ -1,27 +1,44 @@
 // M1 session service (ROADMAP M1): wires SeedSession's pure functions to the repositories.
 // Content load, plan, task queue, submit (event before card, one transaction), "I was right", session row.
-import type { FacetCode, Profile } from '../model/enums';
+import type { BacklogLevel, FacetCode, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
-import type { CardRow, ContentContextRow, ContentUnitRow, SessionRow } from '../model/rows';
-import type { CheckMode, CheckResult, LanguagePack } from '../ports/pack';
+import type { CardRow, ContentContextRow, ContentUnitRow, MnemonicRow, SessionRow } from '../model/rows';
+import type { CheckMode, CheckResult, LanguagePack, PackManifestLite } from '../ports/pack';
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
-import type { SchedulerService } from '../scheduler/SchedulerService';
-import { ENGINE_PARAMS_VERSION } from '../config/defaults';
+import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
+import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
 import { normaliseGloss } from '../engine/answerCheck';
 import { uuidv7 } from '../util/ids';
+import { unlockAfterApply } from '../scheduler/FacetService';
+import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
+import { contextPoolStatus, isHeldOutFor, rotateContext } from '../engine/ContextRotator';
+import { evidenceOnlyEvent, explanationCollapsed, firstEncounterEnabled, type NoticeTask } from './FirstEncounter';
+import { errorBankEntry, needsUnseenContext } from '../engine/Misconception';
+import { hookHidden, parkCard, rescueDecision, unparkDue } from '../engine/LapseRescue';
+import { morningBonus, newWeightAt } from '../engine/EveningMorning';
+import { chooseCue, cueLanguages } from '../engine/CueRotation';
+import { selectNew, type FrontierUnit, type Picked } from '../engine/FrontierSelector';
+import { MODEL_SKILLS, SKILL_OF, rulerFor, type ModelSkill } from '../engine/LearnerModel';
+import { nextProbe, type ProbeAnswer } from '../engine/MiniPlacement';
+import { progressSummary, rulerTicks, type ProgressSummary } from '../engine/ProgressSummary';
+import { buildLearnerModel, levelSeed } from '../engine/LearnerReplay';
+import { backlogRatio, guardOrder, dailyNewBudget, nextGuardState, remainingNewToday, type GuardState } from '../engine/Workload';
+import { overconfidenceFrom } from '../scheduler/EvidenceService';
 import {
   buildRecallTask,
   entryFacet,
   gradeRecall,
   introduceUnit,
-  pickContext,
   planSeedSession,
   voidEvent,
   type AnswerInput,
   type RecallTask,
   type SeedUnit,
+  type SessionStep,
 } from './SeedSession';
+export type { SessionStep } from './SeedSession';
+import { buildScreenPlan, type FloorContent, type SessionPlan } from './SessionBuilder';
 
 /** Content unit row → the M1 engine view. */
 export function seedUnitOf(row: ContentUnitRow): SeedUnit {
@@ -37,6 +54,10 @@ export function seedUnitOf(row: ContentUnitRow): SeedUnit {
     ...(typeof rec.meaning === 'string' ? { meaning: rec.meaning } : {}),
     ...(typeof rec.active === 'boolean' ? { active: rec.active } : {}),
     ...(reg?.recognitionOnly ? { recognitionOnly: true } : {}),
+    ...(row.register ? { register: row.register } : {}),
+    difficulty: row.difficulty,
+    ...(row.clusterId ? { clusterId: row.clusterId } : {}),
+    ...(Array.isArray(rec.prereqs) ? { prereqs: (rec.prereqs as unknown[]).filter((x): x is string => typeof x === 'string') } : {}),
   };
 }
 
@@ -65,11 +86,6 @@ export function checkGloss(response: string, alternatives: string[]): CheckResul
   return { correct: false, partial: null, errorTags: [] };
 }
 
-export interface SessionStep {
-  task: RecallTask;
-  /** Present when the unit is new: show the intro, then create its cards on the first submit. */
-  intro?: SeedUnit;
-}
 
 export interface SubmitResult {
   check: CheckResult;
@@ -77,9 +93,78 @@ export interface SubmitResult {
   cardBefore: CardRow;
   cardAfter: CardRow;
   expected: string;
+  /** §26.4: a sure-but-wrong answer is asked again 3–5 items later in a different context. */
+  reask?: SessionStep;
+  /** §14: show the rescue sheet ("keeps escaping") or the leech options. */
+  rescue?: 'offer' | 'leech';
 }
 
+interface TaskCtx {
+  repo: LangRepo;
+  profileId: string;
+  supportLangs: string[];
+  cueLangs: string[];
+  rng: Rng;
+  slang: 'off' | 'recognition' | 'on';
+  events: ReviewEvent[];
+  cards: CardRow[];
+  simpler?: ReadonlySet<string>;
+}
+
+/** §4 leakage: a step whose TL answer already appeared in an earlier shown sentence is left for a later session. */
+export function dropLeaked(steps: SessionStep[]): SessionStep[] {
+  const kept: SessionStep[] = [];
+  const surface = (t: RecallTask) => {
+    const span = t.blank ?? t.highlight;
+    return span ? [t.text.slice(span[0], span[1])] : [];
+  };
+  for (const st of steps) {
+    const leaked = kept.some((k) => leakedUnits(k.task.text, k.task.unitId, [{ unitId: st.task.unitId, surfaces: surface(st.task) }]).length > 0);
+    if (!leaked) kept.push(st);
+  }
+  return kept;
+}
+
+export type FrontierPick = Picked & { unit: FrontierUnit & { seed: SeedUnit } };
+
+/** Learner model from the self-rated seed + review log, then §6.3 selectNew over the units not yet introduced. */
+export function frontierPick(i: { manifest: PackManifestLite; units: SeedUnit[]; cards: CardRow[]; events: ReviewEvent[]; selfRated: string | undefined; n: number; now: Date; rng: Rng; retrievability: (c: CardRow, now: Date) => number }): FrontierPick[] {
+  const byId = new Map(i.units.map((u) => [u.id, u]));
+  const model = buildLearnerModel({
+    params: i.manifest.frontier,
+    d0: levelSeed(i.manifest.levels, i.selfRated),
+    receptionOnly: i.manifest.levelsReceptionOnly,
+    events: i.events,
+    unitOf: (id) => {
+      const u = byId.get(id);
+      return u ? { id, difficulty: u.difficulty ?? 0, ...(u.clusterId ? { clusterId: u.clusterId } : {}) } : undefined;
+    },
+  });
+  const introduced = new Set(i.cards.map((c) => c.unitId));
+  const K = (unitId: string, skill: string) => {
+    const c = i.cards.find((x) => x.unitId === unitId && x.status === 'active' && SKILL_OF[x.facet] === skill);
+    return c ? i.retrievability(c, i.now) : 0;
+  };
+  const fus = i.units
+    .filter((u) => !introduced.has(u.id))
+    .map((u) => ({
+      id: u.id,
+      difficulty: u.difficulty ?? 0,
+      kind: u.kind,
+      entryFacet: entryFacet(u),
+      prereqs: (u.prereqs ?? []).filter((p) => byId.has(p)), // prerequisites outside the installed slices cannot be studied here
+      hasContent: true, // assembled seed content always has its contexts (QC Q22)
+      ...(u.clusterId ? { clusterId: u.clusterId } : {}),
+      ...(u.register ? { register: u.register } : {}),
+      seed: u,
+    }));
+  return selectNew({ units: fus, model, n: i.n, K, rng: i.rng }) as FrontierPick[];
+}
+
+
 export class SeedRunner {
+  /** §16 guard level per language from the last plan (applied to newly scheduled intervals). */
+  private readonly guards = new Map<string, BacklogLevel>();
   constructor(
     private readonly repos: Repos,
     private readonly sched: SchedulerService,
@@ -107,33 +192,317 @@ export class SeedRunner {
   }
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[] }): Promise<{ steps: SessionStep[]; estSec: number }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; soundOff?: boolean }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
-    const [rows, cards] = await Promise.all([repo.listUnits(), repo.listCards(args.profileId)]);
+    const [rows, stored] = await Promise.all([repo.listUnits(), repo.listCards(args.profileId)]);
+    // §14 parked cards come back with their FSRS state after PARK_DAYS
+    const back = unparkDue(stored, now);
+    if (back.length) await repo.putCards(back);
+    const cards = stored.map((c) => back.find((b) => b.unitId === c.unitId && b.facet === c.facet) ?? c);
     const units = rows.map(seedUnitOf);
     const byId = new Map(units.map((u) => [u.id, u]));
     const newToday = new Set(cards.filter((c) => c.introducedAt !== undefined && this.clock.localDayKey(new Date(c.introducedAt)) === today).map((c) => c.unitId)).size;
-    const plan = planSeedSession({ units, cards, now, minutes: args.minutes, profile: args.profile, newToday });
+    const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === args.lang);
+    const events = await repo.listEvents(args.profileId);
+    // ALGORITHMS §6: new units come from the frontier of the learner model (curriculum order without a manifest).
+    // §16 backlog guard (state kept per language, exit after 3 ok days) and §15 new-item budget.
+    const guardKey = `backlogGuard:${args.lang}`;
+    const prevGuard = await this.repos.core.getSetting<GuardState>(args.profileId, guardKey);
+    const guard = nextGuardState(prevGuard, backlogRatio(cards.filter((c) => !isBuried(c, today)), now.getTime(), pl?.weeklyMinutesTarget ?? 140), today);
+    if (!prevGuard || prevGuard.level !== guard.level || prevGuard.okDays !== guard.okDays || prevGuard.lastDay !== guard.lastDay) await this.repos.core.putSetting({ profileId: args.profileId, key: guardKey, value: guard, updatedAt: now.getTime() });
+    this.guards.set(args.lang, guard.level);
+    const newBudget = remainingNewToday(dailyNewBudget(args.profile, guard.level), newToday, 0);
+    let candidates = units;
+    const nearestIds = new Set<string>();
+    if (args.manifest) {
+      const frontier = frontierPick({ manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
+      candidates = frontier.map((x, k) => ({ ...x.unit.seed, order: k }));
+      for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
+    }
+    const priority = guard.level === 'ok' ? undefined : (c: CardRow) => guardOrder(c, now.getTime(), (x) => this.sched.retrievability(x, now));
+    // §26.5 evening new / morning review (setting "eveningNew", default on)
+    const evening = (await this.repos.core.getSetting<boolean>(args.profileId, 'eveningNew')) ?? true;
+    const plan = planSeedSession({ units: candidates, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today, newBudget, ...(priority ? { priority } : {}), bonus: (c) => morningBonus(this.clock, now, c, evening), newWeight: newWeightAt(this.clock, now, evening) });
     const steps: SessionStep[] = [];
-    const rng = this.rng.fork('ctx');
+    const prof = await this.repos.core.getProfile(args.profileId);
+    const cueLangs = cueLanguages(args.supportLangs, prof?.repertoire.languages ?? []);
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: cueLangs.length ? cueLangs : args.supportLangs, rng: this.rng.fork('ctx'), slang: pl?.slang ?? 'recognition', events, cards, simpler: new Set((await this.repos.core.getSetting<string[]>(args.profileId, `simplerContext:${args.lang}`)) ?? []) };
     for (const c of plan.reviews) {
       const u = byId.get(c.unitId);
-      const t = u && (await this.taskFor(repo, args.profileId, u, c.facet, args.supportLangs, rng));
-      if (t) steps.push({ task: t });
+      const t = u && (await this.taskFor(tc, u, c.facet));
+      if (!t) continue;
+      const hook = await this.hookFor(repo, args.profileId, c.unitId, c.facet, events);
+      steps.push({ task: t, ...(hook ? { hook } : {}) });
     }
     for (const u of plan.newUnits) {
-      const t = await this.taskFor(repo, args.profileId, u, entryFacet(u), args.supportLangs, rng);
-      if (t) steps.push({ task: t, intro: u });
+      const t = await this.taskFor(tc, u, entryFacet(u));
+      if (!t) continue;
+      const step: SessionStep = { task: nearestIds.has(u.id) ? { ...t, nearest: true } : t, intro: u };
+      if (firstEncounterEnabled(u)) Object.assign(step, await this.firstEncounter(tc, u, t));
+      steps.push(step);
     }
-    return { steps, estSec: plan.estSec };
+    const kept = dropLeaked(steps);
+    const explicitConfidence = await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]);
+    if (!args.floor || kept.length === 0) return { steps: kept, estSec: plan.estSec, explicitConfidence };
+    // §9: screen plan with the immersion floor; reading position = θ_reading − reading offset (§9.1 coverage labels)
+    const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
+    const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
+    const screen = buildScreenPlan({
+      minutes: args.minutes,
+      reviews: kept.filter((x) => !x.intro),
+      newSteps: kept.filter((x) => x.intro),
+      floor: args.floor,
+      soundOff: args.soundOff ?? false,
+      firstOfDay,
+      readingPosition,
+      rng: this.rng.fork('screen'),
+    });
+    const inPlan = screen.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
+    return { steps: inPlan, estSec: screen.items.reduce((a, x) => a + x.seconds, 0), explicitConfidence, screen };
   }
 
-  private async taskFor(repo: LangRepo, profileId: string, u: SeedUnit, facet: FacetCode, supportLangs: string[], rng: Rng): Promise<RecallTask | undefined> {
-    const [contexts, seen] = await Promise.all([repo.contextsForUnit(u.id), repo.listContextsSeen(profileId, u.id)]);
-    const ctx = pickContext(contexts, seen, facet, rng);
-    return ctx ? buildRecallTask(u, facet, ctx, supportLangs) : undefined;
+  private readingPosition(manifest: PackManifestLite, units: SeedUnit[], events: ReviewEvent[], selfRated: string | undefined): number {
+    const byId = new Map(units.map((u) => [u.id, u]));
+    const model = buildLearnerModel({
+      params: manifest.frontier,
+      d0: levelSeed(manifest.levels, selfRated),
+      receptionOnly: manifest.levelsReceptionOnly,
+      events,
+      unitOf: (id) => {
+        const u = byId.get(id);
+        return u ? { id, difficulty: u.difficulty ?? 0, ...(u.clusterId ? { clusterId: u.clusterId } : {}) } : undefined;
+      },
+    });
+    return model.theta('skill:reading') - (manifest.frontier.skillOffsets.reading ?? 0);
+  }
+
+  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoid?: string): Promise<RecallTask | undefined> {
+    const [contexts, seen] = await Promise.all([tc.repo.contextsForUnit(u.id), tc.repo.listContextsSeen(tc.profileId, u.id)]);
+    const byCtx = new Map(contexts.map((c) => [c.id, c]));
+    const voided = new Set(tc.events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
+    const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
+    const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
+    const requireUnseen = needsUnseenContext(tc.events, u.id, facet);
+    const ctx = rotateContext({ unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, purpose: 'practice', slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) });
+    if (!ctx || ctx.id === avoid) return undefined;
+    // §26.6: rotate the cue language away from the unit's last cue (text mode only until paraphrases/pictures exist).
+    const lastEv = tc.events.filter((e) => e.unitId === u.id && e.cueLang).sort((a, b) => b.ts - a.ts)[0];
+    const cue = chooseCue({ langs: tc.cueLangs.filter((l) => ctx.gloss[l]), modes: ['text'], ...(lastEv?.cueLang ? { last: { lang: lastEv.cueLang, mode: 'text' as const } } : {}), rng: tc.rng });
+    return buildRecallTask(u, facet, ctx, tc.supportLangs, cue.lang || undefined);
+  }
+
+  private readonly sessionRescues = new Map<string, number>();
+
+  /** §14 decision after an Again; an offer marks the card (lapseRescueOffered = 1) and counts against the caps. */
+  private async rescueFor(repo: LangRepo, profileId: string, lang: string, sessionId: string, card: CardRow, today: string): Promise<'offer' | 'leech' | undefined> {
+    const events = await repo.listEvents(profileId);
+    const voided = new Set(events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
+    const sessionFails = events.filter((e) => e.sessionId === sessionId && e.unitId === card.unitId && e.facet === card.facet && e.kind === 'review' && e.correct === false && !voided.has(e.id)).length;
+    const dayKey = `rescues:${lang}`;
+    const day = (await this.repos.core.getSetting<{ day: string; n: number }>(profileId, dayKey)) ?? { day: today, n: 0 };
+    const dayRescues = day.day === today ? day.n : 0;
+    const never = ((await this.repos.core.getSetting<string[]>(profileId, `noRescue:${lang}`)) ?? []).includes(`${card.unitId}|${card.facet}`);
+    const d = rescueDecision({ card, rating: 1, sessionFails, sessionRescues: this.sessionRescues.get(sessionId) ?? 0, dayRescues, never, mode: 'screen' });
+    if (d === 'offer') {
+      await repo.putCards([{ ...card, lapseRescueOffered: 1 }]);
+      this.sessionRescues.set(sessionId, (this.sessionRescues.get(sessionId) ?? 0) + 1);
+      await this.repos.core.putSetting({ profileId, key: dayKey, value: { day: today, n: dayRescues + 1 }, updatedAt: this.clock.now().getTime() });
+      return 'offer';
+    }
+    return d === 'leech' ? 'leech' : undefined;
+  }
+
+  private async hookFor(repo: LangRepo, profileId: string, unitId: string, facet: FacetCode, events: ReviewEvent[]): Promise<SessionStep['hook']> {
+    const mine = (await repo.listMnemonics(profileId, unitId)).filter((m) => m.status === 'mine').sort((a, b) => b.updatedAt - a.updatedAt)[0];
+    if (!mine) return undefined;
+    const hidden = mine.hiddenBehindHint || hookHidden(mine, events.filter((e) => e.unitId === unitId), facet);
+    if (hidden && !mine.hiddenBehindHint) await repo.putMnemonic({ ...mine, hiddenBehindHint: true, updatedAt: this.clock.now().getTime() });
+    return { text: mine.text, hidden };
+  }
+
+  /** §14 rescue choice: saves the hook (status 'mine') and returns the re-test step (caller places it 3–5 items later). */
+  async saveHook(args: { pack: LanguagePack; profileId: string; unitId: string; facet: FacetCode; type: MnemonicRow['type']; text: string; source: MnemonicRow['source']; supportLangs: string[] }): Promise<SessionStep | undefined> {
+    const repo = await this.repos.lang(args.pack.manifest.lang);
+    const now = this.clock.now().getTime();
+    await repo.putMnemonic({ id: uuidv7(this.clock, this.rng), profileId: args.profileId, unitId: args.unitId, type: args.type, text: args.text.trim(), status: 'mine', source: args.source, hiddenBehindHint: false, createdAt: now, updatedAt: now });
+    const unit = await this.unitOf(repo, args.unitId);
+    if (!unit) return undefined;
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('retest'), slang: 'recognition', events: await repo.listEvents(args.profileId), cards: await repo.listCards(args.profileId) };
+    const t = await this.taskFor(tc, unit, args.facet);
+    return t ? { task: t, hook: { text: args.text.trim(), hidden: false } } : undefined;
+  }
+
+  /** "Not now" keeps the one-time offer used; "Never for this item" also stops future offers. */
+  async declineRescue(args: { lang: string; profileId: string; unitId: string; facet: FacetCode; never: boolean }): Promise<void> {
+    if (!args.never) return;
+    const key = `noRescue:${args.lang}`;
+    const list = (await this.repos.core.getSetting<string[]>(args.profileId, key)) ?? [];
+    await this.repos.core.putSetting({ profileId: args.profileId, key, value: [...new Set([...list, `${args.unitId}|${args.facet}`])], updatedAt: this.clock.now().getTime() });
+  }
+
+  /** §14 leech options: park PARK_DAYS (manual event, FSRS intact), simpler context, or keep as is. */
+  async leechChoice(args: { pack: LanguagePack; profileId: string; unitId: string; facet: FacetCode; choice: 'park' | 'simpler' | 'keep'; sessionId: string }): Promise<void> {
+    const lang = args.pack.manifest.lang;
+    const repo = await this.repos.lang(lang);
+    const now = this.clock.now();
+    if (args.choice === 'park') {
+      const card = await repo.getCard(args.profileId, args.unitId, args.facet);
+      if (!card) return;
+      const ev: ReviewEvent = { id: uuidv7(this.clock, this.rng), profileId: args.profileId, lang, ts: now.getTime(), dayKey: this.clock.localDayKey(now), sessionId: args.sessionId, deviceId: await this.deviceId(), kind: 'manual', unitId: args.unitId, facet: args.facet, taskType: 'park', mode: 'screen', evidenceWeight: 0, masteryEligible: false, schedulerVersion: card.schedulerVersion };
+      await repo.recordReview(ev, [parkCard(card, now)]);
+    } else if (args.choice === 'simpler') {
+      const key = `simplerContext:${lang}`;
+      const list = (await this.repos.core.getSetting<string[]>(args.profileId, key)) ?? [];
+      await this.repos.core.putSetting({ profileId: args.profileId, key, value: [...new Set([...list, `${args.unitId}|${args.facet}`])], updatedAt: now.getTime() });
+    }
+  }
+
+  private async modelFor(repo: LangRepo, profileId: string, lang: string, manifest: PackManifestLite) {
+    const [rows, events, langs] = await Promise.all([repo.listUnits(), repo.listEvents(profileId), this.repos.core.listProfileLangs(profileId)]);
+    const units = rows.map(seedUnitOf);
+    const byId = new Map(units.map((u) => [u.id, u]));
+    const unitOf = (id: string) => {
+      const u = byId.get(id);
+      return u ? { id, difficulty: u.difficulty ?? 0, ...(u.clusterId ? { clusterId: u.clusterId } : {}) } : undefined;
+    };
+    const selfRated = langs.find((l) => l.lang === lang)?.selfRatedLevel;
+    const model = buildLearnerModel({ params: manifest.frontier, d0: levelSeed(manifest.levels, selfRated), receptionOnly: manifest.levelsReceptionOnly, events, unitOf });
+    return { units, events, model, unitOf };
+  }
+
+  /** §6.5 rulers: θ, displayed position (θ − offset) and the tick label per skill. */
+  async levels(args: { profileId: string; lang: string; manifest: PackManifestLite }): Promise<Record<ModelSkill, { theta: number; position: number; label: string }>> {
+    const repo = await this.repos.lang(args.lang);
+    const { model } = await this.modelFor(repo, args.profileId, args.lang, args.manifest);
+    const out = {} as Record<ModelSkill, { theta: number; position: number; label: string }>;
+    for (const s of MODEL_SKILLS) {
+      const theta = model.theta(`skill:${s}`);
+      const position = theta - (args.manifest.frontier.skillOffsets[s] ?? 0);
+      out[s] = { theta, position, label: rulerFor(position, args.manifest.levels).label };
+    }
+    return out;
+  }
+
+  /** UI_SPEC §3.11 Progress v1: rulers (position, label, ticks) and the honest-mastery counters. */
+  async progress(args: { profileId: string; lang: string; manifest: PackManifestLite }): Promise<{
+    rulers: Record<ModelSkill, { theta: number; position: number; label: string }>;
+    ticks: { position: number; label: string }[];
+    summary: ProgressSummary;
+  }> {
+    const repo = await this.repos.lang(args.lang);
+    const [rulers, rows, events] = await Promise.all([this.levels(args), repo.listUnits(), repo.listEvents(args.profileId)]);
+    // §5 tiers: pack flag `contextPoolShort`, or a user unit (< 3 contexts / no held-out) → "learning"
+    const pool = new Map<string, 'learning' | 'ok'>();
+    const seen = new Set(events.map((e) => e.unitId));
+    for (const r of rows) {
+      if (!seen.has(r.id)) continue;
+      const j = (r.json ?? {}) as { contextPoolShort?: boolean; record?: { contextPoolShort?: boolean } };
+      const unit = { id: r.id, kind: r.kind, contextPoolShort: !!(j.contextPoolShort ?? j.record?.contextPoolShort) };
+      const probe = contextPoolStatus(unit, []);
+      pool.set(r.id, probe === 'learning' && !unit.contextPoolShort ? contextPoolStatus(unit, await repo.contextsForUnit(r.id)) : probe);
+    }
+    const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
+    return { rulers, ticks: rulerTicks(args.manifest.levels), summary };
+  }
+
+  /** §6.4a next probe item for one global skill cell (ADR-0037); undefined = this skill is done. */
+  async probeNext(args: { profileId: string; lang: string; manifest: PackManifestLite; skill: 'written_production' | 'reading'; sessionId: string; supportLangs: string[] }): Promise<{ task: RecallTask } | undefined> {
+    const repo = await this.repos.lang(args.lang);
+    const { units, events, model, unitOf } = await this.modelFor(repo, args.profileId, args.lang, args.manifest);
+    const facet: FacetCode = args.skill === 'reading' ? 'R' : 'W';
+    const eligible = units.filter((u) => (facet === 'W' ? !u.recognitionOnly && u.kind !== 'chunk' : Object.keys(u.glosses ?? {}).length > 0));
+    const probeUnits = eligible.map((u) => ({ id: u.id, dEff: model.dEff(unitOf(u.id)!, facet) }));
+    const history: ProbeAnswer[] = events
+      .filter((e) => e.kind === 'probe' && e.sessionId === args.sessionId && e.facet === facet)
+      .sort((a, b) => a.ts - b.ts)
+      .map((e) => ({ unitId: e.unitId, dEff: model.dEff(unitOf(e.unitId) ?? { id: e.unitId, difficulty: 0 }, facet), correct: !!e.correct, sure: e.confidence === 'sure' }));
+    const theta = model.theta(`skill:${args.skill}`);
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('probe'), slang: 'recognition', events, cards: [] };
+    const skipped = new Set<string>();
+    for (let guard = 0; guard < 5; guard++) {
+      const next = nextProbe({ units: probeUnits.filter((u) => !skipped.has(u.id)), history, p0: (u) => model.predictAt(theta, unitOf(u.id)!, facet, 'typed') });
+      if (!next) return undefined;
+      const t = await this.taskFor(tc, eligible.find((u) => u.id === next.id)!, facet);
+      if (t) return { task: t };
+      skipped.add(next.id); // no usable context: skip the unit
+    }
+    return undefined;
+  }
+
+  /** §6.4a probe answer: `probe` event, weight 1, never FSRS or mastery; `response` null = "I don't know". */
+  async probeSubmit(args: { task: RecallTask; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode }): Promise<{ correct: boolean }> {
+    const lang = args.pack.manifest.lang;
+    const repo = await this.repos.lang(lang);
+    const correct = args.response !== null && this.check(args.task, args.pack, args.response, args.mode).correct;
+    const now = this.clock.now();
+    const ev: ReviewEvent = {
+      id: uuidv7(this.clock, this.rng),
+      profileId: args.profileId,
+      lang,
+      ts: now.getTime(),
+      dayKey: this.clock.localDayKey(now),
+      sessionId: args.sessionId,
+      deviceId: await this.deviceId(),
+      kind: 'probe',
+      unitId: args.task.unitId,
+      facet: args.task.facet,
+      taskType: args.task.taskType,
+      contextId: args.task.contextId,
+      mode: 'screen',
+      taskFormat: 'typedShort',
+      response: { text: args.response ?? '' },
+      correct,
+      ...(args.response !== null && args.confidence ? { confidence: args.confidence } : {}),
+      rtMs: args.rtMs,
+      evidenceWeight: 1,
+      masteryEligible: false,
+      schedulerVersion: schedulerVersion(),
+    };
+    await repo.recordReview(ev, []);
+    return { correct };
+  }
+
+  /** §26.1: pretest in another practice context + NOTICE_ITEMS span-tap items (other contexts when available). */
+  private async firstEncounter(tc: TaskCtx, u: SeedUnit, entry: RecallTask): Promise<Pick<SessionStep, 'pretest' | 'notice'>> {
+    const pretest = await this.taskFor(tc, u, entry.facet, entry.contextId);
+    const glossLang = tc.supportLangs.find((l) => u.glosses?.[l]);
+    const meaning = glossLang ? u.glosses![glossLang]! : (u.meaning ?? '');
+    const meaningLang = glossLang ?? Object.keys(u.glosses ?? {})[0] ?? '';
+    if (!meaning) return pretest ? { pretest } : {};
+    const contexts = (await tc.repo.contextsForUnit(u.id)).filter((c) => !isHeldOutFor(c, u.id) && c.id !== entry.contextId && (c.json as { targetSpan?: unknown } | null)?.targetSpan);
+    const order = [...contexts].map((c) => ({ c, k: tc.rng.next() + (c.id === pretest?.contextId ? 1 : 0) })).sort((a, b) => a.k - b.k);
+    const notice: NoticeTask[] = order.slice(0, NOTICE_ITEMS).map(({ c }) => ({
+      unitId: u.id,
+      contextId: c.id,
+      text: c.text,
+      span: (c.json as { targetSpan: [number, number] }).targetSpan,
+      meaning,
+      meaningLang,
+      ...(c.audio ? { clipHash: c.audio.clipHash } : {}),
+    }));
+    return { ...(pretest ? { pretest } : {}), ...(notice.length ? { notice } : {}) };
+  }
+
+  /** §26.1 step 1: logs the guess (`response` null = "I don't know"); FSRS untouched, no card created. */
+  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode }): Promise<{ correct: boolean; collapse: boolean }> {
+    const task = args.step.pretest;
+    if (!task) throw new Error('step has no pretest');
+    const correct = args.response !== null && this.check(task, args.pack, args.response, args.mode).correct;
+    const confidence = args.response !== null ? args.confidence : undefined;
+    const repo = await this.repos.lang(args.pack.manifest.lang);
+    const ev = evidenceOnlyEvent({ kind: 'pretest', clock: this.clock, rng: this.rng, profileId: args.profileId, lang: args.pack.manifest.lang, deviceId: await this.deviceId(), sessionId: args.sessionId, unitId: task.unitId, facet: task.facet, contextId: task.contextId, taskType: task.taskType, correct, ...(confidence ? { confidence } : {}), response: args.response ?? '', rtMs: args.rtMs });
+    await repo.recordReview(ev, []);
+    return { correct, collapse: explanationCollapsed({ correct, ...(confidence ? { confidence } : {}) }) };
+  }
+
+  /** §26.1 step 3: a span tap is exposure on R (not recall evidence; any span may be tapped). */
+  async notice(args: { step: SessionStep; pack: LanguagePack; notice: NoticeTask; hit: boolean; profileId: string; sessionId: string; rtMs: number }): Promise<void> {
+    const lang = args.pack.manifest.lang;
+    const repo = await this.repos.lang(lang);
+    const ev = evidenceOnlyEvent({ kind: 'exposure', clock: this.clock, rng: this.rng, profileId: args.profileId, lang, deviceId: await this.deviceId(), sessionId: args.sessionId, unitId: args.notice.unitId, facet: 'R', contextId: args.notice.contextId, taskType: 'notice', correct: args.hit, rtMs: args.rtMs });
+    await repo.recordReview(ev, []);
   }
 
   /** Checks the answer with the pack (TL) or the gloss normaliser (meaning recall). */
@@ -177,9 +546,20 @@ export class SeedRunner {
       errorTags: check.errorTags,
     };
     const deviceId = await this.deviceId();
-    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile });
+    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok' });
     const others = introduced.filter((c) => c.facet !== step.task.facet);
-    await repo.recordReview(g.event, [g.card, ...others]);
+    // §2.3: a card that reached the unlock stability makes its locked target facets `ready` (same transaction).
+    const allCards = await repo.listCards(args.profileId);
+    const unitCards = introduced.length ? introduced : allCards.filter((c) => c.unitId === step.task.unitId);
+    const unit = step.intro ?? (await this.unitOf(repo, step.task.unitId));
+    const unlocked = unit ? unlockAfterApply(unit, g.card, unitCards, now, {}) : [];
+    const merged = [...others.filter((o) => !unlocked.some((u) => u.facet === o.facet)), ...unlocked];
+    // §4: siblings due today wait until tomorrow (written in the same transaction; FSRS state unchanged).
+    const today = this.clock.localDayKey(now);
+    const reviewedToday = new Set((await repo.listEvents(args.profileId)).filter((e) => e.dayKey === today).map((e) => `${e.unitId}|${e.facet}`));
+    const siblingUnits = (await repo.listUnits()).map((r) => ({ id: r.id, ...(r.variantGroupId ? { variantGroupId: r.variantGroupId } : {}) }));
+    const buried = buryAfterReview(g.card, allCards, siblingUnits, this.clock, reviewedToday).filter((b) => !merged.some((m) => m.facet === b.facet && m.unitId === b.unitId));
+    await repo.recordReview(g.event, [g.card, ...merged, ...buried]);
     const prevSeen = (await repo.listContextsSeen(args.profileId, step.task.unitId)).find((s) => s.contextId === step.task.contextId && s.facet === step.task.facet);
     await repo.putContextSeen({
       profileId: args.profileId,
@@ -190,7 +570,22 @@ export class SeedRunner {
       count: (prevSeen?.count ?? 0) + 1,
       lastResult: check.correct ? 'ok' : 'fail',
     });
-    return { check, event: g.event, cardBefore: card, cardAfter: g.card, expected: step.task.expected[0] ?? '' };
+    let out: SubmitResult = { check, event: g.event, cardBefore: card, cardAfter: g.card, expected: step.task.expected[0] ?? '' };
+    if (g.event.rating === 1) {
+      const rescue = await this.rescueFor(repo, args.profileId, lang, args.sessionId, g.card, today);
+      if (rescue) out = { ...out, rescue, cardAfter: rescue === 'offer' ? { ...g.card, lapseRescueOffered: 1 } : g.card };
+    }
+    if (!g.event.misconception || !unit) return out;
+    // §26.4 (4) error bank, (2) re-ask in a different context (the caller places it 3–5 items later)
+    const bankRow = errorBankEntry({ event: g.event, expected: out.expected, kind: unit.kind, explanation: '', existing: await repo.listErrorBank(args.profileId), id: uuidv7(this.clock, this.rng) });
+    if (bankRow) await repo.putErrorEntry(bankRow);
+    const prof = await this.repos.core.getProfile(args.profileId);
+    const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === lang);
+    const events = await repo.listEvents(args.profileId);
+    const cueLangs = cueLanguages(step.task.cueLang ? [step.task.cueLang] : [], prof?.repertoire.languages ?? []);
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: prof?.supportLangs ?? [step.task.cueLang], cueLangs: cueLangs.length ? cueLangs : [step.task.cueLang], rng: this.rng.fork('reask'), slang: pl?.slang ?? 'recognition', events, cards: await repo.listCards(args.profileId) };
+    const t = await this.taskFor(tc, unit, step.task.facet, step.task.contextId);
+    return t ? { ...out, reask: { task: t } } : out;
   }
 
   /** "I was right" (UI_SPEC §3.3): void the event, re-grade from the earlier card as an override. */
@@ -223,6 +618,17 @@ export class SeedRunner {
     });
     await repo.recordReview(g.event, [g.card]);
     return { ...args.result, check: { ...args.result.check, correct: true }, event: g.event, cardAfter: g.card };
+  }
+
+  private async unitOf(repo: LangRepo, unitId: string): Promise<SeedUnit | undefined> {
+    const row = await repo.getUnit(unitId);
+    return row ? seedUnitOf(row) : undefined;
+  }
+
+  /** §3.4: explicit sure/unsure choice required (rolling calibration over the learner's study languages). */
+  async explicitConfidence(profileId: string, langs: string[]): Promise<boolean> {
+    const events = (await Promise.all(langs.map(async (l) => (await this.repos.lang(l)).listEvents(profileId)))).flat();
+    return overconfidenceFrom(events).explicitRequired();
   }
 
   async finish(row: Omit<SessionRow, 'engineParamsVersion'>): Promise<void> {

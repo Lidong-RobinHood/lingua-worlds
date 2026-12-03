@@ -24,6 +24,7 @@ export function Settings() {
   const [log, setLog] = useState<RequestLogRow[]>([]);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [update, setUpdate] = useState(false);
+  const [evening, setEvening] = useState(true);
 
   useEffect(() => {
     void s.persistence.persisted().then(setPersisted);
@@ -31,6 +32,9 @@ export function Settings() {
     void s.repos.core.listRequestLog(50).then(setLog);
     return s.updateReady.subscribe(setUpdate);
   }, [s]);
+  useEffect(() => {
+    if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'eveningNew').then((v) => setEvening(v ?? true));
+  }, [s, profile]);
 
   if (!profile) return null;
 
@@ -89,9 +93,28 @@ export function Settings() {
             <button type="button" className="linkbtn" onClick={() => void setRole(l.lang, l.role === 'study' ? 'trial' : 'study')}>
               {t(l.role === 'study' ? 'settings.makeTrial' : 'settings.makeStudy')}
             </button>
+            {l.role === 'study' && (
+              <button type="button" className="linkbtn" onClick={() => nav.go(`/placement/${l.lang}`)}>
+                {t('placement.check')}
+              </button>
+            )}
           </div>
         );
       })}
+
+      <h2>{t('settings.study')}</h2>
+      <label className="row">
+        <input
+          type="checkbox"
+          checked={evening}
+          onChange={(e) => {
+            setEvening(e.target.checked);
+            void s.repos.core.putSetting({ profileId: profile.id, key: 'eveningNew', value: e.target.checked, updatedAt: s.clock.now().getTime() });
+          }}
+        />
+        <span>{t('settings.eveningNew')}</span>
+      </label>
+      <p className="muted small">{t('settings.eveningNewHelp')}</p>
 
       <h2>{t('settings.backup')}</h2>
       <p className="muted small">{t('settings.lastBackup', { date: lastBackup ? dateStr(lastBackup, uiLang) : t('settings.never') })}</p>

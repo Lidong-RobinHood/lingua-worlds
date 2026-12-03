@@ -5,6 +5,7 @@ import type { Clock, Rng } from '@lw/core';
 export const systemClock: Clock = {
   now: () => new Date(),
   localDayKey: (d: Date) => dayKeyAt(d.getTime(), -d.getTimezoneOffset()),
+  localHour: (d: Date) => d.getHours(),
 };
 
 /** UTC offset of a moment in minutes east of UTC (for pure day helpers in core). */

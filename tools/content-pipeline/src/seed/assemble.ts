@@ -9,6 +9,7 @@ import { PIPELINE, generatedDir, packDir } from '../lib/paths.ts';
 import { coverageAt, q13, q14, q20, q21, q22, q3, type Finding } from '../qc/checks.ts';
 import { floorOutputSchema, s1OutputSchema, type S1Context } from '../qc/schemas.ts';
 import { SEED_SLICES } from './slices.ts';
+import { VOICES, clipHash, type AudioManifestRow } from '../audio/voices.ts';
 
 const pack = process.argv[2] ?? '';
 const def = SEED_SLICES[pack];
@@ -95,6 +96,17 @@ if (blockers.length) {
   process.exit(1);
 }
 
+// ---- audio (rendered by `pnpm audio:render <pack>`; content-addressed, so reruns keep matching clips)
+const audioManifestFile = resolve(packDir(pack), 'content/audio/manifest.json');
+const audioManifest: Record<string, AudioManifestRow> = existsSync(audioManifestFile) ? JSON.parse(readFileSync(audioManifestFile, 'utf8')) : {};
+const voice = VOICES[pack];
+const audioOf = (text: string) => {
+  if (!voice) return {};
+  const h = clipHash(voice, text);
+  const row = audioManifest[h];
+  return row ? { audio: { clipHash: h, durMs: row.durMs } } : {};
+};
+
 // ---- write pack content (ContentUnitRow / ContentContextRow shapes, DATA_MODEL §3.1)
 const prov = (stage: string, input: unknown) => ({ stage, generator: 'claude-code', generatedOn: today, inputHash: sha(JSON.stringify(input)), qc: ['Q1', 'Q3', 'Q13', 'Q14', 'Q20', 'Q21', 'Q22'], reviewState: 'auto-verified' });
 const units = ids.map((id, order) => {
@@ -121,6 +133,7 @@ const contexts = ids.flatMap((id) =>
     situation: c.situation,
     medium: c.medium,
     heldOut: c.heldOut,
+    ...audioOf(c.text),
     gloss: c.gloss,
     review: 'unreviewed',
     json: { targetSpan: c.targetSpan, provenance: prov('contexts@1', { id, c: stripId(c) }) },
@@ -134,7 +147,7 @@ const lemmaD = new Map<string, number>();
 for (const e of lexicon.entries) lemmaD.set(e.lemma, e.difficulty);
 const floorOut = resolve(packDir(pack), 'content/floor');
 mkdirSync(floorOut, { recursive: true });
-const label = (x: object) => ({ ...x, review: 'unreviewed', provenance: prov('floor@1', x) });
+const label = <T extends { text: string }>(x: T) => ({ ...x, ...audioOf(x.text), review: 'unreviewed', provenance: prov('floor@1', x) });
 writeFileSync(resolve(floorOut, 'scenes.json'), JSON.stringify(floor!.scenes.map((s) => label({ ...s, illustration: 'placeholder' })), null, 1) + '\n');
 writeFileSync(resolve(floorOut, 'natural.json'), JSON.stringify(floor!.natural.map((n) => label({ ...n, speed: 1.0, coverageAt: coverageAt(n.lemmas, (x) => lemmaD.get(x)) })), null, 1) + '\n');
 writeFileSync(resolve(floorOut, 'culture.json'), JSON.stringify(floor!.culture.map((c) => label(c)), null, 1) + '\n');

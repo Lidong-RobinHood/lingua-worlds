@@ -1,7 +1,7 @@
 // PRIVACY P7 (request log), §4 (KeyVault), PackStore, sha256, clock.
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { BundledPackStore, DexieRepos, FetchHttp, PassphraseRequiredError, WebCryptoKeyVault, sha256Hex, systemClock } from '../src';
+import { BundledPackStore, DexieRepos, FetchHttp, PassphraseRequiredError, WebClipPlayer, WebCryptoKeyVault, groupClipUrls, sha256Hex, systemClock } from '../src';
 import { freshIdb } from './helpers';
 
 describe('FetchHttp', () => {
@@ -71,5 +71,19 @@ describe('small adapters', () => {
   });
   it('systemClock day key has YYYY-MM-DD shape', () => {
     expect(systemClock.localDayKey(new Date())).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+describe('groupClipUrls', () => {
+  it('groups glob results by pack folder and clip hash, ignoring other files', () => {
+    const g = groupClipUrls({
+      '../../../../packages/packs/xx/audio/ab12.m4a': '/assets/ab12-1.m4a',
+      '../../../../packages/packs/yy/audio/cd34.m4a': '/assets/cd34-2.m4a',
+      '../../../../packages/packs/yy/audio/readme.txt': '/x',
+    });
+    expect(g).toEqual({ xx: { ab12: '/assets/ab12-1.m4a' }, yy: { cd34: '/assets/cd34-2.m4a' } });
+    const p = new WebClipPlayer(g);
+    expect(p.has('xx', 'ab12')).toBe(true);
+    expect(p.has('xx', 'cd34')).toBe(false);
   });
 });

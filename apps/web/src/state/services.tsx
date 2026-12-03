@@ -1,6 +1,6 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { BackupService, Clock, FilePort, LanguagePack, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { BackupService, ClipPlayer, FloorContent, Clock, FilePort, LanguagePack, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence } from '@lw/core';
 import type { MessageKey } from '../i18n';
 
 export interface PackEntry {
@@ -8,6 +8,8 @@ export interface PackEntry {
   /** Bundled content version (replaces c_* when it changes). */
   contentVersion: string;
   loadContent(): Promise<{ units: unknown[]; contexts: unknown[] }>;
+  /** Floor starter set (ALGORITHMS §9); audio is kept only for clips this build actually bundles. */
+  loadFloor(): Promise<FloorContent>;
 }
 
 export interface Nav {
@@ -22,6 +24,7 @@ export interface Services {
   rng: Rng;
   sha: Sha256Hex;
   files: FilePort;
+  clips: ClipPlayer;
   persistence: StoragePersistence;
   runner: SeedRunner;
   backup: BackupService;

@@ -40,6 +40,8 @@ export async function dump(page: Page, db: string, store: string): Promise<unkno
 export interface OnboardOpts {
   extraLangs?: { name: string; level: string; native?: boolean }[];
   packs: { id: string; role: 'study' | 'trial'; level?: string }[];
+  /** end on "Check my level" instead of "Go to home". */
+  placement?: boolean;
 }
 
 export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
@@ -64,13 +66,17 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'Explanations in' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
+  if (o.placement) {
+    await page.getByRole('button', { name: 'Check my level, about 5 minutes' }).click();
+    return;
+  }
   await page.getByRole('button', { name: 'Go to home' }).click();
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
 }
 
 /** Answers the current recall card correctly by reading its context from lang-<id> (target span). */
-export async function correctAnswer(page: Page, lang: string): Promise<string> {
-  const card = page.getByTestId('recall');
+export async function correctAnswer(page: Page, lang: string, testId = 'recall'): Promise<string> {
+  const card = page.getByTestId(testId);
   const ctxId = await card.getAttribute('data-context');
   const check = await card.getAttribute('data-check');
   const rows = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_contexts')) as { id: string; text: string; unitIds: string[]; json: { targetSpan?: [number, number] } }[];
@@ -85,7 +91,10 @@ export async function correctAnswer(page: Page, lang: string): Promise<string> {
 }
 
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string): Promise<{ items: number; sawIntro: boolean }> {
+export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void> } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number }> {
+  const floor: string[] = [];
+  let pretests = 0;
+  let notices = 0;
   let items = 0;
   let sawIntro = false;
   for (let guard = 0; guard < 80; guard++) {
@@ -95,6 +104,48 @@ export async function runSession(page: Page, lang: string): Promise<{ items: num
       sawIntro = true;
       await gotIt.click();
       continue;
+    }
+    if (await page.getByTestId('pretest').isVisible()) {
+      pretests++;
+      await page.getByRole('button', { name: "I don't know" }).click();
+      await page.getByTestId('pretest').waitFor({ state: 'detached' });
+      continue;
+    }
+    const notice = page.getByTestId('notice');
+    if (await notice.isVisible()) {
+      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) {
+        await notice.getByRole('button', { name: 'Continue' }).click();
+        continue;
+      }
+      const [a, b] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
+      const segs = notice.locator('button.seg');
+      const n = await segs.count();
+      for (let k = 0; k < n; k++) {
+        const st = Number(await segs.nth(k).getAttribute('data-start'));
+        if (st >= a! && st < b!) {
+          await segs.nth(k).click();
+          break;
+        }
+      }
+      notices++;
+      await notice.getByText('✓ Right').waitFor();
+      continue;
+    }
+    const echo = page.getByTestId('floor-echo');
+    if (await echo.isVisible()) {
+      await page.getByLabel('Type this line').fill((await echo.getAttribute('data-text')) ?? '');
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
+      await page.getByRole('button', { name: 'Continue' }).click();
+      floor.push('echo');
+      continue;
+    }
+    for (const k of ['opener', 'natural', 'culture'] as const) {
+      if (await page.getByTestId(`floor-${k}`).isVisible()) {
+        floor.push(k);
+        await opts.onFloor?.(k);
+        await page.getByRole('button', { name: 'Continue' }).click();
+        break;
+      }
     }
     const recall = page.getByTestId('recall');
     if (await recall.isVisible()) {
@@ -114,5 +165,5 @@ export async function runSession(page: Page, lang: string): Promise<{ items: num
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro };
+  return { items, sawIntro, floor, pretests, notices };
 }

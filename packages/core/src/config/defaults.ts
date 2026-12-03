@@ -16,6 +16,12 @@ export const ENABLE_FUZZ = true;
 export const ENABLE_SHORT_TERM = true;
 
 export const FACET_UNLOCK_STABILITY_DAYS = 7;
+export const UNLOCKED_FACET_NEW_COST = 0.5;
+export const OVERDUE_GUARANTEE_DAYS = 3;
+export const ROTATION_RECENT_K = 3;
+export const PRODUCTION_ADJACENT_AFTER = 2;
+export const REGISTER_TRAP_PROB = 0.05;
+export const CUE_ROTATION_BONUS = 0.3;
 
 export const EST_SEC: Record<FacetCode, number> = { R: 8, L: 10, W: 20, S: 15, D: 10, V: 15, A: 6, C: 25, P: 30, H: 25 };
 
@@ -47,6 +53,8 @@ export const OVERCONFIDENCE = { window: 100, alertRate: 0.15, explicitAnswers: 5
 export const MASTERY_RECALLS = 2;
 export const MASTERY_MIN_GAP_DAYS = 7;
 export const MASTERY_TRANSFERS = 1;
+export const MASTERY_RELAPSE_WINDOW_DAYS = 30;
+export const PERCEPTION_MASTERY = { minGapDays: 7, minTrials: 10, minAccuracy: 0.9, minTalkers: 2, transferAccuracy: 0.8 } as const;
 
 export const MIN_CONTEXTS = { tracked: 6, receptiveOwn: 2, user: 3 } as const;
 
@@ -58,3 +66,46 @@ export const CAR_MIN_STABILITY_DAYS = 7;
 /** Ring-buffer sizes (DATA_MODEL §2). */
 export const REQUEST_LOG_MAX = 1000;
 export const APP_ERRORS_MAX = 500;
+
+// ---- learner model and frontier (ALGORITHMS §6; pack values come from the curriculum manifest `frontier`)
+export const FRONTIER_TAU = 7;
+export const GUESS = { mc4: 0.25, mc2: 0.5, typed: 0.02, spoken: 0.02 } as const;
+export const SLIP = 0.03;
+export const THETA_K = { early: 4, late: 2, floor: 1.5 } as const;
+/** Fallback per facet when the pack has no skill offset (ALGORITHMS §0). */
+export const SKILL_OFFSET_FALLBACK = { R: 0, L: 4, W: 6, S: 8, D: 4, V: 6, A: 2, C: 0, P: 8, H: 10 } as const;
+export const STRETCH_LOW_DEFAULT = 0.4;
+export const PREREQ_K_OWN_DEFAULT = 0.4;
+export const STRETCH_MAX_SHARE = 0.1;
+export const SPOT_CHECK_SHARE = 0.125;
+export const NEAREST_FALLBACK = { jumpEvery: 3, jumpMinCorrect: 2, jumpMax: 8 } as const;
+export const MINI_PLACEMENT = { minutes: 5, itemsPerSkill: 6, skills: ['written_production', 'reading'] } as const;
+export const MAX_CLUSTER_RUN = 3;
+export const NEW_SYNONYM_MIN_GAP = 3;
+export const RECEPTION_ONLY_PRODUCTIVE_DISCOUNT = 10;
+
+// ---- workload (ALGORITHMS §14–§16)
+export const REVIEW_SHARE_CAP = 0.65;
+export const BACKLOG_MILD = 1.0;
+export const BACKLOG_SEVERE = 2.0;
+export const BACKLOG_EXIT_OK_DAYS = 3;
+export const RESCUE_AT_LAPSES = 2;
+export const LEECH_AT_LAPSES = 3;
+export const RESCUE_PER_SESSION = 3;
+export const RESCUE_PER_DAY = 5;
+export const PARK_DAYS = 7;
+export const HINT_FADE_REVIEWS = 2;
+
+// ---- session builder and immersion floor (ALGORITHMS §9)
+export const OPENER_SEC = { firstOfDay: [10, 20], later: [0, 5] } as const;
+export const NATURAL_MOMENT_MIN = { audioSec: { 2: 8, 5: 15, long: 45 }, textTokens: { 2: 25, 5: 50, long: 150 } } as const;
+/** Planning estimates for floor items (§9.5 filler durations) and the §26.1 first-encounter steps. */
+export const FLOOR_EST_SEC = { culture: 10, echo: 20, explanation: 20, notice: 8 } as const;
+
+/** ALGORITHMS §26.1: unit kinds that get the guess-first pretest at first encounter on screen (lexemes: off). */
+export const PRETEST_KINDS: readonly string[] = ['grammar', 'chunk'];
+/** ALGORITHMS §26.1: recognition-in-context items before the first typed attempt on new grammar. */
+export const NOTICE_ITEMS = 2;
+
+/** ALGORITHMS §26.5 evening new / morning review (soft preference; setting "New items in the evening", default on). */
+export const EVENING = { eveningFromHour: 17, morningUntilHour: 12, newWeight: 1.2, morningFirstReviewBonus: 0.3 } as const;

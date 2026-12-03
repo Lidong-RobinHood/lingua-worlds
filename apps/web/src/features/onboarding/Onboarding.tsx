@@ -45,7 +45,7 @@ export function Onboarding({ step }: { step: string | undefined }) {
     return sets.length ? sets.reduce((a, b) => a.filter((x) => b.includes(x))) : [];
   }, [chosen]);
 
-  async function finish() {
+  async function finish(placement = false) {
     const now = s.clock.now().getTime();
     const id = uuidv7(s.clock, s.rng);
     const { profile: row, langs } = newProfile({
@@ -65,7 +65,9 @@ export function Onboarding({ step }: { step: string | undefined }) {
     await s.repos.core.setMeta('activeProfileId', id);
     if (!(await s.repos.core.getMeta('firstRunAt'))) await s.repos.core.setMeta('firstRunAt', now);
     await profile.reload();
-    nav.go('/', { replace: true });
+    const study = langs.filter((l) => l.role === 'study').map((l) => l.lang);
+    if (placement && study.length) nav.go(`/placement/${study[0]}?then=${study.slice(1).join(',')}`, { replace: true });
+    else nav.go('/', { replace: true });
   }
 
   if (cur === 'welcome')
@@ -258,6 +260,11 @@ export function Onboarding({ step }: { step: string | undefined }) {
   return (
     <Screen title={t('onb.done.title')} back={back}>
       <p>{t('onb.done.body')}</p>
+      {chosen.some((p) => choices[p.pack.manifest.lang]?.role === 'study') && (
+        <button type="button" className="btn btn-wide bottom" onClick={() => void finish(true)}>
+          {t('placement.offer')}
+        </button>
+      )}
       <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => void finish()}>
         {t('onb.done.start')}
       </button>

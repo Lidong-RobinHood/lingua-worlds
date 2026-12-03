@@ -5,6 +5,8 @@ export interface Clock {
   now(): Date;
   /** "YYYY-MM-DD" of the local day, with the day starting at DAY_START_HOUR. */
   localDayKey(d: Date): string;
+  /** Local wall-clock hour 0–23 (§26.5); adapters provide it, core falls back to UTC hours. */
+  localHour?(d: Date): number;
 }
 
 /** Seeded, deterministic in tests. */
@@ -90,6 +92,14 @@ export interface PackStore {
   isInstalled(lang: string, shardId: string): Promise<boolean>;
   getJson<T>(lang: string, path: string): Promise<T>;
   getAudio(lang: string, clipHash: string): Promise<BlobLike | null>;
+}
+
+/** Plays one pre-rendered pack clip at a time (a single media element: iOS plays only after a tap). */
+export interface ClipPlayer {
+  has(lang: string, clipHash: string): boolean;
+  /** Resolves false when the clip is missing or the platform refused to play. */
+  play(lang: string, clipHash: string): Promise<boolean>;
+  stop(): void;
 }
 
 export interface EpisodeChapterAction {

@@ -1,14 +1,17 @@
 // M1 sessions (ROADMAP M1): due reviews first, then new units in curriculum order. The frontier, allocator
 // and immersion floor replace this in M2a. Pure functions; repositories and UI call them.
-import { EST_SEC, NEW_CAP, RETENTION } from '../config/defaults';
-import type { FacetCode, Profile } from '../model/enums';
+import { EST_SEC, NEW_CAP } from '../config/defaults';
+import type { BacklogLevel, FacetCode, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
-import type { CardRow, ContentContextRow, ContextSeenRow } from '../model/rows';
+import type { CardRow, ContentContextRow } from '../model/rows';
 import type { Clock, Rng } from '../ports/platform';
 import { glossAlternatives } from '../engine/answerCheck';
 import { evaluate, rtClass, type Grade } from '../scheduler/EvidenceService';
-import { newCardRow, snap, type SchedulerService } from '../scheduler/SchedulerService';
+import { snap, type SchedulerService } from '../scheduler/SchedulerService';
+import { introduceFacets } from '../scheduler/FacetService';
+import { isBuried } from '../scheduler/SiblingService';
 import { uuidv7 } from '../util/ids';
+import type { NoticeTask } from './FirstEncounter';
 
 export interface SeedUnit {
   id: string;
@@ -21,6 +24,10 @@ export interface SeedUnit {
   meaning?: string;
   active?: boolean;
   recognitionOnly?: boolean;
+  register?: string;
+  difficulty?: number;
+  clusterId?: string;
+  prereqs?: string[];
 }
 
 /** ALGORITHMS §2.2 entry facet (M1 kinds). */
@@ -35,8 +42,7 @@ export function lockedFacets(u: Pick<SeedUnit, 'kind' | 'active' | 'recognitionO
 }
 /** ALGORITHMS §2.3 introduceUnit: entry facet active, the rest locked. */
 export function introduceUnit(u: SeedUnit, profileId: string, now: Date): CardRow[] {
-  const entry = { ...newCardRow(profileId, u.id, entryFacet(u), now), introducedAt: now.getTime() };
-  return [entry, ...lockedFacets(u).map((f) => newCardRow(profileId, u.id, f, now, 'locked'))];
+  return introduceFacets(u, profileId, now, {});
 }
 
 export interface SeedPlan {
@@ -46,21 +52,43 @@ export interface SeedPlan {
 }
 
 /** Fills `minutes` with due reviews (oldest due first), then new units in order (cost: intro + first try). */
-export function planSeedSession(input: { units: SeedUnit[]; cards: CardRow[]; now: Date; minutes: number; profile: Profile; newToday: number }): SeedPlan {
+export function planSeedSession(input: {
+  units: SeedUnit[];
+  cards: CardRow[];
+  now: Date;
+  minutes: number;
+  profile: Profile;
+  newToday: number;
+  todayKey?: string;
+  /** §15 remaining new units today (overrides NEW_CAP − newToday). */
+  newBudget?: number;
+  /** §16 under a backlog guard: due queue ordered by this priority (highest first). */
+  priority?: (c: CardRow) => number;
+  /** §26.5 morning bonus added to the due-queue order. */
+  bonus?: (c: CardRow) => number;
+  /** §26.5 evening weight on the new-item share: reviews may use at most budget ÷ weight. */
+  newWeight?: number;
+}): SeedPlan {
   const budget = input.minutes * 60;
   const now = input.now.getTime();
   let used = 0;
   const reviews: CardRow[] = [];
-  const due = input.cards.filter((c) => c.status === 'active' && c.due <= now).sort((a, b) => a.due - b.due || (a.unitId < b.unitId ? -1 : 1));
+  const pr = input.priority;
+  const bonus = input.bonus;
+  const key = (c: CardRow) => (pr ? pr(c) : 0) + (bonus ? bonus(c) : 0);
+  const due = input.cards
+    .filter((c) => c.status === 'active' && c.due <= now && !(input.todayKey && isBuried(c, input.todayKey)))
+    .sort((a, b) => key(b) - key(a) || a.due - b.due || (a.unitId < b.unitId ? -1 : 1));
+  const reviewBudget = (budget * 1.1) / (input.newWeight ?? 1);
   for (const c of due) {
     const cost = EST_SEC[c.facet];
-    if (used + cost > budget * 1.1 && reviews.length > 0) break;
+    if (used + cost > reviewBudget && reviews.length > 0) break;
     reviews.push(c);
     used += cost;
   }
   const known = new Set(input.cards.map((c) => c.unitId));
   const newUnits: SeedUnit[] = [];
-  let cap = Math.max(0, NEW_CAP[input.profile] - input.newToday);
+  let cap = input.newBudget ?? Math.max(0, NEW_CAP[input.profile] - input.newToday);
   for (const u of [...input.units].sort((a, b) => a.order - b.order)) {
     if (cap <= 0) break;
     if (known.has(u.id)) continue;
@@ -71,31 +99,6 @@ export function planSeedSession(input: { units: SeedUnit[]; cards: CardRow[]; no
     cap--;
   }
   return { reviews, newUnits, estSec: used };
-}
-
-const MAX_CLOZE_GAP_SHARE = 0.5;
-function gapShare(c: ContentContextRow): number {
-  const span = (c.json as { targetSpan?: [number, number] } | null)?.targetSpan;
-  return span && c.text.length ? (span[1] - span[0]) / c.text.length : 1;
-}
-
-/** Context rotation: practice contexts only (held-outs are reserved, ADR-0008); least shown, then oldest. */
-export function pickContext(contexts: ContentContextRow[], seen: ContextSeenRow[], facet: FacetCode, rng: Rng): ContentContextRow | undefined {
-  const practice = contexts.filter((c) => !c.heldOut);
-  // A typed cloze whose gap covers more than half the sentence is unfair to type: prefer shorter gaps when any exist.
-  const fair = facet === 'W' ? practice.filter((c) => gapShare(c) <= MAX_CLOZE_GAP_SHARE) : practice;
-  const pool = fair.length ? fair : practice;
-  if (pool.length === 0) return undefined;
-  const stat = new Map(seen.filter((s) => s.facet === facet).map((s) => [s.contextId, s]));
-  const key = (c: ContentContextRow) => [stat.get(c.id)?.count ?? 0, stat.get(c.id)?.lastShownAt ?? -1] as const;
-  const best = pool.reduce<ContentContextRow[]>((acc, c) => {
-    if (acc.length === 0) return [c];
-    const [a, b] = [key(acc[0]!), key(c)];
-    if (b[0] < a[0] || (b[0] === a[0] && b[1] < a[1])) return [c];
-    if (b[0] === a[0] && b[1] === a[1]) acc.push(c);
-    return acc;
-  }, []);
-  return best[Math.floor(rng.next() * best.length)];
 }
 
 export interface RecallTask {
@@ -115,13 +118,17 @@ export interface RecallTask {
   /** 'pack' = pack AnswerChecker (TL answer); 'gloss' = generic support-language normaliser. */
   checkWith: 'pack' | 'gloss';
   unreviewed: boolean;
+  /** Pre-rendered clip of the whole TL sentence (played after the answer: it contains the target). */
+  clipHash?: string;
+  /** §6.3a: entry-facet answer on a nearest-content unit. */
+  nearest?: boolean;
 }
 
 /** W facet → typed cloze of the target span; R facet → meaning recall in the first support language. */
-export function buildRecallTask(u: SeedUnit, facet: FacetCode, ctx: ContentContextRow, supportLangs: string[]): RecallTask {
+export function buildRecallTask(u: SeedUnit, facet: FacetCode, ctx: ContentContextRow, supportLangs: string[], preferredCueLang?: string): RecallTask {
   const span = (ctx.json as { targetSpan?: [number, number] } | null)?.targetSpan ?? [0, ctx.text.length];
-  const cueLang = supportLangs.find((l) => ctx.gloss[l]) ?? Object.keys(ctx.gloss)[0] ?? '';
-  const base = { unitId: u.id, facet, contextId: ctx.id, text: ctx.text, cue: ctx.gloss[cueLang] ?? '', cueLang, situation: ctx.situation, unreviewed: ctx.review !== 'approved' };
+  const cueLang = (preferredCueLang && ctx.gloss[preferredCueLang] ? preferredCueLang : undefined) ?? supportLangs.find((l) => ctx.gloss[l]) ?? Object.keys(ctx.gloss)[0] ?? '';
+  const base = { unitId: u.id, facet, contextId: ctx.id, text: ctx.text, cue: ctx.gloss[cueLang] ?? '', cueLang, situation: ctx.situation, unreviewed: ctx.review !== 'approved', ...(ctx.audio ? { clipHash: ctx.audio.clipHash } : {}) };
   if (facet === 'W') return { ...base, taskType: 'seed-cloze', blank: span, expected: [ctx.text.slice(span[0], span[1])], checkWith: 'pack' };
   const glossLang = supportLangs.find((l) => u.glosses?.[l]) ?? cueLang;
   return { ...base, taskType: 'seed-meaning', highlight: span, expected: glossAlternatives(u.glosses?.[glossLang] ?? ''), checkWith: 'gloss' };
@@ -143,6 +150,8 @@ export function gradeRecall(args: {
   task: RecallTask;
   card: CardRow;
   answer: AnswerInput;
+  /** §16: severe backlog lowers DR for newly scheduled intervals (floor 0.80). */
+  guard?: BacklogLevel;
   sched: SchedulerService;
   clock: Clock;
   rng: Rng;
@@ -167,7 +176,7 @@ export function gradeRecall(args: {
     mode: 'screen',
   };
   const ev = evaluate(grade, rtClass(grade, { n: 0, median: 0, q25: 0, q90: 0 }, answer.responseText.length), { sttCheckPassed: false });
-  const dr = RETENTION[args.profile];
+  const dr = sched.retentionFor(args.profile, task.facet, args.guard ?? 'ok');
   const applied = ev.rating !== undefined ? sched.apply(card, ev.rating, now, dr) : undefined;
   const event: ReviewEvent = {
     id: uuidv7(clock, rng),
@@ -187,6 +196,7 @@ export function gradeRecall(args: {
     taskFormat: 'typedShort',
     cueLang: task.cueLang,
     cueMode: 'text',
+    ...(task.nearest ? { nearest: true } : {}),
     response: { text: answer.responseText },
     correct: answer.correct,
     partial: answer.partial,
@@ -227,4 +237,16 @@ export function voidEvent(original: ReviewEvent, clock: Clock, rng: Rng): Review
     schedulerVersion: original.schedulerVersion,
     voidsEventId: original.id,
   };
+}
+
+export interface SessionStep {
+  task: RecallTask;
+  /** Present when the unit is new: show the intro, then create its cards on the first submit. */
+  intro?: SeedUnit;
+  /** §26.1 guess-first item (new grammar/chunks): typed, "I don't know" allowed, FSRS untouched. */
+  pretest?: RecallTask;
+  /** §26.1 notice items: tap the span that carries the meaning (exposure on R). */
+  notice?: NoticeTask[];
+  /** §14 the learner's own memory hook; `hidden` = faded behind the hint link. */
+  hook?: { text: string; hidden: boolean };
 }

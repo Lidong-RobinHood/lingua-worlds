@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { LanguagePack, RecallTask } from '@lw/core';
 import { useI18n } from '../../state/i18n';
+import { AccentBar } from '../../ui/components/AccentBar';
 
 const MARK = '⁣'; // invisible separator: survives typography, split afterwards
 
@@ -29,12 +30,24 @@ export function Sentence({ pack, task, reveal }: { pack: LanguagePack; task: Rec
   );
 }
 
-export function RecallCard({ pack, task, onSubmit, disabled }: { pack: LanguagePack; task: RecallTask; disabled: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void }) {
+/** `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged). */
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string }) {
+  const testIdent = testId ?? (onDontKnow ? 'pretest' : 'recall');
   const { t } = useI18n();
   const [value, setValue] = useState('');
+  const [hintShown, setHintShown] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
+  const sureRef = useRef<HTMLButtonElement>(null);
+  const onChoiceKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!explicit || e.target === ref.current) return;
+    if (e.key === '1' || e.key === '2') {
+      e.preventDefault();
+      submit(e.key === '1' ? 'sure' : 'unsure');
+    }
+  };
   useEffect(() => {
     setValue('');
+    setHintShown(false);
     ref.current?.focus();
   }, [task.contextId, task.facet]);
   const submit = (c: 'sure' | 'unsure') => {
@@ -43,6 +56,14 @@ export function RecallCard({ pack, task, onSubmit, disabled }: { pack: LanguageP
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
     // Japanese and Chinese IMEs confirm with Enter: never treat that as a submit (CLAUDE.md known traps).
     if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+    if (explicit) {
+      // Enter only leaves the field; the choice is made with 1 / 2 (or the buttons).
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sureRef.current?.focus();
+      }
+      return;
+    }
     if (e.key === 'Enter') {
       e.preventDefault();
       submit(e.shiftKey ? 'unsure' : 'sure');
@@ -50,13 +71,30 @@ export function RecallCard({ pack, task, onSubmit, disabled }: { pack: LanguageP
   };
   const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
   return (
-    <div className="stack" data-testid="recall" data-context={task.contextId} data-check={task.checkWith}>
+    <div className="stack" data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
       <p className="muted small">{task.taskType === 'seed-cloze' ? t('session.fill') : t('session.meaning')}</p>
       <Sentence pack={pack} task={task} />
       {task.checkWith === 'pack' && task.cue && (
         <p className="muted" lang={task.cueLang}>
           {task.cue}
         </p>
+      )}
+      {hook && (!hook.hidden || hintShown) && (
+        <p className="muted small" data-testid="hook">
+          {t('hook.label')}: {hook.text}
+        </p>
+      )}
+      {hook?.hidden && !hintShown && (
+        <button
+          type="button"
+          className="linkbtn"
+          onClick={() => {
+            setHintShown(true);
+            onHint?.();
+          }}
+        >
+          {t('hook.hint')}
+        </button>
       )}
       <label className="sr-only" htmlFor="answer">
         {t('session.answer')}
@@ -76,15 +114,21 @@ export function RecallCard({ pack, task, onSubmit, disabled }: { pack: LanguageP
         onKeyDown={onKey}
         disabled={disabled}
       />
-      <div className="row">
-        <button type="button" className="btn btn-primary btn-study" onClick={() => submit('sure')} disabled={disabled || !value.trim()}>
+      {task.checkWith === 'pack' && !disabled && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={ref} value={value} onChange={setValue} label={t('session.accents')} />}
+      <div className="row" onKeyDown={onChoiceKey}>
+        <button ref={sureRef} type="button" className="btn btn-primary btn-study" onClick={() => submit('sure')} disabled={disabled || !value.trim()}>
           {t('session.checkSure')}
         </button>
         <button type="button" className="btn btn-study" onClick={() => submit('unsure')} disabled={disabled || !value.trim()}>
           {t('session.checkUnsure')}
         </button>
       </div>
-      <p className="muted small">{t('session.keys')}</p>
+      {onDontKnow && (
+        <button type="button" className="linkbtn" onClick={onDontKnow} disabled={disabled}>
+          {t('pretest.dontKnow')}
+        </button>
+      )}
+      {explicit ? <p className="muted small" data-testid="explicit-tip">{t('session.explicitTip')}</p> : <p className="muted small">{t('session.keys')}</p>}
     </div>
   );
 }

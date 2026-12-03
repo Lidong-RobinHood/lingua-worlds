@@ -1,15 +1,21 @@
-// UI_SPEC §3.3 session runner (M1): due reviews, then new units with a one-screen intro; feedback; session end.
+// UI_SPEC §3.3 session runner: the §9 screen plan (opener → reviews/new → natural moment → culture, echo when needed);
+// new units get a one-screen intro; feedback; session end with the floor report.
 import { useEffect, useRef, useState } from 'react';
-import { introOf, uuidv7 } from '@lw/core';
-import type { ContentUnitRow, PickerContext, SessionStep, SubmitResult } from '@lw/core';
+import { insertReask, introOf, reaskOffset, uuidv7 } from '@lw/core';
+import type { ContentUnitRow, FloorReport, MnemonicRow, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
+import { FloorCard } from './FloorCards';
+import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
+import { LeechSheet, RescueSheet } from './RescueSheet';
 
-type Phase = 'loading' | 'intro' | 'ask' | 'feedback' | 'end' | 'empty';
+type Phase = 'loading' | 'floor' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
+
+const stepOf = (x: PlanItem | undefined): SessionStep | undefined => (x && (x.kind === 'review' || x.kind === 'new') ? x.step : undefined);
 const DAY = 86_400_000;
 
 export function SessionRunner({ id, query }: { id: string; query: Record<string, string> }) {
@@ -23,46 +29,69 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
   const startedAt = useRef(s.clock.now().getTime());
-  const [steps, setSteps] = useState<SessionStep[]>([]);
+  const [items, setItems] = useState<PlanItem[]>([]);
+  const [floorReport, setFloorReport] = useState<FloorReport | undefined>();
+  const [collapsed, setCollapsed] = useState(false);
+  const [noticeIdx, setNoticeIdx] = useState(0);
+  const [hints, setHints] = useState(0);
+  const [sheet, setSheet] = useState<'rescue' | 'leech' | 'saved' | 'done' | undefined>();
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
   const [result, setResult] = useState<SubmitResult | undefined>();
   const [overridden, setOverridden] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [explicit, setExplicit] = useState(false);
   const [stats, setStats] = useState({ retrievals: 0, fresh: 0 });
   const shownAt = useRef(0);
 
   useEffect(() => {
-    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}`, { replace: true });
-  }, [id, nav, lang, minutes, query.context]);
+    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}`, { replace: true });
+  }, [id, nav, lang, minutes, query.context, query.sound]);
 
   useEffect(() => {
-    if (!profile || !pl) return;
+    if (!profile || !pl || !entry) return;
     let live = true;
-    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs }).then((p) => {
+    const calibrationLangs = langs.filter((l) => l.role === 'study').map((l) => l.lang);
+    const soundOff = query.sound === 'off';
+    void (async () => {
+      const floor = await entry.loadFloor();
+      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff });
       if (!live) return;
-      setSteps(p.steps);
+      setExplicit(p.explicitConfidence);
+      const list: PlanItem[] = p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
+      setFloorReport(p.screen?.floor);
+      setItems(list);
       setI(0);
-      void enter(p.steps, 0);
-    });
+      void enter(list, 0);
+    })();
     return () => {
       live = false;
     };
   }, [profile?.id, pl?.lang, sessionId.current]);
 
-  async function enter(list: SessionStep[], idx: number) {
-    const st = list[idx];
+  async function enter(list: PlanItem[], idx: number) {
+    const item = list[idx];
     setResult(undefined);
     setOverridden(false);
-    if (!st) {
+    setHints(0);
+    setSheet(undefined);
+    if (!item) {
       setPhase(list.length ? 'end' : 'empty');
+      return;
+    }
+    const st = stepOf(item);
+    if (!st) {
+      setPhase('floor');
       return;
     }
     if (st.intro) {
       const repo = await s.repos.lang(lang);
       setUnit(await repo.getUnit(st.task.unitId));
-      setPhase('intro');
+      setCollapsed(false);
+      setNoticeIdx(0);
+      shownAt.current = s.clock.now().getTime();
+      setPhase(st.pretest ? 'pretest' : 'intro');
     } else {
       setPhase('ask');
       shownAt.current = s.clock.now().getTime();
@@ -84,17 +113,25 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       mode: 'screen',
       langs: [lang],
       explicitLang: lang,
-      soundOff: true,
+      soundOff: query.sound === 'off',
+      ...(floorReport ? { floor: floorReport } : {}),
       blocks: [{ id: 'recall', kind: 'recall', lang, minutes, items: stats.retrievals }],
       explanation: [],
       completed: true,
       endedEarly: false,
     });
-  }, [phase, profile, s, lang, minutes, query.context, stats.retrievals]);
+  }, [phase, profile, s, lang, minutes, query.context, query.sound, stats.retrievals, floorReport]);
 
   if (!profile || !entry || !pl) return null;
   const pack = entry.pack;
-  const step = steps[i];
+  const item = items[i];
+  const step = stepOf(item);
+  const next = () => {
+    s.clips.stop();
+    setPhase('loading');
+    setI(i + 1);
+    void enter(items, i + 1);
+  };
   const close = { label: t('session.close'), onClick: () => nav.go('/') };
 
   async function submit(answer: string, confidence: 'sure' | 'unsure') {
@@ -110,10 +147,15 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         response: answer,
         confidence,
         rtMs: s.clock.now().getTime() - shownAt.current,
-        hintsUsed: 0,
+        hintsUsed: hints,
         mode: pl.accentStrictness,
       });
       setResult(r);
+      if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
+      if (r.reask) {
+        const re: PlanItem = { kind: 'review', id: `reask:${r.reask.task.unitId}|${r.reask.task.facet}`, step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
+        setItems((xs) => insertReask(xs, i, reaskOffset(s.rng), re));
+      }
       setStats((x) => ({ retrievals: x.retrievals + 1, fresh: x.fresh + (step.intro ? 1 : 0) }));
       setPhase('feedback');
     } finally {
@@ -121,13 +163,43 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     }
   }
 
+  async function pretest(answer: string | null, confidence?: 'sure' | 'unsure') {
+    if (!step || !profile || !pl) return;
+    setBusy(true);
+    try {
+      const r = await s.runner.pretest({ step, pack, profileId: profile.id, sessionId: sessionId.current, response: answer, ...(confidence ? { confidence } : {}), rtMs: s.clock.now().getTime() - shownAt.current, mode: pl.accentStrictness });
+      setCollapsed(r.collapse);
+      setPhase('intro');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveHook(type: MnemonicRow['type'], text: string, source: MnemonicRow['source']) {
+    if (!step || !profile) return;
+    const re = await s.runner.saveHook({ pack, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, type, text, source, supportLangs: profile.supportLangs });
+    if (re) {
+      const item: PlanItem = { kind: 'review', id: `retest:${re.task.unitId}|${re.task.facet}`, step: re, production: re.task.checkWith === 'pack', seconds: 0 };
+      // the hooked re-test replaces a pending re-ask of the same card
+      const same = (x: PlanItem, k: number) => k > i && x.kind === 'review' && x.step.task.unitId === re.task.unitId && x.step.task.facet === re.task.facet;
+      setItems((xs) => insertReask(xs.filter((x, k) => !same(x, k)), i, reaskOffset(s.rng), item));
+    }
+    setSheet('saved');
+  }
+
+  function toAsk() {
+    setPhase('ask');
+    shownAt.current = s.clock.now().getTime();
+  }
+
   async function override() {
     if (!step || !result || !pl) return;
     setResult(await s.runner.override({ step, result, pack, sessionId: sessionId.current, profile: pl.profile }));
+    if (result.reask) setItems((xs) => xs.filter((x, k) => k <= i || stepOf(x) !== result.reask));
     setOverridden(true);
   }
 
-  const progress = steps.length ? t('session.progress', { i: Math.min(i + 1, steps.length), n: steps.length }) : '';
+  const progress = items.length ? t('session.progress', { i: Math.min(i + 1, items.length), n: items.length }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
   if (phase === 'loading') return <Screen title={t('common.loading')} back={close}>{null}</Screen>;
@@ -150,7 +222,47 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       </Screen>
     );
 
+  if (phase === 'floor' && item)
+    return (
+      <Screen title={progress} back={close}>
+        <FloorCard key={i} item={item} pack={pack} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} />
+        <p className="muted small">{t('common.unreviewed')}</p>
+      </Screen>
+    );
+
   const situation = step ? <p className="muted">{t('session.situation', { s: step.task.situation })}</p> : null;
+
+  if (phase === 'pretest' && step?.pretest)
+    return (
+      <Screen title={progress} back={close}>
+        <span className="badge">{t('pretest.title')}</span>
+        <p className="muted">{t('session.situation', { s: step.pretest.situation })}</p>
+        <RecallCard pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c) => void pretest(a, c)} onDontKnow={() => void pretest(null)} disabled={busy} />
+        {footer}
+      </Screen>
+    );
+
+  if (phase === 'notice' && step?.notice?.[noticeIdx]) {
+    const n = step.notice[noticeIdx]!;
+    return (
+      <Screen title={progress} back={close}>
+        <NoticeCard
+          key={`${i}:${noticeIdx}`}
+          task={n}
+          pack={pack}
+          clips={s.clips}
+          now={() => s.clock.now().getTime()}
+          onTapped={(hit, rtMs) => void s.runner.notice({ step, pack, notice: n, hit, profileId: profile.id, sessionId: sessionId.current, rtMs })}
+          onDone={() => {
+            s.clips.stop();
+            if (noticeIdx + 1 < (step.notice?.length ?? 0)) setNoticeIdx(noticeIdx + 1);
+            else toAsk();
+          }}
+        />
+        {footer}
+      </Screen>
+    );
+  }
 
   if (phase === 'intro' && step) {
     const info = unit ? introOf(unit, profile.supportLangs) : undefined;
@@ -162,15 +274,23 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             <strong>{info?.headline}</strong>
             {info?.reading && <span className="muted"> · {info.reading}</span>}
           </p>
-          <p lang={info?.meaningLang}>{info?.meaning}</p>
+          {collapsed ? (
+            <button type="button" className="linkbtn" onClick={() => setCollapsed(false)}>
+              {t('intro.familiar')}
+            </button>
+          ) : (
+            <p lang={info?.meaningLang}>{info?.meaning}</p>
+          )}
         </div>
         {footer}
         <button
           type="button"
           className="btn btn-primary btn-wide bottom"
           onClick={() => {
-            setPhase('ask');
-            shownAt.current = s.clock.now().getTime();
+            if (step.notice?.length) {
+              setNoticeIdx(0);
+              setPhase('notice');
+            } else toAsk();
           }}
         >
           {t('session.introGotIt')}
@@ -183,7 +303,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <Screen title={progress} back={close}>
         {situation}
-        <RecallCard pack={pack} task={step.task} onSubmit={(a, c) => void submit(a, c)} disabled={busy} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c) => void submit(a, c)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} onHint={() => setHints(1)} />
         {footer}
       </Screen>
     );
@@ -196,9 +316,15 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <Screen title={progress} back={close}>
         <div className="card stack" aria-live="polite">
           <p className={ok ? 'ok' : 'retry'}>
-            <strong>{ok ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
+            <strong>{ok && !result.check.partial ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
           </p>
+          {ok && result.check.partial && <p data-testid="partial">{t(`session.partial.${result.check.partial}`)}</p>}
           <Sentence pack={pack} task={step.task} reveal />
+          {step.task.clipHash && s.clips.has(pack.manifest.lang, step.task.clipHash) && (
+            <button type="button" className="btn" data-testid="listen" onClick={() => void s.clips.play(pack.manifest.lang, step.task.clipHash!)}>
+              ▶ {t('session.listen')}
+            </button>
+          )}
           <p lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang}>{t('session.answerWas', { a: step.task.expected.join(' · ') })}</p>
           {!ok && result.event.misconception && <p>{t('session.youWrote', { x: typed, y: result.expected })}</p>}
           {step.task.cue && (
@@ -214,15 +340,34 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
         </div>
+        {sheet === 'rescue' && (
+          <RescueSheet
+            pack={pack}
+            unitId={step.task.unitId}
+            support={profile.supportLangs}
+            onSave={(type, text, source) => void saveHook(type, text, source)}
+            onDecline={(never) => {
+              void s.runner.declineRescue({ lang, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, never });
+              setSheet(undefined);
+            }}
+          />
+        )}
+        {sheet === 'leech' && (
+          <LeechSheet
+            onChoose={(choice) => {
+              void s.runner.leechChoice({ pack, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, choice, sessionId: sessionId.current });
+              setSheet(choice === 'keep' ? undefined : 'done');
+            }}
+          />
+        )}
+        {sheet === 'saved' && <p role="status">{t('rescue.saved')}</p>}
+        {sheet === 'done' && <p role="status">{t('leech.done')}</p>}
         {footer}
         <button
           type="button"
           className="btn btn-primary btn-wide bottom"
           autoFocus
-          onClick={() => {
-            setI(i + 1);
-            void enter(steps, i + 1);
-          }}
+          onClick={next}
         >
           {t('session.next')}
         </button>

@@ -460,6 +460,7 @@ The full placement above (10/20/40 min, transfer-ordered cells, ancestor inferen
 - Offered once at the end of onboarding ("Check my level, about 5 minutes") and any time from Settings → Languages; skippable; never forced.
 - Per study pack, for the skills in `MINI_PLACEMENT.skills` (written production, reading) and only on the **global skill cell**: `ProbeService.runCell(skill, budgetItems = MINI_PLACEMENT.itemsPerSkill)` over the units of the installed slices that have content, ordered by d_eff; first item = the unit whose predicted p is closest to 0.5 at the seed θ; production formats for written production, typed meaning recall for reading; after 2 correct-and-sure answers step up to the next unit at least 4 points harder (d_eff), after an error step down to the next unit at least 4 points easier; stop at the budget or when bracketed (a correct-and-sure unit and a failed unit ≤ 8 points apart).
 - Every answer updates θ with weight 1.0 (`LearnerModel.update`). On a bracket, θ is set to the d_eff of the hardest unit answered correctly and sure. If the learner answers the easiest installed unit wrong, θ stays at the seed and §6.3a applies.
+- *Amended by ADR-0037 (proposed): items are chosen by bisection between the hardest correct-and-sure unit and the easiest miss above it (miss = not correct-and-sure, confirmed once), and when nothing is correct-and-sure after ≥ 2 misses θ := min(θ, easiest miss − 4) instead of staying at the seed. The step rule above reached ≈ 37 % on the simulation target.*
 - Not in the minimal probe: ancestor inference, card seeding, spot checks, cluster cells, transfer probe order, listening and speaking cells. Probe answers never change FSRS fields or mastery (TEST_PLAN §4.1 item 2).
 
 ### 6.5 Starting position and ruler display (F-01, F-23)
@@ -598,7 +599,7 @@ Each block declares `satisfies: FloorSlot[]`.
 Screen sessions use `SESSION_MINUTES` 2/5/15/30/60; audio contexts (`transit-audio`, `walk`, `gym`, `car`, `home` with audio) use `EPISODE_MINUTES` 10/15/20/30/45 and always produce an episode (§12) **[ADR-0003]**.
 | Minutes | Recipe (in order) |
 |---|---|
-| 2 (screen) | VoiceOpener (`OPENER_SEC`: ≤ 5 s unless first session of the day; `VOICE_FIRST`, `WORLD_SCENE`) → due-run of **4–8 items** incl. ≥ 1 production (`OUTPUT`); **time-fit governs**: items are added by `EST_SEC` until the plan is within ±10 % of 120 s, so an all-production queue gets 4–5 items and a recognition queue up to 8 → NaturalFlip ≥ 8 s (`NATURAL_SPEED_MOMENT`) → CultureLine 5–10 s (`CULTURE_TOUCH`). No new units. |
+| 2 (screen) | VoiceOpener (`OPENER_SEC`: ≤ 5 s unless first session of the day; `VOICE_FIRST`, `WORLD_SCENE`) → due-run of **4–8 items** incl. ≥ 1 production (`OUTPUT`); **time-fit governs**: items are added by `EST_SEC` until the plan is within ±10 % of 120 s, so an all-production queue gets 4–5 items and a recognition queue up to 8 → NaturalFlip ≥ 8 s (`NATURAL_SPEED_MOMENT`) → CultureLine 5–10 s (`CULTURE_TOUCH`). No new units (one new unit when nothing is due, ADR-0036). |
 | 5 (screen) | VoiceOpener → warm-up 2–3 easy due items → core retrieval 12–20 (mixed formats, ≤ 2 new) → micro-input ≥ 15 s audio / 50 tokens (`NATURAL_SPEED_MOMENT`) → culture touch → cool-down (failed items once more). Time-fit governs item counts. |
 | 15 (screen) | VoiceOpener → 5 min due (lang X) → 8 min input or output (X or Y by allocator) → culture touch → 2 min cool-down. |
 | 30 (screen) | Two blocks (growth language ~20 min, other ~10 min) or one 30-min deep block (deadline ramp) = §11 template shortened (no fluency block, input 10 min). |
@@ -847,6 +848,7 @@ priority(card, now): number =
   + (overdueDays(card, now) > OVERDUE_GUARANTEE_DAYS ? 0.5 : 0);
 ```
 Effects: `mild` → new budget × 0.5; due queue ordered by priority and cut to the day's review minutes (the rest simply stays due; FSRS state untouched). `severe` → new budget 0, DR −0.03 for newly scheduled intervals (floor 0.80, recorded per event), culture facet C and maintain-language recognition facets moved to the end. Exit after 3 consecutive days with ratio ≤ 1.0. Copy: "Today's plan fits 15 minutes." Never show an overdue count.
+*Amended by ADR-0038 (proposed): under a guard, cards overdue > `OVERDUE_GUARANTEE_DAYS` are ordered first (oldest first), the rest by `priority`, so the 2-day guarantee below holds whenever those cards fit into the cut.*
 Unit tests: ratio thresholds; overdue > 3 d always within the first 2 days' cut; ordering; DR floor; exit rule.
 
 ---

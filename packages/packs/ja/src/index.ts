@@ -7,6 +7,8 @@ export { manifest };
 export const pack: LanguagePack = {
   manifest,
   text: { typography, normalise },
+  // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
+  input: { ime: true, handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
   check: makeChecker(normalise, { partial: 'minor', tag: 'OR' }),
 };
 
@@ -20,4 +22,4 @@ export const seedFiles: Record<string, () => Promise<unknown>> = {
 };
 
 /** Bump whenever the bundled seed content changes (the app then reloads c_* on the device). */
-export const contentVersion = 'seed-2026-12-03.2';
+export const contentVersion = 'seed-2026-12-03.3-audio';

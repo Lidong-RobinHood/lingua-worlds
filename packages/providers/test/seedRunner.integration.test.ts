@@ -17,7 +17,7 @@ const norm = (s: string): NormaliseResult => {
   return { strict, folded: strict.normalize('NFD').replace(/\p{M}/gu, '') };
 };
 const pack: LanguagePack = {
-  manifest: { id: LANG, lang: LANG, bcp47: LANG, displayName: {}, tier: 'pilot', supportLanguages: ['x1'], lexemeEntry: 'read', releaseSlices: [], levels: [], copy: { almost: '…' } },
+  manifest: { id: LANG, lang: LANG, bcp47: LANG, displayName: {}, tier: 'pilot', supportLanguages: ['x1'], lexemeEntry: 'read', releaseSlices: [], levels: [], levelsReceptionOnly: false, frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, written_production: 6 }, skillOffsetOverrides: {} },  copy: { almost: '…' } },
   text: { typography: { display: (s) => s }, normalise: norm },
   check: makeChecker(norm),
 };
@@ -74,5 +74,145 @@ describe('SeedRunner on the ES fixture', () => {
     // the next plan the same day has no new units beyond the cap and nothing due yet besides learning steps
     const again = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
     expect(again.steps.every((s) => !steps.slice(1).some((p) => p.task.unitId === s.task.unitId && s.intro))).toBe(true);
+  });
+
+  it('with floor content the plan carries a §9 screen plan whose floor report is complete (text fallback, no audio)', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(4));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const fdir = resolve(__dirname, '../../packs/es/content/floor');
+    const read = (f: string) => JSON.parse(readFileSync(resolve(fdir, f), 'utf8'));
+    const floor = { scenes: read('scenes.json'), natural: read('natural.json'), culture: read('culture.json') };
+    const p = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'], floor, soundOff: false });
+    expect(p.screen).toBeDefined();
+    const sp = p.screen!;
+    expect(sp.items[0]!.kind).toBe('opener');
+    expect(sp.floor.voiceFirst).toBe('text-fallback');
+    for (const k of ['voiceFirst', 'scene', 'natural', 'culture', 'output'] as const) expect(sp.floor.slots[k]).toBeTruthy();
+    expect(sp.items.filter((i) => i.kind === 'new').length).toBeGreaterThanOrEqual(1);
+    expect(sp.items.filter((i) => i.kind === 'new').length).toBeLessThanOrEqual(2);
+  });
+
+  it('sure + wrong → error-bank row and a re-ask step in a different context (§26.4)', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(5));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    const multi = steps.find((s) => contexts.filter((c) => c.unitIds[0] === s.task.unitId && !c.heldOut).length >= 2)!;
+    t += 20_000;
+    const wrong = await r.submit({ step: multi, pack, profileId: 'p1', sessionId: 's9', profile: 'grow', response: 'zzz', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    expect(wrong.event.misconception).toBe(true);
+    expect(wrong.reask).toBeDefined();
+    expect(wrong.reask!.task.unitId).toBe(multi.task.unitId);
+    expect(wrong.reask!.task.contextId).not.toBe(multi.task.contextId);
+    expect(wrong.reask!.intro).toBeUndefined();
+    const bank = await (await repos.lang(LANG)).listErrorBank('p1');
+    expect(bank).toEqual([expect.objectContaining({ unitId: multi.task.unitId, source: 'review', original: 'zzz', occurrences: 1 })]);
+    t += 20_000;
+    const unsure = await r.submit({ step: wrong.reask!, pack, profileId: 'p1', sessionId: 's9', profile: 'grow', response: 'zzz', confidence: 'unsure', rtMs: 7000, hintsUsed: 0 });
+    expect(unsure.reask).toBeUndefined();
+    expect(await (await repos.lang(LANG)).listErrorBank('p1')).toHaveLength(1);
+  });
+
+  it('§26.1: new grammar gets a pretest and 2 notice items in other contexts; their events never schedule', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(6));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    const g = steps.find((s) => s.intro?.kind === 'grammar')!;
+    expect(g.pretest).toBeDefined();
+    expect(g.pretest!.contextId).not.toBe(g.task.contextId);
+    expect(g.notice).toHaveLength(2);
+    for (const n of g.notice!) {
+      expect(n.contextId).not.toBe(g.task.contextId);
+      expect(n.span[1]).toBeGreaterThan(n.span[0]);
+      expect(n.meaning).not.toBe('');
+    }
+    t += 10_000;
+    const pre = await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: g.pretest!.expected[0]!, confidence: 'sure', rtMs: 5000 });
+    expect(pre).toEqual({ correct: true, collapse: true });
+    t += 1000;
+    await r.notice({ step: g, pack, notice: g.notice![0]!, hit: true, profileId: 'p1', sessionId: 's7', rtMs: 3000 });
+    t += 1000;
+    await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: null, rtMs: 1000 });
+    const repo = await repos.lang(LANG);
+    const ev = await repo.listEvents('p1');
+    expect(ev.map((e) => [e.kind, e.facet, e.evidenceWeight])).toEqual([['pretest', 'W', 0.3], ['exposure', 'R', 0.15], ['pretest', 'W', 0.3]]);
+    expect(await repo.listCards('p1')).toEqual([]);
+  });
+
+  it('§14: second fail in a session offers a rescue once; a saved hook returns a re-test and shows on later tasks; park', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(8));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    const st = steps[0]!;
+    const sub = (resp: string) => {
+      t += 20_000;
+      return r.submit({ step: st, pack, profileId: 'p1', sessionId: 's10', profile: 'grow', response: resp, confidence: 'unsure', rtMs: 7000, hintsUsed: 0 });
+    };
+    expect((await sub('zzz')).rescue).toBeUndefined();
+    expect((await sub('zzz')).rescue).toBe('offer');
+    expect((await sub('zzz')).rescue).toBeUndefined();
+    const repo = await repos.lang(LANG);
+    expect((await repo.getCard('p1', st.task.unitId, st.task.facet))!.lapseRescueOffered).toBe(1);
+    const re = await r.saveHook({ pack, profileId: 'p1', unitId: st.task.unitId, facet: st.task.facet, type: 'own', text: 'my hook', source: 'user', supportLangs: ['en'] });
+    expect(re?.task.unitId).toBe(st.task.unitId);
+    expect(re?.hook).toEqual({ text: 'my hook', hidden: false });
+    expect(await repo.listMnemonics('p1', st.task.unitId)).toEqual([expect.objectContaining({ status: 'mine', type: 'own', source: 'user', hiddenBehindHint: false })]);
+    await r.leechChoice({ pack, profileId: 'p1', unitId: st.task.unitId, facet: st.task.facet, choice: 'park', sessionId: 's10' });
+    const parked = (await repo.getCard('p1', st.task.unitId, st.task.facet))!;
+    expect(parked.status).toBe('parked');
+    expect((await repo.listEvents('p1')).some((e) => e.kind === 'manual')).toBe(true);
+    t += 8 * 86_400_000;
+    await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
+    expect((await repo.getCard('p1', st.task.unitId, st.task.facet))!.status).toBe('active');
+  });
+
+  it('§6.4a mini placement: ≤ 6 probe items per skill, probe events only, no cards; the level moves', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(9));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const manifest = { ...pack.manifest, levels: [{ label: 'A1', cefrApprox: 'A1', d0: 12 }, { label: 'A2', cefrApprox: 'A2', d0: 35 }, { label: 'B1', cefrApprox: 'B1', d0: 53 }] };
+    const before = await r.levels({ profileId: 'p1', lang: LANG, manifest });
+    for (const skill of ['written_production', 'reading'] as const) {
+      let n = 0;
+      for (;;) {
+        const step = await r.probeNext({ profileId: 'p1', lang: LANG, manifest, skill, sessionId: 'pl1', supportLangs: ['en'] });
+        if (!step) break;
+        n++;
+        expect(step.task.facet).toBe(skill === 'reading' ? 'R' : 'W');
+        t += 5000;
+        await r.probeSubmit({ task: step.task, pack, profileId: 'p1', sessionId: 'pl1', response: step.task.expected[0]!, confidence: 'sure', rtMs: 4000 });
+      }
+      expect(n).toBeGreaterThan(0);
+      expect(n).toBeLessThanOrEqual(6);
+    }
+    const repo = await repos.lang(LANG);
+    const ev = await repo.listEvents('p1');
+    expect(ev.every((e) => e.kind === 'probe' && e.rating === undefined && !e.masteryEligible)).toBe(true);
+    expect(await repo.listCards('p1')).toEqual([]);
+    const after = await r.levels({ profileId: 'p1', lang: LANG, manifest });
+    expect(after.written_production.position).toBeGreaterThan(before.written_production.position);
+    expect(after.reading.label).toMatch(/^≈ /);
+  });
+
+  it('Progress v1: rulers with ticks and counters; a fresh session leaves everything "learning", nothing mastered', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(10));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const manifest = { ...pack.manifest, levels: [{ label: 'A2', cefrApprox: 'A2', d0: 35 }, { label: 'A1', cefrApprox: 'A1', d0: 12 }] };
+    const empty = await r.progress({ profileId: 'p1', lang: LANG, manifest });
+    expect(empty.ticks.map((x) => x.label)).toEqual(['≈ A1', '≈ A2']);
+    expect(empty.summary).toEqual({ productive: { mastered: 0, needsRefresh: 0 }, receptive: { mastered: 0, needsRefresh: 0 }, learning: 0, spoken: { selfChecked: 0, verified: 0 } });
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'sp', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const after = await r.progress({ profileId: 'p1', lang: LANG, manifest });
+    expect(after.summary.learning).toBe(new Set(steps.map((s) => s.task.unitId)).size);
+    expect(after.summary.productive.mastered + after.summary.receptive.mastered).toBe(0);
+    expect(after.rulers.reading.label).toMatch(/≈ A1|< /);
   });
 });

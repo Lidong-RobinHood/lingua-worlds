@@ -7,12 +7,15 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 
 const CONTEXTS = ['transit-screen', 'home', 'desk'] as const;
-const MINUTES = [2, 5] as const;
+const MINUTES = [2, 5, 15] as const;
+const SOUND = ['on', 'off'] as const;
 
 interface HomePrefs {
   context: (typeof CONTEXTS)[number];
   minutes: number;
   lang?: string;
+  /** UI_SPEC §3.2: off → text-first session (floor fallback). */
+  sound?: (typeof SOUND)[number];
 }
 
 export function Home() {
@@ -48,7 +51,7 @@ export function Home() {
     setPrefs(p);
     void s.repos.core.putSetting({ profileId: profile.id, key: 'home', value: p, updatedAt: s.clock.now().getTime() });
   };
-  const start = (l: string) => nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${prefs.minutes}&context=${prefs.context}`);
+  const start = (l: string) => nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
   const packName = (l: string) => s.packs.find((p) => p.pack.manifest.lang === l)?.pack.manifest;
 
   return (
@@ -56,6 +59,9 @@ export function Home() {
       title={t('home.greeting')}
       actions={
         <div className="row">
+          <button type="button" className="linkbtn" onClick={() => nav.go('/progress')}>
+            {t('home.progress')}
+          </button>
           <button type="button" className="linkbtn" onClick={() => nav.go('/about')}>
             {t('home.about')}
           </button>
@@ -69,6 +75,7 @@ export function Home() {
       <Pills<(typeof CONTEXTS)[number]> label={t('home.where')} options={CONTEXTS} value={prefs.context} onChange={(context) => save({ ...prefs, context })} render={(c) => t(`home.ctx.${c}`)} />
       <h2>{t('home.time')}</h2>
       <Pills label={t('home.time')} options={MINUTES} value={prefs.minutes} onChange={(minutes) => save({ ...prefs, minutes })} render={(n) => t('home.min', { n })} />
+      <Pills<(typeof SOUND)[number]> label={t('home.sound')} options={SOUND} value={prefs.sound ?? 'on'} onChange={(sound) => save({ ...prefs, sound })} render={(v) => t(`home.sound.${v}`)} />
       {study.length > 1 && (
         <>
           <h2>{t('home.lang')}</h2>

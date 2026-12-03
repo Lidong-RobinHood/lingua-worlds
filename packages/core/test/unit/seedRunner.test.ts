@@ -1,14 +1,14 @@
 // M1 session helpers: content-row mapping, meaning-recall check, onboarding defaults.
 import { describe, expect, it } from 'vitest';
-import { checkGloss, defaultSupportLangs, introOf, newProfile, seedUnitOf } from '../../src';
-import type { ContentUnitRow, PackManifestLite } from '../../src';
+import { checkGloss, defaultSupportLangs, dropLeaked, introOf, newProfile, seedUnitOf } from '../../src';
+import type { ContentUnitRow, PackManifestLite, RecallTask } from '../../src';
 
 const lex: ContentUnitRow = { id: 'xx.lexeme.a', kind: 'lexeme', difficulty: 70, json: { record: { lemma: 'kaba', reading: 'ka-ba', glosses: { en: 'to place an order', de: 'bestellen' }, active: true }, order: 4 } };
 const gram: ContentUnitRow = { id: 'xx.gram.G1', kind: 'grammar', difficulty: 50, json: { record: { form: '~X', meaning: 'only X', glosses: { en: 'only X' }, register: { recognitionOnly: true } }, order: 1 } };
 
 describe('seedUnitOf / introOf', () => {
   it('maps the record fields and the slice order', () => {
-    expect(seedUnitOf(lex)).toEqual({ id: 'xx.lexeme.a', kind: 'lexeme', order: 4, glosses: { en: 'to place an order', de: 'bestellen' }, active: true });
+    expect(seedUnitOf(lex)).toEqual({ id: 'xx.lexeme.a', kind: 'lexeme', order: 4, glosses: { en: 'to place an order', de: 'bestellen' }, active: true, difficulty: 70 });
     expect(seedUnitOf(gram)).toMatchObject({ order: 1, form: '~X', meaning: 'only X', recognitionOnly: true });
   });
   it('shows the gloss in the first support language that has one', () => {
@@ -32,7 +32,7 @@ describe('checkGloss (meaning recall)', () => {
 });
 
 describe('onboarding defaults', () => {
-  const m = (lang: string, support: string[]): PackManifestLite => ({ id: lang, lang, bcp47: lang, displayName: {}, tier: 'full', supportLanguages: support, lexemeEntry: 'read', releaseSlices: [], levels: [], copy: { almost: '' } });
+  const m = (lang: string, support: string[]): PackManifestLite => ({ id: lang, lang, bcp47: lang, displayName: {}, tier: 'full', supportLanguages: support, lexemeEntry: 'read', releaseSlices: [], levels: [], levelsReceptionOnly: false, frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, written_production: 6 }, skillOffsetOverrides: {} },  copy: { almost: '' } });
   it('support languages = repertoire languages every pack supports, strongest first', () => {
     const rep = [
       { lang: 'aa', level: 'B2' as const, source: 'self' as const, acquisition: 'learned' as const },
@@ -46,5 +46,15 @@ describe('onboarding defaults', () => {
     const { profile, langs } = newProfile({ id: 'p1', now: 5, uiLang: 'aa', repertoire: [], supportLangs: ['aa'], packs: [{ manifest: m('xx', ['aa']), role: 'study', selfRatedLevel: 'L2' }, { manifest: m('yy', ['aa']), role: 'trial' }] });
     expect(profile.supportLangs).toEqual(['aa']);
     expect(langs.map((l) => [l.lang, l.role, l.selfRatedLevel ?? null, l.accentStrictness])).toEqual([['xx', 'study', 'L2', 'lenient'], ['yy', 'trial', null, 'lenient']]);
+  });
+});
+
+describe('dropLeaked (§4 leakage)', () => {
+  it('drops a later step whose answer appears in an earlier sentence; keeps other units', () => {
+    const task = (unitId: string, text: string, blank: [number, number]) => ({ task: { unitId, facet: 'W', contextId: unitId, taskType: 'seed-cloze', text, blank, cue: '', cueLang: 'en', situation: '', expected: [text.slice(...blank)], checkWith: 'pack', unreviewed: true } as RecallTask });
+    const a = task('a', 'Le colis arrive demain.', [3, 8]);
+    const b = task('b', 'Il part demain.', [8, 14]);
+    const c = task('c', 'Elle chante bien.', [5, 11]);
+    expect(dropLeaked([a, b, c]).map((s) => s.task.unitId)).toEqual(['a', 'c']);
   });
 });

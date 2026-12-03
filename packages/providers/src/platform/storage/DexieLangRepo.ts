@@ -1,7 +1,7 @@
 // LangRepo on Dexie (DATA_MODEL §3).
 import type Dexie from 'dexie';
 import { LANG_BACKUP_TABLES } from '@lw/core';
-import type { CardRow, ContentContextRow, ContentUnitRow, ContextSeenRow, LangRepo, ReviewEvent } from '@lw/core';
+import type { CardRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ErrorBankRow, LangRepo, MnemonicRow, ReviewEvent } from '@lw/core';
 
 const C_TABLES = ['c_meta', 'c_units', 'c_contexts'] as const;
 
@@ -61,6 +61,18 @@ export class DexieLangRepo implements LangRepo {
   }
   listContextsSeen(profileId: string, unitId: string): Promise<ContextSeenRow[]> {
     return this.db.table<ContextSeenRow>('contextsSeen').where('[profileId+unitId]').equals([profileId, unitId]).toArray();
+  }
+  async putErrorEntry(row: ErrorBankRow): Promise<void> {
+    await this.db.table('errorBank').put(row);
+  }
+  listErrorBank(profileId: string): Promise<ErrorBankRow[]> {
+    return this.db.table<ErrorBankRow>('errorBank').where('[profileId+category]').between([profileId, ''], [profileId, '\uffff']).toArray();
+  }
+  async putMnemonic(row: MnemonicRow): Promise<void> {
+    await this.db.table('mnemonics').put(row);
+  }
+  listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]> {
+    return this.db.table<MnemonicRow>('mnemonics').where('[profileId+unitId]').equals([profileId, unitId]).toArray();
   }
 
   async dumpUserTables(): Promise<Record<string, unknown[]>> {

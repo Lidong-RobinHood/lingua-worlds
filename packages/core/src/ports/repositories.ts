@@ -8,6 +8,8 @@ import type {
   ContentContextRow,
   ContentUnitRow,
   ContextSeenRow,
+  ErrorBankRow,
+  MnemonicRow,
   MetaRow,
   ProfileLangRow,
   ProfileRow,
@@ -67,6 +69,10 @@ export interface LangRepo {
   listEvents(profileId: string): Promise<ReviewEvent[]>;
   putContextSeen(row: ContextSeenRow): Promise<void>;
   listContextsSeen(profileId: string, unitId: string): Promise<ContextSeenRow[]>;
+  putErrorEntry(row: ErrorBankRow): Promise<void>;
+  listErrorBank(profileId: string): Promise<ErrorBankRow[]>;
+  putMnemonic(row: MnemonicRow): Promise<void>;
+  listMnemonics(profileId: string, unitId: string): Promise<MnemonicRow[]>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;
   loadUserTables(tables: Record<string, unknown[]>): Promise<void>;

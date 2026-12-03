@@ -1,0 +1,46 @@
+// ALGORITHMS §26.4 misconception flag (sure + wrong): re-ask 3–5 items later in another context, unseen contexts
+// for the next two scheduled reviews, one error-bank row (source 'review').
+import type { FacetCode } from '../model/enums';
+import type { ReviewEvent } from '../model/events';
+import type { ErrorBankRow, ErrorCategory } from '../model/rows';
+import type { Rng } from '../ports/platform';
+import type { PlanItem } from '../session/SessionBuilder';
+
+export const REASK_AFTER: readonly [number, number] = [3, 5];
+const UNSEEN_REVIEWS = 2;
+const CATEGORIES: ReadonlySet<string> = new Set<ErrorCategory>(['OR', 'PU', 'GR', 'LX', 'RG', 'CD', 'PR', 'TK', 'SP', 'ACC', 'INT']);
+
+export function reaskOffset(rng: Rng): number {
+  const [lo, hi] = REASK_AFTER;
+  return lo + Math.floor(rng.next() * (hi - lo + 1));
+}
+
+/** Inserts the re-ask `offset` items after `current`, but never into the natural/culture tail of the plan. */
+export function insertReask(items: readonly PlanItem[], current: number, offset: number, item: PlanItem): PlanItem[] {
+  let tail = items.findIndex((x, k) => k > current && (x.kind === 'natural' || x.kind === 'culture'));
+  if (tail < 0) tail = items.length;
+  const at = Math.min(current + 1 + offset, tail);
+  return [...items.slice(0, at), item, ...items.slice(at)];
+}
+
+/** True while fewer than two reviews from later sessions followed the unit/facet's latest misconception. */
+export function needsUnseenContext(events: readonly ReviewEvent[], unitId: string, facet: FacetCode): boolean {
+  const voided = new Set(events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
+  const own = events.filter((e) => e.unitId === unitId && e.facet === facet && e.kind === 'review' && !voided.has(e.id)).sort((a, b) => a.ts - b.ts);
+  const lastM = [...own].reverse().find((e) => e.misconception);
+  if (!lastM) return false;
+  return own.filter((e) => e.ts > lastM.ts && e.sessionId !== lastM.sessionId).length < UNSEEN_REVIEWS;
+}
+
+/** One error-bank row per distinct error (same unit, tag and wrong form); repeats raise `occurrences`. */
+export function errorBankEntry(i: { event: ReviewEvent; expected: string; kind: string; explanation: string; existing: readonly ErrorBankRow[]; id: string }): ErrorBankRow | undefined {
+  const e = i.event;
+  if (!e.misconception) return undefined;
+  const original = e.response?.text ?? '';
+  const prefix = e.errorTags?.[0]?.split('-')[0] ?? '';
+  const category = (CATEGORIES.has(prefix) ? prefix : i.kind === 'lexeme' ? 'LX' : 'GR') as ErrorCategory;
+  const tag = e.errorTags?.[0] ?? category;
+  const prev = i.existing.find((r) => r.unitId === e.unitId && r.tag === tag && r.original === original);
+  if (prev) return { ...prev, occurrences: prev.occurrences + 1, lastSeen: e.ts, updatedAt: e.ts };
+  return { id: i.id, profileId: e.profileId, category, tag, unitId: e.unitId, source: 'review', original, corrected: i.expected, explanation: i.explanation, occurrences: 1, firstSeen: e.ts, lastSeen: e.ts, updatedAt: e.ts };
+}

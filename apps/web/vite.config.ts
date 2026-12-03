@@ -38,6 +38,8 @@ export default defineConfig({
         // The spike and the packs folder are separate sites under the same origin.
         navigateFallbackDenylist: [/\/spike\//, /\/packs\//],
         cleanupOutdatedCaches: true,
+        // Seed clips (~40 MB) are not precached; each is cached on first play so it works offline afterwards.
+        runtimeCaching: [{ urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-clips', expiration: { maxEntries: 3000 } } }],
       },
     }),
   ],
