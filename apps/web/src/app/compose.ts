@@ -1,6 +1,6 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { BackupService, SchedulerService, SeedRunner, MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM } from '@lw/core';
-import type { ClipPlayer, Clock, FilePort, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
+import type { ClipPlayer, Clock, FloorContent, FilePort, Rng, Sha256Hex, StoragePersistence } from '@lw/core';
 import type { DexieRepos } from '@lw/providers';
 import * as es from '@lw/pack-es';
 import * as fr from '@lw/pack-fr';
@@ -11,16 +11,22 @@ import type { PackEntry, Services } from '../state/services';
 
 const PACK_MODULES = [ja, fr, es];
 
-function packEntry(mod: typeof ja): PackEntry {
+function packEntry(mod: typeof ja, clips: ClipPlayer): PackEntry {
+  const get = async (path: string) => {
+    const m = (await mod.seedFiles[path]!()) as { default?: unknown[] } | unknown[];
+    return (Array.isArray(m) ? m : (m.default ?? [])) as unknown[];
+  };
   return {
     pack: mod.pack,
     contentVersion: mod.contentVersion,
     async loadContent() {
-      const get = async (path: string) => {
-        const m = (await mod.seedFiles[path]!()) as { default?: unknown[] } | unknown[];
-        return (Array.isArray(m) ? m : (m.default ?? [])) as unknown[];
-      };
       return { units: await get('seed/units.json'), contexts: await get('seed/contexts.json') };
+    },
+    async loadFloor() {
+      const lang = mod.pack.manifest.lang;
+      const keep = <T extends { audio?: { clipHash: string } }>(xs: T[]): T[] => xs.map(({ audio, ...rest }) => (audio && clips.has(lang, audio.clipHash) ? { ...rest, audio } : rest) as T);
+      const [scenes, natural, culture] = await Promise.all([get('floor/scenes.json'), get('floor/natural.json'), get('floor/culture.json')]);
+      return { scenes: keep(scenes as FloorContent['scenes']), natural: keep(natural as FloorContent['natural']), culture: keep(culture as FloorContent['culture']) };
     },
   };
 }
@@ -53,7 +59,7 @@ export function compose(p: PlatformDeps): Services {
     persistence: p.persistence,
     runner: new SeedRunner(p.repos, sched, p.clock, p.rng),
     backup: new BackupService(p.repos, sched, p.sha, p.clock, __APP_VERSION__),
-    packs: PACK_MODULES.map(packEntry),
+    packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
     catalogs: CATALOGS,
     uiLangs: UI_LANGS,
     deviceUiLangs: p.deviceUiLangs,

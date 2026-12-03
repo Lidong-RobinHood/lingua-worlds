@@ -40,6 +40,10 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
   await page.getByRole('button', { name: 'desk' }).click();
   await page.getByRole('button', { name: '5 min' }).click();
   await page.getByRole('button', { name: /Start/ }).click();
+  // §9 floor: the session opens with a TL scene (text first: the ES pilot has no audio)
+  await page.getByTestId('floor-opener').waitFor();
+  await axe(page);
+  await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Got it' }).waitFor();
   await axe(page);
   await page.getByRole('button', { name: 'Got it' }).click();
@@ -47,21 +51,23 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
   await expect(page.getByRole('button', { name: 'Check · not sure' })).toBeVisible();
   await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
   await axe(page);
-  const { items, sawIntro } = await runSession(page, 'es');
+  const { items, sawIntro, floor } = await runSession(page, 'es');
   expect(sawIntro).toBe(true);
+  expect(floor).toEqual(expect.arrayContaining(['natural', 'culture']));
   expect(items).toBeGreaterThan(1);
   await expect(page.getByText(new RegExp(`${items} retrievals`))).toBeVisible();
   await axe(page);
   const events = (await dump(page, 'lingua-worlds:lang-es', 'reviewLog')) as { kind: string; overridden?: boolean }[];
   expect(events.filter((e) => e.kind === 'review').length).toBeGreaterThanOrEqual(items);
   expect(events.some((e) => e.kind === 'void')).toBe(true);
-  const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as { completed: boolean; langs: string[] }[];
+  const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as { completed: boolean; langs: string[]; floor?: { slots: Record<string, string> } }[];
   expect(sessions).toEqual([expect.objectContaining({ completed: true, langs: ['es'] })]);
+  expect(Object.keys(sessions[0]!.floor!.slots).sort()).toEqual(['culture', 'natural', 'output', 'scene', 'voiceFirst']);
 });
 
 test('E10: export → delete all data → import gives the same cards and events', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: '2 min' }).click();
+  await page.getByRole('button', { name: '5 min' }).click();
   await page.getByRole('button', { name: /Start/ }).click();
   await runSession(page, 'es');
   await page.getByRole('button', { name: 'Done' }).click();

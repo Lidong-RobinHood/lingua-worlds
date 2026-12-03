@@ -29,7 +29,10 @@ import {
   type AnswerInput,
   type RecallTask,
   type SeedUnit,
+  type SessionStep,
 } from './SeedSession';
+export type { SessionStep } from './SeedSession';
+import { buildScreenPlan, type FloorContent, type SessionPlan } from './SessionBuilder';
 
 /** Content unit row → the M1 engine view. */
 export function seedUnitOf(row: ContentUnitRow): SeedUnit {
@@ -77,11 +80,6 @@ export function checkGloss(response: string, alternatives: string[]): CheckResul
   return { correct: false, partial: null, errorTags: [] };
 }
 
-export interface SessionStep {
-  task: RecallTask;
-  /** Present when the unit is new: show the intro, then create its cards on the first submit. */
-  intro?: SeedUnit;
-}
 
 export interface SubmitResult {
   check: CheckResult;
@@ -183,7 +181,7 @@ export class SeedRunner {
   }
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; soundOff?: boolean }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -223,7 +221,39 @@ export class SeedRunner {
       const t = await this.taskFor(tc, u, entryFacet(u));
       if (t) steps.push({ task: nearestIds.has(u.id) ? { ...t, nearest: true } : t, intro: u });
     }
-    return { steps: dropLeaked(steps), estSec: plan.estSec, explicitConfidence: await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]) };
+    const kept = dropLeaked(steps);
+    const explicitConfidence = await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]);
+    if (!args.floor || kept.length === 0) return { steps: kept, estSec: plan.estSec, explicitConfidence };
+    // §9: screen plan with the immersion floor; reading position = θ_reading − reading offset (§9.1 coverage labels)
+    const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
+    const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
+    const screen = buildScreenPlan({
+      minutes: args.minutes,
+      reviews: kept.filter((x) => !x.intro),
+      newSteps: kept.filter((x) => x.intro),
+      floor: args.floor,
+      soundOff: args.soundOff ?? false,
+      firstOfDay,
+      readingPosition,
+      rng: this.rng.fork('screen'),
+    });
+    const inPlan = screen.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
+    return { steps: inPlan, estSec: screen.items.reduce((a, x) => a + x.seconds, 0), explicitConfidence, screen };
+  }
+
+  private readingPosition(manifest: PackManifestLite, units: SeedUnit[], events: ReviewEvent[], selfRated: string | undefined): number {
+    const byId = new Map(units.map((u) => [u.id, u]));
+    const model = buildLearnerModel({
+      params: manifest.frontier,
+      d0: levelSeed(manifest.levels, selfRated),
+      receptionOnly: manifest.levelsReceptionOnly,
+      events,
+      unitOf: (id) => {
+        const u = byId.get(id);
+        return u ? { id, difficulty: u.difficulty ?? 0, ...(u.clusterId ? { clusterId: u.clusterId } : {}) } : undefined;
+      },
+    });
+    return model.theta('skill:reading') - (manifest.frontier.skillOffsets.reading ?? 0);
   }
 
   private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode): Promise<RecallTask | undefined> {

@@ -1,15 +1,19 @@
-// UI_SPEC §3.3 session runner (M1): due reviews, then new units with a one-screen intro; feedback; session end.
+// UI_SPEC §3.3 session runner: the §9 screen plan (opener → reviews/new → natural moment → culture, echo when needed);
+// new units get a one-screen intro; feedback; session end with the floor report.
 import { useEffect, useRef, useState } from 'react';
 import { introOf, uuidv7 } from '@lw/core';
-import type { ContentUnitRow, PickerContext, SessionStep, SubmitResult } from '@lw/core';
+import type { ContentUnitRow, FloorReport, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
+import { FloorCard } from './FloorCards';
 import { RecallCard, Sentence } from './RecallCard';
 
-type Phase = 'loading' | 'intro' | 'ask' | 'feedback' | 'end' | 'empty';
+type Phase = 'loading' | 'floor' | 'intro' | 'ask' | 'feedback' | 'end' | 'empty';
+
+const stepOf = (x: PlanItem | undefined): SessionStep | undefined => (x && (x.kind === 'review' || x.kind === 'new') ? x.step : undefined);
 const DAY = 86_400_000;
 
 export function SessionRunner({ id, query }: { id: string; query: Record<string, string> }) {
@@ -23,7 +27,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
   const startedAt = useRef(s.clock.now().getTime());
-  const [steps, setSteps] = useState<SessionStep[]>([]);
+  const [items, setItems] = useState<PlanItem[]>([]);
+  const [floorReport, setFloorReport] = useState<FloorReport | undefined>();
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
@@ -42,24 +47,34 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (!profile || !pl || !entry) return;
     let live = true;
     const calibrationLangs = langs.filter((l) => l.role === 'study').map((l) => l.lang);
-    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest }).then((p) => {
+    const soundOff = query.sound === 'off';
+    void (async () => {
+      const floor = await entry.loadFloor();
+      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff });
       if (!live) return;
       setExplicit(p.explicitConfidence);
-      setSteps(p.steps);
+      const list: PlanItem[] = p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
+      setFloorReport(p.screen?.floor);
+      setItems(list);
       setI(0);
-      void enter(p.steps, 0);
-    });
+      void enter(list, 0);
+    })();
     return () => {
       live = false;
     };
   }, [profile?.id, pl?.lang, sessionId.current]);
 
-  async function enter(list: SessionStep[], idx: number) {
-    const st = list[idx];
+  async function enter(list: PlanItem[], idx: number) {
+    const item = list[idx];
     setResult(undefined);
     setOverridden(false);
-    if (!st) {
+    if (!item) {
       setPhase(list.length ? 'end' : 'empty');
+      return;
+    }
+    const st = stepOf(item);
+    if (!st) {
+      setPhase('floor');
       return;
     }
     if (st.intro) {
@@ -87,17 +102,24 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       mode: 'screen',
       langs: [lang],
       explicitLang: lang,
-      soundOff: true,
+      soundOff: query.sound === 'off',
+      ...(floorReport ? { floor: floorReport } : {}),
       blocks: [{ id: 'recall', kind: 'recall', lang, minutes, items: stats.retrievals }],
       explanation: [],
       completed: true,
       endedEarly: false,
     });
-  }, [phase, profile, s, lang, minutes, query.context, stats.retrievals]);
+  }, [phase, profile, s, lang, minutes, query.context, query.sound, stats.retrievals, floorReport]);
 
   if (!profile || !entry || !pl) return null;
   const pack = entry.pack;
-  const step = steps[i];
+  const item = items[i];
+  const step = stepOf(item);
+  const next = () => {
+    s.clips.stop();
+    setI(i + 1);
+    void enter(items, i + 1);
+  };
   const close = { label: t('session.close'), onClick: () => nav.go('/') };
 
   async function submit(answer: string, confidence: 'sure' | 'unsure') {
@@ -130,7 +152,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     setOverridden(true);
   }
 
-  const progress = steps.length ? t('session.progress', { i: Math.min(i + 1, steps.length), n: steps.length }) : '';
+  const progress = items.length ? t('session.progress', { i: Math.min(i + 1, items.length), n: items.length }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
   if (phase === 'loading') return <Screen title={t('common.loading')} back={close}>{null}</Screen>;
@@ -150,6 +172,14 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <button type="button" className="btn btn-primary btn-wide" onClick={() => nav.go('/')}>
           {t('common.done')}
         </button>
+      </Screen>
+    );
+
+  if (phase === 'floor' && item)
+    return (
+      <Screen title={progress} back={close}>
+        <FloorCard key={i} item={item} pack={pack} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} />
+        <p className="muted small">{t('common.unreviewed')}</p>
       </Screen>
     );
 
@@ -227,11 +257,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
           type="button"
           className="btn btn-primary btn-wide bottom"
           autoFocus
-          onClick={() => {
-            s.clips.stop();
-            setI(i + 1);
-            void enter(steps, i + 1);
-          }}
+          onClick={next}
         >
           {t('session.next')}
         </button>

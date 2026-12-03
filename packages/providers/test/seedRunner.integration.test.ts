@@ -75,4 +75,21 @@ describe('SeedRunner on the ES fixture', () => {
     const again = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
     expect(again.steps.every((s) => !steps.slice(1).some((p) => p.task.unitId === s.task.unitId && s.intro))).toBe(true);
   });
+
+  it('with floor content the plan carries a §9 screen plan whose floor report is complete (text fallback, no audio)', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(4));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const fdir = resolve(__dirname, '../../packs/es/content/floor');
+    const read = (f: string) => JSON.parse(readFileSync(resolve(fdir, f), 'utf8'));
+    const floor = { scenes: read('scenes.json'), natural: read('natural.json'), culture: read('culture.json') };
+    const p = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'], floor, soundOff: false });
+    expect(p.screen).toBeDefined();
+    const sp = p.screen!;
+    expect(sp.items[0]!.kind).toBe('opener');
+    expect(sp.floor.voiceFirst).toBe('text-fallback');
+    for (const k of ['voiceFirst', 'scene', 'natural', 'culture', 'output'] as const) expect(sp.floor.slots[k]).toBeTruthy();
+    expect(sp.items.filter((i) => i.kind === 'new').length).toBeGreaterThanOrEqual(1);
+    expect(sp.items.filter((i) => i.kind === 'new').length).toBeLessThanOrEqual(2);
+  });
 });

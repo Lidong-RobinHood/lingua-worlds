@@ -85,7 +85,8 @@ export async function correctAnswer(page: Page, lang: string): Promise<string> {
 }
 
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string): Promise<{ items: number; sawIntro: boolean }> {
+export async function runSession(page: Page, lang: string): Promise<{ items: number; sawIntro: boolean; floor: string[] }> {
+  const floor: string[] = [];
   let items = 0;
   let sawIntro = false;
   for (let guard = 0; guard < 80; guard++) {
@@ -95,6 +96,21 @@ export async function runSession(page: Page, lang: string): Promise<{ items: num
       sawIntro = true;
       await gotIt.click();
       continue;
+    }
+    const echo = page.getByTestId('floor-echo');
+    if (await echo.isVisible()) {
+      await page.getByLabel('Type this line').fill((await echo.getAttribute('data-text')) ?? '');
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
+      await page.getByRole('button', { name: 'Continue' }).click();
+      floor.push('echo');
+      continue;
+    }
+    for (const k of ['opener', 'natural', 'culture'] as const) {
+      if (await page.getByTestId(`floor-${k}`).isVisible()) {
+        floor.push(k);
+        await page.getByRole('button', { name: 'Continue' }).click();
+        break;
+      }
     }
     const recall = page.getByTestId('recall');
     if (await recall.isVisible()) {
@@ -114,5 +130,5 @@ export async function runSession(page: Page, lang: string): Promise<{ items: num
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro };
+  return { items, sawIntro, floor };
 }

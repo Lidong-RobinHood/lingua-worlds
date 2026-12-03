@@ -230,3 +230,9 @@ export function voidEvent(original: ReviewEvent, clock: Clock, rng: Rng): Review
     voidsEventId: original.id,
   };
 }
+
+export interface SessionStep {
+  task: RecallTask;
+  /** Present when the unit is new: show the intro, then create its cards on the first submit. */
+  intro?: SeedUnit;
+}

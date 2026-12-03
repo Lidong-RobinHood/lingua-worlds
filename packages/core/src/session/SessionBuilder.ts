@@ -4,7 +4,7 @@ import { EST_SEC, FLOOR_EST_SEC, NATURAL_MOMENT_MIN, OPENER_SEC } from '../confi
 import type { FacetCode } from '../model/enums';
 import type { FloorReport, FloorSlot } from '../model/rows';
 import type { Rng } from '../ports/platform';
-import type { SessionStep } from './SeedRunner';
+import type { SessionStep } from './SeedSession';
 
 export interface FloorAudio {
   clipHash: string;

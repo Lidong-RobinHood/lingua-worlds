@@ -1,0 +1,142 @@
+// ALGORITHMS §9 immersion-floor screens: opener (TL voice first), natural-speed moment, culture touch, echo output.
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import type { CheckMode, ClipPlayer, LanguagePack, PlanItem } from '@lw/core';
+import { useI18n } from '../../state/i18n';
+
+type Glossed = { text: string; gloss: Record<string, string>; audio?: { clipHash: string } };
+
+function Meaning({ item, support }: { item: Glossed; support: string[] }) {
+  const { t } = useI18n();
+  const lang = support.find((l) => item.gloss[l]) ?? Object.keys(item.gloss)[0];
+  if (!lang) return null;
+  return (
+    <details>
+      <summary>{t('floor.meaning')}</summary>
+      <p lang={lang}>{item.gloss[lang]}</p>
+    </details>
+  );
+}
+
+/** Voice first: the TL text stays hidden until the clips were played (or the learner asks for it). */
+function Listenable({ pack, clips, items, textFirst, support }: { pack: LanguagePack; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[] }) {
+  const { t } = useI18n();
+  const lang = pack.manifest.lang;
+  const playable = items.filter((x) => x.audio && clips.has(lang, x.audio.clipHash));
+  const [shown, setShown] = useState(textFirst || playable.length === 0);
+  const playing = useRef(false);
+  useEffect(() => () => clips.stop(), [clips]);
+  async function playAll() {
+    if (playing.current) return;
+    playing.current = true;
+    try {
+      for (const x of playable) if (!(await clips.play(lang, x.audio!.clipHash))) break;
+    } finally {
+      playing.current = false;
+      setShown(true);
+    }
+  }
+  return (
+    <div className="stack">
+      {playable.length > 0 && (
+        <button type="button" className="btn" data-testid="floor-listen" onClick={() => void playAll()}>
+          ▶ {t('session.listen')}
+        </button>
+      )}
+      {shown ? (
+        items.map((x, k) => (
+          <div key={k} className="stack">
+            <p className="tl" lang={pack.manifest.bcp47}>
+              {pack.text.typography.display(x.text)}
+            </p>
+            <Meaning item={x} support={support} />
+          </div>
+        ))
+      ) : (
+        <button type="button" className="linkbtn" onClick={() => setShown(true)}>
+          {t('floor.showText')}
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function FloorCard({ item, pack, clips, support, mode, onDone }: { item: PlanItem; pack: LanguagePack; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void }) {
+  const { t } = useI18n();
+  const cont = (
+    <button type="button" className="btn btn-primary btn-wide bottom" onClick={onDone}>
+      {t('common.continue')}
+    </button>
+  );
+  if (item.kind === 'opener')
+    return (
+      <div className="stack" data-testid="floor-opener">
+        <span className="badge">{t('floor.scene')}</span>
+        <Listenable pack={pack} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} />
+        {cont}
+      </div>
+    );
+  if (item.kind === 'natural')
+    return (
+      <div className="stack" data-testid="floor-natural">
+        <span className="badge">{t('floor.natural')}</span>
+        {item.items[0]?.situation && <p className="muted">{t('session.situation', { s: item.items[0].situation })}</p>}
+        <Listenable pack={pack} clips={clips} items={item.items} textFirst={item.textFirst} support={support} />
+        {cont}
+      </div>
+    );
+  if (item.kind === 'culture')
+    return (
+      <div className="stack" data-testid="floor-culture">
+        <span className="badge">{t('floor.culture')}</span>
+        <Listenable pack={pack} clips={clips} items={[item.item]} textFirst support={support} />
+        {item.item.note && <p className="muted">{item.item.note}</p>}
+        {cont}
+      </div>
+    );
+  if (item.kind === 'echo') return <Echo text={item.line.text} pack={pack} mode={mode} onDone={onDone} />;
+  return null;
+}
+
+/** §9 output fallback: copy-type a TL line; checked with the pack's normaliser (no FSRS evidence). */
+function Echo({ text, pack, mode, onDone }: { text: string; pack: LanguagePack; mode: CheckMode; onDone(): void }) {
+  const { t } = useI18n();
+  const [value, setValue] = useState('');
+  const [state, setState] = useState<'ask' | 'ok' | 'almost'>('ask');
+  const check = () => {
+    if (!value.trim()) return;
+    const r = pack.check.check(value, { forms: [text], unitId: '', facet: 'W' }, { mode });
+    setState(r.correct ? 'ok' : 'almost');
+  };
+  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      check();
+    }
+  };
+  return (
+    <div className="stack" data-testid="floor-echo" data-text={text}>
+      <span className="badge">{t('floor.echo')}</span>
+      <p className="tl" lang={pack.manifest.bcp47}>
+        {pack.text.typography.display(text)}
+      </p>
+      <label htmlFor="echo">{t('floor.echoPrompt')}</label>
+      <input id="echo" type="text" lang={pack.manifest.bcp47} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKey} autoFocus />
+      {state === 'ask' && (
+        <button type="button" className="btn btn-primary btn-wide" onClick={check} disabled={!value.trim()}>
+          {t('floor.check')}
+        </button>
+      )}
+      {state !== 'ask' && (
+        <p aria-live="polite" className={state === 'ok' ? 'ok' : 'retry'}>
+          <strong>{state === 'ok' ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
+        </p>
+      )}
+      {state !== 'ask' && (
+        <button type="button" className="btn btn-primary btn-wide bottom" onClick={onDone}>
+          {t('common.continue')}
+        </button>
+      )}
+    </div>
+  );
+}
