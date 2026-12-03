@@ -177,6 +177,8 @@ test('M6 ES culture shelf: the session culture line is on the shelf, re-readable
 /** Marks every ES seed unit as met (cards) so the practice mock has enough material without running many sessions. */
 async function seedMet(page: Page): Promise<string> {
   const profileId = ((await dump(page, 'lingua-worlds:core', 'profiles')) as { id: string }[])[0]!.id;
+  // the pack's content is installed asynchronously after onboarding: wait for it before marking units as met
+  await expect.poll(async () => ((await dump(page, `lingua-worlds:lang-${LANG}`, 'c_units')) as unknown[]).length, { timeout: 15_000 }).toBeGreaterThan(0);
   const units = (await dump(page, `lingua-worlds:lang-${LANG}`, 'c_units')) as { id: string }[];
   const now = Date.now();
   await put(page, `lingua-worlds:lang-${LANG}`, 'cards', units.map((u) => ({ profileId, unitId: u.id, facet: 'R', status: 'active', state: 2, due: now + 5 * 86_400_000, stability: 5, difficulty: 5, elapsedDays: 1, scheduledDays: 5, reps: 2, lapses: 0, learningSteps: 0, lastReview: now - 86_400_000, schedulerVersion: 'e2e', paramsGroup: 'default', lapseRescueOffered: 0, updatedAt: now })));
