@@ -67,7 +67,7 @@ export interface PlatformDeps {
   /** Reward sounds (ADR-0048; WebAudio, off by default). */
   sfx: Sfx;
   /** Device voice for words without a pack clip (ARCHITECTURE §3.3 BrowserTTS; local voices only). */
-  tts?: TTS;
+  tts?: Pick<TTS, 'listVoices' | 'speak'>;
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ChapterState, PackStoryChapter, PackStorySeason, StoryLine, StoryText } from '@lw/core';
 import { TapLine } from '../reader/TapWords';
 import { useWordLookup, type WordLookup } from '../reader/useWordLookup';
-import { WordSheet } from '../reader/WordSheet';
+import { WordSheet } from '../reader/WordSheetLazy';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';

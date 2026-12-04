@@ -22,6 +22,6 @@ describe('ja tap-lookup over the seed lexicon', () => {
   });
   it('reading aids come from build-time tokens only (ADR-0052): a word without a token reading gets none', () => {
     expect(pack.readingAids?.defaultMode).toBe('auto-known');
-    expect(pack.readingAids?.annotate({ text: '納期', start: 0, end: 2 })).toBeUndefined();
+    expect(pack.readingAids?.annotate({ text: '納期' })).toBeUndefined();
   });
 });

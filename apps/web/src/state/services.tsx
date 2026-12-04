@@ -66,7 +66,7 @@ export interface Services {
   /** Reward sounds (ADR-0048): correct / not quite / complete / tap; silent unless Appearance → Sounds is on. */
   sfx: Sfx;
   /** Device voice for a word without a pack clip (word sheet, ADR-0052); local voices only, absent where there is none. */
-  tts?: TTS;
+  tts?: Pick<TTS, 'listVoices' | 'speak'>;
 }
 
 export const ServicesContext = createContext<Services | null>(null);

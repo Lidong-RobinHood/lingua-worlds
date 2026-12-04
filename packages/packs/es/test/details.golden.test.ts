@@ -31,7 +31,7 @@ describe('es word details (golden)', () => {
         verbs++;
         const r = d.describe({ surface: form, headword: e.h, pos: 'v' });
         expect((r.facts?.length ?? 0) + (r.parts?.length ?? 0), form).toBeGreaterThan(0);
-        if (r.parts || !r.facts![0]!.en.startsWith('a form of')) explained++;
+        if (r.parts || !r.facts?.[0]?.en?.startsWith('a form of')) explained++;
       }
     expect(verbs).toBeGreaterThan(60);
     expect(explained / verbs).toBeGreaterThan(0.9);

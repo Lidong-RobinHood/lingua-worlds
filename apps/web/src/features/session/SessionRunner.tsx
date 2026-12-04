@@ -16,7 +16,7 @@ import { FloorCard } from './FloorCards';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { useWordLookup } from '../reader/useWordLookup';
-import { WordSheet } from '../reader/WordSheet';
+import { WordSheet } from '../reader/WordSheetLazy';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { countAnswer, emptyStats } from './sessionStats';
 import { mascotMood, nextMoodState, startMood } from './mascotMood';

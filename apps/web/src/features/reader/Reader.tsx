@@ -12,7 +12,7 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { WordButton } from './TapWords';
 import { useWordLookup } from './useWordLookup';
-import { WordSheet } from './WordSheet';
+import { WordSheet } from './WordSheetLazy';
 import { CoverageBadge, sourceKey, textHref, useCoverage, useGlossLang, useReaderLang, useReaderTexts } from './shared';
 
 const SIZES = ['S', 'M', 'L', 'XL'] as const;
