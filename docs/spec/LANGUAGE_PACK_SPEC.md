@@ -366,6 +366,20 @@ Instances: ja `scriptAids` = kana tracks + kanji tracks (`full` for non-hanzi re
 - `inlineCultureNotes`: dialogue lines may carry `cultureNoteIds` (anchored notes shown as a small marker on that line; satisfies CULTURE_TOUCH).
 - Perception task "tap the words you heard" (`format: 'choice'`, `perception: true`): the learner hears a sentence and taps the words that occurred from a grid whose distractors are near-misses (minimal-pair neighbours, homophones, reduced vs full forms) generated from the pack phonology/register tables. Evidence goes to facet L at choice weight; never mastery-eligible (ALGORITHMS §8.1).
 
+### 3.17c Memory hooks, session themes and media corner (optional capabilities `hooks`, `themes`; ADR-0053 Proposed)
+```ts
+hooks?:  { load(): Promise<PackHook[]> };   // content/hooks/hooks.json, loaded on demand
+themes?: { load(): Promise<PackThemes> };   // content/hooks/themes.json ({ themes, media }), loaded on demand
+interface PackHook { id: string; unitId: string; kind: 'mnemonic' | 'media' | 'culture' | 'contrast' | 'scene';
+  text: Record<string, string>; tl?: string; work?: { title: string; medium: string; year?: number };
+  factCheck?: 'not-rechecked'; pd?: string; review: 'unreviewed' | 'approved' }
+```
+- **Hooks** are 1–2 short teaching notes per unit, in every support language: a mnemonic (sound-alike, component story, etymology), a media anchor (a named, widely known work in which learners have met the item), a culture anchor (a custom or set phrase), a contrast (a common confusion pair) or a tiny vivid scene. They are **not evidence**: shown on the new-item card, after a miss or an "almost", and in the Library unit page — never while a recall, pretest, notice or clean-run answer is open (core `hookMoment`; honest mastery, ALGORITHMS §8). Mnemonic and scene hooks also feed the §14 lapse-rescue suggestions when a pack has no `memoryAids.mnemonicPool` (`poolFromHooks`).
+- **Themes** ("scene of the day", ALGORITHMS §9.7) name one floor scene and one floor culture item of the pack, a TL title, a one-line through-line and a playful framing of the copy-typed output, optionally a media tip and a callback to one of the pack's own retellings or story chapters.
+- **Media corner**: tips `{ id, medium, title, level, note }` — a work to watch, read or listen to next, with a level label of the pack's framework. No links, no automatic outbound call (golden rule 9).
+- **Copyright boundary (binding, pipeline blockers):** works, people and media are named and described in our own words; nothing longer than a short title is quoted (`long-quote`: more than 6 words or 14 CJK characters inside quotation marks, unless the hook records a public-domain basis in `pd`); no links (`link`); no dialogue, lyrics, images, logos or audio. Facts from general knowledge carry `factCheck: 'not-rechecked'` and the UI says so. All content ships "AI-drafted, unreviewed" with `content/hooks/PROVENANCE.md` (own content, PRIVACY_AND_LICENSES §5.3).
+- Authoring: `tools/content-pipeline/generated/<pack>/hooks.json` → `pnpm content:hooks <pack>` (schema, QC, assembly). `pnpm check:packs <id>` checks shipped hooks and themes in both tiers.
+
 ### 3.18 Exam frameworks and placement
 ```ts
 export interface ExamMapping { framework: string; receptionOnly?: boolean /* e.g. JLPT */; levels: { code: string; d: [number, number]; cefrApprox: string[] /* official range, e.g. N2 ['B1','B2'] */; confidence: 'official'|'approximate'|'informal' }[]; mockTaskIds: string[] }
@@ -499,6 +513,8 @@ Every row is a generic capability. "ES proof" = the acceptance check that must p
 | Branching audio story **[P]** | season chapter with choice points | same | same — headset `next/previous` selects an ES branch, screen off, after the choice cue |
 | Word blending (ALGORITHMS §25) **[P]** | en/de/zh article → ja words | en/de article → fr words | en/de/fr article → es words — blended words logged as exposure only |
 | Inline culture notes | anchored to dialogue lines | same | same — a note on an ES dialogue line satisfies CULTURE_TOUCH |
+| Memory hooks (§3.17c, ADR-0053 Proposed) | 54 hooks on 40 seed units (kanji stories, keigo contrasts, set phrases) | 65 hooks on 42 seed units (false friends, liaison, register) | 82 hooks on 68 seed units — an ES grammar point and an ES word show their hooks in the Library, on the new-item card and after a miss, never beside an open recall (e2e `hooks.spec.ts`) |
+| Session themes and media corner (§3.17c, ALGORITHMS §9.7) | 9 themes, 8 media tips (N4–N2) | 9 themes, 7 media tips (B1–B2) | 9 themes, 6 media tips (A1–B1) — the first ES session of the day opens with the theme scene; the property test keeps every floor rule with a theme |
 | Content ceiling (§9.4) | ≈ N1 grammar, vocabulary to rank 10,000 | ≈ B2 now; C1 after the French C1 authoring pass | ≈ B1 (pilot slice A1–B1; B2 skeleton only) — shown honestly in pack settings |
 | Trial role (ADR-0029) | — | — | a profile that did not pick ES never sees it; "Try it" adds it as `trial`, which never enters the plan — E2E E16 |
 

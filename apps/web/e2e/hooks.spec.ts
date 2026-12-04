@@ -1,0 +1,158 @@
+// LANGUAGE_PACK_SPEC §3.17c, ALGORITHMS §9.7 (ADR-0053 Proposed), ES proof (golden rule 2): memory hooks show in the
+// Library, on the new-item card and after a miss — never while a recall is open; the first session of the day opens
+// with the theme of the day; the media corner names a work without a link; no request leaves the origin; axe clean.
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { correctAnswer, onboard, trackForeignRequests, typeAnswer } from './helpers';
+
+const LANG = 'es';
+
+async function axe(page: Page, where: string) {
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity));
+  const r = await new AxeBuilder({ page }).analyze();
+  expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.help}`), where).toEqual([]);
+}
+
+test('memory hooks in the Library (ES): a grammar point and a word show their hooks, labelled, without links', async ({ page }) => {
+  const foreign = trackForeignRequests(page);
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
+  await page.goto(`./#/library/${LANG}/grammar/${encodeURIComponent('es.gram.ES033')}`);
+  const detail = page.getByTestId('lib-grammar-detail');
+  await expect(detail).toBeVisible();
+  const notes = detail.getByTestId('hook-notes');
+  await expect(notes).toBeVisible();
+  await expect(notes).toContainText('estar');
+  await expect(notes).toContainText('AI-drafted, unreviewed');
+  await expect(notes.locator('a')).toHaveCount(0);
+  await expect(notes.locator('[data-kind]')).toHaveCount(2);
+  for (const mode of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: mode });
+    await expect(page.locator('html')).toHaveAttribute('data-mode', mode);
+    await axe(page, `library hooks ${mode}`);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+
+  await page.goto(`./#/library/${LANG}/word/${encodeURIComponent('es.lexeme.casa')}`);
+  const word = page.getByTestId('lib-word-detail');
+  await expect(word.getByTestId('hook-notes')).toContainText('Casablanca');
+  // a general-knowledge fact is labelled as not re-checked
+  await expect(word.getByTestId('hook-notes')).toContainText('Fact not re-checked');
+  expect(foreign).toEqual([]);
+});
+
+test('session (ES): theme of the day on the opener, hooks on the new-item card and after a miss, never beside an open recall', async ({ page }) => {
+  test.setTimeout(180_000);
+  const foreign = trackForeignRequests(page);
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
+  await page.getByRole('button', { name: '5 min', exact: true }).click();
+  await page.getByRole('button', { name: /Start/ }).click();
+
+  // first session of the day: the theme's scene opens the session and its note sits under it
+  const opener = page.getByTestId('floor-opener');
+  await opener.waitFor();
+  const theme = opener.getByTestId('theme-note');
+  await expect(theme).toBeVisible();
+  await expect(theme).toContainText('Scene of the day');
+  await expect(theme.locator('[lang="es-ES"]')).toBeVisible();
+  await axe(page, 'opener with theme');
+  await opener.getByRole('button', { name: 'Continue' }).click();
+
+  let introHooks = 0;
+  let missHooks = 0;
+  let asked = 0;
+  let media = 0;
+  let themedEcho = 0;
+  for (let guard = 0; guard < 160; guard++) {
+    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
+    const gotIt = page.getByRole('button', { name: 'Got it' });
+    if (await gotIt.isVisible()) {
+      if (await page.getByTestId('hook-notes').isVisible()) {
+        if (introHooks === 0) await axe(page, 'intro with hook');
+        introHooks++;
+      }
+      await gotIt.click();
+      continue;
+    }
+    if (await page.getByTestId('pretest').isVisible()) {
+      await expect(page.getByTestId('hook-notes')).toHaveCount(0);
+      await page.getByRole('button', { name: "I don't know" }).click();
+      await page.getByTestId('pretest').waitFor({ state: 'detached' });
+      continue;
+    }
+    const notice = page.getByTestId('notice');
+    if (await notice.isVisible()) {
+      await expect(page.getByTestId('hook-notes')).toHaveCount(0);
+      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) {
+        await notice.getByRole('button', { name: 'Continue' }).click();
+        continue;
+      }
+      const [a, b] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
+      const segs = notice.locator('button.seg');
+      const n = await segs.count();
+      for (let k = 0; k < n; k++) {
+        const st = Number(await segs.nth(k).getAttribute('data-start'));
+        if (st >= a! && st < b!) {
+          await segs.nth(k).click();
+          break;
+        }
+      }
+      await notice.getByText('✓ Right').waitFor();
+      continue;
+    }
+    const echo = page.getByTestId('floor-echo');
+    if (await echo.isVisible()) {
+      if (await echo.locator('label[data-themed]').count()) themedEcho++;
+      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
+      await page.getByRole('button', { name: 'Continue' }).click();
+      continue;
+    }
+    let floorHit = false;
+    for (const k of ['opener', 'natural', 'culture'] as const) {
+      const card = page.getByTestId(`floor-${k}`);
+      if (await card.isVisible()) {
+        const corner = card.getByTestId('media-corner');
+        if (await corner.count()) {
+          media++;
+          await expect(corner.locator('a')).toHaveCount(0);
+          await axe(page, 'culture with media corner');
+        }
+        await card.getByRole('button', { name: 'Continue' }).click();
+        floorHit = true;
+        break;
+      }
+    }
+    if (floorHit) continue;
+    const recall = page.getByTestId('recall');
+    if (await recall.isVisible()) {
+      // honest mastery: no pack hook while the answer is open
+      await expect(page.getByTestId('hook-notes')).toHaveCount(0);
+      const right = await correctAnswer(page, LANG);
+      const wrong = asked % 2 === 1;
+      await typeAnswer(page, wrong ? 'zzz' : right);
+      await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
+      asked++;
+      const fb = page.getByTestId('feedback');
+      await fb.waitFor();
+      if (wrong) {
+        if (await fb.getByTestId('hook-notes').count()) {
+          if (missHooks === 0) await axe(page, 'feedback with hook');
+          missHooks++;
+        }
+      } else if (!(await fb.getByTestId('partial').count())) {
+        // a clean correct answer: no hook
+        await expect(fb.getByTestId('hook-notes')).toHaveCount(0);
+      }
+      if (await page.getByTestId('rescue').isVisible()) await page.getByRole('button', { name: 'Not now' }).click();
+      await page.getByRole('button', { name: 'Next', exact: true }).click();
+      continue;
+    }
+    await page.waitForTimeout(100);
+  }
+  expect(asked).toBeGreaterThan(0);
+  expect(introHooks).toBeGreaterThan(0);
+  expect(missHooks).toBeGreaterThan(0);
+  // informational counters: the media corner and the themed echo depend on the theme of the day and the queue
+  test.info().annotations.push({ type: 'hooks', description: `intro ${introHooks}, miss ${missHooks}, media ${media}, themed echo ${themedEcho}` });
+  expect(foreign).toEqual([]);
+});

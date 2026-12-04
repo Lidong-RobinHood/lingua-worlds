@@ -188,7 +188,7 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
         </section>
       )}
       <Examples rows={rows} entry={entry} order={order} />
-      <HookNotes pack={pack} unitId={id} support={order} />
+      <HookNotes pack={pack} unitId={id} support={order} className="card stack lib-section" />
       {(g.error || g.contrast || g.confusedWith) && (
         <section className="card stack lib-section">
           {g.error && (
@@ -286,7 +286,7 @@ export function WordDetail({ entry, lib, statuses, order, id }: DetailProps & { 
         </p>
       </header>
       <Examples rows={rows} entry={entry} order={order} />
-      <HookNotes pack={pack} unitId={id} support={order} />
+      <HookNotes pack={pack} unitId={id} support={order} className="card stack lib-section" />
       <StatusCard status={status} level={level} cefr={cefrOf(entry, level)} />
       {w.review !== 'approved' && <p className="muted small">{tLib('library.unreviewed')}</p>}
       {status === 'not-in-course' ? (

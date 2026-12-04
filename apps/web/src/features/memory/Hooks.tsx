@@ -46,12 +46,12 @@ const pick = (m: Record<string, string>, support: readonly string[]): { text: st
 };
 
 /** 1–2 memory hooks of a unit. Renders nothing when the pack has none for it. */
-export function HookNotes({ pack, unitId, support }: { pack: LanguagePack; unitId: string; support: string[] }) {
+export function HookNotes({ pack, unitId, support, className = 'hook-notes stack' }: { pack: LanguagePack; unitId: string; support: string[]; className?: string }) {
   const { t } = useI18n();
   const shown = hooksFor(usePackHooks(pack), unitId, support);
   if (shown.length === 0) return null;
   return (
-    <aside className="hook-notes stack" data-testid="hook-notes" aria-label={t('hooks.title')}>
+    <aside className={className} data-testid="hook-notes" aria-label={t('hooks.title')}>
       <span className="badge">{t('hooks.title')}</span>
       {shown.map((h) => (
         <div key={h.id} data-kind={h.kind}>
