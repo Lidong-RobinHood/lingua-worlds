@@ -82,3 +82,12 @@ Reproduced with unit tests on scripted browser APIs (`packages/providers/test/sp
 - **Cloud build environment:** Hugging Face file downloads are redirected to `us.aws.cdn.hf.co` / `us.gcp.cdn.hf.co`, which must be on the environment's allowed hosts for `pnpm speech:fetch`.
 
 To check on the owner's iPhone (Home Screen app) and Android phone: the microphone prompt and what happens after "Don't Allow"; self-check playback after recording (the audio session switches between recording and playback); the 92 MB download (time, progress, whether it survives locking the phone), seconds per sentence, memory while it runs (not measured), and whether iOS keeps Cache Storage after a week without use.
+
+## Lesson layout: sticky action and pinned question (4 Dec 2026)
+- **A sticky element cannot leave its parent.** `position: sticky; bottom` only works while the element's parent box reaches the edge. The Check buttons under word pieces sat inside the pieces block, so with a long question they stayed below the fold. The dock is now a direct child of the recall card (which starts at the top of the lesson).
+- **Two sticky elements can slide over each other.** A prompt card pinned to the top and an answer dock pinned to the bottom overlap when the page is scrolled to its end and there is content below the dock. Fix: the prompt is pinned only inside its own block (label, prompt, hook), which ends where the dock starts, and nothing is left below the dock in short viewports.
+- **iOS does not shrink the layout viewport for the keyboard,** so `@media (max-height)` does not see it. The keyboard is detected through the VisualViewport API and written as `--kb` (pixels) and `--kb-open` (0 or 1) on the root; CSS that must switch on with the keyboard multiplies with `--kb-open` (for example a huge negative `top` means "not pinned").
+- **A sticky element with `z-index` paints its own negative-z-index pseudo-element above its background** (new stacking context), so a "halo" behind a sticky button cannot be made with `::before { z-index: -1 }`.
+- `:has()` is used for "a sheet is open → toasts move to the top edge" (Safari 15.4+, Chrome 105+).
+
+To check on the phone: with the keyboard open in a lesson (iPhone Home Screen app and Android), the question stays visible above the answer field and Check stays above the keyboard; after a miss with a memory hook, Next is visible without scrolling; the "Say it" card in a lesson and "Speak" in the reader for Japanese and French (microphone prompt, playback of the own recording next to the model).
