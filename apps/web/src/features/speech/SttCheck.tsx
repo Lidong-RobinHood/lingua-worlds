@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { RecorderError, STT_CHECK, STT_CHECK_SETTINGS_KEY, evaluateSttCheck, gradeByTranscript, planSttCheck, recordSttCheck } from '@lw/core';
 import type { LanguagePack, STT, SttCheckPrompt, SttCheckResult, SttCheckSetting, SttSession } from '@lw/core';
-import { Screen } from '../../ui/components/Screen';
+import { Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -206,7 +206,7 @@ function Runner({ pack, tl }: { pack: LanguagePack; tl: string }) {
           )}
         </section>
       ) : (
-        <p>{t('common.loading')}</p>
+        <Skeleton label={t('common.loading')} />
       )}
     </Screen>
   );
