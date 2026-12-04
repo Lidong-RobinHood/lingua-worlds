@@ -379,8 +379,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       </div>
     ) : null;
 
-  // ADR-0055 addendum: one optional "Say it" card per lesson, on a line just heard (home/desk, sound on, a microphone)
-  const say = mic ? sayItOffer({ items, context: (query.context ?? 'home') as PickerContext, soundOff: query.sound === 'off', microphone: true, playable: (h) => s.clips.has(lang, h) }) : undefined;
+  // ADR-0055 addendum: one optional "Say it" card per lesson, on a line just heard (home/desk, sound on, a microphone);
+  // not in the very first lesson of onboarding (first win first, UI_SPEC §3.1)
+  const say = mic && query.first !== '1' ? sayItOffer({ items, context: (query.context ?? 'home') as PickerContext, soundOff: query.sound === 'off', microphone: true, playable: (h) => s.clips.has(lang, h) }) : undefined;
   const sayCard =
     say && say.at === i ? <SayIt lang={pack.manifest.bcp47} line={{ text: say.line.text, playModel: () => void s.clips.play(lang, say.line.clipHash) }} normalise={(x) => pack.text.normalise(x).folded} /> : undefined;
   const floorExtra = (it: PlanItem) => {
