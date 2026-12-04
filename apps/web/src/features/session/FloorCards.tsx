@@ -19,7 +19,7 @@ function Meaning({ item, support }: { item: Glossed; support: string[] }) {
 }
 
 /** Voice first: the TL text stays hidden until the clips were played (or the learner asks for it). */
-export function Listenable({ pack, clips, items, textFirst, support }: { pack: LanguagePack; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[] }) {
+export function Listenable({ pack, clips, items, textFirst, support, after }: { pack: LanguagePack; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[]; /** shown with the text, never before the voice */ after?: ReactNode }) {
   const { t } = useI18n();
   const lang = pack.manifest.lang;
   const playable = items.filter((x) => x.audio && clips.has(lang, x.audio.clipHash));
@@ -57,11 +57,13 @@ export function Listenable({ pack, clips, items, textFirst, support }: { pack: L
           {t('floor.showText')}
         </button>
       )}
+      {shown && after}
     </div>
   );
 }
 
-/** `extra`: an optional note under the opener or the culture touch (§9.7 theme of the day, media corner; ADR-0053). */
+/** `extra`: an optional note under the opener or the culture touch (§9.7 theme of the day, media corner; ADR-0053).
+ * On the opener it appears with the scene text — after the voice, or when the learner asks for the text (voice first). */
 export function FloorCard({ item, pack, clips, support, mode, onDone, onSeen, extra }: { item: PlanItem; pack: LanguagePack; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode }) {
   const { t } = useI18n();
   // UI_SPEC §3.12: a culture item shown in a session goes onto the culture shelf (`seen`)
@@ -78,8 +80,7 @@ export function FloorCard({ item, pack, clips, support, mode, onDone, onSeen, ex
     return (
       <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>
         <span className="badge">{t('floor.scene')}</span>
-        <Listenable pack={pack} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} />
-        {extra}
+        <Listenable pack={pack} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} after={extra} />
         {cont}
       </div>
     );

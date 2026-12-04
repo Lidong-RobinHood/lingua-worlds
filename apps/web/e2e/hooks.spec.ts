@@ -51,6 +51,12 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
   const opener = page.getByTestId('floor-opener');
   await opener.waitFor();
   const theme = opener.getByTestId('theme-note');
+  // voice first (ALGORITHMS §9.1): the theme note comes with the scene text, not before the voice
+  const showText = opener.getByRole('button', { name: 'Show text' });
+  if (await showText.isVisible()) {
+    await expect(theme).toHaveCount(0);
+    await showText.click();
+  }
   await expect(theme).toBeVisible();
   await expect(theme).toContainText('Scene of the day');
   await expect(theme.locator('[lang="es-ES"]')).toBeVisible();
