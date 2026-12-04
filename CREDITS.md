@@ -13,6 +13,8 @@
 ## Software
 The app is built with open-source software, each under its own licence: React and React DOM (MIT), Dexie.js (Apache-2.0), ts-fsrs (MIT), Zod (MIT), Workbox and workbox-window (MIT), Vite and vite-plugin-pwa (MIT, build only).
 
+On-device speech recognition (an optional download, Settings → AI & speech): the **Whisper** "base" model by OpenAI (MIT; ONNX export by Xenova, Apache-2.0; `assets/LICENSES/whisper-base-onnx.txt`), run with **ONNX Runtime** by Microsoft (MIT, `assets/LICENSES/onnxruntime-mit.txt`).
+
 ## Dictionaries and word data
 - **UniDic** 2.1.2 by the UniDic Consortium (BSD licence, `assets/LICENSES/unidic-bsd.txt`) — the Japanese reader's word boundaries and kana readings come from UniDic at build time (run with fugashi, MIT); the dictionary itself is not shipped.
 - The reader's word lists ("From this language's word list") are our own: the project curriculum lexicon plus glosses drafted with AI assistance for the words of the reader texts (CC BY 4.0, "AI-drafted, unreviewed").

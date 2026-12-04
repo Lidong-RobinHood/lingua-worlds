@@ -1,7 +1,7 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, Sfx } from '@lw/core';
-import { GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebSpeechSTT } from '@lw/providers';
+import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx } from '@lw/core';
+import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
 import { lazyService } from './lazyService';
@@ -89,12 +89,35 @@ function composeAi(p: PlatformDeps) {
         return undefined;
     }
   };
-  const makeStt = (cfg: ProviderConfig, model: string | undefined) => {
-    if (cfg.meta.id === PROVIDER_IDS.groqWhisper) return new GroqWhisperSTT({ ...deps(model), ...(p.recorder ? { recorder: p.recorder } : {}) });
-    if (cfg.meta.id === PROVIDER_IDS.webSpeech) return new WebSpeechSTT({ log: (row) => p.repos.core.appendRequestLog(row), now: () => p.clock.now().getTime() });
-    return undefined;
+  // ADR-0055: the speech adapters (browser, cloud, on-device) and the recording decoder are one chunk that loads
+  // with the first screen that has a microphone, not at start-up (UI_SPEC §10). The wrapper is ready before any tap:
+  // the route is resolved (and the chunk loaded) when the microphone button is shown.
+  const speech = () => import('@lw/providers/speech');
+  type SpeechModule = Awaited<ReturnType<typeof speech>>;
+  const rec = p.recorder ? { recorder: p.recorder } : {};
+  const lazyStt = (cfg: ProviderConfig, make: (m: SpeechModule) => STT): STT => {
+    let real: Promise<STT> | undefined;
+    const get = () => (real ??= speech().then(make));
+    return { meta: cfg.meta, caps: cfg.caps, isAvailable: async (lang) => (await get()).isAvailable(lang), start: async (opts, on) => (await get()).start(opts, on) };
   };
-  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock) });
+  const localSpeech: LocalSpeechModel = {
+    status: async () => (await speech()).sharedWhisperEngine().status(),
+    download: async (onProgress) => (await speech()).sharedWhisperEngine().download(onProgress),
+    remove: async () => (await speech()).sharedWhisperEngine().remove(),
+  };
+  const makeStt = (cfg: ProviderConfig, model: string | undefined) => {
+    switch (cfg.meta.id) {
+      case PROVIDER_IDS.groqWhisper:
+        return lazyStt(cfg, (m) => new m.GroqWhisperSTT({ ...deps(model), ...rec, toWav: (audio) => m.toWav16k(audio) }));
+      case PROVIDER_IDS.whisperLocal:
+        return lazyStt(cfg, (m) => new m.WhisperLocalSTT({ engine: m.sharedWhisperEngine(), ...rec, decode: (audio) => m.decodeToPcm16k(audio) }));
+      case PROVIDER_IDS.webSpeech:
+        return lazyStt(cfg, (m) => new m.WebSpeechSTT({ log: (row) => p.repos.core.appendRequestLog(row), now: () => p.clock.now().getTime() }));
+      default:
+        return undefined;
+    }
+  };
+  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock), localSpeech, recorderAvailable: async () => (p.recorder ? p.recorder.isAvailable() : false) });
 }
 
 export function compose(p: PlatformDeps): Services {

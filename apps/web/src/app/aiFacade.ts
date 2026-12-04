@@ -3,7 +3,8 @@
 // call starts from a learner action in a screen, after `resolveLlm`/`resolveStt` returned `ready`.
 import { AI_CONSENT_SETTINGS_KEY, PROVIDERS, PROVIDER_IDS, configFor, resolveChain, suggestedProviderConfigs, withConsent } from '@lw/core';
 import type { requestWritingFeedback } from '@lw/core';
-import type { AiTask, CallThrottle, ChainResolution, Clock, ConsentRecord, ConversationSession, CoreRepo, KeyVault, LLM, ProviderConfig, ProviderConfigRow, ProviderErrorCode, STT, WritingRequest } from '@lw/core';
+import type { SpeechFacade } from './speechFacade';
+import type { AiTask, CallThrottle, ChainResolution, Clock, ConsentRecord, ConversationSession, CoreRepo, KeyVault, LLM, LocalSpeechModel, ProviderConfig, ProviderConfigRow, ProviderErrorCode, STT, WritingRequest } from '@lw/core';
 
 export type TestResult = { ok: true } | { ok: false; code: ProviderErrorCode; detail: string };
 export type TestableLlm = LLM & { testConnection?(): Promise<TestResult> };
@@ -28,9 +29,13 @@ export interface AiDeps {
   makeLlm(cfg: ProviderConfig, model: string | undefined): TestableLlm | undefined;
   makeStt(cfg: ProviderConfig, model: string | undefined): STT | undefined;
   throttle: CallThrottle;
+  /** ADR-0055: the on-device speech model (absent where the platform cannot run it). */
+  localSpeech?: LocalSpeechModel;
+  /** The Recorder port works here (microphone + recording). */
+  recorderAvailable?(): Promise<boolean>;
 }
 
-export interface AiFacade {
+export interface AiFacade extends SpeechFacade {
   providers: readonly ProviderConfig[];
   /** Text providers in the order they are offered (suggested chain first). */
   llmProviders: readonly ProviderConfig[];
@@ -97,10 +102,29 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
   }
 
   const pick = (ids: string[]) => ids.flatMap((id) => providers.filter((p) => p.meta.id === id));
+  const sttProviders = pick([PROVIDER_IDS.groqWhisper, PROVIDER_IDS.webSpeech, PROVIDER_IDS.whisperLocal]);
+
+  /** Recognisers of the saved chain that are set up and available now, in order. */
+  async function usableStt(profileId: string, lang: string): Promise<{ row: ProviderConfigRow | undefined; available: STT[] }> {
+    const row = configFor(await configs(profileId), 'stt');
+    const available: STT[] = [];
+    for (const id of row?.enabled ? row.chain : []) {
+      const cfg = cfgOf(id);
+      if (!cfg || !(await keyed(profileId, cfg))) continue;
+      const stt = d.makeStt(cfg, row?.modelOverrides?.[id] || cfg.defaultModel);
+      if (stt && (await stt.isAvailable(lang))) available.push(stt);
+    }
+    return { row, available };
+  }
+
+
+  // ADR-0055: route choice and the on-device model load with the first screen that has a microphone (UI_SPEC §10)
+  const speech = () => import('./speechFacade').then((m) => m.createSpeechFacade({ d, providers, sttProviders, configs, consent, usableStt, now }));
+
   return {
     providers,
     llmProviders: pick([PROVIDER_IDS.mistral, PROVIDER_IDS.groq, PROVIDER_IDS.openrouter, PROVIDER_IDS.gemini]),
-    sttProviders: pick([PROVIDER_IDS.groqWhisper, PROVIDER_IDS.webSpeech]),
+    sttProviders,
     async sttAvailable(providerId, lang) {
       const cfg = cfgOf(providerId);
       const stt = cfg ? d.makeStt(cfg, cfg.defaultModel) : undefined;
@@ -154,15 +178,15 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
       return gate(profileId, row, available);
     },
     async resolveStt(profileId, lang) {
-      const row = configFor(await configs(profileId), 'stt');
-      const available: STT[] = [];
-      for (const id of row?.enabled ? row.chain : []) {
-        const cfg = cfgOf(id);
-        if (!cfg || !(await keyed(profileId, cfg))) continue;
-        const stt = d.makeStt(cfg, row?.modelOverrides?.[id] || cfg.defaultModel);
-        if (stt && (await stt.isAvailable(lang))) available.push(stt);
-      }
+      const { row, available } = await usableStt(profileId, lang);
       return gate(profileId, row, available);
+    },
+    speechRoute: async (profileId, lang) => (await speech()).speechRoute(profileId, lang),
+    enableStt: async (profileId, providerId) => (await speech()).enableStt(profileId, providerId),
+    localSpeech: {
+      status: async () => (await speech()).localSpeech.status(),
+      download: async (profileId, onProgress) => (await speech()).localSpeech.download(profileId, onProgress),
+      remove: async (profileId) => (await speech()).localSpeech.remove(profileId),
     },
     async testConnection(profileId, providerId) {
       const cfg = cfgOf(providerId);

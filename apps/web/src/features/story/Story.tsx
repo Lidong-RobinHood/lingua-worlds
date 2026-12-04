@@ -9,6 +9,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { SpeakBox } from '../speech/SpeakBox';
 
 export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: string; chapter?: string }) {
   const s = useServices();
@@ -132,7 +133,7 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
           <Line key={l.id} x={l} lang={lang} bcp={bcp} tl={tl} pick={gloss} />
         ))}
       </section>
-      <Speaking sectionRef={(el) => (sceneRefs.current['speaking'] = el)} ch={ch} bcp={bcp} lang={lang} tl={tl} pick={gloss} />
+      <Speaking sectionRef={(el) => (sceneRefs.current['speaking'] = el)} ch={ch} bcp={bcp} lang={lang} tl={tl} pick={gloss} normalise={(x) => pack.text.normalise(x).strict} />
       <section className="card stack" data-testid="story-hook">
         <h2>{t('story.hook')}</h2>
         <Line x={ch.hook} lang={lang} bcp={bcp} tl={tl} pick={gloss} />
@@ -254,14 +255,18 @@ function Episode({ sectionRef, lines, lang, bcp, cast, tl, pick }: { sectionRef:
   );
 }
 
-function Speaking({ sectionRef, ch, lang, bcp, tl, pick }: { sectionRef: SectionRef; ch: PackStoryChapter; lang: string; bcp: string; tl: Tl; pick: Pick }) {
+function Speaking({ sectionRef, ch, lang, bcp, tl, pick, normalise }: { sectionRef: SectionRef; ch: PackStoryChapter; lang: string; bcp: string; tl: Tl; pick: Pick; normalise(x: string): string }) {
+  const s = useServices();
   const { t } = useI18n();
+  const clip = ch.speaking.model.audio?.clipHash;
+  const playModel = clip && s.clips.has(lang, clip) ? () => void s.clips.play(lang, clip) : undefined;
   const [shown, setShown] = useState(false);
   return (
     <section className="card stack" ref={(el) => void sectionRef(el)} data-testid="story-speaking">
       <h2>{t('story.speaking')}</h2>
       <Line x={ch.speaking.prompt} lang={lang} bcp={bcp} tl={tl} pick={pick} />
       <p className="muted small">{t('story.speakingHelp')}</p>
+      <SpeakBox mode="practise" lang={bcp} expected={tl(ch.speaking.model)} normalise={normalise} {...(playModel ? { playModel } : {})} />
       {shown ? (
         <Line x={ch.speaking.model} lang={lang} bcp={bcp} tl={tl} pick={pick} />
       ) : (
