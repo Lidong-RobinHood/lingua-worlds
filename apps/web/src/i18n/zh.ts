@@ -211,7 +211,6 @@ export const zh: Record<MessageKey, string> = {
   'about.title': '关于',
   'about.version': '版本 {v}',
   'about.packs': '语言内容',
-  'about.provenance': '{name}：{units} 个单元 · AI 草稿，未经审校：{pct}%',
   'about.privacy': '隐私：没有分析，没有跟踪。除非你导出，你的数据只留在这台设备上。',
   'about.credits': '致谢与许可',
   "home.ctx.transit-audio": "路上 · 只听",

@@ -3,7 +3,7 @@
 // Session, Progress and Settings in every world (light and dark), and the ES proof: es-azulejo with Lola, an ES
 // session end to end and the mosaic on Progress.
 import { expect, test, type Page } from '@playwright/test';
-import { endLesson, onboard, runSession, trackForeignRequests, pickPlace } from './helpers';
+import { endLesson, onboard, pickPlace, runSession, switchLang, trackForeignRequests } from './helpers';
 import { axe } from './aiHelpers';
 
 /** Theme stylesheets attached to the page (Vite names the CSS file after the theme). */
@@ -34,18 +34,18 @@ test.describe(() => {
         { id: 'es', role: 'study', level: 'beginner' },
       ],
     });
-    const langs = page.getByRole('group', { name: 'Language' });
     await expectWorld(page, 'ja', 'ja-sakura', 'kitsu-tan');
-    await expect(page.getByTestId('world-live')).toHaveText('日本語 – world loaded');
+    // the first world after onboarding arrives silently; only a switch is announced (ADR-0048 addendum 2)
+    await expect(page.getByTestId('world-live')).toHaveText('');
     expect(await themeSheets(page)).toEqual(['ja-sakura']);
     await expect(page.getByTestId('mascot-line')).toBeVisible();
 
-    await langs.getByRole('button', { name: 'français' }).click();
+    await switchLang(page, 'fr');
     await expectWorld(page, 'fr', 'fr-cafe', 'pigeon');
     await expect(page.getByTestId('world-live')).toHaveText('français – world loaded');
     expect(await themeSheets(page)).toEqual(['fr-cafe', 'ja-sakura']);
 
-    await langs.getByRole('button', { name: 'español' }).click();
+    await switchLang(page, 'es');
     await expectWorld(page, 'es', 'es-azulejo', 'lola');
     await expect(page.getByTestId('world-live')).toHaveText('español – world loaded');
     expect(await themeSheets(page)).toEqual(['es-azulejo', 'fr-cafe', 'ja-sakura']);
@@ -85,7 +85,8 @@ test('E13 (reduced motion): the switch is instant and still announced; Settings 
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
   await expectWorld(page, 'fr', 'fr-cafe', 'pigeon');
   const t0 = Date.now();
-  await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'español' }).click();
+  await page.getByTestId('lang-switch').click();
+  await page.getByTestId('lang-es').click();
   await expectWorld(page, 'es', 'es-azulejo', 'lola');
   expect(Date.now() - t0).toBeLessThan(1500);
   await expect(page.getByTestId('world-live')).toHaveText('español – world loaded');
@@ -132,6 +133,8 @@ async function sweep(page: Page, w: (typeof WORLDS)[number], mode: string) {
     await expect(page.locator('html')).not.toHaveAttribute('data-transition', /./);
     await axe(page);
     await page.keyboard.press('Tab');
+    // a lesson card puts the focus on its main button (the last control): one more Tab wraps to the first control
+    if (await page.evaluate(() => document.activeElement === document.body)) await page.keyboard.press('Tab');
     const outline = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       return el ? getComputedStyle(el).outlineStyle : 'none';
@@ -153,7 +156,7 @@ test('E12 per world: axe on Home, Session, Progress and Settings in every world,
   for (const w of WORLDS) {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('./#/');
-    await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: w.name, exact: true }).click();
+    await switchLang(page, w.lang);
     await expect(page.locator('html')).toHaveAttribute('data-world', w.world);
     for (const mode of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: mode });
@@ -206,7 +209,6 @@ test('one coherent cartoon look: same shapes, outlines, shadows and heading type
       { id: 'es', role: 'study', level: 'beginner' },
     ],
   });
-  const langs = page.getByRole('group', { name: 'Language' });
   const look = () =>
     page.evaluate(() => {
       const card = document.querySelector('main .card') as HTMLElement;
@@ -219,8 +221,8 @@ test('one coherent cartoon look: same shapes, outlines, shadows and heading type
       return { radius: c.borderRadius, border: c.borderWidth, shadow: geo(c.boxShadow), btnRadius: b.borderRadius, btnShadow: geo(b.boxShadow), heading: getComputedStyle(h1).fontFamily };
     });
   const seen = [];
-  for (const [name, world] of [['日本語', 'ja'], ['français', 'fr'], ['español', 'es']] as const) {
-    await langs.getByRole('button', { name, exact: true }).click();
+  for (const world of ['ja', 'fr', 'es'] as const) {
+    await switchLang(page, world);
     await expect(page.locator('html')).toHaveAttribute('data-world', world);
     await expect(page.locator('html')).not.toHaveAttribute('data-transition', /./);
     seen.push(await look());

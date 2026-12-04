@@ -99,7 +99,7 @@ test('M6 ES: a finished screen session moves the "screen sessions" quest', async
   const screenQuest = board.filter({ hasText: 'screen session' });
   const had = (await screenQuest.count()) > 0;
   await page.getByRole('button', { name: 'Back' }).click();
-  await page.getByRole('button', { name: '▶ Start' }).click();
+  await page.getByTestId('start').click();
   await runSession(page, LANG);
   await page.getByRole('button', { name: 'Done' }).click();
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
@@ -148,7 +148,7 @@ test('M6 ES culture shelf: the session culture line is on the shelf, re-readable
   await axe(page);
   await page.getByRole('button', { name: 'Back' }).click();
   let cultureText = '';
-  await page.getByRole('button', { name: '▶ Start' }).click();
+  await page.getByTestId('start').click();
   const r = await runSession(page, LANG, {
     onFloor: async (kind) => {
       if (kind === 'culture') cultureText = (await page.getByTestId('floor-culture').locator('.tl').first().textContent()) ?? '';

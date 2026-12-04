@@ -1,89 +1,72 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Icon } from './Icon';
-import { useI18n } from '../../state/i18n';
+import { LangSwitch, OfflineBadge } from './LangSwitch';
+import { MascotSlot } from './Mascot';
 
-/** App screen (ADR-0048): sticky app bar (back + actions), large title, content. `skin` wraps the screen in the world
- * skin (UI_SPEC §3.2, §3.11): same content, world tokens and ornaments. */
-export function Screen({ title, back, children, actions, skin, mascot }: { title: string; back?: { label: string; onClick(): void }; actions?: ReactNode; children: ReactNode; skin?: string; mascot?: ReactNode }) {
+/**
+ * App screen (ADR-0048, addendum 2 — the design system). Two shapes only:
+ * - `hub` (the five tabs): top bar with the language switcher (left) and the screen's actions (right), then a scene
+ *   header — the world's scene art with the mascot as a guide, the title and one short line.
+ * - sub-screen: top bar with Back, then the title.
+ * `skin` wraps the screen in the world skin (UI_SPEC §3.2, §3.11): same content, world tokens and ornaments.
+ */
+export function Screen({ title, back, children, actions, skin, mascot, hub, lead, titleLang }: { title: string; back?: { label: string; onClick(): void }; actions?: ReactNode; children: ReactNode; skin?: string; mascot?: ReactNode; /** a tab's top-level screen */ hub?: boolean; /** one short line under the title (hub scene) */ lead?: ReactNode; /** language of a target-language title */ titleLang?: string }) {
   return (
     <main className={`screen${skin ? ` world-skin skin-${skin}` : ''}`} {...(skin ? { 'data-skin': skin } : {})}>
-      {(back || actions) && (
-        <div className="appbar topbar">
-          {back ? (
-            <button type="button" className="backbtn" onClick={back.onClick}>
-              <Icon name="back" /> {back.label}
-            </button>
-          ) : (
-            <span />
-          )}
-          {actions && <div className="appbar-actions">{actions}</div>}
+      {hub ? (
+        <div className="appbar topbar hubbar">
+          <LangSwitch />
+          <div className="appbar-actions">
+            <OfflineBadge />
+            {actions}
+          </div>
         </div>
+      ) : (
+        (back || actions) && (
+          <div className="appbar topbar">
+            {back ? (
+              <button type="button" className="backbtn" onClick={back.onClick}>
+                <Icon name="back" /> {back.label}
+              </button>
+            ) : (
+              <span />
+            )}
+            {actions && <div className="appbar-actions">{actions}</div>}
+          </div>
+        )
       )}
-      <h1>{title}</h1>
-      {mascot}
+      {hub ? (
+        <header className="scene" data-testid="scene">
+          <div className="scene-text">
+            <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+            {lead && <div className="scene-lead">{lead}</div>}
+          </div>
+          {mascot ?? <MascotSlot expression="happy" size={56} />}
+        </header>
+      ) : (
+        <>
+          <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+          {mascot}
+        </>
+      )}
       <div className="stack">{children}</div>
     </main>
   );
 }
 
-/** Segmented pill group (big, one-thumb). */
-export function Pills<T extends string | number>({ label, options, value, onChange, render }: { label: string; options: readonly T[]; value: T | undefined; onChange(v: T): void; render(v: T): string }) {
+/**
+ * One choice out of a few (design system): `seg` = a segmented control (equal columns on one line, for 2–5 short
+ * options); `wrap` (default) = chips that wrap, for longer or many options. Buttons with `aria-pressed` in a group.
+ */
+export function Pills<T extends string | number>({ label, options, value, onChange, render, variant = 'wrap' }: { label: string; options: readonly T[]; value: T | undefined; onChange(v: T): void; render(v: T): string; variant?: 'seg' | 'wrap' }) {
   return (
-    <div role="group" aria-label={label} className="row seg-group">
+    <div role="group" aria-label={label} className={variant === 'seg' ? 'seg-ctl' : 'row seg-group'} style={variant === 'seg' ? { ['--n' as string]: options.length } : undefined}>
       {options.map((o) => (
-        <button key={String(o)} type="button" className="pill" aria-pressed={o === value} onClick={() => onChange(o)}>
+        <button key={String(o)} type="button" className={variant === 'seg' ? 'seg-opt' : 'pill'} aria-pressed={o === value} onClick={() => onChange(o)}>
           {render(o)}
         </button>
       ))}
     </div>
-  );
-}
-
-/** Bottom sheet (ADR-0048): modal dialog that slides up from the bottom edge; a close button, Escape or the backdrop
- * (full viewport) closes it; focus moves in and back. Long content scrolls inside; `actions` stay pinned at the bottom. */
-export function Sheet({ label, onClose, children, testId, actions }: { label: string; onClose(): void; children: ReactNode; testId?: string; actions?: ReactNode }) {
-  const { t } = useI18n();
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const prev = ref.current?.ownerDocument.activeElement as HTMLElement | null;
-    ref.current?.focus();
-    return () => prev?.focus?.();
-  }, []);
-  return (
-    <>
-      <div className="sheet-backdrop" onClick={onClose} aria-hidden="true" data-testid="sheet-backdrop" />
-      <div
-        ref={ref}
-        className="sheet-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-label={label}
-        tabIndex={-1}
-        {...(testId ? { 'data-testid': testId } : {})}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') {
-            e.stopPropagation();
-            onClose();
-          }
-        }}
-      >
-        <div className="sheet-head">
-          <div className="sheet-grab" aria-hidden="true" />
-          <button type="button" className="iconbtn sheet-close" aria-label={t('common.close')} onClick={onClose} data-testid="sheet-close">
-            <Icon name="close" />
-          </button>
-        </div>
-        {/* focusable so a long list can be scrolled with the keyboard (axe scrollable-region-focusable) */}
-        <div className="sheet-body" tabIndex={0}>
-          {children}
-        </div>
-        {actions && (
-          <div className="sheet-actions stack" data-testid="sheet-actions">
-            {actions}
-          </div>
-        )}
-      </div>
-    </>
   );
 }
 
@@ -97,3 +80,5 @@ export function Skeleton({ label, lines = 3 }: { label: string; lines?: number }
     </div>
   );
 }
+
+export { Sheet } from './Sheet';

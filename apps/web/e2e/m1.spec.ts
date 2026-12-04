@@ -113,7 +113,10 @@ test('E15: default settings, mixed use → request log empty, no request to othe
   await page.getByRole('button', { name: /Start/ }).click();
   await runSession(page, 'es');
   await page.getByRole('button', { name: 'Done' }).click();
-  await expect(page.getByRole('heading', { name: 'Trial packs' })).toBeVisible();
+  // a language that is only tried sits in the language sheet, not on Today (ADR-0048 addendum 2)
+  await page.getByTestId('lang-switch').click();
+  await expect(page.getByTestId('trial-langs')).toContainText('français');
+  await page.getByTestId('sheet-close').click();
   // About moved into Settings (ADR-0048)
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'About' }).click();

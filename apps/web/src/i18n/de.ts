@@ -211,7 +211,6 @@ export const de: Record<MessageKey, string> = {
   'about.title': 'Über',
   'about.version': 'Version {v}',
   'about.packs': 'Sprachinhalte',
-  'about.provenance': '{name}: {units} Einheiten · KI-Entwurf, nicht geprüft: {pct} %',
   'about.privacy': 'Datenschutz: keine Analyse, kein Tracking. Deine Daten bleiben auf diesem Gerät, außer du exportierst sie.',
   'about.credits': 'Danksagungen und Lizenzen',
   "home.ctx.transit-audio": "unterwegs · Audio",

@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PLACEMENT_MINUTES, MINI_PLACEMENT, uuidv7 } from '@lw/core';
 import type { PlannedCell, RecallTask } from '@lw/core';
-import { Pills, Screen } from '../../ui/components/Screen';
+import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -144,7 +144,7 @@ export function Placement({ lang, query }: { lang: string; query: Record<string,
           <RecallCard pack={pack} task={task} onSubmit={(a, c) => void answer(a, c)} onDontKnow={() => void answer(null)} disabled={busy} testId="placement" />
         </>
       ) : (
-        <p>{t('common.loading')}</p>
+        <Skeleton label={t('common.loading')} />
       )}
       <p className="muted small">{t('common.unreviewed')}</p>
     </Screen>
