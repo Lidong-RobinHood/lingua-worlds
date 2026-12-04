@@ -117,6 +117,8 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | *Added for the daily goal ring (`ENGINE_PARAMS_VERSION` 4, ADR-0048)* | | |
 | `DAILY_GOAL_DEFAULT_MIN` | 10 (daily minutes when the learner chose none; one value, never a sum of weekly targets) | UI_SPEC §3.2 |
 | `COVERAGE_LEVEL_PRIOR` | `{enabled: true, marginD: 0}` (no card and no K cell: a unit with difficulty < self-rated level d0 − marginD counts as known) | §7 |
+| *Added for memory hooks (`ENGINE_PARAMS_VERSION` 5, ADR-0053 Proposed)* | | |
+| `MEMORY_HOOKS_SHOWN` | 2 (pack memory hooks shown per unit on the new-item card, after a miss and in the Library) | §9.7, LANGUAGE_PACK_SPEC §3.17c |
 
 ---
 
@@ -684,6 +686,19 @@ Fillers come from the pack: `world.scenes`, `natural` layers of known units, PD 
 The dial never relaxes the floor; at dial ≥ 3 audio cues in episodes are TL-only.
 
 Unit tests: 2-min screen plan and 10-min walk episode satisfy all 5 slots; a plan missing culture gets a filler and remains within budget ±10 %; first block always TL audio, or TL text when sound is off (`voiceFirst: 'text-fallback'`); opener ≤ 5 s for the second session of the day; 2-min plan with an all-production due queue has 4–5 items and stays within ±10 %; car plan has no required-response blocks and no new units; walk episode reports `output: 'prompted'`, a screen session `verified`; 5-min plan has distinct natural-speed and culture units; natural-speed moment meets `NATURAL_MOMENT_MIN` and coverage ≥ 0.95; FloorViolation never thrown for 1,000 random inputs (property).
+
+---
+
+### 9.7 Theme of the day and memory hooks (`memory/MemoryHooks.ts`; ADR-0053 Proposed)
+A pack may ship session themes (LANGUAGE_PACK_SPEC §3.17c). `themeOfDay(themes, localDay)` picks one per local day (day number modulo the list length: stable within a day, the next theme the next day; deterministic, no `Rng`). The session builder receives it as an optional input and uses it **only inside the floor rules**:
+- **Opener:** the theme's scene leads when the opener rules allow it — text-first: always; audio: the scene has a clip; a later session of the day: only if the scene is ≤ `OPENER_SEC.later`. Otherwise the opener is chosen as before.
+- **Culture touch:** the theme's culture item replaces the random pick when it exists in the floor content.
+- **Output:** unchanged. When the echo output copies the theme scene, the plan item carries the theme's playful framing as the prompt text; the check, the `verified` report and the evidence rules are the same.
+- The plan records `theme: { id, scene, culture }` (which parts were really used); the UI shows the theme note only with `scene` — together with the scene text, so never before the TL voice (§9.1) — and the media tip only with `culture`. Without themes, or with an unknown scene or culture id, plans are exactly as before. The deep template passes the theme to its floor builder; commute episodes ignore it.
+
+Memory hooks are teaching notes, not evidence: `hookMoment` allows them on the introduction, in the Library and in feedback after a miss or a partial ("almost") answer, and nowhere else. A hook shown in feedback changes no rating, weight or mastery flag (the answer is already recorded). `hooksFor` shows at most `MEMORY_HOOKS_SHOWN` per unit, in the learner's first support language that has a text.
+
+Unit tests: `hooksFor` order, language fallback and cap; `hookMoment` for every phase; `poolFromHooks` (mnemonic → keyword, scene → image); `themeOfDay` stable per day and cycling; themed plan uses the scene and culture item when allowed and falls back when not (later session with a long scene, unknown ids); echo prompt only when the line is the theme scene. Property: the pack floor suites (TEST_PLAN §4.2) run with and without a theme.
 
 ---
 

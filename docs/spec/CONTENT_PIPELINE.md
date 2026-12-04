@@ -31,6 +31,7 @@ Generic by design (ADR-0021): every stage is parameterised by pack id; per-langu
 | S5 culture | `pnpm content:gen <id> culture [--lite]` | capsules (`claims[]`), pragmatics scenes, proverbs, word-beauty items. `--lite` (M3): proverbs and capsules ≤ 60 s only, each through the fact-check and Q15, so `check:packs … full` has ≥ 30 culture touches before M6 | `capsule.md`, `pragmatics.md`, `proverb.md` |
 | S6 calendar | `pnpm content:calendar <id>` | events with date rules; computed dates table to 2040 | (no LLM for dates; LLM only drafts descriptions → S5 QC) |
 | S7 memory aids | `pnpm content:gen <id> hooks` | 3 mnemonic candidates per `hardClasses` unit; chants for closed sets | `hooks.md` |
+| S7b memory hooks, themes, media corner (ADR-0053 Proposed) | `pnpm content:hooks <id>` | `generated/<id>/hooks.json` (1–2 hooks per seed unit in en/de/zh, session themes, media tips) → schema + QC (units and floor ids resolve, ≤ 2 per unit, ≤ 300 characters, no links, no quotation longer than a short title) → `content/hooks/{hooks,themes}.json` + `PROVENANCE.md` | `hooks@1` |
 | S8 PD retellings | `pnpm content:pd <id> <workId>` | segmented original + graded retelling + glosses | `retelling.md` |
 | S9 transfer maps | `pnpm content:transfer <target> <source>` | cognate/false-friend/grammar/phonology candidates | `transfer.md` |
 | S10 episodes | `pnpm content:episodes <id>` | drill scripts (cue/answer pairs), natural-speed moments, culture chapters, openers/closers | `episode.md` |

@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 4;
+export const ENGINE_PARAMS_VERSION = 5;
 
 export const DAY_START_HOUR = 4;
 
@@ -106,6 +106,8 @@ export const RESCUE_PER_SESSION = 3;
 export const RESCUE_PER_DAY = 5;
 export const PARK_DAYS = 7;
 export const HINT_FADE_REVIEWS = 2;
+/** ADR-0053: pack memory hooks shown per unit on the new-item card, after a miss and in the Library (ENGINE_PARAMS_VERSION 5). */
+export const MEMORY_HOOKS_SHOWN = 2;
 
 // ---- session builder and immersion floor (ALGORITHMS §9)
 export const OPENER_SEC = { firstOfDay: [10, 20], later: [0, 5] } as const;
