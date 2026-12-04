@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun } from '@lw/core';
-import type { PackGlossary, PackPdText } from '@lw/core';
+import type { PackGlossary, PackHook, PackPdText, PackThemes } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
@@ -35,6 +35,9 @@ export const pack: LanguagePack = {
   pdTexts: { sentenceSeparator: ' ', load: async () => (await import('../content/pd/retellings.json')).default as PackPdText[] },
   // ADR-0051 (Proposed): reader tap-lookup glossary (curriculum lexicon + AI-drafted glosses of the reader texts), on demand
   glossary: { load: async () => (await import('../content/lookup/glossary.json')).default as PackGlossary },
+  // §3.17c memory hooks, session themes and media-corner tips (ADR-0053 Proposed): AI-drafted, own words, on demand
+  hooks: { load: async () => (await import('../content/hooks/hooks.json')).default as PackHook[] },
+  themes: { load: async () => (await import('../content/hooks/themes.json')).default as PackThemes },
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */

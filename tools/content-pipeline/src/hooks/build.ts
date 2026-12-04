@@ -54,6 +54,28 @@ const dir = resolve(content, 'hooks');
 mkdirSync(dir, { recursive: true });
 writeFileSync(resolve(dir, 'hooks.json'), JSON.stringify(out.hooks, null, 1) + '\n');
 writeFileSync(resolve(dir, 'themes.json'), JSON.stringify(out.themes, null, 1) + '\n');
+// provenance: what is ours, which works are named (titles and facts only), what was left out
+const works = new Map<string, string>();
+for (const h of out.hooks) if (h.work) works.set(h.work.title, `${h.work.medium}${h.work.year ? `, ${h.work.year}` : ''}`);
+for (const m of out.themes.media) works.set(m.title, m.medium);
+writeFileSync(
+  resolve(dir, 'PROVENANCE.md'),
+  [
+    `# Memory hooks, session themes and media corner — provenance (${pack})`,
+    '',
+    'Source: `tools/content-pipeline/generated/' + pack + '/hooks.json` (prompt `hooks@1`), built with `pnpm content:hooks ' + pack + '` (ADR-0053 Proposed).',
+    '',
+    '- **Own content, AI-drafted, unreviewed** (PRIVACY_AND_LICENSES §5.3 "own generated content … hooks": own; CC BY 4.0). No third-party file is committed, so no licence-ledger row is needed.',
+    '- **Works are named and described in our own words only.** No dialogue, lyrics, scenes, images, logos, character art or audio are copied; nothing longer than a short title is quoted (pipeline blocker `long-quote`); no links (blocker `link`).',
+    '- **Facts** about works, people and customs come from general knowledge and were **not re-checked** against a source (network access to reference sites is blocked in the build environment); they carry `factCheck: "not-rechecked"` and the app shows that label.',
+    '- **No public-domain quotations** are shipped in this version (`pd` is unused).',
+    '',
+    `## Works and media named (${works.size})`,
+    '',
+    ...[...works].sort(([a], [b]) => a.localeCompare(b)).map(([t, m]) => `- ${t} — ${m}`),
+    '',
+  ].join('\n'),
+);
 const byKind = new Map<string, number>();
 for (const h of out.hooks) byKind.set(h.kind, (byKind.get(h.kind) ?? 0) + 1);
 console.log(`${pack}: ${out.hooks.length} hooks for ${new Set(out.hooks.map((h) => h.unitId)).size} units (${[...byKind].map(([k, v]) => `${k} ${v}`).join(', ')}); ${out.themes.themes.length} themes, ${out.themes.media.length} media tips`);

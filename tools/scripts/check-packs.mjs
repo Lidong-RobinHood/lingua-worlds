@@ -88,6 +88,9 @@ if (existsSync(resolve(dir, 'culture/calendar.json'))) {
 // ADR-0050 (Proposed): PD retellings, when the pack ships them
 const { pdChecks } = await import('./check-packs-pd.mjs');
 pdChecks(dir, check);
+// ADR-0053 (Proposed): memory hooks, session themes and media corner, when the pack ships them
+const { hooksChecks } = await import('./check-packs-hooks.mjs');
+hooksChecks(dir, check);
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
 const failed = results.filter((r) => !r.ok).length;
