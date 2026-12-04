@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import type { PackGlossary } from '@lw/core';
 import fixtures from '../fixtures/details.json';
 import glossary from '../content/lookup/glossary.json';
-import { pack } from '../src';
 import { details } from '../src/capabilities/details';
 
 const d = details;

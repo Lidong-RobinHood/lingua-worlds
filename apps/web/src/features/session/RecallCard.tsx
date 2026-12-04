@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { LanguagePack, RecallTask, SessionStep } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
+import { TapLine } from '../reader/TapWords';
+import type { WordLookup } from '../reader/useWordLookup';
 import { PiecesAnswer } from './PiecesAnswer';
 
 const MARK = '⁣'; // invisible separator: survives typography, split afterwards
@@ -16,9 +18,28 @@ export function displayParts(pack: LanguagePack, text: string, span: [number, nu
   return [a, blank ? '' : b, c];
 }
 
-export function Sentence({ pack, task, reveal }: { pack: LanguagePack; task: RecallTask; reveal?: boolean }) {
+/**
+ * The task sentence. With `lookup` (ADR-0052) its words can be tapped for the word sheet and carry the pack's reading
+ * aids. Honest mastery (ALGORITHMS §3): until the answer is revealed the target span is not tappable and shows no aid,
+ * a lookup whose hit would cover it is refused, the sheet shows no translation of the sentence, and every lookup is
+ * reported through `onLookup` so the attempt counts as helped (hintsUsed).
+ */
+export function Sentence({ pack, task, reveal, lookup, onLookup }: { pack: LanguagePack; task: RecallTask; reveal?: boolean; lookup?: WordLookup; onLookup?(): void }) {
   const span = task.blank ?? task.highlight;
   const isBlank = !!task.blank && !reveal;
+  if (lookup?.ready) {
+    const gap = (
+      <span className="gap">
+        <span className="sr-only">___</span>
+      </span>
+    );
+    const source = { id: task.contextId, text: task.text, gloss: reveal ? { [task.cueLang]: task.cue } : {}, origin: 'session' as const };
+    return (
+      <p className="tl" lang={pack.manifest.bcp47} data-testid="task-sentence">
+        <TapLine pack={pack} lookup={lookup} source={source} {...(span && !reveal ? { blocked: span } : {})} {...(isBlank ? { hidden: gap } : {})} {...(span && !isBlank ? { highlight: span } : {})} guarded={!reveal} {...(onLookup && !reveal ? { onLookup } : {})} />
+      </p>
+    );
+  }
   const [a, b, c] = displayParts(pack, task.text, span, isBlank);
   return (
     <p className="tl" lang={pack.manifest.bcp47}>
@@ -35,7 +56,7 @@ export function Sentence({ pack, task, reveal }: { pack: LanguagePack; task: Rec
  * `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged).
  * `pieces` (ADR-0047): the answer starts as word pieces with a "Type instead" link; typing stays one tap away.
  */
-export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces'] }) {
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, lookup }: { lookup?: WordLookup; pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces'] }) {
   const testIdent = testId ?? (onDontKnow ? 'pretest' : 'recall');
   const { t } = useI18n();
   const [value, setValue] = useState('');
@@ -79,7 +100,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   return (
     <div className="stack" data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
       <p className="muted small">{task.taskType === 'seed-cloze' ? t('session.fill') : t('session.meaning')}</p>
-      <Sentence pack={pack} task={task} />
+      <Sentence pack={pack} task={task} {...(lookup ? { lookup } : {})} {...(onHint ? { onLookup: onHint } : {})} />
       {task.checkWith === 'pack' && task.cue && (
         <p className="muted" lang={task.cueLang}>
           {task.cue}

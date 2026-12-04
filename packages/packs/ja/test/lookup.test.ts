@@ -20,5 +20,8 @@ describe('ja tap-lookup over the seed lexicon', () => {
     expect(hit).toMatchObject({ surface: '納期', via: 'unit' });
     expect(hit.entries[0]!.reading).toBeTruthy();
   });
-  it('declares no reading aids until build-time tokens exist (no invented furigana)', () => expect(pack.readingAids).toBeUndefined());
+  it('reading aids come from build-time tokens only (ADR-0052): a word without a token reading gets none', () => {
+    expect(pack.readingAids?.defaultMode).toBe('auto-known');
+    expect(pack.readingAids?.annotate({ text: '納期', start: 0, end: 2 })).toBeUndefined();
+  });
 });

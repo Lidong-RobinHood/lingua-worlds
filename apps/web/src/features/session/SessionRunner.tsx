@@ -15,6 +15,8 @@ import { DeepCard, isDeepOnly } from './DeepCards';
 import { FloorCard } from './FloorCards';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
+import { useWordLookup } from '../reader/useWordLookup';
+import { WordSheet } from '../reader/WordSheet';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { countAnswer, emptyStats } from './sessionStats';
 import { mascotMood, nextMoodState, startMood } from './mascotMood';
@@ -36,6 +38,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const { profile, langs } = useProfile();
   const lang = query.lang ?? '';
   const entry = usePack(lang);
+  // ADR-0052: tap a word of the task sentence for the word sheet; a lookup before the answer counts as a hint
+  const lookup = useWordLookup(entry);
   const pl = langs.find((l) => l.lang === lang);
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
@@ -303,7 +307,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const progress = items.length ? t('session.progress', { i: Math.min(i + 1, items.length), n: items.length }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
-  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
+  const wordSheet = lookup.current ? <WordSheet word={lookup.current} entry={entry} onClose={lookup.close} /> : undefined;
+  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet ?? wordSheet };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>
@@ -390,7 +395,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const r = clean.results[clean.results.length - 1];
     return (
       <LessonShell {...shell}>
-        <Sentence pack={pack} task={task} reveal />
+        <Sentence pack={pack} task={task} reveal lookup={lookup} />
         <FeedbackPanel
           tone={r?.check.correct ? 'ok' : 'retry'}
           title={r?.check.correct ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
@@ -506,7 +511,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <LessonShell {...shell}>
         {breakNote}
         {situation}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} lookup={lookup} />
         {footer}
       </LessonShell>
     );
@@ -518,7 +523,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         <div className="card stack">
-          <Sentence pack={pack} task={step.task} reveal />
+          <Sentence pack={pack} task={step.task} reveal lookup={lookup} />
         </div>
         <FeedbackPanel
           tone={ok ? 'ok' : 'retry'}
