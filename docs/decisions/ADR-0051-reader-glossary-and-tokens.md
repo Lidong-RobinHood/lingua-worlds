@@ -26,3 +26,6 @@ Sizes (raw / gzip, loaded only when the reader opens): ja glossary 132 KB / ~45 
 - Gloss the remaining floor/example-sentence words too (≈ 1,400 ja, 900 fr, 600 es lemmas), or wait for a dictionary.
 - Furigana (`readingAids`) could now be built from the same tokens (LANGUAGE_PACK_SPEC §3.7); not done here.
 - ES enclitic split in the segmenter (dámelo → da + me + lo) is still not built; the glossary's form list covers the retelling forms.
+
+## Addendum (4 Dec 2026)
+Furigana, the word detail sheet, part of speech, levels, examples and per-character notes build on this data: see ADR-0052.
