@@ -2,7 +2,7 @@
 // "all text pairs ≥ 4.5:1, UI ≥ 3:1"; high contrast AAA 7:1). Pure functions: used by the AA test and report.
 
 /** UI_SPEC §4.2: tokens every world MUST define (colour ones in light and dark). */
-export const COLOUR_TOKENS = ['--c-bg', '--c-surface', '--c-surface-2', '--c-text', '--c-text-muted', '--c-primary', '--c-on-primary', '--c-accent', '--c-on-accent', '--c-ok', '--c-retry', '--c-line', '--c-focus', '--c-ornament', '--c-ornament-2'] as const;
+export const COLOUR_TOKENS = ['--c-bg', '--c-surface', '--c-surface-2', '--c-text', '--c-text-muted', '--c-primary', '--c-on-primary', '--c-accent', '--c-on-accent', '--c-ok', '--c-ok-soft', '--c-retry', '--c-retry-soft', '--c-primary-soft', '--c-line', '--c-focus', '--c-ornament', '--c-ornament-2'] as const;
 /** What a world adds besides colours: its reading typeface for the target language (§6) and its scene pattern art. */
 export const OTHER_TOKENS = ['--font-text', '--lh-text', '--fs-reading', '--pattern-bg', '--pattern-opacity'] as const;
 /** ADR-0048 addendum (owner decision, 3 Dec 2026): one coherent cartoon look. Shapes, outlines, shadows, UI and heading
@@ -32,6 +32,12 @@ export const PAIRS: readonly [string, string, Kind, string][] = [
   ['--c-primary', '--c-surface', 'text', 'links on cards'],
   ['--c-on-primary', '--c-primary', 'text', 'primary button label'],
   ['--c-on-accent', '--c-accent', 'text', 'badge / accent label'],
+  ['--c-text', '--c-ok-soft', 'text', 'text on the “right” panel (solid tint)'],
+  ['--c-ok', '--c-ok-soft', 'text', '“right” heading on its panel'],
+  ['--c-text', '--c-retry-soft', 'text', 'text on the “almost” panel and hints (solid tint)'],
+  ['--c-retry', '--c-retry-soft', 'text', '“almost” heading on its panel'],
+  ['--c-text', '--c-primary-soft', 'text', 'text on a selected choice'],
+  ['--c-primary', '--c-primary-soft', 'text', 'current tab, icon tiles, pressed links'],
   ['--c-ok', '--c-bg', 'text', '“right” text on the page'],
   ['--c-ok', '--c-surface', 'text', '“right” text on cards'],
   ['--c-retry', '--c-bg', 'text', '“almost” text on the page (amber, never red)'],

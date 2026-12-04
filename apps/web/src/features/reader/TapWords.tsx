@@ -24,9 +24,9 @@ export function RubyWord({ text, spans, show }: { text: string; spans: readonly 
   return <>{out}</>;
 }
 
-export function WordButton({ seg, k, spans, show, pressed, marked, onTap }: { seg: WordSegment; k: number; spans: readonly ReadingAnnotation[] | undefined; show(x: string): string; pressed: boolean; marked: boolean; onTap(k: number, el: HTMLButtonElement): void }) {
+export function WordButton({ seg, k, spans, show, pressed, marked, hit, onTap }: { /** part of the looked-up range (lesson style, ui/tokens/system.css) */ hit?: boolean; seg: WordSegment; k: number; spans: readonly ReadingAnnotation[] | undefined; show(x: string): string; pressed: boolean; marked: boolean; onTap(k: number, el: HTMLButtonElement): void }) {
   return (
-    <button type="button" className={`seg${marked ? ' mark' : ''}${spans?.length ? ' seg-ruby' : ''}`} data-start={seg.start} data-word={seg.text} aria-pressed={pressed} onClick={(e) => onTap(k, e.currentTarget)}>
+    <button type="button" className={`seg seg-word${marked ? ' mark' : ''}${hit ? ' is-hit' : ''}${spans?.length ? ' seg-ruby' : ''}`} data-start={seg.start} data-word={seg.text} aria-pressed={pressed} onClick={(e) => onTap(k, e.currentTarget)}>
       <RubyWord text={seg.text} spans={spans} show={show} />
     </button>
   );
@@ -68,7 +68,8 @@ export function TapLine({ pack, lookup, source, blocked, hidden, highlight, guar
     const inBlocked = !!blocked && sg.start < blocked[1] && sg.end > blocked[0];
     if (inBlocked) return; // rendered by upTo as plain text or as the gap
     upTo(sg.start, `g${k}`);
-    const marked = (!!highlight && sg.start >= highlight[0] && sg.end <= highlight[1]) || (!!cur && sg.start >= cur.start && sg.end <= cur.end);
+    const hit = !!cur && sg.start >= cur.start && sg.end <= cur.end;
+    const marked = (!!highlight && sg.start >= highlight[0] && sg.end <= highlight[1]) || hit;
     out.push(
       <WordButton
         key={k}
@@ -78,6 +79,7 @@ export function TapLine({ pack, lookup, source, blocked, hidden, highlight, guar
         show={show}
         pressed={cur?.k === k}
         marked={marked}
+        hit={hit}
         onTap={() => {
           if (lookup.open(text, segs, k, source, { ...(blocked ? { blocked } : {}), ...(guarded ? { guarded } : {}) })) onLookup?.();
         }}

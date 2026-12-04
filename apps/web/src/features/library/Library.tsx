@@ -17,7 +17,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const nav = useNav();
-  const { profile, langs } = useProfile();
+  const { profile } = useProfile();
   const entry = usePack(lang);
   const state = useLibrary(s, entry, profile?.id, uiLang);
   const top = useRef<HTMLDivElement>(null);
@@ -36,11 +36,6 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
   const queryPart = queryString({ tab, level, q, group });
   const listPath = `/library/${encodeURIComponent(lang)}${queryPart}`;
   const order = [uiLang, ...profile.supportLangs, ...(state.lib ? [state.lib.notesLang] : [])];
-  const otherLangs = langs
-    .filter((l) => l.enabled)
-    .map((l) => s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack)
-    .filter((p) => !!p?.library)
-    .map((p) => ({ lang: p!.manifest.lang, name: p!.manifest.displayName.native ?? p!.manifest.lang, bcp47: p!.manifest.bcp47 }));
   const tLib = state.tLib;
 
   let body;
@@ -60,7 +55,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
   else
     body = (
       <>
-        <LibraryIndex entry={entry} lib={state.lib} statuses={state.statuses} query={query} order={order} otherLangs={otherLangs.length > 1 ? otherLangs : []} />
+        <LibraryIndex entry={entry} lib={state.lib} statuses={state.statuses} query={query} order={order} />
         <HowWeTrack />
       </>
     );
@@ -72,6 +67,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
         <Screen
           title={sectionTitle}
           skin={entry?.pack.world?.id}
+          {...(detail ? {} : { hub: true })}
           {...(detail ? { back: { label: title, onClick: () => nav.go(listPath) } } : {})}
           // top-level tab screen (ADR-0048 tab bar): no Back on the index
         >

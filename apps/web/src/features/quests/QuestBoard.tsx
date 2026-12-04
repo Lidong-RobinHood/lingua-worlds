@@ -15,14 +15,15 @@ export function QuestBoard() {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
-  const { profile, langs } = useProfile();
+  const { profile, langs, currentLang } = useProfile();
   const [quests, setQuests] = useState<QuestView[] | undefined>();
 
   const load = useCallback(
     async (profileId: string) => {
-      setQuests(await s.fun.quests({ profileId, langs, packs: s.packs.map((p) => p.pack) }));
+      // the current language's quests only (ADR-0048 addendum 2); the engine still plans over every study language
+      setQuests((await s.fun.quests({ profileId, langs, packs: s.packs.map((p) => p.pack) })).filter((v) => v.quest.params['lang'] === currentLang));
     },
-    [s, langs],
+    [s, langs, currentLang],
   );
   useEffect(() => {
     if (profile) void load(profile.id);

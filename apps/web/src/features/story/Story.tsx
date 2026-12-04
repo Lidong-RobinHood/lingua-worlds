@@ -7,7 +7,7 @@ import type { ChapterState, PackStoryChapter, PackStorySeason, StoryLine, StoryT
 import { TapLine } from '../reader/TapWords';
 import { useWordLookup, type WordLookup } from '../reader/useWordLookup';
 import { WordSheet } from '../reader/WordSheetLazy';
-import { Screen } from '../../ui/components/Screen';
+import { Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -64,7 +64,7 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
       </Screen>
     );
   }
-  if (!season) return <p className="muted">{t('common.loading')}</p>;
+  if (!season) return <Skeleton label={t('common.loading')} />;
   const ch = chapter ? season.chapters.find((c) => String(c.n) === chapter) : undefined;
   const mark = async (c: PackStoryChapter, state: ChapterState) => {
     try {
@@ -187,7 +187,7 @@ function Line({ x, id, lookup, lang, bcp, tl, pick, speaker, onListen }: { x: St
     <div className="stack">
       <p>
         {speaker && <strong>{speaker}: </strong>}
-        <span className="tl" lang={bcp} data-testid="story-line">
+        <span className="tl" lang={bcp}>
           {pack && lookup.ready ? <TapLine pack={pack} lookup={lookup} source={{ id, text: x.text, gloss: x.gloss, ...(x.audio ? { audio: x.audio } : {}), origin: 'reader' }} /> : tl(x)}
         </span>
       </p>

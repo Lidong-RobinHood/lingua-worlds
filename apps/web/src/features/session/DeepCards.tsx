@@ -152,7 +152,7 @@ function OutputBlock({ item, pack, onDone }: Props & { item: Extract<DeepItem, {
             parts.map((s, k) => (
               <div key={k} className="stack">
                 <label className="row">
-                  <input type="checkbox" checked={k in picked} onChange={() => toggle(k, s)} disabled={!(k in picked) && Object.keys(picked).length >= item.rewriteWorst} />
+                  <input type="checkbox" className="check" checked={k in picked} onChange={() => toggle(k, s)} disabled={!(k in picked) && Object.keys(picked).length >= item.rewriteWorst} />
                   <span lang={pack.manifest.bcp47}>{s}</span>
                 </label>
                 {k in picked && <textarea aria-label={t('deep.rewrite')} rows={2} lang={pack.manifest.bcp47} value={picked[k]} onChange={(e) => setPicked((x) => ({ ...x, [k]: e.target.value }))} />}

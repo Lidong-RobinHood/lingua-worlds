@@ -6,14 +6,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { introOf } from '@lw/core';
 import type { ContentUnitRow, UnitMasteryState } from '@lw/core';
-import { Pills, Screen, Sheet, Skeleton } from '../../ui/components/Screen';
+import { Screen, Sheet, Skeleton } from '../../ui/components/Screen';
 import { Icon } from '../../ui/components/Icon';
-import { MascotSlot } from '../../ui/components/Mascot';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
-import { useWorld, useWorldLang } from '../../state/world';
 import type { MessageKey } from '../../i18n';
 
 /** Display grouping only (not an engine parameter): units per node and nodes per chapter. */
@@ -39,15 +37,12 @@ export function nodeState(units: readonly { state: UnitMasteryState }[]): UnitMa
 
 const STATE_KEY: Record<UnitMasteryState, MessageKey> = { new: 'path.state.new', learning: 'path.state.learning', mastered: 'path.state.mastered', 'needs-refresh': 'path.state.refresh' };
 
-export function PathMap({ lang: routeLang }: { lang?: string }) {
+export function PathMap() {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
-  const w = useWorld();
-  const { profile, langs } = useProfile();
-  const study = langs.filter((l) => l.enabled && l.role === 'study');
-  const lang = study.find((l) => l.lang === routeLang)?.lang ?? study.find((l) => l.lang === w.activeLang)?.lang ?? study[0]?.lang;
-  useWorldLang(lang);
+  // ADR-0048 addendum 2: the path of THE current language (switch in the top bar)
+  const { profile, currentLang: lang } = useProfile();
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
   const [units, setUnits] = useState<Unit[] | undefined>();
   const [open, setOpen] = useState<Node | undefined>();
@@ -74,30 +69,17 @@ export function PathMap({ lang: routeLang }: { lang?: string }) {
   }, [units]);
 
   if (!profile) return null;
-  const name = entry?.pack.manifest.displayName.native ?? lang ?? '';
   const nextNode = nodes.find((x) => x.state !== 'mastered');
   const startMixed = () => lang && nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=5&context=home`);
   const chapters: Node[][] = [];
   for (let k = 0; k < nodes.length; k += PER_CHAPTER) chapters.push(nodes.slice(k, k + PER_CHAPTER));
 
   return (
-    <Screen title={t('path.title')} skin="path">
-      {study.length > 1 && <Pills label={t('home.lang')} options={study.map((l) => l.lang)} value={lang} onChange={(l) => nav.go(`/learn/${encodeURIComponent(l)}`, { replace: true })} render={(l) => s.packs.find((p) => p.pack.manifest.lang === l)?.pack.manifest.displayName.native ?? l} />}
-      {!lang && <p className="muted">{t('path.none')}</p>}
+    <Screen title={t('path.title')} skin="path" hub lead={<p className="scene-line">{t(lang ? 'path.help' : 'path.none')}</p>}>
       {lang && (
-        <div className="hero stack">
-          <div className="mascot-row">
-            <MascotSlot expression="happy" size={56} />
-            <p style={{ margin: 0 }}>
-              <strong lang={entry?.pack.manifest.bcp47}>{name}</strong>
-              <br />
-              <span className="muted small">{t('path.help')}</span>
-            </p>
-          </div>
-          <button type="button" className="btn btn-primary btn-wide" onClick={startMixed} data-testid="path-continue">
-            ▶ {t('path.continue')}
-          </button>
-        </div>
+        <button type="button" className="btn btn-primary btn-wide" onClick={startMixed} data-testid="path-continue">
+          <Icon name="play" /> {t('path.continue')}
+        </button>
       )}
       {lang && !units && <Skeleton label={t('common.loading')} lines={4} />}
       <div className="path" data-testid="path">
@@ -132,7 +114,7 @@ export function PathMap({ lang: routeLang }: { lang?: string }) {
           actions={
             <>
               <button type="button" className="btn btn-primary btn-wide" onClick={startMixed}>
-                ▶ {t('path.practise')}
+                <Icon name="play" /> {t('path.practise')}
               </button>
               {open.state !== 'mastered' && (
                 <button type="button" className="btn btn-wide" onClick={() => nav.go(`/challenge/${encodeURIComponent(entry.pack.manifest.lang)}/${open.band[0]}-${open.band[1]}`)}>

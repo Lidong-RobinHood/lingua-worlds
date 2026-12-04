@@ -16,17 +16,21 @@ import { FloorCard } from './FloorCards';
 import { HookNotes, MediaCorner, ThemeNote, loadThemes } from '../memory/Hooks';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
-import { useWordLookup } from '../reader/useWordLookup';
-import { WordSheet } from '../reader/WordSheetLazy';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { countAnswer, emptyStats } from './sessionStats';
 import { mascotMood, nextMoodState, startMood } from './mascotMood';
 import { MascotSlot } from '../../ui/components/Mascot';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
+import { Icon } from '../../ui/components/Icon';
+import { ListenButtons } from '../../ui/components/Kit';
+import { TapText } from './TapText';
+import { RESUME_KEY, resumePoint } from './resume';
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
+/** Enter advances: the main button takes the focus without scrolling the card away. */
+const focusQuietly = (el: HTMLButtonElement | null) => el?.focus({ preventScroll: true });
 const stepOf = (x: DeepItem | undefined): SessionStep | undefined => (x && (x.kind === 'review' || x.kind === 'new') ? x.step : undefined);
 const DAY = 86_400_000;
 /** situation line of a practised item (the "today I can…" close). */
@@ -39,8 +43,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const { profile, langs } = useProfile();
   const lang = query.lang ?? '';
   const entry = usePack(lang);
-  // ADR-0052: tap a word of the task sentence for the word sheet; a lookup before the answer counts as a hint
-  const lookup = useWordLookup(entry);
   const pl = langs.find((l) => l.lang === lang);
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
@@ -179,6 +181,18 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     });
   }, [phase, profile, s, lang, minutes, query.context, query.sound, stats.retrievals, floorReport]);
 
+  // "Continue where you left off": the point reached is kept while the lesson runs and cleared when it ends, so a
+  // lesson that was closed (or lost with the tab) can be picked up from Today the same day. Study languages only.
+  const resumable = !!profile && pl?.role === 'study' && query.first !== '1';
+  const profileId = profile?.id;
+  const done = phase === 'end' || phase === 'empty';
+  useEffect(() => {
+    if (!resumable || !profileId || phase === 'loading') return;
+    const now = s.clock.now();
+    const value = done ? null : resumePoint({ lang, plannedMinutes: minutes, context: query.context ?? 'home', soundOff: query.sound === 'off', done: i, total: items.length, dayKey: s.clock.localDayKey(now) });
+    void s.repos.core.putSetting({ profileId, key: RESUME_KEY, value, updatedAt: now.getTime() });
+  }, [resumable, profileId, i, done, phase === 'loading']);
+
   if (!profile || !entry || !pl) return null;
   const pack = entry.pack;
   const item = items[i];
@@ -192,7 +206,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const endNow = () => {
     nav.guardLeave?.(undefined);
     s.clips.stop();
-    nav.go('/');
+    // replace: the phone's Back must not return into the ended lesson
+    nav.go('/', { replace: true });
   };
   const close = { label: t('session.close'), onClick: () => setLeaving(true) };
   const leaveSheet = leaving ? (
@@ -315,8 +330,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const progress = items.length ? t('session.progress', { i: Math.min(i + 1, items.length), n: items.length }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
-  const wordSheet = lookup.current ? <WordSheet word={lookup.current} entry={entry} onClose={lookup.close} /> : undefined;
-  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet ?? wordSheet };
+  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>
@@ -334,12 +348,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <>
         <SessionFinish
           sessionId={sessionId.current}
-          minutes={Math.max(1, Math.round((s.clock.now().getTime() - startedAt.current) / 60_000))}
+          startedAt={startedAt.current}
           retrievals={stats.retrievals}
           fresh={stats.fresh}
           pieces={stats.pieces}
-          onMore={() => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}`)}
-          onDone={() => nav.go(query.first === '1' ? '/onboarding/goal' : '/')}
+          onMore={() => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}`, { replace: true })}
+          onDone={() => nav.go(query.first === '1' ? '/onboarding/goal' : '/', { replace: true })}
           {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
         />
       </>
@@ -381,7 +395,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             onDone={next}
           />
         ) : (
-          <FloorCard key={i} item={item as PlanItem} pack={pack} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} />
+          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} />
         )}
         <p className="muted small">{t('common.unreviewed')}</p>
       </LessonShell>
@@ -410,7 +424,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const r = clean.results[clean.results.length - 1];
     return (
       <LessonShell {...shell}>
-        <Sentence pack={pack} task={task} reveal lookup={lookup} />
+        <Sentence pack={pack} task={task} reveal />
         <FeedbackPanel
           tone={r?.check.correct ? 'ok' : 'retry'}
           title={r?.check.correct ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
@@ -491,9 +505,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
               {info?.example && (
                 <div className="intro-example" data-testid="intro-example">
                   <p className="muted small">{t('intro.example')}</p>
-                  <p className="tl" lang={pack.manifest.bcp47}>
-                    {pack.text.typography.display(info.example)}
-                  </p>
+                  <TapText entry={entry} text={info.example} />
                   {info.exampleTranslation && (
                     <p className="muted" {...(info.exampleTranslationLang ? { lang: info.exampleTranslationLang } : {})} data-testid="intro-example-tr">
                       {info.exampleTranslation}
@@ -509,6 +521,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <button
           type="button"
           className="btn btn-primary btn-wide bottom"
+          ref={focusQuietly}
           onClick={() => {
             if (step.notice?.length) {
               setNoticeIdx(0);
@@ -527,7 +540,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <LessonShell {...shell}>
         {breakNote}
         {situation}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} lookup={lookup} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} />
         {footer}
       </LessonShell>
     );
@@ -539,7 +552,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         <div className="card stack">
-          <Sentence pack={pack} task={step.task} reveal lookup={lookup} />
+          <TapText entry={entry} id={step.task.contextId} text={step.task.text} mark={step.task.blank ?? step.task.highlight} {...(step.task.clipHash ? { audio: { clipHash: step.task.clipHash } } : {})} />
+          <p className="muted small tap-tip">
+            <Icon name="info" size={16} /> {t('session.tapTip')}
+          </p>
         </div>
         <FeedbackPanel
           tone={ok ? 'ok' : 'retry'}
@@ -551,12 +567,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           }
         >
+          <ListenButtons clips={s.clips} lang={pack.manifest.lang} clipHash={step.task.clipHash} />
           {ok && result.check.partial && <p data-testid="partial">{t(`session.partial.${result.check.partial}`)}</p>}
-          {step.task.clipHash && s.clips.has(pack.manifest.lang, step.task.clipHash) && (
-            <button type="button" className="btn" data-testid="listen" onClick={() => void s.clips.play(pack.manifest.lang, step.task.clipHash!)}>
-              ▶ {t('session.listen')}
-            </button>
-          )}
           <p lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang}>{t('session.answerWas', { a: step.task.expected.join(' · ') })}</p>
           {!ok && result.event.misconception && <p>{t('session.youWrote', { x: typed, y: result.expected })}</p>}
           {step.task.cue && (

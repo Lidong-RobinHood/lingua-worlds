@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { AppearancePrefs, AppliedWorld, RootAttrs, WorldArt, WorldDefinition, WorldTheme } from '@lw/core';
 import { useServices, type Services } from './services';
+import { WORLD_ASSET_WAIT_MS, bounded, serialQueue } from './worldQueue';
 
 export const NEUTRAL = 'neutral';
 /** Neutral chrome (copies of base.css --c-bg / theme colour). */
@@ -17,10 +18,6 @@ export interface WorldState {
   art?: WorldArt;
   prefs: AppearancePrefs;
   setPrefs(patch: Partial<AppearancePrefs>): void;
-  /** The study language chosen on Home (§4.5 "on language switch"). */
-  setActiveLang(lang: string | undefined): void;
-  /** The study language last reported by Home / a screen (tab bar links to Learn and Library use it). */
-  activeLang?: string;
   mascotOn: boolean;
   /** True during the mascot wave before a world change. */
   waving: boolean;
@@ -50,18 +47,17 @@ export async function preloadWorld(s: WithWorlds & Pick<Services, 'appearance'>)
   if (def) await def.loadTheme(last?.theme ?? def.defaultTheme).catch(() => undefined);
 }
 
-export function WorldProvider({ routeLang, neutralRoute, announce, children }: { routeLang?: string; /** true before a profile exists (welcome): the neutral look */ neutralRoute: boolean; announce(world: WorldDefinition | undefined): string; children: ReactNode }) {
+export function WorldProvider({ lang, neutralRoute, announce, children }: { /** the language in use: the route's language (a trial lesson, a deep link) or the learner's current language */ lang?: string; /** true before a profile exists (welcome): the neutral look */ neutralRoute: boolean; announce(world: WorldDefinition | undefined): string; children: ReactNode }) {
   const s = useServices();
   const worlds = useMemo(() => worldsOf(s), [s]);
   const [prefs, setPrefsState] = useState<AppearancePrefs>(() => s.appearance.readPrefs());
-  const [activeLang, setActiveLang] = useState<string | undefined>();
   const [osTick, setOsTick] = useState(0);
   const [shown, setShown] = useState<{ worldId: string; def?: WorldDefinition; art?: WorldArt }>(() => ({ worldId: s.appearance.lastApplied()?.world ?? NEUTRAL }));
   const [waving, setWaving] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const lastPackWorld = useRef(s.appearance.lastApplied()?.packWorld);
   const artCache = useRef(new Map<string, Promise<WorldArt | undefined>>());
-  const queue = useRef<Promise<void>>(Promise.resolve());
+  const queue = useRef(serialQueue());
   const generation = useRef(0);
   const prevLangWorld = useRef<string | undefined>(undefined);
   const first = useRef(true);
@@ -72,7 +68,6 @@ export function WorldProvider({ routeLang, neutralRoute, announce, children }: {
 
   const worldOfLang = (lang: string | undefined) => s.packs.find((p) => p.pack.manifest.lang === lang)?.pack.world?.id;
   const known = (id: string | undefined) => (id && worlds.some((w) => w.id === id) ? id : undefined);
-  const lang = routeLang ?? activeLang;
   // the world always follows the language in use: the pack's default world (LANGUAGE_PACK_SPEC §2; ADR-0048 addendum —
   // one coherent look on every screen, no pinned or plain world); before any language, the neutral look
   const langWorld = worldOfLang(lang) ?? known(lastPackWorld.current) ?? NEUTRAL;
@@ -93,34 +88,42 @@ export function WorldProvider({ routeLang, neutralRoute, announce, children }: {
 
   useEffect(() => {
     const gen = ++generation.current;
-    const animate = !first.current && prevLangWorld.current !== undefined && prevLangWorld.current !== langWorld;
+    // §4.5: only a change of the world that is SHOWN animates; leaving the neutral look (first lesson of onboarding)
+    // is silent — nothing is announced in the middle of a lesson
+    const from = prevLangWorld.current;
+    const animate = !first.current && from !== undefined && from !== target;
+    const say = animate && from !== NEUTRAL;
     first.current = false;
-    prevLangWorld.current = langWorld;
-    queue.current = queue.current.then(async () => {
+    prevLangWorld.current = target;
+    void queue.current(async () => {
       if (gen !== generation.current) return; // a newer change superseded this one
       let def = worlds.find((w) => w.id === target);
       const themeId = def?.defaultTheme ?? NEUTRAL;
       if (def) {
-        try {
-          await def.loadTheme(themeId);
-        } catch {
-          def = undefined; // offline without the world file: stay readable in the neutral world
-        }
+        // bounded: a stylesheet whose load never reports back must not hold the language switch (worldQueue.ts);
+        // after the wait the world is applied anyway and the CSS takes effect when it arrives
+        const css = await bounded(def.loadTheme(themeId), WORLD_ASSET_WAIT_MS);
+        if (!css.ok && css.reason === 'error') def = undefined; // offline without the world file: stay readable in the neutral world
       }
       const r = s.appearance.resolve(prefs);
       const chrome = def?.themes.find((t) => t.id === themeId)?.chrome ?? NEUTRAL_CHROME;
       const attrs: RootAttrs = { world: def?.id ?? NEUTRAL, theme: def ? themeId : NEUTRAL, ...r, themeColor: chrome[r.mode].themeColor, bg: chrome[r.mode].bg };
       if (def) lastPackWorld.current = def.id;
       const record: AppliedWorld = { world: attrs.world, theme: attrs.theme, ...(lastPackWorld.current ? { packWorld: lastPackWorld.current } : {}), chrome };
-      const art = def ? await artFor(def.id) : undefined;
+      const artId = def?.id;
+      const got = artId ? await bounded(artFor(artId), WORLD_ASSET_WAIT_MS) : undefined;
+      const art = got?.ok ? got.value : undefined;
       if (gen !== generation.current) return;
+      // art that was slower than the wait joins the shown world when it arrives
+      if (artId && got && !got.ok) void artFor(artId).then((late) => late && gen === generation.current && setShown((cur) => (cur.worldId === artId && !cur.art ? { ...cur, art: late } : cur)));
       if (animate) {
         setWaving(true);
         await new Promise((res) => setTimeout(res, r.motion === 'reduced' ? 0 : WAVE_MS));
         setShown({ worldId: attrs.world, ...(def ? { def } : {}), ...(art ? { art } : {}) });
         await s.appearance.transition(attrs, record, def?.transition ?? 'fade');
         setWaving(false);
-        setAnnouncement(announceRef.current(def));
+        // only a real pack world is announced (the neutral look before a profile exists is not a "world")
+        if (def && say) setAnnouncement(announceRef.current(def));
       } else {
         s.appearance.apply(attrs, record);
         setShown({ worldId: attrs.world, ...(def ? { def } : {}), ...(art ? { art } : {}) });
@@ -140,8 +143,8 @@ export function WorldProvider({ routeLang, neutralRoute, announce, children }: {
   );
 
   const value = useMemo<WorldState>(
-    () => ({ worldId: shown.worldId, ...(shown.def ? { def: shown.def } : {}), ...(shown.art ? { art: shown.art } : {}), prefs, setPrefs, setActiveLang, ...(activeLang ? { activeLang } : {}), mascotOn: prefs.mascot === 'on', waving, artFor, worlds, announcement }),
-    [shown, prefs, setPrefs, activeLang, waving, artFor, worlds, announcement],
+    () => ({ worldId: shown.worldId, ...(shown.def ? { def: shown.def } : {}), ...(shown.art ? { art: shown.art } : {}), prefs, setPrefs, mascotOn: prefs.mascot === 'on', waving, artFor, worlds, announcement }),
+    [shown, prefs, setPrefs, waving, artFor, worlds, announcement],
   );
   return (
     <WorldContext.Provider value={value}>
@@ -152,13 +155,4 @@ export function WorldProvider({ routeLang, neutralRoute, announce, children }: {
       </div>
     </WorldContext.Provider>
   );
-}
-
-/** Home and session screens report the study language they show (§4.5: a language switch changes the world). */
-export function useWorldLang(lang: string | undefined): void {
-  const w = useContext(WorldContext);
-  const set = w?.setActiveLang;
-  useEffect(() => {
-    if (lang) set?.(lang);
-  }, [set, lang]);
 }

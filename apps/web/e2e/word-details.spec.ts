@@ -96,7 +96,7 @@ for (const c of CASES) {
   });
 }
 
-test('es lesson: words of the task sentence open the sheet, the target stays closed, a lookup counts as a hint', async ({ page }) => {
+test('es lesson: no word can be looked up while an answer is pending; after the answer the sentence opens the word sheet', async ({ page }) => {
   test.setTimeout(180_000);
   const LANG = 'es';
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
@@ -122,41 +122,24 @@ test('es lesson: words of the task sentence open the sheet, the target stays clo
     await page.waitForTimeout(100);
   }
   await expect(recall).toBeVisible();
-  const line = recall.getByTestId('task-sentence');
-  const words = line.locator('button.seg');
-  await expect(words.first()).toBeVisible();
-  // the target span has no tappable word: no button starts inside it
-  const ctxId = await recall.getAttribute('data-context');
-  const ctx = ((await dump(page, `lingua-worlds:lang-${LANG}`, 'c_contexts')) as { id: string; text: string; json: { targetSpan?: [number, number] } }[]).find((r) => r.id === ctxId)!;
-  const [a, b] = ctx.json.targetSpan ?? [0, 0];
-  for (const w of await words.all()) {
-    const st = Number(await w.getAttribute('data-start'));
-    expect(st >= a && st < b).toBe(false);
-  }
-  await words.first().click();
-  const sheet = page.getByTestId('lookup');
-  await expect(sheet.getByTestId('word-headword')).toBeVisible();
-  await expect(sheet.getByTestId('word-hint-note')).toBeVisible();
-  // nothing that could give the answer away while the question is open
-  await expect(sheet.getByTestId('lookup-sentence')).toHaveCount(0);
-  await expect(sheet.getByTestId('word-example')).toHaveCount(0);
-  await axe(page);
-  await sheet.getByTestId('sheet-close').click();
-  await expect(sheet).toHaveCount(0);
+  // honest mastery (golden rule 6): an open question offers no tap words and no reading aids
+  await expect(recall.locator('button.seg')).toHaveCount(0);
+  await expect(recall.locator('rt')).toHaveCount(0);
 
   await typeAnswer(page, await correctAnswer(page, LANG));
   await page.getByRole('button', { name: 'Check · sure' }).click();
-  await page.getByText('✓ Right').waitFor();
-  const events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string; hintsUsed?: number; masteryEligible: boolean; ts: number }[];
-  const last = events.filter((e) => e.kind === 'review').sort((x, y) => y.ts - x.ts)[0]!;
-  expect(last.hintsUsed).toBe(1);
-  expect(last.masteryEligible).toBe(false);
-  // after the answer every word can be looked up, the target too
-  const after = page.getByTestId('task-sentence').locator('button.seg');
-  let inTarget = 0;
-  for (const w of await after.all()) {
-    const st = Number(await w.getAttribute('data-start'));
-    if (st >= a && st < b) inTarget++;
-  }
-  expect(inTarget).toBeGreaterThan(0);
+  const fb = page.getByTestId('feedback');
+  await fb.waitFor();
+  const events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string; hintsUsed?: number; ts: number }[];
+  expect(events.filter((e) => e.kind === 'review').sort((x, y) => y.ts - x.ts)[0]!.hintsUsed ?? 0).toBe(0);
+  // after the answer every word of the sentence opens the word sheet
+  const words = fb.locator('button.seg');
+  await expect(words.first()).toBeVisible();
+  await words.first().click();
+  const sheet = page.getByTestId('lookup');
+  await expect(sheet.getByTestId('word-headword')).toBeVisible();
+  await expect(sheet.getByTestId('word-hint-note')).toHaveCount(0);
+  await axe(page);
+  await sheet.getByTestId('sheet-close').click();
+  await expect(sheet).toHaveCount(0);
 });

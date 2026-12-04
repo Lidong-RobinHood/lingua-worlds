@@ -8,6 +8,7 @@
   --c-bg: #fbf7ef; --c-surface: #ffffff; --c-surface-2: #f2ece0; --c-text: #1f2a30; --c-text-muted: #55636b;
   --c-primary: #264653; --c-on-primary: #ffffff; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
   --c-ok: #2a6f4f; --c-retry: #8a5a1c; --c-line: #d9d0c0; --c-focus: #1d6fa5; --c-ornament: #e9c46a; --c-ornament-2: #2a9d8f;
+  --c-ok-soft: #e1ebe6; --c-retry-soft: #f9f0d8; --c-primary-soft: #e5e9ea;
   --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px; --bw: 1px;
   --e-1: 0 3px 0 var(--c-line-edge); --e-2: 0 5px 0 var(--c-line-edge);
   --e-3: 0 -2px 0 var(--c-line-edge), 0 12px 28px rgb(0 0 0 / 16%);
@@ -16,11 +17,13 @@
   --font-display: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Arial Rounded MT Bold', system-ui, sans-serif;
   --font-script: var(--font-display);
   --lh-text: 1.6; --lh-heading: 1.2; --fs-body-min: 16px; --fs-reading: 1.25rem; --text-scale: 1;
-  --t-xs: calc(0.8rem * var(--text-scale)); --t-sm: calc(0.9rem * var(--text-scale)); --t-md: calc(1rem * var(--text-scale));
-  --t-lg: calc(1.25rem * var(--text-scale)); --t-xl: calc(1.75rem * var(--text-scale)); --t-hero: calc(2.4rem * var(--text-scale));
+  /* five type steps (ADR-0048 addendum 2): 13 / 15 / 16 / 20 / 28 px; --t-hero is the one display size for a single TL word */
+  --t-xs: calc(0.8125rem * var(--text-scale)); --t-sm: calc(0.9375rem * var(--text-scale)); --t-md: calc(1rem * var(--text-scale));
+  --t-lg: calc(1.25rem * var(--text-scale)); --t-xl: calc(1.75rem * var(--text-scale)); --t-hero: calc(2.25rem * var(--text-scale));
   --ease-world: cubic-bezier(0.34, 1.4, 0.64, 1); --motion-energy: 1;
   --d-instant: 80ms; --d-fast: 140ms; --d-base: 240ms; --d-slow: 420ms; --d-reward: 900ms;
-  --s-0: 0; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 40px;
+  /* 8-pt spacing scale with 4-pt half steps (ADR-0048 addendum 2) */
+  --s-0: 0; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px; --s-8: 48px;
   --frame-style: solid; --reward-style: sticker; --pattern-bg: none; --pattern-opacity: 0;
   --z-base: 0; --z-sticky: 10; --z-sheet: 20; --z-toast: 30; --z-modal: 40;
   /* ADR-0048 playful shell */
@@ -29,9 +32,8 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --c-primary-edge: color-mix(in srgb, var(--c-primary) 72%, #000);
   --c-line-edge: color-mix(in srgb, var(--c-line) 78%, var(--c-text) 22%);
-  --c-ok-soft: color-mix(in srgb, var(--c-ok) 14%, var(--c-surface));
-  --c-retry-soft: color-mix(in srgb, var(--c-accent) 26%, var(--c-surface));
-  --c-primary-soft: color-mix(in srgb, var(--c-primary) 12%, var(--c-surface));
+  /* the soft tints (--c-ok-soft, --c-retry-soft, --c-primary-soft) are SOLID colours set with each colour set: text sits
+     on them, and a computed mix is not the same in every browser engine (known-pitfalls, WebKit contrast) */
   --tabbar-h: 64px; --appbar-h: 52px;
   color-scheme: light;
 }
@@ -40,6 +42,7 @@
   --c-bg: #141a1e; --c-surface: #1d252a; --c-surface-2: #253037; --c-text: #eef2f3; --c-text-muted: #a9b6bc;
   --c-primary: #8ecae6; --c-on-primary: #10202a; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
   --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6; --c-ornament: #b8953f; --c-ornament-2: #5fb3a8;
+  --c-ok-soft: #2d413e; --c-retry-soft: #424236; --c-primary-soft: #2b3941;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -47,12 +50,12 @@
     --c-bg: #141a1e; --c-surface: #1d252a; --c-surface-2: #253037; --c-text: #eef2f3; --c-text-muted: #a9b6bc;
     --c-primary: #8ecae6; --c-on-primary: #10202a; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
     --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6; --c-ornament: #b8953f; --c-ornament-2: #5fb3a8;
+    --c-ok-soft: #2d413e; --c-retry-soft: #424236; --c-primary-soft: #2b3941;
     color-scheme: dark;
   }
 }
-/* dark: edges go darker than the surface, soft tints stay dim */
-:root[data-mode='dark'] { --c-line-edge: color-mix(in srgb, var(--c-line) 55%, #000); --c-primary-edge: color-mix(in srgb, var(--c-primary) 55%, #000);
-  --c-ok-soft: color-mix(in srgb, var(--c-ok) 16%, var(--c-surface)); --c-retry-soft: color-mix(in srgb, var(--c-accent) 18%, var(--c-surface)); }
+/* dark: edges go darker than the surface */
+:root[data-mode='dark'] { --c-line-edge: color-mix(in srgb, var(--c-line) 55%, #000); --c-primary-edge: color-mix(in srgb, var(--c-primary) 55%, #000); }
 @media (prefers-reduced-motion: reduce) { :root { --d-fast: 0ms; --d-base: 0ms; --d-slow: 0ms; --d-reward: 0ms; } }
 
 /* ---------- native-app feel: full height, safe areas, no browser chrome behaviour ---------- */
@@ -125,7 +128,7 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 /* ---------- app bar (every screen) and screen entry motion ---------- */
 .appbar { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: var(--appbar-h);
   margin: 0 calc(-1 * var(--s-4)); padding: calc(var(--s-1) + env(safe-area-inset-top, 0px) * 0) var(--s-3) var(--s-1);
-  background: color-mix(in srgb, var(--c-bg) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); }
+  background: var(--c-bg); }
 .appbar-actions { display: flex; gap: var(--s-1); align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 .backbtn { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 var(--s-3) 0 var(--s-1); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--c-primary); font: inherit; font-weight: var(--fw-bold); cursor: pointer; }
 .backbtn:active { background: var(--c-primary-soft); }

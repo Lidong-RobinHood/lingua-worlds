@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { dictationDiff } from '@lw/core';
 import type { DictationResult } from '@lw/core';
 import { AccentBar } from '../../ui/components/AccentBar';
-import { Pills, Screen } from '../../ui/components/Screen';
+import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -29,7 +29,7 @@ export function Dictation({ textId, query }: { textId: string; query: Record<str
   const input = useRef<HTMLTextAreaElement>(null);
   const composing = useRef(false);
   useEffect(() => () => s.clips.stop(), [s]);
-  if (!entry || !texts) return <p>{t('common.loading')}</p>;
+  if (!entry || !texts) return <Skeleton label={t('common.loading')} />;
   const back = () => nav.go(text ? textHref('read', text.id, lang!) : '/read');
   if (!text || !profile)
     return (

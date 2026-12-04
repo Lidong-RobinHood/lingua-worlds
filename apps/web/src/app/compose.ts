@@ -68,6 +68,8 @@ export interface PlatformDeps {
   sfx: Sfx;
   /** Device voice for words without a pack clip (ARCHITECTURE §3.3 BrowserTTS; local voices only). */
   tts?: Pick<TTS, 'listVoices' | 'speak'>;
+  /** Connectivity for the offline badge. */
+  online?: Services['online'];
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
@@ -149,5 +151,6 @@ export function compose(p: PlatformDeps): Services {
     sfx: p.sfx,
     ...(p.recorder ? { recorder: p.recorder } : {}),
     ...(p.tts ? { tts: p.tts } : {}),
+    ...(p.online ? { online: p.online } : {}),
   };
 }

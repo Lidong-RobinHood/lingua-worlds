@@ -6,7 +6,7 @@
 // smart / none) remembered per language; a tap opens the word detail sheet.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReaderText } from '@lw/core';
-import { Pills, Screen } from '../../ui/components/Screen';
+import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -40,7 +40,7 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
 
   useEffect(() => () => (run.current++, s.clips.stop()), [s]);
 
-  if (!entry || !texts) return <p>{t('common.loading')}</p>;
+  if (!entry || !texts) return <Skeleton label={t('common.loading')} />;
   const pack = entry.pack;
   if (!text)
     return (

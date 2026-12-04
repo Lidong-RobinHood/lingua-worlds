@@ -304,3 +304,13 @@ export async function endLesson(page: Page): Promise<void> {
   await page.getByTestId('leave-sheet').getByRole('button', { name: 'End for now' }).click();
   await page.getByTestId('lesson').waitFor({ state: 'detached' });
 }
+
+/** The one language switcher (ADR-0048 addendum 2): top bar of every tab → sheet → a study language. */
+export async function switchLang(page: Page, lang: string): Promise<void> {
+  const sw = page.getByTestId('lang-switch');
+  if ((await sw.getAttribute('data-lang')) === lang) return;
+  await sw.click();
+  await page.getByTestId('lang-sheet').getByTestId(`lang-${lang}`).click();
+  await page.getByTestId('lang-sheet').waitFor({ state: 'detached' });
+  await expect(page.getByTestId('lang-switch')).toHaveAttribute('data-lang', lang);
+}

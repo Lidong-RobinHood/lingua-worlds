@@ -11,6 +11,8 @@ import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { useToast } from '../../state/toast';
+import { MascotAvatar } from '../../ui/components/MascotAvatar';
 
 const BEGINNER = '__beginner';
 const NOT_SURE = '__not_sure';
@@ -19,6 +21,7 @@ export function MyLanguages({ add, added }: { add?: boolean; added?: string }) {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const nav = useNav();
+  const toast = useToast();
   const { profile, langs, reload } = useProfile();
   const [adding, setAdding] = useState<boolean>(!!add);
   const [pick, setPick] = useState<{ lang: string; role: PackRole; level: string } | undefined>();
@@ -68,20 +71,23 @@ export function MyLanguages({ add, added }: { add?: boolean; added?: string }) {
           const canStop = active.length > 1;
           return (
             <section key={l.lang} className="card stack" data-testid={`mylang-${l.lang}`}>
-              <div className="row" style={{ justifyContent: 'space-between' }}>
-                <h2 style={{ margin: 0 }} lang={m?.bcp47}>
-                  {m?.displayName.native ?? l.lang}
-                </h2>
-                <span className="muted small">{languageName(l.lang, uiLang)}</span>
+              <div className="lang-head">
+                <MascotAvatar lang={l.lang} />
+                <div className="row-main">
+                  <h2 className="row-title" lang={m?.bcp47}>
+                    {m?.displayName.native ?? l.lang}
+                  </h2>
+                  <span className="row-sub">{languageName(l.lang, uiLang)}</span>
+                </div>
               </div>
-              <Pills<PackRole> label={t('langs.role', { lang: m?.displayName.native ?? l.lang })} options={['study', 'trial']} value={l.role} onChange={(role) => void put({ ...l, role })} render={(r) => t(r === 'study' ? 'onb.packs.study' : 'onb.packs.trial')} />
-              <div className="row">
+              <Pills<PackRole> variant="seg" label={t('langs.role', { lang: m?.displayName.native ?? l.lang })} options={['study', 'trial']} value={l.role} onChange={(role) => void put({ ...l, role })} render={(r) => t(r === 'study' ? 'onb.packs.study' : 'onb.packs.trial')} />
+              <div className="lang-actions">
                 {l.role === 'study' && (
                   <button type="button" className="linkbtn" onClick={() => nav.go(`/placement/${l.lang}`)}>
                     {t('placement.check')}
                   </button>
                 )}
-                <button type="button" className="linkbtn" disabled={!canStop} onClick={() => setStop(l)}>
+                <button type="button" className="linkbtn quiet" disabled={!canStop} onClick={() => setStop(l)}>
                   {t('langs.stop')}
                 </button>
               </div>
@@ -135,7 +141,7 @@ export function MyLanguages({ add, added }: { add?: boolean; added?: string }) {
                   </button>
                   {on && pick && (
                     <div className="choice-detail stack">
-                      <Pills<PackRole> label={m.displayName.native ?? m.id} options={['study', 'trial']} value={pick.role} onChange={(role) => setPick({ ...pick, role })} render={(r) => t(r === 'study' ? 'onb.packs.study' : 'onb.packs.trial')} />
+                      <Pills<PackRole> variant="seg" label={m.displayName.native ?? m.id} options={['study', 'trial']} value={pick.role} onChange={(role) => setPick({ ...pick, role })} render={(r) => t(r === 'study' ? 'onb.packs.study' : 'onb.packs.trial')} />
                       {pick.role === 'study' && (
                         <Pills label={t('onb.packs.level')} options={[BEGINNER, NOT_SURE, ...m.levels.map((l) => l.label)]} value={pick.level || undefined} onChange={(level) => setPick({ ...pick, level })} render={(v) => (v === BEGINNER ? t('onb.level.starting') : v === NOT_SURE ? t('onb.level.notSure') : (() => { const l = m.levels.find((x) => x.label === v)!; return l.label === l.cefrApprox ? l.label : `${l.label} (≈ ${l.cefrApprox})`; })())} />
                       )}
@@ -158,8 +164,11 @@ export function MyLanguages({ add, added }: { add?: boolean; added?: string }) {
             type="button"
             className="btn btn-primary btn-wide"
             onClick={() => {
-              void put({ ...stop, enabled: false });
+              const row = stop;
+              void put({ ...row, enabled: false });
               setStop(undefined);
+              // nothing is deleted, so Undo simply brings the language back
+              toast.show(t('toast.langStopped', { lang: manifest(row.lang)?.displayName.native ?? row.lang }), { label: t('toast.undo'), run: () => void put({ ...row, enabled: true }) });
             }}
           >
             {t('langs.stopConfirm')}
