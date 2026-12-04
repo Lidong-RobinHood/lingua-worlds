@@ -30,6 +30,7 @@ export const PROVIDER_IDS = {
   gemini: 'gemini',
   groqWhisper: 'groq-whisper',
   webSpeech: 'web-speech',
+  whisperLocal: 'whisper-local',
 } as const;
 
 /** Suggested chain when the learner adds keys (PROMPTS §0.1, ADR-0031). Gemini is never suggested. */
@@ -156,7 +157,30 @@ export const WEB_SPEECH: ProviderConfig = {
   hints: { jsonReliability: 'high', maxOutputTokens: 0, supportsJsonSchema: false },
 };
 
-export const PROVIDERS: readonly ProviderConfig[] = [MISTRAL, GROQ, OPENROUTER, GEMINI, GROQ_WHISPER, WEB_SPEECH];
+/**
+ * On-device speech recognition (ADR-0055): OpenAI Whisper "base" (8-bit ONNX export) run with WebAssembly. The
+ * model is downloaded from the app's own site on the learner's tap and kept on the device; no audio leaves it.
+ */
+export const WHISPER_LOCAL: ProviderConfig = {
+  meta: {
+    id: PROVIDER_IDS.whisperLocal,
+    label: 'On-device speech recognition',
+    kind: 'free',
+    needsKey: false,
+    offline: true,
+    privacy: 'local',
+    trainsOnInput: 'no',
+    termsUrl: '',
+    termsCheckedOn: NOT_CHECKED,
+    endpoints: [],
+  },
+  caps: { streaming: false },
+  keyId: '',
+  defaultModel: 'whisper-base-q8',
+  hints: { jsonReliability: 'high', maxOutputTokens: 0, supportsJsonSchema: false },
+};
+
+export const PROVIDERS: readonly ProviderConfig[] = [MISTRAL, GROQ, OPENROUTER, GEMINI, GROQ_WHISPER, WEB_SPEECH, WHISPER_LOCAL];
 
 /** Every origin any provider may contact (CSP `connect-src`, PRIVACY §3.2). */
 export function providerEndpoints(): string[] {

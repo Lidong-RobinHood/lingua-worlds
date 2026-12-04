@@ -6,10 +6,10 @@ import type { AbortSignalLike, BlobLike, Capabilities, LangTag, ProviderMeta, Re
 import { GROQ_WHISPER, ProviderError, STT_TIMEOUT_MS } from '@lw/core';
 import type { AdapterDeps } from './common';
 import { readKey, sendWithTimeout } from './common';
+import { recordingFileName } from '../platform/web/pcm';
 
 export const GROQ_TRANSCRIBE_URL = `${GROQ_WHISPER.meta.endpoints[0]}/openai/v1/audio/transcriptions`;
 
-const EXT: Record<string, string> = { 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/flac': 'flac' };
 
 /** ISO-639-1 primary subtag of a BCP-47 tag (Whisper's `language` field). */
 export function primaryLanguage(tag: LangTag): string {
@@ -31,7 +31,16 @@ export class GroqWhisperSTT implements STT {
   readonly caps: Capabilities = GROQ_WHISPER.caps;
 
   constructor(
-    private readonly deps: AdapterDeps & { recorder?: Recorder; randomHex?: () => string },
+    private readonly deps: AdapterDeps & {
+      recorder?: Recorder;
+      randomHex?: () => string;
+      /**
+       * Re-packs the recording as 16 kHz mono WAV before the upload (ADR-0055). iPhone records fragmented MP4,
+       * which transcription services may refuse; WAV is read everywhere and is small (32 KB per second). If the
+       * conversion fails, the original recording is sent with the file extension of its real container.
+       */
+      toWav?: (audio: BlobLike) => Promise<BlobLike>;
+    },
     private readonly purpose = 'speech to text',
   ) {}
 
@@ -51,11 +60,20 @@ export class GroqWhisperSTT implements STT {
 
   /** `prompt` is passed to Whisper as context; callers must never put the expected answer in it. */
   async transcribe(audio: BlobLike, opts: { lang: LangTag; prompt?: string; signal?: AbortSignalLike }): Promise<SttResult> {
+    if (audio.size === 0) throw new ProviderError('unknown', this.meta.id, 'no-audio');
     const key = await readKey(this.deps.vault, GROQ_WHISPER.keyId, this.meta.id);
+    let file = audio;
+    if (this.deps.toWav) {
+      try {
+        file = await this.deps.toWav(audio);
+      } catch {
+        file = audio;
+      }
+    }
     const boundary = this.boundary();
     const fields: Record<string, string> = { model: this.deps.model ?? GROQ_WHISPER.defaultModel!, language: primaryLanguage(opts.lang), response_format: 'json', temperature: '0' };
     if (opts.prompt) fields['prompt'] = opts.prompt;
-    const body = multipartBody(fields, { field: 'file', name: `utterance.${EXT[audio.type.split(';')[0] ?? ''] ?? 'webm'}`, blob: audio }, boundary);
+    const body = multipartBody(fields, { field: 'file', name: recordingFileName(file.type), blob: file }, boundary);
     const res = await sendWithTimeout(
       this.deps.http,
       { url: GROQ_TRANSCRIBE_URL, method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': `multipart/form-data; boundary=${boundary}` }, body, purpose: this.purpose, providerId: this.meta.id },
@@ -74,10 +92,10 @@ export class GroqWhisperSTT implements STT {
   }
 
   /** Push-to-talk: records with the Recorder port; `stop()` sends the utterance and reports `final`. */
-  async start(opts: { lang: LangTag; interim?: boolean; hints?: string[]; signal?: AbortSignalLike }, on: { partial?(t: string): void; final(r: SttResult): void; error(e: ProviderError): void }): Promise<SttSession> {
+  async start(opts: { lang: LangTag; interim?: boolean; hints?: string[]; signal?: AbortSignalLike }, on: { partial?(t: string): void; final(r: SttResult): void; error(e: ProviderError): void; level?(v: number): void }): Promise<SttSession> {
     const rec = this.deps.recorder;
     if (!rec || !(await rec.isAvailable())) throw new ProviderError('unknown', this.meta.id, 'no-recorder');
-    await rec.start();
+    await rec.start(on.level ? { onLevel: (v) => on.level!(v) } : {});
     let aborted = false;
     return {
       stop: async () => {

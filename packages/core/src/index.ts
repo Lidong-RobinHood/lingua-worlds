@@ -6,6 +6,7 @@ export type * from './model/rows';
 export type * from './model/unit';
 export type * from './ports/binary';
 export type * from './ports/platform';
+export { RecorderError } from './ports/platform';
 export * from './ports/providers';
 export type * from './ports/repositories';
 export * from './util/day';
