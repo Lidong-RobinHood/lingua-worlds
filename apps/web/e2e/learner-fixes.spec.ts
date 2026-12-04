@@ -72,4 +72,8 @@ test('level step honesty: a pack whose content starts above the chosen level say
   await page.getByRole('button', { name: /Start my first lesson/ }).click();
   await page.getByTestId('floor-opener').waitFor();
   await expect(page.getByTestId('level-coverage')).toBeVisible();
+  // S7: the same calm note on Today's plan card, and on the first card of any later session
+  await page.goto('./#/');
+  await expect(page.getByTestId('plan-card').getByTestId('level-coverage')).toHaveText(/^Starter content here is around N\d(–N\d)?; beginner units are coming\.$/);
+  await axe(page);
 });

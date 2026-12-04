@@ -16,6 +16,7 @@ import { useServices } from '../../state/services';
 import { useToast } from '../../state/toast';
 import { GOAL_CHOICES, useDailyGoal } from '../../state/goal';
 import { MascotLine, MascotSlot } from '../../ui/components/Mascot';
+import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
 
 // below the fold and often empty: loaded after the first paint (UI_SPEC §10 initial-JS budget)
@@ -154,6 +155,8 @@ export function Home() {
               </p>
             </div>
           </div>
+          {/* S7: beginner honesty beyond onboarding — content range from the pack's own data, calm, no count */}
+          <LevelCoverageNote entry={s.packs.find((p) => p.pack.manifest.lang === lang)} chosen={langs.find((l) => l.lang === lang)?.selfRatedLevel} />
           {deep && !resume && estMin !== undefined && estMin > 0 && (
             <div data-testid="home-deep">
               <p>{t('home.deep')}</p>
