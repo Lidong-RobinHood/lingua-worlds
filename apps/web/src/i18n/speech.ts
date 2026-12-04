@@ -45,6 +45,9 @@ export const speechEn = {
   'speak.model.err.other': 'The download did not finish. Tap again to retry.',
   'speak.offer.browser': 'Switch on the browser’s speech recognition',
   'speak.routeNow': 'On this device now',
+  'speak.sayIt.title': 'Say it',
+  'speak.sayIt.help': 'Optional: say the line aloud, then compare with the model. Nothing is graded.',
+  'speak.sheet.title': 'Say it aloud',
 } as const;
 
 export type SpeechKey = keyof typeof speechEn;

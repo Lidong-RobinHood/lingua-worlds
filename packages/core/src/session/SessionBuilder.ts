@@ -71,6 +71,12 @@ export interface ScreenPlanInput {
   readingPosition: number;
   /** §9.7 theme of the day (ADR-0053): preferred scene and culture touch; never loosens a floor rule. */
   theme?: SessionTheme;
+  /**
+   * This plan continues a lesson that was left earlier the same day ("Continue where you left off"). The floor is
+   * unchanged — the plan still opens with a TL scene, voice first — but the opener takes the short later-in-the-day
+   * form and avoids the scenes the learner already met in that lesson when the pack has another one.
+   */
+  resumed?: { sceneIds: readonly string[] };
   rng: Rng;
 }
 
@@ -113,9 +119,13 @@ export function planSeconds(p: SessionPlan): number {
   return p.items.reduce((s, i) => s + i.seconds, 0);
 }
 
-function opener(floor: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: Rng, themeSceneId?: string): PlanItem {
+function opener(all: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: Rng, themeSceneId?: string, seen: readonly string[] = []): PlanItem {
+  const textFirst = soundOff || !all.scenes.some((s) => s.audio);
+  // a resumed lesson: other scenes first; the seen ones stay as the fallback so the opener always exists
+  const usable = all.scenes.filter((s) => textFirst || s.audio);
+  const fresh = usable.filter((s) => !seen.includes(s.id));
+  const floor = { scenes: fresh.length ? fresh : usable };
   const withAudio = floor.scenes.filter((s) => s.audio);
-  const textFirst = soundOff || withAudio.length === 0;
   // §9.7: the theme scene leads when it fits the opener rules (text-first: any; audio: has a clip; later: short enough)
   const lead = (pool: readonly FloorScene[]) => (themeSceneId ? pool.find((s) => s.id === themeSceneId) : undefined);
   if (textFirst) {
@@ -181,7 +191,7 @@ function naturalMoment(floor: FloorContent, minutes: number, soundOff: boolean, 
 export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   if (!i.floor.scenes.length) throw new FloorViolation(['voiceFirst', 'scene']);
   if (!i.floor.culture.length) throw new FloorViolation(['culture']);
-  const open = opener(i.floor, i.soundOff, i.firstOfDay, i.rng, i.theme?.sceneId);
+  const open = opener(i.floor, i.soundOff, i.firstOfDay && !i.resumed, i.rng, i.theme?.sceneId, i.resumed?.sceneIds);
   const nat = naturalMoment(i.floor, i.minutes, i.soundOff, i.readingPosition, i.rng);
   const themeCulture = i.theme ? i.floor.culture.find((c) => c.id === i.theme!.cultureId) : undefined;
   const cultureItem = themeCulture ?? shuffle(i.floor.culture, i.rng)[0]!;

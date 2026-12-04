@@ -265,7 +265,7 @@ export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, o
               </button>
             )}
           </div>
-          <fieldset className="stack">
+          <fieldset className="stack choice-group">
             <legend>{t('speak.selfCheck')}</legend>
             <div className="row">
               <button type="button" className="btn" aria-pressed={selfDone} onClick={() => setSelfDone(true)}>

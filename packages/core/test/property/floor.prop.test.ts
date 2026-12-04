@@ -45,4 +45,21 @@ describe('immersion floor property (TEST_PLAN §4.2)', () => {
       { numRuns: 1000 },
     );
   });
+  it('a resumed lesson (any set of scenes already shown) keeps the whole floor and its opener', () => {
+    fc.assert(
+      fc.property(fc.constantFrom(2, 5, 15), floorArb, fc.boolean(), fc.boolean(), fc.subarray(['s0', 's1', 's2', 's3', 'unknown']), fc.integer(), (minutes, floor, soundOff, firstOfDay, sceneIds, seed) => {
+        const p = buildScreenPlan({ minutes, reviews: [step('r0', 'W', false)], newSteps: [], floor, soundOff, firstOfDay, readingPosition: 50, resumed: { sceneIds }, rng: seededRng(seed) });
+        for (const s of ['voiceFirst', 'scene', 'natural', 'culture', 'output'] as const) expect(p.floor.slots[s]).toBeDefined();
+        const open = p.items[0]!;
+        expect(open.kind).toBe('opener');
+        if (open.kind !== 'opener') return;
+        expect(open.scenes).toHaveLength(1);
+        // voice first whenever the pack has scene audio and sound is on
+        expect(p.floor.voiceFirst).toBe(!soundOff && floor.scenes.some((x) => x.audio) ? 'audio' : 'text-fallback');
+        // another scene whenever one exists
+        if (floor.scenes.some((x) => !sceneIds.includes(x.id))) expect(sceneIds).not.toContain(open.scenes[0]!.id);
+      }),
+      { numRuns: 500 },
+    );
+  });
 });

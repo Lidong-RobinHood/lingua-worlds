@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { useEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introOf, overrideOffered, reaskOffset, uuidv7 } from '@lw/core';
+import { hookMoment, insertReask, introOf, overrideOffered, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
 import type { BlockSummary, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
@@ -25,7 +25,9 @@ import { EmptyState } from '../../ui/components/EmptyState';
 import { Icon } from '../../ui/components/Icon';
 import { ListenButtons } from '../../ui/components/Kit';
 import { TapText } from './TapText';
-import { RESUME_KEY, resumePoint } from './resume';
+import { RESUME_KEY, resumeFor, resumePoint, type ResumePoint } from './resume';
+import { SayIt } from '../speech/lazy';
+import { useMicrophone } from '../speech/useMicrophone';
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
@@ -73,6 +75,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const mood = useRef(startMood());
   /** the calm close sheet (X or browser back); answers are already saved, so leaving loses nothing */
   const [leaving, setLeaving] = useState(false);
+  /** ADR-0055 addendum: a way to speak on this device (recogniser or recorder) — the optional "Say it" card needs one */
+  const mic = useMicrophone(entry?.pack.manifest.bcp47);
+  /** opening scenes the lesson this one continues already showed (and, once planned, this lesson's own) */
+  const seenScenes = useRef<string[]>([]);
   const guardLeave = nav.guardLeave;
   const guarded = id !== 'new' && phase !== 'end' && phase !== 'empty';
   useEffect(() => {
@@ -86,8 +92,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   }, [guarded, guardLeave]);
 
   useEffect(() => {
-    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}`, { replace: true });
-  }, [id, nav, lang, minutes, query.context, query.sound, query.first]);
+    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}`, { replace: true });
+  }, [id, nav, lang, minutes, query.context, query.sound, query.first, query.resume]);
 
   useEffect(() => {
     if (!profile || !pl || !entry) return;
@@ -97,7 +103,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     void (async () => {
       const floor = await entry.loadFloor();
       const themed = await loadThemes(entry.pack); // §9.7 theme of the day (ADR-0053)
-      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, ...(themed ? { themes: themed.themes } : {}), soundOff, context: (query.context ?? 'home') as PickerContext, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
+      // "Continue where you left off": the opener stays (floor) but does not replay the scene already met
+      const left = query.resume === '1' ? resumeFor(await s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY), lang, s.clock.localDayKey(s.clock.now())) : undefined;
+      const resumed = left ? { resumed: { sceneIds: left.scenes ?? [] } } : {};
+      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, ...(themed ? { themes: themed.themes } : {}), soundOff, context: (query.context ?? 'home') as PickerContext, ...resumed, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
       const list: DeepItem[] = p.deep ? p.deep.items : p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
@@ -112,6 +121,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
           blocks: p.deep.blocks.map((b) => ({ id: b.id, kind: b.kind, lang, minutes: Math.round(b.seconds / 6) / 10, items: b.items.length })),
           ...(p.deep.breakPromptAtSec !== undefined ? { breakAtSec: p.deep.breakPromptAtSec } : {}),
         };
+      seenScenes.current = [...(left?.scenes ?? []), ...list.flatMap((x) => (x.kind === 'opener' ? x.scenes.map((sc) => sc.id) : []))];
       setItems(list);
       setI(0);
       void enter(list, 0);
@@ -189,7 +199,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   useEffect(() => {
     if (!resumable || !profileId || phase === 'loading') return;
     const now = s.clock.now();
-    const value = done ? null : resumePoint({ lang, plannedMinutes: minutes, context: query.context ?? 'home', soundOff: query.sound === 'off', done: i, total: items.length, dayKey: s.clock.localDayKey(now) });
+    const value = done ? null : resumePoint({ lang, plannedMinutes: minutes, context: query.context ?? 'home', soundOff: query.sound === 'off', done: i, total: items.length, dayKey: s.clock.localDayKey(now), scenes: seenScenes.current });
     void s.repos.core.putSetting({ profileId, key: RESUME_KEY, value, updatedAt: now.getTime() });
   }, [resumable, profileId, i, done, phase === 'loading']);
 
@@ -369,6 +379,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       </div>
     ) : null;
 
+  // ADR-0055 addendum: one optional "Say it" card per lesson, on a line just heard (home/desk, sound on, a microphone)
+  const say = mic ? sayItOffer({ items, context: (query.context ?? 'home') as PickerContext, soundOff: query.sound === 'off', microphone: true, playable: (h) => s.clips.has(lang, h) }) : undefined;
+  const sayCard =
+    say && say.at === i ? <SayIt lang={pack.manifest.bcp47} line={{ text: say.line.text, playModel: () => void s.clips.play(lang, say.line.clipHash) }} normalise={(x) => pack.text.normalise(x).folded} /> : undefined;
   const floorExtra = (it: PlanItem) => {
     const th = themeRef.current;
     if (!th) return undefined;
@@ -395,7 +409,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             onDone={next}
           />
         ) : (
-          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} />
+          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} />
         )}
         <p className="muted small">{t('common.unreviewed')}</p>
       </LessonShell>

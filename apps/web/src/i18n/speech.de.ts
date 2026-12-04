@@ -45,4 +45,7 @@ export const speechDe: Record<SpeechKey, string> = {
   'speak.model.err.other': 'Der Download wurde nicht fertig. Tippe noch einmal.',
   'speak.offer.browser': 'Spracherkennung des Browsers einschalten',
   'speak.routeNow': 'Auf diesem Gerät jetzt',
+  'speak.sayIt.title': 'Sprich es nach',
+  'speak.sayIt.help': 'Freiwillig: Sprich die Zeile laut und vergleiche mit dem Vorbild. Nichts wird bewertet.',
+  'speak.sheet.title': 'Laut nachsprechen',
 };

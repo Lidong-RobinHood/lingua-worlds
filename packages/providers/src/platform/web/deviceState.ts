@@ -56,6 +56,8 @@ export function trackKeyboardInset(win: { visualViewport?: ViewportLike | null; 
     if (inset === last) return;
     last = inset;
     win.document.documentElement.style.setProperty('--kb', `${inset}px`);
+    // a unit-less flag for layout rules that only apply with the keyboard open (pinned, compact question)
+    win.document.documentElement.style.setProperty('--kb-open', inset > 0 ? '1' : '0');
   };
   vv.addEventListener('resize', apply);
   vv.addEventListener('scroll', apply);

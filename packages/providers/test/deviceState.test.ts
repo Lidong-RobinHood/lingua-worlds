@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keyboardInset, trackKeyboardInset, webOnline } from './deviceState';
+import { keyboardInset, trackKeyboardInset, webOnline } from '../src/platform/web/deviceState';
 
 describe('webOnline (offline badge)', () => {
   it('reads navigator.onLine and reports both events; unknown counts as online', () => {
@@ -45,7 +45,7 @@ describe('keyboard inset (answer field stays above the on-screen keyboard)', () 
     listeners.forEach((l) => l()); // unchanged: not written again
     vv.height = 800;
     listeners.forEach((l) => l());
-    expect(set).toEqual(['--kb=0px', '--kb=300px', '--kb=0px']);
+    expect(set).toEqual(['--kb=0px', '--kb-open=0', '--kb=300px', '--kb-open=1', '--kb=0px', '--kb-open=0']);
     expect(() => trackKeyboardInset({ ...win, visualViewport: null })).not.toThrow();
   });
 });

@@ -24,6 +24,8 @@ export const readerEn = {
   'reader.listenAll': 'Listen to the whole story',
   'reader.stopAll': 'Stop',
   'reader.listenSentence': 'Listen to this sentence',
+  'reader.speakSentence': 'Say this sentence',
+  'reader.speak': 'Speak',
   'reader.coverage': '≈ {pct} % known · {band}',
   'reader.band.comfort': 'easy',
   'reader.band.standard': 'standard',
@@ -114,14 +116,5 @@ export const readerEn = {
   'shadow.intro': 'Listen, then say it along with the model or right after it. Compare yourself with the model. Your recording stays on this device and is not kept.',
   'shadow.model': 'Model',
   'shadow.slow': 'Slow',
-  'shadow.record': 'Record',
-  'shadow.stop': 'Stop',
-  'shadow.playMine': 'Play mine',
-  'shadow.compare': 'How did yours sound next to the model?',
-  'shadow.matched': 'Matched',
-  'shadow.notYet': 'Not yet',
-  'shadow.noMic': 'No microphone here. You can still shadow aloud with the model.',
-  'shadow.doneMatched': '✓ Nice. Try it once more at normal speed.',
-  'shadow.doneNotYet': 'Listen once more, slowly, then try again.',
 } as const;
 export type ReaderKey = keyof typeof readerEn;

@@ -121,6 +121,7 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `MEMORY_HOOKS_SHOWN` | 2 (pack memory hooks shown per unit on the new-item card, after a miss and in the Library) | §9.7, LANGUAGE_PACK_SPEC §3.17c |
 | *Added for word pieces without letter fragments (`ENGINE_PARAMS_VERSION` 6, ADR-0047 addendum 2)* | | |
 | `PIECES_WHOLE_WORD_MAX` | 8 (a one-word answer of up to 8 graphemes is never cut into letter chunks: it stays typed unless the pack tokeniser or a hyphen/apostrophe cut gives ≥ 2 word pieces) | §8.1 |
+| `SAY_IT` | `{maxMs: 8000, maxTokens: 24}` (the optional "Say it" moment is offered only on a line with a model clip up to 8 s and up to 24 tokens; ADR-0055 addendum) | §9.5a |
 
 ---
 
@@ -677,6 +678,12 @@ enforce(plan, rng): SessionPlan {
 // After the session the runner completes the report: output stays 'prompted' unless a graded production event occurred.
 ```
 Fillers come from the pack: `world.scenes`, `natural` layers of known units, PD lines, capsules, proverbs, calendar events (current week first), output prompts. If the pack lacks a filler type, the pack is incomplete (LANGUAGE_PACK_SPEC §4 fails CI).
+
+### 9.5a Optional "Say it" moment and resumed lessons (ADR-0055 addendum, ADR-0048 addendum 2)
+- **Say it** (`session/SayIt.ts`, `sayItOffer`): at most once per screen session the learner is offered to say aloud a line they have just heard — the first natural-speed line that fits `SAY_IT` and has a model clip the device can play, else the opening scene line. Only in `home` and `desk` (§9.2: no speaking aloud on transit), only with sound on, only when the device has a way to speak (ADR-0055 route other than `none`). It is an offer on an existing screen, **not a plan item and not a floor slot**: it takes no planned time, the `FloorReport` is unchanged and the screen `OUTPUT` slot stays a checked, typed production (`verified`, §9.1). It writes **no evidence**: no `ReviewEvent`, no FSRS change, no mastery or spoken-track credit (the spoken track is fed only by S-facet recalls through the routes of §3.1). Recognition, where switched on, only shows what was heard (ADR-0034).
+- **Resumed lesson** (`ScreenPlanInput.resumed`): a plan that continues a lesson left earlier the same day keeps every floor slot — it still opens with a TL scene, voice first — but the opener takes the short later-in-the-day form (`OPENER_SEC.later`) and avoids the scenes that lesson already showed when the pack has another one; the theme scene does not lead again when it was the one shown.
+
+Unit tests: Say it is offered on the natural line, else the opener; not for lines over `SAY_IT`, without a clip, or with an unplayable clip; never with sound off, without a microphone, or outside home/desk; one offer per plan. Resumed plan: opener present, one scene, ≤ `OPENER_SEC.later`, a different scene when one exists, the seen scene when it is the only one.
 
 ### 9.6 Immersion dial (per language, 1–4)
 | Dial | Instructions | Feedback | Explanations | Support-language glosses |

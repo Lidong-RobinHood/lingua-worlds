@@ -61,6 +61,9 @@ export const PIECES_CHUNK = { singleUpTo: 4, size: 2, maxChunks: 6 } as const;
 /** ADR-0047 addendum 2 (ENGINE_PARAMS_VERSION 6): a one-word answer of up to this many graphemes is never cut into
  * letter chunks — it stays typed unless the pack tokeniser (or a hyphen/apostrophe cut) gives two or more word pieces. */
 export const PIECES_WHOLE_WORD_MAX = 8;
+/** ADR-0055 addendum (ENGINE_PARAMS_VERSION 6): the optional "Say it" moment is offered only on a line short enough to
+ * repeat after one hearing — model clip up to maxMs, text up to maxTokens (words, or ~2 characters without spaces). */
+export const SAY_IT = { maxMs: 8000, maxTokens: 24 } as const;
 
 export const OVERCONFIDENCE = { window: 100, alertRate: 0.15, explicitAnswers: 50 } as const;
 

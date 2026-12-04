@@ -13,6 +13,9 @@ import { useServices } from '../../state/services';
 import { WordButton } from './TapWords';
 import { useWordLookup } from './useWordLookup';
 import { WordSheet } from './WordSheetLazy';
+import { Icon } from '../../ui/components/Icon';
+import { SpeakSheet } from '../speech/lazy';
+import { useMicrophone } from '../speech/useMicrophone';
 import { CoverageBadge, sourceKey, textHref, useCoverage, useGlossLang, useReaderLang, useReaderTexts } from './shared';
 
 const SIZES = ['S', 'M', 'L', 'XL'] as const;
@@ -37,6 +40,10 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
   const [playAt, setPlayAt] = useState<number | undefined>();
   const run = useRef(0);
   const noteLang = useGlossLang(text?.noteByLang);
+  // ADR-0055 addendum: "repeat this sentence" with the one speaking control, for every pack; nothing is graded or stored
+  const mic = useMicrophone(entry?.pack.manifest.bcp47);
+  const [say, setSay] = useState<{ text: string; clipHash?: string } | undefined>();
+  const sayFrom = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => () => (run.current++, s.clips.stop()), [s]);
 
@@ -114,6 +121,21 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
               ▶
             </button>
           )}
+          {mic && (
+            <button
+              type="button"
+              className="linkbtn speak-mic"
+              data-testid="reader-speak"
+              aria-label={`${t('reader.speakSentence')}: ${show(se.text)}`}
+              onClick={(e) => {
+                stopAll();
+                sayFrom.current = e.currentTarget;
+                setSay({ text: se.text, ...(se.audio && s.clips.has(pack.manifest.lang, se.audio.clipHash) ? { clipHash: se.audio.clipHash } : {}) });
+              }}
+            >
+              <Icon name="mic" size={18} />
+            </button>
+          )}
           {partsIn(se.start, se.end, se.id)}
         </span>,
       ])
@@ -161,6 +183,20 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
               ■ {t('reader.stopAll')}
             </button>
           ))}
+        {mic && !sentences && (
+          <button
+            type="button"
+            className="btn"
+            data-testid="reader-speak-text"
+            onClick={(e) => {
+              s.clips.stop();
+              sayFrom.current = e.currentTarget;
+              setSay({ text: text.text, ...(playable ? { clipHash: text.audio!.clipHash } : {}) });
+            }}
+          >
+            <Icon name="mic" size={20} /> {t('reader.speak')}
+          </button>
+        )}
         {glossLang && (
           <button type="button" className="btn" aria-expanded={showGloss} onClick={() => setShowGloss((v) => !v)}>
             {t(showGloss ? 'reader.hideTranslation' : 'reader.showTranslation')}
@@ -193,6 +229,19 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
       )}
       {text.review === 'unreviewed' && <p className="muted small">{t('common.unreviewed')}</p>}
       {playable && <PracticeLinks text={text} lang={pack.manifest.lang} />}
+      {say && (
+        <SpeakSheet
+          lang={tl}
+          line={{ text: say.text, ...(say.clipHash ? { playModel: () => void s.clips.play(pack.manifest.lang, say.clipHash!) } : {}) }}
+          display={show}
+          normalise={(x) => pack.text.normalise(x).folded}
+          onClose={() => {
+            s.clips.stop();
+            setSay(undefined);
+            sayFrom.current?.focus();
+          }}
+        />
+      )}
       {hit && (
         <WordSheet
           word={hit}
