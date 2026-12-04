@@ -1,7 +1,7 @@
 # Deploys to GitHub Pages (https://lidong-robinhood.github.io/lingua-worlds/, ADR-0035).
 #   /            the app (VITE_BASE=/lingua-worlds/)
 #   /spike/      the M0 device spike (kept for the per-release on-device checks)
-#   /packs/      built pack content (packs-dist/, when present; ADR-0015)
+#   /packs/      built pack content (packs-dist/, when present; ADR-0015) and the speech model (/packs/speech/, ADR-0055)
 name: Deploy to GitHub Pages
 
 on:
@@ -41,6 +41,14 @@ jobs:
         run: |
           pnpm install --frozen-lockfile --ignore-workspace
           pnpm build
+      # ADR-0055: the on-device speech model is not committed; it is fetched at build time (pinned revision and
+      # SHA-256) and published under /packs/speech/ of this site. Cached between deploys.
+      - uses: actions/cache@v4
+        with:
+          path: packs-dist/speech
+          key: speech-model-${{ hashFiles('tools/scripts/fetch-speech-model.mjs') }}
+      - name: Fetch speech model
+        run: pnpm speech:fetch
       - name: Assemble site
         run: |
           mkdir -p _site/spike
