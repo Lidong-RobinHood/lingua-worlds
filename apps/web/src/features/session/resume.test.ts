@@ -9,6 +9,10 @@ describe('resume an interrupted lesson', () => {
     expect(resumePoint({ ...base, plannedMinutes: 5, done: 7, total: 8 })?.minutes).toBe(2);
     expect(resumePoint({ ...base, soundOff: true, done: 1, total: 4 })?.sound).toBe('off');
   });
+  it('remembers the opening scenes already shown, once each', () => {
+    expect(resumePoint({ ...base, done: 2, total: 8, scenes: ['s1', 's2', 's1'] })?.scenes).toEqual(['s1', 's2']);
+    expect(resumePoint({ ...base, done: 2, total: 8, scenes: [] })).not.toHaveProperty('scenes');
+  });
   it('offers nothing for a lesson that was not started or was finished', () => {
     expect(resumePoint({ ...base, done: 0, total: 8 })).toBeNull();
     expect(resumePoint({ ...base, done: 8, total: 8 })).toBeNull();

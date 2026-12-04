@@ -1,6 +1,6 @@
 // ADR-0047 word pieces: splitting, distractors, determinism, check and the offering rule (synthetic data).
 import { describe, expect, it } from 'vitest';
-import { PIECES_MAX_NEEDED, piecesFit, buildPieces, checkPieces, chunkWord, graphemes, joinPieces, makeChecker, piecesDistractorCount, piecesOffered, seededRng, splitAnswer } from '../../src';
+import { PIECES_MAX_NEEDED, PIECES_WHOLE_WORD_MAX, piecesFit, piecesMeaningful, buildPieces, checkPieces, chunkWord, graphemes, joinPieces, makeChecker, piecesDistractorCount, piecesOffered, seededRng, splitAnswer } from '../../src';
 import type { NormaliseResult, WordSegment } from '../../src';
 
 const norm = (s: string): NormaliseResult => {
@@ -23,10 +23,10 @@ describe('graphemes', () => {
 
 describe('splitAnswer', () => {
   it('spaced text → word pieces that keep edge punctuation and rebuild the text', () => {
-    expect(splitAnswer('Hola, ¿qué tal?')).toEqual({ pieces: ['Hola,', '¿qué', 'tal?'], join: ' ' });
+    expect(splitAnswer('Hola, ¿qué tal?')).toMatchObject({ pieces: ['Hola,', '¿qué', 'tal?'], join: ' ' });
   });
   it('one token → grapheme chunks (single graphemes up to 4, then pairs, at most 6 chunks)', () => {
-    expect(splitAnswer('sí')).toEqual({ pieces: ['s', 'í'], join: '' });
+    expect(splitAnswer('sí')).toMatchObject({ pieces: ['s', 'í'], join: '' });
     expect(chunkWord('canción')).toEqual(['ca', 'nc', 'ió', 'n']);
     expect(chunkWord('abcdefghijklmnopqrstuvwxyz').length).toBeLessThanOrEqual(6);
   });
@@ -34,7 +34,7 @@ describe('splitAnswer', () => {
     expect(chunkWord('Envoie-le-moi')).toEqual(['Envoie', '-le', '-moi']);
     expect(chunkWord("l'homme")).toEqual(["l'", 'homme']);
     expect(chunkWord('aujourd’hui')).toEqual(['aujourd’', 'hui']);
-    expect(splitAnswer('dímelo-tú')).toEqual({ pieces: ['dímelo', '-tú'], join: '' });
+    expect(splitAnswer('dímelo-tú')).toMatchObject({ pieces: ['dímelo', '-tú'], join: '' });
     expect(chunkWord('-le')).toEqual(['-', 'l', 'e']);
   });
   it('unspaced text without a pack segmenter → chunks; with one → its segments', () => {
@@ -43,7 +43,7 @@ describe('splitAnswer', () => {
       { text: t.slice(0, 2), start: 0, end: 2 },
       { text: t.slice(2), start: 2, end: t.length },
     ];
-    expect(splitAnswer('abcdef', seg)).toEqual({ pieces: ['ab', 'cdef'], join: '' });
+    expect(splitAnswer('abcdef', seg)).toMatchObject({ pieces: ['ab', 'cdef'], join: '' });
   });
   it('spaced text with a segmenter that splits inside a word (elision) keeps space-joined pieces whole', () => {
     const seg = (): WordSegment[] => [
@@ -51,7 +51,7 @@ describe('splitAnswer', () => {
       { text: 'eau', start: 2, end: 5 },
       { text: 'froide', start: 6, end: 12 },
     ];
-    expect(splitAnswer("l'eau froide", seg)).toEqual({ pieces: ["l'eau", 'froide'], join: ' ' });
+    expect(splitAnswer("l'eau froide", seg)).toMatchObject({ pieces: ["l'eau", 'froide'], join: ' ' });
   });
 });
 
@@ -126,3 +126,35 @@ describe('pieces cap (comfort: no wall of pieces)', () => {
   });
 });
 
+
+describe('no letter fragments for a short single word (ADR-0047 addendum 2)', () => {
+  const seg2 = (t: string): WordSegment[] => [
+    { text: t.slice(0, 1), start: 0, end: 1 },
+    { text: t.slice(1), start: 1, end: t.length },
+  ];
+  const seg1 = (t: string): WordSegment[] => [{ text: t, start: 0, end: t.length }];
+  it('a single word of up to PIECES_WHOLE_WORD_MAX graphemes that would be cut into letter chunks gets no pieces', () => {
+    expect(PIECES_WHOLE_WORD_MAX).toBe(8);
+    for (const w of ['matcha', 'sí', 'hola', 'canción', '食べる', 'abcdefgh']) expect(piecesMeaningful(w)).toBe(false);
+    expect(piecesMeaningful('食べる', seg1)).toBe(false);
+    expect(piecesMeaningful('')).toBe(false);
+  });
+  it('combining marks count as one grapheme', () => {
+    expect(piecesMeaningful('abcdefge\u0301')).toBe(false); // 9 code points, 8 graphemes
+  });
+  it('word pieces stay: several words, the pack tokeniser giving two or more, hyphen and apostrophe parts', () => {
+    expect(piecesMeaningful('green tea')).toBe(true);
+    expect(piecesMeaningful('に限って', seg2)).toBe(true);
+    expect(piecesMeaningful("l'homme")).toBe(true);
+    expect(piecesMeaningful('dis-moi')).toBe(true);
+  });
+  it('a longer single word keeps its chunks', () => {
+    expect(piecesMeaningful('ありがとうございます')).toBe(true);
+    expect(piecesMeaningful('abcdefghi')).toBe(true);
+  });
+  it('splitAnswer says which kind of pieces it made', () => {
+    expect(splitAnswer('green tea').kind).toBe('words');
+    expect(splitAnswer("l'homme").kind).toBe('parts');
+    expect(splitAnswer('matcha').kind).toBe('chunks');
+  });
+});

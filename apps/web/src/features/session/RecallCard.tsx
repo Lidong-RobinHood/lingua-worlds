@@ -78,6 +78,9 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
   return (
     <div className="stack" data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
+      {/* the question block: with a short viewport or the keyboard open the prompt stays pinned under the top bar, and
+          only as far as this block reaches — so it can never slide over the answer dock below it */}
+      <div className="stack ask-top">
       <p className="task-label">{task.taskType === 'seed-cloze' ? t('session.fill') : t('session.meaning')}</p>
       <div className="card prompt-card">
         <Sentence pack={pack} task={task} />
@@ -105,13 +108,17 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           {t('hook.hint')}
         </button>
       )}
+      </div>
       {pieces && usePieces ? (
         <>
           <p className="muted small" data-testid="pieces-easier">{t('pieces.easier')}</p>
-          <PiecesAnswer pack={pack} pieces={pieces} lang={answerLang} display={task.checkWith === 'pack'} disabled={disabled} explicit={explicit} resetKey={`${task.contextId}|${task.facet}`} onSubmit={(a, c) => onSubmit(a, c, 'pieces')} />
-          <button type="button" className="linkbtn" data-testid="type-instead" onClick={() => { setUsePieces(false); setTimeout(() => ref.current?.focus(), 0); }}>
-            {t('pieces.typeInstead')}
-          </button>
+          <PiecesAnswer pack={pack} pieces={pieces} lang={answerLang} display={task.checkWith === 'pack'} disabled={disabled} explicit={explicit} resetKey={`${task.contextId}|${task.facet}`} onSubmit={(a, c) => onSubmit(a, c, 'pieces')}
+            footer={
+              <button type="button" className="linkbtn" data-testid="type-instead" onClick={() => { setUsePieces(false); setTimeout(() => ref.current?.focus(), 0); }}>
+                {t('pieces.typeInstead')}
+              </button>
+            }
+          />
         </>
       ) : (
       <div className="answer-dock stack">
@@ -154,7 +161,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           {t('pretest.dontKnow')}
         </button>
       )}
-      {explicit ? <p className="muted small" data-testid="explicit-tip">{t('session.explicitTip')}</p> : !(pieces && usePieces) && <p className="muted small">{t('session.keys')}</p>}
+      {explicit ? <p className="muted small keys-tip" data-testid="explicit-tip">{t('session.explicitTip')}</p> : !(pieces && usePieces) && <p className="muted small keys-tip">{t('session.keys')}</p>}
     </div>
   );
 }

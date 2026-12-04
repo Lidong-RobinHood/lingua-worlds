@@ -98,7 +98,7 @@ export function Home() {
   };
   const start = (l: string) =>
     resume
-      ? nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${resume.minutes}&context=${resume.context}${resume.sound === 'off' ? '&sound=off' : ''}`)
+      ? nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${resume.minutes}&context=${resume.context}${resume.sound === 'off' ? '&sound=off' : ''}&resume=1`)
       : audio ? nav.go(`/commute?lang=${encodeURIComponent(l)}&minutes=${episode}&context=${prefs.context}`) : nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
   const packName = (l: string) => s.packs.find((p) => p.pack.manifest.lang === l)?.pack.manifest;
   const deep = !audio && deepBudgetOf(prefs.minutes) !== undefined;
@@ -121,7 +121,7 @@ export function Home() {
   /** Finding 2: the line speaks about THIS session (the chosen length), never a second "minutes" number next to the
    * daily ring; only when clearly less is ready does it say so, calmly. */
   const planLine = (est: number | undefined, chosen: number) =>
-    est === undefined ? t('common.loading') : est === 0 ? t('home.planNothing') : est < chosen - 1 && est < chosen * PLAN_SHORT_SHARE ? t('home.planShort', { n: est }) : t('home.plan', { min: chosen });
+    est === undefined ? '' : est === 0 ? t('home.planNothing') : est < chosen - 1 && est < chosen * PLAN_SHORT_SHARE ? t('home.planShort', { n: est }) : t('home.plan', { min: chosen });
 
   return (
     <Screen
@@ -150,7 +150,7 @@ export function Home() {
                 {m?.tier === 'pilot' && <span className="badge"> {t('common.pilot')}</span>}
               </strong>
               <p className="muted" data-testid="plan-line">
-                {resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? t('home.episode', { n: episode }) : planLine(estMin, prefs.minutes)}
+                {resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? t('home.episode', { n: episode }) : estMin === undefined ? <span className="skeleton plan-skel" role="status" aria-label={t('common.loading')} /> : planLine(estMin, prefs.minutes)}
               </p>
             </div>
           </div>

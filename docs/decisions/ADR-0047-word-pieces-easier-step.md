@@ -24,3 +24,10 @@ The owner wants learning to feel less hard: "whenever I learn it, I can write it
 - **Not offered** on audits, clean runs and pretests (they measure unaided recall). Meaning-recall answers get support-language pieces so new words can use the easier step too.
 
 - **Cuts inside a word:** a one-word answer with hyphens or apostrophes is cut there first ("Envoie-le-moi" → Envoie / -le / -moi, "l'homme" → l' / homme), so pieces are meaningful parts, never fragments like "-mo" (found in the learner review).
+
+## Addendum 2 (learner check, 4 Dec 2026): no letter fragments for one short word
+- **Found:** an English meaning-recall answer such as "matcha" was offered as "ha · it · tc · m" — letter chunks of one short word plus chunks of other words. That is a spelling puzzle, not an easier way to recall a word.
+- **Rule (every language, target or support):** a single-word answer of up to `PIECES_WHOLE_WORD_MAX` (8) graphemes is offered pieces only when they are real word pieces: the pack's tokeniser gives two or more (Japanese に / 限って), or the word is cut at hyphens or apostrophes (l' / homme, dis / -moi). Otherwise no pieces are offered and the answer is typed (`piecesMeaningful` in `core/session/Pieces.ts`, checked in the runner before pieces are attached, for new items, reviews and re-asks alike).
+- **Not chosen:** whole-word options with distractor words. That would be multiple choice for a recall item, which this ADR and golden rule 6 do not allow.
+- **Unchanged:** longer single words keep their chunks (decision 1), answers of several words keep word pieces, evidence rules stay as they are. Decision 1's sentence "a one-token answer is split into grapheme-cluster chunks instead" now applies only above 8 graphemes.
+- **Consequence:** fewer items offer the easier step — most single-word vocabulary answers are typed again. `ENGINE_PARAMS_VERSION` 6; ALGORITHMS §0 and §8.1 updated.

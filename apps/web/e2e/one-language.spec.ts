@@ -32,6 +32,16 @@ async function expectOnly(page: Page, lang: string, own: string, other: string) 
   }
 }
 
+/** The scene lines of the opener on screen (asks for the text when the voice has not played yet). */
+async function sceneText(page: Page): Promise<string[]> {
+  const opener = page.getByTestId('floor-opener');
+  await opener.waitFor();
+  const show = opener.getByRole('button', { name: 'Show text' });
+  if (await show.isVisible()) await show.click();
+  await opener.locator('.tl').first().waitFor();
+  return opener.locator('.tl').allTextContents();
+}
+
 test('one current language (JA + ES study): the old bug path, every tab, a deep link, the place each language was left', async ({ page }) => {
   test.setTimeout(90_000);
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }, { id: 'es', role: 'study', level: 'beginner' }] });
@@ -111,11 +121,16 @@ test('small comforts (ES): toast, offline badge, unknown address, resume, Back a
   await page.getByTestId('plan-card').getByRole('button', { name: /Daily goal/ }).click();
   await page.getByTestId('goal-sheet').getByRole('button', { name: '15 min', exact: true }).click();
   await expect(page.getByTestId('toast')).toContainText('Daily goal: 15 min');
+  // the message never covers the sheet's own Done button (it shows at the top while a sheet is open)
+  const toastBox = (await page.locator('.toast').boundingBox())!;
+  const doneBox = (await page.getByTestId('goal-sheet').getByRole('button', { name: 'Done', exact: true }).boundingBox())!;
+  expect(toastBox.y + toastBox.height <= doneBox.y || toastBox.y >= doneBox.y + doneBox.height).toBe(true);
   await axeBoth(page);
   await page.getByTestId('goal-sheet').getByRole('button', { name: 'Done', exact: true }).click();
   // a lesson that is ended early can be picked up again; Back never returns into it
   await page.getByTestId('start').click();
   await page.getByTestId('lesson').waitFor();
+  const firstScene = await sceneText(page);
   let answered = 0;
   for (let guard = 0; guard < 40 && answered < 1; guard++) {
     const go = page.getByRole('button', { name: /^(Continue|Got it)$/ });
@@ -149,6 +164,13 @@ test('small comforts (ES): toast, offline badge, unknown address, resume, Back a
   await page.goto('./#/');
   await page.getByTestId('resume').click();
   await page.getByTestId('lesson').waitFor();
+  // the resumed lesson still opens with a scene (voice first), but a short one and not the scene already met
+  const again = page.getByTestId('floor-opener');
+  await again.waitFor();
+  expect(Number(await again.getAttribute('data-seconds'))).toBeLessThanOrEqual(5);
+  const resumedScene = await sceneText(page);
+  expect(resumedScene).toHaveLength(1);
+  expect(firstScene).not.toContain(resumedScene[0]);
   await endLesson(page);
   await page.getByTestId('plan-card').waitFor();
   // "Start a new session instead" clears the offer (a resumed lesson that was ended at once offers nothing)
