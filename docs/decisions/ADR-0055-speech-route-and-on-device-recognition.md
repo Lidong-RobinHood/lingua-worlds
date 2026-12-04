@@ -1,6 +1,6 @@
 # ADR-0055: Speaking — one microphone control, an automatic route per device, on-device recognition
 
-- Status: **Proposed** (implemented on the working branch; waiting for the owner's review, 4 Dec 2026). Item 3 **un-parks a parked feature** (`WhisperWasmSTT`, ROADMAP park list) in a smaller form and adds a dependency: both need the owner's explicit yes before the merge to `main`.
+- Status: **Accepted** (owner approved on 4 Dec 2026: include the on-device model, un-parked from the ROADMAP park list in this smaller form, with the `onnxruntime-web` dependency).
 - Concerns: ARCHITECTURE §3.3 (STT row), ALGORITHMS §3.1 (spoken route, accuracy check), ADR-0034 (STT never judges pronunciation), ADR-0046 (same-origin pack downloads), PRIVACY_AND_LICENSES §3.4, §5, UI_SPEC §1, §3.8, §10, §11.
 - Field report (owner, iPhone): "voice recognition does not work, find a way".
 
