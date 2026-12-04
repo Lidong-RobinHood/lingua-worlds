@@ -34,6 +34,7 @@ async function speakOnce(page: Page, scope: ReturnType<Page['getByTestId']>) {
 async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void>): Promise<{ sayIt: number; screens: string[] }> {
   let sayIt = 0;
   const screens: string[] = [];
+  await page.getByTestId('floor-opener').waitFor();
   for (let guard = 0; guard < 200; guard++) {
     if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) return { sayIt, screens };
     let hit = false;
@@ -88,7 +89,8 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
       await page.getByTestId('feedback').waitFor({ state: 'detached' });
       continue;
     }
-    for (const name of ['Got it', 'Next', 'Continue']) {
+    // (Continue belongs to the screens handled above: clicking it here could skip a screen that is just appearing)
+    for (const name of ['Got it', 'Next']) {
       const b = page.getByRole('button', { name, exact: true });
       if (await b.isVisible()) {
         await b.click();
