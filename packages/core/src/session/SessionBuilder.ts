@@ -69,7 +69,7 @@ export interface ScreenPlanInput {
   firstOfDay: boolean;
   /** displayed reading position (θ_reading − offset) for the coverage labels. */
   readingPosition: number;
-  /** §9.7 theme of the day (ADR-0052): preferred scene and culture touch; never loosens a floor rule. */
+  /** §9.7 theme of the day (ADR-0053): preferred scene and culture touch; never loosens a floor rule. */
   theme?: SessionTheme;
   rng: Rng;
 }

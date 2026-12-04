@@ -1,4 +1,4 @@
-// ADR-0052 (Proposed) memory hooks and session themes: pack content behind two optional pack capabilities
+// ADR-0053 (Proposed) memory hooks and session themes: pack content behind two optional pack capabilities
 // (LANGUAGE_PACK_SPEC §3.17c). Pure helpers; no language knowledge here. Hooks are teaching notes, never evidence:
 // they are shown with an introduction, after an answer and in the Library, and never while a recall is open
 // (ALGORITHMS §8, §14: only the learner's own saved hook may sit beside a question, behind the hint rule).

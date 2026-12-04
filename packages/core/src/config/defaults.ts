@@ -106,7 +106,7 @@ export const RESCUE_PER_SESSION = 3;
 export const RESCUE_PER_DAY = 5;
 export const PARK_DAYS = 7;
 export const HINT_FADE_REVIEWS = 2;
-/** ADR-0052: pack memory hooks shown per unit on the new-item card, after a miss and in the Library (ENGINE_PARAMS_VERSION 5). */
+/** ADR-0053: pack memory hooks shown per unit on the new-item card, after a miss and in the Library (ENGINE_PARAMS_VERSION 5). */
 export const MEMORY_HOOKS_SHOWN = 2;
 
 // ---- session builder and immersion floor (ALGORITHMS §9)

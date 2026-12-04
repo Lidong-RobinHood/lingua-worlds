@@ -1,4 +1,4 @@
-// ADR-0052 memory hooks and session themes (LANGUAGE_PACK_SPEC §3.17c; ALGORITHMS §9.7, §14).
+// ADR-0053 memory hooks and session themes (LANGUAGE_PACK_SPEC §3.17c; ALGORITHMS §9.7, §14).
 import { describe, expect, it } from 'vitest';
 import { MEMORY_HOOKS_SHOWN, buildScreenPlan, hookMoment, hooksFor, mnemonicSuggestions, poolFromHooks, seededRng, themeOfDay } from '../../src';
 import type { FloorContent, PackHook, RecallTask, ScreenPlanInput, SessionStep, SessionTheme } from '../../src';

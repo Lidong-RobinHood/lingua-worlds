@@ -240,11 +240,11 @@ export interface LanguagePack {
   /** ADR-0051 / §3.1: build-time tokens of the pack's reader texts (by text or sentence id), on demand. */
   tokens?: { load(): Promise<Record<string, PreToken[]>> };
   /**
-   * §3.17c memory hooks (ADR-0052 Proposed): per-unit mnemonics, media and culture anchors, contrast pairs and tiny
+   * §3.17c memory hooks (ADR-0053 Proposed): per-unit mnemonics, media and culture anchors, contrast pairs and tiny
    * scenes in the support languages, on demand. Teaching notes only: never shown beside an open recall.
    */
   hooks?: { load(): Promise<PackHook[]> };
-  /** §3.17c session themes and media-corner tips (ADR-0052 Proposed; ALGORITHMS §9.7), on demand. */
+  /** §3.17c session themes and media-corner tips (ADR-0053 Proposed; ALGORITHMS §9.7), on demand. */
   themes?: { load(): Promise<PackThemes> };
 }
 

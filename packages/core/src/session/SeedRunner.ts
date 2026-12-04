@@ -420,7 +420,7 @@ export class SeedRunner {
     // §9: screen plan with the immersion floor; reading position = θ_reading − reading offset (§9.1 coverage labels)
     const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
     const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
-    // §9.7 (ADR-0052): one theme per local day from the pack's list; the builder applies it inside the floor rules
+    // §9.7 (ADR-0053): one theme per local day from the pack's list; the builder applies it inside the floor rules
     const theme = themeOfDay(args.themes, today);
     if (budget && allocation?.shape === 'deep') {
       // §11: no pack ships deep input texts or output prompts yet, so the input block uses natural-speed clips
