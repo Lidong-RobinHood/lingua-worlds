@@ -151,6 +151,12 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 h1, h2, .fb-head, .task-label, .choice-title, .plan-lang { text-wrap: balance; }
 details.meaning > p { margin-top: 0; }
 
+/* memory hooks, theme of the day, media corner (ADR-0053): a quiet note with the world's ornament edge */
+.hook-notes { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); border-left: 4px solid var(--c-ornament); background: var(--c-surface-2); text-align: left; }
+.hook-notes > * + * { margin-top: var(--s-2); }
+.hook-notes p { margin: 0; }
+.hook-notes .tl { font-size: var(--t-lg); line-height: 1.5; }
+
 /* ---------- text pages (About credits): formatted, wraps inside 390 px ---------- */
 .prose { overflow-wrap: anywhere; font-size: var(--t-sm); line-height: 1.55; }
 .prose h3 { margin: var(--s-5) 0 var(--s-2); font-size: var(--t-md); font-family: var(--font-ui); }

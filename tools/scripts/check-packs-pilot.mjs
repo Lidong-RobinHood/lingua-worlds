@@ -1,6 +1,7 @@
 // Pilot tier of `pnpm check:packs` (LANGUAGE_PACK_SPEC §4 with the † values, §9.1 slice, §9.4 ceiling; ROADMAP M7).
 // Reads only committed files: pack content, the audio manifest, the curriculum, the QC report and the manifest source.
 import { pdChecks } from './check-packs-pd.mjs';
+import { hooksChecks } from './check-packs-hooks.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -115,6 +116,7 @@ export function pilotChecks(id, dir, read) {
   check('story: chapter target units are in the slice', !!s1 && badTargets.length === 0, badTargets.join(', '));
 
   pdChecks(dir, check); // ADR-0050 (Proposed): PD retellings, when the pack ships them
+  hooksChecks(dir, check); // ADR-0053 (Proposed): memory hooks, session themes and media corner, when shipped
   for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
   // human review state (verification S9): automatic checks never stand in for the native-speaker review
   const ck = resolve(dir, 'floor/CHECKED.md');

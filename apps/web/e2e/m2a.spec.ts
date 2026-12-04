@@ -62,7 +62,7 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await page.getByLabel('Type this line').fill((await echo.getAttribute('data-text')) ?? '');
+      await page.getByTestId('floor-echo').locator('input').fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       if (rescued) between++;
       continue;

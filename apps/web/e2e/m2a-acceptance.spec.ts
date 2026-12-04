@@ -85,7 +85,7 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Cas
       continue;
     }
     if (await page.getByTestId('floor-echo').isVisible()) {
-      await page.getByLabel('Type this line').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
+      await page.getByTestId('floor-echo').locator('input').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       continue;
     }

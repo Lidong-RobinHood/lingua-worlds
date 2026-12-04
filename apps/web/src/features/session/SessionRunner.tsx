@@ -2,8 +2,8 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { useEffect, useRef, useState } from 'react';
-import { insertReask, introOf, overrideOffered, reaskOffset, uuidv7 } from '@lw/core';
-import type { BlockSummary, ContentUnitRow, DeepItem, FloorReport, MnemonicRow, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
+import { hookMoment, insertReask, introOf, overrideOffered, reaskOffset, uuidv7 } from '@lw/core';
+import type { BlockSummary, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
 import { SessionFinish } from './SessionFinish';
@@ -13,6 +13,7 @@ import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
 import { DeepCard, isDeepOnly } from './DeepCards';
 import { FloorCard } from './FloorCards';
+import { HookNotes, MediaCorner, ThemeNote, loadThemes } from '../memory/Hooks';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
@@ -50,6 +51,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** §11 deep plan (30/60 min): stored block summaries and the allocator's explanation codes. */
   const deepMeta = useRef<{ blocks: BlockSummary[]; breakAtSec?: number } | undefined>(undefined);
   const explanation = useRef<string[]>([]);
+  /** §9.7 theme of the day as this plan uses it (opener note, media corner under the culture touch). */
+  const themeRef = useRef<{ theme: SessionTheme; scene: boolean; culture: boolean; tip?: MediaTip } | undefined>(undefined);
   const [breakPrompt, setBreakPrompt] = useState<'pending' | 'shown' | 'dismissed'>('pending');
   const [floorReport, setFloorReport] = useState<FloorReport | undefined>();
   const [collapsed, setCollapsed] = useState(false);
@@ -93,11 +96,16 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const soundOff = query.sound === 'off';
     void (async () => {
       const floor = await entry.loadFloor();
-      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff, context: (query.context ?? 'home') as PickerContext, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
+      const themed = await loadThemes(entry.pack); // §9.7 theme of the day (ADR-0053)
+      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, ...(themed ? { themes: themed.themes } : {}), soundOff, context: (query.context ?? 'home') as PickerContext, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
       const list: DeepItem[] = p.deep ? p.deep.items : p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
       setFloorReport(p.deep?.floor ?? p.screen?.floor);
+      const used = p.deep?.theme ?? p.screen?.theme;
+      const th = used ? themed?.themes.find((y) => y.id === used.id) : undefined;
+      const tip = th?.mediaId ? themed?.media.find((m) => m.id === th.mediaId) : undefined;
+      themeRef.current = th && used ? { theme: th, scene: used.scene, culture: used.culture, ...(tip ? { tip } : {}) } : undefined;
       explanation.current = p.explanation ?? [];
       if (p.deep)
         deepMeta.current = {
@@ -361,6 +369,13 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       </div>
     ) : null;
 
+  const floorExtra = (it: PlanItem) => {
+    const th = themeRef.current;
+    if (!th) return undefined;
+    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} theme={th.theme} support={profile.supportLangs} />;
+    if (it.kind === 'culture' && th.culture && th.tip) return <MediaCorner pack={pack} tip={th.tip} support={profile.supportLangs} />;
+    return undefined;
+  };
   if (phase === 'floor' && item)
     return (
       <LessonShell {...shell}>
@@ -380,7 +395,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             onDone={next}
           />
         ) : (
-          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} />
+          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} />
         )}
         <p className="muted small">{t('common.unreviewed')}</p>
       </LessonShell>
@@ -498,6 +513,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
                   )}
                 </div>
               )}
+              <HookNotes pack={pack} unitId={step.task.unitId} support={profile.supportLangs} />
             </>
           )}
         </div>
@@ -567,6 +583,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
+          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} unitId={step.task.unitId} support={profile.supportLangs} />}
         {sheet === 'rescue' && (
           <RescueSheet
             pack={pack}
