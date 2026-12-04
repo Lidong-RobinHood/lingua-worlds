@@ -66,8 +66,20 @@ export interface LocaleRegion {
   hemisphere(): 'N' | 'S';
 }
 
+/** Why the microphone could not start: the learner (or the system) refused, there is none, or it is busy. */
+export type RecorderErrorCode = 'denied' | 'no-device' | 'busy' | 'unsupported' | 'unknown';
+export class RecorderError extends Error {
+  constructor(
+    public readonly code: RecorderErrorCode,
+    msg?: string,
+  ) {
+    super(msg ?? code);
+  }
+}
+
 export interface Recorder {
-  start(opts?: { maxMs?: number }): Promise<void>;
+  /** `onLevel` reports the input level (0–1) a few times a second while recording (live meter). Throws RecorderError. */
+  start(opts?: { maxMs?: number; onLevel?(level: number): void }): Promise<void>;
   stop(): Promise<BlobLike>;
   isAvailable(): Promise<boolean>;
 }

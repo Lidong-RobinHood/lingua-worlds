@@ -42,7 +42,7 @@ The `connect-src` list is generated from `providers.config.ts` and pack manifest
 ### 3.3 Third parties that may receive data (only when enabled and triggered)
 | Provider kind | Example adapters | What is sent | Notes shown to the learner |
 |---|---|---|---|
-| STT | Groq Whisper (suggested once speech is enabled); Web Speech (browser vendor's service) only where available — not in iPhone Home Screen apps | audio of that utterance | "Your voice is sent to <vendor> for transcription." Default is no STT: the offline route keeps recordings on the device. Whisper-WASM (local) is [P]. |
+| STT | Groq Whisper (suggested once speech is enabled); Web Speech (browser vendor's service) only where available — not in iPhone Home Screen apps | audio of that utterance | "Your voice is sent to <vendor> for transcription." Default is no STT: the offline route keeps recordings on the device. On-device Whisper (`whisper-local`, ADR-0055) downloads the model from our own site on the learner's tap and sends no audio anywhere. |
 | LLM | Mistral, Groq (suggested default chain, bring-your-own-key); OpenRouter (optional); Gemini (optional, never default, with the EEA/CH/UK warning); later Claude, OpenAI | exercise + learner text (minimised) | per-provider "free tier may use your text to improve their models: <yes/no/unknown>" badge and "terms checked on <date>" link (§3.5). |
 | TTS (optional) | cloud TTS later | text to speak | pack audio is pre-generated, so this is rare. |
 | Sync **[P]** | GitHub Gist API | backup bundle (no keys) | private Gist; fine-grained token. |

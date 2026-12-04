@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GROQ, MISTRAL, OPENROUTER, PROVIDERS, RateLimiter, providerEndpoints } from '@lw/core';
-import type { Clock, LLM, ProviderConfig } from '@lw/core';
+import type { Clock, LLM, LocalSpeechModelStatus, ProviderConfig, STT } from '@lw/core';
 import { DexieRepos, WebCryptoKeyVault } from '@lw/providers';
 import { freshIdb } from '../../../../packages/providers/test/helpers';
 import { createAiFacade } from './aiFacade';
@@ -105,5 +105,100 @@ describe('CSP connect-src (PRIVACY §3.2)', () => {
     const csp = /connect-src ([^;]+);/.exec(html)![1]!.trim().split(/\s+/);
     expect(csp).toEqual(["'self'", ...providerEndpoints()]);
     expect(providerEndpoints().length).toBe(new Set(PROVIDERS.flatMap((p) => p.meta.endpoints)).size);
+  });
+});
+
+describe('speech route (ADR-0055)', () => {
+  async function speechSetup(opts: { webSpeech?: boolean; recorder?: boolean; local?: LocalSpeechModelStatus['state'] | 'none' } = {}) {
+    const repos = await DexieRepos.open(freshIdb());
+    let profile = '';
+    const vault = new WebCryptoKeyVault(repos.core.db, () => profile, { requirePassphrase: true, iterations: 1000 });
+    const model = { state: (opts.local ?? 'missing') as LocalSpeechModelStatus['state'], downloads: 0 };
+    const fakeStt = (cfg: ProviderConfig): STT => ({
+      meta: cfg.meta,
+      caps: cfg.caps,
+      isAvailable: async () => (cfg.meta.id === 'web-speech' ? !!opts.webSpeech : cfg.meta.id === 'whisper-local' ? model.state === 'ready' : true),
+      start: async () => ({ stop: async () => undefined, abort: () => undefined }),
+    });
+    const ai = createAiFacade({
+      core: repos.core,
+      clock,
+      vault,
+      setVaultProfile: (id) => (profile = id),
+      makeLlm: () => undefined,
+      makeStt: fakeStt,
+      throttle: new RateLimiter(clock),
+      recorderAvailable: async () => opts.recorder ?? true,
+      ...(opts.local === 'none'
+        ? {}
+        : {
+            localSpeech: {
+              status: async () => ({ state: model.state, bytes: 92_000_000 }),
+              download: async (on) => {
+                on?.(1, 1);
+                model.downloads++;
+                model.state = 'ready';
+              },
+              remove: async () => void (model.state = 'missing'),
+            },
+          }),
+    });
+    return { ai, repos, model };
+  }
+
+  it('iPhone Home Screen app, nothing set up: record-and-compare, with the on-device model on offer', async () => {
+    const { ai } = await speechSetup({ webSpeech: false });
+    expect(await ai.speechRoute('p1', 'ja-JP')).toEqual({ kind: 'selfCheck', offer: ['downloadModel'] });
+    expect(ai.sttProviders.map((p) => p.meta.id)).toEqual(['groq-whisper', 'web-speech', 'whisper-local']);
+  });
+
+  it('downloading the model (a tap) switches the on-device recogniser on, without a consent sheet', async () => {
+    const { ai, model, repos } = await speechSetup();
+    const progress: number[] = [];
+    await ai.localSpeech.download('p1', (done) => progress.push(done));
+    expect(model.downloads).toBe(1);
+    expect(progress).toEqual([1]);
+    expect(await ai.speechRoute('p1', 'ja-JP')).toEqual({ kind: 'recognise', providerId: 'whisper-local', via: 'onDevice' });
+    const r = await ai.resolveStt('p1', 'ja-JP');
+    expect(r.kind === 'ready' && r.chain.map((c) => c.meta.id)).toEqual(['whisper-local']);
+    // no text provider was switched on by this, and nothing was logged as a request
+    expect(await ai.resolveLlm('p1')).toEqual({ kind: 'none' });
+    expect(await repos.core.listRequestLog?.()).toEqual([]);
+    await ai.localSpeech.remove('p1');
+    expect(await ai.speechRoute('p1', 'ja-JP')).toEqual({ kind: 'selfCheck', offer: ['downloadModel'] });
+  });
+
+  it('Chromium: the browser recogniser is offered, used once switched on (after its consent sheet)', async () => {
+    const { ai } = await speechSetup({ webSpeech: true, local: 'unsupported' });
+    expect(await ai.speechRoute('p1', 'es-ES')).toEqual({ kind: 'selfCheck', offer: ['browser'] });
+    await ai.enableStt('p1', 'web-speech');
+    expect(await ai.speechRoute('p1', 'es-ES')).toEqual({ kind: 'recognise', providerId: 'web-speech', via: 'browser' });
+    expect((await ai.resolveStt('p1', 'es-ES')).kind).toBe('consent-needed');
+  });
+
+  it('a saved Groq key comes first; the on-device model stays as the next in line', async () => {
+    const { ai } = await speechSetup();
+    await ai.vault.setupPassphrase('correct horse');
+    await ai.setKey('p1', GROQ.keyId, 'gsk');
+    await ai.localSpeech.download('p1');
+    expect(await ai.speechRoute('p1', 'fr-FR')).toEqual({ kind: 'recognise', providerId: 'groq-whisper', via: 'cloud' });
+    expect((await ai.configs('p1')).find((r) => r.kind === 'stt')!.chain).toEqual(['groq-whisper', 'whisper-local']);
+  });
+
+  it('no microphone: typing only; no on-device support: nothing is offered', async () => {
+    expect(await (await speechSetup({ recorder: false })).ai.speechRoute('p1', 'es-ES')).toEqual({ kind: 'none' });
+    const none = await speechSetup({ local: 'none' });
+    expect(await none.ai.speechRoute('p1', 'es-ES')).toEqual({ kind: 'selfCheck', offer: [] });
+    expect(await none.ai.localSpeech.status()).toEqual({ state: 'unsupported', bytes: 0 });
+    await expect(none.ai.localSpeech.download('p1')).rejects.toThrow('unsupported');
+  });
+});
+
+describe('CSP for the on-device recogniser (ADR-0055)', () => {
+  it('allows WebAssembly, same-origin workers and blob playback; no new origin', () => {
+    const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+    expect(/script-src ([^;]+);/.exec(html)![1]!.trim().split(/\s+/)).toEqual(["'self'", "'wasm-unsafe-eval'"]);
+    expect(html).toContain("worker-src 'self'");
+    expect(html).toContain("media-src 'self' blob:");
   });
 });

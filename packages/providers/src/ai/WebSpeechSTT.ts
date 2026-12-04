@@ -22,6 +22,14 @@ export type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 
 export const WEB_SPEECH_LOG_ORIGIN = 'browser-speech-service';
 
+/**
+ * iPhone/iPad Home Screen web apps: the constructor may exist, but recognition never starts there
+ * ("service-not-allowed"). The route is treated as absent (CLAUDE.md known traps, ADR-0034).
+ */
+function iosStandalone(): boolean {
+  return typeof navigator !== 'undefined' && (navigator as unknown as { standalone?: boolean }).standalone === true;
+}
+
 function defaultCtor(): SpeechRecognitionCtor | undefined {
   const w = (typeof window !== 'undefined' ? window : undefined) as unknown as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor } | undefined;
   return w?.SpeechRecognition ?? w?.webkitSpeechRecognition;
@@ -33,6 +41,7 @@ const ERRORS: Record<string, ProviderError['code']> = {
   network: 'offline',
   aborted: 'aborted',
   'language-not-supported': 'unsupported_lang',
+  'audio-capture': 'auth',
 };
 
 export class WebSpeechSTT implements STT {
@@ -40,7 +49,7 @@ export class WebSpeechSTT implements STT {
   readonly caps: Capabilities = WEB_SPEECH.caps;
 
   constructor(
-    private readonly deps: { log: (row: RequestLogRow) => Promise<void>; now: () => number; ctor?: () => SpeechRecognitionCtor | undefined },
+    private readonly deps: { log: (row: RequestLogRow) => Promise<void>; now: () => number; ctor?: () => SpeechRecognitionCtor | undefined; standalone?: () => boolean },
     private readonly purpose = 'speech to text',
   ) {}
 
@@ -49,10 +58,10 @@ export class WebSpeechSTT implements STT {
   }
 
   async isAvailable(_lang: LangTag): Promise<boolean> {
-    return this.ctor() !== undefined;
+    return this.ctor() !== undefined && !(this.deps.standalone ?? iosStandalone)();
   }
 
-  async start(opts: { lang: LangTag; interim?: boolean }, on: { partial?(t: string): void; final(r: SttResult): void; error(e: ProviderError): void }): Promise<SttSession> {
+  async start(opts: { lang: LangTag; interim?: boolean }, on: { partial?(t: string): void; final(r: SttResult): void; error(e: ProviderError): void; level?(v: number): void }): Promise<SttSession> {
     const Ctor = this.ctor();
     if (!Ctor) throw new ProviderError('unknown', this.meta.id, 'unavailable');
     const rec = new Ctor();
@@ -61,6 +70,7 @@ export class WebSpeechSTT implements STT {
     rec.continuous = false;
     rec.maxAlternatives = 1;
     let done = false;
+    let heard = '';
     rec.onresult = (ev) => {
       let text = '';
       let isFinal = false;
@@ -78,15 +88,33 @@ export class WebSpeechSTT implements STT {
       if (isFinal && !done) {
         done = true;
         on.final({ text: text.trim(), autoCorrected: true, ...(confidence !== undefined ? { confidence } : {}) });
-      } else if (!isFinal) on.partial?.(text);
+      } else if (!isFinal) {
+        heard = text;
+        on.partial?.(text);
+      }
     };
     rec.onerror = (ev) => {
       if (done) return;
       done = true;
-      on.error(new ProviderError(ERRORS[ev.error] ?? 'unknown', this.meta.id, ev.error));
+      // "no-speech" is not a failure: nothing was heard
+      if (ev.error === 'no-speech') on.final({ text: '', autoCorrected: true });
+      else on.error(new ProviderError(ERRORS[ev.error] ?? 'unknown', this.meta.id, ev.error));
     };
+    // The recogniser can end without a result and without an error (silence, or Stop before anything was
+    // recognised). Without this the screen would wait forever: report what was heard so far, or nothing.
+    rec.onend = () => {
+      if (done) return;
+      done = true;
+      on.final({ text: heard.trim(), autoCorrected: true });
+    };
+    // start() runs in the same task as the tap (Safari needs the user action); the log row follows
+    try {
+      rec.start();
+    } catch (e) {
+      done = true;
+      throw new ProviderError('unknown', this.meta.id, (e as { name?: string } | undefined)?.name ?? 'start-failed');
+    }
     await this.deps.log({ ts: this.deps.now(), providerId: this.meta.id, purpose: this.purpose, origin: WEB_SPEECH_LOG_ORIGIN, method: 'POST', bytesOut: 0, status: 0 });
-    rec.start();
     return {
       stop: async () => rec.stop(),
       abort: () => {

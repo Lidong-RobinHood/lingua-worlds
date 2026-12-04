@@ -6,5 +6,4 @@ export * from './MistralLLM';
 export * from './GroqLLM';
 export * from './OpenRouterLLM';
 export * from './GeminiLLM';
-export * from './GroqWhisperSTT';
-export * from './WebSpeechSTT';
+// The speech-recognition adapters (ADR-0055) are a separate entry, `@lw/providers/speech`, loaded on first use.

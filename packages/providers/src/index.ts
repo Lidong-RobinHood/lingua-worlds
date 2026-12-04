@@ -17,6 +17,7 @@ export * from './platform/web/WebClipPlayer';
 export * from './platform/web/sharedAudio';
 export * from './platform/web/WebEpisodePlayer';
 export * from './platform/web/WebRecorder';
+export * from './platform/web/recordingMime';
 export * from './platform/web/appearance';
 export * from './platform/web/WebSfx';
 // BrowserTTS is loaded on demand through '@lw/providers/tts' (initial JS budget, UI_SPEC §10)
