@@ -119,6 +119,8 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `COVERAGE_LEVEL_PRIOR` | `{enabled: true, marginD: 0}` (no card and no K cell: a unit with difficulty < self-rated level d0 − marginD counts as known) | §7 |
 | *Added for memory hooks (`ENGINE_PARAMS_VERSION` 5, ADR-0053 Proposed)* | | |
 | `MEMORY_HOOKS_SHOWN` | 2 (pack memory hooks shown per unit on the new-item card, after a miss and in the Library) | §9.7, LANGUAGE_PACK_SPEC §3.17c |
+| *Added for word pieces without letter fragments (`ENGINE_PARAMS_VERSION` 6, ADR-0047 addendum 2)* | | |
+| `PIECES_WHOLE_WORD_MAX` | 8 (a one-word answer of up to 8 graphemes is never cut into letter chunks: it stays typed unless the pack tokeniser or a hyphen/apostrophe cut gives ≥ 2 word pieces) | §8.1 |
 
 ---
 
@@ -536,7 +538,7 @@ Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the le
 ## 8. Honest mastery (`engine/MasteryService.ts`)
 
 ### 8.1 Rules (binding)
-1. **No tiles, no word banks.** Production tasks are typed or spoken. Exception (ADR-0047): the `pieces` easier step — screen only, offered for a new item's first typed attempt, the re-ask after a miss and reviews with stability < `PIECES_MAX_STABILITY_DAYS`, profile setting "Offer word pieces"; a correct build is Hard at `EVIDENCE_WEIGHT.pieces` and never a mastery recall or transfer.
+1. **No tiles, no word banks.** Production tasks are typed or spoken. Exception (ADR-0047): the `pieces` easier step — screen only, offered for a new item's first typed attempt, the re-ask after a miss and reviews with stability < `PIECES_MAX_STABILITY_DAYS`, profile setting "Offer word pieces"; never for a single word of ≤ `PIECES_WHOLE_WORD_MAX` graphemes that would only give letter chunks (it stays typed; ADR-0047 addendum 2); a correct build is Hard at `EVIDENCE_WEIGHT.pieces` and never a mastery recall or transfer.
 2. **MC only for perception** (facet A and audio-discrimination formats), always with ≥ 1 near-miss distractor (differs by one feature: pitch pattern, vowel length, nasal quality, voicing, homophone kanji). Other MC exists only in Mock-Exam mode **[ADR-0005]**.
 3. **Context rotation** over the unit's context pool including register (§5; tiers: 6–10 own contexts for tracked units, own + borrowed for receptive-only lexemes, ≥ 3 for user units).
 4. **Mixed clusters, no revealing headers** (§6.3, §9).

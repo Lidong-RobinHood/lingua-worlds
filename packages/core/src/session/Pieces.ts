@@ -1,13 +1,16 @@
 // ADR-0047 word pieces: an easier step where the learner builds the answer by tapping pieces into order.
 // Pure and language-agnostic: the pack's tokeniser (or core tap segments) cuts the answer into word pieces; a
 // one-token answer is cut into grapheme chunks; distractors come from other answers of the same pack.
-import { PIECES_CHUNK, PIECES_DISTRACTORS, PIECES_MAX_NEEDED, PIECES_MAX_STABILITY_DAYS } from '../config/defaults';
-export { PIECES_MAX_NEEDED };
+import { PIECES_CHUNK, PIECES_DISTRACTORS, PIECES_MAX_NEEDED, PIECES_MAX_STABILITY_DAYS, PIECES_WHOLE_WORD_MAX } from '../config/defaults';
+export { PIECES_MAX_NEEDED, PIECES_WHOLE_WORD_MAX };
 import type { Mode, PickerContext } from '../model/enums';
 import type { CheckMode, CheckResult, WordSegment } from '../ports/pack';
 import type { Rng } from '../ports/platform';
 import { isScreenContext } from '../engine/AuditService';
 import { tapSegments } from './FirstEncounter';
+
+/** What the pieces are: whole words, hyphen/apostrophe parts of one word, or grapheme chunks of one word. */
+export type PiecesKind = 'words' | 'parts' | 'chunks';
 
 /** How the chosen pieces are put back together: words with one space, chunks with nothing. */
 export type PiecesJoin = ' ' | '';
@@ -75,9 +78,15 @@ const INNER_CUT = /(?<=['’])|(?=-)/u;
  * ("Envoie-le-moi" → Envoie / -le / -moi), so no meaningless fragments like "-mo". Otherwise chunks of graphemes:
  * single graphemes for short words, else ~PIECES_CHUNK.size, at most maxChunks chunks.
  */
-export function chunkWord(word: string): string[] {
+/** The parts of a token cut at hyphens and apostrophes, when that gives 2+ parts that each carry a letter or digit. */
+function innerParts(word: string): string[] | undefined {
   const parts = word.split(INNER_CUT).filter(Boolean);
-  if (parts.length >= 2 && parts.length <= PIECES_CHUNK.maxChunks && parts.every((p) => /[\p{L}\p{N}]/u.test(p))) return parts;
+  return parts.length >= 2 && parts.length <= PIECES_CHUNK.maxChunks && parts.every((p) => /[\p{L}\p{N}]/u.test(p)) ? parts : undefined;
+}
+
+export function chunkWord(word: string): string[] {
+  const parts = innerParts(word);
+  if (parts) return parts;
   const g = graphemes(word);
   const size = g.length <= PIECES_CHUNK.singleUpTo ? 1 : Math.max(PIECES_CHUNK.size, Math.ceil(g.length / PIECES_CHUNK.maxChunks));
   const out: string[] = [];
@@ -109,13 +118,25 @@ function coverPieces(text: string, segs: readonly Pick<WordSegment, 'start' | 'e
  * Splits an answer into pieces. `tokenize` = the pack's word segmenter when it has one (LANGUAGE_PACK_SPEC §3.1);
  * otherwise words are taken only when the text has spaces. Fewer than two word pieces → grapheme chunks.
  */
-export function splitAnswer(answer: string, tokenize?: (text: string) => WordSegment[]): { pieces: string[]; join: PiecesJoin } {
+export function splitAnswer(answer: string, tokenize?: (text: string) => WordSegment[]): { pieces: string[]; join: PiecesJoin; kind: PiecesKind } {
   const text = answer.trim();
   const spaced = /\s/.test(text);
   const segs = tokenize ? tokenize(text) : spaced ? tapSegments(text) : [];
   const words = coverPieces(text, segs, spaced);
-  if (words.length >= 2) return { pieces: words, join: spaced ? ' ' : '' };
-  return { pieces: text ? chunkWord(text.replace(/\s+/g, '')) : [], join: '' };
+  if (words.length >= 2) return { pieces: words, join: spaced ? ' ' : '', kind: 'words' };
+  const one = text.replace(/\s+/g, '');
+  return { pieces: one ? chunkWord(one) : [], join: '', kind: innerParts(one) ? 'parts' : 'chunks' };
+}
+
+/**
+ * ADR-0047 addendum 2: false when the pieces would only be letter fragments of one short word ("ha · it · tc · m"
+ * for "matcha") — a single word of up to PIECES_WHOLE_WORD_MAX graphemes that neither the pack tokeniser nor a
+ * hyphen/apostrophe cut turns into two or more word pieces. Such an answer stays typed, in every language.
+ */
+export function piecesMeaningful(answer: string, tokenize?: (text: string) => WordSegment[]): boolean {
+  const s = splitAnswer(answer, tokenize);
+  if (s.pieces.length === 0) return false;
+  return s.kind !== 'chunks' || graphemes(answer.trim().replace(/\s+/g, '')).length > PIECES_WHOLE_WORD_MAX;
 }
 
 /** 2 distractors for answers of ≤ 2 pieces, else 3 (ADR-0047 "2–3"). */
