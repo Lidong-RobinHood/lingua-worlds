@@ -48,7 +48,7 @@ const pick = (m: Record<string, string>, support: readonly string[]): { text: st
 };
 
 /** 1–2 memory hooks of a unit. Renders nothing when the pack has none for it. */
-export function HookNotes({ pack, entry, unitId, support, className = 'hook-notes stack' }: { pack: LanguagePack; /** with it, the TL anchor is tap-for-meaning (ADR-0052 addendum; only where no answer is pending) */ entry?: PackEntry | undefined; unitId: string; support: string[]; className?: string }) {
+export function HookNotes({ pack, entry, unitId, support, quiet, className = 'hook-notes stack' }: { pack: LanguagePack; /** the card around it already carries the "AI-drafted, unreviewed" line: say it once per card */ quiet?: boolean; /** with it, the TL anchor is tap-for-meaning (ADR-0052 addendum; only where no answer is pending) */ entry?: PackEntry | undefined; unitId: string; support: string[]; className?: string }) {
   const { t } = useI18n();
   const shown = hooksFor(usePackHooks(pack), unitId, support);
   if (shown.length === 0) return null;
@@ -69,7 +69,7 @@ export function HookNotes({ pack, entry, unitId, support, className = 'hook-note
           {h.notRechecked && <p className="muted small">{t('hooks.notRechecked')}</p>}
         </div>
       ))}
-      <p className="muted small">{t('common.unreviewed')}</p>
+      {!quiet && <p className="muted small">{t('common.unreviewed')}</p>}
     </aside>
   );
 }

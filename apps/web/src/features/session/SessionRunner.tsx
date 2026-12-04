@@ -495,7 +495,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         <IntroCard entry={entry} info={info} picked={introCtx} support={profile.supportLangs} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
-          <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} />
+          <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />
         </IntroCard>
         {footer}
         <button
@@ -563,7 +563,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
-          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} />}
+          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />}
         {sheet === 'rescue' && (
           <RescueSheet
             pack={pack}
