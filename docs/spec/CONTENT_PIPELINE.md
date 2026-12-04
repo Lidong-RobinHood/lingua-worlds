@@ -68,6 +68,7 @@ Output schema (Zod, abridged): `{ unitId, contexts: { text, register, situation,
 ## 3. Japanese tokenisation and readings (generic stage, pack capability `tokeniser.build`)
 
 - `py/tokenise.py` (fugashi + UniDic full, BSD-3; run via `uv run`) produces `Token[]` per sentence: surface, lemma, reading (katakana→hiragana), POS, `aType`/`aConType` accent; furigana alignment kanji-by-kanji (kuroshiro-style) written as ruby segments.
+- As built (ADR-0051, ADR-0052): `uv run tools/content-pipeline/py/tokenise_ja.py ja` writes `content/lookup/tokens.json` as `[surface, lemma?, lemmaReading?, surfaceReading?, parts?]` per word (`parts` = `piece/base/form|…`), with a short pinned list of everyday readings; furigana alignment happens in the pack at run time. `pnpm content:glossary <pack>` then writes `glossary.json` (meaning, part of speech, level, example ids) and, for packs with tokens, `script.json` (per character: readings and example words from the tokens; no meanings) and prints coverage and sizes.
 - Packs without a build-time tokeniser skip this stage; FR/ES use their TS segmenters (`packages/packs/<id>/src/capabilities/segment.ts`) in the same stage slot, so the stage itself is generic.
 - If the curriculum gives an explicit reading (jukujikun, names), the tokeniser output is compared; mismatches go to `needs_review`. Any LLM-produced reading is discarded.
 

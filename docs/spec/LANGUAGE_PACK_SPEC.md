@@ -139,6 +139,8 @@ Rule (W12 lesson): user data is keyed by `lemmaKey` (lemma + reading + sense), n
 ### 3.2 Deinflection (lookup)
 `deinflect(surface): { lemmaKey: string; rule: string; confidence: number }[]` — ja: verb/adjective chains (て/た/ない/ます/potential/passive/causative/たら/ば…) with conditions (Yomitan-style); fr: verb forms, plural/feminine; es: verb forms incl. enclitics, plural/feminine, diminutives (-ito/-ita) as `basic`.
 
+**Word details (ADR-0052, Proposed).** Optional `details: { load(): Promise<WordDetailProvider> }`; `describe({surface, headword, reading?, pos?, parts?})` returns, in the support languages, the part of speech, facts (gender with article, plural, tense and person) and a piece-by-piece breakdown of the tapped form for the word sheet (UI_SPEC §3.5). ja reads the breakdown from the build-time token's morpheme chain; fr/es analyse by ending tables for a known dictionary form plus tables of frequent irregular verbs, es also splits enclitics (dámelo = da + me + lo). No match → no claim. Loaded on the first tap. Optional `script: { load() }` gives per-character notes (readings and example words from the pack's own tokens; §3.17 subset).
+
 ### 3.3 Answer normalisation (part of `AnswerChecker`)
 | Pack | Normalisation (`normalise(input, {mode: 'strict'|'lenient'})`) |
 |---|---|
@@ -188,6 +190,8 @@ Each typography function has unit tests (UI_SPEC §6).
 | ja | Furigana (ruby) from build-time tokens, kanji-by-kanji alignment; modes `always` / `tap` / `never` / `auto-known` (hide for words with R ≥ 0.9); romaji hidden by default (setting); hanzi-native branch: shinjitai/simplified/traditional contrast notes and false-friend flags from data. |
 | fr | IPA on demand (Wiktextract/Lexique), liaison/enchaînement marks (‿) toggle, silent-letter shading toggle, gender edge colour + shape (never colour alone). |
 | es | Stress mark highlighting (stressed syllable underline), syllable split view, IPA on demand. |
+
+**As built (ADR-0052, Proposed).** `ReadingAids.annotate(segment)` returns ruby spans for one word from its build-time token reading; a reading that cannot be aligned with certainty gives no ruby (never a guess). Modes offered: `always`, `auto-known` (default), `never`; `tap` is not offered. `auto-known` hides the reading when the learner has evidence for the word's unit or the word's level lies below the learner's level (words outside the study units have no R). Remembered per language. FR/ES declare no reading aids until licensed data exists.
 
 ### 3.8 Prosody
 | Pack | Model | Data | Display |

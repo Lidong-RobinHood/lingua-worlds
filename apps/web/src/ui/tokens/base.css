@@ -161,7 +161,7 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .stack > .sheet-panel, .stack > .fb-panel { margin: 0 auto; }
 .sheet-panel:focus { outline: none; }
 .sheet-panel:focus-visible { outline: 3px solid var(--c-focus); outline-offset: -3px; }
-.sheet-head { position: relative; flex: none; min-height: 52px; padding: var(--s-3) var(--s-5) 0; }
+.sheet-head { position: relative; flex: none; min-height: 52px; padding: var(--s-3) var(--s-5) 0; touch-action: none; }
 .sheet-close { position: absolute; top: var(--s-2); right: var(--s-2); }
 .sheet-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 var(--s-5) var(--s-6); }
 .sheet-body > h2:first-child { margin-top: 0; padding-right: 44px; }

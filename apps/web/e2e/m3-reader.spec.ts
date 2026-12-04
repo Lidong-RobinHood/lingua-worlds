@@ -45,23 +45,23 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await page.goto(`./${href('read', AGUA)}`);
   await page.getByTestId('reader-body').getByRole('button', { name: 'agua', exact: true }).click();
   const sheet = page.getByTestId('lookup');
-  await expect(sheet).toHaveAttribute('data-via', 'unit');
+  await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'unit');
   await expect(sheet.getByTestId('lookup-gloss')).toHaveText('water');
   await expect(sheet.getByText('From your study items')).toBeVisible();
   await axe(page);
-  await sheet.getByRole('button', { name: '+ Keep in inbox' }).click();
+  await sheet.getByRole('button', { name: '+ Add to my words' }).click();
   await expect(sheet.getByText('In your word inbox.')).toBeVisible();
   await sheet.getByRole('button', { name: 'Close' }).click();
   // a word with no unit says so, never invents a gloss, and can still be kept ("tren" became a unit in es-pilot)
   await page.getByTestId('reader-body').getByRole('button', { name: 'cafetería', exact: true }).click();
-  await expect(sheet).toHaveAttribute('data-via', 'none');
+  await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'none');
   await expect(sheet.getByText(/Not in the word list of this language yet/)).toBeVisible();
   await expect(sheet.getByTestId('lookup-gloss')).toHaveCount(0);
   // ADR-0051: instead of a silent no-op, the sheet shows what the whole sentence means
   await expect(sheet.getByTestId('lookup-sentence')).toContainText('The whole sentence:');
   await expect(sheet.getByTestId('lookup-sentence').locator('span')).toHaveAttribute('lang', 'en');
   await axe(page);
-  await sheet.getByRole('button', { name: '+ Keep in inbox' }).click();
+  await sheet.getByRole('button', { name: '+ Add to my words' }).click();
   await expect(sheet.getByText('In your word inbox.')).toBeVisible();
 
   // capture inbox: add one (user unit "learning", 1 of 3 sentences), let the other go

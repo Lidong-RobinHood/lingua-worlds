@@ -23,6 +23,8 @@ export const pack: LanguagePack = {
   // M3: §3.16 world (UI_SPEC §4)
   world,
   check: makeChecker(normalise),
+  // §3.2 word-sheet details: gender and article, plural, verb tense and person, enclitic split (ADR-0052 Proposed)
+  details: { load: async () => (await import('./capabilities/details')).details },
   // M5: §3.12 error taxonomy, §3.14 AI profile, §3.4 transcript-sensitive list (AI-drafted, unreviewed)
   ai,
   errors,

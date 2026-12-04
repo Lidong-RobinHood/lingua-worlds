@@ -1,17 +1,18 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun } from '@lw/core';
-import type { PackGlossary, PackHook, PackPdText, PackThemes, PreToken } from '@lw/core';
+import type { PackCharInfo, PackGlossary, PackHook, PackPdText, PackThemes, PreToken } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
 import { world } from './world';
 import { alwaysKnown } from './capabilities/lookup';
+import { readingAids } from './capabilities/reading';
 
 export { manifest, world };
 export const pack: LanguagePack = {
   manifest,
-  // M3: §3.1 closed class (coverage); reading aids (furigana) wait for build-time tokens (ADR-0042)
+  // M3: §3.1 closed class (coverage)
   text: { typography, normalise, alwaysKnown },
   // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
   input: { ime: true, handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
@@ -22,6 +23,11 @@ export const pack: LanguagePack = {
   // M3: §3.16 world (UI_SPEC §4)
   world,
   check: makeChecker(normalise, { partial: 'minor', tag: 'OR' }),
+  // §3.7 furigana from the build-time token readings; §3.2 word-sheet details (ADR-0052 Proposed)
+  readingAids,
+  details: { load: async () => (await import('./capabilities/details')).details },
+  // per-character notes for the word sheet: readings and example words from our own tokens (no meanings yet)
+  script: { load: async () => (await import('../content/lookup/script.json')).default as Record<string, PackCharInfo> },
   // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
   library: {
     load: async () => {

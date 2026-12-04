@@ -2,14 +2,17 @@
 // when it declares them, audio, translation), inline culture note and the "AI-drafted, unreviewed" footer.
 // Lookup order (ADR-0042, ADR-0051): the pack's unit glosses, then the pack glossary, then a licensed pack dictionary,
 // else "not in the list yet". Tap words come from the pack's build-time tokens where it has them (§3.1).
+// ADR-0052: reading aids (ruby) over the words from the pack's `readingAids`, with a one-tap mode switch (show all /
+// smart / none) remembered per language; a tap opens the word detail sheet.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { foldOf, lookupAt, readerSegmentsOf } from '@lw/core';
-import type { GlossaryIndex, Lexicon, LookupHit, PreToken, ReaderText } from '@lw/core';
+import type { ReaderText } from '@lw/core';
 import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
-import { LookupSheet } from './LookupSheet';
+import { WordButton } from './TapWords';
+import { useWordLookup } from './useWordLookup';
+import { WordSheet } from './WordSheetLazy';
 import { CoverageBadge, sourceKey, textHref, useCoverage, useGlossLang, useReaderLang, useReaderTexts } from './shared';
 
 const SIZES = ['S', 'M', 'L', 'XL'] as const;
@@ -24,14 +27,10 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
   const text = texts?.find((x) => x.id === textId);
   const one = useMemo(() => (text ? [text] : undefined), [text]);
   const cov = useCoverage(entry, one);
-  const [lx, setLx] = useState<Lexicon | undefined>();
-  const [gx, setGx] = useState<GlossaryIndex | undefined>();
-  const [tokens, setTokens] = useState<Record<string, PreToken[]> | undefined>();
+  const lookup = useWordLookup(entry, true);
   const [size, setSize] = useState<(typeof SIZES)[number]>('M');
-  const [aid, setAid] = useState<string | undefined>(entry?.pack.readingAids?.defaultMode);
   const [showGloss, setShowGloss] = useState(false);
   const [note, setNote] = useState(false);
-  const [hit, setHit] = useState<{ k: number; hit: LookupHit } | undefined>();
   const back = () => nav.go(`/read?lang=${encodeURIComponent(lang ?? '')}`);
   const glossLang = useGlossLang(text?.gloss);
   const lastTap = useRef<HTMLButtonElement | null>(null);
@@ -39,16 +38,6 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
   const run = useRef(0);
   const noteLang = useGlossLang(text?.noteByLang);
 
-  useEffect(() => {
-    if (!entry) return;
-    let live = true;
-    void s.reader.lexicon(entry.pack).then((l) => live && setLx(l));
-    void s.reader.glossary(entry.pack).then((g) => live && setGx(g));
-    void s.reader.tokens(entry.pack).then((x) => live && setTokens(x));
-    return () => {
-      live = false;
-    };
-  }, [s, entry]);
   useEffect(() => () => (run.current++, s.clips.stop()), [s]);
 
   if (!entry || !texts) return <Skeleton label={t('common.loading')} />;
@@ -61,33 +50,21 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
     );
   const tl = pack.manifest.bcp47;
   const show = (x: string) => pack.text.typography.display(x);
-  const segs = readerSegmentsOf(pack, text, tokens);
+  const segs = lookup.segments(text);
   const playable = !!text.audio && s.clips.has(pack.manifest.lang, text.audio.clipHash);
-  const aids = pack.readingAids;
-  const notes = aid && aids ? aids.annotate(text.text, aid) : undefined;
-  const rubyAt = new Map((notes ?? []).map((a) => [a.start, a]));
+  const hit = lookup.current;
 
   const tap = (k: number, el: HTMLButtonElement) => {
-    if (!lx) return;
     lastTap.current = el;
-    setHit({ k, hit: lookupAt(text.text, segs, k, lx, { fold: foldOf(pack), ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}), ...(gx ? { glossary: gx } : {}), ...(pack.dictionary ? { dictionary: pack.dictionary } : {}) }) });
+    // a capture from a retelling keeps its own sentence as the example, not the whole story (UI_SPEC §3.10)
+    const at = segs[k]!.start;
+    const se = text.sentences?.find((x) => at >= x.start && at < x.end);
+    const scope = se ?? text;
+    lookup.open(text.text, segs, k, { id: scope.id, text: scope.text, gloss: scope.gloss, ...(scope.audio ? { audio: scope.audio } : {}), origin: 'reader' });
   };
-  const segButton = (sg: (typeof segs)[number], k: number) => {
-    const inHit = !!hit && sg.start >= hit.hit.start && sg.end <= hit.hit.end;
-    const r = rubyAt.get(sg.start);
-    return (
-      <button key={k} type="button" className={`seg${inHit ? ' mark' : ''}`} data-start={sg.start} aria-pressed={hit?.k === k} onClick={(e) => tap(k, e.currentTarget)}>
-        {r && r.end === sg.end ? (
-          <ruby>
-            {show(sg.text)}
-            <rt>{r.ruby}</rt>
-          </ruby>
-        ) : (
-          show(sg.text)
-        )}
-      </button>
-    );
-  };
+  const segButton = (sg: (typeof segs)[number], k: number) => (
+    <WordButton key={k} seg={sg} k={k} spans={lookup.aid(sg)} show={show} pressed={hit?.k === k} marked={!!hit && sg.start >= hit.start && sg.end <= hit.end} onTap={tap} />
+  );
   /** Tap segments and the plain text between them inside [from, to). */
   const partsIn = (from: number, to: number, key: string): JSX.Element[] => {
     const out: JSX.Element[] = [];
@@ -162,7 +139,12 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
         <CoverageBadge c={cov[text.id]} />
       </div>
       <Pills<(typeof SIZES)[number]> label={t('reader.textSize')} options={SIZES} value={size} onChange={setSize} render={(x) => x} />
-      {aids && aids.modes.length > 0 && <Pills<string> label={t('reader.aids')} options={aids.modes} value={aid} onChange={setAid} render={(m) => t(`reader.aidMode.${m}` as 'reader.aidMode.always')} />}
+      {lookup.modes.length > 0 && (
+        <div data-testid="reader-aids">
+          <Pills<string> label={t('reader.aids')} options={lookup.modes} value={lookup.mode} onChange={lookup.setMode} render={(m) => t(`reader.aidMode.${m}` as 'reader.aidMode.always')} />
+          {lookup.mode === 'auto-known' && <p className="muted small">{t('reader.aidSmartHelp')}</p>}
+        </div>
+      )}
       <div className="row">
         {playable && (
           <button type="button" className="btn" onClick={() => void s.clips.play(pack.manifest.lang, text.audio!.clipHash)}>
@@ -212,24 +194,17 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
       {text.review === 'unreviewed' && <p className="muted small">{t('common.unreviewed')}</p>}
       {playable && <PracticeLinks text={text} lang={pack.manifest.lang} />}
       {hit && (
-        <LookupSheet
-          hit={hit.hit}
-          text={captureScope(text, hit.hit.start)}
+        <WordSheet
+          word={hit}
           entry={entry}
           onClose={() => {
-            setHit(undefined);
+            lookup.close();
             lastTap.current?.focus();
           }}
         />
       )}
     </Screen>
   );
-}
-
-/** A capture from a retelling keeps its own sentence as the example, not the whole story (UI_SPEC §3.10). */
-function captureScope(text: ReaderText, at: number): ReaderText {
-  const se = text.sentences?.find((x) => at >= x.start && at < x.end);
-  return se ? { ...text, id: se.id, text: se.text, gloss: se.gloss } : text;
 }
 
 function PracticeLinks({ text, lang }: { text: ReaderText; lang: string }) {

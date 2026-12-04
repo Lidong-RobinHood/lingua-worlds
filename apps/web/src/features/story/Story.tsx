@@ -4,6 +4,9 @@
 // there. Listening and reading here write no evidence; the chapter mark is the only thing stored (FunService).
 import { useEffect, useRef, useState } from 'react';
 import type { ChapterState, PackStoryChapter, PackStorySeason, StoryLine, StoryText } from '@lw/core';
+import { TapLine } from '../reader/TapWords';
+import { useWordLookup, type WordLookup } from '../reader/useWordLookup';
+import { WordSheet } from '../reader/WordSheetLazy';
 import { Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -18,6 +21,8 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
   const { profile } = useProfile();
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
   const story = entry?.pack.story;
+  // ADR-0052: the words of every story line can be tapped for the word sheet (reading aids where the pack has them)
+  const lookup = useWordLookup(entry);
   const sid = seasonId ?? story?.seasonIds[0];
   const [season, setSeason] = useState<PackStorySeason | undefined>();
   const [marks, setMarks] = useState<Record<string, ChapterState>>({});
@@ -124,19 +129,19 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
       </nav>
       <section className="card stack" aria-labelledby="scene-beat">
         <h2 id="scene-beat">{t('story.beat')}</h2>
-        <Line x={ch.culturalBeat} lang={lang} bcp={bcp} tl={tl} pick={gloss} />
+        <Line x={ch.culturalBeat} id={`${ch.id}.beat`} lookup={lookup} lang={lang} bcp={bcp} tl={tl} pick={gloss} />
       </section>
-      <Episode sectionRef={(el) => (sceneRefs.current['episode'] = el)} lines={ch.episode} lang={lang} bcp={bcp} cast={cast} tl={tl} pick={gloss} />
+      <Episode sectionRef={(el) => (sceneRefs.current['episode'] = el)} lines={ch.episode} lookup={lookup} lang={lang} bcp={bcp} cast={cast} tl={tl} pick={gloss} />
       <section className="card stack" ref={(el) => void (sceneRefs.current['reading'] = el)} data-testid="story-reading">
         <h2>{t('story.reading')}</h2>
         {ch.reading.map((l) => (
-          <Line key={l.id} x={l} lang={lang} bcp={bcp} tl={tl} pick={gloss} />
+          <Line key={l.id} x={l} id={l.id} lookup={lookup} lang={lang} bcp={bcp} tl={tl} pick={gloss} />
         ))}
       </section>
-      <Speaking sectionRef={(el) => (sceneRefs.current['speaking'] = el)} ch={ch} bcp={bcp} lang={lang} tl={tl} pick={gloss} normalise={(x) => pack.text.normalise(x).strict} />
+      <Speaking sectionRef={(el) => (sceneRefs.current['speaking'] = el)} ch={ch} lookup={lookup} bcp={bcp} lang={lang} tl={tl} pick={gloss} normalise={(x) => pack.text.normalise(x).strict} />
       <section className="card stack" data-testid="story-hook">
         <h2>{t('story.hook')}</h2>
-        <Line x={ch.hook} lang={lang} bcp={bcp} tl={tl} pick={gloss} />
+        <Line x={ch.hook} id={`${ch.id}.hook`} lookup={lookup} lang={lang} bcp={bcp} tl={tl} pick={gloss} />
       </section>
       <div className="row">
         <button
@@ -154,6 +159,7 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
         )}
       </div>
       {unreviewed}
+      {lookup.current && entry && <WordSheet word={lookup.current} entry={entry} onClose={lookup.close} />}
     </Screen>
   );
 }
@@ -173,16 +179,17 @@ function Gloss({ x, pick, label }: { x: StoryText; pick: Pick; label: string }) 
   );
 }
 
-function Line({ x, lang, bcp, tl, pick, speaker, onListen }: { x: StoryText; lang: string; bcp: string; tl: Tl; pick: Pick; speaker?: string; onListen?(): void }) {
+function Line({ x, id, lookup, lang, bcp, tl, pick, speaker, onListen }: { x: StoryText; id: string; lookup: WordLookup; lang: string; bcp: string; tl: Tl; pick: Pick; speaker?: string; onListen?(): void }) {
   const s = useServices();
   const { t } = useI18n();
   const canPlay = !!x.audio && s.clips.has(lang, x.audio.clipHash);
+  const pack = s.packs.find((p) => p.pack.manifest.lang === lang)?.pack;
   return (
     <div className="stack">
       <p>
         {speaker && <strong>{speaker}: </strong>}
         <span className="tl" lang={bcp}>
-          {tl(x)}
+          {pack && lookup.ready ? <TapLine pack={pack} lookup={lookup} source={{ id, text: x.text, gloss: x.gloss, ...(x.audio ? { audio: x.audio } : {}), origin: 'reader' }} /> : tl(x)}
         </span>
       </p>
       <div className="row small">
@@ -202,7 +209,7 @@ function Line({ x, lang, bcp, tl, pick, speaker, onListen }: { x: StoryText; lan
   );
 }
 
-function Episode({ sectionRef, lines, lang, bcp, cast, tl, pick }: { sectionRef: SectionRef; lines: StoryLine[]; lang: string; bcp: string; cast: Map<string, string>; tl: Tl; pick: Pick }) {
+function Episode({ sectionRef, lines, lookup, lang, bcp, cast, tl, pick }: { sectionRef: SectionRef; lines: StoryLine[]; lookup: WordLookup; lang: string; bcp: string; cast: Map<string, string>; tl: Tl; pick: Pick }) {
   const s = useServices();
   const { t } = useI18n();
   const [at, setAt] = useState<number | undefined>();
@@ -247,7 +254,7 @@ function Episode({ sectionRef, lines, lang, bcp, cast, tl, pick }: { sectionRef:
       <ol className="stack" aria-live="off">
         {lines.map((l) => (
           <li key={l.id} data-testid="story-line" aria-current={current === l.id ? 'true' : undefined} className={current === l.id ? 'current' : undefined}>
-            <Line x={l} lang={lang} bcp={bcp} tl={tl} pick={pick} speaker={l.speaker ? (cast.get(l.speaker) ?? l.speaker) : undefined} onListen={stop} />
+            <Line x={l} id={l.id} lookup={lookup} lang={lang} bcp={bcp} tl={tl} pick={pick} speaker={l.speaker ? (cast.get(l.speaker) ?? l.speaker) : undefined} onListen={stop} />
           </li>
         ))}
       </ol>
@@ -255,7 +262,7 @@ function Episode({ sectionRef, lines, lang, bcp, cast, tl, pick }: { sectionRef:
   );
 }
 
-function Speaking({ sectionRef, ch, lang, bcp, tl, pick, normalise }: { sectionRef: SectionRef; ch: PackStoryChapter; lang: string; bcp: string; tl: Tl; pick: Pick; normalise(x: string): string }) {
+function Speaking({ sectionRef, ch, lookup, lang, bcp, tl, pick, normalise }: { sectionRef: SectionRef; ch: PackStoryChapter; lookup: WordLookup; lang: string; bcp: string; tl: Tl; pick: Pick; normalise(x: string): string }) {
   const s = useServices();
   const { t } = useI18n();
   const clip = ch.speaking.model.audio?.clipHash;
@@ -264,11 +271,11 @@ function Speaking({ sectionRef, ch, lang, bcp, tl, pick, normalise }: { sectionR
   return (
     <section className="card stack" ref={(el) => void sectionRef(el)} data-testid="story-speaking">
       <h2>{t('story.speaking')}</h2>
-      <Line x={ch.speaking.prompt} lang={lang} bcp={bcp} tl={tl} pick={pick} />
+      <Line x={ch.speaking.prompt} id={`${ch.id}.say`} lookup={lookup} lang={lang} bcp={bcp} tl={tl} pick={pick} />
       <p className="muted small">{t('story.speakingHelp')}</p>
       <SpeakBox mode="practise" lang={bcp} expected={tl(ch.speaking.model)} normalise={normalise} {...(playModel ? { playModel } : {})} />
       {shown ? (
-        <Line x={ch.speaking.model} lang={lang} bcp={bcp} tl={tl} pick={pick} />
+        <Line x={ch.speaking.model} id={`${ch.id}.model`} lookup={lookup} lang={lang} bcp={bcp} tl={tl} pick={pick} />
       ) : (
         <button type="button" className="btn" data-testid="story-model" onClick={() => setShown(true)}>
           {t('story.showModel')}

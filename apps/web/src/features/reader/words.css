@@ -1,0 +1,25 @@
+/* ADR-0052: tap words with reading aids and the word detail sheet (UI_SPEC §3.5, §5: ruby 0.5–0.55 em, line height
+   ≥ 2.1 with ruby, text font only). Tokens only; shapes and colours come from ui/tokens/base.css. */
+.seg ruby rt, .word-sheet ruby rt { font-size: 0.55em; font-weight: var(--fw-regular, 400); user-select: none; }
+.tl:not(.tap-text) > .tap-line .seg { display: inline-block; min-height: 44px; line-height: 44px; vertical-align: baseline; }
+.tl:not(.tap-text) > .tap-line .seg.seg-ruby, .reader-text .seg.seg-ruby { line-height: 2.1; padding-top: var(--s-2); }
+.reader-text:has(.seg-ruby) { line-height: 2.3; }
+.word-sheet > * { margin: 0; }
+.word-sheet > section { margin-top: var(--s-3); }
+.word-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-3); padding-right: 44px; }
+.word-headword { margin: 0; font-size: var(--t-hero); line-height: 2; overflow-wrap: anywhere; }
+.word-say { flex: none; background: var(--c-surface-2); }
+.word-chips { gap: var(--s-2); min-height: 0; }
+.word-chips:empty { display: none; }
+.word-chip { display: inline-block; padding: 2px var(--s-3); border-radius: var(--r-pill); background: var(--c-surface-2); color: var(--c-text); font-size: var(--t-xs); font-weight: var(--fw-bold); }
+.word-gloss { font-size: var(--t-lg); font-weight: var(--fw-bold); }
+.word-sense + .word-sense { border-top: var(--bw) solid var(--c-line); padding-top: var(--s-3); }
+.word-h { margin: 0 0 var(--s-1); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--c-text-muted); }
+.word-facts, .word-parts, .word-chars { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+.word-parts li, .word-chars li { display: grid; grid-template-columns: minmax(4.5em, auto) 1fr; gap: var(--s-3); align-items: baseline; }
+.word-part { font-weight: var(--fw-bold); }
+.word-base { margin-right: var(--s-2); color: var(--c-text-muted); }
+.word-base::before { content: '← '; }
+.word-char { font-size: var(--t-xl); line-height: 1.2; }
+.word-actions { align-items: center; }
+.word-actions > p { margin: 0; }

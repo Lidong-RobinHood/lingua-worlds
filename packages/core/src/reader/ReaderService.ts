@@ -3,11 +3,12 @@
 // until they have CAPTURE_LEARNING_CONTEXTS example sentences; dictation is logged as exposure only (weight 0.15,
 // no rating, never mastery-eligible).
 import { CAPTURE_LEARNING_CONTEXTS } from '../config/defaults';
-import { coverage, createCoverageCache, levelPriorKnown } from '../engine/CoverageEstimator';
+import { coverage, createCoverageCache, isKnown, levelPriorKnown } from '../engine/CoverageEstimator';
 import { levelIndex, levelSpan } from './levels';
 import type { Coverage, CoverageChannel } from '../engine/CoverageEstimator';
-import type { CaptureRow, ContentContextRow, UserUnitRow } from '../model/rows';
-import type { LanguagePack, PackPdText, PreToken } from '../ports/pack';
+import type { CaptureRow, ContentContextRow, ProfileLangRow, UserUnitRow } from '../model/rows';
+import type { LanguagePack, PackCharInfo, PackPdText, PreToken, WordDetailProvider, WordSegment } from '../ports/pack';
+import type { WordSheet, WordStatus } from './WordDetail';
 import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
 import type { SchedulerService } from '../scheduler/SchedulerService';
@@ -42,6 +43,9 @@ export class ReaderService {
   private gloss = new Map<string, Promise<GlossaryIndex | undefined>>();
   private toks = new Map<string, Promise<Record<string, PreToken[]> | undefined>>();
   private cache = createCoverageCache();
+  private chars = new Map<string, Promise<Record<string, PackCharInfo>>>();
+  private pd = new Map<string, Promise<PackPdText[]>>();
+  private det = new Map<string, Promise<WordDetailProvider | undefined>>();
 
   constructor(
     private readonly repos: Repos,
@@ -131,6 +135,115 @@ export class ReaderService {
       });
     }
     return out;
+  }
+
+  /**
+   * ADR-0052 smart reading aids: a predicate "the learner knows this tap word" for one pack, from live cards (R at
+   * now), learner-model K, the level prior and the glossary's level data (WordDetail.segmentKnown).
+   */
+  async knownWords(profileId: string, pack: LanguagePack): Promise<(seg: WordSegment) => boolean> {
+    const lang = pack.manifest.lang;
+    const repo = await this.repos.lang(lang);
+    const now = this.clock.now();
+    const [lx, gx, cards, knowledge, profileLangs, units, { segmentKnown }] = await Promise.all([this.lexicon(pack), this.glossary(pack), repo.listCards(profileId), repo.listKnowledge(profileId), this.repos.core.listProfileLangs(profileId), repo.listUnits(), import('./WordDetail')]);
+    const selfRated = profileLangs.find((l) => l.lang === lang)?.selfRatedLevel;
+    const levels = pack.manifest.levels ?? [];
+    const difficulty = new Map(units.map((u) => [u.id, u.difficulty]));
+    const prior = levelPriorKnown(levels, selfRated, (id) => difficulty.get(id));
+    const facetCards = new Map(cards.filter((c) => c.status === 'active' && c.facet === 'R').map((c) => [c.unitId, c]));
+    const k = new Map(knowledge.map((r) => [`${r.unitId}\u0000${r.skill}`, r.K]));
+    const deps = {
+      alwaysKnown: () => false,
+      unitByLemma: (id: string) => id,
+      cardR: (unitId: string) => {
+        const c = facetCards.get(unitId);
+        return c ? this.sched.retrievability(c, now) : undefined;
+      },
+      knowledgeK: (unitId: string, skill: string) => k.get(`${unitId}\u0000${skill}`),
+      grammarK: () => undefined,
+      ...(prior ? { levelPrior: prior } : {}),
+    };
+    const kd = { lexicon: lx, fold: foldOf(pack), ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}), ...(gx ? { glossary: gx } : {}), levels, ...(selfRated ? { selfRated } : {}), unitKnown: (unitId: string) => isKnown(unitId, 'read', deps) };
+    return (seg) => segmentKnown(seg, kd);
+  }
+
+  /** ADR-0052: the learner's reading-aid mode for this pack (stored per language), or the pack default. */
+  async aidMode(profileId: string, pack: LanguagePack): Promise<string | undefined> {
+    const row = (await this.repos.core.listProfileLangs(profileId)).find((l) => l.lang === pack.manifest.lang);
+    return (await import('./WordDetail')).resolveAidMode(pack.readingAids, row?.furigana);
+  }
+
+  /** Remembers the reader toolbar's reading-aid mode for this language (DATA_MODEL `profileLangs.furigana`). */
+  async setAidMode(profileId: string, lang: string, mode: string): Promise<void> {
+    const row = (await this.repos.core.listProfileLangs(profileId)).find((l) => l.lang === lang);
+    const ok = (['always', 'tap', 'never', 'auto-known'] as const).find((m) => m === mode);
+    if (!row || !ok || row.furigana === ok) return;
+    const next: ProfileLangRow = { ...row, furigana: ok, updatedAt: this.clock.now().getTime() };
+    await this.repos.core.putProfileLang(next);
+  }
+
+  /** ADR-0052 sheet status (new / learning / known) from evidence only, and whether the word is in "my words". */
+  async wordStatusFor(profileId: string, pack: LanguagePack, sheet: Pick<WordSheet, 'headword' | 'surface' | 'senses'>): Promise<{ status: WordStatus; captured: boolean }> {
+    const lang = pack.manifest.lang;
+    const repo = await this.repos.lang(lang);
+    const unitId = sheet.senses.find((x) => x.unitId)?.unitId;
+    const lemmaKey = sheet.senses.find((x) => x.lemmaKey)?.lemmaKey;
+    const fold = foldOf(pack);
+    const [cards, knowledge, captures, { wordStatus }] = await Promise.all([unitId ? repo.listCards(profileId) : [], unitId ? repo.listKnowledge(profileId) : [], repo.listCaptures(profileId), import('./WordDetail')]);
+    const card = cards.find((c) => c.unitId === unitId && c.facet === 'R' && c.status === 'active') ?? cards.find((c) => c.unitId === unitId && c.status === 'active');
+    const ks = knowledge.filter((r) => r.unitId === unitId).map((r) => r.K);
+    const names = new Set([fold(sheet.headword), fold(sheet.surface)]);
+    const captured = captures.some((c) => c.status !== 'dismissed' && ((lemmaKey !== undefined && c.lemmaKey === lemmaKey) || names.has(fold(c.text))));
+    return { status: wordStatus({ r: card ? this.sched.retrievability(card, this.clock.now()) : undefined, k: ks.length ? Math.max(...ks) : undefined, captured }), captured };
+  }
+
+  /** ADR-0052: the pack's word-detail rules (`details`), loaded once on first use; undefined when it has none. */
+  details(pack: LanguagePack): Promise<WordDetailProvider | undefined> {
+    const lang = pack.manifest.lang;
+    let d = this.det.get(lang);
+    if (!d) {
+      d = pack.details ? pack.details.load().catch(() => undefined) : Promise.resolve(undefined);
+      this.det.set(lang, d);
+    }
+    return d;
+  }
+
+  /** ADR-0052: per-character notes of the pack (`script`), loaded once on first use; empty when the pack has none. */
+  script(pack: LanguagePack): Promise<Record<string, PackCharInfo>> {
+    const lang = pack.manifest.lang;
+    let c = this.chars.get(lang);
+    if (!c) {
+      c = pack.script ? pack.script.load().catch(() => ({})) : Promise.resolve({});
+      this.chars.set(lang, c);
+    }
+    return c;
+  }
+
+  /**
+   * ADR-0052: the first of the given example sentences (pack retelling sentences or shown contexts) that is not the
+   * sentence the learner is looking at. Held-out contexts are never used (ALGORITHMS §4).
+   */
+  async example(pack: LanguagePack, ids: readonly string[], notText?: string): Promise<{ id: string; text: string; gloss: Record<string, string>; audio?: { clipHash: string; durMs: number } } | undefined> {
+    if (!ids.length) return undefined;
+    const lang = pack.manifest.lang;
+    let pd = this.pd.get(lang);
+    if (!pd) {
+      pd = pack.pdTexts ? pack.pdTexts.load().catch(() => []) : Promise.resolve([]);
+      this.pd.set(lang, pd);
+    }
+    const sentences = (await pd).flatMap((t) => t.sentences);
+    let contexts: ContentContextRow[] | undefined;
+    for (const id of ids) {
+      const se = sentences.find((x) => x.id === id);
+      if (se) {
+        if (se.text !== notText) return { id, text: se.text, gloss: se.gloss, ...(se.audio ? { audio: se.audio } : {}) };
+        continue;
+      }
+      contexts ??= await this.contexts(lang);
+      const c = contexts.find((x) => x.id === id);
+      if (c && !c.heldOut && c.text !== notText) return { id, text: c.text, gloss: c.gloss ?? {}, ...(c.audio ? { audio: c.audio } : {}) };
+    }
+    return undefined;
   }
 
   /** Drops cached coverage (after a session changed cards). */
