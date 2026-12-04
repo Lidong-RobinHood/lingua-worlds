@@ -1,5 +1,5 @@
 // `node src/audio/jobs.ts <pack>`: lists every TL line of the assembled seed + floor content that needs a clip
-// (contexts, scene openers, natural-speed items, culture lines, story lines that are heard) → generated/<pack>/audio-jobs.json
+// (contexts, scene openers, natural-speed items, culture lines, story lines that are heard, PD retelling sentences) → generated/<pack>/audio-jobs.json
 // for py/render_audio.py.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -20,6 +20,9 @@ if (existsSync(storyDir))
     const s = JSON.parse(readFileSync(resolve(storyDir, f), 'utf8')) as { chapters: { culturalBeat: T; episode: T[]; reading: T[]; hook: T }[] };
     for (const ch of s.chapters) for (const x of [...ch.episode, ...ch.reading, ch.culturalBeat, ch.hook]) texts.add(x.text);
   }
+// graded retellings of public-domain works (written by src/pd/assemble.ts): every sentence is voiced
+const pdFile = resolve(packDir(pack), 'content/pd/retellings.json');
+if (existsSync(pdFile)) for (const r of JSON.parse(readFileSync(pdFile, 'utf8')) as { sentences: T[] }[]) for (const x of r.sentences) texts.add(x.text);
 const jobs = [...texts].map((text) => ({ clipHash: clipHash(v, text), text }));
 writeFileSync(resolve(generatedDir(pack), 'audio-jobs.json'), JSON.stringify({ pack, voice: v, jobs }, null, 1) + '\n');
 console.log(`${pack}: ${jobs.length} clips (${v.voiceId})`);

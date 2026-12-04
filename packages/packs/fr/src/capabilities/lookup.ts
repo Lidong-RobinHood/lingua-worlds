@@ -39,6 +39,7 @@ export function lemmaCandidates(surface: string): string[] {
   if (/e$/.test(s)) add(s.slice(0, -1));
   if (/ives?$/.test(s)) add(s.replace(/ives?$/, 'if'));
   if (/euses?$/.test(s)) add(s.replace(/euses?$/, 'eur'));
-  for (const [re, inf] of VERB) if (re.test(s)) add(s.replace(re, '') + inf);
+  // a verb ending never leaves a one-letter stem (mais ↛ mer)
+  for (const [re, inf] of VERB) if (re.test(s) && s.replace(re, '').length > 1) add(s.replace(re, '') + inf);
   return [...out];
 }

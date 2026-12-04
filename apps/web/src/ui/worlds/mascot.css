@@ -26,7 +26,25 @@
 :root[data-motion='reduced'] .mascot-slot svg { animation: none !important; }
 
 .mascot-row { display: flex; align-items: flex-end; gap: var(--s-3); }
-.mascot-bubble { position: relative; flex: 1; background: var(--c-surface); color: var(--c-text); border: var(--bw) var(--frame-style) var(--c-line);
-  border-radius: var(--r-lg); padding: var(--s-2) var(--s-4); box-shadow: var(--e-1); }
-.mascot-bubble::before { content: ''; position: absolute; left: -7px; bottom: 14px; width: 12px; height: 12px; background: var(--c-surface);
-  border-left: var(--bw) solid var(--c-line); border-bottom: var(--bw) solid var(--c-line); transform: rotate(45deg); }
+.mascot-bubble { position: relative; flex: 1; background: var(--c-surface); color: var(--c-text); border: var(--bw-chunky) solid var(--c-line);
+  border-radius: var(--r-lg); padding: var(--s-2) var(--s-4); box-shadow: var(--e-1); font-weight: var(--fw-bold); }
+.mascot-bubble::before { content: ''; position: absolute; left: -8px; bottom: 14px; width: 13px; height: 13px; background: var(--c-surface);
+  border-left: var(--bw-chunky) solid var(--c-line); border-bottom: var(--bw-chunky) solid var(--c-line); transform: rotate(45deg); }
+/* feedback panel: the mascot reacts beside the verdict (ADR-0048 addendum) */
+.fb-head .fb-mascot { margin-left: auto; line-height: 0; }
+/* illustrated empty state: mascot on a small drawn island with sparkles, message in a bubble (own CSS art) */
+.empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--s-3); padding: var(--s-5) 0; text-align: center; }
+.empty-art { position: relative; display: grid; justify-items: center; width: 200px; padding-top: var(--s-3); }
+.empty-art .mascot-slot { position: relative; z-index: 1; }
+.empty-island { display: block; width: 168px; height: 30px; margin-top: -14px; border-radius: 50%; background: var(--c-surface-2);
+  border: var(--bw-chunky) solid var(--c-line); box-shadow: 0 4px 0 var(--c-line-edge); }
+.empty-spark { position: absolute; width: 12px; height: 12px; background: var(--c-ornament-2); border-radius: 2px; transform: rotate(45deg);
+  animation: lw-twinkle 2.4s ease-in-out infinite; }
+.empty-spark.s1 { top: 10px; left: 22px; }
+.empty-spark.s2 { top: 34px; right: 16px; width: 9px; height: 9px; background: var(--c-ornament); animation-delay: 0.8s; }
+.empty-spark.s3 { top: 0; right: 52px; width: 7px; height: 7px; background: var(--c-accent); animation-delay: 1.6s; }
+@keyframes lw-twinkle { 0%, 100% { opacity: 0.35; transform: rotate(45deg) scale(0.8); } 50% { opacity: 1; transform: rotate(45deg) scale(1.1); } }
+.empty-msg { position: relative; max-width: 30ch; margin: 0; padding: var(--s-3) var(--s-4); background: var(--c-surface); color: var(--c-text);
+  border: var(--bw-chunky) solid var(--c-line); border-radius: var(--r-lg); box-shadow: var(--e-1); font-weight: var(--fw-bold); }
+:root[data-motion='reduced'] .empty-spark { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mascot-slot svg, .empty-spark { animation: none !important; } }

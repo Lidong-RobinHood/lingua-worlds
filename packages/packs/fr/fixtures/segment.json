@@ -1,0 +1,14 @@
+{
+ "_note": "LANGUAGE_PACK_SPEC §3.1 fr rule segmenter: whitespace + punctuation, elision split, hyphenated inversion and clitic pronouns. Each case: text, expected tap words in order.",
+ "cases": [
+  ["Il était une fois un homme.", ["Il", "était", "une", "fois", "un", "homme"]],
+  ["l'homme", ["l'", "homme"]],
+  ["Qu’il vienne jusqu’à l’aube !", ["Qu’", "il", "vienne", "jusqu’", "à", "l’", "aube"]],
+  ["« Pourquoi a-t-il une barbe bleue ? »", ["Pourquoi", "a", "il", "une", "barbe", "bleue"]],
+  ["Dis-le-moi, grand-mère.", ["Dis", "le", "moi", "grand-mère"]],
+  ["Peut-être aujourd’hui, c’est-à-dire demain.", ["Peut-être", "aujourd’hui", "c’", "est-à-dire", "demain"]],
+  ["Que voulez-vous ? Allons-y.", ["Que", "voulez", "vous", "Allons", "y"]],
+  ["J'en veux, n'est-ce pas ?", ["J'", "en", "veux", "n'", "est", "ce", "pas"]],
+  ["Le 14 juillet 1789", ["Le", "14", "juillet", "1789"]]
+ ]
+}

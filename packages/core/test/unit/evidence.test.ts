@@ -46,6 +46,18 @@ describe('evaluate (ALGORITHMS §3.3)', () => {
   it('typed reordering correct → Good, not eligible', () => expect(ev({ reorderTask: true })).toMatchObject({ rating: 3, masteryEligible: false }));
   it('car context → never eligible', () => expect(ev({ pickerContext: 'car' })).toMatchObject({ masteryEligible: false }));
   it('facet A (perception) is not a recall facet', () => expect(ev({ facet: 'A' })).toMatchObject({ masteryEligible: false }));
+  describe('word pieces (ADR-0047)', () => {
+    it('correct → Hard, weight 0.5, never eligible (even sure + fast)', () => {
+      expect(ev({ taskFormat: 'pieces' }, 'fast')).toMatchObject({ rating: 2, weight: 0.5, masteryEligible: false });
+      expect(ev({ taskFormat: 'pieces', confidence: 'unsure' })).toMatchObject({ rating: 2, weight: 0.5, masteryEligible: false });
+      expect(ev({ taskFormat: 'pieces', kind: 'audit' })).toMatchObject({ rating: 2, weight: 0.5, masteryEligible: false });
+      expect(ev({ taskFormat: 'pieces', overridden: true })).toMatchObject({ rating: 2, weight: 0.5, masteryEligible: false });
+    });
+    it('wrong → Again, weight 1.0; sure-but-wrong is still a misconception', () => {
+      expect(ev({ taskFormat: 'pieces', correct: false })).toMatchObject({ rating: 1, weight: 1, masteryEligible: false, misconception: true });
+      expect(ev({ taskFormat: 'pieces', correct: false, confidence: 'unsure' })).toMatchObject({ rating: 1, weight: 1, misconception: false });
+    });
+  });
   it('audit and transfer evaluate like review', () => {
     expect(ev({ kind: 'audit' })).toMatchObject({ rating: 3, masteryEligible: true });
     expect(ev({ kind: 'transfer' })).toMatchObject({ rating: 3, masteryEligible: true });

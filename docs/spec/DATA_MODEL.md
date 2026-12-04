@@ -240,7 +240,7 @@ export interface ReviewEvent {
   heldOut?: boolean;          // true if contextId was a held-out sentence (transfer/audit)
   mode: Mode;
   pickerContext?: PickerContext;
-  taskFormat?: 'choice'|'typedShort'|'typedSentence'|'spoken';
+  taskFormat?: 'choice'|'typedShort'|'typedSentence'|'spoken'|'pieces';   // 'pieces' = word-pieces easier step, never mastery-eligible (ADR-0047)
   spokenRoute?: 'stt'|'typedConfirm'|'selfCompare';   // ALGORITHMS §3.1
   reorderTask?: boolean;      // typed reordering (never mastery-eligible)
   nearest?: boolean;          // entry-facet answer on a nearest-content unit (ALGORITHMS §6.3a): learner model uses probe weight and THETA_K.early

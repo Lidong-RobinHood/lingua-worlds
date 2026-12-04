@@ -5,7 +5,7 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
 import { pickUiLang } from '../i18n';
 import { App } from './App';
 import { PACK_WORLDS, compose } from './compose';
@@ -58,6 +58,7 @@ async function main() {
     http: new FetchHttp(repos.core),
     recorder: new WebRecorder(),
     appearance,
+    sfx: new WebSfx(appearance.readPrefs().sfx === 'on'),
     updateReady: {
       subscribe(cb) {
         listeners.add(cb);
@@ -71,13 +72,31 @@ async function main() {
   await services.loadCatalog(uiLang ?? pickUiLang(deviceUiLanguages()));
   // PRIVACY §4: the passphrase vault locks when the app is closed or hidden away (page hide).
   window.addEventListener('pagehide', () => void services.ai.vault.lock());
+  const shown = { current: hash.current() };
+  const leaveGuard: { current: ((to: string) => boolean) | undefined } = { current: undefined };
+  const guardLeave = (g: ((to: string) => boolean) | undefined) => {
+    leaveGuard.current = g;
+  };
   function Shell() {
     const [path, setPath] = useState(hash.current());
-    useEffect(() => hash.subscribe(setPath), []);
+    useEffect(
+      () =>
+        hash.subscribe((to) => {
+          // a running lesson asks before it is left (browser back included): restore its route, let it show the sheet
+          const g = leaveGuard.current;
+          if (g && to !== shown.current && !g(to)) {
+            hash.go(shown.current);
+            return;
+          }
+          shown.current = to;
+          setPath(to);
+        }),
+      [],
+    );
     useEffect(() => {
       window.scrollTo(0, 0);
     }, [path]);
-    return createElement(App, { services, nav: { path, go: hash.go }, initialUiLang: uiLang });
+    return createElement(App, { services, nav: { path, go: hash.go, guardLeave }, initialUiLang: uiLang });
   }
   const root = document.getElementById('root');
   if (root) createRoot(root).render(createElement(Shell));

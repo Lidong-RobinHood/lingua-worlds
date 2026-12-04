@@ -1,0 +1,24 @@
+/* ADR-0047 word pieces: chunky rounded buttons (≥ 48 px), existing tokens only; no global tokens changed. */
+.pieces-line {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2);
+  min-height: 64px; padding: var(--s-2) var(--s-3);
+  border-bottom: 2px dashed var(--c-line); border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--c-surface-2);
+}
+.pieces-empty { padding: 0 var(--s-1); }
+.pieces-bank { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.piece {
+  min-height: 48px; min-width: 48px; padding: 0 var(--s-4);
+  display: inline-flex; align-items: center; justify-content: center;
+  border: var(--bw-chunky, 2px) solid var(--c-line); border-radius: var(--r-btn, var(--r-md));
+  background: var(--c-surface); color: var(--c-text); box-shadow: 0 3px 0 var(--c-line-edge, var(--c-line));
+  font-family: var(--font-text); font-size: var(--t-lg); line-height: 1.2; cursor: pointer;
+  transition: transform var(--d-fast) var(--ease-world), box-shadow var(--d-fast) var(--ease-world);
+}
+.piece:hover:not(:disabled) { transform: translateY(-1px); }
+.piece:active:not(:disabled) { transform: translateY(3px); box-shadow: none; } /* ADR-0048 press */
+.piece:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.piece:disabled { opacity: 0.6; cursor: default; }
+.piece-placed { border-color: var(--c-primary); box-shadow: 0 3px 0 var(--c-primary-edge, var(--c-primary)); }
+.piece-gap { visibility: hidden; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .piece { transition: none; } .piece:active:not(:disabled) { transform: none; } }

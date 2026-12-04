@@ -1,5 +1,5 @@
 // Root: contexts, content loading for enabled packs, hash routes (UI_SPEC §2, M1 subset).
-import { Suspense, lazy, useContext, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { ContentContextRow, ContentUnitRow } from '@lw/core';
 import { Home } from '../features/home/Home';
 import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
@@ -7,7 +7,9 @@ import { I18nContext, makeT } from '../state/i18n';
 import { ProfileContext, useProfileLoader } from '../state/profile';
 import { NavContext, parsePath } from '../state/router';
 import { ServicesContext, type Nav, type Services } from '../state/services';
-import { WorldProvider } from '../state/world';
+import { WorldProvider, useWorld } from '../state/world';
+import { TabBar, tabOf } from '../ui/components/TabBar';
+import { Skeleton } from '../ui/components/Screen';
 
 // UI_SPEC §10: every screen but Home is its own chunk, loaded when first opened.
 const Onboarding = lazy(() => import('../features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
@@ -34,6 +36,10 @@ const Reader = lazy(() => import('../features/reader/Reader').then((m) => ({ def
 const CaptureInbox = lazy(() => import('../features/capture/CaptureInbox').then((m) => ({ default: m.CaptureInbox })));
 const Listening = lazy(() => import('../features/listen/Listening').then((m) => ({ default: m.Listening })));
 const Dictation = lazy(() => import('../features/listen/Dictation').then((m) => ({ default: m.Dictation })));
+const PathMap = lazy(() => import('../features/learn/PathMap').then((m) => ({ default: m.PathMap })));
+const PracticeHub = lazy(() => import('../features/practice/PracticeHub').then((m) => ({ default: m.PracticeHub })));
+const MyLanguages = lazy(() => import('../features/settings/MyLanguages').then((m) => ({ default: m.MyLanguages })));
+const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })));
 const Shadowing = lazy(() => import('../features/listen/Shadowing').then((m) => ({ default: m.Shadowing })));
 
 export function App({ services, nav, initialUiLang }: { services: Services; nav: Nav; initialUiLang: string | null }) {
@@ -101,12 +107,15 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   if (profile.loading) screen = null;
   else if (!profile.profile) screen = <Onboarding step={head === 'onboarding' ? arg : undefined} />;
   else if (head === 'welcome' || head === 'onboarding') screen = <Onboarding step={arg} />;
-  else if (!contentReady) screen = <p>{i18n.t('common.loading')}</p>;
+  else if (!contentReady) screen = <Skeleton label={i18n.t('common.loading')} />;
   else if (head === 'session' && arg) screen = <SessionRunner key={arg === 'new' ? `new-${query.lang}` : arg} id={arg} query={query} />;
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
   else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
   else if (head === 'progress') screen = <Progress />;
+  else if (head === 'learn') screen = <PathMap key={arg ?? ''} {...(arg ? { lang: decodeURIComponent(arg) } : {})} />;
+  else if (head === 'practice') screen = <PracticeHub />;
+  else if (head === 'languages') screen = <MyLanguages key={query.added ?? ''} add={query.add === '1'} {...(query.added ? { added: query.added } : {})} />;
   else if (head === 'write' && arg) screen = <WritingCoach key={arg} taskId={arg} lang={query.lang ?? ''} />;
   else if (head === 'write') screen = <PracticeList key="write" kind="write" />;
   else if (head === 'talk' && arg) screen = <Conversation key={arg} scenarioId={arg} lang={query.lang ?? ''} />;
@@ -125,6 +134,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'read' && arg) screen = <Reader key={`${arg}-${query.lang}`} textId={decodeURIComponent(arg)} query={query} />;
   else if (head === 'read') screen = <ReaderList key={query.lang ?? ''} query={query} />;
   else if (head === 'capture') screen = <CaptureInbox />;
+  // UI_SPEC §3.17a Library: index and detail pages share one instance per language (data stays loaded)
+  else if (head === 'library' && arg) screen = <Library key={arg} lang={arg} rest={segments.slice(2)} query={query} />;
   else if ((head === 'listen' || head === 'dictation' || head === 'shadow') && arg) {
     const P = head === 'listen' ? Listening : head === 'dictation' ? Dictation : Shadowing;
     screen = <P key={`${head}-${arg}`} textId={decodeURIComponent(arg)} query={query} />;
@@ -132,9 +143,9 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else screen = <Home />;
 
   // UI_SPEC §4: the world follows the language in use (route ?lang= or a language argument, else Home's choice);
-  // Settings, About and onboarding stay neutral unless a world is pinned.
-  const routeLang = query.lang ?? (head === 'placement' || head === 'challenge' || head === 'speech-check' ? arg : undefined);
-  const neutralRoute = !profile.profile || head === 'settings' || head === 'about' || head === 'welcome' || head === 'onboarding';
+  // every screen uses that world (ADR-0048 addendum: one coherent look); only before a profile exists is it neutral.
+  const routeLang = query.lang ?? (head === 'placement' || head === 'challenge' || head === 'speech-check' || head === 'learn' || head === 'library' ? arg && decodeURIComponent(arg) : undefined);
+  const neutralRoute = !profile.profile;
   const announce = (w: { id: string; name: Record<string, string> } | undefined) => {
     const m = w && s.services.packs.find((p) => p.pack.world?.id === w.id)?.pack.manifest;
     return i18n.t('worlds.loaded', { name: m?.displayName.native ?? w?.name[uiLang] ?? i18n.t('appearance.world.neutral') });
@@ -144,12 +155,23 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
     <I18nContext.Provider value={i18n}>
       <ProfileContext.Provider value={profile}>
         <WorldProvider {...(routeLang ? { routeLang } : {})} neutralRoute={neutralRoute} announce={announce}>
-          <div lang={uiLang}>
-            <Suspense fallback={<p>{i18n.t('common.loading')}</p>}>{screen}</Suspense>
-          </div>
+          <Shell tab={profile.profile && contentReady ? tabOf(head, arg) : undefined} uiLang={uiLang}>
+            <Suspense fallback={<Skeleton label={i18n.t('common.loading')} />}>{screen}</Suspense>
+          </Shell>
         </WorldProvider>
       </ProfileContext.Provider>
     </I18nContext.Provider>
+  );
+}
+
+/** ADR-0048 app shell: the tab bar on hub screens only (never in lessons, commute/car, placement, challenges). */
+function Shell({ tab, uiLang, children }: { tab: ReturnType<typeof tabOf>; uiLang: string; children: ReactNode }) {
+  const w = useWorld();
+  return (
+    <div lang={uiLang} className="app-shell" data-tabs={tab ? 'on' : 'off'}>
+      {children}
+      {tab && <TabBar active={tab} lang={w.activeLang} />}
+    </div>
   );
 }
 

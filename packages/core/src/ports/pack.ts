@@ -1,6 +1,7 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
 import type { FacetCode, RegisterValue } from '../model/enums';
 import type { WorldDefinition } from './world';
+import type { PackLibrary } from '../library/Library';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -42,6 +43,30 @@ export interface WordSegment {
   text: string;
   start: number;
   end: number;
+  /** Dictionary form from the pack's build-time tokens (ADR-0051), when it differs from `text`. */
+  lemma?: string;
+  /** Reading of the lemma from the build-time tokens (e.g. kana), never from an LLM (§3.1). */
+  reading?: string;
+}
+
+/**
+ * LANGUAGE_PACK_SPEC §3.1 build-time tokens of one of the pack's own texts (ADR-0051): tap words in text order as
+ * `[surface, lemma ("" or absent = surface), reading?]`; punctuation is left out. Keyed by text or sentence id.
+ */
+export type PreToken = [string, string?, string?];
+
+/** One entry of the pack glossary (ADR-0051): headword, optional reading, glosses per support language. */
+export interface PackGlossaryEntry {
+  h: string;
+  r?: string;
+  g: Record<string, string>;
+  /** `curriculum`: the pack's curriculum lexicon; `drafted`: glossed for the pack's reader texts (AI-drafted). */
+  src: 'curriculum' | 'drafted';
+}
+/** Pack glossary for tap-lookup after the learner's units (ADR-0051): entries + surface form → entry indexes. */
+export interface PackGlossary {
+  entries: PackGlossaryEntry[];
+  forms: Record<string, number[]>;
 }
 
 /** LANGUAGE_PACK_SPEC §3.7 inline reading aid on a display text (ruby, IPA, liaison mark …). */
@@ -201,6 +226,34 @@ export interface LanguagePack {
   world?: WorldDefinition;
   /** `storySeasons` (CONTENT_PIPELINE §5.3, ADR-0045 Proposed): season ids and a lazy loader (not bundled up front). */
   story?: { seasonIds: string[]; load(seasonId: string): Promise<PackStorySeason> };
+  /**
+   * `pdTexts` (LANGUAGE_PACK_SPEC §3 capability list, CONTENT_PIPELINE §6.2; ADR-0050 Proposed): graded own-words
+   * retellings of public-domain works for the reader (UI_SPEC §3.5), loaded on demand. `sentenceSeparator` joins the
+   * sentences into one running text (e.g. a space, or nothing for scripts written without spaces).
+   */
+  pdTexts?: { sentenceSeparator: string; load(): Promise<PackPdText[]> };
+  /** UI_SPEC §3.17a Library (ADR-0049 Proposed): build-time trimmed curriculum reference, loaded on demand (not bundled up front). */
+  library?: { load(): Promise<PackLibrary> };
+  /** ADR-0051 (Proposed): own-data glossary for reader tap-lookup (curriculum lexicon + AI-drafted glosses), on demand. */
+  glossary?: { load(): Promise<PackGlossary> };
+  /** ADR-0051 / §3.1: build-time tokens of the pack's reader texts (by text or sentence id), on demand. */
+  tokens?: { load(): Promise<Record<string, PreToken[]>> };
+}
+
+/** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */
+export interface PackPdText {
+  /** `<lang>.pd.<work>.<levelTag>`; sentence ids `<id>.sNN`. */
+  id: string;
+  workId: string;
+  /** Level label of the pack's framework (e.g. a CEFR or JLPT range), shown as is. */
+  level: string;
+  /** The source work, in the target language (title as commonly known; author when there is one). */
+  work: { title: string; author?: string };
+  title: StoryText;
+  /** Culture note per support language: why the story matters, where people meet it today. */
+  note: Record<string, string>;
+  sentences: StoryLine[];
+  review: 'unreviewed' | 'approved';
 }
 
 /** TL text with support-language glosses; `audio` when a clip was rendered (DATA_MODEL §3.1 audio shape). */

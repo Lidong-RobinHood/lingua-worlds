@@ -1,13 +1,14 @@
-// UI_SPEC §3.12 seasonal calendar (M6): the Home strip (events in their window now, ALGORITHMS §21) and the calendar
-// view per pack — region (device, or the learner's per-pack override, ADR-0010), coming up, later this year and the
+// UI_SPEC §3.12 seasonal calendar (M6): the calendar view per pack (the Home strip lives in CultureStrip.tsx so this
+// screen stays out of the Today bundle) — region (device, or the learner's per-pack override, ADR-0010), coming up, later this year and the
 // archive (nothing is locked by date). Pack data, AI-drafted and visibly unreviewed. Never touches scheduling.
 import { activeEvents, archivedEvents, upcomingEvents } from '@lw/core';
-import type { ActiveEvent, PackCalendarEvent, ProfileLangRow } from '@lw/core';
+import type { ActiveEvent, PackCalendarEvent } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { regionOf } from './CultureStrip';
 
 /** Day key → "6 January" in the UI language (UTC arithmetic: the key is already a local civil date). */
 function dayLabel(key: string, uiLang: string): string {
@@ -17,41 +18,6 @@ function dayLabel(key: string, uiLang: string): string {
   } catch {
     return key;
   }
-}
-
-function regionOf(row: ProfileLangRow | undefined, device: string | undefined): string | undefined {
-  return row?.calendarRegion ?? device;
-}
-
-/** Home strip: "This week: Día de Reyes · …" for the study packs (UI_SPEC §3.2). */
-export function CultureStrip() {
-  const s = useServices();
-  const { t } = useI18n();
-  const nav = useNav();
-  const { langs } = useProfile();
-  const today = s.clock.localDayKey(s.clock.now());
-  const items = langs
-    .filter((l) => l.enabled && l.role === 'study')
-    .flatMap((l) => {
-      const pack = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack;
-      if (!pack?.calendar) return [];
-      return activeEvents(pack.calendar.events, today, regionOf(l, s.deviceRegion()), pack.calendar.tables).map((a) => ({ a, lang: l.lang, bcp47: pack.manifest.bcp47 }));
-    })
-    .slice(0, 4);
-  if (!items.length) return null;
-  return (
-    <p className="small" data-testid="culture-strip">
-      <span className="muted">{t('calendar.thisWeek')}</span>{' '}
-      {items.map((x, k) => (
-        <span key={x.a.event.id}>
-          {k > 0 && ' · '}
-          <button type="button" className="linkbtn" lang={x.bcp47} onClick={() => nav.go(`/calendar/${encodeURIComponent(x.lang)}`)}>
-            {(x.a.event as PackCalendarEvent).name}
-          </button>
-        </span>
-      ))}
-    </p>
-  );
 }
 
 function EventRow({ a, bcp47, support, uiLang, when }: { a: ActiveEvent; bcp47: string; support: string[]; uiLang: string; when: string }) {

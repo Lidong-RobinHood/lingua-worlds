@@ -3,10 +3,15 @@
 
 /** UI_SPEC §4.2: tokens every world MUST define (colour ones in light and dark). */
 export const COLOUR_TOKENS = ['--c-bg', '--c-surface', '--c-surface-2', '--c-text', '--c-text-muted', '--c-primary', '--c-on-primary', '--c-accent', '--c-on-accent', '--c-ok', '--c-retry', '--c-line', '--c-focus', '--c-ornament', '--c-ornament-2'] as const;
-export const OTHER_TOKENS = [
+/** What a world adds besides colours: its reading typeface for the target language (§6) and its scene pattern art. */
+export const OTHER_TOKENS = ['--font-text', '--lh-text', '--fs-reading', '--pattern-bg', '--pattern-opacity'] as const;
+/** ADR-0048 addendum (owner decision, 3 Dec 2026): one coherent cartoon look. Shapes, outlines, shadows, UI and heading
+ * type and motion are defined once in base.css; a world may not override them (it differs only in colour, mascot and
+ * scene art). */
+export const SHARED_LOOK_TOKENS = [
   '--r-sm', '--r-md', '--r-lg', '--r-pill', '--bw', '--e-1', '--e-2', '--e-3', '--frame-style',
-  '--font-display', '--font-text', '--font-script', '--font-ui', '--lh-text', '--lh-heading', '--fs-body-min', '--fs-reading',
-  '--ease-world', '--motion-energy', '--reward-style', '--pattern-bg', '--pattern-opacity',
+  '--font-display', '--font-script', '--font-ui', '--lh-heading', '--fs-body-min',
+  '--ease-world', '--motion-energy', '--reward-style', '--r-btn', '--r-card', '--r-sheet', '--depth', '--bw-chunky',
 ] as const;
 /** World-neutral scales from base.css (§4.2: durations, spacing, type scale, z-layers) that no world overrides. */
 export const BASE_SCALE_TOKENS = [

@@ -1,6 +1,6 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, Sfx } from '@lw/core';
 import { GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebSpeechSTT } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
@@ -9,7 +9,6 @@ import type { TestableLlm } from './aiFacade';
 import * as es from '@lw/pack-es';
 import * as fr from '@lw/pack-fr';
 import * as ja from '@lw/pack-ja';
-import credits from '../../../../CREDITS.md?raw';
 import type { MessageKey } from '../i18n';
 import { FALLBACK_CATALOG, FALLBACK_UI_LANG, UI_LANGS, loadCatalog } from '../i18n';
 import type { PackEntry, Services } from '../state/services';
@@ -65,6 +64,8 @@ export interface PlatformDeps {
   recorder?: Recorder;
   /** Root theming attributes and world transitions (UI_SPEC §4). */
   appearance: AppearancePort;
+  /** Reward sounds (ADR-0048; WebAudio, off by default). */
+  sfx: Sfx;
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
@@ -137,13 +138,13 @@ export function compose(p: PlatformDeps): Services {
     },
     uiLangs: UI_LANGS,
     deviceUiLangs: p.deviceUiLangs,
-    credits,
     deleteAll: p.deleteAll,
     reload: p.reload,
     savePref: p.savePref,
     updateReady: p.updateReady,
     ai: composeAi(p),
     appearance: p.appearance,
+    sfx: p.sfx,
     ...(p.recorder ? { recorder: p.recorder } : {}),
   };
 }

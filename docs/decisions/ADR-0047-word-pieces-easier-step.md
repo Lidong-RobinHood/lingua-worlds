@@ -1,0 +1,26 @@
+# ADR-0047: Word pieces as an easier step (amends golden rule 6 "no tiles or word banks")
+
+- Status: **Accepted** — chosen by the owner on 3 Dec 2026 ("Pieces as easier step") when asked how building answers from pieces should work.
+- Amends: CLAUDE.md golden rule 6; ALGORITHMS §3 (evaluation), §8.1 rule 1; LANGUAGE_PACK_SPEC §3.13a; ADR-0028 ("no tiles anywhere"); UI_SPEC §3.3 (answer area); DATA_MODEL `ReviewEvent.taskFormat`.
+
+## Context
+The owner wants learning to feel less hard: "whenever I learn it, I can write it, or I can put in the pieces". The spec forbade tiles and word banks so that "mastered" always means the learner produced the answer unaided. The owner chose to allow pieces as an **easier step** while keeping mastery honest.
+
+## Decision
+1. **New answer format `pieces`** (`TaskFormat`): the learner builds the answer by tapping pieces into order. The pieces are the answer's own tokens (pack tokeniser) plus 2–3 distractor pieces taken from other answers of the same pack (near-miss first: same unit kind or same cluster). A one-token answer is split into grapheme-cluster chunks instead (pack-generic `Intl.Segmenter`-free splitter in core; packs may override with an optional `pieces` capability). Piece order is shuffled with the injected `Rng`.
+2. **When pieces are offered (screen only, never in audio or car):** the first typed attempt of a **new** item, the re-ask after a miss in the same session, and review items with stability < `PIECES_MAX_STABILITY_DAYS` (2 d). The learner can always tap **Type instead**; typing is the default for every other item. A profile setting "Offer word pieces" (on by default) turns them off.
+3. **Evidence (honest mastery kept):** a correct pieces answer is rating 2 (Hard) with weight `EVIDENCE_WEIGHT.pieces` = 0.5 and is **never mastery-eligible**. A wrong pieces answer is rating 1 (Again), weight 1.0; sure-but-wrong is still a misconception (§26.4). Mastery still needs 2 eligible **typed or spoken** recalls ≥ 7 days apart + 1 transfer.
+4. Pieces do not replace perception MC rules, mock-exam rules or probes/challenges (those stay typed/spoken).
+5. Defaults change → `ENGINE_PARAMS_VERSION` 3; ALGORITHMS §0 lists the two new values.
+
+## Consequences
+- Early practice is easier and faster; mastery numbers stay comparable with earlier data.
+- `ReviewEvent.taskFormat` gains `'pieces'`; no index change, so no Dexie version bump (old events stay valid).
+- ES proof: pieces must work for ES (accents are pieces, not typed) — covered by the ES fixture tests.
+
+## Addendum (implementation, 3 Dec 2026)
+- **Comfort cap:** an answer that would need more than `PIECES_MAX_NEEDED` (8) pieces stays typed, so the learner never faces a wall of pieces.
+- **Level estimate:** a correct pieces answer updates θ with the multiple-choice guess rate (a pieces answer is partly recognition), so easy pieces answers do not push new items too hard.
+- **Not offered** on audits, clean runs and pretests (they measure unaided recall). Meaning-recall answers get support-language pieces so new words can use the easier step too.
+
+- **Cuts inside a word:** a one-word answer with hyphens or apostrophes is cut there first ("Envoie-le-moi" → Envoie / -le / -moi, "l'homme" → l' / homme), so pieces are meaningful parts, never fragments like "-mo" (found in the learner review).

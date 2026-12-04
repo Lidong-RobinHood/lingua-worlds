@@ -1,7 +1,7 @@
 // M3 reader, tap-lookup, coverage counts and dictation diff (UI_SPEC §3.5, §3.6; ALGORITHMS §7; ADR-0042).
 import { describe, expect, it } from 'vitest';
 import { buildLexicon, coverage, dictationDiff, lookupAt, readerTexts, tapSegments, textLemmaCounts } from '../../src';
-import type { ContentContextRow, ContentUnitRow, FloorContent } from '../../src';
+import type { ContentContextRow, ContentUnitRow, FloorContent, PackPdText } from '../../src';
 
 const lex = (id: string, lemma: string, glosses: Record<string, string>, extra: Record<string, unknown> = {}): ContentUnitRow => ({ id, kind: 'lexeme', difficulty: 10, lemmaKey: `${lemma}||x`, json: { record: { lemma, glosses, ...extra } } });
 const units: ContentUnitRow[] = [
@@ -30,6 +30,33 @@ describe('readerTexts', () => {
   });
   it('treats floor items without a review field as unreviewed', () => {
     expect(readerTexts(floor, [])[2]!.review).toBe('unreviewed');
+  });
+
+  // ADR-0050 (Proposed): PD retellings (pack capability `pdTexts`) come first, as one running text with sentence spans
+  const pd: PackPdText = {
+    id: 'xx.pd.w.a2',
+    workId: 'xx.pd.w',
+    level: 'A1–A2',
+    work: { title: 'La obra', author: 'Autor' },
+    title: { text: 'La obra', gloss: { en: 'The work' } },
+    note: { en: 'Why it matters.', de: 'Warum.' },
+    sentences: [
+      { id: 'xx.pd.w.a2.s01', text: 'Uno.', gloss: { en: 'One.', de: 'Eins.' }, audio: { clipHash: 'a1', durMs: 500 } },
+      { id: 'xx.pd.w.a2.s02', text: 'Dos.', gloss: { en: 'Two.' } },
+    ],
+    review: 'unreviewed',
+  };
+  it('lists PD retellings first, joined with the pack separator, with sentence spans, glosses and the culture note', () => {
+    const t = readerTexts(floor, [ctx('k1', false)], { sentenceSeparator: ' ', texts: [pd] });
+    expect(t.map((x) => [x.id, x.source])).toEqual([['xx.pd.w.a2', 'retelling'], ['n1', 'natural'], ['c1', 'culture'], ['s1', 'scene'], ['k1', 'context']]);
+    const r = t[0]!;
+    expect(r.text).toBe('Uno. Dos.');
+    expect(r.gloss).toEqual({ en: 'One. Two.' }); // only languages every sentence has
+    expect(r.sentences!.map((s) => r.text.slice(s.start, s.end))).toEqual(['Uno.', 'Dos.']);
+    expect(r.sentences![0]).toMatchObject({ id: 'xx.pd.w.a2.s01', audio: { clipHash: 'a1', durMs: 500 } });
+    expect(r).toMatchObject({ title: pd.title, level: 'A1–A2', work: pd.work, noteByLang: pd.note, unitIds: [], review: 'unreviewed' });
+    expect(r.audio).toBeUndefined();
+    expect(readerTexts(floor, [], { sentenceSeparator: '', texts: [pd] })[0]!.text).toBe('Uno.Dos.');
   });
 });
 

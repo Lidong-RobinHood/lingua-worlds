@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M1: E1 (reduced), E2 (M1 session, ES), E10 (backup), E15 (privacy) + axe on each screen.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, runSession, trackForeignRequests } from './helpers';
+import { dump, onboard, runSession, trackForeignRequests, pickPlace } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -31,13 +31,13 @@ test('E1 (reduced): owner repertoire, ja + fr study, es not enabled; no third-pa
   ]);
   const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { repertoire: { languages: { lang: string; level: string }[] } }[];
   expect(profile!.repertoire.languages.map((l) => `${l.lang}:${l.level}`).sort()).toEqual(['de:native', 'en:native', 'fr:B1', 'zh:native']);
-  await expect(page.getByText(/Today’s plan fits \d+ min/)).toBeVisible();
+  await expect(page.getByText(/session is ready|A short one today/)).toBeVisible();
   expect(foreign).toEqual([]);
 });
 
 test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in lang-es', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: 'desk' }).click();
+  await pickPlace(page, 'desk');
   await page.getByRole('button', { name: '5 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
   // §9 floor: the session opens with a TL scene (text first: the ES pilot has no audio)
@@ -114,11 +114,12 @@ test('E15: default settings, mixed use → request log empty, no request to othe
   await runSession(page, 'es');
   await page.getByRole('button', { name: 'Done' }).click();
   await expect(page.getByRole('heading', { name: 'Trial packs' })).toBeVisible();
+  // About moved into Settings (ADR-0048)
+  await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'About' }).click();
   await expect(page.getByText(/AI-drafted, unreviewed: \d+ %/).first()).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: /Back/ }).click();
-  await page.getByRole('button', { name: 'Settings' }).click();
   await expect(page.getByText('No network requests were made.')).toBeVisible();
   expect(await dump(page, 'lingua-worlds:core', 'requestLog')).toEqual([]);
   expect(foreign).toEqual([]);

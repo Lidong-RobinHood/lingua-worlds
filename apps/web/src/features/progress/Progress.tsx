@@ -4,7 +4,8 @@
 import { useEffect, useState } from 'react';
 import { MODEL_SKILLS } from '@lw/core';
 import type { CollectibleRow, ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
-import { Screen } from '../../ui/components/Screen';
+import { Screen, Skeleton } from '../../ui/components/Screen';
+import { Icon } from '../../ui/components/Icon';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -77,7 +78,22 @@ export function Progress() {
 
   if (!profile) return null;
   return (
-    <Screen title={t('progress.title')} skin="progress" back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+    <Screen
+      title={t('progress.title')}
+      skin="progress"
+      actions={
+        <button type="button" className="iconbtn" aria-label={t('home.settings')} onClick={() => nav.go('/settings/profile?from=me')}>
+          <Icon name="settings" />
+        </button>
+      }
+    >
+      <div className="card flush" data-testid="me-links">
+        <button type="button" className="list-row" onClick={() => nav.go('/languages')}>
+          <Icon name="globe" />
+          <span className="grow">{t('langs.title')}</span>
+          <Icon name="chevron" />
+        </button>
+      </div>
       {trail && trail.totalDays > 0 && (
         <div className="card stack" data-testid="trail">
           {trail.welcomeBack && <p>{t('progress.welcomeBack')}</p>}
@@ -98,8 +114,13 @@ export function Progress() {
           <section key={l.lang} className="stack" data-testid={`progress-${l.lang}`}>
             <Ornament name="divider" />
             <h2 lang={m?.bcp47}>{m?.displayName.native ?? l.lang}</h2>
+            {entry?.pack.library && (
+              <button type="button" className="linkbtn" data-testid="progress-library" onClick={() => nav.go(`/library/${encodeURIComponent(l.lang)}`)}>
+                {t('library.link', { lang: m?.displayName.native ?? l.lang })}
+              </button>
+            )}
             {!d ? (
-              <p className="muted">{t('common.loading')}</p>
+              <Skeleton label={t('common.loading')} />
             ) : (
               <>
                 <div className="card stack">

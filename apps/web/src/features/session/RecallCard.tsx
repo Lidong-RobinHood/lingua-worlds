@@ -1,8 +1,9 @@
 // UI_SPEC §3.3 recall card: situation line, TL sentence (pack typography), cue, IME-safe input, sure / not sure.
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import type { LanguagePack, RecallTask } from '@lw/core';
+import type { LanguagePack, RecallTask, SessionStep } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
+import { PiecesAnswer } from './PiecesAnswer';
 
 const MARK = '⁣'; // invisible separator: survives typography, split afterwards
 
@@ -30,12 +31,16 @@ export function Sentence({ pack, task, reveal }: { pack: LanguagePack; task: Rec
   );
 }
 
-/** `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged). */
-export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string }) {
+/**
+ * `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged).
+ * `pieces` (ADR-0047): the answer starts as word pieces with a "Type instead" link; typing stays one tap away.
+ */
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces'] }) {
   const testIdent = testId ?? (onDontKnow ? 'pretest' : 'recall');
   const { t } = useI18n();
   const [value, setValue] = useState('');
   const [hintShown, setHintShown] = useState(false);
+  const [usePieces, setUsePieces] = useState(!!pieces);
   const ref = useRef<HTMLInputElement>(null);
   const sureRef = useRef<HTMLButtonElement>(null);
   const onChoiceKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -48,8 +53,9 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   useEffect(() => {
     setValue('');
     setHintShown(false);
-    ref.current?.focus();
-  }, [task.contextId, task.facet]);
+    setUsePieces(!!pieces);
+    if (!pieces) ref.current?.focus();
+  }, [task.contextId, task.facet, pieces]);
   const submit = (c: 'sure' | 'unsure') => {
     if (!disabled && value.trim()) onSubmit(value, c);
   };
@@ -96,6 +102,16 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           {t('hook.hint')}
         </button>
       )}
+      {pieces && usePieces ? (
+        <>
+          <p className="muted small" data-testid="pieces-easier">{t('pieces.easier')}</p>
+          <PiecesAnswer pack={pack} pieces={pieces} lang={answerLang} display={task.checkWith === 'pack'} disabled={disabled} explicit={explicit} resetKey={`${task.contextId}|${task.facet}`} onSubmit={(a, c) => onSubmit(a, c, 'pieces')} />
+          <button type="button" className="linkbtn" data-testid="type-instead" onClick={() => { setUsePieces(false); setTimeout(() => ref.current?.focus(), 0); }}>
+            {t('pieces.typeInstead')}
+          </button>
+        </>
+      ) : (
+      <>
       <label className="sr-only" htmlFor="answer">
         {t('session.answer')}
       </label>
@@ -123,12 +139,19 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           {t('session.checkUnsure')}
         </button>
       </div>
+      {pieces && (
+        <button type="button" className="linkbtn" data-testid="use-pieces" onClick={() => setUsePieces(true)}>
+          {t('pieces.usePieces')}
+        </button>
+      )}
+      </>
+      )}
       {onDontKnow && (
         <button type="button" className="linkbtn" onClick={onDontKnow} disabled={disabled}>
           {t('pretest.dontKnow')}
         </button>
       )}
-      {explicit ? <p className="muted small" data-testid="explicit-tip">{t('session.explicitTip')}</p> : <p className="muted small">{t('session.keys')}</p>}
+      {explicit ? <p className="muted small" data-testid="explicit-tip">{t('session.explicitTip')}</p> : !(pieces && usePieces) && <p className="muted small">{t('session.keys')}</p>}
     </div>
   );
 }

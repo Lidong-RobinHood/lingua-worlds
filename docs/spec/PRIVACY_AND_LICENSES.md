@@ -83,7 +83,7 @@ CI (`pnpm check:licences`): every file under `assets/`, `packages/packs/*/conten
 | wordfreq data (ja, fr, es word frequencies) | CC BY-SA 4.0 for the data, Apache-2.0 for the code (as researched; **not yet verified** — check the project page and add the ledger row before the first S0 run, M3) | build-time only; derived ranks committed in the pack's share-alike data folder | S0 open frequency source (LANGUAGE_PACK_SPEC §9.1); data frozen in 2024, so ranks reflect older web/subtitle text |
 | Wiktionary/Wiktextract subsets | CC BY-SA (Wikimedia) | commit (subset, build-time) | credit Wiktionary and kaikki.org |
 | Tatoeba sentences | CC BY 2.0 FR; CC0 file | commit (prefer CC0 file) | no Tatoeba audio (per-file licences) |
-| UniDic (build-time tokeniser) | BSD-3 (verify) | not shipped; derived readings/accents committed | |
+| UniDic (build-time tokeniser) | BSD-3 (UniDic 2.1.2 via unidic-lite 1.0.8: GPL/LGPL/BSD triple licence, BSD option; verified 2026-12-03, ledger row `unidic-2.1.2`) | not shipped; derived readings/accents committed | credit in CREDITS/NOTICE |
 | Own generated content (contexts, dialogues, capsules, retellings, hooks) | own; released CC BY 4.0 | commit | provenance; AI-assisted label |
 | Public-domain texts (Aozora PD-A, Wikisource, Gutenberg) | PD (triple test) | commit | keep Aozora credit block; Gutenberg boilerplate rules |
 | PD-B works (e.g. Dazai, Ranpo) | PD in JP/EU, US risk | link | ADR needed to bundle |

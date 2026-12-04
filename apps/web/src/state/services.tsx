@@ -1,6 +1,6 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, AppearancePort } from '@lw/core';
+import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, AppearancePort, Sfx } from '@lw/core';
 import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
 
@@ -16,6 +16,9 @@ export interface PackEntry {
 export interface Nav {
   path: string;
   go(path: string, opts?: { replace?: boolean }): void;
+  /** A screen that must not be left silently (a running lesson) registers a guard: it gets the target path of a
+   * browser back / hash change and returns false to stay (the route is restored and the screen asks). `undefined` clears. */
+  guardLeave?(guard: ((to: string) => boolean) | undefined): void;
 }
 
 export interface Services {
@@ -49,7 +52,6 @@ export interface Services {
   loadCatalog(lang: string): Promise<void>;
   uiLangs: string[];
   deviceUiLangs: string[];
-  credits: string;
   deleteAll(): Promise<void>;
   reload(): void;
   savePref(key: string, value: string): void;
@@ -61,6 +63,8 @@ export interface Services {
   recorder?: Recorder;
   /** M3 worlds: root attributes and world transitions (UI_SPEC §4.1, §4.5). */
   appearance: AppearancePort;
+  /** Reward sounds (ADR-0048): correct / not quite / complete / tap; silent unless Appearance → Sounds is on. */
+  sfx: Sfx;
 }
 
 export const ServicesContext = createContext<Services | null>(null);

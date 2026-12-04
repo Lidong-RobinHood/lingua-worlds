@@ -1,0 +1,238 @@
+// ADR-0048 playful app shell: first-win onboarding, tab bar, path map, daily goal ring, "My languages" (add later,
+// stop studying). Axe in light and dark on the new screens. ES is the proof pack (golden rule 2).
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { dump, onboard, runSession, tab } from './helpers';
+
+async function axe(page: Page) {
+  const r = await new AxeBuilder({ page }).analyze();
+  expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+}
+/** Axe in light and dark; waits for the mode switch and its colour transitions (≤ 240 ms) to settle first. */
+async function axeBoth(page: Page) {
+  for (const mode of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: mode });
+    await page.waitForTimeout(400);
+    await axe(page);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+}
+
+test('onboarding: Continue stays disabled with a hint until a language is picked', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Let’s start' }).click();
+  const cont = page.getByRole('button', { name: 'Continue' });
+  await expect(cont).toBeDisabled();
+  await expect(page.getByTestId('learn-hint')).toBeVisible();
+  await axeBoth(page);
+  await page.getByTestId('pack-es').locator('button.choice').click();
+  await expect(page.getByTestId('pack-es').locator('button.choice')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('learn-hint')).toHaveCount(0);
+  await expect(cont).toBeEnabled();
+  // tapping the card again unselects it
+  await page.getByTestId('pack-es').locator('button.choice').click();
+  await expect(cont).toBeDisabled();
+});
+
+test('onboarding first win (ES, taps only): welcome → language → level → 2-minute first lesson → first-win finish → short steps → Today', async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Let’s start' }).click();
+  await page.getByTestId('pack-es').locator('button.choice').click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
+  await axeBoth(page);
+  await page.getByRole('button', { name: /Start my first lesson/ }).click();
+  // a normal engine session: the immersion floor opener comes first
+  await page.getByTestId('floor-opener').waitFor();
+  await expect(page.getByTestId('lesson-progress')).toBeVisible();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await runSession(page, 'es');
+  await expect(page.getByTestId('first-win')).toContainText('first lesson');
+  // one source of truth for the daily goal: before the goal step the ring shows the single default (finding 2)
+  await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '10');
+  await expect(page.getByRole('button', { name: 'One more' })).toHaveCount(0);
+  await axeBoth(page);
+  const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as { completed: boolean; plannedMinutes: number; langs: string[] }[];
+  expect(sessions).toEqual([expect.objectContaining({ completed: true, plannedMinutes: 2, langs: ['es'] })]);
+  await page.getByRole('button', { name: 'Done' }).click();
+  // the remaining questions, one per screen, with a progress bar
+  await page.getByRole('heading', { name: 'Daily goal' }).waitFor();
+  await expect(page.getByRole('progressbar')).toBeVisible();
+  await expect(page.getByRole('radio', { name: /10 min/ })).toHaveAttribute('aria-checked', 'true');
+  await page.getByRole('radio', { name: /15 min/ }).click();
+  await axeBoth(page);
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('heading', { name: 'Your languages' }).waitFor();
+  await axeBoth(page);
+  // stopping halfway keeps safe defaults
+  await page.getByRole('button', { name: 'Later' }).click();
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '15');
+  const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { repertoire: { languages: { lang: string; level: string }[] }; supportLangs: string[] }[];
+  expect(profile!.repertoire.languages.map((l) => `${l.lang}:${l.level}`)).toEqual(['en:native']);
+  expect(profile!.supportLangs.length).toBeGreaterThan(0);
+});
+
+test('tab bar: Today · Path · Practice · Library · Me; Library links to #/library/<lang>; axe light and dark', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  const bar = page.getByTestId('tabbar');
+  await expect(bar.getByRole('button')).toHaveText(['Today', 'Path', 'Practice', 'Library', 'Me']);
+  await expect(bar.getByRole('button', { name: 'Today', exact: true })).toHaveAttribute('aria-current', 'page');
+  // the Library screen arrives with another branch: only the link is checked here
+  await expect(bar.getByRole('button', { name: 'Library', exact: true })).toHaveAttribute('data-href', '#/library/es');
+  await axeBoth(page);
+  await tab(page, 'Practice');
+  await page.getByRole('heading', { name: 'Practice', level: 1 }).waitFor();
+  await expect(bar.getByRole('button', { name: 'Practice', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('button', { name: 'Read & listen' })).toBeVisible();
+  await axeBoth(page);
+  await tab(page, 'Me');
+  await page.getByTestId('progress-es').waitFor();
+  await axeBoth(page);
+  await tab(page, 'Today');
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  // full-screen lessons hide the tab bar
+  await page.getByRole('button', { name: /Start/ }).click();
+  await page.getByTestId('lesson').waitFor();
+  await expect(bar).toHaveCount(0);
+});
+
+test('leaving a lesson: X and browser back open a calm close sheet; Keep going stays, End for now goes to Today (PRODUCT_REVIEW §7)', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await page.getByRole('button', { name: /Start/ }).click();
+  await page.getByTestId('floor-opener').waitFor();
+  const at = page.url();
+  // X → sheet; Keep going closes it and the lesson is still there
+  await page.getByRole('button', { name: 'End session' }).click();
+  const sheet = page.getByTestId('leave-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toContainText('saved');
+  await axeBoth(page);
+  await sheet.getByRole('button', { name: 'Keep going' }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByTestId('floor-opener')).toBeVisible();
+  // Escape and the backdrop close it too
+  await page.getByRole('button', { name: 'End session' }).click();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  // browser back → the lesson stays and asks
+  await page.goBack();
+  await expect(sheet).toBeVisible();
+  await expect(page.getByTestId('lesson')).toBeVisible();
+  expect(page.url()).toBe(at);
+  await page.mouse.click(5, 5); // the backdrop (full width, above the lesson bar)
+  await expect(sheet).toHaveCount(0);
+  await page.getByRole('button', { name: 'End session' }).click();
+  await sheet.getByRole('button', { name: 'End for now' }).click();
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await expect(page.getByTestId('tabbar')).toBeVisible();
+});
+
+test('path map (ES): honest node states, nothing locked; a node opens its sheet with a mixed session and a test-out link', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await tab(page, 'Path');
+  await page.getByRole('heading', { name: 'Your path' }).waitFor();
+  const nodes = page.getByTestId('path-node');
+  await expect(nodes.first()).toBeVisible();
+  expect(await nodes.count()).toBeGreaterThan(1);
+  for (const st of await nodes.evaluateAll((els) => els.map((e) => e.getAttribute('data-state')))) expect(['new', 'learning', 'mastered', 'needs-refresh']).toContain(st);
+  await expect(page.locator('[data-testid="path-node"][disabled]')).toHaveCount(0);
+  await axeBoth(page);
+  await nodes.nth(1).click();
+  const sheet = page.getByTestId('path-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole('listitem').first()).toBeVisible();
+  await expect(sheet.getByRole('button', { name: 'Test me out of this' })).toBeVisible();
+  // a real bottom sheet (finding 4): pinned to the bottom edge, actions on screen without scrolling, a close button,
+  // the backdrop covers the full width and closes it, Escape closes it
+  await expect(sheet.getByRole('button', { name: /Practise/ })).toBeInViewport({ ratio: 1 });
+  await expect(sheet.getByRole('button', { name: 'Test me out of this' })).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => sheet.evaluate((el) => Math.round(window.innerHeight - el.getBoundingClientRect().bottom))).toBe(0);
+  const bd = (await page.getByTestId('sheet-backdrop').boundingBox())!;
+  expect(bd.x).toBeLessThanOrEqual(0);
+  expect(bd.y).toBeLessThanOrEqual(0);
+  expect(bd.width).toBeGreaterThanOrEqual(page.viewportSize()!.width);
+  await axeBoth(page);
+  await sheet.getByRole('button', { name: 'Close' }).click();
+  await expect(sheet).toHaveCount(0);
+  await nodes.nth(1).click();
+  await page.mouse.click(10, 10);
+  await expect(sheet).toHaveCount(0);
+  await nodes.nth(1).click();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  await nodes.nth(1).click();
+  await sheet.getByRole('button', { name: /Practise/ }).click();
+  await page.getByTestId('floor-opener').waitFor(); // a normal mixed session (floor intact)
+});
+
+test('daily goal ring: self-chosen minutes from the Today sheet', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  const ring = page.getByTestId('goal-ring');
+  await expect(ring).toHaveAttribute('data-done', '0');
+  await expect(ring).toHaveAttribute('data-goal', '10'); // the onboarding default
+  // the plan line talks about the chosen session length, not a second minutes number (finding 2)
+  await expect(page.getByTestId('plan-line')).toHaveText(/^(Your 5-minute session is ready|A short one today: about \d+ min is ready)$/);
+  await page.getByRole('button', { name: '15 min', exact: true }).click();
+  await expect(page.getByTestId('plan-line')).toHaveText(/^(Your 15-minute session is ready|A short one today: about \d+ min is ready)$/);
+  await page.getByRole('button', { name: 'Daily goal — change' }).click();
+  const sheet = page.getByTestId('goal-sheet');
+  await sheet.getByRole('button', { name: '20 min', exact: true }).click();
+  await axeBoth(page);
+  await sheet.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(ring).toHaveAttribute('data-goal', '20');
+  await expect(ring).toHaveAccessibleName('Today: 0 of 20 minutes');
+  const settings = (await dump(page, 'lingua-worlds:core', 'settings')) as { key: string; value: unknown }[];
+  expect(settings.find((r) => r.key === 'dailyGoal')!.value).toBe(20);
+});
+
+test('My languages: add Spanish after onboarding and start a session with it', async ({ page }) => {
+  test.setTimeout(90_000);
+  await onboard(page, { packs: [{ id: 'fr', role: 'study', level: 'B1' }] });
+  await page.getByRole('button', { name: 'Add a language' }).click();
+  const add = page.getByTestId('add-lang');
+  await add.waitFor();
+  await add.getByTestId('add-es').click();
+  await add.getByRole('button', { name: 'Just starting', exact: true }).click();
+  await axeBoth(page);
+  await add.getByRole('button', { name: 'Add', exact: true }).click();
+  await page.getByTestId('lang-added').waitFor({ timeout: 30_000 });
+  await expect(page.getByTestId('mylang-es')).toBeVisible();
+  const langs = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; role: string; enabled: boolean }[];
+  expect(langs.find((l) => l.lang === 'es')).toMatchObject({ role: 'study', enabled: true });
+  await page.getByTestId('lang-added').getByRole('button', { name: /Start a lesson/ }).click();
+  await page.getByTestId('floor-opener').waitFor({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'End session' }).click();
+  await page.getByTestId('leave-sheet').getByRole('button', { name: 'End for now' }).click();
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  // Today now offers both languages in the switcher
+  await page.goto('./#/');
+  const group = page.getByRole('group', { name: 'Language' });
+  await expect(group.getByRole('button', { name: 'español', exact: true })).toBeVisible();
+  // adding a language never changes the daily goal (it used to jump to the summed weekly targets)
+  await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '10');
+});
+
+test('My languages: "Stop studying" keeps the data, leaves the plan, and "Study again" brings it back', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'fr', role: 'study', level: 'B1' }, { id: 'es', role: 'study', level: 'beginner' }] });
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'My languages' }).click();
+  await page.getByTestId('mylang-es').getByRole('button', { name: 'Stop studying' }).click();
+  const sheet = page.getByTestId('stop-lang');
+  await expect(sheet).toContainText('Everything you learned is kept');
+  await axeBoth(page);
+  await sheet.getByRole('button', { name: 'Stop studying' }).click();
+  await expect(page.getByTestId('stopped-es')).toBeVisible();
+  await expect(page.getByTestId('mylang-es')).toHaveCount(0);
+  // the last active language cannot be stopped
+  await expect(page.getByTestId('mylang-fr').getByRole('button', { name: 'Stop studying' })).toBeDisabled();
+  const langs = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; enabled: boolean }[];
+  expect(langs.find((l) => l.lang === 'es')!.enabled).toBe(false);
+  await page.goto('./#/');
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await expect(page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'español', exact: true })).toHaveCount(0);
+  await page.goto('./#/languages');
+  await page.getByTestId('stopped-es').getByRole('button', { name: 'Study again' }).click();
+  await expect(page.getByTestId('mylang-es')).toBeVisible();
+});

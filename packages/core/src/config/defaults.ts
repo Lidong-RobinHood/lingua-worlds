@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 2;
+export const ENGINE_PARAMS_VERSION = 4;
 
 export const DAY_START_HOUR = 4;
 
@@ -25,8 +25,8 @@ export const CUE_ROTATION_BONUS = 0.3;
 
 export const EST_SEC: Record<FacetCode, number> = { R: 8, L: 10, W: 20, S: 15, D: 10, V: 15, A: 6, C: 25, P: 30, H: 25 };
 
-export const COLD_RT_MEDIAN_MS: Record<TaskFormat, number> = { choice: 4000, typedShort: 9000, typedSentence: 20000, spoken: 12000 };
-export const ABS_SLOW_MS: Record<TaskFormat, number> = { choice: 15000, typedShort: 30000, typedSentence: 90000, spoken: 40000 };
+export const COLD_RT_MEDIAN_MS: Record<TaskFormat, number> = { choice: 4000, typedShort: 9000, typedSentence: 20000, spoken: 12000, pieces: 9000 };
+export const ABS_SLOW_MS: Record<TaskFormat, number> = { choice: 15000, typedShort: 30000, typedSentence: 90000, spoken: 40000, pieces: 30000 };
 export const RT_WINDOW = 200;
 export const RT_FAST_Q = 0.25;
 export const RT_SLOW_Q = 0.9;
@@ -46,7 +46,18 @@ export const EVIDENCE_WEIGHT = {
   exposure: 0.15,
   mock: 0.3,
   slowCorrect: 0.7,
+  /** ADR-0047: a correct word-pieces answer (Hard, never mastery-eligible). */
+  pieces: 0.5,
 } as const;
+
+/** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen. */
+export const PIECES_MAX_STABILITY_DAYS = 2;
+/** ADR-0047: distractor pieces added to the answer's own pieces (2 for answers of ≤ 2 pieces, else 3). */
+export const PIECES_DISTRACTORS = { min: 2, max: 3 } as const;
+/** ADR-0047: a one-token answer is cut into chunks of this many graphemes (single graphemes up to `singleUpTo`). */
+/** ADR-0047 comfort cap (owner: learner comfort): answers needing more pieces than this stay typed. */
+export const PIECES_MAX_NEEDED = 8;
+export const PIECES_CHUNK = { singleUpTo: 4, size: 2, maxChunks: 6 } as const;
 
 export const OVERCONFIDENCE = { window: 100, alertRate: 0.15, explicitAnswers: 50 } as const;
 
@@ -376,3 +387,11 @@ export const REASK_AFTER = [3, 5] as readonly [number, number];
 export const TEXT_SEC_PER_TOKEN = 0.4;
 /** ALGORITHMS §12: silence between a clip and its slow repeat (ms). */
 export const SLOW_REPEAT_GAP_MS = 800;
+
+/** ADR-0048 daily goal ring: minutes per day when the learner has not chosen a goal (one value, never a sum over
+ * languages; ENGINE_PARAMS_VERSION 4). The onboarding goal step pre-selects it. */
+export const DAILY_GOAL_DEFAULT_MIN = 10;
+
+/** ALGORITHMS §7 level prior (ENGINE_PARAMS_VERSION 4): with no card and no K cell, a unit whose difficulty is below
+ * (self-rated level d0 − marginD) counts as known for coverage. Evidence always wins over the prior. */
+export const COVERAGE_LEVEL_PRIOR = { enabled: true, marginD: 0 } as const;

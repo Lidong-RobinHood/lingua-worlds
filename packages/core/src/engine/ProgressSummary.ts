@@ -6,6 +6,7 @@ import type { ReviewEvent } from '../model/events';
 import { masteryFacetsOf } from '../scheduler/FacetService';
 import type { FacetFlags, FacetUnit } from '../scheduler/FacetService';
 import { foldMastery, unitMastery } from './MasteryService';
+import type { UnitMasteryState } from './MasteryService';
 import { rulerLabel } from './LearnerModel';
 
 const PRODUCTIVE: readonly FacetCode[] = ['W', 'S', 'V', 'P'];
@@ -44,6 +45,14 @@ export function progressSummary(i: { units: readonly FacetUnit[]; events: readon
       else out.spoken.verified++;
     }
   }
+  return out;
+}
+
+/** Path map (UI_SPEC §3.18): every unit's display state from the same honest-mastery fold as the counters above. */
+export function unitStates(i: { units: readonly FacetUnit[]; events: readonly ReviewEvent[]; dayOf: (ts: number) => string; flags?: FacetFlags; poolStatus?: (unitId: string) => 'learning' | 'ok' }): Record<string, UnitMasteryState> {
+  const states = foldMastery(i.events, i.dayOf);
+  const out: Record<string, UnitMasteryState> = {};
+  for (const u of i.units) out[u.id] = unitMastery(masteryFacetsOf(u, i.flags ?? {}), states, u.id, { poolShort: i.poolStatus?.(u.id) === 'learning' }).state;
   return out;
 }
 

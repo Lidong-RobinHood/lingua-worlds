@@ -1,5 +1,6 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack, PackCalendar, PackFun } from '@lw/core';
+import type { LanguagePack, PackLibrary, PackCalendar, PackFun } from '@lw/core';
+import type { PackGlossary, PackPdText, PreToken } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
@@ -21,6 +22,20 @@ export const pack: LanguagePack = {
   // M3: §3.16 world (UI_SPEC §4)
   world,
   check: makeChecker(normalise, { partial: 'minor', tag: 'OR' }),
+  // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
+  library: {
+    load: async () => {
+      const [meta, grammar, words] = await Promise.all([import('../content/library/meta.json'), import('../content/library/grammar.json'), import('../content/library/words.json')]);
+      return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
+    },
+  },
+  // §3 pdTexts (CONTENT_PIPELINE §6.2, ADR-0050 Proposed): own-words graded retellings of public-domain works, on demand
+  // (Japanese is written without spaces between sentences; provenance in content/pd/PROVENANCE.md)
+  pdTexts: { sentenceSeparator: '', load: async () => (await import('../content/pd/retellings.json')).default as PackPdText[] },
+  // ADR-0051 (Proposed): reader tap-lookup glossary (curriculum lexicon + AI-drafted glosses of the reader texts), on demand
+  glossary: { load: async () => (await import('../content/lookup/glossary.json')).default as PackGlossary },
+  // LANGUAGE_PACK_SPEC §3.1: build-time tokens of the reader texts (fugashi + UniDic: word, lemma, reading), on demand
+  tokens: { load: async () => (await import('../content/lookup/tokens.json')).default as unknown as Record<string, PreToken[]> },
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */

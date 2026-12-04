@@ -2,7 +2,7 @@
 // persona turns, "talking to" chip, "How would a native say that?", report with register lines (tú/vosotros),
 // corrections into the error bank, words wanted → capture inbox on confirm; every call in the request log.
 import { expect, test } from '@playwright/test';
-import { dump, onboard } from './helpers';
+import { dump, onboard, tab } from './helpers';
 import { axe, completion, mockProviders, setupKey } from './aiHelpers';
 
 const LINE2 = 'Yo soy libre a las ocho.';
@@ -28,6 +28,7 @@ test('conversation (ES): consent, turns, native say, report, error bank, capture
   await setupKey(page, 'groq', 'gsk-conversation');
   await page.getByRole('button', { name: /Back/ }).click();
   await page.getByRole('button', { name: /Back/ }).click();
+  await tab(page, 'Practice');
   await page.getByRole('button', { name: 'Write & talk' }).click();
   await page.getByRole('button', { name: 'Conversation practice' }).click();
   await page.getByRole('button', { name: /Planes para el finde/ }).click();

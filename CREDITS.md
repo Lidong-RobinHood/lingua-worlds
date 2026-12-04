@@ -13,7 +13,16 @@
 ## Software
 The app is built with open-source software, each under its own licence: React and React DOM (MIT), Dexie.js (Apache-2.0), ts-fsrs (MIT), Zod (MIT), Workbox and workbox-window (MIT), Vite and vite-plugin-pwa (MIT, build only).
 
+## Dictionaries and word data
+- **UniDic** 2.1.2 by the UniDic Consortium (BSD licence, `assets/LICENSES/unidic-bsd.txt`) — the Japanese reader's word boundaries and kana readings come from UniDic at build time (run with fugashi, MIT); the dictionary itself is not shipped.
+- The reader's word lists ("From this language's word list") are our own: the project curriculum lexicon plus glosses drafted with AI assistance for the words of the reader texts (CC BY 4.0, "AI-drafted, unreviewed").
+
 ## Content
 The recorded sentence audio files are not covered by the code's MIT licence: they may only be reused under the voice terms above.
 
 Seed sentences, glosses and floor starter lines were drafted with AI assistance from the project curriculum and are labelled "AI-drafted, unreviewed" until reviewed.
+
+Story retellings in the reader ("Well-known stories") are our own words (CC BY 4.0, "AI-drafted, unreviewed"), inspired by public-domain works; no original text is quoted. Sources per work: `packages/packs/<lang>/content/pd/PROVENANCE.md`.
+- Spanish: «La lechera» after Félix María de Samaniego's fable (1781–1784); «El Ratón Pérez» after Luis Coloma's tale (1894; A1–A2 and B1); «La ratita presumida», traditional folk tale.
+- French: « Le Corbeau et le Renard » and « La Cigale et la Fourmi » after Jean de La Fontaine's *Fables* (1668); « Le Petit Chaperon rouge » and « La Barbe bleue » after Charles Perrault (1697); « La Chèvre de M. Seguin » after Alphonse Daudet's *Lettres de mon moulin* (1869). Levels A1–A2 to B2.
+- Japanese: 桃太郎, 浦島太郎 and 鶴の恩返し, traditional folk tales (昔話); かぐや姫 after the anonymous 竹取物語 (9th–10th century); 「蜘蛛の糸」 after 芥川龍之介 (1918). Levels N5–N4 to N2.

@@ -17,11 +17,11 @@
       return false;
     }
   }
-  var p = read('appearance') || {};
+  // ADR-0048 addendum: dark mode, contrast and motion follow the phone only (older stored choices are ignored)
   var last = read('world') || {};
-  var mode = p.mode === 'light' || p.mode === 'dark' ? p.mode : media('(prefers-color-scheme: dark)') ? 'dark' : 'light';
-  var motion = p.motion === 'full' || p.motion === 'reduced' ? p.motion : media('(prefers-reduced-motion: reduce)') ? 'reduced' : 'full';
-  var contrast = p.contrast === 'normal' || p.contrast === 'high' ? p.contrast : media('(prefers-contrast: more)') ? 'high' : 'normal';
+  var mode = media('(prefers-color-scheme: dark)') ? 'dark' : 'light';
+  var motion = media('(prefers-reduced-motion: reduce)') ? 'reduced' : 'full';
+  var contrast = media('(prefers-contrast: more)') ? 'high' : 'normal';
   root.setAttribute('data-world', last.world || 'neutral');
   root.setAttribute('data-theme', last.theme || 'neutral');
   root.setAttribute('data-mode', mode);
