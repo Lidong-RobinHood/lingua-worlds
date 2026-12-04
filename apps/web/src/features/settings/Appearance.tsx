@@ -13,8 +13,9 @@ export function Appearance() {
   const s = useServices();
   return (
     <section className="stack" data-testid="appearance">
-      <h2>{t('appearance.sfx')}</h2>
+      <h2 className="section-title">{t('appearance.sfx')}</h2>
       <Pills<(typeof SFX)[number]>
+        variant="seg"
         label={t('appearance.sfx')}
         options={SFX}
         value={w.prefs.sfx}

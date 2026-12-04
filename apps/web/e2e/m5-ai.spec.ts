@@ -110,7 +110,8 @@ test('E15 (M5): with AI unused, Settings → AI and the network log make no requ
   const calls = await mockProviders(page, () => completion('x'));
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('button', { name: 'Open the network log' }).click();
+  await page.getByRole('button', { name: /Network log/ }).click();
+  await page.getByRole('heading', { name: 'Network log' }).waitFor();
   await expect(page.getByText('No network requests were made.')).toBeVisible();
   await axe(page);
   expect(calls).toEqual([]);

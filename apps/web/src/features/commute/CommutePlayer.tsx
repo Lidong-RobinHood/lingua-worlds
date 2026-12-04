@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { episodeEntries } from '@lw/core';
 import type { Cadence, EpisodeChapter, EpisodeContext, EpisodeMinutes, FloorContent, RenderedEpisode } from '@lw/core';
 import type { Episode } from '@lw/core';
-import { Screen } from '../../ui/components/Screen';
+import { Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -177,7 +177,7 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
       <p className={car ? undefined : 'muted'}>
         {t('commute.meta', { n: minutes, ctx: t(`home.ctx.${ctx}`) })} · {graded ? t('commute.graded') : t('commute.auto')}
       </p>
-      {phase === 'loading' && <p>{t('common.loading')}</p>}
+      {phase === 'loading' && <Skeleton label={t('common.loading')} />}
       {phase === 'ready' && (
         <button type="button" className="btn btn-primary btn-wide" data-testid="commute-start" onClick={start}>
           ▶ {t('commute.start')}

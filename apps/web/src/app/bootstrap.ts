@@ -5,12 +5,13 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
 import { pickUiLang } from '../i18n';
 import { App } from './App';
 import { PACK_WORLDS, compose } from './compose';
 import { preloadWorld } from '../state/world';
 import '../ui/tokens/base.css';
+import '../ui/tokens/system.css';
 import '../ui/tokens/modes.css';
 import '../ui/worlds/skin.css';
 import '../ui/worlds/mascot.css';
@@ -59,6 +60,7 @@ async function main() {
     recorder: new WebRecorder(),
     appearance,
     sfx: new WebSfx(appearance.readPrefs().sfx === 'on'),
+    online: webOnline(),
     updateReady: {
       subscribe(cb) {
         listeners.add(cb);
@@ -72,6 +74,8 @@ async function main() {
   await services.loadCatalog(uiLang ?? pickUiLang(deviceUiLanguages()));
   // PRIVACY §4: the passphrase vault locks when the app is closed or hidden away (page hide).
   window.addEventListener('pagehide', () => void services.ai.vault.lock());
+  // the on-screen keyboard's height as --kb, so a lesson's answer field and buttons stay above it
+  trackKeyboardInset();
   const shown = { current: hash.current() };
   const leaveGuard: { current: ((to: string) => boolean) | undefined } = { current: undefined };
   const guardLeave = (g: ((to: string) => boolean) | undefined) => {

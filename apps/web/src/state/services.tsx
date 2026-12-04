@@ -63,6 +63,8 @@ export interface Services {
   recorder?: Recorder;
   /** M3 worlds: root attributes and world transitions (UI_SPEC §4.1, §4.5). */
   appearance: AppearancePort;
+  /** Device connectivity for the offline badge (shown only while offline); absent = always online. */
+  online?: { get(): boolean; subscribe(cb: (online: boolean) => void): () => void };
   /** Reward sounds (ADR-0048): correct / not quite / complete / tap; silent unless Appearance → Sounds is on. */
   sfx: Sfx;
 }

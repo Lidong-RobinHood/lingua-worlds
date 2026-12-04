@@ -4,7 +4,7 @@
 // overlay (PitchyScorer, packs with prosody 'full') is not built yet.
 import { useEffect, useRef, useState } from 'react';
 import type { BlobLike } from '@lw/core';
-import { Screen } from '../../ui/components/Screen';
+import { Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -36,7 +36,7 @@ export function Shadowing({ textId, query }: { textId: string; query: Record<str
       if (s.recorder) void s.recorder.stop();
     };
   }, [s]);
-  if (!entry || !texts) return <p>{t('common.loading')}</p>;
+  if (!entry || !texts) return <Skeleton label={t('common.loading')} />;
   const back = () => nav.go(text ? textHref('read', text.id, lang!) : '/read');
   if (!text)
     return (

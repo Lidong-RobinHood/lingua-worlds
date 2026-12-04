@@ -1,0 +1,104 @@
+// Design-system pieces (ADR-0048 addendum 2): ONE list-row style (icon · title · subtitle · value · chevron) inside one
+// card style, a switch, and the listen buttons that sit in the same place on every card. Generic: no language data.
+import type { ReactNode } from 'react';
+import type { ClipPlayer } from '@lw/core';
+import { Icon, type IconName } from './Icon';
+import { useI18n } from '../../state/i18n';
+
+/** A card that holds list rows (hairlines between them, no inner padding). */
+export function RowGroup({ children, label, testId }: { children: ReactNode; label?: string; testId?: string }) {
+  return (
+    <div className="card flush rows" {...(label ? { role: 'group', 'aria-label': label } : {})} {...(testId ? { 'data-testid': testId } : {})}>
+      {children}
+    </div>
+  );
+}
+
+interface RowProps {
+  icon?: IconName;
+  tone?: 'accent' | 'ornament' | 'ok';
+  title: ReactNode;
+  subtitle?: ReactNode;
+  /** short value at the right end (before the chevron) */
+  value?: ReactNode;
+  /** a control at the right end instead of the chevron (a switch, a small button) */
+  trailing?: ReactNode;
+  onClick?: () => void;
+  testId?: string;
+  titleLang?: string;
+  disabled?: boolean;
+}
+
+/** The list row. With `onClick` it is one big button with a chevron; without, a plain row that can hold a control. */
+export function Row({ icon, tone, title, subtitle, value, trailing, onClick, testId, titleLang, disabled }: RowProps) {
+  const body = (
+    <>
+      {icon && (
+        <span className="row-ico" {...(tone ? { 'data-tone': tone } : {})} aria-hidden="true">
+          <Icon name={icon} />
+        </span>
+      )}
+      <span className="row-main">
+        <span className="row-title" {...(titleLang ? { lang: titleLang } : {})}>
+          {title}
+        </span>
+        {subtitle && <span className="row-sub">{subtitle}</span>}
+      </span>
+      {value && <span className="row-value">{value}</span>}
+      {trailing}
+      {onClick && !trailing && (
+        <span className="row-chev" aria-hidden="true">
+          <Icon name="chevron" size={20} />
+        </span>
+      )}
+    </>
+  );
+  return onClick ? (
+    <button type="button" className="list-row" onClick={onClick} disabled={disabled} {...(testId ? { 'data-testid': testId } : {})}>
+      {body}
+    </button>
+  ) : (
+    <div className="list-row" {...(testId ? { 'data-testid': testId } : {})}>
+      {body}
+    </div>
+  );
+}
+
+/** A switch row: the whole row is the label, so the tap target is the full width and ≥ 48 px high. */
+export function SwitchRow({ icon, title, subtitle, checked, onChange, testId }: { icon?: IconName; title: string; subtitle?: string; checked: boolean; onChange(v: boolean): void; testId?: string }) {
+  return (
+    <label className="list-row switch-row">
+      {icon && (
+        <span className="row-ico" aria-hidden="true">
+          <Icon name={icon} />
+        </span>
+      )}
+      <span className="row-main">
+        <span className="row-title">{title}</span>
+        {subtitle && <span className="row-sub">{subtitle}</span>}
+      </span>
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} {...(testId ? { 'data-testid': testId } : {})} />
+    </label>
+  );
+}
+
+/** Slower replay speed (display choice; the clip itself is unchanged). */
+const SLOW_RATE = 0.75;
+
+/** Listen + slow replay, always the first control of a card (same place on every lesson screen). Renders nothing when
+ * this device has no clip. `onPlay` replaces the default single-clip playback (e.g. a scene of several lines). */
+export function ListenButtons({ clips, lang, clipHash, onPlay, testId = 'listen' }: { clips: ClipPlayer; lang: string; clipHash?: string | undefined; onPlay?: (rate: number) => void; testId?: string }) {
+  const { t } = useI18n();
+  if (!onPlay && !(clipHash && clips.has(lang, clipHash))) return null;
+  const play = (rate: number) => (onPlay ? onPlay(rate) : void clips.play(lang, clipHash!, { rate }));
+  return (
+    <div className="listen-row">
+      <button type="button" className="btn listen-btn" data-testid={testId} onClick={() => play(1)}>
+        <Icon name="speaker" /> {t('session.listen')}
+      </button>
+      <button type="button" className="btn listen-slow" data-testid={`${testId}-slow`} aria-label={t('session.listenSlow')} title={t('session.listenSlow')} onClick={() => play(SLOW_RATE)}>
+        <Icon name="slow" />
+      </button>
+    </div>
+  );
+}

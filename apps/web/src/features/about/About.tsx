@@ -1,6 +1,9 @@
 // UI_SPEC §3.17 (M1): version, content provenance per pack, privacy line, credits and licences.
 import { useEffect, useState } from 'react';
 import { Screen } from '../../ui/components/Screen';
+import { Row, RowGroup } from '../../ui/components/Kit';
+import { MascotSlot } from '../../ui/components/Mascot';
+import { Markdown } from './Markdown';
 import { languageName, useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -41,14 +44,26 @@ export function About() {
   }, [s, lang]);
   return (
     <Screen title={t('about.title')} back={{ label: t('common.back'), onClick: () => nav.go('/settings/profile') }}>
-      <p>{t('about.version', { v: s.appVersion })}</p>
-      <p>{t('about.privacy')}</p>
-      <h2>{t('about.packs')}</h2>
-      {info.map((p) => (
-        <p key={p.id}>{t('about.provenance', { name: p.name, units: p.units, pct: p.pct })}</p>
-      ))}
-      <h2>{t('about.credits')}</h2>
-      <pre className="credits">{credits}</pre>
+      <div className="card about-head">
+        <MascotSlot expression="happy" size={56} />
+        <div>
+          <strong>{t('app.name')}</strong>
+          <p className="muted small">{t('about.version', { v: s.appVersion })}</p>
+        </div>
+      </div>
+      <RowGroup>
+        <Row icon="shield" tone="ok" title={t('settings.privacy')} subtitle={t('about.privacy')} />
+      </RowGroup>
+      <h2 className="section-title">{t('about.packs')}</h2>
+      <RowGroup>
+        {info.map((p) => (
+          <Row key={p.id} icon="book" title={p.name} subtitle={t('about.provenanceLine', { units: p.units, pct: p.pct })} testId={`about-pack-${p.id}`} />
+        ))}
+      </RowGroup>
+      <h2 className="section-title">{t('about.credits')}</h2>
+      <div className="card" data-testid="credits">
+        <Markdown text={credits} skipTitle />
+      </div>
     </Screen>
   );
 }

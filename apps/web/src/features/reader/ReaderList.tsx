@@ -5,25 +5,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { levelIndex, nearLevel } from '@lw/core';
 import type { ReaderText } from '@lw/core';
-import { Pills, Screen } from '../../ui/components/Screen';
+import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
-import { useServices } from '../../state/services';
-import { useWorld } from '../../state/world';
 import { CoverageBadge, sourceKey, textHref, useCoverage, useReaderLang, useReaderTexts } from './shared';
 
 type LevelFilter = 'near' | 'all';
+/** example sentences are listed a page at a time (a pack has well over a thousand): a short screen that opens fast */
+const CONTEXT_PAGE = 30;
 /** per language: the chosen filter and the last opened text (module memory: survives in-app navigation only) */
 const memory = new Map<string, { filter?: LevelFilter; at?: string }>();
 
 export function ReaderList({ query }: { query: Record<string, string> }) {
-  const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
-  const { langs } = useProfile();
-  const w = useWorld();
-  const lang = useReaderLang(query.lang ?? w.activeLang);
+  // ADR-0048 addendum 2: the texts of THE current language (an address with `?lang=` of a study language switches the app)
+  const { langs, currentLang } = useProfile();
+  const lang = useReaderLang(query.lang ?? currentLang);
   const { entry, texts } = useReaderTexts(lang);
   const listRef = useRef<HTMLDivElement>(null);
   const levels = entry?.pack.manifest.levels ?? [];
@@ -45,8 +44,7 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
     el?.focus({ preventScroll: true });
   }, [texts, lang]);
   const cov = useCoverage(entry, texts);
-  const on = langs.filter((l) => l.enabled);
-  const name = (l: string) => s.packs.find((p) => p.pack.manifest.lang === l)?.pack.manifest.displayName.native ?? l;
+  const [more, setMore] = useState(CONTEXT_PAGE);
   const pack = entry?.pack;
   const tl = pack?.manifest.bcp47;
   const item = (x: ReaderText) => (
@@ -70,6 +68,8 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
   const passages = texts?.filter((x) => x.source !== 'context' && x.source !== 'retelling' && shown(x)) ?? [];
   const hasLevels = !!texts?.some((x) => x.level);
   const contexts = texts?.filter((x) => x.source === 'context') ?? [];
+  // the sentence the learner came back from is always inside the shown part
+  const limit = Math.max(more, contexts.findIndex((x) => x.id === mem?.at) + 1);
   return (
     <Screen
       title={t('reader.title')}
@@ -81,14 +81,13 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
       }
     >
       <p className="small">{t('reader.intro')}</p>
-      {on.length > 1 && <Pills label={t('home.lang')} options={on.map((l) => l.lang)} value={lang} onChange={(l) => nav.go(`/read?lang=${encodeURIComponent(l)}`, { replace: true })} render={name} />}
       {learner !== undefined && hasLevels && (
         <div data-testid="reader-level-filter">
-          <Pills<LevelFilter> label={t('reader.levelFilter')} options={['near', 'all']} value={filter} onChange={setFilter} render={(f) => (f === 'near' ? t('reader.levelNear', { level: levels[learner]!.label }) : t('reader.levelAll'))} />
+          <Pills<LevelFilter> variant="seg" label={t('reader.levelFilter')} options={['near', 'all']} value={filter} onChange={setFilter} render={(f) => (f === 'near' ? t('reader.levelNear', { level: levels[learner]!.label }) : t('reader.levelAll'))} />
         </div>
       )}
       {!texts ? (
-        <p>{t('common.loading')}</p>
+        <Skeleton label={t('common.loading')} lines={4} />
       ) : (
         <div ref={listRef} className="stack">
           {stories.length > 0 && (
@@ -100,7 +99,12 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
           <h2>{t('reader.passages')}</h2>
           <ul className="plain stack">{passages.map(item)}</ul>
           <h2>{t('reader.contexts')}</h2>
-          <ul className="plain stack">{contexts.map(item)}</ul>
+          <ul className="plain stack">{contexts.slice(0, limit).map(item)}</ul>
+          {contexts.length > limit && (
+            <button type="button" className="btn btn-wide" data-testid="reader-more" onClick={() => setMore(limit + CONTEXT_PAGE)}>
+              {t('reader.more', { n: contexts.length - limit })}
+            </button>
+          )}
         </div>
       )}
     </Screen>

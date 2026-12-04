@@ -1,23 +1,26 @@
-// UI_SPEC §3.2 Today (ADR-0048, minimal): language chips at the top, greeting with the world mascot, ONE plan card with
+// UI_SPEC §3.2 Today (ADR-0048, minimal): the current language's scene and mascot greeting, ONE plan card with
 // the daily goal ring and ONE Start; the last time/place/sound are remembered — time as small chips, place and sound
 // behind one "Change" chip (sheet). Quests, calendar, culture, story, exam and the album sit behind "More".
 // Screen 2/5/15/30/60 min (30/60 = §11 deep session with the allocator's "why" lines); trial packs apart.
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { EPISODE_MINUTES, deepBudgetOf, parseExplain } from '@lw/core';
 import type { PickerContext } from '@lw/core';
 import { Pills, Screen, Sheet } from '../../ui/components/Screen';
 import { Icon } from '../../ui/components/Icon';
 import { GoalRing } from '../../ui/components/GoalRing';
-import { RecapCard } from '../commute/RecapCard';
-import { HomeFun } from './HomeFun';
 import { CultureStrip } from '../culture/CultureStrip';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
-import { useWorldLang } from '../../state/world';
+import { useToast } from '../../state/toast';
 import { GOAL_CHOICES, useDailyGoal } from '../../state/goal';
-import { MascotLine } from '../../ui/components/Mascot';
+import { MascotLine, MascotSlot } from '../../ui/components/Mascot';
+import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
+
+// below the fold and often empty: loaded after the first paint (UI_SPEC §10 initial-JS budget)
+const HomeFun = lazy(() => import('./HomeFun').then((m) => ({ default: m.HomeFun })));
+const RecapCard = lazy(() => import('../commute/RecapCard').then((m) => ({ default: m.RecapCard })));
 
 const CONTEXTS = ['transit-screen', 'home', 'desk', 'transit-audio', 'walk', 'gym', 'car'] as const;
 /** §12: audio contexts open the commute player (episodes of 10–45 min). */
@@ -32,7 +35,6 @@ interface HomePrefs {
   minutes: number;
   /** §12 episode length for the audio contexts. */
   episode?: number;
-  lang?: string;
   /** UI_SPEC §3.2: off → text-first session (floor fallback). */
   sound?: (typeof SOUND)[number];
 }
@@ -41,9 +43,10 @@ export function Home() {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
-  const { profile, langs } = useProfile();
-  const study = langs.filter((l) => l.enabled && l.role === 'study');
-  const trial = langs.filter((l) => l.enabled && l.role === 'trial');
+  const toast = useToast();
+  // ADR-0048 addendum 2: Today shows THE current language only (the switcher sits in the top bar of every tab)
+  const { profile, langs, currentLang: lang } = useProfile();
+  const [resume, setResume] = useState<ResumePoint | undefined>();
   const [prefs, setPrefs] = useState<HomePrefs>({ context: 'home', minutes: 5 });
   const [estMin, setEstMin] = useState<number | undefined>();
   /** §10 explanation codes of the 30/60-min plan (rendered as 1–2 calm lines). */
@@ -52,10 +55,17 @@ export function Home() {
   const [showWhy, setShowWhy] = useState(false);
   const touched = useRef(false);
   const goal = useDailyGoal();
-  const lang = study.find((l) => l.lang === prefs.lang)?.lang ?? study[0]?.lang;
   const audio = AUDIO_CONTEXTS.includes(prefs.context);
   const episode = prefs.episode ?? 15;
-  useWorldLang(lang); // UI_SPEC §4.5: the chosen study language sets the world
+
+  useEffect(() => {
+    if (!profile || !lang) return;
+    let live = true;
+    void s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY).then((r) => live && setResume(resumeFor(r, lang, s.clock.localDayKey(s.clock.now()))));
+    return () => {
+      live = false;
+    };
+  }, [s, profile, lang]);
 
   useEffect(() => {
     if (!profile) return;
@@ -87,7 +97,9 @@ export function Home() {
     });
   };
   const start = (l: string) =>
-    audio ? nav.go(`/commute?lang=${encodeURIComponent(l)}&minutes=${episode}&context=${prefs.context}`) : nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
+    resume
+      ? nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${resume.minutes}&context=${resume.context}${resume.sound === 'off' ? '&sound=off' : ''}`)
+      : audio ? nav.go(`/commute?lang=${encodeURIComponent(l)}&minutes=${episode}&context=${prefs.context}`) : nav.go(`/session/new?lang=${encodeURIComponent(l)}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
   const packName = (l: string) => s.packs.find((p) => p.pack.manifest.lang === l)?.pack.manifest;
   const deep = !audio && deepBudgetOf(prefs.minutes) !== undefined;
   /** the "why?" lines; the explicit-language line is left out on Home (the learner just picked the language). */
@@ -115,42 +127,34 @@ export function Home() {
     <Screen
       title={t('home.greeting')}
       skin="home"
+      hub
+      lead={<MascotLine event="greet" bare />}
+      mascot={<MascotSlot expression="happy" size={120} />}
       actions={
-        <>
-          <div role="group" aria-label={t('home.lang')} className="lang-row" data-testid="lang-switch">
-            {study.map((l) => (
-              <button key={l.lang} type="button" className="lang-chip" aria-pressed={l.lang === lang} onClick={() => save({ lang: l.lang })} lang={packName(l.lang)?.bcp47}>
-                {packName(l.lang)?.displayName.native ?? l.lang}
-              </button>
-            ))}
-          </div>
-          <button type="button" className="iconbtn" aria-label={t('home.addLang')} onClick={() => nav.go('/languages?add=1')}>
-            <Icon name="plus" />
-          </button>
-          <button type="button" className="iconbtn" aria-label={t('home.settings')} onClick={() => nav.go('/settings/profile')}>
-            <Icon name="settings" />
-          </button>
-        </>
+        <button type="button" className="iconbtn" aria-label={t('home.settings')} onClick={() => nav.go('/settings/profile')}>
+          <Icon name="settings" />
+        </button>
       }
-      mascot={<MascotLine event="greet" size={120} />}
     >
-      <CultureStrip />
-      <RecapCard profileId={profile.id} profileFor={(l) => langs.find((x) => x.lang === l)?.profile} />
       {lang && (
-        <section className="hero stack" aria-live="polite" data-testid="plan-card">
+        <section className="card plan stack" aria-live="polite" data-testid="plan-card">
           <div className="goal">
             {goal && (
-              <button type="button" className="iconbtn" style={{ width: 'auto', height: 'auto', borderRadius: '50%' }} aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
+              <button type="button" className="ringbtn" aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
                 <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} unit={t('goal.unit')} />
               </button>
             )}
-            <div>
-              <strong lang={m?.bcp47}>{m?.displayName.native}</strong>
-              {m?.tier === 'pilot' && <span className="badge"> {t('common.pilot')}</span>}
-              <p className="muted" data-testid="plan-line">{audio ? t('home.episode', { n: episode }) : planLine(estMin, prefs.minutes)}</p>
+            <div className="plan-text">
+              <strong className="plan-lang" lang={m?.bcp47}>
+                {m?.displayName.native}
+                {m?.tier === 'pilot' && <span className="badge"> {t('common.pilot')}</span>}
+              </strong>
+              <p className="muted" data-testid="plan-line">
+                {resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? t('home.episode', { n: episode }) : planLine(estMin, prefs.minutes)}
+              </p>
             </div>
           </div>
-          {deep && estMin !== undefined && estMin > 0 && (
+          {deep && !resume && estMin !== undefined && estMin > 0 && (
             <div data-testid="home-deep">
               <p>{t('home.deep')}</p>
               {whyLines.length > 0 &&
@@ -165,21 +169,44 @@ export function Home() {
                 ))}
             </div>
           )}
-          <button type="button" className="btn btn-primary btn-wide" onClick={() => start(lang)} disabled={!audio && estMin === 0}>
-            ▶ {t('home.start')}
+          <button type="button" className="btn btn-primary btn-wide" data-testid={resume ? 'resume' : 'start'} onClick={() => start(lang)} disabled={!resume && !audio && estMin === 0}>
+            <Icon name="play" /> {resume ? t('home.resume') : t('home.start')}
           </button>
-          {audio ? (
-            <Pills label={t('home.time')} options={EPISODE_MINUTES} value={episode} onChange={(n) => save({ episode: n })} render={(n) => t('home.min', { n })} />
+          {resume ? (
+            <button
+              type="button"
+              className="linkbtn"
+              data-testid="resume-dismiss"
+              onClick={() => {
+                setResume(undefined);
+                void s.repos.core.putSetting({ profileId: profile.id, key: RESUME_KEY, value: null, updatedAt: s.clock.now().getTime() });
+              }}
+            >
+              {t('home.resumeFresh')}
+            </button>
           ) : (
-            <Pills label={t('home.time')} options={MINUTES} value={prefs.minutes} onChange={(minutes) => save({ minutes })} render={(n) => t('home.min', { n })} />
+            <>
+              {audio ? (
+                <Pills variant="seg" label={t('home.time')} options={EPISODE_MINUTES} value={episode} onChange={(n) => save({ episode: n })} render={(n) => t('home.min', { n })} />
+              ) : (
+                <Pills variant="seg" label={t('home.time')} options={MINUTES} value={prefs.minutes} onChange={(minutes) => save({ minutes })} render={(n) => t('home.min', { n })} />
+              )}
+              <button type="button" className="chip-row" data-testid="place-chip" aria-haspopup="dialog" onClick={() => setSheet('place')}>
+                <span className="grow">
+                  {t('home.placeChip', { place: t(`home.ctx.${prefs.context}`) })}
+                  {!audio && ` · ${t(`home.sound.${prefs.sound ?? 'on'}`)}`}
+                </span>
+                <Icon name="chevron" size={20} />
+              </button>
+              {audio && <p className="muted small">{t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint')}</p>}
+            </>
           )}
-          <button type="button" className="pill" data-testid="place-chip" aria-haspopup="dialog" onClick={() => setSheet('place')}>
-            {t('home.placeChip', { place: t(`home.ctx.${prefs.context}`) })}
-            {!audio && ` · ${t(`home.sound.${prefs.sound ?? 'on'}`)}`}
-          </button>
-          {audio && <p className="muted small">{t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint')}</p>}
         </section>
       )}
+      <CultureStrip />
+      <Suspense fallback={null}>
+        <RecapCard profileId={profile.id} profileFor={(l) => langs.find((x) => x.lang === l)?.profile} />
+      </Suspense>
       {sheet === 'place' && (
         <Sheet label={t('home.where')} onClose={() => setSheet(undefined)} testId="place-sheet">
           <h2>{t('home.where')}</h2>
@@ -187,7 +214,7 @@ export function Home() {
           {!audio && (
             <>
               <h2>{t('home.sound')}</h2>
-              <Pills<(typeof SOUND)[number]> label={t('home.sound')} options={SOUND} value={prefs.sound ?? 'on'} onChange={(sound) => save({ sound })} render={(v) => t(`home.sound.${v}`)} />
+              <Pills<(typeof SOUND)[number]> variant="seg" label={t('home.sound')} options={SOUND} value={prefs.sound ?? 'on'} onChange={(sound) => save({ sound })} render={(v) => t(`home.sound.${v}`)} />
             </>
           )}
           <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => setSheet(undefined)}>
@@ -199,26 +226,25 @@ export function Home() {
         <Sheet label={t('goal.title')} onClose={() => setSheet(undefined)} testId="goal-sheet">
           <h2>{t('goal.title')}</h2>
           <p className="muted">{t('goal.help')}</p>
-          <Pills label={t('goal.title')} options={GOAL_CHOICES} value={goal.chosen ?? goal.goal} onChange={(n) => goal.choose(n)} render={(n) => t('home.min', { n })} />
+          <Pills
+            variant="seg"
+            label={t('goal.title')}
+            options={GOAL_CHOICES}
+            value={goal.chosen ?? goal.goal}
+            onChange={(n) => {
+              goal.choose(n);
+              toast.show(t('toast.goal', { n }));
+            }}
+            render={(n) => t('home.min', { n })}
+          />
           <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => setSheet(undefined)}>
             {t('common.done')}
           </button>
         </Sheet>
       )}
-      <HomeFun />
-      {trial.length > 0 && (
-        <>
-          <h2>{t('home.trial')}</h2>
-          {trial.map((l) => (
-            <div key={l.lang} className="row">
-              <span lang={packName(l.lang)?.bcp47}>{packName(l.lang)?.displayName.native}</span>
-              <button type="button" className="btn" onClick={() => start(l.lang)}>
-                {t('home.trialOpen')}
-              </button>
-            </div>
-          ))}
-        </>
-      )}
+      <Suspense fallback={null}>
+        <HomeFun />
+      </Suspense>
     </Screen>
   );
 }

@@ -16,10 +16,10 @@ export function CultureStrip() {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
-  const { langs } = useProfile();
+  const { langs, currentLang } = useProfile();
   const today = s.clock.localDayKey(s.clock.now());
   const items = langs
-    .filter((l) => l.enabled && l.role === 'study')
+    .filter((l) => l.enabled && l.role === 'study' && l.lang === currentLang)
     .flatMap((l) => {
       const pack = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack;
       if (!pack?.calendar) return [];

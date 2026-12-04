@@ -24,8 +24,9 @@ export function PracticeHub() {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
-  const { langs } = useProfile();
-  const study = langs.filter((l) => l.enabled && l.role === 'study').flatMap((l) => s.packs.filter((p) => p.pack.manifest.lang === l.lang).map((p) => p.pack));
+  // ADR-0048 addendum 2: the shelves of THE current language only (switch in the top bar)
+  const { currentLang } = useProfile();
+  const study = s.packs.filter((p) => p.pack.manifest.lang === currentLang).map((p) => p.pack);
   const enc = encodeURIComponent;
   const name = (p: (typeof study)[number]) => p.manifest.displayName.native ?? p.manifest.lang;
   const hasWrite = study.some((p) => (p.ai?.writingTasks?.length ?? 0) + (p.ai?.scenarios?.length ?? 0) > 0);
@@ -53,7 +54,7 @@ export function PracticeHub() {
     },
   ];
   return (
-    <Screen title={t('practice.title')} skin="practice">
+    <Screen title={t('practice.title')} skin="practice" hub lead={<p className="scene-line">{t('practice.lead')}</p>}>
       {shelves
         .filter((sh) => sh.tiles.length > 0)
         .map((sh) => (
