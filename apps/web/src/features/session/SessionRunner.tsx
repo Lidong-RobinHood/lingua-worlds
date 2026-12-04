@@ -372,7 +372,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const floorExtra = (it: PlanItem) => {
     const th = themeRef.current;
     if (!th) return undefined;
-    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} theme={th.theme} support={profile.supportLangs} />;
+    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} entry={entry} theme={th.theme} support={profile.supportLangs} />;
     if (it.kind === 'culture' && th.culture && th.tip) return <MediaCorner pack={pack} tip={th.tip} support={profile.supportLangs} />;
     return undefined;
   };
@@ -513,7 +513,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
                   )}
                 </div>
               )}
-              <HookNotes pack={pack} unitId={step.task.unitId} support={profile.supportLangs} />
+              <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} />
             </>
           )}
         </div>
@@ -583,7 +583,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
-          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} unitId={step.task.unitId} support={profile.supportLangs} />}
+          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} />}
         {sheet === 'rescue' && (
           <RescueSheet
             pack={pack}

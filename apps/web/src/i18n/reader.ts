@@ -63,6 +63,8 @@ export const readerEn = {
   'lookup.fromCurriculum': 'From this language’s word list',
   'word.say': 'Say the word (device voice)',
   'word.status.new': 'New for you',
+  'word.status.basic': 'Basic word, below your level',
+  'word.base': 'Possible base form',
   'word.status.learning': 'Learning',
   'word.status.known': 'Known',
   'word.level': 'Level ≈ {level}',

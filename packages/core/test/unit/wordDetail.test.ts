@@ -1,7 +1,7 @@
 // ADR-0052 (Proposed): word sheet model and reading-aid policy (UI_SPEC §3.5, LANGUAGE_PACK_SPEC §3.2, §3.7).
 // Generic: every language fact (part-of-speech label, inflection notes, ruby spans) comes from the fake pack below.
 import { describe, expect, it } from 'vitest';
-import { aidShown, buildLexicon, indexGlossary, levelLabelFor, lookupAt, readerSegments, resolveAidMode, segmentKnown, tapSegments, wordSheet, wordStatus } from '../../src';
+import { aidShown, buildLexicon, indexGlossary, levelLabelFor, lookupAt, readerSegments, resolveAidMode, segmentKnown, tapSegments, wordBelowLevel, wordSheet, wordStatus } from '../../src';
 import type { ContentUnitRow, LanguagePack, PackGlossary, PreToken, ReadingAids, WordDetailProvider } from '../../src';
 
 const fold = (s: string) => s.toLowerCase();
@@ -126,5 +126,40 @@ describe('wordStatus (new / learning / known)', () => {
     expect(wordStatus({ r: 0.5, k: undefined, captured: false })).toBe('learning');
     expect(wordStatus({ r: 0.95, k: undefined, captured: false })).toBe('known');
     expect(wordStatus({ r: undefined, k: 0.95, captured: false })).toBe('known');
+  });
+});
+
+describe('word sheet without a firm entry (ADR-0052 addendum)', () => {
+  it('a word nobody lists still shows the dictionary form and reading its build-time token carries', () => {
+    const seg = { text: 'limited', start: 0, end: 7, lemma: 'limit', reading: 'LIMIT', surfaceReading: 'LIMITED', parts: 'limit|ed' };
+    const sheet = wordSheet(lookupAt('limited', [seg], 0, lx, { fold, glossary: gx }), seg, pack, gx, details);
+    expect(sheet).toMatchObject({ via: 'none', headword: 'limit', reading: 'LIMIT', inflected: true, senses: [] });
+    // the pieces are explained against the dictionary form, not against the tapped form itself
+    expect(sheet.parts?.map((x) => x.text)).toEqual(['limit', 'ed']);
+    expect(sheet.base).toBeUndefined();
+  });
+  it('a guess from the ending names the possible base form and its facts, and keeps the tapped form as the headword', () => {
+    const seg = { text: 'casas', start: 0, end: 5 };
+    const hit = lookupAt('casas', [seg], 0, lx, { fold, glossary: gx, lemmaCandidates: (x) => [x, x.replace(/s$/, '')] });
+    const sheet = wordSheet(hit, seg, pack, gx, details);
+    expect(sheet).toMatchObject({ via: 'glossary', guessed: true, headword: 'casas', base: 'casa', facts: [{ en: 'la casa' }] });
+    expect(sheet.exampleIds).toEqual([]);
+  });
+});
+
+describe('wordBelowLevel: a word with no evidence that lies below the learner’s level is "basic", not "new"', () => {
+  it('compares the sense level with the self-rated level', () => {
+    expect(wordBelowLevel({ level: 'L1', levels, selfRated: 'L3' })).toBe(true);
+    expect(wordBelowLevel({ level: 'L1–L2', levels, selfRated: 'L3' })).toBe(true);
+    expect(wordBelowLevel({ level: 'L2–L3', levels, selfRated: 'L3' })).toBe(false);
+    expect(wordBelowLevel({ level: 'L3', levels, selfRated: 'L3' })).toBe(false);
+  });
+  it('a closed-class word is basic for anyone above the first level, never for a beginner', () => {
+    expect(wordBelowLevel({ closed: true, levels, selfRated: 'L2' })).toBe(true);
+    expect(wordBelowLevel({ closed: true, levels, selfRated: 'L1' })).toBe(false);
+  });
+  it('without a self-rated level or without level data nothing is assumed', () => {
+    expect(wordBelowLevel({ level: 'L1', levels })).toBe(false);
+    expect(wordBelowLevel({ levels, selfRated: 'L3' })).toBe(false);
   });
 });

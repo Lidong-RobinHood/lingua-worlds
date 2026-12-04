@@ -87,12 +87,12 @@ export class ReaderService {
     return g;
   }
 
-  /** ADR-0051 / LANGUAGE_PACK_SPEC §3.1: the pack's build-time tokens by text id; undefined when it has none. */
+  /** ADR-0051 / LANGUAGE_PACK_SPEC §3.1: the pack's build-time tokens by text id and by the text itself; undefined when it has none. */
   tokens(pack: LanguagePack): Promise<Record<string, PreToken[]> | undefined> {
     const lang = pack.manifest.lang;
     let t = this.toks.get(lang);
     if (!t) {
-      t = pack.tokens ? pack.tokens.load().catch(() => undefined) : Promise.resolve(undefined);
+      t = pack.tokens ? Promise.all([pack.tokens.load(), import('./Glossary')]).then(([d, m]) => m.withTextKeys(d), () => undefined) : Promise.resolve(undefined);
       this.toks.set(lang, t);
     }
     return t;
@@ -189,12 +189,18 @@ export class ReaderService {
     const unitId = sheet.senses.find((x) => x.unitId)?.unitId;
     const lemmaKey = sheet.senses.find((x) => x.lemmaKey)?.lemmaKey;
     const fold = foldOf(pack);
-    const [cards, knowledge, captures, { wordStatus }] = await Promise.all([unitId ? repo.listCards(profileId) : [], unitId ? repo.listKnowledge(profileId) : [], repo.listCaptures(profileId), import('./WordDetail')]);
+    const [cards, knowledge, captures, { wordStatus, wordBelowLevel }, profileLangs] = await Promise.all([unitId ? repo.listCards(profileId) : [], unitId ? repo.listKnowledge(profileId) : [], repo.listCaptures(profileId), import('./WordDetail'), this.repos.core.listProfileLangs(profileId)]);
     const card = cards.find((c) => c.unitId === unitId && c.facet === 'R' && c.status === 'active') ?? cards.find((c) => c.unitId === unitId && c.status === 'active');
     const ks = knowledge.filter((r) => r.unitId === unitId).map((r) => r.K);
     const names = new Set([fold(sheet.headword), fold(sheet.surface)]);
     const captured = captures.some((c) => c.status !== 'dismissed' && ((lemmaKey !== undefined && c.lemmaKey === lemmaKey) || names.has(fold(c.text))));
-    return { status: wordStatus({ r: card ? this.sched.retrievability(card, this.clock.now()) : undefined, k: ks.length ? Math.max(...ks) : undefined, captured }), captured };
+    const status = wordStatus({ r: card ? this.sched.retrievability(card, this.clock.now()) : undefined, k: ks.length ? Math.max(...ks) : undefined, captured });
+    if (status !== 'new') return { status, captured };
+    // no evidence: a word below the learner's level (or a closed-class word past the first level) is "basic", not "new"
+    const selfRated = profileLangs.find((l) => l.lang === lang)?.selfRatedLevel;
+    const closed = !!pack.text.alwaysKnown && (pack.text.alwaysKnown(sheet.surface) || pack.text.alwaysKnown(sheet.headword));
+    const below = wordBelowLevel({ level: sheet.senses[0]?.level, closed, levels: pack.manifest.levels ?? [], selfRated });
+    return { status: below ? 'basic' : 'new', captured };
   }
 
   /** ADR-0052: the pack's word-detail rules (`details`), loaded once on first use; undefined when it has none. */

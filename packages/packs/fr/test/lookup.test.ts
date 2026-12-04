@@ -16,11 +16,43 @@ describe('fr lemma candidates (golden)', () => {
     ['finissent', 'finir'],
     ['journaux', 'journal'],
     ['créatives', 'créatif'],
+    // regular -er / -ir / -re verbs: present, imperfect, simple past, future, conditional, participles (ADR-0052 addendum)
+    ['installent', 'installer'],
+    ['installait', 'installer'],
+    ['installions', 'installer'],
+    ['installera', 'installer'],
+    ['installerons', 'installer'],
+    ['installeraient', 'installer'],
+    ['installa', 'installer'],
+    ['installèrent', 'installer'],
+    ['installant', 'installer'],
+    ['mangeons', 'manger'],
+    ['commençait', 'commencer'],
+    ['choisira', 'choisir'],
+    ['choisissant', 'choisir'],
+    ['choisirent', 'choisir'],
+    ['attend', 'attendre'],
+    ['attends', 'attendre'],
+    ['attendent', 'attendre'],
+    ['attendait', 'attendre'],
+    ['attendu', 'attendre'],
+    ['attendue', 'attendre'],
+    ['attendra', 'attendre'],
+    ['répondrons', 'répondre'],
+    ['vendit', 'vendre'],
+    ['médecins', 'médecin'],
+    ['heureuse', 'heureux'],
+    ['nouvelles', 'nouveau'],
+    ['premières', 'premier'],
   ])('%s → includes %s', (form, lemma) => expect(lemmaCandidates(form)).toContain(lemma));
   // a verb ending never leaves a one-letter stem (mais ↛ mer, ADR-0051 audit)
   it.each([
     ['mais', 'mer'],
     ['mes', 'mer'],
+    ['très', 'trer'],
+    ['les', 'ler'],
+    ['du', 'dre'],
+    ['vu', 'vre'],
   ])('%s → never %s', (form, lemma) => expect(lemmaCandidates(form)).not.toContain(lemma));
 });
 

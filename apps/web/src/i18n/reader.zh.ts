@@ -63,6 +63,8 @@ export const readerZh: Record<ReaderKey, string> = {
   'lookup.fromCurriculum': '来自该语言的词表',
   'word.say': '朗读这个词（设备语音）',
   'word.status.new': '新词',
+  'word.status.basic': '基础词，低于你的水平',
+  'word.base': '可能的原形',
   'word.status.learning': '学习中',
   'word.status.known': '已掌握',
   'word.level': '等级 ≈ {level}',

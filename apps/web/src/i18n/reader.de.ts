@@ -63,6 +63,8 @@ export const readerDe: Record<ReaderKey, string> = {
   'lookup.fromCurriculum': 'Aus der Wortliste dieser Sprache',
   'word.say': 'Wort vorlesen (Gerätestimme)',
   'word.status.new': 'Neu für dich',
+  'word.status.basic': 'Grundwort, unter deinem Niveau',
+  'word.base': 'Mögliche Grundform',
   'word.status.learning': 'Am Lernen',
   'word.status.known': 'Bekannt',
   'word.level': 'Niveau ≈ {level}',

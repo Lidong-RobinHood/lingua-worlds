@@ -49,7 +49,7 @@ function whitespaceWords(text: string): { text: string }[] {
 
 export interface ReaderSrc {
   id: string;
-  group: 'retelling' | 'floor' | 'context';
+  group: 'retelling' | 'floor' | 'context' | 'lesson';
   text: string;
   gloss?: Record<string, string>;
   /** Level label of the retelling the sentence belongs to. */
@@ -70,6 +70,13 @@ export function readerSources(pack: string): ReaderSrc[] {
   for (const f of ['natural', 'culture', 'scenes']) for (const x of read<{ id: string; text: string }[]>(`floor/${f}.json`) ?? []) out.push({ id: x.id, group: 'floor', text: x.text });
   for (const c of read<{ id: string; text: string; heldOut?: boolean; gloss?: Record<string, string> }[]>('seed/contexts.json') ?? [])
     out.push({ id: c.id, group: 'context', text: c.text, ...(c.gloss ? { gloss: c.gloss } : {}), ...(c.heldOut ? { hidden: true } : {}) });
+  // ADR-0052 addendum: the other target-language lines a lesson shows (same ids as py/tokenise_ja.py)
+  for (const u of read<{ id: string; json?: { record?: { examplePattern?: unknown } } }[]>('seed/units.json') ?? []) {
+    const ex = u.json?.record?.examplePattern;
+    if (typeof ex === 'string' && ex.trim()) out.push({ id: `${u.id}#example`, group: 'lesson', text: ex.trim() });
+  }
+  for (const h of read<{ id: string; tl?: string }[]>('hooks/hooks.json') ?? []) if (h.tl) out.push({ id: `${h.id}#tl`, group: 'lesson', text: h.tl });
+  for (const t of read<{ themes?: { id: string; title: { text: string } }[] }>('hooks/themes.json')?.themes ?? []) out.push({ id: `${t.id}#title`, group: 'lesson', text: t.title.text });
   return out;
 }
 

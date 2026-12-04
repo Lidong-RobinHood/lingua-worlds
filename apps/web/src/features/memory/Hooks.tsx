@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react';
 import { hooksFor } from '@lw/core';
 import type { LanguagePack, MediaTip, PackHook, PackThemes, SessionTheme } from '@lw/core';
 import { useI18n } from '../../state/i18n';
+import type { PackEntry } from '../../state/services';
+import { TapText } from '../session/TapText';
 
 const hookCache = new WeakMap<LanguagePack, Promise<PackHook[]>>();
 const themeCache = new WeakMap<LanguagePack, Promise<PackThemes | undefined>>();
@@ -46,7 +48,7 @@ const pick = (m: Record<string, string>, support: readonly string[]): { text: st
 };
 
 /** 1–2 memory hooks of a unit. Renders nothing when the pack has none for it. */
-export function HookNotes({ pack, unitId, support, className = 'hook-notes stack' }: { pack: LanguagePack; unitId: string; support: string[]; className?: string }) {
+export function HookNotes({ pack, entry, unitId, support, className = 'hook-notes stack' }: { pack: LanguagePack; /** with it, the TL anchor is tap-for-meaning (ADR-0052 addendum; only where no answer is pending) */ entry?: PackEntry | undefined; unitId: string; support: string[]; className?: string }) {
   const { t } = useI18n();
   const shown = hooksFor(usePackHooks(pack), unitId, support);
   if (shown.length === 0) return null;
@@ -55,11 +57,14 @@ export function HookNotes({ pack, unitId, support, className = 'hook-notes stack
       <span className="badge">{t('hooks.title')}</span>
       {shown.map((h) => (
         <div key={h.id} data-kind={h.kind}>
-          {h.tl && (
-            <p className="tl" lang={pack.manifest.bcp47}>
-              {pack.text.typography.display(h.tl)}
-            </p>
-          )}
+          {h.tl &&
+            (entry ? (
+              <TapText entry={entry} text={h.tl} />
+            ) : (
+              <p className="tl" lang={pack.manifest.bcp47}>
+                {pack.text.typography.display(h.tl)}
+              </p>
+            ))}
           <p lang={h.lang}>{h.text}</p>
           {h.notRechecked && <p className="muted small">{t('hooks.notRechecked')}</p>}
         </div>
@@ -70,22 +75,33 @@ export function HookNotes({ pack, unitId, support, className = 'hook-notes stack
 }
 
 /** §9.7 theme of the day on the opener: TL title, its meaning and the one-line through-line. */
-export function ThemeNote({ pack, theme, support }: { pack: LanguagePack; theme: SessionTheme; support: string[] }) {
+export function ThemeNote({ pack, entry, theme, support }: { pack: LanguagePack; entry?: PackEntry | undefined; theme: SessionTheme; support: string[] }) {
   const { t } = useI18n();
   const gloss = pick(theme.title.gloss, support);
   const thread = pick(theme.thread, support);
   return (
     <aside className="hook-notes stack" data-testid="theme-note" aria-label={t('theme.today')}>
       <span className="badge">{t('theme.today')}</span>
-      <p className="tl" lang={pack.manifest.bcp47}>
-        {pack.text.typography.display(theme.title.text)}
-        {gloss && (
-          <span className="muted" lang={gloss.lang}>
-            {' · '}
-            {gloss.text}
-          </span>
-        )}
-      </p>
+      {entry ? (
+        <>
+          <TapText entry={entry} text={theme.title.text} gloss={theme.title.gloss} />
+          {gloss && (
+            <p className="muted" lang={gloss.lang}>
+              {gloss.text}
+            </p>
+          )}
+        </>
+      ) : (
+        <p className="tl" lang={pack.manifest.bcp47}>
+          {pack.text.typography.display(theme.title.text)}
+          {gloss && (
+            <span className="muted" lang={gloss.lang}>
+              {' · '}
+              {gloss.text}
+            </span>
+          )}
+        </p>
+      )}
       {thread && (
         <p className="muted" lang={thread.lang}>
           {thread.text}

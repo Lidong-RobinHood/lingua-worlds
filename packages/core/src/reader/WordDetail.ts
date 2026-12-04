@@ -81,6 +81,8 @@ export interface WordSheet {
   reading?: string;
   /** The tapped form differs from the dictionary form. */
   inflected: boolean;
+  /** A guess from the word's ending: the possible dictionary form (the headword stays the tapped form). */
+  base?: string;
   via: LookupHit['via'];
   guessed: boolean;
   /** At least one shown gloss is AI-drafted glossary data (label it). */
@@ -121,9 +123,11 @@ export function wordSheet(hit: LookupHit, seg: Pick<WordSegment, 'text' | 'lemma
   const guessed = hit.guessed === true;
   // a multi-word unit match (the hit is wider than the tapped word) is its own headword; a guess keeps the surface
   const first = raw[0];
-  const headword = first && !guessed ? first.headword : hit.surface;
-  const reading = (first && !guessed ? first.reading : undefined) ?? (hit.surface === seg.text ? seg.reading : undefined);
   const sameWord = hit.surface === seg.text;
+  // nothing found: the build-time token still knows the dictionary form (ADR-0052 addendum; never the surface as its own stem)
+  const tokenLemma = !first && sameWord ? seg.lemma : undefined;
+  const headword = first && !guessed ? first.headword : (tokenLemma ?? hit.surface);
+  const reading = (first && !guessed ? first.reading : undefined) ?? (sameWord ? seg.reading : undefined);
   let facts: Record<string, string>[] = [];
   let parts: WordPartNote[] | undefined;
   let chars: string[] = [];
@@ -138,9 +142,11 @@ export function wordSheet(hit: LookupHit, seg: Pick<WordSegment, 'text' | 'lemma
     }
   });
   if (!first || guessed) {
-    const d = describe(hit.surface, seg.reading, undefined, sameWord);
+    const d = describe(headword, seg.reading, undefined, sameWord);
     parts = d?.parts?.length ? d.parts : undefined;
     chars = d?.chars ?? [];
+    // a guess: what the pack's rules say about the tapped form as a form of the possible base
+    if (first && raw[0]) facts = describe(raw[0].headword, raw[0].reading, raw[0].pos, false)?.facts ?? [];
   }
   const aids = pack.readingAids;
   const surfaceRuby = aids && sameWord ? aids.annotate(seg) : undefined;
@@ -152,6 +158,7 @@ export function wordSheet(hit: LookupHit, seg: Pick<WordSegment, 'text' | 'lemma
     headword,
     ...(reading ? { reading } : {}),
     inflected: fold(headword) !== fold(hit.surface),
+    ...(guessed && first ? { base: first.headword } : {}),
     via: hit.via,
     guessed,
     drafted: hit.via === 'glossary' && (hit.gloss ?? []).some((g) => g.src === 'drafted'),
@@ -165,7 +172,21 @@ export function wordSheet(hit: LookupHit, seg: Pick<WordSegment, 'text' | 'lemma
   };
 }
 
-export type WordStatus = 'new' | 'learning' | 'known';
+export type WordStatus = 'new' | 'basic' | 'learning' | 'known';
+
+/**
+ * ADR-0052 addendum: a word without any evidence is shown as "basic" instead of "new" when it lies below the
+ * learner's self-rated level — its level label (pack levels or a text level range) ends below that level, or the pack
+ * lists it as closed class (particles, articles) and the learner is past the first level. A display hint only: it is
+ * never evidence and never counts as known (ADR-0042 item 5).
+ */
+export function wordBelowLevel(a: { level?: string | undefined; closed?: boolean; levels: readonly Level[]; selfRated?: string | undefined }): boolean {
+  const learner = levelIndex(a.selfRated, a.levels);
+  if (learner === undefined) return false;
+  if (a.closed) return learner > 0;
+  const span = levelSpan(a.level, a.levels);
+  return span !== undefined && span[1] < learner;
+}
 
 /** Status line of the sheet, from evidence only: reading-card R or learner-model K at the known threshold → known;
  * any card, K cell or a kept capture → learning; else new. Never a self-declared "known" (ADR-0042 item 5). */
