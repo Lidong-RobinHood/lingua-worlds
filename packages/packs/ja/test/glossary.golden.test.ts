@@ -148,3 +148,49 @@ describe('ja lesson texts: build-time words for every target-language line a les
     expect(segsOf('傘を忘れた日に限って、雨が降る。').find((s) => s.text === '限って')).toMatchObject({ lemma: '限る', reading: 'かぎる' });
   });
 });
+
+// ADR-0052 addendum: the lines a lesson shows (floor scene / natural-speed / culture lines, example sentences, a new
+// item's example, memory-hook anchors, theme titles) through the same lookup: golden words and the hit rate.
+describe('ja lesson texts: lookup (golden words and hit rate)', () => {
+  const byText = withTextKeys(tokens);
+  const example = (u: (typeof units)[number]) => (u.json.record as { examplePattern?: string }).examplePattern?.trim();
+  const lines: string[] = [
+    ...floorScenes.map((x) => x.text),
+    ...floorNatural.map((x) => x.text),
+    ...floorCulture.map((x) => x.text),
+    ...contexts.map((c) => c.text),
+    ...units.map(example).filter((x): x is string => !!x),
+    ...(hooks as { tl?: string }[]).map((h) => h.tl).filter((x): x is string => !!x),
+    ...themes.themes.map((t) => t.title.text),
+  ];
+  const look = (line: string, word: string) => {
+    const segs = readerSegmentsOf(pack, { id: line, text: line }, byText);
+    const k = segs.findIndex((s) => s.text === word);
+    expect(k, `${word} in ${line}`).toBeGreaterThanOrEqual(0);
+    return lookupAt(line, segs, k, lx, opts);
+  };
+  const first = (word: string) => look(lines.find((l) => readerSegmentsOf(pack, { id: l, text: l }, byText).some((s) => s.text === word))!, word);
+  it.each([['セール', 'セール'], ['やわらか', 'やわらか'], ['限って', '限る'], ['お願い', 'お願い'], ['最終日', '最終日']] as [string, string][])('%s is found as %s, not as a guess', (word, head) => {
+    const h = first(word);
+    expect(h.via).not.toBe('none');
+    expect(h.guessed ?? false).toBe(false);
+    expect([...h.entries.map((e) => e.headword), ...(h.gloss ?? []).map((e) => e.h)]).toContain(head);
+  });
+  let n = 0;
+  let hits = 0;
+  let guessed = 0;
+  for (const line of lines) {
+    const segs = readerSegmentsOf(pack, { id: line, text: line }, byText);
+    segs.forEach((s, k) => {
+      if (/^\p{N}+$/u.test(s.text)) return;
+      const h = lookupAt(line, segs, k, lx, opts);
+      n++;
+      hits += h.via !== 'none' ? 1 : 0;
+      guessed += h.guessed ? 1 : 0;
+    });
+  }
+  it(`every word of the lesson texts: ${hits}/${n} found, ${guessed} of them as a labelled guess`, () => {
+    expect(hits / n).toBeGreaterThanOrEqual(0.9);
+    expect(guessed / n).toBeLessThan(0.02);
+  });
+});

@@ -7,8 +7,9 @@ import { alwaysKnown } from '../src/capabilities/lookup';
 import { pack } from '../src';
 
 describe('ja closed class', () => {
-  it.each(['は', 'が', 'を', 'から', 'です'])('%s is always known', (w) => expect(alwaysKnown(w)).toBe(true));
-  it.each(['納期', '発'])('%s is not', (w) => expect(alwaysKnown(w)).toBe(false));
+  it.each(['は', 'が', 'を', 'から', 'です', 'よ', 'って', 'けど', 'たら'])('%s is always known', (w) => expect(alwaysKnown(w)).toBe(true));
+  // particles that are study targets at higher levels are not closed class
+  it.each(['納期', '発', 'ばかり', 'さえ', 'ほど'])('%s is not', (w) => expect(alwaysKnown(w)).toBe(false));
 });
 
 describe('ja tap-lookup over the seed lexicon', () => {
