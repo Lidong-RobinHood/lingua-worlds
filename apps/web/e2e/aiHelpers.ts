@@ -33,8 +33,13 @@ export function completion(content: unknown): unknown {
 }
 
 export async function axe(page: Page): Promise<void> {
+  // screens fade/slide in: measure contrast on the settled screen, not mid-animation (WebKit is slower to settle)
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined)))).catch(() => undefined);
   const r = await new AxeBuilder({ page }).analyze();
-  expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+  const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  // the failing nodes (selector + axe summary) go to the log, so a CI failure names the element and its colours
+  for (const v of bad) for (const n of v.nodes.slice(0, 5)) console.log(`axe ${v.id} @ ${page.url()} :: ${n.target.join(' ')} :: ${n.failureSummary?.replace(/\s+/g, ' ')}`);
+  expect(bad.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 }
 
 /** True if `needle` occurs in any IndexedDB value (strings and binary) or in localStorage. */
