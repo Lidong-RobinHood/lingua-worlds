@@ -71,7 +71,7 @@ export const readerDe: Record<ReaderKey, string> = {
   'word.example': 'Beispiel aus unseren Texten',
   'word.chars': 'Schriftzeichen',
   'word.charReadings': 'In unseren Texten gelesen als',
-  'word.charNote': 'Zeichenbedeutungen sind KI-Entwürfe, noch nicht geprüft. Lesungen und Wörter stammen aus unseren eigenen Texten.',
+  'word.charNote': 'Lesungen und Beispielwörter stammen aus unseren eigenen Texten. Zeichenbedeutungen fehlen noch.',
   'word.hintNote': 'Ein Wort während einer Frage nachzuschlagen zählt als Hilfe.',
   'reader.aidSmartHelp': 'Smart zeigt Lesungen nur über Wörtern, die du noch nicht kennst.',
   'capture.title': 'Wörter-Eingang',

@@ -71,7 +71,7 @@ export const readerEn = {
   'word.example': 'Example from our texts',
   'word.chars': 'Characters',
   'word.charReadings': 'Read in our texts as',
-  'word.charNote': 'Character meanings are AI-drafted, not reviewed yet. Readings and words come from our own texts.',
+  'word.charNote': 'Readings and example words come from our own texts. Character meanings are not included yet.',
   'word.hintNote': 'Looking a word up during a question counts as a hint.',
   'reader.aidSmartHelp': 'Smart shows readings only over words you do not know yet.',
   'capture.title': 'Word inbox',

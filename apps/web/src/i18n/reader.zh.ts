@@ -71,7 +71,7 @@ export const readerZh: Record<ReaderKey, string> = {
   'word.example': '我们文本中的例句',
   'word.chars': '汉字',
   'word.charReadings': '在我们的文本中读作',
-  'word.charNote': '字义为 AI 草拟，尚未审核。读音和例词来自我们自己的文本。',
+  'word.charNote': '读音和例词来自我们自己的文本，暂不包含字义。',
   'word.hintNote': '答题时查词会算作一次提示。',
   'reader.aidSmartHelp': '“智能”只在你还不认识的词上显示读音。',
   'capture.title': '生词收集箱',

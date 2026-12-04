@@ -53,6 +53,8 @@ test('ja: reading aids (smart / show all / none, remembered) and the word sheet 
   expect(await parts.count()).toBeGreaterThanOrEqual(3);
   await expect(sheet.getByTestId('word-parts')).toContainText('くる');
   await expect(sheet.getByTestId('word-parts')).toContainText(/past/i);
+  // characters: readings and words from our own texts (no third-party character dictionary)
+  await expect(sheet.getByTestId('word-chars')).toContainText('なが');
   const close = (await sheet.getByTestId('sheet-close').boundingBox())!;
   expect(Math.min(close.width, close.height)).toBeGreaterThanOrEqual(44);
   await axe(page);

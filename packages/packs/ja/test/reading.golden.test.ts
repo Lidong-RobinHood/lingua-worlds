@@ -80,6 +80,12 @@ describe('ja word details (golden)', () => {
     expect(d.describe({ surface: 'x', headword: 'x', pos: 'zzz' }).pos).toBeUndefined();
     expect(d.describe({ surface: 'x', headword: 'x', parts: 'x//i|y/zzz' }).parts?.[1]).toEqual({ text: 'y', base: 'zzz', note: {} });
   });
+  it('per-character notes (script) load on demand and cover the characters of the retellings', async () => {
+    const notes = await pack.script!.load();
+    expect(notes['流']).toMatchObject({ r: ['なが'] });
+    expect(notes['流']!.w![0]).toBe('流れる ながれる');
+    expect(notes['村']!.g).toBeUndefined(); // no meanings: no third-party character dictionary is committed
+  });
   it('every token breakdown in the pack rebuilds its surface', () => {
     for (const [text, lemma, , , parts] of Object.values(tokensJson as unknown as Record<string, PreToken[]>).flat()) {
       if (!parts) continue;

@@ -73,6 +73,43 @@ export function readerSources(pack: string): ReaderSrc[] {
   return out;
 }
 
+/**
+ * ADR-0052: per-character notes for the word sheet, derived from the build-time tokens only (no third-party
+ * character dictionary, no invented readings): for every Han character the words of our texts that contain it
+ * (`word reading`, most frequent first, at most 3) and the readings it has where the alignment is certain — a word
+ * with exactly one Han character whose kana before and after it match the word's reading.
+ */
+export function scriptNotes(texts: readonly (readonly [string, string?, string?, ...unknown[]])[][]): string {
+  const HAN = /\p{Script=Han}/u;
+  const count = new Map<string, { word: string; reading: string; n: number }>();
+  for (const toks of texts)
+    for (const [surface, lemma, reading] of toks) {
+      const word = lemma || surface;
+      if (!reading || !HAN.test(word)) continue;
+      const k = `${word} ${reading}`;
+      const c = count.get(k) ?? { word, reading, n: 0 };
+      c.n++;
+      count.set(k, c);
+    }
+  const notes = new Map<string, { w: Map<string, number>; r: Map<string, number> }>();
+  const at = (c: string) => notes.get(c) ?? notes.set(c, { w: new Map(), r: new Map() }).get(c)!;
+  for (const { word, reading, n } of count.values()) {
+    const chars = [...word];
+    const han = chars.filter((c) => HAN.test(c));
+    for (const c of new Set(han)) at(c).w.set(`${word} ${reading}`, n);
+    if (han.length !== 1) continue;
+    const i = chars.findIndex((c) => HAN.test(c));
+    const pre = chars.slice(0, i).join('');
+    const post = chars.slice(i + 1).join('');
+    if (!reading.startsWith(pre) || !reading.endsWith(post) || reading.length <= pre.length + post.length) continue;
+    const r = reading.slice(pre.length, reading.length - post.length);
+    at(han[0]!).r.set(r, (at(han[0]!).r.get(r) ?? 0) + n);
+  }
+  const top = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3).map(([k]) => k);
+  const rows = [...notes].sort((a, b) => a[0].localeCompare(b[0])).map(([c, x]) => `${JSON.stringify(c)}:${JSON.stringify({ ...(x.r.size ? { r: top(x.r) } : {}), w: top(x.w) })}`);
+  return `{\n${rows.join(',\n')}\n}\n`;
+}
+
 async function main() {
   const pack = process.argv[2] ?? '';
   if (!/^[a-z]{2,3}$/.test(pack) || !existsSync(packDir(pack))) throw new Error('usage: build.ts <pack> [--todo]');
@@ -222,6 +259,11 @@ async function main() {
   mkdirSync(out, { recursive: true });
   const body = `{"entries":[\n${entries.map((e) => JSON.stringify(e)).join(',\n')}\n],\n"forms":${JSON.stringify(forms)},\n"ex":${JSON.stringify(ex)}}\n`;
   writeFileSync(resolve(out, 'glossary.json'), body);
+  if (tokens) {
+    const sbody = scriptNotes(Object.values(tokens));
+    writeFileSync(resolve(out, 'script.json'), sbody);
+    console.log(`${pack}: script.json ${sbody.split('\n').length - 2} characters, ${Math.round(Buffer.byteLength(sbody) / 1024)} KB (readings and example words from the tokens; no meanings)`);
+  }
   console.log(`${pack}: ${entries.length} entries (${entries.filter((e) => e.src === 'curriculum').length} curriculum), ${Object.keys(forms).length} forms, ${Math.round(Buffer.byteLength(body) / 1024)} KB; with part of speech ${pct(entries.filter((e) => e.p).length, entries.length)}, level ${pct(entries.filter((e) => e.d !== undefined || e.l).length, entries.length)}, example ${pct(entries.filter((e) => e.e).length, entries.length)}`);
   for (const [g, st] of stats) console.log(`  ${g}: words ${pct(st.hit, st.n)} of ${st.n}, content words ${pct(st.contentHit, st.content)} of ${st.content}`);
   if (todo) for (const [k, m] of [...missing].sort((a, b) => b[1].n - a[1].n)) console.log(`TODO\t${k}\t${m.n}\t${m.at}`);

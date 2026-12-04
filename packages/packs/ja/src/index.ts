@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun } from '@lw/core';
-import type { PackGlossary, PackPdText, PreToken } from '@lw/core';
+import type { PackCharInfo, PackGlossary, PackPdText, PreToken } from '@lw/core';
 import calendarData from '../content/culture/calendar.json';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
@@ -26,6 +26,8 @@ export const pack: LanguagePack = {
   // §3.7 furigana from the build-time token readings; §3.2 word-sheet details (ADR-0052 Proposed)
   readingAids,
   details: { load: async () => (await import('./capabilities/details')).details },
+  // per-character notes for the word sheet: readings and example words from our own tokens (no meanings yet)
+  script: { load: async () => (await import('../content/lookup/script.json')).default as Record<string, PackCharInfo> },
   // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
   library: {
     load: async () => {
