@@ -13,6 +13,9 @@ export interface LexEntry {
   reading?: string;
   ipa?: string;
   glosses: Record<string, string>;
+  /** ADR-0052: part-of-speech code of the unit record, and the unit difficulty (for the level line). */
+  pos?: string;
+  difficulty?: number;
 }
 
 export interface Lexicon {
@@ -63,6 +66,8 @@ export function buildLexicon(units: readonly ContentUnitRow[], fold: (s: string)
       ...(typeof rec.reading === 'string' && rec.reading !== headword ? { reading: rec.reading } : {}),
       ...(typeof rec.ipa === 'string' && rec.ipa ? { ipa: rec.ipa } : {}),
       glosses: (rec.glosses ?? {}) as Record<string, string>,
+      ...(typeof rec.pos === 'string' && rec.pos ? { pos: rec.pos } : {}),
+      ...(typeof u.difficulty === 'number' ? { difficulty: u.difficulty } : {}),
     });
   }
   const byHead = new Map<string, LexEntry[]>();

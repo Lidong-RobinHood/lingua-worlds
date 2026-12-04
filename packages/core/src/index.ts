@@ -81,6 +81,7 @@ export type * from './ports/providerKinds';
 export * from './reader/ReaderText';
 export * from './reader/Lookup';
 export * from './reader/Glossary';
+export * from './reader/WordDetail';
 export * from './reader/Dictation';
 export * from './reader/ReaderService';
 export * from './reader/levels';

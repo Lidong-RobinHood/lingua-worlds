@@ -23,6 +23,8 @@ export const pack: LanguagePack = {
   // M3: §3.16 world (UI_SPEC §4)
   world,
   check: makeChecker(normalise),
+  // §3.2 word-sheet details: gender and article, plural, verb tense and person (ADR-0052 Proposed)
+  details: { load: async () => (await import('./capabilities/details')).details },
   // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
   library: {
     load: async () => {

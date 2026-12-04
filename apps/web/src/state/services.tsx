@@ -1,6 +1,6 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, AppearancePort, Sfx } from '@lw/core';
+import type { BackupService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, AppearancePort, Sfx, TTS } from '@lw/core';
 import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
 
@@ -65,6 +65,8 @@ export interface Services {
   appearance: AppearancePort;
   /** Reward sounds (ADR-0048): correct / not quite / complete / tap; silent unless Appearance → Sounds is on. */
   sfx: Sfx;
+  /** Device voice for a word without a pack clip (word sheet, ADR-0052); local voices only, absent where there is none. */
+  tts?: TTS;
 }
 
 export const ServicesContext = createContext<Services | null>(null);

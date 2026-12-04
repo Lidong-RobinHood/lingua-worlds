@@ -1,6 +1,6 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, Sfx } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
 import { GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebSpeechSTT } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
@@ -66,6 +66,8 @@ export interface PlatformDeps {
   appearance: AppearancePort;
   /** Reward sounds (ADR-0048; WebAudio, off by default). */
   sfx: Sfx;
+  /** Device voice for words without a pack clip (ARCHITECTURE §3.3 BrowserTTS; local voices only). */
+  tts?: TTS;
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
@@ -146,5 +148,6 @@ export function compose(p: PlatformDeps): Services {
     appearance: p.appearance,
     sfx: p.sfx,
     ...(p.recorder ? { recorder: p.recorder } : {}),
+    ...(p.tts ? { tts: p.tts } : {}),
   };
 }

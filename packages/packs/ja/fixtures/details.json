@@ -1,0 +1,28 @@
+{
+ "note": "Golden cases for the word-sheet details (ADR-0052, LANGUAGE_PACK_SPEC §3.2): the inflection breakdown from the build-time token parts, part-of-speech labels and the characters offered for a breakdown. Self-written (own content, CC BY 4.0).",
+ "parts": [
+  { "surface": "流れてきました", "headword": "流れる", "pos": "v1", "parts": "流れ//i|て/て|き/くる/i|まし/ます/i|た/た",
+    "pieces": ["流れ", "て", "き", "まし", "た"], "bases": ["流れる", null, "くる", "ます", null],
+    "en": ["stem of 流れる", "て-form: links to the next verb", "comes this way; has been …ing until now", "polite", "past"] },
+  { "surface": "住んでいました", "headword": "住む", "pos": "v5", "parts": "住ん//i|で/て|い/いる/i|まし/ます/i|た/た",
+    "pieces": ["住ん", "で", "い", "まし", "た"], "bases": ["住む", null, "いる", "ます", null],
+    "en": ["stem of 住む", "て-form: links to the next verb", "is …ing; is in that state", "polite", "past"] },
+  { "surface": "しません", "headword": "する", "pos": "vi", "parts": "し//i|ませ/ます/a|ん/ぬ",
+    "pieces": ["し", "ませ", "ん"], "bases": ["する", "ます", null],
+    "en": ["stem of する", "polite", "not"] },
+  { "surface": "食べさせてあげよう", "headword": "食べる", "pos": "v1", "parts": "食べ//a|させ/させる/i|て/て|あげよう/あげる/vol",
+    "pieces": ["食べ", "させ", "て", "あげよう"], "bases": ["食べる", "させる", null, "あげる"],
+    "en": ["stem of 食べる", "make or let someone do it", "て-form: links to the next verb", "do it for someone · let's …; I will …"] },
+  { "surface": "帰りたく", "headword": "帰る", "pos": "v5", "parts": "帰り//i|たく/たい/i",
+    "pieces": ["帰り", "たく"], "bases": ["帰る", "たい"],
+    "en": ["stem of 帰る", "want to"] },
+  { "surface": "固く", "headword": "固い", "pos": "adj-i", "parts": "固く//i",
+    "pieces": ["固く"], "bases": ["固い"],
+    "en": ["linking form of 固い"] },
+  { "surface": "ください", "headword": "くださる", "pos": "v5", "parts": "ください//imp",
+    "pieces": ["ください"], "bases": ["くださる"],
+    "en": ["request or command form of くださる"] }
+ ],
+ "pos": [["v1", "verb (る-verb, group 2)"], ["v5", "verb (う-verb, group 1)"], ["vs", "noun; verb with する"], ["adj-i", "い-adjective"], ["adj-na", "な-adjective"], ["prt", "particle"], ["n", "noun"]],
+ "chars": [["流れる", ["流"]], ["桃太郎", ["桃", "太", "郎"]], ["むかし", []], ["時々", ["時"]], ["コピー機", ["機"]]]
+}

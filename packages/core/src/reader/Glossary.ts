@@ -6,6 +6,8 @@ import { tapSegments } from '../session/FirstEncounter';
 import type { ReaderText } from './ReaderText';
 
 export interface GlossaryIndex {
+  /** ADR-0052: ids of the example sentences of an entry. */
+  examples(e: PackGlossaryEntry): string[];
   /** Entries for the first key that has any: listed form, then headword. `reading` narrows repeated headwords. */
   find(keys: readonly (string | undefined)[], reading?: string): PackGlossaryEntry[];
 }
@@ -29,6 +31,7 @@ export function indexGlossary(g: PackGlossary, fold: (s: string) => string): Glo
     return same.length ? same : list;
   };
   return {
+    examples: (e) => (e.e ?? []).map((i) => g.ex?.[i]).filter((x): x is string => !!x),
     find(keys, reading) {
       for (const raw of keys) {
         if (!raw) continue;
@@ -45,10 +48,10 @@ export function indexGlossary(g: PackGlossary, fold: (s: string) => string): Glo
 function fromTokens(text: string, from: number, to: number, toks: readonly PreToken[]): WordSegment[] | undefined {
   const out: WordSegment[] = [];
   let pos = from;
-  for (const [surface, lemma, reading] of toks) {
+  for (const [surface, lemma, reading, surfaceReading, parts] of toks) {
     const at = text.indexOf(surface, pos);
     if (!surface || at < 0 || at + surface.length > to) return undefined;
-    out.push({ text: surface, start: at, end: at + surface.length, ...(lemma ? { lemma } : {}), ...(reading ? { reading } : {}) });
+    out.push({ text: surface, start: at, end: at + surface.length, ...(lemma ? { lemma } : {}), ...(reading ? { reading } : {}), ...(surfaceReading ? { surfaceReading } : {}), ...(parts ? { parts } : {}) });
     pos = at + surface.length;
   }
   return out;
