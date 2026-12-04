@@ -8,6 +8,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices, type PackEntry } from '../../state/services';
 import { ListenButton, StatusBadge } from './parts';
+import { HookNotes } from '../memory/Hooks';
 import { pickGloss, practiceContexts, useTLib } from './useLibrary';
 
 export interface DetailProps {
@@ -187,6 +188,7 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
         </section>
       )}
       <Examples rows={rows} entry={entry} order={order} />
+      <HookNotes pack={pack} unitId={id} support={order} />
       {(g.error || g.contrast || g.confusedWith) && (
         <section className="card stack lib-section">
           {g.error && (
@@ -284,6 +286,7 @@ export function WordDetail({ entry, lib, statuses, order, id }: DetailProps & { 
         </p>
       </header>
       <Examples rows={rows} entry={entry} order={order} />
+      <HookNotes pack={pack} unitId={id} support={order} />
       <StatusCard status={status} level={level} cefr={cefrOf(entry, level)} />
       {w.review !== 'approved' && <p className="muted small">{tLib('library.unreviewed')}</p>}
       {status === 'not-in-course' ? (

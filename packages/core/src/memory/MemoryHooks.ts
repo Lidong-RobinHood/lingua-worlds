@@ -3,7 +3,9 @@
 // they are shown with an introduction, after an answer and in the Library, and never while a recall is open
 // (ALGORITHMS §8, §14: only the learner's own saved hook may sit beside a question, behind the hint rule).
 import { MEMORY_HOOKS_SHOWN } from '../config/defaults';
-import type { PoolHook } from '../ports/pack';
+
+/** Same shape as the pack port's `PoolHook` (kept structural: the port imports this module). */
+type PoolHook = { unitId: string; type: 'keyword' | 'component' | 'chant' | 'image'; text: Record<string, string>; status: 'suggested' };
 
 /** mnemonic: keyword / sound-alike / component story · media: where learners have met it · culture: a custom or
  * set phrase · contrast: a common confusion pair · scene: a tiny vivid picture. */
