@@ -133,7 +133,7 @@ test('es lesson: no word can be looked up while an answer is pending; after the 
   const events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string; hintsUsed?: number; ts: number }[];
   expect(events.filter((e) => e.kind === 'review').sort((x, y) => y.ts - x.ts)[0]!.hintsUsed ?? 0).toBe(0);
   // after the answer every word of the sentence opens the word sheet
-  const words = fb.locator('button.seg');
+  const words = page.getByTestId('tap-text').locator('button.seg');
   await expect(words.first()).toBeVisible();
   await words.first().click();
   const sheet = page.getByTestId('lookup');
