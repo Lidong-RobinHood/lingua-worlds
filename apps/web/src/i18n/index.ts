@@ -2,6 +2,7 @@
 // English is the reference and the fallback and ships in the start-up bundle; the others load on demand (UI_SPEC §10).
 import { en, type MessageKey } from './en';
 import type { LibraryKey } from './library';
+import type { SpeechKey } from './speech';
 
 export type { MessageKey };
 export type Catalog = Record<MessageKey, string>;
@@ -30,4 +31,11 @@ export async function loadLibraryCatalog(lang: string): Promise<Record<LibraryKe
   if (lang === 'de') return (await import('./library.de')).libraryDe;
   if (lang === 'zh') return (await import('./library.zh')).libraryZh;
   return (await import('./library')).libraryEn;
+}
+
+/** ADR-0055: the speaking control's own strings, loaded with it (not part of the start-up catalog). */
+export async function loadSpeechCatalog(lang: string): Promise<Record<SpeechKey, string>> {
+  if (lang === 'de') return (await import('./speech.de')).speechDe;
+  if (lang === 'zh') return (await import('./speech.zh')).speechZh;
+  return (await import('./speech')).speechEn;
 }

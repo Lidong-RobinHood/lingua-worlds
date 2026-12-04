@@ -9,32 +9,27 @@
 // - the level meter is best effort: if the audio graph cannot start, recording still works.
 import type { BlobLike, Recorder, RecorderErrorCode } from '@lw/core';
 import { RecorderError } from '@lw/core';
-import { meterLevel, pickRecordingMime } from './pcm';
+import { pickRecordingMime } from './recordingMime';
 
 /** The longest single recording (the on-device recogniser hears 30 s at most). */
 export const MAX_RECORDING_MS = 30_000;
 
 /** The DOM error names getUserMedia rejects with → why the microphone did not start. */
+const ERROR_CODES: Record<string, RecorderErrorCode> = {
+  NotAllowedError: 'denied',
+  PermissionDeniedError: 'denied',
+  SecurityError: 'denied',
+  NotFoundError: 'no-device',
+  DevicesNotFoundError: 'no-device',
+  OverconstrainedError: 'no-device',
+  NotReadableError: 'busy',
+  TrackStartError: 'busy',
+  AbortError: 'busy',
+  NotSupportedError: 'unsupported',
+  TypeError: 'unsupported',
+};
 export function recorderErrorCode(name: string | undefined): RecorderErrorCode {
-  switch (name) {
-    case 'NotAllowedError':
-    case 'PermissionDeniedError':
-    case 'SecurityError':
-      return 'denied';
-    case 'NotFoundError':
-    case 'DevicesNotFoundError':
-    case 'OverconstrainedError':
-      return 'no-device';
-    case 'NotReadableError':
-    case 'TrackStartError':
-    case 'AbortError':
-      return 'busy';
-    case 'NotSupportedError':
-    case 'TypeError':
-      return 'unsupported';
-    default:
-      return 'unknown';
-  }
+  return ERROR_CODES[name ?? ''] ?? 'unknown';
 }
 
 interface TrackLike {
@@ -65,30 +60,23 @@ function browserEnv(): RecorderEnv {
   return {
     ...(md?.getUserMedia ? { getUserMedia: (c: { audio: unknown }) => md.getUserMedia(c as MediaStreamConstraints) as unknown as Promise<StreamLike> } : {}),
     ...(typeof MediaRecorder !== 'undefined' ? { Recorder: MediaRecorder as unknown as NonNullable<RecorderEnv['Recorder']> } : {}),
-    meter: browserMeter,
+    meter: lazyMeter,
   };
 }
 
-function browserMeter(stream: StreamLike, onLevel: (level: number) => void): () => void {
-  const w = window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext };
-  const Ctx = w.AudioContext ?? w.webkitAudioContext;
-  if (!Ctx) return () => undefined;
-  const ctx = new Ctx();
-  // iPhone: a context made while the microphone is live may start; resume() covers the suspended case
-  void ctx.resume().catch(() => undefined);
-  const source = ctx.createMediaStreamSource(stream as unknown as MediaStream);
-  const analyser = ctx.createAnalyser();
-  analyser.fftSize = 1024;
-  source.connect(analyser); // not connected to the speakers: no echo
-  const buf = new Float32Array(analyser.fftSize);
-  const timer = setInterval(() => {
-    analyser.getFloatTimeDomainData(buf);
-    onLevel(meterLevel(buf));
-  }, 100);
+/** Starts the level meter (its own small chunk); the returned function stops it, also before it has loaded. */
+function lazyMeter(stream: StreamLike, onLevel: (level: number) => void): () => void {
+  let stop: (() => void) | undefined;
+  let ended = false;
+  void import('./meter').then(
+    (m) => {
+      if (!ended) stop = m.browserMeter(stream, onLevel);
+    },
+    () => undefined,
+  );
   return () => {
-    clearInterval(timer);
-    source.disconnect();
-    void ctx.close().catch(() => undefined);
+    ended = true;
+    stop?.();
   };
 }
 

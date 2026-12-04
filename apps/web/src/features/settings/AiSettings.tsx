@@ -11,6 +11,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { ConsentSheet, DataUse, UnlockPrompt } from '../ai/AiGate';
+import { LocalSpeechCard, SpeechRouteLine } from '../speech/LocalSpeechCard';
 
 interface VaultState {
   protected: boolean;
@@ -56,6 +57,7 @@ export function AiSettings() {
   }, [refresh, ai, langs, s.packs]);
 
   if (!profile || !vault) return null;
+  const speechLang = s.packs.find((p) => p.pack.manifest.lang === langs[0]?.lang)?.pack.manifest.bcp47 ?? '';
 
   const rowOf = (kind: ProviderKind) => rows.find((r) => r.kind === kind && r.task === 'default');
   const inChain = (kind: ProviderKind, id: string) => !!rowOf(kind)?.enabled && !!rowOf(kind)?.chain.includes(id);
@@ -163,8 +165,10 @@ export function AiSettings() {
 
       <h2>{t('ai.stt.title')}</h2>
       <p className="muted small">{t('ai.stt.help')}</p>
+      <SpeechRouteLine lang={speechLang} stamp={rows} />
+      <LocalSpeechCard onChange={() => void refresh()} />
       {ai.sttProviders
-        .filter((p) => p.meta.id !== PROVIDER_IDS.webSpeech || webSpeech)
+        .filter((p) => p.meta.privacy !== 'local' && (p.meta.id !== PROVIDER_IDS.webSpeech || webSpeech))
         .map((p) => (
           <section key={p.meta.id} className="card stack" aria-labelledby={`prov-${p.meta.id}`} data-testid={`provider-${p.meta.id}`}>
             <h3 id={`prov-${p.meta.id}`}>{p.meta.label}</h3>

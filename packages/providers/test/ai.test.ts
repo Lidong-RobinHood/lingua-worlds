@@ -4,8 +4,9 @@
 import { describe, expect, it } from 'vitest';
 import type { Http, HttpRequest, HttpResponse, KeyVault } from '@lw/core';
 import { ProviderError, runJsonPrompt, whyGrade } from '@lw/core';
-import { DexieRepos, FetchHttp, GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, VaultLockedError, WEB_SPEECH_LOG_ORIGIN, WebSpeechSTT, geminiUrl, multipartBody, primaryLanguage } from '../src';
-import type { SpeechRecognitionLike } from '../src';
+import { DexieRepos, FetchHttp, GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, VaultLockedError, geminiUrl } from '../src';
+import { GroqWhisperSTT, WEB_SPEECH_LOG_ORIGIN, WebSpeechSTT, multipartBody, primaryLanguage } from '../src/speech';
+import type { SpeechRecognitionLike } from '../src/speech';
 import { freshIdb } from './helpers';
 
 const KEY = 'sk-SECRET-key-123';

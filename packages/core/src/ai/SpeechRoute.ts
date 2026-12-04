@@ -59,6 +59,8 @@ export interface TranscriptDiff {
   /** The model line, with the runs that were not heard marked. */
   expected: DiffPart[];
   matches: boolean;
+  /** True when the runs are words (join them with a space), false for scripts written without spaces. */
+  words: boolean;
 }
 
 const defaultNormalise = (s: string): string => s.normalize('NFKC').toLowerCase();
@@ -122,5 +124,6 @@ export function diffTranscript(expected: string, heard: string, normalise: (s: s
     heard: parts(h, inH, joiner),
     expected: parts(e, inE, joiner),
     matches: ek.length > 0 && ek.length === hk.length && inE.every(Boolean),
+    words,
   };
 }

@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 import { packClipsPlugin } from './build/packClips';
+import { speechModelPlugin } from './build/speechModel';
 
 // Base path from env (ARCHITECTURE §9 rule 2; ADR-0035): CI sets VITE_BASE=/lingua-worlds/.
 const base = process.env.VITE_BASE ?? './';
@@ -14,6 +15,7 @@ export default defineConfig({
   plugins: [
     react(),
     packClipsPlugin(fileURLToPath(new URL('../../packages/packs', import.meta.url))),
+    speechModelPlugin(fileURLToPath(new URL('../../packs-dist/speech', import.meta.url))),
     VitePWA({
       registerType: 'prompt', // never reload mid-session (CLAUDE.md known traps)
       injectRegister: false, // registration happens in providers (no browser API in the app)
@@ -47,5 +49,7 @@ export default defineConfig({
     }),
   ],
   // manifest: lets tools/scripts/check-bundle.mjs tell initial, route and pack chunks apart (UI_SPEC §10)
+  // ADR-0055: the on-device recogniser runs in a module worker (its own chunk, loaded on first use)
+  worker: { format: 'es' },
   build: { target: 'es2020', sourcemap: false, manifest: true },
 });

@@ -14,7 +14,7 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { useAiGate } from '../ai/AiGate';
 import { learnerContext, promptNames, supportLangFor } from '../ai/context';
-import { PushToTalk } from '../ai/PushToTalk';
+import { SpeakBox } from '../speech/SpeakBox';
 
 export function Conversation({ scenarioId, lang }: { scenarioId: string; lang: string }) {
   const s = useServices();
@@ -203,7 +203,8 @@ function Talk({ pack, scenario, persona }: { pack: LanguagePack; scenario: Scena
             />
           </label>
           <AccentBar chars={pack.input?.accentBar} lang={tl} target={input} value={draft} onChange={setDraft} label={t('session.accents')} />
-          <PushToTalk
+          <SpeakBox
+            mode="dictate"
             lang={tl}
             onText={(x) => {
               setDraft(x);

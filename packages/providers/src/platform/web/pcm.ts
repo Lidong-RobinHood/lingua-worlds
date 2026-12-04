@@ -6,18 +6,7 @@ import type { BlobLike } from '@lw/core';
 
 export const PCM_RATE = 16_000;
 
-/** MediaRecorder types in order of preference; the first one the platform supports is used. */
-export const RECORDING_TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'] as const;
-
-export function pickRecordingMime(isSupported: (type: string) => boolean): string | undefined {
-  return RECORDING_TYPES.find((t) => {
-    try {
-      return isSupported(t);
-    } catch {
-      return false;
-    }
-  });
-}
+export * from './recordingMime';
 
 const EXT: Record<string, string> = {
   'audio/webm': 'webm',
