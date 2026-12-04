@@ -6,11 +6,11 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices, type PackEntry } from '../../state/services';
 
-/** The language to show: `?lang=` when it is enabled, else the first enabled study language, else any enabled. */
+/** The language to show: `?lang=` when it is enabled, else the learner's current language, else any enabled. */
 export function useReaderLang(query?: string): string | undefined {
-  const { langs } = useProfile();
+  const { langs, currentLang } = useProfile();
   const on = langs.filter((l) => l.enabled);
-  return on.find((l) => l.lang === query)?.lang ?? on.find((l) => l.role === 'study')?.lang ?? on[0]?.lang;
+  return on.find((l) => l.lang === query)?.lang ?? currentLang ?? on[0]?.lang;
 }
 
 export function useReaderTexts(lang: string | undefined): { entry?: PackEntry; texts?: ReaderText[] } {

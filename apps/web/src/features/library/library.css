@@ -81,10 +81,10 @@ button.lib-levelbar:hover { background: var(--c-surface-2); }
 /* Status: text + shape; colour only as an accent (never alone, never red) */
 .lib-status { display: inline-flex; align-items: center; gap: var(--s-1); white-space: nowrap; font-size: var(--t-xs); font-weight: 600; padding: 2px var(--s-2); border-radius: var(--r-pill); border: var(--bw) solid var(--c-line); background: var(--c-surface); color: var(--c-text); }
 .lib-status-icon { font-size: var(--t-sm); line-height: 1; }
-.lib-status--new { border-color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 18%, var(--c-surface)); }
+.lib-status--new { border-color: var(--c-accent); background: var(--c-retry-soft); }
 .lib-status--learning { border-color: var(--c-primary); }
 .lib-status--learning .lib-status-icon { color: var(--c-primary); }
-.lib-status--mastered { border-color: var(--c-ok); background: color-mix(in srgb, var(--c-ok) 14%, var(--c-surface)); }
+.lib-status--mastered { border-color: var(--c-ok); background: var(--c-ok-soft); }
 .lib-status--mastered .lib-status-icon { color: var(--c-ok); }
 .lib-status--needs-refresh { border-color: var(--c-retry); }
 .lib-status--needs-refresh .lib-status-icon { color: var(--c-retry); }

@@ -1,10 +1,10 @@
 // UI_SPEC §3.10 (M3): the capture inbox. Each kept word shows its source sentence; "add" makes a user unit of kind
 // 'captured' with that sentence as its first context (labelled "learning" until it has CAPTURE_LEARNING_CONTEXTS
 // sentences, TEST_PLAN E8); "let it go" dismisses it. Edit and "add all" are not built yet (ADR-0042).
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CAPTURE_LEARNING_CONTEXTS, capturedStatus } from '@lw/core';
 import type { CaptureRow, CapturedUnitJson, UserUnitRow } from '@lw/core';
-import { Screen } from '../../ui/components/Screen';
+import { Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -23,7 +23,9 @@ export function CaptureInbox() {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
-  const { profile, langs } = useProfile();
+  // ADR-0048 addendum 2: the inbox of THE current language only
+  const { profile, langs: allLangs, currentLang } = useProfile();
+  const langs = useMemo(() => allLangs.filter((l) => l.lang === currentLang), [allLangs, currentLang]);
   const [data, setData] = useState<LangInbox[] | undefined>();
   const [status, setStatus] = useState('');
   const load = useCallback(async () => {
@@ -59,7 +61,7 @@ export function CaptureInbox() {
       <p role="status" aria-live="polite" className="small">
         {status}
       </p>
-      {!data && <p>{t('common.loading')}</p>}
+      {!data && <Skeleton label={t('common.loading')} />}
       {empty && <EmptyState>{t('capture.empty')}</EmptyState>}
       {data?.map((d) => (
         <section key={d.lang} aria-labelledby={data.length > 1 ? `cap-${d.lang}` : undefined} className="stack">

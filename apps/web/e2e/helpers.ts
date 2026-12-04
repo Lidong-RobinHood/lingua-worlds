@@ -252,7 +252,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await page.getByLabel('Type this line').fill((await echo.getAttribute('data-text')) ?? '');
+      await page.getByTestId('floor-echo').locator('input').fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Continue' }).click();
       floor.push('echo');
@@ -303,4 +303,14 @@ export async function endLesson(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'End session' }).click();
   await page.getByTestId('leave-sheet').getByRole('button', { name: 'End for now' }).click();
   await page.getByTestId('lesson').waitFor({ state: 'detached' });
+}
+
+/** The one language switcher (ADR-0048 addendum 2): top bar of every tab → sheet → a study language. */
+export async function switchLang(page: Page, lang: string): Promise<void> {
+  const sw = page.getByTestId('lang-switch');
+  if ((await sw.getAttribute('data-lang')) === lang) return;
+  await sw.click();
+  await page.getByTestId('lang-sheet').getByTestId(`lang-${lang}`).click();
+  await page.getByTestId('lang-sheet').waitFor({ state: 'detached' });
+  await expect(page.getByTestId('lang-switch')).toHaveAttribute('data-lang', lang);
 }

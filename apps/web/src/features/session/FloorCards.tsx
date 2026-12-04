@@ -1,8 +1,14 @@
 // ALGORITHMS §9 immersion-floor screens: opener (TL voice first), natural-speed moment, culture touch, echo output.
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { CheckMode, ClipPlayer, LanguagePack, PlanItem } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
+import { ListenButtons } from '../../ui/components/Kit';
+import type { PackEntry } from '../../state/services';
+import { TapText } from './TapText';
+
+/** Enter advances: the main button takes the focus without scrolling the card away. */
+const focusQuietly = (el: HTMLButtonElement | null) => el?.focus({ preventScroll: true });
 
 type Glossed = { text: string; gloss: Record<string, string>; audio?: { clipHash: string } };
 
@@ -11,7 +17,7 @@ function Meaning({ item, support }: { item: Glossed; support: string[] }) {
   const lang = support.find((l) => item.gloss[l]) ?? Object.keys(item.gloss)[0];
   if (!lang) return null;
   return (
-    <details>
+    <details className="meaning">
       <summary>{t('floor.meaning')}</summary>
       <p lang={lang}>{item.gloss[lang]}</p>
     </details>
@@ -19,18 +25,18 @@ function Meaning({ item, support }: { item: Glossed; support: string[] }) {
 }
 
 /** Voice first: the TL text stays hidden until the clips were played (or the learner asks for it). */
-export function Listenable({ pack, clips, items, textFirst, support }: { pack: LanguagePack; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[] }) {
+export function Listenable({ pack, entry, clips, items, textFirst, support, after }: { pack: LanguagePack; /** with it, the shown lines are tap-for-meaning */ entry?: PackEntry; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[]; /** shown with the text, never before the voice */ after?: ReactNode }) {
   const { t } = useI18n();
   const lang = pack.manifest.lang;
   const playable = items.filter((x) => x.audio && clips.has(lang, x.audio.clipHash));
   const [shown, setShown] = useState(textFirst || playable.length === 0);
   const playing = useRef(false);
   useEffect(() => () => clips.stop(), [clips]);
-  async function playAll() {
+  async function playAll(rate = 1) {
     if (playing.current) return;
     playing.current = true;
     try {
-      for (const x of playable) if (!(await clips.play(lang, x.audio!.clipHash))) break;
+      for (const x of playable) if (!(await clips.play(lang, x.audio!.clipHash, { rate }))) break;
     } finally {
       playing.current = false;
       setShown(true);
@@ -38,17 +44,17 @@ export function Listenable({ pack, clips, items, textFirst, support }: { pack: L
   }
   return (
     <div className="stack">
-      {playable.length > 0 && (
-        <button type="button" className="btn" data-testid="floor-listen" onClick={() => void playAll()}>
-          ▶ {t('session.listen')}
-        </button>
-      )}
+      {playable.length > 0 && <ListenButtons clips={clips} lang={lang} testId="floor-listen" onPlay={(rate) => void playAll(rate)} />}
       {shown ? (
         items.map((x, k) => (
           <div key={k} className="stack">
-            <p className="tl" lang={pack.manifest.bcp47}>
-              {pack.text.typography.display(x.text)}
-            </p>
+            {entry ? (
+              <TapText entry={entry} text={x.text} gloss={x.gloss} audio={x.audio} />
+            ) : (
+              <p className="tl" lang={pack.manifest.bcp47}>
+                {pack.text.typography.display(x.text)}
+              </p>
+            )}
             <Meaning item={x} support={support} />
           </div>
         ))
@@ -57,11 +63,14 @@ export function Listenable({ pack, clips, items, textFirst, support }: { pack: L
           {t('floor.showText')}
         </button>
       )}
+      {shown && after}
     </div>
   );
 }
 
-export function FloorCard({ item, pack, clips, support, mode, onDone, onSeen }: { item: PlanItem; pack: LanguagePack; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void }) {
+/** `extra`: an optional note under the opener or the culture touch (§9.7 theme of the day, media corner; ADR-0053).
+ * On the opener it appears with the scene text — after the voice, or when the learner asks for the text (voice first). */
+export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra }: { item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode }) {
   const { t } = useI18n();
   // UI_SPEC §3.12: a culture item shown in a session goes onto the culture shelf (`seen`)
   const seenId = item.kind === 'culture' ? item.item.id : undefined;
@@ -69,15 +78,16 @@ export function FloorCard({ item, pack, clips, support, mode, onDone, onSeen }: 
     if (seenId) onSeen?.(seenId);
   }, [seenId]); // once per culture screen
   const cont = (
-    <button type="button" className="btn btn-primary btn-wide bottom" onClick={onDone}>
+    <button type="button" className="btn btn-primary btn-wide bottom" ref={focusQuietly} onClick={onDone}>
       {t('common.continue')}
     </button>
   );
+  const e = entry ? { entry } : {};
   if (item.kind === 'opener')
     return (
       <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>
         <span className="badge">{t('floor.scene')}</span>
-        <Listenable pack={pack} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} />
+        <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} after={extra} />
         {cont}
       </div>
     );
@@ -86,7 +96,7 @@ export function FloorCard({ item, pack, clips, support, mode, onDone, onSeen }: 
       <div className="stack" data-testid="floor-natural">
         <span className="badge">{t('floor.natural')}</span>
         {item.items[0]?.situation && <p className="muted">{t('session.situation', { s: item.items[0].situation })}</p>}
-        <Listenable pack={pack} clips={clips} items={item.items} textFirst={item.textFirst} support={support} />
+        <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} />
         {cont}
       </div>
     );
@@ -94,17 +104,22 @@ export function FloorCard({ item, pack, clips, support, mode, onDone, onSeen }: 
     return (
       <div className="stack" data-testid="floor-culture">
         <span className="badge">{t('floor.culture')}</span>
-        <Listenable pack={pack} clips={clips} items={[item.item]} textFirst support={support} />
+        <Listenable pack={pack} {...e} clips={clips} items={[item.item]} textFirst support={support} />
         {item.item.note && <p className="muted">{item.item.note}</p>}
+        {extra}
         {cont}
       </div>
     );
-  if (item.kind === 'echo') return <Echo text={item.line.text} pack={pack} mode={mode} onDone={onDone} />;
+  if (item.kind === 'echo') {
+    // §9.7: the theme's playful framing of the same copy-typed line (the check is unchanged)
+    const pl = item.prompt ? support.find((l) => item.prompt![l]) : undefined;
+    return <Echo text={item.line.text} pack={pack} mode={mode} onDone={onDone} {...(pl ? { prompt: { text: item.prompt![pl]!, lang: pl } } : {})} />;
+  }
   return null;
 }
 
 /** §9 output fallback: copy-type a TL line; checked with the pack's normaliser (no FSRS evidence). */
-function Echo({ text, pack, mode, onDone }: { text: string; pack: LanguagePack; mode: CheckMode; onDone(): void }) {
+function Echo({ text, pack, mode, onDone, prompt }: { text: string; pack: LanguagePack; mode: CheckMode; onDone(): void; prompt?: { text: string; lang: string } }) {
   const { t } = useI18n();
   const [value, setValue] = useState('');
   const echoRef = useRef<HTMLInputElement>(null);
@@ -127,7 +142,9 @@ function Echo({ text, pack, mode, onDone }: { text: string; pack: LanguagePack; 
       <p className="tl" lang={pack.manifest.bcp47}>
         {pack.text.typography.display(text)}
       </p>
-      <label htmlFor="echo">{t('floor.echoPrompt')}</label>
+      <label htmlFor="echo" {...(prompt ? { lang: prompt.lang, 'data-themed': '1' } : {})}>
+        {prompt ? prompt.text : t('floor.echoPrompt')}
+      </label>
       <input id="echo" ref={echoRef} type="text" lang={pack.manifest.bcp47} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKey} autoFocus />
       {state === 'ask' && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={echoRef} value={value} onChange={setValue} label={t('session.accents')} />}
       {state === 'ask' && (

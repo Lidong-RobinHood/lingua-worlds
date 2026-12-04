@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M2a: the §9 immersion floor in the app (voice-first opener with bundled clips) + axe.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, tab, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, switchLang, tab, typeAnswer } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -62,7 +62,7 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await page.getByLabel('Type this line').fill((await echo.getAttribute('data-text')) ?? '');
+      await page.getByTestId('floor-echo').locator('input').fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       if (rescued) between++;
       continue;
@@ -157,7 +157,11 @@ test('Progress v1 (M2a): owner profile ja + fr → rulers with level ticks, "≈
   await expect(ja.getByRole('img', { name: 'Reading: ≈ N2 (B1–B2)' })).toBeVisible();
   await expect(ja.getByTestId('ruler')).toHaveCount(5);
   await expect(ja.getByText('Mastered: 0')).toBeVisible();
+  // Me shows the current language only (ADR-0048 addendum 2); the other study language after a switch
+  await expect(page.getByTestId('progress-fr')).toHaveCount(0);
+  await switchLang(page, 'fr');
   await expect(page.getByTestId('progress-fr').getByTestId('mastery')).toBeVisible();
+  await expect(page.getByTestId('progress-ja')).toHaveCount(0);
   await expect(page.getByTestId('progress-es')).toHaveCount(0); // trial packs stay out (ADR-0029)
   await axe(page);
 });

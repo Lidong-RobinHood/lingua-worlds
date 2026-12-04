@@ -20,6 +20,7 @@ export * from './platform/web/WebRecorder';
 export * from './platform/web/recordingMime';
 export * from './platform/web/appearance';
 export * from './platform/web/WebSfx';
+export * from './platform/web/deviceState';
 // M5: AI adapters
 export * from './ai';
 export * from './platform/native/detect';

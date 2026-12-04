@@ -2,7 +2,7 @@
 // translation); the transcript stays hidden until the first listen ends (or the audio cannot play here).
 // Loop and A–B repeat are not built yet (ADR-0042).
 import { useEffect, useState } from 'react';
-import { Pills, Screen } from '../../ui/components/Screen';
+import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -20,7 +20,7 @@ export function Listening({ textId, query }: { textId: string; query: Record<str
   const [step, setStep] = useState(0);
   const glossLang = useGlossLang(text?.gloss);
   useEffect(() => () => s.clips.stop(), [s]);
-  if (!entry || !texts) return <p>{t('common.loading')}</p>;
+  if (!entry || !texts) return <Skeleton label={t('common.loading')} />;
   const back = () => nav.go(text ? textHref('read', text.id, lang!) : '/read');
   if (!text)
     return (

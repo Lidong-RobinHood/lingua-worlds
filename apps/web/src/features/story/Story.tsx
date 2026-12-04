@@ -4,7 +4,7 @@
 // there. Listening and reading here write no evidence; the chapter mark is the only thing stored (FunService).
 import { useEffect, useRef, useState } from 'react';
 import type { ChapterState, PackStoryChapter, PackStorySeason, StoryLine, StoryText } from '@lw/core';
-import { Screen } from '../../ui/components/Screen';
+import { Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -60,7 +60,7 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
       </Screen>
     );
   }
-  if (!season) return <p className="muted">{t('common.loading')}</p>;
+  if (!season) return <Skeleton label={t('common.loading')} />;
   const ch = chapter ? season.chapters.find((c) => String(c.n) === chapter) : undefined;
   const mark = async (c: PackStoryChapter, state: ChapterState) => {
     try {

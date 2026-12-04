@@ -50,6 +50,7 @@ import {
 } from './SeedSession';
 export type { SessionStep } from './SeedSession';
 import { buildScreenPlan, type FloorContent, type SessionPlan } from './SessionBuilder';
+import { themeOfDay, type SessionTheme } from '../memory/MemoryHooks';
 import { planAllocation, weekFractionOf, type Allocation } from './Allocator';
 import { buildDeepPlan, deepPlanSeconds, type DeepSessionPlan } from './DeepSessionTemplate';
 import { deepBudgetOf, explainCode, langStateOf } from './DeepSession';
@@ -321,7 +322,7 @@ export class SeedRunner {
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
   /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[] }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[] }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -419,6 +420,8 @@ export class SeedRunner {
     // §9: screen plan with the immersion floor; reading position = θ_reading − reading offset (§9.1 coverage labels)
     const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
     const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
+    // §9.7 (ADR-0053): one theme per local day from the pack's list; the builder applies it inside the floor rules
+    const theme = themeOfDay(args.themes, today);
     if (budget && allocation?.shape === 'deep') {
       // §11: no pack ships deep input texts or output prompts yet, so the input block uses natural-speed clips
       const deep = buildDeepPlan({
@@ -432,6 +435,7 @@ export class SeedRunner {
         canSpeak: context === 'home' || context === 'desk',
         llmAvailable: args.llmAvailable ?? false,
         ...(budget === 60 ? { extension: { kind: 'secondInput' as const } } : {}),
+        ...(theme ? { theme } : {}),
         rng: this.rng.fork('deep'),
       });
       const inDeep = deep.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
@@ -445,6 +449,7 @@ export class SeedRunner {
       soundOff: args.soundOff ?? false,
       firstOfDay,
       readingPosition,
+      ...(theme ? { theme } : {}),
       rng: this.rng.fork('screen'),
     });
     const inPlan = screen.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));

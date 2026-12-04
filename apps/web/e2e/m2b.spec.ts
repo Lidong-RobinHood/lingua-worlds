@@ -10,7 +10,7 @@ type Ev = { kind: string; rating?: number; evidenceWeight: number; mode: string;
 
 async function seedCards(page: Page) {
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: '▶ Start' }).click();
+  await page.getByTestId('start').click();
   await runSession(page, LANG);
   await page.getByRole('button', { name: 'Done' }).click();
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
@@ -18,7 +18,7 @@ async function seedCards(page: Page) {
 async function startEpisode(page: Page, ctx: string, minutes: number) {
   await pickPlace(page, ctx);
   await page.getByRole('group', { name: 'How much time do you have?' }).getByRole('button', { name: `${minutes} min`, exact: true }).click();
-  await page.getByRole('button', { name: '▶ Start' }).click();
+  await page.getByTestId('start').click();
   await page.getByTestId('commute-start').click();
   await page.getByTestId('commute-chapter').waitFor();
 }
@@ -85,7 +85,7 @@ test('E7: car — safety line, no grading or response controls, only play/pause 
   await seedCards(page);
   await pickPlace(page, 'car');
   await expect(page.getByText('Car: passive listening only. Nothing to tap while driving.')).toBeVisible();
-  await page.getByRole('button', { name: '▶ Start' }).click();
+  await page.getByTestId('start').click();
   await page.getByTestId('commute-start').click();
   await expect(page.getByTestId('car-safety')).toBeVisible();
   await expect(page.getByText('buttons only navigate')).toBeVisible();

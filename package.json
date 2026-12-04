@@ -30,7 +30,8 @@
     "audio:render": "node tools/scripts/audio-render.mjs",
     "speech:fetch": "node tools/scripts/fetch-speech-model.mjs",
     "content:library": "node tools/content-pipeline/src/library/build.ts",
-    "content:glossary": "node tools/content-pipeline/src/lookup/build.ts"
+    "content:glossary": "node tools/content-pipeline/src/lookup/build.ts",
+    "content:hooks": "node tools/content-pipeline/src/hooks/build.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

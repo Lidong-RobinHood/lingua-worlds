@@ -3,13 +3,16 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { NATURAL_MOMENT_MIN, buildScreenPlan, countTokens, planSeconds, seededRng } from '@lw/core';
-import type { FloorContent, SessionStep } from '@lw/core';
+import type { FloorContent, PackThemes, SessionStep } from '@lw/core';
 import scenes from '../content/floor/scenes.json';
 import natural from '../content/floor/natural.json';
 import culture from '../content/floor/culture.json';
+import themesData from '../content/hooks/themes.json';
 import { manifest } from '../src/manifest';
 
 const floor = { scenes, natural, culture } as unknown as FloorContent;
+// ALGORITHMS §9.7 (ADR-0053): with or without the pack's theme of the day, every floor rule below still holds
+const { themes } = themesData as PackThemes;
 const step = (id: string, facet: 'W' | 'R', intro: boolean): SessionStep => ({
   task: { unitId: id, facet, contextId: `${id}#1`, taskType: facet === 'W' ? 'seed-cloze' : 'seed-meaning', text: 'x', cue: '', cueLang: 'en', situation: '', expected: ['x'], checkWith: facet === 'W' ? 'pack' : 'gloss', unreviewed: true },
   ...(intro ? { intro: { id, kind: facet === 'W' ? 'grammar' : 'lexeme', order: 0 } } : {}),
@@ -23,10 +26,11 @@ const queueArb = fc.oneof(
 describe(`immersion floor on the ${manifest.id} floor starter set (TEST_PLAN §4.2)`, () => {
   it('complete report, voice/text first, ±10 % (time-fit), opener ≤ 5 s later in the day, natural minimum, starter items', () => {
     fc.assert(
-      fc.property(fc.constantFrom(2, 5, 15), queueArb, fc.boolean(), fc.boolean(), fc.integer({ min: 0, max: 100 }), fc.integer(), (minutes, queue, soundOff, firstOfDay, readingPosition, seed) => {
+      fc.property(fc.constantFrom(2, 5, 15), queueArb, fc.boolean(), fc.boolean(), fc.integer({ min: 0, max: 100 }), fc.integer(), fc.option(fc.nat(), { nil: undefined }), (minutes, queue, soundOff, firstOfDay, readingPosition, seed, themeIdx) => {
         const reviews = queue.filter(([, n]) => !n).map(([f], k) => step(`r${k}`, f, false));
         const newSteps = queue.filter(([, n]) => n).map(([f], k) => step(`n${k}`, f, true));
-        const p = buildScreenPlan({ minutes, reviews, newSteps, floor, soundOff, firstOfDay, readingPosition, rng: seededRng(seed) });
+        const theme = themeIdx === undefined ? undefined : themes[themeIdx % themes.length];
+        const p = buildScreenPlan({ minutes, reviews, newSteps, floor, soundOff, firstOfDay, readingPosition, rng: seededRng(seed), ...(theme ? { theme } : {}) });
         // 1. all five slots
         for (const s of ['voiceFirst', 'scene', 'natural', 'culture', 'output'] as const) expect(p.floor.slots[s]).toBeDefined();
         expect(p.floor.output).toBe('verified');

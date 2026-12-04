@@ -112,9 +112,9 @@ test('Library (ES): levels, grammar detail, word search and detail, capture; axe
   expect(foreign).toEqual([]);
 });
 
-test('Library is reachable from Progress', async ({ page }) => {
+test('Library is reachable from Me through the tab bar', async ({ page }) => {
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await page.goto('./#/progress');
-  await page.getByTestId('progress-library').click();
+  await tab(page, 'Library');
   await expect(page.getByTestId('library')).toBeVisible();
 });

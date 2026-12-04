@@ -78,13 +78,15 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
   return (
     <div className="stack" data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
-      <p className="muted small">{task.taskType === 'seed-cloze' ? t('session.fill') : t('session.meaning')}</p>
-      <Sentence pack={pack} task={task} />
-      {task.checkWith === 'pack' && task.cue && (
-        <p className="muted" lang={task.cueLang}>
-          {task.cue}
-        </p>
-      )}
+      <p className="task-label">{task.taskType === 'seed-cloze' ? t('session.fill') : t('session.meaning')}</p>
+      <div className="card prompt-card">
+        <Sentence pack={pack} task={task} />
+        {task.checkWith === 'pack' && task.cue && (
+          <p className="muted" lang={task.cueLang}>
+            {task.cue}
+          </p>
+        )}
+      </div>
       {hook && (!hook.hidden || hintShown) && (
         <p className="muted small" data-testid="hook">
           {t('hook.label')}: {hook.text}
@@ -97,6 +99,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           onClick={() => {
             setHintShown(true);
             onHint?.();
+            ref.current?.focus(); // the answer field keeps the focus
           }}
         >
           {t('hook.hint')}
@@ -111,7 +114,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           </button>
         </>
       ) : (
-      <>
+      <div className="answer-dock stack">
       <label className="sr-only" htmlFor="answer">
         {t('session.answer')}
       </label>
@@ -131,7 +134,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
         disabled={disabled}
       />
       {task.checkWith === 'pack' && !disabled && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={ref} value={value} onChange={setValue} label={t('session.accents')} />}
-      <div className="row" onKeyDown={onChoiceKey}>
+      <div className="row check-row" onKeyDown={onChoiceKey}>
         <button ref={sureRef} type="button" className="btn btn-primary btn-study" onClick={() => submit('sure')} disabled={disabled || !value.trim()}>
           {t('session.checkSure')}
         </button>
@@ -144,7 +147,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           {t('pieces.usePieces')}
         </button>
       )}
-      </>
+      </div>
       )}
       {onDontKnow && (
         <button type="button" className="linkbtn" onClick={onDontKnow} disabled={disabled}>

@@ -190,7 +190,8 @@ test('daily goal ring: self-chosen minutes from the Today sheet', async ({ page 
 test('My languages: add Spanish after onboarding and start a session with it', async ({ page }) => {
   test.setTimeout(90_000);
   await onboard(page, { packs: [{ id: 'fr', role: 'study', level: 'B1' }] });
-  await page.getByRole('button', { name: 'Add a language' }).click();
+  await page.getByTestId('lang-switch').click();
+  await page.getByTestId('lang-sheet').getByRole('button', { name: 'Add a language' }).click();
   const add = page.getByTestId('add-lang');
   await add.waitFor();
   await add.getByTestId('add-es').click();
@@ -208,8 +209,9 @@ test('My languages: add Spanish after onboarding and start a session with it', a
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
   // Today now offers both languages in the switcher
   await page.goto('./#/');
-  const group = page.getByRole('group', { name: 'Language' });
-  await expect(group.getByRole('button', { name: 'español', exact: true })).toBeVisible();
+  await page.getByTestId('lang-switch').click();
+  await expect(page.getByTestId('lang-es')).toBeVisible();
+  await page.getByTestId('sheet-close').click();
   // adding a language never changes the daily goal (it used to jump to the summed weekly targets)
   await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '10');
 });
@@ -231,7 +233,10 @@ test('My languages: "Stop studying" keeps the data, leaves the plan, and "Study 
   expect(langs.find((l) => l.lang === 'es')!.enabled).toBe(false);
   await page.goto('./#/');
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
-  await expect(page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'español', exact: true })).toHaveCount(0);
+  await page.getByTestId('lang-switch').click();
+  await expect(page.getByTestId('lang-fr')).toBeVisible();
+  await expect(page.getByTestId('lang-es')).toHaveCount(0);
+  await page.getByTestId('sheet-close').click();
   await page.goto('./#/languages');
   await page.getByTestId('stopped-es').getByRole('button', { name: 'Study again' }).click();
   await expect(page.getByTestId('mylang-es')).toBeVisible();

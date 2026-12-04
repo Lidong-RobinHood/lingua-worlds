@@ -66,6 +66,8 @@ export interface PlatformDeps {
   appearance: AppearancePort;
   /** Reward sounds (ADR-0048; WebAudio, off by default). */
   sfx: Sfx;
+  /** Connectivity for the offline badge. */
+  online?: Services['online'];
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
@@ -169,5 +171,6 @@ export function compose(p: PlatformDeps): Services {
     appearance: p.appearance,
     sfx: p.sfx,
     ...(p.recorder ? { recorder: p.recorder } : {}),
+    ...(p.online ? { online: p.online } : {}),
   };
 }
