@@ -31,7 +31,8 @@
     "speech:fetch": "node tools/scripts/fetch-speech-model.mjs",
     "content:library": "node tools/content-pipeline/src/library/build.ts",
     "content:glossary": "node tools/content-pipeline/src/lookup/build.ts",
-    "content:hooks": "node tools/content-pipeline/src/hooks/build.ts"
+    "content:hooks": "node tools/content-pipeline/src/hooks/build.ts",
+    "content:corner": "node tools/content-pipeline/src/corner/assemble.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

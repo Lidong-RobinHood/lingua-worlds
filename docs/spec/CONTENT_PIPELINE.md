@@ -229,3 +229,6 @@ pnpm pack:build <id>
 pnpm pack:publish <id>
 pnpm check:packs <id>
 ```
+
+### Library corner (ADR-0058 Proposed)
+`generated/<pack>/corner.json` (format `corner-content@1`: articles with tuples `[tl, en, de, zh]` per title, sentence, note and question; media cards with glosses per support language, 3–5 phrase tuples, url and checked date) → `pnpm content:corner <pack>` writes `packages/packs/<pack>/content/corner/corner.json` (ids, sentence ids, clips from the audio manifest). The corner's TL lines are tokenised (`uv run py/tokenise_ja.py ja`), counted in the glossary build as group `corner` (`pnpm content:glossary <pack> --todo` lists missing words; drafts go to `generated/<pack>/glossary-drafts.json`), and every article sentence is in the audio job list. Links are verified by hand (web search where page fetches are blocked) and recorded in `content/corner/PROVENANCE.md`. The pack's `corner.test.ts` runs the full schema and cross-checks.

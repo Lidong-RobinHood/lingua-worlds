@@ -159,7 +159,7 @@ describe('journey: backup and restore', () => {
   it('a formatVersion 1 backup (made before ADR-0056 raised it to 2) is still restored, journal tables included', async () => {
     const a = await deviceWithTrip('s1', 'xx.place.market', T0, [4, 2]);
     const bundle = await new BackupService(a.repos, sched, sha, a.clock, '0.1.0').export();
-    expect(bundle.formatVersion).toBe(2);
+    expect(bundle.formatVersion).toBe(3);
     const text = JSON.stringify({ ...bundle, formatVersion: 1 });
     const pages = await a.j.journal('p1', 'xx');
     await a.repos.deleteAll();
@@ -167,7 +167,7 @@ describe('journey: backup and restore', () => {
     const b = await DexieRepos.open(freshIdb());
     const parsed = await parseBundle(text, sha);
     if (!parsed.ok) throw new Error(`${parsed.error} ${parsed.detail ?? ''}`);
-    expect(parsed.bundle.formatVersion).toBe(2);
+    expect(parsed.bundle.formatVersion).toBe(3);
     await new BackupService(b, sched, sha, a.clock, '0.1.0').import(parsed.bundle);
     const jb = new JourneyService(b, a.clock);
     expect(await jb.journal('p1', 'xx')).toEqual(pages);

@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 8;
+export const ENGINE_PARAMS_VERSION = 9;
 
 export const DAY_START_HOUR = 4;
 
@@ -352,7 +352,7 @@ export const STT_CHECK = { utterances: 40, correctUtterances: 20, wrongUtterance
 /** PRIVACY §4: passphrase vault (PBKDF2-SHA-256, 16-byte salt, lock after 15 min idle). */
 export const VAULT_KDF = { iterations: 600_000, saltBytes: 16, idleLockMin: 15 } as const;
 /** PROMPTS §8 default temperatures; `low` JSON reliability lowers grading to 0.2. */
-export const PROMPT_TEMPERATURE = { grading: 0.2, conversation: 0.7, hooks: 0.8, lowReliability: 0.2 } as const;
+export const PROMPT_TEMPERATURE = { grading: 0.2, conversation: 0.7, hooks: 0.8, lowReliability: 0.2, corner: 0.7 } as const;
 /** PROMPTS §2: learner text per writing-correct call (longer texts are split by paragraph). */
 export const WRITING_MAX_CHARS = 1500;
 /** PROMPTS §2 rubric: at most 3 focus categories; ≤ 5 other notes. PROMPTS §0.3: ≤ 3 focus tags in LearnerContext. */
@@ -408,3 +408,18 @@ export const COVERAGE_LEVEL_PRIOR = { enabled: true, marginD: 0 } as const;
  * database and travels in the backup file (DATA_MODEL §0 exception for this one small recording). It has no effect on
  * scheduling, ratings or mastery. */
 export const JOURNAL_VOICE = { maxMs: 30_000, maxBytes: 600_000 } as const;
+
+/** ADR-0058 Library corner (ENGINE_PARAMS_VERSION 9). Reading practice only: nothing here touches scheduling, ratings
+ * or mastery. Shipped articles: 80–180 words in scripts written with spaces, 200–400 characters in scripts without
+ * (pack checks); "Fetch new articles" asks the learner's own AI for `fetchCount` articles per tap (one call) on a topic of
+ * at most `topicMaxChars`, and the device keeps at most `keepMax` generated articles per language (oldest dropped). */
+export const CORNER = {
+  articleWords: [80, 180],
+  articleChars: [200, 400],
+  phrases: [3, 5],
+  fetchCount: 3,
+  topicMaxChars: 60,
+  keepMax: 30,
+  generatedSentenceMaxChars: 220,
+  generatedMaxSentences: 16,
+} as const;

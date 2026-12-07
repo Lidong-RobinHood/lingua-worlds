@@ -1,7 +1,8 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
+import type { ExternalLinks } from '@lw/core';
 import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
-import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault } from '@lw/providers';
+import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebExternalLinks } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
 import { lazyService } from './lazyService';
@@ -71,6 +72,8 @@ export interface PlatformDeps {
   tts?: Pick<TTS, 'listVoices' | 'speak'>;
   /** Connectivity for the offline badge. */
   online?: Services['online'];
+  /** ADR-0058: external links of the Library corner (default: the browser adapter). */
+  links?: ExternalLinks;
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
@@ -159,6 +162,8 @@ export function compose(p: PlatformDeps): Services {
     fun: lazyService(async () => new (await engineNow()).m.FunService(p.repos, p.clock, p.rng)),
     mockExam: lazyService(async () => { const e = await engineNow(); return new e.m.MockExamService(p.repos, p.clock, p.rng, () => e.runner.deviceId()); }),
     journey: lazyService(async () => new (await engineNow()).m.JourneyService(p.repos, p.clock)),
+    corner: lazyService(async () => new (await engineNow()).m.CornerService(p.repos, p.clock, p.rng)),
+    links: p.links ?? new WebExternalLinks(),
     readPref: p.readPref,
     deviceRegion: p.deviceRegion,
     packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),

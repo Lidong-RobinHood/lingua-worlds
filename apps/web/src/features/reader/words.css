@@ -31,3 +31,5 @@
 /* ADR-0052 addendum 4: the romaji line under a TL line (muted text token: AA contrast in every theme) */
 .roman-line { display: block; margin-top: 2px; font-size: var(--t-sm, 0.875rem); line-height: 1.5; color: var(--c-text-muted); font-family: var(--font-ui, inherit); overflow-wrap: anywhere; }
 
+/* ADR-0058 corner articles: paragraphs (blank lines in the text) stay on screen */
+.reader-text--paras { white-space: pre-line; }
