@@ -73,6 +73,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
     setValue('');
     setHintShown(false);
     setPatternShown(false);
+    setPatternOpen(false);
     setUsePieces(false);
     ref.current?.focus();
   }, [task.contextId, task.facet]);
@@ -98,19 +99,17 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   const cloze = task.taskType === 'seed-cloze';
   const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
   const pattern = task.checkWith === 'pack' && cue?.pattern ? (cue as TaskCue & { pattern: string }) : undefined;
-  const showPattern = () => {
-    setPatternShown(true);
-    onHint?.();
-    if (!usePieces) ref.current?.focus();
+  const [patternOpen, setPatternOpen] = useState(false);
+  const togglePattern = () => {
+    if (!patternShown) {
+      setPatternShown(true);
+      onHint?.(); // the first look counts as a hint (ALGORITHMS §3.3); hiding and showing again changes nothing
+    }
+    setPatternOpen((o) => !o);
   };
   const help =
-    (pattern && !patternShown) || (pieces && !usePieces) || onDontKnow ? (
+    (pieces && !usePieces) || onDontKnow ? (
       <div className="help-row" data-testid="help-row">
-        {pattern && !patternShown && (
-          <button type="button" className="btn" data-testid="show-pattern" onClick={showPattern} disabled={disabled}>
-            {t('session.showPattern')}
-          </button>
-        )}
         {pieces && !usePieces && (
           <button type="button" className="btn" data-testid="use-pieces" onClick={() => setUsePieces(true)} disabled={disabled}>
             {t('pieces.usePieces')}
@@ -138,8 +137,20 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
             {task.cue}
           </p>
         )}
+        {pattern && (
+          <div className="tip" data-testid="pattern-tip">
+            {/* owner (7 Dec 2026): the pattern is a tip — hidden until tapped, and it can be closed again */}
+            <button type="button" className="tip-toggle" data-testid="show-pattern" aria-expanded={patternOpen} aria-controls="pattern-tip-body" onClick={togglePattern} disabled={disabled}>
+              <span aria-hidden="true">💡</span> {patternOpen ? t('session.hidePattern') : t('session.showPattern')}
+            </button>
+            {patternOpen && (
+              <div id="pattern-tip-body">
+                <PatternLine pack={pack} cue={pattern} />
+              </div>
+            )}
+          </div>
+        )}
       </div>
-      {pattern && patternShown && <PatternLine pack={pack} cue={pattern} />}
       {hook && (!hook.hidden || hintShown) && (
         <p className="muted small" data-testid="hook">
           {t('hook.label')}: {hook.text}
