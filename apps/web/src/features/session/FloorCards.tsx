@@ -70,7 +70,7 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
 
 /** `extra`: an optional note under the opener or the culture touch (§9.7 theme of the day, media corner; ADR-0053).
  * On the opener it appears with the scene text — after the voice, or when the learner asks for the text (voice first). */
-export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt }: { item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
+export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt, onEcho }: { /** ADR-0056: reports the checked echo line */ onEcho?: (text: string, response: string, correct: boolean, exact: boolean) => void; item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
   const { t } = useI18n();
   // UI_SPEC §3.12: a culture item shown in a session goes onto the culture shelf (`seen`)
   const seenId = item.kind === 'culture' ? item.item.id : undefined;
@@ -113,13 +113,13 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
   if (item.kind === 'echo') {
     // §9.7: the theme's playful framing of the same copy-typed line (the check is unchanged)
     const pl = item.prompt ? support.find((l) => item.prompt![l]) : undefined;
-    return <Echo text={item.line.text} pack={pack} mode={mode} onDone={onDone} {...(pl ? { prompt: { text: item.prompt![pl]!, lang: pl } } : {})} />;
+    return <Echo text={item.line.text} pack={pack} mode={mode} onDone={onDone} {...(onEcho ? { onChecked: onEcho } : {})} {...(pl ? { prompt: { text: item.prompt![pl]!, lang: pl } } : {})} />;
   }
   return null;
 }
 
 /** §9 output fallback: copy-type a TL line; checked with the pack's normaliser (no FSRS evidence). */
-function Echo({ text, pack, mode, onDone, prompt }: { text: string; pack: LanguagePack; mode: CheckMode; onDone(): void; prompt?: { text: string; lang: string } }) {
+function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; pack: LanguagePack; mode: CheckMode; onDone(): void; /** ADR-0056: the checked copy-typed line (the journal's fallback candidate) */ onChecked?(text: string, response: string, correct: boolean, exact: boolean): void; prompt?: { text: string; lang: string } }) {
   const { t } = useI18n();
   const [value, setValue] = useState('');
   const echoRef = useRef<HTMLInputElement>(null);
@@ -127,6 +127,7 @@ function Echo({ text, pack, mode, onDone, prompt }: { text: string; pack: Langua
   const check = () => {
     if (!value.trim()) return;
     const r = pack.check.check(value, { forms: [text], unitId: '', facet: 'W' }, { mode });
+    onChecked?.(text, value, r.correct, r.partial == null);
     setState(r.correct ? 'ok' : 'almost');
   };
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {

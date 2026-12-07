@@ -7,6 +7,7 @@ import { I18nContext, makeT } from '../state/i18n';
 import { ProfileContext, useProfileLoader } from '../state/profile';
 import { NavContext, parsePath } from '../state/router';
 import { ServicesContext, type Nav, type Services } from '../state/services';
+import { SHELL_PREF, ShellContext, parseShell, type ShellId } from '../state/shell';
 import { WorldProvider } from '../state/world';
 import { ToastHost } from '../state/toast';
 import { TabBar, tabOf } from '../ui/components/TabBar';
@@ -41,6 +42,9 @@ const PathMap = lazy(() => import('../features/learn/PathMap').then((m) => ({ de
 const PracticeHub = lazy(() => import('../features/practice/PracticeHub').then((m) => ({ default: m.PracticeHub })));
 const MyLanguages = lazy(() => import('../features/settings/MyLanguages').then((m) => ({ default: m.MyLanguages })));
 const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })));
+// ADR-0056: the Journey shell (review flag) is its own chunk; with the flag off none of it is downloaded
+const JourneyShell = lazy(() => import('../features/journey/JourneyShell'));
+const Journal = lazy(() => import('../features/journey/Journal'));
 const Shadowing = lazy(() => import('../features/listen/Shadowing').then((m) => ({ default: m.Shadowing })));
 
 export function App({ services, nav, initialUiLang }: { services: Services; nav: Nav; initialUiLang: string | null }) {
@@ -122,6 +126,15 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
     if (current && tab && !PLACELESS_HEADS.has(head ?? '')) rememberPlace(current, s.path);
   }, [s.path, current, tab]);
   const nav = useContext(NavContext)!;
+  // ADR-0056 review flag: `#/?shell=journey` switches the Night-train shell on, `#/?shell=classic` off (remembered)
+  const [shell, setShell] = useState<ShellId>(() => parseShell(s.services.readPref(SHELL_PREF)) ?? 'classic');
+  const askedShell = !head ? parseShell(query.shell) : undefined;
+  useEffect(() => {
+    if (!askedShell) return;
+    setShell(askedShell);
+    s.services.savePref(SHELL_PREF, askedShell);
+    nav.go('/', { replace: true });
+  }, [askedShell]);
   const switchLang = useCallback(
     (lang: string) => {
       if (lang === current) return;
@@ -172,7 +185,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
     const P = head === 'listen' ? Listening : head === 'dictation' ? Dictation : Shadowing;
     screen = <P key={`${head}-${arg}`} textId={decodeURIComponent(arg)} query={query} />;
   }
-  else if (!head) screen = <Home />;
+  else if (!head) screen = shell === 'journey' ? <Journal /> : <Home />;
   // an unknown address goes to Today (with its tab bar), and Back does not return to the broken address
   else screen = <Redirect to="/" />;
 
@@ -188,9 +201,19 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
       <ProfileContext.Provider value={profileValue}>
         <WorldProvider {...((routeLang ?? current) ? { lang: routeLang ?? current } : {})} neutralRoute={neutralRoute} announce={announce}>
           <ToastHost>
-            <Shell tab={tab} uiLang={uiLang} lang={current}>
-              <Suspense fallback={<Skeleton label={i18n.t('common.loading')} />}>{screen}</Suspense>
-            </Shell>
+            <ShellContext.Provider value={shell}>
+              {shell === 'journey' ? (
+                <Suspense fallback={null}>
+                  <JourneyShell tab={tab} uiLang={uiLang} lang={current}>
+                    <Suspense fallback={<Skeleton label={i18n.t('common.loading')} />}>{screen}</Suspense>
+                  </JourneyShell>
+                </Suspense>
+              ) : (
+                <Shell tab={tab} uiLang={uiLang} lang={current}>
+                  <Suspense fallback={<Skeleton label={i18n.t('common.loading')} />}>{screen}</Suspense>
+                </Shell>
+              )}
+            </ShellContext.Provider>
           </ToastHost>
         </WorldProvider>
       </ProfileContext.Provider>

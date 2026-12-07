@@ -57,6 +57,7 @@ async function main() {
       localPrefs.set(k, v);
       if (k === 'uiLang') document.documentElement.lang = v;
     },
+    readPref: (k) => localPrefs.get(k),
     http: new FetchHttp(repos.core),
     recorder: new WebRecorder(),
     appearance,

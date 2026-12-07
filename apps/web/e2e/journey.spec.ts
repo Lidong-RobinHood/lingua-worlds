@@ -1,0 +1,205 @@
+// ADR-0056 Journey shell "Night train" (phases 0–2), behind the review flag `#/?shell=journey`:
+// the flag is off by default and leaves the classic shell untouched; with it on, the Journal home shows today's
+// ticket, the window view, the guide, the ring, the passport and the journal pages; a session at a place ends on the
+// stamp moment and writes ONE stamp and ONE journal page (never mastery); the optional voice note stays on the device.
+// Axe in day (light) and night (dark). ES is the proof pack (golden rule 2); JA and FR render from their own data.
+// Screenshots for docs/screenshots/journey: SHOTS=1 E2E_PORT=4190 pnpm exec playwright test journey --project=chromium
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { dump, onboard, runSession, trackForeignRequests } from './helpers';
+
+const SHOTS = !!process.env.SHOTS;
+/** Whole-page picture with the tab bar at the bottom: the viewport grows to the page for the shot. */
+const shot = async (page: Page, name: string) => {
+  if (!SHOTS) return;
+  const size = page.viewportSize()!;
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: size.width, height: Math.max(size.height, height) });
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/${name}.png` });
+  await page.setViewportSize(size);
+};
+
+async function axe(page: Page) {
+  const r = await new AxeBuilder({ page }).analyze();
+  expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.help} ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
+}
+/** Axe (and screenshots) in day and night; waits for the mode switch and its colour transitions to settle. */
+async function bothModes(page: Page, name?: string, extra?: (mode: 'light' | 'dark') => Promise<void>) {
+  for (const mode of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
+    await page.waitForTimeout(400);
+    await axe(page);
+    if (name) await shot(page, `${name}-${mode}`);
+    await extra?.(mode);
+  }
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+}
+
+async function openJourney(page: Page) {
+  await page.goto('./#/?shell=journey');
+  await page.getByTestId('journal').waitFor();
+  await expect(page.locator('html')).toHaveAttribute('data-shell', 'journey');
+}
+
+const PLACES = {
+  es: { id: 'es.place.valencia-mercado', city: 'Valencia', guide: 'Carmen' },
+  fr: { id: 'fr.place.lyon-croix-rousse', city: 'Lyon', guide: 'Margaux' },
+  ja: { id: 'ja.place.kyoto-nishiki', city: 'Kyoto', guide: 'Haruko' },
+} as const;
+
+test('the flag is off by default: classic shell, no journey code loaded; the address switches it on and off and it is remembered', async ({ page }) => {
+  const scripts: string[] = [];
+  page.on('request', (r) => {
+    if (/journey|Journal|StampMoment/i.test(r.url().split('/').pop() ?? '')) scripts.push(r.url());
+  });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await expect(page.getByTestId('tabbar').getByRole('button', { name: 'Today', exact: true })).toBeVisible();
+  await expect(page.getByTestId('plan-card')).toBeVisible();
+  expect(await page.locator('html').getAttribute('data-shell')).toBeNull();
+  expect(scripts).toEqual([]);
+
+  await openJourney(page);
+  await expect(page).toHaveURL(/#\/$/);
+  const bar = page.getByTestId('tabbar');
+  for (const name of ['Journal', 'Trip', 'Practice', 'Library', 'Me']) await expect(bar.getByRole('button', { name, exact: true })).toBeVisible();
+  await expect(bar.getByRole('button', { name: 'Journal', exact: true })).toHaveAttribute('aria-current', 'page');
+  await page.reload();
+  await page.getByTestId('journal').waitFor();
+
+  await page.goto('./#/?shell=classic');
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  expect(await page.locator('html').getAttribute('data-shell')).toBeNull();
+  expect(await page.locator('html').getAttribute('style')).not.toContain('--jd-');
+  await page.reload();
+  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+});
+
+test('ES proof: Journal home → board → mixed session → stamp moment → passport and journal page; voice note opt-in; nothing leaves the device', async ({ page }) => {
+  test.setTimeout(240_000);
+  const foreign = trackForeignRequests(page);
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await openJourney(page);
+  const P = PLACES.es;
+
+  // Journal home: next stop, window view, guide in the target language, today's ticket with ONE start
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Next stop');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(P.city);
+  await expect(page.getByTestId('window-view')).toBeVisible();
+  await expect(page.getByTestId('guide')).toContainText(P.guide);
+  await expect(page.getByTestId('guide-line')).toHaveAttribute('lang', /^es/);
+  await page.getByRole('button', { name: 'Show translation' }).click();
+  await expect(page.getByRole('button', { name: 'Hide translation' })).toBeVisible();
+  await expect(page.getByTestId('ticket')).toContainText('Madrid');
+  await expect(page.getByTestId('ticket-ride')).toContainText(/steps? · about \d+ min/);
+  await expect(page.getByTestId('start')).toHaveCount(1);
+  await expect(page.getByTestId('goal-ring')).toBeVisible();
+  await expect(page.getByTestId('passport-empty')).toBeVisible();
+  // no guilt UI, no points
+  await expect(page.getByTestId('journal')).not.toContainText(/streak|XP|points|overdue|missed/i);
+  await bothModes(page, 'es-journal');
+  if (SHOTS) for (const mode of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
+    await page.waitForTimeout(300);
+    await page.getByTestId('window-view').screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/es-window-${mode}.png` });
+  }
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+
+  // a short day is a short ride: 2 minutes, the same engine session
+  await page.getByRole('group', { name: 'Time' }).getByRole('button', { name: '2 min', exact: true }).click();
+  await page.getByTestId('start').click();
+  await expect(page).toHaveURL(/place=es\.place\.valencia-mercado/);
+  await expect(page.getByTestId('tabbar')).toHaveCount(0);
+  await runSession(page, 'es');
+
+  const moment = page.getByTestId('stamp-moment');
+  await moment.waitFor();
+  await expect(moment).toHaveAttribute('data-place', P.id);
+  await expect(moment.getByRole('heading', { level: 1 })).toContainText(`${P.city} is in your passport`);
+  await expect(moment.getByTestId('stamp')).toBeVisible();
+  await expect(moment.getByTestId('stamp-note')).toContainText('mastered');
+  await expect(moment.getByTestId('goal-ring')).toBeVisible();
+  await bothModes(page, 'es-stamp');
+
+  // records: one stamp, one journal page, keyed by place and session; no mastery row comes from a stamp
+  const db = 'lingua-worlds:lang-es';
+  const stamps = (await dump(page, db, 'stamps')) as { id: string; placeId: string; sessionId: string }[];
+  const pages = (await dump(page, db, 'journal')) as { id: string; placeId: string; sessionId: string; line?: string; lineFormat?: string }[];
+  expect(stamps).toHaveLength(1);
+  expect(stamps[0]!.placeId).toBe(P.id);
+  expect(pages).toHaveLength(1);
+  expect(pages[0]!.sessionId).toBe(stamps[0]!.sessionId);
+  expect(await dump(page, db, 'journalVoice')).toHaveLength(0);
+  const line = pages[0]!.line;
+  if (line) await expect(moment.getByTestId('journal-line')).toContainText(line.slice(0, 6));
+  else await expect(moment.getByTestId('journal-noline')).toBeVisible();
+
+  // optional voice note (fake microphone): asked for, recorded, kept on the device
+  if (line && (await moment.getByTestId('voice-add').count())) {
+    await moment.getByTestId('voice-add').click();
+    await moment.getByTestId('voice-record').click();
+    await moment.getByTestId('voice-stop').waitFor();
+    await page.waitForTimeout(900);
+    await moment.getByTestId('voice-stop').click();
+    await moment.getByTestId('voice-keep').click();
+    await expect(moment.getByTestId('voice-note')).toHaveAttribute('data-state', 'kept');
+    const voice = (await dump(page, db, 'journalVoice')) as { entryId: string; bytes: number; deletedAt?: number }[];
+    expect(voice).toHaveLength(1);
+    expect(voice[0]!.entryId).toBe(pages[0]!.id);
+    expect(voice[0]!.bytes).toBeGreaterThan(0);
+  }
+
+  // back in the journal: arrived, the stamp is in the passport, the page shows the learner's own line
+  await moment.getByTestId('stamp-close').click();
+  await page.getByTestId('journal').waitFor();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Arrived');
+  await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
+  await expect(page.getByTestId('journal-page')).toHaveCount(1);
+  if (line) await expect(page.getByTestId('journal-page')).toContainText('by you');
+  await bothModes(page, 'es-journal-after');
+  if (await page.getByTestId('voice-remove').count()) {
+    await page.getByTestId('voice-remove').click();
+    await expect(page.getByTestId('voice-remove')).toHaveCount(0);
+    const voice = (await dump(page, db, 'journalVoice')) as { deletedAt?: number; data?: unknown }[];
+    expect(voice[0]!.deletedAt).toBeGreaterThan(0);
+    expect(voice[0]!.data).toBeUndefined();
+  }
+
+  // the stamp was written once: showing the journal again adds nothing
+  await page.reload();
+  await page.getByTestId('journal').waitFor();
+  expect(await dump(page, db, 'stamps')).toHaveLength(1);
+
+  // the other tabs wear the same palette and keep working
+  const bar = page.getByTestId('tabbar');
+  await bar.getByRole('button', { name: 'Trip', exact: true }).click();
+  await expect(page).toHaveURL(/#\/learn\/es/);
+  await bar.getByRole('button', { name: 'Me', exact: true }).click();
+  await expect(page).toHaveURL(/#\/progress/);
+  await bothModes(page);
+  expect(foreign).toEqual([]);
+});
+
+for (const lang of ['ja', 'fr'] as const) {
+  test(`${lang}: the Journal home is built from the pack's own rail, guide and place data`, async ({ page }) => {
+    test.setTimeout(SHOTS ? 240_000 : 90_000);
+    const P = PLACES[lang];
+    await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
+    await openJourney(page);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(P.city);
+    await expect(page.getByTestId('guide')).toContainText(P.guide);
+    await expect(page.getByTestId('guide-line')).toHaveAttribute('lang', new RegExp(`^${lang}`));
+    await expect(page.getByTestId('window-view')).toBeVisible();
+    await expect(page.getByTestId('ticket')).toBeVisible();
+    await bothModes(page, `${lang}-journal`, async (mode) => {
+      if (SHOTS) await page.getByTestId('window-view').screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/${lang}-window-${mode}.png` });
+    });
+    if (!SHOTS) return;
+    // screenshots only: the stamp moment in this pack's colours
+    await page.getByRole('group', { name: 'Time' }).getByRole('button', { name: '2 min', exact: true }).click();
+    await page.getByTestId('start').click();
+    await runSession(page, lang);
+    await page.getByTestId('stamp-moment').waitFor();
+    await bothModes(page, `${lang}-stamp`);
+  });
+}
