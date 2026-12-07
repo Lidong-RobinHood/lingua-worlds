@@ -101,7 +101,7 @@ test('M4 ES 30-minute deep session at a desk, sound off: why-lines on Home, §11
   await page.getByRole('group', { name: 'How much time do you have?' }).getByRole('button', { name: '30 min', exact: true }).click();
   await expect(page.getByTestId('home-deep')).toContainText('Deep session');
   await axe(page);
-  await page.getByRole('button', { name: '▶ Start' }).click();
+  await page.getByTestId('start').click();
   let jumped = false;
   const r = await runSession(page, LANG, {
     onFloor: async (kind) => {
@@ -128,7 +128,7 @@ test('M4 ES 30-minute deep session at a desk, sound off: why-lines on Home, §11
 test('M4 ES Progress: practice trail (days practised, no loss copy), honest-mastery line with n (focus list: integration test)', async ({ page }) => {
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: '▶ Start' }).click();
+  await page.getByTestId('start').click();
   await runSession(page, LANG); // every second answer is wrong-and-unsure, then "I was right"
   await page.getByRole('button', { name: 'Done' }).click();
   await tab(page, 'Me');

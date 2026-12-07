@@ -8,3 +8,4 @@ export { CommuteService } from './session/CommuteService';
 export { ReaderService } from './reader/ReaderService';
 export { SchedulerService } from './scheduler/SchedulerService';
 export { SeedRunner } from './session/SeedRunner';
+export { JourneyService } from './journey/JourneyService';

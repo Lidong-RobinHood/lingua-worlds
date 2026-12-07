@@ -139,6 +139,8 @@ Rule (W12 lesson): user data is keyed by `lemmaKey` (lemma + reading + sense), n
 ### 3.2 Deinflection (lookup)
 `deinflect(surface): { lemmaKey: string; rule: string; confidence: number }[]` — ja: verb/adjective chains (て/た/ない/ます/potential/passive/causative/たら/ば…) with conditions (Yomitan-style); fr: verb forms, plural/feminine; es: verb forms incl. enclitics, plural/feminine, diminutives (-ito/-ita) as `basic`.
 
+**Word details (ADR-0052, Proposed).** Optional `details: { load(): Promise<WordDetailProvider> }`; `describe({surface, headword, reading?, pos?, parts?})` returns, in the support languages, the part of speech, facts (gender with article, plural, tense and person) and a piece-by-piece breakdown of the tapped form for the word sheet (UI_SPEC §3.5). ja reads the breakdown from the build-time token's morpheme chain; fr/es analyse by ending tables for a known dictionary form plus tables of frequent irregular verbs, es also splits enclitics (dámelo = da + me + lo). No match → no claim. Loaded on the first tap. Optional `script: { load() }` gives per-character notes (readings and example words from the pack's own tokens; §3.17 subset).
+
 ### 3.3 Answer normalisation (part of `AnswerChecker`)
 | Pack | Normalisation (`normalise(input, {mode: 'strict'|'lenient'})`) |
 |---|---|
@@ -185,9 +187,11 @@ Each typography function has unit tests (UI_SPEC §6).
 ### 3.7 Reading aids
 | Pack | Aids |
 |---|---|
-| ja | Furigana (ruby) from build-time tokens, kanji-by-kanji alignment; modes `always` / `tap` / `never` / `auto-known` (hide for words with R ≥ 0.9); romaji hidden by default (setting); hanzi-native branch: shinjitai/simplified/traditional contrast notes and false-friend flags from data. |
+| ja | Furigana (ruby) from build-time tokens, kanji-by-kanji alignment; modes `always` / `tap` / `never` / `auto-known` (hide for words with R ≥ 0.9); romaji hidden by default (setting "Show romaji"; when on, a small muted line under each TL line and in the word sheet, never for an open answer — ADR-0052 addendum 4; capability `romanisation { name, bcp47, load }`); hanzi-native branch: shinjitai/simplified/traditional contrast notes and false-friend flags from data. |
 | fr | IPA on demand (Wiktextract/Lexique), liaison/enchaînement marks (‿) toggle, silent-letter shading toggle, gender edge colour + shape (never colour alone). |
 | es | Stress mark highlighting (stressed syllable underline), syllable split view, IPA on demand. |
+
+**As built (ADR-0052, Proposed).** `ReadingAids.annotate(segment)` returns ruby spans for one word from its build-time token reading; a reading that cannot be aligned with certainty gives no ruby (never a guess). Modes offered: `always`, `auto-known` (default), `never`; `tap` is not offered. `auto-known` hides the reading when the learner has evidence for the word's unit or the word's level lies below the learner's level (words outside the study units have no R). Remembered per language. FR/ES declare no reading aids until licensed data exists.
 
 ### 3.8 Prosody
 | Pack | Model | Data | Display |
@@ -238,7 +242,7 @@ CI rules: a task with `format: 'choice'` and `perception: false` must have `mock
 ### 3.13a Curriculum core task type → `TaskDef.format` (binding, ADR-0028)
 The curriculum (`shared/task_taxonomy.json`) uses `mcq`, `cloze`, `dictation`, `shadowing`, `summary`, `essay`, `oral_presentation`, `roleplay`, `debate`, `mediation_relay`. Those labels describe the source exercise, not the app format. The app format is this table. "Comprehension rule" = an open question answered with a short typed answer (support language allowed), auto-checked against accepted keywords; LLM-graded when a provider is enabled; otherwise self-compare with the model answer (weight 0.6, not mastery-eligible).
 
-Word pieces (ADR-0047): the engine may offer any typed task on screen as a `pieces` answer (the answer's own tokens from the pack tokeniser, or grapheme chunks for a one-token answer, plus 2–3 near-miss distractors); this is an engine offer, not a catalogue format — `TaskDef.format` stays as mapped here, and `pieces` events are never mastery-eligible.
+Word pieces (ADR-0047): the engine may offer any typed task on screen as a `pieces` answer (the answer's own tokens from the pack tokeniser, or the hyphen/apostrophe parts of one word — never letter chunks: a word the pack does not split stays typed, ADR-0047 addendum 3 — plus 2–3 near-miss distractors); this is an engine offer, not a catalogue format — `TaskDef.format` stays as mapped here, and `pieces` events are never mastery-eligible.
 
 | Core type | Curriculum | App format | Notes |
 |---|---|---|---|
@@ -322,6 +326,8 @@ The JA task "Sentence builder (word tiles, kana or kanji)" (T58) is therefore a 
 ### 3.15 Culture data
 Calendar events (`c_calendar`), capsules, pragmatics scenes, proverbs, poems (PD with `pd_basis`), strands with 3P tags, myth blocklist ids (CONTENT_PIPELINE §5.5). Only `approved` items ship (or visibly `unreviewed`).
 
+The seasonal calendar capability is `calendar?: { load(): Promise<PackCalendar> }`: it loads on demand, like the Library, glossary and hooks, so calendar data stays out of the start-up bundle (UI_SPEC §10). `PackCalendar.homeRegions: string[]` names the language's own region(s) (ISO 3166-1, e.g. `["JP"]`; several allowed); it is the calendar's default region until the learner picks one, and each must appear in some event's `regionScope` (ADR-0057, amending ADR-0010; the device region stays a manual choice).
+
 ### 3.16 World definition (from W7b §6)
 Worlds, mascots, progress metaphors (stamp book / carnet / mosaic …), sound kits, scenes and story-season frames are generic slots; a pack fills them.
 ```ts
@@ -366,6 +372,42 @@ Instances: ja `scriptAids` = kana tracks + kanji tracks (`full` for non-hanzi re
 - `inlineCultureNotes`: dialogue lines may carry `cultureNoteIds` (anchored notes shown as a small marker on that line; satisfies CULTURE_TOUCH).
 - Perception task "tap the words you heard" (`format: 'choice'`, `perception: true`): the learner hears a sentence and taps the words that occurred from a grid whose distractors are near-misses (minimal-pair neighbours, homophones, reduced vs full forms) generated from the pack phonology/register tables. Evidence goes to facet L at choice weight; never mastery-eligible (ALGORITHMS §8.1).
 
+### 3.17c Memory hooks, session themes and media corner (optional capabilities `hooks`, `themes`; ADR-0053 Proposed)
+```ts
+hooks?:  { load(): Promise<PackHook[]> };   // content/hooks/hooks.json, loaded on demand
+themes?: { load(): Promise<PackThemes> };   // content/hooks/themes.json ({ themes, media }), loaded on demand
+interface PackHook { id: string; unitId: string; kind: 'mnemonic' | 'media' | 'culture' | 'contrast' | 'scene';
+  text: Record<string, string>; tl?: string; work?: { title: string; medium: string; year?: number };
+  factCheck?: 'not-rechecked'; pd?: string; review: 'unreviewed' | 'approved' }
+```
+- **Hooks** are 1–2 short teaching notes per unit, in every support language: a mnemonic (sound-alike, component story, etymology), a media anchor (a named, widely known work in which learners have met the item), a culture anchor (a custom or set phrase), a contrast (a common confusion pair) or a tiny vivid scene. They are **not evidence**: shown on the new-item card, after a miss or an "almost", and in the Library unit page — never while a recall, pretest, notice or clean-run answer is open (core `hookMoment`; honest mastery, ALGORITHMS §8). Mnemonic and scene hooks also feed the §14 lapse-rescue suggestions when a pack has no `memoryAids.mnemonicPool` (`poolFromHooks`).
+- **Themes** ("scene of the day", ALGORITHMS §9.7) name one floor scene and one floor culture item of the pack, a TL title, a one-line through-line and a playful framing of the copy-typed output, optionally a media tip and a callback to one of the pack's own retellings or story chapters.
+- **Media corner**: tips `{ id, medium, title, level, note }` — a work to watch, read or listen to next, with a level label of the pack's framework. No links, no automatic outbound call (golden rule 9).
+- **Copyright boundary (binding, pipeline blockers):** works, people and media are named and described in our own words; nothing longer than a short title is quoted (`long-quote`: more than 6 words or 14 CJK characters inside quotation marks, unless the hook records a public-domain basis in `pd`); no links (`link`); no dialogue, lyrics, images, logos or audio. Facts from general knowledge carry `factCheck: 'not-rechecked'` and the UI says so. All content ships "AI-drafted, unreviewed" with `content/hooks/PROVENANCE.md` (own content, PRIVACY_AND_LICENSES §5.3).
+- Authoring: `tools/content-pipeline/generated/<pack>/hooks.json` → `pnpm content:hooks <pack>` (schema, QC, assembly). `pnpm check:packs <id>` checks shipped hooks and themes in both tiers.
+
+### 3.17d Journey: rail, guide and places (optional capability `journey`; ADR-0056, look accepted 7 Dec 2026, rest Proposed)
+```ts
+journey?: { load(): Promise<PackJourney> };   // content/journey/journey.json, loaded on demand
+interface PackJourney { version: 1;
+  rail: { line: JourneyText; service: JourneyText; origin: { city: JourneyText; station: JourneyText } };
+  palettes: { day: JourneyUiPalette; night: JourneyUiPalette };            // 18 UI_SPEC §4.2 colours + frame, bar, onBar, onBarMuted, stamp
+  scenePalettes: { day: JourneyScenePalette; night: JourneyScenePalette }; // colours of the drawn scenes (decoration)
+  guide: { id: string; name: JourneyText; role: Record<string, string>; portrait: GuidePortrait;
+           greetings: (JourneyText & { id: string; placeId?: string })[] };
+  places: { id: string; city: JourneyText; name: JourneyText; station: JourneyText; themeIds: string[];
+            scene: PackScene; review: 'unreviewed' | 'approved'; factCheck: 'not-rechecked' | 'checked';
+            realLife?: { tips: JourneyText[]; checked: string /* YYYY-MM-DD */ } }[] }
+interface JourneyText { text: string; gloss: Record<string, string> }       // target language + every support language
+```
+- **One local guide per language** and at least one **place**. A place is the scene of the normal mixed session (it names the pack's §3.17c session themes that play there); it is not a lesson and owns no items. Place ids (`<lang>.place.<slug>`) are permanent: the learner's passport stamps are keyed by them.
+- **Rail feel from data:** line, service and station names and the train's colours come from the pack, so each country's railway looks and reads like itself; the shell contains no language data.
+- **Scenes are numbers, not pictures:** a ground grid (`g` green, `r` road, `p` paved, `w` water, `t` track) and parts of the app's isometric kit (house, shop, station, stall, tree, lantern, bridge, train, gate, table, sign, person), the guide standing in it exactly once, plus a distant layer (hills, skyline or coast). The guide's portrait is a list of parts and colours. No image files, so no licence rows.
+- **Palettes:** every text pair of the day and night UI palette meets WCAG AA (test `apps/web/src/ui/worlds/journeyAa.test.ts`, reports `docs/worlds/AA-journey-<pack>.md`).
+- **Honest labels:** places and guide lines are AI-drafted (`review`), real-world names are not re-checked until someone did (`factCheck`); the Journal shows the note. Provenance: `content/journey/PROVENANCE.md`.
+- **Real-life tips (optional, ADR-0056 addendum):** `realLife` gives 1–4 short target-language tips for visiting the real place (each glossed in every support language, at most 120 characters, no links) and the day the facts were checked. The stamp moment shows them as "If you go there — or have been" with the translation on request and "Checked <date> — opening times can change". Sources go in `PROVENANCE.md`, never into the app; a pack without the field shows no card.
+- Checks: shape and cross-checks `@lw/core/journey-schema` in each pack's `test/journey.test.ts`; `pnpm check:packs <id>` in both tiers.
+
 ### 3.18 Exam frameworks and placement
 ```ts
 export interface ExamMapping { framework: string; receptionOnly?: boolean /* e.g. JLPT */; levels: { code: string; d: [number, number]; cefrApprox: string[] /* official range, e.g. N2 ['B1','B2'] */; confidence: 'official'|'approximate'|'informal' }[]; mockTaskIds: string[] }
@@ -398,7 +440,7 @@ A pack fails CI unless every applicable line passes. `pilot` packs may mark line
 - [ ] QC report attached (`tools/content-pipeline/reports/<id>-<version>.json`) with zero `blocker` findings.
 - [ ] Immersion-floor fillers: ≥ 24 world scenes, ≥ 50 natural-layer items, ≥ 30 natural-speed passages meeting ALGORITHMS §9.1 (`NATURAL_MOMENT_MIN`, coverage at the slice's level), ≥ 30 culture touches (capsules/proverbs/calendar), output prompts for every context type (†: ≥ 12 scenes, ≥ 20 natural, ≥ 15 culture).
 - [ ] Speech: `speech.transcriptSensitive` present (may be empty before M5); `vocabTest.pseudowords` ≥ 100.
-- [ ] Seasonal calendar: ≥ 20 events with date rules and region scope (†: ≥ 10).
+- [ ] Seasonal calendar: ≥ 20 events with date rules and region scope (†: ≥ 10); `homeRegions` names the language's own region(s), each with events.
 - [ ] Commute: ≥ 200 audio drills with answer clips and loudness-normalised audio (†: ≥ 80).
 
 **Transfer and typology**
@@ -480,7 +522,7 @@ Every row is a generic capability. "ES proof" = the acceptance check that must p
 | Register / variant groups / natural layer | です/ます↔plain, contractions (ちゃう), keigo | ne-drop, on, familier/soutenu | pa/para, -ao, tío/usted, vosotros — "how natives say it" toggle swaps ES text+audio |
 | Slang freshness | list + yearly review | list | list (en plan, flipar…) — dated items recognition-only |
 | Culture strands + capsules (3Ps) | ~25 strands | ~25 strands | ~25 strands (≥ 8 at pilot) — capsule passes fact-check QC |
-| Seasonal calendar (region from device) | 節分, お盆, 二十四節気 table | Chandeleur, 14 juillet, Beaujolais (weekday rule) | Reyes, Fallas, Semana Santa (Easter rule), regional profiles — Easter-computed event appears in window |
+| Seasonal calendar (default region = pack `homeRegions`, ADR-0057) | 節分, お盆, 二十四節気 table | Chandeleur, 14 juillet, Beaujolais (weekday rule) | Reyes, Fallas, Semana Santa (Easter rule), regional profiles — Easter-computed event appears in window |
 | Pragmatics scenes | decline a senior's invitation | tu/vous with a colleague | ask for the bill, tú/usted — answered by production |
 | Story season | 12 chapters | 12 chapters | 8 chapters ("Un verano…") — chapter 1 playable incl. audio episode |
 | PD readers | Aozora PD-A works + retellings | Wikisource/Gutenberg + LibriVox links | Wikisource/BVMC (Bécquer, Machado pre-1931 etc., Spain life+80 rule) — one PD text passes triple test and opens in reader |
@@ -499,6 +541,9 @@ Every row is a generic capability. "ES proof" = the acceptance check that must p
 | Branching audio story **[P]** | season chapter with choice points | same | same — headset `next/previous` selects an ES branch, screen off, after the choice cue |
 | Word blending (ALGORITHMS §25) **[P]** | en/de/zh article → ja words | en/de article → fr words | en/de/fr article → es words — blended words logged as exposure only |
 | Inline culture notes | anchored to dialogue lines | same | same — a note on an ES dialogue line satisfies CULTURE_TOUCH |
+| Memory hooks (§3.17c, ADR-0053 Proposed) | 54 hooks on 40 seed units (kanji stories, keigo contrasts, set phrases) | 65 hooks on 42 seed units (false friends, liaison, register) | 82 hooks on 68 seed units — an ES grammar point and an ES word show their hooks in the Library, on the new-item card and after a miss, never beside an open recall (e2e `hooks.spec.ts`) |
+| Journey: rail, guide, places (§3.17d, ADR-0056) | Tōkaidō Shinkansen from Tōkyō; guide Haruko; Nishiki market, Kyōto | LGV Sud-Est (Paris – Lyon high-speed line) from Paris Gare de Lyon; guide Margaux; la Croix-Rousse, Lyon | Madrid – Valencia high-speed line from Madrid Puerta de Atocha; guide Carmen; Mercado Central, Valencia — an ES session at the place ends with the stamp and the journal page (e2e `journey.spec.ts`) |
+| Session themes and media corner (§3.17c, ALGORITHMS §9.7) | 9 themes, 8 media tips (N4–N2) | 9 themes, 7 media tips (B1–B2) | 9 themes, 6 media tips (A1–B1) — the first ES session of the day opens with the theme scene; the property test keeps every floor rule with a theme |
 | Content ceiling (§9.4) | ≈ N1 grammar, vocabulary to rank 10,000 | ≈ B2 now; C1 after the French C1 authoring pass | ≈ B1 (pilot slice A1–B1; B2 skeleton only) — shown honestly in pack settings |
 | Trial role (ADR-0029) | — | — | a profile that did not pick ES never sees it; "Try it" adds it as `trial`, which never enters the plan — E2E E16 |
 

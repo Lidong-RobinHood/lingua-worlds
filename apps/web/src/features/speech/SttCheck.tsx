@@ -3,15 +3,16 @@
 // only (never pronunciation). Until it passes, STT-graded answers stay out of mastery. Shown only when a
 // speech-recognition provider is set up; each recording is sent only after the learner taps "Speak".
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { STT_CHECK, STT_CHECK_SETTINGS_KEY, evaluateSttCheck, gradeByTranscript, planSttCheck, recordSttCheck } from '@lw/core';
+import { RecorderError, STT_CHECK, STT_CHECK_SETTINGS_KEY, evaluateSttCheck, gradeByTranscript, planSttCheck, recordSttCheck } from '@lw/core';
 import type { LanguagePack, STT, SttCheckPrompt, SttCheckResult, SttCheckSetting, SttSession } from '@lw/core';
-import { Screen } from '../../ui/components/Screen';
+import { Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { useAiGate } from '../ai/AiGate';
 import { useSttUsable } from '../ai/PushToTalk';
+import { useTSpeak } from './useTSpeak';
 
 interface Shown {
   /** The prompt index this sentence belongs to (a stale sentence from the previous prompt is never shown). */
@@ -51,6 +52,7 @@ function Runner({ pack, tl }: { pack: LanguagePack; tl: string }) {
   const nav = useNav();
   const { profile } = useProfile();
   const gate = useAiGate();
+  const tSpeak = useTSpeak();
   const speech = pack.speech!;
   const plan = useMemo<SttCheckPrompt[]>(() => planSttCheck(speech, s.rng), [speech, s.rng]);
   const [started, setStarted] = useState(false);
@@ -113,9 +115,9 @@ function Runner({ pack, tl }: { pack: LanguagePack; tl: string }) {
             },
           );
           setState('recording');
-        } catch {
+        } catch (e) {
           setState('idle');
-          setNote(t('ptt.noMic'));
+          setNote(e instanceof RecorderError && e.code === 'denied' ? `${tSpeak('speak.denied')} ${tSpeak('speak.deniedHelp')}` : t('ptt.noMic'));
         }
       },
     });
@@ -204,7 +206,7 @@ function Runner({ pack, tl }: { pack: LanguagePack; tl: string }) {
           )}
         </section>
       ) : (
-        <p>{t('common.loading')}</p>
+        <Skeleton label={t('common.loading')} />
       )}
     </Screen>
   );

@@ -1,7 +1,8 @@
 // ADR-0047 word pieces: an easier step where the learner builds the answer by tapping pieces into order.
-// Pure and language-agnostic: the pack's tokeniser (or core tap segments) cuts the answer into word pieces; a
-// one-token answer is cut into grapheme chunks; distractors come from other answers of the same pack.
-import { PIECES_CHUNK, PIECES_DISTRACTORS, PIECES_MAX_NEEDED, PIECES_MAX_STABILITY_DAYS } from '../config/defaults';
+// Pure and language-agnostic: the pack's tokeniser (or core tap segments) cuts the answer into word pieces; one
+// word is cut only at hyphens/apostrophes, never into letters (addendum 3); distractors are whole words or tokens
+// of other answers of the same pack.
+import { PIECES_DISTRACTORS, PIECES_MAX_NEEDED, PIECES_MAX_PARTS, PIECES_MAX_STABILITY_DAYS } from '../config/defaults';
 export { PIECES_MAX_NEEDED };
 import type { Mode, PickerContext } from '../model/enums';
 import type { CheckMode, CheckResult, WordSegment } from '../ports/pack';
@@ -9,7 +10,10 @@ import type { Rng } from '../ports/platform';
 import { isScreenContext } from '../engine/AuditService';
 import { tapSegments } from './FirstEncounter';
 
-/** How the chosen pieces are put back together: words with one space, chunks with nothing. */
+/** What the pieces are: whole words, hyphen/apostrophe parts of one word, or one whole word (no pieces offered). */
+export type PiecesKind = 'words' | 'parts' | 'whole';
+
+/** How the chosen pieces are put back together: words with one space, tokens/parts with nothing. */
 export type PiecesJoin = ' ' | '';
 
 export interface PiecesSet {
@@ -70,19 +74,18 @@ export function graphemes(text: string): string[] {
 /** Cut points inside a token: after an apostrophe (it stays with the left part), before a hyphen (it starts the right part). */
 const INNER_CUT = /(?<=['’])|(?=-)/u;
 
-/**
- * Pieces of one token. A token with hyphens or apostrophes is cut there first and the parts are the pieces
- * ("Envoie-le-moi" → Envoie / -le / -moi), so no meaningless fragments like "-mo". Otherwise chunks of graphemes:
- * single graphemes for short words, else ~PIECES_CHUNK.size, at most maxChunks chunks.
- */
-export function chunkWord(word: string): string[] {
+/** The parts of a token cut at hyphens and apostrophes, when that gives 2+ parts that each carry a letter or digit. */
+function innerParts(word: string): string[] | undefined {
   const parts = word.split(INNER_CUT).filter(Boolean);
-  if (parts.length >= 2 && parts.length <= PIECES_CHUNK.maxChunks && parts.every((p) => /[\p{L}\p{N}]/u.test(p))) return parts;
-  const g = graphemes(word);
-  const size = g.length <= PIECES_CHUNK.singleUpTo ? 1 : Math.max(PIECES_CHUNK.size, Math.ceil(g.length / PIECES_CHUNK.maxChunks));
-  const out: string[] = [];
-  for (let i = 0; i < g.length; i += size) out.push(g.slice(i, i + size).join(''));
-  return out;
+  return parts.length >= 2 && parts.length <= PIECES_MAX_PARTS && parts.every((p) => /[\p{L}\p{N}]/u.test(p)) ? parts : undefined;
+}
+
+/**
+ * Pieces of one token: cut at hyphens and apostrophes ("Envoie-le-moi" → Envoie / -le / -moi, "l'homme" → l' /
+ * homme); otherwise the token stays whole. Never letter fragments ("passaient" is not "pa ss ai en t"; addendum 3).
+ */
+export function wordParts(word: string): string[] {
+  return innerParts(word) ?? [word];
 }
 
 /**
@@ -107,15 +110,28 @@ function coverPieces(text: string, segs: readonly Pick<WordSegment, 'start' | 'e
 
 /**
  * Splits an answer into pieces. `tokenize` = the pack's word segmenter when it has one (LANGUAGE_PACK_SPEC §3.1);
- * otherwise words are taken only when the text has spaces. Fewer than two word pieces → grapheme chunks.
+ * otherwise words are taken only when the text has spaces. Fewer than two word pieces → hyphen/apostrophe parts, or
+ * the word stays whole (kind 'whole': one piece, so no pieces are offered).
  */
-export function splitAnswer(answer: string, tokenize?: (text: string) => WordSegment[]): { pieces: string[]; join: PiecesJoin } {
+export function splitAnswer(answer: string, tokenize?: (text: string) => WordSegment[]): { pieces: string[]; join: PiecesJoin; kind: PiecesKind } {
   const text = answer.trim();
   const spaced = /\s/.test(text);
   const segs = tokenize ? tokenize(text) : spaced ? tapSegments(text) : [];
   const words = coverPieces(text, segs, spaced);
-  if (words.length >= 2) return { pieces: words, join: spaced ? ' ' : '' };
-  return { pieces: text ? chunkWord(text.replace(/\s+/g, '')) : [], join: '' };
+  if (words.length >= 2) return { pieces: words, join: spaced ? ' ' : '', kind: 'words' };
+  const one = text.replace(/\s+/g, '');
+  if (!one) return { pieces: [], join: '', kind: 'whole' };
+  const parts = innerParts(one);
+  return parts ? { pieces: parts, join: '', kind: 'parts' } : { pieces: [one], join: '', kind: 'whole' };
+}
+
+/**
+ * ADR-0047 addenda 2 and 3: true only for real word pieces — two or more words, pack tokens, or hyphen/apostrophe
+ * parts. A single word the pack does not split stays typed in every language, whatever its length ("matcha",
+ * "passaient", "sometimes"): letter fragments look broken (learner checks 4 and 7 Dec 2026).
+ */
+export function piecesMeaningful(answer: string, tokenize?: (text: string) => WordSegment[]): boolean {
+  return splitAnswer(answer, tokenize).pieces.length >= 2;
 }
 
 /** 2 distractors for answers of ≤ 2 pieces, else 3 (ADR-0047 "2–3"). */
@@ -124,6 +140,8 @@ export function piecesDistractorCount(answerPieces: number): number {
 }
 
 const keyOf = (p: string) => p.normalize('NFC').toLowerCase().replace(/[\p{P}\s]/gu, '');
+/** A distractor piece without edge punctuation or symbols (« » ¿ , . …); hyphens and apostrophes of parts stay. */
+const cleanPiece = (p: string): string => p.replace(/^[^\p{L}\p{N}\p{M}'’-]+|[^\p{L}\p{N}\p{M}'’-]+$/gu, '');
 
 function shuffle<T>(xs: T[], rng: Rng): T[] {
   const a = [...xs];
@@ -145,7 +163,8 @@ export function buildPieces(i: { answer: string; tokenize?: (text: string) => Wo
   const taken = new Set(answer.map(keyOf));
   const candidates = (near: boolean) =>
     shuffle(
-      i.pool.filter((e) => !!e.near === near).flatMap((e) => (join === '' ? splitAnswer(e.text).pieces.flatMap((p) => chunkWord(p)) : splitAnswer(e.text, i.tokenize).pieces)),
+      // whole words / tokens / parts of other answers, never letter chunks; pieces without a letter or digit are dropped
+      i.pool.filter((e) => !!e.near === near).flatMap((e) => splitAnswer(e.text, i.tokenize).pieces.map(cleanPiece).filter((p) => /[\p{L}\p{N}]/u.test(p))),
       i.rng,
     );
   const distractors: string[] = [];
@@ -166,7 +185,7 @@ export function piecesFit(answer: string, tokenize?: (text: string) => WordSegme
   return splitAnswer(answer, tokenize).pieces.length <= PIECES_MAX_NEEDED;
 }
 
-/** The learner's built answer as one string (word pieces with single spaces, chunks without). */
+/** The learner's built answer as one string (word pieces with single spaces, tokens/parts without). */
 export function joinPieces(chosen: readonly string[], join: PiecesJoin): string {
   return chosen.join(join);
 }

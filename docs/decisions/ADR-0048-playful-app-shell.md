@@ -52,3 +52,39 @@ After a learner-perspective check the owner decided:
 5. Budgets hold: initial JS 148.7 / 150 KB gz (the credits text and the calendar screen moved out of the Today
    bundle), each world CSS 0.6 / 12 KB gz, every text pair ≥ 4.5:1 in every world, light and dark.
 
+## Addendum 2 — one current language, a strict design system, small comforts (owner feedback, 4 Dec 2026)
+Owner feedback: "the UI still looks too vibe coded … when I did Japanese it also had Library in Spanish … make it
+immersive and unified, and separate each language … focus on the little quality of life features."
+
+1. **One current language.** Root cause of the report: three independent mechanisms decided "the language" (Today's
+   own preference, a world flag set by whichever screen mounted last, and the address), and several lists mixed all
+   languages. Now `ProfileContext.currentLang` is the single source (core settings `currentLang`; the old `home`
+   setting seeds it). The tab bar, Today, Path, Practice, Library, Me, the reader and writing lists, the word inbox,
+   quests, culture, story and exam links read it and show that language only. The only switcher is the button in the
+   top bar of every tab (mascot avatar + the language's own name, no flags) → a sheet with the study languages.
+   An address that names another *study* language switches the whole app to it; a *trial* language never becomes
+   current (ADR-0029: it stays out of the plan) — it is opened from the sheet's "Just trying" list and only borrows
+   the world for its lesson. Each language remembers its last place among the tabs (core settings `langPlace`);
+   switching returns there, else stays on the same tab. The world change keeps the §4.5 transition, and is announced
+   only on a real change (never when the first lesson loads a world).
+   The engine is unchanged: plans, quests and plateau checks still see every study language; only what is *shown*
+   is filtered.
+2. **Design system** (`apps/web/src/ui/tokens/system.css`, `ui/components/{Screen,Sheet,Kit,LangSwitch}.tsx`):
+   spacing 0/4/8/12/16/24/32/40/48 px; five type steps 13/15/16/20/28 px (`--t-hero` 36 px for one displayed word
+   only); two screen shapes — a tab ("hub": top bar with the switcher, then a scene header with the world's sky,
+   pattern and the mascot as guide) and a sub-screen (Back + title); one card; one list row (icon · title · subtitle ·
+   value · chevron, ≥ 60 px); segmented control for 2–5 short choices (never wraps); every on/off choice is a switch;
+   bottom sheets for choices and confirmations; toasts for saved actions (with Undo where something can be undone);
+   skeletons instead of "Loading…"; form controls restyled once (no browser-default boxes); every control ≥ 44 px.
+   One primary action per screen; destructive actions sit behind a quiet link and a sheet. Still no hearts, streak
+   loss, red, overdue counts or XP (golden rule 11). Scene art is CSS only, own work (DESIGN_PROVENANCE.md).
+3. **Small comforts.** Enter checks and goes on, the answer field keeps focus; the answer row and the feedback panel
+   stay above the on-screen keyboard (`--kb` from `visualViewport`, in providers); Listen + slow replay (0.75×) sit in
+   the same place on every lesson card; tapping a word of a shown target-language sentence (new-item example,
+   feedback, immersion-floor lines — never while an answer is pending, golden rule 6) opens the reader's lookup;
+   a lesson ended early is offered again on Today the same day ("Continue", settings key `resume`); after "End for
+   now" or a finished lesson the phone's Back does not return into it; an "Offline" badge shows only while offline;
+   unknown addresses go to Today; credits are formatted text; the finish screen and Today count minutes the same way.
+4. **Not built:** "hide this item" with Undo — the app has no such action yet (only "Rest it for 7 days" on a
+   difficult item); Undo was added to "Stop studying" instead. Needs an owner decision before it is built.
+5. Budgets: initial JS stays ≤ 150 KB gz by loading Today's extras (quests, recap, language sheet) on demand.

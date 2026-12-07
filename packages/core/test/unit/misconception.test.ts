@@ -1,6 +1,6 @@
 // ALGORITHMS §26.4 misconception flag: re-ask position, unseen contexts for the next two reviews, error-bank row.
 import { describe, expect, it } from 'vitest';
-import { errorBankEntry, insertReask, needsUnseenContext, reaskOffset, rotateContext, seededRng } from '../../src';
+import { errorBankEntry, insertReask, needsUnseenContext, queueReask, reaskId, reaskOffset, rotateContext, seededRng } from '../../src';
 import type { ContentContextRow, ContextSeenRow, PlanItem, ReviewEvent } from '../../src';
 
 const ev = (over: Partial<ReviewEvent>): ReviewEvent => ({ id: over.id ?? 'e', profileId: 'p', lang: 'xx', ts: 1, dayKey: 'd', deviceId: 'x', kind: 'review', unitId: 'u', facet: 'W', taskType: 'seed-cloze', mode: 'screen', evidenceWeight: 1, masteryEligible: false, schedulerVersion: 'v', ...over });
@@ -57,5 +57,28 @@ describe('error bank (§26.4 (4))', () => {
     expect(errorBankEntry({ event: m, expected: 'y', kind: 'grammar', explanation: '', existing: [], id: 'i' })!.category).toBe('GR');
     expect(errorBankEntry({ event: m, expected: 'y', kind: 'lexeme', explanation: '', existing: [], id: 'i' })!.category).toBe('LX');
     expect(errorBankEntry({ event: { ...m, misconception: false, confidence: 'unsure' }, expected: 'y', kind: 'lexeme', explanation: '', existing: [], id: 'i' })).toBeUndefined();
+  });
+});
+
+describe('bounded re-asks (§9.4, §26.4 (2): one re-ask per item and session)', () => {
+  const r = (id: string): PlanItem => ({ kind: 'echo', id, line: { id, text: id }, seconds: 1 });
+  const tail: PlanItem[] = [{ kind: 'natural', id: 'nat', items: [], textFirst: true, seconds: 1, tokens: 0 }, { kind: 'culture', id: 'cul', item: { id: 'c', kind: 'x', text: '', gloss: {} }, seconds: 1 }];
+  it('builds one id per unit and facet', () => {
+    expect(reaskId('u1', 'W')).toBe('reask:u1|W');
+  });
+  it('queues the first re-ask 3–5 items later', () => {
+    const items = [r('o'), r('a'), r('b'), r('c'), r('d'), r('e'), ...tail];
+    expect(queueReask(items, 1, 3, r(reaskId('u', 'W'))).map((x) => x.id)).toEqual(['o', 'a', 'b', 'c', 'd', 'reask:u|W', 'e', 'nat', 'cul']);
+  });
+  it('never queues a second re-ask of the same item in the session (past or pending)', () => {
+    const items = [r('o'), r('a'), r('b'), r('c'), r('d'), r('reask:u|W'), r('e'), r('f'), r('g'), r('h'), ...tail];
+    expect(queueReask(items, 5, 3, r(reaskId('u', 'W')))).toBe(items);
+    expect(queueReask(items, 1, 3, r(reaskId('u', 'W')))).toBe(items);
+    expect(queueReask(items, 1, 3, r(reaskId('u', 'R'))).length).toBe(items.length + 1);
+  });
+  it('drops a re-ask that cannot come at least 3 items later (no back-to-back repeats)', () => {
+    const items = [r('o'), r('a'), r('b'), r('c'), ...tail];
+    expect(queueReask(items, 1, 3, r(reaskId('u', 'W')))).toBe(items);
+    expect(queueReask(items, 0, 3, r(reaskId('u', 'W'))).map((x) => x.id)).toEqual(['o', 'a', 'b', 'c', 'reask:u|W', 'nat', 'cul']);
   });
 });

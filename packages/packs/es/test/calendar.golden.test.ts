@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { eventDate } from '@lw/core';
 import { pack } from '../src';
 
-const at = (id: string, year: number) => eventDate(pack.calendar!.events.find((e) => e.id === id)!.rule, year, pack.calendar!.tables);
+const cal = await pack.calendar!.load();
+const at = (id: string, year: number) => eventDate(cal.events.find((e) => e.id === id)!.rule, year, cal.tables);
 
 describe('es calendar golden dates', () => {
   it.each([

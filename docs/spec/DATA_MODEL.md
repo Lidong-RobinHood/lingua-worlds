@@ -17,7 +17,7 @@ Curriculum record shapes are owned by `spec/curriculum/schema.ts`; this file sto
 | Append-only | `reviewLog` rows are immutable. Corrections are new events (`kind: 'void'` referencing `voidsEventId`). |
 | Content vs user | Tables prefixed `c_` hold read-only pack content and are replaced on pack upgrade. All other tables hold user data and are never touched by a pack upgrade except through the id map (§5.3). |
 | JSON columns | `json` holds the full source record; indexed fields are duplicated as top-level columns. |
-| Large binaries | Audio, recordings and episodes are NOT stored in IndexedDB rows. Pack audio → Cache Storage via `PackStore`; user recordings → Cache Storage under `user-rec/<uuid>` with a row in `recordings` holding metadata only. |
+| Large binaries | Audio, recordings and episodes are NOT stored in IndexedDB rows. Pack audio → Cache Storage via `PackStore`; user recordings → Cache Storage under `user-rec/<uuid>` with a row in `recordings` holding metadata only. **One exception (ADR-0056):** the optional voice note of a journal entry (`journalVoice`, at most `JOURNAL_VOICE` = 30 s / 600 KB) is stored as bytes in its row, because it must travel in the backup file. |
 
 TypeScript row types live in `packages/core/src/model/rows.ts` and are the single source for both Dexie and the backup Zod schemas.
 
@@ -214,6 +214,9 @@ db.version(1).stores({
 | `dialogueWaves` **[P]** | `profileId`, `textId`, `wave1At`, `wave2DueAt`, `wave2ExpiresAt`, `wave2DoneAt?`, `cueLang` | ALGORITHMS §24. |
 | `fsrsParams` **[P]** | `profileId`, `group` (`"<lang>:default"` or `"<lang>:<facet>"`), `w: number[]`, `trainedAt`, `nReviews` | v1 uses ts-fsrs defaults; on-phone optimisation is parked (ALGORITHMS §26.8). |
 | `challenges` | `id`, `profileId`, `scopeKey`, `ts`, `itemIds`, `score`, `passed`, `probationUntil?` | ALGORITHMS §26.2 (cooldown per scope). |
+| `stamps` | `id` (`stamp:<profileId>:<placeId>:<sessionId>`), `profileId`, `placeId` (pack place id), `sessionId`, `ts`, `dayKey` | ADR-0056 passport: "I was there". **Append-only**: one per finished session at a place, never rewritten, never removed (not by lapses or revoked mastery). Not evidence: no review event, card or mastery row is written with it. Lang DB v3. |
+| `journal` | `id` (`journal:<profileId>:<sessionId>`), `profileId`, `placeId`, `sessionId`, `ts`, `dayKey`, `line?` (the session's verified learner output), `lineFormat?: 'typed'\|'pieces'\|'echo'` (`echo` = copy-typed from the scene, used only when nothing was recalled or built; added without a new Dexie version, the field is not indexed), `minutes`, `recalled`, `fresh` | ADR-0056 journal page, written once with the stamp in one transaction. Lang DB v3. |
+| `journalVoice` | `entryId` (journal id), `profileId`, `mime`, `durMs`, `bytes`, `data?: ArrayBuffer`, `updatedAt`, `deletedAt?` | ADR-0056 optional voice note (learner opt-in per entry). Removing it keeps a row without `data` (`deletedAt`). In a backup file `data` is base64 text. Lang DB v3. |
 | `vocabTests` | `id`, `profileId`, `ts`, `hit`, `falseAlarm`, `corrected`, `discarded`, `estimate: {from, to}` | ALGORITHMS §26.7. |
 
 ---
@@ -295,6 +298,7 @@ Rules:
 | Version | Change | Status |
 |---|---|---|
 | lang v2 | Add `audits` index `[profileId+status]` (open audits of earlier weeks are closed on plan, ALGORITHMS §17). No row changes. | Done (M4) |
+| lang v3 | Add the user tables `stamps`, `journal`, `journalVoice` (ADR-0056 Journey shell). No existing row changes. | Done (ADR-0056, behind the review flag) |
 | later | Add `[profileId+lastReview]` index for plateau windows if profiling shows a need. | Planned |
 | later | Split `knowledge` per cluster if probing tables grow. | Planned |
 
@@ -318,7 +322,7 @@ Until the ES pilot, pack releases **only add or edit** units and never remove or
 // packages/core/src/backup/bundle.ts (Zod schema mirrors this)
 export interface BackupBundle {
   format: 'lingua-worlds-backup';
-  formatVersion: 1;
+  formatVersion: 2;                         // 2 since ADR-0056 (journal tables); version 1 files are still restored
   appVersion: string;                       // semver of apps/web
   createdAt: number;
   deviceId: string;
@@ -334,10 +338,10 @@ export interface BackupBundle {
 ```
 
 ### 6.2 Import and merge (pure function `core/backup/merge.ts`)
-1. Validate with Zod; reject unknown `format`; run `MigrationRegistry.upgrade(bundle)` for older `formatVersion`.
+1. Validate with Zod; reject unknown `format`; a `formatVersion` newer than the app's is refused with "made by a newer version"; run `MigrationRegistry.upgrade(bundle)` for older `formatVersion` (1 → 2: no shape change, version 2 only adds the optional `stamps`, `journal`, `journalVoice` language tables).
 2. Show a preview: profiles, languages, event counts, date range, "this device has newer data for …".
 3. Merge per table:
-   - `reviewLog`, `audits`, `inputLog`, `recordings` (metadata), `collectibles`, `hiddenItems`: **union by id**.
+   - `reviewLog`, `audits`, `inputLog`, `recordings` (metadata), `collectibles`, `hiddenItems`, `stamps`, `journal` (ADR-0056: a stamp or journal page that exists is never replaced): **union by id**.
    - All other user tables: **last-writer-wins by `updatedAt`**; tombstones (`deletedAt`) win if newer.
    - `minutesLedger`: recomputed from `sessions` + events after merge (never summed twice).
 4. After merge, `ReplayService.rebuild` recomputes `cards`, `mastery` and `learnerCells` from the merged log (conflict-free, W5 R2.3).
@@ -360,7 +364,7 @@ export interface BackupBundle {
 |---|---|---|---|
 | App | semver `MAJOR.MINOR.PATCH` | `apps/web/package.json`, shown in About | every deploy (CI tags) |
 | DB schemas | integer per DB | Dexie `db.version(n)`; `core.meta.schemaVersion` | any `stores()` change |
-| Backup format | integer `formatVersion` | bundle | breaking change in bundle shape |
+| Backup format | integer `formatVersion` (currently 2) | bundle | breaking change in bundle shape, or new tables an older app would reject (ADR-0056: 1 → 2) |
 | Pack | semver + `contentHash` (sha-256 of canonical content) | pack manifest, `c_meta`, `packsInstalled` | any content change; MAJOR when ids are removed/renamed (idMap required) |
 | Curriculum schema | semver from `schema.ts` header | `packages/curriculum-schema/package.json` | schema change (ADR required) |
 | Scheduler | `"ts-fsrs@<ver>:fsrs6:<paramsGroup>"` | every `ReviewEvent.schedulerVersion` | ts-fsrs upgrade or params change |

@@ -1,14 +1,16 @@
 // UI_SPEC §3.12 / §3.2: the Home culture strip (events in their window now, ALGORITHMS §21). Kept apart from the
 // calendar screen so the screen loads lazily and stays out of the Today bundle (UI_SPEC §10).
-import { activeEvents } from '@lw/core';
-import type { PackCalendarEvent, ProfileLangRow } from '@lw/core';
+import { activeEvents, resolveCalendarRegion } from '@lw/core';
+import type { PackCalendar, PackCalendarEvent, ProfileLangRow, ResolvedCalendarRegion } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { usePackCalendar } from './usePackCalendar';
 
-export function regionOf(row: ProfileLangRow | undefined, device: string | undefined): string | undefined {
-  return row?.calendarRegion ?? device;
+/** ADR-0057: the learner's remembered choice, else the pack's own region(s), else the device region. */
+export function regionOf(row: ProfileLangRow | undefined, cal: PackCalendar | undefined, device: string | undefined): ResolvedCalendarRegion {
+  return resolveCalendarRegion({ override: row?.calendarRegion, packRegions: cal?.homeRegions, device });
 }
 
 /** Home strip: "This week: Día de Reyes · …" for the study packs (UI_SPEC §3.2). */
@@ -16,15 +18,12 @@ export function CultureStrip() {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
-  const { langs } = useProfile();
+  const { langs, currentLang } = useProfile();
   const today = s.clock.localDayKey(s.clock.now());
-  const items = langs
-    .filter((l) => l.enabled && l.role === 'study')
-    .flatMap((l) => {
-      const pack = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack;
-      if (!pack?.calendar) return [];
-      return activeEvents(pack.calendar.events, today, regionOf(l, s.deviceRegion()), pack.calendar.tables).map((a) => ({ a, lang: l.lang, bcp47: pack.manifest.bcp47 }));
-    })
+  const row = langs.find((l) => l.enabled && l.role === 'study' && l.lang === currentLang);
+  const pack = row ? s.packs.find((p) => p.pack.manifest.lang === row.lang)?.pack : undefined;
+  const cal = usePackCalendar(pack);
+  const items = (row && pack && cal ? activeEvents(cal.events, today, regionOf(row, cal, s.deviceRegion()).regions, cal.tables).map((a) => ({ a, lang: row.lang, bcp47: pack.manifest.bcp47 })) : [])
     .slice(0, 4);
   if (!items.length) return null;
   return (

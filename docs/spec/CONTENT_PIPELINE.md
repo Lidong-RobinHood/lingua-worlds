@@ -31,6 +31,7 @@ Generic by design (ADR-0021): every stage is parameterised by pack id; per-langu
 | S5 culture | `pnpm content:gen <id> culture [--lite]` | capsules (`claims[]`), pragmatics scenes, proverbs, word-beauty items. `--lite` (M3): proverbs and capsules ≤ 60 s only, each through the fact-check and Q15, so `check:packs … full` has ≥ 30 culture touches before M6 | `capsule.md`, `pragmatics.md`, `proverb.md` |
 | S6 calendar | `pnpm content:calendar <id>` | events with date rules; computed dates table to 2040 | (no LLM for dates; LLM only drafts descriptions → S5 QC) |
 | S7 memory aids | `pnpm content:gen <id> hooks` | 3 mnemonic candidates per `hardClasses` unit; chants for closed sets | `hooks.md` |
+| S7b memory hooks, themes, media corner (ADR-0053 Proposed) | `pnpm content:hooks <id>` | `generated/<id>/hooks.json` (1–2 hooks per seed unit in en/de/zh, session themes, media tips) → schema + QC (units and floor ids resolve, ≤ 2 per unit, ≤ 300 characters, no links, no quotation longer than a short title) → `content/hooks/{hooks,themes}.json` + `PROVENANCE.md` | `hooks@1` |
 | S8 PD retellings | `pnpm content:pd <id> <workId>` | segmented original + graded retelling + glosses | `retelling.md` |
 | S9 transfer maps | `pnpm content:transfer <target> <source>` | cognate/false-friend/grammar/phonology candidates | `transfer.md` |
 | S10 episodes | `pnpm content:episodes <id>` | drill scripts (cue/answer pairs), natural-speed moments, culture chapters, openers/closers | `episode.md` |
@@ -67,6 +68,7 @@ Output schema (Zod, abridged): `{ unitId, contexts: { text, register, situation,
 ## 3. Japanese tokenisation and readings (generic stage, pack capability `tokeniser.build`)
 
 - `py/tokenise.py` (fugashi + UniDic full, BSD-3; run via `uv run`) produces `Token[]` per sentence: surface, lemma, reading (katakana→hiragana), POS, `aType`/`aConType` accent; furigana alignment kanji-by-kanji (kuroshiro-style) written as ruby segments.
+- As built (ADR-0051, ADR-0052): `uv run tools/content-pipeline/py/tokenise_ja.py ja` writes `content/lookup/tokens.json` as `[surface, lemma?, lemmaReading?, surfaceReading?, parts?]` per word (`parts` = `piece/base/form|…`), with a short pinned list of everyday readings; furigana alignment happens in the pack at run time. `pnpm content:glossary <pack>` then writes `glossary.json` (meaning, part of speech, level, example ids) and, for packs with tokens, `script.json` (per character: readings and example words from the tokens; no meanings) and prints coverage and sizes.
 - Packs without a build-time tokeniser skip this stage; FR/ES use their TS segmenters (`packages/packs/<id>/src/capabilities/segment.ts`) in the same stage slot, so the stage itself is generic.
 - If the curriculum gives an explicit reading (jukujikun, names), the tokeniser output is compared; mismatches go to `needs_review`. Any LLM-produced reading is discarded.
 

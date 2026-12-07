@@ -3,7 +3,7 @@
 // from retrievals; with the setting off no pieces are offered. axe on the pieces screen.
 import AxeBuilder from '@axe-core/playwright';
 import { devices, expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, runSession, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, pickPlace, recalledCount, runSession, typeAnswer } from './helpers';
 
 const LANG = 'es';
 
@@ -29,7 +29,7 @@ async function toRecall(page: Page): Promise<void> {
       continue;
     }
     if (await page.getByTestId('floor-echo').isVisible()) {
-      await page.getByLabel('Type this line').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
+      await page.getByTestId('floor-echo').locator('input').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       continue;
     }
@@ -160,7 +160,9 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
 
   // 3) finish: the pieces answer is counted apart, never as a retrieval
   const r = await runSession(page, LANG);
-  await expect(page.getByText(new RegExp(`^${r.items + 1 + typedSkips} retrievals`))).toBeVisible();
+  // "recalled" counts typed answers checked right (UI_SPEC §3.3); the pieces answer is never one of them
+  expect(r.items + 1 + typedSkips).toBeGreaterThanOrEqual(await recalledCount(page, LANG));
+  await expect(page.getByText(new RegExp(`^${await recalledCount(page, LANG)} recalled`))).toBeVisible();
   await expect(page.getByTestId('end-pieces')).toContainText('1 built from pieces');
   await page.getByRole('button', { name: 'Done' }).click();
 

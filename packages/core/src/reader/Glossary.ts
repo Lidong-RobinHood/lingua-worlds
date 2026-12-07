@@ -6,8 +6,12 @@ import { tapSegments } from '../session/FirstEncounter';
 import type { ReaderText } from './ReaderText';
 
 export interface GlossaryIndex {
+  /** ADR-0052: ids of the example sentences of an entry. */
+  examples(e: PackGlossaryEntry): string[];
   /** Entries for the first key that has any: listed form, then headword. `reading` narrows repeated headwords. */
   find(keys: readonly (string | undefined)[], reading?: string): PackGlossaryEntry[];
+  /** ADR-0052 addendum 2: credit line of the dictionary behind the entries' `s` senses. */
+  credit?: string;
 }
 
 /** Apostrophe variants count as one character (typed `'` vs typographic `’`). */
@@ -29,6 +33,8 @@ export function indexGlossary(g: PackGlossary, fold: (s: string) => string): Glo
     return same.length ? same : list;
   };
   return {
+    ...(g.credit ? { credit: g.credit } : {}),
+    examples: (e) => (e.e ?? []).map((i) => g.ex?.[i]).filter((x): x is string => !!x),
     find(keys, reading) {
       for (const raw of keys) {
         if (!raw) continue;
@@ -41,14 +47,28 @@ export function indexGlossary(g: PackGlossary, fold: (s: string) => string): Glo
   };
 }
 
+/**
+ * ADR-0052 addendum: key of a text for finding its build-time tokens without an id — its letters only (punctuation,
+ * symbols and spaces are not tap words, so the tokens of a text spell exactly this). The leading NUL keeps the key
+ * apart from every text id.
+ */
+const textKey = (s: string) => `\u0000${s.replace(/[\p{P}\p{S}\s]/gu, '')}`;
+
+/** The pack's tokens by text id, plus the same lists under each text's own key (lesson lines carry no stable id). */
+export function withTextKeys(tokens: Readonly<Record<string, PreToken[]>>): Record<string, PreToken[]> {
+  const out: Record<string, PreToken[]> = { ...tokens };
+  for (const toks of Object.values(tokens)) out[textKey(toks.map((t) => t[0]).join(''))] ??= toks;
+  return out;
+}
+
 /** Segments of one span from its build-time tokens, or undefined when a token is not found in order (stale data). */
 function fromTokens(text: string, from: number, to: number, toks: readonly PreToken[]): WordSegment[] | undefined {
   const out: WordSegment[] = [];
   let pos = from;
-  for (const [surface, lemma, reading] of toks) {
+  for (const [surface, lemma, reading, surfaceReading, parts] of toks) {
     const at = text.indexOf(surface, pos);
     if (!surface || at < 0 || at + surface.length > to) return undefined;
-    out.push({ text: surface, start: at, end: at + surface.length, ...(lemma ? { lemma } : {}), ...(reading ? { reading } : {}) });
+    out.push({ text: surface, start: at, end: at + surface.length, ...(lemma ? { lemma } : {}), ...(reading ? { reading } : {}), ...(surfaceReading ? { surfaceReading } : {}), ...(parts ? { parts } : {}) });
     pos = at + surface.length;
   }
   return out;
@@ -60,15 +80,20 @@ function fromTokens(text: string, from: number, to: number, toks: readonly PreTo
  */
 export function readerSegments(text: Pick<ReaderText, 'id' | 'text' | 'sentences'>, tokens: Readonly<Record<string, readonly PreToken[]>> | undefined, segment: (s: string) => WordSegment[]): WordSegment[] {
   const span = (id: string, from: number, to: number): WordSegment[] => {
-    const toks = tokens?.[id];
-    const viaTokens = toks ? fromTokens(text.text, from, to, toks) : undefined;
-    if (viaTokens) return viaTokens;
+    for (const toks of tokens ? [tokens[id], tokens[textKey(text.text.slice(from, to))]] : []) {
+      const viaTokens = toks ? fromTokens(text.text, from, to, toks) : undefined;
+      if (viaTokens) return viaTokens;
+    }
     return segment(text.text.slice(from, to)).map((s) => ({ ...s, start: s.start + from, end: s.end + from }));
   };
   if (text.sentences?.length) return text.sentences.flatMap((se) => span(se.id, se.start, se.end));
   return span(text.id, 0, text.text.length);
 }
 
-/** Tap segments of a reader text for a pack: its build-time tokens where it has them, else its segmenter (ADR-0051). */
+/**
+ * Tap segments of a reader text for a pack: its build-time tokens where it has them, else its segmenter (ADR-0051).
+ * A pack that segments by build-time tokens never falls back to the generic per-character split: a text without
+ * tokens then has no tap words at all (shown as plain text) rather than meaningless one-character taps.
+ */
 export const readerSegmentsOf = (pack: LanguagePack, text: Pick<ReaderText, 'id' | 'text' | 'sentences'>, tokens?: Readonly<Record<string, readonly PreToken[]>>): WordSegment[] =>
-  readerSegments(text, tokens, (s) => pack.text.segmentWords?.(s) ?? tapSegments(s));
+  readerSegments(text, tokens, (s) => pack.text.segmentWords?.(s) ?? (pack.tokens ? [] : tapSegments(s)));

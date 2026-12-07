@@ -2,10 +2,10 @@
 // (Beaujolais = third Thursday of November; fête des Pères = third Sunday of June) and Easter offsets
 // (Easter 2026 = 5 Apr, 2027 = 28 Mar). Also: every event complete and visibly unreviewed.
 import { describe, expect, it } from 'vitest';
-import { activeEvents, eventDate } from '@lw/core';
+import { activeEvents, eventDate, resolveCalendarRegion, upcomingEvents } from '@lw/core';
 import { pack } from '../src';
 
-const cal = pack.calendar!;
+const cal = await pack.calendar!.load();
 const at = (id: string, year: number) => eventDate(cal.events.find((e) => e.id === id)!.rule, year, cal.tables);
 
 describe('fr calendar golden dates', () => {
@@ -35,5 +35,21 @@ describe('fr calendar golden dates', () => {
     expect(activeEvents(cal.events, '2027-01-28', 'FR', cal.tables).map((a) => a.event.id)).toContain('fr.cal.chandeleur');
     expect(cal.events.length).toBeGreaterThanOrEqual(10);
     for (const e of cal.events) expect(e.name && e.regionScope.length && e.review === 'unreviewed' && Object.keys(e.note).length === 3).toBeTruthy();
+  });
+});
+
+describe('default region (ADR-0057): the pack\'s own region, not the device', () => {
+  it('declares its own region(s) and, on a US or DE device with no manual choice, the calendar is not empty', () => {
+    expect(cal.homeRegions).toEqual(['FR']);
+    for (const device of ['US', 'DE', undefined]) {
+      const r = resolveCalendarRegion({ override: undefined, packRegions: cal.homeRegions, device });
+      expect(r.source).toBe('pack');
+      const next = upcomingEvents(cal.events, '2026-12-07', r.regions, cal.tables).map((a) => a.event.id);
+      expect(next).toContain('fr.cal.noel');
+    }
+  });
+  it('every own region has events; a manual choice still wins', () => {
+    for (const h of cal.homeRegions) expect(cal.events.some((e) => e.regionScope.includes(h))).toBe(true);
+    expect(resolveCalendarRegion({ override: 'US', packRegions: cal.homeRegions, device: 'DE' })).toEqual({ regions: ['US'], source: 'manual' });
   });
 });

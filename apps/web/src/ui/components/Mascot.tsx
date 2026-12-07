@@ -30,13 +30,19 @@ export function MascotSlot({ expression = 'neutral', size = 56, reaction = 'idle
   );
 }
 
-export function MascotLine({ event, size = 56, reaction }: { event: MascotEvent; size?: 56 | 120; reaction?: MascotReaction }) {
+export function MascotLine({ event, size = 56, reaction, bare }: { event: MascotEvent; size?: 56 | 120; reaction?: MascotReaction; /** the line only (the scene header draws the mascot itself) */ bare?: boolean }) {
   const w = useWorld();
   const { lang } = useI18n();
   const s = useServices();
   const [draw] = useState(() => s.rng.next());
   const line = w.def ? pickMascotLine(w.def.copy, event, lang, FALLBACK_UI_LANG, draw) : undefined;
   if (!line) return null;
+  if (bare)
+    return (
+      <p className="scene-line" data-testid="mascot-line" data-event={event}>
+        {line}
+      </p>
+    );
   return (
     <div className="mascot-row" data-testid="mascot-line" data-event={event}>
       <MascotSlot expression={EVENT_EXPRESSION[event]} size={size} {...(reaction ? { reaction } : {})} />

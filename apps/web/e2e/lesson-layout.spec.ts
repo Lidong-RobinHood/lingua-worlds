@@ -1,0 +1,155 @@
+// Learner check S5 (UI_SPEC §3.3): the main button of a lesson screen is always on screen — Next after a miss with a
+// memory hook, Check under word pieces, and both question and Check with a short viewport (keyboard open). ES pack.
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { correctAnswer, ensureTyping, onboard, pickPlace } from './helpers';
+
+const LANG = 'es';
+
+/** Fully inside the viewport, without any scrolling by the test (Playwright's own click would scroll it in). */
+async function onScreen(page: Page, el: Locator, what: string): Promise<void> {
+  await expect(el, what).toBeVisible();
+  await expect
+    .poll(
+      async () => {
+        const b = await el.boundingBox();
+        const v = page.viewportSize()!;
+        return !!b && b.y >= 0 && b.y + b.height <= v.height + 0.5 && b.x >= 0 && b.x + b.width <= v.width + 0.5;
+      },
+      { message: `${what} is inside the viewport` },
+    )
+    .toBe(true);
+}
+
+/** Walks through floor cards, pretests, intros and notice items until a recall card shows. */
+async function toRecall(page: Page): Promise<void> {
+  for (let guard = 0; guard < 120; guard++) {
+    if (await page.getByTestId('recall').isVisible()) return;
+    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) throw new Error('lesson ended');
+    if (await page.getByTestId('pretest').isVisible()) {
+      await page.getByRole('button', { name: "I don't know" }).click();
+      await page.getByTestId('pretest').waitFor({ state: 'detached' });
+      continue;
+    }
+    const notice = page.getByTestId('notice');
+    if (await notice.isVisible()) {
+      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) await notice.getByRole('button', { name: 'Continue' }).click();
+      else if ((await notice.locator('button.seg').count()) > 0) await notice.locator('button.seg').first().click();
+      await page.waitForTimeout(100);
+      continue;
+    }
+    const echo = page.getByTestId('floor-echo');
+    if (await echo.isVisible()) {
+      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await onScreen(page, page.getByRole('button', { name: 'Check', exact: true }), 'echo Check');
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
+      continue;
+    }
+    for (const name of ['Got it', 'Continue', 'Next']) {
+      const b = page.getByRole('button', { name, exact: true });
+      if (await b.isVisible()) {
+        // every big button of the lesson (new-item card, floor cards, notice) is reachable without scrolling
+        await onScreen(page, b, name);
+        await b.click();
+        break;
+      }
+    }
+    await page.waitForTimeout(100);
+  }
+  throw new Error('no recall card reached');
+}
+
+async function start(page: Page, minutes: string) {
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
+  await pickPlace(page, 'desk');
+  await page.getByRole('button', { name: minutes, exact: true }).click();
+  await page.getByRole('button', { name: /Start/ }).click();
+}
+
+test('after Check on a miss with a memory hook, Next is on screen and the panel content scrolls', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 412, height: 700 });
+  await start(page, '15 min');
+  let withHook = 0;
+  for (let k = 0; k < 14 && withHook === 0; k++) {
+    await toRecall(page);
+    await ensureTyping(page);
+    await page.getByLabel('Your answer').fill('zzz');
+    await page.getByRole('button', { name: 'Check · not sure' }).click();
+    const fb = page.getByTestId('feedback');
+    await fb.waitFor();
+    if (await page.getByTestId('rescue').isVisible()) await page.getByRole('button', { name: 'Not now' }).click();
+    const next = fb.getByRole('button', { name: 'Next', exact: true });
+    // every miss: the verdict and Next are on screen, pinned to the bottom edge; nothing was scrolled by the test
+    await onScreen(page, next, 'Next');
+    await onScreen(page, fb.locator('.fb-head'), 'verdict');
+    await expect.poll(async () => fb.evaluate((el) => Math.round(window.innerHeight - el.getBoundingClientRect().bottom))).toBe(0);
+    if (await fb.getByTestId('hook-notes').count()) {
+      withHook++;
+      // the hook is reachable by scrolling the panel's content; Next does not move
+      const before = (await next.boundingBox())!.y;
+      await fb.getByTestId('hook-notes').scrollIntoViewIfNeeded();
+      await onScreen(page, next, 'Next after scrolling the panel');
+      expect(Math.abs((await next.boundingBox())!.y - before)).toBeLessThanOrEqual(1);
+    }
+    await next.click();
+    await fb.waitFor({ state: 'detached' });
+  }
+  expect(withHook).toBeGreaterThan(0);
+});
+
+test('with word pieces, Check is on screen', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 412, height: 640 });
+  await start(page, '15 min');
+  for (let guard = 0; guard < 14; guard++) {
+    await toRecall(page);
+    await page.locator('#answer, [data-testid="pieces"]').first().waitFor();
+    if (await page.getByTestId('pieces').isVisible()) {
+      const check = page.getByTestId('pieces-check').getByRole('button', { name: 'Check · sure' });
+      await onScreen(page, check, 'Check with pieces');
+      // also after a few pieces are placed
+      await page.getByTestId('pieces-bank').getByRole('button').first().click();
+      await onScreen(page, check, 'Check with a piece placed');
+      await expect(check).toBeEnabled();
+      // no letter fragments: a one-word answer never gets pieces; only words or hyphen/apostrophe parts (ADR-0047 addendum 3)
+      const answer = await correctAnswer(page, LANG);
+      expect(answer.trim()).toMatch(/[\s'’-]/);
+      return;
+    }
+    await page.getByLabel('Your answer').fill(await correctAnswer(page, LANG));
+    await page.getByRole('button', { name: 'Check · sure' }).click();
+    await page.getByTestId('feedback').waitFor();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+  }
+  throw new Error('no item with pieces');
+});
+
+test('viewport height 500 (keyboard open): question, answer field and Check stay on screen', async ({ page }) => {
+  test.setTimeout(240_000);
+  await start(page, '5 min');
+  await page.setViewportSize({ width: 412, height: 500 });
+  await toRecall(page);
+  await ensureTyping(page);
+  const question = page.getByTestId('recall').locator('.prompt-card');
+  const check = page.getByRole('button', { name: 'Check · sure' });
+  await page.getByLabel('Your answer').fill('zzz');
+  await onScreen(page, question, 'question');
+  await onScreen(page, page.locator('#answer'), 'answer field');
+  await onScreen(page, check, 'Check');
+  // scrolling the page does not take the question or the Check button away
+  // mouse.wheel is not supported in mobile WebKit (CI iPhone profile): scroll every scrollable box directly instead
+  await page.evaluate(() => {
+    window.scrollBy(0, 600);
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>('*'))) if (el.scrollHeight > el.clientHeight + 1) el.scrollTop += 600;
+  });
+  await page.waitForTimeout(200);
+  await onScreen(page, question, 'question after scrolling');
+  await onScreen(page, check, 'Check after scrolling');
+  expect((await question.boundingBox())!.y + (await question.boundingBox())!.height).toBeLessThanOrEqual((await page.locator('#answer').boundingBox())!.y);
+  await check.click();
+  const fb = page.getByTestId('feedback');
+  await fb.waitFor();
+  if (await page.getByTestId('rescue').isVisible()) await page.getByRole('button', { name: 'Not now' }).click();
+  await onScreen(page, fb.getByRole('button', { name: 'Next', exact: true }), 'Next');
+  await onScreen(page, fb.locator('.fb-head'), 'verdict');
+});

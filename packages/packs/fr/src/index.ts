@@ -1,7 +1,6 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack, PackLibrary, PackCalendar, PackFun } from '@lw/core';
-import type { PackGlossary, PackPdText } from '@lw/core';
-import calendarData from '../content/culture/calendar.json';
+import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney } from '@lw/core';
+import type { PackGlossary, PackHook, PackPdText, PackThemes } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
@@ -19,10 +18,14 @@ export const pack: LanguagePack = {
   // LANGUAGE_PACK_SPEC §3.16 world: progress metaphor, collectibles and quest templates (AI-drafted, unreviewed)
   fun: funData as PackFun,
   // LANGUAGE_PACK_SPEC §3.15 seasonal calendar: fixed, nth-weekday and Easter-based rules only (AI-drafted, unreviewed)
-  calendar: calendarData as PackCalendar,
+  calendar: { load: async () => (await import('../content/culture/calendar.json')).default as PackCalendar },
+  // ADR-0056 Journey shell: rail, colours, guide and places (LANGUAGE_PACK_SPEC §3.17d), loaded on demand
+  journey: { load: async () => (await import('../content/journey/journey.json')).default as PackJourney },
   // M3: §3.16 world (UI_SPEC §4)
   world,
   check: makeChecker(normalise),
+  // §3.2 word-sheet details: gender and article, plural, verb tense and person (ADR-0052 Proposed)
+  details: { load: async () => (await import('./capabilities/details')).details },
   // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
   library: {
     load: async () => {
@@ -35,6 +38,9 @@ export const pack: LanguagePack = {
   pdTexts: { sentenceSeparator: ' ', load: async () => (await import('../content/pd/retellings.json')).default as PackPdText[] },
   // ADR-0051 (Proposed): reader tap-lookup glossary (curriculum lexicon + AI-drafted glosses of the reader texts), on demand
   glossary: { load: async () => (await import('../content/lookup/glossary.json')).default as PackGlossary },
+  // §3.17c memory hooks, session themes and media-corner tips (ADR-0053 Proposed): AI-drafted, own words, on demand
+  hooks: { load: async () => (await import('../content/hooks/hooks.json')).default as PackHook[] },
+  themes: { load: async () => (await import('../content/hooks/themes.json')).default as PackThemes },
 };
 
 /** Seed content loaders (bundled with the app in M1; BundledPackStore). */

@@ -59,7 +59,7 @@ for (const c of CASES) {
     await word.click();
     const sheet = page.getByTestId('lookup');
     await expect(sheet).toBeVisible();
-    await expect(sheet).not.toHaveAttribute('data-via', 'none');
+    await expect(sheet.getByTestId('word-sheet')).not.toHaveAttribute('data-via', 'none');
     await expect(sheet.getByTestId('lookup-gloss').first()).toHaveText(c.tap.gloss);
     if (c.tap.reading) await expect(sheet.getByText(`Reading: ${c.tap.reading}`)).toBeVisible();
     await axe(page);

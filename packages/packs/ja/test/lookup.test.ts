@@ -7,8 +7,9 @@ import { alwaysKnown } from '../src/capabilities/lookup';
 import { pack } from '../src';
 
 describe('ja closed class', () => {
-  it.each(['は', 'が', 'を', 'から', 'です'])('%s is always known', (w) => expect(alwaysKnown(w)).toBe(true));
-  it.each(['納期', '発'])('%s is not', (w) => expect(alwaysKnown(w)).toBe(false));
+  it.each(['は', 'が', 'を', 'から', 'です', 'よ', 'って', 'けど', 'たら'])('%s is always known', (w) => expect(alwaysKnown(w)).toBe(true));
+  // particles that are study targets at higher levels are not closed class
+  it.each(['納期', '発', 'ばかり', 'さえ', 'ほど'])('%s is not', (w) => expect(alwaysKnown(w)).toBe(false));
 });
 
 describe('ja tap-lookup over the seed lexicon', () => {
@@ -20,5 +21,8 @@ describe('ja tap-lookup over the seed lexicon', () => {
     expect(hit).toMatchObject({ surface: '納期', via: 'unit' });
     expect(hit.entries[0]!.reading).toBeTruthy();
   });
-  it('declares no reading aids until build-time tokens exist (no invented furigana)', () => expect(pack.readingAids).toBeUndefined());
+  it('reading aids come from build-time tokens only (ADR-0052): a word without a token reading gets none', () => {
+    expect(pack.readingAids?.defaultMode).toBe('auto-known');
+    expect(pack.readingAids?.annotate({ text: '納期' })).toBeUndefined();
+  });
 });

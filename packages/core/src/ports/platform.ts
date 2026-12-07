@@ -66,8 +66,20 @@ export interface LocaleRegion {
   hemisphere(): 'N' | 'S';
 }
 
+/** Why the microphone could not start: the learner (or the system) refused, there is none, or it is busy. */
+export type RecorderErrorCode = 'denied' | 'no-device' | 'busy' | 'unsupported' | 'unknown';
+export class RecorderError extends Error {
+  constructor(
+    public readonly code: RecorderErrorCode,
+    msg?: string,
+  ) {
+    super(msg ?? code);
+  }
+}
+
 export interface Recorder {
-  start(opts?: { maxMs?: number }): Promise<void>;
+  /** `onLevel` reports the input level (0–1) a few times a second while recording (live meter). Throws RecorderError. */
+  start(opts?: { maxMs?: number; onLevel?(level: number): void }): Promise<void>;
   stop(): Promise<BlobLike>;
   isAvailable(): Promise<boolean>;
 }
@@ -116,6 +128,8 @@ export interface ClipPlayer {
   play(lang: string, clipHash: string, opts?: PlayOpts): Promise<boolean>;
   /** Plays a local recording (shadowing self-compare); absent where the platform cannot. Nothing is stored. */
   playBlob?(blob: BlobLike, opts?: PlayOpts): Promise<boolean>;
+  /** Plays stored audio bytes (the journal's voice note, ADR-0056); absent where the platform cannot. */
+  playBytes?(data: ArrayBuffer, mime: string, opts?: PlayOpts): Promise<boolean>;
   stop(): void;
   /** Playable URL of a bundled clip (the episode playlist uses it). */
   url(lang: string, clipHash: string): string | undefined;

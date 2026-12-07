@@ -8,6 +8,7 @@
   --c-bg: #fbf7ef; --c-surface: #ffffff; --c-surface-2: #f2ece0; --c-text: #1f2a30; --c-text-muted: #55636b;
   --c-primary: #264653; --c-on-primary: #ffffff; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
   --c-ok: #2a6f4f; --c-retry: #8a5a1c; --c-line: #d9d0c0; --c-focus: #1d6fa5; --c-ornament: #e9c46a; --c-ornament-2: #2a9d8f;
+  --c-ok-soft: #e1ebe6; --c-retry-soft: #f9f0d8; --c-primary-soft: #e5e9ea;
   --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px; --bw: 1px;
   --e-1: 0 3px 0 var(--c-line-edge); --e-2: 0 5px 0 var(--c-line-edge);
   --e-3: 0 -2px 0 var(--c-line-edge), 0 12px 28px rgb(0 0 0 / 16%);
@@ -16,11 +17,13 @@
   --font-display: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Arial Rounded MT Bold', system-ui, sans-serif;
   --font-script: var(--font-display);
   --lh-text: 1.6; --lh-heading: 1.2; --fs-body-min: 16px; --fs-reading: 1.25rem; --text-scale: 1;
-  --t-xs: calc(0.8rem * var(--text-scale)); --t-sm: calc(0.9rem * var(--text-scale)); --t-md: calc(1rem * var(--text-scale));
-  --t-lg: calc(1.25rem * var(--text-scale)); --t-xl: calc(1.75rem * var(--text-scale)); --t-hero: calc(2.4rem * var(--text-scale));
+  /* five type steps (ADR-0048 addendum 2): 13 / 15 / 16 / 20 / 28 px; --t-hero is the one display size for a single TL word */
+  --t-xs: calc(0.8125rem * var(--text-scale)); --t-sm: calc(0.9375rem * var(--text-scale)); --t-md: calc(1rem * var(--text-scale));
+  --t-lg: calc(1.25rem * var(--text-scale)); --t-xl: calc(1.75rem * var(--text-scale)); --t-hero: calc(2.25rem * var(--text-scale));
   --ease-world: cubic-bezier(0.34, 1.4, 0.64, 1); --motion-energy: 1;
   --d-instant: 80ms; --d-fast: 140ms; --d-base: 240ms; --d-slow: 420ms; --d-reward: 900ms;
-  --s-0: 0; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 40px;
+  /* 8-pt spacing scale with 4-pt half steps (ADR-0048 addendum 2) */
+  --s-0: 0; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px; --s-8: 48px;
   --frame-style: solid; --reward-style: sticker; --pattern-bg: none; --pattern-opacity: 0;
   --z-base: 0; --z-sticky: 10; --z-sheet: 20; --z-toast: 30; --z-modal: 40;
   /* ADR-0048 playful shell */
@@ -29,9 +32,8 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --c-primary-edge: color-mix(in srgb, var(--c-primary) 72%, #000);
   --c-line-edge: color-mix(in srgb, var(--c-line) 78%, var(--c-text) 22%);
-  --c-ok-soft: color-mix(in srgb, var(--c-ok) 14%, var(--c-surface));
-  --c-retry-soft: color-mix(in srgb, var(--c-accent) 26%, var(--c-surface));
-  --c-primary-soft: color-mix(in srgb, var(--c-primary) 12%, var(--c-surface));
+  /* the soft tints (--c-ok-soft, --c-retry-soft, --c-primary-soft) are SOLID colours set with each colour set: text sits
+     on them, and a computed mix is not the same in every browser engine (known-pitfalls, WebKit contrast) */
   --tabbar-h: 64px; --appbar-h: 52px;
   color-scheme: light;
 }
@@ -40,6 +42,7 @@
   --c-bg: #141a1e; --c-surface: #1d252a; --c-surface-2: #253037; --c-text: #eef2f3; --c-text-muted: #a9b6bc;
   --c-primary: #8ecae6; --c-on-primary: #10202a; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
   --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6; --c-ornament: #b8953f; --c-ornament-2: #5fb3a8;
+  --c-ok-soft: #2d413e; --c-retry-soft: #424236; --c-primary-soft: #2b3941;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -47,12 +50,12 @@
     --c-bg: #141a1e; --c-surface: #1d252a; --c-surface-2: #253037; --c-text: #eef2f3; --c-text-muted: #a9b6bc;
     --c-primary: #8ecae6; --c-on-primary: #10202a; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
     --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6; --c-ornament: #b8953f; --c-ornament-2: #5fb3a8;
+    --c-ok-soft: #2d413e; --c-retry-soft: #424236; --c-primary-soft: #2b3941;
     color-scheme: dark;
   }
 }
-/* dark: edges go darker than the surface, soft tints stay dim */
-:root[data-mode='dark'] { --c-line-edge: color-mix(in srgb, var(--c-line) 55%, #000); --c-primary-edge: color-mix(in srgb, var(--c-primary) 55%, #000);
-  --c-ok-soft: color-mix(in srgb, var(--c-ok) 16%, var(--c-surface)); --c-retry-soft: color-mix(in srgb, var(--c-accent) 18%, var(--c-surface)); }
+/* dark: edges go darker than the surface */
+:root[data-mode='dark'] { --c-line-edge: color-mix(in srgb, var(--c-line) 55%, #000); --c-primary-edge: color-mix(in srgb, var(--c-primary) 55%, #000); }
 @media (prefers-reduced-motion: reduce) { :root { --d-fast: 0ms; --d-base: 0ms; --d-slow: 0ms; --d-reward: 0ms; } }
 
 /* ---------- native-app feel: full height, safe areas, no browser chrome behaviour ---------- */
@@ -125,7 +128,7 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 /* ---------- app bar (every screen) and screen entry motion ---------- */
 .appbar { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: var(--appbar-h);
   margin: 0 calc(-1 * var(--s-4)); padding: calc(var(--s-1) + env(safe-area-inset-top, 0px) * 0) var(--s-3) var(--s-1);
-  background: color-mix(in srgb, var(--c-bg) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); }
+  background: var(--c-bg); }
 .appbar-actions { display: flex; gap: var(--s-1); align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 .backbtn { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 var(--s-3) 0 var(--s-1); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--c-primary); font: inherit; font-weight: var(--fw-bold); cursor: pointer; }
 .backbtn:active { background: var(--c-primary-soft); }
@@ -158,7 +161,7 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .stack > .sheet-panel, .stack > .fb-panel { margin: 0 auto; }
 .sheet-panel:focus { outline: none; }
 .sheet-panel:focus-visible { outline: 3px solid var(--c-focus); outline-offset: -3px; }
-.sheet-head { position: relative; flex: none; min-height: 52px; padding: var(--s-3) var(--s-5) 0; }
+.sheet-head { position: relative; flex: none; min-height: 52px; padding: var(--s-3) var(--s-5) 0; touch-action: none; }
 .sheet-close { position: absolute; top: var(--s-2); right: var(--s-2); }
 .sheet-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 var(--s-5) var(--s-6); }
 .sheet-body > h2:first-child { margin-top: 0; padding-right: 44px; }
@@ -211,7 +214,20 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .goal-ring .fill { stroke: var(--c-ok); stroke-linecap: round; transition: stroke-dashoffset var(--d-reward) var(--ease-world); }
 .goal-ring .fill.anim { animation: lw-ring var(--d-reward) var(--ease-world) both; }
 .goal-ring .goal-num { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-weight: var(--fw-black); font-size: var(--t-lg); line-height: 1; }
-.goal-ring .goal-num small { display: block; font-size: var(--t-xs); font-weight: var(--fw-bold); color: var(--c-text-muted); }
+/* QoL (owner, 7 Dec 2026): "0 / 10 min" stays on one line; sizes follow the ring so it fits at 64 and 84 px. */
+.goal-ring { container-type: inline-size; }
+.goal-ring .goal-num > span { white-space: nowrap; font-size: 17cqi; letter-spacing: -0.02em; }
+.goal-ring .goal-num small { font-size: 10.5cqi; font-weight: var(--fw-bold); margin-left: 0.12em; }
+/* Minimal flair (owner, 7 Dec 2026): the number rises in, the goal fades in after it, one soft pulse when the goal is met. */
+.goal-ring .goal-num > span { display: inline-block; animation: lw-ring-num var(--d-slow) var(--ease-world) 120ms backwards; }
+.goal-ring .goal-num small { display: inline-block; animation: lw-ring-goal var(--d-slow) ease-out 320ms backwards; }
+.goal-ring[data-full='true'] svg { animation: lw-ring-pulse var(--d-reward) ease-out var(--d-reward) 1 backwards; }
+@keyframes lw-ring-num { from { opacity: 0; transform: translateY(6px) scale(0.92); } }
+@keyframes lw-ring-goal { from { opacity: 0; } }
+@keyframes lw-ring-pulse { 40% { transform: rotate(-90deg) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .goal-ring .goal-num > span, .goal-ring .goal-num small, .goal-ring svg { animation: none !important; } }
+:root[data-motion='reduced'] :is(.goal-ring .goal-num > span, .goal-ring .goal-num small, .goal-ring svg, .goal-ring .fill) { animation: none !important; }
+.goal-ring .goal-num small { color: var(--c-text-muted); }
 @keyframes lw-ring { from { stroke-dashoffset: var(--ring-c); } }
 
 /* ---------- lesson (full screen) ---------- */
@@ -224,7 +240,7 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .pbar-text { font-size: var(--t-sm); font-weight: var(--fw-bold); color: var(--c-text-muted); min-width: 3.5em; text-align: right; }
 .lesson-spacer { height: 240px; }
 /* feedback panel slides up from the bottom; "not quite" is amber, never red (golden rule 11) */
-.fb-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sheet); max-width: 560px; margin: 0 auto; max-height: 78dvh; overflow: auto;
+.fb-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sheet); max-width: 560px; margin: 0 auto; max-height: 78dvh; overflow: hidden; display: flex; flex-direction: column;
   padding: var(--s-5) var(--s-5) calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); border-radius: var(--r-sheet) var(--r-sheet) 0 0;
   border-top: 3px solid var(--fb-edge, var(--c-ok)); background: var(--fb-bg, var(--c-ok-soft)); color: var(--c-text); box-shadow: var(--e-3);
   animation: lw-slide-up var(--d-slow) var(--ease-spring) both; }
@@ -233,6 +249,12 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .fb-head .fb-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c-surface); color: var(--fb-edge, var(--c-ok)); flex: none; animation: lw-pop var(--d-slow) var(--ease-spring) both; }
 .fb-panel[data-tone='ok'] .fb-head { color: var(--c-ok); }
 .fb-panel[data-tone='retry'] .fb-head { color: var(--c-retry); }
+/* the panel's content scrolls; its main button is pinned under it and never leaves the screen */
+.fb-head { flex: none; }
+.fb-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0 calc(-1 * var(--s-2)); padding: 0 var(--s-2) var(--s-2); }
+.fb-body:focus-visible { outline: 3px solid var(--c-focus); outline-offset: -3px; border-radius: var(--r-md); }
+.fb-body > :first-child { margin-top: 0; }
+.fb-action { flex: none; padding-top: var(--s-3); }
 @keyframes lw-pop { 0% { transform: scale(0.3); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
 
 /* ---------- finish screen + confetti (CSS only; off for reduced motion, calm and focus) ---------- */

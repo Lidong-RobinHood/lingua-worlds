@@ -111,12 +111,22 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | *Added for word pieces (`ENGINE_PARAMS_VERSION` 3, ADR-0047)* | | |
 | `EVIDENCE_WEIGHT.pieces` | 0.5 (a correct `pieces` answer: Hard, never mastery-eligible) | §3.3, §8.1 |
 | `PIECES_MAX_STABILITY_DAYS` | 2 (reviews below this stability are offered pieces on screen) | §8.1 |
-| `PIECES_DISTRACTORS` / `PIECES_CHUNK` | `{min: 2, max: 3}` (2 for answers of ≤ 2 pieces) / `{singleUpTo: 4, size: 2, maxChunks: 6}` graphemes for one-token answers | §8.1 |
+| `PIECES_DISTRACTORS` | `{min: 2, max: 3}` (2 for answers of ≤ 2 pieces) | §8.1 |
 | `PIECES_MAX_NEEDED` | 8 (answers needing more pieces stay typed: learner comfort, ADR-0047 addendum) | §8.1 |
 | `COLD_RT_MEDIAN_MS.pieces` / `ABS_SLOW_MS.pieces` | 9000 / 30000 (recorded only; a pieces rating ignores RT) | §3 |
 | *Added for the daily goal ring (`ENGINE_PARAMS_VERSION` 4, ADR-0048)* | | |
 | `DAILY_GOAL_DEFAULT_MIN` | 10 (daily minutes when the learner chose none; one value, never a sum of weekly targets) | UI_SPEC §3.2 |
 | `COVERAGE_LEVEL_PRIOR` | `{enabled: true, marginD: 0}` (no card and no K cell: a unit with difficulty < self-rated level d0 − marginD counts as known) | §7 |
+| *Added for memory hooks (`ENGINE_PARAMS_VERSION` 5, ADR-0053 Proposed)* | | |
+| `MEMORY_HOOKS_SHOWN` | 2 (pack memory hooks shown per unit on the new-item card, after a miss and in the Library) | §9.7, LANGUAGE_PACK_SPEC §3.17c |
+| *Added for word pieces without letter fragments (`ENGINE_PARAMS_VERSION` 6, ADR-0047 addendum 2)* | | |
+| ~~`PIECES_WHOLE_WORD_MAX`~~ | removed in `ENGINE_PARAMS_VERSION` 8 (no single word is cut into letter chunks at any length; ADR-0047 addendum 3) | §8.1 |
+| `SAY_IT` | `{maxMs: 8000, maxTokens: 24}` (the optional "Say it" moment is offered only on a line with a model clip up to 8 s and up to 24 tokens; ADR-0055 addendum) | §9.5a |
+| *Added for the Journey shell (`ENGINE_PARAMS_VERSION` 7, ADR-0056)* | | |
+| `JOURNAL_VOICE` | `{maxMs: 30000, maxBytes: 600000}` (the optional voice note of a journal entry: at most 30 s and 600 KB, kept in the language database and in backups; no effect on scheduling, ratings or mastery) | DATA_MODEL §0, §3.2; UI_SPEC §3.2a |
+| *Added for bounded re-asks and whole-word pieces (`ENGINE_PARAMS_VERSION` 8, learner check 7 Dec 2026)* | | |
+| `REASK_MAX_PER_SESSION` | 1 (a missed item is re-asked at most once per session, 3–5 items later inside the same practice stretch; a re-ask that does not fit is dropped and a re-ask missed again goes to FSRS — the session never grows past its plan + one re-ask per item) | §9.4, §26.4 |
+| `PIECES_MAX_PARTS` | 6 (one word is cut only at hyphens/apostrophes, into at most 6 parts; replaces `PIECES_CHUNK`, ADR-0047 addendum 3) | §8.1 |
 
 ---
 
@@ -534,7 +544,7 @@ Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the le
 ## 8. Honest mastery (`engine/MasteryService.ts`)
 
 ### 8.1 Rules (binding)
-1. **No tiles, no word banks.** Production tasks are typed or spoken. Exception (ADR-0047): the `pieces` easier step — screen only, offered for a new item's first typed attempt, the re-ask after a miss and reviews with stability < `PIECES_MAX_STABILITY_DAYS`, profile setting "Offer word pieces"; a correct build is Hard at `EVIDENCE_WEIGHT.pieces` and never a mastery recall or transfer.
+1. **No tiles, no word banks.** Production tasks are typed or spoken. Exception (ADR-0047): the `pieces` easier step — screen only, offered for a new item's first typed attempt, the re-ask after a miss and reviews with stability < `PIECES_MAX_STABILITY_DAYS`, profile setting "Offer word pieces"; never for a single word that the pack does not split (tokeniser, hyphen or apostrophe), whatever its length — it stays typed, no letter chunks (ADR-0047 addenda 2 and 3); distractors are whole words or tokens of other answers; a correct build is Hard at `EVIDENCE_WEIGHT.pieces` and never a mastery recall or transfer.
 2. **MC only for perception** (facet A and audio-discrimination formats), always with ≥ 1 near-miss distractor (differs by one feature: pitch pattern, vowel length, nasal quality, voicing, homophone kanji). Other MC exists only in Mock-Exam mode **[ADR-0005]**.
 3. **Context rotation** over the unit's context pool including register (§5; tiers: 6–10 own contexts for tracked units, own + borrowed for receptive-only lexemes, ≥ 3 for user units).
 4. **Mixed clusters, no revealing headers** (§6.3, §9).
@@ -650,6 +660,8 @@ build(alloc: Allocation, ctx: PickerContext, now, rng): SessionPlan {
 }
 mix(...): Item[]   // reviews and new interleaved; first new item after ≥ 2 reviews; ≤ MAX_CLUSTER_RUN same cluster;
                    // failed items re-asked after 3–5 other items; no header naming a grammar point.
+                   // at most REASK_MAX_PER_SESSION (1) re-ask per item and session; one that cannot come ≥ 3 items later
+                   // before the natural/culture close is dropped (never back to back); the re-ask offers "I don't know" (= Again).
 ```
 
 ### 9.5 Enforcement
@@ -674,6 +686,12 @@ enforce(plan, rng): SessionPlan {
 ```
 Fillers come from the pack: `world.scenes`, `natural` layers of known units, PD lines, capsules, proverbs, calendar events (current week first), output prompts. If the pack lacks a filler type, the pack is incomplete (LANGUAGE_PACK_SPEC §4 fails CI).
 
+### 9.5a Optional "Say it" moment and resumed lessons (ADR-0055 addendum, ADR-0048 addendum 2)
+- **Say it** (`session/SayIt.ts`, `sayItOffer`): at most once per screen session the learner is offered to say aloud a line they have just heard — the first natural-speed line that fits `SAY_IT` and has a model clip the device can play, else the opening scene line. Only in `home` and `desk` (§9.2: no speaking aloud on transit), only with sound on, only when the device has a way to speak (ADR-0055 route other than `none`). It is an offer on an existing screen, **not a plan item and not a floor slot**: it takes no planned time, the `FloorReport` is unchanged and the screen `OUTPUT` slot stays a checked, typed production (`verified`, §9.1). It writes **no evidence**: no `ReviewEvent`, no FSRS change, no mastery or spoken-track credit (the spoken track is fed only by S-facet recalls through the routes of §3.1). Recognition, where switched on, only shows what was heard (ADR-0034).
+- **Resumed lesson** (`ScreenPlanInput.resumed`): a plan that continues a lesson left earlier the same day keeps every floor slot — it still opens with a TL scene, voice first — but the opener takes the short later-in-the-day form (`OPENER_SEC.later`) and avoids the scenes that lesson already showed when the pack has another one; the theme scene does not lead again when it was the one shown.
+
+Unit tests: Say it is offered on the natural line, else the opener; not for lines over `SAY_IT`, without a clip, or with an unplayable clip; never with sound off, without a microphone, or outside home/desk; one offer per plan. Resumed plan: opener present, one scene, ≤ `OPENER_SEC.later`, a different scene when one exists, the seen scene when it is the only one.
+
 ### 9.6 Immersion dial (per language, 1–4)
 | Dial | Instructions | Feedback | Explanations | Support-language glosses |
 |---|---|---|---|---|
@@ -684,6 +702,19 @@ Fillers come from the pack: `world.scenes`, `natural` layers of known units, PD 
 The dial never relaxes the floor; at dial ≥ 3 audio cues in episodes are TL-only.
 
 Unit tests: 2-min screen plan and 10-min walk episode satisfy all 5 slots; a plan missing culture gets a filler and remains within budget ±10 %; first block always TL audio, or TL text when sound is off (`voiceFirst: 'text-fallback'`); opener ≤ 5 s for the second session of the day; 2-min plan with an all-production due queue has 4–5 items and stays within ±10 %; car plan has no required-response blocks and no new units; walk episode reports `output: 'prompted'`, a screen session `verified`; 5-min plan has distinct natural-speed and culture units; natural-speed moment meets `NATURAL_MOMENT_MIN` and coverage ≥ 0.95; FloorViolation never thrown for 1,000 random inputs (property).
+
+---
+
+### 9.7 Theme of the day and memory hooks (`memory/MemoryHooks.ts`; ADR-0053 Proposed)
+A pack may ship session themes (LANGUAGE_PACK_SPEC §3.17c). `themeOfDay(themes, localDay)` picks one per local day (day number modulo the list length: stable within a day, the next theme the next day; deterministic, no `Rng`). The session builder receives it as an optional input and uses it **only inside the floor rules**:
+- **Opener:** the theme's scene leads when the opener rules allow it — text-first: always; audio: the scene has a clip; a later session of the day: only if the scene is ≤ `OPENER_SEC.later`. Otherwise the opener is chosen as before.
+- **Culture touch:** the theme's culture item replaces the random pick when it exists in the floor content.
+- **Output:** unchanged. When the echo output copies the theme scene, the plan item carries the theme's playful framing as the prompt text; the check, the `verified` report and the evidence rules are the same.
+- The plan records `theme: { id, scene, culture }` (which parts were really used); the UI shows the theme note only with `scene` — together with the scene text, so never before the TL voice (§9.1) — and the media tip only with `culture`. Without themes, or with an unknown scene or culture id, plans are exactly as before. The deep template passes the theme to its floor builder; commute episodes ignore it.
+
+Memory hooks are teaching notes, not evidence: `hookMoment` allows them on the introduction, in the Library and in feedback after a miss or a partial ("almost") answer, and nowhere else. A hook shown in feedback changes no rating, weight or mastery flag (the answer is already recorded). `hooksFor` shows at most `MEMORY_HOOKS_SHOWN` per unit, in the learner's first support language that has a text.
+
+Unit tests: `hooksFor` order, language fallback and cap; `hookMoment` for every phase; `poolFromHooks` (mnemonic → keyword, scene → image); `themeOfDay` stable per day and cycling; themed plan uses the scene and culture item when allowed and falls back when not (later session with a long scene, unknown ids); echo prompt only when the line is the theme scene. Property: the pack floor suites (TEST_PLAN §4.2) run with and without a theme.
 
 ---
 
@@ -957,7 +988,7 @@ Unit tests: gate conditions; gate opens from text-route D stability alone; audio
 ## 21. Culture calendar (`culture/CalendarEngine.ts`)
 
 - Event date kinds: `fixed` (month/day), `weekday` (nth weekday of month; last weekday), `computed` (Easter-based via the anonymous Gregorian algorithm; lunar/solar-term dates from a precomputed pack table covering the next 5 years, regenerated at each pack release; a table to 2040 is **[P]**).
-- Region = `profileLang.calendarRegion ?? LocaleRegion.region()` **[ADR-0010]**; southern-hemisphere season flips for LatAm/Oceania are **[P]** (until then seasonal events carry their region scope and northern-hemisphere seasons).
+- Region = `profileLang.calendarRegion` (the learner's remembered choice) `??` the pack's own regions `PackCalendar.homeRegions` `??` `LocaleRegion.region()` **[ADR-0010, amended by ADR-0057]**; with several regions an event matches when it matches any of them; southern-hemisphere season flips for LatAm/Oceania are **[P]** (until then seasonal events carry their region scope and northern-hemisphere seasons).
 - `activeEvents(lang, now)` = events whose window `[start − 7 d, start + 3 d]` contains today and whose `regionScope` matches; ordered by proximity. Drives the Home strip, culture fillers and weekly theme rotation (never changes FSRS scheduling). Missed events stay in an archive; nothing is date-locked.
 Unit tests: Easter 2027 = 28 March; "third Thursday of November 2026" = 19 November; window membership; region filter; (with [P]) southern hemisphere season flip.
 
@@ -1281,7 +1312,7 @@ Right before the first introduction of a unit with `spiralOf`, the session inser
 Unit tests: clean run inserted only before a spiral unit's first introduction; one slow item → not clean; "Show it anyway" introduces the unit; events not eligible.
 
 ### 26.4 Misconception flag (sure + wrong)
-`evaluate` (§3.3) marks a wrong answer given as *sure* with `misconception: true`. Effects: (1) after feedback, a short contrast card shows the learner's form next to the target form with the reason; (2) the item is re-asked after 3–5 other items in a different context; (3) its next two scheduled reviews use contexts not shown before; (4) the error bank gets an entry (`source: 'review'`, tag from the answer checker's diagnosis); (5) it counts in the over-confidence calibration (§3.4). Unsure-and-wrong gets only the normal feedback.
+`evaluate` (§3.3) marks a wrong answer given as *sure* with `misconception: true`. Effects: (1) after feedback, a short contrast card shows the learner's form next to the target form with the reason; (2) the item is re-asked after 3–5 other items in a different context (once per session, `REASK_MAX_PER_SESSION`; §9.4); (3) its next two scheduled reviews use contexts not shown before; (4) the error bank gets an entry (`source: 'review'`, tag from the answer checker's diagnosis); (5) it counts in the over-confidence calibration (§3.4). Unsure-and-wrong gets only the normal feedback.
 Unit tests: sure+wrong sets the flag and creates one error-bank row; unsure+wrong does not; re-ask position 3–5; next two reviews use unseen contexts.
 
 ### 26.5 Evening new, morning review (soft preference)

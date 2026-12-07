@@ -61,6 +61,10 @@ export interface DeepTemplateInput {
   llmAvailable: boolean;
   /** 60 min only; default second input block. */
   extension?: DeepTemplateExtension;
+  /** §9.7 theme of the day, passed to the §9 builder for the opener and the culture touch. */
+  theme?: ScreenPlanInput['theme'];
+  /** continues a lesson left earlier today: short opener, another scene when there is one (see ScreenPlanInput). */
+  resumed?: ScreenPlanInput['resumed'];
   rng: Rng;
 }
 
@@ -93,6 +97,8 @@ export interface DeepSessionPlan {
   floor: FloorReport;
   /** soft, dismissible break prompt (§11), seconds from the start. */
   breakPromptAtSec?: number;
+  /** §9.7: the session theme as used by the floor items. */
+  theme?: SessionPlan['theme'];
 }
 
 const PRODUCTION: ReadonlySet<FacetCode> = new Set(['W', 'S', 'V', 'P', 'H']);
@@ -188,7 +194,7 @@ export function buildDeepPlan(i: DeepTemplateInput): DeepSessionPlan {
   const box = DEEP_TEMPLATE_MIN[coreMin];
   // 1) floor items + warm-up via the §9 builder (floor enforcement, verified OUTPUT, natural-speed minimum)
   const warm = pickWarmup(i.reviews, box.warmup * 60);
-  const screen = buildScreenPlan({ minutes: i.minutes, reviews: warm, newSteps: [], floor: i.floor, soundOff: i.soundOff, firstOfDay: i.firstOfDay, readingPosition: i.readingPosition, rng: i.rng.fork('floor') });
+  const screen = buildScreenPlan({ minutes: i.minutes, reviews: warm, newSteps: [], floor: i.floor, soundOff: i.soundOff, firstOfDay: i.firstOfDay, readingPosition: i.readingPosition, ...(i.theme ? { theme: i.theme } : {}), ...(i.resumed ? { resumed: i.resumed } : {}), rng: i.rng.fork('floor') });
   const opener = screen.items.find((x) => x.kind === 'opener')!;
   const natural = screen.items.find((x) => x.kind === 'natural')!;
   const culture = screen.items.find((x) => x.kind === 'culture')!;
@@ -274,7 +280,7 @@ export function buildDeepPlan(i: DeepTemplateInput): DeepSessionPlan {
   const ids = new Set(items.map((x) => x.id));
   const missing = SLOTS.filter((s) => !floor.slots[s] || !ids.has(floor.slots[s]!));
   if (missing.length || items[0]?.kind !== 'opener') throw new FloorViolation(missing);
-  return { minutes: i.minutes, blocks, items, floor, ...(i.minutes > DEEP_BREAK_PROMPT_MIN ? { breakPromptAtSec: DEEP_BREAK_PROMPT_MIN * 60 } : {}) };
+  return { minutes: i.minutes, blocks, items, floor, ...(screen.theme ? { theme: screen.theme } : {}), ...(i.minutes > DEEP_BREAK_PROMPT_MIN ? { breakPromptAtSec: DEEP_BREAK_PROMPT_MIN * 60 } : {}) };
 }
 
 export function deepPlanSeconds(p: DeepSessionPlan): number {

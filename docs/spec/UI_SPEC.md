@@ -19,10 +19,12 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 
 ## 2. Routes (hash routing)
 
+**One current language (ADR-0048 addendum 2).** The app has exactly one current language (core settings `currentLang`), chosen in the top bar of every tab. Every tab, list and link shows that language only; no screen has its own language pills. A route that names another *study* language (`?lang=` or a language argument) makes it the current language for the whole app; `#/learn/:lang` and `#/library/:lang` with any other language redirect to the current one; a *trial* language never becomes current (ADR-0029). Each language remembers its last tab address (`langPlace`); switching returns there, else keeps the same tab. An unknown address redirects to `#/`. Leaving a lesson ("End for now", "Done") replaces the history entry, so Back never re-enters it.
+
 | Route | Screen |
 |---|---|
 | `#/welcome`, `#/onboarding/:step` | Onboarding (§3.1) |
-| `#/` | Today (Home, §3.2) |
+| `#/` | Today (Home, §3.2); with the Journey shell switched on: Journal (§3.2a). `#/?shell=journey` / `#/?shell=classic` switch the shell (ADR-0056 review flag, default classic; at the flip after phase 3 and the ES proof the classic shell and this switch are removed, ADR-0056 §5–6) |
 | `#/learn/:lang?` | Path (§3.18) |
 | `#/practice` | Practice hub (§3.19) |
 | `#/languages?add=1` | My languages (§3.16) |
@@ -64,8 +66,24 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 6. **When and where do you practise?** Context chips (transit, walk, gym, home, desk, car); transit asks "Listen with earphones (default) or use the screen?" (`transit-audio` / `transit-screen`); typical session lengths; optional if-then plans ("If I start my walk, then I play an episode") → offers .ics/Shortcut deep links.
 7. **Transfer preview** (per pack): "What your languages give you here" — script track, cognate fast track size, expected hours as a range with source, interference watch with other targets. Wording: "may help / may interfere". Editable assumptions ("I don't read traditional characters").
 8. **Placement** (optional now, recommended): 10 / 20 / 40 minutes (§3.4); or "Start easy and let the app find my level". **Until M4** only the minimal probe exists: "Check my level (about 5 minutes)" (ALGORITHMS §6.4a; written production and reading, 6 items each per study pack), also offered under Settings → Languages; the 10/20/40-minute choice appears from M4.
-9. **Region** for the calendar: detected from the device, shown for confirmation, changeable.
+9. **Region** for the calendar: the study language's own region(s) from the pack by default (ADR-0057), shown for confirmation, changeable (the device region is one of the choices).
 10. **Done**: Home with the first 5-minute session suggested.
+
+### 3.2a Journal — Journey shell "Night train" (ADR-0056; look accepted 7 Dec 2026, behind the review flag)
+Replaces Today when the Journey shell is on and the current pack declares `journey` (LANGUAGE_PACK_SPEC §3.17d); otherwise Today is shown. Top to bottom:
+1. Top bar: language switcher, offline badge, Settings. Kicker: date and the pack's rail line, a small train in the pack's colours.
+2. **"Next stop" / "Arrived"** and the city in large header type; city and place in the target language below (normal case).
+3. **Window view:** the place as an isometric scene behind a rounded train-window frame, sky and a distant layer; gentle parallax, off under reduced motion. One labelled image for screen readers.
+4. **The guide:** portrait, name, one invitation in the target language (reading size, sentence case) with "Listen" (device voice, where one exists) and "Show translation".
+5. **Today's ticket** = today's session plan: from → to (stations in the target language), place, guide, and the ride ("8 steps · about 5 min"). **One** start button ("Board for …"); the time choices and the "Place · Sound" sheet of Today sit under it and are the same remembered settings. An unfinished session shows "Continue the ride". Audio contexts open the commute player (no place, no stamp).
+6. Daily-minutes ring (tap: daily goal). No points, no streaks, nothing "missed".
+7. **Passport:** one stamp per visited place (city, place, date of the first visit; "Visits: n"), with the standing note that a stamp means "I was there" and mastery is shown in Me.
+8. **Journal pages**, newest first: city, date, the learner's own verified line ("Written by you" / "Built by you from word pieces" / "Copied from the scene" for a copy-typed echo line / none that day; the same label shows on the stamp moment), the three facts, and — when kept — "Play voice note" / "Remove voice note".
+9. The unreviewed note for AI-drafted places; "More for you" as on Today.
+
+**Stamp moment** (replaces the session-end screen for a session started from the ticket): title "<City> is in your passport" ("Back in <City>" on a later visit), the scene as a small picture with the stamp, "Your line for the journal", the three facts, the ring, the note that mastery is checked separately, when the pack gives one a small **"If you go there — or have been"** card (target-language tips first, "Show translation", "Checked <date> — opening times can change, check before you go."; no links), optional **"Add a voice note"** (record → listen → keep / discard; on this device and in the learner's own backups only; never graded), then "Close the journal" and "Take a short walk" (2 more minutes at the same place).
+
+**Tab bar:** Journal · Trip · Practice · Library · Me (same five routes; Trip opens the Path map until the trip map exists). **Type:** uppercase condensed type only for tickets, headers and labels; all learning text in normal sentence case. **Colours:** the pack's day (light) and night (dark) palettes; high contrast as everywhere.
 
 ### 3.2 Home — "How much time do you have?"
 **Today (ADR-0048):** app bar with the language switcher (pack names), "+ Add a language" and Settings; one **plan card** (daily minutes ring — tap to change the goal — pack name, plan line, deep-session why-lines) with **one ▶ Start**, the time pills, and a "Place: … · Sound …" chip that opens a sheet with "Where are you?" and the sound choice. Everything else (quests, calendar, culture shelf, story, exam practice, collectibles) sits behind **More for you**; the plateau notice stays visible. Read & listen, Word inbox and Write & talk moved to the Practice hub; Progress is the Me tab. The sketch below shows the content, not the layout.
@@ -96,8 +114,10 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 - Car context shows a safety line: "Start before driving. No taps needed. Only when it is safe and legal."
 - No due counts anywhere; at most "Today's plan fits N minutes".
 
+**Addendum 2 (4 Dec 2026).** The top bar of every tab holds the one language switcher (mascot avatar + native name → sheet with the study languages, a "Just trying" list for trial packs, "Add a language", "Manage languages"), an "Offline" badge only while offline, and the tab's actions. Below it a scene header: the world's sky and pattern, the title, one target-language line from the mascot. Today shows the current language only (no chips, no trial section). A lesson ended early the same day turns the primary button into **Continue** ("You stopped after 3 of 12") with a quiet "Start a new session instead". Changing the daily goal confirms with a toast.
+
 ### 3.3 Session runner and task renderers
-Layout: thin progress (`7 / 20`, no score), focus toggle, close. Blocks render through the **task renderer registry** (`TaskDef.renderer` → React component). Every renderer receives `{ item, pack, onEvidence }` and never computes ratings (core does).
+Layout: thin progress (`7 / 20`, no score; counted over the planned items, so a re-ask added after a miss never grows the total or moves the bar back), focus toggle, close. The session end's "recalled" number counts checked-correct typed answers only (an "I was right" override counts; misses and word-pieces builds never do). Blocks render through the **task renderer registry** (`TaskDef.renderer` → React component). Every renderer receives `{ item, pack, onEvidence }` and never computes ratings (core does).
 
 **Recall card (typed/spoken)**
 ```
@@ -116,6 +136,8 @@ after check (correct):  "✓"  + model answer + natural variant toggle + tip chi
 after check (incorrect): "Almost / おしい / Presque / Casi" (copy from pack) + diff highlight + explanation + [I was right]
 ```
 - "I was right" is a text link (not a button) and logs an override (ALGORITHMS §3).
+- **The main button is always on screen** (learner check, 4 Dec 2026). While asking, the answer dock (field, accent bar, the two Check buttons — or the Check buttons alone under word pieces, with "Type instead" below them) sticks to the bottom edge, above the on-screen keyboard (`--kb`); the single big button of the other lesson screens (Got it, Continue, Check on the echo) sticks the same way. In the feedback panel the content scrolls inside the panel and Next stays pinned under it; the panel never grows over the top bar. With a short viewport (≤ 560 px high) or the keyboard open (`--kb-open`), the prompt card is compact and stays pinned under the top bar, tips and bottom padding are dropped, so the question cannot scroll away above the answer field.
+- **Say it** (ADR-0055 addendum): on the natural-speed or opening-scene screen a small card "Say it" with the speaking control may appear under the text (after the voice): optional, at most once per lesson, skipped by the screen's own Continue. See ALGORITHMS §9.5a.
 - **Word pieces** (ADR-0047): for a new item's first typed attempt, the re-ask after a miss and reviews with stability < 2 d (screen only, setting "Offer word pieces", default on) the answer area starts as an answer line plus a bank of chunky piece buttons (≥ 48 px, `lang` set, pack typography on labels); tapping a piece places it, tapping a placed piece returns it; the same two Check buttons submit. A calm caption says it is an easier step that does not count towards mastered, and a "Type instead" link is always visible (the typed input then offers "Use pieces"). Pieces answers are listed apart on the session end ("1 built from pieces"), never as retrievals.
 - **Over-confidence rule** (ALGORITHMS §3.4): while active, Enter alone does nothing; keys 1 = sure, 2 = not sure; a one-line tip explains why. Progress shows the calibration line.
 - **Sure but wrong** (misconception, ALGORITHMS §26.4): after the normal feedback a small contrast card shows "you wrote X — here it is Y, because …"; no colour change, no penalty copy.
@@ -124,11 +146,13 @@ after check (incorrect): "Almost / おしい / Presque / Casi" (copy from pack) 
 - Perception tasks (minimal pairs, pitch pattern, "tap the words you heard") show choice buttons only for perception (pack `perception: true`), always with near-miss distractors.
 - "Why?" probe sheet (ALGORITHMS §19): bottom sheet with a text/voice field "Why this form here?" and [Check my reason] (LLM) or [Show the reason] (offline self-compare).
 - Lapse-rescue sheet (§14): "This one keeps escaping. Want a memory hook?" with three option cards (suggested hooks / my sentence / my own hook) and "Not now", "Never for this item".
-- First-encounter sequence for new grammar and chunks (ALGORITHMS §26.1): **guess first** (one typed attempt, "I don't know" allowed, no feedback colour) → 1-screen explanation (support language per dial; collapsed to one line after a correct and sure guess), the "you already know this from X" note, contrast card for interference items → **notice step** (2 sentences; tap the part that means "…"; then hear it) → the first typed attempt. A deeper spiral pass may be preceded by the 2-minute clean run ("Quick check of what you know" with "Show it anyway").
+- First-encounter sequence for new grammar and chunks (ALGORITHMS §26.1): **guess first** (one typed attempt, "I don't know" allowed, no feedback colour) → 1-screen explanation (support language per dial; collapsed to one line after a correct and sure guess), the "you already know this from X" note, contrast card for interference items → **notice step** (2 sentences; tap the part that means "…"; then hear it) → the first typed attempt. The one re-ask of a missed item later in the session (ALGORITHMS §9.4) keeps a visible "I don't know" (a plain miss, no penalty beyond Again). A deeper spiral pass may be preceded by the 2-minute clean run ("Quick check of what you know" with "Show it anyway").
 - Cue line: the gloss/cue under a prompt rotates between the learner's support languages and modes (ALGORITHMS §26.6); a small language tag shows which one.
 - Session end: mascot (large), one summary line ("14 retrievals, 2 new, 1 hook made"), collectible if earned, [One more mini-round?] [Done]. No "come back tomorrow" pressure.
 - **Full-screen lesson (ADR-0048):** top bar with ✕ ("End session"), a thin progress bar (no score), no tab bar. After a check, a **bottom feedback panel** slides up: "✓ Right" on a calm tint, or the pack's `copy.almost` on an **amber** panel (never red), with the explanation, "I was right" and **Next/Continue always in the same place**. A soft tone plays only on a right answer when sounds are on; never on a miss.
 - **Finish (ADR-0048):** "Nice work", the mascot celebrating (ADR-0048 addendum), confetti (none in focus mode or with reduced motion), three honest facts (minutes, recalled, new), the daily minutes ring, [Done] as the primary action and [One more mini-round] as the optional next step (hidden after the first lesson, which shows a "first win" card instead). A next-review line is planned.
+
+**Addendum 2 (4 Dec 2026), lesson comforts.** The target-language sentence is the largest thing on the card. Enter checks ("sure") and Enter again goes on; the answer field keeps focus after a hint. The answer row and the feedback panel sit above the on-screen keyboard (CSS variable `--kb`, set by the providers' `trackKeyboardInset` from `visualViewport`). **Listen** and **slow replay** (0.75×) are always the first controls of a card that has a clip. A shown target-language sentence (new-item example, feedback, immersion-floor lines) is tappable word by word and opens the reader's lookup sheet; never while an answer is pending (§1, golden rule 6). The finish screen counts minutes exactly like Today's ring and says "1 minute" / "< 1".
 
 ### 3.4 Placement probing
 (M2a ships the minimal version described in onboarding step 8: same item screen and controls, no length choice, no yes/no check, result = the two rulers. The full version below arrives in M4.)
@@ -140,6 +164,7 @@ Every cluster, milestone band and single unit page — including ones far above 
 ### 3.5 Reader (pack texts, PD originals, retellings, pasted text)
 - Toolbar: text size, reading-aid mode (pack-specific: furigana always/tap/never/auto-known; IPA; liaison marks; stress marks), audio (reading-while-listening, sentence highlight), focus, "how natives say it" toggle for dialogues.
 - Tap a word → bottom-sheet lookup (pack dictionary, deinflection) with [▶] [+ capture] [✓ known]; long-press sentence → translation in support language.
+- **Word sheet (ADR-0052, Proposed):** dictionary form in large type with the reading aid over it; reading; status chip (new / learning / known, from evidence only) and level ("≈" when estimated); the form in the text; part of speech; meaning in the support language; facts (gender, plural, tense and person); "How this form is built"; an example from our own texts with its translation; characters (readings and words from our texts); source line (AI-drafted entries are labelled); ▶ sentence clip, ▶ word through an on-device voice when there is one; "+ Add to my words". Closes with ✕, Escape, the backdrop or a swipe down on the handle. Reading-aid switch: Show all / Smart / None, remembered per language. The same tap words work in story lines and lesson sentences; in lessons only where no answer is pending (feedback, new-item example, immersion-floor lines).
 - Coverage badge before opening ("≈ 96 % known · standard"), from CoverageEstimator.
 - Inline culture notes: a small marker at the end of the anchored dialogue line; tap → note card (counts as culture touch).
 - PD originals show the credit block and "public domain" note; retellings are labelled "retelling inspired by …".
@@ -177,7 +202,7 @@ Captured words/phrases with source; actions: add (creates `mined`/`captured` uni
 - Plateau message (if active): "Time for a new challenge?" with the chosen actions.
 
 ### 3.12 Culture shelf and seasonal calendar
-Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view for the region (detected/overridden) with upcoming events and archive (nothing locked by date); per-language toggle "calendar skin on/off".
+Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view for the region (by default the language's own region(s) from the pack, else the learner's remembered choice, which may be the device region — ADR-0057) with upcoming events and archive (nothing locked by date; a date in another year than today shows its year; when a manually chosen region has no event in the pack, a calm hint names the pack's regions and no empty heading is shown); per-language toggle "calendar skin on/off".
 
 ### 3.13 Story season
 Season card (cover from world ornaments), chapter list (open/done/skipped; never locked by time), chapter page: audio episode (opens commute player), reading scene (reader), speaking scene, curiosity hook; [Skip to scene] always available. Dialogue-wave status is [P].
@@ -192,6 +217,8 @@ Framework-shaped sets (pack `examFrameworks`), timed or untimed "practice raid",
 Sections: Profile & languages (repertoire, support languages, packs with **study / trial** role, self-rated level, profiles, deadlines, dial, slang, listening-first entry, contrast modules); Sessions (default time/context, transit listen/screen default, cadence, "New items in the evening", interference cooldown info); Appearance (ADR-0048 addendum, owner decision 3 Dec 2026: **only the sound-effects switch**; the world follows the language in use, dark mode, high contrast and reduced motion follow the operating system, and older stored appearance choices are ignored; text size follows the OS text size); Audio & offline (download shards with sizes, storage used/quota, persistence status); AI & speech providers (per kind: chain order — suggested Mistral → Groq; keys; test connection; data-use notes; "free tier may train on your text" badges; "terms checked on <date>" with a link per provider; Gemini shows "Google's API terms allow only paid use for apps offered to users in the EEA, Switzerland or the UK — use a paid key"; speech: Groq Whisper key, the **speech-recognition check** per pack); Privacy (network request log, hidden items, error log, delete all data); Backup (export, import, last backup date; Gist sync is [P]); About.
 
 **My languages** (`#/languages`, ADR-0048; from Me, Settings and the Today "+"): one card per active language (role pills Learn it / Just try it, "Check my level", "Stop studying"), a "+ Add a language" sheet with the onboarding cards and level pills (content installs through the existing ensure-content path), and a "Paused" list with "Study again". "Stop studying" asks in a sheet and sets the language inactive; no data is deleted. The last active language cannot be stopped. Settings itself lists My languages and About as rows; Appearance adds **Sounds** (off by default).
+
+**Addendum 2 (4 Dec 2026).** Settings is grouped list rows (icon · title · subtitle · chevron) and switches; saved choices confirm with a toast; "Export" comes before "Delete all data", which is a quiet link that opens a confirmation sheet. The network log and About are rows. "Stop studying" on My languages confirms with a toast that offers **Undo**. About shows CREDITS as formatted text (headings, lists, bold), never raw Markdown, and fits 390 px without sideways scrolling.
 
 ### 3.17 About
 App version, pack versions, provenance summary per pack ("AI-assisted, reviewed: 12 %; AI-drafted, unreviewed: 88 %"), the content ceiling per pack ("≈ B2 now"), CREDITS and NOTICE rendered, JMdict/EDRDG and other required attributions, VOICEVOX character credits, licence texts, DESIGN_PROVENANCE link.
@@ -244,6 +271,16 @@ Default themes (ADR-0014): `ja-sakura`, `fr-cafe`, `es-azulejo` — one theme an
 - Mascot appears on Home, feedback toasts, session end, empty states; never inside the study card (unless "companion in cards" is on). Can be switched off ("text-only feedback").
 - Collectibles carry a micro-lesson on the back (phrase/proverb in TL + support gloss).
 - Originality guard-rails (W7 §0.1): geometric primitives, no franchise resemblance, reverse-image check, `DESIGN_PROVENANCE.md` entry; AI imagery only for mood boards, then hand-redrawn SVG.
+
+### 4.2a Design system (ADR-0048 addendum 2; `ui/tokens/system.css`, `ui/components/{Screen,Sheet,Kit,LangSwitch}.tsx`)
+- **Spacing:** `--s-0 … --s-8` = 0 / 4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 px. Blocks on a screen are 16 px apart; a section heading has 32 px above.
+- **Type:** five steps `--t-xs 13 · --t-sm 15 · --t-md 16 · --t-lg 20 · --t-xl 28` px (× `--text-scale`); `--t-hero` (36 px) only for one displayed target-language word.
+- **Screens:** `Screen hub` (the five tabs: switcher bar + scene header) or `Screen back` (Back + title). One primary button per screen (`.btn-primary`, full width); other actions are rows or quiet links.
+- **Card:** one style (`.card`, 16 px padding). **List row** (`Row` in a `RowGroup`): icon tile · title · subtitle · value · chevron, ≥ 60 px high. **Switch row** (`SwitchRow`) for every on/off choice.
+- **Segmented control** (`Pills variant="seg"`): 2–5 short options on one line, equal columns; longer option sets use wrapping chips (`variant="wrap"`).
+- **Sheet** for choices and confirmations; **toast** (`useToast`) for saved actions, one optional action ("Undo"), 3.2 s (6 s with an action), `role="status"`; **Skeleton** while loading (never the word "Loading…" as content).
+- **Form controls** are styled once (text, password, select, textarea, switch, tick box `.check`); every control and stand-alone link is ≥ 44 px high.
+- **Press feedback** is CSS only (`:active`), and every motion follows §8 (reduced motion: none).
 
 ### 4.5 World transitions
 On language switch: mascot wave → `data-world` change after 120 ms → View Transitions cross-fade (or overlay fade in the new `--c-bg`) → pack transition style (`wipe | flip | fade`) ≤ 450 ms → `aria-live` "Español – world loaded"; reduced motion: instant cross-fade ≤ 80 ms.

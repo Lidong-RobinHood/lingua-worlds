@@ -1,27 +1,36 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack, PackLibrary, PackCalendar, PackFun } from '@lw/core';
-import type { PackGlossary, PackPdText, PreToken } from '@lw/core';
-import calendarData from '../content/culture/calendar.json';
+import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney } from '@lw/core';
+import type { PackGlossary, PackHook, PackPdText, PackScript, PackThemes, PreToken } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
 import { world } from './world';
 import { alwaysKnown } from './capabilities/lookup';
+import { readingAids } from './capabilities/reading';
 
 export { manifest, world };
 export const pack: LanguagePack = {
   manifest,
-  // M3: §3.1 closed class (coverage); reading aids (furigana) wait for build-time tokens (ADR-0042)
+  // M3: §3.1 closed class (coverage)
   text: { typography, normalise, alwaysKnown },
   // LANGUAGE_PACK_SPEC §3.9 (handwriting is M3)
   input: { ime: true, handwriting: 'none', inputAttrs: { lang: manifest.bcp47, autocapitalize: 'off', autocorrect: 'off', spellcheck: false } },
   // LANGUAGE_PACK_SPEC §3.16 world: progress metaphor, collectibles and quest templates (AI-drafted, unreviewed)
   fun: funData as PackFun,
   // LANGUAGE_PACK_SPEC §3.15 seasonal calendar: fixed, nth-weekday and Easter-based rules only (AI-drafted, unreviewed)
-  calendar: calendarData as PackCalendar,
+  calendar: { load: async () => (await import('../content/culture/calendar.json')).default as PackCalendar },
+  // ADR-0056 Journey shell: rail, colours, guide and places (LANGUAGE_PACK_SPEC §3.17d), loaded on demand
+  journey: { load: async () => (await import('../content/journey/journey.json')).default as PackJourney },
   // M3: §3.16 world (UI_SPEC §4)
   world,
   check: makeChecker(normalise, { partial: 'minor', tag: 'OR' }),
+  // §3.7 furigana from the build-time token readings; §3.2 word-sheet details (ADR-0052 Proposed)
+  readingAids,
+  details: { load: async () => (await import('./capabilities/details')).details },
+  // per-character notes for the word sheet: readings and example words from our own tokens, plus KANJIDIC2 meanings,
+  // readings, strokes and levels (CC BY-SA 4.0, content/lookup/PROVENANCE.md); Hepburn romaji for the sheet, on demand
+  script: { load: async () => (await import('../content/lookup/script.json')).default as PackScript },
+  romanisation: { name: 'romaji', bcp47: 'ja-Latn', load: async () => (await import('./capabilities/romaji')).romaji },
   // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
   library: {
     load: async () => {
@@ -32,8 +41,11 @@ export const pack: LanguagePack = {
   // §3 pdTexts (CONTENT_PIPELINE §6.2, ADR-0050 Proposed): own-words graded retellings of public-domain works, on demand
   // (Japanese is written without spaces between sentences; provenance in content/pd/PROVENANCE.md)
   pdTexts: { sentenceSeparator: '', load: async () => (await import('../content/pd/retellings.json')).default as PackPdText[] },
-  // ADR-0051 (Proposed): reader tap-lookup glossary (curriculum lexicon + AI-drafted glosses of the reader texts), on demand
+  // ADR-0051 (Proposed): reader tap-lookup glossary (curriculum lexicon, JMdict senses (CC BY-SA 4.0), AI-drafted glosses where JMdict has none), on demand
   glossary: { load: async () => (await import('../content/lookup/glossary.json')).default as PackGlossary },
+  // §3.17c memory hooks, session themes and media-corner tips (ADR-0053 Proposed): AI-drafted, own words, on demand
+  hooks: { load: async () => (await import('../content/hooks/hooks.json')).default as PackHook[] },
+  themes: { load: async () => (await import('../content/hooks/themes.json')).default as PackThemes },
   // LANGUAGE_PACK_SPEC §3.1: build-time tokens of the reader texts (fugashi + UniDic: word, lemma, reading), on demand
   tokens: { load: async () => (await import('../content/lookup/tokens.json')).default as unknown as Record<string, PreToken[]> },
 };

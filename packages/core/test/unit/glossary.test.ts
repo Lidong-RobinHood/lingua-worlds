@@ -1,7 +1,7 @@
 // ADR-0051 (Proposed): reader lookup over the pack glossary and build-time tokens (UI_SPEC §3.5, LANGUAGE_PACK_SPEC §3.1).
 import { describe, expect, it } from 'vitest';
-import { buildLexicon, indexGlossary, lookupAt, readerSegments, retellingTexts, tapSegments, textLemmaCounts } from '../../src';
-import type { ContentUnitRow, PackGlossary, PackPdText, PreToken, ReaderText } from '../../src';
+import { buildLexicon, indexGlossary, lookupAt, readerSegments, readerSegmentsOf, retellingTexts, tapSegments, textLemmaCounts, withTextKeys } from '../../src';
+import type { ContentUnitRow, LanguagePack, PackGlossary, PackPdText, PreToken, ReaderText } from '../../src';
 
 const fold = (s: string) => s.toLowerCase();
 const glossary: PackGlossary = {
@@ -108,5 +108,29 @@ describe('readerSegments (build-time tokens)', () => {
     const unit: ContentUnitRow = { id: 'xx.lexeme.nagareru', kind: 'lexeme', difficulty: 9, lemmaKey: '流れる||v', json: { record: { lemma: '流れる', glosses: { en: 'flow' } } } };
     const counts = textLemmaCounts(text.text, segs, buildLexicon([unit], fold), { fold });
     expect(counts['流れる||v']).toBe(1);
+  });
+});
+
+describe('tokens found by the text itself (ADR-0052 addendum: lesson lines have no stable id)', () => {
+  const tokens = withTextKeys({ 'xx.scene.1': [['朝'], ['の'], ['茶屋', '', 'ちゃや'], ['で'], ['待っています', '待つ', 'まつ']] });
+  it('a text shown under another id (or none) gets the same build-time words', () => {
+    const segs = readerSegments({ id: '朝の茶屋で、待っています。', text: '朝の茶屋で、待っています。' }, tokens, tapSegments);
+    expect(segs.map((s) => s.text)).toEqual(['朝', 'の', '茶屋', 'で', '待っています']);
+    expect(segs[4]).toMatchObject({ lemma: '待つ', start: 6, end: 12 });
+  });
+  it('the id still wins, and punctuation or spacing differences do not matter for the text key', () => {
+    expect(readerSegments({ id: 'xx.scene.1', text: '朝の茶屋で 待っています' }, tokens, tapSegments)).toHaveLength(5);
+    expect(readerSegments({ id: 'other', text: '「朝の茶屋で」待っています！' }, tokens, tapSegments)).toHaveLength(5);
+  });
+  it('a different text is not matched', () => {
+    expect(readerSegments({ id: 'other', text: '夜の茶屋' }, tokens, () => [])).toEqual([]);
+  });
+  const pack = (over: object) => ({ text: {}, ...over }) as unknown as LanguagePack;
+  it('a pack with build-time tokens never falls back to single characters: a text without tokens has no tap words', () => {
+    expect(readerSegmentsOf(pack({ tokens: { load: async () => ({}) } }), { id: 'x', text: '夜の茶屋' }, tokens)).toEqual([]);
+  });
+  it('a pack with its own segmenter, or with neither, keeps the old behaviour', () => {
+    expect(readerSegmentsOf(pack({ text: { segmentWords: () => [{ text: 'a', start: 0, end: 1 }] } }), { id: 'x', text: 'a b' }).map((s) => s.text)).toEqual(['a']);
+    expect(readerSegmentsOf(pack({}), { id: 'x', text: 'le chat' }).map((s) => s.text)).toEqual(['le', 'chat']);
   });
 });

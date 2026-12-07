@@ -3,7 +3,7 @@
 // (audio through ClipPlayer). Re-reading changes nothing (no evidence, no `seen` count). Visibly unreviewed.
 import { useEffect, useState } from 'react';
 import type { FloorCulture, SeenRow } from '@lw/core';
-import { Screen } from '../../ui/components/Screen';
+import { Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -59,7 +59,7 @@ export function CultureShelf({ lang }: { lang: string }) {
     <Screen title={t('shelf.title', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
       <p className="muted small">{t('shelf.help')}</p>
       {items === undefined ? (
-        <p className="muted">{t('common.loading')}</p>
+        <Skeleton label={t('common.loading')} />
       ) : items.length === 0 ? (
         <EmptyState testId="shelf-empty">{t('shelf.empty')}</EmptyState>
       ) : (

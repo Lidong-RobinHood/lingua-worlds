@@ -5,6 +5,7 @@ import type { ReviewEvent } from '../model/events';
 import type { AuditRow, AuditStatus } from '../engine/AuditService';
 import type { CollectibleRow } from '../fun/Collectibles';
 import type { QuestRow } from '../fun/Quests';
+import type { JournalEntryRow, JournalVoiceRow, StampRow } from '../journey/types';
 import type {
   AppErrorRow,
   BackupMetaRow,
@@ -128,6 +129,19 @@ export interface LangRepo {
   putUserUnit(row: UserUnitRow): Promise<void>;
   /** M3: the capture inbox lists captured user units (existing `userUnits` store, index profileId). */
   listUserUnits(profileId: string): Promise<UserUnitRow[]>;
+
+  // ADR-0056 Journey shell (lang DB v3). Stamps and journal entries are append-only: there is no method that
+  // changes or removes one. Neither touches cards, the review log or mastery.
+  /** One transaction: adds the stamp and the journal entry unless they exist (same session again = no change). */
+  recordVisit(stamp: StampRow, entry: JournalEntryRow): Promise<{ added: boolean }>;
+  listStamps(profileId: string): Promise<StampRow[]>;
+  /** Oldest first. */
+  listJournal(profileId: string): Promise<JournalEntryRow[]>;
+  /** The optional voice note of an entry (opt-in per entry); a row with `deletedAt` and no data removes it. */
+  putJournalVoice(row: JournalVoiceRow): Promise<void>;
+  getJournalVoice(entryId: string): Promise<JournalVoiceRow | undefined>;
+  /** Entry ids of this profile that have a voice note (no audio is loaded). */
+  listJournalVoiceIds(profileId: string): Promise<string[]>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;
   loadUserTables(tables: Record<string, unknown[]>): Promise<void>;

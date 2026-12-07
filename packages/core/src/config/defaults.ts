@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 4;
+export const ENGINE_PARAMS_VERSION = 8;
 
 export const DAY_START_HOUR = 4;
 
@@ -54,10 +54,14 @@ export const EVIDENCE_WEIGHT = {
 export const PIECES_MAX_STABILITY_DAYS = 2;
 /** ADR-0047: distractor pieces added to the answer's own pieces (2 for answers of ≤ 2 pieces, else 3). */
 export const PIECES_DISTRACTORS = { min: 2, max: 3 } as const;
-/** ADR-0047: a one-token answer is cut into chunks of this many graphemes (single graphemes up to `singleUpTo`). */
 /** ADR-0047 comfort cap (owner: learner comfort): answers needing more pieces than this stay typed. */
 export const PIECES_MAX_NEEDED = 8;
-export const PIECES_CHUNK = { singleUpTo: 4, size: 2, maxChunks: 6 } as const;
+/** ADR-0047 addendum 3 (ENGINE_PARAMS_VERSION 8): one word is cut only at hyphens/apostrophes, into at most this many
+ * parts; never into letter chunks (replaces PIECES_CHUNK and PIECES_WHOLE_WORD_MAX). */
+export const PIECES_MAX_PARTS = 6;
+/** ADR-0055 addendum (ENGINE_PARAMS_VERSION 6): the optional "Say it" moment is offered only on a line short enough to
+ * repeat after one hearing — model clip up to maxMs, text up to maxTokens (words, or ~2 characters without spaces). */
+export const SAY_IT = { maxMs: 8000, maxTokens: 24 } as const;
 
 export const OVERCONFIDENCE = { window: 100, alertRate: 0.15, explicitAnswers: 50 } as const;
 
@@ -106,6 +110,8 @@ export const RESCUE_PER_SESSION = 3;
 export const RESCUE_PER_DAY = 5;
 export const PARK_DAYS = 7;
 export const HINT_FADE_REVIEWS = 2;
+/** ADR-0053: pack memory hooks shown per unit on the new-item card, after a miss and in the Library (ENGINE_PARAMS_VERSION 5). */
+export const MEMORY_HOOKS_SHOWN = 2;
 
 // ---- session builder and immersion floor (ALGORITHMS §9)
 export const OPENER_SEC = { firstOfDay: [10, 20], later: [0, 5] } as const;
@@ -383,6 +389,8 @@ export const MOCK_SEC_PER_ITEM = 45;
 export const MAX_CLOZE_GAP_SHARE = 0.5;
 /** ALGORITHMS §26.4: a sure-but-wrong item is re-asked 3–5 items later. */
 export const REASK_AFTER = [3, 5] as readonly [number, number];
+/** ALGORITHMS §9.4 / §26.4 (ENGINE_PARAMS_VERSION 8): re-asks per item and session; a re-ask missed again goes to FSRS. */
+export const REASK_MAX_PER_SESSION = 1;
 /** ALGORITHMS §9: reading-time estimate per token for text items (seconds). */
 export const TEXT_SEC_PER_TOKEN = 0.4;
 /** ALGORITHMS §12: silence between a clip and its slow repeat (ms). */
@@ -395,3 +403,8 @@ export const DAILY_GOAL_DEFAULT_MIN = 10;
 /** ALGORITHMS §7 level prior (ENGINE_PARAMS_VERSION 4): with no card and no K cell, a unit whose difficulty is below
  * (self-rated level d0 − marginD) counts as known for coverage. Evidence always wins over the prior. */
 export const COVERAGE_LEVEL_PRIOR = { enabled: true, marginD: 0 } as const;
+
+/** ADR-0056 Journey shell (ENGINE_PARAMS_VERSION 7): a journal voice note is short — it is stored in the language
+ * database and travels in the backup file (DATA_MODEL §0 exception for this one small recording). It has no effect on
+ * scheduling, ratings or mastery. */
+export const JOURNAL_VOICE = { maxMs: 30_000, maxBytes: 600_000 } as const;

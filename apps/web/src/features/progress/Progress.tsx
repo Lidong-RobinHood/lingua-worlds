@@ -6,12 +6,12 @@ import { MODEL_SKILLS } from '@lw/core';
 import type { CollectibleRow, ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
 import { Screen, Skeleton } from '../../ui/components/Screen';
 import { Icon } from '../../ui/components/Icon';
+import { Row, RowGroup } from '../../ui/components/Kit';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { MetaphorAlbum } from '../../ui/components/Collectibles';
-import { Ornament } from '../../ui/components/Mascot';
 
 interface LangProgress {
   rulers: Record<ModelSkill, { position: number; label: string }>;
@@ -46,8 +46,9 @@ export function Progress() {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
-  const { profile, langs } = useProfile();
-  const study = langs.filter((l) => l.enabled && l.role === 'study');
+  // ADR-0048 addendum 2: Me shows THE current language's progress only (switch in the top bar)
+  const { profile, study: allStudy, currentLang } = useProfile();
+  const study = allStudy.filter((l) => l.lang === currentLang);
   const [collectibles, setCollectibles] = useState<CollectibleRow[]>([]);
   const [data, setData] = useState<Record<string, LangProgress>>({});
   const [trail, setTrail] = useState<TrailState | undefined>();
@@ -81,19 +82,16 @@ export function Progress() {
     <Screen
       title={t('progress.title')}
       skin="progress"
+      hub
       actions={
         <button type="button" className="iconbtn" aria-label={t('home.settings')} onClick={() => nav.go('/settings/profile?from=me')}>
           <Icon name="settings" />
         </button>
       }
     >
-      <div className="card flush" data-testid="me-links">
-        <button type="button" className="list-row" onClick={() => nav.go('/languages')}>
-          <Icon name="globe" />
-          <span className="grow">{t('langs.title')}</span>
-          <Icon name="chevron" />
-        </button>
-      </div>
+      <RowGroup testId="me-links">
+        <Row icon="globe" title={t('langs.title')} value={allStudy.length > 1 ? String(allStudy.length) : undefined} onClick={() => nav.go('/languages')} />
+      </RowGroup>
       {trail && trail.totalDays > 0 && (
         <div className="card stack" data-testid="trail">
           {trail.welcomeBack && <p>{t('progress.welcomeBack')}</p>}
@@ -112,13 +110,9 @@ export function Progress() {
         const d = data[l.lang];
         return (
           <section key={l.lang} className="stack" data-testid={`progress-${l.lang}`}>
-            <Ornament name="divider" />
-            <h2 lang={m?.bcp47}>{m?.displayName.native ?? l.lang}</h2>
-            {entry?.pack.library && (
-              <button type="button" className="linkbtn" data-testid="progress-library" onClick={() => nav.go(`/library/${encodeURIComponent(l.lang)}`)}>
-                {t('library.link', { lang: m?.displayName.native ?? l.lang })}
-              </button>
-            )}
+            <h2 className="section-title" lang={m?.bcp47}>
+              {m?.displayName.native ?? l.lang}
+            </h2>
             {!d ? (
               <Skeleton label={t('common.loading')} />
             ) : (

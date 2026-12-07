@@ -1,7 +1,7 @@
 // Appearance adapter (UI_SPEC §4.1, §4.5, §7, §8): the only code that writes the root theming attributes after start.
 // public/boot-world.js does the same before first paint from the same `lingua-worlds:` keys (keep both in step).
 import { normalizeAppearance } from '@lw/core';
-import type { AppearancePort, AppearancePrefs, AppliedWorld, RootAttrs, WorldDefinition } from '@lw/core';
+import type { AppearancePort, AppearancePrefs, AppliedWorld, RootAttrs, ShellSkin, WorldDefinition } from '@lw/core';
 
 const KEY_PREFS = 'lingua-worlds:appearance';
 const KEY_WORLD = 'lingua-worlds:world';
@@ -31,7 +31,29 @@ function matches(q: string): boolean {
 }
 const QUERIES = ['(prefers-color-scheme: dark)', '(prefers-reduced-motion: reduce)', '(prefers-contrast: more)'];
 
+/** The part of the root element a shell skin writes (structural, so the rule is testable without a DOM). */
+export interface SkinRoot {
+  dataset: Record<string, string | undefined>;
+  style: { setProperty(name: string, value: string): void; removeProperty(name: string): void };
+}
+
+/** ADR-0056: sets or removes a shell skin on the root. Returns the property names now set (to remove next time).
+ * Only custom properties (`--…`) with plain colour-like values are written. */
+export function applyShellSkin(root: SkinRoot, previous: readonly string[], shell: ShellSkin | null): string[] {
+  const next = shell ? Object.entries(shell.vars).filter(([k, v]) => /^--[a-z0-9-]+$/.test(k) && /^[#a-z0-9 (),.%-]+$/i.test(v)) : [];
+  const keep = new Set(next.map(([k]) => k));
+  for (const k of previous) if (!keep.has(k)) root.style.removeProperty(k);
+  for (const [k, v] of next) root.style.setProperty(k, v);
+  if (shell) root.dataset.shell = shell.id;
+  else delete root.dataset.shell;
+  return [...keep];
+}
+
 export class WebAppearance implements AppearancePort {
+  private skinVars: string[] = [];
+  setShell(shell: ShellSkin | null): void {
+    this.skinVars = applyShellSkin(document.documentElement, this.skinVars, shell);
+  }
   readPrefs(): AppearancePrefs {
     return normalizeAppearance(readJson<unknown>(KEY_PREFS));
   }

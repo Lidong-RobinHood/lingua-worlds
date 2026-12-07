@@ -2,6 +2,8 @@
 import type { FacetCode, RegisterValue } from '../model/enums';
 import type { WorldDefinition } from './world';
 import type { PackLibrary } from '../library/Library';
+import type { PackHook, PackThemes } from '../memory/MemoryHooks';
+import type { PackJourney } from '../journey/types';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -47,26 +49,53 @@ export interface WordSegment {
   lemma?: string;
   /** Reading of the lemma from the build-time tokens (e.g. kana), never from an LLM (§3.1). */
   reading?: string;
+  /** ADR-0052: reading of the word as written, when it differs from `reading` (inflected words); for reading aids. */
+  surfaceReading?: string;
+  /** ADR-0052: the pack's own description of an inflected word's pieces (opaque to core; `details.describe` reads it). */
+  parts?: string;
 }
 
 /**
  * LANGUAGE_PACK_SPEC §3.1 build-time tokens of one of the pack's own texts (ADR-0051): tap words in text order as
- * `[surface, lemma ("" or absent = surface), reading?]`; punctuation is left out. Keyed by text or sentence id.
+ * `[surface, lemma ("" or absent = surface), reading?, surfaceReading?, parts?]` (ADR-0052: the last two feed reading
+ * aids and the word sheet; `parts` is pack-defined); punctuation is left out. Keyed by text or sentence id.
  */
-export type PreToken = [string, string?, string?];
+export type PreToken = [string, string?, string?, string?, string?];
 
 /** One entry of the pack glossary (ADR-0051): headword, optional reading, glosses per support language. */
 export interface PackGlossaryEntry {
   h: string;
   r?: string;
   g: Record<string, string>;
-  /** `curriculum`: the pack's curriculum lexicon; `drafted`: glossed for the pack's reader texts (AI-drafted). */
-  src: 'curriculum' | 'drafted';
+  /**
+   * Where `g` comes from — `curriculum`: the pack's curriculum lexicon; `drafted`: glossed for the pack's reader texts
+   * (AI-drafted); `dictionary`: no own gloss, only the licensed dictionary senses in `s`.
+   */
+  src: 'curriculum' | 'drafted' | 'dictionary';
+  /** ADR-0052: part-of-speech code (pack-defined; the pack's `details` turns it into a label). */
+  p?: string;
+  /** ADR-0052: curriculum difficulty on the shared scale (the sheet names the pack level it falls in). */
+  d?: number;
+  /** ADR-0052: level label of the easiest graded text the word occurs in (drafted entries). */
+  l?: string;
+  /** ADR-0052: example sentences, as indexes into `PackGlossary.ex`. */
+  e?: number[];
+  /**
+   * ADR-0052 addendum 2: senses from the licensed dictionary named in `PackGlossary.credit`, per support language:
+   * `[glosses, part-of-speech codes (space-separated, pack-defined)?]`. Languages listed here replace `g`.
+   */
+  s?: Record<string, ([string] | [string, string])[]>;
+  /** The dictionary marks the word as common (priority lists). */
+  c?: 1;
 }
 /** Pack glossary for tap-lookup after the learner's units (ADR-0051): entries + surface form → entry indexes. */
 export interface PackGlossary {
   entries: PackGlossaryEntry[];
   forms: Record<string, number[]>;
+  /** ADR-0052: ids of the pack's own sentences used as examples (retelling sentences, shown contexts). */
+  ex?: string[];
+  /** ADR-0052 addendum 2: credit line of the licensed dictionary behind the entries' `s` senses (shown with them). */
+  credit?: string;
 }
 
 /** LANGUAGE_PACK_SPEC §3.7 inline reading aid on a display text (ruby, IPA, liaison mark …). */
@@ -77,14 +106,80 @@ export interface ReadingAnnotation {
   ruby: string;
 }
 /**
- * LANGUAGE_PACK_SPEC §3.7 reading aids (hook, M3). A pack declares only modes it has data for; `annotate` returns
- * undefined when it has no data for this text, and the reader then shows the plain text (never invented aids).
+ * LANGUAGE_PACK_SPEC §3.7 reading aids (ADR-0052). A pack declares only modes it has data for. `annotate` returns the
+ * ruby spans inside one tap word (offsets into `seg.text`) from the word's build-time reading, or undefined when it
+ * has none — the word is then shown plain (never invented aids).
  */
 export interface ReadingAids {
-  /** Mode ids (e.g. furigana always/tap/never/auto-known); labels are UI keys `reader.aidMode.<id>`. */
+  /** Mode ids; core knows `always`, `auto-known` (hide for known words) and `never`; labels are UI keys `reader.aidMode.<id>`. */
   modes: string[];
   defaultMode: string;
-  annotate(text: string, mode: string): ReadingAnnotation[] | undefined;
+  annotate(seg: Pick<WordSegment, 'text' | 'lemma' | 'reading' | 'surfaceReading'>): ReadingAnnotation[] | undefined;
+}
+
+/** ADR-0052: what the word sheet asks the pack about one tapped word (LANGUAGE_PACK_SPEC §3.2). */
+export interface WordDetailQuery {
+  surface: string;
+  /** Dictionary form the lookup found (entry headword), or the surface. */
+  headword: string;
+  reading?: string;
+  /** Part-of-speech code of the entry (glossary `p`, unit record `pos`). */
+  pos?: string;
+  /** `WordSegment.parts` of the tapped word. */
+  parts?: string;
+}
+/** One piece of an inflected word with a plain-words note per support language. */
+export interface WordPartNote {
+  text: string;
+  /** Dictionary form of the piece, when it differs. */
+  base?: string;
+  note: Record<string, string>;
+}
+export interface WordDetails {
+  /** Part-of-speech label per support language. */
+  pos?: Record<string, string>;
+  /** Short fact lines per support language (gender + article, plural, tense and person …). */
+  facts?: Record<string, string>[];
+  /** Inflection breakdown: the surface as pieces (stem + endings, verb + clitics …). */
+  parts?: WordPartNote[];
+  /** Characters of the headword worth a breakdown (the pack's `script` data is then looked up for them). */
+  chars?: string[];
+}
+/** ADR-0052 pack capability: language facts for the word sheet. Pure; never invents a form or a gloss. */
+export interface WordDetailProvider {
+  describe(q: WordDetailQuery): WordDetails;
+  /** ADR-0052 addendum 2: plain-words lines about one character's dictionary data (`rd`, `lv`), per support language. */
+  charFacts?(c: PackCharInfo): Record<string, string>[];
+}
+/** ADR-0052 `scriptAids` subset: notes on one character (meaning AI-drafted and labelled; readings and example words
+ * derived from the pack's own build-time tokens; addendum 2: `m`, `rd`, `n`, `lv` from a licensed character dictionary). */
+export interface PackCharInfo {
+  g?: Record<string, string>;
+  /** Readings seen in the pack's texts (most frequent first). */
+  r?: string[];
+  /** Example words from the pack's texts, as `word reading`. */
+  w?: string[];
+  /** Meanings per support language from the character dictionary named in `PackScript.credit`. */
+  m?: Record<string, string>;
+  /** Dictionary readings by kind (pack-defined kinds; the pack's `details.charFacts` labels them). */
+  rd?: Record<string, string[]>;
+  /** Stroke count. */
+  n?: number;
+  /** Pack-defined level marks (school grade, exam level …), labelled by `details.charFacts`. */
+  lv?: Record<string, number>;
+}
+/** ADR-0052 addendum 2: the pack's character notes plus the credit line of the dictionary behind `m`/`rd`/`n`/`lv`. */
+export interface PackScript {
+  credit?: string;
+  chars: Record<string, PackCharInfo>;
+}
+/**
+ * ADR-0052 addendum 2 / LANGUAGE_PACK_SPEC §3.7: a romanisation of the pack's readings (e.g. Hepburn for kana), shown
+ * only in the word sheet when the learner turns it on. `pos` is the pack's part-of-speech code of the word, so a pack
+ * can spell particles as they sound. Undefined when the reading cannot be romanised with certainty.
+ */
+export interface Romaniser {
+  romanise(reading: string, hint?: { pos?: string }): string | undefined;
 }
 
 /** A licensed dictionary entry (PRIVACY_AND_LICENSES §5; JMdict / Wiktextract subsets in M3 when fetched). */
@@ -218,8 +313,8 @@ export interface LanguagePack {
   readingAids?: ReadingAids;
   /** Licensed dictionary for tap-lookup after the pack's own unit glosses (M3; optional). */
   dictionary?: Dictionary;
-  /** LANGUAGE_PACK_SPEC §3.15 culture data: the seasonal calendar (M6). */
-  calendar?: PackCalendar;
+  /** LANGUAGE_PACK_SPEC §3.15 culture data: the seasonal calendar (M6), loaded on demand (UI_SPEC §10 start-up budget). */
+  calendar?: { load(): Promise<PackCalendar> };
   /** LANGUAGE_PACK_SPEC §3.16 world: progress metaphor with collectibles, and the quest templates (ALGORITHMS §22). */
   fun?: PackFun;
   /** §3.16 world: theme tokens, mascot, progress metaphor, transition, mascot copy (M3; optional until every pack declares it). */
@@ -238,6 +333,23 @@ export interface LanguagePack {
   glossary?: { load(): Promise<PackGlossary> };
   /** ADR-0051 / §3.1: build-time tokens of the pack's reader texts (by text or sentence id), on demand. */
   tokens?: { load(): Promise<Record<string, PreToken[]>> };
+  /**
+   * §3.17c memory hooks (ADR-0053 Proposed): per-unit mnemonics, media and culture anchors, contrast pairs and tiny
+   * scenes in the support languages, on demand. Teaching notes only: never shown beside an open recall.
+   */
+  hooks?: { load(): Promise<PackHook[]> };
+  /** §3.17c session themes and media-corner tips (ADR-0053 Proposed; ALGORITHMS §9.7), on demand. */
+  themes?: { load(): Promise<PackThemes> };
+  /** ADR-0052 (Proposed) / §3.2: part of speech, forms and inflection breakdown for the word sheet, on demand
+   * (the rule tables load with the first opened sheet, not with the app). */
+  details?: { load(): Promise<WordDetailProvider> };
+  /** ADR-0052 (Proposed) / §3.17 subset: per-character notes for the word sheet, on demand. */
+  script?: { load(): Promise<PackScript> };
+  /** ADR-0052 addenda 2 and 4: romanisation of readings for the word sheet and, when on, a line under the text ("Show romaji"-type setting), on demand. */
+  romanisation?: { /** Name of the system as the setting shows it (e.g. "romaji"). */ name: string; /** BCP-47 tag of the romanised text (addendum 4: the `lang` of the line under the text). */ bcp47?: string; load(): Promise<Romaniser> };
+  /** §3.17d journey (ADR-0056): the rail line, day and night colours, the guide and the places with their drawn
+   * scenes, on demand. The Journey shell is offered only for packs that declare it. */
+  journey?: { load(): Promise<PackJourney> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */
@@ -301,6 +413,11 @@ export interface PackCalendarEvent extends CalendarEvent {
   review: 'unreviewed' | 'approved';
 }
 export interface PackCalendar {
+  /**
+   * The language's own region(s) (ISO 3166-1, e.g. ["JP"]): the calendar's default region when the learner has not
+   * chosen one (ADR-0057). Each must be in some event's `regionScope`.
+   */
+  homeRegions: string[];
   events: PackCalendarEvent[];
   /** precomputed date tables (ALGORITHMS §21; none needed when every rule is fixed, weekday or Easter-based). */
   tables: CalendarTables;

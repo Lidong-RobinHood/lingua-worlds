@@ -18,10 +18,9 @@ export interface IndexProps {
   statuses: Map<string, UnitMasteryState>;
   query: Record<string, string>;
   order: string[];
-  otherLangs: { lang: string; name: string; bcp47: string }[];
 }
 
-export function LibraryIndex({ entry, lib, statuses, query, order, otherLangs }: IndexProps) {
+export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps) {
   const s = useServices();
   const nav = useNav();
   const tLib = useTLib();
@@ -84,15 +83,6 @@ export function LibraryIndex({ entry, lib, statuses, query, order, otherLangs }:
 
   return (
     <div className="stack lib-view" data-testid="library">
-      {otherLangs.length > 0 && (
-        <div role="group" aria-label={tLib('library.languages')} className="row">
-          {otherLangs.map((o) => (
-            <button key={o.lang} type="button" className="lib-chip" aria-pressed={o.lang === lang} onClick={() => nav.go(`/library/${encodeURIComponent(o.lang)}`)} lang={o.bcp47}>
-              {o.name}
-            </button>
-          ))}
-        </div>
-      )}
       <div role="group" aria-label={tLib('library.sections')} className="lib-tabs" data-tab={tab}>
         {TABS.map((k) => (
           <button key={k} type="button" className="lib-tab" aria-pressed={tab === k} onClick={() => go({ tab: k === 'grammar' ? undefined : k })} data-testid={`lib-tab-${k}`}>

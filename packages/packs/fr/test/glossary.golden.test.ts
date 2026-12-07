@@ -6,6 +6,12 @@ import type { ContentUnitRow, PackGlossary, PackPdText } from '@lw/core';
 import units from '../content/seed/units.json';
 import glossary from '../content/lookup/glossary.json';
 import retellings from '../content/pd/retellings.json';
+import floorCulture from '../content/floor/culture.json';
+import floorNatural from '../content/floor/natural.json';
+import floorScenes from '../content/floor/scenes.json';
+import hooks from '../content/hooks/hooks.json';
+import themes from '../content/hooks/themes.json';
+import contexts from '../content/seed/contexts.json';
 import { pack } from '../src';
 
 const fold = foldOf(pack);
@@ -65,6 +71,51 @@ describe('fr retellings: hit rate (ADR-0051 target ≥ 90 % of content-word taps
   it(`every word: ${hits}/${n}; content words: ${contentHits}/${content}; guesses: ${guessed}`, () => {
     expect(contentHits / content).toBeGreaterThanOrEqual(0.95);
     expect(hits / n).toBeGreaterThanOrEqual(0.95);
+    expect(guessed / n).toBeLessThan(0.02);
+  });
+});
+
+// ADR-0052 addendum: the lines a lesson shows (floor scene / natural-speed / culture lines, example sentences, a new
+// item's example, memory-hook anchors, theme titles) through the same lookup: golden words and the hit rate.
+describe('fr lesson texts: lookup (golden words and hit rate)', () => {
+  const example = (u: (typeof units)[number]) => (u.json.record as { examplePattern?: string }).examplePattern?.trim();
+  const lines: string[] = [
+    ...floorScenes.map((x) => x.text),
+    ...floorNatural.map((x) => x.text),
+    ...floorCulture.map((x) => x.text),
+    ...contexts.map((c) => c.text),
+    ...units.map(example).filter((x): x is string => !!x),
+    ...(hooks as { tl?: string }[]).map((h) => h.tl).filter((x): x is string => !!x),
+    ...themes.themes.map((t) => t.title.text),
+  ];
+  const look = (line: string, word: string) => {
+    const segs = readerSegmentsOf(pack, { id: line, text: line });
+    const k = segs.findIndex((s) => s.text === word);
+    expect(k, `${word} in ${line}`).toBeGreaterThanOrEqual(0);
+    return lookupAt(line, segs, k, lx, opts);
+  };
+  const first = (word: string) => look(lines.find((l) => readerSegmentsOf(pack, { id: l, text: l }).some((s) => s.text === word))!, word);
+  it.each([['médecin', 'médecin'], ['samedi', 'samedi'], ['installent', 'installer'], ['voudrais', 'vouloir'], ['thé', 'thé']] as [string, string][])('%s is found as %s, not as a guess', (word, head) => {
+    const h = first(word);
+    expect(h.via).not.toBe('none');
+    expect(h.guessed ?? false).toBe(false);
+    expect([...h.entries.map((e) => e.headword), ...(h.gloss ?? []).map((e) => e.h)]).toContain(head);
+  });
+  let n = 0;
+  let hits = 0;
+  let guessed = 0;
+  for (const line of lines) {
+    const segs = readerSegmentsOf(pack, { id: line, text: line });
+    segs.forEach((s, k) => {
+      if (/^\p{N}+$/u.test(s.text)) return;
+      const h = lookupAt(line, segs, k, lx, opts);
+      n++;
+      hits += h.via !== 'none' ? 1 : 0;
+      guessed += h.guessed ? 1 : 0;
+    });
+  }
+  it(`every word of the lesson texts: ${hits}/${n} found, ${guessed} of them as a labelled guess`, () => {
+    expect(hits / n).toBeGreaterThanOrEqual(0.97);
     expect(guessed / n).toBeLessThan(0.02);
   });
 });

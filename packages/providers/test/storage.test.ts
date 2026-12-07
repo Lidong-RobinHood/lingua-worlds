@@ -13,7 +13,7 @@ const ev = (id: string, ts: number, over: Partial<ReviewEvent> = {}): ReviewEven
 describe('schema', () => {
   it('backup table keys match the Dexie primary keys', () => {
     for (const [t, keys] of Object.entries(CORE_BACKUP_TABLES)) expect(primaryKeyFields(CORE_STORES[1]![t]!), t).toEqual([...keys]);
-    for (const [t, keys] of Object.entries(LANG_BACKUP_TABLES)) expect(primaryKeyFields(LANG_STORES[1]![t]!), t).toEqual([...keys]);
+    for (const [t, keys] of Object.entries(LANG_BACKUP_TABLES)) expect(primaryKeyFields(LANG_STORES[LANG_DB_VERSION]![t]!), t).toEqual([...keys]);
   });
   it('database names carry the shared-origin prefix (ADR-0035)', async () => {
     const deps = freshIdb();

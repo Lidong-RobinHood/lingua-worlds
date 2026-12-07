@@ -42,7 +42,7 @@ The `connect-src` list is generated from `providers.config.ts` and pack manifest
 ### 3.3 Third parties that may receive data (only when enabled and triggered)
 | Provider kind | Example adapters | What is sent | Notes shown to the learner |
 |---|---|---|---|
-| STT | Groq Whisper (suggested once speech is enabled); Web Speech (browser vendor's service) only where available — not in iPhone Home Screen apps | audio of that utterance | "Your voice is sent to <vendor> for transcription." Default is no STT: the offline route keeps recordings on the device. Whisper-WASM (local) is [P]. |
+| STT | Groq Whisper (suggested once speech is enabled); Web Speech (browser vendor's service) only where available — not in iPhone Home Screen apps | audio of that utterance | "Your voice is sent to <vendor> for transcription." Default is no STT: the offline route keeps recordings on the device. On-device Whisper (`whisper-local`, ADR-0055) downloads the model from our own site on the learner's tap and sends no audio anywhere. |
 | LLM | Mistral, Groq (suggested default chain, bring-your-own-key); OpenRouter (optional); Gemini (optional, never default, with the EEA/CH/UK warning); later Claude, OpenAI | exercise + learner text (minimised) | per-provider "free tier may use your text to improve their models: <yes/no/unknown>" badge and "terms checked on <date>" link (§3.5). |
 | TTS (optional) | cloud TTS later | text to speak | pack audio is pre-generated, so this is rare. |
 | Sync **[P]** | GitHub Gist API | backup bundle (no keys) | private Gist; fine-grained token. |
@@ -77,7 +77,8 @@ CI (`pnpm check:licences`): every file under `assets/`, `packages/packs/*/conten
 ### 5.3 Current classification (from W3 R2.2, W5, W7, W7b, W8, W14, W17, W18, W19; verify each at download)
 | Resource | Licence (as researched) | Class | Notes |
 |---|---|---|---|
-| JMdict, KANJIDIC2, KRADFILE (EDRDG) | CC BY-SA 4.0 (verified W3) | commit (subset) | About-screen credit; ship licence; monthly refresh job (EDRDG update duty); data folder CC BY-SA |
+| JMdict, KANJIDIC2 (EDRDG) | CC BY-SA 4.0 (verified W3; jmdict-simplified 3.6.2+20261201004531 checked 2026-12-07) | commit (subset) — **approved by the owner 7 Dec 2026** (ADR-0052 addendum 2); ledger rows `jmdict`, `kanjidic2` | About-screen credit (CREDITS.md) and a source line under each word sheet; licence text `assets/LICENSES/CC-BY-SA-4.0.txt`; derived files `packages/packs/ja/content/lookup/glossary.json`, `script.json` are CC BY-SA 4.0 (folder `LICENSE`, `PROVENANCE.md`); refresh by bumping the pinned release (no automatic job yet) |
+| KRADFILE (EDRDG) | EDRDG licence (CC BY-SA 4.0) | not used | |
 | KanjiVG | CC BY-SA 3.0 (verify) | commit (needed kanji only) | attribution |
 | Lexique 4.15 | CC BY-SA 4.0 (verified W3) | commit (trimmed) | French frequency cross-check for S0 |
 | wordfreq data (ja, fr, es word frequencies) | CC BY-SA 4.0 for the data, Apache-2.0 for the code (as researched; **not yet verified** — check the project page and add the ledger row before the first S0 run, M3) | build-time only; derived ranks committed in the pack's share-alike data folder | S0 open frequency source (LANGUAGE_PACK_SPEC §9.1); data frozen in 2024, so ranks reflect older web/subtitle text |

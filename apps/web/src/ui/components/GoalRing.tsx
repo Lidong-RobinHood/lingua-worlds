@@ -6,15 +6,15 @@ const C = 2 * Math.PI * R;
 export function GoalRing({ done, goal, label, unit }: { done: number; goal: number; label: string; unit: string }) {
   const f = goal > 0 ? Math.min(1, done / goal) : 0;
   return (
-    <div className="goal-ring" role="img" aria-label={label} data-testid="goal-ring" data-done={done} data-goal={goal}>
+    <div className="goal-ring" role="img" aria-label={label} data-testid="goal-ring" data-done={done} data-goal={goal} data-full={goal > 0 && done >= goal ? 'true' : undefined}>
       <svg viewBox="0 0 84 84" aria-hidden="true" focusable="false">
         <circle className="track" cx="42" cy="42" r={R} fill="none" strokeWidth="9" />
         <circle className="fill anim" cx="42" cy="42" r={R} fill="none" strokeWidth="9" strokeDasharray={C} strokeDashoffset={C * (1 - f)} style={{ ['--ring-c' as string]: String(C) }} opacity={f > 0 ? 1 : 0} />
       </svg>
       <span className="goal-num" aria-hidden="true">
         <span>
-          {done}{' '}
-          <small>{goal > 0 ? `/ ${goal} ${unit}` : unit}</small>
+          {done}
+          <small>{goal > 0 ? `/\u00a0${goal}\u00a0${unit}` : unit}</small>
         </span>
       </span>
     </div>

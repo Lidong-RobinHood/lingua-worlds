@@ -1,7 +1,7 @@
 // TEST_PLAN §7 E-scenarios of the M2a acceptance list (ROADMAP M2a): E3, E4, E11, E16, E17, E20 (E2, E5, E19 elsewhere).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, ensureTyping, onboard, runSession, pickPlace, tab, typeAnswer } from './helpers';
+import { correctAnswer, dump, ensureTyping, onboard, pickPlace, runSession, switchLang, tab, typeAnswer } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -11,9 +11,7 @@ const OWNER = { extraLangs: [{ name: 'French', level: 'B1' }], packs: [{ id: 'ja
 const NATIVE: Record<string, string> = { ja: '日本語', fr: 'français', es: 'español' };
 /** OWNER studies two packs, so Home shows the language choice; wait for it (the profile can still be loading). */
 async function pickLang(page: Page, lang: string) {
-  const b = page.getByRole('group', { name: 'Language' }).getByRole('button', { name: NATIVE[lang]!, exact: true });
-  await b.click();
-  await expect(b).toHaveAttribute('aria-pressed', 'true');
+  await switchLang(page, lang);
 }
 type SessionRow = { completed: boolean; langs: string[]; floor?: { slots: Record<string, string>; voiceFirst: string } };
 
@@ -33,12 +31,23 @@ for (const lang of ['ja', 'fr']) {
     expect(r.floor).toEqual(expect.arrayContaining(['opener', 'natural', 'culture']));
     const events = (await dump(page, `lingua-worlds:lang-${lang}`, 'reviewLog')) as { kind: string; unitId: string; confidence?: string }[];
     // §26.1: the guess-first pretest is for grammar and chunk units only (PRETEST_KINDS; lexemes: off); a plan may introduce only words
-    const kindOf = new Map(((await dump(page, `lingua-worlds:lang-${lang}`, 'c_units')) as { id: string; kind: string }[]).map((u) => [u.id, u.kind]));
-    const newGrammar = events.some((e) => e.kind === 'review' && ['grammar', 'chunk'].includes(kindOf.get(e.unitId) ?? ''));
-    expect(r.pretests >= 1).toBe(newGrammar);
+    const units = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_units')) as { id: string; kind: string; register?: string }[];
+    const kindOf = new Map(units.map((u) => [u.id, u.kind]));
+    const newGrammar = [...new Set(events.filter((e) => e.kind === 'review' && ['grammar', 'chunk'].includes(kindOf.get(e.unitId) ?? '')).map((e) => e.unitId))];
+    // The pretest is a W item in another practice context than the entry task, and W asks in the unit's own register
+    // first (§4 rotation), so a unit with a single own-register practice context gets no pretest today. Which units a
+    // plan introduces depends on the rng (CI flake, fr.gram.AR03/PT09). Owner decision 7 Dec 2026: add content, not
+    // change the engine — AR03, PT09 and PT01 now have more sentences; the units still without a second one are the
+    // KNOWN_GAPS in packages/packs/<pack>/test/pretest.test.ts, so the check stays per unit until that list is empty.
+    const contexts = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_contexts')) as { unitIds: string[]; register?: string; heldOut?: boolean; heldOutFor?: string[] }[];
+    const practice = (id: string) => contexts.filter((c) => c.unitIds.includes(id) && !(c.heldOutFor?.includes(id) || (c.unitIds[0] === id && c.heldOut)));
+    const ownRegister = (id: string) => practice(id).filter((c) => (c.register ?? 'neutral') === (units.find((u) => u.id === id)?.register ?? 'neutral')).length;
+    const pretestable = newGrammar.filter((id) => ownRegister(id) >= 2);
+    const pretested = new Set(events.filter((e) => e.kind === 'pretest').map((e) => e.unitId));
+    expect([...pretested].sort()).toEqual(pretestable.sort());
+    expect(r.pretests >= 1).toBe(pretestable.length > 0);
     // a new grammar/chunk card teaches: its example sentence (+ translation) is shown (seed units all carry one)
-    if (newGrammar) expect(r.introExamples).toBeGreaterThanOrEqual(1);
-    expect(events.some((e) => e.kind === 'pretest')).toBe(newGrammar);
+    if (newGrammar.length) expect(r.introExamples).toBeGreaterThanOrEqual(1);
     expect(events.some((e) => e.kind === 'review' && e.confidence === 'sure')).toBe(true);
     const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as SessionRow[];
     expect(sessions).toEqual([expect.objectContaining({ completed: true, langs: [lang] })]);
@@ -70,10 +79,19 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Cas
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.getByRole('button', { name: '5 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
+  test.setTimeout(240_000);
   let checkedBar = false;
   let sawPartial = false;
-  for (let guard = 0; guard < 120 && !sawPartial; guard++) {
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
+  // which items a lesson draws is random: keep going with "One more mini-round?" until a recall with an accented
+  // answer came up (CI flake 7 Dec 2026: a single 5-minute lesson sometimes had none)
+  let rounds = 0;
+  for (let guard = 0; guard < 600 && !sawPartial; guard++) {
+    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) {
+      if (++rounds >= 8) break;
+      await page.getByRole('button', { name: 'One more mini-round?' }).click();
+      await page.getByTestId('lesson').waitFor();
+      continue;
+    }
     for (const name of ['Got it', 'Continue', 'Next']) {
       const b = page.getByRole('button', { name, exact: true });
       if (await b.isVisible()) {
@@ -87,7 +105,7 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Cas
       continue;
     }
     if (await page.getByTestId('floor-echo').isVisible()) {
-      await page.getByLabel('Type this line').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
+      await page.getByTestId('floor-echo').locator('input').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       continue;
     }
@@ -149,26 +167,30 @@ test('E11: offline after install → a session still runs', async ({ page, conte
 });
 
 test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; opening ES runs a single-language session', async ({ page }) => {
-  test.setTimeout(150_000); // 50 plan checks (each opens the place sheet) take most of the default 30 s on WebKit
+  test.setTimeout(300_000); // 50 plan checks (each opens the place sheet) take most of the default 30 s on WebKit
   await onboard(page, { ...OWNER, packs: [...OWNER.packs, { id: 'es', role: 'trial' }] });
   const ctxs = ['transit', 'home', 'desk'];
   const mins = ['2 min', '5 min', '15 min'];
-  const group = page.getByRole('group', { name: 'Language' });
-  await expect(group.getByRole('button')).toHaveCount(2);
-  await expect(group.getByRole('button', { name: NATIVE.es!, exact: true })).toHaveCount(0);
+  // the language sheet offers the two study languages; the trial language is listed apart
+  await page.getByTestId('lang-switch').click();
+  await expect(page.getByTestId('lang-sheet').locator('button.choice')).toHaveCount(2);
+  await expect(page.getByTestId('lang-es')).toHaveCount(0);
+  await page.getByTestId('sheet-close').click();
   for (let k = 0; k < 50; k++) {
     await pickPlace(page, ctxs[k % 3]!);
     await page.getByRole('button', { name: mins[Math.floor(k / 3) % 3]!, exact: true }).click();
-    await group.getByRole('button', { name: NATIVE[k % 2 ? 'fr' : 'ja']!, exact: true }).click();
+    await switchLang(page, k % 2 ? 'fr' : 'ja');
     const card = page.getByTestId('plan-card');
     await expect(card).toContainText(NATIVE[k % 2 ? 'fr' : 'ja']!);
     await expect(card).not.toContainText(NATIVE.es!);
   }
+  await switchLang(page, 'ja');
   await tab(page, 'Me');
   await page.getByTestId('progress-ja').getByTestId('mastery').waitFor();
   await expect(page.getByTestId('progress-es')).toHaveCount(0);
   await tab(page, 'Today');
-  await page.getByRole('button', { name: 'Open', exact: true }).click();
+  await page.getByTestId('lang-switch').click();
+  await page.getByTestId('trial-langs').getByRole('button', { name: 'Open', exact: true }).click();
   await runSession(page, 'es');
   const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as SessionRow[];
   expect(sessions.map((x) => x.langs)).toEqual([['es']]);

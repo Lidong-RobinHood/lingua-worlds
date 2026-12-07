@@ -1,6 +1,7 @@
 // Pilot tier of `pnpm check:packs` (LANGUAGE_PACK_SPEC §4 with the † values, §9.1 slice, §9.4 ceiling; ROADMAP M7).
 // Reads only committed files: pack content, the audio manifest, the curriculum, the QC report and the manifest source.
 import { pdChecks } from './check-packs-pd.mjs';
+import { hooksChecks } from './check-packs-hooks.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -94,6 +95,9 @@ export function pilotChecks(id, dir, read) {
   const okRule = (r) => (r?.kind === 'fixed' && r.month >= 1 && r.month <= 12 && r.day >= 1 && r.day <= 31) || (r?.kind === 'weekday' && r.weekday >= 0 && r.weekday <= 6 && (r.nth === -1 || (r.nth >= 1 && r.nth <= 5))) || (r?.kind === 'computed' && (r.base === 'easter' || (r.base === 'table' && cal.tables?.[r.tableId])));
   const badEv = ev.filter((e) => !okRule(e.rule) || !e.regionScope?.length || !e.name || !Object.keys(e.note ?? {}).length || !['unreviewed', 'approved'].includes(e.review));
   check(`calendar: ≥ ${PILOT.calendar} events, each with a date rule, region scope, TL name, notes and review state`, ev.length >= PILOT.calendar && badEv.length === 0, `${ev.length} events${badEv.length ? `; bad: ${badEv.map((e) => e.id).join(', ')}` : ''}`);
+  // ADR-0057: the pack names its own region(s), the calendar's default; each one must have events
+  const home = Array.isArray(cal.homeRegions) ? cal.homeRegions : [];
+  check("calendar: homeRegions names the language's own region(s), each with events", home.length > 0 && home.every((h) => ev.some((e) => (e.regionScope ?? []).includes(h))), home.join(', ') || 'missing');
 
   // ---- commute († ≥ 80 drills): the commute builds drills at runtime from practice contexts with a rendered,
   // loudness-normalised clip (CommuteService; ADR-0045), so a drill = such a context
@@ -115,6 +119,7 @@ export function pilotChecks(id, dir, read) {
   check('story: chapter target units are in the slice', !!s1 && badTargets.length === 0, badTargets.join(', '));
 
   pdChecks(dir, check); // ADR-0050 (Proposed): PD retellings, when the pack ships them
+  hooksChecks(dir, check); // ADR-0053 (Proposed): memory hooks, session themes and media corner, when shipped
   for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
   // human review state (verification S9): automatic checks never stand in for the native-speaker review
   const ck = resolve(dir, 'floor/CHECKED.md');

@@ -1,0 +1,18 @@
+/* ADR-0055 speaking control: existing tokens only. Differences are amber (never red, UI_SPEC §1). */
+.speak-btn { min-width: 132px; min-height: 48px; }
+.speak-live { animation: speak-pulse 1.4s ease-in-out infinite; }
+@keyframes speak-pulse { 50% { box-shadow: 0 0 0 6px var(--c-primary-soft); } }
+@media (prefers-reduced-motion: reduce) { .speak-live { animation: none; } }
+.speak-meter { flex: 1; min-width: 80px; max-width: 220px; height: 12px; border-radius: 6px; background: var(--c-surface-2); border: 1px solid var(--c-line); overflow: hidden; }
+.speak-meter > span { display: block; height: 100%; background: var(--c-ok); transform-origin: left center; transition: transform 90ms linear; }
+.speak-diff { background: var(--c-retry-soft); color: var(--c-text); border-bottom: 2px solid var(--c-retry); border-radius: var(--r-sm); padding: 0 2px; }
+.speak-result { padding: var(--s-3); border-radius: var(--r-md); background: var(--c-surface-2); }
+.speak-help { padding: var(--s-3); border-radius: var(--r-md); background: var(--c-retry-soft); }
+.speak-typing { min-height: 44px; align-self: flex-start; }
+.speak-progress { width: 100%; height: 12px; }
+/* "Say it" card of a lesson and the self-check group (shared: no browser-default fieldset border) */
+.say-it-head { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
+.say-it { text-align: left; }
+/* in a lesson the screen's Continue is sticky at the bottom: a result scrolled into view stops above it */
+.lesson .speak-result { scroll-margin-bottom: calc(var(--s-3) + var(--s-6) + 64px + env(safe-area-inset-bottom, 0px)); }
+

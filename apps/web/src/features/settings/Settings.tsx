@@ -2,14 +2,15 @@
 // network log, delete all data (export offered first).
 import { useEffect, useState } from 'react';
 import type { RequestLogRow } from '@lw/core';
-import { Pills, Screen } from '../../ui/components/Screen';
+import { Pills, Screen, Sheet } from '../../ui/components/Screen';
+import { Row, RowGroup, SwitchRow } from '../../ui/components/Kit';
+import { useToast } from '../../state/toast';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { parsePath, useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { RestoreBackup } from './RestoreBackup';
 import { Appearance } from './Appearance';
-import { Icon } from '../../ui/components/Icon';
 
 function dateStr(ms: number, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(ms);
@@ -19,8 +20,8 @@ export function Settings() {
   const s = useServices();
   const { t, lang: uiLang, setLang } = useI18n();
   const nav = useNav();
+  const toast = useToast();
   const { profile, langs, reload } = useProfile();
-  const [msg, setMsg] = useState('');
   const [persisted, setPersisted] = useState<boolean | undefined>();
   const [lastBackup, setLastBackup] = useState<number | undefined>();
   const [log, setLog] = useState<RequestLogRow[]>([]);
@@ -28,6 +29,7 @@ export function Settings() {
   const [update, setUpdate] = useState(false);
   const [evening, setEvening] = useState(true);
   const [pieces, setPieces] = useState(true);
+  const [romanised, setRomanised] = useState(false);
   /** Back returns where Settings was opened from: Me (the Progress tab) or Today */
   const backTo = parsePath(nav.path).query.from === 'me' ? '/progress' : '/';
 
@@ -40,6 +42,7 @@ export function Settings() {
   useEffect(() => {
     if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'eveningNew').then((v) => setEvening(v ?? true));
     if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'offerPieces').then((v) => setPieces(v ?? true));
+    if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'showRomanised').then((v) => setRomanised(v ?? false));
   }, [s, profile]);
 
   if (!profile) return null;
@@ -54,7 +57,7 @@ export function Settings() {
     await s.repos.core.setMeta('lastBackupAt', now.getTime());
     await s.repos.core.putBackupMeta({ id: `${now.getTime()}`, ts: now.getTime(), kind: 'file', bytes: text.length, includedSecrets: false });
     setLastBackup(now.getTime());
-    setMsg(t('settings.exported'));
+    toast.show(t('settings.exported'));
     return true;
   }
 
@@ -64,141 +67,141 @@ export function Settings() {
     await reload();
   }
 
+  const putSetting = (key: string, value: boolean) => {
+    void s.repos.core.putSetting({ profileId: profile.id, key, value, updatedAt: s.clock.now().getTime() });
+    toast.show(t('toast.saved'));
+  };
+  // ADR-0052 addendum 2: "Show romaji"-type setting, offered only when an enabled pack declares a romanisation
+  const romanNames = [
+    ...new Set(
+      langs
+        .filter((l) => l.enabled)
+        .map((l) => s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.romanisation?.name)
+        .filter((x): x is string => !!x),
+    ),
+  ].join(' / ');
+  const langNames = langs
+    .filter((l) => l.enabled)
+    .map((l) => s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest.displayName.native ?? l.lang)
+    .join(' · ');
+
   return (
     <Screen title={t('settings.title')} back={{ label: t('common.back'), onClick: () => nav.go(backTo) }}>
-      {msg && <p role="status">{msg}</p>}
       {update && (
-        <div className="card row">
-          <span>{t('settings.update')}</span>
-          <button type="button" className="btn" onClick={() => s.updateReady.apply()}>
+        <div className="card stack">
+          <p>{t('settings.update')}</p>
+          <button type="button" className="btn btn-primary" onClick={() => s.updateReady.apply()}>
             {t('settings.updateNow')}
           </button>
         </div>
       )}
 
-      <h2>{t('settings.profile')}</h2>
-      <p>{t('settings.uiLang')}</p>
-      <Pills label={t('settings.uiLang')} options={s.uiLangs} value={uiLang} onChange={(l) => void changeUiLang(l)} render={(l) => languageName(l, l)} />
-      <div className="card flush">
-        <button type="button" className="list-row" onClick={() => nav.go('/languages')}>
-          <Icon name="globe" />
-          <span className="grow">{t('langs.title')}</span>
-          <span className="muted small">
-            {langs
-              .filter((l) => l.enabled)
-              .map((l) => s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest.displayName.native ?? l.lang)
-              .join(' · ')}
+      <h2 className="section-title">{t('settings.profile')}</h2>
+      <RowGroup>
+        <Row icon="globe" title={t('langs.title')} subtitle={langNames} onClick={() => nav.go('/languages')} />
+        <div className="list-row row-block">
+          <span className="row-title" id="ui-lang-label">
+            {t('settings.uiLang')}
           </span>
-          <Icon name="chevron" />
-        </button>
-        <button type="button" className="list-row" onClick={() => nav.go('/about')}>
-          <Icon name="info" />
-          <span className="grow">{t('home.about')}</span>
-          <Icon name="chevron" />
-        </button>
-      </div>
+          <Pills variant="seg" label={t('settings.uiLang')} options={s.uiLangs} value={uiLang} onChange={(l) => void changeUiLang(l)} render={(l) => languageName(l, l)} />
+        </div>
+      </RowGroup>
 
       <Appearance />
 
-      <h2>{t('settings.study')}</h2>
-      <label className="row">
-        <input
-          type="checkbox"
+      <h2 className="section-title">{t('settings.study')}</h2>
+      <RowGroup>
+        <SwitchRow
+          icon="clock"
+          title={t('settings.eveningNew')}
+          subtitle={t('settings.eveningNewHelp')}
           checked={evening}
-          onChange={(e) => {
-            setEvening(e.target.checked);
-            void s.repos.core.putSetting({ profileId: profile.id, key: 'eveningNew', value: e.target.checked, updatedAt: s.clock.now().getTime() });
+          onChange={(v) => {
+            setEvening(v);
+            putSetting('eveningNew', v);
           }}
         />
-        <span>{t('settings.eveningNew')}</span>
-      </label>
-      <p className="muted small">{t('settings.eveningNewHelp')}</p>
-      <label className="row">
-        <input
-          type="checkbox"
-          data-testid="offer-pieces"
+        <SwitchRow
+          icon="sparkle"
+          title={t('settings.offerPieces')}
+          subtitle={t('settings.offerPiecesHelp')}
+          testId="offer-pieces"
           checked={pieces}
-          onChange={(e) => {
-            setPieces(e.target.checked);
-            void s.repos.core.putSetting({ profileId: profile.id, key: 'offerPieces', value: e.target.checked, updatedAt: s.clock.now().getTime() });
+          onChange={(v) => {
+            setPieces(v);
+            putSetting('offerPieces', v);
           }}
         />
-        <span>{t('settings.offerPieces')}</span>
-      </label>
-      <p className="muted small">{t('settings.offerPiecesHelp')}</p>
+        {romanNames && (
+          <SwitchRow
+            icon="globe"
+            title={t('settings.showRomanised', { name: romanNames })}
+            subtitle={t('settings.showRomanisedHelp')}
+            testId="show-romanised"
+            checked={romanised}
+            onChange={(v) => {
+              setRomanised(v);
+              putSetting('showRomanised', v);
+            }}
+          />
+        )}
+      </RowGroup>
 
-      <h2>{t('settings.backup')}</h2>
-      <p className="muted small">{t('settings.lastBackup', { date: lastBackup ? dateStr(lastBackup, uiLang) : t('settings.never') })}</p>
-      <div className="row">
-        <button type="button" className="btn" onClick={() => void exportBackup()}>
-          {t('settings.export')}
-        </button>
-        <RestoreBackup
-          onDone={async () => {
-            await reload();
-            setMsg(t('settings.imported'));
-          }}
-        />
-      </div>
-
-      <h2>{t('settings.storage')}</h2>
+      <h2 className="section-title">{t('settings.backup')}</h2>
+      <RowGroup>
+        <Row icon="save" tone="ok" title={t('settings.export')} subtitle={t('settings.lastBackup', { date: lastBackup ? dateStr(lastBackup, uiLang) : t('settings.never') })} onClick={() => void exportBackup()} />
+        <div className="list-row row-block">
+          <RestoreBackup
+            onDone={async () => {
+              await reload();
+            }}
+          />
+        </div>
+      </RowGroup>
       <p className="muted small">{persisted ? t('settings.persisted') : t('settings.notPersisted')}</p>
 
-      <h2>{t('ai.settings.title')}</h2>
-      <p className="muted small">{t('ai.settings.short')}</p>
-      <button type="button" className="btn" onClick={() => nav.go('/settings/ai')}>
-        {t('ai.settings.open')}
-      </button>
+      <h2 className="section-title">{t('ai.settings.title')}</h2>
+      <RowGroup>
+        <Row icon="bolt" tone="accent" title={t('ai.settings.open')} subtitle={t('ai.settings.short')} onClick={() => nav.go('/settings/ai')} />
+      </RowGroup>
 
-      <h2>{t('settings.privacy')}</h2>
-      <h3>{t('settings.netlog')}</h3>
-      <button type="button" className="linkbtn" onClick={() => nav.go('/settings/netlog')}>
-        {t('netlog.open')}
+      <h2 className="section-title">{t('settings.privacy')}</h2>
+      <RowGroup>
+        <Row icon="shield" tone="ok" title={t('settings.netlog')} subtitle={log.length === 0 ? t('settings.netlogEmpty') : t('netlog.open')} value={log.length > 0 ? String(log.length) : undefined} onClick={() => nav.go('/settings/netlog')} />
+        <Row icon="info" title={t('home.about')} subtitle={t('about.version', { v: s.appVersion })} onClick={() => nav.go('/about')} />
+      </RowGroup>
+
+      <button type="button" className="linkbtn quiet" onClick={() => setConfirmDelete(true)}>
+        {t('settings.delete')}
       </button>
-      {log.length === 0 ? (
-        <p className="muted small">{t('settings.netlogEmpty')}</p>
-      ) : (
-        <table>
-          <tbody>
-            {log.map((r) => (
-              <tr key={r.seq ?? r.ts}>
-                <td>{dateStr(r.ts, uiLang)}</td>
-                <td>{r.purpose}</td>
-                <td>{r.origin}</td>
-                <td>{String(r.status)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      {!confirmDelete ? (
-        <button type="button" className="btn" onClick={() => setConfirmDelete(true)}>
-          {t('settings.delete')}
-        </button>
-      ) : (
-        <div className="card stack" role="alertdialog" aria-label={t('settings.delete')}>
+      {confirmDelete && (
+        <Sheet
+          label={t('settings.delete')}
+          onClose={() => setConfirmDelete(false)}
+          testId="delete-sheet"
+          actions={
+            <>
+              <button type="button" className="btn btn-primary btn-wide" onClick={() => void exportBackup()}>
+                {t('settings.deleteExport')}
+              </button>
+              <button
+                type="button"
+                className="btn btn-wide"
+                onClick={() =>
+                  void s.deleteAll().then(() => {
+                    nav.go('/welcome', { replace: true });
+                    s.reload();
+                  })
+                }
+              >
+                {t('settings.deleteNow')}
+              </button>
+            </>
+          }
+        >
+          <h2>{t('settings.delete')}</h2>
           <p>{t('settings.deleteAsk')}</p>
-          <div className="row">
-            <button type="button" className="btn btn-primary" onClick={() => void exportBackup()}>
-              {t('settings.deleteExport')}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() =>
-                void s.deleteAll().then(() => {
-                  nav.go('/welcome', { replace: true });
-                  s.reload();
-                })
-              }
-            >
-              {t('settings.deleteNow')}
-            </button>
-            <button type="button" className="btn" onClick={() => setConfirmDelete(false)}>
-              {t('common.cancel')}
-            </button>
-          </div>
-        </div>
+        </Sheet>
       )}
     </Screen>
   );

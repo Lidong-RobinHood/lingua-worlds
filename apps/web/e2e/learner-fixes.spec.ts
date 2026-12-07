@@ -3,18 +3,19 @@
 // self-rated level; Practice offers "Write & talk"; Settings Back returns to where it was opened from. ES runs too
 // (golden rule 2).
 import { expect, test } from '@playwright/test';
-import { onboard, tab } from './helpers';
+import { endLesson, onboard, switchLang, tab } from './helpers';
 import { axe } from './aiHelpers';
 
 test('reader list: opens on the active language, level filter near my level, Back restores the place; level-aware coverage', async ({ page }) => {
   test.setTimeout(90_000);
   await onboard(page, { packs: [{ id: 'fr', role: 'study', level: 'B1' }, { id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
   // Today's language is Japanese → the reader opens on Japanese, not on the first language
-  await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: '日本語', exact: true }).click();
+  await switchLang(page, 'ja');
   await tab(page, 'Practice');
   await page.getByRole('button', { name: 'Read & listen' }).click();
   await page.getByRole('heading', { name: 'Well-known stories' }).waitFor();
-  await expect(page.getByRole('group', { name: 'Language' }).getByRole('button', { name: '日本語' })).toHaveAttribute('aria-pressed', 'true');
+  // the list is the current language's; it has no language pills of its own (ADR-0048 addendum 2)
+  await expect(page.getByRole('group', { name: 'Language' })).toHaveCount(0);
   const filter = page.getByTestId('reader-level-filter');
   await expect(filter.getByRole('button', { name: 'Near my level (N2)' })).toHaveAttribute('aria-pressed', 'true');
   const levels = async () => page.getByTestId('reader-text').filter({ hasText: /Level / }).allTextContents();
@@ -71,4 +72,9 @@ test('level step honesty: a pack whose content starts above the chosen level say
   await page.getByRole('button', { name: /Start my first lesson/ }).click();
   await page.getByTestId('floor-opener').waitFor();
   await expect(page.getByTestId('level-coverage')).toBeVisible();
+  // S7: the same calm note on Today's plan card, and on the first card of any later session
+  await endLesson(page);
+  await page.goto('./#/');
+  await expect(page.getByTestId('plan-card').getByTestId('level-coverage')).toHaveText(/^Starter content here is around N\d(–N\d)?; beginner units are coming\.$/);
+  await axe(page);
 });

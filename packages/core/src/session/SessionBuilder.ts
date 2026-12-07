@@ -5,6 +5,7 @@ import type { FacetCode } from '../model/enums';
 import type { FloorReport, FloorSlot } from '../model/rows';
 import type { Rng } from '../ports/platform';
 import type { SessionStep } from './SeedSession';
+import type { SessionTheme } from '../memory/MemoryHooks';
 import { TEXT_SEC_PER_TOKEN } from '../config/defaults';
 
 export interface FloorAudio {
@@ -47,12 +48,14 @@ export type PlanItem =
   | { kind: 'new'; id: string; step: SessionStep; production: boolean; seconds: number }
   | { kind: 'natural'; id: string; items: FloorNatural[]; textFirst: boolean; seconds: number; tokens: number }
   | { kind: 'culture'; id: string; item: FloorCulture; seconds: number }
-  | { kind: 'echo'; id: string; line: { id: string; text: string }; seconds: number };
+  | { kind: 'echo'; id: string; line: { id: string; text: string }; seconds: number; /** §9.7 playful framing of the theme (support languages). */ prompt?: Record<string, string> };
 
 export interface SessionPlan {
   minutes: number;
   items: PlanItem[];
   floor: FloorReport;
+  /** §9.7: the session theme and which of its parts this plan really uses. */
+  theme?: { id: string; scene: boolean; culture: boolean };
 }
 
 export interface ScreenPlanInput {
@@ -66,6 +69,14 @@ export interface ScreenPlanInput {
   firstOfDay: boolean;
   /** displayed reading position (θ_reading − offset) for the coverage labels. */
   readingPosition: number;
+  /** §9.7 theme of the day (ADR-0053): preferred scene and culture touch; never loosens a floor rule. */
+  theme?: SessionTheme;
+  /**
+   * This plan continues a lesson that was left earlier the same day ("Continue where you left off"). The floor is
+   * unchanged — the plan still opens with a TL scene, voice first — but the opener takes the short later-in-the-day
+   * form and avoids the scenes the learner already met in that lesson when the pack has another one.
+   */
+  resumed?: { sceneIds: readonly string[] };
   rng: Rng;
 }
 
@@ -108,11 +119,17 @@ export function planSeconds(p: SessionPlan): number {
   return p.items.reduce((s, i) => s + i.seconds, 0);
 }
 
-function opener(floor: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: Rng): PlanItem {
+function opener(all: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: Rng, themeSceneId?: string, seen: readonly string[] = []): PlanItem {
+  const textFirst = soundOff || !all.scenes.some((s) => s.audio);
+  // a resumed lesson: other scenes first; the seen ones stay as the fallback so the opener always exists
+  const usable = all.scenes.filter((s) => textFirst || s.audio);
+  const fresh = usable.filter((s) => !seen.includes(s.id));
+  const floor = { scenes: fresh.length ? fresh : usable };
   const withAudio = floor.scenes.filter((s) => s.audio);
-  const textFirst = soundOff || withAudio.length === 0;
+  // §9.7: the theme scene leads when it fits the opener rules (text-first: any; audio: has a clip; later: short enough)
+  const lead = (pool: readonly FloorScene[]) => (themeSceneId ? pool.find((s) => s.id === themeSceneId) : undefined);
   if (textFirst) {
-    const s = shuffle(floor.scenes, rng)[0]!;
+    const s = lead(floor.scenes) ?? shuffle(floor.scenes, rng)[0]!;
     return { kind: 'opener', id: 'opener', scenes: [s], textFirst, seconds: textSeconds(s.text) };
   }
   const sec = (s: FloorScene) => s.audio!.durMs / 1000;
@@ -120,7 +137,8 @@ function opener(floor: FloorContent, soundOff: boolean, firstOfDay: boolean, rng
     const [lo, hi] = OPENER_SEC.firstOfDay;
     const picked: FloorScene[] = [];
     let total = 0;
-    for (const s of shuffle(withAudio, rng)) {
+    const first = lead(withAudio);
+    for (const s of first ? [first, ...shuffle(withAudio.filter((x) => x !== first), rng)] : shuffle(withAudio, rng)) {
       if (total >= lo) break;
       if (picked.length && total + sec(s) > hi) continue;
       picked.push(s);
@@ -129,7 +147,7 @@ function opener(floor: FloorContent, soundOff: boolean, firstOfDay: boolean, rng
     return { kind: 'opener', id: 'opener', scenes: picked, textFirst, seconds: Math.round(total) };
   }
   const short = withAudio.filter((s) => sec(s) <= OPENER_SEC.later[1]);
-  const s = short.length ? shuffle(short, rng)[0]! : [...withAudio].sort((a, b) => sec(a) - sec(b))[0]!;
+  const s = lead(short) ?? (short.length ? shuffle(short, rng)[0]! : [...withAudio].sort((a, b) => sec(a) - sec(b))[0]!);
   return { kind: 'opener', id: 'opener', scenes: [s], textFirst, seconds: Math.round(sec(s)) };
 }
 
@@ -173,9 +191,10 @@ function naturalMoment(floor: FloorContent, minutes: number, soundOff: boolean, 
 export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   if (!i.floor.scenes.length) throw new FloorViolation(['voiceFirst', 'scene']);
   if (!i.floor.culture.length) throw new FloorViolation(['culture']);
-  const open = opener(i.floor, i.soundOff, i.firstOfDay, i.rng);
+  const open = opener(i.floor, i.soundOff, i.firstOfDay && !i.resumed, i.rng, i.theme?.sceneId, i.resumed?.sceneIds);
   const nat = naturalMoment(i.floor, i.minutes, i.soundOff, i.readingPosition, i.rng);
-  const cultureItem = shuffle(i.floor.culture, i.rng)[0]!;
+  const themeCulture = i.theme ? i.floor.culture.find((c) => c.id === i.theme!.cultureId) : undefined;
+  const cultureItem = themeCulture ?? shuffle(i.floor.culture, i.rng)[0]!;
   const cul: PlanItem = { kind: 'culture', id: 'culture', item: cultureItem, seconds: cultureItem.audio ? Math.round(cultureItem.audio.durMs / 1000) + 5 : FLOOR_EST_SEC.culture };
   const target = i.minutes * 60;
   const budget = target * 1.1 - open.seconds - nat.seconds - cul.seconds;
@@ -218,7 +237,7 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
       output = item;
     } else {
       const line = open.kind === 'opener' ? open.scenes[0]! : i.floor.scenes[0]!;
-      output = { kind: 'echo', id: 'echo', line: { id: line.id, text: line.text }, seconds: FLOOR_EST_SEC.echo };
+      output = { kind: 'echo', id: 'echo', line: { id: line.id, text: line.text }, seconds: FLOOR_EST_SEC.echo, ...(i.theme && line.id === i.theme.sceneId ? { prompt: i.theme.output } : {}) };
       // the 2-min cap holds: at the cap the echo takes the last item's place
       if (core.length >= maxItems) core[core.length - 1] = output;
       else core.push(output);
@@ -233,5 +252,6 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   };
   const missing = (['voiceFirst', 'scene', 'natural', 'culture', 'output'] as FloorSlot[]).filter((s) => !floor.slots[s]);
   if (missing.length || items[0]!.kind !== 'opener') throw new FloorViolation(missing);
-  return { minutes: i.minutes, items, floor };
+  const themed = i.theme ? { theme: { id: i.theme.id, scene: open.kind === 'opener' && open.scenes[0]?.id === i.theme.sceneId, culture: !!themeCulture } } : {};
+  return { minutes: i.minutes, items, floor, ...themed };
 }

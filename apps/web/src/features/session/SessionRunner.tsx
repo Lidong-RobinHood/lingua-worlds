@@ -1,29 +1,43 @@
 // UI_SPEC §3.3 session runner: the §9 screen plan (opener → reviews/new → natural moment → culture, echo when needed);
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
-import { useEffect, useRef, useState } from 'react';
-import { insertReask, introOf, overrideOffered, reaskOffset, uuidv7 } from '@lw/core';
-import type { BlockSummary, ContentUnitRow, DeepItem, FloorReport, MnemonicRow, PickerContext, PlanItem, SessionStep, SubmitResult } from '@lw/core';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
+import type { OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
 import { SessionFinish } from './SessionFinish';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
+import { useShell } from '../../state/shell';
 import { usePack, useServices } from '../../state/services';
 import { DeepCard, isDeepOnly } from './DeepCards';
 import { FloorCard } from './FloorCards';
+import { HookNotes, MediaCorner, ThemeNote, loadThemes } from '../memory/Hooks';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
-import { countAnswer, emptyStats } from './sessionStats';
+import { countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
 import { mascotMood, nextMoodState, startMood } from './mascotMood';
 import { MascotSlot } from '../../ui/components/Mascot';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
+import { Icon } from '../../ui/components/Icon';
+import { ListenButtons } from '../../ui/components/Kit';
+import { TapText } from './TapText';
+import { IntroCard } from './IntroCard';
+import { RESUME_KEY, resumeFor, resumePoint, type ResumePoint } from './resume';
+import { SayIt } from '../speech/lazy';
+import { useMicrophone } from '../speech/useMicrophone';
+
+// ADR-0056: the stamp moment replaces the finish screen for a session at a place in the Journey shell (own chunk)
+const StampMoment = lazy(() => import('../journey/StampMoment'));
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
+/** Enter advances: the main button takes the focus without scrolling the card away. */
+const focusQuietly = (el: HTMLButtonElement | null) => el?.focus({ preventScroll: true });
 const stepOf = (x: DeepItem | undefined): SessionStep | undefined => (x && (x.kind === 'review' || x.kind === 'new') ? x.step : undefined);
 const DAY = 86_400_000;
 /** situation line of a practised item (the "today I can…" close). */
@@ -40,10 +54,15 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
   const startedAt = useRef(s.clock.now().getTime());
+  const shellId = useShell();
+  /** ADR-0056: the session's checked production answers, in order (the journal line comes from them). */
+  const attempts = useRef<OutputAttempt[]>([]);
   const [items, setItems] = useState<DeepItem[]>([]);
   /** §11 deep plan (30/60 min): stored block summaries and the allocator's explanation codes. */
   const deepMeta = useRef<{ blocks: BlockSummary[]; breakAtSec?: number } | undefined>(undefined);
   const explanation = useRef<string[]>([]);
+  /** §9.7 theme of the day as this plan uses it (opener note, media corner under the culture touch). */
+  const themeRef = useRef<{ theme: SessionTheme; scene: boolean; culture: boolean; tip?: MediaTip } | undefined>(undefined);
   const [breakPrompt, setBreakPrompt] = useState<'pending' | 'shown' | 'dismissed'>('pending');
   const [floorReport, setFloorReport] = useState<FloorReport | undefined>();
   const [collapsed, setCollapsed] = useState(false);
@@ -53,6 +72,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
+  const [introCtx, setIntroCtx] = useState<ContentContextRow | undefined>();
   const [result, setResult] = useState<SubmitResult | undefined>();
   const [overridden, setOverridden] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -64,6 +84,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const mood = useRef(startMood());
   /** the calm close sheet (X or browser back); answers are already saved, so leaving loses nothing */
   const [leaving, setLeaving] = useState(false);
+  /** ADR-0055 addendum: a way to speak on this device (recogniser or recorder) — the optional "Say it" card needs one */
+  const mic = useMicrophone(entry?.pack.manifest.bcp47);
+  /** opening scenes the lesson this one continues already showed (and, once planned, this lesson's own) */
+  const seenScenes = useRef<string[]>([]);
   const guardLeave = nav.guardLeave;
   const guarded = id !== 'new' && phase !== 'end' && phase !== 'empty';
   useEffect(() => {
@@ -77,8 +101,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   }, [guarded, guardLeave]);
 
   useEffect(() => {
-    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}`, { replace: true });
-  }, [id, nav, lang, minutes, query.context, query.sound, query.first]);
+    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}${query.place ? `&place=${encodeURIComponent(query.place)}` : ''}`, { replace: true });
+  }, [id, nav, lang, minutes, query.context, query.sound, query.first, query.resume, query.place]);
 
   useEffect(() => {
     if (!profile || !pl || !entry) return;
@@ -87,17 +111,26 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const soundOff = query.sound === 'off';
     void (async () => {
       const floor = await entry.loadFloor();
-      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, soundOff, context: (query.context ?? 'home') as PickerContext, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
+      const themed = await loadThemes(entry.pack); // §9.7 theme of the day (ADR-0053)
+      // "Continue where you left off": the opener stays (floor) but does not replay the scene already met
+      const left = query.resume === '1' ? resumeFor(await s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY), lang, s.clock.localDayKey(s.clock.now())) : undefined;
+      const resumed = left ? { resumed: { sceneIds: left.scenes ?? [] } } : {};
+      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, ...(themed ? { themes: themed.themes } : {}), soundOff, context: (query.context ?? 'home') as PickerContext, ...resumed, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
       const list: DeepItem[] = p.deep ? p.deep.items : p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
       setFloorReport(p.deep?.floor ?? p.screen?.floor);
+      const used = p.deep?.theme ?? p.screen?.theme;
+      const th = used ? themed?.themes.find((y) => y.id === used.id) : undefined;
+      const tip = th?.mediaId ? themed?.media.find((m) => m.id === th.mediaId) : undefined;
+      themeRef.current = th && used ? { theme: th, scene: used.scene, culture: used.culture, ...(tip ? { tip } : {}) } : undefined;
       explanation.current = p.explanation ?? [];
       if (p.deep)
         deepMeta.current = {
           blocks: p.deep.blocks.map((b) => ({ id: b.id, kind: b.kind, lang, minutes: Math.round(b.seconds / 6) / 10, items: b.items.length })),
           ...(p.deep.breakPromptAtSec !== undefined ? { breakAtSec: p.deep.breakPromptAtSec } : {}),
         };
+      seenScenes.current = [...(left?.scenes ?? []), ...list.flatMap((x) => (x.kind === 'opener' ? x.scenes.map((sc) => sc.id) : []))];
       setItems(list);
       setI(0);
       void enter(list, 0);
@@ -128,6 +161,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (st.intro) {
       const repo = await s.repos.lang(lang);
       setUnit(await repo.getUnit(st.task.unitId));
+      // S6: an example for items without one of their own — never a sentence this step asks on
+      const asked = [st.task, st.pretest, ...(st.cleanRun ?? []), ...(st.notice ?? [])].map((x) => x?.contextId).filter((x): x is string => !!x);
+      setIntroCtx(introExample(await repo.contextsForUnit(st.task.unitId), st.task.unitId, asked));
       setCollapsed(false);
       setNoticeIdx(0);
       shownAt.current = s.clock.now().getTime();
@@ -167,6 +203,18 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     });
   }, [phase, profile, s, lang, minutes, query.context, query.sound, stats.retrievals, floorReport]);
 
+  // "Continue where you left off": the point reached is kept while the lesson runs and cleared when it ends, so a
+  // lesson that was closed (or lost with the tab) can be picked up from Today the same day. Study languages only.
+  const resumable = !!profile && pl?.role === 'study' && query.first !== '1';
+  const profileId = profile?.id;
+  const done = phase === 'end' || phase === 'empty';
+  useEffect(() => {
+    if (!resumable || !profileId || phase === 'loading') return;
+    const now = s.clock.now();
+    const value = done ? null : resumePoint({ lang, plannedMinutes: minutes, context: query.context ?? 'home', soundOff: query.sound === 'off', done: i, total: items.length, dayKey: s.clock.localDayKey(now), scenes: seenScenes.current });
+    void s.repos.core.putSetting({ profileId, key: RESUME_KEY, value, updatedAt: now.getTime() });
+  }, [resumable, profileId, i, done, phase === 'loading']);
+
   if (!profile || !entry || !pl) return null;
   const pack = entry.pack;
   const item = items[i];
@@ -180,7 +228,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const endNow = () => {
     nav.guardLeave?.(undefined);
     s.clips.stop();
-    nav.go('/');
+    // replace: the phone's Back must not return into the ended lesson
+    nav.go('/', { replace: true });
   };
   const close = { label: t('session.close'), onClick: () => setLeaving(true) };
   const leaveSheet = leaving ? (
@@ -216,12 +265,15 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       });
       mood.current = nextMoodState(mood.current, r.check.correct);
       setResult(r);
+      // ADR-0056: checked production answers are the journal's candidates (the line itself is chosen in core)
+      if (step.task.checkWith === 'pack') attempts.current.push({ text: step.task.text, ...(step.task.blank ? { blank: step.task.blank } : {}), response: answer, correct: r.check.correct, exact: r.check.partial == null, format });
       if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
       if (r.reask) {
-        const re: PlanItem = { kind: 'review', id: `reask:${r.reask.task.unitId}|${r.reask.task.facet}`, step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
-        setItems((xs) => insertReask<DeepItem>(xs, i, reaskOffset(s.rng), re));
+        // §9.4 / §26.4: one re-ask per item and session, 3–5 items later; a second miss goes to FSRS
+        const re: PlanItem = { kind: 'review', id: reaskId(r.reask.task.unitId, r.reask.task.facet), step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
+        setItems((xs) => queueReask<DeepItem>(xs, i, reaskOffset(s.rng), re));
       }
-      setStats((x) => countAnswer(x, { format: format === 'pieces' && step.pieces ? 'pieces' : 'typed', isNew: !!step.intro }));
+      setStats((x) => countAnswer(x, { format: format === 'pieces' && step.pieces ? 'pieces' : 'typed', isNew: !!step.intro, correct: r.check.correct }));
       if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
       setPhase('feedback');
     } finally {
@@ -267,7 +319,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       const r = await s.runner.submit({ step: { task }, pack, profileId: profile.id, sessionId: sessionId.current, profile: pl.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: 0, mode: pl.accentStrictness, cleanRun: true });
       mood.current = nextMoodState(mood.current, r.check.correct);
       setClean({ idx: clean.idx, results: [...clean.results, r] });
-      setStats((x) => ({ ...x, retrievals: x.retrievals + 1 }));
+      setStats((x) => countAnswer(x, { format: 'typed', isNew: false, correct: r.check.correct }));
       if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
       setPhase('cleanfb');
     } finally {
@@ -297,13 +349,17 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (!step || !result || !pl) return;
     setResult(await s.runner.override({ step, result, pack, sessionId: sessionId.current, profile: pl.profile }));
     if (result.reask) setItems((xs) => xs.filter((x, k) => k <= i || stepOf(x) !== result.reask));
+    // a typed miss now counts as recalled (a pieces build never does, ADR-0047)
+    if (result.event.taskFormat !== 'pieces') setStats(countOverride);
     setOverridden(true);
   }
 
-  const progress = items.length ? t('session.progress', { i: Math.min(i + 1, items.length), n: items.length }) : '';
+  // UI_SPEC §3.3: progress over the planned items, so a re-ask never grows the total or moves the bar back
+  const prog = progressOf(items, i);
+  const progress = prog.total ? t('session.progress', { i: prog.at, n: prog.total }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
-  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
+  const shell = { i: prog.done, n: prog.total, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>
@@ -316,21 +372,29 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <EmptyState testId="session-empty">{t('session.empty')}</EmptyState>
       </LessonShell>
     );
-  if (phase === 'end')
-    return (
-      <>
-        <SessionFinish
-          sessionId={sessionId.current}
-          minutes={Math.max(1, Math.round((s.clock.now().getTime() - startedAt.current) / 60_000))}
-          retrievals={stats.retrievals}
-          fresh={stats.fresh}
-          pieces={stats.pieces}
-          onMore={() => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}`)}
-          onDone={() => nav.go(query.first === '1' ? '/onboarding/goal' : '/')}
-          {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
-        />
-      </>
+  if (phase === 'end') {
+    const place = query.first !== '1' ? query.place : undefined;
+    const oneMore = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}${place ? `&place=${encodeURIComponent(place)}` : ''}`, { replace: true });
+    const onDone = () => nav.go(query.first === '1' ? '/onboarding/goal' : '/', { replace: true });
+    const classic = (
+      <SessionFinish
+        sessionId={sessionId.current}
+        startedAt={startedAt.current}
+        recalled={stats.recalled}
+        fresh={stats.fresh}
+        pieces={stats.pieces}
+        onMore={oneMore}
+        onDone={onDone}
+        {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
+      />
     );
+    if (shellId !== 'journey' || !place) return classic;
+    return (
+      <Suspense fallback={<Skeleton label={t('common.loading')} />}>
+        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} onMore={oneMore} onDone={onDone} fallback={classic} />
+      </Suspense>
+    );
+  }
 
   const breakNote =
     breakPrompt === 'shown' ? (
@@ -342,11 +406,23 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       </div>
     ) : null;
 
+  // ADR-0055 addendum: one optional "Say it" card per lesson, on a line just heard (home/desk, sound on, a microphone);
+  // not in the very first lesson of onboarding (first win first, UI_SPEC §3.1)
+  const say = mic && query.first !== '1' ? sayItOffer({ items, context: (query.context ?? 'home') as PickerContext, soundOff: query.sound === 'off', microphone: true, playable: (h) => s.clips.has(lang, h) }) : undefined;
+  const sayCard =
+    say && say.at === i ? <SayIt lang={pack.manifest.bcp47} line={{ text: say.line.text, playModel: () => void s.clips.play(lang, say.line.clipHash) }} normalise={(x) => pack.text.normalise(x).folded} /> : undefined;
+  const floorExtra = (it: PlanItem) => {
+    const th = themeRef.current;
+    if (!th) return undefined;
+    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} entry={entry} theme={th.theme} support={profile.supportLangs} />;
+    if (it.kind === 'culture' && th.culture && th.tip) return <MediaCorner pack={pack} tip={th.tip} support={profile.supportLangs} />;
+    return undefined;
+  };
   if (phase === 'floor' && item)
     return (
       <LessonShell {...shell}>
         {breakNote}
-        {query.first === '1' && i === 0 && <LevelCoverageNote entry={entry} chosen={pl.selfRatedLevel} />}
+        {i === 0 && <LevelCoverageNote entry={entry} chosen={pl.selfRatedLevel} />}
         {isDeepOnly(item) ? (
           <DeepCard
             key={i}
@@ -361,7 +437,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             onDone={next}
           />
         ) : (
-          <FloorCard key={i} item={item as PlanItem} pack={pack} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} />
+          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
         )}
         <p className="muted small">{t('common.unreviewed')}</p>
       </LessonShell>
@@ -455,39 +531,14 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const info = unit ? introOf(unit, profile.supportLangs) : undefined;
     return (
       <LessonShell {...shell}>
-        <div className="card stack">
-          <span className="badge">{t('session.new')}</span>
-          <p className="tl" lang={pack.manifest.bcp47}>
-            <strong>{info?.headline}</strong>
-            {info?.reading && <span className="muted"> · {info.reading}</span>}
-          </p>
-          {collapsed ? (
-            <button type="button" className="linkbtn" onClick={() => setCollapsed(false)}>
-              {t('intro.familiar')}
-            </button>
-          ) : (
-            <>
-              <p lang={info?.meaningLang}>{info?.meaning}</p>
-              {info?.example && (
-                <div className="intro-example" data-testid="intro-example">
-                  <p className="muted small">{t('intro.example')}</p>
-                  <p className="tl" lang={pack.manifest.bcp47}>
-                    {pack.text.typography.display(info.example)}
-                  </p>
-                  {info.exampleTranslation && (
-                    <p className="muted" {...(info.exampleTranslationLang ? { lang: info.exampleTranslationLang } : {})} data-testid="intro-example-tr">
-                      {info.exampleTranslation}
-                    </p>
-                  )}
-                </div>
-              )}
-            </>
-          )}
-        </div>
+        <IntroCard entry={entry} info={info} picked={introCtx} support={profile.supportLangs} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
+          <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />
+        </IntroCard>
         {footer}
         <button
           type="button"
           className="btn btn-primary btn-wide bottom"
+          ref={focusQuietly}
           onClick={() => {
             if (step.notice?.length) {
               setNoticeIdx(0);
@@ -506,7 +557,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <LessonShell {...shell}>
         {breakNote}
         {situation}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} testId="recall" {...(step.reask ? { onDontKnow: () => void submit('', 'unsure') } : {})} />
         {footer}
       </LessonShell>
     );
@@ -518,7 +569,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         <div className="card stack">
-          <Sentence pack={pack} task={step.task} reveal />
+          <TapText entry={entry} id={step.task.contextId} text={step.task.text} mark={step.task.blank ?? step.task.highlight} {...(step.task.clipHash ? { audio: { clipHash: step.task.clipHash } } : {})} />
+          <p className="muted small tap-tip">
+            <Icon name="info" size={16} /> {t('session.tapTip')}
+          </p>
         </div>
         <FeedbackPanel
           tone={ok ? 'ok' : 'retry'}
@@ -530,12 +584,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           }
         >
+          <ListenButtons clips={s.clips} lang={pack.manifest.lang} clipHash={step.task.clipHash} />
           {ok && result.check.partial && <p data-testid="partial">{t(`session.partial.${result.check.partial}`)}</p>}
-          {step.task.clipHash && s.clips.has(pack.manifest.lang, step.task.clipHash) && (
-            <button type="button" className="btn" data-testid="listen" onClick={() => void s.clips.play(pack.manifest.lang, step.task.clipHash!)}>
-              ▶ {t('session.listen')}
-            </button>
-          )}
           <p lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang}>{t('session.answerWas', { a: step.task.expected.join(' · ') })}</p>
           {!ok && result.event.misconception && <p>{t('session.youWrote', { x: typed, y: result.expected })}</p>}
           {step.task.cue && (
@@ -550,6 +600,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
+          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />}
         {sheet === 'rescue' && (
           <RescueSheet
             pack={pack}

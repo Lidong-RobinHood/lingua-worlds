@@ -1,5 +1,5 @@
 // Root: contexts, content loading for enabled packs, hash routes (UI_SPEC §2, M1 subset).
-import { Suspense, lazy, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { ContentContextRow, ContentUnitRow } from '@lw/core';
 import { Home } from '../features/home/Home';
 import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
@@ -7,7 +7,9 @@ import { I18nContext, makeT } from '../state/i18n';
 import { ProfileContext, useProfileLoader } from '../state/profile';
 import { NavContext, parsePath } from '../state/router';
 import { ServicesContext, type Nav, type Services } from '../state/services';
-import { WorldProvider, useWorld } from '../state/world';
+import { SHELL_PREF, ShellContext, parseShell, type ShellId } from '../state/shell';
+import { WorldProvider } from '../state/world';
+import { ToastHost } from '../state/toast';
 import { TabBar, tabOf } from '../ui/components/TabBar';
 import { Skeleton } from '../ui/components/Screen';
 
@@ -40,6 +42,9 @@ const PathMap = lazy(() => import('../features/learn/PathMap').then((m) => ({ de
 const PracticeHub = lazy(() => import('../features/practice/PracticeHub').then((m) => ({ default: m.PracticeHub })));
 const MyLanguages = lazy(() => import('../features/settings/MyLanguages').then((m) => ({ default: m.MyLanguages })));
 const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })));
+// ADR-0056: the Journey shell (review flag) is its own chunk; with the flag off none of it is downloaded
+const JourneyShell = lazy(() => import('../features/journey/JourneyShell'));
+const Journal = lazy(() => import('../features/journey/Journal'));
 const Shadowing = lazy(() => import('../features/listen/Shadowing').then((m) => ({ default: m.Shadowing })));
 
 export function App({ services, nav, initialUiLang }: { services: Services; nav: Nav; initialUiLang: string | null }) {
@@ -103,6 +108,44 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
 
   const { segments, query } = parsePath(s.path);
   const [head, arg] = segments;
+  // ADR-0048 addendum 2 — ONE current language. The route's language (a `?lang=` or a language argument) wins when it
+  // is one of the learner's study languages: opening such an address switches the whole app to it. A trial lesson
+  // only borrows the world (ADR-0029: trial packs stay out of the plan). Every tab, list and link follows `current`.
+  const routeArg = LANG_ARG_HEADS.has(head ?? '') && arg ? decodeURIComponent(arg) : undefined;
+  const routeLang = query.lang ?? routeArg;
+  const routeStudy = profile.study.find((l) => l.lang === routeLang)?.lang;
+  const current = routeStudy ?? profile.currentLang;
+  const tab = profile.profile && contentReady ? tabOf(head, arg) : undefined;
+  const { setCurrentLang, rememberPlace, placeOf, currentLang: storedLang } = profile;
+  useEffect(() => {
+    // keyed on the address: a switch made in the top bar is never undone by the address it was made on
+    if (routeStudy && routeStudy !== storedLang) setCurrentLang(routeStudy);
+  }, [s.path]);
+  useEffect(() => {
+    // each language remembers its last place among the tabs (not Settings and the like)
+    if (current && tab && !PLACELESS_HEADS.has(head ?? '')) rememberPlace(current, s.path);
+  }, [s.path, current, tab]);
+  const nav = useContext(NavContext)!;
+  // ADR-0056 review flag: `#/?shell=journey` switches the Night-train shell on, `#/?shell=classic` off (remembered)
+  const [shell, setShell] = useState<ShellId>(() => parseShell(s.services.readPref(SHELL_PREF)) ?? 'classic');
+  const askedShell = !head ? parseShell(query.shell) : undefined;
+  useEffect(() => {
+    if (!askedShell) return;
+    setShell(askedShell);
+    s.services.savePref(SHELL_PREF, askedShell);
+    nav.go('/', { replace: true });
+  }, [askedShell]);
+  const switchLang = useCallback(
+    (lang: string) => {
+      if (lang === current) return;
+      setCurrentLang(lang);
+      const l = encodeURIComponent(lang);
+      // back to where this language was left; else the same tab in the new language
+      nav.go(placeOf(lang) ?? (head === 'learn' ? `/learn/${l}` : head === 'library' ? `/library/${l}` : !head || head === 'practice' || head === 'progress' ? s.path : '/'));
+    },
+    [current, setCurrentLang, placeOf, nav, head, s.path],
+  );
+  const profileValue = useMemo(() => ({ ...profile, ...(current ? { currentLang: current } : {}), switchLang }), [profile, current, switchLang]);
   let screen;
   if (profile.loading) screen = null;
   else if (!profile.profile) screen = <Onboarding step={head === 'onboarding' ? arg : undefined} />;
@@ -113,7 +156,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
   else if (head === 'progress') screen = <Progress />;
-  else if (head === 'learn') screen = <PathMap key={arg ?? ''} {...(arg ? { lang: decodeURIComponent(arg) } : {})} />;
+  else if (head === 'learn' && current && routeArg !== current) screen = <Redirect to={`/learn/${encodeURIComponent(current)}`} />;
+  else if (head === 'learn') screen = <PathMap key={current ?? ''} />;
   else if (head === 'practice') screen = <PracticeHub />;
   else if (head === 'languages') screen = <MyLanguages key={query.added ?? ''} add={query.add === '1'} {...(query.added ? { added: query.added } : {})} />;
   else if (head === 'write' && arg) screen = <WritingCoach key={arg} taskId={arg} lang={query.lang ?? ''} />;
@@ -135,16 +179,17 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'read') screen = <ReaderList key={query.lang ?? ''} query={query} />;
   else if (head === 'capture') screen = <CaptureInbox />;
   // UI_SPEC §3.17a Library: index and detail pages share one instance per language (data stays loaded)
+  else if (head === 'library' && current && routeArg !== current) screen = <Redirect to={`/library/${encodeURIComponent(current)}`} />;
   else if (head === 'library' && arg) screen = <Library key={arg} lang={arg} rest={segments.slice(2)} query={query} />;
   else if ((head === 'listen' || head === 'dictation' || head === 'shadow') && arg) {
     const P = head === 'listen' ? Listening : head === 'dictation' ? Dictation : Shadowing;
     screen = <P key={`${head}-${arg}`} textId={decodeURIComponent(arg)} query={query} />;
   }
-  else screen = <Home />;
+  else if (!head) screen = shell === 'journey' ? <Journal /> : <Home />;
+  // an unknown address goes to Today (with its tab bar), and Back does not return to the broken address
+  else screen = <Redirect to="/" />;
 
-  // UI_SPEC §4: the world follows the language in use (route ?lang= or a language argument, else Home's choice);
-  // every screen uses that world (ADR-0048 addendum: one coherent look); only before a profile exists is it neutral.
-  const routeLang = query.lang ?? (head === 'placement' || head === 'challenge' || head === 'speech-check' || head === 'learn' || head === 'library' ? arg && decodeURIComponent(arg) : undefined);
+  // UI_SPEC §4: the world follows the language in use; only before a profile exists is it neutral.
   const neutralRoute = !profile.profile;
   const announce = (w: { id: string; name: Record<string, string> } | undefined) => {
     const m = w && s.services.packs.find((p) => p.pack.world?.id === w.id)?.pack.manifest;
@@ -153,24 +198,47 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
 
   return (
     <I18nContext.Provider value={i18n}>
-      <ProfileContext.Provider value={profile}>
-        <WorldProvider {...(routeLang ? { routeLang } : {})} neutralRoute={neutralRoute} announce={announce}>
-          <Shell tab={profile.profile && contentReady ? tabOf(head, arg) : undefined} uiLang={uiLang}>
-            <Suspense fallback={<Skeleton label={i18n.t('common.loading')} />}>{screen}</Suspense>
-          </Shell>
+      <ProfileContext.Provider value={profileValue}>
+        <WorldProvider {...((routeLang ?? current) ? { lang: routeLang ?? current } : {})} neutralRoute={neutralRoute} announce={announce}>
+          <ToastHost>
+            <ShellContext.Provider value={shell}>
+              {shell === 'journey' ? (
+                <Suspense fallback={null}>
+                  <JourneyShell tab={tab} uiLang={uiLang} lang={current}>
+                    <Suspense fallback={<Skeleton label={i18n.t('common.loading')} />}>{screen}</Suspense>
+                  </JourneyShell>
+                </Suspense>
+              ) : (
+                <Shell tab={tab} uiLang={uiLang} lang={current}>
+                  <Suspense fallback={<Skeleton label={i18n.t('common.loading')} />}>{screen}</Suspense>
+                </Shell>
+              )}
+            </ShellContext.Provider>
+          </ToastHost>
         </WorldProvider>
       </ProfileContext.Provider>
     </I18nContext.Provider>
   );
 }
 
-/** ADR-0048 app shell: the tab bar on hub screens only (never in lessons, commute/car, placement, challenges). */
-function Shell({ tab, uiLang, children }: { tab: ReturnType<typeof tabOf>; uiLang: string; children: ReactNode }) {
-  const w = useWorld();
+/** Routes whose first argument is a language. */
+const LANG_ARG_HEADS = new Set(['placement', 'challenge', 'speech-check', 'learn', 'library', 'calendar', 'culture', 'exam', 'story']);
+/** Tab-bar screens that are not a place inside a language (they are the same for every language). */
+const PLACELESS_HEADS = new Set(['settings', 'about', 'languages']);
+
+function Redirect({ to }: { to: string }) {
+  const { go } = useContext(NavContext)!;
+  useEffect(() => go(to, { replace: true }), [go, to]);
+  return null;
+}
+
+/** ADR-0048 app shell: the tab bar on hub screens only (never in lessons, commute/car, placement, challenges). Its
+ * links always carry the ONE current language. */
+function Shell({ tab, uiLang, lang, children }: { tab: ReturnType<typeof tabOf>; uiLang: string; lang: string | undefined; children: ReactNode }) {
   return (
     <div lang={uiLang} className="app-shell" data-tabs={tab ? 'on' : 'off'}>
       {children}
-      {tab && <TabBar active={tab} lang={w.activeLang} />}
+      {tab && <TabBar active={tab} lang={lang} />}
     </div>
   );
 }

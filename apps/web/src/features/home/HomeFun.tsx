@@ -1,7 +1,7 @@
 // UI_SPEC §3.2 / §3.11 / §3.14 on Home (M6): the plateau message (§18: positive, dismissable, ≤ 2 actions), this
 // week's optional quests (§22: ≤ 3, no debt, silent expiry), collectibles shown calmly (no pop-ups; calm mode hides
 // quests and surprise rewards). No counts of missed things, no loss copy (golden rule 11).
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PLATEAU, collectibleDesigns, metaphorName } from '@lw/core';
 import type { CollectibleRow, PlateauNotice, QuestView } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -9,6 +9,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { Icon } from '../../ui/components/Icon';
+import { Row, RowGroup } from '../../ui/components/Kit';
 
 export function QuestLine({ v }: { v: QuestView }) {
   const s = useServices();
@@ -30,7 +31,10 @@ export function HomeFun() {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const nav = useNav();
-  const { profile, langs } = useProfile();
+  // ADR-0048 addendum 2: only the current language's plateau note, quests and links are SHOWN (no mixed lists); the
+  // engine still sees every study language, so what it offers does not depend on the language in view
+  const { profile, langs: allLangs, currentLang } = useProfile();
+  const langs = useMemo(() => allLangs.filter((l) => l.lang === currentLang), [allLangs, currentLang]);
   const [loaded, setLoaded] = useState(false);
   const [plateau, setPlateau] = useState<PlateauNotice[]>([]);
   const [quests, setQuests] = useState<QuestView[]>([]);
@@ -42,17 +46,17 @@ export function HomeFun() {
     if (!profile) return;
     let live = true;
     void (async () => {
-      const [p, q, k] = await Promise.all([s.fun.plateau({ profileId: profile.id, langs, packs }), s.fun.quests({ profileId: profile.id, langs, packs }), s.fun.collectibles({ profileId: profile.id, langs, packs })]);
+      const [p, q, k] = await Promise.all([s.fun.plateau({ profileId: profile.id, langs: allLangs, packs }), s.fun.quests({ profileId: profile.id, langs: allLangs, packs }), s.fun.collectibles({ profileId: profile.id, langs: allLangs, packs })]);
       if (!live) return;
       setLoaded(true);
-      setPlateau(p);
-      setQuests(q);
+      setPlateau(p.filter((n) => n.lang === currentLang));
+      setQuests(q.filter((v) => v.quest.params['lang'] === currentLang));
       setCol(k);
     })();
     return () => {
       live = false;
     };
-  }, [s, profile, langs]); // packs come from services
+  }, [s, profile, allLangs, currentLang]); // packs come from services
 
   if (!profile || !loaded) return null;
   const notice = plateau[0];
@@ -104,11 +108,15 @@ export function HomeFun() {
           </div>
         </div>
       )}
-      <button type="button" className="list-row card" aria-expanded={more} aria-controls="home-more" data-testid="home-more-toggle" onClick={() => setMore(!more)}>
-        <Icon name="sparkle" />
-        <span className="grow">{t('home.more')}</span>
+      <button type="button" className="list-row card more-toggle" aria-expanded={more} aria-controls="home-more" data-testid="home-more-toggle" onClick={() => setMore(!more)}>
+        <span className="row-ico" data-tone="accent" aria-hidden="true">
+          <Icon name="sparkle" />
+        </span>
+        <span className="row-main">
+          <span className="row-title">{t('home.more')}</span>
+        </span>
         <span aria-hidden="true" className={more ? 'chev open' : 'chev'}>
-          <Icon name="chevron" />
+          <Icon name="chevron" size={20} />
         </span>
       </button>
       {more && (
@@ -133,44 +141,23 @@ export function HomeFun() {
           </ul>
         </div>
       )}
-      <div className="card flush">
-        <button type="button" className="list-row" onClick={() => nav.go('/quests')}>
-          {t('quest.board')}
-        </button>
-        {langs
-          .filter((l) => l.enabled && l.role === 'study' && packOf(l.lang)?.calendar)
-          .map((l) => (
-            <button key={`cal-${l.lang}`} type="button" className="list-row" onClick={() => nav.go(`/calendar/${encodeURIComponent(l.lang)}`)}>
-              {t('calendar.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
-            </button>
-          ))}
+      <RowGroup>
+        <Row icon="flag" tone="ok" title={t('quest.board')} onClick={() => nav.go('/quests')} />
         {langs
           .filter((l) => l.enabled && l.role === 'study')
-          .map((l) => (
-            <button key={`shelf-${l.lang}`} type="button" className="list-row" onClick={() => nav.go(`/culture/${encodeURIComponent(l.lang)}`)}>
-              {t('shelf.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
-            </button>
-          ))}
-        {langs
-          .filter((l) => l.enabled && l.role === 'study' && packOf(l.lang)?.story)
-          .map((l) => (
-            <button key={`story-${l.lang}`} type="button" className="list-row" data-testid="home-story" onClick={() => nav.go(`/story/${encodeURIComponent(l.lang)}`)}>
-              {t('story.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
-            </button>
-          ))}
-        {langs
-          .filter((l) => l.enabled && l.role === 'study')
-          .map((l) => (
-            <button key={`exam-${l.lang}`} type="button" className="list-row" onClick={() => nav.go(`/exam/${encodeURIComponent(l.lang)}`)}>
-              {t('exam.link', { lang: packOf(l.lang)?.manifest.displayName.native ?? l.lang })}
-            </button>
-          ))}
-        {metaphors.length > 0 && (
-          <button type="button" className="list-row" data-testid="home-collectibles" onClick={() => nav.go('/progress')}>
-            {metaphors.join(' · ')}
-          </button>
-        )}
-      </div>
+          .map((l) => {
+            const p = packOf(l.lang);
+            const name = p?.manifest.displayName.native ?? l.lang;
+            const enc = encodeURIComponent(l.lang);
+            return [
+              p?.calendar && <Row key="cal" icon="calendar" title={t('calendar.link', { lang: name })} onClick={() => nav.go(`/calendar/${enc}`)} />,
+              <Row key="shelf" icon="sparkle" tone="accent" title={t('shelf.link', { lang: name })} onClick={() => nav.go(`/culture/${enc}`)} />,
+              p?.story && <Row key="story" icon="book" tone="ornament" title={t('story.link', { lang: name })} testId="home-story" onClick={() => nav.go(`/story/${enc}`)} />,
+              <Row key="exam" icon="trophy" tone="ok" title={t('exam.link', { lang: name })} onClick={() => nav.go(`/exam/${enc}`)} />,
+            ];
+          })}
+        {metaphors.length > 0 && <Row icon="star" tone="accent" title={metaphors.join(' · ')} testId="home-collectibles" onClick={() => nav.go('/progress')} />}
+      </RowGroup>
       </div>
       )}
     </div>

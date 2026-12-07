@@ -6,7 +6,9 @@
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts",
-    "./native": "./src/native.ts"
+    "./native": "./src/native.ts",
+    "./tts": "./src/platform/web/BrowserTTS.ts",
+    "./speech": "./src/speech.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
@@ -14,7 +16,8 @@
   "dependencies": {
     "@capacitor/core": "8.6.2",
     "@lw/core": "workspace:*",
-    "dexie": "^4.0.11"
+    "dexie": "^4.0.11",
+    "onnxruntime-web": "1.31.1"
   },
   "devDependencies": {
     "fake-indexeddb": "^6.0.0"

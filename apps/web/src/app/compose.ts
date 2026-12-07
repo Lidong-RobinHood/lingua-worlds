@@ -1,7 +1,7 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, ProviderConfig, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, Sfx } from '@lw/core';
-import { GeminiLLM, GroqLLM, GroqWhisperSTT, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebSpeechSTT } from '@lw/providers';
+import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
+import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
 import { lazyService } from './lazyService';
@@ -57,6 +57,7 @@ export interface PlatformDeps {
   deleteAll(): Promise<void>;
   reload(): void;
   savePref(key: string, value: string): void;
+  readPref(key: string): string | null;
   updateReady: Services['updateReady'];
   /** The only network path (FetchHttp with the request log, PRIVACY P7). */
   http: Http;
@@ -66,6 +67,10 @@ export interface PlatformDeps {
   appearance: AppearancePort;
   /** Reward sounds (ADR-0048; WebAudio, off by default). */
   sfx: Sfx;
+  /** Device voice for words without a pack clip (ARCHITECTURE §3.3 BrowserTTS; local voices only). */
+  tts?: Pick<TTS, 'listVoices' | 'speak'>;
+  /** Connectivity for the offline badge. */
+  online?: Services['online'];
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
@@ -87,12 +92,35 @@ function composeAi(p: PlatformDeps) {
         return undefined;
     }
   };
-  const makeStt = (cfg: ProviderConfig, model: string | undefined) => {
-    if (cfg.meta.id === PROVIDER_IDS.groqWhisper) return new GroqWhisperSTT({ ...deps(model), ...(p.recorder ? { recorder: p.recorder } : {}) });
-    if (cfg.meta.id === PROVIDER_IDS.webSpeech) return new WebSpeechSTT({ log: (row) => p.repos.core.appendRequestLog(row), now: () => p.clock.now().getTime() });
-    return undefined;
+  // ADR-0055: the speech adapters (browser, cloud, on-device) and the recording decoder are one chunk that loads
+  // with the first screen that has a microphone, not at start-up (UI_SPEC §10). The wrapper is ready before any tap:
+  // the route is resolved (and the chunk loaded) when the microphone button is shown.
+  const speech = () => import('@lw/providers/speech');
+  type SpeechModule = Awaited<ReturnType<typeof speech>>;
+  const rec = p.recorder ? { recorder: p.recorder } : {};
+  const lazyStt = (cfg: ProviderConfig, make: (m: SpeechModule) => STT): STT => {
+    let real: Promise<STT> | undefined;
+    const get = () => (real ??= speech().then(make));
+    return { meta: cfg.meta, caps: cfg.caps, isAvailable: async (lang) => (await get()).isAvailable(lang), start: async (opts, on) => (await get()).start(opts, on) };
   };
-  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock) });
+  const localSpeech: LocalSpeechModel = {
+    status: async () => (await speech()).sharedWhisperEngine().status(),
+    download: async (onProgress) => (await speech()).sharedWhisperEngine().download(onProgress),
+    remove: async () => (await speech()).sharedWhisperEngine().remove(),
+  };
+  const makeStt = (cfg: ProviderConfig, model: string | undefined) => {
+    switch (cfg.meta.id) {
+      case PROVIDER_IDS.groqWhisper:
+        return lazyStt(cfg, (m) => new m.GroqWhisperSTT({ ...deps(model), ...rec, toWav: (audio) => m.toWav16k(audio) }));
+      case PROVIDER_IDS.whisperLocal:
+        return lazyStt(cfg, (m) => new m.WhisperLocalSTT({ engine: m.sharedWhisperEngine(), ...rec, decode: (audio) => m.decodeToPcm16k(audio) }));
+      case PROVIDER_IDS.webSpeech:
+        return lazyStt(cfg, (m) => new m.WebSpeechSTT({ log: (row) => p.repos.core.appendRequestLog(row), now: () => p.clock.now().getTime() }));
+      default:
+        return undefined;
+    }
+  };
+  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock), localSpeech, recorderAvailable: async () => (p.recorder ? p.recorder.isAvailable() : false) });
 }
 
 export function compose(p: PlatformDeps): Services {
@@ -130,6 +158,8 @@ export function compose(p: PlatformDeps): Services {
     backup: lazyService(async () => { const e = await engineNow(); return new e.m.BackupService(p.repos, e.sched, p.sha, p.clock, __APP_VERSION__); }),
     fun: lazyService(async () => new (await engineNow()).m.FunService(p.repos, p.clock, p.rng)),
     mockExam: lazyService(async () => { const e = await engineNow(); return new e.m.MockExamService(p.repos, p.clock, p.rng, () => e.runner.deviceId()); }),
+    journey: lazyService(async () => new (await engineNow()).m.JourneyService(p.repos, p.clock)),
+    readPref: p.readPref,
     deviceRegion: p.deviceRegion,
     packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
     catalogs,
@@ -146,5 +176,7 @@ export function compose(p: PlatformDeps): Services {
     appearance: p.appearance,
     sfx: p.sfx,
     ...(p.recorder ? { recorder: p.recorder } : {}),
+    ...(p.tts ? { tts: p.tts } : {}),
+    ...(p.online ? { online: p.online } : {}),
   };
 }

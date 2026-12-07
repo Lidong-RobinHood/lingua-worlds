@@ -11,8 +11,9 @@ export function PracticeList({ kind }: { kind: 'write' | 'talk' }) {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const nav = useNav();
-  const { langs } = useProfile();
-  const packs = langs.filter((l) => l.role === 'study').flatMap((l) => s.packs.filter((p) => p.pack.manifest.lang === l.lang));
+  // ADR-0048 addendum 2: the tasks of THE current language only
+  const { currentLang } = useProfile();
+  const packs = s.packs.filter((p) => p.pack.manifest.lang === currentLang);
   return (
     <Screen title={t(kind === 'write' ? 'write.title' : 'talk.title')} back={{ label: t('common.back'), onClick: () => nav.go('/practice') }}>
       <p className="small">{t(kind === 'write' ? 'write.intro' : 'talk.intro')}</p>

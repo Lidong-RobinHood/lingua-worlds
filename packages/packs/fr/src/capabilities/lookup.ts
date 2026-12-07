@@ -17,9 +17,24 @@ export function alwaysKnown(surface: string): boolean {
   return CLOSED.has(surface.toLocaleLowerCase('fr').replace(/['’]$/, ''));
 }
 
+// Regular verb endings → infinitive guesses (ADR-0052 addendum): present, imperfect, simple past, participles.
 const VERB: [RegExp, string][] = [
-  [/(issons|issez|issent|issait|issaient|is|it|i|ie|ies)$/, 'ir'],
-  [/(ons|ez|ent|ais|ait|aient|ées|és|ée|é|es|e)$/, 'er'],
+  [/(issons|issez|issent|issais|issait|issions|issiez|issaient|issant|irent|is|it|i|ie|ies)$/, 'ir'],
+  [/(ons|ez|ent|ais|ait|ions|iez|aient|ai|as|a|âmes|âtes|èrent|ant|ées|és|ée|é|es|e)$/, 'er'],
+];
+// -re verbs (attendre, vendre, mettre, rompre): the stem ends in d, t or p
+const RE_VERB = /(ons|ez|ent|ais|ait|ions|iez|aient|is|it|irent|ues|us|ue|u|ant|s)?$/;
+// future and conditional sit on the infinitive (installera, choisirait; attendra → attendre)
+const FUTURE = /(ai|as|a|ons|ez|ont|ais|ait|ions|iez|aient)$/;
+// feminine → masculine of adjectives and nouns
+const FEMININE: [RegExp, string][] = [
+  [/euses?$/, 'eux'],
+  [/elles?$/, 'eau'],
+  [/elles?$/, 'el'],
+  [/ères?$/, 'er'],
+  [/ennes?$/, 'en'],
+  [/onnes?$/, 'on'],
+  [/ètes?$/, 'et'],
 ];
 
 export function lemmaCandidates(surface: string): string[] {
@@ -39,7 +54,20 @@ export function lemmaCandidates(surface: string): string[] {
   if (/e$/.test(s)) add(s.slice(0, -1));
   if (/ives?$/.test(s)) add(s.replace(/ives?$/, 'if'));
   if (/euses?$/.test(s)) add(s.replace(/euses?$/, 'eur'));
-  // a verb ending never leaves a one-letter stem (mais ↛ mer)
-  for (const [re, inf] of VERB) if (re.test(s) && s.replace(re, '').length > 1) add(s.replace(re, '') + inf);
+  for (const [re, to] of FEMININE) if (re.test(s)) add(s.replace(re, to));
+  // a verb ending never leaves a one-letter stem (mais ↛ mer); mangeons → manger, commençait → commencer
+  for (const [re, inf] of VERB) {
+    const stem = s.replace(re, '');
+    if (!re.test(s) || stem.length < 2) continue;
+    add(stem + inf);
+    if (/ge$|ç$/.test(stem)) add(stem.replace(/ge$/, 'g').replace(/ç$/, 'c') + inf);
+  }
+  const re = s.replace(RE_VERB, '');
+  if (re.length > 2 && /[dtp]$/.test(re)) add(`${re}re`);
+  if (FUTURE.test(s)) {
+    const inf = s.replace(FUTURE, '');
+    if (inf.length > 3 && /[ei]r$/.test(inf)) add(inf);
+    else if (inf.length > 3 && /[dtp]r$/.test(inf)) add(`${inf}e`);
+  }
   return [...out];
 }
