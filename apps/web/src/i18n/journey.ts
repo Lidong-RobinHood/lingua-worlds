@@ -47,6 +47,8 @@ export const journeyEn = {
   'journey.stamp.again': 'Back in {city}',
   'journey.stamp.label': 'Stamp: {city}, {date}',
   'journey.stamp.yourLine': 'Your line for the journal',
+  'journey.realLife.title': 'If you go there — or have been',
+  'journey.realLife.checked': 'Checked {date} — opening times can change, check before you go.',
   'journey.stamp.note': 'The stamp marks the visit. What you have truly mastered is checked later, in other sessions, and shown honestly in Me.',
   'journey.stamp.close': 'Close the journal',
   'journey.voice.add': 'Add a voice note',

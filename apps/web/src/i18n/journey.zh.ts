@@ -47,6 +47,8 @@ export const journeyZh: Record<JourneyKey, string> = {
   'journey.stamp.again': '又来到{city}',
   'journey.stamp.label': '印章：{city}，{date}',
   'journey.stamp.yourLine': '你写进日记的句子',
+  'journey.realLife.title': '如果你去那里——或者已经去过',
+  'journey.realLife.checked': '核实于 {date}——营业时间可能会变，出发前请再确认。',
   'journey.stamp.note': '印章记录的是这次到访。你真正掌握了什么，会在以后的练习中检验，并如实显示在“我”里。',
   'journey.stamp.close': '合上日记',
   'journey.voice.add': '添加语音留言',

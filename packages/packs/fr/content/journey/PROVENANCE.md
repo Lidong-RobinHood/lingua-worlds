@@ -18,5 +18,16 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   high-speed line); "Ligne Paris – Lyon – Marseille" is the classic line, so `rail.line` now reads "LGV Sud-Est". The
   place now carries `factCheck: "checked"`. The guide's lines and seasonal remarks remain AI-drafted and still need a
   native-speaker check, so `review: "unreviewed"` and the on-screen AI-drafted note stay.
+- **Real-life tips 2026-12-07 (web-checked facts; wording AI-drafted).** `places[].realLife` holds three short tips
+  for la Croix-Rousse: the food market on the boulevard de la Croix-Rousse runs in the mornings (roughly 6:00–13:30)
+  and is closed on Mondays; on Saturdays there is also an organic market on the boulevard; from Hôtel de Ville the
+  metro C — a rack railway, the only rack metro in France — climbs the hill (from Lyon Part-Dieu, reach Hôtel de Ville
+  by metro first; the tip does not give that route). Sources (not shown in the app):
+  https://www.lyon.fr/lieu/marches-alimentaires/marche-alimentaire-de-la-croix-rousse ,
+  https://en.visiterlyon.com/taste-the-finest/markets-of-lyon/lyons-markets-by-day ,
+  https://en.lyon-france.com/sortir/boutiques-et-shopping/marches-alimentaires/marche-biologique-de-la-croix-rousse ;
+  rack metro: https://sytral.fr/uploads/Externe/8f/674_229_CP_MetroC.pdf (SYTRAL press kit) and
+  https://en.wikipedia.org/wiki/Lyon_Metro_Line_C . The sources disagree slightly on the market hours and the city page
+  lists none, so the tip says "environ". The French wording of the tips is AI-drafted and needs a native check.
 - **Guide lines** are short invitations in the target language with translations for every support language; no
   quotations, no links.

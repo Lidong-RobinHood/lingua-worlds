@@ -96,6 +96,17 @@ export interface PackPlace {
   review: 'unreviewed' | 'approved';
   /** Real-world facts (names, the line, what is where) drafted from general knowledge. */
   factCheck: 'not-rechecked' | 'checked';
+  /** Optional "If you go there — or have been" card on the stamp moment (owner request, 7 Dec 2026): a few short
+   *  target-language tips for visiting the real place, and the day they were checked (sources: the pack's PROVENANCE,
+   *  never in the app — no links, no outbound calls). */
+  realLife?: PlaceRealLife;
+}
+
+export interface PlaceRealLife {
+  /** One short sentence each, at the learner's level. */
+  tips: JourneyText[];
+  /** `YYYY-MM-DD`: when the facts behind the tips were last checked. */
+  checked: string;
 }
 
 export interface PackJourney {

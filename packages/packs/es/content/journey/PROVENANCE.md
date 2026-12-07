@@ -17,5 +17,11 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   Madrid-Puerta de Atocha-Almudena Grandes; the ticket keeps the short everyday name) to Valencia Joaquín Sorolla in
   about 2 hours. The place now carries `factCheck: "checked"`. The guide's lines and seasonal remarks remain
   AI-drafted and still need a native-speaker check, so `review: "unreviewed"` and the on-screen AI-drafted note stay.
+- **Real-life tips 2026-12-07 (web-checked facts; wording AI-drafted).** `places[].realLife` holds three short tips
+  for the Mercado Central: open Monday to Saturday, 7:30–15:00, closed on Sundays and public holidays; entry is free
+  (you only pay for what you buy); going in the morning, when the stalls are fullest, is a soft suggestion. Sources (not
+  shown in the app): https://www.visitvalencia.com/en/what-to-do-valencia/valencian-culture/monuments-in-valencia/central-market ,
+  https://www.valencia.es/cas/infociudad/-/asset_publisher/DFHqZCbLF0Iv/content/infociudad-mercado-central . The Spanish
+  wording of the tips is AI-drafted and needs a native check.
 - **Guide lines** are short invitations in the target language with translations for every support language; no
   quotations, no links.

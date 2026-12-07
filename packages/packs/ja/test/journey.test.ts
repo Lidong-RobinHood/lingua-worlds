@@ -40,4 +40,11 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     }
     expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Fact check 2026-12-07 (web)');
   });
+
+  it('offers a small real-life tip card per place, web-checked on 2026-12-07', () => {
+    for (const p of journey.places) {
+      expect(p.realLife?.tips.length, p.id).toBeGreaterThanOrEqual(1);
+      expect(p.realLife!.checked).toBe('2026-12-07');
+    }
+  });
 });

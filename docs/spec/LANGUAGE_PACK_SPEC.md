@@ -396,7 +396,8 @@ interface PackJourney { version: 1;
   guide: { id: string; name: JourneyText; role: Record<string, string>; portrait: GuidePortrait;
            greetings: (JourneyText & { id: string; placeId?: string })[] };
   places: { id: string; city: JourneyText; name: JourneyText; station: JourneyText; themeIds: string[];
-            scene: PackScene; review: 'unreviewed' | 'approved'; factCheck: 'not-rechecked' | 'checked' }[] }
+            scene: PackScene; review: 'unreviewed' | 'approved'; factCheck: 'not-rechecked' | 'checked';
+            realLife?: { tips: JourneyText[]; checked: string /* YYYY-MM-DD */ } }[] }
 interface JourneyText { text: string; gloss: Record<string, string> }       // target language + every support language
 ```
 - **One local guide per language** and at least one **place**. A place is the scene of the normal mixed session (it names the pack's §3.17c session themes that play there); it is not a lesson and owns no items. Place ids (`<lang>.place.<slug>`) are permanent: the learner's passport stamps are keyed by them.
@@ -404,6 +405,7 @@ interface JourneyText { text: string; gloss: Record<string, string> }       // t
 - **Scenes are numbers, not pictures:** a ground grid (`g` green, `r` road, `p` paved, `w` water, `t` track) and parts of the app's isometric kit (house, shop, station, stall, tree, lantern, bridge, train, gate, table, sign, person), the guide standing in it exactly once, plus a distant layer (hills, skyline or coast). The guide's portrait is a list of parts and colours. No image files, so no licence rows.
 - **Palettes:** every text pair of the day and night UI palette meets WCAG AA (test `apps/web/src/ui/worlds/journeyAa.test.ts`, reports `docs/worlds/AA-journey-<pack>.md`).
 - **Honest labels:** places and guide lines are AI-drafted (`review`), real-world names are not re-checked until someone did (`factCheck`); the Journal shows the note. Provenance: `content/journey/PROVENANCE.md`.
+- **Real-life tips (optional, ADR-0056 addendum):** `realLife` gives 1–4 short target-language tips for visiting the real place (each glossed in every support language, at most 120 characters, no links) and the day the facts were checked. The stamp moment shows them as "If you go there — or have been" with the translation on request and "Checked <date> — opening times can change". Sources go in `PROVENANCE.md`, never into the app; a pack without the field shows no card.
 - Checks: shape and cross-checks `@lw/core/journey-schema` in each pack's `test/journey.test.ts`; `pnpm check:packs <id>` in both tiers.
 
 ### 3.18 Exam frameworks and placement

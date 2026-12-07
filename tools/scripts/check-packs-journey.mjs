@@ -12,7 +12,7 @@ export function journeyChecks(dir, id, check) {
   const support = JSON.parse(readFileSync(resolve(dir, '../src/manifest.ts'), 'utf8').match(/supportLanguages:\s*(\[[^\]]*\])/)?.[1]?.replace(/'/g, '"') ?? '["en","de","zh"]');
   const link = /https?:|www\./i;
   const places = j.places ?? [];
-  const texts = [j.rail?.line, j.rail?.service, j.rail?.origin?.city, j.rail?.origin?.station, j.guide?.name, ...(j.guide?.greetings ?? []), ...places.flatMap((p) => [p.city, p.name, p.station])];
+  const texts = [j.rail?.line, j.rail?.service, j.rail?.origin?.city, j.rail?.origin?.station, j.guide?.name, ...(j.guide?.greetings ?? []), ...places.flatMap((p) => [p.city, p.name, p.station, ...(p.realLife?.tips ?? [])])];
   const badText = texts.filter((t) => !t?.text || support.some((l) => !t.gloss?.[l] || link.test(t.gloss[l])) || link.test(t.text));
   check(`journey: rail, guide and place texts worded in ${support.join(', ')}, no links`, badText.length === 0 && support.every((l) => j.guide?.role?.[l]), `${texts.length} texts`);
   check('journey: one guide with a greeting for every place', !!j.guide?.id?.startsWith(`${id}.guide.`) && places.every((p) => j.guide.greetings.some((g) => g.placeId === p.id)), j.guide?.id);
@@ -21,6 +21,8 @@ export function journeyChecks(dir, id, check) {
   const badPlace = places.filter((p) => !p.id?.startsWith(`${id}.place.`) || !p.themeIds?.length || p.themeIds.some((t) => !themes.has(t)) || !p.scene?.ground?.length || !p.scene?.parts?.length);
   check('journey: ≥ 1 place; unique ids; every place plays real session themes and has a drawn scene', places.length >= 1 && new Set(places.map((p) => p.id)).size === places.length && badPlace.length === 0, badPlace.length ? badPlace.map((p) => p.id).join(', ') : `${places.length} place(s)`);
   check("journey: review label on every place; facts marked not re-checked until someone did", places.every((p) => ['unreviewed', 'approved'].includes(p.review) && ['not-rechecked', 'checked'].includes(p.factCheck)));
+  const withTips = places.filter((p) => p.realLife);
+  if (withTips.length) check('journey: real-life tip cards (optional) have 1–4 tips and a checked date', withTips.every((p) => p.realLife.tips?.length >= 1 && p.realLife.tips.length <= 4 && /^\d{4}-\d{2}-\d{2}$/.test(p.realLife.checked ?? '')), `${withTips.length} place(s)`);
   const hex = (p) => p && Object.values(p).length > 0 && Object.values(p).every((v) => /^#[0-9a-f]{6}$/.test(v));
   check('journey: day and night palettes for the UI and the scenes', ['day', 'night'].every((m) => hex(j.palettes?.[m]) && hex(j.scenePalettes?.[m])));
   check('journey: provenance recorded (content/journey/PROVENANCE.md)', existsSync(resolve(dir, 'journey/PROVENANCE.md')));

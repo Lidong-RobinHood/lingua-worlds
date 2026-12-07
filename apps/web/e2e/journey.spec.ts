@@ -119,6 +119,16 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(moment.getByTestId('stamp')).toBeVisible();
   await expect(moment.getByTestId('stamp-note')).toContainText('mastered');
   await expect(moment.getByTestId('goal-ring')).toBeVisible();
+  // the small real-life tip card (pack data, ADR-0056 addendum): TL first, translation on request, the checked date
+  const tips = moment.getByTestId('real-life');
+  await expect(tips.getByRole('heading', { name: 'If you go there — or have been' })).toBeVisible();
+  await expect(tips.locator('.j-line').first()).toHaveAttribute('lang', /^es/);
+  await expect(tips.locator('.j-line').first()).toContainText('Mercado Central');
+  await expect(tips).not.toContainText('Monday to Saturday');
+  await tips.getByRole('button', { name: 'Show translation' }).click();
+  await expect(tips).toContainText('Monday to Saturday');
+  await expect(tips.getByTestId('real-life-checked')).toHaveText(/^Checked .*2026 — opening times can change, check before you go\.$/);
+  await expect(tips.locator('a')).toHaveCount(0);
   await bothModes(page, 'es-stamp');
 
   // records: one stamp, one journal page, keyed by place and session; no mastery row comes from a stamp

@@ -47,6 +47,8 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.stamp.again': 'Wieder in {city}',
   'journey.stamp.label': 'Stempel: {city}, {date}',
   'journey.stamp.yourLine': 'Dein Satz fürs Tagebuch',
+  'journey.realLife.title': 'Wenn du hinfährst – oder schon da warst',
+  'journey.realLife.checked': 'Geprüft am {date} – Öffnungszeiten können sich ändern, prüfe sie vor deinem Besuch.',
   'journey.stamp.note': 'Der Stempel hält den Besuch fest. Was du wirklich beherrschst, wird später in anderen Einheiten geprüft und ehrlich unter „Ich“ gezeigt.',
   'journey.stamp.close': 'Tagebuch schließen',
   'journey.voice.add': 'Sprachnotiz hinzufügen',

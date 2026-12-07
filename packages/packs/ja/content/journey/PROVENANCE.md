@@ -18,5 +18,12 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   Kyoto Station the Karasuma subway line (烏丸線) reaches Shijō (四条) in about 4 minutes, then a short walk. The place
   now carries `factCheck: "checked"`. The guide's lines and seasonal remarks remain AI-drafted and still need a
   native-speaker check, so `review: "unreviewed"` and the on-screen AI-drafted note stay.
+- **Real-life tips 2026-12-07 (web-checked facts; wording AI-drafted).** `places[].realLife` holds three short tips
+  for visiting Nishiki market: the market asks visitors not to eat while walking (eat in front of or inside the shop
+  where you bought it); every shop sets its own hours (most open in the late morning and close in the early evening,
+  some close on Wednesdays or Sundays); from Kyoto Station the Karasuma subway line to Shijō takes about 4 minutes,
+  then a short walk. Sources (not shown in the app): https://kyoto-nishiki.or.jp/en/manner ,
+  https://kyoto-nishiki.or.jp/en/access , https://www.kyoto-nishiki.or.jp/en/stores/ . The Japanese wording of the
+  tips is AI-drafted and needs a native check.
 - **Guide lines** are short invitations in the target language with translations for every support language; no
   quotations, no links.

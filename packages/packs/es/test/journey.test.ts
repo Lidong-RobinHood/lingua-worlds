@@ -40,4 +40,27 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     }
     expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Fact check 2026-12-07 (web)');
   });
+
+  it('offers a small real-life tip card per place (optional field): short TL tips, glossed, no links, a checked date', () => {
+    const ctx = { lang: manifest.lang, supportLanguages: manifest.supportLanguages, themeIds: new Set(themes.map((t) => t.id)) };
+    for (const p of journey.places) {
+      expect(p.realLife, p.id).toBeDefined();
+      expect(p.realLife!.tips.length).toBeGreaterThanOrEqual(1);
+      expect(p.realLife!.checked).toBe('2026-12-07');
+    }
+    // the field is optional: a pack (or place) without it is still valid
+    const without = structuredClone(journey);
+    for (const p of without.places) delete p.realLife;
+    expect(packJourneySchema.safeParse(without).success).toBe(true);
+    expect(checkPackJourney(without, ctx)).toEqual([]);
+    // and checked like every other text: a link, a missing gloss or a bad date is refused
+    const bad = structuredClone(journey);
+    const place = bad.places[0]!;
+    place.realLife = { tips: [{ text: 'Mira www.example.com', gloss: { en: 'x' } }], checked: '2026-13-40' };
+    const problems = checkPackJourney(bad, ctx).join('\n');
+    expect(problems).toContain('links are not allowed');
+    expect(problems).toContain('no gloss for de');
+    expect(problems).toContain('not a calendar date');
+    expect(packJourneySchema.safeParse({ ...journey, places: [{ ...journey.places[0]!, realLife: { tips: [], checked: '2026-12-07' } }] }).success).toBe(false);
+  });
 });

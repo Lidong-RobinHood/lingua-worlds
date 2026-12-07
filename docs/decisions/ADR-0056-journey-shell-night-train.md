@@ -50,3 +50,7 @@ Earlier decisions hold: the four skills stay mixed inside every place; isometric
 - ES proof (TEST_PLAN §8) on the journey shell.
 - **Flip:** the journey shell becomes the default and the classic shell (ADR-0048 look, its screens and its `#/?shell=classic` switch) is **removed entirely** in the same step (owner decision 4, §5). The `shell` device preference is then dropped.
 - Phase 4: the trip map of places replacing the Path map, the station bookshop entry to the Library and the Me passport.
+
+## Addendum (7 Dec 2026): real-life tips on the stamp moment
+Owner request: "put in a small tip when doing the visits with real-life reference, for people who want to visit there in real life or have been." A place may carry optional pack data `realLife` (1–4 short target-language tips, glossed, no links, plus the `checked` date; LANGUAGE_PACK_SPEC §3.17d). The stamp moment shows a small card "If you go there — or have been": tips in the target language first, the translation behind "Show translation", and "Checked <date> — opening times can change, check before you go." No links and no outbound calls (golden rule 9); the web sources are in each pack's `content/journey/PROVENANCE.md`. The first three places have three tips each (facts web-checked 7 Dec 2026; the target-language wording is AI-drafted and needs a native check). Not added to the Journal's next-stop area (optional; left out to keep the home calm).
+
