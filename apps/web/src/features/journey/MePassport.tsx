@@ -54,7 +54,7 @@ export default function MePassport({ lang }: { lang: string }) {
                   <span className="muted" lang={tl}>
                     {place.name.text}
                   </span>
-                  <span className="muted small" style={{ display: 'block' }}>
+                  <span className="muted small" style={{ display: 'block', fontWeight: 400 }}>
                     {tj('journey.passport.dates', { first, last: dateLabel(v.lastTs, uiLang) })} · {tj('journey.passport.visits', { n: v.visits })}
                   </span>
                 </span>
