@@ -75,7 +75,7 @@ export function PathMap() {
   for (let k = 0; k < nodes.length; k += PER_CHAPTER) chapters.push(nodes.slice(k, k + PER_CHAPTER));
 
   return (
-    <Screen title={t('path.title')} skin="path" hub lead={<p className="scene-line">{t(lang ? 'path.help' : 'path.none')}</p>}>
+    <Screen title={t('path.title')} skin="path" hub lead={<p>{t(lang ? 'path.help' : 'path.none')}</p>}>
       {lang && (
         <button type="button" className="btn btn-primary btn-wide" onClick={startMixed} data-testid="path-continue">
           <Icon name="play" /> {t('path.continue')}

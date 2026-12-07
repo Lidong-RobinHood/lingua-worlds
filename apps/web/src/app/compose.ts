@@ -57,7 +57,6 @@ export interface PlatformDeps {
   deleteAll(): Promise<void>;
   reload(): void;
   savePref(key: string, value: string): void;
-  readPref(key: string): string | null;
   updateReady: Services['updateReady'];
   /** The only network path (FetchHttp with the request log, PRIVACY P7). */
   http: Http;
@@ -159,7 +158,6 @@ export function compose(p: PlatformDeps): Services {
     fun: lazyService(async () => new (await engineNow()).m.FunService(p.repos, p.clock, p.rng)),
     mockExam: lazyService(async () => { const e = await engineNow(); return new e.m.MockExamService(p.repos, p.clock, p.rng, () => e.runner.deviceId()); }),
     journey: lazyService(async () => new (await engineNow()).m.JourneyService(p.repos, p.clock)),
-    readPref: p.readPref,
     deviceRegion: p.deviceRegion,
     packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
     catalogs,

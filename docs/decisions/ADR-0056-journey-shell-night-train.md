@@ -1,8 +1,8 @@
 # ADR-0056: Journey shell — "Night train" (amends ADR-0048)
 
-- Status: **Accepted by the owner on 7 Dec 2026** for the look (design C "Night train") and the four decisions in §1; everything else in this ADR is **Proposed** (built on the working branch behind a review flag, waiting for the owner's review).
+- Status: **Accepted by the owner on 7 Dec 2026** for the look (design C "Night train"), the four decisions in §1, the answers in §5 and the flip ("finish phase 3 and flip the default so I see the Night-train app"). **Phases 0–3 are built and the journey shell is the app** (see "Addendum: phase 3 and the flip" at the end); the classic ADR-0048 shell and the review flag are removed. The detail choices listed as **Proposed** in that addendum wait for the owner's review.
 - Concerns: UI_SPEC §2, §3.2, §3.3, §4, §7, §8, §11; LANGUAGE_PACK_SPEC new §3.17d and §7 rows; DATA_MODEL §0, §3.2, §5, §6; ALGORITHMS §0, §9, §17; PRIVACY_AND_LICENSES §5.3; ADR-0048 (playful app shell) and its addenda; concept and prototypes in `docs/design/journey/`.
-- Scope of this ADR's build: phases 0–2 (foundations, isometric kit and pack scenes, Journal home with stamps and journal pages). Phases 3–4 are listed in §6 and are not built.
+- Scope of this ADR's build: phases 0–3 (foundations, isometric kit and pack scenes, Journal home with stamps and journal pages, the place screen, the session inside the window frame, the flip). Phase 4 is listed in §6 and is not built.
 
 ## 1. Decided by the owner (7 Dec 2026)
 1. **Look: C "Night train".** A travel wallet of tickets and stamps; places are seen as the view from a train window; strong typography. Light mode is a warm **day train**, dark mode the **night train** (dark keeps following the phone).
@@ -13,7 +13,7 @@
 Earlier decisions hold: the four skills stay mixed inside every place; isometric mini-world style; the daily-minutes ring stays (no XP, no streaks); the Library stays as reference; a bottom tab bar adapted to the look (Journal · Trip · Practice · Library · Me); no appearance options beyond the sound switch.
 
 ## 2. How it is built (Proposed)
-1. **A second shell behind a flag; `main` stays usable.** `#/?shell=journey` switches the Journey shell on, `#/?shell=classic` off; the choice is a device preference (`shell`). Default: **off** until phase 3 is green. With the flag off, none of the Journey code is downloaded and the ADR-0048 shell is unchanged.
+1. **(Historical — until the flip.)** **A second shell behind a flag; `main` stays usable.** `#/?shell=journey` switches the Journey shell on, `#/?shell=classic` off; the choice is a device preference (`shell`). Default: **off** until phase 3 is green. With the flag off, none of the Journey code is downloaded and the ADR-0048 shell is unchanged.
 2. **The place is a session's scene, not a lesson.** The engine keeps building the normal mixed session (ALGORITHMS §9, immersion floor intact; no fixed listen → speak → read → write order). The ticket on the Journal shows that plan — steps and minutes — with ONE start. A 2–5 minute day simply has fewer steps. Today's place is the one visited today, else the next place without a stamp, else the one visited longest ago; nothing is locked and nothing is "missed".
 3. **Stamps (core `journey/`, lang DB table `stamps`).** Append-only, id `stamp:<profile>:<place>:<session>`, one per finished session at a place; written together with the journal page in one transaction; a stamp that exists is never rewritten or removed — not by lapses, revoked mastery, restore or merge (property tests). Awarding a stamp writes **no** review event, card or mastery row.
 4. **Journal pages (table `journal`).** One page per session at a place: the session's **verified** learner output — the latest typed answer that was checked correct (the learner's own letters inside the sentence; the model sentence when the answer was accepted with a tolerated slip), an answer built from word pieces only when nothing was typed, and no line at all when nothing was checked correct. Plus the three honest facts of the finish screen (minutes, recalled, new).
@@ -25,6 +25,7 @@ Earlier decisions hold: the four skills stay mixed inside every place; isometric
 10. **Storage.** Language databases go to Dexie version 3 (three new stores; migration test with fixture data). Backup `formatVersion` goes to 2 (owner decision 7 Dec 2026, §5; version 1 files are still restored); the three tables are added to the language section (`stamps` and `journal` merge as a union by id, `journalVoice` newest-wins with its removal marker).
 
 ## 3. Deliberately left out of phases 0–2
+(The place screen, the session inside the window view and the pre-paint palette were built in phase 3 — see the addendum at the end. The other points still hold.)
 - The place screen and running the session inside the window view (phase 3); the trip map of places replacing the Path map, the station bookshop entry to the Library and the Me passport (phase 4). Until then the Trip tab opens the existing Path map.
 - More than one place per pack. The data model and "today's place" rule handle many; one each is shipped.
 - The guide's recorded voice: her line is read by the device voice where one exists (no pack clips yet).
@@ -46,11 +47,31 @@ Earlier decisions hold: the four skills stay mixed inside every place; isometric
 
 ## 6. Phase plan
 - Phases 0–2 (this ADR's build): foundations, isometric kit and pack scenes, Journal home with stamps and journal pages — behind `#/?shell=journey`.
-- Phase 3: the place screen and running the session inside the window view.
-- ES proof (TEST_PLAN §8) on the journey shell.
-- **Flip:** the journey shell becomes the default and the classic shell (ADR-0048 look, its screens and its `#/?shell=classic` switch) is **removed entirely** in the same step (owner decision 4, §5). The `shell` device preference is then dropped.
+- Phase 3: the place screen and running the session inside the window view. **Done (7 Dec 2026).**
+- ES proof (TEST_PLAN §8) on the journey shell. **Done** (`apps/web/e2e/journey.spec.ts` and the migrated suite).
+- **Flip — done (7 Dec 2026):** the journey shell becomes the default and the classic shell (ADR-0048 look, its screens and its `#/?shell=classic` switch) is **removed entirely** in the same step (owner decision 4, §5). The `shell` device preference is then dropped.
 - Phase 4: the trip map of places replacing the Path map, the station bookshop entry to the Library and the Me passport.
 
 ## Addendum (7 Dec 2026): real-life tips on the stamp moment
 Owner request: "put in a small tip when doing the visits with real-life reference, for people who want to visit there in real life or have been." A place may carry optional pack data `realLife` (1–4 short target-language tips, glossed, no links, plus the `checked` date; LANGUAGE_PACK_SPEC §3.17d). The stamp moment shows a small card "If you go there — or have been": tips in the target language first, the translation behind "Show translation", and "Checked <date> — opening times can change, check before you go." No links and no outbound calls (golden rule 9); the web sources are in each pack's `content/journey/PROVENANCE.md`. The first three places have three tips each (facts web-checked 7 Dec 2026; the target-language wording is AI-drafted and needs a native check). Not added to the Journal's next-stop area (optional; left out to keep the home calm).
 
+
+## Addendum (7 Dec 2026): phase 3 and the flip
+Owner decision: "finish phase 3 and flip the default so I see the Night-train app", at the quality of a polished app. What was built:
+
+1. **Journal home fits the first screen** (412 × 839): next stop, the window view as a low header strip, the ticket and ONE Board button are visible without scrolling. The time choice is a ticket chip ("5 min ▾" → a small sheet with the same remembered lengths); place and sound are a second chip. The ring, the guide's invitation, the passport and the journal pages follow below.
+2. **The place screen has its own address**, `#/place/<lang>/<placeId>?minutes=&context=&sound=`: arrive (the scene in the full window, the place's name in the target language), the guide's short line, what the visit holds and ONE "Start the visit" docked at the bottom edge. Back to the Journal with the close button; no tab bar.
+3. **The session runs inside the frame**: the place's name in the top bar (target language first), the progress as a thin rail, the window strip above the card. The strip folds away while the keyboard is open and is absent on a short screen (the 500 px rules stay). Every test id and accessible name of the lesson is unchanged; the engine is untouched.
+4. **Every session ends on the stamp moment**: a session started from the Trip tab, the Library or a language's quick start takes today's place (same rule as the Journal: visited today, else the next place without a stamp, else the one visited longest ago).
+5. **No flash of other colours**: `boot-world.js` sets `data-shell="journey"` and puts back the journey colours last used (adapter key `lingua-worlds:shell-skin`; only custom properties with plain colour values are stored and re-applied), the colour mapping is part of the first stylesheet (`ui/tokens/train.css`), and the browser's theme colour is the page colour in day and night.
+6. **The flip**: the Journal is `#/`, the journey shell wraps every screen, the classic Today screen, the classic tab bar, the scene header with the mascot, the `shell` device preference and the `?shell=` switch are removed. An old `#/?shell=journey` or `#/?shell=classic` address opens the Journal; a stored `lingua-worlds:shell` value is deleted at start. Settings, Me, Library, Practice and Path wear the same palette and shapes; the Trip tab still opens the Path map (phase 4).
+
+**Proposed (conservative choices where the spec was silent — for the owner's review):**
+- **P1. No stamp for the very first lesson of the welcome.** It keeps its "first win" finish screen; the first stamp comes with the first session from the Journal.
+- **P2. Mascots only where they already stood alone**: the welcome, the first-win finish, empty states and About. They are gone from the tab headers and from the feedback sheet of a lesson (the guide and the window view carry the journey). Whether the welcome should get the guide instead is open.
+- **P3. The deep-session note** ("Deep session" and its why-lines for 30/60 minutes) is shown inside the time sheet, not on the first screen.
+- **P4. "Continue the ride" skips the place screen** and goes straight back into the unfinished session (still in the frame, still ending on the stamp).
+- **P5. A neutral train palette** (paper and ink, slate blue main action; contrast-checked like the pack palettes) is used on the welcome before a language is chosen and for a pack without journey colours.
+- **P6. "Not quite" is amber in every pack** (the retry colour), no longer the pack's accent, which is a dark red in French (golden rule 11).
+- **P7. The pack worlds of ADR-0048 stay in the code for now**: a pack's world still provides its reading typeface, mascot and album; its colour themes are overridden by the journey palettes and could be removed in a later clean-up.
+- **P8. The Journey shell and the Journal are their own chunks, fetched right at start** (not after the profile has loaded), so the first download stays inside the 150 KB budget.

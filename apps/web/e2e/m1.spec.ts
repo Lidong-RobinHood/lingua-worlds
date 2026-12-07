@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M1: E1 (reduced), E2 (M1 session, ES), E10 (backup), E15 (privacy) + axe on each screen.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, recalledCount, runSession, trackForeignRequests, pickPlace } from './helpers';
+import { closeStamp, dump, onboard, pickPlace, recalledCount, runSession, startSession, trackForeignRequests } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -31,15 +31,14 @@ test('E1 (reduced): owner repertoire, ja + fr study, es not enabled; no third-pa
   ]);
   const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { repertoire: { languages: { lang: string; level: string }[] } }[];
   expect(profile!.repertoire.languages.map((l) => `${l.lang}:${l.level}`).sort()).toEqual(['de:native', 'en:native', 'fr:B1', 'zh:native']);
-  await expect(page.getByText(/session is ready|A short one today/)).toBeVisible();
+  await expect(page.getByTestId('ticket-ride')).toContainText(/steps? · about \d+ min/);
   expect(foreign).toEqual([]);
 });
 
 test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in lang-es', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await pickPlace(page, 'desk');
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 5);
   // §9 floor: the session opens with a TL scene (text first: the ES pilot has no audio)
   await page.getByTestId('floor-opener').waitFor();
   await axe(page);
@@ -75,10 +74,9 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
 
 test('E10: export → delete all data → import gives the same cards and events', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 5);
   await runSession(page, 'es');
-  await page.getByRole('button', { name: 'Done' }).click();
+  await closeStamp(page);
   const sortById = (r: unknown[]) => [...(r as { id: string }[])].sort((a, b) => (a.id < b.id ? -1 : 1));
   const key = (c: { unitId: string; facet: string }) => `${c.unitId}|${c.facet}`;
   const cardsOf = async () => ((await dump(page, 'lingua-worlds:lang-es', 'cards')) as { unitId: string; facet: string; due: number; stability: number; reps: number; status: string }[]).map((c) => [key(c), c.due, c.stability, c.reps, c.status]).sort();
@@ -100,7 +98,7 @@ test('E10: export → delete all data → import gives the same cards and events
   await (await chooser).setFiles(file);
   await page.getByTestId('import-preview').waitFor();
   await page.getByRole('button', { name: 'Merge it' }).click();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await page.getByTestId('journal').waitFor();
   expect(sortById(await dump(page, 'lingua-worlds:lang-es', 'reviewLog'))).toEqual(before.events);
   expect(await cardsOf()).toEqual(before.cards);
   const secrets = await dump(page, 'lingua-worlds:core', 'secrets');
@@ -110,9 +108,9 @@ test('E10: export → delete all data → import gives the same cards and events
 test('E15: default settings, mixed use → request log empty, no request to other origins', async ({ page }) => {
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }, { id: 'fr', role: 'trial' }] });
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page);
   await runSession(page, 'es');
-  await page.getByRole('button', { name: 'Done' }).click();
+  await closeStamp(page);
   // a language that is only tried sits in the language sheet, not on Today (ADR-0048 addendum 2)
   await page.getByTestId('lang-switch').click();
   await expect(page.getByTestId('trial-langs')).toContainText('français');

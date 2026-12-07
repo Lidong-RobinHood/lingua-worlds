@@ -2,7 +2,7 @@
 // optional "Say it" card of a lesson (once, on a line just heard) and "Speak" in the reader. The one SpeakBox
 // control: listen, speak, compare. Nothing is graded, stored or sent. Chromium's fake microphone (project flags).
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, trackForeignRequests, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer } from './helpers';
 import { axe } from './aiHelpers';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'fake microphone flags are Chromium-only');
@@ -40,7 +40,7 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
   const screens: string[] = [];
   await page.getByTestId('floor-opener').waitFor();
   for (let guard = 0; guard < 200; guard++) {
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) return { sayIt, screens };
+    if (await page.getByTestId('stamp-moment').isVisible()) return { sayIt, screens };
     let hit = false;
     for (const k of ['opener', 'natural', 'culture'] as const) {
       const card = page.getByTestId(`floor-${k}`);
@@ -111,8 +111,7 @@ for (const p of PACKS) {
     test.setTimeout(240_000);
     const foreign = trackForeignRequests(page);
     await onboard(page, { packs: [{ id: p.id, role: 'study', level: p.level }] });
-    await page.getByRole('button', { name: '5 min', exact: true }).click();
-    await page.getByRole('button', { name: /Start/ }).click();
+    await startSession(page, 5);
     let used = false;
     const first = await walkLesson(page, p.id, async () => {
       const card = page.getByTestId('say-it');
@@ -161,7 +160,6 @@ test('no "Say it" with sound off or on transit (speaking aloud does not fit ther
   test.setTimeout(240_000);
   await onboard(page, { packs: [{ id: 'fr', role: 'study', level: 'B1' }] });
   await pickPlace(page, 'transit');
-  await page.getByRole('button', { name: '2 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 2);
   expect((await walkLesson(page, 'fr')).sayIt).toBe(0);
 });

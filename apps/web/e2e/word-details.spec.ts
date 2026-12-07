@@ -3,7 +3,7 @@
 // without breaking honest mastery (the target stays closed; a lookup before the answer counts as a hint).
 // SHOTS=1 also saves docs/screenshots/{ja,fr,es}-word-sheet.png.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, trackForeignRequests, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer } from './helpers';
 import { axe } from './aiHelpers';
 
 const shot = async (page: Page, name: string) => {
@@ -101,8 +101,7 @@ test('es lesson: no word can be looked up while an answer is pending; after the 
   const LANG = 'es';
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await pickPlace(page, 'desk');
-  await page.getByRole('button', { name: '15 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 15);
   const recall = page.getByTestId('recall');
   for (let guard = 0; guard < 80 && !(await recall.isVisible()); guard++) {
     if (await page.getByTestId('pretest').isVisible()) await page.getByRole('button', { name: "I don't know" }).click();

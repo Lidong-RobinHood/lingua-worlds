@@ -3,8 +3,6 @@ import type { shellEn } from './shell';
 
 export const shellDe: Record<keyof typeof shellEn, string> = {
   'tab.nav': 'Hauptmenü',
-  'tab.today': 'Heute',
-  'tab.path': 'Pfad',
   'tab.practice': 'Üben',
   'tab.library': 'Bibliothek',
   'tab.me': 'Ich',

@@ -3,8 +3,6 @@
 // short, calm, kind; no guilt, no points.
 export const shellEn = {
   'tab.nav': 'Main',
-  'tab.today': 'Today',
-  'tab.path': 'Path',
   'tab.practice': 'Practice',
   'tab.library': 'Library',
   'tab.me': 'Me',

@@ -18,7 +18,7 @@ import { VoiceNote } from './VoiceNote';
 import { lineLabelKey } from './lineLabel';
 import { RealLifeCard } from './RealLifeCard';
 
-export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
+export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, pieces = 0, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const { tj, journey, ready } = useJourney();
@@ -81,6 +81,11 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
       <p className="sr-only" aria-live="polite">
         {t('session.endSummary', { r: retrievals, n: fresh })}
       </p>
+      {pieces > 0 && (
+        <p className="j-quiet" data-testid="end-pieces">
+          {t('session.endPieces', { p: pieces })}
+        </p>
+      )}
       <ul className="j-facts" aria-hidden="true">
         <li>
           <b>{minutes < 1 ? '<1' : minutes}</b>

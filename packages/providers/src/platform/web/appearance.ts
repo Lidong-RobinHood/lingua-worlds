@@ -74,11 +74,13 @@ export class WebAppearance implements AppearancePort {
     this.syncChrome();
   }
   /** With a shell skin the browser chrome (status bar) takes the page colour of the skin, in the mode in use. */
-  private syncChrome(): void {
+  private syncChrome(): boolean {
     const root = document.documentElement;
-    if (!root.dataset.shell) return;
+    if (!root.dataset.shell) return false;
     const bg = getComputedStyle(root).getPropertyValue('--c-bg').trim();
-    if (/^#[0-9a-f]{3,8}$/i.test(bg)) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+    if (!/^#[0-9a-f]{3,8}$/i.test(bg)) return false;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+    return true;
   }
   readPrefs(): AppearancePrefs {
     return normalizeAppearance(readJson<unknown>(KEY_PREFS));
@@ -118,10 +120,9 @@ export class WebAppearance implements AppearancePort {
     root.dataset.calm ??= 'off';
     // the pre-paint background is only a bridge until the world CSS is attached
     root.style.backgroundColor = '';
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', a.themeColor);
     writeJson(KEY_WORLD, record);
-    this.syncChrome();
+    // ADR-0056: the browser chrome takes the page colour of the journey palette (falls back to the world's)
+    if (!this.syncChrome()) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', a.themeColor);
   }
   async transition(a: RootAttrs, record: AppliedWorld, style: WorldDefinition['transition']): Promise<void> {
     // UI_SPEC §4.5 overlay fade in the new --c-bg, shaped by the pack's style. Not the View Transitions API: while a

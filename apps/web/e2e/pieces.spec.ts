@@ -3,7 +3,7 @@
 // from retrievals; with the setting off no pieces are offered. axe on the pieces screen.
 import AxeBuilder from '@axe-core/playwright';
 import { devices, expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, recalledCount, runSession, typeAnswer } from './helpers';
+import { closeStamp, correctAnswer, dump, onboard, pickPlace, recalledCount, runSession, startSession, typeAnswer } from './helpers';
 
 const LANG = 'es';
 
@@ -106,8 +106,7 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await pickPlace(page, 'desk');
-  await page.getByRole('button', { name: '15 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 15);
   let typedSkips = await toPiecesRecall(page);
 
   // 1) a new item opens with pieces, an "easier step" caption and an always-visible "Type instead"
@@ -164,7 +163,7 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   expect(r.items + 1 + typedSkips).toBeGreaterThanOrEqual(await recalledCount(page, LANG));
   await expect(page.getByText(new RegExp(`^${await recalledCount(page, LANG)} recalled`))).toBeVisible();
   await expect(page.getByTestId('end-pieces')).toContainText('1 built from pieces');
-  await page.getByRole('button', { name: 'Done' }).click();
+  await closeStamp(page);
 
   // 4) setting off → no pieces (a fresh profile: this one has used up today's new items)
   const ctx = await browser.newContext({ ...devices['Pixel 7'], baseURL: test.info().project.use.baseURL });
@@ -177,9 +176,8 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   await toggle.uncheck();
   await expect.poll(async () => ((await dump(fresh, 'lingua-worlds:core', 'settings')) as { key: string; value: unknown }[]).find((s) => s.key === 'offerPieces')?.value).toBe(false);
   await fresh.goto('./');
-  await fresh.getByRole('heading', { name: 'Hello!' }).waitFor();
-  await fresh.getByRole('button', { name: '5 min', exact: true }).click();
-  await fresh.getByRole('button', { name: /Start/ }).click();
+  await fresh.getByTestId('journal').waitFor();
+  await startSession(fresh, 5);
   await toRecall(fresh);
   await expect(fresh.locator('#answer')).toBeVisible();
   await expect(fresh.getByTestId('pieces')).toHaveCount(0);

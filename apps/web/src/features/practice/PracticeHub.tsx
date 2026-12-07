@@ -54,7 +54,7 @@ export function PracticeHub() {
     },
   ];
   return (
-    <Screen title={t('practice.title')} skin="practice" hub lead={<p className="scene-line">{t('practice.lead')}</p>}>
+    <Screen title={t('practice.title')} skin="practice" hub lead={<p>{t('practice.lead')}</p>}>
       {shelves
         .filter((sh) => sh.tiles.length > 0)
         .map((sh) => (

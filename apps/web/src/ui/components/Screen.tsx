@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
 import { Icon } from './Icon';
 import { LangSwitch, OfflineBadge } from './LangSwitch';
-import { MascotSlot } from './Mascot';
 
 /**
  * App screen (ADR-0048, addendum 2 — the design system). Two shapes only:
- * - `hub` (the five tabs): top bar with the language switcher (left) and the screen's actions (right), then a scene
- *   header — the world's scene art with the mascot as a guide, the title and one short line.
+ * - `hub` (the tabs): top bar with the language switcher (left) and the screen's actions (right), then the title in
+ *   the header face and one short line (ADR-0056: no scene art or mascot here; the Journal has the window view).
  * - sub-screen: top bar with Back, then the title.
  * `skin` wraps the screen in the world skin (UI_SPEC §3.2, §3.11): same content, world tokens and ornaments.
  */
@@ -36,12 +35,9 @@ export function Screen({ title, back, children, actions, skin, mascot, hub, lead
         )
       )}
       {hub ? (
-        <header className="scene" data-testid="scene">
-          <div className="scene-text">
-            <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
-            {lead && <div className="scene-lead">{lead}</div>}
-          </div>
-          {mascot ?? <MascotSlot expression="happy" size={56} />}
+        <header className="hub-head" data-testid="hub-head">
+          <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+          {lead && <div className="hub-lead">{lead}</div>}
         </header>
       ) : (
         <>

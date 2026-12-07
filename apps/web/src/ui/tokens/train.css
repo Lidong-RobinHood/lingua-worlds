@@ -64,7 +64,6 @@ html[data-shell='journey'] {
   --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-world: cubic-bezier(0.2, 0.8, 0.2, 1); --e-1: none; --e-2: none; --e-3: 0 12px 28px rgb(0 0 0 / 16%);
 }
 :root[data-shell='journey'] :is(h1, h2, h3) { letter-spacing: 0; }
-:root[data-shell='journey'] .screen > h1::after { content: none; }
 :root[data-shell='journey'] .btn-primary { border-color: var(--c-primary); }
 :root[data-shell='journey'] .btn-wide.btn-primary { font: 800 1.1875rem/1.15 var(--font-display); font-stretch: condensed; letter-spacing: 0.04em; text-transform: uppercase; }
 :root[data-shell='journey'] :is(.pill, .seg-opt, .choice, .lang-chip)[aria-pressed='true'], :root[data-shell='journey'] .choice[aria-checked='true'] { box-shadow: none; }
@@ -84,7 +83,15 @@ html[data-shell='journey'] {
 :root[data-shell='journey'] .fb-head { gap: var(--s-2); font: 800 var(--t-lg)/1.1 var(--font-display); font-stretch: condensed; letter-spacing: 0.04em; text-transform: uppercase; }
 :root[data-shell='journey'] .fb-head .fb-ico { width: 32px; height: 32px; border: 2px solid currentcolor; background: none; color: inherit; animation: none; }
 :root[data-shell='journey'] .fb-head .fb-ico .icon { width: 18px; height: 18px; }
-:root[data-shell='journey'] .fb-mascot { display: none; }
 :root[data-shell='journey'] .task-label { font: 800 var(--t-lg)/1.2 var(--font-display); font-stretch: condensed; letter-spacing: 0.01em; }
 :root[data-shell='journey'] .prompt-card { padding: var(--s-4); }
 :root[data-shell='journey'] .hook-notes { border-left-color: var(--c-text-muted); }
+
+/* ---------- 4. tab screens: the title in the header face, one quiet line under it (Screen.tsx, `hub`) ---------- */
+.hub-head { display: grid; gap: var(--s-2); margin: var(--s-2) 0 var(--s-5); padding-bottom: var(--s-4); border-bottom: 1px solid var(--c-line); }
+.hub-head h1 { margin: 0; font: 900 clamp(2rem, 10vw, 2.75rem)/0.95 var(--font-display); font-stretch: condensed; letter-spacing: 0; text-transform: uppercase; overflow-wrap: anywhere; }
+/* a title in the target language keeps its own case and the reading face */
+.hub-head h1[lang] { font-family: var(--font-text); font-weight: 800; line-height: 1.1; text-transform: none; }
+.hub-lead, .hub-lead p { margin: 0; color: var(--c-text-muted); font-size: var(--t-sm); line-height: 1.45; }
+:root[data-shell='journey'] .section-title { font: 500 var(--j-t-label)/1.3 var(--j-font-label); letter-spacing: 0.1em; }
+:root[data-shell='journey'] .row-ico, :root[data-shell='journey'] .tile .tile-ico { border-radius: var(--r-md); }

@@ -69,8 +69,6 @@ export interface Services {
   sfx: Sfx;
   /** ADR-0056 Journey shell: passport stamps, journal pages and the optional voice note (on-demand engine chunk). */
   journey: JourneyService;
-  /** A device preference saved with `savePref` (the review flag of the Journey shell); null when unset. */
-  readPref(key: string): string | null;
   /** Device voice for a word without a pack clip (word sheet, ADR-0052); local voices only, absent where there is none. */
   tts?: Pick<TTS, 'listVoices' | 'speak'>;
 }

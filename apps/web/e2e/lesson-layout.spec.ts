@@ -1,7 +1,7 @@
 // Learner check S5 (UI_SPEC §3.3): the main button of a lesson screen is always on screen — Next after a miss with a
 // memory hook, Check under word pieces, and both question and Check with a short viewport (keyboard open). ES pack.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { correctAnswer, ensureTyping, onboard, pickPlace } from './helpers';
+import { correctAnswer, ensureTyping, onboard, pickMinutes, pickPlace, startSession } from './helpers';
 
 const LANG = 'es';
 
@@ -24,7 +24,7 @@ async function onScreen(page: Page, el: Locator, what: string): Promise<void> {
 async function toRecall(page: Page): Promise<void> {
   for (let guard = 0; guard < 120; guard++) {
     if (await page.getByTestId('recall').isVisible()) return;
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) throw new Error('lesson ended');
+    if (await page.getByTestId('stamp-moment').isVisible()) throw new Error('lesson ended');
     if (await page.getByTestId('pretest').isVisible()) {
       await page.getByRole('button', { name: "I don't know" }).click();
       await page.getByTestId('pretest').waitFor({ state: 'detached' });
@@ -58,11 +58,11 @@ async function toRecall(page: Page): Promise<void> {
   throw new Error('no recall card reached');
 }
 
-async function start(page: Page, minutes: string) {
+async function start(page: Page, minutes: `${number} min`) {
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await pickPlace(page, 'desk');
-  await page.getByRole('button', { name: minutes, exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await pickMinutes(page, minutes);
+  await startSession(page);
 }
 
 test('after Check on a miss with a memory hook, Next is on screen and the panel content scrolls', async ({ page }) => {

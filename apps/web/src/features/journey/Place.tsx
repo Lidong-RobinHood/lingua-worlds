@@ -1,4 +1,4 @@
-// ADR-0056 §6 phase 3 — the place screen (UI_SPEC §3.2a): arriving at today's place. The scene fills the train
+// ADR-0056 §6 phase 3 — the place screen (UI_SPEC §3.2): arriving at today's place. The scene fills the train
 // window, the guide says one line in the target language, the ticket's plan is repeated (steps and minutes) and ONE
 // button starts the visit: the normal mixed session (ALGORITHMS §9) with this place as its scene. The session ends on
 // the stamp moment. Nothing is locked, nothing is counted here; an address the pack does not know goes back home.

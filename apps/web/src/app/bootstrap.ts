@@ -33,6 +33,8 @@ const updateSW = native
 
 async function main() {
   const uiLang = localPrefs.get('uiLang');
+  // ADR-0056: the review flag of the Journey shell is gone; a choice stored during the review is cleared
+  localPrefs.remove('shell');
   if (uiLang) document.documentElement.lang = uiLang;
   // UI_SPEC §4.1: public/boot-world.js set the root attributes before first paint; the world's token CSS loads in
   // parallel with the database so the first render already has it.
@@ -58,7 +60,6 @@ async function main() {
       localPrefs.set(k, v);
       if (k === 'uiLang') document.documentElement.lang = v;
     },
-    readPref: (k) => localPrefs.get(k),
     http: new FetchHttp(repos.core),
     recorder: new WebRecorder(),
     appearance,

@@ -2,7 +2,7 @@
 // per session (ALGORITHMS §9.4, §26.4), the re-ask keeps "I don't know", and the lesson reaches its finish screen
 // within its planned items plus those bounded re-asks. ES runs too (golden rule 2).
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, runSession } from './helpers';
+import { onboard, pickMinutes, runSession, startSession } from './helpers';
 
 const planned = async (page: Page): Promise<number> => {
   const bar = page.getByTestId('lesson-progress');
@@ -14,8 +14,8 @@ for (const [lang, level, minutes] of [['ja', 'Just starting', '2 min'], ['es', '
   test(`${lang}: every answer wrong → bounded re-asks, the lesson finishes`, async ({ page }) => {
     test.setTimeout(150_000);
     await onboard(page, { packs: [{ id: lang, role: 'study', level }] });
-    await page.getByRole('button', { name: minutes, exact: true }).click();
-    await page.getByRole('button', { name: /Start/ }).click();
+    await pickMinutes(page, minutes);
+    await startSession(page);
     const n = await planned(page);
     const r = await runSession(page, lang, { allWrong: true });
     expect(r.finished).toBe(true);

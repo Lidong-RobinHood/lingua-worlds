@@ -10,7 +10,6 @@ import { SessionFinish } from './SessionFinish';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
-import { useShell } from '../../state/shell';
 import { usePack, useServices } from '../../state/services';
 import { DeepCard, isDeepOnly } from './DeepCards';
 import { FloorCard } from './FloorCards';
@@ -19,8 +18,6 @@ import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
-import { mascotMood, nextMoodState, startMood } from './mascotMood';
-import { MascotSlot } from '../../ui/components/Mascot';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
 import { Icon } from '../../ui/components/Icon';
@@ -34,7 +31,8 @@ import { useJourney } from '../journey/context';
 import { WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
 
-// ADR-0056: the stamp moment replaces the finish screen for a session at a place in the Journey shell (own chunk)
+// ADR-0056: a session at a place ends on the stamp moment (own chunk); the plain finish screen is for the very first
+// lesson of the welcome and for a pack without places
 const StampMoment = lazy(() => import('../journey/StampMoment'));
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
@@ -58,7 +56,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
   const startedAt = useRef(s.clock.now().getTime());
-  const shellId = useShell();
   /** ADR-0056: the session's checked production answers, in order (the journal line comes from them). */
   const attempts = useRef<OutputAttempt[]>([]);
   const [items, setItems] = useState<DeepItem[]>([]);
@@ -85,7 +82,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
   const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
-  const mood = useRef(startMood());
   /** the calm close sheet (X or browser back); answers are already saved, so leaving loses nothing */
   const [leaving, setLeaving] = useState(false);
   /** ADR-0055 addendum: a way to speak on this device (recogniser or recorder) — the optional "Say it" card needs one */
@@ -110,7 +106,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
 
   // ADR-0056 phase 3: a session started elsewhere (Trip, Practice, Library, a language sheet) happens at today's place
   // too, so it wears the same frame and ends on the same stamp. Not the very first lesson of onboarding.
-  const needPlace = shellId === 'journey' && id !== 'new' && query.first !== '1' && !query.place && jny.ready && jny.lang === lang && !!jny.journey?.places.length;
+  const needPlace = id !== 'new' && query.first !== '1' && !query.place && jny.ready && jny.lang === lang && !!jny.journey?.places.length;
   const profileId0 = profile?.id;
   useEffect(() => {
     if (!needPlace || !profileId0) return;
@@ -285,7 +281,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         format,
         context: (query.context ?? 'home') as PickerContext,
       });
-      mood.current = nextMoodState(mood.current, r.check.correct);
       setResult(r);
       // ADR-0056: checked production answers are the journal's candidates (the line itself is chosen in core)
       if (step.task.checkWith === 'pack') attempts.current.push({ text: step.task.text, ...(step.task.blank ? { blank: step.task.blank } : {}), response: answer, correct: r.check.correct, exact: r.check.partial == null, format });
@@ -339,7 +334,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     setBusy(true);
     try {
       const r = await s.runner.submit({ step: { task }, pack, profileId: profile.id, sessionId: sessionId.current, profile: pl.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: 0, mode: pl.accentStrictness, cleanRun: true });
-      mood.current = nextMoodState(mood.current, r.check.correct);
       setClean({ idx: clean.idx, results: [...clean.results, r] });
       setStats((x) => countAnswer(x, { format: 'typed', isNew: false, correct: r.check.correct }));
       if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
@@ -420,10 +414,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
       />
     );
-    if (shellId !== 'journey' || !place) return classic;
+    if (!place) return classic;
     return (
       <Suspense fallback={<Skeleton label={t('common.loading')} />}>
-        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} onMore={oneMore} onDone={onDone} fallback={classic} />
+        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} pieces={stats.pieces} onMore={oneMore} onDone={onDone} fallback={classic} />
       </Suspense>
     );
   }
@@ -502,7 +496,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <FeedbackPanel
           tone={r?.check.correct ? 'ok' : 'retry'}
           title={r?.check.correct ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
-          mascot={<MascotSlot {...mascotMood(mood.current, !!r?.check.correct)} />}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={() => void cleanNext()}>
               {t('session.next')}
@@ -609,7 +602,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <FeedbackPanel
           tone={ok ? 'ok' : 'retry'}
           title={ok && !result.check.partial ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
-          mascot={<MascotSlot {...mascotMood(mood.current, ok)} />}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={next}>
               {t('session.next')}
