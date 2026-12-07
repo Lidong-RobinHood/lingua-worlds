@@ -16,7 +16,7 @@ export function RestoreBackup({ onDone, asLink }: { onDone(): void | Promise<voi
     const f = await s.files.pickFile(['application/json', '.json']);
     if (!f) return;
     const parsed = await parseBundle(await f.text(), s.sha);
-    if (!parsed.ok) return setMsg(t('settings.importError', { why: parsed.error }));
+    if (!parsed.ok) return setMsg(parsed.error === 'newer-format' ? t('settings.importNewer') : t('settings.importError', { why: parsed.error }));
     setPending({ bundle: parsed.bundle, preview: await s.backup.preview(parsed.bundle) });
   }
   async function confirm() {

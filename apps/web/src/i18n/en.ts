@@ -198,6 +198,7 @@ export const en = {
   'settings.importConfirm': 'Merge it',
   'settings.imported': 'Backup merged.',
   'settings.importError': 'This file could not be read as a backup ({why}).',
+  'settings.importNewer': 'This backup was made by a newer version of the app. Update the app, then restore it again.',
   'settings.lastBackup': 'Last backup: {date}',
   'settings.never': 'never',
   'settings.storage': 'Storage',

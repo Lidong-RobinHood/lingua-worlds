@@ -322,7 +322,7 @@ Until the ES pilot, pack releases **only add or edit** units and never remove or
 // packages/core/src/backup/bundle.ts (Zod schema mirrors this)
 export interface BackupBundle {
   format: 'lingua-worlds-backup';
-  formatVersion: 1;
+  formatVersion: 2;                         // 2 since ADR-0056 (journal tables); version 1 files are still restored
   appVersion: string;                       // semver of apps/web
   createdAt: number;
   deviceId: string;
@@ -338,7 +338,7 @@ export interface BackupBundle {
 ```
 
 ### 6.2 Import and merge (pure function `core/backup/merge.ts`)
-1. Validate with Zod; reject unknown `format`; run `MigrationRegistry.upgrade(bundle)` for older `formatVersion`.
+1. Validate with Zod; reject unknown `format`; a `formatVersion` newer than the app's is refused with "made by a newer version"; run `MigrationRegistry.upgrade(bundle)` for older `formatVersion` (1 → 2: no shape change, version 2 only adds the optional `stamps`, `journal`, `journalVoice` language tables).
 2. Show a preview: profiles, languages, event counts, date range, "this device has newer data for …".
 3. Merge per table:
    - `reviewLog`, `audits`, `inputLog`, `recordings` (metadata), `collectibles`, `hiddenItems`, `stamps`, `journal` (ADR-0056: a stamp or journal page that exists is never replaced): **union by id**.
@@ -364,7 +364,7 @@ export interface BackupBundle {
 |---|---|---|---|
 | App | semver `MAJOR.MINOR.PATCH` | `apps/web/package.json`, shown in About | every deploy (CI tags) |
 | DB schemas | integer per DB | Dexie `db.version(n)`; `core.meta.schemaVersion` | any `stores()` change |
-| Backup format | integer `formatVersion` | bundle | breaking change in bundle shape |
+| Backup format | integer `formatVersion` (currently 2) | bundle | breaking change in bundle shape, or new tables an older app would reject (ADR-0056: 1 → 2) |
 | Pack | semver + `contentHash` (sha-256 of canonical content) | pack manifest, `c_meta`, `packsInstalled` | any content change; MAJOR when ids are removed/renamed (idMap required) |
 | Curriculum schema | semver from `schema.ts` header | `packages/curriculum-schema/package.json` | schema change (ADR required) |
 | Scheduler | `"ts-fsrs@<ver>:fsrs6:<paramsGroup>"` | every `ReviewEvent.schedulerVersion` | ts-fsrs upgrade or params change |
