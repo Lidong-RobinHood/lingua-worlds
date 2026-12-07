@@ -1,4 +1,4 @@
-// ADR-0058 (Proposed) Library corner: "Fetch new articles" (PROMPTS §7) and the learner's own articles in the language
+// ADR-0058 (Proposed) Library corner: "Fetch new articles" (PROMPTS §7a) and the learner's own articles in the language
 // database (DATA_MODEL §3.2 `cornerArticles`). The chain passed in is already gated (enabled + consented provider,
 // ai/AiAccess.ts) and the call happens only on the learner's tap; the provider adapter logs it in the request log.
 // The result is reading practice: nothing here writes evidence, cards or mastery.

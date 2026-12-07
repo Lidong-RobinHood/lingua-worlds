@@ -408,6 +408,27 @@ interface JourneyText { text: string; gloss: Record<string, string> }       // t
 - **Real-life tips (optional, ADR-0056 addendum):** `realLife` gives 1–4 short target-language tips for visiting the real place (each glossed in every support language, at most 120 characters, no links) and the day the facts were checked. The stamp moment shows them as "If you go there — or have been" with the translation on request and "Checked <date> — opening times can change". Sources go in `PROVENANCE.md`, never into the app; a pack without the field shows no card.
 - Checks: shape and cross-checks `@lw/core/journey-schema` in each pack's `test/journey.test.ts`; `pnpm check:packs <id>` in both tiers.
 
+### 3.17e Library corner (optional capability `corner`; ADR-0058 Proposed)
+```ts
+corner?: { sentenceSeparator: string; load(): Promise<PackCorner> };   // content/corner/corner.json, on demand
+interface PackCorner { articles: CornerArticle[]; media: CornerMediaCard[] }
+interface CornerArticle { id: string /* <lang>.corner.a.<slug> */; level: string; topic: string; title: StoryText;
+  paragraphs: StoryLine[][] /* sentence ids <id>.pN.sNN, glossed, clip when rendered */; notes: { tl: string; note: Record<string, string> }[];
+  questions: { id: string; prompt: StoryText; answer: StoryText }[]; provenance: 'ai-drafted';
+  factCheck: 'not-rechecked' | 'checked'; review: 'unreviewed' | 'approved' }
+interface CornerMediaCard { id: string /* <lang>.corner.m.<slug> */; kind: 'youtube' | 'film' | 'series' | 'anime';
+  title: { original: string; romanised?: string; translated?: Record<string, string> }; creator: string; level: string;
+  description: Record<string, string>; why: Record<string, string>; phrases: { text: string; gloss: Record<string, string> }[];
+  url: string /* https only */; checked: string /* YYYY-MM-DD */; tipId?: string /* ADR-0053 media tip */;
+  factCheck: 'not-rechecked' | 'checked'; review: 'unreviewed' | 'approved' }
+```
+- **Articles**: our own timeless easy-news-style texts (no publisher text, nothing tied to a date or current event), 2–6 paragraphs; length `CORNER.articleWords` (80–180 words) for scripts with spaces or `CORNER.articleChars` (200–400 characters without punctuation) for scripts without; 3–8 notes that occur in the text; 1–3 open questions with a possible answer (never multiple choice, never graded). At least 6 articles across at least 2 levels.
+- **Media cards**: at least 6; a learner channel, film, series or anime named and described in our own words; 3–5 phrases that are our own sentences on the card's theme; one https link (official channel, or the work's reference page in the target language; no shop, stream, tracking or affiliate links), verified on the `checked` date; `tipId` when the card extends an ADR-0053 media tip.
+- **Copyright boundary**: as §3.17c (no quotes over 6 words / 14 CJK characters, no links inside any text, no dialogue, lyrics, subtitles, images, logos or thumbnails).
+- **Never evidence**: nothing in the corner feeds FSRS, ratings or mastery. Links open only on the learner's tap (`ExternalLinks` port).
+- Checks: Zod schema and cross-checks in core (`@lw/core/corner-schema`: ids, every support language, pack levels, lengths, links, quotes, urls, dates, tips) in each pack's `corner.test.ts`; `pnpm check:packs <id>` (both tiers) checks counts, ids, glosses, phrases, urls, labels and `content/corner/PROVENANCE.md`.
+- Authoring: `tools/content-pipeline/generated/<pack>/corner.json` (format `corner-content@1`, tuples `[tl, en, de, zh]`) → `pnpm content:corner <pack>`; the corner's TL lines are in the token (ja) and glossary builds and in the audio job list (`pnpm audio:render <pack>` re-assembles the corner with clips).
+
 ### 3.18 Exam frameworks and placement
 ```ts
 export interface ExamMapping { framework: string; receptionOnly?: boolean /* e.g. JLPT */; levels: { code: string; d: [number, number]; cefrApprox: string[] /* official range, e.g. N2 ['B1','B2'] */; confidence: 'official'|'approximate'|'informal' }[]; mockTaskIds: string[] }
@@ -544,6 +565,7 @@ Every row is a generic capability. "ES proof" = the acceptance check that must p
 | Memory hooks (§3.17c, ADR-0053 Proposed) | 54 hooks on 40 seed units (kanji stories, keigo contrasts, set phrases) | 65 hooks on 42 seed units (false friends, liaison, register) | 82 hooks on 68 seed units — an ES grammar point and an ES word show their hooks in the Library, on the new-item card and after a miss, never beside an open recall (e2e `hooks.spec.ts`) |
 | Journey: rail, guide, places (§3.17d, ADR-0056) | Tōkaidō Shinkansen from Tōkyō; guide Haruko; Nishiki market, Kyōto | LGV Sud-Est (Paris – Lyon high-speed line) from Paris Gare de Lyon; guide Margaux; la Croix-Rousse, Lyon | Madrid – Valencia high-speed line from Madrid Puerta de Atocha; guide Carmen; Mercado Central, Valencia — an ES session at the place ends with the stamp and the journal page (e2e `journey.spec.ts`) |
 | Session themes and media corner (§3.17c, ALGORITHMS §9.7) | 9 themes, 8 media tips (N4–N2) | 9 themes, 7 media tips (B1–B2) | 9 themes, 6 media tips (A1–B1) — the first ES session of the day opens with the theme scene; the property test keeps every floor rule with a theme |
+| Library corner (§3.17e, ADR-0058 Proposed) | 6 articles (N4–N2, 200–221 characters), 8 media cards (3 YouTube, 1 film, 1 series, 3 anime), all sentences voiced (VOICEVOX) | 6 articles (A2–B1, 90–114 words), 7 media cards (3 YouTube, 3 films, 1 series), voiced (Kokoro) | 6 articles (A2–B1, 93–115 words), 7 media cards (3 YouTube, 2 films, 2 series), voiced (Kokoro) — Library → Corner in ES: open an article, tap a word, open a media card; no request until "Open"; fetch without a key sends nothing (e2e `corner.spec.ts`) |
 | Content ceiling (§9.4) | ≈ N1 grammar, vocabulary to rank 10,000 | ≈ B2 now; C1 after the French C1 authoring pass | ≈ B1 (pilot slice A1–B1; B2 skeleton only) — shown honestly in pack settings |
 | Trial role (ADR-0029) | — | — | a profile that did not pick ES never sees it; "Try it" adds it as `trial`, which never enters the plan — E2E E16 |
 

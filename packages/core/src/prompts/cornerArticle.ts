@@ -1,4 +1,4 @@
-// PROMPTS §7 (ADR-0058 Proposed): easy news-style articles for the Library corner (`corner-article@1`). Sent only when
+// PROMPTS §7a (ADR-0058 Proposed): easy news-style articles for the Library corner (`corner-article@1`). Sent only when
 // the learner taps "Fetch new articles" with an enabled, consented LLM provider. Minimised by spec (§0.2): the target
 // language and variety, the learner's level label, the support language, the number of articles and the topic the
 // learner typed (if any). Never the profile, history, goals text, keys or device data.
