@@ -28,7 +28,7 @@ test('switching to Deutsch applies to every screen without a reload', async ({ p
   for (const name of ['Tagebuch', 'Reise', 'Üben', 'Bibliothek', 'Ich']) await expect(tabbar.getByRole('button', { name, exact: true })).toBeVisible();
   // Trip, Practice, Me
   await tabbar.getByRole('button', { name: 'Reise', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Dein Pfad' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Deine Reise' })).toBeVisible();
   await tabbar.getByRole('button', { name: 'Üben', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Üben' })).toBeVisible();
   await expect(page.getByText('Zusätzliches Üben, wann immer du magst.')).toBeVisible();
