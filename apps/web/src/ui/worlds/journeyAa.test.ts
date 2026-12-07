@@ -13,7 +13,8 @@ import { kebab } from '../components/journey/vars';
 const ROOT = join(__dirname, '../../../../..');
 const file = (id: string) => join(ROOT, 'packages/packs', id, 'content/journey/journey.json');
 const PACKS = readdirSync(join(ROOT, 'packages/packs')).filter((id) => existsSync(file(id)));
-const CSS = readFileSync(join(ROOT, 'apps/web/src/ui/components/journey/journey.css'), 'utf8');
+const CSS = readFileSync(join(ROOT, 'apps/web/src/ui/tokens/train.css'), 'utf8');
+const BOOT = readFileSync(join(ROOT, 'apps/web/public/boot-world.js'), 'utf8');
 
 /** Journey-only pairs: [foreground role, background role, minimum, where]. */
 const EXTRA: [keyof JourneyUiPalette, keyof JourneyUiPalette, number, string][] = [
@@ -52,7 +53,7 @@ function report(id: string, j: PackJourney): string {
   ].join('\n');
 }
 
-describe('journey.css maps the pack palettes onto the UI tokens (ADR-0056)', () => {
+describe('train.css maps the pack palettes onto the UI tokens (ADR-0056)', () => {
   const day = tokensOf(CSS, ":root[data-shell='journey'][data-mode]:not([data-contrast='high'])");
   const night = tokensOf(CSS, ":root[data-shell='journey'][data-mode='dark']:not([data-contrast='high'])");
   it('maps all 18 colour tokens for day and night', () => {
@@ -70,6 +71,23 @@ describe('journey.css maps the pack palettes onto the UI tokens (ADR-0056)', () 
       expect(night[token], `night ${token}`).toBe(`var(--jn-${kebab(role)})`);
       expect(base[token], `fallback ${token}`).toMatch(/^var\(--c-(text|bg)\)$/);
     }
+  });
+});
+
+describe('the neutral palette (welcome, a pack without journey colours)', () => {
+  const vars = tokensOf(CSS, "html[data-shell='journey']");
+  const palette = (pre: 'jd' | 'jn') => Object.fromEntries(JOURNEY_UI_COLOURS.map((k) => [k, vars[`--${pre}-${kebab(k)}`]])) as unknown as JourneyUiPalette;
+  for (const [mode, pre] of [['day', 'jd'], ['night', 'jn']] as const) {
+    it(`${mode}: has every colour role as a plain hex value`, () => {
+      for (const k of JOURNEY_UI_COLOURS) expect(palette(pre)[k], `${pre} ${k}`).toMatch(/^#[0-9a-f]{6}$/);
+    });
+    it(`${mode}: every pair passes`, () => {
+      expect(rows(palette(pre)).filter((r) => r.ratio < r.min).map((r) => `${r.pair} ${r.ratio.toFixed(2)} < ${r.min}`)).toEqual([]);
+    });
+  }
+  it('the pre-paint script paints the same page colours', () => {
+    expect(BOOT).toContain(`'${vars['--jd-bg']}'`);
+    expect(BOOT).toContain(`'${vars['--jn-bg']}'`);
   });
 });
 

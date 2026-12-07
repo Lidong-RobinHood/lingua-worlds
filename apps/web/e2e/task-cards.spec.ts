@@ -18,7 +18,8 @@ async function axe(page: Page) {
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
     // let colour transitions settle (a half-faded button reads as a contrast miss)
-    await page.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished.catch(() => undefined))));
+    // (endless ones — the slow drift behind the train window — never finish and are left alone)
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((x) => Number.isFinite(x.effect?.getComputedTiming().endTime as number)).map((x) => x.finished.catch(() => undefined))));
     await page.waitForTimeout(400);
     const r = await new AxeBuilder({ page }).analyze();
     expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${colorScheme} ${v.id}: ${v.help} ${v.nodes.map((n) => n.html + ' ' + n.failureSummary).join(' / ').slice(0, 600)}`)).toEqual([]);
@@ -69,8 +70,24 @@ async function walkUntil(page: Page, lang: string, ui: keyof typeof WORDS, want:
       }
       throw new Error('session ended first');
     }
-    if (await page.getByTestId('stamp-moment').isVisible()) throw new Error('session ended first');
+    if (await page.getByTestId('stamp-moment').isVisible()) {
+      // the same on the stamp moment (ADR-0056): "Take a short walk" is the extra mini-round
+      const walk = page.getByTestId('stamp-walk');
+      if (more < 3 && (await walk.isVisible())) {
+        more++;
+        await walk.click();
+        continue;
+      }
+      throw new Error('session ended first');
+    }
     if (await page.getByTestId('pretest').isVisible()) {
+      // the card's help buttons arrive a moment after the card (pieces need the tokens): give `want` time to hold
+      let held = false;
+      for (let k = 0; k < 10 && !held; k++) {
+        await page.waitForTimeout(100);
+        held = await want();
+      }
+      if (held) return;
       await page.getByTestId('pretest').getByTestId('dont-know').click();
       await page.getByTestId('pretest').waitFor({ state: 'detached' });
       continue;
@@ -115,7 +132,7 @@ async function walkOrMore(page: Page, want: () => Promise<boolean>): Promise<voi
       return await walkUntil(page, 'ja', 'en', want);
     } catch (e) {
       if (round >= 2 || !String(e).includes('session ended first')) throw e;
-      await page.getByRole('button', { name: 'One more mini-round?' }).click();
+      await page.getByRole('button', { name: 'One more mini-round?' }).or(page.getByTestId('stamp-walk')).first().click();
     }
   }
 }
@@ -142,11 +159,27 @@ async function buildWithPieces(page: Page, card: string, answer: string): Promis
   for (const k of order) await bank.getByRole('button', { name: labels[k]!, exact: true }).first().click();
 }
 
+/** Journal → the time chip's sheet (label in the current app language) → Board → the place screen → the lesson. */
+async function board(page: Page, minutes?: string) {
+  await page.getByTestId('journal').waitFor();
+  if (minutes) {
+    await page.getByTestId('time-chip').click();
+    const sheet = page.getByTestId('time-sheet');
+    await sheet.getByRole('button', { name: minutes, exact: true }).click();
+    await sheet.getByTestId('sheet-close').click();
+    await sheet.waitFor({ state: 'detached' });
+  }
+  await page.locator('[data-testid="resume"], [data-testid="start"]').first().click();
+  await page.locator('[data-testid="place-go"], [data-testid="lesson"]').first().waitFor();
+  const go = page.getByTestId('place-go');
+  if (await go.isVisible()) await go.click();
+  await page.getByTestId('lesson').waitFor();
+}
+
 async function start(page: Page, lang: string, minutes = '15 min') {
   await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
   await pickPlace(page, 'desk');
-  await page.getByRole('button', { name: minutes, exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await board(page, minutes);
 }
 
 async function setAppLanguage(page: Page, label: string, name: string) {
@@ -169,8 +202,7 @@ test('ja, app language de → en: every non-target string follows the app langua
   expect(profile!.uiLang).toBe('de');
   expect(profile!.supportLangs).toBeUndefined();
   await page.goto('./');
-  await page.getByRole('button', { name: '15 Min.', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await board(page, '15 Min.');
 
   // the opening scene: German title and help line
   await page.getByTestId('floor-opener').waitFor();
@@ -230,7 +262,7 @@ test('ja, app language de → en: every non-target string follows the app langua
   // switch the app language to English: the same cards speak English
   await setAppLanguage(page, 'Sprache der App', 'English');
   await page.goto('./');
-  await page.getByRole('button', { name: /Start|Continue/ }).first().click();
+  await board(page);
   // a guess-first or a practice card with a pattern: the language check is the same (which one a resumed session
   // draws next is random)
   const rec = page.getByTestId('recall');

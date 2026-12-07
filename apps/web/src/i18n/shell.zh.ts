@@ -3,8 +3,6 @@ import type { shellEn } from './shell';
 
 export const shellZh: Record<keyof typeof shellEn, string> = {
   'tab.nav': '主菜单',
-  'tab.today': '今天',
-  'tab.path': '路线',
   'tab.practice': '练习',
   'tab.library': '资料库',
   'tab.me': '我',

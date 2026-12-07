@@ -11,7 +11,9 @@ export interface TicketStop {
   tl: string;
 }
 
-export function Ticket({ title, tlLang, from, to, labels, facts, stub }: { title: string; tlLang: string; from: TicketStop; to: TicketStop; labels: { from: string; to: string }; facts: { label: string; value: ReactNode; wide?: boolean }[]; stub: ReactNode }) {
+/** Today's ticket: route and facts above the perforation, the stub below it (the chips for time and place/sound).
+ * `from`/`to` are left out for a pack without places. */
+export function Ticket({ title, tlLang, from, to, labels, facts, stub }: { title: string; tlLang: string; from?: TicketStop; to?: TicketStop; labels: { from: string; to: string }; facts: { label: string; value: ReactNode; wide?: boolean }[]; stub?: ReactNode }) {
   const stop = (label: string, s: TicketStop) => (
     <div className="j-stop">
       <small>{label}</small>
@@ -26,13 +28,15 @@ export function Ticket({ title, tlLang, from, to, labels, facts, stub }: { title
   return (
     <section className="j-ticket" aria-label={title} data-testid="ticket">
       <div className="j-ticket-main">
-        <div className="j-ticket-route">
-          {stop(labels.from, from)}
-          <span className="j-arrow" aria-hidden="true">
-            →
-          </span>
-          {stop(labels.to, to)}
-        </div>
+        {from && to && (
+          <div className="j-ticket-route">
+            {stop(labels.from, from)}
+            <span className="j-arrow" aria-hidden="true">
+              →
+            </span>
+            {stop(labels.to, to)}
+          </div>
+        )}
         <dl className="j-ticket-facts">
           {facts.map((f) => (
             <div key={f.label} className={f.wide ? 'wide' : undefined}>
@@ -42,7 +46,7 @@ export function Ticket({ title, tlLang, from, to, labels, facts, stub }: { title
           ))}
         </dl>
       </div>
-      <div className="j-ticket-stub">{stub}</div>
+      {stub && <div className="j-ticket-stub">{stub}</div>}
     </section>
   );
 }

@@ -3,7 +3,7 @@
 // Session, Progress and Settings in every world (light and dark), and the ES proof: es-azulejo with Lola, an ES
 // session end to end and the mosaic on Progress.
 import { expect, test, type Page } from '@playwright/test';
-import { endLesson, onboard, pickPlace, runSession, switchLang, trackForeignRequests } from './helpers';
+import { endLesson, onboard, pickPlace, runSession, startSession, switchLang, trackForeignRequests } from './helpers';
 import { axe } from './aiHelpers';
 
 /** Theme stylesheets attached to the page (Vite names the CSS file after the theme). */
@@ -15,11 +15,13 @@ const themeSheets = (page: Page) =>
       .sort(),
   );
 
-async function expectWorld(page: Page, world: string, theme: string, mascot: string) {
+/** The world (reading type, mascot, album) follows the language; since ADR-0056 the colours are the journey palette
+ * and the mascot shows only where it stands alone (welcome, first win, empty shelves, About). */
+async function expectWorld(page: Page, world: string, theme: string) {
   await expect(page.locator('html')).toHaveAttribute('data-world', world);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+  await expect(page.locator('html')).toHaveAttribute('data-shell', 'journey');
   await expect(page.locator('html')).not.toHaveAttribute('data-transition', /./);
-  await expect(page.getByTestId('mascot').first()).toHaveAttribute('data-mascot', mascot);
 }
 
 // no service worker here, so blocking the app bundle below really keeps the app code from running
@@ -34,22 +36,23 @@ test.describe(() => {
         { id: 'es', role: 'study', level: 'beginner' },
       ],
     });
-    await expectWorld(page, 'ja', 'ja-sakura', 'kitsu-tan');
+    await expectWorld(page, 'ja', 'ja-sakura');
     // the first world after onboarding arrives silently; only a switch is announced (ADR-0048 addendum 2)
     await expect(page.getByTestId('world-live')).toHaveText('');
     expect(await themeSheets(page)).toEqual(['ja-sakura']);
-    await expect(page.getByTestId('mascot-line')).toBeVisible();
+    await expect(page.getByTestId('guide')).toBeVisible();
 
     await switchLang(page, 'fr');
-    await expectWorld(page, 'fr', 'fr-cafe', 'pigeon');
+    await expectWorld(page, 'fr', 'fr-cafe');
     await expect(page.getByTestId('world-live')).toHaveText('français – world loaded');
     expect(await themeSheets(page)).toEqual(['fr-cafe', 'ja-sakura']);
 
     await switchLang(page, 'es');
-    await expectWorld(page, 'es', 'es-azulejo', 'lola');
+    await expectWorld(page, 'es', 'es-azulejo');
     await expect(page.getByTestId('world-live')).toHaveText('español – world loaded');
     expect(await themeSheets(page)).toEqual(['es-azulejo', 'fr-cafe', 'ja-sakura']);
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#1d4e9e');
+    // ADR-0056: the browser chrome takes the page colour of the language's day train
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#faeedb');
 
     // one coherent look (ADR-0048 addendum): Settings keeps the language's world
     await page.getByRole('button', { name: 'Settings' }).click();
@@ -68,7 +71,8 @@ test.describe(() => {
     await expect(page.locator('html')).toHaveAttribute('data-mode', /^(light|dark)$/);
     await expect(page.locator('html')).toHaveAttribute('data-motion', /^(full|reduced)$/);
     await expect(page.locator('html')).toHaveAttribute('data-contrast', /^(normal|high)$/);
-    expect(await page.evaluate(() => document.documentElement.style.backgroundColor)).toBe('rgb(245, 248, 252)');
+    await expect(page.locator('html')).toHaveAttribute('data-shell', 'journey');
+    expect(await page.evaluate(() => document.documentElement.style.backgroundColor)).toBe('rgb(250, 238, 219)');
     await page.unroute(/\/assets\/index-[^/]+\.js$/);
     expect(foreign).toEqual([]);
   });
@@ -83,11 +87,11 @@ test('E13 (reduced motion): the switch is instant and still announced; Settings 
     ],
   });
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
-  await expectWorld(page, 'fr', 'fr-cafe', 'pigeon');
+  await expectWorld(page, 'fr', 'fr-cafe');
   const t0 = Date.now();
   await page.getByTestId('lang-switch').click();
   await page.getByTestId('lang-es').click();
-  await expectWorld(page, 'es', 'es-azulejo', 'lola');
+  await expectWorld(page, 'es', 'es-azulejo');
   expect(Date.now() - t0).toBeLessThan(1500);
   await expect(page.getByTestId('world-live')).toHaveText('español – world loaded');
 
@@ -102,7 +106,7 @@ test('E13 (reduced motion): the switch is instant and still announced; Settings 
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
   await page.goto('./#/');
   await page.reload();
-  await expectWorld(page, 'es', 'es-azulejo', 'lola');
+  await expectWorld(page, 'es', 'es-azulejo');
   await expect(page.locator('html')).toHaveAttribute('data-mode', 'light');
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
   await expect(page.locator('html')).toHaveAttribute('data-contrast', 'normal');
@@ -120,7 +124,7 @@ const WORLDS = [
 async function sweep(page: Page, w: (typeof WORLDS)[number], mode: string) {
   const where = `${w.world} ${mode}`;
   const routes: [string, () => Promise<void>][] = [
-    ['#/', () => page.getByRole('heading', { name: 'Hello!' }).waitFor()],
+    ['#/', () => page.getByTestId('journal').waitFor()],
     [`#/session/new?lang=${w.lang}&minutes=2&context=home`, () => page.locator('main button').first().waitFor()],
     ['#/progress', () => page.getByTestId(`progress-${w.lang}`).getByTestId('mastery').waitFor()],
     ['#/settings', () => page.getByTestId('appearance').waitFor()],
@@ -173,21 +177,18 @@ test('E12 per world: axe on Home, Session, Progress and Settings in every world,
 test('ES proof: es-azulejo with Lola, an ES session end to end, the mosaic on Progress', async ({ page }) => {
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await expectWorld(page, 'es', 'es-azulejo', 'lola');
-  await expect(page.getByTestId('mascot-line')).toHaveAttribute('data-event', 'greet');
-  await expect(page.locator('main')).toHaveAttribute('data-skin', 'home');
+  await expectWorld(page, 'es', 'es-azulejo');
+  await expect(page.getByTestId('guide')).toContainText('Carmen');
   await axe(page);
 
   await pickPlace(page, 'desk');
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page);
   await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
   const r = await runSession(page, 'es');
   expect(r.items).toBeGreaterThan(0);
-  // ADR-0048 addendum: Lola celebrates the first win and gives a gentle pose on "almost" (never a shake)
-  expect(r.reactions[0]).toBe('celebrate');
-  expect(r.reactions).toContain('react-retry');
-  await expect(page.getByRole('heading', { name: 'Nice work' })).toBeVisible();
-  await expect(page.getByTestId('mascot-line')).toHaveAttribute('data-event', 'sessionEnd');
+  // ADR-0056: the session ends on the stamp moment (no mascot in the lesson or at its end)
+  await expect(page.getByTestId('stamp-moment')).toBeVisible();
+  await expect(page.getByTestId('mascot')).toHaveCount(0);
   await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
   await axe(page);
 
@@ -201,7 +202,7 @@ test('ES proof: es-azulejo with Lola, an ES session end to end, the mosaic on Pr
   expect(foreign).toEqual([]);
 });
 
-test('one coherent cartoon look: same shapes, outlines, shadows and heading type in every world; illustrated empty state', async ({ page }) => {
+test('one coherent look: same shapes, outlines, shadows and heading type in every language; illustrated empty state', async ({ page }) => {
   await onboard(page, {
     packs: [
       { id: 'ja', role: 'study', level: 'N5 (≈ A1)' },
@@ -211,8 +212,8 @@ test('one coherent cartoon look: same shapes, outlines, shadows and heading type
   });
   const look = () =>
     page.evaluate(() => {
-      const card = document.querySelector('main .card') as HTMLElement;
-      const btn = document.querySelector('main .btn-primary') as HTMLElement;
+      const card = document.querySelector('main .j-ticket') as HTMLElement;
+      const btn = document.querySelector('main .j-cta') as HTMLElement;
       const h1 = document.querySelector('main h1') as HTMLElement;
       const c = getComputedStyle(card);
       const b = getComputedStyle(btn);
@@ -225,6 +226,7 @@ test('one coherent cartoon look: same shapes, outlines, shadows and heading type
     await switchLang(page, world);
     await expect(page.locator('html')).toHaveAttribute('data-world', world);
     await expect(page.locator('html')).not.toHaveAttribute('data-transition', /./);
+    await page.getByTestId('ticket').waitFor();
     seen.push(await look());
   }
   expect(seen[1]).toEqual(seen[0]);

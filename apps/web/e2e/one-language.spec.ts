@@ -4,7 +4,7 @@
 // after "End for now", unknown address, formatted credits). ES is one of the two study languages (golden rule 2).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, endLesson, onboard, openMore, switchLang, tab, typeAnswer } from './helpers';
+import { correctAnswer, endLesson, onboard, openMore, startSession, switchLang, tab, typeAnswer } from './helpers';
 
 async function axeBoth(page: Page) {
   for (const mode of ['light', 'dark'] as const) {
@@ -18,7 +18,7 @@ async function axeBoth(page: Page) {
 
 const JA = '日本語';
 const ES = 'español';
-const TABS = ['Today', 'Path', 'Practice', 'Library', 'Me'] as const;
+const TABS = ['Journal', 'Trip', 'Practice', 'Library', 'Me'] as const;
 
 /** Nothing of the other language on any tab: not in the page text, not in a link. */
 async function expectOnly(page: Page, lang: string, own: string, other: string) {
@@ -28,7 +28,7 @@ async function expectOnly(page: Page, lang: string, own: string, other: string) 
     await expect(page.getByTestId('lang-switch')).toContainText(own);
     await expect(page.getByRole('main')).not.toContainText(other);
     if (name === 'Library') await expect(page).toHaveURL(new RegExp(`#/library/${lang}$`));
-    if (name === 'Path') await expect(page).toHaveURL(new RegExp(`#/learn/${lang}$`));
+    if (name === 'Trip') await expect(page).toHaveURL(new RegExp(`#/learn/${lang}$`));
   }
 }
 
@@ -47,21 +47,21 @@ test('one current language (JA + ES study): the old bug path, every tab, a deep 
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }, { id: 'es', role: 'study', level: 'beginner' }] });
   // the owner's path: Japanese on Today, another language looked at elsewhere, then the Library tab
   await switchLang(page, 'ja');
-  await expect(page.getByTestId('plan-card')).toContainText(JA);
-  await tab(page, 'Path');
+  await expect(page.getByTestId('journal').locator('h1 [lang]')).toHaveAttribute('lang', /^ja/);
+  await tab(page, 'Trip');
   await switchLang(page, 'es');
   await expectOnly(page, 'es', ES, JA);
-  await tab(page, 'Today');
+  await tab(page, 'Journal');
   await switchLang(page, 'ja');
   await tab(page, 'Library');
   await expect(page.getByRole('heading', { level: 1 })).not.toContainText(ES);
   await expectOnly(page, 'ja', JA, ES);
   // Today's extras (quests, culture, story, exam links) are Japanese only
-  await tab(page, 'Today');
+  await tab(page, 'Journal');
   await openMore(page);
   await expect(page.getByTestId('home-fun')).not.toContainText(ES);
   // no language pills inside screens any more: the top bar is the only switcher
-  await tab(page, 'Path');
+  await tab(page, 'Trip');
   await expect(page.getByRole('group', { name: 'Language' })).toHaveCount(0);
   await axeBoth(page);
   // the sheet: both study languages, the current one marked
@@ -118,7 +118,7 @@ test('small comforts (ES): toast, offline badge, unknown address, resume, Back a
   await context.setOffline(false);
   await expect(page.getByTestId('offline-badge')).toHaveCount(0);
   // a saved choice is confirmed by a toast
-  await page.getByTestId('plan-card').getByRole('button', { name: /Daily goal/ }).click();
+  await page.getByTestId('journal').getByRole('button', { name: /Daily goal/ }).click();
   await page.getByTestId('goal-sheet').getByRole('button', { name: '15 min', exact: true }).click();
   await expect(page.getByTestId('toast')).toContainText('Daily goal: 15 min');
   // the message never covers the sheet's own Done button (it shows at the top while a sheet is open)
@@ -128,7 +128,7 @@ test('small comforts (ES): toast, offline badge, unknown address, resume, Back a
   await axeBoth(page);
   await page.getByTestId('goal-sheet').getByRole('button', { name: 'Done', exact: true }).click();
   // a lesson that is ended early can be picked up again; Back never returns into it
-  await page.getByTestId('start').click();
+  await startSession(page);
   await page.getByTestId('lesson').waitFor();
   const firstScene = await sceneText(page);
   let answered = 0;

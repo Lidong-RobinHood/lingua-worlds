@@ -74,8 +74,6 @@ export interface Services {
   corner: CornerService;
   /** ADR-0058: opens a corner card's link in the browser, only on a tap (adapter; https only, no prefetch). */
   links: ExternalLinks;
-  /** A device preference saved with `savePref` (the review flag of the Journey shell); null when unset. */
-  readPref(key: string): string | null;
   /** Device voice for a word without a pack clip (word sheet, ADR-0052); local voices only, absent where there is none. */
   tts?: Pick<TTS, 'listVoices' | 'speak'>;
 }

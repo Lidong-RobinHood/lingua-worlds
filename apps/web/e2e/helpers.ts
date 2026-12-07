@@ -96,10 +96,10 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
     return;
   }
   await page.getByRole('button', { name: 'Go to home' }).click();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await page.getByTestId('journal').waitFor();
 }
 
-/** Today: the place and sound pills live in a sheet behind the place chip (ADR-0048). */
+/** Journal home: the place and sound pills live in a sheet behind the ticket's place chip (ADR-0056). */
 export async function pickPlace(page: Page, place: string, sound?: string): Promise<void> {
   await page.getByTestId('place-chip').click();
   const sheet = page.getByTestId('place-sheet');
@@ -109,14 +109,44 @@ export async function pickPlace(page: Page, place: string, sound?: string): Prom
   await sheet.waitFor({ state: 'detached' });
 }
 
-/** Today: "More for you" reveals quests, calendar, culture, story, exam practice and collectibles. */
+/** Journal home (ADR-0056): the time choice is a ticket chip that opens a small sheet. */
+export async function pickMinutes(page: Page, minutes: number | `${number} min`): Promise<void> {
+  const label = typeof minutes === 'number' ? `${minutes} min` : minutes;
+  const chip = page.getByTestId('time-chip');
+  await chip.waitFor();
+  if (((await chip.textContent()) ?? '').trim() === label) return;
+  await chip.click();
+  const sheet = page.getByTestId('time-sheet');
+  await sheet.getByRole('button', { name: label, exact: true }).click();
+  await sheet.getByRole('button', { name: 'Done', exact: true }).click();
+  await sheet.waitFor({ state: 'detached' });
+}
+
+/** Journal home → Board → the place screen → "Start the visit": the lesson is on screen when this returns. A pack
+ * without places (or a day with nothing to do at a place) goes from Board straight into the lesson. */
+export async function startSession(page: Page, minutes?: number): Promise<void> {
+  if (minutes !== undefined) await pickMinutes(page, minutes);
+  await page.getByTestId('start').click();
+  await page.locator('[data-testid="place-go"], [data-testid="lesson"]').first().waitFor();
+  const go = page.getByTestId('place-go');
+  if (await go.isVisible()) await go.click();
+  await page.getByTestId('lesson').waitFor();
+}
+
+/** The end of a session at a place: the stamp moment → "Close the journal" → back on the Journal home. */
+export async function closeStamp(page: Page): Promise<void> {
+  await page.getByTestId('stamp-close').click();
+  await page.getByTestId('journal').waitFor();
+}
+
+/** Journal home: "More for you" reveals quests, calendar, culture, story, exam practice and collectibles. */
 export async function openMore(page: Page): Promise<void> {
   const t = page.getByTestId('home-more-toggle');
   if ((await t.getAttribute('aria-expanded')) !== 'true') await t.click();
 }
 
-/** Bottom tab bar (ADR-0048): Today · Path · Practice · Library · Me. */
-export async function tab(page: Page, name: 'Today' | 'Path' | 'Practice' | 'Library' | 'Me'): Promise<void> {
+/** Bottom tab bar (ADR-0056): Journal · Trip · Practice · Library · Me. */
+export async function tab(page: Page, name: 'Journal' | 'Trip' | 'Practice' | 'Library' | 'Me'): Promise<void> {
   await page.getByTestId('tabbar').getByRole('button', { name, exact: true }).click();
 }
 
@@ -159,11 +189,35 @@ export async function correctAnswer(page: Page, lang: string, testId = 'recall')
   return g.split(/[;,/]/)[0]!.replace(/\(.*?\)/g, '').trim();
 }
 
+/** Walks a running lesson to its first recall card (scene, intros, notices, pre-tests on the way). */
+export async function toFirstRecall(page: Page): Promise<void> {
+  for (let k = 0; k < 80 && !(await page.getByTestId('recall').isVisible()); k++) {
+    for (const name of ['Continue', 'Got it', "I don't know"]) {
+      const b = page.getByRole('button', { name, exact: true });
+      if (await b.isVisible()) {
+        await b.click();
+        break;
+      }
+    }
+    const notice = page.getByTestId('notice');
+    if ((await notice.isVisible()) && !(await notice.getByText('✓ Right').isVisible())) {
+      const [lo, hi] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
+      const segs = notice.locator('button.seg');
+      for (let i = 0; i < (await segs.count()); i++) {
+        const st = Number(await segs.nth(i).getAttribute('data-start'));
+        if (st >= lo! && st < hi!) {
+          await segs.nth(i).click();
+          break;
+        }
+      }
+    }
+    await page.waitForTimeout(150);
+  }
+}
+
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void>; /** every recall answered wrongly and sure (the re-ask bound, ALGORITHMS §9.4) */ allWrong?: boolean } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; reactions: string[]; finished: boolean; reasks: number; bar: { now: number; max: number }[] }> {
+export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void>; /** every recall answered wrongly and sure (the re-ask bound, ALGORITHMS §9.4) */ allWrong?: boolean } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; finished: boolean; reasks: number; bar: { now: number; max: number }[] }> {
   const floor: string[] = [];
-  /** mascot reaction class shown in each recall feedback panel (ADR-0048 addendum) */
-  const reactions: string[] = [];
   let introExamples = 0;
   let pretests = 0;
   let notices = 0;
@@ -309,8 +363,6 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       await page.getByRole('button', { name: wrong ? "Check — I'm not sure" : 'Check', exact: true }).click();
       items++;
       await page.getByTestId('feedback').waitFor();
-      const m = page.getByTestId('feedback').getByTestId('mascot');
-      if (await m.count()) reactions.push(((await m.getAttribute('class')) ?? '').replace('mascot-slot', '').trim());
       if (garbage) {
         await page.getByTestId('feedback').waitFor();
         await expect(page.getByTestId('was-right')).toHaveCount(0);
@@ -325,7 +377,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro, floor, pretests, notices, introExamples, reactions, finished, reasks, bar };
+  return { items, sawIntro, floor, pretests, notices, introExamples, finished, reasks, bar };
 }
 
 /** Leaves a running lesson the way a learner does (PRODUCT_REVIEW §7): X, then "End for now" in the close sheet.

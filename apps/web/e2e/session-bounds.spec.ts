@@ -2,7 +2,7 @@
 // per session (ALGORITHMS §9.4, §26.4), the re-ask keeps "I don't know", and the lesson reaches its finish screen
 // within its planned items plus those bounded re-asks. ES runs too (golden rule 2).
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, runSession } from './helpers';
+import { onboard, pickMinutes, runSession, startSession } from './helpers';
 
 const planned = async (page: Page): Promise<number> => {
   const bar = page.getByTestId('lesson-progress');
@@ -14,8 +14,8 @@ for (const [lang, level, minutes] of [['ja', 'Just starting', '2 min'], ['es', '
   test(`${lang}: every answer wrong → bounded re-asks, the lesson finishes`, async ({ page }) => {
     test.setTimeout(150_000);
     await onboard(page, { packs: [{ id: lang, role: 'study', level }] });
-    await page.getByRole('button', { name: minutes, exact: true }).click();
-    await page.getByRole('button', { name: /Start/ }).click();
+    await pickMinutes(page, minutes);
+    await startSession(page);
     const n = await planned(page);
     const r = await runSession(page, lang, { allWrong: true });
     expect(r.finished).toBe(true);
@@ -27,8 +27,8 @@ for (const [lang, level, minutes] of [['ja', 'Just starting', '2 min'], ['es', '
       expect(b.max).toBe(n);
       if (k > 0) expect(b.now).toBeGreaterThanOrEqual(r.bar[k - 1]!.now);
     }
-    // the finish screen counts checked-correct recalls only: every answer was wrong
-    await expect(page.locator('.finish-stats .stat').nth(1)).toContainText(/^0/);
+    // the end screen (the stamp moment) counts checked-correct recalls only: every answer was wrong
+    await expect(page.getByTestId('stamp-moment').locator('.j-facts li').nth(1)).toContainText(/^0/);
     // a 15-minute lesson has room for re-asks 3–5 items later; each one offered "I don't know"
     if (minutes === '15 min') expect(r.reasks).toBeGreaterThan(0);
   });

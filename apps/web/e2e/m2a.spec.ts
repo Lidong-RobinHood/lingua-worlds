@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M2a: the §9 immersion floor in the app (voice-first opener with bundled clips) + axe.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, switchLang, tab, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, startSession, switchLang, tab, typeAnswer } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -10,8 +10,7 @@ async function axe(page: Page) {
 
 test('M2a floor: a JA session opens voice-first (Listen, text hidden until asked)', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 5);
   const opener = page.getByTestId('floor-opener');
   await opener.waitFor();
   await expect(opener.getByTestId('floor-listen')).toBeVisible();
@@ -26,15 +25,14 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
   test.setTimeout(120_000);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   // 15 min: a short lesson may have no room for a re-ask 3 items later and drops it (§9.4, REASK_MAX_PER_SESSION)
-  await page.getByRole('button', { name: '15 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 15);
   let target: string | undefined;
   let rescued = false;
   let sawHook = false;
   let between = 0;
   let clipped = false;
   for (let guard = 0; guard < 120 && !sawHook; guard++) {
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
+    if (await page.getByTestId('stamp-moment').isVisible()) break;
     if (await page.getByTestId('pretest').isVisible()) {
       await page.getByRole('button', { name: "I don't know" }).click();
       await page.getByTestId('pretest').waitFor({ state: 'detached' });
@@ -148,7 +146,7 @@ test('E19 (M2a): owner profile → "Check my level" → JA answered correctly an
   // FR placement follows; skip it
   await page.getByRole('button', { name: 'Next language' }).click();
   await page.getByRole('button', { name: 'Skip' }).click();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await page.getByTestId('journal').waitFor();
 });
 
 test('Progress v1 (M2a): owner profile ja + fr → rulers with level ticks, "≈ N2 (B1–B2)" for JA reading, counters at 0, axe clean', async ({ page }) => {

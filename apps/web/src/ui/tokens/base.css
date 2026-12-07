@@ -104,6 +104,8 @@ button, .btn, .pill, .tab, [role='button'] { -webkit-tap-highlight-color: transp
 /* highlighted word: the AA-checked accent pair (--c-on-accent on --c-accent ≥ 4.5 in every world, light and dark); the
    old 45 % tint left dark-mode text at 3.8–4.1 */
 .mark { background: var(--c-accent); color: var(--c-on-accent); border-radius: var(--r-sm); padding: 0 2px; }
+/* a reading above a highlighted word sits outside the highlight, on the page colour */
+.mark rt { color: var(--c-text); }
 .ok { color: var(--c-ok); }
 .retry { color: var(--c-retry); }
 input[type='text'], input[type='search'], textarea, select { width: 100%; min-height: 52px; padding: var(--s-2) var(--s-4); border-radius: var(--r-btn); border: var(--bw-chunky) solid var(--c-line);
@@ -182,8 +184,6 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .tile[data-tone='accent'] { --tile-tint: color-mix(in srgb, var(--c-accent) 35%, var(--c-surface)); }
 .tile[data-tone='ornament'] { --tile-tint: color-mix(in srgb, var(--c-ornament-2) 22%, var(--c-surface)); }
 .tile[data-tone='ok'] { --tile-tint: var(--c-ok-soft); }
-.hero { position: relative; overflow: hidden; border-radius: var(--r-card); padding: var(--s-5); background: linear-gradient(135deg, var(--c-primary-soft), color-mix(in srgb, var(--c-ornament-2) 14%, var(--c-surface)));
-  border: var(--bw-chunky) solid var(--c-line); box-shadow: 0 3px 0 var(--c-line-edge); }
 .list-row { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 56px; padding: var(--s-3) var(--s-4); text-align: left; border: 0; border-bottom: var(--bw) solid var(--c-line);
   background: none; color: var(--c-text); font: inherit; cursor: pointer; }
 .list-row:last-child { border-bottom: 0; }
@@ -195,16 +195,6 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .skeleton + .skeleton { margin-top: var(--s-3); }
 @keyframes lw-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-/* ---------- language chips (Home) ---------- */
-.lang-row { display: flex; gap: var(--s-2); overflow-x: auto; padding: var(--s-1) var(--s-1) var(--s-2); margin: 0 calc(-1 * var(--s-1)); scrollbar-width: none; }
-.lang-row::-webkit-scrollbar { display: none; }
-.lang-chip { display: inline-flex; align-items: center; gap: var(--s-2); flex: none; min-height: 48px; padding: 0 var(--s-4) 0 var(--s-2); border-radius: var(--r-pill);
-  border: var(--bw-chunky) solid var(--c-line); background: var(--c-surface); color: var(--c-text); font: inherit; font-weight: var(--fw-bold); cursor: pointer;
-  box-shadow: 0 3px 0 var(--c-line-edge); margin-bottom: 3px; transition: transform var(--d-instant) var(--ease-spring); }
-.lang-chip[aria-pressed='true'] { border-color: var(--c-primary); background: var(--c-primary-soft); box-shadow: 0 3px 0 var(--c-primary-edge); }
-.lang-chip:active { transform: translateY(3px); box-shadow: none; }
-.lang-dot { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--dot, var(--c-accent)); color: #1b1b1b; font-size: var(--t-sm); }
-.lang-chip.add { color: var(--c-primary); padding: 0 var(--s-4); border-style: dashed; }
 
 /* ---------- goal ring ---------- */
 .goal { display: flex; align-items: center; gap: var(--s-4); }
@@ -291,7 +281,6 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .path-node[data-next='true'] { animation: lw-bob 1.8s var(--ease-world) infinite; }
 .path-node[data-next='true']::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid var(--c-primary); opacity: 0.35; }
 .path-node { position: relative; }
-.path-mascot { position: sticky; top: 60%; float: right; margin-right: -8px; pointer-events: none; }
 @keyframes lw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
 /* Progress rulers (UI_SPEC §3.11) */
@@ -349,7 +338,6 @@ ins { text-decoration: none; }
 .chev { display: inline-flex; transition: transform var(--d-fast) var(--ease-world); }
 .chev.open { transform: rotate(90deg); }
 .appbar-actions { flex: 1; min-width: 0; }
-.appbar-actions .lang-row { flex: 1; margin: 0; padding-top: var(--s-2); }
 .list-row.card { border-bottom: var(--bw-chunky) solid var(--c-line); padding: var(--s-3) var(--s-4); }
 .onb { min-height: 100dvh; display: flex; flex-direction: column; }
 .onb-body { flex: 1; }

@@ -1,7 +1,7 @@
-// ADR-0056 Journey shell "Night train" (behind the review flag, state/shell.ts). Loads the current pack's journey
-// data and the shell's strings on demand, puts the pack's day/night colours on the root through the appearance
-// adapter, and shows the tab bar in the look: Journal · Trip · Practice · Library · Me. A pack without journey data
-// keeps the classic look and tab bar. Nothing here knows a language.
+// ADR-0056 Journey shell "Night train": the app's shell. Loads the current pack's journey data and the shell's
+// strings, puts the pack's day/night colours on the root through the appearance adapter (which also keeps them for
+// the next start, so the first paint wears them), and shows the tab bar: Journal · Trip · Practice · Library · Me.
+// A pack without journey data wears the neutral train palette (ui/tokens/train.css). Nothing here knows a language.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { PackJourney } from '@lw/core';
 import { loadJourneyCatalog } from '../../i18n';
@@ -9,7 +9,7 @@ import { useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { Icon, type IconName } from '../../ui/components/Icon';
-import { TabBar, tabHref, type TabId } from '../../ui/components/TabBar';
+import { tabHref, type TabId } from '../../ui/components/TabBar';
 import { journeyVars } from '../../ui/components/journey/vars';
 import '../../ui/components/journey/journey.css';
 import { JourneyContext, makeTJ, type TJ } from './context';
@@ -43,10 +43,11 @@ export default function JourneyShell({ tab, uiLang, lang, children }: { tab: Tab
   }, [s, lang]);
 
   const journey = data && data.lang === lang ? data.journey : undefined;
+  const settled = !lang || data?.lang === lang;
   useEffect(() => {
-    s.appearance.setShell?.(journey ? { id: SHELL_ID, vars: journeyVars(journey) } : null);
-  }, [s, journey]);
-  useEffect(() => () => s.appearance.setShell?.(null), [s]);
+    // while a language's data is on its way the colours stay as they are (no flash through the neutral palette)
+    if (settled) s.appearance.setShell?.({ id: SHELL_ID, vars: journey ? journeyVars(journey) : {} });
+  }, [s, journey, settled]);
 
   const ctx = useMemo(() => {
     const tj: TJ = makeTJ(strings?.catalog);
@@ -57,7 +58,7 @@ export default function JourneyShell({ tab, uiLang, lang, children }: { tab: Tab
     <JourneyContext.Provider value={ctx}>
       <div lang={uiLang} className="app-shell" data-tabs={tab ? 'on' : 'off'}>
         {children}
-        {tab && (journey && strings ? <JourneyTabBar active={tab} lang={lang} tj={ctx.tj} /> : <TabBar active={tab} lang={lang} />)}
+        {tab && strings && <JourneyTabBar active={tab} lang={lang} tj={ctx.tj} />}
       </div>
     </JourneyContext.Provider>
   );
@@ -71,13 +72,13 @@ const TABS: { id: TabId; name: string; icon: IconName }[] = [
   { id: 'me', name: 'me', icon: 'progress' },
 ];
 
-/** The same five places as the classic bar (same routes); the first two carry the journey's names. */
+/** The five places of the app; the first two carry the journey's names. Buttons, not links: hash routes. */
 function JourneyTabBar({ active, lang, tj }: { active: TabId; lang: string | undefined; tj: TJ }) {
   const { t } = useI18n();
   const nav = useNav();
   const label = (id: TabId) => (id === 'today' ? tj('journey.tab.journal') : id === 'path' ? tj('journey.tab.trip') : t(`tab.${id as 'practice' | 'library' | 'me'}`));
   return (
-    <nav className="tabbar" aria-label={t('tab.nav')} data-testid="tabbar" data-shell="journey">
+    <nav className="tabbar" aria-label={t('tab.nav')} data-testid="tabbar">
       <div className="tabbar-inner">
         {TABS.map((tab) => (
           <button key={tab.id} type="button" className="tab" data-tab={tab.name} data-href={`#${tabHref(tab.id, lang)}`} {...(active === tab.id ? { 'aria-current': 'page' as const } : {})} onClick={() => nav.go(tabHref(tab.id, lang))}>

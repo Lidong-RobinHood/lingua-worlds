@@ -123,7 +123,7 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | ~~`PIECES_WHOLE_WORD_MAX`~~ | removed in `ENGINE_PARAMS_VERSION` 8 (no single word is cut into letter chunks at any length; ADR-0047 addendum 3) | §8.1 |
 | `SAY_IT` | `{maxMs: 8000, maxTokens: 24}` (the optional "Say it" moment is offered only on a line with a model clip up to 8 s and up to 24 tokens; ADR-0055 addendum) | §9.5a |
 | *Added for the Journey shell (`ENGINE_PARAMS_VERSION` 7, ADR-0056)* | | |
-| `JOURNAL_VOICE` | `{maxMs: 30000, maxBytes: 600000}` (the optional voice note of a journal entry: at most 30 s and 600 KB, kept in the language database and in backups; no effect on scheduling, ratings or mastery) | DATA_MODEL §0, §3.2; UI_SPEC §3.2a |
+| `JOURNAL_VOICE` | `{maxMs: 30000, maxBytes: 600000}` (the optional voice note of a journal entry: at most 30 s and 600 KB, kept in the language database and in backups; no effect on scheduling, ratings or mastery) | DATA_MODEL §0, §3.2; UI_SPEC §3.2 |
 | *Added for bounded re-asks and whole-word pieces (`ENGINE_PARAMS_VERSION` 8, learner check 7 Dec 2026)* | | |
 | `REASK_MAX_PER_SESSION` | 1 (a missed item is re-asked at most once per session, 3–5 items later inside the same practice stretch; a re-ask that does not fit is dropped and a re-ask missed again goes to FSRS — the session never grows past its plan + one re-ask per item) | §9.4, §26.4 |
 | `PIECES_MAX_PARTS` | 6 (one word is cut only at hyphens/apostrophes, into at most 6 parts; replaces `PIECES_CHUNK`, ADR-0047 addendum 3) | §8.1 |

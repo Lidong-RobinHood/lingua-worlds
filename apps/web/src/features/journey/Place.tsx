@@ -1,0 +1,103 @@
+// ADR-0056 §6 phase 3 — the place screen (UI_SPEC §3.2): arriving at today's place. The scene fills the train
+// window, the guide says one line in the target language, the ticket's plan is repeated (steps and minutes) and ONE
+// button starts the visit: the normal mixed session (ALGORITHMS §9) with this place as its scene. The session ends on
+// the stamp moment. Nothing is locked, nothing is counted here; an address the pack does not know goes back home.
+import { useEffect, useState } from 'react';
+import { helpLangs } from '@lw/core';
+import type { JourneyText, PickerContext, StampRow } from '@lw/core';
+import { useI18n } from '../../state/i18n';
+import { useProfile } from '../../state/profile';
+import { useNav } from '../../state/router';
+import { usePack, useServices } from '../../state/services';
+import { Icon } from '../../ui/components/Icon';
+import { Skeleton } from '../../ui/components/Screen';
+import { WindowView } from '../../ui/components/journey/Scene';
+import { glossOf } from '../../ui/components/journey/vars';
+import { useJourney } from './context';
+import { GuideCard } from './GuideCard';
+
+const SKILLS = ['listen', 'speak', 'read', 'write'] as const;
+
+export default function Place({ lang, placeId, query }: { lang: string; placeId: string; query: Record<string, string> }) {
+  const s = useServices();
+  const { t } = useI18n();
+  const { tj, journey, ready, lang: journeyLang } = useJourney();
+  const nav = useNav();
+  const { profile, langs } = useProfile();
+  const entry = usePack(lang);
+  const minutes = Number(query.minutes ?? 5) || 5;
+  const context = query.context ?? 'home';
+  const [plan, setPlan] = useState<{ steps: number; min: number } | undefined>();
+  const [stamps, setStamps] = useState<StampRow[] | undefined>();
+  const place = journeyLang === lang ? journey?.places.find((p) => p.id === placeId) : undefined;
+  const pl = langs.find((l) => l.lang === lang);
+  const settled = ready && journeyLang === lang;
+
+  useEffect(() => {
+    // an unknown place (or a pack without places): nothing to arrive at
+    if (settled && (!place || !pl || !entry)) nav.go('/', { replace: true });
+  }, [settled, place, pl, entry, nav]);
+
+  useEffect(() => {
+    if (!profile || !pl) return;
+    let live = true;
+    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: helpLangs(profile), context: context as PickerContext }).then((p) => live && setPlan({ steps: p.steps.length, min: p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0 }));
+    void s.journey.stamps(profile.id, lang).then((x) => live && setStamps(x.stamps));
+    return () => {
+      live = false;
+    };
+  }, [s, profile, pl, lang, minutes, context]);
+
+  if (!settled || !place || !journey || !profile || !entry) return <Skeleton label={t('common.loading')} />;
+  const tl = entry.pack.manifest.bcp47;
+  const g = (x: JourneyText) => glossOf(x, helpLangs(profile));
+  const guide = journey.guide;
+  // at the place she says the short "shall we?" line; the invitation that names the place was on the Journal
+  const line = guide.greetings.find((x) => !x.placeId) ?? guide.greetings[0];
+  const visits = (stamps ?? []).filter((x) => x.placeId === place.id).length;
+  const start = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${context}${query.sound === 'off' ? '&sound=off' : ''}&place=${encodeURIComponent(place.id)}`, { replace: true });
+  const ride = !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.nothing') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
+
+  return (
+    <main className="screen j-place" data-testid="place" data-place={place.id}>
+      <div className="appbar topbar j-place-top">
+        <button type="button" className="iconbtn j-round" aria-label={tj('journey.place.back')} onClick={() => nav.go('/', { replace: true })}>
+          <Icon name="close" />
+        </button>
+        <p className="j-label">{tj('journey.place.arrived', { city: g(place.city) })}</p>
+      </div>
+      <header className="j-place-head">
+        <h1 className="j-place-name" lang={tl}>
+          {place.name.text}
+        </h1>
+        <p className="j-quiet">
+          {g(place.name)} · {g(place.city)}
+        </p>
+      </header>
+      <WindowView scene={place.scene} label={tj('journey.window', { place: g(place.name) })} people />
+      {line && <GuideCard entry={entry} guide={guide} line={line} />}
+      <section className="j-here" aria-labelledby="j-here">
+        <h2 className="j-label" id="j-here">
+          {tj('journey.place.today')}
+        </h2>
+        <ul className="j-skills">
+          {SKILLS.map((k) => (
+            <li key={k}>{tj(`journey.skill.${k}`)}</li>
+          ))}
+        </ul>
+        <p className="j-quiet">{tj('journey.place.mixed')}</p>
+        {visits > 0 && (
+          <p className="j-quiet" data-testid="place-visits">
+            {tj('journey.passport.visits', { n: visits })}
+          </p>
+        )}
+      </section>
+      <div className="j-dock">
+        <button type="button" className="j-cta" data-testid="place-go" autoFocus onClick={start} disabled={plan?.steps === 0}>
+          {tj('journey.place.start')}
+          <small data-testid="place-ride">{ride}</small>
+        </button>
+      </div>
+    </main>
+  );
+}

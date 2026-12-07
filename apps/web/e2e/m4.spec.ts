@@ -2,7 +2,7 @@
 // items without any mastery; an ES jump-ahead challenge passes into probation and starts the 7-day cooldown.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, runSession, tab, pickPlace } from './helpers';
+import { closeStamp, correctAnswer, dump, onboard, pickPlace, runSession, startSession, tab } from './helpers';
 
 const LANG = 'es';
 type Ev = { kind: string; rating?: number; masteryEligible: boolean };
@@ -57,7 +57,7 @@ test('M4 ES placement: 10 minutes over skill and topic cells → rulers move, kn
   expect(active.every((c) => c.seededBy === 'probe' && c.introducedAt === undefined)).toBe(true);
   expect(await dump(page, `lingua-worlds:lang-${LANG}`, 'mastery')).toEqual([]);
   await page.getByRole('button', { name: 'Go to home' }).click();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await page.getByTestId('journal').waitFor();
 });
 
 test('M4 ES jump-ahead challenge from Progress: a pass puts the items on probation; the scope then rests 7 days', async ({ page }) => {
@@ -97,11 +97,15 @@ test('M4 ES 30-minute deep session at a desk, sound off: why-lines on Home, §11
   test.setTimeout(240_000);
   await page.clock.install();
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await pickPlace(page, 'desk', '🔇 Sound off');
-  await page.getByRole('group', { name: 'How much time do you have?' }).getByRole('button', { name: '30 min', exact: true }).click();
-  await expect(page.getByTestId('home-deep')).toContainText('Deep session');
+  await pickPlace(page, 'desk', 'Sound off');
+  // the time chip's sheet: 30 minutes brings the deep-session note (and its why-lines)
+  await page.getByTestId('time-chip').click();
+  const time = page.getByTestId('time-sheet');
+  await time.getByRole('group', { name: 'How much time do you have?' }).getByRole('button', { name: '30 min', exact: true }).click();
+  await expect(time.getByTestId('home-deep')).toContainText('Deep session');
   await axe(page);
-  await page.getByTestId('start').click();
+  await time.getByRole('button', { name: 'Done', exact: true }).click();
+  await startSession(page);
   let jumped = false;
   const r = await runSession(page, LANG, {
     onFloor: async (kind) => {
@@ -128,9 +132,9 @@ test('M4 ES 30-minute deep session at a desk, sound off: why-lines on Home, §11
 test('M4 ES Progress: practice trail (days practised, no loss copy), honest-mastery line with n (focus list: integration test)', async ({ page }) => {
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await page.getByTestId('start').click();
+  await startSession(page);
   await runSession(page, LANG); // every second answer is wrong-and-unsure, then "I was right"
-  await page.getByRole('button', { name: 'Done' }).click();
+  await closeStamp(page);
   await tab(page, 'Me');
   await expect(page.getByTestId('trail')).toContainText('days practised: 1');
   await expect(page.getByTestId('trail')).toContainText('1 of the last 7 days');

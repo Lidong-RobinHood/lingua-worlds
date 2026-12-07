@@ -1,12 +1,12 @@
-// ADR-0056 Journey shell "Night train" (phases 0–2), behind the review flag `#/?shell=journey`:
-// the flag is off by default and leaves the classic shell untouched; with it on, the Journal home shows today's
-// ticket, the window view, the guide, the ring, the passport and the journal pages; a session at a place ends on the
+// ADR-0056 Journey shell "Night train" (phases 0–3; the app's shell since the flip): the Journal home shows today's
+// ticket, the window view, the guide, the ring, the passport and the journal pages; Board opens the place screen, the
+// session runs inside the window frame, and a session at a place ends on the
 // stamp moment and writes ONE stamp and ONE journal page (never mastery); the optional voice note stays on the device.
 // Axe in day (light) and night (dark). ES is the proof pack (golden rule 2); JA and FR render from their own data.
 // Screenshots for docs/screenshots/journey: SHOTS=1 E2E_PORT=4190 pnpm exec playwright test journey --project=chromium
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, runSession, trackForeignRequests } from './helpers';
+import { dump, onboard, pickMinutes, runSession, startSession, toFirstRecall, trackForeignRequests, typeAnswer } from './helpers';
 
 const SHOTS = !!process.env.SHOTS;
 /** Whole-page picture with the tab bar at the bottom: the viewport grows to the page for the shot. */
@@ -37,7 +37,7 @@ async function bothModes(page: Page, name?: string, extra?: (mode: 'light' | 'da
 }
 
 async function openJourney(page: Page) {
-  await page.goto('./#/?shell=journey');
+  await page.goto('./#/');
   await page.getByTestId('journal').waitFor();
   await expect(page.locator('html')).toHaveAttribute('data-shell', 'journey');
 }
@@ -48,31 +48,68 @@ const PLACES = {
   ja: { id: 'ja.place.kyoto-nishiki', city: 'Kyoto', guide: 'Haruko' },
 } as const;
 
-test('the flag is off by default: classic shell, no journey code loaded; the address switches it on and off and it is remembered', async ({ page }) => {
-  const scripts: string[] = [];
-  page.on('request', (r) => {
-    if (/journey|Journal|StampMoment/i.test(r.url().split('/').pop() ?? '')) scripts.push(r.url());
-  });
+test('the journey shell is the app: Journal at #/, the five tabs, and the old review-flag addresses are harmless', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await expect(page.getByTestId('tabbar').getByRole('button', { name: 'Today', exact: true })).toBeVisible();
-  await expect(page.getByTestId('plan-card')).toBeVisible();
-  expect(await page.locator('html').getAttribute('data-shell')).toBeNull();
-  expect(scripts).toEqual([]);
-
-  await openJourney(page);
   await expect(page).toHaveURL(/#\/$/);
+  await expect(page.locator('html')).toHaveAttribute('data-shell', 'journey');
   const bar = page.getByTestId('tabbar');
-  for (const name of ['Journal', 'Trip', 'Practice', 'Library', 'Me']) await expect(bar.getByRole('button', { name, exact: true })).toBeVisible();
+  await expect(bar.getByRole('button')).toHaveText(['Journal', 'Trip', 'Practice', 'Library', 'Me']);
   await expect(bar.getByRole('button', { name: 'Journal', exact: true })).toHaveAttribute('aria-current', 'page');
-  await page.reload();
-  await page.getByTestId('journal').waitFor();
 
-  await page.goto('./#/?shell=classic');
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
-  expect(await page.locator('html').getAttribute('data-shell')).toBeNull();
-  expect(await page.locator('html').getAttribute('style')).not.toContain('--jd-');
-  await page.reload();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  // a choice stored during the review is cleared at start and neither address changes anything
+  await page.evaluate(() => localStorage.setItem('lingua-worlds:shell', 'classic'));
+  for (const old of ['classic', 'journey']) {
+    await page.goto(`./#/?shell=${old}`);
+    await page.reload();
+    await page.getByTestId('journal').waitFor();
+    await expect(page).toHaveURL(/#\/$/);
+    await expect(page.locator('html')).toHaveAttribute('data-shell', 'journey');
+    await expect(page.getByTestId('ticket')).toBeVisible();
+  }
+  expect(await page.evaluate(() => localStorage.getItem('lingua-worlds:shell'))).toBeNull();
+});
+
+// ADR-0056 phase 3: the lesson in the frame keeps its contrast in day and night — the scene card, a recall card with
+// the answer field, and the "not quite" sheet (amber, never the pack's accent).
+test('ES: the lesson inside the window frame is axe-clean in day and night (scene, recall, feedback)', async ({ page }) => {
+  test.setTimeout(180_000);
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await startSession(page, 2);
+  const lesson = page.getByTestId('lesson');
+  await expect(lesson.getByTestId('lesson-place')).toContainText('Mercado Central');
+  await expect(lesson.getByTestId('lesson-place').locator('b')).toHaveAttribute('lang', /^es/);
+  await expect(lesson.getByTestId('window-view')).toBeVisible();
+  await expect(lesson.getByTestId('lesson-progress')).toBeVisible();
+  await bothModes(page, 'es-lesson-scene');
+  await toFirstRecall(page);
+  await bothModes(page, 'es-lesson-recall');
+  await typeAnswer(page, 'zzz');
+  await page.getByRole('button', { name: "Check — I'm not sure" }).click();
+  const fb = page.getByTestId('feedback');
+  await fb.waitFor();
+  await expect(fb).toHaveAttribute('data-tone', 'retry');
+  await expect(fb.getByRole('button', { name: 'Next' })).toBeInViewport({ ratio: 1 });
+  await bothModes(page, 'es-lesson-feedback');
+});
+
+// ADR-0058: the station kiosk — one tip a day from the Library corner, below the ticket; its one button opens the
+// corner (an article or the card's tab). It never pushes the start off the first screen and makes no request.
+test('ES: the station kiosk on the Journal shows one corner tip and opens the Library corner', async ({ page }) => {
+  const foreign = trackForeignRequests(page);
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  const kiosk = page.getByTestId('corner-kiosk');
+  await kiosk.scrollIntoViewIfNeeded();
+  await expect(kiosk).toHaveCount(1);
+  await expect(kiosk.locator('.corner-kiosk-title')).toHaveAttribute('lang', /^es/);
+  const ticket = (await page.getByTestId('start').boundingBox())!;
+  const box = (await kiosk.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(ticket.y + ticket.height);
+  await bothModes(page);
+  const kind = await kiosk.getAttribute('data-kind');
+  await page.getByTestId('corner-kiosk-go').click();
+  await expect(page).toHaveURL(kind === 'article' ? /#\/library\/es\/corner\/article\// : /#\/library\/es\/corner\?tab=/);
+  await page.getByTestId(kind === 'article' ? 'reader-title' : 'corner').waitFor();
+  expect(foreign).toEqual([]);
 });
 
 test('ES proof: Journal home → board → mixed session → stamp moment → passport and journal page; voice note opt-in; nothing leaves the device', async ({ page, browserName }) => {
@@ -86,6 +123,13 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Next stop');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(P.city);
   await expect(page.getByTestId('window-view')).toBeVisible();
+  // the first screen of a phone holds the whole start: the Board button ends above the tab bar (no scrolling)
+  await page.getByTestId('ticket-ride').getByText(/step/).waitFor();
+  const cta = (await page.getByTestId('start').boundingBox())!;
+  const tabs = (await page.getByTestId('tabbar').boundingBox())!;
+  expect(cta.y + cta.height).toBeLessThanOrEqual(tabs.y);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expect(page.getByTestId('guide')).toContainText(P.guide);
   await expect(page.getByTestId('guide-line')).toHaveAttribute('lang', /^es/);
   await page.getByRole('button', { name: 'Show translation' }).click();
@@ -93,6 +137,9 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(page.getByTestId('ticket')).toContainText('Madrid');
   await expect(page.getByTestId('ticket-ride')).toContainText(/steps? · about \d+ min/);
   await expect(page.getByTestId('start')).toHaveCount(1);
+  // the time choice and the place/sound choice are two chips on the ticket (each opens a small sheet)
+  await expect(page.getByTestId('ticket').getByTestId('time-chip')).toHaveText('5 min');
+  await expect(page.getByTestId('ticket').getByTestId('place-chip')).toContainText('Sound on');
   await expect(page.getByTestId('goal-ring')).toBeVisible();
   await expect(page.getByTestId('passport-empty')).toBeVisible();
   // no guilt UI, no points
@@ -106,8 +153,24 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 
   // a short day is a short ride: 2 minutes, the same engine session
-  await page.getByRole('group', { name: 'Time' }).getByRole('button', { name: '2 min', exact: true }).click();
+  await pickMinutes(page, 2);
   await page.getByTestId('start').click();
+
+  // the place screen (its own address): the scene in the window, the guide's short line, the plan and ONE start
+  await expect(page).toHaveURL(/#\/place\/es\/es\.place\.valencia-mercado\?minutes=2/);
+  const arrive = page.getByTestId('place');
+  await expect(arrive).toHaveAttribute('data-place', P.id);
+  await expect(arrive.getByRole('heading', { level: 1 })).toHaveAttribute('lang', /^es/);
+  await expect(arrive.getByRole('heading', { level: 1 })).toContainText('Mercado Central');
+  await expect(arrive.getByTestId('window-view')).toBeVisible();
+  await expect(arrive.getByTestId('guide')).toContainText(P.guide);
+  await expect(arrive.getByTestId('guide-line')).toHaveAttribute('lang', /^es/);
+  await expect(arrive.getByTestId('place-ride')).toHaveText(/steps? · about \d+ min/);
+  await expect(arrive.getByTestId('place-go')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('tabbar')).toHaveCount(0);
+  await expect(arrive).not.toContainText(/streak|XP|points|overdue|missed|locked/i);
+  await bothModes(page, 'es-place');
+  await arrive.getByTestId('place-go').click();
   await expect(page).toHaveURL(/place=es\.place\.valencia-mercado/);
   await expect(page.getByTestId('tabbar')).toHaveCount(0);
   await runSession(page, 'es');
@@ -214,10 +277,66 @@ for (const lang of ['ja', 'fr'] as const) {
     });
     if (!SHOTS) return;
     // screenshots only: the stamp moment in this pack's colours
-    await page.getByRole('group', { name: 'Time' }).getByRole('button', { name: '2 min', exact: true }).click();
+    await pickMinutes(page, 2);
     await page.getByTestId('start').click();
+    await page.getByTestId('place').waitFor();
+    await bothModes(page, `${lang}-place`);
+    await page.getByTestId('place-go').click();
     await runSession(page, lang);
     await page.getByTestId('stamp-moment').waitFor();
     await bothModes(page, `${lang}-stamp`);
   });
 }
+
+// ADR-0056 phase 3: a session that does not start on the Journal (here: the Trip tab's mixed session) happens at today's
+// place too — the same frame, the same stamp moment, the same journal page.
+test('a session started from the Trip tab wears the frame and ends on the stamp of today\'s place', async ({ page }) => {
+  test.setTimeout(180_000);
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await openJourney(page);
+  await page.getByTestId('journal').waitFor();
+  await page.goto('./#/session/new?lang=es&minutes=2&context=home');
+  await expect(page).toHaveURL(/place=es\.place\.valencia-mercado/);
+  await expect(page.getByTestId('lesson-place')).toContainText('Mercado Central');
+  await expect(page.getByTestId('lesson').getByTestId('window-view')).toBeVisible();
+  await runSession(page, 'es');
+  await expect(page.getByTestId('stamp-moment')).toHaveAttribute('data-place', 'es.place.valencia-mercado');
+  await expect(page.getByTestId('stamp')).toBeVisible();
+  await page.getByTestId('stamp-close').click();
+  await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
+});
+
+// ADR-0056 phase 3: no flash of other colours — the blocking pre-paint script puts the last journey palette on the
+// page before any app code runs (here the app's scripts are held back, so only that script has run).
+test.describe('before first paint', () => {
+// without the service worker, so that holding back the app's scripts really holds them back (a worker would serve them)
+test.use({ serviceWorkers: 'block' });
+test('the journey palette is painted before the app starts (light and dark)', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await openJourney(page);
+  await page.getByTestId('journal').waitFor();
+  await expect(page.locator('html')).toHaveAttribute('data-shell', 'journey');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('lingua-worlds:shell-skin') ?? 'null') as { id: string; vars: Record<string, string> } | null);
+  expect(stored?.id).toBe('journey');
+  const day = stored!.vars['--jd-bg']!;
+  const night = stored!.vars['--jn-bg']!;
+  expect(day).toMatch(/^#[0-9a-f]{6}$/);
+  // the running app keeps the browser chrome in the page colour
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', day);
+
+  await page.route('**/*', (route) => (route.request().resourceType() === 'script' && !route.request().url().includes('boot-world.js') ? route.abort() : route.continue()));
+  for (const [scheme, bg] of [['light', day], ['dark', night]] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.reload();
+    const html = page.locator('html');
+    await expect(html).toHaveAttribute('data-shell', 'journey');
+    await expect(html).toHaveAttribute('data-mode', scheme);
+    expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--jd-bg'))).toBe(day);
+    expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--jn-bg'))).toBe(night);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', bg);
+    const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe(rgb(bg));
+    await expect(page.getByTestId('journal')).toHaveCount(0);
+  }
+});
+});

@@ -18,7 +18,7 @@ questions:
   in the support language, 3–5 phrases of our own with glosses (never quotes) and an "Open" button that opens the link
   only when tapped (no prefetch, embeds or thumbnails). Extend ADR-0053's media corner rather than duplicate it.
 - **Placement**: Library → Corner with tabs News · YouTube · Film & series · Anime (unfilled tabs hidden), and a
-  `CornerKiosk` (one tip of the day) exported for the Night-train home but not mounted yet.
+  `CornerKiosk` (one tip of the day) on the Night-train home: mounted on the Journal below the ticket and its start button as the "station kiosk" (owner decision 7 Dec 2026; UI_SPEC §3.2 item 5a), lazy-loaded so it adds nothing to the first download.
 
 ## Decision
 1. **Pack capability `corner`** (optional, on demand): `{ sentenceSeparator, load(): Promise<PackCorner> }`, data in
