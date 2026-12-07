@@ -100,6 +100,21 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
   const pattern = task.checkWith === 'pack' && cue?.pattern ? (cue as TaskCue & { pattern: string }) : undefined;
   const [patternOpen, setPatternOpen] = useState(false);
+  const tipRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  // learner check S2-1: the opened tip (and later the pieces bank) must not open under the sticky answer dock — scroll
+  // it just into view above the dock (its height is the scroll margin)
+  useEffect(() => {
+    if (!patternOpen) return;
+    const id = setTimeout(() => {
+      const tip = tipRef.current;
+      if (!tip) return;
+      const dock = cardRef.current?.querySelector<HTMLElement>('.answer-dock');
+      tip.style.scrollMarginBottom = `${(dock?.offsetHeight ?? 0) + 8}px`;
+      tip.scrollIntoView?.({ block: 'nearest' });
+    }, 0);
+    return () => clearTimeout(id);
+  }, [patternOpen, usePieces]);
   const togglePattern = () => {
     if (!patternShown) {
       setPatternShown(true);
@@ -123,7 +138,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
       </div>
     ) : null;
   return (
-    <div className="stack" data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
+    <div className="stack" ref={cardRef} data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
       {/* the question block: with a short viewport or the keyboard open the prompt stays pinned under the top bar, and
           only as far as this block reaches — so it can never slide over the answer dock below it */}
       <div className="stack ask-top">
@@ -144,7 +159,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
               <span aria-hidden="true">💡</span> {patternOpen ? t('session.hidePattern') : t('session.showPattern')}
             </button>
             {patternOpen && (
-              <div id="pattern-tip-body">
+              <div id="pattern-tip-body" ref={tipRef}>
                 <PatternLine pack={pack} cue={pattern} />
               </div>
             )}
@@ -172,8 +187,8 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
       </div>
       {pieces && usePieces ? (
         <>
-          <p className="muted small" data-testid="pieces-easier">{t('pieces.easier')}</p>
           <PiecesAnswer pack={pack} pieces={pieces} lang={answerLang} display={task.checkWith === 'pack'} disabled={disabled} explicit={explicit} resetKey={`${task.contextId}|${task.facet}`} onSubmit={(a, c) => onSubmit(a, c, 'pieces')}
+            lead={<p className="muted small" data-testid="pieces-easier">{t('pieces.easier')}</p>}
             footer={
               <>
                 <button type="button" className="linkbtn" data-testid="type-instead" onClick={() => { setUsePieces(false); setTimeout(() => ref.current?.focus(), 0); }}>

@@ -121,11 +121,22 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 .lesson { padding-bottom: calc((1 - var(--kb-open, 0)) * var(--s-8)); }
 .lesson .keys-tip { max-height: calc((1 - var(--kb-open, 0)) * 12em); overflow: hidden; }
 .answer-dock > .linkbtn { margin-top: 0; }
+/* learner check S2-1: the help ladder is never hidden behind the dock. The accent letters are ONE row that scrolls
+   sideways (so fr/es docks are no taller than ja), the pieces bank lives inside the dock (PiecesAnswer), and once the
+   ladder is in use (tip open or pieces) the window strip of the journey frame steps aside to give the card its room. */
+.lesson .answer-dock .accent-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.lesson .answer-dock .accent-key { flex: none; }
+.lesson.in-frame:has(#pattern-tip-body, .pieces-dock) .lesson-window { max-height: 0; margin-top: 0; }
+.pieces-dock .pieces { gap: var(--s-2); }
+.pieces-dock .pieces > * + * { margin-top: 0; }
+.pieces-dock .pieces-line { min-height: 52px; }
+.pieces-dock .pieces-bank { max-height: 34dvh; overflow-y: auto; padding-bottom: 4px; }
 @media (max-height: 560px) {
   .lesson .prompt-card { top: var(--appbar-h); padding: var(--s-2) var(--s-3); max-height: 28dvh; overflow: auto; }
   /* question + answer dock must fit under the top bar (500 px, keyboard open; e2e lesson-layout): the accent letters
      stay on one row that scrolls sideways, and "Use pieces" is a short line */
-  .lesson .answer-dock .accent-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .pieces-dock .pieces-bank { max-height: 22dvh; }
+  .pieces-dock .pieces-hint { display: none; }
   .lesson .answer-dock > .linkbtn { min-height: 32px; padding-block: 0; }
   .lesson .prompt-card .tl { font-size: var(--t-lg); line-height: 1.35; }
   .lesson .task-label { margin: 0; font-size: var(--t-md); }
