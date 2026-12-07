@@ -1,0 +1,192 @@
+/* ADR-0056 Journey shell "Night train" (owner's choice, 7 Dec 2026). Loaded with the shell only (not at start-up).
+   Light = a warm DAY train, dark = the NIGHT train; both come from the pack's journey palettes, which the appearance
+   adapter puts on the root as --jd-x (day) and --jn-x (night), plus --sd-x / --sn-x for the drawn scenes. This file
+   maps them onto the UI_SPEC §4.2 tokens, so every screen wears the same palette. Contrast: aa.test.ts checks every
+   pair in both palettes of every pack (docs/worlds/AA-journey-<pack>.md). High contrast keeps the generic AAA set
+   of modes.css (the mapping below steps aside). Own work: DESIGN_PROVENANCE.md. */
+
+/* ---------- 1. tokens ---------- */
+:root[data-shell='journey'] {
+  /* shapes and type of the look (one definition for every language) */
+  --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-btn: 8px; --r-card: 10px; --r-sheet: 16px; --depth: 3px;
+  --font-display: 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans CJK JP', system-ui, sans-serif;
+  --j-font-label: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Hiragino Sans', monospace;
+  /* type scale: mega (one city name), header, ticket city, label; learning text keeps --t-md / --fs-reading */
+  --j-t-mega: clamp(2.6rem, 15vw, 4.25rem); --j-t-head: 1.25rem; --j-t-city: clamp(1rem, 4.6vw, 1.25rem); --j-t-label: 0.75rem;
+  /* journey-only roles; high contrast falls back to the generic text and page colours */
+  --j-frame: var(--c-text); --j-bar: var(--c-text); --j-on-bar: var(--c-bg); --j-on-bar-muted: var(--c-bg); --j-stamp: var(--c-text);
+  /* scene colours follow the mode in every contrast setting */
+  --sc-land: var(--sd-land); --sc-land2: var(--sd-land-2); --sc-road: var(--sd-road); --sc-paved: var(--sd-paved); --sc-water: var(--sd-water);
+  --sc-track: var(--sd-track); --sc-wall: var(--sd-wall); --sc-wall2: var(--sd-wall-2); --sc-roof: var(--sd-roof); --sc-leaf: var(--sd-leaf);
+  --sc-leaf2: var(--sd-leaf-2); --sc-accent: var(--sd-accent); --sc-wood: var(--sd-wood); --sc-stone: var(--sd-stone); --sc-slab: var(--sd-slab);
+  --sc-goods: var(--sd-goods); --sc-glass: var(--sd-glass); --sc-trunk: var(--sd-trunk); --sc-train-body: var(--sd-train-body);
+  --sc-train-stripe: var(--sd-train-stripe); --sc-skin: var(--sd-skin); --sc-hair: var(--sd-hair); --sc-coat: var(--sd-coat);
+  --sc-sky-top: var(--sd-sky-top); --sc-sky-mid: var(--sd-sky-mid); --sc-sky-low: var(--sd-sky-low); --sc-far: var(--sd-far);
+}
+:root[data-shell='journey'][data-mode='dark'] {
+  --sc-land: var(--sn-land); --sc-land2: var(--sn-land-2); --sc-road: var(--sn-road); --sc-paved: var(--sn-paved); --sc-water: var(--sn-water);
+  --sc-track: var(--sn-track); --sc-wall: var(--sn-wall); --sc-wall2: var(--sn-wall-2); --sc-roof: var(--sn-roof); --sc-leaf: var(--sn-leaf);
+  --sc-leaf2: var(--sn-leaf-2); --sc-accent: var(--sn-accent); --sc-wood: var(--sn-wood); --sc-stone: var(--sn-stone); --sc-slab: var(--sn-slab);
+  --sc-goods: var(--sn-goods); --sc-glass: var(--sn-glass); --sc-trunk: var(--sn-trunk); --sc-train-body: var(--sn-train-body);
+  --sc-train-stripe: var(--sn-train-stripe); --sc-skin: var(--sn-skin); --sc-hair: var(--sn-hair); --sc-coat: var(--sn-coat);
+  --sc-sky-top: var(--sn-sky-top); --sc-sky-mid: var(--sn-sky-mid); --sc-sky-low: var(--sn-sky-low); --sc-far: var(--sn-far);
+}
+/* day train (light) */
+:root[data-shell='journey'][data-mode]:not([data-contrast='high']) {
+  --c-bg: var(--jd-bg); --c-surface: var(--jd-surface); --c-surface-2: var(--jd-surface-2); --c-text: var(--jd-text); --c-text-muted: var(--jd-text-muted);
+  --c-primary: var(--jd-primary); --c-on-primary: var(--jd-on-primary); --c-accent: var(--jd-accent); --c-on-accent: var(--jd-on-accent);
+  --c-ok: var(--jd-ok); --c-ok-soft: var(--jd-ok-soft); --c-retry: var(--jd-retry); --c-retry-soft: var(--jd-retry-soft); --c-primary-soft: var(--jd-primary-soft);
+  --c-line: var(--jd-line); --c-focus: var(--jd-focus); --c-ornament: var(--jd-ornament); --c-ornament-2: var(--jd-ornament-2);
+  --j-frame: var(--jd-frame); --j-bar: var(--jd-bar); --j-on-bar: var(--jd-on-bar); --j-on-bar-muted: var(--jd-on-bar-muted); --j-stamp: var(--jd-stamp);
+  --pattern-bg: none; --pattern-opacity: 0;
+  color-scheme: light;
+}
+/* night train (dark; follows the phone) */
+:root[data-shell='journey'][data-mode='dark']:not([data-contrast='high']) {
+  --c-bg: var(--jn-bg); --c-surface: var(--jn-surface); --c-surface-2: var(--jn-surface-2); --c-text: var(--jn-text); --c-text-muted: var(--jn-text-muted);
+  --c-primary: var(--jn-primary); --c-on-primary: var(--jn-on-primary); --c-accent: var(--jn-accent); --c-on-accent: var(--jn-on-accent);
+  --c-ok: var(--jn-ok); --c-ok-soft: var(--jn-ok-soft); --c-retry: var(--jn-retry); --c-retry-soft: var(--jn-retry-soft); --c-primary-soft: var(--jn-primary-soft);
+  --c-line: var(--jn-line); --c-focus: var(--jn-focus); --c-ornament: var(--jn-ornament); --c-ornament-2: var(--jn-ornament-2);
+  --j-frame: var(--jn-frame); --j-bar: var(--jn-bar); --j-on-bar: var(--jn-on-bar); --j-on-bar-muted: var(--jn-on-bar-muted); --j-stamp: var(--jn-stamp);
+  color-scheme: dark;
+}
+
+/* ---------- 2. shared pieces ---------- */
+.j-label { font: 500 var(--j-t-label)/1.3 var(--j-font-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-text-muted); margin: 0; }
+.j-tl { text-transform: none; letter-spacing: 0; }
+.j-quiet { color: var(--c-text-muted); font-size: var(--t-sm); margin: 0; }
+.j-h2 { font: 800 var(--j-t-head)/1.1 var(--font-display); font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.02em; margin: var(--s-6) 0 var(--s-2); }
+/* the learner's own line and every other learning text: normal sentence case, comfortable size */
+.j-line { font-family: var(--font-text); font-size: var(--fs-reading); line-height: var(--lh-text); font-style: normal; text-transform: none; letter-spacing: 0; margin: 0; overflow-wrap: anywhere; }
+
+/* the main action: a ticket-like slab, label in the header face, the second line in normal case */
+.j-cta { display: grid; gap: 2px; width: 100%; min-height: 60px; padding: var(--s-3) var(--s-4); border: 0; border-radius: var(--r-btn); background: var(--c-primary); color: var(--c-on-primary); cursor: pointer; text-align: center;
+  font: 800 1.1875rem/1.15 var(--font-display); font-stretch: condensed; letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 0 var(--depth) 0 color-mix(in srgb, var(--c-primary) 70%, #000); }
+.j-cta small { font: 400 var(--t-sm)/1.3 var(--font-ui); letter-spacing: 0; text-transform: none; }
+.j-cta:disabled { opacity: 0.55; cursor: default; }
+.j-cta.quiet { background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-line); box-shadow: none; }
+
+/* ---------- 3. isometric art (iso.ts) ---------- */
+.iso { display: block; width: 100%; height: auto; overflow: visible; }
+.iso .land { --f: var(--sc-land); } .iso .land2 { --f: var(--sc-land2); } .iso .road { --f: var(--sc-road); } .iso .paved { --f: var(--sc-paved); }
+.iso .water { --f: var(--sc-water); } .iso .track { --f: var(--sc-track); } .iso .wall { --f: var(--sc-wall); } .iso .wall2 { --f: var(--sc-wall2); }
+.iso .roof { --f: var(--sc-roof); } .iso .accent { --f: var(--sc-accent); } .iso .wood { --f: var(--sc-wood); } .iso .stone { --f: var(--sc-stone); }
+.iso .slab { --f: var(--sc-slab); } .iso .leaf { --f: var(--sc-leaf); } .iso .leaf2 { --f: var(--sc-leaf2); } .iso .trunk { --f: var(--sc-trunk); }
+.iso .trainBody { --f: var(--sc-train-body); } .iso .trainStripe { --f: var(--sc-train-stripe); }
+.iso .ft { fill: var(--f); }
+.iso .fl { fill: color-mix(in srgb, var(--f) 86%, #000); }
+.iso .fr { fill: color-mix(in srgb, var(--f) 70%, #000); }
+.iso .hi { fill: #fff; opacity: 0.2; }
+.iso .glass { fill: var(--sc-glass); } .iso .glass.dim { opacity: 0.6; }
+.iso .door { fill: color-mix(in srgb, var(--sc-trunk) 70%, #000); }
+.iso .paper { fill: #fbf6e9; stroke: color-mix(in srgb, var(--sc-trunk) 70%, #000); stroke-width: 0.6; }
+.iso .goods { fill: var(--sc-goods); }
+.iso .pole { stroke: color-mix(in srgb, var(--sc-trunk) 70%, #000); stroke-width: 1.6; stroke-linecap: round; }
+.iso .rail { stroke: color-mix(in srgb, var(--sc-track) 55%, #000); stroke-width: 1; }
+.iso .lampc { fill: var(--sc-glass); stroke: color-mix(in srgb, var(--sc-trunk) 70%, #000); stroke-width: 0.8; }
+.iso .signl { fill: none; stroke: color-mix(in srgb, var(--sc-trunk) 70%, #000); stroke-width: 1.1; }
+.iso .far { fill: var(--sc-far); } .iso .far-sea { fill: var(--sc-water); opacity: 0.7; }
+.iso .person .shadow { fill: #000; opacity: 0.18; }
+.iso .person .head { fill: var(--sc-skin); } .iso .person .hair { fill: var(--sc-hair); }
+.iso .person.other .body { fill: color-mix(in srgb, var(--sc-stone) 70%, #333); } .iso .person.other .scarf { fill: none; }
+.iso .person.guide .body { fill: var(--sc-coat); } .iso .person.guide .scarf { fill: #fbf6e9; }
+:root[data-mode='dark'] .iso .paper, :root[data-mode='dark'] .iso .person.guide .scarf { fill: #b9b3a6; }
+
+/* ---------- 4. window view ---------- */
+.j-window { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 8px solid var(--j-frame); border-radius: 30px; background: var(--c-surface-2); box-shadow: inset 0 0 0 2px var(--c-line), 0 0 0 1px var(--c-line); }
+.j-sky { position: absolute; inset: 0; background: linear-gradient(var(--sc-sky-top) 0%, var(--sc-sky-mid) 58%, var(--sc-sky-low) 100%); }
+.j-far { position: absolute; left: -6%; width: 112%; top: 12%; height: 46%; opacity: 0.85; }
+.j-near { position: absolute; left: -7%; right: -7%; top: 9%; }
+.j-pane { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgb(255 255 255 / 14%) 0 18%, transparent 18% 30%, rgb(255 255 255 / 8%) 30% 34%, transparent 34%); }
+.j-train { flex: none; width: auto; height: 44px; }
+
+/* ---------- 5. ticket and stamp ---------- */
+.j-ticket { display: grid; grid-template-columns: 1fr 88px; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); position: relative; }
+.j-ticket-main { padding: var(--s-3) var(--s-4); display: grid; gap: var(--s-3); min-width: 0; }
+.j-ticket-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s-2); align-items: start; }
+.j-stop { display: grid; min-width: 0; }
+.j-stop small, .j-ticket-facts dt { font: 500 0.6875rem/1.4 var(--j-font-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-text-muted); }
+.j-stop b { font: 800 var(--j-t-city)/1.1 var(--font-display); font-stretch: condensed; text-transform: uppercase; overflow-wrap: break-word; hyphens: auto; }
+.j-stop .j-tl { font-size: var(--t-sm); color: var(--c-text-muted); }
+.j-arrow { font-size: 1.25rem; line-height: 1; padding-top: 1.1rem; }
+.j-ticket-facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2) var(--s-3); margin: 0; }
+.j-ticket-facts .wide { grid-column: 1 / -1; }
+.j-ticket-facts dd { margin: 0; font-size: var(--t-sm); line-height: 1.35; }
+.j-ticket-stub { border-left: 2px dashed var(--c-line); display: grid; place-items: center; padding: var(--s-2); position: relative; }
+.j-ticket-stub::before, .j-ticket-stub::after { content: ''; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--c-bg); border: 1px solid var(--c-line); }
+.j-ticket-stub::before { top: -9px; } .j-ticket-stub::after { bottom: -9px; }
+.j-punch { font: 500 0.6875rem/1.5 var(--j-font-label); color: var(--c-text-muted); text-align: center; margin: 0; }
+
+.j-stamp { flex: none; transform: rotate(-8deg); overflow: visible; }
+.j-stamp .ring { fill: none; stroke: var(--j-stamp); }
+.j-stamp .ink, .j-stamp text { fill: var(--j-stamp); }
+.j-stamp .arc { font: 700 9.5px var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; }
+.j-stamp .arc.date { font-weight: 500; letter-spacing: 0.06em; text-transform: none; }
+.j-stamp .city { font-family: var(--font-text); font-weight: 800; }
+.j-stamp .place { font-family: var(--font-text); font-weight: 500; }
+
+.j-portrait .bg { fill: var(--c-surface-2); }
+.j-portrait .frame { fill: none; stroke: var(--c-line); stroke-width: 2; }
+
+/* ---------- 6. Journal home ---------- */
+.j-journal { display: grid; gap: var(--s-4); }
+.j-kicker { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 36px; }
+.j-mega { display: grid; margin: 0; font: 800 var(--j-t-head)/1 var(--font-display); font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.02em; }
+.j-mega b { font-size: var(--j-t-mega); line-height: 0.95; font-weight: 900; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.j-mega .j-tl { font: 500 1.375rem/1.3 var(--font-text); color: var(--c-text-muted); margin-top: var(--s-1); }
+.j-guide { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); align-items: start; padding: var(--s-3); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); }
+.j-guide-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-2); margin: 0 0 var(--s-1); }
+.j-guide-who strong { font-size: var(--t-md); }
+.j-guide-acts { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin-top: var(--s-1); }
+.j-guide .linkbtn { min-height: 44px; }
+.j-ringrow { display: flex; align-items: center; gap: var(--s-3); }
+.j-ringrow .goal-ring { width: 64px; height: 64px; }
+.j-ringrow .goal-ring .goal-num { font-size: var(--t-md); }
+.j-ringrow .goal-ring .fill { stroke: var(--c-primary); }
+.j-stamps { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); padding: 0; margin: 0; list-style: none; }
+.j-stamps li { display: grid; justify-items: center; gap: 2px; }
+.j-pages { display: grid; gap: var(--s-3); padding: 0; margin: 0; list-style: none; }
+.j-page { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3); align-items: start; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); padding: var(--s-3) var(--s-4); }
+.j-page-head { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); align-items: baseline; }
+.j-page-head b { font: 800 1.25rem/1.1 var(--font-display); font-stretch: condensed; text-transform: uppercase; }
+.j-page .j-line { margin: var(--s-2) 0 var(--s-1); }
+.j-page-acts { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+.j-page-acts .linkbtn { min-height: 44px; }
+:root[data-shell='journey'] .langbtn .lang-avatar { display: none; }
+:root[data-shell='journey'] .langbtn { padding-left: var(--s-3); }
+
+/* ---------- 7. stamp moment ---------- */
+.j-moment { display: grid; gap: var(--s-4); }
+.j-moment h1 { font: 900 clamp(1.75rem, 8vw, 2.25rem)/1.02 var(--font-display); font-stretch: condensed; text-transform: uppercase; margin: 0; overflow-wrap: anywhere; }
+.j-card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); padding: var(--s-4); display: grid; gap: var(--s-3); }
+.j-card-top { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3); align-items: center; }
+.j-photo { margin: 0; padding: var(--s-2) var(--s-2) var(--s-1); background: var(--c-surface-2); border-radius: var(--r-sm); transform: rotate(-1.5deg); min-width: 0; }
+.j-photo figcaption { text-align: center; font-size: var(--t-sm); padding-top: 2px; }
+.j-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); padding: 0; margin: 0; list-style: none; }
+.j-facts li { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); padding: var(--s-2); text-align: center; font-size: var(--t-sm); color: var(--c-text-muted); }
+.j-facts b { display: block; font: 800 1.5rem/1.1 var(--font-ui); color: var(--c-text); }
+.j-voice { display: grid; gap: var(--s-2); border-top: 1px dashed var(--c-line); padding-top: var(--s-3); }
+.j-voice-row { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.j-rec { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: var(--fw-bold); }
+.j-rec i { width: 10px; height: 10px; border-radius: 50%; background: var(--c-retry); }
+
+/* ---------- 8. tab bar adapted to the look ---------- */
+:root[data-shell='journey'] .tabbar { background: var(--j-bar); border-top: 0; box-shadow: none; }
+:root[data-shell='journey'] .tab { color: var(--j-on-bar-muted); gap: 3px; border-radius: 0; border-top: 4px solid transparent; font: 700 0.6875rem/1.1 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; }
+:root[data-shell='journey'] .tab .tab-ico { width: auto; height: 24px; background: none; transform: none; }
+:root[data-shell='journey'] .tab[aria-current='page'] { color: var(--j-on-bar); border-top-color: var(--j-on-bar); }
+:root[data-shell='journey'] .tab[aria-current='page'] .tab-ico { background: none; transform: none; }
+:root[data-shell='journey'] .tab:focus-visible { outline-color: var(--j-on-bar); outline-offset: -4px; }
+
+/* ---------- 9. motion: only when the learner has not asked for less ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .j-far { animation: j-drift 26s ease-in-out infinite alternate; }
+  :root:not([data-motion='reduced']) .j-near { animation: j-drift-near 26s ease-in-out infinite alternate; }
+  :root:not([data-motion='reduced']) .j-stamp.fresh { animation: j-stamp-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+  :root:not([data-motion='reduced']) .j-rec i { animation: j-pulse 1s ease-in-out infinite alternate; }
+  .j-cta:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c-primary) 70%, #000); }
+}
+@keyframes j-drift { from { transform: translateX(-1.2%); } to { transform: translateX(1.2%); } }
+@keyframes j-drift-near { from { transform: translateX(2.4%); } to { transform: translateX(-2.4%); } }
+@keyframes j-stamp-in { from { transform: rotate(-20deg) scale(1.8); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
+@keyframes j-pulse { to { opacity: 0.35; } }
