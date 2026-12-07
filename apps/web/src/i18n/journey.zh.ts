@@ -59,6 +59,8 @@ export const journeyZh: Record<JourneyKey, string> = {
   'journey.realLife.checked': '核实于 {date}——营业时间可能会变，出发前请再确认。',
   'journey.stamp.note': '印章记录的是这次到访。你真正掌握了什么，会在以后的练习中检验，并如实显示在“我”里。',
   'journey.stamp.close': '合上日记',
+  'journey.first.title': '你在{city}的第一课',
+  'journey.first.note': '第一个印章会在你第一次从日记出发拜访时得到。',
   'journey.voice.add': '添加语音留言',
   'journey.voice.help': '可选。把你的句子读出来。录音只保存在这台设备和你自己的备份里；不会被评分，也不会发送到任何地方。',
   'journey.voice.record': '录音',

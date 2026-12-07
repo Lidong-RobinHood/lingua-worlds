@@ -59,6 +59,8 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.realLife.checked': 'Geprüft am {date} – Öffnungszeiten können sich ändern, prüfe sie vor deinem Besuch.',
   'journey.stamp.note': 'Der Stempel hält den Besuch fest. Was du wirklich beherrschst, wird später in anderen Einheiten geprüft und ehrlich unter „Ich“ gezeigt.',
   'journey.stamp.close': 'Tagebuch schließen',
+  'journey.first.title': 'Deine erste Lektion in {city}',
+  'journey.first.note': 'Den ersten Stempel gibt es beim ersten Besuch vom Tagebuch aus.',
   'journey.voice.add': 'Sprachnotiz hinzufügen',
   'journey.voice.help': 'Freiwillig. Lies deinen Satz laut vor. Die Aufnahme bleibt auf diesem Gerät und in deinen eigenen Sicherungen; sie wird nie bewertet und nie irgendwohin gesendet.',
   'journey.voice.record': 'Aufnehmen',

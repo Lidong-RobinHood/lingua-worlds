@@ -169,6 +169,39 @@ test('path map (ES): honest node states, nothing locked; a node opens its sheet 
   await page.getByTestId('floor-opener').waitFor(); // a normal mixed session (floor intact)
 });
 
+// learner check S3: the first lesson wears the journey frame (today's place), and its finish is the journey's calm end —
+// no confetti, no mascot, no stamp yet (ADR-0056 P1); a reload on that finish keeps the remaining onboarding steps.
+test('first lesson: journey frame and a calm finish; a reload on the finish keeps the onboarding steps (ES)', async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Let’s start' }).click();
+  await page.getByTestId('pack-es').locator('button.choice').click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
+  await page.getByRole('button', { name: /Start my first lesson/ }).click();
+  await page.getByTestId('floor-opener').waitFor();
+  await expect(page.getByTestId('lesson').getByTestId('window-view')).toBeVisible();
+  await expect(page.getByTestId('lesson-place')).toContainText('Mercado Central');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await runSession(page, 'es');
+  const fin = page.getByTestId('session-finish');
+  await expect(fin.getByTestId('first-win')).toContainText('first lesson');
+  await expect(page.locator('.confetti')).toHaveCount(0);
+  await expect(fin.locator('.mascot-slot, [data-testid="mascot"]')).toHaveCount(0);
+  await expect(fin.getByTestId('stamp')).toHaveCount(0);
+  await expect(fin.getByTestId('finish-done')).toBeInViewport(); // docked: on the first screen
+  await axeBoth(page);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/first-lesson-finish.png` });
+  await page.reload();
+  // still in the welcome: the finish (or straight the next question), never the Journal with the questions skipped
+  await expect(page.getByTestId('session-finish').or(page.getByRole('heading', { name: 'Daily goal' }))).toBeVisible();
+  await expect(page.getByTestId('journal')).toHaveCount(0);
+  if (await page.getByTestId('session-finish').isVisible()) await page.getByRole('button', { name: 'Done' }).click();
+  await page.getByRole('heading', { name: 'Daily goal' }).waitFor();
+  const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as { completed: boolean }[];
+  expect(sessions.filter((x) => x.completed)).toHaveLength(1); // the reload did not start a second lesson
+});
+
 test('daily goal ring: self-chosen minutes from the Journal sheet', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   const ring = page.getByTestId('goal-ring');

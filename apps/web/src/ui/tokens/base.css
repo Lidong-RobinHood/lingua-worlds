@@ -252,18 +252,14 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .fb-action { flex: none; padding-top: var(--s-3); }
 @keyframes lw-pop { 0% { transform: scale(0.3); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
 
-/* ---------- finish screen + confetti (CSS only; off for reduced motion, calm and focus) ---------- */
+/* ---------- finish screen ---------- */
 .finish { text-align: center; padding-top: var(--s-6); }
 .finish .mascot-slot { margin: 0 auto; }
 .finish-goal { justify-content: center; margin-bottom: var(--s-5); }
 .finish-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); margin: var(--s-5) 0; }
 .stat { border-radius: var(--r-card); border: var(--bw-chunky) solid var(--c-line); background: var(--c-surface); padding: var(--s-3); box-shadow: 0 3px 0 var(--c-line-edge); animation: lw-pop var(--d-slow) var(--ease-spring) both; }
 .stat strong { display: block; font-size: var(--t-xl); font-weight: var(--fw-black); }
-.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: var(--z-toast); }
-.confetti i { position: absolute; top: -16px; width: 10px; height: 14px; border-radius: 3px; background: var(--c, var(--c-accent)); opacity: 0; animation: lw-confetti 2.2s var(--ease-world) forwards; }
-@keyframes lw-confetti { 0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); } 100% { opacity: 0; transform: translate3d(var(--dx, 0), 105vh, 0) rotate(var(--rot, 540deg)); } }
-:root[data-motion='reduced'] .confetti, :root[data-calm='on'] .confetti, :root[data-focus='on'] .confetti, .calm .confetti { display: none; }
-@media (prefers-reduced-motion: reduce) { .confetti { display: none; } .skeleton { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 /* ADR-0048: reduced motion = no entrance pops or staggers (a delayed 0-ms animation would otherwise hold its "from" frame) */
 @media (prefers-reduced-motion: reduce) { .stat, .screen, .step-done, .choice-check, .finish-goal, .fb-panel { animation: none !important; } }
 :root[data-motion='reduced'] :is(.stat, .screen, .step-done, .choice-check, .finish-goal, .fb-panel) { animation: none !important; }

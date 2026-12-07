@@ -70,16 +70,3 @@ export function FeedbackPanel({ tone, title, children, action }: { tone: 'ok' | 
   );
 }
 
-const COLOURS = ['var(--c-primary)', 'var(--c-accent)', 'var(--c-ornament-2)', 'var(--c-ok)', 'var(--c-ornament)'];
-/** Gentle CSS confetti (decorative; hidden for reduced motion, calm and focus mode in base.css). Deterministic layout. */
-export function Confetti({ pieces = 28 }: { pieces?: number }) {
-  return (
-    <div className="confetti" aria-hidden="true" data-testid="confetti">
-      {Array.from({ length: pieces }, (_, k) => {
-        const x = (k * 37) % 100;
-        const style = { left: `${x}%`, animationDelay: `${(k % 7) * 90}ms`, ['--c' as string]: COLOURS[k % COLOURS.length], ['--dx' as string]: `${((k * 53) % 120) - 60}px`, ['--rot' as string]: `${360 + ((k * 97) % 360)}deg` };
-        return <i key={k} style={style} />;
-      })}
-    </div>
-  );
-}

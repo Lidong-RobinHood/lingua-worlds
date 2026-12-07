@@ -92,7 +92,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** opening scenes the lesson this one continues already showed (and, once planned, this lesson's own) */
   const seenScenes = useRef<string[]>([]);
   const guardLeave = nav.guardLeave;
-  const guarded = id !== 'new' && phase !== 'end' && phase !== 'empty';
+  /** learner check S3: a reload on the first lesson's finish — the lesson is done, the welcome goes on */
+  const [firstDone, setFirstDone] = useState(false);
+  const guarded = id !== 'new' && phase !== 'end' && phase !== 'empty' && !firstDone;
   useEffect(() => {
     if (!guarded || !guardLeave) return;
     guardLeave((to) => {
@@ -102,6 +104,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     });
     return () => guardLeave(undefined);
   }, [guarded, guardLeave]);
+  useEffect(() => {
+    if (firstDone) nav.go('/onboarding/goal', { replace: true });
+  }, [firstDone, nav]);
 
   useEffect(() => {
     if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}${query.place ? `&place=${encodeURIComponent(query.place)}` : ''}`, { replace: true });
@@ -130,6 +135,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     let live = true;
     const soundOff = query.sound === 'off';
     void (async () => {
+      // learner check S3: a reload on the first lesson's finish must not start another lesson nor skip the welcome's
+      // remaining questions — a first lesson already done goes on to them
+      if (query.first === '1' && id !== 'new' && (await s.repos.core.listSessions(profile.id, 20)).some((r) => r.id === id && r.completed)) {
+        if (live) setFirstDone(true);
+        return;
+      }
       // ADR-0059: the task cues for the cards
       void entry.pack.cues?.load().then((c) => live && setCues(c), () => undefined);
       // "Continue where you left off": the opener stays (floor) but does not replay the scene already met
@@ -384,8 +395,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** "Not quite": the pack's own word (TL, a touch of immersion) with the app-language words beside it */
   const almost = `${pack.manifest.copy.almost} · ${t('session.almost')}`;
 
-  // ADR-0056 phase 3: a session at a place is shown inside the window-view frame (not the very first lesson of onboarding)
-  const placeId = query.first !== '1' ? query.place : undefined;
+  // ADR-0056 phase 3: a session at a place is shown inside the window-view frame. Learner check S3: the very first lesson
+  // of the welcome too, at today's place (the first place) — it wears the frame but writes no stamp (P1, amended)
+  const firstPlace = query.first === '1' && jny.lang === lang && jny.journey ? todayPlace(jny.journey.places, [], s.clock.localDayKey(s.clock.now()))?.place.id : undefined;
+  const placeId = query.first !== '1' ? query.place : firstPlace;
   const at = placeId && jny.lang === lang ? jny.journey?.places.find((p) => p.id === placeId) : undefined;
   const readers = helpLangs(profile);
   const frame: LessonFrame | undefined = at && {
@@ -421,6 +434,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         onMore={oneMore}
         onDone={onDone}
         {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
+        {...(at ? { place: { scene: at.scene, nameTl: at.name.text, tlLang: pack.manifest.bcp47, city: glossOf(at.city, readers) } } : {})}
       />
     );
     if (!place) return classic;
