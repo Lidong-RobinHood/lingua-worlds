@@ -144,7 +144,7 @@
   background: linear-gradient(transparent, var(--c-bg) 14px); }
 
 /* ---------- 7. stamp moment ---------- */
-.j-moment { display: grid; gap: var(--s-4); padding-top: var(--s-5); }
+.j-moment { display: grid; gap: var(--s-4); padding-top: var(--s-5); padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 .j-moment h1 { font: 900 clamp(1.75rem, 8vw, 2.25rem)/1.02 var(--font-display); font-stretch: condensed; text-transform: uppercase; margin: 0; overflow-wrap: anywhere; }
 .j-card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); padding: var(--s-4); display: grid; gap: var(--s-3); }
 .j-card-top { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3); align-items: center; }

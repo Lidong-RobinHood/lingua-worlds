@@ -306,6 +306,42 @@ test('a session started from the Trip tab wears the frame and ends on the stamp 
   await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
 });
 
+// learner check S2-6: "Close the journal" was never on the first screen of the stamp moment (it sat under the real-life
+// card). It is docked at the bottom edge: on screen and not covered at 412 × 839 and 412 × 500 without scrolling, and
+// the last item of the page ("Walk on") is not hidden under the dock when scrolled to the end.
+test('stamp moment: "Close the journal" is on the first screen at 839 and 500 px', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 412, height: 839 });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await openJourney(page);
+  await page.getByTestId('journal').waitFor();
+  await page.goto('./#/session/new?lang=es&minutes=2&context=home');
+  await runSession(page, 'es');
+  await expect(page.getByTestId('stamp-moment')).toBeVisible();
+  const close = page.getByTestId('stamp-close');
+  const clear = () =>
+    close.evaluate((node) => {
+      const r = node.getBoundingClientRect();
+      const win = node.ownerDocument.defaultView!;
+      const hit = node.ownerDocument.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { scrolled: win.scrollY > 1, inView: r.top >= 0 && r.bottom <= win.innerHeight + 0.5, hit: !!hit && (hit === node || node.contains(hit)) };
+    });
+  for (const height of [839, 500]) {
+    await page.setViewportSize({ width: 412, height });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(clear, { message: `Close the journal at ${height} px` }).toEqual({ scrolled: false, inView: true, hit: true });
+    if (SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/stamp-first-screen-${height}.png` });
+    // the end of the page: the last button clears the dock
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const walk = page.getByTestId('stamp-walk');
+    const w = (await walk.boundingBox())!;
+    const d = (await close.boundingBox())!;
+    expect(w.y + w.height).toBeLessThanOrEqual(d.y - 4);
+  }
+  await close.click();
+  await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
+});
+
 // ADR-0056 phase 3: no flash of other colours — the blocking pre-paint script puts the last journey palette on the
 // page before any app code runs (here the app's scripts are held back, so only that script has run).
 test.describe('before first paint', () => {

@@ -110,9 +110,12 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
       <p className="j-quiet" data-testid="stamp-note">
         {tj('journey.stamp.note')}
       </p>
-      <button type="button" className="j-cta" data-testid="stamp-close" autoFocus onClick={onDone}>
-        {tj('journey.stamp.close')}
-      </button>
+      {/* learner check S2-6: the main action is docked at the bottom edge, so it is on the first screen at any height */}
+      <div className="j-dock">
+        <button type="button" className="j-cta" data-testid="stamp-close" autoFocus onClick={onDone}>
+          {tj('journey.stamp.close')}
+        </button>
+      </div>
       <button type="button" className="j-cta quiet" data-testid="stamp-walk" onClick={onMore}>
         {tj('journey.walk')}
         <small>{tj('journey.walkSub')}</small>
