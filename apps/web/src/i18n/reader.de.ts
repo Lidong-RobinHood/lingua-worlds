@@ -123,4 +123,9 @@ export const readerDe: Record<ReaderKey, string> = {
   'shadow.intro': 'Hör zu und sprich mit dem Vorbild mit oder direkt danach. Vergleiche dich mit dem Vorbild. Deine Aufnahme bleibt auf diesem Gerät und wird nicht gespeichert.',
   'shadow.model': 'Vorbild',
   'shadow.slow': 'Langsam',
+  'corner.kiosk.title': 'Aus der Ecke',
+  'corner.kiosk.article': 'Leicht zu lesen',
+  'corner.kiosk.media': 'Schau-Tipp',
+  'corner.kiosk.read': 'Lesen',
+  'corner.kiosk.more': 'Mehr in der Ecke',
 };
