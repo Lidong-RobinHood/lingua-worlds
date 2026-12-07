@@ -5,7 +5,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
 import type { OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
-import { FeedbackPanel, LessonShell } from './Lesson';
+import { FeedbackPanel, LessonShell, type LessonFrame } from './Lesson';
 import { SessionFinish } from './SessionFinish';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -30,6 +30,9 @@ import { IntroCard } from './IntroCard';
 import { RESUME_KEY, resumeFor, resumePoint, type ResumePoint } from './resume';
 import { SayIt } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
+import { useJourney } from '../journey/context';
+import { WindowView } from '../../ui/components/journey/Scene';
+import { glossOf } from '../../ui/components/journey/vars';
 
 // ADR-0056: the stamp moment replaces the finish screen for a session at a place in the Journey shell (own chunk)
 const StampMoment = lazy(() => import('../journey/StampMoment'));
@@ -45,11 +48,12 @@ const situationOf = (x: DeepItem): string | undefined => stepOf(x)?.task.situati
 
 export function SessionRunner({ id, query }: { id: string; query: Record<string, string> }) {
   const s = useServices();
-  const { t } = useI18n();
+  const { t, lang: uiLang } = useI18n();
   const nav = useNav();
   const { profile, langs } = useProfile();
   const lang = query.lang ?? '';
   const entry = usePack(lang);
+  const jny = useJourney();
   const pl = langs.find((l) => l.lang === lang);
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
@@ -359,7 +363,17 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const progress = prog.total ? t('session.progress', { i: prog.at, n: prog.total }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
-  const shell = { i: prog.done, n: prog.total, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
+  // ADR-0056 phase 3: a session at a place is shown inside the window-view frame (not the very first lesson of onboarding)
+  const placeId = query.first !== '1' ? query.place : undefined;
+  const at = placeId && jny.lang === lang ? jny.journey?.places.find((p) => p.id === placeId) : undefined;
+  const readers = [uiLang, ...profile.supportLangs];
+  const frame: LessonFrame | undefined = at && {
+    title: at.name.text,
+    titleLang: pack.manifest.bcp47,
+    sub: `${glossOf(at.name, readers)} · ${glossOf(at.city, readers)}`,
+    window: <WindowView strip scene={at.scene} label={jny.tj('journey.window', { place: glossOf(at.name, readers) })} />,
+  };
+  const shell = { i: prog.done, n: prog.total, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet, ...(frame ? { frame } : {}) };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>

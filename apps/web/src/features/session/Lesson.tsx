@@ -2,17 +2,35 @@
 // card, and the feedback panel that slides up from the bottom. "Not quite" is amber, never red (golden rule 11).
 // The main button of every lesson screen stays on screen: sticky above the keyboard while asking (`.answer-dock`,
 // `.bottom`), pinned under the scrolling content in the feedback panel.
+// ADR-0056 phase 3: a session at a place wears the journey frame — the place's name in the top bar (target language
+// first), the progress as a thin rail under it, and the place seen from the train window as a strip above the card.
+// The strip steps aside while the keyboard is open and on a short screen, so the question and the main button keep
+// their room.
 import type { ReactNode } from 'react';
 import { Icon } from '../../ui/components/Icon';
 
-export function LessonShell({ i, n, label, closeLabel, onClose, children, overlay }: { i: number; n: number; label: string; closeLabel: string; onClose(): void; children: ReactNode; overlay?: ReactNode }) {
+/** Where the session happens (journey frame): the place's own name, a quiet second line and the window strip. */
+export interface LessonFrame {
+  title: string;
+  titleLang: string;
+  sub: string;
+  window: ReactNode;
+}
+
+export function LessonShell({ i, n, label, closeLabel, onClose, children, overlay, frame }: { i: number; n: number; label: string; closeLabel: string; onClose(): void; children: ReactNode; overlay?: ReactNode; frame?: LessonFrame }) {
   const pct = n > 0 ? Math.round((Math.min(i, n) / n) * 100) : 0;
   return (
-    <main className="lesson" data-testid="lesson">
+    <main className={`lesson${frame ? ' in-frame' : ''}`} data-testid="lesson">
       <div className="lesson-top">
         <button type="button" className="iconbtn" aria-label={closeLabel} onClick={onClose}>
           <Icon name="close" />
         </button>
+        {frame && (
+          <p className="lesson-where" data-testid="lesson-place">
+            <b lang={frame.titleLang}>{frame.title}</b>
+            <span>{frame.sub}</span>
+          </p>
+        )}
         <div className="pbar" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={n} aria-valuenow={Math.min(i, n)} data-testid="lesson-progress">
           <span className="pbar-fill" style={{ width: `${pct}%` }} />
         </div>
@@ -21,6 +39,7 @@ export function LessonShell({ i, n, label, closeLabel, onClose, children, overla
         </span>
       </div>
       <h1 className="sr-only">{label}</h1>
+      {frame && <div className="lesson-window">{frame.window}</div>}
       <div className="lesson-body stack">{children}</div>
       {overlay}
     </main>
