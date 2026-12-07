@@ -39,7 +39,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await expect(page.getByTestId('culture-note')).toBeVisible();
   await page.getByRole('button', { name: 'Show translation' }).click();
   await expect(page.getByTestId('reader-gloss')).toHaveAttribute('lang', 'en');
-  await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+  await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
   await axe(page);
 
   // an example sentence with a pack unit: the lookup shows the unit's own gloss; keep it

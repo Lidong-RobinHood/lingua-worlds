@@ -78,7 +78,7 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
         if (between < 3) {
           // the re-test never goes past the natural/culture tail (§9.4): then the natural moment comes next
           await typeAnswer(page, await correctAnswer(page, 'es'));
-          await page.getByRole('button', { name: 'Check · sure' }).click();
+          await page.getByRole('button', { name: 'Check', exact: true }).click();
           await page.getByRole('button', { name: 'Next', exact: true }).click();
           await page.getByTestId('floor-natural').waitFor({ timeout: 5000 });
           clipped = true;
@@ -89,13 +89,13 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
         // items between the save and the re-test: answered right so no new re-asks are inserted
         between++;
         await typeAnswer(page, await correctAnswer(page, 'es'));
-        await page.getByRole('button', { name: 'Check · sure' }).click();
+        await page.getByRole('button', { name: 'Check', exact: true }).click();
         await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
         continue;
       }
       target ??= unit;
       await typeAnswer(page, 'zzz');
-      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
       if (!rescued && (await page.getByTestId('rescue').isVisible())) {
         target = unit;
@@ -135,7 +135,7 @@ test('E19 (M2a): owner profile → "Check my level" → JA answered correctly an
     const card = page.getByTestId('placement');
     const ctx = await card.getAttribute('data-context');
     await page.getByLabel('Your answer').fill(await correctAnswer(page, 'ja', 'placement'));
-    await page.getByRole('button', { name: 'Check · sure' }).click();
+    await page.getByRole('button', { name: 'Check', exact: true }).click();
     await page.waitForFunction((c) => document.querySelector('[data-testid="placement"]')?.getAttribute('data-context') !== c || !!document.querySelector('[data-testid="placement-result"]'), ctx);
   }
   await page.getByTestId('placement-result').waitFor();

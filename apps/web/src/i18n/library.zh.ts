@@ -61,7 +61,7 @@ export const libraryZh: Record<LibraryKey, string> = {
   'library.register.casual': '随意',
   'library.register.slang': '俚语',
   'library.register.vulgar': '粗俗',
-  'library.unreviewed': 'AI 起草，尚未审核',
+  'library.unreviewed': 'AI 撰写 · 尚未审核',
   'library.howTitle': '我们如何记录',
   'library.how1': '间隔重复：每一项大约会在你开始遗忘时再出现。时间由 FSRS 计算，这是一个基于真实复习数据的公开记忆模型。',
   'library.how2': '你的回答决定时间：对不对、你有多确定、用了多长时间、是否用了提示。可检查的题目从不需要你自己打分。',

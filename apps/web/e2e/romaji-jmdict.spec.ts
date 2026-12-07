@@ -33,7 +33,7 @@ test('ja: JMdict senses, kanji notes and the Show romaji setting (sheet and a li
   await expect(sheet.getByTestId('word-dict').first()).toContainText('village');
   await expect(sheet.getByTestId('word-dict-pos').first()).toContainText(/noun/i);
   await expect(sheet.getByTestId('lookup-source')).toContainText([CREDIT]);
-  await expect(sheet.getByTestId('lookup-source')).not.toContainText([/AI-drafted/]);
+  await expect(sheet.getByTestId('lookup-source')).not.toContainText([/Written by AI/]);
   await expect(sheet.getByTestId('word-chars')).toContainText('village');
   await expect(sheet.getByTestId('word-chars')).toContainText('7 strokes');
   await expect(sheet.getByTestId('word-chars')).toContainText('Kun reading (Japanese): むら');

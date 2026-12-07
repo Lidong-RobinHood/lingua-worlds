@@ -1,0 +1,282 @@
+// ADR-0058 clear task cards: one app language for everything that is not the target language (de, then en), the
+// "Complete the sentence" help ladder (blank → "Show the pattern" (a hint) → "Choose from pieces" (ADR-0047, Hard at
+// weight 0.5)) with "I don't know" kept, and the notice card tapping whole tokens with a plain-meaning instruction.
+// Evidence is read back from the event log. ja (build-time tokens) and the ES proof (golden rule 2). axe light + dark.
+// SHOTS=1 also saves the reworked cards to docs/screenshots/tasks/.
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { correctAnswer, dump, onboard, pickPlace } from './helpers';
+
+type Ev = { kind: string; unitId: string; ts: number; taskFormat?: string; rating?: number; evidenceWeight: number; masteryEligible: boolean; hintsUsed?: number };
+
+const shot = async (page: Page, name: string) => {
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/tasks'}/${name}.png` });
+};
+
+async function axe(page: Page) {
+  await page.mouse.move(0, 0); // no hover state left on the button that slid under the last tap
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    // let colour transitions settle (a half-faded button reads as a contrast miss)
+    await page.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished.catch(() => undefined))));
+    await page.waitForTimeout(400);
+    const r = await new AxeBuilder({ page }).analyze();
+    expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${colorScheme} ${v.id}: ${v.help} ${v.nodes.map((n) => n.html + ' ' + n.failureSummary).join(' / ').slice(0, 600)}`)).toEqual([]);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+}
+
+const lastEvent = async (page: Page, lang: string, kind: string) => {
+  const ev = (await dump(page, `lingua-worlds:lang-${lang}`, 'reviewLog')) as Ev[];
+  return ev.filter((e) => e.kind === kind).sort((a, b) => b.ts - a.ts)[0];
+};
+
+/** UI words of the current app language that these walks press. */
+const WORDS = {
+  en: { cont: ['Continue', 'Got it', 'Next'], check: 'Check', dontKnow: "I don't know" },
+  de: { cont: ['Weiter', 'Verstanden', 'Alles klar'], check: 'Prüfen', dontKnow: 'Weiß ich nicht' },
+} as const;
+
+async function tapNotice(page: Page) {
+  const notice = page.getByTestId('notice');
+  const [a, b] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
+  const segs = notice.locator('button.seg');
+  const n = await segs.count();
+  for (let k = 0; k < n; k++) {
+    const st = Number(await segs.nth(k).getAttribute('data-start'));
+    if (st >= a! && st < b!) {
+      await segs.nth(k).click();
+      return;
+    }
+  }
+  if (n) await segs.first().click();
+}
+
+/** Walks the session until `want` holds: floor cards continue, intros are read, other pretests are "I don't know",
+ * notices are tapped, other recalls answered right and sure. */
+async function walkUntil(page: Page, lang: string, ui: keyof typeof WORDS, want: () => Promise<boolean>): Promise<void> {
+  const w = WORDS[ui];
+  for (let guard = 0; guard < 200; guard++) {
+    if (await want()) return;
+    if (await page.getByRole('heading', { name: /Nice work|Gut gemacht/ }).isVisible()) throw new Error('session ended first');
+    if (await page.getByTestId('stamp-moment').isVisible()) throw new Error('session ended first');
+    if (await page.getByTestId('pretest').isVisible()) {
+      await page.getByTestId('pretest').getByTestId('dont-know').click();
+      await page.getByTestId('pretest').waitFor({ state: 'detached' });
+      continue;
+    }
+    const notice = page.getByTestId('notice');
+    if ((await notice.isVisible()) && (await notice.locator('button.seg').count()) > 0) {
+      await tapNotice(page);
+      continue;
+    }
+    const echo = page.getByTestId('floor-echo');
+    if ((await echo.isVisible()) && (await echo.getByRole('button', { name: w.check, exact: true }).isVisible())) {
+      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await echo.getByRole('button', { name: w.check, exact: true }).click();
+      continue;
+    }
+    for (const id of ['recall', 'cleanrun']) {
+      const card = page.getByTestId(id);
+      if ((await card.isVisible()) && (await card.locator('#answer').isVisible())) {
+        await card.locator('#answer').fill(await correctAnswer(page, lang, id));
+        await card.getByRole('button', { name: w.check, exact: true }).click();
+        await page.getByTestId('feedback').waitFor();
+      }
+    }
+    let clicked = false;
+    for (const name of w.cont) {
+      const b = page.getByRole('button', { name, exact: true }).last();
+      if (await b.isVisible()) {
+        await b.click();
+        clicked = true;
+        break;
+      }
+    }
+    if (!clicked) await page.waitForTimeout(100);
+  }
+  throw new Error('card not reached');
+}
+
+/** walkUntil in English; when the (resumed) lesson ends first, one more mini-round brings the next new grammar point. */
+async function walkOrMore(page: Page, want: () => Promise<boolean>): Promise<void> {
+  for (let round = 0; ; round++) {
+    try {
+      return await walkUntil(page, 'ja', 'en', want);
+    } catch (e) {
+      if (round >= 2 || !String(e).includes('session ended first')) throw e;
+      await page.getByRole('button', { name: 'One more mini-round?' }).click();
+    }
+  }
+}
+
+/** Taps the bank's pieces in an order that spells `answer` (spaces ignored). */
+async function buildWithPieces(page: Page, card: string, answer: string): Promise<void> {
+  const bank = page.getByTestId(card).getByTestId('pieces-bank');
+  const labels = await bank.getByRole('button').allTextContents();
+  const strip = (s: string) => s.replace(/\s+/g, '');
+  const solve = (rest: string, used: number[]): number[] | undefined => {
+    if (!rest) return used;
+    for (let k = 0; k < labels.length; k++) {
+      if (used.includes(k)) continue;
+      const p = strip(labels[k]!);
+      if (p && rest.startsWith(p)) {
+        const r = solve(rest.slice(p.length), [...used, k]);
+        if (r) return r;
+      }
+    }
+    return undefined;
+  };
+  const order = solve(strip(answer), []);
+  if (!order) throw new Error(`cannot build "${answer}" from ${JSON.stringify(labels)}`);
+  for (const k of order) await bank.getByRole('button', { name: labels[k]!, exact: true }).first().click();
+}
+
+async function start(page: Page, lang: string, minutes = '15 min') {
+  await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
+  await pickPlace(page, 'desk');
+  await page.getByRole('button', { name: minutes, exact: true }).click();
+  await page.getByRole('button', { name: /Start/ }).click();
+}
+
+async function setAppLanguage(page: Page, label: string, name: string) {
+  // a fresh load: an in-app route change mid-session would ask to take a break first
+  await page.goto('about:blank');
+  await page.goto('./#/settings');
+  await page.getByRole('group', { name: label }).getByRole('button', { name, exact: true }).click();
+}
+
+test('ja, app language de → en: every non-target string follows the app language; notice taps whole tokens; the pattern line', async ({ page }) => {
+  test.setTimeout(240_000);
+  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }] });
+  await pickPlace(page, 'desk');
+  await setAppLanguage(page, 'App language', 'Deutsch');
+  await expect(page.getByTestId('ui-lang-help')).toBeVisible();
+  const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { uiLang: string; supportLangs?: string[] }[];
+  expect(profile!.uiLang).toBe('de');
+  expect(profile!.supportLangs).toBeUndefined();
+  await page.goto('./');
+  await page.getByRole('button', { name: '15 Min.', exact: true }).click();
+  await page.getByRole('button', { name: /Start/ }).click();
+
+  // the opening scene: German title and help line
+  await page.getByTestId('floor-opener').waitFor();
+  await expect(page.getByTestId('floor-opener').locator('.badge')).toHaveText('Hör dir eine Szene an');
+  await expect(page.getByTestId('floor-opener').locator('.task-help')).toHaveText(/^Erst hören, dann mitlesen/);
+
+  // guess first: blank, German instruction, "Prüfen", "Prüfen – ich bin unsicher", "Muster zeigen", "Weiß ich nicht"
+  const pre = page.getByTestId('pretest');
+  await walkUntil(page, 'ja', 'de', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()));
+  await expect(pre.getByTestId('task-title')).toHaveText('Ergänze den Satz');
+  await expect(pre.getByTestId('task-help')).toHaveText(/^Tippe den fehlenden Teil ein/);
+  await expect(pre.locator('#answer')).toBeVisible();
+  await expect(pre.getByRole('button', { name: 'Prüfen', exact: true })).toBeVisible();
+  await expect(pre.getByRole('button', { name: 'Prüfen – ich bin unsicher', exact: true })).toBeVisible();
+  await expect(pre.getByRole('button', { name: 'Weiß ich nicht', exact: true })).toBeVisible();
+  await expect(pre.getByTestId('pattern-line')).toHaveCount(0);
+  await pre.getByRole('button', { name: 'Muster zeigen' }).click();
+  const line = pre.getByTestId('pattern-line');
+  await expect(line).toContainText('Nutze das Muster');
+  await expect(line.locator('[lang="ja-JP"], [lang="ja"]').first()).toBeVisible();
+  await expect(line.locator('[lang="de"]')).toBeVisible();
+  // no English left on the card (target-language parts carry their own lang)
+  const ownText = await pre.evaluate((el) => {
+    const out: string[] = [];
+    const walk = (n: Node, tl: boolean) => {
+      if (n.nodeType === 3) {
+        if (!tl && n.textContent!.trim()) out.push(n.textContent!.trim());
+        return;
+      }
+      const e = n as HTMLElement;
+      if (e.classList?.contains('sr-only') || e.classList?.contains('keys-tip')) return;
+      const l = e.getAttribute?.('lang');
+      n.childNodes.forEach((c) => walk(c, tl || (!!l && !l.startsWith('de'))));
+    };
+    walk(el, false);
+    return out.join(' | ');
+  });
+  expect(ownText).not.toMatch(/\b(Check|Show|Complete|Type|pattern|sure|know)\b/);
+  await axe(page);
+  await shot(page, 'ja-fill-gap-de');
+  await pre.getByTestId('dont-know').click();
+  await pre.waitFor({ state: 'detached' });
+
+  // notice: German instruction, whole tokens (never one character of a longer word)
+  const notice = page.getByTestId('notice');
+  await walkUntil(page, 'ja', 'de', () => notice.isVisible());
+  await expect(notice.getByTestId('task-title')).toHaveText('Finde es im Satz');
+  await expect(notice.getByTestId('notice-prompt')).toContainText('Tippe auf die Wörter');
+  const segs = await notice.locator('button.seg').allTextContents();
+  const sentence = (await notice.getByTestId('notice-sentence').textContent())!.replace(/\s+/g, '');
+  expect(segs.length).toBeGreaterThan(1);
+  expect(segs.some((x) => [...x].length > 1)).toBe(true);
+  expect(segs.length).toBeLessThan([...sentence].length);
+  await axe(page);
+  await shot(page, 'ja-notice-de');
+
+  // switch the app language to English: the same cards speak English
+  await setAppLanguage(page, 'Sprache der App', 'English');
+  await page.goto('./');
+  await page.getByRole('button', { name: /Start|Continue/ }).first().click();
+  await walkOrMore(page, async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()));
+  await expect(pre.getByTestId('task-title')).toHaveText('Complete the sentence');
+  await expect(pre.getByRole('button', { name: 'Check', exact: true })).toBeVisible();
+  await expect(pre.getByRole('button', { name: "Check — I'm not sure", exact: true })).toBeVisible();
+  await pre.getByRole('button', { name: 'Show the pattern' }).click();
+  await expect(pre.getByTestId('pattern-line')).toContainText('Use the pattern');
+  await expect(pre.getByTestId('pattern-line').locator('[lang="en"]')).toBeVisible();
+  await shot(page, 'ja-fill-gap-en');
+  await pre.getByTestId('dont-know').click();
+  await pre.waitFor({ state: 'detached' });
+  const hasNotice = async () => (await notice.isVisible()) && (await notice.locator('button.seg').count()) > 0;
+  await walkOrMore(page, hasNotice);
+  await expect(notice.getByTestId('task-title')).toHaveText('Find it in the sentence');
+  await expect(notice.getByTestId('notice-prompt')).toContainText('Tap the words that');
+  await shot(page, 'ja-notice-en');
+});
+
+for (const lang of ['ja', 'es'] as const) {
+  test(`${lang}: the help ladder blank → pattern → pieces; evidence weights from the event log`, async ({ page }) => {
+    test.setTimeout(300_000);
+    await start(page, lang);
+
+    // 1) guess first: the ladder on the pretest card; a hinted / pieces guess is recorded as such (weight 0.3)
+    const pre = page.getByTestId('pretest');
+    await walkUntil(page, lang, 'en', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()) && (await pre.getByTestId('use-pieces').isVisible()));
+    await expect(pre.locator('#answer')).toBeVisible();
+    await pre.getByTestId('show-pattern').click();
+    await expect(pre.getByTestId('pattern-line')).toBeVisible();
+    await expect(pre.getByTestId('show-pattern')).toHaveCount(0);
+    await expect(pre.getByTestId('dont-know')).toBeVisible();
+    await pre.getByTestId('use-pieces').click();
+    await expect(pre.getByTestId('pieces')).toBeVisible();
+    await expect(pre.getByTestId('pattern-line')).toBeVisible();
+    await expect(pre.getByTestId('dont-know')).toBeVisible();
+    await axe(page);
+    const ans = await correctAnswer(page, lang, 'pretest');
+    await buildWithPieces(page, 'pretest', ans);
+    await pre.getByTestId('pieces-check').getByRole('button', { name: 'Check', exact: true }).click();
+    await expect.poll(async () => (await lastEvent(page, lang, 'pretest'))?.taskFormat).toBe('pieces');
+    expect(await lastEvent(page, lang, 'pretest')).toMatchObject({ hintsUsed: 1, evidenceWeight: 0.3, masteryEligible: false });
+
+    // 2) a recall card: the pattern is a hint → Hard (2), weight 1.0, not mastery-eligible
+    const recall = page.getByTestId('recall');
+    await walkUntil(page, lang, 'en', async () => (await recall.isVisible()) && (await recall.getByTestId('show-pattern').isVisible()));
+    await recall.getByTestId('show-pattern').click();
+    await expect(recall.getByTestId('pattern-line')).toBeVisible();
+    await recall.locator('#answer').fill(await correctAnswer(page, lang));
+    await recall.getByRole('button', { name: 'Check', exact: true }).click();
+    await page.getByTestId('feedback').waitFor();
+    expect(await lastEvent(page, lang, 'review')).toMatchObject({ hintsUsed: 1, rating: 2, evidenceWeight: 1, masteryEligible: false });
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+    // 3) a recall card with pieces: built from pieces → Hard (2), weight 0.5, never mastery-eligible
+    await walkUntil(page, lang, 'en', async () => (await recall.isVisible()) && (await recall.getByTestId('use-pieces').isVisible()));
+    await expect(recall.locator('#answer')).toBeVisible();
+    await recall.getByTestId('use-pieces').click();
+    await buildWithPieces(page, 'recall', await correctAnswer(page, lang));
+    await recall.getByTestId('pieces-check').getByRole('button', { name: 'Check', exact: true }).click();
+    await page.getByTestId('feedback').waitFor();
+    expect(await lastEvent(page, lang, 'review')).toMatchObject({ taskFormat: 'pieces', rating: 2, evidenceWeight: 0.5, masteryEligible: false });
+  });
+}

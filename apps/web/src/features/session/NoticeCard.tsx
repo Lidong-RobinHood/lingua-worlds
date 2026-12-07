@@ -1,16 +1,31 @@
-// ALGORITHMS §26.1 step 3 (F-14): tap the span that carries the given meaning, then hear the sentence.
-// Not multiple choice: no options are offered, any word (or character) can be tapped.
-import { useMemo, useRef, useState } from 'react';
-import { noticeHit, tapSegments } from '@lw/core';
-import type { ClipPlayer, LanguagePack, NoticeTask } from '@lw/core';
+// ALGORITHMS §26.1 step 3 (F-14): tap the words that carry the given meaning, then hear the sentence.
+// Not multiple choice: no options are offered, any word can be tapped. ADR-0058: the tap targets are whole words or
+// tokens (spaces, the pack's word splitter or its build-time tokens — never single characters of a longer word), and
+// the instruction names the meaning in plain words in the app language.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { noticeHit, noticeSegments, readerSegmentsOf } from '@lw/core';
+import type { ClipPlayer, LanguagePack, NoticeTask, PreToken, TaskCue } from '@lw/core';
 import { useI18n } from '../../state/i18n';
+import { useServices } from '../../state/services';
+import './tasks.css';
 
-export function NoticeCard({ task, pack, clips, now, onTapped, onDone }: { task: NoticeTask; pack: LanguagePack; clips: ClipPlayer; now: () => number; onTapped(hit: boolean, rtMs: number): void; onDone(): void }) {
+export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone }: { task: NoticeTask; pack: LanguagePack; clips: ClipPlayer; now: () => number; /** plain meaning (pack task cue) — else the task's own meaning */ cue?: TaskCue | undefined; onTapped(hit: boolean, rtMs: number): void; onDone(): void }) {
   const { t } = useI18n();
-  const segs = useMemo(() => tapSegments(task.text), [task.text]);
+  const s = useServices();
+  // a pack with build-time tokens taps whole tokens: wait for them (plain sentence meanwhile)
+  const [tokens, setTokens] = useState<Record<string, PreToken[]> | undefined | null>(pack.tokens ? null : undefined);
+  useEffect(() => {
+    if (!pack.tokens) return;
+    let live = true;
+    void s.reader.tokens(pack).then((x) => live && setTokens(x));
+    return () => {
+      live = false;
+    };
+  }, [s, pack]);
+  const segs = useMemo(() => (tokens === null ? [] : noticeSegments(task.text, task.span, readerSegmentsOf(pack, { id: task.contextId, text: task.text }, tokens))), [tokens, task.text, task.span, task.contextId, pack]);
   const [tapped, setTapped] = useState<number | undefined>();
   const shownAt = useRef(now());
-  const show = (s: string) => pack.text.typography.display(s);
+  const show = (x: string) => pack.text.typography.display(x);
   const lang = pack.manifest.lang;
   const tap = (k: number) => {
     if (tapped !== undefined) return;
@@ -31,7 +46,7 @@ export function NoticeCard({ task, pack, clips, now, onTapped, onDone }: { task:
           {show(sg.text)}
         </span>
       ) : (
-        <button key={k} type="button" className="seg seg-tap" data-start={sg.start} aria-pressed={tapped === k} onClick={() => tap(k)}>
+        <button key={k} type="button" className="seg seg-tap" data-start={sg.start} data-end={sg.end} aria-pressed={tapped === k} onClick={() => tap(k)}>
           {show(sg.text)}
         </button>
       ),
@@ -39,12 +54,15 @@ export function NoticeCard({ task, pack, clips, now, onTapped, onDone }: { task:
     pos = sg.end;
   });
   if (pos < task.text.length) parts.push(<span key="tail">{show(task.text.slice(pos))}</span>);
+  const meaning = cue ?? { meaning: task.meaning, meaningLang: task.meaningLang, kind: 'means' as const };
   return (
     <div className="stack" data-testid="notice" data-span={`${task.span[0]},${task.span[1]}`}>
-      <p>
-        {t('notice.prompt')} <strong lang={task.meaningLang}>{task.meaning}</strong>
+      <p className="task-label" data-testid="task-title">{t('notice.title')}</p>
+      <p className="task-help" data-testid="notice-prompt">
+        {meaning.kind === 'means' ? t('notice.promptMeans') : t('notice.promptShows')}{' '}
+        <strong lang={meaning.meaningLang}>{meaning.kind === 'means' ? t('session.quoted', { m: meaning.meaning }) : meaning.meaning}</strong>
       </p>
-      <p className="tl" lang={pack.manifest.bcp47}>
+      <p className="tl" lang={pack.manifest.bcp47} data-testid="notice-sentence">
         {parts}
       </p>
       {done && (

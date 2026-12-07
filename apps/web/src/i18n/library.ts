@@ -60,7 +60,7 @@ export const libraryEn = {
   'library.register.casual': 'Casual',
   'library.register.slang': 'Slang',
   'library.register.vulgar': 'Vulgar',
-  'library.unreviewed': 'AI-drafted, not yet reviewed',
+  'library.unreviewed': 'Written by AI · not yet checked',
   'library.howTitle': 'How we track this',
   'library.how1': 'Spaced repetition: each item comes back around the time you would start to forget it. The timing comes from FSRS, a published memory model built from real review data.',
   'library.how2': 'Your answers set the timing: right or not, how sure you were, how long you took and whether you used a hint. You never grade yourself on checkable items.',

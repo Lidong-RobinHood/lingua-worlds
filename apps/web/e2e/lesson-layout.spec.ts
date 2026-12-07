@@ -74,7 +74,7 @@ test('after Check on a miss with a memory hook, Next is on screen and the panel 
     await toRecall(page);
     await ensureTyping(page);
     await page.getByLabel('Your answer').fill('zzz');
-    await page.getByRole('button', { name: 'Check · not sure' }).click();
+    await page.getByRole('button', { name: "Check — I'm not sure" }).click();
     const fb = page.getByTestId('feedback');
     await fb.waitFor();
     if (await page.getByTestId('rescue').isVisible()) await page.getByRole('button', { name: 'Not now' }).click();
@@ -103,9 +103,10 @@ test('with word pieces, Check is on screen', async ({ page }) => {
   await start(page, '15 min');
   for (let guard = 0; guard < 14; guard++) {
     await toRecall(page);
-    await page.locator('#answer, [data-testid="pieces"]').first().waitFor();
-    if (await page.getByTestId('pieces').isVisible()) {
-      const check = page.getByTestId('pieces-check').getByRole('button', { name: 'Check · sure' });
+    await page.locator('#answer').waitFor();
+    if (await page.getByTestId('use-pieces').isVisible()) {
+      await page.getByTestId('use-pieces').click();
+      const check = page.getByTestId('pieces-check').getByRole('button', { name: 'Check', exact: true });
       await onScreen(page, check, 'Check with pieces');
       // also after a few pieces are placed
       await page.getByTestId('pieces-bank').getByRole('button').first().click();
@@ -117,7 +118,7 @@ test('with word pieces, Check is on screen', async ({ page }) => {
       return;
     }
     await page.getByLabel('Your answer').fill(await correctAnswer(page, LANG));
-    await page.getByRole('button', { name: 'Check · sure' }).click();
+    await page.getByRole('button', { name: 'Check', exact: true }).click();
     await page.getByTestId('feedback').waitFor();
     await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
@@ -131,7 +132,7 @@ test('viewport height 500 (keyboard open): question, answer field and Check stay
   await toRecall(page);
   await ensureTyping(page);
   const question = page.getByTestId('recall').locator('.prompt-card');
-  const check = page.getByRole('button', { name: 'Check · sure' });
+  const check = page.getByRole('button', { name: 'Check', exact: true });
   await page.getByLabel('Your answer').fill('zzz');
   await onScreen(page, question, 'question');
   await onScreen(page, page.locator('#answer'), 'answer field');

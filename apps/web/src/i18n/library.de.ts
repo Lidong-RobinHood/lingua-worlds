@@ -61,7 +61,7 @@ export const libraryDe: Record<LibraryKey, string> = {
   'library.register.casual': 'Locker',
   'library.register.slang': 'Slang',
   'library.register.vulgar': 'Vulgär',
-  'library.unreviewed': 'KI-Entwurf, noch nicht geprüft',
+  'library.unreviewed': 'Von KI geschrieben · noch nicht geprüft',
   'library.howTitle': 'So verfolgen wir das',
   'library.how1': 'Verteiltes Wiederholen: Jeder Eintrag kommt ungefähr dann zurück, wenn du ihn zu vergessen beginnst. Den Zeitpunkt berechnet FSRS, ein veröffentlichtes Gedächtnismodell aus echten Wiederholungsdaten.',
   'library.how2': 'Deine Antworten bestimmen den Zeitpunkt: richtig oder nicht, wie sicher du warst, wie lange du gebraucht hast und ob du einen Hinweis genutzt hast. Prüfbare Aufgaben bewertest du nie selbst.',
