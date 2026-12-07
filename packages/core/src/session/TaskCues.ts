@@ -8,6 +8,14 @@
 export interface PackTaskCue {
   p: string;
   m: Record<string, string>;
+  /**
+   * Learner check S2-4: a unit that teaches several forms ("~わけがない / ~はずがない") lists each with the `keys` that
+   * find it in a context's answer (the first key is the form's own spelling in a swap) and, if it differs, its own
+   * meaning `m`. The first entry is the main pattern `p`.
+   */
+  forms?: { p: string; keys: string[]; m?: Record<string, string> }[];
+  /** the unit treats its forms as interchangeable in the same slot: the checker accepts either (pack data, ADR-0059) */
+  same?: true;
 }
 
 /**
@@ -42,9 +50,41 @@ export function plainGloss(gloss: string): string {
     .trim();
 }
 
-/** The cue of a unit in the given help languages (the app language first); undefined when nothing has text. */
-export function taskCueFor(i: { unitId: string; glosses?: Readonly<Record<string, string>> | undefined; cues?: PackTaskCues | undefined; langs: readonly string[] }): TaskCue | undefined {
-  const cue = i.cues?.items[i.unitId];
+/** The form of a multi-form cue whose key occurs in `answer` (the longest matching key wins); undefined when none. */
+export function cueForm(cue: PackTaskCue | undefined, answer: string | undefined): { p: string; keys: string[]; m?: Record<string, string> } | undefined {
+  return bestKey(cue, answer)?.form;
+}
+
+function bestKey(cue: PackTaskCue | undefined, answer: string | undefined): { form: NonNullable<PackTaskCue['forms']>[number]; key: string } | undefined {
+  if (!cue?.forms || !answer) return undefined;
+  let best: { form: NonNullable<PackTaskCue['forms']>[number]; key: string } | undefined;
+  for (const form of cue.forms) for (const key of form.keys) if (key && answer.includes(key) && (!best || key.length > best.key.length)) best = { form, key };
+  return best;
+}
+
+/** The expected answers plus, for interchangeable forms (`same`), each answer with the other forms in the same slot. */
+export function equivalentAnswers(expected: readonly string[], cue: PackTaskCue | undefined): string[] {
+  const out = [...expected];
+  if (!cue?.same || !cue.forms) return out;
+  for (const e of expected) {
+    const hit = bestKey(cue, e);
+    if (!hit) continue;
+    for (const other of cue.forms) {
+      const k = other.keys[0];
+      if (other === hit.form || !k) continue;
+      const alt = e.split(hit.key).join(k);
+      if (!out.includes(alt)) out.push(alt);
+    }
+  }
+  return out;
+}
+
+/** The cue of a unit in the given help languages (the app language first); undefined when nothing has text.
+ * `answer`: the context's expected answer — a multi-form unit then names the form that answer uses (S2-4). */
+export function taskCueFor(i: { unitId: string; glosses?: Readonly<Record<string, string>> | undefined; cues?: PackTaskCues | undefined; langs: readonly string[]; answer?: string | undefined }): TaskCue | undefined {
+  const base = i.cues?.items[i.unitId];
+  const form = cueForm(base, i.answer);
+  const cue = base && form ? { ...base, p: form.p, m: { ...base.m, ...(form.m ?? {}) } } : base;
   const kind = cue ? (i.cues?.kind ?? 'means') : 'means';
   const pattern = cue?.p ? { pattern: cue.p } : {};
   const glosses = i.glosses ?? {};

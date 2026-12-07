@@ -1,5 +1,5 @@
 {
- "about": "ADR-0059 task cues: per grammar unit a short pattern in the target language and a plain meaning per app language, for the \"Show the pattern\" hint and the notice instruction. AI-drafted (Claude, 7 Dec 2026), own words, unreviewed.",
+ "about": "ADR-0059 task cues: per grammar unit a short pattern in the target language and a plain meaning per app language, for the \"Show the pattern\" hint and the notice instruction. AI-drafted (Claude, 7 Dec 2026), own words, unreviewed. Units that teach several forms (learner check S2-4, 7 Dec 2026) list them under `forms` (the `keys` find a form in a context's answer, so the tip names the form that context uses); `same: true` marks forms the unit treats as interchangeable, and the answer checker then accepts either in the same slot.",
  "verification": "ai-drafted",
  "kind": "means",
  "items": {
@@ -25,7 +25,22 @@
     "en": "there is no way that",
     "de": "auf keinen Fall",
     "zh": "不可能"
-   }
+   },
+   "same": true,
+   "forms": [
+    {
+     "p": "〜わけがない",
+     "keys": [
+      "わけが"
+     ]
+    },
+    {
+     "p": "〜はずがない",
+     "keys": [
+      "はずが"
+     ]
+    }
+   ]
   },
   "ja.gram.G131": {
    "p": "〜に違いない",
@@ -73,7 +88,28 @@
     "en": "based on",
     "de": "auf Grundlage von",
     "zh": "根据"
-   }
+   },
+   "forms": [
+    {
+     "p": "〜に基づいて",
+     "keys": [
+      "に基づいて",
+      "に基づき"
+     ]
+    },
+    {
+     "p": "〜に基づく",
+     "keys": [
+      "に基づく",
+      "に基づいた"
+     ],
+     "m": {
+      "en": "based on (before a noun)",
+      "de": "auf Grundlage von (vor einem Nomen)",
+      "zh": "基于……的"
+     }
+    }
+   ]
   },
   "ja.gram.G250": {
    "p": "〜ものだ",
@@ -105,7 +141,28 @@
     "en": "if (supposing)",
     "de": "angenommen, dass",
     "zh": "假如"
-   }
+   },
+   "same": true,
+   "forms": [
+    {
+     "p": "〜としたら",
+     "keys": [
+      "としたら"
+     ]
+    },
+    {
+     "p": "〜とすれば",
+     "keys": [
+      "とすれば"
+     ]
+    },
+    {
+     "p": "〜とすると",
+     "keys": [
+      "とすると"
+     ]
+    }
+   ]
   },
   "ja.gram.G055": {
    "p": "〜に限り",
@@ -137,7 +194,46 @@
     "en": "is doing (casual)",
     "de": "gerade dabei (locker)",
     "zh": "正在……（口语）"
-   }
+   },
+   "forms": [
+    {
+     "p": "〜てる",
+     "keys": [
+      "てる",
+      "でる",
+      "てます",
+      "でます"
+     ]
+    },
+    {
+     "p": "〜とく",
+     "keys": [
+      "とく",
+      "とき",
+      "どく",
+      "どき",
+      "とい"
+     ],
+     "m": {
+      "en": "do in advance (casual)",
+      "de": "schon mal vorab machen (locker)",
+      "zh": "事先做好……（口语）"
+     }
+    },
+    {
+     "p": "〜てく",
+     "keys": [
+      "てく",
+      "でく",
+      "てっ"
+     ],
+     "m": {
+      "en": "go on / take along (casual)",
+      "de": "mitnehmen, weitermachen (locker)",
+      "zh": "……下去／带去（口语）"
+     }
+    }
+   ]
   },
   "ja.gram.G007": {
    "p": "〜ものだから",
@@ -145,7 +241,24 @@
     "en": "because (excuse)",
     "de": "weil eben (Entschuldigung)",
     "zh": "因为……（辩解）"
-   }
+   },
+   "same": true,
+   "forms": [
+    {
+     "p": "〜ものだから",
+     "keys": [
+      "ものだから",
+      "もんだから",
+      "ものですから"
+     ]
+    },
+    {
+     "p": "〜もので",
+     "keys": [
+      "もので"
+     ]
+    }
+   ]
   },
   "ja.gram.G020": {
    "p": "〜ものの",
@@ -209,7 +322,35 @@
     "en": "with the aim of",
     "de": "mit dem Ziel",
     "zh": "以……为目的"
-   }
+   },
+   "forms": [
+    {
+     "p": "〜を目的として",
+     "keys": [
+      "を目的として",
+      "を目的とした",
+      "を目的とし"
+     ]
+    },
+    {
+     "p": "〜を目的に",
+     "keys": [
+      "を目的に"
+     ]
+    },
+    {
+     "p": "〜を目指して",
+     "keys": [
+      "を目指して",
+      "を目指し"
+     ],
+     "m": {
+      "en": "aiming for",
+      "de": "mit Ziel auf",
+      "zh": "以……为目标"
+     }
+    }
+   ]
   },
   "ja.gram.G044": {
    "p": "〜ない限り",
@@ -257,7 +398,22 @@
     "en": "when starting",
     "de": "beim Beginn von",
     "zh": "在……之际"
-   }
+   },
+   "same": true,
+   "forms": [
+    {
+     "p": "〜にあたって",
+     "keys": [
+      "にあたって"
+     ]
+    },
+    {
+     "p": "〜にあたり",
+     "keys": [
+      "にあたり"
+     ]
+    }
+   ]
   },
   "ja.gram.G185": {
    "p": "〜に関して",
@@ -265,7 +421,27 @@
     "en": "about, regarding",
     "de": "über, bezüglich",
     "zh": "关于"
-   }
+   },
+   "forms": [
+    {
+     "p": "〜に関して",
+     "keys": [
+      "に関して",
+      "に関し"
+     ]
+    },
+    {
+     "p": "〜に関する",
+     "keys": [
+      "に関する"
+     ],
+     "m": {
+      "en": "about, regarding (before a noun)",
+      "de": "über, bezüglich (vor einem Nomen)",
+      "zh": "关于……的"
+     }
+    }
+   ]
   },
   "ja.gram.G208": {
    "p": "〜を問わず",
@@ -337,7 +513,22 @@
     "en": "regardless of",
     "de": "unabhängig von",
     "zh": "不管"
-   }
+   },
+   "same": true,
+   "forms": [
+    {
+     "p": "〜にかかわらず",
+     "keys": [
+      "にかかわらず"
+     ]
+    },
+    {
+     "p": "〜にかかわりなく",
+     "keys": [
+      "にかかわりなく"
+     ]
+    }
+   ]
   },
   "ja.gram.G275": {
    "p": "〜じゃん",
@@ -385,7 +576,23 @@
     "en": "no sooner … than",
     "de": "kaum …, da",
     "zh": "刚……就"
-   }
+   },
+   "same": true,
+   "forms": [
+    {
+     "p": "〜かと思うと",
+     "keys": [
+      "と思うと",
+      "と思ったら"
+     ]
+    },
+    {
+     "p": "〜かと思えば",
+     "keys": [
+      "と思えば"
+     ]
+    }
+   ]
   },
   "ja.gram.G173": {
    "p": "〜に際して",

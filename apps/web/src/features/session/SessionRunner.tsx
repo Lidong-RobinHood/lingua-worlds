@@ -381,7 +381,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const progress = prog.total ? t('session.progress', { i: prog.at, n: prog.total }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small unreviewed-note" data-testid="unreviewed">{t('common.unreviewed')}</p> : null;
   /** ADR-0059: the plain cue of a unit in the app language (pattern + meaning), from the pack cues, else its gloss */
-  const cueOf = (unitId: string) => taskCueFor({ unitId, cues, glosses: step?.intro?.id === unitId ? step.intro.glosses : undefined, langs: helpLangs(profile) });
+  // learner check S2-4: `answer` = the card's expected answer, so a unit with several forms names the one it uses
+  const cueOf = (unitId: string, answer?: string) => taskCueFor({ unitId, cues, glosses: step?.intro?.id === unitId ? step.intro.glosses : undefined, langs: helpLangs(profile), answer });
   const hint = () => setHints((h) => h + 1);
   /** "Not quite": the pack's own word (TL, a touch of immersion) with the app-language words beside it */
   const almost = `${pack.manifest.copy.almost} · ${t('session.almost')}`;
@@ -531,7 +532,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         <span className="badge">{t('pretest.title')}</span>
-        <RecallCard pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c, f) => void pretest(a, c, f)} onDontKnow={() => void pretest(null)} disabled={busy} intro={t('pretest.intro')} cue={cueOf(step.pretest.unitId)} onHint={hint} {...(step.pretestPieces ? { pieces: step.pretestPieces } : {})} />
+        <RecallCard pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c, f) => void pretest(a, c, f)} onDontKnow={() => void pretest(null)} disabled={busy} intro={t('pretest.intro')} cue={cueOf(step.pretest.unitId, step.pretest.expected[0])} onHint={hint} {...(step.pretestPieces ? { pieces: step.pretestPieces } : {})} />
         {footer}
       </LessonShell>
     );
@@ -544,7 +545,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
           key={`${i}:${noticeIdx}`}
           task={n}
           pack={pack}
-          cue={cueOf(n.unitId)}
+          cue={cueOf(n.unitId, n.text.slice(n.span[0], n.span[1]))}
           clips={s.clips}
           now={() => s.clock.now().getTime()}
           onTapped={(hit, rtMs) => void s.runner.notice({ step, pack, notice: n, hit, profileId: profile.id, sessionId: sessionId.current, rtMs })}
@@ -588,7 +589,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         {breakNote}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} cue={cueOf(step.task.unitId)} onHint={hint} testId="recall" {...(step.reask ? { onDontKnow: () => void submit('', 'unsure') } : {})} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} cue={cueOf(step.task.unitId, step.task.checkWith === 'pack' ? step.task.expected[0] : undefined)} onHint={hint} testId="recall" {...(step.reask ? { onDontKnow: () => void submit('', 'unsure') } : {})} />
         {footer}
       </LessonShell>
     );

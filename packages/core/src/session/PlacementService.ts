@@ -184,6 +184,7 @@ export class PlacementService {
   async answerChallenge(args: { item: ChallengeItem; task: RecallTask; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode }): Promise<ChallengeAnswer> {
     const lang = args.pack.manifest.lang;
     const repo = await this.repos.lang(lang);
+    await this.runner.loadCues(args.pack);
     const correct = args.response !== null && this.runner.check(args.task, args.pack, args.response, args.mode).correct;
     const confidence = args.response !== null ? args.confidence : undefined;
     const grade: Grade = { kind: 'challenge', facet: args.task.facet, taskFormat: 'typedShort', correct, ...(confidence ? { confidence } : {}), rtMs: args.rtMs, hintsUsed: 0, replays: 0, overridden: false, mode: 'screen' };

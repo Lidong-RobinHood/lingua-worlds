@@ -76,6 +76,21 @@ describe('SeedRunner on the ES fixture', () => {
     expect(again.steps.every((s) => !steps.slice(1).some((p) => p.task.unitId === s.task.unitId && s.intro))).toBe(true);
   });
 
+  it('S2-4: a unit whose forms the pack marks interchangeable accepts either form in the same slot; others do not', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(5));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p5', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    const s = steps.find((x) => x.task.checkWith === 'pack')!;
+    const exp = s.task.expected[0]!;
+    const cued = (same: boolean): LanguagePack => ({ ...pack, cues: { load: async () => ({ kind: 'means', items: { [s.task.unitId]: { p: exp, m: { en: 'x' }, ...(same ? { same: true as const } : {}), forms: [{ p: exp, keys: [exp] }, { p: 'qqalt', keys: ['qqalt'] }] } } }) } });
+    t += 20_000;
+    expect((await r.submit({ step: s, pack: cued(false), profileId: 'p5', sessionId: 's5', profile: 'grow', response: 'qqalt', confidence: 'sure', rtMs: 7000, hintsUsed: 0 })).check.correct).toBe(false);
+    const r2 = new SeedRunner(repos, sched, clock, seededRng(6));
+    t += 20_000;
+    expect((await r2.submit({ step: s, pack: cued(true), profileId: 'p5', sessionId: 's5', profile: 'grow', response: 'qqalt', confidence: 'sure', rtMs: 7000, hintsUsed: 0 })).check.correct).toBe(true);
+  });
+
   it('with floor content the plan carries a §9 screen plan whose floor report is complete (text fallback without clips, voice first with them)', async () => {
     const repos = await DexieRepos.open(freshIdb());
     const r = new SeedRunner(repos, sched, clock, seededRng(4));
