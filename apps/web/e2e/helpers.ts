@@ -347,3 +347,12 @@ export async function switchLang(page: Page, lang: string): Promise<void> {
   await page.getByTestId('lang-sheet').waitFor({ state: 'detached' });
   await expect(page.getByTestId('lang-switch')).toHaveAttribute('data-lang', lang);
 }
+
+/** UI_SPEC §3.3 finish "{r} recalled": typed answers checked right (or "I was right"), from the event log; word-pieces
+ * answers and voided events are not counted. */
+export async function recalledCount(page: Page, lang: string): Promise<number> {
+  const ev = (await dump(page, `lingua-worlds:lang-${lang}`, 'reviewLog')) as { id: string; kind: string; taskFormat?: string; correct?: boolean; overridden?: boolean; voidsEventId?: string }[];
+  const voided = new Set(ev.map((e) => e.voidsEventId).filter(Boolean));
+  return ev.filter((e) => e.kind === 'review' && !voided.has(e.id) && e.taskFormat !== 'pieces' && (e.correct || e.overridden)).length;
+}
+

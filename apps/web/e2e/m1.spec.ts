@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M1: E1 (reduced), E2 (M1 session, ES), E10 (backup), E15 (privacy) + axe on each screen.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, runSession, trackForeignRequests, pickPlace } from './helpers';
+import { dump, onboard, recalledCount, runSession, trackForeignRequests, pickPlace } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -61,7 +61,7 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
   expect(notices).toBeGreaterThanOrEqual(1);
   expect(floor).toEqual(expect.arrayContaining(['natural', 'culture']));
   expect(items).toBeGreaterThan(1);
-  await expect(page.getByText(new RegExp(`${items} retrievals`))).toBeVisible();
+  await expect(page.getByText(new RegExp(`${await recalledCount(page, 'es')} recalled`))).toBeVisible();
   await axe(page);
   const events = (await dump(page, 'lingua-worlds:lang-es', 'reviewLog')) as { kind: string; overridden?: boolean }[];
   expect(events.filter((e) => e.kind === 'review').length).toBeGreaterThanOrEqual(items);

@@ -23,8 +23,10 @@ test('M2a floor: a JA session opens voice-first (Listen, text hidden until asked
 });
 
 test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own hook stored; re-test 3–5 items later shows it', async ({ page }) => {
+  test.setTimeout(120_000);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
+  // 15 min: a short lesson may have no room for a re-ask 3 items later and drops it (§9.4, REASK_MAX_PER_SESSION)
+  await page.getByRole('button', { name: '15 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
   let target: string | undefined;
   let rescued = false;
