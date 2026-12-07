@@ -96,7 +96,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   const i18n = useMemo(
     () => ({
       lang: uiLang,
-      t: makeT(s.services.catalogs[uiLang] ?? s.services.catalogs[FALLBACK_UI_LANG]!, s.services.catalogs[FALLBACK_UI_LANG]!),
+      t: makeT(s.services.catalogs[uiLang] ?? s.services.catalogs[FALLBACK_UI_LANG]!, s.services.catalogs[FALLBACK_UI_LANG]!, uiLang),
       setLang: (l: string) => {
         setWanted(l);
         s.services.savePref('uiLang', l);

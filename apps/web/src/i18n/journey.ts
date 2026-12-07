@@ -15,7 +15,7 @@ export const journeyEn = {
   'journey.ticket.place': 'Place',
   'journey.ticket.with': 'With',
   'journey.ticket.ride': 'Ride',
-  'journey.ticket.steps': '{n} steps · about {min} min',
+  'journey.ticket.steps': '{n, plural, one {# step} other {# steps}} · about {min} min',
   'journey.ticket.step': '1 step · about {min} min',
   'journey.ticket.nothing': 'Nothing is ready right now.',
   'journey.ticket.episode': 'Audio · {n} min',

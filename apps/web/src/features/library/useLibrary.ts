@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import type { ContentContextRow, PackLibrary, UnitMasteryState } from '@lw/core';
 import { loadLibraryCatalog } from '../../i18n';
 import { libraryEn, type LibraryKey } from '../../i18n/library';
+import { fillMessage } from '../../i18n/format';
 import type { PackEntry, Services } from '../../state/services';
 
 const libCache = new Map<string, Promise<PackLibrary>>();
@@ -23,7 +24,7 @@ function cached<T>(m: Map<string, Promise<T>>, key: string, load: () => Promise<
 }
 
 export type TLib = (key: LibraryKey, vars?: Record<string, string | number>) => string;
-const fill = (s: string, vars?: Record<string, string | number>) => (vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s);
+const fill = (s: string, vars?: Record<string, string | number>) => fillMessage(s, vars);
 /** English (the reference) ships with the Library chunk; other UI languages load on top of it. */
 export const makeTLib = (cat: Partial<Record<LibraryKey, string>>): TLib => (k, vars) => fill(cat[k] ?? libraryEn[k] ?? k, vars);
 export const LibI18nContext = createContext<TLib>(makeTLib(libraryEn));

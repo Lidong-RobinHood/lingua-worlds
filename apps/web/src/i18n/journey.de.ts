@@ -15,7 +15,7 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.ticket.place': 'Ort',
   'journey.ticket.with': 'Mit',
   'journey.ticket.ride': 'Fahrt',
-  'journey.ticket.steps': '{n} Schritte · etwa {min} Min.',
+  'journey.ticket.steps': '{n, plural, one {# Schritt} other {# Schritte}} · etwa {min} Min.',
   'journey.ticket.step': '1 Schritt · etwa {min} Min.',
   'journey.ticket.nothing': 'Im Moment ist nichts bereit.',
   'journey.ticket.episode': 'Audio · {n} Min.',

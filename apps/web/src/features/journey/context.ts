@@ -4,6 +4,7 @@
 import { createContext, useContext } from 'react';
 import type { PackJourney } from '@lw/core';
 import type { JourneyKey } from '../../i18n/journey';
+import { fillMessage } from '../../i18n/format';
 
 export type TJ = (key: JourneyKey, vars?: Record<string, string | number>) => string;
 
@@ -21,8 +22,7 @@ export const useJourney = (): JourneyCtx => useContext(JourneyContext);
 
 export function makeTJ(catalog: Record<string, string> | undefined): TJ {
   return (key, vars) => {
-    const s = catalog?.[key] ?? '';
-    return vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s;
+    return fillMessage(catalog?.[key] ?? '', vars);
   };
 }
 
