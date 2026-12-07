@@ -8,7 +8,7 @@ import { useServices } from '../../state/services';
 import { MascotLine } from '../../ui/components/Mascot';
 import { GoalRing } from '../../ui/components/GoalRing';
 
-export function SessionFinish({ sessionId, startedAt, retrievals, fresh, pieces = 0, onMore, onDone, firstFor }: { sessionId: string; /** ms; the minutes shown here are the ones stored with the session, so this ring and Today's agree */ startedAt: number; retrievals: number; fresh: number; pieces?: number; onMore(): void; onDone(): void; firstFor?: string }) {
+export function SessionFinish({ sessionId, startedAt, recalled, fresh, pieces = 0, onMore, onDone, firstFor }: { sessionId: string; /** ms; the minutes shown here are the ones stored with the session, so this ring and Today's agree */ startedAt: number; /** checked-correct typed recalls only (misses never count) */ recalled: number; fresh: number; pieces?: number; onMore(): void; onDone(): void; firstFor?: string }) {
   const s = useServices();
   const { t } = useI18n();
   // the same rounding as the stored session (SessionRunner.finish: tenths of a minute)
@@ -29,7 +29,7 @@ export function SessionFinish({ sessionId, startedAt, retrievals, fresh, pieces 
         </p>
       )}
       <p className="sr-only" aria-live="polite">
-        {t('session.endSummary', { r: retrievals, n: fresh })}
+        {t('session.endSummary', { r: recalled, n: fresh })}
       </p>
       {pieces > 0 && (
         <p className="muted small" data-testid="end-pieces">
@@ -42,7 +42,7 @@ export function SessionFinish({ sessionId, startedAt, retrievals, fresh, pieces 
           {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
         </div>
         <div className="stat" style={{ animationDelay: '80ms' }}>
-          <strong>{retrievals}</strong>
+          <strong>{recalled}</strong>
           {t('finish.reviews')}
         </div>
         <div className="stat" style={{ animationDelay: '160ms' }}>

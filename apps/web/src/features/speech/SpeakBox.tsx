@@ -81,6 +81,11 @@ export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, o
   const session = useRef<SttSession | null>(null);
   const mine = useRef<BlobLike | null>(null);
   const live = useRef(true);
+  /** the result (self-check or what was heard): scrolled into view above a lesson's sticky Continue (learner check 7 Dec 2026) */
+  const resultRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (phase === 'result') resultRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [phase, hasMine]);
   useEffect(() => {
     live.current = true;
     return () => {
@@ -216,6 +221,13 @@ export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, o
               <span style={{ transform: `scaleX(${Math.max(0.04, level).toFixed(2)})` }} />
             </span>
           )}
+          {/* one "Play the model" at a time (learner check 7 Dec 2026): here before and after speaking, beside
+              "Play my recording" in the self-check */}
+          {playModel && !listening && (
+            <button type="button" className="btn" onClick={playModel}>
+              ▶ {t('speak.playModel')}
+            </button>
+          )}
         </div>
       )}
       <p role="status" aria-live="polite" className="small">
@@ -224,7 +236,7 @@ export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, o
       {trouble === 'denied' && <p className="small speak-help">{t('speak.deniedHelp')}</p>}
 
       {phase === 'result' && recognise && heard !== undefined && (
-        <div className="stack speak-result" data-testid="speak-result">
+        <div className="stack speak-result" data-testid="speak-result" ref={resultRef}>
           {heard === '' ? (
             <p>{t('speak.nothing')}</p>
           ) : (
@@ -243,18 +255,11 @@ export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, o
               <p className="muted small">{t('speak.notJudged')}</p>
             </>
           )}
-          {playModel && (
-            <div className="row">
-              <button type="button" className="btn" onClick={playModel}>
-                ▶ {t('speak.playModel')}
-              </button>
-            </div>
-          )}
         </div>
       )}
 
       {selfResult && (
-        <div className="stack speak-result" data-testid="speak-self">
+        <div className="stack speak-result" data-testid="speak-self" ref={resultRef}>
           <div className="row">
             <button type="button" className="btn" onClick={() => mine.current && void s.clips.playBlob?.(mine.current)}>
               ▶ {t('speak.playMine')}

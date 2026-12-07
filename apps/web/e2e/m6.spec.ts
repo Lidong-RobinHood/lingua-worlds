@@ -107,6 +107,23 @@ test('M6 ES: a finished screen session moves the "screen sessions" quest', async
   if (had) await expect(page.getByTestId('home-quests').filter({ hasText: 'screen session' })).toContainText('1 / 3');
 });
 
+test('calendar in December (learner check 7 Dec 2026): a device region the pack does not cover says so; next year is named', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.clock.install({ time: new Date('2026-12-07T10:00:00') });
+  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
+  await openMore(page);
+  await page.getByRole('button', { name: 'Calendar · español' }).click();
+  // the test device (en-US) is outside this pack's regions: a calm hint names them, no empty "Coming up" heading
+  await expect(page.getByTestId('calendar-other-region')).toContainText('Spain');
+  await expect(page.getByRole('heading', { name: 'Coming up' })).toHaveCount(0);
+  await axe(page);
+  await page.getByLabel('Region').selectOption('ES');
+  await expect(page.getByTestId('calendar-other-region')).toHaveCount(0);
+  const reyes = page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: 'Día de Reyes' });
+  await expect(reyes).toContainText(/2027/);
+  await expect(page.getByTestId('calendar-next').getByTestId('calendar-event').first()).toContainText(/2027|December/);
+});
+
 test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via the Easter rule, archive open', async ({ page }) => {
   test.setTimeout(120_000);
   await page.clock.install({ time: new Date('2027-01-03T10:00:00') });

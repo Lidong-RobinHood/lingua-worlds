@@ -8,8 +8,9 @@
 // voices only) when the device has one for this language.
 // ADR-0052 addendum 2: licensed dictionary senses (up to three per language, part of speech in plain words, a
 // "common" chip) with the pack's credit line; character meanings, readings, strokes and levels from the pack's
-// character dictionary; romanisation of the word and of its line, here only, when the learner turned it on (Settings).
+// character dictionary; romanisation of the word and of its line when the learner turned it on (Settings; addendum 4 also puts a line under the text).
 import { useEffect, useState } from 'react';
+import { romaniseLine } from '@lw/core';
 import type { GlossaryIndex, PackCharInfo, PackScript, Romaniser, WordDetailProvider, WordSense, WordStatus } from '@lw/core';
 import { Sheet } from '../../ui/components/Screen';
 import { Icon } from '../../ui/components/Icon';
@@ -89,17 +90,7 @@ export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: Pac
   const romanOf = (reading: string, pos?: string) => roman?.r.romanise(reading, pos ? { pos } : undefined);
   const wordRoman = roman ? romanOf(sheet.reading ?? sheet.headword, first?.posCode?.split(' ')[0]) : undefined;
   // the tapped line in Latin letters: only when every tap word of it has a reading the pack can romanise
-  const lineRoman = (() => {
-    if (!roman || guarded || word.line.length < 2) return undefined;
-    const out: string[] = [];
-    for (const seg of word.line) {
-      const pos = roman.gx?.find([seg.text, seg.lemma], seg.reading)[0]?.p?.split(' ')[0];
-      const r = [seg.surfaceReading, !seg.lemma || seg.lemma === seg.text ? seg.reading : undefined, seg.text].map((c) => (c ? romanOf(c, pos) : undefined)).find(Boolean);
-      if (!r) return undefined;
-      out.push(r);
-    }
-    return out.join(' ');
-  })();
+  const lineRoman = roman && !guarded && word.line.length >= 2 ? romaniseLine(word.line, roman.r, (seg) => roman.gx?.find([seg.text, seg.lemma], seg.reading)[0]?.p?.split(' ')[0]) : undefined;
   const keep = async () => {
     if (!profile) return;
     await s.reader.capture({ profileId: profile.id, lang, text: sheet.headword, ...(first?.lemmaKey ? { lemmaKey: first.lemmaKey } : {}), context: source.text, source: source.origin === 'reader' ? 'reader' : 'manual', sourceRef: source.id });

@@ -31,7 +31,8 @@ Pinned readings (ADR-0052): UniDic picks the formal reading for a few very commo
 teach; 何 reads なん before t/d/n sounds and counters, else なに. A short editorial list, not generated readings.
 ADR-0052 addendum (4 Dec 2026): 塵 → ちり is pinned too, and お供する → おともする as a whole word (WORD_PINNED); a listed native noun that closes a
 Sino-Japanese compound joins it with its voiced reading (COMPOUND_TAIL: 最終日 さいしゅうび); お/ご + verb stem used as
-a noun is its own dictionary form (お願い, not お願う).
+a noun is its own dictionary form (お願い, not お願う). Learner check (7 Dec 2026): 宝物 → たからもの (PINNED) and
+茶畑 joined as one word ちゃばたけ (JOINED).
 """
 import json
 import re
@@ -47,7 +48,8 @@ INFLECTING = {"動詞", "形容詞"}
 TE = {"て", "で"}
 # auxiliary verbs that join a て-form (〜ている, 〜てしまう …); other 非自立可能 verbs (切る in 読み切る) stay separate words
 # 塵 written in kanji is ちり (塵も積もれば山となる; ごみ is written in kana).
-PINNED = {"私": "わたし", "日本": "にほん", "明日": "あした", "今日": "きょう", "塵": "ちり"}
+# 宝物 in folk tales is たからもの (ほうもつ = temple treasures; learner check 7 Dec 2026).
+PINNED = {"私": "わたし", "日本": "にほん", "明日": "あした", "今日": "きょう", "塵": "ちり", "宝物": "たからもの"}
 # whole tap words UniDic reads as another word: お供する is お + 供 (とも) + する, not 供する (きょうする, "to offer")
 WORD_PINNED = {"お供する": ("おきょう", "おとも")}
 # A native noun that closes a Sino-Japanese compound takes its voiced reading there (最終日 さいしゅうび, 誕生日
@@ -55,6 +57,9 @@ WORD_PINNED = {"お供する": ("おきょう", "おとも")}
 # whose first sound alternates (iType "ヒ混合"). Such a noun joins the compound as one tap word with the voiced
 # reading. Editorial list (ADR-0052 addendum), kept to cases where the voiced reading is the only one.
 COMPOUND_TAIL = {"日": ("ひ", "び")}
+# Compounds UniDic short units split that are one word in a dictionary: the second unit joins the first with the
+# listed reading (茶畑 ちゃばたけ, not 茶 ちゃ + 畑 はたけ; learner check 7 Dec 2026). Editorial list, ADR-0052 addendum.
+JOINED = {"茶畑": "ばたけ"}
 NAN_NEXT = re.compile(r"^[たちつてとだぢづでどなにぬねの]")
 # UniDic conjugation form (cForm prefix) → short code for the word sheet (the pack explains it)
 CFORM = {"連用形": "i", "未然形": "a", "仮定形": "ba", "命令形": "imp", "意志推量形": "vol"}
@@ -131,6 +136,9 @@ def words(tagger, text: str):
         if g is not None:
             if prev_prefix:
                 attach = True
+            elif len(g["toks"]) == 1 and prev is g["toks"][0] and prev.surface + w.surface in JOINED:
+                attach = True
+                voiced[id(w)] = JOINED[prev.surface + w.surface]
             elif compound_tail(prev, w) and head is not None and head.feature.pos1 == "名詞":
                 attach = True
                 voiced[id(w)] = COMPOUND_TAIL[w.surface][1]

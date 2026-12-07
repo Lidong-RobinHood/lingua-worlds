@@ -116,6 +116,13 @@ describe('SeedRunner on the ES fixture', () => {
     const unsure = await r.submit({ step: wrong.reask!, pack, profileId: 'p1', sessionId: 's9', profile: 'grow', response: 'zzz', confidence: 'unsure', rtMs: 7000, hintsUsed: 0 });
     expect(unsure.reask).toBeUndefined();
     expect(await (await repos.lang(LANG)).listErrorBank('p1')).toHaveLength(1);
+    // "I don't know" stays available on the re-ask: an empty, unsure answer is a plain miss (Again), no further re-ask
+    expect(wrong.reask!.reask).toBe(true);
+    t += 20_000;
+    const dontKnow = await r.submit({ step: wrong.reask!, pack, profileId: 'p1', sessionId: 's9', profile: 'grow', response: '', confidence: 'unsure', rtMs: 3000, hintsUsed: 0 });
+    expect(dontKnow.check.correct).toBe(false);
+    expect(dontKnow.event.rating).toBe(1);
+    expect(dontKnow.reask).toBeUndefined();
   });
 
   it('§26.1: new grammar gets a pretest and 2 notice items in other contexts; their events never schedule', async () => {

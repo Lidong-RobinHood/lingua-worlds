@@ -30,7 +30,7 @@ export const pack: LanguagePack = {
   // per-character notes for the word sheet: readings and example words from our own tokens, plus KANJIDIC2 meanings,
   // readings, strokes and levels (CC BY-SA 4.0, content/lookup/PROVENANCE.md); Hepburn romaji for the sheet, on demand
   script: { load: async () => (await import('../content/lookup/script.json')).default as PackScript },
-  romanisation: { name: 'romaji', load: async () => (await import('./capabilities/romaji')).romaji },
+  romanisation: { name: 'romaji', bcp47: 'ja-Latn', load: async () => (await import('./capabilities/romaji')).romaji },
   // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
   library: {
     load: async () => {

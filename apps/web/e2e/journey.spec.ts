@@ -75,7 +75,7 @@ test('the flag is off by default: classic shell, no journey code loaded; the add
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
 });
 
-test('ES proof: Journal home → board → mixed session → stamp moment → passport and journal page; voice note opt-in; nothing leaves the device', async ({ page }) => {
+test('ES proof: Journal home → board → mixed session → stamp moment → passport and journal page; voice note opt-in; nothing leaves the device', async ({ page, browserName }) => {
   test.setTimeout(240_000);
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
@@ -150,8 +150,10 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
     await expect(moment.getByTestId('journal-line-source')).toHaveText(SOURCE_LABEL[source]!);
   } else await expect(moment.getByTestId('journal-noline')).toBeVisible();
 
-  // optional voice note (fake microphone): asked for, recorded, kept on the device
-  if (line && (await moment.getByTestId('voice-add').count())) {
+  // optional voice note (fake microphone): asked for, recorded, kept on the device. Playwright's WebKit has no fake
+  // microphone (Chromium gets --use-fake-device-for-media-stream), so recording never starts there and the step would
+  // only time out: the voice-note sub-steps run on Chromium; the rest of the ES proof runs on both engines.
+  if (browserName !== 'webkit' && line && (await moment.getByTestId('voice-add').count())) {
     await moment.getByTestId('voice-add').click();
     await moment.getByTestId('voice-record').click();
     await moment.getByTestId('voice-stop').waitFor();

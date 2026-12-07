@@ -117,7 +117,7 @@ Replaces Today when the Journey shell is on and the current pack declares `journ
 **Addendum 2 (4 Dec 2026).** The top bar of every tab holds the one language switcher (mascot avatar + native name → sheet with the study languages, a "Just trying" list for trial packs, "Add a language", "Manage languages"), an "Offline" badge only while offline, and the tab's actions. Below it a scene header: the world's sky and pattern, the title, one target-language line from the mascot. Today shows the current language only (no chips, no trial section). A lesson ended early the same day turns the primary button into **Continue** ("You stopped after 3 of 12") with a quiet "Start a new session instead". Changing the daily goal confirms with a toast.
 
 ### 3.3 Session runner and task renderers
-Layout: thin progress (`7 / 20`, no score), focus toggle, close. Blocks render through the **task renderer registry** (`TaskDef.renderer` → React component). Every renderer receives `{ item, pack, onEvidence }` and never computes ratings (core does).
+Layout: thin progress (`7 / 20`, no score; counted over the planned items, so a re-ask added after a miss never grows the total or moves the bar back), focus toggle, close. The session end's "recalled" number counts checked-correct typed answers only (an "I was right" override counts; misses and word-pieces builds never do). Blocks render through the **task renderer registry** (`TaskDef.renderer` → React component). Every renderer receives `{ item, pack, onEvidence }` and never computes ratings (core does).
 
 **Recall card (typed/spoken)**
 ```
@@ -146,7 +146,7 @@ after check (incorrect): "Almost / おしい / Presque / Casi" (copy from pack) 
 - Perception tasks (minimal pairs, pitch pattern, "tap the words you heard") show choice buttons only for perception (pack `perception: true`), always with near-miss distractors.
 - "Why?" probe sheet (ALGORITHMS §19): bottom sheet with a text/voice field "Why this form here?" and [Check my reason] (LLM) or [Show the reason] (offline self-compare).
 - Lapse-rescue sheet (§14): "This one keeps escaping. Want a memory hook?" with three option cards (suggested hooks / my sentence / my own hook) and "Not now", "Never for this item".
-- First-encounter sequence for new grammar and chunks (ALGORITHMS §26.1): **guess first** (one typed attempt, "I don't know" allowed, no feedback colour) → 1-screen explanation (support language per dial; collapsed to one line after a correct and sure guess), the "you already know this from X" note, contrast card for interference items → **notice step** (2 sentences; tap the part that means "…"; then hear it) → the first typed attempt. A deeper spiral pass may be preceded by the 2-minute clean run ("Quick check of what you know" with "Show it anyway").
+- First-encounter sequence for new grammar and chunks (ALGORITHMS §26.1): **guess first** (one typed attempt, "I don't know" allowed, no feedback colour) → 1-screen explanation (support language per dial; collapsed to one line after a correct and sure guess), the "you already know this from X" note, contrast card for interference items → **notice step** (2 sentences; tap the part that means "…"; then hear it) → the first typed attempt. The one re-ask of a missed item later in the session (ALGORITHMS §9.4) keeps a visible "I don't know" (a plain miss, no penalty beyond Again). A deeper spiral pass may be preceded by the 2-minute clean run ("Quick check of what you know" with "Show it anyway").
 - Cue line: the gloss/cue under a prompt rotates between the learner's support languages and modes (ALGORITHMS §26.6); a small language tag shows which one.
 - Session end: mascot (large), one summary line ("14 retrievals, 2 new, 1 hook made"), collectible if earned, [One more mini-round?] [Done]. No "come back tomorrow" pressure.
 - **Full-screen lesson (ADR-0048):** top bar with ✕ ("End session"), a thin progress bar (no score), no tab bar. After a check, a **bottom feedback panel** slides up: "✓ Right" on a calm tint, or the pack's `copy.almost` on an **amber** panel (never red), with the explanation, "I was right" and **Next/Continue always in the same place**. A soft tone plays only on a right answer when sounds are on; never on a miss.
@@ -202,7 +202,7 @@ Captured words/phrases with source; actions: add (creates `mined`/`captured` uni
 - Plateau message (if active): "Time for a new challenge?" with the chosen actions.
 
 ### 3.12 Culture shelf and seasonal calendar
-Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view for the region (detected/overridden) with upcoming events and archive (nothing locked by date); per-language toggle "calendar skin on/off".
+Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view for the region (detected/overridden) with upcoming events and archive (nothing locked by date; a date in another year than today shows its year; when the pack has no event for the region, a calm hint names the pack's regions and no empty heading is shown); per-language toggle "calendar skin on/off".
 
 ### 3.13 Story season
 Season card (cover from world ornaments), chapter list (open/done/skipped; never locked by time), chapter page: audio episode (opens commute player), reading scene (reader), speaking scene, curiosity hook; [Skip to scene] always available. Dialogue-wave status is [P].

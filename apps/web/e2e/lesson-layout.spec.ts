@@ -111,9 +111,9 @@ test('with word pieces, Check is on screen', async ({ page }) => {
       await page.getByTestId('pieces-bank').getByRole('button').first().click();
       await onScreen(page, check, 'Check with a piece placed');
       await expect(check).toBeEnabled();
-      // no letter fragments: the pieces of a one-word answer are whole word pieces or nothing (ADR-0047 addendum 2)
+      // no letter fragments: a one-word answer never gets pieces; only words or hyphen/apostrophe parts (ADR-0047 addendum 3)
       const answer = await correctAnswer(page, LANG);
-      if (!/[\s'’-]/.test(answer.trim())) expect(Array.from(answer.trim()).length).toBeGreaterThan(8);
+      expect(answer.trim()).toMatch(/[\s'’-]/);
       return;
     }
     await page.getByLabel('Your answer').fill(await correctAnswer(page, LANG));

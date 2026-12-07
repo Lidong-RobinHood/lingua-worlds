@@ -13,3 +13,6 @@
 /* "Say it" card of a lesson and the self-check group (shared: no browser-default fieldset border) */
 .say-it-head { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
 .say-it { text-align: left; }
+/* in a lesson the screen's Continue is sticky at the bottom: a result scrolled into view stops above it */
+.lesson .speak-result { scroll-margin-bottom: calc(var(--s-3) + var(--s-6) + 64px + env(safe-area-inset-bottom, 0px)); }
+

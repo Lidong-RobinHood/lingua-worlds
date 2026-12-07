@@ -4,8 +4,8 @@
 // Data loads only when needed: tokens (and, for packs with reading aids, what the smart mode needs) with the screen;
 // the glossary and the detail rules with the screen in the reader (`eager`), else with the first tap.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { aidShown, foldOf, lookupAt, readerSegmentsOf, resolveAidMode, wordSheet } from '@lw/core';
-import type { GlossaryIndex, Lexicon, PreToken, ReaderText, ReadingAnnotation, WordDetailProvider, WordSegment, WordSheet } from '@lw/core';
+import { aidShown, foldOf, lookupAt, readerSegmentsOf, resolveAidMode, romaniseLine, wordSheet } from '@lw/core';
+import type { GlossaryIndex, Lexicon, PreToken, ReaderText, ReadingAnnotation, Romaniser, WordDetailProvider, WordSegment, WordSheet } from '@lw/core';
 import { useProfile } from '../../state/profile';
 import { useServices, type PackEntry } from '../../state/services';
 
@@ -50,6 +50,13 @@ export interface WordLookup {
   open(text: string, segs: readonly WordSegment[], k: number, source: TapSource, opts?: OpenOpts): boolean;
   current: OpenWord | undefined;
   close(): void;
+  /**
+   * ADR-0052 addendum 4: with "Show romaji"-type setting on (and a pack romanisation), the words in Latin letters for a
+   * line under the text; undefined when off, not loaded, not romanisable, or when a word touches `blocked`.
+   */
+  roman(segs: readonly WordSegment[], blocked?: readonly [number, number]): string | undefined;
+  /** BCP-47 tag of the romanised line (from the pack). */
+  romanLang: string | undefined;
 }
 
 type Base = { lx: Lexicon; tokens?: Record<string, PreToken[]>; known?: (seg: WordSegment) => boolean };
@@ -64,6 +71,8 @@ export function useWordLookup(entry: PackEntry | undefined, eager = false): Word
   const [wantFull, setWantFull] = useState(eager);
   const [pending, setPending] = useState<{ text: string; segs: readonly WordSegment[]; k: number; source: TapSource; opts?: OpenOpts } | undefined>();
   const [current, setCurrent] = useState<OpenWord | undefined>();
+  /** romaniser + glossary (part of speech, for particles), loaded only when the learner turned the setting on */
+  const [romaniser, setRomaniser] = useState<{ r: Romaniser; gx?: GlossaryIndex } | undefined>();
   const stored = langs.find((l) => l.lang === pack?.manifest.lang)?.furigana;
   const [picked, setPicked] = useState<string | undefined>();
   const mode = resolveAidMode(pack?.readingAids, picked ?? stored);
@@ -76,6 +85,19 @@ export function useWordLookup(entry: PackEntry | undefined, eager = false): Word
       const [lx, tokens, known] = await Promise.all([s.reader.lexicon(pack), s.reader.tokens(pack), pack.readingAids && profile ? s.reader.knownWords(profile.id, pack) : undefined]);
       if (live) setBase({ lx, ...(tokens ? { tokens } : {}), ...(known ? { known } : {}) });
     })();
+    return () => {
+      live = false;
+    };
+  }, [s, pack, profile]);
+  useEffect(() => {
+    setRomaniser(undefined);
+    if (!pack?.romanisation || !profile) return;
+    let live = true;
+    void s.repos.core.getSetting<boolean>(profile.id, 'showRomanised').then(async (on) => {
+      if (!on || !live) return;
+      const [r, gx] = await Promise.all([s.reader.romaniser(pack), s.reader.glossary(pack)]);
+      if (live && r) setRomaniser({ r, ...(gx ? { gx } : {}) });
+    });
     return () => {
       live = false;
     };
@@ -137,6 +159,8 @@ export function useWordLookup(entry: PackEntry | undefined, eager = false): Word
       },
       current,
       close,
+      roman: (segs, blocked) => (romaniser ? romaniseLine(segs, romaniser.r, (x) => romaniser.gx?.find([x.text, x.lemma], x.reading)[0]?.p?.split(' ')[0], blocked) : undefined),
+      romanLang: pack?.romanisation?.bcp47,
     };
-  }, [pack, base, mode, setMode, lookupOpts, current, close]);
+  }, [pack, base, mode, setMode, lookupOpts, current, close, romaniser]);
 }

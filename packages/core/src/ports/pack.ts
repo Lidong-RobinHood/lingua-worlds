@@ -345,8 +345,8 @@ export interface LanguagePack {
   details?: { load(): Promise<WordDetailProvider> };
   /** ADR-0052 (Proposed) / §3.17 subset: per-character notes for the word sheet, on demand. */
   script?: { load(): Promise<PackScript> };
-  /** ADR-0052 addendum 2: romanisation of readings for the word sheet ("Show romaji"-type setting), on demand. */
-  romanisation?: { /** Name of the system as the setting shows it (e.g. "romaji"). */ name: string; load(): Promise<Romaniser> };
+  /** ADR-0052 addenda 2 and 4: romanisation of readings for the word sheet and, when on, a line under the text ("Show romaji"-type setting), on demand. */
+  romanisation?: { /** Name of the system as the setting shows it (e.g. "romaji"). */ name: string; /** BCP-47 tag of the romanised text (addendum 4: the `lang` of the line under the text). */ bcp47?: string; load(): Promise<Romaniser> };
   /** §3.17d journey (ADR-0056): the rail line, day and night colours, the guide and the places with their drawn
    * scenes, on demand. The Journey shell is offered only for packs that declare it. */
   journey?: { load(): Promise<PackJourney> };

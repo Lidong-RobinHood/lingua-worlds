@@ -4,8 +4,8 @@ import type { FacetCode } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
 import type { ErrorBankRow, ErrorCategory } from '../model/rows';
 import type { Rng } from '../ports/platform';
-import { REASK_AFTER } from '../config/defaults';
-export { REASK_AFTER };
+import { REASK_AFTER, REASK_MAX_PER_SESSION } from '../config/defaults';
+export { REASK_AFTER, REASK_MAX_PER_SESSION };
 
 const UNSEEN_REVIEWS = 2;
 const CATEGORIES: ReadonlySet<string> = new Set<ErrorCategory>(['OR', 'PU', 'GR', 'LX', 'RG', 'CD', 'PR', 'TK', 'SP', 'ACC', 'INT']);
@@ -22,6 +22,23 @@ export function insertReask<T extends { kind: string }>(items: readonly T[], cur
   if (tail < 0) tail = items.length;
   const at = Math.min(current + 1 + offset, tail);
   return [...items.slice(0, at), item, ...items.slice(at)];
+}
+
+/** The plan-item id of a unit/facet's re-ask (one id per item and session). */
+export const reaskId = (unitId: string, facet: FacetCode): string => `reask:${unitId}|${facet}`;
+
+/**
+ * §9.4 / §26.4 (2): queues the re-ask of a missed item `offset` (3–5) items later. Bounded: an item is re-asked at
+ * most `REASK_MAX_PER_SESSION` times per session (a re-ask that is missed again goes to FSRS, never into a loop), and
+ * a re-ask that cannot come at least `REASK_AFTER[0]` items later in the practice stretch is dropped instead of being
+ * squeezed in back to back. Returns `items` itself when nothing is queued.
+ */
+export function queueReask<T extends { kind: string; id: string }>(items: readonly T[], current: number, offset: number, item: T): T[] {
+  if (items.filter((x) => x.id === item.id).length >= REASK_MAX_PER_SESSION) return items as T[];
+  let tail = items.findIndex((x, k) => k > current && x.kind !== 'review' && x.kind !== 'new' && x.kind !== 'echo');
+  if (tail < 0) tail = items.length;
+  if (tail - (current + 1) < REASK_AFTER[0]) return items as T[];
+  return insertReask(items, current, offset, item);
 }
 
 /** True while fewer than two reviews from later sessions followed the unit/facet's latest misconception. */

@@ -33,6 +33,21 @@ export function WordButton({ seg, k, spans, show, pressed, marked, hit, onTap }:
 }
 
 /**
+ * ADR-0052 addendum 4 ("Show romaji" on): the line in Latin letters under the text, small and muted. Hidden from
+ * screen readers: the TL line above is real text with its own accessible words, so the romaji would only repeat it
+ * (and a TL voice would misread it). Nothing when the setting is off or a word of the line cannot be romanised.
+ */
+export function RomanLine({ lookup, segs, blocked }: { lookup: WordLookup; segs: readonly WordSegment[]; blocked?: readonly [number, number] }) {
+  const text = lookup.roman(segs, blocked);
+  if (!text) return null;
+  return (
+    <span className="roman-line" lang={lookup.romanLang} aria-hidden="true" data-testid="roman-line">
+      {text}
+    </span>
+  );
+}
+
+/**
  * One TL sentence with tappable words and reading aids. `blocked` is a span that must stay closed (the target of an
  * open recall): its words are plain text without aids, and a lookup whose hit would cover it is refused (ALGORITHMS
  * §3: the answer is never shown before the attempt). `hidden` replaces the blocked span (a cloze gap).
@@ -89,6 +104,9 @@ export function TapLine({ pack, lookup, source, blocked, hidden, highlight, guar
   });
   upTo(text.length, 'tail');
   return (
-    <span className="tap-line">{out}</span>
+    <>
+      <span className="tap-line">{out}</span>
+      <RomanLine lookup={lookup} segs={segs} {...(blocked ? { blocked } : {})} />
+    </>
   );
 }

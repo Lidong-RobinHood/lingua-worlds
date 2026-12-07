@@ -151,7 +151,11 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 .lesson .keys-tip { max-height: calc((1 - var(--kb-open, 0)) * 12em); overflow: hidden; }
 .answer-dock > .linkbtn { margin-top: 0; }
 @media (max-height: 560px) {
-  .lesson .prompt-card { top: var(--appbar-h); padding: var(--s-2) var(--s-3); max-height: 34dvh; overflow: auto; }
+  .lesson .prompt-card { top: var(--appbar-h); padding: var(--s-2) var(--s-3); max-height: 28dvh; overflow: auto; }
+  /* question + answer dock must fit under the top bar (500 px, keyboard open; e2e lesson-layout): the accent letters
+     stay on one row that scrolls sideways, and "Use pieces" is a short line */
+  .lesson .answer-dock .accent-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .lesson .answer-dock > .linkbtn { min-height: 32px; padding-block: 0; }
   .lesson .prompt-card .tl { font-size: var(--t-lg); line-height: 1.35; }
   .lesson .task-label { margin: 0; font-size: var(--t-md); }
   .lesson .keys-tip { display: none; }

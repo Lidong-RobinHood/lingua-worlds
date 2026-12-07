@@ -111,7 +111,7 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | *Added for word pieces (`ENGINE_PARAMS_VERSION` 3, ADR-0047)* | | |
 | `EVIDENCE_WEIGHT.pieces` | 0.5 (a correct `pieces` answer: Hard, never mastery-eligible) | §3.3, §8.1 |
 | `PIECES_MAX_STABILITY_DAYS` | 2 (reviews below this stability are offered pieces on screen) | §8.1 |
-| `PIECES_DISTRACTORS` / `PIECES_CHUNK` | `{min: 2, max: 3}` (2 for answers of ≤ 2 pieces) / `{singleUpTo: 4, size: 2, maxChunks: 6}` graphemes for one-token answers | §8.1 |
+| `PIECES_DISTRACTORS` | `{min: 2, max: 3}` (2 for answers of ≤ 2 pieces) | §8.1 |
 | `PIECES_MAX_NEEDED` | 8 (answers needing more pieces stay typed: learner comfort, ADR-0047 addendum) | §8.1 |
 | `COLD_RT_MEDIAN_MS.pieces` / `ABS_SLOW_MS.pieces` | 9000 / 30000 (recorded only; a pieces rating ignores RT) | §3 |
 | *Added for the daily goal ring (`ENGINE_PARAMS_VERSION` 4, ADR-0048)* | | |
@@ -120,10 +120,13 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | *Added for memory hooks (`ENGINE_PARAMS_VERSION` 5, ADR-0053 Proposed)* | | |
 | `MEMORY_HOOKS_SHOWN` | 2 (pack memory hooks shown per unit on the new-item card, after a miss and in the Library) | §9.7, LANGUAGE_PACK_SPEC §3.17c |
 | *Added for word pieces without letter fragments (`ENGINE_PARAMS_VERSION` 6, ADR-0047 addendum 2)* | | |
-| `PIECES_WHOLE_WORD_MAX` | 8 (a one-word answer of up to 8 graphemes is never cut into letter chunks: it stays typed unless the pack tokeniser or a hyphen/apostrophe cut gives ≥ 2 word pieces) | §8.1 |
+| ~~`PIECES_WHOLE_WORD_MAX`~~ | removed in `ENGINE_PARAMS_VERSION` 8 (no single word is cut into letter chunks at any length; ADR-0047 addendum 3) | §8.1 |
 | `SAY_IT` | `{maxMs: 8000, maxTokens: 24}` (the optional "Say it" moment is offered only on a line with a model clip up to 8 s and up to 24 tokens; ADR-0055 addendum) | §9.5a |
 | *Added for the Journey shell (`ENGINE_PARAMS_VERSION` 7, ADR-0056)* | | |
 | `JOURNAL_VOICE` | `{maxMs: 30000, maxBytes: 600000}` (the optional voice note of a journal entry: at most 30 s and 600 KB, kept in the language database and in backups; no effect on scheduling, ratings or mastery) | DATA_MODEL §0, §3.2; UI_SPEC §3.2a |
+| *Added for bounded re-asks and whole-word pieces (`ENGINE_PARAMS_VERSION` 8, learner check 7 Dec 2026)* | | |
+| `REASK_MAX_PER_SESSION` | 1 (a missed item is re-asked at most once per session, 3–5 items later inside the same practice stretch; a re-ask that does not fit is dropped and a re-ask missed again goes to FSRS — the session never grows past its plan + one re-ask per item) | §9.4, §26.4 |
+| `PIECES_MAX_PARTS` | 6 (one word is cut only at hyphens/apostrophes, into at most 6 parts; replaces `PIECES_CHUNK`, ADR-0047 addendum 3) | §8.1 |
 
 ---
 
@@ -541,7 +544,7 @@ Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the le
 ## 8. Honest mastery (`engine/MasteryService.ts`)
 
 ### 8.1 Rules (binding)
-1. **No tiles, no word banks.** Production tasks are typed or spoken. Exception (ADR-0047): the `pieces` easier step — screen only, offered for a new item's first typed attempt, the re-ask after a miss and reviews with stability < `PIECES_MAX_STABILITY_DAYS`, profile setting "Offer word pieces"; never for a single word of ≤ `PIECES_WHOLE_WORD_MAX` graphemes that would only give letter chunks (it stays typed; ADR-0047 addendum 2); a correct build is Hard at `EVIDENCE_WEIGHT.pieces` and never a mastery recall or transfer.
+1. **No tiles, no word banks.** Production tasks are typed or spoken. Exception (ADR-0047): the `pieces` easier step — screen only, offered for a new item's first typed attempt, the re-ask after a miss and reviews with stability < `PIECES_MAX_STABILITY_DAYS`, profile setting "Offer word pieces"; never for a single word that the pack does not split (tokeniser, hyphen or apostrophe), whatever its length — it stays typed, no letter chunks (ADR-0047 addenda 2 and 3); distractors are whole words or tokens of other answers; a correct build is Hard at `EVIDENCE_WEIGHT.pieces` and never a mastery recall or transfer.
 2. **MC only for perception** (facet A and audio-discrimination formats), always with ≥ 1 near-miss distractor (differs by one feature: pitch pattern, vowel length, nasal quality, voicing, homophone kanji). Other MC exists only in Mock-Exam mode **[ADR-0005]**.
 3. **Context rotation** over the unit's context pool including register (§5; tiers: 6–10 own contexts for tracked units, own + borrowed for receptive-only lexemes, ≥ 3 for user units).
 4. **Mixed clusters, no revealing headers** (§6.3, §9).
@@ -657,6 +660,8 @@ build(alloc: Allocation, ctx: PickerContext, now, rng): SessionPlan {
 }
 mix(...): Item[]   // reviews and new interleaved; first new item after ≥ 2 reviews; ≤ MAX_CLUSTER_RUN same cluster;
                    // failed items re-asked after 3–5 other items; no header naming a grammar point.
+                   // at most REASK_MAX_PER_SESSION (1) re-ask per item and session; one that cannot come ≥ 3 items later
+                   // before the natural/culture close is dropped (never back to back); the re-ask offers "I don't know" (= Again).
 ```
 
 ### 9.5 Enforcement
@@ -1307,7 +1312,7 @@ Right before the first introduction of a unit with `spiralOf`, the session inser
 Unit tests: clean run inserted only before a spiral unit's first introduction; one slow item → not clean; "Show it anyway" introduces the unit; events not eligible.
 
 ### 26.4 Misconception flag (sure + wrong)
-`evaluate` (§3.3) marks a wrong answer given as *sure* with `misconception: true`. Effects: (1) after feedback, a short contrast card shows the learner's form next to the target form with the reason; (2) the item is re-asked after 3–5 other items in a different context; (3) its next two scheduled reviews use contexts not shown before; (4) the error bank gets an entry (`source: 'review'`, tag from the answer checker's diagnosis); (5) it counts in the over-confidence calibration (§3.4). Unsure-and-wrong gets only the normal feedback.
+`evaluate` (§3.3) marks a wrong answer given as *sure* with `misconception: true`. Effects: (1) after feedback, a short contrast card shows the learner's form next to the target form with the reason; (2) the item is re-asked after 3–5 other items in a different context (once per session, `REASK_MAX_PER_SESSION`; §9.4); (3) its next two scheduled reviews use contexts not shown before; (4) the error bank gets an entry (`source: 'review'`, tag from the answer checker's diagnosis); (5) it counts in the over-confidence calibration (§3.4). Unsure-and-wrong gets only the normal feedback.
 Unit tests: sure+wrong sets the flag and creates one error-bank row; unsure+wrong does not; re-ask position 3–5; next two reviews use unseen contexts.
 
 ### 26.5 Evening new, morning review (soft preference)

@@ -63,6 +63,15 @@ describe('ja readingAids over the build-time tokens', () => {
     expect([...of('明日')]).toEqual(['あした']);
     expect([...of('今日')]).toEqual(['きょう']);
   });
+  it('learner check 7 Dec 2026: 茶畑 is one word ちゃばたけ; 宝物 in the retellings reads たからもの', () => {
+    const all = tokensJson as unknown as Record<string, PreToken[]>;
+    const of = (w: string) => new Set(tokens.filter((t) => t[0] === w).map((t) => t[2]));
+    expect([...of('茶畑')]).toEqual(['ちゃばたけ']);
+    expect(all['ja.scene.009']!.some((t) => t[0] === '畑')).toBe(false);
+    expect(all['ja.theme.tea-field#title']!.map((t) => t[0])).toContain('茶畑');
+    expect([...of('宝物')]).toEqual(['たからもの']);
+    expect(all['ja.pd.momotaro.n5.s12']!.find((t) => t[0] === '宝物')?.[2]).toBe('たからもの');
+  });
 });
 
 describe('ja word details (golden)', () => {
