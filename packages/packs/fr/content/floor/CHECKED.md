@@ -20,3 +20,7 @@ Deleted:
 ## Pretest sentences added on 2026-12-07 — not checked yet
 
 Owner decision 7 Dec 2026 (ALGORITHMS §26.1): three grammar units had only one practice sentence in their own (neutral) register, so they got no guess-first pretest. Two AI-drafted neutral sentences were added to each (`tools/content-pipeline/generated/fr/s1-refill-02.json`, same automatic QC, audio rendered with the pack voice). They have **not** been checked by the owner or a native speaker yet: `fr.gram.PT01#7`, `#8`, `fr.gram.PT09#7`, `#8`, `fr.gram.AR03#7`, `#8`.
+
+## More pretest sentences added on 2026-12-07 — not checked yet
+
+Owner decision 7 Dec 2026 (ALGORITHMS §26.1): the 13 remaining grammar units with only one practice sentence in their own (neutral) register got two AI-drafted neutral sentences each (`tools/content-pipeline/generated/fr/s1-refill-03.json`, same automatic QC, audio rendered with the pack voice). They have **not** been checked by the owner or a native speaker yet: `#7` and `#8` of `fr.gram.AJ01`, `AJ02`, `FU01`, `GR01`, `OR02`, `PP01`, `PR02`, `PR04`, `PR06`, `PR09`, `RL02`, `SJ07`, `SJ08`.

@@ -24,3 +24,7 @@ Deleted:
 ## M7 es-pilot additions — not checked yet
 
 The check above covers only the 30 M1 fixture units and the M1 floor lines (5 scenes, 8 natural items, 7 culture lines). The M7 pilot content added on 2026-12-03 has **not** been checked by the owner or a native speaker: 290 new units (1,740 sentences), scenes `es.scene.006`–`012`, natural items `es.nat.009`–`020`, culture lines `es.cul.009`–`016` and the story season `content/story/season-1.json`. It passed the automatic QC only (`tools/content-pipeline/reports/es-pilot.json`) and stays labelled "AI-drafted, unreviewed". The review sheet is `docs/review/M7-es-pilot-sample.md` (risk-weighted sample, ADR-0045).
+
+## Pretest sentences added on 2026-12-07 — not checked yet
+
+Owner decision 7 Dec 2026 (ALGORITHMS §26.1): 11 grammar units had only one practice sentence in their own (neutral) register, so they got no guess-first pretest. Two AI-drafted neutral sentences were added to each (`tools/content-pipeline/generated/es/s1-refill-03.json`, same automatic QC, audio rendered with the pack voice). They have **not** been checked by the owner or a native speaker yet: `#7` and `#8` of `es.gram.ES003`, `ES006`, `ES009`, `ES019`, `ES020`, `ES031`, `ES093`, `ES133`, `ES149`; `es.gram.ES021#8`, `#9`; `es.gram.ES005#11`, `#12`.
