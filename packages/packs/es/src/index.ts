@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackStorySeason, PackJourney } from '@lw/core';
-import type { PackGlossary, PackHook, PackPdText, PackThemes } from '@lw/core';
+import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackThemes } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
@@ -52,6 +52,8 @@ export const pack: LanguagePack = {
   glossary: { load: async () => (await import('../content/lookup/glossary.json')).default as PackGlossary },
   // §3.17c memory hooks, session themes and media-corner tips (ADR-0053 Proposed): AI-drafted, own words, on demand
   hooks: { load: async () => (await import('../content/hooks/hooks.json')).default as PackHook[] },
+  // ADR-0058 task cues: pattern + plain meaning per grammar unit in en/de/zh (AI-drafted, unreviewed), on demand
+  cues: { load: async () => (await import('../content/seed/cues.json')).default as PackTaskCues },
   themes: { load: async () => (await import('../content/hooks/themes.json')).default as PackThemes },
 };
 

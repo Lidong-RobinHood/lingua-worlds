@@ -5,7 +5,7 @@
 import { PIECES_DISTRACTORS, PIECES_MAX_NEEDED, PIECES_MAX_PARTS, PIECES_MAX_STABILITY_DAYS } from '../config/defaults';
 export { PIECES_MAX_NEEDED };
 import type { Mode, PickerContext } from '../model/enums';
-import type { CheckMode, CheckResult, WordSegment } from '../ports/pack';
+import type { CheckMode, CheckResult, LanguagePack, PreToken, WordSegment } from '../ports/pack';
 import type { Rng } from '../ports/platform';
 import { isScreenContext } from '../engine/AuditService';
 import { tapSegments } from './FirstEncounter';
@@ -204,4 +204,65 @@ export function piecesOffered(i: { enabled: boolean; mode: Mode; context?: Picke
   if (!i.enabled || !isScreenContext({ mode: i.mode, context: i.context ?? 'home' })) return false;
   if (i.kind === 'new' || i.kind === 'reask') return true;
   return (i.stability ?? 0) < PIECES_MAX_STABILITY_DAYS;
+}
+
+/**
+ * ADR-0058: a word splitter for answers from the pack's build-time tokens (packs without a runtime splitter, e.g. no
+ * spaces). An answer is cut into whole tokens when a run of consecutive tokens of one line spells it exactly
+ * (spaces ignored); otherwise there are no segments and the answer stays whole and typed (never letter fragments,
+ * ADR-0047 addenda 2/3). Results are cached per answer.
+ */
+export function tokenRunSegmenter(tokens: Readonly<Record<string, readonly PreToken[]>>): (text: string) => WordSegment[] {
+  const lines = [...new Set(Object.values(tokens))].map((toks) => {
+    const surfaces = toks.map((t) => t[0]);
+    const starts: number[] = [];
+    let pos = 0;
+    for (const sf of surfaces) {
+      starts.push(pos);
+      pos += sf.length;
+    }
+    return { joined: surfaces.join(''), surfaces, starts };
+  });
+  const cache = new Map<string, WordSegment[]>();
+  const runOf = (text: string, want: string): WordSegment[] => {
+    for (const l of lines) {
+      for (let at = l.joined.indexOf(want); at >= 0; at = l.joined.indexOf(want, at + 1)) {
+        const first = l.starts.indexOf(at);
+        const last = l.starts.findIndex((st, k) => st + l.surfaces[k]!.length === at + want.length);
+        if (first < 0 || last < first) continue;
+        // offsets index `text` (which may hold spaces the tokens do not)
+        let pos = 0;
+        const out = l.surfaces.slice(first, last + 1).map((sf) => {
+          const start = text.indexOf(sf, pos);
+          pos = start + sf.length;
+          return { text: sf, start, end: pos };
+        });
+        if (out.every((sg) => sg.start >= 0)) return out;
+      }
+    }
+    return [];
+  };
+  return (text: string) => {
+    let out = cache.get(text);
+    if (!out) {
+      const want = text.replace(/\s+/gu, '');
+      out = want ? runOf(text, want) : [];
+      cache.set(text, out);
+    }
+    return out;
+  };
+}
+
+const tokenizers = new WeakMap<object, Promise<((text: string) => WordSegment[]) | undefined>>();
+
+/** The word splitter word pieces use for a pack: its runtime splitter, else its build-time tokens, else none. */
+export function piecesTokenizer(pack: Pick<LanguagePack, 'text'> & { tokens?: LanguagePack['tokens'] }): Promise<((text: string) => WordSegment[]) | undefined> {
+  if (pack.text.segmentWords) return Promise.resolve(pack.text.segmentWords);
+  if (!pack.tokens) return Promise.resolve(undefined);
+  let t = tokenizers.get(pack);
+  if (!t) {
+    t = pack.tokens.load().then(tokenRunSegmenter, () => undefined);
+    tokenizers.set(pack, t);
+  }
+  return t;
 }

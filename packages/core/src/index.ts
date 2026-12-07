@@ -28,6 +28,7 @@ export * from './engine/Workload';
 export * from './session/SessionBuilder';
 export * from './engine/Misconception';
 export * from './session/FirstEncounter';
+export * from './session/TaskCues';
 export * from './engine/LapseRescue';
 export * from './memory/MemoryHooks';
 export * from './engine/EveningMorning';

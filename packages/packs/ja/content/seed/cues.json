@@ -1,0 +1,487 @@
+{
+ "about": "ADR-0058 task cues: per grammar unit a short pattern in the target language and a plain meaning per app language, for the \"Show the pattern\" hint and the notice instruction. AI-drafted (Claude, 7 Dec 2026), own words, unreviewed.",
+ "verification": "ai-drafted",
+ "kind": "means",
+ "items": {
+  "ja.gram.G054": {
+   "p": "〜に限って",
+   "m": {
+    "en": "just when (unluckily)",
+    "de": "ausgerechnet dann, wenn",
+    "zh": "偏偏在……的时候"
+   }
+  },
+  "ja.gram.G019": {
+   "p": "〜にもかかわらず",
+   "m": {
+    "en": "despite",
+    "de": "trotz",
+    "zh": "尽管"
+   }
+  },
+  "ja.gram.G114": {
+   "p": "〜わけがない",
+   "m": {
+    "en": "there is no way that",
+    "de": "auf keinen Fall",
+    "zh": "不可能"
+   }
+  },
+  "ja.gram.G131": {
+   "p": "〜に違いない",
+   "m": {
+    "en": "must surely be",
+    "de": "muss bestimmt sein",
+    "zh": "一定是"
+   }
+  },
+  "ja.gram.G144": {
+   "p": "〜がち",
+   "m": {
+    "en": "tends to (a bad habit)",
+    "de": "neigt dazu (leider)",
+    "zh": "容易……（不好的倾向）"
+   }
+  },
+  "ja.gram.G161": {
+   "p": "〜とたん（に）",
+   "m": {
+    "en": "the very moment",
+    "de": "genau in dem Moment, als",
+    "zh": "刚一……就"
+   }
+  },
+  "ja.gram.G174": {
+   "p": "〜をきっかけに",
+   "m": {
+    "en": "taking … as the start",
+    "de": "ausgelöst durch",
+    "zh": "以……为契机"
+   }
+  },
+  "ja.gram.G186": {
+   "p": "〜をめぐって",
+   "m": {
+    "en": "around (a dispute about)",
+    "de": "rund um (Streit über)",
+    "zh": "围绕"
+   }
+  },
+  "ja.gram.G198": {
+   "p": "〜に基づいて",
+   "m": {
+    "en": "based on",
+    "de": "auf Grundlage von",
+    "zh": "根据"
+   }
+  },
+  "ja.gram.G250": {
+   "p": "〜ものだ",
+   "m": {
+    "en": "that is how it is / used to",
+    "de": "so ist das eben / früher oft",
+    "zh": "本来就是；以前常常"
+   }
+  },
+  "ja.gram.G262": {
+   "p": "〜（さ）せられる",
+   "m": {
+    "en": "be made to do",
+    "de": "gezwungen werden zu",
+    "zh": "被迫"
+   }
+  },
+  "ja.gram.G272": {
+   "p": "〜ちゃう",
+   "m": {
+    "en": "end up doing (casual)",
+    "de": "am Ende tun (locker)",
+    "zh": "……掉了（口语）"
+   }
+  },
+  "ja.gram.G039": {
+   "p": "〜としたら",
+   "m": {
+    "en": "if (supposing)",
+    "de": "angenommen, dass",
+    "zh": "假如"
+   }
+  },
+  "ja.gram.G055": {
+   "p": "〜に限り",
+   "m": {
+    "en": "only for",
+    "de": "nur für",
+    "zh": "仅限"
+   }
+  },
+  "ja.gram.G115": {
+   "p": "〜わけではない",
+   "m": {
+    "en": "it doesn't mean that",
+    "de": "das heißt nicht, dass",
+    "zh": "并不是说"
+   }
+  },
+  "ja.gram.G203": {
+   "p": "〜に応じて",
+   "m": {
+    "en": "depending on",
+    "de": "je nach",
+    "zh": "根据……（相应地）"
+   }
+  },
+  "ja.gram.G273": {
+   "p": "〜てる",
+   "m": {
+    "en": "is doing (casual)",
+    "de": "gerade dabei (locker)",
+    "zh": "正在……（口语）"
+   }
+  },
+  "ja.gram.G007": {
+   "p": "〜ものだから",
+   "m": {
+    "en": "because (excuse)",
+    "de": "weil eben (Entschuldigung)",
+    "zh": "因为……（辩解）"
+   }
+  },
+  "ja.gram.G020": {
+   "p": "〜ものの",
+   "m": {
+    "en": "although",
+    "de": "zwar …, aber",
+    "zh": "虽然……但是"
+   }
+  },
+  "ja.gram.G056": {
+   "p": "〜に限らず",
+   "m": {
+    "en": "not only",
+    "de": "nicht nur",
+    "zh": "不仅限于"
+   }
+  },
+  "ja.gram.G068": {
+   "p": "〜ばかりか",
+   "m": {
+    "en": "not only … but even",
+    "de": "nicht nur, sondern sogar",
+    "zh": "不仅……甚至"
+   }
+  },
+  "ja.gram.G145": {
+   "p": "〜気味",
+   "m": {
+    "en": "a bit, slightly",
+    "de": "ein bisschen, leicht",
+    "zh": "有点儿"
+   }
+  },
+  "ja.gram.G187": {
+   "p": "〜に対して",
+   "m": {
+    "en": "towards / in contrast to",
+    "de": "gegenüber / im Gegensatz zu",
+    "zh": "对于；与……相对"
+   }
+  },
+  "ja.gram.G227": {
+   "p": "〜といった",
+   "m": {
+    "en": "such as",
+    "de": "wie zum Beispiel",
+    "zh": "……等"
+   }
+  },
+  "ja.gram.G263": {
+   "p": "〜（さ）せていただく",
+   "m": {
+    "en": "allow me to (humble)",
+    "de": "ich darf (sehr höflich)",
+    "zh": "请允许我"
+   }
+  },
+  "ja.gram.GP01": {
+   "p": "〜を目的として",
+   "m": {
+    "en": "with the aim of",
+    "de": "mit dem Ziel",
+    "zh": "以……为目的"
+   }
+  },
+  "ja.gram.G044": {
+   "p": "〜ない限り",
+   "m": {
+    "en": "unless",
+    "de": "außer wenn",
+    "zh": "只要不……就"
+   }
+  },
+  "ja.gram.G116": {
+   "p": "〜ようがない",
+   "m": {
+    "en": "there is no way to",
+    "de": "keine Möglichkeit zu",
+    "zh": "无法"
+   }
+  },
+  "ja.gram.G134": {
+   "p": "〜らしい",
+   "m": {
+    "en": "apparently / typical of",
+    "de": "anscheinend / typisch",
+    "zh": "好像；像……样的"
+   }
+  },
+  "ja.gram.G147": {
+   "p": "〜っぽい",
+   "m": {
+    "en": "-ish, like",
+    "de": "irgendwie, -lich",
+    "zh": "有点像……"
+   }
+  },
+  "ja.gram.G162": {
+   "p": "〜て以来",
+   "m": {
+    "en": "ever since",
+    "de": "seit",
+    "zh": "自从……以来"
+   }
+  },
+  "ja.gram.G172": {
+   "p": "〜にあたって",
+   "m": {
+    "en": "when starting",
+    "de": "beim Beginn von",
+    "zh": "在……之际"
+   }
+  },
+  "ja.gram.G185": {
+   "p": "〜に関して",
+   "m": {
+    "en": "about, regarding",
+    "de": "über, bezüglich",
+    "zh": "关于"
+   }
+  },
+  "ja.gram.G208": {
+   "p": "〜を問わず",
+   "m": {
+    "en": "no matter",
+    "de": "egal welche",
+    "zh": "不论"
+   }
+  },
+  "ja.gram.G218": {
+   "p": "〜ほど〜はない",
+   "m": {
+    "en": "nothing is as … as",
+    "de": "nichts ist so … wie",
+    "zh": "没有比……更……的"
+   }
+  },
+  "ja.gram.G251": {
+   "p": "〜ことだ",
+   "m": {
+    "en": "you should",
+    "de": "du solltest",
+    "zh": "应该"
+   }
+  },
+  "ja.gram.G264": {
+   "p": "〜られる",
+   "m": {
+    "en": "something happened to me (passive)",
+    "de": "mir ist passiert (Passiv)",
+    "zh": "被……（受害被动）"
+   }
+  },
+  "ja.gram.G024": {
+   "p": "〜からといって",
+   "m": {
+    "en": "just because",
+    "de": "nur weil",
+    "zh": "并不能因为……就"
+   }
+  },
+  "ja.gram.G057": {
+   "p": "〜かぎり",
+   "m": {
+    "en": "as long as",
+    "de": "solange",
+    "zh": "只要"
+   }
+  },
+  "ja.gram.G076": {
+   "p": "〜さえ",
+   "m": {
+    "en": "even",
+    "de": "sogar",
+    "zh": "甚至；连"
+   }
+  },
+  "ja.gram.G121": {
+   "p": "〜どころではない",
+   "m": {
+    "en": "no time for",
+    "de": "keine Zeit für",
+    "zh": "哪顾得上"
+   }
+  },
+  "ja.gram.G209": {
+   "p": "〜にかかわらず",
+   "m": {
+    "en": "regardless of",
+    "de": "unabhängig von",
+    "zh": "不管"
+   }
+  },
+  "ja.gram.G275": {
+   "p": "〜じゃん",
+   "m": {
+    "en": "isn't it? (casual)",
+    "de": "oder? (locker)",
+    "zh": "不是……嘛"
+   }
+  },
+  "ja.gram.G058": {
+   "p": "〜かぎりでは",
+   "m": {
+    "en": "as far as … knows",
+    "de": "soweit … weiß",
+    "zh": "据……所知"
+   }
+  },
+  "ja.gram.G105": {
+   "p": "〜ほかない",
+   "m": {
+    "en": "have no choice but",
+    "de": "bleibt nichts anderes, als",
+    "zh": "只好"
+   }
+  },
+  "ja.gram.G142": {
+   "p": "〜わけだ",
+   "m": {
+    "en": "no wonder",
+    "de": "kein Wunder",
+    "zh": "难怪"
+   }
+  },
+  "ja.gram.G149": {
+   "p": "〜だらけ",
+   "m": {
+    "en": "full of",
+    "de": "voller",
+    "zh": "满是"
+   }
+  },
+  "ja.gram.G165": {
+   "p": "〜かと思うと",
+   "m": {
+    "en": "no sooner … than",
+    "de": "kaum …, da",
+    "zh": "刚……就"
+   }
+  },
+  "ja.gram.G173": {
+   "p": "〜に際して",
+   "m": {
+    "en": "on the occasion of",
+    "de": "anlässlich",
+    "zh": "值此……之际"
+   }
+  },
+  "ja.gram.G188": {
+   "p": "〜に関わる",
+   "m": {
+    "en": "that affects",
+    "de": "das betrifft",
+    "zh": "关系到"
+   }
+  },
+  "ja.gram.G254": {
+   "p": "〜に過ぎない",
+   "m": {
+    "en": "is only, no more than",
+    "de": "ist nur",
+    "zh": "只不过"
+   }
+  },
+  "ja.gram.G267": {
+   "p": "〜てもらう",
+   "m": {
+    "en": "have someone do",
+    "de": "jemanden … lassen",
+    "zh": "请别人为我做"
+   }
+  },
+  "ja.gram.G015": {
+   "p": "〜以上（は）",
+   "m": {
+    "en": "since, now that",
+    "de": "da nun einmal",
+    "zh": "既然"
+   }
+  },
+  "ja.gram.G027": {
+   "p": "〜くせに",
+   "m": {
+    "en": "even though (blaming)",
+    "de": "obwohl doch (Vorwurf)",
+    "zh": "明明……却"
+   }
+  },
+  "ja.gram.G069": {
+   "p": "〜ばかりでなく",
+   "m": {
+    "en": "not only",
+    "de": "nicht nur",
+    "zh": "不仅"
+   }
+  },
+  "ja.gram.G091": {
+   "p": "〜てならない",
+   "m": {
+    "en": "can't help feeling",
+    "de": "kann nicht anders, als",
+    "zh": "……得不得了"
+   }
+  },
+  "ja.gram.G122": {
+   "p": "〜どころか",
+   "m": {
+    "en": "far from",
+    "de": "weit gefehlt, im Gegenteil",
+    "zh": "别说……反而"
+   }
+  },
+  "ja.gram.G199": {
+   "p": "〜をもとに",
+   "m": {
+    "en": "based on, from",
+    "de": "auf Basis von",
+    "zh": "以……为基础"
+   }
+  },
+  "ja.gram.G221": {
+   "p": "〜というより",
+   "m": {
+    "en": "rather than",
+    "de": "eher als",
+    "zh": "与其说……不如说"
+   }
+  },
+  "ja.gram.G228": {
+   "p": "〜をはじめ",
+   "m": {
+    "en": "starting with",
+    "de": "allen voran",
+    "zh": "以……为首"
+   }
+  }
+ }
+}

@@ -386,6 +386,13 @@ interface PackHook { id: string; unitId: string; kind: 'mnemonic' | 'media' | 'c
 - **Copyright boundary (binding, pipeline blockers):** works, people and media are named and described in our own words; nothing longer than a short title is quoted (`long-quote`: more than 6 words or 14 CJK characters inside quotation marks, unless the hook records a public-domain basis in `pd`); no links (`link`); no dialogue, lyrics, images, logos or audio. Facts from general knowledge carry `factCheck: 'not-rechecked'` and the UI says so. All content ships "AI-drafted, unreviewed" with `content/hooks/PROVENANCE.md` (own content, PRIVACY_AND_LICENSES §5.3).
 - Authoring: `tools/content-pipeline/generated/<pack>/hooks.json` → `pnpm content:hooks <pack>` (schema, QC, assembly). `pnpm check:packs <id>` checks shipped hooks and themes in both tiers.
 
+### 3.17e Task cues (optional capability `cues`; ADR-0058)
+```ts
+cues?: { load(): Promise<PackTaskCues> };   // content/seed/cues.json, loaded on demand
+interface PackTaskCues { kind: 'means' | 'shows'; items: Record<unitId, { p: string /* pattern, TL */; m: Record<lang, string> /* plain meaning */ }> }
+```
+Plain words a session card uses to say what to do, in the app language only: the fill-the-gap "Show the pattern" hint ("Use the pattern 〜に限って — 'just when (unluckily)'") and the notice instruction ("Tap the words that mean …"; `kind: 'shows'` → "Tap the words that show: …" for points described by their form, e.g. fr/es grammar). Every seed grammar unit gets a pattern and a meaning in every support language; AI-drafted, own words, unreviewed (the file says so). Missing → the unit gloss with bracket notes and placeholders removed (core `plainGloss`). Not evidence; the pattern hint counts as a hint (ALGORITHMS §3.3). `pnpm check:packs <id>` checks it in both tiers.
+
 ### 3.17d Journey: rail, guide and places (optional capability `journey`; ADR-0056, look accepted 7 Dec 2026, rest Proposed)
 ```ts
 journey?: { load(): Promise<PackJourney> };   // content/journey/journey.json, loaded on demand
