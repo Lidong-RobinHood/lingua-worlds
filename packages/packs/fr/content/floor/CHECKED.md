@@ -16,3 +16,7 @@ Deleted:
 - `fr.nat.002` — 'On devrait éventuellement chercher' sounds forced in casual speech; 'peut-être' would be natural.
 - `fr.nat.005` — 'mais effectivement' has nothing earlier to confirm, so the discourse marker is misused.
 - `fr.nat.027` — 'peut éventuellement coûter cher' means 'could possibly', but the gloss says 'can end up costing', which is the false-friend reading.
+
+## Pretest sentences added on 2026-12-07 — not checked yet
+
+Owner decision 7 Dec 2026 (ALGORITHMS §26.1): three grammar units had only one practice sentence in their own (neutral) register, so they got no guess-first pretest. Two AI-drafted neutral sentences were added to each (`tools/content-pipeline/generated/fr/s1-refill-02.json`, same automatic QC, audio rendered with the pack voice). They have **not** been checked by the owner or a native speaker yet: `fr.gram.PT01#7`, `#8`, `fr.gram.PT09#7`, `#8`, `fr.gram.AR03#7`, `#8`.

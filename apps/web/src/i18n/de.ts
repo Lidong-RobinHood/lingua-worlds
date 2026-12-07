@@ -375,6 +375,7 @@ export const de: Record<MessageKey, string> = {
   "calendar.link": "Kalender · {lang}",
   "calendar.title": "Kalender · {lang}",
   "calendar.region": "Region",
+  "calendar.regionPack": "Region dieser Sprache: {region}",
   "calendar.regionDevice": "Von diesem Gerät: {region}",
   "calendar.regionNone": "überall",
   "calendar.help": "Feste und Feiertage rund um heute. Sie bringen etwas Kultur dazu und ändern nie deine Wiederholungen. Nichts ist an ein Datum gebunden.",

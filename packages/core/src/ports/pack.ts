@@ -413,6 +413,11 @@ export interface PackCalendarEvent extends CalendarEvent {
   review: 'unreviewed' | 'approved';
 }
 export interface PackCalendar {
+  /**
+   * The language's own region(s) (ISO 3166-1, e.g. ["JP"]): the calendar's default region when the learner has not
+   * chosen one (ADR-0057). Each must be in some event's `regionScope`.
+   */
+  homeRegions: string[];
   events: PackCalendarEvent[];
   /** precomputed date tables (ALGORITHMS §21; none needed when every rule is fixed, weekday or Easter-based). */
   tables: CalendarTables;

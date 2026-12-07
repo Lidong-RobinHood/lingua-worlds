@@ -988,7 +988,7 @@ Unit tests: gate conditions; gate opens from text-route D stability alone; audio
 ## 21. Culture calendar (`culture/CalendarEngine.ts`)
 
 - Event date kinds: `fixed` (month/day), `weekday` (nth weekday of month; last weekday), `computed` (Easter-based via the anonymous Gregorian algorithm; lunar/solar-term dates from a precomputed pack table covering the next 5 years, regenerated at each pack release; a table to 2040 is **[P]**).
-- Region = `profileLang.calendarRegion ?? LocaleRegion.region()` **[ADR-0010]**; southern-hemisphere season flips for LatAm/Oceania are **[P]** (until then seasonal events carry their region scope and northern-hemisphere seasons).
+- Region = `profileLang.calendarRegion` (the learner's remembered choice) `??` the pack's own regions `PackCalendar.homeRegions` `??` `LocaleRegion.region()` **[ADR-0010, amended by ADR-0057]**; with several regions an event matches when it matches any of them; southern-hemisphere season flips for LatAm/Oceania are **[P]** (until then seasonal events carry their region scope and northern-hemisphere seasons).
 - `activeEvents(lang, now)` = events whose window `[start − 7 d, start + 3 d]` contains today and whose `regionScope` matches; ordered by proximity. Drives the Home strip, culture fillers and weekly theme rotation (never changes FSRS scheduling). Missed events stay in an archive; nothing is date-locked.
 Unit tests: Easter 2027 = 28 March; "third Thursday of November 2026" = 19 November; window membership; region filter; (with [P]) southern hemisphere season flip.
 

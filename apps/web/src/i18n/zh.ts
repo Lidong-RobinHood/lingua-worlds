@@ -375,6 +375,7 @@ export const zh: Record<MessageKey, string> = {
   "calendar.link": "日历 · {lang}",
   "calendar.title": "日历 · {lang}",
   "calendar.region": "地区",
+  "calendar.regionPack": "该语言的地区：{region}",
   "calendar.regionDevice": "按本设备：{region}",
   "calendar.regionNone": "所有地区",
   "calendar.help": "近期的节日和假日。它们带来一点文化气息，从不改变你的复习安排。这里的内容都不受日期限制。",

@@ -1,5 +1,6 @@
 // UI_SPEC §3.12 seasonal calendar (M6): the calendar view per pack (the Home strip lives in CultureStrip.tsx so this
-// screen stays out of the Today bundle) — region (device, or the learner's per-pack override, ADR-0010), coming up, later this year and the
+// screen stays out of the Today bundle) — region (the language's own region(s), or the learner's remembered choice, which may
+// be the device region; ADR-0057 amending ADR-0010), coming up, later this year and the
 // archive (nothing is locked by date). Pack data, AI-drafted and visibly unreviewed. Never touches scheduling.
 import { activeEvents, archivedEvents, upcomingEvents } from '@lw/core';
 import type { ActiveEvent, PackCalendarEvent } from '@lw/core';
@@ -37,14 +38,18 @@ export function CalendarView({ lang }: { lang: string }) {
   const pack = s.packs.find((p) => p.pack.manifest.lang === lang)?.pack;
   const row = langs.find((l) => l.lang === lang);
   const device = s.deviceRegion();
-  const region = regionOf(row, device);
   const cal = usePackCalendar(pack);
   if (!profile || !pack?.calendar || !cal) return null;
+  const resolved = regionOf(row, cal, device);
+  const region = resolved.regions;
   const today = s.clock.localDayKey(s.clock.now());
   const now = activeEvents(cal.events, today, region, cal.tables);
   const next = upcomingEvents(cal.events, today, region, cal.tables).filter((u) => !now.some((a) => a.event.id === u.event.id));
   const past = archivedEvents(cal.events, today, region, cal.tables).filter((p) => !now.some((a) => a.event.id === p.event.id));
   const codes = [...new Set(cal.events.flatMap((e) => e.regionScope))].filter((c) => c !== '*').sort();
+  const home = cal.homeRegions;
+  // the device region stays a manual choice even when this pack has no events for it (ADR-0057)
+  const choices = device && !codes.includes(device) ? [device, ...codes] : codes;
   const regionName = (c: string) => {
     try {
       return new Intl.DisplayNames([uiLang], { type: 'region' }).of(c.split('-')[0]!) + (c.includes('-') ? ` (${c})` : '');
@@ -64,18 +69,22 @@ export function CalendarView({ lang }: { lang: string }) {
     <Screen title={t('calendar.title', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
       <label htmlFor="cal-region">{t('calendar.region')}</label>
       <select id="cal-region" value={row?.calendarRegion ?? ''} onChange={(e) => void save(e.target.value)}>
-        <option value="">{t('calendar.regionDevice', { region: device ? regionName(device) : t('calendar.regionNone') })}</option>
-        {codes.map((c) => (
+        <option value="">
+          {home.length > 0
+            ? t('calendar.regionPack', { region: home.map(regionName).join(', ') })
+            : t('calendar.regionDevice', { region: device ? regionName(device) : t('calendar.regionNone') })}
+        </option>
+        {choices.map((c) => (
           <option key={c} value={c}>
-            {regionName(c)}
+            {c === device && !codes.includes(c) ? t('calendar.regionDevice', { region: regionName(c) }) : regionName(c)}
           </option>
         ))}
       </select>
       <p className="muted small">{t('calendar.help')}</p>
-      {/* ADR-0010 keeps the device region as the default; when this pack has nothing for it, say so and name its regions */}
-      {region && now.length + next.length + past.length === 0 && codes.length > 0 && (
+      {/* ADR-0057: the default is the language's own region; only a manually chosen region can come up empty — then say so and name its regions */}
+      {resolved.source === 'manual' && row?.calendarRegion && now.length + next.length + past.length === 0 && codes.length > 0 && (
         <p className="card" role="status" data-testid="calendar-other-region">
-          {t('calendar.noneForRegion', { region: regionName(region), regions: codes.map(regionName).join(', ') })}
+          {t('calendar.noneForRegion', { region: regionName(row.calendarRegion), regions: codes.map(regionName).join(', ') })}
         </p>
       )}
       <h2>{t('calendar.now')}</h2>

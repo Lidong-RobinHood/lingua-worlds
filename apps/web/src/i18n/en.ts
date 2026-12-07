@@ -374,6 +374,7 @@ export const en = {
   "calendar.link": "Calendar · {lang}",
   "calendar.title": "Calendar · {lang}",
   "calendar.region": "Region",
+  "calendar.regionPack": "This language's region: {region}",
   "calendar.regionDevice": "From this device: {region}",
   "calendar.regionNone": "everywhere",
   "calendar.help": "Festivals and holidays around now. They add a culture touch; they never change your reviews. Nothing here is locked by date.",

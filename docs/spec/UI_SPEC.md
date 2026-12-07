@@ -66,7 +66,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 6. **When and where do you practise?** Context chips (transit, walk, gym, home, desk, car); transit asks "Listen with earphones (default) or use the screen?" (`transit-audio` / `transit-screen`); typical session lengths; optional if-then plans ("If I start my walk, then I play an episode") → offers .ics/Shortcut deep links.
 7. **Transfer preview** (per pack): "What your languages give you here" — script track, cognate fast track size, expected hours as a range with source, interference watch with other targets. Wording: "may help / may interfere". Editable assumptions ("I don't read traditional characters").
 8. **Placement** (optional now, recommended): 10 / 20 / 40 minutes (§3.4); or "Start easy and let the app find my level". **Until M4** only the minimal probe exists: "Check my level (about 5 minutes)" (ALGORITHMS §6.4a; written production and reading, 6 items each per study pack), also offered under Settings → Languages; the 10/20/40-minute choice appears from M4.
-9. **Region** for the calendar: detected from the device, shown for confirmation, changeable.
+9. **Region** for the calendar: the study language's own region(s) from the pack by default (ADR-0057), shown for confirmation, changeable (the device region is one of the choices).
 10. **Done**: Home with the first 5-minute session suggested.
 
 ### 3.2a Journal — Journey shell "Night train" (ADR-0056; look accepted 7 Dec 2026, behind the review flag)
@@ -202,7 +202,7 @@ Captured words/phrases with source; actions: add (creates `mined`/`captured` uni
 - Plateau message (if active): "Time for a new challenge?" with the chosen actions.
 
 ### 3.12 Culture shelf and seasonal calendar
-Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view for the region (detected/overridden) with upcoming events and archive (nothing locked by date; a date in another year than today shows its year; when the pack has no event for the region, a calm hint names the pack's regions and no empty heading is shown); per-language toggle "calendar skin on/off".
+Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view for the region (by default the language's own region(s) from the pack, else the learner's remembered choice, which may be the device region — ADR-0057) with upcoming events and archive (nothing locked by date; a date in another year than today shows its year; when a manually chosen region has no event in the pack, a calm hint names the pack's regions and no empty heading is shown); per-language toggle "calendar skin on/off".
 
 ### 3.13 Story season
 Season card (cover from world ornaments), chapter list (open/done/skipped; never locked by time), chapter page: audio episode (opens commute player), reading scene (reader), speaking scene, curiosity hook; [Skip to scene] always available. Dialogue-wave status is [P].

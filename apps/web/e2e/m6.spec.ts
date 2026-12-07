@@ -2,7 +2,7 @@
 // message, quests and collectibles (step 1); calendar (step 2), culture shelf (step 3) and the practice mock (step 4).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, runSession, openMore, tab } from './helpers';
+import { dump, onboard, runSession, openMore, switchLang, tab } from './helpers';
 
 const LANG = 'es';
 
@@ -107,28 +107,62 @@ test('M6 ES: a finished screen session moves the "screen sessions" quest', async
   if (had) await expect(page.getByTestId('home-quests').filter({ hasText: 'screen session' })).toContainText('1 / 3');
 });
 
-test('calendar in December (learner check 7 Dec 2026): a device region the pack does not cover says so; next year is named', async ({ page }) => {
+test('calendar in December (ADR-0057): the language\'s own region by default; a manual region without events says so; next year is named', async ({ page }) => {
   test.setTimeout(90_000);
   await page.clock.install({ time: new Date('2026-12-07T10:00:00') });
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
   await openMore(page);
   await page.getByRole('button', { name: 'Calendar · español' }).click();
-  // the test device (en-US) is outside this pack's regions: a calm hint names them, no empty "Coming up" heading
-  await expect(page.getByTestId('calendar-other-region')).toContainText('Spain');
-  await expect(page.getByRole('heading', { name: 'Coming up' })).toHaveCount(0);
-  await axe(page);
-  await page.getByLabel('Region').selectOption('ES');
+  // the test device (en-US) is outside this pack's regions, but the default is the language's own region (Spain)
+  await expect(page.getByLabel('Region')).toHaveValue('');
+  await expect(page.getByLabel('Region').locator('option').first()).toHaveText(/Spain/);
   await expect(page.getByTestId('calendar-other-region')).toHaveCount(0);
   const reyes = page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: 'Día de Reyes' });
   await expect(reyes).toContainText(/2027/);
   await expect(page.getByTestId('calendar-next').getByTestId('calendar-event').first()).toContainText(/2027|December/);
+  await axe(page);
+  // the device region stays a manual choice; the pack has nothing for it: a calm hint names its regions, no empty heading
+  await page.getByLabel('Region').selectOption('US');
+  await expect(page.getByTestId('calendar-other-region')).toContainText('Spain');
+  await expect(page.getByRole('heading', { name: 'Coming up' })).toHaveCount(0);
+  await axe(page);
+  const pl = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; calendarRegion?: string }[];
+  expect(pl.find((r) => r.lang === LANG)!.calendarRegion).toBe('US');
+  // back to the language's own region: the remembered choice is cleared
+  await page.getByLabel('Region').selectOption('');
+  await expect(page.getByTestId('calendar-other-region')).toHaveCount(0);
+  await expect(reyes).toBeVisible();
+});
+
+test('calendar default region follows the study language (ADR-0057): fresh profile in ja shows Japan, es shows Spain, picker untouched', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.clock.install({ time: new Date('2026-12-07T10:00:00') });
+  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }, { id: LANG, role: 'study', level: 'A1' }] });
+  await switchLang(page, 'ja');
+  await openMore(page);
+  await page.getByRole('button', { name: 'Calendar · 日本語' }).click();
+  await expect(page.getByLabel('Region').locator('option').first()).toHaveText(/Japan/);
+  await expect(page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: '大晦日' })).toBeVisible();
+  await expect(page.getByTestId('calendar-other-region')).toHaveCount(0);
+  await axe(page);
+  await page.getByRole('button', { name: 'Back' }).click();
+  await switchLang(page, LANG);
+  await openMore(page);
+  await page.getByRole('button', { name: 'Calendar · español' }).click();
+  await expect(page.getByLabel('Region').locator('option').first()).toHaveText(/Spain/);
+  await expect(page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: 'Día de Reyes' })).toBeVisible();
+  await expect(page.getByTestId('calendar-next')).not.toContainText('Día de Muertos');
+  await expect(page.getByTestId('calendar-other-region')).toHaveCount(0);
+  await axe(page);
+  const pl = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; calendarRegion?: string }[];
+  expect(pl.every((r) => r.calendarRegion === undefined)).toBe(true);
 });
 
 test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via the Easter rule, archive open', async ({ page }) => {
   test.setTimeout(120_000);
   await page.clock.install({ time: new Date('2027-01-03T10:00:00') });
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
-  // the test device reports a non-Spanish region: pick Spain for the ES calendar
+  // Spain is already the default (ADR-0057); picking it explicitly is remembered as a manual choice
   await openMore(page);
   await page.getByRole('button', { name: 'Calendar · español' }).click();
   await page.getByLabel('Region').selectOption('ES');

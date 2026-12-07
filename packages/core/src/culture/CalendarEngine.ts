@@ -100,19 +100,42 @@ export function eventDate(rule: CalendarRule, year: number, tables: CalendarTabl
   }
 }
 
-/** Region matching: a scope entry matches the region itself and its subdivisions ("ES" matches "ES-CT"); no region = no filter. */
-export function regionMatches(scope: readonly string[], region: string | undefined): boolean {
+/** One region, several regions (any of them), or none (= no filter). */
+export type CalendarRegionFilter = string | readonly string[] | undefined;
+
+/**
+ * Region matching: a scope entry matches the region itself and its subdivisions ("ES" matches "ES-CT"); with several
+ * regions an event matches when it matches any of them; no region = no filter.
+ */
+export function regionMatches(scope: readonly string[], region: CalendarRegionFilter): boolean {
   if (scope.length === 0 || scope.includes('*') || region === undefined) return true;
-  const r = region.toUpperCase();
-  return scope.some((s) => {
-    const u = s.toUpperCase();
-    return r === u || r.startsWith(`${u}-`);
+  const regions = typeof region === 'string' ? [region] : region;
+  if (regions.length === 0) return true;
+  return regions.some((rg) => {
+    const r = rg.toUpperCase();
+    return scope.some((s) => {
+      const u = s.toUpperCase();
+      return r === u || r.startsWith(`${u}-`);
+    });
   });
 }
 
-/** ADR-0010: region = the learner's per-pack override, else the device region. */
-export function calendarRegion(override: string | undefined, locale: { region(): string | undefined }): string | undefined {
-  return override ?? locale.region();
+export interface ResolvedCalendarRegion {
+  /** the regions the calendar filters by (undefined = no filter). */
+  regions: readonly string[] | undefined;
+  /** where they came from: the learner's remembered choice, the pack's own regions, the device, or nothing. */
+  source: 'manual' | 'pack' | 'device' | 'none';
+}
+
+/**
+ * ADR-0057 (amends ADR-0010): region = the learner's remembered per-pack choice, else the pack's own region(s)
+ * (`PackCalendar.homeRegions`), else the device region. The device region stays available as a manual choice.
+ */
+export function resolveCalendarRegion(o: { override: string | undefined; packRegions: readonly string[] | undefined; device: string | undefined }): ResolvedCalendarRegion {
+  if (o.override) return { regions: [o.override], source: 'manual' };
+  if (o.packRegions && o.packRegions.length > 0) return { regions: [...o.packRegions], source: 'pack' };
+  if (o.device) return { regions: [o.device], source: 'device' };
+  return { regions: undefined, source: 'none' };
 }
 
 export interface ActiveEvent {
@@ -137,7 +160,7 @@ function occurrences(e: CalendarEvent, todayN: number, tables: CalendarTables): 
  * §21 activeEvents: events whose window [start − 7 d, start + 3 d] contains today and whose regionScope matches,
  * ordered by proximity (then upcoming before past, then id).
  */
-export function activeEvents(events: readonly CalendarEvent[], todayKey: string, region: string | undefined, tables: CalendarTables = {}): ActiveEvent[] {
+export function activeEvents(events: readonly CalendarEvent[], todayKey: string, region: CalendarRegionFilter, tables: CalendarTables = {}): ActiveEvent[] {
   const t = dayNumberOfKey(todayKey);
   const out: ActiveEvent[] = [];
   for (const e of events) {
@@ -151,7 +174,7 @@ export function activeEvents(events: readonly CalendarEvent[], todayKey: string,
 }
 
 /** §21 archive: missed events stay available (nothing is date-locked) — occurrences whose window ended within the last year, most recent first. */
-export function archivedEvents(events: readonly CalendarEvent[], todayKey: string, region: string | undefined, tables: CalendarTables = {}): ActiveEvent[] {
+export function archivedEvents(events: readonly CalendarEvent[], todayKey: string, region: CalendarRegionFilter, tables: CalendarTables = {}): ActiveEvent[] {
   const t = dayNumberOfKey(todayKey);
   const out: ActiveEvent[] = [];
   for (const e of events) {
@@ -164,7 +187,7 @@ export function archivedEvents(events: readonly CalendarEvent[], todayKey: strin
 }
 
 /** Calendar view: the next occurrence of each event that starts after today within `days`, soonest first. */
-export function upcomingEvents(events: readonly CalendarEvent[], todayKey: string, region: string | undefined, tables: CalendarTables = {}, days = 366): ActiveEvent[] {
+export function upcomingEvents(events: readonly CalendarEvent[], todayKey: string, region: CalendarRegionFilter, tables: CalendarTables = {}, days = 366): ActiveEvent[] {
   const t = dayNumberOfKey(todayKey);
   const out: ActiveEvent[] = [];
   for (const e of events) {

@@ -36,8 +36,9 @@ for (const lang of ['ja', 'fr']) {
     const newGrammar = [...new Set(events.filter((e) => e.kind === 'review' && ['grammar', 'chunk'].includes(kindOf.get(e.unitId) ?? '')).map((e) => e.unitId))];
     // The pretest is a W item in another practice context than the entry task, and W asks in the unit's own register
     // first (§4 rotation), so a unit with a single own-register practice context gets no pretest today. Which units a
-    // plan introduces depends on the rng (CI flake, fr.gram.AR03/PT09). Open question for the owner (§26.1 says
-    // "always"); until then the check is per unit and deterministic.
+    // plan introduces depends on the rng (CI flake, fr.gram.AR03/PT09). Owner decision 7 Dec 2026: add content, not
+    // change the engine — AR03, PT09 and PT01 now have more sentences; the units still without a second one are the
+    // KNOWN_GAPS in packages/packs/<pack>/test/pretest.test.ts, so the check stays per unit until that list is empty.
     const contexts = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_contexts')) as { unitIds: string[]; register?: string; heldOut?: boolean; heldOutFor?: string[] }[];
     const practice = (id: string) => contexts.filter((c) => c.unitIds.includes(id) && !(c.heldOutFor?.includes(id) || (c.unitIds[0] === id && c.heldOut)));
     const ownRegister = (id: string) => practice(id).filter((c) => (c.register ?? 'neutral') === (units.find((u) => u.id === id)?.register ?? 'neutral')).length;
