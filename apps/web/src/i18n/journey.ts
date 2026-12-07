@@ -42,6 +42,7 @@ export const journeyEn = {
   'journey.page.noLine': 'No line that day — the visit still counts.',
   'journey.page.facts': '{min} min · {r} recalled · {n} new',
   'journey.unreviewed': 'Places and guide lines are AI-drafted; facts not re-checked.',
+  'journey.unreviewedChecked': 'Guide lines are AI-drafted and still await a native-speaker check; the place facts were checked on the web.',
   'journey.stamp.title': '{city} is in your passport',
   'journey.stamp.again': 'Back in {city}',
   'journey.stamp.label': 'Stamp: {city}, {date}',

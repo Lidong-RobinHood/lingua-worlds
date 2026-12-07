@@ -42,6 +42,7 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.page.noLine': 'An dem Tag kein Satz – der Besuch zählt trotzdem.',
   'journey.page.facts': '{min} Min. · {r} erinnert · {n} neu',
   'journey.unreviewed': 'Orte und Sätze der Begleiterin sind KI-Entwürfe; Fakten nicht nachgeprüft.',
+  'journey.unreviewedChecked': 'Die Sätze der Begleiterin sind KI-Entwürfe und warten noch auf eine Prüfung durch Muttersprachler; die Fakten zum Ort wurden im Web geprüft.',
   'journey.stamp.title': '{city} steht in deinem Pass',
   'journey.stamp.again': 'Wieder in {city}',
   'journey.stamp.label': 'Stempel: {city}, {date}',

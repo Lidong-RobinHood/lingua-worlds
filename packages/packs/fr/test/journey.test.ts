@@ -1,6 +1,7 @@
 // LANGUAGE_PACK_SPEC §3.17d (ADR-0056): the pack's journey data — rail, day/night colours, the one local guide and
 // the places — loads on demand, has the declared shape, is worded in every support language, points at real session
 // themes and is visibly unreviewed. All art is drawn by code from these numbers (no image files).
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS } from '@lw/core';
 import { checkPackJourney, packJourneySchema } from '@lw/core/journey-schema';
@@ -13,6 +14,11 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
   it('has the declared shape', () => {
     const r = packJourneySchema.safeParse(journey);
     expect(r.success ? [] : r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`)).toEqual([]);
+  });
+
+  it('names the high-speed line the TGV Paris – Lyon runs on (fact check 2026-12-07: not the classic line)', () => {
+    expect(journey.rail.line.text).toBe('LGV Sud-Est');
+    expect(journey.rail.line.gloss.en).toBe('LGV Sud-Est (Paris – Lyon high-speed line)');
   });
 
   it('is complete for this pack: ids, glosses in every support language, real themes, scenes that stand on their ground', () => {
@@ -32,10 +38,11 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     }
   });
 
-  it('is marked honestly: AI-drafted and not fact-checked until someone did', () => {
+  it('is marked honestly: AI-drafted (native check still due); real-world facts checked on the web 2026-12-07', () => {
     for (const p of journey.places) {
       expect(p.review).toBe('unreviewed');
-      expect(p.factCheck).toBe('not-rechecked');
+      expect(p.factCheck).toBe('checked');
     }
+    expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Fact check 2026-12-07 (web)');
   });
 });

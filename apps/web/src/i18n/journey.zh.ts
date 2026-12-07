@@ -42,6 +42,7 @@ export const journeyZh: Record<JourneyKey, string> = {
   'journey.page.noLine': '那天没有句子——到访依然算数。',
   'journey.page.facts': '{min} 分钟 · 回忆 {r} 个 · 新学 {n} 个',
   'journey.unreviewed': '地点和向导的话由 AI 起草；事实尚未复核。',
+  'journey.unreviewedChecked': '向导的话由 AI 起草，仍待母语者审核；地点的事实已在网上核实。',
   'journey.stamp.title': '{city}已盖进你的护照',
   'journey.stamp.again': '又来到{city}',
   'journey.stamp.label': '印章：{city}，{date}',

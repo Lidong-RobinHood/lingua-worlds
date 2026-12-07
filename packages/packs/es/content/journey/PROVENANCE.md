@@ -10,8 +10,12 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   artwork; the train colours only suggest the country's rail feel.
 - **The guide (Carmen) is invented.** She is not a real person and not modelled on one.
 - **Real-world names** — the place (Valencia, el Mercado Central) and the rail names (Línea de alta velocidad Madrid – Valencia; Madrid Puerta de Atocha and Valencia Joaquín Sorolla) — are plain facts written from general
-  knowledge and were **not re-checked** against a source (reference sites are blocked in the build environment). The
-  place carries `review: "unreviewed"` and `factCheck: "not-rechecked"`, and the Journal shows that note. A native
+  knowledge and were **not re-checked** against a source at first (reference sites are blocked in the build environment); see the fact check below. The
+  place carries `review: "unreviewed"` and `factCheck: "not-rechecked"` until the fact check below, and the Journal shows that note. A native
   reviewer should confirm the names, the station on the ticket and the guide's lines before the labels change.
+- **Fact check 2026-12-07 (web).** Confirmed: the AVE runs from Madrid Puerta de Atocha (official name now
+  Madrid-Puerta de Atocha-Almudena Grandes; the ticket keeps the short everyday name) to Valencia Joaquín Sorolla in
+  about 2 hours. The place now carries `factCheck: "checked"`. The guide's lines and seasonal remarks remain
+  AI-drafted and still need a native-speaker check, so `review: "unreviewed"` and the on-screen AI-drafted note stay.
 - **Guide lines** are short invitations in the target language with translations for every support language; no
   quotations, no links.

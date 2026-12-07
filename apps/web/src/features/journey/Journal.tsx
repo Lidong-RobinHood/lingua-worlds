@@ -335,7 +335,7 @@ function JournalHome() {
             </ul>
           )}
         </section>
-        {(place.review === 'unreviewed' || place.factCheck === 'not-rechecked') && <p className="j-quiet">{tj('journey.unreviewed')}</p>}
+        {place.factCheck === 'not-rechecked' ? <p className="j-quiet" data-testid="journey-unreviewed">{tj('journey.unreviewed')}</p> : place.review === 'unreviewed' && <p className="j-quiet" data-testid="journey-unreviewed">{tj('journey.unreviewedChecked')}</p>}
         <Suspense fallback={null}>
           <RecapCard profileId={profile.id} profileFor={(x) => langs.find((y) => y.lang === x)?.profile} />
         </Suspense>
