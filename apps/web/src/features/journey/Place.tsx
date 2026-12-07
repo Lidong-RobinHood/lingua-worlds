@@ -4,7 +4,7 @@
 // the stamp moment. Nothing is locked, nothing is counted here; an address the pack does not know goes back home.
 import { useEffect, useState } from 'react';
 import { helpLangs } from '@lw/core';
-import type { JourneyText, PickerContext, StampRow } from '@lw/core';
+import type { JourneyText, StampRow } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -16,6 +16,7 @@ import { WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
 import { useJourney } from './context';
 import { GuideCard } from './GuideCard';
+import { planSession, ticketOf } from '../session/planSession';
 
 const SKILLS = ['listen', 'speak', 'read', 'write'] as const;
 
@@ -40,14 +41,15 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
   }, [settled, place, pl, entry, nav]);
 
   useEffect(() => {
-    if (!profile || !pl) return;
+    if (!profile || !pl || !entry) return;
     let live = true;
-    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: helpLangs(profile), context: context as PickerContext }).then((p) => live && setPlan({ steps: p.steps.length, min: p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0 }));
+    // learner check S3: planned the way the lesson plans it — the same step count as the lesson's "1 / n"
+    void planSession({ s, entry, profile, langs, lang, minutes, context, soundOff: query.sound === 'off' }).then(({ plan: p }) => live && setPlan(ticketOf(p)));
     void s.journey.stamps(profile.id, lang).then((x) => live && setStamps(x.stamps));
     return () => {
       live = false;
     };
-  }, [s, profile, pl, lang, minutes, context]);
+  }, [s, profile, pl, entry, langs, lang, minutes, context, query.sound]);
 
   if (!settled || !place || !journey || !profile || !entry) return <Skeleton label={t('common.loading')} />;
   const tl = entry.pack.manifest.bcp47;

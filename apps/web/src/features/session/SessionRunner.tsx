@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introExample, introOf, overrideOffered, piecesTokenizer, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs } from '@lw/core';
+import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs } from '@lw/core';
 import type { PackTaskCues, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell, type LessonFrame } from './Lesson';
@@ -13,11 +13,12 @@ import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
 import { DeepCard, isDeepOnly } from './DeepCards';
 import { FloorCard } from './FloorCards';
-import { HookNotes, MediaCorner, ThemeNote, loadThemes } from '../memory/Hooks';
+import { HookNotes, MediaCorner, ThemeNote } from '../memory/Hooks';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
+import { planSession } from './planSession';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
 import { Icon } from '../../ui/components/Icon';
@@ -127,21 +128,17 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   useEffect(() => {
     if (!profile || !pl || !entry) return;
     let live = true;
-    const calibrationLangs = langs.filter((l) => l.role === 'study').map((l) => l.lang);
     const soundOff = query.sound === 'off';
     void (async () => {
-      const floor = await entry.loadFloor();
-      // ADR-0059: pieces from the pack's splitter or its build-time tokens; the task cues for the cards
-      const tokenize = await piecesTokenizer(entry.pack);
+      // ADR-0059: the task cues for the cards
       void entry.pack.cues?.load().then((c) => live && setCues(c), () => undefined);
-      const themed = await loadThemes(entry.pack); // §9.7 theme of the day (ADR-0053)
       // "Continue where you left off": the opener stays (floor) but does not replay the scene already met
       const left = query.resume === '1' ? resumeFor(await s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY), lang, s.clock.localDayKey(s.clock.now())) : undefined;
-      const resumed = left ? { resumed: { sceneIds: left.scenes ?? [] } } : {};
-      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: helpLangs(profile), calibrationLangs, manifest: entry.pack.manifest, floor, ...(themed ? { themes: themed.themes } : {}), soundOff, context: (query.context ?? 'home') as PickerContext, ...resumed, ...(tokenize ? { tokenize } : {}) });
+      // learner check S3: planned exactly as the ticket plans it (floor, manifest, §9.7 theme of the day, sound); pieces
+      // from the pack's splitter or its build-time tokens (ADR-0059)
+      const { plan: p, list, themed } = await planSession({ s, entry, profile, langs, lang, minutes, context: query.context ?? 'home', soundOff, withPieces: true, ...(left ? { resumed: { sceneIds: left.scenes ?? [] } } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
-      const list: DeepItem[] = p.deep ? p.deep.items : p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
       setFloorReport(p.deep?.floor ?? p.screen?.floor);
       const used = p.deep?.theme ?? p.screen?.theme;
       const th = used ? themed?.themes.find((y) => y.id === used.id) : undefined;

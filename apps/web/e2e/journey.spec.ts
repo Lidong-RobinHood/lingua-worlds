@@ -371,6 +371,28 @@ test('Journal → place: the place screen opens at the top (scrollY 0)', async (
   }
 });
 
+// learner check S3: the ticket said "8 steps" and the lesson then counted "1 / 21". One source of truth: the Journal
+// ticket, the place screen and the lesson's own counter show the same number of steps (ja, fr and the ES proof).
+for (const lang of ['es', 'fr', 'ja'] as const) {
+  test(`${lang}: the ticket, the place screen and the lesson count the same steps`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
+    await openJourney(page);
+    const steps = (s: string | null) => Number(/(\d+) steps?/.exec(s ?? '')?.[1]);
+    const ride = page.getByTestId('ticket-ride');
+    await ride.getByText(/step/).waitFor();
+    const onTicket = steps(await ride.textContent());
+    expect(onTicket).toBeGreaterThan(0);
+    await page.getByTestId('start').click();
+    const placeRide = page.getByTestId('place-ride');
+    await placeRide.getByText(/step/).waitFor();
+    expect(steps(await placeRide.textContent()), 'place screen').toBe(onTicket);
+    await page.getByTestId('place-go').click();
+    const bar = page.getByTestId('lesson').getByRole('progressbar');
+    await expect(bar).toHaveAttribute('aria-label', new RegExp(`^1 / ${onTicket}$`));
+  });
+}
+
 // ADR-0056 phase 3: no flash of other colours — the blocking pre-paint script puts the last journey palette on the
 // page before any app code runs (here the app's scripts are held back, so only that script has run).
 test.describe('before first paint', () => {
