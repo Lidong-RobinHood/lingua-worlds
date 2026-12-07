@@ -68,6 +68,10 @@ export class WebClipPlayer implements ClipPlayer {
     const url = URL.createObjectURL(blob as Blob);
     return this.start(url, { ...opts, onEnded: () => (URL.revokeObjectURL(url), opts.onEnded?.()) });
   }
+  /** ADR-0056: the journal's voice note, stored as bytes in the language database. */
+  playBytes(data: ArrayBuffer, mime: string, opts: PlayOpts = {}): Promise<boolean> {
+    return this.playBlob(new Blob([data], mime ? { type: mime } : {}), opts);
+  }
   private async start(url: string, opts: PlayOpts): Promise<boolean> {
     this.el ??= sharedAudio();
     const el = this.el;

@@ -134,4 +134,13 @@ export interface AppearancePort {
   apply(a: RootAttrs, record: AppliedWorld): void;
   /** UI_SPEC §4.5 world change: View Transition cross-fade (or overlay fade) in the pack's style; ≤ 80 ms when reduced. */
   transition(a: RootAttrs, record: AppliedWorld, style: WorldDefinition['transition']): Promise<void>;
+  /** ADR-0056: puts an app shell's skin on the root — `data-shell` plus the pack's colours as custom properties —
+   * or takes it off again (`null`). Optional: without it the shell keeps the world's colours. */
+  setShell?(shell: ShellSkin | null): void;
+}
+
+/** A shell skin: its id (the `data-shell` value) and the custom properties (`--name` → value) it sets on the root. */
+export interface ShellSkin {
+  id: string;
+  vars: Record<string, string>;
 }

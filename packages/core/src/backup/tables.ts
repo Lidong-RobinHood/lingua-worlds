@@ -40,13 +40,17 @@ export const LANG_BACKUP_TABLES = {
   seen: ['profileId', 'contentId'],
   challenges: ['id'],
   vocabTests: ['id'],
+  // ADR-0056 Journey shell: passport stamps, journal pages, and the optional voice note (bytes as base64 text)
+  stamps: ['id'],
+  journal: ['id'],
+  journalVoice: ['entryId'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type CoreBackupTable = keyof typeof CORE_BACKUP_TABLES;
 export type LangBackupTable = keyof typeof LANG_BACKUP_TABLES;
 
 /** §6.2: union by id (immutable or append-only rows). */
-export const UNION_TABLES: ReadonlySet<string> = new Set(['reviewLog', 'audits', 'inputLog', 'recordings', 'collectibles', 'challenges', 'vocabTests']);
+export const UNION_TABLES: ReadonlySet<string> = new Set(['reviewLog', 'audits', 'inputLog', 'recordings', 'collectibles', 'challenges', 'vocabTests', 'stamps', 'journal']);
 
 /** Timestamp used for last-writer-wins on tables whose rows have no `updatedAt`. */
 export const LWW_TIME_FIELD: Partial<Record<string, string>> = {

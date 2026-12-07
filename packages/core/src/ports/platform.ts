@@ -128,6 +128,8 @@ export interface ClipPlayer {
   play(lang: string, clipHash: string, opts?: PlayOpts): Promise<boolean>;
   /** Plays a local recording (shadowing self-compare); absent where the platform cannot. Nothing is stored. */
   playBlob?(blob: BlobLike, opts?: PlayOpts): Promise<boolean>;
+  /** Plays stored audio bytes (the journal's voice note, ADR-0056); absent where the platform cannot. */
+  playBytes?(data: ArrayBuffer, mime: string, opts?: PlayOpts): Promise<boolean>;
   stop(): void;
   /** Playable URL of a bundled clip (the episode playlist uses it). */
   url(lang: string, clipHash: string): string | undefined;

@@ -403,3 +403,7 @@ export const DAILY_GOAL_DEFAULT_MIN = 10;
 /** ALGORITHMS §7 level prior (ENGINE_PARAMS_VERSION 4): with no card and no K cell, a unit whose difficulty is below
  * (self-rated level d0 − marginD) counts as known for coverage. Evidence always wins over the prior. */
 export const COVERAGE_LEVEL_PRIOR = { enabled: true, marginD: 0 } as const;
+
+/** ADR-0056 Journey shell: a journal voice note is short — it is stored in the language database and travels in the
+ * backup file (DATA_MODEL §1 exception for this one small recording). Not an engine parameter: no scheduling effect. */
+export const JOURNAL_VOICE = { maxMs: 30_000, maxBytes: 600_000 } as const;

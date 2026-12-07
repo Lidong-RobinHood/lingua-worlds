@@ -1,0 +1,154 @@
+// ADR-0056 (Journey shell "Night train") — pack-declared journey data (LANGUAGE_PACK_SPEC §3.17d) and the learner's
+// own records (DATA_MODEL §3.2: stamps, journal, journalVoice). Shapes only: no language data, no DOM types.
+// A pack supplies its rail line, colours, guide and places; core and the web shell stay language-agnostic.
+
+/** Target-language text with a gloss per support language (same shape as the story texts). */
+export interface JourneyText {
+  text: string;
+  gloss: Record<string, string>;
+}
+
+/** The shell's colour roles. A pack gives one set for the day train (light) and one for the night train (dark);
+ * the first 18 are the UI_SPEC §4.2 colour tokens in order, so every existing screen can wear the palette. */
+export const JOURNEY_UI_COLOURS = [
+  'bg', 'surface', 'surface2', 'text', 'textMuted', 'primary', 'onPrimary', 'accent', 'onAccent', 'ok', 'okSoft', 'retry', 'retrySoft',
+  'primarySoft', 'line', 'focus', 'ornament', 'ornament2',
+  // journey-only roles: window frame, tab bar and its labels, stamp ink
+  'frame', 'bar', 'onBar', 'onBarMuted', 'stamp',
+] as const;
+export type JourneyUiColour = (typeof JOURNEY_UI_COLOURS)[number];
+export type JourneyUiPalette = Record<JourneyUiColour, string>;
+
+/** Colours of the drawn scenes (decoration: they carry no information and are not contrast-rated). */
+export const JOURNEY_SCENE_COLOURS = [
+  'land', 'land2', 'road', 'paved', 'water', 'track', 'wall', 'wall2', 'roof', 'leaf', 'leaf2', 'accent', 'wood', 'stone', 'slab', 'goods',
+  'glass', 'trunk', 'trainBody', 'trainStripe', 'skin', 'hair', 'coat', 'skyTop', 'skyMid', 'skyLow', 'far',
+] as const;
+export type JourneySceneColour = (typeof JOURNEY_SCENE_COLOURS)[number];
+export type JourneyScenePalette = Record<JourneySceneColour, string>;
+
+/** Colour roles a scene part may ask for by name. */
+export type SceneTone = 'wall' | 'wall2' | 'roof' | 'accent' | 'wood' | 'stone';
+
+/** The isometric kit (UI: ui/components/journey/iso.ts). Positions are tile units on the scene's ground grid;
+ * heights are in drawing units. Every part is drawn by code — a pack ships numbers, never image files. */
+export type ScenePart =
+  | { kind: 'house'; x: number; y: number; w: number; d: number; h: number; roof: 'gable' | 'flat' | 'mansard'; rh?: number; rows?: number; cols?: number; door?: boolean; wall?: SceneTone; top?: number }
+  | { kind: 'shop'; x: number; y: number; w: number; d: number; h: number; roof: 'gable' | 'flat' | 'mansard'; rh?: number; rows?: number; cols?: number; wall?: SceneTone; front: 'awning' | 'curtain' | 'boards' }
+  | { kind: 'station'; x: number; y: number; w: number; d: number; h: number; clock?: boolean }
+  | { kind: 'stall'; x: number; y: number; goods?: boolean }
+  | { kind: 'tree'; x: number; y: number; tone?: 'leaf' | 'leaf2'; shape?: 'round' | 'tall' }
+  | { kind: 'lantern'; x: number; y: number; style?: 'lamp' | 'paper' }
+  | { kind: 'bridge'; x: number; y: number; len: number; axis: 'x' | 'y' }
+  | { kind: 'train'; x: number; y: number; cars: number; axis: 'x' | 'y' }
+  | { kind: 'gate'; x: number; y: number; span: number }
+  | { kind: 'table'; x: number; y: number }
+  | { kind: 'sign'; x: number; y: number }
+  | { kind: 'person'; x: number; y: number; role: 'guide' | 'other'; scale?: number };
+export type ScenePartKind = ScenePart['kind'];
+export const SCENE_PART_KINDS: readonly ScenePartKind[] = ['house', 'shop', 'station', 'stall', 'tree', 'lantern', 'bridge', 'train', 'gate', 'table', 'sign', 'person'];
+
+/** Ground tiles, one character per tile: g = green (two tones in a checker), r = road, p = paved, w = water, t = track. */
+export const GROUND_TILES = ['g', 'r', 'p', 'w', 't'] as const;
+export type GroundTile = (typeof GROUND_TILES)[number];
+
+export interface PackScene {
+  /** Rows of the ground grid (all the same length), far row first. */
+  ground: string[];
+  parts: ScenePart[];
+  /** The distant layer behind the scene in the window view (heights 0–1 across the window, left to right). */
+  far: { kind: 'hills' | 'skyline' | 'coast'; profile: number[] };
+}
+
+/** The guide's portrait is drawn from parts (no photo, no real person). */
+export interface GuidePortrait {
+  hair: 'bob' | 'bun' | 'long' | 'short' | 'wavy';
+  hairColour: string;
+  skin: string;
+  top: string;
+  /** a scarf, collar or apron colour */
+  detail: string;
+  glasses?: boolean;
+}
+
+export interface PackGuide {
+  /** `<lang>.guide.<slug>` */
+  id: string;
+  /** Name as written in the target language; gloss = how each support language writes it. */
+  name: JourneyText;
+  /** Who she or he is, per support language ("your neighbour in …"). */
+  role: Record<string, string>;
+  portrait: GuidePortrait;
+  /** Invitations in the target language with translations; `placeId` ties a line to one place. */
+  greetings: (JourneyText & { id: string; placeId?: string })[];
+}
+
+export interface PackPlace {
+  /** `<lang>.place.<slug>`; a stamp is keyed by it, so it is never renamed or removed. */
+  id: string;
+  city: JourneyText;
+  name: JourneyText;
+  /** The station on the ticket. */
+  station: JourneyText;
+  /** Session themes (ALGORITHMS §9.7) that play here: the place is the session's scene, not a lesson of its own. */
+  themeIds: string[];
+  scene: PackScene;
+  review: 'unreviewed' | 'approved';
+  /** Real-world facts (names, the line, what is where) drafted from general knowledge. */
+  factCheck: 'not-rechecked' | 'checked';
+}
+
+export interface PackJourney {
+  version: 1;
+  /** The country's rail feel: line and service names, where the first ticket starts. Colours are in the palettes. */
+  rail: { line: JourneyText; service: JourneyText; origin: { city: JourneyText; station: JourneyText } };
+  palettes: { day: JourneyUiPalette; night: JourneyUiPalette };
+  scenePalettes: { day: JourneyScenePalette; night: JourneyScenePalette };
+  /** One local guide per language (owner decision, 7 Dec 2026). */
+  guide: PackGuide;
+  places: PackPlace[];
+}
+
+// ---------- the learner's records (lang DB v3) ----------
+
+/** "I was there." Append-only, keyed by place; never revoked, never mastery (ADR-0056 §3). */
+export interface StampRow {
+  /** `stamp:<profileId>:<placeId>:<sessionId>` — one per finished session at a place. */
+  id: string;
+  profileId: string;
+  placeId: string;
+  sessionId: string;
+  ts: number;
+  dayKey: string;
+}
+
+/** One journal page: the session's verified output line in the learner's own words, with three honest facts. */
+export interface JournalEntryRow {
+  /** `journal:<profileId>:<sessionId>` */
+  id: string;
+  profileId: string;
+  placeId: string;
+  sessionId: string;
+  ts: number;
+  dayKey: string;
+  /** The verified line; absent when the session had no checked-correct output (the page then shows none). */
+  line?: string;
+  /** How the line was produced ('pieces' = the easier step, ADR-0047). */
+  lineFormat?: 'typed' | 'pieces';
+  minutes: number;
+  recalled: number;
+  fresh: number;
+}
+
+/** Optional voice note of a journal entry (learner opt-in per entry; on the device and in backups only). */
+export interface JournalVoiceRow {
+  entryId: string;
+  profileId: string;
+  mime: string;
+  durMs: number;
+  bytes: number;
+  /** The recording; absent on a tombstone (`deletedAt`). */
+  data?: ArrayBuffer;
+  updatedAt: number;
+  deletedAt?: number;
+}
