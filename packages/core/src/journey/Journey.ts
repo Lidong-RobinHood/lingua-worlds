@@ -42,8 +42,9 @@ export function passport(stamps: readonly StampRow[]): PassportPlace[] {
       continue;
     }
     p.visits++;
-    if (s.ts < p.firstTs) [p.firstTs, p.firstDayKey] = [s.ts, s.dayKey];
-    if (s.ts > p.lastTs) [p.lastTs, p.lastDayKey] = [s.ts, s.dayKey];
+    // Ties on ts break by dayKey so the result never depends on stamp order (two devices, restored backups).
+    if (s.ts < p.firstTs || (s.ts === p.firstTs && s.dayKey < p.firstDayKey)) [p.firstTs, p.firstDayKey] = [s.ts, s.dayKey];
+    if (s.ts > p.lastTs || (s.ts === p.lastTs && s.dayKey > p.lastDayKey)) [p.lastTs, p.lastDayKey] = [s.ts, s.dayKey];
   }
   return [...by.values()].sort((a, b) => a.firstTs - b.firstTs || (a.placeId < b.placeId ? -1 : 1));
 }
@@ -77,7 +78,7 @@ export function todayPlace<P extends { id: string }>(places: readonly P[], stamp
   }
   const visited = passport(mine);
   const fresh = places.find((p) => !visited.some((v) => v.placeId === p.id));
-  const next = fresh ?? known.get([...visited].sort((a, b) => a.lastTs - b.lastTs)[0]!.placeId)!;
+  const next = fresh ?? known.get([...visited].sort((a, b) => a.lastTs - b.lastTs || (a.placeId < b.placeId ? -1 : 1))[0]!.placeId)!;
   return { place: next, arrived: false, ...from(mine, next.id) };
 }
 

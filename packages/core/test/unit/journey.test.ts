@@ -117,3 +117,12 @@ describe('voice notes', () => {
     expect(voiceNoteAllowed({ bytes: 0, durMs: 1000 })).toBe(false);
   });
 });
+
+describe('passport ties (CI counterexample, seed 408636528)', () => {
+  it('gives the same first/last day in any order when two stamps share a timestamp', () => {
+    const a: StampRow = { id: 'stamp:p1:xx.place.d: ', profileId: 'p1', placeId: 'xx.place.d', sessionId: ' ', ts: 4, dayKey: '2026-12-02' };
+    const b: StampRow = { id: 'stamp:p1:xx.place.d:!', profileId: 'p1', placeId: 'xx.place.d', sessionId: '!', ts: 4, dayKey: '2026-12-01' };
+    expect(passport([a, b])).toEqual(passport([b, a]));
+    expect(passport([a, b])[0]).toMatchObject({ firstDayKey: '2026-12-01', lastDayKey: '2026-12-02', visits: 2 });
+  });
+});
