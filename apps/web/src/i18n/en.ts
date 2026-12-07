@@ -7,6 +7,7 @@ export const en = {
   ...aiEn,
   'app.name': 'Lingua Worlds',
   'common.continue': 'Continue',
+  'common.onlyIn': 'Only in {lang}:',
   'common.back': 'Back',
   'common.skip': 'Skip',
   'common.cancel': 'Cancel',

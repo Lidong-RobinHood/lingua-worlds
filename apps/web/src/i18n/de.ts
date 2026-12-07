@@ -8,6 +8,7 @@ export const de: Record<MessageKey, string> = {
   ...aiDe,
   'app.name': 'Lingua Worlds',
   'common.continue': 'Weiter',
+  'common.onlyIn': 'Nur auf {lang}:',
   'common.back': 'Zurück',
   'common.skip': 'Überspringen',
   'common.cancel': 'Abbrechen',

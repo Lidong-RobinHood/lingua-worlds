@@ -33,6 +33,8 @@ export interface FloorCulture {
   kind: string;
   text: string;
   note?: string;
+  /** the note in each app language (learner check S2-3; `note` is the English source) */
+  noteGloss?: Record<string, string>;
   gloss: Record<string, string>;
   audio?: FloorAudio;
 }

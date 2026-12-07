@@ -18,6 +18,8 @@ export interface LibraryGrammar {
   clusterId: string;
   /** TL pattern / point (may contain notes in `notesLang`). */
   form: string;
+  /** the title in each app language when `form` carries words of the notes language (learner check S2-3) */
+  formGloss?: Record<string, string>;
   /** Short meaning per support language. */
   gloss: Record<string, string>;
   /** Difficulty on the shared scale. */
@@ -74,7 +76,10 @@ export interface PackLibrary {
   /** Language of the curriculum notes (cluster names, domains, error and contrast notes, can-do fallback). */
   notesLang: string;
   levels: LibraryLevelBand[];
-  clusters: { id: string; name: string }[];
+  /** `nameGloss`: the section name in each app language (learner check S2-3); `name` is the notesLang source. */
+  clusters: { id: string; name: string; nameGloss?: Record<string, string> }[];
+  /** set when a grammar entry's `form` is a name in this language (fr/es curriculum), not the target-language pattern */
+  formLang?: string;
   bands: { id: string; rankFrom: number; rankTo: number }[];
   grammar: LibraryGrammar[];
   words: LibraryWord[];

@@ -3,6 +3,7 @@
 // though the German catalog parts were never loaded before. Also S3: switching the study language on Me stays on Me.
 import { expect, test, type Page } from '@playwright/test';
 import { onboard, pickPlace, switchLang, tab } from './helpers';
+import { board, walkUntil } from './walk';
 
 /** In-app navigation only (no reload): the hash router follows. */
 const go = (page: Page, hash: string) => page.evaluate((h) => (window.location.hash = h), hash);
@@ -56,3 +57,58 @@ test('switching the study language while on Me stays on Me', async ({ page }) =>
   await expect(page).toHaveURL(/#\/progress$/);
   await expect(page.getByRole('heading', { name: 'Your progress' })).toBeVisible();
 });
+
+/** Text a German learner reads as chrome (closest `lang` is the app language, not the target language). */
+async function chromeText(page: Page, selector: string): Promise<{ text: string; english: number }> {
+  return page.locator(selector).first().evaluate((root) => {
+    const out: string[] = [];
+    let english = 0;
+    const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const s = n.textContent?.trim();
+      if (!s || !n.parentElement?.checkVisibility()) continue;
+      const tagged = n.parentElement.closest('[lang]');
+      const l = tagged?.getAttribute('lang') ?? '';
+      // English data without a translation is allowed only with its label ("Nur auf Englisch:") in front of it
+      if (l.startsWith('en') && !/^(Nur auf|Only in)/.test(tagged?.parentElement?.textContent?.trim() ?? '')) english++;
+      if (l.startsWith('de')) out.push(s);
+    }
+    return { text: out.join(' | '), english };
+  });
+}
+// common English chrome words that never occur in German UI text
+const ENGLISH = /\b(the|and|of|for|with|others|items|beginners|written|pronouns|copula|existence|particles|meaning)\b/i;
+
+for (const lang of ['ja', 'es']) {
+  test(`German app language: no English chrome in the Library grammar list or a culture note (${lang})`, async ({ page }) => {
+    test.setTimeout(240_000);
+    await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
+    await pickPlace(page, 'desk');
+    await go(page, '#/settings');
+    await page.getByRole('group', { name: 'App language' }).getByRole('button', { name: 'Deutsch', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Einstellungen' })).toBeVisible();
+
+    // Library → grammar: section headings and entry titles are German (no silent English fallback)
+    await page.getByTestId('tabbar').getByRole('button', { name: 'Bibliothek', exact: true }).click();
+    await expect(page.getByTestId('lib-grammar-card').first()).toBeVisible();
+    await expect(page.getByTestId('lib-cluster').first()).toBeVisible();
+    const lib = await chromeText(page, '[data-testid="library"]');
+    expect(lib.english, 'English-tagged text in the German Library').toBe(0);
+    expect(lib.text).not.toMatch(ENGLISH);
+    // an example whose translation exists only in English says so
+    const card = page.getByTestId('lib-grammar-card').filter({ has: page.locator('button[aria-expanded]') }).first();
+    await card.locator('button[aria-expanded]').click();
+    await expect(card.getByTestId('lib-only-in')).toHaveText(/^Nur auf Englisch:/);
+    expect((await chromeText(page, '[data-testid="library"]')).english).toBe(0);
+
+    // a session up to its culture note: the note under "Bedeutung" is German
+    await page.getByTestId('tabbar').getByRole('button', { name: 'Tagebuch', exact: true }).click();
+    await board(page);
+    const culture = page.getByTestId('floor-culture');
+    await walkUntil(page, lang, 'de', async () => culture.isVisible());
+    await expect(culture.getByTestId('culture-note')).toHaveAttribute('lang', 'de');
+    const note = await chromeText(page, '[data-testid="floor-culture"]');
+    expect(note.english).toBe(0);
+    expect(note.text).not.toMatch(ENGLISH);
+  });
+}

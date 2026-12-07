@@ -64,8 +64,10 @@ export interface CornerMediaCard {
   kind: CornerMediaKind;
   /** Original title; `romanised` / `translated` where useful. */
   title: { original: string; romanised?: string; translated?: Record<string, string> };
-  /** channel, studio or director as commonly credited. */
-  creator: string;
+  /** channel, studio or director as commonly credited (names only — no words in any language; absent when no
+   * producer could be confirmed). `creatorEtAl`: more people than named ("… and others" in the app language). */
+  creator?: string;
+  creatorEtAl?: true;
   /** Level range label of the pack's framework (e.g. "A2–B1"). */
   level: string;
   description: Record<string, string>;

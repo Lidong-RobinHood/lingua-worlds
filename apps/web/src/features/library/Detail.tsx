@@ -8,7 +8,8 @@ import { useNav } from '../../state/router';
 import { useServices, type PackEntry } from '../../state/services';
 import { ListenButton, StatusBadge } from './parts';
 import { HookNotes } from '../memory/Hooks';
-import { pickGloss, practiceContexts, useTLib } from './useLibrary';
+import { languageName } from '../../state/i18n';
+import { grammarTitle, pickGloss, practiceContexts, useTLib } from './useLibrary';
 
 export interface DetailProps {
   entry: PackEntry;
@@ -128,7 +129,7 @@ const cefrOf = (entry: PackEntry, label: string | undefined) => {
   return m && m.cefrApprox !== m.label ? m.cefrApprox : undefined;
 };
 
-function LinkChips({ title, items, statuses, onOpen }: { title: string; items: LibraryGrammar[]; statuses: Map<string, UnitMasteryState>; onOpen(id: string): void }) {
+function LinkChips({ title, items, statuses, onOpen, lib, order }: { title: string; items: LibraryGrammar[]; statuses: Map<string, UnitMasteryState>; onOpen(id: string): void; lib: PackLibrary; order: string[] }) {
   if (items.length === 0) return null;
   return (
     <section className="stack lib-section">
@@ -138,7 +139,10 @@ function LinkChips({ title, items, statuses, onOpen }: { title: string; items: L
           <li key={g.id}>
             <button type="button" className="lib-link" onClick={() => onOpen(g.id)} data-status={statusOf(g.id, statuses)}>
               <span className="lib-link-dot" aria-hidden="true" />
-              {g.form}
+              {(() => {
+                const t = grammarTitle(g, lib, order).title;
+                return <span lang={t.lang}>{t.text}</span>;
+              })()}
             </button>
           </li>
         ))}
@@ -156,7 +160,7 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
   const rows = useContexts(lang, id, status !== 'not-in-course');
   if (!g) return <p data-testid="lib-not-found">{tLib('library.notFound')}</p>;
   const pack = entry.pack;
-  const gl = pickGloss(g.gloss, order);
+  const gt = grammarTitle(g, lib, order);
   const tr = pickGloss(g.exampleGloss, order);
   const level = libraryLevelOf(g.d, lib.levels);
   const byId = new Map(lib.grammar.map((x) => [x.id, x]));
@@ -165,12 +169,13 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
   return (
     <article className="stack lib-view lib-detail" data-testid="lib-grammar-detail">
       <header className="card lib-hero">
-        <h2 className="lib-hero-title">{g.form}</h2>
-        {gl && (
-          <p className="lib-hero-gloss" lang={gl.lang}>
-            {gl.text}
+        <h2 className="lib-hero-title" lang={gt.title.lang}>{gt.title.text}</h2>
+        {gt.sub && (
+          <p className="lib-hero-gloss" lang={gt.sub.lang}>
+            {gt.sub.text}
           </p>
         )}
+        {gt.onlyIn && <p className="small muted">{tLib('library.onlyInTag', { lang: languageName(gt.onlyIn, order[0] ?? gt.onlyIn) })}</p>}
         {g.register && <span className="badge">{tLib(`library.register.${g.register}` as Parameters<typeof tLib>[0])}</span>}
       </header>
       {g.example && (
@@ -180,8 +185,9 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
             {pack.text.typography.display(g.example)}
           </p>
           {tr && (
-            <p className="muted" lang={tr.lang}>
-              {tr.text}
+            <p className="muted">
+              {order[0] && tr.lang !== order[0] && <span className="small">{tLib('library.onlyIn', { lang: languageName(tr.lang, order[0]) })} </span>}
+              <span lang={tr.lang}>{tr.text}</span>
             </p>
           )}
         </section>
@@ -210,8 +216,8 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
           )}
         </section>
       )}
-      <LinkChips title={tLib('library.prereqs')} items={g.prereqs.map((p) => byId.get(p)).filter((x): x is LibraryGrammar => !!x)} statuses={statuses} onOpen={open} />
-      <LinkChips title={tLib('library.usedIn')} items={usedIn(g.id, lib.grammar)} statuses={statuses} onOpen={open} />
+      <LinkChips title={tLib('library.prereqs')} items={g.prereqs.map((p) => byId.get(p)).filter((x): x is LibraryGrammar => !!x)} statuses={statuses} onOpen={open} lib={lib} order={order} />
+      <LinkChips title={tLib('library.usedIn')} items={usedIn(g.id, lib.grammar)} statuses={statuses} onOpen={open} lib={lib} order={order} />
       {canDos.length > 0 && (
         <section className="stack lib-section">
           <h3>{tLib('library.canDoRefs')}</h3>

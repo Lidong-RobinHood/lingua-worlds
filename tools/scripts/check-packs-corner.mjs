@@ -22,7 +22,7 @@ export function cornerChecks(dir, id, check) {
   const badText = texts.filter((t) => !t?.text || link.test(t.text) || support.some((l) => !t.gloss?.[l] || link.test(t.gloss[l])));
   const badNotes = articles.flatMap((a) => a.notes ?? []).filter((n) => !n.tl || support.some((l) => !n.note?.[l]));
   check(`corner: article texts and notes worded in ${support.join(', ')}, no links`, badText.length === 0 && badNotes.length === 0, `${texts.length} texts`);
-  const badCard = media.filter((m) => !['youtube', 'film', 'series', 'anime'].includes(m.kind) || !m.title?.original || !m.creator || support.some((l) => !m.description?.[l] || !m.why?.[l] || link.test(m.description[l]) || link.test(m.why[l])) || !(m.phrases?.length >= 3 && m.phrases.length <= 5) || m.phrases.some((p) => !p.text || link.test(p.text) || support.some((l) => !p.gloss?.[l])));
+  const badCard = media.filter((m) => !['youtube', 'film', 'series', 'anime'].includes(m.kind) || !m.title?.original || (m.creator !== undefined && (!m.creator || / and others$/.test(m.creator))) || support.some((l) => !m.description?.[l] || !m.why?.[l] || link.test(m.description[l]) || link.test(m.why[l])) || !(m.phrases?.length >= 3 && m.phrases.length <= 5) || m.phrases.some((p) => !p.text || link.test(p.text) || support.some((l) => !p.gloss?.[l])));
   check(`corner: media cards have kind, title, creator, description and "why" in ${support.join(', ')}, 3–5 own phrases`, badCard.length === 0, badCard.map((m) => m.id).join(', '));
   const tracking = /[?&](utm_|fbclid=|gclid=|ref=|ref_src=|tag=|aff|si=)/i;
   const badUrl = media.filter((m) => !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(m.url ?? '') || tracking.test(m.url) || /\s/.test(m.url) || !/^\d{4}-\d{2}-\d{2}$/.test(m.checked ?? ''));

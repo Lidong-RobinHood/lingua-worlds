@@ -360,7 +360,7 @@ function MediaCard({ entry, card, order, index, focused }: { entry: PackEntry; c
             </span>
           )}
         </h3>
-        <p className="small muted">{tLib('library.corner.by', { creator: card.creator })}</p>
+        {card.creator && <p className="small muted">{tLib(card.creatorEtAl ? 'library.corner.byEtAl' : 'library.corner.by', { creator: card.creator })}</p>}
         {desc && <p lang={desc.lang}>{desc.text}</p>}
         {why && (
           <p className="corner-why" lang={why.lang}>
