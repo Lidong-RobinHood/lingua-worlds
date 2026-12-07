@@ -17,6 +17,12 @@ This repository also contains material that is NOT covered by the MIT licence:
 - Japanese word boundaries, lemmas and readings of the pack's own texts
   (packages/packs/ja/content/lookup/tokens.json, readings in glossary.json and script.json) are derived with UniDic 2.1.2
   (UniDic Consortium, BSD licence option; assets/LICENSES/unidic-bsd.txt). The dictionary is not shipped.
+- Japanese dictionary data (packages/packs/ja/content/lookup/glossary.json and script.json) is licensed under
+  CC BY-SA 4.0 (assets/LICENSES/CC-BY-SA-4.0.txt; folder notice packages/packs/ja/content/lookup/LICENSE):
+  This publication has included material from the JMdict (EDICT, etc.) and KANJIDIC dictionary files in accordance
+  with the licence provisions of the Electronic Dictionaries Research Group. See https://www.edrdg.org/
+  (licence: https://www.edrdg.org/edrdg/licence.html). Taken from the jmdict-simplified JSON release
+  3.6.2+20261201004531 (dictionary date 2026-11-30); reduced to the words and characters of the pack's texts.
 - On-device speech recognition (optional download; the model files are not in this repository, the deploy
   publishes them under /packs/speech/): Whisper "base" by OpenAI (MIT), ONNX export by Xenova (Apache-2.0)
   (assets/LICENSES/whisper-base-onnx.txt), run with ONNX Runtime by Microsoft (MIT, bundled with the app;

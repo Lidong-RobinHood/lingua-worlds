@@ -67,8 +67,11 @@ export interface PackGlossaryEntry {
   h: string;
   r?: string;
   g: Record<string, string>;
-  /** `curriculum`: the pack's curriculum lexicon; `drafted`: glossed for the pack's reader texts (AI-drafted). */
-  src: 'curriculum' | 'drafted';
+  /**
+   * Where `g` comes from — `curriculum`: the pack's curriculum lexicon; `drafted`: glossed for the pack's reader texts
+   * (AI-drafted); `dictionary`: no own gloss, only the licensed dictionary senses in `s`.
+   */
+  src: 'curriculum' | 'drafted' | 'dictionary';
   /** ADR-0052: part-of-speech code (pack-defined; the pack's `details` turns it into a label). */
   p?: string;
   /** ADR-0052: curriculum difficulty on the shared scale (the sheet names the pack level it falls in). */
@@ -77,6 +80,13 @@ export interface PackGlossaryEntry {
   l?: string;
   /** ADR-0052: example sentences, as indexes into `PackGlossary.ex`. */
   e?: number[];
+  /**
+   * ADR-0052 addendum 2: senses from the licensed dictionary named in `PackGlossary.credit`, per support language:
+   * `[glosses, part-of-speech codes (space-separated, pack-defined)?]`. Languages listed here replace `g`.
+   */
+  s?: Record<string, ([string] | [string, string])[]>;
+  /** The dictionary marks the word as common (priority lists). */
+  c?: 1;
 }
 /** Pack glossary for tap-lookup after the learner's units (ADR-0051): entries + surface form → entry indexes. */
 export interface PackGlossary {
@@ -84,6 +94,8 @@ export interface PackGlossary {
   forms: Record<string, number[]>;
   /** ADR-0052: ids of the pack's own sentences used as examples (retelling sentences, shown contexts). */
   ex?: string[];
+  /** ADR-0052 addendum 2: credit line of the licensed dictionary behind the entries' `s` senses (shown with them). */
+  credit?: string;
 }
 
 /** LANGUAGE_PACK_SPEC §3.7 inline reading aid on a display text (ruby, IPA, liaison mark …). */
@@ -136,15 +148,38 @@ export interface WordDetails {
 /** ADR-0052 pack capability: language facts for the word sheet. Pure; never invents a form or a gloss. */
 export interface WordDetailProvider {
   describe(q: WordDetailQuery): WordDetails;
+  /** ADR-0052 addendum 2: plain-words lines about one character's dictionary data (`rd`, `lv`), per support language. */
+  charFacts?(c: PackCharInfo): Record<string, string>[];
 }
 /** ADR-0052 `scriptAids` subset: notes on one character (meaning AI-drafted and labelled; readings and example words
- * derived from the pack's own build-time tokens). */
+ * derived from the pack's own build-time tokens; addendum 2: `m`, `rd`, `n`, `lv` from a licensed character dictionary). */
 export interface PackCharInfo {
   g?: Record<string, string>;
   /** Readings seen in the pack's texts (most frequent first). */
   r?: string[];
   /** Example words from the pack's texts, as `word reading`. */
   w?: string[];
+  /** Meanings per support language from the character dictionary named in `PackScript.credit`. */
+  m?: Record<string, string>;
+  /** Dictionary readings by kind (pack-defined kinds; the pack's `details.charFacts` labels them). */
+  rd?: Record<string, string[]>;
+  /** Stroke count. */
+  n?: number;
+  /** Pack-defined level marks (school grade, exam level …), labelled by `details.charFacts`. */
+  lv?: Record<string, number>;
+}
+/** ADR-0052 addendum 2: the pack's character notes plus the credit line of the dictionary behind `m`/`rd`/`n`/`lv`. */
+export interface PackScript {
+  credit?: string;
+  chars: Record<string, PackCharInfo>;
+}
+/**
+ * ADR-0052 addendum 2 / LANGUAGE_PACK_SPEC §3.7: a romanisation of the pack's readings (e.g. Hepburn for kana), shown
+ * only in the word sheet when the learner turns it on. `pos` is the pack's part-of-speech code of the word, so a pack
+ * can spell particles as they sound. Undefined when the reading cannot be romanised with certainty.
+ */
+export interface Romaniser {
+  romanise(reading: string, hint?: { pos?: string }): string | undefined;
 }
 
 /** A licensed dictionary entry (PRIVACY_AND_LICENSES §5; JMdict / Wiktextract subsets in M3 when fetched). */
@@ -309,7 +344,9 @@ export interface LanguagePack {
    * (the rule tables load with the first opened sheet, not with the app). */
   details?: { load(): Promise<WordDetailProvider> };
   /** ADR-0052 (Proposed) / §3.17 subset: per-character notes for the word sheet, on demand. */
-  script?: { load(): Promise<Record<string, PackCharInfo>> };
+  script?: { load(): Promise<PackScript> };
+  /** ADR-0052 addendum 2: romanisation of readings for the word sheet ("Show romaji"-type setting), on demand. */
+  romanisation?: { /** Name of the system as the setting shows it (e.g. "romaji"). */ name: string; load(): Promise<Romaniser> };
   /** §3.17d journey (ADR-0056): the rail line, day and night colours, the guide and the places with their drawn
    * scenes, on demand. The Journey shell is offered only for packs that declare it. */
   journey?: { load(): Promise<PackJourney> };

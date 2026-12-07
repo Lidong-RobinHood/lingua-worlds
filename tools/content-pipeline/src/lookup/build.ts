@@ -16,9 +16,35 @@ import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { loadJson } from '../lib/curriculum.ts';
 import { curriculumFile, generatedDir, packDir } from '../lib/paths.ts';
+import { EDRDG_CREDIT, EDRDG_RELEASE, indexJmdict, isCommon, kanjiInfo, loadJmdict, loadKanjidic, matchJmdict, sensesOf, type JmIndex } from './edrdg.ts';
+
+/** Packs whose glossary and character notes take JMdict / KANJIDIC2 data (owner decision 7 Dec 2026, ADR-0052 addendum 2). */
+const EDRDG_PACKS = new Set(['ja']);
+const HAN = /\p{Script=Han}/u;
+
+/**
+ * ADR-0052 addendum 2: JMdict senses for one glossary entry (kanji form + reading, then the form with a voiced reading). Drafted entries
+ * keep their AI-drafted gloss only for the languages JMdict does not cover (and keep its label there); curriculum
+ * entries keep the course gloss as data. Returns how the entry matched.
+ */
+export function withJmdict(e: Entry, ix: JmIndex, strict = false): 'form+reading' | 'form' | undefined {
+  const m = matchJmdict(ix, e.h, e.r, e.p?.split(' ')[0], strict, e.g.en);
+  if (!m) return undefined;
+  const s = sensesOf(m.word, e.h, m.reading ?? e.r);
+  if (!Object.keys(s).length) return undefined;
+  e.s = s;
+  if (isCommon(m.word, e.h, m.reading ?? e.r)) e.c = 1;
+  if (!e.p) {
+    const p = Object.values(s)[0]?.[0]?.[1]?.split(' ')[0];
+    if (p) e.p = p;
+  }
+  if (e.src === 'drafted') for (const l of Object.keys(s)) delete e.g[l];
+  return m.how;
+}
 
 type Seg = { text: string; lemma?: string; reading?: string };
-type Entry = { h: string; r?: string; g: Record<string, string>; src: 'curriculum' | 'drafted'; p?: string; d?: number; l?: string; e?: number[] };
+type Sense = [string] | [string, string];
+type Entry = { h: string; r?: string; g: Record<string, string>; src: 'curriculum' | 'drafted' | 'dictionary'; p?: string; d?: number; l?: string; e?: number[]; s?: Record<string, Sense[]>; c?: 1 };
 
 export const posSchema = z.object({ promptVersion: z.literal('reader-pos@1'), note: z.string(), pos: z.record(z.string().regex(/^[a-z-]+$/), z.string()) }).strict();
 
@@ -214,6 +240,10 @@ async function main() {
     }
   // a listed form that is also a headword keeps that entry too (été: être + summer)
   for (const k of Object.keys(forms)) forms[k] = [...new Set([...forms[k]!, ...(byHead.get(k) ?? [])])].sort((a, b) => a - b);
+  const units = existsSync(resolve(packDir(pack), 'content/seed/units.json'))
+    ? (JSON.parse(readFileSync(resolve(packDir(pack), 'content/seed/units.json'), 'utf8')) as { kind: string; json?: { record?: { lemma?: string; form?: string } } }[])
+    : [];
+  const unitHeads = new Set(units.filter((u) => u.kind !== 'grammar').map((u) => u.json?.record?.lemma ?? u.json?.record?.form).filter((x): x is string => !!x).map(key));
   // 2b. ADR-0052: per entry, the lowest retelling level it occurs in (drafted entries) and up to two example sentences
   // (shortest shown sentences with a translation; retellings first). Same key order as the app's lookup.
   const entriesOf = (w: Seg): number[] => {
@@ -224,13 +254,46 @@ async function main() {
     for (const k of candidates(w.text).map(key)) if (byHead.has(k)) return byHead.get(k)!;
     return [];
   };
+  // 2c. ADR-0052 addendum 2: JMdict senses for every headword it can match; JMdict-only entries for the words of our
+  // texts that have none yet (form + reading from the UniDic tokens, strictly)
+  const dictStats = { formReading: 0, form: 0, added: 0 };
+  let credit: string | undefined;
+  if (EDRDG_PACKS.has(pack)) {
+    const jm = loadJmdict();
+    const ix = indexJmdict(jm.words);
+    credit = EDRDG_CREDIT;
+    for (const e of entries) {
+      const how = withJmdict(e, ix);
+      if (how === 'form+reading') dictStats.formReading++;
+      else if (how === 'form') dictStats.form++;
+    }
+    const seenNew = new Set<string>();
+    for (const s of sources)
+      for (const w of words.get(s.id)!) {
+        const h = w.lemma ?? w.text;
+        if (/^\p{N}+$/u.test(h) || seenNew.has(h) || entriesOf(w).length || keysOf(w).some((k) => unitHeads.has(k))) continue;
+        seenNew.add(h);
+        const kanaOnly = !HAN.test(h);
+        if (kanaOnly && [...h].length < 2) continue; // one kana: too ambiguous without a reviewed list
+        if (!kanaOnly && !w.reading) continue;
+        const e: Entry = { h, ...(w.reading && w.reading !== h ? { r: w.reading } : {}), g: {}, src: 'dictionary', ...(posOf.get(key(h)) ? { p: posOf.get(key(h))! } : {}) };
+        // a kana word without a gloss of our own: only when JMdict has exactly one entry for it, written in kana
+        if (kanaOnly) {
+          const m = matchJmdict(ix, h, undefined, e.p);
+          if (!m || (ix.byKana.get(h)?.length ?? 0) > 1 || (m.word.kanji.length && !m.word.sense[0]?.misc.includes('uk'))) continue;
+        }
+        if (!withJmdict(e, ix, true)) continue;
+        add(e);
+        dictStats.added++;
+      }
+  }
   const levelRank = new Map<string, number>();
   const exOf = new Map<number, { id: string; len: number; rank: number }[]>();
   for (const s of sources) {
     if (s.level && !levelRank.has(s.level)) levelRank.set(s.level, levelRank.size);
     for (const i of new Set(words.get(s.id)!.flatMap(entriesOf))) {
       const e = entries[i]!;
-      if (s.level && e.src === 'drafted' && e.d === undefined && e.l === undefined) e.l = s.level; // sources are listed easiest retelling first
+      if (s.level && e.src !== 'curriculum' && e.d === undefined && e.l === undefined) e.l = s.level; // sources are listed easiest retelling first
       if (s.gloss && !s.hidden && s.group !== 'floor') exOf.set(i, [...(exOf.get(i) ?? []), { id: s.id, len: s.text.length, rank: s.group === 'retelling' ? 0 : 1 }]);
     }
   }
@@ -245,10 +308,6 @@ async function main() {
     });
   }
   // 3. hit rates (same order as the app: listed form, headword, token lemma, lemma candidates)
-  const units = existsSync(resolve(packDir(pack), 'content/seed/units.json'))
-    ? (JSON.parse(readFileSync(resolve(packDir(pack), 'content/seed/units.json'), 'utf8')) as { kind: string; json?: { record?: { lemma?: string; form?: string } } }[])
-    : [];
-  const unitHeads = new Set(units.filter((u) => u.kind !== 'grammar').map((u) => u.json?.record?.lemma ?? u.json?.record?.form).filter((x): x is string => !!x).map(key));
   const hit = (w: Seg) => keysOf(w).some((k) => unitHeads.has(k) || !!forms[k] || byHead.has(k));
   const stats = new Map<string, { n: number; hit: number; content: number; contentHit: number }>();
   const missing = new Map<string, { n: number; at: string }>();
@@ -275,12 +334,31 @@ async function main() {
   const pct = (a: number, b: number) => (b ? `${((100 * a) / b).toFixed(1)} %` : '—');
   const out = resolve(packDir(pack), 'content/lookup');
   mkdirSync(out, { recursive: true });
-  const body = `{"entries":[\n${entries.map((e) => JSON.stringify(e)).join(',\n')}\n],\n"forms":${JSON.stringify(forms)},\n"ex":${JSON.stringify(ex)}}\n`;
+  const body = `{${credit ? `"credit":${JSON.stringify(credit)},\n` : ''}"entries":[\n${entries.map((e) => JSON.stringify(e)).join(',\n')}\n],\n"forms":${JSON.stringify(forms)},\n"ex":${JSON.stringify(ex)}}\n`;
   writeFileSync(resolve(out, 'glossary.json'), body);
   if (tokens) {
-    const sbody = scriptNotes(Object.values(tokens));
+    // ADR-0052 / addendum 2: character notes from our tokens, plus KANJIDIC2 meanings, readings, strokes and levels
+    const notes = JSON.parse(scriptNotes(Object.values(tokens))) as Record<string, Record<string, unknown>>;
+    let kd = 0;
+    let scredit: string | undefined;
+    if (EDRDG_PACKS.has(pack)) {
+      const by = new Map(loadKanjidic().characters.map((c) => [c.literal, c]));
+      for (const [c, n] of Object.entries(notes)) {
+        const x = by.get(c);
+        if (!x) continue;
+        Object.assign(n, kanjiInfo(x));
+        if (n.m) kd++;
+      }
+      scredit = EDRDG_CREDIT;
+    }
+    const rows = Object.entries(notes).map(([c, n]) => `${JSON.stringify(c)}:${JSON.stringify(n)}`);
+    const sbody = `{${scredit ? `"credit":${JSON.stringify(scredit)},\n` : ''}"chars":{\n${rows.join(',\n')}\n}}\n`;
     writeFileSync(resolve(out, 'script.json'), sbody);
-    console.log(`${pack}: script.json ${sbody.split('\n').length - 2} characters, ${Math.round(Buffer.byteLength(sbody) / 1024)} KB (readings and example words from the tokens; no meanings)`);
+    console.log(`${pack}: script.json ${rows.length} characters (${kd} with a KANJIDIC2 meaning, ${pct(kd, rows.length)}), ${Math.round(Buffer.byteLength(sbody) / 1024)} KB`);
+  }
+  if (credit) {
+    const withS = entries.filter((e) => e.s).length;
+    console.log(`${pack}: JMdict ${EDRDG_RELEASE.tag}: ${withS} of ${entries.length} entries have JMdict senses (${pct(withS, entries.length)}): ${dictStats.formReading} by form + reading, ${dictStats.form} by form only, ${dictStats.added} added for unglossed words; German senses on ${entries.filter((e) => e.s?.de).length}; still AI-drafted only: ${entries.filter((e) => e.src === 'drafted' && !e.s).length}`);
   }
   console.log(`${pack}: ${entries.length} entries (${entries.filter((e) => e.src === 'curriculum').length} curriculum), ${Object.keys(forms).length} forms, ${Math.round(Buffer.byteLength(body) / 1024)} KB; with part of speech ${pct(entries.filter((e) => e.p).length, entries.length)}, level ${pct(entries.filter((e) => e.d !== undefined || e.l).length, entries.length)}, example ${pct(entries.filter((e) => e.e).length, entries.length)}`);
   for (const [g, st] of stats) console.log(`  ${g}: words ${pct(st.hit, st.n)} of ${st.n}, content words ${pct(st.contentHit, st.content)} of ${st.content}`);

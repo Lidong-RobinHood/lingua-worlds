@@ -29,6 +29,7 @@ export function Settings() {
   const [update, setUpdate] = useState(false);
   const [evening, setEvening] = useState(true);
   const [pieces, setPieces] = useState(true);
+  const [romanised, setRomanised] = useState(false);
   /** Back returns where Settings was opened from: Me (the Progress tab) or Today */
   const backTo = parsePath(nav.path).query.from === 'me' ? '/progress' : '/';
 
@@ -41,6 +42,7 @@ export function Settings() {
   useEffect(() => {
     if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'eveningNew').then((v) => setEvening(v ?? true));
     if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'offerPieces').then((v) => setPieces(v ?? true));
+    if (profile) void s.repos.core.getSetting<boolean>(profile.id, 'showRomanised').then((v) => setRomanised(v ?? false));
   }, [s, profile]);
 
   if (!profile) return null;
@@ -69,6 +71,15 @@ export function Settings() {
     void s.repos.core.putSetting({ profileId: profile.id, key, value, updatedAt: s.clock.now().getTime() });
     toast.show(t('toast.saved'));
   };
+  // ADR-0052 addendum 2: "Show romaji"-type setting, offered only when an enabled pack declares a romanisation
+  const romanNames = [
+    ...new Set(
+      langs
+        .filter((l) => l.enabled)
+        .map((l) => s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.romanisation?.name)
+        .filter((x): x is string => !!x),
+    ),
+  ].join(' / ');
   const langNames = langs
     .filter((l) => l.enabled)
     .map((l) => s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest.displayName.native ?? l.lang)
@@ -121,6 +132,19 @@ export function Settings() {
             putSetting('offerPieces', v);
           }}
         />
+        {romanNames && (
+          <SwitchRow
+            icon="globe"
+            title={t('settings.showRomanised', { name: romanNames })}
+            subtitle={t('settings.showRomanisedHelp')}
+            testId="show-romanised"
+            checked={romanised}
+            onChange={(v) => {
+              setRomanised(v);
+              putSetting('showRomanised', v);
+            }}
+          />
+        )}
       </RowGroup>
 
       <h2 className="section-title">{t('settings.backup')}</h2>
