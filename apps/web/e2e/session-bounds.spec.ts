@@ -27,8 +27,8 @@ for (const [lang, level, minutes] of [['ja', 'Just starting', '2 min'], ['es', '
       expect(b.max).toBe(n);
       if (k > 0) expect(b.now).toBeGreaterThanOrEqual(r.bar[k - 1]!.now);
     }
-    // the finish screen counts checked-correct recalls only: every answer was wrong
-    await expect(page.locator('.finish-stats .stat').nth(1)).toContainText(/^0/);
+    // the end screen (the stamp moment) counts checked-correct recalls only: every answer was wrong
+    await expect(page.getByTestId('stamp-moment').locator('.j-facts li').nth(1)).toContainText(/^0/);
     // a 15-minute lesson has room for re-asks 3–5 items later; each one offered "I don't know"
     if (minutes === '15 min') expect(r.reasks).toBeGreaterThan(0);
   });

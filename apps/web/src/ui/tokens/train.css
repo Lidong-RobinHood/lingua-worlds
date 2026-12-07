@@ -95,3 +95,7 @@ html[data-shell='journey'] {
 .hub-lead, .hub-lead p { margin: 0; color: var(--c-text-muted); font-size: var(--t-sm); line-height: 1.45; }
 :root[data-shell='journey'] .section-title { font: 500 var(--j-t-label)/1.3 var(--j-font-label); letter-spacing: 0.1em; }
 :root[data-shell='journey'] .row-ico, :root[data-shell='journey'] .tile .tile-ico { border-radius: var(--r-md); }
+
+/* Car screen (golden rule 8, UI_SPEC car = AAA contrast): the back link takes the text colour — the pack accent on the
+   page colour is AA (≥ 4.5:1) but not always AAA (7:1). */
+:root[data-shell='journey'] .screen:has(.safety) .backbtn { color: var(--c-text); }

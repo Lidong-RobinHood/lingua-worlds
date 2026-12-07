@@ -85,7 +85,7 @@ test('E7: car — safety line, no grading or response controls, only play/pause 
   await seedCards(page);
   await pickPlace(page, 'car');
   await expect(page.getByText('Car: passive listening only. Nothing to tap while driving.')).toBeVisible();
-  await startSession(page);
+  await page.getByTestId('start').click();
   await page.getByTestId('commute-start').click();
   await expect(page.getByTestId('car-safety')).toBeVisible();
   await expect(page.getByText('buttons only navigate')).toBeVisible();

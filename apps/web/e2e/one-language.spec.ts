@@ -47,7 +47,7 @@ test('one current language (JA + ES study): the old bug path, every tab, a deep 
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }, { id: 'es', role: 'study', level: 'beginner' }] });
   // the owner's path: Japanese on Today, another language looked at elsewhere, then the Library tab
   await switchLang(page, 'ja');
-  await expect(page.getByTestId('plan-card')).toContainText(JA);
+  await expect(page.getByTestId('journal').locator('h1 [lang]')).toHaveAttribute('lang', /^ja/);
   await tab(page, 'Trip');
   await switchLang(page, 'es');
   await expectOnly(page, 'es', ES, JA);
@@ -118,7 +118,7 @@ test('small comforts (ES): toast, offline badge, unknown address, resume, Back a
   await context.setOffline(false);
   await expect(page.getByTestId('offline-badge')).toHaveCount(0);
   // a saved choice is confirmed by a toast
-  await page.getByTestId('plan-card').getByRole('button', { name: /Daily goal/ }).click();
+  await page.getByTestId('journal').getByRole('button', { name: /Daily goal/ }).click();
   await page.getByTestId('goal-sheet').getByRole('button', { name: '15 min', exact: true }).click();
   await expect(page.getByTestId('toast')).toContainText('Daily goal: 15 min');
   // the message never covers the sheet's own Done button (it shows at the top while a sheet is open)
