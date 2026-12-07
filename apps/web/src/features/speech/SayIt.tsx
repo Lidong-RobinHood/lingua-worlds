@@ -31,13 +31,18 @@ export function SayIt({ lang, line, normalise }: Common & { line: SayLine }) {
   );
 }
 
-export function SpeakSheet({ lang, line, display, normalise, onClose }: Common & { line: SayLine; /** the line as shown (pack typography) */ display(text: string): string; onClose(): void }) {
+export function SpeakSheet({ lang, line, display, normalise, onClose, roman }: Common & { line: SayLine; /** the line as shown (pack typography) */ display(text: string): string; onClose(): void; /** ADR-0052 addendum 4: the line in Latin letters ("Show romaji" on) */ roman?: { text: string; lang?: string } }) {
   const t = useTSpeak();
   return (
     <Sheet label={t('speak.sheet.title')} onClose={onClose} testId="speak-sheet">
       <h2>{t('speak.sheet.title')}</h2>
       <p className="tl" lang={lang} data-testid="speak-line">
         {display(line.text)}
+        {roman && (
+          <span className="roman-line" lang={roman.lang} aria-hidden="true" data-testid="roman-line">
+            {roman.text}
+          </span>
+        )}
       </p>
       <SpeakBox mode="practise" lang={lang} expected={line.text} normalise={normalise} {...(line.playModel ? { playModel: line.playModel } : {})} />
     </Sheet>

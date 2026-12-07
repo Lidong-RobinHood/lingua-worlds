@@ -139,7 +139,7 @@ export const de: Record<MessageKey, string> = {
   'settings.offerPieces': 'Wortbausteine anbieten',
   'settings.offerPiecesHelp': 'Neue und wackelige Einträge lassen sich aus Bausteinen in der richtigen Reihenfolge zusammentippen. Tippen geht immer; Bausteine zählen als leichterer Schritt, nie als Beherrschung.',
   'settings.showRomanised': '{name} anzeigen',
-  'settings.showRomanisedHelp': 'Nur im Wortblatt: das Wort und seine Zeile in lateinischer Schrift, nie über dem Text.',
+  'settings.showRomanisedHelp': 'Eine kleine Zeile in lateinischer Schrift unter jedem Satz (Lektionen, Lesen, „Sprich es nach“) und im Wortblatt. Nie in einer Antwort, bevor du sie prüfst.',
   'pieces.easier': 'Leichterer Schritt · Bausteine helfen beim Üben; sie zählen nicht als beherrscht.',
   'session.endPieces': '{p} aus Bausteinen gebaut (leichterer Schritt, nicht als Abrufe gezählt)',
   'pieces.hint': 'Tippe die Bausteine in der richtigen Reihenfolge an.',

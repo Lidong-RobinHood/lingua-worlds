@@ -138,7 +138,7 @@ export const en = {
   'settings.offerPieces': 'Offer word pieces',
   'settings.offerPiecesHelp': 'New and shaky items can be built by tapping pieces into order. Typing is always possible; pieces count as an easier step, never as mastery.',
   'settings.showRomanised': 'Show {name}',
-  'settings.showRomanisedHelp': 'In the word sheet only: the word and its line in Latin letters, never over the text.',
+  'settings.showRomanisedHelp': 'A small line in Latin letters under each sentence (lessons, reader, "Say it") and in the word sheet. Never inside an answer before you check it.',
   'pieces.easier': 'Easier step · pieces help you practise; they don\'t count towards mastered.',
   'session.endPieces': '{p} built from pieces (easier step, not counted as retrievals)',
   'pieces.hint': 'Tap the pieces in order.',

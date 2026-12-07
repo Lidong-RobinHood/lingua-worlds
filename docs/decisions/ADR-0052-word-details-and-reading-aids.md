@@ -125,3 +125,20 @@ reasonably current copies). JLPT levels in KANJIDIC2 are the pre-2010 ones.
   たからもの. Added to `PINNED` (every 宝物 in our texts is the folk-tale word).
 - Golden test in `packages/packs/ja/test/reading.golden.test.ts`; tokens, glossary and script rebuilt.
 
+## Addendum 4 (7 Dec 2026, owner decision): "Show romaji" also under the text
+**Owner decision** (7 Dec 2026): with "Show romaji" on, romaji appear under the Japanese text itself — lesson and
+session lines, the reader (Practice → Read & listen) and the line of the Speak/"Say it" sheet — in addition to the word
+sheet. Off (the default) = no romaji anywhere. This replaces "never over the text" of addendum 2 decision 5 for lines
+*under* the text; there is still no romaji ruby over the words.
+- **Generic:** core `romaniseLine(segments, romaniser, posOf?, blocked?)` (`core/reader/Romanise.ts`) joins the tap words
+  in Latin letters only when every word can be romanised (no guess). The capability gains `bcp47` (the romanised line's
+  `lang`; ja `ja-Latn`). Packs without a romanisation show nothing; the romaniser and glossary (parts of speech, for
+  particles) load only when the setting is on.
+- **Honest mastery:** the open recall card uses the plain sentence (no tap words), so no romaji appear before an answer
+  is checked; any line with a closed span (`blocked`) gets no romaji line at all.
+- **Accessibility:** the romaji line is smaller and uses the muted text token (AA in every theme). It is `aria-hidden`:
+  the Japanese line above is real text with accessible words, so the romaji would only repeat it (and a Japanese voice
+  misreads Latin text). Sighted learners get it; screen-reader users get the Japanese once.
+- Setting text updated (en/de/zh). Unit test `packages/core/test/unit/romaniseLine.test.ts`; e2e
+  `apps/web/e2e/romaji-jmdict.spec.ts` (on → a line under reader sentences and the lesson's opening scene; off → none; axe).
+

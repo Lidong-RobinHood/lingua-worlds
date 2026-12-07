@@ -187,7 +187,7 @@ Each typography function has unit tests (UI_SPEC §6).
 ### 3.7 Reading aids
 | Pack | Aids |
 |---|---|
-| ja | Furigana (ruby) from build-time tokens, kanji-by-kanji alignment; modes `always` / `tap` / `never` / `auto-known` (hide for words with R ≥ 0.9); romaji hidden by default (setting); hanzi-native branch: shinjitai/simplified/traditional contrast notes and false-friend flags from data. |
+| ja | Furigana (ruby) from build-time tokens, kanji-by-kanji alignment; modes `always` / `tap` / `never` / `auto-known` (hide for words with R ≥ 0.9); romaji hidden by default (setting "Show romaji"; when on, a small muted line under each TL line and in the word sheet, never for an open answer — ADR-0052 addendum 4; capability `romanisation { name, bcp47, load }`); hanzi-native branch: shinjitai/simplified/traditional contrast notes and false-friend flags from data. |
 | fr | IPA on demand (Wiktextract/Lexique), liaison/enchaînement marks (‿) toggle, silent-letter shading toggle, gender edge colour + shape (never colour alone). |
 | es | Stress mark highlighting (stressed syllable underline), syllable split view, IPA on demand. |
 

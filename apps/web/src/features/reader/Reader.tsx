@@ -10,7 +10,7 @@ import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
-import { WordButton } from './TapWords';
+import { RomanLine, WordButton } from './TapWords';
 import { useWordLookup } from './useWordLookup';
 import { WordSheet } from './WordSheetLazy';
 import { Icon } from '../../ui/components/Icon';
@@ -137,9 +137,10 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
             </button>
           )}
           {partsIn(se.start, se.end, se.id)}
+          <RomanLine lookup={lookup} segs={segs.filter((sg) => sg.start >= se.start && sg.end <= se.end)} />
         </span>,
       ])
-    : partsIn(0, text.text.length, 'p');
+    : [...partsIn(0, text.text.length, 'p'), <RomanLine key="roman" lookup={lookup} segs={segs} />];
   const noteText = text.note ?? (text.noteByLang && noteLang ? text.noteByLang[noteLang] : undefined);
 
   return (
@@ -233,6 +234,12 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
         <SpeakSheet
           lang={tl}
           line={{ text: say.text, ...(say.clipHash ? { playModel: () => void s.clips.play(pack.manifest.lang, say.clipHash!) } : {}) }}
+          {...(() => {
+            // ADR-0052 addendum 4: the line to repeat in romaji too, when the setting is on
+            const at = text.text.indexOf(say.text);
+            const r = at < 0 ? undefined : lookup.roman(segs.filter((sg) => sg.start >= at && sg.end <= at + say.text.length));
+            return r ? { roman: { text: r, ...(lookup.romanLang ? { lang: lookup.romanLang } : {}) } } : {};
+          })()}
           display={show}
           normalise={(x) => pack.text.normalise(x).folded}
           onClose={() => {

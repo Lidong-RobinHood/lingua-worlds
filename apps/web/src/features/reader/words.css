@@ -28,3 +28,6 @@
 .word-char-meaning { font-weight: var(--fw-bold); }
 .word-actions { align-items: center; }
 .word-actions > p { margin: 0; }
+/* ADR-0052 addendum 4: the romaji line under a TL line (muted text token: AA contrast in every theme) */
+.roman-line { display: block; margin-top: 2px; font-size: var(--t-sm, 0.875rem); line-height: 1.5; color: var(--c-text-muted); font-family: var(--font-ui, inherit); overflow-wrap: anywhere; }
+
