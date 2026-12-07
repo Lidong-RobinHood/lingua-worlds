@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introExample, introOf, overrideOffered, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
+import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
 import type { OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
@@ -269,8 +269,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       if (step.task.checkWith === 'pack') attempts.current.push({ text: step.task.text, ...(step.task.blank ? { blank: step.task.blank } : {}), response: answer, correct: r.check.correct, exact: r.check.partial == null, format });
       if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
       if (r.reask) {
-        const re: PlanItem = { kind: 'review', id: `reask:${r.reask.task.unitId}|${r.reask.task.facet}`, step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
-        setItems((xs) => insertReask<DeepItem>(xs, i, reaskOffset(s.rng), re));
+        // §9.4 / §26.4: one re-ask per item and session, 3–5 items later; a second miss goes to FSRS
+        const re: PlanItem = { kind: 'review', id: reaskId(r.reask.task.unitId, r.reask.task.facet), step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
+        setItems((xs) => queueReask<DeepItem>(xs, i, reaskOffset(s.rng), re));
       }
       setStats((x) => countAnswer(x, { format: format === 'pieces' && step.pieces ? 'pieces' : 'typed', isNew: !!step.intro }));
       if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
@@ -552,7 +553,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <LessonShell {...shell}>
         {breakNote}
         {situation}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} testId="recall" {...(step.reask ? { onDontKnow: () => void submit('', 'unsure') } : {})} />
         {footer}
       </LessonShell>
     );

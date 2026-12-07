@@ -403,3 +403,7 @@ When you tap a Japanese word, the sheet now shows real dictionary meanings from 
 - Next 3 tasks: your look at the Journal and stamp moment on the phone; phase 3 (place screen, session in the window view); more places per language with a native check of names and guide lines.
 - Open questions: see ADR-0056 §5 (backup format number; whether a copy-typed line counts as "written by you"; the first three places and guide lines; keeping the way back to the classic look).
 
+## 2026-12-07 — Learner check fixes (S1–S3; work/m1)
+**What changed.** *S1 endless re-ask:* an item you miss "sure" comes back once, 3–5 items later; if you miss it again it leaves the lesson and the normal schedule brings it back another day. A lesson therefore always ends — at most its planned items plus one re-ask per item. When a short lesson has no room for a re-ask 3 items later, it is skipped instead of being asked right away again (that was the "same word 4–5 times in a row"). The re-ask shows "I don't know" again (counts as a plain miss).
+**How to try it.** Today → 2 min (or 15 min in Spanish) → Start, and answer every item wrongly with "Check · sure": the lesson reaches "Nice work"; in the 15-minute lesson each missed item comes back once, with "I don't know".
+

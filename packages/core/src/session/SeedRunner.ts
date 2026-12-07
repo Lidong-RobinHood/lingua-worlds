@@ -968,7 +968,7 @@ export class SeedRunner {
     const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: prof?.supportLangs ?? [step.task.cueLang], cueLangs: cueLangs.length ? cueLangs : [step.task.cueLang], rng: this.rng.fork('reask'), slang: pl?.slang ?? 'recognition', events, cards: await repo.listCards(args.profileId) };
     const t = await this.taskFor(tc, unit, step.task.facet, step.task.contextId);
     if (!t) return out;
-    const reask: SessionStep = { task: t };
+    const reask: SessionStep = { task: t, reask: true };
     // ADR-0047: the re-ask after a miss may be built from pieces (screen only)
     if ((await this.piecesEnabled(args.profileId)) && piecesOffered({ enabled: true, mode: 'screen', context: args.context ?? 'home', kind: 'reask' }))
       await this.attachPieces({ repo, rows: await repo.listUnits(), steps: [], supportLangs: tc.supportLangs, rng: this.rng.fork('pieces'), ...(pack.text.segmentWords ? { tokenize: pack.text.segmentWords } : {}) }, reask);

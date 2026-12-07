@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 7;
+export const ENGINE_PARAMS_VERSION = 8;
 
 export const DAY_START_HOUR = 4;
 
@@ -391,6 +391,8 @@ export const MOCK_SEC_PER_ITEM = 45;
 export const MAX_CLOZE_GAP_SHARE = 0.5;
 /** ALGORITHMS §26.4: a sure-but-wrong item is re-asked 3–5 items later. */
 export const REASK_AFTER = [3, 5] as readonly [number, number];
+/** ALGORITHMS §9.4 / §26.4 (ENGINE_PARAMS_VERSION 8): re-asks per item and session; a re-ask missed again goes to FSRS. */
+export const REASK_MAX_PER_SESSION = 1;
 /** ALGORITHMS §9: reading-time estimate per token for text items (seconds). */
 export const TEXT_SEC_PER_TOKEN = 0.4;
 /** ALGORITHMS §12: silence between a clip and its slow repeat (ms). */

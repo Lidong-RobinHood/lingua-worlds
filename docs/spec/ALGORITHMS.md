@@ -124,6 +124,8 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `SAY_IT` | `{maxMs: 8000, maxTokens: 24}` (the optional "Say it" moment is offered only on a line with a model clip up to 8 s and up to 24 tokens; ADR-0055 addendum) | §9.5a |
 | *Added for the Journey shell (`ENGINE_PARAMS_VERSION` 7, ADR-0056)* | | |
 | `JOURNAL_VOICE` | `{maxMs: 30000, maxBytes: 600000}` (the optional voice note of a journal entry: at most 30 s and 600 KB, kept in the language database and in backups; no effect on scheduling, ratings or mastery) | DATA_MODEL §0, §3.2; UI_SPEC §3.2a |
+| *Added for bounded re-asks (`ENGINE_PARAMS_VERSION` 8, learner check 7 Dec 2026)* | | |
+| `REASK_MAX_PER_SESSION` | 1 (a missed item is re-asked at most once per session, 3–5 items later inside the same practice stretch; a re-ask that does not fit is dropped and a re-ask missed again goes to FSRS — the session never grows past its plan + one re-ask per item) | §9.4, §26.4 |
 
 ---
 
@@ -657,6 +659,8 @@ build(alloc: Allocation, ctx: PickerContext, now, rng): SessionPlan {
 }
 mix(...): Item[]   // reviews and new interleaved; first new item after ≥ 2 reviews; ≤ MAX_CLUSTER_RUN same cluster;
                    // failed items re-asked after 3–5 other items; no header naming a grammar point.
+                   // at most REASK_MAX_PER_SESSION (1) re-ask per item and session; one that cannot come ≥ 3 items later
+                   // before the natural/culture close is dropped (never back to back); the re-ask offers "I don't know" (= Again).
 ```
 
 ### 9.5 Enforcement
@@ -1307,7 +1311,7 @@ Right before the first introduction of a unit with `spiralOf`, the session inser
 Unit tests: clean run inserted only before a spiral unit's first introduction; one slow item → not clean; "Show it anyway" introduces the unit; events not eligible.
 
 ### 26.4 Misconception flag (sure + wrong)
-`evaluate` (§3.3) marks a wrong answer given as *sure* with `misconception: true`. Effects: (1) after feedback, a short contrast card shows the learner's form next to the target form with the reason; (2) the item is re-asked after 3–5 other items in a different context; (3) its next two scheduled reviews use contexts not shown before; (4) the error bank gets an entry (`source: 'review'`, tag from the answer checker's diagnosis); (5) it counts in the over-confidence calibration (§3.4). Unsure-and-wrong gets only the normal feedback.
+`evaluate` (§3.3) marks a wrong answer given as *sure* with `misconception: true`. Effects: (1) after feedback, a short contrast card shows the learner's form next to the target form with the reason; (2) the item is re-asked after 3–5 other items in a different context (once per session, `REASK_MAX_PER_SESSION`; §9.4); (3) its next two scheduled reviews use contexts not shown before; (4) the error bank gets an entry (`source: 'review'`, tag from the answer checker's diagnosis); (5) it counts in the over-confidence calibration (§3.4). Unsure-and-wrong gets only the normal feedback.
 Unit tests: sure+wrong sets the flag and creates one error-bank row; unsure+wrong does not; re-ask position 3–5; next two reviews use unseen contexts.
 
 ### 26.5 Evening new, morning review (soft preference)

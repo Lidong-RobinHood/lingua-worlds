@@ -158,7 +158,7 @@ export async function correctAnswer(page: Page, lang: string, testId = 'recall')
 }
 
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void> } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; reactions: string[] }> {
+export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void>; /** every recall answered wrongly and sure (the re-ask bound, ALGORITHMS §9.4) */ allWrong?: boolean } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; reactions: string[]; finished: boolean; reasks: number }> {
   const floor: string[] = [];
   /** mascot reaction class shown in each recall feedback panel (ADR-0048 addendum) */
   const reactions: string[] = [];
@@ -167,10 +167,18 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
   let notices = 0;
   let items = 0;
   let sawIntro = false;
+  let finished = false;
+  let reasks = 0;
   for (let guard = 0; guard < 160; guard++) {
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
+    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) {
+      finished = true;
+      break;
+    }
     // ADR-0056: a session at a place in the Journey shell ends on the stamp moment
-    if (await page.getByTestId('stamp-moment').isVisible()) break;
+    if (await page.getByTestId('stamp-moment').isVisible()) {
+      finished = true;
+      break;
+    }
     // §11 soft break prompt (30/60-min sessions): dismissed
     if (await page.getByTestId('break-prompt').isVisible()) {
       floor.push('break');
@@ -270,6 +278,21 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     const recall = page.getByTestId('recall');
     if (await recall.isVisible()) {
+      if (opts.allWrong) {
+        // the re-ask keeps "I don't know"; the first ask answers "zzz" sure (a misconception → one re-ask)
+        const dontKnow = recall.getByRole('button', { name: "I don't know" });
+        if (await dontKnow.isVisible()) {
+          reasks++;
+          await dontKnow.click();
+        } else {
+          await typeAnswer(page, 'zzz');
+          await page.getByRole('button', { name: 'Check · sure' }).click();
+        }
+        items++;
+        await page.getByTestId('feedback').waitFor();
+        await page.getByRole('button', { name: 'Next' }).click();
+        continue;
+      }
       const wrong = items % 2 === 1;
       // wrong answers share a letter with the right one (so "I was right" is offered), except the 4th item: "zzz" is
       // clearly unrelated and gets no override (ALGORITHMS §3 garbage guard)
@@ -296,7 +319,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro, floor, pretests, notices, introExamples, reactions };
+  return { items, sawIntro, floor, pretests, notices, introExamples, reactions, finished, reasks };
 }
 
 /** Leaves a running lesson the way a learner does (PRODUCT_REVIEW §7): X, then "End for now" in the close sheet.
