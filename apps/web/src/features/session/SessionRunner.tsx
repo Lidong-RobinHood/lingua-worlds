@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
+import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, todayPlace, uuidv7 } from '@lw/core';
 import type { OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell, type LessonFrame } from './Lesson';
@@ -107,6 +107,24 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   useEffect(() => {
     if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}${query.place ? `&place=${encodeURIComponent(query.place)}` : ''}`, { replace: true });
   }, [id, nav, lang, minutes, query.context, query.sound, query.first, query.resume, query.place]);
+
+  // ADR-0056 phase 3: a session started elsewhere (Trip, Practice, Library, a language sheet) happens at today's place
+  // too, so it wears the same frame and ends on the same stamp. Not the very first lesson of onboarding.
+  const needPlace = shellId === 'journey' && id !== 'new' && query.first !== '1' && !query.place && jny.ready && jny.lang === lang && !!jny.journey?.places.length;
+  const profileId0 = profile?.id;
+  useEffect(() => {
+    if (!needPlace || !profileId0) return;
+    let live = true;
+    void s.journey.stamps(profileId0, lang).then((x) => {
+      const today = todayPlace(jny.journey?.places ?? [], x.stamps, s.clock.localDayKey(s.clock.now()));
+      if (!live || !today) return;
+      const rest = Object.entries(query).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+      nav.go(`/session/${id}?${rest}&place=${encodeURIComponent(today.place.id)}`, { replace: true });
+    });
+    return () => {
+      live = false;
+    };
+  }, [needPlace, profileId0]);
 
   useEffect(() => {
     if (!profile || !pl || !entry) return;

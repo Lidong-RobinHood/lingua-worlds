@@ -250,3 +250,21 @@ for (const lang of ['ja', 'fr'] as const) {
     await bothModes(page, `${lang}-stamp`);
   });
 }
+
+// ADR-0056 phase 3: a session that does not start on the Journal (here: the Trip tab's mixed session) happens at today's
+// place too — the same frame, the same stamp moment, the same journal page.
+test('a session started from the Trip tab wears the frame and ends on the stamp of today\'s place', async ({ page }) => {
+  test.setTimeout(180_000);
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await openJourney(page);
+  await page.getByTestId('journal').waitFor();
+  await page.goto('./#/session/new?lang=es&minutes=2&context=home');
+  await expect(page).toHaveURL(/place=es\.place\.valencia-mercado/);
+  await expect(page.getByTestId('lesson-place')).toContainText('Mercado Central');
+  await expect(page.getByTestId('lesson').getByTestId('window-view')).toBeVisible();
+  await runSession(page, 'es');
+  await expect(page.getByTestId('stamp-moment')).toHaveAttribute('data-place', 'es.place.valencia-mercado');
+  await expect(page.getByTestId('stamp')).toBeVisible();
+  await page.getByTestId('stamp-close').click();
+  await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
+});
