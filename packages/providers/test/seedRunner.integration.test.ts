@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ReplayService, SchedulerService, SeedRunner, makeChecker, piecesFit, seededRng } from '@lw/core';
+import { ReplayService, SchedulerService, SeedRunner, makeChecker, piecesFit, piecesMeaningful, seededRng } from '@lw/core';
 import type { Clock, FloorContent, ContentContextRow, ContentUnitRow, LanguagePack, NormaliseResult } from '@lw/core';
 import { DexieRepos } from '../src';
 import { freshIdb } from './helpers';
@@ -233,8 +233,9 @@ describe('SeedRunner on the ES fixture', () => {
     const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'] });
     expect(steps.length).toBeGreaterThan(0);
     for (const s of steps) {
-      // comfort cap: answers needing more than PIECES_MAX_NEEDED pieces stay typed
-      if (!piecesFit(s.task.expected[0] ?? '')) {
+      // comfort cap: answers needing more than PIECES_MAX_NEEDED pieces stay typed; one short word is never cut into
+      // letter fragments (addendum 2) — it stays typed too
+      if (!piecesFit(s.task.expected[0] ?? '') || !piecesMeaningful(s.task.expected[0] ?? '')) {
         expect(s.pieces).toBeUndefined();
         continue;
       }
@@ -263,7 +264,8 @@ describe('SeedRunner on the ES fixture', () => {
       t += 20_000;
       const res = await r.submit({ step: cand, pack, profileId: 'p1', sessionId: 'sp1', profile: 'grow', response: 'zzz', confidence: 'sure', rtMs: 3000, hintsUsed: 0, format: 'pieces' });
       expect(res.event).toMatchObject({ taskFormat: 'pieces', rating: 1, evidenceWeight: 1, misconception: true });
-      if (res.reask && piecesFit(res.reask.task.expected[0] ?? '')) {
+      const seg = res.reask?.task.checkWith === 'pack' ? pack.text.segmentWords : undefined;
+      if (res.reask && piecesFit(res.reask.task.expected[0] ?? '') && piecesMeaningful(res.reask.task.expected[0] ?? '', seg)) {
         s1 = cand;
         wrong = res;
         break;

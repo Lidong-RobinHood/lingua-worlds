@@ -103,3 +103,30 @@ describe('buildScreenPlan (§9.3–§9.5)', () => {
     expect(due.items.some((i) => i.kind === 'new')).toBe(false);
   });
 });
+
+describe('resumed lesson: the opening scene is not replayed (ADR-0048 addendum 2; floor unchanged)', () => {
+  const sceneOf = (p: ReturnType<typeof buildScreenPlan>) => (p.items[0]!.kind === 'opener' ? p.items[0]!.scenes.map((x) => x.id) : []);
+  it('still opens with a TL voice scene, in the short form, and with a different scene when the pack has one', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      for (const seen of ['s1', 's2']) {
+        const p = buildScreenPlan(input({ firstOfDay: true, resumed: { sceneIds: [seen] }, floor: { ...floor(), scenes: [...floor().scenes, { id: 's3', text: 'Three.', gloss: {}, audio: { clipHash: 'a3', durMs: 3000 } }] }, rng: seededRng(seed) }));
+        expect(p.items[0]!.kind).toBe('opener');
+        expect(p.floor.voiceFirst).toBe('audio');
+        expect(sceneOf(p)).toHaveLength(1);
+        expect(sceneOf(p)).not.toContain(seen);
+        expect(p.items[0]!.seconds).toBeLessThanOrEqual(5);
+      }
+    }
+  });
+  it('the theme scene does not lead again when it was the one already shown', () => {
+    const theme = { id: 't1', sceneId: 's1', cultureId: 'c1', title: {}, note: {}, output: {} } as unknown as NonNullable<ScreenPlanInput['theme']>;
+    const p = buildScreenPlan(input({ soundOff: true, theme, resumed: { sceneIds: ['s1'] } }));
+    expect(sceneOf(p)).toEqual(['s2']);
+    expect(p.theme).toMatchObject({ scene: false });
+  });
+  it('a pack with only the seen scene keeps it: the floor never loses its opener', () => {
+    const one = { ...floor(), scenes: floor().scenes.slice(0, 1) };
+    const p = buildScreenPlan(input({ floor: one, resumed: { sceneIds: ['s1'] } }));
+    expect(sceneOf(p)).toEqual(['s1']);
+  });
+});

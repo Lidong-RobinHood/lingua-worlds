@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 5;
+export const ENGINE_PARAMS_VERSION = 6;
 
 export const DAY_START_HOUR = 4;
 
@@ -58,6 +58,12 @@ export const PIECES_DISTRACTORS = { min: 2, max: 3 } as const;
 /** ADR-0047 comfort cap (owner: learner comfort): answers needing more pieces than this stay typed. */
 export const PIECES_MAX_NEEDED = 8;
 export const PIECES_CHUNK = { singleUpTo: 4, size: 2, maxChunks: 6 } as const;
+/** ADR-0047 addendum 2 (ENGINE_PARAMS_VERSION 6): a one-word answer of up to this many graphemes is never cut into
+ * letter chunks — it stays typed unless the pack tokeniser (or a hyphen/apostrophe cut) gives two or more word pieces. */
+export const PIECES_WHOLE_WORD_MAX = 8;
+/** ADR-0055 addendum (ENGINE_PARAMS_VERSION 6): the optional "Say it" moment is offered only on a line short enough to
+ * repeat after one hearing — model clip up to maxMs, text up to maxTokens (words, or ~2 characters without spaces). */
+export const SAY_IT = { maxMs: 8000, maxTokens: 24 } as const;
 
 export const OVERCONFIDENCE = { window: 100, alertRate: 0.15, explicitAnswers: 50 } as const;
 

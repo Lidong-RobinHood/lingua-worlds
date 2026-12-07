@@ -1,0 +1,52 @@
+// ADR-0055 addendum: speaking where every pack has content. `SayIt` is the optional "Say it" card of a lesson (on a
+// line the learner just heard); `SpeakSheet` is the reader's "repeat this sentence" sheet. Both are the one
+// SpeakBox control: listen, speak, compare. Nothing here is graded, stored or counted (ADR-0034, ADR-0042).
+import { Sheet } from '../../ui/components/Sheet';
+import { Icon } from '../../ui/components/Icon';
+import { SpeakBox } from './SpeakBox';
+import { useTSpeak } from './useTSpeak';
+
+export interface SayLine {
+  text: string;
+  /** plays the model clip, when the line has one */
+  playModel?: () => void;
+}
+
+interface Common {
+  /** BCP-47 tag of the target language */
+  lang: string;
+  normalise(text: string): string;
+}
+
+export function SayIt({ lang, line, normalise }: Common & { line: SayLine }) {
+  const t = useTSpeak();
+  return (
+    <section className="card stack say-it" data-testid="say-it" aria-label={t('speak.sayIt.title')}>
+      <p className="say-it-head">
+        <Icon name="mic" size={20} /> <strong>{t('speak.sayIt.title')}</strong>
+      </p>
+      <p className="muted small">{t('speak.sayIt.help')}</p>
+      <SpeakBox mode="practise" lang={lang} expected={line.text} normalise={normalise} {...(line.playModel ? { playModel: line.playModel } : {})} />
+    </section>
+  );
+}
+
+export function SpeakSheet({ lang, line, display, normalise, onClose }: Common & { line: SayLine; /** the line as shown (pack typography) */ display(text: string): string; onClose(): void }) {
+  const t = useTSpeak();
+  return (
+    <Sheet label={t('speak.sheet.title')} onClose={onClose} testId="speak-sheet">
+      <h2>{t('speak.sheet.title')}</h2>
+      <p className="tl" lang={lang} data-testid="speak-line">
+        {display(line.text)}
+      </p>
+      {line.playModel && (
+        <div className="row">
+          <button type="button" className="btn" onClick={line.playModel}>
+            ▶ {t('speak.playModel')}
+          </button>
+        </div>
+      )}
+      <SpeakBox mode="practise" lang={lang} expected={line.text} normalise={normalise} {...(line.playModel ? { playModel: line.playModel } : {})} />
+    </Sheet>
+  );
+}

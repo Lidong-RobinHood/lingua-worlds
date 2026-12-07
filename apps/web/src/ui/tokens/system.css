@@ -117,6 +117,8 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 
 /* ---------- Today: the plan card ---------- */
 .card.plan { padding: var(--s-4); }
+/* while the plan is worked out: a quiet placeholder line instead of a flash of "Loading…" */
+.plan-skel { display: inline-block; width: 9em; max-width: 100%; height: 1em; min-height: 0; border-radius: var(--r-sm); vertical-align: middle; }
 .plan .goal { align-items: center; }
 .ringbtn { flex: none; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; cursor: pointer; transition: transform var(--d-instant) var(--ease-spring); }
 .ringbtn:active { transform: scale(0.95); }
@@ -132,12 +134,45 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 .prompt-card .tl, .intro-example .tl, .fb-panel .tl { font-size: var(--t-xl); line-height: 1.5; margin: 0; }
 .prompt-card .tl + p { margin: var(--s-2) 0 0; }
 .fb-panel .tl { font-size: var(--t-lg); }
-.answer-dock { position: sticky; bottom: calc(var(--kb, 0px) + var(--s-2)); z-index: var(--z-sticky); padding: var(--s-2) 0; background: linear-gradient(transparent, var(--c-bg) 12px); }
+/* The main action of a lesson screen is always on screen: the answer dock (field + Check, or Check alone under word
+   pieces) and the one big button of the other screens stick to the bottom edge, above the keyboard (--kb). Each is
+   a direct child of its card, which starts at the top of the lesson, so it can always reach the edge. */
+.answer-dock { position: sticky; bottom: calc(var(--kb, 0px) + env(safe-area-inset-bottom, 0px)); z-index: var(--z-sticky); margin-left: calc(-1 * var(--s-4)); margin-right: calc(-1 * var(--s-4)); padding: var(--s-3) var(--s-4) var(--s-2);
+  background: linear-gradient(transparent, var(--c-bg) 12px); }
+.lesson .bottom { position: sticky; bottom: calc(var(--kb, 0px) + env(safe-area-inset-bottom, 0px) + var(--s-3)); z-index: var(--z-sticky); }
+/* the feedback panel never grows over the lesson's top bar, also with the keyboard open */
+.fb-panel { max-height: min(78dvh, calc(100dvh - var(--kb, 0px) - var(--appbar-h))); }
+/* Short viewport (small phone in landscape, split screen, keyboard that resizes the page) or keyboard open
+   (--kb-open: 1): the question is compact and stays pinned under the top bar, so it never scrolls away above the
+   answer field. With a tall viewport and no keyboard the huge negative offset means "not pinned". */
+.prompt-card { position: sticky; top: calc(var(--appbar-h) + (var(--kb-open, 0) - 1) * 9999px); z-index: calc(var(--z-sticky) - 1); }
+/* nothing below the answer dock while the keyboard is open, so the page cannot scroll the question away */
+.lesson { padding-bottom: calc((1 - var(--kb-open, 0)) * var(--s-8)); }
+.lesson .keys-tip { max-height: calc((1 - var(--kb-open, 0)) * 12em); overflow: hidden; }
+.answer-dock > .linkbtn { margin-top: 0; }
+@media (max-height: 560px) {
+  .lesson .prompt-card { top: var(--appbar-h); padding: var(--s-2) var(--s-3); max-height: 34dvh; overflow: auto; }
+  .lesson .prompt-card .tl { font-size: var(--t-lg); line-height: 1.35; }
+  .lesson .task-label { margin: 0; font-size: var(--t-md); }
+  .lesson .keys-tip { display: none; }
+  .lesson { padding-bottom: 0; }
+  #root:has(.lesson) { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .lesson-body.stack > * + * { margin-top: var(--s-2); }
+  .answer-dock { padding-top: var(--s-2); }
+  .answer-dock .btn-study { min-height: 48px; }
+}
 .answer-dock > * + * { margin-top: var(--s-2); }
 .check-row { flex-wrap: nowrap; }
 .check-row .btn { padding: 0 var(--s-2); min-width: 0; }
 .fb-panel { bottom: var(--kb, 0px); }
+/* a toast never covers a sheet's own buttons: while a sheet is open, toasts show at the top edge */
+body:has(.sheet-panel) .toast-host { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + var(--s-3)); }
 .listen-row { display: flex; gap: var(--s-2); align-items: center; }
+/* a small microphone button inside running text (reader sentence row): comfortable to tap, never taller than the line box needs */
+.speak-mic { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; vertical-align: middle; color: var(--c-primary); }
+/* a group of choices with a caption (self-check and similar): no browser-default fieldset frame */
+.choice-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.choice-group > legend { padding: 0; margin-bottom: var(--s-2); font-weight: var(--fw-bold); }
 .listen-btn { min-height: 48px; }
 .listen-slow { width: 52px; min-height: 48px; padding: 0; }
 .tap-tip { margin: 0; color: var(--c-text-muted); font-size: var(--t-xs); }

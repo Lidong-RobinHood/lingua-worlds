@@ -135,13 +135,18 @@ test('listening reveal ladder, dictation diff logged as exposure only, shadowing
   await page.getByTestId('shadow-model').click();
   // recording needs the fake microphone, which only the Chromium project has
   if (browserName === 'chromium') {
-    await page.getByTestId('shadow-record').click();
+    // ADR-0055 addendum: shadowing uses the one speaking control (no own recorder)
+    const box = page.getByTestId('speak-box');
+    await expect(box).toHaveAttribute('data-route', 'selfCheck');
+    await box.getByRole('button', { name: /Speak/ }).click();
+    await expect(box).toHaveAttribute('data-phase', 'listening');
     await page.waitForTimeout(600);
-    await page.getByTestId('shadow-stop').click();
-    await expect(page.getByRole('button', { name: '▶ Play mine' })).toBeVisible();
-    await page.getByRole('button', { name: '▶ Play mine' }).click();
-    await page.getByRole('button', { name: '✓ Matched' }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Nice' })).toBeVisible();
+    await box.getByRole('button', { name: /Stop/ }).click();
+    const self = box.getByTestId('speak-self');
+    await self.getByRole('button', { name: /Play my recording/ }).click();
+    await expect(self.getByRole('button', { name: /Play the model/ })).toBeVisible();
+    await self.getByRole('button', { name: /Sounded like it/ }).click();
+    await expect(self).toContainText('nothing is graded');
   }
   await axe(page);
   // nothing recorded is stored, nothing logged

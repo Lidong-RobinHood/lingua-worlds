@@ -1,5 +1,7 @@
 // ADR-0048 full-screen lesson shell (UI_SPEC §3.3): thin progress bar with "7 / 20" (no score), close button, the
 // card, and the feedback panel that slides up from the bottom. "Not quite" is amber, never red (golden rule 11).
+// The main button of every lesson screen stays on screen: sticky above the keyboard while asking (`.answer-dock`,
+// `.bottom`), pinned under the scrolling content in the feedback panel.
 import type { ReactNode } from 'react';
 import { Icon } from '../../ui/components/Icon';
 
@@ -30,7 +32,7 @@ export function FeedbackPanel({ tone, title, children, action, mascot }: { tone:
   return (
     <>
       <div className="lesson-spacer" aria-hidden="true" />
-      <section className="fb-panel stack" data-tone={tone} data-testid="feedback" aria-live="polite" aria-label={title}>
+      <section className="fb-panel" data-tone={tone} data-testid="feedback" aria-live="polite" aria-label={title}>
         <p className="fb-head">
           <span className="fb-ico" aria-hidden="true">
             <Icon name={tone === 'ok' ? 'check' : 'sparkle'} size={28} />
@@ -38,8 +40,13 @@ export function FeedbackPanel({ tone, title, children, action, mascot }: { tone:
           <strong className={tone === 'ok' ? 'ok' : 'retry'}>{title}</strong>
           {mascot && <span className="fb-mascot">{mascot}</span>}
         </p>
-        {children}
-        {action}
+        {/* the content scrolls inside the panel; the main button stays pinned under it (always on screen) */}
+        <div className="fb-body stack" tabIndex={0} data-testid="feedback-body">
+          {children}
+        </div>
+        <div className="fb-action" data-testid="feedback-action">
+          {action}
+        </div>
       </section>
     </>
   );

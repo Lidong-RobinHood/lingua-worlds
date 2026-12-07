@@ -9,7 +9,7 @@ import type { LangRepo, Repos } from '../ports/repositories';
 import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
 import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
 import { glossAlternatives, normaliseGloss } from '../engine/answerCheck';
-import { PIECES_MAX_NEEDED, buildPieces, piecesOffered, type PiecePoolEntry } from './Pieces';
+import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, type PiecePoolEntry } from './Pieces';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
@@ -322,7 +322,7 @@ export class SeedRunner {
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
   /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[] }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -436,6 +436,7 @@ export class SeedRunner {
         llmAvailable: args.llmAvailable ?? false,
         ...(budget === 60 ? { extension: { kind: 'secondInput' as const } } : {}),
         ...(theme ? { theme } : {}),
+        ...(args.resumed ? { resumed: args.resumed } : {}),
         rng: this.rng.fork('deep'),
       });
       const inDeep = deep.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
@@ -450,6 +451,7 @@ export class SeedRunner {
       firstOfDay,
       readingPosition,
       ...(theme ? { theme } : {}),
+      ...(args.resumed ? { resumed: args.resumed } : {}),
       rng: this.rng.fork('screen'),
     });
     const inPlan = screen.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
@@ -571,6 +573,9 @@ export class SeedRunner {
   private async attachPieces(pc: PiecesCtx, st: SessionStep): Promise<void> {
     const answer = st.task.expected[0];
     if (!answer) return;
+    const tokenize = st.task.checkWith === 'pack' ? pc.tokenize : undefined;
+    // addendum 2: one short word would only give letter fragments — it stays typed
+    if (!piecesMeaningful(answer, tokenize)) return;
     const self = pc.rows.find((r) => r.id === st.task.unitId);
     const others = pc.rows.filter((r) => r.id !== st.task.unitId);
     const sameCluster = self?.clusterId ? others.filter((r) => r.clusterId === self.clusterId) : [];
@@ -592,7 +597,7 @@ export class SeedRunner {
       }
     }
     for (const o of pc.steps) if (o !== st && o.task.checkWith === st.task.checkWith && o.task.expected[0]) pool.push({ text: o.task.expected[0] });
-    const set = buildPieces({ answer, pool, rng: pc.rng, ...(st.task.checkWith === 'pack' && pc.tokenize ? { tokenize: pc.tokenize } : {}) });
+    const set = buildPieces({ answer, pool, rng: pc.rng, ...(tokenize ? { tokenize } : {}) });
     if (set.options.length >= 2 && set.answer.length <= PIECES_MAX_NEEDED) st.pieces = { options: set.options, join: set.join };
   }
 

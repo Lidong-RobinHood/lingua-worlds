@@ -49,3 +49,17 @@ Dependency: `onnxruntime-web` 1.31.1 (MIT): worker chunk 81 KB (28 KB gz, loaded
 - Approve un-parking on-device recognition and the `onnxruntime-web` dependency (or keep only items 1, 2, 4: remove the Settings card and the deploy step).
 - Check on the iPhone (Home Screen app): microphone prompt, self-check playback, the 92 MB download and its speed, time per sentence, whether iOS keeps the model (it may clear Cache Storage of rarely used apps).
 - The ONNX Runtime licence file could not be fetched from GitHub in the build environment; the stored text is the standard MIT text — compare before release.
+
+## Addendum (learner check, 4 Dec 2026): speaking where every pack has content
+**Found:** the microphone was only in the story's speaking scene and in conversation, and only the Spanish pack has a story season and scenarios — a learner of Japanese or French could not reach a microphone at all.
+
+**Decision (generic, no per-language code):**
+1. **"Say it" in a lesson** (`core/session/SayIt.ts`, ALGORITHMS §9.5a). At most once per screen lesson, under a line the learner has just heard (the natural-speed line when it is short enough, else the opening scene line), a small card offers the speaking control: listen, speak, compare. Only at home or at the desk, only with sound on, only when the device has a way to speak. Skipping it is the screen's own Continue (one tap); it adds no screen and no planned time.
+2. **"Speak" in the reader.** Every sentence of a sentence-by-sentence text gets a microphone button next to ▶; other texts get "Speak" in the toolbar. It opens a sheet with the line, the model and the speaking control.
+3. **Shadowing uses the same control.** Its own recorder and its own Matched / Not yet buttons are gone (this replaces "Shadowing keeps its own record/compare screen" above).
+4. **Evidence: none.** Nothing from these three places writes a review event, moves FSRS, or counts for mastery or the speaking track. The speaking track stays what ALGORITHMS §3.1/§8.4 define: S-facet recalls through `typedConfirm`, `selfCompare` or (after the accuracy check) `stt`. A free "say this line" has no card and no checked answer, so there is nothing honest to record.
+5. **Immersion floor unchanged.** The screen session's learner-output slot must be `verified` (a graded production, ALGORITHMS §9.1). An ungraded spoken line cannot be that, so the typed production (or the copy-typed echo) stays; "Say it" is extra.
+6. **Start-up size.** The control, its strings and the card load on first use (`features/speech/lazy.tsx`); the lesson and reader chunks only carry a small "is there a microphone" hook.
+7. The self-check group uses the shared `choice-group` style (no browser-default frame).
+
+**Limits.** In a lesson the offer is usually on the opening scene line, because the packs' natural-speed lines are 9 s and longer (too long to repeat after one hearing; `SAY_IT` = 8 s, 24 tokens). The new-item example is not offered yet (the new-item card is being reworked in parallel). Not tried on a real phone.
