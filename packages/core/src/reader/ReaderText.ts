@@ -6,7 +6,7 @@ import type { ContentContextRow } from '../model/rows';
 import type { PackPdText } from '../ports/pack';
 import type { FloorContent } from '../session/SessionBuilder';
 
-export type ReaderSource = 'retelling' | 'natural' | 'culture' | 'scene' | 'context';
+export type ReaderSource = 'retelling' | 'natural' | 'culture' | 'scene' | 'context' | 'corner';
 
 /** One sentence of a multi-sentence text: [start, end) offsets into `ReaderText.text`. */
 export interface ReaderSentence {

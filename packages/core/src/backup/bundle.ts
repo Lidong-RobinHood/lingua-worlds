@@ -1,4 +1,4 @@
-// DATA_MODEL §6.1: the backup file. formatVersion 2 (ADR-0056); secrets are never included ([P]).
+// DATA_MODEL §6.1: the backup file. formatVersion 3 (ADR-0056, ADR-0058); secrets are never included ([P]).
 import { canonicalJson, type Sha256Hex } from './canonical';
 import type { CoreBackupTable, LangBackupTable } from './tables';
 
@@ -34,7 +34,8 @@ export async function createBundle(input: Omit<BackupBundle, 'format' | 'formatV
 export type ParseResult = { ok: true; bundle: BackupBundle } | { ok: false; error: 'not-json' | 'unknown-format' | 'newer-format' | 'invalid' | 'checksum'; detail?: string };
 
 /** §6.2 step 1 upgrade (MigrationRegistry): version 1 → 2 only added the optional journal tables
- *  (stamps, journal, journalVoice) to the language section, so a v1 bundle is a valid v2 bundle as it is.
+ *  (stamps, journal, journalVoice) and 2 → 3 the optional cornerArticles table to the language section, so an older
+ *  bundle is a valid current bundle as it is.
  *  Checksums cover the tables only, so they stay valid. */
 function upgradeBundle(b: Omit<BackupBundle, 'formatVersion'> & { formatVersion: number }): BackupBundle {
   return { ...b, formatVersion: BACKUP_FORMAT_VERSION };

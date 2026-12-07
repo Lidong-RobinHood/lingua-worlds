@@ -94,6 +94,10 @@ export * from './reader/Romanise';
 export * from './reader/Dictation';
 export * from './reader/ReaderService';
 export * from './reader/levels';
+// ADR-0058 Library corner (types and pure helpers; the service loads with the engine chunk)
+export * from './corner/types';
+export * from './corner/Corner';
+export * from './corner/CornerService';
 // M6: fun and culture wiring (ADR-0041)
 export * from './fun/FunWiring';
 export * from './fun/FunService';

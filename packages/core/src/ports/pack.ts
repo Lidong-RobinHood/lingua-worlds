@@ -5,6 +5,7 @@ import type { PackLibrary } from '../library/Library';
 import type { PackHook, PackThemes } from '../memory/MemoryHooks';
 import type { PackTaskCues } from '../session/TaskCues';
 import type { PackJourney } from '../journey/types';
+import type { PackCorner } from '../corner/types';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -356,6 +357,10 @@ export interface LanguagePack {
   /** §3.17d journey (ADR-0056): the rail line, day and night colours, the guide and the places with their drawn
    * scenes, on demand. The Journey shell is offered only for packs that declare it. */
   journey?: { load(): Promise<PackJourney> };
+  /** §3.17e Library corner (ADR-0058 Proposed): timeless easy-news-style articles written by us and curated media cards
+   * (learner channels, films, series, anime) with one external link each, on demand. Reading and watching only.
+   * `sentenceSeparator` joins an article's sentences into one running text (a space, or nothing for scripts without). */
+  corner?: { sentenceSeparator: string; load(): Promise<PackCorner> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */

@@ -1,6 +1,7 @@
 // LangRepo on Dexie (DATA_MODEL §3).
 import type Dexie from 'dexie';
 import { LANG_BACKUP_TABLES, base64ToBytes, bytesToBase64 } from '@lw/core';
+import type { CornerArticleRow } from '@lw/core';
 import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ConversationRow, ErrorBankRow, JournalEntryRow, JournalVoiceRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites, UserUnitRow, WritingRow, PlateauRow, SeenRow, StampRow } from '@lw/core';
 
 const C_TABLES = ['c_meta', 'c_units', 'c_contexts'] as const;
@@ -146,6 +147,17 @@ export class DexieLangRepo implements LangRepo {
     // only the small fields are read: a row with a tombstone or without audio is not a note
     await this.db.table<JournalVoiceRow>('journalVoice').where('profileId').equals(profileId).each((r) => void (!r.deletedAt && r.bytes > 0 && ids.push(r.entryId)));
     return ids;
+  }
+
+  // ADR-0058 Library corner (v4 store): the learner's own AI-written articles; deleted for good on request.
+  listCornerArticles(profileId: string): Promise<CornerArticleRow[]> {
+    return this.db.table<CornerArticleRow>('cornerArticles').where('[profileId+ts]').between([profileId, -Infinity], [profileId, Infinity]).toArray();
+  }
+  async putCornerArticles(rows: CornerArticleRow[]): Promise<void> {
+    await this.db.table('cornerArticles').bulkPut(rows);
+  }
+  async deleteCornerArticles(ids: string[]): Promise<void> {
+    await this.db.table('cornerArticles').bulkDelete(ids);
   }
 
   async dumpUserTables(): Promise<Record<string, unknown[]>> {

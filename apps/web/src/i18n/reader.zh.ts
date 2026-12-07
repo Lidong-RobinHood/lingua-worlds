@@ -13,6 +13,7 @@ export const readerZh: Record<ReaderKey, string> = {
   'reader.source.scene': '场景',
   'reader.source.context': '例句',
   'reader.source.retelling': '故事',
+  'reader.source.corner': '角落文章',
   'reader.stories': '经典故事',
   'reader.retellingOf': '改编自《{work}》',
   'reader.retellingOfBy': '改编自{author}的《{work}》',
@@ -123,4 +124,9 @@ export const readerZh: Record<ReaderKey, string> = {
   'shadow.intro': '先听，然后跟着示范一起说，或紧接着说。把自己和示范比一比。你的录音只留在这台设备上，不会保存。',
   'shadow.model': '示范',
   'shadow.slow': '慢速',
+  'corner.kiosk.title': '来自角落',
+  'corner.kiosk.article': '轻松读',
+  'corner.kiosk.media': '观看推荐',
+  'corner.kiosk.read': '去读',
+  'corner.kiosk.more': '角落里还有更多',
 };

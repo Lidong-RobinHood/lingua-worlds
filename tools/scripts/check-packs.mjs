@@ -99,6 +99,9 @@ cuesChecks(dir, check);
 // ADR-0056: Journey shell data (rail, guide, places), when the pack ships it
 const { journeyChecks } = await import('./check-packs-journey.mjs');
 journeyChecks(dir, id, check);
+// ADR-0058 (Proposed): Library corner (articles and media cards), when the pack ships it
+const { cornerChecks } = await import('./check-packs-corner.mjs');
+cornerChecks(dir, id, check);
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
 const failed = results.filter((r) => !r.ok).length;
