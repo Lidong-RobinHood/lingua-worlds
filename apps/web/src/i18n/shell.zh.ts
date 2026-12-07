@@ -25,8 +25,6 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'finish.reviews': '回想',
   'finish.new': '新内容',
   'finish.first': '你刚完成了第一节{lang}课。',
-  'path.title': '你的路线',
-  'path.help': '路线按课程顺序排列。每一步都开放。',
   'path.none': '添加一门语言后即可看到它的路线。',
   'path.continue': '继续',
   'path.chapter': '第 {n} 章',

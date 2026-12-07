@@ -80,7 +80,7 @@ button, .btn, .pill, .tab, [role='button'] { -webkit-tap-highlight-color: transp
   border: var(--bw-chunky) solid var(--c-line); background: var(--c-surface); color: var(--c-text); font: inherit; font-weight: var(--fw-bold); cursor: pointer;
   box-shadow: 0 var(--depth) 0 var(--c-line-edge); margin-bottom: var(--depth); position: relative;
   transition: transform var(--d-instant) var(--ease-spring), box-shadow var(--d-instant) ease, background-color var(--d-fast) ease; }
-.btn:active:not(:disabled), .pill:active:not(:disabled), .tile:active, .path-node:active { transform: translateY(var(--depth)); box-shadow: 0 0 0 transparent; }
+.btn:active:not(:disabled), .pill:active:not(:disabled), .tile:active { transform: translateY(var(--depth)); box-shadow: 0 0 0 transparent; }
 .btn-primary { background: var(--c-primary); color: var(--c-on-primary); border-color: var(--c-primary-edge); box-shadow: 0 var(--depth) 0 var(--c-primary-edge); }
 .btn-study { min-height: 56px; flex: 1; }
 .btn-wide { width: 100%; min-height: 56px; font-size: var(--t-lg); letter-spacing: 0.01em; }
@@ -264,26 +264,6 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 /* ADR-0048: reduced motion = no entrance pops or staggers (a delayed 0-ms animation would otherwise hold its "from" frame) */
 @media (prefers-reduced-motion: reduce) { .stat, .screen, .step-done, .choice-check, .finish-goal, .fb-panel { animation: none !important; } }
 :root[data-motion='reduced'] :is(.stat, .screen, .step-done, .choice-check, .finish-goal, .fb-panel) { animation: none !important; }
-
-/* ---------- learning path map ---------- */
-.path { position: relative; padding: var(--s-2) 0 var(--s-8); }
-.path-chapter { margin: var(--s-6) 0 var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-card); background: var(--c-primary); color: var(--c-on-primary); box-shadow: 0 var(--depth) 0 var(--c-primary-edge);
-  display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
-.path-chapter h2 { margin: 0; font-size: var(--t-lg); color: inherit; }
-.path-chapter .btn { min-height: 44px; font-size: var(--t-sm); }
-.path-nodes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: var(--s-3); }
-.path-nodes li { transform: translateX(var(--x, 0)); }
-.path-node { display: grid; place-items: center; width: 68px; height: 64px; border-radius: 50%; border: 0; cursor: pointer; font: inherit; font-weight: var(--fw-black);
-  background: var(--node-bg, var(--c-surface-2)); color: var(--node-fg, var(--c-text)); box-shadow: 0 6px 0 var(--node-edge, var(--c-line-edge)); margin-bottom: 6px;
-  transition: transform var(--d-instant) var(--ease-spring), box-shadow var(--d-instant) ease; }
-.path-node:active { transform: translateY(6px); }
-.path-node[data-state='learning'] { --node-bg: var(--c-accent); --node-fg: var(--c-on-accent); --node-edge: color-mix(in srgb, var(--c-accent) 65%, #000); }
-.path-node[data-state='mastered'] { --node-bg: var(--c-primary); --node-fg: var(--c-on-primary); --node-edge: var(--c-primary-edge); }
-.path-node[data-state='needs-refresh'] { --node-bg: var(--c-surface); --node-fg: var(--c-text); --node-edge: color-mix(in srgb, var(--c-accent) 65%, #000); outline: 3px dashed var(--c-accent); outline-offset: 2px; }
-.path-node[data-next='true'] { animation: lw-bob 1.8s var(--ease-world) infinite; }
-.path-node[data-next='true']::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid var(--c-primary); opacity: 0.35; }
-.path-node { position: relative; }
-@keyframes lw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
 /* Progress rulers (UI_SPEC §3.11) */
 .ruler { position: relative; height: 12px; border-radius: var(--r-pill); background: var(--c-surface-2); border: var(--bw) solid var(--c-line); margin: var(--s-1) 0 var(--s-3); }

@@ -78,7 +78,7 @@ test('one current language (JA + ES study): the old bug path, every tab, a deep 
   // an address of a tab with another language's argument follows the current language after a switch
   await tab(page, 'Practice');
   await switchLang(page, 'ja');
-  // Japanese was left on the Path tab: it opens there again
+  // Japanese was left on the Trip tab: it opens there again
   await expect(page).toHaveURL(/#\/learn\/ja$/);
   await switchLang(page, 'es');
   await expect(page).toHaveURL(/#\/practice$/);

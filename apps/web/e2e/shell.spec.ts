@@ -1,4 +1,4 @@
-// The app shell (ADR-0048 structure, ADR-0056 look): first-win onboarding, tab bar, path map, daily goal ring, "My languages" (add later,
+// The app shell (ADR-0048 structure, ADR-0056 look): first-win onboarding, tab bar, the Trip tab's course steps, daily goal ring, "My languages" (add later,
 // stop studying). Axe in light and dark on the new screens. ES is the proof pack (golden rule 2).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
@@ -131,10 +131,10 @@ test('leaving a lesson: X and browser back open a calm close sheet; Keep going s
   await expect(page.getByTestId('tabbar')).toBeVisible();
 });
 
-test('path map (ES): honest node states, nothing locked; a node opens its sheet with a mixed session and a test-out link', async ({ page }) => {
+test('Trip tab course steps (ES, ADR-0056 phase 4): honest step states, nothing locked; a step opens its sheet with a mixed session and a test-out link', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await tab(page, 'Trip');
-  await page.getByRole('heading', { name: 'Your path' }).waitFor();
+  await page.getByRole('heading', { name: 'Your trip' }).waitFor();
   const nodes = page.getByTestId('path-node');
   await expect(nodes.first()).toBeVisible();
   expect(await nodes.count()).toBeGreaterThan(1);

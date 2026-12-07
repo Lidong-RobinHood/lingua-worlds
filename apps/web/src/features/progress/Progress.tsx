@@ -1,7 +1,7 @@
 // UI_SPEC §3.11, Progress v1 (ROADMAP M2a): per study language, skill rulers on the 0–100 scale with the pack's
 // level ticks ("≈ N2 (B1–B2)"), and the honest-mastery counters (mastered, needs refresh beside it, mastered
 // for reading/listening, learning, speaking track). Same data in every world; no guilt copy, no red.
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { MODEL_SKILLS, helpLangs } from '@lw/core';
 import type { CollectibleRow, ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
 import { Screen, Skeleton } from '../../ui/components/Screen';
@@ -12,6 +12,9 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { MetaphorAlbum } from '../../ui/components/Collectibles';
+
+// ADR-0056 phase 4: the passport (visited places, stamps, first and last visit) — its own small chunk
+const MePassport = lazy(() => import('../journey/MePassport'));
 
 interface LangProgress {
   rulers: Record<ModelSkill, { position: number; label: string }>;
@@ -151,6 +154,9 @@ export function Progress() {
                   </p>
                   <p className="muted small">{t('progress.masteryHelp')}</p>
                 </div>
+                <Suspense fallback={null}>
+                  <MePassport lang={l.lang} />
+                </Suspense>
                 {/* §3.11 progress metaphor (stamp book / carnet / mosaic) with the earned pieces (cumulative, also in calm mode) */}
                 {entry && <MetaphorAlbum pack={entry.pack} earned={collectibles.filter((r) => r.world === entry.pack.fun?.world).map((r) => r.designId)} glossLang={helpLangs(profile)[0] ?? m?.supportLanguages[0] ?? ''} />}
                 {d.insights.focus.length > 0 && (

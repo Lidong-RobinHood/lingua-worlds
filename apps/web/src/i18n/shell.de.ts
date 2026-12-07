@@ -25,8 +25,6 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'finish.reviews': 'abgerufen',
   'finish.new': 'neu',
   'finish.first': 'Du hast gerade deine erste Lektion in {lang} geschafft.',
-  'path.title': 'Dein Pfad',
-  'path.help': 'Der Pfad folgt der Kursreihenfolge. Jeder Schritt ist offen.',
   'path.none': 'Füge eine Sprache hinzu, um ihren Pfad zu sehen.',
   'path.continue': 'Weiter',
   'path.chapter': 'Kapitel {n}',
