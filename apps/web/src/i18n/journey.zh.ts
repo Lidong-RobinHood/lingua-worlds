@@ -38,6 +38,7 @@ export const journeyZh: Record<JourneyKey, string> = {
   'journey.pages.empty': '你的日记里，写满的是你自己写下的句子。',
   'journey.page.byYou': '你写的',
   'journey.page.pieces': '你用词块拼出的',
+  'journey.page.echo': '从场景中抄写',
   'journey.page.noLine': '那天没有句子——到访依然算数。',
   'journey.page.facts': '{min} 分钟 · 回忆 {r} 个 · 新学 {n} 个',
   'journey.unreviewed': '地点和向导的话由 AI 起草；事实尚未复核。',

@@ -133,8 +133,10 @@ export interface JournalEntryRow {
   dayKey: string;
   /** The verified line; absent when the session had no checked-correct output (the page then shows none). */
   line?: string;
-  /** How the line was produced ('pieces' = the easier step, ADR-0047). */
-  lineFormat?: 'typed' | 'pieces';
+  /** How the line was produced: 'typed' = recalled; 'pieces' = the easier step (ADR-0047); 'echo' = copy-typed from
+   *  the scene (owner decision 7 Dec 2026: labelled as copied). 'echo' was added to the union without a new Dexie
+   *  version (the field is not indexed); the backup carries it as it is. */
+  lineFormat?: 'typed' | 'pieces' | 'echo';
   minutes: number;
   recalled: number;
   fresh: number;

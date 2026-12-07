@@ -71,12 +71,13 @@ describe('passport stamps (property)', () => {
 });
 
 describe('journal line (property)', () => {
+  const rank = { typed: 0, pieces: 1, echo: 2 } as const;
   const attemptArb: fc.Arbitrary<OutputAttempt> = fc.record({
     text: fc.string({ minLength: 4, maxLength: 20 }),
     response: fc.string({ maxLength: 8 }),
     correct: fc.boolean(),
     exact: fc.boolean(),
-    format: fc.constantFrom('typed' as const, 'pieces' as const),
+    format: fc.constantFrom('typed' as const, 'pieces' as const, 'echo' as const),
   });
 
   it('exists only when some answer was checked correct, and is never empty', () => {
@@ -89,6 +90,16 @@ describe('journal line (property)', () => {
           expect(v).toBeDefined();
           expect(v!.line.trim().length).toBeGreaterThan(0);
         }
+      }),
+    );
+  });
+  it('is labelled with the most honest source there is: a recall before word pieces before a copied echo', () => {
+    fc.assert(
+      fc.property(fc.array(attemptArb, { maxLength: 8 }), (attempts) => {
+        const v = verifiedLine(attempts);
+        if (!v) return;
+        const ok = attempts.filter((a) => a.correct && (a.exact ? a.response.trim() : a.text.trim()));
+        expect(rank[v.format]).toBe(Math.min(...ok.map((a) => rank[a.format])));
       }),
     );
   });

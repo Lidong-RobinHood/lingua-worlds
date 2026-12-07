@@ -38,6 +38,7 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.pages.empty': 'Dein Tagebuch füllt sich mit Sätzen, die du selbst geschrieben hast.',
   'journey.page.byYou': 'Von dir geschrieben',
   'journey.page.pieces': 'Von dir aus Wortbausteinen gebaut',
+  'journey.page.echo': 'Aus der Szene abgeschrieben',
   'journey.page.noLine': 'An dem Tag kein Satz – der Besuch zählt trotzdem.',
   'journey.page.facts': '{min} Min. · {r} erinnert · {n} neu',
   'journey.unreviewed': 'Orte und Sätze der Begleiterin sind KI-Entwürfe; Fakten nicht nachgeprüft.',

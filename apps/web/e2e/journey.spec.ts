@@ -131,8 +131,14 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   expect(pages[0]!.sessionId).toBe(stamps[0]!.sessionId);
   expect(await dump(page, db, 'journalVoice')).toHaveLength(0);
   const line = pages[0]!.line;
-  if (line) await expect(moment.getByTestId('journal-line')).toContainText(line.slice(0, 6));
-  else await expect(moment.getByTestId('journal-noline')).toBeVisible();
+  // the label says how the line came about (owner decision 7 Dec 2026): a copied echo line is never "written by you"
+  const SOURCE_LABEL: Record<string, string> = { typed: 'Written by you', pieces: 'Built by you from word pieces', echo: 'Copied from the scene' };
+  const source = pages[0]!.lineFormat ?? 'typed';
+  if (line) {
+    await expect(moment.getByTestId('journal-line')).toContainText(line.slice(0, 6));
+    await expect(moment.getByTestId('journal-line-source')).toHaveAttribute('data-source', source);
+    await expect(moment.getByTestId('journal-line-source')).toHaveText(SOURCE_LABEL[source]!);
+  } else await expect(moment.getByTestId('journal-noline')).toBeVisible();
 
   // optional voice note (fake microphone): asked for, recorded, kept on the device
   if (line && (await moment.getByTestId('voice-add').count())) {
@@ -155,7 +161,7 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Arrived');
   await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
   await expect(page.getByTestId('journal-page')).toHaveCount(1);
-  if (line) await expect(page.getByTestId('journal-page')).toContainText('by you');
+  if (line) await expect(page.getByTestId('journal-page')).toContainText(SOURCE_LABEL[source]!);
   await bothModes(page, 'es-journal-after');
   if (await page.getByTestId('voice-remove').count()) {
     await page.getByTestId('voice-remove').click();

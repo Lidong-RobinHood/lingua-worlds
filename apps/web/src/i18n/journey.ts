@@ -38,6 +38,7 @@ export const journeyEn = {
   'journey.pages.empty': 'Your journal fills with lines you wrote yourself.',
   'journey.page.byYou': 'Written by you',
   'journey.page.pieces': 'Built by you from word pieces',
+  'journey.page.echo': 'Copied from the scene',
   'journey.page.noLine': 'No line that day — the visit still counts.',
   'journey.page.facts': '{min} min · {r} recalled · {n} new',
   'journey.unreviewed': 'Places and guide lines are AI-drafted; facts not re-checked.',

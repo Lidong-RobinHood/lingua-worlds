@@ -175,6 +175,24 @@ describe('journey: backup and restore', () => {
     b.close();
   });
 
+  it('a copy-typed echo line is stored as such and keeps its kind through export and restore', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const clock = clockAt(T0);
+    const j = new JourneyService(repos, clock);
+    const echo: OutputAttempt = { text: '¡Buenos días!', response: '¡Buenos días!', correct: true, exact: true, format: 'echo' };
+    const { entry } = await j.finishVisit(visit('s1', 'xx.place.market', [echo]));
+    expect([entry.line, entry.lineFormat]).toEqual(['¡Buenos días!', 'echo']);
+    const text = JSON.stringify(await new BackupService(repos, sched, sha, clock, '0.1.0').export());
+    await repos.deleteAll();
+
+    const b = await DexieRepos.open(freshIdb());
+    const parsed = await parseBundle(text, sha);
+    if (!parsed.ok) throw new Error(`${parsed.error} ${parsed.detail ?? ''}`);
+    await new BackupService(b, sched, sha, clock, '0.1.0').import(parsed.bundle);
+    expect((await new JourneyService(b, clock).journal('p1', 'xx')).map((e) => [e.line, e.lineFormat])).toEqual([['¡Buenos días!', 'echo']]);
+    b.close();
+  });
+
   it('two devices merge: both trips stay in the passport; importing twice adds nothing', async () => {
     const a = await deviceWithTrip('sa', 'xx.place.market', T0);
     const b = await deviceWithTrip('sb', 'xx.place.station', T0 + DAY, [5, 5]);
