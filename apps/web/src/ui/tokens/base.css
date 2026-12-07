@@ -204,20 +204,19 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .goal-ring .fill { stroke: var(--c-ok); stroke-linecap: round; transition: stroke-dashoffset var(--d-reward) var(--ease-world); }
 .goal-ring .fill.anim { animation: lw-ring var(--d-reward) var(--ease-world) both; }
 .goal-ring .goal-num { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-weight: var(--fw-black); font-size: var(--t-lg); line-height: 1; }
-/* QoL (owner, 7 Dec 2026): "0 / 10 min" stays on one line; sizes follow the ring so it fits at 64 and 84 px. */
+/* Learner check S2-5: the ring holds only today's number, never below 16 px (64 px ring: ~22 px); "/ 10 min · Minutes
+   today" is one line beside it (.goal-caption, body-small size). Same flair: the number rises in, the goal fades in
+   after it, one soft pulse when the goal is met; all off for reduced motion. */
 .goal-ring { container-type: inline-size; }
-.goal-ring .goal-num > span { white-space: nowrap; font-size: 17cqi; letter-spacing: -0.02em; }
-.goal-ring .goal-num small { font-size: 10.5cqi; font-weight: var(--fw-bold); margin-left: 0.12em; }
-/* Minimal flair (owner, 7 Dec 2026): the number rises in, the goal fades in after it, one soft pulse when the goal is met. */
-.goal-ring .goal-num > span { display: inline-block; animation: lw-ring-num var(--d-slow) var(--ease-world) 120ms backwards; }
-.goal-ring .goal-num small { display: inline-block; animation: lw-ring-goal var(--d-slow) ease-out 320ms backwards; }
+.goal-ring .goal-num > span { white-space: nowrap; font-size: max(16px, 34cqi); letter-spacing: -0.02em; display: inline-block; animation: lw-ring-num var(--d-slow) var(--ease-world) 120ms backwards; }
+.goal-caption { margin: 0; min-width: 0; font-size: max(11px, var(--t-sm)); color: var(--c-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.goal-caption b { color: var(--c-text); font-weight: var(--fw-bold); display: inline-block; animation: lw-ring-goal var(--d-slow) ease-out 320ms backwards; }
 .goal-ring[data-full='true'] svg { animation: lw-ring-pulse var(--d-reward) ease-out var(--d-reward) 1 backwards; }
 @keyframes lw-ring-num { from { opacity: 0; transform: translateY(6px) scale(0.92); } }
 @keyframes lw-ring-goal { from { opacity: 0; } }
 @keyframes lw-ring-pulse { 40% { transform: rotate(-90deg) scale(1.06); } }
-@media (prefers-reduced-motion: reduce) { .goal-ring .goal-num > span, .goal-ring .goal-num small, .goal-ring svg { animation: none !important; } }
-:root[data-motion='reduced'] :is(.goal-ring .goal-num > span, .goal-ring .goal-num small, .goal-ring svg, .goal-ring .fill) { animation: none !important; }
-.goal-ring .goal-num small { color: var(--c-text-muted); }
+@media (prefers-reduced-motion: reduce) { .goal-ring .goal-num > span, .goal-caption b, .goal-ring svg { animation: none !important; } }
+:root[data-motion='reduced'] :is(.goal-ring .goal-num > span, .goal-caption b, .goal-ring svg, .goal-ring .fill) { animation: none !important; }
 @keyframes lw-ring { from { stroke-dashoffset: var(--ring-c); } }
 
 /* ---------- lesson (full screen) ---------- */

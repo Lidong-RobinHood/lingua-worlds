@@ -6,7 +6,7 @@ import { useDailyGoal } from '../../state/goal';
 import { Confetti } from './Lesson';
 import { useServices } from '../../state/services';
 import { MascotLine } from '../../ui/components/Mascot';
-import { GoalRing } from '../../ui/components/GoalRing';
+import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 
 export function SessionFinish({ sessionId, startedAt, recalled, fresh, pieces = 0, onMore, onDone, firstFor }: { sessionId: string; /** ms; the minutes shown here are the ones stored with the session, so this ring and Today's agree */ startedAt: number; /** checked-correct typed recalls only (misses never count) */ recalled: number; fresh: number; pieces?: number; onMore(): void; onDone(): void; firstFor?: string }) {
   const s = useServices();
@@ -52,8 +52,8 @@ export function SessionFinish({ sessionId, startedAt, recalled, fresh, pieces = 
       </div>
       {goal && (
         <div className="goal finish-goal">
-          <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} unit={t('goal.unit')} />
-          <p className="muted">{goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')}</p>
+          <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
+          <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
         </div>
       )}
       <div className="stack">

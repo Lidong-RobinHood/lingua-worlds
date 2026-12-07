@@ -192,6 +192,30 @@ test('daily goal ring: self-chosen minutes from the Journal sheet', async ({ pag
   expect(settings.find((r) => r.key === 'dailyGoal')!.value).toBe(20);
 });
 
+// learner check S2-5: the 64 px Journal ring was unreadable ("0 / 10 min" at 6.7 px). The number in the ring is ≥ 16 px;
+// "0 / 10 min · Minutes today" is one line beside the ring, ≥ 11 px.
+for (const width of [839, 500, 320]) {
+  test(`daily goal ring: readable number in the ring, one-line caption beside it (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+    const ring = page.getByTestId('goal-ring');
+    const cap = page.getByTestId('goal-caption');
+    await ring.scrollIntoViewIfNeeded();
+    await expect(cap).toHaveText('0 / 10 min · Minutes today');
+    const px = (l: typeof ring) => l.evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    expect(await px(page.getByTestId('goal-num'))).toBeGreaterThanOrEqual(16);
+    expect(await px(cap.locator('b'))).toBeGreaterThanOrEqual(11);
+    const r = (await ring.boundingBox())!;
+    const c = (await cap.boundingBox())!;
+    expect(c.x).toBeGreaterThanOrEqual(r.x + r.width - 1); // beside, not under
+    expect(Math.abs(c.y + c.height / 2 - (r.y + r.height / 2))).toBeLessThan(r.height / 2);
+    const fs = await px(cap);
+    expect(c.height).toBeLessThan(fs * 2.2); // one line
+    expect(await cap.evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true); // nothing cut off
+    if (process.env.SHOTS) await page.locator('.j-ringrow').first().screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/goal-ring-${width}.png` });
+  });
+}
+
 test('My languages: add Spanish after onboarding and start a session with it', async ({ page }) => {
   test.setTimeout(90_000);
   await onboard(page, { packs: [{ id: 'fr', role: 'study', level: 'B1' }] });

@@ -14,7 +14,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { useToast } from '../../state/toast';
-import { GoalRing } from '../../ui/components/GoalRing';
+import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 import { Icon } from '../../ui/components/Icon';
 import { LangSwitch, OfflineBadge } from '../../ui/components/LangSwitch';
 import { Pills, Sheet, Skeleton } from '../../ui/components/Screen';
@@ -277,9 +277,9 @@ function JournalHome() {
         {goal && (
           <div className="j-ringrow">
             <button type="button" className="ringbtn" aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
-              <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} unit={t('goal.unit')} />
+              <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
             </button>
-            <p className="j-quiet">{goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')}</p>
+            <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
           </div>
         )}
         {guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} />}

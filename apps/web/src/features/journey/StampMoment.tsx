@@ -9,7 +9,7 @@ import { useDailyGoal } from '../../state/goal';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
-import { GoalRing } from '../../ui/components/GoalRing';
+import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 import { Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
 import { SceneArt } from '../../ui/components/journey/Scene';
@@ -103,8 +103,8 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
       </ul>
       {goal && (
         <div className="j-ringrow">
-          <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} unit={t('goal.unit')} />
-          <p className="j-quiet">{goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')}</p>
+          <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
+          <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
         </div>
       )}
       <p className="j-quiet" data-testid="stamp-note">
