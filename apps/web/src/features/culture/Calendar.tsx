@@ -10,16 +10,7 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { regionOf } from './CultureStrip';
 import { usePackCalendar } from './usePackCalendar';
-
-/** Day key → "6 January" in the UI language (UTC arithmetic: the key is already a local civil date). */
-function dayLabel(key: string, uiLang: string): string {
-  const [y, m, d] = key.split('-').map(Number) as [number, number, number];
-  try {
-    return new Intl.DateTimeFormat(uiLang, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.UTC(y, m - 1, d));
-  } catch {
-    return key;
-  }
-}
+import { dayLabel } from './calendarLabels';
 
 function EventRow({ a, bcp47, support, uiLang, when }: { a: ActiveEvent; bcp47: string; support: string[]; uiLang: string; when: string }) {
   const e = a.event as PackCalendarEvent;
@@ -68,7 +59,7 @@ export function CalendarView({ lang }: { lang: string }) {
     await reload();
   };
   const support = profile.supportLangs;
-  const when = (a: ActiveEvent) => (a.offsetDays === 0 ? t('calendar.today') : a.offsetDays < 0 ? t('calendar.inDays', { n: -a.offsetDays, date: dayLabel(a.date, uiLang) }) : t('calendar.daysAgo', { n: a.offsetDays, date: dayLabel(a.date, uiLang) }));
+  const when = (a: ActiveEvent) => (a.offsetDays === 0 ? t('calendar.today') : a.offsetDays < 0 ? t('calendar.inDays', { n: -a.offsetDays, date: dayLabel(a.date, uiLang, today) }) : t('calendar.daysAgo', { n: a.offsetDays, date: dayLabel(a.date, uiLang, today) }));
   return (
     <Screen title={t('calendar.title', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
       <label htmlFor="cal-region">{t('calendar.region')}</label>
@@ -81,20 +72,30 @@ export function CalendarView({ lang }: { lang: string }) {
         ))}
       </select>
       <p className="muted small">{t('calendar.help')}</p>
+      {/* ADR-0010 keeps the device region as the default; when this pack has nothing for it, say so and name its regions */}
+      {region && now.length + next.length + past.length === 0 && codes.length > 0 && (
+        <p className="card" role="status" data-testid="calendar-other-region">
+          {t('calendar.noneForRegion', { region: regionName(region), regions: codes.map(regionName).join(', ') })}
+        </p>
+      )}
       <h2>{t('calendar.now')}</h2>
       {now.length === 0 ? <p className="muted">{t('calendar.nothingNow')}</p> : <ul className="stack collectibles" data-testid="calendar-now">{now.map((a) => <EventRow key={a.event.id} a={a} bcp47={pack.manifest.bcp47} support={support} uiLang={uiLang} when={when(a)} />)}</ul>}
-      <h2>{t('calendar.next')}</h2>
-      <ul className="stack collectibles" data-testid="calendar-next">
-        {next.slice(0, 8).map((a) => (
-          <EventRow key={a.event.id} a={a} bcp47={pack.manifest.bcp47} support={support} uiLang={uiLang} when={dayLabel(a.date, uiLang)} />
-        ))}
-      </ul>
+      {next.length > 0 && (
+        <>
+          <h2>{t('calendar.next')}</h2>
+          <ul className="stack collectibles" data-testid="calendar-next">
+            {next.slice(0, 8).map((a) => (
+              <EventRow key={a.event.id} a={a} bcp47={pack.manifest.bcp47} support={support} uiLang={uiLang} when={dayLabel(a.date, uiLang, today)} />
+            ))}
+          </ul>
+        </>
+      )}
       {past.length > 0 && (
         <details>
           <summary>{t('calendar.archive')}</summary>
           <ul className="stack collectibles" data-testid="calendar-archive">
             {past.map((a) => (
-              <EventRow key={a.event.id} a={a} bcp47={pack.manifest.bcp47} support={support} uiLang={uiLang} when={dayLabel(a.date, uiLang)} />
+              <EventRow key={a.event.id} a={a} bcp47={pack.manifest.bcp47} support={support} uiLang={uiLang} when={dayLabel(a.date, uiLang, today)} />
             ))}
           </ul>
         </details>

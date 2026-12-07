@@ -202,7 +202,7 @@ Captured words/phrases with source; actions: add (creates `mined`/`captured` uni
 - Plateau message (if active): "Time for a new challenge?" with the chosen actions.
 
 ### 3.12 Culture shelf and seasonal calendar
-Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view for the region (detected/overridden) with upcoming events and archive (nothing locked by date); per-language toggle "calendar skin on/off".
+Shelf of capsules seen (by strand, 3P colour), poems, proverbs; calendar view for the region (detected/overridden) with upcoming events and archive (nothing locked by date; a date in another year than today shows its year; when the pack has no event for the region, a calm hint names the pack's regions and no empty heading is shown); per-language toggle "calendar skin on/off".
 
 ### 3.13 Story season
 Season card (cover from world ornaments), chapter list (open/done/skipped; never locked by time), chapter page: audio episode (opens commute player), reading scene (reader), speaking scene, curiosity hook; [Skip to scene] always available. Dialogue-wave status is [P].
