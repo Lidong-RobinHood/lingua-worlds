@@ -190,7 +190,7 @@ export function sensesOf(w: JmWord, h: string, r?: string): Record<string, ([str
       const p = posCodes(pos);
       // a sense without codes has the codes of the sense before it (same language), as in JMdict itself
       const prev = [...list].reverse().find((x) => x[1] !== undefined)?.[1];
-      const text = gs.slice(0, MAX_GLOSSES).join('; ');
+      const text = [...new Set(gs)].slice(0, MAX_GLOSSES).join('; ');
       list.push(p && p !== prev ? [text, p] : [text]);
     }
   }

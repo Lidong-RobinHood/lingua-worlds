@@ -22,7 +22,9 @@
 .word-base::before { content: '← '; }
 .word-char { font-size: var(--t-xl); line-height: 1.2; }
 .word-dict { margin: 0; padding-left: 1.4em; display: grid; gap: var(--s-1); }
-.word-dict li > span { display: block; }
+.word-dict li > span, .word-chars li > .stack > span { display: block; }
+.word-dict-one { list-style: none; padding-left: 0; }
+.word-chars li > .stack > * + * { margin-top: 2px; }
 .word-char-meaning { font-weight: var(--fw-bold); }
 .word-actions { align-items: center; }
 .word-actions > p { margin: 0; }

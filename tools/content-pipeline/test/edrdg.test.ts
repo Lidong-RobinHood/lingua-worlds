@@ -20,7 +20,7 @@ const word = (id: string, kanji: [string, boolean][], kana: [string, boolean, st
 });
 
 const W: JmWord[] = [
-  word('1', [['上手', true]], [['じょうず', true]], [sense(['adj-na', 'n'], [['eng', 'skillful'], ['eng', 'skilled']]), sense([], [['eng', 'flattery']]), sense(['adj-na'], [['ger', 'geschickt']])]),
+  word('1', [['上手', true]], [['じょうず', true]], [sense(['adj-na', 'n'], [['eng', 'skillful'], ['eng', 'skilled']]), sense([], [['eng', 'flattery']]), sense(['adj-na'], [['ger', 'geschickt'], ['ger', 'geschickt']])]),
   word('2', [['上手', false]], [['うわて', false], ['かみて', false]], [sense(['n'], [['eng', 'upper part']]), sense(['n'], [['eng', 'stage left']], { appliesToKana: ['かみて'] })]),
   word('3', [['為る', false]], [['する', true]], [sense(['vs-i'], [['eng', 'to do'], ['eng', 'to carry out']], { misc: ['uk'] }), sense(['vs-i'], [['ger', 'tun'], ['ger', 'machen']], { misc: ['uk'] })]),
   word('4', [['刷る', false]], [['する', true]], [sense(['v5r', 'vt'], [['eng', 'to print']])]),
@@ -62,7 +62,7 @@ describe('JMdict matching (kanji form + reading, then the form with a voiced rea
 });
 
 describe('JMdict senses', () => {
-  it('up to three senses per language, three glosses each, part-of-speech codes only where they change', () => {
+  it('up to three senses per language, three distinct glosses each, part-of-speech codes only where they change', () => {
     expect(sensesOf(W[0]!, '上手', 'じょうず')).toEqual({ en: [['skillful; skilled', 'adj-na n'], ['flattery']], de: [['geschickt', 'adj-na']] });
   });
   it('never shows senses tagged X and keeps only senses that apply to the reading', () => {

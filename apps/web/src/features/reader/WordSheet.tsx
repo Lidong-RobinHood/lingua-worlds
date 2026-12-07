@@ -85,6 +85,7 @@ export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: Pac
   };
   const views = sheet.senses.map(view);
   const name = pack.romanisation?.name ?? '';
+  const label = name.charAt(0).toLocaleUpperCase(uiLang) + name.slice(1);
   const romanOf = (reading: string, pos?: string) => roman?.r.romanise(reading, pos ? { pos } : undefined);
   const wordRoman = roman ? romanOf(sheet.reading ?? sheet.headword, first?.posCode?.split(' ')[0]) : undefined;
   // the tapped line in Latin letters: only when every tap word of it has a reading the pack can romanise
@@ -168,7 +169,7 @@ export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: Pac
         )}
         {wordRoman && (
           <p className="small" data-testid="word-romanised">
-            {name}: <span translate="no">{wordRoman}</span>
+            {label}: <span translate="no">{wordRoman}</span>
           </p>
         )}
         <p className="row word-chips">
@@ -228,7 +229,7 @@ export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: Pac
                 </p>
               )}
               {v.dict && (
-                <ol className="word-dict" lang={v.dl} data-testid="word-dict">
+                <ol className={v.dict.length > 1 ? 'word-dict' : 'word-dict word-dict-one'} lang={v.dl} data-testid="word-dict">
                   {v.dict.map((d, j) => {
                     const dp = pick(d.pos);
                     return (
