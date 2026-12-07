@@ -77,7 +77,11 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
     await page.getByRole('button', { name: 'Add a language' }).click();
     const sheet = page.getByTestId('add-known');
     await sheet.getByLabel('Search languages').fill(l.name);
+    // the sheet slides up (ADR-0048): a click during the slide can land its mousedown and mouseup on different spots
+    // and be lost (CI flake in E3), so wait for the slide to end and for the sheet to close
+    await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
     await sheet.getByRole('button', { name: l.name, exact: true }).click();
+    await sheet.waitFor({ state: 'detached' });
     await page.getByRole('group', { name: `Level: ${l.name}` }).getByRole('button', { name: l.level, exact: true }).click();
   }
   await page.getByRole('button', { name: 'Continue' }).click();
