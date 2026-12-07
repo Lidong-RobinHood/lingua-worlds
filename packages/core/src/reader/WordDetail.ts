@@ -70,7 +70,16 @@ export interface WordSense {
   unitId?: string;
   lemmaKey?: string;
   pos?: Record<string, string>;
+  /** The pack's part-of-speech code(s) of the sense (e.g. for a pack romaniser's particle rule). */
+  posCode?: string;
   level?: string;
+  /** ADR-0052 addendum 2: `glosses` are AI-drafted (glossary `drafted`; shown with that label). */
+  drafted?: boolean;
+  /** Licensed dictionary senses per support language (they replace `glosses` for these languages); `pos` only where
+   * the part of speech changes from the sense before. */
+  dict?: Record<string, { text: string; pos?: Record<string, string> }[]>;
+  /** The dictionary marks the word as common. */
+  common?: boolean;
 }
 
 export interface WordSheet {
@@ -95,6 +104,21 @@ export interface WordSheet {
   surfaceRuby?: ReadingAnnotation[];
   headRuby?: ReadingAnnotation[];
   exampleIds: string[];
+  /** Credit line of the licensed dictionary when a sense carries its data. */
+  credit?: string;
+}
+
+/** Part-of-speech label of space-separated pack codes: each code through the pack's `details`, joined per language. */
+function posLabel(codes: string, details: WordDetailProvider | undefined, q: { surface: string; headword: string }): Record<string, string> | undefined {
+  const labels = codes
+    .split(' ')
+    .filter(Boolean)
+    .map((pos) => details?.describe({ ...q, pos }).pos)
+    .filter((x): x is Record<string, string> => !!x);
+  if (!labels.length) return undefined;
+  const out: Record<string, string> = {};
+  for (const l of new Set(labels.flatMap((x) => Object.keys(x)))) out[l] = labels.map((x) => x[l] ?? x.en ?? Object.values(x)[0]).join(', ');
+  return out;
 }
 
 /** The sheet for a tapped word: the lookup result joined with the pack's (loaded) details for the first sense. */
@@ -113,7 +137,27 @@ export function wordSheet(hit: LookupHit, seg: Pick<WordSegment, 'text' | 'lemma
     for (const g of hit.gloss ?? []) {
       const level = levelLabelFor(g, levels);
       raw.push({ headword: g.h, ...(g.r ? { reading: g.r } : {}), ...(g.p ? { pos: g.p } : {}) });
-      senses.push({ headword: g.h, ...(g.r ? { reading: g.r } : {}), glosses: g.g, from: 'glossary', ...(level ? { level } : {}) });
+      const dict = g.s
+        ? Object.fromEntries(
+            Object.entries(g.s).map(([l, list]) => [
+              l,
+              list.map(([text, codes]) => {
+                const pos = codes ? posLabel(codes, details, { surface: hit.surface, headword: g.h }) : undefined;
+                return { text, ...(pos ? { pos } : {}) };
+              }),
+            ]),
+          )
+        : undefined;
+      senses.push({
+        headword: g.h,
+        ...(g.r ? { reading: g.r } : {}),
+        glosses: g.g,
+        from: 'glossary',
+        ...(level ? { level } : {}),
+        drafted: g.src === 'drafted' && Object.keys(g.g).length > 0,
+        ...(dict ? { dict } : {}),
+        ...(g.c ? { common: true } : {}),
+      });
     }
   if (hit.via === 'dictionary')
     for (const d of hit.dict ?? []) {
@@ -135,6 +179,7 @@ export function wordSheet(hit: LookupHit, seg: Pick<WordSegment, 'text' | 'lemma
     const d = describe(r.headword, r.reading, r.pos, i === 0 && sameWord && !guessed);
     if (!d) return;
     if (d.pos) senses[i]!.pos = d.pos;
+    if (r.pos) senses[i]!.posCode = r.pos;
     if (i === 0 && !guessed) {
       facts = d.facts ?? [];
       parts = d.parts?.length ? d.parts : undefined;
@@ -161,7 +206,7 @@ export function wordSheet(hit: LookupHit, seg: Pick<WordSegment, 'text' | 'lemma
     ...(guessed && first ? { base: first.headword } : {}),
     via: hit.via,
     guessed,
-    drafted: hit.via === 'glossary' && (hit.gloss ?? []).some((g) => g.src === 'drafted'),
+    drafted: senses.some((x) => x.drafted),
     senses,
     facts,
     ...(parts ? { parts } : {}),
@@ -169,6 +214,7 @@ export function wordSheet(hit: LookupHit, seg: Pick<WordSegment, 'text' | 'lemma
     ...(surfaceRuby?.length ? { surfaceRuby } : {}),
     ...(headRuby?.length ? { headRuby } : {}),
     exampleIds,
+    ...(glossary?.credit && senses.some((x) => x.dict) ? { credit: glossary.credit } : {}),
   };
 }
 

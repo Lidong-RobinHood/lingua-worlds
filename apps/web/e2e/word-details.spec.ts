@@ -45,7 +45,7 @@ test('ja: reading aids (smart / show all / none, remembered) and the word sheet 
   await expect(sheet.getByTestId('word-headword').locator('rt')).toHaveText('なが');
   await expect(sheet.getByTestId('word-headword')).toHaveAttribute('lang', /^ja/);
   await expect(sheet.getByTestId('lookup-reading')).toContainText('ながれる');
-  await expect(sheet.getByTestId('word-pos').first()).toContainText(/verb/i);
+  await expect(sheet.getByTestId(/^word-(dict-)?pos$/).first()).toContainText(/verb/i);
   await expect(sheet.getByTestId('lookup-gloss').first()).toBeVisible();
   await expect(sheet.getByTestId('word-status')).toHaveText('New for you');
   await expect(sheet.getByTestId('word-form')).toContainText('流');
@@ -53,7 +53,7 @@ test('ja: reading aids (smart / show all / none, remembered) and the word sheet 
   expect(await parts.count()).toBeGreaterThanOrEqual(3);
   await expect(sheet.getByTestId('word-parts')).toContainText('くる');
   await expect(sheet.getByTestId('word-parts')).toContainText(/past/i);
-  // characters: readings and words from our own texts (no third-party character dictionary)
+  // characters: readings and words from our own texts, plus the KANJIDIC2 meaning (ADR-0052 addendum 2)
   await expect(sheet.getByTestId('word-chars')).toContainText('なが');
   const close = (await sheet.getByTestId('sheet-close').boundingBox())!;
   expect(Math.min(close.width, close.height)).toBeGreaterThanOrEqual(44);

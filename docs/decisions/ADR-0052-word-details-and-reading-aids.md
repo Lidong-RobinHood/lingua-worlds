@@ -68,3 +68,51 @@ ja tokens.json: 944 texts, 14,877 words, 402 KB raw / 76 KB gzip; script.json 68
 **Limits.** About 410 ja and 600 es words that occur once in example sentences have no gloss yet. Lines shown while an answer is pending (pre-test, notice step) are unchanged: no lookup and no furigana there. Hook notes in the Library stay plain text. Guessed base forms are labelled, not verified.
 
 **Open questions for the owner.** (a) The wider ja closed class slightly raises coverage estimates that count closed-class words as known (ALGORITHMS §7) — acceptable? (b) Gloss the remaining single-occurrence words? (c) Should the voiced-compound rule be extended beyond 日 from a reviewed list?
+
+## Addendum 2 (7 Dec 2026, owner decision): JMdict and KANJIDIC2 meanings, Show romaji
+
+**Owner decision** (7 Dec 2026, in the owner's words "Ok und ja" to open questions 1–3 above): (1) use JMdict (words)
+and KANJIDIC2 (kanji) under CC BY-SA 4.0 with attribution and share-alike; (2) therefore no AI-drafted kanji meanings;
+(3) add a "Show romaji" setting. Recorded here and in PRIVACY_AND_LICENSES §5.3 (status: approved).
+
+**Decisions.**
+1. **Data.** jmdict-simplified release `3.6.2+20261201004531` (JMdict/KANJIDIC2 of 2026-11-30), pinned with SHA-256 in
+   `tools/content-pipeline/src/lookup/edrdg.ts`; downloaded at build time into a git-ignored cache. Only the subset our
+   texts use is committed. `glossary.json` and `script.json` become CC BY-SA 4.0 files (folder `LICENSE` and
+   `PROVENANCE.md` in `packages/packs/ja/content/lookup/`; ledger rows `jmdict`, `kanjidic2`; NOTICE; CREDITS on About;
+   `assets/LICENSES/CC-BY-SA-4.0.txt`). `pnpm check:licences` now maps these derived files to their ledger rows and
+   checks the folder notice and the attribution in CREDITS and NOTICE.
+2. **Matching** (`content:glossary ja`): kanji form + UniDic reading; then the form with a reading that differs only by
+   sequential voicing (箱 ばこ ~ はこ). A form with any other reading, or with no reading, is treated as a different word
+   (一つ目 "first" is not JMdict's ひとつめ "one-eyed"), so the AI draft stays. Kana headwords: among homographs our own
+   English gloss and part of speech choose; with several entries and no shared word there is no match. Words without
+   any gloss get a JMdict-only entry (`src: 'dictionary'`) on an exact form + reading match (kana words only with a
+   single JMdict entry written in kana). Senses tagged X are never shipped.
+3. **Glossary format** (core `PackGlossaryEntry`): `s` = senses per support language `[glosses, pos codes?]` (≤ 3 per
+   language, ≤ 3 distinct glosses each, codes only where they change), `c` = JMdict priority mark; `PackGlossary.credit`.
+   A drafted entry keeps its own gloss only for languages JMdict lacks (zh always; de where JMdict has none), still
+   labelled "AI-drafted". Characters (`PackScript = { credit, chars }`): `m` meanings (KANJIDIC2 has English only among
+   our support languages — no German), `rd` on/kun readings, `n` strokes, `lv` grade and the old four-level JLPT; the
+   pack's `details.charFacts` turns `rd`/`lv` into plain words ("≈ N5 (old level 4)").
+4. **Word sheet.** Dictionary senses in the most preferred support language that has them, each with its part of
+   speech in plain words; an own gloss only when it is in a more preferred language (then with "AI-drafted" next to
+   it). A "Common word" chip. Kanji rows: meaning, on/kun readings, grade/JLPT, stroke count, readings in our texts.
+   Source line: the pack's credit "JMdict / KANJIDIC2 (EDRDG, CC BY-SA 4.0)", plus the AI-drafted line only when a
+   drafted gloss is shown.
+5. **Romaji.** New optional pack capability `romanisation: { name, load(): Promise<Romaniser> }` (core port); ja ships
+   modified Hepburn (own code, no dependency; golden tests: long vowels with macrons, a verb's final う, っ, ん before a
+   vowel or y, particles は/へ/を → wa/e/o when the word's part of speech is a particle). Profile setting
+   `showRomanised` (settings table, no DB change), off by default, in Settings → Study, shown only when an enabled pack
+   declares a romanisation ("Show romaji"). When on, the sheet shows the word in romaji under its reading and the
+   tapped line in romaji — only if every word of the line has a reading — never over the text, never while an answer
+   is pending. This settles item 10 above.
+
+**Coverage and size.** Glossary 2,383 entries, 2,246 with JMdict senses (94.3 %; German on 2,162), 137 still AI-drafted
+only (names, onomatopoeia, homographs left alone); 403 added for words that had no gloss. Characters: 1,023 of 1,024
+with a KANJIDIC2 meaning. glossary.json 640 KB / 205 KB gzip (was 292 / 82), script.json 201 / 56 KB (was 68 / 20) —
+both on demand. Initial JS: see progress note.
+
+**Limits / open.** The EDRDG licence page (edrdg.org) was not reachable from the build environment: the licence was
+checked via the jmdict-simplified README, and the attribution sentence follows the EDRDG wording as known — re-read it
+once. Kana homographs (つく, もの) can still pick a sense the text does not mean. No automatic refresh job (EDRDG asks for
+reasonably current copies). JLPT levels in KANJIDIC2 are the pre-2010 ones.

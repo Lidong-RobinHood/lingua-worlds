@@ -1,12 +1,23 @@
 // `pnpm check:licences` (PRIVACY_AND_LICENSES §5.1): every ledger row has its licence file; no non-commercial data
 // is committed; every committed pack clip is listed in its pack's audio manifest and its voice maps to a ledger row
 // (VOICE_ROWS); every other committed audio file sits under a ledger-covered path (PATH_ROWS); every committed image
-// or font has a DESIGN_PROVENANCE.md entry or a ledger row; NOTICE and CREDITS exist.
+// or font has a DESIGN_PROVENANCE.md entry or a ledger row; NOTICE and CREDITS exist; derived data files (DATA_ROWS)
+// map to ledger rows, and share-alike ones carry a LICENSE notice and their attribution in CREDITS and NOTICE.
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
 /** pack audio manifest voiceId → ledger row id. A new voice needs a row here and in the ledger. */
 const VOICE_ROWS = { 'voicevox:2': 'voicevox-shikoku-metan', 'kokoro:ff_siwis': 'kokoro-82m-fr', 'kokoro:ef_dora': 'kokoro-82m-es' };
+/**
+ * Committed data files derived from a third-party dataset → its ledger row ids (PRIVACY_AND_LICENSES §5.1). A share-alike
+ * row needs a LICENSE notice next to the file that names the licence and carries the row's attribution, and its
+ * attribution in CREDITS.md and NOTICE (ADR-0052 addendum 2: JMdict / KANJIDIC2).
+ */
+const DATA_ROWS = {
+  'packages/packs/ja/content/lookup/glossary.json': ['jmdict', 'unidic-2.1.2'],
+  'packages/packs/ja/content/lookup/script.json': ['kanjidic2', 'unidic-2.1.2'],
+  'packages/packs/ja/content/lookup/tokens.json': ['unidic-2.1.2'],
+};
 /** committed path prefix → ledger row id, for files outside the pack audio folders. */
 const PATH_ROWS = { 'spike/public/audio/': 'kokoro-82m-spike-es' };
 const AUDIO = /\.(m4a|mp3|ogg|opus|wav|flac)$/i;
@@ -66,8 +77,36 @@ for (const f of files.filter((x) => ART.test(x) && !x.startsWith('assets/LICENSE
   if (!provenance.includes(f) && !provenance.includes(name)) errors.push(`${f}: no DESIGN_PROVENANCE.md entry`);
 }
 for (const f of ['NOTICE', 'CREDITS.md']) if (!existsSync(f)) errors.push(`${f} missing`);
+const flat = (t) => t.replace(/[*_`]/g, '').replace(/\s+/g, ' ');
+const credits = existsSync('CREDITS.md') ? flat(readFileSync('CREDITS.md', 'utf8')) : '';
+const notice = existsSync('NOTICE') ? flat(readFileSync('NOTICE', 'utf8')) : '';
+let dataFiles = 0;
+for (const [f, rowIds] of Object.entries(DATA_ROWS)) {
+  if (!files.includes(f)) continue;
+  dataFiles++;
+  for (const id of rowIds) {
+    const r = rows.find((x) => x[col('id')] === id);
+    if (!r) {
+      errors.push(`${f}: ledger row ${id} missing`);
+      continue;
+    }
+    if (r[col('share_alike')] !== 'y') continue;
+    const dir = f.slice(0, f.lastIndexOf('/'));
+    const lic = `${dir}/LICENSE`;
+    const attr = flat(r[col('attribution_text')]).split(' (licence:')[0];
+    if (!existsSync(lic)) errors.push(`${f}: share-alike data (${id}) needs ${lic}`);
+    else {
+      const text = flat(readFileSync(lic, 'utf8'));
+      if (!text.includes(r[col('licence')].split(' (')[0])) errors.push(`${lic}: does not name ${r[col('licence')]}`);
+      if (!text.includes(f.slice(dir.length + 1))) errors.push(`${lic}: does not name ${f}`);
+      if (!text.includes(attr.slice(0, 80))) errors.push(`${lic}: attribution of ${id} missing`);
+    }
+    if (!credits.includes(attr.slice(0, 80))) errors.push(`CREDITS.md: attribution of ${id} missing`);
+    if (!notice.includes(attr.slice(0, 80))) errors.push(`NOTICE: attribution of ${id} missing`);
+  }
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`licences: ${rows.length} ledger rows ok; ${clips} pack clips covered; art and fonts have provenance`);
+console.log(`licences: ${rows.length} ledger rows ok; ${clips} pack clips covered; ${dataFiles} derived data files covered; art and fonts have provenance`);

@@ -1,0 +1,26 @@
+Licence of the files in this folder (packages/packs/ja/content/lookup/)
+
+glossary.json and script.json — Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  Full licence text: assets/LICENSES/CC-BY-SA-4.0.txt (https://creativecommons.org/licenses/by-sa/4.0/)
+
+  These two files contain material derived from the JMdict and KANJIDIC2 dictionary files of the Electronic
+  Dictionary Research and Development Group (EDRDG), via the jmdict-simplified JSON release named in PROVENANCE.md:
+
+    This publication has included material from the JMdict (EDICT, etc.) and KANJIDIC dictionary files in
+    accordance with the licence provisions of the Electronic Dictionaries Research Group.
+    See https://www.edrdg.org/ (licence: https://www.edrdg.org/edrdg/licence.html).
+
+  Because of the share-alike condition, everything else in these two files (the Lingua Worlds glosses, part-of-speech
+  codes, levels, example ids, the readings and example words from our own texts) is distributed under CC BY-SA 4.0 as
+  part of them. The Lingua Worlds originals of our own glosses stay available under CC BY 4.0 in
+  tools/content-pipeline/generated/ja/ and docs/curriculum/ja/. The readings were derived with UniDic 2.1.2
+  (BSD licence, assets/LICENSES/unidic-bsd.txt).
+
+  Changes made to the dictionary data: reduced to the headwords and characters used in the pack's own texts; at most
+  three senses per language and three glosses per sense; JMdict part-of-speech tags mapped to the pack's codes; senses
+  tagged X left out; KANJIDIC2 reduced to English meanings, on/kun readings, stroke count, school grade and JLPT level.
+
+tokens.json — not derived from EDRDG data: own texts (CC BY 4.0) split into words with UniDic 2.1.2 (BSD licence).
+
+The application code that reads these files is MIT-licensed (LICENSE at the repository root); the share-alike
+condition applies to these data files, not to the code.
