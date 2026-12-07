@@ -2,7 +2,7 @@
 // region filter; precomputed table events (synthetic fixture table — real tables are pack data).
 import { describe, expect, it } from 'vitest';
 import { activeEvents, archivedEvents,
-  upcomingEvents, calendarRegion, easterSunday, eventDate, missingTableYears, nthWeekday, regionMatches } from '../../src';
+  upcomingEvents, resolveCalendarRegion, easterSunday, eventDate, missingTableYears, nthWeekday, regionMatches } from '../../src';
 import type { CalendarEvent, CalendarTables } from '../../src';
 
 const TABLES: CalendarTables = { 'lunar-new-year': { 2026: '02-17', 2027: '02-06', 2028: '01-26', 2029: '02-13', 2030: '02-03' } };
@@ -67,10 +67,27 @@ describe('§21 activeEvents', () => {
     const a = archivedEvents(EVENTS, '2027-02-01', 'ES', TABLES);
     expect(a.map((x) => x.event.id)).toContain('xx.cal.reyes');
   });
-  it('region comes from the per-pack override, else the device', () => {
-    const locale = { region: () => 'AT' };
-    expect(calendarRegion(undefined, locale)).toBe('AT');
-    expect(calendarRegion('ES', locale)).toBe('ES');
+  it('ADR-0057: region = the manual per-pack choice, else the pack\'s own regions, else the device', () => {
+    expect(resolveCalendarRegion({ override: 'AT', packRegions: ['ES'], device: 'US' })).toEqual({ regions: ['AT'], source: 'manual' });
+    expect(resolveCalendarRegion({ override: undefined, packRegions: ['ES'], device: 'US' })).toEqual({ regions: ['ES'], source: 'pack' });
+    expect(resolveCalendarRegion({ override: undefined, packRegions: [], device: 'US' })).toEqual({ regions: ['US'], source: 'device' });
+    expect(resolveCalendarRegion({ override: undefined, packRegions: undefined, device: 'DE' })).toEqual({ regions: ['DE'], source: 'device' });
+    expect(resolveCalendarRegion({ override: undefined, packRegions: undefined, device: undefined })).toEqual({ regions: undefined, source: 'none' });
+    // a manually chosen device region is remembered like any other choice
+    expect(resolveCalendarRegion({ override: 'US', packRegions: ['ES'], device: 'US' })).toEqual({ regions: ['US'], source: 'manual' });
+  });
+  it('ADR-0057: a pack with several own regions shows the events of each of them by default', () => {
+    const r = resolveCalendarRegion({ override: undefined, packRegions: ['ES', 'MX'], device: 'DE' });
+    expect(r).toEqual({ regions: ['ES', 'MX'], source: 'pack' });
+    const now = (today: string) => activeEvents(EVENTS, today, r.regions, TABLES).map((a) => a.event.id);
+    expect(now('2027-01-02')).toEqual(['xx.cal.reyes']); // ES only
+    expect(now('2027-03-20')).toEqual(['xx.cal.semana-santa']); // ES and MX, listed once
+    expect(now('2026-12-30')).not.toContain('xx.cal.newyear'); // FR stays out
+    expect(regionMatches(['MX'], ['ES', 'MX'])).toBe(true);
+    expect(regionMatches(['ES-CT'], ['ES', 'MX'])).toBe(false); // a subdivision event still needs its own region
+    expect(regionMatches(['ES'], ['ES-CT'])).toBe(true);
+    expect(upcomingEvents(EVENTS, '2026-12-07', r.regions, TABLES).map((a) => a.event.id)).toEqual(expect.arrayContaining(['xx.cal.reyes', 'xx.cal.semana-santa']));
+    expect(archivedEvents(EVENTS, '2027-02-01', r.regions, TABLES).map((a) => a.event.id)).toContain('xx.cal.reyes');
   });
   it('upcoming: the next start of each event after today within a year, soonest first', () => {
     const evs: CalendarEvent[] = [

@@ -326,7 +326,7 @@ The JA task "Sentence builder (word tiles, kana or kanji)" (T58) is therefore a 
 ### 3.15 Culture data
 Calendar events (`c_calendar`), capsules, pragmatics scenes, proverbs, poems (PD with `pd_basis`), strands with 3P tags, myth blocklist ids (CONTENT_PIPELINE §5.5). Only `approved` items ship (or visibly `unreviewed`).
 
-The seasonal calendar capability is `calendar?: { load(): Promise<PackCalendar> }`: it loads on demand, like the Library, glossary and hooks, so calendar data stays out of the start-up bundle (UI_SPEC §10).
+The seasonal calendar capability is `calendar?: { load(): Promise<PackCalendar> }`: it loads on demand, like the Library, glossary and hooks, so calendar data stays out of the start-up bundle (UI_SPEC §10). `PackCalendar.homeRegions: string[]` names the language's own region(s) (ISO 3166-1, e.g. `["JP"]`; several allowed); it is the calendar's default region until the learner picks one, and each must appear in some event's `regionScope` (ADR-0057, amending ADR-0010; the device region stays a manual choice).
 
 ### 3.16 World definition (from W7b §6)
 Worlds, mascots, progress metaphors (stamp book / carnet / mosaic …), sound kits, scenes and story-season frames are generic slots; a pack fills them.
@@ -440,7 +440,7 @@ A pack fails CI unless every applicable line passes. `pilot` packs may mark line
 - [ ] QC report attached (`tools/content-pipeline/reports/<id>-<version>.json`) with zero `blocker` findings.
 - [ ] Immersion-floor fillers: ≥ 24 world scenes, ≥ 50 natural-layer items, ≥ 30 natural-speed passages meeting ALGORITHMS §9.1 (`NATURAL_MOMENT_MIN`, coverage at the slice's level), ≥ 30 culture touches (capsules/proverbs/calendar), output prompts for every context type (†: ≥ 12 scenes, ≥ 20 natural, ≥ 15 culture).
 - [ ] Speech: `speech.transcriptSensitive` present (may be empty before M5); `vocabTest.pseudowords` ≥ 100.
-- [ ] Seasonal calendar: ≥ 20 events with date rules and region scope (†: ≥ 10).
+- [ ] Seasonal calendar: ≥ 20 events with date rules and region scope (†: ≥ 10); `homeRegions` names the language's own region(s), each with events.
 - [ ] Commute: ≥ 200 audio drills with answer clips and loudness-normalised audio (†: ≥ 80).
 
 **Transfer and typology**
@@ -522,7 +522,7 @@ Every row is a generic capability. "ES proof" = the acceptance check that must p
 | Register / variant groups / natural layer | です/ます↔plain, contractions (ちゃう), keigo | ne-drop, on, familier/soutenu | pa/para, -ao, tío/usted, vosotros — "how natives say it" toggle swaps ES text+audio |
 | Slang freshness | list + yearly review | list | list (en plan, flipar…) — dated items recognition-only |
 | Culture strands + capsules (3Ps) | ~25 strands | ~25 strands | ~25 strands (≥ 8 at pilot) — capsule passes fact-check QC |
-| Seasonal calendar (region from device) | 節分, お盆, 二十四節気 table | Chandeleur, 14 juillet, Beaujolais (weekday rule) | Reyes, Fallas, Semana Santa (Easter rule), regional profiles — Easter-computed event appears in window |
+| Seasonal calendar (default region = pack `homeRegions`, ADR-0057) | 節分, お盆, 二十四節気 table | Chandeleur, 14 juillet, Beaujolais (weekday rule) | Reyes, Fallas, Semana Santa (Easter rule), regional profiles — Easter-computed event appears in window |
 | Pragmatics scenes | decline a senior's invitation | tu/vous with a colleague | ask for the bill, tú/usted — answered by production |
 | Story season | 12 chapters | 12 chapters | 8 chapters ("Un verano…") — chapter 1 playable incl. audio episode |
 | PD readers | Aozora PD-A works + retellings | Wikisource/Gutenberg + LibriVox links | Wikisource/BVMC (Bécquer, Machado pre-1931 etc., Spain life+80 rule) — one PD text passes triple test and opens in reader |

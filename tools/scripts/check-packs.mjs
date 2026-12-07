@@ -83,6 +83,9 @@ if (existsSync(resolve(dir, 'culture/calendar.json'))) {
   const bad = ev.filter((e) => !okRule(e.rule) || !Array.isArray(e.regionScope) || e.regionScope.length === 0 || !e.name || !e.note || Object.keys(e.note).length === 0 || !['unreviewed', 'approved'].includes(e.review));
   check('calendar: every event has a date rule, region scope, TL name, notes and a review state', bad.length === 0, bad.map((e) => e.id).join(', '));
   check('calendar: unique ids', new Set(ev.map((e) => e.id)).size === ev.length);
+  // ADR-0057: the pack names its own region(s), the calendar's default; each one must have events
+  const home = Array.isArray(cal.homeRegions) ? cal.homeRegions : [];
+  check("calendar: homeRegions names the language's own region(s), each with events", home.length > 0 && home.every((h) => ev.some((e) => (e.regionScope ?? []).includes(h))), home.join(', ') || 'missing');
 } else check('calendar: content/culture/calendar.json present', false);
 
 // ADR-0050 (Proposed): PD retellings, when the pack ships them
