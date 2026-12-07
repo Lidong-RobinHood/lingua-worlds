@@ -136,6 +136,14 @@ export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: Pac
             </span>
           </p>
         )}
+        {sheet.base && (
+          <p className="small" data-testid="word-base">
+            {t('word.base')}:{' '}
+            <span className="tl" lang={tl}>
+              {show(sheet.base)}
+            </span>
+          </p>
+        )}
         {sheet.senses.map((x, i) => {
           const g = pick(x.glosses);
           const pos = pick(x.pos);

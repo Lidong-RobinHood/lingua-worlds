@@ -1,13 +1,17 @@
 // ADR-0051 (Proposed) / LANGUAGE_PACK_SPEC §3.1: ja reader texts are segmented by the build-time tokens (fugashi +
 // UniDic), not per character, and every tap word has a lemma, a UniDic reading (for kanji) and a glossary entry.
 import { describe, expect, it } from 'vitest';
-import { buildLexicon, foldOf, indexGlossary, lookupAt, readerSegmentsOf, retellingTexts } from '@lw/core';
+import { buildLexicon, foldOf, indexGlossary, lookupAt, readerSegmentsOf, retellingTexts, withTextKeys } from '@lw/core';
 import type { ContentUnitRow, PackGlossary, PackPdText, PreToken } from '@lw/core';
 import units from '../content/seed/units.json';
 import glossary from '../content/lookup/glossary.json';
 import tokensJson from '../content/lookup/tokens.json';
 import retellings from '../content/pd/retellings.json';
 import floorNatural from '../content/floor/natural.json';
+import floorCulture from '../content/floor/culture.json';
+import floorScenes from '../content/floor/scenes.json';
+import hooks from '../content/hooks/hooks.json';
+import themes from '../content/hooks/themes.json';
 import contexts from '../content/seed/contexts.json';
 import { pack } from '../src';
 
@@ -91,5 +95,102 @@ describe('ja retellings: hit rate (ADR-0051 target ≥ 90 % of content-word taps
   it(`every word: ${hits}/${n}; content words: ${contentHits}/${content}`, () => {
     expect(contentHits / content).toBeGreaterThanOrEqual(0.95);
     expect(hits / n).toBeGreaterThanOrEqual(0.95);
+  });
+});
+
+// ADR-0052 addendum: lesson lines (floor scene / natural-speed / culture lines, feedback sentences, a new item's
+// example, memory-hook anchors, theme titles) are found by their text, with the same words as the reader.
+describe('ja lesson texts: build-time words for every target-language line a lesson shows', () => {
+  const byText = withTextKeys(tokens);
+  const example = (u: (typeof units)[number]) => (u.json.record as { examplePattern?: string }).examplePattern?.trim();
+  const lines: string[] = [
+    ...floorScenes.map((x) => x.text),
+    ...floorNatural.map((x) => x.text),
+    ...floorCulture.map((x) => x.text),
+    ...contexts.map((c) => c.text),
+    ...units.map(example).filter((x): x is string => !!x),
+    ...(hooks as { tl?: string }[]).map((h) => h.tl).filter((x): x is string => !!x),
+    ...themes.themes.map((t) => t.title.text),
+  ];
+  const segsOf = (text: string) => readerSegmentsOf(pack, { id: text, text }, byText);
+  it('every line has tap words from the tokens that cover all its letters (never single-character fallbacks)', () => {
+    expect(lines.length).toBeGreaterThan(700);
+    for (const text of lines) {
+      const segs = segsOf(text);
+      expect(segs.length, text).toBeGreaterThan(0);
+      let rest = text;
+      for (const s of segs) rest = rest.replace(s.text, '');
+      expect(rest.replace(/[\p{P}\p{S}\s]/gu, ''), text).toBe('');
+    }
+  });
+  it('a line the tokeniser never saw is shown without tap words', () => {
+    expect(segsOf('これは未知の文です')).toEqual([]);
+  });
+  it.each([
+    // [line, word, reading]: a native noun closing a Sino-Japanese compound is voiced; 塵 is the proverb's ちり
+    ['塵も積もれば山となる', '塵', 'ちり'],
+    [contexts.find((c) => c.text.includes('最終日'))!.text, '最終日', 'さいしゅうび'],
+    [contexts.find((c) => c.text.includes('月曜日'))!.text, '月曜日', 'げつようび'],
+    ['傘を忘れた日に限って、雨が降る。', '日', 'ひ'],
+  ])('%s: %s reads %s', (line, word, reading) => {
+    expect(segsOf(line).find((s) => s.text === word)).toMatchObject({ reading });
+  });
+  it('お供 reads おとも, in the dictionary form and over the word (pinned everyday reading)', () => {
+    const t = Object.values(tokens).flat().find((x) => x[0] === 'お供します')!;
+    expect(t.slice(1, 4)).toEqual(['お供する', 'おともする', 'おともします']);
+  });
+  it('お/ご + verb stem used as a noun is its own dictionary form (never お願う)', () => {
+    const all = Object.values(tokens).flat();
+    expect(all.filter((t) => t[0] === 'お願い').every((t) => !t[1] && t[2] === 'おねがい')).toBe(true);
+    expect(all.some((t) => t[1] === 'お願う' || t[1] === 'お知る')).toBe(false);
+  });
+  it('an inflected word keeps its dictionary form from the tokens (限って → 限る)', () => {
+    expect(segsOf('傘を忘れた日に限って、雨が降る。').find((s) => s.text === '限って')).toMatchObject({ lemma: '限る', reading: 'かぎる' });
+  });
+});
+
+// ADR-0052 addendum: the lines a lesson shows (floor scene / natural-speed / culture lines, example sentences, a new
+// item's example, memory-hook anchors, theme titles) through the same lookup: golden words and the hit rate.
+describe('ja lesson texts: lookup (golden words and hit rate)', () => {
+  const byText = withTextKeys(tokens);
+  const example = (u: (typeof units)[number]) => (u.json.record as { examplePattern?: string }).examplePattern?.trim();
+  const lines: string[] = [
+    ...floorScenes.map((x) => x.text),
+    ...floorNatural.map((x) => x.text),
+    ...floorCulture.map((x) => x.text),
+    ...contexts.map((c) => c.text),
+    ...units.map(example).filter((x): x is string => !!x),
+    ...(hooks as { tl?: string }[]).map((h) => h.tl).filter((x): x is string => !!x),
+    ...themes.themes.map((t) => t.title.text),
+  ];
+  const look = (line: string, word: string) => {
+    const segs = readerSegmentsOf(pack, { id: line, text: line }, byText);
+    const k = segs.findIndex((s) => s.text === word);
+    expect(k, `${word} in ${line}`).toBeGreaterThanOrEqual(0);
+    return lookupAt(line, segs, k, lx, opts);
+  };
+  const first = (word: string) => look(lines.find((l) => readerSegmentsOf(pack, { id: l, text: l }, byText).some((s) => s.text === word))!, word);
+  it.each([['セール', 'セール'], ['やわらか', 'やわらか'], ['限って', '限る'], ['お願い', 'お願い'], ['最終日', '最終日']] as [string, string][])('%s is found as %s, not as a guess', (word, head) => {
+    const h = first(word);
+    expect(h.via).not.toBe('none');
+    expect(h.guessed ?? false).toBe(false);
+    expect([...h.entries.map((e) => e.headword), ...(h.gloss ?? []).map((e) => e.h)]).toContain(head);
+  });
+  let n = 0;
+  let hits = 0;
+  let guessed = 0;
+  for (const line of lines) {
+    const segs = readerSegmentsOf(pack, { id: line, text: line }, byText);
+    segs.forEach((s, k) => {
+      if (/^\p{N}+$/u.test(s.text)) return;
+      const h = lookupAt(line, segs, k, lx, opts);
+      n++;
+      hits += h.via !== 'none' ? 1 : 0;
+      guessed += h.guessed ? 1 : 0;
+    });
+  }
+  it(`every word of the lesson texts: ${hits}/${n} found, ${guessed} of them as a labelled guess`, () => {
+    expect(hits / n).toBeGreaterThanOrEqual(0.9);
+    expect(guessed / n).toBeLessThan(0.02);
   });
 });

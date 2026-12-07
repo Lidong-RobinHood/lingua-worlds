@@ -2,8 +2,8 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { useEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introOf, overrideOffered, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
-import type { BlockSummary, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
+import { hookMoment, insertReask, introExample, introOf, overrideOffered, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
+import type { BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
 import { SessionFinish } from './SessionFinish';
@@ -25,6 +25,7 @@ import { EmptyState } from '../../ui/components/EmptyState';
 import { Icon } from '../../ui/components/Icon';
 import { ListenButtons } from '../../ui/components/Kit';
 import { TapText } from './TapText';
+import { IntroCard } from './IntroCard';
 import { RESUME_KEY, resumeFor, resumePoint, type ResumePoint } from './resume';
 import { SayIt } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
@@ -64,6 +65,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
+  const [introCtx, setIntroCtx] = useState<ContentContextRow | undefined>();
   const [result, setResult] = useState<SubmitResult | undefined>();
   const [overridden, setOverridden] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -152,6 +154,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (st.intro) {
       const repo = await s.repos.lang(lang);
       setUnit(await repo.getUnit(st.task.unitId));
+      // S6: an example for items without one of their own — never a sentence this step asks on
+      const asked = [st.task, st.pretest, ...(st.cleanRun ?? []), ...(st.notice ?? [])].map((x) => x?.contextId).filter((x): x is string => !!x);
+      setIntroCtx(introExample(await repo.contextsForUnit(st.task.unitId), st.task.unitId, asked));
       setCollapsed(false);
       setNoticeIdx(0);
       shownAt.current = s.clock.now().getTime();
@@ -387,7 +392,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const floorExtra = (it: PlanItem) => {
     const th = themeRef.current;
     if (!th) return undefined;
-    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} theme={th.theme} support={profile.supportLangs} />;
+    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} entry={entry} theme={th.theme} support={profile.supportLangs} />;
     if (it.kind === 'culture' && th.culture && th.tip) return <MediaCorner pack={pack} tip={th.tip} support={profile.supportLangs} />;
     return undefined;
   };
@@ -395,7 +400,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         {breakNote}
-        {query.first === '1' && i === 0 && <LevelCoverageNote entry={entry} chosen={pl.selfRatedLevel} />}
+        {i === 0 && <LevelCoverageNote entry={entry} chosen={pl.selfRatedLevel} />}
         {isDeepOnly(item) ? (
           <DeepCard
             key={i}
@@ -504,34 +509,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const info = unit ? introOf(unit, profile.supportLangs) : undefined;
     return (
       <LessonShell {...shell}>
-        <div className="card stack">
-          <span className="badge">{t('session.new')}</span>
-          <p className="tl" lang={pack.manifest.bcp47}>
-            <strong>{info?.headline}</strong>
-            {info?.reading && <span className="muted"> · {info.reading}</span>}
-          </p>
-          {collapsed ? (
-            <button type="button" className="linkbtn" onClick={() => setCollapsed(false)}>
-              {t('intro.familiar')}
-            </button>
-          ) : (
-            <>
-              <p lang={info?.meaningLang}>{info?.meaning}</p>
-              {info?.example && (
-                <div className="intro-example" data-testid="intro-example">
-                  <p className="muted small">{t('intro.example')}</p>
-                  <TapText entry={entry} text={info.example} />
-                  {info.exampleTranslation && (
-                    <p className="muted" {...(info.exampleTranslationLang ? { lang: info.exampleTranslationLang } : {})} data-testid="intro-example-tr">
-                      {info.exampleTranslation}
-                    </p>
-                  )}
-                </div>
-              )}
-              <HookNotes pack={pack} unitId={step.task.unitId} support={profile.supportLangs} />
-            </>
-          )}
-        </div>
+        <IntroCard entry={entry} info={info} picked={introCtx} support={profile.supportLangs} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
+          <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />
+        </IntroCard>
         {footer}
         <button
           type="button"
@@ -598,7 +578,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
-          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} unitId={step.task.unitId} support={profile.supportLangs} />}
+          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />}
         {sheet === 'rescue' && (
           <RescueSheet
             pack={pack}

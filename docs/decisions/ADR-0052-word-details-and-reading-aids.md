@@ -40,3 +40,31 @@ Part of speech on 99–100 % of entries, a level on ≈ 100 %, an example on 94�
 4. Reading aids for FR/ES (IPA, stress marks) need data with a clear licence — which source?
 5. Gloss the remaining floor and example-sentence words (about 30 % ja, 20 % fr, 15 % es)?
 6. Should words be tappable while a question is still open, counted as a hint (weak, not mastery-eligible) and with the answer span closed? Built but off; today lookups are only offered when no answer is pending.
+
+## Addendum (4 Dec 2026, learner check S2 / S3 / S6): lesson texts use the same words as the reader
+
+**Why.** In lessons, Japanese lines were tappable one character at a time and had no furigana, because only reader texts were looked up by id. Many sheets were thin (no meaning, "stem of …", inflected FR/ES headwords), and particles showed "New for you" to an advanced learner.
+
+**Decisions.**
+1. **Tokens by text.** The tokeniser run now also covers each unit's own example (`<unitId>#example`), memory-hook anchors (`<hookId>#tl`) and theme titles (`<themeId>#title`). Core indexes the token table a second time by the text itself (letters only), so any lesson line that shows a tokenised text finds its words without knowing an id (`withTextKeys`, `readerSegments`).
+2. **Never single characters for a pack with a word table.** A pack that ships tokens (or a segmenter) and has none for a line shows the line untappable; the per-character fallback remains only for packs with neither. A pack test fails when a lesson-visible ja text has no tokens.
+3. **Readings still come only from UniDic**, plus a small reviewed table in the tokeniser: 塵 → ちり; お供する → おとも; 日 after a Sino-Japanese noun joins the compound and is voiced (最終日 さいしゅうび). The compound rule covers 日 only. お/ご + verb stem at the end of a word is a noun (お願い keeps お願い as its dictionary form; the earlier UniDic quirk is fixed).
+4. **Dictionary form on the sheet.** With no glossary entry, the headline is the token's dictionary form (限って → 限る). When the form analysis is only a guess, the sheet keeps the tapped word as the headline and adds a "Possible base form" line.
+5. **FR/ES lemma rules widened** (golden tests): French -re verbs, future/conditional stems, feminine and plural endings, -ger/-cer spelling; Spanish stem changes (ie→e, ue→o, i→e), spelling changes (qu→c, gu→g, c→z), -ces → -z, -iones → -ión, longest ending first. Forms the rules would get wrong are listed in `generated/<pack>/glossary-forms.json` (reviewed form → headword).
+6. **"Basic" status.** A word that is not yet in the learner's cards shows "Basic word" instead of "New for you" when its level is below the level the learner chose, or when the pack lists it as closed class and the learner is past the first level. The ja closed class gained the everyday particles (よ, って, けど, たら, だけ …); particles that are study targets at higher levels (ばかり, ほど, さえ …) stay out.
+7. **More AI-drafted glosses** for the words of lesson texts (ja +752, fr +602, es +374 headwords), merged from batch files with `tools/content-pipeline/src/lookup/mergeDrafts.ts`. They carry the same "AI-drafted" label as before; no dictionary data was used (JMdict/KANJIDIC remain not approved).
+8. **New-item card (S6).** It has a Listen button (the example's pack clip when the build has one; otherwise the device's own voice through the `TTS` port, local voices only; otherwise no button) and, for items without an example of their own (vocabulary), one of the unit's shown sentences with its translation — never a held-out sentence and never one the step is about to ask on (`introExample`, core).
+9. **Label once per card.** Memory-hook notes inside a session card no longer repeat "AI-drafted, unreviewed" when the card already says it.
+
+**Coverage and size after this round** (share of words found, guesses included; build audit `--audit --all`).
+| Pack | Entries | Retellings | Floor | Example sentences | Lesson lines (new group) | glossary.json raw / gzip |
+|---|---|---|---|---|---|---|
+| ja | 1,228 → 1,980 | 100 → 100 % | 71.3 → 100.0 % | 70.0 → 93.6 % | 67.9 → 99.5 % | 292 KB / 85 KB |
+| fr | 1,070 → 1,666 | 100 → 100 % | 77.3 → 100.0 % | 79.5 → 100.0 % | 83.5 → 99.8 % | 226 KB / 61 KB |
+| es | 757 → 1,123 | 100 → 100 % | 85.9 → 96.9 % | 82.5 → 96.4 % | 79.2 → 98.3 % | 166 KB / 44 KB |
+
+ja tokens.json: 944 texts, 14,877 words, 402 KB raw / 76 KB gzip; script.json 68 KB / 21 KB. All load on demand (not in the initial bundle). A level is now on 62–68 % of entries (the new drafts occur in no levelled text).
+
+**Limits.** About 410 ja and 600 es words that occur once in example sentences have no gloss yet. Lines shown while an answer is pending (pre-test, notice step) are unchanged: no lookup and no furigana there. Hook notes in the Library stay plain text. Guessed base forms are labelled, not verified.
+
+**Open questions for the owner.** (a) The wider ja closed class slightly raises coverage estimates that count closed-class words as known (ALGORITHMS §7) — acceptable? (b) Gloss the remaining single-occurrence words? (c) Should the voiced-compound rule be extended beyond 日 from a reviewed list?

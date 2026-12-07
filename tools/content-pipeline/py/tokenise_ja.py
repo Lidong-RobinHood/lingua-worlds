@@ -13,7 +13,8 @@ reading, because UniDic short units do not apply the counter sound changes (一�
 
 Input: the pack's texts (content/pd/retellings.json sentences, content/floor/{natural,culture,scenes}.json,
 content/seed/contexts.json; held-out sentences too, for furigana and lookup inside lessons, ADR-0052 — the reader
-list still leaves them out).
+list still leaves them out), and the other lines a lesson shows: unit examples (content/seed/units.json
+`examplePattern`), memory-hook anchors and theme titles (content/hooks/*.json).
 Output: packages/packs/<pack>/content/lookup/tokens.json =
   {textOrSentenceId: [[surface, lemma?, reading?, surfaceReading?, parts?], ...]}.
 `lemma` is "" when it equals the surface; `reading` (hiragana, of the lemma) is present only when the lemma has a
@@ -28,6 +29,9 @@ Punctuation is not a tap word and is omitted; the app finds each surface in orde
 Pinned readings (ADR-0052): UniDic picks the formal reading for a few very common words (私 → わたくし, 日本 →
 にっぽん, 明日 → あす/みょうにち, 今日 → こんにち). PINNED replaces them with the everyday reading that textbooks
 teach; 何 reads なん before t/d/n sounds and counters, else なに. A short editorial list, not generated readings.
+ADR-0052 addendum (4 Dec 2026): 塵 → ちり is pinned too, and お供する → おともする as a whole word (WORD_PINNED); a listed native noun that closes a
+Sino-Japanese compound joins it with its voiced reading (COMPOUND_TAIL: 最終日 さいしゅうび); お/ご + verb stem used as
+a noun is its own dictionary form (お願い, not お願う).
 """
 import json
 import re
@@ -42,7 +46,15 @@ PUNCT_POS = {"補助記号", "空白"}
 INFLECTING = {"動詞", "形容詞"}
 TE = {"て", "で"}
 # auxiliary verbs that join a て-form (〜ている, 〜てしまう …); other 非自立可能 verbs (切る in 読み切る) stay separate words
-PINNED = {"私": "わたし", "日本": "にほん", "明日": "あした", "今日": "きょう"}
+# 塵 written in kanji is ちり (塵も積もれば山となる; ごみ is written in kana).
+PINNED = {"私": "わたし", "日本": "にほん", "明日": "あした", "今日": "きょう", "塵": "ちり"}
+# whole tap words UniDic reads as another word: お供する is お + 供 (とも) + する, not 供する (きょうする, "to offer")
+WORD_PINNED = {"お供する": ("おきょう", "おとも")}
+# A native noun that closes a Sino-Japanese compound takes its voiced reading there (最終日 さいしゅうび, 誕生日
+# たんじょうび, 月曜日 げつようび); UniDic short units keep the free-standing reading (ひ) and mark the word as one
+# whose first sound alternates (iType "ヒ混合"). Such a noun joins the compound as one tap word with the voiced
+# reading. Editorial list (ADR-0052 addendum), kept to cases where the voiced reading is the only one.
+COMPOUND_TAIL = {"日": ("ひ", "び")}
 NAN_NEXT = re.compile(r"^[たちつてとだぢづでどなにぬねの]")
 # UniDic conjugation form (cForm prefix) → short code for the word sheet (the pack explains it)
 CFORM = {"連用形": "i", "未然形": "a", "仮定形": "ba", "命令形": "imp", "意志推量形": "vol"}
@@ -72,13 +84,25 @@ def pos_code(w) -> str:
     return {"代名詞": "pron", "形容詞": "adj-i", "形状詞": "adj-na", "副詞": "adv", "助詞": "prt", "助動詞": "aux", "接続詞": "conj", "感動詞": "intj", "連体詞": "adn", "接頭辞": "pref", "接尾辞": "suf"}.get(pos1, "")
 
 
-def kana_of(t, nxt) -> str:
+def kana_of(t, nxt, voiced=None) -> str:
     """Reading of one short unit as written (hiragana), with the pinned everyday readings."""
+    if voiced and id(t) in voiced:
+        return voiced[id(t)]
     if t.surface in PINNED:
         return PINNED[t.surface]
     if t.surface == "何":
         return "なん" if nxt is None or nxt.feature.pos1 in ("接尾辞",) or nxt.feature.pos2 in ("数詞",) or NAN_NEXT.match(hira(feat(nxt, "kana") or nxt.surface)) else "なに"
     return hira(feat(t, "kana") or t.surface)
+
+
+def compound_tail(prev, w) -> bool:
+    """`w` is a listed native noun (free-standing reading chosen, alternating first sound) right after a Sino-Japanese common noun."""
+    tail = COMPOUND_TAIL.get(w.surface)
+    if tail is None or prev is None:
+        return False
+    if hira(feat(w, "kana") or "") != tail[0] or "混合" not in (feat(w, "iType") or ""):
+        return False
+    return prev.feature.pos1 == "名詞" and prev.feature.pos2 == "普通名詞" and feat(prev, "goshu") == "漢"
 
 
 def form_code(t) -> str:
@@ -92,10 +116,13 @@ def words(tagger, text: str):
     prev_prefix = False
     units = list(tagger(text))
     nxt_of = {id(a): b for a, b in zip(units, units[1:])}
+    voiced = {}  # id(short unit) → reading inside a compound (COMPOUND_TAIL)
+    prev = None
     for w in units:
         pos1, pos2 = w.feature.pos1, w.feature.pos2
         if pos1 in PUNCT_POS:
             prev_prefix = False
+            prev = None
             groups.append(None)
             continue
         g = groups[-1] if groups else None
@@ -104,6 +131,9 @@ def words(tagger, text: str):
         if g is not None:
             if prev_prefix:
                 attach = True
+            elif compound_tail(prev, w) and head is not None and head.feature.pos1 == "名詞":
+                attach = True
+                voiced[id(w)] = COMPOUND_TAIL[w.surface][1]
             elif pos1 == "接尾辞" and head is not None:
                 attach = True
             elif head is not None and head.feature.pos1 in INFLECTING:
@@ -121,19 +151,26 @@ def words(tagger, text: str):
         else:
             groups.append({"toks": [w], "head": None if pos1 == "接頭辞" else w, "te": False})
         prev_prefix = pos1 == "接頭辞"
+        prev = w
     out = []
     for g in groups:
         if g is None:
             continue
         toks, head = g["toks"], g["head"]
         surface = "".join(t.surface for t in toks)
-        sreading = "".join(kana_of(t, nxt_of.get(id(t))) for t in toks)
+        sreading = "".join(kana_of(t, nxt_of.get(id(t)), voiced) for t in toks)
         parts = None
-        if head is not None and head.feature.pos1 in INFLECTING:
+        pos = pos_code(head) if head is not None else ""
+        # お/ご + a verb stem with nothing after it is a noun in use (お願い, お知らせ, お送り): the word is its own
+        # dictionary form (UniDic alone would give お願う, お知る)
+        nominal = head is not None and head.feature.pos1 == "動詞" and toks[0].feature.pos1 == "接頭辞" and (feat(toks[-1], "cForm") or "").startswith("連用形") and all(t.feature.pos1 != "助詞" for t in toks)
+        if nominal:
+            lemma, reading, pos = surface, sreading, "n"
+        elif head is not None and head.feature.pos1 in INFLECTING:
             pre = toks[: toks.index(head)]
             base = feat(head, "orthBase") or head.surface
             lemma = "".join(t.surface for t in pre) + base
-            reading = hira("".join(feat(t, "kana") or t.surface for t in pre) + (feat(head, "kanaBase") or base))
+            reading = "".join(kana_of(t, nxt_of.get(id(t)), voiced) for t in pre) + hira(feat(head, "kanaBase") or base)
             post = toks[toks.index(head) + 1 :]
             if post or lemma != surface:
                 head_piece = "".join(t.surface for t in pre) + head.surface
@@ -145,9 +182,11 @@ def words(tagger, text: str):
             # no reading rather than a wrong one
             if len(toks) > 1 and any(t.feature.pos2 == "数詞" for t in toks):
                 reading = None
+        if lemma in WORD_PINNED and reading:
+            reading, sreading = (x.replace(*WORD_PINNED[lemma]) for x in (reading, sreading))
         if not (reading and KANJI.search(lemma)):
             reading = None
-        out.append({"surface": surface, "lemma": lemma, "reading": reading, "sreading": sreading if reading and KANJI.search(surface) and sreading != reading else None, "parts": parts, "pos": pos_code(head) if head is not None else ""})
+        out.append({"surface": surface, "lemma": lemma, "reading": reading, "sreading": sreading if reading and KANJI.search(surface) and sreading != reading else None, "parts": parts, "pos": pos})
     return out
 
 
@@ -166,6 +205,20 @@ def reader_texts(pack: str):
     p = d / "seed" / "contexts.json"
     if p.exists():
         out += [(c["id"], c["text"]) for c in json.loads(p.read_text("utf8"))]
+    # other target-language lines a lesson shows (ADR-0052 addendum): a unit's own example on the new-item card,
+    # memory-hook anchors, theme titles. The app finds them by their text, so the key only has to be unique.
+    p = d / "seed" / "units.json"
+    if p.exists():
+        for u in json.loads(p.read_text("utf8")):
+            ex = ((u.get("json") or {}).get("record") or {}).get("examplePattern")
+            if isinstance(ex, str) and ex.strip():
+                out.append((u["id"] + "#example", ex.strip()))
+    p = d / "hooks" / "hooks.json"
+    if p.exists():
+        out += [(h["id"] + "#tl", h["tl"]) for h in json.loads(p.read_text("utf8")) if h.get("tl")]
+    p = d / "hooks" / "themes.json"
+    if p.exists():
+        out += [(t["id"] + "#title", t["title"]["text"]) for t in json.loads(p.read_text("utf8")).get("themes", [])]
     return out
 
 

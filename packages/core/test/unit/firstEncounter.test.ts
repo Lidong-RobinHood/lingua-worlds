@@ -1,7 +1,7 @@
 // ALGORITHMS §26.1 first encounter for new grammar and chunks: guess-first pretest, explanation, notice, entry task.
 import { describe, expect, it } from 'vitest';
-import { ReplayService, SchedulerService, evidenceOnlyEvent, explanationCollapsed, firstEncounterEnabled, introduceUnit, noticeHit, seededRng, tapSegments } from '../../src';
-import type { Clock } from '../../src';
+import { ReplayService, SchedulerService, evidenceOnlyEvent, explanationCollapsed, firstEncounterEnabled, introExample, introduceUnit, noticeHit, seededRng, tapSegments } from '../../src';
+import type { Clock, ContentContextRow } from '../../src';
 
 const T = Date.UTC(2026, 0, 10, 9);
 const clock: Clock = { now: () => new Date(T), localDayKey: () => '2026-01-10' };
@@ -50,5 +50,27 @@ describe('notice span taps (no options: any span can be tapped)', () => {
     expect(noticeHit([9, 12], { start: 10, end: 12 })).toBe(true);
     expect(noticeHit([9, 12], { start: 12, end: 15 })).toBe(false);
     expect(noticeHit([9, 12], { start: 0, end: 9 })).toBe(false);
+  });
+});
+
+describe('introExample: an example sentence for a new item that has none of its own (learner check S6)', () => {
+  const ctx = (id: string, text: string, over: Partial<ContentContextRow> = {}): ContentContextRow => ({ id, unitIds: ['u1'], text, heldOut: false, gloss: { en: `en ${id}` }, review: 'unreviewed', ...over }) as ContentContextRow;
+  const pool = [
+    ctx('c1', 'a long sentence without a clip here'),
+    ctx('c2', 'short, with clip', { audio: { clipHash: 'h2', durMs: 900 } }),
+    ctx('c3', 'the held-out one', { heldOut: true, audio: { clipHash: 'h3', durMs: 900 } }),
+    ctx('c4', 'longer sentence, also with a clip', { audio: { clipHash: 'h4', durMs: 900 } }),
+    ctx('c5', 'x', { gloss: {} }),
+  ];
+  it('prefers a sentence with a clip, then the shortest', () => {
+    expect(introExample(pool, 'u1', [])?.id).toBe('c2');
+  });
+  it('never the sentence the learner is about to be asked on, and never a held-out one (ALGORITHMS §4)', () => {
+    expect(introExample(pool, 'u1', ['c2'])?.id).toBe('c4');
+    expect(introExample(pool, 'u1', ['c2', 'c4'])?.id).toBe('c1');
+    expect(introExample([pool[2]!], 'u1', [])).toBeUndefined();
+  });
+  it('needs a translation; nothing is shown otherwise', () => {
+    expect(introExample([pool[4]!], 'u1', [])).toBeUndefined();
   });
 });

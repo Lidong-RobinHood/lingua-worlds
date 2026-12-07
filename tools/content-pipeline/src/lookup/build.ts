@@ -31,6 +31,9 @@ export const draftSchema = z
   })
   .strict();
 
+/** ADR-0052 addendum: inflected forms checked by hand against the pack's lemma-candidate guesses (`--audit --all`): headword → forms. */
+export const formsSchema = z.object({ promptVersion: z.literal('reader-forms@1'), note: z.string(), forms: z.record(z.string().min(1), z.string()) }).strict();
+
 const KANJI = /[㐀-鿿々]/u;
 const EDGE = /[\p{P}\p{S}]/u;
 export const glossKey = (lang: string, s: string) => s.normalize('NFC').toLocaleLowerCase(lang).replace(/['’ʼ]/g, '’').replace(/\s+/g, ' ').trim();
@@ -49,7 +52,7 @@ function whitespaceWords(text: string): { text: string }[] {
 
 export interface ReaderSrc {
   id: string;
-  group: 'retelling' | 'floor' | 'context';
+  group: 'retelling' | 'floor' | 'context' | 'lesson';
   text: string;
   gloss?: Record<string, string>;
   /** Level label of the retelling the sentence belongs to. */
@@ -70,6 +73,13 @@ export function readerSources(pack: string): ReaderSrc[] {
   for (const f of ['natural', 'culture', 'scenes']) for (const x of read<{ id: string; text: string }[]>(`floor/${f}.json`) ?? []) out.push({ id: x.id, group: 'floor', text: x.text });
   for (const c of read<{ id: string; text: string; heldOut?: boolean; gloss?: Record<string, string> }[]>('seed/contexts.json') ?? [])
     out.push({ id: c.id, group: 'context', text: c.text, ...(c.gloss ? { gloss: c.gloss } : {}), ...(c.heldOut ? { hidden: true } : {}) });
+  // ADR-0052 addendum: the other target-language lines a lesson shows (same ids as py/tokenise_ja.py)
+  for (const u of read<{ id: string; json?: { record?: { examplePattern?: unknown } } }[]>('seed/units.json') ?? []) {
+    const ex = u.json?.record?.examplePattern;
+    if (typeof ex === 'string' && ex.trim()) out.push({ id: `${u.id}#example`, group: 'lesson', text: ex.trim() });
+  }
+  for (const h of read<{ id: string; tl?: string }[]>('hooks/hooks.json') ?? []) if (h.tl) out.push({ id: `${h.id}#tl`, group: 'lesson', text: h.tl });
+  for (const t of read<{ themes?: { id: string; title: { text: string } }[] }>('hooks/themes.json')?.themes ?? []) out.push({ id: `${t.id}#title`, group: 'lesson', text: t.title.text });
   return out;
 }
 
@@ -194,6 +204,14 @@ async function main() {
       }
     }
   }
+  // 2a. reviewed inflected forms of existing headwords (curriculum or drafted): a firm hit instead of a guess
+  const formsFile = resolve(generatedDir(pack), 'glossary-forms.json');
+  if (existsSync(formsFile))
+    for (const [h, fs] of Object.entries(formsSchema.parse(JSON.parse(readFileSync(formsFile, 'utf8'))).forms)) {
+      const ix = byHead.get(key(h));
+      if (!ix) throw new Error(`glossary-forms.json: no entry for ${h}`);
+      for (const f of fs.split(/\s+/).filter(Boolean)) if (key(f) !== key(h)) forms[key(f)] = [...new Set([...(forms[key(f)] ?? []), ...ix])];
+    }
   // a listed form that is also a headword keeps that entry too (été: être + summer)
   for (const k of Object.keys(forms)) forms[k] = [...new Set([...forms[k]!, ...(byHead.get(k) ?? [])])].sort((a, b) => a - b);
   // 2b. ADR-0052: per entry, the lowest retelling level it occurs in (drafted entries) and up to two example sentences
@@ -270,7 +288,7 @@ async function main() {
   // `--audit`: retelling words found only through a lemma-candidate guess (check that the guess is right)
   if (process.argv.includes('--audit')) {
     const seen = new Set<string>();
-    for (const s of sources.filter((x) => x.group === 'retelling'))
+    for (const s of sources.filter((x) => x.group === 'retelling' || process.argv.includes('--all')))
       for (const w of words.get(s.id)!) {
         const direct = [w.text, ...(w.lemma ? [w.lemma] : [])].map(key);
         if (direct.some((k) => unitHeads.has(k) || !!forms[k] || byHead.has(k))) continue;

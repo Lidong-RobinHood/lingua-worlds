@@ -143,3 +143,27 @@ test('es lesson: no word can be looked up while an answer is pending; after the 
   await sheet.getByTestId('sheet-close').click();
   await expect(sheet).toHaveCount(0);
 });
+
+// ADR-0052 addendum (learner check S2): lesson lines use the build-time word table — whole words, never single
+// characters — and furigana like the reader.
+test('ja lesson: the opening scene is tappable word by word with furigana, and a word opens the sheet', async ({ page }) => {
+  test.setTimeout(90_000);
+  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }] });
+  await page.goto('./#/session/new?lang=ja&minutes=2&context=home');
+  await page.getByTestId('floor-opener').waitFor();
+  // with sound on, the scene is heard first; its text is one tap away
+  await page.getByTestId('floor-opener').getByRole('button', { name: 'Show text' }).click();
+  const line = page.getByTestId('floor-opener').getByTestId('tap-text').first();
+  await line.waitFor();
+  await line.locator('button.seg').first().waitFor();
+  const words = await line.locator('button.seg').evaluateAll((els) => els.map((e) => e.getAttribute('data-word') ?? ''));
+  expect(words.length).toBeGreaterThan(1);
+  // words, not characters: at least one multi-character word, and fewer buttons than characters
+  expect(words.some((w) => w.length > 1)).toBe(true);
+  expect(words.length).toBeLessThan(words.join('').length);
+  await expect(line.locator('rt').first()).toBeVisible();
+  await line.locator('button.seg').nth(words.findIndex((w) => w.length > 1)).click();
+  await expect(page.getByTestId('word-sheet')).toBeVisible();
+  await expect(page.getByTestId('word-headword')).not.toBeEmpty();
+  await axe(page);
+});

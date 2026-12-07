@@ -2,8 +2,10 @@
 // 1 guess-first pretest (event 'pretest', weight 0.3, FSRS untouched) → 2 explanation (collapsed after a
 // correct-and-sure pretest) → 3 NOTICE_ITEMS span taps (event 'exposure' on R, weight 0.15) → 4 entry task.
 import { EVIDENCE_WEIGHT, PRETEST_KINDS } from '../config/defaults';
+import { isHeldOutFor } from '../engine/ContextRotator';
 import type { Confidence, FacetCode } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
+import type { ContentContextRow } from '../model/rows';
 import type { Clock, Rng } from '../ports/platform';
 import { schedulerVersion } from '../scheduler/SchedulerService';
 import { uuidv7 } from '../util/ids';
@@ -54,6 +56,16 @@ export function tapSegments(text: string): TapSegment[] {
     i += ch.length;
   }
   return out;
+}
+
+/**
+ * Learner check S6: an example sentence for a new item whose record has none (vocabulary): one of the unit's own shown
+ * sentences with a translation — never a held-out one (ALGORITHMS §4) and never one the step is about to ask on
+ * (`avoid`). A sentence with a pack clip first, then the shortest; ties by id (deterministic).
+ */
+export function introExample(contexts: readonly ContentContextRow[], unitId: string, avoid: readonly string[]): ContentContextRow | undefined {
+  const ok = contexts.filter((c) => !isHeldOutFor(c, unitId) && !avoid.includes(c.id) && Object.values(c.gloss ?? {}).some(Boolean));
+  return [...ok].sort((a, b) => Number(!!b.audio) - Number(!!a.audio) || a.text.length - b.text.length || (a.id < b.id ? -1 : 1))[0];
 }
 
 export function noticeHit(span: readonly [number, number], seg: Pick<TapSegment, 'start' | 'end'>): boolean {
