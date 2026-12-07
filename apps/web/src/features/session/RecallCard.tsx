@@ -109,6 +109,13 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
       // closed: the toggle itself (a long sentence plus the frame strip can push it under the dock on a phone)
       const el = patternOpen ? tipRef.current : cardRef.current?.querySelector<HTMLElement>('[data-testid="show-pattern"]');
       if (!el) return;
+      // learner check round 6 N1: on a short screen the prompt card is its own small scroll box — there the sentence
+      // comes first, so a closed tip never scrolls the card past the gap (the open tip, asked for, still may)
+      const prompt = cardRef.current?.querySelector<HTMLElement>('.prompt-card');
+      if (!patternOpen && prompt && prompt.scrollHeight > prompt.clientHeight + 1) {
+        prompt.scrollTop = 0;
+        return;
+      }
       const dock = cardRef.current?.querySelector<HTMLElement>('.answer-dock');
       el.style.scrollMarginBottom = `${(dock?.offsetHeight ?? 0) + 8}px`;
       el.scrollIntoView?.({ block: 'nearest' });

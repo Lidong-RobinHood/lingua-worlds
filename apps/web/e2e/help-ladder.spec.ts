@@ -81,3 +81,28 @@ for (const lang of ['ja', 'fr', 'es']) {
     await expectClear(pre.locator('#answer'), 'answer field at 500 px');
   });
 }
+
+// Learner check round 6 N1: on a short screen (375 × 553, an iPhone SE in a Safari tab) the height-limited prompt card
+// opens with the sentence and its gap in sight — the closed tip toggle never scrolls the card past it, also after "pieces".
+test('short screen: the sentence is in sight when the card opens and after choosing pieces (es)', async ({ page }) => {
+  test.setTimeout(300_000);
+  await page.setViewportSize({ width: 375, height: 553 });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await pickPlace(page, 'desk');
+  await board(page, '15 min');
+  const pre = page.getByTestId('pretest');
+  await walkUntil(page, 'es', 'en', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()) && (await pre.getByTestId('use-pieces').isVisible()));
+  await page.waitForTimeout(300);
+  const sentenceInCard = () =>
+    pre.locator('.prompt-card').evaluate((card) => {
+      const tl = card.querySelector('.tl');
+      if (!tl) return false;
+      const c = card.getBoundingClientRect();
+      const r = tl.getBoundingClientRect();
+      return r.top >= c.top - 0.5 && r.top < c.bottom - 8;
+    });
+  await expect.poll(sentenceInCard, { message: 'sentence in sight when the card opens' }).toBe(true);
+  await pre.getByTestId('use-pieces').click();
+  await page.waitForTimeout(100);
+  await expect.poll(sentenceInCard, { message: 'sentence in sight after choosing pieces' }).toBe(true);
+});
