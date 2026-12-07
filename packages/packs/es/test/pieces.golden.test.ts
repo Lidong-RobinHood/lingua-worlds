@@ -2,7 +2,7 @@
 // check accepts the right build, distractors never equal a needed piece, and the result is deterministic.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildPieces, checkPieces, seededRng } from '@lw/core';
+import { buildPieces, checkPieces, piecesMeaningful, seededRng } from '@lw/core';
 import { pack } from '../src';
 
 interface Ctx { id: string; unitIds: string[]; text: string; json?: { targetSpan?: [number, number] } }
@@ -29,10 +29,15 @@ describe('es word pieces (ADR-0047)', () => {
     expect(checkPieces({ chosen: set.answer, join: set.join, check }).correct).toBe(true);
     if (set.answer.length > 1 && new Set(set.answer).size > 1) expect(checkPieces({ chosen: [...set.answer].reverse(), join: set.join, check }).correct).toBe(false);
   });
-  it('golden: accents stay inside their pieces; inverted marks stay on their word', () => {
-    expect(buildPieces({ answer: 'canción', pool: [], rng: seededRng(1), n: 0 }).answer).toEqual(['ca', 'nc', 'ió', 'n']);
-    expect(buildPieces({ answer: 'canción', pool: [], rng: seededRng(1), n: 0 }).answer).toEqual(['ca', 'nc', 'ió', 'n']);
+  it('golden: one word stays whole (no letter fragments, learner check 7 Dec 2026); inverted marks stay on their word', () => {
+    expect(buildPieces({ answer: 'canción', pool: [], rng: seededRng(1), n: 0 }).answer).toEqual(['canción']);
+    expect(piecesMeaningful('canción', tokenize)).toBe(false);
+    expect(piecesMeaningful('mañana', tokenize)).toBe(false);
     expect(buildPieces({ answer: '¿Qué tal?', pool: [], rng: seededRng(1), n: 0 })).toMatchObject({ answer: ['¿Qué', 'tal?'], join: ' ' });
-    expect(buildPieces({ answer: 'mañana', pool: [{ text: 'manzana', near: true }], rng: seededRng(4) }).answer).toEqual(['ma', 'ña', 'na']);
+    expect(buildPieces({ answer: 'dímelo-tú', pool: [], rng: seededRng(1), n: 0 }).answer).toEqual(['dímelo', '-tú']);
+  });
+  it('golden: distractors are whole words of other answers, without edge punctuation', () => {
+    const set = buildPieces({ answer: 'buenas noches', pool: [{ text: '«hasta', near: true }, { text: '¿mañana?' }], rng: seededRng(2), n: 2 });
+    expect(set.options.filter((o) => !set.answer.includes(o)).sort()).toEqual(['hasta', 'mañana']);
   });
 });

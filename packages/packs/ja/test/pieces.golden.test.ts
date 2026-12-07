@@ -2,7 +2,7 @@
 // check accepts the right build, distractors never equal a needed piece, and the result is deterministic.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildPieces, checkPieces, seededRng } from '@lw/core';
+import { buildPieces, checkPieces, piecesMeaningful, seededRng } from '@lw/core';
 import { pack } from '../src';
 
 interface Ctx { id: string; unitIds: string[]; text: string; json?: { targetSpan?: [number, number] } }
@@ -29,9 +29,11 @@ describe('ja word pieces (ADR-0047)', () => {
     expect(checkPieces({ chosen: set.answer, join: set.join, check }).correct).toBe(true);
     if (set.answer.length > 1 && new Set(set.answer).size > 1) expect(checkPieces({ chosen: [...set.answer].reverse(), join: set.join, check }).correct).toBe(false);
   });
-  it('golden: no spaces → grapheme chunks, joined without spaces', () => {
-    expect(buildPieces({ answer: 'に限って', pool: [], rng: seededRng(1), n: 0 })).toMatchObject({ answer: ['に', '限', 'っ', 'て'], join: '' });
-    expect(buildPieces({ answer: 'ありがとうございます', pool: [], rng: seededRng(1), n: 0 })).toMatchObject({ answer: ['あり', 'がと', 'うご', 'ざい', 'ます'], join: '' });
-    expect(buildPieces({ answer: 'か\u3099っこう', pool: [], rng: seededRng(1), n: 0 }).answer).toEqual(['か\u3099', 'っ', 'こ', 'う']);
+  it('golden: no word segmenter in this pack → an unspaced answer stays whole and typed (no letter fragments, learner check 7 Dec 2026)', () => {
+    expect(tokenize).toBeUndefined();
+    for (const a of ['に限って', '本を読みます', 'ありがとうございます', '食べる']) {
+      expect(buildPieces({ answer: a, pool: [], rng: seededRng(1), n: 0 }).answer).toEqual([a]);
+      expect(piecesMeaningful(a)).toBe(false);
+    }
   });
 });

@@ -574,11 +574,13 @@ export class SeedRunner {
     const answer = st.task.expected[0];
     if (!answer) return;
     const tokenize = st.task.checkWith === 'pack' ? pc.tokenize : undefined;
-    // addendum 2: one short word would only give letter fragments — it stays typed
+    // addenda 2/3: one word the pack does not split would only give letter fragments — it stays typed
     if (!piecesMeaningful(answer, tokenize)) return;
     const self = pc.rows.find((r) => r.id === st.task.unitId);
     const others = pc.rows.filter((r) => r.id !== st.task.unitId);
-    const sameCluster = self?.clusterId ? others.filter((r) => r.clusterId === self.clusterId) : [];
+    // meaning answers: only units of the same kind — a grammar unit's gloss describes the point ("accent marks by
+    // stress type"), so its words are no translation and make junk distractors
+    const sameCluster = self?.clusterId ? others.filter((r) => r.clusterId === self.clusterId && (st.task.checkWith === 'pack' || r.kind === self.kind)) : [];
     const sameKind = others.filter((r) => r.kind === self?.kind && !sameCluster.includes(r));
     const nearRows = [...shuffled(sameCluster, pc.rng), ...shuffled(sameKind, pc.rng)].slice(0, PIECES_NEAR_UNITS);
     const pool: PiecePoolEntry[] = [];

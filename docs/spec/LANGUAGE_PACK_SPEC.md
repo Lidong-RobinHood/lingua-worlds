@@ -242,7 +242,7 @@ CI rules: a task with `format: 'choice'` and `perception: false` must have `mock
 ### 3.13a Curriculum core task type → `TaskDef.format` (binding, ADR-0028)
 The curriculum (`shared/task_taxonomy.json`) uses `mcq`, `cloze`, `dictation`, `shadowing`, `summary`, `essay`, `oral_presentation`, `roleplay`, `debate`, `mediation_relay`. Those labels describe the source exercise, not the app format. The app format is this table. "Comprehension rule" = an open question answered with a short typed answer (support language allowed), auto-checked against accepted keywords; LLM-graded when a provider is enabled; otherwise self-compare with the model answer (weight 0.6, not mastery-eligible).
 
-Word pieces (ADR-0047): the engine may offer any typed task on screen as a `pieces` answer (the answer's own tokens from the pack tokeniser, or grapheme chunks for a one-token answer, plus 2–3 near-miss distractors); this is an engine offer, not a catalogue format — `TaskDef.format` stays as mapped here, and `pieces` events are never mastery-eligible.
+Word pieces (ADR-0047): the engine may offer any typed task on screen as a `pieces` answer (the answer's own tokens from the pack tokeniser, or the hyphen/apostrophe parts of one word — never letter chunks: a word the pack does not split stays typed, ADR-0047 addendum 3 — plus 2–3 near-miss distractors); this is an engine offer, not a catalogue format — `TaskDef.format` stays as mapped here, and `pieces` events are never mastery-eligible.
 
 | Core type | Curriculum | App format | Notes |
 |---|---|---|---|

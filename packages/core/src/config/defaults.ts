@@ -54,13 +54,11 @@ export const EVIDENCE_WEIGHT = {
 export const PIECES_MAX_STABILITY_DAYS = 2;
 /** ADR-0047: distractor pieces added to the answer's own pieces (2 for answers of ≤ 2 pieces, else 3). */
 export const PIECES_DISTRACTORS = { min: 2, max: 3 } as const;
-/** ADR-0047: a one-token answer is cut into chunks of this many graphemes (single graphemes up to `singleUpTo`). */
 /** ADR-0047 comfort cap (owner: learner comfort): answers needing more pieces than this stay typed. */
 export const PIECES_MAX_NEEDED = 8;
-export const PIECES_CHUNK = { singleUpTo: 4, size: 2, maxChunks: 6 } as const;
-/** ADR-0047 addendum 2 (ENGINE_PARAMS_VERSION 6): a one-word answer of up to this many graphemes is never cut into
- * letter chunks — it stays typed unless the pack tokeniser (or a hyphen/apostrophe cut) gives two or more word pieces. */
-export const PIECES_WHOLE_WORD_MAX = 8;
+/** ADR-0047 addendum 3 (ENGINE_PARAMS_VERSION 8): one word is cut only at hyphens/apostrophes, into at most this many
+ * parts; never into letter chunks (replaces PIECES_CHUNK and PIECES_WHOLE_WORD_MAX). */
+export const PIECES_MAX_PARTS = 6;
 /** ADR-0055 addendum (ENGINE_PARAMS_VERSION 6): the optional "Say it" moment is offered only on a line short enough to
  * repeat after one hearing — model clip up to maxMs, text up to maxTokens (words, or ~2 characters without spaces). */
 export const SAY_IT = { maxMs: 8000, maxTokens: 24 } as const;
