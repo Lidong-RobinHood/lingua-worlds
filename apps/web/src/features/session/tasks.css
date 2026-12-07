@@ -3,7 +3,12 @@
 .task-help { margin: var(--s-1) 0 0; }
 .help-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .help-row > .btn { min-height: 44px; flex: 1 1 auto; padding: 0 var(--s-4); }
-.pattern-line { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--c-surface-2, var(--c-surface)); border: 2px dashed var(--c-line); }
+.tip { display: grid; gap: var(--s-2); justify-items: start; }
+.tip-toggle { min-height: 44px; padding: var(--s-2) var(--s-3); border: 0; border-radius: 999px; background: transparent; color: var(--c-text-muted); font: inherit; font-size: var(--t-sm); font-weight: var(--fw-bold); cursor: pointer; }
+.tip-toggle[aria-expanded='true'] { color: var(--c-text); }
+.pattern-line { margin: 0; padding: var(--s-2) var(--s-3); border-radius: var(--r-md); background: var(--c-surface-2, var(--c-surface)); font-size: var(--t-sm); animation: lw-tip-in var(--d-base) ease-out backwards; }
+@keyframes lw-tip-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .pattern-line { animation: none; } }
 /* the Enter / Shift+Enter tip only where a physical keyboard is likely (a fine pointer that can hover) */
 .keys-tip[data-keys='1'] { display: none; }
 @media (hover: hover) and (pointer: fine) {
