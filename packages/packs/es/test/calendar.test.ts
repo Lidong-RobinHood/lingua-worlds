@@ -44,13 +44,23 @@ describe('es calendar (LANGUAGE_PACK_SPEC §3.15, ALGORITHMS §21)', () => {
 
 describe('default region (ADR-0057): the pack\'s own region, not the device', () => {
   it('declares its own region(s) and, on a US or DE device with no manual choice, the calendar is not empty', () => {
-    expect(cal.homeRegions).toEqual(['ES']);
+    // owner decision 7 Dec 2026: Spanish defaults to Spain and Mexico
+    expect(cal.homeRegions).toEqual(['ES', 'MX']);
     for (const device of ['US', 'DE', undefined]) {
       const r = resolveCalendarRegion({ override: undefined, packRegions: cal.homeRegions, device });
       expect(r.source).toBe('pack');
       const next = upcomingEvents(cal.events, '2026-12-07', r.regions, cal.tables).map((a) => a.event.id);
       expect(next).toContain('es.cal.reyes');
+      expect(next).toContain('es.cal.muertos');
+      expect(activeEvents(cal.events, '2026-12-07', r.regions, cal.tables).map((a) => a.event.id)).toContain('es.cal.guadalupe');
     }
+  });
+  it('Mexico has its own fixed dates: Independencia 16 Sep, Muertos 2 Nov, Guadalupe 12 Dec; none of them in Spain', () => {
+    expect(ids('2027-09-16', 'MX')).toContain('es.cal.independencia');
+    expect(ids('2027-12-12', 'MX')).toContain('es.cal.guadalupe');
+    expect(ids('2027-09-16', 'ES')).not.toContain('es.cal.independencia');
+    expect(ids('2027-12-12', 'ES')).not.toContain('es.cal.guadalupe');
+    expect(cal.events.filter((e) => e.regionScope.includes('MX')).length).toBeGreaterThanOrEqual(3);
   });
   it('every own region has events; a manual choice still wins', () => {
     for (const h of cal.homeRegions) expect(cal.events.some((e) => e.regionScope.includes(h))).toBe(true);
