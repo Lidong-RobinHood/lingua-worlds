@@ -116,3 +116,12 @@ both on demand. Initial JS: see progress note.
 checked via the jmdict-simplified README, and the attribution sentence follows the EDRDG wording as known — re-read it
 once. Kana homographs (つく, もの) can still pick a sense the text does not mean. No automatic refresh job (EDRDG asks for
 reasonably current copies). JLPT levels in KANJIDIC2 are the pre-2010 ones.
+
+## Addendum 3 (7 Dec 2026, learner check S3): two editorial reading fixes
+- **茶畑** was two tap words 茶 ちゃ + 畑 はたけ (UniDic short units). A new editorial list `JOINED` in
+  `tools/content-pipeline/py/tokenise_ja.py` joins listed compounds into one word with the dictionary reading: 茶畑 →
+  ちゃばたけ (JMdict entry; the glossary now has it).
+- **宝物** read ほうもつ (UniDic's first reading, "temple treasures") in the 桃太郎 retellings; in folk tales it is
+  たからもの. Added to `PINNED` (every 宝物 in our texts is the folk-tale word).
+- Golden test in `packages/packs/ja/test/reading.golden.test.ts`; tokens, glossary and script rebuilt.
+
