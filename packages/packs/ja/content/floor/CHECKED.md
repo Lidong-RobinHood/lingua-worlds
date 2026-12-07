@@ -20,3 +20,7 @@ Deleted:
 - `ja.nat.022` — The announcement reads stitched together: また is repeated and the yellow-line warning is tacked on after the closing 'we will announce again'.
 - `ja.nat.025` — Bon odori normally belongs to summer Obon, so having it at an autumn shrine festival is doubtful.
 - `ja.cul.025` — 'Regardless of the time of day' overclaims: in the morning colleagues usually greet each other with おはようございます.
+
+## Pretest sentences added on 2026-12-07 — not checked yet
+
+Owner decision 7 Dec 2026 (ALGORITHMS §26.1): 19 grammar units had only one practice sentence in their own register, so they got no guess-first pretest. Two AI-drafted sentences in the unit's register were added to each (`tools/content-pipeline/generated/ja/s1-refill-02.json`; formal for G015, G019, G055, G172, G186, GP01, neutral for the rest; same automatic QC, VOICEVOX audio, UniDic tokens and readings, glossary rebuilt). Three drafts were reworded before rendering because UniDic read a word wrongly in context (入れない as いれない, 開いて as ひらいて, 一割引き as ひとわりびき). They have **not** been checked by the owner or a native speaker yet: `#7` and `#8` of `ja.gram.G015`, `G019`, `G044`, `G057`, `G068`, `G105`, `G114`, `G115`, `G122`, `G161`, `G165`, `G172`, `G186`, `G209`, `G227`, `G228`, `G251`, `GP01`; `ja.gram.G055#8`, `#9`.
