@@ -1,6 +1,7 @@
 // ADR-0056: the local guide speaks — her portrait (drawn from pack parts), her name, one line in the target language
 // (voice first where the device has one), the translation only on request. Used on the Journal home and at a place.
 import { useEffect, useState } from 'react';
+import { helpLangs } from '@lw/core';
 import type { JourneyText, PackGuide } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -29,7 +30,7 @@ export function GuideCard({ entry, guide, line }: { entry: PackEntry; guide: Pac
       live = false;
     };
   }, [s, tl]);
-  const readerLangs = [uiLang, ...(profile?.supportLangs ?? [])];
+  const readerLangs = profile ? helpLangs(profile) : [uiLang];
   const name = glossOf(guide.name, readerLangs);
   return (
     <section className="j-guide" data-testid="guide">

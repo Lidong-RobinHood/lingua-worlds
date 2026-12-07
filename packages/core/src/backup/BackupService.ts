@@ -1,5 +1,6 @@
 // DATA_MODEL §6: export a bundle from the repositories; import = validate → merge → load → replay.
 import type { Clock } from '../ports/platform';
+import { migrateAppLanguage } from '../profile/appLanguage';
 import type { Repos } from '../ports/repositories';
 import type { CardRow } from '../model/rows';
 import type { ReviewEvent } from '../model/events';
@@ -74,7 +75,9 @@ export class BackupService {
     const stats: Record<string, Record<string, TableMergeStats>> = {};
     const core = this.repos.core;
     const localCore = (await core.dumpTables(Object.keys(b.core.tables))) as Record<string, Rows>;
-    const mc = mergeTables(localCore, b.core.tables);
+    // ADR-0059: a backup written before the one-app-language change carries the old gloss-language list
+    const incomingCore = b.core.tables.profiles ? { ...b.core.tables, profiles: b.core.tables.profiles.map((p) => migrateAppLanguage(p as { uiLang?: string; supportLangs?: string[] }) as Record<string, unknown>) } : b.core.tables;
+    const mc = mergeTables(localCore, incomingCore);
     await core.loadTables(mc.tables);
     stats.core = mc.stats;
 

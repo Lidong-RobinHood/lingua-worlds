@@ -4,7 +4,7 @@
 // content/corner/corner.json. The full shape and cross-checks (lengths, levels, links, quotes, urls) run in the pack's
 // corner.test.ts (`@lw/core/corner-schema`) and in `pnpm check:packs <pack>`.
 // Nothing third-party is copied: works are named and described in our own words, phrases are our own sentences, and
-// every link was verified by hand (content/corner/PROVENANCE.md). Exit 1 on any blocker (nothing written).
+// every link was verified by hand and says what it opens (`linkKind`; content/corner/PROVENANCE.md). Exit 1 on any blocker (nothing written).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
@@ -43,6 +43,7 @@ export const cornerSourceSchema = z
           why: gloss,
           phrases: z.array(tuple).min(3).max(5),
           url: z.string().min(1),
+          linkKind: z.enum(['trailer', 'official', 'wikipedia', 'channel']),
           checked: z.string(),
           tipId: z.string().min(1).optional(),
         })
@@ -103,6 +104,7 @@ const corner = {
     why: m.why,
     phrases: m.phrases.map((t) => ({ text: t[0], gloss: g(t) })),
     url: m.url,
+    linkKind: m.linkKind,
     checked: m.checked,
     ...(m.tipId ? { tipId: m.tipId } : {}),
     factCheck: 'not-rechecked' as const,

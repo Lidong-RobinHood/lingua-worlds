@@ -63,7 +63,7 @@ test('Library corner (ES): article reader, media card, Open only on tap, fetch w
   await expect(body).toBeVisible();
   await expect(body).toHaveClass(/reader-text--paras/);
   await expect(page.getByTestId('reader-title')).toHaveAttribute('lang', 'es-ES');
-  await expect(page.getByText('AI-drafted, not yet reviewed')).toBeVisible();
+  await expect(page.getByText(/^Written by AI · not yet checked/).first()).toBeVisible();
   expect(await page.getByTestId('reader-sentence').count()).toBeGreaterThan(4);
   await body.locator('button.seg').first().click();
   await expect(page.getByTestId('word-sheet')).toBeVisible();
@@ -81,6 +81,8 @@ test('Library corner (ES): article reader, media card, Open only on tap, fetch w
   const card = page.getByTestId('corner-media').first();
   await expect(card).toBeVisible();
   await expect(card.getByTestId('corner-media-open')).toBeVisible();
+  // the button says what the link opens (ADR-0058 decision 1): a YouTube card opens the channel
+  await expect(card.getByTestId('corner-media-open')).toContainText('Open the channel');
   await card.getByText('Phrases for this one').click();
   expect(await card.locator('.corner-phrase-list li').count()).toBeGreaterThanOrEqual(3);
   await axeBoth(page, 'corner youtube');
@@ -99,5 +101,11 @@ test('Library corner (ES): article reader, media card, Open only on tap, fetch w
   // the film & series tab
   await page.getByTestId('corner-tab-film').click();
   await expect(page.getByTestId('corner-media').first()).toBeVisible();
+  // films and series link to the official trailer or site where one was verified, else "Read more" (Wikipedia)
+  const kinds = await page.getByTestId('corner-media-open').evaluateAll((els) => els.map((e) => [e.getAttribute('data-link-kind') ?? '', e.textContent?.replace('↗', '').trim() ?? '']));
+  const label: Record<string, string> = { trailer: 'Watch the trailer', official: 'Official site', wikipedia: 'Read more' };
+  expect(kinds.length).toBeGreaterThan(0);
+  for (const [k, text] of kinds) expect(text).toBe(label[k!]);
+  expect(kinds.some(([k]) => k === 'trailer')).toBe(true);
   expect(foreign).toEqual([]);
 });

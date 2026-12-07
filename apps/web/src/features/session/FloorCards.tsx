@@ -6,6 +6,7 @@ import { AccentBar } from '../../ui/components/AccentBar';
 import { ListenButtons } from '../../ui/components/Kit';
 import type { PackEntry } from '../../state/services';
 import { TapText } from './TapText';
+import './tasks.css';
 
 /** Enter advances: the main button takes the focus without scrolling the card away. */
 const focusQuietly = (el: HTMLButtonElement | null) => el?.focus({ preventScroll: true });
@@ -87,6 +88,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
     return (
       <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>
         <span className="badge">{t('floor.scene')}</span>
+        <p className="task-help">{t('floor.sceneHelp')}</p>
         <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} after={extra || sayIt ? <>{extra}{sayIt}</> : undefined} />
         {cont}
       </div>
@@ -95,7 +97,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
     return (
       <div className="stack" data-testid="floor-natural">
         <span className="badge">{t('floor.natural')}</span>
-        {item.items[0]?.situation && <p className="muted">{t('session.situation', { s: item.items[0].situation })}</p>}
+        <p className="task-help">{t('floor.naturalHelp')}</p>
         <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} after={sayIt} />
         {cont}
       </div>
@@ -104,6 +106,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
     return (
       <div className="stack" data-testid="floor-culture">
         <span className="badge">{t('floor.culture')}</span>
+        <p className="task-help">{t('floor.cultureHelp')}</p>
         <Listenable pack={pack} {...e} clips={clips} items={[item.item]} textFirst support={support} />
         {item.item.note && <p className="muted">{item.item.note}</p>}
         {extra}
@@ -140,6 +143,7 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; p
   return (
     <div className="stack" data-testid="floor-echo" data-text={text}>
       <span className="badge">{t('floor.echo')}</span>
+      <p className="task-help">{t('floor.echoHelp')}</p>
       <p className="tl" lang={pack.manifest.bcp47}>
         {pack.text.typography.display(text)}
       </p>

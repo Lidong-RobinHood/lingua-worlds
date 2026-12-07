@@ -120,10 +120,10 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Cas
       const answer = await correctAnswer(page, 'es');
       const folded = answer.normalize('NFD').replace(/\p{M}/gu, '');
       await typeAnswer(page, folded === answer ? answer : folded);
-      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
       if (folded !== answer) {
-        await expect(page.getByText('Casi', { exact: true })).toBeVisible();
+        await expect(page.getByText('Casi · Not quite', { exact: true })).toBeVisible();
         await expect(page.getByTestId('partial')).toHaveText('Counted as right. Mind the accents.');
         await axe(page);
         sawPartial = true;
@@ -210,7 +210,7 @@ test('E17: sound off → 2 min transit-screen starts with TL text (text-fallback
   expect(sessions.map((x) => x.floor!.voiceFirst).sort()).toEqual(['audio', 'text-fallback']);
 });
 
-test('E20: ja + fr seed only, sound on and off, 2/5 min → complete floor reports; every floor screen shows "AI-drafted, unreviewed"', async ({ page }) => {
+test('E20: ja + fr seed only, sound on and off, 2/5 min → complete floor reports; every floor screen shows "Written by AI · not yet checked"', async ({ page }) => {
   await onboard(page, OWNER);
   const combos = [['ja', '2 min', 'off'], ['fr', '2 min', 'on'], ['fr', '5 min', 'off']] as const;
   for (const [lang, minutes, sound] of combos) {
@@ -222,7 +222,7 @@ test('E20: ja + fr seed only, sound on and off, 2/5 min → complete floor repor
     const r = await runSession(page, lang, {
       onFloor: async () => {
         floorScreens++;
-        await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+        await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
       },
     });
     expect(r.floor).toEqual(expect.arrayContaining(['opener', 'natural', 'culture']));

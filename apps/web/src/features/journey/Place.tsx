@@ -3,6 +3,7 @@
 // button starts the visit: the normal mixed session (ALGORITHMS §9) with this place as its scene. The session ends on
 // the stamp moment. Nothing is locked, nothing is counted here; an address the pack does not know goes back home.
 import { useEffect, useState } from 'react';
+import { helpLangs } from '@lw/core';
 import type { JourneyText, PickerContext, StampRow } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -19,7 +20,7 @@ const SKILLS = ['listen', 'speak', 'read', 'write'] as const;
 
 export default function Place({ lang, placeId, query }: { lang: string; placeId: string; query: Record<string, string> }) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { t } = useI18n();
   const { tj, journey, ready, lang: journeyLang } = useJourney();
   const nav = useNav();
   const { profile, langs } = useProfile();
@@ -40,7 +41,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
   useEffect(() => {
     if (!profile || !pl) return;
     let live = true;
-    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, context: context as PickerContext }).then((p) => live && setPlan({ steps: p.steps.length, min: p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0 }));
+    void s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: helpLangs(profile), context: context as PickerContext }).then((p) => live && setPlan({ steps: p.steps.length, min: p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0 }));
     void s.journey.stamps(profile.id, lang).then((x) => live && setStamps(x.stamps));
     return () => {
       live = false;
@@ -49,7 +50,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
 
   if (!settled || !place || !journey || !profile || !entry) return <Skeleton label={t('common.loading')} />;
   const tl = entry.pack.manifest.bcp47;
-  const g = (x: JourneyText) => glossOf(x, [uiLang, ...profile.supportLangs]);
+  const g = (x: JourneyText) => glossOf(x, helpLangs(profile));
   const guide = journey.guide;
   // at the place she says the short "shall we?" line; the invitation that names the place was on the Journal
   const line = guide.greetings.find((x) => !x.placeId) ?? guide.greetings[0];

@@ -2,7 +2,7 @@
 // Exported, not mounted anywhere yet (the shell decides where it goes). Generic: everything comes from the pack.
 import './corner-kiosk.css';
 import { useEffect, useState } from 'react';
-import { kioskPick, pickText, type KioskPick } from '@lw/core';
+import { helpLangs, kioskPick, pickText, type KioskPick } from '@lw/core';
 import { useI18n } from '../../../state/i18n';
 import { useProfile } from '../../../state/profile';
 import { useNav } from '../../../state/router';
@@ -53,7 +53,7 @@ export function CornerKiosk({ lang, dayKey, learnerLevel, className }: CornerKio
   if (!entry || !pick) return null;
   const tl = entry.pack.manifest.bcp47;
   const show = (x: string) => entry.pack.text.typography.display(x);
-  const order = [uiLang, ...(profile?.supportLangs ?? [])];
+  const order = profile ? helpLangs(profile) : [uiLang]; // ADR-0059: the app language only
   const isArticle = pick.kind === 'article';
   const title = isArticle ? pick.article.title.text : pick.card.title.original;
   const sub = isArticle ? pickText(pick.article.title.gloss, order) : pickText(pick.card.description, order);

@@ -65,6 +65,9 @@ html[data-shell='journey'] {
 }
 :root[data-shell='journey'] :is(h1, h2, h3) { letter-spacing: 0; }
 :root[data-shell='journey'] .btn-primary { border-color: var(--c-primary); }
+/* a button's fill never fades: its text colour changes at once (day/night switch, a state change), so a fading fill
+   would pass through low-contrast mixes (measured 4.02:1 on a secondary button in the night palette) */
+:root[data-shell='journey'] .btn { transition: transform var(--d-instant) var(--ease-spring); }
 :root[data-shell='journey'] .btn-wide.btn-primary { font: 800 1.1875rem/1.15 var(--font-display); font-stretch: condensed; letter-spacing: 0.04em; text-transform: uppercase; }
 :root[data-shell='journey'] :is(.pill, .seg-opt, .choice, .lang-chip)[aria-pressed='true'], :root[data-shell='journey'] .choice[aria-checked='true'] { box-shadow: none; }
 :root[data-shell='journey'] :is(input[type='text'], input[type='search'], input[type='password'], input[type='number'], input[type='email'], input[type='url'], textarea, select) { border-width: 2px; }

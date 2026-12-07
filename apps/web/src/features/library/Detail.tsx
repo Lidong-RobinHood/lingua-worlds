@@ -1,9 +1,8 @@
 // UI_SPEC §3.17a Library detail pages: a grammar point or a word with the learner's real status in honest words,
 // practice sentences (never held-out ones), links to related entries and one primary action.
 import { useEffect, useState } from 'react';
-import { libraryLevelOf, statusOf, usedIn } from '@lw/core';
+import { libraryLevelOf, statusOf, usedIn, helpLangs } from '@lw/core';
 import type { ContentContextRow, LibraryGrammar, LibraryStatus, LibraryWord, PackLibrary, UnitMasteryState } from '@lw/core';
-import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices, type PackEntry } from '../../state/services';
@@ -234,7 +233,6 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
 export function WordDetail({ entry, lib, statuses, order, id }: DetailProps & { id: string }) {
   const s = useServices();
   const tLib = useTLib();
-  const { lang: uiLang } = useI18n();
   const { profile } = useProfile();
   const w: LibraryWord | undefined = lib.words.find((x) => x.id === id);
   const lang = entry.pack.manifest.lang;
@@ -247,7 +245,7 @@ export function WordDetail({ entry, lib, statuses, order, id }: DetailProps & { 
   const gl = pickGloss(w.gloss, order);
   const level = libraryLevelOf(w.d, lib.levels);
   const band = lib.bands.find((b) => b.id === w.band);
-  const mine = [uiLang, ...(profile?.supportLangs ?? [])];
+  const mine = helpLangs(profile);
   const falseFriend = (w.falseFriendFor ?? []).some((l) => mine.includes(l));
   const capture = async () => {
     if (!profile) return;

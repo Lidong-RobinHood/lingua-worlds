@@ -21,7 +21,7 @@ async function answerAll(page: Page, testId: string, done: string): Promise<numb
     if (await page.getByTestId(done).isVisible()) break;
     const ctx = await page.getByTestId(testId).getAttribute('data-context');
     await page.getByLabel('Your answer').fill(await correctAnswer(page, LANG, testId));
-    await page.getByRole('button', { name: 'Check · sure' }).click();
+    await page.getByRole('button', { name: 'Check', exact: true }).click();
     n++;
     await page.waitForFunction(
       ([id, c, d]) => document.querySelector(`[data-testid="${id}"]`)?.getAttribute('data-context') !== c || !!document.querySelector(`[data-testid="${d}"]`),

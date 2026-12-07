@@ -44,8 +44,8 @@ for (const w of WORLDS) {
     await toFirstRecall(page);
     await page.screenshot({ path: out(`${w.id}-lesson`) });
     // a wrong answer → the amber "not quite" sheet
-    await typeAnswer(page, w.wrong); // word pieces open first on new items (ADR-0047): switch to typing
-    await page.getByRole('button', { name: 'Check · not sure' }).click();
+    await typeAnswer(page, w.wrong); // typed input (ADR-0059: cards start blank)
+    await page.getByRole('button', { name: "Check — I'm not sure" }).click();
     await page.getByTestId('feedback').waitFor();
     await page.screenshot({ path: out(`${w.id}-lesson-feedback`) });
     await page.getByRole('button', { name: 'Next' }).click();

@@ -84,7 +84,7 @@ test('ES: the lesson inside the window frame is axe-clean in day and night (scen
   await toFirstRecall(page);
   await bothModes(page, 'es-lesson-recall');
   await typeAnswer(page, 'zzz');
-  await page.getByRole('button', { name: 'Check · not sure' }).click();
+  await page.getByRole('button', { name: "Check — I'm not sure" }).click();
   const fb = page.getByTestId('feedback');
   await fb.waitFor();
   await expect(fb).toHaveAttribute('data-tone', 'retry');

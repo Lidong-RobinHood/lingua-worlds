@@ -126,7 +126,7 @@ test('es lesson: no word can be looked up while an answer is pending; after the 
   await expect(recall.locator('rt')).toHaveCount(0);
 
   await typeAnswer(page, await correctAnswer(page, LANG));
-  await page.getByRole('button', { name: 'Check · sure' }).click();
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
   const fb = page.getByTestId('feedback');
   await fb.waitFor();
   const events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string; hintsUsed?: number; ts: number }[];

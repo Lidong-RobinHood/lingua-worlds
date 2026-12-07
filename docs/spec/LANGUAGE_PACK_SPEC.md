@@ -386,6 +386,13 @@ interface PackHook { id: string; unitId: string; kind: 'mnemonic' | 'media' | 'c
 - **Copyright boundary (binding, pipeline blockers):** works, people and media are named and described in our own words; nothing longer than a short title is quoted (`long-quote`: more than 6 words or 14 CJK characters inside quotation marks, unless the hook records a public-domain basis in `pd`); no links (`link`); no dialogue, lyrics, images, logos or audio. Facts from general knowledge carry `factCheck: 'not-rechecked'` and the UI says so. All content ships "AI-drafted, unreviewed" with `content/hooks/PROVENANCE.md` (own content, PRIVACY_AND_LICENSES §5.3).
 - Authoring: `tools/content-pipeline/generated/<pack>/hooks.json` → `pnpm content:hooks <pack>` (schema, QC, assembly). `pnpm check:packs <id>` checks shipped hooks and themes in both tiers.
 
+### 3.17f Task cues (optional capability `cues`; ADR-0059)
+```ts
+cues?: { load(): Promise<PackTaskCues> };   // content/seed/cues.json, loaded on demand
+interface PackTaskCues { kind: 'means' | 'shows'; items: Record<unitId, { p: string /* pattern, TL */; m: Record<lang, string> /* plain meaning */ }> }
+```
+Plain words a session card uses to say what to do, in the app language only: the fill-the-gap "Show the pattern" hint ("Use the pattern 〜に限って — 'just when (unluckily)'") and the notice instruction ("Tap the words that mean …"; `kind: 'shows'` → "Tap the words that show: …" for points described by their form, e.g. fr/es grammar). Every seed grammar unit gets a pattern and a meaning in every support language; AI-drafted, own words, unreviewed (the file says so). Missing → the unit gloss with bracket notes and placeholders removed (core `plainGloss`). Not evidence; the pattern hint counts as a hint (ALGORITHMS §3.3). `pnpm check:packs <id>` checks it in both tiers.
+
 ### 3.17d Journey: rail, guide and places (optional capability `journey`; ADR-0056, look accepted 7 Dec 2026, rest Proposed)
 ```ts
 journey?: { load(): Promise<PackJourney> };   // content/journey/journey.json, loaded on demand
@@ -419,11 +426,11 @@ interface CornerArticle { id: string /* <lang>.corner.a.<slug> */; level: string
 interface CornerMediaCard { id: string /* <lang>.corner.m.<slug> */; kind: 'youtube' | 'film' | 'series' | 'anime';
   title: { original: string; romanised?: string; translated?: Record<string, string> }; creator: string; level: string;
   description: Record<string, string>; why: Record<string, string>; phrases: { text: string; gloss: Record<string, string> }[];
-  url: string /* https only */; checked: string /* YYYY-MM-DD */; tipId?: string /* ADR-0053 media tip */;
+  url: string /* https only */; linkKind?: 'trailer' | 'official' | 'wikipedia' | 'channel' /* what url opens (ADR-0058 decision 1) */; checked: string /* YYYY-MM-DD */; tipId?: string /* ADR-0053 media tip */;
   factCheck: 'not-rechecked' | 'checked'; review: 'unreviewed' | 'approved' }
 ```
 - **Articles**: our own timeless easy-news-style texts (no publisher text, nothing tied to a date or current event), 2–6 paragraphs; length `CORNER.articleWords` (80–180 words) for scripts with spaces or `CORNER.articleChars` (200–400 characters without punctuation) for scripts without; 3–8 notes that occur in the text; 1–3 open questions with a possible answer (never multiple choice, never graded). At least 6 articles across at least 2 levels.
-- **Media cards**: at least 6; a learner channel, film, series or anime named and described in our own words; 3–5 phrases that are our own sentences on the card's theme; one https link (official channel, or the work's reference page in the target language; no shop, stream, tracking or affiliate links), verified on the `checked` date; `tipId` when the card extends an ADR-0053 media tip.
+- **Media cards**: at least 6; a learner channel, film, series or anime named and described in our own words; 3–5 phrases that are our own sentences on the card's theme; one https link — a YouTube card its official channel; a film, series or anime the official trailer on the official channel of the studio, distributor or broadcaster (target language where available), else the work's official page, else its Wikipedia article in the target language (ADR-0058 decision 1, owner 7 Dec 2026); never a shop, stream, affiliate, piracy, fan-upload or aggregator page, no tracking parameters — with `linkKind` saying which, verified on the `checked` date; `tipId` when the card extends an ADR-0053 media tip.
 - **Copyright boundary**: as §3.17c (no quotes over 6 words / 14 CJK characters, no links inside any text, no dialogue, lyrics, subtitles, images, logos or thumbnails).
 - **Never evidence**: nothing in the corner feeds FSRS, ratings or mastery. Links open only on the learner's tap (`ExternalLinks` port).
 - Checks: Zod schema and cross-checks in core (`@lw/core/corner-schema`: ids, every support language, pack levels, lengths, links, quotes, urls, dates, tips) in each pack's `corner.test.ts`; `pnpm check:packs <id>` (both tiers) checks counts, ids, glosses, phrases, urls, labels and `content/corner/PROVENANCE.md`.

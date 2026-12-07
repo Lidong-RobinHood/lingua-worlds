@@ -8,17 +8,7 @@ export interface OnboardingInput {
   now: number;
   uiLang: string;
   repertoire: KnownLanguage[];
-  supportLangs: string[];
   packs: { manifest: PackManifestLite; role: PackRole; selfRatedLevel?: string }[];
-}
-
-/** Support languages: the learner's languages that every chosen pack can explain in, strongest first. */
-export function defaultSupportLangs(repertoire: KnownLanguage[], packSupport: string[][], uiLang: string): string[] {
-  const rank = (k: KnownLanguage) => (k.level === 'native' ? 0 : 7 - ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].indexOf(k.level));
-  const ok = (l: string) => packSupport.every((s) => s.includes(l));
-  const out = [...repertoire].sort((a, b) => rank(a) - rank(b)).map((k) => k.lang).filter(ok);
-  if (out.length === 0 && ok(uiLang)) out.push(uiLang);
-  return [...new Set(out)];
 }
 
 export function newProfile(input: OnboardingInput): { profile: ProfileRow; langs: ProfileLangRow[] } {
@@ -26,7 +16,6 @@ export function newProfile(input: OnboardingInput): { profile: ProfileRow; langs
     id: input.id,
     displayName: '',
     repertoire: { languages: input.repertoire },
-    supportLangs: input.supportLangs,
     uiLang: input.uiLang,
     goals: [],
     contexts: ['transit-screen', 'home'],

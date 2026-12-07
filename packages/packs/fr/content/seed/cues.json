@@ -1,0 +1,407 @@
+{
+ "about": "ADR-0059 task cues: per grammar unit a short pattern in the target language and a plain meaning per app language, for the \"Show the pattern\" hint and the notice instruction. AI-drafted (Claude, 7 Dec 2026), own words, unreviewed.",
+ "verification": "ai-drafted",
+ "kind": "shows",
+ "items": {
+  "fr.gram.PR01": {
+   "p": "je le vois · je lui parle",
+   "m": {
+    "en": "a pronoun for “him, her, them” (direct or indirect)",
+    "de": "ein Pronomen für „ihn, sie, ihm, ihnen“",
+    "zh": "代替“他、她、他们”的代词（直接或间接宾语）"
+   }
+  },
+  "fr.gram.RL01": {
+   "p": "qui / que / où",
+   "m": {
+    "en": "“who”, “that” or “where” joining two ideas",
+    "de": "„der/die/das“ oder „wo“ als Verbindung",
+    "zh": "连接两个句子的“谁、那个、哪里”"
+   }
+  },
+  "fr.gram.PR02": {
+   "p": "je veux le faire",
+   "m": {
+    "en": "a pronoun placed before the infinitive",
+    "de": "ein Pronomen vor dem Infinitiv",
+    "zh": "放在不定式前面的代词"
+   }
+  },
+  "fr.gram.PR03": {
+   "p": "y",
+   "m": {
+    "en": "“y” = there / about it",
+    "de": "„y“ = dort / daran",
+    "zh": "y＝那里／对此"
+   }
+  },
+  "fr.gram.SJ01": {
+   "p": "que je parte, que tu attendes",
+   "m": {
+    "en": "a regular subjunctive verb form",
+    "de": "eine regelmäßige Subjonctif-Form",
+    "zh": "规则的虚拟式动词"
+   }
+  },
+  "fr.gram.PR04": {
+   "p": "en",
+   "m": {
+    "en": "“en” = some / of it",
+    "de": "„en“ = davon / welche",
+    "zh": "en＝一些／其中"
+   }
+  },
+  "fr.gram.SJ02": {
+   "p": "que ce soit, qu'il fasse",
+   "m": {
+    "en": "an irregular subjunctive verb form",
+    "de": "eine unregelmäßige Subjonctif-Form",
+    "zh": "不规则的虚拟式动词"
+   }
+  },
+  "fr.gram.PR05": {
+   "p": "me/te/se · le/la/les · lui/leur",
+   "m": {
+    "en": "two pronouns in the right order",
+    "de": "zwei Pronomen in der richtigen Reihenfolge",
+    "zh": "按正确顺序排列的两个代词"
+   }
+  },
+  "fr.gram.PR06": {
+   "p": "verbe-le-moi",
+   "m": {
+    "en": "a command with pronouns after the verb",
+    "de": "ein Befehl mit Pronomen nach dem Verb",
+    "zh": "动词后带代词的命令句"
+   }
+  },
+  "fr.gram.SJ03": {
+   "p": "il faut que tu viennes",
+   "m": {
+    "en": "the subjunctive after “want” or “must”",
+    "de": "Subjonctif nach „wollen“ oder „müssen“",
+    "zh": "在“想要、必须”后用虚拟式"
+   }
+  },
+  "fr.gram.SJ04": {
+   "p": "content que tu sois là",
+   "m": {
+    "en": "the subjunctive after a feeling",
+    "de": "Subjonctif nach einem Gefühl",
+    "zh": "在表达情感后用虚拟式"
+   }
+  },
+  "fr.gram.SJ07": {
+   "p": "pour que tu viennes · bien que ce soit",
+   "m": {
+    "en": "a link word that needs the subjunctive",
+    "de": "ein Bindewort mit Subjonctif",
+    "zh": "要求虚拟式的连词"
+   }
+  },
+  "fr.gram.SJ09": {
+   "p": "avant de partir",
+   "m": {
+    "en": "an infinitive instead of “que” (same person)",
+    "de": "ein Infinitiv statt „que“ (gleiche Person)",
+    "zh": "同一主语时用不定式代替 que"
+   }
+  },
+  "fr.gram.PR07": {
+   "p": "ne le fais pas",
+   "m": {
+    "en": "a “don't” command with a pronoun",
+    "de": "ein verneinter Befehl mit Pronomen",
+    "zh": "带代词的否定命令句"
+   }
+  },
+  "fr.gram.AJ01": {
+   "p": "nouveau / nouvel / nouvelle",
+   "m": {
+    "en": "an adjective that matches its noun",
+    "de": "ein Adjektiv, das zum Nomen passt",
+    "zh": "与名词一致的形容词"
+   }
+  },
+  "fr.gram.AR01": {
+   "p": "du / de la / des",
+   "m": {
+    "en": "“some” (an amount of something)",
+    "de": "„etwas“ (eine Menge von etwas)",
+    "zh": "表示“一些”的部分冠词"
+   }
+  },
+  "fr.gram.PT03": {
+   "p": "je faisais, il faisait",
+   "m": {
+    "en": "what used to happen or how things were",
+    "de": "was früher üblich war oder wie es war",
+    "zh": "过去的习惯或背景描述"
+   }
+  },
+  "fr.gram.FU01": {
+   "p": "je serai, j'aurai, j'irai",
+   "m": {
+    "en": "the future tense",
+    "de": "die Zukunftsform",
+    "zh": "将来时"
+   }
+  },
+  "fr.gram.MD01": {
+   "p": "je peux venir, je dois partir",
+   "m": {
+    "en": "can, must or want + a verb",
+    "de": "können, müssen oder wollen + Verb",
+    "zh": "能、必须、想要＋动词"
+   }
+  },
+  "fr.gram.NG01": {
+   "p": "je n'ai rien vu",
+   "m": {
+    "en": "a negation around the verb",
+    "de": "eine Verneinung um das Verb",
+    "zh": "围绕动词的否定"
+   }
+  },
+  "fr.gram.PT01": {
+   "p": "je suis allé(e)",
+   "m": {
+    "en": "the past with “être”",
+    "de": "die Vergangenheit mit „être“",
+    "zh": "用 être 构成的过去时"
+   }
+  },
+  "fr.gram.PV01": {
+   "p": "à / en / au / aux",
+   "m": {
+    "en": "“in” or “to” with a city or country",
+    "de": "„in“ oder „nach“ bei Stadt oder Land",
+    "zh": "城市或国家前的“在、去”"
+   }
+  },
+  "fr.gram.CD01": {
+   "p": "je voudrais, j'aimerais",
+   "m": {
+    "en": "“would” (conditional)",
+    "de": "„würde“ (Konditional)",
+    "zh": "“会、想要”（条件式）"
+   }
+  },
+  "fr.gram.PT09": {
+   "p": "je viens de manger · je vais manger",
+   "m": {
+    "en": "“just did” or “going to”",
+    "de": "„gerade getan“ oder „gleich tun“",
+    "zh": "“刚刚做了”或“将要做”"
+   }
+  },
+  "fr.gram.AR02": {
+   "p": "beaucoup de / pas de",
+   "m": {
+    "en": "“de” after an amount or “not”",
+    "de": "„de“ nach Mengen oder „nicht“",
+    "zh": "数量词或否定后的 de"
+   }
+  },
+  "fr.gram.CN01": {
+   "p": "parce que / puisque / car / comme",
+   "m": {
+    "en": "a word that gives the reason",
+    "de": "ein Wort für den Grund",
+    "zh": "表示原因的词"
+   }
+  },
+  "fr.gram.SJ08": {
+   "p": "pendant que tu prépares",
+   "m": {
+    "en": "a normal verb after “because” or “while”",
+    "de": "ein normales Verb nach „weil“ oder „während“",
+    "zh": "“因为、当……时”后用直陈式"
+   }
+  },
+  "fr.gram.DR01": {
+   "p": "il a dit qu'il viendrait",
+   "m": {
+    "en": "what someone said (reported)",
+    "de": "was jemand gesagt hat (indirekt)",
+    "zh": "转述别人说的话"
+   }
+  },
+  "fr.gram.MR01": {
+   "p": "c'est … qui / que",
+   "m": {
+    "en": "“it is … who/that” (stress)",
+    "de": "„es ist …, der/den“ (Betonung)",
+    "zh": "强调句“正是……”"
+   }
+  },
+  "fr.gram.PR09": {
+   "p": "moi / toi / lui / eux",
+   "m": {
+    "en": "a stressed pronoun (me, you, him…)",
+    "de": "ein betontes Pronomen (ich, du, er …)",
+    "zh": "重读人称代词（我、你、他……）"
+   }
+  },
+  "fr.gram.NG02": {
+   "p": "pas de temps",
+   "m": {
+    "en": "“no / none of” after “not”",
+    "de": "„kein“ nach Verneinung",
+    "zh": "否定后的 de（没有）"
+   }
+  },
+  "fr.gram.OR01": {
+   "p": "-é / -er / -ez / -ait",
+   "m": {
+    "en": "the right spelling of a verb ending",
+    "de": "die richtige Schreibung der Verbendung",
+    "zh": "动词词尾的正确拼写"
+   }
+  },
+  "fr.gram.PP01": {
+   "p": "la lettre que j'ai écrite",
+   "m": {
+    "en": "a past form that matches an earlier object",
+    "de": "eine Vergangenheitsform, die zum Objekt davor passt",
+    "zh": "与前置宾语一致的过去分词"
+   }
+  },
+  "fr.gram.PT02": {
+   "p": "elles sont arrivées",
+   "m": {
+    "en": "a past form that matches the subject",
+    "de": "eine Vergangenheitsform, die zum Subjekt passt",
+    "zh": "与主语一致的过去分词"
+   }
+  },
+  "fr.gram.PV02": {
+   "p": "penser à · penser de",
+   "m": {
+    "en": "the right small word after “think” or “talk”",
+    "de": "das richtige Wörtchen nach „denken“ oder „sprechen“",
+    "zh": "“想、谈”后面正确的介词"
+   }
+  },
+  "fr.gram.RL02": {
+   "p": "dont",
+   "m": {
+    "en": "“of which / about which”",
+    "de": "„dessen / von dem“",
+    "zh": "dont＝“关于……的”"
+   }
+  },
+  "fr.gram.RG01": {
+   "p": "j'ai pas",
+   "m": {
+    "en": "casual “not” without “ne”",
+    "de": "lockeres „nicht“ ohne „ne“",
+    "zh": "口语中省略 ne 的否定"
+   }
+  },
+  "fr.gram.SX01": {
+   "p": "je sais que tu viens",
+   "m": {
+    "en": "normal word order after “that”",
+    "de": "normale Wortstellung nach „dass“",
+    "zh": "从句中的正常语序"
+   }
+  },
+  "fr.gram.AR03": {
+   "p": "j'aime la musique",
+   "m": {
+    "en": "“the” with a general idea",
+    "de": "„der/die/das“ bei etwas Allgemeinem",
+    "zh": "泛指概念前的定冠词"
+   }
+  },
+  "fr.gram.CD03": {
+   "p": "si tu viens, on ira",
+   "m": {
+    "en": "“if …, then … will”",
+    "de": "„wenn …, dann wird …“",
+    "zh": "“如果……就会……”"
+   }
+  },
+  "fr.gram.GR05": {
+   "p": "avant de partir · pour voir",
+   "m": {
+    "en": "“before / without / to” + a verb",
+    "de": "„bevor / ohne / um zu“ + Verb",
+    "zh": "“在……之前／不……／为了”＋动词"
+   }
+  },
+  "fr.gram.OR02": {
+   "p": "a / à · ont / on · c'est / s'est",
+   "m": {
+    "en": "the right spelling of a word that sounds the same",
+    "de": "die richtige Schreibung gleich klingender Wörter",
+    "zh": "同音词的正确拼写"
+   }
+  },
+  "fr.gram.PP02": {
+   "p": "elles se sont rencontrées",
+   "m": {
+    "en": "a reflexive verb in the past",
+    "de": "ein rückbezügliches Verb in der Vergangenheit",
+    "zh": "过去时中的代词式动词"
+   }
+  },
+  "fr.gram.PT04": {
+   "p": "je préparais quand il est arrivé",
+   "m": {
+    "en": "an event or the background in a story",
+    "de": "ein Ereignis oder der Hintergrund einer Geschichte",
+    "zh": "故事中的事件或背景"
+   }
+  },
+  "fr.gram.AJ02": {
+   "p": "mon ancien patron",
+   "m": {
+    "en": "an adjective whose place changes the meaning",
+    "de": "ein Adjektiv, dessen Stellung die Bedeutung ändert",
+    "zh": "位置改变意思的形容词"
+   }
+  },
+  "fr.gram.CD02": {
+   "p": "je voudrais / pourriez-vous",
+   "m": {
+    "en": "a polite request",
+    "de": "eine höfliche Bitte",
+    "zh": "礼貌的请求"
+   }
+  },
+  "fr.gram.CD04": {
+   "p": "si j'avais le temps, je viendrais",
+   "m": {
+    "en": "“if …, then … would”",
+    "de": "„wenn …, dann würde …“",
+    "zh": "“要是……就会……”（假设）"
+   }
+  },
+  "fr.gram.GR01": {
+   "p": "en regardant",
+   "m": {
+    "en": "“while / by doing”",
+    "de": "„während / indem“",
+    "zh": "“一边……／通过……”"
+   }
+  },
+  "fr.gram.MD02": {
+   "p": "il faut partir · il vaut mieux attendre",
+   "m": {
+    "en": "“must”, “better” or “need”",
+    "de": "„muss“, „besser“ oder „brauchen“",
+    "zh": "“必须、最好、需要”"
+   }
+  },
+  "fr.gram.PS01": {
+   "p": "a été installé par",
+   "m": {
+    "en": "the passive (“is done by”)",
+    "de": "das Passiv („wird gemacht von“)",
+    "zh": "被动语态（“被……”）"
+   }
+  }
+ }
+}

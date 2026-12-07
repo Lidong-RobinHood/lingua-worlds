@@ -68,9 +68,13 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   const [contentReady, setContentReady] = useState(false);
   useEffect(() => {
     // follow the stored profile when it loads or changes
+    // ADR-0059: the profile's app language is the one source; the device preference (read before the database
+    // opens, to avoid a flash of the wrong language) follows it, e.g. after the v2 migration changed it
     const stored = profile.profile?.uiLang;
-    if (stored) setUiLang(stored);
-  }, [profile.profile?.uiLang]);
+    if (!stored) return;
+    setUiLang(stored);
+    s.services.savePref('uiLang', stored);
+  }, [profile.profile?.uiLang, s.services]);
   // a UI language other than the preloaded one (e.g. the stored profile's) loads its catalog, then re-renders
   const [, setCatalogTick] = useState(0);
   useEffect(() => {

@@ -26,8 +26,18 @@ questions:
    paragraphs of glossed sentences (with clips where rendered), 3–8 notes that occur in the text, 1–3 open questions
    with a possible answer, `provenance: 'ai-drafted'`, `factCheck`, `review`. Media cards: id, kind
    (youtube | film | series | anime), title (original, optional romanised / translated), creator, level range,
-   description and "why" in every support language, 3–5 own phrases, one https url, the date it was checked, and an
-   optional `tipId` pointing at the ADR-0053 media tip it extends. Zod schema and cross-checks in core
+   description and "why" in every support language, 3–5 own phrases, one https url with its `linkKind`, the date it was
+   checked, and an optional `tipId` pointing at the ADR-0053 media tip it extends.
+   **Media links (owner decision 7 Dec 2026, replacing the Wikipedia default below):** a film, series or anime card links,
+   in this order, to (1) the official trailer on the official YouTube channel of the studio, distributor or broadcaster,
+   ideally in the target language; (2) the official page of the work (studio, distributor or broadcaster); (3) only when
+   neither can be verified, the work's Wikipedia article in the target language. Never a shop, affiliate, piracy, fan
+   upload or aggregator page. YouTube cards link to the official channel. `linkKind` (`trailer` | `official` |
+   `wikipedia` | `channel`) records what the link opens; the button says so ("Watch the trailer" / "Official site" /
+   "Read more" / "Open the channel"; plain "Open" for a card without it). The cross-checks require it to match the link
+   (trailers and channels on youtube.com, every wikipedia.org link marked `wikipedia`, an official page neither), and
+   `pnpm check:packs` requires it on every shipped card. Each card's source of confirmation is recorded in the pack's
+   `content/corner/PROVENANCE.md`. Zod schema and cross-checks in core
    (`@lw/core/corner-schema`), run by each pack's `corner.test.ts` and summarised by `pnpm check:packs`.
 2. **Reading and watching only.** Nothing in the corner writes evidence, ratings, cards or mastery (honest mastery,
    golden rule 6). Questions are open: the learner thinks or says an answer and may reveal a possible one; nothing is
@@ -55,10 +65,11 @@ questions:
    corner. Not mounted in the journey home (the shell decides).
 
 ### Proposed defaults (spec silent; most privacy-preserving / conservative option chosen)
-- **Film, series and anime cards link to the work's Wikipedia article in the target language** (en.wikipedia only where
-  no target-language article was found: *Extr@*), never to a shop, a streaming service or an affiliate page. Reading
-  about the work is TL practice and no commercial link is endorsed. YouTube cards link to the official channel (channel
-  id url where verified, the handle url for one channel).
+- ~~Film, series and anime cards link to the work's Wikipedia article in the target language~~ — **superseded 7 Dec
+  2026 by the owner** ("too generic — use better, suitable pages if they exist"): see decision 1, media links. After the
+  re-check of 7 Dec 2026, 4 of 13 such cards still link to Wikipedia because no official trailer or page could be
+  verified by search (深夜食堂, *Dix pour cent*, *La casa de papel*, *Extr@* — en.wikipedia, no es article). YouTube
+  cards link to the official channel (channel id url where verified, the handle url for one channel).
 - **Links were verified by web search on 7 Dec 2026** (direct page fetches are blocked in the build environment); a card
   whose url could not be confirmed was left out (e.g. 孤独のグルメ, *El Ministerio del Tiempo*). The `checked` date is
   shown on every card.

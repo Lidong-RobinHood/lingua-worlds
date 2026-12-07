@@ -5,7 +5,7 @@
 // mixed session (ALGORITHMS §9); a short day simply has fewer steps. No points, no streaks, nothing "missed" (golden
 // rule 11). A pack without journey data gets the same screen without a place (plain ticket, no window, no passport).
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { EPISODE_MINUTES, deepBudgetOf, parseExplain, todayPlace } from '@lw/core';
+import { EPISODE_MINUTES, deepBudgetOf, helpLangs, parseExplain, todayPlace } from '@lw/core';
 import type { JournalPage, JourneyText, PassportPlace, PickerContext, StampRow } from '@lw/core';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
 import { GOAL_CHOICES, useDailyGoal } from '../../state/goal';
@@ -101,7 +101,7 @@ function JournalHome() {
     const pl = langs.find((l) => l.lang === lang);
     if (!pl) return;
     let live = true;
-    void s.runner.plan({ profileId: profile.id, lang, minutes: prefs.minutes, profile: pl.profile, supportLangs: profile.supportLangs, context: prefs.context as PickerContext }).then((p) => live && setPlan({ steps: p.steps.length, min: p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0, why: p.explanation ?? [] }));
+    void s.runner.plan({ profileId: profile.id, lang, minutes: prefs.minutes, profile: pl.profile, supportLangs: helpLangs(profile), context: prefs.context as PickerContext }).then((p) => live && setPlan({ steps: p.steps.length, min: p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0, why: p.explanation ?? [] }));
     return () => {
       live = false;
     };
@@ -109,7 +109,7 @@ function JournalHome() {
 
   if (!profile || !lang || !entry) return null;
   const manifest = entry.pack.manifest;
-  const readerLangs = [uiLang, ...profile.supportLangs];
+  const readerLangs = helpLangs(profile);
   const g = (x: JourneyText) => glossOf(x, readerLangs);
   const today = journey ? todayPlace(journey.places, book?.stamps ?? [], s.clock.localDayKey(s.clock.now())) : undefined;
   const place = today?.place;

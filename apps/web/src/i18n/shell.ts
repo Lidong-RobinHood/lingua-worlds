@@ -94,5 +94,5 @@ export const shellEn = {
   'toast.langStopped': '{lang} is paused.',
   'reader.more': 'Show more ({n} more)',
   'practice.lead': 'Extra practice, whenever you like.',
-  'about.provenanceLine': '{units} units · AI-drafted, unreviewed: {pct} %',
+  'about.provenanceLine': '{units} units · written by AI, not yet checked: {pct} %',
 } as const;

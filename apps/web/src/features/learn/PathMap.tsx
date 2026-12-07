@@ -4,7 +4,7 @@
 // §8.1 rule 6: single-topic lessons never count for mastery, so the path does not offer them); far nodes offer
 // "Test me out of this" through the existing challenge route (§26.2). Trial packs are not on the path.
 import { useEffect, useMemo, useState } from 'react';
-import { introOf } from '@lw/core';
+import { introOf, helpLangs } from '@lw/core';
 import type { ContentUnitRow, UnitMasteryState } from '@lw/core';
 import { Screen, Sheet, Skeleton } from '../../ui/components/Screen';
 import { Icon } from '../../ui/components/Icon';
@@ -128,7 +128,7 @@ export function PathMap() {
           <p className="muted small">{t(STATE_KEY[open.state])}</p>
           <ul className="card flush plain" aria-label={t('path.inside')}>
             {open.units.map((u) => {
-              const info = introOf(u.row, profile.supportLangs);
+              const info = introOf(u.row, helpLangs(profile));
               return (
                 <li key={u.row.id} className="list-row">
                   <span className="grow">

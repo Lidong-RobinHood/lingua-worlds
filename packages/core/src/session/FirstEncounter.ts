@@ -68,6 +68,29 @@ export function introExample(contexts: readonly ContentContextRow[], unitId: str
   return [...ok].sort((a, b) => Number(!!b.audio) - Number(!!a.audio) || a.text.length - b.text.length || (a.id < b.id ? -1 : 1))[0];
 }
 
+/**
+ * ADR-0059: tap targets of the notice step — the given word/token segments (spaces, the pack's splitter or its
+ * build-time tokens); when there are none (stale tokens), the text cut at the span edges, punctuation and spaces, so
+ * the span is one target and nothing is ever a lone character of a longer word.
+ */
+export function noticeSegments(text: string, span: readonly [number, number], segs: readonly TapSegment[]): readonly TapSegment[] {
+  if (segs.length) return segs;
+  const out: TapSegment[] = [];
+  const push = (from: number, to: number) => {
+    let a = from;
+    for (let i = from; i <= to; i++) {
+      if (i === to || PUNCT.test(text[i]!)) {
+        if (i > a) out.push({ text: text.slice(a, i), start: a, end: i });
+        a = i + 1;
+      }
+    }
+  };
+  push(0, span[0]);
+  if (span[1] > span[0]) out.push({ text: text.slice(span[0], span[1]), start: span[0], end: span[1] });
+  push(span[1], text.length);
+  return out;
+}
+
 export function noticeHit(span: readonly [number, number], seg: Pick<TapSegment, 'start' | 'end'>): boolean {
   return seg.start < span[1] && seg.end > span[0];
 }
@@ -89,6 +112,8 @@ export function evidenceOnlyEvent(i: {
   confidence?: Confidence;
   response?: string;
   rtMs?: number;
+  hintsUsed?: number;
+  taskFormat?: 'pieces';
 }): ReviewEvent {
   const now = i.clock.now();
   return {
@@ -106,7 +131,8 @@ export function evidenceOnlyEvent(i: {
     contextId: i.contextId,
     heldOut: false,
     mode: 'screen',
-    taskFormat: i.kind === 'pretest' ? 'typedShort' : 'choice',
+    taskFormat: i.taskFormat ?? (i.kind === 'pretest' ? 'typedShort' : 'choice'),
+    ...(i.hintsUsed ? { hintsUsed: i.hintsUsed } : {}),
     ...(i.response !== undefined ? { response: { text: i.response } } : {}),
     correct: i.correct,
     ...(i.confidence ? { confidence: i.confidence } : {}),

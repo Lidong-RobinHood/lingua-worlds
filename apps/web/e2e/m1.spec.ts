@@ -44,10 +44,10 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
   await axe(page);
   await page.getByRole('button', { name: 'Continue' }).click();
   // §26.1: new grammar starts with a guess (typed, "I don't know" allowed)
-  await page.getByText('Have a guess').waitFor();
-  await expect(page.getByRole('button', { name: 'Check · sure' })).toBeVisible();
+  await page.getByText('Guess first').waitFor();
+  await expect(page.getByRole('button', { name: 'Check', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: "I don't know" })).toBeVisible();
-  await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+  await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: "I don't know" }).click();
   await page.getByRole('button', { name: 'Got it' }).waitFor();
@@ -118,7 +118,7 @@ test('E15: default settings, mixed use → request log empty, no request to othe
   // About moved into Settings (ADR-0048)
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'About' }).click();
-  await expect(page.getByText(/AI-drafted, unreviewed: \d+ %/).first()).toBeVisible();
+  await expect(page.getByText(/written by AI, not yet checked: \d+ %/).first()).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: /Back/ }).click();
   await expect(page.getByText('No network requests were made.')).toBeVisible();

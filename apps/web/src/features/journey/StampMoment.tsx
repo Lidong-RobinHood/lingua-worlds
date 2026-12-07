@@ -2,6 +2,7 @@
 // there" — a visit, never a score, never taken away), the journal gets the session's verified line in the learner's
 // own words, with the same three honest facts and daily ring as the classic finish screen. Mastery is not touched and
 // the copy says so. Optional: a short voice note of the line (opt-in per entry, on the device only).
+import { helpLangs } from '@lw/core';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { JourneyText, OutputAttempt, VisitResult } from '@lw/core';
 import { useDailyGoal } from '../../state/goal';
@@ -45,7 +46,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   if (!place || !profile) return <>{fallback}</>;
   const tl = s.packs.find((p) => p.pack.manifest.lang === lang)?.pack;
   const bcp = tl?.manifest.bcp47 ?? '';
-  const g = (x: JourneyText) => glossOf(x, [uiLang, ...profile.supportLangs]);
+  const g = (x: JourneyText) => glossOf(x, helpLangs(profile));
   const city = g(place.city);
   const date = dateLabel(visit?.stamp.ts ?? s.clock.now().getTime(), uiLang);
   const line = visit?.entry.line;

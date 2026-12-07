@@ -3,6 +3,7 @@ import type { FacetCode, RegisterValue } from '../model/enums';
 import type { WorldDefinition } from './world';
 import type { PackLibrary } from '../library/Library';
 import type { PackHook, PackThemes } from '../memory/MemoryHooks';
+import type { PackTaskCues } from '../session/TaskCues';
 import type { PackJourney } from '../journey/types';
 import type { PackCorner } from '../corner/types';
 
@@ -339,6 +340,11 @@ export interface LanguagePack {
    * scenes in the support languages, on demand. Teaching notes only: never shown beside an open recall.
    */
   hooks?: { load(): Promise<PackHook[]> };
+  /**
+   * ADR-0059 task cues: per grammar unit a short pattern and a plain meaning per support language (AI-drafted), for
+   * the fill-the-gap "Show the pattern" hint and the notice instruction; on demand. Missing → cleaned unit glosses.
+   */
+  cues?: { load(): Promise<PackTaskCues> };
   /** §3.17c session themes and media-corner tips (ADR-0053 Proposed; ALGORITHMS §9.7), on demand. */
   themes?: { load(): Promise<PackThemes> };
   /** ADR-0052 (Proposed) / §3.2: part of speech, forms and inflection breakdown for the word sheet, on demand

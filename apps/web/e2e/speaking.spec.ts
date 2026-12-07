@@ -87,7 +87,7 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
     }
     if (await page.getByTestId('recall').isVisible()) {
       await typeAnswer(page, await correctAnswer(page, lang));
-      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByTestId('feedback').waitFor();
       await page.getByRole('button', { name: 'Next', exact: true }).click();
       await page.getByTestId('feedback').waitFor({ state: 'detached' });

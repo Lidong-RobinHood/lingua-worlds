@@ -94,6 +94,8 @@ pdChecks(dir, check);
 // ADR-0053 (Proposed): memory hooks, session themes and media corner, when the pack ships them
 const { hooksChecks } = await import('./check-packs-hooks.mjs');
 hooksChecks(dir, check);
+const { cuesChecks } = await import('./check-packs-hooks.mjs');
+cuesChecks(dir, check);
 // ADR-0056: Journey shell data (rail, guide, places), when the pack ships it
 const { journeyChecks } = await import('./check-packs-journey.mjs');
 journeyChecks(dir, id, check);

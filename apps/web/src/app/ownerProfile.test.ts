@@ -3,7 +3,7 @@
 // 15-minute plans contain ≥ 1 new grammar unit and a complete floor report from the starter set (sound on and off).
 // ES learner profile (A1): same floor checks on the ES fixture, plus an ES trial pack never entering the owner's plans.
 import { describe, expect, it } from 'vitest';
-import { SchedulerService, SeedRunner, newProfile, seededRng } from '@lw/core';
+import { SchedulerService, SeedRunner, helpLangs, newProfile, seededRng } from '@lw/core';
 import type { Clock, ContentContextRow, ContentUnitRow, FloorContent, LanguagePack } from '@lw/core';
 import { DexieRepos } from '@lw/providers';
 import * as es from '@lw/pack-es';
@@ -25,7 +25,7 @@ async function setup(packs: { mod: Mod; role: 'study' | 'trial'; level?: string 
   const repos = await DexieRepos.open(freshIdb());
   const runner = new SeedRunner(repos, sched, clock, seededRng(5));
   const { profile, langs } = newProfile({
-    id: 'owner', now: T, uiLang: 'en', supportLangs: ['en', 'de'],
+    id: 'owner', now: T, uiLang: 'de',
     repertoire: [{ lang: 'zh', level: 'native', source: 'self', acquisition: 'native' }, { lang: 'de', level: 'native', source: 'self', acquisition: 'native' }, { lang: 'en', level: 'native', source: 'self', acquisition: 'native' }],
     packs: packs.map((p) => ({ manifest: p.mod.pack.manifest, role: p.role, ...(p.level ? { selfRatedLevel: p.level } : {}) })),
   });
@@ -37,7 +37,7 @@ async function setup(packs: { mod: Mod; role: 'study' | 'trial'; level?: string 
 
 async function checkPlan(runner: SeedRunner, mod: Mod, minutes: number, soundOff: boolean, wantGrammar: boolean) {
   const floor = await floorOf(mod);
-  const plan = await runner.plan({ profileId: 'owner', lang: mod.pack.manifest.lang, minutes, profile: 'grow', supportLangs: ['en', 'de'], manifest: mod.pack.manifest, floor, soundOff });
+  const plan = await runner.plan({ profileId: 'owner', lang: mod.pack.manifest.lang, minutes, profile: 'grow', supportLangs: helpLangs({ uiLang: 'de' }), manifest: mod.pack.manifest, floor, soundOff });
   const screen = plan.screen!;
   for (const s of ['voiceFirst', 'scene', 'natural', 'culture', 'output'] as const) expect(screen.floor.slots[s], `${mod.pack.manifest.id} ${minutes} min slot ${s}`).toBeDefined();
   if (soundOff) expect(screen.floor.voiceFirst).toBe('text-fallback');
