@@ -31,21 +31,15 @@ for (const lang of ['ja', 'fr']) {
     expect(r.floor).toEqual(expect.arrayContaining(['opener', 'natural', 'culture']));
     const events = (await dump(page, `lingua-worlds:lang-${lang}`, 'reviewLog')) as { kind: string; unitId: string; confidence?: string }[];
     // §26.1: the guess-first pretest is for grammar and chunk units only (PRETEST_KINDS; lexemes: off); a plan may introduce only words
-    const units = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_units')) as { id: string; kind: string; register?: string }[];
+    const units = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_units')) as { id: string; kind: string }[];
     const kindOf = new Map(units.map((u) => [u.id, u.kind]));
     const newGrammar = [...new Set(events.filter((e) => e.kind === 'review' && ['grammar', 'chunk'].includes(kindOf.get(e.unitId) ?? '')).map((e) => e.unitId))];
-    // The pretest is a W item in another practice context than the entry task, and W asks in the unit's own register
-    // first (§4 rotation), so a unit with a single own-register practice context gets no pretest today. Which units a
-    // plan introduces depends on the rng (CI flake, fr.gram.AR03/PT09). Owner decision 7 Dec 2026: add content, not
-    // change the engine — AR03, PT09 and PT01 now have more sentences; the units still without a second one are the
-    // KNOWN_GAPS in packages/packs/<pack>/test/pretest.test.ts, so the check stays per unit until that list is empty.
-    const contexts = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_contexts')) as { unitIds: string[]; register?: string; heldOut?: boolean; heldOutFor?: string[] }[];
-    const practice = (id: string) => contexts.filter((c) => c.unitIds.includes(id) && !(c.heldOutFor?.includes(id) || (c.unitIds[0] === id && c.heldOut)));
-    const ownRegister = (id: string) => practice(id).filter((c) => (c.register ?? 'neutral') === (units.find((u) => u.id === id)?.register ?? 'neutral')).length;
-    const pretestable = newGrammar.filter((id) => ownRegister(id) >= 2);
+    // §26.1 "always": every new grammar/chunk unit gets its guess-first pretest. The pretest needs a second practice
+    // context in the unit's own register (§4 rotation); since the owner's decision of 7 Dec 2026 every shipped unit has
+    // one (packages/packs/<pack>/test/pretest.test.ts keeps KNOWN_GAPS empty), so the check is strict again.
     const pretested = new Set(events.filter((e) => e.kind === 'pretest').map((e) => e.unitId));
-    expect([...pretested].sort()).toEqual(pretestable.sort());
-    expect(r.pretests >= 1).toBe(pretestable.length > 0);
+    expect([...pretested].sort()).toEqual([...newGrammar].sort());
+    expect(r.pretests >= 1).toBe(newGrammar.length > 0);
     // a new grammar/chunk card teaches: its example sentence (+ translation) is shown (seed units all carry one)
     if (newGrammar.length) expect(r.introExamples).toBeGreaterThanOrEqual(1);
     expect(events.some((e) => e.kind === 'review' && e.confidence === 'sure')).toBe(true);
