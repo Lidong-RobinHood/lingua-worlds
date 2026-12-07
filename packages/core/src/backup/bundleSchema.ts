@@ -1,6 +1,6 @@
 // DATA_MODEL §6.1 backup file schema, loaded on demand by parseBundle.
 import { z } from 'zod';
-import { BACKUP_FORMAT, BACKUP_FORMAT_VERSION } from './format';
+import { BACKUP_FORMAT, BACKUP_FORMAT_VERSION, BACKUP_MIN_FORMAT_VERSION } from './format';
 import { CORE_BACKUP_TABLES, LANG_BACKUP_TABLES } from './tables';
 
 const rows = z.array(z.record(z.unknown()));
@@ -9,7 +9,7 @@ const tablesOf = <T extends Record<string, unknown>>(spec: T) =>
 
 export const backupBundleSchema = z.object({
   format: z.literal(BACKUP_FORMAT),
-  formatVersion: z.literal(BACKUP_FORMAT_VERSION),
+  formatVersion: z.number().int().min(BACKUP_MIN_FORMAT_VERSION).max(BACKUP_FORMAT_VERSION),
   appVersion: z.string(),
   createdAt: z.number(),
   deviceId: z.string(),

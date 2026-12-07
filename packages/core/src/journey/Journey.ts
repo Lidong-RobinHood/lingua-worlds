@@ -92,14 +92,21 @@ export interface OutputAttempt {
   correct: boolean;
   /** Accepted without a tolerated slip (accent, small typo, register): only then are the learner's own letters kept. */
   exact: boolean;
-  format: 'typed' | 'pieces';
+  /** 'typed' = recalled and typed; 'pieces' = built from word pieces (ADR-0047); 'echo' = copy-typed from the scene
+   *  (the floor's echo output, ALGORITHMS §9) — the journal labels it as copied, never as "written by you". */
+  format: JournalLineFormat;
 }
+
+/** How a journal line was produced, from the most to the least own work. */
+export type JournalLineFormat = 'typed' | 'pieces' | 'echo';
+const LINE_PREFERENCE: readonly JournalLineFormat[] = ['typed', 'pieces', 'echo'];
 
 /**
  * The journal line: the latest typed answer that was checked correct (the learner's own letters inside the sentence);
- * an answer built from word pieces only when nothing was typed. Never a wrong or unchecked answer.
+ * an answer built from word pieces only when nothing was typed; a line copy-typed from the scene (echo) only when
+ * there is neither (owner decision 7 Dec 2026: it gets its own label). Never a wrong or unchecked answer.
  */
-export function verifiedLine(attempts: readonly OutputAttempt[]): { line: string; format: 'typed' | 'pieces' } | undefined {
+export function verifiedLine(attempts: readonly OutputAttempt[]): { line: string; format: JournalLineFormat } | undefined {
   const lines = attempts
     .filter((a) => a.correct)
     .map((a) => {
@@ -108,8 +115,11 @@ export function verifiedLine(attempts: readonly OutputAttempt[]): { line: string
       return { line: line.trim(), format: a.format };
     })
     .filter((x) => x.line);
-  const pick = (f: 'typed' | 'pieces') => [...lines].reverse().find((x) => x.format === f);
-  return pick('typed') ?? pick('pieces');
+  for (const f of LINE_PREFERENCE) {
+    const hit = [...lines].reverse().find((x) => x.format === f);
+    if (hit) return hit;
+  }
+  return undefined;
 }
 
 /** A voice note is short: it lives in the database and travels in the backup file. */

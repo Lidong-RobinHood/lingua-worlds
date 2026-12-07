@@ -4,6 +4,18 @@
 import { z } from 'zod';
 import { GROUND_TILES, JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS, SCENE_PART_KINDS, type PackJourney } from './types';
 
+/** A real-life tip is one short sentence (characters; generous enough for any script). */
+const REAL_LIFE_TIP_MAX = 120;
+
+/** `YYYY-MM-DD` that names a real calendar day (no clock needed). */
+export function isCalendarDate(s: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const days = [31, y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return mo >= 1 && mo <= 12 && d >= 1 && d <= days[mo - 1]!;
+}
+
 const hex = z.string().regex(/^#[0-9a-f]{6}$/, 'a #rrggbb colour (lower case)');
 const text = z.object({ text: z.string().min(1), gloss: z.record(z.string().min(1)) }).strict();
 const pos = z.number().min(-1).max(16);
@@ -67,6 +79,10 @@ export const packJourneySchema = z
             scene,
             review: z.enum(['unreviewed', 'approved']),
             factCheck: z.enum(['not-rechecked', 'checked']),
+            realLife: z
+              .object({ tips: z.array(text.extend({ text: z.string().min(1).max(REAL_LIFE_TIP_MAX) })).min(1).max(4), checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })
+              .strict()
+              .optional(),
           })
           .strict(),
       )
@@ -79,7 +95,7 @@ const LINK = /https?:|www\./i;
 /**
  * Cross-checks beyond the shape: ids carry the pack's language and are unique; every text has a gloss in every
  * support language and no links; places point at real session themes; greetings point at real places; a scene's
- * ground is a rectangle, its parts stand on it, it uses the guide once and shows at least four kinds of parts.
+ * ground is a rectangle, an optional real-life card has a real checked date, its parts stand on it, it uses the guide once and shows at least four kinds of parts.
  * Returns readable problems (empty = fine).
  */
 export function checkPackJourney(j: PackJourney, ctx: { lang: string; supportLanguages: readonly string[]; themeIds: ReadonlySet<string> }): string[] {
@@ -88,6 +104,7 @@ export function checkPackJourney(j: PackJourney, ctx: { lang: string; supportLan
     ['rail.line', j.rail.line], ['rail.service', j.rail.service], ['rail.origin.city', j.rail.origin.city], ['rail.origin.station', j.rail.origin.station], ['guide.name', j.guide.name],
     ...j.guide.greetings.map((g): [string, typeof g] => [`greeting ${g.id}`, g]),
     ...j.places.flatMap((p): [string, typeof p.city][] => [[`${p.id} city`, p.city], [`${p.id} name`, p.name], [`${p.id} station`, p.station]]),
+    ...j.places.flatMap((p) => (p.realLife?.tips ?? []).map((t, i): [string, typeof t] => [`${p.id} real-life tip ${i + 1}`, t])),
   ];
   for (const [where, t] of texts) {
     for (const l of ctx.supportLanguages) if (!t.gloss[l]) out.push(`${where}: no gloss for ${l}`);
@@ -101,6 +118,7 @@ export function checkPackJourney(j: PackJourney, ctx: { lang: string; supportLan
     if (placeIds.has(p.id)) out.push(`duplicate place id ${p.id}`);
     placeIds.add(p.id);
     for (const t of p.themeIds) if (!ctx.themeIds.has(t)) out.push(`${p.id}: unknown theme ${t}`);
+    if (p.realLife && !isCalendarDate(p.realLife.checked)) out.push(`${p.id}: real-life "checked" ${p.realLife.checked} is not a calendar date`);
     const rows = p.scene.ground;
     const cols = rows[0]!.length;
     if (rows.some((r) => r.length !== cols)) out.push(`${p.id}: ground rows differ in length`);

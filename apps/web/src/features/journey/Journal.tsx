@@ -22,6 +22,7 @@ import { GuidePortrait, Stamp, Ticket } from '../../ui/components/journey/Parts'
 import { TrainStrip, WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
 import { dateLabel, useJourney } from './context';
+import { lineLabelKey } from './lineLabel';
 
 const HomeFun = lazy(() => import('../home/HomeFun').then((m) => ({ default: m.HomeFun })));
 const RecapCard = lazy(() => import('../commute/RecapCard').then((m) => ({ default: m.RecapCard })));
@@ -309,7 +310,7 @@ function JournalHome() {
                           <p className="j-line" lang={tl}>
                             {entry.pack.text.typography.display(e.line)}
                           </p>
-                          <p className="j-quiet">{tj(e.lineFormat === 'pieces' ? 'journey.page.pieces' : 'journey.page.byYou')}</p>
+                          <p className="j-quiet">{tj(lineLabelKey(e.lineFormat))}</p>
                         </>
                       ) : (
                         <p className="j-quiet">{tj('journey.page.noLine')}</p>
@@ -334,7 +335,7 @@ function JournalHome() {
             </ul>
           )}
         </section>
-        {(place.review === 'unreviewed' || place.factCheck === 'not-rechecked') && <p className="j-quiet">{tj('journey.unreviewed')}</p>}
+        {place.factCheck === 'not-rechecked' ? <p className="j-quiet" data-testid="journey-unreviewed">{tj('journey.unreviewed')}</p> : place.review === 'unreviewed' && <p className="j-quiet" data-testid="journey-unreviewed">{tj('journey.unreviewedChecked')}</p>}
         <Suspense fallback={null}>
           <RecapCard profileId={profile.id} profileFor={(x) => langs.find((y) => y.lang === x)?.profile} />
         </Suspense>

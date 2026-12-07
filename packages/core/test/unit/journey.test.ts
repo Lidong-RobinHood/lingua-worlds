@@ -92,8 +92,17 @@ describe('the journal line = the session’s verified output', () => {
     expect(verifiedLine([pieces, cloze('x', { correct: false })])).toEqual({ line: 'Compro naranjas.', format: 'pieces' });
   });
 
-  it('takes a copy-typed line (no blank) as written', () => {
+  it('takes a whole typed line (no blank) as written', () => {
     expect(verifiedLine([{ text: '¡Hola!', response: ' ¡Hola! ', correct: true, exact: true, format: 'typed' }])?.line).toBe('¡Hola!');
+  });
+
+  it('keeps a copy-typed echo line apart: used only when nothing was recalled or built, and marked as copied', () => {
+    const echo: OutputAttempt = { text: '¡Hola!', response: '¡Hola!', correct: true, exact: true, format: 'echo' };
+    const pieces = cloze('naranjas', { format: 'pieces', text: 'Compro naranjas.', blank: [7, 15] });
+    expect(verifiedLine([echo])).toEqual({ line: '¡Hola!', format: 'echo' });
+    expect(verifiedLine([cloze('naranjas'), echo])).toEqual({ line: 'Hoy compro naranjas en el mercado.', format: 'typed' });
+    expect(verifiedLine([echo, pieces])).toEqual({ line: 'Compro naranjas.', format: 'pieces' });
+    expect(verifiedLine([{ ...echo, correct: false }])).toBeUndefined();
   });
 });
 
