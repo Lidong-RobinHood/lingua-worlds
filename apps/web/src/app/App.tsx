@@ -1,7 +1,7 @@
 // Root: contexts, content loading for enabled packs, hash routes (UI_SPEC §2, M1 subset).
 import { Suspense, lazy, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ContentContextRow, ContentUnitRow } from '@lw/core';
-import { FALLBACK_UI_LANG, pickUiLang } from '../i18n';
+import { FALLBACK_UI_LANG, loadAllCatalogParts, pickUiLang } from '../i18n';
 import { I18nContext, makeT } from '../state/i18n';
 import { ProfileContext, useProfileLoader } from '../state/profile';
 import { NavContext, parsePath } from '../state/router';
@@ -64,37 +64,46 @@ export function App({ services, nav, initialUiLang }: { services: Services; nav:
 function Root({ initialUiLang }: { initialUiLang: string | null }) {
   const s = useMemoServices();
   const profile = useProfileLoader();
-  const [uiLang, setUiLang] = useState(initialUiLang ?? pickUiLang(s.services.deviceUiLangs));
+  // learner check S2-2: `wanted` is the language asked for; `uiLang` (what every screen reads) switches only once all
+  // of its catalog parts are loaded, so the whole app changes language at the same moment, without a reload
+  const [uiLang, setUiLangNow] = useState(initialUiLang ?? pickUiLang(s.services.deviceUiLangs));
+  const [wanted, setWanted] = useState(uiLang);
   const [contentReady, setContentReady] = useState(false);
+  const [catalogTick, setCatalogTick] = useState(0);
+  useEffect(() => {
+    if (wanted === uiLang && s.services.catalogs[uiLang]) return;
+    let live = true;
+    void Promise.all([s.services.loadCatalog(wanted), loadAllCatalogParts(wanted)])
+      .catch(() => undefined) // offline chunk: switch anyway; missing strings fall back to English
+      .then(() => {
+        if (!live) return;
+        setUiLangNow(wanted);
+        setCatalogTick((n) => n + 1);
+      });
+    return () => {
+      live = false;
+    };
+  }, [wanted, uiLang, s.services]);
   useEffect(() => {
     // follow the stored profile when it loads or changes
     // ADR-0059: the profile's app language is the one source; the device preference (read before the database
     // opens, to avoid a flash of the wrong language) follows it, e.g. after the v2 migration changed it
     const stored = profile.profile?.uiLang;
     if (!stored) return;
-    setUiLang(stored);
+    setWanted(stored);
     s.services.savePref('uiLang', stored);
   }, [profile.profile?.uiLang, s.services]);
-  // a UI language other than the preloaded one (e.g. the stored profile's) loads its catalog, then re-renders
-  const [, setCatalogTick] = useState(0);
-  useEffect(() => {
-    if (s.services.catalogs[uiLang]) return;
-    let live = true;
-    void s.services.loadCatalog(uiLang).then(() => live && setCatalogTick((n) => n + 1));
-    return () => {
-      live = false;
-    };
-  }, [uiLang, s.services]);
   const i18n = useMemo(
     () => ({
       lang: uiLang,
       t: makeT(s.services.catalogs[uiLang] ?? s.services.catalogs[FALLBACK_UI_LANG]!, s.services.catalogs[FALLBACK_UI_LANG]!),
       setLang: (l: string) => {
-        setUiLang(l);
+        setWanted(l);
         s.services.savePref('uiLang', l);
       },
     }),
-    [uiLang, s.services],
+    // catalogTick: a catalog that arrived later re-makes `t` (it used to stay on the English fallback until a reload)
+    [uiLang, s.services, catalogTick],
   );
   const langKey = profile.loading ? '' : profile.langs.filter((x) => x.enabled).map((x) => x.lang).sort().join(',');
   useEffect(() => {
@@ -144,8 +153,10 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
       if (lang === current) return;
       setCurrentLang(lang);
       const l = encodeURIComponent(lang);
-      // back to where this language was left; else the same tab in the new language
-      nav.go(placeOf(lang) ?? (head === 'learn' ? `/learn/${l}` : head === 'library' ? `/library/${l}` : !head || head === 'practice' || head === 'progress' ? s.path : '/'));
+      // Me stays Me (learner check S3: the passport and progress follow the new language in place); elsewhere back to
+      // where this language was left, else the same tab in the new language (ADR-0048 addendum 2)
+      if (head === 'progress') return;
+      nav.go(placeOf(lang) ?? (head === 'learn' ? `/learn/${l}` : head === 'library' ? `/library/${l}` : !head || head === 'practice' ? s.path : '/'));
     },
     [current, setCurrentLang, placeOf, nav, head, s.path],
   );

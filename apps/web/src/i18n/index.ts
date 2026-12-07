@@ -44,3 +44,13 @@ export async function loadSpeechCatalog(lang: string): Promise<Record<SpeechKey,
   if (lang === 'zh') return (await import('./speech.zh')).speechZh;
   return (await import('./speech')).speechEn;
 }
+
+/**
+ * Learner check S2-2: every catalog part of a UI language (the main catalog and the lazily loaded journey, Library
+ * and speaking strings), so a switch applies everywhere at once instead of half now and half after a reload.
+ * A part that cannot load (offline chunk) is skipped: its screen keeps English until it loads.
+ */
+export async function loadAllCatalogParts(lang: string): Promise<Catalog> {
+  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined)]);
+  return main;
+}
