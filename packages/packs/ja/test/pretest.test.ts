@@ -12,31 +12,11 @@ const units = read<ContentUnitRow[]>('units.json');
 const contexts = read<ContentContextRow[]>('contexts.json');
 
 /**
- * Units that still have only one practice sentence in their own register, so they get no pretest yet (found 7 Dec
- * 2026; reported to the owner, content to be added on their decision). Keep this list shrinking: a new unit without
- * a pretest fails the test.
+ * Units that still have only one practice sentence in their own register, so they get no pretest yet. Empty since the
+ * owner's decision of 7 Dec 2026 (two more own-register sentences per unit). Keep it empty: a new unit without a
+ * pretest fails the test.
  */
-const KNOWN_GAPS: string[] = [
-  'ja.gram.G015',
-  'ja.gram.G019',
-  'ja.gram.G044',
-  'ja.gram.G055',
-  'ja.gram.G057',
-  'ja.gram.G068',
-  'ja.gram.G105',
-  'ja.gram.G114',
-  'ja.gram.G115',
-  'ja.gram.G122',
-  'ja.gram.G161',
-  'ja.gram.G165',
-  'ja.gram.G172',
-  'ja.gram.G186',
-  'ja.gram.G209',
-  'ja.gram.G227',
-  'ja.gram.G228',
-  'ja.gram.G251',
-  'ja.gram.GP01',
-];
+const KNOWN_GAPS: string[] = [];
 
 /** Units with first-encounter steps where some entry context leaves no other context for the pretest. */
 function withoutPretest(): string[] {
@@ -61,5 +41,35 @@ describe('§26.1 every plannable grammar/chunk unit gets a guess-first pretest (
   it('has a second eligible practice sentence for whichever context the entry task takes', () => {
     expect(units.some((r) => firstEncounterEnabled(seedUnitOf(r)))).toBe(true);
     expect(withoutPretest().sort()).toEqual([...KNOWN_GAPS].sort());
+  });
+  it('the units filled from s1-refill-02.json (owner decision 7 Dec 2026) each have two more own-register sentences', () => {
+    const filled = [
+    'ja.gram.G015',
+    'ja.gram.G019',
+    'ja.gram.G044',
+    'ja.gram.G055',
+    'ja.gram.G057',
+    'ja.gram.G068',
+    'ja.gram.G105',
+    'ja.gram.G114',
+    'ja.gram.G115',
+    'ja.gram.G122',
+    'ja.gram.G161',
+    'ja.gram.G165',
+    'ja.gram.G172',
+    'ja.gram.G186',
+    'ja.gram.G209',
+    'ja.gram.G227',
+    'ja.gram.G228',
+    'ja.gram.G251',
+    'ja.gram.GP01',
+    ];
+    const missing = withoutPretest();
+    for (const id of filled) {
+      const reg = units.find((r) => r.id === id)?.register ?? 'neutral';
+      const practice = contexts.filter((c) => c.unitIds.includes(id) && !c.heldOut && (c.register ?? 'neutral') === reg);
+      expect(practice.length).toBeGreaterThanOrEqual(3);
+      expect(missing).not.toContain(id);
+    }
   });
 });

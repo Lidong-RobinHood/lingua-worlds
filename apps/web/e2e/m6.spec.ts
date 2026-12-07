@@ -113,9 +113,11 @@ test('calendar in December (ADR-0057): the language\'s own region by default; a 
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
   await openMore(page);
   await page.getByRole('button', { name: 'Calendar · español' }).click();
-  // the test device (en-US) is outside this pack's regions, but the default is the language's own region (Spain)
+  // the test device (en-US) is outside this pack's regions, but the default is the language's own regions (Spain and
+  // Mexico, owner decision 7 Dec 2026): Guadalupe (12 Dec, Mexico) is already in the window
   await expect(page.getByLabel('Region')).toHaveValue('');
-  await expect(page.getByLabel('Region').locator('option').first()).toHaveText(/Spain/);
+  await expect(page.getByLabel('Region').locator('option').first()).toHaveText(/Spain, Mexico/);
+  await expect(page.getByTestId('calendar-now').getByTestId('calendar-event').filter({ hasText: 'Guadalupe' })).toBeVisible();
   await expect(page.getByTestId('calendar-other-region')).toHaveCount(0);
   const reyes = page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: 'Día de Reyes' });
   await expect(reyes).toContainText(/2027/);
@@ -134,7 +136,7 @@ test('calendar in December (ADR-0057): the language\'s own region by default; a 
   await expect(reyes).toBeVisible();
 });
 
-test('calendar default region follows the study language (ADR-0057): fresh profile in ja shows Japan, es shows Spain, picker untouched', async ({ page }) => {
+test('calendar default region follows the study language (ADR-0057): fresh profile in ja shows Japan, es shows Spain and Mexico, picker untouched', async ({ page }) => {
   test.setTimeout(90_000);
   await page.clock.install({ time: new Date('2026-12-07T10:00:00') });
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }, { id: LANG, role: 'study', level: 'A1' }] });
@@ -149,9 +151,10 @@ test('calendar default region follows the study language (ADR-0057): fresh profi
   await switchLang(page, LANG);
   await openMore(page);
   await page.getByRole('button', { name: 'Calendar · español' }).click();
-  await expect(page.getByLabel('Region').locator('option').first()).toHaveText(/Spain/);
+  await expect(page.getByLabel('Region').locator('option').first()).toHaveText(/Spain, Mexico/);
   await expect(page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: 'Día de Reyes' })).toBeVisible();
-  await expect(page.getByTestId('calendar-next')).not.toContainText('Día de Muertos');
+  // Spanish defaults to Spain and Mexico (owner decision 7 Dec 2026): Mexico's Guadalupe (12 Dec) is already in the window
+  await expect(page.getByTestId('calendar-now').getByTestId('calendar-event').filter({ hasText: 'Guadalupe' })).toBeVisible();
   await expect(page.getByTestId('calendar-other-region')).toHaveCount(0);
   await axe(page);
   const pl = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; calendarRegion?: string }[];
@@ -162,7 +165,7 @@ test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via
   test.setTimeout(120_000);
   await page.clock.install({ time: new Date('2027-01-03T10:00:00') });
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
-  // Spain is already the default (ADR-0057); picking it explicitly is remembered as a manual choice
+  // Spain is part of the default (ADR-0057: Spain and Mexico); picking it explicitly is remembered as a manual choice
   await openMore(page);
   await page.getByRole('button', { name: 'Calendar · español' }).click();
   await page.getByLabel('Region').selectOption('ES');
