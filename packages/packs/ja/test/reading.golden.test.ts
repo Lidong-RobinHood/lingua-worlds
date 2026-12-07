@@ -81,10 +81,15 @@ describe('ja word details (golden)', () => {
     expect(d.describe({ surface: 'x', headword: 'x', parts: 'x//i|y/zzz' }).parts?.[1]).toEqual({ text: 'y', base: 'zzz', note: {} });
   });
   it('per-character notes (script) load on demand and cover the characters of the retellings', async () => {
-    const notes = await pack.script!.load();
+    const { chars: notes, credit } = await pack.script!.load();
     expect(notes['流']).toMatchObject({ r: ['なが'] });
     expect(notes['流']!.w![0]).toBe('流れる ながれる');
-    expect(notes['村']!.g).toBeUndefined(); // no meanings: no third-party character dictionary is committed
+    expect(notes['村']!.g).toBeUndefined(); // no AI-drafted meanings
+    // ADR-0052 addendum 2: KANJIDIC2 meaning, on/kun readings, strokes, grade and old JLPT level, with the EDRDG credit
+    expect(credit).toBe('JMdict / KANJIDIC2 (EDRDG, CC BY-SA 4.0)');
+    expect(notes['村']).toMatchObject({ m: { en: expect.stringContaining('village') }, rd: { on: ['ソン'], kun: ['むら'] }, n: 7, lv: { grade: 1 } });
+    const han = Object.keys(notes).filter((c) => /\p{Script=Han}/u.test(c));
+    expect(han.filter((c) => notes[c]!.m).length / han.length).toBeGreaterThan(0.99);
   });
   it('every token breakdown in the pack rebuilds its surface', () => {
     for (const [text, lemma, , , parts] of Object.values(tokensJson as unknown as Record<string, PreToken[]>).flat()) {

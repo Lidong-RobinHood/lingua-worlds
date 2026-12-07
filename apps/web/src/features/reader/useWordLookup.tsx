@@ -28,6 +28,8 @@ export interface OpenWord {
   end: number;
   /** A recall is still open: no sentence translation and no example (they could give the answer away). */
   guarded: boolean;
+  /** ADR-0052 addendum 2: the tap words of the sentence the word was tapped in (for its romanisation in the sheet). */
+  line: readonly WordSegment[];
 }
 
 interface OpenOpts {
@@ -99,7 +101,9 @@ export function useWordLookup(entry: PackEntry | undefined, eager = false): Word
     const { text, segs, k, source, opts } = pending;
     const hit = lookupAt(text, segs, k, base.lx, o);
     setPending(undefined);
-    setCurrent({ sheet: wordSheet(hit, segs[k]!, pack, full.gx, full.details), source, k, start: hit.start, end: hit.end, guarded: opts?.guarded === true });
+    const at = text.indexOf(source.text);
+    const line = at < 0 ? segs : segs.filter((x) => x.start >= at && x.end <= at + source.text.length);
+    setCurrent({ sheet: wordSheet(hit, segs[k]!, pack, full.gx, full.details), source, k, start: hit.start, end: hit.end, guarded: opts?.guarded === true, line });
   }, [pending, pack, base, full, lookupOpts]);
 
   const setMode = useCallback(

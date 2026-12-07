@@ -27,7 +27,27 @@ const POS: Record<string, Note> = {
   pref: n('prefix', 'Präfix', '前缀'),
   suf: n('suffix', 'Suffix', '后缀'),
   exp: n('expression', 'Ausdruck', '惯用表达'),
+  // ADR-0052 addendum 2: codes the JMdict senses add (tools/content-pipeline/src/lookup/edrdg.ts posCodes)
+  'adj-no': n('noun; with の it describes a noun', 'Nomen; mit の beschreibt es ein Nomen', '名词；加の作定语'),
+  ctr: n('counter', 'Zählwort', '量词'),
+  cop: n('copula (“is”)', 'Kopula („ist“)', '系词'),
+  tr: n('takes an object', 'mit Objekt (transitiv)', '他动词'),
+  intr: n('no object', 'ohne Objekt (intransitiv)', '自动词'),
 };
+
+// KANJIDIC2 data of a character in plain words (readings by kind, school grade, the old four-level JLPT)
+const ON = (r: string) => n(`On reading (from Chinese): ${r}`, `On-Lesung (aus dem Chinesischen): ${r}`, `音读：${r}`);
+const KUN = (r: string) => n(`Kun reading (Japanese): ${r}`, `Kun-Lesung (japanisch): ${r}`, `训读：${r}`);
+const GRADE = (g: number): Note | undefined =>
+  g <= 6
+    ? n(`Taught in primary school, year ${g}`, `Grundschule, Klasse ${g}`, `小学${g}年级学习`)
+    : g === 8
+      ? n('Everyday kanji (jōyō), taught at secondary school', 'Alltags-Kanji (Jōyō), ab der Mittelschule', '常用汉字（中学学习）')
+      : g === 9 || g === 10
+        ? n('Kanji for names (jinmeiyō)', 'Namens-Kanji (Jinmeiyō)', '人名用汉字')
+        : undefined;
+const OLD_JLPT: Record<number, string> = { 4: 'N5', 3: 'N4', 2: 'N3–N2', 1: 'N1' };
+const JLPT = (l: number) => n(`JLPT ≈ ${OLD_JLPT[l]} (old level ${l})`, `JLPT ≈ ${OLD_JLPT[l]} (alte Stufe ${l})`, `日语能力考试 ≈ ${OLD_JLPT[l]}（旧${l}级）`);
 
 const TE = n('て-form: links to the next verb', 'て-Form: verbindet mit dem nächsten Verb', 'て形：连接后面的动词');
 const PAST = n('past', 'Vergangenheit', '过去');
@@ -126,5 +146,14 @@ export const details: WordDetailProvider = {
       ...(q.parts ? { parts: partsOf(q.headword, q.parts) } : {}),
       chars: [...new Set([...q.headword].filter((c) => KANJI.test(c)))],
     };
+  },
+  charFacts(c) {
+    const out: Note[] = [];
+    if (c.rd?.on?.length) out.push(ON(c.rd.on.join('、')));
+    if (c.rd?.kun?.length) out.push(KUN(c.rd.kun.join('、')));
+    const g = c.lv?.grade !== undefined ? GRADE(c.lv.grade) : undefined;
+    if (g) out.push(g);
+    if (c.lv?.jlpt && OLD_JLPT[c.lv.jlpt]) out.push(JLPT(c.lv.jlpt));
+    return out;
   },
 };

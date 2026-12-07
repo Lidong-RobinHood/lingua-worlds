@@ -7,7 +7,7 @@ import { coverage, createCoverageCache, isKnown, levelPriorKnown } from '../engi
 import { levelIndex, levelSpan } from './levels';
 import type { Coverage, CoverageChannel } from '../engine/CoverageEstimator';
 import type { CaptureRow, ContentContextRow, ProfileLangRow, UserUnitRow } from '../model/rows';
-import type { LanguagePack, PackCharInfo, PackPdText, PreToken, WordDetailProvider, WordSegment } from '../ports/pack';
+import type { LanguagePack, PackPdText, PackScript, PreToken, Romaniser, WordDetailProvider, WordSegment } from '../ports/pack';
 import type { WordSheet, WordStatus } from './WordDetail';
 import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
@@ -43,7 +43,8 @@ export class ReaderService {
   private gloss = new Map<string, Promise<GlossaryIndex | undefined>>();
   private toks = new Map<string, Promise<Record<string, PreToken[]> | undefined>>();
   private cache = createCoverageCache();
-  private chars = new Map<string, Promise<Record<string, PackCharInfo>>>();
+  private chars = new Map<string, Promise<PackScript>>();
+  private roman = new Map<string, Promise<Romaniser | undefined>>();
   private pd = new Map<string, Promise<PackPdText[]>>();
   private det = new Map<string, Promise<WordDetailProvider | undefined>>();
 
@@ -215,14 +216,25 @@ export class ReaderService {
   }
 
   /** ADR-0052: per-character notes of the pack (`script`), loaded once on first use; empty when the pack has none. */
-  script(pack: LanguagePack): Promise<Record<string, PackCharInfo>> {
+  script(pack: LanguagePack): Promise<PackScript> {
     const lang = pack.manifest.lang;
     let c = this.chars.get(lang);
     if (!c) {
-      c = pack.script ? pack.script.load().catch(() => ({})) : Promise.resolve({});
+      c = pack.script ? pack.script.load().catch(() => ({ chars: {} })) : Promise.resolve({ chars: {} });
       this.chars.set(lang, c);
     }
     return c;
+  }
+
+  /** ADR-0052 addendum 2: the pack's romaniser (loaded once, on first use); undefined when the pack has none. */
+  romaniser(pack: LanguagePack): Promise<Romaniser | undefined> {
+    const lang = pack.manifest.lang;
+    let r = this.roman.get(lang);
+    if (!r) {
+      r = pack.romanisation ? pack.romanisation.load().catch(() => undefined) : Promise.resolve(undefined);
+      this.roman.set(lang, r);
+    }
+    return r;
   }
 
   /**

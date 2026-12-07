@@ -163,3 +163,39 @@ describe('wordBelowLevel: a word with no evidence that lies below the learner’
     expect(wordBelowLevel({ levels, selfRated: 'L3' })).toBe(false);
   });
 });
+
+describe('word sheet with licensed dictionary senses (ADR-0052 addendum 2)', () => {
+  const dg: PackGlossary = {
+    credit: 'Dict X (CC BY-SA 4.0)',
+    entries: [
+      { h: 'kasa', g: { zh: 'umbrella-zh' }, src: 'drafted', p: 'n', s: { en: [['umbrella; parasol', 'n'], ['shade'], ['halo', 'n sfx']], de: [['Schirm', 'n']] }, c: 1 },
+      { h: 'yama', g: {}, src: 'dictionary', s: { en: [['mountain']] } },
+    ],
+    forms: {},
+  };
+  const dx = indexGlossary(dg, fold);
+  const text = 'kasa yama';
+  const segs = readerSegments({ id: 't', text }, { t: [['kasa'], ['yama']] }, tapSegments);
+  const sheet = (k: number) => wordSheet(lookupAt(text, segs, k, lx, { fold, glossary: dx }), segs[k]!, pack, dx, details);
+  it('carries the senses per language with a part-of-speech label only where the codes change, the common mark and the credit', () => {
+    const s = sheet(0);
+    expect(s.credit).toBe('Dict X (CC BY-SA 4.0)');
+    expect(s.senses[0]).toMatchObject({ common: true, drafted: true, glosses: { zh: 'umbrella-zh' }, posCode: 'n' });
+    expect(s.senses[0]!.dict).toEqual({
+      en: [{ text: 'umbrella; parasol', pos: { en: 'POS:n' } }, { text: 'shade' }, { text: 'halo', pos: { en: 'POS:n, POS:sfx' } }],
+      de: [{ text: 'Schirm', pos: { en: 'POS:n' } }],
+    });
+    expect(s.drafted).toBe(true);
+  });
+  it('a dictionary-only entry is not AI-drafted', () => {
+    const s = sheet(1);
+    expect(s).toMatchObject({ drafted: false, credit: 'Dict X (CC BY-SA 4.0)' });
+    expect(s.senses[0]).toMatchObject({ drafted: false, dict: { en: [{ text: 'mountain' }] } });
+    expect(s.senses[0]!.common).toBeUndefined();
+  });
+  it('no credit when no sense comes from the dictionary', () => {
+    const plain = indexGlossary({ entries: [{ h: 'kasa', g: { en: 'umbrella' }, src: 'drafted' }], forms: {}, credit: 'Dict X' }, fold);
+    const s = wordSheet(lookupAt(text, segs, 0, lx, { fold, glossary: plain }), segs[0]!, pack, plain, details);
+    expect(s.credit).toBeUndefined();
+  });
+});

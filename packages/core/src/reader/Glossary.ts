@@ -10,6 +10,8 @@ export interface GlossaryIndex {
   examples(e: PackGlossaryEntry): string[];
   /** Entries for the first key that has any: listed form, then headword. `reading` narrows repeated headwords. */
   find(keys: readonly (string | undefined)[], reading?: string): PackGlossaryEntry[];
+  /** ADR-0052 addendum 2: credit line of the dictionary behind the entries' `s` senses. */
+  credit?: string;
 }
 
 /** Apostrophe variants count as one character (typed `'` vs typographic `’`). */
@@ -31,6 +33,7 @@ export function indexGlossary(g: PackGlossary, fold: (s: string) => string): Glo
     return same.length ? same : list;
   };
   return {
+    ...(g.credit ? { credit: g.credit } : {}),
     examples: (e) => (e.e ?? []).map((i) => g.ex?.[i]).filter((x): x is string => !!x),
     find(keys, reading) {
       for (const raw of keys) {

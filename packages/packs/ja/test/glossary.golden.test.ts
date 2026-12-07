@@ -69,7 +69,7 @@ describe('ja reader lookup (golden taps)', () => {
     expect(h.gloss![0]!.r).toBe('ながれる');
   });
   it('nouns and particles have entries', () => {
-    expect(tap('桃').gloss![0]!.g.en).toMatch(/peach/);
+    expect(tap('桃').gloss![0]!.s!.en![0]![0]).toMatch(/peach/);
     expect(tap('おばあさん').via).not.toBe('none');
     expect(tap('が').via).not.toBe('none');
   });
@@ -192,5 +192,31 @@ describe('ja lesson texts: lookup (golden words and hit rate)', () => {
   it(`every word of the lesson texts: ${hits}/${n} found, ${guessed} of them as a labelled guess`, () => {
     expect(hits / n).toBeGreaterThanOrEqual(0.9);
     expect(guessed / n).toBeLessThan(0.02);
+  });
+});
+
+describe('ja glossary meanings from JMdict (owner decision 7 Dec 2026, ADR-0052 addendum 2)', () => {
+  const g = glossary as PackGlossary;
+  it('names the dictionary and its licence once for the whole glossary', () => expect(g.credit).toBe('JMdict / KANJIDIC2 (EDRDG, CC BY-SA 4.0)'));
+  it('most headwords have JMdict senses (English; German where JMdict has it), at most three per language', () => {
+    const withS = g.entries.filter((e) => e.s);
+    expect(withS.length / g.entries.length).toBeGreaterThan(0.9);
+    for (const e of withS) {
+      expect(e.s!.en?.length ?? 0, e.h).toBeLessThanOrEqual(3);
+      expect(e.s!.de?.length ?? 0, e.h).toBeLessThanOrEqual(3);
+    }
+    expect(withS.filter((e) => e.s!.de).length / withS.length).toBeGreaterThan(0.8);
+  });
+  it('an AI draft is kept only for languages JMdict does not cover, and stays labelled as drafted', () => {
+    for (const e of g.entries.filter((x) => x.src === 'drafted' && x.s)) for (const l of Object.keys(e.s!)) expect(e.g[l], `${e.h} ${l}`).toBeUndefined();
+    expect(g.entries.some((e) => e.src === 'drafted' && !e.s && e.g.en)).toBe(true); // names and onomatopoeia JMdict lacks
+  });
+  it('golden senses: homographs written in kana take the entry our own gloss points to', () => {
+    const first = (h: string) => g.entries.find((e) => e.h === h)?.s?.en?.[0]?.[0];
+    expect(first('ところ')).toMatch(/place/);
+    expect(first('きじ')).toMatch(/pheasant/);
+    expect(first('は')).toMatch(/topic/);
+    expect(first('食べる')).toMatch(/to eat/);
+    expect(g.entries.find((e) => e.h === 'たいじ')?.s).toBeUndefined(); // 退治 written in kana: JMdict's たいじ is another word
   });
 });

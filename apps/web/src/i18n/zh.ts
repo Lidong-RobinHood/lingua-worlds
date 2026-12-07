@@ -138,6 +138,8 @@ export const zh: Record<MessageKey, string> = {
   'session.accents': "带重音的字母",
   'settings.offerPieces': '提供词块',
   'settings.offerPiecesHelp': '新的和还不稳的内容可以按顺序点选词块来作答。随时可以改为打字；词块算作较容易的一步，不算掌握。',
+  'settings.showRomanised': '显示{name}',
+  'settings.showRomanisedHelp': '只在词语详情中显示：该词和整句的拉丁字母拼写，不会标在正文上方。',
   'pieces.easier': '较容易的一步 · 词块帮助练习，不计入已掌握。',
   'session.endPieces': '{p} 个用词块完成（较容易的一步，不计为回忆）',
   'pieces.hint': '按顺序点选词块。',
