@@ -45,6 +45,7 @@ const Library = lazy(() => import('../features/library/Library').then((m) => ({ 
 // ADR-0056: the Journey shell (review flag) is its own chunk; with the flag off none of it is downloaded
 const JourneyShell = lazy(() => import('../features/journey/JourneyShell'));
 const Journal = lazy(() => import('../features/journey/Journal'));
+const Place = lazy(() => import('../features/journey/Place'));
 const Shadowing = lazy(() => import('../features/listen/Shadowing').then((m) => ({ default: m.Shadowing })));
 
 export function App({ services, nav, initialUiLang }: { services: Services; nav: Nav; initialUiLang: string | null }) {
@@ -152,6 +153,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'welcome' || head === 'onboarding') screen = <Onboarding step={arg} />;
   else if (!contentReady) screen = <Skeleton label={i18n.t('common.loading')} />;
   else if (head === 'session' && arg) screen = <SessionRunner key={arg === 'new' ? `new-${query.lang}` : arg} id={arg} query={query} />;
+  // ADR-0056 phase 3: arriving at a place (Journey shell); the classic shell has no such screen
+  else if (head === 'place' && arg && segments[2] && shell === 'journey') screen = <Place key={`${arg}/${segments[2]}`} lang={arg} placeId={decodeURIComponent(segments[2])} query={query} />;
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
   else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
@@ -222,7 +225,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
 }
 
 /** Routes whose first argument is a language. */
-const LANG_ARG_HEADS = new Set(['placement', 'challenge', 'speech-check', 'learn', 'library', 'calendar', 'culture', 'exam', 'story']);
+const LANG_ARG_HEADS = new Set(['place', 'placement', 'challenge', 'speech-check', 'learn', 'library', 'calendar', 'culture', 'exam', 'story']);
 /** Tab-bar screens that are not a place inside a language (they are the same for every language). */
 const PLACELESS_HEADS = new Set(['settings', 'about', 'languages']);
 

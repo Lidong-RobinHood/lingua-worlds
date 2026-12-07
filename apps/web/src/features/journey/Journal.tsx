@@ -134,7 +134,9 @@ function JournalHome() {
       ? nav.go(`/session/new?lang=${l}&minutes=${resume.minutes}&context=${resume.context}${resume.sound === 'off' ? '&sound=off' : ''}&resume=1${at}`)
       : audio
         ? nav.go(`/commute?lang=${l}&minutes=${episode}&context=${prefs.context}`)
-        : nav.go(`/session/new?lang=${l}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}${at}`);
+        : place
+          ? nav.go(`/place/${l}/${encodeURIComponent(place.id)}?minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`)
+          : nav.go(`/session/new?lang=${l}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
   const ride = resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? tj('journey.ticket.episode', { n: episode }) : !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.nothing') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
   const deep = !audio && !resume && deepBudgetOf(prefs.minutes) !== undefined && !!plan && plan.steps > 0;
   /** §10 "why?" lines of a 30/60-minute plan; the explicit-language line is left out (the learner just picked it). */

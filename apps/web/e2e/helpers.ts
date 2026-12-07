@@ -123,6 +123,14 @@ export async function pickMinutes(page: Page, minutes: number): Promise<void> {
   await sheet.waitFor({ state: 'detached' });
 }
 
+/** Journal home → Board → the place screen → "Start the visit": the lesson is on screen when this returns. */
+export async function startSession(page: Page, minutes?: number): Promise<void> {
+  if (minutes !== undefined) await pickMinutes(page, minutes);
+  await page.getByTestId('start').click();
+  await page.getByTestId('place-go').click();
+  await page.getByTestId('lesson').waitFor();
+}
+
 /** Today: "More for you" reveals quests, calendar, culture, story, exam practice and collectibles. */
 export async function openMore(page: Page): Promise<void> {
   const t = page.getByTestId('home-more-toggle');

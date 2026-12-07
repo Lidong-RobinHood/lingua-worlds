@@ -118,6 +118,22 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   // a short day is a short ride: 2 minutes, the same engine session
   await pickMinutes(page, 2);
   await page.getByTestId('start').click();
+
+  // the place screen (its own address): the scene in the window, the guide's short line, the plan and ONE start
+  await expect(page).toHaveURL(/#\/place\/es\/es\.place\.valencia-mercado\?minutes=2/);
+  const arrive = page.getByTestId('place');
+  await expect(arrive).toHaveAttribute('data-place', P.id);
+  await expect(arrive.getByRole('heading', { level: 1 })).toHaveAttribute('lang', /^es/);
+  await expect(arrive.getByRole('heading', { level: 1 })).toContainText('Mercado Central');
+  await expect(arrive.getByTestId('window-view')).toBeVisible();
+  await expect(arrive.getByTestId('guide')).toContainText(P.guide);
+  await expect(arrive.getByTestId('guide-line')).toHaveAttribute('lang', /^es/);
+  await expect(arrive.getByTestId('place-ride')).toHaveText(/steps? · about \d+ min/);
+  await expect(arrive.getByTestId('place-go')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('tabbar')).toHaveCount(0);
+  await expect(arrive).not.toContainText(/streak|XP|points|overdue|missed|locked/i);
+  await bothModes(page, 'es-place');
+  await arrive.getByTestId('place-go').click();
   await expect(page).toHaveURL(/place=es\.place\.valencia-mercado/);
   await expect(page.getByTestId('tabbar')).toHaveCount(0);
   await runSession(page, 'es');
@@ -226,6 +242,9 @@ for (const lang of ['ja', 'fr'] as const) {
     // screenshots only: the stamp moment in this pack's colours
     await pickMinutes(page, 2);
     await page.getByTestId('start').click();
+    await page.getByTestId('place').waitFor();
+    await bothModes(page, `${lang}-place`);
+    await page.getByTestId('place-go').click();
     await runSession(page, lang);
     await page.getByTestId('stamp-moment').waitFor();
     await bothModes(page, `${lang}-stamp`);
