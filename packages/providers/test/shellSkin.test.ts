@@ -1,13 +1,22 @@
 // ADR-0056: a shell skin on the root element — data-shell plus the pack's colours as custom properties; switching
 // packs replaces the set; taking the shell off leaves nothing behind.
 import { describe, expect, it } from 'vitest';
-import { applyShellSkin, type SkinRoot } from '../src';
+import { applyShellSkin, cleanSkinVars, type SkinRoot } from '../src';
 
 function fakeRoot() {
   const props = new Map<string, string>();
   const root: SkinRoot = { dataset: { world: 'xx' }, style: { setProperty: (k, v) => void props.set(k, v), removeProperty: (k) => void props.delete(k) } };
   return { root, props };
 }
+
+describe('cleanSkinVars (what is written and what is stored for the pre-paint script)', () => {
+  it('keeps custom properties with plain colour values and drops everything else', () => {
+    expect(cleanSkinVars({ '--jd-bg': '#f6eedd', '--jn-bg': 'rgb(14, 19, 31)', color: '#111111', '--x': 'url(https://example.org/x)', '--y': 'red; background: blue', '--z': 5, '--BAD': '#000000' })).toEqual([
+      ['--jd-bg', '#f6eedd'],
+      ['--jn-bg', 'rgb(14, 19, 31)'],
+    ]);
+  });
+});
 
 describe('applyShellSkin', () => {
   it('sets data-shell and the custom properties, and reports what it set', () => {

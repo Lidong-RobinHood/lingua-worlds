@@ -268,3 +268,34 @@ test('a session started from the Trip tab wears the frame and ends on the stamp 
   await page.getByTestId('stamp-close').click();
   await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
 });
+
+// ADR-0056 phase 3: no flash of other colours — the blocking pre-paint script puts the last journey palette on the
+// page before any app code runs (here the app's scripts are held back, so only that script has run).
+test('the journey palette is painted before the app starts (light and dark)', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await openJourney(page);
+  await page.getByTestId('journal').waitFor();
+  await expect(page.locator('html')).toHaveAttribute('data-shell', 'journey');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('lingua-worlds:shell-skin') ?? 'null') as { id: string; vars: Record<string, string> } | null);
+  expect(stored?.id).toBe('journey');
+  const day = stored!.vars['--jd-bg']!;
+  const night = stored!.vars['--jn-bg']!;
+  expect(day).toMatch(/^#[0-9a-f]{6}$/);
+  // the running app keeps the browser chrome in the page colour
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', day);
+
+  await page.route('**/*', (route) => (route.request().resourceType() === 'script' && !route.request().url().includes('boot-world.js') ? route.abort() : route.continue()));
+  for (const [scheme, bg] of [['light', day], ['dark', night]] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.reload();
+    const html = page.locator('html');
+    await expect(html).toHaveAttribute('data-shell', 'journey');
+    await expect(html).toHaveAttribute('data-mode', scheme);
+    expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--jd-bg'))).toBe(day);
+    expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--jn-bg'))).toBe(night);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', bg);
+    const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe(rgb(bg));
+    await expect(page.getByTestId('journal')).toHaveCount(0);
+  }
+});

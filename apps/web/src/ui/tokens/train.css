@@ -1,0 +1,90 @@
+/* ADR-0056 "Night train" — the app's look (owner decision, 7 Dec 2026: the journey shell is the app). Part of the
+   first paint. Light = a warm DAY train, dark = the NIGHT train. A pack's journey palettes arrive on the root as
+   --jd-x (day) and --jn-x (night), plus --sd-x / --sn-x for the drawn scenes (appearance adapter; boot-world.js puts
+   the last ones back before the first paint). This file maps them onto the UI_SPEC §4.2 tokens, so every screen wears
+   the same palette, and gives the shared parts (buttons, cards, chips, sheets, the lesson) the flat look. Contrast:
+   journeyAa.test.ts checks every pair of every pack and of the neutral palette below. High contrast keeps the generic
+   AAA set of modes.css (the mapping steps aside). Own work: DESIGN_PROVENANCE.md. */
+
+/* neutral palette: before a language is chosen (welcome) and for a pack without journey colours */
+html[data-shell='journey'] {
+  --jd-bg: #f6eedd; --jd-surface: #fffaf0; --jd-surface-2: #eadfc8; --jd-text: #1b2030; --jd-text-muted: #4d5263; --jd-ok: #1f5a40; --jd-ok-soft: #dcead9; --jd-retry: #744a00; --jd-retry-soft: #f6e4b8; --jd-line: #b9ad94; --jd-focus: #0b3fae; --jd-primary: #1f4f6f; --jd-on-primary: #ffffff; --jd-accent: #1f4f8f; --jd-on-accent: #ffffff; --jd-primary-soft: #dde6ea; --jd-ornament: #8a7f68; --jd-ornament-2: #1f4f8f; --jd-frame: #1b2a4a; --jd-bar: #14233f; --jd-on-bar: #fbf6ea; --jd-on-bar-muted: #b9c3d9; --jd-stamp: #1f4f6f;
+  --jn-bg: #0e131f; --jn-surface: #182030; --jn-surface-2: #232d42; --jn-text: #f1eadb; --jn-text-muted: #abb1c0; --jn-ok: #93d6b0; --jn-ok-soft: #18332a; --jn-retry: #f1c56c; --jn-retry-soft: #3a2f15; --jn-line: #465069; --jn-focus: #a9c6ff; --jn-primary: #9fc6e6; --jn-on-primary: #0e131f; --jn-accent: #9cc0f2; --jn-on-accent: #0e131f; --jn-primary-soft: #1d2f3f; --jn-ornament: #7d8597; --jn-ornament-2: #5d8fd6; --jn-frame: #05070d; --jn-bar: #05070d; --jn-on-bar: #f1eadb; --jn-on-bar-muted: #abb1c0; --jn-stamp: #9fc6e6;
+}
+
+/* ---------- 1. tokens ---------- */
+:root[data-shell='journey'] {
+  /* shapes and type of the look (one definition for every language) */
+  --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-btn: 8px; --r-card: 10px; --r-sheet: 16px; --depth: 3px;
+  --font-display: 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans CJK JP', system-ui, sans-serif;
+  --j-font-label: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Hiragino Sans', monospace;
+  /* type scale: mega (one city name), header, ticket city, label; learning text keeps --t-md / --fs-reading */
+  --j-t-mega: clamp(2.5rem, 13.5vw, 3.75rem); --j-t-head: 1.25rem; --j-t-city: clamp(1rem, 4.6vw, 1.25rem); --j-t-label: 0.75rem;
+  /* journey-only roles; high contrast falls back to the generic text and page colours */
+  --j-frame: var(--c-text); --j-bar: var(--c-text); --j-on-bar: var(--c-bg); --j-on-bar-muted: var(--c-bg); --j-stamp: var(--c-text);
+  /* scene colours follow the mode in every contrast setting */
+  --sc-land: var(--sd-land); --sc-land2: var(--sd-land-2); --sc-road: var(--sd-road); --sc-paved: var(--sd-paved); --sc-water: var(--sd-water);
+  --sc-track: var(--sd-track); --sc-wall: var(--sd-wall); --sc-wall2: var(--sd-wall-2); --sc-roof: var(--sd-roof); --sc-leaf: var(--sd-leaf);
+  --sc-leaf2: var(--sd-leaf-2); --sc-accent: var(--sd-accent); --sc-wood: var(--sd-wood); --sc-stone: var(--sd-stone); --sc-slab: var(--sd-slab);
+  --sc-goods: var(--sd-goods); --sc-glass: var(--sd-glass); --sc-trunk: var(--sd-trunk); --sc-train-body: var(--sd-train-body);
+  --sc-train-stripe: var(--sd-train-stripe); --sc-skin: var(--sd-skin); --sc-hair: var(--sd-hair); --sc-coat: var(--sd-coat);
+  --sc-sky-top: var(--sd-sky-top); --sc-sky-mid: var(--sd-sky-mid); --sc-sky-low: var(--sd-sky-low); --sc-far: var(--sd-far);
+}
+:root[data-shell='journey'][data-mode='dark'] {
+  --sc-land: var(--sn-land); --sc-land2: var(--sn-land-2); --sc-road: var(--sn-road); --sc-paved: var(--sn-paved); --sc-water: var(--sn-water);
+  --sc-track: var(--sn-track); --sc-wall: var(--sn-wall); --sc-wall2: var(--sn-wall-2); --sc-roof: var(--sn-roof); --sc-leaf: var(--sn-leaf);
+  --sc-leaf2: var(--sn-leaf-2); --sc-accent: var(--sn-accent); --sc-wood: var(--sn-wood); --sc-stone: var(--sn-stone); --sc-slab: var(--sn-slab);
+  --sc-goods: var(--sn-goods); --sc-glass: var(--sn-glass); --sc-trunk: var(--sn-trunk); --sc-train-body: var(--sn-train-body);
+  --sc-train-stripe: var(--sn-train-stripe); --sc-skin: var(--sn-skin); --sc-hair: var(--sn-hair); --sc-coat: var(--sn-coat);
+  --sc-sky-top: var(--sn-sky-top); --sc-sky-mid: var(--sn-sky-mid); --sc-sky-low: var(--sn-sky-low); --sc-far: var(--sn-far);
+}
+/* day train (light) */
+:root[data-shell='journey'][data-mode]:not([data-contrast='high']) {
+  --c-bg: var(--jd-bg); --c-surface: var(--jd-surface); --c-surface-2: var(--jd-surface-2); --c-text: var(--jd-text); --c-text-muted: var(--jd-text-muted);
+  --c-primary: var(--jd-primary); --c-on-primary: var(--jd-on-primary); --c-accent: var(--jd-accent); --c-on-accent: var(--jd-on-accent);
+  --c-ok: var(--jd-ok); --c-ok-soft: var(--jd-ok-soft); --c-retry: var(--jd-retry); --c-retry-soft: var(--jd-retry-soft); --c-primary-soft: var(--jd-primary-soft);
+  --c-line: var(--jd-line); --c-focus: var(--jd-focus); --c-ornament: var(--jd-ornament); --c-ornament-2: var(--jd-ornament-2);
+  --j-frame: var(--jd-frame); --j-bar: var(--jd-bar); --j-on-bar: var(--jd-on-bar); --j-on-bar-muted: var(--jd-on-bar-muted); --j-stamp: var(--jd-stamp);
+  --pattern-bg: none; --pattern-opacity: 0;
+  color-scheme: light;
+}
+/* night train (dark; follows the phone) */
+:root[data-shell='journey'][data-mode='dark']:not([data-contrast='high']) {
+  --c-bg: var(--jn-bg); --c-surface: var(--jn-surface); --c-surface-2: var(--jn-surface-2); --c-text: var(--jn-text); --c-text-muted: var(--jn-text-muted);
+  --c-primary: var(--jn-primary); --c-on-primary: var(--jn-on-primary); --c-accent: var(--jn-accent); --c-on-accent: var(--jn-on-accent);
+  --c-ok: var(--jn-ok); --c-ok-soft: var(--jn-ok-soft); --c-retry: var(--jn-retry); --c-retry-soft: var(--jn-retry-soft); --c-primary-soft: var(--jn-primary-soft);
+  --c-line: var(--jn-line); --c-focus: var(--jn-focus); --c-ornament: var(--jn-ornament); --c-ornament-2: var(--jn-ornament-2);
+  --j-frame: var(--jn-frame); --j-bar: var(--jn-bar); --j-on-bar: var(--jn-on-bar); --j-on-bar-muted: var(--jn-on-bar-muted); --j-stamp: var(--jn-stamp);
+  color-scheme: dark;
+}
+
+/* ---------- 2. the shared parts in the look: flat, thin lines, one slab for the main action ---------- */
+:root[data-shell='journey'][data-mode] {
+  --bw-chunky: 1px; --c-line-edge: transparent; --c-primary-edge: color-mix(in srgb, var(--c-primary) 70%, #000); --fw-bold: 700; --fw-black: 800;
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-world: cubic-bezier(0.2, 0.8, 0.2, 1); --e-1: none; --e-2: none; --e-3: 0 12px 28px rgb(0 0 0 / 16%);
+}
+:root[data-shell='journey'] :is(h1, h2, h3) { letter-spacing: 0; }
+:root[data-shell='journey'] .screen > h1::after { content: none; }
+:root[data-shell='journey'] .btn-primary { border-color: var(--c-primary); }
+:root[data-shell='journey'] .btn-wide.btn-primary { font: 800 1.1875rem/1.15 var(--font-display); font-stretch: condensed; letter-spacing: 0.04em; text-transform: uppercase; }
+:root[data-shell='journey'] :is(.pill, .seg-opt, .choice, .lang-chip)[aria-pressed='true'], :root[data-shell='journey'] .choice[aria-checked='true'] { box-shadow: none; }
+:root[data-shell='journey'] :is(input[type='text'], input[type='search'], input[type='password'], input[type='number'], input[type='email'], input[type='url'], textarea, select) { border-width: 2px; }
+:root[data-shell='journey'] .fb-ico, :root[data-shell='journey'] .choice-check, :root[data-shell='journey'] .stat, :root[data-shell='journey'] .step-done { animation: none; }
+:root[data-shell='journey'] .tile:hover { transform: none; }
+
+/* ---------- 3. the lesson and its feedback ---------- */
+:root[data-shell='journey'] .lesson-top { gap: var(--s-2); border-bottom: 1px solid var(--c-line); }
+:root[data-shell='journey'] .pbar { height: 4px; border-radius: 2px; }
+:root[data-shell='journey'] .pbar-fill { min-width: 0; border-radius: 2px; background: var(--c-primary); transition: width var(--d-slow) ease-out; }
+:root[data-shell='journey'] .pbar-fill::after { content: none; }
+:root[data-shell='journey'] .pbar-text { min-width: 0; padding-right: var(--s-1); font: 500 var(--j-t-label)/1 var(--j-font-label); letter-spacing: 0.1em; white-space: nowrap; }
+/* feedback: a flat sheet with a coloured top edge; "not quite" is amber in every pack (never the pack's accent, which may be a red) */
+:root[data-shell='journey'] .fb-panel { padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom, 0px)); border-top-width: 4px; animation-timing-function: ease-out; }
+:root[data-shell='journey'] .fb-panel[data-tone='retry'] { --fb-edge: var(--c-retry); }
+:root[data-shell='journey'] .fb-head { gap: var(--s-2); font: 800 var(--t-lg)/1.1 var(--font-display); font-stretch: condensed; letter-spacing: 0.04em; text-transform: uppercase; }
+:root[data-shell='journey'] .fb-head .fb-ico { width: 32px; height: 32px; border: 2px solid currentcolor; background: none; color: inherit; animation: none; }
+:root[data-shell='journey'] .fb-head .fb-ico .icon { width: 18px; height: 18px; }
+:root[data-shell='journey'] .fb-mascot { display: none; }
+:root[data-shell='journey'] .task-label { font: 800 var(--t-lg)/1.2 var(--font-display); font-stretch: condensed; letter-spacing: 0.01em; }
+:root[data-shell='journey'] .prompt-card { padding: var(--s-4); }
+:root[data-shell='journey'] .hook-notes { border-left-color: var(--c-text-muted); }

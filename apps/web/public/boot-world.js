@@ -35,4 +35,22 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', chrome.themeColor);
   }
+  // ADR-0056: the shell skin (the pack's journey colours) as it was last set, so the first paint already wears it.
+  // The same two patterns as the adapter's cleanSkinVars; the page colours without stored values are those of the
+  // neutral palette in src/ui/tokens/train.css (journeyAa.test.ts keeps them equal).
+  var shell = read('shell-skin');
+  if (shell && shell.id === 'journey') {
+    root.setAttribute('data-shell', 'journey');
+    var vars = shell.vars && typeof shell.vars === 'object' ? shell.vars : {};
+    Object.keys(vars).forEach(function (k) {
+      if (/^--[a-z0-9-]+$/.test(k) && typeof vars[k] === 'string' && /^[#a-z0-9 (),.%-]+$/i.test(vars[k])) root.style.setProperty(k, vars[k]);
+    });
+    if (contrast !== 'high') {
+      var stored = vars[mode === 'dark' ? '--jn-bg' : '--jd-bg'];
+      var page = typeof stored === 'string' && /^#[0-9a-f]{6}$/i.test(stored) ? stored : mode === 'dark' ? '#0e131f' : '#f6eedd';
+      root.style.backgroundColor = page;
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', page);
+    }
+  }
 })();
