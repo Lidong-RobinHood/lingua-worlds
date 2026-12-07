@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
+import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, uuidv7, helpLangs } from '@lw/core';
 import type { OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
@@ -115,7 +115,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       // "Continue where you left off": the opener stays (floor) but does not replay the scene already met
       const left = query.resume === '1' ? resumeFor(await s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY), lang, s.clock.localDayKey(s.clock.now())) : undefined;
       const resumed = left ? { resumed: { sceneIds: left.scenes ?? [] } } : {};
-      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, ...(themed ? { themes: themed.themes } : {}), soundOff, context: (query.context ?? 'home') as PickerContext, ...resumed, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
+      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: helpLangs(profile), calibrationLangs, manifest: entry.pack.manifest, floor, ...(themed ? { themes: themed.themes } : {}), soundOff, context: (query.context ?? 'home') as PickerContext, ...resumed, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
       const list: DeepItem[] = p.deep ? p.deep.items : p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
@@ -295,7 +295,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
 
   async function saveHook(type: MnemonicRow['type'], text: string, source: MnemonicRow['source']) {
     if (!step || !profile) return;
-    const re = await s.runner.saveHook({ pack, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, type, text, source, supportLangs: profile.supportLangs });
+    const re = await s.runner.saveHook({ pack, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, type, text, source, supportLangs: helpLangs(profile) });
     if (re) {
       const item: PlanItem = { kind: 'review', id: `retest:${re.task.unitId}|${re.task.facet}`, step: re, production: re.task.checkWith === 'pack', seconds: 0 };
       // the hooked re-test replaces a pending re-ask of the same card
@@ -414,8 +414,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const floorExtra = (it: PlanItem) => {
     const th = themeRef.current;
     if (!th) return undefined;
-    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} entry={entry} theme={th.theme} support={profile.supportLangs} />;
-    if (it.kind === 'culture' && th.culture && th.tip) return <MediaCorner pack={pack} tip={th.tip} support={profile.supportLangs} />;
+    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} entry={entry} theme={th.theme} support={helpLangs(profile)} />;
+    if (it.kind === 'culture' && th.culture && th.tip) return <MediaCorner pack={pack} tip={th.tip} support={helpLangs(profile)} />;
     return undefined;
   };
   if (phase === 'floor' && item)
@@ -430,14 +430,14 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             all={items}
             pack={pack}
             clips={s.clips}
-            support={profile.supportLangs}
+            support={helpLangs(profile)}
             situations={[...new Set(items.flatMap((x) => { const sit = situationOf(x); return sit ? [sit] : []; }))]}
             now={() => s.clock.now().getTime()}
             onCapture={async (text) => void (await s.runner.capture({ profileId: profile.id, lang, text, sessionId: sessionId.current }))}
             onDone={next}
           />
         ) : (
-          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
+          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={helpLangs(profile)} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
         )}
         <p className="muted small">{t('common.unreviewed')}</p>
       </LessonShell>
@@ -528,11 +528,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   }
 
   if (phase === 'intro' && step) {
-    const info = unit ? introOf(unit, profile.supportLangs) : undefined;
+    const info = unit ? introOf(unit, helpLangs(profile)) : undefined;
     return (
       <LessonShell {...shell}>
-        <IntroCard entry={entry} info={info} picked={introCtx} support={profile.supportLangs} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
-          <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />
+        <IntroCard entry={entry} info={info} picked={introCtx} support={helpLangs(profile)} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
+          <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} />
         </IntroCard>
         {footer}
         <button
@@ -600,12 +600,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
-          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />}
+          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} />}
         {sheet === 'rescue' && (
           <RescueSheet
             pack={pack}
             unitId={step.task.unitId}
-            support={profile.supportLangs}
+            support={helpLangs(profile)}
             onSave={(type, text, source) => void saveHook(type, text, source)}
             onDecline={(never) => {
               void s.runner.declineRescue({ lang, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, never });

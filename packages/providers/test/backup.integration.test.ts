@@ -15,7 +15,7 @@ const T0 = Date.UTC(2026, 0, 5, 9);
 async function deviceWithReviews(deps = freshIdb(), idPrefix = 'e', start = T0) {
   const repos = await DexieRepos.open(deps);
   await repos.core.setMeta('deviceId', `dev-${idPrefix}`);
-  await repos.core.putProfile({ id: 'p1', displayName: 'Me', repertoire: { languages: [] }, supportLangs: [], uiLang: 'x', goals: [], contexts: [], defaultMinutes: 5, createdAt: 1, updatedAt: start });
+  await repos.core.putProfile({ id: 'p1', displayName: 'Me', repertoire: { languages: [] }, supportLangs: ['yy'], uiLang: 'x', goals: [], contexts: [], defaultMinutes: 5, createdAt: 1, updatedAt: start });
   await repos.core.loadTables({ secrets: [{ profileId: 'p1', providerId: 'llm-x', ciphertext: new ArrayBuffer(4), iv: new Uint8Array(12), keyRef: 'device', createdAt: 1 }] });
   const l = await repos.lang('xx');
   let card: CardRow = newCardRow('p1', 'xx.u1', 'R', new Date(start));
@@ -51,6 +51,8 @@ describe('backup round trip', () => {
     expect(await lb.listEvents('p1')).toEqual(beforeEvents);
     expect(await lb.listCards('p1')).toEqual(beforeCards);
     expect((await b.core.listProfiles()).map((p) => p.id)).toEqual(['p1']);
+    // ADR-0058: a backup from before the one-app-language change: its first gloss language becomes the app language
+    expect((await b.core.listProfiles()).map((p) => [p.uiLang, 'supportLangs' in p])).toEqual([['yy', false]]);
     b.close();
   });
 

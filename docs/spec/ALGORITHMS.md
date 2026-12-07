@@ -1320,6 +1320,7 @@ With the setting "New items in the evening" (default on): after `eveningFromHour
 Unit tests: weight applied only after 17:00; bonus only for items introduced after 17:00 on the previous day; daily budget unchanged.
 
 ### 26.6 Prompt rotation across support languages and modes
+**[ADR-0058]** The learner now has ONE help language (the app language), so the cue language does not rotate in the app: `supportLangs` passed to the engine is `[uiLang]`. The rotation below still applies to cue modes and stays in the engine for a future multi-language option.
 For tasks that show a cue (gloss, translation cue, situation line), `chooseCue(unit, facet, profile, rng)` rotates: cue language over the learner's support languages known at ≥ B2 that the pack's glosses cover (e.g. zh, de, en for the owner), and cue mode over text gloss, TL paraphrase (dial ≥ 3, where the pack has one), audio cue and situation picture. Score = 1 + `CUE_ROTATION_BONUS` (0.3) if the language differs from the unit's last cue + 0.3 if the mode differs; ties by `rng`. False-friend and grammar explanations still follow §23.4. The cue language never affects grading.
 Unit tests: three consecutive reviews of a unit use at least two cue languages when three are available; a language below B2 is never used; explanation language follows §23.4.
 

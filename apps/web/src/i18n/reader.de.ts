@@ -79,6 +79,7 @@ export const readerDe: Record<ReaderKey, string> = {
   'word.hintNote': 'Ein Wort während einer Frage nachzuschlagen zählt als Hilfe.',
   'word.common': 'Häufiges Wort',
   'word.draftedTag': 'KI-Entwurf, noch nicht geprüft',
+  'word.dictInLang': 'Wörterbuch-Bedeutungen auf {lang}',
   'word.strokes': '{n} Striche',
   'word.lineRomanised': 'Die Zeile in {name}',
   'reader.aidSmartHelp': 'Smart zeigt Lesungen nur über Wörtern, die du noch nicht kennst.',

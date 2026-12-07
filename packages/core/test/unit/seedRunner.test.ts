@@ -1,6 +1,6 @@
 // M1 session helpers: content-row mapping, meaning-recall check, onboarding defaults.
 import { describe, expect, it } from 'vitest';
-import { checkGloss, defaultSupportLangs, dropLeaked, introOf, newProfile, seedUnitOf } from '../../src';
+import { checkGloss, dropLeaked, introOf, newProfile, seedUnitOf } from '../../src';
 import type { ContentUnitRow, PackManifestLite, RecallTask } from '../../src';
 
 const lex: ContentUnitRow = { id: 'xx.lexeme.a', kind: 'lexeme', difficulty: 70, json: { record: { lemma: 'kaba', reading: 'ka-ba', glosses: { en: 'to place an order', de: 'bestellen' }, active: true }, order: 4 } };
@@ -44,18 +44,9 @@ describe('checkGloss (meaning recall)', () => {
 
 describe('onboarding defaults', () => {
   const m = (lang: string, support: string[]): PackManifestLite => ({ id: lang, lang, bcp47: lang, displayName: {}, tier: 'full', supportLanguages: support, lexemeEntry: 'read', releaseSlices: [], levels: [], levelsReceptionOnly: false, frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, written_production: 6 }, skillOffsetOverrides: {} },  copy: { almost: '' } });
-  it('support languages = repertoire languages every pack supports, strongest first', () => {
-    const rep = [
-      { lang: 'aa', level: 'B2' as const, source: 'self' as const, acquisition: 'learned' as const },
-      { lang: 'bb', level: 'native' as const, source: 'self' as const, acquisition: 'native' as const },
-      { lang: 'cc', level: 'C1' as const, source: 'self' as const, acquisition: 'learned' as const },
-    ];
-    expect(defaultSupportLangs(rep, [['aa', 'bb', 'cc'], ['aa', 'bb']], 'aa')).toEqual(['bb', 'aa']);
-    expect(defaultSupportLangs([], [['aa']], 'aa')).toEqual(['aa']);
-  });
   it('creates one profile-language row per pack with the role and level', () => {
-    const { profile, langs } = newProfile({ id: 'p1', now: 5, uiLang: 'aa', repertoire: [], supportLangs: ['aa'], packs: [{ manifest: m('xx', ['aa']), role: 'study', selfRatedLevel: 'L2' }, { manifest: m('yy', ['aa']), role: 'trial' }] });
-    expect(profile.supportLangs).toEqual(['aa']);
+    const { profile, langs } = newProfile({ id: 'p1', now: 5, uiLang: 'aa', repertoire: [], packs: [{ manifest: m('xx', ['aa']), role: 'study', selfRatedLevel: 'L2' }, { manifest: m('yy', ['aa']), role: 'trial' }] });
+    expect(profile.uiLang).toBe('aa');
     expect(langs.map((l) => [l.lang, l.role, l.selfRatedLevel ?? null, l.accentStrictness])).toEqual([['xx', 'study', 'L2', 'lenient'], ['yy', 'trial', null, 'lenient']]);
   });
 });

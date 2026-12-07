@@ -79,6 +79,7 @@ export const readerZh: Record<ReaderKey, string> = {
   'word.hintNote': '答题时查词会算作一次提示。',
   'word.common': '常用词',
   'word.draftedTag': 'AI 草拟，尚未审核',
+  'word.dictInLang': '词典释义（{lang}）',
   'word.strokes': '{n} 画',
   'word.lineRomanised': '整句的{name}',
   'reader.aidSmartHelp': '“智能”只在你还不认识的词上显示读音。',

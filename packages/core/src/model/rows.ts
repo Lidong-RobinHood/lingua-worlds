@@ -38,7 +38,9 @@ export interface ProfileRow extends Mutable {
   id: string;
   displayName: string;
   repertoire: LanguageBackground;
-  supportLangs: string[];
+  /** @deprecated ADR-0058: profiles written before core DB v2 only; the migration folds it into `uiLang`. Never read. */
+  supportLangs?: string[];
+  /** ADR-0058: the app language — the ONE language of everything that is not the target language. */
   uiLang: string;
   goals: string[];
   contexts: PickerContext[];

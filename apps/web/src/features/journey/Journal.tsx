@@ -4,7 +4,7 @@
 // (ALGORITHMS §9); a short day simply has fewer steps. No points, no streaks, nothing "missed" (golden rule 11).
 // A pack without journey data shows the classic Today screen.
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { EPISODE_MINUTES, todayPlace } from '@lw/core';
+import { EPISODE_MINUTES, todayPlace, helpLangs } from '@lw/core';
 import type { JournalPage, JourneyText, PassportPlace, PickerContext, StampRow } from '@lw/core';
 import { Home } from '../home/Home';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
@@ -94,7 +94,7 @@ function JournalHome() {
     const pl = langs.find((l) => l.lang === lang);
     if (!pl) return;
     let live = true;
-    void s.runner.plan({ profileId: profile.id, lang, minutes: prefs.minutes, profile: pl.profile, supportLangs: profile.supportLangs, context: prefs.context as PickerContext }).then((p) => live && setPlan({ steps: p.steps.length, min: p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0 }));
+    void s.runner.plan({ profileId: profile.id, lang, minutes: prefs.minutes, profile: pl.profile, supportLangs: helpLangs(profile), context: prefs.context as PickerContext }).then((p) => live && setPlan({ steps: p.steps.length, min: p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0 }));
     return () => {
       live = false;
     };
@@ -113,7 +113,7 @@ function JournalHome() {
   }, [s, tl]);
 
   if (!profile || !lang || !journey || !entry) return null;
-  const readerLangs = [uiLang, ...profile.supportLangs];
+  const readerLangs = helpLangs(profile);
   const g = (x: JourneyText) => glossOf(x, readerLangs);
   const today = todayPlace(journey.places, book?.stamps ?? [], s.clock.localDayKey(s.clock.now()));
   if (!today) return <Home />;

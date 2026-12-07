@@ -2,7 +2,7 @@
 // 10 / 20 / 40-minute placement (§6.4: skill cells, then cluster cells). One recall item at a time with "I don't
 // know", always skippable; result = the rulers. Probe answers never schedule existing cards and never count for mastery.
 import { useEffect, useRef, useState } from 'react';
-import { PLACEMENT_MINUTES, MINI_PLACEMENT, uuidv7 } from '@lw/core';
+import { PLACEMENT_MINUTES, MINI_PLACEMENT, uuidv7, helpLangs } from '@lw/core';
 import type { PlannedCell, RecallTask } from '@lw/core';
 import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
@@ -54,7 +54,7 @@ export function Placement({ lang, query }: { lang: string; query: Record<string,
       setAfter(await s.runner.levels({ profileId: profile.id, lang, manifest: entry.pack.manifest }));
       return;
     }
-    const next = await s.placement.next({ profileId: profile.id, lang, manifest: entry.pack.manifest, cell, asked: asked.current, sessionId: sessionId.current, supportLangs: profile.supportLangs });
+    const next = await s.placement.next({ profileId: profile.id, lang, manifest: entry.pack.manifest, cell, asked: asked.current, sessionId: sessionId.current, supportLangs: helpLangs(profile) });
     if (!next) {
       // §6.4 cell done: inference and seeds for the full placement (the quick check only moves θ, as in §6.4a)
       if (minutes !== QUICK) {

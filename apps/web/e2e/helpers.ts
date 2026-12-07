@@ -49,7 +49,7 @@ const levelPill = (l: string) => (l === 'beginner' ? 'Just starting' : l);
 
 /**
  * UI_SPEC §3.1 "first win first" (ADR-0048): welcome → pick languages → level → "Skip for now" (tests start without a
- * session) → goal → languages you know → explanations → keep data → app language → done.
+ * session) → goal → languages you know → keep data → app language (the one help language, ADR-0058) → done.
  */
 export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.goto('./');
@@ -84,8 +84,6 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
     await sheet.waitFor({ state: 'detached' });
     await page.getByRole('group', { name: `Level: ${l.name}` }).getByRole('button', { name: l.level, exact: true }).click();
   }
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'Explanations in' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'Keep your data' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();

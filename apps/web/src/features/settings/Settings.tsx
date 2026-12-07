@@ -103,6 +103,7 @@ export function Settings() {
           <span className="row-title" id="ui-lang-label">
             {t('settings.uiLang')}
           </span>
+          <span className="row-sub" data-testid="ui-lang-help">{t('settings.uiLangHelp')}</span>
           <Pills variant="seg" label={t('settings.uiLang')} options={s.uiLangs} value={uiLang} onChange={(l) => void changeUiLang(l)} render={(l) => languageName(l, l)} />
         </div>
       </RowGroup>

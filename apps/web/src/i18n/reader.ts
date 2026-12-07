@@ -79,6 +79,7 @@ export const readerEn = {
   'word.hintNote': 'Looking a word up during a question counts as a hint.',
   'word.common': 'Common word',
   'word.draftedTag': 'AI-drafted, not reviewed yet',
+  'word.dictInLang': 'Dictionary meanings in {lang}',
   'word.strokes': '{n} strokes',
   'word.lineRomanised': 'The line in {name}',
   'reader.aidSmartHelp': 'Smart shows readings only over words you do not know yet.',

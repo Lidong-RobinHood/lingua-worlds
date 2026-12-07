@@ -69,9 +69,11 @@ test('onboarding first win (ES, taps only): welcome → language → level → 2
   await page.getByRole('button', { name: 'Later' }).click();
   await page.getByRole('heading', { name: 'Hello!' }).waitFor();
   await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '15');
-  const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { repertoire: { languages: { lang: string; level: string }[] }; supportLangs: string[] }[];
+  const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { repertoire: { languages: { lang: string; level: string }[] }; uiLang: string; supportLangs?: string[] }[];
   expect(profile!.repertoire.languages.map((l) => `${l.lang}:${l.level}`)).toEqual(['en:native']);
-  expect(profile!.supportLangs.length).toBeGreaterThan(0);
+  // ADR-0058: one help language — the app language, no second gloss-language list
+  expect(profile!.uiLang).toBe('en');
+  expect(profile!.supportLangs).toBeUndefined();
 });
 
 test('tab bar: Today · Path · Practice · Library · Me; Library links to #/library/<lang>; axe light and dark', async ({ page }) => {

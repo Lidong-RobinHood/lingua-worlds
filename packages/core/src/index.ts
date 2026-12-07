@@ -52,6 +52,7 @@ export * from './session/SayIt';
 export * from './session/SeedRunner';
 export * from './session/PlacementService';
 export * from './profile/newProfile';
+export * from './profile/appLanguage';
 export * from './engine/AuditService';
 export * from './engine/PlateauDetector';
 export * from './engine/WhyProbeService';

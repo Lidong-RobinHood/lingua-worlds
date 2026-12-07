@@ -3,7 +3,7 @@
 // behind one "Change" chip (sheet). Quests, calendar, culture, story, exam and the album sit behind "More".
 // Screen 2/5/15/30/60 min (30/60 = §11 deep session with the allocator's "why" lines); trial packs apart.
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { EPISODE_MINUTES, deepBudgetOf, parseExplain } from '@lw/core';
+import { EPISODE_MINUTES, deepBudgetOf, parseExplain, helpLangs } from '@lw/core';
 import type { PickerContext } from '@lw/core';
 import { Pills, Screen, Sheet } from '../../ui/components/Screen';
 import { Icon } from '../../ui/components/Icon';
@@ -78,7 +78,7 @@ export function Home() {
     if (!profile || !lang) return;
     const pl = langs.find((l) => l.lang === lang)!;
     let live = true;
-    void s.runner.plan({ profileId: profile.id, lang, minutes: prefs.minutes, profile: pl.profile, supportLangs: profile.supportLangs, context: prefs.context as PickerContext }).then((p) => {
+    void s.runner.plan({ profileId: profile.id, lang, minutes: prefs.minutes, profile: pl.profile, supportLangs: helpLangs(profile), context: prefs.context as PickerContext }).then((p) => {
       if (!live) return;
       setEstMin(p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0);
       setWhy(p.explanation ?? []);
