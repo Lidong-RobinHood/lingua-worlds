@@ -245,6 +245,7 @@ for (const width of [839, 500, 320]) {
     const fs = await px(cap);
     expect(c.height).toBeLessThan(fs * 2.2); // one line
     expect(await cap.evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true); // nothing cut off
+    await page.locator('.j-ringrow').first().evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
     if (process.env.SHOTS) await page.locator('.j-ringrow').first().screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/goal-ring-${width}.png` });
   });
 }

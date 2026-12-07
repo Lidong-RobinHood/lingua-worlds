@@ -220,7 +220,7 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .goal-ring[data-full='true'] svg { animation: lw-ring-pulse var(--d-reward) ease-out var(--d-reward) 1 backwards; }
 @keyframes lw-ring-num { from { opacity: 0; transform: translateY(6px) scale(0.92); } }
 /* a slide, not a fade: text is never shown at low contrast while it moves in (axe colour-contrast) */
-@keyframes lw-ring-goal { from { transform: translateX(-6px); } }
+@keyframes lw-ring-goal { from { transform: translateY(3px); } }
 @keyframes lw-ring-pulse { 40% { transform: rotate(-90deg) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .goal-ring .goal-num > span, .goal-caption b, .goal-ring svg { animation: none !important; } }
 :root[data-motion='reduced'] :is(.goal-ring .goal-num > span, .goal-caption b, .goal-ring svg, .goal-ring .fill) { animation: none !important; }
