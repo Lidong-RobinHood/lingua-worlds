@@ -10,6 +10,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
+import { focusOnMount } from '../../ui/components/focusOnMount';
 import { Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
 import { SceneArt } from '../../ui/components/journey/Scene';
@@ -112,7 +113,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
       </p>
       {/* learner check S2-6: the main action is docked at the bottom edge, so it is on the first screen at any height */}
       <div className="j-dock">
-        <button type="button" className="j-cta" data-testid="stamp-close" autoFocus onClick={onDone}>
+        <button type="button" className="j-cta" data-testid="stamp-close" ref={focusOnMount} onClick={onDone}>
           {tj('journey.stamp.close')}
         </button>
       </div>

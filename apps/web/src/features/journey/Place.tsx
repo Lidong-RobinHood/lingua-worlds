@@ -10,6 +10,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
 import { Icon } from '../../ui/components/Icon';
+import { focusOnMount } from '../../ui/components/focusOnMount';
 import { Skeleton } from '../../ui/components/Screen';
 import { WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
@@ -93,7 +94,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
         )}
       </section>
       <div className="j-dock">
-        <button type="button" className="j-cta" data-testid="place-go" autoFocus onClick={start} disabled={plan?.steps === 0}>
+        <button type="button" className="j-cta" data-testid="place-go" ref={focusOnMount} onClick={start} disabled={plan?.steps === 0}>
           {tj('journey.place.start')}
           <small data-testid="place-ride">{ride}</small>
         </button>

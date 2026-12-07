@@ -328,7 +328,8 @@ test('stamp moment: "Close the journal" is on the first screen at 839 and 500 px
     });
   for (const height of [839, 500]) {
     await page.setViewportSize({ width: 412, height });
-    await page.evaluate(() => window.scrollTo(0, 0));
+    // 839: as the moment opens (not scrolled by the app); 500: back at the top after the resize
+    if (height !== 839) await page.evaluate(() => window.scrollTo(0, 0));
     await expect.poll(clear, { message: `Close the journal at ${height} px` }).toEqual({ scrolled: false, inView: true, hit: true });
     if (SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/stamp-first-screen-${height}.png` });
     // the end of the page: the last button clears the dock
@@ -340,6 +341,34 @@ test('stamp moment: "Close the journal" is on the first screen at 839 and 500 px
   }
   await close.click();
   await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
+});
+
+// learner check S2-7: the place screen opened already scrolled down. A route change starts at the top of the page.
+// The cause: the screen's entry animation (a transform) made the docked button scroll the page when it took focus.
+test('Journal → place: the place screen opens at the top (scrollY 0)', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 412, height: 839 });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  // one visit first: the place screen of a place already visited is longer (the reviewer's case)
+  await openJourney(page);
+  await page.goto('./#/session/new?lang=es&minutes=2&context=home');
+  await runSession(page, 'es');
+  await page.getByTestId('stamp-close').click();
+  for (const height of [839, 500]) {
+    await page.setViewportSize({ width: 412, height });
+    await openJourney(page);
+    await page.getByTestId('ticket-ride').getByText(/step/).waitFor();
+    // the Journal was read further down before boarding
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await pickMinutes(page, height === 839 ? 15 : 5); // the reviewer's path: the time sheet first
+    await page.getByTestId('start').click();
+    await page.getByTestId('place-go').waitFor();
+    await page.waitForTimeout(600); // late content (scene, plan) has arrived
+    expect(await page.evaluate(() => window.scrollY), `scrollY at ${height} px`).toBe(0);
+    await expect(page.getByTestId('place-go')).toBeFocused(); // the main button still takes focus, without scrolling
+    await expect(page.locator('.j-place-name')).toBeInViewport();
+    if (SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/place-top-${height}.png` });
+  }
 });
 
 // ADR-0056 phase 3: no flash of other colours — the blocking pre-paint script puts the last journey palette on the
