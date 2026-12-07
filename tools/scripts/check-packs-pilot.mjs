@@ -120,7 +120,7 @@ export function pilotChecks(id, dir, read) {
 
   pdChecks(dir, check); // ADR-0050 (Proposed): PD retellings, when the pack ships them
   hooksChecks(dir, check); // ADR-0053 (Proposed): memory hooks, session themes and media corner, when shipped
-  cuesChecks(dir, check); // ADR-0058 task cues, when shipped
+  cuesChecks(dir, check); // ADR-0059 task cues, when shipped
   for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
   // human review state (verification S9): automatic checks never stand in for the native-speaker review
   const ck = resolve(dir, 'floor/CHECKED.md');

@@ -1,8 +1,8 @@
-// ADR-0058: one help language — the profile's app language is the only source; defaults and the profile migration.
+// ADR-0059: one help language — the profile's app language is the only source; defaults and the profile migration.
 import { describe, expect, it } from 'vitest';
 import { helpLangs, migrateAppLanguage, newProfile, pickAppLanguage } from '../../src';
 
-describe('app language (ADR-0058)', () => {
+describe('app language (ADR-0059)', () => {
   it('default: the first device language that has a catalog, else the fallback', () => {
     expect(pickAppLanguage(['bb-XX', 'aa'], ['aa', 'bb'], 'aa')).toBe('bb');
     expect(pickAppLanguage(['qq', 'AA-yy'], ['aa', 'bb'], 'bb')).toBe('aa');

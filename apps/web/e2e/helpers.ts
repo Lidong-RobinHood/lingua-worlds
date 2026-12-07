@@ -49,7 +49,7 @@ const levelPill = (l: string) => (l === 'beginner' ? 'Just starting' : l);
 
 /**
  * UI_SPEC §3.1 "first win first" (ADR-0048): welcome → pick languages → level → "Skip for now" (tests start without a
- * session) → goal → languages you know → keep data → app language (the one help language, ADR-0058) → done.
+ * session) → goal → languages you know → keep data → app language (the one help language, ADR-0059) → done.
  */
 export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.goto('./');

@@ -1,4 +1,4 @@
-// ADR-0058 clear task cards: one app language for everything that is not the target language (de, then en), the
+// ADR-0059 clear task cards: one app language for everything that is not the target language (de, then en), the
 // "Complete the sentence" help ladder (blank → "Show the pattern" (a hint) → "Choose from pieces" (ADR-0047, Hard at
 // weight 0.5)) with "I don't know" kept, and the notice card tapping whole tokens with a plain-meaning instruction.
 // Evidence is read back from the event log. ja (build-time tokens) and the ES proof (golden rule 2). axe light + dark.

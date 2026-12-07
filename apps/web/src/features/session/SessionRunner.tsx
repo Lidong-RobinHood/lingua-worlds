@@ -68,7 +68,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [collapsed, setCollapsed] = useState(false);
   const [noticeIdx, setNoticeIdx] = useState(0);
   const [hints, setHints] = useState(0);
-  /** ADR-0058 task cues of the pack (pattern + plain meaning per grammar unit), loaded on demand */
+  /** ADR-0059 task cues of the pack (pattern + plain meaning per grammar unit), loaded on demand */
   const [cues, setCues] = useState<PackTaskCues | undefined>();
   const [sheet, setSheet] = useState<'rescue' | 'leech' | 'saved' | 'done' | undefined>();
   const [i, setI] = useState(0);
@@ -113,7 +113,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const soundOff = query.sound === 'off';
     void (async () => {
       const floor = await entry.loadFloor();
-      // ADR-0058: pieces from the pack's splitter or its build-time tokens; the task cues for the cards
+      // ADR-0059: pieces from the pack's splitter or its build-time tokens; the task cues for the cards
       const tokenize = await piecesTokenizer(entry.pack);
       void entry.pack.cues?.load().then((c) => live && setCues(c), () => undefined);
       const themed = await loadThemes(entry.pack); // §9.7 theme of the day (ADR-0053)
@@ -364,7 +364,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const prog = progressOf(items, i);
   const progress = prog.total ? t('session.progress', { i: prog.at, n: prog.total }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small unreviewed-note" data-testid="unreviewed">{t('common.unreviewed')}</p> : null;
-  /** ADR-0058: the plain cue of a unit in the app language (pattern + meaning), from the pack cues, else its gloss */
+  /** ADR-0059: the plain cue of a unit in the app language (pattern + meaning), from the pack cues, else its gloss */
   const cueOf = (unitId: string) => taskCueFor({ unitId, cues, glosses: step?.intro?.id === unitId ? step.intro.glosses : undefined, langs: helpLangs(profile) });
   const hint = () => setHints((h) => h + 1);
   /** "Not quite": the pack's own word (TL, a touch of immersion) with the app-language words beside it */

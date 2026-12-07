@@ -26,7 +26,7 @@ export async function loadCatalog(lang: string): Promise<Catalog> {
   return en;
 }
 
-/** ADR-0058 default app language: the first device language that has a catalog, else English. */
+/** ADR-0059 default app language: the first device language that has a catalog, else English. */
 export function pickUiLang(device: string[]): string {
   return pickAppLanguage(device, UI_LANGS, FALLBACK_UI_LANG);
 }

@@ -35,7 +35,7 @@ export function hooksChecks(dir, check) {
 }
 
 /**
- * ADR-0058 task cues (capability `cues`, content/seed/cues.json): optional; when present every seed grammar unit has a
+ * ADR-0059 task cues (capability `cues`, content/seed/cues.json): optional; when present every seed grammar unit has a
  * pattern and a plain meaning in every support language, the file says it is AI-drafted, and no meaning is a link.
  */
 export function cuesChecks(dir, check) {

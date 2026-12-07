@@ -11,7 +11,7 @@ import { useServices, type PackEntry } from '../../state/services';
 import { ListenButtons } from '../../ui/components/Kit';
 import { TapText } from './TapText';
 
-export function IntroCard({ entry, info, cue, picked, support, collapsed, onExpand, children }: { entry: PackEntry; info: UnitIntro | undefined; /** ADR-0058 plain meaning + pattern (pack task cue) */ cue?: TaskCue | undefined; /** a shown sentence of the unit, for items without an example of their own */ picked: ContentContextRow | undefined; support: readonly string[]; collapsed: boolean; onExpand(): void; children?: ReactNode }) {
+export function IntroCard({ entry, info, cue, picked, support, collapsed, onExpand, children }: { entry: PackEntry; info: UnitIntro | undefined; /** ADR-0059 plain meaning + pattern (pack task cue) */ cue?: TaskCue | undefined; /** a shown sentence of the unit, for items without an example of their own */ picked: ContentContextRow | undefined; support: readonly string[]; collapsed: boolean; onExpand(): void; children?: ReactNode }) {
   const s = useServices();
   const { t } = useI18n();
   const pack = entry.pack;
@@ -25,7 +25,7 @@ export function IntroCard({ entry, info, cue, picked, support, collapsed, onExpa
       live = false;
     };
   }, [s, tl]);
-  // ADR-0058 one help language: the unit's own example is used when its translation is in the app language (or it has
+  // ADR-0059 one help language: the unit's own example is used when its translation is in the app language (or it has
   // none); otherwise a shown sentence whose translation is, so no other language slips onto the card
   const ownTrOk = !info?.exampleTranslation || (!!info.exampleTranslationLang && support.includes(info.exampleTranslationLang));
   const pickedOk = !!picked && support.some((l) => picked.gloss?.[l]);

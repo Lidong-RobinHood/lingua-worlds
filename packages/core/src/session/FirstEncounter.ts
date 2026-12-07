@@ -69,7 +69,7 @@ export function introExample(contexts: readonly ContentContextRow[], unitId: str
 }
 
 /**
- * ADR-0058: tap targets of the notice step — the given word/token segments (spaces, the pack's splitter or its
+ * ADR-0059: tap targets of the notice step — the given word/token segments (spaces, the pack's splitter or its
  * build-time tokens); when there are none (stale tokens), the text cut at the span edges, punctuation and spaces, so
  * the span is one target and nothing is ever a lone character of a longer word.
  */

@@ -63,7 +63,7 @@ for (const w of WORLDS) {
     await toFirstRecall(page);
     await page.screenshot({ path: out(`${w.id}-lesson`) });
     // a wrong answer → the amber "almost" panel with the mascot's gentle pose
-    await typeAnswer(page, w.wrong); // typed input (ADR-0058: cards start blank)
+    await typeAnswer(page, w.wrong); // typed input (ADR-0059: cards start blank)
     await page.getByRole('button', { name: "Check — I'm not sure" }).click();
     await page.getByTestId('feedback').waitFor();
     await page.screenshot({ path: out(`${w.id}-lesson-feedback`) });

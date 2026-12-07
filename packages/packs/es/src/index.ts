@@ -52,7 +52,7 @@ export const pack: LanguagePack = {
   glossary: { load: async () => (await import('../content/lookup/glossary.json')).default as PackGlossary },
   // §3.17c memory hooks, session themes and media-corner tips (ADR-0053 Proposed): AI-drafted, own words, on demand
   hooks: { load: async () => (await import('../content/hooks/hooks.json')).default as PackHook[] },
-  // ADR-0058 task cues: pattern + plain meaning per grammar unit in en/de/zh (AI-drafted, unreviewed), on demand
+  // ADR-0059 task cues: pattern + plain meaning per grammar unit in en/de/zh (AI-drafted, unreviewed), on demand
   cues: { load: async () => (await import('../content/seed/cues.json')).default as PackTaskCues },
   themes: { load: async () => (await import('../content/hooks/themes.json')).default as PackThemes },
 };

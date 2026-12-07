@@ -1,4 +1,4 @@
-// ADR-0058 on the ja seed data: word pieces from the pack's build-time tokens (no runtime splitter). Every cloze
+// ADR-0059 on the ja seed data: word pieces from the pack's build-time tokens (no runtime splitter). Every cloze
 // answer that spans 2+ tokens of its own line becomes whole-token pieces that rebuild it and pass the pack check;
 // a one-token answer stays typed; no piece is a lone character cut out of a longer token.
 import { readFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ const tokens: Record<string, PreToken[]> = JSON.parse(readFileSync(new URL('../c
 const surfaces = new Set(Object.values(tokens).flatMap((l) => l.map((t) => t[0])));
 const answers = contexts.flatMap((c) => (c.json?.targetSpan ? [{ id: c.id, unit: c.unitIds[0]!, text: c.text.slice(...c.json.targetSpan), ctx: c }] : []));
 
-describe('ja word pieces from build-time tokens (ADR-0058)', () => {
+describe('ja word pieces from build-time tokens (ADR-0059)', () => {
   it('the pack declares tokens and no runtime splitter, so pieces come from the tokens', async () => {
     expect(pack.text.segmentWords).toBeUndefined();
     expect(await piecesTokenizer(pack)).toBeTypeOf('function');

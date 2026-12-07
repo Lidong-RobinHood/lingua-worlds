@@ -150,7 +150,7 @@ describe('SeedRunner on the ES fixture', () => {
     const ev = await repo.listEvents('p1');
     expect(ev.map((e) => [e.kind, e.facet, e.evidenceWeight])).toEqual([['pretest', 'W', 0.3], ['exposure', 'R', 0.15], ['pretest', 'W', 0.3]]);
     expect(await repo.listCards('p1')).toEqual([]);
-    // ADR-0058 help ladder on the guess-first card: a guess after "Show the pattern" records the hint, stays
+    // ADR-0059 help ladder on the guess-first card: a guess after "Show the pattern" records the hint, stays
     // evidence-only (weight 0.3, no card) and never collapses the explanation
     t += 1000;
     const hinted = await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: g.pretest!.expected[0]!, confidence: 'sure', rtMs: 4000, hintsUsed: 1 });

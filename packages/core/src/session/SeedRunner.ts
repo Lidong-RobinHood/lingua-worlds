@@ -564,7 +564,7 @@ export class SeedRunner {
   }
 
   /** ADR-0047 profile setting "Offer word pieces" (default on). */
-  /** ADR-0058: the word splitter for pieces (the pack's splitter, else its build-time tokens), as an args fragment. */
+  /** ADR-0059: the word splitter for pieces (the pack's splitter, else its build-time tokens), as an args fragment. */
   private async tokenizerOf(pack: LanguagePack): Promise<{ tokenize?: (text: string) => WordSegment[] }> {
     const tokenize = await piecesTokenizer(pack);
     return tokenize ? { tokenize } : {};
@@ -581,7 +581,7 @@ export class SeedRunner {
   private async attachPieces(pc: PiecesCtx, st: SessionStep): Promise<void> {
     const set = await this.piecesFor(pc, st, st.task);
     if (set) st.pieces = set;
-    // ADR-0058: the guess-first card has the same help ladder (its pieces are no evidence either way: pretest events)
+    // ADR-0059: the guess-first card has the same help ladder (its pieces are no evidence either way: pretest events)
     if (st.pretest) {
       const pre = await this.piecesFor(pc, st, st.pretest);
       if (pre) st.pretestPieces = pre;
@@ -853,7 +853,7 @@ export class SeedRunner {
   private async firstEncounter(tc: TaskCtx, u: SeedUnit, entry: RecallTask): Promise<Pick<SessionStep, 'pretest' | 'notice'>> {
     const pretest = await this.taskFor(tc, u, entry.facet, entry.contextId);
     const glossLang = tc.supportLangs.find((l) => u.glosses?.[l]);
-    // ADR-0058: plain words, never a meta label (the UI prefers the pack's task cue when it has one)
+    // ADR-0059: plain words, never a meta label (the UI prefers the pack's task cue when it has one)
     const meaning = plainGloss(glossLang ? u.glosses![glossLang]! : (u.meaning ?? ''));
     const meaningLang = glossLang ?? Object.keys(u.glosses ?? {})[0] ?? '';
     if (!meaning) return pretest ? { pretest } : {};
@@ -872,7 +872,7 @@ export class SeedRunner {
   }
 
   /** §26.1 step 1: logs the guess (`response` null = "I don't know"); FSRS untouched, no card created. */
-  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode; /** ADR-0058 help ladder: the pattern hint was shown */ hintsUsed?: number; format?: 'typed' | 'pieces' }): Promise<{ correct: boolean; collapse: boolean }> {
+  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode; /** ADR-0059 help ladder: the pattern hint was shown */ hintsUsed?: number; format?: 'typed' | 'pieces' }): Promise<{ correct: boolean; collapse: boolean }> {
     const task = args.step.pretest;
     if (!task) throw new Error('step has no pretest');
     const pieces = args.format === 'pieces' && !!args.step.pretestPieces;

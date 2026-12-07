@@ -51,7 +51,7 @@ describe('backup round trip', () => {
     expect(await lb.listEvents('p1')).toEqual(beforeEvents);
     expect(await lb.listCards('p1')).toEqual(beforeCards);
     expect((await b.core.listProfiles()).map((p) => p.id)).toEqual(['p1']);
-    // ADR-0058: a backup from before the one-app-language change: its first gloss language becomes the app language
+    // ADR-0059: a backup from before the one-app-language change: its first gloss language becomes the app language
     expect((await b.core.listProfiles()).map((p) => [p.uiLang, 'supportLangs' in p])).toEqual([['yy', false]]);
     b.close();
   });

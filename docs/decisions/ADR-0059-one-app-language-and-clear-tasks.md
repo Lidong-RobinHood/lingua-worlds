@@ -1,4 +1,4 @@
-# ADR-0058: One app language, and session tasks a beginner understands at a glance
+# ADR-0059: One app language, and session tasks a beginner understands at a glance
 
 - Status: **Accepted by the owner on 7 Dec 2026** (decisions 1–2 and the help-ladder refinement were the owner's; the
   implementation details below were drafted with them and are open for review).

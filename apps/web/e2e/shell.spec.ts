@@ -71,7 +71,7 @@ test('onboarding first win (ES, taps only): welcome → language → level → 2
   await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '15');
   const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { repertoire: { languages: { lang: string; level: string }[] }; uiLang: string; supportLangs?: string[] }[];
   expect(profile!.repertoire.languages.map((l) => `${l.lang}:${l.level}`)).toEqual(['en:native']);
-  // ADR-0058: one help language — the app language, no second gloss-language list
+  // ADR-0059: one help language — the app language, no second gloss-language list
   expect(profile!.uiLang).toBe('en');
   expect(profile!.supportLangs).toBeUndefined();
 });

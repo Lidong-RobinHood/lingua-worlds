@@ -220,7 +220,7 @@ export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: Pac
                 </p>
               )}
               {v.dict && v.dl && v.dl !== uiLang && (
-                // ADR-0058: the licensed dictionary has no text in the app language — say which language it is
+                // ADR-0059: the licensed dictionary has no text in the app language — say which language it is
                 <p className="muted small" data-testid="word-dict-lang">
                   {t('word.dictInLang', { lang: languageName(v.dl, uiLang) })}
                 </p>

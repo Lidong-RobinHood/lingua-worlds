@@ -340,7 +340,7 @@ export interface LanguagePack {
    */
   hooks?: { load(): Promise<PackHook[]> };
   /**
-   * ADR-0058 task cues: per grammar unit a short pattern and a plain meaning per support language (AI-drafted), for
+   * ADR-0059 task cues: per grammar unit a short pattern and a plain meaning per support language (AI-drafted), for
    * the fill-the-gap "Show the pattern" hint and the notice instruction; on demand. Missing → cleaned unit glosses.
    */
   cues?: { load(): Promise<PackTaskCues> };

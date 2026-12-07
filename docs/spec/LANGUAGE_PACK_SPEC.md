@@ -386,7 +386,7 @@ interface PackHook { id: string; unitId: string; kind: 'mnemonic' | 'media' | 'c
 - **Copyright boundary (binding, pipeline blockers):** works, people and media are named and described in our own words; nothing longer than a short title is quoted (`long-quote`: more than 6 words or 14 CJK characters inside quotation marks, unless the hook records a public-domain basis in `pd`); no links (`link`); no dialogue, lyrics, images, logos or audio. Facts from general knowledge carry `factCheck: 'not-rechecked'` and the UI says so. All content ships "AI-drafted, unreviewed" with `content/hooks/PROVENANCE.md` (own content, PRIVACY_AND_LICENSES §5.3).
 - Authoring: `tools/content-pipeline/generated/<pack>/hooks.json` → `pnpm content:hooks <pack>` (schema, QC, assembly). `pnpm check:packs <id>` checks shipped hooks and themes in both tiers.
 
-### 3.17e Task cues (optional capability `cues`; ADR-0058)
+### 3.17f Task cues (optional capability `cues`; ADR-0059)
 ```ts
 cues?: { load(): Promise<PackTaskCues> };   // content/seed/cues.json, loaded on demand
 interface PackTaskCues { kind: 'means' | 'shows'; items: Record<unitId, { p: string /* pattern, TL */; m: Record<lang, string> /* plain meaning */ }> }

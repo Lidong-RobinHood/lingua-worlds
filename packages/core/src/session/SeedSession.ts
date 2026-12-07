@@ -269,7 +269,7 @@ export interface SessionStep {
   cleanRun?: RecallTask[];
   /** ADR-0047: word pieces offered for this step's typed answer (screen only); "Type instead" stays available. */
   pieces?: { options: string[]; join: PiecesJoin };
-  /** ADR-0058: pieces for the guess-first pretest (same help ladder; pretest events stay evidence-only). */
+  /** ADR-0059: pieces for the guess-first pretest (same help ladder; pretest events stay evidence-only). */
   pretestPieces?: { options: string[]; join: PiecesJoin };
   /** §9.4 / §26.4 the one re-ask of an item missed earlier in this session ("I don't know" stays available). */
   reask?: true;

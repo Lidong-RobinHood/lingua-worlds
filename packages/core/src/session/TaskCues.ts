@@ -1,4 +1,4 @@
-// ADR-0058 task cues: the plain words a session card uses to say what to do, in the app language only.
+// ADR-0059 task cues: the plain words a session card uses to say what to do, in the app language only.
 // - the "Show the pattern" hint of the fill-the-gap ladder: the unit's pattern (target language) + its plain meaning;
 // - the notice step's instruction: "Tap the words that mean '…'" (or "… that show: …" for form-type points).
 // Source order: the pack's task cues (content/seed/cues.json, LANGUAGE_PACK_SPEC §3 `cues`) in the app language → the

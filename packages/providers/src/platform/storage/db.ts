@@ -11,7 +11,7 @@ export interface IdbDeps {
 
 type Upgrades = Record<number, (tx: Transaction) => Promise<void>>;
 const CORE_UPGRADES: Upgrades = {
-  // ADR-0058: one app language — the first former gloss language becomes `uiLang`, `supportLangs` is dropped
+  // ADR-0059: one app language — the first former gloss language becomes `uiLang`, `supportLangs` is dropped
   2: async (tx) => {
     await tx
       .table('profiles')

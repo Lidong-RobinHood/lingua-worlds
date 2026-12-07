@@ -1,4 +1,4 @@
-// UI_SPEC §3.3 recall card (ADR-0058): a title that says what to do, one plain instruction line, the TL sentence (pack
+// UI_SPEC §3.3 recall card (ADR-0059): a title that says what to do, one plain instruction line, the TL sentence (pack
 // typography) with its meaning, then the answer. "Fill the gap" is a help ladder: blank first (typed from memory) →
 // "Show the pattern" (counts as a hint, ALGORITHMS §3.3) → "Choose from pieces" (ADR-0047 easier step) — "I don't
 // know" stays available where the card offers it. Confidence stays (§3.1): "Check" = sure, "Check — I'm not sure".
@@ -51,7 +51,7 @@ export function PatternLine({ pack, cue }: { pack: LanguagePack; cue: TaskCue & 
 /**
  * `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged).
  * `pieces` (ADR-0047/0058): an easier step one tap away ("Choose from pieces"); the card always starts blank.
- * `cue` (ADR-0058): with a pattern, "Show the pattern" reveals it and reports a hint (`onHint`).
+ * `cue` (ADR-0059): with a pattern, "Show the pattern" reveals it and reports a hint (`onHint`).
  */
 export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
   const testIdent = testId ?? (onDontKnow ? 'pretest' : 'recall');

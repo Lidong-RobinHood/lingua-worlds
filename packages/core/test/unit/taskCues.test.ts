@@ -1,4 +1,4 @@
-// ADR-0058: task cues in the app language only — the pack cue first, then a cleaned gloss; never a meta label.
+// ADR-0059: task cues in the app language only — the pack cue first, then a cleaned gloss; never a meta label.
 import { describe, expect, it } from 'vitest';
 import { plainGloss, taskCueFor, type PackTaskCues } from '../../src';
 

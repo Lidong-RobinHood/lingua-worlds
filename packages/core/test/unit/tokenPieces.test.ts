@@ -1,4 +1,4 @@
-// ADR-0058: word pieces and notice tap targets from a pack's build-time tokens (packs without a runtime word
+// ADR-0059: word pieces and notice tap targets from a pack's build-time tokens (packs without a runtime word
 // splitter): whole tokens only, never letter fragments; synthetic data (no language literals).
 import { describe, expect, it } from 'vitest';
 import { buildPieces, noticeSegments, piecesMeaningful, piecesTokenizer, seededRng, tokenRunSegmenter, type PreToken } from '../../src';

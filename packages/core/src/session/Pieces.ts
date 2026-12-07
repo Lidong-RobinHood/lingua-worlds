@@ -207,7 +207,7 @@ export function piecesOffered(i: { enabled: boolean; mode: Mode; context?: Picke
 }
 
 /**
- * ADR-0058: a word splitter for answers from the pack's build-time tokens (packs without a runtime splitter, e.g. no
+ * ADR-0059: a word splitter for answers from the pack's build-time tokens (packs without a runtime splitter, e.g. no
  * spaces). An answer is cut into whole tokens when a run of consecutive tokens of one line spells it exactly
  * (spaces ignored); otherwise there are no segments and the answer stays whole and typed (never letter fragments,
  * ADR-0047 addenda 2/3). Results are cached per answer.

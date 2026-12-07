@@ -1,4 +1,4 @@
-// ADR-0047 word pieces on the ES fixture: a new item offers pieces one tap away ("Choose from pieces", ADR-0058 help
+// ADR-0047 word pieces on the ES fixture: a new item offers pieces one tap away ("Choose from pieces", ADR-0059 help
 // ladder: the card always starts blank); building the right answer records a 'pieces' event (Hard, weight 0.5, never
 // mastery-eligible); "Type it instead" works; the finish screen keeps pieces apart
 // from retrievals; with the setting off no pieces are offered. axe on the pieces screen.

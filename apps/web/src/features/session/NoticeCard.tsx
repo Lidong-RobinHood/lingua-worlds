@@ -1,5 +1,5 @@
 // ALGORITHMS §26.1 step 3 (F-14): tap the words that carry the given meaning, then hear the sentence.
-// Not multiple choice: no options are offered, any word can be tapped. ADR-0058: the tap targets are whole words or
+// Not multiple choice: no options are offered, any word can be tapped. ADR-0059: the tap targets are whole words or
 // tokens (spaces, the pack's word splitter or its build-time tokens — never single characters of a longer word), and
 // the instruction names the meaning in plain words in the app language.
 import { useEffect, useMemo, useRef, useState } from 'react';

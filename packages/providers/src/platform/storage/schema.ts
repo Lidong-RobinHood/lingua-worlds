@@ -26,7 +26,7 @@ export const CORE_STORES: Record<number, Record<string, string>> = {
   },
 };
 
-// v2 (ADR-0058 one app language): no index changes; the upgrade in db.ts folds the profile's former gloss-language
+// v2 (ADR-0059 one app language): no index changes; the upgrade in db.ts folds the profile's former gloss-language
 // list (`supportLangs`) into `uiLang` (the first gloss language becomes the app language) and drops the list.
 CORE_STORES[2] = { ...CORE_STORES[1]! };
 

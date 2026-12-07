@@ -1,4 +1,4 @@
-// ADR-0058: ONE help language ("App language"). The profile's `uiLang` is the single source of truth for everything
+// ADR-0059: ONE help language ("App language"). The profile's `uiLang` is the single source of truth for everything
 // that is not the target language: UI chrome, task instructions, translations and glosses, hints, explanations,
 // memory hooks and culture notes. There is no second, separate gloss-language setting any more.
 import type { ProfileRow } from '../model/rows';
@@ -21,7 +21,7 @@ export function helpLangs(profile: Pick<ProfileRow, 'uiLang'> | undefined): stri
 }
 
 /**
- * Migration of profiles written before ADR-0058 (core DB v2, backup import): the profile used to keep the UI
+ * Migration of profiles written before ADR-0059 (core DB v2, backup import): the profile used to keep the UI
  * language and an ordered list of gloss languages apart. The first gloss language becomes the app language (the
  * owner's decision: what the learner read meanings in stays), and the old list is dropped. Idempotent.
  */
