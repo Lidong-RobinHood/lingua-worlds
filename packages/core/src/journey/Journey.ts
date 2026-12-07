@@ -82,6 +82,30 @@ export function todayPlace<P extends { id: string }>(places: readonly P[], stamp
   return { place: next, arrived: false, ...from(mine, next.id) };
 }
 
+/** A place on the trip map (ADR-0056 phase 4): today's trip, visited (it has a stamp), or open — go any time.
+ * There is no locked state: a place is a setting for the normal mixed session, never a gate. */
+export type TripStopState = 'today' | 'visited' | 'open';
+
+export interface TripStop<P> extends Partial<Omit<PassportPlace, 'placeId' | 'visits'>> {
+  place: P;
+  state: TripStopState;
+  visits: number;
+  /** A session was finished here today. */
+  arrived: boolean;
+}
+
+/** Every place of the pack, in pack order, with its state (today's place by the Journal's rule) and passport facts. */
+export function tripStops<P extends { id: string }>(places: readonly P[], stamps: readonly StampRow[], dayKey: string): TripStop<P>[] {
+  const today = todayPlace(places, stamps, dayKey);
+  const book = new Map(passport(stamps).map((v) => [v.placeId, v]));
+  return places.map((place) => {
+    const v = book.get(place.id);
+    const isToday = today?.place.id === place.id;
+    const facts = v ? { firstTs: v.firstTs, firstDayKey: v.firstDayKey, lastTs: v.lastTs, lastDayKey: v.lastDayKey } : {};
+    return { place, state: isToday ? 'today' : v ? 'visited' : 'open', visits: v?.visits ?? 0, arrived: isToday && !!today?.arrived, ...facts };
+  });
+}
+
 /** A production answer of the session, as it was checked. */
 export interface OutputAttempt {
   /** The target-language sentence. */

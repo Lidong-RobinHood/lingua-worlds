@@ -4,7 +4,7 @@
 // The journal line is only ever an answer that was checked correct.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { addStamps, makeStamp, passport, todayPlace, verifiedLine } from '../../src';
+import { addStamps, makeStamp, passport, todayPlace, tripStops, verifiedLine } from '../../src';
 import type { OutputAttempt, StampRow } from '../../src';
 
 const placeIds = ['xx.place.a', 'xx.place.b', 'xx.place.c', 'xx.place.d'];
@@ -65,6 +65,40 @@ describe('passport stamps (property)', () => {
         const t = todayPlace(places, stamps, dayKey)!;
         expect(places).toContain(t.place);
         expect(t.arrived).toBe(stamps.some((s) => s.dayKey === dayKey && s.placeId === t.place.id));
+      }),
+    );
+  });
+});
+
+describe('trip stops (property)', () => {
+  it('list every place once in pack order, exactly one is today’s, "visited" means stamped, and nothing is ever locked', () => {
+    fc.assert(
+      fc.property(stampsArb, fc.integer({ min: 1, max: 28 }), fc.integer({ min: 1, max: 4 }), (stamps, day, n) => {
+        const places = placeIds.slice(0, n).map((id) => ({ id }));
+        const dayKey = `2026-12-${String(day).padStart(2, '0')}`;
+        const t = tripStops(places, stamps, dayKey);
+        expect(t.map((x) => x.place)).toEqual(places);
+        expect(t.filter((x) => x.state === 'today').map((x) => x.place)).toEqual([todayPlace(places, stamps, dayKey)!.place]);
+        for (const x of t) {
+          expect(['today', 'visited', 'open']).toContain(x.state);
+          const mine = addStamps([], stamps).filter((s) => s.placeId === x.place.id);
+          expect(x.visits).toBe(mine.length);
+          if (x.state !== 'today') expect(x.state).toBe(mine.length ? 'visited' : 'open');
+        }
+      }),
+    );
+  });
+
+  it('a visited place stays visited (or today’s) when more stamps arrive: a stamp is never taken away', () => {
+    fc.assert(
+      fc.property(stampsArb, stampsArb, (a, b) => {
+        const places = placeIds.map((id) => ({ id }));
+        const before = tripStops(places, a, '2026-12-28');
+        const after = tripStops(places, addStamps(a, b), '2026-12-28');
+        before.forEach((x, i) => {
+          if (x.visits > 0) expect(after[i]!.visits).toBeGreaterThanOrEqual(x.visits);
+          if (x.state === 'visited') expect(['visited', 'today']).toContain(after[i]!.state);
+        });
       }),
     );
   });
