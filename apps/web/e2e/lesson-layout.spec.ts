@@ -137,7 +137,11 @@ test('viewport height 500 (keyboard open): question, answer field and Check stay
   await onScreen(page, page.locator('#answer'), 'answer field');
   await onScreen(page, check, 'Check');
   // scrolling the page does not take the question or the Check button away
-  await page.mouse.wheel(0, 600);
+  // mouse.wheel is not supported in mobile WebKit (CI iPhone profile): scroll every scrollable box directly instead
+  await page.evaluate(() => {
+    window.scrollBy(0, 600);
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>('*'))) if (el.scrollHeight > el.clientHeight + 1) el.scrollTop += 600;
+  });
   await page.waitForTimeout(200);
   await onScreen(page, question, 'question after scrolling');
   await onScreen(page, check, 'Check after scrolling');
