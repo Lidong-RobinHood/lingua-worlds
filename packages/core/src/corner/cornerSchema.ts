@@ -129,7 +129,7 @@ export function checkPackCorner(c: PackCorner, ctx: CornerCheckCtx): string[] {
     a.notes.forEach((n, i) => {
       tlOk(`${a.id} note ${i + 1}`, n.tl);
       glossOk(`${a.id} note ${i + 1}`, n.note);
-      if (!a.paragraphs.flat().some((s) => s.text.includes(n.tl))) out.push(`${a.id} note ${i + 1}: «${n.tl}» does not occur in the text`);
+      if (!a.paragraphs.flat().some((s) => s.text.toLowerCase().includes(n.tl.toLowerCase()))) out.push(`${a.id} note ${i + 1}: «${n.tl}» does not occur in the text`);
     });
     a.questions.forEach((q) => {
       unique(q.id);

@@ -81,7 +81,7 @@ export function cleanArticle(a: Item, supportLang: string): Pick<CornerArticleRo
   return {
     title: { text: a.title.trim(), gloss: { [supportLang]: a.titleGloss.trim() } },
     paragraphs,
-    notes: a.notes.filter((n) => n.tl.trim() && body.includes(n.tl.trim()) && !LINK.test(n.note)).map((n) => ({ tl: n.tl.trim(), note: { [supportLang]: n.note.trim() } })),
+    notes: a.notes.filter((n) => n.tl.trim() && body.toLowerCase().includes(n.tl.trim().toLowerCase()) && !LINK.test(n.note)).map((n) => ({ tl: n.tl.trim(), note: { [supportLang]: n.note.trim() } })),
     questions: a.questions.filter((q) => !LINK.test(q.prompt) && !LINK.test(q.answer)).map((q) => ({ prompt: q.prompt.trim(), answer: q.answer.trim() })),
   };
 }

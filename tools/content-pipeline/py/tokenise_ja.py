@@ -227,6 +227,18 @@ def reader_texts(pack: str):
     p = d / "hooks" / "themes.json"
     if p.exists():
         out += [(t["id"] + "#title", t["title"]["text"]) for t in json.loads(p.read_text("utf8")).get("themes", [])]
+    # ADR-0058 Library corner: article titles, sentences (by id) and open questions with their possible answers;
+    # media-card phrases (found by their text)
+    p = d / "corner" / "corner.json"
+    if p.exists():
+        c = json.loads(p.read_text("utf8"))
+        for a in c.get("articles", []):
+            out.append((a["id"] + "#title", a["title"]["text"]))
+            out += [(s["id"], s["text"]) for para in a["paragraphs"] for s in para]
+            for q in a.get("questions", []):
+                out += [(q["id"] + "#prompt", q["prompt"]["text"]), (q["id"] + "#answer", q["answer"]["text"])]
+        for m in c.get("media", []):
+            out += [(f"{m['id']}#phrase{i + 1}", ph["text"]) for i, ph in enumerate(m.get("phrases", []))]
     return out
 
 

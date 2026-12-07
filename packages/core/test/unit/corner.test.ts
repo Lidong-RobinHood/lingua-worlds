@@ -139,6 +139,10 @@ describe('corner pack schema and cross-checks', () => {
     const bad = structuredClone(CORNER_ES);
     bad.articles[0]!.notes[0]!.tl = 'no está';
     expect(checkPackCorner(bad, CTX).join('\n')).toContain('does not occur in the text');
+    // a note found at the start of a sentence (capital letter) still occurs
+    const first = CORNER_ES.articles[0]!.paragraphs[0]![0]!.text.split(' ').slice(0, 2).join(' ');
+    bad.articles[0]!.notes[0]!.tl = first.toLowerCase();
+    expect(checkPackCorner(bad, CTX).join('\n')).not.toContain('does not occur in the text');
     bad.media[0]!.phrases = bad.media[0]!.phrases.slice(0, 2);
     expect(packCornerSchema.safeParse(bad).success).toBe(false);
   });
