@@ -13,6 +13,7 @@ export const readerEn = {
   'reader.source.scene': 'Scene',
   'reader.source.context': 'Example sentence',
   'reader.source.retelling': 'Story',
+  'reader.source.corner': 'Corner article',
   'reader.stories': 'Well-known stories',
   'reader.retellingOf': 'Retelling inspired by “{work}”',
   'reader.retellingOfBy': 'Retelling inspired by “{work}” by {author}',

@@ -47,6 +47,12 @@ export interface KeyVault {
   isPassphraseProtected(): Promise<boolean>;
 }
 
+/** ADR-0058: opens an external page in the system browser, only from a learner's tap (no prefetch, no embed). The
+ * adapter refuses anything but an https link; nothing is fetched by the app itself. */
+export interface ExternalLinks {
+  open(url: string): boolean;
+}
+
 export interface StoragePersistence {
   persist(): Promise<boolean>;
   persisted(): Promise<boolean>;

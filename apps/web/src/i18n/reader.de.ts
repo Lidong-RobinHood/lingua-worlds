@@ -13,6 +13,7 @@ export const readerDe: Record<ReaderKey, string> = {
   'reader.source.scene': 'Szene',
   'reader.source.context': 'Beispielsatz',
   'reader.source.retelling': 'Geschichte',
+  'reader.source.corner': 'Ecke-Artikel',
   'reader.stories': 'Bekannte Geschichten',
   'reader.retellingOf': 'Nacherzählung nach „{work}“',
   'reader.retellingOfBy': 'Nacherzählung nach „{work}“ von {author}',

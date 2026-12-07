@@ -13,6 +13,7 @@ export const readerZh: Record<ReaderKey, string> = {
   'reader.source.scene': '场景',
   'reader.source.context': '例句',
   'reader.source.retelling': '故事',
+  'reader.source.corner': '角落文章',
   'reader.stories': '经典故事',
   'reader.retellingOf': '改编自《{work}》',
   'reader.retellingOfBy': '改编自{author}的《{work}》',
