@@ -33,3 +33,19 @@ export function hooksChecks(dir, check) {
   const badMedia = media.filter((m) => !m.title || !m.level || support.some((l) => !m.note?.[l] || link.test(m.note[l])));
   check('media corner: every tip has a title, a level and a note in every support language, no links', badMedia.length === 0, badMedia.length ? badMedia.map((m) => m.id).join(', ') : `${media.length} tips`);
 }
+
+/**
+ * ADR-0059 task cues (capability `cues`, content/seed/cues.json): optional; when present every seed grammar unit has a
+ * pattern and a plain meaning in every support language, the file says it is AI-drafted, and no meaning is a link.
+ */
+export function cuesChecks(dir, check) {
+  const file = resolve(dir, 'seed/cues.json');
+  if (!existsSync(file)) return;
+  const cues = JSON.parse(readFileSync(file, 'utf8'));
+  const support = JSON.parse(readFileSync(resolve(dir, '../src/manifest.ts'), 'utf8').match(/supportLanguages:\s*(\[[^\]]*\])/)?.[1]?.replace(/'/g, '"') ?? '["en","de","zh"]');
+  const grammar = JSON.parse(readFileSync(resolve(dir, 'seed/units.json'), 'utf8')).filter((u) => u.kind === 'grammar').map((u) => u.id);
+  const items = cues.items ?? {};
+  const missing = grammar.filter((id) => !items[id]?.p || support.some((l) => !items[id]?.m?.[l] || /https?:|www\./i.test(items[id].m[l])));
+  check(`cues: pattern + plain meaning in ${support.join(', ')} for every seed grammar unit`, missing.length === 0, missing.slice(0, 5).join(', '));
+  check('cues: kind is means|shows and the file is marked AI-drafted', ['means', 'shows'].includes(cues.kind) && cues.verification === 'ai-drafted');
+}

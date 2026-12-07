@@ -44,7 +44,7 @@ export function MyLanguages({ add, added }: { add?: boolean; added?: string }) {
     if (old) await put({ ...old, enabled: true, role: pick.role, ...(level ? { selfRatedLevel: level } : {}) });
     else {
       const m = manifest(pick.lang)!;
-      const row = newProfile({ id: profile.id, now: now(), uiLang, repertoire: [], supportLangs: profile.supportLangs, packs: [{ manifest: m, role: pick.role, ...(level ? { selfRatedLevel: level } : {}) }] }).langs[0]!;
+      const row = newProfile({ id: profile.id, now: now(), uiLang, repertoire: [], packs: [{ manifest: m, role: pick.role, ...(level ? { selfRatedLevel: level } : {}) }] }).langs[0]!;
       await put(row);
     }
     // the app installs the content for the new language (ensureContent) and remounts this screen: keep the note in the route

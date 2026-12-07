@@ -1,0 +1,1023 @@
+{
+ "about": "ADR-0059 task cues: per grammar unit a short pattern in the target language and a plain meaning per app language, for the \"Show the pattern\" hint and the notice instruction. AI-drafted (Claude, 7 Dec 2026), own words, unreviewed.",
+ "verification": "ai-drafted",
+ "kind": "shows",
+ "items": {
+  "es.gram.ES147": {
+   "p": "be, uve, e con tilde",
+   "m": {
+    "en": "how a letter is named or spelled",
+    "de": "wie ein Buchstabe heißt oder geschrieben wird",
+    "zh": "字母的名称或拼法"
+   }
+  },
+  "es.gram.ES148": {
+   "p": "hola, buenos días, gracias",
+   "m": {
+    "en": "a greeting or polite word",
+    "de": "ein Gruß oder ein Höflichkeitswort",
+    "zh": "问候语或礼貌用语"
+   }
+  },
+  "es.gram.ES149": {
+   "p": "-ción, -dad, -oso",
+   "m": {
+    "en": "a word that looks like an English word",
+    "de": "ein Wort, das einem englischen ähnelt",
+    "zh": "和英语相似的同源词"
+   }
+  },
+  "es.gram.ES016": {
+   "p": "yo, tú, usted…",
+   "m": {
+    "en": "who does it (person)",
+    "de": "wer es tut (Person)",
+    "zh": "做事的人（人称）"
+   }
+  },
+  "es.gram.ES017": {
+   "p": "vosotros · ustedes",
+   "m": {
+    "en": "“you” for several people",
+    "de": "„ihr“ für mehrere Personen",
+    "zh": "“你们”"
+   }
+  },
+  "es.gram.ES019": {
+   "p": "me gusta, le molesta",
+   "m": {
+    "en": "“it pleases me” (gustar-type)",
+    "de": "„es gefällt mir“ (wie gustar)",
+    "zh": "“我喜欢”（gustar 类动词）"
+   }
+  },
+  "es.gram.ES018": {
+   "p": "para mí, conmigo",
+   "m": {
+    "en": "“me, you…” after a small word like “for”",
+    "de": "„mich, dich …“ nach „für, mit“",
+    "zh": "介词后的“我、你……”"
+   }
+  },
+  "es.gram.ES022": {
+   "p": "me levanto, se llama",
+   "m": {
+    "en": "a verb done to oneself",
+    "de": "ein Verb, das man an sich selbst tut",
+    "zh": "反身动词"
+   }
+  },
+  "es.gram.ES020": {
+   "p": "lo, la, los, las",
+   "m": {
+    "en": "“him, her, it, them” (object)",
+    "de": "„ihn, sie, es“ (Objekt)",
+    "zh": "“他、她、它”（直接宾语）"
+   }
+  },
+  "es.gram.ES021": {
+   "p": "veo a Marta",
+   "m": {
+    "en": "“a” before a person who is the object",
+    "de": "„a“ vor einer Person als Objekt",
+    "zh": "人称宾语前的 a"
+   }
+  },
+  "es.gram.ES030": {
+   "p": "nadie, nada, ningún",
+   "m": {
+    "en": "“nobody, nothing, no …”",
+    "de": "„niemand, nichts, kein“",
+    "zh": "“没有人、什么都没有”"
+   }
+  },
+  "es.gram.ES031": {
+   "p": "que, donde, quien",
+   "m": {
+    "en": "“that, where, who” joining two ideas",
+    "de": "„der/die/das, wo, wer“ als Verbindung",
+    "zh": "连接句子的“那个、哪里、谁”"
+   }
+  },
+  "es.gram.ES025": {
+   "p": "a mí me gusta",
+   "m": {
+    "en": "the person said twice for clarity",
+    "de": "die Person doppelt genannt (zur Klarheit)",
+    "zh": "为清楚而重复提到的人"
+   }
+  },
+  "es.gram.ES023": {
+   "p": "se lo, se las",
+   "m": {
+    "en": "two pronouns together (“it to him”)",
+    "de": "zwei Pronomen zusammen („es ihm“)",
+    "zh": "两个代词连用（“把它给他”）"
+   }
+  },
+  "es.gram.ES024": {
+   "p": "verlo, se la",
+   "m": {
+    "en": "where the small pronoun goes",
+    "de": "wohin das kleine Pronomen kommt",
+    "zh": "代词的位置"
+   }
+  },
+  "es.gram.ES027": {
+   "p": "se habla, se venden",
+   "m": {
+    "en": "“one does” / “is done” with se",
+    "de": "„man tut“ / „wird getan“ mit se",
+    "zh": "用 se 表示“人们……／被……”"
+   }
+  },
+  "es.gram.ES026": {
+   "p": "le · lo",
+   "m": {
+    "en": "“him” with le or lo (Spain)",
+    "de": "„ihn“ mit le oder lo (Spanien)",
+    "zh": "用 le 或 lo 表示“他”（西班牙）"
+   }
+  },
+  "es.gram.ES028": {
+   "p": "se me olvidó",
+   "m": {
+    "en": "it happened by accident",
+    "de": "es ist aus Versehen passiert",
+    "zh": "不小心发生的事"
+   }
+  },
+  "es.gram.ES032": {
+   "p": "con el que, cuyo",
+   "m": {
+    "en": "“with which, whose”",
+    "de": "„mit dem, dessen“",
+    "zh": "“用……的、……的”（关系词）"
+   }
+  },
+  "es.gram.ES029": {
+   "p": "me comí, me voy",
+   "m": {
+    "en": "extra “se/me” that adds a feeling",
+    "de": "zusätzliches „se/me“ mit Nuance",
+    "zh": "带语气的 se/me"
+   }
+  },
+  "es.gram.ES001": {
+   "p": "el problema, las casas",
+   "m": {
+    "en": "whether a noun is male/female, one/many",
+    "de": "ob ein Nomen männlich/weiblich, Einzahl/Mehrzahl ist",
+    "zh": "名词的阴阳性和单复数"
+   }
+  },
+  "es.gram.ES002": {
+   "p": "el, la, un, una",
+   "m": {
+    "en": "“the” or “a”",
+    "de": "„der/die/das“ oder „ein/eine“",
+    "zh": "冠词“这个”或“一个”"
+   }
+  },
+  "es.gram.ES003": {
+   "p": "calles estrechas",
+   "m": {
+    "en": "a describing word that matches its noun",
+    "de": "ein Eigenschaftswort, das zum Nomen passt",
+    "zh": "与名词一致的形容词"
+   }
+  },
+  "es.gram.ES005": {
+   "p": "mi, tu, su",
+   "m": {
+    "en": "“my, your, his/her”",
+    "de": "„mein, dein, sein/ihr“",
+    "zh": "“我的、你的、他的”"
+   }
+  },
+  "es.gram.ES004": {
+   "p": "este, ese, aquel",
+   "m": {
+    "en": "“this, that, that over there”",
+    "de": "„dieser, der da, jener dort“",
+    "zh": "“这个、那个、远处那个”"
+   }
+  },
+  "es.gram.ES006": {
+   "p": "al, del",
+   "m": {
+    "en": "“to the” / “of the” in one word",
+    "de": "„zum“ / „vom“ in einem Wort",
+    "zh": "缩合形式 al／del"
+   }
+  },
+  "es.gram.ES007": {
+   "p": "mucho, demasiado, cada",
+   "m": {
+    "en": "how much or how many",
+    "de": "wie viel oder wie viele",
+    "zh": "表示多少的数量词"
+   }
+  },
+  "es.gram.ES008": {
+   "p": "buen, gran, primer",
+   "m": {
+    "en": "a short form before a noun",
+    "de": "eine Kurzform vor dem Nomen",
+    "zh": "名词前的缩短形式"
+   }
+  },
+  "es.gram.ES009": {
+   "p": "más … que, mejor",
+   "m": {
+    "en": "“more … than”, “the best”",
+    "de": "„mehr … als“, „am besten“",
+    "zh": "“比……更”“最”"
+   }
+  },
+  "es.gram.ES010": {
+   "p": "el día, las voces",
+   "m": {
+    "en": "a noun with a surprising gender or plural",
+    "de": "ein Nomen mit unerwartetem Geschlecht oder Plural",
+    "zh": "特殊阴阳性或复数的名词"
+   }
+  },
+  "es.gram.ES011": {
+   "p": "el mío, un amigo mío",
+   "m": {
+    "en": "“mine, yours” (stressed)",
+    "de": "„meiner, deiner“ (betont)",
+    "zh": "“我的、你的”（重读物主词）"
+   }
+  },
+  "es.gram.ES143": {
+   "p": "la directora",
+   "m": {
+    "en": "a female job title",
+    "de": "eine weibliche Berufsbezeichnung",
+    "zh": "职业的阴性形式"
+   }
+  },
+  "es.gram.ES015": {
+   "p": "rápidamente",
+   "m": {
+    "en": "a “-ly” word: how it is done",
+    "de": "ein Wort auf „-mente“: wie etwas geschieht",
+    "zh": "以 -mente 结尾的副词（怎样做）"
+   }
+  },
+  "es.gram.ES012": {
+   "p": "perrito, buenísima",
+   "m": {
+    "en": "small, very, or big (word endings)",
+    "de": "klein, sehr oder groß (Endungen)",
+    "zh": "表示“小、非常、大”的词尾"
+   }
+  },
+  "es.gram.ES146": {
+   "p": "mismo, propio, solo",
+   "m": {
+    "en": "“same, own, only”",
+    "de": "„selbst, eigen, nur“",
+    "zh": "“同一个、自己的、只”"
+   }
+  },
+  "es.gram.ES013": {
+   "p": "lo más importante, lo que",
+   "m": {
+    "en": "“the … thing”, “what”",
+    "de": "„das …“, „was“",
+    "zh": "“……的事”、“所……的”"
+   }
+  },
+  "es.gram.ES140": {
+   "p": "el equipo prefiere",
+   "m": {
+    "en": "the verb that matches a group noun",
+    "de": "das Verb, das zu einem Gruppennomen passt",
+    "zh": "与集合名词一致的动词"
+   }
+  },
+  "es.gram.ES141": {
+   "p": "ambos, varios, cualquier",
+   "m": {
+    "en": "“both, several, any”",
+    "de": "„beide, mehrere, jede(r) beliebige“",
+    "zh": "“两个都、几个、任何”"
+   }
+  },
+  "es.gram.ES014": {
+   "p": "cuanto más …, más",
+   "m": {
+    "en": "“the more …, the more”",
+    "de": "„je mehr …, desto mehr“",
+    "zh": "“越……越……”"
+   }
+  },
+  "es.gram.ES041": {
+   "p": "trabajo, escribimos",
+   "m": {
+    "en": "a regular verb in the present",
+    "de": "ein regelmäßiges Verb im Präsens",
+    "zh": "现在时规则动词"
+   }
+  },
+  "es.gram.ES042": {
+   "p": "tengo, hago, salgo",
+   "m": {
+    "en": "an irregular “I” form",
+    "de": "eine unregelmäßige „ich“-Form",
+    "zh": "不规则的第一人称形式"
+   }
+  },
+  "es.gram.ES043": {
+   "p": "puedo, quieres",
+   "m": {
+    "en": "a verb whose vowel changes",
+    "de": "ein Verb mit Vokalwechsel",
+    "zh": "词干元音变化的动词"
+   }
+  },
+  "es.gram.ES045": {
+   "p": "mañana salgo",
+   "m": {
+    "en": "the present used for the future",
+    "de": "das Präsens für die Zukunft",
+    "zh": "用现在时表示将来"
+   }
+  },
+  "es.gram.ES046": {
+   "p": "estoy hablando",
+   "m": {
+    "en": "“am doing right now”",
+    "de": "„bin gerade dabei“",
+    "zh": "“正在做”"
+   }
+  },
+  "es.gram.ES047": {
+   "p": "acabo de · voy a · vuelvo a",
+   "m": {
+    "en": "“just did”, “going to”, “do again”",
+    "de": "„gerade getan“, „werde gleich“, „wieder tun“",
+    "zh": "“刚刚、将要、再次”"
+   }
+  },
+  "es.gram.ES049": {
+   "p": "saber · conocer",
+   "m": {
+    "en": "the right one of two similar verbs",
+    "de": "das richtige von zwei ähnlichen Verben",
+    "zh": "两个相似动词中正确的一个"
+   }
+  },
+  "es.gram.ES048": {
+   "p": "tengo que, hay que",
+   "m": {
+    "en": "“have to, must”",
+    "de": "„muss, man muss“",
+    "zh": "“必须、得”"
+   }
+  },
+  "es.gram.ES039": {
+   "p": "hace calor, hace dos años",
+   "m": {
+    "en": "“it is hot”, “… ago” with hacer",
+    "de": "„es ist heiß“, „vor …“ mit hacer",
+    "zh": "用 hacer 表示天气或“……以前”"
+   }
+  },
+  "es.gram.ES040": {
+   "p": "voy, te llevo",
+   "m": {
+    "en": "“come/go”, “bring/take” from my point of view",
+    "de": "„kommen/gehen“, „bringen“ aus meiner Sicht",
+    "zh": "从说话人角度的“来/去、带”"
+   }
+  },
+  "es.gram.ES051": {
+   "p": "llevo dos horas esperando",
+   "m": {
+    "en": "“have been doing for …”",
+    "de": "„tue schon seit …“",
+    "zh": "“已经做了……”"
+   }
+  },
+  "es.gram.ES050": {
+   "p": "se puso nervioso",
+   "m": {
+    "en": "“became” (a change)",
+    "de": "„wurde“ (eine Veränderung)",
+    "zh": "“变得”（变化）"
+   }
+  },
+  "es.gram.ES052": {
+   "p": "suele llegar",
+   "m": {
+    "en": "“usually does”, “ended up doing”",
+    "de": "„tut meistens“, „tat am Ende“",
+    "zh": "“通常、最终”"
+   }
+  },
+  "es.gram.ES044": {
+   "p": "soy, estoy, voy, hay, tengo",
+   "m": {
+    "en": "a form of a very common verb",
+    "de": "eine Form eines sehr häufigen Verbs",
+    "zh": "常用动词的变位"
+   }
+  },
+  "es.gram.ES108": {
+   "p": "¿qué?, ¿cuándo?, ¿cuántas?",
+   "m": {
+    "en": "a question word",
+    "de": "ein Fragewort",
+    "zh": "疑问词"
+   }
+  },
+  "es.gram.ES109": {
+   "p": "¿cuál? · ¿por qué?",
+   "m": {
+    "en": "“which?” or “why?”",
+    "de": "„welche?“ oder „warum?“",
+    "zh": "“哪个？”或“为什么？”"
+   }
+  },
+  "es.gram.ES033": {
+   "p": "ser · estar",
+   "m": {
+    "en": "“to be” (ser or estar)",
+    "de": "„sein“ (ser oder estar)",
+    "zh": "“是”（ser 或 estar）"
+   }
+  },
+  "es.gram.ES036": {
+   "p": "es listo · está listo",
+   "m": {
+    "en": "ser/estar that changes the meaning",
+    "de": "ser/estar mit anderer Bedeutung",
+    "zh": "ser/estar 改变意思"
+   }
+  },
+  "es.gram.ES037": {
+   "p": "es en · está cerrado",
+   "m": {
+    "en": "“takes place” or “is (closed)”",
+    "de": "„findet statt“ oder „ist (geschlossen)“",
+    "zh": "“在某处举行”或“处于……状态”"
+   }
+  },
+  "es.gram.ES034": {
+   "p": "hay · está",
+   "m": {
+    "en": "“there is” or “is (located)”",
+    "de": "„es gibt“ oder „ist (befindet sich)“",
+    "zh": "“有”或“在”"
+   }
+  },
+  "es.gram.ES125": {
+   "p": "mil doscientos, el 3 de junio",
+   "m": {
+    "en": "a number, date, time or price",
+    "de": "eine Zahl, ein Datum, eine Uhrzeit oder ein Preis",
+    "zh": "数字、日期、时间或价格"
+   }
+  },
+  "es.gram.ES126": {
+   "p": "tercera, la mitad",
+   "m": {
+    "en": "“third”, “half”",
+    "de": "„dritte“, „Hälfte“",
+    "zh": "“第三”、“一半”"
+   }
+  },
+  "es.gram.ES035": {
+   "p": "tengo hambre",
+   "m": {
+    "en": "“I'm hungry” (with tener)",
+    "de": "„ich habe Hunger“ (mit tener)",
+    "zh": "用 tener 表达“饿了”等"
+   }
+  },
+  "es.gram.ES101": {
+   "p": "a, en, de, con",
+   "m": {
+    "en": "a small place word (to, in, with)",
+    "de": "ein kleines Ortswort (nach, in, mit)",
+    "zh": "简单介词（去、在、和）"
+   }
+  },
+  "es.gram.ES102": {
+   "p": "por · para",
+   "m": {
+    "en": "“for” (por or para)",
+    "de": "„für“ (por oder para)",
+    "zh": "“为了”（por 或 para）"
+   }
+  },
+  "es.gram.ES106": {
+   "p": "pensar en, depender de",
+   "m": {
+    "en": "the small word that goes with this verb",
+    "de": "das Wörtchen, das zu diesem Verb gehört",
+    "zh": "动词固定搭配的介词"
+   }
+  },
+  "es.gram.ES103": {
+   "p": "para mí, por",
+   "m": {
+    "en": "por or para (more uses)",
+    "de": "por oder para (weitere Fälle)",
+    "zh": "por 或 para（更多用法）"
+   }
+  },
+  "es.gram.ES130": {
+   "p": "¿ … ? ¡ … !",
+   "m": {
+    "en": "the opening question or exclamation mark",
+    "de": "das Frage- oder Ausrufezeichen am Anfang",
+    "zh": "句首的倒问号或倒叹号"
+   }
+  },
+  "es.gram.ES133": {
+   "p": "tú · usted · vosotros",
+   "m": {
+    "en": "the right way to say “you”",
+    "de": "die richtige Anrede („du“, „Sie“, „ihr“)",
+    "zh": "正确的“你／您／你们”"
+   }
+  },
+  "es.gram.ES104": {
+   "p": "entre, desde … hasta",
+   "m": {
+    "en": "“between”, “from … to”",
+    "de": "„zwischen“, „von … bis“",
+    "zh": "“在……之间”、“从……到”"
+   }
+  },
+  "es.gram.ES110": {
+   "p": "no … nada, tampoco",
+   "m": {
+    "en": "“not”, “nothing”, “neither”",
+    "de": "„nicht“, „nichts“, „auch nicht“",
+    "zh": "“不、什么也不、也不”"
+   }
+  },
+  "es.gram.ES053": {
+   "p": "escrito, roto",
+   "m": {
+    "en": "a past participle (“written”)",
+    "de": "ein Partizip („geschrieben“)",
+    "zh": "过去分词（“写好的”）"
+   }
+  },
+  "es.gram.ES054": {
+   "p": "he comido",
+   "m": {
+    "en": "“have done”",
+    "de": "„habe getan“",
+    "zh": "“已经做了”（现在完成时）"
+   }
+  },
+  "es.gram.ES055": {
+   "p": "hablé, recibimos",
+   "m": {
+    "en": "“did” (regular past)",
+    "de": "„tat“ (regelmäßige Vergangenheit)",
+    "zh": "“做了”（规则过去时）"
+   }
+  },
+  "es.gram.ES056": {
+   "p": "fui, hice, tuve",
+   "m": {
+    "en": "“did” (irregular past)",
+    "de": "„tat“ (unregelmäßige Vergangenheit)",
+    "zh": "“做了”（不规则过去时）"
+   }
+  },
+  "es.gram.ES059": {
+   "p": "he salido · salí",
+   "m": {
+    "en": "“have done” or “did” (Spain)",
+    "de": "„habe getan“ oder „tat“ (Spanien)",
+    "zh": "“已经做了”或“做了”（西班牙）"
+   }
+  },
+  "es.gram.ES057": {
+   "p": "llegué, busqué, pidió",
+   "m": {
+    "en": "a past form with a spelling change",
+    "de": "eine Vergangenheitsform mit Schreibänderung",
+    "zh": "拼写变化的过去时"
+   }
+  },
+  "es.gram.ES064": {
+   "p": "hoy comí",
+   "m": {
+    "en": "past tense as used in Latin America",
+    "de": "Vergangenheit wie in Lateinamerika",
+    "zh": "拉美的过去时用法"
+   }
+  },
+  "es.gram.ES129": {
+   "p": "b/v, g/j, ll/y",
+   "m": {
+    "en": "the right letter in spelling",
+    "de": "der richtige Buchstabe",
+    "zh": "正确的字母拼写"
+   }
+  },
+  "es.gram.ES058": {
+   "p": "vivía, veníamos",
+   "m": {
+    "en": "“used to do / was doing”",
+    "de": "„tat früher / war dabei“",
+    "zh": "“过去常常／当时正在”"
+   }
+  },
+  "es.gram.ES060": {
+   "p": "estaba escribiendo · llamó",
+   "m": {
+    "en": "background or event in the past",
+    "de": "Hintergrund oder Ereignis in der Vergangenheit",
+    "zh": "过去的背景或事件"
+   }
+  },
+  "es.gram.ES062": {
+   "p": "habían empezado",
+   "m": {
+    "en": "“had done”",
+    "de": "„hatte getan“",
+    "zh": "“已经做过了”（过去完成时）"
+   }
+  },
+  "es.gram.ES061": {
+   "p": "supe, pudimos",
+   "m": {
+    "en": "a past form with a new meaning",
+    "de": "eine Vergangenheitsform mit neuer Bedeutung",
+    "zh": "过去时中意思改变的动词"
+   }
+  },
+  "es.gram.ES063": {
+   "p": "hacía una hora que",
+   "m": {
+    "en": "“had been … for” in a story",
+    "de": "„schon seit … (in einer Geschichte)“",
+    "zh": "故事中的“已经……了”"
+   }
+  },
+  "es.gram.ES092": {
+   "p": "trae, dime",
+   "m": {
+    "en": "a command to “you” (tú)",
+    "de": "ein Befehl an „du“",
+    "zh": "对“你”的命令"
+   }
+  },
+  "es.gram.ES094": {
+   "p": "traed, mirad",
+   "m": {
+    "en": "a command to “you all” (vosotros)",
+    "de": "ein Befehl an „ihr“",
+    "zh": "对“你们”的命令"
+   }
+  },
+  "es.gram.ES095": {
+   "p": "mándamelo",
+   "m": {
+    "en": "a command with pronouns attached",
+    "de": "ein Befehl mit angehängten Pronomen",
+    "zh": "带附加代词的命令"
+   }
+  },
+  "es.gram.ES113": {
+   "p": "¿verdad?, ¿no?",
+   "m": {
+    "en": "“right?” at the end",
+    "de": "„oder?“ am Ende",
+    "zh": "句末的“对吧？”"
+   }
+  },
+  "es.gram.ES127": {
+   "p": "reunión, catálogo",
+   "m": {
+    "en": "the written accent mark",
+    "de": "das geschriebene Akzentzeichen",
+    "zh": "书写重音符号"
+   }
+  },
+  "es.gram.ES128": {
+   "p": "él · el, sí · si",
+   "m": {
+    "en": "an accent that tells two words apart",
+    "de": "ein Akzent, der zwei Wörter unterscheidet",
+    "zh": "区分两个词的重音符号"
+   }
+  },
+  "es.gram.ES131": {
+   "p": "organización, amabilidad",
+   "m": {
+    "en": "a word built with an ending",
+    "de": "ein Wort mit einer Endung gebildet",
+    "zh": "用后缀构成的词"
+   }
+  },
+  "es.gram.ES075": {
+   "p": "tengas, cumpla",
+   "m": {
+    "en": "a subjunctive verb form",
+    "de": "eine Subjuntivo-Form",
+    "zh": "虚拟式动词"
+   }
+  },
+  "es.gram.ES076": {
+   "p": "sea, vaya, sepa",
+   "m": {
+    "en": "an irregular subjunctive form",
+    "de": "eine unregelmäßige Subjuntivo-Form",
+    "zh": "不规则的虚拟式"
+   }
+  },
+  "es.gram.ES077": {
+   "p": "quiero que, para que",
+   "m": {
+    "en": "the subjunctive after “want that”, “so that”",
+    "de": "Subjuntivo nach „ich will, dass“, „damit“",
+    "zh": "在“想要……、为了……”后用虚拟式"
+   }
+  },
+  "es.gram.ES093": {
+   "p": "pase, no dude",
+   "m": {
+    "en": "a polite command (usted) or “don't”",
+    "de": "ein höflicher Befehl (usted) oder „nicht“",
+    "zh": "礼貌命令（您）或否定命令"
+   }
+  },
+  "es.gram.ES078": {
+   "p": "te guste, confirmen",
+   "m": {
+    "en": "the subjunctive after asking, feeling, doubting",
+    "de": "Subjuntivo nach Bitte, Gefühl, Zweifel",
+    "zh": "在请求、情感、怀疑后用虚拟式"
+   }
+  },
+  "es.gram.ES096": {
+   "p": "vamos a empezar, revisemos",
+   "m": {
+    "en": "“let's …”",
+    "de": "„lass uns …“",
+    "zh": "“我们……吧”"
+   }
+  },
+  "es.gram.ES079": {
+   "p": "es importante que",
+   "m": {
+    "en": "the mood after “it is important that”",
+    "de": "der Modus nach „es ist wichtig, dass“",
+    "zh": "“重要的是……”后的语气"
+   }
+  },
+  "es.gram.ES080": {
+   "p": "cuando llegues",
+   "m": {
+    "en": "“when” about the future",
+    "de": "„wenn“ für die Zukunft",
+    "zh": "表示将来的“当……时”"
+   }
+  },
+  "es.gram.ES081": {
+   "p": "para que, a fin de que",
+   "m": {
+    "en": "“so that”",
+    "de": "„damit“",
+    "zh": "“为了让……”"
+   }
+  },
+  "es.gram.ES084": {
+   "p": "preparara, enviaran",
+   "m": {
+    "en": "a past subjunctive form",
+    "de": "eine Subjuntivo-Form der Vergangenheit",
+    "zh": "过去虚拟式"
+   }
+  },
+  "es.gram.ES086": {
+   "p": "haya leído",
+   "m": {
+    "en": "“has done” in the subjunctive",
+    "de": "„habe getan“ im Subjuntivo",
+    "zh": "完成时虚拟式"
+   }
+  },
+  "es.gram.ES085": {
+   "p": "quisiera",
+   "m": {
+    "en": "a very polite “I would like”",
+    "de": "ein sehr höfliches „ich hätte gern“",
+    "zh": "非常礼貌的“我想要”"
+   }
+  },
+  "es.gram.ES082": {
+   "p": "busco a alguien que hable",
+   "m": {
+    "en": "“someone who (may) …”",
+    "de": "„jemand, der … (könnte)“",
+    "zh": "“一个会……的人”"
+   }
+  },
+  "es.gram.ES116": {
+   "p": "ya, todavía no, aún",
+   "m": {
+    "en": "“already”, “not yet”, “still”",
+    "de": "„schon“, „noch nicht“, „noch“",
+    "zh": "“已经、还没、仍然”"
+   }
+  },
+  "es.gram.ES134": {
+   "p": "vale, guay, tío",
+   "m": {
+    "en": "casual Spanish from Spain",
+    "de": "lockeres Spanisch aus Spanien",
+    "zh": "西班牙口语"
+   }
+  },
+  "es.gram.ES112": {
+   "p": "¡qué bonito!, ¡cuánto …!",
+   "m": {
+    "en": "“how nice!”, “so much …!”",
+    "de": "„wie schön!“, „so viel …!“",
+    "zh": "“真漂亮！”“这么多……！”"
+   }
+  },
+  "es.gram.ES066": {
+   "p": "tendré, saldrá",
+   "m": {
+    "en": "“will do” (future)",
+    "de": "„werde tun“ (Zukunft)",
+    "zh": "“将会做”（将来时）"
+   }
+  },
+  "es.gram.ES071": {
+   "p": "si puedes, lo enviaremos",
+   "m": {
+    "en": "“if …, then …” (real)",
+    "de": "„wenn …, dann …“ (real)",
+    "zh": "“如果……就……”（真实条件）"
+   }
+  },
+  "es.gram.ES068": {
+   "p": "me gustaría, podría",
+   "m": {
+    "en": "“would” (conditional)",
+    "de": "„würde“ (Konditional)",
+    "zh": "“会、想要”（条件式）"
+   }
+  },
+  "es.gram.ES067": {
+   "p": "estará, será",
+   "m": {
+    "en": "“probably is” (guess)",
+    "de": "„ist wohl“ (Vermutung)",
+    "zh": "“大概是”（推测）"
+   }
+  },
+  "es.gram.ES069": {
+   "p": "podrías, me gustaría",
+   "m": {
+    "en": "“could you”, “you should” (polite)",
+    "de": "„könntest du“, „du solltest“ (höflich)",
+    "zh": "“你能……吗”“你应该”（委婉）"
+   }
+  },
+  "es.gram.ES072": {
+   "p": "si tuviera …, haría",
+   "m": {
+    "en": "“if I had …, I would”",
+    "de": "„wenn ich … hätte, würde ich“",
+    "zh": "“要是我有……就会……”"
+   }
+  },
+  "es.gram.ES070": {
+   "p": "habrá revisado",
+   "m": {
+    "en": "“will have done”",
+    "de": "„wird getan haben“",
+    "zh": "“将会已经做了”"
+   }
+  },
+  "es.gram.ES117": {
+   "p": "como, por eso, ya que",
+   "m": {
+    "en": "“because”, “so”",
+    "de": "„weil“, „deshalb“",
+    "zh": "“因为、所以”"
+   }
+  },
+  "es.gram.ES097": {
+   "p": "antes de irte, al recibir",
+   "m": {
+    "en": "“before going”, “on receiving”",
+    "de": "„bevor du gehst“, „beim Empfangen“",
+    "zh": "“在……之前”“一……就”"
+   }
+  },
+  "es.gram.ES099": {
+   "p": "quiero ir · quiero que vayas",
+   "m": {
+    "en": "infinitive or “that …” (other person)",
+    "de": "Infinitiv oder „dass …“ (andere Person)",
+    "zh": "不定式还是“让别人……”"
+   }
+  },
+  "es.gram.ES098": {
+   "p": "viendo · revisar",
+   "m": {
+    "en": "“-ing” form or infinitive",
+    "de": "„-end“-Form oder Infinitiv",
+    "zh": "副动词还是不定式"
+   }
+  },
+  "es.gram.ES111": {
+   "p": "ha llamado tu jefa",
+   "m": {
+    "en": "the subject after the verb (focus)",
+    "de": "das Subjekt nach dem Verb (Betonung)",
+    "zh": "主语放在动词后（强调）"
+   }
+  },
+  "es.gram.ES118": {
+   "p": "pero, sino, sin embargo",
+   "m": {
+    "en": "“but”, “however”",
+    "de": "„aber“, „sondern“, „jedoch“",
+    "zh": "“但是、而是、然而”"
+   }
+  },
+  "es.gram.ES135": {
+   "p": "pues, a ver, es que",
+   "m": {
+    "en": "a filler word in speech",
+    "de": "ein Füllwort beim Sprechen",
+    "zh": "口语中的话语标记"
+   }
+  },
+  "es.gram.ES105": {
+   "p": "desde hace, dentro de",
+   "m": {
+    "en": "“for (since)”, “in (time)”",
+    "de": "„seit“, „in (Zeit)“",
+    "zh": "“已经……了”、“……之后”"
+   }
+  },
+  "es.gram.ES114": {
+   "p": "dijo que llegaría",
+   "m": {
+    "en": "what someone said (reported)",
+    "de": "was jemand gesagt hat (indirekt)",
+    "zh": "转述别人说的话"
+   }
+  },
+  "es.gram.ES137": {
+   "p": "ustedes, carro",
+   "m": {
+    "en": "a word or form from Latin America",
+    "de": "ein Wort oder eine Form aus Lateinamerika",
+    "zh": "拉美的说法"
+   }
+  },
+  "es.gram.ES122": {
+   "p": "dicen que, uno",
+   "m": {
+    "en": "“people say”, “one” (anyone)",
+    "de": "„man sagt“, „man“",
+    "zh": "“人们说”、“人”（泛指）"
+   }
+  },
+  "es.gram.ES121": {
+   "p": "fue inaugurado",
+   "m": {
+    "en": "“was done” (passive)",
+    "de": "„wurde getan“ (Passiv)",
+    "zh": "“被……”（被动）"
+   }
+  },
+  "es.gram.ES132": {
+   "p": "rehacer, reciclable",
+   "m": {
+    "en": "a word with a beginning or ending added",
+    "de": "ein Wort mit Vorsilbe oder Endung",
+    "zh": "加了前缀或后缀的词"
+   }
+  },
+  "es.gram.ES139": {
+   "p": "manos a la obra",
+   "m": {
+    "en": "a saying",
+    "de": "eine Redewendung",
+    "zh": "惯用语或谚语"
+   }
+  }
+ }
+}

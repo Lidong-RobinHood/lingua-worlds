@@ -5,13 +5,13 @@
 // one for this language; else no button. No answer is pending here, so the example is tap-for-meaning.
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { ContentContextRow, UnitIntro } from '@lw/core';
+import type { ContentContextRow, TaskCue, UnitIntro } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useServices, type PackEntry } from '../../state/services';
 import { ListenButtons } from '../../ui/components/Kit';
 import { TapText } from './TapText';
 
-export function IntroCard({ entry, info, picked, support, collapsed, onExpand, children }: { entry: PackEntry; info: UnitIntro | undefined; /** a shown sentence of the unit, for items without an example of their own */ picked: ContentContextRow | undefined; support: readonly string[]; collapsed: boolean; onExpand(): void; children?: ReactNode }) {
+export function IntroCard({ entry, info, cue, picked, support, collapsed, onExpand, children }: { entry: PackEntry; info: UnitIntro | undefined; /** ADR-0059 plain meaning + pattern (pack task cue) */ cue?: TaskCue | undefined; /** a shown sentence of the unit, for items without an example of their own */ picked: ContentContextRow | undefined; support: readonly string[]; collapsed: boolean; onExpand(): void; children?: ReactNode }) {
   const s = useServices();
   const { t } = useI18n();
   const pack = entry.pack;
@@ -25,10 +25,14 @@ export function IntroCard({ entry, info, picked, support, collapsed, onExpand, c
       live = false;
     };
   }, [s, tl]);
-  const own = info?.example;
+  // ADR-0059 one help language: the unit's own example is used when its translation is in the app language (or it has
+  // none); otherwise a shown sentence whose translation is, so no other language slips onto the card
+  const ownTrOk = !info?.exampleTranslation || (!!info.exampleTranslationLang && support.includes(info.exampleTranslationLang));
+  const pickedOk = !!picked && support.some((l) => picked.gloss?.[l]);
+  const own = info?.example && (ownTrOk || !pickedOk) ? info.example : undefined;
   const example = own ?? picked?.text;
   const glossLang = picked ? (support.find((l) => picked.gloss?.[l]) ?? Object.keys(picked.gloss ?? {})[0]) : undefined;
-  const translation = own ? info?.exampleTranslation : glossLang ? picked?.gloss?.[glossLang] : undefined;
+  const translation = own ? (ownTrOk ? info?.exampleTranslation : undefined) : glossLang ? picked?.gloss?.[glossLang] : undefined;
   const translationLang = own ? info?.exampleTranslationLang : glossLang;
   const clip = !own && picked?.audio && s.clips.has(lang, picked.audio.clipHash) ? picked.audio.clipHash : undefined;
   // the device voice says the example when there is one, else the word itself (with its reading, when the pack gives one)
@@ -47,7 +51,20 @@ export function IntroCard({ entry, info, picked, support, collapsed, onExpand, c
         </button>
       ) : (
         <>
-          <p lang={info?.meaningLang}>{info?.meaning}</p>
+          {cue?.pattern ? (
+            <>
+              <p lang={cue.meaningLang} data-testid="intro-meaning">
+                {cue.kind === 'means' ? t('session.quoted', { m: cue.meaning }) : cue.meaning}
+              </p>
+              {info?.meaning && info.meaning !== cue.meaning && info.meaningLang === cue.meaningLang && (
+                <p className="muted small" lang={info.meaningLang}>
+                  {info.meaning}
+                </p>
+              )}
+            </>
+          ) : (
+            <p lang={info?.meaningLang} data-testid="intro-meaning">{info?.meaning}</p>
+          )}
           {example && (
             <div className="intro-example" data-testid="intro-example">
               <p className="muted small">{t('intro.example')}</p>

@@ -22,7 +22,7 @@ test('memory hooks in the Library (ES): a grammar point and a word show their ho
   const notes = detail.getByTestId('hook-notes');
   await expect(notes).toBeVisible();
   await expect(notes).toContainText('estar');
-  await expect(notes).toContainText('AI-drafted, unreviewed');
+  await expect(notes).toContainText('Written by AI · not yet checked');
   await expect(notes.locator('a')).toHaveCount(0);
   await expect(notes.locator('[data-kind]')).toHaveCount(2);
   for (const mode of ['light', 'dark'] as const) {
@@ -136,7 +136,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
       const right = await correctAnswer(page, LANG);
       const wrong = asked % 2 === 1;
       await typeAnswer(page, wrong ? 'zzz' : right);
-      await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
+      await page.getByRole('button', { name: wrong ? "Check — I'm not sure" : 'Check', exact: true }).click();
       asked++;
       const fb = page.getByTestId('feedback');
       await fb.waitFor();

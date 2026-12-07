@@ -3,8 +3,8 @@
 // → the remaining questions as short steps with a progress bar: daily goal, languages you know, explanation languages,
 // keep-my-data, app language, then "Check my level" or Home. Nothing of §3.1 is dropped; defaults are safe when the
 // learner stops halfway (repertoire = app language native, support languages from it, persistence asked later).
-import { useEffect, useMemo, useState } from 'react';
-import { DAILY_GOAL_DEFAULT_MIN, defaultSupportLangs, newProfile, uuidv7 } from '@lw/core';
+import { useEffect, useState } from 'react';
+import { DAILY_GOAL_DEFAULT_MIN, newProfile, uuidv7 } from '@lw/core';
 import type { KnownLanguage, KnownLevel, PackRole } from '@lw/core';
 import { knownLanguages } from '@lw/language-data';
 import { Pills, Sheet } from '../../ui/components/Screen';
@@ -19,7 +19,8 @@ import { RestoreBackup } from '../settings/RestoreBackup';
 import { LevelCoverageNote } from './LevelNote';
 
 const PRE = ['welcome', 'learn', 'level'] as const;
-const POST = ['goal', 'languages', 'support', 'storage', 'ui', 'done'] as const;
+// ADR-0059: no separate "Explanations in" step — the app language (asked once, step 'ui') is the one help language
+const POST = ['goal', 'languages', 'storage', 'ui', 'done'] as const;
 type Step = (typeof PRE)[number] | (typeof POST)[number];
 const LEVELS: KnownLevel[] = ['native', 'C2', 'C1', 'B2', 'B1', 'A2', 'A1'];
 const BEGINNER = '__beginner';
@@ -80,15 +81,11 @@ export function Onboarding({ step }: { step: string | undefined }) {
     const now = s.clock.now().getTime();
     const id = uuidv7(s.clock, s.rng);
     const rep: KnownLanguage[] = [{ lang: uiLang, level: 'native', source: 'self', acquisition: 'native' }];
-    const supportSets = chosen.map((p) => p.pack.manifest.supportLanguages);
-    const support = defaultSupportLangs(rep, supportSets, uiLang);
-    const common = supportSets.length ? supportSets.reduce((a, b) => a.filter((x) => b.includes(x))) : [];
     const { profile: row, langs } = newProfile({
       id,
       now,
       uiLang,
       repertoire: rep,
-      supportLangs: support.length ? support : common.slice(0, 1),
       packs: chosen.map((p) => {
         const c = choices[p.pack.manifest.lang]!;
         const level = c.level && c.level !== BEGINNER && c.level !== NOT_SURE ? c.level : undefined;
@@ -238,16 +235,10 @@ function PostSteps({ cur, next, back, setUiLang }: { cur: (typeof POST)[number];
   const { profile, langs, reload } = useProfile();
   const [goal, setGoal] = useState<number>(DAILY_GOAL_DEFAULT_MIN);
   const [rep, setRep] = useState<KnownLanguage[]>(profile?.repertoire.languages ?? []);
-  const [support, setSupport] = useState<string[] | undefined>();
   const [persist, setPersist] = useState<boolean | undefined>();
   const [adding, setAdding] = useState(false);
   const [query, setQuery] = useState('');
   const [celebrate, setCelebrate] = useState(false);
-  const packSets = useMemo(() => langs.filter((l) => l.enabled).flatMap((l) => s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest.supportLanguages ?? []), [langs, s.packs]);
-  const sets = langs.filter((l) => l.enabled).flatMap((l) => { const m = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack.manifest; return m ? [m.supportLanguages] : []; });
-  const allSupport = sets.length ? sets.reduce((a, b) => a.filter((x) => b.includes(x))) : [...new Set(packSets)];
-  const suggested = defaultSupportLangs(rep, sets, uiLang);
-  const list = support ?? (suggested.length ? suggested : allSupport.slice(0, 1));
   useEffect(() => {
     if (profile) void s.repos.core.getSetting<number>(profile.id, 'dailyGoal').then((g) => g && setGoal(g));
   }, [s, profile]);
@@ -348,39 +339,6 @@ function PostSteps({ cur, next, back, setUiLang }: { cur: (typeof POST)[number];
               ))}
             </div>
           </Sheet>
-        )}
-      </Page>
-    );
-  }
-
-  if (cur === 'support') {
-    const rest = allSupport.filter((l) => !list.includes(l));
-    return (
-      <Page step="support" back={back} title={t('onb.support.title')} cta={cta(() => void done(() => save({ supportLangs: list.length ? list : allSupport.slice(0, 1) })))}>
-        <p className="muted">{t('onb.support.body')}</p>
-        <div className="card flush">
-          {list.map((l, i) => (
-            <div key={l} className="list-row">
-              <span className="grow">{languageName(l, uiLang)}</span>
-              {i > 0 && (
-                <button type="button" className="linkbtn" onClick={() => setSupport([...list.slice(0, i - 1), l, list[i - 1]!, ...list.slice(i + 1)])}>
-                  {t('onb.support.up')}
-                </button>
-              )}
-              <button type="button" className="linkbtn" onClick={() => setSupport(list.filter((x) => x !== l))}>
-                {t('onb.rep.remove')}
-              </button>
-            </div>
-          ))}
-        </div>
-        {rest.length > 0 && (
-          <div className="row">
-            {rest.map((l) => (
-              <button key={l} type="button" className="pill" onClick={() => setSupport([...list, l])}>
-                + {languageName(l, uiLang)}
-              </button>
-            ))}
-          </div>
         )}
       </Page>
     );

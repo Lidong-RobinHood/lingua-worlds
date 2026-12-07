@@ -96,5 +96,5 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'toast.langStopped': '{lang} ist pausiert.',
   'reader.more': 'Mehr zeigen (noch {n})',
   'practice.lead': 'Zusätzliches Üben, wann immer du magst.',
-  'about.provenanceLine': '{units} Einheiten · KI-Entwurf, nicht geprüft: {pct} %',
+  'about.provenanceLine': '{units} Einheiten · von KI geschrieben, noch nicht geprüft: {pct} %',
 };

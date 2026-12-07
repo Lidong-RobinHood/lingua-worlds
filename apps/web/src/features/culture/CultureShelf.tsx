@@ -1,6 +1,7 @@
 // UI_SPEC §3.12 culture shelf (M6): the culture lines the learner has met in sessions (floor culture touches: proverbs,
 // capsules, pragmatics notes, calendar facts), newest first, grouped by kind; each can be re-read and re-listened
 // (audio through ClipPlayer). Re-reading changes nothing (no evidence, no `seen` count). Visibly unreviewed.
+import { helpLangs } from '@lw/core';
 import { useEffect, useState } from 'react';
 import type { FloorCulture, SeenRow } from '@lw/core';
 import { Screen, Skeleton } from '../../ui/components/Screen';
@@ -15,7 +16,7 @@ type KnownKind = (typeof KIND_KEYS)[number];
 
 export function CultureShelf({ lang }: { lang: string }) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { t } = useI18n();
   const nav = useNav();
   const { profile } = useProfile();
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
@@ -43,7 +44,7 @@ export function CultureShelf({ lang }: { lang: string }) {
 
   if (!profile || !entry) return null;
   const pack = entry.pack;
-  const support = [uiLang, ...profile.supportLangs];
+  const support = helpLangs(profile);
   const kinds = [...new Set((items ?? []).map((x) => x.item.kind))];
   const kindLabel = (k: string) => ((KIND_KEYS as readonly string[]).includes(k) ? t(`shelf.kind.${k as KnownKind}`) : k);
   const listen = async (c: FloorCulture) => {

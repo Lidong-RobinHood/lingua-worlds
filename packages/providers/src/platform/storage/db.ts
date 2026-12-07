@@ -1,5 +1,6 @@
 // Dexie database classes. Upgrade functions for later versions are registered here (DATA_MODEL §5.1).
 import Dexie, { type Transaction } from 'dexie';
+import { migrateAppLanguage } from '@lw/core';
 import { CORE_DB_NAME, CORE_STORES, LANG_STORES, langDbName } from './schema';
 
 /** Injectable IndexedDB (fake-indexeddb in tests). */
@@ -9,7 +10,17 @@ export interface IdbDeps {
 }
 
 type Upgrades = Record<number, (tx: Transaction) => Promise<void>>;
-const CORE_UPGRADES: Upgrades = {};
+const CORE_UPGRADES: Upgrades = {
+  // ADR-0059: one app language — the first former gloss language becomes `uiLang`, `supportLangs` is dropped
+  2: async (tx) => {
+    await tx
+      .table('profiles')
+      .toCollection()
+      .modify((row: Record<string, unknown>, ref: { value: Record<string, unknown> }) => {
+        ref.value = migrateAppLanguage(row as { uiLang?: string; supportLangs?: string[] });
+      });
+  },
+};
 const LANG_UPGRADES: Upgrades = {};
 
 function declare(db: Dexie, stores: Record<number, Record<string, string>>, upgrades: Upgrades, upTo?: number): void {

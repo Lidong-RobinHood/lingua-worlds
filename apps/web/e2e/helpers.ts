@@ -49,7 +49,7 @@ const levelPill = (l: string) => (l === 'beginner' ? 'Just starting' : l);
 
 /**
  * UI_SPEC §3.1 "first win first" (ADR-0048): welcome → pick languages → level → "Skip for now" (tests start without a
- * session) → goal → languages you know → explanations → keep data → app language → done.
+ * session) → goal → languages you know → keep data → app language (the one help language, ADR-0059) → done.
  */
 export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.goto('./');
@@ -84,8 +84,6 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
     await sheet.waitFor({ state: 'detached' });
     await page.getByRole('group', { name: `Level: ${l.name}` }).getByRole('button', { name: l.level, exact: true }).click();
   }
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'Explanations in' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'Keep your data' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
@@ -122,7 +120,7 @@ export async function tab(page: Page, name: 'Today' | 'Path' | 'Practice' | 'Lib
   await page.getByTestId('tabbar').getByRole('button', { name, exact: true }).click();
 }
 
-/** ADR-0047: new and fragile items open with word pieces; switch to the typed input when they do. */
+/** ADR-0047/0058: cards start typed; when word pieces were opened, switch back to the typed input. */
 export async function ensureTyping(page: Page): Promise<void> {
   await page.locator('#answer, [data-testid="type-instead"]').first().waitFor();
   const ti = page.getByTestId('type-instead');
@@ -258,7 +256,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     // §26.3 clean run before a deeper spiral pass: answered correctly and sure (so the new part follows)
     if (await page.getByTestId('cleanrun').isVisible()) {
       await page.getByLabel('Your answer').fill(await correctAnswer(page, lang, 'cleanrun'));
-      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Next' }).click();
       continue;
     }
@@ -294,7 +292,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
           await dontKnow.click();
         } else {
           await typeAnswer(page, 'zzz');
-          await page.getByRole('button', { name: 'Check · sure' }).click();
+          await page.getByRole('button', { name: 'Check', exact: true }).click();
         }
         items++;
         await page.getByTestId('feedback').waitFor();
@@ -308,7 +306,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       const right = await correctAnswer(page, lang);
       const answer = !wrong ? right : garbage ? 'zzz' : `${[...right][0] ?? ''}zzz`;
       await typeAnswer(page, answer);
-      await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
+      await page.getByRole('button', { name: wrong ? "Check — I'm not sure" : 'Check', exact: true }).click();
       items++;
       await page.getByTestId('feedback').waitFor();
       const m = page.getByTestId('feedback').getByTestId('mascot');

@@ -175,7 +175,7 @@ test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via
   await expect(page.getByTestId('calendar-next')).toContainText('Semana Santa');
   await expect(page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: 'Semana Santa' })).toContainText(/March 21|21 March/);
   await expect(page.getByTestId('calendar-next')).not.toContainText('Día de Muertos');
-  await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+  await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
   await page.getByText('Earlier (still open)').click();
   await expect(page.getByTestId('calendar-archive')).toContainText('Navidad');
   await axe(page);
@@ -256,7 +256,7 @@ test('M6 ES mock exam: MC only in the exam room; answers are mock events (weight
   await page.getByRole('button', { name: 'Exam practice · español' }).click();
   await expect(page.getByTestId('exam-banner')).toHaveText('Exam practice does not change your reviews or mastery.');
   await expect(page.getByText('A practice mock, not an official exam format.')).toBeVisible();
-  await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+  await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
   await axe(page);
   await page.getByTestId('exam-start').click();
   await page.getByTestId('exam-item').waitFor();

@@ -63,7 +63,7 @@ test('Library corner (ES): article reader, media card, Open only on tap, fetch w
   await expect(body).toBeVisible();
   await expect(body).toHaveClass(/reader-text--paras/);
   await expect(page.getByTestId('reader-title')).toHaveAttribute('lang', 'es-ES');
-  await expect(page.getByText('AI-drafted, not yet reviewed')).toBeVisible();
+  await expect(page.getByText(/^Written by AI · not yet checked/).first()).toBeVisible();
   expect(await page.getByTestId('reader-sentence').count()).toBeGreaterThan(4);
   await body.locator('button.seg').first().click();
   await expect(page.getByTestId('word-sheet')).toBeVisible();

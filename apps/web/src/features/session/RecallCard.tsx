@@ -1,9 +1,13 @@
-// UI_SPEC §3.3 recall card: situation line, TL sentence (pack typography), cue, IME-safe input, sure / not sure.
+// UI_SPEC §3.3 recall card (ADR-0059): a title that says what to do, one plain instruction line, the TL sentence (pack
+// typography) with its meaning, then the answer. "Fill the gap" is a help ladder: blank first (typed from memory) →
+// "Show the pattern" (counts as a hint, ALGORITHMS §3.3) → "Choose from pieces" (ADR-0047 easier step) — "I don't
+// know" stays available where the card offers it. Confidence stays (§3.1): "Check" = sure, "Check — I'm not sure".
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import type { LanguagePack, RecallTask, SessionStep } from '@lw/core';
-import { useI18n } from '../../state/i18n';
+import type { LanguagePack, RecallTask, SessionStep, TaskCue } from '@lw/core';
+import { languageName, useI18n } from '../../state/i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
 import { PiecesAnswer } from './PiecesAnswer';
+import './tasks.css';
 
 const MARK = '⁣'; // invisible separator: survives typography, split afterwards
 
@@ -31,16 +35,31 @@ export function Sentence({ pack, task, reveal }: { pack: LanguagePack; task: Rec
   );
 }
 
+/** "Use the pattern 〜に限って — “just when (unluckily)”": the TL pattern and its meaning, each with its own `lang`. */
+export function PatternLine({ pack, cue }: { pack: LanguagePack; cue: TaskCue & { pattern: string } }) {
+  const { t } = useI18n();
+  return (
+    <p className="pattern-line" data-testid="pattern-line" aria-live="polite">
+      {t('session.patternLead')}{' '}
+      <strong lang={pack.manifest.bcp47}>{pack.text.typography.display(cue.pattern)}</strong>
+      {' — '}
+      <span lang={cue.meaningLang}>{cue.kind === 'means' ? t('session.quoted', { m: cue.meaning }) : cue.meaning}</span>
+    </p>
+  );
+}
+
 /**
  * `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged).
- * `pieces` (ADR-0047): the answer starts as word pieces with a "Type instead" link; typing stays one tap away.
+ * `pieces` (ADR-0047/0058): an easier step one tap away ("Choose from pieces"); the card always starts blank.
+ * `cue` (ADR-0059): with a pattern, "Show the pattern" reveals it and reports a hint (`onHint`).
  */
-export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces'] }) {
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
   const testIdent = testId ?? (onDontKnow ? 'pretest' : 'recall');
-  const { t } = useI18n();
+  const { t, lang: uiLang } = useI18n();
   const [value, setValue] = useState('');
   const [hintShown, setHintShown] = useState(false);
-  const [usePieces, setUsePieces] = useState(!!pieces);
+  const [patternShown, setPatternShown] = useState(false);
+  const [usePieces, setUsePieces] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   const sureRef = useRef<HTMLButtonElement>(null);
   const onChoiceKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -53,9 +72,10 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   useEffect(() => {
     setValue('');
     setHintShown(false);
-    setUsePieces(!!pieces);
-    if (!pieces) ref.current?.focus();
-  }, [task.contextId, task.facet, pieces]);
+    setPatternShown(false);
+    setUsePieces(false);
+    ref.current?.focus();
+  }, [task.contextId, task.facet]);
   const submit = (c: 'sure' | 'unsure') => {
     if (!disabled && value.trim()) onSubmit(value, c);
   };
@@ -75,13 +95,42 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
       submit(e.shiftKey ? 'unsure' : 'sure');
     }
   };
+  const cloze = task.taskType === 'seed-cloze';
   const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
+  const pattern = task.checkWith === 'pack' && cue?.pattern ? (cue as TaskCue & { pattern: string }) : undefined;
+  const showPattern = () => {
+    setPatternShown(true);
+    onHint?.();
+    if (!usePieces) ref.current?.focus();
+  };
+  const help =
+    (pattern && !patternShown) || (pieces && !usePieces) || onDontKnow ? (
+      <div className="help-row" data-testid="help-row">
+        {pattern && !patternShown && (
+          <button type="button" className="btn" data-testid="show-pattern" onClick={showPattern} disabled={disabled}>
+            {t('session.showPattern')}
+          </button>
+        )}
+        {pieces && !usePieces && (
+          <button type="button" className="btn" data-testid="use-pieces" onClick={() => setUsePieces(true)} disabled={disabled}>
+            {t('pieces.usePieces')}
+          </button>
+        )}
+        {onDontKnow && (
+          <button type="button" className="btn" data-testid="dont-know" onClick={onDontKnow} disabled={disabled}>
+            {t('pretest.dontKnow')}
+          </button>
+        )}
+      </div>
+    ) : null;
   return (
     <div className="stack" data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
       {/* the question block: with a short viewport or the keyboard open the prompt stays pinned under the top bar, and
           only as far as this block reaches — so it can never slide over the answer dock below it */}
       <div className="stack ask-top">
-      <p className="task-label">{task.taskType === 'seed-cloze' ? t('session.fill') : t('session.meaning')}</p>
+      {intro && <p className="muted small" data-testid="task-intro">{intro}</p>}
+      <p className="task-label" data-testid="task-title">{cloze ? t('session.fill') : t('session.meaning')}</p>
+      <p className="muted task-help" data-testid="task-help">{cloze ? t('session.fillHelp') : t('session.meaningHelp', { lang: languageName(task.cueLang, uiLang) })}</p>
       <div className="card prompt-card">
         <Sentence pack={pack} task={task} />
         {task.checkWith === 'pack' && task.cue && (
@@ -90,6 +139,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           </p>
         )}
       </div>
+      {pattern && patternShown && <PatternLine pack={pack} cue={pattern} />}
       {hook && (!hook.hidden || hintShown) && (
         <p className="muted small" data-testid="hook">
           {t('hook.label')}: {hook.text}
@@ -114,9 +164,12 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           <p className="muted small" data-testid="pieces-easier">{t('pieces.easier')}</p>
           <PiecesAnswer pack={pack} pieces={pieces} lang={answerLang} display={task.checkWith === 'pack'} disabled={disabled} explicit={explicit} resetKey={`${task.contextId}|${task.facet}`} onSubmit={(a, c) => onSubmit(a, c, 'pieces')}
             footer={
-              <button type="button" className="linkbtn" data-testid="type-instead" onClick={() => { setUsePieces(false); setTimeout(() => ref.current?.focus(), 0); }}>
-                {t('pieces.typeInstead')}
-              </button>
+              <>
+                <button type="button" className="linkbtn" data-testid="type-instead" onClick={() => { setUsePieces(false); setTimeout(() => ref.current?.focus(), 0); }}>
+                  {t('pieces.typeInstead')}
+                </button>
+                {help}
+              </>
             }
           />
         </>
@@ -149,19 +202,10 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
           {t('session.checkUnsure')}
         </button>
       </div>
-      {pieces && (
-        <button type="button" className="linkbtn" data-testid="use-pieces" onClick={() => setUsePieces(true)}>
-          {t('pieces.usePieces')}
-        </button>
-      )}
+      {help}
       </div>
       )}
-      {onDontKnow && (
-        <button type="button" className="linkbtn" onClick={onDontKnow} disabled={disabled}>
-          {t('pretest.dontKnow')}
-        </button>
-      )}
-      {explicit ? <p className="muted small keys-tip" data-testid="explicit-tip">{t('session.explicitTip')}</p> : !(pieces && usePieces) && <p className="muted small keys-tip">{t('session.keys')}</p>}
+      {explicit ? <p className="muted small keys-tip" data-testid="explicit-tip">{t('session.explicitTip')}</p> : !(pieces && usePieces) && <p className="muted small keys-tip" data-keys="1">{t('session.keys')}</p>}
     </div>
   );
 }

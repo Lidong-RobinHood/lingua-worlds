@@ -1,6 +1,7 @@
 // UI_SPEC §3.17a Library (`#/library/:lang`, `/grammar/:id`, `/word/:id`): a dictionary of the pack's grammar points,
 // words and can-dos by the pack's own levels, joined with the learner's real status. Lazy route; its data, strings
 // and styles load with it (UI_SPEC §10). The index is a top-level (tab) screen; detail pages have Back.
+import { helpLangs } from '@lw/core';
 import './library.css';
 import { Suspense, lazy, useEffect, useRef } from 'react';
 import { Screen } from '../../ui/components/Screen';
@@ -35,7 +36,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
 
   if (!profile) return null;
   if (kind === 'corner' && entry?.pack.corner) {
-    const order = [uiLang, ...profile.supportLangs];
+    const order = helpLangs(profile); // ADR-0059: the app language only
     return (
       <div ref={top} className="lib-root">
         <LibI18nContext.Provider value={state.tLib}>
@@ -51,7 +52,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
   const { tab, level, q, group } = query;
   const queryPart = queryString({ tab, level, q, group });
   const listPath = `/library/${encodeURIComponent(lang)}${queryPart}`;
-  const order = [uiLang, ...profile.supportLangs, ...(state.lib ? [state.lib.notesLang] : [])];
+  const order = [uiLang, ...helpLangs(profile), ...(state.lib ? [state.lib.notesLang] : [])];
   const tLib = state.tLib;
 
   let body;

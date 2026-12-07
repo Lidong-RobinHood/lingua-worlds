@@ -22,7 +22,7 @@ describe('schema', () => {
     const names = (await deps.indexedDB.databases()).map((d) => d.name).sort();
     expect(names).toEqual(['lingua-worlds:core', 'lingua-worlds:lang-xx']);
     expect(await repos.langDbNames()).toEqual(['xx']);
-    expect(await repos.core.getMeta('schemaVersion')).toEqual({ core: 1, 'lang-xx': LANG_DB_VERSION });
+    expect(await repos.core.getMeta('schemaVersion')).toEqual({ core: 2, 'lang-xx': LANG_DB_VERSION });
     repos.close();
   });
 });

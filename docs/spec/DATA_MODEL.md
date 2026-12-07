@@ -95,7 +95,7 @@ db.version(1).stores({
 | Table | Fields (type) | Notes |
 |---|---|---|
 | `meta` | `key` ('deviceId' \| 'schemaVersion' \| 'firstRunAt' \| 'persistGranted' \| 'lastBackupAt' \| 'activeProfileId'), `value` | `deviceId` = UUIDv7 created on first run. |
-| `profiles` | `id`, `displayName`, `repertoire: LanguageBackground` (see below), `supportLangs: string[]` (ordered preference for explanations, e.g. `['en','de','zh']`; defaults derived from `repertoire`), `uiLang`, `goals: string[]` (free text), `contexts: PickerContext[]` (enabled), `defaultMinutes`, `createdAt`, `updatedAt`, `deletedAt?` | Onboarding fills it (UI_SPEC §3.1). |
+| `profiles` | `id`, `displayName`, `repertoire: LanguageBackground` (see below), `uiLang` (the **app language**, ADR-0059: the one language of everything that is not the target language — UI, instructions, glosses, hints, explanations; core v2 folded the former `supportLangs` list into it and dropped it), `goals: string[]` (free text), `contexts: PickerContext[]` (enabled), `defaultMinutes`, `createdAt`, `updatedAt`, `deletedAt?` | Onboarding fills it (UI_SPEC §3.1). |
 
 ```ts
 // The learner's whole language background (ADR-0022). Every language the learner knows, not one "L1".
@@ -293,7 +293,7 @@ Rules:
 - Each DB has an integer version. Never edit a released `db.version(n)` block. Add `db.version(n+1).stores({...}).upgrade(async tx => {...})`.
 - Every upgrade has a test in `packages/providers/test/migrations/` that: creates a DB at version n with fixture rows (fake-indexeddb), opens it with the new code, asserts the transformed rows.
 - Upgrades MUST be idempotent and MUST NOT delete user rows; obsolete fields are left in place until a later cleanup version.
-- `core` and each `lang-*` DB version independently. The current versions are recorded in `core.meta.schemaVersion` as `{core: 1, "lang-ja": 1, ...}` for diagnostics and backups.
+- `core` and each `lang-*` DB version independently. The current versions are recorded in `core.meta.schemaVersion` as `{core: 2, "lang-ja": 3, ...}` for diagnostics and backups.
 
 ### 5.2 Upgrade path
 | Version | Change | Status |

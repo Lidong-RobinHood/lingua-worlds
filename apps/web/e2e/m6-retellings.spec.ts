@@ -1,7 +1,7 @@
 // UI_SPEC §3.5 / ROADMAP M6 S8 (ADR-0050 Proposed): graded own-words retellings of public-domain stories open in the
 // reader on every pack (ES is the proof): "Well-known stories" list, title + level, "retelling inspired by …" credit,
 // TL lang on the body, tap-lookup still works, a sentence plays its own clip, play-all steps through the sentences,
-// culture note per support language, "AI-drafted, unreviewed". Chromium cannot decode AAC, so a played sentence is
+// culture note per support language, "Written by AI · not yet checked". Chromium cannot decode AAC, so a played sentence is
 // checked by its clip request (the player then moves on).
 import { expect, test } from '@playwright/test';
 import { onboard, trackForeignRequests } from './helpers';
@@ -51,7 +51,7 @@ for (const c of CASES) {
     await expect(page.getByTestId('culture-note').locator('p')).toHaveAttribute('lang', 'en');
     await page.getByRole('button', { name: 'Show translation' }).click();
     await expect(page.getByTestId('reader-gloss')).toHaveAttribute('lang', 'en');
-    await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+    await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
     await axe(page);
 
     // ADR-0051: a tapped word finds an entry (units, then the pack glossary); ja taps are words with a reading
