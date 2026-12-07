@@ -1,5 +1,5 @@
 // Screenshots for docs/screenshots (iPhone 14 viewport, device scale 2) of the Night-train app (ADR-0056, the flip of
-// 7 Dec 2026): Journal, place screen, Trip (path map), Library, the lesson in the frame, the feedback sheet, the stamp
+// 7 Dec 2026): Journal, place screen, Trip (the trip map), Library, the lesson in the frame, the feedback sheet, the stamp
 // moment and Settings for ja, fr and es, plus the shared parts (language sheet, Practice, Me, About, AI settings).
 // Light mode; the day/night pairs of the journey screens are in docs/screenshots/journey (journey.spec.ts).
 // Not part of the normal run:
@@ -29,8 +29,8 @@ for (const w of WORLDS) {
     await page.waitForTimeout(300);
     await page.screenshot({ path: out(`${w.id}-journal`) });
     await tab(page, 'Trip');
-    await page.getByTestId('path-node').first().waitFor();
-    await page.screenshot({ path: out(`${w.id}-path`) });
+    await page.getByTestId('trip-map').waitFor();
+    await page.screenshot({ path: out(`${w.id}-trip`) });
     await tab(page, 'Library');
     await page.getByTestId('library').waitFor();
     await page.screenshot({ path: out(`${w.id}-library`) });

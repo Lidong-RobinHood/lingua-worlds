@@ -36,7 +36,8 @@ const Reader = lazy(() => import('../features/reader/Reader').then((m) => ({ def
 const CaptureInbox = lazy(() => import('../features/capture/CaptureInbox').then((m) => ({ default: m.CaptureInbox })));
 const Listening = lazy(() => import('../features/listen/Listening').then((m) => ({ default: m.Listening })));
 const Dictation = lazy(() => import('../features/listen/Dictation').then((m) => ({ default: m.Dictation })));
-const PathMap = lazy(() => import('../features/learn/PathMap').then((m) => ({ default: m.PathMap })));
+// ADR-0056 phase 4: the Trip tab is the trip map of places (the Path map is gone)
+const Trip = lazy(() => import('../features/journey/Trip'));
 const PracticeHub = lazy(() => import('../features/practice/PracticeHub').then((m) => ({ default: m.PracticeHub })));
 const MyLanguages = lazy(() => import('../features/settings/MyLanguages').then((m) => ({ default: m.MyLanguages })));
 const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })));
@@ -174,7 +175,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
   else if (head === 'progress') screen = <Progress />;
   else if (head === 'learn' && current && routeArg !== current) screen = <Redirect to={`/learn/${encodeURIComponent(current)}`} />;
-  else if (head === 'learn') screen = <PathMap key={current ?? ''} />;
+  else if (head === 'learn') screen = <Trip key={current ?? ''} />;
   else if (head === 'practice') screen = <PracticeHub />;
   else if (head === 'languages') screen = <MyLanguages key={query.added ?? ''} add={query.add === '1'} {...(query.added ? { added: query.added } : {})} />;
   else if (head === 'write' && arg) screen = <WritingCoach key={arg} taskId={arg} lang={query.lang ?? ''} />;

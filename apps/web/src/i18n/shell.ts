@@ -25,8 +25,6 @@ export const shellEn = {
   'finish.reviews': 'recalled',
   'finish.new': 'new',
   'finish.first': 'You just finished your first lesson in {lang}.',
-  'path.title': 'Your path',
-  'path.help': 'Your path follows the course order. Every step is open.',
   'path.none': 'Add a language to see its path.',
   'path.continue': 'Continue',
   'path.chapter': 'Chapter {n}',

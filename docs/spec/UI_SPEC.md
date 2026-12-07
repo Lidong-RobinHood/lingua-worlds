@@ -26,7 +26,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | `#/welcome`, `#/onboarding/:step` | Onboarding (§3.1) |
 | `#/` | Journal (§3.2), the home of the Journey shell (ADR-0056). An old `#/?shell=journey` / `#/?shell=classic` address of the review time opens the Journal (the switch was removed at the flip) |
 | `#/place/:lang/:placeId?minutes=&context=&sound=` | Place screen: arrive, the guide's line, one "Start the visit" (§3.2) |
-| `#/learn/:lang?` | Path (§3.18) |
+| `#/learn/:lang?` | Trip — the trip map of places (§3.18, ADR-0056 phase 4) |
 | `#/practice` | Practice hub (§3.19) |
 | `#/languages?add=1` | My languages (§3.16) |
 | `#/play?minutes=15&context=transit-audio&lang=<pack>` | Deep link: start a session or episode directly (Shortcuts/Routines, .ics) |
@@ -50,7 +50,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | `#/about` | About, credits, licences, provenance (§3.17) |
 | `#/library/:lang`, `#/library/:lang/grammar/:id`, `#/library/:lang/word/:id` | Library: grammar, vocabulary, can-dos by level (§3.17a) |
 
-**Bottom tab bar (ADR-0056):** Journal · Trip · Practice · Library · Me (Me = Progress, with Settings and My languages; Trip opens the Path map until the trip map exists). It is shown on the top-level screens only; lessons, the place screen, onboarding, placement, challenge and the commute player are full-screen without it. Tabs are ≥ 48 px, carry `aria-current="page"`, and never show counts or badges.
+**Bottom tab bar (ADR-0056):** Journal · Trip · Practice · Library · Me (Me = Progress, with Settings and My languages; Trip opens the trip map of places, §3.18). It is shown on the top-level screens only; lessons, the place screen, onboarding, placement, challenge and the commute player are full-screen without it. Tabs are ≥ 48 px, carry `aria-current="page"`, and never show counts or badges.
 
 ---
 
@@ -207,6 +207,7 @@ Captured words/phrases with source; actions: add (creates `mined`/`captured` uni
 - **Grammar map** colours: a unit is coloured "strong" at K ≥ 0.75 — a display threshold, not mastery (F-19).
 - **Vocabulary size** estimate from the latest yes/no test (range, date).
 - **Input/output hours**, four-strand balance this week vs target, eyes-free minutes; natural-speed minutes with their source (TTS / human / public-domain recording) and, beside them, logged Watch Library minutes (never counted as the floor slot).
+- **Passport** (ADR-0056 phase 4): every place visited in the current language with its stamp, "First visit … · last visit …" and "Visits: n", and the note that a stamp means "I was there" and mastery is counted above it; nothing for a pack without journey data.
 - **Progress metaphor** (pack): stamp book / carnet / mosaic / … with collectibles (cumulative).
 - **Culture can-dos** ladder (Notice → Name → Explain → Compare → Mediate) and "future me" card.
 - **Error profile**: top tags this month with trend; interference meter per source language ("French influence on Spanish: 4 per 100 productions").
@@ -234,8 +235,14 @@ Sections: Profile & languages (repertoire, support languages, packs with **study
 ### 3.17 About
 App version, pack versions, provenance summary per pack ("AI-assisted, reviewed: 12 %; AI-drafted, unreviewed: 88 %"), the content ceiling per pack ("≈ B2 now"), CREDITS and NOTICE rendered, JMdict/EDRDG and other required attributions, VOICEVOX character credits, licence texts, DESIGN_PROVENANCE link.
 
-### 3.18 Path (`#/learn/:lang`, ADR-0048)
-A winding column of round nodes, a view of the learner's frontier in course order: each node groups up to 8 units, five nodes make a chapter ("3 / 5 mastered"). Node states are honest and come from the mastery fold (ALGORITHMS §8): new, learning, mastered, needs refresh; the next node is highlighted. **Nothing is locked.** A hero card with the mascot offers ▶ Continue. Tapping a node opens a sheet with its units (state per unit), a note that practice is a mixed session, ▶ Practise, and "Test me out of this" (the jump-ahead challenge, §3.4b). Continue and Practise start a **normal mixed session** (ALGORITHMS §8.1 rule 6), never a single-topic lesson. Trial packs have no path (ADR-0029).
+### 3.18 Trip (`#/learn/:lang`, ADR-0056 phase 4; replaces the ADR-0048 Path map)
+A tab screen: the title ("Your trip") and one line naming the pack's rail line ("Places along the … Nothing is locked."). Then:
+1. **The trip map** in the window frame: one rail line from the pack's departure station through its places in pack order, drawn with the isometric kit (a station per stop, the train at today's stop, a few trees; no image files; the layout is generic, packs give no coordinates). The stop names in the target language sit over the picture; for screen readers the map is one image whose label lists the stops and their states.
+2. **The stops** as a list on one line: the departure (label "Departure"), then each place as a button — city (reader's language, header type), city and place in the target language, "Visits: n" once visited, and its state in words: **Today's trip** (the Journal's rule for today's place), **Visited**, **Open — go any time**. **Nothing is locked**; there is no locked or "missed" state. A place opens its place screen (§3.2) with the Journal's remembered time and sound.
+3. **Continue**: one main button, a **normal mixed session** (ALGORITHMS §8.1 rule 6) at today's place.
+4. **Station bookshop**: one row into the Library of the current language (the Journal keeps the kiosk, §3.2 item 5a).
+5. **Along the line**: the course in order — up to 8 units a step, five steps a chapter ("3 / 5 mastered"); chapters fold, the one with the next step is open. Step states are honest and come from the mastery fold (ALGORITHMS §8): new, learning, mastered, needs refresh, always in words; the next step is marked "Next". A step opens a sheet with its units (state per unit), a note that practice is a mixed session, ▶ Practise, and "Test me out of this" (the jump-ahead challenge, §3.4b). Never a single-topic lesson.
+A pack without journey data shows items 3–5 only. Trial packs have no trip (ADR-0029). No counts of what is "due", no red, no streaks.
 
 ### 3.19 Practice hub (`#/practice`, ADR-0048)
 Shelves of large tiles: **Listen** (audio episode per study language, story), **Read** (Read & listen, Word inbox, calendar), **Speak & write** (Write & talk, only when a pack has writing tasks or scenarios), **Play** (quest board, exam practice per language). Empty shelves are hidden.
