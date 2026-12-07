@@ -1,5 +1,6 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
+import type { CornerService, ExternalLinks } from '@lw/core';
 import type { BackupService, JourneyService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, AppearancePort, Sfx, TTS } from '@lw/core';
 import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
@@ -69,6 +70,10 @@ export interface Services {
   sfx: Sfx;
   /** ADR-0056 Journey shell: passport stamps, journal pages and the optional voice note (on-demand engine chunk). */
   journey: JourneyService;
+  /** ADR-0058 Library corner: the learner's own AI-written articles (on-demand engine chunk). */
+  corner: CornerService;
+  /** ADR-0058: opens a corner card's link in the browser, only on a tap (adapter; https only, no prefetch). */
+  links: ExternalLinks;
   /** A device preference saved with `savePref` (the review flag of the Journey shell); null when unset. */
   readPref(key: string): string | null;
   /** Device voice for a word without a pack clip (word sheet, ADR-0052); local voices only, absent where there is none. */

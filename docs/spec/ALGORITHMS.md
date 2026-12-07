@@ -127,6 +127,9 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | *Added for bounded re-asks and whole-word pieces (`ENGINE_PARAMS_VERSION` 8, learner check 7 Dec 2026)* | | |
 | `REASK_MAX_PER_SESSION` | 1 (a missed item is re-asked at most once per session, 3–5 items later inside the same practice stretch; a re-ask that does not fit is dropped and a re-ask missed again goes to FSRS — the session never grows past its plan + one re-ask per item) | §9.4, §26.4 |
 | `PIECES_MAX_PARTS` | 6 (one word is cut only at hyphens/apostrophes, into at most 6 parts; replaces `PIECES_CHUNK`, ADR-0047 addendum 3) | §8.1 |
+| *Added for the Library corner (`ENGINE_PARAMS_VERSION` 9, ADR-0058 Proposed)* | | |
+| `CORNER` | `{articleWords: [80, 180], articleChars: [200, 400], phrases: [3, 5], fetchCount: 3, topicMaxChars: 60, keepMax: 30, generatedSentenceMaxChars: 220, generatedMaxSentences: 16}` (shipped article length in words / characters, phrases per media card, articles per "Fetch new articles" tap, learner topic length, own articles kept per language, clean-up caps for AI-written sentences; reading practice only — no effect on scheduling, ratings or mastery) | UI_SPEC §3.17b, LANGUAGE_PACK_SPEC §3.17e, PROMPTS §7 |
+| `PROMPT_TEMPERATURE.corner` | 0.7 (corner-article@1) | PROMPTS §7 |
 
 ---
 

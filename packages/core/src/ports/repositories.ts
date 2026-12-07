@@ -6,6 +6,7 @@ import type { AuditRow, AuditStatus } from '../engine/AuditService';
 import type { CollectibleRow } from '../fun/Collectibles';
 import type { QuestRow } from '../fun/Quests';
 import type { JournalEntryRow, JournalVoiceRow, StampRow } from '../journey/types';
+import type { CornerArticleRow } from '../corner/types';
 import type {
   AppErrorRow,
   BackupMetaRow,
@@ -142,6 +143,12 @@ export interface LangRepo {
   getJournalVoice(entryId: string): Promise<JournalVoiceRow | undefined>;
   /** Entry ids of this profile that have a voice note (no audio is loaded). */
   listJournalVoiceIds(profileId: string): Promise<string[]>;
+
+  // ADR-0058 Library corner (lang DB v4): articles the learner's own AI wrote on a tap. Reading practice only.
+  listCornerArticles(profileId: string): Promise<CornerArticleRow[]>;
+  putCornerArticles(rows: CornerArticleRow[]): Promise<void>;
+  /** Removes the rows for good (the learner's "Delete"). */
+  deleteCornerArticles(ids: string[]): Promise<void>;
 
   dumpUserTables(): Promise<Record<string, unknown[]>>;
   loadUserTables(tables: Record<string, unknown[]>): Promise<void>;

@@ -10,7 +10,7 @@ import type { ProviderMeta } from '../ports/providers';
 export interface ProviderConfigRow {
   profileId: string;
   kind: ProviderKind;
-  /** 'default' | 'writing' | 'conversation' | 'why' | 'transfer' | 'hooks' | 'contexts' */
+  /** 'default' | 'writing' | 'conversation' | 'why' | 'transfer' | 'hooks' | 'contexts' | 'corner' */
   task: string;
   chain: string[];
   modelOverrides?: Record<string, string>;
@@ -18,7 +18,7 @@ export interface ProviderConfigRow {
   updatedAt: number;
 }
 
-export type AiTask = 'default' | 'writing' | 'conversation' | 'why' | 'transfer' | 'hooks' | 'contexts';
+export type AiTask = 'default' | 'writing' | 'conversation' | 'why' | 'transfer' | 'hooks' | 'contexts' | 'corner';
 
 /** Proposed settings key (not yet in DATA_MODEL): providerId → YYYY-MM-DD the consent sheet was confirmed. */
 export const AI_CONSENT_SETTINGS_KEY = 'ai.consent';
