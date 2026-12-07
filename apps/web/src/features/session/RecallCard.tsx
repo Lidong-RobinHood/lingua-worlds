@@ -105,16 +105,16 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   // learner check S2-1: the opened tip (and later the pieces bank) must not open under the sticky answer dock — scroll
   // it just into view above the dock (its height is the scroll margin)
   useEffect(() => {
-    if (!patternOpen) return;
     const id = setTimeout(() => {
-      const tip = tipRef.current;
-      if (!tip) return;
+      // closed: the toggle itself (a long sentence plus the frame strip can push it under the dock on a phone)
+      const el = patternOpen ? tipRef.current : cardRef.current?.querySelector<HTMLElement>('[data-testid="show-pattern"]');
+      if (!el) return;
       const dock = cardRef.current?.querySelector<HTMLElement>('.answer-dock');
-      tip.style.scrollMarginBottom = `${(dock?.offsetHeight ?? 0) + 8}px`;
-      tip.scrollIntoView?.({ block: 'nearest' });
+      el.style.scrollMarginBottom = `${(dock?.offsetHeight ?? 0) + 8}px`;
+      el.scrollIntoView?.({ block: 'nearest' });
     }, 0);
     return () => clearTimeout(id);
-  }, [patternOpen, usePieces]);
+  }, [patternOpen, usePieces, task.contextId]);
   const togglePattern = () => {
     if (!patternShown) {
       setPatternShown(true);
