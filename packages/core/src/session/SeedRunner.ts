@@ -11,7 +11,7 @@ import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
 import { glossAlternatives, normaliseGloss } from '../engine/answerCheck';
 import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, piecesTokenizer, type PiecePoolEntry } from './Pieces';
 import { helpLangs } from '../profile/appLanguage';
-import { plainGloss } from './TaskCues';
+import { equivalentAnswers, plainGloss, type PackTaskCues } from './TaskCues';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
@@ -820,6 +820,7 @@ export class SeedRunner {
   async probeSubmit(args: { task: RecallTask; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode }): Promise<{ correct: boolean }> {
     const lang = args.pack.manifest.lang;
     const repo = await this.repos.lang(lang);
+    await this.loadCues(args.pack);
     const correct = args.response !== null && this.check(args.task, args.pack, args.response, args.mode).correct;
     const now = this.clock.now();
     const ev: ReviewEvent = {
@@ -876,6 +877,7 @@ export class SeedRunner {
     const task = args.step.pretest;
     if (!task) throw new Error('step has no pretest');
     const pieces = args.format === 'pieces' && !!args.step.pretestPieces;
+    await this.loadCues(args.pack);
     const correct = args.response !== null && this.check(task, args.pack, args.response, pieces ? 'lenient' : args.mode).correct;
     const confidence = args.response !== null ? args.confidence : undefined;
     const repo = await this.repos.lang(args.pack.manifest.lang);
@@ -893,9 +895,17 @@ export class SeedRunner {
     await repo.recordReview(ev, []);
   }
 
-  /** Checks the answer with the pack (TL) or the gloss normaliser (meaning recall). */
+  /** Learner check S2-4: the pack's task cues, loaded once per pack, so `check` knows a unit's interchangeable forms. */
+  private readonly cueCache = new WeakMap<LanguagePack, PackTaskCues | null>();
+  async loadCues(pack: LanguagePack): Promise<void> {
+    if (this.cueCache.has(pack)) return;
+    this.cueCache.set(pack, pack.cues ? await pack.cues.load().catch(() => null) : null);
+  }
+
+  /** Checks the answer with the pack (TL) or the gloss normaliser (meaning recall). A TL answer may use any form the
+   * pack marks interchangeable for the unit (cues `same`; call `loadCues` first — the submit paths do). */
   check(task: RecallTask, pack: LanguagePack, response: string, mode: CheckMode = 'lenient'): CheckResult {
-    if (task.checkWith === 'pack') return pack.check.check(response, { forms: task.expected, unitId: task.unitId, facet: task.facet }, { mode });
+    if (task.checkWith === 'pack') return pack.check.check(response, { forms: equivalentAnswers(task.expected, this.cueCache.get(pack)?.items[task.unitId] ?? undefined), unitId: task.unitId, facet: task.facet }, { mode });
     return checkGloss(response, task.expected);
   }
 
@@ -929,6 +939,7 @@ export class SeedRunner {
     }
     if (!card) throw new Error(`no card for ${step.task.unitId}/${step.task.facet}`);
     const pieces = args.format === 'pieces' && !!step.pieces && !args.cleanRun;
+    await this.loadCues(pack);
     const check = this.check(step.task, pack, args.response, pieces ? 'lenient' : args.mode);
     const answer: AnswerInput = {
       correct: check.correct,

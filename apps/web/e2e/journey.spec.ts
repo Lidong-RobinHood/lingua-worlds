@@ -306,6 +306,93 @@ test('a session started from the Trip tab wears the frame and ends on the stamp 
   await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
 });
 
+// learner check S2-6: "Close the journal" was never on the first screen of the stamp moment (it sat under the real-life
+// card). It is docked at the bottom edge: on screen and not covered at 412 × 839 and 412 × 500 without scrolling, and
+// the last item of the page ("Walk on") is not hidden under the dock when scrolled to the end.
+test('stamp moment: "Close the journal" is on the first screen at 839 and 500 px', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 412, height: 839 });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await openJourney(page);
+  await page.getByTestId('journal').waitFor();
+  await page.goto('./#/session/new?lang=es&minutes=2&context=home');
+  await runSession(page, 'es');
+  await expect(page.getByTestId('stamp-moment')).toBeVisible();
+  const close = page.getByTestId('stamp-close');
+  const clear = () =>
+    close.evaluate((node) => {
+      const r = node.getBoundingClientRect();
+      const win = node.ownerDocument.defaultView!;
+      const hit = node.ownerDocument.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { scrolled: win.scrollY > 1, inView: r.top >= 0 && r.bottom <= win.innerHeight + 0.5, hit: !!hit && (hit === node || node.contains(hit)) };
+    });
+  for (const height of [839, 500]) {
+    await page.setViewportSize({ width: 412, height });
+    // 839: as the moment opens (not scrolled by the app); 500: back at the top after the resize
+    if (height !== 839) await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(clear, { message: `Close the journal at ${height} px` }).toEqual({ scrolled: false, inView: true, hit: true });
+    if (SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/stamp-first-screen-${height}.png` });
+    // the end of the page: the last button clears the dock
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const walk = page.getByTestId('stamp-walk');
+    const w = (await walk.boundingBox())!;
+    const d = (await close.boundingBox())!;
+    expect(w.y + w.height).toBeLessThanOrEqual(d.y - 4);
+  }
+  await close.click();
+  await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
+});
+
+// learner check S2-7: the place screen opened already scrolled down. A route change starts at the top of the page.
+// The cause: the screen's entry animation (a transform) made the docked button scroll the page when it took focus.
+test('Journal → place: the place screen opens at the top (scrollY 0)', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 412, height: 839 });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  // one visit first: the place screen of a place already visited is longer (the reviewer's case)
+  await openJourney(page);
+  await page.goto('./#/session/new?lang=es&minutes=2&context=home');
+  await runSession(page, 'es');
+  await page.getByTestId('stamp-close').click();
+  for (const height of [839, 500]) {
+    await page.setViewportSize({ width: 412, height });
+    await openJourney(page);
+    await page.getByTestId('ticket-ride').getByText(/step/).waitFor();
+    // the Journal was read further down before boarding
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await pickMinutes(page, height === 839 ? 15 : 5); // the reviewer's path: the time sheet first
+    await page.getByTestId('start').click();
+    await page.getByTestId('place-go').waitFor();
+    await page.waitForTimeout(600); // late content (scene, plan) has arrived
+    expect(await page.evaluate(() => window.scrollY), `scrollY at ${height} px`).toBe(0);
+    await expect(page.getByTestId('place-go')).toBeFocused(); // the main button still takes focus, without scrolling
+    await expect(page.locator('.j-place-name')).toBeInViewport();
+    if (SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/place-top-${height}.png` });
+  }
+});
+
+// learner check S3: the ticket said "8 steps" and the lesson then counted "1 / 21". One source of truth: the Journal
+// ticket, the place screen and the lesson's own counter show the same number of steps (ja, fr and the ES proof).
+for (const lang of ['es', 'fr', 'ja'] as const) {
+  test(`${lang}: the ticket, the place screen and the lesson count the same steps`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
+    await openJourney(page);
+    const steps = (s: string | null) => Number(/(\d+) steps?/.exec(s ?? '')?.[1]);
+    const ride = page.getByTestId('ticket-ride');
+    await ride.getByText(/step/).waitFor();
+    const onTicket = steps(await ride.textContent());
+    expect(onTicket).toBeGreaterThan(0);
+    await page.getByTestId('start').click();
+    const placeRide = page.getByTestId('place-ride');
+    await placeRide.getByText(/step/).waitFor();
+    expect(steps(await placeRide.textContent()), 'place screen').toBe(onTicket);
+    await page.getByTestId('place-go').click();
+    const bar = page.getByTestId('lesson').getByRole('progressbar');
+    await expect(bar).toHaveAttribute('aria-label', new RegExp(`^1 / ${onTicket}$`));
+  });
+}
+
 // ADR-0056 phase 3: no flash of other colours — the blocking pre-paint script puts the last journey palette on the
 // page before any app code runs (here the app's scripts are held back, so only that script has run).
 test.describe('before first paint', () => {

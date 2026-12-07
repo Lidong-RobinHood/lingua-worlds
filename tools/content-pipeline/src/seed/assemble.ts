@@ -169,7 +169,11 @@ mkdirSync(floorOut, { recursive: true });
 const label = <T extends { text: string }>(x: T) => ({ ...x, ...audioOf(x.text), review: 'unreviewed', provenance: prov('floor@1', x) });
 writeFileSync(resolve(floorOut, 'scenes.json'), JSON.stringify(floor!.scenes.map((s) => label({ ...s, illustration: 'placeholder' })), null, 1) + '\n');
 writeFileSync(resolve(floorOut, 'natural.json'), JSON.stringify(floor!.natural.map((n) => label({ ...n, speed: 1.0, coverageAt: coverageAt(n.lemmas, (x) => lemmaD.get(x)) })), null, 1) + '\n');
-writeFileSync(resolve(floorOut, 'culture.json'), JSON.stringify(floor!.culture.map((c) => label(c)), null, 1) + '\n');
+// learner check S2-3: the culture notes in every app language (AI-drafted de/zh beside the English note)
+const noteFile = resolve(dir, 'culture-notes.json');
+const noteGl = existsSync(noteFile) ? (JSON.parse(readFileSync(noteFile, 'utf8')) as Record<string, Record<string, string>>) : {};
+const withNotes = <T extends { id: string; note?: string }>(c: T) => (c.note && noteGl[c.id] ? { ...c, noteGloss: { en: c.note, ...noteGl[c.id] } } : c);
+writeFileSync(resolve(floorOut, 'culture.json'), JSON.stringify(floor!.culture.map((c) => label(withNotes(c))), null, 1) + '\n');
 
 // story seasons: every TL line that is heard (episode, reading, cultural beat, hook) carries its clip once rendered
 if (stories.length) {

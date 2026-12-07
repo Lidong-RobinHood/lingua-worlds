@@ -8,7 +8,7 @@ export function normalise(input: string): NormaliseResult {
     .replace(/[¿¡]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/[.!?…]+$/u, '')
+    .replace(/[\s.!?…]+$/u, '') // spaces between trailing marks too (". !"), so a second pass changes nothing
     .trim();
   return { strict, folded: strict.normalize('NFD').replace(/\p{M}/gu, '') };
 }
@@ -19,6 +19,7 @@ export function esTypo(text: string): string {
     .replace(/([¿¡])\s+/g, '$1')
     .replace(/\s+([?!])/g, '$1')
     .replace(/"([^"]*)"/g, '«$1»')
-    .replace(/^\s*-\s*/gm, '—');
+    // dialogue dash: "- " or a hyphen before a capital, ¿ ¡ or a quote — never a suffix such as "-ción" (learner check S3)
+    .replace(/^\s*-(?:\s+|(?=[\p{Lu}¿¡«"]))/gmu, '—');
 }
 export const typography = { display: esTypo };

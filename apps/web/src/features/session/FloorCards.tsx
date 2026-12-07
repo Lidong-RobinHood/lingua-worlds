@@ -1,7 +1,8 @@
 // ALGORITHMS §9 immersion-floor screens: opener (TL voice first), natural-speed moment, culture touch, echo output.
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { CheckMode, ClipPlayer, LanguagePack, PlanItem } from '@lw/core';
-import { useI18n } from '../../state/i18n';
+import { FALLBACK_UI_LANG as FALLBACK_NOTE_LANG } from '../../i18n';
+import { languageName, useI18n } from '../../state/i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
 import { ListenButtons } from '../../ui/components/Kit';
 import type { PackEntry } from '../../state/services';
@@ -26,6 +27,20 @@ function Meaning({ item, support }: { item: Glossed; support: string[] }) {
 }
 
 /** Voice first: the TL text stays hidden until the clips were played (or the learner asks for it). */
+/** The culture line's note in the app language; data without a translation falls back to English, labelled. */
+function CultureNote({ note, gloss, support }: { note: string; gloss: Record<string, string> | undefined; support: string[] }) {
+  const { t, lang: ui } = useI18n();
+  const l = gloss ? support.find((x) => gloss[x]) : undefined;
+  if (l) return <p className="muted" lang={l} data-testid="culture-note">{gloss![l]}</p>;
+  const src = gloss ? Object.keys(gloss)[0] ?? FALLBACK_NOTE_LANG : FALLBACK_NOTE_LANG;
+  return (
+    <p className="muted" data-testid="culture-note">
+      {src !== ui && <span className="small">{t('common.onlyIn', { lang: languageName(src, ui) })} </span>}
+      <span lang={src}>{gloss?.[src] ?? note}</span>
+    </p>
+  );
+}
+
 export function Listenable({ pack, entry, clips, items, textFirst, support, after }: { pack: LanguagePack; /** with it, the shown lines are tap-for-meaning */ entry?: PackEntry; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[]; /** shown with the text, never before the voice */ after?: ReactNode }) {
   const { t } = useI18n();
   const lang = pack.manifest.lang;
@@ -108,7 +123,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
         <span className="badge">{t('floor.culture')}</span>
         <p className="task-help">{t('floor.cultureHelp')}</p>
         <Listenable pack={pack} {...e} clips={clips} items={[item.item]} textFirst support={support} />
-        {item.item.note && <p className="muted">{item.item.note}</p>}
+        {item.item.note && <CultureNote note={item.item.note} gloss={item.item.noteGloss} support={support} />}
         {extra}
         {cont}
       </div>

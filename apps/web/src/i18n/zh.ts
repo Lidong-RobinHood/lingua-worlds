@@ -8,6 +8,7 @@ export const zh: Record<MessageKey, string> = {
   ...aiZh,
   'app.name': 'Lingua Worlds',
   'common.continue': '继续',
+  'common.onlyIn': '仅有{lang}：',
   'common.back': '返回',
   'common.skip': '跳过',
   'common.cancel': '取消',

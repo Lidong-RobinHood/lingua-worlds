@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import type { ContentContextRow, PackLibrary, UnitMasteryState } from '@lw/core';
 import { loadLibraryCatalog } from '../../i18n';
 import { libraryEn, type LibraryKey } from '../../i18n/library';
+import { fillMessage } from '../../i18n/format';
 import type { PackEntry, Services } from '../../state/services';
 
 const libCache = new Map<string, Promise<PackLibrary>>();
@@ -23,7 +24,7 @@ function cached<T>(m: Map<string, Promise<T>>, key: string, load: () => Promise<
 }
 
 export type TLib = (key: LibraryKey, vars?: Record<string, string | number>) => string;
-const fill = (s: string, vars?: Record<string, string | number>) => (vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s);
+const fill = (s: string, vars?: Record<string, string | number>) => fillMessage(s, vars);
 /** English (the reference) ships with the Library chunk; other UI languages load on top of it. */
 export const makeTLib = (cat: Partial<Record<LibraryKey, string>>): TLib => (k, vars) => fill(cat[k] ?? libraryEn[k] ?? k, vars);
 export const LibI18nContext = createContext<TLib>(makeTLib(libraryEn));
@@ -89,6 +90,30 @@ export function pickGloss(map: Record<string, string> | undefined, order: readon
   if (!map) return undefined;
   const l = order.find((x) => map[x]) ?? Object.keys(map).find((x) => map[x]);
   return l ? { lang: l, text: map[l]! } : undefined;
+}
+
+/**
+ * Learner check S2-3: what a grammar entry is called in the app language (order[0]). A target-language pattern (ja)
+ * stays the title with its meaning under it; an English curriculum name (fr/es, `lib.formLang`) gives way to the
+ * meaning in the app language. Without a translation the English name stays, and `onlyIn` says so (no silent English).
+ */
+export function grammarTitle(g: { form: string; formGloss?: Record<string, string>; gloss?: Record<string, string> }, lib: { formLang?: string }, order: readonly string[]): { title: { text: string; lang?: string }; sub?: { text: string; lang: string }; onlyIn?: string } {
+  const ui = order[0];
+  const gl = pickGloss(g.gloss, order);
+  const fg = ui ? g.formGloss?.[ui] : undefined;
+  if (fg) return { title: { text: fg, lang: ui! }, ...(gl && !lib.formLang ? { sub: { text: gl.text, lang: gl.lang } } : {}) };
+  if (!lib.formLang) return { title: { text: g.form }, ...(gl ? { sub: { text: gl.text, lang: gl.lang } } : {}) };
+  if (lib.formLang === ui) return { title: { text: g.form, lang: lib.formLang }, ...(gl && gl.text !== g.form ? { sub: { text: gl.text, lang: gl.lang } } : {}) };
+  if (gl && gl.lang === ui) return { title: { text: gl.text, lang: gl.lang } };
+  return { title: { text: g.form, lang: lib.formLang }, onlyIn: lib.formLang };
+}
+
+/** A section name in the app language; else its source name, with the language it is in (`onlyIn`). */
+export function clusterTitle(c: { name: string; nameGloss?: Record<string, string> } | undefined, notesLang: string, order: readonly string[], fallback: string): { text: string; lang: string; onlyIn?: string } {
+  if (!c) return { text: fallback, lang: notesLang };
+  const gl = c.nameGloss && order[0] && c.nameGloss[order[0]] ? { text: c.nameGloss[order[0]]!, lang: order[0]! } : undefined;
+  if (gl) return gl;
+  return { text: c.name, lang: notesLang, ...(notesLang !== order[0] ? { onlyIn: notesLang } : {}) };
 }
 
 /** "?tab=…&level=…" from a record (empty values dropped). */

@@ -169,6 +169,39 @@ test('path map (ES): honest node states, nothing locked; a node opens its sheet 
   await page.getByTestId('floor-opener').waitFor(); // a normal mixed session (floor intact)
 });
 
+// learner check S3: the first lesson wears the journey frame (today's place), and its finish is the journey's calm end —
+// no confetti, no mascot, no stamp yet (ADR-0056 P1); a reload on that finish keeps the remaining onboarding steps.
+test('first lesson: journey frame and a calm finish; a reload on the finish keeps the onboarding steps (ES)', async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Let’s start' }).click();
+  await page.getByTestId('pack-es').locator('button.choice').click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
+  await page.getByRole('button', { name: /Start my first lesson/ }).click();
+  await page.getByTestId('floor-opener').waitFor();
+  await expect(page.getByTestId('lesson').getByTestId('window-view')).toBeVisible();
+  await expect(page.getByTestId('lesson-place')).toContainText('Mercado Central');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await runSession(page, 'es');
+  const fin = page.getByTestId('session-finish');
+  await expect(fin.getByTestId('first-win')).toContainText('first lesson');
+  await expect(page.locator('.confetti')).toHaveCount(0);
+  await expect(fin.locator('.mascot-slot, [data-testid="mascot"]')).toHaveCount(0);
+  await expect(fin.getByTestId('stamp')).toHaveCount(0);
+  await expect(fin.getByTestId('finish-done')).toBeInViewport(); // docked: on the first screen
+  await axeBoth(page);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/first-lesson-finish.png` });
+  await page.reload();
+  // still in the welcome: the finish (or straight the next question), never the Journal with the questions skipped
+  await expect(page.getByTestId('session-finish').or(page.getByRole('heading', { name: 'Daily goal' }))).toBeVisible();
+  await expect(page.getByTestId('journal')).toHaveCount(0);
+  if (await page.getByTestId('session-finish').isVisible()) await page.getByRole('button', { name: 'Done' }).click();
+  await page.getByRole('heading', { name: 'Daily goal' }).waitFor();
+  const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as { completed: boolean }[];
+  expect(sessions.filter((x) => x.completed)).toHaveLength(1); // the reload did not start a second lesson
+});
+
 test('daily goal ring: self-chosen minutes from the Journal sheet', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   const ring = page.getByTestId('goal-ring');
@@ -191,6 +224,31 @@ test('daily goal ring: self-chosen minutes from the Journal sheet', async ({ pag
   const settings = (await dump(page, 'lingua-worlds:core', 'settings')) as { key: string; value: unknown }[];
   expect(settings.find((r) => r.key === 'dailyGoal')!.value).toBe(20);
 });
+
+// learner check S2-5: the 64 px Journal ring was unreadable ("0 / 10 min" at 6.7 px). The number in the ring is ≥ 16 px;
+// "0 / 10 min · Minutes today" is one line beside the ring, ≥ 11 px.
+for (const width of [839, 500, 320]) {
+  test(`daily goal ring: readable number in the ring, one-line caption beside it (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+    const ring = page.getByTestId('goal-ring');
+    const cap = page.getByTestId('goal-caption');
+    await ring.scrollIntoViewIfNeeded();
+    await expect(cap).toHaveText('0 / 10 min · Minutes today');
+    const px = (l: typeof ring) => l.evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    expect(await px(page.getByTestId('goal-num'))).toBeGreaterThanOrEqual(16);
+    expect(await px(cap.locator('b'))).toBeGreaterThanOrEqual(11);
+    const r = (await ring.boundingBox())!;
+    const c = (await cap.boundingBox())!;
+    expect(c.x).toBeGreaterThanOrEqual(r.x + r.width - 1); // beside, not under
+    expect(Math.abs(c.y + c.height / 2 - (r.y + r.height / 2))).toBeLessThan(r.height / 2);
+    const fs = await px(cap);
+    expect(c.height).toBeLessThan(fs * 2.2); // one line
+    expect(await cap.evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true); // nothing cut off
+    await page.locator('.j-ringrow').first().evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
+    if (process.env.SHOTS) await page.locator('.j-ringrow').first().screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/goal-ring-${width}.png` });
+  });
+}
 
 test('My languages: add Spanish after onboarding and start a session with it', async ({ page }) => {
   test.setTimeout(90_000);

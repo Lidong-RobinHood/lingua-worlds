@@ -6,15 +6,16 @@
 // rule 11). A pack without journey data gets the same screen without a place (plain ticket, no window, no passport).
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { EPISODE_MINUTES, deepBudgetOf, helpLangs, parseExplain, todayPlace } from '@lw/core';
-import type { JournalPage, JourneyText, PassportPlace, PickerContext, StampRow } from '@lw/core';
+import type { JournalPage, JourneyText, PassportPlace, StampRow } from '@lw/core';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
+import { planSession, ticketOf } from '../session/planSession';
 import { GOAL_CHOICES, useDailyGoal } from '../../state/goal';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { useToast } from '../../state/toast';
-import { GoalRing } from '../../ui/components/GoalRing';
+import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 import { Icon } from '../../ui/components/Icon';
 import { LangSwitch, OfflineBadge } from '../../ui/components/LangSwitch';
 import { Pills, Sheet, Skeleton } from '../../ui/components/Screen';
@@ -97,15 +98,14 @@ function JournalHome() {
   }, [s, profile, lang, journey, tick]);
 
   useEffect(() => {
-    if (!profile || !lang) return;
-    const pl = langs.find((l) => l.lang === lang);
-    if (!pl) return;
+    if (!profile || !lang || !entry || !langs.some((l) => l.lang === lang)) return;
     let live = true;
-    void s.runner.plan({ profileId: profile.id, lang, minutes: prefs.minutes, profile: pl.profile, supportLangs: helpLangs(profile), context: prefs.context as PickerContext }).then((p) => live && setPlan({ steps: p.steps.length, min: p.steps.length ? Math.max(1, Math.round(p.estSec / 60)) : 0, why: p.explanation ?? [] }));
+    // learner check S3: the ticket plans the lesson the way the lesson does, so its step count is the lesson's counter
+    void planSession({ s, entry, profile, langs, lang, minutes: prefs.minutes, context: prefs.context, soundOff: prefs.sound === 'off' }).then(({ plan: p }) => live && setPlan({ ...ticketOf(p), why: p.explanation ?? [] }));
     return () => {
       live = false;
     };
-  }, [s, profile, langs, lang, prefs.minutes, prefs.context]);
+  }, [s, profile, langs, lang, entry, prefs.minutes, prefs.context, prefs.sound]);
 
   if (!profile || !lang || !entry) return null;
   const manifest = entry.pack.manifest;
@@ -277,9 +277,9 @@ function JournalHome() {
         {goal && (
           <div className="j-ringrow">
             <button type="button" className="ringbtn" aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
-              <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} unit={t('goal.unit')} />
+              <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
             </button>
-            <p className="j-quiet">{goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')}</p>
+            <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
           </div>
         )}
         {guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} />}

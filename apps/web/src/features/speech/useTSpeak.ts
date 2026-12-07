@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import { loadSpeechCatalog } from '../../i18n';
 import { speechEn, type SpeechKey } from '../../i18n/speech';
+import { fillMessage } from '../../i18n/format';
 import { useI18n } from '../../state/i18n';
 
 export type { SpeechKey };
 export type TSpeak = (key: SpeechKey, vars?: Record<string, string | number>) => string;
-const fill = (s: string, vars?: Record<string, string | number>) => (vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s);
+const fill = (s: string, vars?: Record<string, string | number>) => fillMessage(s, vars);
 const make = (cat: Partial<Record<SpeechKey, string>>): TSpeak => (k, vars) => fill(cat[k] ?? speechEn[k] ?? k, vars);
 const cache = new Map<string, Promise<Record<SpeechKey, string>>>();
 

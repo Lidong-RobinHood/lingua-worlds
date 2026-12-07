@@ -91,3 +91,8 @@ To check on the owner's iPhone (Home Screen app) and Android phone: the micropho
 - `:has()` is used for "a sheet is open → toasts move to the top edge" (Safari 15.4+, Chrome 105+).
 
 To check on the phone: with the keyboard open in a lesson (iPhone Home Screen app and Android), the question stays visible above the answer field and Check stays above the keyboard; after a miss with a memory hook, Next is visible without scrolling; the "Say it" card in a lesson and "Speak" in the reader for Japanese and French (microphone prompt, playback of the own recording next to the model).
+
+## A focused button in a "fixed" dock can scroll the page (learner check S2-7, 7 Dec 2026)
+- **`position: fixed` stops being fixed while an ancestor has a `transform`** (the ancestor becomes its containing block). Screens enter with a short transform animation (`lw-screen-in`), so during that animation the bottom dock (`.j-dock`) sits at the end of the screen, not at the bottom of the viewport. React's `autoFocus` calls a plain `focus()`, which then scrolled the page down to the button — the place screen opened scrolled (seen in Chromium at 412 × 500; it depends on whether the focus lands before or after the route's scroll reset, so it was not reproducible every time). Fix: docked buttons take focus with `focus({ preventScroll: true })` through the `focusOnMount` callback ref (`apps/web/src/ui/components/focusOnMount.ts`), never `autoFocus`.
+
+To check on the phone: open a place you have visited before from the Journal (and finish a lesson to its stamp) — both screens start at the top.

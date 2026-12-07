@@ -154,3 +154,22 @@ test('viewport height 500 (keyboard open): question, answer field and Check stay
   await onScreen(page, fb.getByRole('button', { name: 'Next', exact: true }), 'Next');
   await onScreen(page, fb.locator('.fb-head'), 'verdict');
 });
+
+// Learner check S3: "Keyboard: Enter = Check …" is noise on a phone. A touch-only device (no hover, coarse pointer —
+// the Pixel/iPhone profiles) does not show it; a device with a mouse or keyboard does (the providers' input-kind adapter).
+test('the keyboard hint is hidden on a touch-only device and shown with a mouse/keyboard', async ({ page, browser }) => {
+  test.setTimeout(240_000);
+  await start(page, '5 min');
+  await toRecall(page);
+  await ensureTyping(page);
+  await expect(page.locator('html')).toHaveAttribute('data-input', 'touch');
+  await expect(page.locator('.keys-tip[data-keys]')).toBeHidden();
+  const desk = await browser.newContext({ viewport: { width: 1024, height: 800 }, hasTouch: false, isMobile: false, baseURL: test.info().project.use.baseURL });
+  const p2 = await desk.newPage();
+  await start(p2, '5 min');
+  await toRecall(p2);
+  await ensureTyping(p2);
+  await expect(p2.locator('html')).toHaveAttribute('data-input', 'fine');
+  await expect(p2.locator('.keys-tip[data-keys]')).toBeVisible();
+  await desk.close();
+});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keyboardInset, trackKeyboardInset, webOnline } from '../src/platform/web/deviceState';
+import { keyboardInset, trackInputKind, trackKeyboardInset, webOnline } from '../src/platform/web/deviceState';
 
 describe('webOnline (offline badge)', () => {
   it('reads navigator.onLine and reports both events; unknown counts as online', () => {
@@ -47,5 +47,30 @@ describe('keyboard inset (answer field stays above the on-screen keyboard)', () 
     listeners.forEach((l) => l());
     expect(set).toEqual(['--kb=0px', '--kb-open=0', '--kb=300px', '--kb-open=1', '--kb=0px', '--kb-open=0']);
     expect(() => trackKeyboardInset({ ...win, visualViewport: null })).not.toThrow();
+  });
+});
+
+describe('input kind (learner check S3: no keyboard hint on touch-only devices)', () => {
+  const fakeWin = (touchOnly: boolean) => {
+    const attrs: Record<string, string> = {};
+    const listeners: (() => void)[] = [];
+    const mq = { matches: touchOnly, addEventListener: (_: 'change', cb: () => void) => void listeners.push(cb) };
+    return {
+      attrs,
+      mq,
+      fire: () => listeners.forEach((l) => l()),
+      win: { matchMedia: () => mq, document: { documentElement: { setAttribute: (k: string, v: string) => void (attrs[k] = v) } } },
+    };
+  };
+  it('marks a touch-only device and a device with a keyboard/mouse, and follows changes', () => {
+    const f = fakeWin(true);
+    trackInputKind(f.win);
+    expect(f.attrs['data-input']).toBe('touch');
+    f.mq.matches = false;
+    f.fire();
+    expect(f.attrs['data-input']).toBe('fine');
+  });
+  it('does nothing without matchMedia', () => {
+    expect(() => trackInputKind({ document: { documentElement: { setAttribute: () => undefined } } })).not.toThrow();
   });
 });

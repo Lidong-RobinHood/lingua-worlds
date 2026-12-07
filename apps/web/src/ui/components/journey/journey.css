@@ -117,7 +117,6 @@
 .j-guide .linkbtn { min-height: 44px; }
 .j-ringrow { display: flex; align-items: center; gap: var(--s-3); }
 .j-ringrow .goal-ring { width: 64px; height: 64px; }
-.j-ringrow .goal-ring .goal-num { font-size: var(--t-md); }
 .j-ringrow .goal-ring .fill { stroke: var(--c-primary); }
 .j-stamps { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); padding: 0; margin: 0; list-style: none; }
 .j-stamps li { display: grid; justify-items: center; gap: 2px; }
@@ -145,7 +144,7 @@
   background: linear-gradient(transparent, var(--c-bg) 14px); }
 
 /* ---------- 7. stamp moment ---------- */
-.j-moment { display: grid; gap: var(--s-4); padding-top: var(--s-5); }
+.j-moment { display: grid; gap: var(--s-4); padding-top: var(--s-5); padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 .j-moment h1 { font: 900 clamp(1.75rem, 8vw, 2.25rem)/1.02 var(--font-display); font-stretch: condensed; text-transform: uppercase; margin: 0; overflow-wrap: anywhere; }
 .j-card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); padding: var(--s-4); display: grid; gap: var(--s-3); }
 .j-card-top { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3); align-items: center; }
@@ -153,6 +152,9 @@
 .j-reallife h2 { font-size: var(--j-t-label); }
 .j-photo { margin: 0; padding: var(--s-2) var(--s-2) var(--s-1); background: var(--c-surface-2); border-radius: var(--r-sm); transform: rotate(-1.5deg); min-width: 0; }
 .j-photo figcaption { text-align: center; font-size: var(--t-sm); padding-top: 2px; }
+/* learner check S3: the first lesson's finish shows today's place full width (no stamp beside it yet, ADR-0056 P1) */
+.j-photo-wide { transform: rotate(-1deg); justify-self: center; width: min(100%, 320px); }
+.j-first { margin: 0; font-size: var(--t-md); font-weight: var(--fw-bold); }
 .j-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); padding: 0; margin: 0; list-style: none; }
 .j-facts li { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); padding: var(--s-2); text-align: center; font-size: var(--t-sm); color: var(--c-text-muted); }
 .j-facts b { display: block; font: 800 1.5rem/1.1 var(--font-ui); color: var(--c-text); }

@@ -1,0 +1,58 @@
+// Learner check S3: one source of truth for "how many steps is today's lesson". The ticket on the Journal, the place
+// screen and the lesson's own "2 / 12" counter all plan the session the same way (floor, manifest, theme of the day,
+// sound) and count the same items (the planned ones, as `progressOf` does), so the numbers always agree.
+import { helpLangs, piecesTokenizer } from '@lw/core';
+import type { DeepItem, PickerContext, ProfileLangRow, ProfileRow } from '@lw/core';
+import type { PackEntry, Services } from '../../state/services';
+import { loadThemes } from '../memory/Hooks';
+import { progressOf } from './sessionStats';
+
+export type SeedPlan = Awaited<ReturnType<Services['runner']['plan']>>;
+
+export interface PlanInput {
+  s: Services;
+  entry: PackEntry;
+  profile: ProfileRow;
+  langs: readonly ProfileLangRow[];
+  lang: string;
+  minutes: number;
+  context: string;
+  soundOff?: boolean;
+  /** "Continue where you left off": scenes the opener already showed today */
+  resumed?: { sceneIds: readonly string[] };
+  /** pieces for the cards (only the lesson needs them) */
+  withPieces?: boolean;
+}
+
+export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list: DeepItem[]; themed: Awaited<ReturnType<typeof loadThemes>> }> {
+  const pl = i.langs.find((l) => l.lang === i.lang);
+  if (!pl) throw new Error(`no profile language ${i.lang}`);
+  const [floor, themed, tokenize] = await Promise.all([i.entry.loadFloor(), loadThemes(i.entry.pack), i.withPieces ? piecesTokenizer(i.entry.pack) : Promise.resolve(undefined)]);
+  const plan = await i.s.runner.plan({
+    profileId: i.profile.id,
+    lang: i.lang,
+    minutes: i.minutes,
+    profile: pl.profile,
+    supportLangs: helpLangs(i.profile),
+    calibrationLangs: i.langs.filter((l) => l.role === 'study').map((l) => l.lang),
+    manifest: i.entry.pack.manifest,
+    floor,
+    ...(themed ? { themes: themed.themes } : {}),
+    soundOff: i.soundOff ?? false,
+    context: i.context as PickerContext,
+    ...(i.resumed ? { resumed: i.resumed } : {}),
+    ...(tokenize ? { tokenize } : {}),
+  });
+  return { plan, list: itemsOf(plan), themed };
+}
+
+/** The lesson's item list: the deep or screen plan, else the bare steps as reviews. */
+export function itemsOf(p: SeedPlan): DeepItem[] {
+  return p.deep ? p.deep.items : p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
+}
+
+/** The ticket: the same step count as the lesson's counter, and its minutes. */
+export function ticketOf(p: SeedPlan): { steps: number; min: number } {
+  const steps = progressOf(itemsOf(p), 0).total;
+  return { steps, min: steps ? Math.max(1, Math.round(p.estSec / 60)) : 0 };
+}

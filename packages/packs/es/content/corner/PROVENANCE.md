@@ -25,7 +25,7 @@ Source: `tools/content-pipeline/generated/es/corner.json` (format `corner-conten
 - Coco — film, A2–B1, Pixar (Lee Unkrich, Adrián Molina) (extends media tip `es.media.coco`): <https://www.youtube.com/playlist?list=PLq-EsB1naoo9I9BT9LuW3o29ZJkJwqa_2> — official trailers (Spain Spanish), playlist "Coco de Disney•Pixar" on the Disney España channel (checked 2026-12-07)
 - Ocho apellidos vascos — film, B1–B2, Emilio Martínez-Lázaro (extends media tip `es.media.ocho-apellidos`): <https://www.youtube.com/watch?v=YfopzNHLp4o> — official trailer, Universal Spain channel (distributor Universal Pictures) (checked 2026-12-07)
 - La casa de papel — series, B1–B2, Álex Pina (extends media tip `es.media.casa-papel`): <https://es.wikipedia.org/wiki/La_casa_de_papel> — Wikipedia fallback (es) (checked 2026-12-07)
-- Extr@ en español — series, A1–A2, Extr@ language series (extends media tip `es.media.extra`): <https://en.wikipedia.org/wiki/Extra_(franchise)> — Wikipedia fallback (en; no es.wikipedia article exists — Wikidata Q309502 lists none) (checked 2026-12-07)
+- Extr@ en español — series, A1–A2, no creator shown (no producer could be confirmed; the card used to say "Extr@ language series", removed 7 Dec 2026, learner check S2-3) (extends media tip `es.media.extra`): <https://en.wikipedia.org/wiki/Extra_(franchise)> — Wikipedia fallback (en; no es.wikipedia article exists — Wikidata Q309502 lists none) (checked 2026-12-07)
 
 ## Link check 2026-12-07 (films, series, anime)
 
