@@ -137,20 +137,20 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
             {task.cue}
           </p>
         )}
+        {pattern && (
+          <div className="tip" data-testid="pattern-tip">
+            {/* owner (7 Dec 2026): the pattern is a tip — hidden until tapped, and it can be closed again */}
+            <button type="button" className="tip-toggle" data-testid="show-pattern" aria-expanded={patternOpen} aria-controls="pattern-tip-body" onClick={togglePattern} disabled={disabled}>
+              <span aria-hidden="true">💡</span> {patternOpen ? t('session.hidePattern') : t('session.showPattern')}
+            </button>
+            {patternOpen && (
+              <div id="pattern-tip-body">
+                <PatternLine pack={pack} cue={pattern} />
+              </div>
+            )}
+          </div>
+        )}
       </div>
-      {pattern && (
-        <div className="tip" data-testid="pattern-tip">
-          {/* owner (7 Dec 2026): the pattern is a tip — hidden until tapped, and it can be closed again */}
-          <button type="button" className="tip-toggle" data-testid="show-pattern" aria-expanded={patternOpen} aria-controls="pattern-tip-body" onClick={togglePattern} disabled={disabled}>
-            <span aria-hidden="true">💡</span> {patternOpen ? t('session.hidePattern') : t('session.showPattern')}
-          </button>
-          {patternOpen && (
-            <div id="pattern-tip-body">
-              <PatternLine pack={pack} cue={pattern} />
-            </div>
-          )}
-        </div>
-      )}
       {hook && (!hook.hidden || hintShown) && (
         <p className="muted small" data-testid="hook">
           {t('hook.label')}: {hook.text}
