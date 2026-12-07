@@ -6,7 +6,7 @@ import { CORNER } from '../config/defaults';
 import { isCalendarDate } from '../journey/packJourneySchema';
 import { levelSpan } from '../reader/levels';
 import { externalUrlOk } from './Corner';
-import { CORNER_MEDIA_KINDS, type PackCorner } from './types';
+import { CORNER_LINK_KINDS, CORNER_MEDIA_KINDS, type PackCorner } from './types';
 
 const gloss = z.record(z.string().min(1));
 const text = z.object({ text: z.string().min(1), gloss }).strict();
@@ -45,6 +45,7 @@ export const packCornerSchema = z
           why: gloss,
           phrases: z.array(z.object({ text: z.string().min(1), gloss }).strict()).min(CORNER.phrases[0]).max(CORNER.phrases[1]),
           url: z.string().refine(externalUrlOk, 'an https link without tracking or affiliate parameters'),
+          linkKind: z.enum(CORNER_LINK_KINDS).optional(),
           checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
           tipId: z.string().min(1).optional(),
           factCheck,
@@ -87,10 +88,29 @@ export function articleLength(paragraphs: readonly (readonly { text: string }[])
   return unit === 'words' ? all.join(' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length : all.join('').replace(/[\p{P}\p{S}\s]/gu, '').length;
 }
 
+const hostOf = (url: string) => /^https:\/\/([^/?#]+)/i.exec(url)?.[1]?.toLowerCase() ?? '';
+const onHost = (host: string, domain: string) => host === domain || host.endsWith(`.${domain}`);
+
+/** `linkKind` must match the link: trailers and channels on youtube.com, a Wikipedia page always says so, an official
+ * page is neither; a youtube card links to its channel (ADR-0058 decision 1). */
+function linkKindProblems(m: PackCorner['media'][number]): string[] {
+  const out: string[] = [];
+  const host = hostOf(m.url);
+  const yt = onHost(host, 'youtube.com');
+  const wiki = onHost(host, 'wikipedia.org');
+  if (m.kind === 'youtube' && m.linkKind && m.linkKind !== 'channel') out.push(`${m.id}: a youtube card links to its channel (linkKind channel)`);
+  if (wiki && m.linkKind && m.linkKind !== 'wikipedia') out.push(`${m.id}: a wikipedia.org link must say linkKind wikipedia`);
+  if ((m.linkKind === 'trailer' || m.linkKind === 'channel') && !yt) out.push(`${m.id}: linkKind ${m.linkKind} needs a youtube.com link`);
+  if (m.linkKind === 'wikipedia' && !wiki) out.push(`${m.id}: linkKind wikipedia needs a wikipedia.org link`);
+  if (m.linkKind === 'official' && yt) out.push(`${m.id}: linkKind official is a page of the work, not youtube.com`);
+  return out;
+}
+
 /**
  * Cross-checks beyond the shape: ids carry the pack's language, are unique and number the sentences; every support
  * language is present; levels are pack levels; article length in range; no links in any text (only `url`), no long
- * quotations; `checked` is a real date; `tipId` names a real media tip. Returns readable problems (empty = fine).
+ * quotations; `checked` is a real date; `tipId` names a real media tip;
+ * `linkKind` matches the link. Returns readable problems (empty = fine).
  */
 export function checkPackCorner(c: PackCorner, ctx: CornerCheckCtx): string[] {
   const out: string[] = [];
@@ -152,6 +172,7 @@ export function checkPackCorner(c: PackCorner, ctx: CornerCheckCtx): string[] {
       glossOk(`${m.id} phrase ${i + 1}`, p.gloss);
     });
     if (!externalUrlOk(m.url)) out.push(`${m.id}: url must be https without tracking or affiliate parameters`);
+    out.push(...linkKindProblems(m));
     if (!isCalendarDate(m.checked)) out.push(`${m.id}: checked ${m.checked} is not a calendar date`);
     if (m.tipId && !ctx.tipIds.has(m.tipId)) out.push(`${m.id}: unknown media tip ${m.tipId}`);
   }

@@ -343,6 +343,8 @@ function MediaCard({ entry, card, order, index, focused }: { entry: PackEntry; c
   const translated = pickText(card.title.translated, order);
   const host = hostOf(card.url);
   const title = show(card.title.original);
+  // the button says what the link opens (ADR-0058 decision 1): trailer, official site, more to read, or the channel
+  const action = card.linkKind ? tLib(`library.corner.link.${card.linkKind}`) : tLib('library.corner.open');
   return (
     <li ref={ref} className={`lib-card corner-media${focused ? ' is-focused' : ''}`} style={{ ['--i' as string]: index }} data-testid="corner-media" data-id={card.id}>
       <div className="corner-media-body stack">
@@ -391,11 +393,12 @@ function MediaCard({ entry, card, order, index, focused }: { entry: PackEntry; c
           <button
             type="button"
             className="btn btn-primary"
-            aria-label={tLib('library.corner.openLabel', { title, host })}
+            aria-label={card.linkKind ? tLib('library.corner.linkLabel', { action, title, host }) : tLib('library.corner.openLabel', { title, host })}
             onClick={() => setFailed(!s.links.open(card.url))}
             data-testid="corner-media-open"
+            data-link-kind={card.linkKind}
           >
-            {tLib('library.corner.open')} <span aria-hidden="true">↗</span>
+            {action} <span aria-hidden="true">↗</span>
           </button>
           <span className="small muted">{tLib('library.corner.opensOn', { host })}</span>
         </div>
