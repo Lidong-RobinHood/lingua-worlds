@@ -16,11 +16,12 @@ import { useServices } from '../../state/services';
 import { useToast } from '../../state/toast';
 import { GOAL_CHOICES, useDailyGoal } from '../../state/goal';
 import { MascotLine, MascotSlot } from '../../ui/components/Mascot';
-import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
 
 // below the fold and often empty: loaded after the first paint (UI_SPEC §10 initial-JS budget)
 const HomeFun = lazy(() => import('./HomeFun').then((m) => ({ default: m.HomeFun })));
+// loaded after first paint (keeps the first download inside its budget, UI_SPEC §10)
+const LevelCoverageNote = lazy(() => import('../onboarding/LevelNote').then((m) => ({ default: m.LevelCoverageNote })));
 const RecapCard = lazy(() => import('../commute/RecapCard').then((m) => ({ default: m.RecapCard })));
 
 const CONTEXTS = ['transit-screen', 'home', 'desk', 'transit-audio', 'walk', 'gym', 'car'] as const;
@@ -156,7 +157,9 @@ export function Home() {
             </div>
           </div>
           {/* S7: beginner honesty beyond onboarding — content range from the pack's own data, calm, no count */}
-          <LevelCoverageNote entry={s.packs.find((p) => p.pack.manifest.lang === lang)} chosen={langs.find((l) => l.lang === lang)?.selfRatedLevel} />
+          <Suspense fallback={null}>
+            <LevelCoverageNote entry={s.packs.find((p) => p.pack.manifest.lang === lang)} chosen={langs.find((l) => l.lang === lang)?.selfRatedLevel} />
+          </Suspense>
           {deep && !resume && estMin !== undefined && estMin > 0 && (
             <div data-testid="home-deep">
               <p>{t('home.deep')}</p>

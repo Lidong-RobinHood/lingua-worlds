@@ -25,11 +25,10 @@ const CLITIC = /(me|te|se|lo|la|le|nos|os|los|las|les)$/;
 // the swapped-vowel readings need two (vas ↛ ver).
 const VERB: [RegExp, string[], number][] = [
   [/(amos|áis|aba|aban|abas|ábamos|abais|ado|ada|ados|adas|ando|aste|asteis|aron|é|ó|an|as|a|o)$/, ['ar'], 1],
-  [/(aré|arás|ará|aremos|aréis|arán|aría|arías|aríamos|aríais|arían)$/, ['ar'], 2],
   [/(emos|éis|es|en|e|o)$/, ['er', 'ir'], 1],
   [/(imos|ís|ía|ían|ías|íamos|íais|ido|ida|idos|idas|iendo|ió|í|iste|isteis|ieron)$/, ['er', 'ir'], 1],
-  [/(eré|erás|erá|eremos|eréis|erán|ería|erías|eríamos|eríais|erían)$/, ['er'], 2],
-  [/(iré|irás|irá|iremos|iréis|irán|iría|irías|iríamos|iríais|irían)$/, ['ir'], 2],
+  // future and conditional sit on the infinitive (hablaré, comería, viviríamos)
+  ...['ar', 'er', 'ir'].map((inf): [RegExp, string[], number] => [new RegExp(`${inf}(é|ás|á|emos|éis|án|ía|ías|íamos|íais|ían)$`), [inf], 2]),
   [/(emos|éis|es|en|e)$/, ['ar'], 2],
   [/(amos|áis|as|an|a)$/, ['er', 'ir'], 2],
 ];
@@ -51,10 +50,7 @@ function stems(stem: string, inf: string): string[] {
   return out;
 }
 const NOMINAL: [RegExp, string][] = [
-  [/itas$/, 'a'],
-  [/itos$/, 'o'],
-  [/ita$/, 'a'],
-  [/ito$/, 'o'],
+  [/it([ao])s?$/, '$1'],
   [/as$/, 'o'],
   [/os$/, 'o'],
   [/a$/, 'o'],

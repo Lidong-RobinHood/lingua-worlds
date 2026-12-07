@@ -3,7 +3,7 @@
 // self-rated level; Practice offers "Write & talk"; Settings Back returns to where it was opened from. ES runs too
 // (golden rule 2).
 import { expect, test } from '@playwright/test';
-import { onboard, switchLang, tab } from './helpers';
+import { endLesson, onboard, switchLang, tab } from './helpers';
 import { axe } from './aiHelpers';
 
 test('reader list: opens on the active language, level filter near my level, Back restores the place; level-aware coverage', async ({ page }) => {
@@ -73,6 +73,7 @@ test('level step honesty: a pack whose content starts above the chosen level say
   await page.getByTestId('floor-opener').waitFor();
   await expect(page.getByTestId('level-coverage')).toBeVisible();
   // S7: the same calm note on Today's plan card, and on the first card of any later session
+  await endLesson(page);
   await page.goto('./#/');
   await expect(page.getByTestId('plan-card').getByTestId('level-coverage')).toHaveText(/^Starter content here is around N\d(–N\d)?; beginner units are coming\.$/);
   await axe(page);
