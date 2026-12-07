@@ -8,7 +8,7 @@ export function normalise(input: string): NormaliseResult {
     .replace(/[¿¡]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/[.!?…]+$/u, '')
+    .replace(/[\s.!?…]+$/u, '') // spaces between trailing marks too (". !"), so a second pass changes nothing
     .trim();
   return { strict, folded: strict.normalize('NFD').replace(/\p{M}/gu, '') };
 }
