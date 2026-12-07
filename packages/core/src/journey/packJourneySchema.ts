@@ -1,0 +1,125 @@
+// LANGUAGE_PACK_SPEC §3.17d (ADR-0056): the Zod schema of a pack's journey data, plus the cross-checks a pack test
+// runs (`checkPackJourney`). Imported by pack tests and tools only (`@lw/core/journey-schema`) — the app never loads
+// Zod for it.
+import { z } from 'zod';
+import { GROUND_TILES, JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS, SCENE_PART_KINDS, type PackJourney } from './types';
+
+const hex = z.string().regex(/^#[0-9a-f]{6}$/, 'a #rrggbb colour (lower case)');
+const text = z.object({ text: z.string().min(1), gloss: z.record(z.string().min(1)) }).strict();
+const pos = z.number().min(-1).max(16);
+const size = z.number().positive().max(16);
+const height = z.number().positive().max(80);
+const tone = z.enum(['wall', 'wall2', 'roof', 'accent', 'wood', 'stone']);
+const roof = z.enum(['gable', 'flat', 'mansard']);
+const box = { x: pos, y: pos, w: size, d: size, h: height };
+const facade = { rh: z.number().positive().max(30).optional(), rows: z.number().int().min(1).max(4).optional(), cols: z.number().int().min(1).max(5).optional(), wall: tone.optional() };
+
+const part = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('house'), ...box, roof, ...facade, door: z.boolean().optional(), top: z.number().positive().max(30).optional() }).strict(),
+  z.object({ kind: z.literal('shop'), ...box, roof, ...facade, front: z.enum(['awning', 'curtain', 'boards']) }).strict(),
+  z.object({ kind: z.literal('station'), ...box, clock: z.boolean().optional() }).strict(),
+  z.object({ kind: z.literal('stall'), x: pos, y: pos, goods: z.boolean().optional() }).strict(),
+  z.object({ kind: z.literal('tree'), x: pos, y: pos, tone: z.enum(['leaf', 'leaf2']).optional(), shape: z.enum(['round', 'tall']).optional() }).strict(),
+  z.object({ kind: z.literal('lantern'), x: pos, y: pos, style: z.enum(['lamp', 'paper']).optional() }).strict(),
+  z.object({ kind: z.literal('bridge'), x: pos, y: pos, len: size, axis: z.enum(['x', 'y']) }).strict(),
+  z.object({ kind: z.literal('train'), x: pos, y: pos, cars: z.number().int().min(1).max(4), axis: z.enum(['x', 'y']) }).strict(),
+  z.object({ kind: z.literal('gate'), x: pos, y: pos, span: size }).strict(),
+  z.object({ kind: z.literal('table'), x: pos, y: pos }).strict(),
+  z.object({ kind: z.literal('sign'), x: pos, y: pos }).strict(),
+  z.object({ kind: z.literal('person'), x: pos, y: pos, role: z.enum(['guide', 'other']), scale: z.number().min(0.6).max(1.6).optional() }).strict(),
+]);
+
+const palette = <T extends readonly string[]>(keys: T) => z.object(Object.fromEntries(keys.map((k) => [k, hex])) as Record<T[number], typeof hex>).strict();
+const tiles = new RegExp(`^[${GROUND_TILES.join('')}]+$`);
+
+const scene = z
+  .object({
+    ground: z.array(z.string().regex(tiles)).min(4).max(12),
+    parts: z.array(part).min(4).max(40),
+    far: z.object({ kind: z.enum(['hills', 'skyline', 'coast']), profile: z.array(z.number().min(0).max(1)).min(4).max(24) }).strict(),
+  })
+  .strict();
+
+export const packJourneySchema = z
+  .object({
+    version: z.literal(1),
+    rail: z.object({ line: text, service: text, origin: z.object({ city: text, station: text }).strict() }).strict(),
+    palettes: z.object({ day: palette(JOURNEY_UI_COLOURS), night: palette(JOURNEY_UI_COLOURS) }).strict(),
+    scenePalettes: z.object({ day: palette(JOURNEY_SCENE_COLOURS), night: palette(JOURNEY_SCENE_COLOURS) }).strict(),
+    guide: z
+      .object({
+        id: z.string().regex(/^[a-z-]+\.guide\.[a-z0-9-]+$/),
+        name: text,
+        role: z.record(z.string().min(1)),
+        portrait: z.object({ hair: z.enum(['bob', 'bun', 'long', 'short', 'wavy']), hairColour: hex, skin: hex, top: hex, detail: hex, glasses: z.boolean().optional() }).strict(),
+        greetings: z.array(text.extend({ id: z.string().min(1), placeId: z.string().optional() }).strict()).min(1),
+      })
+      .strict(),
+    places: z
+      .array(
+        z
+          .object({
+            id: z.string().regex(/^[a-z-]+\.place\.[a-z0-9-]+$/),
+            city: text,
+            name: text,
+            station: text,
+            themeIds: z.array(z.string().min(1)).min(1),
+            scene,
+            review: z.enum(['unreviewed', 'approved']),
+            factCheck: z.enum(['not-rechecked', 'checked']),
+          })
+          .strict(),
+      )
+      .min(1),
+  })
+  .strict();
+
+const LINK = /https?:|www\./i;
+
+/**
+ * Cross-checks beyond the shape: ids carry the pack's language and are unique; every text has a gloss in every
+ * support language and no links; places point at real session themes; greetings point at real places; a scene's
+ * ground is a rectangle, its parts stand on it, it uses the guide once and shows at least four kinds of parts.
+ * Returns readable problems (empty = fine).
+ */
+export function checkPackJourney(j: PackJourney, ctx: { lang: string; supportLanguages: readonly string[]; themeIds: ReadonlySet<string> }): string[] {
+  const out: string[] = [];
+  const texts: [string, { text: string; gloss: Record<string, string> }][] = [
+    ['rail.line', j.rail.line], ['rail.service', j.rail.service], ['rail.origin.city', j.rail.origin.city], ['rail.origin.station', j.rail.origin.station], ['guide.name', j.guide.name],
+    ...j.guide.greetings.map((g): [string, typeof g] => [`greeting ${g.id}`, g]),
+    ...j.places.flatMap((p): [string, typeof p.city][] => [[`${p.id} city`, p.city], [`${p.id} name`, p.name], [`${p.id} station`, p.station]]),
+  ];
+  for (const [where, t] of texts) {
+    for (const l of ctx.supportLanguages) if (!t.gloss[l]) out.push(`${where}: no gloss for ${l}`);
+    if (LINK.test(t.text) || Object.values(t.gloss).some((g) => LINK.test(g))) out.push(`${where}: links are not allowed`);
+  }
+  for (const l of ctx.supportLanguages) if (!j.guide.role[l]) out.push(`guide.role: no text for ${l}`);
+  if (!j.guide.id.startsWith(`${ctx.lang}.guide.`)) out.push(`guide id ${j.guide.id} must start with ${ctx.lang}.guide.`);
+  const placeIds = new Set<string>();
+  for (const p of j.places) {
+    if (!p.id.startsWith(`${ctx.lang}.place.`)) out.push(`place id ${p.id} must start with ${ctx.lang}.place.`);
+    if (placeIds.has(p.id)) out.push(`duplicate place id ${p.id}`);
+    placeIds.add(p.id);
+    for (const t of p.themeIds) if (!ctx.themeIds.has(t)) out.push(`${p.id}: unknown theme ${t}`);
+    const rows = p.scene.ground;
+    const cols = rows[0]!.length;
+    if (rows.some((r) => r.length !== cols)) out.push(`${p.id}: ground rows differ in length`);
+    for (const part of p.scene.parts) {
+      const w = 'w' in part ? part.w : part.kind === 'bridge' && part.axis === 'x' ? part.len : 0;
+      const d = 'd' in part ? part.d : part.kind === 'bridge' && part.axis === 'y' ? part.len : 0;
+      if (part.x < -0.5 || part.y < -0.5 || part.x + w > cols + 0.5 || part.y + d > rows.length + 0.5) out.push(`${p.id}: a ${part.kind} at ${part.x},${part.y} stands off the ground`);
+    }
+    const kinds = new Set(p.scene.parts.map((x) => x.kind));
+    if (kinds.size < 4) out.push(`${p.id}: a scene shows at least four kinds of parts`);
+    for (const k of kinds) if (!SCENE_PART_KINDS.includes(k)) out.push(`${p.id}: unknown part ${k}`);
+    if (p.scene.parts.filter((x) => x.kind === 'person' && x.role === 'guide').length !== 1) out.push(`${p.id}: the guide stands in the scene exactly once`);
+  }
+  const greetIds = new Set<string>();
+  for (const g of j.guide.greetings) {
+    if (greetIds.has(g.id)) out.push(`duplicate greeting id ${g.id}`);
+    greetIds.add(g.id);
+    if (g.placeId && !placeIds.has(g.placeId)) out.push(`greeting ${g.id}: unknown place ${g.placeId}`);
+  }
+  for (const p of j.places) if (!j.guide.greetings.some((g) => !g.placeId || g.placeId === p.id)) out.push(`${p.id}: no greeting can be said here`);
+  return out;
+}

@@ -1,5 +1,5 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack, PackLibrary, PackCalendar, PackFun } from '@lw/core';
+import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney } from '@lw/core';
 import type { PackGlossary, PackHook, PackPdText, PackScript, PackThemes, PreToken } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
@@ -19,6 +19,8 @@ export const pack: LanguagePack = {
   fun: funData as PackFun,
   // LANGUAGE_PACK_SPEC §3.15 seasonal calendar: fixed, nth-weekday and Easter-based rules only (AI-drafted, unreviewed)
   calendar: { load: async () => (await import('../content/culture/calendar.json')).default as PackCalendar },
+  // ADR-0056 Journey shell: rail, colours, guide and places (LANGUAGE_PACK_SPEC §3.17d), loaded on demand
+  journey: { load: async () => (await import('../content/journey/journey.json')).default as PackJourney },
   // M3: §3.16 world (UI_SPEC §4)
   world,
   check: makeChecker(normalise, { partial: 'minor', tag: 'OR' }),

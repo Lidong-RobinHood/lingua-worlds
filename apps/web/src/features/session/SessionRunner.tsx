@@ -1,15 +1,16 @@
 // UI_SPEC §3.3 session runner: the §9 screen plan (opener → reviews/new → natural moment → culture, echo when needed);
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { hookMoment, insertReask, introExample, introOf, overrideOffered, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
-import type { BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
+import type { OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from './Lesson';
 import { SessionFinish } from './SessionFinish';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
+import { useShell } from '../../state/shell';
 import { usePack, useServices } from '../../state/services';
 import { DeepCard, isDeepOnly } from './DeepCards';
 import { FloorCard } from './FloorCards';
@@ -29,6 +30,9 @@ import { IntroCard } from './IntroCard';
 import { RESUME_KEY, resumeFor, resumePoint, type ResumePoint } from './resume';
 import { SayIt } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
+
+// ADR-0056: the stamp moment replaces the finish screen for a session at a place in the Journey shell (own chunk)
+const StampMoment = lazy(() => import('../journey/StampMoment'));
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
@@ -50,6 +54,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
   const startedAt = useRef(s.clock.now().getTime());
+  const shellId = useShell();
+  /** ADR-0056: the session's checked production answers, in order (the journal line comes from them). */
+  const attempts = useRef<OutputAttempt[]>([]);
   const [items, setItems] = useState<DeepItem[]>([]);
   /** §11 deep plan (30/60 min): stored block summaries and the allocator's explanation codes. */
   const deepMeta = useRef<{ blocks: BlockSummary[]; breakAtSec?: number } | undefined>(undefined);
@@ -94,8 +101,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   }, [guarded, guardLeave]);
 
   useEffect(() => {
-    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}`, { replace: true });
-  }, [id, nav, lang, minutes, query.context, query.sound, query.first, query.resume]);
+    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}${query.place ? `&place=${encodeURIComponent(query.place)}` : ''}`, { replace: true });
+  }, [id, nav, lang, minutes, query.context, query.sound, query.first, query.resume, query.place]);
 
   useEffect(() => {
     if (!profile || !pl || !entry) return;
@@ -258,6 +265,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       });
       mood.current = nextMoodState(mood.current, r.check.correct);
       setResult(r);
+      // ADR-0056: checked production answers are the journal's candidates (the line itself is chosen in core)
+      if (step.task.checkWith === 'pack') attempts.current.push({ text: step.task.text, ...(step.task.blank ? { blank: step.task.blank } : {}), response: answer, correct: r.check.correct, exact: r.check.partial == null, format });
       if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
       if (r.reask) {
         const re: PlanItem = { kind: 'review', id: `reask:${r.reask.task.unitId}|${r.reask.task.facet}`, step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
@@ -358,21 +367,29 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <EmptyState testId="session-empty">{t('session.empty')}</EmptyState>
       </LessonShell>
     );
-  if (phase === 'end')
-    return (
-      <>
-        <SessionFinish
-          sessionId={sessionId.current}
-          startedAt={startedAt.current}
-          retrievals={stats.retrievals}
-          fresh={stats.fresh}
-          pieces={stats.pieces}
-          onMore={() => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}`, { replace: true })}
-          onDone={() => nav.go(query.first === '1' ? '/onboarding/goal' : '/', { replace: true })}
-          {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
-        />
-      </>
+  if (phase === 'end') {
+    const place = query.first !== '1' ? query.place : undefined;
+    const oneMore = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}${place ? `&place=${encodeURIComponent(place)}` : ''}`, { replace: true });
+    const onDone = () => nav.go(query.first === '1' ? '/onboarding/goal' : '/', { replace: true });
+    const classic = (
+      <SessionFinish
+        sessionId={sessionId.current}
+        startedAt={startedAt.current}
+        retrievals={stats.retrievals}
+        fresh={stats.fresh}
+        pieces={stats.pieces}
+        onMore={oneMore}
+        onDone={onDone}
+        {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
+      />
     );
+    if (shellId !== 'journey' || !place) return classic;
+    return (
+      <Suspense fallback={<Skeleton label={t('common.loading')} />}>
+        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.retrievals} fresh={stats.fresh} onMore={oneMore} onDone={onDone} fallback={classic} />
+      </Suspense>
+    );
+  }
 
   const breakNote =
     breakPrompt === 'shown' ? (
@@ -415,7 +432,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             onDone={next}
           />
         ) : (
-          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} />
+          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'typed' })} />
         )}
         <p className="muted small">{t('common.unreviewed')}</p>
       </LessonShell>

@@ -1,7 +1,7 @@
 // LangRepo on Dexie (DATA_MODEL §3).
 import type Dexie from 'dexie';
-import { LANG_BACKUP_TABLES } from '@lw/core';
-import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ConversationRow, ErrorBankRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites, UserUnitRow, WritingRow, PlateauRow, SeenRow } from '@lw/core';
+import { LANG_BACKUP_TABLES, base64ToBytes, bytesToBase64 } from '@lw/core';
+import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ConversationRow, ErrorBankRow, JournalEntryRow, JournalVoiceRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites, UserUnitRow, WritingRow, PlateauRow, SeenRow, StampRow } from '@lw/core';
 
 const C_TABLES = ['c_meta', 'c_units', 'c_contexts'] as const;
 
@@ -120,16 +120,48 @@ export class DexieLangRepo implements LangRepo {
     await this.db.table('seen').put(row);
   }
 
+  // ADR-0056 Journey shell (v3 stores). Stamps and journal pages are only ever added.
+  async recordVisit(stamp: StampRow, entry: JournalEntryRow): Promise<{ added: boolean }> {
+    return this.db.transaction('rw', ['stamps', 'journal'], async () => {
+      const had = await this.db.table('stamps').get(stamp.id);
+      if (!had) await this.db.table('stamps').add(stamp);
+      if (!(await this.db.table('journal').get(entry.id))) await this.db.table('journal').add(entry);
+      return { added: !had };
+    });
+  }
+  listStamps(profileId: string): Promise<StampRow[]> {
+    return this.db.table<StampRow>('stamps').where('[profileId+ts]').between([profileId, -Infinity], [profileId, Infinity]).toArray();
+  }
+  listJournal(profileId: string): Promise<JournalEntryRow[]> {
+    return this.db.table<JournalEntryRow>('journal').where('[profileId+ts]').between([profileId, -Infinity], [profileId, Infinity]).toArray();
+  }
+  async putJournalVoice(row: JournalVoiceRow): Promise<void> {
+    await this.db.table('journalVoice').put(row);
+  }
+  getJournalVoice(entryId: string): Promise<JournalVoiceRow | undefined> {
+    return this.db.table<JournalVoiceRow>('journalVoice').get(entryId);
+  }
+  async listJournalVoiceIds(profileId: string): Promise<string[]> {
+    const ids: string[] = [];
+    // only the small fields are read: a row with a tombstone or without audio is not a note
+    await this.db.table<JournalVoiceRow>('journalVoice').where('profileId').equals(profileId).each((r) => void (!r.deletedAt && r.bytes > 0 && ids.push(r.entryId)));
+    return ids;
+  }
+
   async dumpUserTables(): Promise<Record<string, unknown[]>> {
     const out: Record<string, unknown[]> = {};
     for (const t of Object.keys(LANG_BACKUP_TABLES)) out[t] = await this.db.table(t).toArray();
+    // the backup file is JSON: the voice note's bytes travel as base64 text
+    out.journalVoice = (out.journalVoice as JournalVoiceRow[]).map(({ data, ...rest }) => (data ? { ...rest, data: bytesToBase64(new Uint8Array(data)) } : rest));
     return out;
   }
   async loadUserTables(tables: Record<string, unknown[]>): Promise<void> {
     const names = Object.keys(tables).filter((t) => t in LANG_BACKUP_TABLES);
     if (names.length === 0) return;
+    const rowsOf = (t: string) =>
+      t === 'journalVoice' ? (tables[t] as (Omit<JournalVoiceRow, 'data'> & { data?: string | ArrayBuffer })[]).map((r) => (typeof r.data === 'string' ? { ...r, data: base64ToBytes(r.data).buffer } : r)) : tables[t]!;
     await this.db.transaction('rw', names, async () => {
-      for (const t of names) await this.db.table(t).bulkPut(tables[t]!);
+      for (const t of names) await this.db.table(t).bulkPut(rowsOf(t));
     });
   }
   async deleteDatabase(): Promise<void> {

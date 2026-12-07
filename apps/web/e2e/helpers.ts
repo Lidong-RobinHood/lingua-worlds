@@ -169,6 +169,8 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
   let sawIntro = false;
   for (let guard = 0; guard < 160; guard++) {
     if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
+    // ADR-0056: a session at a place in the Journey shell ends on the stamp moment
+    if (await page.getByTestId('stamp-moment').isVisible()) break;
     // §11 soft break prompt (30/60-min sessions): dismissed
     if (await page.getByTestId('break-prompt').isVisible()) {
       floor.push('break');

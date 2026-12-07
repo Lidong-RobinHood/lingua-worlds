@@ -28,3 +28,23 @@
   No image files, no third-party art.
 - **Switch, segmented control, toast, list row:** plain CSS, own work; common interface patterns, no copied assets.
 
+## 2026-12-07 — Journey shell "Night train" (ADR-0056)
+- **Isometric kit** `apps/web/src/ui/components/journey/iso.ts` (house, shop front, station, stall, tree, lantern,
+  bridge, train, gate, table, sign, person; ground tiles; distant hills / skyline / coast): own work by Claude Code for
+  the owner, written as TypeScript that emits SVG shapes from numbers. No image model, no reference images, nothing
+  traced from photos, maps or other games' art; plain isometric boxes, roofs and cylinders. Licence CC BY 4.0.
+- **Ticket, passport stamp, guide portrait frame, window view** (`journey/Parts.tsx`, `journey/Scene.tsx`,
+  `journey/journey.css`): own SVG and CSS. The stamp is two rings with text on arcs; the portrait is a generic face
+  built from five hair shapes and pack colours — it shows no real person. The ticket follows the common shape of a
+  paper ticket (stub, perforation); it copies no railway company's ticket design, logo or typeface.
+- **Pack scenes, palettes, guides and rail colours** (`packages/packs/{ja,fr,es}/content/journey/journey.json`): own
+  data (numbers, hex colours, invented guides). Train colours only suggest each country's rail feel (a white car with a
+  blue stripe, a pale car with a carmine stripe, a white car with a violet stripe); no livery artwork, logo
+  or brand name of an operator is used. See each pack's `content/journey/PROVENANCE.md`.
+- **Type:** system condensed faces by name with fallbacks; no font file is shipped.
+- **Screenshots** in `docs/screenshots/journey/` (Journal home, window view and stamp moment for ja / fr / es in light
+  and dark, and the ES Journal after a visit; Pixel 7 viewport): Playwright screenshots of this app's own screens
+  (`apps/web/e2e/journey.spec.ts`, `SHOTS=1`). Files: `ja-journal-light.png`, `ja-journal-dark.png`, `ja-window-light.png`, `ja-window-dark.png`, `ja-stamp-light.png`, `ja-stamp-dark.png`, `fr-journal-light.png`, `fr-journal-dark.png`, `fr-window-light.png`, `fr-window-dark.png`, `fr-stamp-light.png`, `fr-stamp-dark.png`, `es-journal-light.png`, `es-journal-dark.png`, `es-window-light.png`, `es-window-dark.png`, `es-stamp-light.png`, `es-stamp-dark.png`, `es-journal-after-light.png`, `es-journal-after-dark.png`.
+- **Design-round prototype pictures** in `docs/design/journey/shots/` (the three variants A, B, C shown to the owner
+  before the choice): screenshots of this project's own throwaway prototype (`docs/design/journey/src/`, hand-written
+  HTML, CSS and SVG drawn by code; no image model, no third-party art). Files: `00-index-three-variants.png`, `01-journal-home.png`, `02-trip-japan.png`, `03-trip-france.png`, `04-trip-spain.png`, `05-place-arrive.png`, `06-place-listen.png`, `07-place-speak.png`, `08-place-read.png`, `09-place-write.png`, `10-stamp-journal-entry.png`, `11-library-bookshop.png`, `12-journal-after.png`, `13-place-france.png`, `14-place-spain.png`, `15-journal-home-dark.png`, `16-place-culture-dark.png`, `variant-a-journal-dark.png`, `variant-a-journal.png`, `variant-a-place.png`, `variant-a-stamp.png`, `variant-a-trip.png`, `variant-b-journal-dark.png`, `variant-b-journal.png`, `variant-b-passport-open.png`, `variant-b-place.png`, `variant-b-stamp.png`, `variant-b-trip.png`, `variant-c-journal-dark.png`, `variant-c-journal.png`, `variant-c-place-france-dark.png`, `variant-c-place.png`, `variant-c-stamp.png`, `variant-c-trip.png`.

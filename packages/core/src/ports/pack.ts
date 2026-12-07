@@ -3,6 +3,7 @@ import type { FacetCode, RegisterValue } from '../model/enums';
 import type { WorldDefinition } from './world';
 import type { PackLibrary } from '../library/Library';
 import type { PackHook, PackThemes } from '../memory/MemoryHooks';
+import type { PackJourney } from '../journey/types';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -346,6 +347,9 @@ export interface LanguagePack {
   script?: { load(): Promise<PackScript> };
   /** ADR-0052 addendum 2: romanisation of readings for the word sheet ("Show romaji"-type setting), on demand. */
   romanisation?: { /** Name of the system as the setting shows it (e.g. "romaji"). */ name: string; load(): Promise<Romaniser> };
+  /** §3.17d journey (ADR-0056): the rail line, day and night colours, the guide and the places with their drawn
+   * scenes, on demand. The Journey shell is offered only for packs that declare it. */
+  journey?: { load(): Promise<PackJourney> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */

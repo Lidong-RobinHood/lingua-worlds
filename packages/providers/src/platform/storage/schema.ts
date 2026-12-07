@@ -1,4 +1,4 @@
-// DATA_MODEL §2 and §3, schema versions (core 1, lang 2). Never edit a released version block; add version 2 (DATA_MODEL §5.1).
+// DATA_MODEL §2 and §3, schema versions (core 1, lang 3). Never edit a released version block; add version 2 (DATA_MODEL §5.1).
 // Shared origin (ADR-0035): every database name starts with `lingua-worlds:`.
 export const DB_PREFIX = 'lingua-worlds:';
 export const CORE_DB_NAME = `${DB_PREFIX}core`;
@@ -69,6 +69,14 @@ export const LANG_STORES: Record<number, Record<string, string>> = {
 LANG_STORES[2] = {
   ...LANG_STORES[1]!,
   audits: 'id, [profileId+weekKey], [profileId+status], unitId',
+};
+// v3 (ADR-0056 Journey shell): passport stamps, journal pages and the optional voice note of a page. New stores only;
+// no existing row changes.
+LANG_STORES[3] = {
+  ...LANG_STORES[2]!,
+  stamps: 'id, [profileId+ts], [profileId+placeId]',
+  journal: 'id, [profileId+ts], placeId',
+  journalVoice: 'entryId, profileId, updatedAt',
 };
 
 export const CORE_DB_VERSION = Math.max(...Object.keys(CORE_STORES).map(Number));
