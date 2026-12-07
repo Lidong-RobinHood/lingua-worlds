@@ -135,6 +135,34 @@ describe('corner pack schema and cross-checks', () => {
     for (const want of ['must start with es.corner.a.', 'links are not allowed', 'quotation longer than a short title', 'level Z9 is not a pack level', 'words (want 80–180)', 'why: no text for zh', 'url must be https', 'unknown media tip es.media.nope', 'is not a calendar date', 'sentence id']) expect(p).toContain(want);
   });
 
+  it('linkKind says what the link opens and must match the url (owner decision 7 Dec 2026)', () => {
+    const ok = structuredClone(CORNER_ES);
+    ok.media[0]!.linkKind = 'channel';
+    ok.media[1]!.linkKind = 'trailer';
+    ok.media[1]!.url = 'https://www.youtube.com/watch?v=YfopzNHLp4o';
+    ok.media[2]!.linkKind = 'official';
+    ok.media[2]!.url = 'https://www.example.com/la-serie/';
+    expect(packCornerSchema.safeParse(ok).success).toBe(true);
+    expect(checkPackCorner(ok, CTX)).toEqual([]);
+    const wiki = structuredClone(ok);
+    wiki.media[2]!.linkKind = 'wikipedia';
+    wiki.media[2]!.url = 'https://es.wikipedia.org/wiki/La_casa_de_papel';
+    expect(checkPackCorner(wiki, CTX)).toEqual([]);
+
+    const bad = structuredClone(ok);
+    bad.media[0]!.linkKind = 'trailer'; // a YouTube channel card links to the channel
+    bad.media[1]!.url = 'https://es.wikipedia.org/wiki/Coco'; // a trailer lives on YouTube
+    bad.media[2]!.url = 'https://es.wikipedia.org/wiki/La_casa_de_papel'; // a Wikipedia page is not an official site
+    const p = checkPackCorner(bad, CTX).join('\n');
+    expect(p).toContain(`${ok.media[0]!.id}: a youtube card links to its channel`);
+    expect(p).toContain(`${ok.media[1]!.id}: linkKind trailer needs a youtube.com link`);
+    expect(p).toContain(`${ok.media[2]!.id}: a wikipedia.org link must say linkKind wikipedia`);
+    const wrongWiki = structuredClone(ok);
+    wrongWiki.media[2]!.linkKind = 'wikipedia';
+    expect(checkPackCorner(wrongWiki, CTX).join('\n')).toContain('linkKind wikipedia needs a wikipedia.org link');
+    expect(packCornerSchema.safeParse({ ...ok, media: [{ ...ok.media[0]!, linkKind: 'shop' }] }).success).toBe(false);
+  });
+
   it('notes must occur in the text; phrases 3–5 (schema)', () => {
     const bad = structuredClone(CORNER_ES);
     bad.articles[0]!.notes[0]!.tl = 'no está';

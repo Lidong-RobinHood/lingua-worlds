@@ -54,6 +54,14 @@ describe(`${manifest.id} Library corner (ADR-0058)`, () => {
     }
   });
 
+  it('every media card says what its link opens: a channel for YouTube cards, else trailer, official page or Wikipedia', () => {
+    for (const m of corner.media) {
+      expect(m.linkKind, m.id).toBeDefined();
+      if (m.kind === 'youtube') expect(m.linkKind, m.id).toBe('channel');
+      else expect(['trailer', 'official', 'wikipedia'], m.id).toContain(m.linkKind);
+    }
+  });
+
   it('has a provenance note next to the content', () => {
     expect(existsSync(resolve(import.meta.dirname, '../content/corner/PROVENANCE.md'))).toBe(true);
   });

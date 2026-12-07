@@ -8,6 +8,10 @@ type StoryLine = StoryText & { id: string; speaker?: string };
 
 export const CORNER_MEDIA_KINDS = ['youtube', 'film', 'series', 'anime'] as const;
 export type CornerMediaKind = (typeof CORNER_MEDIA_KINDS)[number];
+/** What a media card's link opens (ADR-0058 decision 1, owner 7 Dec 2026): the official trailer on the official
+ * YouTube channel, the work's official page, the target-language Wikipedia page as a fallback, or a YouTube channel. */
+export const CORNER_LINK_KINDS = ['trailer', 'official', 'wikipedia', 'channel'] as const;
+export type CornerLinkKind = (typeof CORNER_LINK_KINDS)[number];
 /** Corner tabs in display order; a tab the pack (and the learner's own articles) do not fill is hidden. Films and
  * series share one tab. */
 export const CORNER_TABS = ['news', 'youtube', 'film', 'anime'] as const;
@@ -67,8 +71,11 @@ export interface CornerMediaCard {
   description: Record<string, string>;
   why: Record<string, string>;
   phrases: CornerPhrase[];
-  /** https only; official channel or the work's reference page; no tracking or affiliate parameters. */
+  /** https only; official trailer, official page, official channel or (fallback) the work's Wikipedia page; no
+   * tracking or affiliate parameters. */
   url: string;
+  /** what `url` opens; the button says "Watch the trailer" / "Official site" / "Read more" (plain "Open" without). */
+  linkKind?: CornerLinkKind;
   /** YYYY-MM-DD the link was last verified. */
   checked: string;
   /** ADR-0053 media-corner tip (pack `themes.media`) this card extends with a link and phrases. */
