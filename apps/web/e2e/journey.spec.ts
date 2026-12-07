@@ -119,6 +119,16 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(moment.getByTestId('stamp')).toBeVisible();
   await expect(moment.getByTestId('stamp-note')).toContainText('mastered');
   await expect(moment.getByTestId('goal-ring')).toBeVisible();
+  // the small real-life tip card (pack data, ADR-0056 addendum): TL first, translation on request, the checked date
+  const tips = moment.getByTestId('real-life');
+  await expect(tips.getByRole('heading', { name: 'If you go there — or have been' })).toBeVisible();
+  await expect(tips.locator('.j-line').first()).toHaveAttribute('lang', /^es/);
+  await expect(tips.locator('.j-line').first()).toContainText('Mercado Central');
+  await expect(tips).not.toContainText('Monday to Saturday');
+  await tips.getByRole('button', { name: 'Show translation' }).click();
+  await expect(tips).toContainText('Monday to Saturday');
+  await expect(tips.getByTestId('real-life-checked')).toHaveText(/^Checked .*2026 — opening times can change, check before you go\.$/);
+  await expect(tips.locator('a')).toHaveCount(0);
   await bothModes(page, 'es-stamp');
 
   // records: one stamp, one journal page, keyed by place and session; no mastery row comes from a stamp
@@ -131,8 +141,14 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   expect(pages[0]!.sessionId).toBe(stamps[0]!.sessionId);
   expect(await dump(page, db, 'journalVoice')).toHaveLength(0);
   const line = pages[0]!.line;
-  if (line) await expect(moment.getByTestId('journal-line')).toContainText(line.slice(0, 6));
-  else await expect(moment.getByTestId('journal-noline')).toBeVisible();
+  // the label says how the line came about (owner decision 7 Dec 2026): a copied echo line is never "written by you"
+  const SOURCE_LABEL: Record<string, string> = { typed: 'Written by you', pieces: 'Built by you from word pieces', echo: 'Copied from the scene' };
+  const source = pages[0]!.lineFormat ?? 'typed';
+  if (line) {
+    await expect(moment.getByTestId('journal-line')).toContainText(line.slice(0, 6));
+    await expect(moment.getByTestId('journal-line-source')).toHaveAttribute('data-source', source);
+    await expect(moment.getByTestId('journal-line-source')).toHaveText(SOURCE_LABEL[source]!);
+  } else await expect(moment.getByTestId('journal-noline')).toBeVisible();
 
   // optional voice note (fake microphone): asked for, recorded, kept on the device
   if (line && (await moment.getByTestId('voice-add').count())) {
@@ -155,7 +171,7 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Arrived');
   await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
   await expect(page.getByTestId('journal-page')).toHaveCount(1);
-  if (line) await expect(page.getByTestId('journal-page')).toContainText('by you');
+  if (line) await expect(page.getByTestId('journal-page')).toContainText(SOURCE_LABEL[source]!);
   await bothModes(page, 'es-journal-after');
   if (await page.getByTestId('voice-remove').count()) {
     await page.getByTestId('voice-remove').click();

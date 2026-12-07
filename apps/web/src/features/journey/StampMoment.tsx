@@ -15,6 +15,8 @@ import { SceneArt } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
 import { dateLabel, useJourney } from './context';
 import { VoiceNote } from './VoiceNote';
+import { lineLabelKey } from './lineLabel';
+import { RealLifeCard } from './RealLifeCard';
 
 export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
   const s = useServices();
@@ -66,7 +68,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
               <p className="j-line" lang={bcp}>
                 {tl ? tl.text.typography.display(line) : line}
               </p>
-              <p className="j-quiet">{tj(visit.entry.lineFormat === 'pieces' ? 'journey.page.pieces' : 'journey.page.byYou')}</p>
+              <p className="j-quiet" data-testid="journal-line-source" data-source={visit.entry.lineFormat ?? 'typed'}>{tj(lineLabelKey(visit.entry.lineFormat))}</p>
             </div>
           ) : (
             <p className="j-quiet" data-testid="journal-noline">
@@ -75,6 +77,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
           ))}
         {visit && line && s.recorder && <VoiceNote lang={lang} entryId={visit.entry.id} profileId={profile.id} />}
       </section>
+      {visit && place.realLife && <RealLifeCard realLife={place.realLife} tlLang={bcp} display={(x) => (tl ? tl.text.typography.display(x) : x)} gloss={g} uiLang={uiLang} />}
       <p className="sr-only" aria-live="polite">
         {t('session.endSummary', { r: retrievals, n: fresh })}
       </p>

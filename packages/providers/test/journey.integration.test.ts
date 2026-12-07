@@ -156,6 +156,43 @@ describe('journey: backup and restore', () => {
     b.close();
   });
 
+  it('a formatVersion 1 backup (made before ADR-0056 raised it to 2) is still restored, journal tables included', async () => {
+    const a = await deviceWithTrip('s1', 'xx.place.market', T0, [4, 2]);
+    const bundle = await new BackupService(a.repos, sched, sha, a.clock, '0.1.0').export();
+    expect(bundle.formatVersion).toBe(2);
+    const text = JSON.stringify({ ...bundle, formatVersion: 1 });
+    const pages = await a.j.journal('p1', 'xx');
+    await a.repos.deleteAll();
+
+    const b = await DexieRepos.open(freshIdb());
+    const parsed = await parseBundle(text, sha);
+    if (!parsed.ok) throw new Error(`${parsed.error} ${parsed.detail ?? ''}`);
+    expect(parsed.bundle.formatVersion).toBe(2);
+    await new BackupService(b, sched, sha, a.clock, '0.1.0').import(parsed.bundle);
+    const jb = new JourneyService(b, a.clock);
+    expect(await jb.journal('p1', 'xx')).toEqual(pages);
+    expect((await jb.stamps('p1', 'xx')).stamps.length).toBe(1);
+    b.close();
+  });
+
+  it('a copy-typed echo line is stored as such and keeps its kind through export and restore', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const clock = clockAt(T0);
+    const j = new JourneyService(repos, clock);
+    const echo: OutputAttempt = { text: '¡Buenos días!', response: '¡Buenos días!', correct: true, exact: true, format: 'echo' };
+    const { entry } = await j.finishVisit(visit('s1', 'xx.place.market', [echo]));
+    expect([entry.line, entry.lineFormat]).toEqual(['¡Buenos días!', 'echo']);
+    const text = JSON.stringify(await new BackupService(repos, sched, sha, clock, '0.1.0').export());
+    await repos.deleteAll();
+
+    const b = await DexieRepos.open(freshIdb());
+    const parsed = await parseBundle(text, sha);
+    if (!parsed.ok) throw new Error(`${parsed.error} ${parsed.detail ?? ''}`);
+    await new BackupService(b, sched, sha, clock, '0.1.0').import(parsed.bundle);
+    expect((await new JourneyService(b, clock).journal('p1', 'xx')).map((e) => [e.line, e.lineFormat])).toEqual([['¡Buenos días!', 'echo']]);
+    b.close();
+  });
+
   it('two devices merge: both trips stay in the passport; importing twice adds nothing', async () => {
     const a = await deviceWithTrip('sa', 'xx.place.market', T0);
     const b = await deviceWithTrip('sb', 'xx.place.station', T0 + DAY, [5, 5]);

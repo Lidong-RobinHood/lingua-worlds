@@ -1,4 +1,4 @@
-// DATA_MODEL §6.1: the backup file. formatVersion 1; secrets are never included in v1 ([P]).
+// DATA_MODEL §6.1: the backup file. formatVersion 2 (ADR-0056); secrets are never included ([P]).
 import { canonicalJson, type Sha256Hex } from './canonical';
 import type { CoreBackupTable, LangBackupTable } from './tables';
 
@@ -9,7 +9,7 @@ export { BACKUP_FORMAT, BACKUP_FORMAT_VERSION };
 type Rows = Record<string, unknown>[];
 export interface BackupBundle {
   format: typeof BACKUP_FORMAT;
-  formatVersion: 1;
+  formatVersion: typeof BACKUP_FORMAT_VERSION;
   appVersion: string;
   createdAt: number;
   deviceId: string;
@@ -33,7 +33,14 @@ export async function createBundle(input: Omit<BackupBundle, 'format' | 'formatV
 
 export type ParseResult = { ok: true; bundle: BackupBundle } | { ok: false; error: 'not-json' | 'unknown-format' | 'newer-format' | 'invalid' | 'checksum'; detail?: string };
 
-/** Step 1 of §6.2: validate, upgrade older formats (none yet), verify checksums. */
+/** §6.2 step 1 upgrade (MigrationRegistry): version 1 → 2 only added the optional journal tables
+ *  (stamps, journal, journalVoice) to the language section, so a v1 bundle is a valid v2 bundle as it is.
+ *  Checksums cover the tables only, so they stay valid. */
+function upgradeBundle(b: Omit<BackupBundle, 'formatVersion'> & { formatVersion: number }): BackupBundle {
+  return { ...b, formatVersion: BACKUP_FORMAT_VERSION };
+}
+
+/** Step 1 of §6.2: validate, upgrade older formats, verify checksums. */
 export async function parseBundle(text: string, sha: Sha256Hex): Promise<ParseResult> {
   let raw: unknown;
   try {
@@ -48,7 +55,7 @@ export async function parseBundle(text: string, sha: Sha256Hex): Promise<ParseRe
   const { backupBundleSchema } = await import('./bundleSchema');
   const parsed = backupBundleSchema.safeParse(raw);
   if (!parsed.success) return { ok: false, error: 'invalid', detail: parsed.error.issues[0]?.path.join('.') };
-  const bundle = parsed.data as BackupBundle;
+  const bundle = upgradeBundle(parsed.data as Omit<BackupBundle, 'formatVersion'> & { formatVersion: number });
   const expected = await checksumsOf(bundle, sha);
   const keys = new Set([...Object.keys(expected), ...Object.keys(bundle.checksums)]);
   for (const k of keys) if (expected[k] !== bundle.checksums[k]) return { ok: false, error: 'checksum', detail: k };

@@ -199,6 +199,7 @@ export const de: Record<MessageKey, string> = {
   'settings.importConfirm': 'Zusammenführen',
   'settings.imported': 'Sicherung zusammengeführt.',
   'settings.importError': 'Diese Datei konnte nicht als Sicherung gelesen werden ({why}).',
+  'settings.importNewer': 'Diese Sicherung wurde mit einer neueren Version der App erstellt. Aktualisiere die App und stelle sie dann erneut wieder her.',
   'settings.lastBackup': 'Letzte Sicherung: {date}',
   'settings.never': 'nie',
   'settings.storage': 'Speicher',

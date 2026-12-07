@@ -1,7 +1,7 @@
 // TEST_PLAN §3: bundle Zod round-trip; merge union/LWW/tombstones; checksum mismatch rejected.
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { canonicalJson, createBundle, mergeTable, mergeTables, parseBundle, type BackupBundle } from '../../src';
+import { BACKUP_FORMAT_VERSION, canonicalJson, createBundle, mergeTable, mergeTables, parseBundle, type BackupBundle } from '../../src';
 
 const sha = async (s: string) => createHash('sha256').update(s).digest('hex');
 
@@ -26,6 +26,21 @@ describe('bundle', () => {
     const r = await parseBundle(JSON.stringify(b), sha);
     expect(r).toEqual({ ok: true, bundle: b });
   });
+  it('writes formatVersion 2 (ADR-0056: backups can carry journal tables)', async () => {
+    expect(BACKUP_FORMAT_VERSION).toBe(2);
+    expect((await createBundle(sample(), sha)).formatVersion).toBe(2);
+  });
+  it('still restores a formatVersion 1 backup, upgraded to the current shape', async () => {
+    const b = await createBundle(sample(), sha);
+    const v1 = { ...b, formatVersion: 1 };
+    const r = await parseBundle(JSON.stringify(v1), sha);
+    expect(r).toEqual({ ok: true, bundle: { ...b, formatVersion: 2 } });
+  });
+  it('rejects a formatVersion that is not a positive integer', async () => {
+    const b = await createBundle(sample(), sha);
+    expect(await parseBundle(JSON.stringify({ ...b, formatVersion: 0 }), sha)).toMatchObject({ error: 'invalid' });
+    expect(await parseBundle(JSON.stringify({ ...b, formatVersion: 1.5 }), sha)).toMatchObject({ error: 'invalid' });
+  });
   it('rejects a checksum mismatch', async () => {
     const b = await createBundle(sample(), sha);
     b.langs.xx!.tables.reviewLog![0]!.ts = 11;
@@ -35,7 +50,7 @@ describe('bundle', () => {
   it('rejects non-JSON, unknown and newer formats, and unknown tables', async () => {
     expect(await parseBundle('{', sha)).toMatchObject({ error: 'not-json' });
     expect(await parseBundle('{"format":"other"}', sha)).toMatchObject({ error: 'unknown-format' });
-    expect(await parseBundle('{"format":"lingua-worlds-backup","formatVersion":2}', sha)).toMatchObject({ error: 'newer-format' });
+    expect(await parseBundle('{"format":"lingua-worlds-backup","formatVersion":3}', sha)).toMatchObject({ error: 'newer-format' });
     const b = await createBundle(sample(), sha);
     (b.core.tables as Record<string, unknown>).secrets = [{ x: 1 }];
     expect(await parseBundle(JSON.stringify(b), sha)).toMatchObject({ error: 'invalid' });

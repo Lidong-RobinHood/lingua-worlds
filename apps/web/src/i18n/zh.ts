@@ -199,6 +199,7 @@ export const zh: Record<MessageKey, string> = {
   'settings.importConfirm': '合并',
   'settings.imported': '备份已合并。',
   'settings.importError': '无法把这个文件读取为备份（{why}）。',
+  'settings.importNewer': '这个备份是用更新版本的应用创建的。请先更新应用，然后再恢复。',
   'settings.lastBackup': '上次备份：{date}',
   'settings.never': '从未',
   'settings.storage': '存储',
