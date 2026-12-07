@@ -6,6 +6,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { usePackCalendar } from './usePackCalendar';
 
 export function regionOf(row: ProfileLangRow | undefined, device: string | undefined): string | undefined {
   return row?.calendarRegion ?? device;
@@ -18,13 +19,10 @@ export function CultureStrip() {
   const nav = useNav();
   const { langs, currentLang } = useProfile();
   const today = s.clock.localDayKey(s.clock.now());
-  const items = langs
-    .filter((l) => l.enabled && l.role === 'study' && l.lang === currentLang)
-    .flatMap((l) => {
-      const pack = s.packs.find((p) => p.pack.manifest.lang === l.lang)?.pack;
-      if (!pack?.calendar) return [];
-      return activeEvents(pack.calendar.events, today, regionOf(l, s.deviceRegion()), pack.calendar.tables).map((a) => ({ a, lang: l.lang, bcp47: pack.manifest.bcp47 }));
-    })
+  const row = langs.find((l) => l.enabled && l.role === 'study' && l.lang === currentLang);
+  const pack = row ? s.packs.find((p) => p.pack.manifest.lang === row.lang)?.pack : undefined;
+  const cal = usePackCalendar(pack);
+  const items = (row && pack && cal ? activeEvents(cal.events, today, regionOf(row, s.deviceRegion()), cal.tables).map((a) => ({ a, lang: row.lang, bcp47: pack.manifest.bcp47 })) : [])
     .slice(0, 4);
   if (!items.length) return null;
   return (

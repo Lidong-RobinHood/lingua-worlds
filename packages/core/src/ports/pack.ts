@@ -277,8 +277,8 @@ export interface LanguagePack {
   readingAids?: ReadingAids;
   /** Licensed dictionary for tap-lookup after the pack's own unit glosses (M3; optional). */
   dictionary?: Dictionary;
-  /** LANGUAGE_PACK_SPEC §3.15 culture data: the seasonal calendar (M6). */
-  calendar?: PackCalendar;
+  /** LANGUAGE_PACK_SPEC §3.15 culture data: the seasonal calendar (M6), loaded on demand (UI_SPEC §10 start-up budget). */
+  calendar?: { load(): Promise<PackCalendar> };
   /** LANGUAGE_PACK_SPEC §3.16 world: progress metaphor with collectibles, and the quest templates (ALGORITHMS §22). */
   fun?: PackFun;
   /** §3.16 world: theme tokens, mascot, progress metaphor, transition, mascot copy (M3; optional until every pack declares it). */

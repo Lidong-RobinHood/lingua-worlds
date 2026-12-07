@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { activeEvents, eventDate, missingTableYears } from '@lw/core';
 import { pack } from '../src';
 
-const cal = pack.calendar!;
+const cal = await pack.calendar!.load();
 const ids = (today: string, region: string | undefined) => activeEvents(cal.events, today, region, cal.tables).map((a) => a.event.id);
 
 describe('es calendar (LANGUAGE_PACK_SPEC §3.15, ALGORITHMS §21)', () => {

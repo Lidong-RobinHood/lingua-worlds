@@ -386,3 +386,7 @@ Nothing should look or behave differently. To try: `pnpm build && pnpm check:bun
 - Not done: one typeface for French text within a screen (the remaining mix is in the session layout, which another change is reworking); glosses for words that occur only once in example sentences (about 410 ja, 600 es).
 - Next 3 tasks: your check on the phone; review a sample of the new AI-drafted meanings; decide the open questions in ADR-0052.
 - Open questions: see the ADR-0052 addendum (wider particle list and coverage estimates, remaining glosses, more voiced compounds).
+
+## 2026-12-07 — Calendar data loads on demand (UI_SPEC §10)
+**What changed.** The culture calendars of the three packs were part of the first download although only the Today culture strip and the calendar screen use them. They now load when one of those needs them, which gives back room in the start-up budget (initial JS 149.3 / 150 KB after the lesson-words round). Nothing changes for the learner.
+**How to try it.** Today still shows "This week: …" when an event is near; Practice → calendar still lists the events.

@@ -9,6 +9,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { regionOf } from './CultureStrip';
+import { usePackCalendar } from './usePackCalendar';
 
 /** Day key → "6 January" in the UI language (UTC arithmetic: the key is already a local civil date). */
 function dayLabel(key: string, uiLang: string): string {
@@ -46,8 +47,8 @@ export function CalendarView({ lang }: { lang: string }) {
   const row = langs.find((l) => l.lang === lang);
   const device = s.deviceRegion();
   const region = regionOf(row, device);
-  if (!profile || !pack?.calendar) return null;
-  const cal = pack.calendar;
+  const cal = usePackCalendar(pack);
+  if (!profile || !pack?.calendar || !cal) return null;
   const today = s.clock.localDayKey(s.clock.now());
   const now = activeEvents(cal.events, today, region, cal.tables);
   const next = upcomingEvents(cal.events, today, region, cal.tables).filter((u) => !now.some((a) => a.event.id === u.event.id));

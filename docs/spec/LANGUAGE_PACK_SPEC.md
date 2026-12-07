@@ -326,6 +326,8 @@ The JA task "Sentence builder (word tiles, kana or kanji)" (T58) is therefore a 
 ### 3.15 Culture data
 Calendar events (`c_calendar`), capsules, pragmatics scenes, proverbs, poems (PD with `pd_basis`), strands with 3P tags, myth blocklist ids (CONTENT_PIPELINE §5.5). Only `approved` items ship (or visibly `unreviewed`).
 
+The seasonal calendar capability is `calendar?: { load(): Promise<PackCalendar> }`: it loads on demand, like the Library, glossary and hooks, so calendar data stays out of the start-up bundle (UI_SPEC §10).
+
 ### 3.16 World definition (from W7b §6)
 Worlds, mascots, progress metaphors (stamp book / carnet / mosaic …), sound kits, scenes and story-season frames are generic slots; a pack fills them.
 ```ts
