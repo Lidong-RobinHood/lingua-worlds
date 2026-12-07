@@ -5,7 +5,7 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackInputKind, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
 import { pickUiLang } from '../i18n';
 import { App } from './App';
 import { PACK_WORLDS, compose } from './compose';
@@ -82,6 +82,8 @@ async function main() {
   window.addEventListener('pagehide', () => void services.ai.vault.lock());
   // the on-screen keyboard's height as --kb, so a lesson's answer field and buttons stay above it
   trackKeyboardInset();
+  // learner check S3: touch-only devices get no keyboard hints (data-input on the root)
+  trackInputKind();
   const shown = { current: hash.current() };
   const leaveGuard: { current: ((to: string) => boolean) | undefined } = { current: undefined };
   const guardLeave = (g: ((to: string) => boolean) | undefined) => {

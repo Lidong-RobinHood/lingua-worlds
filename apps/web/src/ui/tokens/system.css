@@ -119,6 +119,7 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 .prompt-card { position: sticky; top: calc(var(--appbar-h) + (var(--kb-open, 0) - 1) * 9999px); z-index: calc(var(--z-sticky) - 1); }
 /* nothing below the answer dock while the keyboard is open, so the page cannot scroll the question away */
 .lesson { padding-bottom: calc((1 - var(--kb-open, 0)) * var(--s-8)); }
+:root[data-input='touch'] .keys-tip[data-keys] { display: none; }
 .lesson .keys-tip { max-height: calc((1 - var(--kb-open, 0)) * 12em); overflow: hidden; }
 .answer-dock > .linkbtn { margin-top: 0; }
 /* learner check S2-1: the help ladder is never hidden behind the dock. The accent letters are ONE row that scrolls

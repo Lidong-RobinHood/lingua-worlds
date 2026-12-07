@@ -63,3 +63,24 @@ export function trackKeyboardInset(win: { visualViewport?: ViewportLike | null; 
   vv.addEventListener('scroll', apply);
   apply();
 }
+
+interface MediaQueryLike {
+  matches: boolean;
+  addEventListener?(type: 'change', cb: () => void): void;
+}
+
+/** Touch-only = no hover and only a coarse pointer anywhere (a phone or tablet without a keyboard or mouse). */
+export const TOUCH_ONLY_QUERY = '(hover: none) and (pointer: coarse)';
+
+/**
+ * Learner check S3: keeps `data-input` on the root element equal to "touch" on a touch-only device and "fine" when a
+ * keyboard/mouse-class pointer is present, so keyboard hints ("Enter = Check") are hidden where no keyboard is likely.
+ * Follows changes (a tablet keyboard attached). Does nothing where `matchMedia` is missing (the hint then shows).
+ */
+export function trackInputKind(win: { matchMedia?: (q: string) => MediaQueryLike; document: { documentElement: { setAttribute(k: string, v: string): void } } } = window): void {
+  if (!win.matchMedia) return;
+  const mq = win.matchMedia(TOUCH_ONLY_QUERY);
+  const apply = () => win.document.documentElement.setAttribute('data-input', mq.matches ? 'touch' : 'fine');
+  mq.addEventListener?.('change', apply);
+  apply();
+}
