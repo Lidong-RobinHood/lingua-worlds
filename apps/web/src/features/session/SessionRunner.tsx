@@ -531,7 +531,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   if (phase === 'pretest' && step?.pretest)
     return (
       <LessonShell {...shell}>
-        <span className="badge">{t('pretest.title')}</span>
+        <span className="badge" data-tone="quiet" data-testid="pretest-badge">{t('pretest.title')}</span>
         <RecallCard pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c, f) => void pretest(a, c, f)} onDontKnow={() => void pretest(null)} disabled={busy} intro={t('pretest.intro')} cue={cueOf(step.pretest.unitId, step.pretest.expected[0])} onHint={hint} {...(step.pretestPieces ? { pieces: step.pretestPieces } : {})} />
         {footer}
       </LessonShell>

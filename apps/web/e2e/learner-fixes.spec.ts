@@ -3,7 +3,8 @@
 // self-rated level; Practice offers "Write & talk"; Settings Back returns to where it was opened from. ES runs too
 // (golden rule 2).
 import { expect, test } from '@playwright/test';
-import { endLesson, onboard, switchLang, tab } from './helpers';
+import { endLesson, onboard, pickPlace, switchLang, tab } from './helpers';
+import { board, walkUntil } from './walk';
 import { axe } from './aiHelpers';
 
 test('reader list: opens on the active language, level filter near my level, Back restores the place; level-aware coverage', async ({ page }) => {
@@ -77,4 +78,57 @@ test('level step honesty: a pack whose content starts above the chosen level say
   await page.goto('./#/');
   await expect(page.getByTestId('plan-card').getByTestId('level-coverage')).toHaveText(/^Starter content here is around N\d(–N\d)?; beginner units are coming\.$/);
   await axe(page);
+});
+
+// Learner check S3 (7 Dec 2026): on Practice a language name such as 日本語 is never split over two lines and a last tile
+// on its own fills its row (no lone empty cell); the "Guess first" badge is neutral, never the pack's crimson accent (fr).
+test('Practice tiles: no mid-word break in 日本語, no lone empty cell', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 412, height: 839 });
+  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }] });
+  await tab(page, 'Practice');
+  const tiles = page.locator('.tiles');
+  await tiles.first().waitFor();
+  const report = await tiles.evaluateAll((boxes) =>
+    boxes.flatMap((box) => {
+      const out: string[] = [];
+      const b = box.getBoundingClientRect();
+      const kids = Array.from(box.children) as HTMLElement[];
+      const last = kids[kids.length - 1]!.getBoundingClientRect();
+      if (Math.abs(last.right - b.right) > 1) out.push(`row ends with an empty cell after "${kids[kids.length - 1]!.textContent}"`);
+      for (const k of kids) {
+        const label = k.lastElementChild!;
+        const text = label.textContent ?? '';
+        const at = text.indexOf('日本語');
+        if (at < 0) continue;
+        const r = label.ownerDocument.createRange();
+        r.setStart(label.firstChild!, at);
+        r.setEnd(label.firstChild!, at + 3);
+        const tops = new Set(Array.from(r.getClientRects()).map((x) => Math.round(x.top)));
+        if (tops.size > 1) out.push(`"${text}" splits 日本語`);
+      }
+      return out;
+    }),
+  );
+  expect(report).toEqual([]);
+});
+
+test('fr: the "Guess first" badge is neutral, not the crimson accent', async ({ page }) => {
+  test.setTimeout(180_000);
+  await onboard(page, { packs: [{ id: 'fr', role: 'study', level: 'beginner' }] });
+  await pickPlace(page, 'desk');
+  await board(page, '15 min');
+  const pre = page.getByTestId('pretest');
+  await walkUntil(page, 'fr', 'en', async () => pre.isVisible());
+  const badge = page.getByTestId('pretest-badge');
+  await expect(badge).toHaveText('Guess first');
+  const [bg, accent] = await badge.evaluate((e) => {
+    const probe = e.ownerDocument.createElement('i');
+    probe.style.background = 'var(--c-accent)';
+    e.ownerDocument.body.append(probe);
+    const a = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return [getComputedStyle(e).backgroundColor, a];
+  });
+  expect(bg).not.toBe(accent);
 });
