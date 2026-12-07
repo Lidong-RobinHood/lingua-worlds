@@ -386,6 +386,26 @@ interface PackHook { id: string; unitId: string; kind: 'mnemonic' | 'media' | 'c
 - **Copyright boundary (binding, pipeline blockers):** works, people and media are named and described in our own words; nothing longer than a short title is quoted (`long-quote`: more than 6 words or 14 CJK characters inside quotation marks, unless the hook records a public-domain basis in `pd`); no links (`link`); no dialogue, lyrics, images, logos or audio. Facts from general knowledge carry `factCheck: 'not-rechecked'` and the UI says so. All content ships "AI-drafted, unreviewed" with `content/hooks/PROVENANCE.md` (own content, PRIVACY_AND_LICENSES §5.3).
 - Authoring: `tools/content-pipeline/generated/<pack>/hooks.json` → `pnpm content:hooks <pack>` (schema, QC, assembly). `pnpm check:packs <id>` checks shipped hooks and themes in both tiers.
 
+### 3.17d Journey: rail, guide and places (optional capability `journey`; ADR-0056, look accepted 7 Dec 2026, rest Proposed)
+```ts
+journey?: { load(): Promise<PackJourney> };   // content/journey/journey.json, loaded on demand
+interface PackJourney { version: 1;
+  rail: { line: JourneyText; service: JourneyText; origin: { city: JourneyText; station: JourneyText } };
+  palettes: { day: JourneyUiPalette; night: JourneyUiPalette };            // 18 UI_SPEC §4.2 colours + frame, bar, onBar, onBarMuted, stamp
+  scenePalettes: { day: JourneyScenePalette; night: JourneyScenePalette }; // colours of the drawn scenes (decoration)
+  guide: { id: string; name: JourneyText; role: Record<string, string>; portrait: GuidePortrait;
+           greetings: (JourneyText & { id: string; placeId?: string })[] };
+  places: { id: string; city: JourneyText; name: JourneyText; station: JourneyText; themeIds: string[];
+            scene: PackScene; review: 'unreviewed' | 'approved'; factCheck: 'not-rechecked' | 'checked' }[] }
+interface JourneyText { text: string; gloss: Record<string, string> }       // target language + every support language
+```
+- **One local guide per language** and at least one **place**. A place is the scene of the normal mixed session (it names the pack's §3.17c session themes that play there); it is not a lesson and owns no items. Place ids (`<lang>.place.<slug>`) are permanent: the learner's passport stamps are keyed by them.
+- **Rail feel from data:** line, service and station names and the train's colours come from the pack, so each country's railway looks and reads like itself; the shell contains no language data.
+- **Scenes are numbers, not pictures:** a ground grid (`g` green, `r` road, `p` paved, `w` water, `t` track) and parts of the app's isometric kit (house, shop, station, stall, tree, lantern, bridge, train, gate, table, sign, person), the guide standing in it exactly once, plus a distant layer (hills, skyline or coast). The guide's portrait is a list of parts and colours. No image files, so no licence rows.
+- **Palettes:** every text pair of the day and night UI palette meets WCAG AA (test `apps/web/src/ui/worlds/journeyAa.test.ts`, reports `docs/worlds/AA-journey-<pack>.md`).
+- **Honest labels:** places and guide lines are AI-drafted (`review`), real-world names are not re-checked until someone did (`factCheck`); the Journal shows the note. Provenance: `content/journey/PROVENANCE.md`.
+- Checks: shape and cross-checks `@lw/core/journey-schema` in each pack's `test/journey.test.ts`; `pnpm check:packs <id>` in both tiers.
+
 ### 3.18 Exam frameworks and placement
 ```ts
 export interface ExamMapping { framework: string; receptionOnly?: boolean /* e.g. JLPT */; levels: { code: string; d: [number, number]; cefrApprox: string[] /* official range, e.g. N2 ['B1','B2'] */; confidence: 'official'|'approximate'|'informal' }[]; mockTaskIds: string[] }
@@ -520,6 +540,7 @@ Every row is a generic capability. "ES proof" = the acceptance check that must p
 | Word blending (ALGORITHMS §25) **[P]** | en/de/zh article → ja words | en/de article → fr words | en/de/fr article → es words — blended words logged as exposure only |
 | Inline culture notes | anchored to dialogue lines | same | same — a note on an ES dialogue line satisfies CULTURE_TOUCH |
 | Memory hooks (§3.17c, ADR-0053 Proposed) | 54 hooks on 40 seed units (kanji stories, keigo contrasts, set phrases) | 65 hooks on 42 seed units (false friends, liaison, register) | 82 hooks on 68 seed units — an ES grammar point and an ES word show their hooks in the Library, on the new-item card and after a miss, never beside an open recall (e2e `hooks.spec.ts`) |
+| Journey: rail, guide, places (§3.17d, ADR-0056) | Tōkaidō Shinkansen from Tōkyō; guide Haruko; Nishiki market, Kyōto | Paris – Lyon – Marseille line from Paris Gare de Lyon; guide Margaux; la Croix-Rousse, Lyon | Madrid – Valencia high-speed line from Madrid Puerta de Atocha; guide Carmen; Mercado Central, Valencia — an ES session at the place ends with the stamp and the journal page (e2e `journey.spec.ts`) |
 | Session themes and media corner (§3.17c, ALGORITHMS §9.7) | 9 themes, 8 media tips (N4–N2) | 9 themes, 7 media tips (B1–B2) | 9 themes, 6 media tips (A1–B1) — the first ES session of the day opens with the theme scene; the property test keeps every floor rule with a theme |
 | Content ceiling (§9.4) | ≈ N1 grammar, vocabulary to rank 10,000 | ≈ B2 now; C1 after the French C1 authoring pass | ≈ B1 (pilot slice A1–B1; B2 skeleton only) — shown honestly in pack settings |
 | Trial role (ADR-0029) | — | — | a profile that did not pick ES never sees it; "Try it" adds it as `trial`, which never enters the plan — E2E E16 |

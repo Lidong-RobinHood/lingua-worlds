@@ -24,7 +24,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | Route | Screen |
 |---|---|
 | `#/welcome`, `#/onboarding/:step` | Onboarding (§3.1) |
-| `#/` | Today (Home, §3.2) |
+| `#/` | Today (Home, §3.2); with the Journey shell switched on: Journal (§3.2a). `#/?shell=journey` / `#/?shell=classic` switch the shell (ADR-0056 review flag, default classic) |
 | `#/learn/:lang?` | Path (§3.18) |
 | `#/practice` | Practice hub (§3.19) |
 | `#/languages?add=1` | My languages (§3.16) |
@@ -68,6 +68,22 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 8. **Placement** (optional now, recommended): 10 / 20 / 40 minutes (§3.4); or "Start easy and let the app find my level". **Until M4** only the minimal probe exists: "Check my level (about 5 minutes)" (ALGORITHMS §6.4a; written production and reading, 6 items each per study pack), also offered under Settings → Languages; the 10/20/40-minute choice appears from M4.
 9. **Region** for the calendar: detected from the device, shown for confirmation, changeable.
 10. **Done**: Home with the first 5-minute session suggested.
+
+### 3.2a Journal — Journey shell "Night train" (ADR-0056; look accepted 7 Dec 2026, behind the review flag)
+Replaces Today when the Journey shell is on and the current pack declares `journey` (LANGUAGE_PACK_SPEC §3.17d); otherwise Today is shown. Top to bottom:
+1. Top bar: language switcher, offline badge, Settings. Kicker: date and the pack's rail line, a small train in the pack's colours.
+2. **"Next stop" / "Arrived"** and the city in large header type; city and place in the target language below (normal case).
+3. **Window view:** the place as an isometric scene behind a rounded train-window frame, sky and a distant layer; gentle parallax, off under reduced motion. One labelled image for screen readers.
+4. **The guide:** portrait, name, one invitation in the target language (reading size, sentence case) with "Listen" (device voice, where one exists) and "Show translation".
+5. **Today's ticket** = today's session plan: from → to (stations in the target language), place, guide, and the ride ("8 steps · about 5 min"). **One** start button ("Board for …"); the time choices and the "Place · Sound" sheet of Today sit under it and are the same remembered settings. An unfinished session shows "Continue the ride". Audio contexts open the commute player (no place, no stamp).
+6. Daily-minutes ring (tap: daily goal). No points, no streaks, nothing "missed".
+7. **Passport:** one stamp per visited place (city, place, date of the first visit; "Visits: n"), with the standing note that a stamp means "I was there" and mastery is shown in Me.
+8. **Journal pages**, newest first: city, date, the learner's own verified line ("Written by you" / "Built by you from word pieces" / none that day), the three facts, and — when kept — "Play voice note" / "Remove voice note".
+9. The unreviewed note for AI-drafted places; "More for you" as on Today.
+
+**Stamp moment** (replaces the session-end screen for a session started from the ticket): title "<City> is in your passport" ("Back in <City>" on a later visit), the scene as a small picture with the stamp, "Your line for the journal", the three facts, the ring, the note that mastery is checked separately, optional **"Add a voice note"** (record → listen → keep / discard; on this device and in the learner's own backups only; never graded), then "Close the journal" and "Take a short walk" (2 more minutes at the same place).
+
+**Tab bar:** Journal · Trip · Practice · Library · Me (same five routes; Trip opens the Path map until the trip map exists). **Type:** uppercase condensed type only for tickets, headers and labels; all learning text in normal sentence case. **Colours:** the pack's day (light) and night (dark) palettes; high contrast as everywhere.
 
 ### 3.2 Home — "How much time do you have?"
 **Today (ADR-0048):** app bar with the language switcher (pack names), "+ Add a language" and Settings; one **plan card** (daily minutes ring — tap to change the goal — pack name, plan line, deep-session why-lines) with **one ▶ Start**, the time pills, and a "Place: … · Sound …" chip that opens a sheet with "Where are you?" and the sound choice. Everything else (quests, calendar, culture shelf, story, exam practice, collectibles) sits behind **More for you**; the plateau notice stays visible. Read & listen, Word inbox and Write & talk moved to the Practice hub; Progress is the Me tab. The sketch below shows the content, not the layout.
