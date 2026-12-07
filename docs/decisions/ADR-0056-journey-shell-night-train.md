@@ -2,7 +2,7 @@
 
 - Status: **Accepted by the owner on 7 Dec 2026** for the look (design C "Night train") and the four decisions in §1; everything else in this ADR is **Proposed** (built on the working branch behind a review flag, waiting for the owner's review).
 - Concerns: UI_SPEC §2, §3.2, §3.3, §4, §7, §8, §11; LANGUAGE_PACK_SPEC new §3.17d and §7 rows; DATA_MODEL §0, §3.2, §5, §6; ALGORITHMS §0, §9, §17; PRIVACY_AND_LICENSES §5.3; ADR-0048 (playful app shell) and its addenda; concept and prototypes in `docs/design/journey/`.
-- Scope of this ADR's build: phases 0–2 (foundations, isometric kit and pack scenes, Journal home with stamps and journal pages). Phases 3–4 are listed at the end and are not built.
+- Scope of this ADR's build: phases 0–2 (foundations, isometric kit and pack scenes, Journal home with stamps and journal pages). Phases 3–4 are listed in §6 and are not built.
 
 ## 1. Decided by the owner (7 Dec 2026)
 1. **Look: C "Night train".** A travel wallet of tickets and stamps; places are seen as the view from a train window; strong typography. Light mode is a warm **day train**, dark mode the **night train** (dark keeps following the phone).
@@ -32,13 +32,21 @@ Earlier decisions hold: the four skills stay mixed inside every place; isometric
 - Car and other audio contexts: unchanged commute player, no place, no stamp (golden rule 8).
 
 ## 4. Consequences and risks
-- A backup written with journal data cannot be restored by an **older** app version (its strict schema rejects unknown tables). Newer versions read old backups. See "Open for the owner".
+- A backup written with journal data cannot be restored by an **older** app version (its strict schema rejects unknown tables). With `formatVersion` 2 (§5.1) the older app says "made by a newer version". Newer versions read old backups.
 - The app can now hold up to 600 KB per kept voice note in IndexedDB and in backup files.
-- Place and rail names are real-world facts drafted from general knowledge; they are labelled "not re-checked" on the Journal until someone checks them.
+- Place and rail names are real-world facts; they were drafted from general knowledge and web-checked on 7 Dec 2026 (§5.3). Guide lines still need a native check and keep their AI-drafted label.
 - A stamp can be earned with a very short session. That is intended ("I was there"); the copy next to every stamp says that mastery is checked separately.
 
-## 5. Open for the owner
-1. Backups: keep `formatVersion` 1 (as built) or raise it to 2 so older versions say "made by a newer version" instead of "not a valid backup"?
-2. Should a copy-typed line (the floor's echo, when a session has no typed recall) count as "written by you" in the journal, as built, or get its own label?
-3. Are the first three places and the guides' lines right (Nishiki market in Kyoto with Haruko; la Croix-Rousse in Lyon with Margaux; the Mercado Central in Valencia with Carmen)? A native check is still due.
-4. When the flag becomes the default (after phase 3): keep `#/?shell=classic` as a way back for a while?
+## 5. Owner decisions on the open questions (answered 7 Dec 2026)
+1. **Backups: `formatVersion` 2 — yes.** Backups are written as version 2 now that they can carry the journal tables (`stamps`, `journal`, `journalVoice`), so an older app version says "made by a newer version" instead of "not a valid backup". Version 1 files are still restored (DATA_MODEL §6.1–6.2; unit and repository tests).
+2. **A copy-typed line gets its own label.** A journal line the learner only copy-typed from the scene (the floor's echo) is stored with `lineFormat: 'echo'` and shown as "Copied from the scene" in the Journal and on the stamp moment, never as "written by you". It is used only when the session has no typed recall and no word-pieces line (a recall beats word pieces beats a copied line; property test). Word-pieces lines keep "Built by you from word pieces". The field is optional and not indexed, so no new Dexie version; the backup carries it.
+3. **The first three places were fact-checked on the web (7 Dec 2026); the native check is still due.** Confirmed: Tōkaidō Shinkansen Tokyo Station → Kyoto Station and Nishiki market (about 400 m; Karasuma line Kyoto → Shijō about 4 min plus a short walk); Lyon Part-Dieu as Lyon's main TGV station and the arrival for la Croix-Rousse; AVE Madrid Puerta de Atocha (official name now Madrid-Puerta de Atocha-Almudena Grandes) → Valencia Joaquín Sorolla (about 2 h). Corrected: the French rail line is the **LGV Sud-Est**, not the classic "Ligne Paris – Lyon – Marseille". The places now carry `factCheck: "checked"`; guide lines and seasonal remarks remain AI-drafted (`review: "unreviewed"`), and the Journal keeps an AI-drafted note ("…still await a native-speaker check; the place facts were checked on the web"). Notes in each pack's `content/journey/PROVENANCE.md`.
+4. **No way back to the classic look once the journey shell is the default.** When the flip happens (after phase 3 and the ES proof, §6) the ADR-0048 classic shell is removed entirely; there will be no `#/?shell=classic` afterwards. Until the flip, the classic shell stays the default and `#/?shell=classic` keeps working.
+5. **A stamp after a session of under a minute is fine** ("I was there"; mastery is checked separately).
+
+## 6. Phase plan
+- Phases 0–2 (this ADR's build): foundations, isometric kit and pack scenes, Journal home with stamps and journal pages — behind `#/?shell=journey`.
+- Phase 3: the place screen and running the session inside the window view.
+- ES proof (TEST_PLAN §8) on the journey shell.
+- **Flip:** the journey shell becomes the default and the classic shell (ADR-0048 look, its screens and its `#/?shell=classic` switch) is **removed entirely** in the same step (owner decision 4, §5). The `shell` device preference is then dropped.
+- Phase 4: the trip map of places replacing the Path map, the station bookshop entry to the Library and the Me passport.

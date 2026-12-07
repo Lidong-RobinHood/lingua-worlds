@@ -24,7 +24,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | Route | Screen |
 |---|---|
 | `#/welcome`, `#/onboarding/:step` | Onboarding (§3.1) |
-| `#/` | Today (Home, §3.2); with the Journey shell switched on: Journal (§3.2a). `#/?shell=journey` / `#/?shell=classic` switch the shell (ADR-0056 review flag, default classic) |
+| `#/` | Today (Home, §3.2); with the Journey shell switched on: Journal (§3.2a). `#/?shell=journey` / `#/?shell=classic` switch the shell (ADR-0056 review flag, default classic; at the flip after phase 3 and the ES proof the classic shell and this switch are removed, ADR-0056 §5–6) |
 | `#/learn/:lang?` | Path (§3.18) |
 | `#/practice` | Practice hub (§3.19) |
 | `#/languages?add=1` | My languages (§3.16) |
