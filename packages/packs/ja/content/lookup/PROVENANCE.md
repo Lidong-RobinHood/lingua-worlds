@@ -35,12 +35,12 @@ The pins live in `tools/content-pipeline/src/lookup/edrdg.ts` (`EDRDG_RELEASE`).
   German or Chinese), on and kun readings, stroke count, school grade and the JLPT level (KANJIDIC2 still lists the
   pre-2010 four-level JLPT; the sheet shows it as "≈ N5 (old level 4)").
 
-## Coverage and size (build of 7 Dec 2026)
-- glossary: 2,383 entries; 2,246 with JMdict senses (94.3 %): 1,840 matched by form + reading, 3 by a voiced reading,
-  403 JMdict-only entries added for words that had no gloss; German senses on 2,162; AI-drafted only: 137.
-- script: 1,024 characters, 1,023 with a KANJIDIC2 meaning (々 is a repetition mark, not in KANJIDIC2).
-- Sizes (raw / gzip): glossary.json 640 KB / 205 KB (before: 292 KB / 82 KB); script.json 201 KB / 56 KB (before:
-  68 KB / 20 KB). Both load on demand with the reader or the first word tap, never with the app start.
+## Coverage and size (build of 7 Dec 2026, rebuilt after the 38 pretest sentences)
+- glossary: 2,421 entries; 2,284 with JMdict senses (94.3 %): 1,843 matched by form + reading, 3 by a voiced reading,
+  438 JMdict-only entries added for words that had no gloss; German senses on 2,199; AI-drafted only: 137.
+- script: 1,034 characters, 1,033 with a KANJIDIC2 meaning (々 is a repetition mark, not in KANJIDIC2).
+- Sizes (raw / gzip): glossary.json 651 KB / 211 KB (before JMdict: 292 KB / 82 KB); script.json 203 KB / 58 KB
+  (before KANJIDIC2: 68 KB / 20 KB). Both load on demand with the reader or the first word tap, never with the app start.
 
 ## Refresh
 EDRDG updates the files continually and asks publishers to keep derived copies reasonably current. To refresh: bump

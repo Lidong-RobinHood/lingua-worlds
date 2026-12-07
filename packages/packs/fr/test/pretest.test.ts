@@ -12,25 +12,11 @@ const units = read<ContentUnitRow[]>('units.json');
 const contexts = read<ContentContextRow[]>('contexts.json');
 
 /**
- * Units that still have only one practice sentence in their own register, so they get no pretest yet (found 7 Dec
- * 2026; reported to the owner, content to be added on their decision). Keep this list shrinking: a new unit without
- * a pretest fails the test.
+ * Units that still have only one practice sentence in their own register, so they get no pretest yet. Empty since the
+ * owner's decision of 7 Dec 2026 (two more own-register sentences per unit). Keep it empty: a new unit without a
+ * pretest fails the test.
  */
-const KNOWN_GAPS: string[] = [
-  'fr.gram.AJ01',
-  'fr.gram.AJ02',
-  'fr.gram.FU01',
-  'fr.gram.GR01',
-  'fr.gram.OR02',
-  'fr.gram.PP01',
-  'fr.gram.PR02',
-  'fr.gram.PR04',
-  'fr.gram.PR06',
-  'fr.gram.PR09',
-  'fr.gram.RL02',
-  'fr.gram.SJ07',
-  'fr.gram.SJ08',
-];
+const KNOWN_GAPS: string[] = [];
 
 /** Units with first-encounter steps where some entry context leaves no other context for the pretest. */
 function withoutPretest(): string[] {
@@ -60,6 +46,30 @@ describe('§26.1 every plannable grammar/chunk unit gets a guess-first pretest (
     const missing = withoutPretest();
     for (const id of ['fr.gram.AR03', 'fr.gram.PT09', 'fr.gram.PT01']) {
       expect(units.some((r) => r.id === id)).toBe(true);
+      expect(missing).not.toContain(id);
+    }
+  });
+  it('the units filled from s1-refill-03.json (owner decision 7 Dec 2026) each have two more own-register sentences', () => {
+    const filled = [
+    'fr.gram.AJ01',
+    'fr.gram.AJ02',
+    'fr.gram.FU01',
+    'fr.gram.GR01',
+    'fr.gram.OR02',
+    'fr.gram.PP01',
+    'fr.gram.PR02',
+    'fr.gram.PR04',
+    'fr.gram.PR06',
+    'fr.gram.PR09',
+    'fr.gram.RL02',
+    'fr.gram.SJ07',
+    'fr.gram.SJ08',
+    ];
+    const missing = withoutPretest();
+    for (const id of filled) {
+      const reg = units.find((r) => r.id === id)?.register ?? 'neutral';
+      const practice = contexts.filter((c) => c.unitIds.includes(id) && !c.heldOut && (c.register ?? 'neutral') === reg);
+      expect(practice.length).toBeGreaterThanOrEqual(3);
       expect(missing).not.toContain(id);
     }
   });

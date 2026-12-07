@@ -12,23 +12,11 @@ const units = read<ContentUnitRow[]>('units.json');
 const contexts = read<ContentContextRow[]>('contexts.json');
 
 /**
- * Units that still have only one practice sentence in their own register, so they get no pretest yet (found 7 Dec
- * 2026; reported to the owner, content to be added on their decision). Keep this list shrinking: a new unit without
- * a pretest fails the test.
+ * Units that still have only one practice sentence in their own register, so they get no pretest yet. Empty since the
+ * owner's decision of 7 Dec 2026 (two more own-register sentences per unit). Keep it empty: a new unit without a
+ * pretest fails the test.
  */
-const KNOWN_GAPS: string[] = [
-  'es.gram.ES003',
-  'es.gram.ES005',
-  'es.gram.ES006',
-  'es.gram.ES009',
-  'es.gram.ES019',
-  'es.gram.ES020',
-  'es.gram.ES021',
-  'es.gram.ES031',
-  'es.gram.ES093',
-  'es.gram.ES133',
-  'es.gram.ES149',
-];
+const KNOWN_GAPS: string[] = [];
 
 /** Units with first-encounter steps where some entry context leaves no other context for the pretest. */
 function withoutPretest(): string[] {
@@ -53,5 +41,27 @@ describe('§26.1 every plannable grammar/chunk unit gets a guess-first pretest (
   it('has a second eligible practice sentence for whichever context the entry task takes', () => {
     expect(units.some((r) => firstEncounterEnabled(seedUnitOf(r)))).toBe(true);
     expect(withoutPretest().sort()).toEqual([...KNOWN_GAPS].sort());
+  });
+  it('the units filled from s1-refill-03.json (owner decision 7 Dec 2026) each have two more own-register sentences', () => {
+    const filled = [
+    'es.gram.ES003',
+    'es.gram.ES005',
+    'es.gram.ES006',
+    'es.gram.ES009',
+    'es.gram.ES019',
+    'es.gram.ES020',
+    'es.gram.ES021',
+    'es.gram.ES031',
+    'es.gram.ES093',
+    'es.gram.ES133',
+    'es.gram.ES149',
+    ];
+    const missing = withoutPretest();
+    for (const id of filled) {
+      const reg = units.find((r) => r.id === id)?.register ?? 'neutral';
+      const practice = contexts.filter((c) => c.unitIds.includes(id) && !c.heldOut && (c.register ?? 'neutral') === reg);
+      expect(practice.length).toBeGreaterThanOrEqual(3);
+      expect(missing).not.toContain(id);
+    }
   });
 });
