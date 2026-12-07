@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney } from '@lw/core';
-import type { PackGlossary, PackHook, PackPdText, PackScript, PackThemes, PreToken } from '@lw/core';
+import type { PackGlossary, PackHook, PackPdText, PackScript, PackThemes, PackCorner, PreToken } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
@@ -46,6 +46,8 @@ export const pack: LanguagePack = {
   // §3.17c memory hooks, session themes and media-corner tips (ADR-0053 Proposed): AI-drafted, own words, on demand
   hooks: { load: async () => (await import('../content/hooks/hooks.json')).default as PackHook[] },
   themes: { load: async () => (await import('../content/hooks/themes.json')).default as PackThemes },
+  // ADR-0058 (Proposed) Library corner (LANGUAGE_PACK_SPEC §3.17e): own-words timeless easy articles and curated media cards with one link each, on demand
+  corner: { sentenceSeparator: '', load: async () => (await import('../content/corner/corner.json')).default as PackCorner },
   // LANGUAGE_PACK_SPEC §3.1: build-time tokens of the reader texts (fugashi + UniDic: word, lemma, reading), on demand
   tokens: { load: async () => (await import('../content/lookup/tokens.json')).default as unknown as Record<string, PreToken[]> },
 };

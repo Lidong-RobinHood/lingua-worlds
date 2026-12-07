@@ -171,8 +171,11 @@ test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; 
     await pickMinutes(page, mins[Math.floor(k / 3) % 3]!);
     await switchLang(page, k % 2 ? 'fr' : 'ja');
     const card = page.getByTestId('plan-card');
-    await expect(card).toContainText(NATIVE[k % 2 ? 'fr' : 'ja']!);
-    await expect(card).not.toContainText(NATIVE.es!);
+    // the Journal names the place in the language of today's plan; the trial language never shows up
+    await expect(page.getByTestId('journal').locator('h1 [lang]')).toHaveAttribute('lang', new RegExp(`^${k % 2 ? 'fr' : 'ja'}`));
+    await expect(card.getByTestId('ticket-ride')).toContainText(/step|Nothing/);
+    await expect(card.locator('[lang^="es"]')).toHaveCount(0);
+    await expect(page.getByTestId('journal')).not.toContainText(NATIVE.es!);
   }
   await switchLang(page, 'ja');
   await tab(page, 'Me');

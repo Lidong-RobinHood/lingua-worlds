@@ -3,7 +3,7 @@
 // still advance in real time.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, dump, onboard, pickPlace, runSession, startSession } from './helpers';
+import { closeStamp, dump, onboard, pickMinutes, pickPlace, runSession, startSession } from './helpers';
 
 const LANG = 'es';
 type Ev = { kind: string; rating?: number; evidenceWeight: number; mode: string; pickerContext?: string; sessionId?: string; ts: number };
@@ -17,7 +17,8 @@ async function seedCards(page: Page) {
 }
 async function startEpisode(page: Page, ctx: string, minutes: number) {
   await pickPlace(page, ctx);
-  await startSession(page, minutes);
+  await pickMinutes(page, minutes);
+  await page.getByTestId('start').click();
   await page.getByTestId('commute-start').click();
   await page.getByTestId('commute-chapter').waitFor();
 }

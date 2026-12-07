@@ -13,6 +13,7 @@ export const readerEn = {
   'reader.source.scene': 'Scene',
   'reader.source.context': 'Example sentence',
   'reader.source.retelling': 'Story',
+  'reader.source.corner': 'Corner article',
   'reader.stories': 'Well-known stories',
   'reader.retellingOf': 'Retelling inspired by “{work}”',
   'reader.retellingOfBy': 'Retelling inspired by “{work}” by {author}',
@@ -122,5 +123,10 @@ export const readerEn = {
   'shadow.intro': 'Listen, then say it along with the model or right after it. Compare yourself with the model. Your recording stays on this device and is not kept.',
   'shadow.model': 'Model',
   'shadow.slow': 'Slow',
+  'corner.kiosk.title': 'From the corner',
+  'corner.kiosk.article': 'Easy read',
+  'corner.kiosk.media': 'Watch tip',
+  'corner.kiosk.read': 'Read it',
+  'corner.kiosk.more': 'More in the corner',
 } as const;
 export type ReaderKey = keyof typeof readerEn;

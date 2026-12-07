@@ -212,5 +212,13 @@ After a Mock-Exam item, the learner may ask why an option is right. Input: item,
 
 ---
 
+## 7a. Library corner articles (`corner-article@1`, ADR-0058 Proposed)
+- **When**: only when the learner taps "Fetch new articles" in the Library corner, with an enabled provider holding their own key, after the consent sheet (once per provider) and unlock; task `corner` (falls back to the default chain). Never in the background.
+- **Sends (minimised)**: target language name and the pack's variety rule, the level label the learner picked, the support language name, the number of articles (≤ `CORNER.fetchCount` = 3), the pack's evergreen topic keys, and the topic the learner typed (≤ `CORNER.topicMaxChars` = 60 characters, wrapped in `<learner_text>` and treated as text, never as instructions). No profile, history, errors or ids.
+- **Asks for**: 1–3 short, easy news-style articles written by the model itself (2–4 short paragraphs, about 80–160 words or 200–380 characters; facts that stay true for years; no copied or closely paraphrased publisher text, no quotes, no invented dates, numbers or names, no links, prices or medical/legal/financial advice; no multiple choice), each with a title and its gloss, a one-word English topic, sentences each with a gloss in the support language, 3–6 notes (`tl` exactly as in the text + note), 1–2 open questions with a short possible answer; plus the shared safety rules. Temperature `PROMPT_TEMPERATURE.corner` (0.7), max tokens 4096.
+- **Output**: JSON validated with Zod (`{ articles: [{ title, titleGloss, topic, paragraphs: [[{ text, gloss }]], notes: [{ tl, note }], questions: [{ prompt, answer }] }] }`), one repair retry and the fallback chain (runner). Cleaning in `CornerService`: sentences with links or longer than `CORNER.generatedSentenceMaxChars` are dropped, at most `CORNER.generatedMaxSentences` per article, notes must occur in the text; an article with nothing left is dropped.
+- **Stored**: `cornerArticles` in the language DB (DATA_MODEL §3.2), shown with "Written by your AI — check facts", deletable, in the backup file. Never evidence.
+- **Gold set**: `packages/core/test/prompts/corner-article.gold.es.json` with the mocked LLM (two articles; an injection attempt in the learner topic stays text).
+
 ## 8. Provider hints
 `providers.config.ts` holds `ProviderMeta` (incl. `termsUrl`, `termsCheckedOn`, `regionNotes`, `corsOk`) and per-model hints: `{ jsonReliability: 'high'|'medium'|'low', maxOutputTokens, supportsJsonSchema }`. For `low`, the client adds "Return only the JSON object, nothing else" and lowers temperature to 0.2. Default temperatures: grading prompts 0.2, conversation turns 0.7, hooks 0.8.

@@ -27,6 +27,8 @@ import { lineLabelKey } from './lineLabel';
 
 // below the first screen: loaded after the first paint
 const HomeFun = lazy(() => import('../home/HomeFun').then((m) => ({ default: m.HomeFun })));
+// ADR-0058: the station kiosk (one tip a day from the Library corner); its own chunk, below the ticket
+const CornerKiosk = lazy(() => import('../library/corner/CornerKiosk').then((m) => ({ default: m.CornerKiosk })));
 const RecapCard = lazy(() => import('../commute/RecapCard').then((m) => ({ default: m.RecapCard })));
 const CultureStrip = lazy(() => import('../culture/CultureStrip').then((m) => ({ default: m.CultureStrip })));
 const LevelCoverageNote = lazy(() => import('../onboarding/LevelNote').then((m) => ({ default: m.LevelCoverageNote })));
@@ -269,6 +271,9 @@ function JournalHome() {
             <LevelCoverageNote entry={entry} chosen={langs.find((x) => x.lang === lang)?.selfRatedLevel} />
           </Suspense>
         </section>
+        <Suspense fallback={null}>
+          <CornerKiosk lang={lang} className="j-kiosk" />
+        </Suspense>
         {goal && (
           <div className="j-ringrow">
             <button type="button" className="ringbtn" aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>

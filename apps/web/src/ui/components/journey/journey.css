@@ -194,3 +194,9 @@
 @keyframes j-drift-near { from { transform: translateX(2.4%); } to { transform: translateX(-2.4%); } }
 @keyframes j-stamp-in { from { transform: rotate(-20deg) scale(1.8); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
 @keyframes j-pulse { to { opacity: 0.35; } }
+
+/* ADR-0058 station kiosk on the Journal (the CornerKiosk card in the journey type): one tip, two lines, one button */
+.j-kiosk.corner-kiosk { gap: var(--s-1); padding: var(--s-3) var(--s-4); border-left-color: var(--c-primary); }
+.j-kiosk .corner-kiosk-eyebrow { font: 500 var(--j-t-label)/1.3 var(--j-font-label); letter-spacing: 0.1em; text-transform: uppercase; }
+.j-kiosk .corner-kiosk-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.j-kiosk .btn { margin-top: var(--s-2); min-height: 44px; }

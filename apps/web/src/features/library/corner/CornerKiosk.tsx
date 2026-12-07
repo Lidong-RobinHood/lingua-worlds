@@ -1,0 +1,82 @@
+// ADR-0058 (Proposed) CornerKiosk: one tip of the day from the pack's Library corner, for the Night-train home.
+// Exported, not mounted anywhere yet (the shell decides where it goes). Generic: everything comes from the pack.
+import './corner-kiosk.css';
+import { useEffect, useState } from 'react';
+import { kioskPick, pickText, type KioskPick } from '@lw/core';
+import { useI18n } from '../../../state/i18n';
+import { useProfile } from '../../../state/profile';
+import { useNav } from '../../../state/router';
+import { useServices } from '../../../state/services';
+import { cornerPath, learnerLevelIndex, loadCorner } from './cornerData';
+
+export interface CornerKioskProps {
+  /** The pack language (manifest `lang`) whose corner to show. */
+  lang: string;
+  /** Local day key `YYYY-MM-DD` to pick for; default: today from the app Clock (the same tip all day). */
+  dayKey?: string;
+  /** Index of the learner's level in the pack's levels; default: from their self-rated level, if it is a pack level.
+   * Items more than one level away are skipped (unless that leaves nothing). */
+  learnerLevel?: number;
+  /** Extra class on the card, for the host's layout. */
+  className?: string;
+}
+
+/**
+ * One easy article or one media card a day, picked deterministically from the day key (articles and media alternate),
+ * with one button into the corner: "Read it" opens the article, "More in the corner" opens the card's tab. Renders
+ * nothing while loading, when the pack has no corner, or when its data fails to load. No network: it never opens an
+ * external link itself (only the corner's "Open" button does, on a tap).
+ */
+export function CornerKiosk({ lang, dayKey, learnerLevel, className }: CornerKioskProps) {
+  const s = useServices();
+  const { t, lang: uiLang } = useI18n();
+  const { profile, langs } = useProfile();
+  const nav = useNav();
+  const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
+  const [pick, setPick] = useState<KioskPick | undefined>();
+  const day = dayKey ?? s.clock.localDayKey(s.clock.now());
+  const levels = entry?.pack.manifest.levels ?? [];
+  const level = learnerLevel ?? learnerLevelIndex(levels, langs.find((l) => l.lang === lang)?.selfRatedLevel);
+
+  useEffect(() => {
+    let live = true;
+    setPick(undefined);
+    void loadCorner(entry)?.then(
+      (c) => live && setPick(kioskPick(c, day, { levels, ...(level !== undefined ? { learnerLevel: level } : {}) })),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [entry, day, level]); // levels follow entry
+
+  if (!entry || !pick) return null;
+  const tl = entry.pack.manifest.bcp47;
+  const show = (x: string) => entry.pack.text.typography.display(x);
+  const order = [uiLang, ...(profile?.supportLangs ?? [])];
+  const isArticle = pick.kind === 'article';
+  const title = isArticle ? pick.article.title.text : pick.card.title.original;
+  const sub = isArticle ? pickText(pick.article.title.gloss, order) : pickText(pick.card.description, order);
+  const lvl = isArticle ? pick.article.level : pick.card.level;
+  const tab = isArticle ? 'news' : pick.card.kind === 'series' ? 'film' : pick.card.kind;
+  const go = () => nav.go(isArticle ? cornerPath.article(lang, pick.article.id) : cornerPath.home(lang, `?tab=${tab}&card=${encodeURIComponent(pick.card.id)}`));
+
+  return (
+    <section className={`card corner-kiosk${className ? ` ${className}` : ''}`} aria-label={t('corner.kiosk.title')} data-testid="corner-kiosk" data-kind={pick.kind}>
+      <p className="corner-kiosk-eyebrow small">
+        <span aria-hidden="true">{isArticle ? '✎' : '▶'}</span> {t('corner.kiosk.title')} · {t(isArticle ? 'corner.kiosk.article' : 'corner.kiosk.media')} · {lvl}
+      </p>
+      <p className="corner-kiosk-title tl" lang={tl}>
+        {show(title)}
+      </p>
+      {sub && (
+        <p className="corner-kiosk-sub small muted" lang={sub.lang}>
+          {sub.text}
+        </p>
+      )}
+      <button type="button" className="btn" onClick={go} data-testid="corner-kiosk-go">
+        {t(isArticle ? 'corner.kiosk.read' : 'corner.kiosk.more')}
+      </button>
+    </section>
+  );
+}

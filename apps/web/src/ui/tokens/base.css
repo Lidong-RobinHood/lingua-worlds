@@ -104,6 +104,8 @@ button, .btn, .pill, .tab, [role='button'] { -webkit-tap-highlight-color: transp
 /* highlighted word: the AA-checked accent pair (--c-on-accent on --c-accent ≥ 4.5 in every world, light and dark); the
    old 45 % tint left dark-mode text at 3.8–4.1 */
 .mark { background: var(--c-accent); color: var(--c-on-accent); border-radius: var(--r-sm); padding: 0 2px; }
+/* a reading above a highlighted word sits outside the highlight, on the page colour */
+.mark rt { color: var(--c-text); }
 .ok { color: var(--c-ok); }
 .retry { color: var(--c-retry); }
 input[type='text'], input[type='search'], textarea, select { width: 100%; min-height: 52px; padding: var(--s-2) var(--s-4); border-radius: var(--r-btn); border: var(--bw-chunky) solid var(--c-line);

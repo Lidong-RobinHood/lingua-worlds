@@ -92,6 +92,26 @@ test('ES: the lesson inside the window frame is axe-clean in day and night (scen
   await bothModes(page, 'es-lesson-feedback');
 });
 
+// ADR-0058: the station kiosk — one tip a day from the Library corner, below the ticket; its one button opens the
+// corner (an article or the card's tab). It never pushes the start off the first screen and makes no request.
+test('ES: the station kiosk on the Journal shows one corner tip and opens the Library corner', async ({ page }) => {
+  const foreign = trackForeignRequests(page);
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  const kiosk = page.getByTestId('corner-kiosk');
+  await kiosk.scrollIntoViewIfNeeded();
+  await expect(kiosk).toHaveCount(1);
+  await expect(kiosk.locator('.corner-kiosk-title')).toHaveAttribute('lang', /^es/);
+  const ticket = (await page.getByTestId('start').boundingBox())!;
+  const box = (await kiosk.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(ticket.y + ticket.height);
+  await bothModes(page);
+  const kind = await kiosk.getAttribute('data-kind');
+  await page.getByTestId('corner-kiosk-go').click();
+  await expect(page).toHaveURL(kind === 'article' ? /#\/library\/es\/corner\/article\// : /#\/library\/es\/corner\?tab=/);
+  await page.getByTestId(kind === 'article' ? 'reader-title' : 'corner').waitFor();
+  expect(foreign).toEqual([]);
+});
+
 test('ES proof: Journal home → board → mixed session → stamp moment → passport and journal page; voice note opt-in; nothing leaves the device', async ({ page, browserName }) => {
   test.setTimeout(240_000);
   const foreign = trackForeignRequests(page);
@@ -288,6 +308,9 @@ test('a session started from the Trip tab wears the frame and ends on the stamp 
 
 // ADR-0056 phase 3: no flash of other colours — the blocking pre-paint script puts the last journey palette on the
 // page before any app code runs (here the app's scripts are held back, so only that script has run).
+test.describe('before first paint', () => {
+// without the service worker, so that holding back the app's scripts really holds them back (a worker would serve them)
+test.use({ serviceWorkers: 'block' });
 test('the journey palette is painted before the app starts (light and dark)', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await openJourney(page);
@@ -315,4 +338,5 @@ test('the journey palette is painted before the app starts (light and dark)', as
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe(rgb(bg));
     await expect(page.getByTestId('journal')).toHaveCount(0);
   }
+});
 });

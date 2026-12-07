@@ -75,3 +75,6 @@ Owner decision: "finish phase 3 and flip the default so I see the Night-train ap
 - **P6. "Not quite" is amber in every pack** (the retry colour), no longer the pack's accent, which is a dark red in French (golden rule 11).
 - **P7. The pack worlds of ADR-0048 stay in the code for now**: a pack's world still provides its reading typeface, mascot and album; its colour themes are overridden by the journey palettes and could be removed in a later clean-up.
 - **P8. The Journey shell and the Journal are their own chunks, fetched right at start** (not after the profile has loaded), so the first download stays inside the 150 KB budget.
+
+## Addendum (7 Dec 2026): the station kiosk on the Journal
+Decided by the owner (7 Dec 2026): the Journal shows the Library corner's tip of the day (ADR-0058 `CornerKiosk`) as a small "station kiosk" card below the ticket and its start button — one tip per day, one button into Library → Corner. It is its own lazy chunk (nothing added to the first download), wears the journey label type and the pack's one accent, clamps the description to two lines, and never moves the start button off the first screen. A pack without a corner shows no kiosk.
