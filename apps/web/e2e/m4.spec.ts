@@ -97,7 +97,7 @@ test('M4 ES 30-minute deep session at a desk, sound off: why-lines on Home, §11
   test.setTimeout(240_000);
   await page.clock.install();
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await pickPlace(page, 'desk', '🔇 Sound off');
+  await pickPlace(page, 'desk', 'Sound off');
   await page.getByRole('group', { name: 'How much time do you have?' }).getByRole('button', { name: '30 min', exact: true }).click();
   await expect(page.getByTestId('home-deep')).toContainText('Deep session');
   await axe(page);

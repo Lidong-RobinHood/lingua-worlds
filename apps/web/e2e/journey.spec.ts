@@ -6,7 +6,7 @@
 // Screenshots for docs/screenshots/journey: SHOTS=1 E2E_PORT=4190 pnpm exec playwright test journey --project=chromium
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, runSession, trackForeignRequests } from './helpers';
+import { dump, onboard, pickMinutes, runSession, trackForeignRequests } from './helpers';
 
 const SHOTS = !!process.env.SHOTS;
 /** Whole-page picture with the tab bar at the bottom: the viewport grows to the page for the shot. */
@@ -86,6 +86,13 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Next stop');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(P.city);
   await expect(page.getByTestId('window-view')).toBeVisible();
+  // the first screen of a phone holds the whole start: the Board button ends above the tab bar (no scrolling)
+  await page.getByTestId('ticket-ride').getByText(/step/).waitFor();
+  const cta = (await page.getByTestId('start').boundingBox())!;
+  const tabs = (await page.getByTestId('tabbar').boundingBox())!;
+  expect(cta.y + cta.height).toBeLessThanOrEqual(tabs.y);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expect(page.getByTestId('guide')).toContainText(P.guide);
   await expect(page.getByTestId('guide-line')).toHaveAttribute('lang', /^es/);
   await page.getByRole('button', { name: 'Show translation' }).click();
@@ -93,6 +100,9 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(page.getByTestId('ticket')).toContainText('Madrid');
   await expect(page.getByTestId('ticket-ride')).toContainText(/steps? · about \d+ min/);
   await expect(page.getByTestId('start')).toHaveCount(1);
+  // the time choice and the place/sound choice are two chips on the ticket (each opens a small sheet)
+  await expect(page.getByTestId('ticket').getByTestId('time-chip')).toHaveText('5 min');
+  await expect(page.getByTestId('ticket').getByTestId('place-chip')).toContainText('Sound on');
   await expect(page.getByTestId('goal-ring')).toBeVisible();
   await expect(page.getByTestId('passport-empty')).toBeVisible();
   // no guilt UI, no points
@@ -106,7 +116,7 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 
   // a short day is a short ride: 2 minutes, the same engine session
-  await page.getByRole('group', { name: 'Time' }).getByRole('button', { name: '2 min', exact: true }).click();
+  await pickMinutes(page, 2);
   await page.getByTestId('start').click();
   await expect(page).toHaveURL(/place=es\.place\.valencia-mercado/);
   await expect(page.getByTestId('tabbar')).toHaveCount(0);
@@ -214,7 +224,7 @@ for (const lang of ['ja', 'fr'] as const) {
     });
     if (!SHOTS) return;
     // screenshots only: the stamp moment in this pack's colours
-    await page.getByRole('group', { name: 'Time' }).getByRole('button', { name: '2 min', exact: true }).click();
+    await pickMinutes(page, 2);
     await page.getByTestId('start').click();
     await runSession(page, lang);
     await page.getByTestId('stamp-moment').waitFor();

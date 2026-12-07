@@ -111,6 +111,18 @@ export async function pickPlace(page: Page, place: string, sound?: string): Prom
   await sheet.waitFor({ state: 'detached' });
 }
 
+/** Journal home (ADR-0056): the time choice is a ticket chip that opens a small sheet. */
+export async function pickMinutes(page: Page, minutes: number): Promise<void> {
+  const chip = page.getByTestId('time-chip');
+  await chip.waitFor();
+  if (((await chip.textContent()) ?? '').trim() === `${minutes} min`) return;
+  await chip.click();
+  const sheet = page.getByTestId('time-sheet');
+  await sheet.getByRole('button', { name: `${minutes} min`, exact: true }).click();
+  await sheet.getByRole('button', { name: 'Done', exact: true }).click();
+  await sheet.waitFor({ state: 'detached' });
+}
+
 /** Today: "More for you" reveals quests, calendar, culture, story, exam practice and collectibles. */
 export async function openMore(page: Page): Promise<void> {
   const t = page.getByTestId('home-more-toggle');

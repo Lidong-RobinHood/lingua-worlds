@@ -192,7 +192,7 @@ test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; 
 
 test('E17: sound off → 2 min transit-screen starts with TL text (text-fallback); a second session the same day has an opener ≤ 5 s', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
-  await pickPlace(page, 'transit', '🔇 Sound off');
+  await pickPlace(page, 'transit', 'Sound off');
   await page.getByRole('button', { name: '2 min', exact: true }).click();
   await page.getByRole('button', { name: /Start/ }).click();
   const opener = page.getByTestId('floor-opener');
@@ -201,7 +201,7 @@ test('E17: sound off → 2 min transit-screen starts with TL text (text-fallback
   await expect(opener.locator('[lang="ja-JP"]').first()).toBeVisible();
   await runSession(page, 'ja');
   await page.getByRole('button', { name: 'Done' }).click();
-  await pickPlace(page, 'transit', '🔈 Sound on');
+  await pickPlace(page, 'transit', 'Sound on');
   await page.getByRole('button', { name: /Start/ }).click();
   await opener.waitFor();
   expect(Number(await opener.getAttribute('data-seconds'))).toBeLessThanOrEqual(5);
@@ -218,7 +218,7 @@ test('E20: ja + fr seed only, sound on and off, 2/5 min → complete floor repor
   for (const [lang, minutes, sound] of combos) {
     await pickLang(page, lang);
     await page.getByRole('button', { name: minutes, exact: true }).click();
-    await pickPlace(page, 'home', sound === 'off' ? '🔇 Sound off' : '🔈 Sound on');
+    await pickPlace(page, 'home', sound === 'off' ? 'Sound off' : 'Sound on');
     await page.getByRole('button', { name: /Start/ }).click();
     let floorScreens = 0;
     const r = await runSession(page, lang, {
