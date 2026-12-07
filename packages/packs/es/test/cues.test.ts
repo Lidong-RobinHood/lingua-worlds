@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { taskCueFor, type ContentContextRow, type PackTaskCues } from '@lw/core';
+import { typography } from '../src/capabilities/text';
 
 const read = <T>(f: string): T => JSON.parse(readFileSync(new URL(`../content/seed/${f}`, import.meta.url), 'utf8')) as T;
 const contexts = read<ContentContextRow[]>('contexts.json');
@@ -19,6 +20,13 @@ const cores = (p: string) => p.split(/\s*[/／]\s*/).map((x) => x.replace(/[（(
 const withCue = contexts.filter((c) => cues.items[c.unitIds[0]!]?.p);
 
 describe('task cues name the form the answer uses (es)', () => {
+  it('a pattern keeps its own hyphens on screen ("-ción" is a suffix, not a dialogue dash; learner check S3)', () => {
+    const changed = Object.entries(cues.items)
+      .filter(([, c]) => c.p && /^\s*-\p{Ll}/u.test(c.p) && typography.display(c.p).startsWith('—'))
+      .map(([id, c]) => `${id}: ${c.p}`);
+    expect(changed).toEqual([]);
+  });
+
   it('a declared form found in the answer is the one the tip names', () => {
     const wrong: string[] = [];
     for (const c of withCue) {

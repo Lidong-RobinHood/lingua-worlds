@@ -19,6 +19,7 @@ export function esTypo(text: string): string {
     .replace(/([¿¡])\s+/g, '$1')
     .replace(/\s+([?!])/g, '$1')
     .replace(/"([^"]*)"/g, '«$1»')
-    .replace(/^\s*-\s*/gm, '—');
+    // dialogue dash: "- " or a hyphen before a capital, ¿ ¡ or a quote — never a suffix such as "-ción" (learner check S3)
+    .replace(/^\s*-(?:\s+|(?=[\p{Lu}¿¡«"]))/gmu, '—');
 }
 export const typography = { display: esTypo };
