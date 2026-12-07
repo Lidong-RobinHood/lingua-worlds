@@ -18,7 +18,7 @@ import { HookNotes, MediaCorner, ThemeNote, loadThemes } from '../memory/Hooks';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
-import { countAnswer, emptyStats } from './sessionStats';
+import { countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
 import { mascotMood, nextMoodState, startMood } from './mascotMood';
 import { MascotSlot } from '../../ui/components/Mascot';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
@@ -273,7 +273,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         const re: PlanItem = { kind: 'review', id: reaskId(r.reask.task.unitId, r.reask.task.facet), step: r.reask, production: r.reask.task.checkWith === 'pack', seconds: 0 };
         setItems((xs) => queueReask<DeepItem>(xs, i, reaskOffset(s.rng), re));
       }
-      setStats((x) => countAnswer(x, { format: format === 'pieces' && step.pieces ? 'pieces' : 'typed', isNew: !!step.intro }));
+      setStats((x) => countAnswer(x, { format: format === 'pieces' && step.pieces ? 'pieces' : 'typed', isNew: !!step.intro, correct: r.check.correct }));
       if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
       setPhase('feedback');
     } finally {
@@ -319,7 +319,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       const r = await s.runner.submit({ step: { task }, pack, profileId: profile.id, sessionId: sessionId.current, profile: pl.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: 0, mode: pl.accentStrictness, cleanRun: true });
       mood.current = nextMoodState(mood.current, r.check.correct);
       setClean({ idx: clean.idx, results: [...clean.results, r] });
-      setStats((x) => ({ ...x, retrievals: x.retrievals + 1 }));
+      setStats((x) => countAnswer(x, { format: 'typed', isNew: false, correct: r.check.correct }));
       if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
       setPhase('cleanfb');
     } finally {
@@ -349,13 +349,17 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (!step || !result || !pl) return;
     setResult(await s.runner.override({ step, result, pack, sessionId: sessionId.current, profile: pl.profile }));
     if (result.reask) setItems((xs) => xs.filter((x, k) => k <= i || stepOf(x) !== result.reask));
+    // a typed miss now counts as recalled (a pieces build never does, ADR-0047)
+    if (result.event.taskFormat !== 'pieces') setStats(countOverride);
     setOverridden(true);
   }
 
-  const progress = items.length ? t('session.progress', { i: Math.min(i + 1, items.length), n: items.length }) : '';
+  // UI_SPEC §3.3: progress over the planned items, so a re-ask never grows the total or moves the bar back
+  const prog = progressOf(items, i);
+  const progress = prog.total ? t('session.progress', { i: prog.at, n: prog.total }) : '';
   const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
 
-  const shell = { i, n: items.length, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
+  const shell = { i: prog.done, n: prog.total, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>
@@ -376,7 +380,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <SessionFinish
         sessionId={sessionId.current}
         startedAt={startedAt.current}
-        retrievals={stats.retrievals}
+        recalled={stats.recalled}
         fresh={stats.fresh}
         pieces={stats.pieces}
         onMore={oneMore}
@@ -387,7 +391,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (shellId !== 'journey' || !place) return classic;
     return (
       <Suspense fallback={<Skeleton label={t('common.loading')} />}>
-        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.retrievals} fresh={stats.fresh} onMore={oneMore} onDone={onDone} fallback={classic} />
+        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} onMore={oneMore} onDone={onDone} fallback={classic} />
       </Suspense>
     );
   }

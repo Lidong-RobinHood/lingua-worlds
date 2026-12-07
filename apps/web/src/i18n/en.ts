@@ -179,7 +179,7 @@ export const en = {
   'media.corner': 'Media corner',
   'session.empty': 'Nothing to practise in this language right now.',
   'session.endTitle': 'Nice work',
-  'session.endSummary': '{r} retrievals, {n} new',
+  'session.endSummary': '{r} recalled, {n} new',
   'session.oneMore': 'One more mini-round?',
 
   'settings.title': 'Settings',

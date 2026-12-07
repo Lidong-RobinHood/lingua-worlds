@@ -22,6 +22,10 @@ async function speakOnce(page: Page, scope: ReturnType<Page['getByTestId']>) {
   await box.getByRole('button', { name: /Stop/ }).click();
   const self = box.getByTestId('speak-self');
   await expect(self).toBeVisible();
+  // learner check 7 Dec 2026: the self-check is scrolled above the sticky Continue; one "Play the model" only
+  await expect(self.getByRole('button', { name: /Sounded like it/ })).toBeInViewport({ ratio: 1 });
+  await expect(self.getByRole('button', { name: /Try again/ })).toBeInViewport({ ratio: 1 });
+  await expect(scope.getByRole('button', { name: /Play the model/ })).toHaveCount(1);
   await self.getByRole('button', { name: /Play my recording/ }).click();
   await expect(self.getByRole('button', { name: /Play the model/ })).toBeVisible();
   await self.getByRole('button', { name: /Sounded like it/ }).click();

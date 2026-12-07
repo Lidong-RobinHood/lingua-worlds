@@ -39,13 +39,6 @@ export function SpeakSheet({ lang, line, display, normalise, onClose }: Common &
       <p className="tl" lang={lang} data-testid="speak-line">
         {display(line.text)}
       </p>
-      {line.playModel && (
-        <div className="row">
-          <button type="button" className="btn" onClick={line.playModel}>
-            ▶ {t('speak.playModel')}
-          </button>
-        </div>
-      )}
       <SpeakBox mode="practise" lang={lang} expected={line.text} normalise={normalise} {...(line.playModel ? { playModel: line.playModel } : {})} />
     </Sheet>
   );

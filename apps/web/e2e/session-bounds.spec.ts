@@ -22,6 +22,13 @@ for (const [lang, level, minutes] of [['ja', 'Just starting', '2 min'], ['es', '
     // each practised item is asked once and re-asked at most once
     expect(r.reasks).toBeLessThanOrEqual(r.items - r.reasks);
     expect(r.items + r.pretests).toBeLessThanOrEqual(2 * n);
+    // UI_SPEC §3.3: the total stays the planned count and the bar never steps back after a miss
+    for (const [k, b] of r.bar.entries()) {
+      expect(b.max).toBe(n);
+      if (k > 0) expect(b.now).toBeGreaterThanOrEqual(r.bar[k - 1]!.now);
+    }
+    // the finish screen counts checked-correct recalls only: every answer was wrong
+    await expect(page.locator('.finish-stats .stat').nth(1)).toContainText(/^0/);
     // a 15-minute lesson has room for re-asks 3–5 items later; each one offered "I don't know"
     if (minutes === '15 min') expect(r.reasks).toBeGreaterThan(0);
   });

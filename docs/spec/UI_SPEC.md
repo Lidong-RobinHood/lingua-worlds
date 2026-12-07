@@ -117,7 +117,7 @@ Replaces Today when the Journey shell is on and the current pack declares `journ
 **Addendum 2 (4 Dec 2026).** The top bar of every tab holds the one language switcher (mascot avatar + native name → sheet with the study languages, a "Just trying" list for trial packs, "Add a language", "Manage languages"), an "Offline" badge only while offline, and the tab's actions. Below it a scene header: the world's sky and pattern, the title, one target-language line from the mascot. Today shows the current language only (no chips, no trial section). A lesson ended early the same day turns the primary button into **Continue** ("You stopped after 3 of 12") with a quiet "Start a new session instead". Changing the daily goal confirms with a toast.
 
 ### 3.3 Session runner and task renderers
-Layout: thin progress (`7 / 20`, no score), focus toggle, close. Blocks render through the **task renderer registry** (`TaskDef.renderer` → React component). Every renderer receives `{ item, pack, onEvidence }` and never computes ratings (core does).
+Layout: thin progress (`7 / 20`, no score; counted over the planned items, so a re-ask added after a miss never grows the total or moves the bar back), focus toggle, close. The session end's "recalled" number counts checked-correct typed answers only (an "I was right" override counts; misses and word-pieces builds never do). Blocks render through the **task renderer registry** (`TaskDef.renderer` → React component). Every renderer receives `{ item, pack, onEvidence }` and never computes ratings (core does).
 
 **Recall card (typed/spoken)**
 ```

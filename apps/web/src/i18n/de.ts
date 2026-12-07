@@ -180,7 +180,7 @@ export const de: Record<MessageKey, string> = {
   'media.corner': 'Medien-Ecke',
   'session.empty': 'In dieser Sprache gibt es gerade nichts zu üben.',
   'session.endTitle': 'Gut gemacht',
-  'session.endSummary': '{r} Abrufe, {n} neu',
+  'session.endSummary': '{r} abgerufen, {n} neu',
   'session.oneMore': 'Noch eine Mini-Runde?',
 
   'settings.title': 'Einstellungen',

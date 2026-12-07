@@ -180,7 +180,7 @@ export const zh: Record<MessageKey, string> = {
   'media.corner': '影音角',
   'session.empty': '这门语言现在没有要练习的内容。',
   'session.endTitle': '做得好',
-  'session.endSummary': '{r} 次回忆，{n} 个新内容',
+  'session.endSummary': '回想出 {r} 个，{n} 个新内容',
   'session.oneMore': '再来一小轮？',
 
   'settings.title': '设置',

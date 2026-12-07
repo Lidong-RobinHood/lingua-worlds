@@ -158,7 +158,7 @@ export async function correctAnswer(page: Page, lang: string, testId = 'recall')
 }
 
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void>; /** every recall answered wrongly and sure (the re-ask bound, ALGORITHMS §9.4) */ allWrong?: boolean } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; reactions: string[]; finished: boolean; reasks: number }> {
+export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void>; /** every recall answered wrongly and sure (the re-ask bound, ALGORITHMS §9.4) */ allWrong?: boolean } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; reactions: string[]; finished: boolean; reasks: number; bar: { now: number; max: number }[] }> {
   const floor: string[] = [];
   /** mascot reaction class shown in each recall feedback panel (ADR-0048 addendum) */
   const reactions: string[] = [];
@@ -169,6 +169,8 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
   let sawIntro = false;
   let finished = false;
   let reasks = 0;
+  /** the lesson progress bar at each recall card (UI_SPEC §3.3: never steps back) */
+  const bar: { now: number; max: number }[] = [];
   for (let guard = 0; guard < 160; guard++) {
     if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) {
       finished = true;
@@ -279,6 +281,8 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     const recall = page.getByTestId('recall');
     if (await recall.isVisible()) {
       if (opts.allWrong) {
+        const pb = page.getByTestId('lesson-progress');
+        bar.push({ now: Number(await pb.getAttribute('aria-valuenow')), max: Number(await pb.getAttribute('aria-valuemax')) });
         // the re-ask keeps "I don't know"; the first ask answers "zzz" sure (a misconception → one re-ask)
         const dontKnow = recall.getByRole('button', { name: "I don't know" });
         if (await dontKnow.isVisible()) {
@@ -319,7 +323,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro, floor, pretests, notices, introExamples, reactions, finished, reasks };
+  return { items, sawIntro, floor, pretests, notices, introExamples, reactions, finished, reasks, bar };
 }
 
 /** Leaves a running lesson the way a learner does (PRODUCT_REVIEW §7): X, then "End for now" in the close sheet.
