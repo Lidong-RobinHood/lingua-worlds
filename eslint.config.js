@@ -16,7 +16,7 @@ const DETERMINISM = [
 ];
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', 'spike/**', '.claude/**', 'docs/**', '**/coverage/**', '**/playwright-report/**', '**/test-results/**', 'tools/content-pipeline/py/**'] },
+  { ignores: ['**/dist/**', '_site/**', 'packs-dist/**', '**/node_modules/**', 'spike/**', '.claude/**', 'docs/**', '**/coverage/**', '**/playwright-report/**', '**/test-results/**', 'tools/content-pipeline/py/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
