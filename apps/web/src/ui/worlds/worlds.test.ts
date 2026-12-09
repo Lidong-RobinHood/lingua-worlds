@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MASCOT_EVENTS, MASCOT_EXPRESSIONS, MASCOT_SLOTS } from '@lw/core';
+import { MASCOT_EXPRESSIONS, MASCOT_SLOTS } from '@lw/core';
 import type { LanguagePack } from '@lw/core';
 import * as es from '@lw/pack-es';
 import * as fr from '@lw/pack-fr';
@@ -30,7 +30,7 @@ describe.each(PACKS.map((p) => [p.manifest.id, p] as const))('world of pack %s',
     expect(existsSync(join(ROOT, `packages/packs/${pack.manifest.id}/src/world/themes`))).toBe(false);
     expect(existsSync(join(ROOT, w.culturalReviewNote))).toBe(true);
   });
-  it('mascot rig: all slots, 6 expressions, aria-hidden, ≤ 10 KB; ornaments ≤ 15 KB with the 7 symbols', async () => {
+  it('mascot rig: all slots, 6 expressions, aria-hidden, ≤ 10 KB', async () => {
     const art = await w.loadArt();
     for (const m of w.mascots) {
       const svg = art.mascots[m.id]!;
@@ -45,8 +45,6 @@ describe.each(PACKS.map((p) => [p.manifest.id, p] as const))('world of pack %s',
       }
       expect(svg).not.toMatch(/<script|<image|href="http/);
     }
-    expect(new TextEncoder().encode(art.ornaments).length).toBeLessThanOrEqual(15 * 1024);
-    for (const s of ['divider', 'corner', 'bullet', 'badge-frame', 'bubble-tail', 'pattern-a', 'pattern-b']) expect(art.ornaments).toContain(`id="orn-${s}"`);
   });
   it('progress metaphor: ≥ 12 collectibles with art, a TL phrase and a gloss in every support language', async () => {
     const art = await w.loadArt();
@@ -57,20 +55,11 @@ describe.each(PACKS.map((p) => [p.manifest.id, p] as const))('world of pack %s',
       expect(CATEGORIES).toContain(c.category);
       expect(c.phrase.trim()).not.toBe('');
       for (const l of pack.manifest.supportLanguages) expect(c.backText[l], `${c.id} ${l}`).toBeTruthy();
+      for (const l of pack.manifest.supportLanguages) expect(c.backText[l], `${c.id} ${l}`).not.toMatch(GUILT);
       expect(art.collectibles[c.id], c.id).toMatch(/^<svg[^>]*aria-hidden="true"/);
     }
     // every award category the engine can give has a design (ALGORITHMS §22)
     for (const k of CATEGORIES) expect(cs.some((c) => c.category === k), k).toBe(true);
     for (const l of UI_LANGS) expect(w.progressMetaphor.name[l]).toBeTruthy();
-  });
-  it('mascot copy for every event in every UI language, with no guilt words', () => {
-    for (const e of MASCOT_EVENTS) {
-      for (const l of UI_LANGS) {
-        const lines = w.copy[e][l] ?? [];
-        expect(lines.length, `${e} ${l}`).toBeGreaterThan(0);
-        for (const line of lines) expect(line, `${e} ${l}`).not.toMatch(GUILT);
-      }
-    }
-    for (const l of UI_LANGS) expect(w.name[l]).toBeTruthy();
   });
 });

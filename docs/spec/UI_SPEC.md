@@ -297,7 +297,7 @@ The pack colour themes of ADR-0014/ADR-0048 (`ja-sakura`, `fr-cafe`, `es-azulejo
 
 ### 4.4 Mascots, collectibles, originality
 - Mascot rig slots: `#body #head #eyes #mouth #brows #cheeks #prop-left #prop-right #accessory #fx #speech-anchor`; 6 expressions (neutral, happy, wow, oops-kind, thinking, sleepy); CSS classes `idle react-correct react-retry celebrate`; sizes 56 / 120 / 240 px; ≤ 10 KB; `aria-hidden`.
-- Mascot appears on Home, feedback toasts, session end, empty states; never inside the study card (unless "companion in cards" is on). Can be switched off ("text-only feedback").
+- Since ADR-0056 the mascot stands alone only on the welcome, empty states and About (no mascot lines; the ADR-0048 mascot copy was removed on 9 Dec 2026).
 - Collectibles carry a micro-lesson on the back (phrase/proverb in TL + support gloss).
 - Originality guard-rails (W7 §0.1): geometric primitives, no franchise resemblance, reverse-image check, `DESIGN_PROVENANCE.md` entry; AI imagery only for mood boards, then hand-redrawn SVG.
 
@@ -340,7 +340,7 @@ On language switch: mascot wave → `data-world` change after 120 ms → View Tr
 | `MascotSlot` | `expression, size` | reduced motion → static swap |
 | `Sheet`, `Toast`, `Stamp`, `ProgressBar`, `Segmented`, `Chip`, `Card`, `Button`, `EmptyState` | — | W7 §3.8 inventory |
 
-i18n: all UI strings in `apps/web/src/i18n/{en,de,zh}.json` (keys checked in CI); mascot copy comes from the pack per UI language.
+i18n: all UI strings in `apps/web/src/i18n/{en,de,zh}.json` (keys checked in CI).
 
 ---
 

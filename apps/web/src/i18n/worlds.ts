@@ -2,7 +2,6 @@
 // en/de/zh like reader.ts and ai.ts. Mascot lines are pack copy, not here. Copy rules (UI_SPEC §11): calm, no guilt.
 export const worldsEn = {
   'worlds.loaded': '{name} – world loaded',
-  'settings.appearance': 'Appearance',
   'appearance.world.neutral': 'Plain',
   'metaphor.count': '{n} of {total} collected',
   'metaphor.help': 'Pieces arrive for real milestones and stay for good. Tap one you have to read its back.',

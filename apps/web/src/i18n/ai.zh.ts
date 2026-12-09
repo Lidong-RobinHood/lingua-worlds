@@ -170,7 +170,6 @@ export const aiZh: Record<AiKey, string> = {
   'ptt.speak': '说话',
   'ptt.stop': '停止',
   'ptt.transcribing': '识别中…',
-  'ptt.help': '你的声音会发送给你的语音服务；发送前可以修改文本。',
   'ptt.failed': '这次语音识别没有成功。请改为输入。',
   'ptt.noMic': '这里没有可用的麦克风。请改为输入。',
 };

@@ -84,7 +84,6 @@ export const shellEn = {
   'lang.manage': 'Manage languages',
   'finish.minute': 'minute',
   'home.resumeLine': 'You stopped after {done} of {n}. Pick up where you left off.',
-  'home.resume': 'Continue',
   'home.resumeFresh': 'Start a new session instead',
   'toast.goal': 'Daily goal: {n} min',
   'toast.saved': 'Saved',

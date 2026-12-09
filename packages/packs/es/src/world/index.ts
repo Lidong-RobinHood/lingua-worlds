@@ -1,12 +1,11 @@
 // LANGUAGE_PACK_SPEC §3.16 world for es (ADR-0014): Lola la Salamanquesa (a gecko) and the mosaic; colours and reading
 // type come from the journey data (the ADR-0048 colour theme was removed, owner decision 9 Dec 2026).
-// One theme, one mascot (park list). Mascot copy and tile phrases: AI-drafted, unreviewed (es-ES, ADR-0018).
+// One theme, one mascot (park list). Tile phrases: AI-drafted, unreviewed (es-ES, ADR-0018).
 // No guilt copy (UI_SPEC §11).
 import type { WorldDefinition } from '@lw/core';
 
 export const world: WorldDefinition = {
   id: 'es',
-  name: { en: 'Azulejo', de: 'Azulejo', zh: '瓷砖' },
   mascots: [{ id: 'lola', name: 'Lola la Salamanquesa', expressions: ['neutral', 'happy', 'wow', 'oops-kind', 'thinking', 'sleepy'] }],
   defaultMascot: 'lola',
   progressMetaphor: {
@@ -28,15 +27,6 @@ export const world: WorldDefinition = {
     ],
   },
   transition: 'wipe',
-  copy: {
-    greet: { en: ['¡Hola! A few sunny minutes?', 'The tiles are warm. Shall we start?'], de: ['¡Hola! Ein paar sonnige Minuten?', 'Die Fliesen sind warm. Fangen wir an?'], zh: ['你好！来几分钟阳光学习？', '瓷砖晒暖了，我们开始吧？'] },
-    correct: { en: ['¡Muy bien!', 'Another tile in place.'], de: ['¡Muy bien!', 'Wieder eine Fliese gelegt.'], zh: ['很好！', '又铺好了一块瓷砖。'] },
-    almost: { en: ['Almost — look at the difference.', 'Close. It will fit next time.'], de: ['Fast — schau dir den Unterschied an.', 'Knapp. Nächstes Mal passt es.'], zh: ['差一点——看看区别。', '很接近了，下次就对上了。'] },
-    sessionEnd: { en: ['¡Hasta pronto!', 'The mosaic grows a little.'], de: ['¡Hasta pronto!', 'Das Mosaik wächst ein Stück.'], zh: ['回头见！', '马赛克又多了一点。'] },
-    empty: { en: ['A blank wall — the tiles come as you go.'], de: ['Eine leere Wand — die Fliesen kommen mit der Zeit.'], zh: ['一面空墙——瓷砖会慢慢铺上。'] },
-    welcomeBack: { en: ['Welcome back!'], de: ['Willkommen zurück!'], zh: ['欢迎回来！'] },
-    worldLoaded: { en: ['¡Bienvenidos al azulejo!'], de: ['Willkommen in der Azulejo-Welt!'], zh: ['欢迎来到瓷砖世界！'] },
-  },
   loadArt: () => import('./art').then((m) => m.art),
   culturalReviewNote: 'packages/packs/es/src/world/CULTURAL_REVIEW.md',
 };

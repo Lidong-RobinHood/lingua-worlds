@@ -334,13 +334,12 @@ Worlds, mascots, progress metaphors (stamp book / carnet / mosaic …), sound ki
 export interface WorldDefinition {
   id: string;                         // = pack id, used as data-world
   fonts: { role: 'display' | 'text' | 'script' | 'ui'; family: string; licenceId: string; subset: string }[];
-  ornaments: string;                  // SVG sprite path: divider, corner, bullet, badge-frame, bubble-tail, 2 pattern tiles
   mascots: { id: string; svg: string; expressions: ['neutral','happy','wow','oops-kind','thinking','sleepy']; voiceSheet: string }[];
   progressMetaphor: { id: 'stamp-book' | 'carnet' | 'mosaic' | string; collectibles: { id: string; category: string; svg: string; backText: Record<string,string> }[] };
   sounds: { cue: 'tap'|'correct'|'retry'|'milestone'|'panel-complete'|'record-start'|'record-stop'|'session-end'; file?: string; synth?: string }[];
   scenes: { id: string; line: string; audioClip: string; illustration?: string; season?: string }[];   // ≥ 24 (immersion floor WORLD_SCENE)
   transition: 'wipe' | 'flip' | 'fade';
-  copy: Record<string, string[]>;     // mascot lines per event, per UI language (no guilt)
+  // (ornament sprite, mascot lines and colour themes removed 9 Dec 2026 with the ADR-0048 look; ADR-0056 shows the mascot only where it stands alone)
   culturalReviewNote: string;         // path
 }
 ```
@@ -503,7 +502,7 @@ A pack fails CI unless every applicable line passes. `pilot` packs may mark line
 4. **Curriculum**: produce `spec/curriculum/<id>/` with the shared schema (continuous difficulty, prereqs, spiral). Never invent a new schema field without an ADR.
 5. **Tier B**: inflection engine from rule tables + golden fixtures (write fixtures FIRST, then code until green); deinflection; reading aids.
 6. **Content**: run the pipeline (`CONTENT_PIPELINE.md`): contexts with held-outs, glosses, QC, audio pre-generation with a licence-checked voice.
-7. **World**: journey palettes (day/night + AA report, §3.17d) and reading type, fonts with glyph test, mascot rig (original; provenance entry), progress metaphor, sound kit, scenes, transition style, mascot copy, cultural-review note.
+7. **World**: journey palettes (day/night + AA report, §3.17d) and reading type, fonts with glyph test, mascot rig (original; provenance entry), progress metaphor, sound kit, scenes, transition style, cultural-review note.
 8. **Tier C**: prosody, register lexicon + natural layer, culture data with fact-check pipeline, AI profile, typology + curated TransferMaps for the source languages you support (others fall back to typology defaults), script/memory aids, exam mappings, story season, PD readers/media canon.
 9. **Licences**: ledger rows, NOTICE/CREDITS entries, runtime datasets declared with CORS-tested URLs.
 10. **Promote**: when the checklist passes for the target tier, set `tier` to `pilot` (badge) or `full`; publish the pack to the packs site; register the pack in `apps/web/src/app/packRegistry.ts` (one line).

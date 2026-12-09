@@ -1,11 +1,10 @@
 // LANGUAGE_PACK_SPEC §3.16 world for ja (ADR-0014): Kitsu-tan and the stamp book. One mascot (park list); the colour
 // theme went with ADR-0048 (owner decision 9 Dec 2026): colours and reading type come from the journey data.
-// Mascot copy and collectible phrases: AI-drafted, unreviewed. No guilt copy (UI_SPEC §11).
+// Collectible phrases: AI-drafted, unreviewed. No guilt copy (UI_SPEC §11).
 import type { WorldDefinition } from '@lw/core';
 
 export const world: WorldDefinition = {
   id: 'ja',
-  name: { en: 'Sakura', de: 'Sakura', zh: '樱花' },
   mascots: [{ id: 'kitsu-tan', name: 'Kitsu-tan', expressions: ['neutral', 'happy', 'wow', 'oops-kind', 'thinking', 'sleepy'] }],
   defaultMascot: 'kitsu-tan',
   progressMetaphor: {
@@ -27,15 +26,6 @@ export const world: WorldDefinition = {
     ],
   },
   transition: 'fade',
-  copy: {
-    greet: { en: ['Hi! A few minutes together?', 'The blossoms are out. Shall we start?'], de: ['Hallo! Ein paar Minuten zusammen?', 'Die Kirschblüten sind da. Fangen wir an?'], zh: ['你好！一起学几分钟吧？', '樱花开了，我们开始吧？'] },
-    correct: { en: ['Nice one!', 'That landed.'], de: ['Schön!', 'Das sitzt.'], zh: ['真棒！', '答对了。'] },
-    almost: { en: ['Almost — look at the difference.', 'Close. It will stick next time.'], de: ['Fast — schau dir den Unterschied an.', 'Knapp. Nächstes Mal sitzt es.'], zh: ['差一点——看看区别。', '很接近了，下次就记住了。'] },
-    sessionEnd: { en: ['Done for now. See you soon!', 'Another stamp of practice.'], de: ['Fertig für jetzt. Bis bald!', 'Wieder ein Stück geübt.'], zh: ['今天就到这儿，再见！', '又练习了一次。'] },
-    empty: { en: ['Nothing here yet — it fills up as you go.'], de: ['Noch nichts hier — das füllt sich mit der Zeit.'], zh: ['这里还没有内容——会慢慢多起来。'] },
-    welcomeBack: { en: ['Welcome back!'], de: ['Willkommen zurück!'], zh: ['欢迎回来！'] },
-    worldLoaded: { en: ['Konnichiwa from the sakura world!'], de: ['Konnichiwa aus der Sakura-Welt!'], zh: ['来自樱花世界的问候！'] },
-  },
   loadArt: () => import('./art').then((m) => m.art),
   culturalReviewNote: 'packages/packs/ja/src/world/CULTURAL_REVIEW.md',
 };

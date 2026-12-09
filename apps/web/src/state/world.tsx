@@ -134,7 +134,6 @@ export function WorldProvider({ lang, neutralRoute, announce, children }: { /** 
   );
   return (
     <WorldContext.Provider value={value}>
-      {shown.art && <div className="orn-sprite" aria-hidden="true" dangerouslySetInnerHTML={{ __html: shown.art.ornaments }} />}
       {children}
       <div className="sr-only" aria-live="polite" data-testid="world-live">
         {announcement}

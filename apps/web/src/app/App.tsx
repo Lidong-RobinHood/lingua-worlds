@@ -209,9 +209,9 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
 
   // UI_SPEC §4: the world follows the language in use; only before a profile exists is it neutral.
   const neutralRoute = !profile.profile;
-  const announce = (w: { id: string; name: Record<string, string> } | undefined) => {
+  const announce = (w: { id: string } | undefined) => {
     const m = w && s.services.packs.find((p) => p.pack.world?.id === w.id)?.pack.manifest;
-    return i18n.t('worlds.loaded', { name: m?.displayName.native ?? w?.name[uiLang] ?? i18n.t('appearance.world.neutral') });
+    return i18n.t('worlds.loaded', { name: m?.displayName.native ?? i18n.t('appearance.world.neutral') });
   };
 
   return (

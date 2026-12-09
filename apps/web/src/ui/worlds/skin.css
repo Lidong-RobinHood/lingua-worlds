@@ -7,8 +7,6 @@ body { background: transparent; }
 /* WCAG 1.4.11: input borders ≥ 3:1 in every world (checked in aa.test.ts as --c-text-muted on --c-surface) */
 input[type='text'], textarea, select { border-color: var(--c-text-muted); }
 
-.orn-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.ornament { display: block; color: var(--c-ornament); width: 120px; height: 12px; margin: var(--s-2) auto; }
 
 /* progress metaphor album (stamp book / carnet / mosaic …) */
 .metaphor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--s-2); list-style: none; padding: 0; margin: 0; }

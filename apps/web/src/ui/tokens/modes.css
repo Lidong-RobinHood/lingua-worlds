@@ -24,16 +24,14 @@
 
 /* Focus mode (§8): no ornaments or mascot (a tiny static icon), flat elevation, body font, ×1.1 text. */
 :root[data-focus='on'] { --e-1: none; --e-2: none; --e-3: none; --font-display: var(--font-text); --text-scale: 1.1; }
-:root[data-focus='on'] .ornament { display: none; }
 :root[data-focus='on'] .mascot-slot { width: 24px; height: 24px; }
-:root[data-focus='on'] .mascot-bubble { display: none; }
 
 /* Calm mode (§8): surprise rewards and pop-ups hidden; the collectibles page stays. */
 :root[data-calm='on'] .surprise { display: none; }
 
 /* Forced colours (§7): ornaments hidden, borders in CanvasText, system colours win. */
 @media (forced-colors: active) {
-  .ornament, .mascot-slot { display: none !important; }
+  .mascot-slot { display: none !important; }
   .card, .btn, .pill, .metaphor-slot { border: 1px solid CanvasText; }
   :focus-visible { outline-color: Highlight; }
 }
