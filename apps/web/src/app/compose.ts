@@ -1,7 +1,7 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter, withAccepted } from '@lw/core';
 import type { ContentContextRow, ExternalLinks, PackAccept } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, OnDeviceModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
 import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebExternalLinks } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
@@ -128,7 +128,15 @@ function composeAi(p: PlatformDeps) {
         return undefined;
     }
   };
-  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock), localSpeech, recorderAvailable: async () => (p.recorder ? p.recorder.isAvailable() : false) });
+  // ADR-0066: the browser's built-in model is a small chunk loaded with Settings → AI or the first AI request
+  const ondevice = () => import('@lw/providers/ondevice');
+  let onDeviceModel: Promise<OnDeviceModel> | undefined;
+  const model = () => (onDeviceModel ??= ondevice().then((m) => new m.BrowserOnDeviceModel({ log: (row) => p.repos.core.appendRequestLog(row), now: () => p.clock.now().getTime() })));
+  const onDevice = {
+    model: { status: async () => (await model()).status(), download: async (onProgress?: (x: number) => void) => (await model()).download(onProgress) } satisfies OnDeviceModel,
+    llm: async () => new (await ondevice()).OnDeviceLLM(),
+  };
+  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock), localSpeech, recorderAvailable: async () => (p.recorder ? p.recorder.isAvailable() : false), onDevice });
 }
 
 export function compose(p: PlatformDeps): Services {

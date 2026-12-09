@@ -80,6 +80,19 @@ export interface LocalSpeechModel {
   remove(): Promise<void>;
 }
 
+/**
+ * ADR-0066: the browser's built-in on-device language model. `unavailable`: this browser/device has none (or it is
+ * switched off by policy); `downloadable`: the browser can fetch it; `downloading`: it is fetching it; `available`:
+ * ready on the device.
+ */
+export type OnDeviceModelState = 'unavailable' | 'downloadable' | 'downloading' | 'available';
+export interface OnDeviceModel {
+  /** Never starts a download. */
+  status(): Promise<OnDeviceModelState>;
+  /** Only on the learner's tap: asks the browser to fetch its model. `progress` is 0–1. */
+  download(onProgress?: (progress: number) => void): Promise<void>;
+}
+
 export interface Voice {
   id: string;
   label: string;

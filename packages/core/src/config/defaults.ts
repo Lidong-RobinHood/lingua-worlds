@@ -377,6 +377,13 @@ export const COPY_SIMILARITY_NGRAM = 3;
 export const HOOK_PHONETIC_MIN = 0.5;
 /** Spec-silent operational limits (owner may tune): per-call timeout and per-provider client-side rate limit. */
 export const LLM_TIMEOUT_MS = 30_000;
+/** ADR-0066 (not an engine parameter): the on-device model is slower on modest hardware, so it gets more time. */
+export const ON_DEVICE_LLM_TIMEOUT_MS = 60_000;
+/**
+ * ADR-0066 (not an engine parameter): AI tasks that prefer a cloud provider when both are on (long structured
+ * output); every other task prefers the on-device model. With only one side available, that side does every task.
+ */
+export const AI_HEAVY_TASKS: readonly string[] = ['writing', 'corner', 'transfer', 'contexts'];
 export const STT_TIMEOUT_MS = 30_000;
 export const PROVIDER_RATE_LIMIT = { perMinute: 20, cooldownSecAfter429: 60 } as const;
 

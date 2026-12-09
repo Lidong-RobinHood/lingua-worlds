@@ -2,6 +2,7 @@
 // per provider: use toggle (chain in the listed order, suggested Mistral → Groq), model, data-use badge, terms
 // date, region note, key entry and "Test connection" (a learner action; consent sheet first). Speech: Groq Whisper
 // (Groq key) and the browser's recogniser where it exists; the speech-recognition check per study pack.
+// ADR-0066: the "On-device AI" and "Cloud AI" switches and the guided free key sit on top (AiHelpers).
 import { useCallback, useEffect, useState } from 'react';
 import { PROVIDER_IDS, STT_CHECK_SETTINGS_KEY, consentSheet, sttCheckPassed } from '@lw/core';
 import type { ConsentRecord, ProviderConfig, ProviderConfigRow, ProviderKind, SttCheckSetting } from '@lw/core';
@@ -12,6 +13,8 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { ConsentSheet, DataUse, UnlockPrompt } from '../ai/AiGate';
 import { LocalSpeechCard, SpeechRouteLine } from '../speech/LocalSpeechCard';
+import { AiHelpers } from '../ai/AiHelpers';
+import { PassphraseSetup } from '../ai/FreeKeyGuide';
 
 interface VaultState {
   protected: boolean;
@@ -106,6 +109,7 @@ export function AiSettings() {
   return (
     <Screen title={t('ai.settings.title')} back={{ label: t('common.back'), onClick: () => nav.go('/settings/profile') }}>
       <p>{t('ai.settings.intro')}</p>
+      <AiHelpers stamp={keys} onChange={() => void refresh()} />
 
       <h2>{t('ai.vault.title')}</h2>
       <p className="muted small">{t('ai.vault.limits')}</p>
@@ -207,47 +211,6 @@ export function AiSettings() {
         {t('netlog.open')}
       </button>
     </Screen>
-  );
-}
-
-function PassphraseSetup({ onDone }: { onDone(): void }) {
-  const { ai } = useServices();
-  const { t } = useI18n();
-  const [a, setA] = useState('');
-  const [b, setB] = useState('');
-  const [busy, setBusy] = useState(false);
-  const short = a.length > 0 && a.length < 8;
-  const mismatch = b.length > 0 && a !== b;
-  return (
-    <form
-      className="card stack"
-      data-testid="passphrase-setup"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setBusy(true);
-        void ai.vault.setupPassphrase(a).then(() => {
-          setBusy(false);
-          setA('');
-          setB('');
-          onDone();
-        });
-      }}
-    >
-      <p>{t('ai.vault.setupBody')}</p>
-      <label className="stack">
-        <span>{t('ai.passphrase')}</span>
-        <input type="password" autoComplete="new-password" value={a} onChange={(e) => setA(e.target.value)} />
-      </label>
-      <label className="stack">
-        <span>{t('ai.passphraseRepeat')}</span>
-        <input type="password" autoComplete="new-password" value={b} onChange={(e) => setB(e.target.value)} />
-      </label>
-      {short && <p className="small">{t('ai.vault.short')}</p>}
-      {mismatch && <p className="small">{t('ai.vault.mismatch')}</p>}
-      <button type="submit" className="btn btn-primary" disabled={busy || a.length < 8 || a !== b}>
-        {t('ai.vault.setup')}
-      </button>
-    </form>
   );
 }
 
