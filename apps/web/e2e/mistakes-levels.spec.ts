@@ -45,7 +45,8 @@ async function put(page: Page, db: string, store: string, rows: unknown[]): Prom
 const levelsOf = (lang: string) => (JSON.parse(readFileSync(new URL(`../../../packages/packs/${lang}/content/library/meta.json`, import.meta.url), "utf8")) as { levels: { label: string; upTo: number }[] }).levels;
 const levelOf = (d: number, levels: { label: string; upTo: number }[]) => [...levels].sort((a, b) => a.upTo - b.upTo).find((l) => d <= l.upTo)?.label ?? levels[levels.length - 1]!.label;
 
-/** Every grammar unit and word met (active entry card), and three typed misses on grammar units of different clusters. */
+/** Every grammar unit and word met (active entry card), and three misses on grammar units of different clusters: the
+ * oldest an "I don't know" in the pretest (empty answer), the other two typed. */
 async function seed(page: Page, lang: string): Promise<{ missed: Map<string, string>; units: Unit[] }> {
   const db = `lingua-worlds:lang-${lang}`;
   const profileId = ((await dump(page, 'lingua-worlds:core', 'profiles')) as { id: string }[])[0]!.id;
@@ -64,7 +65,7 @@ async function seed(page: Page, lang: string): Promise<{ missed: Map<string, str
     const c = practice(u)[0]!;
     missed.set(u.id, c.id);
     const ts = now - (3 - k) * 3_600_000;
-    return { id: `0190e2e0-0000-7000-8000-00000000000${k}`, profileId, lang, ts, dayKey: new Date(ts).toISOString().slice(0, 10), deviceId: 'e2e', kind: 'review', unitId: u.id, facet: 'W', taskType: 'seed-cloze', contextId: c.id, mode: 'screen', taskFormat: 'typedShort', response: { text: 'zzz' }, correct: false, confidence: 'unsure', rtMs: 5000, hintsUsed: 0, rating: 1, evidenceWeight: 1, masteryEligible: false, schedulerVersion: 'e2e' };
+    return { id: `0190e2e0-0000-7000-8000-00000000000${k}`, profileId, lang, ts, dayKey: new Date(ts).toISOString().slice(0, 10), deviceId: 'e2e', kind: k === 0 ? 'pretest' : 'review', unitId: u.id, facet: 'W', taskType: 'seed-cloze', contextId: c.id, mode: 'screen', taskFormat: 'typedShort', response: { text: k === 0 ? '' : 'zzz' }, correct: false, confidence: 'unsure', rtMs: 5000, hintsUsed: 0, rating: 1, evidenceWeight: 1, masteryEligible: false, schedulerVersion: 'e2e' };
   });
   await put(page, db, 'reviewLog', events);
   return { missed, units };
@@ -112,7 +113,9 @@ for (const height of [839, 500])
       await expect(groups.first()).toHaveAttribute('data-unit', [...missed.keys()][2]!);
       for (let k = 0; k < 3; k++) {
         const g = groups.nth(k);
-        await expect(g.getByTestId('your-answer')).toHaveText('Your answer: zzz');
+        // the oldest (last shown) was an "I don't know" in the pretest
+        if (k === 2) await expect(g.getByTestId('mistake-dont-know')).toHaveText("You said: I don't know");
+        else await expect(g.getByTestId('your-answer')).toHaveText('Your answer: zzz');
         await expect(g.getByTestId('answer-line').first()).not.toBeEmpty();
         await expect(g.getByTestId('mistake-why')).toHaveAttribute('lang', 'en');
       }

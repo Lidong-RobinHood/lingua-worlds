@@ -24,6 +24,8 @@ export function levelBand(label: string, levels: readonly LibraryLevelBand[], to
 
 export interface MistakeLine {
   typed: string;
+  /** The learner answered "I don't know" (or left it blank). */
+  dontKnow?: true;
   ts: number;
   /** The question as it was asked, rebuilt from the pack (sentence, gap, every accepted answer). */
   task?: RecallTask;
@@ -70,7 +72,7 @@ export class DrillService {
       const u = seedUnitOf(row);
       const misses = (g.status === 'open' ? g.open : g.fixed).slice(0, MISSES_SHOWN).map((m): MistakeLine => {
         const ctx = m.contextId !== undefined ? contexts.get(m.contextId) : undefined;
-        return { typed: m.typed, ts: m.ts, ...(ctx ? { task: buildRecallTask(u, m.facet, ctx, a.supportLangs) } : {}) };
+        return { typed: m.typed, ...(m.dontKnow ? { dontKnow: true as const } : {}), ts: m.ts, ...(ctx ? { task: buildRecallTask(u, m.facet, ctx, a.supportLangs) } : {}) };
       });
       out.push({ unitId: g.unitId, kind: row.kind, intro: introOf(row, a.supportLangs, a.grammarFormLang), status: g.status, lastTs: g.lastTs, misses });
     }

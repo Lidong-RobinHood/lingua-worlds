@@ -126,7 +126,13 @@ export function Mistakes({ lang }: { lang: string }) {
           {g.misses.map((m) => (
             <div key={`${m.ts}-${m.typed}`} className="stack" data-testid="mistake">
               {m.task && <Sentence pack={entry.pack} task={m.task} reveal />}
-              <TypedLine typed={m.typed} check={{ correct: false, partial: null }} expected="" />
+              {m.dontKnow ? (
+                <p className="muted" data-testid="mistake-dont-know">
+                  {t('mistakes.dontKnow')}
+                </p>
+              ) : (
+                <TypedLine typed={m.typed} check={{ correct: false, partial: null }} expected="" />
+              )}
               {m.task && <AnswerLines expected={m.task.expected} lang={tlOf(entry, m.task.checkWith, m.task.cueLang)} />}
             </div>
           ))}

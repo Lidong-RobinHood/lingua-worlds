@@ -429,6 +429,7 @@ export const en = {
   "mistakes.lead": "Slips from the last four weeks, newest first. One goes away once you get it right in another sentence.",
   "mistakes.empty": "Nothing here right now.",
   "mistakes.practise": "Practise these",
+  "mistakes.dontKnow": "You said: I don't know",
   "mistakes.practiseNote": "New sentences for the same points, never the one you missed. Counts like normal practice.",
   "mistakes.fixed": "Got it since",
   "drill.done": "That’s the round.",

@@ -430,6 +430,7 @@ export const de: Record<MessageKey, string> = {
   "mistakes.lead": "Ausrutscher der letzten vier Wochen, die neuesten zuerst. Einer verschwindet, sobald du ihn in einem anderen Satz richtig hast.",
   "mistakes.empty": "Gerade ist hier nichts.",
   "mistakes.practise": "Diese üben",
+  "mistakes.dontKnow": "Deine Antwort: Weiß ich nicht",
   "mistakes.practiseNote": "Neue Sätze zu denselben Punkten, nie der verpasste. Zählt wie normales Üben.",
   "mistakes.fixed": "Inzwischen richtig",
   "drill.done": "Das war die Runde.",

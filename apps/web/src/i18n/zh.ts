@@ -430,6 +430,7 @@ export const zh: Record<MessageKey, string> = {
   "mistakes.lead": "最近四周的小失误，最新的在前。在另一个句子里答对后，它就会消失。",
   "mistakes.empty": "现在这里没有内容。",
   "mistakes.practise": "练习这些",
+  "mistakes.dontKnow": "你的回答：我不知道",
   "mistakes.practiseNote": "同样的要点换新的句子，绝不重复你答错的那句。和平常练习一样计入。",
   "mistakes.fixed": "后来答对了",
   "drill.done": "这一轮完成了。",

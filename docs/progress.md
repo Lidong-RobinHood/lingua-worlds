@@ -560,3 +560,7 @@ Done: phase 3 and the flip (ADR-0056). In progress: nothing. Next 3 tasks: (1) o
 **AI decisions recorded (ADR-0066), 9 Dec 2026.** Groq stays the free provider in the "Get a free AI key" step. Library articles are now cloud-only: they never use the small on-device model and never ask to download it — without a key, the Library keeps its ready-made articles and offers the free key. Tests: `onDeviceAi.test.ts`, `aiFacade.onDevice.test.ts`.
 
 **Install budget 1650 KB (owner decision, 9 Dec 2026).** The mistakes list with level practice and the on-device AI each fit on their own but together came to 1613 KB, so the install limit is now 1650 KB (ADR-0064 note, UI_SPEC §10). The first-screen limit stays 150 KB.
+
+## 2026-12-09 — "I don't know" answers in Your mistakes (ADR-0064, owner decision)
+**What changed.** When you answer "I don't know" (in the first look at a new point) or leave an answer blank, that point now shows up in Practice → Your mistakes with "You said: I don't know" and the right forms, and it is part of "Practise these" (asked again in a different sentence). A first guess you typed in a pretest still doesn't count as a mistake. It disappears the same way as other mistakes: answer it right on your own in another sentence. Nothing new is stored; the list is still read from your answer history, so earlier "I don't know" answers appear too.
+**How to try it.** Start a lesson with a new point, tap "I don't know", then open Practice → Your mistakes.

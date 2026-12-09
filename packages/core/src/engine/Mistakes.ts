@@ -1,7 +1,8 @@
 // ADR-0064 "Your mistakes": a read-only view over the append-only review log (golden rule 5). Nothing new is stored:
 // a miss is a typed answer the checker marked wrong (kinds review, audit, transfer), not voided by "I was right"; it
 // drops off once the same unit and facet is answered right on its own (no hint, no word pieces, no override) in
-// another context. Pure and deterministic (events are ordered by ts, then id), so the list replays from any copy of
+// another context. An empty answer marked wrong ("I don't know" in a pretest, or a blank review answer) is a miss
+// too, flagged `dontKnow` (owner decision 9 Dec 2026); a pretest guess with text is not. Pure and deterministic (events are ordered by ts, then id), so the list replays from any copy of
 // the log. The §13 error bank stays the writer for writing/conversation feedback; this view reuses its normaliser.
 import { DRILL, ERROR_FOCUS_WINDOW_DAYS } from '../config/defaults';
 import type { FacetCode } from '../model/enums';
@@ -16,8 +17,10 @@ export interface Miss {
   unitId: string;
   facet: FacetCode;
   contextId?: string;
-  /** What the learner wrote (normalised spaces, case kept). */
+  /** What the learner wrote (normalised spaces, case kept); empty for "I don't know". */
   typed: string;
+  /** The learner answered "I don't know" (or left it blank). */
+  dontKnow?: true;
   ts: number;
   /** When a right answer in another context fixed it. */
   fixedAt?: number;
@@ -39,14 +42,14 @@ const fixes = (m: ReviewEvent, f: ReviewEvent) =>
 /** Misses of the last `windowDays` per unit, newest group and newest miss first; same answer in the same context once. */
 export function deriveMistakes(events: readonly ReviewEvent[], now: number, windowDays = ERROR_FOCUS_WINDOW_DAYS): MistakeGroup[] {
   const voided = new Set(events.flatMap((e) => (e.voidsEventId ? [e.voidsEventId] : [])));
-  const live = events.filter((e) => !e.voidsEventId && !voided.has(e.id) && MISS_KINDS.has(e.kind) && e.ts <= now).sort(byTime);
+  const live = events.filter((e) => !e.voidsEventId && !voided.has(e.id) && (MISS_KINDS.has(e.kind) || e.kind === 'pretest') && e.ts <= now).sort(byTime);
   const from = now - windowDays * DAY;
   const groups = new Map<string, Map<string, Miss>>();
   live.forEach((e, k) => {
     const typed = normaliseErrorText(e.response?.text ?? '');
-    if (e.correct !== false || !typed || e.ts < from) return;
+    if (e.correct !== false || e.ts < from || (e.kind === 'pretest' && typed)) return;
     const fix = live.slice(k + 1).find((f) => fixes(e, f));
-    const m: Miss = { eventId: e.id, unitId: e.unitId, facet: e.facet, ...(e.contextId !== undefined ? { contextId: e.contextId } : {}), typed, ts: e.ts, ...(fix ? { fixedAt: fix.ts } : {}) };
+    const m: Miss = { eventId: e.id, unitId: e.unitId, facet: e.facet, ...(e.contextId !== undefined ? { contextId: e.contextId } : {}), typed, ...(typed ? {} : { dontKnow: true as const }), ts: e.ts, ...(fix ? { fixedAt: fix.ts } : {}) };
     const g = groups.get(e.unitId) ?? new Map<string, Miss>();
     g.set(`${e.facet}\u0000${e.contextId ?? ''}\u0000${typed}`, m); // later replaces earlier (newest kept)
     groups.set(e.unitId, g);

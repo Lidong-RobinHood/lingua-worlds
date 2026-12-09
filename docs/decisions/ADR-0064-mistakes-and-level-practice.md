@@ -54,7 +54,9 @@ whatever the pack's Library declares) from the Library, where the levels are sho
 ## Open questions for the owner
 1. Rounds outside the session plan have no immersion-floor moment (as for the quiz and the challenge). Fine, or should
    "Practise these" run as a short focused lesson with the floor (longer, ~5 min)?
-2. "I don't know" answers (empty) are not listed as mistakes. Include them?
+2. ~~"I don't know" answers (empty) are not listed as mistakes. Include them?~~ Decided below.
 3. Fixed groups stay in "Got it since" until their misses are 28 days old. Hide them sooner?
 
 **Owner decision, 9 Dec 2026:** the precached-install budget rises from 1600 KB to 1650 KB, because this feature (+20 KB) and the on-device AI (ADR-0066, +17 KB) together reached 1613 KB. The first-screen budget (150 KB) is unchanged.
+
+**Owner decision, 9 Dec 2026:** "I don't know" answers count as mistakes. An empty answer marked wrong — "I don't know" in a pretest, or a blank review/audit/transfer answer — is listed with "You said: I don't know" and the right forms, and joins "Practise these". A pretest guess with text is still not a mistake (a first guess before teaching). It drops off the same way: a right answer on its own in another context.

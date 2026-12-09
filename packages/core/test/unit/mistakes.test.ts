@@ -34,10 +34,17 @@ describe('deriveMistakes', () => {
     const later = [right('a', T0 + H, 'a2', { hintsUsed: 1 }), right('a', T0 + H, 'a3', { taskFormat: 'pieces' }), right('a', T0 + H, 'a4', { overridden: true }), right('a', T0 + H, 'a5', { facet: 'R' }), right('a', T0 + H, 'a6', { kind: 'quiz' })];
     expect(deriveMistakes([miss('a', T0, 'a1'), ...later], now)[0]!.status).toBe('open');
   });
-  it('voided misses ("I was right"), empty answers, pretests, probes, challenges and quiz misses are not mistakes', () => {
+  it('voided misses ("I was right"), pretest guesses, probes, challenges and quiz misses are not mistakes', () => {
     const m = miss('a', T0, 'a1');
-    const events = [m, ev({ unitId: 'a', ts: T0 + 1, kind: 'void', voidsEventId: m.id }), miss('b', T0, 'b1', '  '), miss('c', T0, 'c1', 'x', { kind: 'pretest' }), miss('d', T0, 'd1', 'x', { kind: 'probe' }), miss('e', T0, 'e1', 'x', { kind: 'challenge' }), ev({ unitId: 'f', ts: T0, kind: 'quiz', correct: false, response: { choiceId: '1' } })];
+    const events = [m, ev({ unitId: 'a', ts: T0 + 1, kind: 'void', voidsEventId: m.id }), miss('c', T0, 'c1', 'x', { kind: 'pretest' }), miss('d', T0, 'd1', 'x', { kind: 'probe' }), miss('e', T0, 'e1', 'x', { kind: 'challenge' }), ev({ unitId: 'f', ts: T0, kind: 'quiz', correct: false, response: { choiceId: '1' } })];
     expect(deriveMistakes(events, now)).toEqual([]);
+  });
+  it('"I don\'t know" (an empty pretest or review answer marked wrong) is a mistake with dontKnow; a right answer elsewhere fixes it', () => {
+    const out = deriveMistakes([miss('a', T0, 'a1', '', { kind: 'pretest' }), miss('b', T0 + H, 'b1', '  '), miss('c', T0, 'c1', '', { kind: 'pretest' }), right('c', T0 + H, 'c2'), ev({ unitId: 'd', ts: T0, kind: 'pretest', correct: true, response: { text: '' } })], now);
+    expect(out.map((g) => [g.unitId, g.status])).toEqual([['b', 'open'], ['a', 'open'], ['c', 'fixed']]);
+    expect(out[0]!.open[0]).toMatchObject({ typed: '', dontKnow: true });
+    expect(out[1]!.open[0]).toMatchObject({ typed: '', dontKnow: true, contextId: 'a1' });
+    expect(deriveMistakes([miss('e', T0, 'e1', 'fue')], now)[0]!.open[0]!.dontKnow).toBeUndefined();
   });
   it('keeps the window (28 days) and dedupes the same answer in the same context to its newest time', () => {
     const old = miss('a', now - 29 * 24 * H, 'a1');
