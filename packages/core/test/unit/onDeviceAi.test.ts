@@ -55,7 +55,7 @@ describe('switches (ADR-0066 defaults)', () => {
 });
 
 describe('orderForTask (ADR-0066 priority)', () => {
-  const tasks: AiTask[] = ['default', 'writing', 'conversation', 'why', 'transfer', 'hooks', 'contexts', 'corner'];
+  const tasks: AiTask[] = ['default', 'writing', 'conversation', 'why', 'transfer', 'hooks', 'contexts'];  // 'corner' is cloud-only, tested below
   it('small tasks: on-device first; heavy tasks: cloud first', () => {
     for (const task of tasks) {
       const got = orderForTask(task, [local], [mistral, groq]).map((x) => x.meta.id);
@@ -68,6 +68,11 @@ describe('orderForTask (ADR-0066 priority)', () => {
     expect(AI_HEAVY_TASKS).toContain('corner');
     expect(AI_HEAVY_TASKS).not.toContain('conversation');
   });
+  it('Library corner articles are cloud-only (owner, 9 Dec 2026): never the on-device model, even without a key', () => {
+    expect(orderForTask('corner', [local], [groq]).map((x) => x.meta.id)).toEqual([groq.meta.id]);
+    expect(orderForTask('corner', [local], [])).toEqual([]);
+  });
+
   it('one side missing: the other alone, in its order', () => {
     expect(orderForTask('writing', [local], [])).toEqual([local]);
     expect(orderForTask('conversation', [], [groq])).toEqual([groq]);

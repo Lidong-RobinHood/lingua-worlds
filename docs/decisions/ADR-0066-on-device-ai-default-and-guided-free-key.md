@@ -34,3 +34,7 @@ Until now every AI feature (writing coach, conversation, Library corner articles
 1. Groq's terms (`termsCheckedOn` still empty, `trainsOnInput: 'unknown'`) — the guided step shows "not yet checked" until you re-read them (ADR-0031).
 2. Is Groq the right single free provider to explain (alternative: Mistral's free plan)?
 3. The task split (heavy = writing, corner, transfer, contexts) — move writing feedback to "on-device first" if you prefer it local.
+
+## Owner decisions, 9 Dec 2026
+- **Groq** is the one free provider the guided key step explains (its terms still need the owner's re-check, ADR-0031; the step shows "not yet checked" until then).
+- **Library corner articles are cloud-only**: they never use the on-device model and never offer its download (`AI_CLOUD_ONLY_TASKS` in `defaults.ts`; `orderForTask`, `aiFacade.resolveLlm`). Without a cloud key the corner keeps its timeless articles and offers the free key.

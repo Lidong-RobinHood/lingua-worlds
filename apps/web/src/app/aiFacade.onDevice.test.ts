@@ -175,6 +175,15 @@ describe('priority when both are on (ADR-0066)', () => {
   });
 });
 
+describe('Library articles are cloud-only (owner, 9 Dec 2026)', () => {
+  it('no key: corner never offers the on-device download, never resolves to the device', async () => {
+    for (const model of ['downloadable', 'available'] as const) {
+      const { ai } = await setup({ model });
+      expect(await ai.resolveLlm('p1', 'corner')).toMatchObject({ kind: 'none' });
+    }
+  });
+});
+
 describe('privacy: no request without a saved key and a learner action (PRIVACY P2, PROMPTS §0.1)', () => {
   it('default install, every task resolved, status read: zero requests, empty log', async () => {
     for (const model of ['none', 'unavailable', 'downloadable', 'available'] as const) {

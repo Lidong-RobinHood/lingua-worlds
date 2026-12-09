@@ -551,3 +551,5 @@ Done: phase 3 and the flip (ADR-0056). In progress: nothing. Next 3 tasks: (1) o
 - Tests: adapter tests with a fake built-in model (all four states, both API shapes, no download without a tap, errors, timeout, request-log row), choice-of-AI tests (switches, priority, consent, locked keys), privacy tests (no request without a saved key and a button press; every request logged without the key), e2e at 839 and 500 px with accessibility checks (model absent, model mocked, guided key).
 - Size: install 1593.2 of 1600 KB, start-up code 138.6 of 150 KB.
 - Open questions: (1) Groq's terms are not yet re-checked by you (the step says "not yet checked"). (2) Is Groq the right single free provider to explain? (3) Writing feedback counts as a "long" task (cloud first when both are on) — keep, or prefer the device?
+
+**AI decisions recorded (ADR-0066), 9 Dec 2026.** Groq stays the free provider in the "Get a free AI key" step. Library articles are now cloud-only: they never use the small on-device model and never ask to download it — without a key, the Library keeps its ready-made articles and offers the free key. Tests: `onDeviceAi.test.ts`, `aiFacade.onDevice.test.ts`.

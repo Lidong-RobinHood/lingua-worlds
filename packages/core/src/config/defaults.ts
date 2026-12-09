@@ -382,6 +382,8 @@ export const ON_DEVICE_LLM_TIMEOUT_MS = 60_000;
  * output); every other task prefers the on-device model. With only one side available, that side does every task.
  */
 export const AI_HEAVY_TASKS: readonly string[] = ['writing', 'corner', 'transfer', 'contexts'];
+/** ADR-0066 (not an engine parameter; owner, 9 Dec 2026): tasks that never use the on-device model (Library articles). */
+export const AI_CLOUD_ONLY_TASKS: readonly string[] = ['corner'];
 export const STT_TIMEOUT_MS = 30_000;
 export const PROVIDER_RATE_LIMIT = { perMinute: 20, cooldownSecAfter429: 60 } as const;
 

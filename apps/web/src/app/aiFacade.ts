@@ -1,7 +1,7 @@
 // The small AI facade the UI uses (ROADMAP M5, PROMPTS §0.1, PRIVACY §3–§4). It only decides and wires; the
 // adapters live in providers and the orchestration in core. Nothing here calls a provider by itself: every
 // call starts from a learner action in a screen, after `resolveLlm`/`resolveStt` returned `ready`.
-import { AI_CLOUD_SETTINGS_KEY, AI_CONSENT_SETTINGS_KEY, AI_ON_DEVICE_SETTINGS_KEY, FREE_KEY_GUIDE, PROVIDERS, PROVIDER_IDS, aiSwitches, configFor, gateChain, orderForTask, resolveChain, suggestedProviderConfigs, withConsent } from '@lw/core';
+import { AI_CLOUD_ONLY_TASKS, AI_CLOUD_SETTINGS_KEY, AI_CONSENT_SETTINGS_KEY, AI_ON_DEVICE_SETTINGS_KEY, FREE_KEY_GUIDE, PROVIDERS, PROVIDER_IDS, aiSwitches, configFor, gateChain, orderForTask, resolveChain, suggestedProviderConfigs, withConsent } from '@lw/core';
 import type { requestWritingFeedback } from '@lw/core';
 import type { SpeechFacade } from './speechFacade';
 import type { AiSwitches, AiTask, CallThrottle, ChainResolution, Clock, ConsentRecord, ConversationSession, CoreRepo, KeyVault, LLM, LocalSpeechModel, OnDeviceModel, OnDeviceModelState, ProviderConfig, ProviderConfigRow, ProviderErrorCode, STT, WritingRequest } from '@lw/core';
@@ -215,7 +215,8 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
       const state = sw.onDevice && d.onDevice ? await d.onDevice.model.status() : 'unavailable';
       const local = state === 'available' && d.onDevice ? [await d.onDevice.llm()] : [];
       let ordered = orderForTask(task, local, cloud);
-      if (ordered.length === 0) return state === 'downloadable' || state === 'downloading' ? { kind: 'download-needed' } : { kind: 'none' };
+      // cloud-only tasks (Library articles, owner 9 Dec 2026) never ask for the on-device download
+      if (ordered.length === 0) return !AI_CLOUD_ONLY_TASKS.includes(task) && (state === 'downloadable' || state === 'downloading') ? { kind: 'download-needed' } : { kind: 'none' };
       // a task that starts on the device never interrupts: cloud fallbacks still needing consent or an unlock are skipped
       if (ordered[0]?.meta.privacy === 'local') {
         const c = await consent(profileId);
