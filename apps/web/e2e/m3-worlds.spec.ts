@@ -1,25 +1,26 @@
-// TEST_PLAN §7 for the M3 worlds: E13 world switch ja → fr → es (data-world changes, aria-live announcement, only the
-// active world's CSS loaded), root attributes before first paint (UI_SPEC §4.1), E12-style axe sweep of Home,
-// Session, Progress and Settings in every world (light and dark), and the ES proof: es-azulejo with Lola, an ES
-// session end to end and the mosaic on Progress.
+// TEST_PLAN §7 for the M3 worlds: E13 world switch ja → fr → es (data-world changes, aria-live announcement, the
+// language's reading type), root attributes before first paint (UI_SPEC §4.1), E12-style axe sweep of Home,
+// Session, Progress and Settings in every world (light and dark), and the ES proof: Lola, an ES session end to end and
+// the mosaic on Progress. The ADR-0048 colour themes are gone (owner decision 9 Dec 2026): no theme stylesheet loads.
 import { expect, test, type Page } from '@playwright/test';
 import { endLesson, onboard, pickPlace, runSession, startSession, switchLang, trackForeignRequests } from './helpers';
 import { axe } from './aiHelpers';
 
-/** Theme stylesheets attached to the page (Vite names the CSS file after the theme). */
+/** Stylesheets of the removed ADR-0048 world themes (Vite named the CSS file after the theme). */
 const themeSheets = (page: Page) =>
   page.evaluate(() =>
     Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
       .map((l) => (l as HTMLLinkElement).href)
-      .flatMap((h) => /(ja-sakura|fr-cafe|es-azulejo)/.exec(h)?.[1] ?? [])
-      .sort(),
+      .filter((h) => /(sakura|cafe|azulejo)/.test(h)),
   );
+/** The reading type on the root (UI_SPEC §6; from the pack's journey data). */
+const readingSize = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--fs-reading').trim());
 
-/** The world (reading type, mascot, album) follows the language; since ADR-0056 the colours are the journey palette
- * and the mascot shows only where it stands alone (welcome, first win, empty shelves, About). */
-async function expectWorld(page: Page, world: string, theme: string) {
+/** The world (mascot, album) and the reading type follow the language; since ADR-0056 the colours are the journey
+ * palette and the mascot shows only where it stands alone (welcome, empty shelves, About). */
+async function expectWorld(page: Page, world: string) {
   await expect(page.locator('html')).toHaveAttribute('data-world', world);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
   await expect(page.locator('html')).toHaveAttribute('data-shell', 'journey');
   await expect(page.locator('html')).not.toHaveAttribute('data-transition', /./);
 }
@@ -27,7 +28,7 @@ async function expectWorld(page: Page, world: string, theme: string) {
 // no service worker here, so blocking the app bundle below really keeps the app code from running
 test.describe(() => {
   test.use({ serviceWorkers: 'block' });
-  test('E13: world switch ja → fr → es — data-world, aria-live, only the active world CSS; pre-paint attributes', async ({ page }) => {
+  test('E13: world switch ja → fr → es — data-world, aria-live, reading type, no theme CSS; pre-paint attributes', async ({ page }) => {
     const foreign = trackForeignRequests(page);
     await onboard(page, {
       packs: [
@@ -36,21 +37,22 @@ test.describe(() => {
         { id: 'es', role: 'study', level: 'beginner' },
       ],
     });
-    await expectWorld(page, 'ja', 'ja-sakura');
+    await expectWorld(page, 'ja');
     // the first world after onboarding arrives silently; only a switch is announced (ADR-0048 addendum 2)
     await expect(page.getByTestId('world-live')).toHaveText('');
-    expect(await themeSheets(page)).toEqual(['ja-sakura']);
+    await expect.poll(() => readingSize(page)).toBe('1.2rem');
     await expect(page.getByTestId('guide')).toBeVisible();
 
     await switchLang(page, 'fr');
-    await expectWorld(page, 'fr', 'fr-cafe');
+    await expectWorld(page, 'fr');
     await expect(page.getByTestId('world-live')).toHaveText('français – world loaded');
-    expect(await themeSheets(page)).toEqual(['fr-cafe', 'ja-sakura']);
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--font-text'))).toContain('serif');
 
     await switchLang(page, 'es');
-    await expectWorld(page, 'es', 'es-azulejo');
+    await expectWorld(page, 'es');
     await expect(page.getByTestId('world-live')).toHaveText('español – world loaded');
-    expect(await themeSheets(page)).toEqual(['es-azulejo', 'fr-cafe', 'ja-sakura']);
+    await expect.poll(() => readingSize(page)).toBe('1.15rem');
+    expect(await themeSheets(page)).toEqual([]);
     // ADR-0056: the browser chrome takes the page colour of the language's day train
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#faeedb');
 
@@ -58,6 +60,13 @@ test.describe(() => {
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.getByTestId('appearance').waitFor();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
+    // learner check round 6 (N7): an app-language switch empties the status line (no earlier world, no earlier language)
+    await page.getByRole('group', { name: 'App language' }).getByRole('button', { name: 'Deutsch', exact: true }).click();
+    await expect(page.getByRole('group', { name: 'Sprache der App' })).toBeVisible();
+    await expect(page.getByTestId('world-live')).toHaveText('');
+    await page.getByRole('group', { name: 'Sprache der App' }).getByRole('button', { name: 'English', exact: true }).click();
+    await expect(page.getByRole('group', { name: 'App language' })).toBeVisible();
+    await expect(page.getByTestId('world-live')).toHaveText('');
     await page.getByRole('button', { name: /Back/ }).click();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
 
@@ -67,7 +76,9 @@ test.describe(() => {
     await page.route(/\/assets\/index-[^/]+\.js$/, (r) => r.abort());
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'es-azulejo');
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
+    // the reading type comes back before the first paint with the stored journey skin
+    expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--fs-reading'))).toBe('1.15rem');
     await expect(page.locator('html')).toHaveAttribute('data-mode', /^(light|dark)$/);
     await expect(page.locator('html')).toHaveAttribute('data-motion', /^(full|reduced)$/);
     await expect(page.locator('html')).toHaveAttribute('data-contrast', /^(normal|high)$/);
@@ -87,11 +98,11 @@ test('E13 (reduced motion): the switch is instant and still announced; Settings 
     ],
   });
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
-  await expectWorld(page, 'fr', 'fr-cafe');
+  await expectWorld(page, 'fr');
   const t0 = Date.now();
   await page.getByTestId('lang-switch').click();
   await page.getByTestId('lang-es').click();
-  await expectWorld(page, 'es', 'es-azulejo');
+  await expectWorld(page, 'es');
   expect(Date.now() - t0).toBeLessThan(1500);
   await expect(page.getByTestId('world-live')).toHaveText('español – world loaded');
 
@@ -106,7 +117,7 @@ test('E13 (reduced motion): the switch is instant and still announced; Settings 
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
   await page.goto('./#/');
   await page.reload();
-  await expectWorld(page, 'es', 'es-azulejo');
+  await expectWorld(page, 'es');
   await expect(page.locator('html')).toHaveAttribute('data-mode', 'light');
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
   await expect(page.locator('html')).toHaveAttribute('data-contrast', 'normal');
@@ -116,9 +127,9 @@ test('E13 (reduced motion): the switch is instant and still announced; Settings 
 
 // the world follows the language (ADR-0048 addendum: no pinned or plain world)
 const WORLDS = [
-  { name: '日本語', world: 'ja', theme: 'ja-sakura', lang: 'ja' },
-  { name: 'français', world: 'fr', theme: 'fr-cafe', lang: 'fr' },
-  { name: 'español', world: 'es', theme: 'es-azulejo', lang: 'es' },
+  { name: '日本語', world: 'ja', lang: 'ja' },
+  { name: 'français', world: 'fr', lang: 'fr' },
+  { name: 'español', world: 'es', lang: 'es' },
 ] as const;
 
 async function sweep(page: Page, w: (typeof WORLDS)[number], mode: string) {
@@ -174,10 +185,10 @@ test('E12 per world: axe on Home, Session, Progress and Settings in every world,
   await axe(page);
 });
 
-test('ES proof: es-azulejo with Lola, an ES session end to end, the mosaic on Progress', async ({ page }) => {
+test('ES proof: Lola, an ES session end to end, the mosaic on Progress', async ({ page }) => {
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await expectWorld(page, 'es', 'es-azulejo');
+  await expectWorld(page, 'es');
   await expect(page.getByTestId('guide')).toContainText('Carmen');
   await axe(page);
 

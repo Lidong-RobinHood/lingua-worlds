@@ -62,7 +62,7 @@ export function Challenge({ lang, scope }: { lang: string; scope: string }) {
       const out = await s.placement.finishChallenge({ profileId: profile.id, lang, scope: { band }, scopeKey: state.scopeKey, answers: answers.current });
       const repo = await s.repos.lang(lang);
       const rows = (await Promise.all(out.missed.map((id) => repo.getUnit(id)))).filter((r): r is ContentUnitRow => !!r);
-      setNames(Object.fromEntries(rows.map((r) => [r.id, introOf(r, helpLangs(profile)).headline])));
+      setNames(Object.fromEntries(rows.map((r) => [r.id, introOf(r, helpLangs(profile), s.packs.find((p) => p.pack.manifest.lang === lang)?.pack.manifest.grammarFormLang).headline])));
       setState({ kind: 'done', passed: out.passed, seeded: out.seeds.length, missed: out.missed });
     } finally {
       setBusy(false);

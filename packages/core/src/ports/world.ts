@@ -1,5 +1,7 @@
 // LANGUAGE_PACK_SPEC §3.16 world definition (M3 subset) and the appearance port (UI_SPEC §4.1, §4.5, §8).
-// A world is pack data: tokens (theme CSS), mascot rig, progress metaphor, transition style and mascot copy.
+// A world is pack data: mascot rig, progress metaphor and transition style. The colour themes of
+// ADR-0048 are gone (superseded by ADR-0056; owner decision 9 Dec 2026): colours and reading type come from the pack's
+// journey data.
 // Core holds only the shapes; no DOM types, no language data.
 import type { CollectibleCategory } from '../fun/Collectibles';
 
@@ -8,30 +10,8 @@ export const MASCOT_EXPRESSIONS = ['neutral', 'happy', 'wow', 'oops-kind', 'thin
 export type MascotExpression = (typeof MASCOT_EXPRESSIONS)[number];
 /** UI_SPEC §4.4 rig slots (ids in the SVG source). */
 export const MASCOT_SLOTS = ['body', 'head', 'eyes', 'mouth', 'brows', 'cheeks', 'prop-left', 'prop-right', 'accessory', 'fx', 'speech-anchor'] as const;
-/** Events with mascot copy (UI_SPEC §4.4: Home, feedback, session end, empty states, world change). No guilt events exist. */
-export const MASCOT_EVENTS = ['greet', 'correct', 'almost', 'sessionEnd', 'empty', 'welcomeBack', 'worldLoaded'] as const;
-export type MascotEvent = (typeof MASCOT_EVENTS)[number];
 /** UI_SPEC §4.4 CSS reaction classes (+ `wave` for the world change, §4.5). */
 export type MascotReaction = 'idle' | 'react-correct' | 'react-retry' | 'celebrate' | 'wave';
-/** The expression each event shows. */
-export const EVENT_EXPRESSION: Record<MascotEvent, MascotExpression> = {
-  greet: 'happy',
-  correct: 'happy',
-  almost: 'oops-kind',
-  sessionEnd: 'wow',
-  empty: 'thinking',
-  welcomeBack: 'happy',
-  worldLoaded: 'happy',
-};
-
-export interface WorldTheme {
-  id: string;
-  modes: ('light' | 'dark')[];
-  /** Repo path of the AA contrast report for this theme. */
-  aaTable: string;
-  /** `<meta name="theme-color">` and the pre-paint page background per mode (copies of --c-bg). */
-  chrome: { light: { themeColor: string; bg: string }; dark: { themeColor: string; bg: string } };
-}
 
 export interface WorldMascot {
   id: string;
@@ -55,25 +35,15 @@ export interface WorldArt {
   mascots: Record<string, string>;
   /** collectible id → SVG markup. */
   collectibles: Record<string, string>;
-  /** SVG sprite with `<symbol>`s: divider, corner, bullet, badge-frame, bubble-tail, pattern-a, pattern-b. */
-  ornaments: string;
 }
 
 export interface WorldDefinition {
   /** = pack id; the `data-world` value. */
   id: string;
-  /** World name per UI language (Settings). */
-  name: Record<string, string>;
-  defaultTheme: string;
-  themes: WorldTheme[];
   mascots: WorldMascot[];
   defaultMascot: string;
   progressMetaphor: { id: string; name: Record<string, string>; collectibles: WorldCollectible[] };
   transition: 'wipe' | 'flip' | 'fade';
-  /** Mascot lines: event → UI language → lines (calm, no guilt; UI_SPEC §11). */
-  copy: Record<MascotEvent, Record<string, string[]>>;
-  /** Loads the theme's token CSS (side effect: the stylesheet is attached). */
-  loadTheme(themeId: string): Promise<unknown>;
   loadArt(): Promise<WorldArt>;
   /** Repo path of the cultural-review note. */
   culturalReviewNote: string;
@@ -82,7 +52,6 @@ export interface WorldDefinition {
 /** UI_SPEC §4.1 root attributes. */
 export interface RootAttrs {
   world: string;
-  theme: string;
   mode: 'light' | 'dark';
   motion: 'full' | 'reduced';
   contrast: 'normal' | 'high';
@@ -115,10 +84,8 @@ export function normalizeAppearance(raw: unknown): AppearancePrefs {
 /** The record the pre-paint script reads (UI_SPEC §4.1). */
 export interface AppliedWorld {
   world: string;
-  theme: string;
   /** The last pack world shown (the start world after a restart when following the language). */
   packWorld?: string;
-  chrome?: WorldTheme['chrome'];
 }
 
 /** Applies root attributes and runs world transitions (implemented in providers: the only DOM writer for theming). */

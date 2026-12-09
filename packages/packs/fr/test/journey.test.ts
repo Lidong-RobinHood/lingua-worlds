@@ -10,6 +10,9 @@ import { manifest, pack } from '../src/index';
 const journey = await pack.journey!.load();
 const { themes } = await pack.themes!.load();
 
+/** UI_SPEC §6: French 17–19 px serif, line height 1.55–1.65 */
+const READING = { font: 'Iowan Old Style, Palatino Linotype, Palatino, Georgia, Hiragino Mincho ProN, serif', lineHeight: 1.6, size: '1.15rem' };
+
 describe(`${manifest.id} journey (ADR-0056)`, () => {
   it('has the declared shape', () => {
     const r = packJourneySchema.safeParse(journey);
@@ -29,6 +32,10 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(journey.places.length).toBeGreaterThanOrEqual(1);
     for (const p of journey.places) expect(journey.guide.greetings.some((g) => g.placeId === p.id), p.id).toBe(true);
     expect(journey.guide.greetings.some((g) => !g.placeId)).toBe(true);
+  });
+
+  it('keeps the reading type of UI_SPEC §6 (moved here from the removed world theme, ADR-0048 status note)', () => {
+    expect(journey.reading).toEqual(READING);
   });
 
   it('gives every colour role in the day and the night palette as a plain hex colour', () => {

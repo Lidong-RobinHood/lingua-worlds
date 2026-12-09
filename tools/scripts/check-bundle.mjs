@@ -11,7 +11,6 @@ const KB = 1024;
 const BUDGET = {
   html: 14 * KB, // HTML + critical CSS (gz)
   initialJs: 150 * KB, // gz
-  worldCss: 12 * KB, // gz, per world
   fonts: 150 * KB, // WOFF2 on first load
   precache: 1.5 * KB * KB, // install without packs
 };
@@ -48,11 +47,6 @@ const fontFiles = new Set();
 for (const f of css) for (const m of readFileSync(join(DIST, f), 'utf8').matchAll(/url\(([^)]+\.woff2)\)/g)) fontFiles.add(m[1].replace(/^['"]?(\.\/|\/[^)]*?assets\/)?/, 'assets/').replace(/['"]$/, ''));
 const fonts = [...fontFiles].filter((f) => existsSync(join(DIST, f))).reduce((t, f) => t + size(f), 0);
 
-// world CSS: chunks whose source lives in a worlds folder
-const worldCss = Object.entries(mf)
-  .filter(([k]) => /\/worlds?\//.test(k))
-  .flatMap(([, c]) => [...(c.css ?? []), ...(c.file.endsWith('.css') ? [c.file] : [])]);
-
 // precache list from the generated service worker, minus pack content
 const packFiles = new Set(Object.entries(mf).filter(([k]) => /packages\/packs\//.test(k)).map(([, c]) => c.file));
 const sw = readFileSync(join(DIST, 'sw.js'), 'utf8');
@@ -65,7 +59,6 @@ const rows = [
   ['Initial JS (gz)', initialJs, BUDGET.initialJs],
   ['Fonts on first load', fonts, BUDGET.fonts],
   ['Precached install (no packs)', precache, BUDGET.precache],
-  ...worldCss.map((f) => [`World CSS ${f} (gz)`, gz(f), BUDGET.worldCss]),
 ];
 let fail = 0;
 for (const [name, v, b] of rows) {

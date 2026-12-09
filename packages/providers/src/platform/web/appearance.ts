@@ -112,16 +112,15 @@ export class WebAppearance implements AppearancePort {
   apply(a: RootAttrs, record: AppliedWorld): void {
     const root = document.documentElement;
     root.dataset.world = a.world;
-    root.dataset.theme = a.theme;
     root.dataset.mode = a.mode;
     root.dataset.motion = a.motion;
     root.dataset.contrast = a.contrast;
     root.dataset.focus ??= 'off';
     root.dataset.calm ??= 'off';
-    // the pre-paint background is only a bridge until the world CSS is attached
+    // the pre-paint background is only a bridge until the stylesheet is attached
     root.style.backgroundColor = '';
     writeJson(KEY_WORLD, record);
-    // ADR-0056: the browser chrome takes the page colour of the journey palette (falls back to the world's)
+    // ADR-0056: the browser chrome takes the page colour of the journey palette (falls back to the neutral colour)
     if (!this.syncChrome()) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', a.themeColor);
   }
   async transition(a: RootAttrs, record: AppliedWorld, style: WorldDefinition['transition']): Promise<void> {

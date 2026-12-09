@@ -1,7 +1,7 @@
 // ADR-0056 §6 phase 4 — the passport in Me (UI_SPEC §3.11): every place visited in the current language, its stamp,
 // the first and the last visit and the number of visits. A stamp means "I was there" and is never taken away; mastery
 // is counted separately above it (ALGORITHMS §17 untouched). A pack without journey data shows nothing.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { helpLangs } from '@lw/core';
 import type { PassportPlace } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -11,13 +11,14 @@ import { Stamp } from '../../ui/components/journey/Parts';
 import { glossOf } from '../../ui/components/journey/vars';
 import { dateLabel, useJourney } from './context';
 
-export default function MePassport({ lang }: { lang: string }) {
+export default function MePassport({ lang, focus = false }: { lang: string; /** opened from the Journal's link: bring the passport into view */ focus?: boolean }) {
   const s = useServices();
   const { lang: uiLang } = useI18n();
   const { tj, journey, lang: journeyLang } = useJourney();
   const { profile } = useProfile();
   const [book, setBook] = useState<PassportPlace[] | undefined>();
   const data = journeyLang === lang ? journey : undefined;
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!profile || !data) return;
@@ -28,6 +29,10 @@ export default function MePassport({ lang }: { lang: string }) {
     };
   }, [s, profile, lang, data]);
 
+  useEffect(() => {
+    if (focus && book) ref.current?.scrollIntoView?.({ block: 'start' });
+  }, [focus, book]);
+
   if (!profile || !data || !book) return null;
   const tl = s.packs.find((p) => p.pack.manifest.lang === lang)?.pack.manifest.bcp47 ?? '';
   const visited = book.flatMap((v) => {
@@ -35,7 +40,7 @@ export default function MePassport({ lang }: { lang: string }) {
     return place ? [{ v, place }] : [];
   });
   return (
-    <section className="card stack" aria-labelledby="me-passport" data-testid="me-passport">
+    <section ref={ref} className="card stack" aria-labelledby="me-passport" data-testid="me-passport">
       <h2 className="section-title" id="me-passport">
         {tj('journey.passport')}
       </h2>

@@ -170,7 +170,6 @@ export const aiDe: Record<AiKey, string> = {
   'ptt.speak': 'Sprechen',
   'ptt.stop': 'Stopp',
   'ptt.transcribing': 'Wird erkannt…',
-  'ptt.help': 'Deine Stimme geht an deinen Sprachdienst; du kannst den Text vor dem Senden bearbeiten.',
   'ptt.failed': 'Die Spracherkennung hat diesmal nicht geklappt. Tipp deine Zeile stattdessen.',
   'ptt.noMic': 'Hier ist kein Mikrofon verfügbar. Tipp deine Zeile stattdessen.',
 };

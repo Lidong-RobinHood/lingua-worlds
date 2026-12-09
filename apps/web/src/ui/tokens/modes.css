@@ -8,35 +8,30 @@
 }
 
 /* High contrast (§7: AAA 7:1). Generic per mode, so every world stays readable; the world keeps its ornaments.
-   :root + two attributes (0,3,0) outranks any theme block ([data-theme][data-mode], 0,2,0). */
+   :root + two attributes (0,3,0); the journey mapping in train.css steps aside under high contrast. */
 :root[data-contrast='high'][data-mode='light'] {
   --c-bg: #ffffff; --c-surface: #ffffff; --c-surface-2: #f0f0f0; --c-text: #000000; --c-text-muted: #2e2e2e;
   --c-primary: #002f6c; --c-on-primary: #ffffff; --c-accent: #ffd23f; --c-on-accent: #000000;
-  --c-ok: #0a4527; --c-retry: #4f3200; --c-line: #595959; --c-focus: #002f6c; --pattern-opacity: 0; --e-1: none; --e-2: none; --e-3: none;
+  --c-ok: #0a4527; --c-retry: #4f3200; --c-line: #595959; --c-focus: #002f6c; --e-1: none; --e-2: none; --e-3: none;
   --c-ok-soft: #dde5e1; --c-retry-soft: #fff3cd; --c-primary-soft: #e0e6ed;
 }
 :root[data-contrast='high'][data-mode='dark'] {
   --c-bg: #000000; --c-surface: #0a0a0a; --c-surface-2: #1a1a1a; --c-text: #ffffff; --c-text-muted: #e3e3e3;
   --c-primary: #a8ccff; --c-on-primary: #000000; --c-accent: #ffd23f; --c-on-accent: #000000;
-  --c-ok: #95f0b9; --c-retry: #ffc977; --c-line: #a6a6a6; --c-focus: #ffef5a; --pattern-opacity: 0; --e-1: none; --e-2: none; --e-3: none;
+  --c-ok: #95f0b9; --c-retry: #ffc977; --c-line: #a6a6a6; --c-focus: #ffef5a; --e-1: none; --e-2: none; --e-3: none;
   --c-ok-soft: #202f26; --c-retry-soft: #362e14; --c-primary-soft: #1d2127;
 }
 
-/* Focus mode (§8): no pattern, ornaments or mascot (a tiny static icon), flat elevation, body font, ×1.1 text. */
-:root[data-focus='on'] { --pattern-opacity: 0; --e-1: none; --e-2: none; --e-3: none; --font-display: var(--font-text); --text-scale: 1.1; }
-:root[data-focus='on'] .ornament, :root[data-focus='on'] .world-pattern { display: none; }
+/* Focus mode (§8): no ornaments or mascot (a tiny static icon), flat elevation, body font, ×1.1 text. */
+:root[data-focus='on'] { --e-1: none; --e-2: none; --e-3: none; --font-display: var(--font-text); --text-scale: 1.1; }
 :root[data-focus='on'] .mascot-slot { width: 24px; height: 24px; }
-:root[data-focus='on'] .mascot-bubble { display: none; }
 
 /* Calm mode (§8): surprise rewards and pop-ups hidden; the collectibles page stays. */
 :root[data-calm='on'] .surprise { display: none; }
 
-/* Reduced transparency (§7). */
-@media (prefers-reduced-transparency: reduce) { :root { --pattern-opacity: 0; } }
-
 /* Forced colours (§7): ornaments hidden, borders in CanvasText, system colours win. */
 @media (forced-colors: active) {
-  .ornament, .world-pattern, .mascot-slot { display: none !important; }
+  .mascot-slot { display: none !important; }
   .card, .btn, .pill, .metaphor-slot { border: 1px solid CanvasText; }
   :focus-visible { outline-color: Highlight; }
 }

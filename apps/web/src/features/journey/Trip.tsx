@@ -9,7 +9,7 @@ import './trip.css';
 import { useEffect, useMemo, useState } from 'react';
 import { helpLangs, introOf, tripStops } from '@lw/core';
 import type { ContentUnitRow, JourneyText, StampRow, UnitMasteryState } from '@lw/core';
-import { useI18n } from '../../state/i18n';
+import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -47,7 +47,7 @@ const STATE_KEY: Record<UnitMasteryState, MessageKey> = { new: 'path.state.new',
 
 export default function Trip() {
   const s = useServices();
-  const { t } = useI18n();
+  const { t, lang: uiLang } = useI18n();
   const { tj, journey, ready, lang: journeyLang } = useJourney();
   const nav = useNav();
   const { profile, currentLang: lang } = useProfile();
@@ -208,15 +208,18 @@ export default function Trip() {
           <p className="muted small">{t(STATE_KEY[open.state])}</p>
           <ul className="card flush plain" aria-label={t('path.inside')}>
             {open.units.map((u) => {
-              const info = introOf(u.row, helpLangs(profile));
+              const info = introOf(u.row, helpLangs(profile), entry?.pack.manifest.grammarFormLang);
               return (
                 <li key={u.row.id} className="list-row">
                   <span className="grow">
-                    <span lang={tl}>{info.headline}</span>
-                    <span className="muted small" lang={info.meaningLang}>
-                      {' '}
-                      · {info.meaning}
-                    </span>
+                    <span lang={info.headlineLang ?? tl}>{info.headline}</span>
+                    {info.headlineOnlyIn && <span className="muted small"> ({t('session.onlyIn', { lang: languageName(info.headlineOnlyIn, uiLang) })})</span>}
+                    {info.meaning !== info.headline && (
+                      <span className="muted small" lang={info.meaningLang}>
+                        {' '}
+                        · {info.meaning}
+                      </span>
+                    )}
                   </span>
                   <span className="badge" data-state={u.state}>
                     {t(STATE_KEY[u.state])}

@@ -29,19 +29,8 @@ function sticker(i: number, motif: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="rotate(${tilt} 32 32)"><rect x="5" y="5" width="54" height="54" rx="8" fill="#fffdf9" stroke="${NAVY}" stroke-width="2"/><rect x="9" y="9" width="46" height="46" rx="5" fill="none" stroke="${BRASS}" stroke-width="1"/>${motif}</g></svg>`;
 }
 
-const STRIPES = [0, 1, 2, 3, 4, 5].map((k) => `<rect x="${k * 20}" y="0" width="10" height="8" fill="currentColor"/>`).join('');
-const ORNAMENTS = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
-<symbol id="orn-divider" viewBox="0 0 120 12"><path d="M4 6h46M70 6h46" stroke="currentColor" stroke-width="1"/><path d="M4 9h46M70 9h46" stroke="currentColor" stroke-width="0.5"/><circle cx="60" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-<symbol id="orn-corner" viewBox="0 0 24 24"><path d="M2 22V2h20M6 22V6h16" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
-<symbol id="orn-bullet" viewBox="0 0 12 12"><path d="M6 1l5 5-5 5-5-5z" fill="currentColor"/></symbol>
-<symbol id="orn-badge-frame" viewBox="0 0 64 64"><rect x="5" y="5" width="54" height="54" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="9" width="46" height="46" rx="5" fill="none" stroke="currentColor"/></symbol>
-<symbol id="orn-bubble-tail" viewBox="0 0 16 16"><path d="M0 0h16L4 16Z" fill="currentColor"/></symbol>
-<symbol id="orn-pattern-a" viewBox="0 0 120 8">${STRIPES}</symbol>
-<symbol id="orn-pattern-b" viewBox="0 0 40 40"><circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="2" fill="currentColor"/></symbol>
-</svg>`;
 
 export const art: WorldArt = {
   mascots: { pigeon },
   collectibles: Object.fromEntries(MOTIFS.map(([id, m], i) => [`fr-carnet-${id}`, sticker(i, m)])),
-  ornaments: ORNAMENTS,
 };

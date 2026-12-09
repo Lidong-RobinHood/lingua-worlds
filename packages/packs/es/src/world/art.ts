@@ -38,18 +38,8 @@ function tile(motif: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" fill="#fff"/>${CORNERS}<rect x="1" y="1" width="62" height="62" fill="none" stroke="${COBALT}" stroke-width="2"/>${motif}</svg>`;
 }
 
-const ORNAMENTS = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
-<symbol id="orn-divider" viewBox="0 0 120 12"><path d="M4 6h46M70 6h46" stroke="currentColor" stroke-width="1.5"/><path d="M60 1l5 5-5 5-5-5z" fill="currentColor"/></symbol>
-<symbol id="orn-corner" viewBox="0 0 24 24"><path d="M0 0h12A12 12 0 0 1 0 12Z" fill="currentColor"/></symbol>
-<symbol id="orn-bullet" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" fill="currentColor"/></symbol>
-<symbol id="orn-badge-frame" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-<symbol id="orn-bubble-tail" viewBox="0 0 16 16"><path d="M0 0h16L4 16Z" fill="currentColor"/></symbol>
-<symbol id="orn-pattern-a" viewBox="0 0 40 40"><path d="M20 4l16 16-16 16L4 20z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="4" fill="currentColor"/></symbol>
-<symbol id="orn-pattern-b" viewBox="0 0 40 40"><path d="M0 0h20A20 20 0 0 1 0 20ZM40 40H20A20 20 0 0 1 40 20Z" fill="currentColor"/></symbol>
-</svg>`;
 
 export const art: WorldArt = {
   mascots: { lola },
   collectibles: Object.fromEntries(MOTIFS.map(([id, m]) => [`es-tile-${id}`, tile(m)])),
-  ornaments: ORNAMENTS,
 };

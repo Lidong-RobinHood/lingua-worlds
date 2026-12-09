@@ -76,13 +76,13 @@ The first screen (a 412 × 839 phone) holds, without scrolling, items 1–5:
 2. **"Next stop" / "Arrived"** and the city in large header type; city and place in the target language below (normal case).
 3. **Window view** as a low header strip: the place as an isometric scene behind a rounded train-window frame, sky and a distant layer; gentle parallax, off under reduced motion. One labelled image for screen readers.
 4. **Today's ticket** = today's session plan: from → to (stations in the target language), place, guide, and the ride ("8 steps · about 5 min"). On the ticket's stub two chips: the **time chip** ("5 min ▾" → a small sheet with 2 / 5 / 15 / 30 / 60 min, or the episode lengths for audio; the deep-session note and its why-lines for 30/60 are in this sheet) and the **place · sound chip** (→ the "Where are you?" sheet). Both are the remembered settings.
-5. **One** start button ("Board for …"; "Continue the ride" for an unfinished session, with "Start a new session instead" under it). Board opens the **place screen**; audio contexts open the commute player (no place, no stamp); "Continue the ride" goes straight back into the session.
+5. **One** start button ("Board for …"; "Continue the ride" for an unfinished session, with "Start a new session instead" under it). Board opens the **place screen**; audio contexts open the commute player (no place, no stamp); "Continue the ride" goes straight back into the session. **Caught up** (learner check round 6 N6): when the plan has no steps (usually today's new-item budget, ALGORITHMS §15, is met and every review is scheduled later) the ride reads "All caught up for now · next reviews from 18:40 / tomorrow / on Friday, 11 Dec" (no "Leaves when you do"), and the start button becomes "Read in the station bookshop" (Library; reading only, nothing graded) — never a disabled button.
 5a. **Station kiosk** (ADR-0058, owner decision 7 Dec 2026): directly below the start button, one small card with one tip a day from the Library corner ("From the corner · Easy read / Watch tip · level", the title in the target language, at most two lines of description, one button "Read it" / "More in the corner" into Library → Corner). It never pushes the start button off the first screen, shows nothing for a pack without a corner, and makes no request. Its own chunk, loaded after the first paint.
 6. Daily-minutes ring (tap: daily goal). No points, no streaks, nothing "missed".
 7. **The guide:** portrait, name, one invitation in the target language (reading size, sentence case) with "Listen" (device voice, where one exists) and "Show translation".
-8. **Passport:** one stamp per visited place (city, place, date of the first visit; "Visits: n"), with the standing note that a stamp means "I was there" and mastery is shown in Me.
-9. **Journal pages**, newest first: city, date, the learner's own verified line ("Written by you" / "Built by you from word pieces" / "Copied from the scene" for a copy-typed echo line / none that day; the same label shows on the stamp moment), the three facts, and — when kept — "Play voice note" / "Remove voice note".
-10. The unreviewed note for AI-drafted places; the week's culture strip, the commute recap and "More for you" (quests, calendar, culture shelf, story, exam practice, collectibles). A pack without journey data shows the same screen without a place (plain ticket, no window, no passport).
+8. **No passport here (owner decision 9 Dec 2026: one passport, in Me, §3.11).** Each journal page carries the stamp of its visit, and below the pages a quiet link "Your passport is in Me — open it" (`#/progress?show=passport`, which brings the Me passport into view) appears once a place has a stamp.
+9. **Journal pages**, newest first: the visit's stamp, city, date, the learner's own verified line ("Written by you" / "Built by you from word pieces" / "Copied from the scene" for a copy-typed echo line / none that day; the same label shows on the stamp moment), the three facts, and — when kept — "Play voice note" / "Remove voice note".
+10. The unreviewed note for AI-drafted places; the week's culture strip, the commute recap and "More for you" (quests, calendar, culture shelf, story, exam practice, collectibles). A pack without journey data shows the same screen without a place (plain ticket, no window, no pages).
 
 **Place screen** (`#/place/:lang/:placeId`, full screen, no tab bar): a close button back to the Journal and "Arrived · <city>"; the place's name in the target language (largest), its translation and city; the scene in the full window; the guide's short line ("Listen", "Show translation"); "Here today": listen · speak · read · write, mixed in one visit, and "Visits: n" on a later visit; ONE button docked at the bottom edge, **"Start the visit"**, with the plan under it ("8 steps · about 5 min"). An address the pack does not know goes back to the Journal.
 
@@ -147,6 +147,7 @@ after check (correct):  "✓"  + model answer + natural variant toggle + tip chi
 after check (incorrect): "Almost / おしい / Presque / Casi" (copy from pack) + diff highlight + explanation + [I was right]
 ```
 - "I was right" is a text link (not a button) and logs an override (ALGORITHMS §3).
+- **New-item card headline** (learner check round 6 N4): a grammar unit whose `form` is a name rather than a TL pattern (pack `grammarFormLang`) is headed by its short title in the app language (the unit's gloss there); without one the name stays and a small line says "in English only" (the Library's rule). The Trip's "Along the line" sheet follows the same rule. A meaning line equal to the headline is not repeated.
 - **The main button is always on screen** (learner check, 4 Dec 2026). While asking, the answer dock (field, accent bar, the two Check buttons — or the Check buttons alone under word pieces, with "Type instead" below them) sticks to the bottom edge, above the on-screen keyboard (`--kb`); the single big button of the other lesson screens (Got it, Continue, Check on the echo) sticks the same way. In the feedback panel the content scrolls inside the panel and Next stays pinned under it; the panel never grows over the top bar. With a short viewport (≤ 560 px high) or the keyboard open (`--kb-open`), the prompt card is compact and stays pinned under the top bar, tips and bottom padding are dropped, so the question cannot scroll away above the answer field.
 - **Say it** (ADR-0055 addendum): on the natural-speed or opening-scene screen a small card "Say it" with the speaking control may appear under the text (after the voice): optional, at most once per lesson, skipped by the screen's own Continue. See ALGORITHMS §9.5a.
 - **Word pieces** (ADR-0047): for a new item's first typed attempt, the re-ask after a miss and reviews with stability < 2 d (screen only, setting "Offer word pieces", default on) the answer area starts as an answer line plus a bank of chunky piece buttons (≥ 48 px, `lang` set, pack typography on labels); tapping a piece places it, tapping a placed piece returns it; the same two Check buttons submit. A calm caption says it is an easier step that does not count towards mastered, and a "Type instead" link is always visible (the typed input then offers "Use pieces"). Pieces answers are listed apart on the session end ("1 built from pieces"), never as retrievals.
@@ -276,28 +277,28 @@ Easy reads and things to watch, for any pack that declares the `corner` capabili
 ## 4. Worlds, tokens and theming
 
 ### 4.1 Root attributes (set before first paint by the bootstrap script from local settings)
-`<html lang="<uiLang>" data-shell="journey" data-world="<packId|neutral>" data-theme="<themeId>" data-mode="light|dark" data-motion="full|reduced" data-focus="off|on" data-calm="off|on" data-contrast="normal|high">`. ADR-0056: the pre-paint script also puts the journey colours last used on the root (`--jd-*` day, `--jn-*` night, `--sd-*` / `--sn-*` scenes; stored by the appearance adapter under `lingua-worlds:shell-skin`, custom properties with plain colour values only) and sets `<meta name="theme-color">` to the page colour of the mode; `ui/tokens/train.css` (first stylesheet) maps them onto the §4.2 tokens, so no other colours flash at start. Content blocks carry their own `lang` attributes (TL, support language).
+`<html lang="<uiLang>" data-shell="journey" data-world="<packId|neutral>" data-mode="light|dark" data-motion="full|reduced" data-focus="off|on" data-calm="off|on" data-contrast="normal|high">`. ADR-0056: the pre-paint script also puts the journey colours last used on the root (`--jd-*` day, `--jn-*` night, `--sd-*` / `--sn-*` scenes, and the pack's reading type `--font-text --lh-text --fs-reading`; stored by the appearance adapter under `lingua-worlds:shell-skin`, custom properties with plain values only) and sets `<meta name="theme-color">` to the page colour of the mode; `ui/tokens/train.css` (first stylesheet) maps them onto the §4.2 tokens, so no other colours flash at start. Content blocks carry their own `lang` attributes (TL, support language).
 
 ### 4.2 Token set (names fixed; W7b §6.2)
 ADR-0048 addendum (owner decision, 3 Dec 2026): **one coherent cartoon look.** Shape, the shared type tokens and motion are defined once in `base.css`; a world defines only the colour tokens, its reading type (`--font-text --lh-text --fs-reading`) and its pattern. A world never overrides a shape, outline, shadow, UI/heading type or motion token (checked in `aa.test.ts`).
 - Colour (every world, light and dark): `--c-bg --c-surface --c-surface-2 --c-text --c-text-muted --c-primary --c-on-primary --c-accent --c-on-accent --c-ok --c-retry --c-line --c-focus --c-ornament --c-ornament-2` (light and dark).
 - Shape (base.css only): `--r-sm --r-md --r-lg --r-pill --bw --e-1 --e-2 --e-3 --frame-style` and the app-shell tokens `--r-btn --r-card --r-sheet --depth --bw-chunky`; elevation is a hard offset shadow in `--c-line-edge` (cartoon outline language).
-- Type: `--font-display --font-script --font-ui --lh-heading --fs-body-min` (base.css only; rounded display face) and `--font-text --lh-text --fs-reading` (per world: the reading face for the target language, §6); global scale `--t-xs … --t-hero` and `--text-scale: 1 | 1.15 | 1.3 | 1.5`.
+- Type: `--font-display --font-script --font-ui --lh-heading --fs-body-min` (base.css only; rounded display face) and `--font-text --lh-text --fs-reading` (per pack: the reading face for the target language, §6; from the pack's journey data `reading`, base.css otherwise); global scale `--t-xs … --t-hero` and `--text-scale: 1 | 1.15 | 1.3 | 1.5`.
 - Motion (base.css only): `--ease-world` (short bouncy spring), `--motion-energy` (1), durations `--d-instant 80ms --d-fast 140ms --d-base 240ms --d-slow 420ms --d-reward 900ms`, `--reward-style`.
-- Pattern: `--pattern-bg`, `--pattern-opacity`. Spacing `--s-0 … --s-8` (4 px base). Z-layers: base 0 / sticky 10 / sheet 20 / toast 30 / modal 40.
+- Spacing `--s-0 … --s-8` (4 px base). Z-layers: base 0 / sticky 10 / sheet 20 / toast 30 / modal 40.
 - Neutral world (`data-world="neutral"`) for Settings/About when no pack is pinned.
 
 ### 4.3 Files
 ```
 apps/web/src/ui/tokens/base.css            # world-neutral scales
 apps/web/src/ui/tokens/modes.css           # reduced motion, focus, calm, high contrast, forced-colors
-packages/packs/<id>/src/world/themes/<themeId>.css   # [data-theme="<themeId>"][data-mode="light|dark"] { … }
+apps/web/src/ui/tokens/train.css           # ADR-0056 journey look: maps the pack's journey palettes onto the tokens
 ```
-Default themes (ADR-0014): `ja-sakura`, `fr-cafe`, `es-azulejo` — one theme and one mascot per world until after the ES pilot; extra themes (`ja-tokyo`, `ja-manga`, `fr-nouveau`, `fr-provence`, `es-verbena`, `es-costa`) are [P]. Only the active world's CSS, ornaments, fonts and sfx are loaded; others are prefetched on idle (not with Save-Data).
+The pack colour themes of ADR-0014/ADR-0048 (`ja-sakura`, `fr-cafe`, `es-azulejo`) were removed on 9 Dec 2026 (owner decision; superseded by ADR-0056): colours and reading type come from the pack's journey data. One mascot per world until after the ES pilot. Only the active world's art (mascot, album) is loaded.
 
 ### 4.4 Mascots, collectibles, originality
 - Mascot rig slots: `#body #head #eyes #mouth #brows #cheeks #prop-left #prop-right #accessory #fx #speech-anchor`; 6 expressions (neutral, happy, wow, oops-kind, thinking, sleepy); CSS classes `idle react-correct react-retry celebrate`; sizes 56 / 120 / 240 px; ≤ 10 KB; `aria-hidden`.
-- Mascot appears on Home, feedback toasts, session end, empty states; never inside the study card (unless "companion in cards" is on). Can be switched off ("text-only feedback").
+- Since ADR-0056 the mascot stands alone only on the welcome, empty states and About (no mascot lines; the ADR-0048 mascot copy was removed on 9 Dec 2026).
 - Collectibles carry a micro-lesson on the back (phrase/proverb in TL + support gloss).
 - Originality guard-rails (W7 §0.1): geometric primitives, no franchise resemblance, reverse-image check, `DESIGN_PROVENANCE.md` entry; AI imagery only for mood boards, then hand-redrawn SVG.
 
@@ -322,7 +323,7 @@ On language switch: mascot wave → `data-world` change after 120 ms → View Tr
 |---|---|---|
 | `TlText` | `text, lang, tokens?, aids?, natural?` | sets `lang`; applies `pack.text.typography.display` (display only); renders ruby/IPA/stress via pack reading aids; tap-to-lookup segments |
 | `RubyText` | `segments, mode` | native `<ruby>`, `rt` 0.5–0.55 em, `user-select: none` on `rt`, reserved height in tap mode |
-| `AnswerInput` | `pack, mode, onSubmit(sure: boolean)` | IME-safe (ignore Enter while composing / until `compositionend`), accent bar from `pack.input.accentBar`, `autocapitalize/autocorrect/spellcheck` off, `lang` attr |
+| `AnswerInput` | `pack, mode, onSubmit(sure: boolean)` | IME-safe (ignore Enter while composing / until `compositionend`), accent bar from `pack.input.accentBar` (in the lesson dock one row that scrolls sideways; the edge with more keys fades so the next key shows half — learner check round 6), `autocapitalize/autocorrect/spellcheck` off, `lang` attr |
 | `SubmitPair` | `onSure, onUnsure, disabled` | two 56 px buttons, labelled text (not colour only) |
 | `TaskRenderer` | `item, pack, onEvidence` | registry lookup by `TaskDef.renderer`; renderers never compute ratings |
 | `ChoiceGrid` | `options, perception: true` | refuses to render if `perception` is false and not in Mock-Exam mode (dev assertion) |
@@ -340,7 +341,7 @@ On language switch: mascot wave → `data-world` change after 120 ms → View Tr
 | `MascotSlot` | `expression, size` | reduced motion → static swap |
 | `Sheet`, `Toast`, `Stamp`, `ProgressBar`, `Segmented`, `Chip`, `Card`, `Button`, `EmptyState` | — | W7 §3.8 inventory |
 
-i18n: all UI strings in `apps/web/src/i18n/{en,de,zh}.json` (keys checked in CI); mascot copy comes from the pack per UI language.
+i18n: all UI strings in `apps/web/src/i18n/{en,de,zh}.json` (keys checked in CI).
 
 ---
 
@@ -416,9 +417,8 @@ Font loading: preload one critical file per world; JP tiered subsets (kana + cor
 |---|---|
 | HTML + critical CSS | ≤ 14 KB |
 | Initial JS (shell + React + router) | ≤ 150 KB gz (React; route-level code-split; providers lazy) |
-| World CSS | ≤ 12 KB gz per world |
 | Fonts on first load | ≤ 150 KB WOFF2 |
-| Mascot / ornaments | ≤ 10 KB / ≤ 15 KB per theme |
+| Mascot | ≤ 10 KB per world |
 | SFX per world | ≤ 150 KB |
 | LCP / TTI (throttled 4G mid phone) | < 2.0 s / < 3.0 s |
 | Precached install (no packs) | ≤ 1.5 MB |

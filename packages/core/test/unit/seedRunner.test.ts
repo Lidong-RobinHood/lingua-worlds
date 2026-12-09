@@ -26,6 +26,23 @@ describe('seedUnitOf / introOf', () => {
     const exOnly: ContentUnitRow = { id: 'xx.gram.G4', kind: 'grammar', difficulty: 50, json: { record: { form: 'Z', meaning: 'm', glosses: { qq: 'm' }, examplePattern: 'Zo.', exampleTranslation: null } } };
     expect(introOf(exOnly, ['qq'])).toEqual({ headline: 'Z', meaning: 'm', meaningLang: 'qq', example: 'Zo.' });
   });
+  // learner check round 6 (N4): a grammar `form` that is a name in another language (the pack's `grammarFormLang`, e.g.
+  // the curriculum's notes language) gives way to the short title in the app language; without one it stays and says so
+  it('uses the short title in the app language when the grammar form is a name in another language', () => {
+    const named: ContentUnitRow = { id: 'xx.gram.G5', kind: 'grammar', difficulty: 3, json: { record: { form: 'courtesy words (tak, pli)', meaning: 'courtesy words', glosses: { qq: 'courtesy words', yy: 'Höflichkeit' } } } };
+    expect(introOf(named, ['yy', 'qq'], 'qq')).toMatchObject({ headline: 'Höflichkeit', headlineLang: 'yy', meaning: 'Höflichkeit' });
+    expect(introOf(named, ['yy', 'qq'], 'qq')).not.toHaveProperty('headlineOnlyIn');
+    // no short title in the app language: the name stays, marked as being in its language only
+    expect(introOf(named, ['zz', 'qq'], 'qq')).toMatchObject({ headline: 'courtesy words (tak, pli)', headlineLang: 'qq', headlineOnlyIn: 'qq' });
+    // the app language is the name's language: the full name stays, unmarked
+    expect(introOf(named, ['qq'], 'qq')).toMatchObject({ headline: 'courtesy words (tak, pli)', headlineLang: 'qq' });
+    expect(introOf(named, ['qq'], 'qq')).not.toHaveProperty('headlineOnlyIn');
+    // a target-language pattern (no grammarFormLang) and words are never replaced
+    expect(introOf(named, ['yy'])).toMatchObject({ headline: 'courtesy words (tak, pli)' });
+    expect(introOf(named, ['yy'])).not.toHaveProperty('headlineLang');
+    expect(introOf(lex, ['de'], 'en')).toMatchObject({ headline: 'kaba' });
+    expect(introOf(lex, ['de'], 'en')).not.toHaveProperty('headlineLang');
+  });
 });
 
 describe('checkGloss (meaning recall)', () => {

@@ -43,7 +43,6 @@ export const speechZh: Record<SpeechKey, string> = {
   'speak.model.err.notPublished': '网站上还没有语音模型。',
   'speak.model.err.noSpace': '存储空间不足，无法保存语音模型。',
   'speak.model.err.other': '下载没有完成。请再点一次。',
-  'speak.offer.browser': '开启浏览器的语音识别',
   'speak.routeNow': '本机当前方式',
   'speak.sayIt.title': '跟着说',
   'speak.sayIt.help': '可选：大声说出这句话，再和示范对比。不计分。',

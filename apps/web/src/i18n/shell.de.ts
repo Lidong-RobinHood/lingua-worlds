@@ -84,7 +84,6 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'lang.manage': 'Sprachen verwalten',
   'finish.minute': 'Minute',
   'home.resumeLine': 'Du hast nach {done} von {n} aufgehört. Mach dort weiter.',
-  'home.resume': 'Weiter',
   'home.resumeFresh': 'Lieber neu beginnen',
   'toast.goal': 'Tagesziel: {n} Min.',
   'toast.saved': 'Gespeichert',

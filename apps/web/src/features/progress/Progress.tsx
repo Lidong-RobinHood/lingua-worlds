@@ -45,7 +45,7 @@ function Ruler({ name, position, label, ticks }: { name: string; position: numbe
   );
 }
 
-export function Progress() {
+export function Progress({ show }: { /** `passport`: the Me passport scrolls into view (the Journal's link) */ show?: string } = {}) {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
@@ -155,7 +155,7 @@ export function Progress() {
                   <p className="muted small">{t('progress.masteryHelp')}</p>
                 </div>
                 <Suspense fallback={null}>
-                  <MePassport lang={l.lang} />
+                  <MePassport lang={l.lang} focus={show === 'passport'} />
                 </Suspense>
                 {/* §3.11 progress metaphor (stamp book / carnet / mosaic) with the earned pieces (cumulative, also in calm mode) */}
                 {entry && <MetaphorAlbum pack={entry.pack} earned={collectibles.filter((r) => r.world === entry.pack.fun?.world).map((r) => r.designId)} glossLang={helpLangs(profile)[0] ?? m?.supportLanguages[0] ?? ''} />}

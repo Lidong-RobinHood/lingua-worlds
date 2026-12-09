@@ -24,7 +24,7 @@
   --d-instant: 80ms; --d-fast: 140ms; --d-base: 240ms; --d-slow: 420ms; --d-reward: 900ms;
   /* 8-pt spacing scale with 4-pt half steps (ADR-0048 addendum 2) */
   --s-0: 0; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px; --s-8: 48px;
-  --frame-style: solid; --reward-style: sticker; --pattern-bg: none; --pattern-opacity: 0;
+  --frame-style: solid; --reward-style: sticker;
   --z-base: 0; --z-sticky: 10; --z-sheet: 20; --z-toast: 30; --z-modal: 40;
   /* ADR-0048 playful shell */
   --r-btn: 16px; --r-card: 22px; --r-sheet: 28px; --depth: 4px; --bw-chunky: 2px;
@@ -102,6 +102,7 @@ button, .btn, .pill, .tab, [role='button'] { -webkit-tap-highlight-color: transp
 .badge[data-tone='quiet'] { background: var(--c-surface-2); color: var(--c-text); border: 1px solid var(--c-line); }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
 .tl { font-family: var(--font-text); font-size: var(--fs-reading); line-height: 1.7; }
+.intro-title { font-size: var(--fs-reading); line-height: 1.5; }
 .gap { display: inline-block; min-width: 3em; border-bottom: 3px solid var(--c-primary); border-radius: 2px; }
 /* highlighted word: the AA-checked accent pair (--c-on-accent on --c-accent ≥ 4.5 in every world, light and dark); the
    old 45 % tint left dark-mode text at 3.8–4.1 */

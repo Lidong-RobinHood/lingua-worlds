@@ -170,7 +170,6 @@ export const aiEn = {
   'ptt.speak': 'Speak',
   'ptt.stop': 'Stop',
   'ptt.transcribing': 'Transcribing…',
-  'ptt.help': 'Your voice goes to your speech provider; you can edit the text before sending.',
   'ptt.failed': 'Speech recognition did not work this time. Type your line instead.',
   'ptt.noMic': 'No microphone is available here. Type your line instead.',
 } as const;

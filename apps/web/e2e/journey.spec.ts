@@ -141,7 +141,9 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(page.getByTestId('ticket').getByTestId('time-chip')).toHaveText('5 min');
   await expect(page.getByTestId('ticket').getByTestId('place-chip')).toContainText('Sound on');
   await expect(page.getByTestId('goal-ring')).toBeVisible();
-  await expect(page.getByTestId('passport-empty')).toBeVisible();
+  // one passport, in Me (owner decision 9 Dec 2026): the Journal has no passport of its own
+  await expect(page.getByTestId('passport')).toHaveCount(0);
+  await expect(page.getByTestId('open-passport')).toHaveCount(0);
   // no guilt UI, no points
   await expect(page.getByTestId('journal')).not.toContainText(/streak|XP|points|overdue|missed/i);
   await bothModes(page, 'es-journal');
@@ -230,12 +232,13 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
     expect(voice[0]!.bytes).toBeGreaterThan(0);
   }
 
-  // back in the journal: arrived, the stamp is in the passport, the page shows the learner's own line
+  // back in the journal: arrived, the page shows the learner's own line with the stamp of the visit
   await moment.getByTestId('stamp-close').click();
   await page.getByTestId('journal').waitFor();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Arrived');
-  await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
   await expect(page.getByTestId('journal-page')).toHaveCount(1);
+  await expect(page.getByTestId('journal-page').getByTestId('stamp')).toHaveCount(1);
+  await expect(page.getByTestId('passport')).toHaveCount(0);
   if (line) await expect(page.getByTestId('journal-page')).toContainText(SOURCE_LABEL[source]!);
   await bothModes(page, 'es-journal-after');
   if (await page.getByTestId('voice-remove').count()) {
@@ -303,8 +306,24 @@ test('a session started from the Trip tab wears the frame and ends on the stamp 
   await expect(page.getByTestId('stamp-moment')).toHaveAttribute('data-place', 'es.place.valencia-mercado');
   await expect(page.getByTestId('stamp')).toBeVisible();
   await page.getByTestId('stamp-close').click();
-  await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
+  await expect(page.getByTestId('journal-page').getByTestId('stamp')).toHaveCount(1);
+  await expectPassport(page, 1);
 });
+
+/** The one passport (in Me, owner decision 9 Dec 2026), opened from the Journal's link: the place with its stamp,
+ * first and last visit and the number of visits. Comes back to the Journal. */
+async function expectPassport(page: Page, visits: number) {
+  await page.getByTestId('open-passport').click();
+  await expect(page).toHaveURL(/#\/progress\?show=passport/);
+  const place = page.getByTestId('me-passport-place');
+  await expect(place).toHaveCount(1);
+  await expect(place.getByTestId('stamp')).toHaveCount(1);
+  await expect(place).toContainText(/First visit .+ · last visit .+ · Visits: /);
+  await expect(place).toContainText(`Visits: ${visits}`);
+  await expect(page.getByTestId('me-passport')).toBeInViewport();
+  await page.goto('./#/');
+  await page.getByTestId('journal').waitFor();
+}
 
 // learner check S2-6: "Close the journal" was never on the first screen of the stamp moment (it sat under the real-life
 // card). It is docked at the bottom edge: on screen and not covered at 412 × 839 and 412 × 500 without scrolling, and
@@ -340,7 +359,8 @@ test('stamp moment: "Close the journal" is on the first screen at 839 and 500 px
     expect(w.y + w.height).toBeLessThanOrEqual(d.y - 4);
   }
   await close.click();
-  await expect(page.getByTestId('passport').getByTestId('stamp')).toHaveCount(1);
+  await expect(page.getByTestId('journal-page').getByTestId('stamp')).toHaveCount(1);
+  await expectPassport(page, 1);
 });
 
 // learner check S2-7: the place screen opened already scrolled down. A route change starts at the top of the page.

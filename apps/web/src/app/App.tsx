@@ -173,7 +173,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
   else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
-  else if (head === 'progress') screen = <Progress />;
+  else if (head === 'progress') screen = <Progress {...(query.show ? { show: query.show } : {})} />;
   else if (head === 'learn' && current && routeArg !== current) screen = <Redirect to={`/learn/${encodeURIComponent(current)}`} />;
   else if (head === 'learn') screen = <Trip key={current ?? ''} />;
   else if (head === 'practice') screen = <PracticeHub />;
@@ -209,15 +209,15 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
 
   // UI_SPEC §4: the world follows the language in use; only before a profile exists is it neutral.
   const neutralRoute = !profile.profile;
-  const announce = (w: { id: string; name: Record<string, string> } | undefined) => {
+  const announce = (w: { id: string } | undefined) => {
     const m = w && s.services.packs.find((p) => p.pack.world?.id === w.id)?.pack.manifest;
-    return i18n.t('worlds.loaded', { name: m?.displayName.native ?? w?.name[uiLang] ?? i18n.t('appearance.world.neutral') });
+    return i18n.t('worlds.loaded', { name: m?.displayName.native ?? i18n.t('appearance.world.neutral') });
   };
 
   return (
     <I18nContext.Provider value={i18n}>
       <ProfileContext.Provider value={profileValue}>
-        <WorldProvider {...((routeLang ?? current) ? { lang: routeLang ?? current } : {})} neutralRoute={neutralRoute} announce={announce}>
+        <WorldProvider {...((routeLang ?? current) ? { lang: routeLang ?? current } : {})} uiLang={uiLang} neutralRoute={neutralRoute} announce={announce}>
           <ToastHost>
             <Suspense fallback={null}>
               <JourneyShell tab={tab} uiLang={uiLang} lang={current}>

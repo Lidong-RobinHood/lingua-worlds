@@ -84,7 +84,6 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'lang.manage': '管理语言',
   'finish.minute': '分钟',
   'home.resumeLine': '你在第 {done} / {n} 步停下了。从这里继续吧。',
-  'home.resume': '继续',
   'home.resumeFresh': '改为开始新的练习',
   'toast.goal': '每日目标：{n} 分钟',
   'toast.saved': '已保存',
