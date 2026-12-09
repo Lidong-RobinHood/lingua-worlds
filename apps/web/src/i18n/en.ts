@@ -56,6 +56,7 @@ export const en = {
   'session.progress': '{i} / {n}',
   'session.close': 'End session',
   'session.new': 'New',
+  'session.onlyIn': 'in {lang} only',
   'session.introGotIt': 'Got it',
   'session.situation': 'Situation: {s}',
   "session.fill": "Complete the sentence",

@@ -231,6 +231,10 @@ export interface PackManifestLite {
   frontier: FrontierParams;
   /** Pack copy shown by generic screens (UI_SPEC §3.3, §11). */
   copy: { almost: string };
+  /** The language a grammar unit's `form` is written in when the curriculum gives a name, not a target-language
+   * pattern (same as the Library's `formLang`); generic screens then show the short title in the app language
+   * (learner check round 6 N4). Absent: `form` is target-language text. */
+  grammarFormLang?: string;
   /** LANGUAGE_PACK_SPEC §2 world summary: the pack's world (data-world = id) and its mascot (M3). */
   world?: { id: string; mascots: string[]; defaultMascot: string };
 }

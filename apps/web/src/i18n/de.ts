@@ -57,6 +57,7 @@ export const de: Record<MessageKey, string> = {
   'session.progress': '{i} / {n}',
   'session.close': 'Einheit beenden',
   'session.new': 'Neu',
+  'session.onlyIn': 'nur auf {lang}',
   'session.introGotIt': 'Verstanden',
   'session.situation': 'Situation: {s}',
   "session.fill": "Ergänze den Satz",

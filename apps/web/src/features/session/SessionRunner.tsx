@@ -578,7 +578,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   }
 
   if (phase === 'intro' && step) {
-    const info = unit ? introOf(unit, helpLangs(profile)) : undefined;
+    const info = unit ? introOf(unit, helpLangs(profile), pack.manifest.grammarFormLang) : undefined;
     return (
       <LessonShell {...shell}>
         <IntroCard entry={entry} info={info} cue={cueOf(step.task.unitId)} picked={introCtx} support={helpLangs(profile)} collapsed={collapsed} onExpand={() => setCollapsed(false)}>

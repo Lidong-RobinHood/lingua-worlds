@@ -42,10 +42,11 @@ export interface PackManifest {
   milestones: { d: number; label: string; framework: string; approximate: true }[];
   immersionDialDefault: 1 | 2 | 3 | 4;      // ja 3, fr 2, es 2
   supportLanguages: string[];               // gloss/explanation languages with ≥ 95 % coverage in content
+  grammarFormLang?: string;                 // language of grammar `form` when it is a name, not a TL pattern (fr/es 'en'); equals the Library's formLang
   capabilities: Record<CapabilityId, 'none' | 'basic' | 'full'>;
   voices: { id: string; engine: 'voicevox' | 'piper' | 'kokoro' | 'human' | 'browser'; role: 'narrator' | 'female' | 'male' | 'child' | 'character';
             characterId?: string; licenceId: string; credit: string; prosodyFidelity: 'low' | 'medium' | 'high' }[];
-  world: { id: string; defaultTheme: string; themes: string[]; mascots: string[]; defaultMascot: string };
+  world: { id: string; mascots: string[]; defaultMascot: string };   // ADR-0048 themes removed (9 Dec 2026)
   shards: { id: string; kind: 'core' | 'content' | 'audio' | 'dict' | 'pd' | 'support-audio'; bytes: number; files: number; required: boolean; levelRange?: [number, number] }[];
   placementOrder: string[];                 // cluster ids in probing order
   taskCatalogue: TaskDef[];                 // §3.13

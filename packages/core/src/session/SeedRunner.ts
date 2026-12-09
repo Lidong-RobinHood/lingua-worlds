@@ -118,6 +118,10 @@ export function seedUnitOf(row: ContentUnitRow): SeedUnit {
 /** Text shown when a unit is met for the first time (grammar: form + meaning; lexeme: lemma + reading + gloss). */
 export interface UnitIntro {
   headline: string;
+  /** Set when the headline is not target-language text (a grammar name, learner check round 6 N4): its language. */
+  headlineLang?: string;
+  /** Set when the headline stayed in another language than the app language for want of a short title there. */
+  headlineOnlyIn?: string;
   reading?: string;
   meaning: string;
   meaningLang: string;
@@ -129,19 +133,31 @@ export interface UnitIntro {
   exampleTranslationLang?: string;
 }
 
-export function introOf(row: ContentUnitRow, supportLangs: string[]): UnitIntro {
+/**
+ * The new-item card's facts. `grammarFormLang` (pack manifest): the language a grammar unit's `form` is written in when
+ * it is a name, not a target-language pattern; then the short title in the app language (`supportLangs[0]`, the unit's
+ * gloss) replaces it, and without one the name stays with `headlineOnlyIn` (learner check round 6 N4; the Library's rule).
+ */
+export function introOf(row: ContentUnitRow, supportLangs: string[], grammarFormLang?: string): UnitIntro {
   const rec = ((row.json ?? {}) as { record?: Record<string, unknown> }).record ?? {};
   const glosses = (rec.glosses ?? {}) as Record<string, string>;
   const meaningLang = supportLangs.find((l) => glosses[l]) ?? Object.keys(glosses)[0] ?? '';
   const meaning = glosses[meaningLang] ?? (typeof rec.meaning === 'string' ? rec.meaning : '');
-  const headline = String(rec.form ?? rec.lemma ?? row.id);
+  const named = row.kind === 'grammar' && !!grammarFormLang && typeof rec.form === 'string';
+  const ui = supportLangs[0];
+  const short = named && ui && ui !== grammarFormLang ? glosses[ui] : undefined;
+  const headline = short ?? String(rec.form ?? rec.lemma ?? row.id);
+  const headlineLang = named ? (short ? ui : grammarFormLang) : undefined;
+  const headlineOnlyIn = named && !short && ui !== grammarFormLang ? grammarFormLang : undefined;
   const reading = typeof rec.reading === 'string' && rec.reading !== headline ? rec.reading : undefined;
   const example = typeof rec.examplePattern === 'string' && rec.examplePattern.trim() ? rec.examplePattern.trim() : undefined;
   const translation = example && typeof rec.exampleTranslation === 'string' && rec.exampleTranslation.trim() ? rec.exampleTranslation.trim() : undefined;
   const translationLang = translation && typeof rec.meaning === 'string' ? Object.keys(glosses).find((l) => glosses[l] === rec.meaning) : undefined;
   return {
     headline,
-    ...(reading ? { reading } : {}),
+    ...(headlineLang ? { headlineLang } : {}),
+    ...(headlineOnlyIn ? { headlineOnlyIn } : {}),
+    ...(reading && !headlineLang ? { reading } : {}),
     meaning,
     meaningLang,
     ...(example ? { example } : {}),

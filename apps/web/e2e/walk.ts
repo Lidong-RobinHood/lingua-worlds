@@ -6,6 +6,7 @@ import { correctAnswer } from './helpers';
 export const WORDS = {
   en: { cont: ['Continue', 'Got it', 'Next'], check: 'Check', dontKnow: "I don't know" },
   de: { cont: ['Weiter', 'Verstanden', 'Alles klar'], check: 'Prüfen', dontKnow: 'Weiß ich nicht' },
+  zh: { cont: ['继续', '明白了', '下一个'], check: '检查', dontKnow: '我不知道' },
 } as const;
 
 export async function tapNotice(page: Page) {
@@ -30,9 +31,9 @@ export async function walkUntil(page: Page, lang: string, ui: keyof typeof WORDS
   let more = 0;
   for (let guard = 0; guard < 250; guard++) {
     if (await want()) return;
-    if (await page.getByRole('heading', { name: /Nice work|Gut gemacht/ }).isVisible()) {
+    if (await page.getByRole('heading', { name: /Nice work|Gut gemacht|做得好/ }).isVisible()) {
       // which card types a session draws is random: take up to three more mini-rounds before giving up
-      const oneMore = page.getByRole('button', { name: /One more mini-round\?|Noch eine Mini-Runde\?/ });
+      const oneMore = page.getByRole('button', { name: /One more mini-round\?|Noch eine Mini-Runde\?|再来一小轮？/ });
       if (more < 3 && (await oneMore.isVisible())) {
         more++;
         await oneMore.click();

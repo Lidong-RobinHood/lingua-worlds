@@ -57,6 +57,7 @@ export const zh: Record<MessageKey, string> = {
   'session.progress': '{i} / {n}',
   'session.close': '结束练习',
   'session.new': '新',
+  'session.onlyIn': '仅有{lang}',
   'session.introGotIt': '明白了',
   'session.situation': '场景：{s}',
   "session.fill": "补全句子",
