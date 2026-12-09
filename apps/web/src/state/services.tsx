@@ -1,7 +1,7 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
 import type { CornerService, ExternalLinks } from '@lw/core';
-import type { BackupService, JourneyService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, AppearancePort, Sfx, TTS } from '@lw/core';
+import type { BackupService, JourneyService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, QuizService, AppearancePort, Sfx, TTS } from '@lw/core';
 import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
 
@@ -48,6 +48,8 @@ export interface Services {
   fun: FunService;
   /** UI_SPEC §3.15 practice mock: MC only here, 'mock' events (weight 0.3), never FSRS or mastery (M6). */
   mockExam: MockExamService;
+  /** ADR-0061 grammar quiz: 'quiz' events (Hard / Again at 0.5 on the unit's entry card), never mastery. */
+  quiz: QuizService;
   /** device region for the culture calendar (ADR-0010); the per-pack override wins. */
   deviceRegion(): string | undefined;
   packs: PackEntry[];

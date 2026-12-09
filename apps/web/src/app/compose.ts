@@ -158,6 +158,7 @@ export function compose(p: PlatformDeps): Services {
     backup: lazyService(async () => { const e = await engineNow(); return new e.m.BackupService(p.repos, e.sched, p.sha, p.clock, __APP_VERSION__); }),
     fun: lazyService(async () => new (await engineNow()).m.FunService(p.repos, p.clock, p.rng)),
     mockExam: lazyService(async () => { const e = await engineNow(); return new e.m.MockExamService(p.repos, p.clock, p.rng, () => e.runner.deviceId()); }),
+    quiz: lazyService(async () => { const e = await engineNow(); return new e.m.QuizService(p.repos, e.sched, p.clock, p.rng, () => e.runner.deviceId()); }),
     journey: lazyService(async () => new (await engineNow()).m.JourneyService(p.repos, p.clock)),
     corner: lazyService(async () => new (await engineNow()).m.CornerService(p.repos, p.clock, p.rng)),
     links: p.links ?? new WebExternalLinks(),
