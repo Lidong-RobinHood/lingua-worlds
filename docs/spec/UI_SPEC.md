@@ -423,7 +423,7 @@ Font loading: preload one critical file per world; JP tiered subsets (kana + cor
 | Mascot | ≤ 10 KB per world |
 | SFX per world | ≤ 150 KB |
 | LCP / TTI (throttled 4G mid phone) | < 2.0 s / < 3.0 s |
-| Precached install (no packs) | ≤ 1.5 MB |
+| Precached install (no packs) | ≤ 1600 KB (owner decision 9 Dec 2026; was 1.5 MB = 1536 KB) |
 Lighthouse (performance, accessibility, best practices) ≥ 90 in CI.
 
 ---

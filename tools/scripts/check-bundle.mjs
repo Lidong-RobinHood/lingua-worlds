@@ -12,7 +12,7 @@ const BUDGET = {
   html: 14 * KB, // HTML + critical CSS (gz)
   initialJs: 150 * KB, // gz
   fonts: 150 * KB, // WOFF2 on first load
-  precache: 1.5 * KB * KB, // install without packs
+  precache: 1600 * KB, // install without packs (owner decision 9 Dec 2026, was 1536 KB)
 };
 
 const mfPath = join(DIST, '.vite/manifest.json');

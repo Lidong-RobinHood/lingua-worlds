@@ -62,6 +62,8 @@ channel, book or exam paper.
 - Pack data: `content/quiz/quiz.json` per pack with its own Zod schema (`@lw/core/quiz-schema`, tools and tests only;
   the app never loads Zod for it), loaded on demand and not counted in the install budget. All items are AI-drafted
   (`review: "ai-draft"`) until a native speaker checks them.
+- Install budget: owner decision 9 Dec 2026: install budget 1600 KB (was 1536 KB) to make room for grammar quizzes,
+  mistakes list and level practice (UI_SPEC §10, `tools/scripts/check-bundle.mjs`); initial JS stays 150 KB.
 - ES proof: the Spanish pack ships the same five types with Spanish data; the checker golden tests run for es, fr and ja.
 
 ## Not chosen
