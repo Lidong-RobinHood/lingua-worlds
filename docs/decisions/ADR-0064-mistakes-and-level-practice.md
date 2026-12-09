@@ -56,3 +56,5 @@ whatever the pack's Library declares) from the Library, where the levels are sho
    "Practise these" run as a short focused lesson with the floor (longer, ~5 min)?
 2. "I don't know" answers (empty) are not listed as mistakes. Include them?
 3. Fixed groups stay in "Got it since" until their misses are 28 days old. Hide them sooner?
+
+**Owner decision, 9 Dec 2026:** the precached-install budget rises from 1600 KB to 1650 KB, because this feature (+20 KB) and the on-device AI (ADR-0066, +17 KB) together reached 1613 KB. The first-screen budget (150 KB) is unchanged.

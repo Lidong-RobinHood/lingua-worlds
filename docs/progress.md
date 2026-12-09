@@ -558,3 +558,5 @@ Done: phase 3 and the flip (ADR-0056). In progress: nothing. Next 3 tasks: (1) o
 - Open questions: (1) Groq's terms are not yet re-checked by you (the step says "not yet checked"). (2) Is Groq the right single free provider to explain? (3) Writing feedback counts as a "long" task (cloud first when both are on) — keep, or prefer the device?
 
 **AI decisions recorded (ADR-0066), 9 Dec 2026.** Groq stays the free provider in the "Get a free AI key" step. Library articles are now cloud-only: they never use the small on-device model and never ask to download it — without a key, the Library keeps its ready-made articles and offers the free key. Tests: `onDeviceAi.test.ts`, `aiFacade.onDevice.test.ts`.
+
+**Install budget 1650 KB (owner decision, 9 Dec 2026).** The mistakes list with level practice and the on-device AI each fit on their own but together came to 1613 KB, so the install limit is now 1650 KB (ADR-0064 note, UI_SPEC §10). The first-screen limit stays 150 KB.
