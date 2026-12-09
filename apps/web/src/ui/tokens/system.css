@@ -127,6 +127,11 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
    ladder is in use (tip open or pieces) the window strip of the journey frame steps aside to give the card its room. */
 .lesson .answer-dock .accent-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
 .lesson .answer-dock .accent-key { flex: none; }
+/* learner check round 6 (N3): the edge with more keys fades, so the next key shows half — a hint that the row scrolls
+   (same height; the keys stay reachable by swipe and by Tab, which scrolls them into view) */
+.accent-bar[data-more='end'] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.accent-bar[data-more='start'] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.accent-bar[data-more='both'] { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
 .lesson.in-frame:has(#pattern-tip-body, .pieces-dock) .lesson-window { max-height: 0; margin-top: 0; }
 .pieces-dock .pieces { gap: var(--s-2); }
 .pieces-dock .pieces > * + * { margin-top: 0; }

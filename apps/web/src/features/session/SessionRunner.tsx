@@ -1,7 +1,7 @@
 // UI_SPEC §3.3 session runner: the §9 screen plan (opener → reviews/new → natural moment → culture, echo when needed);
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs } from '@lw/core';
 import type { PackTaskCues, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
@@ -239,6 +239,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const resumable = !!profile && pl?.role === 'study' && query.first !== '1';
   const profileId = profile?.id;
   const done = phase === 'end' || phase === 'empty';
+  // learner check round 6 (N2): the end of the lesson (stamp moment, first-lesson finish) replaces the last card inside the
+  // same route, so the route's scroll reset does not run; on a short screen the page kept the card's scroll (≈ 48 px at
+  // 320 × 568) and the heading opened out of sight. The end always opens at the top.
+  useLayoutEffect(() => {
+    if (done) nav.toTop?.();
+  }, [done, nav]);
   useEffect(() => {
     if (!resumable || !profileId || phase === 'loading') return;
     const now = s.clock.now();

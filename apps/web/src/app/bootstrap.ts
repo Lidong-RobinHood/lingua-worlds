@@ -88,6 +88,7 @@ async function main() {
   const guardLeave = (g: ((to: string) => boolean) | undefined) => {
     leaveGuard.current = g;
   };
+  const toTop = () => window.scrollTo(0, 0);
   function Shell() {
     const [path, setPath] = useState(hash.current());
     useEffect(
@@ -107,7 +108,7 @@ async function main() {
     useEffect(() => {
       window.scrollTo(0, 0);
     }, [path]);
-    return createElement(App, { services, nav: { path, go: hash.go, guardLeave }, initialUiLang: uiLang });
+    return createElement(App, { services, nav: { path, go: hash.go, guardLeave, toTop }, initialUiLang: uiLang });
   }
   const root = document.getElementById('root');
   if (root) createRoot(root).render(createElement(Shell));

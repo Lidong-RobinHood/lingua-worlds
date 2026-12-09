@@ -322,7 +322,7 @@ On language switch: mascot wave → `data-world` change after 120 ms → View Tr
 |---|---|---|
 | `TlText` | `text, lang, tokens?, aids?, natural?` | sets `lang`; applies `pack.text.typography.display` (display only); renders ruby/IPA/stress via pack reading aids; tap-to-lookup segments |
 | `RubyText` | `segments, mode` | native `<ruby>`, `rt` 0.5–0.55 em, `user-select: none` on `rt`, reserved height in tap mode |
-| `AnswerInput` | `pack, mode, onSubmit(sure: boolean)` | IME-safe (ignore Enter while composing / until `compositionend`), accent bar from `pack.input.accentBar`, `autocapitalize/autocorrect/spellcheck` off, `lang` attr |
+| `AnswerInput` | `pack, mode, onSubmit(sure: boolean)` | IME-safe (ignore Enter while composing / until `compositionend`), accent bar from `pack.input.accentBar` (in the lesson dock one row that scrolls sideways; the edge with more keys fades so the next key shows half — learner check round 6), `autocapitalize/autocorrect/spellcheck` off, `lang` attr |
 | `SubmitPair` | `onSure, onUnsure, disabled` | two 56 px buttons, labelled text (not colour only) |
 | `TaskRenderer` | `item, pack, onEvidence` | registry lookup by `TaskDef.renderer`; renderers never compute ratings |
 | `ChoiceGrid` | `options, perception: true` | refuses to render if `perception` is false and not in Mock-Exam mode (dev assertion) |
