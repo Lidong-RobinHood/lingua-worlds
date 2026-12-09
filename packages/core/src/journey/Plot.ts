@@ -10,13 +10,13 @@ import type { PackJourneyPlot, PlotChapter, PlotThread, StampRow } from './types
 
 /** done = closed by its visits; current = the chapter the story is in; open = a written chapter further on (go any
  *  time); coming = not written yet. There is no locked state. */
-export type ChapterState = 'done' | 'current' | 'open' | 'coming';
+export type PlotChapterState = 'done' | 'current' | 'open' | 'coming';
 
 export interface ChapterProgress {
   chapter: PlotChapter;
   /** 1-based number in its journal. */
   n: number;
-  state: ChapterState;
+  state: PlotChapterState;
   /** Visits (stamps) at the chapter's place so far; 0 for a coming chapter. */
   visits: number;
   /** Visits that close the chapter; 0 for a coming chapter. */

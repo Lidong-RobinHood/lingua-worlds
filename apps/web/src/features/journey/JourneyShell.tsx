@@ -3,7 +3,7 @@
 // the next start, so the first paint wears them), and shows the tab bar: Journal · Trip · Practice · Library · Me.
 // A pack without journey data wears the neutral train palette (ui/tokens/train.css). Nothing here knows a language.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { PackJourney } from '@lw/core';
+import type { PackJourney, PackJourneyPlot } from '@lw/core';
 import { loadJourneyCatalog } from '../../i18n';
 import { useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
@@ -18,7 +18,7 @@ const SHELL_ID = 'journey';
 
 export default function JourneyShell({ tab, uiLang, lang, children }: { tab: TabId | undefined; uiLang: string; lang: string | undefined; children: ReactNode }) {
   const s = useServices();
-  const [data, setData] = useState<{ lang: string; journey?: PackJourney } | undefined>();
+  const [data, setData] = useState<{ lang: string; journey?: PackJourney; plot?: PackJourneyPlot } | undefined>();
   const [strings, setStrings] = useState<{ lang: string; catalog: Record<string, string> } | undefined>();
 
   useEffect(() => {
@@ -33,8 +33,9 @@ export default function JourneyShell({ tab, uiLang, lang, children }: { tab: Tab
     if (!lang) return;
     let live = true;
     const pack = s.packs.find((p) => p.pack.manifest.lang === lang)?.pack;
-    void (pack?.journey ? pack.journey.load() : Promise.resolve(undefined)).then(
-      (journey) => live && setData({ lang, ...(journey ? { journey } : {}) }),
+    // ADR-0062: the story comes with the journey (a missing or broken story never hides the journey)
+    void Promise.all([pack?.journey ? pack.journey.load() : undefined, pack?.journey && pack.plot ? pack.plot.load().catch(() => undefined) : undefined]).then(
+      ([journey, plot]) => live && setData({ lang, ...(journey ? { journey } : {}), ...(journey && plot ? { plot } : {}) }),
       () => live && setData({ lang }),
     );
     return () => {
@@ -43,6 +44,7 @@ export default function JourneyShell({ tab, uiLang, lang, children }: { tab: Tab
   }, [s, lang]);
 
   const journey = data && data.lang === lang ? data.journey : undefined;
+  const plot = data && data.lang === lang ? data.plot : undefined;
   const settled = !lang || data?.lang === lang;
   useEffect(() => {
     // while a language's data is on its way the colours stay as they are (no flash through the neutral palette)
@@ -51,8 +53,8 @@ export default function JourneyShell({ tab, uiLang, lang, children }: { tab: Tab
 
   const ctx = useMemo(() => {
     const tj: TJ = makeTJ(strings?.catalog);
-    return { ...(lang ? { lang } : {}), ...(journey ? { journey } : {}), ready: !!strings && (!lang || data?.lang === lang), tj };
-  }, [lang, journey, strings, data?.lang]);
+    return { ...(lang ? { lang } : {}), ...(journey ? { journey } : {}), ...(plot ? { plot } : {}), ready: !!strings && (!lang || data?.lang === lang), tj };
+  }, [lang, journey, plot, strings, data?.lang]);
 
   return (
     <JourneyContext.Provider value={ctx}>

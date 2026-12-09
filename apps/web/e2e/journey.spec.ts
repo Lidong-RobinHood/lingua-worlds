@@ -165,8 +165,9 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(arrive.getByRole('heading', { level: 1 })).toHaveAttribute('lang', /^es/);
   await expect(arrive.getByRole('heading', { level: 1 })).toContainText('Mercado Central');
   await expect(arrive.getByTestId('window-view')).toBeVisible();
-  await expect(arrive.getByTestId('guide')).toContainText(P.guide);
-  await expect(arrive.getByTestId('guide-line')).toHaveAttribute('lang', /^es/);
+  // ADR-0062: the first visit of chapter 1 opens with the guide's letter (her scene) in place of her short line
+  await expect(arrive.getByTestId('plot-start')).toContainText(P.guide);
+  await expect(arrive.getByTestId('plot-start').getByTestId('plot-line').first()).toHaveAttribute('lang', /^es/);
   await expect(arrive.getByTestId('place-ride')).toHaveText(/steps? · about \d+ min/);
   await expect(arrive.getByTestId('place-go')).toBeInViewport({ ratio: 1 });
   await expect(page.getByTestId('tabbar')).toHaveCount(0);

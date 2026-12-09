@@ -42,6 +42,8 @@ export interface OnboardOpts {
   packs: { id: string; role: 'study' | 'trial'; level?: string }[];
   /** end on "Check my level" instead of "Go to home". */
   placement?: boolean;
+  /** ADR-0062 §4: keep the first-day tour (by default it is skipped, so a test starts on the plain Journal). */
+  tour?: boolean;
 }
 
 /** Level pill text in the first-win onboarding: 'beginner' → "Just starting"; others are the pack labels ("A1", "N2 (≈ B1–B2)"). */
@@ -97,6 +99,15 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   }
   await page.getByRole('button', { name: 'Go to home' }).click();
   await page.getByTestId('journal').waitFor();
+  if (!o.tour) await skipTour(page);
+}
+
+/** ADR-0062 §4: the first-day tour shows on the first Journal of a new profile; "Skip the tour" ends it for good. */
+export async function skipTour(page: Page): Promise<void> {
+  const skip = page.getByTestId('tour-skip');
+  await skip.waitFor();
+  await skip.click();
+  await page.getByTestId('tour').waitFor({ state: 'detached' });
 }
 
 /** Journal home: the place and sound pills live in a sheet behind the ticket's place chip (ADR-0056). */
