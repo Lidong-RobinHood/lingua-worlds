@@ -14,7 +14,7 @@ export interface GlossRules {
 
 const RULES: Readonly<Record<string, GlossRules>> = {
   en: { leading: ['to', 'the', 'a', 'an'], suffixes: ['s', 'es'], minStem: 3 },
-  de: { leading: ['der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer', 'zu', 'sich'], suffixes: ['e', 'n', 'en', 'er', 's', 'es', 'nen'], minStem: 3 },
+  de: { leading: ['der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer', 'zu', 'sich'], suffixes: ['e', 'n', 'en', 'er', 'r', 'm', 's', 'es', 'nen'], minStem: 3 },
   fr: { leading: ['le', 'la', 'les', 'l', 'un', 'une', 'des', 'se', 's'], suffixes: ['s', 'x', 'e', 'es'], minStem: 3 },
   es: { leading: ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'], suffixes: ['s', 'es'], minStem: 3 },
 };

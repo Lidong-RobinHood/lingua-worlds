@@ -48,6 +48,7 @@ export * from './journey/Journey';
 export * from './journey/JourneyService';
 export * from './engine/answerCheck';
 export * from './session/SeedSession';
+export * from './session/Accepted';
 export * from './session/Pieces';
 export * from './session/SayIt';
 export * from './session/SeedRunner';

@@ -17,6 +17,8 @@ const DATA_ROWS = {
   'packages/packs/ja/content/lookup/glossary.json': ['jmdict', 'unidic-2.1.2'],
   'packages/packs/ja/content/lookup/script.json': ['kanjidic2', 'unidic-2.1.2'],
   'packages/packs/ja/content/lookup/tokens.json': ['unidic-2.1.2'],
+  // ADR-0062: gap readings (kana) come from the same tokens
+  'packages/packs/ja/content/seed/accept.json': ['unidic-2.1.2'],
 };
 /** committed path prefix → ledger row id, for files outside the pack audio folders. */
 const PATH_ROWS = { 'spike/public/audio/': 'kokoro-82m-spike-es' };

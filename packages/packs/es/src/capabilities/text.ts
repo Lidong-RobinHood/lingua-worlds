@@ -5,10 +5,12 @@ export function normalise(input: string): NormaliseResult {
   const strict = input
     .normalize('NFC')
     .toLowerCase()
-    .replace(/[¿¡]/g, '')
+    // inverted marks and quotes never decide an answer (learner check 9 Dec 2026: a gap that starts at « or ends at ,)
+    .replace(/[¿¡«»“”„"]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/[\s.!?…]+$/u, '') // spaces between trailing marks too (". !"), so a second pass changes nothing
+    .replace(/^[\s,;:—–-]+/u, '')
+    .replace(/[\s.!?…,;:—–-]+$/u, '') // spaces between trailing marks too (". !"), so a second pass changes nothing
     .trim();
   return { strict, folded: strict.normalize('NFD').replace(/\p{M}/gu, '') };
 }
