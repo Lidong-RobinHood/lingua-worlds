@@ -79,7 +79,7 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(up.lines).toHaveLength(1);
     const mx = up.lines![0]!;
     expect(mx.line.text).toBe('Tren Maya');
-    expect([mx.origin, ...mx.stops].map((x) => [x.city.text, x.station?.text])).toEqual([
+    expect([mx.origin!, ...mx.stops].map((x) => [x.city.text, x.station?.text])).toEqual([
       ['Cancún', 'Cancún Aeropuerto'],
       ['Mérida (Yucatán)', 'Mérida-Teya'],
     ]);
@@ -107,6 +107,7 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(problems).toContain('no gloss for de');
     expect(problems).toContain(`must start with ${manifest.lang}.upcoming.`);
     expect(problems).toContain('duplicate id');
-    expect(packJourneySchema.safeParse({ ...journey, upcoming: { stops: [] } }).success).toBe(false);
+    // owner decision 9 Dec 2026 (every city a real place): the list may run empty once every city is a place
+    expect(packJourneySchema.safeParse({ ...journey, upcoming: { stops: [] } }).success).toBe(true);
   });
 });

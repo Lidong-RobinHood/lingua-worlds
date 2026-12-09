@@ -4,7 +4,8 @@
 // visibly AI-drafted. The same test runs in every pack with the pack's own data (golden rule 2).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { plotProgress } from '@lw/core';
+import { libraryLevelOf, makeStamp, openPlaces, opensAtOf, plotProgress } from '@lw/core';
+import type { PlotChapter } from '@lw/core';
 import { checkPackPlot, packPlotSchema } from '@lw/core/journey-schema';
 import { manifest, pack } from '../src/index';
 
@@ -25,7 +26,8 @@ describe(`${manifest.id} story red thread (ADR-0062)`, () => {
   it('keeps the names of the journey: the first scene is at the place, its end scene points at the next stop', () => {
     const [first] = plot.chapters;
     const place = journey.places[0]!;
-    const next = journey.places[1]?.city ?? journey.upcoming?.stops[0]?.city;
+    const main = journey.places.filter((p) => p.line === undefined);
+    const next = main[1]?.city ?? journey.upcoming?.stops[0]?.city;
     expect(first!.stop).toBe(place.id);
     expect(first!.start!.some((l) => l.text.includes(place.city.text))).toBe(true);
     if (next) expect([...first!.end!, first!.clue].some((l) => l.text.includes(next.text))).toBe(true);
@@ -42,5 +44,30 @@ describe(`${manifest.id} story red thread (ADR-0062)`, () => {
   it('is marked honestly: AI-drafted, unreviewed, provenance recorded', () => {
     expect(plot.review).toBe('unreviewed');
     expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Story red thread (ADR-0062)');
+  });
+  it('level + visits (owner 9 Dec 2026): places open at their level, the first at once; chapters still close by visits', async () => {
+    const levels = await pack.library!.levels!();
+    expect(opensAtOf(journey.places[0]!)).toBe(0);
+    for (const p of journey.places) expect(libraryLevelOf(opensAtOf(p), levels)).toBeDefined();
+    // the pack's own trip plus one stop that opens at the start of the pack's second level (its own data, generic)
+    const [first, second] = manifest.levels;
+    const later = { ...journey.places[0]!, id: `${journey.places[0]!.id}-later`, opensAt: levels[0]!.upTo + 1 };
+    const places = [...journey.places, later];
+    const written = plot.chapters.filter((c) => c.visits);
+    const extra: PlotChapter = { ...written[0]!, id: `${written[0]!.id}-later`, stop: later.id };
+    const story = { ...plot, chapters: [...written, extra, ...plot.chapters.filter((c) => !c.visits)] };
+    // a learner who rated themselves at the first level: the later stop waits for the second level, calmly
+    const low = plotProgress(story, places, [], '2026-12-09', first!.d0)!;
+    expect(low.step).toMatchObject({ kind: 'start', placeId: journey.places[0]!.id });
+    expect(low.chapters[written.length]).toMatchObject({ state: 'opens', opensAt: later.opensAt });
+    expect(libraryLevelOf(later.opensAt, levels)).toBe(levels[1]!.label);
+    expect(openPlaces(places, first!.d0, []).map((p) => p.id)).not.toContain(later.id);
+    // every written chapter closed by visits while the level stays: the next stop "opens at <level>"
+    let k = 0;
+    const visits = journey.places.flatMap((p) => [1, 2, 3].map((d) => makeStamp({ profileId: 'p1', placeId: p.id, sessionId: `s${k++}`, ts: k, dayKey: `2026-12-0${d}` })));
+    expect(plotProgress(story, places, visits, '2026-12-09', first!.d0)!.step).toEqual({ kind: 'level', chapter: written.length, placeId: later.id, opensAt: later.opensAt });
+    // placed at the second level: it is open from the start and becomes the current chapter
+    expect(openPlaces(places, second!.d0, []).map((p) => p.id)).toContain(later.id);
+    expect(plotProgress(story, places, visits, '2026-12-09', second!.d0)!.step).toMatchObject({ kind: 'start', placeId: later.id });
   });
 });

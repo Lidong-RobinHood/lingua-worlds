@@ -2,8 +2,10 @@
 // window, the guide says one line in the target language, the ticket's plan is repeated (steps and minutes) and ONE
 // button starts the visit: the normal mixed session (ALGORITHMS §9) with this place as its scene. The session ends on
 // the stamp moment. Nothing is locked, nothing is counted here; an address the pack does not know goes back home.
+// Level + visits (owner decision 9 Dec 2026): a place whose level the learner has not reached yet says calmly when it
+// opens and offers no start (only open places are visited).
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { helpLangs, plotProgress } from '@lw/core';
+import { helpLangs, openPlaceIds, opensAtOf, plotProgress } from '@lw/core';
 import type { JourneyText, StampRow } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -18,6 +20,7 @@ import { useJourney } from './context';
 import { GuideCard } from './GuideCard';
 import { planSession, ticketOf } from '../session/planSession';
 import { plotLineId } from './plotText';
+import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
 
 // ADR-0062: the chapter's opening scene and the first-day tour, each its own chunk
@@ -41,6 +44,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
   const pl = langs.find((l) => l.lang === lang);
   const settled = ready && journeyLang === lang;
   const tour = useTour('place');
+  const lvl = usePlaceLevel(lang);
 
   useEffect(() => {
     // an unknown place (or a pack without places): nothing to arrive at
@@ -58,15 +62,16 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
     };
   }, [s, profile, pl, entry, langs, lang, minutes, context, query.sound]);
 
-  if (!settled || !place || !journey || !profile || !entry) return <Skeleton label={t('common.loading')} />;
+  if (!settled || !place || !journey || !profile || !entry || !stamps || !lvl.ready) return <Skeleton label={t('common.loading')} />;
   const tl = entry.pack.manifest.bcp47;
   const g = (x: JourneyText) => glossOf(x, helpLangs(profile));
   const guide = journey.guide;
   // at the place she says the short "shall we?" line; the invitation that names the place was on the Journal
   const line = guide.greetings.find((x) => !x.placeId) ?? guide.greetings[0];
-  const visits = (stamps ?? []).filter((x) => x.placeId === place.id).length;
+  const visits = stamps.filter((x) => x.placeId === place.id).length;
   // ADR-0062 §2: the first visit of a chapter at this place opens with the guide's scene (in place of her short line)
-  const story = plot && stamps ? plotProgress(plot, journey.places, stamps, s.clock.localDayKey(s.clock.now())) : undefined;
+  const story = plot ? plotProgress(plot, journey.places, stamps, s.clock.localDayKey(s.clock.now()), lvl.level) : undefined;
+  const isOpen = openPlaceIds(journey.places, lvl.level, stamps).has(place.id);
   const opening = story && story.step.kind === 'start' && story.step.placeId === place.id ? story.chapters[story.step.chapter] : undefined;
   const start = () => {
     if (tour.tip === 2) tour.to(3);
@@ -121,10 +126,16 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
         )}
       </section>
       <div className="j-dock">
-        <button type="button" className="j-cta" data-testid="place-go" ref={focusOnMount} onClick={start} disabled={plan?.steps === 0}>
-          {tj('journey.place.start')}
-          <small data-testid="place-ride">{ride}</small>
-        </button>
+        {isOpen ? (
+          <button type="button" className="j-cta" data-testid="place-go" ref={focusOnMount} onClick={start} disabled={plan?.steps === 0}>
+            {tj('journey.place.start')}
+            <small data-testid="place-ride">{ride}</small>
+          </button>
+        ) : (
+          <p className="j-quiet" data-testid="place-opens">
+            {tj('journey.place.opens', { city: g(place.city), level: lvl.label(opensAtOf(place)) })}
+          </p>
+        )}
       </div>
     </main>
   );

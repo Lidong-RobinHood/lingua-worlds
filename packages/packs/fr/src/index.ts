@@ -34,6 +34,8 @@ export const pack: LanguagePack = {
       const [meta, grammar, words] = await Promise.all([import('../content/library/meta.json'), import('../content/library/grammar.json'), import('../content/library/words.json')]);
       return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
     },
+    // ADR-0062 §5 (level + visits): only the level bands, for "opens at <level>" on the trip
+    levels: async () => ((await import('../content/library/meta.json')).default as Omit<PackLibrary, 'grammar' | 'words'>).levels,
   },
   // §3 pdTexts (CONTENT_PIPELINE §6.2, ADR-0050 Proposed): own-words graded retellings of public-domain works, on demand
   // (sentences are joined with a space; provenance in content/pd/PROVENANCE.md)

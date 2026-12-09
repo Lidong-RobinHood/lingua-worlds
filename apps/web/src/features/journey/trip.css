@@ -32,6 +32,10 @@
 .jt-stop[data-state='unwritten'] b { color: var(--c-text-muted); }
 .jt-stop[data-state='unwritten'] { padding-block: var(--s-1); }
 .jt-line .iso { max-height: 22dvh; }
+/* level + visits (owner decision 9 Dec 2026): a place that opens at a level — quiet, no button, never red or locked-looking */
+.j-pin[data-state='opens'] { color: var(--c-text-muted); font-weight: 500; }
+.jt-stop[data-state='opens'] b { color: var(--c-text-muted); }
+.jt-stop[data-state='opens'] { padding-block: var(--s-1); }
 /* ADR-0062 §3: the chapter the story is in, above the stops; each stop names its chapter (visits, closed or coming) */
 .jt-chapter { display: grid; gap: var(--s-1); padding: var(--s-2) var(--s-3); border-left: 4px solid var(--c-primary); background: var(--c-surface); border-radius: var(--r-card); }
 .jt-chapter p { margin: 0; }

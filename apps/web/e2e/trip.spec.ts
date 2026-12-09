@@ -7,6 +7,7 @@
 // 9 Dec 2026, ADR-0056 P11); JA and FR show theirs too. ES is the proof pack (golden rule 2). Checked at 412 × 839
 // and 412 × 500; axe in day and night.
 // Screenshots for docs/screenshots/journey: SHOTS=1 E2E_PORT=4190 npx playwright test trip --project=chromium
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { onboard, runSession, tab } from './helpers';
@@ -170,3 +171,27 @@ for (const [lang, cities, sub] of [
     await bothModes(page, `${lang}-trip-839`);
   });
 }
+
+// Owner decision 9 Dec 2026 (level + visits, ADR-0062 §5): a place whose level a beginner has not reached shows calmly
+// as "Opens at <level>" (level label from the pack's Library levels) — not a button, nothing counted — and its place
+// screen offers no start. Runs on the ES pack's own data once a place there carries opensAt above the beginner seed.
+test('level + visits (ES): a place above the learner’s level shows "Opens at …", calm and not visitable', async ({ page }) => {
+  const pack = (f: string) => JSON.parse(readFileSync(new URL(`../../../packages/packs/es/content/${f}`, import.meta.url), 'utf8'));
+  const journey = pack('journey/journey.json') as { places: { id: string; opensAt?: number }[] };
+  const levels = (pack('library/meta.json') as { levels: { label: string; upTo: number }[] }).levels.sort((a, b) => a.upTo - b.upTo);
+  const later = journey.places.find((p, i) => i > 0 && (p.opensAt ?? 0) >= 25);
+  test.skip(!later, 'the ES pack has no place that opens above the beginner level yet');
+  const label = levels.find((l) => later!.opensAt! <= l.upTo)?.label ?? levels[levels.length - 1]!.label;
+  await page.setViewportSize({ width: 412, height: 839 });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await tab(page, 'Trip');
+  const row = page.locator(`[data-testid="trip-opens"][data-place="${later!.id}"]`);
+  await expect(row).toBeVisible();
+  await expect(row).toContainText(`Opens at ${label}`);
+  await expect(row.locator('button')).toHaveCount(0);
+  await expect(page.locator(`[data-testid="trip-stop"][data-place="${later!.id}"]`)).toHaveCount(0);
+  await bothModes(page);
+  await page.goto(`./#/place/es/${encodeURIComponent(later!.id)}?minutes=5&context=home`);
+  await expect(page.getByTestId('place-opens')).toContainText(`opens at ${label}`);
+  await expect(page.getByTestId('place-go')).toHaveCount(0);
+});
