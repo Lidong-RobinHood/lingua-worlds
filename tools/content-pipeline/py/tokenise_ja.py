@@ -58,8 +58,9 @@ WORD_PINNED = {"お供する": ("おきょう", "おとも")}
 # reading. Editorial list (ADR-0052 addendum), kept to cases where the voiced reading is the only one.
 COMPOUND_TAIL = {"日": ("ひ", "び")}
 # Compounds UniDic short units split that are one word in a dictionary: the second unit joins the first with the
-# listed reading (茶畑 ちゃばたけ, not 茶 ちゃ + 畑 はたけ; learner check 7 Dec 2026). Editorial list, ADR-0052 addendum.
-JOINED = {"茶畑": "ばたけ"}
+# listed reading (茶畑 ちゃばたけ, not 茶 ちゃ + 畑 はたけ; learner check 7 Dec 2026; 錦市場 にしきいちば, the place name,
+# not 市場 しじょう, ADR-0062). Editorial list, ADR-0052 addendum.
+JOINED = {"茶畑": "ばたけ", "錦市場": "いちば"}
 NAN_NEXT = re.compile(r"^[たちつてとだぢづでどなにぬねの]")
 # UniDic conjugation form (cForm prefix) → short code for the word sheet (the pack explains it)
 CFORM = {"連用形": "i", "未然形": "a", "仮定形": "ba", "命令形": "imp", "意志推量形": "vol"}
@@ -239,6 +240,18 @@ def reader_texts(pack: str):
                 out += [(q["id"] + "#prompt", q["prompt"]["text"]), (q["id"] + "#answer", q["answer"]["text"])]
         for m in c.get("media", []):
             out += [(f"{m['id']}#phrase{i + 1}", ph["text"]) for i, ph in enumerate(m.get("phrases", []))]
+    # ADR-0062 story red thread: the journal's title, each chapter's goal, clue and scene lines (same ids as the app's
+    # plot scenes: <chapterId>#goal, #clue, #start<n>, #end<n>; <threadId>#title)
+    p = d / "journey" / "plot.json"
+    if p.exists():
+        plot = json.loads(p.read_text("utf8"))
+        out.append(("plot#title", plot["title"]["text"]))
+        threads = plot.get("threads", [])
+        out += [(t["id"] + "#title", t["title"]["text"]) for t in threads]
+        for ch in plot["chapters"] + [c for t in threads for c in t["chapters"]]:
+            out += [(ch["id"] + "#goal", ch["goal"]["text"]), (ch["id"] + "#clue", ch["clue"]["text"])]
+            for part in ("start", "end"):
+                out += [(f"{ch['id']}#{part}{i + 1}", x["text"]) for i, x in enumerate(ch.get(part, []))]
     return out
 
 

@@ -2,7 +2,7 @@
 // runs (`checkPackJourney`). Imported by pack tests and tools only (`@lw/core/journey-schema`) — the app never loads
 // Zod for it.
 import { z } from 'zod';
-import { GROUND_TILES, JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS, SCENE_PART_KINDS, type JourneyText, type PackJourney, type UpcomingStop } from './types';
+import { GROUND_TILES, JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS, SCENE_PART_KINDS, type JourneyText, type PackJourney, type PackJourneyPlot, type PlotChapter, type UpcomingStop } from './types';
 
 /** A real-life tip is one short sentence (characters; generous enough for any script). */
 const REAL_LIFE_TIP_MAX = 120;
@@ -162,5 +162,77 @@ export function checkPackJourney(j: PackJourney, ctx: { lang: string; supportLan
     if (g.placeId && !placeIds.has(g.placeId)) out.push(`greeting ${g.id}: unknown place ${g.placeId}`);
   }
   for (const p of j.places) if (!j.guide.greetings.some((g) => !g.placeId || g.placeId === p.id)) out.push(`${p.id}: no greeting can be said here`);
+  return out;
+}
+
+// ---------- ADR-0062 the story red thread: content/journey/plot.json ----------
+
+/** A scene line and a chapter goal stay short (characters; generous enough for any script). */
+export const PLOT_LINE_MAX = 140;
+export const PLOT_GOAL_MAX = 80;
+const plotLine = text.extend({ text: z.string().min(1).max(PLOT_LINE_MAX) }).strict();
+const scene3to5 = z.array(plotLine).min(3).max(5);
+const chapter = z
+  .object({
+    id: z.string().regex(/^[a-z-]+\.chapter\.[a-z0-9-]+$/),
+    stop: z.string().min(1),
+    goal: text.extend({ text: z.string().min(1).max(PLOT_GOAL_MAX) }).strict(),
+    clue: plotLine,
+    visits: z.number().int().min(1).max(10).optional(),
+    start: scene3to5.optional(),
+    end: scene3to5.optional(),
+  })
+  .strict();
+
+export const packPlotSchema = z
+  .object({
+    version: z.literal(1),
+    review: z.enum(['unreviewed', 'approved']),
+    title: text,
+    chapters: z.array(chapter).min(1),
+    threads: z.array(z.object({ id: z.string().regex(/^[a-z-]+\.thread\.[a-z0-9-]+$/), title: text, line: z.number().int().min(0), chapters: z.array(chapter).min(1) }).strict()).optional(),
+  })
+  .strict();
+
+/**
+ * Cross-checks of a pack's plot against its journey: ids carry the pack's language and are unique; the main journal
+ * has one chapter per stop of the trip in trip order (the places, then the upcoming cities of the main line); a
+ * second journal follows its separate line (start, then stops); a chapter at a real place has its number of visits
+ * and both scenes, a chapter at an upcoming city has none of them (it is "coming"); every text is worded in every
+ * support language, with no links. Returns readable problems (empty = fine).
+ */
+export function checkPackPlot(plot: PackJourneyPlot, j: PackJourney, ctx: { lang: string; supportLanguages: readonly string[] }): string[] {
+  const out: string[] = [];
+  const placeIds = new Set(j.places.map((p) => p.id));
+  const ids = new Set<string>();
+  const id = (x: string, kind: string) => {
+    if (!x.startsWith(`${ctx.lang}.${kind}.`)) out.push(`${kind} id ${x} must start with ${ctx.lang}.${kind}.`);
+    if (ids.has(x)) out.push(`duplicate id ${x}`);
+    ids.add(x);
+  };
+  const texts: [string, JourneyText][] = [['title', plot.title]];
+  const journal = (where: string, chapters: readonly PlotChapter[], stops: readonly string[]) => {
+    const got = chapters.map((c) => c.stop);
+    if (got.join('|') !== stops.join('|')) out.push(`${where}: chapters must follow the trip stops in order (${stops.join(', ')}), got ${got.join(', ')}`);
+    for (const c of chapters) {
+      id(c.id, 'chapter');
+      texts.push([`${c.id} goal`, c.goal], [`${c.id} clue`, c.clue], ...[...(c.start ?? []), ...(c.end ?? [])].map((x, i): [string, JourneyText] => [`${c.id} scene line ${i + 1}`, x]));
+      const written = placeIds.has(c.stop);
+      if (written && (!c.visits || !c.start || !c.end)) out.push(`${c.id}: a chapter at a place needs visits, a start scene and an end scene`);
+      if (!written && (c.visits !== undefined || c.start || c.end)) out.push(`${c.id}: a chapter at a city not written yet is "coming" — no visits and no scenes`);
+    }
+  };
+  journal('main journal', plot.chapters, [...j.places.map((p) => p.id), ...(j.upcoming?.stops ?? []).map((u) => u.id)]);
+  for (const th of plot.threads ?? []) {
+    id(th.id, 'thread');
+    texts.push([`${th.id} title`, th.title]);
+    const line = j.upcoming?.lines?.[th.line];
+    if (!line) out.push(`${th.id}: no upcoming line ${th.line}`);
+    else journal(th.id, th.chapters, [line.origin.id, ...line.stops.map((u) => u.id)]);
+  }
+  for (const [where, x] of texts) {
+    for (const l of ctx.supportLanguages) if (!x.gloss[l]) out.push(`${where}: no gloss for ${l}`);
+    if (LINK.test(x.text) || Object.values(x.gloss).some((g) => LINK.test(g))) out.push(`${where}: links are not allowed`);
+  }
   return out;
 }

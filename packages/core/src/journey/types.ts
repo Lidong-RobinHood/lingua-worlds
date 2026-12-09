@@ -195,3 +195,48 @@ export interface JournalVoiceRow {
   updatedAt: number;
   deletedAt?: number;
 }
+
+// ---------- the story red thread (ADR-0062, owner decision 9 Dec 2026: "the guide's letter") ----------
+
+/**
+ * Optional pack data `content/journey/plot.json` (LANGUAGE_PACK_SPEC §3.17d): the guide invites the learner to help
+ * find the stops of an old travel journal her grandparent left. Each stop of the trip is a chapter: a real place is a
+ * chapter you read and close by visiting; an upcoming city ("not written yet") is a chapter that is still coming.
+ * A story frame only: it never locks a place, never gates a session and never touches cards, evidence or mastery.
+ */
+export interface PackJourneyPlot {
+  version: 1;
+  /** The story is own content, AI-drafted: shown with an AI-drafted note until a native speaker approved it. */
+  review: 'unreviewed' | 'approved';
+  /** The grandparent's travel journal (the story's title), in the target language with glosses. */
+  title: JourneyText;
+  /** In trip order: the pack's places first (in pack order), then the upcoming cities of the main line. */
+  chapters: PlotChapter[];
+  /** A second journal on a separate line (`upcoming.lines[line]`): its chapters follow that line's start and stops. */
+  threads?: PlotThread[];
+}
+
+export interface PlotThread {
+  /** `<lang>.thread.<slug>` */
+  id: string;
+  title: JourneyText;
+  /** Index into the journey's `upcoming.lines`. */
+  line: number;
+  chapters: PlotChapter[];
+}
+
+export interface PlotChapter {
+  /** `<lang>.chapter.<slug>` */
+  id: string;
+  /** A place id (a written chapter) or an upcoming city id (a chapter that is still coming). */
+  stop: string;
+  /** One line: what the learner does here, in the target language with glosses. */
+  goal: JourneyText;
+  /** The clue found here, pointing at the next stop (for a coming chapter: a short teaser). */
+  clue: JourneyText;
+  /** Written chapters only: finished visits (stamps) at the place that close the chapter. */
+  visits?: number;
+  /** Written chapters only: the guide's short scene (3–5 lines) at the start and at the end of the chapter. */
+  start?: JourneyText[];
+  end?: JourneyText[];
+}

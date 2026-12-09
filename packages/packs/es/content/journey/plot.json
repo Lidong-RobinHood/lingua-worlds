@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "review": "unreviewed",
+ "title": { "text": "La libreta de viaje de la abuela Lola", "gloss": { "en": "Grandma Lola’s travel notebook", "de": "Oma Lolas Reisenotizbuch", "zh": "洛拉奶奶的旅行笔记本" } },
+ "chapters": [
+  {
+   "id": "es.chapter.valencia",
+   "stop": "es.place.valencia-mercado",
+   "goal": { "text": "Busca con Carmen el puesto de la primera página.", "gloss": { "en": "Find the stall from the first page with Carmen.", "de": "Such mit Carmen den Stand von der ersten Seite.", "zh": "和卡门一起找到第一页上的那个摊位。" } },
+   "visits": 3,
+   "start": [
+    { "text": "¡Hola! Soy Carmen. Mi abuela Lola me dejó una libreta de viaje.", "gloss": { "en": "Hi! I’m Carmen. My grandma Lola left me a travel notebook.", "de": "Hallo! Ich bin Carmen. Meine Oma Lola hat mir ein Reisenotizbuch hinterlassen.", "zh": "你好！我是卡门。我的奶奶洛拉留给我一本旅行笔记本。" } },
+    { "text": "En cada página hay una ciudad y una pista.", "gloss": { "en": "On every page there is a city and a clue.", "de": "Auf jeder Seite stehen eine Stadt und ein Hinweis.", "zh": "每一页上都有一座城市和一条线索。" } },
+    { "text": "La primera página es aquí, en el Mercado Central de Valencia.", "gloss": { "en": "The first page is right here, at the Central Market in Valencia.", "de": "Die erste Seite ist hier, im Zentralmarkt von Valencia.", "zh": "第一页就在这里，瓦伦西亚的中央市场。" } },
+    { "text": "¿Me ayudas a buscar? Ven en tren, sin prisa.", "gloss": { "en": "Will you help me look? Come by train, no hurry.", "de": "Hilfst du mir beim Suchen? Komm mit dem Zug, ganz ohne Eile.", "zh": "你愿意帮我找吗？坐火车来吧，不着急。" } }
+   ],
+   "end": [
+    { "text": "¡Mira! La señora del puesto conoce a mi abuela.", "gloss": { "en": "Look! The woman at the stall knows my grandma.", "de": "Schau! Die Frau am Stand kennt meine Oma.", "zh": "你看！摊位的那位女士认识我奶奶。" } },
+    { "text": "Me da una postal vieja que la abuela dejó aquí.", "gloss": { "en": "She gives me an old postcard that grandma left here.", "de": "Sie gibt mir eine alte Postkarte, die Oma hier gelassen hat.", "zh": "她给了我一张奶奶留在这里的旧明信片。" } },
+    { "text": "En la postal hay un tren y una palabra: «Barcelona».", "gloss": { "en": "On the postcard there is a train and one word: “Barcelona”.", "de": "Auf der Postkarte sind ein Zug und ein Wort: „Barcelona“.", "zh": "明信片上有一列火车和一个词：“巴塞罗那”。" } },
+    { "text": "La próxima página nos espera allí. ¡Gracias por venir!", "gloss": { "en": "The next page is waiting for us there. Thanks for coming!", "de": "Dort wartet die nächste Seite auf uns. Danke, dass du gekommen bist!", "zh": "下一页在那里等着我们。谢谢你来！" } }
+   ],
+   "clue": { "text": "Una postal vieja con un tren y una palabra: «Barcelona».", "gloss": { "en": "An old postcard with a train and one word: “Barcelona”.", "de": "Eine alte Postkarte mit einem Zug und einem Wort: „Barcelona“.", "zh": "一张旧明信片，上面有一列火车和一个词：“巴塞罗那”。" } }
+  },
+  {
+   "id": "es.chapter.barcelona",
+   "stop": "es.upcoming.barcelona",
+   "goal": { "text": "Sigue la postal de la abuela hasta Barcelona.", "gloss": { "en": "Follow grandma’s postcard to Barcelona.", "de": "Folge Omas Postkarte bis nach Barcelona.", "zh": "跟着奶奶的明信片去巴塞罗那。" } },
+   "clue": { "text": "La página de Barcelona tiene un dibujo y una pregunta.", "gloss": { "en": "The Barcelona page has a drawing and a question.", "de": "Die Seite über Barcelona hat eine Zeichnung und eine Frage.", "zh": "巴塞罗那那一页有一幅画和一个问题。" } }
+  },
+  {
+   "id": "es.chapter.zaragoza",
+   "stop": "es.upcoming.zaragoza",
+   "goal": { "text": "Descubre qué escribió la abuela en Zaragoza.", "gloss": { "en": "Find out what grandma wrote in Zaragoza.", "de": "Finde heraus, was Oma in Saragossa geschrieben hat.", "zh": "看看奶奶在萨拉戈萨写了什么。" } },
+   "clue": { "text": "En esta página hay una fecha y un nombre.", "gloss": { "en": "On this page there is a date and a name.", "de": "Auf dieser Seite stehen ein Datum und ein Name.", "zh": "这一页上有一个日期和一个名字。" } }
+  },
+  {
+   "id": "es.chapter.sevilla",
+   "stop": "es.upcoming.sevilla",
+   "goal": { "text": "Llega a la última página de la libreta.", "gloss": { "en": "Reach the last page of the notebook.", "de": "Komm bis zur letzten Seite des Notizbuchs.", "zh": "读到笔记本的最后一页。" } },
+   "clue": { "text": "En la última página hay una carta para Carmen.", "gloss": { "en": "On the last page there is a letter for Carmen.", "de": "Auf der letzten Seite liegt ein Brief für Carmen.", "zh": "最后一页里有一封给卡门的信。" } }
+  }
+ ],
+ "threads": [
+  {
+   "id": "es.thread.lucia",
+   "title": { "text": "El segundo diario: el de la prima Lucía", "gloss": { "en": "The second journal: cousin Lucía’s", "de": "Das zweite Tagebuch: das von Cousine Lucía", "zh": "第二本日记：表妹露西娅的" } },
+   "line": 0,
+   "chapters": [
+    {
+     "id": "es.chapter.cancun",
+     "stop": "es.upcoming.cancun",
+     "goal": { "text": "Conoce a Lucía, la prima de Carmen, en Cancún.", "gloss": { "en": "Meet Lucía, Carmen’s cousin, in Cancún.", "de": "Lerne Lucía, Carmens Cousine, in Cancún kennen.", "zh": "在坎昆认识卡门的表妹露西娅。" } },
+     "clue": { "text": "Lucía empieza su propio diario en el Tren Maya.", "gloss": { "en": "Lucía is starting her own journal on the Tren Maya.", "de": "Lucía beginnt im Tren Maya ihr eigenes Tagebuch.", "zh": "露西娅在玛雅列车上开始写她自己的日记。" } }
+    },
+    {
+     "id": "es.chapter.merida",
+     "stop": "es.upcoming.merida",
+     "goal": { "text": "Llega a Mérida con el diario de Lucía.", "gloss": { "en": "Reach Mérida with Lucía’s journal.", "de": "Komm mit Lucías Tagebuch nach Mérida.", "zh": "带着露西娅的日记到达梅里达。" } },
+     "clue": { "text": "Lucía guarda una página en blanco para ti.", "gloss": { "en": "Lucía is keeping a blank page for you.", "de": "Lucía hebt eine leere Seite für dich auf.", "zh": "露西娅为你留了一页空白。" } }
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 // the shell's own strings. `journey` is undefined while it loads and for a pack that declares none (the screens then
 // fall back to the classic ones).
 import { createContext, useContext } from 'react';
-import type { PackJourney } from '@lw/core';
+import type { PackJourney, PackJourneyPlot } from '@lw/core';
 import type { JourneyKey } from '../../i18n/journey';
 import { fillMessage } from '../../i18n/format';
 
@@ -12,6 +12,8 @@ export interface JourneyCtx {
   /** The language the data belongs to. */
   lang?: string;
   journey?: PackJourney;
+  /** ADR-0062 the story red thread (optional pack data): loaded with the journey, undefined for a pack without one. */
+  plot?: PackJourneyPlot;
   /** False until the pack's answer (data or none) and the strings are there. */
   ready: boolean;
   tj: TJ;

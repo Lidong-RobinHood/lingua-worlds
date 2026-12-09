@@ -2,9 +2,9 @@
 // there" — a visit, never a score, never taken away), the journal gets the session's verified line in the learner's
 // own words, with the same three honest facts and daily ring as the classic finish screen. Mastery is not touched and
 // the copy says so. Optional: a short voice note of the line (opt-in per entry, on the device only).
-import { helpLangs } from '@lw/core';
-import { useEffect, useState, type ReactNode } from 'react';
-import type { JourneyText, OutputAttempt, VisitResult } from '@lw/core';
+import { chaptersClosed, helpLangs, plotProgress } from '@lw/core';
+import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
+import type { JourneyText, OutputAttempt, PlotChapter, VisitResult } from '@lw/core';
 import { useDailyGoal } from '../../state/goal';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -19,17 +19,26 @@ import { dateLabel, useJourney } from './context';
 import { VoiceNote } from './VoiceNote';
 import { lineLabelKey } from './lineLabel';
 import { RealLifeCard } from './RealLifeCard';
+import { plotLineId } from './plotText';
+import { useTour } from './useTour';
+
+// ADR-0062: the chapter's closing scene and the first-day tour, each its own chunk
+const PlotScene = lazy(() => import('./PlotScene'));
+const TourCard = lazy(() => import('./TourCard'));
 
 export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, pieces = 0, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
-  const { tj, journey, ready } = useJourney();
+  const { tj, journey, plot, ready } = useJourney();
   const { profile } = useProfile();
   // the same rounding as the stored session (SessionRunner.finish: tenths of a minute)
   const [actual] = useState(() => Math.round((s.clock.now().getTime() - startedAt) / 6000) / 10);
   const minutes = Math.round(actual);
   const goal = useDailyGoal({ id: sessionId, minutes: actual });
   const [visit, setVisit] = useState<VisitResult | undefined>();
+  /** ADR-0062: the chapter this visit closed (its end scene and clue play here), with its number */
+  const [closed, setClosed] = useState<{ chapter: PlotChapter; n: number } | undefined>();
+  const tour = useTour('stamp');
   const place = journey?.places.find((p) => p.id === placeId);
   const profileId = profile?.id;
 
@@ -37,7 +46,17 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
     if (!place || !profileId) return;
     let live = true;
     s.sfx.play('complete');
-    void s.journey.finishVisit({ profileId, lang, placeId, sessionId, attempts, minutes: actual, recalled: retrievals, fresh }).then((v) => live && setVisit(v));
+    void s.journey.finishVisit({ profileId, lang, placeId, sessionId, attempts, minutes: actual, recalled: retrievals, fresh }).then(async (v) => {
+      if (!live) return;
+      setVisit(v);
+      if (!plot || !journey) return;
+      // the stamps before this visit and after it: did this visit close a chapter? (also when the moment is shown again)
+      const { stamps } = await s.journey.stamps(profileId, lang);
+      const before = stamps.filter((x) => x.id !== v.stamp.id);
+      const done = chaptersClosed(plot, journey.places, before, stamps)[0];
+      const n = done ? (plotProgress(plot, journey.places, stamps, '')?.chapters.find((c) => c.chapter.id === done.id)?.n ?? 0) : 0;
+      if (live && done) setClosed({ chapter: done, n });
+    });
     return () => {
       live = false;
     };
@@ -79,6 +98,22 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
           ))}
         {visit && line && s.recorder && <VoiceNote lang={lang} entryId={visit.entry.id} profileId={profile.id} />}
       </section>
+      {tour.tip === 3 && visit && (
+        <Suspense fallback={null}>
+          <TourCard tip={3} text={tj('journey.tour.3')} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(4) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
+        </Suspense>
+      )}
+      {closed?.chapter.end && (
+        <Suspense fallback={null}>
+          <PlotScene
+            lang={lang}
+            heading={tj('journey.plot.closed', { n: closed.n })}
+            lines={closed.chapter.end.map((x, i) => ({ id: plotLineId(closed.chapter.id, 'end', i), line: x }))}
+            clue={{ label: tj('journey.plot.clue'), id: plotLineId(closed.chapter.id, 'clue'), line: closed.chapter.clue }}
+            testId="plot-end"
+          />
+        </Suspense>
+      )}
       {visit && place.realLife && <RealLifeCard realLife={place.realLife} tlLang={bcp} display={(x) => (tl ? tl.text.typography.display(x) : x)} gloss={g} uiLang={uiLang} />}
       <p className="sr-only" aria-live="polite">
         {t('session.endSummary', { r: retrievals, n: fresh })}
@@ -113,7 +148,16 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
       </p>
       {/* learner check S2-6: the main action is docked at the bottom edge, so it is on the first screen at any height */}
       <div className="j-dock">
-        <button type="button" className="j-cta" data-testid="stamp-close" ref={focusOnMount} onClick={onDone}>
+        <button
+          type="button"
+          className="j-cta"
+          data-testid="stamp-close"
+          ref={focusOnMount}
+          onClick={() => {
+            if (tour.tip === 3) tour.to(4);
+            onDone();
+          }}
+        >
           {tj('journey.stamp.close')}
         </button>
       </div>

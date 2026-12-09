@@ -6,7 +6,7 @@
 // mixed session (ALGORITHMS §9); a short day simply has fewer steps. No points, no streaks, nothing "missed" (golden
 // rule 11). A pack without journey data gets the same screen without a place (plain ticket, no window, no pages).
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { EPISODE_MINUTES, deepBudgetOf, helpLangs, parseExplain, todayPlace } from '@lw/core';
+import { EPISODE_MINUTES, deepBudgetOf, helpLangs, parseExplain, plotProgress, todayPlace } from '@lw/core';
 import type { JournalPage, JourneyText, PassportPlace, StampRow } from '@lw/core';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
 import { planSession, ticketOf } from '../session/planSession';
@@ -24,9 +24,11 @@ import { Stamp, Ticket } from '../../ui/components/journey/Parts';
 import { TrainStrip, WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
 import { dateLabel, useJourney } from './context';
+import { ChapterCard } from './ChapterCard';
 import { GuideCard } from './GuideCard';
 import { lineLabelKey } from './lineLabel';
 import { nextReady } from './restLine';
+import { useTour } from './useTour';
 
 // below the first screen: loaded after the first paint
 const HomeFun = lazy(() => import('../home/HomeFun').then((m) => ({ default: m.HomeFun })));
@@ -34,6 +36,9 @@ const HomeFun = lazy(() => import('../home/HomeFun').then((m) => ({ default: m.H
 const CornerKiosk = lazy(() => import('../library/corner/CornerKiosk').then((m) => ({ default: m.CornerKiosk })));
 const RecapCard = lazy(() => import('../commute/RecapCard').then((m) => ({ default: m.RecapCard })));
 const CultureStrip = lazy(() => import('../culture/CultureStrip').then((m) => ({ default: m.CultureStrip })));
+// ADR-0062: the story sheet and the first-day tour, each its own chunk
+const PlotSheet = lazy(() => import('./PlotSheet'));
+const TourCard = lazy(() => import('./TourCard'));
 const LevelCoverageNote = lazy(() => import('../onboarding/LevelNote').then((m) => ({ default: m.LevelCoverageNote })));
 
 const CONTEXTS = ['transit-screen', 'home', 'desk', 'transit-audio', 'walk', 'gym', 'car'] as const;
@@ -62,7 +67,7 @@ export default function Journal() {
 function JournalHome() {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
-  const { tj, journey } = useJourney();
+  const { tj, journey, plot } = useJourney();
   const nav = useNav();
   const toast = useToast();
   const { profile, langs, currentLang: lang } = useProfile();
@@ -73,10 +78,12 @@ function JournalHome() {
   const [next, setNext] = useState<ReturnType<typeof nextReady>>();
   const [resume, setResume] = useState<ResumePoint | undefined>();
   const [book, setBook] = useState<{ stamps: StampRow[]; places: PassportPlace[]; pages: JournalPage[] } | undefined>();
-  const [sheet, setSheet] = useState<'time' | 'place' | 'goal' | undefined>();
+  const [sheet, setSheet] = useState<'time' | 'place' | 'goal' | 'story' | undefined>();
   const [showWhy, setShowWhy] = useState(false);
   const [tick, setTick] = useState(0);
   const touched = useRef(false);
+  // ADR-0062 §4: the first-day tour begins here (first day only, nothing stamped yet)
+  const tour = useTour('journal', journey ? { stamps: book?.stamps.length } : undefined);
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
   const tl = entry?.pack.manifest.bcp47 ?? '';
   const audio = AUDIO_CONTEXTS.includes(prefs.context);
@@ -122,7 +129,10 @@ function JournalHome() {
   const manifest = entry.pack.manifest;
   const readerLangs = helpLangs(profile);
   const g = (x: JourneyText) => glossOf(x, readerLangs);
-  const today = journey ? todayPlace(journey.places, book?.stamps ?? [], s.clock.localDayKey(s.clock.now())) : undefined;
+  const dayKey = s.clock.localDayKey(s.clock.now());
+  const today = journey ? todayPlace(journey.places, book?.stamps ?? [], dayKey) : undefined;
+  // ADR-0062: the story so far, from the stamps (shown once they are read, so a returning learner never sees chapter 1 flash)
+  const story = journey && plot && book ? plotProgress(plot, journey.places, book.stamps, dayKey) : undefined;
   const place = today?.place;
   const fromPlace = journey?.places.find((p) => p.id === today?.fromPlaceId && p.id !== place?.id);
   const from = fromPlace ? { city: fromPlace.city, station: fromPlace.station } : journey?.rail.origin;
@@ -142,7 +152,12 @@ function JournalHome() {
   };
   const l = encodeURIComponent(lang);
   const at = place ? `&place=${encodeURIComponent(place.id)}` : '';
-  const board = () =>
+  const visitPlace = (placeId: string) => nav.go(`/place/${l}/${encodeURIComponent(placeId)}?minutes=${prefs.minutes}&context=${AUDIO_CONTEXTS.includes(prefs.context) ? 'home' : prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
+  const board = () => {
+    if (tour.tip === 1) tour.to(2);
+    boardNow();
+  };
+  const boardNow = () =>
     resume
       ? nav.go(`/session/new?lang=${l}&minutes=${resume.minutes}&context=${resume.context}${resume.sound === 'off' ? '&sound=off' : ''}&resume=1${at}`)
       : audio
@@ -193,7 +208,8 @@ function JournalHome() {
           </button>
         </div>
       </div>
-      <div className="j-journal">
+      <div className="j-journal" {...(story ? { 'data-story': '' } : {})}>
+        {story && <ChapterCard progress={story} todayPlaceId={place?.id} onRead={() => setSheet('story')} onGo={visitPlace} />}
         <header className="j-head">
           <div className="j-kicker">
             <p className="j-label">
@@ -222,7 +238,23 @@ function JournalHome() {
             </h1>
           )}
         </header>
-        {place && <WindowView strip scene={place.scene} label={tj('journey.window', { place: g(place.name) })} people />}
+        {tour.tip === 1 || tour.tip === 4 ? (
+          // ADR-0062 §4: on the first day the guide's tip takes the window strip's place, so the start stays on the first screen
+          <Suspense fallback={null}>
+            {tour.tip === 1 ? (
+              <TourCard tip={1} text={tj('journey.tour.1', { city: place ? g(place.city) : (manifest.displayName.native ?? '') })} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(2) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
+            ) : (
+              <TourCard
+                tip={4}
+                text={tj('journey.tour.4')}
+                next={{ label: tj('journey.tour.openTrip'), testId: 'tour-trip', onClick: () => nav.go(`/learn/${l}`) }}
+                skip={{ label: tj('journey.tour.done'), onClick: () => tour.to(5) }}
+              />
+            )}
+          </Suspense>
+        ) : (
+          place && <WindowView strip scene={place.scene} label={tj('journey.window', { place: g(place.name) })} people />
+        )}
         <section className="j-board" data-testid="plan-card" aria-live="polite">
           <Ticket
             title={tj('journey.ticket')}
@@ -417,6 +449,11 @@ function JournalHome() {
             {t('common.done')}
           </button>
         </Sheet>
+      )}
+      {sheet === 'story' && story && (
+        <Suspense fallback={null}>
+          <PlotSheet lang={lang} progress={story} onClose={() => setSheet(undefined)} />
+        </Suspense>
       )}
       {sheet === 'goal' && goal && (
         <Sheet label={t('goal.title')} onClose={() => setSheet(undefined)} testId="goal-sheet">

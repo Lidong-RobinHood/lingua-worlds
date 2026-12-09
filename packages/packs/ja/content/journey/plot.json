@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "review": "unreviewed",
+ "title": { "text": "おばあちゃんの旅日記", "gloss": { "en": "Grandma’s travel diary", "de": "Omas Reisetagebuch", "zh": "奶奶的旅行日记" } },
+ "chapters": [
+  {
+   "id": "ja.chapter.kyoto",
+   "stop": "ja.place.kyoto-nishiki",
+   "goal": { "text": "春子さんと、日記の一ページ目のお店をさがそう。", "gloss": { "en": "Find the shop from the diary’s first page with Haruko.", "de": "Finde mit Haruko den Laden von der ersten Seite des Tagebuchs.", "zh": "和春子一起找到日记第一页上的那家店。" } },
+   "visits": 3,
+   "start": [
+    { "text": "こんにちは、春子です。おばあちゃんが古い旅日記をのこしてくれたの。", "gloss": { "en": "Hello, I’m Haruko. My grandma left me an old travel diary.", "de": "Hallo, ich bin Haruko. Meine Oma hat mir ein altes Reisetagebuch hinterlassen.", "zh": "你好，我是春子。我奶奶留给我一本旧的旅行日记。" } },
+    { "text": "どのページにも、町の名前とヒントが書いてあるよ。", "gloss": { "en": "Every page has the name of a town and a hint written on it.", "de": "Auf jeder Seite stehen der Name einer Stadt und ein Hinweis.", "zh": "每一页上都写着一个城市的名字和一条提示。" } },
+    { "text": "一ページ目は、ここ、京都の錦市場。", "gloss": { "en": "The first page is right here: Nishiki market in Kyoto.", "de": "Die erste Seite ist genau hier: der Nishiki-Markt in Kyoto.", "zh": "第一页就是这里，京都的锦市场。" } },
+    { "text": "いっしょにさがしてくれる？ゆっくりでいいよ。", "gloss": { "en": "Will you look with me? Take your time.", "de": "Suchst du mit mir? Lass dir Zeit.", "zh": "你愿意和我一起找吗？慢慢来就好。" } }
+   ],
+   "end": [
+    { "text": "見つけた！お店の人が、おばあちゃんを知ってるって。", "gloss": { "en": "Found it! The shopkeeper says they know my grandma.", "de": "Gefunden! Die Verkäuferin sagt, sie kennt meine Oma.", "zh": "找到了！店里的人说认识我奶奶。" } },
+    { "text": "おばあちゃんがここにのこした、古いはがきをもらったよ。", "gloss": { "en": "I was given an old postcard that grandma left here.", "de": "Ich habe eine alte Postkarte bekommen, die Oma hier gelassen hat.", "zh": "我拿到了奶奶留在这里的一张旧明信片。" } },
+    { "text": "はがきには、電車の絵と「大阪」という字。", "gloss": { "en": "On the postcard: a picture of a train and the word “Osaka”.", "de": "Auf der Postkarte: ein Bild von einem Zug und das Wort „Osaka“.", "zh": "明信片上有一幅电车的画和“大阪”两个字。" } },
+    { "text": "次のページは大阪だね。来てくれて、ありがとう。", "gloss": { "en": "So the next page is Osaka. Thank you for coming.", "de": "Die nächste Seite ist also Osaka. Danke, dass du gekommen bist.", "zh": "下一页是大阪呢。谢谢你来。" } }
+   ],
+   "clue": { "text": "電車の絵と「大阪」という字がある、古いはがき。", "gloss": { "en": "An old postcard with a picture of a train and the word “Osaka”.", "de": "Eine alte Postkarte mit einem Zugbild und dem Wort „Osaka“.", "zh": "一张旧明信片，上面有电车的画和“大阪”两个字。" } }
+  },
+  {
+   "id": "ja.chapter.osaka",
+   "stop": "ja.upcoming.osaka",
+   "goal": { "text": "はがきを持って、大阪へ行こう。", "gloss": { "en": "Take the postcard and go to Osaka.", "de": "Nimm die Postkarte und fahr nach Osaka.", "zh": "带上明信片，去大阪吧。" } },
+   "clue": { "text": "大阪のページには、小さな地図がはさんである。", "gloss": { "en": "A small map is tucked into the Osaka page.", "de": "In der Seite über Osaka steckt eine kleine Karte.", "zh": "大阪那一页里夹着一张小地图。" } }
+  },
+  {
+   "id": "ja.chapter.himeji",
+   "stop": "ja.upcoming.himeji",
+   "goal": { "text": "姫路のページのなぞを解こう。", "gloss": { "en": "Solve the riddle of the Himeji page.", "de": "Löse das Rätsel der Seite über Himeji.", "zh": "解开姬路那一页的谜。" } },
+   "clue": { "text": "姫路のページには、絵が一まいある。", "gloss": { "en": "The Himeji page has a single drawing.", "de": "Auf der Seite über Himeji ist eine Zeichnung.", "zh": "姬路那一页上有一幅画。" } }
+  },
+  {
+   "id": "ja.chapter.hiroshima",
+   "stop": "ja.upcoming.hiroshima",
+   "goal": { "text": "広島で、おばあちゃんの友だちをさがそう。", "gloss": { "en": "Look for grandma’s friend in Hiroshima.", "de": "Such in Hiroshima nach Omas Freundin.", "zh": "在广岛找奶奶的朋友。" } },
+   "clue": { "text": "このページには、日にちと名前が書いてある。", "gloss": { "en": "This page has a date and a name written on it.", "de": "Auf dieser Seite stehen ein Datum und ein Name.", "zh": "这一页上写着一个日期和一个名字。" } }
+  },
+  {
+   "id": "ja.chapter.fukuoka",
+   "stop": "ja.upcoming.fukuoka",
+   "goal": { "text": "日記の最後のページまで行こう。", "gloss": { "en": "Make it to the diary’s last page.", "de": "Komm bis zur letzten Seite des Tagebuchs.", "zh": "读到日记的最后一页。" } },
+   "clue": { "text": "最後のページには、春子さんへの手紙がある。", "gloss": { "en": "On the last page there is a letter for Haruko.", "de": "Auf der letzten Seite liegt ein Brief für Haruko.", "zh": "最后一页里有一封给春子的信。" } }
+  }
+ ]
+}

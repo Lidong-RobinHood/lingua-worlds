@@ -2,8 +2,8 @@
 // window, the guide says one line in the target language, the ticket's plan is repeated (steps and minutes) and ONE
 // button starts the visit: the normal mixed session (ALGORITHMS §9) with this place as its scene. The session ends on
 // the stamp moment. Nothing is locked, nothing is counted here; an address the pack does not know goes back home.
-import { useEffect, useState } from 'react';
-import { helpLangs } from '@lw/core';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { helpLangs, plotProgress } from '@lw/core';
 import type { JourneyText, StampRow } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -17,13 +17,19 @@ import { glossOf } from '../../ui/components/journey/vars';
 import { useJourney } from './context';
 import { GuideCard } from './GuideCard';
 import { planSession, ticketOf } from '../session/planSession';
+import { plotLineId } from './plotText';
+import { useTour } from './useTour';
+
+// ADR-0062: the chapter's opening scene and the first-day tour, each its own chunk
+const PlotScene = lazy(() => import('./PlotScene'));
+const TourCard = lazy(() => import('./TourCard'));
 
 const SKILLS = ['listen', 'speak', 'read', 'write'] as const;
 
 export default function Place({ lang, placeId, query }: { lang: string; placeId: string; query: Record<string, string> }) {
   const s = useServices();
   const { t } = useI18n();
-  const { tj, journey, ready, lang: journeyLang } = useJourney();
+  const { tj, journey, plot, ready, lang: journeyLang } = useJourney();
   const nav = useNav();
   const { profile, langs } = useProfile();
   const entry = usePack(lang);
@@ -34,6 +40,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
   const place = journeyLang === lang ? journey?.places.find((p) => p.id === placeId) : undefined;
   const pl = langs.find((l) => l.lang === lang);
   const settled = ready && journeyLang === lang;
+  const tour = useTour('place');
 
   useEffect(() => {
     // an unknown place (or a pack without places): nothing to arrive at
@@ -58,7 +65,14 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
   // at the place she says the short "shall we?" line; the invitation that names the place was on the Journal
   const line = guide.greetings.find((x) => !x.placeId) ?? guide.greetings[0];
   const visits = (stamps ?? []).filter((x) => x.placeId === place.id).length;
-  const start = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${context}${query.sound === 'off' ? '&sound=off' : ''}&place=${encodeURIComponent(place.id)}`, { replace: true });
+  // ADR-0062 §2: the first visit of a chapter at this place opens with the guide's scene (in place of her short line)
+  const story = plot && stamps ? plotProgress(plot, journey.places, stamps, s.clock.localDayKey(s.clock.now())) : undefined;
+  const opening = story && story.step.kind === 'start' && story.step.placeId === place.id ? story.chapters[story.step.chapter] : undefined;
+  const start = () => {
+    if (tour.tip === 2) tour.to(3);
+    go();
+  };
+  const go = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${context}${query.sound === 'off' ? '&sound=off' : ''}&place=${encodeURIComponent(place.id)}`, { replace: true });
   const ride = !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
 
   return (
@@ -78,7 +92,18 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
         </p>
       </header>
       <WindowView scene={place.scene} label={tj('journey.window', { place: g(place.name) })} people />
-      {line && <GuideCard entry={entry} guide={guide} line={line} />}
+      {tour.tip === 2 && (
+        <Suspense fallback={null}>
+          <TourCard tip={2} text={tj('journey.tour.2')} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(3) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
+        </Suspense>
+      )}
+      {opening?.chapter.start ? (
+        <Suspense fallback={null}>
+          <PlotScene lang={lang} heading={tj('journey.plot.chapter', { n: opening.n, city: g(place.city) })} lines={opening.chapter.start.map((x, i) => ({ id: plotLineId(opening.chapter.id, 'start', i), line: x }))} testId="plot-start" />
+        </Suspense>
+      ) : (
+        line && <GuideCard entry={entry} guide={guide} line={line} />
+      )}
       <section className="j-here" aria-labelledby="j-here">
         <h2 className="j-label" id="j-here">
           {tj('journey.place.today')}

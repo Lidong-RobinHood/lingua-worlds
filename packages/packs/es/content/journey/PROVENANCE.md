@@ -51,3 +51,13 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
     https://www.poresto.com/yucatan/2026/7/8/viaja-en-tren-maya-de-merida-a-cancun-en-verano-2026-costos-tiempo-de-recorrido-y-como-comprar-boletos.html ,
     https://www.cronica.com.mx/nacional/2026/10/09/tren-maya-2026-precios-y-tarifas-actualizadas/
   The Chinese and German names are standard exonyms written from general knowledge, not web-checked.
+- **Story red thread (ADR-0062), 2026-12-09.** `plot.json` holds the story "the guide's letter" (owner decision 9 Dec
+  2026): the guide invites the learner to help find the stops of an old travel journal her grandmother left; one
+  chapter per stop of the trip — the place (3 visits close it; scenes of 4 lines at its start and end, a goal and a
+  clue) and every upcoming city (goal and a teaser only, shown as "coming"), plus a second journal (cousin Lucía's) along the
+  separate Tren Maya line, all coming.
+  **Own content, AI-drafted, unreviewed** (`review: "unreviewed"`; CC BY 4.0 like the rest of this file). The
+  grandmother, her journal, the stall keeper and the postcard are **fiction**; no real person is meant. The story
+  names only places and cities already in `journey.json` (fact-checked there) and adds **no real-world facts**
+  (no opening hours, sights or history). Target-language lines and the en/de/zh help were drafted together and need a
+  native-speaker check.
