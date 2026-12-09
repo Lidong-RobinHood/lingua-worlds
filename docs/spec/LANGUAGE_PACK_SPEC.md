@@ -404,7 +404,10 @@ interface PackJourney { version: 1;
            greetings: (JourneyText & { id: string; placeId?: string })[] };
   places: { id: string; city: JourneyText; name: JourneyText; station: JourneyText; themeIds: string[];
             scene: PackScene; review: 'unreviewed' | 'approved'; factCheck: 'not-rechecked' | 'checked';
-            realLife?: { tips: JourneyText[]; checked: string /* YYYY-MM-DD */ } }[] }
+            realLife?: { tips: JourneyText[]; checked: string /* YYYY-MM-DD */ } }[];
+  upcoming?: { stops: UpcomingStop[];                                     // after the places, same line
+               lines?: { line: JourneyText; origin: UpcomingStop; stops: UpcomingStop[] }[] } }  // separate lines
+interface UpcomingStop { id: string /* <lang>.upcoming.<slug> */; city: JourneyText; station?: JourneyText; line?: JourneyText }
 interface JourneyText { text: string; gloss: Record<string, string> }       // target language + every support language
 ```
 - **One local guide per language** and at least one **place**. A place is the scene of the normal mixed session (it names the pack's §3.17c session themes that play there); it is not a lesson and owns no items. Place ids (`<lang>.place.<slug>`) are permanent: the learner's passport stamps are keyed by them.
@@ -414,6 +417,7 @@ interface JourneyText { text: string; gloss: Record<string, string> }       // t
 - **Palettes:** every text pair of the day and night UI palette meets WCAG AA (test `apps/web/src/ui/worlds/journeyAa.test.ts`, reports `docs/worlds/AA-journey-<pack>.md`).
 - **Honest labels:** places and guide lines are AI-drafted (`review`), real-world names are not re-checked until someone did (`factCheck`); the Journal shows the note. Provenance: `content/journey/PROVENANCE.md`.
 - **Real-life tips (optional, ADR-0056 addendum):** `realLife` gives 1–4 short target-language tips for visiting the real place (each glossed in every support language, at most 120 characters, no links) and the day the facts were checked. The stamp moment shows them as "If you go there — or have been" with the translation on request and "Checked <date> — opening times can change". Sources go in `PROVENANCE.md`, never into the app; a pack without the field shows no card.
+- **Upcoming cities (optional, owner decision 9 Dec 2026, ADR-0056 P11):** `upcoming` names cities further along the line (city, station, the train that reaches it — each glossed in every support language, no links) and optional separate `lines` elsewhere, each with its own start. The trip map shows them faded after the places as "Not written yet": never a button, no visits, no lock wording; a stamp never counts for them (core `tripStops` state `unwritten`). A separate line is drawn on its own, never joined to the main line. Ids are `<lang>.upcoming.<slug>` and never equal a place id; when a city becomes a real place it gets a place id and leaves the list. Sources and confidence go in `PROVENANCE.md`, never into the app.
 - Checks: shape and cross-checks `@lw/core/journey-schema` in each pack's `test/journey.test.ts`; `pnpm check:packs <id>` in both tiers.
 
 ### 3.17e Library corner (optional capability `corner`; ADR-0058 Proposed)

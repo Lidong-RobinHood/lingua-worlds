@@ -83,27 +83,30 @@ export function todayPlace<P extends { id: string }>(places: readonly P[], stamp
 }
 
 /** A place on the trip map (ADR-0056 phase 4): today's trip, visited (it has a stamp), or open — go any time.
- * There is no locked state: a place is a setting for the normal mixed session, never a gate. */
-export type TripStopState = 'today' | 'visited' | 'open';
+ * There is no locked state: a place is a setting for the normal mixed session, never a gate. A city further along the
+ * line that the pack announces but has not written is 'unwritten' (owner decision 9 Dec 2026, ADR-0056 P11): shown,
+ * never visited, never counted, never something to catch up on. */
+export type TripStopState = 'today' | 'visited' | 'open' | 'unwritten';
 
-export interface TripStop<P> extends Partial<Omit<PassportPlace, 'placeId' | 'visits'>> {
-  place: P;
-  state: TripStopState;
+interface TripStopBase extends Partial<Omit<PassportPlace, 'placeId' | 'visits'>> {
   visits: number;
   /** A session was finished here today. */
   arrived: boolean;
 }
+export type TripStop<P, U = never> = (TripStopBase & { place: P; state: 'today' | 'visited' | 'open' }) | (TripStopBase & { place: U; state: 'unwritten'; visits: 0; arrived: false });
 
-/** Every place of the pack, in pack order, with its state (today's place by the Journal's rule) and passport facts. */
-export function tripStops<P extends { id: string }>(places: readonly P[], stamps: readonly StampRow[], dayKey: string): TripStop<P>[] {
+/** Every place of the pack, in pack order, with its state (today's place by the Journal's rule) and passport facts;
+ * then the upcoming cities in their order, 'unwritten' (stamps never count for them). */
+export function tripStops<P extends { id: string }, U extends { id: string } = never>(places: readonly P[], stamps: readonly StampRow[], dayKey: string, upcoming: readonly U[] = []): TripStop<P, U>[] {
   const today = todayPlace(places, stamps, dayKey);
   const book = new Map(passport(stamps).map((v) => [v.placeId, v]));
-  return places.map((place) => {
+  const real = places.map((place): TripStop<P, U> => {
     const v = book.get(place.id);
     const isToday = today?.place.id === place.id;
     const facts = v ? { firstTs: v.firstTs, firstDayKey: v.firstDayKey, lastTs: v.lastTs, lastDayKey: v.lastDayKey } : {};
     return { place, state: isToday ? 'today' : v ? 'visited' : 'open', visits: v?.visits ?? 0, arrived: isToday && !!today?.arrived, ...facts };
   });
+  return [...real, ...upcoming.map((place): TripStop<P, U> => ({ place, state: 'unwritten', visits: 0, arrived: false }))];
 }
 
 /** A production answer of the session, as it was checked. */

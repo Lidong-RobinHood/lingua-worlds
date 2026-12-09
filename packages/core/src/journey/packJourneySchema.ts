@@ -2,7 +2,7 @@
 // runs (`checkPackJourney`). Imported by pack tests and tools only (`@lw/core/journey-schema`) — the app never loads
 // Zod for it.
 import { z } from 'zod';
-import { GROUND_TILES, JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS, SCENE_PART_KINDS, type PackJourney } from './types';
+import { GROUND_TILES, JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS, SCENE_PART_KINDS, type JourneyText, type PackJourney, type UpcomingStop } from './types';
 
 /** A real-life tip is one short sentence (characters; generous enough for any script). */
 const REAL_LIFE_TIP_MAX = 120;
@@ -52,6 +52,8 @@ const scene = z
   })
   .strict();
 
+const upStop = z.object({ id: z.string().regex(/^[a-z-]+\.upcoming\.[a-z0-9-]+$/), city: text, station: text.optional(), line: text.optional() }).strict();
+
 export const packJourneySchema = z
   .object({
     version: z.literal(1),
@@ -92,10 +94,18 @@ export const packJourneySchema = z
           .strict(),
       )
       .min(1),
+    // owner decision 9 Dec 2026 (ADR-0056 P11): cities further along the line, "not written yet"
+    upcoming: z
+      .object({ stops: z.array(upStop).min(1), lines: z.array(z.object({ line: text, origin: upStop, stops: z.array(upStop).min(1) }).strict()).optional() })
+      .strict()
+      .optional(),
   })
   .strict();
 
 const LINK = /https?:|www\./i;
+
+/** Every upcoming city of the pack: the main line's, then each separate line's start and stops. */
+const upcomingStops = (j: PackJourney): UpcomingStop[] => [...(j.upcoming?.stops ?? []), ...(j.upcoming?.lines ?? []).flatMap((l) => [l.origin, ...l.stops])];
 
 /**
  * Cross-checks beyond the shape: ids carry the pack's language and are unique; every text has a gloss in every
@@ -110,6 +120,8 @@ export function checkPackJourney(j: PackJourney, ctx: { lang: string; supportLan
     ...j.guide.greetings.map((g): [string, typeof g] => [`greeting ${g.id}`, g]),
     ...j.places.flatMap((p): [string, typeof p.city][] => [[`${p.id} city`, p.city], [`${p.id} name`, p.name], [`${p.id} station`, p.station]]),
     ...j.places.flatMap((p) => (p.realLife?.tips ?? []).map((t, i): [string, typeof t] => [`${p.id} real-life tip ${i + 1}`, t])),
+    ...(j.upcoming?.lines ?? []).map((l, i): [string, JourneyText] => [`upcoming line ${i + 1}`, l.line]),
+    ...upcomingStops(j).flatMap((u) => [u.city, u.station, u.line].flatMap((t, k): [string, JourneyText][] => (t ? [[`${u.id} ${['city', 'station', 'line'][k]}`, t]] : []))),
   ];
   for (const [where, t] of texts) {
     for (const l of ctx.supportLanguages) if (!t.gloss[l]) out.push(`${where}: no gloss for ${l}`);
@@ -136,6 +148,12 @@ export function checkPackJourney(j: PackJourney, ctx: { lang: string; supportLan
     if (kinds.size < 4) out.push(`${p.id}: a scene shows at least four kinds of parts`);
     for (const k of kinds) if (!SCENE_PART_KINDS.includes(k)) out.push(`${p.id}: unknown part ${k}`);
     if (p.scene.parts.filter((x) => x.kind === 'person' && x.role === 'guide').length !== 1) out.push(`${p.id}: the guide stands in the scene exactly once`);
+  }
+  const seen = new Set(placeIds);
+  for (const u of upcomingStops(j)) {
+    if (!u.id.startsWith(`${ctx.lang}.upcoming.`)) out.push(`upcoming id ${u.id} must start with ${ctx.lang}.upcoming.`);
+    if (seen.has(u.id)) out.push(`duplicate id ${u.id}`);
+    seen.add(u.id);
   }
   const greetIds = new Set<string>();
   for (const g of j.guide.greetings) {

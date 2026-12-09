@@ -27,3 +27,17 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   tips is AI-drafted and needs a native check.
 - **Guide lines** are short invitations in the target language with translations for every support language; no
   quotations, no links.
+- **Upcoming cities 2026-12-09 (owner decision, ADR-0056 P11; web search only).** `upcoming` lists cities further
+  along the line that the trip map shows as "Not written yet": names, stations and the train that reaches them —
+  no scene, no stamp, never a place to visit. Chosen by the owner: 京都 → 大阪 (station 新大阪, Tōkaidō Shinkansen;
+  not 大阪駅) → 姫路 (San'yō Shinkansen; only some trains stop there, so nothing says every train does) → 広島 → 福岡
+  (station 博多). The map shows the city names; the station is a sub-line. Operator timetable pages were read through
+  search summaries and the Nov/Dec 2026 timetable pages. Confidence: high, except **姫路 → 広島 medium** (direct trains
+  are implied by the のぞみ list but no single train's stop list showing both was read). Re-check every leg on the
+  operator's site before any of these cities becomes a real place. Sources (not shown in the app):
+  - 大阪 (新大阪): https://timetable.jr-odekake.net/train-timetable/65671?date=20261119 , https://timetables.jreast.co.jp/2612/train/020/021311.html
+  - 姫路: https://timetable.jr-odekake.net/train-timetable/314521?date=20261119 , https://timetables.jreast.co.jp/2611/train/085/089611.html ,
+    https://ekitan.com/timetable/shinkansen/section/601/sf-2590/st-5884/nozomi
+  - 広島: https://timetables.jreast.co.jp/2612/train/020/021311.html , https://ekitan.com/timetable/shinkansen/section/601/sf-2590/st-5884/nozomi
+  - 福岡 (博多): https://timetables.jreast.co.jp/2612/train/020/021311.html , https://timetable.jr-odekake.net/train-timetable/65671?date=20261119
+  The Chinese and German names are standard exonyms written from general knowledge, not web-checked.

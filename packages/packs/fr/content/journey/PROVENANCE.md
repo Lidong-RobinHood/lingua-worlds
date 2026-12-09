@@ -31,3 +31,18 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   lists none, so the tip says "environ". The French wording of the tips is AI-drafted and needs a native check.
 - **Guide lines** are short invitations in the target language with translations for every support language; no
   quotations, no links.
+- **Upcoming cities 2026-12-09 (owner decision, ADR-0056 P11; web search only).** `upcoming` lists cities further
+  along the line that the trip map shows as "Not written yet": names, stations and the train that reaches them —
+  no scene, no stamp, never a place to visit. Chosen by the owner: Lyon → Avignon (station Avignon TGV, about 6 km
+  from the centre; TGV INOUI on the LGV Rhône-Alpes and LGV Méditerranée) → Marseille (Marseille-Saint-Charles; LGV
+  Méditerranée) → Nice (Nice-Ville). **The Marseille → Nice leg is a classic coastal line, not a high-speed line**, so
+  it is labelled "Train sur ligne classique (pas de LGV)"; the official name of that line was not confirmed by a source
+  opened here, so it is not printed. Operator pages (sncf-connect.com) were read through search summaries only.
+  Confidence: high for all three legs. Re-check on the operator's site before any of these cities becomes a real
+  place. Sources (not shown in the app):
+  - Avignon: https://www.sncf-connect.com/train/trajet/lyon/avignon-tgv , https://www.sncf-connect.com/train/trajet/lyon/avignon ,
+    https://en.wikipedia.org/wiki/Avignon_TGV_station , https://en.wikipedia.org/wiki/LGV_M%C3%A9diterran%C3%A9e
+  - Marseille: https://www.sncf-connect.com/train/trajet/marseille/avignon-tgv , https://www.sncf-connect.com/tgv-inoui/trajet/marseille/lyon
+  - Nice: https://www.sncf-connect.com/train/trajet/marseille/nice , https://www.sncf-connect.com/train/horaires/marseille/nice ,
+    https://www.thetrainline.com/train-times/marseille-st-charles-to-nice-ville
+  The Chinese and German names are standard exonyms written from general knowledge, not web-checked.

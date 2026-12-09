@@ -59,4 +59,19 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
       expect(p.realLife!.checked).toBe('2026-12-07');
     }
   });
+  it('announces the cities further along the line as "not written yet" (owner decision 9 Dec 2026, ADR-0056 P11)', () => {
+    const up = journey.upcoming!;
+    expect(up.stops.map((x) => [x.city.text, x.station?.text])).toEqual([
+      ['Avignon', 'Avignon TGV'],
+      ['Marseille', 'Marseille-Saint-Charles'],
+      ['Nice', 'Nice-Ville'],
+    ]);
+    expect(up.lines).toBeUndefined();
+    // Marseille → Nice is a classic line: labelled honestly, never as a high-speed line
+    const nice = up.stops[2]!.line!;
+    expect(nice.text).toContain('pas de LGV');
+    expect(nice.gloss.en).toContain('not high-speed');
+    expect(JSON.stringify(up)).not.toMatch(/https?:/);
+    expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Upcoming cities 2026-12-09');
+  });
 });

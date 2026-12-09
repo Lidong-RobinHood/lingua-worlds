@@ -2,7 +2,9 @@
 // the stops on one line (departure, then the pack's places: today's trip · visited · open — nothing is locked), a stop
 // opens the place screen, ONE Continue, the station bookshop into the Library, and "Along the line" (the course steps
 // with honest states, a step's sheet with a mixed session and the test-out link). After a visit the stop counts the
-// visit and Me shows the passport (first and last visit). ES is the proof pack (golden rule 2). Checked at 412 × 839
+// visit and Me shows the passport (first and last visit). After the places the pack's announced cities are faded as
+// "Not written yet" — never buttons, no counts — and ES has a separate second line on its own map (owner decision
+// 9 Dec 2026, ADR-0056 P11); JA and FR show theirs too. ES is the proof pack (golden rule 2). Checked at 412 × 839
 // and 412 × 500; axe in day and night.
 // Screenshots for docs/screenshots/journey: SHOTS=1 E2E_PORT=4190 npx playwright test trip --project=chromium
 import AxeBuilder from '@axe-core/playwright';
@@ -50,7 +52,8 @@ for (const height of [839, 500]) {
     // the map: one labelled picture with the departure and the place, drawn from the pack's own data
     const map = page.getByTestId('trip-map');
     await expect(map).toBeVisible();
-    await expect(map).toHaveAttribute('aria-label', /Madrid, Valencia \(Today’s trip\)/);
+    await expect(map).toHaveAttribute('aria-label', /Madrid, Valencia \(Today’s trip\), Barcelona \(Not written yet\), Zaragoza \(Not written yet\), Seville \(Not written yet\)$/);
+    await expect(map).toHaveAttribute('data-fade', '');
     const mapBox = (await map.boundingBox())!;
     expect(mapBox.x + mapBox.width).toBeLessThanOrEqual(412);
     // the stops: departure first, then today's place; no stop is locked or disabled
@@ -64,9 +67,32 @@ for (const height of [839, 500]) {
     await expect(stop).toContainText('Valencia');
     await expect(stop.locator('[lang^="es"]')).toContainText('Mercado Central');
     await expect(page.locator('[data-testid="trip-stop"][disabled], [data-testid="path-node"][disabled]')).toHaveCount(0);
+    // the cities further along the line: after the place, in order, not written yet — not buttons, no visit counts
+    const up = stops.getByTestId('trip-upcoming');
+    await expect(up).toHaveCount(3);
+    expect(await up.evaluateAll((els) => els.map((e) => e.querySelector('b')?.textContent))).toEqual(['Barcelona', 'Zaragoza', 'Seville']);
+    for (const el of await up.all()) {
+      await expect(el).toContainText('Not written yet');
+      await expect(el.locator('button, a')).toHaveCount(0);
+      await expect(el).not.toContainText(/Visits|locked/i);
+    }
+    await expect(up.nth(0)).toContainText('Barcelona Sants');
+    await expect(up.nth(0)).toContainText('Euromed');
+    await expect(up.nth(2)).toContainText('AVE direct, no change of train');
+    // the Mexican line stands on its own: its own heading, its own map, never joined to the Spanish line
+    const mx = page.getByTestId('trip-line');
+    await expect(mx).toHaveCount(1);
+    await expect(mx.getByRole('heading', { level: 2 })).toHaveText('Tren Maya (Maya Train)');
+    await expect(mx).toContainText('A separate line, not joined to this one.');
+    await expect(mx.getByRole('img')).toHaveAttribute('aria-label', 'Map of the Tren Maya (Maya Train): Cancún (Not written yet), Mérida (Yucatán) (Not written yet)');
+    await expect(mx.getByTestId('trip-upcoming')).toHaveCount(2);
+    await expect(mx.getByTestId('trip-upcoming').nth(0)).toContainText('Cancún Aeropuerto');
+    await expect(mx.getByTestId('trip-upcoming').nth(1)).toContainText('Mérida-Teya');
+    await expect(map).not.toContainText(/Cancún|Mérida/);
     await expect(page.locator('main')).not.toContainText(/locked —|overdue|streak/i);
     // everything the Path map offered is still here and reachable at this height (nothing hidden under the tab bar)
-    for (const id of ['trip-stop', 'path-continue', 'trip-bookshop', 'path-node']) expect(await reachable(page, id), id).toBe(true);
+    for (const id of ['trip-stop', 'trip-upcoming', 'path-continue', 'trip-bookshop', 'trip-line', 'path-node']) expect(await reachable(page, id), id).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const nodes = page.getByTestId('path-node');
     for (const st of await nodes.evaluateAll((els) => els.map((e) => e.getAttribute('data-state')))) expect(['new', 'learning', 'mastered', 'needs-refresh']).toContain(st);
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -116,3 +142,31 @@ test('after a visit from the Trip tab the stop counts it, and Me shows the passp
   await expect(pass.getByTestId('stamp')).toBeVisible();
   await bothModes(page, 'me-passport');
 });
+
+// JA and FR show their announced cities the same way (owner choices 9 Dec 2026); no second line there.
+for (const [lang, cities, sub] of [
+  ['ja', ['Osaka', 'Himeji', 'Hiroshima', 'Fukuoka'], ['新大阪駅', '姫路駅', '広島駅', '博多駅']],
+  ['fr', ['Avignon', 'Marseille', 'Nice'], ['Avignon TGV', 'Marseille-Saint-Charles', 'Nice-Ville']],
+] as const) {
+  test(`trip map (${lang.toUpperCase()}): the cities further along the line are faded, "Not written yet", never buttons`, async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 839 });
+    await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
+    await tab(page, 'Trip');
+    await expect(page.getByTestId('trip-stop')).toHaveCount(1);
+    await expect(page.getByTestId('trip-stop')).toHaveAttribute('data-state', 'today');
+    const up = page.getByTestId('trip-upcoming');
+    expect(await up.evaluateAll((els) => els.map((e) => e.querySelector('b')?.textContent))).toEqual([...cities]);
+    for (const [i, station] of sub.entries()) {
+      await expect(up.nth(i)).toContainText(station);
+      await expect(up.nth(i)).toContainText('Not written yet');
+      await expect(up.nth(i).locator('[lang]').first()).toHaveAttribute('lang', new RegExp(`^${lang}`));
+    }
+    await expect(page.locator('[data-testid="trip-upcoming"] button')).toHaveCount(0);
+    await expect(page.getByTestId('trip-line')).toHaveCount(0);
+    await expect(page.getByTestId('trip-map')).toHaveAttribute('aria-label', new RegExp(`${cities.map((c) => `${c} \\(Not written yet\\)`).join(', ')}$`));
+    if (lang === 'fr') await expect(up.nth(2)).toContainText('Train on a classic line (not high-speed)');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await bothModes(page, `${lang}-trip-839`);
+  });
+}

@@ -54,4 +54,17 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
       expect(p.realLife!.checked).toBe('2026-12-07');
     }
   });
+  it('announces the cities further along the line as "not written yet" (owner decision 9 Dec 2026, ADR-0056 P11)', () => {
+    const up = journey.upcoming!;
+    // the map shows the city; the station is a sub-line (新大阪, not 大阪駅; 博多 for 福岡)
+    expect(up.stops.map((x) => [x.city.text, x.station?.text, x.line?.text])).toEqual([
+      ['大阪', '新大阪駅', '東海道新幹線'],
+      ['姫路', '姫路駅', '山陽新幹線'],
+      ['広島', '広島駅', '山陽新幹線'],
+      ['福岡', '博多駅', '山陽新幹線'],
+    ]);
+    expect(up.lines).toBeUndefined();
+    expect(JSON.stringify(up)).not.toMatch(/https?:/);
+    expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Upcoming cities 2026-12-09');
+  });
 });

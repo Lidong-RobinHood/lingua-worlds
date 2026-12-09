@@ -70,4 +70,43 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(problems).toContain('not a calendar date');
     expect(packJourneySchema.safeParse({ ...journey, places: [{ ...journey.places[0]!, realLife: { tips: [], checked: '2026-12-07' } }] }).success).toBe(false);
   });
+
+  it('announces the cities further along the line as "not written yet" (owner decision 9 Dec 2026, ADR-0056 P11)', () => {
+    const up = journey.upcoming!;
+    expect(up.stops.map((x) => x.city.text)).toEqual(['Barcelona', 'Zaragoza', 'Sevilla']);
+    expect(up.stops.map((x) => x.line?.text)).toEqual(['Euromed', 'AVE', 'AVE directo, sin transbordo']);
+    // a separate line in Mexico, never joined to the Spanish one; both stations lie outside the city centre
+    expect(up.lines).toHaveLength(1);
+    const mx = up.lines![0]!;
+    expect(mx.line.text).toBe('Tren Maya');
+    expect([mx.origin, ...mx.stops].map((x) => [x.city.text, x.station?.text])).toEqual([
+      ['Cancún', 'Cancún Aeropuerto'],
+      ['Mérida (Yucatán)', 'Mérida-Teya'],
+    ]);
+    const all = JSON.stringify(up);
+    expect(all).not.toMatch(/sin pasar por Madrid|without passing|centro histórico|old town|Altstadt/i);
+    // sources are kept in the provenance file, never in the app data
+    expect(all).not.toMatch(/https?:/);
+    const prov = readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8');
+    expect(prov).toContain('Upcoming cities 2026-12-09');
+    expect(prov).toContain('trenmaya.gob.mx');
+  });
+
+  it('checks upcoming cities like every other text: ids, glosses, no links, no clash with a real place', () => {
+    const ctx = { lang: manifest.lang, supportLanguages: manifest.supportLanguages, themeIds: new Set(themes.map((t) => t.id)) };
+    const without = structuredClone(journey);
+    delete without.upcoming;
+    expect(packJourneySchema.safeParse(without).success).toBe(true);
+    expect(checkPackJourney(without, ctx)).toEqual([]);
+    const bad = structuredClone(journey);
+    bad.upcoming!.stops[0]!.city = { text: 'Ver www.example.com', gloss: { en: 'x' } };
+    bad.upcoming!.stops[1]!.id = journey.places[0]!.id;
+    bad.upcoming!.lines![0]!.stops[0]!.id = 'fr.upcoming.x';
+    const problems = checkPackJourney(bad, ctx).join('\n');
+    expect(problems).toContain('links are not allowed');
+    expect(problems).toContain('no gloss for de');
+    expect(problems).toContain(`must start with ${manifest.lang}.upcoming.`);
+    expect(problems).toContain('duplicate id');
+    expect(packJourneySchema.safeParse({ ...journey, upcoming: { stops: [] } }).success).toBe(false);
+  });
 });

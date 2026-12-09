@@ -168,4 +168,29 @@ describe('trip stops', () => {
     expect(tripStops(places, [stamp('xx.place.gone', 's1', 10, '2026-12-01')], '2026-12-07').map((x) => x.state)).toEqual(['today', 'open', 'open']);
     expect(tripStops([], [stamp('xx.place.a', 's1', 10, '2026-12-01')], '2026-12-07')).toEqual([]);
   });
+
+  // owner decision 9 Dec 2026 (ADR-0056 P11): cities further along the line are "not written yet"
+  it('puts upcoming cities after the places, in their order, as "not written yet": no visits, never today, never arrived', () => {
+    const up = [{ id: 'xx.upcoming.d' }, { id: 'xx.upcoming.e' }];
+    const t = tripStops(places, [], '2026-12-07', up);
+    expect(t.map((x) => [x.place.id, x.state, x.visits, x.arrived])).toEqual([
+      ['xx.place.a', 'today', 0, false],
+      ['xx.place.b', 'open', 0, false],
+      ['xx.place.c', 'open', 0, false],
+      ['xx.upcoming.d', 'unwritten', 0, false],
+      ['xx.upcoming.e', 'unwritten', 0, false],
+    ]);
+    expect(t[3]).not.toHaveProperty('firstTs');
+  });
+
+  it('never counts a stamp for an upcoming city, even one that carries its id, and leaves the places as they were', () => {
+    const st = [stamp('xx.upcoming.d', 's1', 10, '2026-12-07'), stamp('xx.place.b', 's2', 5, '2026-12-01')];
+    const t = tripStops(places, st, '2026-12-07', [{ id: 'xx.upcoming.d' }]);
+    expect(t[3]).toMatchObject({ state: 'unwritten', visits: 0, arrived: false });
+    expect(t.slice(0, 3)).toEqual(tripStops(places, st, '2026-12-07'));
+  });
+
+  it('lists a separate line of upcoming cities on its own (no places at all)', () => {
+    expect(tripStops([], [], '2026-12-07', [{ id: 'xx.upcoming.f' }, { id: 'xx.upcoming.g' }]).map((x) => x.state)).toEqual(['unwritten', 'unwritten']);
+  });
 });
