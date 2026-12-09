@@ -26,9 +26,12 @@ export function similarity(a: string, b: string): number {
   return inter / Math.max(1, Math.min(x.size, y.size));
 }
 
+/** An id-like slug ("mono_no", "gram-g157"); a hyphenated English word ("half-done") is a real meaning. */
+const isSlug = (v: string) => /^[a-z0-9]+([_-][a-z0-9]+)+$/.test(v) && (/_/.test(v) || /\d/.test(v));
+
 /** Q21: teaching fields usable (not empty, not a slug, not a copy of the form). */
 export function q21(item: GrammarItem): Finding[] {
-  const bad = (v: string | null | undefined) => !v || v.trim().length < 3 || /^[a-z0-9]+([_-][a-z0-9]+)+$/.test(v.trim()) || v.trim() === item.form.trim();
+  const bad = (v: string | null | undefined) => !v || v.trim().length < 3 || isSlug(v.trim()) || v.trim() === item.form.trim();
   return (['meaning', 'examplePattern', 'commonError'] as const)
     .filter((f) => bad(item[f]))
     .map((f) => ({ check: 'Q21', severity: 'blocker' as const, unitId: item.id, message: `teaching field ${f} missing or unusable` }));

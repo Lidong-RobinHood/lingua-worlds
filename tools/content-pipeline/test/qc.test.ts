@@ -12,6 +12,9 @@ describe('QC checks', () => {
     expect(q21(gram({}))).toEqual([]);
     expect(q21(gram({ meaning: 'mono_no' })).map((f) => f.message)).toEqual(['teaching field meaning missing or unusable']);
     expect(q21(gram({ examplePattern: null, commonError: '~ものの' }))).toHaveLength(2);
+    // a hyphenated English word is a real meaning, not a slug; slugs with digits or underscores still fail
+    expect(q21(gram({ meaning: 'half-done' }))).toEqual([]);
+    expect(q21(gram({ meaning: 'gram-g157' })).map((f) => f.message)).toEqual(['teaching field meaning missing or unusable']);
   });
   it('Q22 needs 6 contexts and a held-out', () => {
     expect(q22('u', [1, 2, 3, 4, 5].map(() => ctx('a')).concat(ctx('b', true)))).toEqual([]);
