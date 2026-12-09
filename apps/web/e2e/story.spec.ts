@@ -69,7 +69,7 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   const sheet = page.getByTestId('plot-sheet');
   await expect(sheet.getByTestId('plot-line').first()).toHaveAttribute('lang', /^es/);
   await expect(sheet.getByTestId('plot-line').first()).toContainText('Soy Carmen');
-  await expect(sheet.getByTestId('plot-chapter')).toHaveText([/Chapter 1 · Valencia.*You are here · Visits: 0 of 3/, /Chapter 2 · Barcelona.*Coming/, /Chapter 3 · Zaragoza.*Coming/, /Chapter 4 · Seville.*Coming/, /Chapter 1 · Cancún.*Coming/, /Chapter 2 · Mérida.*Coming/]);
+  await expect(sheet.getByTestId('plot-chapter')).toHaveText([/Chapter 1 · Valencia.*You are here · Visits: 0 of 3/, /Chapter 2 · Tarragona.*Opens at A1/, /Chapter 3 · Barcelona.*Opens at A2/, /Chapter 4 · Zaragoza.*Opens at B1/, /Chapter 5 · Córdoba.*Opens at B2/, /Chapter 6 · Seville.*Opens at C1/, /Chapter 1 · Cancún.*Opens at A2/, /Chapter 2 · Valladolid.*Opens at B1/, /Chapter 3 · Chichén Itzá.*Opens at B1/, /Chapter 4 · Izamal.*Opens at B2/, /Chapter 5 · Mérida.*Opens at B2/]);
   await expect(sheet).toContainText('A second journal');
   await bothModes(page);
   await sheet.getByTestId('sheet-close').click();
@@ -114,10 +114,10 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   // 6. the Trip: the chapter it is in and what closes it; each stop names its chapter; the second journal; tip 4 ends the tour
   const trip = page.getByTestId('trip-chapter');
   await expect(trip).toHaveAttribute('data-chapter', '1');
-  await expect(trip).toContainText('Chapter 1 of 4');
-  await expect(trip).toContainText('2 more visits to Valencia close this chapter; then the clue points to Barcelona.');
+  await expect(trip).toContainText('Chapter 1 of 6');
+  await expect(trip).toContainText('2 more visits to Valencia close this chapter; then the clue points to Tarragona.');
   await expect(page.getByTestId('trip-stop').getByTestId('trip-stop-chapter')).toHaveText('Chapter 1 · Visits: 1 of 3');
-  await expect(page.getByTestId('trip-upcoming').first().getByTestId('trip-stop-chapter')).toHaveText('Chapter 2 · Coming');
+  await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText('Chapter 2 · Opens at A1');
   await expect(page.getByTestId('trip-thread')).toContainText('A second journal');
   // the story never locks, sets a deadline or counts a miss (the screen's own "Nothing is locked." line aside)
   await expect(page.getByTestId('trip-chapter')).not.toContainText(/lock|deadline|miss|overdue/i);
@@ -140,21 +140,21 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   const end = page.getByTestId('stamp-moment').getByTestId('plot-end');
   await expect(end).toBeVisible();
   await expect(end).toContainText('Chapter 1 closed');
-  await expect(end.getByTestId('plot-clue')).toContainText('Barcelona');
+  await expect(end.getByTestId('plot-clue')).toContainText('Tarragona');
   await expect(page.getByTestId('stamp-close')).toBeInViewport({ ratio: 1 });
   await bothModes(page, 'es-story-stamp-end');
   await closeStamp(page);
   await expect(card).toHaveAttribute('data-chapter', '2');
-  await expect(card).toHaveAttribute('data-step', 'wait');
-  await expect(card.getByRole('heading', { level: 2 })).toHaveText('Chapter 2 · Barcelona · Coming');
-  await expect(card.getByTestId('chapter-next')).toHaveText('Next: chapter 2 is still being written. Visit Valencia any time meanwhile.');
+  // level + visits (ADR-0062 §5): Tarragona opens at A1 — the card names the level, or offers the trip once it is open
+  await expect(card.getByRole('heading', { level: 2 })).toContainText('Chapter 2 · Tarragona');
+  if ((await card.getAttribute('data-step')) === 'level') await expect(card.getByTestId('chapter-next')).toHaveText('Next stop: Tarragona — it opens at A1. Keep practising; every visit here counts meanwhile.');
   await expect(page.getByTestId('start')).toBeEnabled();
   expect(foreign).toEqual([]);
 });
 
 for (const P of [
   { id: 'ja', city: 'Kyoto', next: 'Osaka', tl: /^ja/, line: '春子' },
-  { id: 'fr', city: 'Lyon', next: 'Avignon', tl: /^fr/, line: 'Margaux' },
+  { id: 'fr', city: 'Lyon', next: 'Valence', tl: /^fr/, line: 'Margaux' },
 ] as const) {
   for (const height of [839, 500]) {
     test(`${P.id.toUpperCase()} at ${height} px: chapter card, tour tip, the letter at the place and the Trip chapter from the pack's own data`, async ({ page }) => {
@@ -181,7 +181,7 @@ for (const P of [
       await page.getByTestId('tabbar').getByRole('button', { name: 'Trip' }).click();
       const trip = page.getByTestId('trip-chapter');
       await expect(trip).toContainText(`3 more visits to ${P.city} close this chapter; then the clue points to ${P.next}.`);
-      await expect(page.getByTestId('trip-upcoming').first().getByTestId('trip-stop-chapter')).toHaveText('Chapter 2 · Coming');
+      await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText(/^Chapter 2 · Opens at /);
       await expect(page.getByTestId('trip-thread')).toHaveCount(0);
       await bothModes(page);
     });

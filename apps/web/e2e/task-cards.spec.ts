@@ -45,8 +45,10 @@ async function walkOrMore(page: Page, want: () => Promise<boolean>): Promise<voi
   }
 }
 
+// ja starts as N4: since the level fill (9 Dec 2026) a ja beginner's first lesson has one grammar point (its N5
+// prerequisite chain opens step by step), so the grammar cards these layout checks need come at N4.
 async function start(page: Page, lang: string, minutes = '15 min') {
-  await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
+  await onboard(page, { packs: [{ id: lang, role: 'study', level: lang === 'ja' ? 'N4 (≈ A2)' : 'beginner' }] });
   await pickPlace(page, 'desk');
   await board(page, minutes);
 }
@@ -63,7 +65,7 @@ async function setAppLanguage(page: Page, label: string, name: string) {
 
 test('ja, app language de → en: every non-target string follows the app language; notice taps whole tokens; the pattern line', async ({ page }) => {
   test.setTimeout(240_000);
-  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }] });
+  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N4 (≈ A2)' }] });
   await pickPlace(page, 'desk');
   await setAppLanguage(page, 'App language', 'Deutsch');
   await expect(page.getByTestId('ui-lang-help')).toBeVisible();
