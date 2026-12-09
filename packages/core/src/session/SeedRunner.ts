@@ -632,24 +632,27 @@ export class SeedRunner {
   }
 
   /** A recall task for one unit/facet (practice context rotation); used by placement and challenges. */
-  async taskForUnit(args: { profileId: string; lang: string; unit: SeedUnit; facet: FacetCode; supportLangs: string[]; avoid?: string; preferUnseen?: boolean }): Promise<RecallTask | undefined> {
+  async taskForUnit(args: { profileId: string; lang: string; unit: SeedUnit; facet: FacetCode; supportLangs: string[]; avoid?: string | readonly string[]; preferUnseen?: boolean }): Promise<RecallTask | undefined> {
     const repo = await this.repos.lang(args.lang);
     const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('unit-task'), slang: 'recognition', events: await repo.listEvents(args.profileId), cards: await repo.listCards(args.profileId) };
     return this.taskFor(tc, args.unit, args.facet, args.avoid, false, args.preferUnseen);
   }
 
-  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoid?: string, audit = false, preferUnseen = false): Promise<RecallTask | undefined> {
+  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoidAny?: string | readonly string[], audit = false, preferUnseen = false): Promise<RecallTask | undefined> {
+    // one id: the §26.4 re-ask (relaxed when the unit has no other context); a list: ADR-0064 "Practise these" (strict)
+    const avoid = typeof avoidAny === 'string' ? avoidAny : undefined;
+    const avoidIds = typeof avoidAny === 'string' ? undefined : avoidAny;
     const [contexts, seen] = await Promise.all([tc.repo.contextsForUnit(u.id), tc.repo.listContextsSeen(tc.profileId, u.id)]);
     const byCtx = new Map(contexts.map((c) => [c.id, c]));
     const voided = new Set(tc.events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
     const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
     const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
     const requireUnseen = preferUnseen || needsUnseenContext(tc.events, u.id, facet);
-    const rot = { unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) };
+    const rot = { unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(avoidIds?.length ? { avoidIds } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) };
     // §17: an audit uses a held-out context when the unit has one, else one not shown recently
     const picked = audit ? pickAuditContext({ ...rot, now: this.clock.now().getTime() }) : { context: rotateContext({ ...rot, purpose: 'practice' }), heldOut: false };
     const ctx = picked?.context;
-    if (!picked || !ctx || ctx.id === avoid) return undefined;
+    if (!picked || !ctx || ctx.id === avoid || avoidIds?.includes(ctx.id)) return undefined;
     // §26.6: rotate the cue language away from the unit's last cue (text mode only until paraphrases/pictures exist).
     const lastEv = tc.events.filter((e) => e.unitId === u.id && e.cueLang).sort((a, b) => b.ts - a.ts)[0];
     const cue = chooseCue({ langs: tc.cueLangs.filter((l) => ctx.gloss[l]), modes: ['text'], ...(lastEv?.cueLang ? { last: { lang: lastEv.cueLang, mode: 'text' as const } } : {}), rng: tc.rng });
@@ -939,6 +942,8 @@ export class SeedRunner {
     format?: 'typed' | 'pieces';
     /** Picker context of the session (word pieces on the re-ask only on screen). */
     context?: PickerContext;
+    /** ADR-0064: a round from one cluster only is not a mixed block (§8.1 rule 6): normal review, never eligible. */
+    singleCluster?: boolean;
   }): Promise<SubmitResult> {
     const { step, pack } = args;
     const lang = pack.manifest.lang;
@@ -968,7 +973,7 @@ export class SeedRunner {
     // §17: an audit item still open this week is logged as kind 'audit' and updates the audit row and counters
     const auditOpen = step.audit ? (await repo.listAudits(args.profileId, 'scheduled')).some((a) => a.id === step.audit!.auditId) : false;
     const priorEvents = auditOpen ? await repo.listEvents(args.profileId) : [];
-    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
+    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun || args.singleCluster ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
     // §26.2 probation: an Again before probationUntil on a challenge-seeded card resets it to New (ADR-0039 item 4)
     const probation = g.event.rating !== undefined ? probationReview({ card, rating: g.event.rating, ts: g.event.ts }) : undefined;
     if (probation?.reset && probation.card) g.card = probation.card;

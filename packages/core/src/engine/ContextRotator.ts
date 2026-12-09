@@ -27,6 +27,8 @@ export interface RotationInput {
   requireUnseen?: boolean;
   /** §26.4 re-ask: never the context just answered (when the unit has another one). */
   avoidId?: string;
+  /** ADR-0064 "Practise these": never any of these contexts (no relaxing; null when nothing else is left). */
+  avoidIds?: readonly string[];
   /** §14 leech option "simpler context": the shortest eligible sentence. */
   preferSimple?: boolean;
 }
@@ -45,6 +47,7 @@ export function rotateContext(i: RotationInput): ContentContextRow | null {
   let pool = i.contexts.filter((c) => (i.purpose === 'practice' ? !isHeldOutFor(c, uid) : isHeldOutFor(c, uid)));
   if (pool.length === 0) return null;
   if (i.avoidId && pool.some((c) => c.id !== i.avoidId)) pool = pool.filter((c) => c.id !== i.avoidId);
+  if (i.avoidIds?.length) pool = pool.filter((c) => !i.avoidIds!.includes(c.id));
   const production = PRODUCTION.has(i.facet);
   if (production) pool = pool.filter((c) => c.register !== 'vulgar');
   if (i.slang !== 'on' && production) pool = pool.filter((c) => c.register !== 'slang');

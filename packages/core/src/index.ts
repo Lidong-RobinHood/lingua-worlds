@@ -109,4 +109,6 @@ export * from './session/MockExamService';
 // ADR-0061 grammar quiz (pure parts; the service loads with the engine chunk)
 export * from './quiz/Quiz';
 export * from './quiz/QuizService';
+// ADR-0064 mistakes list and focused rounds (the service loads with the engine chunk)
+export * from './session/DrillService';
 export * from './session/overrideOffer';

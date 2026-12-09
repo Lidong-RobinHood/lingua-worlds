@@ -68,7 +68,7 @@ export interface RoundPick {
 }
 
 /** "Practise these": the open groups, newest first, at most DRILL.items, each on the facet of its newest open miss. */
-export function mistakeRoundPlan(groups: readonly MistakeGroup[], max = DRILL.items): RoundPick[] {
+export function mistakeRoundPlan(groups: readonly MistakeGroup[], max: number = DRILL.items): RoundPick[] {
   return groups
     .filter((g) => g.status === 'open')
     .slice(0, max)
