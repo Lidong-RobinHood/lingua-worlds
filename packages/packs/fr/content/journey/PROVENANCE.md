@@ -55,3 +55,33 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   names only places and cities already in `journey.json` (fact-checked there) and adds **no real-world facts**
   (no opening hours, sights or history). Target-language lines and the en/de/zh help were drafted together and need a
   native-speaker check.
+- **Trip stations 2026-12-09 (owner decisions 9 Dec 2026: more stations, level + visits, culture and geography up to
+  C1; stations brief).** Every stop is now a real place, in trip order along the TGV line from Paris Gare de Lyon south:
+  Lyon (la Croix-Rousse, Lyon Part-Dieu, opensAt 0) → Valence (le Champ de Mars, Valence TGV, 13) → Avignon (la place
+  du Palais, Avignon TGV, 25) → Aix-en-Provence (le cours Mirabeau, Aix-en-Provence TGV, 45) → Marseille (le Vieux-Port,
+  Marseille-Saint-Charles, 54) → Toulon (le cours Lafayette, Toulon, 63) → Cannes (la Croisette, Cannes, 72) → Nice (le
+  cours Saleya, Nice-Ville, 81). The `upcoming` block is removed (no stop is left "coming"); the old upcoming ids
+  keep their city part (`fr.upcoming.avignon` → `fr.place.avignon-palais-des-papes`, likewise Marseille and Nice).
+  Each new place has a drawn scene (own numbers, no image), a guide greeting, 3–4 real-life tips (`checked:
+  "2026-12-09"`) and a story chapter in `plot.json` (3 visits; start/end scenes written at the place's level, A1 → C1;
+  the Lyon chapter's clue now points to Valence). The grandmother's trip, the fishmonger and the letters stay fiction;
+  the real-world facts woven into the lines (the mistral, the popes in Avignon in the 14th century, Cézanne and the
+  Sainte-Victoire, Marseille founded by Greeks c. 600 BC, the siege of Toulon 1793, the Cannes festival in May, the
+  prisoner in the iron mask on Sainte-Marguerite, Nice French since the Treaty of Turin 1860, Nissart) were checked.
+  **Fact check (web search summaries; reference sites could not be opened directly from the build environment).**
+  Line order: TGV services Lyon Part-Dieu → Valence TGV → Avignon TGV → Aix-en-Provence TGV → Marseille-Saint-Charles
+  run on the LGV Rhône-Alpes / LGV Méditerranée (not every train calls at every station); east of Marseille the TGV
+  to Nice continues on the classic coastal line Marseille – Vintimille, Toulon first, then Cannes and Nice-Ville (not
+  every train stops everywhere). Stations: Valence TGV is at Alixan, about 10 km from the centre, TER link to
+  Valence-Ville; Aix-en-Provence TGV is on the Arbois plateau, 12–15 km out, shuttle coach; Avignon TGV is outside
+  the town with a shuttle train to Avignon Centre. Sources (not shown in the app): sncf-connect.com timetable pages
+  (lyon/marseille, marseille/valence-tgv, lyon/aix-en-provence-tgv, paris/nice), en.wikipedia.org (LGV Méditerranée,
+  Valence TGV station, Aix-en-Provence station, Nice-Ville, Toulon and Cannes stations, Siege of Toulon), Larousse and
+  BnF (Marseille, Festival d'Avignon), festival-cannes.com (1946), whc.unesco.org/en/list/1635 (Nice, 2021),
+  valence-romans-tourisme.com / ladrometourisme.com (le suisse, "À Valence, le Midi commence", kiosque Peynet),
+  provence-alpes-cotedazur.com (cade, Cours Lafayette market, Aix TGV), aixenprovencetourism.com, routard.com and
+  france.fr (calisson, Cézanne, cours Mirabeau). Not confirmed by a source opened here and written from general
+  knowledge: the Avignon TGV–Centre shuttle train, the metro lines at Saint-Charles and the Vieux-Port ferry, the
+  Mont Faron cable car stopping in strong wind, the Cours Saleya flower market's Monday closure, Nice's pebble
+  beaches and tram, the Tanneron mimosa, bilingual street signs in Old Nice. All wording is AI-drafted and needs a
+  native-speaker check (`review: "unreviewed"`).

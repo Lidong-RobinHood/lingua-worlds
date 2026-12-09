@@ -1,100 +1,1221 @@
 {
  "about": "ADR-0063 accepted answers, input of `pnpm content:accept fr`. `unitMeaning`: extra meanings accepted in every context of a word (synonyms of the gloss). `meaning`: per context, the word its own translation uses where that differs from the gloss. AI-drafted (Claude, 9 Dec 2026, learner check), unreviewed. (The inversion hyphen \"pensez-vous\" is handled by the fr normaliser, not here.)",
  "unitMeaning": {
-  "fr.lexeme.fournisseur": {"en": ["provider", "vendor"], "de": ["Zulieferer", "Anbieter"]},
-  "fr.lexeme.échéance": {"en": ["deadline", "due date", "expiry", "maturity", "term"], "de": ["Frist", "Termin", "Fälligkeitsdatum"]},
-  "fr.lexeme.cadre": {"en": ["manager", "framework", "frame", "setting", "context"], "de": ["Manager", "Rahmen", "Umfeld", "Kader"]},
-  "fr.lexeme.sous-traitant": {"en": ["contractor", "sub-contractor"], "de": ["Zulieferer", "Auftragnehmer"]},
-  "fr.lexeme.date de péremption": {"en": ["use-by date", "best-before date", "sell-by date", "expiration date"], "de": ["Mindesthaltbarkeitsdatum", "Haltbarkeitsdatum", "Ablaufdatum"]},
-  "fr.lexeme.croissance": {"en": ["increase", "expansion"], "de": ["Zunahme", "Anstieg"]},
-  "fr.lexeme.s'agir de": {"en": ["be a matter of", "concern"], "de": ["gehen um", "es geht um"]},
-  "fr.lexeme.accroître": {"en": ["raise", "boost", "grow", "enlarge"], "de": ["erhöhen", "vergrößern", "steigern"]},
-  "fr.lexeme.cependant": {"en": ["but", "yet", "nevertheless", "though"], "de": ["aber", "allerdings", "dennoch"]},
-  "fr.lexeme.éventuellement": {"en": ["maybe", "perhaps", "if necessary", "potentially"], "de": ["möglicherweise", "gegebenenfalls", "vielleicht"]},
-  "fr.lexeme.critère": {"en": ["standard", "requirement"], "de": ["Maßstab", "Anforderung"]},
-  "fr.lexeme.fiabilité": {"en": ["dependability", "trustworthiness"], "de": ["Verlässlichkeit"]},
-  "fr.lexeme.assister": {"en": ["attend", "assist", "help", "witness", "be present"], "de": ["beiwohnen", "dabei sein", "unterstützen"]},
-  "fr.lexeme.devis": {"en": ["quote", "estimate"], "de": ["Angebot", "Kostenschätzung"]},
-  "fr.lexeme.approvisionnement": {"en": ["supplies", "sourcing", "purchasing", "provisioning"], "de": ["Einkauf", "Nachschub", "Belieferung"]},
-  "fr.lexeme.encadrer": {"en": ["manage", "oversee", "coach", "regulate", "guide"], "de": ["anleiten", "beaufsichtigen", "regeln"]},
-  "fr.lexeme.prestataire": {"en": ["contractor", "supplier", "provider"], "de": ["Anbieter", "Auftragnehmer"]},
-  "fr.lexeme.audit": {"en": ["inspection", "review"], "de": ["Prüfung", "Revision"]},
-  "fr.lexeme.taux": {"en": ["level", "percentage", "ratio"], "de": ["Rate", "Anteil", "Prozentsatz", "Kurs"]},
-  "fr.lexeme.s'apercevoir": {"en": ["realize", "see", "spot", "find out"], "de": ["merken", "feststellen", "erkennen"]},
-  "fr.lexeme.s'appuyer sur": {"en": ["depend on", "lean on", "draw on", "build on", "be based on"], "de": ["sich verlassen auf", "aufbauen auf", "beruhen auf"]},
-  "fr.lexeme.pourtant": {"en": ["however", "still", "but"], "de": ["dennoch", "doch", "jedoch"]},
-  "fr.lexeme.effectivement": {"en": ["really", "in fact", "that's right", "truly"], "de": ["wirklich", "in der Tat", "genau"]},
-  "fr.lexeme.hypothèse": {"en": ["assumption", "theory", "scenario"], "de": ["Annahme", "Vermutung"]},
-  "fr.lexeme.pertinence": {"en": ["relevancy", "appropriateness", "pertinence"], "de": ["Bedeutung", "Angemessenheit"]},
-  "fr.lexeme.chance": {"en": ["good luck", "fortune"]},
-  "fr.lexeme.livraison": {"en": ["shipment", "shipping"], "de": ["Auslieferung", "Zustellung"]},
-  "fr.lexeme.s'approvisionner": {"en": ["buy", "get supplies", "purchase"], "de": ["einkaufen", "sich versorgen", "beziehen"]}
+  "fr.lexeme.fournisseur": {
+   "en": [
+    "provider",
+    "vendor"
+   ],
+   "de": [
+    "Zulieferer",
+    "Anbieter"
+   ]
+  },
+  "fr.lexeme.échéance": {
+   "en": [
+    "deadline",
+    "due date",
+    "expiry",
+    "maturity",
+    "term"
+   ],
+   "de": [
+    "Frist",
+    "Termin",
+    "Fälligkeitsdatum"
+   ]
+  },
+  "fr.lexeme.cadre": {
+   "en": [
+    "manager",
+    "framework",
+    "frame",
+    "setting",
+    "context"
+   ],
+   "de": [
+    "Manager",
+    "Rahmen",
+    "Umfeld",
+    "Kader"
+   ]
+  },
+  "fr.lexeme.sous-traitant": {
+   "en": [
+    "contractor",
+    "sub-contractor"
+   ],
+   "de": [
+    "Zulieferer",
+    "Auftragnehmer"
+   ]
+  },
+  "fr.lexeme.date de péremption": {
+   "en": [
+    "use-by date",
+    "best-before date",
+    "sell-by date",
+    "expiration date"
+   ],
+   "de": [
+    "Mindesthaltbarkeitsdatum",
+    "Haltbarkeitsdatum",
+    "Ablaufdatum"
+   ]
+  },
+  "fr.lexeme.croissance": {
+   "en": [
+    "increase",
+    "expansion"
+   ],
+   "de": [
+    "Zunahme",
+    "Anstieg"
+   ]
+  },
+  "fr.lexeme.s'agir de": {
+   "en": [
+    "be a matter of",
+    "concern"
+   ],
+   "de": [
+    "gehen um",
+    "es geht um"
+   ]
+  },
+  "fr.lexeme.accroître": {
+   "en": [
+    "raise",
+    "boost",
+    "grow",
+    "enlarge"
+   ],
+   "de": [
+    "erhöhen",
+    "vergrößern",
+    "steigern"
+   ]
+  },
+  "fr.lexeme.cependant": {
+   "en": [
+    "but",
+    "yet",
+    "nevertheless",
+    "though"
+   ],
+   "de": [
+    "aber",
+    "allerdings",
+    "dennoch"
+   ]
+  },
+  "fr.lexeme.éventuellement": {
+   "en": [
+    "maybe",
+    "perhaps",
+    "if necessary",
+    "potentially"
+   ],
+   "de": [
+    "möglicherweise",
+    "gegebenenfalls",
+    "vielleicht"
+   ]
+  },
+  "fr.lexeme.critère": {
+   "en": [
+    "standard",
+    "requirement"
+   ],
+   "de": [
+    "Maßstab",
+    "Anforderung"
+   ]
+  },
+  "fr.lexeme.fiabilité": {
+   "en": [
+    "dependability",
+    "trustworthiness"
+   ],
+   "de": [
+    "Verlässlichkeit"
+   ]
+  },
+  "fr.lexeme.assister": {
+   "en": [
+    "attend",
+    "assist",
+    "help",
+    "witness",
+    "be present"
+   ],
+   "de": [
+    "beiwohnen",
+    "dabei sein",
+    "unterstützen"
+   ]
+  },
+  "fr.lexeme.devis": {
+   "en": [
+    "quote",
+    "estimate"
+   ],
+   "de": [
+    "Angebot",
+    "Kostenschätzung"
+   ]
+  },
+  "fr.lexeme.approvisionnement": {
+   "en": [
+    "supplies",
+    "sourcing",
+    "purchasing",
+    "provisioning"
+   ],
+   "de": [
+    "Einkauf",
+    "Nachschub",
+    "Belieferung"
+   ]
+  },
+  "fr.lexeme.encadrer": {
+   "en": [
+    "manage",
+    "oversee",
+    "coach",
+    "regulate",
+    "guide"
+   ],
+   "de": [
+    "anleiten",
+    "beaufsichtigen",
+    "regeln"
+   ]
+  },
+  "fr.lexeme.prestataire": {
+   "en": [
+    "contractor",
+    "supplier",
+    "provider"
+   ],
+   "de": [
+    "Anbieter",
+    "Auftragnehmer"
+   ]
+  },
+  "fr.lexeme.audit": {
+   "en": [
+    "inspection",
+    "review"
+   ],
+   "de": [
+    "Prüfung",
+    "Revision"
+   ]
+  },
+  "fr.lexeme.taux": {
+   "en": [
+    "level",
+    "percentage",
+    "ratio"
+   ],
+   "de": [
+    "Rate",
+    "Anteil",
+    "Prozentsatz",
+    "Kurs"
+   ]
+  },
+  "fr.lexeme.s'apercevoir": {
+   "en": [
+    "realize",
+    "see",
+    "spot",
+    "find out"
+   ],
+   "de": [
+    "merken",
+    "feststellen",
+    "erkennen"
+   ]
+  },
+  "fr.lexeme.s'appuyer sur": {
+   "en": [
+    "depend on",
+    "lean on",
+    "draw on",
+    "build on",
+    "be based on"
+   ],
+   "de": [
+    "sich verlassen auf",
+    "aufbauen auf",
+    "beruhen auf"
+   ]
+  },
+  "fr.lexeme.pourtant": {
+   "en": [
+    "however",
+    "still",
+    "but"
+   ],
+   "de": [
+    "dennoch",
+    "doch",
+    "jedoch"
+   ]
+  },
+  "fr.lexeme.effectivement": {
+   "en": [
+    "really",
+    "in fact",
+    "that's right",
+    "truly"
+   ],
+   "de": [
+    "wirklich",
+    "in der Tat",
+    "genau"
+   ]
+  },
+  "fr.lexeme.hypothèse": {
+   "en": [
+    "assumption",
+    "theory",
+    "scenario"
+   ],
+   "de": [
+    "Annahme",
+    "Vermutung"
+   ]
+  },
+  "fr.lexeme.pertinence": {
+   "en": [
+    "relevancy",
+    "appropriateness",
+    "pertinence"
+   ],
+   "de": [
+    "Bedeutung",
+    "Angemessenheit"
+   ]
+  },
+  "fr.lexeme.chance": {
+   "en": [
+    "good luck",
+    "fortune"
+   ]
+  },
+  "fr.lexeme.livraison": {
+   "en": [
+    "shipment",
+    "shipping"
+   ],
+   "de": [
+    "Auslieferung",
+    "Zustellung"
+   ]
+  },
+  "fr.lexeme.s'approvisionner": {
+   "en": [
+    "buy",
+    "get supplies",
+    "purchase"
+   ],
+   "de": [
+    "einkaufen",
+    "sich versorgen",
+    "beziehen"
+   ]
+  }
  },
  "meaning": {
-  "fr.lexeme.échéance#5": {"en": ["due"], "de": ["fällig"]},
-  "fr.lexeme.échéance#6": {"en": ["due"], "de": ["fällig"]},
-  "fr.lexeme.cadre#5": {"en": ["occupational", "workplace"]},
-  "fr.lexeme.s'agir de#6": {"en": ["be about"], "de": ["gehen um"]},
-  "fr.lexeme.accroître#1": {"de": ["steigern", "erhöhen"]},
-  "fr.lexeme.accroître#2": {"en": ["grow"], "de": ["vergrößern"]},
-  "fr.lexeme.accroître#3": {"de": ["erhöhen"]},
-  "fr.lexeme.accroître#4": {"de": ["erhöhen"]},
-  "fr.lexeme.éventuellement#3": {"en": ["might", "perhaps", "maybe"]},
-  "fr.lexeme.éventuellement#4": {"en": ["might", "perhaps", "maybe"]},
-  "fr.lexeme.éventuellement#6": {"en": ["might", "perhaps", "maybe"]},
-  "fr.lexeme.assister#2": {"de": ["teilnehmen"]},
-  "fr.lexeme.assister#3": {"en": ["watch"], "de": ["verfolgen", "sehen"]},
-  "fr.lexeme.assister#4": {"de": ["besuchen", "teilnehmen"]},
-  "fr.lexeme.assister#5": {"en": ["go to"], "de": ["gehen zu", "besuchen"]},
-  "fr.lexeme.assister#6": {"en": ["come along", "accompany"], "de": ["begleiten"]},
-  "fr.lexeme.approvisionnement#6": {"en": ["getting in", "stocking up"], "de": ["Vorrat"]},
-  "fr.lexeme.encadrer#2": {"en": ["lead"], "de": ["leiten"]},
-  "fr.lexeme.encadrer#4": {"de": ["begleiten"]},
-  "fr.lexeme.encadrer#6": {"de": ["rahmen"]},
-  "fr.lexeme.s'appuyer sur#1": {"en": ["rely on"], "de": ["sich stützen auf"]},
-  "fr.lexeme.s'appuyer sur#2": {"en": ["rely on"], "de": ["sich stützen auf"]},
-  "fr.lexeme.s'appuyer sur#3": {"de": ["sich verlassen auf"]},
-  "fr.lexeme.s'appuyer sur#4": {"de": ["sich verlassen auf"]},
-  "fr.lexeme.s'appuyer sur#5": {"en": ["rely on"], "de": ["sich verlassen auf"]},
-  "fr.lexeme.s'appuyer sur#6": {"de": ["sich verlassen auf"]},
-  "fr.lexeme.pourtant#1": {"de": ["dabei"]},
-  "fr.lexeme.pourtant#5": {"en": ["though", "even so"]},
-  "fr.lexeme.pourtant#6": {"de": ["dabei"]},
-  "fr.lexeme.effectivement#1": {"en": ["sure enough"]},
-  "fr.lexeme.effectivement#3": {"de": ["stimmt"]},
-  "fr.lexeme.effectivement#4": {"de": ["stimmt"]},
-  "fr.lexeme.hypothèse#3": {"en": ["guess"]},
-  "fr.lexeme.pertinence#1": {"de": ["Treffsicherheit"]},
-  "fr.lexeme.pertinence#2": {"en": ["accuracy", "how accurate"], "de": ["Aussagekraft"]},
-  "fr.lexeme.pertinence#3": {"de": ["Sinnhaftigkeit", "Sinn"]},
-  "fr.lexeme.pertinence#4": {"en": ["makes sense"], "de": ["passt"]},
-  "fr.lexeme.pertinence#5": {"en": ["the point"], "de": ["Sinn"]},
-  "fr.lexeme.pertinence#6": {"de": ["Zweckmäßigkeit"]},
-  "fr.lexeme.chance#4": {"de": ["Pech"]},
-  "fr.lexeme.chance#6": {"en": ["unlucky"], "de": ["Pech"]},
-  "fr.lexeme.s'approvisionner#4": {"en": ["get", "source"]},
-  "fr.lexeme.s'approvisionner#5": {"de": ["kaufen"]},
-  "fr.lexeme.s'approvisionner#6": {"de": ["Bezugsquellen gewinnen"]},
-  "fr.lexeme.fournisseur#1": {"de": ["Holzlieferant"]},
-  "fr.lexeme.fournisseur#2": {"de": ["Teelieferant"]},
-  "fr.lexeme.hygiène#1": {"de": ["hygienisch"]},
-  "fr.lexeme.date de péremption#2": {"de": ["abgelaufen"]},
-  "fr.lexeme.date de péremption#4": {"de": ["abgelaufen"]},
-  "fr.lexeme.croissance#1": {"de": ["wachsen"]},
-  "fr.lexeme.critère#6": {"de": ["Auswahlkriterien"]},
-  "fr.lexeme.fiabilité#3": {"de": ["Termintreue"]},
-  "fr.lexeme.thé vert#1": {"de": ["Grüntee"]},
-  "fr.lexeme.thé vert#2": {"de": ["grünen Tee"]},
-  "fr.lexeme.thé vert#3": {"de": ["grünen Tee"]},
-  "fr.lexeme.thé vert#4": {"de": ["grünen Tee"]},
-  "fr.lexeme.thé vert#5": {"de": ["grünen Tee"]},
-  "fr.lexeme.thé vert#6": {"de": ["grünen Tee"]},
-  "fr.lexeme.taux#1": {"de": ["Zinssatz"]},
-  "fr.lexeme.taux#6": {"de": ["Gehalt"]},
-  "fr.lexeme.s'apercevoir#1": {"de": ["merken"]},
-  "fr.lexeme.s'apercevoir#4": {"de": ["merken"]},
-  "fr.lexeme.s'apercevoir#5": {"de": ["sehen"]},
-  "fr.lexeme.livraison#5": {"de": ["Lieferwagen"]},
-  "fr.lexeme.livraison#6": {"de": ["geliefert"]}
+  "fr.lexeme.échéance#5": {
+   "en": [
+    "due"
+   ],
+   "de": [
+    "fällig"
+   ]
+  },
+  "fr.lexeme.échéance#6": {
+   "en": [
+    "due"
+   ],
+   "de": [
+    "fällig"
+   ]
+  },
+  "fr.lexeme.cadre#5": {
+   "en": [
+    "occupational",
+    "workplace"
+   ]
+  },
+  "fr.lexeme.s'agir de#6": {
+   "en": [
+    "be about"
+   ],
+   "de": [
+    "gehen um"
+   ]
+  },
+  "fr.lexeme.accroître#1": {
+   "de": [
+    "steigern",
+    "erhöhen"
+   ]
+  },
+  "fr.lexeme.accroître#2": {
+   "en": [
+    "grow"
+   ],
+   "de": [
+    "vergrößern"
+   ]
+  },
+  "fr.lexeme.accroître#3": {
+   "de": [
+    "erhöhen"
+   ]
+  },
+  "fr.lexeme.accroître#4": {
+   "de": [
+    "erhöhen"
+   ]
+  },
+  "fr.lexeme.éventuellement#3": {
+   "en": [
+    "might",
+    "perhaps",
+    "maybe"
+   ]
+  },
+  "fr.lexeme.éventuellement#4": {
+   "en": [
+    "might",
+    "perhaps",
+    "maybe"
+   ]
+  },
+  "fr.lexeme.éventuellement#6": {
+   "en": [
+    "might",
+    "perhaps",
+    "maybe"
+   ]
+  },
+  "fr.lexeme.assister#2": {
+   "de": [
+    "teilnehmen"
+   ]
+  },
+  "fr.lexeme.assister#3": {
+   "en": [
+    "watch"
+   ],
+   "de": [
+    "verfolgen",
+    "sehen"
+   ]
+  },
+  "fr.lexeme.assister#4": {
+   "de": [
+    "besuchen",
+    "teilnehmen"
+   ]
+  },
+  "fr.lexeme.assister#5": {
+   "en": [
+    "go to"
+   ],
+   "de": [
+    "gehen zu",
+    "besuchen"
+   ]
+  },
+  "fr.lexeme.assister#6": {
+   "en": [
+    "come along",
+    "accompany"
+   ],
+   "de": [
+    "begleiten"
+   ]
+  },
+  "fr.lexeme.approvisionnement#6": {
+   "en": [
+    "getting in",
+    "stocking up"
+   ],
+   "de": [
+    "Vorrat"
+   ]
+  },
+  "fr.lexeme.encadrer#2": {
+   "en": [
+    "lead"
+   ],
+   "de": [
+    "leiten"
+   ]
+  },
+  "fr.lexeme.encadrer#4": {
+   "de": [
+    "begleiten"
+   ]
+  },
+  "fr.lexeme.encadrer#6": {
+   "de": [
+    "rahmen"
+   ]
+  },
+  "fr.lexeme.s'appuyer sur#1": {
+   "en": [
+    "rely on"
+   ],
+   "de": [
+    "sich stützen auf"
+   ]
+  },
+  "fr.lexeme.s'appuyer sur#2": {
+   "en": [
+    "rely on"
+   ],
+   "de": [
+    "sich stützen auf"
+   ]
+  },
+  "fr.lexeme.s'appuyer sur#3": {
+   "de": [
+    "sich verlassen auf"
+   ]
+  },
+  "fr.lexeme.s'appuyer sur#4": {
+   "de": [
+    "sich verlassen auf"
+   ]
+  },
+  "fr.lexeme.s'appuyer sur#5": {
+   "en": [
+    "rely on"
+   ],
+   "de": [
+    "sich verlassen auf"
+   ]
+  },
+  "fr.lexeme.s'appuyer sur#6": {
+   "de": [
+    "sich verlassen auf"
+   ]
+  },
+  "fr.lexeme.pourtant#1": {
+   "de": [
+    "dabei"
+   ]
+  },
+  "fr.lexeme.pourtant#5": {
+   "en": [
+    "though",
+    "even so"
+   ]
+  },
+  "fr.lexeme.pourtant#6": {
+   "de": [
+    "dabei"
+   ]
+  },
+  "fr.lexeme.effectivement#1": {
+   "en": [
+    "sure enough"
+   ]
+  },
+  "fr.lexeme.effectivement#3": {
+   "de": [
+    "stimmt"
+   ]
+  },
+  "fr.lexeme.effectivement#4": {
+   "de": [
+    "stimmt"
+   ]
+  },
+  "fr.lexeme.hypothèse#3": {
+   "en": [
+    "guess"
+   ]
+  },
+  "fr.lexeme.pertinence#1": {
+   "de": [
+    "Treffsicherheit"
+   ]
+  },
+  "fr.lexeme.pertinence#2": {
+   "en": [
+    "accuracy",
+    "how accurate"
+   ],
+   "de": [
+    "Aussagekraft"
+   ]
+  },
+  "fr.lexeme.pertinence#3": {
+   "de": [
+    "Sinnhaftigkeit",
+    "Sinn"
+   ]
+  },
+  "fr.lexeme.pertinence#4": {
+   "en": [
+    "makes sense"
+   ],
+   "de": [
+    "passt"
+   ]
+  },
+  "fr.lexeme.pertinence#5": {
+   "en": [
+    "the point"
+   ],
+   "de": [
+    "Sinn"
+   ]
+  },
+  "fr.lexeme.pertinence#6": {
+   "de": [
+    "Zweckmäßigkeit"
+   ]
+  },
+  "fr.lexeme.chance#4": {
+   "de": [
+    "Pech"
+   ]
+  },
+  "fr.lexeme.chance#6": {
+   "en": [
+    "unlucky"
+   ],
+   "de": [
+    "Pech"
+   ]
+  },
+  "fr.lexeme.s'approvisionner#4": {
+   "en": [
+    "get",
+    "source"
+   ]
+  },
+  "fr.lexeme.s'approvisionner#5": {
+   "de": [
+    "kaufen"
+   ]
+  },
+  "fr.lexeme.s'approvisionner#6": {
+   "de": [
+    "Bezugsquellen gewinnen"
+   ]
+  },
+  "fr.lexeme.fournisseur#1": {
+   "de": [
+    "Holzlieferant"
+   ]
+  },
+  "fr.lexeme.fournisseur#2": {
+   "de": [
+    "Teelieferant"
+   ]
+  },
+  "fr.lexeme.hygiène#1": {
+   "de": [
+    "hygienisch"
+   ]
+  },
+  "fr.lexeme.date de péremption#2": {
+   "de": [
+    "abgelaufen"
+   ]
+  },
+  "fr.lexeme.date de péremption#4": {
+   "de": [
+    "abgelaufen"
+   ]
+  },
+  "fr.lexeme.croissance#1": {
+   "de": [
+    "wachsen"
+   ]
+  },
+  "fr.lexeme.critère#6": {
+   "de": [
+    "Auswahlkriterien"
+   ]
+  },
+  "fr.lexeme.fiabilité#3": {
+   "de": [
+    "Termintreue"
+   ]
+  },
+  "fr.lexeme.thé vert#1": {
+   "de": [
+    "Grüntee"
+   ]
+  },
+  "fr.lexeme.thé vert#2": {
+   "de": [
+    "grünen Tee"
+   ]
+  },
+  "fr.lexeme.thé vert#3": {
+   "de": [
+    "grünen Tee"
+   ]
+  },
+  "fr.lexeme.thé vert#4": {
+   "de": [
+    "grünen Tee"
+   ]
+  },
+  "fr.lexeme.thé vert#5": {
+   "de": [
+    "grünen Tee"
+   ]
+  },
+  "fr.lexeme.thé vert#6": {
+   "de": [
+    "grünen Tee"
+   ]
+  },
+  "fr.lexeme.taux#1": {
+   "de": [
+    "Zinssatz"
+   ]
+  },
+  "fr.lexeme.taux#6": {
+   "de": [
+    "Gehalt"
+   ]
+  },
+  "fr.lexeme.s'apercevoir#1": {
+   "de": [
+    "merken"
+   ]
+  },
+  "fr.lexeme.s'apercevoir#4": {
+   "de": [
+    "merken"
+   ]
+  },
+  "fr.lexeme.s'apercevoir#5": {
+   "de": [
+    "sehen"
+   ]
+  },
+  "fr.lexeme.livraison#5": {
+   "de": [
+    "Lieferwagen"
+   ]
+  },
+  "fr.lexeme.livraison#6": {
+   "de": [
+    "geliefert"
+   ]
+  }
+ },
+ "same": {
+  "fr.gram.FF088": [
+   [
+    "nous jouons",
+    "on joue"
+   ],
+   [
+    "on contrôle",
+    "nous contrôlons",
+    "on vérifie",
+    "nous vérifions"
+   ],
+   [
+    "je rapporte",
+    "je ramène"
+   ]
+  ],
+  "fr.gram.FF061": [
+   [
+    "pardon",
+    "désolé",
+    "désolée",
+    "excusez-moi"
+   ]
+  ],
+  "fr.gram.FF062": [
+   [
+    "vous désirez",
+    "vous voulez",
+    "vous souhaitez"
+   ]
+  ],
+  "fr.gram.FF052": [
+   [
+    "Voici",
+    "Voilà"
+   ]
+  ],
+  "fr.gram.FF089": [
+   [
+    "Voici",
+    "Voilà"
+   ]
+  ],
+  "fr.gram.FF094": [
+   [
+    "médecin",
+    "docteur"
+   ]
+  ],
+  "fr.gram.FF076": [
+   [
+    "par",
+    "en"
+   ]
+  ],
+  "fr.gram.FF045": [
+   [
+    "parce que",
+    "car"
+   ]
+  ],
+  "fr.gram.FF090": [
+   [
+    "Où est-ce que",
+    "Où"
+   ],
+   [
+    "Quand est-ce que",
+    "Quand"
+   ]
+  ],
+  "fr.gram.FF046": [
+   [
+    "alors",
+    "donc"
+   ],
+   [
+    "puis",
+    "ensuite"
+   ]
+  ],
+  "fr.gram.FF058": [
+   [
+    "vérifier",
+    "contrôler"
+   ],
+   [
+    "marcher",
+    "me promener"
+   ]
+  ],
+  "fr.gram.FF047": [
+   [
+    "ensuite",
+    "puis",
+    "après"
+   ],
+   [
+    "enfin",
+    "finalement"
+   ]
+  ],
+  "fr.gram.FF026": [
+   [
+    "je voudrais",
+    "j'aimerais"
+   ],
+   [
+    "Je voudrais",
+    "J'aimerais"
+   ],
+   [
+    "Pourriez-vous",
+    "Pouvez-vous"
+   ]
+  ],
+  "fr.gram.FF014": [
+   [
+    "l'année dernière",
+    "l'an dernier",
+    "l'année passée"
+   ]
+  ],
+  "fr.gram.FF007": [
+   [
+    "croient",
+    "pensent"
+   ]
+  ],
+  "fr.gram.FF017": [
+   [
+    "suis resté",
+    "suis restée"
+   ]
+  ],
+  "fr.gram.FF018": [
+   [
+    "bien",
+    "beaucoup",
+    "vraiment"
+   ]
+  ],
+  "fr.gram.FF050": [
+   [
+    "pense que",
+    "croit que",
+    "trouve que"
+   ],
+   [
+    "pensent que",
+    "croient que",
+    "trouvent que"
+   ]
+  ],
+  "fr.gram.CN02": [
+   [
+    "En raison des",
+    "À cause des"
+   ],
+   [
+    "En raison d'",
+    "À cause d'"
+   ]
+  ],
+  "fr.gram.NM03": [
+   [
+    "En raison d'",
+    "À cause d'",
+    "Suite à "
+   ],
+   [
+    "Lors de",
+    "Pendant",
+    "Au cours de"
+   ],
+   [
+    "Lors du",
+    "Pendant le",
+    "Au cours du"
+   ]
+  ],
+  "fr.gram.PT08": [
+   [
+    "pendant",
+    "durant"
+   ]
+  ],
+  "fr.gram.PR14": [
+   [
+    "se réunissent",
+    "se retrouvent",
+    "se rencontrent",
+    "se voient"
+   ]
+  ],
+  "fr.gram.PS02": [
+   [
+    "se dit",
+    "s'utilise",
+    "s'emploie"
+   ]
+  ],
+  "fr.gram.CN03": [
+   [
+    "si bien que",
+    "donc",
+    "alors",
+    "de sorte que",
+    "du coup"
+   ],
+   [
+    "par conséquent",
+    "donc",
+    "en conséquence",
+    "c'est pourquoi"
+   ]
+  ],
+  "fr.gram.CN05": [
+   [
+    "par contre",
+    "en revanche",
+    "mais"
+   ],
+   [
+    "alors que",
+    "tandis que"
+   ],
+   [
+    "mais",
+    "cependant",
+    "pourtant"
+   ]
+  ],
+  "fr.gram.RG06": [
+   [
+    "gamins",
+    "gosses",
+    "mômes"
+   ]
+  ],
+  "fr.gram.SX02": [
+   [
+    "Il reste",
+    "Il y a"
+   ]
+  ],
+  "fr.gram.AJ05": [
+   [
+    "rapidement",
+    "vite"
+   ]
+  ],
+  "fr.gram.CN06": [
+   [
+    "toutefois",
+    "cependant",
+    "néanmoins",
+    "pourtant"
+   ]
+  ],
+  "fr.gram.DR05": [
+   [
+    "prétend",
+    "affirme",
+    "soutient"
+   ]
+  ],
+  "fr.gram.PT14": [
+   [
+    "continuent à",
+    "continuent de"
+   ]
+  ],
+  "fr.gram.PV06": [
+   [
+    "au sujet de",
+    "à propos de",
+    "concernant"
+   ],
+   [
+    "À propos de",
+    "Au sujet de"
+   ]
+  ],
+  "fr.gram.SX03": [
+   [
+    "afin que",
+    "pour que"
+   ],
+   [
+    "bien que",
+    "quoique"
+   ],
+   [
+    "Bien qu'",
+    "Quoiqu'"
+   ],
+   [
+    "Puisque",
+    "Comme"
+   ]
+  ],
+  "fr.gram.CN07": [
+   [
+    "pour que",
+    "afin que"
+   ]
+  ],
+  "fr.gram.CN12": [
+   [
+    "autrement dit",
+    "c'est-à-dire",
+    "en d'autres termes"
+   ],
+   [
+    "notamment",
+    "en particulier",
+    "surtout",
+    "par exemple"
+   ]
+  ],
+  "fr.gram.DR08": [
+   [
+    "Selon",
+    "D'après"
+   ],
+   [
+    "soutient que",
+    "affirme que"
+   ]
+  ],
+  "fr.gram.MD06": [
+   [
+    "Désormais",
+    "Dorénavant"
+   ],
+   [
+    "Jadis",
+    "Autrefois"
+   ]
+  ],
+  "fr.gram.CN11": [
+   [
+    "Par ailleurs",
+    "De plus",
+    "En outre"
+   ],
+   [
+    "ensuite",
+    "puis",
+    "après"
+   ]
+  ],
+  "fr.gram.FRP02": [
+   [
+    "archi",
+    "hyper",
+    "super"
+   ]
+  ],
+  "fr.gram.CN14": [
+   [
+    "À mon sens",
+    "Selon moi",
+    "À mon avis",
+    "D'après moi"
+   ]
+  ],
+  "fr.gram.CN13": [
+   [
+    "Auparavant",
+    "Avant",
+    "Autrefois"
+   ],
+   [
+    "Jusqu'à présent",
+    "Jusqu'ici",
+    "Pour l'instant"
+   ],
+   [
+    "désormais",
+    "dorénavant"
+   ]
+  ],
+  "fr.gram.NM05": [
+   [
+    "précisément",
+    "exactement"
+   ]
+  ],
+  "fr.gram.RG12": [
+   [
+    "plutôt",
+    "assez"
+   ]
+  ],
+  "fr.gram.CN15": [
+   [
+    "néanmoins",
+    "cependant",
+    "toutefois",
+    "pourtant"
+   ]
+  ],
+  "fr.gram.NM08": [
+   [
+    "a engendré",
+    "a entraîné",
+    "a provoqué",
+    "a causé"
+   ],
+   [
+    "a suscité",
+    "a provoqué",
+    "a éveillé"
+   ],
+   [
+    "a soulevé",
+    "a suscité",
+    "a posé"
+   ]
+  ],
+  "fr.gram.CN16": [
+   [
+    "En définitive",
+    "Au final",
+    "Finalement",
+    "Tout bien considéré",
+    "En somme"
+   ],
+   [
+    "En somme",
+    "En résumé",
+    "Bref"
+   ]
+  ],
+  "fr.gram.FRP04": [
+   [
+    "pour peu qu'",
+    "pourvu qu'",
+    "à condition qu'"
+   ],
+   [
+    "si tant est que",
+    "pour autant que",
+    "à condition que",
+    "pourvu que"
+   ],
+   [
+    "si tant est qu'",
+    "pour autant qu'",
+    "à condition qu'",
+    "pourvu qu'"
+   ]
+  ],
+  "fr.gram.GR09": [
+   [
+    "Vu que",
+    "Étant donné que",
+    "Puisque"
+   ],
+   [
+    "Étant donné",
+    "Vu",
+    "Compte tenu de"
+   ]
+  ],
+  "fr.gram.DR02": [
+   [
+    "le lendemain",
+    "le jour suivant"
+   ],
+   [
+    "la semaine précédente",
+    "la semaine d'avant"
+   ]
+  ],
+  "fr.gram.DR04": [
+   [
+    "d'appeler",
+    "de téléphoner"
+   ]
+  ],
+  "fr.gram.FF063": [
+   [
+    "Ben",
+    "Bah"
+   ]
+  ],
+  "fr.gram.FRP08": [
+   [
+    "laquelle",
+    "qui"
+   ]
+  ]
  }
 }

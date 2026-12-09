@@ -1,12 +1,1506 @@
 {
  "pack": "es",
  "sliceId": "es-pilot",
- "generatedOn": "2026-12-07",
- "units": 320,
- "contexts": 1942,
+ "generatedOn": "2026-12-09",
+ "units": 351,
+ "contexts": 2152,
  "blockers": 0,
- "warnings": 3,
+ "warnings": 254,
  "findings": [
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES147",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"e con tilde\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES147",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Ese, a, ene, zeta\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES147",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"ene, i, e, uve, e\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES016",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Dice que no entiende\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES016",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Yo no puedo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES017",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Vosotros cenáis aquí o salís\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES018",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Entre tú y yo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES020",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"lo prueba y lo compra\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES021",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"presentó a la nueva técnica\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES021",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"veo a mis primos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES021",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"busco a la señora\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES021",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"visitar a mis abuelos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES021",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"saluda a la vecina\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES021",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Espero a mi hermana\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES021",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"llamo a mi madre\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES021",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"conocí a la nueva jefa\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES030",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"no viene nadie\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES030",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"ningún problema y nadie\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES031",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"con quien trabajamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES031",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"donde compré el abrigo que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES031",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"con quien comparto\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES025",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"A mí me encanta\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES025",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Le di el informe\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES025",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"A ustedes les enviamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES025",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"A mi abuela le regalamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES025",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"A los clientes les preocupa\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES025",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"A nosotros nos toca\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES024",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Tienes que dármelo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES024",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Lo vamos a probar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES024",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"voy a comprármelo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES028",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"se me olvidó\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES028",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"se nos rompieron\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES028",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Se me ha caído\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES028",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"se le quemó\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES028",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Se nos perdió\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES028",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Se me acabó\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES032",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"con el que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES032",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"en la que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES001",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"los precios de las casas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES001",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"el mapa y las llaves\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES001",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"un problema en la mano\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES002",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"una cafetería, pero el agua\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES002",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"unos zapatos y unas camisetas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES002",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"el aula grande\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES003",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Las casas antiguas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES003",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"el jardín grande\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES003",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"un perro negro\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES004",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"aquella del fondo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES006",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"en las orejas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES006",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"me duele la cabeza\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES008",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"un buen amigo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES008",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"un gran producto\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES008",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"El tercer camión\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES008",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"un mal día\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES009",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"más barato que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES009",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"más pequeño que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES009",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"tan bueno como\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES009",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"más de dos euros\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES009",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"el mes más frío\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES009",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"tan caro como\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES009",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"el mejor día\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES010",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"los últimos días\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES010",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"un mapa viejo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES010",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"la mano derecha\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES010",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"los dos jóvenes\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES011",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"un amigo mío\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES011",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"tuyo o mío\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES143",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"La nueva directora\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES015",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"más despacio y claramente\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES015",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"tranquila y amablemente\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES012",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"abrazo enorme y un besito\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES013",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Lo más importante\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES013",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Lo mejor de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES140",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Mi familia vive\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES141",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Ambos informes tienen varios\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES014",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Cuanto más practico, más\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES014",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"más de lo que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES014",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"cada vez más\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES014",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"mucho más alto que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES014",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"menos coches de los que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP12",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"lo grave que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP12",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"lo rápido que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP12",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"lo bonito que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP12",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"lo cómoda que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP12",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"lo mucho que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES041",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"cocina y nosotros comemos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES042",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"pongo la mesa y veo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES045",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"El lunes le enviamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES047",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Acabo de llegar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES047",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Vamos a enviar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES047",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Has vuelto a perder\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES047",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"vamos a dar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES047",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"acaba de abrir\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES047",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"voy a aprender\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES048",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"deben de estar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES039",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"hace mucho calor\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES039",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"hace dos semanas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES039",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"hacía tanto frío\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES039",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Hace tres años\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES039",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"hace cinco minutos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES051",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Llevo dos horas esperando\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES051",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"he dejado de fumar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES051",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"se puso a llorar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES051",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"empiezan a bajar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES051",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Empecé a pintar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES050",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Se puso nervioso\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES050",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"se ha convertido en\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES050",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"se ha vuelto\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES050",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"llegó a ser\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES044",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"estoy muy cansada\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES044",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"voy al gimnasio, ¿vas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES044",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"tiene ochenta años y es\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES044",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"hay una panadería\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES033",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Soy ingeniera y estoy\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES033",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"es a las diez\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES036",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"es muy lista\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES034",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"hay cerveza; el pan está\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES034",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"hay tres errores\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES034",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"la sede está\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES125",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"cuesta mil doscientos euros\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES125",
+   "message": "context 2: cloze gap may hold more than the form (digit, ≥ 3 words): \"el 3 de junio\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES125",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"a las ocho y cuarto\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES125",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"dos euros con cincuenta\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES125",
+   "message": "context 5: cloze gap may hold more than the form (digit, ≥ 3 words): \"del 12 al 15\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES125",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"a las once menos cuarto\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES126",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"un cinco por ciento\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES035",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Tengo mucha hambre\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES035",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Tenemos ganas de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES035",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"tiene seis años\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES035",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"tengo mucha sed\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES102",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"para el director; gracias por\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES102",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"por mensajero para\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES102",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"por mi casa\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES102",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"para mi abuela por\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES102",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"por semana para\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES106",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Te acuerdas de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES107",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Con respecto a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES107",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"En cuanto a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES107",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"a través de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES110",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"No tengo nada\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES110",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"no ha llegado nunca\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES110",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"nunca bebe café ni\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES110",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Nadie ha visto\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES110",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"ni la camisa roja ni\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES056",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"vino el martes y pudo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES056",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"fui al cine y vi\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES059",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"el año pasado bajó\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES057",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Llegué tarde porque busqué\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES064",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Esta mañana enviamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES064",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Hace tres años que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES058",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"éramos estudiantes, salíamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES058",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"eran más fríos y nevaba\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES063",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Hacía una hora que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES063",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Llevaba tres años viviendo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES063",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"llevaba meses perdiendo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES063",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Hacía días que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES092",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"mira este correo y dime\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES095",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"no se lo digas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES095",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"pruébatela; no te la compres\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES128",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Tú tienes tu\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES077",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Quiero que revises\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES077",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"para que lo firme\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES077",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Es mejor que salgamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES077",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"que el proveedor cambie\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES077",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"para que juegues\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES093",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Pase, por favor, y siéntese\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES093",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"No te preocupes\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES096",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Vamos a empezar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES079",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Es importante que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES079",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Es posible que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES079",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Es una pena que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES079",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Es verdad que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES079",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Es probable que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES079",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Es necesario que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES080",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"en cuanto recibamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES080",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"hasta que vuelva\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES080",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Siempre que venimos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES080",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"antes de que salga\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES081",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"para que lo entiendas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES081",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"a fin de que puedan\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES081",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"sin que me viera\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES081",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"para que estudiáramos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES081",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"de modo que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES081",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"para que riegues\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES086",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"se haya solucionado\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES082",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"tenga terraza y esté\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES083",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"A pesar de que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES083",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Por mucho que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES083",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Por más que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES089",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Sea como sea\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES089",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"Pase lo que pase\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP05",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"El hecho de que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP05",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"El hecho de que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP05",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"el hecho de que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP05",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"El hecho de que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP05",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"el hecho de que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP05",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"el hecho de que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES116",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"ya no trabaja, pero todavía\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES116",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Ya es primavera, pero todavía\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES112",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Qué buena noticia\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES066",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"tendré más tiempo y revisaré\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES066",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"saldrá el viernes y llegará\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES071",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Si llueve, nos quedamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES072",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Si tuviera más tiempo, haría\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES072",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"no le diría\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES072",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Si no lloviera tanto, iríamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES097",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Antes de irte\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES097",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Después de comer\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES099",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"quiero que me ayudes\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES099",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Necesito que me llames\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES099",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"prefiere que comamos\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES099",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"No quiero que te pierdas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES111",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Ha llamado tu jefa\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES111",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Llegó ayer el segundo envío\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES111",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Qué quiere tu hermano\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES111",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Empezó la música\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES111",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Bajan los precios\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES111",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Se ha mudado\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES135",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Pues, a ver\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES119",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"En primer lugar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES119",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"por otra parte\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES119",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"En primer lugar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES124",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Por lo visto\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES105",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"desde las siete hasta\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES114",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"dijo que llegaría\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES114",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"nos preguntó si\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES114",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"me ha dicho que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES114",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"me preguntó dónde\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES114",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"me dijo que esperara\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES137",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Vos querés un café\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES122",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"vives sola, aprendes\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES121",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"ha sido enviado\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES139",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"manos a la obra\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES139",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"más vale tarde que nunca\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES139",
+   "message": "context 4: cloze gap may hold more than the form (proper name, ≥ 3 words): \"Quien madruga, Dios le ayuda\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES139",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"más vale prevenir que curar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES139",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"no hay color\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES136",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"quedo a su disposición\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ES136",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Un cordial saludo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.gram.ESP07",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"echad un vistazo\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.lexeme.azúcar",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"azúcar o sin azúcar\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.lexeme.fin de semana",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"fin de semana\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.lexeme.fin de semana",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"fin de semana\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.lexeme.fin de semana",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"fin de semana\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.lexeme.fin de semana",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"fin de semana\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.lexeme.fin de semana",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"fin de semana\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.lexeme.fin de semana",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"fin de semana\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.lexeme.madre",
+   "message": "context 5: cloze gap may hold more than the form (proper name): \"Madre\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "es.lexeme.semana",
+   "message": "context 5: cloze gap may hold more than the form (proper name): \"Semana\""
+  },
   {
    "check": "Q14",
    "severity": "warn",
@@ -22,8 +1516,20 @@
   {
    "check": "Q14",
    "severity": "warn",
+   "unitId": "es.lexeme.semana",
+   "message": "near-duplicate of a sentence in es.gram.ES119"
+  },
+  {
+   "check": "Q14",
+   "severity": "warn",
    "unitId": "es.lexeme.por favor",
    "message": "near-duplicate of a sentence in es.lexeme.gracias"
+  },
+  {
+   "check": "Q1",
+   "severity": "warn",
+   "itemId": "floor.json",
+   "message": "sizes 23/20/50, want 12/20/15"
   }
  ]
 }

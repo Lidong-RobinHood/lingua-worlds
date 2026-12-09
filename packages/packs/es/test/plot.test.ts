@@ -33,6 +33,17 @@ describe(`${manifest.id} story red thread (ADR-0062)`, () => {
     if (next) expect([...first!.end!, first!.clue].some((l) => l.text.includes(next.text))).toBe(true);
   });
 
+  it('names its city in every opening scene and the next city in every closing scene, on both journals', () => {
+    const city = (id: string) => journey.places.find((p) => p.id === id)?.city.text.replace(/ \(.*\)$/, '');
+    for (const chapters of [plot.chapters, ...(plot.threads ?? []).map((t) => t.chapters)])
+      chapters.forEach((c, i) => {
+        if (!c.start) return;
+        expect(c.start.some((l) => l.text.includes(city(c.stop)!)), c.id).toBe(true);
+        const next = chapters[i + 1] && city(chapters[i + 1]!.stop);
+        if (next) expect([...c.end!, c.clue].some((l) => l.text.includes(next)), c.id).toBe(true);
+      });
+  });
+
   it('closes a chapter after a few visits (never mastery) and starts every learner in chapter 1', () => {
     for (const c of plot.chapters.filter((x) => x.visits)) expect(c.visits).toBe(3);
     const p = plotProgress(plot, journey.places, [], '2026-12-09')!;

@@ -53,11 +53,13 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     for (const p of journey.places) {
       expect(p.realLife, p.id).toBeDefined();
       expect(p.realLife!.tips.length).toBeGreaterThanOrEqual(1);
-      expect(p.realLife!.checked).toBe('2026-12-07');
+      // the first place was checked on 7 Dec 2026, the trip stations on 9 Dec 2026 (stations brief)
+      expect(['2026-12-07', '2026-12-09'], p.id).toContain(p.realLife!.checked);
     }
     // the field is optional: a pack (or place) without it is still valid
     const without = structuredClone(journey);
     for (const p of without.places) delete p.realLife;
+    expect(without.places.length).toBe(journey.places.length);
     expect(packJourneySchema.safeParse(without).success).toBe(true);
     expect(checkPackJourney(without, ctx)).toEqual([]);
     // and checked like every other text: a link, a missing gloss or a bad date is refused
@@ -71,24 +73,49 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(packJourneySchema.safeParse({ ...journey, places: [{ ...journey.places[0]!, realLife: { tips: [], checked: '2026-12-07' } }] }).success).toBe(false);
   });
 
-  it('announces the cities further along the line as "not written yet" (owner decision 9 Dec 2026, ADR-0056 P11)', () => {
-    const up = journey.upcoming!;
-    expect(up.stops.map((x) => x.city.text)).toEqual(['Barcelona', 'Zaragoza', 'Sevilla']);
-    expect(up.stops.map((x) => x.line?.text)).toEqual(['Euromed', 'AVE', 'AVE directo, sin transbordo']);
-    // a separate line in Mexico, never joined to the Spanish one; both stations lie outside the city centre
-    expect(up.lines).toHaveLength(1);
-    const mx = up.lines![0]!;
-    expect(mx.line.text).toBe('Tren Maya');
-    expect([mx.origin!, ...mx.stops].map((x) => [x.city.text, x.station?.text])).toEqual([
-      ['Cancún', 'Cancún Aeropuerto'],
-      ['Mérida (Yucatán)', 'Mérida-Teya'],
+  it('makes every stop of both lines a real place, in trip order, opening by level (owner decisions 9 Dec 2026, ADR-0062 §5)', () => {
+    const main = journey.places.filter((p) => p.line === undefined);
+    const maya = journey.places.filter((p) => p.line === 0);
+    expect(main.length + maya.length).toBe(journey.places.length);
+    expect(main.map((p) => [p.city.text, p.station.text, p.opensAt])).toEqual([
+      ['Valencia', 'Valencia Joaquín Sorolla', 0],
+      ['Tarragona', 'Camp de Tarragona', 13],
+      ['Barcelona', 'Barcelona Sants', 25],
+      ['Zaragoza', 'Zaragoza Delicias', 45],
+      ['Córdoba', 'Córdoba Central', 63],
+      ['Sevilla', 'Sevilla Santa Justa', 81],
     ]);
-    const all = JSON.stringify(up);
-    expect(all).not.toMatch(/sin pasar por Madrid|without passing|centro histórico|old town|Altstadt/i);
+    // a separate line in Mexico (Tren Maya), never joined to the Spanish one; stations in real line order
+    expect(journey.upcoming?.lines).toHaveLength(1);
+    expect(journey.upcoming!.lines![0]!.line.text).toBe('Tren Maya');
+    expect(maya.map((p) => [p.city.text, p.station.text, p.opensAt])).toEqual([
+      ['Cancún', 'Cancún Aeropuerto', 25],
+      ['Valladolid (Yucatán)', 'Valladolid', 45],
+      ['Chichén Itzá', 'Chichén Itzá', 54],
+      ['Izamal', 'Izamal', 63],
+      ['Mérida (Yucatán)', 'Teya Mérida', 72],
+    ]);
+    // every city is written: nothing is left "coming"
+    expect(journey.upcoming!.stops).toEqual([]);
+    expect(journey.upcoming!.lines![0]!.origin).toBeUndefined();
+    expect(journey.upcoming!.lines![0]!.stops).toEqual([]);
+    // each line's cities open in order of level, the first place at once
+    for (const line of [main, maya]) {
+      const at = line.map((p) => p.opensAt ?? 0);
+      expect([...at].sort((x, y) => x - y)).toEqual(at);
+    }
+    expect(journey.places[0]!.opensAt ?? 0).toBe(0);
+    // honest rail geography: Zaragoza -> Córdoba normally changes in Madrid; Mexican stations lie outside the towns
+    const all = JSON.stringify(journey);
+    expect(all).not.toMatch(/sin pasar por Madrid|without passing/i);
+    expect(main.find((p) => p.city.text === 'Córdoba')!.realLife!.tips.some((t) => t.text.includes('Madrid'))).toBe(true);
+    for (const city of ['Cancún', 'Mérida (Yucatán)']) expect(JSON.stringify(maya.find((p) => p.city.text === city)!.realLife)).toMatch(/afueras|lejos de la playa/);
+    expect(JSON.stringify(maya)).not.toMatch(/centro histórico|old town|Altstadt/i);
     // sources are kept in the provenance file, never in the app data
     expect(all).not.toMatch(/https?:/);
     const prov = readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8');
     expect(prov).toContain('Upcoming cities 2026-12-09');
+    expect(prov).toContain('Trip stations 2026-12-09');
     expect(prov).toContain('trenmaya.gob.mx');
   });
 
@@ -96,12 +123,13 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     const ctx = { lang: manifest.lang, supportLanguages: manifest.supportLanguages, themeIds: new Set(themes.map((t) => t.id)) };
     const without = structuredClone(journey);
     delete without.upcoming;
+    without.places = without.places.filter((p) => p.line === undefined);
+    without.guide.greetings = without.guide.greetings.filter((g) => !g.placeId || without.places.some((p) => p.id === g.placeId));
     expect(packJourneySchema.safeParse(without).success).toBe(true);
     expect(checkPackJourney(without, ctx)).toEqual([]);
     const bad = structuredClone(journey);
-    bad.upcoming!.stops[0]!.city = { text: 'Ver www.example.com', gloss: { en: 'x' } };
-    bad.upcoming!.stops[1]!.id = journey.places[0]!.id;
-    bad.upcoming!.lines![0]!.stops[0]!.id = 'fr.upcoming.x';
+    bad.upcoming!.stops = [{ id: journey.places[0]!.id, city: { text: 'Ver www.example.com', gloss: { en: 'x' } } }];
+    bad.upcoming!.lines![0]!.stops = [{ id: 'fr.upcoming.x', city: { text: 'X', gloss: { en: 'X', de: 'X', zh: 'X' } } }];
     const problems = checkPackJourney(bad, ctx).join('\n');
     expect(problems).toContain('links are not allowed');
     expect(problems).toContain('no gloss for de');
@@ -109,5 +137,12 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(problems).toContain('duplicate id');
     // owner decision 9 Dec 2026 (every city a real place): the list may run empty once every city is a place
     expect(packJourneySchema.safeParse({ ...journey, upcoming: { stops: [] } }).success).toBe(true);
+    // a place on a separate line needs that line, and the trip starts on the main line
+    const lost = structuredClone(journey);
+    lost.places.at(-1)!.line = 5;
+    expect(checkPackJourney(lost, ctx).join('\n')).toContain('no upcoming line 5');
+    const offLine = structuredClone(journey);
+    offLine.places[0]!.line = 0;
+    expect(checkPackJourney(offLine, ctx).join('\n')).toContain('the first place is on the main line');
   });
 });

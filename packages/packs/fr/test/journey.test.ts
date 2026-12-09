@@ -53,25 +53,24 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Fact check 2026-12-07 (web)');
   });
 
-  it('offers a small real-life tip card per place, web-checked on 2026-12-07', () => {
+  it('offers a small real-life tip card per place, web-checked (first place 2026-12-07, trip stations 2026-12-09)', () => {
     for (const p of journey.places) {
       expect(p.realLife?.tips.length, p.id).toBeGreaterThanOrEqual(1);
-      expect(p.realLife!.checked).toBe('2026-12-07');
+      expect(['2026-12-07', '2026-12-09']).toContain(p.realLife!.checked);
     }
   });
-  it('announces the cities further along the line as "not written yet" (owner decision 9 Dec 2026, ADR-0056 P11)', () => {
-    const up = journey.upcoming!;
-    expect(up.stops.map((x) => [x.city.text, x.station?.text])).toEqual([
-      ['Avignon', 'Avignon TGV'],
-      ['Marseille', 'Marseille-Saint-Charles'],
-      ['Nice', 'Nice-Ville'],
+  it('is a trip of real stations south by TGV, each opening at its level (owner decisions 9 Dec 2026)', () => {
+    expect(journey.places.map((p) => [p.city.text, p.station.text, p.opensAt ?? 0])).toEqual([
+      ['Lyon', 'Lyon Part-Dieu', 0],
+      ['Valence', 'Valence TGV', 13],
+      ['Avignon', 'Avignon TGV', 25],
+      ['Aix-en-Provence', 'Aix-en-Provence TGV', 45],
+      ['Marseille', 'Marseille-Saint-Charles', 54],
+      ['Toulon', 'Toulon', 63],
+      ['Cannes', 'Cannes', 72],
+      ['Nice', 'Nice-Ville', 81],
     ]);
-    expect(up.lines).toBeUndefined();
-    // Marseille → Nice is a classic line: labelled honestly, never as a high-speed line
-    const nice = up.stops[2]!.line!;
-    expect(nice.text).toContain('pas de LGV');
-    expect(nice.gloss.en).toContain('not high-speed');
-    expect(JSON.stringify(up)).not.toMatch(/https?:/);
-    expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Upcoming cities 2026-12-09');
+    expect(journey.upcoming).toBeUndefined();
+    expect(JSON.stringify(journey.places)).not.toMatch(/https?:/);
   });
 });

@@ -48,23 +48,26 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Fact check 2026-12-07 (web)');
   });
 
-  it('offers a small real-life tip card per place, web-checked on 2026-12-07', () => {
+  it('offers a small real-life tip card per place, web-checked (first place 2026-12-07, trip stations 2026-12-09)', () => {
     for (const p of journey.places) {
       expect(p.realLife?.tips.length, p.id).toBeGreaterThanOrEqual(1);
-      expect(p.realLife!.checked).toBe('2026-12-07');
+      expect(['2026-12-07', '2026-12-09']).toContain(p.realLife!.checked);
     }
   });
-  it('announces the cities further along the line as "not written yet" (owner decision 9 Dec 2026, ADR-0056 P11)', () => {
-    const up = journey.upcoming!;
-    // the map shows the city; the station is a sub-line (新大阪, not 大阪駅; 博多 for 福岡)
-    expect(up.stops.map((x) => [x.city.text, x.station?.text, x.line?.text])).toEqual([
-      ['大阪', '新大阪駅', '東海道新幹線'],
-      ['姫路', '姫路駅', '山陽新幹線'],
-      ['広島', '広島駅', '山陽新幹線'],
-      ['福岡', '博多駅', '山陽新幹線'],
+  it('is a trip of real stations along the Tōkaidō and San\'yō Shinkansen, each opening at its level (owner decisions 9 Dec 2026)', () => {
+    // the map shows the city; the station is the real Shinkansen stop (新大阪 for 大阪, 小倉 for 北九州, 博多 for 福岡)
+    expect(journey.places.map((p) => [p.city.text, p.station.text, p.opensAt ?? 0])).toEqual([
+      ['京都', '京都駅', 0],
+      ['大阪', '新大阪駅', 13],
+      ['神戸', '新神戸駅', 25],
+      ['姫路', '姫路駅', 35],
+      ['岡山', '岡山駅', 45],
+      ['広島', '広島駅', 63],
+      ['北九州', '小倉駅', 72],
+      ['福岡', '博多駅', 81],
     ]);
-    expect(up.lines).toBeUndefined();
-    expect(JSON.stringify(up)).not.toMatch(/https?:/);
+    expect(journey.upcoming).toBeUndefined();
+    expect(JSON.stringify(journey.places)).not.toMatch(/https?:/);
     expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Upcoming cities 2026-12-09');
   });
 });

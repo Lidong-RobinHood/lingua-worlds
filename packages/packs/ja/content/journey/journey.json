@@ -183,6 +183,76 @@
     }
    },
    {
+    "id": "ja.greet.osaka",
+    "placeId": "ja.place.osaka-dotonbori",
+    "text": "大阪に着いたよ！道頓堀はおいしい物がたくさん。いっしょに食べようか。",
+    "gloss": {
+     "en": "We’re in Osaka! Dōtonbori has lots of good food. Shall we eat together?",
+     "de": "Wir sind in Ōsaka! In Dōtonbori gibt es viel Leckeres. Wollen wir zusammen essen?",
+     "zh": "到大阪啦！道顿堀有很多好吃的。我们一起吃吧？"
+    }
+   },
+   {
+    "id": "ja.greet.kobe",
+    "placeId": "ja.place.kobe-harbour",
+    "text": "神戸へようこそ。海の風が気持ちいいね。港まで歩いてみよう。",
+    "gloss": {
+     "en": "Welcome to Kobe. The sea breeze feels nice, doesn’t it? Let’s walk down to the harbour.",
+     "de": "Willkommen in Kōbe. Der Meereswind tut gut, oder? Lass uns zum Hafen gehen.",
+     "zh": "欢迎来到神户。海风好舒服啊。我们走到港口去吧。"
+    }
+   },
+   {
+    "id": "ja.greet.himeji",
+    "placeId": "ja.place.himeji-castle",
+    "text": "見て、白いお城！姫路城は四百年以上前からここにあるんだよ。",
+    "gloss": {
+     "en": "Look, the white castle! Himeji Castle has stood here for more than four hundred years.",
+     "de": "Schau, die weiße Burg! Die Burg Himeji steht hier seit über vierhundert Jahren.",
+     "zh": "快看，白色的城！姬路城在这里已经四百多年了。"
+    }
+   },
+   {
+    "id": "ja.greet.okayama",
+    "placeId": "ja.place.okayama-korakuen",
+    "text": "岡山は晴れの日が多いことで知られているんだって。今日も気持ちのいい天気になりそうだね。",
+    "gloss": {
+     "en": "Okayama is known for its many sunny days. Looks like today will be lovely too.",
+     "de": "Okayama ist für seine vielen Sonnentage bekannt. Heute wird es wohl auch schön.",
+     "zh": "听说冈山以晴天多而出名。今天看来也会是个好天气。"
+    }
+   },
+   {
+    "id": "ja.greet.hiroshima",
+    "placeId": "ja.place.hiroshima-peace-park",
+    "text": "広島に着いたね。今日は川沿いを歩きながら、この町の歩んできた道を静かに感じてみよう。",
+    "gloss": {
+     "en": "We’ve arrived in Hiroshima. Today, let’s walk along the river and quietly take in the path this city has travelled.",
+     "de": "Wir sind in Hiroshima. Lass uns heute am Fluss entlanggehen und in Ruhe spüren, welchen Weg diese Stadt gegangen ist.",
+     "zh": "到广岛了。今天我们沿着河边走走，静静感受这座城市走过的路。"
+    }
+   },
+   {
+    "id": "ja.greet.kokura",
+    "placeId": "ja.place.kokura-castle",
+    "text": "ここからは九州だね。北九州の小倉は、昔から本州と九州を結ぶ玄関口なんだよ。",
+    "gloss": {
+     "en": "From here on we’re in Kyushu. Kokura in Kitakyushu has long been the gateway linking Honshu and Kyushu.",
+     "de": "Ab hier sind wir in Kyūshū. Kokura in Kitakyūshū ist seit jeher das Tor zwischen Honshū und Kyūshū.",
+     "zh": "从这里开始就是九州了。北九州的小仓自古就是连接本州和九州的门户。"
+    }
+   },
+   {
+    "id": "ja.greet.fukuoka",
+    "placeId": "ja.place.fukuoka-nakasu",
+    "text": "ようこそ福岡へ。川面に屋台の明かりが映る夜の中洲は、旅の締めくくりにぴったりだね。",
+    "gloss": {
+     "en": "Welcome to Fukuoka. Nakasu at night, with the stall lights reflected on the river, is the perfect end to a journey.",
+     "de": "Willkommen in Fukuoka. Nakasu bei Nacht, wenn sich die Lichter der Garküchen im Fluss spiegeln, ist der perfekte Abschluss einer Reise.",
+     "zh": "欢迎来到福冈。屋台灯光倒映在河面上的中洲之夜，最适合作为旅程的终点。"
+    }
+   },
+   {
     "id": "ja.greet.go",
     "text": "じゃあ、行こうか。ゆっくりでいいよ。",
     "gloss": {
@@ -255,6 +325,7 @@
    },
    "review": "unreviewed",
    "factCheck": "checked",
+   "opensAt": 0,
    "realLife": {
     "tips": [
      {
@@ -284,118 +355,667 @@
     ],
     "checked": "2026-12-07"
    }
-  }
- ],
- "upcoming": {
-  "stops": [
-   {
-    "id": "ja.upcoming.osaka",
-    "city": {
-     "text": "大阪",
-     "gloss": {
-      "en": "Osaka",
-      "de": "Ōsaka",
-      "zh": "大阪"
-     }
-    },
-    "station": {
-     "text": "新大阪駅",
-     "gloss": {
-      "en": "Shin-Ōsaka Station",
-      "de": "Bahnhof Shin-Ōsaka",
-      "zh": "新大阪站"
-     }
-    },
-    "line": {
-     "text": "東海道新幹線",
-     "gloss": {
-      "en": "Tōkaidō Shinkansen",
-      "de": "Tōkaidō-Shinkansen",
-      "zh": "东海道新干线"
-     }
+  },
+  {
+   "id": "ja.place.osaka-dotonbori",
+   "city": {
+    "text": "大阪",
+    "gloss": {
+     "en": "Osaka",
+     "de": "Ōsaka",
+     "zh": "大阪"
     }
    },
-   {
-    "id": "ja.upcoming.himeji",
-    "city": {
-     "text": "姫路",
-     "gloss": {
-      "en": "Himeji",
-      "de": "Himeji",
-      "zh": "姬路"
-     }
-    },
-    "station": {
-     "text": "姫路駅",
-     "gloss": {
-      "en": "Himeji Station",
-      "de": "Bahnhof Himeji",
-      "zh": "姬路站"
-     }
-    },
-    "line": {
-     "text": "山陽新幹線",
-     "gloss": {
-      "en": "San’yō Shinkansen",
-      "de": "San’yō-Shinkansen",
-      "zh": "山阳新干线"
-     }
+   "name": {
+    "text": "道頓堀",
+    "gloss": {
+     "en": "Dōtonbori canal street",
+     "de": "Dōtonbori-Kanalstraße",
+     "zh": "道顿堀"
     }
    },
-   {
-    "id": "ja.upcoming.hiroshima",
-    "city": {
-     "text": "広島",
-     "gloss": {
-      "en": "Hiroshima",
-      "de": "Hiroshima",
-      "zh": "广岛"
-     }
-    },
-    "station": {
-     "text": "広島駅",
-     "gloss": {
-      "en": "Hiroshima Station",
-      "de": "Bahnhof Hiroshima",
-      "zh": "广岛站"
-     }
-    },
-    "line": {
-     "text": "山陽新幹線",
-     "gloss": {
-      "en": "San’yō Shinkansen",
-      "de": "San’yō-Shinkansen",
-      "zh": "山阳新干线"
-     }
+   "station": {
+    "text": "新大阪駅",
+    "gloss": {
+     "en": "Shin-Ōsaka Station",
+     "de": "Bahnhof Shin-Ōsaka",
+     "zh": "新大阪站"
     }
    },
-   {
-    "id": "ja.upcoming.fukuoka",
-    "city": {
-     "text": "福岡",
-     "gloss": {
-      "en": "Fukuoka",
-      "de": "Fukuoka",
-      "zh": "福冈"
+   "themeIds": [
+    "ja.theme.osaka-food"
+   ],
+   "scene": {
+    "ground": [
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "wwwwwwww",
+     "pppppppp",
+     "tttttttt"
+    ],
+    "parts": [
+     { "kind": "shop", "x": 0.3, "y": 1.2, "w": 2.4, "d": 2.3, "h": 34, "roof": "flat", "rows": 2, "cols": 3, "front": "awning" },
+     { "kind": "shop", "x": 3, "y": 1.5, "w": 2, "d": 2, "h": 30, "roof": "flat", "wall": "wall2", "front": "curtain" },
+     { "kind": "house", "x": 5.5, "y": 1, "w": 2.2, "d": 2.5, "h": 48, "roof": "flat", "rows": 3, "cols": 2, "top": 20 },
+     { "kind": "sign", "x": 1, "y": 3.8 },
+     { "kind": "sign", "x": 4.2, "y": 3.8 },
+     { "kind": "lantern", "x": 0.4, "y": 4.4, "style": "paper" },
+     { "kind": "lantern", "x": 2.8, "y": 4.4, "style": "paper" },
+     { "kind": "lantern", "x": 6.8, "y": 4.4, "style": "paper" },
+     { "kind": "stall", "x": 5.6, "y": 4.2, "goods": true },
+     { "kind": "bridge", "x": 3.4, "y": 4.9, "len": 1.4, "axis": "y" },
+     { "kind": "tree", "x": 7.2, "y": 6.4 },
+     { "kind": "train", "x": 0.6, "y": 7.2, "cars": 2, "axis": "x" },
+     { "kind": "person", "x": 2.2, "y": 4.4, "role": "guide", "scale": 1.25 },
+     { "kind": "person", "x": 4.6, "y": 4.3, "role": "other" },
+     { "kind": "person", "x": 6.2, "y": 6.4, "role": "other" }
+    ],
+    "far": { "kind": "skyline", "profile": [ 0.5, 0.7, 0.45, 0.85, 0.6, 0.75, 0.5, 0.9, 0.65, 0.55 ] }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 13,
+   "realLife": {
+    "tips": [
+     {
+      "text": "新大阪駅から地下鉄の御堂筋線で、なんば駅まで約15分です。そこから少し歩きます。",
+      "gloss": {
+       "en": "From Shin-Ōsaka Station, the Midōsuji subway line takes about 15 minutes to Namba Station; then walk a little.",
+       "de": "Vom Bahnhof Shin-Ōsaka mit der U-Bahn-Linie Midōsuji etwa 15 Minuten bis Namba, dann ein kurzes Stück zu Fuß.",
+       "zh": "从新大阪站乘地铁御堂筋线到难波站约15分钟，再步行一小段。"
+      }
+     },
+     {
+      "text": "大阪では、エスカレーターの右に立つ人が多いです。",
+      "gloss": {
+       "en": "In Osaka, many people stand on the right side of the escalator.",
+       "de": "In Ōsaka stehen viele Leute auf der Rolltreppe rechts.",
+       "zh": "在大阪，很多人乘扶梯时站在右边。"
+      }
+     },
+     {
+      "text": "たこ焼きは中がとても熱いです。ゆっくり食べてください。",
+      "gloss": {
+       "en": "Takoyaki are very hot inside. Eat them slowly.",
+       "de": "Takoyaki sind innen sehr heiß. Iss sie langsam.",
+       "zh": "章鱼烧里面很烫，请慢慢吃。"
+      }
      }
-    },
-    "station": {
-     "text": "博多駅",
-     "gloss": {
-      "en": "Hakata Station",
-      "de": "Bahnhof Hakata",
-      "zh": "博多站"
-     }
-    },
-    "line": {
-     "text": "山陽新幹線",
-     "gloss": {
-      "en": "San’yō Shinkansen",
-      "de": "San’yō-Shinkansen",
-      "zh": "山阳新干线"
-     }
-    }
+    ],
+    "checked": "2026-12-09"
    }
-  ]
- }
+  },
+  {
+   "id": "ja.place.kobe-harbour",
+   "city": {
+    "text": "神戸",
+    "gloss": {
+     "en": "Kobe",
+     "de": "Kōbe",
+     "zh": "神户"
+    }
+   },
+   "name": {
+    "text": "メリケンパーク",
+    "gloss": {
+     "en": "Meriken Park on the harbour",
+     "de": "Meriken-Park am Hafen",
+     "zh": "美利坚公园（港口）"
+    }
+   },
+   "station": {
+    "text": "新神戸駅",
+    "gloss": {
+     "en": "Shin-Kōbe Station",
+     "de": "Bahnhof Shin-Kōbe",
+     "zh": "新神户站"
+    }
+   },
+   "themeIds": [
+    "ja.theme.kobe-harbour"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "wwwwwwww",
+     "wwwwwwww"
+    ],
+    "parts": [
+     { "kind": "house", "x": 0.3, "y": 0.6, "w": 2, "d": 2, "h": 30, "roof": "gable", "rows": 2, "cols": 2, "wall": "wall2", "door": true },
+     { "kind": "house", "x": 2.8, "y": 0.8, "w": 1.8, "d": 1.8, "h": 26, "roof": "mansard", "rows": 2, "cols": 2 },
+     { "kind": "house", "x": 5.6, "y": 1, "w": 1, "d": 1, "h": 70, "roof": "flat", "wall": "accent" },
+     { "kind": "tree", "x": 7, "y": 2.4 },
+     { "kind": "tree", "x": 4.8, "y": 2.6, "shape": "tall" },
+     { "kind": "tree", "x": 0.6, "y": 3.2, "tone": "leaf2" },
+     { "kind": "lantern", "x": 1.6, "y": 4.4, "style": "lamp" },
+     { "kind": "lantern", "x": 4.6, "y": 4.4, "style": "lamp" },
+     { "kind": "sign", "x": 6.6, "y": 4.2 },
+     { "kind": "table", "x": 2.6, "y": 5 },
+     { "kind": "bridge", "x": 0.4, "y": 5.6, "len": 2.6, "axis": "x" },
+     { "kind": "person", "x": 3.6, "y": 4.6, "role": "guide", "scale": 1.25 },
+     { "kind": "person", "x": 1.2, "y": 3.9, "role": "other" },
+     { "kind": "person", "x": 6, "y": 5.2, "role": "other" }
+    ],
+    "far": { "kind": "coast", "profile": [ 0.6, 0.75, 0.9, 0.8, 0.65, 0.7, 0.85, 0.7, 0.55, 0.4 ] }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 25,
+   "realLife": {
+    "tips": [
+     {
+      "text": "新神戸駅から地下鉄で三宮まで約2分です。三宮から港まで歩いて行けます。",
+      "gloss": {
+       "en": "From Shin-Kōbe Station the subway takes about 2 minutes to Sannomiya; from there you can walk to the harbour.",
+       "de": "Vom Bahnhof Shin-Kōbe fährt die U-Bahn in etwa 2 Minuten nach Sannomiya; von dort kann man zum Hafen laufen.",
+       "zh": "从新神户站乘地铁到三宫约2分钟，从三宫可以步行到港口。"
+      }
+     },
+     {
+      "text": "神戸は北に山、南に海がある町です。山が見えたら北だと覚えると、道がわかりやすいです。",
+      "gloss": {
+       "en": "Kobe has mountains to the north and the sea to the south. Remember: if you see the mountains, you are facing north.",
+       "de": "Kōbe hat im Norden Berge und im Süden das Meer. Merk dir: Siehst du die Berge, schaust du nach Norden.",
+       "zh": "神户北面是山，南面是海。记住看到山的方向就是北，就不容易迷路。"
+      }
+     },
+     {
+      "text": "港から歩いて行ける所に、南京町という中華街があります。",
+      "gloss": {
+       "en": "Within walking distance of the harbour is Nankinmachi, Kobe’s Chinatown.",
+       "de": "Zu Fuß vom Hafen erreichbar liegt Nankinmachi, Kōbes Chinatown.",
+       "zh": "从港口步行就能到南京町，那是神户的中华街。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "ja.place.himeji-castle",
+   "city": {
+    "text": "姫路",
+    "gloss": {
+     "en": "Himeji",
+     "de": "Himeji",
+     "zh": "姬路"
+    }
+   },
+   "name": {
+    "text": "姫路城",
+    "gloss": {
+     "en": "Himeji Castle",
+     "de": "Burg Himeji",
+     "zh": "姬路城"
+    }
+   },
+   "station": {
+    "text": "姫路駅",
+    "gloss": {
+     "en": "Himeji Station",
+     "de": "Bahnhof Himeji",
+     "zh": "姬路站"
+    }
+   },
+   "themeIds": [
+    "ja.theme.himeji-castle"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "rrrrrrrr",
+     "gggggggg",
+     "pppppppp",
+     "tttttttt"
+    ],
+    "parts": [
+     { "kind": "house", "x": 2.6, "y": 0.5, "w": 2.8, "d": 2.8, "h": 64, "roof": "gable", "rh": 18, "rows": 4, "cols": 3 },
+     { "kind": "house", "x": 0.4, "y": 1.4, "w": 1.8, "d": 1.6, "h": 30, "roof": "gable", "rows": 2, "cols": 2 },
+     { "kind": "house", "x": 5.9, "y": 1.4, "w": 1.8, "d": 1.6, "h": 30, "roof": "gable", "rows": 2, "cols": 2 },
+     { "kind": "gate", "x": 3.2, "y": 3.6, "span": 1.6 },
+     { "kind": "tree", "x": 0.6, "y": 3.6 },
+     { "kind": "tree", "x": 1.6, "y": 3.8 },
+     { "kind": "tree", "x": 6, "y": 3.7 },
+     { "kind": "tree", "x": 7.2, "y": 3.5, "shape": "tall" },
+     { "kind": "lantern", "x": 1, "y": 5.3, "style": "lamp" },
+     { "kind": "lantern", "x": 6.8, "y": 5.3, "style": "lamp" },
+     { "kind": "sign", "x": 5, "y": 5.2 },
+     { "kind": "train", "x": 0.6, "y": 7.2, "cars": 3, "axis": "x" },
+     { "kind": "person", "x": 3.9, "y": 4.6, "role": "guide", "scale": 1.25 },
+     { "kind": "person", "x": 2.2, "y": 4.4, "role": "other" },
+     { "kind": "person", "x": 5.6, "y": 4.5, "role": "other" }
+    ],
+    "far": { "kind": "hills", "profile": [ 0.3, 0.45, 0.6, 0.5, 0.4, 0.55, 0.7, 0.6, 0.45, 0.35 ] }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 35,
+   "realLife": {
+    "tips": [
+     {
+      "text": "姫路駅の北口を出ると、まっすぐ前に城が見えます。歩いて約20分です。",
+      "gloss": {
+       "en": "Leave Himeji Station by the north exit and the castle is straight ahead; it is about a 20-minute walk.",
+       "de": "Wenn du den Bahnhof Himeji am Nordausgang verlässt, siehst du die Burg direkt vor dir; zu Fuß etwa 20 Minuten.",
+       "zh": "从姬路站北口出来，正前方就能看到城，步行约20分钟。"
+      }
+     },
+     {
+      "text": "天守の中では、くつをぬいで、ふくろに入れて持って上がります。",
+      "gloss": {
+       "en": "Inside the keep, you take off your shoes, put them in a bag and carry them up.",
+       "de": "Im Burgturm zieht man die Schuhe aus, steckt sie in eine Tüte und trägt sie mit hinauf.",
+       "zh": "进天守阁要脱鞋，把鞋装进袋子里带着上楼。"
+      }
+     },
+     {
+      "text": "天守の階段はとても急です。両手が使えるように、荷物は少なくしましょう。",
+      "gloss": {
+       "en": "The stairs in the keep are very steep. Carry little, so both hands are free.",
+       "de": "Die Treppen im Burgturm sind sehr steil. Nimm wenig Gepäck mit, damit du beide Hände frei hast.",
+       "zh": "天守阁的楼梯很陡。尽量少带东西，好空出双手。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "ja.place.okayama-korakuen",
+   "city": {
+    "text": "岡山",
+    "gloss": {
+     "en": "Okayama",
+     "de": "Okayama",
+     "zh": "冈山"
+    }
+   },
+   "name": {
+    "text": "後楽園",
+    "gloss": {
+     "en": "Kōrakuen garden",
+     "de": "Kōraku-en-Garten",
+     "zh": "后乐园"
+    }
+   },
+   "station": {
+    "text": "岡山駅",
+    "gloss": {
+     "en": "Okayama Station",
+     "de": "Bahnhof Okayama",
+     "zh": "冈山站"
+    }
+   },
+   "themeIds": [
+    "ja.theme.okayama-garden"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "wwwwwwww",
+     "gggggggg",
+     "gggwwggg",
+     "gggwwggg",
+     "pppppppp",
+     "gggggggg"
+    ],
+    "parts": [
+     { "kind": "house", "x": 5, "y": 0, "w": 2.2, "d": 1.8, "h": 56, "roof": "gable", "rh": 16, "rows": 3, "cols": 2, "wall": "roof" },
+     { "kind": "bridge", "x": 1, "y": 1.8, "len": 1.6, "axis": "y" },
+     { "kind": "house", "x": 0.4, "y": 3.2, "w": 2, "d": 1.4, "h": 18, "roof": "gable", "cols": 3, "wall": "wood", "door": true },
+     { "kind": "tree", "x": 2.8, "y": 3.3 },
+     { "kind": "tree", "x": 6.6, "y": 3.4, "tone": "leaf2" },
+     { "kind": "tree", "x": 7.4, "y": 5, "shape": "tall" },
+     { "kind": "tree", "x": 0.6, "y": 5.4 },
+     { "kind": "tree", "x": 5.6, "y": 5.2 },
+     { "kind": "bridge", "x": 2.6, "y": 4.6, "len": 2.6, "axis": "x" },
+     { "kind": "lantern", "x": 2.2, "y": 5.6, "style": "lamp" },
+     { "kind": "sign", "x": 4.6, "y": 6.2 },
+     { "kind": "person", "x": 3.8, "y": 6.4, "role": "guide", "scale": 1.25 },
+     { "kind": "person", "x": 1.4, "y": 6.6, "role": "other" },
+     { "kind": "person", "x": 6, "y": 6.5, "role": "other" }
+    ],
+    "far": { "kind": "hills", "profile": [ 0.4, 0.5, 0.45, 0.6, 0.7, 0.55, 0.5, 0.6, 0.45, 0.35 ] }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 45,
+   "realLife": {
+    "tips": [
+     {
+      "text": "岡山駅前から路面電車に乗り、「城下」で降りて歩いて約10分で後楽園に着きます。",
+      "gloss": {
+       "en": "Take the tram from Okayama Station, get off at Shiroshita and walk about 10 minutes to Kōrakuen.",
+       "de": "Nimm am Bahnhof Okayama die Straßenbahn bis Shiroshita und geh von dort etwa 10 Minuten zum Kōraku-en.",
+       "zh": "在冈山站前坐路面电车，到“城下”站下车，再步行约10分钟就到后乐园。"
+      }
+     },
+     {
+      "text": "後楽園と岡山城は旭川をはさんで向かい合っているので、両方を一度に見て回れます。",
+      "gloss": {
+       "en": "Kōrakuen and Okayama Castle face each other across the Asahi River, so you can see both in one visit.",
+       "de": "Kōraku-en und die Burg Okayama liegen sich am Fluss Asahi gegenüber, so kann man beides auf einmal besuchen.",
+       "zh": "后乐园和冈山城隔着旭川相望，可以一次把两处都逛完。"
+      }
+     },
+     {
+      "text": "岡山から瀬戸大橋線に乗れば、電車で海を渡って四国まで行けます。",
+      "gloss": {
+       "en": "From Okayama, the Seto-Ōhashi Line takes you across the sea to Shikoku by train.",
+       "de": "Von Okayama fährt die Seto-Ōhashi-Linie mit dem Zug übers Meer nach Shikoku.",
+       "zh": "从冈山乘濑户大桥线，可以坐电车跨海到四国。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "ja.place.hiroshima-peace-park",
+   "city": {
+    "text": "広島",
+    "gloss": {
+     "en": "Hiroshima",
+     "de": "Hiroshima",
+     "zh": "广岛"
+    }
+   },
+   "name": {
+    "text": "平和記念公園",
+    "gloss": {
+     "en": "Peace Memorial Park",
+     "de": "Friedensgedächtnispark",
+     "zh": "和平纪念公园"
+    }
+   },
+   "station": {
+    "text": "広島駅",
+    "gloss": {
+     "en": "Hiroshima Station",
+     "de": "Bahnhof Hiroshima",
+     "zh": "广岛站"
+    }
+   },
+   "themeIds": [
+    "ja.theme.hiroshima-rivers"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "wwwwwwww",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "rrrrrrrr",
+     "tttttttt"
+    ],
+    "parts": [
+     { "kind": "house", "x": 0.4, "y": 0.3, "w": 2, "d": 1.6, "h": 30, "roof": "flat", "rows": 2, "cols": 2, "wall": "stone" },
+     { "kind": "house", "x": 5, "y": 0.4, "w": 2.6, "d": 1.4, "h": 24, "roof": "flat", "cols": 4 },
+     { "kind": "bridge", "x": 3, "y": 1.6, "len": 1.8, "axis": "y" },
+     { "kind": "tree", "x": 0.8, "y": 3.2 },
+     { "kind": "tree", "x": 2, "y": 3.6, "shape": "tall" },
+     { "kind": "tree", "x": 4.6, "y": 3.4 },
+     { "kind": "tree", "x": 6.2, "y": 3.2 },
+     { "kind": "tree", "x": 7.3, "y": 3.8, "shape": "tall" },
+     { "kind": "lantern", "x": 1.4, "y": 5.2, "style": "lamp" },
+     { "kind": "lantern", "x": 6.4, "y": 5.2, "style": "lamp" },
+     { "kind": "sign", "x": 3.2, "y": 5.1 },
+     { "kind": "table", "x": 5.2, "y": 5.4 },
+     { "kind": "train", "x": 0.6, "y": 7.1, "cars": 2, "axis": "x" },
+     { "kind": "person", "x": 3.9, "y": 4.6, "role": "guide", "scale": 1.25 },
+     { "kind": "person", "x": 2.4, "y": 4.4, "role": "other" },
+     { "kind": "person", "x": 5.8, "y": 4.8, "role": "other" }
+    ],
+    "far": { "kind": "hills", "profile": [ 0.45, 0.6, 0.7, 0.55, 0.5, 0.65, 0.75, 0.6, 0.5, 0.4 ] }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 63,
+   "realLife": {
+    "tips": [
+     {
+      "text": "広島駅から路面電車の2号線か6号線に乗れば、「原爆ドーム前」まで15〜20分ほどです。",
+      "gloss": {
+       "en": "From Hiroshima Station, tram line 2 or 6 reaches Genbaku-Dome-mae (Atomic Bomb Dome) in about 15–20 minutes.",
+       "de": "Vom Bahnhof Hiroshima fahren die Straßenbahnlinien 2 und 6 in etwa 15–20 Minuten bis Genbaku-Dome-mae (Atombombenkuppel).",
+       "zh": "从广岛站乘路面电车2号线或6号线，到“原爆圆顶前”约需15到20分钟。"
+      }
+     },
+     {
+      "text": "慰霊碑の前は祈りの場所なので、写真を撮るときも静かに、周りに配慮しましょう。",
+      "gloss": {
+       "en": "The cenotaph is a place of prayer: if you take photos, stay quiet and mindful of those around you.",
+       "de": "Das Kenotaph ist ein Ort des Gebets: Wenn du fotografierst, sei leise und nimm Rücksicht auf andere.",
+       "zh": "慰灵碑前是祈祷的地方，拍照时也请保持安静，顾及周围的人。"
+      }
+     },
+     {
+      "text": "平和記念資料館は混み合うことが多いので、時間にゆとりを持って訪れるのがおすすめです。",
+      "gloss": {
+       "en": "The Peace Memorial Museum is often crowded, so allow plenty of time for your visit.",
+       "de": "Das Friedensgedächtnismuseum ist oft voll, plane also genug Zeit ein.",
+       "zh": "和平纪念资料馆经常人很多，建议留出充足的时间参观。"
+      }
+     },
+     {
+      "text": "宮島へは、JRで宮島口まで行き、フェリーに乗り換えます。",
+      "gloss": {
+       "en": "To reach Miyajima, take a JR train to Miyajimaguchi and change to the ferry.",
+       "de": "Nach Miyajima fährst du mit der JR bis Miyajimaguchi und steigst dort auf die Fähre um.",
+       "zh": "去宫岛的话，先乘JR到宫岛口，再换乘渡轮。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "ja.place.kokura-castle",
+   "city": {
+    "text": "北九州",
+    "gloss": {
+     "en": "Kitakyushu",
+     "de": "Kitakyūshū",
+     "zh": "北九州"
+    }
+   },
+   "name": {
+    "text": "小倉城",
+    "gloss": {
+     "en": "Kokura Castle",
+     "de": "Burg Kokura",
+     "zh": "小仓城"
+    }
+   },
+   "station": {
+    "text": "小倉駅",
+    "gloss": {
+     "en": "Kokura Station",
+     "de": "Bahnhof Kokura",
+     "zh": "小仓站"
+    }
+   },
+   "themeIds": [
+    "ja.theme.kokura-strait"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "wwwwwwww",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "tttttttt"
+    ],
+    "parts": [
+     { "kind": "house", "x": 2.4, "y": 0.3, "w": 2.6, "d": 2.4, "h": 58, "roof": "gable", "rh": 16, "rows": 4, "cols": 3 },
+     { "kind": "house", "x": 0.3, "y": 0.8, "w": 1.6, "d": 1.6, "h": 22, "roof": "gable", "cols": 2, "wall": "wood" },
+     { "kind": "tree", "x": 5.6, "y": 0.8 },
+     { "kind": "tree", "x": 6.8, "y": 1.2, "shape": "tall" },
+     { "kind": "tree", "x": 0.6, "y": 2.6, "tone": "leaf2" },
+     { "kind": "bridge", "x": 3.2, "y": 2.8, "len": 1.6, "axis": "y" },
+     { "kind": "gate", "x": 3.3, "y": 4.3, "span": 1.2 },
+     { "kind": "lantern", "x": 1, "y": 5.3, "style": "paper" },
+     { "kind": "lantern", "x": 6.4, "y": 5.3, "style": "paper" },
+     { "kind": "stall", "x": 5.2, "y": 5.6, "goods": true },
+     { "kind": "sign", "x": 2.2, "y": 5.4 },
+     { "kind": "train", "x": 0.6, "y": 7.2, "cars": 3, "axis": "x" },
+     { "kind": "person", "x": 4, "y": 5, "role": "guide", "scale": 1.25 },
+     { "kind": "person", "x": 1.8, "y": 4.6, "role": "other" },
+     { "kind": "person", "x": 6.8, "y": 6.2, "role": "other" }
+    ],
+    "far": { "kind": "coast", "profile": [ 0.55, 0.65, 0.5, 0.4, 0.45, 0.6, 0.7, 0.55, 0.45, 0.5 ] }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 72,
+   "realLife": {
+    "tips": [
+     {
+      "text": "小倉駅から小倉城までは歩いて行ける距離で、途中には昔ながらのアーケード商店街もある。",
+      "gloss": {
+       "en": "Kokura Castle is within walking distance of Kokura Station, with an old-style covered shopping street on the way.",
+       "de": "Die Burg Kokura ist vom Bahnhof Kokura zu Fuß erreichbar; unterwegs liegt eine überdachte Einkaufsstraße alten Stils.",
+       "zh": "从小仓站步行就能到小仓城，途中还有一条老式的拱廊商店街。"
+      }
+     },
+     {
+      "text": "関門海峡を見たいなら、小倉駅から在来線で門司港駅まで行くといい。",
+      "gloss": {
+       "en": "To see the Kanmon Strait, take a local JR line from Kokura Station to Mojikō Station.",
+       "de": "Wer die Kanmon-Meerenge sehen will, fährt vom Bahnhof Kokura mit einer Regionallinie bis zum Bahnhof Mojikō.",
+       "zh": "想看关门海峡的话，可以从小仓站乘普通线路到门司港站。"
+      }
+     },
+     {
+      "text": "小倉駅では、新幹線と在来線のほか、駅ビルから出るモノレールにも乗り換えられる。",
+      "gloss": {
+       "en": "At Kokura Station you can change between the bullet train, local lines and the monorail that leaves from the station building.",
+       "de": "Am Bahnhof Kokura kann man zwischen Shinkansen, Regionalzügen und der Einschienenbahn umsteigen, die im Bahnhofsgebäude abfährt.",
+       "zh": "在小仓站，除了新干线和普通线路，还可以换乘从车站大楼发车的单轨电车。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "ja.place.fukuoka-nakasu",
+   "city": {
+    "text": "福岡",
+    "gloss": {
+     "en": "Fukuoka",
+     "de": "Fukuoka",
+     "zh": "福冈"
+    }
+   },
+   "name": {
+    "text": "中洲の屋台",
+    "gloss": {
+     "en": "Nakasu riverside food stalls",
+     "de": "Garküchen am Fluss in Nakasu",
+     "zh": "中洲的屋台"
+    }
+   },
+   "station": {
+    "text": "博多駅",
+    "gloss": {
+     "en": "Hakata Station",
+     "de": "Bahnhof Hakata",
+     "zh": "博多站"
+    }
+   },
+   "themeIds": [
+    "ja.theme.fukuoka-yatai"
+   ],
+   "scene": {
+    "ground": [
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "wwwwwwww",
+     "pppppppp",
+     "tttttttt"
+    ],
+    "parts": [
+     { "kind": "house", "x": 0.3, "y": 0.3, "w": 2.2, "d": 2, "h": 52, "roof": "flat", "rows": 3, "cols": 3, "top": 18 },
+     { "kind": "house", "x": 2.9, "y": 0.6, "w": 2, "d": 1.8, "h": 40, "roof": "flat", "rows": 3, "cols": 2, "wall": "wall2" },
+     { "kind": "shop", "x": 5.3, "y": 0.5, "w": 2.4, "d": 2, "h": 30, "roof": "flat", "cols": 3, "front": "awning" },
+     { "kind": "stall", "x": 0.8, "y": 3.6, "goods": true },
+     { "kind": "stall", "x": 2.4, "y": 3.6, "goods": true },
+     { "kind": "stall", "x": 4.4, "y": 3.6, "goods": true },
+     { "kind": "stall", "x": 6.2, "y": 3.6 },
+     { "kind": "table", "x": 1.4, "y": 4.6 },
+     { "kind": "table", "x": 5.2, "y": 4.6 },
+     { "kind": "lantern", "x": 0.4, "y": 4.4, "style": "paper" },
+     { "kind": "lantern", "x": 3.6, "y": 4.4, "style": "paper" },
+     { "kind": "lantern", "x": 7.4, "y": 4.4, "style": "paper" },
+     { "kind": "bridge", "x": 2.4, "y": 5, "len": 1.4, "axis": "y" },
+     { "kind": "train", "x": 0.6, "y": 7.2, "cars": 3, "axis": "x" },
+     { "kind": "person", "x": 3.6, "y": 4.8, "role": "guide", "scale": 1.25 },
+     { "kind": "person", "x": 1.8, "y": 4.2, "role": "other" },
+     { "kind": "person", "x": 6.6, "y": 6.4, "role": "other" }
+    ],
+    "far": { "kind": "skyline", "profile": [ 0.55, 0.8, 0.6, 0.7, 0.9, 0.65, 0.75, 0.5, 0.7, 0.6 ] }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 81,
+   "realLife": {
+    "tips": [
+     {
+      "text": "博多駅から地下鉄空港線で二駅の中洲川端駅で降りれば、屋台の並ぶ川沿いまでは歩いてすぐだ。",
+      "gloss": {
+       "en": "Take the subway Airport Line two stops from Hakata to Nakasu-Kawabata; the riverside stalls are a short walk away.",
+       "de": "Mit der U-Bahn-Flughafenlinie zwei Stationen von Hakata bis Nakasu-Kawabata; von dort sind es nur ein paar Schritte zu den Garküchen am Fluss.",
+       "zh": "从博多站乘地铁机场线坐两站到中洲川端站，走几步就到屋台林立的河边。"
+      }
+     },
+     {
+      "text": "屋台は日が暮れてから店を開けるのが一般的で、雨や強風の日には休むことも珍しくない。",
+      "gloss": {
+       "en": "Stalls usually open after dark, and it is not unusual for them to close on rainy or windy days.",
+       "de": "Die Garküchen öffnen meist erst nach Einbruch der Dunkelheit, und bei Regen oder starkem Wind bleiben sie oft zu.",
+       "zh": "屋台一般在天黑后才开张，遇到下雨或大风天休息也不稀奇。"
+      }
+     },
+     {
+      "text": "屋台は席が限られているので、食べ終えたら長居せず、次の客に席を譲るのが粋とされる。",
+      "gloss": {
+       "en": "Stalls have few seats, so the stylish thing is not to linger once you have eaten, and to give your seat to the next guest.",
+       "de": "Garküchen haben nur wenige Plätze; es gilt als stilvoll, nach dem Essen nicht lange zu bleiben und den Platz dem nächsten Gast zu überlassen.",
+       "zh": "屋台座位有限，吃完不久坐、把位子让给下一位客人，被认为是一种讲究。"
+      }
+     },
+     {
+      "text": "福岡空港は博多駅から地下鉄でわずか二駅と、街の中心に非常に近い空港として知られる。",
+      "gloss": {
+       "en": "Fukuoka Airport is only two subway stops from Hakata Station — famously close to the city centre.",
+       "de": "Der Flughafen Fukuoka liegt nur zwei U-Bahn-Stationen vom Bahnhof Hakata entfernt – bekannt für seine Nähe zur Innenstadt.",
+       "zh": "福冈机场离博多站只有两站地铁，以离市中心非常近而闻名。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  }
+ ]
 }
