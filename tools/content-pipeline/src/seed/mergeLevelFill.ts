@@ -17,7 +17,10 @@ const cues = read<{ items: Record<string, unknown> }>(cuesFile);
 let addedCues = 0;
 for (const f of files(/^cues-batch-\d+\.json$/))
   for (const [id, c] of Object.entries(read<Record<string, unknown>>(resolve(dir, f))))
-    if (!(id in cues.items)) (cues.items[id] = c), addedCues++;
+    if (!(id in cues.items)) {
+      cues.items[id] = c;
+      addedCues++;
+    }
 writeFileSync(cuesFile, JSON.stringify(cues, null, 1) + '\n');
 
 let addedSame = 0;
@@ -28,7 +31,10 @@ if (sameFiles.length && existsSync(rulesFile)) {
   rules.same ??= {};
   for (const f of sameFiles)
     for (const [id, groups] of Object.entries(read<Record<string, string[][]>>(resolve(dir, f))))
-      if (!(id in rules.same) && groups.length) (rules.same[id] = groups), addedSame++;
+      if (!(id in rules.same) && groups.length) {
+        rules.same[id] = groups;
+        addedSame++;
+      }
   writeFileSync(rulesFile, JSON.stringify(rules, null, 1) + '\n');
 }
 console.log(`${pack}: +${addedCues} cues, +${addedSame} accept groups`);

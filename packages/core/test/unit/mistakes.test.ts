@@ -30,8 +30,8 @@ describe('deriveMistakes', () => {
     expect(b.open).toEqual([]);
     expect(b.fixed[0]!.fixedAt).toBe(T0 + H);
   });
-  it('only an answer right on its own fixes: hints, word pieces, "I was right", another facet and quiz answers do not', () => {
-    const later = [right('a', T0 + H, 'a2', { hintsUsed: 1 }), right('a', T0 + H, 'a3', { taskFormat: 'pieces' }), right('a', T0 + H, 'a4', { overridden: true }), right('a', T0 + H, 'a5', { facet: 'R' }), right('a', T0 + H, 'a6', { kind: 'quiz' })];
+  it('only an answer right on its own fixes: hints, word pieces, "I was right", another facet, quiz answers and pretest guesses do not', () => {
+    const later = [right('a', T0 + H, 'a2', { hintsUsed: 1 }), right('a', T0 + H, 'a3', { taskFormat: 'pieces' }), right('a', T0 + H, 'a4', { overridden: true }), right('a', T0 + H, 'a5', { facet: 'R' }), right('a', T0 + H, 'a6', { kind: 'quiz' }), right('a', T0 + H, 'a7', { kind: 'pretest' })];
     expect(deriveMistakes([miss('a', T0, 'a1'), ...later], now)[0]!.status).toBe('open');
   });
   it('voided misses ("I was right"), pretest guesses, probes, challenges and quiz misses are not mistakes', () => {

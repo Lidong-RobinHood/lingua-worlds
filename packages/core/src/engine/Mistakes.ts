@@ -37,7 +37,7 @@ export interface MistakeGroup {
 
 const byTime = (a: ReviewEvent, b: ReviewEvent) => a.ts - b.ts || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 const fixes = (m: ReviewEvent, f: ReviewEvent) =>
-  f.unitId === m.unitId && f.facet === m.facet && f.correct === true && !f.overridden && !f.hintsUsed && f.taskFormat !== 'pieces' && f.contextId !== m.contextId;
+  MISS_KINDS.has(f.kind) && f.unitId === m.unitId && f.facet === m.facet && f.correct === true && !f.overridden && !f.hintsUsed && f.taskFormat !== 'pieces' && f.contextId !== m.contextId;
 
 /** Misses of the last `windowDays` per unit, newest group and newest miss first; same answer in the same context once. */
 export function deriveMistakes(events: readonly ReviewEvent[], now: number, windowDays = ERROR_FOCUS_WINDOW_DAYS): MistakeGroup[] {
