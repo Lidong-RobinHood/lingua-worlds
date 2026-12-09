@@ -190,6 +190,7 @@ test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; 
 });
 
 test('E17: sound off → 2 min transit-screen starts with TL text (text-fallback); a second session the same day has an opener ≤ 5 s', async ({ page }) => {
+  test.setTimeout(120_000); // several full sessions in one test (like the other multi-session specs)
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
   await pickPlace(page, 'transit', 'Sound off');
   await startSession(page, 2);
@@ -211,6 +212,7 @@ test('E17: sound off → 2 min transit-screen starts with TL text (text-fallback
 });
 
 test('E20: ja + fr seed only, sound on and off, 2/5 min → complete floor reports; every floor screen shows "Written by AI · not yet checked"', async ({ page }) => {
+  test.setTimeout(120_000); // several full sessions in one test (like the other multi-session specs)
   await onboard(page, OWNER);
   const combos = [['ja', '2 min', 'off'], ['fr', '2 min', 'on'], ['fr', '5 min', 'off']] as const;
   for (const [lang, minutes, sound] of combos) {
