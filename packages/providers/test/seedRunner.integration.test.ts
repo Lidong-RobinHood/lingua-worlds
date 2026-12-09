@@ -156,11 +156,14 @@ describe('SeedRunner on the ES fixture', () => {
     }
     t += 10_000;
     const pre = await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: g.pretest!.expected[0]!, confidence: 'sure', rtMs: 5000 });
-    expect(pre).toEqual({ correct: true, collapse: true });
+    expect(pre).toMatchObject({ correct: true, collapse: true, check: { correct: true }, expected: g.pretest!.expected });
     t += 1000;
     await r.notice({ step: g, pack, notice: g.notice![0]!, hit: true, profileId: 'p1', sessionId: 's7', rtMs: 3000 });
     t += 1000;
-    await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: null, rtMs: 1000 });
+    // learner check 9 Dec 2026: the verdict line needs the right answer even after "I don't know"
+    const dunno = await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: null, rtMs: 1000 });
+    expect(dunno).toMatchObject({ correct: false, expected: g.pretest!.expected });
+    expect(dunno.check).toBeUndefined();
     const repo = await repos.lang(LANG);
     const ev = await repo.listEvents('p1');
     expect(ev.map((e) => [e.kind, e.facet, e.evidenceWeight])).toEqual([['pretest', 'W', 0.3], ['exposure', 'R', 0.15], ['pretest', 'W', 0.3]]);
@@ -169,7 +172,7 @@ describe('SeedRunner on the ES fixture', () => {
     // evidence-only (weight 0.3, no card) and never collapses the explanation
     t += 1000;
     const hinted = await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: g.pretest!.expected[0]!, confidence: 'sure', rtMs: 4000, hintsUsed: 1 });
-    expect(hinted).toEqual({ correct: true, collapse: false });
+    expect(hinted).toMatchObject({ correct: true, collapse: false });
     const last = (await repo.listEvents('p1')).at(-1)!;
     expect([last.kind, last.hintsUsed, last.evidenceWeight, last.masteryEligible]).toEqual(['pretest', 1, 0.3, false]);
     expect(await repo.listCards('p1')).toEqual([]);

@@ -883,18 +883,21 @@ export class SeedRunner {
   }
 
   /** §26.1 step 1: logs the guess (`response` null = "I don't know"); FSRS untouched, no card created. */
-  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode; /** ADR-0059 help ladder: the pattern hint was shown */ hintsUsed?: number; format?: 'typed' | 'pieces' }): Promise<{ correct: boolean; collapse: boolean }> {
+  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode; /** ADR-0059 help ladder: the pattern hint was shown */ hintsUsed?: number; format?: 'typed' | 'pieces' }): Promise<{ correct: boolean; collapse: boolean; check?: CheckResult; expected: string[] }> {
     const task = args.step.pretest;
     if (!task) throw new Error('step has no pretest');
     const pieces = args.format === 'pieces' && !!args.step.pretestPieces;
     await this.loadCues(args.pack);
-    const correct = args.response !== null && this.check(task, args.pack, args.response, pieces ? 'lenient' : args.mode).correct;
+    // learner check 9 Dec 2026: the guess gets a verdict line, so the check result goes back to the card
+    const check = args.response !== null ? this.check(task, args.pack, args.response, pieces ? 'lenient' : args.mode) : undefined;
+    const correct = !!check?.correct;
     const confidence = args.response !== null ? args.confidence : undefined;
     const repo = await this.repos.lang(args.pack.manifest.lang);
     const ev = evidenceOnlyEvent({ kind: 'pretest', clock: this.clock, rng: this.rng, profileId: args.profileId, lang: args.pack.manifest.lang, deviceId: await this.deviceId(), sessionId: args.sessionId, unitId: task.unitId, facet: task.facet, contextId: task.contextId, taskType: task.taskType, correct, ...(confidence ? { confidence } : {}), response: args.response ?? '', rtMs: args.rtMs, ...(args.hintsUsed ? { hintsUsed: args.hintsUsed } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
     await repo.recordReview(ev, []);
     // a guess helped by the pattern or built from pieces never collapses the explanation
-    return { correct, collapse: !args.hintsUsed && !pieces && explanationCollapsed({ correct, ...(confidence ? { confidence } : {}) }) };
+    const expected = equivalentAnswers(task.expected, this.cueCache.get(args.pack)?.items[task.unitId] ?? undefined);
+    return { correct, collapse: !args.hintsUsed && !pieces && explanationCollapsed({ correct, ...(confidence ? { confidence } : {}) }), ...(check ? { check } : {}), expected };
   }
 
   /** §26.1 step 3: a span tap is exposure on R (not recall evidence; any span may be tapped). */

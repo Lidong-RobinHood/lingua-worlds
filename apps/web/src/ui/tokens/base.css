@@ -124,6 +124,11 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .seg { background: none; border: 0; border-bottom: 1px dashed var(--c-line); padding: 0 1px; margin: 0; font: inherit; color: inherit; cursor: pointer; min-height: 32px; }
 .seg:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 1px; }
 .seg[aria-pressed='true'] { border-bottom: 2px solid var(--c-primary); }
+/* learner check 9 Dec 2026: a highlighted tap word keeps the highlight (`.seg { background: none }` came later and won) */
+.seg.mark { background: var(--c-accent); color: var(--c-on-accent); border-radius: var(--r-sm); }
+/* the answered sentence repeated in the feedback panel, and a hook's own example kept smaller than it */
+.fb-sentence .tl { font-size: var(--t-lg); line-height: 1.6; margin: 0; }
+.fb-panel .hook-notes .tl { font-size: var(--t-md); }
 /* tap targets ≥ 44 px (UI_SPEC §7, PRODUCT_REVIEW §7): reader words keep their width but get the height; per-character
    "tap the part" segments get a 44 × 44 box; the reader's per-sentence ▶ is a 44 px circle. Sizes only, no layout logic. */
 .reader-text .seg { display: inline-block; min-height: 44px; line-height: 44px; vertical-align: baseline; }

@@ -67,7 +67,7 @@ test('E4 (ja): Enter during IME composition does not submit', async ({ page }) =
   await expect(page.getByRole('group', { name: 'Accented letters' })).toHaveCount(0); // ja has no accent bar
 });
 
-test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Casi" + counted as right + ACC tag', async ({ page }) => {
+test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Right — mind the accents" + counted as right + ACC tag', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await startSession(page, 5);
   test.setTimeout(240_000);
@@ -123,8 +123,8 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Cas
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
       if (folded !== answer) {
-        await expect(page.getByText('Casi · Not quite', { exact: true })).toBeVisible();
-        await expect(page.getByTestId('partial')).toHaveText('Counted as right. Mind the accents.');
+        await expect(page.getByTestId('feedback').getByText('Right — mind the accents', { exact: true })).toBeVisible();
+        await expect(page.getByTestId('partial')).toHaveText(`You wrote “${folded}” — it is written “${answer}”.`);
         await axe(page);
         sawPartial = true;
       }
