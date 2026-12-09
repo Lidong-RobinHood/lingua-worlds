@@ -17,10 +17,12 @@ import { useServices } from '../../state/services';
 import { GOAL_CHOICES } from '../../state/goal';
 import { RestoreBackup } from '../settings/RestoreBackup';
 import { LevelCoverageNote } from './LevelNote';
+import { AiHelpers } from '../ai/AiHelpers';
 
 const PRE = ['welcome', 'learn', 'level'] as const;
 // ADR-0059: no separate "Explanations in" step — the app language (asked once, step 'ui') is the one help language
-const POST = ['goal', 'languages', 'storage', 'ui', 'done'] as const;
+// ADR-0066: an optional AI step (on-device status, "Get a free AI key") before the end; Continue skips it
+const POST = ['goal', 'languages', 'storage', 'ui', 'ai', 'done'] as const;
 type Step = (typeof PRE)[number] | (typeof POST)[number];
 const LEVELS: KnownLevel[] = ['native', 'C2', 'C1', 'B2', 'B1', 'A2', 'A1'];
 const BEGINNER = '__beginner';
@@ -386,6 +388,14 @@ function PostSteps({ cur, next, back, setUiLang }: { cur: (typeof POST)[number];
             </button>
           ))}
         </div>
+      </Page>
+    );
+
+  if (cur === 'ai')
+    return (
+      <Page step="ai" back={back} title={t('onb.ai.title')} cta={cta(() => void done())}>
+        <p className="muted">{t('onb.ai.body')}</p>
+        <AiHelpers />
       </Page>
     );
 

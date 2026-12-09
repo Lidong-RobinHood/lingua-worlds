@@ -5,6 +5,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { onboard, tab, trackForeignRequests } from './helpers';
+import { hideBuiltInAi } from './aiHelpers';
 
 const LANG = 'es';
 
@@ -24,6 +25,7 @@ async function axeBoth(page: Page, where: string) {
 
 test('Library corner (ES): article reader, media card, Open only on tap, fetch without a key; axe light and dark', async ({ page }) => {
   test.setTimeout(120_000);
+  await hideBuiltInAi(page); // ADR-0066: the "no AI at all" device
   // record window.open instead of opening a real page (test-only)
   await page.addInitScript(() => {
     const w = window as unknown as { __opened: string[][] };
