@@ -25,3 +25,10 @@
 .j-step-n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--j-frame); font-weight: 800; }
 [data-state='mastered'] > .j-step-n { background: var(--j-frame); color: var(--c-bg); }
 .j-chapter .j-label { flex: 1; margin-left: var(--s-2); }
+/* cities not written yet (owner decision 9 Dec 2026): the picture fades from the first one on; dashed, muted, no button */
+.j-map[data-fade] .iso { mask-image: linear-gradient(90deg, #000 var(--fade), #0006 calc(var(--fade) + 8%)); }
+.j-pin[data-state='unwritten'] { border-style: dashed; color: var(--c-text-muted); font-weight: 500; }
+.jt-stop[data-state='unwritten']::before { border-style: dashed; }
+.jt-stop[data-state='unwritten'] b { color: var(--c-text-muted); }
+.jt-stop[data-state='unwritten'] { padding-block: var(--s-1); }
+.jt-line .iso { max-height: 22dvh; }

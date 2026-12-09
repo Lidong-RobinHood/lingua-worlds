@@ -56,6 +56,8 @@ export const journeyEn = {
   'journey.trip.today': 'Today’s trip',
   'journey.trip.visited': 'Visited',
   'journey.trip.open': 'Open — go any time',
+  'journey.trip.unwritten': 'Not written yet',
+  'journey.trip.elsewhere': 'A separate line, not joined to this one.',
   'journey.trip.course': 'Along the line',
   'journey.trip.courseHelp': 'Your course in order. Every step is open; practice is always mixed.',
   'journey.trip.next': 'Next',

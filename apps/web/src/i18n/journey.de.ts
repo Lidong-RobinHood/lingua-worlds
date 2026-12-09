@@ -56,6 +56,8 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.trip.today': 'Heutige Fahrt',
   'journey.trip.visited': 'Besucht',
   'journey.trip.open': 'Offen – jederzeit',
+  'journey.trip.unwritten': 'Noch nicht geschrieben',
+  'journey.trip.elsewhere': 'Eine eigene Strecke, nicht mit dieser verbunden.',
   'journey.trip.course': 'Entlang der Strecke',
   'journey.trip.courseHelp': 'Dein Kurs der Reihe nach. Jeder Schritt ist offen; geübt wird immer gemischt.',
   'journey.trip.next': 'Als Nächstes',

@@ -56,6 +56,8 @@ export const journeyZh: Record<JourneyKey, string> = {
   'journey.trip.today': '今天的行程',
   'journey.trip.visited': '到过',
   'journey.trip.open': '开放——随时可去',
+  'journey.trip.unwritten': '尚未写好',
+  'journey.trip.elsewhere': '一条独立的线路，与这条线路不相连。',
   'journey.trip.course': '沿线',
   'journey.trip.courseHelp': '按顺序排列的课程。每一步都开放；练习总是混合进行。',
   'journey.trip.next': '下一步',
