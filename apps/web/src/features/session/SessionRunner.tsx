@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs } from '@lw/core';
+import { hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs } from '@lw/core';
 import type { CheckResult, PackTaskCues, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell, type LessonFrame } from './Lesson';
@@ -30,6 +30,7 @@ import { RESUME_KEY, resumeFor, resumePoint, type ResumePoint } from './resume';
 import { SayIt } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
 import { useJourney } from '../journey/context';
+import { levelGated, placeLevelOf } from '../journey/usePlaceLevel';
 import { WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
 
@@ -122,8 +123,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   useEffect(() => {
     if (!needPlace || !profileId0) return;
     let live = true;
-    void s.journey.stamps(profileId0, lang).then((x) => {
-      const today = todayPlace(jny.journey?.places ?? [], x.stamps, s.clock.localDayKey(s.clock.now()));
+    // level + visits (owner 9 Dec 2026): today's place is always an open one
+    const level = levelGated(jny.journey) ? placeLevelOf(s, profileId0, lang).catch(() => undefined) : Promise.resolve(undefined);
+    void Promise.all([s.journey.stamps(profileId0, lang), level]).then(([x, lv]) => {
+      const today = todayPlace(openPlaces(jny.journey?.places ?? [], lv, x.stamps), x.stamps, s.clock.localDayKey(s.clock.now()));
       if (!live || !today) return;
       const rest = Object.entries(query).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
       nav.go(`/session/${id}?${rest}&place=${encodeURIComponent(today.place.id)}`, { replace: true });

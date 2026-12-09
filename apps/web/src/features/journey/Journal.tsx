@@ -6,7 +6,7 @@
 // mixed session (ALGORITHMS §9); a short day simply has fewer steps. No points, no streaks, nothing "missed" (golden
 // rule 11). A pack without journey data gets the same screen without a place (plain ticket, no window, no pages).
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { EPISODE_MINUTES, deepBudgetOf, helpLangs, parseExplain, plotProgress, todayPlace } from '@lw/core';
+import { EPISODE_MINUTES, deepBudgetOf, helpLangs, openPlaces, parseExplain, plotProgress, todayPlace } from '@lw/core';
 import type { JournalPage, JourneyText, PassportPlace, StampRow } from '@lw/core';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
 import { planSession, ticketOf } from '../session/planSession';
@@ -28,6 +28,7 @@ import { ChapterCard } from './ChapterCard';
 import { GuideCard } from './GuideCard';
 import { lineLabelKey } from './lineLabel';
 import { nextReady } from './restLine';
+import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
 
 // below the first screen: loaded after the first paint
@@ -84,6 +85,8 @@ function JournalHome() {
   const touched = useRef(false);
   // ADR-0062 §4: the first-day tour begins here (first day only, nothing stamped yet)
   const tour = useTour('journal', journey ? { stamps: book?.stamps.length } : undefined);
+  // owner decision 9 Dec 2026 (level + visits): which places are open comes from the learner's level estimate
+  const lvl = usePlaceLevel(lang);
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
   const tl = entry?.pack.manifest.bcp47 ?? '';
   const audio = AUDIO_CONTEXTS.includes(prefs.context);
@@ -130,9 +133,10 @@ function JournalHome() {
   const readerLangs = helpLangs(profile);
   const g = (x: JourneyText) => glossOf(x, readerLangs);
   const dayKey = s.clock.localDayKey(s.clock.now());
-  const today = journey ? todayPlace(journey.places, book?.stamps ?? [], dayKey) : undefined;
-  // ADR-0062: the story so far, from the stamps (shown once they are read, so a returning learner never sees chapter 1 flash)
-  const story = journey && plot && book ? plotProgress(plot, journey.places, book.stamps, dayKey) : undefined;
+  // today's trip is always an open place (while a gated level loads: only the places open at the start)
+  const today = journey ? todayPlace(openPlaces(journey.places, lvl.ready ? lvl.level : 0, book?.stamps ?? []), book?.stamps ?? [], dayKey) : undefined;
+  // ADR-0062: the story so far, from the stamps and the level (shown once both are read, so a returning learner never sees chapter 1 flash)
+  const story = journey && plot && book && lvl.ready ? plotProgress(plot, journey.places, book.stamps, dayKey, lvl.level) : undefined;
   const place = today?.place;
   const fromPlace = journey?.places.find((p) => p.id === today?.fromPlaceId && p.id !== place?.id);
   const from = fromPlace ? { city: fromPlace.city, station: fromPlace.station } : journey?.rail.origin;
@@ -209,7 +213,7 @@ function JournalHome() {
         </div>
       </div>
       <div className="j-journal" {...(story ? { 'data-story': '' } : {})}>
-        {story && <ChapterCard progress={story} todayPlaceId={place?.id} onRead={() => setSheet('story')} onGo={visitPlace} />}
+        {story && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} onRead={() => setSheet('story')} onGo={visitPlace} />}
         <header className="j-head">
           <div className="j-kicker">
             <p className="j-label">
@@ -452,7 +456,7 @@ function JournalHome() {
       )}
       {sheet === 'story' && story && (
         <Suspense fallback={null}>
-          <PlotSheet lang={lang} progress={story} onClose={() => setSheet(undefined)} />
+          <PlotSheet lang={lang} progress={story} levelLabel={lvl.label} onClose={() => setSheet(undefined)} />
         </Suspense>
       )}
       {sheet === 'goal' && goal && (

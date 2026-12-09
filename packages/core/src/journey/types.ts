@@ -100,6 +100,12 @@ export interface PackPlace {
    *  target-language tips for visiting the real place, and the day they were checked (sources: the pack's PROVENANCE,
    *  never in the app — no links, no outbound calls). */
   realLife?: PlaceRealLife;
+  /** Owner decision 9 Dec 2026 ("level + visits", ADR-0062 §5): the learner level (0–100, the curriculum difficulty
+   *  scale) at which this stop opens; missing = 0. The first place is always open; its chapter closes by visits. */
+  opensAt?: number;
+  /** Owner decision 9 Dec 2026 (every city a real place): the place lies on the separate line `upcoming.lines[line]`
+   *  (the second journal) instead of the main line. Missing = the main line. */
+  line?: number;
 }
 
 export interface PlaceRealLife {
@@ -144,10 +150,11 @@ export interface UpcomingStop {
 }
 
 export interface PackUpcoming {
-  /** After the pack's places, in order along the same line. */
+  /** After the pack's main-line places, in order along the same line (may be empty once every city is a place). */
   stops: UpcomingStop[];
-  /** Separate lines elsewhere (never drawn as connected to the main line): a start and its stops. */
-  lines?: { line: JourneyText; origin: UpcomingStop; stops: UpcomingStop[] }[];
+  /** Separate lines elsewhere (never drawn as connected to the main line): the line's name, then its cities that are
+   *  still coming (an optional start and its stops) after the line's real places (places with `line` = its index). */
+  lines?: { line: JourneyText; origin?: UpcomingStop; stops: UpcomingStop[] }[];
 }
 
 // ---------- the learner's records (lang DB v3) ----------

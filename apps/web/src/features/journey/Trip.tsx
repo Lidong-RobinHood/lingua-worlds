@@ -1,6 +1,7 @@
 // ADR-0056 §6 phase 4 — the Trip tab (UI_SPEC §3.18): the trip map of places replaces the Path map. One rail line
 // from the departure station through the pack's places, drawn with the isometric kit; below it the same stops as
-// buttons (today's trip · visited · open — nothing is locked; a place opens the place screen), then the pack's announced
+// buttons (today's trip · visited · open — nothing is locked; a place opens the place screen; a place whose level the
+// learner has not reached yet shows calmly as "Opens at <level>", not a button — level + visits, owner 9 Dec 2026), then the pack's announced
 // cities faded as "Not written yet" (never buttons; a separate line on its own map, owner decision 9 Dec 2026), ONE "Continue", the
 // station bookshop into the Library, and "Along the line": the course in order, in steps and chapters with honest
 // states from the mastery fold (ALGORITHMS §8) — a step opens its units, a mixed session and "Test me out of this".
@@ -9,7 +10,7 @@
 import './trip.css';
 import { Suspense, lazy, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { helpLangs, introOf, plotProgress, tripStops } from '@lw/core';
-import type { ChapterProgress, ContentUnitRow, JourneyText, StampRow, TripStop, UnitMasteryState, UpcomingStop } from '@lw/core';
+import type { ChapterProgress, ContentUnitRow, JourneyText, PackPlace, StampRow, TripStop, UnitMasteryState, UpcomingStop } from '@lw/core';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -23,6 +24,7 @@ import { glossOf } from '../../ui/components/journey/vars';
 import type { MessageKey } from '../../i18n';
 import { useJourney } from './context';
 import { stopCity } from './plotText';
+import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
 
 // ADR-0062 §4: the last tip of the first-day tour, its own chunk
@@ -64,6 +66,7 @@ export default function Trip() {
   const [home, setHome] = useState<{ minutes?: number; context?: string; sound?: string } | null>();
   const [open, setOpen] = useState<Step | undefined>();
   const data = journeyLang === lang ? journey : undefined;
+  const lvl = usePlaceLevel(lang);
 
   useEffect(() => {
     if (!profile || !lang) return;
@@ -86,14 +89,20 @@ export default function Trip() {
     return out;
   }, [units]);
 
-  const stops = useMemo(() => (data && stamps ? tripStops(data.places, stamps, s.clock.localDayKey(s.clock.now()), data.upcoming?.stops) : []), [data, stamps, s]);
-  // a separate line (another region): its own stops, all not written yet, never joined to the main line
+  // every place with its state (today's place among all open places), then the main line's cities still coming
+  const all = useMemo(() => (data && stamps && lvl.ready ? tripStops(data.places, stamps, s.clock.localDayKey(s.clock.now()), data.upcoming?.stops, lvl.level) : []), [data, stamps, s, lvl.ready, lvl.level]);
+  // the main line: places without a separate line (owner decision 9 Dec 2026: every city can be a real place)
+  const stops = useMemo(() => all.filter((x) => x.state === 'unwritten' || x.place.line === undefined), [all]);
   // ADR-0062 §3: which chapter the story is in and what closes it (visits here); upcoming cities stay "coming"
-  const story = useMemo(() => (data && plot && stamps ? plotProgress(plot, data.places, stamps, s.clock.localDayKey(s.clock.now())) : undefined), [data, plot, stamps, s]);
-  const lines = useMemo(() => (data?.upcoming?.lines ?? []).map((x) => ({ line: x.line, stops: tripStops([], [], '', [x.origin, ...x.stops]) })), [data]);
+  const story = useMemo(() => (data && plot && stamps && lvl.ready ? plotProgress(plot, data.places, stamps, s.clock.localDayKey(s.clock.now()), lvl.level) : undefined), [data, plot, stamps, s, lvl.ready, lvl.level]);
+  // a separate line (another region), never joined to the main line: its real places, then its cities still coming
+  const lines = useMemo(
+    () => (data?.upcoming?.lines ?? []).map((x, k) => ({ line: x.line, stops: [...all.filter((y) => y.state !== 'unwritten' && y.place.line === k), ...tripStops<PackPlace, UpcomingStop>([], [], '', [...(x.origin ? [x.origin] : []), ...x.stops])] })),
+    [data, all],
+  );
 
   if (!profile) return null;
-  if (!ready || (lang && (!units || (data && !stamps)))) return <Skeleton label={t('common.loading')} lines={4} />;
+  if (!ready || (lang && (!units || (data && (!stamps || !lvl.ready))))) return <Skeleton label={t('common.loading')} lines={4} />;
   const g = (x: JourneyText) => glossOf(x, helpLangs(profile));
   const tl = entry?.pack.manifest.bcp47 ?? '';
   const l = encodeURIComponent(lang ?? '');
@@ -106,9 +115,9 @@ export default function Trip() {
   const chapters: Step[][] = [];
   for (let k = 0; k < steps.length; k += PER_CHAPTER) chapters.push(steps.slice(k, k + PER_CHAPTER));
   const line = data ? g(data.rail.line) : '';
-  const stateLabel = (x: { state: string }) => tj(`journey.trip.${x.state === 'unwritten' || x.state === 'today' || x.state === 'visited' ? x.state : 'open'}`);
+  const stateLabel = (x: { state: string; opensAt?: number }) => (x.state === 'opens' ? tj('journey.trip.opens', { level: lvl.label(x.opensAt ?? 0) }) : tj(`journey.trip.${x.state === 'unwritten' || x.state === 'today' || x.state === 'visited' ? x.state : 'open'}`));
   /** The map in the window frame: one line of stations, the train at `here`; from the first stop not written yet on, the picture fades. */
-  const mapBox = (name: string, pins: { city: JourneyText; state: string }[], here: number, testId?: string) => {
+  const mapBox = (name: string, pins: { city: JourneyText; state: string; opensAt?: number }[], here: number, testId?: string) => {
     const { scene, at } = tripScene(pins.length, here);
     const d = drawScene(scene);
     const pos = pinsIn(d, at);
@@ -129,13 +138,13 @@ export default function Trip() {
   const chapterTag = (c: ChapterProgress | undefined) =>
     c && (
       <span className="j-quiet" data-testid="trip-stop-chapter" data-state={c.state}>
-        {tj('journey.plot.trip.stop', { n: c.n })} · {c.state === 'coming' ? tj('journey.plot.state.coming') : c.state === 'done' ? tj('journey.plot.state.done') : tj('journey.plot.visits', { n: c.visits, need: c.need })}
+        {tj('journey.plot.trip.stop', { n: c.n })} · {c.state === 'coming' ? tj('journey.plot.state.coming') : c.state === 'opens' ? tj('journey.plot.state.opens', { level: lvl.label(c.opensAt ?? 0) }) : c.state === 'done' ? tj('journey.plot.state.done') : tj('journey.plot.visits', { n: c.visits, need: c.need })}
       </span>
     );
   const cityOf = (c: ChapterProgress | undefined) => (c && data ? g(stopCity(data, c.chapter.stop) ?? { text: '', gloss: {} }) : '');
   const cur = story?.chapters[story.at];
   const after = story?.chapters[story.at + 1];
-  const chapterLine = !story || !cur ? undefined : cur.state === 'coming' ? tj('journey.plot.trip.waiting', { next: cityOf(cur) }) : cur.state === 'done' ? undefined : after ? tj('journey.plot.trip.left', { left: cur.need - cur.visits, city: cityOf(cur), next: cityOf(after) }) : tj('journey.plot.trip.leftLast', { left: cur.need - cur.visits, city: cityOf(cur) });
+  const chapterLine = !story || !cur ? undefined : cur.state === 'coming' ? tj('journey.plot.trip.waiting', { next: cityOf(cur) }) : cur.state === 'opens' ? tj('journey.plot.trip.opens', { city: cityOf(cur), level: lvl.label(cur.opensAt ?? 0) }) : cur.state === 'done' ? undefined : after ? tj('journey.plot.trip.left', { left: cur.need - cur.visits, city: cityOf(cur), next: cityOf(after) }) : tj('journey.plot.trip.leftLast', { left: cur.need - cur.visits, city: cityOf(cur) });
   const upcoming = (x: TripStop<unknown, UpcomingStop>, list?: readonly ChapterProgress[]) =>
     x.state === 'unwritten' && (
       <li key={x.place.id} className="jt-stop" data-state="unwritten" data-testid="trip-upcoming" data-place={x.place.id}>
@@ -153,6 +162,40 @@ export default function Trip() {
       </li>
     );
 
+  /** One stop of a line: today's · visited · open (a button to the place), opens at a level (calm, no button), or a
+   *  city still coming. `list` = the journal whose chapters the line follows (the main one, or a second journal). */
+  const stopRow = (x: TripStop<PackPlace, UpcomingStop>, list?: readonly ChapterProgress[]) =>
+    x.state === 'unwritten' ? (
+      upcoming(x, list)
+    ) : x.state === 'opens' ? (
+      // level + visits: shown with the level it opens at — calm, not a button, nothing counted
+      <li key={x.place.id} className="jt-stop" data-state="opens" data-testid="trip-opens" data-place={x.place.id}>
+        <span className="jt-name">
+          <b>{g(x.place.city)}</b>
+          <span className="j-tl j-quiet" lang={tl}>
+            {x.place.city.text} · {x.place.name.text}
+          </span>
+          {chapterTag(chapterOf(x.place.id, list))}
+        </span>
+        <span className="j-label">{stateLabel(x)}</span>
+      </li>
+    ) : (
+      <li key={x.place.id} className="jt-stop" data-state={x.state}>
+        <button type="button" className="jt-btn" data-testid="trip-stop" data-place={x.place.id} data-state={x.state} {...(x.state === 'today' ? { 'aria-current': 'step' as const } : {})} onClick={() => visit(x.place.id)}>
+          <span className="jt-name">
+            <b>{g(x.place.city)}</b>
+            <span className="j-tl j-quiet" lang={tl}>
+              {x.place.city.text} · {x.place.name.text}
+            </span>
+            {x.visits > 0 && <span className="j-quiet">{tj('journey.passport.visits', { n: x.visits })}</span>}
+            {chapterTag(chapterOf(x.place.id, list))}
+          </span>
+          <span className="j-label">{stateLabel(x)}</span>
+          <Icon name="chevron" size={18} />
+        </button>
+      </li>
+    );
+
   return (
     <Screen title={tj('journey.trip.title')} hub lead={<p>{lang ? (data ? tj('journey.trip.lead', { line }) : tj('journey.trip.courseHelp')) : t('path.none')}</p>}>
       {tour.tip === 4 && (
@@ -162,7 +205,7 @@ export default function Trip() {
       )}
       {data && (
         <>
-          {mapBox(line, [{ city: data.rail.origin.city, state: 'from' }, ...stops.map((x) => ({ city: x.place.city, state: x.state }))], stops.findIndex((x) => x.state === 'today') + 1, 'trip-map')}
+          {mapBox(line, [{ city: data.rail.origin.city, state: 'from' }, ...stops.map((x) => ({ city: x.place.city, state: x.state, ...(x.state === 'opens' ? { opensAt: x.opensAt } : {}) }))], stops.findIndex((x) => x.state === 'today') + 1, 'trip-map')}
           {story && cur && (
             <div className="jt-chapter" data-testid="trip-chapter" data-chapter={cur.n} data-state={cur.state}>
               <p className="j-label">{tj('journey.plot.trip.at', { n: cur.n, total: story.chapters.length, goal: g(cur.chapter.goal) })}</p>
@@ -179,26 +222,7 @@ export default function Trip() {
               </span>
               <span className="j-label">{tj('journey.trip.from')}</span>
             </li>
-            {stops.map((x) =>
-              x.state === 'unwritten' ? (
-                upcoming(x)
-              ) : (
-                <li key={x.place.id} className="jt-stop" data-state={x.state}>
-                  <button type="button" className="jt-btn" data-testid="trip-stop" data-place={x.place.id} data-state={x.state} {...(x.state === 'today' ? { 'aria-current': 'step' as const } : {})} onClick={() => visit(x.place.id)}>
-                    <span className="jt-name">
-                      <b>{g(x.place.city)}</b>
-                      <span className="j-tl j-quiet" lang={tl}>
-                        {x.place.city.text} · {x.place.name.text}
-                      </span>
-                      {x.visits > 0 && <span className="j-quiet">{tj('journey.passport.visits', { n: x.visits })}</span>}
-                      {chapterTag(chapterOf(x.place.id))}
-                    </span>
-                    <span className="j-label">{stateLabel(x)}</span>
-                    <Icon name="chevron" size={18} />
-                  </button>
-                </li>
-              ),
-            )}
+            {stops.map((x) => stopRow(x))}
           </ol>
         </>
       )}
@@ -224,8 +248,8 @@ export default function Trip() {
               {tj('journey.plot.second')} · <span lang={tl}>{story.threads[i]!.thread.title.text}</span>
             </p>
           )}
-          {mapBox(g(x.line), x.stops.map((y) => ({ city: y.place.city, state: y.state })), -1)}
-          <ol className="jt-stops">{x.stops.map((y) => upcoming(y, story?.threads[i]?.chapters))}</ol>
+          {mapBox(g(x.line), x.stops.map((y) => ({ city: y.place.city, state: y.state, ...(y.state === 'opens' ? { opensAt: y.opensAt } : {}) })), x.stops.findIndex((y) => y.state === 'today'))}
+          <ol className="jt-stops">{x.stops.map((y) => stopRow(y, story?.threads[i]?.chapters))}</ol>
         </section>
       ))}
       {lang && steps.length > 0 && (

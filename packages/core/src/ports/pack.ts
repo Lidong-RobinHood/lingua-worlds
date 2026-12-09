@@ -335,7 +335,11 @@ export interface LanguagePack {
    */
   pdTexts?: { sentenceSeparator: string; load(): Promise<PackPdText[]> };
   /** UI_SPEC §3.17a Library (ADR-0049 Proposed): build-time trimmed curriculum reference, loaded on demand (not bundled up front). */
-  library?: { load(): Promise<PackLibrary> };
+  library?: {
+    load(): Promise<PackLibrary>;
+    /** Only the level bands (the small meta file), e.g. for "opens at <level>" on the trip (ADR-0062 §5); optional. */
+    levels?(): Promise<PackLibrary['levels']>;
+  };
   /** ADR-0051 (Proposed): own-data glossary for reader tap-lookup (curriculum lexicon + AI-drafted glosses), on demand. */
   glossary?: { load(): Promise<PackGlossary> };
   /** ADR-0051 / §3.1: build-time tokens of the pack's reader texts (by text or sentence id), on demand. */

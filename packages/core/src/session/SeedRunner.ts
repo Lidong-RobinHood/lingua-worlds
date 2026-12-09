@@ -56,6 +56,8 @@ import { themeOfDay, type SessionTheme } from '../memory/MemoryHooks';
 import { planAllocation, weekFractionOf, type Allocation } from './Allocator';
 import { buildDeepPlan, deepPlanSeconds, type DeepSessionPlan } from './DeepSessionTemplate';
 import { deepBudgetOf, explainCode, langStateOf } from './DeepSession';
+import { openPlaceIds, opensAtOf } from '../journey/Journey';
+import { contentForOpenPlaces } from '../journey/placeContent';
 
 const statsOf = (m: Pick<MasteryRow, 'lastAuditAt' | 'auditPasses' | 'auditFails'>): AuditStats => ({ auditPasses: m.auditPasses, auditFails: m.auditFails, ...(m.lastAuditAt !== undefined ? { lastAuditAt: m.lastAuditAt } : {}) });
 
@@ -334,7 +336,7 @@ export class SeedRunner {
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
   /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; /** the pack's trip places (level + visits, ADR-0062 §5): a place's own scenes and culture wait until it opens */ places?: readonly { id: string; themeIds: readonly string[]; opensAt?: number }[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -434,14 +436,19 @@ export class SeedRunner {
     const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
     const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
     // §9.7 (ADR-0053): one theme per local day from the pack's list; the builder applies it inside the floor rules
-    const theme = themeOfDay(args.themes, today);
+    // ADR-0062 §5 (owner 9 Dec 2026, level + visits): the scenes, culture items and themes of places not open yet
+    // (by the same reading position) wait; the floor stays fillable (contentForOpenPlaces falls back per section)
+    const gated = !!args.places && args.places.some((p, k) => k > 0 && opensAtOf(p) > 0);
+    const placed = gated ? contentForOpenPlaces({ floor: args.floor, themes: args.themes ?? [], places: args.places!, open: openPlaceIds(args.places!, readingPosition, await repo.listStamps(args.profileId)) }) : undefined;
+    const floor = placed?.floor ?? args.floor;
+    const theme = themeOfDay(placed ? placed.themes : args.themes, today);
     if (budget && allocation?.shape === 'deep') {
       // §11: no pack ships deep input texts or output prompts yet, so the input block uses natural-speed clips
       const deep = buildDeepPlan({
         minutes: budget,
         reviews: kept.filter((x) => !x.intro),
         newSteps: kept.filter((x) => x.intro),
-        floor: args.floor,
+        floor,
         soundOff: args.soundOff ?? false,
         firstOfDay,
         readingPosition,
@@ -459,7 +466,7 @@ export class SeedRunner {
       minutes: args.minutes,
       reviews: kept.filter((x) => !x.intro),
       newSteps: kept.filter((x) => x.intro),
-      floor: args.floor,
+      floor,
       soundOff: args.soundOff ?? false,
       firstOfDay,
       readingPosition,

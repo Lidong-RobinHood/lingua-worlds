@@ -29,7 +29,8 @@ export interface PlanInput {
 export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list: DeepItem[]; themed: Awaited<ReturnType<typeof loadThemes>> }> {
   const pl = i.langs.find((l) => l.lang === i.lang);
   if (!pl) throw new Error(`no profile language ${i.lang}`);
-  const [floor, themed, tokenize, lib] = await Promise.all([i.entry.loadFloor(), loadThemes(i.entry.pack), i.withPieces ? piecesTokenizer(i.entry.pack) : Promise.resolve(undefined), i.focus ? i.entry.pack.library?.load() : undefined]);
+  // ADR-0062 §5 (level + visits): the trip's places, so a place's own scenes and culture wait until it opens
+  const [floor, themed, tokenize, lib, journey] = await Promise.all([i.entry.loadFloor(), loadThemes(i.entry.pack), i.withPieces ? piecesTokenizer(i.entry.pack) : Promise.resolve(undefined), i.focus ? i.entry.pack.library?.load() : undefined, i.entry.pack.journey?.load().catch(() => undefined)]);
   const plan = await i.s.runner.plan({
     profileId: i.profile.id,
     lang: i.lang,
@@ -40,6 +41,7 @@ export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list:
     manifest: i.entry.pack.manifest,
     floor,
     ...(themed ? { themes: themed.themes } : {}),
+    ...(journey ? { places: journey.places } : {}),
     soundOff: i.soundOff ?? false,
     context: i.context as PickerContext,
     ...(i.resumed ? { resumed: i.resumed } : {}),

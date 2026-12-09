@@ -3,6 +3,7 @@
 // Zod for it.
 import { z } from 'zod';
 import { GROUND_TILES, JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS, SCENE_PART_KINDS, type JourneyText, type PackJourney, type PackJourneyPlot, type PlotChapter, type UpcomingStop } from './types';
+import { lineStopIds, mainLineStopIds } from './Journey';
 
 /** A real-life tip is one short sentence (characters; generous enough for any script). */
 const REAL_LIFE_TIP_MAX = 120;
@@ -89,6 +90,8 @@ export const packJourneySchema = z
             // owner decision 9 Dec 2026 (level + visits): the learner position d (0–100, the curriculum difficulty scale)
             // at which this stop opens; the first place opens at 0
             opensAt: z.number().int().min(0).max(100).optional(),
+            // owner decision 9 Dec 2026 (every city a real place): the place lies on upcoming.lines[line], not the main line
+            line: z.number().int().min(0).optional(),
             realLife: z
               .object({ tips: z.array(text.extend({ text: z.string().min(1).max(REAL_LIFE_TIP_MAX) })).min(1).max(4), checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })
               .strict()
@@ -99,7 +102,8 @@ export const packJourneySchema = z
       .min(1),
     // owner decision 9 Dec 2026 (ADR-0056 P11): cities further along the line, "not written yet"
     upcoming: z
-      .object({ stops: z.array(upStop).min(1), lines: z.array(z.object({ line: text, origin: upStop, stops: z.array(upStop).min(1) }).strict()).optional() })
+      // owner decision 9 Dec 2026 (every city a real place): the lists may run empty as cities become places
+      .object({ stops: z.array(upStop), lines: z.array(z.object({ line: text, origin: upStop.optional(), stops: z.array(upStop) }).strict()).optional() })
       .strict()
       .optional(),
   })
@@ -108,7 +112,12 @@ export const packJourneySchema = z
 const LINK = /https?:|www\./i;
 
 /** Every upcoming city of the pack: the main line's, then each separate line's start and stops. */
-const upcomingStops = (j: PackJourney): UpcomingStop[] => [...(j.upcoming?.stops ?? []), ...(j.upcoming?.lines ?? []).flatMap((l) => [l.origin, ...l.stops])];
+const upcomingStops = (j: PackJourney): UpcomingStop[] => [...(j.upcoming?.stops ?? []), ...(j.upcoming?.lines ?? []).flatMap((l) => [...(l.origin ? [l.origin] : []), ...l.stops])];
+
+/** A place on a separate line points at a line the journey declares (owner decision 9 Dec 2026). */
+export function checkPlaceLines(j: Pick<PackJourney, 'places' | 'upcoming'>): string[] {
+  return j.places.flatMap((p) => (p.line !== undefined && !j.upcoming?.lines?.[p.line] ? [`${p.id}: no upcoming line ${p.line}`] : []));
+}
 
 /**
  * Cross-checks beyond the shape: ids carry the pack's language and are unique; every text has a gloss in every
@@ -165,6 +174,8 @@ export function checkPackJourney(j: PackJourney, ctx: { lang: string; supportLan
     if (g.placeId && !placeIds.has(g.placeId)) out.push(`greeting ${g.id}: unknown place ${g.placeId}`);
   }
   for (const p of j.places) if (!j.guide.greetings.some((g) => !g.placeId || g.placeId === p.id)) out.push(`${p.id}: no greeting can be said here`);
+  out.push(...checkPlaceLines(j));
+  if (j.places[0]?.line !== undefined) out.push(`${j.places[0].id}: the first place is on the main line`);
   return out;
 }
 
@@ -225,13 +236,14 @@ export function checkPackPlot(plot: PackJourneyPlot, j: PackJourney, ctx: { lang
       if (!written && (c.visits !== undefined || c.start || c.end)) out.push(`${c.id}: a chapter at a city not written yet is "coming" — no visits and no scenes`);
     }
   };
-  journal('main journal', plot.chapters, [...j.places.map((p) => p.id), ...(j.upcoming?.stops ?? []).map((u) => u.id)]);
+  // owner decision 9 Dec 2026: the main journal follows the main line's places; a thread its own line's places
+  journal('main journal', plot.chapters, mainLineStopIds(j));
   for (const th of plot.threads ?? []) {
     id(th.id, 'thread');
     texts.push([`${th.id} title`, th.title]);
     const line = j.upcoming?.lines?.[th.line];
     if (!line) out.push(`${th.id}: no upcoming line ${th.line}`);
-    else journal(th.id, th.chapters, [line.origin.id, ...line.stops.map((u) => u.id)]);
+    else journal(th.id, th.chapters, lineStopIds(j, th.line));
   }
   for (const [where, x] of texts) {
     for (const l of ctx.supportLanguages) if (!x.gloss[l]) out.push(`${where}: no gloss for ${l}`);

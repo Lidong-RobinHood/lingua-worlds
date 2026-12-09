@@ -46,6 +46,7 @@ export type * from './ports/pack';
 export * from './journey/types';
 export * from './journey/Journey';
 export * from './journey/Plot';
+export * from './journey/placeContent';
 export * from './journey/JourneyService';
 export * from './engine/answerCheck';
 export * from './session/SeedSession';

@@ -5,7 +5,7 @@ import type { JourneyText, PackJourney } from '@lw/core';
 export function stopCity(journey: PackJourney, stopId: string): JourneyText | undefined {
   const place = journey.places.find((p) => p.id === stopId);
   if (place) return place.city;
-  const up = [...(journey.upcoming?.stops ?? []), ...(journey.upcoming?.lines ?? []).flatMap((l) => [l.origin, ...l.stops])];
+  const up = [...(journey.upcoming?.stops ?? []), ...(journey.upcoming?.lines ?? []).flatMap((l) => [...(l.origin ? [l.origin] : []), ...l.stops])];
   return up.find((u) => u.id === stopId)?.city;
 }
 
