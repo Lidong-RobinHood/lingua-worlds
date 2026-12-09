@@ -63,6 +63,7 @@ export type EvidenceKind =
   | 'transfer'     // transfer use (held-out context, conversation, writing)
   | 'mock'         // mock-exam item (learner model only, weight 0.3)
   | 'manual'       // learner action: "I know this", park, suspend, reset
+  | 'quiz'         // Practice grammar quiz answer (ADR-0061): Hard / Again at weight 0.5 on the unit's entry card, contextId = quiz item id, never mastery
   | 'void';        // voids an earlier event
 ```
 

@@ -49,6 +49,7 @@ export function PracticeHub() {
       title: t('practice.play'),
       tiles: [
         <Tile key="quests" icon="flag" tone="ok" label={t('quest.board')} onClick={() => nav.go('/quests')} />,
+        ...study.filter((p) => p.quiz).map((p) => <Tile key={`quiz-${p.manifest.lang}`} icon="pen" tone="ok" label={t('quiz.link', { lang: name(p) })} testId="practice-quiz" onClick={() => nav.go(`/quiz/${enc(p.manifest.lang)}`)} />),
         ...study.map((p) => <Tile key={`exam-${p.manifest.lang}`} icon="trophy" tone="ok" label={t('exam.link', { lang: name(p) })} onClick={() => nav.go(`/exam/${enc(p.manifest.lang)}`)} />),
       ],
     },

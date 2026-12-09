@@ -246,7 +246,9 @@ A tab screen: the title ("Your trip") and one line naming the pack's rail line (
 A pack without journey data shows items 3–5 only. Trial packs have no trip (ADR-0029). No counts of what is "due", no red, no streaks.
 
 ### 3.19 Practice hub (`#/practice`, ADR-0048)
-Shelves of large tiles: **Listen** (audio episode per study language, story), **Read** (Read & listen, Word inbox, calendar), **Speak & write** (Write & talk, only when a pack has writing tasks or scenarios), **Play** (quest board, exam practice per language). Empty shelves are hidden.
+Shelves of large tiles: **Listen** (audio episode per study language, story), **Read** (Read & listen, Word inbox, calendar), **Speak & write** (Write & talk, only when a pack has writing tasks or scenarios), **Play** (quest board, grammar quiz and exam practice per language). Empty shelves are hidden.
+
+**Grammar quiz** (`#/quiz/<lang>`, ADR-0061; only for packs with quiz data): a short round of 8 questions mixing the five types (choose the grammar, which nuance fits, sentence order ★, particle / small word, spot the mistake) over grammar points the learner has met; full-screen lesson shell with "3 / 8" (no score). Options are large buttons; ★ ordering taps pieces onto the line (tap a placed piece to return it) and Check; spot-the-mistake taps a whole word. After each answer the calm feedback panel ("Right" / "Not quite" in amber) shows the right answer and the explanation in the app language (target-language text with `lang`). A one-line note says the quiz counts a little toward reviews and never toward mastery. The end screen says "6 of 8 right" without colour judgement and offers another round. Never in sessions, the commute player or car mode. Keyboard: Tab / Enter on every option and piece; the ja IME rules apply where text is typed (no typing here).
 
 ### 3.17a Library (ADR-0049 Proposed)
 A dictionary of the pack's curriculum, joined with the learner's own evidence. It is a top-level screen (a bottom tab in the app shell); detail pages have Back. Generic: everything comes from the pack's `library` capability, and nothing in the UI names a language or a level.
@@ -421,7 +423,7 @@ Font loading: preload one critical file per world; JP tiered subsets (kana + cor
 | Mascot | ≤ 10 KB per world |
 | SFX per world | ≤ 150 KB |
 | LCP / TTI (throttled 4G mid phone) | < 2.0 s / < 3.0 s |
-| Precached install (no packs) | ≤ 1.5 MB |
+| Precached install (no packs) | ≤ 1600 KB (owner decision 9 Dec 2026; was 1.5 MB = 1536 KB) |
 Lighthouse (performance, accessibility, best practices) ≥ 90 in CI.
 
 ---

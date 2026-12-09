@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney } from '@lw/core';
-import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackThemes, PackCorner } from '@lw/core';
+import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackThemes, PackCorner, PackQuiz } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
@@ -44,6 +44,8 @@ export const pack: LanguagePack = {
   cues: { load: async () => (await import('../content/seed/cues.json')).default as PackTaskCues },
   themes: { load: async () => (await import('../content/hooks/themes.json')).default as PackThemes },
   // ADR-0058 (Proposed) Library corner (LANGUAGE_PACK_SPEC §3.17e): own-words timeless easy articles and curated media cards with one link each, on demand
+  // ADR-0061 grammar quiz (LANGUAGE_PACK_SPEC §3.17g): 30 original items, 6 per type, AI-drafted, on demand
+  quiz: { load: async () => (await import('../content/quiz/quiz.json')).default as PackQuiz },
   corner: { sentenceSeparator: ' ', load: async () => (await import('../content/corner/corner.json')).default as PackCorner },
 };
 

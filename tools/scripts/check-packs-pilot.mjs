@@ -3,6 +3,7 @@
 import { pdChecks } from './check-packs-pd.mjs';
 import { cuesChecks, hooksChecks } from './check-packs-hooks.mjs';
 import { cornerChecks } from './check-packs-corner.mjs';
+import { quizChecks } from './check-packs-quiz.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -122,6 +123,7 @@ export function pilotChecks(id, dir, read) {
   pdChecks(dir, check); // ADR-0050 (Proposed): PD retellings, when the pack ships them
   hooksChecks(dir, check); // ADR-0053 (Proposed): memory hooks, session themes and media corner, when shipped
   cornerChecks(dir, id, check); // ADR-0058 (Proposed): the Library corner, when shipped (both tiers)
+  quizChecks(dir, id, check); // ADR-0061: the grammar quiz, when shipped (both tiers)
   cuesChecks(dir, check); // ADR-0059 task cues, when shipped
   for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
   // human review state (verification S9): automatic checks never stand in for the native-speaker review

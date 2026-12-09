@@ -102,6 +102,9 @@ journeyChecks(dir, id, check);
 // ADR-0058 (Proposed): Library corner (articles and media cards), when the pack ships it
 const { cornerChecks } = await import('./check-packs-corner.mjs');
 cornerChecks(dir, id, check);
+// ADR-0061: grammar quiz, when the pack ships it
+const { quizChecks } = await import('./check-packs-quiz.mjs');
+quizChecks(dir, id, check);
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
 const failed = results.filter((r) => !r.ok).length;

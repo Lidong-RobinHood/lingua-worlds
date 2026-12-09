@@ -235,7 +235,7 @@ export interface TaskDef {
   contexts: PickerContext[];          // where it can run
   audioOnly: boolean;
   grading: 'auto' | 'llm' | 'stt' | 'self';
-  mockOnly?: boolean;                 // e.g. JLPT ★ ordering, DELF MC — Mock-Exam mode only [ADR-0005]
+  mockOnly?: boolean;                 // e.g. JLPT ★ ordering, DELF MC — Mock-Exam mode only [ADR-0005] (★ ordering also in the Practice grammar quiz, §3.17g, ADR-0061)
 }
 ```
 CI rules: a task with `format: 'choice'` and `perception: false` must have `mockOnly: true`. No task may present a word bank or tiles, and no task name or note may mention tiles or a word bank (`check:packs` greps the task catalogue). Every task's `format` must equal the §3.13a mapping of its `coreType` or be a stricter production format (`typedShort` → `typedSentence` → `spoken`/`free`); a pack may never relax a mapping to `choice` unless the task is a perception task.
@@ -244,6 +244,8 @@ CI rules: a task with `format: 'choice'` and `perception: false` must have `mock
 The curriculum (`shared/task_taxonomy.json`) uses `mcq`, `cloze`, `dictation`, `shadowing`, `summary`, `essay`, `oral_presentation`, `roleplay`, `debate`, `mediation_relay`. Those labels describe the source exercise, not the app format. The app format is this table. "Comprehension rule" = an open question answered with a short typed answer (support language allowed), auto-checked against accepted keywords; LLM-graded when a provider is enabled; otherwise self-compare with the model answer (weight 0.6, not mastery-eligible).
 
 Word pieces (ADR-0047): the engine may offer any typed task on screen as a `pieces` answer (the answer's own tokens from the pack tokeniser, or the hyphen/apostrophe parts of one word — never letter chunks: a word the pack does not split stays typed, ADR-0047 addendum 3 — plus 2–3 near-miss distractors); this is an engine offer, not a catalogue format — `TaskDef.format` stays as mapped here, and `pieces` events are never mastery-eligible.
+
+Grammar quiz (ADR-0061): the Practice grammar quiz (§3.17g) is pack data outside the task catalogue and outside sessions; it may use multiple choice with near-miss options (choose the grammar, which nuance fits, particle / small word), JLPT-style ★ ordering by tapping pieces, and tap-the-mistake. Its events (kind `quiz`) are Hard / Again at weight 0.5 and never mastery-eligible; the session task formats below are unchanged.
 
 | Core type | Curriculum | App format | Notes |
 |---|---|---|---|
@@ -384,6 +386,9 @@ interface PackHook { id: string; unitId: string; kind: 'mnemonic' | 'media' | 'c
 - **Media corner**: tips `{ id, medium, title, level, note }` — a work to watch, read or listen to next, with a level label of the pack's framework. No links, no automatic outbound call (golden rule 9).
 - **Copyright boundary (binding, pipeline blockers):** works, people and media are named and described in our own words; nothing longer than a short title is quoted (`long-quote`: more than 6 words or 14 CJK characters inside quotation marks, unless the hook records a public-domain basis in `pd`); no links (`link`); no dialogue, lyrics, images, logos or audio. Facts from general knowledge carry `factCheck: 'not-rechecked'` and the UI says so. All content ships "AI-drafted, unreviewed" with `content/hooks/PROVENANCE.md` (own content, PRIVACY_AND_LICENSES §5.3).
 - Authoring: `tools/content-pipeline/generated/<pack>/hooks.json` → `pnpm content:hooks <pack>` (schema, QC, assembly). `pnpm check:packs <id>` checks shipped hooks and themes in both tiers.
+
+### 3.17g Grammar quiz (optional capability `quiz`; ADR-0061)
+`quiz: { load(): Promise<PackQuiz> }` loads `content/quiz/quiz.json` on demand (pack data, not in the install budget): `{ join, items }`, `join` = what glues order pieces and mistake parts (`" "` or `""`). Every item names the grammar `unitId` it tests (the learner sees it only once that unit has an active card), an `explain` text in every app language (en / de / zh) and `review` (`ai-draft` until a native check, then `approved`). Types: `choose` (gap + 3–4 grammar options + one note per option: why it fits / which confusion it is), `nuance` (gap + 2–3 similar points + a `situation` in the app languages; `explain` is the compact comparison), `particle` (gap + 3–4 particles / small words), `order` (4 `pieces` in the right order + the `star` index; right when the ★ piece is right), `mistake` (sentence as whole-token `parts`, the `wrong` index and the `fix`). Wrong options are near misses (plausible confusions); all content is original (only the style of JLPT-prep material is borrowed). Schema and cross-checks: `@lw/core/quiz-schema` (`packQuizSchema`, `checkPackQuiz`); `check:packs` requires ≥ 6 items per type once a pack ships the file, and each pack has checker golden fixtures for every type.
 
 ### 3.17f Task cues (optional capability `cues`; ADR-0059)
 ```ts
@@ -578,6 +583,7 @@ Every row is a generic capability. "ES proof" = the acceptance check that must p
 | Journey: rail, guide, places (§3.17d, ADR-0056) | Tōkaidō Shinkansen from Tōkyō; guide Haruko; Nishiki market, Kyōto | LGV Sud-Est (Paris – Lyon high-speed line) from Paris Gare de Lyon; guide Margaux; la Croix-Rousse, Lyon | Madrid – Valencia high-speed line from Madrid Puerta de Atocha; guide Carmen; Mercado Central, Valencia — an ES session at the place ends with the stamp and the journal page (e2e `journey.spec.ts`) |
 | Session themes and media corner (§3.17c, ALGORITHMS §9.7) | 9 themes, 8 media tips (N4–N2) | 9 themes, 7 media tips (B1–B2) | 9 themes, 6 media tips (A1–B1) — the first ES session of the day opens with the theme scene; the property test keeps every floor rule with a theme |
 | Library corner (§3.17e, ADR-0058 Proposed) | 6 articles (N4–N2, 200–221 characters), 8 media cards (3 YouTube, 1 film, 1 series, 3 anime), all sentences voiced (VOICEVOX) | 6 articles (A2–B1, 90–114 words), 7 media cards (3 YouTube, 3 films, 1 series), voiced (Kokoro) | 6 articles (A2–B1, 93–115 words), 7 media cards (3 YouTube, 2 films, 2 series), voiced (Kokoro) — Library → Corner in ES: open an article, tap a word, open a media card; no request until "Open"; fetch without a key sends nothing (e2e `corner.spec.ts`) |
+| Grammar quiz (§3.17g, ADR-0061) | 30 items (6 per type) on N2 units (はずがない/わけがない, に限って, をめぐって …) | 30 items (6 per type) on B1–B1+ units (imparfait/passé composé, y/en, subjonctif …) | 30 items (6 per type) on A1–B1 units (ser/estar, por/para, a/en …) — Practice → Grammar quiz in ES: 8 mixed questions over met units, explanation in the app language, a right answer moves the card a little (Hard 0.5), mastery untouched (e2e `quiz.spec.ts`) |
 | Content ceiling (§9.4) | ≈ N1 grammar, vocabulary to rank 10,000 | ≈ B2 now; C1 after the French C1 authoring pass | ≈ B1 (pilot slice A1–B1; B2 skeleton only) — shown honestly in pack settings |
 | Trial role (ADR-0029) | — | — | a profile that did not pick ES never sees it; "Try it" adds it as `trial`, which never enters the plan — E2E E16 |
 

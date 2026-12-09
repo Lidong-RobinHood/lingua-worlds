@@ -1,4 +1,5 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
+import type { PackQuiz } from '../quiz/Quiz';
 import type { FacetCode, RegisterValue } from '../model/enums';
 import type { WorldDefinition } from './world';
 import type { PackLibrary } from '../library/Library';
@@ -365,6 +366,9 @@ export interface LanguagePack {
    * (learner channels, films, series, anime) with one external link each, on demand. Reading and watching only.
    * `sentenceSeparator` joins an article's sentences into one running text (a space, or nothing for scripts without). */
   corner?: { sentenceSeparator: string; load(): Promise<PackCorner> };
+  /** §3.17g grammar quiz (ADR-0061): five question types on the pack's grammar units, explanations in the app
+   * languages, on demand (Practice → Grammar quiz). */
+  quiz?: { load(): Promise<PackQuiz> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */

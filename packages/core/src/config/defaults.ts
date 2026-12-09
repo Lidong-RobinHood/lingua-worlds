@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 9;
+export const ENGINE_PARAMS_VERSION = 10;
 
 export const DAY_START_HOUR = 4;
 
@@ -48,7 +48,13 @@ export const EVIDENCE_WEIGHT = {
   slowCorrect: 0.7,
   /** ADR-0047: a correct word-pieces answer (Hard, never mastery-eligible). */
   pieces: 0.5,
+  /** ADR-0061 grammar quiz ("counts a little"): a right answer is Hard, a miss is Again; never mastery-eligible. */
+  quiz: 0.5,
+  quizMiss: 0.5,
 } as const;
+
+/** ADR-0061 grammar quiz (ENGINE_PARAMS_VERSION 10): questions per round (the five types mixed, met units only). */
+export const QUIZ = { items: 8 } as const;
 
 /** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen. */
 export const PIECES_MAX_STABILITY_DAYS = 2;
