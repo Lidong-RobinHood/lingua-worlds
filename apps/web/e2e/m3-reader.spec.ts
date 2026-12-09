@@ -7,7 +7,7 @@ import { dump, onboard, trackForeignRequests, tab } from './helpers';
 import { axe } from './aiHelpers';
 
 const LANG = 'es';
-const NO_GLOSS = 'es.gram.ES002#3'; // "Los miembros del club de pintura se reúnen …"
+const NO_GLOSS = 'es.gram.ES002#3'; // "Los miembros del club de pintura se reúnen …" (pintura: glossary only, no unit)
 const AGUA = 'es.gram.ES002#1'; // "Ya estoy en el tren. Hay una cafetería, pero el agua cuesta tres euros."
 const href = (kind: string, id: string) => `#/${kind}/${encodeURIComponent(id)}?lang=${LANG}`;
 type Ev = { kind: string; facet: string; taskType: string; rating?: number; evidenceWeight: number; masteryEligible: boolean };
@@ -53,16 +53,14 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await sheet.getByRole('button', { name: '+ Add to my words' }).click();
   await expect(sheet.getByText('In your word inbox.')).toBeVisible();
   await sheet.getByRole('button', { name: 'Close' }).click();
-  // a word with no unit and no drafted meaning says so, never invents a gloss, and can still be kept ("cafetería" got
-  // an AI-drafted meaning in the ADR-0052 addendum round, so another sentence of the same unit supplies the word)
+  // a word outside the study units still gets its meaning from the pack glossary and can be kept. Since the ES glossary
+  // covers every word of the pack texts (100 %, Dec 2026), no ES text reaches the "not in the word list" sheet or the
+  // ADR-0051 whole-sentence fallback any more; that path is covered by core/test/unit/{reader,glossary}.test.ts.
   await page.goto(`./${href('read', NO_GLOSS)}`);
   await page.getByTestId('reader-body').getByRole('button', { name: 'pintura', exact: true }).click();
-  await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'none');
-  await expect(sheet.getByText(/Not in the word list of this language yet/)).toBeVisible();
-  await expect(sheet.getByTestId('lookup-gloss')).toHaveCount(0);
-  // ADR-0051: instead of a silent no-op, the sheet shows what the whole sentence means
-  await expect(sheet.getByTestId('lookup-sentence')).toContainText('The whole sentence:');
-  await expect(sheet.getByTestId('lookup-sentence').locator('span')).toHaveAttribute('lang', 'en');
+  await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'glossary');
+  await expect(sheet.getByTestId('lookup-gloss').first()).toBeVisible();
+  await expect(sheet.getByText(/Not in the word list of this language yet/)).toHaveCount(0);
   await axe(page);
   await sheet.getByRole('button', { name: '+ Add to my words' }).click();
   await expect(sheet.getByText('In your word inbox.')).toBeVisible();

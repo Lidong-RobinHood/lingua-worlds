@@ -311,8 +311,10 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       const segs = notice.locator('button.seg');
       const n = await segs.count();
       for (let k = 0; k < n; k++) {
+        // same rule as core noticeHit: the segment overlaps the span (it may start before it)
         const st = Number(await segs.nth(k).getAttribute('data-start'));
-        if (st >= a! && st < b!) {
+        const en = Number(await segs.nth(k).getAttribute('data-end'));
+        if (st < b! && en > a!) {
           await segs.nth(k).click();
           break;
         }
