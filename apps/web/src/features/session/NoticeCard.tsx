@@ -66,8 +66,9 @@ export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone }: { 
         {parts}
       </p>
       {done && (
-        <p aria-live="polite" className={hit ? 'ok' : 'muted'}>
-          {hit ? `✓ ${t('session.correct')}` : t('notice.here')}
+        <p aria-live="polite" className={hit ? 'ok' : undefined} data-testid="notice-verdict" data-hit={hit ? 'true' : 'false'}>
+          {/* learner check 9 Dec 2026: a miss says so plainly, then points at the right words */}
+          {hit ? `✓ ${t('session.correct')}` : t('notice.miss')}
         </p>
       )}
       {done && (

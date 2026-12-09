@@ -55,10 +55,12 @@ export const pack: LanguagePack = {
 export const seedFiles: Record<string, () => Promise<unknown>> = {
   'seed/units.json': () => import('../content/seed/units.json'),
   'seed/contexts.json': () => import('../content/seed/contexts.json'),
+  // ADR-0063: accepted answers beside the gap text and the unit gloss (content:accept; AI-drafted parts unreviewed)
+  'seed/accept.json': () => import('../content/seed/accept.json'),
   'floor/scenes.json': () => import('../content/floor/scenes.json'),
   'floor/natural.json': () => import('../content/floor/natural.json'),
   'floor/culture.json': () => import('../content/floor/culture.json'),
 };
 
 /** Bump whenever the bundled seed content changes (the app then reloads c_* on the device). */
-export const contentVersion = 'seed-2026-12-03.3-audio';
+export const contentVersion = 'seed-2026-12-03.3-audio+accept-2';

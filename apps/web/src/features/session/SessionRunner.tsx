@@ -3,7 +3,7 @@
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs } from '@lw/core';
-import type { PackTaskCues, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
+import type { CheckResult, PackTaskCues, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell, type LessonFrame } from './Lesson';
 import { SessionFinish } from './SessionFinish';
@@ -25,6 +25,7 @@ import { Icon } from '../../ui/components/Icon';
 import { ListenButtons } from '../../ui/components/Kit';
 import { TapText } from './TapText';
 import { IntroCard } from './IntroCard';
+import { AnswerLines, GuessVerdict, TypedLine, verdictTitle } from './Verdict';
 import { RESUME_KEY, resumeFor, resumePoint, type ResumePoint } from './resume';
 import { SayIt } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
@@ -78,6 +79,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
   const [introCtx, setIntroCtx] = useState<ContentContextRow | undefined>();
   const [result, setResult] = useState<SubmitResult | undefined>();
+  /** learner check 9 Dec 2026: the guess-first answer and its verdict, shown above the new item's explanation */
+  const [guess, setGuess] = useState<{ typed: string | null; check?: CheckResult; expected: string[] } | undefined>();
   const [overridden, setOverridden] = useState(false);
   const [busy, setBusy] = useState(false);
   const [explicit, setExplicit] = useState(false);
@@ -258,6 +261,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const step = stepOf(item);
   const next = () => {
     s.clips.stop();
+    setGuess(undefined);
     setPhase('loading');
     setI(i + 1);
     void enter(items, i + 1);
@@ -324,6 +328,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       const r = await s.runner.pretest({ step, pack, profileId: profile.id, sessionId: sessionId.current, response: answer, ...(confidence ? { confidence } : {}), rtMs: s.clock.now().getTime() - shownAt.current, mode: pl.accentStrictness, hintsUsed: hints, format });
       setHints(0);
       setCollapsed(r.collapse);
+      setGuess({ typed: answer, ...(r.check ? { check: r.check } : {}), expected: r.expected });
       setPhase('intro');
     } finally {
       setBusy(false);
@@ -398,8 +403,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   // learner check S2-4: `answer` = the card's expected answer, so a unit with several forms names the one it uses
   const cueOf = (unitId: string, answer?: string) => taskCueFor({ unitId, cues, glosses: step?.intro?.id === unitId ? step.intro.glosses : undefined, langs: helpLangs(profile), answer });
   const hint = () => setHints((h) => h + 1);
-  /** "Not quite": the pack's own word (TL, a touch of immersion) with the app-language words beside it */
-  const almost = `${pack.manifest.copy.almost} · ${t('session.almost')}`;
 
   // ADR-0056 phase 3: a session at a place is shown inside the window-view frame. Learner check S3: the very first lesson
   // of the welcome too, at today's place (the first place) — it wears the frame but writes no stamp (P1, amended)
@@ -520,14 +523,14 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <Sentence pack={pack} task={task} reveal />
         <FeedbackPanel
           tone={r?.check.correct ? 'ok' : 'retry'}
-          title={r?.check.correct ? `✓ ${t('session.correct')}` : almost}
+          title={verdictTitle(t, r?.check)}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={() => void cleanNext()}>
               {t('session.next')}
             </button>
           }
         >
-          <p lang={task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang}>{t('session.answerWas', { a: task.expected.join(' · ') })}</p>
+          <AnswerLines expected={task.expected} lang={task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang} />
         </FeedbackPanel>
       </LessonShell>
     );
@@ -581,6 +584,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const info = unit ? introOf(unit, helpLangs(profile), pack.manifest.grammarFormLang) : undefined;
     return (
       <LessonShell {...shell}>
+        {guess && step.pretest && <GuessVerdict pack={pack} task={step.pretest} typed={guess.typed} check={guess.check} expected={guess.expected} />}
         <IntroCard entry={entry} info={info} cue={cueOf(step.task.unitId)} picked={introCtx} support={helpLangs(profile)} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
           <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} />
         </IntroCard>
@@ -625,17 +629,20 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         </div>
         <FeedbackPanel
           tone={ok ? 'ok' : 'retry'}
-          title={ok && !result.check.partial ? `✓ ${t('session.correct')}` : almost}
+          title={verdictTitle(t, result.check)}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={next}>
               {t('session.next')}
             </button>
           }
         >
+          {/* learner check 9 Dec 2026: the answered sentence stays in view inside the panel, the answer marked */}
+          <div className="fb-sentence" data-testid="fb-sentence">
+            <Sentence pack={pack} task={step.task} reveal />
+          </div>
           <ListenButtons clips={s.clips} lang={pack.manifest.lang} clipHash={step.task.clipHash} />
-          {ok && result.check.partial && <p data-testid="partial">{t(`session.partial.${result.check.partial}`)}</p>}
-          <p lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang}>{t('session.answerWas', { a: step.task.expected.join(' · ') })}</p>
-          {!ok && result.event.misconception && <p>{t('session.youWrote', { x: typed, y: result.expected })}</p>}
+          <TypedLine typed={typed} check={result.check} expected={result.expected} />
+          <AnswerLines expected={step.task.expected} lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang} />
           {step.task.cue && (
             <p className="muted" lang={step.task.cueLang}>
               {step.task.cue}
@@ -648,7 +655,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
-          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} />}
+          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} labelExamples />}
         {sheet === 'rescue' && (
           <RescueSheet
             pack={pack}

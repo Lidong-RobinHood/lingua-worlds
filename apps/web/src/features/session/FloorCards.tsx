@@ -174,7 +174,7 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; p
       )}
       {state !== 'ask' && (
         <p aria-live="polite" className={state === 'ok' ? 'ok' : 'retry'}>
-          <strong>{state === 'ok' ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
+          <strong>{state === 'ok' ? `✓ ${t('session.correct')}` : t('session.notThisTime')}</strong>
         </p>
       )}
       {state !== 'ask' && (

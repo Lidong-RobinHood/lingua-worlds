@@ -365,11 +365,11 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
         continue;
       }
       const wrong = items % 2 === 1;
-      // wrong answers share a letter with the right one (so "I was right" is offered), except the 4th item: "zzz" is
+      // wrong answers keep most letters of the right one (so "I was right" is offered: ≥ 50 % letter overlap), except the 4th item: "zzz" is
       // clearly unrelated and gets no override (ALGORITHMS §3 garbage guard)
       const garbage = items === 3;
       const right = await correctAnswer(page, lang);
-      const answer = !wrong ? right : garbage ? 'zzz' : `${[...right][0] ?? ''}zzz`;
+      const answer = !wrong ? right : garbage ? 'zzz' : `${right}z`;
       await typeAnswer(page, answer);
       await page.getByRole('button', { name: wrong ? "Check — I'm not sure" : 'Check', exact: true }).click();
       items++;

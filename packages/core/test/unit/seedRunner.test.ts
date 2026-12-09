@@ -48,14 +48,14 @@ describe('seedUnitOf / introOf', () => {
 describe('checkGloss (meaning recall)', () => {
   const alts = ['place an order', 'order'];
   it('accepts an alternative, ignoring case, articles, punctuation and accents', () => {
-    expect(checkGloss('Order!', alts).correct).toBe(true);
-    expect(checkGloss('to place an order', alts).correct).toBe(true);
-    expect(checkGloss('ordér', alts).correct).toBe(true);
+    expect(checkGloss('Order!', alts, 'en').correct).toBe(true);
+    expect(checkGloss('to place an order', alts, 'en').correct).toBe(true);
+    expect(checkGloss('ordér', alts, 'en').correct).toBe(true);
   });
-  it('accepts a whole-word alternative inside a longer answer, not a fragment', () => {
-    expect(checkGloss('an order for parts', alts).correct).toBe(true);
-    expect(checkGloss('ordering', alts).correct).toBe(false);
-    expect(checkGloss('', alts).correct).toBe(false);
+  it('the whole answer must be an alternative: a longer answer or a fragment is a miss (ADR-0063)', () => {
+    expect(checkGloss('an order for parts', alts, 'en').correct).toBe(false);
+    expect(checkGloss('ordering', alts, 'en').correct).toBe(false);
+    expect(checkGloss('', alts, 'en').correct).toBe(false);
   });
 });
 

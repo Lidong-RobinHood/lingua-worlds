@@ -8,7 +8,7 @@ import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
 import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
-import { glossAlternatives, normaliseGloss } from '../engine/answerCheck';
+import { checkMeaning, glossAlternatives } from '../engine/answerCheck';
 import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, piecesTokenizer, type PiecePoolEntry } from './Pieces';
 import { helpLangs } from '../profile/appLanguage';
 import { equivalentAnswers, plainGloss, type PackTaskCues } from './TaskCues';
@@ -166,18 +166,12 @@ export function introOf(row: ContentUnitRow, supportLangs: string[], grammarForm
   };
 }
 
-/** Meaning recall (R): any gloss alternative, accents folded; a whole-word alternative inside the answer counts. */
-export function checkGloss(response: string, alternatives: string[]): CheckResult {
-  const r = normaliseGloss(response);
-  if (!r.strict) return { correct: false, partial: null, errorTags: [] };
-  const words = ` ${r.folded} `;
-  for (const alt of alternatives) {
-    const a = normaliseGloss(alt);
-    if (!a.strict) continue;
-    if (a.strict === r.strict) return { correct: true, partial: null, acceptedAs: alt, errorTags: [] };
-    if (a.folded === r.folded || words.includes(` ${a.folded} `)) return { correct: true, partial: null, acceptedAs: alt, errorTags: [] };
-  }
-  return { correct: false, partial: null, errorTags: [] };
+/**
+ * Meaning recall (R): the whole answer must be a listed meaning (case, punctuation, accents, leading articles and
+ * inflection endings of `lang` tolerated; ADR-0063). Containing the word is not enough ("not green at all" is a miss).
+ */
+export function checkGloss(response: string, alternatives: readonly string[], lang?: string): CheckResult {
+  return checkMeaning(response, alternatives, lang);
 }
 
 
@@ -889,18 +883,21 @@ export class SeedRunner {
   }
 
   /** §26.1 step 1: logs the guess (`response` null = "I don't know"); FSRS untouched, no card created. */
-  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode; /** ADR-0059 help ladder: the pattern hint was shown */ hintsUsed?: number; format?: 'typed' | 'pieces' }): Promise<{ correct: boolean; collapse: boolean }> {
+  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode; /** ADR-0059 help ladder: the pattern hint was shown */ hintsUsed?: number; format?: 'typed' | 'pieces' }): Promise<{ correct: boolean; collapse: boolean; check?: CheckResult; expected: string[] }> {
     const task = args.step.pretest;
     if (!task) throw new Error('step has no pretest');
     const pieces = args.format === 'pieces' && !!args.step.pretestPieces;
     await this.loadCues(args.pack);
-    const correct = args.response !== null && this.check(task, args.pack, args.response, pieces ? 'lenient' : args.mode).correct;
+    // learner check 9 Dec 2026: the guess gets a verdict line, so the check result goes back to the card
+    const check = args.response !== null ? this.check(task, args.pack, args.response, pieces ? 'lenient' : args.mode) : undefined;
+    const correct = !!check?.correct;
     const confidence = args.response !== null ? args.confidence : undefined;
     const repo = await this.repos.lang(args.pack.manifest.lang);
     const ev = evidenceOnlyEvent({ kind: 'pretest', clock: this.clock, rng: this.rng, profileId: args.profileId, lang: args.pack.manifest.lang, deviceId: await this.deviceId(), sessionId: args.sessionId, unitId: task.unitId, facet: task.facet, contextId: task.contextId, taskType: task.taskType, correct, ...(confidence ? { confidence } : {}), response: args.response ?? '', rtMs: args.rtMs, ...(args.hintsUsed ? { hintsUsed: args.hintsUsed } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
     await repo.recordReview(ev, []);
     // a guess helped by the pattern or built from pieces never collapses the explanation
-    return { correct, collapse: !args.hintsUsed && !pieces && explanationCollapsed({ correct, ...(confidence ? { confidence } : {}) }) };
+    const expected = equivalentAnswers(task.expected, this.cueCache.get(args.pack)?.items[task.unitId] ?? undefined);
+    return { correct, collapse: !args.hintsUsed && !pieces && explanationCollapsed({ correct, ...(confidence ? { confidence } : {}) }), ...(check ? { check } : {}), expected };
   }
 
   /** §26.1 step 3: a span tap is exposure on R (not recall evidence; any span may be tapped). */
@@ -922,7 +919,7 @@ export class SeedRunner {
    * pack marks interchangeable for the unit (cues `same`; call `loadCues` first — the submit paths do). */
   check(task: RecallTask, pack: LanguagePack, response: string, mode: CheckMode = 'lenient'): CheckResult {
     if (task.checkWith === 'pack') return pack.check.check(response, { forms: equivalentAnswers(task.expected, this.cueCache.get(pack)?.items[task.unitId] ?? undefined), unitId: task.unitId, facet: task.facet }, { mode });
-    return checkGloss(response, task.expected);
+    return checkGloss(response, task.expected, task.expectedLang);
   }
 
   async submit(args: {

@@ -167,7 +167,7 @@ export function GrammarQuiz({ lang }: { lang: string }) {
         done && (
           <FeedbackPanel
             tone={ok ? 'ok' : 'retry'}
-            title={ok ? `✓ ${t('session.correct')}` : t('session.almost')}
+            title={ok ? `✓ ${t('session.correct')}` : t('session.notThisTime')}
             action={
               <button type="button" className="btn btn-primary btn-wide" autoFocus data-testid="quiz-next" onClick={next}>
                 {run.i + 1 >= n ? t('exam.finish') : t('session.next')}

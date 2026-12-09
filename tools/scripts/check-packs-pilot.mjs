@@ -5,6 +5,7 @@ import { cuesChecks, hooksChecks } from './check-packs-hooks.mjs';
 import { cornerChecks } from './check-packs-corner.mjs';
 import { quizChecks } from './check-packs-quiz.mjs';
 import { journeyChecks } from './check-packs-journey.mjs';
+import { gapShapeCheck } from './check-packs-gaps.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -69,6 +70,7 @@ export function pilotChecks(id, dir, read) {
   check(`glosses in every support language (${support.join(', ')})`, support.length > 0 && noGloss.length === 0, noGloss.length ? `${noGloss.length} without` : '');
   const unlabelled = contexts.filter((c) => !['unreviewed', 'approved'].includes(c.review));
   check('review label on every context ("AI-drafted, unreviewed" until approved)', unlabelled.length === 0);
+  check(...gapShapeCheck(contexts));
 
   // ---- manifest and QC report
   const sliceDeclared = new RegExp(`releaseSlices: \\[[^\\]]*'${slice.sliceId}'`).test(manifestSrc);

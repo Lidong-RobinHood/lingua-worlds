@@ -13,6 +13,7 @@ import { isBuried } from '../scheduler/SiblingService';
 import { uuidv7 } from '../util/ids';
 import type { NoticeTask } from './FirstEncounter';
 import type { PiecesJoin } from './Pieces';
+import { acceptedOf, uniqueAnswers } from './Accepted';
 
 export interface SeedUnit {
   id: string;
@@ -118,6 +119,8 @@ export interface RecallTask {
   cueLang: string;
   situation: string;
   expected: string[];
+  /** Meaning recall: the support language `expected` is written in (its tolerance rules apply, ADR-0063). */
+  expectedLang?: string;
   /** 'pack' = pack AnswerChecker (TL answer); 'gloss' = generic support-language normaliser. */
   checkWith: 'pack' | 'gloss';
   unreviewed: boolean;
@@ -134,9 +137,12 @@ export function buildRecallTask(u: SeedUnit, facet: FacetCode, ctx: ContentConte
   const span = (ctx.json as { targetSpan?: [number, number] } | null)?.targetSpan ?? [0, ctx.text.length];
   const cueLang = (preferredCueLang && ctx.gloss[preferredCueLang] ? preferredCueLang : undefined) ?? supportLangs.find((l) => ctx.gloss[l]) ?? Object.keys(ctx.gloss)[0] ?? '';
   const base = { unitId: u.id, facet, contextId: ctx.id, text: ctx.text, cue: ctx.gloss[cueLang] ?? '', cueLang, situation: ctx.situation, unreviewed: ctx.review !== 'approved', ...(ctx.audio ? { clipHash: ctx.audio.clipHash } : {}) };
-  if (facet === 'W') return { ...base, taskType: 'seed-cloze', blank: span, expected: [ctx.text.slice(span[0], span[1])], checkWith: 'pack' };
+  // ADR-0063: the pack's accepted extras (gap readings and forms, context meanings) follow the gap text / unit gloss
+  const extra = acceptedOf(ctx);
+  if (facet === 'W') return { ...base, taskType: 'seed-cloze', blank: span, expected: uniqueAnswers([ctx.text.slice(span[0], span[1]), ...(extra.accept ?? [])]), checkWith: 'pack' };
   const glossLang = supportLangs.find((l) => u.glosses?.[l]) ?? cueLang;
-  return { ...base, taskType: 'seed-meaning', highlight: span, expected: glossAlternatives(u.glosses?.[glossLang] ?? ''), checkWith: 'gloss' };
+  const expected = uniqueAnswers([...glossAlternatives(u.glosses?.[glossLang] ?? ''), ...(extra.meaning?.[glossLang] ?? [])]);
+  return { ...base, taskType: 'seed-meaning', highlight: span, expected, ...(glossLang ? { expectedLang: glossLang } : {}), checkWith: 'gloss' };
 }
 
 export interface AnswerInput {

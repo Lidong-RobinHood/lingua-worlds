@@ -6,6 +6,7 @@
 // (transfer, world, budgets, code capabilities) are listed as "not automated here" and do not pass or fail.
 // Prints a pass/fail list; exits 1 on any failure.
 import { existsSync, readFileSync } from 'node:fs';
+import { gapShapeCheck } from './check-packs-gaps.mjs';
 import { resolve } from 'node:path';
 
 const [id, ...rest] = process.argv.slice(2);
@@ -53,6 +54,7 @@ const noAudio = contexts.filter((c) => !c.audio?.clipHash);
 if (!TARGET.fixture) check('audio for every context', noAudio.length === 0, noAudio.length ? `${noAudio.length} of ${contexts.length} without audio` : '');
 const labelled = contexts.every((c) => c.review === 'unreviewed' || c.review === 'approved');
 check('review label on every context', labelled);
+check(...gapShapeCheck(contexts));
 
 const scenes = read('floor/scenes.json');
 const natural = read('floor/natural.json');

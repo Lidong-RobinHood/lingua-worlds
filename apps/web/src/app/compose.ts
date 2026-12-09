@@ -1,6 +1,6 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
-import type { ExternalLinks } from '@lw/core';
+import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter, withAccepted } from '@lw/core';
+import type { ContentContextRow, ExternalLinks, PackAccept } from '@lw/core';
 import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
 import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebExternalLinks } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
@@ -26,11 +26,19 @@ function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
     const m = (await mod.seedFiles[path]!()) as { default?: unknown[] } | unknown[];
     return (Array.isArray(m) ? m : (m.default ?? [])) as unknown[];
   };
+  /** ADR-0063: the pack's accepted answers (gap readings and forms, context meanings), when it ships them */
+  const accepted = async (): Promise<PackAccept | undefined> => {
+    const load = mod.seedFiles['seed/accept.json'];
+    if (!load) return undefined;
+    const m = (await load()) as { default?: PackAccept } & PackAccept;
+    return m.default ?? m;
+  };
   return {
     pack: mod.pack,
     contentVersion: mod.contentVersion,
     async loadContent() {
-      return { units: await get('seed/units.json'), contexts: await get('seed/contexts.json') };
+      const [units, contexts, accept] = await Promise.all([get('seed/units.json'), get('seed/contexts.json'), accepted()]);
+      return { units, contexts: withAccepted(contexts as ContentContextRow[], accept) };
     },
     async loadFloor() {
       const lang = mod.pack.manifest.lang;
