@@ -87,8 +87,9 @@ const sameStem = (x: string, y: string) => {
 };
 
 /**
- * Words of a context translation that share the stem of a gloss alternative's last word but would not already be
- * accepted (the checker tolerates the language's endings itself). Lower case, in translation order, no repeats.
+ * Words of a context translation that share the stem of a gloss alternative's last word, or are compounds built on
+ * it, but would not already be accepted (the checker tolerates the language's endings itself). As written in the
+ * translation, in its order, no repeats.
  */
 export function translationWords(translation: string, alternatives: readonly string[], rules: GlossRules | undefined): string[] {
   const lasts = alternatives.map((a) => words(a).at(-1) ?? '').filter(Boolean);
@@ -105,7 +106,9 @@ export function translationWords(translation: string, alternatives: readonly str
   const shown = translation.normalize('NFKC').split(/[\s\p{P}\p{S}]+/u).filter(Boolean);
   for (const w of ws) {
     const asWritten = shown.find((x) => x.toLowerCase() === w) ?? w;
-    if (!out.includes(asWritten) && lasts.some((l) => sameStem(w, l))) out.push(asWritten);
+    // the same stem, or a compound built on the gloss word ("Leitungswasser" for "Wasser")
+    const compound = (l: string) => l.length >= 4 && w.length > l.length && (w.startsWith(l) || w.endsWith(l));
+    if (!out.includes(asWritten) && lasts.some((l) => sameStem(w, l) || compound(l))) out.push(asWritten);
   }
   return out;
 }

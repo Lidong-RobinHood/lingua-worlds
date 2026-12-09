@@ -42,6 +42,9 @@ describe('translationWords', () => {
     expect(translationWords('Please order now.', ['order'], rules)).toEqual([]);
     expect(translationWords('Two chairs, please.', ['chair'], rules)).toEqual([]);
   });
+  it('a compound built on the gloss word, as the translation writes it', () => {
+    expect(translationWords('In vielen Restaurants ist Leitungswasser kostenlos.', ['Wasser'], { leading: [], suffixes: ['e', 'n'], minStem: 3 })).toEqual(['Leitungswasser']);
+  });
   it('no stem in common: nothing (a human or the drafting step adds the word)', () => {
     expect(translationWords('The delivery times are getting longer.', ['lead time'], rules)).toEqual([]);
   });

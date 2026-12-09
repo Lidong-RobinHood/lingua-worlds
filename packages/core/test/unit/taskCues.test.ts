@@ -43,6 +43,8 @@ const multi: PackTaskCues = {
     'xx.g4': { p: '〜aaz', m: { aa: 'no way' }, same: true, forms: [{ p: '〜aaz', keys: ['aa'] }, { p: '〜bbz', keys: ['bb'] }] },
     'xx.g5': { p: '〜ccz', m: { aa: 'is doing' }, forms: [{ p: '〜ccz', keys: ['cc'] }, { p: '〜ddz', keys: ['dd', 'de'], m: { aa: 'in advance' } }] },
     'xx.g6': { p: '〜eezz', m: { aa: 'because' }, same: true, forms: [{ p: '〜eezz', keys: ['eezz', 'eeyyzz'] }, { p: '〜ee', keys: ['ee'] }] },
+    // learner check 9 Dec 2026: a polite form is its own entry (the tip names it), swapped in the slot of its first key
+    'xx.g7': { p: '〜ffz', m: { aa: 'no way' }, same: true, forms: [{ p: '〜ffz', keys: ['ff'] }, { p: '〜ggz', keys: ['gg'] }, { p: '〜ffzw', keys: ['ff', 'ffzw'] }] },
   },
 };
 
@@ -68,6 +70,10 @@ describe('equivalentAnswers', () => {
   it('interchangeable forms: the other form in the same slot is accepted too', () => {
     expect(equivalentAnswers(['bbzyy'], multi.items['xx.g4'])).toEqual(['bbzyy', 'aazyy']);
     expect(equivalentAnswers(['eeyyzz'], multi.items['xx.g6'])).toEqual(['eeyyzz', 'ee']);
+  });
+  it('a form found by a longer key is swapped in the slot of its first key (the polite ending stays)', () => {
+    expect(equivalentAnswers(['ffzw'], multi.items['xx.g7'])).toEqual(['ffzw', 'ggzw']);
+    expect(taskCueFor({ unitId: 'xx.g7', cues: multi, langs: ['aa'], answer: 'qffzw' })).toMatchObject({ pattern: '〜ffzw' });
   });
   it('forms that are not interchangeable (or no cue): only the expected answer', () => {
     expect(equivalentAnswers(['ddq'], multi.items['xx.g5'])).toEqual(['ddq']);

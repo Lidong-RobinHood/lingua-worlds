@@ -78,6 +78,26 @@ export function gapTooLong(text: string, [s, e]: [number, number]): string {
 }
 
 /**
+ * Gap shape (ADR-0062, learner check 2026-12-09): a gap never starts or ends with punctuation or quotes (the elision
+ * apostrophe of "d'" is part of the word) and never runs across a sentence end (blockers). Digits, a capitalised word
+ * that does not start the sentence (a proper name) and gaps of three or more words are warnings: they usually mean the
+ * gap holds more than the taught form, but some units teach dates, names or a whole construction.
+ */
+export function gapShape(text: string, [s, e]: [number, number]): { blockers: string[]; warnings: string[] } {
+  const gap = text.slice(s, e);
+  const blockers: string[] = [];
+  const warnings: string[] = [];
+  if (/^[\s\p{P}]/u.test(gap.replace(/^[〜~]/, 'x')) || /[\s\p{P}]$/u.test(gap.replace(/['’]$/, 'x'))) blockers.push('edge punctuation');
+  if (/[.!?…。！？]\s*\S/u.test(gap)) blockers.push('crosses a sentence end');
+  if (/\p{Nd}/u.test(gap)) warnings.push('digit');
+  const words = gap.trim().split(/\s+/);
+  const startsSentence = /^[\s¿¡«"“—–-]*$|[.!?…:]\s*[¿¡«"“—–-]*\s*$/u.test(text.slice(0, s));
+  if (words.some((w, i) => /^\p{Lu}/u.test(w.replace(/^\p{P}+/u, '')) && !(i === 0 && startsSentence))) warnings.push('proper name');
+  if (words.length >= 3) warnings.push('≥ 3 words');
+  return { blockers, warnings };
+}
+
+/**
  * Q3 (minimal,before the pack inflection engines of M3): the target span is valid; lexemes appear by lemma
  * or stem; grammar forms with literal fragments (kana patterns) show a fragment prefix. Pattern misses are
  * warnings, invalid spans blockers.
@@ -92,6 +112,9 @@ export function q3(unit: { id: string; grammar?: GrammarItem; lexeme?: LexemeIte
     }
     const gapIssue = gapTooLong(c.text, c.targetSpan);
     if (gapIssue) out.push({ check: 'Q3', severity: 'blocker', unitId: unit.id, message: `context ${i + 1}: cloze gap too long (${gapIssue}): "${c.text.slice(s, e)}"` });
+    const shape = gapShape(c.text, c.targetSpan);
+    if (shape.blockers.length) out.push({ check: 'Q3', severity: 'blocker', unitId: unit.id, message: `context ${i + 1}: cloze gap ${shape.blockers.join(', ')}: "${c.text.slice(s, e)}"` });
+    if (shape.warnings.length) out.push({ check: 'Q3', severity: 'warn', unitId: unit.id, message: `context ${i + 1}: cloze gap may hold more than the form (${shape.warnings.join(', ')}): "${c.text.slice(s, e)}"` });
     const fold =(x: string) => x.normalize('NFKC').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, "'");
     const norm = fold(c.text);
     if (unit.lexeme) {

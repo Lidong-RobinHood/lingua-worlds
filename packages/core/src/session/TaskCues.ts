@@ -69,10 +69,14 @@ export function equivalentAnswers(expected: readonly string[], cue: PackTaskCue 
   for (const e of expected) {
     const hit = bestKey(cue, e);
     if (!hit) continue;
+    // the slot is the form's first key when the answer has it (a polite form found by its longer key keeps its
+    // ending: "はずがありません" → "わけがありません"), else the key that found the form
+    const first = hit.form.keys[0];
+    const slot = first && e.includes(first) ? first : hit.key;
     for (const other of cue.forms) {
       const k = other.keys[0];
-      if (other === hit.form || !k) continue;
-      const alt = e.split(hit.key).join(k);
+      if (other === hit.form || !k || k === slot) continue;
+      const alt = e.split(slot).join(k);
       if (!out.includes(alt)) out.push(alt);
     }
   }
