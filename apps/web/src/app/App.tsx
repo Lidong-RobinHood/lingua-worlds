@@ -217,7 +217,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   return (
     <I18nContext.Provider value={i18n}>
       <ProfileContext.Provider value={profileValue}>
-        <WorldProvider {...((routeLang ?? current) ? { lang: routeLang ?? current } : {})} neutralRoute={neutralRoute} announce={announce}>
+        <WorldProvider {...((routeLang ?? current) ? { lang: routeLang ?? current } : {})} uiLang={uiLang} neutralRoute={neutralRoute} announce={announce}>
           <ToastHost>
             <Suspense fallback={null}>
               <JourneyShell tab={tab} uiLang={uiLang} lang={current}>

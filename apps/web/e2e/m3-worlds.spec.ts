@@ -60,6 +60,13 @@ test.describe(() => {
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.getByTestId('appearance').waitFor();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
+    // learner check round 6 (N7): an app-language switch empties the status line (no earlier world, no earlier language)
+    await page.getByRole('group', { name: 'App language' }).getByRole('button', { name: 'Deutsch', exact: true }).click();
+    await expect(page.getByRole('group', { name: 'Sprache der App' })).toBeVisible();
+    await expect(page.getByTestId('world-live')).toHaveText('');
+    await page.getByRole('group', { name: 'Sprache der App' }).getByRole('button', { name: 'English', exact: true }).click();
+    await expect(page.getByRole('group', { name: 'App language' })).toBeVisible();
+    await expect(page.getByTestId('world-live')).toHaveText('');
     await page.getByRole('button', { name: /Back/ }).click();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
 

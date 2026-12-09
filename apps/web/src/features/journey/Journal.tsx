@@ -26,6 +26,7 @@ import { glossOf } from '../../ui/components/journey/vars';
 import { dateLabel, useJourney } from './context';
 import { GuideCard } from './GuideCard';
 import { lineLabelKey } from './lineLabel';
+import { nextReady } from './restLine';
 
 // below the first screen: loaded after the first paint
 const HomeFun = lazy(() => import('../home/HomeFun').then((m) => ({ default: m.HomeFun })));
@@ -68,6 +69,8 @@ function JournalHome() {
   const goal = useDailyGoal();
   const [prefs, setPrefs] = useState<HomePrefs>({ context: 'home', minutes: 5 });
   const [plan, setPlan] = useState<{ steps: number; min: number; why: string[] } | undefined>();
+  /** learner check round 6 (N6): with no steps today, when the next review is ready */
+  const [next, setNext] = useState<ReturnType<typeof nextReady>>();
   const [resume, setResume] = useState<ResumePoint | undefined>();
   const [book, setBook] = useState<{ stamps: StampRow[]; places: PassportPlace[]; pages: JournalPage[] } | undefined>();
   const [sheet, setSheet] = useState<'time' | 'place' | 'goal' | undefined>();
@@ -102,7 +105,14 @@ function JournalHome() {
     if (!profile || !lang || !entry || !langs.some((l) => l.lang === lang)) return;
     let live = true;
     // learner check S3: the ticket plans the lesson the way the lesson does, so its step count is the lesson's counter
-    void planSession({ s, entry, profile, langs, lang, minutes: prefs.minutes, context: prefs.context, soundOff: prefs.sound === 'off' }).then(({ plan: p }) => live && setPlan({ ...ticketOf(p), why: p.explanation ?? [] }));
+    void planSession({ s, entry, profile, langs, lang, minutes: prefs.minutes, context: prefs.context, soundOff: prefs.sound === 'off' }).then(async ({ plan: p }) => {
+      const tk = ticketOf(p);
+      // learner check round 6 (N6): no steps usually means today's new items are met and the reviews come later
+      const cards = tk.steps ? [] : await (await s.repos.lang(lang)).listCards(profile.id);
+      if (!live) return;
+      setNext(tk.steps ? undefined : nextReady(cards, s.clock.now().getTime(), (ts) => s.clock.localDayKey(new Date(ts))));
+      setPlan({ ...tk, why: p.explanation ?? [] });
+    });
     return () => {
       live = false;
     };
@@ -140,7 +150,9 @@ function JournalHome() {
         : place
           ? nav.go(`/place/${l}/${encodeURIComponent(place.id)}?minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`)
           : nav.go(`/session/new?lang=${l}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
-  const ride = resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? tj('journey.ticket.episode', { n: episode }) : !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.nothing') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
+  const ride = resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? tj('journey.ticket.episode', { n: episode }) : !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
+  const rest = !resume && !audio && plan?.steps === 0;
+  const nextLine = !next ? undefined : next.when === 'today' ? tj('journey.ticket.nextAt', { time: new Intl.DateTimeFormat(uiLang, { hour: 'numeric', minute: '2-digit' }).format(next.at) }) : next.when === 'tomorrow' ? tj('journey.ticket.nextTomorrow') : tj('journey.ticket.nextOn', { date: dateLabel(next.at, uiLang, { weekday: 'long', day: 'numeric', month: 'short' }) });
   const deep = !audio && !resume && deepBudgetOf(prefs.minutes) !== undefined && !!plan && plan.steps > 0;
   /** §10 "why?" lines of a 30/60-minute plan; the explicit-language line is left out (the learner just picked it). */
   const whyLines = (plan?.why ?? [])
@@ -224,7 +236,7 @@ function JournalHome() {
                 value: (
                   <>
                     <span data-testid="ticket-ride">{ride}</span>
-                    {!resume && <span className="j-punch"> · {tj('journey.ticket.punch')}</span>}
+                    {rest ? nextLine && <span className="j-punch" data-testid="ticket-next"> · {nextLine}</span> : !resume && <span className="j-punch"> · {tj('journey.ticket.punch')}</span>}
                   </>
                 ),
                 wide: true,
@@ -250,10 +262,19 @@ function JournalHome() {
               )
             }
           />
-          <button type="button" className="j-cta" data-testid={resume ? 'resume' : 'start'} onClick={board} disabled={!resume && !audio && plan?.steps === 0}>
-            {resume ? tj('journey.resume') : place ? tj('journey.board', { city: g(place.city) }) : tj('journey.boardPlain')}
-            <small>{audio ? t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint') : tj('journey.boardSub')}</small>
-          </button>
+          {rest ? (
+            // learner check round 6 (N6): nothing to board right now — the calm next step is the bookshop (reading
+            // only, nothing graded), never a disabled button
+            <button type="button" className="j-cta" data-testid="rest-bookshop" onClick={() => nav.go(`/library/${l}`)}>
+              {tj('journey.rest.cta')}
+              <small>{tj('journey.rest.sub')}</small>
+            </button>
+          ) : (
+            <button type="button" className="j-cta" data-testid={resume ? 'resume' : 'start'} onClick={board}>
+              {resume ? tj('journey.resume') : place ? tj('journey.board', { city: g(place.city) }) : tj('journey.boardPlain')}
+              <small>{audio ? t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint') : tj('journey.boardSub')}</small>
+            </button>
+          )}
           {resume && (
             <button
               type="button"

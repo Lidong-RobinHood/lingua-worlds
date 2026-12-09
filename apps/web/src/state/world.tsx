@@ -41,7 +41,7 @@ export function worldsOf(s: WithWorlds): WorldDefinition[] {
   return s.packs.flatMap((p) => (p.pack.world ? [p.pack.world] : []));
 }
 
-export function WorldProvider({ lang, neutralRoute, announce, children }: { /** the language in use: the route's language (a trial lesson, a deep link) or the learner's current language */ lang?: string; /** true before a profile exists (welcome): the neutral look */ neutralRoute: boolean; announce(world: WorldDefinition | undefined): string; children: ReactNode }) {
+export function WorldProvider({ lang, uiLang, neutralRoute, announce, children }: { /** the language in use: the route's language (a trial lesson, a deep link) or the learner's current language */ lang?: string; /** the app language: a switch clears the last announcement (learner check round 6 N7) */ uiLang?: string; /** true before a profile exists (welcome): the neutral look */ neutralRoute: boolean; announce(world: WorldDefinition | undefined): string; children: ReactNode }) {
   const s = useServices();
   const worlds = useMemo(() => worldsOf(s), [s]);
   const [prefs, setPrefsState] = useState<AppearancePrefs>(() => s.appearance.readPrefs());
@@ -59,6 +59,14 @@ export function WorldProvider({ lang, neutralRoute, announce, children }: { /** 
   announceRef.current = announce;
 
   useEffect(() => s.appearance.subscribe(() => setOsTick((t) => t + 1)), [s]);
+  // learner check round 6 (N7): the polite status line keeps its last sentence; after an app-language switch it would
+  // still name the earlier world in the earlier language (and a screen reader could read it out again), so it empties
+  const shownUi = useRef(uiLang);
+  useEffect(() => {
+    if (shownUi.current === uiLang) return;
+    shownUi.current = uiLang;
+    setAnnouncement('');
+  }, [uiLang]);
 
   const worldOfLang = (lang: string | undefined) => s.packs.find((p) => p.pack.manifest.lang === lang)?.pack.world?.id;
   const known = (id: string | undefined) => (id && worlds.some((w) => w.id === id) ? id : undefined);

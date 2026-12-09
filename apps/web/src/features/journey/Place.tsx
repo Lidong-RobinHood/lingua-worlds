@@ -59,7 +59,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
   const line = guide.greetings.find((x) => !x.placeId) ?? guide.greetings[0];
   const visits = (stamps ?? []).filter((x) => x.placeId === place.id).length;
   const start = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${context}${query.sound === 'off' ? '&sound=off' : ''}&place=${encodeURIComponent(place.id)}`, { replace: true });
-  const ride = !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.nothing') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
+  const ride = !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
 
   return (
     <main className="screen j-place" data-testid="place" data-place={place.id}>
