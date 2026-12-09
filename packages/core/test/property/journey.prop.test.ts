@@ -104,6 +104,37 @@ describe('trip stops (property)', () => {
   });
 });
 
+describe('upcoming cities on the trip (property; owner decision 9 Dec 2026)', () => {
+  const upIds = ['xx.upcoming.p', 'xx.upcoming.q', 'xx.upcoming.r'];
+  // stamps may even carry an upcoming id (a corrupt backup): it must never show as a visit
+  const anyStampsArb = fc.array(
+    fc
+      .record({ placeId: fc.constantFrom(...placeIds, ...upIds), sessionId: fc.string({ minLength: 1, maxLength: 4 }), ts: fc.integer({ min: 0, max: 10_000 }), day: fc.integer({ min: 1, max: 28 }) })
+      .map((x) => makeStamp({ profileId: 'p1', placeId: x.placeId, sessionId: x.sessionId, ts: x.ts, dayKey: `2026-12-${String(x.day).padStart(2, '0')}` })),
+    { maxLength: 30 },
+  );
+
+  it('are never visited or today’s, carry no visits, keep their order after the places, and leave the real places unchanged', () => {
+    fc.assert(
+      fc.property(anyStampsArb, fc.integer({ min: 1, max: 28 }), fc.integer({ min: 0, max: 4 }), fc.shuffledSubarray(upIds), (stamps, day, n, up) => {
+        const places = placeIds.slice(0, n).map((id) => ({ id }));
+        const upcoming = up.map((id) => ({ id }));
+        const dayKey = `2026-12-${String(day).padStart(2, '0')}`;
+        const t = tripStops(places, stamps, dayKey, upcoming);
+        expect(t.map((x) => x.place)).toEqual([...places, ...upcoming]);
+        expect(t.slice(0, places.length)).toEqual(tripStops(places, stamps, dayKey));
+        for (const x of t.slice(places.length)) {
+          expect(x.state).toBe('unwritten');
+          expect(x.visits).toBe(0);
+          expect(x.arrived).toBe(false);
+          expect(x.firstTs).toBeUndefined();
+        }
+        expect(t.filter((x) => x.state === 'unwritten').length).toBe(upcoming.length);
+      }),
+    );
+  });
+});
+
 describe('journal line (property)', () => {
   const rank = { typed: 0, pieces: 1, echo: 2 } as const;
   const attemptArb: fc.Arbitrary<OutputAttempt> = fc.record({

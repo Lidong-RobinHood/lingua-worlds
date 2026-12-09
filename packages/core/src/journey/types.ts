@@ -128,6 +128,26 @@ export interface PackJourney {
   /** One local guide per language (owner decision, 7 Dec 2026). */
   guide: PackGuide;
   places: PackPlace[];
+  /** Optional (owner decision 9 Dec 2026, ADR-0056 P11): cities further along the line, shown on the trip map as
+   *  "Not written yet" — never a place to visit, never counted. Sources live in the pack's PROVENANCE, not here. */
+  upcoming?: PackUpcoming;
+}
+
+/** A city that is announced but not written yet: names only (no scene, no themes, no stamp). */
+export interface UpcomingStop {
+  /** `<lang>.upcoming.<slug>`; when the city becomes a real place it gets a place id and leaves this list. */
+  id: string;
+  city: JourneyText;
+  station?: JourneyText;
+  /** The line or train that reaches it from the stop before. */
+  line?: JourneyText;
+}
+
+export interface PackUpcoming {
+  /** After the pack's places, in order along the same line. */
+  stops: UpcomingStop[];
+  /** Separate lines elsewhere (never drawn as connected to the main line): a start and its stops. */
+  lines?: { line: JourneyText; origin: UpcomingStop; stops: UpcomingStop[] }[];
 }
 
 // ---------- the learner's records (lang DB v3) ----------

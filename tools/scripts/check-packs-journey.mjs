@@ -23,6 +23,13 @@ export function journeyChecks(dir, id, check) {
   check("journey: review label on every place; facts marked not re-checked until someone did", places.every((p) => ['unreviewed', 'approved'].includes(p.review) && ['not-rechecked', 'checked'].includes(p.factCheck)));
   const withTips = places.filter((p) => p.realLife);
   if (withTips.length) check('journey: real-life tip cards (optional) have 1–4 tips and a checked date', withTips.every((p) => p.realLife.tips?.length >= 1 && p.realLife.tips.length <= 4 && /^\d{4}-\d{2}-\d{2}$/.test(p.realLife.checked ?? '')), `${withTips.length} place(s)`);
+  if (j.upcoming) {
+    const ups = [...(j.upcoming.stops ?? []), ...(j.upcoming.lines ?? []).flatMap((l) => [l.origin, ...(l.stops ?? [])])];
+    const upTexts = [...(j.upcoming.lines ?? []).map((l) => l.line), ...ups.flatMap((u) => [u?.city, u?.station, u?.line].filter(Boolean))];
+    const badUp = upTexts.filter((t) => !t?.text || support.some((l) => !t.gloss?.[l] || link.test(t.gloss[l])) || link.test(t.text));
+    const ids = [...places.map((p) => p.id), ...ups.map((u) => u?.id)];
+    check('journey: upcoming cities ("not written yet") have their own ids and are worded in every support language, no links', ups.length >= 1 && ups.every((u) => u?.id?.startsWith(`${id}.upcoming.`) && u.city) && new Set(ids).size === ids.length && badUp.length === 0, `${ups.length} upcoming`);
+  }
   const hex = (p) => p && Object.values(p).length > 0 && Object.values(p).every((v) => /^#[0-9a-f]{6}$/.test(v));
   check('journey: day and night palettes for the UI and the scenes', ['day', 'night'].every((m) => hex(j.palettes?.[m]) && hex(j.scenePalettes?.[m])));
   check('journey: provenance recorded (content/journey/PROVENANCE.md)', existsSync(resolve(dir, 'journey/PROVENANCE.md')));
