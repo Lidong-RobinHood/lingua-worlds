@@ -43,6 +43,9 @@ export default defineConfig({
         // The spike and the packs folder are separate sites under the same origin.
         navigateFallbackDenylist: [/\/spike\//, /\/packs\//],
         cleanupOutdatedCaches: true,
+        // A filled pack's sentence file is > 2 MiB (level fill, owner 9 Dec 2026: "download can be bigger"); it stays
+        // precached so lessons work offline. Pack content is outside the install budget (check:bundle).
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Seed clips (~40 MB) are not precached; each is cached on first play so it works offline afterwards.
         runtimeCaching: [{ urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-clips', expiration: { maxEntries: 3000 } } }],
       },

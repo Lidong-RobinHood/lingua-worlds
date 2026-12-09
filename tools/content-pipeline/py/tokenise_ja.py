@@ -126,6 +126,11 @@ def words(tagger, text: str):
     prev = None
     for w in units:
         pos1, pos2 = w.feature.pos1, w.feature.pos2
+        # a long-vowel mark UniDic splits off as a symbol (dialect でーれー) belongs to the word before it
+        if pos1 in PUNCT_POS and prev is not None and groups and groups[-1] is not None and set(w.surface) <= {"ー", "～", "〜"}:
+            groups[-1]["toks"].append(w)
+            prev = w
+            continue
         if pos1 in PUNCT_POS:
             prev_prefix = False
             prev = None

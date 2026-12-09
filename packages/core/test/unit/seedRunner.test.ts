@@ -1,6 +1,6 @@
 // M1 session helpers: content-row mapping, meaning-recall check, onboarding defaults.
 import { describe, expect, it } from 'vitest';
-import { checkGloss, dropLeaked, introOf, newProfile, seedUnitOf } from '../../src';
+import { checkGloss, dropLeaked, frontierPick, introOf, newProfile, seedUnitOf, seededRng } from '../../src';
 import type { ContentUnitRow, PackManifestLite, RecallTask } from '../../src';
 
 const lex: ContentUnitRow = { id: 'xx.lexeme.a', kind: 'lexeme', difficulty: 70, json: { record: { lemma: 'kaba', reading: 'ka-ba', glosses: { en: 'to place an order', de: 'bestellen' }, active: true }, order: 4 } };
@@ -75,5 +75,17 @@ describe('dropLeaked (§4 leakage)', () => {
     const b = task('b', 'Il part demain.', [8, 14]);
     const c = task('c', 'Elle chante bien.', [5, 11]);
     expect(dropLeaked([a, b, c]).map((s) => s.task.unitId)).toEqual(['a', 'c']);
+  });
+});
+
+describe('frontierPick prerequisites (§6.2 with §6.3a: units below the wide band are not taught)', () => {
+  const manifest: PackManifestLite = { id: 'xx', lang: 'xx', bcp47: 'xx', displayName: {}, tier: 'full', supportLanguages: [], lexemeEntry: 'read', releaseSlices: [], levels: [{ label: 'L2', cefrApprox: 'B1–B2', d0: 62 }], levelsReceptionOnly: true, frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, written_production: 6 }, skillOffsetOverrides: {} }, copy: { almost: '' } };
+  const g = (id: string, difficulty: number, prereqs: string[] = []) => ({ id, kind: 'grammar', order: difficulty, difficulty, prereqs });
+  const pick = (units: ReturnType<typeof g>[]) => frontierPick({ manifest, units, cards: [], events: [], selfRated: 'L2', n: 3, now: new Date(0), rng: seededRng(1), retrievability: () => 1 }).map((x) => x.unit.id);
+  it('a prerequisite far below the learner (below the wide band) does not block a unit at the frontier', () => {
+    expect(pick([g('low', 5), g('mid', 15, ['low']), g('front', 58, ['mid'])])).toContain('front');
+  });
+  it('a prerequisite inside the learner\'s reach still blocks until it is known', () => {
+    expect(pick([g('near', 56), g('front', 60, ['near'])])).not.toContain('front');
   });
 });

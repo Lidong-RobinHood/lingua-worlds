@@ -255,6 +255,16 @@ export function frontierPick(i: { plateauStretch?: boolean; /** ADR-0064: new un
     const c = i.cards.find((x) => x.unitId === unitId && x.status === 'active' && SKILL_OF[x.facet] === skill);
     return c ? i.retrievability(c, i.now) : 0;
   };
+  // §6.3a: a not-yet-introduced unit below the wide band is never taught by the frontier (placement or
+  // "I know this" marks it known), so as a prerequisite it cannot hold back a unit at the learner's level.
+  const belowReach = (id: string) => {
+    if (introduced.has(id)) return false;
+    const u = byId.get(id);
+    if (!u) return false;
+    const f = entryFacet(u);
+    const mu = { id, difficulty: u.difficulty ?? 0, ...(u.clusterId ? { clusterId: u.clusterId } : {}) };
+    return model.predict(mu, f, 'typed') > i.manifest.frontier.widenTo[1];
+  };
   const fus = i.units
     .filter((u) => !introduced.has(u.id) && (!i.only || i.only.has(u.id)))
     .map((u) => ({
@@ -262,7 +272,7 @@ export function frontierPick(i: { plateauStretch?: boolean; /** ADR-0064: new un
       difficulty: u.difficulty ?? 0,
       kind: u.kind,
       entryFacet: entryFacet(u),
-      prereqs: (u.prereqs ?? []).filter((p) => byId.has(p)), // prerequisites outside the installed slices cannot be studied here
+      prereqs: (u.prereqs ?? []).filter((p) => byId.has(p) && !belowReach(p)), // prerequisites outside the installed slices cannot be studied here
       hasContent: true, // assembled seed content always has its contexts (QC Q22)
       ...(u.clusterId ? { clusterId: u.clusterId } : {}),
       ...(u.register ? { register: u.register } : {}),
