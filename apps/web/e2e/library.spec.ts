@@ -67,13 +67,13 @@ test('Library (ES): levels, grammar detail, word search and detail, capture; axe
   await page.getByRole('button', { name: /Library · español/ }).click();
   await expect(page.getByTestId('lib-level-A1')).toHaveAttribute('aria-pressed', 'true');
 
-  // a B2 point is beyond the pilot slice: "not in your course yet", no practice button
+  // since the level fill (owner, 9 Dec 2026) a B2 point is in the course too: new, with its own sentences
+  // ("not in your course yet" is still checked below with a word outside the course)
   await page.getByTestId('lib-level-B2').click();
   const b2 = page.getByTestId('lib-grammar-card').first();
-  await expect(b2.getByTestId('lib-status')).toHaveAttribute('data-status', 'not-in-course');
+  await expect(b2.getByTestId('lib-status')).toHaveAttribute('data-status', 'new');
   await b2.locator('.lib-card-main').click();
-  await expect(page.getByTestId('lib-your-status')).toContainText('Not in your course yet');
-  await expect(page.getByTestId('lib-practice')).toHaveCount(0);
+  await expect(page.getByTestId('lib-your-status')).not.toContainText('Not in your course yet');
   await page.getByRole('button', { name: /Library · español/ }).click();
 
   // vocabulary: search a course word, open it

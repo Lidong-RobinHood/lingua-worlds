@@ -52,7 +52,10 @@ test('ES: Practice lists Write & talk; Settings Back returns to Me when opened f
   await expect(page.getByTestId('progress-es')).toBeVisible();
 });
 
-test('level step honesty: a pack whose content starts above the chosen level says so (JA), ES beginners see nothing; first lesson repeats it', async ({ page }) => {
+// Level step honesty: the note "Starter content here is around …" appears only when a pack's content starts above the
+// chosen level (logic: startsAbove, levelSpan.test.ts). Since the level fill (owner, 9 Dec 2026) every pack starts at
+// N5 / A1, so beginners see no note anywhere — on the level step, the first lesson or Today's plan card.
+test('level step honesty: with content from the first level, JA and ES beginners see no coverage note; first lesson neither', async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto('./');
   await page.getByRole('button', { name: 'Let’s start' }).click();
@@ -61,22 +64,17 @@ test('level step honesty: a pack whose content starts above the chosen level say
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByTestId('level-ja').getByRole('button', { name: 'Just starting', exact: true }).click();
   await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
-  await expect(page.getByTestId('level-ja').getByTestId('level-coverage')).toHaveText(/^Starter content here is around N\d(–N\d)?; beginner units are coming\.$/);
-  await expect(page.getByTestId('level-es').getByTestId('level-coverage')).toHaveCount(0);
+  await expect(page.getByTestId('level-coverage')).toHaveCount(0);
   // every level stays offered
   await expect(page.getByTestId('level-ja').getByRole('button', { name: /N5/ })).toBeVisible();
   await axe(page);
-  // choosing a covered level removes the note
-  await page.getByTestId('level-ja').getByRole('button', { name: /^N1/ }).click();
-  await expect(page.getByTestId('level-ja').getByTestId('level-coverage')).toHaveCount(0);
-  await page.getByTestId('level-ja').getByRole('button', { name: 'Just starting', exact: true }).click();
   await page.getByRole('button', { name: /Start my first lesson/ }).click();
   await page.getByTestId('floor-opener').waitFor();
-  await expect(page.getByTestId('level-coverage')).toBeVisible();
-  // S7: the same calm note on Today's plan card, and on the first card of any later session
+  await expect(page.getByTestId('level-coverage')).toHaveCount(0);
   await endLesson(page);
   await page.goto('./#/');
-  await expect(page.getByTestId('plan-card').getByTestId('level-coverage')).toHaveText(/^Starter content here is around N\d(–N\d)?; beginner units are coming\.$/);
+  await expect(page.getByTestId('plan-card')).toBeVisible();
+  await expect(page.getByTestId('plan-card').getByTestId('level-coverage')).toHaveCount(0);
   await axe(page);
 });
 
