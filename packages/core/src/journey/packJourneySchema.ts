@@ -86,6 +86,9 @@ export const packJourneySchema = z
             scene,
             review: z.enum(['unreviewed', 'approved']),
             factCheck: z.enum(['not-rechecked', 'checked']),
+            // owner decision 9 Dec 2026 (level + visits): the learner position d (0–100, the curriculum difficulty scale)
+            // at which this stop opens; the first place opens at 0
+            opensAt: z.number().int().min(0).max(100).optional(),
             realLife: z
               .object({ tips: z.array(text.extend({ text: z.string().min(1).max(REAL_LIFE_TIP_MAX) })).min(1).max(4), checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })
               .strict()
