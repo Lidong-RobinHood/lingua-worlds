@@ -8,7 +8,7 @@ import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
 import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
-import { glossAlternatives, normaliseGloss } from '../engine/answerCheck';
+import { checkMeaning, glossAlternatives } from '../engine/answerCheck';
 import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, piecesTokenizer, type PiecePoolEntry } from './Pieces';
 import { helpLangs } from '../profile/appLanguage';
 import { equivalentAnswers, plainGloss, type PackTaskCues } from './TaskCues';
@@ -166,18 +166,12 @@ export function introOf(row: ContentUnitRow, supportLangs: string[], grammarForm
   };
 }
 
-/** Meaning recall (R): any gloss alternative, accents folded; a whole-word alternative inside the answer counts. */
-export function checkGloss(response: string, alternatives: string[]): CheckResult {
-  const r = normaliseGloss(response);
-  if (!r.strict) return { correct: false, partial: null, errorTags: [] };
-  const words = ` ${r.folded} `;
-  for (const alt of alternatives) {
-    const a = normaliseGloss(alt);
-    if (!a.strict) continue;
-    if (a.strict === r.strict) return { correct: true, partial: null, acceptedAs: alt, errorTags: [] };
-    if (a.folded === r.folded || words.includes(` ${a.folded} `)) return { correct: true, partial: null, acceptedAs: alt, errorTags: [] };
-  }
-  return { correct: false, partial: null, errorTags: [] };
+/**
+ * Meaning recall (R): the whole answer must be a listed meaning (case, punctuation, accents, leading articles and
+ * inflection endings of `lang` tolerated; ADR-0062). Containing the word is not enough ("not green at all" is a miss).
+ */
+export function checkGloss(response: string, alternatives: readonly string[], lang?: string): CheckResult {
+  return checkMeaning(response, alternatives, lang);
 }
 
 
@@ -922,7 +916,7 @@ export class SeedRunner {
    * pack marks interchangeable for the unit (cues `same`; call `loadCues` first — the submit paths do). */
   check(task: RecallTask, pack: LanguagePack, response: string, mode: CheckMode = 'lenient'): CheckResult {
     if (task.checkWith === 'pack') return pack.check.check(response, { forms: equivalentAnswers(task.expected, this.cueCache.get(pack)?.items[task.unitId] ?? undefined), unitId: task.unitId, facet: task.facet }, { mode });
-    return checkGloss(response, task.expected);
+    return checkGloss(response, task.expected, task.expectedLang);
   }
 
   async submit(args: {

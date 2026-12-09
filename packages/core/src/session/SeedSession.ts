@@ -118,6 +118,8 @@ export interface RecallTask {
   cueLang: string;
   situation: string;
   expected: string[];
+  /** Meaning recall: the support language `expected` is written in (its tolerance rules apply, ADR-0062). */
+  expectedLang?: string;
   /** 'pack' = pack AnswerChecker (TL answer); 'gloss' = generic support-language normaliser. */
   checkWith: 'pack' | 'gloss';
   unreviewed: boolean;
@@ -136,7 +138,7 @@ export function buildRecallTask(u: SeedUnit, facet: FacetCode, ctx: ContentConte
   const base = { unitId: u.id, facet, contextId: ctx.id, text: ctx.text, cue: ctx.gloss[cueLang] ?? '', cueLang, situation: ctx.situation, unreviewed: ctx.review !== 'approved', ...(ctx.audio ? { clipHash: ctx.audio.clipHash } : {}) };
   if (facet === 'W') return { ...base, taskType: 'seed-cloze', blank: span, expected: [ctx.text.slice(span[0], span[1])], checkWith: 'pack' };
   const glossLang = supportLangs.find((l) => u.glosses?.[l]) ?? cueLang;
-  return { ...base, taskType: 'seed-meaning', highlight: span, expected: glossAlternatives(u.glosses?.[glossLang] ?? ''), checkWith: 'gloss' };
+  return { ...base, taskType: 'seed-meaning', highlight: span, expected: glossAlternatives(u.glosses?.[glossLang] ?? ''), ...(glossLang ? { expectedLang: glossLang } : {}), checkWith: 'gloss' };
 }
 
 export interface AnswerInput {
