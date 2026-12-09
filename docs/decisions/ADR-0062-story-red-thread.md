@@ -18,7 +18,7 @@ Owner request: "the night train is good but I need a red thread in the story, so
 5. Content is own, AI-drafted, `review: "unreviewed"` (the scene shows the AI-drafted note); the grandmother, the stall keeper and the postcard are fiction; the story names only places and cities already in `journey.json` and adds no real-world facts (PROVENANCE).
 
 ## 3. Proposed (conservative choices where the request was silent — for the owner's review)
-- **P1. Three visits close a written chapter** (pack data `visits: 3` in all three packs). A visit = a finished session at the place = a stamp; several on one day count (simple and honest; "distinct days" would be a stricter alternative).
+- **P1. Three visits close a written chapter** (pack data `visits: 3` in all three packs). A visit = a finished session at the place = a stamp; several on one day count (simple and honest; "distinct days" would be a stricter alternative). **Decided by the owner, 9 Dec 2026: keep it — three visits, same-day visits count.**
 - **P2. The chapter card replaces the Journal's date/line kicker** (the small "Wed, Dec 9 · Madrid – Valencia high-speed line" row with the little train) and the window strip is a little lower when the card shows, so the Board button stays on the first screen at 412 × 839. The rail line is still on the ticket's stations and the Trip.
 - **P3. The goal and next step on the card are in the app language**; the target language is in the scenes (the card is wayfinding). The card's "Read" opens the story sheet; the letter can be re-read there any time.
 - **P4. When every written chapter is closed**, the card shows the next chapter as "Coming" with the step "still being written — visit <city> any time meanwhile"; Board is never disabled by the story.
