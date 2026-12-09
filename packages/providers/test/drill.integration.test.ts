@@ -137,6 +137,19 @@ describe('ADR-0064 on the ES fixture', () => {
     for (const q of built.questions) expect(inLevel.has(q.item.unitId)).toBe(true);
   });
 
+  it('"start new ones of this level": a lesson plan limited to one level and part (reviews and new units), without audits', async () => {
+    const { runner, meet } = await setup(6);
+    const label = levels[1]!.label;
+    const inLevel = new Set(levelUnitIds(units, levels, label, 'grammar'));
+    await meet(units.filter((u) => !inLevel.has(u.id)).slice(0, 8).map((u) => u.id));
+    for (const m of [undefined, manifest]) {
+      const plan = await runner.plan({ profileId: 'p1', lang: LANG, minutes: 5, profile: 'grow', supportLangs: ['en'], ...(m ? { manifest: m } : {}), focus: { levels, label, part: 'grammar' } });
+      expect(plan.steps.length).toBeGreaterThan(0);
+      for (const st of plan.steps) expect(inLevel.has(st.task.unitId)).toBe(true);
+      expect(plan.steps.some((st) => st.audit)).toBe(false);
+    }
+  });
+
   it('"Test this level" is the §26.2 challenge over the level band: only that level\'s units, challenge events, never mastery', async () => {
     const { runner, repo, repos, clock, advance } = await setup(5);
     const placement = new PlacementService(repos, runner, clock, seededRng(55));

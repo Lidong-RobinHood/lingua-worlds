@@ -4,7 +4,7 @@
 // is not a mixed block and is never mastery-eligible (§8.1 rule 6). Nothing here stores anything new.
 import { DRILL } from '../config/defaults';
 import { deriveMistakes, isMixedBlock, mistakeRoundPlan, type MistakeGroup } from '../engine/Mistakes';
-import { libraryLevelOf, type LibraryLevelBand } from '../library/Library';
+import { levelUnitIds, type LevelPart, type LibraryLevelBand } from '../library/Library';
 import type { ContentUnitRow } from '../model/rows';
 import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
@@ -12,13 +12,6 @@ import type { SchedulerService } from '../scheduler/SchedulerService';
 import { uuidv7 } from '../util/ids';
 import { buildRecallTask, entryFacet, type RecallTask, type SessionStep } from './SeedSession';
 import { introOf, seedUnitOf, type SeedRunner, type UnitIntro } from './SeedRunner';
-
-export type LevelPart = 'grammar' | 'words';
-
-/** Units of one Library level (the Library's own rule, `libraryLevelOf`) in one part: words = lexemes, grammar = the rest. */
-export function levelUnitIds(rows: readonly Pick<ContentUnitRow, 'id' | 'kind' | 'difficulty'>[], levels: readonly LibraryLevelBand[], label: string, part?: LevelPart): string[] {
-  return rows.filter((r) => libraryLevelOf(r.difficulty, levels) === label && (part === undefined || (part === 'words') === (r.kind === 'lexeme'))).map((r) => r.id);
-}
 
 /** The jump-ahead band of one level (§26.2 `ChallengeScope.band`, inclusive): above the previous level's `upTo`, up to its own (the last one open-ended to `top`). */
 export function levelBand(label: string, levels: readonly LibraryLevelBand[], top: number): [number, number] {

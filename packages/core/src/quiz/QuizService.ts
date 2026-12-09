@@ -5,8 +5,7 @@ import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
 import type { SchedulerService } from '../scheduler/SchedulerService';
 import { uuidv7 } from '../util/ids';
-import type { LibraryLevelBand } from '../library/Library';
-import { levelUnitIds } from '../session/DrillService';
+import { levelUnitIds, type LibraryLevelBand } from '../library/Library';
 import { buildQuizRound, quizCard, quizEvent, type PackQuiz, type PackQuizItem, type QuizAnswer, type QuizQuestion } from './Quiz';
 
 export class QuizService {
