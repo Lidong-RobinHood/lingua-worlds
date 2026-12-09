@@ -112,8 +112,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   }, [firstDone, nav]);
 
   useEffect(() => {
-    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}${query.place ? `&place=${encodeURIComponent(query.place)}` : ''}`, { replace: true });
-  }, [id, nav, lang, minutes, query.context, query.sound, query.first, query.resume, query.place]);
+    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}${query.place ? `&place=${encodeURIComponent(query.place)}` : ''}${query.level ? `&level=${encodeURIComponent(query.level)}&part=${query.part === 'words' ? 'words' : 'grammar'}` : ''}`, { replace: true });
+  }, [id, nav, lang, minutes, query.context, query.sound, query.first, query.resume, query.place, query.level, query.part]);
 
   // ADR-0056 phase 3: a session started elsewhere (Trip, Practice, Library, a language sheet) happens at today's place
   // too, so it wears the same frame and ends on the same stamp. Not the very first lesson of onboarding.
@@ -150,7 +150,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       const left = query.resume === '1' ? resumeFor(await s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY), lang, s.clock.localDayKey(s.clock.now())) : undefined;
       // learner check S3: planned exactly as the ticket plans it (floor, manifest, §9.7 theme of the day, sound); pieces
       // from the pack's splitter or its build-time tokens (ADR-0059)
-      const { plan: p, list, themed } = await planSession({ s, entry, profile, langs, lang, minutes, context: query.context ?? 'home', soundOff, withPieces: true, ...(left ? { resumed: { sceneIds: left.scenes ?? [] } } : {}) });
+      const { plan: p, list, themed } = await planSession({ s, entry, profile, langs, lang, minutes, context: query.context ?? 'home', soundOff, withPieces: true, ...(left ? { resumed: { sceneIds: left.scenes ?? [] } } : {}), ...(query.level ? { focus: { level: query.level, ...(query.part === 'words' || query.part === 'grammar' ? { part: query.part } : {}) } } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
       setFloorReport(p.deep?.floor ?? p.screen?.floor);

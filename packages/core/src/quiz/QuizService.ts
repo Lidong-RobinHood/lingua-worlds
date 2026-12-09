@@ -5,6 +5,7 @@ import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
 import type { SchedulerService } from '../scheduler/SchedulerService';
 import { uuidv7 } from '../util/ids';
+import { levelUnitIds, type LibraryLevelBand } from '../library/Library';
 import { buildQuizRound, quizCard, quizEvent, type PackQuiz, type PackQuizItem, type QuizAnswer, type QuizQuestion } from './Quiz';
 
 export class QuizService {
@@ -16,9 +17,12 @@ export class QuizService {
     private readonly deviceId: () => Promise<string>,
   ) {}
 
-  async build(a: { profileId: string; lang: string; quiz: PackQuiz }): Promise<{ sessionId: string; questions: QuizQuestion[] }> {
-    const cards = await (await this.repos.lang(a.lang)).listCards(a.profileId);
-    const met = new Set(a.quiz.items.map((it) => it.unitId).filter((u) => quizCard(cards, u)));
+  /** `level` (ADR-0064): only the met grammar units of that Library level (the Library's own level rule). */
+  async build(a: { profileId: string; lang: string; quiz: PackQuiz; level?: { label: string; levels: readonly LibraryLevelBand[] } }): Promise<{ sessionId: string; questions: QuizQuestion[] }> {
+    const repo = await this.repos.lang(a.lang);
+    const cards = await repo.listCards(a.profileId);
+    const inLevel = a.level ? new Set(levelUnitIds(await repo.listUnits(), a.level.levels, a.level.label)) : undefined;
+    const met = new Set(a.quiz.items.map((it) => it.unitId).filter((u) => quizCard(cards, u) && (!inLevel || inLevel.has(u))));
     return { sessionId: uuidv7(this.clock, this.rng), questions: buildQuizRound({ quiz: a.quiz, metUnitIds: met, rng: this.rng.fork('quiz') }) };
   }
 

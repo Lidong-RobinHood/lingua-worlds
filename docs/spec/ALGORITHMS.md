@@ -133,6 +133,8 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | *Added for the grammar quiz (`ENGINE_PARAMS_VERSION` 10, ADR-0061)* | | |
 | `EVIDENCE_WEIGHT.quiz` / `EVIDENCE_WEIGHT.quizMiss` | 0.5 / 0.5 (a right quiz answer is Hard, a miss is Again, on the grammar unit's entry card; never mastery-eligible, never a recall, transfer or lapse for mastery) | §3.3, §8.1, §8.2 |
 | `QUIZ` | `{items: 8}` (questions per Practice quiz round, the five types mixed, met grammar units only, one question per unit while units last) | §3.3, UI_SPEC §3.19 |
+| *Added for "Your mistakes" and Library level practice (`ENGINE_PARAMS_VERSION` 11, ADR-0064)* | | |
+| `DRILL` | `{items: 8}` (items per "Practise these" round over recent mistakes and per Library level round over met units; normal grading, eligible for mastery only when the round mixes ≥ 2 clusters) | §13a, UI_SPEC §3.19, §3.17a |
 
 ---
 
@@ -842,6 +844,30 @@ recurrenceAlert(tag): boolean = piecesWithTag(tag, 28 d) > 3       // → target
 ```
 Feedback shows at most 3 categories per piece (W1 principle 5).
 Unit tests: duplicate errors increment one row; error cloze created once; focus = top 3; recurrence threshold.
+
+### 13a. "Your mistakes" and focused rounds (`engine/Mistakes.ts`, `session/DrillService.ts`; ADR-0064)
+A read-only view over the review log; nothing new is stored (no reason, no row; the §13 bank keeps its writers).
+```ts
+deriveMistakes(events, now, windowDays = ERROR_FOCUS_WINDOW_DAYS): MistakeGroup[]
+  // miss = kind review | audit | transfer, correct === false, typed text non-empty, not voided ("I was right"), ts in window
+  // fixed = a later event, same unit + facet, correct, no hint, not pieces, not overridden, in ANOTHER context
+  // one row per (facet, context, normalised answer), newest kept; groups per unit, newest first
+mistakeRoundPlan(groups, max = DRILL.items): { unitId, facet, avoid: contextIds[] }[]   // open groups only
+isMixedBlock(items) = distinct(clusterId ?? unitId) >= 2                                   // §8.1 rule 6
+```
+- "Practise these" asks each open unit again on the facet of its newest miss, in a practice context (§5) that is **not**
+  any context it was missed in (and not one with the same sentence); a unit without such a context is left out. A
+  missed item is not re-asked inside the round (it is already in the list); §14 rescue offers apply as in sessions.
+- Library level rounds ask up to `DRILL.items` **met** units of one level (active card; weakest retrievability first)
+  in the part asked (grammar units or words); units not met yet start through a normal lesson limited to that level
+  (frontier and §26.1 unchanged) or the level test (§26.2, never mastery).
+- Both rounds are normal reviews (§3.3 grading, FSRS, §26.4 misconception, §14). A round is a **block**: its events
+  are mastery-eligible only when `isMixedBlock` holds; a single-cluster round is like the remedial block (never eligible).
+  The §8.2 gap and context rules apply unchanged, so a same-day repeat never adds a recall.
+- Rounds sit outside the session plan, like the grammar quiz and the jump-ahead challenge (no immersion-floor slots).
+Unit tests: miss/fix rules (hint, pieces, override, other facet, quiz never fix; void removes); window and dedupe;
+round avoids every missed context; mixed-block rule; level rounds draw only that level's units. Property: the list is
+the same for any order of the events and for a JSON copy (replayable).
 
 ---
 

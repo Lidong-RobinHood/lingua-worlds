@@ -22,12 +22,14 @@ export interface PlanInput {
   resumed?: { sceneIds: readonly string[] };
   /** pieces for the cards (only the lesson needs them) */
   withPieces?: boolean;
+  /** ADR-0064: a lesson limited to one Library level (and part) — "start new ones of this level" */
+  focus?: { level: string; part?: 'grammar' | 'words' };
 }
 
 export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list: DeepItem[]; themed: Awaited<ReturnType<typeof loadThemes>> }> {
   const pl = i.langs.find((l) => l.lang === i.lang);
   if (!pl) throw new Error(`no profile language ${i.lang}`);
-  const [floor, themed, tokenize] = await Promise.all([i.entry.loadFloor(), loadThemes(i.entry.pack), i.withPieces ? piecesTokenizer(i.entry.pack) : Promise.resolve(undefined)]);
+  const [floor, themed, tokenize, lib] = await Promise.all([i.entry.loadFloor(), loadThemes(i.entry.pack), i.withPieces ? piecesTokenizer(i.entry.pack) : Promise.resolve(undefined), i.focus ? i.entry.pack.library?.load() : undefined]);
   const plan = await i.s.runner.plan({
     profileId: i.profile.id,
     lang: i.lang,
@@ -42,6 +44,7 @@ export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list:
     context: i.context as PickerContext,
     ...(i.resumed ? { resumed: i.resumed } : {}),
     ...(tokenize ? { tokenize } : {}),
+    ...(i.focus && lib ? { focus: { levels: lib.levels, label: i.focus.level, ...(i.focus.part ? { part: i.focus.part } : {}) } } : {}),
   });
   return { plan, list: itemsOf(plan), themed };
 }

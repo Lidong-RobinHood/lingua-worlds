@@ -11,3 +11,4 @@ export { SeedRunner } from './session/SeedRunner';
 export { JourneyService } from './journey/JourneyService';
 export { CornerService } from './corner/CornerService';
 export { QuizService } from './quiz/QuizService';
+export { DrillService } from './session/DrillService';

@@ -23,7 +23,7 @@ import { practiceTrail, type TrailState } from '../fun/PracticeTrail';
 import { forecastNewBudget } from '../engine/NewItemBudget';
 import { auditCandidates, closeWeek, forSession, honestMasteryRate, isScreenContext, isoWeekKey, onAuditEvent, pickAuditContext, scheduleWeek, type AuditRow, type AuditStats } from '../engine/AuditService';
 import { foldMastery, type FacetMastery, type UnitMasteryState } from '../engine/MasteryService';
-import { libraryStatuses } from '../library/Library';
+import { levelUnitIds, libraryStatuses, type LevelPart, type LibraryLevelBand } from '../library/Library';
 import { localDayStart } from '../util/day';
 import { buildCleanRun, deeperPassAllowed, judgeCleanRun, needsCleanRun, probationReview, type CleanRunResult } from '../engine/ChallengeService';
 import { applyKnowledgeWrites, type KnowledgeWrite } from '../engine/KnowledgeEffects';
@@ -236,7 +236,7 @@ export function dropLeaked(steps: SessionStep[]): SessionStep[] {
 export type FrontierPick = Picked & { unit: FrontierUnit & { seed: SeedUnit } };
 
 /** Learner model from the self-rated seed + review log, then §6.3 selectNew over the units not yet introduced. */
-export function frontierPick(i: { plateauStretch?: boolean; manifest: PackManifestLite; units: SeedUnit[]; cards: CardRow[]; events: ReviewEvent[]; selfRated: string | undefined; n: number; now: Date; rng: Rng; retrievability: (c: CardRow, now: Date) => number }): FrontierPick[] {
+export function frontierPick(i: { plateauStretch?: boolean; /** ADR-0064: new units only from these (prerequisites still see all) */ only?: ReadonlySet<string>; manifest: PackManifestLite; units: SeedUnit[]; cards: CardRow[]; events: ReviewEvent[]; selfRated: string | undefined; n: number; now: Date; rng: Rng; retrievability: (c: CardRow, now: Date) => number }): FrontierPick[] {
   const byId = new Map(i.units.map((u) => [u.id, u]));
   const model = buildLearnerModel({
     params: i.manifest.frontier,
@@ -254,7 +254,7 @@ export function frontierPick(i: { plateauStretch?: boolean; manifest: PackManife
     return c ? i.retrievability(c, i.now) : 0;
   };
   const fus = i.units
-    .filter((u) => !introduced.has(u.id))
+    .filter((u) => !introduced.has(u.id) && (!i.only || i.only.has(u.id)))
     .map((u) => ({
       id: u.id,
       difficulty: u.difficulty ?? 0,
@@ -334,7 +334,7 @@ export class SeedRunner {
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
   /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -345,6 +345,7 @@ export class SeedRunner {
     const cards = stored.map((c) => back.find((b) => b.unitId === c.unitId && b.facet === c.facet) ?? c);
     const units = rows.map(seedUnitOf);
     const byId = new Map(units.map((u) => [u.id, u]));
+    const focusIds = args.focus ? new Set(levelUnitIds(rows, args.focus.levels, args.focus.label, args.focus.part)) : undefined;
     const newToday = new Set(cards.filter((c) => c.introducedAt !== undefined && this.clock.localDayKey(new Date(c.introducedAt)) === today).map((c) => c.unitId)).size;
     const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === args.lang);
     const events = await repo.listEvents(args.profileId);
@@ -358,19 +359,19 @@ export class SeedRunner {
     // §15: the daily budget comes from the 30-day forecast of the review load (existing cards + N new per day).
     const forecast = forecastNewBudget({ profile: args.profile, weeklyMinutesTarget: pl?.weeklyMinutesTarget ?? 140, guard: guard.level, cards, todayStart: localDayStart((d) => this.clock.localDayKey(d), now), scheduler: this.sched });
     const newBudget = remainingNewToday(forecast, newToday, 0);
-    let candidates = units;
+    let candidates = focusIds ? units.filter((u) => focusIds.has(u.id)) : units;
     const nearestIds = new Set<string>();
     if (args.manifest) {
       // §18 'stretch-week' plateau action: new items aim at 80 % success while it lasts (ADR-0041)
       const stretch = await this.repos.core.getSetting<{ until: number }>(args.profileId, `stretch:${args.lang}`);
-      const frontier = frontierPick({ plateauStretch: !!stretch && now.getTime() < stretch.until, manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
+      const frontier = frontierPick({ plateauStretch: !!stretch && now.getTime() < stretch.until, ...(focusIds ? { only: focusIds } : {}), manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
       candidates = frontier.map((x, k) => ({ ...x.unit.seed, order: k }));
       for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
     }
     const priority = guard.level === 'ok' ? undefined : (c: CardRow) => guardOrder(c, now.getTime(), (x) => this.sched.retrievability(x, now));
     // §26.5 evening new / morning review (setting "eveningNew", default on)
     const evening = (await this.repos.core.getSetting<boolean>(args.profileId, 'eveningNew')) ?? true;
-    const plan = planSeedSession({ units: candidates, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today, newBudget, ...(priority ? { priority } : {}), bonus: (c) => morningBonus(this.clock, now, c, evening), newWeight: newWeightAt(this.clock, now, evening) });
+    const plan = planSeedSession({ units: candidates, cards: focusIds ? cards.filter((c) => focusIds.has(c.unitId)) : cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today, newBudget, ...(priority ? { priority } : {}), bonus: (c) => morningBonus(this.clock, now, c, evening), newWeight: newWeightAt(this.clock, now, evening) });
     const steps: SessionStep[] = [];
     const prof = await this.repos.core.getProfile(args.profileId);
     const cueLangs = cueLanguages(args.supportLangs, prof?.repertoire.languages ?? []);
@@ -398,7 +399,7 @@ export class SeedRunner {
     // §17: the week's audits are scheduled on plan; up to AUDIT_PER_SESSION go into a screen session (never audio).
     const audits = await this.scheduleAudits(repo, args.profileId, rows, events, now);
     const context = args.context ?? 'home';
-    if (args.floor && isScreenContext({ mode: 'screen', context })) {
+    if (args.floor && !focusIds && isScreenContext({ mode: 'screen', context })) {
       const items = forSession({ audits, weekKey: isoWeekKey(today), gate: { mode: 'screen', context }, sttCheckPassed: false });
       const auditSteps: SessionStep[] = [];
       for (const a of items) {
@@ -632,24 +633,27 @@ export class SeedRunner {
   }
 
   /** A recall task for one unit/facet (practice context rotation); used by placement and challenges. */
-  async taskForUnit(args: { profileId: string; lang: string; unit: SeedUnit; facet: FacetCode; supportLangs: string[]; avoid?: string; preferUnseen?: boolean }): Promise<RecallTask | undefined> {
+  async taskForUnit(args: { profileId: string; lang: string; unit: SeedUnit; facet: FacetCode; supportLangs: string[]; avoid?: string | readonly string[]; preferUnseen?: boolean }): Promise<RecallTask | undefined> {
     const repo = await this.repos.lang(args.lang);
     const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('unit-task'), slang: 'recognition', events: await repo.listEvents(args.profileId), cards: await repo.listCards(args.profileId) };
     return this.taskFor(tc, args.unit, args.facet, args.avoid, false, args.preferUnseen);
   }
 
-  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoid?: string, audit = false, preferUnseen = false): Promise<RecallTask | undefined> {
+  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoidAny?: string | readonly string[], audit = false, preferUnseen = false): Promise<RecallTask | undefined> {
+    // one id: the §26.4 re-ask (relaxed when the unit has no other context); a list: ADR-0064 "Practise these" (strict)
+    const avoid = typeof avoidAny === 'string' ? avoidAny : undefined;
+    const avoidIds = typeof avoidAny === 'string' ? undefined : avoidAny;
     const [contexts, seen] = await Promise.all([tc.repo.contextsForUnit(u.id), tc.repo.listContextsSeen(tc.profileId, u.id)]);
     const byCtx = new Map(contexts.map((c) => [c.id, c]));
     const voided = new Set(tc.events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
     const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
     const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
     const requireUnseen = preferUnseen || needsUnseenContext(tc.events, u.id, facet);
-    const rot = { unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) };
+    const rot = { unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(avoidIds?.length ? { avoidIds } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) };
     // §17: an audit uses a held-out context when the unit has one, else one not shown recently
     const picked = audit ? pickAuditContext({ ...rot, now: this.clock.now().getTime() }) : { context: rotateContext({ ...rot, purpose: 'practice' }), heldOut: false };
     const ctx = picked?.context;
-    if (!picked || !ctx || ctx.id === avoid) return undefined;
+    if (!picked || !ctx || ctx.id === avoid || avoidIds?.includes(ctx.id)) return undefined;
     // §26.6: rotate the cue language away from the unit's last cue (text mode only until paraphrases/pictures exist).
     const lastEv = tc.events.filter((e) => e.unitId === u.id && e.cueLang).sort((a, b) => b.ts - a.ts)[0];
     const cue = chooseCue({ langs: tc.cueLangs.filter((l) => ctx.gloss[l]), modes: ['text'], ...(lastEv?.cueLang ? { last: { lang: lastEv.cueLang, mode: 'text' as const } } : {}), rng: tc.rng });
@@ -939,6 +943,8 @@ export class SeedRunner {
     format?: 'typed' | 'pieces';
     /** Picker context of the session (word pieces on the re-ask only on screen). */
     context?: PickerContext;
+    /** ADR-0064: a round from one cluster only is not a mixed block (§8.1 rule 6): normal review, never eligible. */
+    singleCluster?: boolean;
   }): Promise<SubmitResult> {
     const { step, pack } = args;
     const lang = pack.manifest.lang;
@@ -968,7 +974,7 @@ export class SeedRunner {
     // §17: an audit item still open this week is logged as kind 'audit' and updates the audit row and counters
     const auditOpen = step.audit ? (await repo.listAudits(args.profileId, 'scheduled')).some((a) => a.id === step.audit!.auditId) : false;
     const priorEvents = auditOpen ? await repo.listEvents(args.profileId) : [];
-    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
+    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun || args.singleCluster ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
     // §26.2 probation: an Again before probationUntil on a challenge-seeded card resets it to New (ADR-0039 item 4)
     const probation = g.event.rating !== undefined ? probationReview({ card, rating: g.event.rating, ts: g.event.ts }) : undefined;
     if (probation?.reset && probation.card) g.card = probation.card;

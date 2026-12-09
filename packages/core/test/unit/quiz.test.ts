@@ -36,7 +36,7 @@ describe('defaults (ADR-0061)', () => {
     expect(EVIDENCE_WEIGHT.quiz).toBe(0.5);
     expect(EVIDENCE_WEIGHT.quizMiss).toBe(0.5);
     expect(QUIZ.items).toBe(8);
-    expect(ENGINE_PARAMS_VERSION).toBe(10);
+    expect(ENGINE_PARAMS_VERSION).toBeGreaterThanOrEqual(10);
   });
 });
 

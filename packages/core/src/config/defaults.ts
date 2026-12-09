@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 10;
+export const ENGINE_PARAMS_VERSION = 11;
 
 export const DAY_START_HOUR = 4;
 
@@ -55,6 +55,8 @@ export const EVIDENCE_WEIGHT = {
 
 /** ADR-0061 grammar quiz (ENGINE_PARAMS_VERSION 10): questions per round (the five types mixed, met units only). */
 export const QUIZ = { items: 8 } as const;
+/** ADR-0064 (ENGINE_PARAMS_VERSION 11): items per "Practise these" (mistakes) and per Library level round (met units). */
+export const DRILL = { items: 8 } as const;
 
 /** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen. */
 export const PIECES_MAX_STABILITY_DAYS = 2;

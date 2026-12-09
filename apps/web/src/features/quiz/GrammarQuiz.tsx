@@ -15,7 +15,8 @@ import '../session/pieces.css';
 
 type Run = { id: string; qs: QuizQuestion[]; join: string; i: number; right: number };
 
-export function GrammarQuiz({ lang }: { lang: string }) {
+/** `level` (ADR-0064): the round only uses that Library level's met grammar points. */
+export function GrammarQuiz({ lang, level }: { lang: string; level?: string }) {
   const s = useServices();
   const { t, lang: ui } = useI18n();
   const nav = useNav();
@@ -29,14 +30,15 @@ export function GrammarQuiz({ lang }: { lang: string }) {
   const start = () => {
     if (!pack?.quiz || !profile) return setRun(null);
     void pack.quiz.load().then(async (quiz) => {
-      const r = await s.quiz.build({ profileId: profile.id, lang, quiz });
+      const levels = level ? (await pack.library?.load())?.levels : undefined;
+      const r = await s.quiz.build({ profileId: profile.id, lang, quiz, ...(level ? { level: { label: level, levels: levels ?? [] } } : {}) });
       shownAt.current = s.clock.now().getTime();
       setRun(r.questions.length ? { id: r.sessionId, qs: r.questions, join: quiz.join, i: 0, right: 0 } : null);
     });
   };
-  useEffect(start, [pack, profile, lang, s]);
+  useEffect(start, [pack, profile, lang, s, level]);
   if (!pack || !profile) return null;
-  const close = () => nav.go('/practice');
+  const close = () => nav.go(level ? `/library/${encodeURIComponent(lang)}?level=${encodeURIComponent(level)}` : '/practice');
   if (!run)
     return (
       <Screen title={t('quiz.link', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: close }}>

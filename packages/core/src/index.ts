@@ -61,6 +61,7 @@ export * from './engine/PlateauDetector';
 export * from './engine/WhyProbeService';
 export * from './engine/CoverageEstimator';
 export * from './engine/ErrorBank';
+export * from './engine/Mistakes';
 export * from './engine/NewItemBudget';
 export * from './session/Allocator';
 export * from './session/DeepSessionTemplate';
@@ -108,4 +109,6 @@ export * from './session/MockExamService';
 // ADR-0061 grammar quiz (pure parts; the service loads with the engine chunk)
 export * from './quiz/Quiz';
 export * from './quiz/QuizService';
+// ADR-0064 mistakes list and focused rounds (the service loads with the engine chunk)
+export * from './session/DrillService';
 export * from './session/overrideOffer';

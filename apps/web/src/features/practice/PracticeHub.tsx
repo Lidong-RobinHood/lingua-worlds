@@ -1,4 +1,4 @@
-// ADR-0048 Practice hub (UI_SPEC §2 `#/practice`): four plain shelves — Listen · Read · Speak & write · Play — over the
+// ADR-0048 Practice hub (UI_SPEC §2 `#/practice`): plain shelves — Look again (ADR-0064) · Listen · Read · Speak & write · Play — over the
 // existing screens. Entries a study pack has no content for are hidden (no empty rooms). Generic: everything comes
 // from the packs (story, AI profile, exam) and the existing routes.
 import type { ReactNode } from 'react';
@@ -34,7 +34,13 @@ export function PracticeHub() {
     <Tile key={`ep-${p.manifest.lang}`} icon="ear" tone="ornament" label={t('practice.episode', { lang: name(p) })} onClick={() => nav.go(`/commute?lang=${enc(p.manifest.lang)}&minutes=10&context=walk`)} />,
     ...(p.story ? [<Tile key={`st-${p.manifest.lang}`} icon="book" tone="ornament" label={t('story.link', { lang: name(p) })} onClick={() => nav.go(`/story/${enc(p.manifest.lang)}`)} />] : []),
   ]);
+  // ADR-0064: look again at recent mistakes, and practise or test one level (the Library's levels)
+  const again = study.flatMap((p) => [
+    <Tile key={`mis-${p.manifest.lang}`} icon="sparkle" tone="accent" label={t('practice.mistakes', { lang: name(p) })} testId="practice-mistakes" onClick={() => nav.go(`/mistakes/${enc(p.manifest.lang)}`)} />,
+    ...(p.library ? [<Tile key={`lv-${p.manifest.lang}`} icon="trophy" tone="accent" label={t('practice.levels', { lang: name(p) })} testId="practice-levels" onClick={() => nav.go(`/levels/${enc(p.manifest.lang)}`)} />] : []),
+  ]);
   const shelves: { title: string; tiles: ReactNode[] }[] = [
+    { title: t('practice.again'), tiles: again },
     { title: t('practice.listen'), tiles: listen },
     {
       title: t('practice.read'),
