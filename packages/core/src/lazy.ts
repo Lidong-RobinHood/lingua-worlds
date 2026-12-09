@@ -10,3 +10,4 @@ export { SchedulerService } from './scheduler/SchedulerService';
 export { SeedRunner } from './session/SeedRunner';
 export { JourneyService } from './journey/JourneyService';
 export { CornerService } from './corner/CornerService';
+export { QuizService } from './quiz/QuizService';

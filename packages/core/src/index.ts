@@ -103,4 +103,7 @@ export * from './fun/FunWiring';
 export * from './fun/FunService';
 export * from './engine/MockExam';
 export * from './session/MockExamService';
+// ADR-0061 grammar quiz (pure parts; the service loads with the engine chunk)
+export * from './quiz/Quiz';
+export * from './quiz/QuizService';
 export * from './session/overrideOffer';

@@ -130,6 +130,9 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | *Added for the Library corner (`ENGINE_PARAMS_VERSION` 9, ADR-0058 Proposed)* | | |
 | `CORNER` | `{articleWords: [80, 180], articleChars: [200, 400], phrases: [3, 5], fetchCount: 3, topicMaxChars: 60, keepMax: 30, generatedSentenceMaxChars: 220, generatedMaxSentences: 16}` (shipped article length in words / characters, phrases per media card, articles per "Fetch new articles" tap, learner topic length, own articles kept per language, clean-up caps for AI-written sentences; reading practice only — no effect on scheduling, ratings or mastery) | UI_SPEC §3.17b, LANGUAGE_PACK_SPEC §3.17e, PROMPTS §7 |
 | `PROMPT_TEMPERATURE.corner` | 0.7 (corner-article@1) | PROMPTS §7 |
+| *Added for the grammar quiz (`ENGINE_PARAMS_VERSION` 10, ADR-0061)* | | |
+| `EVIDENCE_WEIGHT.quiz` / `EVIDENCE_WEIGHT.quizMiss` | 0.5 / 0.5 (a right quiz answer is Hard, a miss is Again, on the grammar unit's entry card; never mastery-eligible, never a recall, transfer or lapse for mastery) | §3.3, §8.1, §8.2 |
+| `QUIZ` | `{items: 8}` (questions per Practice quiz round, the five types mixed, met grammar units only, one question per unit while units last) | §3.3, UI_SPEC §3.19 |
 
 ---
 
@@ -280,6 +283,8 @@ evaluate(g: Grade, rt: RtClass): { rating?: Rating; weight: number; masteryEligi
     case 'probe':    return { weight: 1.0, masteryEligible: false };                                // seeds via §6.4 only
     case 'pretest':  return { weight: EVIDENCE_WEIGHT.pretest, masteryEligible: false };            // FSRS untouched (§26.1)
     case 'challenge': return { weight: 1.0, masteryEligible: false };                               // seeds via §26.2 only
+    case 'quiz':      return g.correct ? { rating: 2, weight: EVIDENCE_WEIGHT.quiz, masteryEligible: false }  // ADR-0061 grammar quiz:
+                             : { rating: 1, weight: EVIDENCE_WEIGHT.quizMiss, masteryEligible: false };  // counts a little, never mastery
     case 'self_report':
       if (g.selfReport === 'again') return { rating: 1, weight: 1.0, masteryEligible: false };       // failure is trustworthy
       return { rating: 2, weight: EVIDENCE_WEIGHT.self_report, masteryEligible: false };             // 'knew' (screen buttons / recap only) → Hard
@@ -305,6 +310,7 @@ evaluate(g: Grade, rt: RtClass): { rating?: Rating; weight: number; masteryEligi
 - Correct-but-unsure counts as weak (Hard) and never as a mastery recall (binding).
 - "I was right" override: the learner may override an auto-check; the event gets `overridden: true`, rating Hard, weight 0.6, never eligible. It is not offered when the answer shares no letter or character with any accepted answer after normalisation (clearly unrelated input such as "zzz"; `session/overrideOffer.ts`, learner verification 3 Dec 2026).
 - A `why?` probe (§19) may downgrade the rating before it is applied.
+- `quiz` (ADR-0061): the Practice grammar quiz (choose the grammar, which nuance fits, sentence order ★, particle / small word, spot the mistake) — multiple choice with near-miss options outside sessions. A right answer is Hard at `EVIDENCE_WEIGHT.quiz` (0.5), a miss Again at `EVIDENCE_WEIGHT.quizMiss` (0.5), both on the unit's entry card (W, or R for recognition-only), regardless of RT; no sure/unsure, so never a misconception. FSRS moves like any rated event (it has no partial ratings; the weight acts on the level estimate of §6.1 with the `mc4` guess rate). Never mastery-eligible; §8.2 ignores quiz events (no recall, transfer, needs-refresh or revoke), although like any rating they count as the unit's latest rating for the 7-day gap.
 - `reorderTask` = typed reordering tasks (curriculum `core.grammar.sentence_build`, LANGUAGE_PACK_SPEC §3.13a): they train word order and move FSRS, but all words are given, so they are never mastery recalls.
 - Headset buttons can only produce `self_report: 'again'` (Again) or a skip (exposure); "knew" exists only on on-screen buttons and in the 10-second recap (§12) **[ADR-0007]**.
 
@@ -548,7 +554,7 @@ Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the le
 
 ### 8.1 Rules (binding)
 1. **No tiles, no word banks.** Production tasks are typed or spoken. Exception (ADR-0047): the `pieces` easier step — screen only, offered for a new item's first typed attempt, the re-ask after a miss and reviews with stability < `PIECES_MAX_STABILITY_DAYS`, profile setting "Offer word pieces"; never for a single word that the pack does not split (tokeniser, hyphen or apostrophe), whatever its length — it stays typed, no letter chunks (ADR-0047 addenda 2 and 3); distractors are whole words or tokens of other answers; a correct build is Hard at `EVIDENCE_WEIGHT.pieces` and never a mastery recall or transfer.
-2. **MC only for perception** (facet A and audio-discrimination formats), always with ≥ 1 near-miss distractor (differs by one feature: pitch pattern, vowel length, nasal quality, voicing, homophone kanji). Other MC exists only in Mock-Exam mode **[ADR-0005]**.
+2. **MC only for perception** (facet A and audio-discrimination formats), always with ≥ 1 near-miss distractor (differs by one feature: pitch pattern, vowel length, nasal quality, voicing, homophone kanji). Other MC exists only in Mock-Exam mode **[ADR-0005]** and in the Practice grammar quiz (ADR-0061: near-miss options only; Hard / Again at weight 0.5; never mastery-eligible; never a recall, transfer or lapse for mastery).
 3. **Context rotation** over the unit's context pool including register (§5; tiers: 6–10 own contexts for tracked units, own + borrowed for receptive-only lexemes, ≥ 3 for user units).
 4. **Mixed clusters, no revealing headers** (§6.3, §9).
 5. **Sure/unsure**: correct-but-unsure is weak (§3); sure-and-wrong is a misconception (§26.4).
@@ -560,6 +566,7 @@ Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the le
 ```ts
 onEvent(e: ReviewEvent) {
   const m = mastery(e.unitId, e.facet);
+  if (e.kind === 'quiz') return;                                                      // ADR-0061: quiz answers never touch mastery
   if (e.kind === 'audit' && e.correct === false) return revoke(m, e);                // failed audit revokes
   if (e.rating === 1 && m.masteredAt) {                                               // lapse on a mastered facet
     if (m.needsRefreshSince != null) {                                                // already "needs refresh"
