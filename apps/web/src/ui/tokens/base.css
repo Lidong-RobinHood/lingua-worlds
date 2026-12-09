@@ -125,7 +125,8 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .seg:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 1px; }
 .seg[aria-pressed='true'] { border-bottom: 2px solid var(--c-primary); }
 /* learner check 9 Dec 2026: a highlighted tap word keeps the highlight (`.seg { background: none }` came later and won) */
-.seg.mark { background: var(--c-accent); color: var(--c-on-accent); border-radius: var(--r-sm); }
+.seg.mark { background: var(--c-primary-soft); color: var(--c-text); border-bottom: 2px solid var(--c-primary); border-radius: var(--r-sm); }
+.seg.mark rt { color: var(--c-text); }
 /* the answered sentence repeated in the feedback panel, and a hook's own example kept smaller than it */
 .fb-sentence .tl { font-size: var(--t-lg); line-height: 1.6; margin: 0; }
 .fb-panel .hook-notes .tl { font-size: var(--t-md); }
