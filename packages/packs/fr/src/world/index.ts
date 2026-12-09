@@ -1,4 +1,5 @@
-// LANGUAGE_PACK_SPEC §3.16 world for fr (ADR-0014): fr-cafe, Pigeon, carnet. One theme, one mascot (park list).
+// LANGUAGE_PACK_SPEC §3.16 world for fr (ADR-0014): Pigeon and the carnet. One mascot (park list); the colour theme
+// went with ADR-0048 (owner decision 9 Dec 2026): colours and reading type come from the journey data.
 // Mascot copy and collectible phrases: AI-drafted, unreviewed. No guilt copy (UI_SPEC §11). Phrases are stored
 // without typographic spaces; the pack's display typography adds them (UI_SPEC §6).
 import type { WorldDefinition } from '@lw/core';
@@ -6,15 +7,6 @@ import type { WorldDefinition } from '@lw/core';
 export const world: WorldDefinition = {
   id: 'fr',
   name: { en: 'Café', de: 'Café', zh: '咖啡馆' },
-  defaultTheme: 'fr-cafe',
-  themes: [
-    {
-      id: 'fr-cafe',
-      modes: ['light', 'dark'],
-      aaTable: 'docs/worlds/AA-fr-cafe.md',
-      chrome: { light: { themeColor: '#233a5e', bg: '#f7f1e8' }, dark: { themeColor: '#1a1714', bg: '#1a1714' } },
-    },
-  ],
   mascots: [{ id: 'pigeon', name: 'Pigeon', expressions: ['neutral', 'happy', 'wow', 'oops-kind', 'thinking', 'sleepy'] }],
   defaultMascot: 'pigeon',
   progressMetaphor: {
@@ -45,7 +37,6 @@ export const world: WorldDefinition = {
     welcomeBack: { en: ['Welcome back!'], de: ['Willkommen zurück!'], zh: ['欢迎回来！'] },
     worldLoaded: { en: ['Bienvenue au café!'], de: ['Willkommen im Café!'], zh: ['欢迎来到咖啡馆！'] },
   },
-  loadTheme: () => import('./themes/fr-cafe.css'),
   loadArt: () => import('./art').then((m) => m.art),
   culturalReviewNote: 'packages/packs/fr/src/world/CULTURAL_REVIEW.md',
 };

@@ -276,24 +276,24 @@ Easy reads and things to watch, for any pack that declares the `corner` capabili
 ## 4. Worlds, tokens and theming
 
 ### 4.1 Root attributes (set before first paint by the bootstrap script from local settings)
-`<html lang="<uiLang>" data-shell="journey" data-world="<packId|neutral>" data-theme="<themeId>" data-mode="light|dark" data-motion="full|reduced" data-focus="off|on" data-calm="off|on" data-contrast="normal|high">`. ADR-0056: the pre-paint script also puts the journey colours last used on the root (`--jd-*` day, `--jn-*` night, `--sd-*` / `--sn-*` scenes; stored by the appearance adapter under `lingua-worlds:shell-skin`, custom properties with plain colour values only) and sets `<meta name="theme-color">` to the page colour of the mode; `ui/tokens/train.css` (first stylesheet) maps them onto the §4.2 tokens, so no other colours flash at start. Content blocks carry their own `lang` attributes (TL, support language).
+`<html lang="<uiLang>" data-shell="journey" data-world="<packId|neutral>" data-mode="light|dark" data-motion="full|reduced" data-focus="off|on" data-calm="off|on" data-contrast="normal|high">`. ADR-0056: the pre-paint script also puts the journey colours last used on the root (`--jd-*` day, `--jn-*` night, `--sd-*` / `--sn-*` scenes, and the pack's reading type `--font-text --lh-text --fs-reading`; stored by the appearance adapter under `lingua-worlds:shell-skin`, custom properties with plain values only) and sets `<meta name="theme-color">` to the page colour of the mode; `ui/tokens/train.css` (first stylesheet) maps them onto the §4.2 tokens, so no other colours flash at start. Content blocks carry their own `lang` attributes (TL, support language).
 
 ### 4.2 Token set (names fixed; W7b §6.2)
 ADR-0048 addendum (owner decision, 3 Dec 2026): **one coherent cartoon look.** Shape, the shared type tokens and motion are defined once in `base.css`; a world defines only the colour tokens, its reading type (`--font-text --lh-text --fs-reading`) and its pattern. A world never overrides a shape, outline, shadow, UI/heading type or motion token (checked in `aa.test.ts`).
 - Colour (every world, light and dark): `--c-bg --c-surface --c-surface-2 --c-text --c-text-muted --c-primary --c-on-primary --c-accent --c-on-accent --c-ok --c-retry --c-line --c-focus --c-ornament --c-ornament-2` (light and dark).
 - Shape (base.css only): `--r-sm --r-md --r-lg --r-pill --bw --e-1 --e-2 --e-3 --frame-style` and the app-shell tokens `--r-btn --r-card --r-sheet --depth --bw-chunky`; elevation is a hard offset shadow in `--c-line-edge` (cartoon outline language).
-- Type: `--font-display --font-script --font-ui --lh-heading --fs-body-min` (base.css only; rounded display face) and `--font-text --lh-text --fs-reading` (per world: the reading face for the target language, §6); global scale `--t-xs … --t-hero` and `--text-scale: 1 | 1.15 | 1.3 | 1.5`.
+- Type: `--font-display --font-script --font-ui --lh-heading --fs-body-min` (base.css only; rounded display face) and `--font-text --lh-text --fs-reading` (per pack: the reading face for the target language, §6; from the pack's journey data `reading`, base.css otherwise); global scale `--t-xs … --t-hero` and `--text-scale: 1 | 1.15 | 1.3 | 1.5`.
 - Motion (base.css only): `--ease-world` (short bouncy spring), `--motion-energy` (1), durations `--d-instant 80ms --d-fast 140ms --d-base 240ms --d-slow 420ms --d-reward 900ms`, `--reward-style`.
-- Pattern: `--pattern-bg`, `--pattern-opacity`. Spacing `--s-0 … --s-8` (4 px base). Z-layers: base 0 / sticky 10 / sheet 20 / toast 30 / modal 40.
+- Spacing `--s-0 … --s-8` (4 px base). Z-layers: base 0 / sticky 10 / sheet 20 / toast 30 / modal 40.
 - Neutral world (`data-world="neutral"`) for Settings/About when no pack is pinned.
 
 ### 4.3 Files
 ```
 apps/web/src/ui/tokens/base.css            # world-neutral scales
 apps/web/src/ui/tokens/modes.css           # reduced motion, focus, calm, high contrast, forced-colors
-packages/packs/<id>/src/world/themes/<themeId>.css   # [data-theme="<themeId>"][data-mode="light|dark"] { … }
+apps/web/src/ui/tokens/train.css           # ADR-0056 journey look: maps the pack's journey palettes onto the tokens
 ```
-Default themes (ADR-0014): `ja-sakura`, `fr-cafe`, `es-azulejo` — one theme and one mascot per world until after the ES pilot; extra themes (`ja-tokyo`, `ja-manga`, `fr-nouveau`, `fr-provence`, `es-verbena`, `es-costa`) are [P]. Only the active world's CSS, ornaments, fonts and sfx are loaded; others are prefetched on idle (not with Save-Data).
+The pack colour themes of ADR-0014/ADR-0048 (`ja-sakura`, `fr-cafe`, `es-azulejo`) were removed on 9 Dec 2026 (owner decision; superseded by ADR-0056): colours and reading type come from the pack's journey data. One mascot per world until after the ES pilot. Only the active world's art (mascot, album) is loaded.
 
 ### 4.4 Mascots, collectibles, originality
 - Mascot rig slots: `#body #head #eyes #mouth #brows #cheeks #prop-left #prop-right #accessory #fx #speech-anchor`; 6 expressions (neutral, happy, wow, oops-kind, thinking, sleepy); CSS classes `idle react-correct react-retry celebrate`; sizes 56 / 120 / 240 px; ≤ 10 KB; `aria-hidden`.
@@ -416,9 +416,8 @@ Font loading: preload one critical file per world; JP tiered subsets (kana + cor
 |---|---|
 | HTML + critical CSS | ≤ 14 KB |
 | Initial JS (shell + React + router) | ≤ 150 KB gz (React; route-level code-split; providers lazy) |
-| World CSS | ≤ 12 KB gz per world |
 | Fonts on first load | ≤ 150 KB WOFF2 |
-| Mascot / ornaments | ≤ 10 KB / ≤ 15 KB per theme |
+| Mascot | ≤ 10 KB per world |
 | SFX per world | ≤ 150 KB |
 | LCP / TTI (throttled 4G mid phone) | < 2.0 s / < 3.0 s |
 | Precached install (no packs) | ≤ 1.5 MB |

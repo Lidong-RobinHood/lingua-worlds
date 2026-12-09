@@ -333,7 +333,6 @@ Worlds, mascots, progress metaphors (stamp book / carnet / mosaic …), sound ki
 ```ts
 export interface WorldDefinition {
   id: string;                         // = pack id, used as data-world
-  themes: { id: string; tokensCss: string /* path */; modes: ('light'|'dark')[]; aaTable: string /* path to contrast report */ }[];
   fonts: { role: 'display' | 'text' | 'script' | 'ui'; family: string; licenceId: string; subset: string }[];
   ornaments: string;                  // SVG sprite path: divider, corner, bullet, badge-frame, bubble-tail, 2 pattern tiles
   mascots: { id: string; svg: string; expressions: ['neutral','happy','wow','oops-kind','thinking','sleepy']; voiceSheet: string }[];
@@ -400,6 +399,7 @@ interface PackJourney { version: 1;
   rail: { line: JourneyText; service: JourneyText; origin: { city: JourneyText; station: JourneyText } };
   palettes: { day: JourneyUiPalette; night: JourneyUiPalette };            // 18 UI_SPEC §4.2 colours + frame, bar, onBar, onBarMuted, stamp
   scenePalettes: { day: JourneyScenePalette; night: JourneyScenePalette }; // colours of the drawn scenes (decoration)
+  reading?: { font: string /* unquoted CSS font list */; lineHeight: number; size: string /* rem */ };  // UI_SPEC §6 reading type
   guide: { id: string; name: JourneyText; role: Record<string, string>; portrait: GuidePortrait;
            greetings: (JourneyText & { id: string; placeId?: string })[] };
   places: { id: string; city: JourneyText; name: JourneyText; station: JourneyText; themeIds: string[];
@@ -410,6 +410,7 @@ interface JourneyText { text: string; gloss: Record<string, string> }       // t
 - **One local guide per language** and at least one **place**. A place is the scene of the normal mixed session (it names the pack's §3.17c session themes that play there); it is not a lesson and owns no items. Place ids (`<lang>.place.<slug>`) are permanent: the learner's passport stamps are keyed by them.
 - **Rail feel from data:** line, service and station names and the train's colours come from the pack, so each country's railway looks and reads like itself; the shell contains no language data.
 - **Scenes are numbers, not pictures:** a ground grid (`g` green, `r` road, `p` paved, `w` water, `t` track) and parts of the app's isometric kit (house, shop, station, stall, tree, lantern, bridge, train, gate, table, sign, person), the guide standing in it exactly once, plus a distant layer (hills, skyline or coast). The guide's portrait is a list of parts and colours. No image files, so no licence rows.
+- **Reading type (optional):** the target language's reading face, line height and size (UI_SPEC §6), set on the root with the palettes in day and night; it replaced the reading type of the removed ADR-0048 colour themes (owner decision 9 Dec 2026). Without it the base type is used.
 - **Palettes:** every text pair of the day and night UI palette meets WCAG AA (test `apps/web/src/ui/worlds/journeyAa.test.ts`, reports `docs/worlds/AA-journey-<pack>.md`).
 - **Honest labels:** places and guide lines are AI-drafted (`review`), real-world names are not re-checked until someone did (`factCheck`); the Journal shows the note. Provenance: `content/journey/PROVENANCE.md`.
 - **Real-life tips (optional, ADR-0056 addendum):** `realLife` gives 1–4 short target-language tips for visiting the real place (each glossed in every support language, at most 120 characters, no links) and the day the facts were checked. The stamp moment shows them as "If you go there — or have been" with the translation on request and "Checked <date> — opening times can change". Sources go in `PROVENANCE.md`, never into the app; a pack without the field shows no card.
@@ -490,7 +491,7 @@ A pack fails CI unless every applicable line passes. `pilot` packs may mark line
 - [ ] Cultural-review note present.
 
 **Budgets**
-- [ ] Core shard ≤ 5 MB; each audio shard ≤ 25 MB; world CSS ≤ 12 KB gz; fonts on first load ≤ 150 KB.
+- [ ] Core shard ≤ 5 MB; each audio shard ≤ 25 MB; fonts on first load ≤ 150 KB.
 
 ---
 
@@ -502,7 +503,7 @@ A pack fails CI unless every applicable line passes. `pilot` packs may mark line
 4. **Curriculum**: produce `spec/curriculum/<id>/` with the shared schema (continuous difficulty, prereqs, spiral). Never invent a new schema field without an ADR.
 5. **Tier B**: inflection engine from rule tables + golden fixtures (write fixtures FIRST, then code until green); deinflection; reading aids.
 6. **Content**: run the pipeline (`CONTENT_PIPELINE.md`): contexts with held-outs, glosses, QC, audio pre-generation with a licence-checked voice.
-7. **World**: tokens (light/dark + AA report), fonts with glyph test, mascot rig (original; provenance entry), progress metaphor, sound kit, scenes, transition style, mascot copy, cultural-review note.
+7. **World**: journey palettes (day/night + AA report, §3.17d) and reading type, fonts with glyph test, mascot rig (original; provenance entry), progress metaphor, sound kit, scenes, transition style, mascot copy, cultural-review note.
 8. **Tier C**: prosody, register lexicon + natural layer, culture data with fact-check pipeline, AI profile, typology + curated TransferMaps for the source languages you support (others fall back to typology defaults), script/memory aids, exam mappings, story season, PD readers/media canon.
 9. **Licences**: ledger rows, NOTICE/CREDITS entries, runtime datasets declared with CORS-tested URLs.
 10. **Promote**: when the checklist passes for the target tier, set `tier` to `pilot` (badge) or `full`; publish the pack to the packs site; register the pack in `apps/web/src/app/packRegistry.ts` (one line).

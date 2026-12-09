@@ -109,12 +109,22 @@ export interface PlaceRealLife {
   checked: string;
 }
 
+/** UI_SPEC §6: the reading typeface (an unquoted CSS font list), line height and reading size (rem). */
+export interface JourneyReading {
+  font: string;
+  lineHeight: number;
+  size: string;
+}
+
 export interface PackJourney {
   version: 1;
   /** The country's rail feel: line and service names, where the first ticket starts. Colours are in the palettes. */
   rail: { line: JourneyText; service: JourneyText; origin: { city: JourneyText; station: JourneyText } };
   palettes: { day: JourneyUiPalette; night: JourneyUiPalette };
   scenePalettes: { day: JourneyScenePalette; night: JourneyScenePalette };
+  /** UI_SPEC §6 reading type for target-language text, in day and night (moved from the removed ADR-0048 world themes,
+   *  9 Dec 2026). Without it the base type of the app is used. */
+  reading?: JourneyReading;
   /** One local guide per language (owner decision, 7 Dec 2026). */
   guide: PackGuide;
   places: PackPlace[];

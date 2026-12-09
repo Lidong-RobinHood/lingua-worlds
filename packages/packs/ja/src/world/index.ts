@@ -1,19 +1,11 @@
-// LANGUAGE_PACK_SPEC §3.16 world for ja (ADR-0014): ja-sakura, Kitsu-tan, stamp book. One theme, one mascot (park list).
+// LANGUAGE_PACK_SPEC §3.16 world for ja (ADR-0014): Kitsu-tan and the stamp book. One mascot (park list); the colour
+// theme went with ADR-0048 (owner decision 9 Dec 2026): colours and reading type come from the journey data.
 // Mascot copy and collectible phrases: AI-drafted, unreviewed. No guilt copy (UI_SPEC §11).
 import type { WorldDefinition } from '@lw/core';
 
 export const world: WorldDefinition = {
   id: 'ja',
   name: { en: 'Sakura', de: 'Sakura', zh: '樱花' },
-  defaultTheme: 'ja-sakura',
-  themes: [
-    {
-      id: 'ja-sakura',
-      modes: ['light', 'dark'],
-      aaTable: 'docs/worlds/AA-ja-sakura.md',
-      chrome: { light: { themeColor: '#a8345a', bg: '#fdf6f4' }, dark: { themeColor: '#1c1418', bg: '#1c1418' } },
-    },
-  ],
   mascots: [{ id: 'kitsu-tan', name: 'Kitsu-tan', expressions: ['neutral', 'happy', 'wow', 'oops-kind', 'thinking', 'sleepy'] }],
   defaultMascot: 'kitsu-tan',
   progressMetaphor: {
@@ -44,7 +36,6 @@ export const world: WorldDefinition = {
     welcomeBack: { en: ['Welcome back!'], de: ['Willkommen zurück!'], zh: ['欢迎回来！'] },
     worldLoaded: { en: ['Konnichiwa from the sakura world!'], de: ['Konnichiwa aus der Sakura-Welt!'], zh: ['来自樱花世界的问候！'] },
   },
-  loadTheme: () => import('./themes/ja-sakura.css'),
   loadArt: () => import('./art').then((m) => m.art),
   culturalReviewNote: 'packages/packs/ja/src/world/CULTURAL_REVIEW.md',
 };

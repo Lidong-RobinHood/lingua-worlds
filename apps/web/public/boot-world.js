@@ -23,7 +23,6 @@
   var motion = media('(prefers-reduced-motion: reduce)') ? 'reduced' : 'full';
   var contrast = media('(prefers-contrast: more)') ? 'high' : 'normal';
   root.setAttribute('data-world', last.world || 'neutral');
-  root.setAttribute('data-theme', last.theme || 'neutral');
   root.setAttribute('data-mode', mode);
   root.setAttribute('data-motion', motion);
   root.setAttribute('data-contrast', contrast);

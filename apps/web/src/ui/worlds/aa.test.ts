@@ -1,5 +1,6 @@
-// AA reports (ROADMAP M3 item 3, LANGUAGE_PACK_SPEC §7 World, UI_SPEC §7): every world's token pairs in light and
-// dark meet WCAG 2.2 AA (text 4.5:1, UI 3:1); high contrast meets AAA (7:1). The committed reports in docs/worlds/
+// AA reports (ROADMAP M3 item 3, LANGUAGE_PACK_SPEC §7 World, UI_SPEC §7): the neutral token pairs of base.css in light
+// and dark meet WCAG 2.2 AA (text 4.5:1, UI 3:1); high contrast meets AAA (7:1). The pack colour themes of ADR-0048 are
+// gone (owner decision 9 Dec 2026); the pack palettes are checked in journeyAa.test.ts. The committed reports in docs/worlds/
 // must match what this test computes: regenerate them with `WRITE_AA=1 pnpm vitest run --project unit aa.test`.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,13 +18,7 @@ interface WorldCss {
   light: string;
   dark: string;
 }
-const WORLDS: WorldCss[] = [
-  { theme: 'neutral', file: BASE, light: ':root', dark: ":root[data-world='neutral'][data-mode='dark']" },
-  ...['ja/ja-sakura', 'fr/fr-cafe', 'es/es-azulejo'].map((p) => {
-    const [pack, theme] = p.split('/') as [string, string];
-    return { theme, file: `packages/packs/${pack}/src/world/themes/${theme}.css`, light: `[data-theme='${theme}'][data-mode='light']`, dark: `[data-theme='${theme}'][data-mode='dark']` };
-  }),
-];
+const WORLDS: WorldCss[] = [{ theme: 'neutral', file: BASE, light: ':root', dark: ":root[data-world='neutral'][data-mode='dark']" }];
 const HC = { light: ":root[data-contrast='high'][data-mode='light']", dark: ":root[data-contrast='high'][data-mode='dark']" };
 
 function modes(w: WorldCss) {
@@ -55,7 +50,7 @@ function report(w: WorldCss): string {
     table(checkPairs(dark, 'AA')),
     '',
   ];
-  if (w.theme === 'neutral') {
+  {
     const modesCss = read(MODES);
     parts.push(
       '## High contrast (every world, `modes.css`, AAA: text ≥ 7:1)',
@@ -69,8 +64,6 @@ function report(w: WorldCss): string {
       table(checkPairs(tokensOf(modesCss, HC.dark), 'AAA')),
       '',
     );
-  } else {
-    parts.push('High contrast: this world uses the generic AAA token set of `modes.css` (see `AA-neutral.md`); its ornaments stay.', '');
   }
   return parts.join('\n');
 }
@@ -85,13 +78,10 @@ describe('world token sets (UI_SPEC §4.2)', () => {
     for (const k of SHARED_LOOK_TOKENS) expect(t[k], k).toBeDefined();
   });
   for (const w of WORLDS) {
-    it(`${w.theme} defines every colour token in light and dark, its reading type and pattern, and no shared-look token`, () => {
+    it(`${w.theme} defines every colour token in light and dark and the base reading type`, () => {
       const { light, darkOwn } = modes(w);
       for (const k of [...COLOUR_TOKENS, ...OTHER_TOKENS]) expect(light[k], `${w.theme} light ${k}`).toBeDefined();
       for (const k of COLOUR_TOKENS) expect(darkOwn[k], `${w.theme} dark ${k}`).toBeDefined();
-      if (w.file === BASE) return;
-      const css = read(w.file).replace(/\/\*[\s\S]*?\*\//g, '');
-      for (const k of SHARED_LOOK_TOKENS) expect(css.includes(`${k}:`), `${w.theme} must not set ${k}`).toBe(false);
     });
   }
 });

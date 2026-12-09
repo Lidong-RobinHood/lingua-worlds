@@ -1,8 +1,7 @@
 // Pack worlds (LANGUAGE_PACK_SPEC §3.16 and §7 World checklist, UI_SPEC §4.3/§4.4/§10): run over every pack, so the
 // ES world is checked by the same code as JA and FR (golden rule 2).
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { MASCOT_EVENTS, MASCOT_EXPRESSIONS, MASCOT_SLOTS } from '@lw/core';
 import type { LanguagePack } from '@lw/core';
@@ -22,19 +21,13 @@ describe.each(PACKS.map((p) => [p.manifest.id, p] as const))('world of pack %s',
   it('is declared and matches the manifest world summary (per-pack default world)', () => {
     expect(w).toBeDefined();
     expect(w.id).toBe(pack.manifest.id);
-    expect(pack.manifest.world).toEqual({ id: w.id, defaultTheme: w.defaultTheme, themes: w.themes.map((t) => t.id), mascots: w.mascots.map((m) => m.id), defaultMascot: w.defaultMascot });
-    // park list: one theme and one mascot per world until after the ES pilot
-    expect(w.themes).toHaveLength(1);
+    expect(pack.manifest.world).toEqual({ id: w.id, mascots: w.mascots.map((m) => m.id), defaultMascot: w.defaultMascot });
+    // park list: one mascot per world until after the ES pilot
     expect(w.mascots).toHaveLength(1);
     expect(['wipe', 'flip', 'fade']).toContain(w.transition);
   });
-  it('theme CSS ≤ 12 KB gz, light + dark, with its AA report and cultural review note in the repo', () => {
-    for (const t of w.themes) {
-      const css = readFileSync(join(ROOT, `packages/packs/${pack.manifest.id}/src/world/themes/${t.id}.css`));
-      expect(gzipSync(css, { level: 9 }).length).toBeLessThanOrEqual(12 * 1024);
-      expect(t.modes).toEqual(['light', 'dark']);
-      expect(existsSync(join(ROOT, t.aaTable)), t.aaTable).toBe(true);
-    }
+  it('ships no colour theme any more (ADR-0048 themes removed, owner decision 9 Dec 2026) and keeps its cultural review note', () => {
+    expect(existsSync(join(ROOT, `packages/packs/${pack.manifest.id}/src/world/themes`))).toBe(false);
     expect(existsSync(join(ROOT, w.culturalReviewNote))).toBe(true);
   });
   it('mascot rig: all slots, 6 expressions, aria-hidden, ≤ 10 KB; ornaments ≤ 15 KB with the 7 symbols', async () => {

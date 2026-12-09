@@ -1,4 +1,5 @@
-// LANGUAGE_PACK_SPEC §3.16 world for es (ADR-0014): es-azulejo, Lola la Salamanquesa (a gecko), the mosaic.
+// LANGUAGE_PACK_SPEC §3.16 world for es (ADR-0014): Lola la Salamanquesa (a gecko) and the mosaic; colours and reading
+// type come from the journey data (the ADR-0048 colour theme was removed, owner decision 9 Dec 2026).
 // One theme, one mascot (park list). Mascot copy and tile phrases: AI-drafted, unreviewed (es-ES, ADR-0018).
 // No guilt copy (UI_SPEC §11).
 import type { WorldDefinition } from '@lw/core';
@@ -6,15 +7,6 @@ import type { WorldDefinition } from '@lw/core';
 export const world: WorldDefinition = {
   id: 'es',
   name: { en: 'Azulejo', de: 'Azulejo', zh: '瓷砖' },
-  defaultTheme: 'es-azulejo',
-  themes: [
-    {
-      id: 'es-azulejo',
-      modes: ['light', 'dark'],
-      aaTable: 'docs/worlds/AA-es-azulejo.md',
-      chrome: { light: { themeColor: '#1d4e9e', bg: '#f5f8fc' }, dark: { themeColor: '#0f1626', bg: '#0f1626' } },
-    },
-  ],
   mascots: [{ id: 'lola', name: 'Lola la Salamanquesa', expressions: ['neutral', 'happy', 'wow', 'oops-kind', 'thinking', 'sleepy'] }],
   defaultMascot: 'lola',
   progressMetaphor: {
@@ -45,7 +37,6 @@ export const world: WorldDefinition = {
     welcomeBack: { en: ['Welcome back!'], de: ['Willkommen zurück!'], zh: ['欢迎回来！'] },
     worldLoaded: { en: ['¡Bienvenidos al azulejo!'], de: ['Willkommen in der Azulejo-Welt!'], zh: ['欢迎来到瓷砖世界！'] },
   },
-  loadTheme: () => import('./themes/es-azulejo.css'),
   loadArt: () => import('./art').then((m) => m.art),
   culturalReviewNote: 'packages/packs/es/src/world/CULTURAL_REVIEW.md',
 };

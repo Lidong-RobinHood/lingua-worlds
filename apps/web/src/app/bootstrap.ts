@@ -8,8 +8,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackInputKind, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
 import { pickUiLang } from '../i18n';
 import { App } from './App';
-import { PACK_WORLDS, compose } from './compose';
-import { preloadWorld } from '../state/world';
+import { compose } from './compose';
 import '../ui/tokens/base.css';
 import '../ui/tokens/system.css';
 import '../ui/tokens/modes.css';
@@ -39,7 +38,7 @@ async function main() {
   // UI_SPEC §4.1: public/boot-world.js set the root attributes before first paint; the world's token CSS loads in
   // parallel with the database so the first render already has it.
   const appearance = new WebAppearance();
-  const [repos] = await Promise.all([DexieRepos.open(), preloadWorld({ packs: PACK_WORLDS, appearance })]);
+  const repos = await DexieRepos.open();
   const hash = webHashNav();
   const webFiles = new WebFilePort();
   const files = native ? (await import('@lw/providers/native')).nativeAdapters({ files: webFiles }).files : webFiles;

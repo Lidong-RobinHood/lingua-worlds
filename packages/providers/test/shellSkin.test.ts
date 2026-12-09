@@ -16,6 +16,14 @@ describe('cleanSkinVars (what is written and what is stored for the pre-paint sc
       ['--jn-bg', 'rgb(14, 19, 31)'],
     ]);
   });
+  it('keeps the reading type of a pack (UI_SPEC §6): an unquoted font list, a line height and a rem size', () => {
+    const font = 'Iowan Old Style, Palatino Linotype, Palatino, Georgia, Hiragino Mincho ProN, serif';
+    expect(cleanSkinVars({ '--font-text': font, '--lh-text': '1.6', '--fs-reading': '1.15rem', '--q': "'Quoted', serif" })).toEqual([
+      ['--font-text', font],
+      ['--lh-text', '1.6'],
+      ['--fs-reading', '1.15rem'],
+    ]);
+  });
 });
 
 describe('applyShellSkin', () => {

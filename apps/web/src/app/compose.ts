@@ -20,8 +20,6 @@ interface PackModule {
   seedFiles: Record<string, () => Promise<unknown>>;
 }
 const PACK_MODULES: PackModule[] = [ja, fr, es];
-/** The packs' worlds, readable before compose (bootstrap preloads the last world's CSS, UI_SPEC §4.1). */
-export const PACK_WORLDS = PACK_MODULES.map((m) => ({ pack: m.pack }));
 
 function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
   const get = async (path: string) => {

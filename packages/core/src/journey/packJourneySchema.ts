@@ -58,6 +58,11 @@ export const packJourneySchema = z
     rail: z.object({ line: text, service: text, origin: z.object({ city: text, station: text }).strict() }).strict(),
     palettes: z.object({ day: palette(JOURNEY_UI_COLOURS), night: palette(JOURNEY_UI_COLOURS) }).strict(),
     scenePalettes: z.object({ day: palette(JOURNEY_SCENE_COLOURS), night: palette(JOURNEY_SCENE_COLOURS) }).strict(),
+    // UI_SPEC §6; unquoted family names only, so the value passes the appearance adapter's skin filter unchanged
+    reading: z
+      .object({ font: z.string().regex(/^[A-Za-z0-9 ,-]+$/, 'an unquoted CSS font list'), lineHeight: z.number().min(1.2).max(2.4), size: z.string().regex(/^\d(\.\d{1,3})?rem$/, 'a size in rem') })
+      .strict()
+      .optional(),
     guide: z
       .object({
         id: z.string().regex(/^[a-z-]+\.guide\.[a-z0-9-]+$/),

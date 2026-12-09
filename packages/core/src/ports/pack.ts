@@ -231,8 +231,8 @@ export interface PackManifestLite {
   frontier: FrontierParams;
   /** Pack copy shown by generic screens (UI_SPEC §3.3, §11). */
   copy: { almost: string };
-  /** LANGUAGE_PACK_SPEC §2 world summary: the pack's default world (data-world = id) and theme (M3). */
-  world?: { id: string; defaultTheme: string; themes: string[]; mascots: string[]; defaultMascot: string };
+  /** LANGUAGE_PACK_SPEC §2 world summary: the pack's world (data-world = id) and its mascot (M3). */
+  world?: { id: string; mascots: string[]; defaultMascot: string };
 }
 
 /** LANGUAGE_PACK_SPEC §3.9 input method. */

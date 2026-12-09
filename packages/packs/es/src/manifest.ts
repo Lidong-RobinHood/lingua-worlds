@@ -25,5 +25,5 @@ export const manifest: PackManifestLite = {
   // curriculum manifest values (docs/curriculum/<lang>/manifest.json)
   frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, listening: 4, spoken_interaction: 8, spoken_production: 8, written_production: 6 }, skillOffsetOverrides: {} },
   copy: { almost: 'Casi' },
-  world: { id: 'es', defaultTheme: 'es-azulejo', themes: ['es-azulejo'], mascots: ['lola'], defaultMascot: 'lola' },
+  world: { id: 'es', mascots: ['lola'], defaultMascot: 'lola' },
 };

@@ -1,13 +1,14 @@
 // Active world (UI_SPEC §4): which pack world is shown, the appearance preferences, the world change of §4.5 and the
 // loaded art. Generic: the world comes from the pack of the language in use (or the learner's pinned world).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { AppearancePrefs, AppliedWorld, RootAttrs, WorldArt, WorldDefinition, WorldTheme } from '@lw/core';
-import { useServices, type Services } from './services';
+import type { AppearancePrefs, AppliedWorld, RootAttrs, WorldArt, WorldDefinition } from '@lw/core';
+import { useServices } from './services';
 import { WORLD_ASSET_WAIT_MS, bounded, serialQueue } from './worldQueue';
 
 export const NEUTRAL = 'neutral';
-/** Neutral chrome (copies of base.css --c-bg / theme colour). */
-const NEUTRAL_CHROME: WorldTheme['chrome'] = { light: { themeColor: '#264653', bg: '#fbf7ef' }, dark: { themeColor: '#141a1e', bg: '#141a1e' } };
+/** Browser chrome when the journey palette cannot be read (copies of base.css --c-bg / theme colour). The journey
+ * shell normally sets the theme colour from its page colour (appearance adapter). */
+const NEUTRAL_CHROME = { light: { themeColor: '#264653', bg: '#fbf7ef' }, dark: { themeColor: '#141a1e', bg: '#141a1e' } } as const;
 /** §4.5: mascot wave, then the data-world change after 120 ms. */
 const WAVE_MS = 120;
 
@@ -38,13 +39,6 @@ export function useWorld(): WorldState {
 type WithWorlds = { packs: readonly { pack: { world?: WorldDefinition } }[] };
 export function worldsOf(s: WithWorlds): WorldDefinition[] {
   return s.packs.flatMap((p) => (p.pack.world ? [p.pack.world] : []));
-}
-
-/** Loads a world's theme CSS before the first render (bootstrap), so the first paint already has the tokens. */
-export async function preloadWorld(s: WithWorlds & Pick<Services, 'appearance'>): Promise<void> {
-  const last = s.appearance.lastApplied();
-  const def = worldsOf(s).find((w) => w.id === last?.world);
-  if (def) await def.loadTheme(last?.theme ?? def.defaultTheme).catch(() => undefined);
 }
 
 export function WorldProvider({ lang, neutralRoute, announce, children }: { /** the language in use: the route's language (a trial lesson, a deep link) or the learner's current language */ lang?: string; /** true before a profile exists (welcome): the neutral look */ neutralRoute: boolean; announce(world: WorldDefinition | undefined): string; children: ReactNode }) {
@@ -97,19 +91,11 @@ export function WorldProvider({ lang, neutralRoute, announce, children }: { /** 
     prevLangWorld.current = target;
     void queue.current(async () => {
       if (gen !== generation.current) return; // a newer change superseded this one
-      let def = worlds.find((w) => w.id === target);
-      const themeId = def?.defaultTheme ?? NEUTRAL;
-      if (def) {
-        // bounded: a stylesheet whose load never reports back must not hold the language switch (worldQueue.ts);
-        // after the wait the world is applied anyway and the CSS takes effect when it arrives
-        const css = await bounded(def.loadTheme(themeId), WORLD_ASSET_WAIT_MS);
-        if (!css.ok && css.reason === 'error') def = undefined; // offline without the world file: stay readable in the neutral world
-      }
+      const def = worlds.find((w) => w.id === target);
       const r = s.appearance.resolve(prefs);
-      const chrome = def?.themes.find((t) => t.id === themeId)?.chrome ?? NEUTRAL_CHROME;
-      const attrs: RootAttrs = { world: def?.id ?? NEUTRAL, theme: def ? themeId : NEUTRAL, ...r, themeColor: chrome[r.mode].themeColor, bg: chrome[r.mode].bg };
+      const attrs: RootAttrs = { world: def?.id ?? NEUTRAL, ...r, themeColor: NEUTRAL_CHROME[r.mode].themeColor, bg: NEUTRAL_CHROME[r.mode].bg };
       if (def) lastPackWorld.current = def.id;
-      const record: AppliedWorld = { world: attrs.world, theme: attrs.theme, ...(lastPackWorld.current ? { packWorld: lastPackWorld.current } : {}), chrome };
+      const record: AppliedWorld = { world: attrs.world, ...(lastPackWorld.current ? { packWorld: lastPackWorld.current } : {}) };
       const artId = def?.id;
       const got = artId ? await bounded(artFor(artId), WORLD_ASSET_WAIT_MS) : undefined;
       const art = got?.ok ? got.value : undefined;
