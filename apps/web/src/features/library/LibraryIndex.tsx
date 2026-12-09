@@ -7,6 +7,7 @@ import { useServices, type PackEntry } from '../../state/services';
 import { useNav } from '../../state/router';
 import { LevelBar, ListenButton, StatusBadge } from './parts';
 import { languageName, useI18n } from '../../state/i18n';
+import { LevelActions } from '../drill/Drill';
 import { clusterTitle, grammarTitle, pickGloss, practiceContexts, queryString, useTLib } from './useLibrary';
 
 const TABS = ['grammar', 'words', 'cando'] as const;
@@ -25,6 +26,7 @@ export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps)
   const s = useServices();
   const nav = useNav();
   const tLib = useTLib();
+  const { t } = useI18n();
   const pack = entry.pack;
   const lang = pack.manifest.lang;
   const bcp = pack.manifest.bcp47;
@@ -128,6 +130,8 @@ export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps)
           {(level === 'all' ? lib.levels.filter((l) => (counts[l.label]?.total ?? 0) > 0) : lib.levels.filter((l) => l.label === level)).map((l) => (
             <LevelBar key={l.label} label={l.label} count={counts[l.label]!} kind={tab === 'words' ? 'words' : 'grammar'} {...(level === 'all' ? { onSelect: () => go({ level: l.label }) } : {})} />
           ))}
+          {/* ADR-0064: practise and test the chosen level (rounds over met units, the level quiz, the level test) */}
+          {level === 'all' ? <p className="muted small">{t('level.pick')}</p> : <LevelActions entry={entry} label={level} levels={lib.levels} />}
         </div>
       )}
 

@@ -15,7 +15,7 @@ export function tabOf(head: string | undefined, arg: string | undefined): TabId 
   if (head === 'library') return 'library';
   if (head === 'progress' || head === 'settings' || head === 'about' || head === 'languages') return 'me';
   if (head === 'practice' || head === 'capture' || head === 'quests' || head === 'culture' || head === 'calendar') return 'practice';
-  if (head === 'story') return 'practice';
+  if (head === 'story' || head === 'mistakes' || head === 'levels') return 'practice';
   if ((head === 'read' || head === 'write' || head === 'talk') && !arg) return 'practice';
   return undefined;
 }

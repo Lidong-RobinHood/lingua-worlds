@@ -39,6 +39,10 @@ const Listening = lazy(() => import('../features/listen/Listening').then((m) => 
 const Dictation = lazy(() => import('../features/listen/Dictation').then((m) => ({ default: m.Dictation })));
 // ADR-0056 phase 4: the Trip tab is the trip map of places (the Path map is gone)
 const Trip = lazy(() => import('../features/journey/Trip'));
+// ADR-0064: the mistakes list, focused rounds and the levels page share one chunk
+const Mistakes = lazy(() => import('../features/drill/Drill').then((m) => ({ default: m.Mistakes })));
+const Drill = lazy(() => import('../features/drill/Drill').then((m) => ({ default: m.Drill })));
+const Levels = lazy(() => import('../features/drill/Drill').then((m) => ({ default: m.Levels })));
 const PracticeHub = lazy(() => import('../features/practice/PracticeHub').then((m) => ({ default: m.PracticeHub })));
 const MyLanguages = lazy(() => import('../features/settings/MyLanguages').then((m) => ({ default: m.MyLanguages })));
 const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })));
@@ -190,7 +194,10 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'calendar' && arg) screen = <CalendarView key={arg} lang={arg} />;
   else if (head === 'culture' && arg) screen = <CultureShelf key={arg} lang={arg} />;
   else if (head === 'exam' && arg) screen = <MockExam key={arg} lang={arg} />;
-  else if (head === 'quiz' && arg) screen = <GrammarQuiz key={arg} lang={arg} />;
+  else if (head === 'quiz' && arg) screen = <GrammarQuiz key={`${arg}/${query.level ?? ''}`} lang={arg} {...(query.level ? { level: query.level } : {})} />;
+  else if (head === 'mistakes' && arg) screen = <Mistakes key={arg} lang={arg} />;
+  else if (head === 'levels' && arg) screen = <Levels key={arg} lang={arg} />;
+  else if (head === 'drill' && arg && segments[2]) screen = <Drill key={`${arg}/${segments[2]}/${query.level ?? ''}/${query.part ?? ''}`} lang={arg} mode={segments[2]} query={query} />;
   else if (head === 'story' && arg) screen = <Story key={`${arg}/${segments[2] ?? ''}/${segments[3] ?? ''}`} lang={arg} {...(segments[2] ? { seasonId: decodeURIComponent(segments[2]) } : {})} {...(segments[3] ? { chapter: segments[3] } : {})} />;
   else if (head === 'settings') screen = <Settings />;
   else if (head === 'about') screen = <About />;
@@ -234,7 +241,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
 }
 
 /** Routes whose first argument is a language. */
-const LANG_ARG_HEADS = new Set(['place', 'placement', 'challenge', 'speech-check', 'learn', 'library', 'calendar', 'culture', 'exam', 'quiz', 'story']);
+const LANG_ARG_HEADS = new Set(['place', 'placement', 'challenge', 'speech-check', 'learn', 'library', 'calendar', 'culture', 'exam', 'quiz', 'story', 'mistakes', 'levels', 'drill']);
 /** Tab-bar screens that are not a place inside a language (they are the same for every language). */
 const PLACELESS_HEADS = new Set(['settings', 'about', 'languages']);
 
