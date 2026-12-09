@@ -91,6 +91,9 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'App language' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
+  // ADR-0066: the optional AI step; Continue skips it
+  await page.getByRole('heading', { name: 'AI helpers' }).waitFor();
+  await page.getByRole('button', { name: 'Continue' }).click();
   if (o.placement) {
     await page.getByRole('button', { name: 'Check my level' }).click();
     // UI_SPEC §3.4 (M4): length choice; the quick 5-minute check is preselected

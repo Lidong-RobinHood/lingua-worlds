@@ -11,8 +11,22 @@ export interface ProviderCall {
   body: string;
 }
 
-/** Mocks every provider origin. `reply(url, body)` returns the JSON body to send back (status 200). */
+/**
+ * ADR-0066: recent Chromium builds expose a built-in model (`LanguageModel`, reported as downloadable). Tests see the
+ * "absent" device unless they mock one, and nothing can ever start the browser's real model download.
+ */
+export async function hideBuiltInAi(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    for (const name of ['LanguageModel', 'ai']) Object.defineProperty(window, name, { value: undefined, configurable: true, writable: true });
+  });
+}
+
+/**
+ * Mocks every provider origin. `reply(url, body)` returns the JSON body to send back (status 200). Also hides the
+ * browser's built-in model (a test that needs one mocks it after this call).
+ */
 export async function mockProviders(page: Page, reply: (url: string, body: string) => unknown): Promise<ProviderCall[]> {
+  await hideBuiltInAi(page);
   const calls: ProviderCall[] = [];
   await page.route(PROVIDER_ORIGINS, async (route: Route) => {
     const req = route.request();
