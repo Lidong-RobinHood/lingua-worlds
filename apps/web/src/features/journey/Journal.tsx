@@ -1,9 +1,10 @@
 // ADR-0056 Journal home (UI_SPEC §3.2): the first screen holds the next stop, the view from the train window as a
 // header strip, today's ticket (= today's session plan, with the time choice and the place/sound choice as two ticket
-// chips) and ONE start. Below: the daily-minutes ring, the guide's invitation, the passport stamps and the earlier
-// journal pages in the learner's own words. The place is the session's scene — the engine still builds the normal
+// chips) and ONE start. Below: the daily-minutes ring, the guide's invitation and the earlier journal pages in the
+// learner's own words, each with the stamp of its visit. The passport itself is in Me (owner decision 9 Dec 2026: one
+// passport). The place is the session's scene — the engine still builds the normal
 // mixed session (ALGORITHMS §9); a short day simply has fewer steps. No points, no streaks, nothing "missed" (golden
-// rule 11). A pack without journey data gets the same screen without a place (plain ticket, no window, no passport).
+// rule 11). A pack without journey data gets the same screen without a place (plain ticket, no window, no pages).
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { EPISODE_MINUTES, deepBudgetOf, helpLangs, parseExplain, todayPlace } from '@lw/core';
 import type { JournalPage, JourneyText, PassportPlace, StampRow } from '@lw/core';
@@ -288,34 +289,6 @@ function JournalHome() {
         </Suspense>
 
         {journey && (
-          <section aria-labelledby="j-passport">
-            <h2 className="j-h2" id="j-passport">
-              {tj('journey.passport')}
-            </h2>
-            {book && book.places.length === 0 ? (
-              <p className="j-quiet" data-testid="passport-empty">
-                {tj('journey.passport.empty')}
-              </p>
-            ) : (
-              <ul className="j-stamps" data-testid="passport">
-                {(book?.places ?? []).flatMap((v) => {
-                  const p = placeOf(v.placeId);
-                  if (!p) return [];
-                  const date = dateLabel(v.firstTs, uiLang);
-                  return [
-                    <li key={v.placeId}>
-                      <Stamp city={g(p.city)} cityTl={p.city.text} placeTl={p.name.text} date={date} tlLang={tl} label={tj('journey.stamp.label', { city: g(p.city), date })} size={96} />
-                      {v.visits > 1 && <span className="j-quiet">{tj('journey.passport.visits', { n: v.visits })}</span>}
-                    </li>,
-                  ];
-                })}
-              </ul>
-            )}
-            <p className="j-quiet">{tj('journey.passport.note')}</p>
-          </section>
-        )}
-
-        {journey && (
           <section aria-labelledby="j-pages">
             <h2 className="j-h2" id="j-pages">
               {tj('journey.pages')}
@@ -329,6 +302,7 @@ function JournalHome() {
                   return (
                     <li key={e.id} className="j-page" data-testid="journal-page">
                       <div className="j-page-head">
+                        {p && <Stamp city={g(p.city)} cityTl={p.city.text} placeTl={p.name.text} date={dateLabel(e.ts, uiLang)} tlLang={tl} label={tj('journey.stamp.label', { city: g(p.city), date: dateLabel(e.ts, uiLang) })} size={56} />}
                         <b>{p ? g(p.city) : ''}</b>
                         <span className="j-label">{dateLabel(e.ts, uiLang)}</span>
                       </div>
@@ -359,6 +333,11 @@ function JournalHome() {
                   );
                 })}
               </ul>
+            )}
+            {book && book.places.length > 0 && (
+              <button type="button" className="linkbtn" data-testid="open-passport" onClick={() => nav.go('/progress?show=passport')}>
+                {tj('journey.passport.open')}
+              </button>
             )}
           </section>
         )}

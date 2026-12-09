@@ -173,7 +173,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
   else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
-  else if (head === 'progress') screen = <Progress />;
+  else if (head === 'progress') screen = <Progress {...(query.show ? { show: query.show } : {})} />;
   else if (head === 'learn' && current && routeArg !== current) screen = <Redirect to={`/learn/${encodeURIComponent(current)}`} />;
   else if (head === 'learn') screen = <Trip key={current ?? ''} />;
   else if (head === 'practice') screen = <PracticeHub />;
