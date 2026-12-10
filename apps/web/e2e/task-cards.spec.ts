@@ -79,7 +79,7 @@ test('ja, app language de → en: every non-target string follows the app langua
   await page.getByTestId('floor-opener').waitFor();
   await expect(page.getByTestId('floor-opener').locator('.badge')).toHaveText('Hör dir eine Szene an');
   // ADR-0068: numbered steps instead of one help line
-  await expect(page.getByTestId('floor-steps').locator('li').first()).toHaveText(/^Zuerst hören/);
+  await expect(page.locator('[data-testid="floor-steps"], [data-testid="listen-steps"]').first().locator('li').first()).toHaveText(/^Tippe auf „Anhören“/);
 
   // guess first: blank, German instruction, "Prüfen", "Prüfen – ich bin unsicher", "Muster zeigen", "Weiß ich nicht"
   const pre = page.getByTestId('pretest');

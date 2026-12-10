@@ -49,6 +49,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
   // first session of the day: the theme's scene opens the session and its note sits under it
   const opener = page.getByTestId('floor-opener');
   await opener.waitFor();
+  if ((await opener.getAttribute('data-asks')) === '1') await answerListen(page, { stay: true }); // ADR-0072: the text comes after the answer
   const theme = opener.getByTestId('theme-note');
   // voice first (ALGORITHMS §9.1): the theme note comes with the scene text, not before the voice
   const showText = opener.getByRole('button', { name: 'Show text' });

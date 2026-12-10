@@ -40,13 +40,15 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
   const screens: string[] = [];
   await page.getByTestId('floor-opener').waitFor();
   for (let guard = 0; guard < 200; guard++) {
-    if (await answerListen(page)) continue; // ADR-0072 listening cards
+    if ((await page.getByTestId('listen-card').isVisible()) && (await answerListen(page))) continue; // ADR-0072 listening item
     if (await page.getByTestId('stamp-moment').isVisible()) return { sayIt, screens };
     let hit = false;
     for (const k of ['opener', 'natural', 'culture'] as const) {
       const card = page.getByTestId(`floor-${k}`);
       if (!(await card.isVisible())) continue;
       screens.push(k);
+      // ADR-0072: the opener asks first; its text and the Say-it card come with the result
+      if ((await card.getAttribute('data-asks')) === '1') await answerListen(page, { stay: true });
       // voice first: the text (and with it the Say-it card) comes after the voice, or when asked for
       const showText = card.getByRole('button', { name: 'Show text' });
       if (await showText.isVisible()) {

@@ -3,7 +3,7 @@
 // romaji to the sheet and (addendum 4, owner decision 7 Dec 2026) a small line under each TL line — reader, lesson
 // lines, the Speak sheet; never as ruby over the text, never for an open answer. SHOTS=1 saves docs/screenshots/ja-word-sheet-jmdict.png.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, startSession, trackForeignRequests } from './helpers';
+import { onboard, startSession, trackForeignRequests, answerListen } from './helpers';
 import { axe } from './aiHelpers';
 
 const CREDIT = 'JMdict / KANJIDIC2 (EDRDG, CC BY-SA 4.0)';
@@ -75,6 +75,7 @@ test('ja: JMdict senses, kanji notes and the Show romaji setting (sheet and a li
   await startSession(page, 2);
   const opener = page.getByTestId('floor-opener');
   await opener.waitFor();
+  if ((await opener.getAttribute('data-asks')) === '1') await answerListen(page, { stay: true }); // ADR-0072: the text comes after the answer
   const showText = opener.getByRole('button', { name: 'Show text' });
   if (await showText.isVisible()) await showText.click();
   await expect(opener.getByTestId('roman-line').first()).toBeVisible();

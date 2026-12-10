@@ -40,7 +40,7 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
   const step = done !== undefined ? 3 : ready ? 2 : 1;
   const answerStep = task.kind === 'meaning' ? t('listen.step.meaning') : task.format === 'typed' ? t('listen.step.type') : t('listen.step.answer');
   return (
-    <div className="stack" data-testid={testId} data-kind={task.kind} data-format={task.kind === 'meaning' ? 'meaning' : task.format}>
+    <div className="stack listen-card" data-locked={ready ? undefined : '1'} data-testid={testId} data-kind={task.kind} data-format={task.kind === 'meaning' ? 'meaning' : task.format}>
       <span className="badge">{opener ? t('floor.scene') : t('listen.badge')}</span>
       <ol className="floor-steps" data-testid="listen-steps">
         <li aria-current={step === 1 ? 'step' : undefined}>{opener ? t('floor.step.listen') : t('listen.step.play')}</li>
@@ -104,7 +104,7 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
               {task.kind === 'meaning' && <p className="muted" lang={task.lang}>{task.gloss}</p>}
             </>
           )}
-          <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={onDone}>
+          <button type="button" className="btn btn-primary btn-wide bottom" ref={(el) => el?.focus({ preventScroll: true })} onClick={onDone}>
             {t('common.continue')}
           </button>
         </div>

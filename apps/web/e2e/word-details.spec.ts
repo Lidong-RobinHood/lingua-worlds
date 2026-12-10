@@ -151,8 +151,10 @@ test('ja lesson: the opening scene is tappable word by word with furigana, and a
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }] });
   await page.goto('./#/session/new?lang=ja&minutes=2&context=home');
   await page.getByTestId('floor-opener').waitFor();
-  // with sound on, the scene is heard first; its text is one tap away
-  await page.getByTestId('floor-opener').getByRole('button', { name: 'Show text' }).click();
+  if ((await page.getByTestId('floor-opener').getAttribute('data-asks')) === '1') await answerListen(page, { stay: true }); // ADR-0072: text after the answer
+  // with sound on, the scene is heard first; its text is one tap away (or comes with the answer, ADR-0072)
+  const showText = page.getByTestId('floor-opener').getByRole('button', { name: 'Show text' });
+  if (await showText.isVisible()) await showText.click();
   const line = page.getByTestId('floor-opener').getByTestId('tap-text').first();
   await line.waitFor();
   await line.locator('button.seg').first().waitFor();

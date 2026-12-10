@@ -36,6 +36,7 @@ async function expectOnly(page: Page, lang: string, own: string, other: string) 
 async function sceneText(page: Page): Promise<string[]> {
   const opener = page.getByTestId('floor-opener');
   await opener.waitFor();
+  if ((await opener.getAttribute('data-asks')) === '1') await answerListen(page, { stay: true }); // ADR-0072: the text comes after the answer
   const show = opener.getByRole('button', { name: 'Show text' });
   if (await show.isVisible()) await show.click();
   await opener.locator('.tl').first().waitFor();

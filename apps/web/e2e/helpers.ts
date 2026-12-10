@@ -208,6 +208,10 @@ export async function correctAnswer(page: Page, lang: string, testId = 'recall')
 export async function answerListen(page: Page, o: { /** answer but leave the result on screen */ stay?: boolean } = {}): Promise<boolean> {
   const card = page.locator('[data-testid="opener-listen"], [data-testid="listen-card"]').first();
   if (!(await card.isVisible())) return false;
+  if (await card.getByTestId('listen-result').isVisible()) {
+    if (!o.stay) await card.getByTestId('listen-result').getByRole('button').last().click();
+    return true;
+  }
   const play = card.locator('[data-testid="floor-listen"], [data-testid="listen-play"]').first();
   if (await play.isVisible()) await play.click();
   const opts = card.getByTestId('listen-option');
