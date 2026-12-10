@@ -646,3 +646,14 @@ and Latin America use Latin American Spanish, with a short note wherever the oth
 both are always accepted as right. Your own profile still does not study Spanish, and Spanish stays the proof that
 every feature works for any language. Work runs alongside the open Japanese and French stages; content is drafted by
 parallel agents per level and checked by Fable 5.2 before each commit.
+
+**Step 1 done (10 Dec): all Spanish grammar, A1 to C1.** The grammar list grew from 172 to 246 points (80 new, 6
+duplicates merged), with a "Regional differences" box in the Library for the 63 points where Latin America says it
+differently. Every new point has six example sentences with audio, two extra practice sentences in its own register
+(for the "guess first" question), short cues, and accepted answers; Latin American forms are always accepted, but an
+answer that skips the form being taught is not (e.g. "vengas" for "vinieras"). Sentences set in Mexico are voiced with
+the approved Latin American voice (Kokoro ef_dora, es-419), chosen line by line. Fable 5.2 checked every batch.
+How to try it: open the Library → Spanish → Grammar, pick a B2 or C1 point (e.g. ES016 for the regional note).
+Native-speaker questions collected for later: Mexican "quedé de verme", "tengo diez años viviendo", Chilean voseo,
+"si lo sé, no vengo", courtesy leísmo. Next: words ranks 1–4,000 (wordfreq, licence check first), then Latin American
+content for the Mexico stops.
