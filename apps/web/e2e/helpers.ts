@@ -467,3 +467,9 @@ export async function recalledCount(page: Page, lang: string): Promise<number> {
   return ev.filter((e) => e.kind === 'review' && !voided.has(e.id) && e.taskFormat !== 'pieces' && (e.correct || e.overridden)).length;
 }
 
+
+/** ADR-0074: a word tapped in the reader opens the small word card; this opens the full word sheet from it. */
+export async function moreAboutWord(page: Page): Promise<void> {
+  await page.getByTestId('word-card-more').click();
+  await page.getByTestId('lookup').waitFor();
+}

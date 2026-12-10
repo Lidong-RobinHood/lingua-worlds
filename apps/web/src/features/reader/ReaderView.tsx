@@ -4,6 +4,9 @@
 // else "not in the list yet". Tap words come from the pack's build-time tokens where it has them (§3.1).
 // ADR-0052: reading aids (ruby) over the words from the pack's `readingAids`, with a one-tap mode switch (show all /
 // smart / none) remembered per language; a tap opens the word detail sheet.
+// ADR-0074 (owner, 10 Dec 2026): a text with sentences is shown sentence by sentence, each with its translation right
+// under it, hidden until the sentence's translate button (or "Show translation" for all) is tapped; a tapped word opens
+// a small card under its sentence (Word / Grammar tabs), with the full sheet one tap away.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { ReaderText } from '@lw/core';
 import { Pills, Screen } from '../../ui/components/Screen';
@@ -13,6 +16,7 @@ import { useServices, type PackEntry } from '../../state/services';
 import { RomanLine, WordButton } from './TapWords';
 import { useWordLookup } from './useWordLookup';
 import { WordSheet } from './WordSheetLazy';
+import { WordCard } from './WordCard';
 import { Icon } from '../../ui/components/Icon';
 import { SpeakSheet } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
@@ -46,6 +50,8 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
   const lookup = useWordLookup(entry, true);
   const [size, setSize] = useState<(typeof SIZES)[number]>('M');
   const [showGloss, setShowGloss] = useState(false);
+  const [openGl, setOpenGl] = useState<ReadonlySet<string>>(new Set());
+  const [more, setMore] = useState(false);
   const [note, setNote] = useState(false);
   const glossLang = useGlossLang(text?.gloss);
   const lastTap = useRef<HTMLButtonElement | null>(null);
@@ -65,6 +71,11 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
   const segs = lookup.segments(text);
   const playable = !!text.audio && s.clips.has(pack.manifest.lang, text.audio.clipHash);
   const hit = lookup.current;
+  const closeWord = () => {
+    lookup.close();
+    setMore(false);
+    lastTap.current?.focus();
+  };
 
   const tap = (k: number, el: HTMLButtonElement) => {
     lastTap.current = el;
@@ -72,6 +83,7 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
     const at = segs[k]!.start;
     const se = text.sentences?.find((x) => at >= x.start && at < x.end);
     const scope = se ?? text;
+    setMore(false);
     lookup.open(text.text, segs, k, { id: scope.id, text: scope.text, gloss: scope.gloss, ...(scope.audio ? { audio: scope.audio } : {}), origin: 'reader' });
   };
   const segButton = (sg: (typeof segs)[number], k: number) => (
@@ -117,34 +129,61 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
     };
     step(0);
   };
+  const card = hit && !more ? <WordCard word={hit} entry={entry} grammarIds={text.unitIds} onMore={() => setMore(true)} onClose={closeWord} /> : null;
+  const glossOf = (se: { gloss: Record<string, string> }) => (glossLang ? se.gloss[glossLang] : undefined);
+  const toggleGl = (id: string) =>
+    setOpenGl((v) => {
+      const n = new Set(v);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
   const parts: JSX.Element[] = sentences
-    ? sentences.flatMap((se, i) => [
-        ...(i > 0 && se.start > sentences[i - 1]!.end ? [<span key={`sep${i}`}>{show(text.text.slice(sentences[i - 1]!.end, se.start))}</span>] : []),
-        <span key={se.id} data-testid="reader-sentence" data-id={se.id} aria-current={playingId === se.id ? 'true' : undefined} className={playingId === se.id ? 'mark' : undefined}>
-          {se.audio && s.clips.has(pack.manifest.lang, se.audio.clipHash) && (
-            <button type="button" className="linkbtn" aria-label={`${t('reader.listenSentence')}: ${show(se.text)}`} onClick={() => playSentence(se.audio!.clipHash)}>
-              ▶
-            </button>
-          )}
-          {mic && (
-            <button
-              type="button"
-              className="linkbtn speak-mic"
-              data-testid="reader-speak"
-              aria-label={`${t('reader.speakSentence')}: ${show(se.text)}`}
-              onClick={(e) => {
-                stopAll();
-                sayFrom.current = e.currentTarget;
-                setSay({ text: se.text, ...(se.audio && s.clips.has(pack.manifest.lang, se.audio.clipHash) ? { clipHash: se.audio.clipHash } : {}) });
-              }}
-            >
-              <Icon name="mic" size={18} />
-            </button>
-          )}
-          {partsIn(se.start, se.end, se.id)}
-          <RomanLine lookup={lookup} segs={segs.filter((sg) => sg.start >= se.start && sg.end <= se.end)} />
-        </span>,
-      ])
+    ? sentences.flatMap((se, i) => {
+        const gl = glossOf(se);
+        const open = !!gl && (showGloss || openGl.has(se.id));
+        const mine = !!hit && hit.start >= se.start && hit.start < se.end;
+        return [
+          ...(paragraphs && i > 0 && text.text.slice(sentences[i - 1]!.end, se.start).includes('\n') ? [<div key={`sep${i}`} className="reader-para-gap" aria-hidden="true" />] : []),
+          <div key={se.id} className="reader-sent">
+            <span data-testid="reader-sentence" data-id={se.id} aria-current={playingId === se.id ? 'true' : undefined} className={playingId === se.id ? 'mark' : undefined}>
+              {se.audio && s.clips.has(pack.manifest.lang, se.audio.clipHash) && (
+                <button type="button" className="linkbtn" aria-label={`${t('reader.listenSentence')}: ${show(se.text)}`} onClick={() => playSentence(se.audio!.clipHash)}>
+                  ▶
+                </button>
+              )}
+              {mic && (
+                <button
+                  type="button"
+                  className="linkbtn speak-mic"
+                  data-testid="reader-speak"
+                  aria-label={`${t('reader.speakSentence')}: ${show(se.text)}`}
+                  onClick={(e) => {
+                    stopAll();
+                    sayFrom.current = e.currentTarget;
+                    setSay({ text: se.text, ...(se.audio && s.clips.has(pack.manifest.lang, se.audio.clipHash) ? { clipHash: se.audio.clipHash } : {}) });
+                  }}
+                >
+                  <Icon name="mic" size={18} />
+                </button>
+              )}
+              {partsIn(se.start, se.end, se.id)}
+              {gl && (
+                <button type="button" className="linkbtn reader-tr" data-testid="reader-translate" aria-expanded={open} aria-label={`${t(open ? 'reader.hideSentenceTranslation' : 'reader.sentenceTranslation')}: ${show(se.text)}`} onClick={() => toggleGl(se.id)}>
+                  <Icon name="globe" size={18} />
+                </button>
+              )}
+              <RomanLine lookup={lookup} segs={segs.filter((sg) => sg.start >= se.start && sg.end <= se.end)} />
+            </span>
+            {open && (
+              <p className="reader-sent-gloss" lang={glossLang} data-testid="reader-gloss">
+                {gl}
+              </p>
+            )}
+            {mine && card}
+          </div>,
+        ];
+      })
     : [...partsIn(0, text.text.length, 'p'), <RomanLine key="roman" lookup={lookup} segs={segs} />];
   const noteText = text.note ?? (text.noteByLang && noteLang ? text.noteByLang[noteLang] : undefined);
 
@@ -205,13 +244,21 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
           </button>
         )}
         {glossLang && (
-          <button type="button" className="btn" aria-expanded={showGloss} onClick={() => setShowGloss((v) => !v)}>
+          <button
+            type="button"
+            className="btn"
+            aria-expanded={showGloss}
+            onClick={() => {
+              setShowGloss((v) => !v);
+              setOpenGl(new Set());
+            }}
+          >
             {t(showGloss ? 'reader.hideTranslation' : 'reader.showTranslation')}
           </button>
         )}
       </div>
       <p className="muted small">{t('reader.tapHint')}</p>
-      <p className={`tl reader-text${paragraphs ? ' reader-text--paras' : ''}`} lang={tl} data-testid="reader-body" style={{ fontSize: `calc(var(--fs-reading) * ${SCALE[size]})` }}>
+      <div className={`tl reader-text${sentences ? ' reader-text--sentences' : ''}${paragraphs ? ' reader-text--paras' : ''}`} lang={tl} data-testid="reader-body" style={{ fontSize: `calc(var(--fs-reading) * ${SCALE[size]})` }}>
         {parts}
         {noteText && (
           <>
@@ -222,17 +269,18 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
             </button>
           </>
         )}
-      </p>
+      </div>
+      {!sentences && showGloss && glossLang && (
+        <p lang={glossLang} className="reader-sent-gloss" data-testid="reader-gloss">
+          {text.gloss[glossLang]}
+        </p>
+      )}
+      {!sentences && card}
       {noteText && note && (
         <div id="culture-note" className="card" data-testid="culture-note" role="note">
           <strong>{t('reader.cultureNote')}</strong>
           <p lang={text.note ? undefined : noteLang}>{noteText}</p>
         </div>
-      )}
-      {showGloss && glossLang && (
-        <p lang={glossLang} data-testid="reader-gloss">
-          {text.gloss[glossLang]}
-        </p>
       )}
       {after}
       {text.review === 'unreviewed' && <p className="muted small">{t('common.unreviewed')}</p>}
@@ -256,16 +304,7 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
           }}
         />
       )}
-      {hit && (
-        <WordSheet
-          word={hit}
-          entry={entry}
-          onClose={() => {
-            lookup.close();
-            lastTap.current?.focus();
-          }}
-        />
-      )}
+      {hit && more && <WordSheet word={hit} entry={entry} onClose={closeWord} />}
     </Screen>
   );
 }

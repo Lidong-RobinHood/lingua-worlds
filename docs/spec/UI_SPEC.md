@@ -187,6 +187,9 @@ Every cluster, milestone band and single unit page — including ones far above 
 - PD originals show the credit block and "public domain" note; retellings are labelled "retelling inspired by …".
 - **Paste mode**: paste TL text (tokenised locally) for tap-lookup and capture. Word blending of a known-language article is **[P]** (ALGORITHMS §25).
 
+
+**As built (ADR-0074, owner 10 Dec 2026).** Texts with sentences are shown one sentence per line; each sentence's translation appears directly under it on a tap of its translate button (or all at once with "Show translation"). A tapped word opens a small card under its sentence with Word and Grammar tabs; "More about this word" opens the full word sheet.
+
 ### 3.6 Listening, dictation, shadowing
 - Listening player: speed 0.75–1.25×, loop sentence, A–B repeat, reveal ladder (no text → TL transcript → support translation); transcript hidden until first listen ends.
 - Dictation: type what you hear; diff with normalisation; error classes (contraction, segmentation, homophone, accent).

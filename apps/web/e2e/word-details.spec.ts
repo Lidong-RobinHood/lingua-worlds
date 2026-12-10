@@ -3,7 +3,7 @@
 // without breaking honest mastery (the target stays closed; a lookup before the answer counts as a hint).
 // SHOTS=1 also saves docs/screenshots/{ja,fr,es}-word-sheet.png.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer, answerListen } from './helpers';
+import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer, answerListen, moreAboutWord } from './helpers';
 import { axe } from './aiHelpers';
 
 const shot = async (page: Page, name: string) => {
@@ -54,6 +54,7 @@ test('ja: reading aids (smart / show all / none, remembered) and the word sheet 
 
   // the sheet: dictionary form with furigana, reading, part of speech, meaning, status, how the form is built
   await word(body, '流れてきました').click();
+  await moreAboutWord(page);
   const sheet = page.getByTestId('lookup');
   await expect(sheet.getByTestId('word-headword')).toContainText('流');
   await expect(sheet.getByTestId('word-headword').locator('rt')).toHaveText('なが');
@@ -98,6 +99,7 @@ for (const c of CASES) {
     await expect(page.getByTestId('reader-body')).toBeVisible();
     await expect(page.getByTestId('reader-aids')).toHaveCount(0);
     await page.getByTestId('reader-body').getByRole('button', { name: c.word, exact: true }).first().click();
+    await moreAboutWord(page);
     const sheet = page.getByTestId('lookup');
     await expect(sheet.getByTestId('word-headword')).toHaveText(c.head);
     await expect(sheet.getByTestId('word-headword')).toHaveAttribute('lang', new RegExp(`^${c.lang}`));

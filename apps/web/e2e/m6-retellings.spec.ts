@@ -4,7 +4,7 @@
 // culture note per support language, "Written by AI · not yet checked". Chromium cannot decode AAC, so a played sentence is
 // checked by its clip request (the player then moves on).
 import { expect, test } from '@playwright/test';
-import { onboard, trackForeignRequests } from './helpers';
+import { onboard, trackForeignRequests, moreAboutWord } from './helpers';
 import { axe } from './aiHelpers';
 
 const CASES = [
@@ -50,13 +50,14 @@ for (const c of CASES) {
     await expect(page.getByTestId('culture-note')).toBeVisible();
     await expect(page.getByTestId('culture-note').locator('p')).toHaveAttribute('lang', 'en');
     await page.getByRole('button', { name: 'Show translation' }).click();
-    await expect(page.getByTestId('reader-gloss')).toHaveAttribute('lang', 'en');
+    await expect(page.getByTestId('reader-gloss').first()).toHaveAttribute('lang', 'en');
     await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
     await axe(page);
 
     // ADR-0051: a tapped word finds an entry (units, then the pack glossary); ja taps are words with a reading
     const word = sentences.nth(c.tap.sentence).getByRole('button', { name: c.tap.word, exact: true });
     await word.click();
+    await moreAboutWord(page);
     const sheet = page.getByTestId('lookup');
     await expect(sheet).toBeVisible();
     await expect(sheet.getByTestId('word-sheet')).not.toHaveAttribute('data-via', 'none');

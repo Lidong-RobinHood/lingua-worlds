@@ -4,7 +4,7 @@
 // noopener); "Fetch new articles" without an AI key explains how to set one up and sends nothing. Axe clean light and dark.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, tab, trackForeignRequests } from './helpers';
+import { onboard, tab, trackForeignRequests, moreAboutWord } from './helpers';
 import { hideBuiltInAi } from './aiHelpers';
 
 const LANG = 'es';
@@ -68,6 +68,7 @@ test('Library corner (ES): article reader, media card, Open only on tap, fetch w
   await expect(page.getByText(/^Written by AI · not yet checked/).first()).toBeVisible();
   expect(await page.getByTestId('reader-sentence').count()).toBeGreaterThan(4);
   await body.locator('button.seg').first().click();
+  await moreAboutWord(page);
   await expect(page.getByTestId('word-sheet')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('word-sheet')).toHaveCount(0);

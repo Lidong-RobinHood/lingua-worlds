@@ -3,7 +3,7 @@
 // (self-compare, fake microphone); E12 accessibility sweep of the M3 routes (light/dark, reduced motion, high
 // contrast). Chromium cannot decode AAC: the listening transcript then unlocks with the "cannot play" note.
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, trackForeignRequests, tab } from './helpers';
+import { dump, onboard, trackForeignRequests, tab, moreAboutWord } from './helpers';
 import { axe } from './aiHelpers';
 
 const LANG = 'es';
@@ -38,13 +38,14 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await page.getByRole('button', { name: 'Culture note' }).click();
   await expect(page.getByTestId('culture-note')).toBeVisible();
   await page.getByRole('button', { name: 'Show translation' }).click();
-  await expect(page.getByTestId('reader-gloss')).toHaveAttribute('lang', 'en');
+  await expect(page.getByTestId('reader-gloss').first()).toHaveAttribute('lang', 'en');
   await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
   await axe(page);
 
   // an example sentence with a pack unit: the lookup shows the unit's own gloss; keep it
   await page.goto(`./${href('read', AGUA)}`);
   await page.getByTestId('reader-body').getByRole('button', { name: 'agua', exact: true }).click();
+  await moreAboutWord(page);
   const sheet = page.getByTestId('lookup');
   await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'unit');
   await expect(sheet.getByTestId('lookup-gloss')).toHaveText('water');
@@ -58,6 +59,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   // ADR-0051 whole-sentence fallback any more; that path is covered by core/test/unit/{reader,glossary}.test.ts.
   await page.goto(`./${href('read', NO_GLOSS)}`);
   await page.getByTestId('reader-body').getByRole('button', { name: 'pintura', exact: true }).click();
+  await moreAboutWord(page);
   await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'glossary');
   await expect(sheet.getByTestId('lookup-gloss').first()).toBeVisible();
   await expect(sheet.getByText(/Not in the word list of this language yet/)).toHaveCount(0);
