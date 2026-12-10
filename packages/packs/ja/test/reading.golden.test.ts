@@ -1,6 +1,7 @@
 // ADR-0052 (Proposed) / LANGUAGE_PACK_SPEC §3.7, §3.2: furigana alignment and word-sheet details, from golden
 // fixtures and over every build-time token of the pack (no wrong aid: the ruby must rebuild the token's reading).
 import { describe, expect, it } from 'vitest';
+import { resolveAidMode } from '@lw/core';
 import type { PreToken } from '@lw/core';
 import furigana from '../fixtures/furigana.json';
 import fixtures from '../fixtures/details.json';
@@ -30,9 +31,13 @@ describe('ja furigana alignment (golden)', () => {
 describe('ja readingAids over the build-time tokens', () => {
   const tokens = Object.values(tokensJson as unknown as Record<string, PreToken[]>).flat();
   const aids = pack.readingAids!;
-  it('offers show all / smart / none, smart by default', () => {
+  it('offers show all / smart / none; ADR-0073: all words below N3, none from N3 up', () => {
     expect(aids.modes).toEqual(['always', 'auto-known', 'never']);
-    expect(aids.defaultMode).toBe('auto-known');
+    expect(aids.defaultMode).toBe('never');
+    const n3 = pack.manifest.levels.find((l) => l.label === 'N3')!;
+    expect(aids.levelDefault).toEqual({ below: n3.d0, mode: 'always' });
+    expect(resolveAidMode(aids, undefined, pack.manifest.levels.find((l) => l.label === 'N4')!.d0)).toBe('always');
+    expect(resolveAidMode(aids, undefined, n3.d0)).toBe('never');
   });
   it('every kanji token with a reading gets ruby that rebuilds exactly that reading', () => {
     let n = 0;

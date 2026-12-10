@@ -118,6 +118,12 @@ export interface ReadingAids {
   /** Mode ids; core knows `always`, `auto-known` (hide for known words) and `never`; labels are UI keys `reader.aidMode.<id>`. */
   modes: string[];
   defaultMode: string;
+  /**
+   * Owner decision 10 Dec 2026 (ADR-0073): a level-dependent default. Learners whose reading level estimate (0–100,
+   * the displayed reading position) is below `below` — or who have no estimate yet — start with `mode`; everyone else
+   * with `defaultMode`. A mode the learner picked always wins.
+   */
+  levelDefault?: { below: number; mode: string };
   annotate(seg: Pick<WordSegment, 'text' | 'lemma' | 'reading' | 'surfaceReading'>): ReadingAnnotation[] | undefined;
 }
 

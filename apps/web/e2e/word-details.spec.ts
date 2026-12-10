@@ -13,6 +13,17 @@ const shot = async (page: Page, name: string) => {
 const word = (scope: Locator, text: string) => scope.locator(`button.seg[data-word="${text}"]`).first();
 const open = (page: Page, lang: string, id: string) => page.goto(`./#/read/${encodeURIComponent(id)}?lang=${lang}`);
 
+test('ja: from N3 up the reader starts without readings (ADR-0073), and the switch still turns them on', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
+  await open(page, 'ja', 'ja.pd.momotaro.n5');
+  const body = page.getByTestId('reader-body');
+  const aids = page.getByTestId('reader-aids');
+  await expect(aids.getByRole('button', { name: 'None', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(body.locator('rt')).toHaveCount(0);
+  await aids.getByRole('button', { name: 'Show all', exact: true }).click();
+  await expect(body.locator('rt').first()).toBeVisible();
+});
+
 test('ja: reading aids (smart / show all / none, remembered) and the word sheet with furigana and a form breakdown', async ({ page }) => {
   test.setTimeout(90_000);
   const foreign = trackForeignRequests(page);
@@ -20,7 +31,9 @@ test('ja: reading aids (smart / show all / none, remembered) and the word sheet 
   await open(page, 'ja', 'ja.pd.momotaro.n5');
   const body = page.getByTestId('reader-body');
   const aids = page.getByTestId('reader-aids');
-  await expect(aids.getByRole('button', { name: 'Smart', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  // ADR-0073: a beginner (below N3) starts with readings on every word
+  await expect(aids.getByRole('button', { name: 'Show all', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await aids.getByRole('button', { name: 'Smart', exact: true }).click();
   // a beginner knows none of these words yet: smart shows the readings; aligned per kanji run (住[す]んでいました)
   const sumu = word(body, '住んでいました');
   await expect(sumu.locator('rt')).toHaveText('す');
@@ -30,12 +43,13 @@ test('ja: reading aids (smart / show all / none, remembered) and the word sheet 
   const shown = await body.locator('rt').count();
   await aids.getByRole('button', { name: 'None', exact: true }).click();
   await expect(body.locator('rt')).toHaveCount(0);
-  await aids.getByRole('button', { name: 'Show all', exact: true }).click();
-  expect(await body.locator('rt').count()).toBeGreaterThanOrEqual(shown);
   await axe(page);
-  // remembered per language
+  // remembered per language (a picked mode wins over the level default)
   await page.reload();
-  await expect(page.getByTestId('reader-aids').getByRole('button', { name: 'Show all', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('reader-aids').getByRole('button', { name: 'None', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(body.locator('rt')).toHaveCount(0);
+  await page.getByTestId('reader-aids').getByRole('button', { name: 'Show all', exact: true }).click();
+  expect(await body.locator('rt').count()).toBeGreaterThanOrEqual(shown);
   await expect(body.locator('rt').first()).toBeVisible();
 
   // the sheet: dictionary form with furigana, reading, part of speech, meaning, status, how the form is built

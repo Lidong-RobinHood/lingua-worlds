@@ -600,3 +600,8 @@ The lesson's opening scene is now a real task (ADR-0072): press Listen, answer o
 
 ### The end of a lesson celebrates briefly and shows what comes next (10 Dec 2026)
 The end screen keeps its three short facts and the daily ring, but now they arrive with a short celebration (about 2 seconds): the facts pop in one after another and their numbers count up, a small burst of dots goes off, the ring fills. Under it a "Next time" card shows the next story step and its place, with its picture (for example "Next time · Valencia — Find the stall from the first page with Carmen. Next: visit 2 of 3 here, any day you like"). No score, no deadline, no streak; "Reduce motion" turns the animation off. Also fixed: the right-answer burst had taken over the daily ring's animation name, so the ring did not fill (a test now keeps animation names unique), and the story test's reload waits for the finished tour to be saved (it failed now and then). How to try: finish any lesson.
+
+### 10 Dec 2026 — furigana by level (ADR-0073)
+Japanese readings (furigana) now start **on for every word at N5–N4** and **off from N3 up**, decided by the same level
+estimate the trip uses. The reader's switch (Show all / Smart / None) still works and your pick is remembered. Try it:
+start a Japanese profile as "Just starting" → open a story → readings shown; start one at N2 → none until you tap Show all.

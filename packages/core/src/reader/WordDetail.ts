@@ -16,9 +16,12 @@ export function aidShown(mode: string | undefined, known: boolean): boolean {
 }
 
 /** The stored per-language mode when the pack offers it, else the pack's default; undefined without reading aids. */
-export function resolveAidMode(aids: Pick<ReadingAids, 'modes' | 'defaultMode'> | undefined, stored: string | undefined): string | undefined {
+export function resolveAidMode(aids: Pick<ReadingAids, 'modes' | 'defaultMode' | 'levelDefault'> | undefined, stored: string | undefined, level?: number): string | undefined {
   if (!aids || aids.modes.length === 0) return undefined;
-  return stored !== undefined && aids.modes.includes(stored) ? stored : aids.defaultMode;
+  if (stored !== undefined && aids.modes.includes(stored)) return stored;
+  const ld = aids.levelDefault;
+  if (ld && aids.modes.includes(ld.mode) && (level === undefined || level < ld.below)) return ld.mode;
+  return aids.defaultMode;
 }
 
 /** The pack level a difficulty falls in (last level starting at or below it), or the text level label of the entry. */

@@ -22,7 +22,7 @@ describe('ja tap-lookup over the seed lexicon', () => {
     expect(hit.entries[0]!.reading).toBeTruthy();
   });
   it('reading aids come from build-time tokens only (ADR-0052): a word without a token reading gets none', () => {
-    expect(pack.readingAids?.defaultMode).toBe('auto-known');
+    expect(pack.readingAids?.defaultMode).toBe('never');
     expect(pack.readingAids?.annotate({ text: '納期' })).toBeUndefined();
   });
 });

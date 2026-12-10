@@ -192,7 +192,7 @@ Each typography function has unit tests (UI_SPEC §6).
 | fr | IPA on demand (Wiktextract/Lexique), liaison/enchaînement marks (‿) toggle, silent-letter shading toggle, gender edge colour + shape (never colour alone). |
 | es | Stress mark highlighting (stressed syllable underline), syllable split view, IPA on demand. |
 
-**As built (ADR-0052, Proposed).** `ReadingAids.annotate(segment)` returns ruby spans for one word from its build-time token reading; a reading that cannot be aligned with certainty gives no ruby (never a guess). Modes offered: `always`, `auto-known` (default), `never`; `tap` is not offered. `auto-known` hides the reading when the learner has evidence for the word's unit or the word's level lies below the learner's level (words outside the study units have no R). Remembered per language. FR/ES declare no reading aids until licensed data exists.
+**As built (ADR-0052, Proposed).** `ReadingAids.annotate(segment)` returns ruby spans for one word from its build-time token reading; a reading that cannot be aligned with certainty gives no ruby (never a guess). Modes offered: `always`, `auto-known`, `never`; `tap` is not offered. Default by level (ADR-0073, optional `levelDefault`): `always` below N3 (and before any level estimate), `never` from N3 up; the learner's pick wins. `auto-known` hides the reading when the learner has evidence for the word's unit or the word's level lies below the learner's level (words outside the study units have no R). Remembered per language. FR/ES declare no reading aids until licensed data exists.
 
 ### 3.8 Prosody
 | Pack | Model | Data | Display |
