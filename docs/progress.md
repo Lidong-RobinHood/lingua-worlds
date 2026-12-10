@@ -605,3 +605,12 @@ The end screen keeps its three short facts and the daily ring, but now they arri
 Japanese readings (furigana) now start **on for every word at N5–N4** and **off from N3 up**, decided by the same level
 estimate the trip uses. The reader's switch (Show all / Smart / None) still works and your pick is remembered. Try it:
 start a Japanese profile as "Just starting" → open a story → readings shown; start one at N2 → none until you tap Show all.
+
+### 10 Dec 2026 — translation re-check
+Nine checkers read every lesson sentence, scene, culture card, story and reader text in ES, FR and JA (about 11,500
+items) against the English, German and Chinese translations. 74 translations were clearly wrong or did not make sense
+and are fixed (ES 19, FR 28, JA 27); five suggested Chinese floor-number changes for Spain were rejected (Spain counts
+the ground floor separately, so the original was right). The fixes live in `generated/<pack>/gloss-fixes.json` and
+survive rebuilds (`pnpm content:gloss-fix <pack>`). Eight target-language sentences that look odd are listed for the
+owner, not changed.
+

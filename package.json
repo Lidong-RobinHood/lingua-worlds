@@ -34,7 +34,8 @@
     "content:hooks": "node tools/content-pipeline/src/hooks/build.ts",
     "content:corner": "node tools/content-pipeline/src/corner/assemble.ts",
     "content:accept": "node tools/content-pipeline/src/seed/accept.ts",
-    "content:listen": "node tools/content-pipeline/src/listen/build.ts"
+    "content:listen": "node tools/content-pipeline/src/listen/build.ts",
+    "content:gloss-fix": "node tools/content-pipeline/src/fixes/apply.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

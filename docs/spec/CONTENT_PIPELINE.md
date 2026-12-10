@@ -212,6 +212,14 @@ Stored in `tools/content-pipeline/provenance/<id>/*.ndjson` (committed). The Abo
 
 ---
 
+## 9a. Reviewed translation fixes (`pnpm content:gloss-fix <id>`)
+Corrections to support-language translations found in a review (owner request 10 Dec 2026) live in
+`tools/content-pipeline/generated/<id>/gloss-fixes.json` as `{id, field: gloss|noteGloss, lang, old, new, why}`.
+`content:gloss-fix` applies them by item id to every JSON file under `packages/packs/<id>/content`, editing only the
+changed strings (the file keeps its layout). It fails on a stale fix (the field holds neither `old` nor `new`) or an id
+found nowhere. `seed/assemble` applies them as it writes contexts, scenes, natural lines, culture and story files;
+after re-running any other builder (PD retellings, corner), run `content:gloss-fix` again.
+
 ## 10. Commands summary
 
 ```
