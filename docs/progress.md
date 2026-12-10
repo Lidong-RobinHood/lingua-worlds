@@ -614,3 +614,15 @@ the ground floor separately, so the original was right). The fixes live in `gene
 survive rebuilds (`pnpm content:gloss-fix <pack>`). Eight target-language sentences that look odd are listed for the
 owner, not changed.
 
+### 10 Dec 2026 — reader: translation under each sentence, word card (ADR-0074)
+Stories and reader texts now show one sentence per line. Tap the small globe button after a sentence and its
+translation appears right under it; "Show translation" opens them all. Tapping a word opens a small card right under
+its sentence with two tabs, **Word** (reading, meaning, part of speech, level) and **Grammar** (how the form is built
+and the grammar points of the text); "More about this word" opens the full sheet. Try it: Library → Well-known
+stories → Momotarō.
+
+### 10 Dec 2026 — update banner and "What's new" (ADR-0075)
+When a new version has been deployed, the start screen now shows a calm banner "A new version is ready · Update"
+(never inside a lesson). After updating, a short "What's new" card lists the changes once. An open app checks for a new
+version every hour. To add the lines for a deploy: `apps/web/src/features/home/whatsNew.ts` plus `whatsNew.<id>.<n>` strings.
+

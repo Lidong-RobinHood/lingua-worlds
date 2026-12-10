@@ -29,6 +29,14 @@ const updateSW = native
         ready = true;
         listeners.forEach((l) => l(true));
       },
+      // ADR-0075: an open app also learns about a new version (hourly, own site only, while visible and online);
+      // it is only announced on the start screen, never applied by itself
+      onRegisteredSW(_url, reg) {
+        if (!reg) return;
+        setInterval(() => {
+          if (document.visibilityState === 'visible' && navigator.onLine) void reg.update().catch(() => undefined);
+        }, 60 * 60 * 1000);
+      },
     });
 
 async function main() {

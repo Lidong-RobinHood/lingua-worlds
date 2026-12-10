@@ -207,3 +207,8 @@ details.meaning > p { margin-top: 0; }
 .iconbtn:active { transform: scale(0.92); }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } .seg-opt:active, .iconbtn:active, .ringbtn:active, .langbtn:active { transform: none; } }
 :root[data-motion='reduced'] .toast { animation: none !important; }
+
+/* ADR-0075: the calm update banner and the one-time "What's new" card on the start screen */
+.update-banner { align-items: center; gap: var(--s-2); margin-bottom: var(--s-3); }
+.whats-new { margin-bottom: var(--s-3); }
+.whats-new ul { margin: 0; padding-left: 1.2em; }
