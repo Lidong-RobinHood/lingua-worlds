@@ -7,7 +7,7 @@ import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
 /** pack audio manifest voiceId → ledger row id. A new voice needs a row here and in the ledger. */
-const VOICE_ROWS = { 'voicevox:2': 'voicevox-shikoku-metan', 'kokoro:ff_siwis': 'kokoro-82m-fr', 'kokoro:ef_dora': 'kokoro-82m-es' };
+const VOICE_ROWS = { 'voicevox:2': 'voicevox-shikoku-metan', 'kokoro:ff_siwis': 'kokoro-82m-fr', 'kokoro:ef_dora': 'kokoro-82m-es', 'kokoro:ef_dora:es-419': 'kokoro-82m-es' };
 /**
  * Committed data files derived from a third-party dataset → its ledger row ids (PRIVACY_AND_LICENSES §5.1). A share-alike
  * row needs a LICENSE notice next to the file that names the licence and carries the row's attribution, and its
