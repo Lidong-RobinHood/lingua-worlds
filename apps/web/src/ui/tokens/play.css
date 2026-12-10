@@ -1,4 +1,5 @@
 /* ADR-0071 (owner 10 Dec 2026, "playful but quick"): motion that answers every tap — CSS only, motion tokens only
+/* text never fades in: axe and low-vision readers see full contrast at every frame (movement only) */
    (UI_SPEC §8), so the reduced-motion setting (OS or data-motion) turns it into instant changes. No shake, no red. */
 
 /* tappable words: they invite a tap — a short wave in when the line appears, a lift on hover/focus, a pop when tapped */
@@ -13,7 +14,7 @@
 .seg-word:focus-visible, .seg-tap:focus-visible { transform: translateY(-2px); background-color: var(--c-primary-soft); }
 .seg-word:active, .seg-tap:active { transform: scale(0.92); }
 .seg-word[aria-pressed='true'], .seg-tap[aria-pressed='true'] { background-color: var(--c-primary-soft); animation: lw-word-pop var(--d-slow) var(--ease-spring); }
-@keyframes lw-word-in { from { opacity: 0.25; transform: translateY(6px); } }
+@keyframes lw-word-in { from { transform: translateY(6px); } }
 @keyframes lw-word-pop { 0% { transform: scale(0.9); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
 
 /* buttons and cards lift under the pointer and spring back after the press */
@@ -26,9 +27,9 @@
 
 /* each lesson card arrives with a short slide from the side (the next step), the feedback title springs in */
 .lesson-body { animation: lw-card-in var(--d-base) var(--ease-world) backwards; }
-@keyframes lw-card-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes lw-card-in { from { transform: translateX(28px); } to { transform: none; } }
 .fb-head > :not(.fb-ico) { animation: lw-title-in var(--d-base) var(--ease-spring) backwards; animation-delay: var(--d-instant); }
-@keyframes lw-title-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+@keyframes lw-title-in { from { transform: translateY(8px) scale(0.96); } }
 
 /* a right answer: the check mark pops and a ring and sparks burst around it (a stamp, ~0.4 s) */
 .fb-panel[data-tone='ok'] .fb-ico { position: relative; }
