@@ -43,6 +43,10 @@ both Spain and Latin American Spanish.
 - **No learner preference setting.** Places decide the variety; there is no "Spain / Latin America" switch.
 - **Latin American voice: listening test first.** A few test clips (Spain vs LatAm) go to the owner before LatAm
   items are rendered; if the LatAm voice is poor, LatAm items keep the current voice and phones use their own es-419 voice.
+  **Result (owner, 2026-12-10): approved.** Kokoro voice `ef_dora` with espeak language `es-419` (pipeline voice id
+  `kokoro:ef_dora:es-419`). The voice is chosen **per line, not per item**: lines said by a Latin American speaker are
+  listed in `generated/es/voice-variety.json`; a Spain speaker talking about Latin American usage keeps the Spain voice.
+  Spain clips keep their hashes (no re-render).
 
 ## Consequences
 - ROADMAP M7 becomes "ES full course + colleague release"; the `es-pilot` slice is replaced by `es-full`

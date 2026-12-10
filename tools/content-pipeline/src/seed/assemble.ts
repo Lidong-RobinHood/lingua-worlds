@@ -11,7 +11,7 @@ import { coverageAt, q13, q14, q20, q21, q22, q3, type Finding } from '../qc/che
 import { floorOutputSchema, s1OutputSchema, storyOutputSchema, type S1Context, type StoryOutput } from '../qc/schemas.ts';
 import { SEED_SLICES } from './slices.ts';
 import { applyGlossFixes, type GlossFix } from '../fixes/glossFixes.ts';
-import { VOICES, clipHash, type AudioManifestRow } from '../audio/voices.ts';
+import { clipHash, lineVarieties, voiceFor, type AudioManifestRow } from '../audio/voices.ts';
 
 const pack = process.argv[2] ?? '';
 const def = SEED_SLICES[pack];
@@ -119,8 +119,9 @@ if (blockers.length) {
 // ---- audio (rendered by `pnpm audio:render <pack>`; content-addressed, so reruns keep matching clips)
 const audioManifestFile = resolve(packDir(pack), 'content/audio/manifest.json');
 const audioManifest: Record<string, AudioManifestRow> = existsSync(audioManifestFile) ? JSON.parse(readFileSync(audioManifestFile, 'utf8')) : {};
-const voice = VOICES[pack];
-const audioOf = (text: string) => {
+const lineVariety = lineVarieties(pack);
+const audioOf = (text: string, variety?: string) => {
+  const voice = voiceFor(pack, variety);
   if (!voice) return {};
   const h = clipHash(voice, text);
   const row = audioManifest[h];
@@ -153,7 +154,7 @@ const contexts = ids.flatMap((id) =>
     situation: c.situation,
     medium: c.medium,
     heldOut: c.heldOut,
-    ...audioOf(c.text),
+    ...audioOf(c.text, lineVariety.get(c.id)),
     gloss: c.gloss,
     review: 'unreviewed',
     json: { targetSpan: c.targetSpan, provenance: prov('contexts@1', { id, c: stripId(c) }) },
