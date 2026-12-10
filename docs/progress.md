@@ -591,3 +591,6 @@ The first lesson of the day used to add a second, unrelated scene under the plac
 
 ### One slipped letter counts as right, but weaker (10 Dec 2026)
 A typed answer of four or more letters that is one letter off (wrong, missing, extra, or two letters swapped) now counts as right with "Right — mind the spelling" and the correct form. It is rated Hard, so the item comes back a bit sooner and never counts toward "mastered". A slip that makes another real word of the language (for example a wrong verb ending) is still wrong (ADR-0070, engine parameters version 13). How to try: in a lesson, type an answer with two letters swapped.
+
+### Taps feel alive (10 Dec 2026)
+Lessons now move with you, briefly and playfully (ADR-0071): tappable words wave in and pop when tapped, buttons and cards lift and spring back, each card slides in, and a right answer stamps the check mark with a little burst. A miss stays calm (no shake, no red). The phone's or app's "Reduce motion" setting turns all of it off. How to try: start a lesson and tap words in the scene, then answer a card correctly.

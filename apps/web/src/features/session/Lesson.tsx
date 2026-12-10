@@ -40,7 +40,8 @@ export function LessonShell({ i, n, label, closeLabel, onClose, children, overla
       </div>
       <h1 className="sr-only">{label}</h1>
       {frame && <div className="lesson-window">{frame.window}</div>}
-      <div className="lesson-body stack">{children}</div>
+      {/* ADR-0071: keyed by the step, so each card plays its short entry */}
+      <div key={i} className="lesson-body stack">{children}</div>
       {overlay}
     </main>
   );

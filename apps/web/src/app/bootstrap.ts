@@ -14,6 +14,7 @@ import '../ui/tokens/system.css';
 import '../ui/tokens/modes.css';
 import '../ui/worlds/skin.css';
 import '../ui/tokens/train.css';
+import '../ui/tokens/play.css';
 import '../ui/worlds/mascot.css';
 
 const deviceTts = async () => (await import('@lw/providers/tts')).browserTts();
