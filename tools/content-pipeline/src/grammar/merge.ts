@@ -33,8 +33,12 @@ export function mergeGrammar(base: readonly GItem[], drafts: readonly (readonly 
   const ids = new Set(items.map((x) => x.id));
   for (const d of drafts)
     for (const x of d) {
-      if (ids.has(x.id)) errors.push(`duplicate id ${x.id}`);
-      else (ids.add(x.id), items.push({ ...x }));
+      if (ids.has(x.id)) {
+        errors.push(`duplicate id ${x.id}`);
+        continue;
+      }
+      ids.add(x.id);
+      items.push({ ...x });
     }
   const byId = new Map(items.map((x) => [x.id, x]));
   for (const [id, v] of Object.entries(review.variety ?? {})) {
