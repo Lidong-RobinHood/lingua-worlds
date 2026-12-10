@@ -13,6 +13,7 @@ import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
 import { DeepCard, isDeepOnly } from './DeepCards';
 import { FloorCard } from './FloorCards';
+import { ListenCard } from './ListenCard';
 import { HookNotes, MediaCorner, ThemeNote } from '../memory/Hooks';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
@@ -153,7 +154,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       const left = query.resume === '1' ? resumeFor(await s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY), lang, s.clock.localDayKey(s.clock.now())) : undefined;
       // learner check S3: planned exactly as the ticket plans it (floor, manifest, §9.7 theme of the day, sound); pieces
       // from the pack's splitter or its build-time tokens (ADR-0059)
-      const { plan: p, list, themed } = await planSession({ s, entry, profile, langs, lang, minutes, context: query.context ?? 'home', soundOff, withPieces: true, ...(left ? { resumed: { sceneIds: left.scenes ?? [] } } : {}), ...(query.level ? { focus: { level: query.level, ...(query.part === 'words' || query.part === 'grammar' ? { part: query.part } : {}) } } : {}) });
+      const { plan: p, list, themed } = await planSession({ s, entry, profile, langs, lang, minutes, context: query.context ?? 'home', soundOff, withPieces: true, ...(query.first === '1' ? { tapsOnly: true } : {}), ...(left ? { resumed: { sceneIds: left.scenes ?? [] } } : {}), ...(query.level ? { focus: { level: query.level, ...(query.part === 'words' || query.part === 'grammar' ? { part: query.part } : {}) } } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
       setFloorReport(p.deep?.floor ?? p.screen?.floor);
@@ -497,8 +498,21 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             onCapture={async (text) => void (await s.runner.capture({ profileId: profile.id, lang, text, sessionId: sessionId.current }))}
             onDone={next}
           />
+        ) : item.kind === 'listen' ? (
+          <ListenCard
+            key={i}
+            task={(item as Extract<PlanItem, { kind: 'listen' }>).listen}
+            pack={pack}
+            clips={s.clips}
+            now={() => s.clock.now().getTime()}
+            onAnswer={(r) => {
+              const task = (item as Extract<PlanItem, { kind: 'listen' }>).listen;
+              if (task.kind === 'meaning' && r.choice !== undefined) void s.runner.listenAnswer({ profileId: profile.id, lang, sessionId: sessionId.current, profile: pl.profile, task, choice: r.choice, rtMs: r.rtMs, replays: r.replays });
+            }}
+            onDone={next}
+          />
         ) : (
-          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={helpLangs(profile)} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
+          <FloorCard key={i} now={() => s.clock.now().getTime()} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={helpLangs(profile)} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
         )}
         <p className="muted small unreviewed-note">{t('common.unreviewed')}</p>
       </LessonShell>

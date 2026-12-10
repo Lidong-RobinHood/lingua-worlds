@@ -166,7 +166,10 @@ body:has(.sheet-panel) .toast-host { bottom: auto; top: calc(env(safe-area-inset
 .choice-group { border: 0; padding: 0; margin: 0; min-width: 0; }
 .choice-group > legend { padding: 0; margin-bottom: var(--s-2); font-weight: var(--fw-bold); }
 .listen-btn { min-height: 48px; }
-.listen-slow { width: 52px; min-height: 48px; padding: 0; }
+.listen-slow { min-height: 48px; padding: 0 var(--s-3); gap: var(--s-1); }
+.listen-row[data-state='playing'] .listen-btn .icon { animation: lw-pulse 0.9s ease-in-out infinite; }
+@keyframes lw-pulse { 50% { transform: scale(1.18); opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .listen-row[data-state='playing'] .listen-btn .icon { animation: none; } }
 .tap-tip { margin: 0; color: var(--c-text-muted); font-size: var(--t-xs); }
 .tap-text .seg-word { display: inline; min-height: 0; padding: 4px 0; border-bottom: 2px dotted var(--c-line); font-weight: inherit; line-height: inherit; }
 .tap-text .seg-word.is-hit { background: var(--c-primary-soft); border-bottom-color: var(--c-primary); border-radius: var(--r-sm); }

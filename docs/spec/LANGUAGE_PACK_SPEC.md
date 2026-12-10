@@ -323,6 +323,8 @@ Grammar quiz (ADR-0061): the Practice grammar quiz (§3.17g) is pack data outsid
 
 The JA task "Sentence builder (word tiles, kana or kanji)" (T58) is therefore a typed-reordering task; the curriculum data must drop the words "word tiles" (request to the curriculum builder, `CHANGES_AFTER_REVIEW.md`). `NoticeData` for the recognition step = per grammar unit the meaning-bearing span in each practice context (`targetSpan` from S1 output).
 
+_Engine offers outside this mapping (ADR-0047 word pieces, ADR-0072 listening): "pick the meaning" of a heard sentence and scene questions are perception tasks with near-miss options from the pack's `listen` capability (`content/listen/listen.json`); weak evidence only (Hard / Again at 0.5), never mastery-eligible._
+
 ### 3.14 AI profile (used inside runtime prompts, PROMPTS.md)
 `{ tutorNotes: Record<l1, string>; registerDefault: string; forbiddenProduction: string[]; varietyRule: string; personaIds: string[]; correctionExamples: FewShot[] }` — e.g. ja: "default です/ます with strangers; flag kango-stiff casual text for zh natives"; fr: "default vous with strangers; tu among peers"; es: "Castilian forms, vosotros, tú with peers".
 

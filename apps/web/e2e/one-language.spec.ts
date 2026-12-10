@@ -4,7 +4,7 @@
 // after "End for now", unknown address, formatted credits). ES is one of the two study languages (golden rule 2).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, endLesson, onboard, openMore, startSession, switchLang, tab, typeAnswer } from './helpers';
+import { correctAnswer, endLesson, onboard, openMore, startSession, switchLang, tab, typeAnswer, answerListen } from './helpers';
 
 async function axeBoth(page: Page) {
   for (const mode of ['light', 'dark'] as const) {
@@ -133,6 +133,7 @@ test('small comforts (ES): toast, offline badge, unknown address, resume, Back a
   const firstScene = await sceneText(page);
   let answered = 0;
   for (let guard = 0; guard < 40 && answered < 1; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     const go = page.getByRole('button', { name: /^(Continue|Got it)$/ });
     if (await page.getByTestId('recall').isVisible()) {
       await typeAnswer(page, await correctAnswer(page, 'es'));

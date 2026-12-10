@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 13;
+export const ENGINE_PARAMS_VERSION = 14;
 
 export const DAY_START_HOUR = 4;
 
@@ -446,3 +446,6 @@ export const CORNER = {
  * swapped) is right but weak (partial 'minor', tag TYPO → Hard, never mastery-eligible) — unless the slip makes another
  * word the pack knows. Lenient check mode only. */
 export const TYPO = { minLen: 4, maxEdits: 1 } as const;
+
+/** ADR-0072 (version 14): one listening exercise per screen lesson of ≥ minMinutes with sound on; planned at estSec. */
+export const LISTEN = { minMinutes: 5, estSec: 25 } as const;

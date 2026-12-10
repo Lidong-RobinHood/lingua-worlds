@@ -7,7 +7,7 @@ import type { CheckMode, CheckResult, LanguagePack, PackManifestLite, WordSegmen
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
-import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
+import { ENGINE_PARAMS_VERSION, LISTEN, NOTICE_ITEMS } from '../config/defaults';
 import { checkMeaning, glossAlternatives, typoMatch } from '../engine/answerCheck';
 import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, piecesTokenizer, type PiecePoolEntry } from './Pieces';
 import { helpLangs } from '../profile/appLanguage';
@@ -51,7 +51,8 @@ import {
   type SessionStep,
 } from './SeedSession';
 export type { SessionStep } from './SeedSession';
-import { buildScreenPlan, type FloorContent, type SessionPlan } from './SessionBuilder';
+import { buildScreenPlan, type FloorContent, type PlanItem, type SessionPlan } from './SessionBuilder';
+import { listenCard, listenEvent, openerQuestion, pickListening, withListening, type ListenContext, type ListenTask, type PackListen } from './Listening';
 import { themeOfDay, type SessionTheme } from '../memory/MemoryHooks';
 import { planAllocation, weekFractionOf, type Allocation } from './Allocator';
 import { buildDeepPlan, deepPlanSeconds, type DeepSessionPlan } from './DeepSessionTemplate';
@@ -346,7 +347,7 @@ export class SeedRunner {
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
   /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; /** the pack's trip places (level + visits, ADR-0062 §5): a place's own scenes and culture wait until it opens */ places?: readonly { id: string; themeIds: readonly string[]; opensAt?: number }[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; /** the pack's trip places (level + visits, ADR-0062 §5): a place's own scenes and culture wait until it opens */ places?: readonly { id: string; themeIds: readonly string[]; opensAt?: number }[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart }; /** ADR-0072: the pack's listening exercises, in the app language */ listen?: { content: PackListen; lang: string; tlLang: string; /** the first lesson: options only */ tapsOnly?: boolean } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -484,6 +485,37 @@ export class SeedRunner {
       ...(args.resumed ? { resumed: args.resumed } : {}),
       rng: this.rng.fork('screen'),
     });
+    // ADR-0072 addendum: with sound on, the opener becomes "listen, then answer" when the pack has a question for its scene
+    let openerAsks = false;
+    if (args.listen && !args.soundOff) {
+      const content = args.listen.content;
+      const lang = args.listen.lang;
+      const tapsOnly = !!args.listen.tapsOnly;
+      const qrng = this.rng.fork('opener-question');
+      screen.items = screen.items.map((x) => {
+        if (x.kind !== 'opener' || x.textFirst || x.scenes.length !== 1) return x;
+        const sc = x.scenes[0]!;
+        const question = openerQuestion({ content, scene: { id: sc.id, text: sc.text, ...(sc.audio ? { audio: { clipHash: sc.audio.clipHash, durMs: sc.audio.durMs } } : {}) }, lang, tapsOnly, rng: qrng });
+        if (!question) return x;
+        openerAsks = true;
+        return { ...x, question };
+      });
+    }
+    // ADR-0072: one listening exercise per lesson of ≥ LISTEN.minMinutes with sound on (outside the floor slots)
+    if (args.listen && !args.soundOff && args.minutes >= LISTEN.minMinutes) {
+      const met = new Set(cards.filter((c) => c.status === 'active').map((c) => c.unitId));
+      const lrng = this.rng.fork('listen');
+      const cand = args.listen.content.meaning.filter((m) => met.has(m.unitId)).map((m) => m.contextId);
+      const contexts = new Map<string, ListenContext>();
+      for (const [, id] of cand.map((id) => [lrng.next(), id] as const).sort((a, b) => a[0] - b[0]).slice(0, 8)) {
+        const unitId = args.listen.content.meaning.find((m) => m.contextId === id)!.unitId;
+        const c = (await repo.contextsForUnit(unitId)).find((x) => x.id === id);
+        if (c) contexts.set(id, { text: c.text, gloss: c.gloss, ...(c.audio ? { audio: { clipHash: c.audio.clipHash, durMs: c.audio.durMs } } : {}) });
+      }
+      const opener = screen.items.flatMap((x) => (x.kind === 'opener' ? x.scenes.map((sc) => sc.id) : []));
+      const task = pickListening({ content: args.listen.content, contexts, scenes: floor.scenes, metUnits: met, avoidSceneIds: [...opener, ...(args.resumed?.sceneIds ?? [])], lang: args.listen.lang, tlLang: args.listen.tlLang, ...(openerAsks ? { prefer: 'meaning' as const } : {}), rng: lrng });
+      if (task) screen.items = withListening(screen.items, task, LISTEN.estSec) as PlanItem[];
+    }
     const inPlan = screen.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
     return { steps: inPlan, estSec: screen.items.reduce((a, x) => a + x.seconds, 0), explicitConfidence, screen };
   }
@@ -927,6 +959,17 @@ export class SeedRunner {
     const repo = await this.repos.lang(lang);
     const ev = evidenceOnlyEvent({ kind: 'exposure', clock: this.clock, rng: this.rng, profileId: args.profileId, lang, deviceId: await this.deviceId(), sessionId: args.sessionId, unitId: args.notice.unitId, facet: 'R', contextId: args.notice.contextId, taskType: 'notice', correct: args.hit, rtMs: args.rtMs });
     await repo.recordReview(ev, []);
+  }
+
+  /** ADR-0072: a "pick the meaning" answer → weak evidence on the unit (Hard / Again at 0.5, never mastery-eligible),
+   * event and card written together; nothing without an active card. Scene questions write nothing. */
+  async listenAnswer(a: { profileId: string; lang: string; sessionId: string; profile: Profile; task: ListenTask; choice: number; rtMs: number; replays: number }): Promise<void> {
+    if (a.task.kind !== 'meaning') return;
+    const repo = await this.repos.lang(a.lang);
+    const card = listenCard(await repo.listCards(a.profileId), a.task.unitId);
+    if (!card) return;
+    const out = listenEvent({ task: a.task, choice: a.choice, card, sched: this.sched, clock: this.clock, rng: this.rng, lang: a.lang, deviceId: await this.deviceId(), sessionId: a.sessionId, profile: a.profile, rtMs: a.rtMs, replays: a.replays });
+    await repo.recordReview(out.event, [out.card]);
   }
 
   /** Learner check S2-4: the pack's task cues, loaded once per pack, so `check` knows a unit's interchangeable forms. */

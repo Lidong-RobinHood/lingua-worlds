@@ -4,7 +4,7 @@
 // wide and a narrow phone width, with axe on every state.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, ensureTyping, onboard, startSession, typeAnswer } from './helpers';
+import { answerListen, correctAnswer, ensureTyping, onboard, startSession, typeAnswer } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -23,6 +23,7 @@ for (const width of [839, 500]) {
       const seen = { guess: false, right: false, slip: false, miss: false };
       let rounds = 0;
       for (let guard = 0; guard < 600 && !Object.values(seen).every(Boolean); guard++) {
+        if (await answerListen(page)) continue; // ADR-0072 listening cards
         if (await page.getByTestId('stamp-moment').isVisible()) {
           if (++rounds >= 8) break;
           await page.getByTestId('stamp-walk').click();

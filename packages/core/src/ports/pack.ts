@@ -1,5 +1,6 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
 import type { PackQuiz } from '../quiz/Quiz';
+import type { PackListen } from '../model/listen';
 import type { FacetCode, RegisterValue } from '../model/enums';
 import type { WorldDefinition } from './world';
 import type { PackLibrary } from '../library/Library';
@@ -376,6 +377,8 @@ export interface LanguagePack {
   /** §3.17g grammar quiz (ADR-0061): five question types on the pack's grammar units, explanations in the app
    * languages, on demand (Practice → Grammar quiz). */
   quiz?: { load(): Promise<PackQuiz> };
+  /** ADR-0072: listening exercises (meaning near misses per sentence, questions per scene), AI-drafted, on demand. */
+  listen?: { load(): Promise<PackListen> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */

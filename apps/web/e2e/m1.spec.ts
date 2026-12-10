@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M1: E1 (reduced), E2 (M1 session, ES), E10 (backup), E15 (privacy) + axe on each screen.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, dump, onboard, pickPlace, recalledCount, runSession, startSession, trackForeignRequests } from './helpers';
+import { closeStamp, dump, onboard, pickPlace, recalledCount, runSession, startSession, trackForeignRequests, passOpener } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -42,7 +42,7 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
   // §9 floor: the session opens with a TL scene (text first: the ES pilot has no audio)
   await page.getByTestId('floor-opener').waitFor();
   await axe(page);
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await passOpener(page);
   // §26.1: new grammar starts with a guess (typed, "I don't know" allowed)
   await page.getByText('Guess first').waitFor();
   await expect(page.getByRole('button', { name: 'Check', exact: true })).toBeVisible();

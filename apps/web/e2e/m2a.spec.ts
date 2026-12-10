@@ -1,14 +1,14 @@
 // TEST_PLAN §7 for M2a: the §9 immersion floor in the app (voice-first opener with bundled clips) + axe.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, startSession, switchLang, tab, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, startSession, switchLang, tab, typeAnswer, answerListen } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
   expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 }
 
-test('M2a floor: a JA session opens voice-first (Listen, text hidden until asked)', async ({ page }) => {
+test('M2a floor: a JA session opens voice-first (Listen, text hidden until answered or asked)', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
   await startSession(page, 5);
   const opener = page.getByTestId('floor-opener');
@@ -16,7 +16,9 @@ test('M2a floor: a JA session opens voice-first (Listen, text hidden until asked
   await expect(opener.getByTestId('floor-listen')).toBeVisible();
   await expect(opener.locator('[lang="ja-JP"]')).toHaveCount(0);
   await axe(page);
-  await opener.getByRole('button', { name: 'Show text' }).click();
+  // ADR-0072: with question data the opener is "listen, then answer" — the text comes with the result
+  if ((await opener.getAttribute('data-asks')) === '1') await answerListen(page, { stay: true });
+  else await opener.getByRole('button', { name: 'Show text' }).click();
   await expect(opener.locator('[lang="ja-JP"]').first()).toBeVisible();
   await axe(page);
 });
@@ -32,6 +34,7 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
   let between = 0;
   let clipped = false;
   for (let guard = 0; guard < 120 && !sawHook; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('stamp-moment').isVisible()) break;
     if (await page.getByTestId('pretest').isVisible()) {
       await page.getByRole('button', { name: "I don't know" }).click();

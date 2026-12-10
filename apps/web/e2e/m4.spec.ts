@@ -2,7 +2,7 @@
 // items without any mastery; an ES jump-ahead challenge passes into probation and starts the 7-day cooldown.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, correctAnswer, dump, onboard, pickPlace, runSession, startSession, tab } from './helpers';
+import { closeStamp, correctAnswer, dump, onboard, pickPlace, runSession, startSession, tab, answerListen } from './helpers';
 
 const LANG = 'es';
 type Ev = { kind: string; rating?: number; masteryEligible: boolean };
@@ -17,6 +17,7 @@ async function axe(page: Page) {
 async function answerAll(page: Page, testId: string, done: string): Promise<number> {
   let n = 0;
   for (let guard = 0; guard < 80; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     await page.locator(`[data-testid="${testId}"], [data-testid="${done}"]`).first().waitFor();
     if (await page.getByTestId(done).isVisible()) break;
     const ctx = await page.getByTestId(testId).getAttribute('data-context');

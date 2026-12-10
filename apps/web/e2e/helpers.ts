@@ -203,9 +203,38 @@ export async function correctAnswer(page: Page, lang: string, testId = 'recall')
   return g.split(/[;,/]/)[0]!.replace(/\(.*?\)/g, '').trim();
 }
 
+/** ADR-0072: a listening card (the opener's "listen, then answer", or the lesson's listening exercise) — Listen, answer
+ * (first option, or a typed guess), Continue. Returns false when none is on screen. */
+export async function answerListen(page: Page, o: { /** answer but leave the result on screen */ stay?: boolean } = {}): Promise<boolean> {
+  const card = page.locator('[data-testid="opener-listen"], [data-testid="listen-card"]').first();
+  if (!(await card.isVisible())) return false;
+  const play = card.locator('[data-testid="floor-listen"], [data-testid="listen-play"]').first();
+  if (await play.isVisible()) await play.click();
+  const opts = card.getByTestId('listen-option');
+  if (await opts.count()) {
+    await expect(opts.first()).toBeEnabled({ timeout: 20_000 });
+    await opts.first().click();
+  } else {
+    const input = card.locator('#listen-answer');
+    await expect(input).toBeEnabled({ timeout: 20_000 });
+    await input.fill('x');
+    await card.locator('form button[type=submit]').click();
+  }
+  await card.getByTestId('listen-result').waitFor();
+  if (!o.stay) await card.getByTestId('listen-result').getByRole('button').last().click();
+  return true;
+}
+
+/** The lesson's opening scene: answered when it asks (ADR-0072), else Continue. */
+export async function passOpener(page: Page): Promise<void> {
+  await page.getByTestId('floor-opener').waitFor();
+  if (!(await answerListen(page))) await page.getByTestId('floor-opener').getByRole('button', { name: 'Continue' }).click();
+}
+
 /** Walks a running lesson to its first recall card (scene, intros, notices, pre-tests on the way). */
 export async function toFirstRecall(page: Page): Promise<void> {
   for (let k = 0; k < 80 && !(await page.getByTestId('recall').isVisible()); k++) {
+    if (await answerListen(page)) continue;
     for (const name of ['Continue', 'Got it', "I don't know"]) {
       const b = page.getByRole('button', { name, exact: true });
       if (await b.isVisible()) {
@@ -340,6 +369,17 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Continue' }).click();
       floor.push('echo');
+      continue;
+    }
+    if (await page.getByTestId('listen-card').isVisible()) {
+      floor.push('listen');
+      await answerListen(page);
+      continue;
+    }
+    if (await page.getByTestId('opener-listen').isVisible()) {
+      floor.push('opener');
+      await opts.onFloor?.('opener');
+      await answerListen(page);
       continue;
     }
     for (const k of ['opener', 'natural', 'culture'] as const) {

@@ -7,6 +7,7 @@ import { AccentBar } from '../../ui/components/AccentBar';
 import { ListenButtons } from '../../ui/components/Kit';
 import type { PackEntry } from '../../state/services';
 import { TapText } from './TapText';
+import { ListenCard } from './ListenCard';
 import './tasks.css';
 
 /** Enter advances: the main button takes the focus without scrolling the card away. */
@@ -67,7 +68,7 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
           {steps.say && <li>{t('floor.step.say')}</li>}
         </ol>
       )}
-      {playable.length > 0 && <ListenButtons clips={clips} lang={lang} testId="floor-listen" onPlay={(rate) => void playAll(rate)} />}
+      {playable.length > 0 && <ListenButtons clips={clips} lang={lang} testId="floor-listen" onPlay={playAll} />}
       {shown ? (
         items.map((x, k) => (
           <div key={k} className="stack">
@@ -93,7 +94,7 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
 
 /** `extra`: an optional note under the opener or the culture touch (§9.7 theme of the day, media corner; ADR-0053).
  * On the opener it appears with the scene text — after the voice, or when the learner asks for the text (voice first). */
-export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt, onEcho }: { /** ADR-0056: reports the checked echo line */ onEcho?: (text: string, response: string, correct: boolean, exact: boolean) => void; item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
+export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt, onEcho, now, onListen }: { /** ADR-0072 addendum: the opener's question ("listen, then answer") */ now?: () => number; onListen?: (r: { correct: boolean }) => void; /** ADR-0056: reports the checked echo line */ onEcho?: (text: string, response: string, correct: boolean, exact: boolean) => void; item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
   const { t } = useI18n();
   // UI_SPEC §3.12: a culture item shown in a session goes onto the culture shelf (`seen`)
   const seenId = item.kind === 'culture' ? item.item.id : undefined;
@@ -106,6 +107,33 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
     </button>
   );
   const e = entry ? { entry } : {};
+  if (item.kind === 'opener' && item.question && clips.has(pack.manifest.lang, item.question.audio.clipHash))
+    return (
+      <div data-testid="floor-opener" data-seconds={item.seconds} data-text-first="0" data-asks="1">
+        <ListenCard
+          opener
+          testId="opener-listen"
+          task={item.question}
+          pack={pack}
+          clips={clips}
+          now={now ?? (() => 0)}
+          onAnswer={(r) => onListen?.(r)}
+          onDone={onDone}
+          reveal={
+            <div className="stack">
+              {item.scenes.map((x, k) => (
+                <div key={k} className="stack">
+                  {entry ? <TapText entry={entry} text={x.text} gloss={x.gloss} audio={x.audio} /> : <p className="tl" lang={pack.manifest.bcp47}>{pack.text.typography.display(x.text)}</p>}
+                  <Meaning item={x} support={support} />
+                </div>
+              ))}
+              {extra}
+              {sayIt}
+            </div>
+          }
+        />
+      </div>
+    );
   if (item.kind === 'opener')
     return (
       <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>

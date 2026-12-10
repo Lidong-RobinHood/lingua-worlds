@@ -1,7 +1,7 @@
 // Learner check S5 (UI_SPEC §3.3): the main button of a lesson screen is always on screen — Next after a miss with a
 // memory hook, Check under word pieces, and both question and Check with a short viewport (keyboard open). ES pack.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { correctAnswer, ensureTyping, onboard, pickMinutes, pickPlace, startSession } from './helpers';
+import { correctAnswer, ensureTyping, onboard, pickMinutes, pickPlace, startSession, answerListen } from './helpers';
 
 const LANG = 'es';
 
@@ -23,6 +23,7 @@ async function onScreen(page: Page, el: Locator, what: string): Promise<void> {
 /** Walks through floor cards, pretests, intros and notice items until a recall card shows. */
 async function toRecall(page: Page): Promise<void> {
   for (let guard = 0; guard < 120; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('recall').isVisible()) return;
     if (await page.getByTestId('stamp-moment').isVisible()) throw new Error('lesson ended');
     if (await page.getByTestId('pretest').isVisible()) {
@@ -102,6 +103,7 @@ test('with word pieces, Check is on screen', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 640 });
   await start(page, '15 min');
   for (let guard = 0; guard < 14; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     await toRecall(page);
     await page.locator('#answer').waitFor();
     if (await page.getByTestId('use-pieces').isVisible()) {

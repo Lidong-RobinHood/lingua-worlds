@@ -3,7 +3,7 @@
 // with the theme of the day; the media corner names a work without a link; no request leaves the origin; axe clean.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, onboard, startSession, trackForeignRequests, typeAnswer } from './helpers';
+import { correctAnswer, onboard, startSession, trackForeignRequests, typeAnswer, answerListen } from './helpers';
 
 const LANG = 'es';
 
@@ -68,6 +68,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
   let media = 0;
   let themedEcho = 0;
   for (let guard = 0; guard < 160; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('stamp-moment').isVisible()) break;
     const gotIt = page.getByRole('button', { name: 'Got it' });
     if (await gotIt.isVisible()) {

@@ -1,7 +1,7 @@
 // TEST_PLAN §7 E-scenarios of the M2a acceptance list (ROADMAP M2a): E3, E4, E11, E16, E17, E20 (E2, E5, E19 elsewhere).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, correctAnswer, dump, ensureTyping, onboard, pickMinutes, pickPlace, runSession, startSession, switchLang, tab, typeAnswer } from './helpers';
+import { closeStamp, correctAnswer, dump, ensureTyping, onboard, pickMinutes, pickPlace, runSession, startSession, switchLang, tab, typeAnswer, passOpener, answerListen } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -52,8 +52,7 @@ for (const lang of ['ja', 'fr']) {
 test('E4 (ja): Enter during IME composition does not submit', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
   await startSession(page, 5);
-  await page.getByTestId('floor-opener').waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await passOpener(page);
   await ensureTyping(page);
   const input = page.getByLabel('Your answer');
   await input.waitFor();
@@ -77,6 +76,7 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Rig
   // answer came up (CI flake 7 Dec 2026: a single 5-minute lesson sometimes had none)
   let rounds = 0;
   for (let guard = 0; guard < 600 && !sawPartial; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('stamp-moment').isVisible()) {
       if (++rounds >= 8) break;
       await page.getByTestId('stamp-walk').click();

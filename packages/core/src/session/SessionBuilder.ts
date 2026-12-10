@@ -1,5 +1,6 @@
 // ALGORITHMS §9 session builder for screen contexts (M2a: transit-screen, home, desk; 2/5/15 min) with the
 // immersion floor enforced from the pack's floor starter set (N-3). Pure: the runner supplies queues and content.
+import type { ListenTask } from '../model/listen';
 import { EST_SEC, FLOOR_EST_SEC, NATURAL_MOMENT_MIN, OPENER_SEC } from '../config/defaults';
 import type { FacetCode } from '../model/enums';
 import type { FloorReport, FloorSlot } from '../model/rows';
@@ -45,12 +46,14 @@ export interface FloorContent {
 }
 
 export type PlanItem =
-  | { kind: 'opener'; id: string; scenes: FloorScene[]; textFirst: boolean; seconds: number }
+  | { kind: 'opener'; id: string; scenes: FloorScene[]; textFirst: boolean; seconds: number; /** ADR-0072 addendum: listen, then answer this question about the scene (text hidden until answered) */ question?: ListenTask }
   | { kind: 'review'; id: string; step: SessionStep; production: boolean; seconds: number }
   | { kind: 'new'; id: string; step: SessionStep; production: boolean; seconds: number }
   | { kind: 'natural'; id: string; items: FloorNatural[]; textFirst: boolean; seconds: number; tokens: number }
   | { kind: 'culture'; id: string; item: FloorCulture; seconds: number }
-  | { kind: 'echo'; id: string; line: { id: string; text: string }; seconds: number; /** §9.7 playful framing of the theme (support languages). */ prompt?: Record<string, string> };
+  | { kind: 'echo'; id: string; line: { id: string; text: string }; seconds: number; /** §9.7 playful framing of the theme (support languages). */ prompt?: Record<string, string> }
+  /** ADR-0072: one listening exercise per lesson (added by SeedRunner after the plan is built; outside the floor). */
+  | { kind: 'listen'; id: string; listen: ListenTask; seconds: number };
 
 export interface SessionPlan {
   minutes: number;

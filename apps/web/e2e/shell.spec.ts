@@ -2,7 +2,7 @@
 // stop studying). Axe in light and dark on the new screens. ES is the proof pack (golden rule 2).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, pickMinutes, runSession, startSession, tab } from './helpers';
+import { dump, onboard, pickMinutes, runSession, startSession, tab, passOpener } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -46,7 +46,7 @@ test('onboarding first win (ES, taps only): welcome → language → level → 2
   // a normal engine session: the immersion floor opener comes first
   await page.getByTestId('floor-opener').waitFor();
   await expect(page.getByTestId('lesson-progress')).toBeVisible();
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await passOpener(page);
   await runSession(page, 'es');
   await expect(page.getByTestId('first-win')).toContainText('first lesson');
   // one source of truth for the daily goal: before the goal step the ring shows the single default (finding 2)
@@ -182,7 +182,9 @@ test('first lesson: journey frame and a calm finish; a reload on the finish keep
   await page.getByTestId('floor-opener').waitFor();
   await expect(page.getByTestId('lesson').getByTestId('window-view')).toBeVisible();
   await expect(page.getByTestId('lesson-place')).toContainText('Mercado Central');
-  await page.getByRole('button', { name: 'Continue' }).click();
+  // taps only in the first lesson: the opener's question (if any) has options
+  await expect(page.locator('#listen-answer')).toHaveCount(0);
+  await passOpener(page);
   await runSession(page, 'es');
   const fin = page.getByTestId('session-finish');
   await expect(fin.getByTestId('first-win')).toContainText('first lesson');

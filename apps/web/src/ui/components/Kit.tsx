@@ -1,6 +1,6 @@
 // Design-system pieces (ADR-0048 addendum 2): ONE list-row style (icon · title · subtitle · value · chevron) inside one
 // card style, a switch, and the listen buttons that sit in the same place on every card. Generic: no language data.
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { ClipPlayer } from '@lw/core';
 import { Icon, type IconName } from './Icon';
 import { useI18n } from '../../state/i18n';
@@ -87,18 +87,30 @@ const SLOW_RATE = 0.75;
 
 /** Listen + slow replay, always the first control of a card (same place on every lesson screen). Renders nothing when
  * this device has no clip. `onPlay` replaces the default single-clip playback (e.g. a scene of several lines). */
-export function ListenButtons({ clips, lang, clipHash, onPlay, testId = 'listen' }: { clips: ClipPlayer; lang: string; clipHash?: string | undefined; onPlay?: (rate: number) => void; testId?: string }) {
+export function ListenButtons({ clips, lang, clipHash, onPlay, testId = 'listen' }: { clips: ClipPlayer; lang: string; clipHash?: string | undefined; onPlay?: (rate: number) => void | Promise<unknown>; testId?: string }) {
   const { t } = useI18n();
+  // owner 10 Dec 2026: the buttons say what they do and show that the audio is playing (then "Listen again")
+  const [state, setState] = useState<'idle' | 'playing' | 'played'>('idle');
+  const alive = useRef(true);
+  useEffect(() => () => void (alive.current = false), []);
   if (!onPlay && !(clipHash && clips.has(lang, clipHash))) return null;
-  const play = (rate: number) => (onPlay ? onPlay(rate) : void clips.play(lang, clipHash!, { rate }));
+  const play = async (rate: number) => {
+    setState('playing');
+    try {
+      await (onPlay ? onPlay(rate) : clips.play(lang, clipHash!, { rate }));
+    } finally {
+      if (alive.current) setState('played');
+    }
+  };
   return (
-    <div className="listen-row">
-      <button type="button" className="btn listen-btn" data-testid={testId} onClick={() => play(1)}>
-        <Icon name="speaker" /> {t('session.listen')}
+    <div className="listen-row" data-state={state}>
+      <button type="button" className={`btn listen-btn${state === 'idle' ? ' btn-primary' : ''}`} data-testid={testId} onClick={() => void play(1)}>
+        <Icon name="speaker" /> <span>{state === 'playing' ? t('session.playing') : state === 'played' ? t('session.listenAgain') : t('session.listen')}</span>
       </button>
-      <button type="button" className="btn listen-slow" data-testid={`${testId}-slow`} aria-label={t('session.listenSlow')} title={t('session.listenSlow')} onClick={() => play(SLOW_RATE)}>
-        <Icon name="slow" />
+      <button type="button" className="btn listen-slow" data-testid={`${testId}-slow`} title={t('session.listenSlow')} onClick={() => void play(SLOW_RATE)}>
+        <Icon name="slow" /> <span>{t('session.slower')}</span>
       </button>
+      <span className="sr-only" aria-live="polite">{state === 'playing' ? t('session.playing') : ''}</span>
     </div>
   );
 }

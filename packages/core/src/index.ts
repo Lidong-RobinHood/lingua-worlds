@@ -113,3 +113,4 @@ export * from './quiz/QuizService';
 // ADR-0064 mistakes list and focused rounds (the service loads with the engine chunk)
 export * from './session/DrillService';
 export * from './session/overrideOffer';
+export * from './session/Listening';

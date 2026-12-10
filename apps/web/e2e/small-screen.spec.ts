@@ -3,7 +3,7 @@
 // their heading visible (they opened about 48 px scrolled); N3 — the one-row accent-letter bar shows that it scrolls.
 // ES is the proof pack (golden rule 2); FR checks the longer accent bar.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, runSession, toFirstRecall } from './helpers';
+import { onboard, runSession, toFirstRecall, passOpener } from './helpers';
 
 test.use({ viewport: { width: 320, height: 568 } });
 
@@ -41,8 +41,7 @@ test('N2: the first lesson finish opens at the top with its heading visible (320
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
   await page.getByRole('button', { name: /Start my first lesson/ }).click();
-  await page.getByTestId('floor-opener').waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await passOpener(page);
   await runSession(page, 'es');
   await expect(page.getByTestId('session-finish')).toBeVisible();
   await expect.poll(() => atTop(page, 'session-finish')).toEqual({ scrollY: 0, heading: true });

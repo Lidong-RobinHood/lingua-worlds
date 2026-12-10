@@ -4,7 +4,7 @@
 // from retrievals; with the setting off no pieces are offered. axe on the pieces screen.
 import AxeBuilder from '@axe-core/playwright';
 import { devices, expect, test, type Page } from '@playwright/test';
-import { closeStamp, correctAnswer, dump, onboard, pickPlace, recalledCount, runSession, startSession, typeAnswer } from './helpers';
+import { closeStamp, correctAnswer, dump, onboard, pickPlace, recalledCount, runSession, startSession, typeAnswer, answerListen } from './helpers';
 
 const LANG = 'es';
 
@@ -16,6 +16,7 @@ async function axe(page: Page) {
 /** Walks through floor cards, pretests, intros and notice items until a recall card shows. */
 async function toRecall(page: Page): Promise<void> {
   for (let guard = 0; guard < 80; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('recall').isVisible()) return;
     if (await page.getByTestId('pretest').isVisible()) {
       await page.getByRole('button', { name: "I don't know" }).click();
@@ -91,6 +92,7 @@ async function panelInView(page: Page): Promise<void> {
 async function toPiecesRecall(page: Page): Promise<number> {
   let typed = 0;
   for (let guard = 0; guard < 12; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     await toRecall(page);
     await page.locator('#answer').waitFor();
     if (await page.getByTestId('recall').getByTestId('use-pieces').isVisible()) return typed;

@@ -1,6 +1,6 @@
 // Shared lesson walkers for the task-card and help-ladder specs (moved out of task-cards.spec.ts unchanged).
 import type { Page } from '@playwright/test';
-import { correctAnswer } from './helpers';
+import { answerListen, correctAnswer } from './helpers';
 
 /** UI words of the current app language that these walks press. */
 export const WORDS = {
@@ -31,6 +31,7 @@ export async function walkUntil(page: Page, lang: string, ui: keyof typeof WORDS
   let more = 0;
   for (let guard = 0; guard < 250; guard++) {
     if (await want()) return;
+    if (await answerListen(page)) continue;
     if (await page.getByRole('heading', { name: /Nice work|Gut gemacht|做得好/ }).isVisible()) {
       // which card types a session draws is random: take up to three more mini-rounds before giving up
       const oneMore = page.getByRole('button', { name: /One more mini-round\?|Noch eine Mini-Runde\?|再来一小轮？/ });
