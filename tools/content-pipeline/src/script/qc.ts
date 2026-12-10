@@ -2,6 +2,8 @@
 export interface CourseSrcChar {
   char: string;
   romaji: string;
+  /** Extra accepted spellings for this character only, merged on top of the romaji-keyed alternates (e.g. を "wo"). */
+  accept?: string[];
   mnemonic: Record<string, string>;
   word: { text: string; romaji: string; gloss: Record<string, string> };
 }
@@ -42,7 +44,8 @@ export function qcCourse(i: { groups: readonly CourseSrcGroup[]; langs: readonly
   return out;
 }
 
-/** Pack shape (core `ScriptCourse`): `romaji` → `sound`, plus accepted alternative spellings per sound. */
+/** Pack shape (core `ScriptCourse`): `romaji` → `sound`, plus accepted alternative spellings: the romaji-keyed
+ * alternates first, then the character's own `accept` (deduplicated, never the sound itself). */
 export function assembleCourse(groups: readonly CourseSrcGroup[], scripts: { id: string; name: Record<string, string> }[], alternates: Readonly<Record<string, readonly string[]>>) {
   return {
     scripts,
@@ -50,7 +53,10 @@ export function assembleCourse(groups: readonly CourseSrcGroup[], scripts: { id:
       id: g.id,
       script: g.script,
       label: g.label,
-      chars: g.chars.map((c) => ({ char: c.char, sound: c.romaji, ...(alternates[c.romaji]?.length ? { accept: [...alternates[c.romaji]!] } : {}), mnemonic: c.mnemonic, word: { text: c.word.text, sound: c.word.romaji, gloss: c.word.gloss } })),
+      chars: g.chars.map((c) => {
+        const accept = [...new Set([...(alternates[c.romaji] ?? []), ...(c.accept ?? [])])].filter((x) => x !== c.romaji);
+        return { char: c.char, sound: c.romaji, ...(accept.length ? { accept } : {}), mnemonic: c.mnemonic, word: { text: c.word.text, sound: c.word.romaji, gloss: c.word.gloss } };
+      }),
     })),
   };
 }

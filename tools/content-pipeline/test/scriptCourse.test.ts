@@ -19,4 +19,15 @@ describe('qcCourse (ADR-0077)', () => {
     expect(out.groups[0]!.chars[0]).toMatchObject({ char: 'X', sound: 'shi', accept: ['si'], word: { sound: 'shi' } });
     expect(out.groups[0]!.chars[1]).not.toHaveProperty('accept');
   });
+  it('merges per-character accepted spellings on top of the alternates (を takes wo; じ does not take the di of ぢ)', () => {
+    const wo = { ...c('を', 'o'), accept: ['wo'] };
+    const di = { ...c('ぢ', 'ji'), accept: ['di', 'zi'] };
+    const out = assembleCourse([{ ...g, chars: [wo, c('じ', 'ji'), di] }], [{ id: 's', name: { en: 'S' } }], { ji: ['zi'] });
+    const [o, ji, dji] = out.groups[0]!.chars;
+    const typed = (a: string, x: { sound: string; accept?: string[] }) => [x.sound, ...(x.accept ?? [])].includes(a);
+    expect(typed('wo', o!) && typed('o', o!)).toBe(true);
+    expect(ji!.accept).toEqual(['zi']);
+    expect(typed('di', ji!)).toBe(false);
+    expect(dji!.accept).toEqual(['zi', 'di']);
+  });
 });

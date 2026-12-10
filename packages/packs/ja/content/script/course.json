@@ -111,8 +111,8 @@
       "text": "おちゃ",
       "sound": "ocha",
       "gloss": {
-       "en": "green tea",
-       "de": "grüner Tee",
+       "en": "tea",
+       "de": "Tee",
        "zh": "茶"
       }
      }
@@ -186,7 +186,7 @@
      "char": "け",
      "sound": "ke",
      "mnemonic": {
-      "en": "Two posts with a crossbar: a goal, and the keeper stands inside. Keeper = ke.",
+      "en": "A keg lying on its side next to a post: keg = ke.",
       "de": "Ein Pfosten und daneben ein Kegelständer: Ke-gel.",
       "zh": "左边一竖，右边像“十”，像客人站在门口——“客”ke。"
      },
@@ -225,7 +225,7 @@
    "script": "hiragana",
    "label": {
     "en": "S row",
-    "de": "S-Reihe",
+    "de": "S-Reihe (s immer scharf wie ß)",
     "zh": "S 行"
    },
    "chars": [
@@ -256,7 +256,7 @@
      "mnemonic": {
       "en": "A big fishhook: she goes fishing with it. She = shi.",
       "de": "Ein langer Schi mit hochgebogener Spitze: Schi = shi.",
-      "zh": "像一根钓鱼钩，钩上来一头“狮”子——shi。"
+      "zh": "像一根钓鱼钩，从“西”边钩起鱼——读音近拼音 xi（罗马字写 shi）。"
      },
      "word": {
       "text": "しお",
@@ -360,7 +360,7 @@
      "mnemonic": {
       "en": "A cheerleader with one arm up and a round belly: cheer = chi.",
       "de": "Ein Männchen mit rundem Bauch hebt den Arm und winkt: 'Tschüss!' – tschi.",
-      "zh": "像一个大肚子的人在“吃”——chi。"
+      "zh": "像数字 7 挺着大肚子——“七”qi（罗马字写 chi）。"
      },
      "word": {
       "text": "ちず",
@@ -380,7 +380,7 @@
      ],
      "mnemonic": {
       "en": "A cat's arched back as it sneezes 'tsoo!'",
-      "de": "Eine Welle schlägt zu – 'zu' klingt wie tsu.",
+      "de": "Eine Welle schlägt zu – deutsches „zu“ klingt wie tsu (geschrieben tsu, nicht zu).",
       "zh": "像一道弯弯的浪，冲来“簇簇”水花——cu 近 tsu。"
      },
      "word": {
@@ -565,7 +565,7 @@
      "mnemonic": {
       "en": "Like the curved print of a heel in wet sand: heel = hi.",
       "de": "Eine Hängematte zwischen zwei Haken – hi-nlegen!",
-      "zh": "像一张咧开的大嘴“嘿嘿”笑——hei 近 hi。"
+      "zh": "像一张咧开的大嘴“嘻嘻”笑——h + i，读 hi。"
      },
      "word": {
       "text": "ひと",
@@ -603,7 +603,7 @@
      "sound": "he",
      "mnemonic": {
       "en": "A little hill: climb up, wave 'hey!' at the top, slide down.",
-      "de": "Ein Hausdach von der Seite: He-im.",
+      "de": "Ein kleiner Hügel – oben ruft jemand „He!“",
       "zh": "像弯弯的屋顶，坐在屋檐下“喝”茶——he。"
      },
      "word": {
@@ -770,7 +770,7 @@
      "mnemonic": {
       "en": "A U-shaped loop with a road sign through it: U-turn, 'you'.",
       "de": "Ein Fisch macht einen Jubelsprung, die Flosse quer: Ju-bel.",
-      "zh": "像一条侧身游过的“鱼”——yu。"
+      "zh": "像一条侧身“游”过的鱼——you 近 yu（不是 ü）。"
      },
      "word": {
       "text": "ゆき",
@@ -933,6 +933,9 @@
     {
      "char": "を",
      "sound": "o",
+     "accept": [
+      "wo"
+     ],
      "mnemonic": {
       "en": "A figure on a ladder, wobbling and crying 'whoa!'",
       "de": "Ein Männchen balanciert auf Stufen: 'Wo ist der Halt?'",
@@ -976,7 +979,7 @@
    "script": "hiragana",
    "label": {
     "en": "Voiced sounds (゛ and ゜)",
-    "de": "Stimmhafte Laute (゛ und ゜)",
+    "de": "Stimmhafte Laute (゛ und ゜) – z = weiches s wie in „Sonne“, j = dsch",
     "zh": "浊音与半浊音（゛゜）"
    },
    "chars": [
@@ -1092,8 +1095,7 @@
      "char": "じ",
      "sound": "ji",
      "accept": [
-      "zi",
-      "di"
+      "zi"
      ],
      "mnemonic": {
       "en": "The two dots are a buzzing throat: し (shi) gets voice and becomes ji.",
@@ -1113,9 +1115,6 @@
     {
      "char": "ず",
      "sound": "zu",
-     "accept": [
-      "du"
-     ],
      "mnemonic": {
       "en": "The two dots are a buzzing throat: す (su) gets voice and becomes zu.",
       "de": "Die zwei Striche sind Summen im Hals: aus す (su) wird stimmhaft zu.",
@@ -1450,9 +1449,9 @@
    "id": "h-combo",
    "script": "hiragana",
    "label": {
-    "en": "Combinations (small ゃ ゅ ょ)",
-    "de": "Kombinationen (kleines ゃ ゅ ょ)",
-    "zh": "拗音（小ゃゅょ）"
+    "en": "Combinations — examples (small ゃ ゅ ょ)",
+    "de": "Kombinationen – Beispiele (kleines ゃ ゅ ょ)",
+    "zh": "拗音（示例，小ゃゅょ）"
    },
    "chars": [
     {
@@ -1786,7 +1785,7 @@
    "script": "katakana",
    "label": {
     "en": "S row",
-    "de": "S-Reihe",
+    "de": "S-Reihe (s immer scharf wie ß)",
     "zh": "S 行"
    },
    "chars": [
@@ -1817,15 +1816,15 @@
      "mnemonic": {
       "en": "Two dots and an upward sweep: a sheep's face looking up at the sky.",
       "de": "Zwei Tropfen und ein Schwung nach oben: der Schispringer hebt ab.",
-      "zh": "像三点水“氵”，水边吟“诗”——shi。"
+      "zh": "像三点水“氵”，在水边“洗”手——近 xi（写 shi）。"
      },
      "word": {
-      "text": "シャツ",
-      "sound": "shatsu",
+      "text": "シール",
+      "sound": "shiiru",
       "gloss": {
-       "en": "shirt",
-       "de": "Hemd",
-       "zh": "衬衫"
+       "en": "sticker",
+       "de": "Aufkleber",
+       "zh": "贴纸"
       }
      }
     },
@@ -1869,7 +1868,7 @@
      "char": "ソ",
      "sound": "so",
      "mnemonic": {
-      "en": "A sock hanging on a line, two pegs dropping down: so-ck.",
+      "en": "A sock hanging on a line, two pegs dropping down: so-ck. (ソ so falls from the top; ン n sweeps up.)",
       "de": "Zwei Strahlen fallen schräg von oben: So-nne.",
       "zh": "像两根丝从上往下“梭”过——suo 近 so。"
      },
@@ -1921,7 +1920,7 @@
      "mnemonic": {
       "en": "A chick's head with a tuft of feathers on top: chi-ck.",
       "de": "Ein Kleiderständer mit Hut drauf – der Gast sagt 'Tschüss'.",
-      "zh": "像“千”字，一千个小水“池”——chi。"
+      "zh": "像“千”字——“千”qian 的开头 qi（写 chi）。"
      },
      "word": {
       "text": "チーズ",
@@ -1940,8 +1939,8 @@
       "tu"
      ],
      "mnemonic": {
-      "en": "Three drops flicked sideways by a cat's tail: 'tsk-tsu!'",
-      "de": "Drei Tropfen spritzen von oben zur Seite: zu nass! 'zu' = tsu.",
+      "en": "Two drops side by side, then a stroke falling from the top, like a tsunami crashing down: tsu. (シ shi sweeps up from the bottom.)",
+      "de": "Zwei Tropfen nebeneinander, dann ein Strich von oben nach unten – wie ein Tsunami: tsu. (シ schwingt von unten nach oben.)",
       "zh": "三点从上往下，水珠“呲”地溅出——ci 近 tsu。"
      },
      "word": {
@@ -2041,7 +2040,7 @@
      "char": "ヌ",
      "sound": "nu",
      "mnemonic": {
-      "en": "A nunchaku: a stick with its chain flicked across. Nun-chaku = nu.",
+      "en": "Chopsticks lifting a noodle: noo-dle = nu.",
       "de": "Ein Nudelholz liegt quer über dem Teig: Nu-delholz.",
       "zh": "像汉字“又”，“努”力再来一次——nu。"
      },
@@ -2124,9 +2123,9 @@
      "char": "ヒ",
      "sound": "hi",
      "mnemonic": {
-      "en": "Like ひ but sharp: a high heel seen from the side. Hi-gh.",
+      "en": "Like ひ but sharp: a heel seen from the side. Heel = hi.",
       "de": "Ein Hirte mit Stab setzt sich hin: Hi-rte.",
-      "zh": "像匕首的“匕”，“嘿”，刀尖朝右——hei 近 hi。"
+      "zh": "像匕首的“匕”（bi），把 b 换成 h——hi。"
      },
      "word": {
       "text": "ヒーター",
@@ -2164,7 +2163,7 @@
      "sound": "he",
      "mnemonic": {
       "en": "Same as hiragana へ: a little hill, wave 'hey!' at the top.",
-      "de": "Genau wie へ: ein Hausdach – He-im.",
+      "de": "Genau wie へ: ein kleiner Hügel – „He!“",
       "zh": "和平假名へ一样，像小坡，坐着“喝”茶——he。"
      },
      "word": {
@@ -2246,7 +2245,7 @@
      "char": "ム",
      "sound": "mu",
      "mnemonic": {
-      "en": "A pointed music stand with a little foot: mu-sic.",
+      "en": "A cow's nose seen from the side: 'moo' = mu.",
       "de": "Eine Mumie sitzt in einem spitzen Zelt: Mu-mie.",
       "zh": "像牛的鼻子，“哞”地一声——mou 近 mu。"
      },
@@ -2264,7 +2263,7 @@
      "char": "メ",
      "sound": "me",
      "mnemonic": {
-      "en": "A big X marking the spot on a map: 'Meet me here!'",
+      "en": "A big X, crossed out; you shrug and say 'meh'.",
       "de": "Zwei gekreuzte Messer: Me-sser.",
       "zh": "像打了个叉，小羊“咩”地叫——mie 近 me。"
      },
@@ -2331,7 +2330,7 @@
      "mnemonic": {
       "en": "A sideways U on a base, like a magnet: U = yu.",
       "de": "Wie ein umgekipptes U auf dem Boden: das Gerüst einer Ju-rte.",
-      "zh": "像躺下的 U 形“鱼”钩——yu。"
+      "zh": "像躺下的 U 形钩，字母 U——读 i+u（不是 ü）。"
      },
      "word": {
       "text": "ユニフォーム",
@@ -2430,7 +2429,7 @@
      "char": "レ",
      "sound": "re",
      "mnemonic": {
-      "en": "A tick on a receipt: checked! Re-ceipt.",
+      "en": "A tick in red ink: checked! Red = re.",
       "de": "Ein Häkchen auf der Rechnung: erledigt – Re-chnung.",
       "zh": "像打了个勾，再“勒”紧——le 近 re。"
      },
@@ -2468,9 +2467,9 @@
    "id": "k-wa",
    "script": "katakana",
    "label": {
-    "en": "W row + ん",
-    "de": "W-Reihe + ん",
-    "zh": "W 行 + ん"
+    "en": "W row + ン",
+    "de": "W-Reihe + ン",
+    "zh": "W 行 + ン"
    },
    "chars": [
     {
@@ -2494,6 +2493,9 @@
     {
      "char": "ヲ",
      "sound": "o",
+     "accept": [
+      "wo"
+     ],
      "mnemonic": {
       "en": "Like ヨ with a slash: a wobbly shelf about to fall. 'Whoa!'",
       "de": "Wie ヨ mit Schrägstrich: ein wackliges Regal – 'Wo-hin damit?'",
@@ -2501,7 +2503,7 @@
      },
      "word": {
       "text": "ヲタク",
-      "sound": "wotaku",
+      "sound": "otaku",
       "gloss": {
        "en": "otaku, big fan",
        "de": "Otaku, Fan",
@@ -2537,7 +2539,7 @@
    "script": "katakana",
    "label": {
     "en": "Voiced sounds (゛ and ゜)",
-    "de": "Stimmhafte Laute (゛ und ゜)",
+    "de": "Stimmhafte Laute (゛ und ゜) – z = weiches s wie in „Sonne“, j = dsch",
     "zh": "浊音与半浊音（゛゜）"
    },
    "chars": [
@@ -2653,8 +2655,7 @@
      "char": "ジ",
      "sound": "ji",
      "accept": [
-      "zi",
-      "di"
+      "zi"
      ],
      "mnemonic": {
       "en": "The two dots are a buzzing throat: シ (shi) gets voice and becomes ji.",
@@ -2674,9 +2675,6 @@
     {
      "char": "ズ",
      "sound": "zu",
-     "accept": [
-      "du"
-     ],
      "mnemonic": {
       "en": "The two dots are a buzzing throat: ス (su) gets voice and becomes zu.",
       "de": "Die zwei Striche sind Summen im Hals: aus ス (su) wird stimmhaft zu.",
@@ -2968,9 +2966,9 @@
    "id": "k-combo",
    "script": "katakana",
    "label": {
-    "en": "Combinations (small ャ ュ ョ)",
-    "de": "Kombinationen (kleines ャ ュ ョ)",
-    "zh": "拗音（小ャュョ）"
+    "en": "Combinations — examples (small ャ ュ ョ)",
+    "de": "Kombinationen – Beispiele (kleines ャ ュ ョ)",
+    "zh": "拗音（示例，小ャュョ）"
    },
    "chars": [
     {

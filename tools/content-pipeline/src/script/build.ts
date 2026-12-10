@@ -18,9 +18,10 @@ const scripts = [
   { id: 'hiragana', name: { en: 'Hiragana', de: 'Hiragana', zh: '平假名' } },
   { id: 'katakana', name: { en: 'Katakana', de: 'Katakana', zh: '片假名' } },
 ];
-// Hepburn sound → other spellings learners type (Kunrei/Nihon-shiki, IME input)
+// Hepburn sound → other spellings learners type (Kunrei/Nihon-shiki, IME input). Spellings that belong to one
+// character only live on that character's `accept` in kana.json (ぢ "di", づ "du", を/ヲ "wo"), so じ/ず do not take them.
 const ALT: Record<string, string[]> = {
-  shi: ['si'], chi: ['ti'], tsu: ['tu'], fu: ['hu'], ji: ['zi', 'di'], zu: ['du'], wo: ['o'], n: ['nn'],
+  shi: ['si'], chi: ['ti'], tsu: ['tu'], fu: ['hu'], ji: ['zi'], n: ['nn'],
   sha: ['sya'], shu: ['syu'], sho: ['syo'], cha: ['tya', 'cya'], chu: ['tyu', 'cyu'], cho: ['tyo', 'cyo'], ja: ['zya', 'jya'], ju: ['zyu', 'jyu'], jo: ['zyo', 'jyo'],
 };
 const findings = qcCourse({ groups, langs: def.supportLanguages, scripts: scripts.map((x) => x.id) });
