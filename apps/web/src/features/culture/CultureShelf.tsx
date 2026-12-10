@@ -1,7 +1,7 @@
 // UI_SPEC §3.12 culture shelf (M6): the culture lines the learner has met in sessions (floor culture touches: proverbs,
 // capsules, pragmatics notes, calendar facts), newest first, grouped by kind; each can be re-read and re-listened
 // (audio through ClipPlayer). Re-reading changes nothing (no evidence, no `seen` count). Visibly unreviewed.
-import { helpLangs } from '@lw/core';
+import { foodCultureOf, helpLangs } from '@lw/core';
 import { useEffect, useState } from 'react';
 import type { FloorCulture, SeenRow } from '@lw/core';
 import { Screen, Skeleton } from '../../ui/components/Screen';
@@ -27,8 +27,9 @@ export function CultureShelf({ lang }: { lang: string }) {
     if (!profile || !entry) return;
     let live = true;
     void (async () => {
-      const [floor, seen] = await Promise.all([entry.loadFloor(), s.fun.listSeen({ profileId: profile.id, lang })]);
-      const byId = new Map(floor.culture.map((c) => [c.id, c]));
+      const [floor, seen, foods] = await Promise.all([entry.loadFloor(), s.fun.listSeen({ profileId: profile.id, lang }), entry.pack.food?.load().catch(() => []) ?? Promise.resolve([])]);
+      // ADR-0076: a lesson at a trip place uses the dish's culture card, so it belongs on the shelf too
+      const byId = new Map([...floor.culture, ...foods.map(foodCultureOf)].map((c) => [c.id, c]));
       const out = seen.flatMap((r) => {
         const item = byId.get(r.contentId);
         return item ? [{ item, seen: r }] : [];

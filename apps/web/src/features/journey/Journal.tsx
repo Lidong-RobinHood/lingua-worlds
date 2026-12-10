@@ -219,7 +219,6 @@ function JournalHome() {
       <div className="j-journal" {...(story ? { 'data-story': '' } : {})}>
         <UpdateBanner />
         <WhatsNew />
-        {entry?.pack.scriptCourse && <ScriptOffer entry={entry} />}
         {story && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} onRead={() => setSheet('story')} onGo={visitPlace} />}
         <header className="j-head">
           <div className="j-kicker">
@@ -336,6 +335,8 @@ function JournalHome() {
             <LevelCoverageNote entry={entry} chosen={langs.find((x) => x.lang === lang)?.selfRatedLevel} />
           </Suspense>
         </section>
+        {/* ADR-0077: below the ticket, so Board stays on the first screen */}
+        {entry?.pack.scriptCourse && <ScriptOffer entry={entry} />}
         <Suspense fallback={null}>
           <CornerKiosk lang={lang} className="j-kiosk" />
         </Suspense>
