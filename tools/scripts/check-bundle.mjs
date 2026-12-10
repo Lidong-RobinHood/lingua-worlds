@@ -13,6 +13,7 @@ const BUDGET = {
   initialJs: 150 * KB, // gz
   fonts: 150 * KB, // WOFF2 on first load
   precache: 1650 * KB, // install without packs (owner decisions 9 Dec 2026: 1536 → 1600 → 1650 KB)
+  perLanguage: 160 * KB, // + this per bundled language for its clip list clips/<lang>/index.json (owner decision 10 Dec 2026)
 };
 
 const mfPath = join(DIST, '.vite/manifest.json');
@@ -52,13 +53,15 @@ const packFiles = new Set(Object.entries(mf).filter(([k]) => /packages\/packs\//
 const sw = readFileSync(join(DIST, 'sw.js'), 'utf8');
 const pre = [...sw.matchAll(/url:"([^"]+)"/g)].map((m) => m[1]);
 const precache = pre.filter((f) => !packFiles.has(f)).reduce((t, f) => t + size(f), 0);
+const languages = pre.filter((f) => /^clips\/[^/]+\/index\.json$/.test(f)).length;
+const precacheBudget = BUDGET.precache + languages * BUDGET.perLanguage;
 const packPre = pre.filter((f) => packFiles.has(f)).reduce((t, f) => t + size(f), 0);
 
 const rows = [
   ['HTML + critical CSS (gz)', critical, BUDGET.html],
   ['Initial JS (gz)', initialJs, BUDGET.initialJs],
   ['Fonts on first load', fonts, BUDGET.fonts],
-  ['Precached install (no packs)', precache, BUDGET.precache],
+  [`Precached install (no packs, ${languages} clip lists)`, precache, precacheBudget],
 ];
 let fail = 0;
 for (const [name, v, b] of rows) {
