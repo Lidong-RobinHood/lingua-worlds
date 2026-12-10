@@ -588,3 +588,6 @@ The first lesson of the day used to add a second, unrelated scene under the plac
 
 ### The meaning of a gap sentence is shown on tap (10 Dec 2026)
 "Complete the sentence" no longer shows the translation under the sentence. A "Show the meaning" button reveals it; looking counts as a hint, like the pattern tip, so the answer is rated at most Hard (ADR-0069). The feedback screen still shows the meaning after you answer. How to try: start a lesson; on a gap sentence the translation stays hidden until you tap "Show the meaning".
+
+### One slipped letter counts as right, but weaker (10 Dec 2026)
+A typed answer of four or more letters that is one letter off (wrong, missing, extra, or two letters swapped) now counts as right with "Right — mind the spelling" and the correct form. It is rated Hard, so the item comes back a bit sooner and never counts toward "mastered". A slip that makes another real word of the language (for example a wrong verb ending) is still wrong (ADR-0070, engine parameters version 13). How to try: in a lesson, type an answer with two letters swapped.

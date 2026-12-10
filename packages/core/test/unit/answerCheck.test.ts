@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { glossAlternatives, makeChecker, normaliseGloss } from '../../src';
+import { glossAlternatives, makeChecker, normaliseGloss, typoMatch } from '../../src';
 
 const fold = (s: string) => ({ strict: s.toLowerCase().trim(), folded: s.toLowerCase().trim().normalize('NFD').replace(/\p{M}/gu, '') });
 const ck = makeChecker(fold);
@@ -27,5 +27,31 @@ describe('gloss helpers', () => {
   it('normaliseGloss ignores case, punctuation and leading "to"', () => {
     expect(normaliseGloss('To Procure!').strict).toBe('procure');
     expect(normaliseGloss('Lieferung').strict).toBe(normaliseGloss('lieferung').strict);
+  });
+});
+
+// ADR-0070 (owner 10 Dec 2026): a small slip is right but weaker — never when the slip makes another real word
+describe('typoMatch', () => {
+  const known = new Set(['hablo', 'habla', 'reúne', 'reúnen', 'se', 'hablamos']);
+  const isKnown = (w: string) => known.has(w.toLowerCase());
+  it('one wrong, missing, extra or swapped letter on an answer of 4+ letters', () => {
+    for (const typed of ['hablamso', 'hablams', 'hablammos', 'hablamoz']) expect(typoMatch(typed, ['hablamos'], fold, isKnown)).toBe('hablamos');
+  });
+  it('two slips, or a short answer, are not forgiven', () => {
+    expect(typoMatch('hablmso', ['hablamos'], fold, isKnown)).toBeUndefined();
+    expect(typoMatch('pro', ['por'], fold, isKnown)).toBeUndefined();
+  });
+  it('a slip that makes another known word (a wrong ending) is not forgiven', () => {
+    expect(typoMatch('hablo', ['habla'], fold, isKnown)).toBeUndefined();
+    expect(typoMatch('hbla', ['habla'], fold, isKnown)).toBe('habla');
+    expect(typoMatch('se reúne', ['se reúnen'], fold, isKnown)).toBeUndefined();
+    expect(typoMatch('se reunem', ['se reúnen'], fold, isKnown)).toBe('se reúnen');
+  });
+  it('an exact answer is not a typo; accents are compared folded', () => {
+    expect(typoMatch('hablamos', ['hablamos'], fold, isKnown)).toBeUndefined();
+    expect(typoMatch('élévee', ['élève'], fold, isKnown)).toBe('élève');
+  });
+  it('without a word list the length and edit rules still apply', () => {
+    expect(typoMatch('hablams', ['hablamos'], fold)).toBe('hablamos');
   });
 });

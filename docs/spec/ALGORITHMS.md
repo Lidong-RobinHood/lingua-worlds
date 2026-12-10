@@ -135,6 +135,8 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `QUIZ` | `{items: 8}` (questions per Practice quiz round, the five types mixed, met grammar units only, one question per unit while units last) | §3.3, UI_SPEC §3.19 |
 | *Added for "Your mistakes" and Library level practice (`ENGINE_PARAMS_VERSION` 11, ADR-0064)* | | |
 | `DRILL` | `{items: 8}` (items per "Practise these" round over recent mistakes and per Library level round over met units; normal grading, eligible for mastery only when the round mixes ≥ 2 clusters) | §13a, UI_SPEC §3.19, §3.17a |
+| *Added for typo tolerance (`ENGINE_PARAMS_VERSION` 13, ADR-0070)* | | |
+| `TYPO` | `{minLen: 4, maxEdits: 1}` (a typed TL answer of ≥ 4 letters one letter away — wrong, missing, extra or two neighbours swapped, accents folded — is correct with `partial: 'minor'`, tag `TYPO`: Hard, never mastery-eligible; not when a differing word is itself in the pack's word list; lenient accent mode only) | §3.1 |
 
 ---
 
@@ -254,7 +256,7 @@ Unit tests:
 
 ### 3.1 Inputs
 `Grade = { kind, facet, taskFormat: 'choice'|'typedShort'|'typedSentence'|'spoken'|'pieces', spokenRoute?: 'stt'|'typedConfirm'|'selfCompare', reorderTask?, correct?, partial?, confidence?, rtMs?, hintsUsed, replays, overridden, mode, pickerContext, selfReport? }`.
-Correctness comes from the pack's answer checker (`normalise` + accepted variants + inflection engine), or the LLM grader for free production (PROMPTS §3, §5), or — for spoken recall — one of three routes **[ADR-0034]**:
+Correctness comes from the pack's answer checker (`normalise` + accepted variants + inflection engine; one slipped letter counts as correct but weak, `TYPO`, ADR-0070), or the LLM grader for free production (PROMPTS §3, §5), or — for spoken recall — one of three routes **[ADR-0034]**:
 - `stt`: only for items on the pack's **transcript-sensitive list** (`LanguagePack.speech.transcriptSensitive`, LANGUAGE_PACK_SPEC §3.4: items where a learner error would change the words in the transcript, e.g. a wrong verb or particle, not silent agreement or a homophone). Correct = exact normalised target present in the transcript. No browser confidence score is required or used. Speech-graded recalls are **not mastery-eligible** until the per-pack accuracy check (`STT_CHECK`, run by the owner in M5 with their own voice and provider; result stored locally per pack × provider) has passed.
 - `typedConfirm`: the learner says the answer aloud, then types the key form; the typed part is auto-checked. Weight 1.0, eligible like a typed recall of the S facet.
 - `selfCompare` (offline default): the learner types the answer (auto-checked) **and** records a spoken attempt, then plays it against the model clip and marks "matched" / "not yet". Weight `EVIDENCE_WEIGHT.selfCompare` (0.6); eligible for the **spoken track** only (§8.4), never as a pronunciation judgement.

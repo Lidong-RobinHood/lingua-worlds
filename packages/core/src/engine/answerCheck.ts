@@ -3,6 +3,7 @@
 // ACC), strict: wrong.
 import { glossRulesOf, type GlossRules } from '@lw/language-data/gloss';
 import type { AnswerChecker, CheckMode, CheckResult, Expected, NormaliseResult } from '../ports/pack';
+import { TYPO } from '../config/defaults';
 
 export function makeChecker(normalise: (s: string) => NormaliseResult, fold: { partial: 'accent' | 'minor'; tag: string } = { partial: 'accent', tag: 'ACC' }): AnswerChecker {
   return {
@@ -93,4 +94,47 @@ export function checkMeaning(response: string, alternatives: readonly string[], 
     first ??= hit.a;
   }
   return { correct: true, partial: null, ...(first !== undefined ? { acceptedAs: first } : {}), errorTags: [] };
+}
+
+/** Optimal string alignment distance (insert, delete, substitute, swap neighbours) on code points, capped at `max + 1`. */
+export function slipDistance(a: string, b: string, max: number): number {
+  const x = [...a];
+  const y = [...b];
+  if (Math.abs(x.length - y.length) > max) return max + 1;
+  const d: number[][] = Array.from({ length: x.length + 1 }, (_, i) => Array.from({ length: y.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  for (let i = 1; i <= x.length; i++) {
+    let rowMin = Infinity;
+    for (let j = 1; j <= y.length; j++) {
+      const cost = x[i - 1] === y[j - 1] ? 0 : 1;
+      let v = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + cost);
+      if (i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1]) v = Math.min(v, d[i - 2]![j - 2]! + 1);
+      d[i]![j] = v;
+      rowMin = Math.min(rowMin, v);
+    }
+    if (rowMin > max) return max + 1;
+  }
+  return d[x.length]![y.length]!;
+}
+
+/**
+ * ADR-0070: the accepted form a typed answer misses by a small slip (`TYPO`), or undefined. Compared after the pack
+ * normaliser, accents folded. Not forgiven when a word that differs from the form is itself a word the pack knows
+ * (`isKnown`, e.g. the pack glossary): a wrong ending or another real word is a mistake, not a typo.
+ */
+export function typoMatch(answer: string, forms: readonly string[], normalise: (s: string) => NormaliseResult, isKnown?: (word: string) => boolean, cfg: { minLen: number; maxEdits: number } = TYPO): string | undefined {
+  const a = normalise(answer).folded;
+  if (!a) return undefined;
+  for (const f of forms) {
+    const nf = normalise(f).folded;
+    if ([...nf].length < cfg.minLen || a === nf) continue;
+    if (slipDistance(a, nf, cfg.maxEdits) > cfg.maxEdits) continue;
+    if (isKnown) {
+      const typed = answer.trim().split(/\s+/);
+      const want = f.trim().split(/\s+/);
+      const differing = typed.length === want.length ? typed.filter((w, k) => normalise(w).folded !== normalise(want[k]!).folded) : typed;
+      if (differing.some((w) => isKnown(w))) continue;
+    }
+    return f;
+  }
+  return undefined;
 }

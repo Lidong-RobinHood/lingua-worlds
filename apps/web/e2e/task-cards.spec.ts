@@ -217,6 +217,22 @@ for (const lang of ['ja', 'es'] as const) {
     expect(await lastEvent(page, lang, 'review')).toMatchObject({ hintsUsed: 1, rating: 2, masteryEligible: false });
     await page.getByRole('button', { name: 'Next', exact: true }).click();
 
+    // 2c) ADR-0070 (ES proof): two neighbouring letters swapped is a typo → "Right — mind the spelling", Hard, TYPO
+    if (lang === 'es') {
+      const letters = (x: string) => [...x].filter((c) => /\p{L}/u.test(c)).length;
+      await walkUntil(page, lang, 'en', async () => (await recall.isVisible()) && (await recall.getAttribute('data-check')) === 'pack' && letters(await correctAnswer(page, lang)) >= 6);
+      const right = [...(await correctAnswer(page, lang))];
+      const mid = Math.floor(right.length / 2);
+      const i = [mid, mid - 1, mid + 1, mid - 2].find((k) => /\p{L}/u.test(right[k] ?? '') && /\p{L}/u.test(right[k + 1] ?? '') && right[k] !== right[k + 1])!;
+      [right[i], right[i + 1]] = [right[i + 1]!, right[i]!];
+      await recall.locator('#answer').fill(right.join(''));
+      await recall.getByRole('button', { name: 'Check', exact: true }).click();
+      await page.getByTestId('feedback').waitFor();
+      await expect(page.getByTestId('feedback')).toContainText('Right — mind the spelling');
+      expect(await lastEvent(page, lang, 'review')).toMatchObject({ correct: true, partial: 'minor', errorTags: ['TYPO'], rating: 2, masteryEligible: false });
+      await page.getByRole('button', { name: 'Next', exact: true }).click();
+    }
+
     // 3) a recall card with pieces: built from pieces → Hard (2), weight 0.5, never mastery-eligible.
     // Pieces are offered only for new/fragile items with a multi-word answer (ADR-0047 addendum 3), so a session may not
     // draw one; then this sub-step is noted and skipped — pieces.spec.ts covers the pieces evidence deterministically.

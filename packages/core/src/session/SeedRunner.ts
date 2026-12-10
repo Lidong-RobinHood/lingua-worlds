@@ -8,7 +8,7 @@ import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
 import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
-import { checkMeaning, glossAlternatives } from '../engine/answerCheck';
+import { checkMeaning, glossAlternatives, typoMatch } from '../engine/answerCheck';
 import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, piecesTokenizer, type PiecePoolEntry } from './Pieces';
 import { helpLangs } from '../profile/appLanguage';
 import { equivalentAnswers, plainGloss, type PackTaskCues } from './TaskCues';
@@ -932,14 +932,27 @@ export class SeedRunner {
   /** Learner check S2-4: the pack's task cues, loaded once per pack, so `check` knows a unit's interchangeable forms. */
   private readonly cueCache = new WeakMap<LanguagePack, PackTaskCues | null>();
   async loadCues(pack: LanguagePack): Promise<void> {
+    if (!this.knownCache.has(pack)) {
+      // ADR-0070: the pack's word list tells a typo from another real word (a wrong ending)
+      const g = pack.glossary ? await Promise.all([pack.glossary.load(), import('../reader/Glossary')]).then(([d, m]) => m.indexGlossary(d, (x: string) => x.normalize('NFC').toLocaleLowerCase(pack.manifest.bcp47)), () => null) : null;
+      this.knownCache.set(pack, g ? (w: string) => g.find([w]).length > 0 : null);
+    }
     if (this.cueCache.has(pack)) return;
     this.cueCache.set(pack, pack.cues ? await pack.cues.load().catch(() => null) : null);
   }
+  private readonly knownCache = new WeakMap<LanguagePack, ((word: string) => boolean) | null>();
 
   /** Checks the answer with the pack (TL) or the gloss normaliser (meaning recall). A TL answer may use any form the
    * pack marks interchangeable for the unit (cues `same`; call `loadCues` first — the submit paths do). */
   check(task: RecallTask, pack: LanguagePack, response: string, mode: CheckMode = 'lenient'): CheckResult {
-    if (task.checkWith === 'pack') return pack.check.check(response, { forms: equivalentAnswers(task.expected, this.cueCache.get(pack)?.items[task.unitId] ?? undefined), unitId: task.unitId, facet: task.facet }, { mode });
+    if (task.checkWith === 'pack') {
+      const forms = equivalentAnswers(task.expected, this.cueCache.get(pack)?.items[task.unitId] ?? undefined);
+      const r = pack.check.check(response, { forms, unitId: task.unitId, facet: task.facet }, { mode });
+      if (r.correct || r.partial || mode !== 'lenient') return r;
+      // ADR-0070: one slipped letter is right but weak (Hard, never mastery-eligible), unless it makes another real word
+      const slip = typoMatch(response, forms, (x) => pack.text.normalise(x), this.knownCache.get(pack) ?? undefined);
+      return slip ? { correct: true, partial: 'minor', acceptedAs: slip, errorTags: ['TYPO'] } : r;
+    }
     return checkGloss(response, task.expected, task.expectedLang);
   }
 
