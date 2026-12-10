@@ -71,3 +71,5 @@ language" and "Explanations in"). Most screens then mixed them.
 - Mastery rules are unchanged; the cued and pieces answers are honest easier steps (rule 6).
 - Owners of an English UI with German glosses see a German UI after the update (intended).
 - fr / es grammar glosses have no zh text in the curriculum; the new cues file covers zh for the session lines only.
+
+**Addendum (owner, 10 Dec 2026, ADR-0069):** in step 1 the sentence meaning is no longer shown up front: it sits behind "Show the meaning", and the first look counts as a hint like the pattern tip.

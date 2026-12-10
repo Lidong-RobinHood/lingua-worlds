@@ -59,6 +59,8 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   const [value, setValue] = useState('');
   const [hintShown, setHintShown] = useState(false);
   const [patternShown, setPatternShown] = useState(false);
+  // ADR-0069 (owner 10 Dec 2026): the sentence meaning is hidden until tapped; the first look counts as a hint
+  const [meaningShown, setMeaningShown] = useState(false);
   const [usePieces, setUsePieces] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   const sureRef = useRef<HTMLButtonElement>(null);
@@ -73,6 +75,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
     setValue('');
     setHintShown(false);
     setPatternShown(false);
+    setMeaningShown(false);
     setPatternOpen(false);
     setUsePieces(false);
     ref.current?.focus();
@@ -154,11 +157,26 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
       <p className="muted task-help" data-testid="task-help">{cloze ? t('session.fillHelp') : t('session.meaningHelp', { lang: languageName(task.cueLang, uiLang) })}</p>
       <div className="card prompt-card">
         <Sentence pack={pack} task={task} />
-        {task.checkWith === 'pack' && task.cue && (
-          <p className="muted" lang={task.cueLang}>
-            {task.cue}
-          </p>
-        )}
+        {task.checkWith === 'pack' && task.cue &&
+          (meaningShown ? (
+            <p className="muted meaning-line" lang={task.cueLang} data-testid="task-meaning">
+              {task.cue}
+            </p>
+          ) : (
+            <button
+              type="button"
+              className="tip-toggle"
+              data-testid="show-meaning"
+              disabled={disabled}
+              onClick={() => {
+                setMeaningShown(true);
+                onHint?.(); // ALGORITHMS §3.3: a looked-up meaning caps the rating at Hard
+                ref.current?.focus({ preventScroll: true });
+              }}
+            >
+              {t('session.showMeaning')}
+            </button>
+          ))}
         {pattern && (
           <div className="tip" data-testid="pattern-tip">
             {/* owner (7 Dec 2026): the pattern is a tip — hidden until tapped, and it can be closed again */}

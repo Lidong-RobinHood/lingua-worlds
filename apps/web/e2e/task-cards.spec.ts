@@ -204,6 +204,19 @@ for (const lang of ['ja', 'es'] as const) {
     expect(await lastEvent(page, lang, 'review')).toMatchObject({ hintsUsed: 1, rating: 2, evidenceWeight: 1, masteryEligible: false });
     await page.getByRole('button', { name: 'Next', exact: true }).click();
 
+    // 2b) ADR-0069: the sentence meaning is hidden until tapped; a look is a hint → Hard (2), not mastery-eligible
+    await walkUntil(page, lang, 'en', async () => (await recall.isVisible()) && (await recall.getByTestId('show-meaning').isVisible()));
+    await expect(recall.getByTestId('task-meaning')).toHaveCount(0);
+    await recall.getByTestId('show-meaning').click();
+    await expect(recall.getByTestId('task-meaning')).toBeVisible();
+    await expect(recall.getByTestId('show-meaning')).toHaveCount(0);
+    await axe(page);
+    await recall.locator('#answer').fill(await correctAnswer(page, lang));
+    await recall.getByRole('button', { name: 'Check', exact: true }).click();
+    await page.getByTestId('feedback').waitFor();
+    expect(await lastEvent(page, lang, 'review')).toMatchObject({ hintsUsed: 1, rating: 2, masteryEligible: false });
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+
     // 3) a recall card with pieces: built from pieces → Hard (2), weight 0.5, never mastery-eligible.
     // Pieces are offered only for new/fragile items with a multi-word answer (ADR-0047 addendum 3), so a session may not
     // draw one; then this sub-step is noted and skipped — pieces.spec.ts covers the pieces evidence deterministically.

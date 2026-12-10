@@ -585,3 +585,6 @@ Every language ships a small list of its voice clips with the app (`clips/<lang>
 
 ### "Listen to a scene" shows one scene, with numbered steps (10 Dec 2026)
 The first lesson of the day used to add a second, unrelated scene under the place's scene to fill 10–20 seconds (for example a Seville line in a Valencia lesson). Now the opener always plays one scene: the place's theme scene, else the scene closest to 10–20 s (ADR-0068, engine parameters version 12). The listening screens ("Listen to a scene", "Real speed") show numbered steps instead of one help line: 1 listen (the turtle plays it slowly), 2 read along and tap words, 3 optionally say a line aloud; the current step is highlighted. How to try: start the first lesson of the day; the scene screen shows one text and the three steps.
+
+### The meaning of a gap sentence is shown on tap (10 Dec 2026)
+"Complete the sentence" no longer shows the translation under the sentence. A "Show the meaning" button reveals it; looking counts as a hint, like the pattern tip, so the answer is rated at most Hard (ADR-0069). The feedback screen still shows the meaning after you answer. How to try: start a lesson; on a gap sentence the translation stays hidden until you tap "Show the meaning".
