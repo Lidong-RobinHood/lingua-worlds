@@ -1,13 +1,14 @@
 // UI_SPEC §3.17a Library detail pages: a grammar point or a word with the learner's real status in honest words,
 // practice sentences (never held-out ones), links to related entries and one primary action.
 import { useEffect, useState } from 'react';
-import { libraryLevelOf, statusOf, usedIn, helpLangs } from '@lw/core';
-import type { ContentContextRow, LibraryGrammar, LibraryStatus, LibraryWord, PackLibrary, UnitMasteryState } from '@lw/core';
+import { libraryLevelOf, statusOf, usedIn, helpLangs, varietyNotesFor } from '@lw/core';
+import type { PackVarietyNotes, ContentContextRow, LibraryGrammar, LibraryStatus, LibraryWord, PackLibrary, UnitMasteryState } from '@lw/core';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices, type PackEntry } from '../../state/services';
 import { ListenButton, StatusBadge } from './parts';
 import { HookNotes } from '../memory/Hooks';
+import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { languageName } from '../../state/i18n';
 import { grammarTitle, pickGloss, practiceContexts, useTLib } from './useLibrary';
 
@@ -194,6 +195,7 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
       )}
       <Examples rows={rows} entry={entry} order={order} />
       <HookNotes pack={pack} unitId={id} support={order} className="card stack lib-section" />
+      <LibVarietyNotes entry={entry} unitId={id} order={order} />
       {(g.error || g.contrast || g.confusedWith) && (
         <section className="card stack lib-section">
           {g.error && (
@@ -306,5 +308,26 @@ export function WordDetail({ entry, lib, statuses, order, id }: DetailProps & { 
         <PracticeAction entry={entry} status={status} d={w.d} />
       )}
     </article>
+  );
+}
+
+/** ADR-0078: where the pack's other variety says it differently (e.g. Latin America vs Spain), on the grammar page. */
+function LibVarietyNotes({ entry, unitId, order }: { entry: PackEntry; unitId: string; order: readonly string[] }) {
+  const tLib = useTLib();
+  const [all, setAll] = useState<PackVarietyNotes | undefined>();
+  useEffect(() => {
+    let live = true;
+    void entry.pack.varietyNotes?.load().then((n) => live && setAll(n), () => undefined);
+    return () => {
+      live = false;
+    };
+  }, [entry]);
+  const notes = varietyNotesFor(entry.pack.manifest, all, [unitId]);
+  if (!notes.length) return null;
+  return (
+    <section className="card stack lib-section" data-testid="lib-variety">
+      <h3>{tLib('library.varieties')}</h3>
+      <VarietyNotes notes={notes} support={order} />
+    </section>
   );
 }

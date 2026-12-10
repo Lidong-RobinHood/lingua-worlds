@@ -33,6 +33,7 @@ export const libraryEn = {
   'library.moreExamples': 'From your practice sentences',
   'library.commonError': 'Watch out',
   'library.contrast': 'Compare',
+  'library.varieties': "Regional differences",
   'library.confusedWith': 'Often confused with',
   'library.prereqs': 'Builds on',
   'library.usedIn': 'Leads to',

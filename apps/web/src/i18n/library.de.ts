@@ -34,6 +34,7 @@ export const libraryDe: Record<LibraryKey, string> = {
   'library.moreExamples': 'Aus deinen Übungssätzen',
   'library.commonError': 'Achtung',
   'library.contrast': 'Vergleich',
+  'library.varieties': "Regionale Unterschiede",
   'library.confusedWith': 'Oft verwechselt mit',
   'library.prereqs': 'Baut auf',
   'library.usedIn': 'Führt zu',

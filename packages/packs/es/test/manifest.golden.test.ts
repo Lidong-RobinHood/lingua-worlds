@@ -31,3 +31,21 @@ describe('es varieties (ADR-0078)', () => {
     expect(ttsLangsOf(manifest, varietyOf(manifest, { variety: 'es-419' }))).toEqual(['es-419', 'es-MX', 'es-US', 'es-CO', 'es-AR', 'es-ES']);
   });
 });
+
+// ADR-0078: the variety notes name declared varieties, point at curriculum grammar ids and explain in every support language
+describe('es variety notes (ADR-0078)', () => {
+  it('are well-formed', async () => {
+    const { pack } = await import('../src/index');
+    const notes = await pack.varietyNotes!.load();
+    const grammar = new Set((JSON.parse(readFileSync(new URL('../../../../docs/curriculum/es/grammar.json', import.meta.url), 'utf8')) as { items: { id: string }[] }).items.map((x) => x.id));
+    const varieties = new Set(manifest.varieties?.map((v) => v.id));
+    expect(Object.keys(notes).length).toBeGreaterThan(40);
+    for (const [id, list] of Object.entries(notes))
+      for (const n of list) {
+        expect(grammar.has(id), id).toBe(true);
+        expect(varieties.has(n.variety), id).toBe(true);
+        expect(n.text.length, id).toBeGreaterThan(0);
+        for (const l of manifest.supportLanguages) expect(n.gloss?.[l], `${id} ${l}`).toBeTruthy();
+      }
+  });
+});

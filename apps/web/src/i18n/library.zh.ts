@@ -34,6 +34,7 @@ export const libraryZh: Record<LibraryKey, string> = {
   'library.moreExamples': '来自你的练习句子',
   'library.commonError': '注意',
   'library.contrast': '对比',
+  'library.varieties': "地区差异",
   'library.confusedWith': '常与之混淆',
   'library.prereqs': '基于',
   'library.usedIn': '通往',

@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackStorySeason, PackJourney, PackJourneyPlot, PlaceFood } from '@lw/core';
-import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackThemes, PackCorner, PackQuiz, PackListen } from '@lw/core';
+import type { PackGlossary, PackHook, PackTaskCues, PackVarietyNotes, PackPdText, PackThemes, PackCorner, PackQuiz, PackListen } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
@@ -59,6 +59,8 @@ export const pack: LanguagePack = {
   hooks: { load: async () => (await import('../content/hooks/hooks.json')).default as PackHook[] },
   // ADR-0059 task cues: pattern + plain meaning per grammar unit in en/de/zh (AI-drafted, unreviewed), on demand
   cues: { load: async () => (await import('../content/seed/cues.json')).default as PackTaskCues },
+  // ADR-0078: where Latin American (or Spain) Spanish says it differently, per grammar unit (AI-drafted, Fable-checked, unreviewed)
+  varietyNotes: { load: async () => (await import('../content/variety/notes.json')).default as PackVarietyNotes },
   themes: { load: async () => (await import('../content/hooks/themes.json')).default as PackThemes },
   // ADR-0058 (Proposed) Library corner (LANGUAGE_PACK_SPEC §3.17e): own-words timeless easy articles and curated media cards with one link each, on demand
   // ADR-0061 grammar quiz (LANGUAGE_PACK_SPEC §3.17g): 30 original items, 6 per type, AI-drafted, on demand

@@ -1,0 +1,733 @@
+{
+ "fixes": [
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES222",
+   "field": "form",
+   "new": "quien/quienes as a free relative; hay quien + indicative (hay quien dice que…), no hay quien + subjunctive (no hay quien lo entienda); quien lo sepa, que lo diga",
+   "why": "The draft says 'hay quien / no hay quien + subjunctive'; affirmative hay quien takes the indicative (hay quien piensa), only no hay quien takes the subjunctive.",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES222",
+   "field": "glosses.de",
+   "new": "freies Relativum quien; hay quien + Indikativ, no hay quien + Subjuntivo",
+   "why": "same mood error as in form; also 'Subjuntivo' is the term used in the existing 160 items",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES222",
+   "field": "exampleTranslation",
+   "new": "Nobody can make sense of these instructions.",
+   "why": "'could' is a past/conditional reading; the Spanish is a present statement",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES222",
+   "field": "commonError",
+   "new": "[all] uses the indicative after no hay quien (*no hay quien entiende); [all] uses a plural verb after hay quien (*hay quien piensan); [EN] uses que without an antecedent (*que lo sepa, que lo diga)",
+   "why": "takes over the one useful point of the dropped duplicate ES309",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES230",
+   "field": "commonError",
+   "new": "[EN/DE] uses empezar a for everything and loses the 'sudden' meaning; [all] uses romper a with any verb (it goes almost only with llorar, reír, llover, hablar); [all] mixes the usual pairings: echarse a llorar/reír, echar a correr/andar",
+   "why": "The draft marks 'echó a llorar' as wrong; the DLE gives echar a + infinitive also as pronominal for llorar/reír (echó a llorar / se echó a llorar are both correct). A correct form must not be starred as an error.",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES202",
+   "field": "commonError",
+   "new": "[all] uses the indicative pluperfect after an emotion trigger (*me sorprendió que no habían avisado); [all] uses the perfect subjunctive for an event before a past main verb (me sorprendió que no hayan avisado: heard in Latin America, but the pluperfect is the careful choice everywhere)",
+   "why": "'me sorprendió que no hayan avisado' is normal in much of Latin American speech; ADR-0078 says a Latin American form is never marked wrong, so it cannot carry an asterisk",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES201",
+   "field": "glosses.de",
+   "new": "Konditional im Hauptsatz + Imperfekt-Subjuntivo",
+   "why": "terminology: the existing items and the C1 draft say 'Subjuntivo' (Imperfekt-Subjuntivo, Plusquamperfekt-Subjuntivo); the B2 draft says 'Subjunktiv'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES202",
+   "field": "glosses.de",
+   "new": "Plusquamperfekt-Subjuntivo in Objektsätzen (Gefühl, Zweifel über Vorvergangenes)",
+   "why": "terminology: the existing items and the C1 draft say 'Subjuntivo' (Imperfekt-Subjuntivo, Plusquamperfekt-Subjuntivo); the B2 draft says 'Subjunktiv'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES203",
+   "field": "glosses.de",
+   "new": "Subjuntivo im Relativsatz (unbekanntes oder nicht existierendes Bezugswort) in der Vergangenheit",
+   "why": "terminology: the existing items and the C1 draft say 'Subjuntivo' (Imperfekt-Subjuntivo, Plusquamperfekt-Subjuntivo); the B2 draft says 'Subjunktiv'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES204",
+   "field": "glosses.de",
+   "new": "freie Relativsätze mit Subjuntivo (was/wer/wo/wie auch immer)",
+   "why": "terminology: the existing items and the C1 draft say 'Subjuntivo' (Imperfekt-Subjuntivo, Plusquamperfekt-Subjuntivo); the B2 draft says 'Subjunktiv'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES206",
+   "field": "glosses.de",
+   "new": "Bedingungskonjunktionen mit Subjuntivo (sofern, es sei denn, falls)",
+   "why": "terminology: the existing items and the C1 draft say 'Subjuntivo' (Imperfekt-Subjuntivo, Plusquamperfekt-Subjuntivo); the B2 draft says 'Subjunktiv'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES207",
+   "field": "glosses.de",
+   "new": "mientras + Subjuntivo (solange) vs Indikativ (während); sobald",
+   "why": "terminology: the existing items and the C1 draft say 'Subjuntivo' (Imperfekt-Subjuntivo, Plusquamperfekt-Subjuntivo); the B2 draft says 'Subjunktiv'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES213",
+   "field": "glosses.de",
+   "new": "selbstständiges que + Subjuntivo (Wünsche, indirekte Aufforderungen)",
+   "why": "terminology: the existing items and the C1 draft say 'Subjuntivo' (Imperfekt-Subjuntivo, Plusquamperfekt-Subjuntivo); the B2 draft says 'Subjunktiv'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES215",
+   "field": "glosses.de",
+   "new": "Plusquamperfekt-Subjuntivo auch im Hauptsatz der irrealen Bedingung",
+   "why": "terminology: the existing items and the C1 draft say 'Subjuntivo' (Imperfekt-Subjuntivo, Plusquamperfekt-Subjuntivo); the B2 draft says 'Subjunktiv'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES240",
+   "field": "glosses.de",
+   "new": "-quiera que + Subjuntivo (wer/wo/was auch immer, formell)",
+   "why": "terminology: the existing items and the C1 draft say 'Subjuntivo' (Imperfekt-Subjuntivo, Plusquamperfekt-Subjuntivo); the B2 draft says 'Subjunktiv'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES206",
+   "field": "form",
+   "new": "conditional connectors with subjunctive (siempre que / siempre y cuando = provided that, con tal de que, a condición de que, a no ser que, a menos que, salvo que, en caso de que)",
+   "why": "absorbs the two connectors (siempre y cuando, a menos que) that only the dropped duplicate ES301 listed",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES221",
+   "field": "commonError",
+   "new": "[EN] uses que or el cual for 'which' referring to a clause (*…, que me pareció raro; *…, el cual me pareció raro); [all] uses lo cual without a preceding clause (*Lo cual me preocupa es el precio → Lo que me preocupa es el precio)",
+   "why": "absorbs the lo que / lo cual contrast of the dropped duplicate ES308",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES235",
+   "field": "form",
+   "new": "modal uses of the imperfecto: courtesy (quería pedirte un favor), cancelled plans (mañana me iba, pero…), play and dreams (yo era el capitán), asking again for known information (¿cómo te llamabas?)",
+   "why": "absorbs the only extra use listed in the dropped duplicate ES319",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES243",
+   "field": "contrastNote",
+   "new": "vs ES096/ES137: first awareness; this pass builds reliable recognition of present and imperative forms (ADR-0078: recognition from B2). Vos is singular and informal: standard in Argentina, Uruguay and Paraguay, widespread in Central America and in parts of Colombia, Venezuela and Bolivia; object and possessive stay te / tu (vos te acordás de tu hermano); tú forms are accepted in answers",
+   "why": "names the regions (taken from the dropped duplicate ES332) instead of the vague 'Latin American speech'",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2.json",
+   "itemId": "es.gram.ES243",
+   "field": "commonError",
+   "new": "[all] takes sabés / tenés for a typo or a vosotros form; [all] mixes vos with tú verb forms (*vos tienes in River Plate speech) or expects vos as the object pronoun (*vos digo → te digo); [all] produces voseo in Spain-set contexts",
+   "why": "'*os digo' is not a realistic voseo error; the realistic ones are misreading the form and using vos as object",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES303",
+   "field": "contrastNote",
+   "new": "vs present subjunctive: modern Spanish says quien cause; the -re form survives in legal texts and fixed phrases (sea como fuere; adonde fueres, haz lo que vieres)",
+   "why": "'adonde fueres, haz lo que vieres' is one proverb, the draft lists it as two phrases; and the form is still written in current legal codes, not only 'old' texts",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES304",
+   "field": "contrastNote",
+   "new": "vs ES091: in subordinate clauses -ra and -se alternate freely; only -ra can stand for the conditional of querer, deber and poder (quisiera, debiera, pudiera) and only -ra keeps the old pluperfect-indicative value (= había sido) in formal written Spanish; hubiera and hubiese both alternate with habría",
+   "why": "the draft lists hubiera among the -ra-only cases; hubiese + participle is equally accepted in the main clause (NGLE), so that claim is wrong",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES307",
+   "field": "form",
+   "new": "concession in argument: aunque + subjunctive for a known but dismissed fact (aunque sea tu jefe…); mood choice with aun cuando and pese a que; si bien in formal text",
+   "why": "ES211 (B2) already lists si bien, aun cuando, pese a que, y eso que; the C1 pass should carry what is new (polemic aunque + subjunctive, mood choice)",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES307",
+   "field": "spiralOf",
+   "new": "es.gram.ES211",
+   "why": "later pass of ES211; also add es.gram.ES211 to prereqs",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES310",
+   "field": "form",
+   "new": "relatives after complex prepositions in formal text (en virtud de la cual, a raíz de lo cual, tras lo cual, gracias a los cuales); cuyo after a preposition (en cuyo interior, a cuyo cargo); avoid que su",
+   "why": "cuyo agreement is taught in ES219 (B2) and ES032; the C1 pass keeps only the new formal patterns",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES310",
+   "field": "spiralOf",
+   "new": "es.gram.ES220",
+   "why": "later pass of ES220 (el cual) and ES219 (cuyo); also add both to prereqs",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES318",
+   "field": "form",
+   "new": "deber + inf (obligation) vs deber de + inf (probability) in careful style",
+   "why": "haber de + infinitive is its own B2 item (ES231); repeating it here adds nothing",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES318",
+   "field": "meaning",
+   "new": "obligation vs inference with deber",
+   "why": "follows the form change",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES318",
+   "field": "glosses.en",
+   "new": "obligation vs inference with deber",
+   "why": "follows the form change",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES318",
+   "field": "glosses.de",
+   "new": "deber vs. deber de",
+   "why": "follows the form change",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES318",
+   "field": "contrastNote",
+   "new": "vs ES048: the norm also accepts deber + inf for probability, but not deber de + inf for obligation; haber de + inf is ES231",
+   "why": "follows the form change",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES322",
+   "field": "examplePattern",
+   "new": "Los gastos se han duplicado; por consiguiente, hay que revisar el proyecto, esto es, reducir su alcance.",
+   "why": "'costes' is Spain-only (Latin America: costos); ADR-0078 asks for a common word in neutral content, and 'gastos' is used everywhere",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES322",
+   "field": "exampleTranslation",
+   "new": "Spending has doubled; consequently, the project has to be reviewed, that is, its scope reduced.",
+   "why": "matches the corrected sentence",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES322",
+   "field": "spiralOf",
+   "new": "es.gram.ES209",
+   "why": "formal later pass of ES209 (por consiguiente, así pues are already there) and ES238 (reformulation)",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES326",
+   "field": "spiralOf",
+   "new": "es.gram.ES407",
+   "why": "the new A2 item ES407 already teaches 'hay in other tenses; always singular'; ES326 is its normative later pass; also add es.gram.ES407 to prereqs",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES333",
+   "field": "prereqs",
+   "new": "[\"es.gram.ES243\"]",
+   "why": "ES332 is dropped as a duplicate of ES243 (B2)",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES333",
+   "field": "contrastNote",
+   "new": "vs ES243 (Río de la Plata voseo: vos querés): colloquial Chilean speech combines tú with voseo verb forms (tú querís); in Argentina the negative imperative is usually no vengas, while no vengás is also heard",
+   "why": "reference to the dropped ES332 replaced by ES243",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES334",
+   "field": "examplePattern",
+   "new": "—¿Les contaste el secreto a tus papás? —Sí, ya se los conté.",
+   "why": "gender error: with the feminine 'la noticia' the transferred plural gives 'se las conté', not 'se los'; a masculine object is needed to show 'se los'",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES334",
+   "field": "exampleTranslation",
+   "new": "'Did you tell your parents the secret?' 'Yes, I've already told them.'",
+   "why": "matches the corrected sentence",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES334",
+   "field": "commonError",
+   "new": "[all] reads se los as several things (the secret counted as plural); [EN/DE] copies it into Spain-based answers",
+   "why": "matches the corrected sentence",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES334",
+   "field": "form",
+   "new": "Latin American se los / se las for a plural indirect object (Se los dije = I told it to them), recognition",
+   "why": "the clitic keeps the gender of the thing (se las for a feminine object); the draft's own example got this wrong",
+   "certain": false
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES337",
+   "field": "prereqs",
+   "new": "[\"es.gram.ES073\", \"es.gram.ES074\", \"es.gram.ES216\"]",
+   "why": "'yo que tú' is introduced in ES216 (B2); ES337 builds on it",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1.json",
+   "itemId": "es.gram.ES339",
+   "field": "spiralOf",
+   "new": "es.gram.ES237",
+   "why": "later pass of ES237 (same topic at B2); also add es.gram.ES237 to prereqs",
+   "certain": true
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-a1b1.json",
+   "itemId": "es.gram.ES405",
+   "field": "contrastNote",
+   "new": "vs normalmente + present: same meaning; soler is used almost only in the present and the imperfecto (no indefinido, no future)",
+   "why": "'exists only in' is too strong: ha solido exists",
+   "certain": false
+  },
+  {
+   "itemId": "es.gram.ES052",
+   "field": "prereqs",
+   "new": "[\"es.gram.ES051\", \"es.gram.ES405\"]",
+   "why": "Fable: soler is introduced at A2 in ES405; ES052 builds on it",
+   "certain": true
+  }
+ ],
+ "noteFixes": [
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-a1b1-notes.json",
+   "itemId": "es.gram.ES054",
+   "gloss": {
+    "en": "Most of Latin America (Mexico, Colombia, the River Plate…) uses the indefinido for today and recent events and keeps the perfecto mainly for experience or ongoing situations (nunca he ido); in the Andes (Peru, Bolivia) the perfecto is common, as in Spain.",
+    "de": "Der Großteil Lateinamerikas (Mexiko, Kolumbien, Río de la Plata …) verwendet für heute und kürzlich Geschehenes das indefinido; das perfecto steht vor allem für Erfahrung oder Andauerndes (nunca he ido). In den Anden (Peru, Bolivien) ist das perfecto wie in Spanien häufig.",
+    "zh": "拉美大部分地区（墨西哥、哥伦比亚、拉普拉塔河地区等）说今天或刚发生的事用 indefinido，完成时主要用于经历或持续状态（nunca he ido）；安第斯地区（秘鲁、玻利维亚）则和西班牙一样常用完成时。"
+   },
+   "why": "over-generalisation: Andean Spanish uses the perfecto a lot (the C1 item ES321 says so itself)"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-a1b1-notes.json",
+   "itemId": "es.gram.ES116",
+   "gloss": {
+    "en": "With ya, most of Latin America uses the indefinido (ya comí). With todavía no the perfecto is still usual (todavía no ha llegado); the River Plate area says todavía no llegó.",
+    "de": "Mit ya verwendet der Großteil Lateinamerikas das indefinido (ya comí). Mit todavía no bleibt das perfecto üblich (todavía no ha llegado); am Río de la Plata sagt man todavía no llegó.",
+    "zh": "与 ya 连用时，拉美大部分地区用 indefinido（ya comí）。与 todavía no 连用时仍多用完成时（todavía no ha llegado）；拉普拉塔河地区说 todavía no llegó。"
+   },
+   "why": "over-generalisation: 'todavía no llegó' is River Plate usage; Mexico and most other countries say 'todavía no ha llegado'"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-a1b1-notes.json",
+   "itemId": "es.gram.ES137",
+   "gloss": {
+    "en": "Spain says vosotros (queréis), zumo and coche where Latin America says ustedes and jugo; for 'car', carro is used in Mexico, Central America, the Caribbean, Colombia, Venezuela and Peru, auto in Argentina, Chile and Uruguay.",
+    "de": "Spanien sagt vosotros (queréis), zumo und coche, wo Lateinamerika ustedes und jugo sagt; „Auto“ heißt carro in Mexiko, Mittelamerika, der Karibik, Kolumbien, Venezuela und Peru, auto in Argentinien, Chile und Uruguay.",
+    "zh": "西班牙说 vosotros（queréis）、zumo、coche，拉美说 ustedes、jugo；“汽车”在墨西哥、中美洲、加勒比、哥伦比亚、委内瑞拉和秘鲁叫 carro，在阿根廷、智利和乌拉圭叫 auto。"
+   },
+   "why": "over-generalisation: carro is not pan-Latin-American (Southern Cone says auto)"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-a1b1-notes.json",
+   "itemId": "es.gram.ES012",
+   "gloss": {
+    "en": "Diminutives in -ito are even more frequent in Latin America, also on adverbs (cerquita; ahorita in Mexico, Central America, the Caribbean and the Andes, not in Argentina or Uruguay); -illo is typical of southern Spain.",
+    "de": "Verkleinerungen auf -ito sind in Lateinamerika noch häufiger, auch bei Adverbien (cerquita; ahorita in Mexiko, Mittelamerika, der Karibik und den Anden, nicht in Argentinien oder Uruguay); -illo ist typisch für Südspanien.",
+    "zh": "拉美更常用 -ito 指小词，连副词也加（cerquita；ahorita 用于墨西哥、中美洲、加勒比和安第斯地区，阿根廷、乌拉圭不用）；-illo 是西班牙南部的典型用法。"
+   },
+   "why": "ahorita is regional (not River Plate); -illo is Andalusian rather than 'Spanish' in general"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-a1b1-notes.json",
+   "itemId": "es.gram.ES076",
+   "gloss": {
+    "en": "Plural 'you' is vengan (ustedes). The item uses escoger, not coger: coger is vulgar in Mexico, Central America, Venezuela and the River Plate countries (everyday in Spain, and also normal in Colombia and Cuba); tomar or agarrar are the usual substitutes.",
+    "de": "„Ihr“ heißt vengan (ustedes). Das Beispielverb ist escoger statt coger: coger ist in Mexiko, Mittelamerika, Venezuela und am Río de la Plata vulgär (in Spanien alltäglich, auch in Kolumbien und Kuba normal); man sagt dort tomar oder agarrar.",
+    "zh": "“你们”用 vengan（ustedes）。本条用 escoger 而不用 coger：coger 在墨西哥、中美洲、委内瑞拉和拉普拉塔河地区是粗话（在西班牙很常用，在哥伦比亚、古巴也正常），那些地方说 tomar 或 agarrar。"
+   },
+   "why": "'vulgar in many countries' named; after review fix #8 the item no longer shows 'coja', so the note must say why"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-a1b1-notes.json",
+   "itemId": "es.gram.ES026",
+   "gloss": {
+    "en": "Most of Latin America uses lo for a male person as direct object; leísmo (le vi) sounds Spanish there (it also occurs in Ecuador and Paraguay).",
+    "de": "Der Großteil Lateinamerikas verwendet lo für eine männliche Person als direktes Objekt; leísmo (le vi) klingt dort spanisch (kommt aber auch in Ecuador und Paraguay vor).",
+    "zh": "拉美大部分地区对男性人称直接宾语用 lo；le vi 这种 leísmo 在那里听起来像西班牙用法（厄瓜多尔、巴拉圭也有）。"
+   },
+   "why": "'Latin America uses lo' is slightly too general (Ecuador, Paraguay are leísta)"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-a1b1-notes.json",
+   "itemId": "es.gram.ESP06",
+   "text": "El director —según dijo— firmará el “acuerdo” hoy.",
+   "gloss": {
+    "en": "In much of Latin American print, English-style double quotes (“ ”) are more usual than the « » quotes that the RAE recommends and Spanish publishers use.",
+    "de": "In vielen lateinamerikanischen Texten sind englische Anführungszeichen (“ ”) üblicher als die von der RAE empfohlenen und in spanischen Verlagen verbreiteten « ».",
+    "zh": "拉美很多印刷品更常用英式双引号（“ ”），而不是 RAE 推荐、西班牙出版界常用的 « »。"
+   },
+   "why": "printed text uses curly “ ” quotes, not straight ones; the draft's example and gloss say 'straight'"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2-notes.json",
+   "itemId": "es.gram.ES216",
+   "drop": true,
+   "why": "wrong claim: 'yo que tú' is not Spain-only, it is everyday in Mexico and elsewhere (River Plate: yo que vos). The item becomes variety 'both' and needs no note."
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2-notes.json",
+   "itemId": "es.gram.ES228",
+   "gloss": {
+    "en": "In Mexico, Central America, the Caribbean, Colombia and Venezuela tener + time + sin/gerund is common alongside llevar (tengo tres semanas sin…); the Southern Cone does not use it.",
+    "de": "In Mexiko, Mittelamerika, der Karibik, Kolumbien und Venezuela ist neben llevar auch tener + Zeit + sin/Gerundium üblich (tengo tres semanas sin…); im Cono Sur nicht.",
+    "zh": "在墨西哥、中美洲、加勒比、哥伦比亚和委内瑞拉，除 llevar 外也常用 tener + 时间 + sin/副动词（tengo tres semanas sin…）；南锥体地区不这样说。"
+   },
+   "why": "'much of Latin America' replaced by the regions where it is actually used"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2-notes.json",
+   "itemId": "es.gram.ES207",
+   "text": "Te llamo apenas llegue, y mientras estés fuera, yo cuido la casa.",
+   "gloss": {
+    "en": "Latin America says en cuanto or apenas + subjunctive for 'as soon as'; nada más + infinitive is typical of Spain.",
+    "de": "In Lateinamerika sagt man für „sobald“ en cuanto oder apenas + Subjuntivo; nada más + Infinitiv ist typisch für Spanien.",
+    "zh": "在拉丁美洲，“一……就”说 en cuanto 或 apenas + 虚拟式；nada más + 不定式是西班牙的典型用法。"
+   },
+   "why": "en cuanto is just as usual as apenas; 'cuido yo de la casa' is Spain word order/regime, 'yo cuido la casa' is the natural Latin American version; German term Subjuntivo"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2-notes.json",
+   "itemId": "es.gram.ES201",
+   "gloss": {
+    "en": "In parts of Latin America (especially the River Plate area and the Andes) the present subjunctive is often heard after a conditional in speech; the imperfect subjunctive is the standard everywhere.",
+    "de": "In Teilen Lateinamerikas (v. a. am Río de la Plata und in den Anden) hört man nach dem Konditional oft den Präsens-Subjuntivo; Standard ist überall der Imperfekt-Subjuntivo.",
+    "zh": "在拉丁美洲部分地区（尤其拉普拉塔河地区和安第斯地区）口语中条件式后常用现在虚拟式；标准用法各地均为过去虚拟式。"
+   },
+   "why": "Andean Spanish (Peru, Bolivia) shows this as much as the River Plate; German term Subjuntivo"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-b2-notes.json",
+   "itemId": "es.gram.ES242",
+   "text": "Quedé de verme con Ana a las ocho.",
+   "gloss": {
+    "en": "quedar con alguien for 'arrange to meet' is Spain usage; Mexico says quedar de + infinitive (quedé de verme con Ana).",
+    "de": "quedar con alguien für „sich verabreden“ ist Spanien-Spanisch; in Mexiko sagt man quedar de + Infinitiv (quedé de verme con Ana).",
+    "zh": "quedar con alguien 表示“约见面”是西班牙用法；墨西哥说 quedar de + 不定式（quedé de verme con Ana）。"
+   },
+   "why": "NEW note (variety es-419): the item is tagged 'both' but teaches Spain-only quedar con; the difference is only hidden in contrastNote",
+   "variety": "es-419"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1-notes.json",
+   "itemId": "es.gram.ES302",
+   "text": "Como no me llames esta noche, me voy a enojar.",
+   "gloss": {
+    "en": "The structure is the same; Latin America says enojarse where Spain says enfadarse.",
+    "de": "Die Konstruktion ist dieselbe; in Lateinamerika sagt man enojarse, in Spanien enfadarse.",
+    "zh": "结构相同；“生气”拉美说 enojarse，西班牙说 enfadarse。"
+   },
+   "why": "NEW note (variety es-419): the example uses Spain-marked enfadarse and the item is tagged es-ES without any note",
+   "variety": "es-419"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1-notes.json",
+   "itemId": "es.gram.ES319",
+   "drop": true,
+   "why": "item ES319 is dropped as a duplicate of ES235"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1-notes.json",
+   "itemId": "es.gram.ES332",
+   "drop": true,
+   "why": "item ES332 is dropped as a duplicate of ES243, which already has the Spain note"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1-notes.json",
+   "itemId": "es.gram.ES318",
+   "drop": true,
+   "why": "same sentence and claim as the ES231 note (B2); haber de moves out of ES318"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1-notes.json",
+   "itemId": "es.gram.ES334",
+   "text": "—¿Les contaste el secreto a tus padres? —Sí, ya se lo conté.",
+   "why": "the draft answers 'la noticia' with 'se lo conté' (should be 'se la'); aligned with the corrected item sentence (masculine object)"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1-notes.json",
+   "itemId": "es.gram.ES328",
+   "gloss": {
+    "en": "In Chile, and also in Mexico, Colombia and the Andes, harto is used colloquially for 'a lot of / very'; in Spain it mostly means 'fed up'.",
+    "de": "In Chile, aber auch in Mexiko, Kolumbien und den Anden, bedeutet harto umgangssprachlich „viel / sehr“; in Spanien meist „genervt, satt“.",
+    "zh": "在智利以及墨西哥、哥伦比亚和安第斯地区，harto 口语中表示“很多/非常”；在西班牙主要表示“受够了”。"
+   },
+   "why": "'some other areas' named"
+  },
+  {
+   "file": "tools/content-pipeline/generated/es/grammar-c1-notes.json",
+   "itemId": "es.gram.ES337",
+   "gloss": {
+    "en": "Latin American colloquial speech often uses hubiera + participle with an imperfect main clause; the River Plate area also says si sabía, no venía. Si lo sé, no vengo sounds typically Spanish.",
+    "de": "Lateinamerikanische Umgangssprache nutzt oft hubiera + Partizip mit Imperfekt im Hauptsatz; am Río de la Plata sagt man auch si sabía, no venía. Si lo sé, no vengo klingt typisch spanisch.",
+    "zh": "拉美口语常用 hubiera + 过去分词，主句用未完成过去时；拉普拉塔河地区也说 si sabía, no venía。Si lo sé, no vengo 听起来很有西班牙特色。"
+   },
+   "why": "adds the best-known regional counterpart; needs a native check (see summary)"
+  }
+ ],
+ "overlaps": [
+  {
+   "keep": "es.gram.ES206",
+   "drop": "es.gram.ES301",
+   "why": "Same rule and almost the same connector list; ES301 sits at difficulty 81 but is B2 content. Its two extra connectors (siempre y cuando, a menos que) go into ES206."
+  },
+  {
+   "keep": "es.gram.ES307",
+   "spiralOf": "es.gram.ES211",
+   "why": "keep both: ES307 is a later pass (spiralOf ES211). ES211 teaches the connectors; ES307 is narrowed to what is new at C1 (aunque + subjunctive for a known fact, mood choice with aun cuando / pese a que, use in argument)."
+  },
+  {
+   "keep": "es.gram.ES310",
+   "spiralOf": "es.gram.ES220",
+   "why": "keep both: ES310 is a later pass (spiralOf ES220, prereq also ES219). B2 teaches cuyo agreement and el cual; C1 adds complex prepositions (en virtud de la cual, a raíz de lo cual) in formal text. Cuyo agreement removed from the ES310 form."
+  },
+  {
+   "keep": "es.gram.ES221",
+   "drop": "es.gram.ES308",
+   "why": "Identical point (lo cual / lo que after a whole clause) with near-identical examples; it is B2 content. The one extra idea (lo cual cannot open a free relative) goes into ES221's commonError."
+  },
+  {
+   "keep": "es.gram.ES222",
+   "drop": "es.gram.ES309",
+   "why": "Identical point (free quien, hay quien, no hay quien). ES309's plural-verb error goes into ES222, whose form is also corrected (hay quien + indicative)."
+  },
+  {
+   "keep": "es.gram.ES235",
+   "drop": "es.gram.ES319",
+   "why": "Same three uses with the same examples (quería pedirte, me iba pero…, yo era el capitán). ES319's only extra use (¿cómo te llamabas?) goes into ES235. The ES319 note is dropped too."
+  },
+  {
+   "keep": "es.gram.ES322",
+   "spiralOf": "es.gram.ES209",
+   "why": "keep both: ES322 is a later pass (spiralOf ES209). Only por consiguiente and así pues repeat; ES322 adds formal-only markers (por ende, en suma, a saber, esto es) and also extends ES238."
+  },
+  {
+   "keep": "es.gram.ES243",
+   "drop": "es.gram.ES332",
+   "why": "Identical item (same forms, near-identical example). ADR-0078 puts voseo recognition at B2, so the B2 item stays. ES333 (regional variants) now depends on ES243. ES332's region list goes into ES243's contrastNote; its note is dropped."
+  },
+  {
+   "keep": "es.gram.ES225",
+   "drop": "es.gram.ES335",
+   "why": "Identical point (neuter lo for a predicate: lo es, lo está, no lo parece) with the same errors; it is B2 (arguably B1) content, not C1."
+  },
+  {
+   "keep": "es.gram.ES337",
+   "spiralOf": "es.gram.ES074",
+   "why": "keep both, no drop: only 'yo que tú' is shared. ES216 teaches yo que tú + conditional (standard); ES337 teaches colloquial tense replacement (si lo sé, no vengo; yo que tú, me iba). Keep spiralOf ES074 and add ES216 as a prereq."
+  },
+  {
+   "keep": "es.gram.ES339",
+   "spiralOf": "es.gram.ES237",
+   "why": "keep both: ES339 is a later pass (spiralOf ES237 instead of ES115). B2 = choosing the verb and sugerir/recomendar + subjunctive; C1 = negar/desmentir + subjunctive, negated reporting verbs, what the mood says about the writer's belief."
+  },
+  {
+   "keep": "es.gram.ES326",
+   "spiralOf": "es.gram.ES407",
+   "why": "not on the author's list: the new A2 item ES407 ('hay in other tenses; always singular', with *habían as its error) and C1 ES326 teach the same rule. Keep both: ES326 is the normative later pass (modals: *pueden haber; hacer). Difficulty 81 is high for this; B2 (about 66-70) would fit better."
+  },
+  {
+   "keep": "es.gram.ES231",
+   "why": "not on the author's list: haber de + infinitive is in ES231 (B2) and again in ES318 (C1), with the same Latin America note in both notes files. Keep ES231; remove haber de from ES318 and drop the ES318 note."
+  },
+  {
+   "keep": "es.gram.ES405",
+   "why": "not on the author's list: soler is the new A2 item ES405 and is also listed in the existing ES052 (difficulty 60, example 'Suele llegar tarde y acabó aceptando'). Keep both; ES405 should be a prereq of ES052 or soler should leave ES052's form."
+  },
+  {
+   "keep": "es.gram.ES315",
+   "spiralOf": "es.gram.ES121",
+   "why": "not on the author's list: existing ES121 (ser passive, formal, vs pasiva refleja), B2 ES226 (se-passive agreement) and C1 ES315 (ser passive in news/legal text) overlap. Keep all; ES315 is a thin later pass of ES121 (already tagged so) and adds only por parte de and the limits of the passive."
+  }
+ ],
+ "varietyChanges": [
+  {
+   "itemId": "es.gram.ES216",
+   "variety": "both",
+   "why": "'yo que tú' and 'yo en tu lugar' are used in Spain and Latin America alike (Mexico says yo que tú daily; River Plate yo que vos); the es-ES tag and its note rest on a wrong claim."
+  },
+  {
+   "itemId": "es.gram.ES303",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES304",
+   "variety": "both",
+   "why": "The example sentence is valid in both varieties; the existing es-419 note carries the usage difference (same pattern as existing ES023, ES052: 'both' + note)."
+  },
+  {
+   "itemId": "es.gram.ES305",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES306",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES307",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES310",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES311",
+   "variety": "both",
+   "why": "The example sentence is valid in both varieties; the existing es-419 note carries the usage difference (same pattern as existing ES023, ES052: 'both' + note)."
+  },
+  {
+   "itemId": "es.gram.ES312",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES313",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES314",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES315",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES320",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES322",
+   "variety": "both",
+   "why": "After replacing Spain-only 'costes' with 'gastos' the item is neutral."
+  },
+  {
+   "itemId": "es.gram.ES323",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES324",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES325",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES327",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES329",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES330",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES336",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES338",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  },
+  {
+   "itemId": "es.gram.ES339",
+   "variety": "both",
+   "why": "Nothing in this item or its example is Spain-specific. The review of the 160 existing items and the B2 draft tag such items 'both'; the C1 draft tagged nearly everything es-ES."
+  }
+ ]
+}

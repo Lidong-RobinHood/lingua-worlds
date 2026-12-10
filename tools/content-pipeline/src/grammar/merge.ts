@@ -52,11 +52,16 @@ export function mergeGrammar(base: readonly GItem[], drafts: readonly (readonly 
       errors.push(`fix for unknown ${f.itemId}`);
       continue;
     }
-    if (f.old !== undefined && x[f.field] !== f.old) {
+    // dotted fields reach into objects ("glosses.en"); list fields may come as JSON text
+    const path = f.field.split('.');
+    const leaf = path.pop()!;
+    let host = x as Record<string, unknown>;
+    for (const k of path) host = (host[k] ??= {}) as Record<string, unknown>;
+    if (f.old !== undefined && host[leaf] !== f.old) {
       errors.push(`fix ${f.itemId}.${f.field}: old text does not match`);
       continue;
     }
-    x[f.field] = f.new;
+    host[leaf] = Array.isArray(host[leaf]) && f.new.startsWith('[') ? (JSON.parse(f.new) as unknown) : f.new;
   }
   const redirect = new Map<string, string>();
   for (const o of review.overlaps ?? []) {
