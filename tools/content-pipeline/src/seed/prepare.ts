@@ -35,6 +35,10 @@ const unitSpec = (id: string, i: number) => {
   const regs = [0, 1, 2, 3, 4, 5].map((k) => REGISTERS[(i + k) % REGISTERS.length]);
   const media = [0, 1, 2, 3, 4, 5].map((k) => MEDIA[(i * 2 + k) % MEDIA.length]);
   const gi = g.get(id);
+  // §26.1 pretest: the unit needs two practice (not held-out) sentences in its own register, so the held-out slot 6
+  // never takes the second one (each register appears twice in the rotation)
+  const own = (gi ? gi.register?.value : l.get(id)?.register?.value) ?? 'neutral';
+  if (regs[5] === own) [regs[4], regs[5]] = [regs[5], regs[4]];
   if (gi) return { unitId: id, kind: 'grammar', form: gi.form, meaning: gi.meaning, examplePattern: gi.examplePattern, commonError: gi.commonError, contrastNote: gi.contrastNote ?? null, unitRegister: gi.register?.value ?? 'neutral', requiredSituations: sits, requiredRegisters: regs, requiredMedia: media };
   const le = l.get(id)!;
   return { unitId: id, kind: 'lexeme', lemma: le.lemma, reading: le.reading, pos: le.pos, meaning: le.glosses.en, unitRegister: le.register?.value ?? 'neutral', domain: le.domain, requiredSituations: sits, requiredRegisters: regs, requiredMedia: media };

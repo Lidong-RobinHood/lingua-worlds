@@ -16,7 +16,7 @@ test('es: a vosotros grammar point shows the Latin American note with its own la
   await expect(note).toContainText('Latin America:');
   await expect(note.locator('[lang="es-419"]')).toContainText('ustedes');
   await expect(note).toContainText('vosotros is not used');
-  await axe(page, 'library variety note');
+  await axe(page);
   expect(foreign).toEqual([]);
 });
 
