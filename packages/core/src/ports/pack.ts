@@ -1,4 +1,5 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
+import type { PackVariety } from '../model/variety';
 import type { PackQuiz } from '../quiz/Quiz';
 import type { PackListen } from '../model/listen';
 import type { FacetCode, RegisterValue } from '../model/enums';
@@ -246,6 +247,10 @@ export interface PackManifestLite {
   grammarFormLang?: string;
   /** LANGUAGE_PACK_SPEC §2 world summary: the pack's world (data-world = id) and its mascot (M3). */
   world?: { id: string; mascots: string[]; defaultMascot: string };
+  /** ADR-0078: regional varieties taught in this one course (absent: one standard). */
+  varieties?: PackVariety[];
+  /** ADR-0078: the variety of items that name none and belong to no place. */
+  defaultVariety?: string;
 }
 
 /** LANGUAGE_PACK_SPEC §3.9 input method. */

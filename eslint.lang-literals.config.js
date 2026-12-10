@@ -2,7 +2,7 @@
 // core, providers, and apps/web features/ui/components/state. Tests and fixtures are excluded.
 import tseslint from 'typescript-eslint';
 
-const CODES = '(ja|fr|es|zh|de|en|ja-JP|fr-FR|es-ES|zh-Hans|zh-Hant|de-DE|en-US|en-GB)';
+const CODES = '(ja|fr|es|zh|de|en|pt|ja-JP|fr-FR|es-ES|es-419|es-MX|es-US|pt-BR|pt-PT|zh-Hans|zh-Hant|de-DE|en-US|en-GB)';
 const MSG = 'Language literal outside packs/language-data (golden rule 1). Read it from the pack manifest.';
 
 export default tseslint.config(

@@ -34,6 +34,16 @@ both Spain and Latin American Spanish.
    translations and Spain/Latin America correctness before each content commit. Everything stays labelled
    "AI-drafted, unreviewed" until native speakers check it with the owner.
 
+## Follow-up decisions (owner, 10 Dec 2026)
+- **Neutral content stays Spain Spanish.** Grammar and word contexts with no place are `es-ES`; Latin American Spanish
+  comes through the Mexican/LatAm places, their scenes, food stops and story chapters (plus notes everywhere).
+- **Word ranks from wordfreq (CC BY-SA 4.0).** Ranks 1–4,000 come from the wordfreq Spanish list; it gets a
+  licence-ledger row, attribution in NOTICE/CREDITS, and the rank field of the Spanish lexicon is marked share-alike
+  (CC BY-SA 4.0) in its PROVENANCE. The licence is verified before the download.
+- **No learner preference setting.** Places decide the variety; there is no "Spain / Latin America" switch.
+- **Latin American voice: listening test first.** A few test clips (Spain vs LatAm) go to the owner before LatAm
+  items are rendered; if the LatAm voice is poor, LatAm items keep the current voice and phones use their own es-419 voice.
+
 ## Consequences
 - ROADMAP M7 becomes "ES full course + colleague release"; the `es-pilot` slice is replaced by `es-full`
   (LANGUAGE_PACK_SPEC §9.1). `check:packs es` must pass at `full`.

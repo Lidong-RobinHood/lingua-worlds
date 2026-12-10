@@ -28,4 +28,10 @@ export const manifest: PackManifestLite = {
   grammarFormLang: 'en',
   copy: { almost: 'Casi' },
   world: { id: 'es', mascots: ['lola'], defaultMascot: 'lola' },
+  // ADR-0078: one course, Spain and Latin America mixed by theme; neutral content is Spain Spanish
+  varieties: [
+    { id: 'es-ES', bcp47: 'es-ES', label: { en: 'Spain', de: 'Spanien', zh: '西班牙' } },
+    { id: 'es-419', bcp47: 'es-419', label: { en: 'Latin America', de: 'Lateinamerika', zh: '拉丁美洲' }, ttsFallback: ['es-MX', 'es-US', 'es-CO', 'es-AR'] },
+  ],
+  defaultVariety: 'es-ES',
 };
