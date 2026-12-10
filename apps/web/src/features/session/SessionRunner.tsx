@@ -2,8 +2,9 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs } from '@lw/core';
-import type { CheckResult, PackTaskCues, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
+import { hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor } from '@lw/core';
+import type { CheckResult, PackTaskCues, PackVarietyNotes, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
+import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell, type LessonFrame } from './Lesson';
 import { SessionFinish } from './SessionFinish';
@@ -75,6 +76,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [hints, setHints] = useState(0);
   /** ADR-0059 task cues of the pack (pattern + plain meaning per grammar unit), loaded on demand */
   const [cues, setCues] = useState<PackTaskCues | undefined>();
+  // ADR-0078: notes where the pack's other variety says it differently
+  const [vnotes, setVnotes] = useState<PackVarietyNotes | undefined>();
   const [sheet, setSheet] = useState<'rescue' | 'leech' | 'saved' | 'done' | undefined>();
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
@@ -150,6 +153,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       }
       // ADR-0059: the task cues for the cards
       void entry.pack.cues?.load().then((c) => live && setCues(c), () => undefined);
+      void entry.pack.varietyNotes?.load().then((n) => live && setVnotes(n), () => undefined);
       // "Continue where you left off": the opener stays (floor) but does not replay the scene already met
       const left = query.resume === '1' ? resumeFor(await s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY), lang, s.clock.localDayKey(s.clock.now())) : undefined;
       // learner check S3: planned exactly as the ticket plans it (floor, manifest, §9.7 theme of the day, sound); pieces
@@ -603,7 +607,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         {guess && step.pretest && <GuessVerdict pack={pack} task={step.pretest} typed={guess.typed} check={guess.check} expected={guess.expected} />}
-        <IntroCard entry={entry} info={info} cue={cueOf(step.task.unitId)} picked={introCtx} support={helpLangs(profile)} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
+        <IntroCard entry={entry} info={info} cue={cueOf(step.task.unitId)} picked={introCtx} notes={varietyNotesFor(pack.manifest, vnotes, [step.task.unitId, introCtx?.id])} support={helpLangs(profile)} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
           <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} />
         </IntroCard>
         {footer}
@@ -661,6 +665,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
           <ListenButtons clips={s.clips} lang={pack.manifest.lang} clipHash={step.task.clipHash} />
           <TypedLine typed={typed} check={result.check} expected={result.expected} />
           <AnswerLines expected={step.task.expected} lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang} />
+          <VarietyNotes notes={varietyNotesFor(pack.manifest, vnotes, [step.task.contextId])} support={helpLangs(profile)} />
           {step.task.cue && (
             <p className="muted" lang={step.task.cueLang}>
               {step.task.cue}

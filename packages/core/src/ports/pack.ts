@@ -1,5 +1,5 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
-import type { PackVariety } from '../model/variety';
+import type { PackVariety, PackVarietyNotes } from '../model/variety';
 import type { PackQuiz } from '../quiz/Quiz';
 import type { PackListen } from '../model/listen';
 import type { FacetCode, RegisterValue } from '../model/enums';
@@ -367,6 +367,8 @@ export interface LanguagePack {
    * the fill-the-gap "Show the pattern" hint and the notice instruction; on demand. Missing → cleaned unit glosses.
    */
   cues?: { load(): Promise<PackTaskCues> };
+  /** ADR-0078: "in <other variety> this is said …" notes keyed by unit or sentence id. */
+  varietyNotes?: { load(): Promise<PackVarietyNotes> };
   /** §3.17c session themes and media-corner tips (ADR-0053 Proposed; ALGORITHMS §9.7), on demand. */
   themes?: { load(): Promise<PackThemes> };
   /** ADR-0052 (Proposed) / §3.2: part of speech, forms and inflection breakdown for the word sheet, on demand

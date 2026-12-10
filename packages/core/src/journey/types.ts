@@ -86,6 +86,8 @@ export interface PackGuide {
 export interface PackPlace {
   /** `<lang>.place.<slug>`; a stamp is keyed by it, so it is never renamed or removed. */
   id: string;
+  /** ADR-0078: the regional variety spoken here (a manifest `varieties` id); its scene, food stop and chapter use it. */
+  variety?: string;
   city: JourneyText;
   name: JourneyText;
   /** The station on the ticket. */

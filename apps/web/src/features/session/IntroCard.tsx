@@ -5,13 +5,14 @@
 // one for this language; else no button. No answer is pending here, so the example is tap-for-meaning.
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { ContentContextRow, TaskCue, UnitIntro } from '@lw/core';
+import type { ContentContextRow, PackVariety, TaskCue, UnitIntro, VarietyNote } from '@lw/core';
+import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { languageName, useI18n } from '../../state/i18n';
 import { useServices, type PackEntry } from '../../state/services';
 import { ListenButtons } from '../../ui/components/Kit';
 import { TapText } from './TapText';
 
-export function IntroCard({ entry, info, cue, picked, support, collapsed, onExpand, children }: { entry: PackEntry; info: UnitIntro | undefined; /** ADR-0059 plain meaning + pattern (pack task cue) */ cue?: TaskCue | undefined; /** a shown sentence of the unit, for items without an example of their own */ picked: ContentContextRow | undefined; support: readonly string[]; collapsed: boolean; onExpand(): void; children?: ReactNode }) {
+export function IntroCard({ entry, info, cue, picked, notes = [], support, collapsed, onExpand, children }: { entry: PackEntry; info: UnitIntro | undefined; /** ADR-0078 variety notes */ notes?: readonly { note: VarietyNote; variety: PackVariety }[]; /** ADR-0059 plain meaning + pattern (pack task cue) */ cue?: TaskCue | undefined; /** a shown sentence of the unit, for items without an example of their own */ picked: ContentContextRow | undefined; support: readonly string[]; collapsed: boolean; onExpand(): void; children?: ReactNode }) {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const pack = entry.pack;
@@ -83,6 +84,7 @@ export function IntroCard({ entry, info, cue, picked, support, collapsed, onExpa
               )}
             </div>
           )}
+          <VarietyNotes notes={notes} support={support} />
           {children}
         </>
       )}

@@ -2,7 +2,7 @@
 // chapter, target language first, in the guide's voice (the device voice where there is one; no recordings). The
 // words can be tapped for the word sheet with the learner's reading aids (ruby, romaji) like any reader line; the
 // translation in the app language is behind "Show translation". Its own chunk: loaded only where a scene is shown.
-import { helpLangs } from '@lw/core';
+import { helpLangs, voiceOf } from '@lw/core';
 import { useEffect, useState } from 'react';
 import type { JourneyText } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -21,7 +21,7 @@ export interface SceneLine {
   line: JourneyText;
 }
 
-export default function PlotScene({ lang, heading, lines, clue, testId = 'plot-scene' }: { lang: string; heading: string; lines: readonly SceneLine[]; /** the clue found here, shown after the scene */ clue?: { label: string } & SceneLine; testId?: string }) {
+export default function PlotScene({ lang, heading, lines, clue, stop, testId = 'plot-scene' }: { lang: string; heading: string; lines: readonly SceneLine[]; /** ADR-0078: the chapter's stop (its place's variety sets the voice) */ stop?: string; /** the clue found here, shown after the scene */ clue?: { label: string } & SceneLine; testId?: string }) {
   const s = useServices();
   const { lang: uiLang } = useI18n();
   const { tj, journey, plot } = useJourney();
@@ -30,7 +30,9 @@ export default function PlotScene({ lang, heading, lines, clue, testId = 'plot-s
   const lookup = useWordLookup(entry);
   const [gloss, setGloss] = useState(false);
   const [voice, setVoice] = useState(false);
-  const tl = entry?.pack.manifest.bcp47 ?? '';
+  // ADR-0078: the place's variety (voice and lang tag)
+  const v = entry ? voiceOf(entry.pack.manifest, undefined, journey?.places.find((p) => p.id === stop)) : undefined;
+  const tl = v?.lang ?? '';
   useEffect(() => {
     if (!s.tts || !tl) return;
     let live = true;
@@ -82,7 +84,7 @@ export default function PlotScene({ lang, heading, lines, clue, testId = 'plot-s
       )}
       <div className="j-guide-acts">
         {voice && (
-          <button type="button" className="linkbtn" onClick={() => void s.tts?.speak(lines.map((x) => x.line.text).join(' '), { lang: tl })}>
+          <button type="button" className="linkbtn" onClick={() => void s.tts?.speak(lines.map((x) => x.line.text).join(' '), { ...v, lang: tl })}>
             <Icon name="speaker" size={18} /> {tj('journey.guide.listen')}
           </button>
         )}

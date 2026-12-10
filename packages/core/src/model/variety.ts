@@ -38,3 +38,28 @@ export function varietyOf(m: VarietyManifest, item?: { variety?: string | undefi
 export function ttsLangsOf(m: VarietyManifest, v: PackVariety | undefined): string[] {
   return [...new Set([...(v ? [v.bcp47, ...(v.ttsFallback ?? [])] : []), m.bcp47])];
 }
+
+/** TTS options and `lang` attribute for an item: its variety's tag with fallbacks, else the pack tag. */
+export function voiceOf(m: VarietyManifest, item?: { variety?: string | undefined }, place?: { variety?: string | undefined }): { lang: string; langFallbacks?: string[] } {
+  const [lang = m.bcp47, ...rest] = ttsLangsOf(m, varietyOf(m, item, place));
+  return rest.length ? { lang, langFallbacks: rest } : { lang };
+}
+
+/** ADR-0078: notes keyed by unit or sentence id (pack `varietyNotes`). */
+export type PackVarietyNotes = Record<string, readonly VarietyNote[]>;
+
+/** The notes for these ids (e.g. a unit and its sentence), in order, without repeats, only for declared varieties. */
+export function varietyNotesFor(m: VarietyManifest, all: PackVarietyNotes | undefined, ids: readonly (string | undefined)[]): { note: VarietyNote; variety: PackVariety }[] {
+  const out: { note: VarietyNote; variety: PackVariety }[] = [];
+  const seen = new Set<string>();
+  for (const id of ids) {
+    for (const note of (id && all?.[id]) || []) {
+      const variety = m.varieties?.find((v) => v.id === note.variety);
+      const key = `${note.variety}|${note.text}`;
+      if (!variety || seen.has(key)) continue;
+      seen.add(key);
+      out.push({ note, variety });
+    }
+  }
+  return out;
+}

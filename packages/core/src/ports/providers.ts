@@ -108,6 +108,8 @@ export interface PitchContour {
 }
 export interface TtsOpts {
   lang: LangTag;
+  /** ADR-0078: regional tags to try, in order, when no voice has `lang` exactly (e.g. a variety's fallbacks). */
+  langFallbacks?: LangTag[];
   voiceId?: string;
   rate?: number;
   reading?: string;

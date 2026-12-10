@@ -111,6 +111,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
           <PlotScene
             lang={lang}
             heading={tj('journey.plot.closed', { n: closed.n })}
+            stop={closed.chapter.stop}
             lines={closed.chapter.end.map((x, i) => ({ id: plotLineId(closed.chapter.id, 'end', i), line: x }))}
             clue={{ label: tj('journey.plot.clue'), id: plotLineId(closed.chapter.id, 'clue'), line: closed.chapter.clue }}
             testId="plot-end"

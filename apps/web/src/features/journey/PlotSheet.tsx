@@ -49,8 +49,8 @@ export default function PlotSheet({ lang, progress, levelLabel, onClose }: { lan
         <span className="j-quiet">{g(plot.title)}</span>
       </h2>
       <p className="j-label">{tj('journey.plot.chapter', { n: cur.n, city: city(cur) })}</p>
-      {cur.state !== 'opens' && cur.chapter.start && <PlotScene lang={lang} heading={tj('journey.plot.start')} lines={scene(cur, 'start')} testId="plot-start" />}
-      {ending?.chapter.end && <PlotScene lang={lang} heading={tj('journey.plot.end')} lines={scene(ending, 'end')} clue={{ label: tj('journey.plot.clue'), id: plotLineId(ending.chapter.id, 'clue'), line: ending.chapter.clue }} testId="plot-end" />}
+      {cur.state !== 'opens' && cur.chapter.start && <PlotScene lang={lang} heading={tj('journey.plot.start')} lines={scene(cur, 'start')} stop={cur.chapter.stop} testId="plot-start" />}
+      {ending?.chapter.end && <PlotScene lang={lang} heading={tj('journey.plot.end')} lines={scene(ending, 'end')} clue={{ label: tj('journey.plot.clue'), id: plotLineId(ending.chapter.id, 'clue'), line: ending.chapter.clue }} stop={ending.chapter.stop} testId="plot-end" />}
       {cur.state === 'opens' && (
         <p className="j-quiet" data-testid="plot-opens">
           {g(cur.chapter.goal)} · {tj('journey.plot.state.opens', { level: levelLabel(cur.opensAt ?? 0) })}

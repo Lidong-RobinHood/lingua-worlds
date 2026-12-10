@@ -1,7 +1,7 @@
 // ADR-0056: the local guide speaks — her portrait (drawn from pack parts), her name, one line in the target language
 // (voice first where the device has one), the translation only on request. Used on the Journal home and at a place.
 import { useEffect, useState } from 'react';
-import { helpLangs } from '@lw/core';
+import { helpLangs, voiceOf } from '@lw/core';
 import type { JourneyText, PackGuide } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -11,14 +11,15 @@ import { GuidePortrait } from '../../ui/components/journey/Parts';
 import { glossOf } from '../../ui/components/journey/vars';
 import { useJourney } from './context';
 
-export function GuideCard({ entry, guide, line }: { entry: PackEntry; guide: PackGuide; line: JourneyText }) {
+export function GuideCard({ entry, guide, line, variety }: { entry: PackEntry; guide: PackGuide; line: JourneyText; /** ADR-0078: the place's variety */ variety?: string | undefined }) {
   const s = useServices();
   const { lang: uiLang } = useI18n();
   const { tj } = useJourney();
   const { profile } = useProfile();
   const [gloss, setGloss] = useState(false);
   const [voice, setVoice] = useState(false);
-  const tl = entry.pack.manifest.bcp47;
+  const v = voiceOf(entry.pack.manifest, undefined, { variety });
+  const tl = v.lang;
   useEffect(() => {
     if (!s.tts) return;
     let live = true;
@@ -49,7 +50,7 @@ export function GuideCard({ entry, guide, line }: { entry: PackEntry; guide: Pac
         {gloss && <p className="j-quiet">{glossOf(line, readerLangs)}</p>}
         <div className="j-guide-acts">
           {voice && (
-            <button type="button" className="linkbtn" onClick={() => void s.tts?.speak(line.text, { lang: tl })}>
+            <button type="button" className="linkbtn" onClick={() => void s.tts?.speak(line.text, { ...v })}>
               <Icon name="speaker" size={18} /> {tj('journey.guide.listen')}
             </button>
           )}

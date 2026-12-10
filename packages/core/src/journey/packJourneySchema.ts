@@ -80,6 +80,7 @@ export const packJourneySchema = z
         z
           .object({
             id: z.string().regex(/^[a-z-]+\.place\.[a-z0-9-]+$/),
+            variety: z.string().min(1).optional(),
             city: text,
             name: text,
             station: text,

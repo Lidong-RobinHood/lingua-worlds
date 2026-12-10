@@ -2,7 +2,7 @@
 // learner's level (each translated on tap, read by the device voice when it has one), four words for the table and
 // the culture card. Pack data only (`pack.food`), own content, AI-drafted; no links, no outbound calls.
 import { useEffect, useState } from 'react';
-import { foodLinesFor } from '@lw/core';
+import { foodLinesFor, voiceOf } from '@lw/core';
 import type { PlaceFood, PlaceFoodText } from '@lw/core';
 import { useServices, type PackEntry } from '../../state/services';
 import { Icon } from '../../ui/components/Icon';
@@ -10,11 +10,12 @@ import { useJourney } from './context';
 import { placeLevelOf } from './usePlaceLevel';
 import { useProfile } from '../../state/profile';
 
-export default function FoodStop({ entry, placeId, gloss }: { entry: PackEntry; placeId: string; gloss(x: { gloss: Record<string, string> }): string }) {
+export default function FoodStop({ entry, placeId, variety, gloss }: { entry: PackEntry; placeId: string; /** ADR-0078: the place's variety */ variety?: string | undefined; gloss(x: { gloss: Record<string, string> }): string }) {
   const s = useServices();
   const { tj } = useJourney();
   const pack = entry.pack;
-  const tl = pack.manifest.bcp47;
+  const v = voiceOf(pack.manifest, undefined, { variety });
+  const tl = v.lang;
   const show = (x: string) => pack.text.typography.display(x);
   const [food, setFood] = useState<PlaceFood | undefined>();
   const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
@@ -32,7 +33,7 @@ export default function FoodStop({ entry, placeId, gloss }: { entry: PackEntry; 
     };
   }, [s, pack, placeId, tl, profile]);
   if (!food) return null;
-  const say = (x: PlaceFoodText) => void s.tts?.speak(x.text, { lang: tl, ...(x.reading ? { reading: x.reading } : {}) });
+  const say = (x: PlaceFoodText) => void s.tts?.speak(x.text, { ...v, ...(x.reading ? { reading: x.reading } : {}) });
   const lines = foodLinesFor(food, level);
   const toggle = (k: number) =>
     setOpen((v) => {

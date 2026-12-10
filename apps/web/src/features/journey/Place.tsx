@@ -105,10 +105,10 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
       )}
       {opening?.chapter.start ? (
         <Suspense fallback={null}>
-          <PlotScene lang={lang} heading={tj('journey.plot.chapter', { n: opening.n, city: g(place.city) })} lines={opening.chapter.start.map((x, i) => ({ id: plotLineId(opening.chapter.id, 'start', i), line: x }))} testId="plot-start" />
+          <PlotScene lang={lang} heading={tj('journey.plot.chapter', { n: opening.n, city: g(place.city) })} lines={opening.chapter.start.map((x, i) => ({ id: plotLineId(opening.chapter.id, 'start', i), line: x }))} stop={opening.chapter.stop} testId="plot-start" />
         </Suspense>
       ) : (
-        line && <GuideCard entry={entry} guide={guide} line={line} />
+        line && <GuideCard entry={entry} guide={guide} line={line} variety={place.variety} />
       )}
       <section className="j-here" aria-labelledby="j-here">
         <h2 className="j-label" id="j-here">
@@ -128,7 +128,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
       </section>
       {isOpen && entry.pack.food && (
         <Suspense fallback={null}>
-          <FoodStop entry={entry} placeId={place.id} gloss={(x) => g({ text: '', gloss: x.gloss })} />
+          <FoodStop entry={entry} placeId={place.id} variety={place.variety} gloss={(x) => g({ text: '', gloss: x.gloss })} />
         </Suspense>
       )}
       <div className="j-dock">

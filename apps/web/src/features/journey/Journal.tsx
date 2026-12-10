@@ -348,7 +348,7 @@ function JournalHome() {
             <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
           </div>
         )}
-        {guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} />}
+        {guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} variety={place?.variety} />}
         <Suspense fallback={null}>
           <CultureStrip />
         </Suspense>

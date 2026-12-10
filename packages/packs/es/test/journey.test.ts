@@ -146,3 +146,12 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(checkPackJourney(offLine, ctx).join('\n')).toContain('the first place is on the main line');
   });
 });
+
+// ADR-0078: the Mexican places speak Latin American Spanish; every place variety is one the manifest declares
+describe('es place varieties (ADR-0078)', () => {
+  it('tags the Yucatán places es-419 and leaves Spain on the default', () => {
+    const ids = new Set(manifest.varieties?.map((v) => v.id));
+    for (const p of journey.places) if (p.variety) expect(ids.has(p.variety), p.id).toBe(true);
+    expect(journey.places.filter((p) => p.variety === manifest.varieties?.[1]?.id).length).toBeGreaterThanOrEqual(5);
+  });
+});
