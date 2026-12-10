@@ -74,6 +74,7 @@ export function WordCard({ word, entry, grammarIds, onMore, onClose }: { word: O
       role="dialog"
       aria-label={t('wordCard.label')}
       data-testid="word-card"
+      lang={uiLang}
       tabIndex={-1}
       onKeyDown={(e) => {
         if (e.key === 'Escape') onClose();
@@ -92,7 +93,7 @@ export function WordCard({ word, entry, grammarIds, onMore, onClose }: { word: O
           <Icon name="close" size={18} />
         </button>
       </div>
-      <div role="tablist" className="word-card-tabs" aria-label={t('wordCard.label')}>
+      <div role="tablist" className="word-card-tabs" aria-label={t('wordCard.tabs')}>
         {(['word', 'grammar'] as const).map((x) => (
           <button
             key={x}
@@ -115,7 +116,7 @@ export function WordCard({ word, entry, grammarIds, onMore, onClose }: { word: O
           </button>
         ))}
       </div>
-      <div id="word-card-panel" role="tabpanel" aria-labelledby={tabId(tab)} className="stack word-card-panel" data-testid={`word-card-${tab}`}>
+      <div id="word-card-panel" role="tabpanel" tabIndex={0} aria-labelledby={tabId(tab)} className="stack word-card-panel" data-testid={`word-card-${tab}`}>
         {tab === 'word' ? (
           <>
             {meaning ? (

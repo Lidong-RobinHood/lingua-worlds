@@ -8,6 +8,7 @@ import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
+import { Icon } from '../../ui/components/Icon';
 import { usePack, useServices } from '../../state/services';
 import { GrammarDetail, WordDetail } from './Detail';
 import { LibraryIndex } from './LibraryIndex';
@@ -115,7 +116,7 @@ function ScriptLink({ lang }: { lang: string }) {
   return (
     <button type="button" className="card lib-corner-link" onClick={() => nav.go(`/script/${encodeURIComponent(lang)}`)} data-testid="lib-script-link">
       <span aria-hidden="true" className="lib-corner-link-icon">
-        あ
+        <Icon name="pen" size={22} />
       </span>
       <span className="lib-corner-link-text">
         <strong>{t('script.libraryLink')}</strong>

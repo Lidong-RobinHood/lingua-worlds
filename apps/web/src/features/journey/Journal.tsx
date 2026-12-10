@@ -113,11 +113,13 @@ function JournalHome() {
     };
   }, [s, profile, lang, journey, tick]);
 
+  // Fable check (ADR-0076): the ticket plans with today's place like the lesson does (its food card is the culture touch)
+  const todayId = journey ? todayPlace(openPlaces(journey.places, lvl.ready ? lvl.level : 0, book?.stamps ?? []), book?.stamps ?? [], s.clock.localDayKey(s.clock.now()))?.place.id : undefined;
   useEffect(() => {
     if (!profile || !lang || !entry || !langs.some((l) => l.lang === lang)) return;
     let live = true;
     // learner check S3: the ticket plans the lesson the way the lesson does, so its step count is the lesson's counter
-    void planSession({ s, entry, profile, langs, lang, minutes: prefs.minutes, context: prefs.context, soundOff: prefs.sound === 'off' }).then(async ({ plan: p }) => {
+    void planSession({ s, entry, profile, langs, lang, minutes: prefs.minutes, context: prefs.context, soundOff: prefs.sound === 'off', ...(todayId ? { place: todayId } : {}) }).then(async ({ plan: p }) => {
       const tk = ticketOf(p);
       // learner check round 6 (N6): no steps usually means today's new items are met and the reviews come later
       const cards = tk.steps ? [] : await (await s.repos.lang(lang)).listCards(profile.id);
@@ -128,7 +130,7 @@ function JournalHome() {
     return () => {
       live = false;
     };
-  }, [s, profile, langs, lang, entry, prefs.minutes, prefs.context, prefs.sound]);
+  }, [s, profile, langs, lang, entry, prefs.minutes, prefs.context, prefs.sound, todayId]);
 
   if (!profile || !lang || !entry) return null;
   const manifest = entry.pack.manifest;

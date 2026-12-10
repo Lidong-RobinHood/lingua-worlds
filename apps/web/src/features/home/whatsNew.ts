@@ -8,9 +8,13 @@ export interface Release {
 }
 export const RELEASES: readonly Release[] = [{ id: 'r20261210', lines: 5 }];
 
-/** The release to show: the newest one when the learner has seen an older one; none on a first install (nothing changed for them). */
-export function releaseToShow(seen: string | undefined, releases: readonly Release[] = RELEASES): Release | undefined {
+/**
+ * The release to show: the newest one when the learner has seen an older one, or — with no "seen" mark yet — when the
+ * profile was already used before (it has lessons from the old app; Fable check). None on a fresh install.
+ */
+export function releaseToShow(seen: string | undefined, usedBefore: boolean, releases: readonly Release[] = RELEASES): Release | undefined {
   const latest = releases[0];
-  if (!latest || seen === undefined || seen === latest.id) return undefined;
+  if (!latest || seen === latest.id) return undefined;
+  if (seen === undefined && !usedBefore) return undefined;
   return latest;
 }

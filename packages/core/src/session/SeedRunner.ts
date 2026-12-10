@@ -453,7 +453,7 @@ export class SeedRunner {
     const placed = gated ? contentForOpenPlaces({ floor: args.floor, themes: args.themes ?? [], places: args.places!, open: openPlaceIds(args.places!, readingPosition, await repo.listStamps(args.profileId)) }) : undefined;
     const floor0 = placed?.floor ?? args.floor;
     const pc = args.placeCulture;
-    const floor = pc ? { ...floor0, culture: [...floor0.culture.filter((c) => c.id !== pc.id), pc] } : floor0;
+    const floor = pc && floor0 ? { ...floor0, culture: [...floor0.culture.filter((c) => c.id !== pc.id), pc] } : floor0;
     const theme = themeOfDay(placed ? placed.themes : args.themes, today);
     if (budget && allocation?.shape === 'deep') {
       // §11: no pack ships deep input texts or output prompts yet, so the input block uses natural-speed clips

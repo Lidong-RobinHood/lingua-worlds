@@ -38,7 +38,7 @@ export function ScriptCourse({ lang, groupId }: { lang: string; groupId?: string
     if (!pack?.scriptCourse) return;
     let live = true;
     void pack.scriptCourse.load().then((c) => live && setCourse(c));
-    void (s.tts?.listVoices(tl) ?? Promise.resolve([])).then((v) => live && setVoice(v.length > 0));
+    void (s.tts?.listVoices(tl) ?? Promise.resolve([])).then((v) => live && setVoice(v.length > 0), () => undefined);
     if (profile) void s.repos.core.getSetting<ScriptProgress>(profile.id, scriptKey(lang)).then((p) => live && p && setProgress(p));
     return () => {
       live = false;
@@ -302,7 +302,11 @@ function GroupLesson(p: {
             </span>{' '}
             = <span translate="no">{q.target.sound}</span>
           </p>
-          {!answer.ok && <p className="small">{p.pick(q.target.mnemonic)}</p>}
+          {!answer.ok && (
+            <p className="small" lang={p.pickLang(q.target.mnemonic)}>
+              {p.pick(q.target.mnemonic)}
+            </p>
+          )}
           <button type="button" className="btn btn-primary" data-testid="script-continue" onClick={next} autoFocus>
             {t('common.continue')}
           </button>

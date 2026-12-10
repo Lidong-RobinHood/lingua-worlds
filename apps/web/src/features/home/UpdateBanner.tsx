@@ -1,6 +1,6 @@
 // Owner decision 10 Dec 2026 (ADR-0075): a calm banner on the start screen when a new version is ready ("A new version
 // is ready · Update"); it is never shown inside a lesson, and the app never reloads by itself (registerType 'prompt').
-// After an update, a short "What's new" card lists the changes once; a first install shows nothing.
+// After an update, a short "What's new" card lists the changes once; a fresh install shows nothing.
 import { useEffect, useState } from 'react';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -35,12 +35,12 @@ export function WhatsNew() {
   useEffect(() => {
     if (!profile) return;
     let live = true;
-    void s.repos.core.getSetting<string>(profile.id, SEEN).then((seen) => {
+    void Promise.all([s.repos.core.getSetting<string>(profile.id, SEEN), s.repos.core.listSessions(profile.id, 1)]).then(([seen, sessions]) => {
       if (!live) return;
-      const r = releaseToShow(seen ?? undefined);
+      const r = releaseToShow(seen ?? undefined, sessions.length > 0);
       setShow(r);
-      // a first install starts at the newest release, so the next update is the first "What's new"
-      if (seen == null && RELEASES[0]) void s.repos.core.putSetting({ profileId: profile.id, key: SEEN, value: RELEASES[0].id, updatedAt: s.clock.now().getTime() });
+      // a fresh profile starts at the newest release, so the next update is its first "What's new"
+      if (seen == null && !r && RELEASES[0]) void s.repos.core.putSetting({ profileId: profile.id, key: SEEN, value: RELEASES[0].id, updatedAt: s.clock.now().getTime() });
     });
     return () => {
       live = false;

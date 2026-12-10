@@ -29,8 +29,17 @@ for (const c of CASES) {
     await expect(page.getByTestId('reader-gloss')).toHaveCount(0);
     // all at once, each under its own sentence
     await page.getByRole('button', { name: 'Show translation', exact: true }).click();
-    expect(await page.getByTestId('reader-gloss').count()).toBe(await body.locator('.reader-sent').count());
+    const all = await body.locator('.reader-sent').count();
+    expect(await page.getByTestId('reader-gloss').count()).toBe(all);
+    // with all shown, the globe still hides (and re-shows) its own sentence
+    await first.getByTestId('reader-translate').click();
+    await expect(first.getByTestId('reader-gloss')).toHaveCount(0);
+    await expect(first.getByTestId('reader-translate')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByTestId('reader-gloss')).toHaveCount(all - 1);
+    await first.getByTestId('reader-translate').click();
+    await expect(page.getByTestId('reader-gloss')).toHaveCount(all);
     await page.getByRole('button', { name: 'Hide translation', exact: true }).click();
+    await expect(page.getByTestId('reader-gloss')).toHaveCount(0);
 
     // the word card opens under the tapped word's sentence
     const tapWord = `button.seg[data-word="${c.word}"]`;

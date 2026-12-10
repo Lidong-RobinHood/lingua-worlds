@@ -45,6 +45,7 @@ export const readerEn = {
   'reader.sentenceTranslation': "Translate this sentence",
   'reader.hideSentenceTranslation': "Hide this translation",
   'wordCard.label': "Word",
+  'wordCard.tabs': "Word or grammar",
   'wordCard.word': "Word",
   'wordCard.grammar': "Grammar",
   'wordCard.points': "Grammar in this text",

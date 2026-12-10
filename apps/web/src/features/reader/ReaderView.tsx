@@ -44,7 +44,7 @@ export interface ReaderViewProps {
 /** One reader text on its own screen (UI_SPEC §3.5); shared by the reader route and the Library corner (ADR-0058). */
 export function ReaderView({ entry, text, title, back, practice = true, paragraphs = false, before, after }: ReaderViewProps) {
   const s = useServices();
-  const { t } = useI18n();
+  const { t, lang: uiLang } = useI18n();
   const one = useMemo(() => [text], [text]);
   const cov = useCoverage(entry, one);
   const lookup = useWordLookup(entry, true);
@@ -141,21 +141,22 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
   const parts: JSX.Element[] = sentences
     ? sentences.flatMap((se, i) => {
         const gl = glossOf(se);
-        const open = !!gl && (showGloss || openGl.has(se.id));
+        // openGl holds the sentences toggled away from the global choice (Fable check: the globe works with "Show translation" on)
+        const open = !!gl && showGloss !== openGl.has(se.id);
         const mine = !!hit && hit.start >= se.start && hit.start < se.end;
         return [
           ...(paragraphs && i > 0 && text.text.slice(sentences[i - 1]!.end, se.start).includes('\n') ? [<div key={`sep${i}`} className="reader-para-gap" aria-hidden="true" />] : []),
           <div key={se.id} className="reader-sent">
             <span data-testid="reader-sentence" data-id={se.id} aria-current={playingId === se.id ? 'true' : undefined} className={playingId === se.id ? 'mark' : undefined}>
               {se.audio && s.clips.has(pack.manifest.lang, se.audio.clipHash) && (
-                <button type="button" className="linkbtn" aria-label={`${t('reader.listenSentence')}: ${show(se.text)}`} onClick={() => playSentence(se.audio!.clipHash)}>
+                <button type="button" lang={uiLang} className="linkbtn" aria-label={`${t('reader.listenSentence')}: ${show(se.text)}`} onClick={() => playSentence(se.audio!.clipHash)}>
                   ▶
                 </button>
               )}
               {mic && (
                 <button
                   type="button"
-                  className="linkbtn speak-mic"
+                  lang={uiLang} className="linkbtn speak-mic"
                   data-testid="reader-speak"
                   aria-label={`${t('reader.speakSentence')}: ${show(se.text)}`}
                   onClick={(e) => {
@@ -169,7 +170,7 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
               )}
               {partsIn(se.start, se.end, se.id)}
               {gl && (
-                <button type="button" className="linkbtn reader-tr" data-testid="reader-translate" aria-expanded={open} aria-label={`${t(open ? 'reader.hideSentenceTranslation' : 'reader.sentenceTranslation')}: ${show(se.text)}`} onClick={() => toggleGl(se.id)}>
+                <button type="button" lang={uiLang} className="linkbtn reader-tr" data-testid="reader-translate" aria-expanded={open} aria-label={`${t(open ? 'reader.hideSentenceTranslation' : 'reader.sentenceTranslation')}: ${show(se.text)}`} onClick={() => toggleGl(se.id)}>
                   <Icon name="globe" size={18} />
                 </button>
               )}

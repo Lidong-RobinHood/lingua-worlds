@@ -45,6 +45,7 @@ export const readerZh: Record<ReaderKey, string> = {
   'reader.sentenceTranslation': "翻译这句",
   'reader.hideSentenceTranslation': "隐藏这句译文",
   'wordCard.label': "词语",
+  'wordCard.tabs': "词语或语法",
   'wordCard.word': "词语",
   'wordCard.grammar': "语法",
   'wordCard.points': "本文中的语法",

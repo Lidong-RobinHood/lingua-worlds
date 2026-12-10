@@ -45,6 +45,7 @@ export const readerDe: Record<ReaderKey, string> = {
   'reader.sentenceTranslation': "Diesen Satz übersetzen",
   'reader.hideSentenceTranslation': "Diese Übersetzung ausblenden",
   'wordCard.label': "Wort",
+  'wordCard.tabs': "Wort oder Grammatik",
   'wordCard.word': "Wort",
   'wordCard.grammar': "Grammatik",
   'wordCard.points': "Grammatik in diesem Text",

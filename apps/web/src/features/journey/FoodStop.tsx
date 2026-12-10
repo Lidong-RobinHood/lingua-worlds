@@ -26,7 +26,7 @@ export default function FoodStop({ entry, placeId, gloss }: { entry: PackEntry; 
     // the same level estimate the trip uses (the displayed reading position)
     if (profile) void placeLevelOf(s, profile.id, pack.manifest.lang).then((l) => live && setLevel(l), () => undefined);
     void (pack.food?.load() ?? Promise.resolve([])).then((all) => live && setFood(all.find((f) => f.placeId === placeId))).catch(() => undefined);
-    void (s.tts?.listVoices(tl) ?? Promise.resolve([])).then((v) => live && setVoice(v.length > 0));
+    void (s.tts?.listVoices(tl) ?? Promise.resolve([])).then((v) => live && setVoice(v.length > 0), () => undefined);
     return () => {
       live = false;
     };
@@ -63,13 +63,13 @@ export default function FoodStop({ entry, placeId, gloss }: { entry: PackEntry; 
       <ul className="j-food-lines">
         {lines.map((l, k) => (
           <li key={k} data-band={l.band}>
-            <p className="j-line" lang={tl}>
+            <p className="j-line">
               {voice && (
                 <button type="button" className="linkbtn j-food-say" aria-label={`${tj('journey.food.say')}: ${show(l.text)}`} onClick={() => say(l)}>
                   <Icon name="play" size={16} />
                 </button>
               )}
-              {show(l.text)}
+              <span lang={tl}>{show(l.text)}</span>
               <button type="button" className="linkbtn j-food-tr" data-testid="food-translate" aria-expanded={open.has(k)} aria-label={`${tj(open.has(k) ? 'journey.food.hide' : 'journey.food.translate')}: ${show(l.text)}`} onClick={() => toggle(k)}>
                 <Icon name="globe" size={16} />
               </button>

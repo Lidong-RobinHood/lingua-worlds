@@ -56,7 +56,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
     if (!profile || !pl || !entry) return;
     let live = true;
     // learner check S3: planned the way the lesson plans it — the same step count as the lesson's "1 / n"
-    void planSession({ s, entry, profile, langs, lang, minutes, context, soundOff: query.sound === 'off', place: placeId }).then(({ plan: p }) => live && setPlan(ticketOf(p)));
+    void planSession({ s, entry, profile, langs, lang, minutes, context, soundOff: query.sound === 'off', ...(query.first !== '1' ? { place: placeId } : {}) }).then(({ plan: p }) => live && setPlan(ticketOf(p)));
     void s.journey.stamps(profile.id, lang).then((x) => live && setStamps(x.stamps));
     return () => {
       live = false;
