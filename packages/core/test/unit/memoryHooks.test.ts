@@ -96,14 +96,12 @@ describe('buildScreenPlan with a session theme (§9.7)', () => {
       for (const s of SLOTS) expect(p.floor.slots[s]).toBeDefined();
     }
   });
-  it('first session of the day: the theme scene leads and the opener still fills 10–20 s', () => {
+  it('first session of the day: the theme scene leads and is the only scene (ADR-0068)', () => {
     for (let seed = 1; seed <= 40; seed++) {
       const p = buildScreenPlan(input({ theme: theme(1), firstOfDay: true, reviews: [step('a', 'W')], rng: seededRng(seed) }));
       const open = p.items[0]!;
       if (open.kind !== 'opener') throw new Error('no opener');
-      expect(open.scenes[0]!.id).toBe('s2');
-      expect(open.seconds).toBeGreaterThanOrEqual(10);
-      expect(open.seconds).toBeLessThanOrEqual(20);
+      expect(open.scenes.map((x) => x.id)).toEqual(['s2']);
     }
   });
   it('a later opener stays ≤ 5 s: a theme scene that is too long is not forced in (theme reported as not applied to the scene)', () => {

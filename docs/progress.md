@@ -582,3 +582,6 @@ Each city brings its own scene, culture lines (geography, food, dialect, history
 
 ### Install limit grows with each language (10 Dec 2026)
 Every language ships a small list of its voice clips with the app (`clips/<lang>/index.json`, 85–140 KB each), and it grows as clips are added. The install limit is now 1,650 KB for the app plus 160 KB per bundled language (2,130 KB with three languages today: the app measures 1,795 KB), so a new language brings its own allowance (owner decision, UI_SPEC §10). How to try: `pnpm build && pnpm check:bundle` shows the row with the number of clip lists.
+
+### "Listen to a scene" shows one scene, with numbered steps (10 Dec 2026)
+The first lesson of the day used to add a second, unrelated scene under the place's scene to fill 10–20 seconds (for example a Seville line in a Valencia lesson). Now the opener always plays one scene: the place's theme scene, else the scene closest to 10–20 s (ADR-0068, engine parameters version 12). The listening screens ("Listen to a scene", "Real speed") show numbered steps instead of one help line: 1 listen (the turtle plays it slowly), 2 read along and tap words, 3 optionally say a line aloud; the current step is highlighted. How to try: start the first lesson of the day; the scene screen shows one text and the three steps.

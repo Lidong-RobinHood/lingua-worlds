@@ -41,7 +41,7 @@ function CultureNote({ note, gloss, support }: { note: string; gloss: Record<str
   );
 }
 
-export function Listenable({ pack, entry, clips, items, textFirst, support, after }: { pack: LanguagePack; /** with it, the shown lines are tap-for-meaning */ entry?: PackEntry; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[]; /** shown with the text, never before the voice */ after?: ReactNode }) {
+export function Listenable({ pack, entry, clips, items, textFirst, support, after, steps }: { /** ADR-0068: numbered steps above the player ("say": the Say it card is offered) */ steps?: { say: boolean }; pack: LanguagePack; /** with it, the shown lines are tap-for-meaning */ entry?: PackEntry; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[]; /** shown with the text, never before the voice */ after?: ReactNode }) {
   const { t } = useI18n();
   const lang = pack.manifest.lang;
   const playable = items.filter((x) => x.audio && clips.has(lang, x.audio.clipHash));
@@ -60,6 +60,13 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
   }
   return (
     <div className="stack">
+      {steps && (
+        <ol className="floor-steps" data-testid="floor-steps">
+          {playable.length > 0 && <li aria-current={shown ? undefined : 'step'}>{t('floor.step.listen')}</li>}
+          <li aria-current={shown || playable.length === 0 ? 'step' : undefined}>{t('floor.step.read')}</li>
+          {steps.say && <li>{t('floor.step.say')}</li>}
+        </ol>
+      )}
       {playable.length > 0 && <ListenButtons clips={clips} lang={lang} testId="floor-listen" onPlay={(rate) => void playAll(rate)} />}
       {shown ? (
         items.map((x, k) => (
@@ -103,8 +110,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
     return (
       <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>
         <span className="badge">{t('floor.scene')}</span>
-        <p className="task-help">{t('floor.sceneHelp')}</p>
-        <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} after={extra || sayIt ? <>{extra}{sayIt}</> : undefined} />
+        <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={extra || sayIt ? <>{extra}{sayIt}</> : undefined} />
         {cont}
       </div>
     );
@@ -113,7 +119,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
       <div className="stack" data-testid="floor-natural">
         <span className="badge">{t('floor.natural')}</span>
         <p className="task-help">{t('floor.naturalHelp')}</p>
-        <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} after={sayIt} />
+        <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={sayIt} />
         {cont}
       </div>
     );

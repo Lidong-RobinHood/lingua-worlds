@@ -136,17 +136,15 @@ function opener(all: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: 
   }
   const sec = (s: FloorScene) => s.audio!.durMs / 1000;
   if (firstOfDay) {
-    const [lo, hi] = OPENER_SEC.firstOfDay;
-    const picked: FloorScene[] = [];
-    let total = 0;
-    const first = lead(withAudio);
-    for (const s of first ? [first, ...shuffle(withAudio.filter((x) => x !== first), rng)] : shuffle(withAudio, rng)) {
-      if (total >= lo) break;
-      if (picked.length && total + sec(s) > hi) continue;
-      picked.push(s);
-      total += sec(s);
-    }
-    return { kind: 'opener', id: 'opener', scenes: picked, textFirst, seconds: Math.round(total) };
+    // ADR-0068 (owner 10 Dec 2026): one scene — never a second, unrelated scene to fill the time. The theme scene leads;
+    // else the scene closest to the 10–20 s window: the longest within it or below it, else the shortest above it.
+    const [, hi] = OPENER_SEC.firstOfDay;
+    const fit = shuffle(withAudio, rng).sort((a, b) => {
+      const over = (s: FloorScene) => (sec(s) > hi ? 1 : 0);
+      return over(a) - over(b) || (over(a) ? sec(a) - sec(b) : sec(b) - sec(a));
+    });
+    const s = lead(withAudio) ?? fit[0]!;
+    return { kind: 'opener', id: 'opener', scenes: [s], textFirst, seconds: Math.round(sec(s)) };
   }
   const short = withAudio.filter((s) => sec(s) <= OPENER_SEC.later[1]);
   const s = lead(short) ?? (short.length ? shuffle(short, rng)[0]! : [...withAudio].sort((a, b) => sec(a) - sec(b))[0]!);

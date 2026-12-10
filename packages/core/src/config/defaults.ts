@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 11;
+export const ENGINE_PARAMS_VERSION = 12;
 
 export const DAY_START_HOUR = 4;
 
@@ -122,6 +122,7 @@ export const HINT_FADE_REVIEWS = 2;
 export const MEMORY_HOOKS_SHOWN = 2;
 
 // ---- session builder and immersion floor (ALGORITHMS §9)
+// firstOfDay: one scene closest to this window (ADR-0068, version 12), never a second scene to fill it
 export const OPENER_SEC = { firstOfDay: [10, 20], later: [0, 5] } as const;
 export const NATURAL_MOMENT_MIN = { audioSec: { 2: 8, 5: 15, long: 45 }, textTokens: { 2: 25, 5: 50, long: 150 } } as const;
 /** Planning estimates for floor items (§9.5 filler durations) and the §26.1 first-encounter steps. */

@@ -66,8 +66,19 @@ describe('buildScreenPlan (§9.3–§9.5)', () => {
     expect(o.kind === 'opener' && o.seconds).toBeLessThanOrEqual(5);
     const first = buildScreenPlan(input({ firstOfDay: true, reviews: [step('a', 'W')] }));
     const f = first.items[0]!;
-    expect(f.kind === 'opener' && f.seconds).toBeGreaterThanOrEqual(10);
     expect(f.kind === 'opener' && f.seconds).toBeLessThanOrEqual(20);
+  });
+  // ADR-0068 (owner 10 Dec 2026): one scene per opener — never a second, unrelated scene to fill the time
+  it('first opener of the day: exactly one scene, the one closest to 10–20 s (longest within 20 s)', () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const p = buildScreenPlan(input({ firstOfDay: true, reviews: [step('a', 'W')], rng: seededRng(seed) }));
+      const o = p.items[0]!;
+      expect(o.kind === 'opener' && o.scenes.map((x) => x.id)).toEqual(['s2']);
+      expect(o.kind === 'opener' && o.seconds).toBe(7);
+    }
+    const long = { ...floor(), scenes: [...floor().scenes, { id: 's3', text: 'Three.', gloss: {}, audio: { clipHash: 'a3', durMs: 12000 } }, { id: 's4', text: 'Four.', gloss: {}, audio: { clipHash: 'a4', durMs: 30000 } }] };
+    const p = buildScreenPlan(input({ firstOfDay: true, floor: long, reviews: [step('a', 'W')] }));
+    expect(p.items[0]!.kind === 'opener' && (p.items[0] as { scenes: { id: string }[] }).scenes.map((x) => x.id)).toEqual(['s3']);
   });
   it('natural-speed moment meets the minimum (8 s / 15 s / 45 s) from eligible items (coverageAt ≤ position)', () => {
     for (const [minutes, min] of [[2, 8], [5, 15], [15, 45]] as const) {

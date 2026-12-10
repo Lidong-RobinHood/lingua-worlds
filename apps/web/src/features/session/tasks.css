@@ -15,3 +15,10 @@
   .keys-tip[data-keys='1'] { display: block; }
 }
 .unreviewed-note { font-size: var(--t-xs); }
+
+/* ADR-0068: numbered steps on the listening screens; the current step is marked */
+.floor-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: var(--s-2); font-size: var(--t-sm); }
+.floor-steps li { counter-increment: step; display: flex; gap: var(--s-2); align-items: baseline; color: var(--c-text-muted); }
+.floor-steps li::before { content: counter(step); flex: none; display: inline-grid; place-items: center; inline-size: 1.6em; block-size: 1.6em; border-radius: 50%; border: 1.5px solid currentColor; font-weight: 700; font-size: 0.85em; }
+.floor-steps li[aria-current='step'] { color: inherit; font-weight: 600; }
+.floor-steps li[aria-current='step']::before { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
