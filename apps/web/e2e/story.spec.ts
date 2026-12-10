@@ -6,7 +6,7 @@
 // Screenshots: SHOTS=1 E2E_PORT=4190 pnpm exec playwright test story --project=chromium
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, onboard, pickMinutes, runSession, skipTour, trackForeignRequests } from './helpers';
+import { closeStamp, onboard, pickMinutes, runSession, skipTour, trackForeignRequests, dump } from './helpers';
 
 const SHOTS = !!process.env.SHOTS;
 const shot = async (page: Page, name: string) => {
@@ -126,6 +126,8 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   await bothModes(page, 'es-story-trip');
   await page.getByTestId('tour-next').click();
   await expect(page.getByTestId('tour')).toHaveCount(0);
+  // the finished tour is written in the background: reload only once it is stored (a reload mid-write was the flake)
+  await expect.poll(async () => ((await dump(page, 'lingua-worlds:core', 'settings')) as { key: string; value?: { step?: number } }[]).find((x) => x.key === 'journeyTour')?.value?.step).toBe(5);
   await page.reload();
   await page.getByTestId('trip-chapter').waitFor();
   await expect(page.getByTestId('tour')).toHaveCount(0);

@@ -104,6 +104,8 @@ export const journeyEn = {
   'journey.plot.next.visit': 'Next: visit {n} of {need} here, any day you like.',
   'journey.plot.next.wait': 'Next: chapter {n} is still being written. Visit {city} any time meanwhile.',
   'journey.plot.next.go': 'Go to {city}',
+  'journey.next.title': 'Next time',
+  'journey.next.place': 'Next time: {city}. A new scene and new people wait there.',
   'journey.plot.state.done': 'Closed',
   'journey.plot.state.current': 'You are here',
   'journey.plot.state.open': 'Open — go any time',

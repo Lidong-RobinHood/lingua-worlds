@@ -10,6 +10,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
+import { CountUp } from '../../ui/components/CountUp';
 import { focusOnMount } from '../../ui/components/focusOnMount';
 import { Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
@@ -19,6 +20,7 @@ import { dateLabel, useJourney } from './context';
 import { VoiceNote } from './VoiceNote';
 import { lineLabelKey } from './lineLabel';
 import { RealLifeCard } from './RealLifeCard';
+import { NextTeaserFor } from './NextTeaser';
 import { plotLineId } from './plotText';
 import { useTour } from './useTour';
 
@@ -73,6 +75,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
 
   return (
     <main className="screen j-moment" data-testid="stamp-moment" data-place={placeId}>
+      <span className="j-burst" aria-hidden="true" />
       <h1>{tj(visit && !visit.firstVisit ? 'journey.stamp.again' : 'journey.stamp.title', { city })}</h1>
       <section className="j-card">
         <div className="j-card-top">
@@ -125,15 +128,15 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
       )}
       <ul className="j-facts" aria-hidden="true">
         <li>
-          <b>{minutes < 1 ? '<1' : minutes}</b>
+          {minutes < 1 ? <b>&lt;1</b> : <CountUp value={minutes} />}
           {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
         </li>
         <li>
-          <b>{retrievals}</b>
+          <CountUp value={retrievals} />
           {t('finish.reviews')}
         </li>
         <li>
-          <b>{fresh}</b>
+          <CountUp value={fresh} />
           {t('finish.new')}
         </li>
       </ul>
@@ -143,6 +146,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
           <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
         </div>
       )}
+      {visit && <NextTeaserFor lang={lang} refresh={visit.stamp.id} />}
       <p className="j-quiet" data-testid="stamp-note">
         {tj('journey.stamp.note')}
       </p>

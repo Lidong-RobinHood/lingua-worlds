@@ -104,6 +104,8 @@ export const journeyZh: Record<JourneyKey, string> = {
   'journey.plot.next.visit': '下一步：在这里第 {n} 次拜访（共 {need} 次），哪天都可以。',
   'journey.plot.next.wait': '下一步：第 {n} 章还在写。在此期间，随时可以去{city}。',
   'journey.plot.next.go': '去{city}',
+  'journey.next.title': '下一次',
+  'journey.next.place': '下一次：{city}。那里有新的场景和新的人在等你。',
   'journey.plot.state.done': '已完成',
   'journey.plot.state.current': '你在这里',
   'journey.plot.state.open': '开放——随时可去',

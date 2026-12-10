@@ -104,6 +104,8 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.plot.next.visit': 'Als Nächstes: Besuch {n} von {need} hier, an einem Tag deiner Wahl.',
   'journey.plot.next.wait': 'Als Nächstes: Kapitel {n} wird noch geschrieben. Besuch {city} bis dahin, wann du willst.',
   'journey.plot.next.go': 'Nach {city}',
+  'journey.next.title': 'Beim nächsten Mal',
+  'journey.next.place': 'Beim nächsten Mal: {city}. Dort warten eine neue Szene und neue Leute.',
   'journey.plot.state.done': 'Abgeschlossen',
   'journey.plot.state.current': 'Du bist hier',
   'journey.plot.state.open': 'Offen – jederzeit',

@@ -9,9 +9,11 @@ import { useI18n } from '../../state/i18n';
 import { useDailyGoal } from '../../state/goal';
 import { useServices } from '../../state/services';
 import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
+import { CountUp } from '../../ui/components/CountUp';
 import { focusOnMount } from '../../ui/components/focusOnMount';
 import { SceneArt } from '../../ui/components/journey/Scene';
 import { useJourney } from '../journey/context';
+import { NextTeaserFor } from '../journey/NextTeaser';
 
 export interface FinishPlace {
   scene: PackScene;
@@ -22,7 +24,7 @@ export interface FinishPlace {
   city: string;
 }
 
-export function SessionFinish({ sessionId, startedAt, recalled, fresh, pieces = 0, onMore, onDone, firstFor, place }: { sessionId: string; /** ms; the minutes shown here are the ones stored with the session, so this ring and the Journal's agree */ startedAt: number; /** checked-correct typed recalls only (misses never count) */ recalled: number; fresh: number; pieces?: number; onMore(): void; onDone(): void; firstFor?: string; /** where the lesson happened (the first lesson: today's place) */ place?: FinishPlace }) {
+export function SessionFinish({ lang, sessionId, startedAt, recalled, fresh, pieces = 0, onMore, onDone, firstFor, place }: { /** the lesson's language (the next-time teaser) */ lang?: string; sessionId: string; /** ms; the minutes shown here are the ones stored with the session, so this ring and the Journal's agree */ startedAt: number; /** checked-correct typed recalls only (misses never count) */ recalled: number; fresh: number; pieces?: number; onMore(): void; onDone(): void; firstFor?: string; /** where the lesson happened (the first lesson: today's place) */ place?: FinishPlace }) {
   const s = useServices();
   const { t } = useI18n();
   const { tj } = useJourney();
@@ -36,6 +38,7 @@ export function SessionFinish({ sessionId, startedAt, recalled, fresh, pieces = 
   const title = firstFor && place ? tj('journey.first.title', { city: place.city }) : t('session.endTitle');
   return (
     <main className="screen j-moment" data-testid="session-finish">
+      <span className="j-burst" aria-hidden="true" />
       <h1>{title || t('session.endTitle')}</h1>
       <section className="j-card">
         {place && (
@@ -65,15 +68,15 @@ export function SessionFinish({ sessionId, startedAt, recalled, fresh, pieces = 
       )}
       <ul className="j-facts" aria-hidden="true">
         <li>
-          <b>{minutes < 1 ? '<1' : minutes}</b>
+          {minutes < 1 ? <b>&lt;1</b> : <CountUp value={minutes} />}
           {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
         </li>
         <li>
-          <b>{recalled}</b>
+          <CountUp value={recalled} />
           {t('finish.reviews')}
         </li>
         <li>
-          <b>{fresh}</b>
+          <CountUp value={fresh} />
           {t('finish.new')}
         </li>
       </ul>
@@ -83,6 +86,7 @@ export function SessionFinish({ sessionId, startedAt, recalled, fresh, pieces = 
           <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
         </div>
       )}
+      {lang && <NextTeaserFor lang={lang} />}
       <div className="j-dock">
         <button type="button" className="j-cta" data-testid="finish-done" ref={focusOnMount} onClick={onDone}>
           {t('common.done')}

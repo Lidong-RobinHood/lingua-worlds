@@ -439,6 +439,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const onDone = () => nav.go(query.first === '1' ? '/onboarding/goal' : '/', { replace: true });
     const classic = (
       <SessionFinish
+        lang={lang}
         sessionId={sessionId.current}
         startedAt={startedAt.current}
         recalled={stats.recalled}

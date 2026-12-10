@@ -234,3 +234,31 @@
 .j-tour-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); }
 .j-tour-next { min-height: 44px; }
 .j-tour .linkbtn { min-height: 44px; }
+
+/* Owner decision 10 Dec 2026: the end of a lesson celebrates briefly (≈ 2 s) — the facts pop in one after another and
+   their numbers count up, a small burst goes off above the heading, the daily ring fills, then the next-time teaser
+   slides up. Movement only on text (no fade: full contrast at every frame); all of it off with reduced motion. */
+@property --lw-n { syntax: '<integer>'; initial-value: 0; inherits: false; }
+.lw-count { --lw-n: var(--n); counter-reset: lwn var(--lw-n); animation: lw-count var(--d-reward) cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+.lw-count > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lw-count::after { content: counter(lwn); }
+@keyframes lw-count { from { --lw-n: 0; } }
+.j-facts li { animation: lw-pop var(--d-slow) var(--ease-spring) backwards; }
+.j-facts li:nth-child(2) { animation-delay: 0.12s; }
+.j-facts li:nth-child(3) { animation-delay: 0.24s; }
+.j-moment { position: relative; }
+.j-burst { position: absolute; left: 50%; top: calc(var(--s-5) + 1.2rem); width: 0; height: 0; pointer-events: none; }
+.j-burst::before, .j-burst::after { content: ''; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; animation: lw-burst 0.9s var(--ease-world, ease-out) 0.15s both; }
+.j-burst::before { background: var(--c-ornament); box-shadow: 0 -46px 0 var(--c-ornament), 40px -23px 0 var(--c-ornament-2), 40px 23px 0 var(--c-primary), 0 46px 0 var(--c-ornament-2), -40px 23px 0 var(--c-ornament), -40px -23px 0 var(--c-primary); }
+.j-burst::after { background: transparent; box-shadow: 20px -40px 0 var(--c-primary), 44px 0 0 var(--c-ornament), 20px 40px 0 var(--c-ornament-2), -20px 40px 0 var(--c-primary), -44px 0 0 var(--c-ornament-2), -20px -40px 0 var(--c-ornament); animation-delay: 0.3s; }
+@keyframes lw-burst { 0% { transform: scale(0.2); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+.j-next { display: grid; grid-template-columns: 88px 1fr; gap: var(--s-3); align-items: center; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); padding: var(--s-2); animation: lw-next-in var(--d-slow) var(--ease-spring) 0.9s backwards; }
+.j-next-pic { margin: 0; aspect-ratio: 1; border-radius: var(--r-sm, 8px); overflow: hidden; }
+.j-next-pic svg, .j-next-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.j-next-text { display: grid; gap: var(--s-1); min-width: 0; }
+.j-next-text .j-label, .j-next-text p { margin: 0; }
+.j-next-goal { font-weight: 600; }
+@keyframes lw-next-in { from { transform: translateY(18px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .lw-count, .j-facts li, .j-next { animation: none; } .j-burst { display: none; } }
+:root[data-motion='reduced'] :is(.lw-count, .j-facts li, .j-next) { animation: none; }
+:root[data-motion='reduced'] .j-burst { display: none; }
