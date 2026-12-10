@@ -21,6 +21,19 @@ const input = (over: Partial<ScreenPlanInput>): ScreenPlanInput => ({ minutes: 2
 const kinds = (p: ReturnType<typeof buildScreenPlan>) => p.items.map((i) => i.kind);
 
 describe('buildScreenPlan (§9.3–§9.5)', () => {
+  it('ADR-0076: the food card of a place is the culture touch when it is in the floor, before the theme of the day', () => {
+    const f = floor();
+    const withFood = { ...f, culture: [...f.culture, { id: 'p.food', kind: 'capsule', text: 'Paella.', gloss: { en: 'Paella.' } }] };
+    const theme = { id: 't', title: { text: 'T', gloss: {} }, sceneId: 's1', cultureId: 'c1', line: {} } as never;
+    const p = buildScreenPlan(input({ floor: withFood, cultureFirst: 'p.food', theme }));
+    const cul = p.items.find((x) => x.kind === 'culture');
+    expect(cul && cul.kind === 'culture' && cul.item.id).toBe('p.food');
+    expect(p.floor.slots.culture).toBe('culture');
+    // an id the floor does not have changes nothing
+    const q = buildScreenPlan(input({ cultureFirst: 'nope' }));
+    const c2 = q.items.find((x) => x.kind === 'culture');
+    expect(c2 && c2.kind === 'culture' && c2.item.id).toBe('c1');
+  });
   it('2-min plan satisfies all 5 slots; first item is TL audio (opener)', () => {
     const p = buildScreenPlan(input({ reviews: ['a', 'b', 'c', 'd', 'e', 'f'].map((x) => step(x, 'W')) }));
     expect(p.items[0]!.kind).toBe('opener');

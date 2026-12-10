@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 14;
+export const ENGINE_PARAMS_VERSION = 15;
 
 export const DAY_START_HOUR = 4;
 
@@ -449,3 +449,5 @@ export const TYPO = { minLen: 4, maxEdits: 1 } as const;
 
 /** ADR-0072 (version 14): one listening exercise per screen lesson of ≥ minMinutes with sound on; planned at estSec. */
 export const LISTEN = { minMinutes: 5, estSec: 25 } as const;
+/** ADR-0076 food stop (ENGINE_PARAMS_VERSION 15): the place's food lines shown from these reading positions (beginner always). */
+export const FOOD_BAND = { intermediateFrom: 35, advancedFrom: 62 } as const;

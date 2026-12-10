@@ -26,6 +26,7 @@ import { useTour } from './useTour';
 // ADR-0062: the chapter's opening scene and the first-day tour, each its own chunk
 const PlotScene = lazy(() => import('./PlotScene'));
 const TourCard = lazy(() => import('./TourCard'));
+const FoodStop = lazy(() => import('./FoodStop'));
 
 const SKILLS = ['listen', 'speak', 'read', 'write'] as const;
 
@@ -55,12 +56,12 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
     if (!profile || !pl || !entry) return;
     let live = true;
     // learner check S3: planned the way the lesson plans it — the same step count as the lesson's "1 / n"
-    void planSession({ s, entry, profile, langs, lang, minutes, context, soundOff: query.sound === 'off' }).then(({ plan: p }) => live && setPlan(ticketOf(p)));
+    void planSession({ s, entry, profile, langs, lang, minutes, context, soundOff: query.sound === 'off', place: placeId }).then(({ plan: p }) => live && setPlan(ticketOf(p)));
     void s.journey.stamps(profile.id, lang).then((x) => live && setStamps(x.stamps));
     return () => {
       live = false;
     };
-  }, [s, profile, pl, entry, langs, lang, minutes, context, query.sound]);
+  }, [s, profile, pl, entry, langs, lang, minutes, context, query.sound, placeId]);
 
   if (!settled || !place || !journey || !profile || !entry || !stamps || !lvl.ready) return <Skeleton label={t('common.loading')} />;
   const tl = entry.pack.manifest.bcp47;
@@ -125,6 +126,11 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
           </p>
         )}
       </section>
+      {isOpen && entry.pack.food && (
+        <Suspense fallback={null}>
+          <FoodStop entry={entry} placeId={place.id} gloss={(x) => g({ text: '', gloss: x.gloss })} />
+        </Suspense>
+      )}
       <div className="j-dock">
         {isOpen ? (
           <button type="button" className="j-cta" data-testid="place-go" ref={focusOnMount} onClick={start} disabled={plan?.steps === 0}>

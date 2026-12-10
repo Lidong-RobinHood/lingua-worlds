@@ -51,7 +51,7 @@ import {
   type SessionStep,
 } from './SeedSession';
 export type { SessionStep } from './SeedSession';
-import { buildScreenPlan, type FloorContent, type PlanItem, type SessionPlan } from './SessionBuilder';
+import { buildScreenPlan, type FloorContent, type FloorCulture, type PlanItem, type SessionPlan } from './SessionBuilder';
 import { listenCard, listenEvent, openerQuestion, pickListening, withListening, type ListenContext, type ListenTask, type PackListen } from './Listening';
 import { themeOfDay, type SessionTheme } from '../memory/MemoryHooks';
 import { planAllocation, weekFractionOf, type Allocation } from './Allocator';
@@ -347,7 +347,7 @@ export class SeedRunner {
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
   /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; /** the pack's trip places (level + visits, ADR-0062 §5): a place's own scenes and culture wait until it opens */ places?: readonly { id: string; themeIds: readonly string[]; opensAt?: number }[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart }; /** ADR-0072: the pack's listening exercises, in the app language */ listen?: { content: PackListen; lang: string; tlLang: string; /** the first lesson: options only */ tapsOnly?: boolean } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; /** the pack's trip places (level + visits, ADR-0062 §5): a place's own scenes and culture wait until it opens */ places?: readonly { id: string; themeIds: readonly string[]; opensAt?: number }[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart }; /** ADR-0076: the culture card of the place this lesson visits (its food stop); it is the culture touch */ placeCulture?: FloorCulture; /** ADR-0072: the pack's listening exercises, in the app language */ listen?: { content: PackListen; lang: string; tlLang: string; /** the first lesson: options only */ tapsOnly?: boolean } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -451,7 +451,9 @@ export class SeedRunner {
     // (by the same reading position) wait; the floor stays fillable (contentForOpenPlaces falls back per section)
     const gated = !!args.places && args.places.some((p, k) => k > 0 && opensAtOf(p) > 0);
     const placed = gated ? contentForOpenPlaces({ floor: args.floor, themes: args.themes ?? [], places: args.places!, open: openPlaceIds(args.places!, readingPosition, await repo.listStamps(args.profileId)) }) : undefined;
-    const floor = placed?.floor ?? args.floor;
+    const floor0 = placed?.floor ?? args.floor;
+    const pc = args.placeCulture;
+    const floor = pc ? { ...floor0, culture: [...floor0.culture.filter((c) => c.id !== pc.id), pc] } : floor0;
     const theme = themeOfDay(placed ? placed.themes : args.themes, today);
     if (budget && allocation?.shape === 'deep') {
       // §11: no pack ships deep input texts or output prompts yet, so the input block uses natural-speed clips
@@ -482,6 +484,7 @@ export class SeedRunner {
       firstOfDay,
       readingPosition,
       ...(theme ? { theme } : {}),
+      ...(pc ? { cultureFirst: pc.id } : {}),
       ...(args.resumed ? { resumed: args.resumed } : {}),
       rng: this.rng.fork('screen'),
     });

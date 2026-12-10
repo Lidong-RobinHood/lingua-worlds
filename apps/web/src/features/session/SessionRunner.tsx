@@ -154,7 +154,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       const left = query.resume === '1' ? resumeFor(await s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY), lang, s.clock.localDayKey(s.clock.now())) : undefined;
       // learner check S3: planned exactly as the ticket plans it (floor, manifest, §9.7 theme of the day, sound); pieces
       // from the pack's splitter or its build-time tokens (ADR-0059)
-      const { plan: p, list, themed } = await planSession({ s, entry, profile, langs, lang, minutes, context: query.context ?? 'home', soundOff, withPieces: true, ...(query.first === '1' ? { tapsOnly: true } : {}), ...(left ? { resumed: { sceneIds: left.scenes ?? [] } } : {}), ...(query.level ? { focus: { level: query.level, ...(query.part === 'words' || query.part === 'grammar' ? { part: query.part } : {}) } } : {}) });
+      const { plan: p, list, themed } = await planSession({ s, entry, profile, langs, lang, minutes, context: query.context ?? 'home', soundOff, withPieces: true, ...(query.first === '1' ? { tapsOnly: true } : {}), ...(query.place && query.first !== '1' ? { place: query.place } : {}), ...(left ? { resumed: { sceneIds: left.scenes ?? [] } } : {}), ...(query.level ? { focus: { level: query.level, ...(query.part === 'words' || query.part === 'grammar' ? { part: query.part } : {}) } } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
       setFloorReport(p.deep?.floor ?? p.screen?.floor);

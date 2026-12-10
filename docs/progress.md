@@ -626,3 +626,9 @@ When a new version has been deployed, the start screen now shows a calm banner "
 (never inside a lesson). After updating, a short "What's new" card lists the changes once. An open app checks for a new
 version every hour. To add the lines for a deploy: `apps/web/src/features/home/whatsNew.ts` plus `whatsNew.<id>.<n>` strings.
 
+### 10 Dec 2026 — food stops on the trip (ADR-0076)
+Every city on the trip now has a food stop: Osaka takoyaki, Kyoto yatsuhashi, Marseille bouillabaisse, Valencia paella,
+Mérida marquesitas and more (27 cities in ES, FR and JA). The place screen shows the dish, a few short lines at your level
+(tap the globe for the translation, ▶ to hear it when the device has a voice) and four words for the table. A lesson at
+that place uses the dish as its culture card. Try it: Journal → today's place.
+

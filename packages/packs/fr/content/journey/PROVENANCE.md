@@ -85,3 +85,8 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   Mont Faron cable car stopping in strong wind, the Cours Saleya flower market's Monday closure, Nice's pebble
   beaches and tram, the Tanneron mimosa, bilingual street signs in Old Nice. All wording is AI-drafted and needs a
   native-speaker check (`review: "unreviewed"`).
+
+## Food stops (`food.json`, ADR-0076)
+Source: `tools/content-pipeline/generated/fr/food.json`, built with `pnpm content:food fr`. One local dish per place of the
+trip (lines by level, four words, a culture card). **Own content, AI-drafted, unreviewed** (PRIVACY_AND_LICENSES §5.3;
+CC BY 4.0). Facts are general knowledge; no brand, restaurant, price or health claim. No third-party file is committed.

@@ -76,6 +76,8 @@ export interface ScreenPlanInput {
   readingPosition: number;
   /** §9.7 theme of the day (ADR-0053): preferred scene and culture touch; never loosens a floor rule. */
   theme?: SessionTheme;
+  /** ADR-0076: id of a floor culture item to use as the culture touch first (the food card of the place visited). */
+  cultureFirst?: string;
   /**
    * This plan continues a lesson that was left earlier the same day ("Continue where you left off"). The floor is
    * unchanged — the plan still opens with a TL scene, voice first — but the opener takes the short later-in-the-day
@@ -196,8 +198,9 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   if (!i.floor.culture.length) throw new FloorViolation(['culture']);
   const open = opener(i.floor, i.soundOff, i.firstOfDay && !i.resumed, i.rng, i.theme?.sceneId, i.resumed?.sceneIds);
   const nat = naturalMoment(i.floor, i.minutes, i.soundOff, i.readingPosition, i.rng);
+  const firstCulture = i.cultureFirst ? i.floor.culture.find((c) => c.id === i.cultureFirst) : undefined;
   const themeCulture = i.theme ? i.floor.culture.find((c) => c.id === i.theme!.cultureId) : undefined;
-  const cultureItem = themeCulture ?? shuffle(i.floor.culture, i.rng)[0]!;
+  const cultureItem = firstCulture ?? themeCulture ?? shuffle(i.floor.culture, i.rng)[0]!;
   const cul: PlanItem = { kind: 'culture', id: 'culture', item: cultureItem, seconds: cultureItem.audio ? Math.round(cultureItem.audio.durMs / 1000) + 5 : FLOOR_EST_SEC.culture };
   const target = i.minutes * 60;
   const budget = target * 1.1 - open.seconds - nat.seconds - cul.seconds;
@@ -255,6 +258,6 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   };
   const missing = (['voiceFirst', 'scene', 'natural', 'culture', 'output'] as FloorSlot[]).filter((s) => !floor.slots[s]);
   if (missing.length || items[0]!.kind !== 'opener') throw new FloorViolation(missing);
-  const themed = i.theme ? { theme: { id: i.theme.id, scene: open.kind === 'opener' && open.scenes[0]?.id === i.theme.sceneId, culture: !!themeCulture } } : {};
+  const themed = i.theme ? { theme: { id: i.theme.id, scene: open.kind === 'opener' && open.scenes[0]?.id === i.theme.sceneId, culture: !!themeCulture && cultureItem === themeCulture } } : {};
   return { minutes: i.minutes, items, floor, ...themed };
 }

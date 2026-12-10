@@ -109,3 +109,8 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   https://everythingplayadelcarmen.com/everything-about-the-valladolid-tren-maya-station-and-connections); Chichén
   Itzá station is near Pisté, a few km from the site; climbing the pyramid is no longer allowed. This supersedes the
   "Sevilla stays coming / Tren Maya stays coming" sentences of the entry above.
+
+## Food stops (`food.json`, ADR-0076)
+Source: `tools/content-pipeline/generated/es/food.json`, built with `pnpm content:food es`. One local dish per place of the
+trip (lines by level, four words, a culture card). **Own content, AI-drafted, unreviewed** (PRIVACY_AND_LICENSES §5.3;
+CC BY 4.0). Facts are general knowledge; no brand, restaurant, price or health claim. No third-party file is committed.

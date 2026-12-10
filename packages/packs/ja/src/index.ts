@@ -1,5 +1,5 @@
 import { makeChecker } from '@lw/core';
-import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney, PackJourneyPlot } from '@lw/core';
+import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney, PackJourneyPlot, PlaceFood } from '@lw/core';
 import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackScript, PackThemes, PreToken, PackCorner, PackQuiz, PackListen } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
@@ -23,6 +23,7 @@ export const pack: LanguagePack = {
   journey: { load: async () => (await import('../content/journey/journey.json')).default as PackJourney },
   // ADR-0062 the story red thread: the guide's letter, one chapter per stop of the trip (LANGUAGE_PACK_SPEC §3.17d), on demand
   plot: { load: async () => (await import('../content/journey/plot.json')).default as PackJourneyPlot },
+  food: { load: async () => (await import('../content/journey/food.json')).default as PlaceFood[] },
   // M3: §3.16 world (UI_SPEC §4)
   world,
   check: makeChecker(normalise, { partial: 'minor', tag: 'OR' }),

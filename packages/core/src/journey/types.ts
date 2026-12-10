@@ -247,3 +247,20 @@ export interface PlotChapter {
   start?: JourneyText[];
   end?: JourneyText[];
 }
+
+/** ADR-0076 food stop: one local dish per trip place, with short lines by level, four words and a culture card. */
+export interface PlaceFoodText {
+  text: string;
+  /** Reading of the text where the pack's script needs one (e.g. kana). */
+  reading?: string;
+  gloss: Record<string, string>;
+}
+export type FoodBand = 'beginner' | 'intermediate' | 'advanced';
+export interface PlaceFood {
+  placeId: string;
+  dish: PlaceFoodText;
+  kind: 'dish' | 'sweet' | 'street-food';
+  lines: (PlaceFoodText & { band: FoodBand })[];
+  words: PlaceFoodText[];
+  culture: PlaceFoodText & { note: string; noteGloss: Record<string, string> };
+}

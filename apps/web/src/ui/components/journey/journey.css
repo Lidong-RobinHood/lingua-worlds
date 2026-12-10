@@ -262,3 +262,8 @@
 @media (prefers-reduced-motion: reduce) { .lw-count, .j-facts li, .j-next { animation: none; } .j-burst { display: none; } }
 :root[data-motion='reduced'] :is(.lw-count, .j-facts li, .j-next) { animation: none; }
 :root[data-motion='reduced'] .j-burst { display: none; }
+
+/* ADR-0076 food stop on the place screen */
+.j-food .j-food-dish { margin: 0; font-size: var(--t-lg); }
+.j-food-lines, .j-food-words { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.j-food .linkbtn { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; vertical-align: middle; text-decoration: none; }

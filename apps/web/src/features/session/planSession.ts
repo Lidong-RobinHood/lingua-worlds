@@ -1,7 +1,7 @@
 // Learner check S3: one source of truth for "how many steps is today's lesson". The ticket on the Journal, the place
 // screen and the lesson's own "2 / 12" counter all plan the session the same way (floor, manifest, theme of the day,
 // sound) and count the same items (the planned ones, as `progressOf` does), so the numbers always agree.
-import { helpLangs, piecesTokenizer } from '@lw/core';
+import { foodCultureOf, helpLangs, piecesTokenizer } from '@lw/core';
 import type { DeepItem, PickerContext, ProfileLangRow, ProfileRow } from '@lw/core';
 import type { PackEntry, Services } from '../../state/services';
 import { loadThemes } from '../memory/Hooks';
@@ -26,6 +26,8 @@ export interface PlanInput {
   focus?: { level: string; part?: 'grammar' | 'words' };
   /** the onboarding first lesson: taps only (UI_SPEC §3.1), so the opener's question has options */
   tapsOnly?: boolean;
+  /** ADR-0076: the trip place this lesson visits; its food card is the culture touch */
+  place?: string;
 }
 
 export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list: DeepItem[]; themed: Awaited<ReturnType<typeof loadThemes>> }> {
@@ -33,6 +35,7 @@ export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list:
   if (!pl) throw new Error(`no profile language ${i.lang}`);
   // ADR-0062 §5 (level + visits): the trip's places, so a place's own scenes and culture wait until it opens
   const [floor, themed, tokenize, lib, journey, listen] = await Promise.all([i.entry.loadFloor(), loadThemes(i.entry.pack), i.withPieces ? piecesTokenizer(i.entry.pack) : Promise.resolve(undefined), i.focus ? i.entry.pack.library?.load() : undefined, i.entry.pack.journey?.load().catch(() => undefined), i.entry.pack.listen?.load().catch(() => undefined)]);
+  const food = i.place && i.entry.pack.food ? (await i.entry.pack.food.load().catch(() => [])).find((f) => f.placeId === i.place) : undefined;
   const plan = await i.s.runner.plan({
     profileId: i.profile.id,
     lang: i.lang,
@@ -44,6 +47,7 @@ export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list:
     floor,
     ...(themed ? { themes: themed.themes } : {}),
     ...(journey ? { places: journey.places } : {}),
+    ...(food ? { placeCulture: foodCultureOf(food) } : {}),
     soundOff: i.soundOff ?? false,
     context: i.context as PickerContext,
     ...(i.resumed ? { resumed: i.resumed } : {}),
