@@ -638,3 +638,11 @@ Japanese beginners now see "Start with the script: Hiragana · Katakana" on the 
 each character with a memory picture, its sound and an example word, then quick practice (pick the character, type its
 sound). "I can already read them" hides the offer; the guide stays in the Library ("Writing system guide"). The practice
 does not count as reviews or mastery. Try it: new Japanese profile at "Just starting" → start screen → Start the course.
+
+### 10 Dec 2026 — Spanish becomes a full course (ADR-0078)
+Owner decision: Spanish grows from a pilot (up to B1) into a full course from A1 to C1, like Japanese and French, with
+the 4,000 most frequent words. It is one shared course: lessons set in Spain use Spain Spanish, lessons set in Mexico
+and Latin America use Latin American Spanish, with a short note wherever the other variety says it differently, and
+both are always accepted as right. Your own profile still does not study Spanish, and Spanish stays the proof that
+every feature works for any language. Work runs alongside the open Japanese and French stages; content is drafted by
+parallel agents per level and checked by Fable 5.2 before each commit.

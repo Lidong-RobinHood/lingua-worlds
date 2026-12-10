@@ -788,6 +788,7 @@ export interface ReleaseSlice {
 | ja | `ja-R3` | after M7 | — | ranks 7,501–10,000 | ≈ 2,500 |
 | fr | `fr-R3` | after M7 | d ≥ 81 only **after the French C1 authoring pass** | ranks 4,001–6,000 | ≈ 2,000 |
 | es | `es-pilot` | M7 | every item with d ≤ 62 (A1–B1, ≈ 127) | ranks 1–1,500 incl. receptive-only | ≈ 1,600 (≥ 300 tracked units) |
+| es | `es-full` (ADR-0078, replaces `es-pilot` as the release target) | M7 | every grammar item A1–C1 (incl. the authored B2+/C1 items) | ranks 1–4,000 incl. receptive-only (≈ 40 % active) | ≈ 4,300 |
 
 Owner target slices in one line: **JA N2–N1 grammar + lexeme ranks 5,000–10,000; FR B1–B2; ES pilot A1–B1.**
 
