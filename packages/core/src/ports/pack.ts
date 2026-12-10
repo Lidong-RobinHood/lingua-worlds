@@ -7,6 +7,7 @@ import type { PackLibrary } from '../library/Library';
 import type { PackHook, PackThemes } from '../memory/MemoryHooks';
 import type { PackTaskCues } from '../session/TaskCues';
 import type { PackJourney, PackJourneyPlot, PlaceFood } from '../journey/types';
+import type { ScriptCourse } from '../script/ScriptCourse';
 import type { PackCorner } from '../corner/types';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
@@ -378,6 +379,9 @@ export interface LanguagePack {
   plot?: { load(): Promise<PackJourneyPlot> };
   /** ADR-0076 food stop: one local dish per trip place (lines by level, four words, a culture card), on demand. Needs `journey`. */
   food?: { load(): Promise<PlaceFood[]> };
+  /** ADR-0077 script course (e.g. kana): offered before the first lessons to learners whose level estimate is below
+   *  `offerBelow` (or who have none yet); always available as a guide. Practice writes no review evidence. */
+  scriptCourse?: { offerBelow: number; load(): Promise<ScriptCourse> };
   /** §3.17e Library corner (ADR-0058 Proposed): timeless easy-news-style articles written by us and curated media cards
    * (learner channels, films, series, anime) with one external link each, on demand. Reading and watching only.
    * `sentenceSeparator` joins an article's sentences into one running text (a space, or nothing for scripts without). */

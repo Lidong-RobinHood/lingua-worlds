@@ -140,6 +140,7 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | *Added for listening exercises (`ENGINE_PARAMS_VERSION` 14, ADR-0072)* | | |
 | `LISTEN` | `{minMinutes: 5, estSec: 25}` (one listening item — pick the meaning of a heard sentence of a met unit, or a question about another heard scene — in lessons of ≥ 5 min with sound on, after half the learning items; a meaning answer is a `quiz`-kind event: Hard / Again at 0.5, never mastery-eligible; with sound on the opener asks one question about its scene before showing the text) | §9 |
 | `FOOD_BAND` | `{intermediateFrom: 35, advancedFrom: 62}` (ADR-0076: the food stop at a trip place shows its beginner lines to everyone, intermediate lines from reading position 35, advanced from 62; the place's food culture card is the culture touch of a lesson at that place) | §9 |
+| `SCRIPT_COURSE` | `{passShare: 0.8}` (ADR-0077: a script-course group — e.g. one kana row — counts as practised at 80 % right first answers in its practice; the course writes no review evidence) | §26 |
 
 ---
 

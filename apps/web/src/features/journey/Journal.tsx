@@ -6,6 +6,7 @@
 // mixed session (ALGORITHMS §9); a short day simply has fewer steps. No points, no streaks, nothing "missed" (golden
 // rule 11). A pack without journey data gets the same screen without a place (plain ticket, no window, no pages).
 import { UpdateBanner, WhatsNew } from '../home/UpdateBanner';
+import { ScriptOffer } from '../script/ScriptOffer';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { EPISODE_MINUTES, deepBudgetOf, helpLangs, openPlaces, parseExplain, plotProgress, todayPlace } from '@lw/core';
 import type { JournalPage, JourneyText, PassportPlace, StampRow } from '@lw/core';
@@ -216,6 +217,7 @@ function JournalHome() {
       <div className="j-journal" {...(story ? { 'data-story': '' } : {})}>
         <UpdateBanner />
         <WhatsNew />
+        {entry?.pack.scriptCourse && <ScriptOffer entry={entry} />}
         {story && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} onRead={() => setSheet('story')} onGo={visitPlace} />}
         <header className="j-head">
           <div className="j-kicker">

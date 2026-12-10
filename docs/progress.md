@@ -632,3 +632,9 @@ Mérida marquesitas and more (27 cities in ES, FR and JA). The place screen show
 (tap the globe for the translation, ▶ to hear it when the device has a voice) and four words for the table. A lesson at
 that place uses the dish as its culture card. Try it: Journal → today's place.
 
+
+### 10 Dec 2026 — kana course (ADR-0077)
+Japanese beginners now see "Start with the script: Hiragana · Katakana" on the start screen. The course goes row by row:
+each character with a memory picture, its sound and an example word, then quick practice (pick the character, type its
+sound). "I can already read them" hides the offer; the guide stays in the Library ("Writing system guide"). The practice
+does not count as reviews or mastery. Try it: new Japanese profile at "Just starting" → start screen → Start the course.

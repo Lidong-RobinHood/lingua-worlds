@@ -56,7 +56,12 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
   const tLib = state.tLib;
 
   let body;
-  const cornerLink = entry?.pack.corner ? <CornerLink lang={lang} /> : null;
+  const cornerLink = entry?.pack.corner || entry?.pack.scriptCourse ? (
+    <>
+      {entry.pack.scriptCourse && <ScriptLink lang={lang} />}
+      {entry.pack.corner && <CornerLink lang={lang} />}
+    </>
+  ) : null;
   if (!entry || state.status === 'none')
     body = (
       <>
@@ -100,6 +105,24 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
         </Screen>
       </LibI18nContext.Provider>
     </div>
+  );
+}
+
+/** ADR-0077: the script course as a guide, always reachable here. */
+function ScriptLink({ lang }: { lang: string }) {
+  const { t } = useI18n();
+  const nav = useNav();
+  return (
+    <button type="button" className="card lib-corner-link" onClick={() => nav.go(`/script/${encodeURIComponent(lang)}`)} data-testid="lib-script-link">
+      <span aria-hidden="true" className="lib-corner-link-icon">
+        あ
+      </span>
+      <span className="lib-corner-link-text">
+        <strong>{t('script.libraryLink')}</strong>
+        <span className="small muted">{t('script.libraryHelp')}</span>
+      </span>
+      <span aria-hidden="true">→</span>
+    </button>
   );
 }
 

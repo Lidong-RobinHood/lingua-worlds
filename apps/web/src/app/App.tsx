@@ -46,6 +46,7 @@ const Levels = lazy(() => import('../features/drill/Drill').then((m) => ({ defau
 const PracticeHub = lazy(() => import('../features/practice/PracticeHub').then((m) => ({ default: m.PracticeHub })));
 const MyLanguages = lazy(() => import('../features/settings/MyLanguages').then((m) => ({ default: m.MyLanguages })));
 const Library = lazy(() => import('../features/library/Library').then((m) => ({ default: m.Library })));
+const ScriptCourse = lazy(() => import('../features/script/ScriptCourse').then((m) => ({ default: m.ScriptCourse })));
 // ADR-0056: the Journey shell is the app. It and the Journal home are their own chunks (the first download stays
 // inside its budget, UI_SPEC §10); both are fetched right away, next to the profile and the content, not after them.
 const loadShell = () => import('../features/journey/JourneyShell');
@@ -175,6 +176,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'session' && arg) screen = <SessionRunner key={arg === 'new' ? `new-${query.lang}` : arg} id={arg} query={query} />;
   // ADR-0056 phase 3: arriving at a place
   else if (head === 'place' && arg && segments[2]) screen = <Place key={`${arg}/${segments[2]}`} lang={arg} placeId={decodeURIComponent(segments[2])} query={query} />;
+  else if (head === 'script' && arg) screen = <ScriptCourse key={`${arg}/${segments[2] ?? ''}`} lang={arg} {...(segments[2] ? { groupId: decodeURIComponent(segments[2]) } : {})} />;
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
   else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
