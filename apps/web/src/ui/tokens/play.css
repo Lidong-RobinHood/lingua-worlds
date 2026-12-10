@@ -34,7 +34,7 @@
 /* a right answer: the check mark pops and a ring and sparks burst around it (a stamp, ~0.4 s) */
 .fb-panel[data-tone='ok'] .fb-ico { position: relative; }
 .fb-panel[data-tone='ok'] .fb-ico::before, .fb-panel[data-tone='ok'] .fb-ico::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none; }
-.fb-panel[data-tone='ok'] .fb-ico::before { border: 3px solid var(--c-ok); animation: lw-ring var(--d-slow) ease-out both; animation-delay: var(--d-fast); }
+.fb-panel[data-tone='ok'] .fb-ico::before { border: 3px solid var(--c-ok); animation: lw-ok-ring var(--d-slow) ease-out both; animation-delay: var(--d-fast); }
 .fb-panel[data-tone='ok'] .fb-ico::after {
   background:
     radial-gradient(circle, var(--c-accent) 0 3px, transparent 4px) 50% 0 / 8px 8px no-repeat,
@@ -43,7 +43,7 @@
     radial-gradient(circle, var(--c-ok) 0 3px, transparent 4px) 0 50% / 8px 8px no-repeat;
   animation: lw-sparks var(--d-slow) ease-out both; animation-delay: var(--d-fast);
 }
-@keyframes lw-ring { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes lw-ok-ring { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(1.7); } }
 @keyframes lw-sparks { from { opacity: 1; transform: scale(0.5) rotate(0deg); } to { opacity: 0; transform: scale(1.9) rotate(45deg); } }
 
 /* the progress bar glows when it grows; the current listening step pops when it is reached */
