@@ -71,7 +71,7 @@ for (const height of [839, 500]) {
     await expect(page.locator('[data-testid="trip-stop"][disabled], [data-testid="path-node"][disabled]')).toHaveCount(0);
     // level + visits (ADR-0062 §5): the places further along open at their level — calm rows, not buttons, no counts
     const opens = stops.getByTestId('trip-opens');
-    expect(await opens.evaluateAll((els) => els.map((e) => e.querySelector('b')?.textContent))).toEqual(['Tarragona', 'Barcelona', 'Zaragoza', 'Córdoba', 'Seville']);
+    expect(await opens.evaluateAll((els) => els.map((e) => e.querySelector('b')?.textContent))).toEqual(['Tarragona', 'Barcelona', 'Zaragoza', 'Córdoba', 'Sevilla']); // target-language names big (owner 11 Dec 2026)
     for (const el of await opens.all()) {
       await expect(el).toContainText('Opens at');
       await expect(el.locator('button, a')).toHaveCount(0);
@@ -143,8 +143,10 @@ test('after a visit from the Trip tab the stop counts it, and Me shows the passp
 // JA and FR show their announced cities the same way (owner choices 9 Dec 2026); no second line there.
 for (const lang of ['ja', 'fr'] as const) {
   test(`trip map (${lang.toUpperCase()}): the places further along the line open at their level, never buttons`, async ({ page }) => {
-    const journey = JSON.parse(readFileSync(new URL(`../../../packages/packs/${lang}/content/journey/journey.json`, import.meta.url), 'utf8')) as { places: { city: { text: string }; line?: number }[] };
-    const later = journey.places.filter((p, i) => i > 0 && p.line === undefined).map((p) => p.city.text); // the target-language name is the big one (owner 11 Dec 2026)
+    const journey = JSON.parse(readFileSync(new URL(`../../../packages/packs/${lang}/content/journey/journey.json`, import.meta.url), 'utf8')) as { places: { city: { text: string; gloss: { en: string } }; line?: number }[] };
+    const laterPlaces = journey.places.filter((p, i) => i > 0 && p.line === undefined);
+    const later = laterPlaces.map((p) => p.city.text); // the target-language name is the big one (owner 11 Dec 2026)
+    const laterEn = laterPlaces.map((p) => p.city.gloss.en); // the map's spoken label stays in the reader's language
     await page.setViewportSize({ width: 412, height: 839 });
     await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
     await tab(page, 'Trip');
@@ -159,7 +161,7 @@ for (const lang of ['ja', 'fr'] as const) {
     await expect(page.locator('[data-testid="trip-opens"] button')).toHaveCount(0);
     await expect(page.getByTestId('trip-upcoming')).toHaveCount(0);
     await expect(page.getByTestId('trip-line')).toHaveCount(0);
-    await expect(page.getByTestId('trip-map')).toHaveAttribute('aria-label', new RegExp(`${later.map((c) => `${c} \\(Opens at [^)]+\\)`).join(', ')}$`));
+    await expect(page.getByTestId('trip-map')).toHaveAttribute('aria-label', new RegExp(`${laterEn.map((c) => `${c} \\(Opens at [^)]+\\)`).join(', ')}$`));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.evaluate(() => window.scrollTo(0, 0));
     await bothModes(page, `${lang}-trip-839`);
