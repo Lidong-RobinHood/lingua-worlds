@@ -147,7 +147,7 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
               <>
                 <div className="card stack">
                   <div className="card-head">
-                    <span className="sr-only">{t('progress.levelTitle')}</span>
+                    <h3 className="card-kicker">{t('progress.levelTitle')}</h3>
                     <InfoButton about={t('progress.levelTitle')} testId="level-info">
                       <p>{t('progress.estimate')}</p>
                       <p>{t('challenge.offer')}</p>
@@ -172,7 +172,7 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                     full sentence stays for screen readers, the meaning of "mastered" behind the info button */}
                 <div className="card stack" data-testid="mastery">
                   <div className="card-head">
-                    <span className="sr-only">{t('progress.countsTitle')}</span>
+                    <h3 className="card-kicker">{t('progress.countsTitle')}</h3>
                     <InfoButton about={t('progress.countsTitle')} testId="mastery-info">
                       <p>{t('progress.masteryHelp')}</p>
                     </InfoButton>
