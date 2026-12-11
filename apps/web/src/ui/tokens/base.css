@@ -336,3 +336,11 @@ ins { text-decoration: none; }
 /* ADR-0078 variety notes: small, calm, a thin accent line */
 .variety-notes { margin: var(--s-2) 0 0; padding-left: var(--s-3); border-left: 3px solid var(--c-ornament-2); }
 .variety-label { font-weight: 600; }
+
+/* owner decision 11 Dec 2026 (declutter): compact tiles — icon on top, one or two words, three across on a phone */
+.tiles-compact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tiles-compact > .tile { min-height: 92px; align-items: center; justify-content: center; text-align: center; padding: var(--s-3) var(--s-2); font-size: 0.95rem; }
+.tiles-compact > .tile > span:last-child { overflow-wrap: normal; }
+.infobtn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--c-text-muted, currentColor); cursor: pointer; }
+.infobtn:hover { background: var(--c-primary-soft); }
+.info-body > p + p { margin-top: var(--s-3); }

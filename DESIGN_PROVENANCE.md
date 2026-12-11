@@ -26,6 +26,7 @@
 - **Icons** `down`, `speaker`, `slow`, `offline`, `undo`, `clock`, `shield`, `save`, `bolt`, `mic`, `chat` in
   `apps/web/src/ui/components/Icon.tsx`: own work, drawn as simple 24 px stroke paths in the existing set's style.
   No third-party icon set was copied.
+- **Icons** `train`, `pin`, `person`, `headphones`, `stairs`, `quiz` in `apps/web/src/ui/components/Icon.tsx` (11 Dec 2026, declutter mockup): own work, simple 24 px stroke paths in the existing set's style, written as code by an AI assistant; no third-party icon set copied.
 - **Scene header** of the five tabs (`.scene` in `apps/web/src/ui/tokens/system.css`): own CSS art — a sun, two hills
   and a sky made of gradients that read only the world's colour tokens, plus the world's existing pattern and mascot.
   No image files, no third-party art.

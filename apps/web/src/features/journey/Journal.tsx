@@ -20,6 +20,7 @@ import { useServices } from '../../state/services';
 import { useToast } from '../../state/toast';
 import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 import { Icon } from '../../ui/components/Icon';
+import { InfoButton } from '../../ui/components/InfoButton';
 import { LangSwitch, OfflineBadge } from '../../ui/components/LangSwitch';
 import { Pills, Sheet, Skeleton } from '../../ui/components/Screen';
 import { Stamp, Ticket } from '../../ui/components/journey/Parts';
@@ -147,6 +148,10 @@ function JournalHome() {
   const guide = journey?.guide;
   const greeting = guide && place ? (guide.greetings.find((x) => x.placeId === place.id) ?? guide.greetings.find((x) => !x.placeId) ?? guide.greetings[0]) : undefined;
   const guideName = guide ? g(guide.name) : '';
+  // owner decision 11 Dec 2026 (declutter, show less at first): until the first visit is stamped, the home holds only the
+  // place, the ticket and the start — story chapter, corner tip, "this week" and journal pages appear after it
+  const settled = !journey || (!!book && book.stamps.length > 0);
+  const placeNote = place ? (place.factCheck === 'not-rechecked' ? tj('journey.unreviewed') : place.review === 'unreviewed' ? tj('journey.unreviewedChecked') : undefined) : undefined;
   const packName = (l: string) => s.packs.find((p) => p.pack.manifest.lang === l)?.pack.manifest.displayName.native ?? l;
 
   // functional update: quick taps in a row each build on the latest choice
@@ -219,7 +224,7 @@ function JournalHome() {
       <div className="j-journal" {...(story ? { 'data-story': '' } : {})}>
         <UpdateBanner />
         <WhatsNew />
-        {story && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} onRead={() => setSheet('story')} onGo={visitPlace} />}
+        {story && settled && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} onRead={() => setSheet('story')} onGo={visitPlace} />}
         <header className="j-head">
           <div className="j-kicker">
             <p className="j-label">
@@ -237,8 +242,15 @@ function JournalHome() {
             <h1 className="j-mega">
               {tj(today?.arrived ? 'journey.arrived' : 'journey.nextStop')}
               <b>{g(place.city)}</b>
-              <span className="j-tl" lang={tl}>
-                {place.city.text} · {place.name.text}
+              <span className="j-tl j-tl-info">
+                <span lang={tl}>
+                  {place.city.text} · {place.name.text}
+                </span>
+                {placeNote && (
+                  <InfoButton about={g(place.name)} testId="journey-unreviewed">
+                    <p>{placeNote}</p>
+                  </InfoButton>
+                )}
               </span>
             </h1>
           ) : (
@@ -272,13 +284,14 @@ function JournalHome() {
             labels={{ from: tj('journey.ticket.from'), to: tj('journey.ticket.to') }}
             {...(place && from ? { from: { label: g(from.city), tl: from.station.text }, to: { label: g(place.city), tl: place.station.text } } : {})}
             facts={[
-              ...(place ? [{ label: tj('journey.ticket.place'), value: <>{g(place.name)}</> }, { label: tj('journey.ticket.with'), value: <>{guideName}</> }] : []),
+              ...(place ? [{ label: tj('journey.ticket.place'), icon: 'pin' as const, value: <>{g(place.name)}</> }, { label: tj('journey.ticket.with'), icon: 'person' as const, value: <>{guideName}</> }] : []),
               {
                 label: tj('journey.ticket.ride'),
+                icon: 'clock' as const,
                 value: (
                   <>
                     <span data-testid="ticket-ride">{ride}</span>
-                    {rest ? nextLine && <span className="j-punch" data-testid="ticket-next"> · {nextLine}</span> : !resume && <span className="j-punch"> · {tj('journey.ticket.punch')}</span>}
+                    {rest && nextLine && <span className="j-punch" data-testid="ticket-next"> · {nextLine}</span>}
                   </>
                 ),
                 wide: true,
@@ -294,10 +307,8 @@ function JournalHome() {
                   </button>
                   <button type="button" className="j-chip" data-testid="place-chip" aria-haspopup="dialog" aria-label={`${t('home.placeChip', { place: t(`home.ctx.${prefs.context}`) })}${audio ? '' : ` · ${soundLabel}`}`} onClick={() => setSheet('place')}>
                     <Icon name={audio || prefs.sound !== 'off' ? 'speaker' : 'offline'} size={18} />
-                    <span className="j-chip-text">
-                      {t(`home.ctx.${prefs.context}`)}
-                      {!audio && ` · ${soundLabel}`}
-                    </span>
+                    {/* the speaker icon says sound on/off; the button's name says it in words */}
+                    <span className="j-chip-text">{t(`home.ctx.${prefs.context}`)}</span>
                     <Icon name="down" size={16} />
                   </button>
                 </div>
@@ -314,7 +325,7 @@ function JournalHome() {
           ) : (
             <button type="button" className="j-cta" data-testid={resume ? 'resume' : 'start'} onClick={board}>
               {resume ? tj('journey.resume') : place ? tj('journey.board', { city: g(place.city) }) : tj('journey.boardPlain')}
-              <small>{audio ? t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint') : tj('journey.boardSub')}</small>
+              {audio && <small>{t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint')}</small>}
             </button>
           )}
           {resume && (
@@ -337,9 +348,11 @@ function JournalHome() {
         </section>
         {/* ADR-0077: below the ticket, so Board stays on the first screen */}
         {entry?.pack.scriptCourse && <ScriptOffer entry={entry} />}
-        <Suspense fallback={null}>
-          <CornerKiosk lang={lang} className="j-kiosk" />
-        </Suspense>
+        {settled && (
+          <Suspense fallback={null}>
+            <CornerKiosk lang={lang} className="j-kiosk" />
+          </Suspense>
+        )}
         {goal && (
           <div className="j-ringrow">
             <button type="button" className="ringbtn" aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
@@ -349,18 +362,21 @@ function JournalHome() {
           </div>
         )}
         {guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} variety={place?.variety} />}
-        <Suspense fallback={null}>
-          <CultureStrip />
-        </Suspense>
+        {settled && (
+          <Suspense fallback={null}>
+            <CultureStrip />
+          </Suspense>
+        )}
 
-        {journey && (
+        {journey && settled && (
           <section aria-labelledby="j-pages">
-            <h2 className="j-h2" id="j-pages">
+            <h2 className="j-h2 j-h2-info" id="j-pages">
               {tj('journey.pages')}
+              <InfoButton about={tj('journey.pages')} testId="pages-info">
+                <p>{tj('journey.pages.empty')}</p>
+              </InfoButton>
             </h2>
-            {book && book.pages.length === 0 ? (
-              <p className="j-quiet">{tj('journey.pages.empty')}</p>
-            ) : (
+            {book && book.pages.length === 0 ? null : (
               <ul className="j-pages" data-testid="journal-pages">
                 {(book?.pages ?? []).map((e) => {
                   const p = placeOf(e.placeId);
@@ -406,7 +422,6 @@ function JournalHome() {
             )}
           </section>
         )}
-        {place && (place.factCheck === 'not-rechecked' ? <p className="j-quiet" data-testid="journey-unreviewed">{tj('journey.unreviewed')}</p> : place.review === 'unreviewed' && <p className="j-quiet" data-testid="journey-unreviewed">{tj('journey.unreviewedChecked')}</p>)}
         <Suspense fallback={null}>
           <RecapCard profileId={profile.id} profileFor={(x) => langs.find((y) => y.lang === x)?.profile} />
         </Suspense>

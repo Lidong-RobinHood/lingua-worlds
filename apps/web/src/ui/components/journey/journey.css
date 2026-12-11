@@ -267,3 +267,15 @@
 .j-food .j-food-dish { margin: 0; font-size: var(--t-lg); }
 .j-food-lines, .j-food-words { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
 .j-food .linkbtn { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; vertical-align: middle; text-decoration: none; }
+
+/* owner decision 11 Dec 2026 (declutter): icon ticket — train + cities on one line, one icon per fact */
+.j-ticket-route { grid-template-columns: auto 1fr auto 1fr; align-items: center; }
+.j-route-ico { color: var(--c-text-muted); display: grid; }
+.j-facts-icons { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+.j-facts-icons > div { display: flex; align-items: center; gap: var(--s-1); min-width: 0; }
+.j-facts-icons dt { display: grid; color: var(--c-text-muted); }
+.j-facts-icons .wide { flex-basis: 100%; }
+.j-h2-info { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.j-ticket-route .j-arrow { padding-top: 0; }
+.j-tl-info { display: inline-flex; align-items: center; gap: var(--s-1); flex-wrap: wrap; }
+.j-tl-info .infobtn { width: 36px; height: 36px; }
