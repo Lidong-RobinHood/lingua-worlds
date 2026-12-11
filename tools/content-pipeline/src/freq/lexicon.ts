@@ -4,7 +4,7 @@
 //       input for prompts/lexicon-entries.md (agents write generated/<pack>/lex-entries-NN.json)
 //   node tools/content-pipeline/src/freq/lexicon.ts merge <pack>
 //     → docs/curriculum/<pack>/lexicon_slice.json: existing entries get their S0 rank as the band source, the drafted
-//       entries are added (schema-checked with the unmodified curriculum Zod); variety notes of the drafts go to
+//       entries are added after the final verifier's lex-review-*.json corrections (schema-checked with the unmodified curriculum Zod); variety notes of the drafts go to
 //       generated/<pack>/lexeme-notes.json and replace the word notes in packages/packs/<pack>/content/variety/notes.json.
 // The pure parts are tested in test/freqLexicon.test.ts.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -35,6 +35,31 @@ export interface Draft {
   variety: null | { variety: string; text: string; en: string; de: string; zh: string };
   keep: boolean;
   why?: string;
+}
+
+export interface Review {
+  fixes?: { rank: number; lemma: string; set: Partial<Draft>; why?: string }[];
+  drops?: { rank: number; lemma: string; why: string }[];
+}
+
+/** The final verifier's corrections (generated/<pack>/lex-review-*.json): replace fields, drop rows; never re-key a row. */
+export function applyReview(drafts: readonly Draft[], reviews: readonly Review[]): { drafts: Draft[]; errors: string[] } {
+  const out = drafts.map((d) => ({ ...d }));
+  const errors: string[] = [];
+  const find = (rank: number, lemma: string) => out.find((d) => d.rank === rank && d.lemma === lemma);
+  for (const r of reviews) {
+    for (const f of r.fixes ?? []) {
+      const d = find(f.rank, f.lemma);
+      if (!d) errors.push(`review fix for unknown row ${f.rank} ${f.lemma}`);
+      else Object.assign(d, f.set, { rank: d.rank, lemma: d.lemma });
+    }
+    for (const x of r.drops ?? []) {
+      const d = find(x.rank, x.lemma);
+      if (!d) errors.push(`review drop for unknown row ${x.rank} ${x.lemma}`);
+      else Object.assign(d, { keep: false, why: x.why });
+    }
+  }
+  return { drafts: out, errors };
 }
 
 const S0_BASIS = 'S0 rank: wordfreq 3.1.1 lemma rank (CC BY-SA 4.0; packages/packs/es/content/freq/ranks.json, ADR-0078)';
@@ -119,10 +144,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   } else if (cmd === 'merge') {
     const errors: string[] = [];
     const taken = new Set(lex.entries.map((e) => e.id));
-    const drafts = readdirSync(dir)
+    const raw = readdirSync(dir)
       .filter((x) => /^lex-entries-\d+\.json$/.test(x))
       .sort()
       .flatMap((f) => JSON.parse(readFileSync(resolve(dir, f), 'utf8')) as Draft[]);
+    const reviews = readdirSync(dir)
+      .filter((x) => /^lex-review-[A-Z]+\.json$/.test(x))
+      .map((f) => JSON.parse(readFileSync(resolve(dir, f), 'utf8')) as Review);
+    const reviewed = applyReview(raw, reviews);
+    errors.push(...reviewed.errors);
+    const drafts = reviewed.drafts;
     const notes: { itemId: string; variety: string; text: string; gloss: Record<string, string> }[] = [];
     const added = [];
     for (const d of drafts) {

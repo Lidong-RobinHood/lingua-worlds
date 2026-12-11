@@ -1,7 +1,7 @@
 // ADR-0078 words 1–4,000: frequency ranks meet the curriculum lexicon. Existing entries are matched (reflexive verbs
 // and noun genders included) and get their S0 rank; new lemmas get a band, difficulty and CEFR level from the rank.
 import { describe, expect, it } from 'vitest';
-import { bandOf, entryFromDraft, matchRanks, type Band, type Draft } from '../src/freq/lexicon';
+import { applyReview, bandOf, entryFromDraft, matchRanks, type Band, type Draft } from '../src/freq/lexicon';
 
 const bands: Band[] = [
   { id: 'es.vocab.B01', rankFrom: 1, rankTo: 500, difficultyWindow: [0, 18], exitLabel: 'A1' },
@@ -49,5 +49,19 @@ describe('entryFromDraft', () => {
   });
   it('adds a ~pos suffix when the plain id is taken', () => {
     expect(entryFromDraft('es', { ...d, lemma: 'bajo', pos: 'prep' }, bands, new Set(['es.lexeme.bajo'])).id).toBe('es.lexeme.bajo~prep');
+  });
+});
+
+describe('applyReview (final verifier corrections)', () => {
+  const d = (rank: number, lemma: string): Draft => ({ rank, lemma, pos: 'nm', en: 'x', de: 'x', zh: 'x', domain: 'abstract nouns', register: { value: 'neutral', flags: [] }, transfer: { en: 'none', de: 'none', zh: 'none' }, active: true, variety: null, keep: true });
+  it('replaces the fixed fields, drops rows and reports unknown targets', () => {
+    const r = applyReview([d(1, 'a'), d(2, 'b'), d(3, 'c')], [{ fixes: [{ rank: 1, lemma: 'a', set: { en: 'fixed', variety: null, active: false } }, { rank: 9, lemma: 'z', set: { en: 'q' } }], drops: [{ rank: 2, lemma: 'b', why: 'duplicate' }] }]);
+    expect(r.drafts.map((x) => [x.lemma, x.en, x.active, x.keep])).toEqual([['a', 'fixed', false, true], ['b', 'x', true, false], ['c', 'x', true, true]]);
+    expect(r.drafts[1]!.why).toBe('duplicate');
+    expect(r.errors).toEqual(['review fix for unknown row 9 z']);
+  });
+  it('never lets a fix change the row identity', () => {
+    const r = applyReview([d(1, 'a')], [{ fixes: [{ rank: 1, lemma: 'a', set: { rank: 5, lemma: 'q', en: 'y' } as Partial<Draft> }] }]);
+    expect(r.drafts[0]).toMatchObject({ rank: 1, lemma: 'a', en: 'y' });
   });
 });
