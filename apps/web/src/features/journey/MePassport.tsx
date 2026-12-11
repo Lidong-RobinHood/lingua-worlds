@@ -42,12 +42,14 @@ export default function MePassport({ lang, focus = false }: { lang: string; /** 
   });
   return (
     <section ref={ref} className="card stack" aria-labelledby="me-passport" data-testid="me-passport">
-      <h2 className="section-title j-h2-info" id="me-passport">
-        {tj('journey.passport')}
+      <div className="info-row">
+        <h2 className="section-title" id="me-passport">
+          {tj('journey.passport')}
+        </h2>
         <InfoButton about={tj('journey.passport')} testId="passport-info">
           <p>{tj('journey.passport.meNote')}</p>
         </InfoButton>
-      </h2>
+      </div>
       {visited.length === 0 ? (
         <p className="muted">{tj('journey.passport.empty')}</p>
       ) : (

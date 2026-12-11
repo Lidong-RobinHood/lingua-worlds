@@ -147,11 +147,6 @@ export function Onboarding({ step }: { step: string | undefined }) {
           </>
         }
       >
-        <p className="j-h2-info">
-          <InfoButton about={`${t('onb.packs.study')} / ${t('onb.packs.trial')}`} testId="packs-info">
-            <p>{t('onb.packs.body')}</p>
-          </InfoButton>
-        </p>
         <div className="choice-list">
           {s.packs.map(({ pack }) => {
             const m = pack.manifest;
@@ -171,7 +166,7 @@ export function Onboarding({ step }: { step: string | undefined }) {
                       {m.displayName.native}
                     </span>
                     <span className="choice-sub">
-                      {languageName(m.lang, uiLang)}
+                      {languageName(m.lang, uiLang)} {m.tier === 'pilot' && <span className="badge">{t('common.pilot')}</span>}
                     </span>
                   </span>
                   <span className="choice-check" aria-hidden="true">
@@ -179,8 +174,11 @@ export function Onboarding({ step }: { step: string | undefined }) {
                   </span>
                 </button>
                 {c && (
-                  <div className="choice-detail">
+                  <div className="choice-detail info-row">
                     <Pills label={m.displayName.native ?? m.id} options={['study', 'trial'] as const} value={c.role} onChange={(role) => setChoices((p) => ({ ...p, [m.lang]: { ...c, role } }))} render={(r) => t(r === 'study' ? 'onb.packs.study' : 'onb.packs.trial')} />
+                    <InfoButton about={`${t('onb.packs.study')} / ${t('onb.packs.trial')}`} testId={`packs-info-${m.id}`}>
+                      <p>{t('onb.packs.body')}</p>
+                    </InfoButton>
                   </div>
                 )}
               </div>

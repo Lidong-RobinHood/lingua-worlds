@@ -175,6 +175,8 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                     <h3 className="card-kicker">{t('progress.countsTitle')}</h3>
                     <InfoButton about={t('progress.countsTitle')} testId="mastery-info">
                       <p>{t('progress.masteryHelp')}</p>
+                      <p>{t('progress.speaking', { self: d.summary.spoken.selfChecked, verified: d.summary.spoken.verified })}</p>
+                      <p>{d.insights.honest.rate === null ? t('progress.honestNone', { n: d.insights.honest.n }) : t('progress.honest', { passes: d.insights.honest.passes, n: d.insights.honest.n, rate: Math.round(d.insights.honest.rate * 100) })}</p>
                     </InfoButton>
                   </div>
                   <div className="stats">

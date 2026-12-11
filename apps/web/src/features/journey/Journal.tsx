@@ -239,20 +239,20 @@ function JournalHome() {
             {journey && <TrainStrip label={tj('journey.train', { line: g(journey.rail.line) })} />}
           </div>
           {place ? (
-            <h1 className="j-mega">
-              {tj(today?.arrived ? 'journey.arrived' : 'journey.nextStop')}
-              <b>{g(place.city)}</b>
-              <span className="j-tl j-tl-info">
-                <span lang={tl}>
+            <div className="info-row info-row-end">
+              <h1 className="j-mega">
+                {tj(today?.arrived ? 'journey.arrived' : 'journey.nextStop')}
+                <b>{g(place.city)}</b>
+                <span className="j-tl" lang={tl}>
                   {place.city.text} · {place.name.text}
                 </span>
-                {placeNote && (
-                  <InfoButton about={g(place.name)} testId="journey-unreviewed">
-                    <p>{placeNote}</p>
-                  </InfoButton>
-                )}
-              </span>
-            </h1>
+              </h1>
+              {placeNote && (
+                <InfoButton about={g(place.name)} testId="journey-unreviewed">
+                  <p>{placeNote}</p>
+                </InfoButton>
+              )}
+            </div>
           ) : (
             <h1 className="j-mega">
               {tj('journey.today')}
@@ -353,7 +353,7 @@ function JournalHome() {
             <CornerKiosk lang={lang} className="j-kiosk" />
           </Suspense>
         )}
-        {goal && (
+        {settled && goal && (
           <div className="j-ringrow">
             <button type="button" className="ringbtn" aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
               <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
@@ -361,22 +361,19 @@ function JournalHome() {
             <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
           </div>
         )}
-        {guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} variety={place?.variety} />}
+        {settled && guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} variety={place?.variety} />}
         {settled && (
           <Suspense fallback={null}>
             <CultureStrip />
           </Suspense>
         )}
 
-        {journey && settled && (
+        {journey && settled && book && book.pages.length > 0 && (
           <section aria-labelledby="j-pages">
-            <h2 className="j-h2 j-h2-info" id="j-pages">
+            <h2 className="j-h2" id="j-pages">
               {tj('journey.pages')}
-              <InfoButton about={tj('journey.pages')} testId="pages-info">
-                <p>{tj('journey.pages.empty')}</p>
-              </InfoButton>
             </h2>
-            {book && book.pages.length === 0 ? null : (
+            {(
               <ul className="j-pages" data-testid="journal-pages">
                 {(book?.pages ?? []).map((e) => {
                   const p = placeOf(e.placeId);

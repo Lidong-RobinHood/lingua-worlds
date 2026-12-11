@@ -353,3 +353,7 @@ ins { text-decoration: none; }
 .stat > b { font: 800 1.6rem/1.1 var(--font-display); }
 .stat > span:not(.sr-only) { font-size: var(--t-sm); color: var(--c-text-muted); }
 .stat > small { font-size: var(--t-xs); }
+.info-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.info-row > :first-child { min-width: 0; }
+.info-row-end { align-items: flex-end; }
+.infobtn:active { background: var(--c-primary-soft); transform: scale(0.94); }

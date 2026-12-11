@@ -132,7 +132,7 @@ export function MyLanguages({ add, added }: { add?: boolean; added?: string }) {
                         {m.displayName.native}
                       </span>
                       <span className="choice-sub">
-                        {languageName(m.lang, uiLang)}
+                        {languageName(m.lang, uiLang)} {m.tier === 'pilot' && <span className="badge">{t('common.pilot')}</span>}
                       </span>
                     </span>
                     <span className="choice-check" aria-hidden="true">

@@ -40,14 +40,14 @@ export function MetaphorAlbum({ pack, earned, glossLang }: { pack: LanguagePack;
   const back = m.collectibles.find((c) => c.id === open);
   return (
     <div className="card stack" data-testid="metaphor" data-metaphor={m.id}>
-      <p className="j-h2-info">
-        <span>
+      <div className="info-row">
+        <p>
           <strong>{name}</strong> · <span data-testid="metaphor-count">{t('metaphor.count', { n: m.collectibles.filter((c) => have.has(c.id)).length, total: m.collectibles.length })}</span>
-        </span>
+        </p>
         <InfoButton about={name} testId="metaphor-info">
           <p>{t('metaphor.help')}</p>
         </InfoButton>
-      </p>
+      </div>
       <ul className="metaphor-grid">
         {m.collectibles.map((c) => {
           const got = have.has(c.id);
