@@ -40,6 +40,9 @@ typed answer against the gap, so these matter most):
 - A word whose `unitRegister` is `formal` may appear in formal contexts more often than the rotation says; still use
   the listed situations.
 - A batch with only word units needs no cues file (step 3 does not apply).
+- Use the forms learners really meet, irregular and stem-changing ones included (`me refiero`, `cuesta`, `murió`,
+  `sigue`): the checker's "lemma not found" / "no fragment of" warning for such a correct form is expected and fine.
+  Never reword a sentence only to silence that warning.
 
 ## 3. Write `tools/content-pipeline/generated/<pack>/cues-batch-NN.json`
 One entry per GRAMMAR unit of the batch (lexeme units need none), in your own words, short:
