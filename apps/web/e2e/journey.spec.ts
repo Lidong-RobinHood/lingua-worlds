@@ -6,7 +6,7 @@
 // Screenshots for docs/screenshots/journey: SHOTS=1 E2E_PORT=4190 pnpm exec playwright test journey --project=chromium
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, pickMinutes, runSession, startSession, toFirstRecall, trackForeignRequests, typeAnswer } from './helpers';
+import { closeStamp, dump, onboard, pickMinutes, runSession, startSession, toFirstRecall, trackForeignRequests, typeAnswer } from './helpers';
 
 const SHOTS = !!process.env.SHOTS;
 /** Whole-page picture with the tab bar at the bottom: the viewport grows to the page for the shot. */
@@ -95,9 +95,15 @@ test('ES: the lesson inside the window frame is axe-clean in day and night (scen
 // ADR-0058: the station kiosk — one tip a day from the Library corner, below the ticket; its one button opens the
 // corner (an article or the card's tab). It never pushes the start off the first screen and makes no request.
 test('ES: the station kiosk on the Journal shows one corner tip and opens the Library corner', async ({ page }) => {
+  test.setTimeout(180_000);
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   const kiosk = page.getByTestId('corner-kiosk');
+  // day 1 is calm (owner decision 11 Dec 2026): the kiosk appears after the first visit
+  await expect(kiosk).toHaveCount(0);
+  await startSession(page, 2);
+  await runSession(page, 'es');
+  await closeStamp(page);
   await kiosk.scrollIntoViewIfNeeded();
   await expect(kiosk).toHaveCount(1);
   await expect(kiosk.locator('.corner-kiosk-title')).toHaveAttribute('lang', /^es/);
@@ -139,7 +145,7 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(page.getByTestId('start')).toHaveCount(1);
   // the time choice and the place/sound choice are two chips on the ticket (each opens a small sheet)
   await expect(page.getByTestId('ticket').getByTestId('time-chip')).toHaveText('5 min');
-  await expect(page.getByTestId('ticket').getByTestId('place-chip')).toContainText('Sound on');
+  await expect(page.getByTestId('ticket').getByTestId('place-chip')).toHaveAttribute('aria-label', /Sound on/);
   await expect(page.getByTestId('goal-ring')).toBeVisible();
   // one passport, in Me (owner decision 9 Dec 2026): the Journal has no passport of its own
   await expect(page.getByTestId('passport')).toHaveCount(0);

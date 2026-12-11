@@ -353,7 +353,7 @@ function JournalHome() {
             <CornerKiosk lang={lang} className="j-kiosk" />
           </Suspense>
         )}
-        {settled && goal && (
+        {goal && (
           <div className="j-ringrow">
             <button type="button" className="ringbtn" aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
               <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
@@ -361,7 +361,7 @@ function JournalHome() {
             <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
           </div>
         )}
-        {settled && guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} variety={place?.variety} />}
+        {guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} variety={place?.variety} />}
         {settled && (
           <Suspense fallback={null}>
             <CultureStrip />

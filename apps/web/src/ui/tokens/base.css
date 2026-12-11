@@ -338,7 +338,8 @@ ins { text-decoration: none; }
 .variety-label { font-weight: 600; }
 
 /* owner decision 11 Dec 2026 (declutter): compact tiles — icon on top, one or two words, three across on a phone */
-.tiles-compact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tiles-compact { display: flex; flex-wrap: wrap; }
+.tiles-compact > .tile { flex: 1 1 96px; }
 .tiles-compact > .tile { min-height: 92px; align-items: center; justify-content: center; text-align: center; padding: var(--s-3) var(--s-2); font-size: 0.95rem; }
 .tiles-compact > .tile > span:last-child { overflow-wrap: normal; }
 .infobtn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--c-text-muted, currentColor); cursor: pointer; }

@@ -60,7 +60,7 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   for (const p of o.packs) {
     const card = page.getByTestId(`pack-${p.id}`);
     await card.locator('button.choice').click();
-    if (p.role === 'trial') await card.getByRole('button', { name: 'Just try it' }).click();
+    if (p.role === 'trial') await card.getByRole('button', { name: 'Just try it', exact: true }).click();
   }
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'Where are you now?' }).waitFor();

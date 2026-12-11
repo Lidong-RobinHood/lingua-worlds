@@ -47,15 +47,13 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   await page.setViewportSize({ width: 412, height: 839 });
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }], tour: true });
   await pickMinutes(page, 2);
+  // Playwright's locator click on the time chip scrolls the shorter day-1 page to its end (a real tap at the same
+  // point does not, checked 11 Dec 2026); back to the top so the first-screen check measures the layout, not the tool
+  await page.evaluate(() => window.scrollTo(0, 0));
 
-  // 1. the chapter card: chapter 1 at Valencia, its goal and ONE next step (the first visit, where the letter waits)
+  // 1. day 1 is calm (owner decision 11 Dec 2026, declutter): no chapter card before the first visit
   const card = page.getByTestId('chapter-card');
-  await expect(card).toHaveAttribute('data-chapter', '1');
-  await expect(card).toHaveAttribute('data-step', 'start');
-  await expect(card.getByRole('heading', { level: 2 })).toHaveText('Chapter 1 · Valencia');
-  await expect(card).toContainText('Find the stall from the first page with Carmen.');
-  await expect(card.getByTestId('chapter-next')).toHaveText('Next: your first visit. Carmen’s letter waits there.');
-  await expect(card.getByTestId('chapter-go')).toHaveCount(0);
+  await expect(card).toHaveCount(0);
   // tip 1 of the tour takes the window strip's place; the start stays on the first screen
   const tour = page.getByTestId('tour');
   await expect(tour).toHaveAttribute('data-tip', '1');
@@ -64,16 +62,6 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   await startOnFirstScreen(page);
   await expect(page.getByTestId('journal')).not.toContainText(/streak|XP|points|overdue|missed|locked|deadline/i);
   await bothModes(page, 'es-story-journal-tour');
-  // the story sheet: the letter (TL first, translation on request), the chapters with honest states, the second journal
-  await card.getByTestId('chapter-read').click();
-  const sheet = page.getByTestId('plot-sheet');
-  await expect(sheet.getByTestId('plot-line').first()).toHaveAttribute('lang', /^es/);
-  await expect(sheet.getByTestId('plot-line').first()).toContainText('Soy Carmen');
-  await expect(sheet.getByTestId('plot-chapter')).toHaveText([/Chapter 1 · Valencia.*You are here · Visits: 0 of 3/, /Chapter 2 · Tarragona.*Opens at A1/, /Chapter 3 · Barcelona.*Opens at A2/, /Chapter 4 · Zaragoza.*Opens at B1/, /Chapter 5 · Córdoba.*Opens at B2/, /Chapter 6 · Seville.*Opens at C1/, /Chapter 1 · Cancún.*Opens at A2/, /Chapter 2 · Valladolid.*Opens at B1/, /Chapter 3 · Chichén Itzá.*Opens at B1/, /Chapter 4 · Izamal.*Opens at B2/, /Chapter 5 · Mérida.*Opens at B2/]);
-  await expect(sheet).toContainText('A second journal');
-  await bothModes(page);
-  await sheet.getByTestId('sheet-close').click();
-
   // 2. the tour survives a reload
   await page.reload();
   await expect(page.getByTestId('tour')).toHaveAttribute('data-tip', '1');
@@ -103,12 +91,25 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   await bothModes(page);
   await closeStamp(page);
 
-  // 5. back on the Journal: the card moved on (visit 2 of 3, any day), tip 4 points at the trip map
+  // 5. back on the Journal: the card appears, moved on (visit 2 of 3, any day), tip 4 points at the trip map
+  await expect(card).toHaveAttribute('data-chapter', '1');
   await expect(card).toHaveAttribute('data-step', 'visit');
+  await expect(card.getByRole('heading', { level: 2 })).toHaveText('Chapter 1 · Valencia');
+  await expect(card).toContainText('Find the stall from the first page with Carmen.');
   await expect(card.getByTestId('chapter-next')).toHaveText('Next: visit 2 of 3 here, any day you like.');
   await expect(page.getByTestId('tour')).toHaveAttribute('data-tip', '4');
   await startOnFirstScreen(page);
   await shot(page, 'es-story-journal-after');
+  // the story sheet: the letter (TL first, translation on request), the chapters with honest states, the second journal
+  await card.getByTestId('chapter-read').click();
+  const sheet = page.getByTestId('plot-sheet');
+  await expect(sheet.getByTestId('plot-line').first()).toHaveAttribute('lang', /^es/);
+  await expect(sheet.getByTestId('plot-line').first()).toContainText('Soy Carmen');
+  await expect(sheet.getByTestId('plot-chapter')).toHaveText([/Chapter 1 · Valencia.*You are here · Visits: 1 of 3/, /Chapter 2 · Tarragona.*Opens at A1/, /Chapter 3 · Barcelona.*Opens at A2/, /Chapter 4 · Zaragoza.*Opens at B1/, /Chapter 5 · Córdoba.*Opens at B2/, /Chapter 6 · Seville.*Opens at C1/, /Chapter 1 · Cancún.*Opens at A2/, /Chapter 2 · Valladolid.*Opens at B1/, /Chapter 3 · Chichén Itzá.*Opens at B1/, /Chapter 4 · Izamal.*Opens at B2/, /Chapter 5 · Mérida.*Opens at B2/]);
+  await expect(sheet).toContainText('A second journal');
+  await bothModes(page);
+  await sheet.getByTestId('sheet-close').click();
+
   await page.getByTestId('tour-trip').click();
 
   // 6. the Trip: the chapter it is in and what closes it; each stop names its chapter; the second journal; tip 4 ends the tour
@@ -163,9 +164,8 @@ for (const P of [
       test.setTimeout(180_000);
       await page.setViewportSize({ width: 412, height });
       await onboard(page, { packs: [{ id: P.id, role: 'study', level: 'beginner' }], tour: true });
-      const card = page.getByTestId('chapter-card');
-      await expect(card.getByRole('heading', { level: 2 })).toHaveText(`Chapter 1 · ${P.city}`);
-      await expect(card).toHaveAttribute('data-step', 'start');
+      // day 1 is calm (owner decision 11 Dec 2026): the chapter card appears after the first visit
+      await expect(page.getByTestId('chapter-card')).toHaveCount(0);
       await expect(page.getByTestId('tour')).toHaveAttribute('data-tip', '1');
       if (height === 839) await startOnFirstScreen(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

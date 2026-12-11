@@ -162,7 +162,7 @@ test('calendar default region follows the study language (ADR-0057): fresh profi
 });
 
 test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via the Easter rule, archive open', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   await page.clock.install({ time: new Date('2027-01-03T10:00:00') });
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
   // Spain is part of the default (ADR-0057: Spain and Mexico); picking it explicitly is remembered as a manual choice
@@ -182,6 +182,12 @@ test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via
   const pl = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; calendarRegion?: string }[];
   expect(pl.find((r) => r.lang === LANG)!.calendarRegion).toBe('ES');
   await page.getByRole('button', { name: 'Back' }).click();
+  // day 1 is calm (owner decision 11 Dec 2026): the "this week" strip appears after the first visit
+  await tab(page, 'Journal');
+  await expect(page.getByTestId('culture-strip')).toHaveCount(0);
+  await startSession(page, 2);
+  await runSession(page, LANG);
+  await closeStamp(page);
   const strip = page.getByTestId('culture-strip');
   await expect(strip).toContainText('This week:');
   await expect(strip.getByRole('button', { name: 'Día de Reyes' })).toHaveAttribute('lang', 'es-ES');

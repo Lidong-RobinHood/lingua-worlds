@@ -31,7 +31,10 @@ test('switching to Deutsch applies to every screen without a reload', async ({ p
   await expect(page.getByRole('heading', { name: 'Deine Reise' })).toBeVisible();
   await tabbar.getByRole('button', { name: 'Üben', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Üben' })).toBeVisible();
-  await expect(page.getByText('Zusätzliches Üben, wann immer du magst.')).toBeVisible();
+  // the lead sits behind the ⓘ (owner decision 11 Dec 2026, declutter)
+  await page.getByTestId('practice-info').click();
+  await expect(page.getByTestId('practice-info-sheet').getByText('Zusätzliches Üben, wann immer du magst.')).toBeVisible();
+  await page.getByTestId('practice-info-sheet').getByTestId('sheet-close').click();
   await tabbar.getByRole('button', { name: 'Ich', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Dein Fortschritt' })).toBeVisible();
   // a session card
