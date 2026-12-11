@@ -15,6 +15,7 @@ const VOICE_ROWS = { 'voicevox:2': 'voicevox-shikoku-metan', 'kokoro:ff_siwis': 
  */
 const DATA_ROWS = {
   'packages/packs/ja/content/lookup/glossary.json': ['jmdict', 'unidic-2.1.2'],
+  'packages/packs/es/content/freq/ranks.json': ['wordfreq-3.1.1'],
   'packages/packs/ja/content/lookup/script.json': ['kanjidic2', 'unidic-2.1.2'],
   'packages/packs/ja/content/lookup/tokens.json': ['unidic-2.1.2'],
   // ADR-0063: gap readings (kana) come from the same tokens

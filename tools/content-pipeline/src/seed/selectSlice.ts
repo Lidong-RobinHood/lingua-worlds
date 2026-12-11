@@ -65,3 +65,17 @@ export function pickFixtureLexemes(entries: LexemeItem[], count: number, exclude
   const sorted = entries.filter((e) => e.active && !excludeDomains.includes(e.domain)).sort((a, b) => a.difficulty - b.difficulty || (a.id < b.id ? -1 : 1));
   return pickSeedLexemes(sorted.map((e) => e.id), new Map(sorted.map((e) => [e.id, { ...e, seed: true }])), count);
 }
+
+/**
+ * Every lexeme of the kept domains, tracked and receptive alike (ADR-0078, words 1–4,000: each gets its own 6 contexts).
+ * The ids of the earlier slice keep their order first (stable unit order for existing learners; ids no longer in the
+ * lexicon are dropped), then the rest by difficulty, then id.
+ */
+export function pickAllLexemes(entries: LexemeItem[], earlier: string[], excludeDomains: string[] = []): string[] {
+  const kept = entries.filter((e) => !excludeDomains.includes(e.domain));
+  const ids = new Set(kept.map((e) => e.id));
+  const first = earlier.filter((id) => ids.has(id));
+  const seen = new Set(first);
+  const rest = kept.filter((e) => !seen.has(e.id)).sort((a, b) => a.difficulty - b.difficulty || (a.id < b.id ? -1 : 1));
+  return [...first, ...rest.map((e) => e.id)];
+}

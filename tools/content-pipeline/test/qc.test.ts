@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { coverageAt, formFragments, gapShape, q13, q14, q20, q21, q22, q3, similarity } from '../src/qc/checks.ts';
-import { pickGrammar, pickSeedLexemes } from '../src/seed/selectSlice.ts';
+import { pickAllLexemes, pickGrammar, pickSeedLexemes } from '../src/seed/selectSlice.ts';
 import type { GrammarItem, LexemeItem } from '../src/lib/curriculum.ts';
 import type { S1Context } from '../src/qc/schemas.ts';
 
@@ -71,6 +71,11 @@ describe('slice selection', () => {
     const m = new Map([e('a1', 'A'), e('a2', 'A'), e('a3', 'A'), e('b1', 'B'), e('c1', 'C')].map((x) => [x.id, x]));
     expect(pickSeedLexemes(['a1', 'a2', 'a3', 'b1', 'c1'], m, 4)).toEqual(['a1', 'b1', 'c1', 'a2']);
     expect(() => pickSeedLexemes(['zz'], m, 1)).toThrow();
+  });
+  it('all lexemes (ADR-0078 words 1–4,000): earlier slice ids keep their order, then every entry of the kept domains by difficulty, tracked and receptive alike', () => {
+    const e = (id: string, domain: string, difficulty: number, active: boolean): LexemeItem => ({ id, lemma: id, reading: null, pos: 'n', glosses: {}, domain, active, seed: false, difficulty });
+    const all = [e('x', 'D', 30, true), e('y', 'D', 10, false), e('old2', 'D', 5, true), e('old1', 'D', 40, true), e('fw', 'function words', 1, false), e('z', 'E', 10, true)];
+    expect(pickAllLexemes(all, ['old1', 'old2', 'gone'], ['function words'])).toEqual(['old1', 'old2', 'y', 'z', 'x']);
   });
   it('grammar: range, threaded first, prereqs inside the slice come first', () => {
     const items = [

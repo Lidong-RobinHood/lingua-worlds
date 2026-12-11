@@ -83,7 +83,7 @@ CI (`pnpm check:licences`): every file under `assets/`, `packages/packs/*/conten
 | KRADFILE (EDRDG) | EDRDG licence (CC BY-SA 4.0) | not used | |
 | KanjiVG | CC BY-SA 3.0 (verify) | commit (needed kanji only) | attribution |
 | Lexique 4.15 | CC BY-SA 4.0 (verified W3) | commit (trimmed) | French frequency cross-check for S0 |
-| wordfreq data (ja, fr, es word frequencies) | CC BY-SA 4.0 for the data, Apache-2.0 for the code (as researched; **not yet verified** — check the project page and add the ledger row before the first S0 run, M3) | build-time only; derived ranks committed in the pack's share-alike data folder | S0 open frequency source (LANGUAGE_PACK_SPEC §9.1); data frozen in 2024, so ranks reflect older web/subtitle text |
+| wordfreq data (ja, fr, es word frequencies) | CC BY-SA 4.0 for the data, Apache-2.0 for the code (verified on the project README 11 Dec 2026; ledger row `wordfreq-3.1.1`; ES ranks first, ADR-0078) | build-time only; derived ranks committed in the pack's share-alike data folder | S0 open frequency source (LANGUAGE_PACK_SPEC §9.1); data frozen in 2024, so ranks reflect older web/subtitle text |
 | Wiktionary/Wiktextract subsets | CC BY-SA (Wikimedia) | commit (subset, build-time) | credit Wiktionary and kaikki.org |
 | Tatoeba sentences | CC BY 2.0 FR; CC0 file | commit (prefer CC0 file) | no Tatoeba audio (per-file licences) |
 | UniDic (build-time tokeniser) | BSD-3 (UniDic 2.1.2 via unidic-lite 1.0.8: GPL/LGPL/BSD triple licence, BSD option; verified 2026-12-03, ledger row `unidic-2.1.2`) | not shipped; derived readings/accents committed | credit in CREDITS/NOTICE |

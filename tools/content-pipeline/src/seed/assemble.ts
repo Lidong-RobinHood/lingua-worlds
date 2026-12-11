@@ -141,7 +141,7 @@ const units = ids.map((id, order) => {
     ...(gi?.clusterId ? { clusterId: gi.clusterId } : {}),
     ...(le ? { lemmaKey: `${le.lemma}|${le.reading ?? ''}|${le.pos}` } : {}),
     ...(rec.register?.value ? { register: rec.register.value } : {}),
-    json: { record: rec, tier: 'tracked', sliceId: slice.sliceId, order },
+    json: { record: rec, tier: le && !le.active ? 'receptive' : 'tracked', sliceId: slice.sliceId, order },
   };
 });
 const stripId = ({ id: _id, ...c }: NumberedCtx): S1Context => c;

@@ -4,7 +4,7 @@ export interface SeedSliceDef {
   lang: string;
   sliceId: string;
   grammar: { dFrom: number; dTo: number; count: number; preferClusters?: string[] };
-  lexemes: { from: 'seedList' | 'fixture'; count: number; excludeDomains?: string[] };
+  lexemes: { from: 'seedList' | 'fixture' | 'all'; count: number; excludeDomains?: string[] };
   floorStarter: { scenes: number; natural: number; culture: number };
   supportLanguages: string[];
 }
@@ -17,5 +17,7 @@ export const SEED_SLICES: Record<string, SeedSliceDef> = {
   // M7 es-pilot (LANGUAGE_PACK_SPEC §9.1): every grammar item d ≤ 62; lexemes without S0 ranks (ADR-0045, Proposed):
   // the active (tracked) lexemes outside the function-word domains, lowest difficulty, domain round-robin — the
   // same rule as the M1 es-fixture, so the 30 fixture units keep their ids. Floor targets = pilot † minimums.
-  es: { pack: 'es', lang: 'es', sliceId: 'es-pilot', grammar: { dFrom: 0, dTo: 100, count: 1000 }, lexemes: { from: 'fixture', count: 1000, excludeDomains: ['function words and core verbs', 'pronouns, prepositions, determiners'] }, floorStarter: { scenes: 12, natural: 20, culture: 15 }, supportLanguages: ['en', 'de', 'zh'] },
+  // ADR-0078 words 1–4,000 (owner, 11 Dec 2026: all at once): every lexeme outside the function-word domains, tracked
+  // and receptive alike, the earlier slice's ids first in their order.
+  es: { pack: 'es', lang: 'es', sliceId: 'es-pilot', grammar: { dFrom: 0, dTo: 100, count: 1000 }, lexemes: { from: 'all', count: 100000, excludeDomains: ['function words and core verbs', 'pronouns, prepositions, determiners', 'function words'] }, floorStarter: { scenes: 12, natural: 20, culture: 15 }, supportLanguages: ['en', 'de', 'zh'] },
 };
