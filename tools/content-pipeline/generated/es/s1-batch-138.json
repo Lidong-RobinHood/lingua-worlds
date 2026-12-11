@@ -1,0 +1,2025 @@
+{
+ "promptVersion": "contexts@1",
+ "units": [
+  {
+   "unitId": "es.lexeme.asesor",
+   "contexts": [
+    {
+     "text": "Nuestro asesor revisará el contrato con el proveedor antes de firmarlo.",
+     "register": "formal",
+     "situation": "supplier email",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      14
+     ],
+     "gloss": {
+      "en": "Our adviser will review the contract with the supplier before signing it.",
+      "de": "Unser Berater wird den Vertrag mit dem Lieferanten vor der Unterschrift prüfen.",
+      "zh": "我们的顾问会在签字前审核与供应商的合同。"
+     }
+    },
+    {
+     "text": "El asesor externo recomienda revisar las piezas cada semana.",
+     "register": "neutral",
+     "situation": "quality meeting",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      9
+     ],
+     "gloss": {
+      "en": "The external consultant recommends checking the parts every week.",
+      "de": "Der externe Berater empfiehlt, die Teile jede Woche zu prüfen.",
+      "zh": "外部顾问建议每周检查零件。"
+     }
+    },
+    {
+     "text": "¿Conoces a algún asesor fiscal bueno? Tengo que hacer la declaración de la renta.",
+     "register": "casual",
+     "situation": "office small talk",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      17,
+      23
+     ],
+     "gloss": {
+      "en": "Do you know a good tax adviser? I have to do my income tax return.",
+      "de": "Kennst du einen guten Steuerberater? Ich muss meine Steuererklärung machen.",
+      "zh": "你认识好的税务顾问吗？我得报个税。"
+     }
+    },
+    {
+     "text": "El asesor del banco nos invitó a comer para hablar del préstamo.",
+     "register": "formal",
+     "situation": "restaurant",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      9
+     ],
+     "gloss": {
+      "en": "The bank's adviser invited us to lunch to talk about the loan.",
+      "de": "Der Bankberater lud uns zum Essen ein, um über den Kredit zu sprechen.",
+      "zh": "银行顾问请我们吃饭，谈贷款的事。"
+     }
+    },
+    {
+     "text": "La tienda de muebles ofrece un asesor gratuito para decorar tu piso.",
+     "register": "neutral",
+     "situation": "shopping",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      31,
+      37
+     ],
+     "gloss": {
+      "en": "The furniture shop offers a free adviser to help decorate your flat.",
+      "de": "Das Möbelhaus bietet einen kostenlosen Berater für die Einrichtung deiner Wohnung an.",
+      "zh": "家具店提供免费顾问帮你布置房子。"
+     }
+    },
+    {
+     "text": "Mi asesora de viajes me dijo que en abril llueve mucho allí.",
+     "register": "casual",
+     "situation": "weather and seasons",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      3,
+      10
+     ],
+     "gloss": {
+      "en": "My travel adviser told me it rains a lot there in April.",
+      "de": "Meine Reiseberaterin sagte mir, dass es dort im April viel regnet.",
+      "zh": "我的旅行顾问告诉我那里四月雨很多。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.bancario",
+   "contexts": [
+    {
+     "text": "El sector bancario ganó más dinero este año gracias a los tipos de interés.",
+     "register": "neutral",
+     "situation": "news about the economy",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      10,
+      18
+     ],
+     "gloss": {
+      "en": "The banking sector earned more money this year thanks to interest rates.",
+      "de": "Der Bankensektor verdiente dieses Jahr dank der Zinsen mehr Geld.",
+      "zh": "得益于利率，银行业今年赚得更多。"
+     }
+    },
+    {
+     "text": "Mi padre pasó el domingo intentando entender un recibo bancario.",
+     "register": "casual",
+     "situation": "family weekend",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      55,
+      63
+     ],
+     "gloss": {
+      "en": "My father spent Sunday trying to understand a bank statement.",
+      "de": "Mein Vater verbrachte den Sonntag damit, einen Kontoauszug zu verstehen.",
+      "zh": "我爸爸花了整个星期天想弄懂一张银行单据。"
+     }
+    },
+    {
+     "text": "¿Ha visto usted que habrá nuevas comisiones bancarias el próximo año?",
+     "register": "formal",
+     "situation": "friend chat",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      44,
+      53
+     ],
+     "gloss": {
+      "en": "Have you seen that there will be new bank charges next year?",
+      "de": "Haben Sie gesehen, dass es nächstes Jahr neue Bankgebühren gibt?",
+      "zh": "您看到明年会有新的银行手续费了吗？"
+     }
+    },
+    {
+     "text": "Para pagar la consulta, necesito sus datos bancarios.",
+     "register": "neutral",
+     "situation": "doctor appointment booking",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      43,
+      52
+     ],
+     "gloss": {
+      "en": "To pay for the appointment, I need your bank details.",
+      "de": "Um die Sprechstunde zu bezahlen, brauche ich Ihre Bankdaten.",
+      "zh": "支付诊费需要您的银行信息。"
+     }
+    },
+    {
+     "text": "La app es cómoda, pero hacer una transferencia bancaria tarda siglos.",
+     "register": "casual",
+     "situation": "online review of a product",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      47,
+      55
+     ],
+     "gloss": {
+      "en": "The app is handy, but making a bank transfer takes ages.",
+      "de": "Die App ist praktisch, aber eine Banküberweisung dauert ewig.",
+      "zh": "这个应用挺方便，但银行转账慢得要命。"
+     }
+    },
+    {
+     "text": "Le rogamos que nos envíe el justificante bancario para preparar el envío.",
+     "register": "formal",
+     "situation": "logistics update",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      41,
+      49
+     ],
+     "gloss": {
+      "en": "Please send us the bank receipt so we can prepare the shipment.",
+      "de": "Bitte senden Sie uns den Zahlungsbeleg der Bank, damit wir den Versand vorbereiten können.",
+      "zh": "请将银行付款凭证发给我们，以便准备发货。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.bravo",
+   "contexts": [
+    {
+     "text": "Los vecinos se quejan del perro bravo de la finca, que ladra a todo el mundo.",
+     "register": "casual",
+     "situation": "customer complaint",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      32,
+      37
+     ],
+     "gloss": {
+      "en": "The residents complain about the fierce dog on the estate, which barks at everyone.",
+      "de": "Die Anwohner beschweren sich über den bissigen Hund auf dem Grundstück, der jeden anbellt.",
+      "zh": "居民们投诉那个庄园里的凶狗，见人就叫。"
+     }
+    },
+    {
+     "text": "En la excursión del club veremos caballos bravos que viven libres en la sierra.",
+     "register": "formal",
+     "situation": "hobby club",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      42,
+      48
+     ],
+     "gloss": {
+      "en": "On the club outing we'll see wild horses that live free in the hills.",
+      "de": "Beim Vereinsausflug sehen wir wilde Pferde, die frei in den Bergen leben.",
+      "zh": "俱乐部出游时我们会看到在山里自由生活的野马。"
+     }
+    },
+    {
+     "text": "El barco con las piezas no pudo salir porque el mar estaba muy bravo.",
+     "register": "neutral",
+     "situation": "supplier email",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      63,
+      68
+     ],
+     "gloss": {
+      "en": "The ship with the parts couldn't leave because the sea was very rough.",
+      "de": "Das Schiff mit den Teilen konnte nicht auslaufen, weil das Meer sehr rau war.",
+      "zh": "运零件的船没法出发，因为海上风浪太大。"
+     }
+    },
+    {
+     "text": "En la reunión el jefe estaba más bravo que un toro por los errores del lote.",
+     "register": "casual",
+     "situation": "quality meeting",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      33,
+      38
+     ],
+     "gloss": {
+      "en": "At the meeting the boss was as angry as a bull about the errors in the batch.",
+      "de": "In der Besprechung war der Chef wegen der Fehler in der Charge wütend wie ein Stier.",
+      "zh": "会上老板因为那批货的错误气得像头公牛。"
+     }
+    },
+    {
+     "text": "Mi compañera veraneó en una costa brava, con olas enormes y mucho viento.",
+     "register": "neutral",
+     "situation": "office small talk",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      34,
+      39
+     ],
+     "gloss": {
+      "en": "My colleague spent the summer on a wild coast, with huge waves and lots of wind.",
+      "de": "Meine Kollegin verbrachte den Sommer an einer wilden Küste mit riesigen Wellen und viel Wind.",
+      "zh": "我同事在一处荒野海岸度夏，那里浪很大，风也很大。"
+     }
+    },
+    {
+     "text": "El restaurante del pueblo sirve carne de toro bravo criado en la región.",
+     "register": "formal",
+     "situation": "restaurant",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      46,
+      51
+     ],
+     "gloss": {
+      "en": "The village restaurant serves meat from fighting bulls raised in the region.",
+      "de": "Das Dorfrestaurant serviert Fleisch von Kampfstieren aus der Region.",
+      "zh": "村里的餐馆供应本地饲养的斗牛的肉。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.centrar",
+   "contexts": [
+    {
+     "text": "Centrémonos en los pedidos urgentes y dejemos el resto para mañana.",
+     "register": "formal",
+     "situation": "purchase order call",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      11
+     ],
+     "gloss": {
+      "en": "Let's focus on the urgent orders and leave the rest for tomorrow.",
+      "de": "Konzentrieren wir uns auf die dringenden Bestellungen und lassen den Rest für morgen.",
+      "zh": "我们先集中处理紧急订单，其余的留到明天。"
+     }
+    },
+    {
+     "text": "Este mes vamos a centrar la producción en los modelos de invierno.",
+     "register": "neutral",
+     "situation": "production planning",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      17,
+      24
+     ],
+     "gloss": {
+      "en": "This month we're going to focus production on the winter models.",
+      "de": "Diesen Monat konzentrieren wir die Produktion auf die Wintermodelle.",
+      "zh": "这个月我们要把生产集中在冬季款上。"
+     }
+    },
+    {
+     "text": "El banco decidió centrar su negocio en las pequeñas empresas.",
+     "register": "casual",
+     "situation": "news about the economy",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      17,
+      24
+     ],
+     "gloss": {
+      "en": "The bank decided to focus its business on small companies.",
+      "de": "Die Bank beschloss, ihr Geschäft auf kleine Unternehmen zu konzentrieren.",
+      "zh": "银行决定把业务重点放在小企业上。"
+     }
+    },
+    {
+     "text": "Mi padre tardó una hora en centrar el cuadro en la pared del salón.",
+     "register": "formal",
+     "situation": "family weekend",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      27,
+      34
+     ],
+     "gloss": {
+      "en": "My father took an hour to centre the picture on the living-room wall.",
+      "de": "Mein Vater brauchte eine Stunde, um das Bild an der Wohnzimmerwand mittig aufzuhängen.",
+      "zh": "我爸爸花了一个小时才把画在客厅墙上挂正。"
+     }
+    },
+    {
+     "text": "No puedo centrarme en el estudio con tanto ruido.",
+     "register": "neutral",
+     "situation": "friend chat",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      18
+     ],
+     "gloss": {
+      "en": "I can't concentrate on studying with so much noise.",
+      "de": "Bei so viel Lärm kann ich mich nicht aufs Lernen konzentrieren.",
+      "zh": "这么吵，我没法专心学习。"
+     }
+    },
+    {
+     "text": "El médico quiere centrar la revisión en la espalda, que es lo que me duele.",
+     "register": "casual",
+     "situation": "doctor appointment booking",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      17,
+      24
+     ],
+     "gloss": {
+      "en": "The doctor wants to focus the check-up on my back, which is what hurts.",
+      "de": "Der Arzt will die Untersuchung auf den Rücken konzentrieren, der mir wehtut.",
+      "zh": "医生想把检查重点放在背部，那里是我疼的地方。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.che",
+   "contexts": [
+    {
+     "text": "Al llegar a Valencia, el taxista me dijo: «¡Che, qué calor hace hoy!».",
+     "register": "neutral",
+     "situation": "business trip",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      44,
+      47
+     ],
+     "gloss": {
+      "en": "When I arrived in Valencia, the taxi driver said to me: 'Hey, it's so hot today!'",
+      "de": "Als ich in Valencia ankam, sagte der Taxifahrer zu mir: „Mensch, ist das heute heiß!“",
+      "zh": "我到瓦伦西亚时，出租车司机对我说：“嘿，今天真热啊！”"
+     }
+    },
+    {
+     "text": "Che, ¿has oído? El tren de las ocho va con retraso.",
+     "register": "casual",
+     "situation": "train announcement",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      3
+     ],
+     "gloss": {
+      "en": "Hey, did you hear? The eight o'clock train is running late.",
+      "de": "Du, hast du gehört? Der Zug um acht hat Verspätung.",
+      "zh": "嘿，你听说了吗？八点的火车晚点了。"
+     }
+    },
+    {
+     "text": "Che, esto no puede ser: me han cobrado dos veces el mismo billete.",
+     "register": "formal",
+     "situation": "customer complaint",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      3
+     ],
+     "gloss": {
+      "en": "Hey, this can't be right: they've charged me twice for the same ticket.",
+      "de": "Mensch, das kann doch nicht sein: Man hat mir dieselbe Fahrkarte zweimal berechnet.",
+      "zh": "嘿，这不对吧：同一张票他们收了我两次钱。"
+     }
+    },
+    {
+     "text": "Che, ¿quién trae la paella el domingo al club?",
+     "register": "neutral",
+     "situation": "hobby club",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      3
+     ],
+     "gloss": {
+      "en": "Hey, who's bringing the paella to the club on Sunday?",
+      "de": "Du, wer bringt am Sonntag die Paella in den Club mit?",
+      "zh": "嘿，星期天谁带海鲜饭去俱乐部？"
+     }
+    },
+    {
+     "text": "Che, Pepe, ¿cuándo me mandas las naranjas que te pedí?",
+     "register": "casual",
+     "situation": "supplier email",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      3
+     ],
+     "gloss": {
+      "en": "Hey Pepe, when are you sending me the oranges I ordered?",
+      "de": "Du, Pepe, wann schickst du mir die Orangen, die ich bestellt habe?",
+      "zh": "嘿，佩佩，我订的橙子你什么时候发？"
+     }
+    },
+    {
+     "text": "Mi compañero argentino empezó la reunión con un «che, escuchad todos» y nos reímos.",
+     "register": "formal",
+     "situation": "quality meeting",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      49,
+      52
+     ],
+     "gloss": {
+      "en": "My Argentinian colleague started the meeting with a 'hey, everyone listen' and we laughed.",
+      "de": "Mein argentinischer Kollege begann die Besprechung mit einem „he, hört alle zu“, und wir lachten.",
+      "zh": "我的阿根廷同事用一句“嘿，大家听着”开始了会议，我们都笑了。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.chocolate",
+   "contexts": [
+    {
+     "text": "Con este frío, lo que apetece es un chocolate caliente con churros.",
+     "register": "casual",
+     "situation": "weather and seasons",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      36,
+      45
+     ],
+     "gloss": {
+      "en": "In this cold, what you feel like is a hot chocolate with churros.",
+      "de": "Bei dieser Kälte hat man Lust auf eine heiße Schokolade mit Churros.",
+      "zh": "这么冷的天，最想来一杯热巧克力配油条。"
+     }
+    },
+    {
+     "text": "La pastelería de la esquina hace un pastel de chocolate buenísimo.",
+     "register": "formal",
+     "situation": "neighbourhood",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      46,
+      55
+     ],
+     "gloss": {
+      "en": "The cake shop on the corner makes an excellent chocolate cake.",
+      "de": "Die Konditorei an der Ecke macht einen hervorragenden Schokoladenkuchen.",
+      "zh": "街角那家甜品店的巧克力蛋糕特别好吃。"
+     }
+    },
+    {
+     "text": "Queremos pedir cien tabletas de chocolate negro para Navidad.",
+     "register": "neutral",
+     "situation": "purchase order call",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      32,
+      41
+     ],
+     "gloss": {
+      "en": "We'd like to order a hundred bars of dark chocolate for Christmas.",
+      "de": "Wir möchten für Weihnachten hundert Tafeln Zartbitterschokolade bestellen.",
+      "zh": "我们想为圣诞节订一百块黑巧克力。"
+     }
+    },
+    {
+     "text": "En la fábrica tuvimos que parar porque el chocolate se quemó en la máquina.",
+     "register": "casual",
+     "situation": "production planning",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      42,
+      51
+     ],
+     "gloss": {
+      "en": "At the factory we had to stop because the chocolate burned in the machine.",
+      "de": "In der Fabrik mussten wir anhalten, weil die Schokolade in der Maschine angebrannt war.",
+      "zh": "工厂不得不停工，因为巧克力在机器里烧焦了。"
+     }
+    },
+    {
+     "text": "El precio del chocolate ha subido por la mala cosecha de cacao.",
+     "register": "neutral",
+     "situation": "news about the economy",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      23
+     ],
+     "gloss": {
+      "en": "The price of chocolate has risen because of the poor cocoa harvest.",
+      "de": "Der Schokoladenpreis ist wegen der schlechten Kakaoernte gestiegen.",
+      "zh": "由于可可歉收，巧克力涨价了。"
+     }
+    },
+    {
+     "text": "Para el cumpleaños de la abuela, preparamos una tarta de chocolate y fresas.",
+     "register": "formal",
+     "situation": "family weekend",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      57,
+      66
+     ],
+     "gloss": {
+      "en": "For grandma's birthday, we made a chocolate and strawberry cake.",
+      "de": "Zum Geburtstag der Oma haben wir eine Schokoladen-Erdbeer-Torte gemacht.",
+      "zh": "为了奶奶的生日，我们做了一个巧克力草莓蛋糕。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.científico~nm",
+   "contexts": [
+    {
+     "text": "Le informamos de que el paquete para la científica del laboratorio llegará el lunes.",
+     "register": "formal",
+     "situation": "logistics update",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      40,
+      50
+     ],
+     "gloss": {
+      "en": "We inform you that the parcel for the laboratory scientist will arrive on Monday.",
+      "de": "Wir teilen Ihnen mit, dass das Paket für die Wissenschaftlerin des Labors am Montag ankommt.",
+      "zh": "特此通知，寄给实验室那位女科学家的包裹将于周一送达。"
+     }
+    },
+    {
+     "text": "Un científico explicó en la cata por qué el agua muy caliente amarga el té.",
+     "register": "neutral",
+     "situation": "tea tasting",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      13
+     ],
+     "gloss": {
+      "en": "At the tasting, a scientist explained why very hot water makes tea bitter.",
+      "de": "Bei der Verkostung erklärte ein Wissenschaftler, warum sehr heißes Wasser den Tee bitter macht.",
+      "zh": "品茶会上，一位科学家解释了为什么太烫的水会让茶变苦。"
+     }
+    },
+    {
+     "text": "Un grupo de científicos viajará al Polo Sur para estudiar el hielo.",
+     "register": "casual",
+     "situation": "business trip",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      12,
+      23
+     ],
+     "gloss": {
+      "en": "A group of scientists will travel to the South Pole to study the ice.",
+      "de": "Eine Gruppe von Wissenschaftlern reist zum Südpol, um das Eis zu untersuchen.",
+      "zh": "一群科学家将前往南极研究冰层。"
+     }
+    },
+    {
+     "text": "Los científicos que asisten al congreso deben bajar en la próxima estación.",
+     "register": "formal",
+     "situation": "train announcement",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      4,
+      15
+     ],
+     "gloss": {
+      "en": "The scientists attending the conference should get off at the next station.",
+      "de": "Die Wissenschaftler, die am Kongress teilnehmen, steigen bitte an der nächsten Station aus.",
+      "zh": "参加大会的科学家们请在下一站下车。"
+     }
+    },
+    {
+     "text": "Le he escrito al servicio técnico como si fuera un científico, con datos y fotos.",
+     "register": "neutral",
+     "situation": "customer complaint",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      51,
+      61
+     ],
+     "gloss": {
+      "en": "I've written to technical support as if I were a scientist, with data and photos.",
+      "de": "Ich habe dem Kundendienst geschrieben, als wäre ich ein Wissenschaftler, mit Daten und Fotos.",
+      "zh": "我像科学家一样给售后写了信，附上了数据和照片。"
+     }
+    },
+    {
+     "text": "El sábado viene al club una científica que estudia las estrellas.",
+     "register": "casual",
+     "situation": "hobby club",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      28,
+      38
+     ],
+     "gloss": {
+      "en": "On Saturday a scientist who studies the stars is coming to the club.",
+      "de": "Am Samstag kommt eine Wissenschaftlerin in den Club, die die Sterne erforscht.",
+      "zh": "星期六有一位研究星星的女科学家来俱乐部。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.clasificación",
+   "contexts": [
+    {
+     "text": "El restaurante ha subido en la clasificación de los mejores de la ciudad.",
+     "register": "neutral",
+     "situation": "restaurant",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      31,
+      44
+     ],
+     "gloss": {
+      "en": "The restaurant has gone up in the ranking of the city's best.",
+      "de": "Das Restaurant ist in der Rangliste der besten Restaurants der Stadt aufgestiegen.",
+      "zh": "这家餐厅在全市最佳餐厅排名中上升了。"
+     }
+    },
+    {
+     "text": "En esta tienda la clasificación de los libros es un desastre, no encuentro nada.",
+     "register": "casual",
+     "situation": "shopping",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      18,
+      31
+     ],
+     "gloss": {
+      "en": "In this shop the way the books are sorted is a disaster, I can't find anything.",
+      "de": "In diesem Laden ist die Einordnung der Bücher eine Katastrophe, ich finde nichts.",
+      "zh": "这家店的图书分类一团糟，我什么都找不到。"
+     }
+    },
+    {
+     "text": "Según la clasificación oficial, este verano ha sido el más caluroso de la década.",
+     "register": "formal",
+     "situation": "weather and seasons",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      22
+     ],
+     "gloss": {
+      "en": "According to the official ranking, this summer has been the hottest of the decade.",
+      "de": "Laut offizieller Rangliste war dieser Sommer der heißeste des Jahrzehnts.",
+      "zh": "根据官方排名，今年夏天是十年来最热的。"
+     }
+    },
+    {
+     "text": "El equipo del barrio va tercero en la clasificación de la liga.",
+     "register": "neutral",
+     "situation": "neighbourhood",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      38,
+      51
+     ],
+     "gloss": {
+      "en": "The neighbourhood team is third in the league table.",
+      "de": "Die Mannschaft des Viertels steht auf Platz drei der Ligatabelle.",
+      "zh": "街区球队在联赛积分榜上排第三。"
+     }
+    },
+    {
+     "text": "El cliente pidió la clasificación de los productos por tamaño y color.",
+     "register": "casual",
+     "situation": "purchase order call",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      20,
+      33
+     ],
+     "gloss": {
+      "en": "The customer asked for the products to be classified by size and colour.",
+      "de": "Der Kunde bat um eine Einteilung der Produkte nach Größe und Farbe.",
+      "zh": "客户要求按尺寸和颜色对产品分类。"
+     }
+    },
+    {
+     "text": "La fábrica logró su clasificación para el concurso nacional de calidad.",
+     "register": "formal",
+     "situation": "production planning",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      20,
+      33
+     ],
+     "gloss": {
+      "en": "The factory achieved its qualification for the national quality competition.",
+      "de": "Das Werk schaffte die Qualifikation für den nationalen Qualitätswettbewerb.",
+      "zh": "工厂获得了参加全国质量竞赛的资格。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.clínica",
+   "contexts": [
+    {
+     "text": "He pedido cita en la clínica dental para el martes.",
+     "register": "casual",
+     "situation": "doctor appointment booking",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      21,
+      28
+     ],
+     "gloss": {
+      "en": "I've booked an appointment at the dental clinic for Tuesday.",
+      "de": "Ich habe für Dienstag einen Termin in der Zahnklinik vereinbart.",
+      "zh": "我在牙科诊所约了周二。"
+     }
+    },
+    {
+     "text": "La clínica es moderna y limpia, aunque los precios son altos.",
+     "register": "formal",
+     "situation": "online review of a product",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      10
+     ],
+     "gloss": {
+      "en": "The clinic is modern and clean, although the prices are high.",
+      "de": "Die Klinik ist modern und sauber, auch wenn die Preise hoch sind.",
+      "zh": "这家诊所现代又干净，不过价格偏高。"
+     }
+    },
+    {
+     "text": "El repartidor llevó las medicinas a la clínica antes de las ocho.",
+     "register": "neutral",
+     "situation": "logistics update",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      39,
+      46
+     ],
+     "gloss": {
+      "en": "The delivery driver took the medicines to the clinic before eight.",
+      "de": "Der Zusteller brachte die Medikamente vor acht Uhr in die Klinik.",
+      "zh": "快递员八点前把药送到了诊所。"
+     }
+    },
+    {
+     "text": "La clínica del barrio organiza una cata de té solidaria este domingo.",
+     "register": "casual",
+     "situation": "tea tasting",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      10
+     ],
+     "gloss": {
+      "en": "The local clinic is organising a charity tea tasting this Sunday.",
+      "de": "Die Klinik im Viertel veranstaltet diesen Sonntag eine Benefiz-Teeverkostung.",
+      "zh": "街区诊所这个星期天举办一场慈善品茶会。"
+     }
+    },
+    {
+     "text": "Durante el viaje me puse malo y fui a una clínica cerca del hotel.",
+     "register": "neutral",
+     "situation": "business trip",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      42,
+      49
+     ],
+     "gloss": {
+      "en": "During the trip I got ill and went to a clinic near the hotel.",
+      "de": "Während der Reise wurde ich krank und ging in eine Klinik in der Nähe des Hotels.",
+      "zh": "出差途中我病了，去了酒店附近的一家诊所。"
+     }
+    },
+    {
+     "text": "Para llegar a la clínica, bajen en la segunda parada después de la estación central.",
+     "register": "formal",
+     "situation": "train announcement",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      17,
+      24
+     ],
+     "gloss": {
+      "en": "To get to the clinic, get off at the second stop after the central station.",
+      "de": "Um zur Klinik zu gelangen, steigen Sie an der zweiten Haltestelle nach dem Hauptbahnhof aus.",
+      "zh": "去诊所请在中央车站后的第二站下车。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.combinación",
+   "contexts": [
+    {
+     "text": "El problema se debía a una combinación de calor y humedad.",
+     "register": "formal",
+     "situation": "quality meeting",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      27,
+      38
+     ],
+     "gloss": {
+      "en": "The problem was due to a combination of heat and humidity.",
+      "de": "Das Problem lag an einer Kombination aus Hitze und Feuchtigkeit.",
+      "zh": "问题是高温和潮湿共同导致的。"
+     }
+    },
+    {
+     "text": "La combinación de trabajo en casa y en la oficina gusta a casi todos.",
+     "register": "neutral",
+     "situation": "office small talk",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      14
+     ],
+     "gloss": {
+      "en": "Almost everyone likes the combination of working from home and at the office.",
+      "de": "Die Kombination aus Homeoffice und Büro gefällt fast allen.",
+      "zh": "居家和办公室结合的办公方式几乎人人都喜欢。"
+     }
+    },
+    {
+     "text": "La combinación de queso y miel está buenísima.",
+     "register": "casual",
+     "situation": "restaurant",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      14
+     ],
+     "gloss": {
+      "en": "The combination of cheese and honey is delicious.",
+      "de": "Die Kombination aus Käse und Honig ist super lecker.",
+      "zh": "奶酪配蜂蜜的组合太好吃了。"
+     }
+    },
+    {
+     "text": "¿Le parece buena la combinación de esta falda con la camisa azul?",
+     "register": "formal",
+     "situation": "shopping",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      20,
+      31
+     ],
+     "gloss": {
+      "en": "Do you think this skirt goes well with the blue shirt?",
+      "de": "Finden Sie, dass dieser Rock gut zum blauen Hemd passt?",
+      "zh": "您觉得这条裙子配蓝衬衫好看吗？"
+     }
+    },
+    {
+     "text": "La combinación de lluvia y viento hará difícil conducir mañana.",
+     "register": "neutral",
+     "situation": "weather and seasons",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      14
+     ],
+     "gloss": {
+      "en": "The combination of rain and wind will make driving difficult tomorrow.",
+      "de": "Die Kombination aus Regen und Wind wird das Autofahren morgen erschweren.",
+      "zh": "明天风雨交加，开车会很困难。"
+     }
+    },
+    {
+     "text": "Mi vecino olvidó la combinación del candado de su bici.",
+     "register": "casual",
+     "situation": "neighbourhood",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      20,
+      31
+     ],
+     "gloss": {
+      "en": "My neighbour forgot the combination of his bike lock.",
+      "de": "Mein Nachbar hat die Zahlenkombination seines Fahrradschlosses vergessen.",
+      "zh": "我邻居忘了自行车密码锁的密码。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.concepción",
+   "contexts": [
+    {
+     "text": "Mis abuelos tienen una concepción muy tradicional de la familia.",
+     "register": "neutral",
+     "situation": "family weekend",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      23,
+      33
+     ],
+     "gloss": {
+      "en": "My grandparents have a very traditional idea of the family.",
+      "de": "Meine Großeltern haben eine sehr traditionelle Vorstellung von Familie.",
+      "zh": "我爷爷奶奶对家庭的观念很传统。"
+     }
+    },
+    {
+     "text": "Tu concepción de las vacaciones es dormir hasta las doce, ¿no?",
+     "register": "casual",
+     "situation": "friend chat",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      13
+     ],
+     "gloss": {
+      "en": "Your idea of a holiday is sleeping until twelve, isn't it?",
+      "de": "Deine Vorstellung von Urlaub ist, bis zwölf zu schlafen, oder?",
+      "zh": "你理解的度假就是睡到中午十二点，对吧？"
+     }
+    },
+    {
+     "text": "Solicitamos una cita con la especialista para hablar de nuestros problemas de concepción.",
+     "register": "formal",
+     "situation": "doctor appointment booking",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      78,
+      88
+     ],
+     "gloss": {
+      "en": "We are requesting an appointment with the specialist to discuss our problems with conceiving.",
+      "de": "Wir bitten um einen Termin bei der Fachärztin, um über unsere Probleme mit der Empfängnis zu sprechen.",
+      "zh": "我们想预约专科医生，谈谈我们的受孕问题。"
+     }
+    },
+    {
+     "text": "La concepción del juego es original, pero las reglas son confusas.",
+     "register": "neutral",
+     "situation": "online review of a product",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      13
+     ],
+     "gloss": {
+      "en": "The game's concept is original, but the rules are confusing.",
+      "de": "Die Idee des Spiels ist originell, aber die Regeln sind verwirrend.",
+      "zh": "这个游戏的构思很新颖，但规则让人糊涂。"
+     }
+    },
+    {
+     "text": "La concepción del nuevo almacén permite cargar diez camiones a la vez.",
+     "register": "formal",
+     "situation": "logistics update",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      13
+     ],
+     "gloss": {
+      "en": "The design of the new warehouse allows ten lorries to be loaded at once.",
+      "de": "Die Konzeption des neuen Lagers ermöglicht es, zehn Lkw gleichzeitig zu beladen.",
+      "zh": "新仓库的设计可以同时装载十辆卡车。"
+     }
+    },
+    {
+     "text": "El maestro tiene una concepción del té muy distinta: lo toma frío y sin azúcar.",
+     "register": "casual",
+     "situation": "tea tasting",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      21,
+      31
+     ],
+     "gloss": {
+      "en": "The master has a very different idea of tea: he drinks it cold and without sugar.",
+      "de": "Der Meister hat eine ganz andere Vorstellung von Tee: Er trinkt ihn kalt und ohne Zucker.",
+      "zh": "这位老师对茶的理解很不一样：他喝冷的，不加糖。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.conservación",
+   "contexts": [
+    {
+     "text": "El club organiza una charla sobre la conservación de los bosques.",
+     "register": "casual",
+     "situation": "hobby club",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      37,
+      49
+     ],
+     "gloss": {
+      "en": "The club is organising a talk on forest conservation.",
+      "de": "Der Verein veranstaltet einen Vortrag über den Schutz der Wälder.",
+      "zh": "俱乐部举办一场关于森林保护的讲座。"
+     }
+    },
+    {
+     "text": "El proveedor explicó que la conservación del queso requiere frío constante.",
+     "register": "formal",
+     "situation": "supplier email",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      28,
+      40
+     ],
+     "gloss": {
+      "en": "The supplier explained that keeping the cheese requires constant cold.",
+      "de": "Der Lieferant erklärte, dass die Lagerung des Käses ständige Kühlung erfordert.",
+      "zh": "供应商解释说，奶酪的保存需要持续冷藏。"
+     }
+    },
+    {
+     "text": "La empresa mejora la conservación de sus productos frescos con nuevos envases.",
+     "register": "neutral",
+     "situation": "quality meeting",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      21,
+      33
+     ],
+     "gloss": {
+      "en": "The company is improving the preservation of its fresh products with new packaging.",
+      "de": "Das Unternehmen verbessert mit neuen Verpackungen die Haltbarkeit seiner Frischprodukte.",
+      "zh": "公司用新包装改善了生鲜产品的保鲜。"
+     }
+    },
+    {
+     "text": "El edificio viejo de la oficina está en mal estado de conservación.",
+     "register": "casual",
+     "situation": "office small talk",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      54,
+      66
+     ],
+     "gloss": {
+      "en": "The old office building is in a poor state of repair.",
+      "de": "Das alte Bürogebäude ist in schlechtem Erhaltungszustand.",
+      "zh": "那栋老办公楼保存状况很差。"
+     }
+    },
+    {
+     "text": "Para su buena conservación, le recomendamos guardar el postre en la nevera.",
+     "register": "formal",
+     "situation": "restaurant",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      26
+     ],
+     "gloss": {
+      "en": "To keep it in good condition, we recommend storing the dessert in the fridge.",
+      "de": "Damit es gut hält, empfehlen wir Ihnen, das Dessert im Kühlschrank aufzubewahren.",
+      "zh": "为了更好地保存，建议您把甜点放在冰箱里。"
+     }
+    },
+    {
+     "text": "Lea las instrucciones de conservación antes de abrir el paquete.",
+     "register": "neutral",
+     "situation": "shopping",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      25,
+      37
+     ],
+     "gloss": {
+      "en": "Read the storage instructions before opening the package.",
+      "de": "Lesen Sie die Lagerungshinweise, bevor Sie die Packung öffnen.",
+      "zh": "打开包装前请阅读保存说明。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.constantemente",
+   "contexts": [
+    {
+     "text": "La planta revisa constantemente la temperatura de los hornos.",
+     "register": "formal",
+     "situation": "production planning",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      17,
+      31
+     ],
+     "gloss": {
+      "en": "The plant constantly checks the temperature of the ovens.",
+      "de": "Das Werk überprüft ständig die Temperatur der Öfen.",
+      "zh": "工厂持续监测烤炉的温度。"
+     }
+    },
+    {
+     "text": "Los precios de la luz cambian constantemente.",
+     "register": "neutral",
+     "situation": "news about the economy",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      30,
+      44
+     ],
+     "gloss": {
+      "en": "Electricity prices change constantly.",
+      "de": "Die Strompreise ändern sich ständig.",
+      "zh": "电价不断变化。"
+     }
+    },
+    {
+     "text": "Mi hermano mira el móvil constantemente, incluso durante la comida.",
+     "register": "casual",
+     "situation": "family weekend",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      25,
+      39
+     ],
+     "gloss": {
+      "en": "My brother looks at his phone constantly, even during meals.",
+      "de": "Mein Bruder schaut ständig aufs Handy, sogar beim Essen.",
+      "zh": "我哥哥一直盯着手机，连吃饭时也不例外。"
+     }
+    },
+    {
+     "text": "Querida Laura: pienso en ti constantemente desde que te mudaste.",
+     "register": "formal",
+     "situation": "friend chat",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      28,
+      42
+     ],
+     "gloss": {
+      "en": "Dear Laura: I've been thinking about you constantly since you moved.",
+      "de": "Liebe Laura, seit du umgezogen bist, denke ich ständig an dich.",
+      "zh": "亲爱的劳拉：自从你搬走后，我时常想念你。"
+     }
+    },
+    {
+     "text": "La paciente llamaba constantemente para adelantar su cita.",
+     "register": "neutral",
+     "situation": "doctor appointment booking",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      20,
+      34
+     ],
+     "gloss": {
+      "en": "The patient kept calling to bring her appointment forward.",
+      "de": "Die Patientin rief ständig an, um ihren Termin vorzuverlegen.",
+      "zh": "那位病人不停地打电话想提前预约。"
+     }
+    },
+    {
+     "text": "El auricular se desconecta constantemente; no lo recomiendo.",
+     "register": "casual",
+     "situation": "online review of a product",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      27,
+      41
+     ],
+     "gloss": {
+      "en": "The earphone constantly disconnects; I don't recommend it.",
+      "de": "Der Kopfhörer trennt sich ständig; ich empfehle ihn nicht.",
+      "zh": "这款耳机老是断开连接，不推荐。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.constar",
+   "contexts": [
+    {
+     "text": "El tren consta de ocho vagones; la cafetería está en el cuarto.",
+     "register": "neutral",
+     "situation": "train announcement",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      14
+     ],
+     "gloss": {
+      "en": "The train consists of eight carriages; the café is in the fourth.",
+      "de": "Der Zug besteht aus acht Wagen; das Bordbistro ist im vierten.",
+      "zh": "这列火车有八节车厢，餐车在第四节。"
+     }
+    },
+    {
+     "text": "En mi factura consta un cargo que no reconozco, ¿qué es?",
+     "register": "casual",
+     "situation": "customer complaint",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      20
+     ],
+     "gloss": {
+      "en": "There's a charge on my bill that I don't recognise, what is it?",
+      "de": "Auf meiner Rechnung steht eine Belastung, die ich nicht kenne, was ist das?",
+      "zh": "我的账单上有一笔我不认识的费用，这是什么？"
+     }
+    },
+    {
+     "text": "Según consta en el acta, la cuota anual subirá en enero.",
+     "register": "formal",
+     "situation": "hobby club",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      6,
+      12
+     ],
+     "gloss": {
+      "en": "As recorded in the minutes, the annual fee will go up in January.",
+      "de": "Laut Protokoll steigt der Jahresbeitrag im Januar.",
+      "zh": "根据会议记录，年费将在一月上涨。"
+     }
+    },
+    {
+     "text": "El pedido consta de veinte cajas de aceite y diez de vino.",
+     "register": "neutral",
+     "situation": "supplier email",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      10,
+      16
+     ],
+     "gloss": {
+      "en": "The order consists of twenty boxes of oil and ten of wine.",
+      "de": "Die Bestellung besteht aus zwanzig Kartons Öl und zehn Kartons Wein.",
+      "zh": "这批订单包括二十箱油和十箱葡萄酒。"
+     }
+    },
+    {
+     "text": "Que conste en el acta que la prueba se repitió dos veces.",
+     "register": "formal",
+     "situation": "quality meeting",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      4,
+      10
+     ],
+     "gloss": {
+      "en": "Let it be recorded in the minutes that the test was repeated twice.",
+      "de": "Es soll im Protokoll festgehalten werden, dass der Test zweimal wiederholt wurde.",
+      "zh": "请记录在案：该测试重复了两次。"
+     }
+    },
+    {
+     "text": "Mi curso de inglés consta de dos horas a la semana, nada más.",
+     "register": "casual",
+     "situation": "office small talk",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      19,
+      25
+     ],
+     "gloss": {
+      "en": "My English course consists of two hours a week, nothing more.",
+      "de": "Mein Englischkurs besteht aus zwei Stunden pro Woche, mehr nicht.",
+      "zh": "我的英语课每周只有两个小时。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.convenio",
+   "contexts": [
+    {
+     "text": "El barrio firmó un convenio con el ayuntamiento para arreglar el parque.",
+     "register": "casual",
+     "situation": "neighbourhood",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      19,
+      27
+     ],
+     "gloss": {
+      "en": "The neighbourhood signed an agreement with the council to fix up the park.",
+      "de": "Das Viertel unterzeichnete mit der Stadt eine Vereinbarung zur Sanierung des Parks.",
+      "zh": "街区与市政府签订了修缮公园的协议。"
+     }
+    },
+    {
+     "text": "Ambas empresas firmaron un convenio de compra para los próximos tres años.",
+     "register": "formal",
+     "situation": "purchase order call",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      27,
+      35
+     ],
+     "gloss": {
+      "en": "Both companies signed a purchasing agreement for the next three years.",
+      "de": "Beide Unternehmen unterzeichneten eine Einkaufsvereinbarung für die nächsten drei Jahre.",
+      "zh": "两家公司签订了未来三年的采购协议。"
+     }
+    },
+    {
+     "text": "Según el convenio, los turnos de noche se pagan más.",
+     "register": "neutral",
+     "situation": "production planning",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      17
+     ],
+     "gloss": {
+      "en": "According to the collective agreement, night shifts are paid more.",
+      "de": "Laut Tarifvertrag werden Nachtschichten besser bezahlt.",
+      "zh": "根据劳资协议，夜班工资更高。"
+     }
+    },
+    {
+     "text": "¿Has visto que el nuevo convenio sube el sueldo un tres por ciento?",
+     "register": "casual",
+     "situation": "news about the economy",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      24,
+      32
+     ],
+     "gloss": {
+      "en": "Have you seen that the new agreement raises pay by three per cent?",
+      "de": "Hast du gesehen, dass der neue Tarifvertrag die Löhne um drei Prozent erhöht?",
+      "zh": "你看到了吗，新协议给工资涨了百分之三？"
+     }
+    },
+    {
+     "text": "Gracias a un convenio con el museo, las familias entran gratis los domingos.",
+     "register": "formal",
+     "situation": "family weekend",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      13,
+      21
+     ],
+     "gloss": {
+      "en": "Thanks to an agreement with the museum, families get in free on Sundays.",
+      "de": "Dank einer Vereinbarung mit dem Museum haben Familien sonntags freien Eintritt.",
+      "zh": "由于与博物馆的协议，家庭周日可免费入场。"
+     }
+    },
+    {
+     "text": "Mi amiga consiguió prácticas en el extranjero gracias a un convenio de su universidad.",
+     "register": "neutral",
+     "situation": "friend chat",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      59,
+      67
+     ],
+     "gloss": {
+      "en": "My friend got an internship abroad thanks to an agreement at her university.",
+      "de": "Meine Freundin bekam dank eines Abkommens ihrer Uni ein Praktikum im Ausland.",
+      "zh": "我朋友通过她大学的合作协议获得了国外实习机会。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.corporación",
+   "contexts": [
+    {
+     "text": "Una gran corporación de alimentación ha comprado la pequeña tienda de té.",
+     "register": "formal",
+     "situation": "tea tasting",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      20
+     ],
+     "gloss": {
+      "en": "A large food corporation has bought the small tea shop.",
+      "de": "Ein großer Lebensmittelkonzern hat den kleinen Teeladen gekauft.",
+      "zh": "一家大型食品集团收购了这家小茶叶店。"
+     }
+    },
+    {
+     "text": "Mañana visito la sede de la corporación en la capital.",
+     "register": "neutral",
+     "situation": "business trip",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      28,
+      39
+     ],
+     "gloss": {
+      "en": "Tomorrow I'm visiting the corporation's headquarters in the capital.",
+      "de": "Morgen besuche ich den Hauptsitz des Konzerns in der Hauptstadt.",
+      "zh": "明天我去首都参观集团总部。"
+     }
+    },
+    {
+     "text": "La corporación que gestiona los trenes ha cambiado los horarios otra vez.",
+     "register": "casual",
+     "situation": "train announcement",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      14
+     ],
+     "gloss": {
+      "en": "The corporation that runs the trains has changed the timetable again.",
+      "de": "Der Konzern, der die Züge betreibt, hat den Fahrplan schon wieder geändert.",
+      "zh": "运营火车的公司又改时刻表了。"
+     }
+    },
+    {
+     "text": "El cliente escribió directamente al presidente de la corporación para quejarse.",
+     "register": "formal",
+     "situation": "customer complaint",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      53,
+      64
+     ],
+     "gloss": {
+      "en": "The customer wrote directly to the corporation's chairman to complain.",
+      "de": "Der Kunde schrieb direkt an den Vorsitzenden des Konzerns, um sich zu beschweren.",
+      "zh": "这位顾客直接写信给集团董事长投诉。"
+     }
+    },
+    {
+     "text": "La corporación municipal dará una ayuda al club de baloncesto.",
+     "register": "neutral",
+     "situation": "hobby club",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      14
+     ],
+     "gloss": {
+      "en": "The town council will give a grant to the basketball club.",
+      "de": "Die Stadtverwaltung wird den Basketballverein finanziell unterstützen.",
+      "zh": "市政府将资助篮球俱乐部。"
+     }
+    },
+    {
+     "text": "Nuestro proveedor ya no es independiente; ahora pertenece a una corporación enorme.",
+     "register": "casual",
+     "situation": "supplier email",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      64,
+      75
+     ],
+     "gloss": {
+      "en": "Our supplier is no longer independent; it now belongs to a huge corporation.",
+      "de": "Unser Lieferant ist nicht mehr unabhängig; er gehört jetzt zu einem riesigen Konzern.",
+      "zh": "我们的供应商已不再独立，现在属于一家大集团。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.corriente~adj",
+   "contexts": [
+    {
+     "text": "No necesito un ordenador caro; me vale uno corriente para escribir.",
+     "register": "neutral",
+     "situation": "shopping",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      43,
+      52
+     ],
+     "gloss": {
+      "en": "I don't need an expensive computer; an ordinary one will do for writing.",
+      "de": "Ich brauche keinen teuren Computer; ein ganz normaler reicht mir zum Schreiben.",
+      "zh": "我不需要贵的电脑，普通的能打字就行。"
+     }
+    },
+    {
+     "text": "En la cabaña no había agua corriente y nos lavábamos con nieve.",
+     "register": "casual",
+     "situation": "weather and seasons",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      27,
+      36
+     ],
+     "gloss": {
+      "en": "There was no running water in the cabin and we washed with snow.",
+      "de": "In der Hütte gab es kein fließendes Wasser, und wir wuschen uns mit Schnee.",
+      "zh": "小屋里没有自来水，我们用雪洗漱。"
+     }
+    },
+    {
+     "text": "Algunas casas del pueblo todavía no tienen agua corriente.",
+     "register": "formal",
+     "situation": "neighbourhood",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      48,
+      57
+     ],
+     "gloss": {
+      "en": "Some houses in the village still don't have running water.",
+      "de": "Einige Häuser im Dorf haben noch kein fließendes Wasser.",
+      "zh": "村里有些房子至今还没有自来水。"
+     }
+    },
+    {
+     "text": "Es un pedido corriente, nada especial; sale mañana.",
+     "register": "neutral",
+     "situation": "purchase order call",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      13,
+      22
+     ],
+     "gloss": {
+      "en": "It's an ordinary order, nothing special; it goes out tomorrow.",
+      "de": "Es ist eine ganz normale Bestellung, nichts Besonderes; sie geht morgen raus.",
+      "zh": "这是一笔普通订单，没什么特别的，明天发货。"
+     }
+    },
+    {
+     "text": "Esto es papel corriente, no el especial que pidió el cliente.",
+     "register": "casual",
+     "situation": "production planning",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      23
+     ],
+     "gloss": {
+      "en": "This is ordinary paper, not the special one the customer asked for.",
+      "de": "Das ist normales Papier, nicht das spezielle, das der Kunde bestellt hat.",
+      "zh": "这是普通纸，不是客户要的特种纸。"
+     }
+    },
+    {
+     "text": "Le informamos de que los gastos corrientes de la empresa bajaron este trimestre.",
+     "register": "formal",
+     "situation": "news about the economy",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      32,
+      42
+     ],
+     "gloss": {
+      "en": "We inform you that the company's running costs fell this quarter.",
+      "de": "Wir teilen Ihnen mit, dass die laufenden Kosten des Unternehmens in diesem Quartal gesunken sind.",
+      "zh": "特此通知，本季度公司的日常开支有所下降。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.creciente",
+   "contexts": [
+    {
+     "text": "Hay una lista creciente de quejas sobre este modelo de cafetera.",
+     "register": "casual",
+     "situation": "online review of a product",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      23
+     ],
+     "gloss": {
+      "en": "There's a growing list of complaints about this coffee-maker model.",
+      "de": "Es gibt eine wachsende Liste von Beschwerden über dieses Kaffeemaschinenmodell.",
+      "zh": "关于这款咖啡机的投诉越来越多。"
+     }
+    },
+    {
+     "text": "Debido a la creciente demanda, abriremos un segundo almacén.",
+     "register": "formal",
+     "situation": "logistics update",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      12,
+      21
+     ],
+     "gloss": {
+      "en": "Due to growing demand, we will open a second warehouse.",
+      "de": "Aufgrund der steigenden Nachfrage eröffnen wir ein zweites Lager.",
+      "zh": "由于需求不断增长，我们将开设第二个仓库。"
+     }
+    },
+    {
+     "text": "Hay un interés creciente por el té verde entre los jóvenes.",
+     "register": "neutral",
+     "situation": "tea tasting",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      15,
+      24
+     ],
+     "gloss": {
+      "en": "There's growing interest in green tea among young people.",
+      "de": "Bei jungen Leuten wächst das Interesse an grünem Tee.",
+      "zh": "年轻人对绿茶的兴趣日益增长。"
+     }
+    },
+    {
+     "text": "Con el precio creciente de los hoteles, mejor nos quedamos solo una noche.",
+     "register": "casual",
+     "situation": "business trip",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      23
+     ],
+     "gloss": {
+      "en": "With hotel prices going up, we'd better stay just one night.",
+      "de": "Bei den steigenden Hotelpreisen bleiben wir besser nur eine Nacht.",
+      "zh": "酒店价格一直在涨，我们最好只住一晚。"
+     }
+    },
+    {
+     "text": "Ante el creciente número de viajeros, la compañía añadió más trenes.",
+     "register": "formal",
+     "situation": "train announcement",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      17
+     ],
+     "gloss": {
+      "en": "Faced with the growing number of passengers, the company added more trains.",
+      "de": "Angesichts der wachsenden Zahl von Reisenden setzte das Unternehmen mehr Züge ein.",
+      "zh": "面对日益增多的旅客，公司增开了列车。"
+     }
+    },
+    {
+     "text": "El ayuntamiento recibe cada vez más quejas por el ruido, una preocupación creciente en el centro.",
+     "register": "neutral",
+     "situation": "customer complaint",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      74,
+      83
+     ],
+     "gloss": {
+      "en": "The council is receiving more and more complaints about noise, a growing concern in the centre.",
+      "de": "Die Stadt erhält immer mehr Beschwerden über Lärm, eine wachsende Sorge im Zentrum.",
+      "zh": "市政府收到的噪音投诉越来越多，这是市中心日益严重的问题。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.cumplimiento",
+   "contexts": [
+    {
+     "text": "Le felicito por el cumplimiento de todos los objetivos del año.",
+     "register": "formal",
+     "situation": "office small talk",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      19,
+      31
+     ],
+     "gloss": {
+      "en": "Congratulations on meeting all of this year's targets.",
+      "de": "Ich gratuliere Ihnen zur Erfüllung aller Jahresziele.",
+      "zh": "祝贺您完成了今年所有的目标。"
+     }
+    },
+    {
+     "text": "El restaurante pasó la revisión del cumplimiento de las normas de higiene.",
+     "register": "neutral",
+     "situation": "restaurant",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      36,
+      48
+     ],
+     "gloss": {
+      "en": "The restaurant passed the inspection for compliance with hygiene rules.",
+      "de": "Das Restaurant bestand die Prüfung zur Einhaltung der Hygienevorschriften.",
+      "zh": "这家餐厅通过了卫生规定执行情况的检查。"
+     }
+    },
+    {
+     "text": "En la tienda revisaron el cumplimiento de la garantía y me dieron una nueva.",
+     "register": "casual",
+     "situation": "shopping",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      26,
+      38
+     ],
+     "gloss": {
+      "en": "At the shop they checked the warranty was being honoured and gave me a new one.",
+      "de": "Im Laden prüften sie die Einhaltung der Garantie und gaben mir ein neues Gerät.",
+      "zh": "店里核实了保修条款的履行情况，给我换了个新的。"
+     }
+    },
+    {
+     "text": "Las autoridades vigilarán el cumplimiento de las medidas contra el calor.",
+     "register": "formal",
+     "situation": "weather and seasons",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      29,
+      41
+     ],
+     "gloss": {
+      "en": "The authorities will monitor compliance with the measures against the heat.",
+      "de": "Die Behörden werden die Einhaltung der Hitzeschutzmaßnahmen überwachen.",
+      "zh": "当局将监督防暑措施的落实情况。"
+     }
+    },
+    {
+     "text": "Pedimos a todos el cumplimiento de los horarios de silencio del edificio.",
+     "register": "neutral",
+     "situation": "neighbourhood",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      19,
+      31
+     ],
+     "gloss": {
+      "en": "We ask everyone to respect the building's quiet hours.",
+      "de": "Wir bitten alle um Einhaltung der Ruhezeiten im Gebäude.",
+      "zh": "请大家遵守大楼的安静时段规定。"
+     }
+    },
+    {
+     "text": "El cliente valora mucho el cumplimiento de los plazos de entrega.",
+     "register": "casual",
+     "situation": "purchase order call",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      27,
+      39
+     ],
+     "gloss": {
+      "en": "The customer greatly values meeting delivery deadlines.",
+      "de": "Der Kunde legt großen Wert auf die Einhaltung der Liefertermine.",
+      "zh": "客户非常看重按期交货。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.cura",
+   "contexts": [
+    {
+     "text": "El cura del pueblo casó a mis amigos en una iglesia pequeñita.",
+     "register": "neutral",
+     "situation": "friend chat",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      7
+     ],
+     "gloss": {
+      "en": "The village priest married my friends in a tiny church.",
+      "de": "Der Dorfpfarrer traute meine Freunde in einer winzigen Kirche.",
+      "zh": "村里的神父在一座小教堂为我的朋友们主持了婚礼。"
+     }
+    },
+    {
+     "text": "El cura de la parroquia ayuda a los mayores a pedir cita médica por internet.",
+     "register": "casual",
+     "situation": "doctor appointment booking",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      7
+     ],
+     "gloss": {
+      "en": "The parish priest helps older people book doctor's appointments online.",
+      "de": "Der Gemeindepfarrer hilft älteren Menschen, online Arzttermine zu buchen.",
+      "zh": "教区神父帮老人在网上预约看病。"
+     }
+    },
+    {
+     "text": "La novela cuenta la historia de un cura joven en un pueblo de montaña.",
+     "register": "formal",
+     "situation": "online review of a product",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      35,
+      39
+     ],
+     "gloss": {
+      "en": "The novel tells the story of a young priest in a mountain village.",
+      "de": "Der Roman erzählt die Geschichte eines jungen Pfarrers in einem Bergdorf.",
+      "zh": "这部小说讲述了一位年轻神父在山村的故事。"
+     }
+    },
+    {
+     "text": "El paquete es para el cura de la iglesia de la plaza.",
+     "register": "neutral",
+     "situation": "logistics update",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      22,
+      26
+     ],
+     "gloss": {
+      "en": "The parcel is for the priest of the church on the square.",
+      "de": "Das Paket ist für den Pfarrer der Kirche am Platz.",
+      "zh": "这个包裹是给广场教堂的神父的。"
+     }
+    },
+    {
+     "text": "En la cata conocí a un cura que sabe muchísimo de té.",
+     "register": "casual",
+     "situation": "tea tasting",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      23,
+      27
+     ],
+     "gloss": {
+      "en": "At the tasting I met a priest who knows a huge amount about tea.",
+      "de": "Bei der Verkostung lernte ich einen Pfarrer kennen, der unglaublich viel über Tee weiß.",
+      "zh": "在品茶会上我认识了一位对茶很有研究的神父。"
+     }
+    },
+    {
+     "text": "Durante el viaje, un cura muy amable nos indicó el camino a la estación.",
+     "register": "formal",
+     "situation": "business trip",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      21,
+      25
+     ],
+     "gloss": {
+      "en": "During the trip, a very kind priest showed us the way to the station.",
+      "de": "Während der Reise zeigte uns ein sehr freundlicher Pfarrer den Weg zum Bahnhof.",
+      "zh": "旅途中，一位很和善的神父给我们指了去车站的路。"
+     }
+    }
+   ]
+  }
+ ]
+}
