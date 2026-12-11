@@ -61,10 +61,11 @@ export default function MePassport({ lang, focus = false }: { lang: string; /** 
               <li key={v.placeId} className="row" data-testid="me-passport-place" style={{ flexWrap: 'nowrap' }}>
                 <Stamp city={city} cityTl={place.city.text} placeTl={place.name.text} date={first} tlLang={tl} label={tj('journey.stamp.label', { city, date: first })} size={72} />
                 <span className="grow">
-                  <b>{city}</b>{' '}
+                  <b lang={tl}>{place.city.text}</b>{' '}
                   <span className="muted" lang={tl}>
                     {place.name.text}
                   </span>
+                  {city !== place.city.text && <span className="muted small"> · {city}</span>}
                   <span className="muted small" style={{ display: 'block', fontWeight: 400 }}>
                     {tj('journey.passport.dates', { first, last: dateLabel(v.lastTs, uiLang) })} · {tj('journey.passport.visits', { n: v.visits })}
                   </span>

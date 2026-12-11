@@ -242,9 +242,11 @@ function JournalHome() {
             <div className="info-row info-row-end">
               <h1 className="j-mega">
                 {tj(today?.arrived ? 'journey.arrived' : 'journey.nextStop')}
-                <b>{g(place.city)}</b>
-                <span className="j-tl" lang={tl}>
-                  {place.city.text} · {place.name.text}
+                {/* the target-language name big, the reader's language small (owner 11 Dec 2026) */}
+                <b lang={tl}>{place.city.text}</b>
+                <span className="j-tl">
+                  <span lang={tl}>{place.name.text}</span>
+                  {g(place.city) !== place.city.text && <> · {g(place.city)}</>}
                 </span>
               </h1>
               {placeNote && (
@@ -282,9 +284,9 @@ function JournalHome() {
             title={tj('journey.ticket')}
             tlLang={tl}
             labels={{ from: tj('journey.ticket.from'), to: tj('journey.ticket.to') }}
-            {...(place && from ? { from: { label: g(from.city), tl: from.station.text }, to: { label: g(place.city), tl: place.station.text } } : {})}
+            {...(place && from ? { from: { label: g(from.city), tl: from.city.text }, to: { label: g(place.city), tl: place.city.text } } : {})}
             facts={[
-              ...(place ? [{ label: tj('journey.ticket.place'), icon: 'pin' as const, value: <>{g(place.name)}</> }, { label: tj('journey.ticket.with'), icon: 'person' as const, value: <>{guideName}</> }] : []),
+              ...(place ? [{ label: tj('journey.ticket.place'), icon: 'pin' as const, value: <><span lang={tl}>{place.name.text}</span>{g(place.name) !== place.name.text && <small className="j-quiet"> · {g(place.name)}</small>}</> }, { label: tj('journey.ticket.with'), icon: 'person' as const, value: <>{guideName}</> }] : []),
               {
                 label: tj('journey.ticket.ride'),
                 icon: 'clock' as const,
@@ -324,7 +326,7 @@ function JournalHome() {
             </button>
           ) : (
             <button type="button" className="j-cta" data-testid={resume ? 'resume' : 'start'} onClick={board}>
-              {resume ? tj('journey.resume') : place ? tj('journey.board', { city: g(place.city) }) : tj('journey.boardPlain')}
+              {resume ? tj('journey.resume') : place ? tj('journey.board', { city: place.city.text }) : tj('journey.boardPlain')}
               {audio && <small>{t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint')}</small>}
             </button>
           )}
@@ -381,7 +383,7 @@ function JournalHome() {
                     <li key={e.id} className="j-page" data-testid="journal-page">
                       <div className="j-page-head">
                         {p && <Stamp city={g(p.city)} cityTl={p.city.text} placeTl={p.name.text} date={dateLabel(e.ts, uiLang)} tlLang={tl} label={tj('journey.stamp.label', { city: g(p.city), date: dateLabel(e.ts, uiLang) })} size={56} />}
-                        <b>{p ? g(p.city) : ''}</b>
+                        <b lang={tl}>{p ? p.city.text : ''}</b>
                         <span className="j-label">{dateLabel(e.ts, uiLang)}</span>
                       </div>
                       {e.line ? (

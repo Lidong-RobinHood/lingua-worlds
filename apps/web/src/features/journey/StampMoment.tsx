@@ -76,7 +76,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   return (
     <main className="screen j-moment" data-testid="stamp-moment" data-place={placeId}>
       <span className="j-burst" aria-hidden="true" />
-      <h1>{tj(visit && !visit.firstVisit ? 'journey.stamp.again' : 'journey.stamp.title', { city })}</h1>
+      <h1>{tj(visit && !visit.firstVisit ? 'journey.stamp.again' : 'journey.stamp.title', { city: place.city.text })}</h1>
       <section className="j-card">
         <div className="j-card-top">
           <figure className="j-photo">

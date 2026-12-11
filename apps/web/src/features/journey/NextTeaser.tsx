@@ -6,7 +6,7 @@ import { helpLangs, plotProgress, todayPlace } from '@lw/core';
 import type { JourneyText, StampRow } from '@lw/core';
 import { useEffect, useState } from 'react';
 import { useI18n } from '../../state/i18n';
-import { useServices } from '../../state/services';
+import { usePack, useServices } from '../../state/services';
 import { usePlaceLevel } from './usePlaceLevel';
 import { useProfile } from '../../state/profile';
 import { SceneArt } from '../../ui/components/journey/Scene';
@@ -16,8 +16,9 @@ import { stopCity } from './plotText';
 
 export function NextTeaser({ stamps, nextDayKey, level, levelLabel }: { /** the stamps after this lesson */ stamps: readonly StampRow[]; /** the next local day (where a pack without a story goes next) */ nextDayKey: string; level?: number; levelLabel(d: number): string }) {
   const { lang: uiLang } = useI18n();
-  const { tj, journey, plot } = useJourney();
+  const { tj, journey, plot, lang } = useJourney();
   const { profile } = useProfile();
+  const tl = usePack(lang ?? '')?.pack.manifest.bcp47 ?? '';
   if (!journey?.places.length) return null;
   const g = (x: JourneyText | undefined) => (x ? glossOf(x, profile ? helpLangs(profile) : [uiLang]) : '');
   const progress = plot ? plotProgress(plot, journey.places, stamps, nextDayKey, level) : undefined;
@@ -55,7 +56,7 @@ export function NextTeaser({ stamps, nextDayKey, level, levelLabel }: { /** the 
       <div className="j-next-text">
         <h2 className="j-label" id="j-next-h">
           {tj('journey.next.title')}
-          {place && ` · ${g(place.city)}`}
+          {place && <> · <span lang={tl}>{place.city.text}</span></>}
         </h2>
         {goal && <p className="j-next-goal">{goal}</p>}
         <p className="j-quiet">{line}</p>

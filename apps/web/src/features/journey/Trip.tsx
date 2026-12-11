@@ -141,6 +141,13 @@ export default function Trip() {
         {tj('journey.plot.trip.stop', { n: c.n })} · {c.state === 'coming' ? tj('journey.plot.state.coming') : c.state === 'opens' ? tj('journey.plot.state.opens', { level: lvl.label(c.opensAt ?? 0) }) : c.state === 'done' ? tj('journey.plot.state.done') : tj('journey.plot.visits', { n: c.visits, need: c.need })}
       </span>
     );
+  // the target-language name big, the reader's language small when it differs (owner 11 Dec 2026)
+  const bigName = (c: JourneyText) => (
+    <>
+      <b lang={tl}>{c.text}</b>
+      {g(c) !== c.text && <span className="j-quiet">{g(c)}</span>}
+    </>
+  );
   const cityOf = (c: ChapterProgress | undefined) => (c && data ? g(stopCity(data, c.chapter.stop) ?? { text: '', gloss: {} }) : '');
   const cur = story?.chapters[story.at];
   const after = story?.chapters[story.at + 1];
@@ -149,7 +156,7 @@ export default function Trip() {
     x.state === 'unwritten' && (
       <li key={x.place.id} className="jt-stop" data-state="unwritten" data-testid="trip-upcoming" data-place={x.place.id}>
         <span className="jt-name">
-          <b>{g(x.place.city)}</b>
+          {bigName(x.place.city)}
           {x.place.station && (
             <span className="j-tl j-quiet" lang={tl}>
               {x.place.station.text}
@@ -171,9 +178,9 @@ export default function Trip() {
       // level + visits: shown with the level it opens at — calm, not a button, nothing counted
       <li key={x.place.id} className="jt-stop" data-state="opens" data-testid="trip-opens" data-place={x.place.id}>
         <span className="jt-name">
-          <b>{g(x.place.city)}</b>
+          {bigName(x.place.city)}
           <span className="j-tl j-quiet" lang={tl}>
-            {x.place.city.text} · {x.place.name.text}
+            {x.place.name.text}
           </span>
           {chapterTag(chapterOf(x.place.id, list))}
         </span>
@@ -183,9 +190,9 @@ export default function Trip() {
       <li key={x.place.id} className="jt-stop" data-state={x.state}>
         <button type="button" className="jt-btn" data-testid="trip-stop" data-place={x.place.id} data-state={x.state} {...(x.state === 'today' ? { 'aria-current': 'step' as const } : {})} onClick={() => visit(x.place.id)}>
           <span className="jt-name">
-            <b>{g(x.place.city)}</b>
+            {bigName(x.place.city)}
             <span className="j-tl j-quiet" lang={tl}>
-              {x.place.city.text} · {x.place.name.text}
+              {x.place.name.text}
             </span>
             {x.visits > 0 && <span className="j-quiet">{tj('journey.passport.visits', { n: x.visits })}</span>}
             {chapterTag(chapterOf(x.place.id, list))}
@@ -215,7 +222,7 @@ export default function Trip() {
           <ol className="jt-stops" data-testid="trip-stops">
             <li className="jt-stop" data-state="from">
               <span className="jt-name">
-                <b>{g(data.rail.origin.city)}</b>
+                {bigName(data.rail.origin.city)}
                 <span className="j-tl j-quiet" lang={tl}>
                   {data.rail.origin.station.text}
                 </span>

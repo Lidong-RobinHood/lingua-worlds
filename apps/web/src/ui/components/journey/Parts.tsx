@@ -6,21 +6,22 @@ import type { GuidePortrait as PortraitParts } from '@lw/core';
 import { Icon, type IconName } from '../Icon';
 
 export interface TicketStop {
-  /** Name in the reader's language (header style). */
+  /** Name in the reader's language (shown small under the target-language name when it differs). */
   label: string;
-  /** The same name in the target language. */
+  /** The same name in the target language (shown big: learners see the language first, owner 11 Dec 2026). */
   tl: string;
 }
 
 /** Today's ticket: route and facts above the perforation, the stub below it (the chips for time and place/sound).
  * `from`/`to` are left out for a pack without places. */
-export function Ticket({ title, tlLang: _tlLang, from, to, labels, facts, stub }: { title: string; tlLang: string; from?: TicketStop; to?: TicketStop; labels: { from: string; to: string }; facts: { label: string; value: ReactNode; wide?: boolean; icon?: IconName }[]; stub?: ReactNode }) {
+export function Ticket({ title, tlLang, from, to, labels, facts, stub }: { title: string; tlLang: string; from?: TicketStop; to?: TicketStop; labels: { from: string; to: string }; facts: { label: string; value: ReactNode; wide?: boolean; icon?: IconName }[]; stub?: ReactNode }) {
   // owner decision 11 Dec 2026 (declutter): pictures instead of field labels — a train for the route, an icon per fact;
   // the labels stay for screen readers
   const stop = (label: string, s: TicketStop) => (
     <div className="j-stop">
       <small className="sr-only">{label}</small>
-      <b>{s.label}</b>
+      <b lang={tlLang}>{s.tl}</b>
+      {s.label !== s.tl && <small className="j-quiet">{s.label}</small>}
     </div>
   );
   return (

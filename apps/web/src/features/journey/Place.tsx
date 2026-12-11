@@ -87,14 +87,14 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
         <button type="button" className="iconbtn j-round" aria-label={tj('journey.place.back')} onClick={() => nav.go('/', { replace: true })}>
           <Icon name="close" />
         </button>
-        <p className="j-label">{tj('journey.place.arrived', { city: g(place.city) })}</p>
+        <p className="j-label">{tj('journey.place.arrived', { city: place.city.text })}</p>
       </div>
       <header className="j-place-head">
         <h1 className="j-place-name" lang={tl}>
           {place.name.text}
         </h1>
         <p className="j-quiet">
-          {g(place.name)} · {g(place.city)}
+          <span lang={tl}>{place.city.text}</span> · {g(place.name)}
         </p>
       </header>
       <WindowView scene={place.scene} label={tj('journey.window', { place: g(place.name) })} people />

@@ -43,9 +43,9 @@ async function openJourney(page: Page) {
 }
 
 const PLACES = {
-  es: { id: 'es.place.valencia-mercado', city: 'Valencia', guide: 'Carmen' },
-  fr: { id: 'fr.place.lyon-croix-rousse', city: 'Lyon', guide: 'Margaux' },
-  ja: { id: 'ja.place.kyoto-nishiki', city: 'Kyoto', guide: 'Haruko' },
+  es: { id: 'es.place.valencia-mercado', city: 'Valencia', tlCity: 'Valencia', guide: 'Carmen' },
+  fr: { id: 'fr.place.lyon-croix-rousse', city: 'Lyon', tlCity: 'Lyon', guide: 'Margaux' },
+  ja: { id: 'ja.place.kyoto-nishiki', city: 'Kyoto', tlCity: '京都', guide: 'Haruko' },
 } as const;
 
 test('the journey shell is the app: Journal at #/, the five tabs, and the old review-flag addresses are harmless', async ({ page }) => {
@@ -187,7 +187,7 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   const moment = page.getByTestId('stamp-moment');
   await moment.waitFor();
   await expect(moment).toHaveAttribute('data-place', P.id);
-  await expect(moment.getByRole('heading', { level: 1 })).toContainText(`${P.city} is in your passport`);
+  await expect(moment.getByRole('heading', { level: 1 })).toContainText(`${P.tlCity} is in your passport`);
   await expect(moment.getByTestId('stamp')).toBeVisible();
   await expect(moment.getByTestId('stamp-note')).toContainText('mastered');
   await expect(moment.getByTestId('goal-ring')).toBeVisible();
