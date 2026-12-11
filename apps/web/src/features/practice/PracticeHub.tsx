@@ -35,7 +35,7 @@ export function PracticeHub() {
   const hasWrite = study.some((p) => (p.ai?.writingTasks?.length ?? 0) + (p.ai?.scenarios?.length ?? 0) > 0);
   const listen = study.flatMap((p) => [
     <Tile key={`ep-${p.manifest.lang}`} icon="headphones" tone="ornament" label={t('tile.episode')} full={t('practice.episode', { lang: name(p) })} onClick={() => nav.go(`/commute?lang=${enc(p.manifest.lang)}&minutes=10&context=walk`)} />,
-    ...(p.story ? [<Tile key={`st-${p.manifest.lang}`} icon="book" tone="ornament" label={t('tile.story')} full={t('story.link', { lang: name(p) })} onClick={() => nav.go(`/story/${enc(p.manifest.lang)}`)} />] : []),
+    ...(p.story ? [<Tile key={`st-${p.manifest.lang}`} icon="play" tone="ornament" label={t('tile.story')} full={t('story.link', { lang: name(p) })} onClick={() => nav.go(`/story/${enc(p.manifest.lang)}`)} />] : []),
   ]);
   // ADR-0064: look again at recent mistakes, and practise or test one level (the Library's levels)
   const again = study.flatMap((p) => [
@@ -48,7 +48,7 @@ export function PracticeHub() {
     {
       title: t('practice.read'),
       tiles: [
-        <Tile key="read" icon="ear" label={t('tile.read')} full={t('home.readListen')} onClick={() => nav.go('/read')} />,
+        <Tile key="read" icon="book" label={t('home.readListen')} onClick={() => nav.go('/read')} />,
         <Tile key="inbox" icon="inbox" label={t('tile.inbox')} full={t('home.capture')} onClick={() => nav.go('/capture')} />,
         ...study.filter((p) => p.calendar).map((p) => <Tile key={`cal-${p.manifest.lang}`} icon="calendar" label={t('tile.calendar')} full={t('calendar.link', { lang: name(p) })} onClick={() => nav.go(`/calendar/${enc(p.manifest.lang)}`)} />),
       ],

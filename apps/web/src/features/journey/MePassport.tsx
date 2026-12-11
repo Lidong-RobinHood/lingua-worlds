@@ -1,6 +1,7 @@
 // ADR-0056 §6 phase 4 — the passport in Me (UI_SPEC §3.11): every place visited in the current language, its stamp,
 // the first and the last visit and the number of visits. A stamp means "I was there" and is never taken away; mastery
 // is counted separately above it (ALGORITHMS §17 untouched). A pack without journey data shows nothing.
+import { InfoButton } from '../../ui/components/InfoButton';
 import { useEffect, useRef, useState } from 'react';
 import { helpLangs } from '@lw/core';
 import type { PassportPlace } from '@lw/core';
@@ -41,8 +42,11 @@ export default function MePassport({ lang, focus = false }: { lang: string; /** 
   });
   return (
     <section ref={ref} className="card stack" aria-labelledby="me-passport" data-testid="me-passport">
-      <h2 className="section-title" id="me-passport">
+      <h2 className="section-title j-h2-info" id="me-passport">
         {tj('journey.passport')}
+        <InfoButton about={tj('journey.passport')} testId="passport-info">
+          <p>{tj('journey.passport.meNote')}</p>
+        </InfoButton>
       </h2>
       {visited.length === 0 ? (
         <p className="muted">{tj('journey.passport.empty')}</p>
@@ -68,7 +72,6 @@ export default function MePassport({ lang, focus = false }: { lang: string; /** 
           })}
         </ul>
       )}
-      <p className="muted small">{tj('journey.passport.meNote')}</p>
     </section>
   );
 }

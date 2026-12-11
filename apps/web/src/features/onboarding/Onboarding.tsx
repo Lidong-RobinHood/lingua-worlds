@@ -9,6 +9,7 @@ import type { KnownLanguage, KnownLevel, PackRole } from '@lw/core';
 import { knownLanguages } from '@lw/language-data';
 import { Pills, Sheet } from '../../ui/components/Screen';
 import { Icon } from '../../ui/components/Icon';
+import { InfoButton } from '../../ui/components/InfoButton';
 import { MascotSlot } from '../../ui/components/Mascot';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -146,7 +147,11 @@ export function Onboarding({ step }: { step: string | undefined }) {
           </>
         }
       >
-        <p className="muted">{t('onb.packs.body')}</p>
+        <p className="j-h2-info">
+          <InfoButton about={`${t('onb.packs.study')} / ${t('onb.packs.trial')}`} testId="packs-info">
+            <p>{t('onb.packs.body')}</p>
+          </InfoButton>
+        </p>
         <div className="choice-list">
           {s.packs.map(({ pack }) => {
             const m = pack.manifest;
@@ -166,7 +171,7 @@ export function Onboarding({ step }: { step: string | undefined }) {
                       {m.displayName.native}
                     </span>
                     <span className="choice-sub">
-                      {languageName(m.lang, uiLang)} {m.tier === 'pilot' && <span className="badge">{t('common.pilot')}</span>}
+                      {languageName(m.lang, uiLang)}
                     </span>
                   </span>
                   <span className="choice-check" aria-hidden="true">

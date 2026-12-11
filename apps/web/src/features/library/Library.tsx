@@ -120,7 +120,7 @@ function ScriptLink({ lang }: { lang: string }) {
       </span>
       <span className="lib-corner-link-text">
         <strong>{t('script.libraryLink')}</strong>
-        <span className="small muted">{t('script.libraryHelp')}</span>
+        <span className="sr-only">{t('script.libraryHelp')}</span>
       </span>
       <span aria-hidden="true">→</span>
     </button>
@@ -138,7 +138,7 @@ function CornerLink({ lang }: { lang: string }) {
       </span>
       <span className="lib-corner-link-text">
         <strong>{tLib('library.corner.link')}</strong>
-        <span className="small muted">{tLib('library.corner.linkHelp')}</span>
+        <span className="sr-only">{tLib('library.corner.linkHelp')}</span>
       </span>
       <span aria-hidden="true">→</span>
     </button>

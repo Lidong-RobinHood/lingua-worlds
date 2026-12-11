@@ -46,7 +46,7 @@ export function LangSheet({ onClose }: { onClose(): void }) {
                 </span>
                 <span className="choice-sub">
                   {languageName(l.lang, uiLang)}
-                  {m?.tier === 'pilot' && <span className="badge"> {t('common.pilot')}</span>}
+                 
                 </span>
               </span>
               <span className="choice-check" aria-hidden="true">

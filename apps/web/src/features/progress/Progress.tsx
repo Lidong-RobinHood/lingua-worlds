@@ -5,7 +5,8 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { MODEL_SKILLS, helpLangs } from '@lw/core';
 import type { CollectibleRow, ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
 import { Screen, Skeleton } from '../../ui/components/Screen';
-import { Icon } from '../../ui/components/Icon';
+import { Icon, type IconName } from '../../ui/components/Icon';
+import { InfoButton } from '../../ui/components/InfoButton';
 import { Row, RowGroup } from '../../ui/components/Kit';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -28,11 +29,17 @@ interface LangProgress {
 
 const pct = (x: number) => `${Math.max(0, Math.min(100, x))}%`;
 
-function Ruler({ name, position, label, ticks }: { name: string; position: number; label: string; ticks: LangProgress['ticks'] }) {
+/** owner decision 11 Dec 2026 (declutter): one icon per skill next to its name */
+const SKILL_ICON: Record<string, IconName> = { reading: 'book', listening: 'ear', spoken_production: 'mic', spoken_interaction: 'chat', written_production: 'pen' };
+
+function Ruler({ name, icon, position, label, ticks }: { name: string; icon?: IconName; position: number; label: string; ticks: LangProgress['ticks'] }) {
   return (
     <div className="ruler-row" data-testid="ruler">
       <div className="row">
-        <span>{name}</span>
+        <span className="ruler-name">
+          {icon && <Icon name={icon} size={18} />}
+          {name}
+        </span>
         <strong>{label}</strong>
       </div>
       <div className="ruler" role="img" aria-label={`${name}: ${label}`}>
@@ -41,6 +48,24 @@ function Ruler({ name, position, label, ticks }: { name: string; position: numbe
         ))}
         <span className="ruler-mark" style={{ left: pct(position) }} />
       </div>
+    </div>
+  );
+}
+
+function Stat({ n, label, full, extra, testId }: { n: number | string; label: string; full: string; extra?: string | undefined; testId?: string }) {
+  return (
+    <div className="stat" {...(testId ? { 'data-testid': testId } : {})}>
+      <b aria-hidden="true">{n}</b>
+      <span aria-hidden="true">{label}</span>
+      {extra && (
+        <small className="muted" aria-hidden="true">
+          {extra}
+        </small>
+      )}
+      <span className="sr-only">
+        {full}
+        {extra ? ` · ${extra}` : ''}
+      </span>
     </div>
   );
 }
@@ -121,13 +146,18 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
             ) : (
               <>
                 <div className="card stack">
+                  <div className="card-head">
+                    <span className="sr-only">{t('progress.levelTitle')}</span>
+                    <InfoButton about={t('progress.levelTitle')} testId="level-info">
+                      <p>{t('progress.estimate')}</p>
+                      <p>{t('challenge.offer')}</p>
+                    </InfoButton>
+                  </div>
                   {MODEL_SKILLS.map((k) => (
-                    <Ruler key={k} name={t(`progress.skill.${k}`)} position={d.rulers[k].position} label={d.rulers[k].label} ticks={d.ticks} />
+                    <Ruler key={k} name={t(`progress.skill.${k}`)} icon={SKILL_ICON[k]} position={d.rulers[k].position} label={d.rulers[k].label} ticks={d.ticks} />
                   ))}
-                  <p className="muted small">{t('progress.estimate')}</p>
                   {d.scopes.length > 0 && (
                     <div className="stack" data-testid="challenge-entry">
-                      <p className="muted small">{t('challenge.offer')}</p>
                       <div className="row">
                         {d.scopes.map((sc) => (
                           <button key={sc.band.join('-')} type="button" className="btn" onClick={() => nav.go(`/challenge/${encodeURIComponent(l.lang)}/${Math.round(sc.band[0])}-${Math.round(sc.band[1])}`)}>
@@ -138,21 +168,27 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                     </div>
                   )}
                 </div>
+                {/* owner decision 11 Dec 2026 (declutter): the counts as number tiles (big number, one or two words); each tile's
+                    full sentence stays for screen readers, the meaning of "mastered" behind the info button */}
                 <div className="card stack" data-testid="mastery">
-                  <p>
-                    {t('progress.mastered', { n: d.summary.productive.mastered })}
-                    {d.summary.productive.needsRefresh > 0 && <span className="muted"> · {t('progress.needsRefresh', { n: d.summary.productive.needsRefresh })}</span>}
-                  </p>
-                  <p>
-                    {t('progress.masteredReceptive', { n: d.summary.receptive.mastered })}
-                    {d.summary.receptive.needsRefresh > 0 && <span className="muted"> · {t('progress.needsRefresh', { n: d.summary.receptive.needsRefresh })}</span>}
-                  </p>
-                  <p>{t('progress.learning', { n: d.summary.learning })}</p>
-                  <p>{t('progress.speaking', { self: d.summary.spoken.selfChecked, verified: d.summary.spoken.verified })}</p>
-                  <p data-testid="honest-rate">
-                    {d.insights.honest.rate === null ? t('progress.honestNone', { n: d.insights.honest.n }) : t('progress.honest', { passes: d.insights.honest.passes, n: d.insights.honest.n, rate: Math.round(d.insights.honest.rate * 100) })}
-                  </p>
-                  <p className="muted small">{t('progress.masteryHelp')}</p>
+                  <div className="card-head">
+                    <span className="sr-only">{t('progress.countsTitle')}</span>
+                    <InfoButton about={t('progress.countsTitle')} testId="mastery-info">
+                      <p>{t('progress.masteryHelp')}</p>
+                    </InfoButton>
+                  </div>
+                  <div className="stats">
+                    <Stat n={d.summary.productive.mastered} label={t('stat.mastered')} full={t('progress.mastered', { n: d.summary.productive.mastered })} extra={d.summary.productive.needsRefresh > 0 ? t('progress.needsRefresh', { n: d.summary.productive.needsRefresh }) : undefined} />
+                    <Stat n={d.summary.receptive.mastered} label={t('stat.receptive')} full={t('progress.masteredReceptive', { n: d.summary.receptive.mastered })} extra={d.summary.receptive.needsRefresh > 0 ? t('progress.needsRefresh', { n: d.summary.receptive.needsRefresh }) : undefined} />
+                    <Stat n={d.summary.learning} label={t('stat.learning')} full={t('progress.learning', { n: d.summary.learning })} />
+                    <Stat n={d.summary.spoken.verified} label={t('stat.speaking')} full={t('progress.speaking', { self: d.summary.spoken.selfChecked, verified: d.summary.spoken.verified })} />
+                    <Stat
+                      testId="honest-rate"
+                      n={d.insights.honest.rate === null ? '–' : `${Math.round(d.insights.honest.rate * 100)} %`}
+                      label={t('stat.audit')}
+                      full={d.insights.honest.rate === null ? t('progress.honestNone', { n: d.insights.honest.n }) : t('progress.honest', { passes: d.insights.honest.passes, n: d.insights.honest.n, rate: Math.round(d.insights.honest.rate * 100) })}
+                    />
+                  </div>
                 </div>
                 <Suspense fallback={null}>
                   <MePassport lang={l.lang} focus={show === 'passport'} />
