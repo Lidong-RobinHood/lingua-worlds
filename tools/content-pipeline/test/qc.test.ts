@@ -76,6 +76,9 @@ describe('slice selection', () => {
     const e = (id: string, domain: string, difficulty: number, active: boolean): LexemeItem => ({ id, lemma: id, reading: null, pos: 'n', glosses: {}, domain, active, seed: false, difficulty });
     const all = [e('x', 'D', 30, true), e('y', 'D', 10, false), e('old2', 'D', 5, true), e('old1', 'D', 40, true), e('fw', 'function words', 1, false), e('z', 'E', 10, true)];
     expect(pickAllLexemes(all, ['old1', 'old2', 'gone'], ['function words'])).toEqual(['old1', 'old2', 'y', 'z', 'x']);
+    // vulgar words stay in the lexicon (recognition in the dictionary) but get no practice sentences
+    const v = { ...e('v', 'D', 1, false), register: { value: 'vulgar', flags: [] } };
+    expect(pickAllLexemes([...all, v], [], ['function words'])).not.toContain('v');
   });
   it('grammar: range, threaded first, prereqs inside the slice come first', () => {
     const items = [

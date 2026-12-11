@@ -72,7 +72,8 @@ export function pickFixtureLexemes(entries: LexemeItem[], count: number, exclude
  * lexicon are dropped), then the rest by difficulty, then id.
  */
 export function pickAllLexemes(entries: LexemeItem[], earlier: string[], excludeDomains: string[] = []): string[] {
-  const kept = entries.filter((e) => !excludeDomains.includes(e.domain));
+  // vulgar words stay in the lexicon (dictionary, recognition) but get no practice sentences
+  const kept = entries.filter((e) => !excludeDomains.includes(e.domain) && e.register?.value !== 'vulgar');
   const ids = new Set(kept.map((e) => e.id));
   const first = earlier.filter((id) => ids.has(id));
   const seen = new Set(first);
