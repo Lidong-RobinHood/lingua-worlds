@@ -31,6 +31,16 @@ typed answer against the gap, so these matter most):
 - Japanese: 15–45 characters per sentence, standard modern Japanese (polite or plain as the register says).
   French: France French. Spanish: Peninsular Spanish (as the prompt's variety rule says).
 
+### Word units (`kind: "lexeme"`, ADR-0078 words 1–4,000)
+- The target is the word itself in the sense given by `meaning` (the first gloss is the main sense; use it in at least
+  4 of the 6 sentences). `targetSpan` covers only the word form as it appears (inflected is fine: `compré` for
+  `comprar`, `casas` for `casa`; a reflexive verb may include its pronoun only when attached: `levantarse`).
+- The sentence and its translation must make the word guessable; avoid sentences where a near-synonym fits as well.
+- Keep the rest of the sentence simpler than the word: a learner who meets this word knows the more frequent words.
+- A word whose `unitRegister` is `formal` may appear in formal contexts more often than the rotation says; still use
+  the listed situations.
+- A batch with only word units needs no cues file (step 3 does not apply).
+
 ## 3. Write `tools/content-pipeline/generated/<pack>/cues-batch-NN.json`
 One entry per GRAMMAR unit of the batch (lexeme units need none), in your own words, short:
 `{ "<unitId>": { "p": "<short pattern in the target language>", "m": { "en": "...", "de": "...", "zh": "..." } } }`

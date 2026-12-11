@@ -5,7 +5,7 @@
 //   node tools/content-pipeline/src/freq/lexicon.ts merge <pack>
 //     → docs/curriculum/<pack>/lexicon_slice.json: existing entries get their S0 rank as the band source, the drafted
 //       entries are added (schema-checked with the unmodified curriculum Zod); variety notes of the drafts go to
-//       generated/<pack>/lexeme-notes.json (folded into content/variety/notes.json by content:grammar-merge).
+//       generated/<pack>/lexeme-notes.json and replace the word notes in packages/packs/<pack>/content/variety/notes.json.
 // The pure parts are tested in test/freqLexicon.test.ts.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -127,11 +127,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const added = [];
     for (const d of drafts) {
       if (!d.keep) continue;
-      if (lex.entries.some((e) => e.lemma === d.lemma && samePos(e.pos, d.pos)) || added.some((e) => e.lemma === d.lemma && samePos(e.pos, d.pos))) continue;
-      const e = entryFromDraft(pack, d, bands, taken);
-      taken.add(e.id);
-      added.push(e);
-      if (d.variety) notes.push({ itemId: e.id, variety: d.variety.variety, text: d.variety.text, gloss: { en: d.variety.en, de: d.variety.de, zh: d.variety.zh } });
+      // a rerun finds the drafts already in the lexicon: keep them, still collect their notes
+      let e: { id: string } | undefined = lex.entries.find((x) => x.lemma === d.lemma && samePos(x.pos, d.pos)) ?? added.find((x) => x.lemma === d.lemma && samePos(x.pos, d.pos));
+      if (!e) {
+        const n = entryFromDraft(pack, d, bands, taken);
+        taken.add(n.id);
+        added.push(n);
+        e = n;
+      }
+      if (d.variety && !notes.some((n) => n.itemId === e.id)) notes.push({ itemId: e.id, variety: d.variety.variety, text: d.variety.text, gloss: { en: d.variety.en, de: d.variety.de, zh: d.variety.zh } });
     }
     for (const e of lex.entries) {
       const r = m.matched[e.id];
@@ -149,8 +153,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const usedBands = [...new Set(entries.map((e) => e.frequencyBand.bandId))].sort();
     writeFileSync(lexFile, JSON.stringify({ ...lex, slice: 'lemma ranks 1–4,000 (wordfreq S0, ADR-0078) plus the earlier A1–A2 slice; about 40 % active', bands: usedBands, count: entries.length, activeCount: entries.filter((e) => e.active).length, entries }, null, 2) + '\n');
     writeFileSync(resolve(dir, 'lexeme-notes.json'), JSON.stringify({ notes }, null, 1) + '\n');
+    // the pack's variety notes (keyed by unit id; grammar notes come from content:grammar-merge): replace word notes
+    const notesFile = resolve(packDir(pack), 'content/variety/notes.json');
+    const ids = new Set(entries.map((e) => e.id));
+    const all = (existsSync(notesFile) ? JSON.parse(readFileSync(notesFile, 'utf8')) : {}) as Record<string, unknown[]>;
+    for (const k of Object.keys(all)) if (ids.has(k)) delete all[k];
+    for (const { itemId, ...n } of notes) (all[itemId] ??= []).push(n);
+    writeFileSync(notesFile, JSON.stringify(all, null, 1) + '\n');
     console.log(`${pack}: +${added.length} entries (${added.filter((e) => e.active).length} active), ${Object.keys(m.matched).length} existing ranked, ${notes.length} variety notes; lexicon ${entries.length}`);
-    void existsSync;
-    void packDir;
   } else throw new Error('usage: lexicon.ts candidates|merge <pack> [batchSize]');
 }
