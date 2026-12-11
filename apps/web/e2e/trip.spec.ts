@@ -67,7 +67,7 @@ for (const height of [839, 500]) {
     await expect(stop).toHaveAttribute('data-state', 'today');
     await expect(stop).toHaveAttribute('aria-current', 'step');
     await expect(stop).toContainText('Valencia');
-    await expect(stop.locator('[lang^="es"]')).toContainText('Mercado Central');
+    await expect(stop.locator('span[lang^="es"]')).toContainText('Mercado Central');
     await expect(page.locator('[data-testid="trip-stop"][disabled], [data-testid="path-node"][disabled]')).toHaveCount(0);
     // level + visits (ADR-0062 §5): the places further along open at their level — calm rows, not buttons, no counts
     const opens = stops.getByTestId('trip-opens');
@@ -143,8 +143,8 @@ test('after a visit from the Trip tab the stop counts it, and Me shows the passp
 // JA and FR show their announced cities the same way (owner choices 9 Dec 2026); no second line there.
 for (const lang of ['ja', 'fr'] as const) {
   test(`trip map (${lang.toUpperCase()}): the places further along the line open at their level, never buttons`, async ({ page }) => {
-    const journey = JSON.parse(readFileSync(new URL(`../../../packages/packs/${lang}/content/journey/journey.json`, import.meta.url), 'utf8')) as { places: { city: { gloss: { en: string } }; line?: number }[] };
-    const later = journey.places.filter((p, i) => i > 0 && p.line === undefined).map((p) => p.city.gloss.en);
+    const journey = JSON.parse(readFileSync(new URL(`../../../packages/packs/${lang}/content/journey/journey.json`, import.meta.url), 'utf8')) as { places: { city: { text: string }; line?: number }[] };
+    const later = journey.places.filter((p, i) => i > 0 && p.line === undefined).map((p) => p.city.text); // the target-language name is the big one (owner 11 Dec 2026)
     await page.setViewportSize({ width: 412, height: 839 });
     await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
     await tab(page, 'Trip');
