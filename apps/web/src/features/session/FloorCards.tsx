@@ -1,11 +1,14 @@
 // ALGORITHMS §9 immersion-floor screens: opener (TL voice first), natural-speed moment, culture touch, echo output.
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { CheckMode, ClipPlayer, LanguagePack, PlanItem } from '@lw/core';
-import { useI18n } from '../../state/i18n';
+import { FALLBACK_UI_LANG as FALLBACK_NOTE_LANG } from '../../i18n';
+import { languageName, useI18n } from '../../state/i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
 import { ListenButtons } from '../../ui/components/Kit';
 import type { PackEntry } from '../../state/services';
 import { TapText } from './TapText';
+import { ListenCard } from './ListenCard';
+import './tasks.css';
 
 /** Enter advances: the main button takes the focus without scrolling the card away. */
 const focusQuietly = (el: HTMLButtonElement | null) => el?.focus({ preventScroll: true });
@@ -25,7 +28,21 @@ function Meaning({ item, support }: { item: Glossed; support: string[] }) {
 }
 
 /** Voice first: the TL text stays hidden until the clips were played (or the learner asks for it). */
-export function Listenable({ pack, entry, clips, items, textFirst, support, after }: { pack: LanguagePack; /** with it, the shown lines are tap-for-meaning */ entry?: PackEntry; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[]; /** shown with the text, never before the voice */ after?: ReactNode }) {
+/** The culture line's note in the app language; data without a translation falls back to English, labelled. */
+function CultureNote({ note, gloss, support }: { note: string; gloss: Record<string, string> | undefined; support: string[] }) {
+  const { t, lang: ui } = useI18n();
+  const l = gloss ? support.find((x) => gloss[x]) : undefined;
+  if (l) return <p className="muted" lang={l} data-testid="culture-note">{gloss![l]}</p>;
+  const src = gloss ? Object.keys(gloss)[0] ?? FALLBACK_NOTE_LANG : FALLBACK_NOTE_LANG;
+  return (
+    <p className="muted" data-testid="culture-note">
+      {src !== ui && <span className="small">{t('common.onlyIn', { lang: languageName(src, ui) })} </span>}
+      <span lang={src}>{gloss?.[src] ?? note}</span>
+    </p>
+  );
+}
+
+export function Listenable({ pack, entry, clips, items, textFirst, support, after, steps }: { /** ADR-0068: numbered steps above the player ("say": the Say it card is offered) */ steps?: { say: boolean }; pack: LanguagePack; /** with it, the shown lines are tap-for-meaning */ entry?: PackEntry; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[]; /** shown with the text, never before the voice */ after?: ReactNode }) {
   const { t } = useI18n();
   const lang = pack.manifest.lang;
   const playable = items.filter((x) => x.audio && clips.has(lang, x.audio.clipHash));
@@ -44,7 +61,14 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
   }
   return (
     <div className="stack">
-      {playable.length > 0 && <ListenButtons clips={clips} lang={lang} testId="floor-listen" onPlay={(rate) => void playAll(rate)} />}
+      {steps && (
+        <ol className="floor-steps" data-testid="floor-steps">
+          {playable.length > 0 && <li aria-current={shown ? undefined : 'step'}>{t('floor.step.listen')}</li>}
+          <li aria-current={shown || playable.length === 0 ? 'step' : undefined}>{t('floor.step.read')}</li>
+          {steps.say && <li>{t('floor.step.say')}</li>}
+        </ol>
+      )}
+      {playable.length > 0 && <ListenButtons clips={clips} lang={lang} testId="floor-listen" onPlay={playAll} />}
       {shown ? (
         items.map((x, k) => (
           <div key={k} className="stack">
@@ -70,7 +94,7 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
 
 /** `extra`: an optional note under the opener or the culture touch (§9.7 theme of the day, media corner; ADR-0053).
  * On the opener it appears with the scene text — after the voice, or when the learner asks for the text (voice first). */
-export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt, onEcho }: { /** ADR-0056: reports the checked echo line */ onEcho?: (text: string, response: string, correct: boolean, exact: boolean) => void; item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
+export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt, onEcho, now, onListen }: { /** ADR-0072 addendum: the opener's question ("listen, then answer") */ now?: () => number; onListen?: (r: { correct: boolean }) => void; /** ADR-0056: reports the checked echo line */ onEcho?: (text: string, response: string, correct: boolean, exact: boolean) => void; item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
   const { t } = useI18n();
   // UI_SPEC §3.12: a culture item shown in a session goes onto the culture shelf (`seen`)
   const seenId = item.kind === 'culture' ? item.item.id : undefined;
@@ -83,11 +107,38 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
     </button>
   );
   const e = entry ? { entry } : {};
+  if (item.kind === 'opener' && item.question && clips.has(pack.manifest.lang, item.question.audio.clipHash))
+    return (
+      <div data-testid="floor-opener" data-seconds={item.seconds} data-text-first="0" data-asks="1">
+        <ListenCard
+          opener
+          testId="opener-listen"
+          task={item.question}
+          pack={pack}
+          clips={clips}
+          now={now ?? (() => 0)}
+          onAnswer={(r) => onListen?.(r)}
+          onDone={onDone}
+          reveal={
+            <div className="stack">
+              {item.scenes.map((x, k) => (
+                <div key={k} className="stack">
+                  {entry ? <TapText entry={entry} text={x.text} gloss={x.gloss} audio={x.audio} /> : <p className="tl" lang={pack.manifest.bcp47}>{pack.text.typography.display(x.text)}</p>}
+                  <Meaning item={x} support={support} />
+                </div>
+              ))}
+              {extra}
+              {sayIt}
+            </div>
+          }
+        />
+      </div>
+    );
   if (item.kind === 'opener')
     return (
       <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>
         <span className="badge">{t('floor.scene')}</span>
-        <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} after={extra || sayIt ? <>{extra}{sayIt}</> : undefined} />
+        <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={extra || sayIt ? <>{extra}{sayIt}</> : undefined} />
         {cont}
       </div>
     );
@@ -95,8 +146,8 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
     return (
       <div className="stack" data-testid="floor-natural">
         <span className="badge">{t('floor.natural')}</span>
-        {item.items[0]?.situation && <p className="muted">{t('session.situation', { s: item.items[0].situation })}</p>}
-        <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} after={sayIt} />
+        <p className="task-help">{t('floor.naturalHelp')}</p>
+        <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={sayIt} />
         {cont}
       </div>
     );
@@ -104,8 +155,9 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
     return (
       <div className="stack" data-testid="floor-culture">
         <span className="badge">{t('floor.culture')}</span>
+        <p className="task-help">{t('floor.cultureHelp')}</p>
         <Listenable pack={pack} {...e} clips={clips} items={[item.item]} textFirst support={support} />
-        {item.item.note && <p className="muted">{item.item.note}</p>}
+        {item.item.note && <CultureNote note={item.item.note} gloss={item.item.noteGloss} support={support} />}
         {extra}
         {cont}
       </div>
@@ -140,6 +192,7 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; p
   return (
     <div className="stack" data-testid="floor-echo" data-text={text}>
       <span className="badge">{t('floor.echo')}</span>
+      <p className="task-help">{t('floor.echoHelp')}</p>
       <p className="tl" lang={pack.manifest.bcp47}>
         {pack.text.typography.display(text)}
       </p>
@@ -155,7 +208,7 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; p
       )}
       {state !== 'ask' && (
         <p aria-live="polite" className={state === 'ok' ? 'ok' : 'retry'}>
-          <strong>{state === 'ok' ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}</strong>
+          <strong>{state === 'ok' ? `✓ ${t('session.correct')}` : t('session.notThisTime')}</strong>
         </p>
       )}
       {state !== 'ask' && (

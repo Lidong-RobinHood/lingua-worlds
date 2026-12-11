@@ -1,6 +1,7 @@
 // Progress metaphor (UI_SPEC §3.11, §4.4; LANGUAGE_PACK_SPEC §3.16): the art hook for collectibles screens and the
 // album shown on Progress. Any world's art can be shown (its SVGs only; never its theme CSS). Data is the same in
 // every world; only the art differs.
+import { InfoButton } from './InfoButton';
 import { useEffect, useState } from 'react';
 import type { LanguagePack, WorldArt } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -39,9 +40,14 @@ export function MetaphorAlbum({ pack, earned, glossLang }: { pack: LanguagePack;
   const back = m.collectibles.find((c) => c.id === open);
   return (
     <div className="card stack" data-testid="metaphor" data-metaphor={m.id}>
-      <p>
-        <strong>{name}</strong> · <span data-testid="metaphor-count">{t('metaphor.count', { n: m.collectibles.filter((c) => have.has(c.id)).length, total: m.collectibles.length })}</span>
-      </p>
+      <div className="info-row">
+        <p>
+          <strong>{name}</strong> · <span data-testid="metaphor-count">{t('metaphor.count', { n: m.collectibles.filter((c) => have.has(c.id)).length, total: m.collectibles.length })}</span>
+        </p>
+        <InfoButton about={name} testId="metaphor-info">
+          <p>{t('metaphor.help')}</p>
+        </InfoButton>
+      </div>
       <ul className="metaphor-grid">
         {m.collectibles.map((c) => {
           const got = have.has(c.id);
@@ -75,7 +81,6 @@ export function MetaphorAlbum({ pack, earned, glossLang }: { pack: LanguagePack;
           </button>
         </div>
       )}
-      <p className="muted small">{t('metaphor.help')}</p>
     </div>
   );
 }

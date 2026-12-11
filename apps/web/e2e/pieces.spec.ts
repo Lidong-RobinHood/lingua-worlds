@@ -1,9 +1,10 @@
-// ADR-0047 word pieces on the ES fixture: a new item offers pieces; building the right answer records a 'pieces'
-// event (Hard, weight 0.5, never mastery-eligible); "Type instead" works; the finish screen keeps pieces apart
+// ADR-0047 word pieces on the ES fixture: a new item offers pieces one tap away ("Choose from pieces", ADR-0059 help
+// ladder: the card always starts blank); building the right answer records a 'pieces' event (Hard, weight 0.5, never
+// mastery-eligible); "Type it instead" works; the finish screen keeps pieces apart
 // from retrievals; with the setting off no pieces are offered. axe on the pieces screen.
 import AxeBuilder from '@axe-core/playwright';
 import { devices, expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, recalledCount, runSession, typeAnswer } from './helpers';
+import { closeStamp, correctAnswer, dump, onboard, pickPlace, recalledCount, runSession, startSession, typeAnswer, answerListen } from './helpers';
 
 const LANG = 'es';
 
@@ -15,6 +16,7 @@ async function axe(page: Page) {
 /** Walks through floor cards, pretests, intros and notice items until a recall card shows. */
 async function toRecall(page: Page): Promise<void> {
   for (let guard = 0; guard < 80; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('recall').isVisible()) return;
     if (await page.getByTestId('pretest').isVisible()) {
       await page.getByRole('button', { name: "I don't know" }).click();
@@ -85,16 +87,17 @@ async function panelInView(page: Page): Promise<void> {
   await expect.poll(async () => fb.evaluate((el) => Math.round(window.innerHeight - el.getBoundingClientRect().bottom))).toBe(0);
 }
 
-/** Long answers stay typed (comfort cap PIECES_MAX_NEEDED): types those correctly until an item offers pieces.
- * Returns how many typed retrievals it answered on the way. */
+/** Long answers stay typed (comfort cap PIECES_MAX_NEEDED): types those correctly until an item offers pieces
+ * ("Choose from pieces" on the blank card). Returns how many typed retrievals it answered on the way. */
 async function toPiecesRecall(page: Page): Promise<number> {
   let typed = 0;
   for (let guard = 0; guard < 12; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     await toRecall(page);
-    await page.locator('#answer, [data-testid="pieces"]').first().waitFor();
-    if (await page.getByTestId('recall').getByTestId('pieces').isVisible()) return typed;
+    await page.locator('#answer').waitFor();
+    if (await page.getByTestId('recall').getByTestId('use-pieces').isVisible()) return typed;
     await typeAnswer(page, await correctAnswer(page, LANG));
-    await page.getByRole('button', { name: 'Check · sure' }).click();
+    await page.getByRole('button', { name: 'Check', exact: true }).click();
     await page.getByText('✓ Right').waitFor();
     await page.getByRole('button', { name: 'Next', exact: true }).click();
     typed++;
@@ -102,16 +105,18 @@ async function toPiecesRecall(page: Page): Promise<number> {
   throw new Error('no item with pieces');
 }
 
-test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible); Type instead; setting off → no pieces', async ({ page, browser }) => {
+test('ADR-0047/0058: pieces one tap away for a new item → pieces event (Hard, 0.5, not eligible); Type it instead; setting off → no pieces', async ({ page, browser }) => {
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await pickPlace(page, 'desk');
-  await page.getByRole('button', { name: '15 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 15);
   let typedSkips = await toPiecesRecall(page);
 
-  // 1) a new item opens with pieces, an "easier step" caption and an always-visible "Type instead"
+  // 1) a new item starts blank; "Choose from pieces" opens pieces, an "easier step" caption and "Type it instead"
   const recall = page.getByTestId('recall');
+  await expect(recall.locator('#answer')).toBeVisible();
+  await expect(recall.getByTestId('pieces')).toHaveCount(0);
+  await recall.getByRole('button', { name: 'Choose from pieces' }).click();
   await expect(recall.getByTestId('pieces')).toBeVisible();
   await expect(recall.getByTestId('pieces-easier')).toBeVisible();
   await expect(recall.getByTestId('type-instead')).toBeVisible();
@@ -134,7 +139,7 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   await expect(line.getByRole('button')).toHaveCount(placed - 1);
   await recall.getByTestId('pieces-bank').getByRole('button', { name: lastLabel, exact: true }).first().click();
   await axe(page);
-  await page.getByRole('button', { name: 'Check · sure' }).click();
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
   await page.getByText('✓ Right').waitFor();
   await panelInView(page);
   let events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string; taskFormat?: string; rating?: number; evidenceWeight: number; masteryEligible: boolean; ts: number }[];
@@ -142,8 +147,9 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   expect(last).toMatchObject({ taskFormat: 'pieces', rating: 2, evidenceWeight: 0.5, masteryEligible: false });
   await page.getByRole('button', { name: 'Next', exact: true }).click();
 
-  // 2) the next recall item with pieces: "Type instead" switches to the typed input, "Use pieces" switches back
+  // 2) the next recall item with pieces: "Choose from pieces", then "Type it instead" back to the typed input
   typedSkips += await toPiecesRecall(page);
+  await page.getByTestId('use-pieces').click();
   await page.getByTestId('type-instead').click();
   await expect(page.locator('#answer')).toBeVisible();
   await expect(page.getByTestId('use-pieces')).toBeVisible();
@@ -151,7 +157,7 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   await expect(page.getByTestId('pieces')).toBeVisible();
   await page.getByTestId('type-instead').click();
   await page.getByLabel('Your answer').fill(await correctAnswer(page, LANG));
-  await page.getByRole('button', { name: 'Check · sure' }).click();
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
   await page.getByText('✓ Right').waitFor();
   await panelInView(page);
   events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as typeof events;
@@ -164,7 +170,7 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   expect(r.items + 1 + typedSkips).toBeGreaterThanOrEqual(await recalledCount(page, LANG));
   await expect(page.getByText(new RegExp(`^${await recalledCount(page, LANG)} recalled`))).toBeVisible();
   await expect(page.getByTestId('end-pieces')).toContainText('1 built from pieces');
-  await page.getByRole('button', { name: 'Done' }).click();
+  await closeStamp(page);
 
   // 4) setting off → no pieces (a fresh profile: this one has used up today's new items)
   const ctx = await browser.newContext({ ...devices['Pixel 7'], baseURL: test.info().project.use.baseURL });
@@ -177,12 +183,12 @@ test('ADR-0047: pieces for a new item → pieces event (Hard, 0.5, not eligible)
   await toggle.uncheck();
   await expect.poll(async () => ((await dump(fresh, 'lingua-worlds:core', 'settings')) as { key: string; value: unknown }[]).find((s) => s.key === 'offerPieces')?.value).toBe(false);
   await fresh.goto('./');
-  await fresh.getByRole('heading', { name: 'Hello!' }).waitFor();
-  await fresh.getByRole('button', { name: '5 min', exact: true }).click();
-  await fresh.getByRole('button', { name: /Start/ }).click();
+  await fresh.getByTestId('journal').waitFor();
+  await startSession(fresh, 5);
   await toRecall(fresh);
   await expect(fresh.locator('#answer')).toBeVisible();
   await expect(fresh.getByTestId('pieces')).toHaveCount(0);
   await expect(fresh.getByTestId('type-instead')).toHaveCount(0);
+  await expect(fresh.getByTestId('use-pieces')).toHaveCount(0);
   await ctx.close();
 });

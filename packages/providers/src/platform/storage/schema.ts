@@ -1,4 +1,4 @@
-// DATA_MODEL §2 and §3, schema versions (core 1, lang 3). Never edit a released version block; add version 2 (DATA_MODEL §5.1).
+// DATA_MODEL §2 and §3, schema versions (core 1, lang 4). Never edit a released version block; add version 2 (DATA_MODEL §5.1).
 // Shared origin (ADR-0035): every database name starts with `lingua-worlds:`.
 export const DB_PREFIX = 'lingua-worlds:';
 export const CORE_DB_NAME = `${DB_PREFIX}core`;
@@ -25,6 +25,10 @@ export const CORE_STORES: Record<number, Record<string, string>> = {
     backupsMeta: 'id, ts',
   },
 };
+
+// v2 (ADR-0059 one app language): no index changes; the upgrade in db.ts folds the profile's former gloss-language
+// list (`supportLangs`) into `uiLang` (the first gloss language becomes the app language) and drops the list.
+CORE_STORES[2] = { ...CORE_STORES[1]! };
 
 export const LANG_STORES: Record<number, Record<string, string>> = {
   1: {
@@ -77,6 +81,13 @@ LANG_STORES[3] = {
   stamps: 'id, [profileId+ts], [profileId+placeId]',
   journal: 'id, [profileId+ts], placeId',
   journalVoice: 'entryId, profileId, updatedAt',
+};
+
+// v4 (ADR-0058 Library corner): articles the learner's own AI wrote on a tap ("Fetch new articles"). New store only;
+// no existing row changes.
+LANG_STORES[4] = {
+  ...LANG_STORES[3]!,
+  cornerArticles: 'id, [profileId+ts]',
 };
 
 export const CORE_DB_VERSION = Math.max(...Object.keys(CORE_STORES).map(Number));

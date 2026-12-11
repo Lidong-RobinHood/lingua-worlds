@@ -10,6 +10,9 @@ import { manifest, pack } from '../src/index';
 const journey = await pack.journey!.load();
 const { themes } = await pack.themes!.load();
 
+/** UI_SPEC §6: Japanese 18–20 px, line height 1.8–2.0 */
+const READING = { font: 'system-ui, -apple-system, Segoe UI, Hiragino Sans, Noto Sans CJK JP, Noto Sans JP, sans-serif', lineHeight: 1.8, size: '1.2rem' };
+
 describe(`${manifest.id} journey (ADR-0056)`, () => {
   it('has the declared shape', () => {
     const r = packJourneySchema.safeParse(journey);
@@ -24,6 +27,10 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(journey.places.length).toBeGreaterThanOrEqual(1);
     for (const p of journey.places) expect(journey.guide.greetings.some((g) => g.placeId === p.id), p.id).toBe(true);
     expect(journey.guide.greetings.some((g) => !g.placeId)).toBe(true);
+  });
+
+  it('keeps the reading type of UI_SPEC §6 (moved here from the removed world theme, ADR-0048 status note)', () => {
+    expect(journey.reading).toEqual(READING);
   });
 
   it('gives every colour role in the day and the night palette as a plain hex colour', () => {
@@ -41,10 +48,26 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
     expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Fact check 2026-12-07 (web)');
   });
 
-  it('offers a small real-life tip card per place, web-checked on 2026-12-07', () => {
+  it('offers a small real-life tip card per place, web-checked (first place 2026-12-07, trip stations 2026-12-09)', () => {
     for (const p of journey.places) {
       expect(p.realLife?.tips.length, p.id).toBeGreaterThanOrEqual(1);
-      expect(p.realLife!.checked).toBe('2026-12-07');
+      expect(['2026-12-07', '2026-12-09']).toContain(p.realLife!.checked);
     }
+  });
+  it('is a trip of real stations along the Tōkaidō and San\'yō Shinkansen, each opening at its level (owner decisions 9 Dec 2026)', () => {
+    // the map shows the city; the station is the real Shinkansen stop (新大阪 for 大阪, 小倉 for 北九州, 博多 for 福岡)
+    expect(journey.places.map((p) => [p.city.text, p.station.text, p.opensAt ?? 0])).toEqual([
+      ['京都', '京都駅', 0],
+      ['大阪', '新大阪駅', 13],
+      ['神戸', '新神戸駅', 25],
+      ['姫路', '姫路駅', 35],
+      ['岡山', '岡山駅', 45],
+      ['広島', '広島駅', 63],
+      ['北九州', '小倉駅', 72],
+      ['福岡', '博多駅', 81],
+    ]);
+    expect(journey.upcoming).toBeUndefined();
+    expect(JSON.stringify(journey.places)).not.toMatch(/https?:/);
+    expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Upcoming cities 2026-12-09');
   });
 });

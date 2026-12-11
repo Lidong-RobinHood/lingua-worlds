@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 8;
+export const ENGINE_PARAMS_VERSION = 16;
 
 export const DAY_START_HOUR = 4;
 
@@ -48,7 +48,15 @@ export const EVIDENCE_WEIGHT = {
   slowCorrect: 0.7,
   /** ADR-0047: a correct word-pieces answer (Hard, never mastery-eligible). */
   pieces: 0.5,
+  /** ADR-0061 grammar quiz ("counts a little"): a right answer is Hard, a miss is Again; never mastery-eligible. */
+  quiz: 0.5,
+  quizMiss: 0.5,
 } as const;
+
+/** ADR-0061 grammar quiz (ENGINE_PARAMS_VERSION 10): questions per round (the five types mixed, met units only). */
+export const QUIZ = { items: 8 } as const;
+/** ADR-0064 (ENGINE_PARAMS_VERSION 11): items per "Practise these" (mistakes) and per Library level round (met units). */
+export const DRILL = { items: 8 } as const;
 
 /** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen. */
 export const PIECES_MAX_STABILITY_DAYS = 2;
@@ -114,6 +122,7 @@ export const HINT_FADE_REVIEWS = 2;
 export const MEMORY_HOOKS_SHOWN = 2;
 
 // ---- session builder and immersion floor (ALGORITHMS §9)
+// firstOfDay: one scene closest to this window (ADR-0068, version 12), never a second scene to fill it
 export const OPENER_SEC = { firstOfDay: [10, 20], later: [0, 5] } as const;
 export const NATURAL_MOMENT_MIN = { audioSec: { 2: 8, 5: 15, long: 45 }, textTokens: { 2: 25, 5: 50, long: 150 } } as const;
 /** Planning estimates for floor items (§9.5 filler durations) and the §26.1 first-encounter steps. */
@@ -352,7 +361,7 @@ export const STT_CHECK = { utterances: 40, correctUtterances: 20, wrongUtterance
 /** PRIVACY §4: passphrase vault (PBKDF2-SHA-256, 16-byte salt, lock after 15 min idle). */
 export const VAULT_KDF = { iterations: 600_000, saltBytes: 16, idleLockMin: 15 } as const;
 /** PROMPTS §8 default temperatures; `low` JSON reliability lowers grading to 0.2. */
-export const PROMPT_TEMPERATURE = { grading: 0.2, conversation: 0.7, hooks: 0.8, lowReliability: 0.2 } as const;
+export const PROMPT_TEMPERATURE = { grading: 0.2, conversation: 0.7, hooks: 0.8, lowReliability: 0.2, corner: 0.7 } as const;
 /** PROMPTS §2: learner text per writing-correct call (longer texts are split by paragraph). */
 export const WRITING_MAX_CHARS = 1500;
 /** PROMPTS §2 rubric: at most 3 focus categories; ≤ 5 other notes. PROMPTS §0.3: ≤ 3 focus tags in LearnerContext. */
@@ -369,6 +378,15 @@ export const COPY_SIMILARITY_NGRAM = 3;
 export const HOOK_PHONETIC_MIN = 0.5;
 /** Spec-silent operational limits (owner may tune): per-call timeout and per-provider client-side rate limit. */
 export const LLM_TIMEOUT_MS = 30_000;
+/** ADR-0066 (not an engine parameter): the on-device model is slower on modest hardware, so it gets more time. */
+export const ON_DEVICE_LLM_TIMEOUT_MS = 60_000;
+/**
+ * ADR-0066 (not an engine parameter): AI tasks that prefer a cloud provider when both are on (long structured
+ * output); every other task prefers the on-device model. With only one side available, that side does every task.
+ */
+export const AI_HEAVY_TASKS: readonly string[] = ['writing', 'corner', 'transfer', 'contexts'];
+/** ADR-0066 (not an engine parameter; owner, 9 Dec 2026): tasks that never use the on-device model (Library articles). */
+export const AI_CLOUD_ONLY_TASKS: readonly string[] = ['corner'];
 export const STT_TIMEOUT_MS = 30_000;
 export const PROVIDER_RATE_LIMIT = { perMinute: 20, cooldownSecAfter429: 60 } as const;
 
@@ -408,3 +426,30 @@ export const COVERAGE_LEVEL_PRIOR = { enabled: true, marginD: 0 } as const;
  * database and travels in the backup file (DATA_MODEL §0 exception for this one small recording). It has no effect on
  * scheduling, ratings or mastery. */
 export const JOURNAL_VOICE = { maxMs: 30_000, maxBytes: 600_000 } as const;
+
+/** ADR-0058 Library corner (ENGINE_PARAMS_VERSION 9). Reading practice only: nothing here touches scheduling, ratings
+ * or mastery. Shipped articles: 80–180 words in scripts written with spaces, 200–400 characters in scripts without
+ * (pack checks); "Fetch new articles" asks the learner's own AI for `fetchCount` articles per tap (one call) on a topic of
+ * at most `topicMaxChars`, and the device keeps at most `keepMax` generated articles per language (oldest dropped). */
+export const CORNER = {
+  articleWords: [80, 180],
+  articleChars: [200, 400],
+  phrases: [3, 5],
+  fetchCount: 3,
+  topicMaxChars: 60,
+  keepMax: 30,
+  generatedSentenceMaxChars: 220,
+  generatedMaxSentences: 16,
+} as const;
+
+/** ADR-0070 (version 13): a typed answer of ≥ minLen letters that is `maxEdits` letter away (wrong, missing, extra or
+ * swapped) is right but weak (partial 'minor', tag TYPO → Hard, never mastery-eligible) — unless the slip makes another
+ * word the pack knows. Lenient check mode only. */
+export const TYPO = { minLen: 4, maxEdits: 1 } as const;
+
+/** ADR-0072 (version 14): one listening exercise per screen lesson of ≥ minMinutes with sound on; planned at estSec. */
+export const LISTEN = { minMinutes: 5, estSec: 25 } as const;
+/** ADR-0076 food stop (ENGINE_PARAMS_VERSION 15): the place's food lines shown from these reading positions (beginner always). */
+export const FOOD_BAND = { intermediateFrom: 35, advancedFrom: 62 } as const;
+/** ADR-0077 script course (ENGINE_PARAMS_VERSION 16): a group counts as practised at this share of right first answers. */
+export const SCRIPT_COURSE = { passShare: 0.8 } as const;

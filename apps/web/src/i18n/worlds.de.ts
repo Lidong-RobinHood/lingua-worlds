@@ -3,7 +3,6 @@ import type { worldsEn } from './worlds';
 
 export const worldsDe: Record<keyof typeof worldsEn, string> = {
   'worlds.loaded': '{name} – Welt geladen',
-  'settings.appearance': 'Darstellung',
   'appearance.world.neutral': 'Schlicht',
   'metaphor.count': '{n} von {total} gesammelt',
   'metaphor.help': 'Stücke kommen für echte Meilensteine und bleiben für immer. Tippe auf eines, das du hast, um die Rückseite zu lesen.',

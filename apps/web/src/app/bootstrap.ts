@@ -5,15 +5,16 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackInputKind, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
 import { pickUiLang } from '../i18n';
 import { App } from './App';
-import { PACK_WORLDS, compose } from './compose';
-import { preloadWorld } from '../state/world';
+import { compose } from './compose';
 import '../ui/tokens/base.css';
 import '../ui/tokens/system.css';
 import '../ui/tokens/modes.css';
 import '../ui/worlds/skin.css';
+import '../ui/tokens/train.css';
+import '../ui/tokens/play.css';
 import '../ui/worlds/mascot.css';
 
 const deviceTts = async () => (await import('@lw/providers/tts')).browserTts();
@@ -28,15 +29,25 @@ const updateSW = native
         ready = true;
         listeners.forEach((l) => l(true));
       },
+      // ADR-0075: an open app also learns about a new version (hourly, own site only, while visible and online);
+      // it is only announced on the start screen, never applied by itself
+      onRegisteredSW(_url, reg) {
+        if (!reg) return;
+        setInterval(() => {
+          if (document.visibilityState === 'visible' && navigator.onLine) void reg.update().catch(() => undefined);
+        }, 60 * 60 * 1000);
+      },
     });
 
 async function main() {
   const uiLang = localPrefs.get('uiLang');
+  // ADR-0056: the review flag of the Journey shell is gone; a choice stored during the review is cleared
+  localPrefs.remove('shell');
   if (uiLang) document.documentElement.lang = uiLang;
   // UI_SPEC §4.1: public/boot-world.js set the root attributes before first paint; the world's token CSS loads in
   // parallel with the database so the first render already has it.
   const appearance = new WebAppearance();
-  const [repos] = await Promise.all([DexieRepos.open(), preloadWorld({ packs: PACK_WORLDS, appearance })]);
+  const repos = await DexieRepos.open();
   const hash = webHashNav();
   const webFiles = new WebFilePort();
   const files = native ? (await import('@lw/providers/native')).nativeAdapters({ files: webFiles }).files : webFiles;
@@ -57,7 +68,6 @@ async function main() {
       localPrefs.set(k, v);
       if (k === 'uiLang') document.documentElement.lang = v;
     },
-    readPref: (k) => localPrefs.get(k),
     http: new FetchHttp(repos.core),
     recorder: new WebRecorder(),
     appearance,
@@ -80,11 +90,14 @@ async function main() {
   window.addEventListener('pagehide', () => void services.ai.vault.lock());
   // the on-screen keyboard's height as --kb, so a lesson's answer field and buttons stay above it
   trackKeyboardInset();
+  // learner check S3: touch-only devices get no keyboard hints (data-input on the root)
+  trackInputKind();
   const shown = { current: hash.current() };
   const leaveGuard: { current: ((to: string) => boolean) | undefined } = { current: undefined };
   const guardLeave = (g: ((to: string) => boolean) | undefined) => {
     leaveGuard.current = g;
   };
+  const toTop = () => window.scrollTo(0, 0);
   function Shell() {
     const [path, setPath] = useState(hash.current());
     useEffect(
@@ -104,7 +117,7 @@ async function main() {
     useEffect(() => {
       window.scrollTo(0, 0);
     }, [path]);
-    return createElement(App, { services, nav: { path, go: hash.go, guardLeave }, initialUiLang: uiLang });
+    return createElement(App, { services, nav: { path, go: hash.go, guardLeave, toTop }, initialUiLang: uiLang });
   }
   const root = document.getElementById('root');
   if (root) createRoot(root).render(createElement(Shell));

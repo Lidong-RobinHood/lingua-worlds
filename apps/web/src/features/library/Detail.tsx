@@ -1,15 +1,16 @@
 // UI_SPEC §3.17a Library detail pages: a grammar point or a word with the learner's real status in honest words,
 // practice sentences (never held-out ones), links to related entries and one primary action.
 import { useEffect, useState } from 'react';
-import { libraryLevelOf, statusOf, usedIn } from '@lw/core';
-import type { ContentContextRow, LibraryGrammar, LibraryStatus, LibraryWord, PackLibrary, UnitMasteryState } from '@lw/core';
-import { useI18n } from '../../state/i18n';
+import { libraryLevelOf, statusOf, usedIn, helpLangs, varietyNotesFor } from '@lw/core';
+import type { PackVarietyNotes, ContentContextRow, LibraryGrammar, LibraryStatus, LibraryWord, PackLibrary, UnitMasteryState } from '@lw/core';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices, type PackEntry } from '../../state/services';
 import { ListenButton, StatusBadge } from './parts';
 import { HookNotes } from '../memory/Hooks';
-import { pickGloss, practiceContexts, useTLib } from './useLibrary';
+import { VarietyNotes } from '../../ui/components/VarietyNote';
+import { languageName } from '../../state/i18n';
+import { grammarTitle, pickGloss, practiceContexts, useTLib } from './useLibrary';
 
 export interface DetailProps {
   entry: PackEntry;
@@ -129,7 +130,7 @@ const cefrOf = (entry: PackEntry, label: string | undefined) => {
   return m && m.cefrApprox !== m.label ? m.cefrApprox : undefined;
 };
 
-function LinkChips({ title, items, statuses, onOpen }: { title: string; items: LibraryGrammar[]; statuses: Map<string, UnitMasteryState>; onOpen(id: string): void }) {
+function LinkChips({ title, items, statuses, onOpen, lib, order }: { title: string; items: LibraryGrammar[]; statuses: Map<string, UnitMasteryState>; onOpen(id: string): void; lib: PackLibrary; order: string[] }) {
   if (items.length === 0) return null;
   return (
     <section className="stack lib-section">
@@ -139,7 +140,10 @@ function LinkChips({ title, items, statuses, onOpen }: { title: string; items: L
           <li key={g.id}>
             <button type="button" className="lib-link" onClick={() => onOpen(g.id)} data-status={statusOf(g.id, statuses)}>
               <span className="lib-link-dot" aria-hidden="true" />
-              {g.form}
+              {(() => {
+                const t = grammarTitle(g, lib, order).title;
+                return <span lang={t.lang}>{t.text}</span>;
+              })()}
             </button>
           </li>
         ))}
@@ -157,7 +161,7 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
   const rows = useContexts(lang, id, status !== 'not-in-course');
   if (!g) return <p data-testid="lib-not-found">{tLib('library.notFound')}</p>;
   const pack = entry.pack;
-  const gl = pickGloss(g.gloss, order);
+  const gt = grammarTitle(g, lib, order);
   const tr = pickGloss(g.exampleGloss, order);
   const level = libraryLevelOf(g.d, lib.levels);
   const byId = new Map(lib.grammar.map((x) => [x.id, x]));
@@ -166,12 +170,13 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
   return (
     <article className="stack lib-view lib-detail" data-testid="lib-grammar-detail">
       <header className="card lib-hero">
-        <h2 className="lib-hero-title">{g.form}</h2>
-        {gl && (
-          <p className="lib-hero-gloss" lang={gl.lang}>
-            {gl.text}
+        <h2 className="lib-hero-title" lang={gt.title.lang}>{gt.title.text}</h2>
+        {gt.sub && (
+          <p className="lib-hero-gloss" lang={gt.sub.lang}>
+            {gt.sub.text}
           </p>
         )}
+        {gt.onlyIn && <p className="small muted">{tLib('library.onlyInTag', { lang: languageName(gt.onlyIn, order[0] ?? gt.onlyIn) })}</p>}
         {g.register && <span className="badge">{tLib(`library.register.${g.register}` as Parameters<typeof tLib>[0])}</span>}
       </header>
       {g.example && (
@@ -181,14 +186,16 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
             {pack.text.typography.display(g.example)}
           </p>
           {tr && (
-            <p className="muted" lang={tr.lang}>
-              {tr.text}
+            <p className="muted">
+              {order[0] && tr.lang !== order[0] && <span className="small">{tLib('library.onlyIn', { lang: languageName(tr.lang, order[0]) })} </span>}
+              <span lang={tr.lang}>{tr.text}</span>
             </p>
           )}
         </section>
       )}
       <Examples rows={rows} entry={entry} order={order} />
       <HookNotes pack={pack} unitId={id} support={order} className="card stack lib-section" />
+      <LibVarietyNotes entry={entry} unitId={id} order={order} />
       {(g.error || g.contrast || g.confusedWith) && (
         <section className="card stack lib-section">
           {g.error && (
@@ -211,8 +218,8 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
           )}
         </section>
       )}
-      <LinkChips title={tLib('library.prereqs')} items={g.prereqs.map((p) => byId.get(p)).filter((x): x is LibraryGrammar => !!x)} statuses={statuses} onOpen={open} />
-      <LinkChips title={tLib('library.usedIn')} items={usedIn(g.id, lib.grammar)} statuses={statuses} onOpen={open} />
+      <LinkChips title={tLib('library.prereqs')} items={g.prereqs.map((p) => byId.get(p)).filter((x): x is LibraryGrammar => !!x)} statuses={statuses} onOpen={open} lib={lib} order={order} />
+      <LinkChips title={tLib('library.usedIn')} items={usedIn(g.id, lib.grammar)} statuses={statuses} onOpen={open} lib={lib} order={order} />
       {canDos.length > 0 && (
         <section className="stack lib-section">
           <h3>{tLib('library.canDoRefs')}</h3>
@@ -234,7 +241,6 @@ export function GrammarDetail({ entry, lib, statuses, order, id, queryPart }: De
 export function WordDetail({ entry, lib, statuses, order, id }: DetailProps & { id: string }) {
   const s = useServices();
   const tLib = useTLib();
-  const { lang: uiLang } = useI18n();
   const { profile } = useProfile();
   const w: LibraryWord | undefined = lib.words.find((x) => x.id === id);
   const lang = entry.pack.manifest.lang;
@@ -247,7 +253,7 @@ export function WordDetail({ entry, lib, statuses, order, id }: DetailProps & { 
   const gl = pickGloss(w.gloss, order);
   const level = libraryLevelOf(w.d, lib.levels);
   const band = lib.bands.find((b) => b.id === w.band);
-  const mine = [uiLang, ...(profile?.supportLangs ?? [])];
+  const mine = helpLangs(profile);
   const falseFriend = (w.falseFriendFor ?? []).some((l) => mine.includes(l));
   const capture = async () => {
     if (!profile) return;
@@ -302,5 +308,26 @@ export function WordDetail({ entry, lib, statuses, order, id }: DetailProps & { 
         <PracticeAction entry={entry} status={status} d={w.d} />
       )}
     </article>
+  );
+}
+
+/** ADR-0078: where the pack's other variety says it differently (e.g. Latin America vs Spain), on the grammar page. */
+function LibVarietyNotes({ entry, unitId, order }: { entry: PackEntry; unitId: string; order: readonly string[] }) {
+  const tLib = useTLib();
+  const [all, setAll] = useState<PackVarietyNotes | undefined>();
+  useEffect(() => {
+    let live = true;
+    void entry.pack.varietyNotes?.load().then((n) => live && setAll(n), () => undefined);
+    return () => {
+      live = false;
+    };
+  }, [entry]);
+  const notes = varietyNotesFor(entry.pack.manifest, all, [unitId]);
+  if (!notes.length) return null;
+  return (
+    <section className="card stack lib-section" data-testid="lib-variety">
+      <h3>{tLib('library.varieties')}</h3>
+      <VarietyNotes notes={notes} support={order} />
+    </section>
   );
 }

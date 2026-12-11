@@ -1,23 +1,24 @@
 // TEST_PLAN §7 for M2a: the §9 immersion floor in the app (voice-first opener with bundled clips) + axe.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, switchLang, tab, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, startSession, switchLang, tab, typeAnswer, answerListen } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
   expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 }
 
-test('M2a floor: a JA session opens voice-first (Listen, text hidden until asked)', async ({ page }) => {
+test('M2a floor: a JA session opens voice-first (Listen, text hidden until answered or asked)', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 5);
   const opener = page.getByTestId('floor-opener');
   await opener.waitFor();
   await expect(opener.getByTestId('floor-listen')).toBeVisible();
   await expect(opener.locator('[lang="ja-JP"]')).toHaveCount(0);
   await axe(page);
-  await opener.getByRole('button', { name: 'Show text' }).click();
+  // ADR-0072: with question data the opener is "listen, then answer" — the text comes with the result
+  if ((await opener.getAttribute('data-asks')) === '1') await answerListen(page, { stay: true });
+  else await opener.getByRole('button', { name: 'Show text' }).click();
   await expect(opener.locator('[lang="ja-JP"]').first()).toBeVisible();
   await axe(page);
 });
@@ -26,15 +27,15 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
   test.setTimeout(120_000);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   // 15 min: a short lesson may have no room for a re-ask 3 items later and drops it (§9.4, REASK_MAX_PER_SESSION)
-  await page.getByRole('button', { name: '15 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 15);
   let target: string | undefined;
   let rescued = false;
   let sawHook = false;
   let between = 0;
   let clipped = false;
   for (let guard = 0; guard < 120 && !sawHook; guard++) {
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
+    if (await page.getByTestId('stamp-moment').isVisible()) break;
     if (await page.getByTestId('pretest').isVisible()) {
       await page.getByRole('button', { name: "I don't know" }).click();
       await page.getByTestId('pretest').waitFor({ state: 'detached' });
@@ -78,7 +79,7 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
         if (between < 3) {
           // the re-test never goes past the natural/culture tail (§9.4): then the natural moment comes next
           await typeAnswer(page, await correctAnswer(page, 'es'));
-          await page.getByRole('button', { name: 'Check · sure' }).click();
+          await page.getByRole('button', { name: 'Check', exact: true }).click();
           await page.getByRole('button', { name: 'Next', exact: true }).click();
           await page.getByTestId('floor-natural').waitFor({ timeout: 5000 });
           clipped = true;
@@ -89,13 +90,13 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
         // items between the save and the re-test: answered right so no new re-asks are inserted
         between++;
         await typeAnswer(page, await correctAnswer(page, 'es'));
-        await page.getByRole('button', { name: 'Check · sure' }).click();
+        await page.getByRole('button', { name: 'Check', exact: true }).click();
         await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
         continue;
       }
       target ??= unit;
       await typeAnswer(page, 'zzz');
-      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
       if (!rescued && (await page.getByTestId('rescue').isVisible())) {
         target = unit;
@@ -135,7 +136,7 @@ test('E19 (M2a): owner profile → "Check my level" → JA answered correctly an
     const card = page.getByTestId('placement');
     const ctx = await card.getAttribute('data-context');
     await page.getByLabel('Your answer').fill(await correctAnswer(page, 'ja', 'placement'));
-    await page.getByRole('button', { name: 'Check · sure' }).click();
+    await page.getByRole('button', { name: 'Check', exact: true }).click();
     await page.waitForFunction((c) => document.querySelector('[data-testid="placement"]')?.getAttribute('data-context') !== c || !!document.querySelector('[data-testid="placement-result"]'), ctx);
   }
   await page.getByTestId('placement-result').waitFor();
@@ -148,7 +149,7 @@ test('E19 (M2a): owner profile → "Check my level" → JA answered correctly an
   // FR placement follows; skip it
   await page.getByRole('button', { name: 'Next language' }).click();
   await page.getByRole('button', { name: 'Skip' }).click();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await page.getByTestId('journal').waitFor();
 });
 
 test('Progress v1 (M2a): owner profile ja + fr → rulers with level ticks, "≈ N2 (B1–B2)" for JA reading, counters at 0, axe clean', async ({ page }) => {

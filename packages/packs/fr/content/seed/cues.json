@@ -1,0 +1,2529 @@
+{
+ "about": "ADR-0059 task cues: per grammar unit a short pattern in the target language and a plain meaning per app language, for the \"Show the pattern\" hint and the notice instruction. AI-drafted (Claude, 7 Dec 2026), own words, unreviewed.",
+ "verification": "ai-drafted",
+ "kind": "shows",
+ "items": {
+  "fr.gram.PR01": {
+   "p": "je le vois · je lui parle",
+   "m": {
+    "en": "a pronoun for “him, her, them” (direct or indirect)",
+    "de": "ein Pronomen für „ihn, sie, ihm, ihnen“",
+    "zh": "代替“他、她、他们”的代词（直接或间接宾语）"
+   }
+  },
+  "fr.gram.RL01": {
+   "p": "qui / que / où",
+   "m": {
+    "en": "“who”, “that” or “where” joining two ideas",
+    "de": "„der/die/das“ oder „wo“ als Verbindung",
+    "zh": "连接两个句子的“谁、那个、哪里”"
+   }
+  },
+  "fr.gram.PR02": {
+   "p": "je veux le faire",
+   "m": {
+    "en": "a pronoun placed before the infinitive",
+    "de": "ein Pronomen vor dem Infinitiv",
+    "zh": "放在不定式前面的代词"
+   }
+  },
+  "fr.gram.PR03": {
+   "p": "y",
+   "m": {
+    "en": "“y” = there / about it",
+    "de": "„y“ = dort / daran",
+    "zh": "y＝那里／对此"
+   }
+  },
+  "fr.gram.SJ01": {
+   "p": "que je parte, que tu attendes",
+   "m": {
+    "en": "a regular subjunctive verb form",
+    "de": "eine regelmäßige Subjonctif-Form",
+    "zh": "规则的虚拟式动词"
+   }
+  },
+  "fr.gram.PR04": {
+   "p": "en",
+   "m": {
+    "en": "“en” = some / of it",
+    "de": "„en“ = davon / welche",
+    "zh": "en＝一些／其中"
+   }
+  },
+  "fr.gram.SJ02": {
+   "p": "que ce soit, qu'il fasse",
+   "m": {
+    "en": "an irregular subjunctive verb form",
+    "de": "eine unregelmäßige Subjonctif-Form",
+    "zh": "不规则的虚拟式动词"
+   }
+  },
+  "fr.gram.PR05": {
+   "p": "me/te/se · le/la/les · lui/leur",
+   "m": {
+    "en": "two pronouns in the right order",
+    "de": "zwei Pronomen in der richtigen Reihenfolge",
+    "zh": "按正确顺序排列的两个代词"
+   }
+  },
+  "fr.gram.PR06": {
+   "p": "verbe-le-moi",
+   "m": {
+    "en": "a command with pronouns after the verb",
+    "de": "ein Befehl mit Pronomen nach dem Verb",
+    "zh": "动词后带代词的命令句"
+   }
+  },
+  "fr.gram.SJ03": {
+   "p": "il faut que tu viennes",
+   "m": {
+    "en": "the subjunctive after “want” or “must”",
+    "de": "Subjonctif nach „wollen“ oder „müssen“",
+    "zh": "在“想要、必须”后用虚拟式"
+   }
+  },
+  "fr.gram.SJ04": {
+   "p": "content que tu sois là",
+   "m": {
+    "en": "the subjunctive after a feeling",
+    "de": "Subjonctif nach einem Gefühl",
+    "zh": "在表达情感后用虚拟式"
+   }
+  },
+  "fr.gram.SJ07": {
+   "p": "pour que tu viennes · bien que ce soit",
+   "m": {
+    "en": "a link word that needs the subjunctive",
+    "de": "ein Bindewort mit Subjonctif",
+    "zh": "要求虚拟式的连词"
+   }
+  },
+  "fr.gram.SJ09": {
+   "p": "avant de partir",
+   "m": {
+    "en": "an infinitive instead of “que” (same person)",
+    "de": "ein Infinitiv statt „que“ (gleiche Person)",
+    "zh": "同一主语时用不定式代替 que"
+   }
+  },
+  "fr.gram.PR07": {
+   "p": "ne le fais pas",
+   "m": {
+    "en": "a “don't” command with a pronoun",
+    "de": "ein verneinter Befehl mit Pronomen",
+    "zh": "带代词的否定命令句"
+   }
+  },
+  "fr.gram.AJ01": {
+   "p": "nouveau / nouvel / nouvelle",
+   "m": {
+    "en": "an adjective that matches its noun",
+    "de": "ein Adjektiv, das zum Nomen passt",
+    "zh": "与名词一致的形容词"
+   }
+  },
+  "fr.gram.AR01": {
+   "p": "du / de la / des",
+   "m": {
+    "en": "“some” (an amount of something)",
+    "de": "„etwas“ (eine Menge von etwas)",
+    "zh": "表示“一些”的部分冠词"
+   }
+  },
+  "fr.gram.PT03": {
+   "p": "je faisais, il faisait",
+   "m": {
+    "en": "what used to happen or how things were",
+    "de": "was früher üblich war oder wie es war",
+    "zh": "过去的习惯或背景描述"
+   }
+  },
+  "fr.gram.FU01": {
+   "p": "je serai, j'aurai, j'irai",
+   "m": {
+    "en": "the future tense",
+    "de": "die Zukunftsform",
+    "zh": "将来时"
+   }
+  },
+  "fr.gram.MD01": {
+   "p": "je peux venir, je dois partir",
+   "m": {
+    "en": "can, must or want + a verb",
+    "de": "können, müssen oder wollen + Verb",
+    "zh": "能、必须、想要＋动词"
+   }
+  },
+  "fr.gram.NG01": {
+   "p": "je n'ai rien vu",
+   "m": {
+    "en": "a negation around the verb",
+    "de": "eine Verneinung um das Verb",
+    "zh": "围绕动词的否定"
+   }
+  },
+  "fr.gram.PT01": {
+   "p": "je suis allé(e)",
+   "m": {
+    "en": "the past with “être”",
+    "de": "die Vergangenheit mit „être“",
+    "zh": "用 être 构成的过去时"
+   }
+  },
+  "fr.gram.PV01": {
+   "p": "à / en / au / aux",
+   "m": {
+    "en": "“in” or “to” with a city or country",
+    "de": "„in“ oder „nach“ bei Stadt oder Land",
+    "zh": "城市或国家前的“在、去”"
+   }
+  },
+  "fr.gram.CD01": {
+   "p": "je voudrais, j'aimerais",
+   "m": {
+    "en": "“would” (conditional)",
+    "de": "„würde“ (Konditional)",
+    "zh": "“会、想要”（条件式）"
+   }
+  },
+  "fr.gram.PT09": {
+   "p": "je viens de manger · je vais manger",
+   "m": {
+    "en": "“just did” or “going to”",
+    "de": "„gerade getan“ oder „gleich tun“",
+    "zh": "“刚刚做了”或“将要做”"
+   }
+  },
+  "fr.gram.AR02": {
+   "p": "beaucoup de / pas de",
+   "m": {
+    "en": "“de” after an amount or “not”",
+    "de": "„de“ nach Mengen oder „nicht“",
+    "zh": "数量词或否定后的 de"
+   }
+  },
+  "fr.gram.CN01": {
+   "p": "parce que / puisque / car / comme",
+   "m": {
+    "en": "a word that gives the reason",
+    "de": "ein Wort für den Grund",
+    "zh": "表示原因的词"
+   }
+  },
+  "fr.gram.SJ08": {
+   "p": "pendant que tu prépares",
+   "m": {
+    "en": "a normal verb after “because” or “while”",
+    "de": "ein normales Verb nach „weil“ oder „während“",
+    "zh": "“因为、当……时”后用直陈式"
+   }
+  },
+  "fr.gram.DR01": {
+   "p": "il a dit qu'il viendrait",
+   "m": {
+    "en": "what someone said (reported)",
+    "de": "was jemand gesagt hat (indirekt)",
+    "zh": "转述别人说的话"
+   }
+  },
+  "fr.gram.MR01": {
+   "p": "c'est … qui / que",
+   "m": {
+    "en": "“it is … who/that” (stress)",
+    "de": "„es ist …, der/den“ (Betonung)",
+    "zh": "强调句“正是……”"
+   }
+  },
+  "fr.gram.PR09": {
+   "p": "moi / toi / lui / eux",
+   "m": {
+    "en": "a stressed pronoun (me, you, him…)",
+    "de": "ein betontes Pronomen (ich, du, er …)",
+    "zh": "重读人称代词（我、你、他……）"
+   }
+  },
+  "fr.gram.NG02": {
+   "p": "pas de temps",
+   "m": {
+    "en": "“no / none of” after “not”",
+    "de": "„kein“ nach Verneinung",
+    "zh": "否定后的 de（没有）"
+   }
+  },
+  "fr.gram.OR01": {
+   "p": "-é / -er / -ez / -ait",
+   "m": {
+    "en": "the right spelling of a verb ending",
+    "de": "die richtige Schreibung der Verbendung",
+    "zh": "动词词尾的正确拼写"
+   }
+  },
+  "fr.gram.PP01": {
+   "p": "la lettre que j'ai écrite",
+   "m": {
+    "en": "a past form that matches an earlier object",
+    "de": "eine Vergangenheitsform, die zum Objekt davor passt",
+    "zh": "与前置宾语一致的过去分词"
+   }
+  },
+  "fr.gram.PT02": {
+   "p": "elles sont arrivées",
+   "m": {
+    "en": "a past form that matches the subject",
+    "de": "eine Vergangenheitsform, die zum Subjekt passt",
+    "zh": "与主语一致的过去分词"
+   }
+  },
+  "fr.gram.PV02": {
+   "p": "penser à · penser de",
+   "m": {
+    "en": "the right small word after “think” or “talk”",
+    "de": "das richtige Wörtchen nach „denken“ oder „sprechen“",
+    "zh": "“想、谈”后面正确的介词"
+   }
+  },
+  "fr.gram.RL02": {
+   "p": "dont",
+   "m": {
+    "en": "“of which / about which”",
+    "de": "„dessen / von dem“",
+    "zh": "dont＝“关于……的”"
+   }
+  },
+  "fr.gram.RG01": {
+   "p": "j'ai pas",
+   "m": {
+    "en": "casual “not” without “ne”",
+    "de": "lockeres „nicht“ ohne „ne“",
+    "zh": "口语中省略 ne 的否定"
+   }
+  },
+  "fr.gram.SX01": {
+   "p": "je sais que tu viens",
+   "m": {
+    "en": "normal word order after “that”",
+    "de": "normale Wortstellung nach „dass“",
+    "zh": "从句中的正常语序"
+   }
+  },
+  "fr.gram.AR03": {
+   "p": "j'aime la musique",
+   "m": {
+    "en": "“the” with a general idea",
+    "de": "„der/die/das“ bei etwas Allgemeinem",
+    "zh": "泛指概念前的定冠词"
+   }
+  },
+  "fr.gram.CD03": {
+   "p": "si tu viens, on ira",
+   "m": {
+    "en": "“if …, then … will”",
+    "de": "„wenn …, dann wird …“",
+    "zh": "“如果……就会……”"
+   }
+  },
+  "fr.gram.GR05": {
+   "p": "avant de partir · pour voir",
+   "m": {
+    "en": "“before / without / to” + a verb",
+    "de": "„bevor / ohne / um zu“ + Verb",
+    "zh": "“在……之前／不……／为了”＋动词"
+   }
+  },
+  "fr.gram.OR02": {
+   "p": "a / à · ont / on · c'est / s'est",
+   "m": {
+    "en": "the right spelling of a word that sounds the same",
+    "de": "die richtige Schreibung gleich klingender Wörter",
+    "zh": "同音词的正确拼写"
+   }
+  },
+  "fr.gram.PP02": {
+   "p": "elles se sont rencontrées",
+   "m": {
+    "en": "a reflexive verb in the past",
+    "de": "ein rückbezügliches Verb in der Vergangenheit",
+    "zh": "过去时中的代词式动词"
+   }
+  },
+  "fr.gram.PT04": {
+   "p": "je préparais quand il est arrivé",
+   "m": {
+    "en": "an event or the background in a story",
+    "de": "ein Ereignis oder der Hintergrund einer Geschichte",
+    "zh": "故事中的事件或背景"
+   }
+  },
+  "fr.gram.AJ02": {
+   "p": "mon ancien patron",
+   "m": {
+    "en": "an adjective whose place changes the meaning",
+    "de": "ein Adjektiv, dessen Stellung die Bedeutung ändert",
+    "zh": "位置改变意思的形容词"
+   }
+  },
+  "fr.gram.CD02": {
+   "p": "je voudrais / pourriez-vous",
+   "m": {
+    "en": "a polite request",
+    "de": "eine höfliche Bitte",
+    "zh": "礼貌的请求"
+   }
+  },
+  "fr.gram.CD04": {
+   "p": "si j'avais le temps, je viendrais",
+   "m": {
+    "en": "“if …, then … would”",
+    "de": "„wenn …, dann würde …“",
+    "zh": "“要是……就会……”（假设）"
+   }
+  },
+  "fr.gram.GR01": {
+   "p": "en regardant",
+   "m": {
+    "en": "“while / by doing”",
+    "de": "„während / indem“",
+    "zh": "“一边……／通过……”"
+   }
+  },
+  "fr.gram.MD02": {
+   "p": "il faut partir · il vaut mieux attendre",
+   "m": {
+    "en": "“must”, “better” or “need”",
+    "de": "„muss“, „besser“ oder „brauchen“",
+    "zh": "“必须、最好、需要”"
+   }
+  },
+  "fr.gram.PS01": {
+   "p": "a été installé par",
+   "m": {
+    "en": "the passive (“is done by”)",
+    "de": "das Passiv („wird gemacht von“)",
+    "zh": "被动语态（“被……”）"
+   }
+  },
+  "fr.gram.FF009": {
+   "p": "zéro … vingt",
+   "m": {
+    "en": "numbers 0 to 20",
+    "de": "Zahlen 0 bis 20",
+    "zh": "数字0到20"
+   }
+  },
+  "fr.gram.FF093": {
+   "p": "épeler · s'écrit · majuscule",
+   "m": {
+    "en": "spelling words and capitals",
+    "de": "buchstabieren und Großschreibung",
+    "zh": "拼写字母和大写"
+   }
+  },
+  "fr.gram.FF088": {
+   "p": "adverbe, sujet + verbe",
+   "m": {
+    "en": "subject before verb, also after adverbs",
+    "de": "Subjekt vor Verb, auch nach Adverb",
+    "zh": "主语在动词前，副词后也一样"
+   }
+  },
+  "fr.gram.FF061": {
+   "p": "bonjour · merci · pardon · au revoir",
+   "m": {
+    "en": "greet, thank, apologise, say goodbye",
+    "de": "grüßen, danken, sich entschuldigen, verabschieden",
+    "zh": "问候、感谢、道歉、告别"
+   }
+  },
+  "fr.gram.FF066": {
+   "p": "le/la/les · un/une/des",
+   "m": {
+    "en": "the / a, some",
+    "de": "bestimmter und unbestimmter Artikel",
+    "zh": "定冠词和不定冠词"
+   }
+  },
+  "fr.gram.FF001": {
+   "p": "je tu il elle on nous vous ils elles",
+   "m": {
+    "en": "subject pronouns (who acts)",
+    "de": "Subjektpronomen (wer handelt)",
+    "zh": "主语代词（谁做动作）"
+   }
+  },
+  "fr.gram.FF044": {
+   "p": "et · ou · mais",
+   "m": {
+    "en": "and, or, but",
+    "de": "und, oder, aber / sondern",
+    "zh": "和、或者、但是"
+   }
+  },
+  "fr.gram.FF062": {
+   "p": "tu viens · vous venez",
+   "m": {
+    "en": "familiar or polite \"you\"",
+    "de": "du oder Sie",
+    "zh": "你还是您"
+   }
+  },
+  "fr.gram.FF002": {
+   "p": "je suis · j'ai",
+   "m": {
+    "en": "to be and to have, present",
+    "de": "sein und haben, Präsens",
+    "zh": "“是”和“有”的现在时"
+   }
+  },
+  "fr.gram.FF052": {
+   "p": "c'est · ce sont · voici · voilà",
+   "m": {
+    "en": "presenting: it is, here is",
+    "de": "vorstellen: das ist, hier ist",
+    "zh": "介绍：这是、这里是"
+   }
+  },
+  "fr.gram.FF094": {
+   "p": "é è ê à ù ç",
+   "m": {
+    "en": "accents and cedilla",
+    "de": "Akzente und Cedille",
+    "zh": "重音符号和软音符"
+   }
+  },
+  "fr.gram.FF010": {
+   "p": "soixante-dix · quatre-vingts",
+   "m": {
+    "en": "numbers 21 to 100",
+    "de": "Zahlen 21 bis 100",
+    "zh": "数字21到100"
+   }
+  },
+  "fr.gram.FF054": {
+   "p": "ne … pas",
+   "m": {
+    "en": "not (negation)",
+    "de": "nicht (Verneinung)",
+    "zh": "不（否定）"
+   }
+  },
+  "fr.gram.FF076": {
+   "p": "à · dans · sur · chez · avec · pour",
+   "m": {
+    "en": "basic prepositions",
+    "de": "Grundpräpositionen",
+    "zh": "基本介词"
+   }
+  },
+  "fr.gram.FF003": {
+   "p": "-e -es -e -ons -ez -ent",
+   "m": {
+    "en": "present of regular -er verbs",
+    "de": "Präsens der regelmäßigen -er-Verben",
+    "zh": "-er规则动词现在时"
+   }
+  },
+  "fr.gram.FF089": {
+   "p": "il y a · voici · voilà",
+   "m": {
+    "en": "there is / there are, here is",
+    "de": "es gibt, hier ist",
+    "zh": "有……、这里是"
+   }
+  },
+  "fr.gram.FF095": {
+   "p": "ou · oi · au · eau · an",
+   "m": {
+    "en": "core sound-spelling patterns",
+    "de": "Laut-Schrift-Regeln",
+    "zh": "基本音形对应"
+   }
+  },
+  "fr.gram.FF045": {
+   "p": "parce que · pourquoi",
+   "m": {
+    "en": "because / why",
+    "de": "weil / warum",
+    "zh": "因为 / 为什么"
+   }
+  },
+  "fr.gram.FF067": {
+   "p": "le/la + nom",
+   "m": {
+    "en": "noun gender with the article",
+    "de": "Genus mit dem Artikel lernen",
+    "zh": "名词阴阳性随冠词记"
+   }
+  },
+  "fr.gram.FF090": {
+   "p": "est-ce que · où · quand · combien",
+   "m": {
+    "en": "asking questions",
+    "de": "Fragen stellen",
+    "zh": "提问"
+   }
+  },
+  "fr.gram.FF011": {
+   "p": "lundi · le douze mars · à midi",
+   "m": {
+    "en": "days, months, dates and times",
+    "de": "Tage, Monate, Datum und Uhrzeit",
+    "zh": "星期、月份、日期和时间"
+   }
+  },
+  "fr.gram.FF082": {
+   "p": "grand · grande · grands · grandes",
+   "m": {
+    "en": "adjectives agree with the noun",
+    "de": "Adjektiv passt sich dem Nomen an",
+    "zh": "形容词与名词性数一致"
+   }
+  },
+  "fr.gram.FF068": {
+   "p": "-s · -eau → -eaux · -al → -aux",
+   "m": {
+    "en": "plural of nouns",
+    "de": "Plural der Nomen",
+    "zh": "名词复数"
+   }
+  },
+  "fr.gram.FF004": {
+   "p": "je vais · il fait · ils viennent",
+   "m": {
+    "en": "present of common irregular verbs",
+    "de": "Präsens häufiger unregelmäßiger Verben",
+    "zh": "常用不规则动词现在时"
+   }
+  },
+  "fr.gram.FF069": {
+   "p": "au · aux · du · des",
+   "m": {
+    "en": "à/de joined with le/les",
+    "de": "à/de mit le/les verschmolzen",
+    "zh": "à/de与le/les缩合"
+   }
+  },
+  "fr.gram.FF099": {
+   "p": "je veux / je peux + infinitif",
+   "m": {
+    "en": "want to / can + infinitive",
+    "de": "wollen / können + Infinitiv",
+    "zh": "想要／能够＋动词原形"
+   }
+  },
+  "fr.gram.FF101": {
+   "p": "avoir faim / soif / froid / peur",
+   "m": {
+    "en": "hunger, thirst, cold, fear with \"have\"",
+    "de": "Hunger, Durst, Kälte, Angst mit avoir",
+    "zh": "用avoir表达饿、渴、冷、怕"
+   }
+  },
+  "fr.gram.FF028": {
+   "p": "moi · toi · lui · elle · nous",
+   "m": {
+    "en": "stressed pronouns (me, you, him)",
+    "de": "betonte Pronomen (ich, du, er)",
+    "zh": "重读人称代词"
+   }
+  },
+  "fr.gram.FF046": {
+   "p": "alors · donc · puis · ensuite",
+   "m": {
+    "en": "so (result) / then (next step)",
+    "de": "also (Folge) / dann (Reihenfolge)",
+    "zh": "所以（结果）／然后（顺序）"
+   }
+  },
+  "fr.gram.FF058": {
+   "p": "aimer / vouloir / aller + infinitif",
+   "m": {
+    "en": "verb + infinitive",
+    "de": "Verb + Infinitiv",
+    "zh": "动词＋动词原形"
+   }
+  },
+  "fr.gram.FF070": {
+   "p": "mon · ma · mes · son · leurs",
+   "m": {
+    "en": "possessive words (my, your, his)",
+    "de": "Possessivbegleiter (mein, dein, sein)",
+    "zh": "物主限定词（我的、你的）"
+   }
+  },
+  "fr.gram.FF077": {
+   "p": "à + ville · en / au / aux + pays",
+   "m": {
+    "en": "in / to cities and countries",
+    "de": "in / nach Städten und Ländern",
+    "zh": "城市和国家前的介词"
+   }
+  },
+  "fr.gram.FF100": {
+   "p": "aimer / adorer / détester + le",
+   "m": {
+    "en": "like, love, hate + the noun",
+    "de": "mögen, lieben, hassen + Artikel",
+    "zh": "喜欢、热爱、讨厌＋名词"
+   }
+  },
+  "fr.gram.FF005": {
+   "p": "nous finissons · il vend",
+   "m": {
+    "en": "present of regular -ir and -re verbs",
+    "de": "Präsens regelmäßiger -ir/-re-Verben",
+    "zh": "-ir和-re规则动词现在时"
+   }
+  },
+  "fr.gram.FF071": {
+   "p": "ce · cet · cette · ces",
+   "m": {
+    "en": "this / that / these",
+    "de": "dieser, diese, dieses",
+    "zh": "这个、这些"
+   }
+  },
+  "fr.gram.FF096": {
+   "p": "l' · j' · d' · qu' · n'",
+   "m": {
+    "en": "dropped vowel before a vowel",
+    "de": "Apostroph vor Vokal",
+    "zh": "元音前省音"
+   }
+  },
+  "fr.gram.FF021": {
+   "p": "aller + infinitif",
+   "m": {
+    "en": "going to (near future)",
+    "de": "werden / gleich (nahe Zukunft)",
+    "zh": "将要（最近将来时）"
+   }
+  },
+  "fr.gram.FF041": {
+   "p": "-ien/-ienne · -er/-ère · -eur/-euse",
+   "m": {
+    "en": "nationalities and jobs, male and female",
+    "de": "Nationalitäten und Berufe, m./w.",
+    "zh": "国籍和职业（阴阳性）"
+   }
+  },
+  "fr.gram.FF055": {
+   "p": "ne … pas de",
+   "m": {
+    "en": "no / not any",
+    "de": "kein / keine",
+    "zh": "没有（否定后用de）"
+   }
+  },
+  "fr.gram.FF072": {
+   "p": "du · de la · de l'",
+   "m": {
+    "en": "some (partitive article)",
+    "de": "Teilungsartikel (etwas)",
+    "zh": "部分冠词（一些）"
+   }
+  },
+  "fr.gram.FF083": {
+   "p": "heureux/heureuse · cher/chère · beau/belle",
+   "m": {
+    "en": "irregular feminine adjectives",
+    "de": "unregelmäßige weibliche Adjektive",
+    "zh": "不规则阴性形容词"
+   }
+  },
+  "fr.gram.FF047": {
+   "p": "d'abord · ensuite · enfin · avant de",
+   "m": {
+    "en": "first, then, finally, before",
+    "de": "zuerst, danach, schließlich, bevor",
+    "zh": "首先、然后、最后、之前"
+   }
+  },
+  "fr.gram.FF078": {
+   "p": "en train · à pied · à vélo",
+   "m": {
+    "en": "means of transport",
+    "de": "Verkehrsmittel",
+    "zh": "交通方式"
+   }
+  },
+  "fr.gram.FF084": {
+   "p": "nom + adjectif · petit/grand + nom",
+   "m": {
+    "en": "where the adjective goes",
+    "de": "Stellung des Adjektivs",
+    "zh": "形容词的位置"
+   }
+  },
+  "fr.gram.FF102": {
+   "p": "il pleut · il fait beau",
+   "m": {
+    "en": "weather with impersonal \"it\"",
+    "de": "Wetter mit unpersönlichem es",
+    "zh": "用无人称il说天气"
+   }
+  },
+  "fr.gram.FF022": {
+   "p": "demain · dans deux jours · prochain",
+   "m": {
+    "en": "when something will happen",
+    "de": "wann etwas passieren wird",
+    "zh": "将来的时间表达"
+   }
+  },
+  "fr.gram.FF029": {
+   "p": "je me lève · il s'appelle",
+   "m": {
+    "en": "reflexive verbs, present",
+    "de": "reflexive Verben, Präsens",
+    "zh": "自反动词现在时"
+   }
+  },
+  "fr.gram.FF079": {
+   "p": "près de · à côté de · en face de",
+   "m": {
+    "en": "near, next to, opposite",
+    "de": "in der Nähe, neben, gegenüber",
+    "zh": "附近、旁边、对面"
+   }
+  },
+  "fr.gram.FF026": {
+   "p": "je voudrais · j'aimerais · pourriez-vous",
+   "m": {
+    "en": "polite requests",
+    "de": "höfliche Bitten",
+    "zh": "礼貌请求"
+   }
+  },
+  "fr.gram.FF006": {
+   "p": "parle ! · parlons ! · parlez !",
+   "m": {
+    "en": "giving orders and instructions",
+    "de": "Befehle und Anweisungen",
+    "zh": "命令和指示（命令式）"
+   }
+  },
+  "fr.gram.FF024": {
+   "p": "il faut / il vaut mieux + infinitif",
+   "m": {
+    "en": "must / it's better to",
+    "de": "man muss / es ist besser",
+    "zh": "必须／最好"
+   }
+  },
+  "fr.gram.FF053": {
+   "p": "moi, je … · lui, il …",
+   "m": {
+    "en": "stressed topic before the subject",
+    "de": "betontes Thema vor dem Subjekt",
+    "zh": "主语前加重读代词强调"
+   }
+  },
+  "fr.gram.FF013": {
+   "p": "venir de + infinitif",
+   "m": {
+    "en": "have just done",
+    "de": "gerade etwas getan haben",
+    "zh": "刚刚做了"
+   }
+  },
+  "fr.gram.FF035": {
+   "p": "le lieu où · le jour où",
+   "m": {
+    "en": "where / when (relative)",
+    "de": "wo / in dem (Relativ)",
+    "zh": "关系词：在那里／在那时"
+   }
+  },
+  "fr.gram.FF037": {
+   "p": "on + verbe (il)",
+   "m": {
+    "en": "people / we / one",
+    "de": "man / wir",
+    "zh": "人们／我们（泛指）"
+   }
+  },
+  "fr.gram.FF048": {
+   "p": "pour + infinitif",
+   "m": {
+    "en": "in order to",
+    "de": "um … zu",
+    "zh": "为了"
+   }
+  },
+  "fr.gram.FF056": {
+   "p": "ne … plus / jamais / rien / personne",
+   "m": {
+    "en": "no longer, never, nothing, nobody",
+    "de": "nicht mehr, nie, nichts, niemand",
+    "zh": "不再、从不、什么也不、没有人"
+   }
+  },
+  "fr.gram.FF063": {
+   "p": "on · ça · salut · ben",
+   "m": {
+    "en": "casual everyday words",
+    "de": "umgangssprachliche Wörter",
+    "zh": "口语常用词"
+   }
+  },
+  "fr.gram.FF015": {
+   "p": "avoir + participe (-é, -i, -u)",
+   "m": {
+    "en": "completed past (with avoir)",
+    "de": "Perfekt mit avoir",
+    "zh": "复合过去时（用avoir）"
+   }
+  },
+  "fr.gram.FF073": {
+   "p": "pas de · beaucoup de · trop de",
+   "m": {
+    "en": "de after negation and amounts",
+    "de": "de nach Verneinung und Mengen",
+    "zh": "否定和数量词后用de"
+   }
+  },
+  "fr.gram.FF085": {
+   "p": "très · trop · assez · bien · vite",
+   "m": {
+    "en": "how much, how well",
+    "de": "wie sehr, wie gut",
+    "zh": "程度与方式副词"
+   }
+  },
+  "fr.gram.FF097": {
+   "p": "lundi, juillet · « … »",
+   "m": {
+    "en": "lowercase days and months",
+    "de": "Wochentage, Monate klein",
+    "zh": "星期月份小写"
+   }
+  },
+  "fr.gram.FF012": {
+   "p": "deux cents · troisième · la moitié",
+   "m": {
+    "en": "big numbers, ordinals, fractions",
+    "de": "große Zahlen, Ordnungszahlen, Brüche",
+    "zh": "大数、序数、分数"
+   }
+  },
+  "fr.gram.FF014": {
+   "p": "hier · il y a + durée",
+   "m": {
+    "en": "when it happened (ago)",
+    "de": "wann es geschah (vor)",
+    "zh": "过去的时间（…以前）"
+   }
+  },
+  "fr.gram.FF030": {
+   "p": "je le vois · je te vois",
+   "m": {
+    "en": "him, her, it, them (object)",
+    "de": "ihn, sie, es (Akkusativ)",
+    "zh": "直接宾语代词"
+   }
+  },
+  "fr.gram.FF007": {
+   "p": "dire, voir, savoir, devoir…",
+   "m": {
+    "en": "irregular verbs, present tense",
+    "de": "unregelmäßige Verben, Präsens",
+    "zh": "不规则动词现在时"
+   }
+  },
+  "fr.gram.FF049": {
+   "p": "quand / si / pendant que + présent",
+   "m": {
+    "en": "when / if / while",
+    "de": "wenn / falls / während",
+    "zh": "当…时 / 如果 / 在…期间"
+   }
+  },
+  "fr.gram.FF074": {
+   "p": "le café · le lundi · le Portugal",
+   "m": {
+    "en": "article for general things",
+    "de": "Artikel bei Allgemeinem",
+    "zh": "泛指用定冠词"
+   }
+  },
+  "fr.gram.FF080": {
+   "p": "à · en · dans · pendant · depuis",
+   "m": {
+    "en": "time prepositions",
+    "de": "Zeitpräpositionen",
+    "zh": "时间介词"
+   }
+  },
+  "fr.gram.FF086": {
+   "p": "plus / moins / aussi … que",
+   "m": {
+    "en": "more / less / as … as",
+    "de": "mehr / weniger / so … wie",
+    "zh": "比较级：更/不如/一样"
+   }
+  },
+  "fr.gram.FF098": {
+   "p": "a/à · et/est · ou/où · son/sont · on/ont",
+   "m": {
+    "en": "same sound, different word",
+    "de": "gleich klingend, anderes Wort",
+    "zh": "同音异义词"
+   }
+  },
+  "fr.gram.FF103": {
+   "p": "devoir / savoir + infinitif",
+   "m": {
+    "en": "must / know how to",
+    "de": "müssen / können (gelernt)",
+    "zh": "必须 / 会（做某事）"
+   }
+  },
+  "fr.gram.FF016": {
+   "p": "fait, pris, mis, dit, lu, eu…",
+   "m": {
+    "en": "irregular past participles",
+    "de": "unregelmäßige Partizipien",
+    "zh": "不规则过去分词"
+   }
+  },
+  "fr.gram.FF017": {
+   "p": "être + allé(e) · se + être",
+   "m": {
+    "en": "past with 'être' (motion, reflexive)",
+    "de": "Perfekt mit „sein“",
+    "zh": "以être为助动词的复合过去时"
+   }
+  },
+  "fr.gram.FF031": {
+   "p": "je lui parle · je leur parle",
+   "m": {
+    "en": "to him/her, to them",
+    "de": "ihm/ihr, ihnen (Dativ)",
+    "zh": "间接宾语代词"
+   }
+  },
+  "fr.gram.FF042": {
+   "p": "adjectif + -ment",
+   "m": {
+    "en": "adverbs ending in -ly",
+    "de": "Adverb aus Adjektiv",
+    "zh": "由形容词构成的副词"
+   }
+  },
+  "fr.gram.FF075": {
+   "p": "tous les · chaque · plusieurs · quelques",
+   "m": {
+    "en": "all, each, several, some",
+    "de": "alle, jeder, mehrere, einige",
+    "zh": "所有、每个、几个、一些"
+   }
+  },
+  "fr.gram.FF104": {
+   "p": "avoir besoin de · avoir envie de",
+   "m": {
+    "en": "need / feel like",
+    "de": "brauchen / Lust haben auf",
+    "zh": "需要 / 想要"
+   }
+  },
+  "fr.gram.FF008": {
+   "p": "nous mangeons · j'appelle · j'achète",
+   "m": {
+    "en": "-er verbs with spelling changes",
+    "de": "-er-Verben mit Schreibänderung",
+    "zh": "拼写变化的-er动词"
+   }
+  },
+  "fr.gram.FF018": {
+   "p": "je n'ai pas vu · j'ai déjà fini",
+   "m": {
+    "en": "not / already in the past",
+    "de": "nicht / schon im Perfekt",
+    "zh": "复合过去时的否定和副词位置"
+   }
+  },
+  "fr.gram.FF036": {
+   "p": "qui (sujet) · que (objet)",
+   "m": {
+    "en": "who / which / that",
+    "de": "der, die, das (Relativ)",
+    "zh": "关系代词（主语/宾语）"
+   }
+  },
+  "fr.gram.FF050": {
+   "p": "il dit que · je pense que",
+   "m": {
+    "en": "say / think that",
+    "de": "sagen / denken, dass",
+    "zh": "说… / 认为…"
+   }
+  },
+  "fr.gram.FF057": {
+   "p": "Tu ne viens pas ? — Si.",
+   "m": {
+    "en": "'yes' to a negative question",
+    "de": "„doch“ auf verneinte Frage",
+    "zh": "对否定问句作肯定回答"
+   }
+  },
+  "fr.gram.FF059": {
+   "p": "avant de / sans / pour + infinitif",
+   "m": {
+    "en": "before / without / to (doing)",
+    "de": "bevor / ohne / um … zu",
+    "zh": "在…之前 / 不… / 为了…"
+   }
+  },
+  "fr.gram.FF065": {
+   "p": "Madame, … Bien cordialement,",
+   "m": {
+    "en": "email openings and closings",
+    "de": "Anrede und Gruß in Mails",
+    "zh": "邮件开头和结尾套语"
+   }
+  },
+  "fr.gram.FF091": {
+   "p": "je pense que + sujet + verbe",
+   "m": {
+    "en": "that-clause, normal word order",
+    "de": "dass-Satz, normale Wortstellung",
+    "zh": "que从句，正常语序"
+   }
+  },
+  "fr.gram.FF019": {
+   "p": "nous-radical + -ais, -ait…",
+   "m": {
+    "en": "used to / was doing",
+    "de": "früher immer / Beschreibung",
+    "zh": "过去的习惯和描述"
+   }
+  },
+  "fr.gram.FF032": {
+   "p": "j'y vais · j'en veux",
+   "m": {
+    "en": "there / some of it",
+    "de": "dorthin / davon",
+    "zh": "代替地点 / 数量"
+   }
+  },
+  "fr.gram.FF039": {
+   "p": "elles sont parties",
+   "m": {
+    "en": "participle agrees after être",
+    "de": "Partizip angeglichen nach être",
+    "zh": "être后分词与主语配合"
+   }
+  },
+  "fr.gram.FF081": {
+   "p": "penser à · parler de · jouer à/de",
+   "m": {
+    "en": "verbs with a fixed preposition",
+    "de": "Verben mit fester Präposition",
+    "zh": "固定搭配介词的动词"
+   }
+  },
+  "fr.gram.FF087": {
+   "p": "le plus + adj. · meilleur / mieux",
+   "m": {
+    "en": "the most; better / best",
+    "de": "am meisten; besser / am besten",
+    "zh": "最高级；更好"
+   }
+  },
+  "fr.gram.FF023": {
+   "p": "je ferai · il sera · -rai",
+   "m": {
+    "en": "will (future tense)",
+    "de": "Futur (werden)",
+    "zh": "简单将来时"
+   }
+  },
+  "fr.gram.FF033": {
+   "p": "donne-le-moi · vas-y",
+   "m": {
+    "en": "command with object pronouns",
+    "de": "Imperativ mit Pronomen",
+    "zh": "带代词的命令式"
+   }
+  },
+  "fr.gram.FF060": {
+   "p": "en train de · commencer à · finir de",
+   "m": {
+    "en": "in the middle of / start / finish",
+    "de": "gerade dabei / anfangen / aufhören",
+    "zh": "正在 / 开始 / 完成"
+   }
+  },
+  "fr.gram.FF092": {
+   "p": "Avez-vous… ? · Quel âge as-tu ?",
+   "m": {
+    "en": "set questions with inversion",
+    "de": "feste Fragen mit Inversion",
+    "zh": "固定倒装问句"
+   }
+  },
+  "fr.gram.FF034": {
+   "p": "je ne l'ai pas vu",
+   "m": {
+    "en": "pronoun with negative past",
+    "de": "Pronomen mit verneintem Perfekt",
+    "zh": "否定复合过去时中的代词"
+   }
+  },
+  "fr.gram.FF038": {
+   "p": "être + participe (état)",
+   "m": {
+    "en": "is closed / is open (state)",
+    "de": "ist geschlossen (Zustand)",
+    "zh": "表示状态的être+分词"
+   }
+  },
+  "fr.gram.FF040": {
+   "p": "elle a mangé (pas d'accord)",
+   "m": {
+    "en": "no agreement after avoir",
+    "de": "keine Angleichung nach avoir",
+    "zh": "avoir后分词不配合"
+   }
+  },
+  "fr.gram.FF051": {
+   "p": "il demande si…",
+   "m": {
+    "en": "ask whether",
+    "de": "fragen, ob",
+    "zh": "问是否…"
+   }
+  },
+  "fr.gram.FF027": {
+   "p": "si + présent → futur proche / impératif",
+   "m": {
+    "en": "if + present (real condition)",
+    "de": "wenn + Präsens (reale Bedingung)",
+    "zh": "si+现在时（真实条件）"
+   }
+  },
+  "fr.gram.FF020": {
+   "p": "imparfait (fond) + passé composé (événement)",
+   "m": {
+    "en": "background vs event in the past",
+    "de": "Hintergrund vs. Ereignis",
+    "zh": "过去的背景与事件"
+   }
+  },
+  "fr.gram.FF043": {
+   "p": "re- · dé- · in- + mot",
+   "m": {
+    "en": "again / undo / not (prefixes)",
+    "de": "wieder / ent- / un- (Präfixe)",
+    "zh": "前缀：再、解除、不"
+   }
+  },
+  "fr.gram.PT06": {
+   "p": "avait / était + participe",
+   "m": {
+    "en": "had done (past before past)",
+    "de": "Plusquamperfekt (hatte getan)",
+    "zh": "愈过去时（过去的过去）"
+   }
+  },
+  "fr.gram.AJ03": {
+   "p": "plus … que · le plus · meilleur / mieux",
+   "m": {
+    "en": "comparing; the most",
+    "de": "Vergleich; Superlativ",
+    "zh": "比较级与最高级"
+   }
+  },
+  "fr.gram.DR02": {
+   "p": "demain → le lendemain · ici → là",
+   "m": {
+    "en": "shifted time/place words",
+    "de": "verschobene Zeit-/Ortsangaben",
+    "zh": "间接引语中的时间地点转换"
+   }
+  },
+  "fr.gram.PT08": {
+   "p": "depuis · ça fait … que · pendant · en · dans",
+   "m": {
+    "en": "for, since, within, in",
+    "de": "seit, während, innerhalb, in",
+    "zh": "持续时间与时间点"
+   }
+  },
+  "fr.gram.RG02": {
+   "p": "on = nous (on va)",
+   "m": {
+    "en": "'we' in everyday speech",
+    "de": "„wir“ in der Umgangssprache",
+    "zh": "口语中代替“我们”"
+   }
+  },
+  "fr.gram.AR04": {
+   "p": "avoir faim · à pied · par jour",
+   "m": {
+    "en": "set phrases without article",
+    "de": "feste Wendungen ohne Artikel",
+    "zh": "不加冠词的固定短语"
+   }
+  },
+  "fr.gram.OR03": {
+   "p": "é è ê à â ô ï ç",
+   "m": {
+    "en": "accents and cedilla",
+    "de": "Akzente und Cedille",
+    "zh": "重音符号和软音符"
+   }
+  },
+  "fr.gram.PT05": {
+   "p": "j'ai su / je savais · j'ai pu / je pouvais",
+   "m": {
+    "en": "verbs that shift meaning in past",
+    "de": "Verben mit Bedeutungswechsel",
+    "zh": "过去时中词义变化的动词"
+   }
+  },
+  "fr.gram.PT13": {
+   "p": "quand / dès que + futur",
+   "m": {
+    "en": "tense after time conjunctions",
+    "de": "Zeitform nach Zeitkonjunktionen",
+    "zh": "时间连词后的时态"
+   }
+  },
+  "fr.gram.RG03": {
+   "p": "Tu viens ? · Est-ce que… ? · Viens-tu ?",
+   "m": {
+    "en": "three ways to ask, by register",
+    "de": "drei Frageformen nach Register",
+    "zh": "三种问句与语域"
+   }
+  },
+  "fr.gram.PR14": {
+   "p": "ils se parlent · je me vois",
+   "m": {
+    "en": "each other vs oneself",
+    "de": "einander vs. sich selbst",
+    "zh": "相互动词与反身动词"
+   }
+  },
+  "fr.gram.AR05": {
+   "p": "il est médecin · c'est un médecin",
+   "m": {
+    "en": "job or nationality, article choice",
+    "de": "Beruf/Nationalität mit/ohne Artikel",
+    "zh": "职业国籍是否加冠词"
+   }
+  },
+  "fr.gram.CD05": {
+   "p": "si + plus-que-parfait → conditionnel passé",
+   "m": {
+    "en": "if it had…, it would have…",
+    "de": "wenn … gewesen wäre, hätte …",
+    "zh": "与过去事实相反的假设"
+   }
+  },
+  "fr.gram.CN02": {
+   "p": "grâce à · à cause de · en raison de",
+   "m": {
+    "en": "thanks to / because of",
+    "de": "dank / wegen",
+    "zh": "多亏 / 由于"
+   }
+  },
+  "fr.gram.DR03": {
+   "p": "il demande si / ce que / ce qui",
+   "m": {
+    "en": "reported questions",
+    "de": "indirekte Fragen",
+    "zh": "间接疑问句"
+   }
+  },
+  "fr.gram.NG03": {
+   "p": "ne … que · ne … guère · ni … ni",
+   "m": {
+    "en": "only, hardly, neither … nor",
+    "de": "nur, kaum, weder … noch",
+    "zh": "只、几乎不、既不…也不"
+   }
+  },
+  "fr.gram.NM01": {
+   "p": "-tion · -ment · -age · -ure",
+   "m": {
+    "en": "nouns made from verbs",
+    "de": "Nomen aus Verben",
+    "zh": "由动词派生名词"
+   }
+  },
+  "fr.gram.PS02": {
+   "p": "ça se dit · on + verbe",
+   "m": {
+    "en": "avoiding the passive",
+    "de": "Passiv vermeiden",
+    "zh": "避免被动语态"
+   }
+  },
+  "fr.gram.PT07": {
+   "p": "imparfait (fond) + passé composé (soudain) · plus-que-parfait (la veille)",
+   "m": {
+    "en": "mix past tenses to tell a story",
+    "de": "Vergangenheitszeiten beim Erzählen mischen",
+    "zh": "叙述时混用过去时态"
+   }
+  },
+  "fr.gram.RL03": {
+   "p": "dont le … · dont trois",
+   "m": {
+    "en": "whose / of whom (possession, part)",
+    "de": "dessen/deren · von denen",
+    "zh": "其…（所属、部分）"
+   }
+  },
+  "fr.gram.SJ05": {
+   "p": "douter que / il se peut que + subjonctif",
+   "m": {
+    "en": "doubt or possibility + subjunctive",
+    "de": "Zweifel oder Möglichkeit + Subjonctif",
+    "zh": "怀疑或可能 + 虚拟式"
+   }
+  },
+  "fr.gram.AJ04": {
+   "p": "de plus en plus · plus …, plus …",
+   "m": {
+    "en": "more and more; the more … the more",
+    "de": "immer mehr; je … desto",
+    "zh": "越来越…；越…越…"
+   }
+  },
+  "fr.gram.CN03": {
+   "p": "si bien que · par conséquent · tellement … que",
+   "m": {
+    "en": "so, as a result",
+    "de": "sodass, folglich",
+    "zh": "因此，结果"
+   }
+  },
+  "fr.gram.CN05": {
+   "p": "en revanche · tandis que · alors que",
+   "m": {
+    "en": "whereas, on the other hand",
+    "de": "während, dagegen",
+    "zh": "而，相反"
+   }
+  },
+  "fr.gram.DR06": {
+   "p": "il a dit que + imparfait / plus-que-parfait / conditionnel",
+   "m": {
+    "en": "shift tenses after a past main verb",
+    "de": "Zeitenfolge nach Vergangenheit im Hauptsatz",
+    "zh": "主句过去时后的时态配合"
+   }
+  },
+  "fr.gram.FU02": {
+   "p": "il aura fini",
+   "m": {
+    "en": "will have done (or: must have)",
+    "de": "wird getan haben (Vermutung)",
+    "zh": "将已经…（或推测）"
+   }
+  },
+  "fr.gram.FU03": {
+   "p": "quand / dès que + futur",
+   "m": {
+    "en": "future after 'when' / 'as soon as'",
+    "de": "Futur nach 'wenn' / 'sobald'",
+    "zh": "当/一…就…后用将来时"
+   }
+  },
+  "fr.gram.GR02": {
+   "p": "les clients possédant … · une rue passante",
+   "m": {
+    "en": "-ing form vs verbal adjective",
+    "de": "Partizip Präsens vs. Verbaladjektiv",
+    "zh": "现在分词与动词性形容词"
+   }
+  },
+  "fr.gram.GR04": {
+   "p": "après avoir fait · après être allé",
+   "m": {
+    "en": "after having done",
+    "de": "nachdem man … hat",
+    "zh": "在做完…之后"
+   }
+  },
+  "fr.gram.GR06": {
+   "p": "commencer à · décider de + infinitif",
+   "m": {
+    "en": "verb + à/de before an infinitive",
+    "de": "Verb + à/de vor Infinitiv",
+    "zh": "动词 + à/de + 不定式"
+   }
+  },
+  "fr.gram.MD03": {
+   "p": "je trouve / pense que + indicatif",
+   "m": {
+    "en": "opinion verbs + indicative",
+    "de": "Meinungsverben + Indikativ",
+    "zh": "表达观点的动词 + 直陈式"
+   }
+  },
+  "fr.gram.NM03": {
+   "p": "en raison de · suite à · lors de",
+   "m": {
+    "en": "due to, following, during",
+    "de": "aufgrund, infolge, bei",
+    "zh": "由于，继…之后，在…期间"
+   }
+  },
+  "fr.gram.OR04": {
+   "p": "j'appelle · je jette",
+   "m": {
+    "en": "doubled consonant before silent e",
+    "de": "Doppelkonsonant vor stummem e",
+    "zh": "不发音的e前辅音双写"
+   }
+  },
+  "fr.gram.PP03": {
+   "p": "j'en ai mangé (pas d'accord)",
+   "m": {
+    "en": "no participle agreement with en",
+    "de": "kein Partizipangleich bei en",
+    "zh": "en 前过去分词不配合"
+   }
+  },
+  "fr.gram.PR10": {
+   "p": "penser à lui · y penser",
+   "m": {
+    "en": "pronoun for a person vs a thing",
+    "de": "Pronomen für Person vs. Sache",
+    "zh": "指人与指物的代词"
+   }
+  },
+  "fr.gram.PS03": {
+   "p": "se faire + infinitif",
+   "m": {
+    "en": "get something done to you",
+    "de": "sich etwas … lassen / bekommen",
+    "zh": "让自己被…（遭受）"
+   }
+  },
+  "fr.gram.PV04": {
+   "p": "dans · en · pendant · depuis · il y a",
+   "m": {
+    "en": "in, within, for, since, ago",
+    "de": "in, innerhalb, während, seit, vor",
+    "zh": "…后、用了…、期间、自从、…前"
+   }
+  },
+  "fr.gram.RG04": {
+   "p": "Marie viendra-t-elle ?",
+   "m": {
+    "en": "formal question: noun + verb-pronoun",
+    "de": "förmliche Frage mit Nomen + Pronomen",
+    "zh": "名词主语的复合倒装疑问"
+   }
+  },
+  "fr.gram.RG06": {
+   "p": "voiture / bagnole · travail / boulot",
+   "m": {
+    "en": "choose formal or familiar words",
+    "de": "förmliches oder umgangssprachliches Wort wählen",
+    "zh": "选用正式或口语词汇"
+   }
+  },
+  "fr.gram.RG07": {
+   "p": "Madame, Monsieur · je vous prie d'agréer …",
+   "m": {
+    "en": "formal letter openings and closings",
+    "de": "förmliche Briefanrede und Grußformel",
+    "zh": "正式信函的称呼与结尾敬语"
+   }
+  },
+  "fr.gram.RL05": {
+   "p": "ce qui · ce que · ce dont · ce à quoi",
+   "m": {
+    "en": "what (as a relative)",
+    "de": "was (als Relativpronomen)",
+    "zh": "所…的（东西）"
+   }
+  },
+  "fr.gram.SJ06": {
+   "p": "je pense que + indicatif · je ne pense pas que + subjonctif",
+   "m": {
+    "en": "opinion: mood depends on negation",
+    "de": "Meinung: Modus hängt von Verneinung ab",
+    "zh": "观点动词：肯定与否定语式不同"
+   }
+  },
+  "fr.gram.SX02": {
+   "p": "il est + adj + de · il faut · il manque",
+   "m": {
+    "en": "impersonal 'it' constructions",
+    "de": "unpersönliche 'es'-Konstruktionen",
+    "zh": "无人称 il 结构"
+   }
+  },
+  "fr.gram.AJ05": {
+   "p": "il a déjà fini · bien / trop / assez",
+   "m": {
+    "en": "adverb between auxiliary and participle",
+    "de": "Adverb zwischen Hilfsverb und Partizip",
+    "zh": "副词放在助动词和分词之间"
+   }
+  },
+  "fr.gram.AR06": {
+   "p": "chaque · quelques · plusieurs · même · autre",
+   "m": {
+    "en": "each, some, several, same, other",
+    "de": "jeder, einige, mehrere, gleich, ander",
+    "zh": "每个、一些、几个、相同、其他"
+   }
+  },
+  "fr.gram.CD06": {
+   "p": "j'aurais dû · tu aurais pu",
+   "m": {
+    "en": "should have / could have",
+    "de": "hätte sollen / hätte können",
+    "zh": "本应该…／本可以…"
+   }
+  },
+  "fr.gram.CN06": {
+   "p": "bien que + subj. · malgré + nom · certes … mais",
+   "m": {
+    "en": "although, despite",
+    "de": "obwohl, trotz",
+    "zh": "尽管，虽然"
+   }
+  },
+  "fr.gram.DR04": {
+   "p": "dire / demander à qqn de + infinitif",
+   "m": {
+    "en": "tell / ask someone to do",
+    "de": "jemandem sagen / jemanden bitten, etwas zu tun",
+    "zh": "叫／请某人做某事"
+   }
+  },
+  "fr.gram.GR03": {
+   "p": "en + participe présent",
+   "m": {
+    "en": "by / if doing (means, condition)",
+    "de": "indem / wenn man … (Mittel, Bedingung)",
+    "zh": "通过／如果…（方式、条件）"
+   }
+  },
+  "fr.gram.MR02": {
+   "p": "ce qui / ce que …, c'est …",
+   "m": {
+    "en": "what … is …",
+    "de": "was …, ist …",
+    "zh": "…的是…"
+   }
+  },
+  "fr.gram.MR03": {
+   "p": "ce film, je l'ai adoré · moi, je …",
+   "m": {
+    "en": "topic first, then a pronoun",
+    "de": "Thema voran, dann Pronomen",
+    "zh": "话题前置再用代词复指"
+   }
+  },
+  "fr.gram.NG04": {
+   "p": "ne … plus jamais rien · jamais personne",
+   "m": {
+    "en": "several negative words together",
+    "de": "mehrere Verneinungswörter zusammen",
+    "zh": "多个否定词连用"
+   }
+  },
+  "fr.gram.NM02": {
+   "p": "-té · -ité · -esse",
+   "m": {
+    "en": "noun from an adjective",
+    "de": "Nomen aus einem Adjektiv",
+    "zh": "由形容词派生名词"
+   }
+  },
+  "fr.gram.NM07": {
+   "p": "nom + de / à + nom",
+   "m": {
+    "en": "noun modifier with a preposition",
+    "de": "Nomen-Ergänzung mit Präposition",
+    "zh": "名词 + 介词 + 名词修饰"
+   }
+  },
+  "fr.gram.OR05": {
+   "p": "-al → -aux · -eau → -eaux · -ou → -oux",
+   "m": {
+    "en": "irregular plural spellings",
+    "de": "unregelmäßige Pluralschreibung",
+    "zh": "不规则复数拼写"
+   }
+  },
+  "fr.gram.PV03": {
+   "p": "aider à · finir de + infinitif",
+   "m": {
+    "en": "verb + à or de + infinitive",
+    "de": "Verb + à oder de + Infinitiv",
+    "zh": "动词 + à 或 de + 不定式"
+   }
+  },
+  "fr.gram.AR07": {
+   "p": "la plupart des … · la moitié de …",
+   "m": {
+    "en": "most, half, a third of",
+    "de": "die meisten, die Hälfte, ein Drittel",
+    "zh": "大多数、一半、三分之一"
+   }
+  },
+  "fr.gram.AR08": {
+   "p": "se laver les mains · avoir mal à la tête",
+   "m": {
+    "en": "article, not possessive, for body parts",
+    "de": "Artikel statt Possessiv bei Körperteilen",
+    "zh": "身体部位用冠词不用物主形容词"
+   }
+  },
+  "fr.gram.CD07": {
+   "p": "au cas où + conditionnel · à supposer que + subj. · sinon",
+   "m": {
+    "en": "in case, assuming, otherwise",
+    "de": "falls, angenommen, sonst",
+    "zh": "万一、假设、否则"
+   }
+  },
+  "fr.gram.CN04": {
+   "p": "trop … pour que · de manière que + subjonctif",
+   "m": {
+    "en": "so that / too … for (intended effect)",
+    "de": "damit / zu …, als dass",
+    "zh": "以便／太…以致不能"
+   }
+  },
+  "fr.gram.DR05": {
+   "p": "affirmer · prétendre · avouer · nier que",
+   "m": {
+    "en": "report with a stance (claim, admit, deny)",
+    "de": "berichten mit Haltung (behaupten, zugeben, bestreiten)",
+    "zh": "带态度的转述（声称、承认、否认）"
+   }
+  },
+  "fr.gram.NG06": {
+   "p": "ne pas / ne rien + infinitif",
+   "m": {
+    "en": "not to do (negated infinitive)",
+    "de": "nicht tun (verneinter Infinitiv)",
+    "zh": "不做…（否定不定式）"
+   }
+  },
+  "fr.gram.PR11": {
+   "p": "je peux le faire · je l'ai fait",
+   "m": {
+    "en": "pronoun before the infinitive or auxiliary",
+    "de": "Pronomen vor Infinitiv oder Hilfsverb",
+    "zh": "代词放在不定式或助动词前"
+   }
+  },
+  "fr.gram.PR12": {
+   "p": "je le sais · elle l'est",
+   "m": {
+    "en": "'it / so' for a whole idea",
+    "de": "'es' für einen ganzen Gedanken",
+    "zh": "中性代词指代整件事"
+   }
+  },
+  "fr.gram.PS04": {
+   "p": "faire / laisser + infinitif",
+   "m": {
+    "en": "have something done / let someone do",
+    "de": "etwas machen lassen / jemanden lassen",
+    "zh": "让人做…／任由…"
+   }
+  },
+  "fr.gram.PT14": {
+   "p": "venir de · finir par · se mettre à · être en train de",
+   "m": {
+    "en": "just did, ended up, started, was doing",
+    "de": "gerade getan, schließlich, anfangen, gerade dabei",
+    "zh": "刚刚、最终、开始、正在"
+   }
+  },
+  "fr.gram.PV05": {
+   "p": "écouter / attendre qqch · téléphoner à qqn",
+   "m": {
+    "en": "verbs with / without a preposition",
+    "de": "Verben mit / ohne Präposition",
+    "zh": "带或不带介词的动词"
+   }
+  },
+  "fr.gram.PV06": {
+   "p": "en ce qui concerne · quant à · au sujet de",
+   "m": {
+    "en": "as regards, as for, about",
+    "de": "was … betrifft, bezüglich",
+    "zh": "关于、至于"
+   }
+  },
+  "fr.gram.RL06": {
+   "p": "le jour où · d'où · par où",
+   "m": {
+    "en": "where / when (relative)",
+    "de": "wo / an dem / woher (relativ)",
+    "zh": "关系词：…的地方／…的时候"
+   }
+  },
+  "fr.gram.SJ10": {
+   "p": "que + avoir / être (subj.) + participe",
+   "m": {
+    "en": "past subjunctive (completed action)",
+    "de": "Subjonctif der Vergangenheit",
+    "zh": "过去虚拟式（已完成）"
+   }
+  },
+  "fr.gram.SJ11": {
+   "p": "il semble que + subj. · il me semble que + ind.",
+   "m": {
+    "en": "impersonal phrases: which mood",
+    "de": "unpersönliche Ausdrücke: welcher Modus",
+    "zh": "无人称表达的语式选择"
+   }
+  },
+  "fr.gram.SX03": {
+   "p": "comme · puisque · bien que · afin que",
+   "m": {
+    "en": "link clauses with subordinators",
+    "de": "Sätze mit Konjunktionen verbinden",
+    "zh": "用从属连词连接分句"
+   }
+  },
+  "fr.gram.SX07": {
+   "p": "les deux premières mesures prises",
+   "m": {
+    "en": "every word agrees in a long noun phrase",
+    "de": "Angleichung in langen Nominalgruppen",
+    "zh": "长名词短语中的性数配合"
+   }
+  },
+  "fr.gram.CD10": {
+   "p": "on pourrait · tu devrais · il vaudrait mieux",
+   "m": {
+    "en": "polite advice and suggestions",
+    "de": "höfliche Ratschläge und Vorschläge",
+    "zh": "委婉的建议"
+   }
+  },
+  "fr.gram.GR07": {
+   "p": "je l'entends chanter · voir + infinitif",
+   "m": {
+    "en": "see / hear someone do",
+    "de": "jemanden etwas tun sehen / hören",
+    "zh": "看见／听见某人做某事"
+   }
+  },
+  "fr.gram.NG07": {
+   "p": "personne ne … · rien ne …",
+   "m": {
+    "en": "nobody / nothing as subject",
+    "de": "niemand / nichts als Subjekt",
+    "zh": "没有人／没有什么作主语"
+   }
+  },
+  "fr.gram.PR08": {
+   "p": "je le fais lire · je les vois jouer",
+   "m": {
+    "en": "pronoun before faire / voir + infinitive",
+    "de": "Pronomen vor faire / voir + Infinitiv",
+    "zh": "代词放在 faire/voir 前"
+   }
+  },
+  "fr.gram.PR15": {
+   "p": "celui · celle de · ceux qui · celui-ci",
+   "m": {
+    "en": "the one, those (demonstrative)",
+    "de": "derjenige, diejenigen (Demonstrativ)",
+    "zh": "指示代词：那个、那些"
+   }
+  },
+  "fr.gram.PS08": {
+   "p": "se souvenir de · se rappeler qc",
+   "m": {
+    "en": "verbs that change meaning when reflexive",
+    "de": "Verben, die reflexiv anders bedeuten",
+    "zh": "反身用法意义不同的动词"
+   }
+  },
+  "fr.gram.RG08": {
+   "p": "tu peux … · vous pourriez …",
+   "m": {
+    "en": "familiar or formal address",
+    "de": "Duzen oder Siezen",
+    "zh": "用“你”还是“您”"
+   }
+  },
+  "fr.gram.SJ12": {
+   "p": "le seul / le plus … qui + subj.",
+   "m": {
+    "en": "subjunctive after superlative or \"only\"",
+    "de": "Subjonctif nach Superlativ oder „einzig“",
+    "zh": "最高级或“唯一”后用虚拟式"
+   }
+  },
+  "fr.gram.CN07": {
+   "p": "pour · afin de · afin que + subj.",
+   "m": {
+    "en": "in order to, so that",
+    "de": "um … zu, damit",
+    "zh": "为了，以便"
+   },
+   "same": true,
+   "forms": [
+    {
+     "p": "pour",
+     "keys": [
+      "pour"
+     ]
+    },
+    {
+     "p": "afin de",
+     "keys": [
+      "afin de"
+     ]
+    },
+    {
+     "p": "dans le but de",
+     "keys": [
+      "dans le but d"
+     ]
+    }
+   ]
+  },
+  "fr.gram.CN08": {
+   "p": "de plus · en outre · par ailleurs",
+   "m": {
+    "en": "adding a further point",
+    "de": "außerdem, darüber hinaus",
+    "zh": "此外，而且"
+   },
+   "same": true,
+   "forms": [
+    {
+     "p": "de plus",
+     "keys": [
+      "de plus"
+     ]
+    },
+    {
+     "p": "en outre",
+     "keys": [
+      "en outre"
+     ]
+    },
+    {
+     "p": "par ailleurs",
+     "keys": [
+      "par ailleurs"
+     ]
+    }
+   ]
+  },
+  "fr.gram.CN09": {
+   "p": "à condition que · à moins que + subj.",
+   "m": {
+    "en": "provided that, unless, in case",
+    "de": "vorausgesetzt, es sei denn, falls",
+    "zh": "只要，除非，万一"
+   }
+  },
+  "fr.gram.CN10": {
+   "p": "contrairement à · autant … que",
+   "m": {
+    "en": "comparing and contrasting",
+    "de": "vergleichen und gegenüberstellen",
+    "zh": "比较与对比"
+   }
+  },
+  "fr.gram.FRP02": {
+   "p": "un monde fou · crevé · mourir de",
+   "m": {
+    "en": "exaggerating for effect",
+    "de": "übertreiben, verstärken",
+    "zh": "夸张与强调"
+   }
+  },
+  "fr.gram.MD04": {
+   "p": "demander à qn de · lui / leur",
+   "m": {
+    "en": "asking or reminding someone to",
+    "de": "jemanden bitten / erinnern, etwas zu tun",
+    "zh": "请/提醒某人做某事"
+   }
+  },
+  "fr.gram.NG08": {
+   "p": "sans + inf. · ni … ni",
+   "m": {
+    "en": "without, neither … nor",
+    "de": "ohne zu, weder … noch",
+    "zh": "没有…就，既不…也不"
+   }
+  },
+  "fr.gram.NG09": {
+   "p": "Tu ne … pas ? — Si.",
+   "m": {
+    "en": "contradicting a negative question",
+    "de": "auf verneinte Frage widersprechen (doch)",
+    "zh": "反驳否定疑问句"
+   }
+  },
+  "fr.gram.PP04": {
+   "p": "fait / laissé + inf. (invariable)",
+   "m": {
+    "en": "participle that never agrees",
+    "de": "unveränderliches Partizip",
+    "zh": "不配合的过去分词"
+   }
+  },
+  "fr.gram.RG09": {
+   "p": "bon · ben · du coup · quoi",
+   "m": {
+    "en": "spoken fillers and softeners",
+    "de": "Füllwörter der gesprochenen Sprache",
+    "zh": "口语填充词"
+   }
+  },
+  "fr.gram.RL07": {
+   "p": "je cherche qn qui + subj.",
+   "m": {
+    "en": "relative clause for something sought",
+    "de": "Relativsatz für etwas Gesuchtes",
+    "zh": "表示寻找对象的关系从句"
+   }
+  },
+  "fr.gram.RL10": {
+   "p": "c'est moi qui ai · c'est nous qui avons",
+   "m": {
+    "en": "verb agrees with the stressed pronoun",
+    "de": "Verb richtet sich nach dem betonten Pronomen",
+    "zh": "动词与强调代词一致"
+   }
+  },
+  "fr.gram.SJ15": {
+   "p": "il faut + inf. · nom au lieu de que",
+   "m": {
+    "en": "infinitive or noun instead of subjunctive",
+    "de": "Infinitiv oder Nomen statt Subjonctif",
+    "zh": "用不定式或名词代替虚拟式"
+   }
+  },
+  "fr.gram.AJ07": {
+   "p": "tout / toute / tous",
+   "m": {
+    "en": "all, completely, every",
+    "de": "ganz, alle, jede",
+    "zh": "全部，完全，每个"
+   }
+  },
+  "fr.gram.AR09": {
+   "p": "la plupart des … + pluriel",
+   "m": {
+    "en": "verb agreement after quantity nouns",
+    "de": "Verbkongruenz nach Mengenwörtern",
+    "zh": "集合名词后的动词配合"
+   }
+  },
+  "fr.gram.CD08": {
+   "p": "à ta place · sans lui + conditionnel",
+   "m": {
+    "en": "hypothesis without \"if\"",
+    "de": "Annahme ohne „wenn“",
+    "zh": "不用“如果”的假设"
+   }
+  },
+  "fr.gram.CN11": {
+   "p": "d'abord · ensuite · enfin · pour conclure",
+   "m": {
+    "en": "ordering steps in a text",
+    "de": "Schritte im Text ordnen",
+    "zh": "组织文本的先后顺序"
+   }
+  },
+  "fr.gram.CN12": {
+   "p": "par exemple · notamment · c'est-à-dire",
+   "m": {
+    "en": "giving examples or rephrasing",
+    "de": "Beispiele geben oder umformulieren",
+    "zh": "举例或换句话说"
+   }
+  },
+  "fr.gram.DR08": {
+   "p": "selon X · d'après X · X soutient que",
+   "m": {
+    "en": "reporting what a source says",
+    "de": "wiedergeben, was eine Quelle sagt",
+    "zh": "转述来源的说法"
+   }
+  },
+  "fr.gram.MD05": {
+   "p": "une dizaine de · environ · des milliers de",
+   "m": {
+    "en": "approximate quantities",
+    "de": "ungefähre Mengenangaben",
+    "zh": "大约的数量"
+   }
+  },
+  "fr.gram.MD06": {
+   "p": "désormais · jadis · naguère",
+   "m": {
+    "en": "from now on, long ago",
+    "de": "von nun an, einst",
+    "zh": "从今以后，从前"
+   }
+  },
+  "fr.gram.MR04": {
+   "p": "c'est de X que · c'est à X que",
+   "m": {
+    "en": "focus with a preposition",
+    "de": "Hervorhebung mit Präposition",
+    "zh": "带介词的强调句"
+   }
+  },
+  "fr.gram.MR06": {
+   "p": "justement · précisément · bel et bien",
+   "m": {
+    "en": "emphasis: exactly, indeed",
+    "de": "Nachdruck: genau, tatsächlich",
+    "zh": "强调：恰恰，确实"
+   }
+  },
+  "fr.gram.NG05": {
+   "p": "avant que / craindre que + ne",
+   "m": {
+    "en": "non-negative \"ne\" after fear words",
+    "de": "nicht verneinendes „ne“",
+    "zh": "无否定意义的赘词"
+   }
+  },
+  "fr.gram.NM04": {
+   "p": "dé- · re- · in- · sur- · sous-",
+   "m": {
+    "en": "word-building prefixes",
+    "de": "Vorsilben zur Wortbildung",
+    "zh": "构词前缀"
+   }
+  },
+  "fr.gram.OR06": {
+   "p": "le hamac · l'heure · peut-être",
+   "m": {
+    "en": "elision, h aspiré and hyphens",
+    "de": "Elision, h aspiré, Bindestrich",
+    "zh": "省音、嘘音h与连字符"
+   }
+  },
+  "fr.gram.PP05": {
+   "p": "les euros que ça a coûté",
+   "m": {
+    "en": "measure participle stays unchanged",
+    "de": "Maß-Partizip bleibt unverändert",
+    "zh": "表度量的分词不配合"
+   }
+  },
+  "fr.gram.PR17": {
+   "p": "ce dernier · celui-ci · le premier",
+   "m": {
+    "en": "the latter, the former",
+    "de": "Letzterer, Ersterer",
+    "zh": "后者，前者"
+   }
+  },
+  "fr.gram.PS05": {
+   "p": "s'est vu + inf. · se laisser + inf.",
+   "m": {
+    "en": "passive-like: was given / let oneself",
+    "de": "bekam … / ließ sich …",
+    "zh": "被…；任由自己…"
+   }
+  },
+  "fr.gram.PT12": {
+   "p": "présent de titre · style nominal",
+   "m": {
+    "en": "headline present and noun style",
+    "de": "Schlagzeilen-Präsens und Nominalstil",
+    "zh": "新闻标题的现在时与名词化"
+   }
+  },
+  "fr.gram.PV07": {
+   "p": "grâce à · faute de · à force de",
+   "m": {
+    "en": "thanks to, for lack of, by dint of",
+    "de": "dank, mangels, durch ständiges",
+    "zh": "多亏，由于缺乏，经过反复"
+   }
+  },
+  "fr.gram.SX04": {
+   "p": "Hier soir, … · ai déjà fait",
+   "m": {
+    "en": "where adverbs go",
+    "de": "Stellung von Adverbien",
+    "zh": "副词的位置"
+   }
+  },
+  "fr.gram.AR10": {
+   "p": "ce …-ci · ce …-là",
+   "m": {
+    "en": "this one here, that one there",
+    "de": "dieser hier, jener dort",
+    "zh": "这个，那个（远近）"
+   }
+  },
+  "fr.gram.PR16": {
+   "p": "le mien · la tienne · à moi",
+   "m": {
+    "en": "possessive pronouns: mine, yours",
+    "de": "Possessivpronomen: meiner, deiner",
+    "zh": "物主代词：我的，你的"
+   }
+  },
+  "fr.gram.PV09": {
+   "p": "changer de · manquer de + nom",
+   "m": {
+    "en": "verb + de + bare noun",
+    "de": "Verb + de + Nomen ohne Artikel",
+    "zh": "动词 + de + 不带冠词的名词"
+   }
+  },
+  "fr.gram.RG10": {
+   "p": "t'as · y a · chais pas",
+   "m": {
+    "en": "casual spoken shortcuts",
+    "de": "umgangssprachliche Verkürzungen",
+    "zh": "口语缩略形式"
+   }
+  },
+  "fr.gram.AJ08": {
+   "p": "facile à faire · il est difficile de",
+   "m": {
+    "en": "adjective + à / de + infinitive",
+    "de": "Adjektiv + à / de + Infinitiv",
+    "zh": "形容词 + à / de + 不定式"
+   }
+  },
+  "fr.gram.CD09": {
+   "p": "même si + imparfait → conditionnel",
+   "m": {
+    "en": "even if (hypothetical concession)",
+    "de": "selbst wenn (hypothetisch)",
+    "zh": "即使（假设让步）"
+   }
+  },
+  "fr.gram.CN13": {
+   "p": "désormais · auparavant · dès lors",
+   "m": {
+    "en": "time links: from now on, previously",
+    "de": "Zeitbezüge: ab jetzt, früher",
+    "zh": "时间连接：从此、以前"
+   }
+  },
+  "fr.gram.CN14": {
+   "p": "selon moi · à mon sens",
+   "m": {
+    "en": "stating one's view",
+    "de": "die eigene Meinung ausdrücken",
+    "zh": "表明自己的观点"
+   }
+  },
+  "fr.gram.FU04": {
+   "p": "conditionnel de l'information",
+   "m": {
+    "en": "reportedly, allegedly",
+    "de": "angeblich, Berichten zufolge",
+    "zh": "据说，据报道"
+   }
+  },
+  "fr.gram.MR05": {
+   "p": "ce n'est pas X, c'est Y qui",
+   "m": {
+    "en": "correcting: not X but Y",
+    "de": "Korrektur: nicht X, sondern Y",
+    "zh": "纠正：不是X，而是Y"
+   }
+  },
+  "fr.gram.NM05": {
+   "p": "-amment · -emment",
+   "m": {
+    "en": "adverbs from -ant/-ent adjectives",
+    "de": "Adverbien aus Adjektiven auf -ant/-ent",
+    "zh": "由-ant/-ent形容词变来的副词"
+   }
+  },
+  "fr.gram.PR13": {
+   "p": "chacun · personne · quelqu'un",
+   "m": {
+    "en": "each, nobody, someone",
+    "de": "jeder, niemand, jemand",
+    "zh": "每个人、没人、某人"
+   }
+  },
+  "fr.gram.PS06": {
+   "p": "il paraît que · il s'agit de",
+   "m": {
+    "en": "impersonal: apparently, it's about",
+    "de": "unpersönlich: angeblich, es geht um",
+    "zh": "无人称：听说、关乎"
+   }
+  },
+  "fr.gram.PV10": {
+   "p": "auquel · duquel · auxquels",
+   "m": {
+    "en": "to/of which (contracted relative)",
+    "de": "dem/dessen (verschmolzenes Relativum)",
+    "zh": "缩合关系代词（介词+lequel）"
+   }
+  },
+  "fr.gram.FRP01": {
+   "p": "fatigant · en fatiguant",
+   "m": {
+    "en": "adjective vs participle spelling",
+    "de": "Adjektiv vs. Partizip: Schreibung",
+    "zh": "动形容词与现在分词的拼写"
+   }
+  },
+  "fr.gram.RG12": {
+   "p": "plutôt · assez · il me semble",
+   "m": {
+    "en": "softening: rather, fairly",
+    "de": "abschwächen: eher, ziemlich",
+    "zh": "委婉：比较、还算"
+   }
+  },
+  "fr.gram.RL04": {
+   "p": "prép. + lequel/laquelle",
+   "m": {
+    "en": "with/in/on which",
+    "de": "mit/in/auf dem (Relativsatz)",
+    "zh": "介词+关系代词（在其中、与之）"
+   }
+  },
+  "fr.gram.AJ06": {
+   "p": "bleu clair · marron (invariables)",
+   "m": {
+    "en": "compound colours stay unchanged",
+    "de": "zusammengesetzte Farben bleiben unverändert",
+    "zh": "复合颜色词不变化"
+   }
+  },
+  "fr.gram.DR07": {
+   "p": "style indirect libre",
+   "m": {
+    "en": "character's thought in narration",
+    "de": "Gedanken der Figur in der Erzählung",
+    "zh": "叙述中的人物内心话"
+   }
+  },
+  "fr.gram.GR08": {
+   "p": "Le travail terminé, …",
+   "m": {
+    "en": "once X was done, …",
+    "de": "nachdem X erledigt war, …",
+    "zh": "X完成后，……"
+   }
+  },
+  "fr.gram.OR07": {
+   "p": "« … » · espace avant : ; ? !",
+   "m": {
+    "en": "French quotation marks and spacing",
+    "de": "französische Anführungszeichen und Abstände",
+    "zh": "法语引号与标点空格"
+   }
+  },
+  "fr.gram.PP06": {
+   "p": "que j'ai vue partir",
+   "m": {
+    "en": "participle agreement before infinitive",
+    "de": "Partizipangleichung vor Infinitiv",
+    "zh": "不定式前过去分词配合"
+   }
+  },
+  "fr.gram.PV08": {
+   "p": "auprès de · au-delà de · sous",
+   "m": {
+    "en": "abstract prepositions: with, beyond",
+    "de": "abstrakte Präpositionen: bei, über … hinaus",
+    "zh": "抽象介词：向、超过"
+   }
+  },
+  "fr.gram.RL08": {
+   "p": "X, qui … · les personnes concernées",
+   "m": {
+    "en": "added description in commas",
+    "de": "eingeschobene Beschreibung",
+    "zh": "插入式补充说明"
+   }
+  },
+  "fr.gram.SJ13": {
+   "p": "quoi que · quel que soit · où que",
+   "m": {
+    "en": "whatever, whoever, wherever",
+    "de": "was/wer/wo auch immer",
+    "zh": "无论什么、无论谁、无论哪里"
+   }
+  },
+  "fr.gram.SX05": {
+   "p": "Nom, apposition, …",
+   "m": {
+    "en": "apposition between commas",
+    "de": "Apposition zwischen Kommas",
+    "zh": "逗号间的同位语"
+   }
+  },
+  "fr.gram.DR09": {
+   "p": "Il déclare : « … »",
+   "m": {
+    "en": "reporting verb before a quote",
+    "de": "Redeverb vor einem Zitat",
+    "zh": "引语前的引述动词"
+   }
+  },
+  "fr.gram.NM06": {
+   "p": "le fait de + infinitif",
+   "m": {
+    "en": "the fact of doing (as subject)",
+    "de": "die Tatsache, dass man … (Subjekt)",
+    "zh": "做某事这件事（作主语）"
+   }
+  },
+  "fr.gram.PS07": {
+   "p": "être + participe passé",
+   "m": {
+    "en": "formal passive, agent left out",
+    "de": "formelles Passiv ohne Urheber",
+    "zh": "正式被动语态，省略施事"
+   }
+  },
+  "fr.gram.RL09": {
+   "p": "ce à quoi · ce dont · sans quoi",
+   "m": {
+    "en": "what … to/of; otherwise",
+    "de": "woran/wovon; sonst",
+    "zh": "所……的；否则"
+   }
+  },
+  "fr.gram.CN15": {
+   "p": "certes … néanmoins · il n'en reste pas moins",
+   "m": {
+    "en": "admittedly … nevertheless",
+    "de": "zwar … dennoch",
+    "zh": "诚然……但仍然"
+   }
+  },
+  "fr.gram.NM08": {
+   "p": "susciter · entraîner · relever de",
+   "m": {
+    "en": "verbs that go with abstract nouns",
+    "de": "Verben zu abstrakten Nomen",
+    "zh": "与抽象名词搭配的动词"
+   }
+  },
+  "fr.gram.RG13": {
+   "p": "terme soutenu ; en clair, …",
+   "m": {
+    "en": "formal word, then plain wording",
+    "de": "gehobenes Wort, dann schlicht gesagt",
+    "zh": "先正式用语，再通俗说法"
+   }
+  },
+  "fr.gram.CN16": {
+   "p": "en somme · en définitive · au final",
+   "m": {
+    "en": "in short, ultimately",
+    "de": "kurz gesagt, letztlich",
+    "zh": "总之，归根结底"
+   }
+  },
+  "fr.gram.FRP05": {
+   "p": "il convient de · il importe que",
+   "m": {
+    "en": "impersonal: one should, it matters",
+    "de": "unpersönlich: man sollte, es ist wichtig",
+    "zh": "无人称：应当、重要的是"
+   }
+  },
+  "fr.gram.FRP08": {
+   "p": "auquel cas · où + infinitif",
+   "m": {
+    "en": "in which case; somewhere to do",
+    "de": "in diesem Fall; ein Ort zum …",
+    "zh": "若是那样；可以做某事的地方"
+   }
+  },
+  "fr.gram.FRP03": {
+   "p": "à en croire · X aurait déclaré",
+   "m": {
+    "en": "distance from a reported source",
+    "de": "Distanz zur zitierten Quelle",
+    "zh": "与转述来源保持距离"
+   }
+  },
+  "fr.gram.FRP04": {
+   "p": "pour peu que · si tant est que + subj.",
+   "m": {
+    "en": "provided that, as long as",
+    "de": "sofern, vorausgesetzt",
+    "zh": "只要，前提是"
+   }
+  },
+  "fr.gram.FRP06": {
+   "p": "je ne saurais · ne … guère",
+   "m": {
+    "en": "literary negation, ne alone",
+    "de": "gehobene Verneinung mit bloßem ne",
+    "zh": "书面否定（单用ne）"
+   }
+  },
+  "fr.gram.GR09": {
+   "p": "vu · étant donné · attendu que",
+   "m": {
+    "en": "given, in view of",
+    "de": "angesichts, in Anbetracht",
+    "zh": "鉴于，考虑到"
+   }
+  },
+  "fr.gram.MR07": {
+   "p": "Rares sont ceux qui …",
+   "m": {
+    "en": "fronted adjective for emphasis",
+    "de": "vorangestelltes Adjektiv zur Betonung",
+    "zh": "形容词前置以强调"
+   }
+  },
+  "fr.gram.PR18": {
+   "p": "X, je le …",
+   "m": {
+    "en": "fronted topic with pronoun echo",
+    "de": "vorangestelltes Thema mit Pronomen",
+    "zh": "话题前置并用代词复指"
+   }
+  },
+  "fr.gram.SX06": {
+   "p": "reste à savoir · encore faut-il",
+   "m": {
+    "en": "it remains to be seen; still",
+    "de": "bleibt abzuwarten; allerdings muss",
+    "zh": "还有待观察；还得"
+   }
+  },
+  "fr.gram.FRP07": {
+   "p": "passé simple (il parla)",
+   "m": {
+    "en": "written narrative past",
+    "de": "Erzählvergangenheit der Schriftsprache",
+    "zh": "书面叙事过去时"
+   }
+  },
+  "fr.gram.RG14": {
+   "p": "septante · nonante · huitante",
+   "m": {
+    "en": "Belgian/Swiss/Quebec variants",
+    "de": "belgische/Schweizer/Québecer Varianten",
+    "zh": "比利时/瑞士/魁北克变体"
+   }
+  }
+ }
+}

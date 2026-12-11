@@ -3,7 +3,6 @@ import type { worldsEn } from './worlds';
 
 export const worldsZh: Record<keyof typeof worldsEn, string> = {
   'worlds.loaded': '{name} – 世界已加载',
-  'settings.appearance': '外观',
   'appearance.world.neutral': '简洁',
   'metaphor.count': '已收集 {n} / {total}',
   'metaphor.help': '每个真正的里程碑都会带来一件收藏，永久保留。点按已收集的一件可查看背面。',

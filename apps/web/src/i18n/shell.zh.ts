@@ -3,8 +3,6 @@ import type { shellEn } from './shell';
 
 export const shellZh: Record<keyof typeof shellEn, string> = {
   'tab.nav': '主菜单',
-  'tab.today': '今天',
-  'tab.path': '路线',
   'tab.practice': '练习',
   'tab.library': '资料库',
   'tab.me': '我',
@@ -27,8 +25,6 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'finish.reviews': '回想',
   'finish.new': '新内容',
   'finish.first': '你刚完成了第一节{lang}课。',
-  'path.title': '你的路线',
-  'path.help': '路线按课程顺序排列。每一步都开放。',
   'path.none': '添加一门语言后即可看到它的路线。',
   'path.continue': '继续',
   'path.chapter': '第 {n} 章',
@@ -88,7 +84,6 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'lang.manage': '管理语言',
   'finish.minute': '分钟',
   'home.resumeLine': '你在第 {done} / {n} 步停下了。从这里继续吧。',
-  'home.resume': '继续',
   'home.resumeFresh': '改为开始新的练习',
   'toast.goal': '每日目标：{n} 分钟',
   'toast.saved': '已保存',

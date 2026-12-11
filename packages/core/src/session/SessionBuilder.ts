@@ -1,5 +1,6 @@
 // ALGORITHMS §9 session builder for screen contexts (M2a: transit-screen, home, desk; 2/5/15 min) with the
 // immersion floor enforced from the pack's floor starter set (N-3). Pure: the runner supplies queues and content.
+import type { ListenTask } from '../model/listen';
 import { EST_SEC, FLOOR_EST_SEC, NATURAL_MOMENT_MIN, OPENER_SEC } from '../config/defaults';
 import type { FacetCode } from '../model/enums';
 import type { FloorReport, FloorSlot } from '../model/rows';
@@ -33,6 +34,8 @@ export interface FloorCulture {
   kind: string;
   text: string;
   note?: string;
+  /** the note in each app language (learner check S2-3; `note` is the English source) */
+  noteGloss?: Record<string, string>;
   gloss: Record<string, string>;
   audio?: FloorAudio;
 }
@@ -43,12 +46,14 @@ export interface FloorContent {
 }
 
 export type PlanItem =
-  | { kind: 'opener'; id: string; scenes: FloorScene[]; textFirst: boolean; seconds: number }
+  | { kind: 'opener'; id: string; scenes: FloorScene[]; textFirst: boolean; seconds: number; /** ADR-0072 addendum: listen, then answer this question about the scene (text hidden until answered) */ question?: ListenTask }
   | { kind: 'review'; id: string; step: SessionStep; production: boolean; seconds: number }
   | { kind: 'new'; id: string; step: SessionStep; production: boolean; seconds: number }
   | { kind: 'natural'; id: string; items: FloorNatural[]; textFirst: boolean; seconds: number; tokens: number }
   | { kind: 'culture'; id: string; item: FloorCulture; seconds: number }
-  | { kind: 'echo'; id: string; line: { id: string; text: string }; seconds: number; /** §9.7 playful framing of the theme (support languages). */ prompt?: Record<string, string> };
+  | { kind: 'echo'; id: string; line: { id: string; text: string }; seconds: number; /** §9.7 playful framing of the theme (support languages). */ prompt?: Record<string, string> }
+  /** ADR-0072: one listening exercise per lesson (added by SeedRunner after the plan is built; outside the floor). */
+  | { kind: 'listen'; id: string; listen: ListenTask; seconds: number };
 
 export interface SessionPlan {
   minutes: number;
@@ -71,6 +76,8 @@ export interface ScreenPlanInput {
   readingPosition: number;
   /** §9.7 theme of the day (ADR-0053): preferred scene and culture touch; never loosens a floor rule. */
   theme?: SessionTheme;
+  /** ADR-0076: id of a floor culture item to use as the culture touch first (the food card of the place visited). */
+  cultureFirst?: string;
   /**
    * This plan continues a lesson that was left earlier the same day ("Continue where you left off"). The floor is
    * unchanged — the plan still opens with a TL scene, voice first — but the opener takes the short later-in-the-day
@@ -134,17 +141,15 @@ function opener(all: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: 
   }
   const sec = (s: FloorScene) => s.audio!.durMs / 1000;
   if (firstOfDay) {
-    const [lo, hi] = OPENER_SEC.firstOfDay;
-    const picked: FloorScene[] = [];
-    let total = 0;
-    const first = lead(withAudio);
-    for (const s of first ? [first, ...shuffle(withAudio.filter((x) => x !== first), rng)] : shuffle(withAudio, rng)) {
-      if (total >= lo) break;
-      if (picked.length && total + sec(s) > hi) continue;
-      picked.push(s);
-      total += sec(s);
-    }
-    return { kind: 'opener', id: 'opener', scenes: picked, textFirst, seconds: Math.round(total) };
+    // ADR-0068 (owner 10 Dec 2026): one scene — never a second, unrelated scene to fill the time. The theme scene leads;
+    // else the scene closest to the 10–20 s window: the longest within it or below it, else the shortest above it.
+    const [, hi] = OPENER_SEC.firstOfDay;
+    const fit = shuffle(withAudio, rng).sort((a, b) => {
+      const over = (s: FloorScene) => (sec(s) > hi ? 1 : 0);
+      return over(a) - over(b) || (over(a) ? sec(a) - sec(b) : sec(b) - sec(a));
+    });
+    const s = lead(withAudio) ?? fit[0]!;
+    return { kind: 'opener', id: 'opener', scenes: [s], textFirst, seconds: Math.round(sec(s)) };
   }
   const short = withAudio.filter((s) => sec(s) <= OPENER_SEC.later[1]);
   const s = lead(short) ?? (short.length ? shuffle(short, rng)[0]! : [...withAudio].sort((a, b) => sec(a) - sec(b))[0]!);
@@ -193,8 +198,9 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   if (!i.floor.culture.length) throw new FloorViolation(['culture']);
   const open = opener(i.floor, i.soundOff, i.firstOfDay && !i.resumed, i.rng, i.theme?.sceneId, i.resumed?.sceneIds);
   const nat = naturalMoment(i.floor, i.minutes, i.soundOff, i.readingPosition, i.rng);
+  const firstCulture = i.cultureFirst ? i.floor.culture.find((c) => c.id === i.cultureFirst) : undefined;
   const themeCulture = i.theme ? i.floor.culture.find((c) => c.id === i.theme!.cultureId) : undefined;
-  const cultureItem = themeCulture ?? shuffle(i.floor.culture, i.rng)[0]!;
+  const cultureItem = firstCulture ?? themeCulture ?? shuffle(i.floor.culture, i.rng)[0]!;
   const cul: PlanItem = { kind: 'culture', id: 'culture', item: cultureItem, seconds: cultureItem.audio ? Math.round(cultureItem.audio.durMs / 1000) + 5 : FLOOR_EST_SEC.culture };
   const target = i.minutes * 60;
   const budget = target * 1.1 - open.seconds - nat.seconds - cul.seconds;
@@ -252,6 +258,6 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   };
   const missing = (['voiceFirst', 'scene', 'natural', 'culture', 'output'] as FloorSlot[]).filter((s) => !floor.slots[s]);
   if (missing.length || items[0]!.kind !== 'opener') throw new FloorViolation(missing);
-  const themed = i.theme ? { theme: { id: i.theme.id, scene: open.kind === 'opener' && open.scenes[0]?.id === i.theme.sceneId, culture: !!themeCulture } } : {};
+  const themed = i.theme ? { theme: { id: i.theme.id, scene: open.kind === 'opener' && open.scenes[0]?.id === i.theme.sceneId, culture: !!themeCulture && cultureItem === themeCulture } } : {};
   return { minutes: i.minutes, items, floor, ...themed };
 }

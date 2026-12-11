@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "corepack enable && pnpm --version",
+  "buildCommand": "rm -rf _vercel && SITE_BASE=/lingua-worlds/ SITE_OUT=_vercel/lingua-worlds bash tools/scripts/build-site.sh",
+  "outputDirectory": "_vercel",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "/lingua-worlds/", "permanent": false },
+    { "source": "/lingua-worlds", "destination": "/lingua-worlds/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/lingua-worlds/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/lingua-worlds/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/lingua-worlds/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}

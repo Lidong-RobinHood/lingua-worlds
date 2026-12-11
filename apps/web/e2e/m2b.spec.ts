@@ -3,21 +3,21 @@
 // still advance in real time.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, runSession, pickPlace } from './helpers';
+import { closeStamp, dump, onboard, pickMinutes, pickPlace, runSession, startSession } from './helpers';
 
 const LANG = 'es';
 type Ev = { kind: string; rating?: number; evidenceWeight: number; mode: string; pickerContext?: string; sessionId?: string; ts: number };
 
 async function seedCards(page: Page) {
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await page.getByTestId('start').click();
+  await startSession(page);
   await runSession(page, LANG);
-  await page.getByRole('button', { name: 'Done' }).click();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await closeStamp(page);
+  await page.getByTestId('journal').waitFor();
 }
 async function startEpisode(page: Page, ctx: string, minutes: number) {
   await pickPlace(page, ctx);
-  await page.getByRole('group', { name: 'How much time do you have?' }).getByRole('button', { name: `${minutes} min`, exact: true }).click();
+  await pickMinutes(page, minutes);
   await page.getByTestId('start').click();
   await page.getByTestId('commute-start').click();
   await page.getByTestId('commute-chapter').waitFor();

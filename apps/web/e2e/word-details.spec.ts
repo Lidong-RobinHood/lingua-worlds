@@ -3,7 +3,7 @@
 // without breaking honest mastery (the target stays closed; a lookup before the answer counts as a hint).
 // SHOTS=1 also saves docs/screenshots/{ja,fr,es}-word-sheet.png.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, trackForeignRequests, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer, answerListen, moreAboutWord } from './helpers';
 import { axe } from './aiHelpers';
 
 const shot = async (page: Page, name: string) => {
@@ -13,6 +13,17 @@ const shot = async (page: Page, name: string) => {
 const word = (scope: Locator, text: string) => scope.locator(`button.seg[data-word="${text}"]`).first();
 const open = (page: Page, lang: string, id: string) => page.goto(`./#/read/${encodeURIComponent(id)}?lang=${lang}`);
 
+test('ja: from N3 up the reader starts without readings (ADR-0073), and the switch still turns them on', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
+  await open(page, 'ja', 'ja.pd.momotaro.n5');
+  const body = page.getByTestId('reader-body');
+  const aids = page.getByTestId('reader-aids');
+  await expect(aids.getByRole('button', { name: 'None', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(body.locator('rt')).toHaveCount(0);
+  await aids.getByRole('button', { name: 'Show all', exact: true }).click();
+  await expect(body.locator('rt').first()).toBeVisible();
+});
+
 test('ja: reading aids (smart / show all / none, remembered) and the word sheet with furigana and a form breakdown', async ({ page }) => {
   test.setTimeout(90_000);
   const foreign = trackForeignRequests(page);
@@ -20,7 +31,9 @@ test('ja: reading aids (smart / show all / none, remembered) and the word sheet 
   await open(page, 'ja', 'ja.pd.momotaro.n5');
   const body = page.getByTestId('reader-body');
   const aids = page.getByTestId('reader-aids');
-  await expect(aids.getByRole('button', { name: 'Smart', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  // ADR-0073: a beginner (below N3) starts with readings on every word
+  await expect(aids.getByRole('button', { name: 'Show all', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await aids.getByRole('button', { name: 'Smart', exact: true }).click();
   // a beginner knows none of these words yet: smart shows the readings; aligned per kanji run (住[す]んでいました)
   const sumu = word(body, '住んでいました');
   await expect(sumu.locator('rt')).toHaveText('す');
@@ -30,16 +43,18 @@ test('ja: reading aids (smart / show all / none, remembered) and the word sheet 
   const shown = await body.locator('rt').count();
   await aids.getByRole('button', { name: 'None', exact: true }).click();
   await expect(body.locator('rt')).toHaveCount(0);
-  await aids.getByRole('button', { name: 'Show all', exact: true }).click();
-  expect(await body.locator('rt').count()).toBeGreaterThanOrEqual(shown);
   await axe(page);
-  // remembered per language
+  // remembered per language (a picked mode wins over the level default)
   await page.reload();
-  await expect(page.getByTestId('reader-aids').getByRole('button', { name: 'Show all', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('reader-aids').getByRole('button', { name: 'None', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(body.locator('rt')).toHaveCount(0);
+  await page.getByTestId('reader-aids').getByRole('button', { name: 'Show all', exact: true }).click();
+  expect(await body.locator('rt').count()).toBeGreaterThanOrEqual(shown);
   await expect(body.locator('rt').first()).toBeVisible();
 
   // the sheet: dictionary form with furigana, reading, part of speech, meaning, status, how the form is built
   await word(body, '流れてきました').click();
+  await moreAboutWord(page);
   const sheet = page.getByTestId('lookup');
   await expect(sheet.getByTestId('word-headword')).toContainText('流');
   await expect(sheet.getByTestId('word-headword').locator('rt')).toHaveText('なが');
@@ -84,6 +99,7 @@ for (const c of CASES) {
     await expect(page.getByTestId('reader-body')).toBeVisible();
     await expect(page.getByTestId('reader-aids')).toHaveCount(0);
     await page.getByTestId('reader-body').getByRole('button', { name: c.word, exact: true }).first().click();
+    await moreAboutWord(page);
     const sheet = page.getByTestId('lookup');
     await expect(sheet.getByTestId('word-headword')).toHaveText(c.head);
     await expect(sheet.getByTestId('word-headword')).toHaveAttribute('lang', new RegExp(`^${c.lang}`));
@@ -101,10 +117,10 @@ test('es lesson: no word can be looked up while an answer is pending; after the 
   const LANG = 'es';
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await pickPlace(page, 'desk');
-  await page.getByRole('button', { name: '15 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 15);
   const recall = page.getByTestId('recall');
   for (let guard = 0; guard < 80 && !(await recall.isVisible()); guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('pretest').isVisible()) await page.getByRole('button', { name: "I don't know" }).click();
     const notice = page.getByTestId('notice');
     if ((await notice.isVisible()) && !(await notice.getByRole('button', { name: 'Continue' }).isVisible()) && (await notice.locator('button.seg').count()) > 0) await notice.locator('button.seg').first().click();
@@ -127,7 +143,7 @@ test('es lesson: no word can be looked up while an answer is pending; after the 
   await expect(recall.locator('rt')).toHaveCount(0);
 
   await typeAnswer(page, await correctAnswer(page, LANG));
-  await page.getByRole('button', { name: 'Check · sure' }).click();
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
   const fb = page.getByTestId('feedback');
   await fb.waitFor();
   const events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string; hintsUsed?: number; ts: number }[];
@@ -151,8 +167,10 @@ test('ja lesson: the opening scene is tappable word by word with furigana, and a
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }] });
   await page.goto('./#/session/new?lang=ja&minutes=2&context=home');
   await page.getByTestId('floor-opener').waitFor();
-  // with sound on, the scene is heard first; its text is one tap away
-  await page.getByTestId('floor-opener').getByRole('button', { name: 'Show text' }).click();
+  if ((await page.getByTestId('floor-opener').getAttribute('data-asks')) === '1') await answerListen(page, { stay: true }); // ADR-0072: text after the answer
+  // with sound on, the scene is heard first; its text is one tap away (or comes with the answer, ADR-0072)
+  const showText = page.getByTestId('floor-opener').getByRole('button', { name: 'Show text' });
+  if (await showText.isVisible()) await showText.click();
   const line = page.getByTestId('floor-opener').getByTestId('tap-text').first();
   await line.waitFor();
   await line.locator('button.seg').first().waitFor();

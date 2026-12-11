@@ -19,3 +19,5 @@ Source: `tools/content-pipeline/generated/ja/hooks.json` (prompt `hooks@1`), bui
 - 孤独のグルメ — TV drama
 - 日日是好日 — film
 - 深夜食堂 — TV drama
+
+- **Trip-station themes, 2026-12-09 (stations brief, owner decisions 9 Dec 2026).** Seven session themes, one per new trip place (`ja.theme.osaka-food`, `kobe-harbour`, `himeji-castle`, `okayama-garden`, `hiroshima-rivers`, `kokura-strait`, `fukuoka-yatai`), pointing at the new floor items `ja.scene.021`–`034` / `ja.cul.031`–`058` drafted in `tools/content-pipeline/generated/ja/floor-refill.json` (they reach `content/floor/*.json` with the next `seed/assemble.ts` run). Own content, AI-drafted, unreviewed; no works named, no media tips added; the Okayama theme calls back the pack's own public-domain Momotarō retelling.

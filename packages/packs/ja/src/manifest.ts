@@ -21,5 +21,5 @@ export const manifest: PackManifestLite = {
   // curriculum manifest values (docs/curriculum/<lang>/manifest.json)
   frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, listening: 4, spoken_interaction: 8, spoken_production: 8, written_production: 6 }, skillOffsetOverrides: {} },
   copy: { almost: 'おしい' },
-  world: { id: 'ja', defaultTheme: 'ja-sakura', themes: ['ja-sakura'], mascots: ['kitsu-tan'], defaultMascot: 'kitsu-tan' },
+  world: { id: 'ja', mascots: ['kitsu-tan'], defaultMascot: 'kitsu-tan' },
 };

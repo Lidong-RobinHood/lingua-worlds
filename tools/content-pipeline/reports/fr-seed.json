@@ -1,17 +1,1583 @@
 {
  "pack": "fr",
  "sliceId": "fr-seed",
- "generatedOn": "2026-12-07",
- "units": 80,
- "contexts": 512,
+ "generatedOn": "2026-12-09",
+ "units": 340,
+ "contexts": 2242,
  "blockers": 0,
- "warnings": 13,
+ "warnings": 278,
  "findings": [
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ03",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"exigea que chaque défaut soit\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ03",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"veux que tu goûtes\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ03",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"faut que vous gardiez\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ03",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"nécessaire que nous reportions\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ03",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"voulait que je l'aide\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ04",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"triste que tu ne puisses\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ04",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"surprise que la livraison soit\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ04",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"peur que les livraisons aient\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ04",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"ravie que vous puissiez\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF088",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"mon père lit\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF090",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Où est-ce que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF090",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Quand est-ce que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR01",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"les ai déjà montrés\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR01",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"lui ai parlé\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX01",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"que ce produit vaut\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX01",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"quand il arrivera\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX01",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"que je dois changer\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX01",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"que le train partait\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX01",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"n'ont jamais reçu\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN02",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"à cause d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN02",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"En raison des\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN02",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"sous prétexte que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN02",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Étant donné que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN03",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"si bien que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN03",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"si bien que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN03",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"de sorte que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF056",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"ne conduit plus\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF056",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"ne bois jamais\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG01",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Y a plus\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF079",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"à côté de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF079",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"en face de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF079",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"à côté de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR03",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"y avons ajouté\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR04",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"en ai acheté\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR04",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"en a repris\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR05",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"la lui donne\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR05",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"vous les enverrai\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR05",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"la lui ai prêtée\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR05",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"le lui a envoyé\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR05",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"le leur a présenté\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR07",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Ne le jette pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR07",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Ne le renvoie pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR07",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"ne vous inquiétez pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR07",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"ne la payez pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR07",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Ne me les envoie pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR07",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"ne m'en voulez pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RL05",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"ce à quoi\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF073",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"un peu de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AR01",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"du thé vert\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR01",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"C'est jeudi que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR01",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"C'est la livraison qui\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR01",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"C'est le transporteur qui\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR01",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"C'est en mai que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR01",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"C'est toi qui\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR01",
+   "message": "context 6: cloze gap may hold more than the form (digit, ≥ 3 words): \"C'est du quai 4 que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PR09",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"C'est moi qui\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG02",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"pas de projet\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG02",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"jamais de temps\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG02",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"plus de place\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG02",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"pas de livraison\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PV02",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"parlé au maire du\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AR03",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"la qualité et la fraîcheur\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AR03",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"La sécurité et la propreté\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AR04",
+   "message": "context 8: cloze gap may hold more than the form (proper name): \"en Bretagne\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PV04",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"il y a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PV06",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"En ce qui concerne\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PV06",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"À propos de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PV06",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"au sujet de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PV06",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"à l'égard des\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR06",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"tout de même\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR06",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"bel et bien\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PV07",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"À force de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PV07",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"À force de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR05",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Ce n'est pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR05",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Ce n'est pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR05",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Ce n'est pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR05",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Il y a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR05",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Ce n'est pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR05",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Ce n'était pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR05",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"Ce n'est pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR05",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"Ce n'est pas\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF089",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"il y a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF089",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"il y a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF089",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"il y a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF089",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"il y a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ01",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"nouvelle commande importante\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ02",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"mon ancien patron\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ02",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"leurs propres bagages\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ02",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"un produit aussi cher\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ02",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"un grand acteur\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ02",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"vos propres palettes\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ02",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"une machine ancienne\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ02",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"mon propre bureau\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ02",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"Notre ancien directeur\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ04",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"de plus en plus\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ04",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"de moins en moins\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.AJ04",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"de plus en plus\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN10",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"De même que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP02",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"un monde fou\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF024",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"il vaut mieux\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF024",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"Il vaut mieux\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MD01",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"pourriez-vous nous donner\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MD01",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"doivent être partis\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MD02",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"il me faut\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MD02",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Il vaut mieux\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MD02",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"a eu besoin d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MD02",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"j'ai besoin d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MD02",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Il va falloir\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF060",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"en train de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF060",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"en train de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.GR05",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Avant de valider\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.GR05",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"afin de vous inviter\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.GR05",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Afin de limiter\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF022",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"dans deux jours\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NM03",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"En raison d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NM03",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Du fait de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NM06",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Le fait de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NM06",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Le fait de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NM06",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Le fait de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NM06",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Le fait de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NM06",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Le fait de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG07",
+   "message": "context 1: cloze gap may hold more than the form (proper name): \"Madame, Monsieur\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG07",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"à votre disposition\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG07",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"dans l'attente de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR07",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Peu à peu\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.MR07",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Peu à peu\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PT09",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"viens de passer\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PT09",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"venons de valider\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PT09",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"vient de partir\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PT09",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"venons de recevoir\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ07",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"à condition qu'il ne pleuve\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ07",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"afin qu'il envoie\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ07",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Bien que les ventes soient\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ07",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"avant que le chef revienne\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ07",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"pourvu que vous confirmiez\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ07",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"sans que j'aie\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ07",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"pour que vous trouviez\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ07",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"jusqu'à ce qu'il arrête\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ09",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"avant de lancer\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ09",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"afin de vous remercier\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ09",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Avant de prendre\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ08",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"pendant que tu prépares\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ08",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"alors que j'ai\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ08",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"après que vous avez annulé\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ08",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"parce que ma fille est\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ08",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"Puisque le magasin ferme\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ13",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Quel que soit\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ13",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Quelle que soit\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ13",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Si fort que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SJ13",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"Quelle que soit\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN06",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"En dépit de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN07",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"dans le but d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN07",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"de peur que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN14",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"De toute évidence\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN14",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"À mon sens\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN14",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Force est de constater\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN14",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Il semble que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX05",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"le plus grand\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX05",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"mon mois préféré\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN15",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"il n'en reste pas moins\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN15",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"il n'en reste pas moins\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN15",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"il n'en reste pas moins\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN16",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Tout bien considéré\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN16",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"Tout bien considéré\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX06",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Reste à savoir\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX06",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"reste à savoir\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX06",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"reste à savoir\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.SX06",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"Reste à savoir\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG12",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Il me semble\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG12",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Il me semble\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG12",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"Il me semble\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG13",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"cessé son activité\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG13",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"procéder à l'annulation\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RG13",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"optimisation des effectifs\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG01",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"n'a vu personne\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG01",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"n'ai jamais réussi\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG01",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"n'ai rien remarqué\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG01",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"n'a rien reçu\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG01",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"n'avais jamais goûté\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.NG01",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"n'est plus jamais retournée\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PT01",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"nous nous sommes aperçus\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PT01",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"se sont rendus\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PT01",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"se sont réunis\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF014",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"il y a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FF014",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"il y a\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.DR01",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"a dit qu'il pleuvrait\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.DR01",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"a assuré qu'il livrerait\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.DR02",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"la semaine précédente\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.DR04",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"de me reposer\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PT14",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"en train de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PT14",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"en train de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP03",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"À en croire\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP03",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Il semblerait que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP03",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"À en croire\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS01",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"avait été refusé par\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS01",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"a été installée par\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS01",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"sont préparés par\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS01",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"a été livrée\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS01",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"a été bloquée par\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS01",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"a été rénovée\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS03",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"me suis fait\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS03",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"me suis fait\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS03",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"se sont fait\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS03",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"me suis fait\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS07",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"a été validée\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS07",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"a été vendue\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS07",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"a été déplacé\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP01",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"qu'on a commandées\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP01",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"que ma mère a faite\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP01",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"que tu m'as envoyées\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP01",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"qu'elle m'avait proposée\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP01",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"que j'ai reçues\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP01",
+   "message": "context 7: cloze gap may hold more than the form (≥ 3 words): \"que j'ai achetée\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP01",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"que vous avez demandés\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP02",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"se sont rendu compte\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP02",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"se sont rencontrées\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP02",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"se sont lavé les mains\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PP02",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"se sont dit\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CD07",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Au cas où\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CD07",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"À supposer que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CD07",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"au cas où\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CD07",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"En admettant que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN09",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"à moins qu'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN09",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"à condition que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN09",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"dans la mesure où\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN09",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"au cas où\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CN09",
+   "message": "context 8: cloze gap may hold more than the form (≥ 3 words): \"au cas où\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CD09",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Quand bien même\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.CD09",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Quand bien même\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP04",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Pour peu que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP04",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"si tant est que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP04",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"pour peu qu'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP04",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"pour autant que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP04",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"si tant est qu'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP04",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"pour peu qu'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS06",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Il paraît que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS06",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Il paraît qu'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS06",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"Il y va de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.PS06",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"il s'agit de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP05",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Il convient de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP05",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Il est à noter\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP05",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"Il convient de\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP05",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Il importe que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP05",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"il convient d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.FRP05",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"Il importe que\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RL09",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"ce à quoi\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RL09",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"ce à quoi\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.gram.RL09",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"faute de quoi\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.date de péremption",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"date de péremption\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.date de péremption",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"date de péremption\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.date de péremption",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"date de péremption\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.date de péremption",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"date de péremption\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.date de péremption",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"date de péremption\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.date de péremption",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"date de péremption\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.s'agir de",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"Il s'agit d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.s'agir de",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"Il s'agit simplement d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.s'agir de",
+   "message": "context 3: cloze gap may hold more than the form (≥ 3 words): \"de quel thé il s'agit\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.s'agir de",
+   "message": "context 4: cloze gap may hold more than the form (≥ 3 words): \"Il s'agit d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.s'agir de",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"il s'agissait d'\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.s'agir de",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"il ne s'agit pas du\""
+  },
   {
    "check": "Q3",
    "severity": "warn",
    "unitId": "fr.lexeme.accroître",
    "message": "context 1: lemma \"accroître\" not found"
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.accroître",
+   "message": "context 2: cloze gap may hold more than the form (≥ 3 words): \"a vraiment accru\""
   },
   {
    "check": "Q3",
@@ -24,6 +1590,12 @@
    "severity": "warn",
    "unitId": "fr.lexeme.accroître",
    "message": "context 3: lemma \"accroître\" not found"
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.s'apercevoir",
+   "message": "context 1: cloze gap may hold more than the form (≥ 3 words): \"me suis aperçu\""
   },
   {
    "check": "Q3",
@@ -59,6 +1631,12 @@
    "check": "Q3",
    "severity": "warn",
    "unitId": "fr.lexeme.s'apercevoir",
+   "message": "context 6: cloze gap may hold more than the form (≥ 3 words): \"me suis aperçue\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.s'apercevoir",
    "message": "context 6: lemma \"s'apercevoir\" not found"
   },
   {
@@ -77,13 +1655,25 @@
    "check": "Q3",
    "severity": "warn",
    "unitId": "fr.lexeme.s'appuyer sur",
+   "message": "context 5: cloze gap may hold more than the form (≥ 3 words): \"s'est appuyée sur\""
+  },
+  {
+   "check": "Q3",
+   "severity": "warn",
+   "unitId": "fr.lexeme.s'appuyer sur",
    "message": "context 6: lemma \"s'appuyer sur\" not found"
+  },
+  {
+   "check": "Q14",
+   "severity": "warn",
+   "unitId": "fr.gram.MD06",
+   "message": "near-duplicate of a sentence in fr.gram.PS02"
   },
   {
    "check": "Q1",
    "severity": "warn",
    "itemId": "floor.json",
-   "message": "sizes 20/29/30, want 20/30/30"
+   "message": "sizes 27/29/53, want 20/30/30"
   }
  ]
 }

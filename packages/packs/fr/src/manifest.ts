@@ -21,6 +21,8 @@ export const manifest: PackManifestLite = {
   levelsReceptionOnly: false,
   // curriculum manifest values (docs/curriculum/<lang>/manifest.json)
   frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.6, thetaMax: 112, skillOffsets: { reading: 0, listening: 2, spoken_interaction: 4, spoken_production: 4, written_production: 4 }, skillOffsetOverrides: { 'cluster:OR,AR,AJ': { written_production: 8 }, 'cluster:PP': { written_production: 12 } } },
+  // grammar `form` values are English curriculum names (library meta `formLang`)
+  grammarFormLang: 'en',
   copy: { almost: 'Presque' },
-  world: { id: 'fr', defaultTheme: 'fr-cafe', themes: ['fr-cafe'], mascots: ['pigeon'], defaultMascot: 'pigeon' },
+  world: { id: 'fr', mascots: ['pigeon'], defaultMascot: 'pigeon' },
 };

@@ -3,11 +3,11 @@
 // (self-compare, fake microphone); E12 accessibility sweep of the M3 routes (light/dark, reduced motion, high
 // contrast). Chromium cannot decode AAC: the listening transcript then unlocks with the "cannot play" note.
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, trackForeignRequests, tab } from './helpers';
+import { dump, onboard, trackForeignRequests, tab, moreAboutWord } from './helpers';
 import { axe } from './aiHelpers';
 
 const LANG = 'es';
-const NO_GLOSS = 'es.gram.ES002#3'; // "Los miembros del club de pintura se reúnen …"
+const NO_GLOSS = 'es.gram.ES002#3'; // "Los miembros del club de pintura se reúnen …" (pintura: glossary only, no unit)
 const AGUA = 'es.gram.ES002#1'; // "Ya estoy en el tren. Hay una cafetería, pero el agua cuesta tres euros."
 const href = (kind: string, id: string) => `#/${kind}/${encodeURIComponent(id)}?lang=${LANG}`;
 type Ev = { kind: string; facet: string; taskType: string; rating?: number; evidenceWeight: number; masteryEligible: boolean };
@@ -38,13 +38,14 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await page.getByRole('button', { name: 'Culture note' }).click();
   await expect(page.getByTestId('culture-note')).toBeVisible();
   await page.getByRole('button', { name: 'Show translation' }).click();
-  await expect(page.getByTestId('reader-gloss')).toHaveAttribute('lang', 'en');
-  await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+  await expect(page.getByTestId('reader-gloss').first()).toHaveAttribute('lang', 'en');
+  await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
   await axe(page);
 
   // an example sentence with a pack unit: the lookup shows the unit's own gloss; keep it
   await page.goto(`./${href('read', AGUA)}`);
   await page.getByTestId('reader-body').getByRole('button', { name: 'agua', exact: true }).click();
+  await moreAboutWord(page);
   const sheet = page.getByTestId('lookup');
   await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'unit');
   await expect(sheet.getByTestId('lookup-gloss')).toHaveText('water');
@@ -53,16 +54,15 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await sheet.getByRole('button', { name: '+ Add to my words' }).click();
   await expect(sheet.getByText('In your word inbox.')).toBeVisible();
   await sheet.getByRole('button', { name: 'Close' }).click();
-  // a word with no unit and no drafted meaning says so, never invents a gloss, and can still be kept ("cafetería" got
-  // an AI-drafted meaning in the ADR-0052 addendum round, so another sentence of the same unit supplies the word)
+  // a word outside the study units still gets its meaning from the pack glossary and can be kept. Since the ES glossary
+  // covers every word of the pack texts (100 %, Dec 2026), no ES text reaches the "not in the word list" sheet or the
+  // ADR-0051 whole-sentence fallback any more; that path is covered by core/test/unit/{reader,glossary}.test.ts.
   await page.goto(`./${href('read', NO_GLOSS)}`);
   await page.getByTestId('reader-body').getByRole('button', { name: 'pintura', exact: true }).click();
-  await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'none');
-  await expect(sheet.getByText(/Not in the word list of this language yet/)).toBeVisible();
-  await expect(sheet.getByTestId('lookup-gloss')).toHaveCount(0);
-  // ADR-0051: instead of a silent no-op, the sheet shows what the whole sentence means
-  await expect(sheet.getByTestId('lookup-sentence')).toContainText('The whole sentence:');
-  await expect(sheet.getByTestId('lookup-sentence').locator('span')).toHaveAttribute('lang', 'en');
+  await moreAboutWord(page);
+  await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'glossary');
+  await expect(sheet.getByTestId('lookup-gloss').first()).toBeVisible();
+  await expect(sheet.getByText(/Not in the word list of this language yet/)).toHaveCount(0);
   await axe(page);
   await sheet.getByRole('button', { name: '+ Add to my words' }).click();
   await expect(sheet.getByText('In your word inbox.')).toBeVisible();

@@ -100,9 +100,10 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for i, j in enumerate(todo, 1):
             wav = Path(tmp) / "x.wav"
-            pitch = voicevox(j["text"], v["voice"], wav) if v["engine"] == "voicevox" else kokoro(j["text"], v["voice"], v["lang"], wav)
+            jv = j.get("voice", v)  # ADR-0078: a job may carry its own (variety) voice
+            pitch = voicevox(j["text"], jv["voice"], wav) if jv["engine"] == "voicevox" else kokoro(j["text"], jv["voice"], jv["lang"], wav)
             dur, lufs = post(wav, out_dir / f"{j['clipHash']}.m4a")
-            manifest[j["clipHash"]] = {"durMs": dur, "voiceId": v["voiceId"], "loudness": round(lufs, 1), **({"pitch": pitch} if pitch else {})}
+            manifest[j["clipHash"]] = {"durMs": dur, "voiceId": jv["voiceId"], "loudness": round(lufs, 1), **({"pitch": pitch} if pitch else {})}
             if i % 25 == 0 or i == len(todo):
                 man_path.write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, separators=(",", ":")) + "\n")
                 print(f"  {i}/{len(todo)}", flush=True)

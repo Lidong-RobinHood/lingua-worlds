@@ -1,7 +1,7 @@
 // TEST_PLAN §7 E-scenarios of the M2a acceptance list (ROADMAP M2a): E3, E4, E11, E16, E17, E20 (E2, E5, E19 elsewhere).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, ensureTyping, onboard, pickPlace, runSession, switchLang, tab, typeAnswer } from './helpers';
+import { closeStamp, correctAnswer, dump, ensureTyping, onboard, pickMinutes, pickPlace, runSession, startSession, switchLang, tab, typeAnswer, passOpener, answerListen } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -20,8 +20,7 @@ for (const lang of ['ja', 'fr']) {
     await onboard(page, OWNER);
     await pickLang(page, lang);
     await pickPlace(page, 'desk');
-    await page.getByRole('button', { name: '5 min', exact: true }).click();
-    await page.getByRole('button', { name: /Start/ }).click();
+    await startSession(page, 5);
     const opener = page.getByTestId('floor-opener');
     await opener.waitFor();
     await expect(opener.getByTestId('floor-listen')).toBeVisible(); // first content: TL audio
@@ -52,10 +51,8 @@ for (const lang of ['ja', 'fr']) {
 
 test('E4 (ja): Enter during IME composition does not submit', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
-  await page.getByTestId('floor-opener').waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await startSession(page, 5);
+  await passOpener(page);
   await ensureTyping(page);
   const input = page.getByLabel('Your answer');
   await input.waitFor();
@@ -69,10 +66,9 @@ test('E4 (ja): Enter during IME composition does not submit', async ({ page }) =
   await expect(page.getByRole('group', { name: 'Accented letters' })).toHaveCount(0); // ja has no accent bar
 });
 
-test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Casi" + counted as right + ACC tag', async ({ page }) => {
+test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Right — mind the accents" + counted as right + ACC tag', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 5);
   test.setTimeout(240_000);
   let checkedBar = false;
   let sawPartial = false;
@@ -80,9 +76,10 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Cas
   // answer came up (CI flake 7 Dec 2026: a single 5-minute lesson sometimes had none)
   let rounds = 0;
   for (let guard = 0; guard < 600 && !sawPartial; guard++) {
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
+    if (await page.getByTestId('stamp-moment').isVisible()) {
       if (++rounds >= 8) break;
-      await page.getByRole('button', { name: 'One more mini-round?' }).click();
+      await page.getByTestId('stamp-walk').click();
       await page.getByTestId('lesson').waitFor();
       continue;
     }
@@ -123,11 +120,11 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Cas
       const answer = await correctAnswer(page, 'es');
       const folded = answer.normalize('NFD').replace(/\p{M}/gu, '');
       await typeAnswer(page, folded === answer ? answer : folded);
-      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
       if (folded !== answer) {
-        await expect(page.getByText('Casi', { exact: true })).toBeVisible();
-        await expect(page.getByTestId('partial')).toHaveText('Counted as right. Mind the accents.');
+        await expect(page.getByTestId('feedback').getByText('Right — mind the accents', { exact: true })).toBeVisible();
+        await expect(page.getByTestId('partial')).toHaveText(`You wrote “${folded}” — it is written “${answer}”.`);
         await axe(page);
         sawPartial = true;
       }
@@ -149,12 +146,11 @@ test('E11: offline after install → a session still runs', async ({ page, conte
     await navigator.serviceWorker.ready;
   });
   await page.reload();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await page.getByTestId('journal').waitFor();
   await context.setOffline(true);
   await page.reload();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
-  await page.getByRole('button', { name: '2 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await page.getByTestId('journal').waitFor();
+  await startSession(page, 2);
   const r = await runSession(page, 'es');
   expect(r.items + r.pretests).toBeGreaterThan(0);
   await context.setOffline(false);
@@ -164,7 +160,7 @@ test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; 
   test.setTimeout(300_000); // 50 plan checks (each opens the place sheet) take most of the default 30 s on WebKit
   await onboard(page, { ...OWNER, packs: [...OWNER.packs, { id: 'es', role: 'trial' }] });
   const ctxs = ['transit', 'home', 'desk'];
-  const mins = ['2 min', '5 min', '15 min'];
+  const mins = ['2 min', '5 min', '15 min'] as const;
   // the language sheet offers the two study languages; the trial language is listed apart
   await page.getByTestId('lang-switch').click();
   await expect(page.getByTestId('lang-sheet').locator('button.choice')).toHaveCount(2);
@@ -172,17 +168,20 @@ test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; 
   await page.getByTestId('sheet-close').click();
   for (let k = 0; k < 50; k++) {
     await pickPlace(page, ctxs[k % 3]!);
-    await page.getByRole('button', { name: mins[Math.floor(k / 3) % 3]!, exact: true }).click();
+    await pickMinutes(page, mins[Math.floor(k / 3) % 3]!);
     await switchLang(page, k % 2 ? 'fr' : 'ja');
     const card = page.getByTestId('plan-card');
-    await expect(card).toContainText(NATIVE[k % 2 ? 'fr' : 'ja']!);
-    await expect(card).not.toContainText(NATIVE.es!);
+    // the Journal names the place in the language of today's plan; the trial language never shows up
+    await expect(page.getByTestId('journal').locator('h1 [lang]')).toHaveAttribute('lang', new RegExp(`^${k % 2 ? 'fr' : 'ja'}`));
+    await expect(card.getByTestId('ticket-ride')).toContainText(/step|Nothing/);
+    await expect(card.locator('[lang^="es"]')).toHaveCount(0);
+    await expect(page.getByTestId('journal')).not.toContainText(NATIVE.es!);
   }
   await switchLang(page, 'ja');
   await tab(page, 'Me');
   await page.getByTestId('progress-ja').getByTestId('mastery').waitFor();
   await expect(page.getByTestId('progress-es')).toHaveCount(0);
-  await tab(page, 'Today');
+  await tab(page, 'Journal');
   await page.getByTestId('lang-switch').click();
   await page.getByTestId('trial-langs').getByRole('button', { name: 'Open', exact: true }).click();
   await runSession(page, 'es');
@@ -191,18 +190,18 @@ test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; 
 });
 
 test('E17: sound off → 2 min transit-screen starts with TL text (text-fallback); a second session the same day has an opener ≤ 5 s', async ({ page }) => {
+  test.setTimeout(120_000); // several full sessions in one test (like the other multi-session specs)
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }] });
-  await pickPlace(page, 'transit', '🔇 Sound off');
-  await page.getByRole('button', { name: '2 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await pickPlace(page, 'transit', 'Sound off');
+  await startSession(page, 2);
   const opener = page.getByTestId('floor-opener');
   await opener.waitFor();
   await expect(opener).toHaveAttribute('data-text-first', '1');
   await expect(opener.locator('[lang="ja-JP"]').first()).toBeVisible();
   await runSession(page, 'ja');
-  await page.getByRole('button', { name: 'Done' }).click();
-  await pickPlace(page, 'transit', '🔈 Sound on');
-  await page.getByRole('button', { name: /Start/ }).click();
+  await closeStamp(page);
+  await pickPlace(page, 'transit', 'Sound on');
+  await startSession(page);
   await opener.waitFor();
   expect(Number(await opener.getAttribute('data-seconds'))).toBeLessThanOrEqual(5);
   await runSession(page, 'ja');
@@ -212,25 +211,25 @@ test('E17: sound off → 2 min transit-screen starts with TL text (text-fallback
   expect(sessions.map((x) => x.floor!.voiceFirst).sort()).toEqual(['audio', 'text-fallback']);
 });
 
-test('E20: ja + fr seed only, sound on and off, 2/5 min → complete floor reports; every floor screen shows "AI-drafted, unreviewed"', async ({ page }) => {
+test('E20: ja + fr seed only, sound on and off, 2/5 min → complete floor reports; every floor screen shows "Written by AI · not yet checked"', async ({ page }) => {
+  test.setTimeout(120_000); // several full sessions in one test (like the other multi-session specs)
   await onboard(page, OWNER);
   const combos = [['ja', '2 min', 'off'], ['fr', '2 min', 'on'], ['fr', '5 min', 'off']] as const;
   for (const [lang, minutes, sound] of combos) {
     await pickLang(page, lang);
-    await page.getByRole('button', { name: minutes, exact: true }).click();
-    await pickPlace(page, 'home', sound === 'off' ? '🔇 Sound off' : '🔈 Sound on');
-    await page.getByRole('button', { name: /Start/ }).click();
+    await pickMinutes(page, minutes);
+    await pickPlace(page, 'home', sound === 'off' ? 'Sound off' : 'Sound on');
+    await startSession(page);
     let floorScreens = 0;
     const r = await runSession(page, lang, {
       onFloor: async () => {
         floorScreens++;
-        await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+        await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
       },
     });
     expect(r.floor).toEqual(expect.arrayContaining(['opener', 'natural', 'culture']));
     expect(floorScreens).toBeGreaterThanOrEqual(3);
-    await page.getByRole('button', { name: 'Done' }).click();
-    await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+    await closeStamp(page);
   }
   const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as SessionRow[];
   expect(sessions).toHaveLength(combos.length);

@@ -11,8 +11,8 @@ export function Sheet({ label, onClose, children, testId, actions }: { label: st
   const dragFrom = useRef<number | undefined>(undefined);
   useEffect(() => {
     const prev = ref.current?.ownerDocument.activeElement as HTMLElement | null;
-    ref.current?.focus();
-    return () => prev?.focus?.();
+    ref.current?.focus({ preventScroll: true });
+    return () => prev?.focus?.({ preventScroll: true });
   }, []);
   return (
     <>

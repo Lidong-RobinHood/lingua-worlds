@@ -26,23 +26,6 @@ p, li, h1, h2, h3, .row-title, .row-sub { overflow-wrap: break-word; }
 .offline-badge { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 28px; padding: 0 var(--s-2); border-radius: var(--r-pill); background: var(--c-surface-2);
   color: var(--c-text); font-size: var(--t-xs); font-weight: var(--fw-bold); white-space: nowrap; }
 
-/* ---------- scene header of a tab: the world's sky, a hill, the mascot as guide (own CSS art, tokens only) ---------- */
-.scene { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-3); min-height: 132px; overflow: hidden;
-  margin: 0 calc(-1 * var(--s-4)) var(--s-4); padding: var(--s-4) var(--s-4) var(--s-4);
-  background:
-    radial-gradient(circle at 86% 18%, var(--c-ornament) 0 26px, transparent 27px),
-    radial-gradient(120% 90% at 100% 118%, var(--c-ok-soft) 0 49.6%, transparent 50%),
-    radial-gradient(110% 80% at 10% 128%, var(--c-retry-soft) 0 49.6%, transparent 50%),
-    linear-gradient(180deg, var(--c-primary-soft), var(--c-bg)); }
-/* solid world colours only: text sits on the scene, and computed colour mixes differ between browser engines */
-.scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: var(--pattern-bg); opacity: var(--pattern-opacity); }
-.scene-text { position: relative; z-index: 1; flex: 1; min-width: 0; padding-bottom: var(--s-1); }
-.scene h1 { margin: 0 0 var(--s-1); font-size: var(--t-xl); }
-.scene-lead, .scene-line { margin: 0; color: var(--c-text); font-size: var(--t-sm); font-weight: var(--fw-bold); line-height: 1.4; }
-.scene-line [lang], .scene-line[lang] { font-family: var(--font-text); }
-.scene > .mascot-slot, .scene > .mascot-row { position: relative; z-index: 1; flex: none; }
-.scene > .mascot-slot[data-size='120'] { --mascot-size: 96px; margin-bottom: calc(-1 * var(--s-2)); }
-:root[data-focus='on'] .scene { min-height: 0; background: none; }
 
 /* ---------- segmented control: one line, equal columns, never wraps ---------- */
 .seg-ctl { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: var(--r-btn); background: var(--c-surface-2); border: var(--bw) solid var(--c-line); }
@@ -70,9 +53,6 @@ label.list-row { cursor: pointer; }
 .list-row.row-block { flex-direction: column; align-items: stretch; gap: var(--s-2); cursor: default; }
 .list-row.row-block:active { background: none; }
 .more-toggle { min-height: 60px; box-shadow: 0 3px 0 var(--c-line-edge); }
-.chip-row { display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 48px; padding: 0 var(--s-3) 0 var(--s-4); border-radius: var(--r-btn); border: var(--bw) solid var(--c-line);
-  background: var(--c-surface-2); color: var(--c-text); font: inherit; font-size: var(--t-sm); text-align: left; cursor: pointer; }
-.chip-row:active { background: var(--c-surface); }
 .btn-small { min-height: 44px; padding: 0 var(--s-4); font-size: var(--t-sm); box-shadow: 0 2px 0 var(--c-line-edge); margin-bottom: 2px; flex: none; }
 .linkbtn.quiet { color: var(--c-text-muted); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
 .linkbtn:disabled { opacity: 0.55; cursor: default; }
@@ -115,17 +95,8 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 .toast-act { min-height: 44px; padding: 0 var(--s-3); border: 0; border-radius: var(--r-md); background: var(--c-primary-soft); color: var(--c-text); font: inherit; font-weight: var(--fw-black); cursor: pointer; }
 @keyframes lw-toast-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* ---------- Today: the plan card ---------- */
-.card.plan { padding: var(--s-4); }
-/* while the plan is worked out: a quiet placeholder line instead of a flash of "Loading…" */
-.plan-skel { display: inline-block; width: 9em; max-width: 100%; height: 1em; min-height: 0; border-radius: var(--r-sm); vertical-align: middle; }
-.plan .goal { align-items: center; }
 .ringbtn { flex: none; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; cursor: pointer; transition: transform var(--d-instant) var(--ease-spring); }
 .ringbtn:active { transform: scale(0.95); }
-.plan-text { flex: 1; min-width: 0; }
-.plan-text p { margin: 2px 0 0; line-height: 1.4; }
-.plan-lang { display: block; font-family: var(--font-display); font-size: var(--t-lg); font-weight: var(--fw-black); line-height: 1.2; }
-.plan-lang .badge { vertical-align: middle; margin-left: var(--s-2); font-family: var(--font-ui); }
 .btn .icon { width: 22px; height: 22px; }
 
 /* ---------- lesson: target language first and large; the answer stays above the keyboard ---------- */
@@ -148,13 +119,30 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 .prompt-card { position: sticky; top: calc(var(--appbar-h) + (var(--kb-open, 0) - 1) * 9999px); z-index: calc(var(--z-sticky) - 1); }
 /* nothing below the answer dock while the keyboard is open, so the page cannot scroll the question away */
 .lesson { padding-bottom: calc((1 - var(--kb-open, 0)) * var(--s-8)); }
+:root[data-input='touch'] .keys-tip[data-keys] { display: none; }
 .lesson .keys-tip { max-height: calc((1 - var(--kb-open, 0)) * 12em); overflow: hidden; }
 .answer-dock > .linkbtn { margin-top: 0; }
+/* learner check S2-1: the help ladder is never hidden behind the dock. The accent letters are ONE row that scrolls
+   sideways (so fr/es docks are no taller than ja), the pieces bank lives inside the dock (PiecesAnswer), and once the
+   ladder is in use (tip open or pieces) the window strip of the journey frame steps aside to give the card its room. */
+.lesson .answer-dock .accent-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.lesson .answer-dock .accent-key { flex: none; }
+/* learner check round 6 (N3): the edge with more keys fades, so the next key shows half — a hint that the row scrolls
+   (same height; the keys stay reachable by swipe and by Tab, which scrolls them into view) */
+.accent-bar[data-more='end'] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.accent-bar[data-more='start'] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.accent-bar[data-more='both'] { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+.lesson.in-frame:has(#pattern-tip-body, .pieces-dock) .lesson-window { max-height: 0; margin-top: 0; }
+.pieces-dock .pieces { gap: var(--s-2); }
+.pieces-dock .pieces > * + * { margin-top: 0; }
+.pieces-dock .pieces-line { min-height: 52px; }
+.pieces-dock .pieces-bank { max-height: 34dvh; overflow-y: auto; padding-bottom: 4px; }
 @media (max-height: 560px) {
   .lesson .prompt-card { top: var(--appbar-h); padding: var(--s-2) var(--s-3); max-height: 28dvh; overflow: auto; }
   /* question + answer dock must fit under the top bar (500 px, keyboard open; e2e lesson-layout): the accent letters
      stay on one row that scrolls sideways, and "Use pieces" is a short line */
-  .lesson .answer-dock .accent-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .pieces-dock .pieces-bank { max-height: 22dvh; }
+  .pieces-dock .pieces-hint { display: none; }
   .lesson .answer-dock > .linkbtn { min-height: 32px; padding-block: 0; }
   .lesson .prompt-card .tl { font-size: var(--t-lg); line-height: 1.35; }
   .lesson .task-label { margin: 0; font-size: var(--t-md); }
@@ -178,7 +166,10 @@ body:has(.sheet-panel) .toast-host { bottom: auto; top: calc(env(safe-area-inset
 .choice-group { border: 0; padding: 0; margin: 0; min-width: 0; }
 .choice-group > legend { padding: 0; margin-bottom: var(--s-2); font-weight: var(--fw-bold); }
 .listen-btn { min-height: 48px; }
-.listen-slow { width: 52px; min-height: 48px; padding: 0; }
+.listen-slow { min-height: 48px; padding: 0 var(--s-3); gap: var(--s-1); }
+.listen-row[data-state='playing'] .listen-btn .icon { animation: lw-pulse 0.9s ease-in-out infinite; }
+@keyframes lw-pulse { 50% { transform: scale(1.18); opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .listen-row[data-state='playing'] .listen-btn .icon { animation: none; } }
 .tap-tip { margin: 0; color: var(--c-text-muted); font-size: var(--t-xs); }
 .tap-text .seg-word { display: inline; min-height: 0; padding: 4px 0; border-bottom: 2px dotted var(--c-line); font-weight: inherit; line-height: inherit; }
 .tap-text .seg-word.is-hit { background: var(--c-primary-soft); border-bottom-color: var(--c-primary); border-radius: var(--r-sm); }
@@ -187,7 +178,7 @@ body:has(.sheet-panel) .toast-host { bottom: auto; top: calc(env(safe-area-inset
 .lookup-over { position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: calc(var(--z-sheet) + 3); max-width: 560px; margin: 0 auto; max-height: 80dvh; overflow: auto; text-align: left; }
 .lookup-over .sheet { position: static; border-radius: var(--r-sheet) var(--r-sheet) 0 0; padding-bottom: calc(var(--s-4) + env(safe-area-inset-bottom, 0px)); }
 .keep-words { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
-h1, h2, .fb-head, .task-label, .choice-title, .plan-lang { text-wrap: balance; }
+h1, h2, .fb-head, .task-label, .choice-title { text-wrap: balance; }
 details.meaning > p { margin-top: 0; }
 
 /* memory hooks, theme of the day, media corner (ADR-0053): a quiet note with the world's ornament edge */
@@ -216,3 +207,8 @@ details.meaning > p { margin-top: 0; }
 .iconbtn:active { transform: scale(0.92); }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } .seg-opt:active, .iconbtn:active, .ringbtn:active, .langbtn:active { transform: none; } }
 :root[data-motion='reduced'] .toast { animation: none !important; }
+
+/* ADR-0075: the calm update banner and the one-time "What's new" card on the start screen */
+.update-banner { align-items: center; gap: var(--s-2); margin-bottom: var(--s-3); }
+.whats-new { margin-bottom: var(--s-3); }
+.whats-new ul { margin: 0; padding-left: 1.2em; }

@@ -1,20 +1,12 @@
-/* World skin (UI_SPEC §1.1, §3.2, §3.11, §4): generic rules that read only semantic tokens, so every world skins
-   Home and Progress the same way with its own values. ADR-0048 addendum: pack theme files set colours, reading type and
-   pattern only — no per-world component rules. */
+/* World skin (UI_SPEC §1.1, §3.2, §3.11, §4): generic rules that read only semantic tokens. The ADR-0048 colour themes
+   and their scene patterns are gone (ADR-0056; owner decision 9 Dec 2026). */
 
-/* the world pattern sits behind everything (html paints the page colour, body stays transparent) */
 html { background-color: var(--c-bg); }
 body { background: transparent; }
-html::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: var(--pattern-bg); opacity: var(--pattern-opacity); }
 
 /* WCAG 1.4.11: input borders ≥ 3:1 in every world (checked in aa.test.ts as --c-text-muted on --c-surface) */
 input[type='text'], textarea, select { border-color: var(--c-text-muted); }
 
-/* one shared heading accent in every world: a short rounded bar in the world's ornament colour */
-.screen > h1::after { content: ''; display: block; width: 44px; height: 5px; margin-top: var(--s-2); border-radius: var(--r-pill); background: var(--c-ornament); }
-
-.orn-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.ornament { display: block; color: var(--c-ornament); width: 120px; height: 12px; margin: var(--s-2) auto; }
 
 /* progress metaphor album (stamp book / carnet / mosaic …) */
 .metaphor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--s-2); list-style: none; padding: 0; margin: 0; }

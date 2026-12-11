@@ -82,6 +82,81 @@ export function todayPlace<P extends { id: string }>(places: readonly P[], stamp
   return { place: next, arrived: false, ...from(mine, next.id) };
 }
 
+// ---------- owner decision 9 Dec 2026, every city a real place (ADR-0062 §5) ----------
+// A place may lie on a separate line (`line` = index into `upcoming.lines`, the second journal). The stops of the main
+// line are its places (no `line`), then the cities still coming; a separate line's stops are its places, then its
+// optional start and stops still coming. Both lists are in trip order and are what the journals follow.
+
+type LineJourney = { places: readonly { id: string; line?: number }[]; upcoming?: { stops: readonly { id: string }[]; lines?: readonly { origin?: { id: string }; stops: readonly { id: string }[] }[] } };
+
+/** Stop ids of the main line in trip order: its places, then its cities still coming. */
+export function mainLineStopIds(j: LineJourney): string[] {
+  return [...j.places.filter((p) => p.line === undefined).map((p) => p.id), ...(j.upcoming?.stops ?? []).map((u) => u.id)];
+}
+
+/** Stop ids of the separate line `k` in trip order: its places, then its start and stops still coming; [] for no line. */
+export function lineStopIds(j: LineJourney, k: number): string[] {
+  const line = j.upcoming?.lines?.[k];
+  if (!line) return [];
+  return [...j.places.filter((p) => p.line === k).map((p) => p.id), ...(line.origin ? [line.origin.id] : []), ...line.stops.map((u) => u.id)];
+}
+
+// ---------- owner decision 9 Dec 2026, "level + visits" (ADR-0062 §5) ----------
+// A place opens at a level: it is OPEN when the learner's level estimate (the displayed reading position of
+// ALGORITHMS §6.5 on the 0–100 scale — the caller passes it in, nothing here estimates) is at or above its `opensAt`
+// (missing = 0). The first place is always open, and so is every place with a stamp (a place once visited is never
+// taken away, even if the estimate dips). Without a level (undefined) every place is open: the behaviour before the
+// decision. A place that is not open yet is shown calmly ("opens at <level>"), never visited, never today's place.
+
+/** The level a place opens at; missing = 0. */
+export const opensAtOf = (place: { opensAt?: number }): number => place.opensAt ?? 0;
+
+/** Ids of the open places, in pack order. */
+export function openPlaceIds(places: readonly { id: string; opensAt?: number }[], level: number | undefined, stamps: readonly StampRow[]): Set<string> {
+  const stamped = new Set(stamps.map((s) => s.placeId));
+  return new Set(places.filter((p, i) => level === undefined || i === 0 || stamped.has(p.id) || level >= opensAtOf(p)).map((p) => p.id));
+}
+
+/** The open places, in pack order (hand these to `todayPlace` so today's trip is always somewhere open). */
+export function openPlaces<P extends { id: string; opensAt?: number }>(places: readonly P[], level: number | undefined, stamps: readonly StampRow[]): P[] {
+  const open = openPlaceIds(places, level, stamps);
+  return places.filter((p) => open.has(p.id));
+}
+
+/** A place on the trip map (ADR-0056 phase 4): today's trip, visited (it has a stamp), or open — go any time. A place
+ * whose level the learner has not reached yet is 'opens' (owner decision 9 Dec 2026, level + visits): shown with the
+ * level it opens at, never a button, never counted, no lock and no shaming. A city further along the line that the
+ * pack announces but has not written is 'unwritten' (owner decision 9 Dec 2026, ADR-0056 P11): shown, never visited,
+ * never counted, never something to catch up on. */
+export type TripStopState = 'today' | 'visited' | 'open' | 'opens' | 'unwritten';
+
+interface TripStopBase extends Partial<Omit<PassportPlace, 'placeId' | 'visits'>> {
+  visits: number;
+  /** A session was finished here today. */
+  arrived: boolean;
+}
+export type TripStop<P, U = never> =
+  | (TripStopBase & { place: P; state: 'today' | 'visited' | 'open' })
+  | (TripStopBase & { place: P; state: 'opens'; opensAt: number; visits: 0; arrived: false })
+  | (TripStopBase & { place: U; state: 'unwritten'; visits: 0; arrived: false });
+
+/** Every place of the pack, in pack order, with its state (today's place by the Journal's rule, among the open places)
+ * and passport facts; then the upcoming cities in their order, 'unwritten' (stamps never count for them). `level`
+ * (the learner's level estimate) marks places not open yet as 'opens'; without it every place is open. */
+export function tripStops<P extends { id: string; opensAt?: number }, U extends { id: string } = never>(places: readonly P[], stamps: readonly StampRow[], dayKey: string, upcoming: readonly U[] = [], level?: number): TripStop<P, U>[] {
+  const open = openPlaceIds(places, level, stamps);
+  const today = todayPlace(places.filter((p) => open.has(p.id)), stamps, dayKey);
+  const book = new Map(passport(stamps).map((v) => [v.placeId, v]));
+  const real = places.map((place): TripStop<P, U> => {
+    if (!open.has(place.id)) return { place, state: 'opens', opensAt: opensAtOf(place), visits: 0, arrived: false };
+    const v = book.get(place.id);
+    const isToday = today?.place.id === place.id;
+    const facts = v ? { firstTs: v.firstTs, firstDayKey: v.firstDayKey, lastTs: v.lastTs, lastDayKey: v.lastDayKey } : {};
+    return { place, state: isToday ? 'today' : v ? 'visited' : 'open', visits: v?.visits ?? 0, arrived: isToday && !!today?.arrived, ...facts };
+  });
+  return [...real, ...upcoming.map((place): TripStop<P, U> => ({ place, state: 'unwritten', visits: 0, arrived: false }))];
+}
+
 /** A production answer of the session, as it was checked. */
 export interface OutputAttempt {
   /** The target-language sentence. */

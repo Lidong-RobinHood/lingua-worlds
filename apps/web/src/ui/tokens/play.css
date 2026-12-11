@@ -1,0 +1,60 @@
+/* ADR-0071 (owner 10 Dec 2026, "playful but quick"): motion that answers every tap — CSS only, motion tokens only
+/* text never fades in: axe and low-vision readers see full contrast at every frame (movement only) */
+   (UI_SPEC §8), so the reduced-motion setting (OS or data-motion) turns it into instant changes. No shake, no red. */
+
+/* tappable words: they invite a tap — a short wave in when the line appears, a lift on hover/focus, a pop when tapped */
+.seg-word, .seg-tap {
+  border-radius: var(--r-sm);
+  transition: transform var(--d-fast) var(--ease-spring), background-color var(--d-fast) ease, border-color var(--d-fast) ease, color var(--d-fast) ease;
+}
+.seg-word { animation: lw-word-in var(--d-slow) var(--ease-world) backwards; animation-delay: calc(min(var(--i, 0), 24) * 18ms); }
+@media (hover: hover) {
+  .seg-word:hover, .seg-tap:hover { transform: translateY(-2px); background-color: var(--c-primary-soft); border-bottom-color: var(--c-primary); border-bottom-style: solid; }
+}
+.seg-word:focus-visible, .seg-tap:focus-visible { transform: translateY(-2px); background-color: var(--c-primary-soft); }
+.seg-word:active, .seg-tap:active { transform: scale(0.92); }
+.seg-word[aria-pressed='true'], .seg-tap[aria-pressed='true'] { background-color: var(--c-primary-soft); animation: lw-word-pop var(--d-slow) var(--ease-spring); }
+@keyframes lw-word-in { from { transform: translateY(6px); } }
+@keyframes lw-word-pop { 0% { transform: scale(0.9); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
+
+/* buttons and cards lift under the pointer and spring back after the press */
+@media (hover: hover) {
+  .btn:not(:disabled):hover, .pill:not(:disabled):hover, .choice:hover, .piece:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(--e-2); }
+  .linkbtn:hover, .tip-toggle:not(:disabled):hover { transform: translateX(2px); }
+}
+.linkbtn, .tip-toggle { transition: transform var(--d-fast) var(--ease-spring), color var(--d-fast) ease; }
+.btn-primary:not(:disabled):active { transform: translateY(2px) scale(0.98); }
+
+/* each lesson card arrives with a short slide from the side (the next step), the feedback title springs in */
+.lesson-body { animation: lw-card-in var(--d-base) var(--ease-world) backwards; }
+@keyframes lw-card-in { from { transform: translateX(28px); } to { transform: none; } }
+.fb-head > :not(.fb-ico) { animation: lw-title-in var(--d-base) var(--ease-spring) backwards; animation-delay: var(--d-instant); }
+@keyframes lw-title-in { from { transform: translateY(8px) scale(0.96); } }
+
+/* a right answer: the check mark pops and a ring and sparks burst around it (a stamp, ~0.4 s) */
+.fb-panel[data-tone='ok'] .fb-ico { position: relative; }
+.fb-panel[data-tone='ok'] .fb-ico::before, .fb-panel[data-tone='ok'] .fb-ico::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none; }
+.fb-panel[data-tone='ok'] .fb-ico::before { border: 3px solid var(--c-ok); animation: lw-ok-ring var(--d-slow) ease-out both; animation-delay: var(--d-fast); }
+.fb-panel[data-tone='ok'] .fb-ico::after {
+  background:
+    radial-gradient(circle, var(--c-accent) 0 3px, transparent 4px) 50% 0 / 8px 8px no-repeat,
+    radial-gradient(circle, var(--c-ok) 0 3px, transparent 4px) 100% 50% / 8px 8px no-repeat,
+    radial-gradient(circle, var(--c-accent) 0 3px, transparent 4px) 50% 100% / 8px 8px no-repeat,
+    radial-gradient(circle, var(--c-ok) 0 3px, transparent 4px) 0 50% / 8px 8px no-repeat;
+  animation: lw-sparks var(--d-slow) ease-out both; animation-delay: var(--d-fast);
+}
+@keyframes lw-ok-ring { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes lw-sparks { from { opacity: 1; transform: scale(0.5) rotate(0deg); } to { opacity: 0; transform: scale(1.9) rotate(45deg); } }
+
+/* the progress bar glows when it grows; the current listening step pops when it is reached */
+.pbar-fill { transition: width var(--d-slow) var(--ease-spring), filter var(--d-slow) ease; }
+.floor-steps li[aria-current='step']::before { animation: lw-pop var(--d-slow) var(--ease-spring) both; }
+.floor-steps li { transition: color var(--d-base) ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .seg-word, .seg-word[aria-pressed='true'], .seg-tap[aria-pressed='true'], .lesson-body, .fb-head > :not(.fb-ico), .floor-steps li[aria-current='step']::before { animation: none; }
+  .fb-panel[data-tone='ok'] .fb-ico::before, .fb-panel[data-tone='ok'] .fb-ico::after { display: none; }
+  .seg-word:hover, .seg-tap:hover, .seg-word:focus-visible, .seg-tap:focus-visible, .seg-word:active, .seg-tap:active, .btn:hover, .pill:hover, .choice:hover, .piece:hover, .linkbtn:hover, .tip-toggle:hover { transform: none; }
+}
+:root[data-motion='reduced'] .fb-panel[data-tone='ok'] .fb-ico::before, :root[data-motion='reduced'] .fb-panel[data-tone='ok'] .fb-ico::after { display: none; }
+:root[data-motion='reduced'] :is(.seg-word, .seg-tap, .btn, .pill, .choice, .piece, .linkbtn, .tip-toggle):is(:hover, :active, :focus-visible) { transform: none; }

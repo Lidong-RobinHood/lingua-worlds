@@ -1,0 +1,13 @@
+/* ADR-0077 script course. Calm, large glyphs; no red, no scores beyond "n of m right". */
+.script-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); width: 100%; }
+.script-preview { font-size: 1.25rem; letter-spacing: 0.15em; }
+.script-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-3); }
+.script-card { display: flex; flex-direction: column; gap: var(--s-2); }
+.script-card-head { display: flex; align-items: baseline; gap: var(--s-3); }
+.script-glyph { font-size: 2.5rem; line-height: 1.1; }
+.script-glyph-big { font-size: 4.5rem; text-align: center; margin: var(--s-3) 0; }
+.script-sound { font-weight: 600; }
+.script-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.script-option { font-size: 2rem; min-height: 72px; }
+.script-practice { display: flex; flex-direction: column; gap: var(--s-3); }
+.script-offer { border-left: 4px solid var(--c-ornament-2); }

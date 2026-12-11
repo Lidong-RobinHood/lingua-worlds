@@ -24,6 +24,14 @@ export const manifest: PackManifestLite = {
   levelsReceptionOnly: false,
   // curriculum manifest values (docs/curriculum/<lang>/manifest.json)
   frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, listening: 4, spoken_interaction: 8, spoken_production: 8, written_production: 6 }, skillOffsetOverrides: {} },
+  // grammar `form` values are English curriculum names (library meta `formLang`)
+  grammarFormLang: 'en',
   copy: { almost: 'Casi' },
-  world: { id: 'es', defaultTheme: 'es-azulejo', themes: ['es-azulejo'], mascots: ['lola'], defaultMascot: 'lola' },
+  world: { id: 'es', mascots: ['lola'], defaultMascot: 'lola' },
+  // ADR-0078: one course, Spain and Latin America mixed by theme; neutral content is Spain Spanish
+  varieties: [
+    { id: 'es-ES', bcp47: 'es-ES', label: { en: 'Spain', de: 'Spanien', zh: '西班牙' } },
+    { id: 'es-419', bcp47: 'es-419', label: { en: 'Latin America', de: 'Lateinamerika', zh: '拉丁美洲' }, ttsFallback: ['es-MX', 'es-US', 'es-CO', 'es-AR'] },
+  ],
+  defaultVariety: 'es-ES',
 };

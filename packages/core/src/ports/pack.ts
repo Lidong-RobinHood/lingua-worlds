@@ -1,9 +1,15 @@
 // LANGUAGE_PACK_SPEC §3: the language-pack port (M1 subset). Later milestones add morphology, reading aids, …
+import type { PackVariety, PackVarietyNotes } from '../model/variety';
+import type { PackQuiz } from '../quiz/Quiz';
+import type { PackListen } from '../model/listen';
 import type { FacetCode, RegisterValue } from '../model/enums';
 import type { WorldDefinition } from './world';
 import type { PackLibrary } from '../library/Library';
 import type { PackHook, PackThemes } from '../memory/MemoryHooks';
-import type { PackJourney } from '../journey/types';
+import type { PackTaskCues } from '../session/TaskCues';
+import type { PackJourney, PackJourneyPlot, PlaceFood } from '../journey/types';
+import type { ScriptCourse } from '../script/ScriptCourse';
+import type { PackCorner } from '../corner/types';
 
 /** LANGUAGE_PACK_SPEC §3 MemoryAids.mnemonicPool entry. */
 export interface PoolHook {
@@ -114,6 +120,12 @@ export interface ReadingAids {
   /** Mode ids; core knows `always`, `auto-known` (hide for known words) and `never`; labels are UI keys `reader.aidMode.<id>`. */
   modes: string[];
   defaultMode: string;
+  /**
+   * Owner decision 10 Dec 2026 (ADR-0073): a level-dependent default. Learners whose reading level estimate (0–100,
+   * the displayed reading position) is below `below` — or who have no estimate yet — start with `mode`; everyone else
+   * with `defaultMode`. A mode the learner picked always wins.
+   */
+  levelDefault?: { below: number; mode: string };
   annotate(seg: Pick<WordSegment, 'text' | 'lemma' | 'reading' | 'surfaceReading'>): ReadingAnnotation[] | undefined;
 }
 
@@ -229,8 +241,16 @@ export interface PackManifestLite {
   frontier: FrontierParams;
   /** Pack copy shown by generic screens (UI_SPEC §3.3, §11). */
   copy: { almost: string };
-  /** LANGUAGE_PACK_SPEC §2 world summary: the pack's default world (data-world = id) and theme (M3). */
-  world?: { id: string; defaultTheme: string; themes: string[]; mascots: string[]; defaultMascot: string };
+  /** The language a grammar unit's `form` is written in when the curriculum gives a name, not a target-language
+   * pattern (same as the Library's `formLang`); generic screens then show the short title in the app language
+   * (learner check round 6 N4). Absent: `form` is target-language text. */
+  grammarFormLang?: string;
+  /** LANGUAGE_PACK_SPEC §2 world summary: the pack's world (data-world = id) and its mascot (M3). */
+  world?: { id: string; mascots: string[]; defaultMascot: string };
+  /** ADR-0078: regional varieties taught in this one course (absent: one standard). */
+  varieties?: PackVariety[];
+  /** ADR-0078: the variety of items that name none and belong to no place. */
+  defaultVariety?: string;
 }
 
 /** LANGUAGE_PACK_SPEC §3.9 input method. */
@@ -328,7 +348,11 @@ export interface LanguagePack {
    */
   pdTexts?: { sentenceSeparator: string; load(): Promise<PackPdText[]> };
   /** UI_SPEC §3.17a Library (ADR-0049 Proposed): build-time trimmed curriculum reference, loaded on demand (not bundled up front). */
-  library?: { load(): Promise<PackLibrary> };
+  library?: {
+    load(): Promise<PackLibrary>;
+    /** Only the level bands (the small meta file), e.g. for "opens at <level>" on the trip (ADR-0062 §5); optional. */
+    levels?(): Promise<PackLibrary['levels']>;
+  };
   /** ADR-0051 (Proposed): own-data glossary for reader tap-lookup (curriculum lexicon + AI-drafted glosses), on demand. */
   glossary?: { load(): Promise<PackGlossary> };
   /** ADR-0051 / §3.1: build-time tokens of the pack's reader texts (by text or sentence id), on demand. */
@@ -338,6 +362,13 @@ export interface LanguagePack {
    * scenes in the support languages, on demand. Teaching notes only: never shown beside an open recall.
    */
   hooks?: { load(): Promise<PackHook[]> };
+  /**
+   * ADR-0059 task cues: per grammar unit a short pattern and a plain meaning per support language (AI-drafted), for
+   * the fill-the-gap "Show the pattern" hint and the notice instruction; on demand. Missing → cleaned unit glosses.
+   */
+  cues?: { load(): Promise<PackTaskCues> };
+  /** ADR-0078: "in <other variety> this is said …" notes keyed by unit or sentence id. */
+  varietyNotes?: { load(): Promise<PackVarietyNotes> };
   /** §3.17c session themes and media-corner tips (ADR-0053 Proposed; ALGORITHMS §9.7), on demand. */
   themes?: { load(): Promise<PackThemes> };
   /** ADR-0052 (Proposed) / §3.2: part of speech, forms and inflection breakdown for the word sheet, on demand
@@ -350,6 +381,23 @@ export interface LanguagePack {
   /** §3.17d journey (ADR-0056): the rail line, day and night colours, the guide and the places with their drawn
    * scenes, on demand. The Journey shell is offered only for packs that declare it. */
   journey?: { load(): Promise<PackJourney> };
+  /** §3.17d story red thread (ADR-0062): the guide's letter and one chapter per stop of the trip (scenes, goals,
+   *  clues), on demand. Optional; needs `journey`. A story frame only: it never locks a place or gates a session. */
+  plot?: { load(): Promise<PackJourneyPlot> };
+  /** ADR-0076 food stop: one local dish per trip place (lines by level, four words, a culture card), on demand. Needs `journey`. */
+  food?: { load(): Promise<PlaceFood[]> };
+  /** ADR-0077 script course (e.g. kana): offered before the first lessons to learners whose level estimate is below
+   *  `offerBelow` (or who have none yet); always available as a guide. Practice writes no review evidence. */
+  scriptCourse?: { offerBelow: number; load(): Promise<ScriptCourse> };
+  /** §3.17e Library corner (ADR-0058 Proposed): timeless easy-news-style articles written by us and curated media cards
+   * (learner channels, films, series, anime) with one external link each, on demand. Reading and watching only.
+   * `sentenceSeparator` joins an article's sentences into one running text (a space, or nothing for scripts without). */
+  corner?: { sentenceSeparator: string; load(): Promise<PackCorner> };
+  /** §3.17g grammar quiz (ADR-0061): five question types on the pack's grammar units, explanations in the app
+   * languages, on demand (Practice → Grammar quiz). */
+  quiz?: { load(): Promise<PackQuiz> };
+  /** ADR-0072: listening exercises (meaning near misses per sentence, questions per scene), AI-drafted, on demand. */
+  listen?: { load(): Promise<PackListen> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */

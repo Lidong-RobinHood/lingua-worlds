@@ -42,10 +42,11 @@ export interface PackManifest {
   milestones: { d: number; label: string; framework: string; approximate: true }[];
   immersionDialDefault: 1 | 2 | 3 | 4;      // ja 3, fr 2, es 2
   supportLanguages: string[];               // gloss/explanation languages with ≥ 95 % coverage in content
+  grammarFormLang?: string;                 // language of grammar `form` when it is a name, not a TL pattern (fr/es 'en'); equals the Library's formLang
   capabilities: Record<CapabilityId, 'none' | 'basic' | 'full'>;
   voices: { id: string; engine: 'voicevox' | 'piper' | 'kokoro' | 'human' | 'browser'; role: 'narrator' | 'female' | 'male' | 'child' | 'character';
             characterId?: string; licenceId: string; credit: string; prosodyFidelity: 'low' | 'medium' | 'high' }[];
-  world: { id: string; defaultTheme: string; themes: string[]; mascots: string[]; defaultMascot: string };
+  world: { id: string; mascots: string[]; defaultMascot: string };   // ADR-0048 themes removed (9 Dec 2026)
   shards: { id: string; kind: 'core' | 'content' | 'audio' | 'dict' | 'pd' | 'support-audio'; bytes: number; files: number; required: boolean; levelRange?: [number, number] }[];
   placementOrder: string[];                 // cluster ids in probing order
   taskCatalogue: TaskDef[];                 // §3.13
@@ -191,7 +192,7 @@ Each typography function has unit tests (UI_SPEC §6).
 | fr | IPA on demand (Wiktextract/Lexique), liaison/enchaînement marks (‿) toggle, silent-letter shading toggle, gender edge colour + shape (never colour alone). |
 | es | Stress mark highlighting (stressed syllable underline), syllable split view, IPA on demand. |
 
-**As built (ADR-0052, Proposed).** `ReadingAids.annotate(segment)` returns ruby spans for one word from its build-time token reading; a reading that cannot be aligned with certainty gives no ruby (never a guess). Modes offered: `always`, `auto-known` (default), `never`; `tap` is not offered. `auto-known` hides the reading when the learner has evidence for the word's unit or the word's level lies below the learner's level (words outside the study units have no R). Remembered per language. FR/ES declare no reading aids until licensed data exists.
+**As built (ADR-0052, Proposed).** `ReadingAids.annotate(segment)` returns ruby spans for one word from its build-time token reading; a reading that cannot be aligned with certainty gives no ruby (never a guess). Modes offered: `always`, `auto-known`, `never`; `tap` is not offered. Default by level (ADR-0073, optional `levelDefault`): `always` below N3 (and before any level estimate), `never` from N3 up; the learner's pick wins. `auto-known` hides the reading when the learner has evidence for the word's unit or the word's level lies below the learner's level (words outside the study units have no R). Remembered per language. FR/ES declare no reading aids until licensed data exists.
 
 ### 3.8 Prosody
 | Pack | Model | Data | Display |
@@ -234,7 +235,7 @@ export interface TaskDef {
   contexts: PickerContext[];          // where it can run
   audioOnly: boolean;
   grading: 'auto' | 'llm' | 'stt' | 'self';
-  mockOnly?: boolean;                 // e.g. JLPT ★ ordering, DELF MC — Mock-Exam mode only [ADR-0005]
+  mockOnly?: boolean;                 // e.g. JLPT ★ ordering, DELF MC — Mock-Exam mode only [ADR-0005] (★ ordering also in the Practice grammar quiz, §3.17g, ADR-0061)
 }
 ```
 CI rules: a task with `format: 'choice'` and `perception: false` must have `mockOnly: true`. No task may present a word bank or tiles, and no task name or note may mention tiles or a word bank (`check:packs` greps the task catalogue). Every task's `format` must equal the §3.13a mapping of its `coreType` or be a stricter production format (`typedShort` → `typedSentence` → `spoken`/`free`); a pack may never relax a mapping to `choice` unless the task is a perception task.
@@ -243,6 +244,8 @@ CI rules: a task with `format: 'choice'` and `perception: false` must have `mock
 The curriculum (`shared/task_taxonomy.json`) uses `mcq`, `cloze`, `dictation`, `shadowing`, `summary`, `essay`, `oral_presentation`, `roleplay`, `debate`, `mediation_relay`. Those labels describe the source exercise, not the app format. The app format is this table. "Comprehension rule" = an open question answered with a short typed answer (support language allowed), auto-checked against accepted keywords; LLM-graded when a provider is enabled; otherwise self-compare with the model answer (weight 0.6, not mastery-eligible).
 
 Word pieces (ADR-0047): the engine may offer any typed task on screen as a `pieces` answer (the answer's own tokens from the pack tokeniser, or the hyphen/apostrophe parts of one word — never letter chunks: a word the pack does not split stays typed, ADR-0047 addendum 3 — plus 2–3 near-miss distractors); this is an engine offer, not a catalogue format — `TaskDef.format` stays as mapped here, and `pieces` events are never mastery-eligible.
+
+Grammar quiz (ADR-0061): the Practice grammar quiz (§3.17g) is pack data outside the task catalogue and outside sessions; it may use multiple choice with near-miss options (choose the grammar, which nuance fits, particle / small word), JLPT-style ★ ordering by tapping pieces, and tap-the-mistake. Its events (kind `quiz`) are Hard / Again at weight 0.5 and never mastery-eligible; the session task formats below are unchanged.
 
 | Core type | Curriculum | App format | Notes |
 |---|---|---|---|
@@ -320,6 +323,8 @@ Word pieces (ADR-0047): the engine may offer any typed task on screen as a `piec
 
 The JA task "Sentence builder (word tiles, kana or kanji)" (T58) is therefore a typed-reordering task; the curriculum data must drop the words "word tiles" (request to the curriculum builder, `CHANGES_AFTER_REVIEW.md`). `NoticeData` for the recognition step = per grammar unit the meaning-bearing span in each practice context (`targetSpan` from S1 output).
 
+_Engine offers outside this mapping (ADR-0047 word pieces, ADR-0072 listening): "pick the meaning" of a heard sentence and scene questions are perception tasks with near-miss options from the pack's `listen` capability (`content/listen/listen.json`); weak evidence only (Hard / Again at 0.5), never mastery-eligible._
+
 ### 3.14 AI profile (used inside runtime prompts, PROMPTS.md)
 `{ tutorNotes: Record<l1, string>; registerDefault: string; forbiddenProduction: string[]; varietyRule: string; personaIds: string[]; correctionExamples: FewShot[] }` — e.g. ja: "default です/ます with strangers; flag kango-stiff casual text for zh natives"; fr: "default vous with strangers; tu among peers"; es: "Castilian forms, vosotros, tú with peers".
 
@@ -333,15 +338,13 @@ Worlds, mascots, progress metaphors (stamp book / carnet / mosaic …), sound ki
 ```ts
 export interface WorldDefinition {
   id: string;                         // = pack id, used as data-world
-  themes: { id: string; tokensCss: string /* path */; modes: ('light'|'dark')[]; aaTable: string /* path to contrast report */ }[];
   fonts: { role: 'display' | 'text' | 'script' | 'ui'; family: string; licenceId: string; subset: string }[];
-  ornaments: string;                  // SVG sprite path: divider, corner, bullet, badge-frame, bubble-tail, 2 pattern tiles
   mascots: { id: string; svg: string; expressions: ['neutral','happy','wow','oops-kind','thinking','sleepy']; voiceSheet: string }[];
   progressMetaphor: { id: 'stamp-book' | 'carnet' | 'mosaic' | string; collectibles: { id: string; category: string; svg: string; backText: Record<string,string> }[] };
   sounds: { cue: 'tap'|'correct'|'retry'|'milestone'|'panel-complete'|'record-start'|'record-stop'|'session-end'; file?: string; synth?: string }[];
   scenes: { id: string; line: string; audioClip: string; illustration?: string; season?: string }[];   // ≥ 24 (immersion floor WORLD_SCENE)
   transition: 'wipe' | 'flip' | 'fade';
-  copy: Record<string, string[]>;     // mascot lines per event, per UI language (no guilt)
+  // (ornament sprite, mascot lines and colour themes removed 9 Dec 2026 with the ADR-0048 look; ADR-0056 shows the mascot only where it stands alone)
   culturalReviewNote: string;         // path
 }
 ```
@@ -386,6 +389,16 @@ interface PackHook { id: string; unitId: string; kind: 'mnemonic' | 'media' | 'c
 - **Copyright boundary (binding, pipeline blockers):** works, people and media are named and described in our own words; nothing longer than a short title is quoted (`long-quote`: more than 6 words or 14 CJK characters inside quotation marks, unless the hook records a public-domain basis in `pd`); no links (`link`); no dialogue, lyrics, images, logos or audio. Facts from general knowledge carry `factCheck: 'not-rechecked'` and the UI says so. All content ships "AI-drafted, unreviewed" with `content/hooks/PROVENANCE.md` (own content, PRIVACY_AND_LICENSES §5.3).
 - Authoring: `tools/content-pipeline/generated/<pack>/hooks.json` → `pnpm content:hooks <pack>` (schema, QC, assembly). `pnpm check:packs <id>` checks shipped hooks and themes in both tiers.
 
+### 3.17g Grammar quiz (optional capability `quiz`; ADR-0061)
+`quiz: { load(): Promise<PackQuiz> }` loads `content/quiz/quiz.json` on demand (pack data, not in the install budget): `{ join, items }`, `join` = what glues order pieces and mistake parts (`" "` or `""`). Every item names the grammar `unitId` it tests (the learner sees it only once that unit has an active card), an `explain` text in every app language (en / de / zh) and `review` (`ai-draft` until a native check, then `approved`). Types: `choose` (gap + 3–4 grammar options + one note per option: why it fits / which confusion it is), `nuance` (gap + 2–3 similar points + a `situation` in the app languages; `explain` is the compact comparison), `particle` (gap + 3–4 particles / small words), `order` (4 `pieces` in the right order + the `star` index; right when the ★ piece is right), `mistake` (sentence as whole-token `parts`, the `wrong` index and the `fix`). Wrong options are near misses (plausible confusions); all content is original (only the style of JLPT-prep material is borrowed). Schema and cross-checks: `@lw/core/quiz-schema` (`packQuizSchema`, `checkPackQuiz`); `check:packs` requires ≥ 6 items per type once a pack ships the file, and each pack has checker golden fixtures for every type.
+
+### 3.17f Task cues (optional capability `cues`; ADR-0059)
+```ts
+cues?: { load(): Promise<PackTaskCues> };   // content/seed/cues.json, loaded on demand
+interface PackTaskCues { kind: 'means' | 'shows'; items: Record<unitId, { p: string /* pattern, TL */; m: Record<lang, string> /* plain meaning */ }> }
+```
+Plain words a session card uses to say what to do, in the app language only: the fill-the-gap "Show the pattern" hint ("Use the pattern 〜に限って — 'just when (unluckily)'") and the notice instruction ("Tap the words that mean …"; `kind: 'shows'` → "Tap the words that show: …" for points described by their form, e.g. fr/es grammar). Every seed grammar unit gets a pattern and a meaning in every support language; AI-drafted, own words, unreviewed (the file says so). Missing → the unit gloss with bracket notes and placeholders removed (core `plainGloss`). Not evidence; the pattern hint counts as a hint (ALGORITHMS §3.3). `pnpm check:packs <id>` checks it in both tiers.
+
 ### 3.17d Journey: rail, guide and places (optional capability `journey`; ADR-0056, look accepted 7 Dec 2026, rest Proposed)
 ```ts
 journey?: { load(): Promise<PackJourney> };   // content/journey/journey.json, loaded on demand
@@ -393,20 +406,49 @@ interface PackJourney { version: 1;
   rail: { line: JourneyText; service: JourneyText; origin: { city: JourneyText; station: JourneyText } };
   palettes: { day: JourneyUiPalette; night: JourneyUiPalette };            // 18 UI_SPEC §4.2 colours + frame, bar, onBar, onBarMuted, stamp
   scenePalettes: { day: JourneyScenePalette; night: JourneyScenePalette }; // colours of the drawn scenes (decoration)
+  reading?: { font: string /* unquoted CSS font list */; lineHeight: number; size: string /* rem */ };  // UI_SPEC §6 reading type
   guide: { id: string; name: JourneyText; role: Record<string, string>; portrait: GuidePortrait;
            greetings: (JourneyText & { id: string; placeId?: string })[] };
   places: { id: string; city: JourneyText; name: JourneyText; station: JourneyText; themeIds: string[];
             scene: PackScene; review: 'unreviewed' | 'approved'; factCheck: 'not-rechecked' | 'checked';
-            realLife?: { tips: JourneyText[]; checked: string /* YYYY-MM-DD */ } }[] }
+            realLife?: { tips: JourneyText[]; checked: string /* YYYY-MM-DD */ } }[];
+  upcoming?: { stops: UpcomingStop[];                                     // after the places, same line
+               lines?: { line: JourneyText; origin: UpcomingStop; stops: UpcomingStop[] }[] } }  // separate lines
+interface UpcomingStop { id: string /* <lang>.upcoming.<slug> */; city: JourneyText; station?: JourneyText; line?: JourneyText }
 interface JourneyText { text: string; gloss: Record<string, string> }       // target language + every support language
 ```
 - **One local guide per language** and at least one **place**. A place is the scene of the normal mixed session (it names the pack's §3.17c session themes that play there); it is not a lesson and owns no items. Place ids (`<lang>.place.<slug>`) are permanent: the learner's passport stamps are keyed by them.
 - **Rail feel from data:** line, service and station names and the train's colours come from the pack, so each country's railway looks and reads like itself; the shell contains no language data.
 - **Scenes are numbers, not pictures:** a ground grid (`g` green, `r` road, `p` paved, `w` water, `t` track) and parts of the app's isometric kit (house, shop, station, stall, tree, lantern, bridge, train, gate, table, sign, person), the guide standing in it exactly once, plus a distant layer (hills, skyline or coast). The guide's portrait is a list of parts and colours. No image files, so no licence rows.
+- **Reading type (optional):** the target language's reading face, line height and size (UI_SPEC §6), set on the root with the palettes in day and night; it replaced the reading type of the removed ADR-0048 colour themes (owner decision 9 Dec 2026). Without it the base type is used.
 - **Palettes:** every text pair of the day and night UI palette meets WCAG AA (test `apps/web/src/ui/worlds/journeyAa.test.ts`, reports `docs/worlds/AA-journey-<pack>.md`).
 - **Honest labels:** places and guide lines are AI-drafted (`review`), real-world names are not re-checked until someone did (`factCheck`); the Journal shows the note. Provenance: `content/journey/PROVENANCE.md`.
 - **Real-life tips (optional, ADR-0056 addendum):** `realLife` gives 1–4 short target-language tips for visiting the real place (each glossed in every support language, at most 120 characters, no links) and the day the facts were checked. The stamp moment shows them as "If you go there — or have been" with the translation on request and "Checked <date> — opening times can change". Sources go in `PROVENANCE.md`, never into the app; a pack without the field shows no card.
+- **Upcoming cities (optional, owner decision 9 Dec 2026, ADR-0056 P11):** `upcoming` names cities further along the line (city, station, the train that reaches it — each glossed in every support language, no links) and optional separate `lines` elsewhere, each with its own start. The trip map shows them faded after the places as "Not written yet": never a button, no visits, no lock wording; a stamp never counts for them (core `tripStops` state `unwritten`). A separate line is drawn on its own, never joined to the main line. Ids are `<lang>.upcoming.<slug>` and never equal a place id; when a city becomes a real place it gets a place id and leaves the list. Sources and confidence go in `PROVENANCE.md`, never into the app.
 - Checks: shape and cross-checks `@lw/core/journey-schema` in each pack's `test/journey.test.ts`; `pnpm check:packs <id>` in both tiers.
+
+**Story (optional `plot`, ADR-0062).** `plot?: { load(): Promise<PackJourneyPlot> }` reads `content/journey/plot.json`: `{ version: 1, review, title, chapters: { id, stop, goal, clue, visits?, start?, end? }[], threads?: { id, title, line, chapters }[] }`. One chapter per trip stop in trip order (the places, then `upcoming.stops`); a chapter at a place has `visits` (stamps that close it), a `start` and an `end` scene of 3–5 lines; a chapter at an upcoming city has neither and shows as "coming". `threads[i]` follows `upcoming.lines[i]`. Every text is a `JourneyText` with all support languages, no links, ≤ 140 characters per line. Checked by `checkPackPlot` and `check:packs`. A JA pack adds the lines to the tokeniser for tap words and ruby.
+
+### 3.17e Library corner (optional capability `corner`; ADR-0058 Proposed)
+```ts
+corner?: { sentenceSeparator: string; load(): Promise<PackCorner> };   // content/corner/corner.json, on demand
+interface PackCorner { articles: CornerArticle[]; media: CornerMediaCard[] }
+interface CornerArticle { id: string /* <lang>.corner.a.<slug> */; level: string; topic: string; title: StoryText;
+  paragraphs: StoryLine[][] /* sentence ids <id>.pN.sNN, glossed, clip when rendered */; notes: { tl: string; note: Record<string, string> }[];
+  questions: { id: string; prompt: StoryText; answer: StoryText }[]; provenance: 'ai-drafted';
+  factCheck: 'not-rechecked' | 'checked'; review: 'unreviewed' | 'approved' }
+interface CornerMediaCard { id: string /* <lang>.corner.m.<slug> */; kind: 'youtube' | 'film' | 'series' | 'anime';
+  title: { original: string; romanised?: string; translated?: Record<string, string> }; creator: string; level: string;
+  description: Record<string, string>; why: Record<string, string>; phrases: { text: string; gloss: Record<string, string> }[];
+  url: string /* https only */; linkKind?: 'trailer' | 'official' | 'wikipedia' | 'channel' /* what url opens (ADR-0058 decision 1) */; checked: string /* YYYY-MM-DD */; tipId?: string /* ADR-0053 media tip */;
+  factCheck: 'not-rechecked' | 'checked'; review: 'unreviewed' | 'approved' }
+```
+- **Articles**: our own timeless easy-news-style texts (no publisher text, nothing tied to a date or current event), 2–6 paragraphs; length `CORNER.articleWords` (80–180 words) for scripts with spaces or `CORNER.articleChars` (200–400 characters without punctuation) for scripts without; 3–8 notes that occur in the text; 1–3 open questions with a possible answer (never multiple choice, never graded). At least 6 articles across at least 2 levels.
+- **Media cards**: at least 6; a learner channel, film, series or anime named and described in our own words; 3–5 phrases that are our own sentences on the card's theme; one https link — a YouTube card its official channel; a film, series or anime the official trailer on the official channel of the studio, distributor or broadcaster (target language where available), else the work's official page, else its Wikipedia article in the target language (ADR-0058 decision 1, owner 7 Dec 2026); never a shop, stream, affiliate, piracy, fan-upload or aggregator page, no tracking parameters — with `linkKind` saying which, verified on the `checked` date; `tipId` when the card extends an ADR-0053 media tip.
+- **Copyright boundary**: as §3.17c (no quotes over 6 words / 14 CJK characters, no links inside any text, no dialogue, lyrics, subtitles, images, logos or thumbnails).
+- **Never evidence**: nothing in the corner feeds FSRS, ratings or mastery. Links open only on the learner's tap (`ExternalLinks` port).
+- Checks: Zod schema and cross-checks in core (`@lw/core/corner-schema`: ids, every support language, pack levels, lengths, links, quotes, urls, dates, tips) in each pack's `corner.test.ts`; `pnpm check:packs <id>` (both tiers) checks counts, ids, glosses, phrases, urls, labels and `content/corner/PROVENANCE.md`.
+- Authoring: `tools/content-pipeline/generated/<pack>/corner.json` (format `corner-content@1`, tuples `[tl, en, de, zh]`) → `pnpm content:corner <pack>`; the corner's TL lines are in the token (ja) and glossary builds and in the audio job list (`pnpm audio:render <pack>` re-assembles the corner with clips).
 
 ### 3.18 Exam frameworks and placement
 ```ts
@@ -462,7 +504,7 @@ A pack fails CI unless every applicable line passes. `pilot` packs may mark line
 - [ ] Cultural-review note present.
 
 **Budgets**
-- [ ] Core shard ≤ 5 MB; each audio shard ≤ 25 MB; world CSS ≤ 12 KB gz; fonts on first load ≤ 150 KB.
+- [ ] Core shard ≤ 5 MB; each audio shard ≤ 25 MB; fonts on first load ≤ 150 KB.
 
 ---
 
@@ -474,7 +516,7 @@ A pack fails CI unless every applicable line passes. `pilot` packs may mark line
 4. **Curriculum**: produce `spec/curriculum/<id>/` with the shared schema (continuous difficulty, prereqs, spiral). Never invent a new schema field without an ADR.
 5. **Tier B**: inflection engine from rule tables + golden fixtures (write fixtures FIRST, then code until green); deinflection; reading aids.
 6. **Content**: run the pipeline (`CONTENT_PIPELINE.md`): contexts with held-outs, glosses, QC, audio pre-generation with a licence-checked voice.
-7. **World**: tokens (light/dark + AA report), fonts with glyph test, mascot rig (original; provenance entry), progress metaphor, sound kit, scenes, transition style, mascot copy, cultural-review note.
+7. **World**: journey palettes (day/night + AA report, §3.17d) and reading type, fonts with glyph test, mascot rig (original; provenance entry), progress metaphor, sound kit, scenes, transition style, cultural-review note.
 8. **Tier C**: prosody, register lexicon + natural layer, culture data with fact-check pipeline, AI profile, typology + curated TransferMaps for the source languages you support (others fall back to typology defaults), script/memory aids, exam mappings, story season, PD readers/media canon.
 9. **Licences**: ledger rows, NOTICE/CREDITS entries, runtime datasets declared with CORS-tested URLs.
 10. **Promote**: when the checklist passes for the target tier, set `tier` to `pilot` (badge) or `full`; publish the pack to the packs site; register the pack in `apps/web/src/app/packRegistry.ts` (one line).
@@ -544,6 +586,8 @@ Every row is a generic capability. "ES proof" = the acceptance check that must p
 | Memory hooks (§3.17c, ADR-0053 Proposed) | 54 hooks on 40 seed units (kanji stories, keigo contrasts, set phrases) | 65 hooks on 42 seed units (false friends, liaison, register) | 82 hooks on 68 seed units — an ES grammar point and an ES word show their hooks in the Library, on the new-item card and after a miss, never beside an open recall (e2e `hooks.spec.ts`) |
 | Journey: rail, guide, places (§3.17d, ADR-0056) | Tōkaidō Shinkansen from Tōkyō; guide Haruko; Nishiki market, Kyōto | LGV Sud-Est (Paris – Lyon high-speed line) from Paris Gare de Lyon; guide Margaux; la Croix-Rousse, Lyon | Madrid – Valencia high-speed line from Madrid Puerta de Atocha; guide Carmen; Mercado Central, Valencia — an ES session at the place ends with the stamp and the journal page (e2e `journey.spec.ts`) |
 | Session themes and media corner (§3.17c, ALGORITHMS §9.7) | 9 themes, 8 media tips (N4–N2) | 9 themes, 7 media tips (B1–B2) | 9 themes, 6 media tips (A1–B1) — the first ES session of the day opens with the theme scene; the property test keeps every floor rule with a theme |
+| Library corner (§3.17e, ADR-0058 Proposed) | 6 articles (N4–N2, 200–221 characters), 8 media cards (3 YouTube, 1 film, 1 series, 3 anime), all sentences voiced (VOICEVOX) | 6 articles (A2–B1, 90–114 words), 7 media cards (3 YouTube, 3 films, 1 series), voiced (Kokoro) | 6 articles (A2–B1, 93–115 words), 7 media cards (3 YouTube, 2 films, 2 series), voiced (Kokoro) — Library → Corner in ES: open an article, tap a word, open a media card; no request until "Open"; fetch without a key sends nothing (e2e `corner.spec.ts`) |
+| Grammar quiz (§3.17g, ADR-0061) | 30 items (6 per type) on N2 units (はずがない/わけがない, に限って, をめぐって …) | 30 items (6 per type) on B1–B1+ units (imparfait/passé composé, y/en, subjonctif …) | 30 items (6 per type) on A1–B1 units (ser/estar, por/para, a/en …) — Practice → Grammar quiz in ES: 8 mixed questions over met units, explanation in the app language, a right answer moves the card a little (Hard 0.5), mastery untouched (e2e `quiz.spec.ts`) |
 | Content ceiling (§9.4) | ≈ N1 grammar, vocabulary to rank 10,000 | ≈ B2 now; C1 after the French C1 authoring pass | ≈ B1 (pilot slice A1–B1; B2 skeleton only) — shown honestly in pack settings |
 | Trial role (ADR-0029) | — | — | a profile that did not pick ES never sees it; "Try it" adds it as `trial`, which never enters the plan — E2E E16 |
 
@@ -744,6 +788,7 @@ export interface ReleaseSlice {
 | ja | `ja-R3` | after M7 | — | ranks 7,501–10,000 | ≈ 2,500 |
 | fr | `fr-R3` | after M7 | d ≥ 81 only **after the French C1 authoring pass** | ranks 4,001–6,000 | ≈ 2,000 |
 | es | `es-pilot` | M7 | every item with d ≤ 62 (A1–B1, ≈ 127) | ranks 1–1,500 incl. receptive-only | ≈ 1,600 (≥ 300 tracked units) |
+| es | `es-full` (ADR-0078, replaces `es-pilot` as the release target) | M7 | every grammar item A1–C1 (incl. the authored B2+/C1 items) | ranks 1–4,000 incl. receptive-only (≈ 40 % active) | ≈ 4,300 |
 
 Owner target slices in one line: **JA N2–N1 grammar + lexeme ranks 5,000–10,000; FR B1–B2; ES pilot A1–B1.**
 
@@ -779,3 +824,5 @@ Each pack stays under the ≤ 300 MB pack budget (CONTENT_PIPELINE §7); the who
 
 ### 9.5 Teaching fields before generation
 The context generator (CONTENT_PIPELINE S1) needs `meaning`, `examplePattern` and `commonError` for every grammar unit of a slice. Where the curriculum data is empty or a slug (REVIEW F-03 table: JA `examplePattern`/`commonError` empty in all 548 items, FR `meaning` unusable in all 319, ES empty in all 160), they are filled **before** the slice is generated: either in the curriculum data by the curriculum builder, or as a pack overlay `packages/packs/<id>/content/teaching.json` keyed by unit id (owner-checked, labelled AI-drafted if generated). QC Q21 blocks S1 for a unit without them.
+
+**Addendum (ADR-0076, owner 10 Dec 2026): food stops.** Optional capability `food: { load(): Promise<PlaceFood[]> }` — one local dish per journey place (dish, kind, five lines banded 2 beginner / 2 intermediate / 1 advanced, four words, a culture card with its note in every app language; readings where the script needs them). Built with `pnpm content:food <pack>` (QC blocks unknown places, wrong bands, missing languages). Shown on the place screen; the culture card is the culture touch of a lesson at that place.

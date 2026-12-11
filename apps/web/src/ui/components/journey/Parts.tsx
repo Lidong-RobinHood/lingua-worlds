@@ -3,6 +3,7 @@
 // ticket labels and headers only (CSS); target-language text keeps its normal case and carries `lang`.
 import { useId, type ReactNode } from 'react';
 import type { GuidePortrait as PortraitParts } from '@lw/core';
+import { Icon, type IconName } from '../Icon';
 
 export interface TicketStop {
   /** Name in the reader's language (header style). */
@@ -11,38 +12,51 @@ export interface TicketStop {
   tl: string;
 }
 
-export function Ticket({ title, tlLang, from, to, labels, facts, stub }: { title: string; tlLang: string; from: TicketStop; to: TicketStop; labels: { from: string; to: string }; facts: { label: string; value: ReactNode; wide?: boolean }[]; stub: ReactNode }) {
+/** Today's ticket: route and facts above the perforation, the stub below it (the chips for time and place/sound).
+ * `from`/`to` are left out for a pack without places. */
+export function Ticket({ title, tlLang: _tlLang, from, to, labels, facts, stub }: { title: string; tlLang: string; from?: TicketStop; to?: TicketStop; labels: { from: string; to: string }; facts: { label: string; value: ReactNode; wide?: boolean; icon?: IconName }[]; stub?: ReactNode }) {
+  // owner decision 11 Dec 2026 (declutter): pictures instead of field labels — a train for the route, an icon per fact;
+  // the labels stay for screen readers
   const stop = (label: string, s: TicketStop) => (
     <div className="j-stop">
-      <small>{label}</small>
+      <small className="sr-only">{label}</small>
       <b>{s.label}</b>
-      {s.tl !== s.label && (
-        <span className="j-tl" lang={tlLang}>
-          {s.tl}
-        </span>
-      )}
     </div>
   );
   return (
     <section className="j-ticket" aria-label={title} data-testid="ticket">
       <div className="j-ticket-main">
-        <div className="j-ticket-route">
-          {stop(labels.from, from)}
-          <span className="j-arrow" aria-hidden="true">
-            →
-          </span>
-          {stop(labels.to, to)}
-        </div>
-        <dl className="j-ticket-facts">
+        {from && to && (
+          <div className="j-ticket-route">
+            <span className="j-route-ico" aria-hidden="true">
+              <Icon name="train" size={20} />
+            </span>
+            {stop(labels.from, from)}
+            <span className="j-arrow" aria-hidden="true">
+              →
+            </span>
+            {stop(labels.to, to)}
+          </div>
+        )}
+        <dl className="j-ticket-facts j-facts-icons">
           {facts.map((f) => (
             <div key={f.label} className={f.wide ? 'wide' : undefined}>
-              <dt>{f.label}</dt>
+              <dt>
+                {f.icon ? (
+                  <>
+                    <Icon name={f.icon} size={18} />
+                    <span className="sr-only">{f.label}</span>
+                  </>
+                ) : (
+                  f.label
+                )}
+              </dt>
               <dd>{f.value}</dd>
             </div>
           ))}
         </dl>
       </div>
-      <div className="j-ticket-stub">{stub}</div>
+      {stub && <div className="j-ticket-stub">{stub}</div>}
     </section>
   );
 }

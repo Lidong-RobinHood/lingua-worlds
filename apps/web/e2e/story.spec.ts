@@ -1,0 +1,191 @@
+// ADR-0062 the story red thread ("the guide's letter", owner decision 9 Dec 2026), shown four ways: the chapter card
+// at the top of the Journal with ONE next step; the guide's scenes at the start (place screen) and end (stamp moment)
+// of a chapter, target language first; the chapter on the Trip map (visits close it, upcoming cities "coming", never
+// a lock); and the first-day tour (four skippable tips, not a modal, kept across a reload). ES is the proof (golden
+// rule 2, including its second journal on the Tren Maya line); JA and FR run from their own data at 839 and 500 px.
+// Screenshots: SHOTS=1 E2E_PORT=4190 pnpm exec playwright test story --project=chromium
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { closeStamp, onboard, pickMinutes, runSession, skipTour, trackForeignRequests, dump } from './helpers';
+
+const SHOTS = !!process.env.SHOTS;
+const shot = async (page: Page, name: string) => {
+  if (SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/${name}.png`, fullPage: true });
+};
+async function axe(page: Page) {
+  const r = await new AxeBuilder({ page }).analyze();
+  expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.help} ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
+}
+async function bothModes(page: Page, name?: string) {
+  for (const mode of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
+    await page.waitForTimeout(400);
+    await axe(page);
+    if (name) await shot(page, `${name}-${mode}`);
+  }
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+}
+/** the Board button ends above the tab bar without scrolling (ADR-0056 phase 3: the start is on the first screen) */
+async function startOnFirstScreen(page: Page) {
+  await page.getByTestId('ticket-ride').getByText(/step/).waitFor();
+  const cta = (await page.getByTestId('start').boundingBox())!;
+  const tabs = (await page.getByTestId('tabbar').boundingBox())!;
+  expect(cta.y + cta.height).toBeLessThanOrEqual(tabs.y);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+}
+/** one visit from the Journal: Board → place → start → mixed session → stamp moment */
+async function visit(page: Page) {
+  await page.getByTestId('start').click();
+  await page.getByTestId('place-go').click();
+  await runSession(page, 'es');
+  await page.getByTestId('stamp-moment').waitFor();
+}
+
+test('ES proof: first-day tour → first visit with the letter → chapter card advances → Trip chapter → chapter closes with the clue', async ({ page }) => {
+  test.setTimeout(420_000);
+  const foreign = trackForeignRequests(page);
+  await page.setViewportSize({ width: 412, height: 839 });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }], tour: true });
+  await pickMinutes(page, 2);
+  // Playwright's locator click on the time chip scrolls the shorter day-1 page to its end (a real tap at the same
+  // point does not, checked 11 Dec 2026); back to the top so the first-screen check measures the layout, not the tool
+  await page.evaluate(() => window.scrollTo(0, 0));
+
+  // 1. day 1 is calm (owner decision 11 Dec 2026, declutter): no chapter card before the first visit
+  const card = page.getByTestId('chapter-card');
+  await expect(card).toHaveCount(0);
+  // tip 1 of the tour takes the window strip's place; the start stays on the first screen
+  const tour = page.getByTestId('tour');
+  await expect(tour).toHaveAttribute('data-tip', '1');
+  await expect(tour.getByRole('heading')).toHaveText('Tip 1 of 4 · First-day tour');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await startOnFirstScreen(page);
+  await expect(page.getByTestId('journal')).not.toContainText(/streak|XP|points|overdue|missed|locked|deadline/i);
+  await bothModes(page, 'es-story-journal-tour');
+  // 2. the tour survives a reload
+  await page.reload();
+  await expect(page.getByTestId('tour')).toHaveAttribute('data-tip', '1');
+
+  // 3. Board → the place: tip 2 and the chapter's opening scene (the guide's letter) instead of her short line
+  await page.getByTestId('start').click();
+  const place = page.getByTestId('place');
+  await place.waitFor();
+  await expect(place.getByTestId('tour')).toHaveAttribute('data-tip', '2');
+  const letter = place.getByTestId('plot-start');
+  await expect(letter.getByTestId('plot-line')).toHaveCount(4);
+  await expect(letter.getByTestId('plot-line').first()).toHaveAttribute('lang', /^es/);
+  await expect(letter).not.toContainText('My grandma Lola');
+  await letter.getByTestId('plot-gloss').click();
+  await expect(letter).toContainText('My grandma Lola left me a travel notebook.');
+  await expect(place.getByTestId('guide')).toHaveCount(0);
+  await expect(place.getByTestId('place-go')).toBeInViewport({ ratio: 1 });
+  await bothModes(page, 'es-story-place-letter');
+  await place.getByTestId('place-go').click();
+  await runSession(page, 'es');
+
+  // 4. the stamp moment: tip 3 (no chapter closes on the first of three visits)
+  const moment = page.getByTestId('stamp-moment');
+  await moment.waitFor();
+  await expect(moment.getByTestId('tour')).toHaveAttribute('data-tip', '3');
+  await expect(moment.getByTestId('plot-end')).toHaveCount(0);
+  await bothModes(page);
+  await closeStamp(page);
+
+  // 5. back on the Journal: the card appears, moved on (visit 2 of 3, any day), tip 4 points at the trip map
+  await expect(card).toHaveAttribute('data-chapter', '1');
+  await expect(card).toHaveAttribute('data-step', 'visit');
+  await expect(card.getByRole('heading', { level: 2 })).toHaveText('Chapter 1 · Valencia');
+  await expect(card).toContainText('Find the stall from the first page with Carmen.');
+  await expect(card.getByTestId('chapter-next')).toHaveText('Next: visit 2 of 3 here, any day you like.');
+  await expect(page.getByTestId('tour')).toHaveAttribute('data-tip', '4');
+  await startOnFirstScreen(page);
+  await shot(page, 'es-story-journal-after');
+  // the story sheet: the letter (TL first, translation on request), the chapters with honest states, the second journal
+  await card.getByTestId('chapter-read').click();
+  const sheet = page.getByTestId('plot-sheet');
+  await expect(sheet.getByTestId('plot-line').first()).toHaveAttribute('lang', /^es/);
+  await expect(sheet.getByTestId('plot-line').first()).toContainText('Soy Carmen');
+  await expect(sheet.getByTestId('plot-chapter')).toHaveText([/Chapter 1 · Valencia.*You are here · Visits: 1 of 3/, /Chapter 2 · Tarragona.*Opens at A1/, /Chapter 3 · Barcelona.*Opens at A2/, /Chapter 4 · Zaragoza.*Opens at B1/, /Chapter 5 · Córdoba.*Opens at B2/, /Chapter 6 · Seville.*Opens at C1/, /Chapter 1 · Cancún.*Opens at A2/, /Chapter 2 · Valladolid.*Opens at B1/, /Chapter 3 · Chichén Itzá.*Opens at B1/, /Chapter 4 · Izamal.*Opens at B2/, /Chapter 5 · Mérida.*Opens at B2/]);
+  await expect(sheet).toContainText('A second journal');
+  await bothModes(page);
+  await sheet.getByTestId('sheet-close').click();
+
+  await page.getByTestId('tour-trip').click();
+
+  // 6. the Trip: the chapter it is in and what closes it; each stop names its chapter; the second journal; tip 4 ends the tour
+  const trip = page.getByTestId('trip-chapter');
+  await expect(trip).toHaveAttribute('data-chapter', '1');
+  await expect(trip).toContainText('Chapter 1 of 6');
+  await expect(trip).toContainText('2 more visits to Valencia close this chapter; then the clue points to Tarragona.');
+  await expect(page.getByTestId('trip-stop').getByTestId('trip-stop-chapter')).toHaveText('Chapter 1 · Visits: 1 of 3');
+  await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText('Chapter 2 · Opens at A1');
+  await expect(page.getByTestId('trip-thread')).toContainText('A second journal');
+  // the story never locks, sets a deadline or counts a miss (the screen's own "Nothing is locked." line aside)
+  await expect(page.getByTestId('trip-chapter')).not.toContainText(/lock|deadline|miss|overdue/i);
+  for (const tag of await page.getByTestId('trip-stop-chapter').allTextContents()) expect(tag).not.toMatch(/lock|deadline|miss/i);
+  await expect(page.getByTestId('tour')).toHaveAttribute('data-tip', '4');
+  await bothModes(page, 'es-story-trip');
+  await page.getByTestId('tour-next').click();
+  await expect(page.getByTestId('tour')).toHaveCount(0);
+  // the finished tour is written in the background: reload only once it is stored (a reload mid-write was the flake)
+  await expect.poll(async () => ((await dump(page, 'lingua-worlds:core', 'settings')) as { key: string; value?: { step?: number } }[]).find((x) => x.key === 'journeyTour')?.value?.step).toBe(5);
+  await page.reload();
+  await page.getByTestId('trip-chapter').waitFor();
+  await expect(page.getByTestId('tour')).toHaveCount(0);
+
+  // 7. two more visits close chapter 1: the end scene with the clue, then the card shows chapter 2 "coming" — never a dead end
+  await page.goto('./#/');
+  await page.getByTestId('journal').waitFor();
+  await visit(page);
+  await expect(page.getByTestId('stamp-moment').getByTestId('plot-end')).toHaveCount(0);
+  await closeStamp(page);
+  await visit(page);
+  const end = page.getByTestId('stamp-moment').getByTestId('plot-end');
+  await expect(end).toBeVisible();
+  await expect(end).toContainText('Chapter 1 closed');
+  await expect(end.getByTestId('plot-clue')).toContainText('Tarragona');
+  await expect(page.getByTestId('stamp-close')).toBeInViewport({ ratio: 1 });
+  await bothModes(page, 'es-story-stamp-end');
+  await closeStamp(page);
+  await expect(card).toHaveAttribute('data-chapter', '2');
+  // level + visits (ADR-0062 §5): Tarragona opens at A1 — the card names the level, or offers the trip once it is open
+  await expect(card.getByRole('heading', { level: 2 })).toContainText('Chapter 2 · Tarragona');
+  if ((await card.getAttribute('data-step')) === 'level') await expect(card.getByTestId('chapter-next')).toHaveText('Next stop: Tarragona — it opens at A1. Keep practising; every visit here counts meanwhile.');
+  await expect(page.getByTestId('start')).toBeEnabled();
+  expect(foreign).toEqual([]);
+});
+
+for (const P of [
+  { id: 'ja', city: 'Kyoto', next: 'Osaka', tl: /^ja/, line: '春子' },
+  { id: 'fr', city: 'Lyon', next: 'Valence', tl: /^fr/, line: 'Margaux' },
+] as const) {
+  for (const height of [839, 500]) {
+    test(`${P.id.toUpperCase()} at ${height} px: chapter card, tour tip, the letter at the place and the Trip chapter from the pack's own data`, async ({ page }) => {
+      test.setTimeout(180_000);
+      await page.setViewportSize({ width: 412, height });
+      await onboard(page, { packs: [{ id: P.id, role: 'study', level: 'beginner' }], tour: true });
+      // day 1 is calm (owner decision 11 Dec 2026): the chapter card appears after the first visit
+      await expect(page.getByTestId('chapter-card')).toHaveCount(0);
+      await expect(page.getByTestId('tour')).toHaveAttribute('data-tip', '1');
+      if (height === 839) await startOnFirstScreen(page);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await bothModes(page, height === 839 ? `${P.id}-story-journal-tour` : undefined);
+      await skipTour(page);
+      await expect(page.getByTestId('window-view')).toBeVisible();
+      await page.getByTestId('start').click();
+      const letter = page.getByTestId('place').getByTestId('plot-start');
+      await expect(letter.getByTestId('plot-line').first()).toHaveAttribute('lang', P.tl);
+      await expect(letter.getByTestId('plot-line').first()).toContainText(P.line);
+      await expect(page.getByTestId('place-go')).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId('place').getByTestId('tour')).toHaveCount(0);
+      await bothModes(page, height === 839 ? `${P.id}-story-place-letter` : undefined);
+      await page.getByTestId('place').getByRole('button', { name: 'Back to the journal' }).click();
+      await page.getByTestId('tabbar').getByRole('button', { name: 'Trip' }).click();
+      const trip = page.getByTestId('trip-chapter');
+      await expect(trip).toContainText(`3 more visits to ${P.city} close this chapter; then the clue points to ${P.next}.`);
+      await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText(/^Chapter 2 · Opens at /);
+      await expect(page.getByTestId('trip-thread')).toHaveCount(0);
+      await bothModes(page);
+    });
+  }
+}

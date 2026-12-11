@@ -1,0 +1,42 @@
+/* ADR-0056 phase 4: the Trip tab — the map of places in the window frame, the stops on one rail line and the course
+   steps. Its own chunk (with Trip.tsx). Shell tokens only (pack palettes, day and night); states are told by shape and
+   words, never by colour alone, never red. Own work (DESIGN_PROVENANCE.md). */
+.j-map { position: relative; border: 6px solid var(--j-frame); border-radius: 24px; padding: var(--s-4) var(--s-3) var(--s-2); background: linear-gradient(var(--sc-sky-top), var(--sc-sky-low)); }
+.j-map .iso { max-height: 46dvh; }
+.j-pin { position: absolute; translate: -50% -100%; padding: 2px var(--s-2); border: 1px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface); font: 600 var(--t-sm)/1.2 var(--font-text); white-space: nowrap; }
+.j-pin[data-state='today'] { background: var(--c-primary); color: var(--c-on-primary); }
+.jt-stops { list-style: none; margin: 0; padding: 0; background: linear-gradient(var(--j-frame), var(--j-frame)) 10px 22px / 3px calc(100% - 44px) no-repeat; }
+.jt-stop { position: relative; display: flex; align-items: center; gap: var(--s-2); min-height: 56px; padding-left: 34px; }
+.jt-stop .j-label { margin-left: auto; text-align: right; }
+.jt-stop::before { content: ''; position: absolute; left: 2px; width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--j-frame); background: var(--c-bg); }
+.jt-stop[data-state='visited']::before { background: var(--j-stamp); }
+.jt-stop[data-state='today']::before { background: var(--c-primary); box-shadow: 0 0 0 4px var(--c-primary-soft); }
+.jt-stop[data-state='from']::before { border-radius: 3px; background: var(--j-frame); }
+.jt-btn { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s-2); min-height: 56px; padding: var(--s-2) var(--s-3); border: 0; border-radius: var(--r-card); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-state='today'] > .jt-btn { background: var(--c-primary-soft); }
+.jt-name { display: grid; min-width: 0; }
+.jt-name b { font: 800 var(--j-t-city)/1.15 var(--font-display); font-stretch: condensed; text-transform: uppercase; }
+.j-chapter { border-top: 1px solid var(--c-line); }
+.j-chapter summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; cursor: pointer; }
+.j-steps { list-style: none; margin: 0 0 var(--s-3); padding: 0; display: grid; gap: var(--s-1); }
+.j-step { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 52px; padding: var(--s-2) var(--s-3); border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.j-step[data-next='true'] { border: 2px solid var(--c-primary); }
+.j-step[data-state='needs-refresh'] { border-style: dashed; }
+.j-step-n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--j-frame); font-weight: 800; }
+[data-state='mastered'] > .j-step-n { background: var(--j-frame); color: var(--c-bg); }
+.j-chapter .j-label { flex: 1; margin-left: var(--s-2); }
+/* cities not written yet (owner decision 9 Dec 2026): the picture fades from the first one on; dashed, muted, no button */
+.j-map[data-fade] .iso { mask-image: linear-gradient(90deg, #000 var(--fade), #0006 calc(var(--fade) + 8%)); }
+.j-pin[data-state='unwritten'] { border-style: dashed; color: var(--c-text-muted); font-weight: 500; }
+.jt-stop[data-state='unwritten']::before { border-style: dashed; }
+.jt-stop[data-state='unwritten'] b { color: var(--c-text-muted); }
+.jt-stop[data-state='unwritten'] { padding-block: var(--s-1); }
+.jt-line .iso { max-height: 22dvh; }
+/* level + visits (owner decision 9 Dec 2026): a place that opens at a level — quiet, no button, never red or locked-looking */
+.j-pin[data-state='opens'] { color: var(--c-text-muted); font-weight: 500; }
+.jt-stop[data-state='opens'] b { color: var(--c-text-muted); }
+.jt-stop[data-state='opens'] { padding-block: var(--s-1); }
+/* ADR-0062 §3: the chapter the story is in, above the stops; each stop names its chapter (visits, closed or coming) */
+.jt-chapter { display: grid; gap: var(--s-1); padding: var(--s-2) var(--s-3); border-left: 4px solid var(--c-primary); background: var(--c-surface); border-radius: var(--r-card); }
+.jt-chapter p { margin: 0; }
+

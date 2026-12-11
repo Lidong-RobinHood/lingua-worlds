@@ -1,16 +1,19 @@
 // The small AI facade the UI uses (ROADMAP M5, PROMPTS §0.1, PRIVACY §3–§4). It only decides and wires; the
 // adapters live in providers and the orchestration in core. Nothing here calls a provider by itself: every
 // call starts from a learner action in a screen, after `resolveLlm`/`resolveStt` returned `ready`.
-import { AI_CONSENT_SETTINGS_KEY, PROVIDERS, PROVIDER_IDS, configFor, resolveChain, suggestedProviderConfigs, withConsent } from '@lw/core';
+import { AI_CLOUD_ONLY_TASKS, AI_CLOUD_SETTINGS_KEY, AI_CONSENT_SETTINGS_KEY, AI_ON_DEVICE_SETTINGS_KEY, FREE_KEY_GUIDE, PROVIDERS, PROVIDER_IDS, aiSwitches, configFor, gateChain, orderForTask, resolveChain, suggestedProviderConfigs, withConsent } from '@lw/core';
 import type { requestWritingFeedback } from '@lw/core';
 import type { SpeechFacade } from './speechFacade';
-import type { AiTask, CallThrottle, ChainResolution, Clock, ConsentRecord, ConversationSession, CoreRepo, KeyVault, LLM, LocalSpeechModel, ProviderConfig, ProviderConfigRow, ProviderErrorCode, STT, WritingRequest } from '@lw/core';
+import type { AiSwitches, AiTask, CallThrottle, ChainResolution, Clock, ConsentRecord, ConversationSession, CoreRepo, KeyVault, LLM, LocalSpeechModel, OnDeviceModel, OnDeviceModelState, ProviderConfig, ProviderConfigRow, ProviderErrorCode, STT, WritingRequest } from '@lw/core';
 
 export type TestResult = { ok: true } | { ok: false; code: ProviderErrorCode; detail: string };
 export type TestableLlm = LLM & { testConnection?(): Promise<TestResult> };
 
-/** `locked`: the chain is ready but the passphrase vault must be unlocked first (a learner prompt). */
-export type AiResolution<T> = ChainResolution<T> | { kind: 'locked'; chain: T[] };
+/**
+ * `locked`: the chain is ready but the passphrase vault must be unlocked first (a learner prompt).
+ * `download-needed` (ADR-0066): only the on-device model could do it, and the browser must fetch it first (a tap).
+ */
+export type AiResolution<T> = ChainResolution<T> | { kind: 'locked'; chain: T[] } | { kind: 'download-needed' };
 
 /** The vault operations the UI needs (WebCryptoKeyVault implements them). */
 export interface VaultOps extends KeyVault {
@@ -33,6 +36,8 @@ export interface AiDeps {
   localSpeech?: LocalSpeechModel;
   /** The Recorder port works here (microphone + recording). */
   recorderAvailable?(): Promise<boolean>;
+  /** ADR-0066: the browser's built-in model (status/download) and its LLM adapter, loaded on first use. */
+  onDevice?: { model: OnDeviceModel; llm(): Promise<LLM> };
 }
 
 export interface AiFacade extends SpeechFacade {
@@ -57,6 +62,18 @@ export interface AiFacade extends SpeechFacade {
   /** Saves a key (vault must exist and be unlocked). The first key also stores the suggested chains (ADR-0031). */
   setKey(profileId: string, keyId: string, key: string): Promise<void>;
   removeKey(profileId: string, keyId: string): Promise<void>;
+  /** ADR-0066 "On-device AI" / "Cloud AI" switches (both on unless switched off). */
+  switches(profileId: string): Promise<AiSwitches>;
+  setSwitch(profileId: string, which: keyof AiSwitches, on: boolean): Promise<void>;
+  /** The browser's built-in model; never starts a download. */
+  onDeviceStatus(): Promise<OnDeviceModelState>;
+  /** Only on the learner's tap ("Get on-device AI"). */
+  downloadOnDevice(onProgress?: (progress: number) => void): Promise<void>;
+  /**
+   * The guided "Get a free AI key" step: saves the key (vault unlocked), records the consent the step's disclosure
+   * gave, and turns Cloud AI on. Sends nothing.
+   */
+  saveGuidedKey(profileId: string, key: string): Promise<void>;
   configs(profileId: string): Promise<ProviderConfigRow[]>;
   /** Saved rows, or the suggested rows (not stored) while nothing is saved yet. */
   configsOrSuggested(profileId: string): Promise<{ rows: ProviderConfigRow[]; suggested: boolean }>;
@@ -83,6 +100,10 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
   }
   async function consent(profileId: string): Promise<ConsentRecord> {
     return (await d.core.getSetting<ConsentRecord>(profileId, AI_CONSENT_SETTINGS_KEY)) ?? {};
+  }
+  async function switches(profileId: string): Promise<AiSwitches> {
+    const [onDevice, cloud] = await Promise.all([d.core.getSetting<boolean>(profileId, AI_ON_DEVICE_SETTINGS_KEY), d.core.getSetting<boolean>(profileId, AI_CLOUD_SETTINGS_KEY)]);
+    return aiSwitches(onDevice, cloud);
   }
   async function keyed(profileId: string, cfg: ProviderConfig): Promise<boolean> {
     if (!cfg.meta.needsKey) return true;
@@ -121,7 +142,7 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
   // ADR-0055: route choice and the on-device model load with the first screen that has a microphone (UI_SPEC §10)
   const speech = () => import('./speechFacade').then((m) => m.createSpeechFacade({ d, providers, sttProviders, configs, consent, usableStt, now }));
 
-  return {
+  const api: AiFacade = {
     providers,
     llmProviders: pick([PROVIDER_IDS.mistral, PROVIDER_IDS.groq, PROVIDER_IDS.openrouter, PROVIDER_IDS.gemini]),
     sttProviders,
@@ -152,6 +173,20 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
       as(profileId);
       await d.vault.remove(keyId);
     },
+    switches,
+    setSwitch: (profileId, which, on) => d.core.putSetting({ profileId, key: which === 'onDevice' ? AI_ON_DEVICE_SETTINGS_KEY : AI_CLOUD_SETTINGS_KEY, value: on, updatedAt: now() }),
+    onDeviceStatus: async () => (d.onDevice ? d.onDevice.model.status() : 'unavailable'),
+    async downloadOnDevice(onProgress) {
+      if (!d.onDevice) throw new Error('unavailable');
+      await d.onDevice.model.download(onProgress);
+    },
+    async saveGuidedKey(profileId, key) {
+      const cfg = cfgOf(FREE_KEY_GUIDE.providerId);
+      if (!cfg) throw new Error('unknown-provider');
+      await api.setKey(profileId, cfg.keyId, key);
+      await api.grantConsent(profileId, cfg.meta.id);
+      await api.setSwitch(profileId, 'cloud', true);
+    },
     configs,
     async configsOrSuggested(profileId) {
       const rows = await configs(profileId);
@@ -165,17 +200,36 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
       return next;
     },
     async resolveLlm(profileId, task = 'default') {
+      const sw = await switches(profileId);
       const row = configFor(await configs(profileId), 'llm', task);
-      const available: LLM[] = [];
-      for (const id of row?.enabled ? row.chain : []) {
+      const cloud: LLM[] = [];
+      for (const id of sw.cloud && row?.enabled ? row.chain : []) {
         const cfg = cfgOf(id);
         if (!cfg || !(await keyed(profileId, cfg))) continue;
         const model = row?.modelOverrides?.[id] || cfg.defaultModel;
         if (!model) continue; // OpenRouter needs a chosen model
         const llm = d.makeLlm(cfg, model);
-        if (llm) available.push(llm);
+        if (llm) cloud.push(llm);
       }
-      return gate(profileId, row, available);
+      // ADR-0066: the on-device model joins when switched on and ready; it needs no key and no consent
+      const state = sw.onDevice && d.onDevice ? await d.onDevice.model.status() : 'unavailable';
+      const local = state === 'available' && d.onDevice ? [await d.onDevice.llm()] : [];
+      let ordered = orderForTask(task, local, cloud);
+      // cloud-only tasks (Library articles, owner 9 Dec 2026) never ask for the on-device download
+      if (ordered.length === 0) return !AI_CLOUD_ONLY_TASKS.includes(task) && (state === 'downloadable' || state === 'downloading') ? { kind: 'download-needed' } : { kind: 'none' };
+      // a task that starts on the device never interrupts: cloud fallbacks still needing consent or an unlock are skipped
+      if (ordered[0]?.meta.privacy === 'local') {
+        const c = await consent(profileId);
+        as(profileId);
+        const isLocked = await locked(cloud);
+        ordered = ordered.filter((p) => p.meta.privacy === 'local' || (!!c[p.meta.id] && !isLocked));
+      }
+      const r = gateChain(ordered, await consent(profileId));
+      if (r.kind === 'ready') {
+        as(profileId);
+        if (await locked(r.chain)) return { kind: 'locked', chain: r.chain };
+      }
+      return r;
     },
     async resolveStt(profileId, lang) {
       const { row, available } = await usableStt(profileId, lang);
@@ -204,4 +258,5 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
     runReport: (session, chain) => session.finish(chain, { throttle: d.throttle }),
     runNativeSay: (session, chain, line) => session.nativeSay(chain, line, { throttle: d.throttle }),
   };
+  return api;
 }

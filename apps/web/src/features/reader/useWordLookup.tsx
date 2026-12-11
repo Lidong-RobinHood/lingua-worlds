@@ -8,6 +8,7 @@ import { aidShown, foldOf, lookupAt, readerSegmentsOf, resolveAidMode, romaniseL
 import type { GlossaryIndex, Lexicon, PreToken, ReaderText, ReadingAnnotation, Romaniser, WordDetailProvider, WordSegment, WordSheet } from '@lw/core';
 import { useProfile } from '../../state/profile';
 import { useServices, type PackEntry } from '../../state/services';
+import { placeLevelOf } from '../journey/usePlaceLevel';
 
 /** The sentence a word was tapped in (what the sheet may play, translate and keep with a capture). */
 export interface TapSource {
@@ -75,7 +76,24 @@ export function useWordLookup(entry: PackEntry | undefined, eager = false): Word
   const [romaniser, setRomaniser] = useState<{ r: Romaniser; gx?: GlossaryIndex } | undefined>();
   const stored = langs.find((l) => l.lang === pack?.manifest.lang)?.furigana;
   const [picked, setPicked] = useState<string | undefined>();
-  const mode = resolveAidMode(pack?.readingAids, picked ?? stored);
+  // ADR-0073: a pack with a level-dependent default needs the learner's level (only while nothing was picked)
+  const chosen = picked ?? stored;
+  const needLevel = !!pack?.readingAids?.levelDefault && !(chosen !== undefined && pack.readingAids.modes.includes(chosen));
+  const [level, setLevel] = useState<{ lang: string; level?: number } | undefined>();
+  useEffect(() => {
+    if (!needLevel || !pack || !profile) return;
+    let live = true;
+    const lang = pack.manifest.lang;
+    placeLevelOf(s, profile.id, lang).then(
+      (l) => live && setLevel({ lang, ...(l !== undefined ? { level: l } : {}) }),
+      () => live && setLevel({ lang }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [s, needLevel, pack, profile]);
+  const myLevel = level?.lang === pack?.manifest.lang ? level?.level : undefined;
+  const mode = resolveAidMode(pack?.readingAids, picked ?? stored, myLevel);
 
   useEffect(() => {
     if (!pack) return;

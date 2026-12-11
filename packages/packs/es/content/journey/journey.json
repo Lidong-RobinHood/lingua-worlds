@@ -1,39 +1,11 @@
 {
  "version": 1,
  "rail": {
-  "line": {
-   "text": "Línea de alta velocidad Madrid – Valencia",
-   "gloss": {
-    "en": "Madrid – Valencia high-speed line",
-    "de": "Schnellfahrstrecke Madrid – Valencia",
-    "zh": "马德里—瓦伦西亚高速铁路"
-   }
-  },
-  "service": {
-   "text": "tren de alta velocidad",
-   "gloss": {
-    "en": "high-speed train",
-    "de": "Hochgeschwindigkeitszug",
-    "zh": "高速列车"
-   }
-  },
+  "line": {"text": "Línea de alta velocidad Madrid – Valencia", "gloss": {"en": "Madrid – Valencia high-speed line", "de": "Schnellfahrstrecke Madrid – Valencia", "zh": "马德里—瓦伦西亚高速铁路"}},
+  "service": {"text": "tren de alta velocidad", "gloss": {"en": "high-speed train", "de": "Hochgeschwindigkeitszug", "zh": "高速列车"}},
   "origin": {
-   "city": {
-    "text": "Madrid",
-    "gloss": {
-     "en": "Madrid",
-     "de": "Madrid",
-     "zh": "马德里"
-    }
-   },
-   "station": {
-    "text": "Madrid Puerta de Atocha",
-    "gloss": {
-     "en": "Madrid Puerta de Atocha",
-     "de": "Madrid Puerta de Atocha",
-     "zh": "马德里阿托查站"
-    }
-   }
+   "city": {"text": "Madrid", "gloss": {"en": "Madrid", "de": "Madrid", "zh": "马德里"}},
+   "station": {"text": "Madrid Puerta de Atocha", "gloss": {"en": "Madrid Puerta de Atocha", "de": "Madrid Puerta de Atocha", "zh": "马德里阿托查站"}}
   }
  },
  "palettes": {
@@ -148,16 +120,14 @@
    "skyLow": "#5a4a7a"
   }
  },
+ "reading": {
+  "font": "system-ui, -apple-system, Segoe UI, Hiragino Sans, Noto Sans, sans-serif",
+  "lineHeight": 1.6,
+  "size": "1.15rem"
+ },
  "guide": {
   "id": "es.guide.carmen",
-  "name": {
-   "text": "Carmen",
-   "gloss": {
-    "en": "Carmen",
-    "de": "Carmen",
-    "zh": "卡门"
-   }
-  },
+  "name": {"text": "Carmen", "gloss": {"en": "Carmen", "de": "Carmen", "zh": "卡门"}},
   "role": {
    "en": "your host in Valencia — she shops at the market every morning",
    "de": "deine Gastgeberin in Valencia – sie kauft jeden Morgen auf dem Markt ein",
@@ -171,54 +141,26 @@
    "detail": "#fbf4e6"
   },
   "greetings": [
-   {
-    "id": "es.greet.mercado",
-    "placeId": "es.place.valencia-mercado",
-    "text": "¡Hola! Hoy vamos al Mercado Central. Escucha a la gente y habla un poco.",
-    "gloss": {
-     "en": "Hi! Today we’re going to the Central Market. Listen to the people and speak a little.",
-     "de": "Hallo! Heute gehen wir zum Zentralmarkt. Hör den Leuten zu und sprich ein bisschen.",
-     "zh": "你好！今天我们去中央市场。听听大家说话，也开口说一点。"
-    }
-   },
-   {
-    "id": "es.greet.go",
-    "text": "¿Vamos? Sin prisa.",
-    "gloss": {
-     "en": "Shall we go? No hurry.",
-     "de": "Gehen wir? Ganz ohne Eile.",
-     "zh": "我们走吧？不着急。"
-    }
-   }
+   {"id": "es.greet.mercado", "placeId": "es.place.valencia-mercado", "text": "¡Hola! Hoy vamos al Mercado Central. Escucha a la gente y habla un poco.", "gloss": {"en": "Hi! Today we’re going to the Central Market. Listen to the people and speak a little.", "de": "Hallo! Heute gehen wir zum Zentralmarkt. Hör den Leuten zu und sprich ein bisschen.", "zh": "你好！今天我们去中央市场。听听大家说话，也开口说一点。"}},
+   {"id": "es.greet.tarragona", "placeId": "es.place.tarragona-anfiteatro", "text": "¡Hola! Estamos en Tarragona. Mira: el mar y las piedras romanas.", "gloss": {"en": "Hi! We’re in Tarragona. Look: the sea and the Roman stones.", "de": "Hallo! Wir sind in Tarragona. Schau: das Meer und die römischen Steine.", "zh": "你好！我们到塔拉戈纳了。看：大海和古罗马的石头。"}},
+   {"id": "es.greet.barcelona", "placeId": "es.place.barcelona-port-vell", "text": "¡Bon dia! Hoy paseamos por el puerto viejo de Barcelona. ¿Has visto el mar?", "gloss": {"en": "Bon dia! Today we’re walking around Barcelona’s old harbour. Have you seen the sea?", "de": "Bon dia! Heute spazieren wir durch den alten Hafen von Barcelona. Hast du das Meer gesehen?", "zh": "Bon dia！今天我们在巴塞罗那的老港散步。你看到大海了吗？"}},
+   {"id": "es.greet.zaragoza", "placeId": "es.place.zaragoza-pilar", "text": "¡Buenas! ¿Notas el viento? Es el cierzo. Vamos a la plaza del Pilar.", "gloss": {"en": "Hello! Can you feel the wind? It’s the cierzo. Let’s go to the Plaza del Pilar.", "de": "Hallo! Spürst du den Wind? Das ist der Cierzo. Gehen wir zur Plaza del Pilar.", "zh": "你好！感觉到风了吗？那是西北风。我们去皮拉尔广场吧。"}},
+   {"id": "es.greet.cordoba", "placeId": "es.place.cordoba-juderia", "text": "¡Buenas tardes! Te doy la bienvenida a Córdoba. Que no te pille el calor: busquemos la sombra de la judería.", "gloss": {"en": "Good afternoon! Welcome to Córdoba. Don’t let the heat catch you: let’s find the shade of the Jewish quarter.", "de": "Guten Tag! Willkommen in Córdoba. Lass dich nicht von der Hitze erwischen: Suchen wir den Schatten im jüdischen Viertel.", "zh": "下午好！欢迎来到科尔多瓦。别被太阳晒着：我们去犹太区找片阴凉吧。"}},
+   {"id": "es.greet.sevilla", "placeId": "es.place.sevilla-triana", "text": "Buenas tardes y bienvenido a Sevilla. Crucemos a Triana, que a esta hora el río es una maravilla.", "gloss": {"en": "Good afternoon and welcome to Seville. Let’s cross to Triana: at this hour the river is a marvel.", "de": "Guten Tag und willkommen in Sevilla. Gehen wir hinüber nach Triana, um diese Zeit ist der Fluss ein Traum.", "zh": "下午好，欢迎来到塞维利亚。我们过河去特里亚纳吧，这个时候的河景美极了。"}},
+   {"id": "es.greet.cancun", "placeId": "es.place.cancun-playa", "text": "¡Hola! Bienvenido a Cancún. Aquí el mar es turquesa. ¿Vamos a la playa?", "gloss": {"en": "Hi! Welcome to Cancún. The sea here is turquoise. Shall we go to the beach?", "de": "Hallo! Willkommen in Cancún. Hier ist das Meer türkis. Gehen wir zum Strand?", "zh": "你好！欢迎来到坎昆。这里的海是碧绿色的。我们去海滩吧？"}},
+   {"id": "es.greet.valladolid", "placeId": "es.place.valladolid-zaci", "text": "¡Buenos días! Estamos en Valladolid, en Yucatán. ¿Vamos al cenote del centro?", "gloss": {"en": "Good morning! We’re in Valladolid, in Yucatán. Shall we go to the cenote in the centre?", "de": "Guten Morgen! Wir sind in Valladolid in Yucatán. Gehen wir zum Cenote im Zentrum?", "zh": "早上好！我们在尤卡坦的巴利亚多利德。去市中心的天然井看看吧？"}},
+   {"id": "es.greet.chichen-itza", "placeId": "es.place.chichen-itza-kukulkan", "text": "¡Buen día! Llegamos temprano a Chichén Itzá, antes del calor. ¿Ves la pirámide?", "gloss": {"en": "Good morning! We got to Chichén Itzá early, before the heat. Can you see the pyramid?", "de": "Guten Morgen! Wir sind früh in Chichén Itzá, noch vor der Hitze. Siehst du die Pyramide?", "zh": "早上好！我们趁天还没热早早到了奇琴伊察。看到金字塔了吗？"}},
+   {"id": "es.greet.izamal", "placeId": "es.place.izamal-convento", "text": "¡Bienvenido a Izamal, la ciudad amarilla! ¿Te late dar una vuelta por el convento?", "gloss": {"en": "Welcome to Izamal, the yellow city! Fancy a stroll around the convent?", "de": "Willkommen in Izamal, der gelben Stadt! Hast du Lust auf einen Rundgang durchs Kloster?", "zh": "欢迎来到黄色之城伊萨马尔！想不想去修道院转一转？"}},
+   {"id": "es.greet.merida", "placeId": "es.place.merida-plaza-grande", "text": "¡Hola! Bienvenido a Mérida. Ahorita vamos a la Plaza Grande, que hoy hay trova.", "gloss": {"en": "Hi! Welcome to Mérida. We’re heading to the Plaza Grande in a moment: there’s trova music today.", "de": "Hallo! Willkommen in Mérida. Gleich gehen wir zur Plaza Grande, heute gibt es Trova-Musik.", "zh": "你好！欢迎来到梅里达。我们一会儿去大广场，今天有民谣演出。"}},
+   {"id": "es.greet.go", "text": "¿Vamos? Sin prisa.", "gloss": {"en": "Shall we go? No hurry.", "de": "Gehen wir? Ganz ohne Eile.", "zh": "我们走吧？不着急。"}}
   ]
  },
  "places": [
   {
    "id": "es.place.valencia-mercado",
-   "city": {
-    "text": "Valencia",
-    "gloss": {
-     "en": "Valencia",
-     "de": "Valencia",
-     "zh": "瓦伦西亚"
-    }
-   },
-   "name": {
-    "text": "el Mercado Central",
-    "gloss": {
-     "en": "the Central Market",
-     "de": "der Zentralmarkt",
-     "zh": "中央市场"
-    }
-   },
-   "station": {
-    "text": "Valencia Joaquín Sorolla",
-    "gloss": {
-     "en": "Valencia Joaquín Sorolla",
-     "de": "Valencia Joaquín Sorolla",
-     "zh": "瓦伦西亚华金·索罗亚站"
-    }
-   },
+   "city": {"text": "Valencia", "gloss": {"en": "Valencia", "de": "Valencia", "zh": "瓦伦西亚"}},
+   "name": {"text": "el Mercado Central", "gloss": {"en": "the Central Market", "de": "der Zentralmarkt", "zh": "中央市场"}},
+   "station": {"text": "Valencia Joaquín Sorolla", "gloss": {"en": "Valencia Joaquín Sorolla", "de": "Valencia Joaquín Sorolla", "zh": "瓦伦西亚华金·索罗亚站"}},
    "themeIds": [
     "es.theme.mercado",
     "es.theme.panaderia"
@@ -235,53 +177,575 @@
      "gggggggg"
     ],
     "parts": [
-     { "kind": "house", "x": 0.3, "y": 1, "w": 3.1, "d": 2.6, "h": 26, "roof": "gable", "rh": 13, "cols": 4, "door": true },
-     { "kind": "shop", "x": 3.8, "y": 1.7, "w": 1.7, "d": 1.9, "h": 26, "roof": "flat", "wall": "wall2", "front": "awning" },
-     { "kind": "station", "x": 5.9, "y": 1.2, "w": 1.9, "d": 2.1, "h": 24, "clock": true },
-     { "kind": "stall", "x": 0.8, "y": 5.4, "goods": true },
-     { "kind": "stall", "x": 2.9, "y": 5.5, "goods": true },
-     { "kind": "tree", "x": 5.6, "y": 6.5, "tone": "leaf2" },
-     { "kind": "tree", "x": 7.1, "y": 6.3, "tone": "leaf2" },
-     { "kind": "tree", "x": 4.5, "y": 7.1 },
-     { "kind": "lantern", "x": 6.4, "y": 5.2 },
-     { "kind": "sign", "x": 4.9, "y": 5.9 },
-     { "kind": "person", "x": 4.6, "y": 4.6, "role": "guide", "scale": 1.25 },
-     { "kind": "person", "x": 1.6, "y": 4.4, "role": "other" },
-     { "kind": "person", "x": 6.9, "y": 4.6, "role": "other" }
+     {"kind": "house", "x": 0.3, "y": 1, "w": 3.1, "d": 2.6, "h": 26, "roof": "gable", "rh": 13, "cols": 4, "door": true},
+     {"kind": "shop", "x": 3.8, "y": 1.7, "w": 1.7, "d": 1.9, "h": 26, "roof": "flat", "wall": "wall2", "front": "awning"},
+     {"kind": "station", "x": 5.9, "y": 1.2, "w": 1.9, "d": 2.1, "h": 24, "clock": true},
+     {"kind": "stall", "x": 0.8, "y": 5.4, "goods": true},
+     {"kind": "stall", "x": 2.9, "y": 5.5, "goods": true},
+     {"kind": "tree", "x": 5.6, "y": 6.5, "tone": "leaf2"},
+     {"kind": "tree", "x": 7.1, "y": 6.3, "tone": "leaf2"},
+     {"kind": "tree", "x": 4.5, "y": 7.1},
+     {"kind": "lantern", "x": 6.4, "y": 5.2},
+     {"kind": "sign", "x": 4.9, "y": 5.9},
+     {"kind": "person", "x": 4.6, "y": 4.6, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 1.6, "y": 4.4, "role": "other"},
+     {"kind": "person", "x": 6.9, "y": 4.6, "role": "other"}
     ],
-    "far": { "kind": "coast", "profile": [ 0.3, 0.35, 0.5, 0.45, 0.3, 0.2, 0.15, 0.1, 0.1, 0.1 ] }
+    "far": {
+     "kind": "coast",
+     "profile": [ 0.3, 0.35, 0.5, 0.45, 0.3, 0.2, 0.15, 0.1, 0.1, 0.1 ]
+    }
    },
    "review": "unreviewed",
    "factCheck": "checked",
+   "opensAt": 0,
    "realLife": {
     "tips": [
-     {
-      "text": "El Mercado Central abre de lunes a sábado, de 7:30 a 15:00; los domingos y festivos está cerrado.",
-      "gloss": {
-       "en": "The Central Market opens Monday to Saturday, 7:30 to 15:00; it is closed on Sundays and public holidays.",
-       "de": "Der Zentralmarkt hat montags bis samstags von 7:30 bis 15:00 Uhr geöffnet; sonntags und an Feiertagen ist er geschlossen.",
-       "zh": "中央市场周一至周六7:30至15:00开放；周日和节假日关闭。"
-      }
-     },
-     {
-      "text": "La entrada es gratis: solo pagas lo que compras.",
-      "gloss": {
-       "en": "Entry is free: you only pay for what you buy.",
-       "de": "Der Eintritt ist frei: Du zahlst nur, was du kaufst.",
-       "zh": "免费入场：你只需为买的东西付钱。"
-      }
-     },
-     {
-      "text": "Si puedes, ve por la mañana, cuando los puestos están más llenos.",
-      "gloss": {
-       "en": "If you can, go in the morning, when the stalls are fullest.",
-       "de": "Wenn du kannst, geh vormittags hin, dann sind die Stände am vollsten.",
-       "zh": "如果可以，上午去吧，那时摊位最满。"
-      }
-     }
+     {"text": "El Mercado Central abre de lunes a sábado, de 7:30 a 15:00; los domingos y festivos está cerrado.", "gloss": {"en": "The Central Market opens Monday to Saturday, 7:30 to 15:00; it is closed on Sundays and public holidays.", "de": "Der Zentralmarkt hat montags bis samstags von 7:30 bis 15:00 Uhr geöffnet; sonntags und an Feiertagen ist er geschlossen.", "zh": "中央市场周一至周六7:30至15:00开放；周日和节假日关闭。"}},
+     {"text": "La entrada es gratis: solo pagas lo que compras.", "gloss": {"en": "Entry is free: you only pay for what you buy.", "de": "Der Eintritt ist frei: Du zahlst nur, was du kaufst.", "zh": "免费入场：你只需为买的东西付钱。"}},
+     {"text": "Si puedes, ve por la mañana, cuando los puestos están más llenos.", "gloss": {"en": "If you can, go in the morning, when the stalls are fullest.", "de": "Wenn du kannst, geh vormittags hin, dann sind die Stände am vollsten.", "zh": "如果可以，上午去吧，那时摊位最满。"}}
     ],
     "checked": "2026-12-07"
    }
+  },
+  {
+   "id": "es.place.tarragona-anfiteatro",
+   "city": {"text": "Tarragona", "gloss": {"en": "Tarragona", "de": "Tarragona", "zh": "塔拉戈纳"}},
+   "name": {"text": "el anfiteatro romano", "gloss": {"en": "the Roman amphitheatre", "de": "das römische Amphitheater", "zh": "古罗马圆形剧场"}},
+   "station": {"text": "Camp de Tarragona", "gloss": {"en": "Camp de Tarragona", "de": "Camp de Tarragona", "zh": "坎普德塔拉戈纳站"}},
+   "themeIds": [
+    "es.theme.tarragona-romanos"
+   ],
+   "scene": {
+    "ground": [
+     "wwwwwwww",
+     "wwwwwwww",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "gggggggg",
+     "tttttttt"
+    ],
+    "parts": [
+     {"kind": "house", "x": 0.4, "y": 2.1, "w": 2.8, "d": 1.6, "h": 12, "roof": "flat", "wall": "stone", "rows": 1, "cols": 5},
+     {"kind": "gate", "x": 3.7, "y": 2.6, "span": 1.6},
+     {"kind": "house", "x": 5.6, "y": 2.0, "w": 2.0, "d": 1.8, "h": 22, "roof": "gable", "cols": 3, "door": true},
+     {"kind": "tree", "x": 3.5, "y": 3.7},
+     {"kind": "tree", "x": 7.3, "y": 3.9, "tone": "leaf2"},
+     {"kind": "person", "x": 3.9, "y": 4.6, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 1.2, "y": 4.8, "role": "other"},
+     {"kind": "person", "x": 1.7, "y": 4.4, "role": "other"},
+     {"kind": "person", "x": 2.3, "y": 4.9, "role": "other"},
+     {"kind": "stall", "x": 5.3, "y": 5.3, "goods": true},
+     {"kind": "sign", "x": 6.7, "y": 5.0},
+     {"kind": "lantern", "x": 0.6, "y": 5.6},
+     {"kind": "tree", "x": 4.6, "y": 6.4, "tone": "leaf2"},
+     {"kind": "train", "x": 0.5, "y": 7.1, "cars": 3, "axis": "x"}
+    ],
+    "far": {
+     "kind": "coast",
+     "profile": [ 0.15, 0.2, 0.3, 0.25, 0.2, 0.15, 0.1, 0.1, 0.1, 0.1 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 13,
+   "realLife": {
+    "tips": [
+     {"text": "La estación Camp de Tarragona está fuera de la ciudad. Hay autobús al centro.", "gloss": {"en": "Camp de Tarragona station is outside the city. There is a bus to the centre.", "de": "Der Bahnhof Camp de Tarragona liegt außerhalb der Stadt. Es gibt einen Bus ins Zentrum.", "zh": "坎普德塔拉戈纳站在城外。有公交车去市中心。"}},
+     {"text": "El anfiteatro romano está al lado del mar.", "gloss": {"en": "The Roman amphitheatre is right next to the sea.", "de": "Das römische Amphitheater liegt direkt am Meer.", "zh": "古罗马圆形剧场就在海边。"}},
+     {"text": "Aquí la gente habla catalán y español. «Bon dia» es «buenos días».", "gloss": {"en": "Here people speak Catalan and Spanish. “Bon dia” means “good morning”.", "de": "Hier sprechen die Leute Katalanisch und Spanisch. „Bon dia“ heißt „Guten Morgen“.", "zh": "这里的人说加泰罗尼亚语和西班牙语。“Bon dia”就是“早上好”。"}}
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "es.place.barcelona-port-vell",
+   "city": {"text": "Barcelona", "gloss": {"en": "Barcelona", "de": "Barcelona", "zh": "巴塞罗那"}},
+   "name": {"text": "el Port Vell, el puerto viejo", "gloss": {"en": "Port Vell, the old harbour", "de": "Port Vell, der alte Hafen", "zh": "老港（Port Vell）"}},
+   "station": {"text": "Barcelona Sants", "gloss": {"en": "Barcelona Sants", "de": "Barcelona Sants", "zh": "巴塞罗那桑茨站"}},
+   "themeIds": [
+    "es.theme.barcelona-sant-jordi"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "rrrrrrrr",
+     "wwwwwwww",
+     "wwwwwwww"
+    ],
+    "parts": [
+     {"kind": "house", "x": 0.3, "y": 0.3, "w": 2.0, "d": 1.8, "h": 34, "roof": "mansard", "rows": 4, "cols": 3},
+     {"kind": "house", "x": 2.6, "y": 0.4, "w": 1.8, "d": 1.7, "h": 30, "roof": "gable", "wall": "wall2", "cols": 3, "door": true},
+     {"kind": "house", "x": 4.7, "y": 0.3, "w": 0.9, "d": 0.9, "h": 60, "roof": "gable", "wall": "stone", "top": 18},
+     {"kind": "house", "x": 5.0, "y": 1.2, "w": 0.8, "d": 0.8, "h": 52, "roof": "gable", "wall": "stone", "top": 16},
+     {"kind": "shop", "x": 6.2, "y": 0.6, "w": 1.6, "d": 1.6, "h": 22, "roof": "flat", "front": "awning"},
+     {"kind": "tree", "x": 1.0, "y": 2.6, "shape": "tall"},
+     {"kind": "tree", "x": 5.6, "y": 2.7, "shape": "tall", "tone": "leaf2"},
+     {"kind": "lantern", "x": 3.2, "y": 3.0},
+     {"kind": "table", "x": 6.6, "y": 3.2},
+     {"kind": "table", "x": 7.3, "y": 3.7},
+     {"kind": "stall", "x": 0.8, "y": 4.1, "goods": true},
+     {"kind": "sign", "x": 4.6, "y": 4.3},
+     {"kind": "person", "x": 3.8, "y": 3.6, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 1.9, "y": 4.0, "role": "other"},
+     {"kind": "person", "x": 6.9, "y": 4.3, "role": "other"}
+    ],
+    "far": {
+     "kind": "skyline",
+     "profile": [ 0.3, 0.45, 0.4, 0.6, 0.35, 0.5, 0.7, 0.4, 0.3, 0.55, 0.35, 0.25 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 25,
+   "realLife": {
+    "tips": [
+     {"text": "De Sants al puerto viejo puedes ir en metro; es fácil y rápido.", "gloss": {"en": "From Sants to the old harbour you can take the metro; it’s easy and quick.", "de": "Von Sants zum alten Hafen kannst du mit der Metro fahren; das ist einfach und schnell.", "zh": "从桑茨站到老港可以坐地铁，方便又快。"}},
+     {"text": "En Barcelona se hablan catalán y español; un «gràcies» siempre gusta.", "gloss": {"en": "In Barcelona people speak Catalan and Spanish; a “gràcies” (thank you) always goes down well.", "de": "In Barcelona spricht man Katalanisch und Spanisch; ein „gràcies“ (danke) kommt immer gut an.", "zh": "巴塞罗那人说加泰罗尼亚语和西班牙语；说一声“gràcies”（谢谢）总会让人高兴。"}},
+     {"text": "Por la Rambla pasa mucha gente: lleva tus cosas cerca de ti.", "gloss": {"en": "Lots of people walk along the Rambla: keep your things close to you.", "de": "Auf der Rambla sind viele Leute unterwegs: Behalte deine Sachen nah bei dir.", "zh": "兰布拉大道上人很多：把随身物品放在身边。"}}
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "es.place.zaragoza-pilar",
+   "city": {"text": "Zaragoza", "gloss": {"en": "Zaragoza", "de": "Saragossa", "zh": "萨拉戈萨"}},
+   "name": {"text": "la plaza del Pilar, junto al Ebro", "gloss": {"en": "the Plaza del Pilar, by the Ebro", "de": "die Plaza del Pilar am Ebro", "zh": "埃布罗河畔的皮拉尔广场"}},
+   "station": {"text": "Zaragoza Delicias", "gloss": {"en": "Zaragoza Delicias", "de": "Zaragoza Delicias", "zh": "萨拉戈萨德利西亚斯站"}},
+   "themeIds": [
+    "es.theme.zaragoza-cierzo"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "gggggggg",
+     "wwwwwwww",
+     "wwwwwwww",
+     "gggggggg"
+    ],
+    "parts": [
+     {"kind": "house", "x": 1.2, "y": 0.4, "w": 4.2, "d": 2.2, "h": 28, "roof": "flat", "wall": "wall2", "cols": 5, "door": true},
+     {"kind": "house", "x": 0.3, "y": 0.3, "w": 0.8, "d": 0.8, "h": 56, "roof": "gable", "top": 12},
+     {"kind": "house", "x": 5.6, "y": 0.3, "w": 0.8, "d": 0.8, "h": 56, "roof": "gable", "top": 12},
+     {"kind": "house", "x": 0.3, "y": 1.9, "w": 0.8, "d": 0.8, "h": 50, "roof": "gable", "top": 10},
+     {"kind": "house", "x": 5.6, "y": 1.9, "w": 0.8, "d": 0.8, "h": 50, "roof": "gable", "top": 10},
+     {"kind": "tree", "x": 7.0, "y": 1.0},
+     {"kind": "tree", "x": 7.2, "y": 4.1, "tone": "leaf2"},
+     {"kind": "lantern", "x": 2.0, "y": 3.3},
+     {"kind": "lantern", "x": 4.7, "y": 3.3},
+     {"kind": "sign", "x": 6.4, "y": 3.4},
+     {"kind": "person", "x": 3.2, "y": 3.4, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 1.4, "y": 3.6, "role": "other"},
+     {"kind": "person", "x": 5.5, "y": 3.2, "role": "other"},
+     {"kind": "bridge", "x": 3.0, "y": 4.7, "len": 3.4, "axis": "y"},
+     {"kind": "tree", "x": 0.8, "y": 7.3}
+    ],
+    "far": {
+     "kind": "hills",
+     "profile": [ 0.2, 0.25, 0.3, 0.28, 0.22, 0.2, 0.25, 0.3, 0.26, 0.2 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 45,
+   "realLife": {
+    "tips": [
+     {"text": "La estación Delicias queda algo lejos del casco antiguo; para llegar al Pilar, coge un autobús o un taxi.", "gloss": {"en": "Delicias station is a bit far from the old quarter; to get to the Pilar, take a bus or a taxi.", "de": "Der Bahnhof Delicias liegt etwas weit von der Altstadt; zum Pilar nimmst du am besten einen Bus oder ein Taxi.", "zh": "德利西亚斯站离老城有点远；去皮拉尔广场可以坐公交车或出租车。"}},
+     {"text": "Si sopla el cierzo, llévate una chaqueta aunque haga sol.", "gloss": {"en": "If the cierzo wind is blowing, take a jacket even if it’s sunny.", "de": "Wenn der Cierzo weht, nimm eine Jacke mit, auch wenn die Sonne scheint.", "zh": "如果刮起西北风（cierzo），即使出太阳也要带件外套。"}},
+     {"text": "La basílica es un templo: dentro se habla en voz baja y se viste con respeto.", "gloss": {"en": "The basilica is a place of worship: inside, people speak quietly and dress respectfully.", "de": "Die Basilika ist ein Gotteshaus: Drinnen spricht man leise und ist respektvoll gekleidet.", "zh": "大教堂是宗教场所：在里面要小声说话，穿着得体。"}}
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "es.place.cordoba-juderia",
+   "city": {"text": "Córdoba", "gloss": {"en": "Córdoba", "de": "Córdoba", "zh": "科尔多瓦"}},
+   "name": {"text": "la judería, junto a la Mezquita-Catedral", "gloss": {"en": "the old Jewish quarter, by the Mosque-Cathedral", "de": "das alte jüdische Viertel bei der Moschee-Kathedrale", "zh": "清真寺—大教堂旁的犹太区"}},
+   "station": {"text": "Córdoba Central", "gloss": {"en": "Córdoba Central", "de": "Córdoba Central", "zh": "科尔多瓦中央站"}},
+   "themeIds": [
+    "es.theme.cordoba-patios"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "rrrrrrrr",
+     "gggggggg",
+     "wwwwwwww",
+     "wwwwwwww"
+    ],
+    "parts": [
+     {"kind": "house", "x": 0.4, "y": 0.3, "w": 4.2, "d": 2.2, "h": 16, "roof": "flat", "wall": "stone", "rows": 1, "cols": 5},
+     {"kind": "house", "x": 4.8, "y": 0.4, "w": 0.9, "d": 0.9, "h": 50, "roof": "gable", "wall": "stone", "top": 10},
+     {"kind": "house", "x": 6.0, "y": 0.5, "w": 1.8, "d": 1.6, "h": 20, "roof": "gable", "cols": 2, "door": true},
+     {"kind": "gate", "x": 2.0, "y": 2.6, "span": 1.4},
+     {"kind": "tree", "x": 6.4, "y": 2.6},
+     {"kind": "tree", "x": 7.3, "y": 2.9, "tone": "leaf2"},
+     {"kind": "tree", "x": 0.6, "y": 2.8},
+     {"kind": "lantern", "x": 3.8, "y": 3.0},
+     {"kind": "sign", "x": 5.4, "y": 3.0},
+     {"kind": "person", "x": 4.6, "y": 3.3, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 1.4, "y": 3.4, "role": "other"},
+     {"kind": "person", "x": 6.8, "y": 3.7, "role": "other"},
+     {"kind": "bridge", "x": 3.6, "y": 5.3, "len": 3.0, "axis": "y"}
+    ],
+    "far": {
+     "kind": "hills",
+     "profile": [ 0.35, 0.45, 0.5, 0.42, 0.38, 0.3, 0.28, 0.3, 0.35, 0.3 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 63,
+   "realLife": {
+    "tips": [
+     {"text": "Hay pocos trenes directos desde Zaragoza; lo normal es hacer transbordo en Madrid.", "gloss": {"en": "There are few direct trains from Zaragoza; usually you change in Madrid.", "de": "Ab Saragossa gibt es nur wenige Direktzüge; meist steigt man in Madrid um.", "zh": "从萨拉戈萨出发的直达车很少，通常要在马德里换乘。"}},
+     {"text": "Durante la Fiesta de los Patios, en mayo, se puede entrar en muchas casas: recuerda que son hogares.", "gloss": {"en": "During the Patio Festival in May you can enter many houses: remember they are people’s homes.", "de": "Beim Patio-Fest im Mai kann man viele Häuser betreten: Denk daran, dass dort Menschen wohnen.", "zh": "五月的庭院节期间可以进入许多人家参观：别忘了那是别人的家。"}},
+     {"text": "En verano el calor aprieta; conviene pasear temprano o al caer la tarde.", "gloss": {"en": "In summer the heat is fierce; it’s best to walk early or as evening falls.", "de": "Im Sommer ist die Hitze heftig; am besten spaziert man früh oder am Abend.", "zh": "夏天非常炎热，最好清早或傍晚出门散步。"}},
+     {"text": "La Mezquita-Catedral sigue siendo un templo: se pide silencio y ropa adecuada.", "gloss": {"en": "The Mosque-Cathedral is still a place of worship: silence and suitable clothing are asked for.", "de": "Die Moschee-Kathedrale ist noch heute ein Gotteshaus: Man bittet um Ruhe und angemessene Kleidung.", "zh": "清真寺—大教堂至今仍是宗教场所：请保持安静、穿着得体。"}}
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "es.place.sevilla-triana",
+   "city": {"text": "Sevilla", "gloss": {"en": "Seville", "de": "Sevilla", "zh": "塞维利亚"}},
+   "name": {"text": "Triana, a orillas del Guadalquivir", "gloss": {"en": "Triana, on the banks of the Guadalquivir", "de": "Triana am Ufer des Guadalquivir", "zh": "瓜达尔基维尔河畔的特里亚纳"}},
+   "station": {"text": "Sevilla Santa Justa", "gloss": {"en": "Sevilla Santa Justa", "de": "Sevilla Santa Justa", "zh": "塞维利亚圣胡斯塔站"}},
+   "themeIds": [
+    "es.theme.sevilla-triana"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "wwwwwwww",
+     "wwwwwwww",
+     "pppppppp",
+     "pppppppp",
+     "gggggggg"
+    ],
+    "parts": [
+     {"kind": "house", "x": 2.2, "y": 0.3, "w": 3.2, "d": 1.5, "h": 24, "roof": "flat", "wall": "stone", "cols": 5},
+     {"kind": "house", "x": 5.8, "y": 0.3, "w": 1.0, "d": 1.0, "h": 64, "roof": "gable", "wall": "stone", "top": 14},
+     {"kind": "tree", "x": 0.9, "y": 1.2},
+     {"kind": "tree", "x": 7.4, "y": 1.6, "tone": "leaf2"},
+     {"kind": "bridge", "x": 3.0, "y": 2.8, "len": 2.4, "axis": "y"},
+     {"kind": "shop", "x": 0.3, "y": 5.1, "w": 1.8, "d": 1.4, "h": 20, "roof": "gable", "wall": "wall2", "front": "boards"},
+     {"kind": "house", "x": 5.6, "y": 5.0, "w": 2.2, "d": 1.6, "h": 22, "roof": "gable", "cols": 3, "door": true},
+     {"kind": "lantern", "x": 2.6, "y": 5.4},
+     {"kind": "table", "x": 4.4, "y": 5.6},
+     {"kind": "table", "x": 4.6, "y": 6.6},
+     {"kind": "person", "x": 3.6, "y": 6.0, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 1.4, "y": 6.8, "role": "other"},
+     {"kind": "person", "x": 6.6, "y": 7.0, "role": "other"},
+     {"kind": "sign", "x": 0.6, "y": 7.0},
+     {"kind": "tree", "x": 7.3, "y": 7.3}
+    ],
+    "far": {
+     "kind": "skyline",
+     "profile": [ 0.25, 0.3, 0.35, 0.3, 0.4, 0.85, 0.4, 0.3, 0.35, 0.25 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 81,
+   "realLife": {
+    "tips": [
+     {"text": "Santa Justa queda a un buen paseo del centro; con calor, mejor el autobús o un taxi.", "gloss": {"en": "Santa Justa is a fair walk from the centre; when it’s hot, take the bus or a taxi.", "de": "Santa Justa liegt ein gutes Stück vom Zentrum entfernt; bei Hitze lieber Bus oder Taxi.", "zh": "圣胡斯塔站离市中心有段路；天热的话最好坐公交车或出租车。"}},
+     {"text": "En Semana Santa y en la Feria la ciudad se llena: conviene reservar alojamiento con mucha antelación.", "gloss": {"en": "During Holy Week and the Fair the city fills up: book accommodation well in advance.", "de": "In der Karwoche und während der Feria ist die Stadt voll: Unterkunft frühzeitig buchen.", "zh": "圣周和四月节期间城里人满为患：最好提前很久预订住处。"}},
+     {"text": "Lo habitual es tapear de barra en barra, pidiendo poco en cada sitio.", "gloss": {"en": "The usual thing is to go from bar to bar for tapas, ordering a little at each place.", "de": "Üblich ist es, von Theke zu Theke zu ziehen und überall nur ein wenig zu bestellen.", "zh": "通常的做法是一家家酒吧换着吃小吃，每家点一点。"}}
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "es.place.cancun-playa", "variety": "es-419",
+   "city": {"text": "Cancún", "gloss": {"en": "Cancún", "de": "Cancún", "zh": "坎昆"}},
+   "name": {"text": "la playa del Caribe", "gloss": {"en": "the Caribbean beach", "de": "der Karibikstrand", "zh": "加勒比海滩"}},
+   "station": {"text": "Cancún Aeropuerto", "gloss": {"en": "Cancún Aeropuerto", "de": "Cancún Aeropuerto", "zh": "坎昆机场站"}},
+   "line": 0,
+   "themeIds": [
+    "es.theme.cancun-caribe"
+   ],
+   "scene": {
+    "ground": [
+     "wwwwwwww",
+     "wwwwwwww",
+     "pppppppp",
+     "pppppppp",
+     "gggggggg",
+     "rrrrrrrr",
+     "gggggggg",
+     "tttttttt"
+    ],
+    "parts": [
+     {"kind": "tree", "x": 0.8, "y": 2.5, "shape": "tall"},
+     {"kind": "tree", "x": 3.0, "y": 2.3, "shape": "tall", "tone": "leaf2"},
+     {"kind": "tree", "x": 6.6, "y": 2.6, "shape": "tall"},
+     {"kind": "table", "x": 1.8, "y": 3.0},
+     {"kind": "table", "x": 5.0, "y": 3.2},
+     {"kind": "person", "x": 3.8, "y": 3.4, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 2.3, "y": 3.6, "role": "other"},
+     {"kind": "person", "x": 5.8, "y": 3.5, "role": "other"},
+     {"kind": "house", "x": 0.3, "y": 4.1, "w": 2.2, "d": 1.6, "h": 36, "roof": "flat", "rows": 4, "cols": 3},
+     {"kind": "house", "x": 5.4, "y": 4.1, "w": 2.3, "d": 1.6, "h": 30, "roof": "flat", "wall": "wall2", "rows": 3, "cols": 4},
+     {"kind": "station", "x": 2.9, "y": 6.0, "w": 2.0, "d": 1.4, "h": 18, "clock": true},
+     {"kind": "sign", "x": 5.6, "y": 6.3},
+     {"kind": "train", "x": 0.3, "y": 7.1, "cars": 3, "axis": "x"}
+    ],
+    "far": {
+     "kind": "coast",
+     "profile": [ 0.1, 0.1, 0.12, 0.1, 0.1, 0.1, 0.12, 0.1, 0.1, 0.1 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 25,
+   "realLife": {
+    "tips": [
+     {"text": "La estación del Tren Maya está cerca del aeropuerto, lejos de la playa.", "gloss": {"en": "The Tren Maya station is near the airport, far from the beach.", "de": "Der Bahnhof des Tren Maya liegt beim Flughafen, weit vom Strand.", "zh": "玛雅列车的车站在机场附近，离海滩很远。"}},
+     {"text": "Hace mucho calor: tomen agua y usen protector solar.", "gloss": {"en": "It’s very hot: drink water and use sunscreen.", "de": "Es ist sehr heiß: Trinkt Wasser und benutzt Sonnencreme.", "zh": "天气很热：多喝水，涂防晒霜。"}},
+     {"text": "En México se dice «ustedes» a todos, amigos o no.", "gloss": {"en": "In Mexico you say “ustedes” (you all) to everyone, friends or not.", "de": "In Mexiko sagt man „ustedes“ (ihr/Sie) zu allen, ob Freunde oder nicht.", "zh": "在墨西哥，对谁都说“ustedes”（你们），不管是不是朋友。"}}
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "es.place.valladolid-zaci", "variety": "es-419",
+   "city": {"text": "Valladolid (Yucatán)", "gloss": {"en": "Valladolid (Yucatán)", "de": "Valladolid (Yucatán)", "zh": "巴利亚多利德（尤卡坦）"}},
+   "name": {"text": "el cenote Zací, en el centro", "gloss": {"en": "the Zací cenote, in the town centre", "de": "der Cenote Zací im Zentrum", "zh": "市中心的萨西天然井"}},
+   "station": {"text": "Valladolid", "gloss": {"en": "Valladolid", "de": "Valladolid", "zh": "巴利亚多利德站"}},
+   "line": 0,
+   "themeIds": [
+    "es.theme.valladolid-zaci"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "gggwwggg",
+     "ggwwwwgg",
+     "gggggggg"
+    ],
+    "parts": [
+     {"kind": "house", "x": 0.4, "y": 0.3, "w": 3.0, "d": 1.8, "h": 26, "roof": "gable", "wall": "stone", "door": true},
+     {"kind": "house", "x": 3.5, "y": 0.4, "w": 0.9, "d": 0.9, "h": 44, "roof": "gable", "wall": "stone", "top": 8},
+     {"kind": "house", "x": 4.8, "y": 0.5, "w": 1.5, "d": 1.5, "h": 18, "roof": "flat", "wall": "wall2", "cols": 2, "door": true},
+     {"kind": "house", "x": 6.4, "y": 0.5, "w": 1.4, "d": 1.5, "h": 18, "roof": "flat", "cols": 2},
+     {"kind": "tree", "x": 0.6, "y": 2.4},
+     {"kind": "tree", "x": 7.3, "y": 2.5, "tone": "leaf2"},
+     {"kind": "lantern", "x": 2.2, "y": 3.0},
+     {"kind": "lantern", "x": 5.8, "y": 3.0},
+     {"kind": "person", "x": 3.8, "y": 3.4, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 1.6, "y": 3.8, "role": "other"},
+     {"kind": "person", "x": 6.2, "y": 3.9, "role": "other"},
+     {"kind": "stall", "x": 1.0, "y": 5.4, "goods": true},
+     {"kind": "sign", "x": 5.2, "y": 5.4},
+     {"kind": "tree", "x": 1.4, "y": 6.6, "tone": "leaf2"},
+     {"kind": "tree", "x": 6.6, "y": 6.4}
+    ],
+    "far": {
+     "kind": "hills",
+     "profile": [ 0.1, 0.12, 0.1, 0.14, 0.12, 0.1, 0.12, 0.1 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 45,
+   "realLife": {
+    "tips": [
+     {"text": "La estación queda en las afueras; en taxi se llega al centro en unos diez minutos.", "gloss": {"en": "The station is on the outskirts; by taxi you reach the centre in about ten minutes.", "de": "Der Bahnhof liegt am Stadtrand; mit dem Taxi ist man in etwa zehn Minuten im Zentrum.", "zh": "车站在城郊；坐出租车大约十分钟就到市中心。"}},
+     {"text": "El cenote Zací está en pleno centro, a unas cuadras del parque principal.", "gloss": {"en": "The Zací cenote is right in the centre, a few blocks from the main square.", "de": "Der Cenote Zací liegt mitten im Zentrum, ein paar Straßen vom Hauptplatz.", "zh": "萨西天然井就在市中心，离中心公园几个街区。"}},
+     {"text": "En el mercado mucha gente habla maya; un saludo amable siempre se agradece.", "gloss": {"en": "At the market many people speak Maya; a friendly greeting is always appreciated.", "de": "Auf dem Markt sprechen viele Leute Maya; ein freundlicher Gruß kommt immer gut an.", "zh": "市场上很多人说玛雅语；友好地打个招呼总会受欢迎。"}}
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "es.place.chichen-itza-kukulkan", "variety": "es-419",
+   "city": {"text": "Chichén Itzá", "gloss": {"en": "Chichén Itzá", "de": "Chichén Itzá", "zh": "奇琴伊察"}},
+   "name": {"text": "la pirámide de Kukulkán", "gloss": {"en": "the pyramid of Kukulkán", "de": "die Pyramide des Kukulkán", "zh": "库库尔坎金字塔"}},
+   "station": {"text": "Chichén Itzá", "gloss": {"en": "Chichén Itzá", "de": "Chichén Itzá", "zh": "奇琴伊察站"}},
+   "line": 0,
+   "themeIds": [
+    "es.theme.chichen-kukulkan"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "gggggggg",
+     "gggggggg"
+    ],
+    "parts": [
+     {"kind": "house", "x": 2.4, "y": 0.9, "w": 3.2, "d": 3.2, "h": 10, "roof": "flat", "wall": "stone", "rows": 1, "cols": 4},
+     {"kind": "house", "x": 2.8, "y": 1.3, "w": 2.4, "d": 2.4, "h": 20, "roof": "flat", "wall": "stone", "rows": 1, "cols": 3},
+     {"kind": "house", "x": 3.2, "y": 1.7, "w": 1.6, "d": 1.6, "h": 30, "roof": "flat", "wall": "stone", "rows": 1, "cols": 2},
+     {"kind": "house", "x": 3.5, "y": 2.0, "w": 1.0, "d": 1.0, "h": 38, "roof": "flat", "wall": "stone", "rows": 1, "cols": 1, "door": true},
+     {"kind": "tree", "x": 0.6, "y": 0.6},
+     {"kind": "tree", "x": 7.2, "y": 0.8, "tone": "leaf2"},
+     {"kind": "tree", "x": 0.8, "y": 4.2, "tone": "leaf2"},
+     {"kind": "tree", "x": 7.0, "y": 4.0},
+     {"kind": "sign", "x": 1.0, "y": 5.3},
+     {"kind": "person", "x": 3.8, "y": 5.2, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 2.0, "y": 5.4, "role": "other"},
+     {"kind": "person", "x": 5.6, "y": 5.6, "role": "other"},
+     {"kind": "stall", "x": 6.6, "y": 5.2, "goods": true},
+     {"kind": "tree", "x": 6.8, "y": 6.8}
+    ],
+    "far": {
+     "kind": "hills",
+     "profile": [ 0.12, 0.14, 0.12, 0.1, 0.12, 0.14, 0.12, 0.1 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 54,
+   "realLife": {
+    "tips": [
+     {"text": "La estación queda a unos kilómetros de la zona arqueológica; hasta la entrada se va en taxi u otro transporte.", "gloss": {"en": "The station is a few kilometres from the archaeological site; you get to the entrance by taxi or other transport.", "de": "Der Bahnhof liegt ein paar Kilometer von der Ausgrabungsstätte; zum Eingang fährt man mit dem Taxi oder einem anderen Verkehrsmittel.", "zh": "车站离考古区有几公里；去入口要坐出租车或其他交通工具。"}},
+     {"text": "Lleguen temprano: a mediodía el sol pega fuerte y casi no hay sombra.", "gloss": {"en": "Arrive early: at midday the sun beats down and there is hardly any shade.", "de": "Kommt früh: Mittags brennt die Sonne, und es gibt kaum Schatten.", "zh": "早点到：中午太阳很毒，几乎没有阴凉。"}},
+     {"text": "Ya no se puede subir a la pirámide; caminen por los senderos marcados.", "gloss": {"en": "You can no longer climb the pyramid; walk on the marked paths.", "de": "Auf die Pyramide darf man nicht mehr steigen; bleibt auf den markierten Wegen.", "zh": "金字塔已经不能攀登了；请走标记好的步道。"}}
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "es.place.izamal-convento", "variety": "es-419",
+   "city": {"text": "Izamal", "gloss": {"en": "Izamal", "de": "Izamal", "zh": "伊萨马尔"}},
+   "name": {"text": "el convento de San Antonio de Padua", "gloss": {"en": "the convent of San Antonio de Padua", "de": "das Kloster San Antonio de Padua", "zh": "圣安东尼奥·德·帕多瓦修道院"}},
+   "station": {"text": "Izamal", "gloss": {"en": "Izamal", "de": "Izamal", "zh": "伊萨马尔站"}},
+   "line": 0,
+   "themeIds": [
+    "es.theme.izamal-amarilla"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "rrrrrrrr",
+     "gggggggg",
+     "gggggggg",
+     "gggggggg"
+    ],
+    "parts": [
+     {"kind": "house", "x": 0.4, "y": 0.3, "w": 5.0, "d": 1.0, "h": 12, "roof": "flat", "wall": "wall2", "rows": 1, "cols": 5},
+     {"kind": "house", "x": 2.0, "y": 1.3, "w": 2.4, "d": 1.6, "h": 26, "roof": "gable", "wall": "wall2", "door": true},
+     {"kind": "house", "x": 5.8, "y": 0.4, "w": 2.0, "d": 1.6, "h": 16, "roof": "flat", "wall": "wall2", "cols": 2, "door": true},
+     {"kind": "lantern", "x": 1.6, "y": 3.6},
+     {"kind": "lantern", "x": 4.6, "y": 3.6},
+     {"kind": "person", "x": 3.2, "y": 3.6, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 1.0, "y": 4.3, "role": "other"},
+     {"kind": "person", "x": 5.4, "y": 4.4, "role": "other"},
+     {"kind": "house", "x": 6.0, "y": 5.2, "w": 1.8, "d": 1.8, "h": 10, "roof": "flat", "wall": "stone", "rows": 1, "cols": 3},
+     {"kind": "house", "x": 6.4, "y": 5.6, "w": 1.0, "d": 1.0, "h": 18, "roof": "flat", "wall": "stone", "rows": 1, "cols": 1},
+     {"kind": "tree", "x": 1.0, "y": 5.6},
+     {"kind": "tree", "x": 3.4, "y": 6.6, "tone": "leaf2"},
+     {"kind": "sign", "x": 4.8, "y": 5.6}
+    ],
+    "far": {
+     "kind": "hills",
+     "profile": [ 0.1, 0.12, 0.14, 0.12, 0.1, 0.12, 0.1, 0.12 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 63,
+   "realLife": {
+    "tips": [
+     {"text": "El centro se recorre a pie sin problema; las calesas son otra forma tranquila de pasear.", "gloss": {"en": "You can easily explore the centre on foot; the horse carriages are another relaxed way to get around.", "de": "Das Zentrum lässt sich gut zu Fuß erkunden; die Kutschen sind eine weitere gemütliche Möglichkeit.", "zh": "市中心步行就能逛遍；坐马车也是一种悠闲的游览方式。"}},
+     {"text": "Desde lo alto de Kinich Kak Moo se ve todo el pueblo amarillo.", "gloss": {"en": "From the top of Kinich Kak Moo you can see the whole yellow town.", "de": "Von der Spitze des Kinich Kak Moo sieht man die ganze gelbe Stadt.", "zh": "从基尼奇卡克莫金字塔顶上能看到整个黄色小镇。"}},
+     {"text": "El convento sigue siendo un lugar de culto: durante la misa, guarden silencio y vistan con respeto.", "gloss": {"en": "The convent is still a place of worship: during Mass, keep quiet and dress respectfully.", "de": "Das Kloster ist noch immer ein Gotteshaus: Während der Messe ruhig sein und respektvoll gekleidet.", "zh": "修道院至今仍是宗教场所：做弥撒时请保持安静、穿着得体。"}}
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "es.place.merida-plaza-grande", "variety": "es-419",
+   "city": {"text": "Mérida (Yucatán)", "gloss": {"en": "Mérida (Yucatán)", "de": "Mérida (Yucatán)", "zh": "梅里达（尤卡坦）"}},
+   "name": {"text": "la Plaza Grande", "gloss": {"en": "the Plaza Grande, the main square", "de": "die Plaza Grande, der Hauptplatz", "zh": "大广场"}},
+   "station": {"text": "Teya Mérida", "gloss": {"en": "Teya Mérida", "de": "Teya Mérida", "zh": "特亚梅里达站"}},
+   "line": 0,
+   "themeIds": [
+    "es.theme.merida-plaza"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "pppppppp",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "rrrrrrrr",
+     "gggggggg"
+    ],
+    "parts": [
+     {"kind": "house", "x": 0.3, "y": 0.3, "w": 3.2, "d": 1.6, "h": 26, "roof": "flat", "wall": "stone", "door": true},
+     {"kind": "house", "x": 0.2, "y": 0.2, "w": 0.8, "d": 0.8, "h": 40, "roof": "flat", "wall": "stone", "top": 8},
+     {"kind": "house", "x": 2.8, "y": 0.2, "w": 0.8, "d": 0.8, "h": 40, "roof": "flat", "wall": "stone", "top": 8},
+     {"kind": "house", "x": 3.9, "y": 0.4, "w": 2.0, "d": 1.5, "h": 20, "roof": "flat", "cols": 3, "door": true},
+     {"kind": "shop", "x": 6.1, "y": 0.5, "w": 1.7, "d": 1.4, "h": 18, "roof": "flat", "wall": "wall2", "front": "awning"},
+     {"kind": "tree", "x": 1.0, "y": 3.0},
+     {"kind": "tree", "x": 3.0, "y": 3.2, "tone": "leaf2"},
+     {"kind": "tree", "x": 5.0, "y": 3.0},
+     {"kind": "tree", "x": 7.0, "y": 3.2, "tone": "leaf2"},
+     {"kind": "lantern", "x": 2.0, "y": 4.0},
+     {"kind": "lantern", "x": 6.0, "y": 4.0},
+     {"kind": "table", "x": 4.2, "y": 4.6},
+     {"kind": "person", "x": 3.8, "y": 5.0, "role": "guide", "scale": 1.25},
+     {"kind": "person", "x": 1.6, "y": 5.2, "role": "other"},
+     {"kind": "person", "x": 6.2, "y": 5.4, "role": "other"},
+     {"kind": "stall", "x": 0.8, "y": 6.4, "goods": true},
+     {"kind": "sign", "x": 6.8, "y": 6.6}
+    ],
+    "far": {
+     "kind": "skyline",
+     "profile": [ 0.15, 0.2, 0.18, 0.25, 0.2, 0.15, 0.18, 0.2, 0.15, 0.12 ]
+    }
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 72,
+   "realLife": {
+    "tips": [
+     {"text": "La estación Teya Mérida está en Kanasín, a las afueras; al centro, tomen un taxi o un camión.", "gloss": {"en": "Teya Mérida station is in Kanasín, on the outskirts; to get to the centre, take a taxi or a bus.", "de": "Der Bahnhof Teya Mérida liegt in Kanasín am Stadtrand; ins Zentrum nehmt ihr ein Taxi oder einen Bus.", "zh": "特亚梅里达站在城郊的卡纳辛；去市中心请坐出租车或公交车。"}},
+     {"text": "Los domingos el centro se llena de música, puestos y familias que salen a pasear.", "gloss": {"en": "On Sundays the centre fills with music, stalls and families out for a stroll.", "de": "Sonntags füllt sich das Zentrum mit Musik, Ständen und Familien, die spazieren gehen.", "zh": "每到星期天，市中心满是音乐、小摊和出来散步的家庭。"}},
+     {"text": "En mayo el calor es intenso: lo ideal es salir temprano y descansar a mediodía.", "gloss": {"en": "In May the heat is intense: it’s best to go out early and rest at midday.", "de": "Im Mai ist die Hitze stark: Am besten früh losgehen und mittags ausruhen.", "zh": "五月非常炎热：最好早点出门，中午休息。"}}
+    ],
+    "checked": "2026-12-09"
+   }
   }
- ]
+ ],
+ "upcoming": {
+  "stops": [],
+  "lines": [
+   {
+    "line": {"text": "Tren Maya", "gloss": {"en": "Tren Maya (Maya Train)", "de": "Tren Maya (Maya-Zug)", "zh": "玛雅列车"}},
+    "stops": []
+   }
+  ]
+ }
 }

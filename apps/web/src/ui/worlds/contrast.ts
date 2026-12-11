@@ -3,8 +3,8 @@
 
 /** UI_SPEC §4.2: tokens every world MUST define (colour ones in light and dark). */
 export const COLOUR_TOKENS = ['--c-bg', '--c-surface', '--c-surface-2', '--c-text', '--c-text-muted', '--c-primary', '--c-on-primary', '--c-accent', '--c-on-accent', '--c-ok', '--c-ok-soft', '--c-retry', '--c-retry-soft', '--c-primary-soft', '--c-line', '--c-focus', '--c-ornament', '--c-ornament-2'] as const;
-/** What a world adds besides colours: its reading typeface for the target language (§6) and its scene pattern art. */
-export const OTHER_TOKENS = ['--font-text', '--lh-text', '--fs-reading', '--pattern-bg', '--pattern-opacity'] as const;
+/** The base reading type (§6); a pack's journey data may replace it with its own (`reading`). */
+export const OTHER_TOKENS = ['--font-text', '--lh-text', '--fs-reading'] as const;
 /** ADR-0048 addendum (owner decision, 3 Dec 2026): one coherent cartoon look. Shapes, outlines, shadows, UI and heading
  * type and motion are defined once in base.css; a world may not override them (it differs only in colour, mascot and
  * scene art). */

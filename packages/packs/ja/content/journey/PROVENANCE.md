@@ -27,3 +27,32 @@ File: `journey.json` (LANGUAGE_PACK_SPEC §3.17d, ADR-0056 "Night train"). Writt
   tips is AI-drafted and needs a native check.
 - **Guide lines** are short invitations in the target language with translations for every support language; no
   quotations, no links.
+- **Upcoming cities 2026-12-09 (owner decision, ADR-0056 P11; web search only).** `upcoming` lists cities further
+  along the line that the trip map shows as "Not written yet": names, stations and the train that reaches them —
+  no scene, no stamp, never a place to visit. Chosen by the owner: 京都 → 大阪 (station 新大阪, Tōkaidō Shinkansen;
+  not 大阪駅) → 姫路 (San'yō Shinkansen; only some trains stop there, so nothing says every train does) → 広島 → 福岡
+  (station 博多). The map shows the city names; the station is a sub-line. Operator timetable pages were read through
+  search summaries and the Nov/Dec 2026 timetable pages. Confidence: high, except **姫路 → 広島 medium** (direct trains
+  are implied by the のぞみ list but no single train's stop list showing both was read). Re-check every leg on the
+  operator's site before any of these cities becomes a real place. Sources (not shown in the app):
+  - 大阪 (新大阪): https://timetable.jr-odekake.net/train-timetable/65671?date=20261119 , https://timetables.jreast.co.jp/2612/train/020/021311.html
+  - 姫路: https://timetable.jr-odekake.net/train-timetable/314521?date=20261119 , https://timetables.jreast.co.jp/2611/train/085/089611.html ,
+    https://ekitan.com/timetable/shinkansen/section/601/sf-2590/st-5884/nozomi
+  - 広島: https://timetables.jreast.co.jp/2612/train/020/021311.html , https://ekitan.com/timetable/shinkansen/section/601/sf-2590/st-5884/nozomi
+  - 福岡 (博多): https://timetables.jreast.co.jp/2612/train/020/021311.html , https://timetable.jr-odekake.net/train-timetable/65671?date=20261119
+  The Chinese and German names are standard exonyms written from general knowledge, not web-checked.
+- **Story red thread (ADR-0062), 2026-12-09.** `plot.json` holds the story "the guide's letter" (owner decision 9 Dec
+  2026): the guide invites the learner to help find the stops of an old travel journal her grandmother left; one
+  chapter per stop of the trip — the place (3 visits close it; scenes of 4 lines at its start and end, a goal and a
+  clue) and every upcoming city (goal and a teaser only, shown as "coming").
+  **Own content, AI-drafted, unreviewed** (`review: "unreviewed"`; CC BY 4.0 like the rest of this file). The
+  grandmother, her journal, the stall keeper and the postcard are **fiction**; no real person is meant. The story
+  names only places and cities already in `journey.json` (fact-checked there) and adds **no real-world facts**
+  (no opening hours, sights or history). Target-language lines and the en/de/zh help were drafted together and need a
+  native-speaker check.
+- **Trip stations 2026-12-09 (stations brief; owner decisions 9 Dec 2026: every stop a real place, level + visits, culture and geography up to N1).** The upcoming cities became places, in trip order along the Tōkaidō then San'yō Shinkansen, and the `upcoming` block was removed: 京都 錦市場 (opensAt 0) → 大阪 道頓堀 (新大阪駅, 13) → 神戸 メリケンパーク (新神戸駅, 25) → 姫路 姫路城 (姫路駅, 35) → 岡山 後楽園 (岡山駅, 45) → 広島 平和記念公園 (広島駅, 63) → 北九州 小倉城 (小倉駅, 72) → 福岡 中洲の屋台 (博多駅, 81). Each new place has a drawn scene (numbers only, own kit), `factCheck: "checked"`, real-life tips checked 2026-12-09, a guide greeting and a written chapter in `plot.json` (3 visits, start/end scenes at the place's level; the grandmother's friend, her granddaughter, the shop and stall keepers, the photo, drawing, crane, ticket, note and letter are **fiction**). Facts web-checked 2026-12-09 through search summaries (encyclopaedia, JR/operator, city and tourism pages; reference sites could not be opened directly): San'yō Shinkansen order Shin-Ōsaka → Shin-Kōbe → … → Himeji → … → Okayama → … → Hiroshima → … → Kokura → Hakata, Shin-Kanmon Tunnel (about 18.7 km, 1975, Kokura first stop in Kyushu); Midōsuji line Shin-Ōsaka–Namba about 15 min; Shin-Kōbe–Sannomiya subway about 2 min; Kobe port opened 1 Jan 1868; Himeji Castle about 20 min on foot from the station, World Heritage 1993 with Hōryū-ji, "White Heron Castle"; Kōrakuen one of the three great gardens, tram to Shiroshita then about 10 min on foot; Hiroshima trams 2/6 to Genbaku-Dome-mae about 15–20 min; Kitakyushu formed 1963 from five cities; yaki udon said to come from Kokura just after the war; Nakasu yatai, Nakasu-Kawabata on the Airport Line. Written from general knowledge, not separately web-checked: dialect examples (おおきに, 〜とう, でーれー/じゃ, じゃけん, 〜っちゃ, 〜けん/よか), Himeji oden with ginger soy sauce, Okayama's sunny-climate reputation, Hakata–Fukuoka merger 1889, Mongol landings 1274/1281, Yawata steelworks 1901, Kokura monorail, Seto-Ōhashi Line, Miyajima ferry. Wording AI-drafted; a native check is still due (`review: "unreviewed"`).
+
+## Food stops (`food.json`, ADR-0076)
+Source: `tools/content-pipeline/generated/ja/food.json`, built with `pnpm content:food ja`. One local dish per place of the
+trip (lines by level, four words, a culture card). **Own content, AI-drafted, unreviewed** (PRIVACY_AND_LICENSES §5.3;
+CC BY 4.0). Facts are general knowledge; no brand, restaurant, price or health claim. No third-party file is committed.

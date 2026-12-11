@@ -2,7 +2,7 @@
 // message, quests and collectibles (step 1); calendar (step 2), culture shelf (step 3) and the practice mock (step 4).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, runSession, openMore, switchLang, tab } from './helpers';
+import { closeStamp, dump, onboard, openMore, runSession, startSession, switchLang, tab } from './helpers';
 
 const LANG = 'es';
 
@@ -80,7 +80,7 @@ test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, co
   // one collectible source (the world's drawn pieces): exactly one mosaic tile is earned
   await expect(page.getByTestId('metaphor').locator('.metaphor-slot[data-earned="true"]')).toHaveCount(1);
   await axe(page);
-  await tab(page, 'Today');
+  await tab(page, 'Journal');
 
   // the in-app calm-mode switch is gone (ADR-0048 addendum): the quest board has no such toggle
   await openMore(page);
@@ -99,10 +99,10 @@ test('M6 ES: a finished screen session moves the "screen sessions" quest', async
   const screenQuest = board.filter({ hasText: 'screen session' });
   const had = (await screenQuest.count()) > 0;
   await page.getByRole('button', { name: 'Back' }).click();
-  await page.getByTestId('start').click();
+  await startSession(page);
   await runSession(page, LANG);
-  await page.getByRole('button', { name: 'Done' }).click();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await closeStamp(page);
+  await page.getByTestId('journal').waitFor();
   await openMore(page);
   if (had) await expect(page.getByTestId('home-quests').filter({ hasText: 'screen session' })).toContainText('1 / 3');
 });
@@ -162,7 +162,7 @@ test('calendar default region follows the study language (ADR-0057): fresh profi
 });
 
 test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via the Easter rule, archive open', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   await page.clock.install({ time: new Date('2027-01-03T10:00:00') });
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
   // Spain is part of the default (ADR-0057: Spain and Mexico); picking it explicitly is remembered as a manual choice
@@ -175,13 +175,19 @@ test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via
   await expect(page.getByTestId('calendar-next')).toContainText('Semana Santa');
   await expect(page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: 'Semana Santa' })).toContainText(/March 21|21 March/);
   await expect(page.getByTestId('calendar-next')).not.toContainText('Día de Muertos');
-  await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+  await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
   await page.getByText('Earlier (still open)').click();
   await expect(page.getByTestId('calendar-archive')).toContainText('Navidad');
   await axe(page);
   const pl = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; calendarRegion?: string }[];
   expect(pl.find((r) => r.lang === LANG)!.calendarRegion).toBe('ES');
   await page.getByRole('button', { name: 'Back' }).click();
+  // day 1 is calm (owner decision 11 Dec 2026): the "this week" strip appears after the first visit
+  await tab(page, 'Journal');
+  await expect(page.getByTestId('culture-strip')).toHaveCount(0);
+  await startSession(page, 2);
+  await runSession(page, LANG);
+  await closeStamp(page);
   const strip = page.getByTestId('culture-strip');
   await expect(strip).toContainText('This week:');
   await expect(strip.getByRole('button', { name: 'Día de Reyes' })).toHaveAttribute('lang', 'es-ES');
@@ -202,14 +208,14 @@ test('M6 ES culture shelf: the session culture line is on the shelf, re-readable
   await axe(page);
   await page.getByRole('button', { name: 'Back' }).click();
   let cultureText = '';
-  await page.getByTestId('start').click();
+  await startSession(page);
   const r = await runSession(page, LANG, {
     onFloor: async (kind) => {
       if (kind === 'culture') cultureText = (await page.getByTestId('floor-culture').locator('.tl').first().textContent()) ?? '';
     },
   });
   expect(r.floor).toContain('culture');
-  await page.getByRole('button', { name: 'Done' }).click();
+  await closeStamp(page);
   const seen = (await dump(page, `lingua-worlds:lang-${LANG}`, 'seen')) as { contentId: string; count: number }[];
   expect(seen).toHaveLength(1);
   await openMore(page);
@@ -256,7 +262,7 @@ test('M6 ES mock exam: MC only in the exam room; answers are mock events (weight
   await page.getByRole('button', { name: 'Exam practice · español' }).click();
   await expect(page.getByTestId('exam-banner')).toHaveText('Exam practice does not change your reviews or mastery.');
   await expect(page.getByText('A practice mock, not an official exam format.')).toBeVisible();
-  await expect(page.getByText('AI-drafted, unreviewed')).toBeVisible();
+  await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
   await axe(page);
   await page.getByTestId('exam-start').click();
   await page.getByTestId('exam-item').waitFor();

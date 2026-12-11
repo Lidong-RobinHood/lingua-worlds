@@ -212,6 +212,14 @@ Stored in `tools/content-pipeline/provenance/<id>/*.ndjson` (committed). The Abo
 
 ---
 
+## 9a. Reviewed translation fixes (`pnpm content:gloss-fix <id>`)
+Corrections to support-language translations found in a review (owner request 10 Dec 2026) live in
+`tools/content-pipeline/generated/<id>/gloss-fixes.json` as `{id, field: gloss|noteGloss, lang, old, new, why}`.
+`content:gloss-fix` applies them by item id to every JSON file under `packages/packs/<id>/content`, editing only the
+changed strings (the file keeps its layout). It fails on a stale fix (the field holds neither `old` nor `new`) or an id
+found nowhere. `seed/assemble` applies them as it writes contexts, scenes, natural lines, culture and story files;
+after re-running any other builder (PD retellings, corner), run `content:gloss-fix` again.
+
 ## 10. Commands summary
 
 ```
@@ -229,3 +237,6 @@ pnpm pack:build <id>
 pnpm pack:publish <id>
 pnpm check:packs <id>
 ```
+
+### Library corner (ADR-0058 Proposed)
+`generated/<pack>/corner.json` (format `corner-content@1`: articles with tuples `[tl, en, de, zh]` per title, sentence, note and question; media cards with glosses per support language, 3–5 phrase tuples, url, `linkKind` and checked date) → `pnpm content:corner <pack>` writes `packages/packs/<pack>/content/corner/corner.json` (ids, sentence ids, clips from the audio manifest). The corner's TL lines are tokenised (`uv run py/tokenise_ja.py ja`), counted in the glossary build as group `corner` (`pnpm content:glossary <pack> --todo` lists missing words; drafts go to `generated/<pack>/glossary-drafts.json`), and every article sentence is in the audio job list. Links are verified by hand (web search where page fetches are blocked) and recorded in `content/corner/PROVENANCE.md`. The pack's `corner.test.ts` runs the full schema and cross-checks.

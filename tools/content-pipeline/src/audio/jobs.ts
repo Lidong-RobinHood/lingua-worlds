@@ -1,17 +1,25 @@
 // `node src/audio/jobs.ts <pack>`: lists every TL line of the assembled seed + floor content that needs a clip
-// (contexts, scene openers, natural-speed items, culture lines, story lines that are heard, PD retelling sentences) → generated/<pack>/audio-jobs.json
+// (contexts, scene openers, natural-speed items, culture lines, story lines that are heard, PD retelling sentences, corner article sentences) → generated/<pack>/audio-jobs.json
 // for py/render_audio.py.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { generatedDir, packDir } from '../lib/paths.ts';
-import { VOICES, clipHash } from './voices.ts';
+import { VOICES, clipHash, lineVarieties, voiceFor, type VoiceDef } from './voices.ts';
 
 const pack = process.argv[2] ?? '';
 const v = VOICES[pack];
 if (!v) throw new Error(`no voice configured for ${pack}`);
 const read = (p: string) => JSON.parse(readFileSync(resolve(packDir(pack), 'content', p), 'utf8')) as { text: string }[];
 const texts = new Set<string>();
-for (const f of ['seed/contexts.json', 'floor/scenes.json', 'floor/natural.json', 'floor/culture.json']) for (const r of read(f)) texts.add(r.text);
+// ADR-0078: lines listed in generated/<pack>/voice-variety.json are said by a speaker of that variety
+const lineVariety = lineVarieties(pack);
+const own = new Map<string, VoiceDef>();
+for (const r of read('seed/contexts.json') as { id: string; text: string }[]) {
+  const rv = voiceFor(pack, lineVariety.get(r.id));
+  if (rv && rv.voiceId !== v.voiceId) own.set(r.text, rv);
+  else texts.add(r.text);
+}
+for (const f of ['floor/scenes.json', 'floor/natural.json', 'floor/culture.json']) for (const r of read(f)) texts.add(r.text);
 // story seasons (written by assemble.ts): episode script, reading scene, cultural beat and hook are voiced
 type T = { text: string };
 const storyDir = resolve(packDir(pack), 'content/story');
@@ -23,6 +31,12 @@ if (existsSync(storyDir))
 // graded retellings of public-domain works (written by src/pd/assemble.ts): every sentence is voiced
 const pdFile = resolve(packDir(pack), 'content/pd/retellings.json');
 if (existsSync(pdFile)) for (const r of JSON.parse(readFileSync(pdFile, 'utf8')) as { sentences: T[] }[]) for (const x of r.sentences) texts.add(x.text);
-const jobs = [...texts].map((text) => ({ clipHash: clipHash(v, text), text }));
+// ADR-0058 Library corner articles (written by src/corner/assemble.ts): every sentence is voiced
+const cornerFile = resolve(packDir(pack), 'content/corner/corner.json');
+if (existsSync(cornerFile)) for (const a of (JSON.parse(readFileSync(cornerFile, 'utf8')) as { articles: { paragraphs: T[][] }[] }).articles) for (const x of a.paragraphs.flat()) texts.add(x.text);
+const jobs = [
+  ...[...texts].map((text) => ({ clipHash: clipHash(v, text), text })),
+  ...[...own].map(([text, voice]) => ({ clipHash: clipHash(voice, text), text, voice })),
+];
 writeFileSync(resolve(generatedDir(pack), 'audio-jobs.json'), JSON.stringify({ pack, voice: v, jobs }, null, 1) + '\n');
-console.log(`${pack}: ${jobs.length} clips (${v.voiceId})`);
+console.log(`${pack}: ${jobs.length} clips (${v.voiceId}; ${own.size} with a variety voice)`);

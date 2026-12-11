@@ -11,7 +11,7 @@ describe('es normalise', () => {
         expect(normalise(n.strict).strict).toBe(n.strict);
         expect(normalise(n.folded).folded).toBe(n.folded);
       }),
-      { numRuns: 300 },
+      { numRuns: 300, examples: [['. !'], ['hola . ?']] }, // found by the property run (7 Dec 2026)
     );
   });
 });

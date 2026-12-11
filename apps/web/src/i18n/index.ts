@@ -1,5 +1,6 @@
 // UI catalogs (UI_SPEC §3.1 step 2: en / de / zh at launch). Language codes live here, not in features.
 // English is the reference and the fallback and ships in the start-up bundle; the others load on demand (UI_SPEC §10).
+import { pickAppLanguage } from '@lw/core';
 import { en, type MessageKey } from './en';
 import type { JourneyKey } from './journey';
 import type { LibraryKey } from './library';
@@ -25,13 +26,9 @@ export async function loadCatalog(lang: string): Promise<Catalog> {
   return en;
 }
 
-/** First device language that has a catalog. */
+/** ADR-0059 default app language: the first device language that has a catalog, else English. */
 export function pickUiLang(device: string[]): string {
-  for (const d of device) {
-    const base = d.split('-')[0]!.toLowerCase();
-    if (UI_LANGS.includes(base)) return base;
-  }
-  return FALLBACK_UI_LANG;
+  return pickAppLanguage(device, UI_LANGS, FALLBACK_UI_LANG);
 }
 
 /** UI_SPEC §3.17a: the Library's own strings, loaded with the Library screen (not part of the start-up catalog). */
@@ -46,4 +43,14 @@ export async function loadSpeechCatalog(lang: string): Promise<Record<SpeechKey,
   if (lang === 'de') return (await import('./speech.de')).speechDe;
   if (lang === 'zh') return (await import('./speech.zh')).speechZh;
   return (await import('./speech')).speechEn;
+}
+
+/**
+ * Learner check S2-2: every catalog part of a UI language (the main catalog and the lazily loaded journey, Library
+ * and speaking strings), so a switch applies everywhere at once instead of half now and half after a reload.
+ * A part that cannot load (offline chunk) is skipped: its screen keeps English until it loads.
+ */
+export async function loadAllCatalogParts(lang: string): Promise<Catalog> {
+  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined)]);
+  return main;
 }

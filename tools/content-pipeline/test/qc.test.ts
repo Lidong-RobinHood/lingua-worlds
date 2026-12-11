@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { coverageAt, formFragments, q13, q14, q20, q21, q22, q3, similarity } from '../src/qc/checks.ts';
+import { coverageAt, formFragments, gapShape, q13, q14, q20, q21, q22, q3, similarity } from '../src/qc/checks.ts';
 import { pickGrammar, pickSeedLexemes } from '../src/seed/selectSlice.ts';
 import type { GrammarItem, LexemeItem } from '../src/lib/curriculum.ts';
 import type { S1Context } from '../src/qc/schemas.ts';
@@ -12,6 +12,9 @@ describe('QC checks', () => {
     expect(q21(gram({}))).toEqual([]);
     expect(q21(gram({ meaning: 'mono_no' })).map((f) => f.message)).toEqual(['teaching field meaning missing or unusable']);
     expect(q21(gram({ examplePattern: null, commonError: '~ものの' }))).toHaveLength(2);
+    // a hyphenated English word is a real meaning, not a slug; slugs with digits or underscores still fail
+    expect(q21(gram({ meaning: 'half-done' }))).toEqual([]);
+    expect(q21(gram({ meaning: 'gram-g157' })).map((f) => f.message)).toEqual(['teaching field meaning missing or unusable']);
   });
   it('Q22 needs 6 contexts and a held-out', () => {
     expect(q22('u', [1, 2, 3, 4, 5].map(() => ctx('a')).concat(ctx('b', true)))).toEqual([]);
@@ -34,7 +37,7 @@ describe('QC checks', () => {
     const t = "La banque centrale vient d'annoncer une baisse des taux, et les marchés vont sans doute réagir.";
     expect(q3({ id: 'g', grammar: g }, [ctx(t, false, [19, 35])])).toEqual([]);
     const long = q3({ id: 'g', grammar: g }, [ctx(t, false, [19, t.length - 1])]);
-    expect(long.map((f) => [f.check, f.severity])).toEqual([['Q3', 'blocker']]);
+    expect(long.filter((f) => f.severity === 'blocker').map((f) => [f.check, f.severity])).toEqual([['Q3', 'blocker']]);
     expect(q3({ id: 'g', grammar: g }, [ctx('Si vienes el domingo, trae el postre.', false, [0, 26])])[0]!.severity).toBe('blocker');
     expect(q3({ id: 'g', grammar: g }, [ctx('Hoy llueve y hace viento mucho en la costa.', false, [0, 29])])[0]!.message).toMatch(/words/);
     expect(q3({ id: 'g', grammar: g }, [ctx('Buenos días.', false, [0, 11])])[0]!.message).toMatch(/sentence/);
@@ -78,5 +81,22 @@ describe('slice selection', () => {
       gram({ id: 'g5', difficulty: 63, kind: 'module' }),
     ];
     expect(pickGrammar(items, { dFrom: 63, dTo: 80, count: 3 })).toEqual(['g3', 'g2', 'g1']);
+  });
+});
+
+describe('gapShape (ADR-0063 gap QC)', () => {
+  const at = (text: string, gap: string) => { const s = text.indexOf(gap); return gapShape(text, [s, s + gap.length]); };
+  it('passes a gap that is the taught word', () => {
+    expect(at('Mañana voy a Sevilla en tren.', 'a')).toEqual({ blockers: [], warnings: [] });
+    expect(at("Il s'agit d'un problème.", "s'agit d'")).toEqual({ blockers: [], warnings: [] });
+  });
+  it('blocks edge punctuation and a gap across a sentence end', () => {
+    expect(at('¡Hola! ¿Qué tal?', '¡Hola!').blockers).toContain('edge punctuation');
+    expect(at('¿Qué pides tú? Yo siempre pido el menú.', 'pides tú? Yo siempre pido').blockers).toContain('crosses a sentence end');
+  });
+  it('warns about digits, names inside and long gaps', () => {
+    expect(at('El camión sale el 3 de junio.', 'el 3 de junio').warnings).toEqual(expect.arrayContaining(['digit', '≥ 3 words']));
+    expect(at('Nuestra empresa es de Bilbao.', 'es de Bilbao').warnings).toContain('proper name');
+    expect(at('Hola, buenos días.', 'Hola').warnings).toEqual([]);
   });
 });

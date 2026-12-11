@@ -7,9 +7,11 @@ import type { CheckMode, CheckResult, LanguagePack, PackManifestLite, WordSegmen
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
-import { ENGINE_PARAMS_VERSION, NOTICE_ITEMS } from '../config/defaults';
-import { glossAlternatives, normaliseGloss } from '../engine/answerCheck';
-import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, type PiecePoolEntry } from './Pieces';
+import { ENGINE_PARAMS_VERSION, LISTEN, NOTICE_ITEMS } from '../config/defaults';
+import { checkMeaning, glossAlternatives, typoMatch } from '../engine/answerCheck';
+import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, piecesTokenizer, type PiecePoolEntry } from './Pieces';
+import { helpLangs } from '../profile/appLanguage';
+import { equivalentAnswers, plainGloss, type PackTaskCues } from './TaskCues';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
@@ -21,7 +23,7 @@ import { practiceTrail, type TrailState } from '../fun/PracticeTrail';
 import { forecastNewBudget } from '../engine/NewItemBudget';
 import { auditCandidates, closeWeek, forSession, honestMasteryRate, isScreenContext, isoWeekKey, onAuditEvent, pickAuditContext, scheduleWeek, type AuditRow, type AuditStats } from '../engine/AuditService';
 import { foldMastery, type FacetMastery, type UnitMasteryState } from '../engine/MasteryService';
-import { libraryStatuses } from '../library/Library';
+import { levelUnitIds, libraryStatuses, type LevelPart, type LibraryLevelBand } from '../library/Library';
 import { localDayStart } from '../util/day';
 import { buildCleanRun, deeperPassAllowed, judgeCleanRun, needsCleanRun, probationReview, type CleanRunResult } from '../engine/ChallengeService';
 import { applyKnowledgeWrites, type KnowledgeWrite } from '../engine/KnowledgeEffects';
@@ -49,11 +51,14 @@ import {
   type SessionStep,
 } from './SeedSession';
 export type { SessionStep } from './SeedSession';
-import { buildScreenPlan, type FloorContent, type SessionPlan } from './SessionBuilder';
+import { buildScreenPlan, type FloorContent, type FloorCulture, type PlanItem, type SessionPlan } from './SessionBuilder';
+import { listenCard, listenEvent, openerQuestion, pickListening, withListening, type ListenContext, type ListenTask, type PackListen } from './Listening';
 import { themeOfDay, type SessionTheme } from '../memory/MemoryHooks';
 import { planAllocation, weekFractionOf, type Allocation } from './Allocator';
 import { buildDeepPlan, deepPlanSeconds, type DeepSessionPlan } from './DeepSessionTemplate';
 import { deepBudgetOf, explainCode, langStateOf } from './DeepSession';
+import { openPlaceIds, opensAtOf } from '../journey/Journey';
+import { contentForOpenPlaces } from '../journey/placeContent';
 
 const statsOf = (m: Pick<MasteryRow, 'lastAuditAt' | 'auditPasses' | 'auditFails'>): AuditStats => ({ auditPasses: m.auditPasses, auditFails: m.auditFails, ...(m.lastAuditAt !== undefined ? { lastAuditAt: m.lastAuditAt } : {}) });
 
@@ -116,6 +121,10 @@ export function seedUnitOf(row: ContentUnitRow): SeedUnit {
 /** Text shown when a unit is met for the first time (grammar: form + meaning; lexeme: lemma + reading + gloss). */
 export interface UnitIntro {
   headline: string;
+  /** Set when the headline is not target-language text (a grammar name, learner check round 6 N4): its language. */
+  headlineLang?: string;
+  /** Set when the headline stayed in another language than the app language for want of a short title there. */
+  headlineOnlyIn?: string;
   reading?: string;
   meaning: string;
   meaningLang: string;
@@ -127,19 +136,31 @@ export interface UnitIntro {
   exampleTranslationLang?: string;
 }
 
-export function introOf(row: ContentUnitRow, supportLangs: string[]): UnitIntro {
+/**
+ * The new-item card's facts. `grammarFormLang` (pack manifest): the language a grammar unit's `form` is written in when
+ * it is a name, not a target-language pattern; then the short title in the app language (`supportLangs[0]`, the unit's
+ * gloss) replaces it, and without one the name stays with `headlineOnlyIn` (learner check round 6 N4; the Library's rule).
+ */
+export function introOf(row: ContentUnitRow, supportLangs: string[], grammarFormLang?: string): UnitIntro {
   const rec = ((row.json ?? {}) as { record?: Record<string, unknown> }).record ?? {};
   const glosses = (rec.glosses ?? {}) as Record<string, string>;
   const meaningLang = supportLangs.find((l) => glosses[l]) ?? Object.keys(glosses)[0] ?? '';
   const meaning = glosses[meaningLang] ?? (typeof rec.meaning === 'string' ? rec.meaning : '');
-  const headline = String(rec.form ?? rec.lemma ?? row.id);
+  const named = row.kind === 'grammar' && !!grammarFormLang && typeof rec.form === 'string';
+  const ui = supportLangs[0];
+  const short = named && ui && ui !== grammarFormLang ? glosses[ui] : undefined;
+  const headline = short ?? String(rec.form ?? rec.lemma ?? row.id);
+  const headlineLang = named ? (short ? ui : grammarFormLang) : undefined;
+  const headlineOnlyIn = named && !short && ui !== grammarFormLang ? grammarFormLang : undefined;
   const reading = typeof rec.reading === 'string' && rec.reading !== headline ? rec.reading : undefined;
   const example = typeof rec.examplePattern === 'string' && rec.examplePattern.trim() ? rec.examplePattern.trim() : undefined;
   const translation = example && typeof rec.exampleTranslation === 'string' && rec.exampleTranslation.trim() ? rec.exampleTranslation.trim() : undefined;
   const translationLang = translation && typeof rec.meaning === 'string' ? Object.keys(glosses).find((l) => glosses[l] === rec.meaning) : undefined;
   return {
     headline,
-    ...(reading ? { reading } : {}),
+    ...(headlineLang ? { headlineLang } : {}),
+    ...(headlineOnlyIn ? { headlineOnlyIn } : {}),
+    ...(reading && !headlineLang ? { reading } : {}),
     meaning,
     meaningLang,
     ...(example ? { example } : {}),
@@ -148,18 +169,12 @@ export function introOf(row: ContentUnitRow, supportLangs: string[]): UnitIntro 
   };
 }
 
-/** Meaning recall (R): any gloss alternative, accents folded; a whole-word alternative inside the answer counts. */
-export function checkGloss(response: string, alternatives: string[]): CheckResult {
-  const r = normaliseGloss(response);
-  if (!r.strict) return { correct: false, partial: null, errorTags: [] };
-  const words = ` ${r.folded} `;
-  for (const alt of alternatives) {
-    const a = normaliseGloss(alt);
-    if (!a.strict) continue;
-    if (a.strict === r.strict) return { correct: true, partial: null, acceptedAs: alt, errorTags: [] };
-    if (a.folded === r.folded || words.includes(` ${a.folded} `)) return { correct: true, partial: null, acceptedAs: alt, errorTags: [] };
-  }
-  return { correct: false, partial: null, errorTags: [] };
+/**
+ * Meaning recall (R): the whole answer must be a listed meaning (case, punctuation, accents, leading articles and
+ * inflection endings of `lang` tolerated; ADR-0063). Containing the word is not enough ("not green at all" is a miss).
+ */
+export function checkGloss(response: string, alternatives: readonly string[], lang?: string): CheckResult {
+  return checkMeaning(response, alternatives, lang);
 }
 
 
@@ -224,7 +239,7 @@ export function dropLeaked(steps: SessionStep[]): SessionStep[] {
 export type FrontierPick = Picked & { unit: FrontierUnit & { seed: SeedUnit } };
 
 /** Learner model from the self-rated seed + review log, then §6.3 selectNew over the units not yet introduced. */
-export function frontierPick(i: { plateauStretch?: boolean; manifest: PackManifestLite; units: SeedUnit[]; cards: CardRow[]; events: ReviewEvent[]; selfRated: string | undefined; n: number; now: Date; rng: Rng; retrievability: (c: CardRow, now: Date) => number }): FrontierPick[] {
+export function frontierPick(i: { plateauStretch?: boolean; /** ADR-0064: new units only from these (prerequisites still see all) */ only?: ReadonlySet<string>; manifest: PackManifestLite; units: SeedUnit[]; cards: CardRow[]; events: ReviewEvent[]; selfRated: string | undefined; n: number; now: Date; rng: Rng; retrievability: (c: CardRow, now: Date) => number }): FrontierPick[] {
   const byId = new Map(i.units.map((u) => [u.id, u]));
   const model = buildLearnerModel({
     params: i.manifest.frontier,
@@ -241,14 +256,24 @@ export function frontierPick(i: { plateauStretch?: boolean; manifest: PackManife
     const c = i.cards.find((x) => x.unitId === unitId && x.status === 'active' && SKILL_OF[x.facet] === skill);
     return c ? i.retrievability(c, i.now) : 0;
   };
+  // §6.3a: a not-yet-introduced unit below the wide band is never taught by the frontier (placement or
+  // "I know this" marks it known), so as a prerequisite it cannot hold back a unit at the learner's level.
+  const belowReach = (id: string) => {
+    if (introduced.has(id)) return false;
+    const u = byId.get(id);
+    if (!u) return false;
+    const f = entryFacet(u);
+    const mu = { id, difficulty: u.difficulty ?? 0, ...(u.clusterId ? { clusterId: u.clusterId } : {}) };
+    return model.predict(mu, f, 'typed') > i.manifest.frontier.widenTo[1];
+  };
   const fus = i.units
-    .filter((u) => !introduced.has(u.id))
+    .filter((u) => !introduced.has(u.id) && (!i.only || i.only.has(u.id)))
     .map((u) => ({
       id: u.id,
       difficulty: u.difficulty ?? 0,
       kind: u.kind,
       entryFacet: entryFacet(u),
-      prereqs: (u.prereqs ?? []).filter((p) => byId.has(p)), // prerequisites outside the installed slices cannot be studied here
+      prereqs: (u.prereqs ?? []).filter((p) => byId.has(p) && !belowReach(p)), // prerequisites outside the installed slices cannot be studied here
       hasContent: true, // assembled seed content always has its contexts (QC Q22)
       ...(u.clusterId ? { clusterId: u.clusterId } : {}),
       ...(u.register ? { register: u.register } : {}),
@@ -322,7 +347,7 @@ export class SeedRunner {
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
   /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; /** the pack's trip places (level + visits, ADR-0062 §5): a place's own scenes and culture wait until it opens */ places?: readonly { id: string; themeIds: readonly string[]; opensAt?: number }[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart }; /** ADR-0076: the culture card of the place this lesson visits (its food stop); it is the culture touch */ placeCulture?: FloorCulture; /** ADR-0072: the pack's listening exercises, in the app language */ listen?: { content: PackListen; lang: string; tlLang: string; /** the first lesson: options only */ tapsOnly?: boolean } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -333,6 +358,7 @@ export class SeedRunner {
     const cards = stored.map((c) => back.find((b) => b.unitId === c.unitId && b.facet === c.facet) ?? c);
     const units = rows.map(seedUnitOf);
     const byId = new Map(units.map((u) => [u.id, u]));
+    const focusIds = args.focus ? new Set(levelUnitIds(rows, args.focus.levels, args.focus.label, args.focus.part)) : undefined;
     const newToday = new Set(cards.filter((c) => c.introducedAt !== undefined && this.clock.localDayKey(new Date(c.introducedAt)) === today).map((c) => c.unitId)).size;
     const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === args.lang);
     const events = await repo.listEvents(args.profileId);
@@ -346,19 +372,19 @@ export class SeedRunner {
     // §15: the daily budget comes from the 30-day forecast of the review load (existing cards + N new per day).
     const forecast = forecastNewBudget({ profile: args.profile, weeklyMinutesTarget: pl?.weeklyMinutesTarget ?? 140, guard: guard.level, cards, todayStart: localDayStart((d) => this.clock.localDayKey(d), now), scheduler: this.sched });
     const newBudget = remainingNewToday(forecast, newToday, 0);
-    let candidates = units;
+    let candidates = focusIds ? units.filter((u) => focusIds.has(u.id)) : units;
     const nearestIds = new Set<string>();
     if (args.manifest) {
       // §18 'stretch-week' plateau action: new items aim at 80 % success while it lasts (ADR-0041)
       const stretch = await this.repos.core.getSetting<{ until: number }>(args.profileId, `stretch:${args.lang}`);
-      const frontier = frontierPick({ plateauStretch: !!stretch && now.getTime() < stretch.until, manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
+      const frontier = frontierPick({ plateauStretch: !!stretch && now.getTime() < stretch.until, ...(focusIds ? { only: focusIds } : {}), manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
       candidates = frontier.map((x, k) => ({ ...x.unit.seed, order: k }));
       for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
     }
     const priority = guard.level === 'ok' ? undefined : (c: CardRow) => guardOrder(c, now.getTime(), (x) => this.sched.retrievability(x, now));
     // §26.5 evening new / morning review (setting "eveningNew", default on)
     const evening = (await this.repos.core.getSetting<boolean>(args.profileId, 'eveningNew')) ?? true;
-    const plan = planSeedSession({ units: candidates, cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today, newBudget, ...(priority ? { priority } : {}), bonus: (c) => morningBonus(this.clock, now, c, evening), newWeight: newWeightAt(this.clock, now, evening) });
+    const plan = planSeedSession({ units: candidates, cards: focusIds ? cards.filter((c) => focusIds.has(c.unitId)) : cards, now, minutes: args.minutes, profile: args.profile, newToday, todayKey: today, newBudget, ...(priority ? { priority } : {}), bonus: (c) => morningBonus(this.clock, now, c, evening), newWeight: newWeightAt(this.clock, now, evening) });
     const steps: SessionStep[] = [];
     const prof = await this.repos.core.getProfile(args.profileId);
     const cueLangs = cueLanguages(args.supportLangs, prof?.repertoire.languages ?? []);
@@ -386,7 +412,7 @@ export class SeedRunner {
     // §17: the week's audits are scheduled on plan; up to AUDIT_PER_SESSION go into a screen session (never audio).
     const audits = await this.scheduleAudits(repo, args.profileId, rows, events, now);
     const context = args.context ?? 'home';
-    if (args.floor && isScreenContext({ mode: 'screen', context })) {
+    if (args.floor && !focusIds && isScreenContext({ mode: 'screen', context })) {
       const items = forSession({ audits, weekKey: isoWeekKey(today), gate: { mode: 'screen', context }, sttCheckPassed: false });
       const auditSteps: SessionStep[] = [];
       for (const a of items) {
@@ -421,14 +447,21 @@ export class SeedRunner {
     const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
     const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
     // §9.7 (ADR-0053): one theme per local day from the pack's list; the builder applies it inside the floor rules
-    const theme = themeOfDay(args.themes, today);
+    // ADR-0062 §5 (owner 9 Dec 2026, level + visits): the scenes, culture items and themes of places not open yet
+    // (by the same reading position) wait; the floor stays fillable (contentForOpenPlaces falls back per section)
+    const gated = !!args.places && args.places.some((p, k) => k > 0 && opensAtOf(p) > 0);
+    const placed = gated ? contentForOpenPlaces({ floor: args.floor, themes: args.themes ?? [], places: args.places!, open: openPlaceIds(args.places!, readingPosition, await repo.listStamps(args.profileId)) }) : undefined;
+    const floor0 = placed?.floor ?? args.floor;
+    const pc = args.placeCulture;
+    const floor = pc && floor0 ? { ...floor0, culture: [...floor0.culture.filter((c) => c.id !== pc.id), pc] } : floor0;
+    const theme = themeOfDay(placed ? placed.themes : args.themes, today);
     if (budget && allocation?.shape === 'deep') {
       // §11: no pack ships deep input texts or output prompts yet, so the input block uses natural-speed clips
       const deep = buildDeepPlan({
         minutes: budget,
         reviews: kept.filter((x) => !x.intro),
         newSteps: kept.filter((x) => x.intro),
-        floor: args.floor,
+        floor,
         soundOff: args.soundOff ?? false,
         firstOfDay,
         readingPosition,
@@ -446,14 +479,46 @@ export class SeedRunner {
       minutes: args.minutes,
       reviews: kept.filter((x) => !x.intro),
       newSteps: kept.filter((x) => x.intro),
-      floor: args.floor,
+      floor,
       soundOff: args.soundOff ?? false,
       firstOfDay,
       readingPosition,
       ...(theme ? { theme } : {}),
+      ...(pc ? { cultureFirst: pc.id } : {}),
       ...(args.resumed ? { resumed: args.resumed } : {}),
       rng: this.rng.fork('screen'),
     });
+    // ADR-0072 addendum: with sound on, the opener becomes "listen, then answer" when the pack has a question for its scene
+    let openerAsks = false;
+    if (args.listen && !args.soundOff) {
+      const content = args.listen.content;
+      const lang = args.listen.lang;
+      const tapsOnly = !!args.listen.tapsOnly;
+      const qrng = this.rng.fork('opener-question');
+      screen.items = screen.items.map((x) => {
+        if (x.kind !== 'opener' || x.textFirst || x.scenes.length !== 1) return x;
+        const sc = x.scenes[0]!;
+        const question = openerQuestion({ content, scene: { id: sc.id, text: sc.text, ...(sc.audio ? { audio: { clipHash: sc.audio.clipHash, durMs: sc.audio.durMs } } : {}) }, lang, tapsOnly, rng: qrng });
+        if (!question) return x;
+        openerAsks = true;
+        return { ...x, question };
+      });
+    }
+    // ADR-0072: one listening exercise per lesson of ≥ LISTEN.minMinutes with sound on (outside the floor slots)
+    if (args.listen && !args.soundOff && args.minutes >= LISTEN.minMinutes) {
+      const met = new Set(cards.filter((c) => c.status === 'active').map((c) => c.unitId));
+      const lrng = this.rng.fork('listen');
+      const cand = args.listen.content.meaning.filter((m) => met.has(m.unitId)).map((m) => m.contextId);
+      const contexts = new Map<string, ListenContext>();
+      for (const [, id] of cand.map((id) => [lrng.next(), id] as const).sort((a, b) => a[0] - b[0]).slice(0, 8)) {
+        const unitId = args.listen.content.meaning.find((m) => m.contextId === id)!.unitId;
+        const c = (await repo.contextsForUnit(unitId)).find((x) => x.id === id);
+        if (c) contexts.set(id, { text: c.text, gloss: c.gloss, ...(c.audio ? { audio: { clipHash: c.audio.clipHash, durMs: c.audio.durMs } } : {}) });
+      }
+      const opener = screen.items.flatMap((x) => (x.kind === 'opener' ? x.scenes.map((sc) => sc.id) : []));
+      const task = pickListening({ content: args.listen.content, contexts, scenes: floor.scenes, metUnits: met, avoidSceneIds: [...opener, ...(args.resumed?.sceneIds ?? [])], lang: args.listen.lang, tlLang: args.listen.tlLang, ...(openerAsks ? { prefer: 'meaning' as const } : {}), rng: lrng });
+      if (task) screen.items = withListening(screen.items, task, LISTEN.estSec) as PlanItem[];
+    }
     const inPlan = screen.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
     return { steps: inPlan, estSec: screen.items.reduce((a, x) => a + x.seconds, 0), explicitConfidence, screen };
   }
@@ -562,6 +627,12 @@ export class SeedRunner {
   }
 
   /** ADR-0047 profile setting "Offer word pieces" (default on). */
+  /** ADR-0059: the word splitter for pieces (the pack's splitter, else its build-time tokens), as an args fragment. */
+  private async tokenizerOf(pack: LanguagePack): Promise<{ tokenize?: (text: string) => WordSegment[] }> {
+    const tokenize = await piecesTokenizer(pack);
+    return tokenize ? { tokenize } : {};
+  }
+
   async piecesEnabled(profileId: string): Promise<boolean> {
     return (await this.repos.core.getSetting<boolean>(profileId, 'offerPieces')) ?? true;
   }
@@ -571,20 +642,30 @@ export class SeedRunner {
    * near-miss first (same cluster, then same kind), then the other answers of this session.
    */
   private async attachPieces(pc: PiecesCtx, st: SessionStep): Promise<void> {
-    const answer = st.task.expected[0];
-    if (!answer) return;
-    const tokenize = st.task.checkWith === 'pack' ? pc.tokenize : undefined;
+    const set = await this.piecesFor(pc, st, st.task);
+    if (set) st.pieces = set;
+    // ADR-0059: the guess-first card has the same help ladder (its pieces are no evidence either way: pretest events)
+    if (st.pretest) {
+      const pre = await this.piecesFor(pc, st, st.pretest);
+      if (pre) st.pretestPieces = pre;
+    }
+  }
+
+  private async piecesFor(pc: PiecesCtx, st: SessionStep, task: RecallTask): Promise<SessionStep['pieces']> {
+    const answer = task.expected[0];
+    if (!answer) return undefined;
+    const tokenize = task.checkWith === 'pack' ? pc.tokenize : undefined;
     // addenda 2/3: one word the pack does not split would only give letter fragments — it stays typed
-    if (!piecesMeaningful(answer, tokenize)) return;
-    const self = pc.rows.find((r) => r.id === st.task.unitId);
-    const others = pc.rows.filter((r) => r.id !== st.task.unitId);
+    if (!piecesMeaningful(answer, tokenize)) return undefined;
+    const self = pc.rows.find((r) => r.id === task.unitId);
+    const others = pc.rows.filter((r) => r.id !== task.unitId);
     // meaning answers: only units of the same kind — a grammar unit's gloss describes the point ("accent marks by
     // stress type"), so its words are no translation and make junk distractors
-    const sameCluster = self?.clusterId ? others.filter((r) => r.clusterId === self.clusterId && (st.task.checkWith === 'pack' || r.kind === self.kind)) : [];
+    const sameCluster = self?.clusterId ? others.filter((r) => r.clusterId === self.clusterId && (task.checkWith === 'pack' || r.kind === self.kind)) : [];
     const sameKind = others.filter((r) => r.kind === self?.kind && !sameCluster.includes(r));
     const nearRows = [...shuffled(sameCluster, pc.rng), ...shuffled(sameKind, pc.rng)].slice(0, PIECES_NEAR_UNITS);
     const pool: PiecePoolEntry[] = [];
-    if (st.task.checkWith === 'pack') {
+    if (task.checkWith === 'pack') {
       for (const r of nearRows) {
         const ctx = (await pc.repo.contextsForUnit(r.id))[0];
         const span = (ctx?.json as { targetSpan?: [number, number] } | null)?.targetSpan;
@@ -593,35 +674,38 @@ export class SeedRunner {
     } else {
       for (const r of nearRows) {
         const glosses = (((r.json ?? {}) as { record?: { glosses?: Record<string, string> } }).record?.glosses ?? {}) as Record<string, string>;
-        const lang = pc.supportLangs.find((l) => glosses[l]) ?? st.task.cueLang;
+        const lang = pc.supportLangs.find((l) => glosses[l]) ?? task.cueLang;
         const g = glossAlternatives(glosses[lang] ?? '')[0];
         if (g) pool.push({ text: g, near: true });
       }
     }
-    for (const o of pc.steps) if (o !== st && o.task.checkWith === st.task.checkWith && o.task.expected[0]) pool.push({ text: o.task.expected[0] });
+    for (const o of pc.steps) if (o !== st && o.task.checkWith === task.checkWith && o.task.expected[0]) pool.push({ text: o.task.expected[0] });
     const set = buildPieces({ answer, pool, rng: pc.rng, ...(tokenize ? { tokenize } : {}) });
-    if (set.options.length >= 2 && set.answer.length <= PIECES_MAX_NEEDED) st.pieces = { options: set.options, join: set.join };
+    return set.options.length >= 2 && set.answer.length <= PIECES_MAX_NEEDED ? { options: set.options, join: set.join } : undefined;
   }
 
   /** A recall task for one unit/facet (practice context rotation); used by placement and challenges. */
-  async taskForUnit(args: { profileId: string; lang: string; unit: SeedUnit; facet: FacetCode; supportLangs: string[]; avoid?: string; preferUnseen?: boolean }): Promise<RecallTask | undefined> {
+  async taskForUnit(args: { profileId: string; lang: string; unit: SeedUnit; facet: FacetCode; supportLangs: string[]; avoid?: string | readonly string[]; preferUnseen?: boolean }): Promise<RecallTask | undefined> {
     const repo = await this.repos.lang(args.lang);
     const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: args.supportLangs, rng: this.rng.fork('unit-task'), slang: 'recognition', events: await repo.listEvents(args.profileId), cards: await repo.listCards(args.profileId) };
     return this.taskFor(tc, args.unit, args.facet, args.avoid, false, args.preferUnseen);
   }
 
-  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoid?: string, audit = false, preferUnseen = false): Promise<RecallTask | undefined> {
+  private async taskFor(tc: TaskCtx, u: SeedUnit, facet: FacetCode, avoidAny?: string | readonly string[], audit = false, preferUnseen = false): Promise<RecallTask | undefined> {
+    // one id: the §26.4 re-ask (relaxed when the unit has no other context); a list: ADR-0064 "Practise these" (strict)
+    const avoid = typeof avoidAny === 'string' ? avoidAny : undefined;
+    const avoidIds = typeof avoidAny === 'string' ? undefined : avoidAny;
     const [contexts, seen] = await Promise.all([tc.repo.contextsForUnit(u.id), tc.repo.listContextsSeen(tc.profileId, u.id)]);
     const byCtx = new Map(contexts.map((c) => [c.id, c]));
     const voided = new Set(tc.events.filter((e) => e.voidsEventId).map((e) => e.voidsEventId));
     const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
     const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
     const requireUnseen = preferUnseen || needsUnseenContext(tc.events, u.id, facet);
-    const rot = { unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) };
+    const rot = { unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(avoidIds?.length ? { avoidIds } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) };
     // §17: an audit uses a held-out context when the unit has one, else one not shown recently
     const picked = audit ? pickAuditContext({ ...rot, now: this.clock.now().getTime() }) : { context: rotateContext({ ...rot, purpose: 'practice' }), heldOut: false };
     const ctx = picked?.context;
-    if (!picked || !ctx || ctx.id === avoid) return undefined;
+    if (!picked || !ctx || ctx.id === avoid || avoidIds?.includes(ctx.id)) return undefined;
     // §26.6: rotate the cue language away from the unit's last cue (text mode only until paraphrases/pictures exist).
     const lastEv = tc.events.filter((e) => e.unitId === u.id && e.cueLang).sort((a, b) => b.ts - a.ts)[0];
     const cue = chooseCue({ langs: tc.cueLangs.filter((l) => ctx.gloss[l]), modes: ['text'], ...(lastEv?.cueLang ? { last: { lang: lastEv.cueLang, mode: 'text' as const } } : {}), rng: tc.rng });
@@ -670,7 +754,7 @@ export class SeedRunner {
     if (!t) return undefined;
     const step: SessionStep = { task: t, hook: { text: args.text.trim(), hidden: false } };
     // ADR-0047: the re-test after a miss may be built from pieces (screen session)
-    if (await this.piecesEnabled(args.profileId)) await this.attachPieces({ repo, rows: await repo.listUnits(), steps: [], supportLangs: args.supportLangs, rng: this.rng.fork('pieces'), ...(args.pack.text.segmentWords ? { tokenize: args.pack.text.segmentWords } : {}) }, step);
+    if (await this.piecesEnabled(args.profileId)) await this.attachPieces({ repo, rows: await repo.listUnits(), steps: [], supportLangs: args.supportLangs, rng: this.rng.fork('pieces'), ...(await this.tokenizerOf(args.pack)) }, step);
     return step;
   }
 
@@ -802,6 +886,7 @@ export class SeedRunner {
   async probeSubmit(args: { task: RecallTask; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode }): Promise<{ correct: boolean }> {
     const lang = args.pack.manifest.lang;
     const repo = await this.repos.lang(lang);
+    await this.loadCues(args.pack);
     const correct = args.response !== null && this.check(args.task, args.pack, args.response, args.mode).correct;
     const now = this.clock.now();
     const ev: ReviewEvent = {
@@ -835,7 +920,8 @@ export class SeedRunner {
   private async firstEncounter(tc: TaskCtx, u: SeedUnit, entry: RecallTask): Promise<Pick<SessionStep, 'pretest' | 'notice'>> {
     const pretest = await this.taskFor(tc, u, entry.facet, entry.contextId);
     const glossLang = tc.supportLangs.find((l) => u.glosses?.[l]);
-    const meaning = glossLang ? u.glosses![glossLang]! : (u.meaning ?? '');
+    // ADR-0059: plain words, never a meta label (the UI prefers the pack's task cue when it has one)
+    const meaning = plainGloss(glossLang ? u.glosses![glossLang]! : (u.meaning ?? ''));
     const meaningLang = glossLang ?? Object.keys(u.glosses ?? {})[0] ?? '';
     if (!meaning) return pretest ? { pretest } : {};
     const contexts = (await tc.repo.contextsForUnit(u.id)).filter((c) => !isHeldOutFor(c, u.id) && c.id !== entry.contextId && (c.json as { targetSpan?: unknown } | null)?.targetSpan);
@@ -853,15 +939,21 @@ export class SeedRunner {
   }
 
   /** §26.1 step 1: logs the guess (`response` null = "I don't know"); FSRS untouched, no card created. */
-  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode }): Promise<{ correct: boolean; collapse: boolean }> {
+  async pretest(args: { step: SessionStep; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode; /** ADR-0059 help ladder: the pattern hint was shown */ hintsUsed?: number; format?: 'typed' | 'pieces' }): Promise<{ correct: boolean; collapse: boolean; check?: CheckResult; expected: string[] }> {
     const task = args.step.pretest;
     if (!task) throw new Error('step has no pretest');
-    const correct = args.response !== null && this.check(task, args.pack, args.response, args.mode).correct;
+    const pieces = args.format === 'pieces' && !!args.step.pretestPieces;
+    await this.loadCues(args.pack);
+    // learner check 9 Dec 2026: the guess gets a verdict line, so the check result goes back to the card
+    const check = args.response !== null ? this.check(task, args.pack, args.response, pieces ? 'lenient' : args.mode) : undefined;
+    const correct = !!check?.correct;
     const confidence = args.response !== null ? args.confidence : undefined;
     const repo = await this.repos.lang(args.pack.manifest.lang);
-    const ev = evidenceOnlyEvent({ kind: 'pretest', clock: this.clock, rng: this.rng, profileId: args.profileId, lang: args.pack.manifest.lang, deviceId: await this.deviceId(), sessionId: args.sessionId, unitId: task.unitId, facet: task.facet, contextId: task.contextId, taskType: task.taskType, correct, ...(confidence ? { confidence } : {}), response: args.response ?? '', rtMs: args.rtMs });
+    const ev = evidenceOnlyEvent({ kind: 'pretest', clock: this.clock, rng: this.rng, profileId: args.profileId, lang: args.pack.manifest.lang, deviceId: await this.deviceId(), sessionId: args.sessionId, unitId: task.unitId, facet: task.facet, contextId: task.contextId, taskType: task.taskType, correct, ...(confidence ? { confidence } : {}), response: args.response ?? '', rtMs: args.rtMs, ...(args.hintsUsed ? { hintsUsed: args.hintsUsed } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
     await repo.recordReview(ev, []);
-    return { correct, collapse: explanationCollapsed({ correct, ...(confidence ? { confidence } : {}) }) };
+    // a guess helped by the pattern or built from pieces never collapses the explanation
+    const expected = equivalentAnswers(task.expected, this.cueCache.get(args.pack)?.items[task.unitId] ?? undefined);
+    return { correct, collapse: !args.hintsUsed && !pieces && explanationCollapsed({ correct, ...(confidence ? { confidence } : {}) }), ...(check ? { check } : {}), expected };
   }
 
   /** §26.1 step 3: a span tap is exposure on R (not recall evidence; any span may be tapped). */
@@ -872,10 +964,42 @@ export class SeedRunner {
     await repo.recordReview(ev, []);
   }
 
-  /** Checks the answer with the pack (TL) or the gloss normaliser (meaning recall). */
+  /** ADR-0072: a "pick the meaning" answer → weak evidence on the unit (Hard / Again at 0.5, never mastery-eligible),
+   * event and card written together; nothing without an active card. Scene questions write nothing. */
+  async listenAnswer(a: { profileId: string; lang: string; sessionId: string; profile: Profile; task: ListenTask; choice: number; rtMs: number; replays: number }): Promise<void> {
+    if (a.task.kind !== 'meaning') return;
+    const repo = await this.repos.lang(a.lang);
+    const card = listenCard(await repo.listCards(a.profileId), a.task.unitId);
+    if (!card) return;
+    const out = listenEvent({ task: a.task, choice: a.choice, card, sched: this.sched, clock: this.clock, rng: this.rng, lang: a.lang, deviceId: await this.deviceId(), sessionId: a.sessionId, profile: a.profile, rtMs: a.rtMs, replays: a.replays });
+    await repo.recordReview(out.event, [out.card]);
+  }
+
+  /** Learner check S2-4: the pack's task cues, loaded once per pack, so `check` knows a unit's interchangeable forms. */
+  private readonly cueCache = new WeakMap<LanguagePack, PackTaskCues | null>();
+  async loadCues(pack: LanguagePack): Promise<void> {
+    if (!this.knownCache.has(pack)) {
+      // ADR-0070: the pack's word list tells a typo from another real word (a wrong ending)
+      const g = pack.glossary ? await Promise.all([pack.glossary.load(), import('../reader/Glossary')]).then(([d, m]) => m.indexGlossary(d, (x: string) => x.normalize('NFC').toLocaleLowerCase(pack.manifest.bcp47)), () => null) : null;
+      this.knownCache.set(pack, g ? (w: string) => g.find([w]).length > 0 : null);
+    }
+    if (this.cueCache.has(pack)) return;
+    this.cueCache.set(pack, pack.cues ? await pack.cues.load().catch(() => null) : null);
+  }
+  private readonly knownCache = new WeakMap<LanguagePack, ((word: string) => boolean) | null>();
+
+  /** Checks the answer with the pack (TL) or the gloss normaliser (meaning recall). A TL answer may use any form the
+   * pack marks interchangeable for the unit (cues `same`; call `loadCues` first — the submit paths do). */
   check(task: RecallTask, pack: LanguagePack, response: string, mode: CheckMode = 'lenient'): CheckResult {
-    if (task.checkWith === 'pack') return pack.check.check(response, { forms: task.expected, unitId: task.unitId, facet: task.facet }, { mode });
-    return checkGloss(response, task.expected);
+    if (task.checkWith === 'pack') {
+      const forms = equivalentAnswers(task.expected, this.cueCache.get(pack)?.items[task.unitId] ?? undefined);
+      const r = pack.check.check(response, { forms, unitId: task.unitId, facet: task.facet }, { mode });
+      if (r.correct || r.partial || mode !== 'lenient') return r;
+      // ADR-0070: one slipped letter is right but weak (Hard, never mastery-eligible), unless it makes another real word
+      const slip = typoMatch(response, forms, (x) => pack.text.normalise(x), this.knownCache.get(pack) ?? undefined);
+      return slip ? { correct: true, partial: 'minor', acceptedAs: slip, errorTags: ['TYPO'] } : r;
+    }
+    return checkGloss(response, task.expected, task.expectedLang);
   }
 
   async submit(args: {
@@ -895,6 +1019,8 @@ export class SeedRunner {
     format?: 'typed' | 'pieces';
     /** Picker context of the session (word pieces on the re-ask only on screen). */
     context?: PickerContext;
+    /** ADR-0064: a round from one cluster only is not a mixed block (§8.1 rule 6): normal review, never eligible. */
+    singleCluster?: boolean;
   }): Promise<SubmitResult> {
     const { step, pack } = args;
     const lang = pack.manifest.lang;
@@ -908,6 +1034,7 @@ export class SeedRunner {
     }
     if (!card) throw new Error(`no card for ${step.task.unitId}/${step.task.facet}`);
     const pieces = args.format === 'pieces' && !!step.pieces && !args.cleanRun;
+    await this.loadCues(pack);
     const check = this.check(step.task, pack, args.response, pieces ? 'lenient' : args.mode);
     const answer: AnswerInput = {
       correct: check.correct,
@@ -923,7 +1050,7 @@ export class SeedRunner {
     // §17: an audit item still open this week is logged as kind 'audit' and updates the audit row and counters
     const auditOpen = step.audit ? (await repo.listAudits(args.profileId, 'scheduled')).some((a) => a.id === step.audit!.auditId) : false;
     const priorEvents = auditOpen ? await repo.listEvents(args.profileId) : [];
-    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
+    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun || args.singleCluster ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
     // §26.2 probation: an Again before probationUntil on a challenge-seeded card resets it to New (ADR-0039 item 4)
     const probation = g.event.rating !== undefined ? probationReview({ card, rating: g.event.rating, ts: g.event.ts }) : undefined;
     if (probation?.reset && probation.card) g.card = probation.card;
@@ -967,13 +1094,13 @@ export class SeedRunner {
     const pl = (await this.repos.core.listProfileLangs(args.profileId)).find((l) => l.lang === lang);
     const events = await repo.listEvents(args.profileId);
     const cueLangs = cueLanguages(step.task.cueLang ? [step.task.cueLang] : [], prof?.repertoire.languages ?? []);
-    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: prof?.supportLangs ?? [step.task.cueLang], cueLangs: cueLangs.length ? cueLangs : [step.task.cueLang], rng: this.rng.fork('reask'), slang: pl?.slang ?? 'recognition', events, cards: await repo.listCards(args.profileId) };
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: prof ? helpLangs(prof) : [step.task.cueLang], cueLangs: cueLangs.length ? cueLangs : [step.task.cueLang], rng: this.rng.fork('reask'), slang: pl?.slang ?? 'recognition', events, cards: await repo.listCards(args.profileId) };
     const t = await this.taskFor(tc, unit, step.task.facet, step.task.contextId);
     if (!t) return out;
     const reask: SessionStep = { task: t, reask: true };
     // ADR-0047: the re-ask after a miss may be built from pieces (screen only)
     if ((await this.piecesEnabled(args.profileId)) && piecesOffered({ enabled: true, mode: 'screen', context: args.context ?? 'home', kind: 'reask' }))
-      await this.attachPieces({ repo, rows: await repo.listUnits(), steps: [], supportLangs: tc.supportLangs, rng: this.rng.fork('pieces'), ...(pack.text.segmentWords ? { tokenize: pack.text.segmentWords } : {}) }, reask);
+      await this.attachPieces({ repo, rows: await repo.listUnits(), steps: [], supportLangs: tc.supportLangs, rng: this.rng.fork('pieces'), ...(await this.tokenizerOf(pack)) }, reask);
     return { ...out, reask };
   }
 

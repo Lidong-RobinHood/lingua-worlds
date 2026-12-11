@@ -42,6 +42,8 @@ export interface OnboardOpts {
   packs: { id: string; role: 'study' | 'trial'; level?: string }[];
   /** end on "Check my level" instead of "Go to home". */
   placement?: boolean;
+  /** ADR-0062 §4: keep the first-day tour (by default it is skipped, so a test starts on the plain Journal). */
+  tour?: boolean;
 }
 
 /** Level pill text in the first-win onboarding: 'beginner' → "Just starting"; others are the pack labels ("A1", "N2 (≈ B1–B2)"). */
@@ -49,7 +51,7 @@ const levelPill = (l: string) => (l === 'beginner' ? 'Just starting' : l);
 
 /**
  * UI_SPEC §3.1 "first win first" (ADR-0048): welcome → pick languages → level → "Skip for now" (tests start without a
- * session) → goal → languages you know → explanations → keep data → app language → done.
+ * session) → goal → languages you know → keep data → app language (the one help language, ADR-0059) → done.
  */
 export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   await page.goto('./');
@@ -58,7 +60,7 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   for (const p of o.packs) {
     const card = page.getByTestId(`pack-${p.id}`);
     await card.locator('button.choice').click();
-    if (p.role === 'trial') await card.getByRole('button', { name: 'Just try it' }).click();
+    if (p.role === 'trial') await card.getByRole('button', { name: 'Just try it', exact: true }).click();
   }
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'Where are you now?' }).waitFor();
@@ -85,11 +87,12 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
     await page.getByRole('group', { name: `Level: ${l.name}` }).getByRole('button', { name: l.level, exact: true }).click();
   }
   await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'Explanations in' }).waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'Keep your data' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'App language' }).waitFor();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  // ADR-0066: the optional AI step; Continue skips it
+  await page.getByRole('heading', { name: 'AI helpers' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
   if (o.placement) {
     await page.getByRole('button', { name: 'Check my level' }).click();
@@ -98,10 +101,19 @@ export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
     return;
   }
   await page.getByRole('button', { name: 'Go to home' }).click();
-  await page.getByRole('heading', { name: 'Hello!' }).waitFor();
+  await page.getByTestId('journal').waitFor();
+  if (!o.tour) await skipTour(page);
 }
 
-/** Today: the place and sound pills live in a sheet behind the place chip (ADR-0048). */
+/** ADR-0062 §4: the first-day tour shows on the first Journal of a new profile; "Skip the tour" ends it for good. */
+export async function skipTour(page: Page): Promise<void> {
+  const skip = page.getByTestId('tour-skip');
+  await skip.waitFor();
+  await skip.click();
+  await page.getByTestId('tour').waitFor({ state: 'detached' });
+}
+
+/** Journal home: the place and sound pills live in a sheet behind the ticket's place chip (ADR-0056). */
 export async function pickPlace(page: Page, place: string, sound?: string): Promise<void> {
   await page.getByTestId('place-chip').click();
   const sheet = page.getByTestId('place-sheet');
@@ -111,18 +123,48 @@ export async function pickPlace(page: Page, place: string, sound?: string): Prom
   await sheet.waitFor({ state: 'detached' });
 }
 
-/** Today: "More for you" reveals quests, calendar, culture, story, exam practice and collectibles. */
+/** Journal home (ADR-0056): the time choice is a ticket chip that opens a small sheet. */
+export async function pickMinutes(page: Page, minutes: number | `${number} min`): Promise<void> {
+  const label = typeof minutes === 'number' ? `${minutes} min` : minutes;
+  const chip = page.getByTestId('time-chip');
+  await chip.waitFor();
+  if (((await chip.textContent()) ?? '').trim() === label) return;
+  await chip.click();
+  const sheet = page.getByTestId('time-sheet');
+  await sheet.getByRole('button', { name: label, exact: true }).click();
+  await sheet.getByRole('button', { name: 'Done', exact: true }).click();
+  await sheet.waitFor({ state: 'detached' });
+}
+
+/** Journal home → Board → the place screen → "Start the visit": the lesson is on screen when this returns. A pack
+ * without places (or a day with nothing to do at a place) goes from Board straight into the lesson. */
+export async function startSession(page: Page, minutes?: number): Promise<void> {
+  if (minutes !== undefined) await pickMinutes(page, minutes);
+  await page.getByTestId('start').click();
+  await page.locator('[data-testid="place-go"], [data-testid="lesson"]').first().waitFor();
+  const go = page.getByTestId('place-go');
+  if (await go.isVisible()) await go.click();
+  await page.getByTestId('lesson').waitFor();
+}
+
+/** The end of a session at a place: the stamp moment → "Close the journal" → back on the Journal home. */
+export async function closeStamp(page: Page): Promise<void> {
+  await page.getByTestId('stamp-close').click();
+  await page.getByTestId('journal').waitFor();
+}
+
+/** Journal home: "More for you" reveals quests, calendar, culture, story, exam practice and collectibles. */
 export async function openMore(page: Page): Promise<void> {
   const t = page.getByTestId('home-more-toggle');
   if ((await t.getAttribute('aria-expanded')) !== 'true') await t.click();
 }
 
-/** Bottom tab bar (ADR-0048): Today · Path · Practice · Library · Me. */
-export async function tab(page: Page, name: 'Today' | 'Path' | 'Practice' | 'Library' | 'Me'): Promise<void> {
+/** Bottom tab bar (ADR-0056): Journal · Trip · Practice · Library · Me. */
+export async function tab(page: Page, name: 'Journal' | 'Trip' | 'Practice' | 'Library' | 'Me'): Promise<void> {
   await page.getByTestId('tabbar').getByRole('button', { name, exact: true }).click();
 }
 
-/** ADR-0047: new and fragile items open with word pieces; switch to the typed input when they do. */
+/** ADR-0047/0058: cards start typed; when word pieces were opened, switch back to the typed input. */
 export async function ensureTyping(page: Page): Promise<void> {
   await page.locator('#answer, [data-testid="type-instead"]').first().waitFor();
   const ti = page.getByTestId('type-instead');
@@ -161,11 +203,68 @@ export async function correctAnswer(page: Page, lang: string, testId = 'recall')
   return g.split(/[;,/]/)[0]!.replace(/\(.*?\)/g, '').trim();
 }
 
+/** ADR-0072: a listening card (the opener's "listen, then answer", or the lesson's listening exercise) — Listen, answer
+ * (first option, or a typed guess), Continue. Returns false when none is on screen. */
+export async function answerListen(page: Page, o: { /** answer but leave the result on screen */ stay?: boolean } = {}): Promise<boolean> {
+  const card = page.locator('[data-testid="opener-listen"], [data-testid="listen-card"]').first();
+  if (!(await card.isVisible())) return false;
+  if (await card.getByTestId('listen-result').isVisible()) {
+    if (!o.stay) await card.getByTestId('listen-result').getByRole('button').last().click();
+    return true;
+  }
+  const play = card.locator('[data-testid="floor-listen"], [data-testid="listen-play"]').first();
+  if (await play.isVisible()) await play.click();
+  const opts = card.getByTestId('listen-option');
+  if (await opts.count()) {
+    await expect(opts.first()).toBeEnabled({ timeout: 20_000 });
+    await opts.first().click();
+  } else {
+    const input = card.locator('#listen-answer');
+    await expect(input).toBeEnabled({ timeout: 20_000 });
+    await input.fill('x');
+    await card.locator('form button[type=submit]').click();
+  }
+  await card.getByTestId('listen-result').waitFor();
+  if (!o.stay) await card.getByTestId('listen-result').getByRole('button').last().click();
+  return true;
+}
+
+/** The lesson's opening scene: answered when it asks (ADR-0072), else Continue. */
+export async function passOpener(page: Page): Promise<void> {
+  await page.getByTestId('floor-opener').waitFor();
+  if (!(await answerListen(page))) await page.getByTestId('floor-opener').getByRole('button', { name: 'Continue' }).click();
+}
+
+/** Walks a running lesson to its first recall card (scene, intros, notices, pre-tests on the way). */
+export async function toFirstRecall(page: Page): Promise<void> {
+  for (let k = 0; k < 80 && !(await page.getByTestId('recall').isVisible()); k++) {
+    if (await answerListen(page)) continue;
+    for (const name of ['Continue', 'Got it', "I don't know"]) {
+      const b = page.getByRole('button', { name, exact: true });
+      if (await b.isVisible()) {
+        await b.click();
+        break;
+      }
+    }
+    const notice = page.getByTestId('notice');
+    if ((await notice.isVisible()) && !(await notice.getByText('✓ Right').isVisible())) {
+      const [lo, hi] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
+      const segs = notice.locator('button.seg');
+      for (let i = 0; i < (await segs.count()); i++) {
+        const st = Number(await segs.nth(i).getAttribute('data-start'));
+        if (st >= lo! && st < hi!) {
+          await segs.nth(i).click();
+          break;
+        }
+      }
+    }
+    await page.waitForTimeout(150);
+  }
+}
+
 /** Runs the whole session; every other item is answered wrongly (exercises "Almost" + "I was right"). */
-export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void>; /** every recall answered wrongly and sure (the re-ask bound, ALGORITHMS §9.4) */ allWrong?: boolean } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; reactions: string[]; finished: boolean; reasks: number; bar: { now: number; max: number }[] }> {
+export async function runSession(page: Page, lang: string, opts: { onFloor?: (kind: string) => Promise<void>; /** every recall answered wrongly and sure (the re-ask bound, ALGORITHMS §9.4) */ allWrong?: boolean } = {}): Promise<{ items: number; sawIntro: boolean; floor: string[]; pretests: number; notices: number; introExamples: number; finished: boolean; reasks: number; bar: { now: number; max: number }[] }> {
   const floor: string[] = [];
-  /** mascot reaction class shown in each recall feedback panel (ADR-0048 addendum) */
-  const reactions: string[] = [];
   let introExamples = 0;
   let pretests = 0;
   let notices = 0;
@@ -245,8 +344,10 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       const segs = notice.locator('button.seg');
       const n = await segs.count();
       for (let k = 0; k < n; k++) {
+        // same rule as core noticeHit: the segment overlaps the span (it may start before it)
         const st = Number(await segs.nth(k).getAttribute('data-start'));
-        if (st >= a! && st < b!) {
+        const en = Number(await segs.nth(k).getAttribute('data-end'));
+        if (st < b! && en > a!) {
           await segs.nth(k).click();
           break;
         }
@@ -258,7 +359,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     // §26.3 clean run before a deeper spiral pass: answered correctly and sure (so the new part follows)
     if (await page.getByTestId('cleanrun').isVisible()) {
       await page.getByLabel('Your answer').fill(await correctAnswer(page, lang, 'cleanrun'));
-      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Next' }).click();
       continue;
     }
@@ -272,6 +373,17 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Continue' }).click();
       floor.push('echo');
+      continue;
+    }
+    if (await page.getByTestId('listen-card').isVisible()) {
+      floor.push('listen');
+      await answerListen(page);
+      continue;
+    }
+    if (await page.getByTestId('opener-listen').isVisible()) {
+      floor.push('opener');
+      await opts.onFloor?.('opener');
+      await answerListen(page);
       continue;
     }
     for (const k of ['opener', 'natural', 'culture'] as const) {
@@ -294,7 +406,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
           await dontKnow.click();
         } else {
           await typeAnswer(page, 'zzz');
-          await page.getByRole('button', { name: 'Check · sure' }).click();
+          await page.getByRole('button', { name: 'Check', exact: true }).click();
         }
         items++;
         await page.getByTestId('feedback').waitFor();
@@ -302,17 +414,16 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
         continue;
       }
       const wrong = items % 2 === 1;
-      // wrong answers share a letter with the right one (so "I was right" is offered), except the 4th item: "zzz" is
+      // wrong answers keep most letters of the right one (so "I was right" is offered: ≥ 50 % letter overlap), except the 4th item: "zzz" is
       // clearly unrelated and gets no override (ALGORITHMS §3 garbage guard)
       const garbage = items === 3;
       const right = await correctAnswer(page, lang);
-      const answer = !wrong ? right : garbage ? 'zzz' : `${[...right][0] ?? ''}zzz`;
+      // ADR-0070: one extra letter on an answer of 4+ letters is a forgiven typo, so a wrong answer adds three
+      const answer = !wrong ? right : garbage ? 'zzz' : [...right].length >= 4 ? `${right}zzz` : `${right}z`;
       await typeAnswer(page, answer);
-      await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
+      await page.getByRole('button', { name: wrong ? "Check — I'm not sure" : 'Check', exact: true }).click();
       items++;
       await page.getByTestId('feedback').waitFor();
-      const m = page.getByTestId('feedback').getByTestId('mascot');
-      if (await m.count()) reactions.push(((await m.getAttribute('class')) ?? '').replace('mascot-slot', '').trim());
       if (garbage) {
         await page.getByTestId('feedback').waitFor();
         await expect(page.getByTestId('was-right')).toHaveCount(0);
@@ -327,7 +438,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     await page.waitForTimeout(100);
   }
-  return { items, sawIntro, floor, pretests, notices, introExamples, reactions, finished, reasks, bar };
+  return { items, sawIntro, floor, pretests, notices, introExamples, finished, reasks, bar };
 }
 
 /** Leaves a running lesson the way a learner does (PRODUCT_REVIEW §7): X, then "End for now" in the close sheet.
@@ -356,3 +467,9 @@ export async function recalledCount(page: Page, lang: string): Promise<number> {
   return ev.filter((e) => e.kind === 'review' && !voided.has(e.id) && e.taskFormat !== 'pieces' && (e.correct || e.overridden)).length;
 }
 
+
+/** ADR-0074: a word tapped in the reader opens the small word card; this opens the full word sheet from it. */
+export async function moreAboutWord(page: Page): Promise<void> {
+  await page.getByTestId('word-card-more').click();
+  await page.getByTestId('lookup').waitFor();
+}

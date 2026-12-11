@@ -1,7 +1,7 @@
 // Learner check S5 (UI_SPEC §3.3): the main button of a lesson screen is always on screen — Next after a miss with a
 // memory hook, Check under word pieces, and both question and Check with a short viewport (keyboard open). ES pack.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { correctAnswer, ensureTyping, onboard, pickPlace } from './helpers';
+import { correctAnswer, ensureTyping, onboard, pickMinutes, pickPlace, startSession, answerListen } from './helpers';
 
 const LANG = 'es';
 
@@ -23,8 +23,9 @@ async function onScreen(page: Page, el: Locator, what: string): Promise<void> {
 /** Walks through floor cards, pretests, intros and notice items until a recall card shows. */
 async function toRecall(page: Page): Promise<void> {
   for (let guard = 0; guard < 120; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('recall').isVisible()) return;
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) throw new Error('lesson ended');
+    if (await page.getByTestId('stamp-moment').isVisible()) throw new Error('lesson ended');
     if (await page.getByTestId('pretest').isVisible()) {
       await page.getByRole('button', { name: "I don't know" }).click();
       await page.getByTestId('pretest').waitFor({ state: 'detached' });
@@ -58,11 +59,11 @@ async function toRecall(page: Page): Promise<void> {
   throw new Error('no recall card reached');
 }
 
-async function start(page: Page, minutes: string) {
+async function start(page: Page, minutes: `${number} min`) {
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await pickPlace(page, 'desk');
-  await page.getByRole('button', { name: minutes, exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await pickMinutes(page, minutes);
+  await startSession(page);
 }
 
 test('after Check on a miss with a memory hook, Next is on screen and the panel content scrolls', async ({ page }) => {
@@ -74,7 +75,7 @@ test('after Check on a miss with a memory hook, Next is on screen and the panel 
     await toRecall(page);
     await ensureTyping(page);
     await page.getByLabel('Your answer').fill('zzz');
-    await page.getByRole('button', { name: 'Check · not sure' }).click();
+    await page.getByRole('button', { name: "Check — I'm not sure" }).click();
     const fb = page.getByTestId('feedback');
     await fb.waitFor();
     if (await page.getByTestId('rescue').isVisible()) await page.getByRole('button', { name: 'Not now' }).click();
@@ -102,10 +103,12 @@ test('with word pieces, Check is on screen', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 640 });
   await start(page, '15 min');
   for (let guard = 0; guard < 14; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
     await toRecall(page);
-    await page.locator('#answer, [data-testid="pieces"]').first().waitFor();
-    if (await page.getByTestId('pieces').isVisible()) {
-      const check = page.getByTestId('pieces-check').getByRole('button', { name: 'Check · sure' });
+    await page.locator('#answer').waitFor();
+    if (await page.getByTestId('use-pieces').isVisible()) {
+      await page.getByTestId('use-pieces').click();
+      const check = page.getByTestId('pieces-check').getByRole('button', { name: 'Check', exact: true });
       await onScreen(page, check, 'Check with pieces');
       // also after a few pieces are placed
       await page.getByTestId('pieces-bank').getByRole('button').first().click();
@@ -117,7 +120,7 @@ test('with word pieces, Check is on screen', async ({ page }) => {
       return;
     }
     await page.getByLabel('Your answer').fill(await correctAnswer(page, LANG));
-    await page.getByRole('button', { name: 'Check · sure' }).click();
+    await page.getByRole('button', { name: 'Check', exact: true }).click();
     await page.getByTestId('feedback').waitFor();
     await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
@@ -131,7 +134,7 @@ test('viewport height 500 (keyboard open): question, answer field and Check stay
   await toRecall(page);
   await ensureTyping(page);
   const question = page.getByTestId('recall').locator('.prompt-card');
-  const check = page.getByRole('button', { name: 'Check · sure' });
+  const check = page.getByRole('button', { name: 'Check', exact: true });
   await page.getByLabel('Your answer').fill('zzz');
   await onScreen(page, question, 'question');
   await onScreen(page, page.locator('#answer'), 'answer field');
@@ -152,4 +155,23 @@ test('viewport height 500 (keyboard open): question, answer field and Check stay
   if (await page.getByTestId('rescue').isVisible()) await page.getByRole('button', { name: 'Not now' }).click();
   await onScreen(page, fb.getByRole('button', { name: 'Next', exact: true }), 'Next');
   await onScreen(page, fb.locator('.fb-head'), 'verdict');
+});
+
+// Learner check S3: "Keyboard: Enter = Check …" is noise on a phone. A touch-only device (no hover, coarse pointer —
+// the Pixel/iPhone profiles) does not show it; a device with a mouse or keyboard does (the providers' input-kind adapter).
+test('the keyboard hint is hidden on a touch-only device and shown with a mouse/keyboard', async ({ page, browser }) => {
+  test.setTimeout(240_000);
+  await start(page, '5 min');
+  await toRecall(page);
+  await ensureTyping(page);
+  await expect(page.locator('html')).toHaveAttribute('data-input', 'touch');
+  await expect(page.locator('.keys-tip[data-keys]')).toBeHidden();
+  const desk = await browser.newContext({ viewport: { width: 1024, height: 800 }, hasTouch: false, isMobile: false, baseURL: test.info().project.use.baseURL });
+  const p2 = await desk.newPage();
+  await start(p2, '5 min');
+  await toRecall(p2);
+  await ensureTyping(p2);
+  await expect(p2.locator('html')).toHaveAttribute('data-input', 'fine');
+  await expect(p2.locator('.keys-tip[data-keys]')).toBeVisible();
+  await desk.close();
 });

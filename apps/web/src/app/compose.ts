@@ -1,7 +1,8 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
-import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault } from '@lw/providers';
+import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter, withAccepted } from '@lw/core';
+import type { ContentContextRow, ExternalLinks, PackAccept } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, OnDeviceModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
+import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebExternalLinks } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
 import { lazyService } from './lazyService';
@@ -19,19 +20,25 @@ interface PackModule {
   seedFiles: Record<string, () => Promise<unknown>>;
 }
 const PACK_MODULES: PackModule[] = [ja, fr, es];
-/** The packs' worlds, readable before compose (bootstrap preloads the last world's CSS, UI_SPEC §4.1). */
-export const PACK_WORLDS = PACK_MODULES.map((m) => ({ pack: m.pack }));
 
 function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
   const get = async (path: string) => {
     const m = (await mod.seedFiles[path]!()) as { default?: unknown[] } | unknown[];
     return (Array.isArray(m) ? m : (m.default ?? [])) as unknown[];
   };
+  /** ADR-0063: the pack's accepted answers (gap readings and forms, context meanings), when it ships them */
+  const accepted = async (): Promise<PackAccept | undefined> => {
+    const load = mod.seedFiles['seed/accept.json'];
+    if (!load) return undefined;
+    const m = (await load()) as { default?: PackAccept } & PackAccept;
+    return m.default ?? m;
+  };
   return {
     pack: mod.pack,
     contentVersion: mod.contentVersion,
     async loadContent() {
-      return { units: await get('seed/units.json'), contexts: await get('seed/contexts.json') };
+      const [units, contexts, accept] = await Promise.all([get('seed/units.json'), get('seed/contexts.json'), accepted()]);
+      return { units, contexts: withAccepted(contexts as ContentContextRow[], accept) };
     },
     async loadFloor() {
       const lang = mod.pack.manifest.lang;
@@ -57,7 +64,6 @@ export interface PlatformDeps {
   deleteAll(): Promise<void>;
   reload(): void;
   savePref(key: string, value: string): void;
-  readPref(key: string): string | null;
   updateReady: Services['updateReady'];
   /** The only network path (FetchHttp with the request log, PRIVACY P7). */
   http: Http;
@@ -71,6 +77,8 @@ export interface PlatformDeps {
   tts?: Pick<TTS, 'listVoices' | 'speak'>;
   /** Connectivity for the offline badge. */
   online?: Services['online'];
+  /** ADR-0058: external links of the Library corner (default: the browser adapter). */
+  links?: ExternalLinks;
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
@@ -120,7 +128,15 @@ function composeAi(p: PlatformDeps) {
         return undefined;
     }
   };
-  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock), localSpeech, recorderAvailable: async () => (p.recorder ? p.recorder.isAvailable() : false) });
+  // ADR-0066: the browser's built-in model is a small chunk loaded with Settings → AI or the first AI request
+  const ondevice = () => import('@lw/providers/ondevice');
+  let onDeviceModel: Promise<OnDeviceModel> | undefined;
+  const model = () => (onDeviceModel ??= ondevice().then((m) => new m.BrowserOnDeviceModel({ log: (row) => p.repos.core.appendRequestLog(row), now: () => p.clock.now().getTime() })));
+  const onDevice = {
+    model: { status: async () => (await model()).status(), download: async (onProgress?: (x: number) => void) => (await model()).download(onProgress) } satisfies OnDeviceModel,
+    llm: async () => new (await ondevice()).OnDeviceLLM(),
+  };
+  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock), localSpeech, recorderAvailable: async () => (p.recorder ? p.recorder.isAvailable() : false), onDevice });
 }
 
 export function compose(p: PlatformDeps): Services {
@@ -158,8 +174,11 @@ export function compose(p: PlatformDeps): Services {
     backup: lazyService(async () => { const e = await engineNow(); return new e.m.BackupService(p.repos, e.sched, p.sha, p.clock, __APP_VERSION__); }),
     fun: lazyService(async () => new (await engineNow()).m.FunService(p.repos, p.clock, p.rng)),
     mockExam: lazyService(async () => { const e = await engineNow(); return new e.m.MockExamService(p.repos, p.clock, p.rng, () => e.runner.deviceId()); }),
+    quiz: lazyService(async () => { const e = await engineNow(); return new e.m.QuizService(p.repos, e.sched, p.clock, p.rng, () => e.runner.deviceId()); }),
+    drill: lazyService(async () => { const e = await engineNow(); return new e.m.DrillService(p.repos, e.runner, e.sched, p.clock, p.rng); }),
     journey: lazyService(async () => new (await engineNow()).m.JourneyService(p.repos, p.clock)),
-    readPref: p.readPref,
+    corner: lazyService(async () => new (await engineNow()).m.CornerService(p.repos, p.clock, p.rng)),
+    links: p.links ?? new WebExternalLinks(),
     deviceRegion: p.deviceRegion,
     packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
     catalogs,

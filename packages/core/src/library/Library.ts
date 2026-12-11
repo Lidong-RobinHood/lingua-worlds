@@ -2,6 +2,7 @@
 // can-dos by level) and read-only helpers that join it with the learner's real evidence. No engine behaviour:
 // statuses come from the same §8 honest-mastery fold as Progress; nothing here writes or schedules.
 import type { ReviewEvent } from '../model/events';
+import type { ContentUnitRow } from '../model/rows';
 import { masteryFacetsOf, type FacetFlags, type FacetUnit } from '../scheduler/FacetService';
 import { foldMastery, unitMastery, type UnitMasteryState } from '../engine/MasteryService';
 
@@ -18,6 +19,8 @@ export interface LibraryGrammar {
   clusterId: string;
   /** TL pattern / point (may contain notes in `notesLang`). */
   form: string;
+  /** the title in each app language when `form` carries words of the notes language (learner check S2-3) */
+  formGloss?: Record<string, string>;
   /** Short meaning per support language. */
   gloss: Record<string, string>;
   /** Difficulty on the shared scale. */
@@ -74,7 +77,10 @@ export interface PackLibrary {
   /** Language of the curriculum notes (cluster names, domains, error and contrast notes, can-do fallback). */
   notesLang: string;
   levels: LibraryLevelBand[];
-  clusters: { id: string; name: string }[];
+  /** `nameGloss`: the section name in each app language (learner check S2-3); `name` is the notesLang source. */
+  clusters: { id: string; name: string; nameGloss?: Record<string, string> }[];
+  /** set when a grammar entry's `form` is a name in this language (fr/es curriculum), not the target-language pattern */
+  formLang?: string;
   bands: { id: string; rankFrom: number; rankTo: number }[];
   grammar: LibraryGrammar[];
   words: LibraryWord[];
@@ -87,6 +93,14 @@ export type LibraryStatus = 'not-in-course' | UnitMasteryState;
 export function libraryLevelOf(d: number, levels: readonly LibraryLevelBand[]): string | undefined {
   const sorted = [...levels].sort((a, b) => a.upTo - b.upTo);
   return (sorted.find((l) => d <= l.upTo) ?? sorted[sorted.length - 1])?.label;
+}
+
+/** ADR-0064 level rounds: grammar units or words (lexemes) of one Library level. */
+export type LevelPart = 'grammar' | 'words';
+
+/** Units of one Library level (the Library's own rule, `libraryLevelOf`) in one part: words = lexemes, grammar = the rest. */
+export function levelUnitIds(rows: readonly Pick<ContentUnitRow, 'id' | 'kind' | 'difficulty'>[], levels: readonly LibraryLevelBand[], label: string, part?: LevelPart): string[] {
+  return rows.filter((r) => libraryLevelOf(r.difficulty, levels) === label && (part === undefined || (part === 'words') === (r.kind === 'lexeme'))).map((r) => r.id);
 }
 
 /** Search key: NFKC, lower case, Latin combining accents removed (other scripts' marks, e.g. kana voicing, kept). */

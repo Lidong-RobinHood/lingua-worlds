@@ -1,6 +1,6 @@
 # ADR-0048: Playful app shell (tab bar, Today, path, daily minutes ring, first-win onboarding)
 
-- Status: Accepted (owner's choices, 3 Dec 2026). The look and navigation are on the working branch and wait for the owner's merge review.
+- Status: Accepted (owner's choices, 3 Dec 2026). **Superseded by ADR-0056 (Night train) for the look.** The pack colour themes (`ja-sakura`, `fr-cafe`, `es-azulejo`), their scene patterns and their AA reports were **removed on 9 Dec 2026 (owner decision: the classic look goes entirely)**; the reading type for the target language that the themes carried (UI_SPEC §6) moved to each pack's journey data (`reading`, LANGUAGE_PACK_SPEC §3.17d). Mascots, the progress-metaphor album and the world change animation stay. The rest of this ADR is history.
 - Amends: UI_SPEC §2 (routes), §3.1 (onboarding order), §3.2 (Home → Today), §3.3 (feedback panel, finish), §5 (components), §8 (motion); adds §3.18 (Path) and §3.19 (Practice hub). Engine behaviour is unchanged.
 
 ## Context

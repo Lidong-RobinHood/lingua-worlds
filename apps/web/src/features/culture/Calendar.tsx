@@ -2,7 +2,7 @@
 // screen stays out of the Today bundle) — region (the language's own region(s), or the learner's remembered choice, which may
 // be the device region; ADR-0057 amending ADR-0010), coming up, later this year and the
 // archive (nothing is locked by date). Pack data, AI-drafted and visibly unreviewed. Never touches scheduling.
-import { activeEvents, archivedEvents, upcomingEvents } from '@lw/core';
+import { activeEvents, archivedEvents, upcomingEvents, helpLangs } from '@lw/core';
 import type { ActiveEvent, PackCalendarEvent } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
@@ -63,7 +63,7 @@ export function CalendarView({ lang }: { lang: string }) {
     await s.repos.core.putProfileLang({ ...rest, ...(value ? { calendarRegion: value } : {}), updatedAt: s.clock.now().getTime() });
     await reload();
   };
-  const support = profile.supportLangs;
+  const support = helpLangs(profile);
   const when = (a: ActiveEvent) => (a.offsetDays === 0 ? t('calendar.today') : a.offsetDays < 0 ? t('calendar.inDays', { n: -a.offsetDays, date: dayLabel(a.date, uiLang, today) }) : t('calendar.daysAgo', { n: a.offsetDays, date: dayLabel(a.date, uiLang, today) }));
   return (
     <Screen title={t('calendar.title', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>

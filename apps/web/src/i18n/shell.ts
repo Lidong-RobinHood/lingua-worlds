@@ -3,8 +3,6 @@
 // short, calm, kind; no guilt, no points.
 export const shellEn = {
   'tab.nav': 'Main',
-  'tab.today': 'Today',
-  'tab.path': 'Path',
   'tab.practice': 'Practice',
   'tab.library': 'Library',
   'tab.me': 'Me',
@@ -27,8 +25,6 @@ export const shellEn = {
   'finish.reviews': 'recalled',
   'finish.new': 'new',
   'finish.first': 'You just finished your first lesson in {lang}.',
-  'path.title': 'Your path',
-  'path.help': 'Your path follows the course order. Every step is open.',
   'path.none': 'Add a language to see its path.',
   'path.continue': 'Continue',
   'path.chapter': 'Chapter {n}',
@@ -88,7 +84,6 @@ export const shellEn = {
   'lang.manage': 'Manage languages',
   'finish.minute': 'minute',
   'home.resumeLine': 'You stopped after {done} of {n}. Pick up where you left off.',
-  'home.resume': 'Continue',
   'home.resumeFresh': 'Start a new session instead',
   'toast.goal': 'Daily goal: {n} min',
   'toast.saved': 'Saved',
@@ -96,5 +91,5 @@ export const shellEn = {
   'toast.langStopped': '{lang} is paused.',
   'reader.more': 'Show more ({n} more)',
   'practice.lead': 'Extra practice, whenever you like.',
-  'about.provenanceLine': '{units} units · AI-drafted, unreviewed: {pct} %',
+  'about.provenanceLine': '{units} units · written by AI, not yet checked: {pct} %',
 } as const;

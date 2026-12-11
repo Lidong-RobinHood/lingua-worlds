@@ -29,6 +29,12 @@ describe('rotateContext (§5)', () => {
     expect(rotateContext(base({ contexts: cs, facet: 'R', slang: 'off' }))).toBeNull();
     expect(rotateContext(base({ contexts: cs, facet: 'R', slang: 'off', unit: { id: 'u', register: 'slang' } }))!.id).toBe('s');
   });
+  it('avoidIds (ADR-0064 "Practise these") never returns an avoided context and never relaxes; avoidId still relaxes', () => {
+    const cs = ['a', 'b', 'c'].map((id) => ctx(id));
+    for (let i = 0; i < 20; i++) expect(rotateContext(base({ contexts: cs, avoidIds: ['a', 'b'], rng: seededRng(i) }))!.id).toBe('c');
+    expect(rotateContext(base({ contexts: cs, avoidIds: ['a', 'b', 'c'] }))).toBeNull();
+    expect(rotateContext(base({ contexts: [ctx('a')], avoidId: 'a' }))!.id).toBe('a');
+  });
   it('vulgar contexts are never used for production', () => {
     const cs = [ctx('v', { register: 'vulgar' })];
     expect(rotateContext(base({ contexts: cs, facet: 'S', slang: 'on', ownRegisterSuccesses: 9, unit: { id: 'u', register: 'vulgar' } }))).toBeNull();

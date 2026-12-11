@@ -1,37 +1,43 @@
 // UI_SPEC §3.3 session runner: the §9 screen plan (opener → reviews/new → natural moment → culture, echo when needed);
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introExample, introOf, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, uuidv7 } from '@lw/core';
-import type { OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor } from '@lw/core';
+import type { CheckResult, PackTaskCues, PackVarietyNotes, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
+import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
-import { FeedbackPanel, LessonShell } from './Lesson';
+import { FeedbackPanel, LessonShell, type LessonFrame } from './Lesson';
 import { SessionFinish } from './SessionFinish';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
-import { useShell } from '../../state/shell';
 import { usePack, useServices } from '../../state/services';
 import { DeepCard, isDeepOnly } from './DeepCards';
 import { FloorCard } from './FloorCards';
-import { HookNotes, MediaCorner, ThemeNote, loadThemes } from '../memory/Hooks';
+import { ListenCard } from './ListenCard';
+import { HookNotes, MediaCorner, ThemeNote } from '../memory/Hooks';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
-import { mascotMood, nextMoodState, startMood } from './mascotMood';
-import { MascotSlot } from '../../ui/components/Mascot';
+import { planSession } from './planSession';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
 import { Icon } from '../../ui/components/Icon';
 import { ListenButtons } from '../../ui/components/Kit';
 import { TapText } from './TapText';
 import { IntroCard } from './IntroCard';
+import { AnswerLines, GuessVerdict, TypedLine, verdictTitle } from './Verdict';
 import { RESUME_KEY, resumeFor, resumePoint, type ResumePoint } from './resume';
 import { SayIt } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
+import { useJourney } from '../journey/context';
+import { levelGated, placeLevelOf } from '../journey/usePlaceLevel';
+import { WindowView } from '../../ui/components/journey/Scene';
+import { glossOf } from '../../ui/components/journey/vars';
 
-// ADR-0056: the stamp moment replaces the finish screen for a session at a place in the Journey shell (own chunk)
+// ADR-0056: a session at a place ends on the stamp moment (own chunk); the plain finish screen is for the very first
+// lesson of the welcome and for a pack without places
 const StampMoment = lazy(() => import('../journey/StampMoment'));
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
@@ -50,11 +56,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const { profile, langs } = useProfile();
   const lang = query.lang ?? '';
   const entry = usePack(lang);
+  const jny = useJourney();
   const pl = langs.find((l) => l.lang === lang);
   const minutes = Number(query.minutes ?? 5) || 5;
   const sessionId = useRef(id === 'new' ? uuidv7(s.clock, s.rng) : id);
   const startedAt = useRef(s.clock.now().getTime());
-  const shellId = useShell();
   /** ADR-0056: the session's checked production answers, in order (the journal line comes from them). */
   const attempts = useRef<OutputAttempt[]>([]);
   const [items, setItems] = useState<DeepItem[]>([]);
@@ -68,12 +74,18 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [collapsed, setCollapsed] = useState(false);
   const [noticeIdx, setNoticeIdx] = useState(0);
   const [hints, setHints] = useState(0);
+  /** ADR-0059 task cues of the pack (pattern + plain meaning per grammar unit), loaded on demand */
+  const [cues, setCues] = useState<PackTaskCues | undefined>();
+  // ADR-0078: notes where the pack's other variety says it differently
+  const [vnotes, setVnotes] = useState<PackVarietyNotes | undefined>();
   const [sheet, setSheet] = useState<'rescue' | 'leech' | 'saved' | 'done' | undefined>();
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
   const [introCtx, setIntroCtx] = useState<ContentContextRow | undefined>();
   const [result, setResult] = useState<SubmitResult | undefined>();
+  /** learner check 9 Dec 2026: the guess-first answer and its verdict, shown above the new item's explanation */
+  const [guess, setGuess] = useState<{ typed: string | null; check?: CheckResult; expected: string[] } | undefined>();
   const [overridden, setOverridden] = useState(false);
   const [busy, setBusy] = useState(false);
   const [explicit, setExplicit] = useState(false);
@@ -81,7 +93,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
   const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
-  const mood = useRef(startMood());
   /** the calm close sheet (X or browser back); answers are already saved, so leaving loses nothing */
   const [leaving, setLeaving] = useState(false);
   /** ADR-0055 addendum: a way to speak on this device (recogniser or recorder) — the optional "Say it" card needs one */
@@ -89,7 +100,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** opening scenes the lesson this one continues already showed (and, once planned, this lesson's own) */
   const seenScenes = useRef<string[]>([]);
   const guardLeave = nav.guardLeave;
-  const guarded = id !== 'new' && phase !== 'end' && phase !== 'empty';
+  /** learner check S3: a reload on the first lesson's finish — the lesson is done, the welcome goes on */
+  const [firstDone, setFirstDone] = useState(false);
+  const guarded = id !== 'new' && phase !== 'end' && phase !== 'empty' && !firstDone;
   useEffect(() => {
     if (!guarded || !guardLeave) return;
     guardLeave((to) => {
@@ -99,26 +112,55 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     });
     return () => guardLeave(undefined);
   }, [guarded, guardLeave]);
+  useEffect(() => {
+    if (firstDone) nav.go('/onboarding/goal', { replace: true });
+  }, [firstDone, nav]);
 
   useEffect(() => {
-    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}${query.place ? `&place=${encodeURIComponent(query.place)}` : ''}`, { replace: true });
-  }, [id, nav, lang, minutes, query.context, query.sound, query.first, query.resume, query.place]);
+    if (id === 'new') nav.go(`/session/${sessionId.current}?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${query.context ?? 'home'}${query.sound === 'off' ? '&sound=off' : ''}${query.first === '1' ? '&first=1' : ''}${query.resume === '1' ? '&resume=1' : ''}${query.place ? `&place=${encodeURIComponent(query.place)}` : ''}${query.level ? `&level=${encodeURIComponent(query.level)}&part=${query.part === 'words' ? 'words' : 'grammar'}` : ''}`, { replace: true });
+  }, [id, nav, lang, minutes, query.context, query.sound, query.first, query.resume, query.place, query.level, query.part]);
+
+  // ADR-0056 phase 3: a session started elsewhere (Trip, Practice, Library, a language sheet) happens at today's place
+  // too, so it wears the same frame and ends on the same stamp. Not the very first lesson of onboarding.
+  const needPlace = id !== 'new' && query.first !== '1' && !query.place && jny.ready && jny.lang === lang && !!jny.journey?.places.length;
+  const profileId0 = profile?.id;
+  useEffect(() => {
+    if (!needPlace || !profileId0) return;
+    let live = true;
+    // level + visits (owner 9 Dec 2026): today's place is always an open one
+    const level = levelGated(jny.journey) ? placeLevelOf(s, profileId0, lang).catch(() => undefined) : Promise.resolve(undefined);
+    void Promise.all([s.journey.stamps(profileId0, lang), level]).then(([x, lv]) => {
+      const today = todayPlace(openPlaces(jny.journey?.places ?? [], lv, x.stamps), x.stamps, s.clock.localDayKey(s.clock.now()));
+      if (!live || !today) return;
+      const rest = Object.entries(query).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+      nav.go(`/session/${id}?${rest}&place=${encodeURIComponent(today.place.id)}`, { replace: true });
+    });
+    return () => {
+      live = false;
+    };
+  }, [needPlace, profileId0]);
 
   useEffect(() => {
     if (!profile || !pl || !entry) return;
     let live = true;
-    const calibrationLangs = langs.filter((l) => l.role === 'study').map((l) => l.lang);
     const soundOff = query.sound === 'off';
     void (async () => {
-      const floor = await entry.loadFloor();
-      const themed = await loadThemes(entry.pack); // §9.7 theme of the day (ADR-0053)
+      // learner check S3: a reload on the first lesson's finish must not start another lesson nor skip the welcome's
+      // remaining questions — a first lesson already done goes on to them
+      if (query.first === '1' && id !== 'new' && (await s.repos.core.listSessions(profile.id, 20)).some((r) => r.id === id && r.completed)) {
+        if (live) setFirstDone(true);
+        return;
+      }
+      // ADR-0059: the task cues for the cards
+      void entry.pack.cues?.load().then((c) => live && setCues(c), () => undefined);
+      void entry.pack.varietyNotes?.load().then((n) => live && setVnotes(n), () => undefined);
       // "Continue where you left off": the opener stays (floor) but does not replay the scene already met
       const left = query.resume === '1' ? resumeFor(await s.repos.core.getSetting<ResumePoint | null>(profile.id, RESUME_KEY), lang, s.clock.localDayKey(s.clock.now())) : undefined;
-      const resumed = left ? { resumed: { sceneIds: left.scenes ?? [] } } : {};
-      const p = await s.runner.plan({ profileId: profile.id, lang, minutes, profile: pl.profile, supportLangs: profile.supportLangs, calibrationLangs, manifest: entry.pack.manifest, floor, ...(themed ? { themes: themed.themes } : {}), soundOff, context: (query.context ?? 'home') as PickerContext, ...resumed, ...(entry.pack.text.segmentWords ? { tokenize: entry.pack.text.segmentWords } : {}) });
+      // learner check S3: planned exactly as the ticket plans it (floor, manifest, §9.7 theme of the day, sound); pieces
+      // from the pack's splitter or its build-time tokens (ADR-0059)
+      const { plan: p, list, themed } = await planSession({ s, entry, profile, langs, lang, minutes, context: query.context ?? 'home', soundOff, withPieces: true, ...(query.first === '1' ? { tapsOnly: true } : {}), ...(query.place && query.first !== '1' ? { place: query.place } : {}), ...(left ? { resumed: { sceneIds: left.scenes ?? [] } } : {}), ...(query.level ? { focus: { level: query.level, ...(query.part === 'words' || query.part === 'grammar' ? { part: query.part } : {}) } } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
-      const list: DeepItem[] = p.deep ? p.deep.items : p.screen ? p.screen.items : p.steps.map((st) => ({ kind: 'review', id: st.task.unitId, step: st, production: false, seconds: 0 }));
       setFloorReport(p.deep?.floor ?? p.screen?.floor);
       const used = p.deep?.theme ?? p.screen?.theme;
       const th = used ? themed?.themes.find((y) => y.id === used.id) : undefined;
@@ -208,6 +250,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const resumable = !!profile && pl?.role === 'study' && query.first !== '1';
   const profileId = profile?.id;
   const done = phase === 'end' || phase === 'empty';
+  // learner check round 6 (N2): the end of the lesson (stamp moment, first-lesson finish) replaces the last card inside the
+  // same route, so the route's scroll reset does not run; on a short screen the page kept the card's scroll (≈ 48 px at
+  // 320 × 568) and the heading opened out of sight. The end always opens at the top.
+  useLayoutEffect(() => {
+    if (done) nav.toTop?.();
+  }, [done, nav]);
   useEffect(() => {
     if (!resumable || !profileId || phase === 'loading') return;
     const now = s.clock.now();
@@ -221,6 +269,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const step = stepOf(item);
   const next = () => {
     s.clips.stop();
+    setGuess(undefined);
     setPhase('loading');
     setI(i + 1);
     void enter(items, i + 1);
@@ -263,7 +312,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         format,
         context: (query.context ?? 'home') as PickerContext,
       });
-      mood.current = nextMoodState(mood.current, r.check.correct);
       setResult(r);
       // ADR-0056: checked production answers are the journal's candidates (the line itself is chosen in core)
       if (step.task.checkWith === 'pack') attempts.current.push({ text: step.task.text, ...(step.task.blank ? { blank: step.task.blank } : {}), response: answer, correct: r.check.correct, exact: r.check.partial == null, format });
@@ -281,12 +329,14 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     }
   }
 
-  async function pretest(answer: string | null, confidence?: 'sure' | 'unsure') {
+  async function pretest(answer: string | null, confidence?: 'sure' | 'unsure', format: 'typed' | 'pieces' = 'typed') {
     if (!step || !profile || !pl) return;
     setBusy(true);
     try {
-      const r = await s.runner.pretest({ step, pack, profileId: profile.id, sessionId: sessionId.current, response: answer, ...(confidence ? { confidence } : {}), rtMs: s.clock.now().getTime() - shownAt.current, mode: pl.accentStrictness });
+      const r = await s.runner.pretest({ step, pack, profileId: profile.id, sessionId: sessionId.current, response: answer, ...(confidence ? { confidence } : {}), rtMs: s.clock.now().getTime() - shownAt.current, mode: pl.accentStrictness, hintsUsed: hints, format });
+      setHints(0);
       setCollapsed(r.collapse);
+      setGuess({ typed: answer, ...(r.check ? { check: r.check } : {}), expected: r.expected });
       setPhase('intro');
     } finally {
       setBusy(false);
@@ -295,7 +345,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
 
   async function saveHook(type: MnemonicRow['type'], text: string, source: MnemonicRow['source']) {
     if (!step || !profile) return;
-    const re = await s.runner.saveHook({ pack, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, type, text, source, supportLangs: profile.supportLangs });
+    const re = await s.runner.saveHook({ pack, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, type, text, source, supportLangs: helpLangs(profile) });
     if (re) {
       const item: PlanItem = { kind: 'review', id: `retest:${re.task.unitId}|${re.task.facet}`, step: re, production: re.task.checkWith === 'pack', seconds: 0 };
       // the hooked re-test replaces a pending re-ask of the same card
@@ -317,7 +367,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     setBusy(true);
     try {
       const r = await s.runner.submit({ step: { task }, pack, profileId: profile.id, sessionId: sessionId.current, profile: pl.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: 0, mode: pl.accentStrictness, cleanRun: true });
-      mood.current = nextMoodState(mood.current, r.check.correct);
       setClean({ idx: clean.idx, results: [...clean.results, r] });
       setStats((x) => countAnswer(x, { format: 'typed', isNew: false, correct: r.check.correct }));
       if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
@@ -357,9 +406,25 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   // UI_SPEC §3.3: progress over the planned items, so a re-ask never grows the total or moves the bar back
   const prog = progressOf(items, i);
   const progress = prog.total ? t('session.progress', { i: prog.at, n: prog.total }) : '';
-  const footer = step?.task.unreviewed ? <p className="muted small">{t('common.unreviewed')}</p> : null;
+  const footer = step?.task.unreviewed ? <p className="muted small unreviewed-note" data-testid="unreviewed">{t('common.unreviewed')}</p> : null;
+  /** ADR-0059: the plain cue of a unit in the app language (pattern + meaning), from the pack cues, else its gloss */
+  // learner check S2-4: `answer` = the card's expected answer, so a unit with several forms names the one it uses
+  const cueOf = (unitId: string, answer?: string) => taskCueFor({ unitId, cues, glosses: step?.intro?.id === unitId ? step.intro.glosses : undefined, langs: helpLangs(profile), answer });
+  const hint = () => setHints((h) => h + 1);
 
-  const shell = { i: prog.done, n: prog.total, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet };
+  // ADR-0056 phase 3: a session at a place is shown inside the window-view frame. Learner check S3: the very first lesson
+  // of the welcome too, at today's place (the first place) — it wears the frame but writes no stamp (P1, amended)
+  const firstPlace = query.first === '1' && jny.lang === lang && jny.journey ? todayPlace(jny.journey.places, [], s.clock.localDayKey(s.clock.now()))?.place.id : undefined;
+  const placeId = query.first !== '1' ? query.place : firstPlace;
+  const at = placeId && jny.lang === lang ? jny.journey?.places.find((p) => p.id === placeId) : undefined;
+  const readers = helpLangs(profile);
+  const frame: LessonFrame | undefined = at && {
+    title: at.name.text,
+    titleLang: pack.manifest.bcp47,
+    sub: `${glossOf(at.name, readers)} · ${glossOf(at.city, readers)}`,
+    window: <WindowView strip scene={at.scene} label={jny.tj('journey.window', { place: glossOf(at.name, readers) })} />,
+  };
+  const shell = { i: prog.done, n: prog.total, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet, ...(frame ? { frame } : {}) };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>
@@ -378,6 +443,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const onDone = () => nav.go(query.first === '1' ? '/onboarding/goal' : '/', { replace: true });
     const classic = (
       <SessionFinish
+        lang={lang}
         sessionId={sessionId.current}
         startedAt={startedAt.current}
         recalled={stats.recalled}
@@ -386,12 +452,13 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         onMore={oneMore}
         onDone={onDone}
         {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
+        {...(at ? { place: { scene: at.scene, nameTl: at.name.text, tlLang: pack.manifest.bcp47, city: glossOf(at.city, readers) } } : {})}
       />
     );
-    if (shellId !== 'journey' || !place) return classic;
+    if (!place) return classic;
     return (
       <Suspense fallback={<Skeleton label={t('common.loading')} />}>
-        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} onMore={oneMore} onDone={onDone} fallback={classic} />
+        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} pieces={stats.pieces} onMore={oneMore} onDone={onDone} fallback={classic} />
       </Suspense>
     );
   }
@@ -414,8 +481,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const floorExtra = (it: PlanItem) => {
     const th = themeRef.current;
     if (!th) return undefined;
-    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} entry={entry} theme={th.theme} support={profile.supportLangs} />;
-    if (it.kind === 'culture' && th.culture && th.tip) return <MediaCorner pack={pack} tip={th.tip} support={profile.supportLangs} />;
+    if (it.kind === 'opener' && th.scene) return <ThemeNote pack={pack} entry={entry} theme={th.theme} support={helpLangs(profile)} />;
+    if (it.kind === 'culture' && th.culture && th.tip) return <MediaCorner pack={pack} tip={th.tip} support={helpLangs(profile)} />;
     return undefined;
   };
   if (phase === 'floor' && item)
@@ -430,33 +497,42 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             all={items}
             pack={pack}
             clips={s.clips}
-            support={profile.supportLangs}
+            support={helpLangs(profile)}
             situations={[...new Set(items.flatMap((x) => { const sit = situationOf(x); return sit ? [sit] : []; }))]}
             now={() => s.clock.now().getTime()}
             onCapture={async (text) => void (await s.runner.capture({ profileId: profile.id, lang, text, sessionId: sessionId.current }))}
             onDone={next}
           />
+        ) : item.kind === 'listen' ? (
+          <ListenCard
+            key={i}
+            task={(item as Extract<PlanItem, { kind: 'listen' }>).listen}
+            pack={pack}
+            clips={s.clips}
+            now={() => s.clock.now().getTime()}
+            onAnswer={(r) => {
+              const task = (item as Extract<PlanItem, { kind: 'listen' }>).listen;
+              if (task.kind === 'meaning' && r.choice !== undefined) void s.runner.listenAnswer({ profileId: profile.id, lang, sessionId: sessionId.current, profile: pl.profile, task, choice: r.choice, rtMs: r.rtMs, replays: r.replays });
+            }}
+            onDone={next}
+          />
         ) : (
-          <FloorCard key={i} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={profile.supportLangs} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
+          <FloorCard key={i} now={() => s.clock.now().getTime()} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={helpLangs(profile)} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
         )}
-        <p className="muted small">{t('common.unreviewed')}</p>
+        <p className="muted small unreviewed-note">{t('common.unreviewed')}</p>
       </LessonShell>
     );
-
-  const situation = step ? <p className="muted">{t('session.situation', { s: step.task.situation })}</p> : null;
 
   if (phase === 'cleanrun' && step?.cleanRun?.[clean.idx]) {
     const task = step.cleanRun[clean.idx]!;
     return (
       <LessonShell {...shell}>
         <span className="badge">{t('cleanRun.title')}</span>
-        <p className="muted small">{t('cleanRun.intro', { i: clean.idx + 1, n: step.cleanRun.length })}</p>
-        <p className="muted">{t('session.situation', { s: task.situation })}</p>
-        <RecallCard pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void cleanSubmit(a, c)} disabled={busy} testId="cleanrun" />
+        <RecallCard pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void cleanSubmit(a, c)} disabled={busy} testId="cleanrun" intro={t('cleanRun.intro', { i: clean.idx + 1, n: step.cleanRun.length })} />
         <button type="button" className="linkbtn" onClick={toFirstEncounter}>
           {t('cleanRun.showAnyway')}
         </button>
-        {task.unreviewed && <p className="muted small">{t('common.unreviewed')}</p>}
+        {task.unreviewed && <p className="muted small unreviewed-note">{t('common.unreviewed')}</p>}
       </LessonShell>
     );
   }
@@ -469,15 +545,14 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <Sentence pack={pack} task={task} reveal />
         <FeedbackPanel
           tone={r?.check.correct ? 'ok' : 'retry'}
-          title={r?.check.correct ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
-          mascot={<MascotSlot {...mascotMood(mood.current, !!r?.check.correct)} />}
+          title={verdictTitle(t, r?.check)}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={() => void cleanNext()}>
               {t('session.next')}
             </button>
           }
         >
-          <p lang={task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang}>{t('session.answerWas', { a: task.expected.join(' · ') })}</p>
+          <AnswerLines expected={task.expected} lang={task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang} />
         </FeedbackPanel>
       </LessonShell>
     );
@@ -498,9 +573,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   if (phase === 'pretest' && step?.pretest)
     return (
       <LessonShell {...shell}>
-        <span className="badge">{t('pretest.title')}</span>
-        <p className="muted">{t('session.situation', { s: step.pretest.situation })}</p>
-        <RecallCard pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c) => void pretest(a, c)} onDontKnow={() => void pretest(null)} disabled={busy} />
+        <span className="badge" data-tone="quiet" data-testid="pretest-badge">{t('pretest.title')}</span>
+        <RecallCard pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c, f) => void pretest(a, c, f)} onDontKnow={() => void pretest(null)} disabled={busy} intro={t('pretest.intro')} cue={cueOf(step.pretest.unitId, step.pretest.expected[0])} onHint={hint} {...(step.pretestPieces ? { pieces: step.pretestPieces } : {})} />
         {footer}
       </LessonShell>
     );
@@ -513,6 +587,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
           key={`${i}:${noticeIdx}`}
           task={n}
           pack={pack}
+          cue={cueOf(n.unitId, n.text.slice(n.span[0], n.span[1]))}
           clips={s.clips}
           now={() => s.clock.now().getTime()}
           onTapped={(hit, rtMs) => void s.runner.notice({ step, pack, notice: n, hit, profileId: profile.id, sessionId: sessionId.current, rtMs })}
@@ -528,11 +603,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   }
 
   if (phase === 'intro' && step) {
-    const info = unit ? introOf(unit, profile.supportLangs) : undefined;
+    const info = unit ? introOf(unit, helpLangs(profile), pack.manifest.grammarFormLang) : undefined;
     return (
       <LessonShell {...shell}>
-        <IntroCard entry={entry} info={info} picked={introCtx} support={profile.supportLangs} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
-          <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />
+        {guess && step.pretest && <GuessVerdict pack={pack} task={step.pretest} typed={guess.typed} check={guess.check} expected={guess.expected} />}
+        <IntroCard entry={entry} info={info} cue={cueOf(step.task.unitId)} picked={introCtx} notes={varietyNotesFor(pack.manifest, vnotes, [step.task.unitId, introCtx?.id])} support={helpLangs(profile)} collapsed={collapsed} onExpand={() => setCollapsed(false)}>
+          <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} />
         </IntroCard>
         {footer}
         <button
@@ -556,8 +632,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     return (
       <LessonShell {...shell}>
         {breakNote}
-        {situation}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} onHint={() => setHints(1)} testId="recall" {...(step.reask ? { onDontKnow: () => void submit('', 'unsure') } : {})} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} cue={cueOf(step.task.unitId, step.task.checkWith === 'pack' ? step.task.expected[0] : undefined)} onHint={hint} testId="recall" {...(step.reask ? { onDontKnow: () => void submit('', 'unsure') } : {})} />
         {footer}
       </LessonShell>
     );
@@ -576,18 +651,21 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         </div>
         <FeedbackPanel
           tone={ok ? 'ok' : 'retry'}
-          title={ok && !result.check.partial ? `✓ ${t('session.correct')}` : pack.manifest.copy.almost}
-          mascot={<MascotSlot {...mascotMood(mood.current, ok)} />}
+          title={verdictTitle(t, result.check)}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={next}>
               {t('session.next')}
             </button>
           }
         >
+          {/* learner check 9 Dec 2026: the answered sentence stays in view inside the panel, the answer marked */}
+          <div className="fb-sentence" data-testid="fb-sentence">
+            <Sentence pack={pack} task={step.task} reveal />
+          </div>
           <ListenButtons clips={s.clips} lang={pack.manifest.lang} clipHash={step.task.clipHash} />
-          {ok && result.check.partial && <p data-testid="partial">{t(`session.partial.${result.check.partial}`)}</p>}
-          <p lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang}>{t('session.answerWas', { a: step.task.expected.join(' · ') })}</p>
-          {!ok && result.event.misconception && <p>{t('session.youWrote', { x: typed, y: result.expected })}</p>}
+          <TypedLine typed={typed} check={result.check} expected={result.expected} />
+          <AnswerLines expected={step.task.expected} lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang} />
+          <VarietyNotes notes={varietyNotesFor(pack.manifest, vnotes, [step.task.contextId])} support={helpLangs(profile)} />
           {step.task.cue && (
             <p className="muted" lang={step.task.cueLang}>
               {step.task.cue}
@@ -600,12 +678,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
-          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={profile.supportLangs} quiet={!!footer} />}
+          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} labelExamples />}
         {sheet === 'rescue' && (
           <RescueSheet
             pack={pack}
             unitId={step.task.unitId}
-            support={profile.supportLangs}
+            support={helpLangs(profile)}
             onSave={(type, text, source) => void saveHook(type, text, source)}
             onDecline={(never) => {
               void s.runner.declineRescue({ lang, profileId: profile.id, unitId: step.task.unitId, facet: step.task.facet, never });

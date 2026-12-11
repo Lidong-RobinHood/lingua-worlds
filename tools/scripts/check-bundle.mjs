@@ -11,9 +11,9 @@ const KB = 1024;
 const BUDGET = {
   html: 14 * KB, // HTML + critical CSS (gz)
   initialJs: 150 * KB, // gz
-  worldCss: 12 * KB, // gz, per world
   fonts: 150 * KB, // WOFF2 on first load
-  precache: 1.5 * KB * KB, // install without packs
+  precache: 1650 * KB, // install without packs (owner decisions 9 Dec 2026: 1536 → 1600 → 1650 KB)
+  perLanguage: 160 * KB, // + this per bundled language for its clip list clips/<lang>/index.json (owner decision 10 Dec 2026)
 };
 
 const mfPath = join(DIST, '.vite/manifest.json');
@@ -48,24 +48,20 @@ const fontFiles = new Set();
 for (const f of css) for (const m of readFileSync(join(DIST, f), 'utf8').matchAll(/url\(([^)]+\.woff2)\)/g)) fontFiles.add(m[1].replace(/^['"]?(\.\/|\/[^)]*?assets\/)?/, 'assets/').replace(/['"]$/, ''));
 const fonts = [...fontFiles].filter((f) => existsSync(join(DIST, f))).reduce((t, f) => t + size(f), 0);
 
-// world CSS: chunks whose source lives in a worlds folder
-const worldCss = Object.entries(mf)
-  .filter(([k]) => /\/worlds?\//.test(k))
-  .flatMap(([, c]) => [...(c.css ?? []), ...(c.file.endsWith('.css') ? [c.file] : [])]);
-
 // precache list from the generated service worker, minus pack content
 const packFiles = new Set(Object.entries(mf).filter(([k]) => /packages\/packs\//.test(k)).map(([, c]) => c.file));
 const sw = readFileSync(join(DIST, 'sw.js'), 'utf8');
 const pre = [...sw.matchAll(/url:"([^"]+)"/g)].map((m) => m[1]);
 const precache = pre.filter((f) => !packFiles.has(f)).reduce((t, f) => t + size(f), 0);
+const languages = pre.filter((f) => /^clips\/[^/]+\/index\.json$/.test(f)).length;
+const precacheBudget = BUDGET.precache + languages * BUDGET.perLanguage;
 const packPre = pre.filter((f) => packFiles.has(f)).reduce((t, f) => t + size(f), 0);
 
 const rows = [
   ['HTML + critical CSS (gz)', critical, BUDGET.html],
   ['Initial JS (gz)', initialJs, BUDGET.initialJs],
   ['Fonts on first load', fonts, BUDGET.fonts],
-  ['Precached install (no packs)', precache, BUDGET.precache],
-  ...worldCss.map((f) => [`World CSS ${f} (gz)`, gz(f), BUDGET.worldCss]),
+  [`Precached install (no packs, ${languages} clip lists)`, precache, precacheBudget],
 ];
 let fail = 0;
 for (const [name, v, b] of rows) {

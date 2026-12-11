@@ -3,8 +3,6 @@ import type { shellEn } from './shell';
 
 export const shellDe: Record<keyof typeof shellEn, string> = {
   'tab.nav': 'Hauptmenü',
-  'tab.today': 'Heute',
-  'tab.path': 'Pfad',
   'tab.practice': 'Üben',
   'tab.library': 'Bibliothek',
   'tab.me': 'Ich',
@@ -27,8 +25,6 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'finish.reviews': 'abgerufen',
   'finish.new': 'neu',
   'finish.first': 'Du hast gerade deine erste Lektion in {lang} geschafft.',
-  'path.title': 'Dein Pfad',
-  'path.help': 'Der Pfad folgt der Kursreihenfolge. Jeder Schritt ist offen.',
   'path.none': 'Füge eine Sprache hinzu, um ihren Pfad zu sehen.',
   'path.continue': 'Weiter',
   'path.chapter': 'Kapitel {n}',
@@ -88,7 +84,6 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'lang.manage': 'Sprachen verwalten',
   'finish.minute': 'Minute',
   'home.resumeLine': 'Du hast nach {done} von {n} aufgehört. Mach dort weiter.',
-  'home.resume': 'Weiter',
   'home.resumeFresh': 'Lieber neu beginnen',
   'toast.goal': 'Tagesziel: {n} Min.',
   'toast.saved': 'Gespeichert',
@@ -96,5 +91,5 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'toast.langStopped': '{lang} ist pausiert.',
   'reader.more': 'Mehr zeigen (noch {n})',
   'practice.lead': 'Zusätzliches Üben, wann immer du magst.',
-  'about.provenanceLine': '{units} Einheiten · KI-Entwurf, nicht geprüft: {pct} %',
+  'about.provenanceLine': '{units} Einheiten · von KI geschrieben, noch nicht geprüft: {pct} %',
 };

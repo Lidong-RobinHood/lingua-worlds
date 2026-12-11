@@ -56,7 +56,7 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `SESSION_MINUTES` / `EPISODE_MINUTES` | screen sessions 2/5/15/30/60; audio episodes 10/15/20/30/45 **[ADR-0003]** | §9, §10, §12 |
 | `MAX_BLOCKS` | `{2:1, 5:1, 10:1, 15:2, 20:2, 30:2, 45:3, 60:3}` | §10 |
 | `FLOOR_OVERHEAD_MIN` | `{2: 0.4, 5: 0.8, 10: 1, 15: 1.2, 20: 1.5, 30: 2, 45: 2.5, 60: 3}` | §10 |
-| `OPENER_SEC` | first session of the local day 10–20; later sessions ≤ 5 | §9 |
+| `OPENER_SEC` | first session of the local day: one scene, the one closest to 10–20 (`ENGINE_PARAMS_VERSION` 12, ADR-0068: never a second scene to fill the time); later sessions ≤ 5 | §9 |
 | `NATURAL_MOMENT_MIN` | audio seconds `{≤5 min: 8 (2 min) / 15 (5 min), ≥10 min: 45}`; text tokens `{2 min: 25, 5 min: 50, ≥10 min: 150}`; coverage ≥ 0.95 | §9.1 |
 | `RAMP_START_WEEKS` / `RAMP_MAX` | 10 / 1.0 | §10 |
 | `INTERFERENCE_COOLDOWN_HOURS` | 4 (soft) | §10, §23 **[ADR-0017]** |
@@ -123,10 +123,24 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | ~~`PIECES_WHOLE_WORD_MAX`~~ | removed in `ENGINE_PARAMS_VERSION` 8 (no single word is cut into letter chunks at any length; ADR-0047 addendum 3) | §8.1 |
 | `SAY_IT` | `{maxMs: 8000, maxTokens: 24}` (the optional "Say it" moment is offered only on a line with a model clip up to 8 s and up to 24 tokens; ADR-0055 addendum) | §9.5a |
 | *Added for the Journey shell (`ENGINE_PARAMS_VERSION` 7, ADR-0056)* | | |
-| `JOURNAL_VOICE` | `{maxMs: 30000, maxBytes: 600000}` (the optional voice note of a journal entry: at most 30 s and 600 KB, kept in the language database and in backups; no effect on scheduling, ratings or mastery) | DATA_MODEL §0, §3.2; UI_SPEC §3.2a |
+| `JOURNAL_VOICE` | `{maxMs: 30000, maxBytes: 600000}` (the optional voice note of a journal entry: at most 30 s and 600 KB, kept in the language database and in backups; no effect on scheduling, ratings or mastery) | DATA_MODEL §0, §3.2; UI_SPEC §3.2 |
 | *Added for bounded re-asks and whole-word pieces (`ENGINE_PARAMS_VERSION` 8, learner check 7 Dec 2026)* | | |
 | `REASK_MAX_PER_SESSION` | 1 (a missed item is re-asked at most once per session, 3–5 items later inside the same practice stretch; a re-ask that does not fit is dropped and a re-ask missed again goes to FSRS — the session never grows past its plan + one re-ask per item) | §9.4, §26.4 |
 | `PIECES_MAX_PARTS` | 6 (one word is cut only at hyphens/apostrophes, into at most 6 parts; replaces `PIECES_CHUNK`, ADR-0047 addendum 3) | §8.1 |
+| *Added for the Library corner (`ENGINE_PARAMS_VERSION` 9, ADR-0058 Proposed)* | | |
+| `CORNER` | `{articleWords: [80, 180], articleChars: [200, 400], phrases: [3, 5], fetchCount: 3, topicMaxChars: 60, keepMax: 30, generatedSentenceMaxChars: 220, generatedMaxSentences: 16}` (shipped article length in words / characters, phrases per media card, articles per "Fetch new articles" tap, learner topic length, own articles kept per language, clean-up caps for AI-written sentences; reading practice only — no effect on scheduling, ratings or mastery) | UI_SPEC §3.17b, LANGUAGE_PACK_SPEC §3.17e, PROMPTS §7 |
+| `PROMPT_TEMPERATURE.corner` | 0.7 (corner-article@1) | PROMPTS §7 |
+| *Added for the grammar quiz (`ENGINE_PARAMS_VERSION` 10, ADR-0061)* | | |
+| `EVIDENCE_WEIGHT.quiz` / `EVIDENCE_WEIGHT.quizMiss` | 0.5 / 0.5 (a right quiz answer is Hard, a miss is Again, on the grammar unit's entry card; never mastery-eligible, never a recall, transfer or lapse for mastery) | §3.3, §8.1, §8.2 |
+| `QUIZ` | `{items: 8}` (questions per Practice quiz round, the five types mixed, met grammar units only, one question per unit while units last) | §3.3, UI_SPEC §3.19 |
+| *Added for "Your mistakes" and Library level practice (`ENGINE_PARAMS_VERSION` 11, ADR-0064)* | | |
+| `DRILL` | `{items: 8}` (items per "Practise these" round over recent mistakes and per Library level round over met units; normal grading, eligible for mastery only when the round mixes ≥ 2 clusters) | §13a, UI_SPEC §3.19, §3.17a |
+| *Added for typo tolerance (`ENGINE_PARAMS_VERSION` 13, ADR-0070)* | | |
+| `TYPO` | `{minLen: 4, maxEdits: 1}` (a typed TL answer of ≥ 4 letters one letter away — wrong, missing, extra or two neighbours swapped, accents folded — is correct with `partial: 'minor'`, tag `TYPO`: Hard, never mastery-eligible; not when a differing word is itself in the pack's word list; lenient accent mode only) | §3.1 |
+| *Added for listening exercises (`ENGINE_PARAMS_VERSION` 14, ADR-0072)* | | |
+| `LISTEN` | `{minMinutes: 5, estSec: 25}` (one listening item — pick the meaning of a heard sentence of a met unit, or a question about another heard scene — in lessons of ≥ 5 min with sound on, after half the learning items; a meaning answer is a `quiz`-kind event: Hard / Again at 0.5, never mastery-eligible; with sound on the opener asks one question about its scene before showing the text) | §9 |
+| `FOOD_BAND` | `{intermediateFrom: 35, advancedFrom: 62}` (ADR-0076: the food stop at a trip place shows its beginner lines to everyone, intermediate lines from reading position 35, advanced from 62; the place's food culture card is the culture touch of a lesson at that place) | §9 |
+| `SCRIPT_COURSE` | `{passShare: 0.8}` (ADR-0077: a script-course group — e.g. one kana row — counts as practised at 80 % right first answers in its practice; the course writes no review evidence) | §26 |
 
 ---
 
@@ -246,7 +260,7 @@ Unit tests:
 
 ### 3.1 Inputs
 `Grade = { kind, facet, taskFormat: 'choice'|'typedShort'|'typedSentence'|'spoken'|'pieces', spokenRoute?: 'stt'|'typedConfirm'|'selfCompare', reorderTask?, correct?, partial?, confidence?, rtMs?, hintsUsed, replays, overridden, mode, pickerContext, selfReport? }`.
-Correctness comes from the pack's answer checker (`normalise` + accepted variants + inflection engine), or the LLM grader for free production (PROMPTS §3, §5), or — for spoken recall — one of three routes **[ADR-0034]**:
+Correctness comes from the pack's answer checker (`normalise` + accepted variants + inflection engine; one slipped letter counts as correct but weak, `TYPO`, ADR-0070), or the LLM grader for free production (PROMPTS §3, §5), or — for spoken recall — one of three routes **[ADR-0034]**:
 - `stt`: only for items on the pack's **transcript-sensitive list** (`LanguagePack.speech.transcriptSensitive`, LANGUAGE_PACK_SPEC §3.4: items where a learner error would change the words in the transcript, e.g. a wrong verb or particle, not silent agreement or a homophone). Correct = exact normalised target present in the transcript. No browser confidence score is required or used. Speech-graded recalls are **not mastery-eligible** until the per-pack accuracy check (`STT_CHECK`, run by the owner in M5 with their own voice and provider; result stored locally per pack × provider) has passed.
 - `typedConfirm`: the learner says the answer aloud, then types the key form; the typed part is auto-checked. Weight 1.0, eligible like a typed recall of the S facet.
 - `selfCompare` (offline default): the learner types the answer (auto-checked) **and** records a spoken attempt, then plays it against the model clip and marks "matched" / "not yet". Weight `EVIDENCE_WEIGHT.selfCompare` (0.6); eligible for the **spoken track** only (§8.4), never as a pronunciation judgement.
@@ -277,6 +291,8 @@ evaluate(g: Grade, rt: RtClass): { rating?: Rating; weight: number; masteryEligi
     case 'probe':    return { weight: 1.0, masteryEligible: false };                                // seeds via §6.4 only
     case 'pretest':  return { weight: EVIDENCE_WEIGHT.pretest, masteryEligible: false };            // FSRS untouched (§26.1)
     case 'challenge': return { weight: 1.0, masteryEligible: false };                               // seeds via §26.2 only
+    case 'quiz':      return g.correct ? { rating: 2, weight: EVIDENCE_WEIGHT.quiz, masteryEligible: false }  // ADR-0061 grammar quiz:
+                             : { rating: 1, weight: EVIDENCE_WEIGHT.quizMiss, masteryEligible: false };  // counts a little, never mastery
     case 'self_report':
       if (g.selfReport === 'again') return { rating: 1, weight: 1.0, masteryEligible: false };       // failure is trustworthy
       return { rating: 2, weight: EVIDENCE_WEIGHT.self_report, masteryEligible: false };             // 'knew' (screen buttons / recap only) → Hard
@@ -302,6 +318,7 @@ evaluate(g: Grade, rt: RtClass): { rating?: Rating; weight: number; masteryEligi
 - Correct-but-unsure counts as weak (Hard) and never as a mastery recall (binding).
 - "I was right" override: the learner may override an auto-check; the event gets `overridden: true`, rating Hard, weight 0.6, never eligible. It is not offered when the answer shares no letter or character with any accepted answer after normalisation (clearly unrelated input such as "zzz"; `session/overrideOffer.ts`, learner verification 3 Dec 2026).
 - A `why?` probe (§19) may downgrade the rating before it is applied.
+- `quiz` (ADR-0061): the Practice grammar quiz (choose the grammar, which nuance fits, sentence order ★, particle / small word, spot the mistake) — multiple choice with near-miss options outside sessions. A right answer is Hard at `EVIDENCE_WEIGHT.quiz` (0.5), a miss Again at `EVIDENCE_WEIGHT.quizMiss` (0.5), both on the unit's entry card (W, or R for recognition-only), regardless of RT; no sure/unsure, so never a misconception. FSRS moves like any rated event (it has no partial ratings; the weight acts on the level estimate of §6.1 with the `mc4` guess rate). Never mastery-eligible; §8.2 ignores quiz events (no recall, transfer, needs-refresh or revoke), although like any rating they count as the unit's latest rating for the 7-day gap.
 - `reorderTask` = typed reordering tasks (curriculum `core.grammar.sentence_build`, LANGUAGE_PACK_SPEC §3.13a): they train word order and move FSRS, but all words are given, so they are never mastery recalls.
 - Headset buttons can only produce `self_report: 'again'` (Again) or a skip (exposure); "knew" exists only on on-screen buttons and in the 10-second recap (§12) **[ADR-0007]**.
 
@@ -545,7 +562,7 @@ Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the le
 
 ### 8.1 Rules (binding)
 1. **No tiles, no word banks.** Production tasks are typed or spoken. Exception (ADR-0047): the `pieces` easier step — screen only, offered for a new item's first typed attempt, the re-ask after a miss and reviews with stability < `PIECES_MAX_STABILITY_DAYS`, profile setting "Offer word pieces"; never for a single word that the pack does not split (tokeniser, hyphen or apostrophe), whatever its length — it stays typed, no letter chunks (ADR-0047 addenda 2 and 3); distractors are whole words or tokens of other answers; a correct build is Hard at `EVIDENCE_WEIGHT.pieces` and never a mastery recall or transfer.
-2. **MC only for perception** (facet A and audio-discrimination formats), always with ≥ 1 near-miss distractor (differs by one feature: pitch pattern, vowel length, nasal quality, voicing, homophone kanji). Other MC exists only in Mock-Exam mode **[ADR-0005]**.
+2. **MC only for perception** (facet A and audio-discrimination formats), always with ≥ 1 near-miss distractor (differs by one feature: pitch pattern, vowel length, nasal quality, voicing, homophone kanji). Other MC exists only in Mock-Exam mode **[ADR-0005]** and in the Practice grammar quiz (ADR-0061: near-miss options only; Hard / Again at weight 0.5; never mastery-eligible; never a recall, transfer or lapse for mastery).
 3. **Context rotation** over the unit's context pool including register (§5; tiers: 6–10 own contexts for tracked units, own + borrowed for receptive-only lexemes, ≥ 3 for user units).
 4. **Mixed clusters, no revealing headers** (§6.3, §9).
 5. **Sure/unsure**: correct-but-unsure is weak (§3); sure-and-wrong is a misconception (§26.4).
@@ -557,6 +574,7 @@ Unit tests: empty text → 1; 100 tokens with 95 known → 0.95 standard; the le
 ```ts
 onEvent(e: ReviewEvent) {
   const m = mastery(e.unitId, e.facet);
+  if (e.kind === 'quiz') return;                                                      // ADR-0061: quiz answers never touch mastery
   if (e.kind === 'audit' && e.correct === false) return revoke(m, e);                // failed audit revokes
   if (e.rating === 1 && m.masteredAt) {                                               // lapse on a mastered facet
     if (m.needsRefreshSince != null) {                                                // already "needs refresh"
@@ -613,7 +631,7 @@ Unit tests: two eligible recalls 3 days apart → no mastery; 7 d apart, same co
 ### 9.1 Floor slots (binding: every session plan of every length and context **offers** all five; the `FloorReport` records how each was delivered)
 | Slot | Satisfied by |
 |---|---|
-| `VOICE_FIRST` | The first content the learner perceives is target-language audio (pre-generated clip), played before any support-language text or audio. UI chrome (buttons) may be in the UI language. **Text-first fallback**: when the learner has switched sound off for this session ("Sound off" toggle on Home or in the session) or chose `transit-screen` without headphones, the first content is the TL scene line as text with audio on tap; the report records `voiceFirst: 'text-fallback'`. Opener length: `OPENER_SEC` (10–20 s for the first session of the local day, ≤ 5 s afterwards). |
+| `VOICE_FIRST` | The first content the learner perceives is target-language audio (pre-generated clip), played before any support-language text or audio. UI chrome (buttons) may be in the UI language. **Text-first fallback**: when the learner has switched sound off for this session ("Sound off" toggle on Home or in the session) or chose `transit-screen` without headphones, the first content is the TL scene line as text with audio on tap; the report records `voiceFirst: 'text-fallback'`. Opener length: `OPENER_SEC` (first session of the local day: **one** scene, the one closest to 10–20 s — the theme scene when there is one; ≤ 5 s afterwards; ADR-0068). |
 | `WORLD_SCENE` | A world scene: one TL scene line (pack `world.scenes[]`) with its illustration slot on screen, or narrated in audio. |
 | `NATURAL_SPEED_MOMENT` | **One measurable definition [ADR-0030]**: continuous TL input at natural speed — audio played at 1.0× from a full-sentence (or longer) recording or render, no slow variant, no inserted pauses, total ≥ `NATURAL_MOMENT_MIN.audio` (8 s in a 2-min session, 15 s in 5 min, 45 s in ≥ 10 min); or, in text-first fallback, TL text without glosses shown of ≥ `NATURAL_MOMENT_MIN.text` tokens (25 / 50 / 150) — with lexical coverage for this learner ≥ 0.95 (§7: `comfort` or `standard` band). Sources: natural-layer variants, PD passages, poem lines, story lines, human CC0 recordings, LibriVox passages the learner cached. The report records `naturalSource: 'tts' \| 'human' \| 'pd-recording' \| 'text'`. Logged Watch Library minutes are shown beside the slot on Progress; they never satisfy it. (Replaces the earlier name "native moment" and the curriculum manifest's "above the comfort zone" wording.) |
 | `CULTURE_TOUCH` | A culture capsule (≤ 60 s), calendar strip item, proverb, pragmatics scene, or a culture-facet review. |
@@ -832,6 +850,30 @@ recurrenceAlert(tag): boolean = piecesWithTag(tag, 28 d) > 3       // → target
 ```
 Feedback shows at most 3 categories per piece (W1 principle 5).
 Unit tests: duplicate errors increment one row; error cloze created once; focus = top 3; recurrence threshold.
+
+### 13a. "Your mistakes" and focused rounds (`engine/Mistakes.ts`, `session/DrillService.ts`; ADR-0064)
+A read-only view over the review log; nothing new is stored (no reason, no row; the §13 bank keeps its writers).
+```ts
+deriveMistakes(events, now, windowDays = ERROR_FOCUS_WINDOW_DAYS): MistakeGroup[]
+  // miss = kind review | audit | transfer, correct === false, typed text non-empty, not voided ("I was right"), ts in window
+  // fixed = a later event, same unit + facet, correct, no hint, not pieces, not overridden, in ANOTHER context
+  // one row per (facet, context, normalised answer), newest kept; groups per unit, newest first
+mistakeRoundPlan(groups, max = DRILL.items): { unitId, facet, avoid: contextIds[] }[]   // open groups only
+isMixedBlock(items) = distinct(clusterId ?? unitId) >= 2                                   // §8.1 rule 6
+```
+- "Practise these" asks each open unit again on the facet of its newest miss, in a practice context (§5) that is **not**
+  any context it was missed in (and not one with the same sentence); a unit without such a context is left out. A
+  missed item is not re-asked inside the round (it is already in the list); §14 rescue offers apply as in sessions.
+- Library level rounds ask up to `DRILL.items` **met** units of one level (active card; weakest retrievability first)
+  in the part asked (grammar units or words); units not met yet start through a normal lesson limited to that level
+  (frontier and §26.1 unchanged) or the level test (§26.2, never mastery).
+- Both rounds are normal reviews (§3.3 grading, FSRS, §26.4 misconception, §14). A round is a **block**: its events
+  are mastery-eligible only when `isMixedBlock` holds; a single-cluster round is like the remedial block (never eligible).
+  The §8.2 gap and context rules apply unchanged, so a same-day repeat never adds a recall.
+- Rounds sit outside the session plan, like the grammar quiz and the jump-ahead challenge (no immersion-floor slots).
+Unit tests: miss/fix rules (hint, pieces, override, other facet, quiz never fix; void removes); window and dedupe;
+round avoids every missed context; mixed-block rule; level rounds draw only that level's units. Property: the list is
+the same for any order of the events and for a JSON copy (replayable).
 
 ---
 
@@ -1320,6 +1362,7 @@ With the setting "New items in the evening" (default on): after `eveningFromHour
 Unit tests: weight applied only after 17:00; bonus only for items introduced after 17:00 on the previous day; daily budget unchanged.
 
 ### 26.6 Prompt rotation across support languages and modes
+**[ADR-0059]** The learner now has ONE help language (the app language), so the cue language does not rotate in the app: `supportLangs` passed to the engine is `[uiLang]`. The rotation below still applies to cue modes and stays in the engine for a future multi-language option.
 For tasks that show a cue (gloss, translation cue, situation line), `chooseCue(unit, facet, profile, rng)` rotates: cue language over the learner's support languages known at ≥ B2 that the pack's glosses cover (e.g. zh, de, en for the owner), and cue mode over text gloss, TL paraphrase (dial ≥ 3, where the pack has one), audio cue and situation picture. Score = 1 + `CUE_ROTATION_BONUS` (0.3) if the language differs from the unit's last cue + 0.3 if the mode differs; ties by `rng`. False-friend and grammar explanations still follow §23.4. The cue language never affects grading.
 Unit tests: three consecutive reviews of a unit use at least two cue languages when three are available; a language below B2 is never used; explanation language follows §23.4.
 
