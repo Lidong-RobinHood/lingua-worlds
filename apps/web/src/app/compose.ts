@@ -40,6 +40,7 @@ function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
       const [units, contexts, accept] = await Promise.all([get('seed/units.json'), get('seed/contexts.json'), accepted()]);
       return { units, contexts: withAccepted(contexts as ContentContextRow[], accept) };
     },
+    loadUnits: () => get('seed/units.json'),
     async loadFloor() {
       const lang = mod.pack.manifest.lang;
       await clips.prepare?.(lang);

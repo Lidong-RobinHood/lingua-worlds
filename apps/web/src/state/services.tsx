@@ -10,6 +10,8 @@ export interface PackEntry {
   /** Bundled content version (replaces c_* when it changes). */
   contentVersion: string;
   loadContent(): Promise<{ units: unknown[]; contexts: unknown[] }>;
+  /** The units alone (no sentences): cheap to load before the pack is installed. */
+  loadUnits?(): Promise<unknown[]>;
   /** Floor starter set (ALGORITHMS §9); audio is kept only for clips this build actually bundles. */
   loadFloor(): Promise<FloorContent>;
 }
