@@ -135,15 +135,15 @@ export function buildAccept(i: { contexts: Ctx[]; units: Unit[]; tokens?: Record
     const u = units.get(c.unitIds[0] ?? '');
     const span = c.json?.targetSpan;
     if (!u || !span) continue;
-    if (u.kind === 'grammar') {
-      const written = c.text.slice(span[0], span[1]);
-      const reading = gapReading(c.text, span, i.tokens?.[c.id]);
-      const forms = [written, ...sameVariants(written, i.rules.same?.[u.id] ?? [])];
-      const extra = [...(reading ? [reading] : []), ...forms.slice(1)];
-      const uniq = extra.filter((x, k) => x !== written && extra.indexOf(x) === k);
-      if (uniq.length) gap[c.id] = uniq;
-      continue;
-    }
+    // the gap: its reading and interchangeable forms — grammar alternatives, and for words the other variety's word
+    // or spelling (ADR-0063, ADR-0078)
+    const written = c.text.slice(span[0], span[1]);
+    const reading = u.kind === 'grammar' ? gapReading(c.text, span, i.tokens?.[c.id]) : undefined;
+    const forms = [written, ...sameVariants(written, i.rules.same?.[u.id] ?? [])];
+    const extra = [...(reading ? [reading] : []), ...forms.slice(1)];
+    const uniq = extra.filter((x, k) => x !== written && extra.indexOf(x) === k);
+    if (uniq.length) gap[c.id] = uniq;
+    if (u.kind === 'grammar') continue;
     for (const l of i.supportLangs) {
       const gl = u.json.record.glosses?.[l];
       const tr = c.gloss[l];

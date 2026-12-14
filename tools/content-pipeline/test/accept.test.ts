@@ -1,7 +1,7 @@
 // ADR-0063 accepted answers: the gap reading comes only from the build-time tokens (never guessed), interchangeable
 // forms come from the pack's own rule list, and a context meaning is the word its own translation uses.
 import { describe, expect, it } from 'vitest';
-import { gapReading, sameVariants, translationWords } from '../src/seed/accept';
+import { buildAccept, gapReading, sameVariants, translationWords } from '../src/seed/accept';
 
 const toks: [string, string?, string?, string?, string?][] = [['急ぎ', '', 'いそぎ'], ['の'], ['時', '', 'とき'], ['に'], ['限って', '限る', 'かぎる', 'かぎって'], ['、'], ['した', 'する', '', '']];
 const text = '急ぎの時に限って、した';
@@ -47,5 +47,14 @@ describe('translationWords', () => {
   });
   it('no stem in common: nothing (a human or the drafting step adds the word)', () => {
     expect(translationWords('The delivery times are getting longer.', ['lead time'], rules)).toEqual([]);
+  });
+});
+
+describe('buildAccept: word units', () => {
+  it('a word gap also accepts the forms of its `same` groups (the other variety, ADR-0078), like grammar gaps', () => {
+    const units = [{ id: 'es.lexeme.costo', kind: 'lexeme', json: { record: { glosses: { en: 'cost' } } } }];
+    const contexts = [{ id: 'c1', unitIds: ['es.lexeme.costo'], text: 'El costo es alto.', gloss: { en: 'The cost is high.' }, json: { targetSpan: [3, 8] as [number, number] } }];
+    const out = buildAccept({ contexts, units, rules: { same: { 'es.lexeme.costo': [['costo', 'coste']] } }, supportLangs: ['en'] });
+    expect(out.gap).toEqual({ c1: ['coste'] });
   });
 });
