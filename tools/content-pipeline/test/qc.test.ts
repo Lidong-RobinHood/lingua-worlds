@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { coverageAt, formFragments, gapShape, q13, q14, q20, q21, q22, q3, similarity } from '../src/qc/checks.ts';
+import fc from 'fast-check';
 import { pickAllLexemes, pickGrammar, pickSeedLexemes } from '../src/seed/selectSlice.ts';
 import type { GrammarItem, LexemeItem } from '../src/lib/curriculum.ts';
 import type { S1Context } from '../src/qc/schemas.ts';
@@ -106,5 +107,33 @@ describe('gapShape (ADR-0063 gap QC)', () => {
     expect(at('El camión sale el 3 de junio.', 'el 3 de junio').warnings).toEqual(expect.arrayContaining(['digit', '≥ 3 words']));
     expect(at('Nuestra empresa es de Bilbao.', 'es de Bilbao').warnings).toContain('proper name');
     expect(at('Hola, buenos días.', 'Hola').warnings).toEqual([]);
+  });
+});
+
+describe('q14 near-duplicates at scale', () => {
+  // the reference: every pair compared (the original quadratic check)
+  const brute = (all: { unitId: string; text: string }[]) => {
+    const out: string[] = [];
+    for (let i = 0; i < all.length; i++)
+      for (let j = i + 1; j < all.length; j++) {
+        const [a, b] = [all[i]!, all[j]!];
+        if (a.unitId !== b.unitId && a.text.length > 12 && similarity(a.text, b.text) >= 0.9) out.push(`${b.unitId}|${a.unitId}`);
+      }
+    return out.sort();
+  };
+  const near = (all: { unitId: string; text: string }[]) =>
+    q14(all)
+      .filter((f) => f.severity === 'warn')
+      .map((f) => `${f.unitId}|${f.message.replace('near-duplicate of a sentence in ', '')}`)
+      .sort();
+  it('finds exactly the pairs the all-pairs comparison finds', () => {
+    const word = fc.constantFrom('el', 'pedido', 'llega', 'mañana', 'hoy', 'la', 'tienda', 'abre', 'a', 'las', 'nueve', 'y', 'cierra', 'tarde', 'café');
+    const sentence = fc.array(word, { minLength: 2, maxLength: 9 }).map((w) => w.join(' ') + '.');
+    fc.assert(
+      fc.property(fc.array(fc.record({ unitId: fc.constantFrom('u1', 'u2', 'u3', 'u4'), text: sentence }), { maxLength: 40 }), (all) => {
+        expect(near(all)).toEqual(brute(all));
+      }),
+      { numRuns: 200 },
+    );
   });
 });

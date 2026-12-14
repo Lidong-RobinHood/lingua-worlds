@@ -157,11 +157,38 @@ export function q14(all: { unitId: string; text: string }[]): Finding[] {
     if (prev !== undefined) out.push({ check: 'Q14', severity: 'blocker', unitId: c.unitId, message: `duplicate sentence (also in ${prev}): ${c.text}` });
     else seen.set(key, c.unitId);
   }
-  for (let i = 0; i < all.length; i++)
-    for (let j = i + 1; j < all.length; j++) {
-      const [a, b] = [all[i]!, all[j]!];
-      if (a.unitId !== b.unitId && a.text.length > 12 && similarity(a.text, b.text) >= 0.9) out.push({ check: 'Q14', severity: 'warn', unitId: b.unitId, message: `near-duplicate of a sentence in ${a.unitId}` });
-    }
+  // near-duplicates: overlap ≥ 0.9 of the smaller trigram set. A qualifying pair always shares a trigram from the
+  // smaller set's "prefix" (its rarest trigrams, as many as can be missing + 1), so only those pairs are compared —
+  // the same findings as comparing every pair, fast enough for tens of thousands of sentences
+  const sets = all.map((c) => trigrams(c.text));
+  const df = new Map<string, number>();
+  for (const st of sets) for (const t of st) df.set(t, (df.get(t) ?? 0) + 1);
+  const need = (m: number) => {
+    let k = Math.floor(0.9 * m);
+    while (k > 0 && (k - 1) / Math.max(1, m) >= 0.9) k--;
+    while (k / Math.max(1, m) < 0.9) k++;
+    return k;
+  };
+  const post = new Map<string, number[]>();
+  sets.forEach((st, i) => {
+    if (!st.size) return;
+    const sorted = [...st].sort((x, y) => df.get(x)! - df.get(y)! || (x < y ? -1 : x > y ? 1 : 0));
+    for (const t of sorted.slice(0, st.size - need(st.size) + 1)) (post.get(t) ?? post.set(t, []).get(t)!).push(i);
+  });
+  const pairs = new Set<number>();
+  const n = all.length;
+  sets.forEach((st, j) => {
+    for (const t of st) for (const i of post.get(t) ?? []) if (i !== j && sets[i]!.size <= st.size) pairs.add(Math.min(i, j) * n + Math.max(i, j));
+  });
+  for (const key of [...pairs].sort((x, y) => x - y)) {
+    const [i, j] = [Math.floor(key / n), key % n];
+    const [a, b] = [all[i]!, all[j]!];
+    if (a.unitId === b.unitId || a.text.length <= 12) continue;
+    const [x, y] = [sets[i]!, sets[j]!];
+    let inter = 0;
+    for (const t of x) if (y.has(t)) inter++;
+    if (inter / Math.max(1, Math.min(x.size, y.size)) >= 0.9) out.push({ check: 'Q14', severity: 'warn', unitId: b.unitId, message: `near-duplicate of a sentence in ${a.unitId}` });
+  }
   return out;
 }
 
