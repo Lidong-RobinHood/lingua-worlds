@@ -1,7 +1,7 @@
 // ADR-0078 words 1–4,000: frequency ranks meet the curriculum lexicon. Existing entries are matched (reflexive verbs
 // and noun genders included) and get their S0 rank; new lemmas get a band, difficulty and CEFR level from the rank.
 import { describe, expect, it } from 'vitest';
-import { applyReview, bandOf, entryFromDraft, matchRanks, type Band, type Draft } from '../src/freq/lexicon';
+import { applyReview, bandOf, entryFromDraft, matchRanks, refreshFromDrafts, type Band, type Draft } from '../src/freq/lexicon';
 
 const bands: Band[] = [
   { id: 'es.vocab.B01', rankFrom: 1, rankTo: 500, difficultyWindow: [0, 18], exitLabel: 'A1' },
@@ -63,5 +63,20 @@ describe('applyReview (final verifier corrections)', () => {
   it('never lets a fix change the row identity', () => {
     const r = applyReview([d(1, 'a')], [{ fixes: [{ rank: 1, lemma: 'a', set: { rank: 5, lemma: 'q', en: 'y' } as Partial<Draft> }] }]);
     expect(r.drafts[0]).toMatchObject({ rank: 1, lemma: 'a', en: 'y' });
+  });
+});
+
+describe('refreshFromDrafts', () => {
+  const draft = (lemma: string, en: string, keep = true): Draft => ({ rank: 2000, lemma, pos: 'nf', en, de: 'de', zh: 'zh', domain: 'd', register: { value: 'neutral', flags: [] }, transfer: { en: 'none', de: 'none', zh: 'none' }, active: false, variety: null, keep });
+  it('a later review updates the glosses of a word drafted earlier and drops a dropped one; older entries stay untouched', () => {
+    const taken = new Set<string>();
+    const a = entryFromDraft('es', draft('violación', 'rape; violation'), bands, taken);
+    const b = entryFromDraft('es', draft('porno', 'porn'), bands, taken);
+    const old = { ...entryFromDraft('es', draft('casa', 'house'), bands, taken), sources: [{ file: 'build/data/es_lex_1.txt', row: '1' }] };
+    const out = refreshFromDrafts([a, b, old], [draft('violación', 'violation; rape'), draft('porno', 'porn', false), draft('casa', 'home')]);
+    expect(out.map((e) => e.id)).toEqual(['es.lexeme.violación', 'es.lexeme.casa']);
+    expect(out[0]!.glosses.en).toBe('violation; rape');
+    expect(out[0]!.id).toBe(a.id);
+    expect(out[1]!.glosses.en).toBe('house');
   });
 });

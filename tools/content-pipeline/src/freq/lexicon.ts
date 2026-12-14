@@ -122,6 +122,21 @@ export function entryFromDraft(lang: string, d: Draft, bands: Band[], taken: Set
   };
 }
 
+const RANKS_SOURCE = /\/freq\/ranks\.json$/;
+
+/** A rerun of the merge: entries drafted from the S0 ranks follow their (reviewed) draft — glosses, domain, register,
+ * transfer, active — and a dropped draft removes its entry. Entries from the earlier slice are never touched. */
+export function refreshFromDrafts<E extends ReturnType<typeof entryFromDraft>>(entries: readonly E[], drafts: readonly Draft[]): E[] {
+  const out: E[] = [];
+  for (const e of entries) {
+    const d = RANKS_SOURCE.test(e.sources[0]?.file ?? '') ? drafts.find((x) => x.lemma === e.lemma && x.pos === e.pos) : undefined;
+    if (!d) out.push(e);
+    else if (d.keep)
+      out.push({ ...e, glosses: { en: d.en, de: d.de, ...(d.zh ? { zh: d.zh } : {}) }, domain: d.domain, register: { value: d.register.value, flags: d.register.flags }, l1Transfer: { en: d.transfer.en, de: d.transfer.de, zh: d.transfer.zh }, active: d.active });
+  }
+  return out;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const [cmd, pack = ''] = process.argv.slice(2);
   const dir = generatedDir(pack);
@@ -154,6 +169,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const reviewed = applyReview(raw, reviews);
     errors.push(...reviewed.errors);
     const drafts = reviewed.drafts;
+    lex.entries = refreshFromDrafts(lex.entries, drafts);
     const notes: { itemId: string; variety: string; text: string; gloss: Record<string, string> }[] = [];
     const added = [];
     for (const d of drafts) {
