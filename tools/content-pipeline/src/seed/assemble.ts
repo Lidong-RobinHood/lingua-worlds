@@ -63,7 +63,7 @@ for (const id of ids) {
   findings.push(...q22(id, got.ctx), ...q20(id, got.ctx, def.supportLanguages), ...q13(id, got.ctx), ...q3({ id, ...(gi ? { grammar: gi } : { lexeme: l.get(id)! }) }, got.ctx));
 }
 // a word dropped from the lexicon after its batch was written (lexicon review, ADR-0079) is skipped, not built
-for (const extra of byUnit.keys()) if (!ids.includes(extra)) findings.push({ check: 'Q1', severity: 'warning', unitId: extra, message: 'unit not in the slice: skipped' });
+for (const extra of byUnit.keys()) if (!ids.includes(extra)) findings.push({ check: 'Q1', severity: 'warn', unitId: extra, message: 'unit not in the slice: skipped' });
 findings.push(...q14(ids.flatMap((id) => (byUnit.get(id)?.ctx ?? []).map((c) => ({ unitId: id, text: c.text })))));
 
 // ---- floor starter set
