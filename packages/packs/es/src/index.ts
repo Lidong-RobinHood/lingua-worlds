@@ -82,4 +82,4 @@ export const seedFiles: Record<string, () => Promise<unknown>> = {
 };
 
 /** Bump whenever the bundled seed content changes (the app then reloads c_* on the device). */
-export const contentVersion = 'pilot-2026-12-03.2+accept-2';
+export const contentVersion = 'full-2026-12-14.1';

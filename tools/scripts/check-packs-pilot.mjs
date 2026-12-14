@@ -42,7 +42,8 @@ export function pilotChecks(id, dir, read) {
   const tracked = units.filter((u) => u.json?.tier === 'tracked');
   check(`slice ${slice.sliceId}: ≥ ${PILOT.trackedUnits} tracked units`, tracked.length >= PILOT.trackedUnits, `${tracked.length} tracked (${units.filter((u) => u.kind !== 'lexeme').length} grammar, ${units.filter((u) => u.kind === 'lexeme').length} lexemes)`);
   const unitIds = new Set(units.map((u) => u.id));
-  const wantGrammar = grammar.filter((g) => ceilingD !== undefined && g.difficulty <= ceilingD);
+  // recognition-only points are never practised items (selectSlice skips them): they are not owed a unit
+  const wantGrammar = grammar.filter((g) => ceilingD !== undefined && g.difficulty <= ceilingD && !g.register?.recognitionOnly);
   const missingG = wantGrammar.filter((g) => !unitIds.has(g.id));
   check(`every grammar item with d ≤ ${ceilingD ?? '?'} is in the slice (§9.1)`, ceilingD !== undefined && missingG.length === 0, missingG.length ? `${missingG.length} missing, e.g. ${missingG[0].id}` : `${wantGrammar.length} items`);
   const grammarUnits = units.filter((u) => u.kind !== 'lexeme');
