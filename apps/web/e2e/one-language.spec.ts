@@ -48,7 +48,7 @@ test('one current language (JA + ES study): the old bug path, every tab, a deep 
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }, { id: 'es', role: 'study', level: 'beginner' }] });
   // the owner's path: Japanese on Today, another language looked at elsewhere, then the Library tab
   await switchLang(page, 'ja');
-  await expect(page.getByTestId('journal').locator('h1 [lang]')).toHaveAttribute('lang', /^ja/);
+  await expect(page.getByTestId('journal').locator('h1 [lang]').first()).toHaveAttribute('lang', /^ja/);
   await tab(page, 'Trip');
   await switchLang(page, 'es');
   await expectOnly(page, 'es', ES, JA);

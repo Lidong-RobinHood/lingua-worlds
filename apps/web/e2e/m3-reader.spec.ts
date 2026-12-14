@@ -7,7 +7,7 @@ import { dump, onboard, trackForeignRequests, tab, moreAboutWord } from './helpe
 import { axe } from './aiHelpers';
 
 const LANG = 'es';
-const NO_GLOSS = 'es.gram.ES002#3'; // "Los miembros del club de pintura se reúnen …" (pintura: glossary only, no unit)
+const NO_GLOSS = 'es.gram.ES020#1'; // "¿La cita con el dentista? …" (dentista: glossary only, no unit — words 1–4,000 made pintura a unit)
 const AGUA = 'es.gram.ES002#1'; // "Ya estoy en el tren. Hay una cafetería, pero el agua cuesta tres euros."
 const href = (kind: string, id: string) => `#/${kind}/${encodeURIComponent(id)}?lang=${LANG}`;
 type Ev = { kind: string; facet: string; taskType: string; rating?: number; evidenceWeight: number; masteryEligible: boolean };
@@ -58,7 +58,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   // covers every word of the pack texts (100 %, Dec 2026), no ES text reaches the "not in the word list" sheet or the
   // ADR-0051 whole-sentence fallback any more; that path is covered by core/test/unit/{reader,glossary}.test.ts.
   await page.goto(`./${href('read', NO_GLOSS)}`);
-  await page.getByTestId('reader-body').getByRole('button', { name: 'pintura', exact: true }).click();
+  await page.getByTestId('reader-body').getByRole('button', { name: 'dentista', exact: true }).click();
   await moreAboutWord(page);
   await expect(sheet.getByTestId('word-sheet')).toHaveAttribute('data-via', 'glossary');
   await expect(sheet.getByTestId('lookup-gloss').first()).toBeVisible();
@@ -78,7 +78,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   await expect(page.getByRole('status')).toHaveText(/stays “learning” until it has 3 example sentences/);
   await expect(page.getByTestId('captured-unit')).toHaveAttribute('data-status', 'learning');
   await expect(page.getByTestId('captured-unit')).toContainText('learning · 1 of 3 example sentences');
-  await page.getByRole('button', { name: 'Let it go: pintura' }).click();
+  await page.getByRole('button', { name: 'Let it go: dentista' }).click();
   await expect(page.getByText('Your inbox is empty.', { exact: false })).toBeVisible();
   await axe(page);
 
@@ -87,7 +87,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   const caps = (await dump(page, `lingua-worlds:lang-${LANG}`, 'captures')) as { text: string; status: string; source: string }[];
   expect(caps.map((c) => [c.text, c.status, c.source]).sort()).toEqual([
     ['agua', 'added', 'reader'],
-    ['pintura', 'dismissed', 'reader'],
+    ['dentista', 'dismissed', 'reader'],
   ]);
   // a capture never creates cards or review events by itself
   expect(await dump(page, `lingua-worlds:lang-${LANG}`, 'cards')).toEqual([]);

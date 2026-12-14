@@ -299,7 +299,8 @@ export class SeedRunner {
     const meta = await repo.contentMeta();
     if (meta?.packVersion === version) return false;
     const { units, contexts } = await load();
-    await repo.replaceContent({ units, contexts, meta: { packVersion: version, loadedAt: this.clock.now().getTime() } });
+    const unreviewedContexts = contexts.filter((c) => c.review !== 'approved').length;
+    await repo.replaceContent({ units, contexts, meta: { packVersion: version, loadedAt: this.clock.now().getTime(), contexts: contexts.length, unreviewedContexts } });
     return true;
   }
 

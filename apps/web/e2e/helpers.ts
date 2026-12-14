@@ -13,6 +13,31 @@ export function trackForeignRequests(page: Page): string[] {
 }
 
 /** Reads every row of a store (test-only: e2e code may use browser APIs). */
+/** One row by primary key (a full pack has tens of thousands of sentences: never dump c_contexts per answer). */
+export async function getRow(page: Page, db: string, store: string, key: string): Promise<unknown> {
+  return page.evaluate(
+    ([dbName, storeName, k]) =>
+      new Promise<unknown>((resolve, reject) => {
+        const req = indexedDB.open(dbName!);
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const d = req.result;
+          if (!d.objectStoreNames.contains(storeName!)) {
+            d.close();
+            return resolve(undefined);
+          }
+          const one = d.transaction(storeName!, 'readonly').objectStore(storeName!).get(k!);
+          one.onsuccess = () => {
+            resolve(one.result);
+            d.close();
+          };
+          one.onerror = () => reject(one.error);
+        };
+      }),
+    [db, store, key],
+  );
+}
+
 export async function dump(page: Page, db: string, store: string): Promise<unknown[]> {
   return page.evaluate(
     ([dbName, storeName]) =>
@@ -181,25 +206,27 @@ export async function typeAnswer(page: Page, text: string): Promise<void> {
 /** Answers the current recall card correctly by reading its context from lang-<id> (target span). */
 export async function correctAnswer(page: Page, lang: string, testId = 'recall'): Promise<string> {
   const card = page.getByTestId(testId);
-  const rows = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_contexts')) as { id: string; text: string; unitIds: string[]; json: { targetSpan?: [number, number] } }[];
+  type Ctx = { id: string; text: string; unitIds: string[]; json: { targetSpan?: [number, number] } };
+  const dbName = `lingua-worlds:lang-${lang}`;
   // the card can re-render between screens (seen on WebKit): read until its context id names a stored context
   let ctxId: string | null = null;
   let check: string | null = null;
+  let ctx: Ctx | undefined;
   for (let k = 0; k < 50; k++) {
     await card.waitFor();
     ctxId = await card.getAttribute('data-context');
     check = await card.getAttribute('data-check');
-    if (rows.some((r) => r.id === ctxId)) break;
+    ctx = ctxId ? ((await getRow(page, dbName, 'c_contexts', ctxId)) as Ctx | undefined) : undefined;
+    if (ctx) break;
     await page.waitForTimeout(100);
   }
-  const ctx = rows.find((r) => r.id === ctxId);
   if (!ctx) throw new Error(`no stored context for card context ${String(ctxId)}`);
   if (check === 'pack') {
     const [a, b] = ctx.json.targetSpan ?? [0, ctx.text.length];
     return ctx.text.slice(a, b);
   }
-  const units = (await dump(page, `lingua-worlds:lang-${lang}`, 'c_units')) as { id: string; json: { record: { glosses?: Record<string, string> } } }[];
-  const g = units.find((u) => u.id === ctx.unitIds[0])!.json.record.glosses?.en ?? '';
+  const unit = (await getRow(page, dbName, 'c_units', ctx.unitIds[0]!)) as { json: { record: { glosses?: Record<string, string> } } };
+  const g = unit.json.record.glosses?.en ?? '';
   return g.split(/[;,/]/)[0]!.replace(/\(.*?\)/g, '').trim();
 }
 

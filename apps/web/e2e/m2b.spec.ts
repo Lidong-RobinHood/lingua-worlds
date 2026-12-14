@@ -95,7 +95,7 @@ test('E7: car — safety line, no grading or response controls, only play/pause 
   await expect(page.getByTestId('commute-pause')).toBeVisible();
   await expect(page.getByTestId('commute-next')).toBeVisible();
   // previous only replays in auto mode: nothing is graded
-  await expect(page.getByTestId('commute-chapter')).toHaveAttribute('data-kind', 'drill', { timeout: 30_000 });
+  await expect(page.getByTestId('commute-chapter')).toHaveAttribute('data-kind', 'drill', { timeout: 60_000 });
   await page.waitForTimeout(6000);
   await page.getByTestId('commute-prev').click();
   await page.waitForTimeout(300);

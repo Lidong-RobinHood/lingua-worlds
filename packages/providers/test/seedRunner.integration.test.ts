@@ -33,6 +33,9 @@ describe('SeedRunner on the ES fixture', { timeout: 30_000 }, () => {
     expect(await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }))).toBe(true);
     expect(await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }))).toBe(false);
     expect((await (await repos.lang(LANG)).listUnits()).length).toBe(units.length);
+    // About shows the share of AI-drafted sentences: counted once at install, not per unit on every visit
+    const meta = await (await repos.lang(LANG)).contentMeta();
+    expect(meta).toMatchObject({ contexts: contexts.length, unreviewedContexts: contexts.filter((c) => c.review !== 'approved').length });
   });
 
   it('runs a 2-minute session: new units in order, events logged, replay equals cache, override voids', async () => {
