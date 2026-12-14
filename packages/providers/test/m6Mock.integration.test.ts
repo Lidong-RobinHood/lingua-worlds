@@ -14,7 +14,8 @@ const units = JSON.parse(readFileSync(resolve(dir, 'seed/units.json'), 'utf8')) 
 const contexts = JSON.parse(readFileSync(resolve(dir, 'seed/contexts.json'), 'utf8')) as ContentContextRow[];
 const LANG = units[0]!.id.split('.')[0]!;
 
-describe('M6 practice mock on the ES pack data', () => {
+// full ES content (words 1–4,000): loading 25k sentences into the test DB takes seconds
+describe('M6 practice mock on the ES pack data', { timeout: 30_000 }, () => {
   it('builds from met units, records mock events only, leaves cards and mastery untouched', async () => {
     const t = Date.UTC(2026, 11, 3, 10);
     const clock: Clock = { now: () => new Date(t), localDayKey: (d) => d.toISOString().slice(0, 10) };
