@@ -32,12 +32,14 @@ describe('es varieties (ADR-0078)', () => {
   });
 });
 
-// ADR-0078: the variety notes name declared varieties, point at curriculum grammar ids and explain in every support language
+// ADR-0078: the variety notes name declared varieties, point at curriculum grammar ids or lexeme units and explain in every support language
 describe('es variety notes (ADR-0078)', () => {
   it('are well-formed', async () => {
     const { pack } = await import('../src/index');
     const notes = await pack.varietyNotes!.load();
     const grammar = new Set((JSON.parse(readFileSync(new URL('../../../../docs/curriculum/es/grammar.json', import.meta.url), 'utf8')) as { items: { id: string }[] }).items.map((x) => x.id));
+    // ADR-0079: word notes too (ordenador / computadora), keyed by the curriculum lexicon id
+    for (const e of (JSON.parse(readFileSync(new URL('../../../../docs/curriculum/es/lexicon_slice.json', import.meta.url), 'utf8')) as { entries: { id: string }[] }).entries) grammar.add(e.id);
     const varieties = new Set(manifest.varieties?.map((v) => v.id));
     expect(Object.keys(notes).length).toBeGreaterThan(40);
     for (const [id, list] of Object.entries(notes))

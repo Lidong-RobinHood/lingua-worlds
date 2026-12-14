@@ -25,7 +25,8 @@ let t = Date.UTC(2026, 2, 2, 9);
 const clock: Clock = { now: () => new Date(t), localDayKey: (d) => d.toISOString().slice(0, 10) };
 const sched = new SchedulerService({ maxIntervalDays: 365, fuzz: false, shortTerm: true });
 
-describe('SeedRunner on the ES fixture', () => {
+// full ES content (words 1–4,000): loading 25k sentences into the test DB takes seconds
+describe('SeedRunner on the ES fixture', { timeout: 30_000 }, () => {
   it('loads content once per version', async () => {
     const repos = await DexieRepos.open(freshIdb());
     const r = new SeedRunner(repos, sched, clock, seededRng(1));

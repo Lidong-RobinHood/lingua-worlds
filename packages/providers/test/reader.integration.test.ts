@@ -28,7 +28,8 @@ async function setup() {
   return { repos, repo, svc: new ReaderService(repos, sched, clock, seededRng(5), async () => 'dev1') };
 }
 
-describe('ReaderService (ES seed content)', () => {
+// full ES content (words 1–4,000): loading 25k sentences into the test DB takes seconds
+describe('ReaderService (ES seed content)', { timeout: 30_000 }, () => {
   it('lists floor passages and seed contexts, never held-outs', async () => {
     const { svc } = await setup();
     const texts = await svc.texts(LANG, floor);

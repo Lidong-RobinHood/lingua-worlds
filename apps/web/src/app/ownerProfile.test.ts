@@ -63,7 +63,8 @@ describe('owner profile on real data (TEST_PLAN §4.5 item 5)', () => {
   }
 });
 
-describe('ES proof (TEST_PLAN §8, M2a row)', () => {
+// full ES content (words 1–4,000): loading 25k sentences into the test DB takes seconds
+describe('ES proof (TEST_PLAN §8, M2a row)', { timeout: 30_000 }, () => {
   it('ES learner (A1): 2/5/15-minute floors complete from the ES starter set, incl. sound off', async () => {
     const { runner } = await setup([{ mod: es, role: 'study', level: 'A1' }]);
     for (const minutes of [2, 5, 15]) for (const soundOff of [false, true]) await checkPlan(runner, es, minutes, soundOff, false);

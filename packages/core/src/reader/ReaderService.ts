@@ -129,7 +129,7 @@ export class ReaderService {
     const out: Record<string, Coverage> = {};
     for (const t of texts) {
       out[t.id] = this.cache.get(`${profileId}\u0000${lang}\u0000${selfRated ?? ''}\u0000${t.id}`, channel, day, () => {
-        const counts = textLemmaCounts(t.text, readerSegmentsOf(pack, t, tokens), lx, { fold, ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}) });
+        const counts = textLemmaCounts(t.text, readerSegmentsOf(pack, t, tokens), lx, { fold, ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}), ...(pack.text.alwaysKnown ? { alwaysKnown: pack.text.alwaysKnown } : {}) });
         const span = levelSpan(t.level, pack.manifest.levels ?? []);
         const gradedBelowLearner = learnerIdx !== undefined && span !== undefined && span[1] < learnerIdx;
         return coverage({ lemmaCounts: counts, ...(gradedBelowLearner ? { gradedBelowLearner } : {}) }, channel, deps);

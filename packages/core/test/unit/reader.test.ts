@@ -108,6 +108,11 @@ describe('textLemmaCounts + coverage (ALGORITHMS §7)', () => {
     const counts = textLemmaCounts(text, tapSegments(text), lx, { fold, alwaysKnown: (s) => s === 'el' });
     expect(counts).toEqual({ 'a veces||x': 2, 'agua||x': 1, '~el': 1, '~3': 1, '~cafés': 1 });
   });
+  it('a closed-class word stays always known even when the pack has a unit for it (one-word match only)', () => {
+    const text = 'El agua y a veces agua.';
+    const counts = textLemmaCounts(text, tapSegments(text), lx, { fold, alwaysKnown: (s) => ['el', 'agua', 'a'].includes(s.toLowerCase()) });
+    expect(counts).toEqual({ '~el': 1, '~agua': 2, 'a veces||x': 1, '~y': 1 });
+  });
   it('feeds CoverageEstimator: known by card R, closed class and numbers', () => {
     const text = 'A veces el agua, a veces 3 cafés.';
     const counts = textLemmaCounts(text, tapSegments(text), lx, { fold, alwaysKnown: (s) => s === 'el' });

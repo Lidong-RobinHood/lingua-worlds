@@ -37,7 +37,8 @@ async function setup(seed: number, content = units) {
   return { repos, runner, placement, repo: await repos.lang(LANG), advance: (ms: number) => (t += ms), now: () => t };
 }
 
-describe('M4 placement and challenges on the ES fixture', () => {
+// full ES content (words 1–4,000): loading 25k sentences into the test DB takes seconds
+describe('M4 placement and challenges on the ES fixture', { timeout: 30_000 }, () => {
   it('ES placement (10 min): skill and cluster cells, probe events only, θ per skill moves, successes seed cards, no mastery', async () => {
     const { runner, placement, repo, advance } = await setup(1);
     const plan = await placement.plan({ lang: LANG, minutes: 10 });
