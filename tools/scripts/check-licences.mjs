@@ -52,7 +52,7 @@ for (const r of rows) {
   if (!r[col('verified_on')]) errors.push(`${id}: verified_on empty`);
 }
 const ids = new Set(rows.map((r) => r[col('id')]));
-const files = execSync('git ls-files', { encoding: 'utf8' }).split('\n').filter(Boolean);
+const files = execSync('git ls-files', { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }).split('\n').filter(Boolean);
 const manifests = new Map();
 const manifestOf = (pack) => {
   if (!manifests.has(pack)) {
