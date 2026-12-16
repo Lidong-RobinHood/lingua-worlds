@@ -50,7 +50,8 @@ export function PatternLine({ pack, cue }: { pack: LanguagePack; cue: TaskCue & 
 
 /**
  * `explicit` (ALGORITHMS §3.4): Enter alone does nothing; 1 = sure, 2 = not sure (touch buttons unchanged).
- * `pieces` (ADR-0047/0058): an easier step one tap away ("Choose from pieces"); the card always starts blank.
+ * `pieces` (ADR-0047 addendum 4, owner 16 Dec 2026): when offered, the card starts with the pieces; "Type it instead"
+ * switches to the keyboard (and "Choose from pieces" back).
  * `cue` (ADR-0059): with a pattern, "Show the pattern" reveals it and reports a hint (`onHint`).
  */
 export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
@@ -61,7 +62,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   const [patternShown, setPatternShown] = useState(false);
   // ADR-0069 (owner 10 Dec 2026): the sentence meaning is hidden until tapped; the first look counts as a hint
   const [meaningShown, setMeaningShown] = useState(false);
-  const [usePieces, setUsePieces] = useState(false);
+  const [usePieces, setUsePieces] = useState(!!pieces);
   const ref = useRef<HTMLInputElement>(null);
   const sureRef = useRef<HTMLButtonElement>(null);
   const onChoiceKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -77,7 +78,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
     setPatternShown(false);
     setMeaningShown(false);
     setPatternOpen(false);
-    setUsePieces(false);
+    setUsePieces(!!pieces);
     ref.current?.focus();
   }, [task.contextId, task.facet]);
   const submit = (c: 'sure' | 'unsure') => {

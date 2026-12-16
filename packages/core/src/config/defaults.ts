@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 16;
+export const ENGINE_PARAMS_VERSION = 17;
 
 export const DAY_START_HOUR = 4;
 
@@ -58,8 +58,9 @@ export const QUIZ = { items: 8 } as const;
 /** ADR-0064 (ENGINE_PARAMS_VERSION 11): items per "Practise these" (mistakes) and per Library level round (met units). */
 export const DRILL = { items: 8 } as const;
 
-/** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen. */
-export const PIECES_MAX_STABILITY_DAYS = 2;
+/** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen; addendum 4 (owner 16 Dec 2026,
+ * ENGINE_PARAMS_VERSION 17): pieces come first until an item is well learned (was 2). */
+export const PIECES_MAX_STABILITY_DAYS = 21;
 /** ADR-0047: distractor pieces added to the answer's own pieces (2 for answers of ≤ 2 pieces, else 3). */
 export const PIECES_DISTRACTORS = { min: 2, max: 3 } as const;
 /** ADR-0047 comfort cap (owner: learner comfort): answers needing more pieces than this stay typed. */

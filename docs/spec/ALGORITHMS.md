@@ -110,7 +110,7 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `TRANSFER_*` | see `defaults.ts`; `TRANSFER_MORPH_DIST` and `TRANSFER_PRON_WEIGHT` steps chosen in ADR-0039 | §23 |
 | *Added for word pieces (`ENGINE_PARAMS_VERSION` 3, ADR-0047)* | | |
 | `EVIDENCE_WEIGHT.pieces` | 0.5 (a correct `pieces` answer: Hard, never mastery-eligible) | §3.3, §8.1 |
-| `PIECES_MAX_STABILITY_DAYS` | 2 (reviews below this stability are offered pieces on screen) | §8.1 |
+| `PIECES_MAX_STABILITY_DAYS` | 21 (reviews below this stability start with pieces on screen; was 2 until `ENGINE_PARAMS_VERSION` 17, ADR-0047 addendum 4) | §8.1 |
 | `PIECES_DISTRACTORS` | `{min: 2, max: 3}` (2 for answers of ≤ 2 pieces) | §8.1 |
 | `PIECES_MAX_NEEDED` | 8 (answers needing more pieces stay typed: learner comfort, ADR-0047 addendum) | §8.1 |
 | `COLD_RT_MEDIAN_MS.pieces` / `ABS_SLOW_MS.pieces` | 9000 / 30000 (recorded only; a pieces rating ignores RT) | §3 |

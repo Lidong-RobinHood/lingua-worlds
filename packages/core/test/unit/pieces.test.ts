@@ -117,11 +117,11 @@ describe('checkPieces', () => {
 
 describe('piecesOffered (ADR-0047 §2)', () => {
   const on = { enabled: true, mode: 'screen' as const, context: 'home' as const };
-  it('new items and re-asks on screen; reviews only below 2 days of stability', () => {
+  it('new items and re-asks on screen; reviews only below 21 days of stability (owner 16 Dec: pieces first until learned)', () => {
     expect(piecesOffered({ ...on, kind: 'new' })).toBe(true);
     expect(piecesOffered({ ...on, kind: 'reask', stability: 30 })).toBe(true);
-    expect(piecesOffered({ ...on, kind: 'review', stability: 1.9 })).toBe(true);
-    expect(piecesOffered({ ...on, kind: 'review', stability: 2 })).toBe(false);
+    expect(piecesOffered({ ...on, kind: 'review', stability: 20.9 })).toBe(true);
+    expect(piecesOffered({ ...on, kind: 'review', stability: 21 })).toBe(false);
   });
   it('never in audio, car or commute contexts, never with the setting off', () => {
     expect(piecesOffered({ ...on, kind: 'new', mode: 'audio' })).toBe(false);
