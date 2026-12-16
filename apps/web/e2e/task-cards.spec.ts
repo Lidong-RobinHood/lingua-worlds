@@ -5,7 +5,7 @@
 // SHOTS=1 also saves the reworked cards to docs/screenshots/tasks/.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace } from './helpers';
+import { correctAnswer, dump, ensureTyping, onboard, pickPlace } from './helpers';
 import { board, buildWithPieces, walkUntil } from './walk';
 
 type Ev = { kind: string; unitId: string; ts: number; taskFormat?: string; rating?: number; evidenceWeight: number; masteryEligible: boolean; hintsUsed?: number };
@@ -201,6 +201,7 @@ for (const lang of ['ja', 'es'] as const) {
     await walkUntil(page, lang, 'en', async () => (await recall.isVisible()) && (await recall.getByTestId('show-pattern').isVisible()));
     await recall.getByTestId('show-pattern').click();
     await expect(recall.getByTestId('pattern-line')).toBeVisible();
+    await ensureTyping(page);
     await recall.locator('#answer').fill(await correctAnswer(page, lang));
     await recall.getByRole('button', { name: 'Check', exact: true }).click();
     await page.getByTestId('feedback').waitFor();
@@ -214,6 +215,7 @@ for (const lang of ['ja', 'es'] as const) {
     await expect(recall.getByTestId('task-meaning')).toBeVisible();
     await expect(recall.getByTestId('show-meaning')).toHaveCount(0);
     await axe(page);
+    await ensureTyping(page);
     await recall.locator('#answer').fill(await correctAnswer(page, lang));
     await recall.getByRole('button', { name: 'Check', exact: true }).click();
     await page.getByTestId('feedback').waitFor();
@@ -228,7 +230,8 @@ for (const lang of ['ja', 'es'] as const) {
       const mid = Math.floor(right.length / 2);
       const i = [mid, mid - 1, mid + 1, mid - 2].find((k) => /\p{L}/u.test(right[k] ?? '') && /\p{L}/u.test(right[k + 1] ?? '') && right[k] !== right[k + 1])!;
       [right[i], right[i + 1]] = [right[i + 1]!, right[i]!];
-      await recall.locator('#answer').fill(right.join(''));
+      await ensureTyping(page);
+    await recall.locator('#answer').fill(right.join(''));
       await recall.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByTestId('feedback').waitFor();
       await expect(page.getByTestId('feedback')).toContainText('Right — mind the spelling');
