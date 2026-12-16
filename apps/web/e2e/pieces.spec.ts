@@ -88,14 +88,14 @@ async function panelInView(page: Page): Promise<void> {
 }
 
 /** Long answers stay typed (comfort cap PIECES_MAX_NEEDED): types those correctly until an item offers pieces
- * ("Choose from pieces" on the blank card). Returns how many typed retrievals it answered on the way. */
+ * (ADR-0047 addendum 4: such a card opens with the pieces). Returns how many typed retrievals it answered on the way. */
 async function toPiecesRecall(page: Page): Promise<number> {
   let typed = 0;
   for (let guard = 0; guard < 12; guard++) {
     if (await answerListen(page)) continue; // ADR-0072 listening cards
     await toRecall(page);
-    await page.locator('#answer').waitFor();
-    if (await page.getByTestId('recall').getByTestId('use-pieces').isVisible()) return typed;
+    await page.locator('#answer, [data-testid="type-instead"]').first().waitFor();
+    if (await page.getByTestId('recall').getByTestId('type-instead').isVisible()) return typed;
     await typeAnswer(page, await correctAnswer(page, LANG));
     await page.getByRole('button', { name: 'Check', exact: true }).click();
     await page.getByText('✓ Right').waitFor();
@@ -105,18 +105,15 @@ async function toPiecesRecall(page: Page): Promise<number> {
   throw new Error('no item with pieces');
 }
 
-test('ADR-0047/0058: pieces one tap away for a new item → pieces event (Hard, 0.5, not eligible); Type it instead; setting off → no pieces', async ({ page, browser }) => {
+test('ADR-0047/0058: a new item opens with pieces → pieces event (Hard, 0.5, not eligible); Type it instead; setting off → no pieces', async ({ page, browser }) => {
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await pickPlace(page, 'desk');
   await startSession(page, 15);
   let typedSkips = await toPiecesRecall(page);
 
-  // 1) a new item starts blank; "Choose from pieces" opens pieces, an "easier step" caption and "Type it instead"
+  // 1) a new item opens with the pieces (ADR-0047 addendum 4), an "easier step" caption and "Type it instead"
   const recall = page.getByTestId('recall');
-  await expect(recall.locator('#answer')).toBeVisible();
-  await expect(recall.getByTestId('pieces')).toHaveCount(0);
-  await recall.getByRole('button', { name: 'Choose from pieces' }).click();
   await expect(recall.getByTestId('pieces')).toBeVisible();
   await expect(recall.getByTestId('pieces-easier')).toBeVisible();
   await expect(recall.getByTestId('type-instead')).toBeVisible();
@@ -147,9 +144,9 @@ test('ADR-0047/0058: pieces one tap away for a new item → pieces event (Hard, 
   expect(last).toMatchObject({ taskFormat: 'pieces', rating: 2, evidenceWeight: 0.5, masteryEligible: false });
   await page.getByRole('button', { name: 'Next', exact: true }).click();
 
-  // 2) the next recall item with pieces: "Choose from pieces", then "Type it instead" back to the typed input
+  // 2) the next recall item with pieces: "Type it instead" to the typed input, "Choose from pieces" back
   typedSkips += await toPiecesRecall(page);
-  await page.getByTestId('use-pieces').click();
+  await expect(page.getByTestId('pieces')).toBeVisible();
   await page.getByTestId('type-instead').click();
   await expect(page.locator('#answer')).toBeVisible();
   await expect(page.getByTestId('use-pieces')).toBeVisible();

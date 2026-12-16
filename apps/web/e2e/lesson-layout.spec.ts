@@ -105,9 +105,9 @@ test('with word pieces, Check is on screen', async ({ page }) => {
   for (let guard = 0; guard < 14; guard++) {
     if (await answerListen(page)) continue; // ADR-0072 listening cards
     await toRecall(page);
-    await page.locator('#answer').waitFor();
-    if (await page.getByTestId('use-pieces').isVisible()) {
-      await page.getByTestId('use-pieces').click();
+    await page.locator('#answer, [data-testid="type-instead"]').first().waitFor();
+    if (await page.getByTestId('type-instead').isVisible()) {
+      // ADR-0047 addendum 4: a card with pieces opens with them
       const check = page.getByTestId('pieces-check').getByRole('button', { name: 'Check', exact: true });
       await onScreen(page, check, 'Check with pieces');
       // also after a few pieces are placed

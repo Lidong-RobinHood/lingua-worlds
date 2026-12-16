@@ -171,7 +171,10 @@ for (const lang of ['ja', 'es'] as const) {
 
     // 1) guess first: the ladder on the pretest card; a hinted / pieces guess is recorded as such (weight 0.3)
     const pre = page.getByTestId('pretest');
-    await walkUntil(page, lang, 'en', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()) && (await pre.getByTestId('use-pieces').isVisible()));
+    await walkUntil(page, lang, 'en', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()) && (await pre.getByTestId('type-instead').isVisible()));
+    // ADR-0047 addendum 4: the card opens with the pieces; the keyboard is one tap away
+    await expect(pre.getByTestId('pieces')).toBeVisible();
+    await pre.getByTestId('type-instead').click();
     await expect(pre.locator('#answer')).toBeVisible();
     await pre.getByTestId('show-pattern').click();
     await expect(pre.getByTestId('pattern-line')).toBeVisible();

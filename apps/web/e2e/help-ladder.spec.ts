@@ -42,8 +42,10 @@ for (const lang of ['ja', 'fr', 'es']) {
     await pickPlace(page, 'desk');
     await board(page, '15 min');
     const pre = page.getByTestId('pretest');
-    await walkUntil(page, lang, 'en', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()) && (await pre.getByTestId('use-pieces').isVisible()));
+    await walkUntil(page, lang, 'en', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()) && (await pre.getByTestId('type-instead').isVisible()));
     await page.waitForTimeout(300); // the help buttons settle (pieces need the tokens)
+    // ADR-0047 addendum 4: the card opens with the pieces; go to the keyboard to walk the ladder from blank
+    await pre.getByTestId('type-instead').click();
 
     // 1) blank: the tip toggle itself is on screen (fr/es: the accent row no longer makes the dock taller)
     await expectClear(pre.getByTestId('show-pattern'), 'tip toggle');
@@ -93,8 +95,9 @@ test('short screen: the sentence is in sight when the card opens and after choos
   await pickPlace(page, 'desk');
   await board(page, '15 min');
   const pre = page.getByTestId('pretest');
-  await walkUntil(page, 'es', 'en', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()) && (await pre.getByTestId('use-pieces').isVisible()));
+  await walkUntil(page, 'es', 'en', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()) && (await pre.getByTestId('type-instead').isVisible()));
   await page.waitForTimeout(300);
+  await pre.getByTestId('type-instead').click(); // ADR-0047 addendum 4: back to blank, then choose pieces again
   const sentenceInCard = () =>
     pre.locator('.prompt-card').evaluate((card) => {
       const tl = card.querySelector('.tl');
