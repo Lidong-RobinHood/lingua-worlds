@@ -460,8 +460,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     window: <WindowView strip scene={at.scene} label={jny.tj('journey.window', { place: glossOf(at.name, readers) })} />,
   };
   // ADR-0080: the bar starts slightly filled and an answer fills its share at once; a ring while a combo runs
-  const answered = (phase === 'feedback' && !!result) || phase === 'cleanfb';
-  const bar = barFill(items, i, phase === 'feedback' && !!result);
+  const answered = phase === 'feedback' && !!result;
+  const bar = barFill(items, i, answered);
   const shell = { i: prog.done, n: prog.total, pct: bar.pct, filled: bar.filled, answered, combo: combo.current.run >= REWARDS.comboFirst, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet, ...(frame ? { frame } : {}) };
   if (phase === 'loading')
     return (

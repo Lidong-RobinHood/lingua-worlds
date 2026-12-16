@@ -130,7 +130,6 @@ test('ES: praise, combo, quiet miss, "Got it this time!", filling bar, finish ce
   await page.getByRole('button', { name: 'Next' }).click();
 
   // 2) right answers: praise each time, a chime, the bar fills at once, 3 in a row shows the combo
-  let run = 0;
   let sawCombo = false;
   let sawAgain = false;
   for (let guard = 0; guard < 90; guard++) {
@@ -143,11 +142,9 @@ test('ES: praise, combo, quiet miss, "Got it this time!", filling bar, finish ce
     await page.getByRole('button', { name: 'Check', exact: true }).click();
     await fb.waitFor();
     if ((await fb.getAttribute('data-tone')) !== 'ok') {
-      run = 0;
       await page.getByRole('button', { name: 'Next' }).click();
       continue;
     }
-    run++;
     const praise = fb.getByTestId('praise');
     if (!(await fb.getByText(/mind the/).isVisible())) await expect(praise).toBeVisible();
     if (reask) {
