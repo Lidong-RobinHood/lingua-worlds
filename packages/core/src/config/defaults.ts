@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 17;
+export const ENGINE_PARAMS_VERSION = 18;
 
 export const DAY_START_HOUR = 4;
 
@@ -454,3 +454,8 @@ export const LISTEN = { minMinutes: 5, estSec: 25 } as const;
 export const FOOD_BAND = { intermediateFrom: 35, advancedFrom: 62 } as const;
 /** ADR-0077 script course (ENGINE_PARAMS_VERSION 16): a group counts as practised at this share of right first answers. */
 export const SCRIPT_COURSE = { passShare: 0.8 } as const;
+/** ADR-0080 rewards (owner 16 Dec 2026, ENGINE_PARAMS_VERSION 18): presentation only, never read by ratings, FSRS or
+ * mastery. A combo is shown at `comboFirst` right answers in a row and then at every multiple of `comboEvery`; the finish
+ * screen counts an item as "now in long-term memory" when its FSRS stability crossed `longTermStabilityDays` this
+ * session; `praiseWords` = how many short praise words the app rotates through (one i18n key each). */
+export const REWARDS = { comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8 } as const;
