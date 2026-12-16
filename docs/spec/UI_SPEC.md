@@ -440,7 +440,7 @@ Font loading: preload one critical file per world; JP tiered subsets (kana + cor
 | Mascot | ≤ 10 KB per world |
 | SFX per world | ≤ 150 KB |
 | LCP / TTI (throttled 4G mid phone) | < 2.0 s / < 3.0 s |
-| Precached install (no packs) | ≤ 1650 KB + 160 KB per bundled language (owner decisions 9 Dec 2026: 1536 → 1600 KB for the grammar quiz, then 1650 KB for the mistakes list and level practice next to on-device AI; 10 Dec 2026: each language's clip list `clips/<lang>/index.json` is precached and grows with its audio, so every bundled language adds 160 KB) |
+| Precached install (no packs) | ≤ 1650 KB + 400 KB per bundled language (owner decisions 9 Dec 2026: 1536 → 1600 KB for the grammar quiz, then 1650 KB for the mistakes list and level practice next to on-device AI; 10 Dec 2026: each language's clip list `clips/<lang>/index.json` is precached and grows with its audio, so every bundled language adds 160 KB; 16 Dec 2026: raised to 400 KB per language — the es list holds 25k clips, ≈ 870 KB — and the lists stay precached, not loaded on first use) |
 Lighthouse (performance, accessibility, best practices) ≥ 90 in CI.
 
 ---
