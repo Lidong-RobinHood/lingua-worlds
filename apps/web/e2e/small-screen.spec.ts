@@ -3,7 +3,7 @@
 // their heading visible (they opened about 48 px scrolled); N3 — the one-row accent-letter bar shows that it scrolls.
 // ES is the proof pack (golden rule 2); FR checks the longer accent bar.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, runSession, toFirstRecall, passOpener } from './helpers';
+import { ensureTyping, onboard, runSession, toFirstRecall, passOpener } from './helpers';
 
 test.use({ viewport: { width: 320, height: 568 } });
 
@@ -56,6 +56,7 @@ for (const lang of ['fr', 'es'] as const) {
     await onboard(page, { packs: [{ id: lang, role: 'study', level: lang === 'fr' ? 'A1' : 'beginner' }] });
     await page.goto(`./#/session/new?lang=${lang}&minutes=5&context=home`);
     await toFirstRecall(page);
+    await ensureTyping(page); // ADR-0047 addendum 4: a card with pieces opens with them; the accent bar is the keyboard's
     const bar = page.getByTestId('accent-bar');
     await expect(bar).toBeVisible();
     const m = await bar.evaluate((el) => ({ overflow: el.scrollWidth > el.clientWidth + 1, height: el.getBoundingClientRect().height, hint: el.getAttribute('data-more') }));
