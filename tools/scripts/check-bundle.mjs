@@ -13,7 +13,11 @@ const BUDGET = {
   initialJs: 150 * KB, // gz
   fonts: 150 * KB, // WOFF2 on first load
   precache: 1650 * KB, // install without packs (owner decisions 9 Dec 2026: 1536 → 1600 → 1650 KB)
-  perLanguage: 400 * KB, // + this per bundled language for its clip list clips/<lang>/index.json (owner decisions 10 Dec 2026: 160 KB; 16 Dec 2026: 400 KB, the es list holds 25k clips ≈ 870 KB, lists stay precached)
+  // + this per bundled language for its clip list clips/<lang>/index.json (owner decisions 10 Dec 2026: 160 KB;
+  // 16 Dec 2026: 400 KB, lists stay precached). The allowance is SUMMED across the bundled languages and checked as one
+  // total, not per list: the es list (25k clips ≈ 870 KB) is larger than 400 KB on its own and fits because the ja and
+  // fr lists are small.
+  perLanguage: 400 * KB,
 };
 
 const mfPath = join(DIST, '.vite/manifest.json');
