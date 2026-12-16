@@ -3,8 +3,8 @@
 // (`#/levels/:lang`). Calm: no counts, no red, no "overdue"; the why is the unit's meaning in the app language. Rounds
 // reuse the lesson shell, the recall card and the verdict; answers are normal reviews (SeedRunner.submit). A lazy chunk.
 import { useEffect, useRef, useState } from 'react';
-import { helpLangs, levelBand, overrideOffered, taskCueFor } from '@lw/core';
-import type { LibraryLevelBand, MistakeView, MnemonicRow, PackTaskCues, Round, SubmitResult } from '@lw/core';
+import { helpLangs, levelBand, overrideOffered, rewardSoundAllowed, taskCueFor } from '@lw/core';
+import type { LibraryLevelBand, MistakeView, MnemonicRow, PackTaskCues, PickerContext, Round, SubmitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -15,6 +15,9 @@ import { FeedbackPanel, LessonShell } from '../session/Lesson';
 import { PatternLine, RecallCard, Sentence } from '../session/RecallCard';
 import { LeechSheet, RescueSheet } from '../session/RescueSheet';
 import { AnswerLines, TypedLine, verdictTitle } from '../session/Verdict';
+
+/** A drill is a screen session at home (its answers and its reward sound follow that context). */
+const DRILL_CONTEXT: PickerContext = 'home';
 
 const enc = encodeURIComponent;
 const tlOf = (entry: PackEntry, checkWith: string, cueLang: string) => (checkWith === 'pack' ? entry.pack.manifest.bcp47 : cueLang);
@@ -238,6 +241,7 @@ export function Drill({ lang, mode, query }: { lang: string; mode: string; query
   const step = round.steps[i]!;
   const task = step.task;
   const next = () => {
+    s.sfx.cancel(); // ADR-0080: a chime still waiting for the voice never sounds over the next card
     setResult(undefined);
     setHints(0);
     setOverridden(false);
@@ -252,10 +256,11 @@ export function Drill({ lang, mode, query }: { lang: string; mode: string; query
     setBusy(true);
     try {
       // a re-ask (§26.4) is not added here: the miss stays in the list for the next round
-      const r = await s.runner.submit({ step, pack, profileId: profile!.id, sessionId: round!.sessionId, profile: pl!.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: hints, mode: pl!.accentStrictness, context: 'home', ...(round!.mixed ? {} : { singleCluster: true }) });
+      const r = await s.runner.submit({ step, pack, profileId: profile!.id, sessionId: round!.sessionId, profile: pl!.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: hints, mode: pl!.accentStrictness, context: DRILL_CONTEXT, ...(round!.mixed ? {} : { singleCluster: true }) });
       setResult(r);
       if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
-      if (r.check.correct) s.sfx.play('correct');
+      // ADR-0080: the same sound rule as a lesson (a drill is a screen session; sound-off is the adapter's switch)
+      if (r.check.correct && rewardSoundAllowed(DRILL_CONTEXT, false)) s.sfx.play('correct');
       setPhase('feedback');
     } finally {
       setBusy(false);

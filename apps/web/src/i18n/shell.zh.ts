@@ -106,5 +106,6 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'finish.longTerm': '进入长期记忆',
   'finish.longTermInfo': '{n} 个进入长期记忆（大约能记住 3 周或更久）',
   'finish.bestCombo': '最多连对',
+  'finish.bestComboInfo': '最多连续答对：{n} 题',
   'finish.personalBest': '新纪录：连对 {n} 题！',
 };

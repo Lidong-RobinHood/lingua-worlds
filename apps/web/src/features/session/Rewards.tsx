@@ -1,18 +1,18 @@
 // ADR-0080 moment-to-moment rewards (owner 16 Dec 2026): the praise word and the "N in a row" pill in the right-answer
-// panel, the finish screen's confetti, extra count-up tiles and the personal-best line. Presentation only: nothing here
+// panel, the finish screen's extra count-up tiles and the personal-best line. Presentation only: nothing here
 // reads or writes ratings, review events, FSRS or mastery (golden rule 6). No streak-loss copy, no red (golden rule 11).
-// CSS only (rewards.css); reduced motion keeps colour and text, focus mode hides the confetti and the combo flourish.
-import { useEffect, useState, type CSSProperties } from 'react';
+// CSS only (rewards.css); reduced motion keeps colour and text, focus mode hides the combo flourish (the
+// finish confetti is the shared ui/components/Confetti).
+import { useEffect, useState } from 'react';
 import { BEST_COMBO_KEY, REWARDS, personalBest } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { CountUp } from '../../ui/components/CountUp';
 import { Icon } from '../../ui/components/Icon';
+import { PRAISE } from './praise';
 import './rewards.css';
 
-/** The praise words (i18n keys); REWARDS.praiseWords of them, picked by index in core. */
-const PRAISE = ['reward.praise.0', 'reward.praise.1', 'reward.praise.2', 'reward.praise.3', 'reward.praise.4', 'reward.praise.5', 'reward.praise.6', 'reward.praise.7'] as const;
 
 /** What a right answer shows: a praise word (or "Got it this time!" on a re-ask), and the combo at a milestone. */
 export interface AnswerReward {
@@ -38,18 +38,6 @@ export function RewardLine({ reward }: { reward: AnswerReward }) {
         </span>
       ) : null}
     </p>
-  );
-}
-
-/** Finish-screen confetti: a fixed set of CSS pieces (no randomness, no library), off with reduced motion / focus. */
-const PIECES = 18;
-export function Confetti() {
-  return (
-    <span className="rw-confetti" aria-hidden="true" data-testid="confetti">
-      {Array.from({ length: PIECES }, (_, k) => (
-        <i key={k} style={{ '--k': k, '--x': `${((k * 37) % 100) - 50}vw`, '--r': `${(k * 71) % 360}deg`, '--d': `${(k % 6) * 70}ms` } as CSSProperties} />
-      ))}
-    </span>
   );
 }
 
@@ -111,7 +99,13 @@ export function FinishRewards({ rewards, sessionId }: { rewards?: SessionRewards
           )}
         </ul>
       )}
+      {/* the tiles are a visual count-up (aria-hidden): screen readers get the same facts as plain text */}
       {rewards.longTerm > 0 && <p className="sr-only">{t('finish.longTermInfo', { n: rewards.longTerm })}</p>}
+      {showCombo && (
+        <p className="sr-only" data-testid="tile-combo-sr">
+          {t('finish.bestComboInfo', { n: rewards.bestCombo })}
+        </p>
+      )}
       {pb?.beaten && (
         <p className="rw-best" role="status" data-testid="personal-best">
           <Icon name="sparkle" size={20} /> {t('finish.personalBest', { n: rewards.bestCombo })}

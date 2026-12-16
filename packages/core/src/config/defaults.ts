@@ -455,7 +455,7 @@ export const FOOD_BAND = { intermediateFrom: 35, advancedFrom: 62 } as const;
 /** ADR-0077 script course (ENGINE_PARAMS_VERSION 16): a group counts as practised at this share of right first answers. */
 export const SCRIPT_COURSE = { passShare: 0.8 } as const;
 
-/** ADR-0081 rewards without guilt (ENGINE_PARAMS_VERSION 19): celebrated once per profile and pack when the count of
+/** ADR-0081 rewards without guilt (ENGINE_PARAMS_VERSION 18): celebrated once per profile and pack when the count of
  * honestly mastered units (ALGORITHMS §8; productive + reading/listening, never "needs refresh") crosses one of these. */
 export const MILESTONES_KNOWN: readonly number[] = [10, 25, 50, 100, 250, 500, 1000, 2000, 4000];
 /** ADR-0081 gentler first steps: units met at all (learning, mastered or needs refresh), labelled "met", never "known". */
@@ -465,5 +465,7 @@ export const WEEKLY_GOAL_DAYS = { min: 2, max: 7, default: 4 } as const;
 /** ADR-0080 rewards (owner 16 Dec 2026, ENGINE_PARAMS_VERSION 19): presentation only, never read by ratings, FSRS or
  * mastery. A combo is shown at `comboFirst` right answers in a row and then at every multiple of `comboEvery`; the finish
  * screen counts an item as "now in long-term memory" when its FSRS stability crossed `longTermStabilityDays` this
- * session; `praiseWords` = how many short praise words the app rotates through (one i18n key each). */
-export const REWARDS = { comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8 } as const;
+ * session; `praiseWords` = how many short praise words the app rotates through (one i18n key each); `barEndowed` = the
+ * share of the lesson bar already filled at the start (endowed progress, Kivetz et al. 2006; visual only — the "7 / 20"
+ * text and the bar's aria values stay the honest counts). */
+export const REWARDS = { comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8, barEndowed: 0.08 } as const;

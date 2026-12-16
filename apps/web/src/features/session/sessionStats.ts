@@ -1,6 +1,8 @@
 // Finish-screen counters (UI_SPEC §3.3 session end). ADR-0047: an answer built from word pieces is an easier step,
 // so it is never counted as a retrieval; it is counted apart. `recalled` (the finish screen's number) counts only
 // checked-correct typed answers; `retrievals` counts every typed attempt (the session block's item count).
+import { REWARDS } from '@lw/core';
+
 export interface SessionStats {
   retrievals: number;
   recalled: number;
@@ -34,8 +36,8 @@ export function progressOf(items: readonly { id: string }[], i: number): { at: n
 }
 
 /** ADR-0080 (endowed progress, Kivetz et al. 2006): the bar starts with this share already filled, so a lesson never
- * opens on an empty bar. Visual only — the "7 / 20" text and the bar's aria values stay the honest counts. */
-export const BAR_ENDOWED = 0.08;
+ * opens on an empty bar (`REWARDS.barEndowed`). Visual only — the "7 / 20" text and the aria values stay honest. */
+export const BAR_ENDOWED: number = REWARDS.barEndowed;
 
 /**
  * ADR-0080: how full the lesson bar is. `answered` = the current card has been checked (feedback on screen): its share

@@ -97,6 +97,9 @@ export interface Sfx {
   /** Plays the cue if sounds are on and the platform can; never throws, never blocks the caller. A cue asked for
    * while the target-language voice is playing waits until the voice has finished (ADR-0080), so it never overlaps it. */
   play(cue: SfxCue): void;
+  /** Drops any cue still waiting for the voice (call when the session moves to a new card), so a chime never plays
+   * late over a later card or a miss. A newer play() drops older waiting cues as well. */
+  cancel(): void;
   setEnabled(on: boolean): void;
 }
 

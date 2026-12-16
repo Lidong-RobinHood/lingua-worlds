@@ -269,6 +269,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const value = done ? null : resumePoint({ lang, plannedMinutes: minutes, context: query.context ?? 'home', soundOff: query.sound === 'off', done: i, total: items.length, dayKey: s.clock.localDayKey(now), scenes: seenScenes.current });
     void s.repos.core.putSetting({ profileId, key: RESUME_KEY, value, updatedAt: now.getTime() });
   }, [resumable, profileId, i, done, phase === 'loading']);
+  // ADR-0080: a chime still waiting for the voice is dropped once the lesson moves to the next card (or closes), so it
+  // never sounds late over a later card or a miss
+  useEffect(() => () => s.sfx.cancel(), [s, i]);
 
   if (!profile || !entry || !pl) return null;
   const pack = entry.pack;
@@ -307,6 +310,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
    * right answers simply ends. The chime waits for the target-language voice (Sfx adapter) and is never played in an
    * audio-only context or with sound off.
    */
+  /** ADR-0080: reward sounds only in a screen lesson with sound on (never car, commute or audio-only contexts). */
+  function rewardSound(): boolean {
+    return rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off');
+  }
+
   function rewardAnswer(r: SubmitResult, reask: boolean) {
     const key = `${r.event.unitId}|${r.event.facet}`;
     longTerm.current = longTermNote(longTerm.current, key, r.cardBefore, r.cardAfter);
@@ -317,10 +325,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       return;
     }
     praiseRng.current ??= s.rng.fork('rewards');
-    const praise = r.check.partial ? undefined : pickPraise(praiseRng.current, REWARDS.praiseWords, lastPraise.current);
-    if (praise !== undefined) lastPraise.current = praise;
-    setReward({ ...(praise !== undefined ? { praise } : {}), ...(reask && !r.check.partial ? { again: true } : {}), ...(c.milestone ? { combo: c.milestone } : {}) });
-    if (rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off')) s.sfx.play(c.milestone ? 'combo' : 'correct');
+    // ADR-0080: any answer counted right — "mind the accent", a Hard typo, a pieces answer — gets the praise, the chime
+    // and its place in the run (presentation only; the rating already says how sure the recall was)
+    const praise = pickPraise(praiseRng.current, REWARDS.praiseWords, lastPraise.current);
+    lastPraise.current = praise;
+    setReward({ praise, ...(reask ? { again: true } : {}), ...(c.milestone ? { combo: c.milestone } : {}) });
+    if (rewardSound()) s.sfx.play(c.milestone ? 'combo' : 'correct');
   }
 
   async function submit(answer: string, confidence: 'sure' | 'unsure', format: 'typed' | 'pieces' = 'typed') {
@@ -462,7 +472,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   // ADR-0080: the bar starts slightly filled and an answer fills its share at once; a ring while a combo runs
   const answered = phase === 'feedback' && !!result;
   const bar = barFill(items, i, answered);
-  const shell = { i: prog.done, n: prog.total, pct: bar.pct, filled: bar.filled, answered, combo: combo.current.run >= REWARDS.comboFirst, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet, ...(frame ? { frame } : {}) };
+  const shell = { i: prog.done, n: prog.total, pct: bar.pct, filled: bar.filled, answered: answered && !!result?.check.correct, combo: combo.current.run >= REWARDS.comboFirst, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet, ...(frame ? { frame } : {}) };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>
@@ -490,6 +500,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }}
         onMore={oneMore}
         onDone={onDone}
+        chime={rewardSound()}
         {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
         {...(at ? { place: { scene: at.scene, nameTl: at.name.text, tlLang: pack.manifest.bcp47, city: glossOf(at.city, readers) } } : {})}
       />
@@ -497,7 +508,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (!place) return classic;
     return (
       <Suspense fallback={<Skeleton label={t('common.loading')} />}>
-        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} pieces={stats.pieces} rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }} onMore={oneMore} onDone={onDone} fallback={classic} />
+        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} pieces={stats.pieces} rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }} onMore={oneMore} onDone={onDone} chime={rewardSound()} fallback={classic} />
       </Suspense>
     );
   }

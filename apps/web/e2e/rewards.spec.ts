@@ -125,6 +125,7 @@ test('ES: praise, combo, quiet miss, "Got it this time!", filling bar, finish ce
   await page.waitForTimeout(700);
   await expect(fb.getByTestId('praise')).toHaveCount(0);
   await expect(fb.getByTestId('combo')).toHaveCount(0);
+  await expect(page.getByTestId('lesson-progress')).not.toHaveAttribute('data-answered', 'on'); // no gleam on a miss
   await expect(fb).not.toContainText(/streak|lost|lose/i);
   expect(await notes(page)).toBe(0);
   await page.getByRole('button', { name: 'Next' }).click();
@@ -145,8 +146,13 @@ test('ES: praise, combo, quiet miss, "Got it this time!", filling bar, finish ce
       await page.getByRole('button', { name: 'Next' }).click();
       continue;
     }
+    // any answer counted right ("mind the …" included) gets the praise; the check stamp pops with its ring and sparks
     const praise = fb.getByTestId('praise');
-    if (!(await fb.getByText(/mind the/).isVisible())) await expect(praise).toBeVisible();
+    await expect(praise).toBeVisible();
+    const ico = fb.locator('.fb-ico').first();
+    expect(await ico.evaluate((el) => getComputedStyle(el).animationName)).toBe('rw-stamp');
+    expect(await ico.evaluate((el) => [getComputedStyle(el, '::before').animationName, getComputedStyle(el, '::after').animationName])).toEqual(['lw-ok-ring', 'lw-sparks']);
+    await expect(page.getByTestId('lesson-progress')).toHaveAttribute('data-answered', 'on');
     if (reask) {
       await expect(praise).toHaveText('Got it this time!');
       sawAgain = true;
@@ -173,8 +179,9 @@ test('ES: praise, combo, quiet miss, "Got it this time!", filling bar, finish ce
   // 3) the finish: confetti, the most-in-a-row tile, the personal best; no guilt copy
   const end = page.locator('[data-testid="stamp-moment"], [data-testid="session-finish"]').first();
   await end.waitFor();
-  await expect(end.getByTestId('confetti')).toBeAttached();
+  await expect(end.getByTestId('confetti')).toBeVisible();
   await expect(end.getByTestId('tile-combo')).toContainText(/\d+\s*most in a row/);
+  await expect(end.getByTestId('tile-combo-sr')).toHaveText(/^Most right answers in a row: \d+$/); // the tiles are aria-hidden: the same fact as text
   await expect(end.getByTestId('personal-best')).toContainText(/New personal best: \d+ in a row!/);
   await expect(end).not.toContainText(/streak|overdue|lost/i);
   await page.waitForTimeout(2000);

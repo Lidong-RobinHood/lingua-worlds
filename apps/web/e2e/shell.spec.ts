@@ -188,7 +188,7 @@ test('first lesson: journey frame and a calm finish; a reload on the finish keep
   await runSession(page, 'es');
   const fin = page.getByTestId('session-finish');
   await expect(fin.getByTestId('first-win')).toContainText('first lesson');
-  await expect(page.locator('.confetti')).toHaveCount(0);
+  await expect(page.locator('.rw-confetti')).toHaveCount(0);
   await expect(fin.locator('.mascot-slot, [data-testid="mascot"]')).toHaveCount(0);
   await expect(fin.getByTestId('stamp')).toHaveCount(0);
   await expect(fin.getByTestId('finish-done')).toBeInViewport(); // docked: on the first screen

@@ -111,7 +111,6 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | *Added for word pieces (`ENGINE_PARAMS_VERSION` 3, ADR-0047)* | | |
 | `EVIDENCE_WEIGHT.pieces` | 0.5 (a correct `pieces` answer: Hard, never mastery-eligible) | §3.3, §8.1 |
 | `PIECES_MAX_STABILITY_DAYS` | 21 (reviews below this stability start with pieces on screen; was 2 until `ENGINE_PARAMS_VERSION` 17, ADR-0047 addendum 4) | §8.1 |
-| `REWARDS` | `{comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8}` (ADR-0080, `ENGINE_PARAMS_VERSION` 19): presentation only — the combo is shown at 3 right answers in a row, then at 5, 10, 15 …; the finish screen counts an item as "now in long-term memory" when its FSRS stability crossed 21 days in the session; never read by ratings, FSRS or mastery | UI_SPEC §3.3, §8 |
 | `PIECES_DISTRACTORS` | `{min: 2, max: 3}` (2 for answers of ≤ 2 pieces) | §8.1 |
 | `PIECES_MAX_NEEDED` | 8 (answers needing more pieces stay typed: learner comfort, ADR-0047 addendum) | §8.1 |
 | `COLD_RT_MEDIAN_MS.pieces` / `ABS_SLOW_MS.pieces` | 9000 / 30000 (recorded only; a pieces rating ignores RT) | §3 |
@@ -146,6 +145,8 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `MILESTONES_KNOWN` | `[10, 25, 50, 100, 250, 500, 1000, 2000, 4000]` (celebrated once per profile and pack when the honestly mastered count — productive + reading/listening, §8, never "needs refresh" — reaches one; read-only, no effect on scheduling, ratings or mastery) | §8; UI_SPEC §3.2, §3.11 |
 | `MILESTONES_MET` | `[10, 50]` (gentler first steps: units met at all — learning, mastered or needs refresh — labelled "met", never "known") | UI_SPEC §3.2, §3.11 |
 | `WEEKLY_GOAL_DAYS` | `{min: 2, max: 7, default: 4}` ("practise N days a week": local days with ≥ 1 finished study-language session in the local week from Monday, `DAY_START_HOUR`; resets quietly, past weeks never shown) | UI_SPEC §3.2, §3.16 |
+| *Added for moment rewards (`ENGINE_PARAMS_VERSION` 19, ADR-0080)* | | |
+| `REWARDS` | `{comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8, barEndowed: 0.08}`: presentation only — the combo is shown at 3 right answers in a row, then at 5, 10, 15 …; the finish screen counts an item as "now in long-term memory" when its FSRS stability crossed 21 days in the session; 8 praise words rotate; the lesson bar starts 8 % filled (endowed progress, visual only — the count and aria values stay honest); never read by ratings, FSRS or mastery | UI_SPEC §3.3, §8 |
 
 ---
 

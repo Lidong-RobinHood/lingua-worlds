@@ -10,7 +10,8 @@ import { useDailyGoal } from '../../state/goal';
 import { useServices } from '../../state/services';
 import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 import { CountUp } from '../../ui/components/CountUp';
-import { Confetti, FinishRewards, type SessionRewards } from './Rewards';
+import { FinishRewards, type SessionRewards } from './Rewards';
+import { Confetti } from '../../ui/components/Confetti';
 import { focusOnMount } from '../../ui/components/focusOnMount';
 import { SceneArt } from '../../ui/components/journey/Scene';
 import { useJourney } from '../journey/context';
@@ -25,7 +26,7 @@ export interface FinishPlace {
   city: string;
 }
 
-export function SessionFinish({ lang, sessionId, startedAt, recalled, fresh, pieces = 0, rewards, onMore, onDone, firstFor, place }: { /** the lesson's language (the next-time teaser) */ lang?: string; sessionId: string; /** ms; the minutes shown here are the ones stored with the session, so this ring and the Journal's agree */ startedAt: number; /** checked-correct typed recalls only (misses never count) */ recalled: number; fresh: number; pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; onMore(): void; onDone(): void; firstFor?: string; /** where the lesson happened (the first lesson: today's place) */ place?: FinishPlace }) {
+export function SessionFinish({ lang, sessionId, startedAt, recalled, fresh, pieces = 0, rewards, chime, onMore, onDone, firstFor, place }: { /** the lesson's language (the next-time teaser) */ lang?: string; sessionId: string; /** ms; the minutes shown here are the ones stored with the session, so this ring and the Journal's agree */ startedAt: number; /** checked-correct typed recalls only (misses never count) */ recalled: number; fresh: number; pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; /** ADR-0080: play the "complete" chime (rewardSoundAllowed: screen context, sound on) */ chime: boolean; onMore(): void; onDone(): void; firstFor?: string; /** where the lesson happened (the first lesson: today's place) */ place?: FinishPlace }) {
   const s = useServices();
   const { t } = useI18n();
   const { tj } = useJourney();
@@ -34,8 +35,8 @@ export function SessionFinish({ lang, sessionId, startedAt, recalled, fresh, pie
   const minutes = Math.round(actual);
   const goal = useDailyGoal({ id: sessionId, minutes: actual });
   useEffect(() => {
-    s.sfx.play('complete');
-  }, [s]);
+    if (chime) s.sfx.play('complete');
+  }, [s, chime]);
   const title = firstFor && place ? tj('journey.first.title', { city: place.city }) : t('session.endTitle');
   return (
     <main className="screen j-moment" data-testid="session-finish">

@@ -1,5 +1,5 @@
 // ADR-0048 / ADR-0080 reward sounds: synthesised notes only, failures ignored, never over the target-language voice.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SFX_NOTES, WebSfx } from '../src';
 
 function fakeCtx() {
@@ -73,6 +73,67 @@ describe('WebSfx', () => {
     busy = false;
     timers.shift()!();
     expect(f.started).toEqual([]);
+  });
+  describe('a waiting cue never plays late (generation counter, fake timers)', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+    it('cancel() (the session moved to a new card) drops a chime still waiting for the voice', () => {
+      vi.useFakeTimers();
+      const f = fakeCtx();
+      let busy = true;
+      const s = new WebSfx(true, () => f.ctx, { busy: () => busy });
+      s.play('correct');
+      vi.advanceTimersByTime(300);
+      s.cancel();
+      busy = false;
+      vi.advanceTimersByTime(3000);
+      expect(f.started).toEqual([]);
+      expect(vi.getTimerCount()).toBe(0);
+    });
+    it('a newer play() supersedes an older waiting cue: only the newer one sounds', () => {
+      vi.useFakeTimers();
+      const f = fakeCtx();
+      let busy = true;
+      const s = new WebSfx(true, () => f.ctx, { busy: () => busy });
+      s.play('correct');
+      vi.advanceTimersByTime(150);
+      busy = false;
+      s.play('combo');
+      vi.advanceTimersByTime(3000);
+      expect(f.started).toEqual(SFX_NOTES.combo.map((n) => n.f));
+    });
+    it('waits at most ~1.5 s for the voice, then drops the cue', () => {
+      vi.useFakeTimers();
+      const f = fakeCtx();
+      let busy = true;
+      const s = new WebSfx(true, () => f.ctx, { busy: () => busy });
+      s.play('correct');
+      vi.advanceTimersByTime(1400);
+      busy = false;
+      vi.advanceTimersByTime(150); // still within the wait: plays now
+      expect(f.started).toEqual(SFX_NOTES.correct.map((n) => n.f));
+      f.started.length = 0;
+      busy = true;
+      s.play('correct');
+      vi.advanceTimersByTime(1650);
+      busy = false;
+      vi.advanceTimersByTime(3000);
+      expect(f.started).toEqual([]);
+      expect(vi.getTimerCount()).toBe(0);
+    });
+    it('iOS: the audio context is created and resumed inside play() (the tap), even while the cue waits', () => {
+      vi.useFakeTimers();
+      const f = fakeCtx();
+      let made = 0;
+      let resumed = 0;
+      const ctx = { ...f.ctx, state: 'suspended', resume: () => (resumed++, Promise.resolve()) };
+      const s = new WebSfx(true, () => (made++, ctx), { busy: () => true });
+      s.play('correct');
+      expect(made).toBe(1);
+      expect(resumed).toBe(1);
+      expect(f.started).toEqual([]);
+    });
   });
   it('notes are short and soft (decoration, ≤ 0.6 s, gain ≤ 0.2)', () => {
     for (const notes of Object.values(SFX_NOTES)) for (const n of notes) expect(n.at + n.len <= 0.7 && n.gain <= 0.2).toBe(true);

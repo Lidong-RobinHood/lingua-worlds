@@ -18,22 +18,31 @@ and short celebratory sequences at the end of a unit.
 1. **Instant right moment.** A right answer keeps the honest verdict ("✓ Right", or "Right — mind the accents") and
    adds a large praise word that springs in ("Great!", "Spot on!", "Nice!", "Exactly!", "You got it!", "Well done!",
    "Brilliant!", "Perfect!"; en/de/zh). The word is chosen in core (`pickPraise`) from the session's injected `Rng`
-   (a fork labelled `rewards`), never the same twice in a row. A slip that counts ("mind the …") gets no praise word,
-   only the chime. The check-mark stamp is bigger and bouncier. A **re-ask** answered right says **"Got it this
+   (a fork labelled `rewards`), never the same twice in a row. **Any answer counted right gets the full reward** —
+   praise word, chime and its place in the combo — including a slip that counts ("Right — mind the accents", a typo
+   graded Hard) and a word-pieces answer: the honest verdict line already says what to mind, and the rating already
+   carries how sure the recall was (review follow-up, 16 Dec 2026). The check-mark stamp is bigger and bouncier and
+   pops with a ring and sparks in every shell, the journey shell included. A **re-ask** answered right says **"Got it this
    time!"** instead of a praise word.
 2. **Chime, on by default (changes ADR-0048's "gentle tone, opt-in").** A short rising chime (four synthesised notes,
    G5–B5–D6–G6; the combo a brighter run) plays on a right answer. It is made with WebAudio oscillators in
    `packages/providers` (`WebSfx`, behind the core `Sfx` port; no audio files, so nothing to licence). It **waits for
    the target-language voice** (shared clip element or device voice) to finish and is dropped if the voice is still
-   going after about 5 s, so it never overlaps it. Never on a miss (no failure sound of any kind), never in the car or
+   going after about 1.5 s, when a newer cue is played, or when the lesson moves to the next card (`Sfx.cancel()`, a
+   generation counter), so it never overlaps the voice and never sounds late over a later card or a miss. The audio
+   context is created and resumed synchronously inside `play()` (the learner's tap, which iOS needs); only the notes
+   wait. The finish "complete" chime (classic finish, stamp moment) and the drill chime follow the same rule
+   (`rewardSoundAllowed`). Never on a miss (no failure sound of any kind), never in the car or
    audio-only contexts (transit-audio, walk, gym), never with "sound off". The setting is Settings → Appearance →
    **Sound effects**, **on by default**. An "off" stored before this change was the old default, not a choice, so it
    becomes "on" once; a choice made from now on is remembered (`sfxChosen`).
 3. **Combo.** "N in a row!" (a pill in the right-answer panel) at 3, 5, 10, 15 … right answers in a row in one lesson
-   (typed, word pieces and clean-run answers alike). A miss ends the run **silently**: no copy, no counter, no reset
+   (typed, word pieces and clean-run answers alike). Word-pieces answers count toward the combo, the personal best and
+   the "in long-term memory" tile — **presentation only**: they still never count as retrievals or towards mastery
+   (ADR-0047). A miss ends the run **silently**: no copy, no counter, no reset
    message — the bar's soft accent ring just fades. "I was right" continues the run as if the answer had been right.
 4. **Progress bar.** It starts slightly filled (8 %, endowed progress) and an answer fills its share at once, with a
-   gleam, before Next. The "7 / 20" text and the bar's aria values stay the honest counts; re-asks have no share, so the
+   gleam on a right answer (a miss fills its share without the gleam), before Next. The "7 / 20" text and the bar's aria values stay the honest counts; re-asks have no share, so the
    bar never steps back.
 5. **Lesson-end celebration** (classic finish and stamp moment): confetti (CSS pieces, no library), the three facts
    counting up, then up to two more tiles when there is something to celebrate: **"in long-term memory"** = items whose
@@ -42,7 +51,7 @@ and short celebratory sequences at the end of a unit.
    only when an earlier record exists and this lesson beat it. The record lives in the core settings table
    (`rewards.bestCombo`, per profile, all languages; no schema change). The first lesson's finish keeps its calm look
    (no confetti, learner check S3).
-6. **Parameters.** `REWARDS = {comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8}` in
+6. **Parameters.** `REWARDS = {comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8, barEndowed: 0.08}` in
    `defaults.ts`, `ENGINE_PARAMS_VERSION` 19 (merged after ADR-0081 took 18), ALGORITHMS §0.
 
 ## Honesty guarantees

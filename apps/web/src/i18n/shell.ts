@@ -106,5 +106,6 @@ export const shellEn = {
   'finish.longTerm': 'in long-term memory',
   'finish.longTermInfo': '{n} now in long-term memory (remembered for about 3 weeks or more)',
   'finish.bestCombo': 'most in a row',
+  'finish.bestComboInfo': 'Most right answers in a row: {n}',
   'finish.personalBest': 'New personal best: {n} in a row!',
 } as const;

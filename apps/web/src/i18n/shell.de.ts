@@ -106,5 +106,6 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'finish.longTerm': 'im Langzeitgedächtnis',
   'finish.longTermInfo': '{n} jetzt im Langzeitgedächtnis (für etwa 3 Wochen oder länger gemerkt)',
   'finish.bestCombo': 'meiste am Stück',
+  'finish.bestComboInfo': 'Meiste richtige Antworten am Stück: {n}',
   'finish.personalBest': 'Neue Bestmarke: {n} am Stück!',
 };

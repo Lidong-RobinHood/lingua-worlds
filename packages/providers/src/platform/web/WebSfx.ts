@@ -1,7 +1,8 @@
 // UI_SPEC §8, ADR-0048, ADR-0080: reward sounds synthesised with WebAudio oscillators (no audio files, so nothing to
-// licence). On by default since ADR-0080 (owner 16 Dec 2026; the Settings switch turns them off); the context is created
-// on the first played cue (always after a tap, so iOS allows it). A cue never plays over the target-language voice: it
-// waits until the voice has finished, and is dropped if the voice is still going after a few seconds.
+// licence). On by default since ADR-0080 (owner 16 Dec 2026; the Settings switch turns them off). The audio context is
+// created and resumed synchronously inside play() (called from the learner's tap, so iOS unlocks it); only the notes
+// wait. A cue never plays over the target-language voice: it waits until the voice has finished, and is dropped if the
+// voice is still going after ~1.5 s, when a newer cue is played, or when cancel() is called (the session moved on).
 import type { Sfx, SfxCue } from '@lw/core';
 import { peekSharedAudio } from './sharedAudio';
 
@@ -68,12 +69,14 @@ export function sharedVoiceGate(): VoiceGate {
   };
 }
 
-/** How often (ms) and how many times a waiting cue looks again before it is dropped (~5 s). */
+/** How often (ms) and how many times a waiting cue looks again before it is dropped (~1.5 s). */
 const WAIT_MS = 150;
-const WAIT_TRIES = 34;
+const WAIT_TRIES = 10;
 
 export class WebSfx implements Sfx {
   private ctx: MiniCtx | undefined;
+  /** Bumped by every play() and cancel(): a waiting cue from an older generation is dropped. */
+  private gen = 0;
   constructor(
     private enabled = false,
     private readonly makeCtx: () => MiniCtx | undefined = () => {
@@ -89,11 +92,28 @@ export class WebSfx implements Sfx {
   }
 
   play(cue: SfxCue): void {
-    this.afterVoice(cue, 0);
+    const gen = ++this.gen;
+    if (!this.enabled) return;
+    this.wake();
+    this.afterVoice(cue, 0, gen);
   }
 
-  private afterVoice(cue: SfxCue, tries: number): void {
-    if (!this.enabled) return;
+  cancel(): void {
+    this.gen++;
+  }
+
+  /** Creates / resumes the audio context now, inside the caller's tap (iOS only unlocks audio there). */
+  private wake(): void {
+    try {
+      this.ctx ??= this.makeCtx();
+      if (this.ctx?.state === 'suspended') void this.ctx.resume?.().catch(() => undefined);
+    } catch {
+      // sound is decoration: a refused or missing audio context is ignored
+    }
+  }
+
+  private afterVoice(cue: SfxCue, tries: number, gen: number): void {
+    if (!this.enabled || gen !== this.gen) return;
     let busy = false;
     try {
       busy = this.voice.busy();
@@ -101,15 +121,13 @@ export class WebSfx implements Sfx {
       busy = false;
     }
     if (!busy) return this.sound(cue);
-    if (tries < WAIT_TRIES) this.later(() => this.afterVoice(cue, tries + 1), WAIT_MS);
+    if (tries < WAIT_TRIES) this.later(() => this.afterVoice(cue, tries + 1, gen), WAIT_MS);
   }
 
   private sound(cue: SfxCue): void {
     try {
-      this.ctx ??= this.makeCtx();
       const ctx = this.ctx;
       if (!ctx) return;
-      if (ctx.state === 'suspended') void ctx.resume?.().catch(() => undefined);
       const t0 = ctx.currentTime + 0.01;
       for (const n of SFX_NOTES[cue]) {
         const osc = ctx.createOscillator();

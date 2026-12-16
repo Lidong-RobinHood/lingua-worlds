@@ -11,7 +11,8 @@ import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 import { CountUp } from '../../ui/components/CountUp';
-import { Confetti, FinishRewards, type SessionRewards } from '../session/Rewards';
+import { FinishRewards, type SessionRewards } from '../session/Rewards';
+import { Confetti } from '../../ui/components/Confetti';
 import { focusOnMount } from '../../ui/components/focusOnMount';
 import { Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
@@ -29,7 +30,7 @@ import { useTour } from './useTour';
 const PlotScene = lazy(() => import('./PlotScene'));
 const TourCard = lazy(() => import('./TourCard'));
 
-export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, pieces = 0, rewards, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
+export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, pieces = 0, rewards, chime, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; /** ADR-0080: play the "complete" chime (rewardSoundAllowed: screen context, sound on) */ chime: boolean; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const { tj, journey, plot, ready } = useJourney();
@@ -48,7 +49,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   useEffect(() => {
     if (!place || !profileId) return;
     let live = true;
-    s.sfx.play('complete');
+    if (chime) s.sfx.play('complete');
     void s.journey.finishVisit({ profileId, lang, placeId, sessionId, attempts, minutes: actual, recalled: retrievals, fresh }).then(async (v) => {
       if (!live) return;
       setVisit(v);
