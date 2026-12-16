@@ -52,7 +52,7 @@ export function pickListening(i: {
     const scene = heard.get(pick.s.sceneId)!;
     const base = { kind: 'question' as const, id: `listen.${pick.s.sceneId}.${pick.k}`, sceneId: scene.id, text: scene.text, audio: scene.audio! };
     const q = pick.q;
-    if (q.format === 'typed') return { ...base, format: 'typed', q: q.q[i.lang]!, qLang: i.lang, accept: q.accept[i.lang]! };
+    if (q.format === 'typed') return { ...base, format: 'typed', q: q.q[i.lang]!, qLang: i.lang, accept: typedAccept(q, i.lang) };
     if (q.format === 'choice') {
       const order = shuffle([0, 1, 2], i.rng);
       return { ...base, format: 'choice', q: q.q[i.lang]!, qLang: i.lang, options: order.map((k) => q.options[k]![i.lang]!), answer: order.indexOf(q.answer) };
@@ -76,10 +76,15 @@ export function openerQuestion(i: { content: PackListen; scene: { id: string; te
   if (!pick) return undefined;
   const base = { kind: 'question' as const, id: `listen.${entry.sceneId}.${pick.k}`, sceneId: i.scene.id, text: i.scene.text, audio: i.scene.audio, qLang: i.lang };
   const q = pick.q;
-  if (q.format === 'typed') return { ...base, format: 'typed', q: q.q[i.lang]!, accept: q.accept[i.lang]! };
+  if (q.format === 'typed') return { ...base, format: 'typed', q: q.q[i.lang]!, accept: typedAccept(q, i.lang) };
   if (q.format !== 'choice') return undefined;
   const order = shuffle([0, 1, 2], i.rng);
   return { ...base, format: 'choice', q: q.q[i.lang]!, options: order.map((k) => q.options[k]![i.lang]!), answer: order.indexOf(q.answer) };
+}
+
+/** The app-language answers first (the first one is shown after a miss), then the target-language forms. */
+function typedAccept(q: Extract<ListenQuestion, { format: 'typed' }>, lang: string): string[] {
+  return [...q.accept[lang]!, ...(q.tl ?? [])];
 }
 
 function fits(q: ListenQuestion, lang: string): boolean {

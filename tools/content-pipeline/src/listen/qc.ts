@@ -9,7 +9,7 @@ export interface MeanSrc {
 }
 export type QuestionSrc =
   | { format: 'choice'; q: Glosses; options: Glosses[]; answer: number }
-  | { format: 'typed'; q: Glosses; accept: Record<string, string[]> }
+  | { format: 'typed'; q: Glosses; accept: Record<string, string[]>; tl?: string[] }
   | { format: 'tl-choice'; q: string; options: string[]; answer: number };
 export interface SceneSrc {
   sceneId: string;
@@ -55,6 +55,7 @@ export function qcListen(i: { meaning: MeanSrc[]; scenes: SceneSrc[]; langs: rea
       for (const l of i.langs) if (!q.q[l]?.trim()) out.push({ code: 'lang', at, detail: l });
       if (q.format === 'typed') {
         for (const l of i.langs) if (!(q.accept[l]?.length && q.accept[l]!.every((a) => a.trim()))) out.push({ code: 'accept', at, detail: l });
+        if (q.tl && !(q.tl.length && q.tl.every((a) => a.trim()))) out.push({ code: 'tl', at });
         return;
       }
       if (q.options.length !== 3 || !(q.answer >= 0 && q.answer < 3)) out.push({ code: 'answer', at });

@@ -14,7 +14,7 @@ const content: PackListen = {
       sceneId: 's1',
       questions: [
         { format: 'choice', q: { en: 'What is red?' }, options: [{ en: 'the tomatoes' }, { en: 'the peppers' }, { en: 'the cat' }], answer: 0 },
-        { format: 'typed', q: { en: 'Which animal sleeps?' }, accept: { en: ['cat', 'a cat', 'the cat'] } },
+        { format: 'typed', q: { en: 'Which animal sleeps?' }, accept: { en: ['cat', 'a cat', 'the cat'] }, tl: ['gato', 'un gato'] },
         { format: 'tl-choice', q: '¿Qué duerme?', options: ['un perro', 'un gato', 'un pájaro'], answer: 1 },
       ],
     },
@@ -77,6 +77,21 @@ describe('checkListen', () => {
     expect(checkListen(typed, 'cta')).toBe(false); // 3 letters: too short for a slip
     expect(checkListen({ ...typed, accept: ['tomatoes'] }, 'tomatos')).toBe(true);
     expect(checkListen(typed, 'dog')).toBe(false);
+  });
+});
+
+describe('typed answers in the target language (owner 16 Dec: 神戸 for "Kobe")', () => {
+  it('the target-language forms count in every app language; the shown answer stays in the app language', () => {
+    for (let seed = 0; seed < 40; seed++) {
+      const t = openerQuestion({ content, scene: scenes[0]!, lang: 'en', rng: seededRng(seed) })!;
+      if (t.kind !== 'question' || t.format !== 'typed') continue;
+      expect(t.accept[0]).toBe('cat');
+      expect(checkListen(t, 'gato')).toBe(true);
+      expect(checkListen(t, 'Un gato.')).toBe(true);
+      expect(checkListen(t, 'perro')).toBe(false);
+      return;
+    }
+    throw new Error('no typed question drawn');
   });
 });
 

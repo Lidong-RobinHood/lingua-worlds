@@ -2,7 +2,7 @@
 export type Glosses = Record<string, string>;
 export type ListenQuestion =
   | { format: 'choice'; q: Glosses; options: Glosses[]; answer: number }
-  | { format: 'typed'; q: Glosses; accept: Record<string, string[]> }
+  | { format: 'typed'; q: Glosses; accept: Record<string, string[]>; /** target-language forms, right in every app language (owner 16 Dec) */ tl?: string[] }
   | { format: 'tl-choice'; q: string; options: string[]; answer: number };
 /** Pack data (`content/listen/listen.json`), AI-drafted until reviewed. */
 export interface PackListen {

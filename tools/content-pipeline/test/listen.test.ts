@@ -24,4 +24,9 @@ describe('qcListen (ADR-0072)', () => {
     expect(codes([], [{ sceneId: 's1', questions: [{ ...scene.questions[0], answer: 3 }] }])).toEqual(['answer']);
     expect(codes([], [{ sceneId: 's1', questions: [{ ...scene.questions[1], accept: { en: ['cat'], de: [] } }] }])).toEqual(['accept']);
   });
+  it('target-language forms (owner 16 Dec): optional, but when present non-empty strings', () => {
+    expect(codes([], [{ sceneId: 's1', questions: [{ ...scene.questions[1], tl: ['gato', 'un gato'] }] }])).toEqual([]);
+    expect(codes([], [{ sceneId: 's1', questions: [{ ...scene.questions[1], tl: [] }] }])).toEqual(['tl']);
+    expect(codes([], [{ sceneId: 's1', questions: [{ ...scene.questions[1], tl: ['gato', ' '] }] }])).toEqual(['tl']);
+  });
 });
