@@ -11,6 +11,7 @@ import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 import { CountUp } from '../../ui/components/CountUp';
+import { Confetti, FinishRewards, type SessionRewards } from '../session/Rewards';
 import { focusOnMount } from '../../ui/components/focusOnMount';
 import { Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
@@ -28,7 +29,7 @@ import { useTour } from './useTour';
 const PlotScene = lazy(() => import('./PlotScene'));
 const TourCard = lazy(() => import('./TourCard'));
 
-export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, pieces = 0, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
+export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, pieces = 0, rewards, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const { tj, journey, plot, ready } = useJourney();
@@ -76,6 +77,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   return (
     <main className="screen j-moment" data-testid="stamp-moment" data-place={placeId}>
       <span className="j-burst" aria-hidden="true" />
+      <Confetti />
       <h1>{tj(visit && !visit.firstVisit ? 'journey.stamp.again' : 'journey.stamp.title', { city: place.city.text })}</h1>
       <section className="j-card">
         <div className="j-card-top">
@@ -141,6 +143,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
           {t('finish.new')}
         </li>
       </ul>
+      <FinishRewards sessionId={sessionId} {...(rewards ? { rewards } : {})} />
       {goal && (
         <div className="j-ringrow">
           <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />

@@ -5,7 +5,7 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackInputKind, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackInputKind, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx, sharedVoiceGate } from '@lw/providers';
 import { pickUiLang } from '../i18n';
 import { App } from './App';
 import { compose } from './compose';
@@ -71,7 +71,7 @@ async function main() {
     http: new FetchHttp(repos.core),
     recorder: new WebRecorder(),
     appearance,
-    sfx: new WebSfx(appearance.readPrefs().sfx === 'on'),
+    sfx: new WebSfx(appearance.readPrefs().sfx === 'on', undefined, sharedVoiceGate()),
     // the device voice adapter loads with its first use (word sheet), not with the app
     tts: { listVoices: async (l) => (await deviceTts()).listVoices(l), speak: async (x, o) => (await deviceTts()).speak(x, o) },
     online: webOnline(),

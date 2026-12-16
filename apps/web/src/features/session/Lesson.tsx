@@ -17,8 +17,8 @@ export interface LessonFrame {
   window: ReactNode;
 }
 
-export function LessonShell({ i, n, label, closeLabel, onClose, children, overlay, frame }: { i: number; n: number; label: string; closeLabel: string; onClose(): void; children: ReactNode; overlay?: ReactNode; frame?: LessonFrame }) {
-  const pct = n > 0 ? Math.round((Math.min(i, n) / n) * 100) : 0;
+export function LessonShell({ i, n, label, closeLabel, onClose, children, overlay, frame, pct: shown, filled, combo, answered }: { i: number; n: number; label: string; closeLabel: string; onClose(): void; children: ReactNode; overlay?: ReactNode; frame?: LessonFrame; /** ADR-0080: the bar's visible fill (endowed start) */ pct?: number; /** ADR-0080: items answered, incl. the one on screen once checked (the honest aria value); default `i` */ filled?: number; /** ADR-0080: a run of right answers is going (soft ring on the bar; it fades after a miss, no message) */ combo?: boolean; /** ADR-0080: an answer just filled its share (a gleam runs over the bar) */ answered?: boolean }) {
+  const pct = shown ?? (n > 0 ? Math.round((Math.min(i, n) / n) * 100) : 0);
   return (
     <main className={`lesson${frame ? ' in-frame' : ''}`} data-testid="lesson">
       <div className="lesson-top">
@@ -31,7 +31,7 @@ export function LessonShell({ i, n, label, closeLabel, onClose, children, overla
             <span>{frame.sub}</span>
           </p>
         )}
-        <div className="pbar" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={n} aria-valuenow={Math.min(i, n)} data-testid="lesson-progress">
+        <div className="pbar" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={n} aria-valuenow={Math.min(filled ?? i, n)} data-testid="lesson-progress" data-combo={combo ? 'on' : undefined} data-answered={answered ? 'on' : undefined}>
           <span className="pbar-fill" style={{ width: `${pct}%` }} />
         </div>
         <span className="pbar-text" aria-hidden="true">

@@ -83,6 +83,7 @@ export * from './culture/CalendarEngine';
 export * from './fun/PracticeTrail';
 export * from './fun/DailyGoal';
 export * from './fun/Rewards';
+export * from './fun/MomentRewards';
 export * from './fun/Collectibles';
 export * from './fun/Quests';
 export * from './fun/worldDesigns';

@@ -90,10 +90,12 @@ export interface Recorder {
   isAvailable(): Promise<boolean>;
 }
 
-/** UI_SPEC §8, ADR-0048: short reward sounds. Off by default; never in car mode or audio episodes. */
-export type SfxCue = 'correct' | 'notQuite' | 'complete' | 'tap';
+/** UI_SPEC §8, ADR-0048, ADR-0080: short reward sounds. On by default since ADR-0080 (a setting turns them off); never
+ * on a miss, never in car mode, audio-only contexts or audio episodes. `combo` = the "N in a row" moment. */
+export type SfxCue = 'correct' | 'combo' | 'notQuite' | 'complete' | 'tap';
 export interface Sfx {
-  /** Plays the cue if sounds are on and the platform can; never throws, never waits. */
+  /** Plays the cue if sounds are on and the platform can; never throws, never blocks the caller. A cue asked for
+   * while the target-language voice is playing waits until the voice has finished (ADR-0080), so it never overlaps it. */
   play(cue: SfxCue): void;
   setEnabled(on: boolean): void;
 }

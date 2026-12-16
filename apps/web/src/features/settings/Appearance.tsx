@@ -1,5 +1,6 @@
 // UI_SPEC §3.16 (ADR-0048 addendum, owner decision 3 Dec 2026): one coherent look for everyone. The world follows the
-// language, dark mode / contrast / reduced motion follow the phone; the only choice left is sound effects (off by default).
+// language, dark mode / contrast / reduced motion follow the phone; the only choice left is sound effects (on by default
+// since ADR-0080, owner 16 Dec 2026; the learner's own choice is remembered).
 import { Pills } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useWorld } from '../../state/world';
@@ -20,7 +21,7 @@ export function Appearance() {
         options={SFX}
         value={w.prefs.sfx}
         onChange={(sfx) => {
-          w.setPrefs({ sfx });
+          w.setPrefs({ sfx, sfxChosen: true });
           s.sfx.setEnabled(sfx === 'on');
           if (sfx === 'on') s.sfx.play('correct'); // a sample, on the learner's tap
         }}

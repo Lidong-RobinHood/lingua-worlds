@@ -1,6 +1,9 @@
-// UI_SPEC §8, ADR-0048: reward sounds synthesised with WebAudio oscillators (no audio files, so nothing to licence).
-// Off by default; the context is created on the first played cue (always after a tap, so iOS allows it).
+// UI_SPEC §8, ADR-0048, ADR-0080: reward sounds synthesised with WebAudio oscillators (no audio files, so nothing to
+// licence). On by default since ADR-0080 (owner 16 Dec 2026; the Settings switch turns them off); the context is created
+// on the first played cue (always after a tap, so iOS allows it). A cue never plays over the target-language voice: it
+// waits until the voice has finished, and is dropped if the voice is still going after a few seconds.
 import type { Sfx, SfxCue } from '@lw/core';
+import { peekSharedAudio } from './sharedAudio';
 
 /** One note: frequency (Hz), start offset and length (s), peak gain. Soft sine/triangle tones, never a buzzer. */
 export interface SfxNote {
@@ -11,11 +14,20 @@ export interface SfxNote {
   wave: 'sine' | 'triangle';
 }
 
-/** Pure note table (tested): warm and short; "not quite" is a gentle falling pair, never harsh. */
+/** Pure note table (tested): warm and short; "not quite" is a gentle falling pair, never harsh (and unused on a miss).
+ * ADR-0080: a right answer is a quick rising chime (G5 – B5 – D6 – G6), the combo a brighter rising run. */
 export const SFX_NOTES: Record<SfxCue, SfxNote[]> = {
   correct: [
-    { f: 784, at: 0, len: 0.12, gain: 0.18, wave: 'triangle' },
-    { f: 1175, at: 0.09, len: 0.2, gain: 0.16, wave: 'triangle' },
+    { f: 784, at: 0, len: 0.1, gain: 0.16, wave: 'triangle' },
+    { f: 988, at: 0.06, len: 0.1, gain: 0.16, wave: 'triangle' },
+    { f: 1175, at: 0.12, len: 0.12, gain: 0.17, wave: 'triangle' },
+    { f: 1568, at: 0.18, len: 0.26, gain: 0.15, wave: 'sine' },
+  ],
+  combo: [
+    { f: 1047, at: 0, len: 0.09, gain: 0.14, wave: 'triangle' },
+    { f: 1319, at: 0.05, len: 0.09, gain: 0.14, wave: 'triangle' },
+    { f: 1568, at: 0.1, len: 0.09, gain: 0.15, wave: 'triangle' },
+    { f: 2093, at: 0.15, len: 0.3, gain: 0.14, wave: 'sine' },
   ],
   notQuite: [
     { f: 392, at: 0, len: 0.16, gain: 0.12, wave: 'sine' },
@@ -39,6 +51,27 @@ interface MiniCtx {
   createGain(): { gain: { setValueAtTime(v: number, t: number): void; linearRampToValueAtTime(v: number, t: number): void; exponentialRampToValueAtTime(v: number, t: number): void }; connect(n: unknown): unknown };
 }
 
+/** Is the target-language voice (a clip on the shared element, or the device voice) playing right now? */
+export interface VoiceGate {
+  busy(): boolean;
+}
+
+/** The app's voices: the one shared <audio> element (clips, episodes) and the device speech synthesiser. */
+export function sharedVoiceGate(): VoiceGate {
+  return {
+    busy() {
+      const el = peekSharedAudio();
+      if (el && !el.paused && !el.ended) return true;
+      const synth = (globalThis as { speechSynthesis?: { speaking?: boolean } }).speechSynthesis;
+      return !!synth?.speaking;
+    },
+  };
+}
+
+/** How often (ms) and how many times a waiting cue looks again before it is dropped (~5 s). */
+const WAIT_MS = 150;
+const WAIT_TRIES = 34;
+
 export class WebSfx implements Sfx {
   private ctx: MiniCtx | undefined;
   constructor(
@@ -47,6 +80,8 @@ export class WebSfx implements Sfx {
       const C = (globalThis as { AudioContext?: new () => MiniCtx }).AudioContext;
       return C ? new C() : undefined;
     },
+    private readonly voice: VoiceGate = { busy: () => false },
+    private readonly later: (fn: () => void, ms: number) => void = (fn, ms) => void setTimeout(fn, ms),
   ) {}
 
   setEnabled(on: boolean): void {
@@ -54,7 +89,22 @@ export class WebSfx implements Sfx {
   }
 
   play(cue: SfxCue): void {
+    this.afterVoice(cue, 0);
+  }
+
+  private afterVoice(cue: SfxCue, tries: number): void {
     if (!this.enabled) return;
+    let busy = false;
+    try {
+      busy = this.voice.busy();
+    } catch {
+      busy = false;
+    }
+    if (!busy) return this.sound(cue);
+    if (tries < WAIT_TRIES) this.later(() => this.afterVoice(cue, tries + 1), WAIT_MS);
+  }
+
+  private sound(cue: SfxCue): void {
     try {
       this.ctx ??= this.makeCtx();
       const ctx = this.ctx;

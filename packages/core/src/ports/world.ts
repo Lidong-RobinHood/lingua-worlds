@@ -67,18 +67,23 @@ export interface AppearancePrefs {
   contrast: 'auto' | 'normal' | 'high';
   motion: 'auto' | 'full' | 'reduced';
   mascot: 'on' | 'off';
-  /** UI_SPEC §3.16 sfx (ADR-0048): short reward sounds; off unless the learner turns them on. */
+  /** UI_SPEC §3.16 sfx (ADR-0048, ADR-0080): short reward sounds; on by default since 16 Dec 2026 (owner). */
   sfx: 'on' | 'off';
+  /** ADR-0080: set once the learner picked the sound switch themselves; only such a choice is kept on read. */
+  sfxChosen?: true;
 }
 
-export const DEFAULT_APPEARANCE: AppearancePrefs = { world: 'auto', mode: 'auto', contrast: 'auto', motion: 'auto', mascot: 'on', sfx: 'off' };
+export const DEFAULT_APPEARANCE: AppearancePrefs = { world: 'auto', mode: 'auto', contrast: 'auto', motion: 'auto', mascot: 'on', sfx: 'on' };
 
 /** ADR-0048 addendum (owner decision, 3 Dec 2026): one coherent look; the only appearance choice left is sound effects.
  * Older stored choices (pinned / plain world, forced light or dark, contrast, motion, mascot off) are ignored on read:
  * the world follows the active language, the OS decides dark mode, contrast and reduced motion. */
+/** ADR-0080: sounds are on by default; an "off" stored before 16 Dec 2026 was the old default, not a choice, so only a
+ * value the learner set themselves (`sfxChosen`) is kept. */
 export function normalizeAppearance(raw: unknown): AppearancePrefs {
-  const sfx = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as { sfx?: unknown }).sfx : undefined;
-  return { ...DEFAULT_APPEARANCE, sfx: sfx === 'on' ? 'on' : 'off' };
+  const r = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as { sfx?: unknown; sfxChosen?: unknown }) : {};
+  if (r.sfxChosen === true && (r.sfx === 'on' || r.sfx === 'off')) return { ...DEFAULT_APPEARANCE, sfx: r.sfx, sfxChosen: true };
+  return { ...DEFAULT_APPEARANCE };
 }
 
 /** The record the pre-paint script reads (UI_SPEC §4.1). */
