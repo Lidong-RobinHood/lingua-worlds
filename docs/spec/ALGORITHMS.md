@@ -141,6 +141,10 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `LISTEN` | `{minMinutes: 5, estSec: 25}` (one listening item — pick the meaning of a heard sentence of a met unit, or a question about another heard scene — in lessons of ≥ 5 min with sound on, after half the learning items; a meaning answer is a `quiz`-kind event: Hard / Again at 0.5, never mastery-eligible; with sound on the opener asks one question about its scene before showing the text) | §9 |
 | `FOOD_BAND` | `{intermediateFrom: 35, advancedFrom: 62}` (ADR-0076: the food stop at a trip place shows its beginner lines to everyone, intermediate lines from reading position 35, advanced from 62; the place's food culture card is the culture touch of a lesson at that place) | §9 |
 | `SCRIPT_COURSE` | `{passShare: 0.8}` (ADR-0077: a script-course group — e.g. one kana row — counts as practised at 80 % right first answers in its practice; the course writes no review evidence) | §26 |
+| *Added for rewards without guilt (`ENGINE_PARAMS_VERSION` 18, ADR-0081, owner decision 16 Dec 2026)* | | |
+| `MILESTONES_KNOWN` | `[10, 25, 50, 100, 250, 500, 1000, 2000, 4000]` (celebrated once per profile and pack when the honestly mastered count — productive + reading/listening, §8, never "needs refresh" — reaches one; read-only, no effect on scheduling, ratings or mastery) | §8; UI_SPEC §3.2, §3.11 |
+| `MILESTONES_MET` | `[10, 50]` (gentler first steps: units met at all — learning, mastered or needs refresh — labelled "met", never "known") | UI_SPEC §3.2, §3.11 |
+| `WEEKLY_GOAL_DAYS` | `{min: 2, max: 7, default: 4}` ("practise N days a week": local days with ≥ 1 finished study-language session in the local week from Monday, `DAY_START_HOUR`; resets quietly, past weeks never shown) | UI_SPEC §3.2, §3.16 |
 
 ---
 

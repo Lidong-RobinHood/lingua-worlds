@@ -816,11 +816,16 @@ export class SeedRunner {
     ticks: { position: number; label: string }[];
     summary: ProgressSummary;
   }> {
-    const repo = await this.repos.lang(args.lang);
-    const [rulers, rows, events] = await Promise.all([this.levels(args), repo.listUnits(), repo.listEvents(args.profileId)]);
-    const pool = await this.poolStatuses(repo, rows, events);
-    const summary = progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
+    const [rulers, summary] = await Promise.all([this.levels(args), this.masterySummary(args)]);
     return { rulers, ticks: rulerTicks(args.manifest.levels), summary };
+  }
+
+  /** The honest-mastery counters of Progress alone (no rulers): also read by the ADR-0081 milestones on the home screen. */
+  async masterySummary(args: { profileId: string; lang: string }): Promise<ProgressSummary> {
+    const repo = await this.repos.lang(args.lang);
+    const [rows, events] = await Promise.all([repo.listUnits(), repo.listEvents(args.profileId)]);
+    const pool = await this.poolStatuses(repo, rows, events);
+    return progressSummary({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
   }
 
   /** Path map (UI_SPEC §3.18): the units in curriculum order with their honest-mastery state (read-only). */

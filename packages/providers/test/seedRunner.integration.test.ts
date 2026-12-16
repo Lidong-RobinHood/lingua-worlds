@@ -254,6 +254,7 @@ describe('SeedRunner on the ES fixture', { timeout: 30_000 }, () => {
     const after = await r.progress({ profileId: 'p1', lang: LANG, manifest });
     expect(after.summary.learning).toBe(new Set(steps.map((s) => s.task.unitId)).size);
     expect(after.summary.productive.mastered + after.summary.receptive.mastered).toBe(0);
+    expect(await r.masterySummary({ profileId: 'p1', lang: LANG })).toEqual(after.summary); // ADR-0081 milestones read the same counters
     expect(after.rulers.reading.label).toMatch(/≈ A1|< /);
     // UI_SPEC §3.18 path map: every unit in curriculum order, states agree with the counters
     const path = await r.pathUnits({ profileId: 'p1', lang: LANG });
