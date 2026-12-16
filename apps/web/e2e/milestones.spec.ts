@@ -57,6 +57,10 @@ test('weekly goal and milestones: offered once, celebrated once, badges on Progr
   await expect(page.getByTestId('week-dots')).toHaveAttribute('aria-label', 'This week: 0 of 3 practice days');
   await expect(card).not.toContainText(GUILT);
   await axe(page);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.waitForTimeout(400);
+  await axe(page); // night palette
+  await page.emulateMedia({ colorScheme: 'light' });
 
   // three finished sessions this week (Mon, Tue, Wed) and ten units met (any evidence makes a unit "learning")
   const profileId = ((await dump(page, 'lingua-worlds:core', 'profiles')) as { id: string }[])[0]!.id;
@@ -72,7 +76,7 @@ test('weekly goal and milestones: offered once, celebrated once, badges on Progr
     units.flatMap((unitId, k) => facets.map((facet) => ({ id: `e2e-${k}-${facet}`, profileId, lang: LANG, ts: ts + k, dayKey: '2026-12-15', deviceId: 'e2e', kind: 'review', unitId, facet, taskType: 'cloze', mode: 'screen', correct: true, rating: 3, evidenceWeight: 1, masteryEligible: false, schedulerVersion: 'e2e' }))),
   );
 
-  // arriving again: one celebration card (inline; Start stays usable), politely announced, with confetti
+  // arriving again: one celebration card (inline under the ticket; Board stays usable), politely announced, with confetti
   await page.reload();
   const cele = page.getByTestId('celebrate');
   await expect(cele).toBeVisible();
@@ -117,7 +121,7 @@ test('weekly goal and milestones: offered once, celebrated once, badges on Progr
   await setting.getByRole('button', { name: '5 days', exact: true }).click();
   await expect(page.getByText('Weekly goal: 5 days')).toBeVisible();
   await axe(page);
-  await page.goto('./');
+  await tab(page, 'Journal');
   await expect(page.getByTestId('week-line')).toHaveText('3 of 5 days');
   await expect(page.getByTestId('celebrate')).toHaveCount(0);
 
@@ -130,19 +134,4 @@ test('weekly goal and milestones: offered once, celebrated once, badges on Progr
   await expect(page.getByTestId('week-line')).toHaveText('0 of 5 days');
   await expect(page.getByTestId('week-card')).not.toContainText(GUILT);
   await expect(page.getByTestId('celebrate')).toHaveCount(0);
-});
-
-test('Journey shell: the Journal shows the weekly goal card; axe in day and night', async ({ page }) => {
-  test.setTimeout(90_000);
-  await page.clock.install({ time: new Date('2026-12-16T10:00:00') });
-  await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'A1' }] });
-  await page.goto('./#/?shell=journey');
-  await page.getByTestId('journal').waitFor();
-  await page.getByTestId('week-offer').getByRole('button', { name: 'Keep 4 days a week' }).click();
-  await expect(page.getByTestId('week-line')).toHaveText('0 of 4 days');
-  for (const mode of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
-    await page.waitForTimeout(400);
-    await axe(page);
-  }
 });
