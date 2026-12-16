@@ -73,7 +73,7 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'appearance.sfx': '音效',
   'appearance.sfx.on': '开',
   'appearance.sfx.off': '关',
-  'appearance.sfxHelp': '答对和完成时有一声轻柔的提示音。答错时没有声音，在车里也没有。',
+  'appearance.sfxHelp': '答对和完成时有一声简短的提示音。答错时没有，不会盖过语音，在车里和纯听课时也没有。',
   'appearance.system': '界面风格跟随你正在学习的语言。深色模式、对比度和减少动态效果跟随手机设置。',
   // ADR-0048 addendum 2 (design system, one current language, quality-of-life)
   'shell.offline': '离线',
@@ -92,4 +92,19 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'reader.more': '显示更多（还有 {n} 条）',
   'practice.lead': '想练就练的额外练习。',
   'about.provenanceLine': '{units} 个单元 · AI 草稿，未经审校：{pct}%',
+  // ADR-0080 rewards (owner 16 Dec 2026)
+  'reward.praise.0': '太棒了！',
+  'reward.praise.1': '完全正确！',
+  'reward.praise.2': '不错！',
+  'reward.praise.3': '就是这样！',
+  'reward.praise.4': '你答对了！',
+  'reward.praise.5': '做得好！',
+  'reward.praise.6': '真厉害！',
+  'reward.praise.7': '完美！',
+  'reward.gotItNow': '这次答对了！',
+  'reward.combo': '连对 {n} 题！',
+  'finish.longTerm': '进入长期记忆',
+  'finish.longTermInfo': '{n} 个进入长期记忆（大约能记住 3 周或更久）',
+  'finish.bestCombo': '最多连对',
+  'finish.personalBest': '新纪录：连对 {n} 题！',
 };

@@ -3,6 +3,7 @@
 // functions read answer results and return display values; they never feed ratings, review events, FSRS or mastery,
 // and a miss only ends the run quietly — nothing is "lost" (golden rule 11).
 import { REWARDS } from '../config/defaults';
+import type { PickerContext } from '../model/enums';
 import type { Rng } from '../ports/platform';
 
 /** Index of the praise word to show (0 … n-1), from the session's injected rng; never the same word twice in a row. */
@@ -71,3 +72,11 @@ export function personalBest(prev: number | undefined, session: number): { best:
 
 /** Core settings key of the best combo ever (per profile, every language). */
 export const BEST_COMBO_KEY = 'rewards.bestCombo';
+
+/** Audio-only contexts (the commute player's world): no reward sound there, and never in the car (golden rule 8). */
+const AUDIO_ONLY: ReadonlySet<PickerContext> = new Set(['transit-audio', 'walk', 'gym', 'car']);
+
+/** ADR-0080: the reward chime plays only in a screen lesson with sound on. */
+export function rewardSoundAllowed(context: PickerContext, soundOff: boolean): boolean {
+  return !soundOff && !AUDIO_ONLY.has(context);
+}

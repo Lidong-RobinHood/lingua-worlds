@@ -110,7 +110,7 @@ test('E13 (reduced motion): the switch is instant and still announced; Settings 
   await page.getByRole('button', { name: 'Settings' }).click();
   const ap = page.getByTestId('appearance');
   await expect(ap.getByRole('group')).toHaveCount(1);
-  await expect(ap.getByRole('group', { name: 'Sounds' })).toBeVisible();
+  await expect(ap.getByRole('group', { name: 'Sound effects' })).toBeVisible();
   for (const gone of ['World', 'Light or dark', 'Contrast', 'Motion', 'Mascot']) await expect(page.getByRole('group', { name: gone, exact: true })).toHaveCount(0);
   // preferences stored by an older version (pinned world, forced dark, mascot off) are ignored; sounds are kept
   await page.evaluate(() => localStorage.setItem('lingua-worlds:appearance', JSON.stringify({ world: 'ja-sakura', mode: 'dark', contrast: 'high', motion: 'full', mascot: 'off', sfx: 'on' })));

@@ -2,8 +2,8 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor } from '@lw/core';
-import type { CheckResult, PackTaskCues, PackVarietyNotes, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
+import { REWARDS, comboAfter, comboOverride, emptyCombo, emptyLongTerm, longTermCount, longTermNote, pickPraise, rewardSoundAllowed, hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor } from '@lw/core';
+import type { Rng, CheckResult, PackTaskCues, PackVarietyNotes, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell, type LessonFrame } from './Lesson';
@@ -19,7 +19,8 @@ import { HookNotes, MediaCorner, ThemeNote } from '../memory/Hooks';
 import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
-import { countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
+import { barFill, countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
+import { RewardLine, type AnswerReward } from './Rewards';
 import { planSession } from './planSession';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
@@ -90,6 +91,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const [busy, setBusy] = useState(false);
   const [explicit, setExplicit] = useState(false);
   const [stats, setStats] = useState(emptyStats);
+  /** ADR-0080 rewards (presentation only): the run of right answers, the praise shown, items entering long-term memory */
+  const combo = useRef(emptyCombo());
+  const longTerm = useRef(emptyLongTerm());
+  const [reward, setReward] = useState<AnswerReward>({});
+  const lastPraise = useRef<number | undefined>(undefined);
+  const praiseRng = useRef<Rng | undefined>(undefined);
   /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
   const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
@@ -294,6 +301,28 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     </Sheet>
   ) : null;
 
+  /**
+   * ADR-0080: the reward for a checked answer — after the result is stored and never fed back into it (ratings, events,
+   * FSRS, mastery and the measured response time are untouched). A miss shows nothing and plays nothing; the run of
+   * right answers simply ends. The chime waits for the target-language voice (Sfx adapter) and is never played in an
+   * audio-only context or with sound off.
+   */
+  function rewardAnswer(r: SubmitResult, reask: boolean) {
+    const key = `${r.event.unitId}|${r.event.facet}`;
+    longTerm.current = longTermNote(longTerm.current, key, r.cardBefore, r.cardAfter);
+    const c = comboAfter(combo.current, r.check.correct);
+    combo.current = c.state;
+    if (!r.check.correct) {
+      setReward({});
+      return;
+    }
+    praiseRng.current ??= s.rng.fork('rewards');
+    const praise = r.check.partial ? undefined : pickPraise(praiseRng.current, REWARDS.praiseWords, lastPraise.current);
+    if (praise !== undefined) lastPraise.current = praise;
+    setReward({ ...(praise !== undefined ? { praise } : {}), ...(reask && !r.check.partial ? { again: true } : {}), ...(c.milestone ? { combo: c.milestone } : {}) });
+    if (rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off')) s.sfx.play(c.milestone ? 'combo' : 'correct');
+  }
+
   async function submit(answer: string, confidence: 'sure' | 'unsure', format: 'typed' | 'pieces' = 'typed') {
     if (!step || !profile || !pl) return;
     setBusy(true);
@@ -322,7 +351,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         setItems((xs) => queueReask<DeepItem>(xs, i, reaskOffset(s.rng), re));
       }
       setStats((x) => countAnswer(x, { format: format === 'pieces' && step.pieces ? 'pieces' : 'typed', isNew: !!step.intro, correct: r.check.correct }));
-      if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
+      rewardAnswer(r, !!step.reask); // ADR-0048/0080: no sound and no praise on a miss
       setPhase('feedback');
     } finally {
       setBusy(false);
@@ -369,7 +398,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       const r = await s.runner.submit({ step: { task }, pack, profileId: profile.id, sessionId: sessionId.current, profile: pl.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: 0, mode: pl.accentStrictness, cleanRun: true });
       setClean({ idx: clean.idx, results: [...clean.results, r] });
       setStats((x) => countAnswer(x, { format: 'typed', isNew: false, correct: r.check.correct }));
-      if (r.check.correct) s.sfx.play('correct'); // ADR-0048: no sound on a miss
+      rewardAnswer(r, false); // ADR-0048/0080: no sound and no praise on a miss
       setPhase('cleanfb');
     } finally {
       setBusy(false);
@@ -396,7 +425,13 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
 
   async function override() {
     if (!step || !result || !pl) return;
-    setResult(await s.runner.override({ step, result, pack, sessionId: sessionId.current, profile: pl.profile }));
+    const after = await s.runner.override({ step, result, pack, sessionId: sessionId.current, profile: pl.profile });
+    setResult(after);
+    // ADR-0080: the run goes on as if the answer had been right; the long-term count follows the corrected card
+    const o = comboOverride(combo.current);
+    combo.current = o.state;
+    longTerm.current = longTermNote(longTerm.current, `${after.event.unitId}|${after.event.facet}`, result.cardBefore, after.cardAfter);
+    if (o.milestone) setReward({ combo: o.milestone });
     if (result.reask) setItems((xs) => xs.filter((x, k) => k <= i || stepOf(x) !== result.reask));
     // a typed miss now counts as recalled (a pieces build never does, ADR-0047)
     if (result.event.taskFormat !== 'pieces') setStats(countOverride);
@@ -424,7 +459,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     sub: `${glossOf(at.name, readers)} · ${glossOf(at.city, readers)}`,
     window: <WindowView strip scene={at.scene} label={jny.tj('journey.window', { place: glossOf(at.name, readers) })} />,
   };
-  const shell = { i: prog.done, n: prog.total, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet, ...(frame ? { frame } : {}) };
+  // ADR-0080: the bar starts slightly filled and an answer fills its share at once; a ring while a combo runs
+  const answered = (phase === 'feedback' && !!result) || phase === 'cleanfb';
+  const bar = barFill(items, i, phase === 'feedback' && !!result);
+  const shell = { i: prog.done, n: prog.total, pct: bar.pct, filled: bar.filled, answered, combo: combo.current.run >= REWARDS.comboFirst, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet, ...(frame ? { frame } : {}) };
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>
@@ -449,6 +487,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         recalled={stats.recalled}
         fresh={stats.fresh}
         pieces={stats.pieces}
+        rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }}
         onMore={oneMore}
         onDone={onDone}
         {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
@@ -458,7 +497,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (!place) return classic;
     return (
       <Suspense fallback={<Skeleton label={t('common.loading')} />}>
-        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} pieces={stats.pieces} onMore={oneMore} onDone={onDone} fallback={classic} />
+        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} pieces={stats.pieces} rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }} onMore={oneMore} onDone={onDone} fallback={classic} />
       </Suspense>
     );
   }
@@ -552,6 +591,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           }
         >
+          {r?.check.correct && <RewardLine reward={reward} />}
           <AnswerLines expected={task.expected} lang={task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang} />
         </FeedbackPanel>
       </LessonShell>
@@ -658,6 +698,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           }
         >
+          {ok && <RewardLine reward={reward} />}
           {/* learner check 9 Dec 2026: the answered sentence stays in view inside the panel, the answer marked */}
           <div className="fb-sentence" data-testid="fb-sentence">
             <Sentence pack={pack} task={step.task} reveal />

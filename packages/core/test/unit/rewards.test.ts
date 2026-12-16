@@ -1,7 +1,7 @@
 // ADR-0080 moment-to-moment rewards (owner 16 Dec 2026): praise word, combo, long-term memory count, personal best.
 // Rewards are presentation only: they read answer results and never feed ratings, events, FSRS or mastery.
 import { describe, expect, it } from 'vitest';
-import { REWARDS, comboAfter, comboOverride, emptyCombo, emptyLongTerm, isComboMilestone, longTermCount, longTermNote, personalBest, pickPraise, seededRng } from '../../src';
+import { REWARDS, rewardSoundAllowed, comboAfter, comboOverride, emptyCombo, emptyLongTerm, isComboMilestone, longTermCount, longTermNote, personalBest, pickPraise, seededRng } from '../../src';
 
 describe('pickPraise', () => {
   it('returns an index in range, chosen from the injected rng', () => {
@@ -102,5 +102,15 @@ describe('personalBest', () => {
     expect(personalBest(9, 3)).toEqual({ best: 9, beaten: false });
     expect(personalBest(0, 2)).toEqual({ best: 2, beaten: false }); // below the first combo: no fanfare
     expect(personalBest(0, 3)).toEqual({ best: 3, beaten: true });
+  });
+});
+
+describe('rewardSoundAllowed', () => {
+  it('plays only on screen contexts with sound on — never in the car, on audio-only contexts or with sound off', () => {
+    expect(rewardSoundAllowed('home', false)).toBe(true);
+    expect(rewardSoundAllowed('desk', false)).toBe(true);
+    expect(rewardSoundAllowed('transit-screen', false)).toBe(true);
+    for (const c of ['car', 'transit-audio', 'walk', 'gym'] as const) expect(rewardSoundAllowed(c, false)).toBe(false);
+    expect(rewardSoundAllowed('home', true)).toBe(false);
   });
 });
