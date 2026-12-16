@@ -77,6 +77,9 @@ export async function walkUntil(page: Page, lang: string, ui: keyof typeof WORDS
     }
     for (const id of ['recall', 'cleanrun']) {
       const card = page.getByTestId(id);
+      // ADR-0047 addendum 4: a card with pieces opens with them; the walker answers with the keyboard
+      const ti = card.getByTestId('type-instead');
+      if ((await card.isVisible()) && (await ti.isVisible())) await ti.click();
       if ((await card.isVisible()) && (await card.locator('#answer').isVisible())) {
         await card.locator('#answer').fill(await correctAnswer(page, lang, id));
         await card.getByRole('button', { name: w.check, exact: true }).click();

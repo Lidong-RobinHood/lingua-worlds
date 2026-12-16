@@ -105,6 +105,7 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Rig
       if (!(await card.isVisible())) continue;
       if (id === 'pretest') {
         if (!checkedBar) {
+          await ensureTyping(page); // ADR-0047 addendum 4: the accent bar belongs to the keyboard
           const bar = page.getByRole('group', { name: 'Accented letters' });
           await expect(bar).toBeVisible();
           await page.getByLabel('Your answer').fill('ano');
