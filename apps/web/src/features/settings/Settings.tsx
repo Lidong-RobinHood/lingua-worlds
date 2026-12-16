@@ -11,6 +11,7 @@ import { parsePath, useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { RestoreBackup } from './RestoreBackup';
 import { Appearance } from './Appearance';
+import { WeeklyGoalSetting } from '../rewards/WeeklyGoalSetting';
 
 function dateStr(ms: number, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(ms);
@@ -112,6 +113,7 @@ export function Settings() {
 
       <h2 className="section-title">{t('settings.study')}</h2>
       <RowGroup>
+        <WeeklyGoalSetting />
         <SwitchRow
           icon="clock"
           title={t('settings.eveningNew')}

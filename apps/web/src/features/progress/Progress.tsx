@@ -13,6 +13,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { MetaphorAlbum } from '../../ui/components/Collectibles';
+import { MilestoneShelf } from '../rewards/MilestoneShelf';
 
 // ADR-0056 phase 4: the passport (visited places, stamps, first and last visit) — its own small chunk
 const MePassport = lazy(() => import('../journey/MePassport'));
@@ -192,6 +193,8 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                     />
                   </div>
                 </div>
+                {/* ADR-0081 milestone badges (reached stays reached; same honest counters as above) */}
+                <MilestoneShelf lang={l.lang} summary={d.summary} />
                 <Suspense fallback={null}>
                   <MePassport lang={l.lang} focus={show === 'passport'} />
                 </Suspense>

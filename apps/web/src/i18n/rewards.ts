@@ -1,0 +1,31 @@
+// ADR-0081 rewards without guilt: milestones and the weekly goal. Loaded with the reward card, Progress and Settings
+// (not part of the start-up catalog, UI_SPEC §10). Copy rules (UI_SPEC §11): celebrate what happened; never "missed",
+// "lost", "behind", never counts of days not practised, never points.
+export const rewardsEn = {
+  'week.title': 'This week',
+  'week.label': 'This week: {done} of {goal} practice days',
+  'week.progress': '{done} of {goal} days',
+  'week.reached': 'Week goal reached — lovely.',
+  'week.change': 'Change weekly goal',
+  'week.offer.title': 'How many days a week feel right?',
+  'week.offer.body': 'Pick a weekly goal instead of a daily one. Any day you practise counts; each week starts fresh on Monday.',
+  'week.offer.keep': 'Keep {n} days a week',
+  'week.option': '{n} days',
+  'week.settingTitle': 'Weekly goal',
+  'week.settingHelp': 'Days a week you would like to practise. Each week starts fresh on Monday.',
+  'week.saved': 'Weekly goal: {n} days',
+  'celebrate.title': 'Something to celebrate',
+  'celebrate.known': '{n} known for good',
+  'celebrate.knownBody': 'You have recalled {n} words and grammar points on two days at least a week apart, in different sentences, and used each in a new one. That is real knowing.',
+  'celebrate.met': 'First {n} met',
+  'celebrate.metBody': 'You have met {n} words and grammar points. They are on their way to being known.',
+  'celebrate.week': 'Week goal reached',
+  'celebrate.weekBody': '{done} practice days this week — just what you planned.',
+  'celebrate.ok': 'Lovely, thanks',
+  'badges.title': 'Milestones',
+  'badges.empty': 'Your first milestone comes when you have met 10 words and grammar points.',
+  'badges.known': '{n} known',
+  'badges.met': '{n} met',
+  'badges.help': '“Known” uses the honest-mastery rule above; “met” counts everything you have started. Milestones stay once reached.',
+} as const;
+export type RewardsKey = keyof typeof rewardsEn;

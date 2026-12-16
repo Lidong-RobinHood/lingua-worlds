@@ -39,6 +39,9 @@ const HomeFun = lazy(() => import('../home/HomeFun').then((m) => ({ default: m.H
 // ADR-0058: the station kiosk (one tip a day from the Library corner); its own chunk, below the ticket
 const CornerKiosk = lazy(() => import('../library/corner/CornerKiosk').then((m) => ({ default: m.CornerKiosk })));
 const RecapCard = lazy(() => import('../commute/RecapCard').then((m) => ({ default: m.RecapCard })));
+// ADR-0081: milestone / weekly-goal celebration and the weekly goal card, one small chunk
+const RewardsCelebration = lazy(() => import('../rewards/HomeRewards').then((m) => ({ default: m.RewardsCelebration })));
+const WeeklyGoalCard = lazy(() => import('../rewards/HomeRewards').then((m) => ({ default: m.WeeklyGoalCard })));
 const CultureStrip = lazy(() => import('../culture/CultureStrip').then((m) => ({ default: m.CultureStrip })));
 // ADR-0062: the story sheet and the first-day tour, each its own chunk
 const PlotSheet = lazy(() => import('./PlotSheet'));
@@ -348,6 +351,11 @@ function JournalHome() {
             <LevelCoverageNote entry={entry} chosen={langs.find((x) => x.lang === lang)?.selfRatedLevel} />
           </Suspense>
         </section>
+        {/* ADR-0081: a milestone or weekly goal reached since the last visit (once each; inline right under the ticket,
+            so Board stays on the first screen and nothing blocks it) */}
+        <Suspense fallback={null}>
+          <RewardsCelebration />
+        </Suspense>
         {/* ADR-0077: below the ticket, so Board stays on the first screen */}
         {entry?.pack.scriptCourse && <ScriptOffer entry={entry} />}
         {settled && (
@@ -363,6 +371,9 @@ function JournalHome() {
             <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
           </div>
         )}
+        <Suspense fallback={null}>
+          <WeeklyGoalCard />
+        </Suspense>
         {guide && greeting && <GuideCard entry={entry} guide={guide} line={greeting} variety={place?.variety} />}
         {settled && (
           <Suspense fallback={null}>
