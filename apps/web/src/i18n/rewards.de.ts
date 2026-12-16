@@ -14,7 +14,6 @@ export const rewardsDe: Record<RewardsKey, string> = {
   'week.settingTitle': 'Wochenziel',
   'week.settingHelp': 'An wie vielen Tagen pro Woche du üben möchtest. Jede Woche beginnt am Montag neu.',
   'week.saved': 'Wochenziel: {n} Tage',
-  'celebrate.title': 'Ein Grund zum Feiern',
   'celebrate.known': '{n} sicher gelernt',
   'celebrate.knownBody': 'Du hast {n} Wörter und Grammatikpunkte an zwei Tagen mit mindestens einer Woche Abstand in verschiedenen Sätzen abgerufen und jeweils in einem neuen Satz verwendet. Das ist echtes Können.',
   'celebrate.met': 'Die ersten {n} kennengelernt',

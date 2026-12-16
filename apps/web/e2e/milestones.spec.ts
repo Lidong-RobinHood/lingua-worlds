@@ -84,7 +84,8 @@ test('weekly goal and milestones: offered once, celebrated once, badges on Progr
   await expect(page.getByTestId('celebrate-milestone')).toHaveAttribute('data-kind', 'met');
   await expect(page.getByTestId('celebrate-week')).toContainText('3 practice days this week');
   await expect(page.locator('[aria-live="polite"]').filter({ has: cele })).toHaveCount(1);
-  await expect(page.getByTestId('celebrate-confetti')).toHaveCount(1);
+  await expect(page.getByTestId('celebrate-confetti')).toBeVisible(); // a real layer with real pieces (normal motion)
+  await expect(page.getByTestId('celebrate-confetti').locator('i').first()).toBeVisible();
   await expect(cele).not.toContainText(GUILT);
   await expect(page.getByTestId('start')).toBeEnabled();
   await expect(page.getByTestId('week-line')).toHaveText('Week goal reached — lovely.');
@@ -94,11 +95,17 @@ test('weekly goal and milestones: offered once, celebrated once, badges on Progr
   // reduced motion: the confetti is hidden and the badge is static
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.getByTestId('celebrate-confetti')).toBeHidden();
+  await expect(page.getByTestId('celebrate-confetti').locator('i').first()).toBeHidden();
   expect(await cele.locator('.ms-badge').evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+  // nothing is marked as celebrated until the learner dismisses the card (a celebration never seen is never lost)
+  const before = (await dump(page, 'lingua-worlds:core', 'settings')) as { key: string; value: unknown }[];
+  expect(before.find((r) => r.key === `milestones:${LANG}`)).toBeUndefined();
+  expect(before.find((r) => r.key === 'weeklyGoalCelebrated')).toBeUndefined();
   await cele.getByRole('button', { name: 'Lovely, thanks' }).click();
   await expect(cele).toHaveCount(0);
 
   // celebrated once: stored per profile and pack, and not shown again
+  await expect.poll(async () => ((await dump(page, 'lingua-worlds:core', 'settings')) as { key: string }[]).some((r) => r.key === 'weeklyGoalCelebrated')).toBe(true);
   const settings = (await dump(page, 'lingua-worlds:core', 'settings')) as { key: string; value: unknown }[];
   expect(settings.find((r) => r.key === `milestones:${LANG}`)?.value).toEqual({ known: [], met: [10] });
   expect(settings.find((r) => r.key === 'weeklyGoalCelebrated')?.value).toBe('2026-12-14');

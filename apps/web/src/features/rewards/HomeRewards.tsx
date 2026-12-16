@@ -7,7 +7,7 @@ import { WEEKLY_GOAL_DAYS } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useToast } from '../../state/toast';
 import { Icon } from '../../ui/components/Icon';
-import { CelebrateConfetti } from '../../ui/components/Celebrate';
+import { Confetti } from '../../ui/components/Confetti';
 import { MascotSlot } from '../../ui/components/Mascot';
 import { MilestoneBadge } from '../../ui/components/MilestoneBadge';
 import { Pills, Sheet } from '../../ui/components/Screen';
@@ -20,12 +20,17 @@ export function RewardsCelebration() {
   const tr = useTRewards();
   const [open, setOpen] = useState(true);
   const m = c?.milestone;
+  // the "already celebrated" markers are written only now, once the learner has seen the card (ADR-0081)
+  const dismiss = () => {
+    setOpen(false);
+    void c?.acknowledge().catch(() => undefined);
+  };
   // the live region exists from the first render, so the card that appears inside it is announced
   return (
     <div aria-live="polite" className="celebrate-live">
       {c && open && (
         <section className="card celebrate" data-testid="celebrate" aria-labelledby="celebrate-title">
-          <CelebrateConfetti />
+          <Confetti testId="celebrate-confetti" />
           <MascotSlot expression="wow" reaction="celebrate" size={56} />
           <h2 id="celebrate-title">
             {m
@@ -46,7 +51,7 @@ export function RewardsCelebration() {
               {tr('celebrate.weekBody', { done: c.weekDone })}
             </p>
           )}
-          <button type="button" className="btn btn-primary" data-testid="celebrate-ok" onClick={() => setOpen(false)}>
+          <button type="button" className="btn btn-primary" data-testid="celebrate-ok" onClick={dismiss}>
             {tr('celebrate.ok')}
           </button>
         </section>

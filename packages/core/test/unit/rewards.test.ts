@@ -121,14 +121,23 @@ describe('weekly goal (ADR-0081)', () => {
     const days = ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17'];
     const v = weeklyGoal({ practisedDays: days, todayKey: '2026-12-17', goalDays: 4 });
     expect(v.reached).toBe(true);
-    expect(weeklyCelebrationDue(v, undefined)).toBe(true);
-    expect(weeklyCelebrationDue(v, '2026-12-14')).toBe(false); // celebrated once this week
+    expect(weeklyCelebrationDue(v, undefined, 4)).toBe(true);
+    expect(weeklyCelebrationDue(v, '2026-12-14', 4)).toBe(false); // celebrated once this week
     const next = weeklyGoal({ practisedDays: days, todayKey: '2026-12-22', goalDays: 4 });
     expect(next.weekKey).toBe('2026-12-21');
     expect(next.done).toBe(0);
     expect(next.reached).toBe(false);
-    expect(weeklyCelebrationDue(next, '2026-12-14')).toBe(false);
+    expect(weeklyCelebrationDue(next, '2026-12-14', 4)).toBe(false);
     expect(Object.keys(next).sort()).toEqual(['days', 'done', 'goalDays', 'reached', 'weekKey']);
+  });
+  it('celebrates a weekly goal only once the learner chose one (no default-goal celebration)', () => {
+    const days = ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17'];
+    const v = weeklyGoal({ practisedDays: days, todayKey: '2026-12-17' }); // default goal, never chosen
+    expect(v.reached).toBe(true);
+    expect(weeklyCelebrationDue(v, undefined, undefined)).toBe(false);
+    expect(weeklyCelebrationDue(v, undefined, null)).toBe(false);
+    expect(weeklyCelebrationDue(v, undefined, 'x')).toBe(false);
+    expect(weeklyCelebrationDue(v, undefined, 4)).toBe(true);
   });
   it('counts finished sessions of study languages only (trial packs stay out, ADR-0029)', () => {
     const rows = [

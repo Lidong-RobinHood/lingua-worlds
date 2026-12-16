@@ -14,7 +14,6 @@ export const rewardsZh: Record<RewardsKey, string> = {
   'week.settingTitle': '每周目标',
   'week.settingHelp': '你希望每周练习几天。每周从周一重新开始。',
   'week.saved': '每周目标：{n} 天',
-  'celebrate.title': '值得庆祝',
   'celebrate.known': '已真正掌握 {n} 个',
   'celebrate.knownBody': '你在相隔至少一周的两天里，用不同的句子回忆起了 {n} 个词语和语法点，并在新句子中用过它们。这是真正的掌握。',
   'celebrate.met': '已认识前 {n} 个',

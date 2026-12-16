@@ -14,7 +14,6 @@ export const rewardsEn = {
   'week.settingTitle': 'Weekly goal',
   'week.settingHelp': 'Days a week you would like to practise. Each week starts fresh on Monday.',
   'week.saved': 'Weekly goal: {n} days',
-  'celebrate.title': 'Something to celebrate',
   'celebrate.known': '{n} known for good',
   'celebrate.knownBody': 'You have recalled {n} words and grammar points on two days at least a week apart, in different sentences, and used each in a new one. That is real knowing.',
   'celebrate.met': 'First {n} met',

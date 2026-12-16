@@ -118,7 +118,11 @@ export function weeklyGoal(i: { practisedDays: readonly string[]; todayKey: stri
   return { weekKey, goalDays, days, done, reached: done >= goalDays };
 }
 
-/** Celebrate a reached weekly goal once per week. */
-export function weeklyCelebrationDue(view: WeeklyGoalView, celebratedWeek: unknown): boolean {
-  return view.reached && celebratedWeek !== view.weekKey;
+/**
+ * Celebrate a reached weekly goal once per week, and only when the learner chose a goal: the default goal is never
+ * celebrated ("just what you planned" needs a plan). `chosenGoal` is the stored setting (undefined until chosen).
+ */
+export function weeklyCelebrationDue(view: WeeklyGoalView, celebratedWeek: unknown, chosenGoal: unknown): boolean {
+  const chosen = typeof chosenGoal === 'number' && Number.isFinite(chosenGoal);
+  return chosen && view.reached && celebratedWeek !== view.weekKey;
 }

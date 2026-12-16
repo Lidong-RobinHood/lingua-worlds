@@ -1,7 +1,7 @@
 # ADR-0081: Milestones and a weekly goal — rewards without guilt (amends ADR-0048)
 
 - Status: **Accepted by the owner on 16 Dec 2026** ("Milestones + weekly goal", chosen from the researched reward options).
-- Concerns: UI_SPEC §1 principle 7, §3.2, §3.2a, §3.11, §3.16; ALGORITHMS §0 (`ENGINE_PARAMS_VERSION` 9), §8 (read only); ADR-0048 §4 (daily minutes ring); ADR-0056 (Journal). The per-answer rewards (praise, sound, combo, progress bar, finish screen) are ADR-0080, built separately.
+- Concerns: UI_SPEC §1 principle 7, §3.2, §3.2a, §3.11, §3.16; ALGORITHMS §0 (`ENGINE_PARAMS_VERSION` 18), §8 (read only); ADR-0048 §4 (daily minutes ring); ADR-0056 (Journal). The per-answer rewards (praise, sound, combo, progress bar, finish screen) are ADR-0080, built separately.
 
 ## Context
 Owner, 16 Dec 2026: "every time something is right it is not rewarded" — the app should keep learners coming back the
@@ -18,7 +18,9 @@ daily minutes ring.
    always labelled "met", never "known".
 2. **Celebrated once per profile and language pack.** The thresholds already celebrated are a small value in the
    existing core settings table (`milestones:<lang>` → `{ known: number[], met: number[] }`); no new table, no Dexie
-   version. A milestone is marked as soon as it is shown. A badge, once reached, stays on Progress even if the count
+   version. A milestone is marked as celebrated when the learner dismisses the card ("Lovely, thanks"; idempotent,
+   merged into the stored value), so a card that was never seen — the app closed before it rendered — comes again on
+   the next visit instead of being lost (review follow-up, 16 Dec 2026). A badge, once reached, stays on Progress even if the count
    later dips (needs refresh); a dip and a re-cross never fire it again (property test).
 3. **Where:** an inline celebration card on the Journal (home, UI_SPEC §3.2) directly under the ticket — so Board
    stays on the first screen — the next time the learner arrives: the mascot, a drawn rosette badge with the number, one plain sentence that
@@ -31,7 +33,9 @@ daily minutes ring.
    from the card. The card shows this week's seven days (Monday first) as dots that fill on a day with at least one
    finished session of a study language (trial packs stay out, ADR-0029). Days use the local day key
    (`DAY_START_HOUR` = 4: Monday 03:30 still belongs to Sunday) from the injected Clock. The line says "2 of 4 days",
-   or "Week goal reached — lovely." Reaching the goal is celebrated once per week on the same card.
+   or "Week goal reached — lovely." Reaching the goal is celebrated once per week on the same card, and **only when
+   the learner chose a goal** (`weeklyCelebrationDue` needs the stored choice): the default 4 is never celebrated,
+   since the copy says "just what you planned".
 5. **Nothing can be lost.** The week resets quietly on Monday; past weeks are never shown; a day not practised is an
    open dot with no mark, colour or count; there is no "missed", "lost", "behind" or streak copy and no red. A "weeks
    reached in a row" count was **left out**: any run count goes back to zero after a week without the goal, which

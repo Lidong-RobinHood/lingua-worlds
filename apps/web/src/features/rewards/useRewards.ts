@@ -88,11 +88,18 @@ export interface Celebration {
   milestone?: Milestone;
   /** practice days this week, when the weekly goal was just reached */
   weekDone?: number;
+  /**
+   * Marks what this card showed as celebrated (called when the learner dismisses it). Idempotent: it merges into the
+   * stored markers, so calling it twice, or after another tab did, changes nothing. Until then the card comes back on
+   * the next visit, so a celebration that was never seen is never lost.
+   */
+  acknowledge(): Promise<void>;
 }
 
 /**
  * What to celebrate on arrival: milestones of the current language crossed since the last visit (the highest one is
- * shown) and a weekly goal reached this week. Each is marked as celebrated as soon as it is shown, so it comes once.
+ * shown) and a weekly goal (one the learner chose) reached this week. Reading only; the "shown" markers are written
+ * by `acknowledge` once the learner has seen the card and dismissed it.
  */
 export function useCelebration(): Celebration | undefined {
   const s = useServices();
@@ -112,35 +119,28 @@ export function useCelebration(): Celebration | undefined {
         s.runner.masterySummary({ profileId: profile.id, lang: currentLang }),
       ]);
       if (!live) return;
-      const now = s.clock.now().getTime();
-      const shown = normalizeMilestonesShown(shownRaw);
-      const due = dueMilestones(milestoneCounts(summary), shown);
+      const due = dueMilestones(milestoneCounts(summary), normalizeMilestonesShown(shownRaw));
       const view = weeklyGoal({
         practisedDays: practisedDayKeys(sessions, studyKey.split(',')),
         todayKey: s.clock.localDayKey(s.clock.now()),
         goalDays: chosen,
       });
-      const week = weeklyCelebrationDue(view, celebrated);
-      if (due.length)
-        await s.repos.core.putSetting({
-          profileId: profile.id,
-          key,
-          value: markMilestonesShown(shown, due),
-          updatedAt: now,
-        });
-      if (week)
-        await s.repos.core.putSetting({
-          profileId: profile.id,
-          key: WEEKLY_GOAL_CELEBRATED_SETTING,
-          value: view.weekKey,
-          updatedAt: now,
-        });
+      const week = weeklyCelebrationDue(view, celebrated, chosen);
       const milestone = headlineMilestone(due);
-      if (live && (milestone || week))
-        setOut({
-          ...(milestone ? { milestone } : {}),
-          ...(week ? { weekDone: view.done } : {}),
-        });
+      if (!milestone && !week) return;
+      const acknowledge = async () => {
+        const now = s.clock.now().getTime();
+        if (due.length) {
+          const current = normalizeMilestonesShown(await s.repos.core.getSetting<unknown>(profile.id, key));
+          await s.repos.core.putSetting({ profileId: profile.id, key, value: markMilestonesShown(current, due), updatedAt: now });
+        }
+        if (week) await s.repos.core.putSetting({ profileId: profile.id, key: WEEKLY_GOAL_CELEBRATED_SETTING, value: view.weekKey, updatedAt: now });
+      };
+      setOut({
+        ...(milestone ? { milestone } : {}),
+        ...(week ? { weekDone: view.done } : {}),
+        acknowledge,
+      });
     })();
     return () => {
       live = false;
