@@ -48,6 +48,9 @@ const P: Record<string, string> = {
   bulb: 'M9.5 18h5M10.5 21h3M12 3.5a5.5 5.5 0 0 0-3.2 10c.6.4.9 1 .9 1.7v.3h4.6v-.3c0-.7.3-1.3.9-1.7A5.5 5.5 0 0 0 12 3.5Z',
   unsure: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM9.5 10v.5M14.5 10v.5M9 15.2c1.8-.9 4.2-.3 6-.9',
   tap: 'M10 12V5.5a1.5 1.5 0 0 1 3 0V11M13 10.5a1.5 1.5 0 0 1 3 0V12M16 11.5a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.9-2.5l-2.4-3.4a1.5 1.5 0 0 1 2.4-1.8L10 15.5',
+  // ADR-0084: "Can't listen now" (speaker with a cross) and "Can't speak now" (microphone struck through)
+  mute: 'M4.5 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5l5 5M21 9.5l-5 5',
+  micOff: 'M9.5 9.5v2a2.5 2.5 0 0 0 4.3 1.7M14.5 9V6.5a2.5 2.5 0 0 0-4.6-1.3M6.5 11.5a5.5 5.5 0 0 0 9.4 3.9M17.5 11.5c0 .6-.1 1.1-.2 1.6M12 17v3M4 4l16 16',
 };
 export type IconName = keyof typeof P;
 

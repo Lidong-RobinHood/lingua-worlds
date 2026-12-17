@@ -46,5 +46,7 @@ export const speechDe: Record<SpeechKey, string> = {
   'speak.routeNow': 'Auf diesem Gerät jetzt',
   'speak.sayIt.title': 'Sprich es nach',
   'speak.sayIt.help': 'Freiwillig: Sprich die Zeile laut und vergleiche mit dem Vorbild. Nichts wird bewertet.',
+  "speak.cantSpeak": "Kann gerade nicht sprechen: stattdessen lesen",
+  "speak.cantSpeakShort": "Nicht sprechen",
   'speak.sheet.title': 'Laut nachsprechen',
 };

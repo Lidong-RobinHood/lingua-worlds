@@ -12,10 +12,10 @@ import { CardHead, StepDots } from './CardBits';
 import { Icon } from '../../ui/components/Icon';
 import './tasks.css';
 
-export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, reveal, testId = 'listen-card' }: { /** ADR-0072 addendum: the lesson's opening scene ("listen, then answer"): its badge and three steps */ opener?: boolean; /** shown after the check instead of the plain transcript (the opener: tap-for-meaning text, theme note, Say it) */ reveal?: ReactNode; testId?: string; task: ListenTask; pack: LanguagePack; clips: ClipPlayer; now: () => number; onAnswer(r: { correct: boolean; choice?: number; text?: string; rtMs: number; replays: number }): void; onDone(): void }) {
+export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, reveal, read, tool, testId = 'listen-card' }: { /** ADR-0084: the reading version after "Can't listen now" — the sentence is shown, no audio (graded as the no-audio fallback) */ read?: boolean; /** ADR-0084: the "Can't listen now" tool in the card head */ tool?: ReactNode; /** ADR-0072 addendum: the lesson's opening scene ("listen, then answer"): its badge and three steps */ opener?: boolean; /** shown after the check instead of the plain transcript (the opener: tap-for-meaning text, theme note, Say it) */ reveal?: ReactNode; testId?: string; task: ListenTask; pack: LanguagePack; clips: ClipPlayer; now: () => number; onAnswer(r: { correct: boolean; choice?: number; text?: string; rtMs: number; replays: number }): void; onDone(): void }) {
   const { t } = useI18n();
   const lang = pack.manifest.lang;
-  const playable = clips.has(lang, task.audio.clipHash);
+  const playable = !read && clips.has(lang, task.audio.clipHash);
   const [played, setPlayed] = useState(false);
   const [failed, setFailed] = useState(!playable);
   const [choice, setChoice] = useState<number | undefined>();
@@ -50,19 +50,20 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
         { icon: 'book' as const, text: t('floor.step.readAfter') },
       ]
     : [
-        { icon: 'speaker' as const, text: t('listen.step.play') },
+        read ? { icon: 'book' as const, text: t('quiet.readInstead') } : { icon: 'speaker' as const, text: t('listen.step.play') },
         { icon: task.kind !== 'meaning' && task.format === 'typed' ? ('keyboard' as const) : ('quiz' as const), text: answerStep },
       ];
   const title = opener ? t('floor.scene') : t('listen.badge');
   return (
-    <div className="stack listen-card" data-locked={ready ? undefined : '1'} data-testid={testId} data-kind={task.kind} data-format={task.kind === 'meaning' ? 'meaning' : task.format}>
-      <CardHead icon="headphones" label={title} info={<ol className="stack info-steps">{steps.map((x, k) => <li key={k}>{x.text}</li>)}</ol>}>
+    <div className="stack listen-card" data-locked={ready ? undefined : '1'} data-testid={testId} data-kind={task.kind} data-format={task.kind === 'meaning' ? 'meaning' : task.format} data-read={read ? '1' : undefined}>
+      <CardHead icon={read ? 'book' : 'headphones'} label={title} info={<ol className="stack info-steps">{steps.map((x, k) => <li key={k}>{x.text}</li>)}</ol>}>
         <StepDots steps={steps} current={Math.min(step, steps.length) - 1} testId="listen-steps" />
+        {tool}
       </CardHead>
       {playable && <ListenButtons clips={clips} lang={lang} testId={opener ? 'floor-listen' : 'listen-play'} onPlay={play} variant="hero" />}
       {failed && done === undefined && (
         <div className="stack">
-          <p className="muted small" data-testid="listen-no-audio">{t('listen.noAudio')}</p>
+          <p className="muted small" data-testid={read ? 'listen-read' : 'listen-no-audio'}>{read ? t('quiet.readInstead') : t('listen.noAudio')}</p>
           <p className="tl" lang={pack.manifest.bcp47}>{pack.text.typography.display(task.text)}</p>
         </div>
       )}

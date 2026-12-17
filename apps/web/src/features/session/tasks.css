@@ -104,3 +104,14 @@
   .card-tools { margin-top: var(--s-1); gap: var(--s-2); }
   .card-head { min-height: 32px; }
 }
+
+/* ADR-0084: "Can't listen now" / "Can't speak now" get their own short row under the card's kicker, so
+   the kicker, the step icons and ⓘ keep their places (a narrow phone shows the icon only; the name stays the phrase) */
+.card-head:has(> .quiet-tool) { flex-wrap: wrap; row-gap: 0; }
+.card-head > .quiet-tool { order: 9; flex: 1 0 100%; display: flex; justify-content: flex-start; }
+.card-tools > .quiet-tool { margin-left: auto; }
+.say-it-head > .tool { margin-left: auto; }
+.quiet-note { margin: 0; }
+@media (max-width: 359px) {
+  .quiet-tool .tool > span { display: none; }
+}
