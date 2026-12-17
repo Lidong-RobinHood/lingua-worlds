@@ -277,3 +277,57 @@
 .j-facts-icons .wide { flex-basis: 100%; }
 .j-h2-info { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
 .j-ticket-route .j-arrow { padding-top: 0; }
+
+/* ---------- 9. design A "Night train, polished" (ADR-0083, owner 17 Dec 2026): the Journal's first screen is the
+   ticket (next stop + ring), the rail and ONE gold start; the pages are stamps that open with a tap ---------- */
+.j-home { gap: var(--s-3); }
+.j-home .j-board { gap: var(--s-2); }
+.j-ticket-a { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.j-ticket-a .j-ticket-main { padding-bottom: var(--s-2); }
+.j-ticket-a .j-mega { font-size: var(--j-t-label); letter-spacing: 0.1em; }
+.j-ticket-a .j-mega b { font-size: clamp(2.25rem, 12vw, 3.25rem); letter-spacing: 0; text-transform: none; font-family: var(--font-text); font-weight: 800; line-height: 1; }
+.j-where { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); margin: 0; font-size: var(--t-sm); }
+.j-where .j-label { color: var(--c-text); }
+.j-gloss { color: var(--c-text-muted); }
+.j-ticket-ring { display: grid; place-items: center; padding: var(--s-3) var(--s-3) var(--s-2) 0; }
+.j-ticket-ring .goal-ring { width: 68px; height: 68px; }
+.j-ticket-ring .goal-ring .fill { stroke: var(--c-primary); }
+.j-ticket-a .j-ticket-stub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-1) var(--s-3); padding-top: var(--s-2); padding-bottom: var(--s-2); }
+.j-ride { margin: 0; font-size: var(--t-xs); color: var(--c-text-muted); }
+.j-go { min-height: 64px; }
+.j-go-label { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); font-size: 1.5rem; }
+.j-home .j-page { display: block; padding: var(--s-2) var(--s-3); }
+.j-home .j-page summary { list-style: none; cursor: pointer; min-height: 56px; }
+.j-home .j-page summary::-webkit-details-marker { display: none; }
+.j-home .j-page summary .icon { color: var(--c-text-muted); }
+.j-home .j-page[open] summary, .j-home .j-page details[open] > summary { margin-bottom: var(--s-2); }
+/* the lesson's end in design A: a big stamp, three big numbers, small badges, the rail's hop, "Next stop" */
+.j-moment-a { --hop-delay: 1.3s; gap: var(--s-3); padding-top: var(--s-4); text-align: center; }
+.j-moment-a h1 { font-size: clamp(1.25rem, 6vw, 1.625rem); }
+.j-hero { display: grid; place-items: center; min-height: 168px; }
+.j-hero-wait { width: 168px; height: 168px; }
+.j-big { gap: var(--s-2); }
+.j-big li { border: 0; background: none; padding: 0; font-size: var(--t-sm); }
+.j-big b { font: 900 clamp(2.25rem, 12vw, 3rem)/1 var(--font-display); font-stretch: condensed; color: var(--c-text); }
+.j-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s-2) var(--s-3); min-height: 0; }
+.j-badges .goal-ring { width: 56px; height: 56px; }
+.j-badges .goal-ring .fill { stroke: var(--c-primary); }
+.j-badge { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 40px; padding: var(--s-1) var(--s-3); border-radius: 999px; background: var(--c-surface); border: 1px solid var(--c-line); font-weight: 700; }
+.j-badge .icon { color: var(--c-primary); }
+.j-badges .rw-best { margin: 0; }
+.j-more { text-align: left; border-top: 1px solid var(--c-line); padding-top: var(--s-2); }
+.j-more > summary { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; cursor: pointer; color: var(--c-text-muted); font-weight: 700; list-style: none; }
+.j-more > summary::-webkit-details-marker { display: none; }
+.j-more[open] > summary .icon { transform: rotate(180deg); }
+.j-more-body { display: grid; gap: var(--s-3); padding-top: var(--s-2); }
+.j-dock-two { display: flex; align-items: center; gap: var(--s-3); }
+.j-dock-two .j-cta { flex: 1; }
+.j-dock-two .iconbtn { flex: none; width: 52px; height: 52px; border: 1px solid var(--c-line); background: var(--c-surface); }
+.j-moment-a .rail { height: clamp(170px, 26dvh, 260px); }
+.j-more > summary::before { display: none; }
+.j-badge-ring { display: grid; justify-items: center; gap: 2px; }
+.j-badge-ring .goal-caption { margin: 0; font-size: var(--t-sm); }
+.j-home .j-page summary::before { display: none; }
+/* Chromium never runs (nor ends) an animation inside a closed <details> (its content is skipped): start them on open */
+.j-more:not([open]) > :not(summary), .j-more:not([open]) > :not(summary) *,
+.j-home .j-page details:not([open]) > :not(summary), .j-home .j-page details:not([open]) > :not(summary) * { animation: none; }

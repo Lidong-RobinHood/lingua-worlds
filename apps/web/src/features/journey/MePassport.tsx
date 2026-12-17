@@ -53,22 +53,24 @@ export default function MePassport({ lang, focus = false }: { lang: string; /** 
       {visited.length === 0 ? (
         <p className="muted">{tj('journey.passport.empty')}</p>
       ) : (
-        <ul className="plain">
+        // design A (ADR-0083): the passport as a page of stamps — the city and "×n" visits under each, the dates in words
+        // for screen readers
+        <ul className="me-stamps">
           {visited.map(({ v, place }) => {
             const city = glossOf(place.city, helpLangs(profile));
             const first = dateLabel(v.firstTs, uiLang);
             return (
-              <li key={v.placeId} className="row" data-testid="me-passport-place" style={{ flexWrap: 'nowrap' }}>
-                <Stamp city={city} cityTl={place.city.text} placeTl={place.name.text} date={first} tlLang={tl} label={tj('journey.stamp.label', { city, date: first })} size={72} />
-                <span className="grow">
-                  <b lang={tl}>{place.city.text}</b>{' '}
-                  <span className="muted" lang={tl}>
-                    {place.name.text}
+              <li key={v.placeId} data-testid="me-passport-place">
+                <Stamp city={city} cityTl={place.city.text} placeTl={place.name.text} date={first} tlLang={tl} label={tj('journey.stamp.label', { city, date: first })} size={88} />
+                <b lang={tl}>{place.city.text}</b>
+                {v.visits > 1 && (
+                  <span className="me-visits" aria-hidden="true">
+                    ×{v.visits}
                   </span>
-                  {city !== place.city.text && <span className="muted small"> · {city}</span>}
-                  <span className="muted small" style={{ display: 'block', fontWeight: 400 }}>
-                    {tj('journey.passport.dates', { first, last: dateLabel(v.lastTs, uiLang) })} · {tj('journey.passport.visits', { n: v.visits })}
-                  </span>
+                )}
+                <span className="sr-only">
+                  {place.name.text}
+                  {city !== place.city.text ? ` · ${city}` : ''} · {tj('journey.passport.dates', { first, last: dateLabel(v.lastTs, uiLang) })} · {tj('journey.passport.visits', { n: v.visits })}
                 </span>
               </li>
             );

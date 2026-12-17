@@ -15,7 +15,6 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'goal.unit': 'Min.',
   'goal.change': 'Tagesziel ändern',
   'goal.reached': 'Das Tagesziel ist voll.',
-  'goal.today': 'Minuten heute',
   'goal.kind.5': 'Leicht',
   'goal.kind.10': 'Stetig',
   'goal.kind.15': 'Eifrig',

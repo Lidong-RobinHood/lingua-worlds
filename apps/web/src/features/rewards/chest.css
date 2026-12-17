@@ -1,0 +1,21 @@
+/* ADR-0083 the surprise chest's reveal and the album in Me. App tokens only. Own work (DESIGN_PROVENANCE.md). */
+.chest-reveal { display: grid; justify-items: center; gap: var(--s-3); text-align: center; padding-top: var(--s-2); }
+.chest-reveal h2 { margin: 0; }
+.find { margin: 0; display: grid; gap: var(--s-1); justify-items: center; }
+.find-postcard { padding: var(--s-2) var(--s-2) var(--s-1); background: var(--c-surface-2); border-radius: var(--r-sm); transform: rotate(-1.5deg); box-shadow: var(--e-3); }
+.find-postcard.big { width: min(100%, 280px); }
+.find-postcard.small { width: 100%; padding: 4px 4px 2px; box-shadow: none; transform: none; }
+.find-postcard svg { display: block; width: 100%; height: auto; border-radius: 2px; }
+.find figcaption { font: 700 var(--t-md)/1.2 var(--font-text); }
+.find.small figcaption { font-size: var(--t-xs); }
+.find-tile .collectible-art { display: block; width: 120px; height: 120px; }
+.find-tile.small .collectible-art { width: 100%; height: auto; aspect-ratio: 1; }
+.find-tile .collectible-art svg { width: 100%; height: 100%; }
+.chest-album { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.chest-album li { position: relative; }
+.chest-count { position: absolute; top: -6px; right: -4px; min-width: 26px; padding: 1px 6px; border-radius: 999px; background: var(--c-primary); color: var(--c-on-primary); font: 800 var(--t-xs)/1.4 var(--font-ui); text-align: center; }
+.chest-album-empty { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .chest-reveal .find { animation: chest-find-in 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.25s both; }
+}
+@keyframes chest-find-in { from { transform: translateY(24px) scale(0.6) rotate(-6deg); } }

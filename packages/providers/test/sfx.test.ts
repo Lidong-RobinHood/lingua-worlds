@@ -41,6 +41,17 @@ describe('WebSfx', () => {
       for (let k = 1; k < fs.length; k++) expect(fs[k]!).toBeGreaterThan(fs[k - 1]!);
     }
   });
+  it('ADR-0083: the hop and the chest rise too, are short and soft, and play only when sounds are on', () => {
+    for (const cue of ['hop', 'chest'] as const) {
+      const fs = SFX_NOTES[cue].map((n) => n.f);
+      for (let k = 1; k < fs.length; k++) expect(fs[k]!).toBeGreaterThan(fs[k - 1]!);
+      expect(Math.max(...SFX_NOTES[cue].map((n) => n.at + n.len))).toBeLessThan(0.8);
+      expect(Math.max(...SFX_NOTES[cue].map((n) => n.gain))).toBeLessThanOrEqual(0.17);
+      let made = 0;
+      new WebSfx(false, () => (made++, fakeCtx().ctx)).play(cue);
+      expect(made).toBe(0);
+    }
+  });
   it('ADR-0080: waits while the target-language voice plays, then plays (never over it)', () => {
     const f = fakeCtx();
     let busy = true;

@@ -1,4 +1,4 @@
-// UI_SPEC §8, ADR-0048, ADR-0080: reward sounds synthesised with WebAudio oscillators (no audio files, so nothing to
+// UI_SPEC §8, ADR-0048, ADR-0080, ADR-0083: reward sounds synthesised with WebAudio oscillators (no audio files, so nothing to
 // licence). On by default since ADR-0080 (owner 16 Dec 2026; the Settings switch turns them off). The audio context is
 // created and resumed synchronously inside play() (called from the learner's tap, so iOS unlocks it); only the notes
 // wait. A cue never plays over the target-language voice: it waits until the voice has finished, and is dropped if the
@@ -43,6 +43,19 @@ export const SFX_NOTES: Record<SfxCue, SfxNote[]> = {
     { f: 1047, at: 0.33, len: 0.35, gain: 0.16, wave: 'triangle' },
   ],
   tap: [{ f: 660, at: 0, len: 0.04, gain: 0.06, wave: 'sine' }],
+  // ADR-0083: the token hops to its next place on the rail — a short soft up-step (D5 → A5)
+  hop: [
+    { f: 587, at: 0, len: 0.08, gain: 0.12, wave: 'sine' },
+    { f: 880, at: 0.09, len: 0.16, gain: 0.13, wave: 'triangle' },
+  ],
+  // ADR-0083: a surprise chest opens — a bright rising sparkle (C6 – E6 – G6 – C7 – E7)
+  chest: [
+    { f: 1047, at: 0, len: 0.1, gain: 0.12, wave: 'triangle' },
+    { f: 1319, at: 0.07, len: 0.1, gain: 0.12, wave: 'triangle' },
+    { f: 1568, at: 0.14, len: 0.1, gain: 0.13, wave: 'triangle' },
+    { f: 2093, at: 0.21, len: 0.16, gain: 0.12, wave: 'sine' },
+    { f: 2637, at: 0.3, len: 0.36, gain: 0.1, wave: 'sine' },
+  ],
 };
 
 /** C-major pentatonic from C5 up two octaves: the sting climbs it as the lesson goes on (always consonant). */

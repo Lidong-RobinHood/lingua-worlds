@@ -1,0 +1,55 @@
+// ADR-0083: the ONE start of the Journey shell, shared by the Journal's "Board" and the stamp moment's "Next stop":
+// the remembered choices (setting `home`) and the place the next lesson goes to (core nextStopOf) give the address.
+// Audio contexts open the commute player (no place, no stamp, §12); a screen context opens the place screen. Also
+// the rail's stops with their target-language names and the one sentence screen readers get for the drawing.
+import { RAIL_ORIGIN } from '@lw/core';
+import type { PackJourney, RailView } from '@lw/core';
+import type { RailStopView } from '../../ui/components/journey/Rail';
+import type { TJ } from './context';
+
+export const CONTEXTS = ['transit-screen', 'home', 'desk', 'transit-audio', 'walk', 'gym', 'car'] as const;
+/** §12: audio contexts open the commute player (episodes of 10–45 min). */
+export const AUDIO_CONTEXTS: readonly string[] = ['transit-audio', 'walk', 'gym', 'car'];
+export const SOUND = ['on', 'off'] as const;
+export const MINUTES = [2, 5, 15, 30, 60] as const;
+
+/** The remembered choices of the start (setting `home`): where, how long, sound. */
+export interface HomePrefs {
+  context: (typeof CONTEXTS)[number];
+  minutes: number;
+  /** §12 episode length for the audio contexts. */
+  episode?: number;
+  /** UI_SPEC §3.2: off → text-first session (floor fallback). */
+  sound?: (typeof SOUND)[number];
+}
+export const HOME_PREFS: HomePrefs = { context: 'home', minutes: 5 };
+
+/** The address the start opens (no resume: an unfinished session is the Journal's own case). */
+export function boardHref(lang: string, placeId: string | undefined, prefs: HomePrefs): string {
+  const l = encodeURIComponent(lang);
+  const sound = prefs.sound === 'off' ? '&sound=off' : '';
+  if (AUDIO_CONTEXTS.includes(prefs.context)) return `/commute?lang=${l}&minutes=${prefs.episode ?? 15}&context=${prefs.context}`;
+  if (placeId) return `/place/${l}/${encodeURIComponent(placeId)}?minutes=${prefs.minutes}&context=${prefs.context}${sound}`;
+  return `/session/new?lang=${l}&minutes=${prefs.minutes}&context=${prefs.context}${sound}`;
+}
+
+/** The rail's stops with their names in the target language (the departure, places, cities still coming). */
+export function railStops(view: RailView, journey: PackJourney): RailStopView[] {
+  const name = (id: string) => (id === RAIL_ORIGIN ? journey.rail.origin.city.text : (journey.places.find((p) => p.id === id)?.city.text ?? journey.upcoming?.stops.find((u) => u.id === id)?.city.text ?? ''));
+  return view.stops.map((x) => ({ id: x.id, kind: x.kind, name: name(x.id) }));
+}
+
+/** One sentence for screen readers: every stop with its state, the next one with its visit count. */
+export function railLabel(view: RailView, stops: readonly RailStopView[], tj: TJ, gloss: (id: string) => string): string {
+  const parts = stops.map((s) => {
+    const city = gloss(s.id) || s.name;
+    if (s.kind === 'next') return view.visit && view.visit.need > 1 ? tj('journey.rail.visit', { city, n: view.visit.n, need: view.visit.need }) : tj('journey.rail.next', { city });
+    return tj(`journey.rail.${s.kind}`, { city });
+  });
+  return tj('journey.rail.label', { stops: parts.join(', ') });
+}
+
+/** "3 of 12": the next stop's place on the main line (the departure not counted), with the number of stops. */
+export function stopOf(view: RailView): { n: number; total: number } | undefined {
+  return view.next !== undefined && view.next > 0 ? { n: view.next, total: view.stops.length - 1 } : undefined;
+}

@@ -125,10 +125,11 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await openJourney(page);
   const P = PLACES.es;
 
-  // Journal home: next stop, window view, guide in the target language, today's ticket with ONE start
+  // Journal home (design A, ADR-0083): next stop, the rail with the stops, today's ticket with ONE start
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Next stop');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(P.city);
-  await expect(page.getByTestId('window-view')).toBeVisible();
+  await expect(page.getByTestId('rail')).toBeVisible();
+  await expect(page.getByTestId('rail').getByRole('img')).toHaveAttribute('aria-label', new RegExp(P.city));
   // the first screen of a phone holds the whole start: the Board button ends above the tab bar (no scrolling)
   await page.getByTestId('ticket-ride').getByText(/step/).waitFor();
   const cta = (await page.getByTestId('start').boundingBox())!;
@@ -140,7 +141,7 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(page.getByTestId('guide-line')).toHaveAttribute('lang', /^es/);
   await page.getByRole('button', { name: 'Show translation' }).click();
   await expect(page.getByRole('button', { name: 'Hide translation' })).toBeVisible();
-  await expect(page.getByTestId('ticket')).toContainText('Madrid');
+  await expect(page.getByTestId('rail')).toContainText('Madrid');
   await expect(page.getByTestId('ticket-ride')).toContainText(/steps? · about \d+ min/);
   await expect(page.getByTestId('start')).toHaveCount(1);
   // the time choice and the place/sound choice are two chips on the ticket (each opens a small sheet)
@@ -153,11 +154,6 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   // no guilt UI, no points
   await expect(page.getByTestId('journal')).not.toContainText(/streak|XP|points|overdue|missed/i);
   await bothModes(page, 'es-journal');
-  if (SHOTS) for (const mode of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
-    await page.waitForTimeout(300);
-    await page.getByTestId('window-view').screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/es-window-${mode}.png` });
-  }
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 
   // a short day is a short ride: 2 minutes, the same engine session
@@ -189,8 +185,13 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(moment).toHaveAttribute('data-place', P.id);
   await expect(moment.getByRole('heading', { level: 1 })).toContainText(`${P.tlCity} is in your passport`);
   await expect(moment.getByTestId('stamp')).toBeVisible();
-  await expect(moment.getByTestId('stamp-note')).toContainText('mastered');
   await expect(moment.getByTestId('goal-ring')).toBeVisible();
+  // design A (ADR-0083): the rail shows the token moving on; one "Next stop" and a small close in the dock
+  await expect(moment.getByTestId('stamp-rail')).toBeVisible();
+  await expect(moment.getByTestId('stamp-next')).toBeVisible();
+  // the details sit behind "More"
+  await moment.getByTestId('stamp-more').locator('summary').click();
+  await expect(moment.getByTestId('stamp-note')).toContainText('mastered');
   // the small real-life tip card (pack data, ADR-0056 addendum): TL first, translation on request, the checked date
   const tips = moment.getByTestId('real-life');
   await expect(tips.getByRole('heading', { name: 'If you go there — or have been' })).toBeVisible();
@@ -239,16 +240,18 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
     expect(voice[0]!.bytes).toBeGreaterThan(0);
   }
 
-  // back in the journal: arrived, the page shows the learner's own line with the stamp of the visit
+  // back in the journal: the next stop again, the page shows the learner's own line with the stamp of the visit
   await moment.getByTestId('stamp-close').click();
   await page.getByTestId('journal').waitFor();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Arrived');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Next stop');
   await expect(page.getByTestId('journal-page')).toHaveCount(1);
   await expect(page.getByTestId('journal-page').getByTestId('stamp')).toHaveCount(1);
   await expect(page.getByTestId('passport')).toHaveCount(0);
   if (line) await expect(page.getByTestId('journal-page')).toContainText(SOURCE_LABEL[source]!);
   await bothModes(page, 'es-journal-after');
   if (await page.getByTestId('voice-remove').count()) {
+    // the page folds (design A): open it first
+    await page.getByTestId('journal-page').locator('summary').click();
     await page.getByTestId('voice-remove').click();
     await expect(page.getByTestId('voice-remove')).toHaveCount(0);
     const voice = (await dump(page, db, 'journalVoice')) as { deletedAt?: number; data?: unknown }[];
@@ -277,14 +280,14 @@ for (const lang of ['ja', 'fr'] as const) {
     const P = PLACES[lang];
     await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
     await openJourney(page);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(P.city);
+    // design A (ADR-0083): the next stop's name in the target language is the big one; the reader's name on the ticket
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(P.tlCity);
+    await expect(page.getByTestId('ticket')).toContainText(P.city);
     await expect(page.getByTestId('guide')).toContainText(P.guide);
     await expect(page.getByTestId('guide-line')).toHaveAttribute('lang', new RegExp(`^${lang}`));
-    await expect(page.getByTestId('window-view')).toBeVisible();
+    await expect(page.getByTestId('rail')).toBeVisible();
     await expect(page.getByTestId('ticket')).toBeVisible();
-    await bothModes(page, `${lang}-journal`, async (mode) => {
-      if (SHOTS) await page.getByTestId('window-view').screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/${lang}-window-${mode}.png` });
-    });
+    await bothModes(page, `${lang}-journal`);
     if (!SHOTS) return;
     // screenshots only: the stamp moment in this pack's colours
     await pickMinutes(page, 2);
