@@ -58,7 +58,7 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
     <div className="stack listen-card" data-locked={ready ? undefined : '1'} data-testid={testId} data-kind={task.kind} data-format={task.kind === 'meaning' ? 'meaning' : task.format} data-read={read ? '1' : undefined}>
       <CardHead icon={read ? 'book' : 'headphones'} label={title} info={<ol className="stack info-steps">{steps.map((x, k) => <li key={k}>{x.text}</li>)}</ol>}>
         <StepDots steps={steps} current={Math.min(step, steps.length) - 1} testId="listen-steps" />
-        {tool}
+        {done === undefined && tool}
       </CardHead>
       {playable && <ListenButtons clips={clips} lang={lang} testId={opener ? 'floor-listen' : 'listen-play'} onPlay={play} variant="hero" />}
       {failed && done === undefined && (

@@ -7,7 +7,7 @@
 // the honest note that mastery is checked elsewhere are one tap away ("More"). Mastery is not touched. When the next
 // lesson would have nothing to do, the main action is the Journal's calm alternative (the bookshop), never a dead end.
 import { chaptersClosed, helpLangs, plotProgress, railHop, railView } from '@lw/core';
-import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { JourneyText, OutputAttempt, PlotChapter, StampRow, VisitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -93,8 +93,10 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   }, [s, place?.id, profileId, sessionId]);
 
   const dayKey = s.clock.localDayKey(s.clock.now());
-  const after = journey && stamps && visit && lvl.ready ? railView(journey, plot, stamps, dayKey, lvl.level) : undefined;
-  const before = journey && stamps && visit && lvl.ready ? railView(journey, plot, stamps.filter((x) => x.id !== visit.stamp.id), dayKey, lvl.level) : undefined;
+  const [after, before] = useMemo(
+    () => (journey && stamps && visit && lvl.ready ? [railView(journey, plot, stamps, dayKey, lvl.level), railView(journey, plot, stamps.filter((x) => x.id !== visit.stamp.id), dayKey, lvl.level)] : [undefined, undefined]),
+    [journey, plot, stamps, visit, dayKey, lvl.ready, lvl.level],
+  );
   // never backwards on screen (a level estimate that dropped shows the token staying put)
   const hop = before && after ? railHop(before, after) : undefined;
   const nextPlaceId = after?.nextPlaceId ?? placeId;

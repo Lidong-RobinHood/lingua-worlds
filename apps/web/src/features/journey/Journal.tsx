@@ -139,13 +139,15 @@ function JournalHome() {
   const catalog = useMemo(() => chestCatalog(entry, journey), [entry, journey]);
   const chest = useChest(lang, catalog, chestSignalsOf(goal, week, dayKey));
 
+  const railMemo = useMemo(() => (journey && book && lvl.ready ? railView(journey, plot, book.stamps, dayKey, lvl.level) : undefined), [journey, plot, book, dayKey, lvl.ready, lvl.level]);
+
   if (!profile || !lang || !entry) return null;
   const manifest = entry.pack.manifest;
   const readerLangs = helpLangs(profile);
   const g = (x: JourneyText) => glossOf(x, readerLangs);
   // ADR-0083: the rail and the next stop from the stamps and the story (always an open place; while a gated level
   // loads: only the places open at the start)
-  const rail = journey && book && lvl.ready ? railView(journey, plot, book.stamps, dayKey, lvl.level) : undefined;
+  const rail = railMemo;
   // ADR-0062: the story so far, from the stamps and the level (shown once both are read, so a returning learner never sees chapter 1 flash)
   const story = journey && plot && book && lvl.ready ? plotProgress(plot, journey.places, book.stamps, dayKey, lvl.level) : undefined;
   const place = journey?.places.find((p) => p.id === todayId);

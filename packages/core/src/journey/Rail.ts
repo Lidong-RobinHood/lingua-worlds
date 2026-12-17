@@ -52,6 +52,9 @@ export function nextStopOf(j: Pick<RailJourney, 'places'>, plot: PackJourneyPlot
   return todayPlace(open, stamps, dayKey)?.place.id;
 }
 
+/** How many recent visits `railView` replays (see there). */
+export const RAIL_REPLAY = 40;
+
 /**
  * The rail of the main line with the token's position (see the file note). The token never stands behind a spot it
  * already stood on after an earlier visit: the story can point ahead while an earlier chapter's place is still closed
@@ -62,12 +65,17 @@ export function railView(j: RailJourney, plot: PackJourneyPlot | undefined, stam
   const view = railNow(j, plot, stamps, dayKey, level);
   const ids = view.stops.map((x) => x.id).join('\u0000');
   let at = view.at;
-  for (let i = 0; i < stamps.length; i++) {
-    const prefix = stamps.slice(0, i);
-    for (const d of new Set([dayKey, stamps[i]!.dayKey])) {
-      for (const st of [prefix, stamps.slice(0, i + 1)]) {
-        const v = railNow(j, plot, st, d, level);
-        if (v.stops.map((x) => x.id).join('\u0000') === ids) at = Math.max(at, v.at);
+  // the replay covers the recent visits (a story that pointed ahead comes back within a few visits); older ones are
+  // already held by the furthest stop reached (`railNow`), so the cost stays small for a learner with many stamps
+  const seen = new Set<string>();
+  for (let i = Math.max(0, stamps.length - RAIL_REPLAY); i < stamps.length; i++) {
+    for (const d of [dayKey, stamps[i]!.dayKey]) {
+      for (const n of [i, i + 1]) {
+        const key = `${n}\u0000${d}`;
+        if (seen.has(key) || (n === stamps.length && d === dayKey)) continue;
+        seen.add(key);
+        const v = railNow(j, plot, stamps.slice(0, n), d, level);
+        if (v.stops.length === view.stops.length && v.stops.map((x) => x.id).join('\u0000') === ids) at = Math.max(at, v.at);
       }
     }
   }

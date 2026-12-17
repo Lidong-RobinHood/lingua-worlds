@@ -129,10 +129,11 @@ describe('quiet audio for the rest of the lesson', () => {
   });
   it('no sting or chime; a waiting cue is still dropped; the Sounds setting is untouched', () => {
     const calls: string[] = [];
-    const real: Sfx = { play: (c) => calls.push(`play:${c}`), card: () => calls.push('card'), cancel: () => calls.push('cancel'), setEnabled: (on) => calls.push(`enabled:${on}`) };
+    const real: Sfx = { play: (c) => calls.push(`play:${c}`), card: () => calls.push('card'), drive: () => calls.push('drive'), cancel: () => calls.push('cancel'), setEnabled: (on) => calls.push(`enabled:${on}`) };
     const q = quietSfx(real);
     q.play('correct');
     q.card(1, 5);
+    q.drive(2);
     q.setEnabled(true);
     q.cancel();
     expect(calls).toEqual(['cancel']);
