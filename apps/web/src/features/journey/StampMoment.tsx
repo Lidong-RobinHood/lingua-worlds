@@ -1,30 +1,37 @@
-// ADR-0056 stamp moment: the end of a session at a place in the Journey shell. The passport gets its stamp ("I was
-// there" — a visit, never a score, never taken away), the journal gets the session's verified line in the learner's
-// own words, with the same three honest facts and daily ring as the classic finish screen. Mastery is not touched and
-// the copy says so. Optional: a short voice note of the line (opt-in per entry, on the device only).
-import { chaptersClosed, helpLangs, plotProgress } from '@lw/core';
+// ADR-0056 stamp moment, design A (ADR-0083, owner 17 Dec 2026): finish → stamp → hop → "Next stop". The passport
+// gets its stamp ("I was there" — a visit, never a score, never taken away), shown big; three big numbers (recalled,
+// new, most in a row) count up; then the train token hops along the rail to where the stamps now put it (a short
+// sound when reward sounds are allowed; reduced motion shows the new place at once), and ONE button, "Next stop",
+// starts the next lesson the way the Journal's Board does. The journal line, the voice note, the real-life tips and
+// the honest note that mastery is checked elsewhere are one tap away ("More"). Mastery is not touched.
+import { chaptersClosed, helpLangs, plotProgress, railView } from '@lw/core';
 import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
-import type { JourneyText, OutputAttempt, PlotChapter, VisitResult } from '@lw/core';
-import { useDailyGoal } from '../../state/goal';
+import type { JourneyText, OutputAttempt, PlotChapter, StampRow, VisitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
+import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
-import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
-import { CountUp } from '../../ui/components/CountUp';
-import { FinishRewards, type SessionRewards } from '../session/Rewards';
+import type { SessionRewards } from '../session/Rewards';
 import { Confetti } from '../../ui/components/Confetti';
+import { Icon } from '../../ui/components/Icon';
 import { focusOnMount } from '../../ui/components/focusOnMount';
 import { Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
-import { SceneArt } from '../../ui/components/journey/Scene';
+import { Rail } from '../../ui/components/journey/Rail';
 import { glossOf } from '../../ui/components/journey/vars';
+import { HOME_PREFS, boardHref, railLabel, railStops, type HomePrefs } from './board';
 import { dateLabel, useJourney } from './context';
+import { FinishFacts } from './FinishFacts';
 import { VoiceNote } from './VoiceNote';
 import { lineLabelKey } from './lineLabel';
 import { RealLifeCard } from './RealLifeCard';
 import { NextTeaserFor } from './NextTeaser';
 import { plotLineId } from './plotText';
+import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
+
+/** ms before the token hops: the stamp lands first (matches rail.css on the stamp moment). */
+const HOP_AT = 1300;
 
 // ADR-0062: the chapter's closing scene and the first-day tour, each its own chunk
 const PlotScene = lazy(() => import('./PlotScene'));
@@ -35,11 +42,15 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const { t, lang: uiLang } = useI18n();
   const { tj, journey, plot, ready } = useJourney();
   const { profile } = useProfile();
+  const nav = useNav();
+  const lvl = usePlaceLevel(lang);
   // the same rounding as the stored session (SessionRunner.finish: tenths of a minute)
   const [actual] = useState(() => Math.round((s.clock.now().getTime() - startedAt) / 6000) / 10);
   const minutes = Math.round(actual);
-  const goal = useDailyGoal({ id: sessionId, minutes: actual });
   const [visit, setVisit] = useState<VisitResult | undefined>();
+  /** the stamps after this visit (the rail before = without this visit's stamp) */
+  const [stamps, setStamps] = useState<StampRow[] | undefined>();
+  const [prefs, setPrefs] = useState<HomePrefs>(HOME_PREFS);
   /** ADR-0062: the chapter this visit closed (its end scene and clue play here), with its number */
   const [closed, setClosed] = useState<{ chapter: PlotChapter; n: number } | undefined>();
   const tour = useTour('stamp');
@@ -50,12 +61,16 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
     if (!place || !profileId) return;
     let live = true;
     if (chime) s.sfx.play('complete');
+    void s.repos.core.getSetting<HomePrefs>(profileId, 'home').then((p) => live && p && setPrefs(p));
     void s.journey.finishVisit({ profileId, lang, placeId, sessionId, attempts, minutes: actual, recalled: retrievals, fresh }).then(async (v) => {
       if (!live) return;
       setVisit(v);
-      if (!plot || !journey) return;
-      // the stamps before this visit and after it: did this visit close a chapter? (also when the moment is shown again)
+      // the stamps before this visit and after it: the rail's hop, and did this visit close a chapter? (also when the
+      // moment is shown again)
       const { stamps } = await s.journey.stamps(profileId, lang);
+      if (!live) return;
+      setStamps(stamps);
+      if (!plot || !journey) return;
       const before = stamps.filter((x) => x.id !== v.stamp.id);
       const done = chaptersClosed(plot, journey.places, before, stamps)[0];
       const n = done ? (plotProgress(plot, journey.places, stamps, '')?.chapters.find((c) => c.chapter.id === done.id)?.n ?? 0) : 0;
@@ -66,6 +81,14 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
     };
   }, [s, place?.id, profileId, sessionId]);
 
+  // ADR-0083: the token hops once the stamp has landed (the sound with it, when reward sounds are allowed)
+  const hops = !!stamps && lvl.ready;
+  useEffect(() => {
+    if (!hops || !chime) return;
+    const id = setTimeout(() => s.sfx.play('hop'), HOP_AT + 250);
+    return () => clearTimeout(id);
+  }, [s, hops, chime]);
+
   if (!ready) return <Skeleton label={t('common.loading')} />;
   if (!place || !profile) return <>{fallback}</>;
   const tl = s.packs.find((p) => p.pack.manifest.lang === lang)?.pack;
@@ -74,41 +97,35 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const city = g(place.city);
   const date = dateLabel(visit?.stamp.ts ?? s.clock.now().getTime(), uiLang);
   const line = visit?.entry.line;
+  const dayKey = s.clock.localDayKey(s.clock.now());
+  const after = journey && stamps && visit && lvl.ready ? railView(journey, plot, stamps, dayKey, lvl.level) : undefined;
+  const before = journey && stamps && visit && lvl.ready ? railView(journey, plot, stamps.filter((x) => x.id !== visit.stamp.id), dayKey, lvl.level) : undefined;
+  const stops = after && journey ? railStops(after, journey) : [];
+  const glossStop = (id: string) => {
+    const p = journey?.places.find((x) => x.id === id);
+    return p ? g(p.city) : journey && id === stops[0]?.id ? g(journey.rail.origin.city) : '';
+  };
+  const leaveTour = () => {
+    if (tour.tip === 3) tour.to(4);
+  };
+  const next = () => {
+    leaveTour();
+    nav.go(boardHref(lang, after?.nextPlaceId ?? placeId, prefs), { replace: true });
+  };
 
   return (
-    <main className="screen j-moment" data-testid="stamp-moment" data-place={placeId}>
+    <main className="screen j-moment j-moment-a" data-testid="stamp-moment" data-place={placeId}>
       <span className="j-burst" aria-hidden="true" />
       <Confetti />
+      <div className="j-hero">{visit ? <Stamp fresh city={city} cityTl={place.city.text} placeTl={place.name.text} date={date} tlLang={bcp} label={tj('journey.stamp.label', { city, date })} size={168} /> : <span className="j-hero-wait" aria-hidden="true" />}</div>
       <h1>{tj(visit && !visit.firstVisit ? 'journey.stamp.again' : 'journey.stamp.title', { city: place.city.text })}</h1>
-      <section className="j-card">
-        <div className="j-card-top">
-          <figure className="j-photo">
-            <SceneArt scene={place.scene} />
-            <figcaption lang={bcp}>{place.name.text}</figcaption>
-          </figure>
-          {visit && <Stamp fresh city={city} cityTl={place.city.text} placeTl={place.name.text} date={date} tlLang={bcp} label={tj('journey.stamp.label', { city, date })} size={112} />}
-        </div>
-        {visit &&
-          (line ? (
-            <div data-testid="journal-line">
-              <p className="j-label">{tj('journey.stamp.yourLine')}</p>
-              <p className="j-line" lang={bcp}>
-                {tl ? tl.text.typography.display(line) : line}
-              </p>
-              <p className="j-quiet" data-testid="journal-line-source" data-source={visit.entry.lineFormat ?? 'typed'}>{tj(lineLabelKey(visit.entry.lineFormat))}</p>
-            </div>
-          ) : (
-            <p className="j-quiet" data-testid="journal-noline">
-              {tj('journey.page.noLine')}
-            </p>
-          ))}
-        {visit && line && s.recorder && <VoiceNote lang={lang} entryId={visit.entry.id} profileId={profile.id} />}
-      </section>
+      <FinishFacts sessionId={sessionId} minutes={actual} recalled={retrievals} fresh={fresh} {...(rewards ? { rewards } : {})} />
       {tour.tip === 3 && visit && (
         <Suspense fallback={null}>
           <TourCard tip={3} text={tj('journey.tour.3')} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(4) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
         </Suspense>
       )}
+      {after && before && journey && <Rail stops={stops} at={after.at} from={before.at} {...(after.visit ? { visit: after.visit } : {})} tlLang={bcp} label={railLabel(after, stops, tj, glossStop)} testId="stamp-rail" />}
       {closed?.chapter.end && (
         <Suspense fallback={null}>
           <PlotScene
@@ -121,53 +138,64 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
           />
         </Suspense>
       )}
-      {visit && place.realLife && <RealLifeCard realLife={place.realLife} tlLang={bcp} display={(x) => (tl ? tl.text.typography.display(x) : x)} gloss={g} uiLang={uiLang} />}
-      <p className="sr-only" aria-live="polite">
-        {t('session.endSummary', { r: retrievals, n: fresh })}
-      </p>
-      {pieces > 0 && (
-        <p className="j-quiet" data-testid="end-pieces">
-          {t('session.endPieces', { p: pieces })}
-        </p>
-      )}
-      <ul className="j-facts" aria-hidden="true">
-        <li>
-          {minutes < 1 ? <b>&lt;1</b> : <CountUp value={minutes} />}
-          {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
-        </li>
-        <li>
-          <CountUp value={retrievals} />
-          {t('finish.reviews')}
-        </li>
-        <li>
-          <CountUp value={fresh} />
-          {t('finish.new')}
-        </li>
-      </ul>
-      <FinishRewards sessionId={sessionId} {...(rewards ? { rewards } : {})} />
-      {goal && (
-        <div className="j-ringrow">
-          <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
-          <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
+      {/* design A: the details are one tap away */}
+      <details className="j-more" data-testid="stamp-more">
+        <summary>
+          <Icon name="down" size={18} />
+          {tj('journey.more')}
+        </summary>
+        <div className="j-more-body">
+          {visit &&
+            (line ? (
+              <div data-testid="journal-line">
+                <p className="j-label">{tj('journey.stamp.yourLine')}</p>
+                <p className="j-line" lang={bcp}>
+                  {tl ? tl.text.typography.display(line) : line}
+                </p>
+                <p className="j-quiet" data-testid="journal-line-source" data-source={visit.entry.lineFormat ?? 'typed'}>
+                  {tj(lineLabelKey(visit.entry.lineFormat))}
+                </p>
+              </div>
+            ) : (
+              <p className="j-quiet" data-testid="journal-noline">
+                {tj('journey.page.noLine')}
+              </p>
+            ))}
+          {visit && line && s.recorder && <VoiceNote lang={lang} entryId={visit.entry.id} profileId={profile.id} />}
+          <p className="j-quiet">
+            {minutes < 1 ? '<1' : minutes} {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
+          </p>
+          {pieces > 0 && (
+            <p className="j-quiet" data-testid="end-pieces">
+              {t('session.endPieces', { p: pieces })}
+            </p>
+          )}
+          {visit && place.realLife && <RealLifeCard realLife={place.realLife} tlLang={bcp} display={(x) => (tl ? tl.text.typography.display(x) : x)} gloss={g} uiLang={uiLang} />}
+          {visit && <NextTeaserFor lang={lang} refresh={visit.stamp.id} />}
+          <p className="j-quiet" data-testid="stamp-note">
+            {tj('journey.stamp.note')}
+          </p>
         </div>
-      )}
-      {visit && <NextTeaserFor lang={lang} refresh={visit.stamp.id} />}
-      <p className="j-quiet" data-testid="stamp-note">
-        {tj('journey.stamp.note')}
-      </p>
+      </details>
       {/* learner check S2-6: the main action is docked at the bottom edge, so it is on the first screen at any height */}
-      <div className="j-dock">
+      <div className="j-dock j-dock-two">
         <button
           type="button"
-          className="j-cta"
+          className="iconbtn j-round"
           data-testid="stamp-close"
-          ref={focusOnMount}
+          aria-label={tj('journey.stamp.close')}
           onClick={() => {
-            if (tour.tip === 3) tour.to(4);
+            leaveTour();
             onDone();
           }}
         >
-          {tj('journey.stamp.close')}
+          <Icon name="close" />
+        </button>
+        <button type="button" className="j-cta j-go" data-testid="stamp-next" ref={focusOnMount} onClick={next}>
+          <span className="j-go-label">
+            {tj('journey.nextGo')}
+            <Icon name="play" size={22} />
+          </span>
         </button>
       </div>
       <button type="button" className="j-cta quiet" data-testid="stamp-walk" onClick={onMore}>

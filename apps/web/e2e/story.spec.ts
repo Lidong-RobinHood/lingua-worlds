@@ -54,7 +54,7 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   // 1. day 1 is calm (owner decision 11 Dec 2026, declutter): no chapter card before the first visit
   const card = page.getByTestId('chapter-card');
   await expect(card).toHaveCount(0);
-  // tip 1 of the tour takes the window strip's place; the start stays on the first screen
+  // tip 1 of the tour sits under the start (design A, ADR-0083); the start stays on the first screen
   const tour = page.getByTestId('tour');
   await expect(tour).toHaveAttribute('data-tip', '1');
   await expect(tour.getByRole('heading')).toHaveText('Tip 1 of 4 · First-day tour');
@@ -171,7 +171,7 @@ for (const P of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       await bothModes(page, height === 839 ? `${P.id}-story-journal-tour` : undefined);
       await skipTour(page);
-      await expect(page.getByTestId('window-view')).toBeVisible();
+      await expect(page.getByTestId('rail')).toBeVisible();
       await page.getByTestId('start').click();
       const letter = page.getByTestId('place').getByTestId('plot-start');
       await expect(letter.getByTestId('plot-line').first()).toHaveAttribute('lang', P.tl);

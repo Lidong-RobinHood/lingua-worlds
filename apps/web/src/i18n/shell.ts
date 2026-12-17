@@ -15,7 +15,6 @@ export const shellEn = {
   'goal.unit': 'min',
   'goal.change': 'Daily goal — change',
   'goal.reached': 'Today’s goal is full.',
-  'goal.today': 'Minutes today',
   'goal.kind.5': 'Light',
   'goal.kind.10': 'Steady',
   'goal.kind.15': 'Keen',

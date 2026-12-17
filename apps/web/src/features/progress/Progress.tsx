@@ -1,6 +1,8 @@
 // UI_SPEC §3.11, Progress v1 (ROADMAP M2a): per study language, skill rulers on the 0–100 scale with the pack's
 // level ticks ("≈ N2 (B1–B2)"), and the honest-mastery counters (mastered, needs refresh beside it, mastered
 // for reading/listening, learning, speaking track). Same data in every world; no guilt copy, no red.
+// Design A (ADR-0083): big counted-up numbers, stamps, badges and pictures first; sentences behind the info buttons
+// (screen readers keep every fact in words). The surprise chest's finds are an album here.
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { MODEL_SKILLS, helpLangs } from '@lw/core';
 import type { CollectibleRow, ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
@@ -14,6 +16,11 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { MetaphorAlbum } from '../../ui/components/Collectibles';
 import { MilestoneShelf } from '../rewards/MilestoneShelf';
+import { CountUp } from '../../ui/components/CountUp';
+import { useJourney } from '../journey/context';
+
+// ADR-0083: the finds of the surprise chest (its own small chunk with the reward strings)
+const ChestAlbum = lazy(() => import('../rewards/Chest').then((m) => ({ default: m.ChestAlbum })));
 
 // ADR-0056 phase 4: the passport (visited places, stamps, first and last visit) — its own small chunk
 const MePassport = lazy(() => import('../journey/MePassport'));
@@ -75,6 +82,7 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
+  const { journey, lang: journeyLang } = useJourney();
   // ADR-0048 addendum 2: Me shows THE current language's progress only (switch in the top bar)
   const { profile, study: allStudy, currentLang } = useProfile();
   const study = allStudy.filter((l) => l.lang === currentLang);
@@ -122,14 +130,20 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
         <Row icon="globe" title={t('langs.title')} value={allStudy.length > 1 ? String(allStudy.length) : undefined} onClick={() => nav.go('/languages')} />
       </RowGroup>
       {trail && trail.totalDays > 0 && (
-        <div className="card stack" data-testid="trail">
-          {trail.welcomeBack && <p>{t('progress.welcomeBack')}</p>}
-          <p>{t('progress.trail', { n: trail.totalDays })}</p>
-          <p className="muted small">
-            <span aria-hidden="true" className="trail-strip">
-              {trail.week.map((d) => (d ? '▇' : '·')).join(' ')}
-            </span>{' '}
-            {t('progress.trailWeek', { n: trail.week.filter(Boolean).length })}
+        // design A: the days practised as one big number and the last seven days as bars (the words for screen readers)
+        <div className="card me-trail" data-testid="trail">
+          {trail.welcomeBack && <p className="me-welcome">{t('progress.welcomeBack')}</p>}
+          <p className="me-big" aria-hidden="true">
+            <Icon name="calendar" size={28} />
+            <CountUp value={trail.totalDays} />
+          </p>
+          <span className="me-bars" aria-hidden="true">
+            {trail.week.map((d, k) => (
+              <i key={k} data-on={d ? 'true' : undefined} />
+            ))}
+          </span>
+          <p className="sr-only">
+            {t('progress.trail', { n: trail.totalDays })} · {t('progress.trailWeek', { n: trail.week.filter(Boolean).length })}
           </p>
         </div>
       )}
@@ -197,6 +211,9 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                 <MilestoneShelf lang={l.lang} summary={d.summary} />
                 <Suspense fallback={null}>
                   <MePassport lang={l.lang} focus={show === 'passport'} />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <ChestAlbum lang={l.lang} entry={entry} journey={journeyLang === l.lang ? journey : undefined} />
                 </Suspense>
                 {/* §3.11 progress metaphor (stamp book / carnet / mosaic) with the earned pieces (cumulative, also in calm mode) */}
                 {entry && <MetaphorAlbum pack={entry.pack} earned={collectibles.filter((r) => r.world === entry.pack.fun?.world).map((r) => r.designId)} glossLang={helpLangs(profile)[0] ?? m?.supportLanguages[0] ?? ''} />}

@@ -1,15 +1,15 @@
-// ADR-0056 Journal home (UI_SPEC §3.2): the first screen holds the next stop, the view from the train window as a
-// header strip, today's ticket (= today's session plan, with the time choice and the place/sound choice as two ticket
-// chips) and ONE start. Below: the daily-minutes ring, the guide's invitation and the earlier journal pages in the
-// learner's own words, each with the stamp of its visit. The passport itself is in Me (owner decision 9 Dec 2026: one
-// passport). The place is the session's scene — the engine still builds the normal
-// mixed session (ALGORITHMS §9); a short day simply has fewer steps. No points, no streaks, nothing "missed" (golden
-// rule 11). A pack without journey data gets the same screen without a place (plain ticket, no window, no pages).
+// ADR-0056 Journal home (UI_SPEC §3.2), design A "Night train, polished" (ADR-0083, owner 17 Dec 2026): the first
+// screen holds today's ticket (the next stop in large type, "3 of 12", the daily ring on its stub, the time and the
+// place/sound chips), the trip drawn as a rail with stops (the train token where the stamps put it, the current
+// chapter's visits as pips, a waiting surprise chest) and ONE start, "Board". Everything else — the chapter card,
+// the corner kiosk, the weekly goal, the guide, the journal pages (each behind a tap) — sits below. The place is the
+// session's scene — the engine still builds the normal mixed session (ALGORITHMS §9). No points, no streaks, nothing
+// "missed" (golden rule 11). A pack without journey data gets the same screen without a place or a rail.
 import { UpdateBanner, WhatsNew } from '../home/UpdateBanner';
 import { ScriptOffer } from '../script/ScriptOffer';
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { EPISODE_MINUTES, deepBudgetOf, helpLangs, openPlaces, parseExplain, plotProgress, todayPlace } from '@lw/core';
-import type { JournalPage, JourneyText, PassportPlace, StampRow } from '@lw/core';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { EPISODE_MINUTES, deepBudgetOf, helpLangs, nextStopOf, parseExplain, plotProgress, railView, rewardSoundAllowed } from '@lw/core';
+import type { ChestEarn, JournalPage, JourneyText, PassportPlace, PickerContext, StampRow } from '@lw/core';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
 import { planSession, ticketOf } from '../session/planSession';
 import { GOAL_CHOICES, useDailyGoal } from '../../state/goal';
@@ -18,21 +18,25 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { useToast } from '../../state/toast';
-import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
+import { GoalRing } from '../../ui/components/GoalRing';
 import { Icon } from '../../ui/components/Icon';
 import { InfoButton } from '../../ui/components/InfoButton';
 import { LangSwitch, OfflineBadge } from '../../ui/components/LangSwitch';
 import { Pills, Sheet, Skeleton } from '../../ui/components/Screen';
-import { Stamp, Ticket } from '../../ui/components/journey/Parts';
-import { TrainStrip, WindowView } from '../../ui/components/journey/Scene';
+import { Stamp } from '../../ui/components/journey/Parts';
+import { Rail } from '../../ui/components/journey/Rail';
 import { glossOf } from '../../ui/components/journey/vars';
 import { dateLabel, useJourney } from './context';
 import { ChapterCard } from './ChapterCard';
+import { AUDIO_CONTEXTS, CONTEXTS, HOME_PREFS, MINUTES, SOUND, boardHref, railLabel, railStops, stopOf, type HomePrefs } from './board';
 import { GuideCard } from './GuideCard';
 import { lineLabelKey } from './lineLabel';
 import { nextReady } from './restLine';
 import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
+import { chestCatalog, useChest } from '../rewards/Chest';
+import { useWeeklyGoal } from '../rewards/useRewards';
+import { useTRewards } from '../rewards/useTRewards';
 
 // below the first screen: loaded after the first paint
 const HomeFun = lazy(() => import('../home/HomeFun').then((m) => ({ default: m.HomeFun })));
@@ -42,26 +46,14 @@ const RecapCard = lazy(() => import('../commute/RecapCard').then((m) => ({ defau
 // ADR-0081: milestone / weekly-goal celebration and the weekly goal card, one small chunk
 const RewardsCelebration = lazy(() => import('../rewards/HomeRewards').then((m) => ({ default: m.RewardsCelebration })));
 const WeeklyGoalCard = lazy(() => import('../rewards/HomeRewards').then((m) => ({ default: m.WeeklyGoalCard })));
+const WeekMini = lazy(() => import('../rewards/HomeRewards').then((m) => ({ default: m.WeekMini })));
+// ADR-0083: the opened chest's reveal sheet
+const ChestReveal = lazy(() => import('../rewards/Chest').then((m) => ({ default: m.ChestReveal })));
 const CultureStrip = lazy(() => import('../culture/CultureStrip').then((m) => ({ default: m.CultureStrip })));
 // ADR-0062: the story sheet and the first-day tour, each its own chunk
 const PlotSheet = lazy(() => import('./PlotSheet'));
 const TourCard = lazy(() => import('./TourCard'));
 const LevelCoverageNote = lazy(() => import('../onboarding/LevelNote').then((m) => ({ default: m.LevelCoverageNote })));
-
-const CONTEXTS = ['transit-screen', 'home', 'desk', 'transit-audio', 'walk', 'gym', 'car'] as const;
-/** §12: audio contexts open the commute player (episodes of 10–45 min). */
-const AUDIO_CONTEXTS: readonly string[] = ['transit-audio', 'walk', 'gym', 'car'];
-const MINUTES = [2, 5, 15, 30, 60] as const;
-const SOUND = ['on', 'off'] as const;
-/** The remembered choices of the start (setting `home`): where, how long, sound. */
-interface HomePrefs {
-  context: (typeof CONTEXTS)[number];
-  minutes: number;
-  /** §12 episode length for the audio contexts. */
-  episode?: number;
-  /** UI_SPEC §3.2: off → text-first session (floor fallback). */
-  sound?: (typeof SOUND)[number];
-}
 
 export default function Journal() {
   const { ready, lang: journeyLang, journey } = useJourney();
@@ -74,12 +66,13 @@ export default function Journal() {
 function JournalHome() {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
+  const tt = useTRewards();
   const { tj, journey, plot } = useJourney();
   const nav = useNav();
   const toast = useToast();
   const { profile, langs, currentLang: lang } = useProfile();
   const goal = useDailyGoal();
-  const [prefs, setPrefs] = useState<HomePrefs>({ context: 'home', minutes: 5 });
+  const [prefs, setPrefs] = useState<HomePrefs>(HOME_PREFS);
   const [plan, setPlan] = useState<{ steps: number; min: number; why: string[] } | undefined>();
   /** learner check round 6 (N6): with no steps today, when the next review is ready */
   const [next, setNext] = useState<ReturnType<typeof nextReady>>();
@@ -87,6 +80,9 @@ function JournalHome() {
   const [book, setBook] = useState<{ stamps: StampRow[]; places: PassportPlace[]; pages: JournalPage[] } | undefined>();
   const [sheet, setSheet] = useState<'time' | 'place' | 'goal' | 'story' | undefined>();
   const [showWhy, setShowWhy] = useState(false);
+  /** ADR-0083: the chest just opened (its reveal sheet) */
+  const [found, setFound] = useState<{ earn: ChestEarn; count: number } | undefined>();
+  const week = useWeeklyGoal();
   const [tick, setTick] = useState(0);
   const touched = useRef(false);
   // ADR-0062 §4: the first-day tour begins here (first day only, nothing stamped yet)
@@ -117,8 +113,9 @@ function JournalHome() {
     };
   }, [s, profile, lang, journey, tick]);
 
-  // Fable check (ADR-0076): the ticket plans with today's place like the lesson does (its food card is the culture touch)
-  const todayId = journey ? todayPlace(openPlaces(journey.places, lvl.ready ? lvl.level : 0, book?.stamps ?? []), book?.stamps ?? [], s.clock.localDayKey(s.clock.now()))?.place.id : undefined;
+  // Fable check (ADR-0076): the ticket plans with the next stop like the lesson does (its food card is the culture touch);
+  // ADR-0083: the next stop is the story chapter's place while it has visits to make, else today's place
+  const todayId = journey ? nextStopOf(journey, plot, book?.stamps ?? [], s.clock.localDayKey(s.clock.now()), lvl.ready ? lvl.level : 0) : undefined;
   useEffect(() => {
     if (!profile || !lang || !entry || !langs.some((l) => l.lang === lang)) return;
     let live = true;
@@ -136,21 +133,23 @@ function JournalHome() {
     };
   }, [s, profile, langs, lang, entry, prefs.minutes, prefs.context, prefs.sound, todayId]);
 
+  const dayKey = s.clock.localDayKey(s.clock.now());
+  // ADR-0083 surprise chest: the full daily ring (once a day) and the reached weekly goal (once a week)
+  const catalog = useMemo(() => chestCatalog(entry, journey), [entry, journey]);
+  const chest = useChest(lang, catalog, goal && week ? { ...(goal.goal > 0 && goal.done >= goal.goal ? { ringFullDay: dayKey } : {}), ...(week.chosen !== undefined && week.view.reached ? { weekReached: week.view.weekKey } : {}) } : undefined);
+
   if (!profile || !lang || !entry) return null;
   const manifest = entry.pack.manifest;
   const readerLangs = helpLangs(profile);
   const g = (x: JourneyText) => glossOf(x, readerLangs);
-  const dayKey = s.clock.localDayKey(s.clock.now());
-  // today's trip is always an open place (while a gated level loads: only the places open at the start)
-  const today = journey ? todayPlace(openPlaces(journey.places, lvl.ready ? lvl.level : 0, book?.stamps ?? []), book?.stamps ?? [], dayKey) : undefined;
+  // ADR-0083: the rail and the next stop from the stamps and the story (always an open place; while a gated level
+  // loads: only the places open at the start)
+  const rail = journey && book && lvl.ready ? railView(journey, plot, book.stamps, dayKey, lvl.level) : undefined;
   // ADR-0062: the story so far, from the stamps and the level (shown once both are read, so a returning learner never sees chapter 1 flash)
   const story = journey && plot && book && lvl.ready ? plotProgress(plot, journey.places, book.stamps, dayKey, lvl.level) : undefined;
-  const place = today?.place;
-  const fromPlace = journey?.places.find((p) => p.id === today?.fromPlaceId && p.id !== place?.id);
-  const from = fromPlace ? { city: fromPlace.city, station: fromPlace.station } : journey?.rail.origin;
+  const place = journey?.places.find((p) => p.id === todayId);
   const guide = journey?.guide;
   const greeting = guide && place ? (guide.greetings.find((x) => x.placeId === place.id) ?? guide.greetings.find((x) => !x.placeId) ?? guide.greetings[0]) : undefined;
-  const guideName = guide ? g(guide.name) : '';
   // owner decision 11 Dec 2026 (declutter, show less at first): until the first visit is stamped, the home holds only the
   // place, the ticket and the start — story chapter, corner tip, "this week" and journal pages appear after it
   const settled = !journey || (!!book && book.stamps.length > 0);
@@ -168,19 +167,18 @@ function JournalHome() {
   };
   const l = encodeURIComponent(lang);
   const at = place ? `&place=${encodeURIComponent(place.id)}` : '';
-  const visitPlace = (placeId: string) => nav.go(`/place/${l}/${encodeURIComponent(placeId)}?minutes=${prefs.minutes}&context=${AUDIO_CONTEXTS.includes(prefs.context) ? 'home' : prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
+  const visitPlace = (placeId: string) => nav.go(boardHref(lang, placeId, { ...prefs, context: AUDIO_CONTEXTS.includes(prefs.context) ? 'home' : prefs.context }));
   const board = () => {
     if (tour.tip === 1) tour.to(2);
     boardNow();
   };
-  const boardNow = () =>
-    resume
-      ? nav.go(`/session/new?lang=${l}&minutes=${resume.minutes}&context=${resume.context}${resume.sound === 'off' ? '&sound=off' : ''}&resume=1${at}`)
-      : audio
-        ? nav.go(`/commute?lang=${l}&minutes=${episode}&context=${prefs.context}`)
-        : place
-          ? nav.go(`/place/${l}/${encodeURIComponent(place.id)}?minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`)
-          : nav.go(`/session/new?lang=${l}&minutes=${prefs.minutes}&context=${prefs.context}${prefs.sound === 'off' ? '&sound=off' : ''}`);
+  const boardNow = () => (resume ? nav.go(`/session/new?lang=${l}&minutes=${resume.minutes}&context=${resume.context}${resume.sound === 'off' ? '&sound=off' : ''}&resume=1${at}`) : nav.go(boardHref(lang, place?.id, prefs)));
+  const openChest = async () => {
+    // the sound starts inside the tap (iOS unlocks audio only there); quiet for audio contexts and sound off
+    if (rewardSoundAllowed(prefs.context as PickerContext, prefs.sound === 'off')) s.sfx.play('chest');
+    const out = await chest.open();
+    if (out) setFound(out);
+  };
   const ride = resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? tj('journey.ticket.episode', { n: episode }) : !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
   const rest = !resume && !audio && plan?.steps === 0;
   const nextLine = !next ? undefined : next.when === 'today' ? tj('journey.ticket.nextAt', { time: new Intl.DateTimeFormat(uiLang, { hour: 'numeric', minute: '2-digit' }).format(next.at) }) : next.when === 'tomorrow' ? tj('journey.ticket.nextTomorrow') : tj('journey.ticket.nextOn', { date: dateLabel(next.at, uiLang, { weekday: 'long', day: 'numeric', month: 'short' }) });
@@ -213,97 +211,72 @@ function JournalHome() {
   const minutesNow = audio ? episode : prefs.minutes;
   const soundLabel = t(`home.sound.${prefs.sound ?? 'on'}`);
 
+  const stops = rail && journey ? railStops(rail, journey) : [];
+  const stop = rail ? stopOf(rail) : undefined;
+  const glossStop = (id: string) => {
+    const p = journey?.places.find((x) => x.id === id);
+    return p ? g(p.city) : id === stops[0]?.id && journey ? g(journey.rail.origin.city) : '';
+  };
+
   return (
     <main className="screen j-screen" data-testid="journal">
       <div className="appbar topbar hubbar">
         <LangSwitch />
         <div className="appbar-actions">
+          <Suspense fallback={null}>
+            <WeekMini />
+          </Suspense>
           <OfflineBadge />
           <button type="button" className="iconbtn" aria-label={t('home.settings')} onClick={() => nav.go('/settings/profile')}>
             <Icon name="settings" />
           </button>
         </div>
       </div>
-      <div className="j-journal" {...(story ? { 'data-story': '' } : {})}>
+      <div className="j-journal j-home">
         <UpdateBanner />
         <WhatsNew />
-        {story && settled && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} onRead={() => setSheet('story')} onGo={visitPlace} />}
-        <header className="j-head">
-          <div className="j-kicker">
-            <p className="j-label">
-              {dateLabel(s.clock.now().getTime(), uiLang, { weekday: 'short', day: 'numeric', month: 'short' })}
-              {journey && (
-                <>
-                  {' · '}
-                  <span className="j-tl">{g(journey.rail.line)}</span>
-                </>
-              )}
-            </p>
-            {journey && <TrainStrip label={tj('journey.train', { line: g(journey.rail.line) })} />}
-          </div>
-          {place ? (
-            <div className="info-row info-row-end">
-              <h1 className="j-mega">
-                {tj(today?.arrived ? 'journey.arrived' : 'journey.nextStop')}
-                {/* the target-language name big, the reader's language small (owner 11 Dec 2026) */}
-                <b lang={tl}>{place.city.text}</b>
-                <span className="j-tl">
+        <section className="j-board" data-testid="plan-card" aria-live="polite">
+          {/* design A (ADR-0083): the ticket names the next stop big, its place on the line, and carries the daily ring */}
+          <section className="j-ticket j-ticket-a" aria-label={tj('journey.ticket')} data-testid="ticket">
+            <div className="j-ticket-main">
+              <div className="info-row info-row-end">
+                {place ? (
+                  <h1 className="j-mega">
+                    {tj('journey.nextStop')}
+                    {/* the target-language name big, the reader's language small (owner 11 Dec 2026) */}
+                    <b lang={tl}>{place.city.text}</b>
+                  </h1>
+                ) : (
+                  <h1 className="j-mega">
+                    {tj('journey.today')}
+                    <b lang={tl}>{manifest.displayName.native}</b>
+                  </h1>
+                )}
+                {placeNote && place && (
+                  <InfoButton about={g(place.name)} testId="journey-unreviewed">
+                    <p>{placeNote}</p>
+                  </InfoButton>
+                )}
+              </div>
+              {place && (
+                <p className="j-quiet j-where" data-testid="ticket-where">
+                  {stop && <span className="j-label">{tj('journey.stopOf', stop)}</span>}
                   <span lang={tl}>{place.name.text}</span>
-                  {g(place.city) !== place.city.text && <> · {g(place.city)}</>}
-                </span>
-              </h1>
-              {placeNote && (
-                <InfoButton about={g(place.name)} testId="journey-unreviewed">
-                  <p>{placeNote}</p>
-                </InfoButton>
+                  {g(place.city) !== place.city.text && <span className="j-gloss"> · {g(place.city)}</span>}
+                </p>
               )}
             </div>
-          ) : (
-            <h1 className="j-mega">
-              {tj('journey.today')}
-              <b lang={tl}>{manifest.displayName.native}</b>
-            </h1>
-          )}
-        </header>
-        {tour.tip === 1 || tour.tip === 4 ? (
-          // ADR-0062 §4: on the first day the guide's tip takes the window strip's place, so the start stays on the first screen
-          <Suspense fallback={null}>
-            {tour.tip === 1 ? (
-              <TourCard tip={1} text={tj('journey.tour.1', { city: place ? g(place.city) : (manifest.displayName.native ?? '') })} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(2) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
-            ) : (
-              <TourCard
-                tip={4}
-                text={tj('journey.tour.4')}
-                next={{ label: tj('journey.tour.openTrip'), testId: 'tour-trip', onClick: () => nav.go(`/learn/${l}`) }}
-                skip={{ label: tj('journey.tour.done'), onClick: () => tour.to(5) }}
-              />
-            )}
-          </Suspense>
-        ) : (
-          place && <WindowView strip scene={place.scene} label={tj('journey.window', { place: g(place.name) })} people />
-        )}
-        <section className="j-board" data-testid="plan-card" aria-live="polite">
-          <Ticket
-            title={tj('journey.ticket')}
-            tlLang={tl}
-            labels={{ from: tj('journey.ticket.from'), to: tj('journey.ticket.to') }}
-            {...(place && from ? { from: { label: g(from.city), tl: from.city.text }, to: { label: g(place.city), tl: place.city.text } } : {})}
-            facts={[
-              ...(place ? [{ label: tj('journey.ticket.place'), icon: 'pin' as const, value: <><span lang={tl}>{place.name.text}</span>{g(place.name) !== place.name.text && <small className="j-quiet"> · {g(place.name)}</small>}</> }, { label: tj('journey.ticket.with'), icon: 'person' as const, value: <>{guideName}</> }] : []),
-              {
-                label: tj('journey.ticket.ride'),
-                icon: 'clock' as const,
-                value: (
-                  <>
-                    <span data-testid="ticket-ride">{ride}</span>
-                    {rest && nextLine && <span className="j-punch" data-testid="ticket-next"> · {nextLine}</span>}
-                  </>
-                ),
-                wide: true,
-              },
-            ]}
-            stub={
-              !resume && (
+            <div className="j-ticket-ring">
+              {goal ? (
+                <button type="button" className="ringbtn" aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
+                  <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
+                </button>
+              ) : (
+                <span className="goal-ring" aria-hidden="true" />
+              )}
+            </div>
+            <div className="j-ticket-stub">
+              {!resume && (
                 <div className="j-chips">
                   <button type="button" className="j-chip" data-testid="time-chip" aria-haspopup="dialog" aria-label={`${t('home.time')} ${t('home.min', { n: minutesNow })}`} onClick={() => setSheet('time')}>
                     <Icon name="clock" size={18} />
@@ -317,9 +290,23 @@ function JournalHome() {
                     <Icon name="down" size={16} />
                   </button>
                 </div>
-              )
-            }
-          />
+              )}
+              <p className="j-ride">
+                <span data-testid="ticket-ride">{ride}</span>
+                {rest && nextLine && <span className="j-punch" data-testid="ticket-next"> · {nextLine}</span>}
+              </p>
+            </div>
+          </section>
+          {rail && journey && (
+            <Rail
+              stops={stops}
+              at={rail.at}
+              {...(rail.visit ? { visit: rail.visit } : {})}
+              tlLang={tl}
+              label={railLabel(rail, stops, tj, glossStop)}
+              {...(chest.waiting ? { chest: { label: tt('chest.open'), onOpen: () => void openChest() } } : {})}
+            />
+          )}
           {rest ? (
             // learner check round 6 (N6): nothing to board right now — the calm next step is the bookshop (reading
             // only, nothing graded), never a disabled button
@@ -328,8 +315,11 @@ function JournalHome() {
               <small>{tj('journey.rest.sub')}</small>
             </button>
           ) : (
-            <button type="button" className="j-cta" data-testid={resume ? 'resume' : 'start'} onClick={board}>
-              {resume ? tj('journey.resume') : place ? tj('journey.board', { city: place.city.text }) : tj('journey.boardPlain')}
+            <button type="button" className="j-cta j-go" data-testid={resume ? 'resume' : 'start'} {...(!resume && place ? { 'aria-label': tj('journey.board', { city: place.city.text }) } : {})} onClick={board}>
+              <span className="j-go-label">
+                <Icon name="play" size={22} />
+                {resume ? tj('journey.resume') : tj('journey.boardGo')}
+              </span>
               {audio && <small>{t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint')}</small>}
             </button>
           )}
@@ -351,25 +341,33 @@ function JournalHome() {
             <LevelCoverageNote entry={entry} chosen={langs.find((x) => x.lang === lang)?.selfRatedLevel} />
           </Suspense>
         </section>
-        {/* ADR-0081: a milestone or weekly goal reached since the last visit (once each; inline right under the ticket,
-            so Board stays on the first screen and nothing blocks it) */}
+        {(tour.tip === 1 || tour.tip === 4) && (
+          // ADR-0062 §4 + design A (ADR-0083): the guide's tip sits right under the start, so Board stays on the first screen
+          <Suspense fallback={null}>
+            {tour.tip === 1 ? (
+              <TourCard tip={1} text={tj('journey.tour.1', { city: place ? g(place.city) : (manifest.displayName.native ?? '') })} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(2) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
+            ) : (
+              <TourCard
+                tip={4}
+                text={tj('journey.tour.4')}
+                next={{ label: tj('journey.tour.openTrip'), testId: 'tour-trip', onClick: () => nav.go(`/learn/${l}`) }}
+                skip={{ label: tj('journey.tour.done'), onClick: () => tour.to(5) }}
+              />
+            )}
+          </Suspense>
+        )}
+        {/* ADR-0081: a milestone or weekly goal reached since the last visit (once each; inline under the start, so Board
+            stays on the first screen and nothing blocks it) */}
         <Suspense fallback={null}>
           <RewardsCelebration />
         </Suspense>
-        {/* ADR-0077: below the ticket, so Board stays on the first screen */}
+        {/* ADR-0077: below the start, so Board stays on the first screen */}
         {entry?.pack.scriptCourse && <ScriptOffer entry={entry} />}
+        {story && settled && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} onRead={() => setSheet('story')} onGo={visitPlace} />}
         {settled && (
           <Suspense fallback={null}>
             <CornerKiosk lang={lang} className="j-kiosk" />
           </Suspense>
-        )}
-        {goal && (
-          <div className="j-ringrow">
-            <button type="button" className="ringbtn" aria-label={`${t('goal.change')}: ${goal.done} / ${goal.goal} ${t('goal.unit')}`} onClick={() => setSheet('goal')}>
-              <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
-            </button>
-            <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
-          </div>
         )}
         <Suspense fallback={null}>
           <WeeklyGoalCard />
@@ -386,17 +384,20 @@ function JournalHome() {
             <h2 className="j-h2" id="j-pages">
               {tj('journey.pages')}
             </h2>
-            {(
-              <ul className="j-pages" data-testid="journal-pages">
-                {(book?.pages ?? []).map((e) => {
-                  const p = placeOf(e.placeId);
-                  return (
-                    <li key={e.id} className="j-page" data-testid="journal-page">
-                      <div className="j-page-head">
-                        {p && <Stamp city={g(p.city)} cityTl={p.city.text} placeTl={p.name.text} date={dateLabel(e.ts, uiLang)} tlLang={tl} label={tj('journey.stamp.label', { city: g(p.city), date: dateLabel(e.ts, uiLang) })} size={56} />}
+            {/* design A (ADR-0083): each page is its stamp; the line, the facts and the voice note open with a tap */}
+            <ul className="j-pages" data-testid="journal-pages">
+              {book.pages.map((e) => {
+                const p = placeOf(e.placeId);
+                const date = dateLabel(e.ts, uiLang);
+                return (
+                  <li key={e.id} className="j-page" data-testid="journal-page">
+                    <details>
+                      <summary className="j-page-head">
+                        {p && <Stamp city={g(p.city)} cityTl={p.city.text} placeTl={p.name.text} date={date} tlLang={tl} label={tj('journey.stamp.label', { city: g(p.city), date })} size={56} />}
                         <b lang={tl}>{p ? p.city.text : ''}</b>
-                        <span className="j-label">{dateLabel(e.ts, uiLang)}</span>
-                      </div>
+                        <span className="j-label">{date}</span>
+                        {e.hasVoice && <Icon name="mic" size={18} />}
+                      </summary>
                       {e.line ? (
                         <>
                           <p className="j-line" lang={tl}>
@@ -420,12 +421,12 @@ function JournalHome() {
                           </button>
                         </div>
                       )}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-            {book && book.places.length > 0 && (
+                    </details>
+                  </li>
+                );
+              })}
+            </ul>
+            {book.places.length > 0 && (
               <button type="button" className="linkbtn" data-testid="open-passport" onClick={() => nav.go('/progress?show=passport')}>
                 {tj('journey.passport.open')}
               </button>
@@ -439,6 +440,11 @@ function JournalHome() {
           <HomeFun />
         </Suspense>
       </div>
+      {found && (
+        <Suspense fallback={null}>
+          <ChestReveal earn={found.earn} count={found.count} entry={entry} journey={journey} onClose={() => setFound(undefined)} />
+        </Suspense>
+      )}
       {sheet === 'time' && (
         <Sheet label={t('home.time')} onClose={() => setSheet(undefined)} testId="time-sheet">
           <h2>{t('home.time')}</h2>

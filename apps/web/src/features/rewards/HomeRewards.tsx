@@ -116,3 +116,19 @@ export function WeeklyGoalCard() {
     </section>
   );
 }
+
+/** ADR-0083 (design A): this week's goal as seven small dots in the Journal's top bar (one labelled image; the full
+ * card with the weekday names and the setting stays further down). Nothing until a goal is chosen. */
+export function WeekMini() {
+  const g = useWeeklyGoal();
+  const tr = useTRewards();
+  if (!g || g.chosen === undefined) return null;
+  const { view } = g;
+  return (
+    <span className="week-mini" role="img" aria-label={tr('week.label', { done: view.done, goal: view.goalDays })} data-testid="week-mini" data-reached={view.reached ? 'true' : undefined}>
+      {view.days.map((d, k) => (
+        <i key={k} aria-hidden="true" data-on={d.practised ? 'true' : undefined} data-today={d.today ? 'true' : undefined} />
+      ))}
+    </span>
+  );
+}

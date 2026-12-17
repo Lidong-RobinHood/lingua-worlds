@@ -1,16 +1,16 @@
-// UI_SPEC §3.3 session end, ADR-0048/0056: calm — three honest facts (minutes, reviews, new items), the daily ring,
-// [Done] docked at the bottom edge, [One more mini-round?]. No "come back tomorrow" pressure, no score.
+// UI_SPEC §3.3 session end, ADR-0048/0056, design A (ADR-0083): three big honest numbers (recalled, new, most in a
+// row), the daily ring as a badge, the details one tap away, [Done] docked at the bottom edge, [One more mini-round?].
+// No "come back tomorrow" pressure, no score.
 // Learner check S3: the very first lesson's finish (and the fallback for a pack without places) wears the journey look of
 // the stamp moment — the place's picture, display heading, facts, ring — with no confetti and no mascot. It writes no
 // stamp: the first stamp comes with the first visit from the Journal (ADR-0056 P1, amended).
 import { useEffect, useState } from 'react';
 import type { PackScene } from '@lw/core';
 import { useI18n } from '../../state/i18n';
-import { useDailyGoal } from '../../state/goal';
 import { useServices } from '../../state/services';
-import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
-import { CountUp } from '../../ui/components/CountUp';
-import { FinishRewards, type SessionRewards } from './Rewards';
+import type { SessionRewards } from './Rewards';
+import { Icon } from '../../ui/components/Icon';
+import { FinishFacts } from '../journey/FinishFacts';
 import { Confetti } from '../../ui/components/Confetti';
 import { focusOnMount } from '../../ui/components/focusOnMount';
 import { SceneArt } from '../../ui/components/journey/Scene';
@@ -33,64 +33,49 @@ export function SessionFinish({ lang, sessionId, startedAt, recalled, fresh, pie
   // the same rounding as the stored session (SessionRunner.finish: tenths of a minute)
   const [actual] = useState(() => Math.round((s.clock.now().getTime() - startedAt) / 6000) / 10);
   const minutes = Math.round(actual);
-  const goal = useDailyGoal({ id: sessionId, minutes: actual });
   useEffect(() => {
     if (chime) s.sfx.play('complete');
   }, [s, chime]);
   const title = firstFor && place ? tj('journey.first.title', { city: place.city }) : t('session.endTitle');
   return (
-    <main className="screen j-moment" data-testid="session-finish">
+    <main className="screen j-moment j-moment-a" data-testid="session-finish">
       <span className="j-burst" aria-hidden="true" />
       {!firstFor && <Confetti />}
+      {place && (
+        <figure className="j-photo j-photo-wide">
+          <SceneArt scene={place.scene} />
+          <figcaption lang={place.tlLang}>{place.nameTl}</figcaption>
+        </figure>
+      )}
       <h1>{title || t('session.endTitle')}</h1>
-      <section className="j-card">
-        {place && (
-          <figure className="j-photo j-photo-wide">
-            <SceneArt scene={place.scene} />
-            <figcaption lang={place.tlLang}>{place.nameTl}</figcaption>
-          </figure>
-        )}
-        {firstFor && (
-          <p className="keep-words j-first" data-testid="first-win">
-            {t('finish.first', { lang: firstFor })}
-          </p>
-        )}
-        {firstFor && place && (
-          <p className="j-quiet" data-testid="first-stamp-note">
-            {tj('journey.first.note')}
-          </p>
-        )}
-      </section>
-      <p className="sr-only" aria-live="polite">
-        {t('session.endSummary', { r: recalled, n: fresh })}
-      </p>
-      {pieces > 0 && (
-        <p className="j-quiet" data-testid="end-pieces">
-          {t('session.endPieces', { p: pieces })}
+      {firstFor && (
+        <p className="keep-words j-first" data-testid="first-win">
+          {t('finish.first', { lang: firstFor })}
         </p>
       )}
-      <ul className="j-facts" aria-hidden="true">
-        <li>
-          {minutes < 1 ? <b>&lt;1</b> : <CountUp value={minutes} />}
-          {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
-        </li>
-        <li>
-          <CountUp value={recalled} />
-          {t('finish.reviews')}
-        </li>
-        <li>
-          <CountUp value={fresh} />
-          {t('finish.new')}
-        </li>
-      </ul>
-      <FinishRewards sessionId={sessionId} {...(rewards ? { rewards } : {})} />
-      {goal && (
-        <div className="j-ringrow">
-          <GoalRing done={goal.done} goal={goal.goal} label={t('goal.label', { done: goal.done, goal: goal.goal })} />
-          <GoalCaption done={goal.done} goal={goal.goal} unit={t('goal.unit')} note={goal.goal > 0 && goal.done >= goal.goal ? t('goal.reached') : t('goal.today')} />
+      <FinishFacts sessionId={sessionId} minutes={actual} recalled={recalled} fresh={fresh} {...(rewards ? { rewards } : {})} />
+      <details className="j-more" data-testid="finish-more">
+        <summary>
+          <Icon name="down" size={18} />
+          {tj('journey.more')}
+        </summary>
+        <div className="j-more-body">
+          <p className="j-quiet">
+            {minutes < 1 ? '<1' : minutes} {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
+          </p>
+          {pieces > 0 && (
+            <p className="j-quiet" data-testid="end-pieces">
+              {t('session.endPieces', { p: pieces })}
+            </p>
+          )}
+          {firstFor && place && (
+            <p className="j-quiet" data-testid="first-stamp-note">
+              {tj('journey.first.note')}
+            </p>
+          )}
+          {lang && <NextTeaserFor lang={lang} />}
         </div>
-      )}
-      {lang && <NextTeaserFor lang={lang} />}
+      </details>
       <div className="j-dock">
         <button type="button" className="j-cta" data-testid="finish-done" ref={focusOnMount} onClick={onDone}>
           {t('common.done')}

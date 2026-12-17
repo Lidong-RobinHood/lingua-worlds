@@ -227,28 +227,24 @@ test('daily goal ring: self-chosen minutes from the Journal sheet', async ({ pag
   expect(settings.find((r) => r.key === 'dailyGoal')!.value).toBe(20);
 });
 
-// learner check S2-5: the 64 px Journal ring was unreadable ("0 / 10 min" at 6.7 px). The number in the ring is ≥ 16 px;
-// "0 / 10 min · Minutes today" is one line beside the ring, ≥ 11 px.
+// learner check S2-5: the 64 px Journal ring was unreadable ("0 / 10 min" at 6.7 px). The number in the ring is ≥ 16 px.
+// Design A (ADR-0083): the ring sits on the ticket's stub with no caption (its accessible name says it in words); the
+// "n / goal min" line shows under the ring at the end of a lesson.
 for (const width of [839, 500, 320]) {
-  test(`daily goal ring: readable number in the ring, one-line caption beside it (${width} px)`, async ({ page }) => {
+  test(`daily goal ring: readable number in the ring on the ticket (${width} px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-    const ring = page.getByTestId('goal-ring');
-    const cap = page.getByTestId('goal-caption');
-    await ring.scrollIntoViewIfNeeded();
-    await expect(cap).toHaveText('0 / 10 min · Minutes today');
+    const ticket = page.getByTestId('ticket');
+    const ring = ticket.getByTestId('goal-ring');
+    await expect(ring).toHaveAccessibleName('Today: 0 of 10 minutes');
     const px = (l: typeof ring) => l.evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
-    expect(await px(page.getByTestId('goal-num'))).toBeGreaterThanOrEqual(16);
-    expect(await px(cap.locator('b'))).toBeGreaterThanOrEqual(11);
+    expect(await px(ring.getByTestId('goal-num'))).toBeGreaterThanOrEqual(16);
     const r = (await ring.boundingBox())!;
-    const c = (await cap.boundingBox())!;
-    expect(c.x).toBeGreaterThanOrEqual(r.x + r.width - 1); // beside, not under
-    expect(Math.abs(c.y + c.height / 2 - (r.y + r.height / 2))).toBeLessThan(r.height / 2);
-    const fs = await px(cap);
-    expect(c.height).toBeLessThan(fs * 2.2); // one line
-    expect(await cap.evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true); // nothing cut off
-    await page.locator('.j-ringrow').first().evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
-    if (process.env.SHOTS) await page.locator('.j-ringrow').first().screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/goal-ring-${width}.png` });
+    const t = (await ticket.boundingBox())!;
+    expect(r.x).toBeGreaterThanOrEqual(t.x);
+    expect(r.x + r.width).toBeLessThanOrEqual(t.x + t.width + 1); // inside the ticket
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    if (process.env.SHOTS) await ticket.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/goal-ring-${width}.png` });
   });
 }
 

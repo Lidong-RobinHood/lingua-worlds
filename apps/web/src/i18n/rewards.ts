@@ -26,5 +26,15 @@ export const rewardsEn = {
   'badges.known': '{n} known',
   'badges.met': '{n} met',
   'badges.help': '“Known” uses the honest-mastery rule above; “met” counts everything you have started. Milestones stay once reached.',
+  'chest.open': 'Open the surprise chest',
+  'chest.title': 'A surprise for you',
+  'chest.ring': 'For filling today’s ring',
+  'chest.week': 'For reaching your week goal',
+  'chest.postcard': 'Postcard of {place}',
+  'chest.again': 'You have this one {n} times now',
+  'chest.keep': 'Keep it',
+  'album.title': 'Your finds',
+  'album.empty': 'Fill your daily ring and a surprise chest appears on the rail.',
+  'album.count': '{n} times',
 } as const;
 export type RewardsKey = keyof typeof rewardsEn;

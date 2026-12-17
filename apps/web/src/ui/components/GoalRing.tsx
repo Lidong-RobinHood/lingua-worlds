@@ -20,13 +20,13 @@ export function GoalRing({ done, goal, label }: { done: number; goal: number; la
   );
 }
 
-/** The line beside the ring: "0 / 10 min · Minutes today" (or "… · Today's goal is full."). Decorative for screen
- * readers — the ring's own label already says it. */
-export function GoalCaption({ done, goal, unit, note, className }: { done: number; goal: number; unit: string; note: string; className?: string }) {
+/** The line under the ring: "0 / 10 min" (design A, ADR-0083: plus "Today's goal is full." once it is). Decorative for
+ * screen readers — the ring's own label already says it. */
+export function GoalCaption({ done, goal, unit, note, className }: { done: number; goal: number; unit: string; note?: string; className?: string }) {
   return (
     <p className={`goal-caption ${className ?? ''}`} data-testid="goal-caption" aria-hidden="true">
       <b>{goal > 0 ? `${done}\u00a0/\u00a0${goal}\u00a0${unit}` : `${done}\u00a0${unit}`}</b>
-      <span> · {note}</span>
+      {note && <span> · {note}</span>}
     </p>
   );
 }

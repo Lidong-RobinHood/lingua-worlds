@@ -2,6 +2,7 @@
 // A badge stays once reached, also when a count later dips (needs refresh). Same honest counters as the mastery card.
 import { milestoneCounts } from '@lw/core';
 import type { ProgressSummary } from '@lw/core';
+import { InfoButton } from '../../ui/components/InfoButton';
 import { MilestoneBadge } from '../../ui/components/MilestoneBadge';
 import { useMilestoneBadges } from './useRewards';
 import { useTRewards } from './useTRewards';
@@ -12,9 +13,15 @@ export function MilestoneShelf({ lang, summary }: { lang: string; summary: Progr
   if (!badges) return null;
   return (
     <section className="card stack" data-testid="milestones" aria-labelledby={`ms-${lang}`}>
-      <h3 id={`ms-${lang}`} className="section-title">
-        {tr('badges.title')}
-      </h3>
+      <div className="info-row">
+        <h3 id={`ms-${lang}`} className="section-title">
+          {tr('badges.title')}
+        </h3>
+        {/* design A (ADR-0083): the explanation behind the info button */}
+        <InfoButton about={tr('badges.title')} testId="milestones-info">
+          <p>{tr('badges.help')}</p>
+        </InfoButton>
+      </div>
       {badges.length === 0 ? (
         <p className="muted" data-testid="milestones-empty">
           {tr('badges.empty')}
@@ -29,7 +36,6 @@ export function MilestoneShelf({ lang, summary }: { lang: string; summary: Progr
           ))}
         </ul>
       )}
-      <p className="muted small">{tr('badges.help')}</p>
     </section>
   );
 }

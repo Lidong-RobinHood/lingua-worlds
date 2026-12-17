@@ -28,6 +28,8 @@ test('ES: the end of a lesson counts up its facts and teases the next time (no g
   await expect(end.locator('.j-facts li').nth(1)).toContainText(/\d/);
   await expect(end.locator('.j-facts .lw-count').first()).toBeAttached();
   await expect(end.locator('.j-burst')).toHaveCount(1);
+  // design A (ADR-0083): the teaser sits behind "More"
+  await end.locator('[data-testid="stamp-more"] > summary, [data-testid="finish-more"] > summary').first().click();
   const teaser = end.getByTestId('next-teaser');
   await expect(teaser).toBeVisible();
   await expect(teaser.locator('h2')).toContainText('Next time');

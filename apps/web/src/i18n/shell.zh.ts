@@ -15,7 +15,6 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'goal.unit': '分钟',
   'goal.change': '修改每日目标',
   'goal.reached': '今天的目标已完成。',
-  'goal.today': '今天的分钟数',
   'goal.kind.5': '轻松',
   'goal.kind.10': '稳定',
   'goal.kind.15': '积极',
