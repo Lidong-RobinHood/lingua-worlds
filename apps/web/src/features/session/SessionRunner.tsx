@@ -20,8 +20,9 @@ import { NoticeCard } from './NoticeCard';
 import { RecallCard, Sentence } from './RecallCard';
 import { LeechSheet, RescueSheet } from './RescueSheet';
 import { barFill, countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
-import { RewardLine, type AnswerReward } from './Rewards';
+import { PraiseWord, RewardLine, type AnswerReward } from './Rewards';
 import { planSession } from './planSession';
+import { stingFor } from './sting';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
 import { Icon } from '../../ui/components/Icon';
@@ -272,6 +273,12 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   // ADR-0080: a chime still waiting for the voice is dropped once the lesson moves to the next card (or closes), so it
   // never sounds late over a later card or a miss
   useEffect(() => () => s.sfx.cancel(), [s, i]);
+  // ADR-0082: each new card arrives with its short sting (after the cancel above; never the first card — the lesson
+  // opens on the target-language voice — and only where reward sounds are allowed)
+  useEffect(() => {
+    const st = stingFor(items, i, rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off'));
+    if (st) s.sfx.card(st.step, st.total);
+  }, [s, i]);
 
   if (!profile || !entry || !pl) return null;
   const pack = entry.pack;
@@ -577,8 +584,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const task = step.cleanRun[clean.idx]!;
     return (
       <LessonShell {...shell}>
-        <span className="badge">{t('cleanRun.title')}</span>
-        <RecallCard pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void cleanSubmit(a, c)} disabled={busy} testId="cleanrun" intro={t('cleanRun.intro', { i: clean.idx + 1, n: step.cleanRun.length })} />
+        <RecallCard tag={<span className="badge">{t('cleanRun.title')}</span>} pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void cleanSubmit(a, c)} disabled={busy} testId="cleanrun" intro={t('cleanRun.intro', { i: clean.idx + 1, n: step.cleanRun.length })} />
         <button type="button" className="linkbtn" onClick={toFirstEncounter}>
           {t('cleanRun.showAnyway')}
         </button>
@@ -596,14 +602,15 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         <FeedbackPanel
           tone={r?.check.correct ? 'ok' : 'retry'}
           title={verdictTitle(t, r?.check)}
+          {...(r?.check.correct && !r.check.partial ? { headline: <PraiseWord reward={reward} fallback={t('session.correct')} /> } : {})}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={() => void cleanNext()}>
               {t('session.next')}
             </button>
           }
         >
-          {r?.check.correct && <RewardLine reward={reward} />}
-          <AnswerLines expected={task.expected} lang={task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang} />
+          {r?.check.correct && <RewardLine reward={reward} praise={!!r.check.partial} />}
+          {!r?.check.correct && <AnswerLines big expected={task.expected} lang={task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang} />}
         </FeedbackPanel>
       </LessonShell>
     );
@@ -624,8 +631,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   if (phase === 'pretest' && step?.pretest)
     return (
       <LessonShell {...shell}>
-        <span className="badge" data-tone="quiet" data-testid="pretest-badge">{t('pretest.title')}</span>
-        <RecallCard pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c, f) => void pretest(a, c, f)} onDontKnow={() => void pretest(null)} disabled={busy} intro={t('pretest.intro')} cue={cueOf(step.pretest.unitId, step.pretest.expected[0])} onHint={hint} {...(step.pretestPieces ? { pieces: step.pretestPieces } : {})} />
+        <RecallCard tag={<span className="badge" data-tone="quiet" data-testid="pretest-badge">{t('pretest.title')}</span>} pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c, f) => void pretest(a, c, f)} onDontKnow={() => void pretest(null)} disabled={busy} intro={t('pretest.intro')} cue={cueOf(step.pretest.unitId, step.pretest.expected[0])} onHint={hint} {...(step.pretestPieces ? { pieces: step.pretestPieces } : {})} />
         {footer}
       </LessonShell>
     );
@@ -692,45 +698,66 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     const ok = result.check.correct;
     const days = Math.round((result.cardAfter.due - s.clock.now().getTime()) / DAY);
     const typed = result.event.response?.text ?? '';
+    const answerLang = step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang;
+    const vn = varietyNotesFor(pack.manifest, vnotes, [step.task.contextId]);
+    const hooked = hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial });
+    // ADR-0082 (design A): a right answer shows the ✓, the praise word and the sentence; a miss shows the right answer
+    // big. Everything else (meaning, other accepted forms, variety notes, the memory hook, "see you in …") is folded
+    // under "More" / "Why?", so nothing is lost and the panel stays light.
+    const more = (
+      <>
+        {step.task.cue && (
+          <p className="muted" lang={step.task.cueLang} data-testid="fb-meaning">
+            {step.task.cue}
+          </p>
+        )}
+        {step.task.expected.length > 1 && (
+          <p className="muted small" lang={answerLang} data-testid="also-accepted">
+            {t('session.alsoAccepted', { a: step.task.expected.slice(1).join(' · ') })}
+          </p>
+        )}
+        <VarietyNotes notes={vn} support={helpLangs(profile)} />
+        {ok && <p className="muted small" data-testid="see-you">{days > 1 ? t('session.seeYou', { n: days }) : days === 1 ? t('session.seeYouOne') : t('session.seeYouSoon')}</p>}
+        {hooked && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} labelExamples />}
+      </>
+    );
     return (
       <LessonShell {...shell}>
         <div className="card stack">
           <TapText entry={entry} id={step.task.contextId} text={step.task.text} mark={step.task.blank ?? step.task.highlight} {...(step.task.clipHash ? { audio: { clipHash: step.task.clipHash } } : {})} />
-          <p className="muted small tap-tip">
-            <Icon name="info" size={16} /> {t('session.tapTip')}
-          </p>
         </div>
         <FeedbackPanel
           tone={ok ? 'ok' : 'retry'}
           title={verdictTitle(t, result.check)}
+          {...(ok && !result.check.partial ? { headline: <PraiseWord reward={reward} fallback={t('session.correct')} /> } : {})}
           action={
             <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={next}>
               {t('session.next')}
             </button>
           }
         >
-          {ok && <RewardLine reward={reward} />}
+          {ok && <RewardLine reward={reward} praise={!!result.check.partial} />}
+          {!ok && <AnswerLines big more={false} expected={step.task.expected} lang={answerLang} />}
           {/* learner check 9 Dec 2026: the answered sentence stays in view inside the panel, the answer marked */}
           <div className="fb-sentence" data-testid="fb-sentence">
             <Sentence pack={pack} task={step.task} reveal />
+            <ListenButtons clips={s.clips} lang={pack.manifest.lang} clipHash={step.task.clipHash} variant="icons" />
           </div>
-          <ListenButtons clips={s.clips} lang={pack.manifest.lang} clipHash={step.task.clipHash} />
           <TypedLine typed={typed} check={result.check} expected={result.expected} />
-          <AnswerLines expected={step.task.expected} lang={step.task.checkWith === 'pack' ? pack.manifest.bcp47 : step.task.cueLang} />
-          <VarietyNotes notes={varietyNotesFor(pack.manifest, vnotes, [step.task.contextId])} support={helpLangs(profile)} />
-          {step.task.cue && (
-            <p className="muted" lang={step.task.cueLang}>
-              {step.task.cue}
-            </p>
-          )}
-          {ok && <p className="muted small" data-testid="see-you">{days > 1 ? t('session.seeYou', { n: days }) : days === 1 ? t('session.seeYouOne') : t('session.seeYouSoon')}</p>}
           {!ok && !overridden && overrideOffered(typed, step.task.expected, step.task.checkWith === 'pack' ? (x) => pack.text.normalise(x).folded : (x) => x.normalize('NFKC').toLocaleLowerCase()) && (
             <button type="button" className="linkbtn" data-testid="was-right" onClick={() => void override()}>
               {t('session.wasRight')}
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
-          {hookMoment({ phase: 'feedback', correct: ok, partial: result.check.partial }) && <HookNotes pack={pack} entry={entry} unitId={step.task.unitId} support={helpLangs(profile)} quiet={!!footer} labelExamples />}
+          <details className="fb-more" data-testid="fb-more">
+            <summary data-testid="fb-why">
+              <Icon name={ok ? 'info' : 'quiz'} size={18} />
+              <span>{ok ? t('session.more') : t('session.why')}</span>
+            </summary>
+            <div className="stack">{more}</div>
+          </details>
+          {footer}
         {sheet === 'rescue' && (
           <RescueSheet
             pack={pack}
@@ -753,7 +780,6 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
         )}
         {sheet === 'saved' && <p role="status">{t('rescue.saved')}</p>}
         {sheet === 'done' && <p role="status">{t('leech.done')}</p>}
-          {footer}
         </FeedbackPanel>
       </LessonShell>
     );

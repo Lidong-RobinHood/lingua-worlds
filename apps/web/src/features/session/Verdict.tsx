@@ -15,16 +15,25 @@ export function verdictTitle(t: T, check: Pick<CheckResult, 'correct' | 'partial
   return `✓ ${t('session.correct')}`;
 }
 
-/** "Answer: X" and, when more forms are accepted, "Also right: Y · Z" (each in the answer's language). */
-export function AnswerLines({ expected, lang }: { expected: readonly string[]; lang: string }) {
+/** "Answer: X" and, when more forms are accepted, "Also right: Y · Z" (each in the answer's language). ADR-0082: `big`
+ * shows the right answer alone and large after a miss (its label stays for screen readers); `more: false` leaves the
+ * other accepted forms to the caller (folded under "Why?"). */
+export function AnswerLines({ expected, lang, big, more: withMore = true }: { expected: readonly string[]; lang: string; big?: boolean; more?: boolean }) {
   const { t } = useI18n();
   const [main, ...more] = expected;
   return (
     <>
-      <p lang={lang} data-testid="answer-line">
-        {t('session.answerWas', { a: main ?? '' })}
-      </p>
-      {more.length > 0 && (
+      {big ? (
+        <p className="answer-big" data-testid="answer-line">
+          <span className="sr-only">{t('session.rightAnswer')}: </span>
+          <span lang={lang}>{main ?? ''}</span>
+        </p>
+      ) : (
+        <p lang={lang} data-testid="answer-line">
+          {t('session.answerWas', { a: main ?? '' })}
+        </p>
+      )}
+      {withMore && more.length > 0 && (
         <p className="muted small" lang={lang} data-testid="also-accepted">
           {t('session.alsoAccepted', { a: more.join(' · ') })}
         </p>
@@ -38,7 +47,7 @@ export function TypedLine({ typed, check, expected }: { typed: string; check: Pi
   const { t } = useI18n();
   if (!typed.trim()) return null;
   if (check.correct && check.partial) return <p data-testid="partial">{t('session.partialDetail', { x: typed, y: check.acceptedAs ?? expected })}</p>;
-  if (!check.correct) return <p data-testid="your-answer">{t('session.yourAnswer', { x: typed })}</p>;
+  if (!check.correct) return <p className="muted small" data-testid="your-answer">{t('session.yourAnswer', { x: typed })}</p>;
   return null;
 }
 

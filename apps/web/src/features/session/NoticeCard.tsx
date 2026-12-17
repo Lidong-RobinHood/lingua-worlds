@@ -1,12 +1,14 @@
 // ALGORITHMS §26.1 step 3 (F-14): tap the words that carry the given meaning, then hear the sentence.
 // Not multiple choice: no options are offered, any word can be tapped. ADR-0059: the tap targets are whole words or
 // tokens (spaces, the pack's word splitter or its build-time tokens — never single characters of a longer word), and
-// the instruction names the meaning in plain words in the app language.
+// the instruction names the meaning in plain words in the app language. ADR-0082 (design A): a tap icon and the meaning
+// as a chip stand for the instruction line (its words stay for screen readers).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { noticeHit, noticeSegments, readerSegmentsOf } from '@lw/core';
 import type { ClipPlayer, LanguagePack, NoticeTask, PreToken, TaskCue } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useServices } from '../../state/services';
+import { CardHead } from './CardBits';
 import './tasks.css';
 
 export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone }: { task: NoticeTask; pack: LanguagePack; clips: ClipPlayer; now: () => number; /** plain meaning (pack task cue) — else the task's own meaning */ cue?: TaskCue | undefined; onTapped(hit: boolean, rtMs: number): void; onDone(): void }) {
@@ -57,16 +59,16 @@ export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone }: { 
   const meaning = cue ?? { meaning: task.meaning, meaningLang: task.meaningLang, kind: 'means' as const };
   return (
     <div className="stack" data-testid="notice" data-span={`${task.span[0]},${task.span[1]}`}>
-      <p className="task-label" data-testid="task-title">{t('notice.title')}</p>
-      <p className="task-help" data-testid="notice-prompt">
-        {meaning.kind === 'means' ? t('notice.promptMeans') : t('notice.promptShows')}{' '}
-        <strong lang={meaning.meaningLang}>{meaning.kind === 'means' ? t('session.quoted', { m: meaning.meaning }) : meaning.meaning}</strong>
+      <CardHead icon="tap" label={t('notice.title')} testId="task-title" />
+      <p className="notice-ask" data-testid="notice-prompt">
+        <span className="sr-only">{meaning.kind === 'means' ? t('notice.promptMeans') : t('notice.promptShows')} </span>
+        <strong className="notice-chip" lang={meaning.meaningLang}>{meaning.kind === 'means' ? t('session.quoted', { m: meaning.meaning }) : meaning.meaning}</strong>
       </p>
-      <p className="tl" lang={pack.manifest.bcp47} data-testid="notice-sentence">
+      <p className="tl tl-hero" lang={pack.manifest.bcp47} data-testid="notice-sentence">
         {parts}
       </p>
       {done && (
-        <p aria-live="polite" className={hit ? 'ok' : undefined} data-testid="notice-verdict" data-hit={hit ? 'true' : 'false'}>
+        <p aria-live="polite" className="verdict-line" data-tone={hit ? 'ok' : 'retry'} data-testid="notice-verdict" data-hit={hit ? 'true' : 'false'}>
           {/* learner check 9 Dec 2026: a miss says so plainly, then points at the right words */}
           {hit ? `✓ ${t('session.correct')}` : t('notice.miss')}
         </p>

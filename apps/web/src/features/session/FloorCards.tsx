@@ -1,4 +1,6 @@
 // ALGORITHMS §9 immersion-floor screens: opener (TL voice first), natural-speed moment, culture touch, echo output.
+// ADR-0082 (design A): a short kicker with an icon per screen (the help sentence behind ⓘ), the steps as icons, the big
+// round speaker first.
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { CheckMode, ClipPlayer, LanguagePack, PlanItem } from '@lw/core';
 import { FALLBACK_UI_LANG as FALLBACK_NOTE_LANG } from '../../i18n';
@@ -8,6 +10,8 @@ import { ListenButtons } from '../../ui/components/Kit';
 import type { PackEntry } from '../../state/services';
 import { TapText } from './TapText';
 import { ListenCard } from './ListenCard';
+import { CardHead, StepDots, ToolPill } from './CardBits';
+import { Icon } from '../../ui/components/Icon';
 import './tasks.css';
 
 /** Enter advances: the main button takes the focus without scrolling the card away. */
@@ -21,7 +25,10 @@ function Meaning({ item, support }: { item: Glossed; support: string[] }) {
   if (!lang) return null;
   return (
     <details className="meaning">
-      <summary>{t('floor.meaning')}</summary>
+      <summary>
+        <Icon name="globe" size={18} />
+        <span>{t('floor.meaning')}</span>
+      </summary>
       <p lang={lang}>{item.gloss[lang]}</p>
     </details>
   );
@@ -61,14 +68,20 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
   }
   return (
     <div className="stack">
+      <div className="listen-stage">
       {steps && (
-        <ol className="floor-steps" data-testid="floor-steps">
-          {playable.length > 0 && <li aria-current={shown ? undefined : 'step'}>{t('floor.step.listen')}</li>}
-          <li aria-current={shown || playable.length === 0 ? 'step' : undefined}>{t('floor.step.read')}</li>
-          {steps.say && <li>{t('floor.step.say')}</li>}
-        </ol>
+        <StepDots
+          testId="floor-steps"
+          current={playable.length > 0 && !shown ? 0 : playable.length > 0 ? 1 : 0}
+          steps={[
+            ...(playable.length > 0 ? [{ icon: 'speaker' as const, text: t('floor.step.listen') }] : []),
+            { icon: 'book' as const, text: t('floor.step.read') },
+            ...(steps.say ? [{ icon: 'mic' as const, text: t('floor.step.say') }] : []),
+          ]}
+        />
       )}
-      {playable.length > 0 && <ListenButtons clips={clips} lang={lang} testId="floor-listen" onPlay={playAll} />}
+      {playable.length > 0 && <ListenButtons clips={clips} lang={lang} testId="floor-listen" onPlay={playAll} variant={textFirst ? 'icons' : 'hero'} />}
+      </div>
       {shown ? (
         items.map((x, k) => (
           <div key={k} className="stack">
@@ -83,9 +96,9 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
           </div>
         ))
       ) : (
-        <button type="button" className="linkbtn" onClick={() => setShown(true)}>
-          {t('floor.showText')}
-        </button>
+        <div className="card-tools">
+          <ToolPill icon="book" short={t('floor.showText')} label={t('floor.showText')} onClick={() => setShown(true)} />
+        </div>
       )}
       {shown && after}
     </div>
@@ -137,7 +150,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
   if (item.kind === 'opener')
     return (
       <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>
-        <span className="badge">{t('floor.scene')}</span>
+        <CardHead icon="headphones" label={t('floor.scene')} />
         <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={extra || sayIt ? <>{extra}{sayIt}</> : undefined} />
         {cont}
       </div>
@@ -145,8 +158,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
   if (item.kind === 'natural')
     return (
       <div className="stack" data-testid="floor-natural">
-        <span className="badge">{t('floor.natural')}</span>
-        <p className="task-help">{t('floor.naturalHelp')}</p>
+        <CardHead icon="ear" label={t('floor.natural')} info={<p>{t('floor.naturalHelp')}</p>} />
         <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={sayIt} />
         {cont}
       </div>
@@ -154,8 +166,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
   if (item.kind === 'culture')
     return (
       <div className="stack" data-testid="floor-culture">
-        <span className="badge">{t('floor.culture')}</span>
-        <p className="task-help">{t('floor.cultureHelp')}</p>
+        <CardHead icon="flag" label={t('floor.culture')} info={<p>{t('floor.cultureHelp')}</p>} />
         <Listenable pack={pack} {...e} clips={clips} items={[item.item]} textFirst support={support} />
         {item.item.note && <CultureNote note={item.item.note} gloss={item.item.noteGloss} support={support} />}
         {extra}
@@ -191,15 +202,14 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; p
   };
   return (
     <div className="stack" data-testid="floor-echo" data-text={text}>
-      <span className="badge">{t('floor.echo')}</span>
-      <p className="task-help">{t('floor.echoHelp')}</p>
-      <p className="tl" lang={pack.manifest.bcp47}>
+      <CardHead icon="pen" label={t('floor.echo')} info={<p>{t('floor.echoHelp')}</p>} />
+      <p className="tl tl-hero" lang={pack.manifest.bcp47}>
         {pack.text.typography.display(text)}
       </p>
-      <label htmlFor="echo" {...(prompt ? { lang: prompt.lang, 'data-themed': '1' } : {})}>
+      <label htmlFor="echo" {...(prompt ? { lang: prompt.lang, 'data-themed': '1' } : { className: 'sr-only' })}>
         {prompt ? prompt.text : t('floor.echoPrompt')}
       </label>
-      <input id="echo" ref={echoRef} type="text" lang={pack.manifest.bcp47} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKey} autoFocus />
+      <input id="echo" ref={echoRef} type="text" placeholder={t('floor.echoPrompt')} lang={pack.manifest.bcp47} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKey} autoFocus />
       {state === 'ask' && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={echoRef} value={value} onChange={setValue} label={t('session.accents')} />}
       {state === 'ask' && (
         <button type="button" className="btn btn-primary btn-wide bottom" onClick={check} disabled={!value.trim()}>
@@ -207,8 +217,9 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; p
         </button>
       )}
       {state !== 'ask' && (
-        <p aria-live="polite" className={state === 'ok' ? 'ok' : 'retry'}>
-          <strong>{state === 'ok' ? `✓ ${t('session.correct')}` : t('session.notThisTime')}</strong>
+        <p aria-live="polite" className="verdict-line" data-tone={state === 'ok' ? 'ok' : 'retry'}>
+          <Icon name={state === 'ok' ? 'check' : 'sparkle'} size={22} />
+          <strong>{state === 'ok' ? t('session.correct') : t('session.notThisTime')}</strong>
         </p>
       )}
       {state !== 'ask' && (

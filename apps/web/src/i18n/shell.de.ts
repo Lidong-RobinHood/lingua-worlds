@@ -79,7 +79,6 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'shell.offline': 'Offline',
   'shell.offlineHelp': 'Du bist offline. Lektionen gehen trotzdem – alles liegt auf diesem Gerät.',
   'session.listenSlow': 'Langsam anhören',
-  'session.tapTip': 'Tippe auf ein Wort, um seine Bedeutung zu sehen.',
   'lang.sheetTitle': 'Deine Sprachen',
   'lang.manage': 'Sprachen verwalten',
   'finish.minute': 'Minute',

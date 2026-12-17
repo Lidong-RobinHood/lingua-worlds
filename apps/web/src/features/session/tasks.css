@@ -1,11 +1,6 @@
 /* ADR-0059 task cards: the instruction line, the help ladder and the pattern line. Behaviour-level rules only; the
    card frame and the dock belong to the lesson shell styles. */
-.task-help { margin: var(--s-1) 0 0; }
 .help-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.help-row > .btn { min-height: 44px; flex: 1 1 auto; padding: 0 var(--s-4); }
-.tip { display: grid; gap: var(--s-1); justify-items: start; margin-top: var(--s-2); padding-top: var(--s-2); border-top: 1px solid var(--c-line); }
-.tip-toggle { min-height: 44px; padding: var(--s-2) 0; border: 0; border-radius: 999px; background: transparent; color: var(--c-text-muted); font: inherit; font-size: var(--t-sm); font-weight: var(--fw-bold); cursor: pointer; }
-.tip-toggle[aria-expanded='true'] { color: var(--c-text); }
 .pattern-line { margin: 0; padding: var(--s-2) var(--s-3); border-radius: var(--r-md); background: var(--c-surface-2, var(--c-surface)); font-size: var(--t-sm); animation: lw-tip-in var(--d-base) ease-out backwards; }
 .meaning-line { margin: 0; animation: lw-tip-in var(--d-base) ease-out backwards; }
 @keyframes lw-tip-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -17,12 +12,93 @@
 }
 .unreviewed-note { font-size: var(--t-xs); }
 
-/* ADR-0068: numbered steps on the listening screens; the current step is marked */
-.floor-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: var(--s-2); font-size: var(--t-sm); }
-.floor-steps li { counter-increment: step; display: flex; gap: var(--s-2); align-items: baseline; color: var(--c-text-muted); }
-.floor-steps li::before { content: counter(step); flex: none; display: inline-grid; place-items: center; inline-size: 1.6em; block-size: 1.6em; border-radius: 50%; border: 1.5px solid currentColor; font-weight: 700; font-size: 0.85em; }
-.floor-steps li[aria-current='step'] { color: inherit; font-weight: 600; }
 /* ADR-0072: the answers look locked until the audio has played; after the check the right one is outlined */
 .listen-card[data-locked='1'] .choice, .listen-card[data-locked='1'] .input { opacity: 0.5; }
 .listen-card .choice[data-right='1'] { border-color: var(--c-ok); box-shadow: inset 0 0 0 2px var(--c-ok); }
-.floor-steps li[aria-current='step']::before { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
+
+/* ---------- ADR-0082 (owner 17 Dec 2026) design A "Night train, polished": fewer words, the TL sentence in the middle,
+   icons for the tools, one primary button. Tokens only, so every pack palette, day/night and high contrast follow. ---------- */
+/* the kicker: an icon and a short title; ⓘ on the right opens the help sentences */
+.card-head { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.card-head > .badge { flex: none; }
+.card-head > .infobtn { margin-left: auto; }
+.card-head > .step-dots { margin-left: auto; }
+.card-head > .step-dots + .infobtn { margin-left: 0; }
+.card-kicker { display: inline-flex; align-items: center; gap: var(--s-2); margin: 0; min-width: 0; color: var(--c-text-muted);
+  font: 800 var(--t-xs)/1.25 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.card-kicker > span { overflow: hidden; text-overflow: ellipsis; }
+.card-kicker .icon { flex: none; color: var(--c-primary); }
+/* the card fills the screen, so the answer dock (pieces, Check) sits at the bottom, under the thumb */
+.lesson-body:has(> .ask-card) { display: flex; flex-direction: column; }
+.lesson-body > .ask-card { flex: 1 0 auto; display: flex; flex-direction: column; }
+.ask-card > .answer-dock { margin-top: auto; }
+.listen-stage { display: grid; justify-items: center; gap: var(--s-2); }
+.listen-card > .task-label, .listen-card .listen-result { text-align: center; }
+.listen-card .listen-result .verdict-line, .listen-card .listen-result .said-kicker { justify-content: center; }
+/* the question: the sentence alone, big and centred; round tools under it */
+.ask-card .prompt-card { padding: var(--s-5) var(--s-2) var(--s-3); border-color: transparent; background: var(--c-bg); box-shadow: none; text-align: center; }
+.ask-card .prompt-card .tl, .tl-hero { font-size: var(--t-xl); font-weight: 600; line-height: 1.45; text-align: center; margin: 0; }
+.ask-card .prompt-card .gap { min-width: 3.2em; }
+.ask-card .pattern-line { text-align: left; }
+.card-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-3); }
+.card-tools .tip { display: contents; }
+.tool { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1); min-height: 44px; min-width: 44px; padding: 0 var(--s-3);
+  border: 1.5px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface); color: var(--c-text);
+  font: inherit; font-size: var(--t-sm); font-weight: var(--fw-bold); cursor: pointer;
+  transition: transform var(--d-fast) var(--ease-spring), border-color var(--d-fast) ease; }
+.tool-round { width: 44px; padding: 0; }
+.tool .icon { flex: none; color: var(--c-primary); }
+.tool[aria-expanded='true'], .tool[aria-pressed='true'] { border-color: var(--c-primary); background: var(--c-primary-soft); }
+.tool:active:not(:disabled) { transform: scale(0.94); }
+.tool:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.tool:disabled { opacity: 0.55; cursor: default; }
+.tools-row { justify-content: center; }
+.tools-row > .tool { flex: 0 1 auto; }
+/* the Check row: one big primary Check, a compact "not sure" beside it */
+.check-row .btn-unsure { flex: none; display: inline-flex; align-items: center; gap: var(--s-1); padding: 0 var(--s-3); }
+.check-row .btn-check { flex: 1 1 auto; }
+/* word pieces: rounded chips, centred, on a single answer line */
+.pieces-dock .pieces-line { justify-content: center; background: transparent; border-radius: 0; border-bottom: 2px solid var(--c-line); }
+.pieces-dock .pieces-bank { justify-content: center; }
+.pieces-dock .piece { border-radius: 14px; }
+/* listening and floor steps: small icons in a row, the current one lit */
+.step-dots { display: flex; align-items: center; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+.step-dots li { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--c-line); color: var(--c-text-muted); }
+.step-dots li + li { position: relative; margin-left: var(--s-2); }
+.step-dots li + li::before { content: ''; position: absolute; right: 100%; top: 50%; width: var(--s-2); border-top: 1.5px solid var(--c-line); }
+.step-dots li[data-done='1'] { border-color: var(--c-ok); color: var(--c-ok); }
+.step-dots li[aria-current='step'] { border-color: var(--c-primary); background: var(--c-primary); color: var(--c-on-primary); animation: lw-pop var(--d-slow) var(--ease-spring) both; }
+.info-steps { margin: 0; padding-left: 1.4em; }
+/* the round speakers: one big (a listening card's main control) or two small ones (feedback, new item) */
+.listen-hero { justify-content: center; gap: var(--s-4); margin: var(--s-2) 0; }
+.listen-hero .listen-btn { width: 88px; height: 88px; min-height: 88px; padding: 0; border-radius: 50%; justify-content: center; }
+.listen-hero .listen-btn .icon { width: 36px; height: 36px; }
+.listen-hero .listen-slow, .listen-icons .listen-btn, .listen-icons .listen-slow { width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 50%; justify-content: center; flex: none; }
+.listen-icons { gap: var(--s-2); }
+/* notice: a tap icon and the meaning as a chip stand for the instruction */
+.notice-ask { display: flex; align-items: center; justify-content: center; gap: var(--s-2); margin: var(--s-2) 0 0; color: var(--c-text-muted); }
+.notice-chip { padding: var(--s-1) var(--s-3); border-radius: var(--r-pill); background: var(--c-primary-soft); color: var(--c-text); font-size: var(--t-lg); }
+/* one-line verdicts on the cards (listening, notice, echo) */
+.verdict-line { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-weight: var(--fw-black); font-size: var(--t-lg); }
+.verdict-line[data-tone='ok'] { color: var(--c-ok); }
+.verdict-line[data-tone='retry'] { color: var(--c-retry); }
+.said-kicker { display: flex; margin: 0; color: var(--c-text-muted); }
+/* feedback: a right answer = ✓ + praise + the sentence; a miss = the right answer big; the rest folded */
+.fb-head .rw-praise { color: inherit; font-size: inherit; }
+.answer-big { margin: 0; font: 800 var(--t-xl)/1.25 var(--font-text); color: var(--c-text); overflow-wrap: anywhere; }
+.fb-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.fb-sentence > .tl { flex: 1 1 14em; }
+.fb-more > summary, details.meaning > summary { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; padding: 0 var(--s-3);
+  border: 1.5px solid var(--c-line); border-radius: var(--r-pill); color: var(--c-text); font-size: var(--t-sm); font-weight: var(--fw-bold); cursor: pointer; list-style: none; }
+.fb-more > summary::-webkit-details-marker, details.meaning > summary::-webkit-details-marker { display: none; }
+.fb-more > summary::before, details.meaning > summary::before { content: none; }
+.fb-more > summary .icon, details.meaning > summary .icon { color: var(--c-primary); }
+.fb-more[open] > summary, details.meaning[open] > summary { border-color: var(--c-primary); }
+.fb-more > .stack { margin-top: var(--s-2); animation: lw-tip-in var(--d-base) ease-out backwards; }
+.intro-card .badge { display: inline-flex; align-items: center; gap: var(--s-1); align-self: flex-start; }
+@media (prefers-reduced-motion: reduce) { .step-dots li[aria-current='step'], .fb-more > .stack { animation: none; } }
+@media (max-height: 560px) {
+  .ask-card .prompt-card { padding: var(--s-2); }
+  .card-tools { margin-top: var(--s-1); gap: var(--s-2); }
+  .card-head { min-height: 32px; }
+}

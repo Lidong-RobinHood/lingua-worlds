@@ -1,11 +1,15 @@
 // ADR-0072 (owner 10 Dec 2026): a listening exercise in the lesson — clear numbered steps, the audio first (text hidden),
 // then three options or a short typed answer. After the check: the verdict, what was said and what it means.
+// ADR-0082 (design A): the steps are three small icons, the big round speaker is the main control, the help lines are
+// behind ⓘ.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { checkListen } from '@lw/core';
 import type { ClipPlayer, LanguagePack, ListenTask } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { ListenButtons } from '../../ui/components/Kit';
 import { verdictTitle } from './Verdict';
+import { CardHead, StepDots } from './CardBits';
+import { Icon } from '../../ui/components/Icon';
 import './tasks.css';
 
 export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, reveal, testId = 'listen-card' }: { /** ADR-0072 addendum: the lesson's opening scene ("listen, then answer"): its badge and three steps */ opener?: boolean; /** shown after the check instead of the plain transcript (the opener: tap-for-meaning text, theme note, Say it) */ reveal?: ReactNode; testId?: string; task: ListenTask; pack: LanguagePack; clips: ClipPlayer; now: () => number; onAnswer(r: { correct: boolean; choice?: number; text?: string; rtMs: number; replays: number }): void; onDone(): void }) {
@@ -39,15 +43,23 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
   };
   const step = done !== undefined ? 3 : ready ? 2 : 1;
   const answerStep = task.kind === 'meaning' ? t('listen.step.meaning') : task.format === 'typed' ? t('listen.step.type') : t('listen.step.answer');
+  const steps = opener
+    ? [
+        { icon: 'speaker' as const, text: t('floor.step.listen') },
+        { icon: 'quiz' as const, text: t('floor.step.answer') },
+        { icon: 'book' as const, text: t('floor.step.readAfter') },
+      ]
+    : [
+        { icon: 'speaker' as const, text: t('listen.step.play') },
+        { icon: task.kind !== 'meaning' && task.format === 'typed' ? ('keyboard' as const) : ('quiz' as const), text: answerStep },
+      ];
+  const title = opener ? t('floor.scene') : t('listen.badge');
   return (
     <div className="stack listen-card" data-locked={ready ? undefined : '1'} data-testid={testId} data-kind={task.kind} data-format={task.kind === 'meaning' ? 'meaning' : task.format}>
-      <span className="badge">{opener ? t('floor.scene') : t('listen.badge')}</span>
-      <ol className="floor-steps" data-testid="listen-steps">
-        <li aria-current={step === 1 ? 'step' : undefined}>{opener ? t('floor.step.listen') : t('listen.step.play')}</li>
-        <li aria-current={step === 2 ? 'step' : undefined}>{opener ? t('floor.step.answer') : answerStep}</li>
-        {opener && <li aria-current={step === 3 ? 'step' : undefined}>{t('floor.step.readAfter')}</li>}
-      </ol>
-      {playable && <ListenButtons clips={clips} lang={lang} testId={opener ? 'floor-listen' : 'listen-play'} onPlay={play} />}
+      <CardHead icon="headphones" label={title} info={<ol className="stack info-steps">{steps.map((x, k) => <li key={k}>{x.text}</li>)}</ol>}>
+        <StepDots steps={steps} current={Math.min(step, steps.length) - 1} testId="listen-steps" />
+      </CardHead>
+      {playable && <ListenButtons clips={clips} lang={lang} testId={opener ? 'floor-listen' : 'listen-play'} onPlay={play} variant="hero" />}
       {failed && done === undefined && (
         <div className="stack">
           <p className="muted small" data-testid="listen-no-audio">{t('listen.noAudio')}</p>
@@ -85,19 +97,25 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
             if (typed.trim() && done === undefined) submit();
           }}
         >
-          <label className="small" htmlFor="listen-answer">{t('listen.typedLabel')}</label>
-          <input id="listen-answer" className="input" lang={task.kind === 'question' ? task.qLang : undefined} value={typed} disabled={!ready || done !== undefined} autoComplete="off" onChange={(e) => setTyped(e.target.value)} />
-          <button type="submit" className="btn btn-primary" disabled={!ready || !typed.trim() || done !== undefined}>
+          <label className="sr-only" htmlFor="listen-answer">{t('listen.typedLabel')}</label>
+          <input id="listen-answer" type="text" className="input" placeholder={t('listen.typedLabel')} lang={task.kind === 'question' ? task.qLang : undefined} value={typed} disabled={!ready || done !== undefined} autoComplete="off" onChange={(e) => setTyped(e.target.value)} />
+          <button type="submit" className="btn btn-primary btn-wide" disabled={!ready || !typed.trim() || done !== undefined}>
             {t('floor.check')}
           </button>
         </form>
       )}
-      {!ready && <p className="muted small" data-testid="listen-first">{t('listen.listenFirst')}</p>}
+      {!ready && <p className="sr-only" data-testid="listen-first">{t('listen.listenFirst')}</p>}
       {done !== undefined && (
         <div className="stack listen-result" data-testid="listen-result" data-correct={done ? '1' : '0'} role="status">
-          <p className="task-label">{verdictTitle(t, { correct: done, partial: null })}</p>
+          <p className="verdict-line" data-tone={done ? 'ok' : 'retry'}>
+            <Icon name={done ? 'check' : 'sparkle'} size={22} />
+            <span>{done ? t('session.correct') : verdictTitle(t, { correct: false, partial: null })}</span>
+          </p>
           {task.kind === 'question' && task.format === 'typed' && !done && <p data-testid="listen-accepted">{t('session.answerWas', { a: task.accept[0] ?? '' })}</p>}
-          <p className="muted small">{t('listen.whatWasSaid')}</p>
+          <p className="said-kicker">
+            <Icon name="ear" size={16} />
+            <span className="sr-only">{t('listen.whatWasSaid')}</span>
+          </p>
           {reveal ?? (
             <>
               <p className="tl" lang={pack.manifest.bcp47} data-testid="listen-transcript">{pack.text.typography.display(task.text)}</p>

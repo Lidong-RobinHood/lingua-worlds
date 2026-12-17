@@ -79,7 +79,6 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'shell.offline': '离线',
   'shell.offlineHelp': '当前离线。课程照常可用——所有内容都在这台设备上。',
   'session.listenSlow': '慢速播放',
-  'session.tapTip': '点一下单词，可以看它的意思。',
   'lang.sheetTitle': '你的语言',
   'lang.manage': '管理语言',
   'finish.minute': '分钟',

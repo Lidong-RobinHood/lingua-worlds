@@ -11,6 +11,7 @@ import { languageName, useI18n } from '../../state/i18n';
 import { useServices, type PackEntry } from '../../state/services';
 import { ListenButtons } from '../../ui/components/Kit';
 import { TapText } from './TapText';
+import { Icon } from '../../ui/components/Icon';
 
 export function IntroCard({ entry, info, cue, picked, notes = [], support, collapsed, onExpand, children }: { entry: PackEntry; info: UnitIntro | undefined; /** ADR-0078 variety notes */ notes?: readonly { note: VarietyNote; variety: PackVariety }[]; /** ADR-0059 plain meaning + pattern (pack task cue) */ cue?: TaskCue | undefined; /** a shown sentence of the unit, for items without an example of their own */ picked: ContentContextRow | undefined; support: readonly string[]; collapsed: boolean; onExpand(): void; children?: ReactNode }) {
   const s = useServices();
@@ -39,8 +40,10 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
   // the device voice says the example when there is one, else the word itself (with its reading, when the pack gives one)
   const say = (rate: number) => void s.tts?.speak(example ?? info?.headline ?? '', { lang: tl, rate, ...(!example && info?.reading ? { reading: info.reading } : {}) });
   return (
-    <div className="card stack">
-      <span className="badge">{t('session.new')}</span>
+    <div className="card stack intro-card">
+      <span className="badge">
+        <Icon name="sparkle" size={16} /> {t('session.new')}
+      </span>
       {/* learner check round 6 (N4): a grammar name shows in the app language; without a short title there it is
           marked like the Library marks it ("in English only"), never silently in another language */}
       <p className={info?.headlineLang ? 'intro-title' : 'tl'} lang={info?.headlineLang ?? tl} data-testid="intro-headline">
@@ -52,7 +55,7 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
           {t('session.onlyIn', { lang: languageName(info.headlineOnlyIn, uiLang) })}
         </p>
       )}
-      {clip ? <ListenButtons clips={s.clips} lang={lang} clipHash={clip} testId="intro-listen" /> : voice && info ? <ListenButtons clips={s.clips} lang={lang} testId="intro-listen" onPlay={say} /> : null}
+      {clip ? <ListenButtons clips={s.clips} lang={lang} clipHash={clip} testId="intro-listen" variant="icons" /> : voice && info ? <ListenButtons clips={s.clips} lang={lang} testId="intro-listen" onPlay={say} variant="icons" /> : null}
       {collapsed ? (
         <button type="button" className="linkbtn" onClick={onExpand}>
           {t('intro.familiar')}
@@ -75,7 +78,10 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
           )}
           {example && (
             <div className="intro-example" data-testid="intro-example">
-              <p className="muted small">{t('intro.example')}</p>
+              <p className="card-kicker small">
+                <Icon name="chat" size={16} />
+                <span>{t('intro.example')}</span>
+              </p>
               <TapText entry={entry} text={example} {...(!own && picked ? { id: picked.id, gloss: picked.gloss ?? {}, ...(clip ? { audio: { clipHash: clip } } : {}) } : {})} />
               {translation && (
                 <p className="muted" {...(translationLang ? { lang: translationLang } : {})} data-testid="intro-example-tr">

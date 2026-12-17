@@ -20,14 +20,18 @@
 /* buttons and cards lift under the pointer and spring back after the press */
 @media (hover: hover) {
   .btn:not(:disabled):hover, .pill:not(:disabled):hover, .choice:hover, .piece:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(--e-2); }
-  .linkbtn:hover, .tip-toggle:not(:disabled):hover { transform: translateX(2px); }
+  .linkbtn:hover { transform: translateX(2px); }
 }
-.linkbtn, .tip-toggle { transition: transform var(--d-fast) var(--ease-spring), color var(--d-fast) ease; }
+.linkbtn { transition: transform var(--d-fast) var(--ease-spring), color var(--d-fast) ease; }
 .btn-primary:not(:disabled):active { transform: translateY(2px) scale(0.98); }
 
-/* each lesson card arrives with a short slide from the side (the next step), the feedback title springs in */
-.lesson-body { animation: lw-card-in var(--d-base) var(--ease-world) backwards; }
-@keyframes lw-card-in { from { transform: translateX(28px); } to { transform: none; } }
+/* each lesson card arrives with a short slide from the side (the next step), the feedback title springs in.
+   ADR-0082 (design A): the card pops a little as it lands (with its sting) and the target-language sentence rises in
+   just after it. Reduced motion: a short cross-fade instead (UI_SPEC §8). */
+.lesson-body { animation: lw-card-in var(--d-slow) var(--ease-spring) backwards; }
+@keyframes lw-card-in { 0% { transform: translateX(32px) scale(0.96); } 60% { transform: translateX(-2px) scale(1.01); } 100% { transform: none; } }
+.lesson-body .ask-card .prompt-card .tl, .lesson-body .tl-hero { animation: lw-tl-in var(--d-slow) var(--ease-spring) backwards; animation-delay: var(--d-fast); }
+@keyframes lw-tl-in { from { transform: translateY(10px) scale(0.97); } }
 .fb-head > :not(.fb-ico) { animation: lw-title-in var(--d-base) var(--ease-spring) backwards; animation-delay: var(--d-instant); }
 @keyframes lw-title-in { from { transform: translateY(8px) scale(0.96); } }
 
@@ -48,13 +52,15 @@
 
 /* the progress bar glows when it grows; the current listening step pops when it is reached */
 .pbar-fill { transition: width var(--d-slow) var(--ease-spring), filter var(--d-slow) ease; }
-.floor-steps li[aria-current='step']::before { animation: lw-pop var(--d-slow) var(--ease-spring) both; }
-.floor-steps li { transition: color var(--d-base) ease; }
+.step-dots li { transition: color var(--d-base) ease, border-color var(--d-base) ease; }
 
 @media (prefers-reduced-motion: reduce) {
-  .seg-word, .seg-word[aria-pressed='true'], .seg-tap[aria-pressed='true'], .lesson-body, .fb-head > :not(.fb-ico), .floor-steps li[aria-current='step']::before { animation: none; }
+  .seg-word, .seg-word[aria-pressed='true'], .seg-tap[aria-pressed='true'], .lesson-body .ask-card .prompt-card .tl, .lesson-body .tl-hero, .fb-head > :not(.fb-ico), .step-dots li[aria-current='step'] { animation: none; }
+  .lesson-body { animation: lw-fade 160ms ease-out backwards; }
   .fb-panel[data-tone='ok'] .fb-ico::before, .fb-panel[data-tone='ok'] .fb-ico::after { display: none; }
-  .seg-word:hover, .seg-tap:hover, .seg-word:focus-visible, .seg-tap:focus-visible, .seg-word:active, .seg-tap:active, .btn:hover, .pill:hover, .choice:hover, .piece:hover, .linkbtn:hover, .tip-toggle:hover { transform: none; }
+  .seg-word:hover, .seg-tap:hover, .seg-word:focus-visible, .seg-tap:focus-visible, .seg-word:active, .seg-tap:active, .btn:hover, .pill:hover, .choice:hover, .piece:hover, .linkbtn:hover { transform: none; }
 }
 :root[data-motion='reduced'] .fb-panel[data-tone='ok'] .fb-ico::before, :root[data-motion='reduced'] .fb-panel[data-tone='ok'] .fb-ico::after { display: none; }
-:root[data-motion='reduced'] :is(.seg-word, .seg-tap, .btn, .pill, .choice, .piece, .linkbtn, .tip-toggle):is(:hover, :active, :focus-visible) { transform: none; }
+:root[data-motion='reduced'] :is(.seg-word, .seg-tap, .btn, .pill, .choice, .piece, .linkbtn):is(:hover, :active, :focus-visible) { transform: none; }
+/* reduced motion set in the app (data-motion) zeroes every duration; the card still cross-fades (UI_SPEC §8) */
+:root[data-motion='reduced'] .lesson-body { animation: lw-fade 160ms ease-out backwards !important; animation-duration: 160ms !important; }

@@ -1,12 +1,14 @@
-// UI_SPEC §3.3 recall card (ADR-0059): a title that says what to do, one plain instruction line, the TL sentence (pack
-// typography) with its meaning, then the answer. "Fill the gap" is a help ladder: blank first (typed from memory) →
+// UI_SPEC §3.3 recall card (ADR-0059; ADR-0082 design A): a short kicker with an icon (the instruction sentence behind
+// ⓘ), the TL sentence big in the middle with round tool buttons under it (meaning, pattern, memory hook), then the
+// answer. "Fill the gap" is a help ladder: blank first (typed from memory) →
 // "Show the pattern" (counts as a hint, ALGORITHMS §3.3) → "Choose from pieces" (ADR-0047 easier step) — "I don't
 // know" stays available where the card offers it. Confidence stays (§3.1): "Check" = sure, "Check — I'm not sure".
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { LanguagePack, RecallTask, SessionStep, TaskCue } from '@lw/core';
 import { languageName, useI18n } from '../../state/i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
 import { PiecesAnswer } from './PiecesAnswer';
+import { CardHead, CheckRow, ToolPill } from './CardBits';
 import './tasks.css';
 
 const MARK = '⁣'; // invisible separator: survives typography, split afterwards
@@ -54,7 +56,7 @@ export function PatternLine({ pack, cue }: { pack: LanguagePack; cue: TaskCue & 
  * switches to the keyboard (and "Choose from pieces" back).
  * `cue` (ADR-0059): with a pattern, "Show the pattern" reveals it and reports a hint (`onHint`).
  */
-export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro }: { pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro, tag }: { /** ADR-0082: a small chip in the card head ("Guess first") */ tag?: ReactNode; pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
   const testIdent = testId ?? (onDontKnow ? 'pretest' : 'recall');
   const { t, lang: uiLang } = useI18n();
   const [value, setValue] = useState('');
@@ -133,98 +135,98 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
     }
     setPatternOpen((o) => !o);
   };
-  const help =
-    (pieces && !usePieces) || onDontKnow ? (
-      <div className="help-row" data-testid="help-row">
-        {pieces && !usePieces && (
-          <button type="button" className="btn" data-testid="use-pieces" onClick={() => setUsePieces(true)} disabled={disabled}>
-            {t('pieces.usePieces')}
-          </button>
-        )}
-        {onDontKnow && (
-          <button type="button" className="btn" data-testid="dont-know" onClick={onDontKnow} disabled={disabled}>
-            {t('pretest.dontKnow')}
-          </button>
-        )}
+  const toolsRow =
+    pieces || onDontKnow ? (
+      <div className="help-row tools-row" data-testid="help-row">
+        {pieces &&
+          (usePieces ? (
+            <ToolPill icon="keyboard" short={t('pieces.typeShort')} label={t('pieces.typeInstead')} testId="type-instead" onClick={() => { setUsePieces(false); setTimeout(() => ref.current?.focus(), 0); }} />
+          ) : (
+            <ToolPill icon="pieces" short={t('pieces.piecesShort')} label={t('pieces.usePieces')} testId="use-pieces" onClick={() => setUsePieces(true)} disabled={disabled} />
+          ))}
+        {onDontKnow && <ToolPill icon="quiz" short={t('pretest.dontKnowShort')} label={t('pretest.dontKnow')} testId="dont-know" onClick={onDontKnow} disabled={disabled} />}
       </div>
     ) : null;
+  const title = cloze ? t('session.fill') : t('session.meaning');
+  // ADR-0082: the instruction sentence, the guess-first line and the pieces caption live behind ⓘ
+  const info = (
+    <div className="stack">
+      {intro && <p data-testid="task-intro">{intro}</p>}
+      {pieces && usePieces ? (
+        <>
+          <p data-testid="task-help">{t('pieces.hint')}</p>
+          <p className="muted" data-testid="pieces-easier">{t('pieces.easier')}</p>
+        </>
+      ) : (
+        <p data-testid="task-help">{cloze ? t('session.fillHelp') : t('session.meaningHelp', { lang: languageName(task.cueLang, uiLang) })}</p>
+      )}
+    </div>
+  );
+  const meaningOpen = task.checkWith === 'pack' && !!task.cue && meaningShown;
+  const hookShown = !!hook && (!hook.hidden || hintShown);
   return (
-    <div className="stack" ref={cardRef} data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
+    <div className="stack ask-card" ref={cardRef} data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
       {/* the question block: with a short viewport or the keyboard open the prompt stays pinned under the top bar, and
           only as far as this block reaches — so it can never slide over the answer dock below it */}
       <div className="stack ask-top">
-      {intro && <p className="muted small" data-testid="task-intro">{intro}</p>}
-      <p className="task-label" data-testid="task-title">{cloze ? t('session.fill') : t('session.meaning')}</p>
-      <p className="muted task-help" data-testid="task-help">{cloze ? t('session.fillHelp') : t('session.meaningHelp', { lang: languageName(task.cueLang, uiLang) })}</p>
+      <CardHead icon={cloze ? 'pen' : 'globe'} label={title} testId="task-title" info={info}>
+        {tag}
+      </CardHead>
       <div className="card prompt-card">
         <Sentence pack={pack} task={task} />
-        {task.checkWith === 'pack' && task.cue &&
-          (meaningShown ? (
-            <p className="muted meaning-line" lang={task.cueLang} data-testid="task-meaning">
-              {task.cue}
-            </p>
-          ) : (
-            <button
-              type="button"
-              className="tip-toggle"
-              data-testid="show-meaning"
-              disabled={disabled}
-              onClick={() => {
-                setMeaningShown(true);
-                onHint?.(); // ALGORITHMS §3.3: a looked-up meaning caps the rating at Hard
-                ref.current?.focus({ preventScroll: true });
-              }}
-            >
-              {t('session.showMeaning')}
-            </button>
-          ))}
-        {pattern && (
-          <div className="tip" data-testid="pattern-tip">
-            {/* owner (7 Dec 2026): the pattern is a tip — hidden until tapped, and it can be closed again */}
-            <button type="button" className="tip-toggle" data-testid="show-pattern" aria-expanded={patternOpen} aria-controls="pattern-tip-body" onClick={togglePattern} disabled={disabled}>
-              <span aria-hidden="true">💡</span> {patternOpen ? t('session.hidePattern') : t('session.showPattern')}
-            </button>
-            {patternOpen && (
-              <div id="pattern-tip-body" ref={tipRef}>
-                <PatternLine pack={pack} cue={pattern} />
-              </div>
+        {meaningOpen && (
+          <p className="muted meaning-line" lang={task.cueLang} data-testid="task-meaning">
+            {task.cue}
+          </p>
+        )}
+        {pattern && patternOpen && (
+          <div id="pattern-tip-body" ref={tipRef}>
+            <PatternLine pack={pack} cue={pattern} />
+          </div>
+        )}
+        {hookShown && (
+          <p className="muted small" data-testid="hook">
+            {t('hook.label')}: {hook!.text}
+          </p>
+        )}
+        {((task.checkWith === 'pack' && task.cue && !meaningShown) || pattern || (hook?.hidden && !hintShown)) && (
+          <div className="card-tools">
+            {task.checkWith === 'pack' && task.cue && !meaningShown && (
+              <ToolPill
+                icon="globe"
+                label={t('session.showMeaning')}
+                testId="show-meaning"
+                disabled={disabled}
+                onClick={() => {
+                  setMeaningShown(true);
+                  onHint?.(); // ALGORITHMS §3.3: a looked-up meaning caps the rating at Hard
+                  ref.current?.focus({ preventScroll: true });
+                }}
+              />
+            )}
+            {pattern && (
+              // owner (7 Dec 2026): the pattern is a tip — hidden until tapped, and it can be closed again
+              <span className="tip" data-testid="pattern-tip">
+                <ToolPill icon="bulb" label={patternOpen ? t('session.hidePattern') : t('session.showPattern')} testId="show-pattern" expanded={patternOpen} controls="pattern-tip-body" onClick={togglePattern} disabled={disabled} />
+              </span>
+            )}
+            {hook?.hidden && !hintShown && (
+              <ToolPill
+                icon="sparkle"
+                label={t('hook.hint')}
+                onClick={() => {
+                  setHintShown(true);
+                  onHint?.();
+                  ref.current?.focus(); // the answer field keeps the focus
+                }}
+              />
             )}
           </div>
         )}
       </div>
-      {hook && (!hook.hidden || hintShown) && (
-        <p className="muted small" data-testid="hook">
-          {t('hook.label')}: {hook.text}
-        </p>
-      )}
-      {hook?.hidden && !hintShown && (
-        <button
-          type="button"
-          className="linkbtn"
-          onClick={() => {
-            setHintShown(true);
-            onHint?.();
-            ref.current?.focus(); // the answer field keeps the focus
-          }}
-        >
-          {t('hook.hint')}
-        </button>
-      )}
       </div>
       {pieces && usePieces ? (
-        <>
-          <PiecesAnswer pack={pack} pieces={pieces} lang={answerLang} display={task.checkWith === 'pack'} disabled={disabled} explicit={explicit} resetKey={`${task.contextId}|${task.facet}`} onSubmit={(a, c) => onSubmit(a, c, 'pieces')}
-            lead={<p className="muted small" data-testid="pieces-easier">{t('pieces.easier')}</p>}
-            footer={
-              <>
-                <button type="button" className="linkbtn" data-testid="type-instead" onClick={() => { setUsePieces(false); setTimeout(() => ref.current?.focus(), 0); }}>
-                  {t('pieces.typeInstead')}
-                </button>
-                {help}
-              </>
-            }
-          />
-        </>
+        <PiecesAnswer pack={pack} pieces={pieces} lang={answerLang} display={task.checkWith === 'pack'} disabled={disabled} explicit={explicit} resetKey={`${task.contextId}|${task.facet}`} onSubmit={(a, c) => onSubmit(a, c, 'pieces')} footer={toolsRow} />
       ) : (
       <div className="answer-dock stack">
       <label className="sr-only" htmlFor="answer">
@@ -246,15 +248,8 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
         disabled={disabled}
       />
       {task.checkWith === 'pack' && !disabled && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={ref} value={value} onChange={setValue} label={t('session.accents')} />}
-      <div className="row check-row" onKeyDown={onChoiceKey}>
-        <button ref={sureRef} type="button" className="btn btn-primary btn-study" onClick={() => submit('sure')} disabled={disabled || !value.trim()}>
-          {t('session.checkSure')}
-        </button>
-        <button type="button" className="btn btn-study" onClick={() => submit('unsure')} disabled={disabled || !value.trim()}>
-          {t('session.checkUnsure')}
-        </button>
-      </div>
-      {help}
+      <CheckRow onCheck={submit} disabled={disabled || !value.trim()} onKeyDown={onChoiceKey} sureRef={sureRef} />
+      {toolsRow}
       </div>
       )}
       {explicit ? <p className="muted small keys-tip" data-testid="explicit-tip">{t('session.explicitTip')}</p> : !(pieces && usePieces) && <p className="muted small keys-tip" data-keys="1">{t('session.keys')}</p>}

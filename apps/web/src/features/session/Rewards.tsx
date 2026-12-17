@@ -21,12 +21,25 @@ export interface AnswerReward {
   combo?: number;
 }
 
-export function RewardLine({ reward }: { reward: AnswerReward }) {
+/** ADR-0082 (design A): the praise word as the right-answer panel's headline (the ✓ stamp beside it). */
+export function PraiseWord({ reward, fallback }: { reward: AnswerReward; fallback: string }) {
   const { t } = useI18n();
-  if (reward.praise === undefined && !reward.again && !reward.combo) return null;
+  if (reward.praise === undefined && !reward.again) return <span>{fallback}</span>;
+  return (
+    <span className="rw-praise" data-testid="praise">
+      {reward.again ? t('reward.gotItNow') : t(PRAISE[reward.praise ?? 0] ?? PRAISE[0])}
+    </span>
+  );
+}
+
+/** The praise line in the panel body (`praise: false` when the praise word is the headline) and the combo pill. */
+export function RewardLine({ reward, praise = true }: { reward: AnswerReward; praise?: boolean }) {
+  const { t } = useI18n();
+  const word = praise && (reward.praise !== undefined || reward.again);
+  if (!word && !reward.combo) return null;
   return (
     <p className="rw-line" data-testid="reward">
-      {(reward.praise !== undefined || reward.again) && (
+      {word && (
         <span className="rw-praise" data-testid="praise">
           {reward.again ? t('reward.gotItNow') : t(PRAISE[reward.praise ?? 0] ?? PRAISE[0])}
         </span>

@@ -87,7 +87,7 @@ const SLOW_RATE = 0.75;
 
 /** Listen + slow replay, always the first control of a card (same place on every lesson screen). Renders nothing when
  * this device has no clip. `onPlay` replaces the default single-clip playback (e.g. a scene of several lines). */
-export function ListenButtons({ clips, lang, clipHash, onPlay, testId = 'listen' }: { clips: ClipPlayer; lang: string; clipHash?: string | undefined; onPlay?: (rate: number) => void | Promise<unknown>; testId?: string }) {
+export function ListenButtons({ clips, lang, clipHash, onPlay, testId = 'listen', variant = 'wide' }: { clips: ClipPlayer; lang: string; clipHash?: string | undefined; onPlay?: (rate: number) => void | Promise<unknown>; testId?: string; /** ADR-0082 (design A): `hero` = one big round speaker (a listening card's main control), `icons` = two small round buttons (feedback, intro); the words stay their names */ variant?: 'wide' | 'hero' | 'icons' }) {
   const { t } = useI18n();
   // owner 10 Dec 2026: the buttons say what they do and show that the audio is playing (then "Listen again")
   const [state, setState] = useState<'idle' | 'playing' | 'played'>('idle');
@@ -102,13 +102,15 @@ export function ListenButtons({ clips, lang, clipHash, onPlay, testId = 'listen'
       if (alive.current) setState('played');
     }
   };
+  const label = state === 'playing' ? t('session.playing') : state === 'played' ? t('session.listenAgain') : t('session.listen');
+  const round = variant !== 'wide';
   return (
-    <div className="listen-row" data-state={state}>
-      <button type="button" className={`btn listen-btn${state === 'idle' ? ' btn-primary' : ''}`} data-testid={testId} onClick={() => void play(1)}>
-        <Icon name="speaker" /> <span>{state === 'playing' ? t('session.playing') : state === 'played' ? t('session.listenAgain') : t('session.listen')}</span>
+    <div className={`listen-row${round ? ` listen-${variant}` : ''}`} data-state={state}>
+      <button type="button" className={`btn listen-btn${state === 'idle' || variant === 'hero' ? ' btn-primary' : ''}`} data-testid={testId} title={round ? label : undefined} onClick={() => void play(1)}>
+        <Icon name="speaker" size={variant === 'hero' ? 36 : 24} /> <span className={round ? 'sr-only' : undefined}>{label}</span>
       </button>
       <button type="button" className="btn listen-slow" data-testid={`${testId}-slow`} title={t('session.listenSlow')} onClick={() => void play(SLOW_RATE)}>
-        <Icon name="slow" /> <span>{t('session.slower')}</span>
+        <Icon name="slow" /> <span className={round ? 'sr-only' : undefined}>{t('session.slower')}</span>
       </button>
       <span className="sr-only" aria-live="polite">{state === 'playing' ? t('session.playing') : ''}</span>
     </div>

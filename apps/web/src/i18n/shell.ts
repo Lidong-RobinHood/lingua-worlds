@@ -79,7 +79,6 @@ export const shellEn = {
   'shell.offline': 'Offline',
   'shell.offlineHelp': 'You are offline. Lessons still work — everything is on this device.',
   'session.listenSlow': 'Listen slowly',
-  'session.tapTip': 'Tap a word to see what it means.',
   'lang.sheetTitle': 'Your languages',
   'lang.manage': 'Manage languages',
   'finish.minute': 'minute',

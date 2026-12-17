@@ -47,8 +47,9 @@ export function LessonShell({ i, n, label, closeLabel, onClose, children, overla
   );
 }
 
-/** Slide-up feedback (correct / not quite) with the right answer and one big Continue button. */
-export function FeedbackPanel({ tone, title, children, action }: { tone: 'ok' | 'retry'; title: string; children: ReactNode; action: ReactNode }) {
+/** Slide-up feedback (correct / not quite) with the right answer and one big Continue button. `title` names the panel;
+ * `headline` (ADR-0082) is what it shows big instead, e.g. the praise word on a right answer. */
+export function FeedbackPanel({ tone, title, headline, children, action }: { tone: 'ok' | 'retry'; title: string; headline?: ReactNode; children: ReactNode; action: ReactNode }) {
   return (
     <>
       <div className="lesson-spacer" aria-hidden="true" />
@@ -57,7 +58,7 @@ export function FeedbackPanel({ tone, title, children, action }: { tone: 'ok' | 
           <span className="fb-ico" aria-hidden="true">
             <Icon name={tone === 'ok' ? 'check' : 'sparkle'} size={28} />
           </span>
-          <strong className={tone === 'ok' ? 'ok' : 'retry'}>{title}</strong>
+          <strong className={tone === 'ok' ? 'ok' : 'retry'}>{headline ?? title}</strong>
         </p>
         {/* the content scrolls inside the panel; the main button stays pinned under it (always on screen) */}
         <div className="fb-body stack" tabIndex={0} data-testid="feedback-body">
