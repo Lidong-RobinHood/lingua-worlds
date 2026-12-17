@@ -1,8 +1,9 @@
-/* ADR-0083 the rail (design A "Night train, polished"): the trip as a winding line with stops, the train token that
-   hops on, and the surprise chest. Colours are the app's tokens only (every pack, day and night, high contrast).
-   Motion only without reduced motion. Own work (DESIGN_PROVENANCE.md). */
+/* ADR-0083 the rail (design A "Night train, polished"): the trip as a winding line with stops, the night train that
+   drives on (addendum, owner 17 Dec 2026), and the surprise chest. Colours are the app's tokens and the pack's scene
+   colours only (every pack, day and night, high contrast). Motion only without reduced motion and outside focus mode;
+   transforms, offset-path and opacity only (no layout). Own work (DESIGN_PROVENANCE.md). */
 .rail { position: relative; height: clamp(210px, 34dvh, 330px); max-width: 100%; margin: 0 auto; }
-.rail-box { position: absolute; inset: 0; }
+.rail-box { position: absolute; inset: 0; container-type: size; }
 .rail svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .rail-line, .rail-done { fill: none; stroke-linecap: round; stroke-width: 12; }
 .rail-line { stroke: var(--c-line); }
@@ -15,12 +16,27 @@
 .rail-stop[data-kind='opens'] circle { stroke-dasharray: 4 5; }
 .rail-stop[data-kind='unwritten'] circle { stroke-dasharray: 2 5; opacity: 0.6; }
 .rail-check { fill: none; stroke: var(--c-on-primary); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-.rail-name { position: absolute; transform: translateY(-50%); max-width: 9.5em; font: 700 var(--t-sm)/1.15 var(--font-text); color: var(--c-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rail-name[data-side='left'] { text-align: right; }
-.rail-name[data-kind='next'] { color: var(--c-text); font-size: var(--t-md); }
+/* a stop's name: placed by railLabels clear of the train, the stops and the line; its size follows the drawing
+   (--lab = LABEL_EM viewBox units), within readable bounds */
+.rail-name { position: absolute; transform: translateY(-50%); font: 700 clamp(12px, var(--lab, 15px), 16px)/1.15 var(--font-text); color: var(--c-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-name[data-anchor='end'] { text-align: right; }
+.rail-name[data-anchor='middle'] { transform: translate(-50%, -50%); text-align: center; }
+.rail-name[data-kind='next'] { color: var(--c-text); font-size: clamp(13px, calc(var(--lab, 15px) * 16 / 15), 17px); }
+.rail-under { fill: none; stroke: var(--c-primary); stroke-width: 3; }
 .rail-name:is([data-kind='opens'], [data-kind='unwritten']) { font-weight: 500; }
-.rail-token { position: absolute; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; margin: -19px 0 0 -19px; }
-.rail-token i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--c-accent); color: var(--c-on-accent); border: 3px solid var(--c-bg); box-shadow: 0 2px 0 color-mix(in srgb, var(--c-accent) 60%, #000); font-style: normal; }
+/* the night train: the pack's stripe colour for the body, the night glass colour for the lit windows and the lamp */
+.rail-train { --tr-body: var(--sc-train-stripe, var(--c-primary)); --tr-lit: var(--sn-glass, var(--c-accent)); }
+.train-art .tr-body { fill: var(--tr-body); stroke: var(--c-text); stroke-width: 1.4; stroke-linejoin: round; }
+.train-art .tr-roof { fill: color-mix(in srgb, var(--tr-body) 62%, #000); }
+.train-art .tr-lit, .train-art .tr-lit rect { fill: var(--tr-lit); }
+.train-art .tr-funnel { fill: color-mix(in srgb, var(--tr-body) 45%, #000); stroke: var(--c-text); stroke-width: 0.8; }
+.train-art .tr-lamp { fill: var(--tr-lit); }
+.train-art .tr-glow-in { stop-color: var(--tr-lit); stop-opacity: 0.75; }
+.train-art .tr-glow-out { stop-color: var(--tr-lit); stop-opacity: 0; }
+.rail-steam circle { fill: var(--c-text-muted); opacity: 0; }
+.rail-arrive { fill: none; stroke: var(--c-primary); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+/* reduced motion or focus mode: no drive, the train simply fades in at its new place */
+.rail[data-hop] .rail-train { animation: rail-appear 0.5s ease-out var(--hop-delay, 0.6s) both; }
 .rail-chest { position: absolute; z-index: 2; display: grid; place-items: center; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
 .rail-chest:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
 .chest-body { fill: var(--c-primary); stroke: var(--c-text); stroke-width: 2; }
@@ -33,14 +49,28 @@
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion='reduced']) .rail-chest .chest-art { animation: rail-wiggle 2.6s ease-in-out 0.8s infinite; }
   :root:not([data-motion='reduced']) .rail-stop[data-kind='next'] circle { animation: rail-glow 1.8s ease-in-out infinite alternate; }
-  :root:not([data-motion='reduced']) .rail[data-hop] .rail-token { animation: rail-hop 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) var(--hop-delay, 0.6s) both; }
-  :root:not([data-motion='reduced']) .rail[data-hop] .rail-token i { animation: rail-lift 0.9s ease-in-out var(--hop-delay, 0.6s) both; }
-  :root:not([data-motion='reduced']) .rail[data-hop] .rail-new { stroke-dasharray: 1; animation: rail-draw 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) var(--hop-delay, 0.6s) both; }
+  @supports (offset-path: path('M0 0')) {
+    /* the drive: along the drawn line (the same curves), facing along it, ease-in-out; the line fills behind the train */
+    :root:not([data-motion='reduced']):not([data-focus='on']) .rail[data-hop] .rail-train { transform: none; offset-path: var(--drive); offset-rotate: auto; animation: rail-drive var(--drive-s, 2s) cubic-bezier(0.37, 0, 0.63, 1) var(--hop-delay, 0.6s) both; }
+    :root:not([data-motion='reduced']):not([data-focus='on']) .rail[data-hop] .rail-new { stroke-dasharray: 1; animation: rail-draw var(--drive-s, 2s) cubic-bezier(0.37, 0, 0.63, 1) var(--hop-delay, 0.6s) both; }
+    /* on arrival: a puff of steam from the funnel, and the next stop's ring pulses once */
+    :root:not([data-motion='reduced']):not([data-focus='on']) .rail[data-hop] .rail-steam circle { transform-box: fill-box; transform-origin: center; animation: rail-puff 1.3s ease-out calc(var(--hop-delay, 0.6s) + var(--drive-s, 2s) - 0.15s) both; }
+    :root:not([data-motion='reduced']):not([data-focus='on']) .rail[data-hop] .rail-steam circle:nth-child(2) { --puff-x: -5px; animation-delay: calc(var(--hop-delay, 0.6s) + var(--drive-s, 2s) + 0.05s); }
+    :root:not([data-motion='reduced']):not([data-focus='on']) .rail[data-hop] .rail-steam circle:nth-child(3) { --puff-x: 4px; animation-delay: calc(var(--hop-delay, 0.6s) + var(--drive-s, 2s) + 0.25s); }
+    :root:not([data-motion='reduced']):not([data-focus='on']) .rail[data-hop] .rail-arrive { animation: rail-arrive 0.9s ease-out calc(var(--hop-delay, 0.6s) + var(--drive-s, 2s)) both; }
+  }
+  /* standing: the windows glow a little now and then */
+  :root:not([data-motion='reduced']):not([data-focus='on']) .rail:not([data-hop]) .train-art > .tr-lit { animation: rail-flicker 7s ease-in-out 2s infinite; }
+  :root:not([data-motion='reduced']):not([data-focus='on']) .rail:not([data-hop]) .train-art .tr-beam { animation: rail-beam 3.6s ease-in-out infinite alternate; }
   :root:not([data-motion='reduced']) .chest-art.open .chest-sparks { animation: chest-sparks 0.9s ease-out both; }
   :root:not([data-motion='reduced']) .chest-lid { transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); }
 }
-@keyframes rail-hop { from { left: var(--fx); top: var(--fy); } }
-@keyframes rail-lift { 0%, 100% { transform: none; } 45% { transform: translateY(-18px) scale(1.12); } 75% { transform: translateY(2px) scale(0.96, 1.04); } }
+@keyframes rail-drive { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes rail-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rail-puff { 0% { opacity: 0; transform: translate(0, 0) scale(0.4); } 25% { opacity: 0.6; } 100% { opacity: 0; transform: translate(var(--puff-x, 0px), -22px) scale(1.5); } }
+@keyframes rail-arrive { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes rail-flicker { 0%, 88%, 100% { opacity: 1; } 92% { opacity: 0.72; } 95% { opacity: 1; } 97% { opacity: 0.85; } }
+@keyframes rail-beam { from { opacity: 0.75; } to { opacity: 1; } }
 @keyframes rail-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes rail-glow { from { stroke-width: 4; } to { stroke-width: 7; } }
 @keyframes rail-wiggle { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(-8deg); } 88% { transform: rotate(7deg); } 92% { transform: rotate(-4deg); } }

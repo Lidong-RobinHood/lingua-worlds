@@ -1,6 +1,6 @@
 // ADR-0048 / ADR-0080 reward sounds: synthesised notes only, failures ignored, never over the target-language voice.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SFX_NOTES, WebSfx, cardSting } from '../src';
+import { SFX_NOTES, WebSfx, cardSting, trainNotes } from '../src';
 
 function fakeCtx() {
   const started: number[] = [];
@@ -41,8 +41,8 @@ describe('WebSfx', () => {
       for (let k = 1; k < fs.length; k++) expect(fs[k]!).toBeGreaterThan(fs[k - 1]!);
     }
   });
-  it('ADR-0083: the hop and the chest rise too, are short and soft, and play only when sounds are on', () => {
-    for (const cue of ['hop', 'chest'] as const) {
+  it('ADR-0083: the chest rises too, are short and soft, and play only when sounds are on', () => {
+    for (const cue of ['chest'] as const) {
       const fs = SFX_NOTES[cue].map((n) => n.f);
       for (let k = 1; k < fs.length; k++) expect(fs[k]!).toBeGreaterThan(fs[k - 1]!);
       expect(Math.max(...SFX_NOTES[cue].map((n) => n.at + n.len))).toBeLessThan(0.8);
@@ -222,5 +222,80 @@ describe('card sting (ADR-0082)', () => {
     expect(f.started).toEqual([]);
     s.play('correct');
     expect(f.started).toEqual(SFX_NOTES.correct.map((n) => n.f));
+  });
+});
+
+// ADR-0083 addendum (owner 17 Dec 2026, "train drives the rail"): a soft clack-clack for the drive, fading out, then a
+// gentle arrival chime; deterministic, silent when off, skipped (never late) over the voice and in focus mode, and
+// stopped at once by cancel() (the learner left the screen).
+describe('train drive (ADR-0083 addendum)', () => {
+  function stopCtx() {
+    const started: number[] = [];
+    const stopped: number[] = [];
+    let live = 0;
+    const ctx = {
+      currentTime: 5,
+      state: 'running',
+      destination: {},
+      createOscillator: () => ({ type: '', frequency: { setValueAtTime: (v: number) => started.push(v) }, connect: () => undefined, start: () => void live++, stop: (t: number) => void stopped.push(t) }),
+      createGain: () => ({ gain: { setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined, exponentialRampToValueAtTime: () => undefined }, connect: () => undefined }),
+    };
+    return { ctx, started, stopped, live: () => live };
+  }
+  it('is the same for the same drive, soft and low, lasts the drive and ends with a gentle rising two-note chime', () => {
+    for (const sec of [1.5, 2, 2.5]) {
+      const a = trainNotes(sec);
+      expect(a).toEqual(trainNotes(sec));
+      const clacks = a.slice(0, -2);
+      const chime = a.slice(-2);
+      expect(clacks.length).toBeGreaterThanOrEqual(6);
+      for (const n of a) expect(n.gain).toBeLessThanOrEqual(0.07);
+      for (const n of clacks) expect(n.at).toBeLessThan(sec);
+      for (const n of clacks) expect(n.len).toBeLessThanOrEqual(0.06);
+      expect(Math.min(...clacks.filter((n) => n.f < 500).map((n) => n.f))).toBeGreaterThanOrEqual(100);
+      expect(chime[0]!.at).toBeGreaterThanOrEqual(sec);
+      expect(chime[1]!.f).toBeGreaterThan(chime[0]!.f);
+      expect(Math.max(...a.map((n) => n.at + n.len))).toBeLessThan(sec + 0.7);
+    }
+  });
+  it('fades out over the drive, and the clacks come closest together mid-way (it speeds up, then slows down)', () => {
+    const low = trainNotes(2).filter((n) => n.f === 140);
+    expect(low[low.length - 1]!.gain).toBeLessThan(low[0]!.gain);
+    const gaps = low.slice(1).map((n, k) => n.at - low[k]!.at);
+    const mid = Math.min(...gaps);
+    expect(gaps[0]!).toBeGreaterThan(mid);
+    expect(gaps[gaps.length - 1]!).toBeGreaterThan(mid);
+  });
+  it('plays when sounds are on; silent while off, without an audio context', () => {
+    const f = stopCtx();
+    new WebSfx(true, () => f.ctx, undefined, undefined, () => false).drive(2);
+    expect(f.started).toEqual(trainNotes(2).map((n) => n.f));
+    let made = 0;
+    new WebSfx(false, () => (made++, stopCtx().ctx)).drive(2);
+    expect(made).toBe(0);
+  });
+  it('skipped, never delayed, while the voice plays or in focus mode', () => {
+    vi.useFakeTimers();
+    const f = stopCtx();
+    new WebSfx(true, () => f.ctx, { busy: () => true }, undefined, () => false).drive(2);
+    new WebSfx(true, () => f.ctx, { busy: () => false }, undefined, () => true).drive(2);
+    vi.advanceTimersByTime(5000);
+    expect(f.started).toEqual([]);
+    expect(vi.getTimerCount()).toBe(0);
+    vi.useRealTimers();
+  });
+  it('cancel() stops the drive at once (leaving the screen); a new drive replaces the old one', () => {
+    const f = stopCtx();
+    const s = new WebSfx(true, () => f.ctx, undefined, undefined, () => false);
+    s.drive(2);
+    const n = trainNotes(2).length;
+    expect(f.stopped.filter((t) => t === 5)).toHaveLength(0);
+    s.cancel();
+    expect(f.stopped.filter((t) => t === 5)).toHaveLength(n);
+    s.cancel();
+    expect(f.stopped.filter((t) => t === 5)).toHaveLength(n);
+    s.drive(1.5);
+    s.drive(1.5);
+    expect(f.stopped.filter((t) => t === 5)).toHaveLength(n + trainNotes(1.5).length);
   });
 });

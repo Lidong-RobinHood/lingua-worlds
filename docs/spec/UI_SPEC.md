@@ -104,15 +104,22 @@ When answers were built from word pieces the moment says so ("n built from piece
 first screen is **one ticket, one rail, one button**: top bar (language switcher, the week's seven dots once a weekly goal
 is chosen, offline badge, Settings); the ticket — "Next stop" and the city in large header type, "n of N" and the place in
 the target language, the daily ring on the stub, the time and place·sound chips and the ride line; under it the **rail**
-(departure, the main line's stops — visited with a check, next ringed, open plain, later dashed — the train token and,
+(departure, the main line's stops — visited with a check, next ringed, open plain, later dashed — the small night train
+(ADR-0083 addendum: own SVG, lit windows, facing along the line; its windows glow softly now and then, not under
+reduced motion; the stop it stands on keeps a visible ring over it; stop names sit on the outer side of the bend and
+never touch the train, a stop, a visit dot, the chest or the line — `railLabels` moves a name further out, to the inner
+side, below or above only when needed, inside a 320 px screen) and,
 when one waits, the **surprise chest**); then one gold **"▶ Board"** (or "Continue the ride" / the bookshop). The next
 stop is the story chapter's place (start/visit step) else today's place; the token stands (visit − 1) / need of the way
 to it and never moves back (`railView`). No window strip, kicker, from/to rows or ring caption. The milestone card, chapter
 card, kiosk, weekly-goal card, guide and culture strip follow below; the first-day tour's tips 1 and 4 sit right under the start button. **Journal pages fold**: stamp, city and date; a tap
 opens the line, facts and voice note. **Stamp moment (design A):** a big stamp, the title, three big counted-up numbers
 (recalled · new · most in a row), badges (ring with "n / goal min", kept for good, personal best), the rail where the
-token **hops** from before this visit to now with the `hop` sound (Sound effects and `rewardSoundAllowed` apply; reduced
-motion: no hop, the new state at once), then **"More"** (journal line, voice note, minutes, pieces, real-life card,
+night train **drives along the drawn line** from before this visit to now (ADR-0083 addendum: 1.5–2.5 s, ease-in/out,
+turning with the line, the line filling behind it; on arrival a puff of steam and one pulse of the next stop's ring)
+with a soft synthesised clack-clack and an arrival chime (`Sfx.drive`; only when it really moves, with Sound effects and
+`rewardSoundAllowed`, never over the voice or in focus mode, stopped when the screen is left; reduced motion or focus
+mode: no drive, the train fades in at its new place, silently), then **"More"** (journal line, voice note, minutes, pieces, real-life card,
 next teaser, end scene stays visible). Dock: a small close button and one gold **"Next stop ▶"**, which starts the next
 lesson exactly as Board does. **Surprise chest:** earned once a day when the ring fills and once a week when the weekly
 goal is reached; tap to open (lid, sparkles, `chest` sound) → a sheet with one find (a place postcard or a metaphor
@@ -341,7 +348,7 @@ The pack colour themes of ADR-0014/ADR-0048 (`ja-sakura`, `fr-cafe`, `es-azulejo
 - Mascot rig slots: `#body #head #eyes #mouth #brows #cheeks #prop-left #prop-right #accessory #fx #speech-anchor`; 6 expressions (neutral, happy, wow, oops-kind, thinking, sleepy); CSS classes `idle react-correct react-retry celebrate`; sizes 56 / 120 / 240 px; ≤ 10 KB; `aria-hidden`.
 - Since ADR-0056 the mascot stands alone only on the welcome, empty states and About (no mascot lines; the ADR-0048 mascot copy was removed on 9 Dec 2026).
 - Collectibles carry a micro-lesson on the back (phrase/proverb in TL + support gloss).
-- **Surprise chest finds** (ADR-0083): a postcard of a pack place (its existing scene) or a tile of the pack's progress metaphor; the chest and the rail token are own SVG (DESIGN_PROVENANCE). Cosmetic only, kept per profile in the core settings (`chest`), shown in the Me album.
+- **Surprise chest finds** (ADR-0083): a postcard of a pack place (its existing scene) or a tile of the pack's progress metaphor; the chest and the rail's night train are own SVG (DESIGN_PROVENANCE). Cosmetic only, kept per profile in the core settings (`chest`), shown in the Me album.
 - Originality guard-rails (W7 §0.1): geometric primitives, no franchise resemblance, reverse-image check, `DESIGN_PROVENANCE.md` entry; AI imagery only for mood boards, then hand-redrawn SVG.
 
 ### 4.2a Design system (ADR-0048 addendum 2; `ui/tokens/system.css`, `ui/components/{Screen,Sheet,Kit,LangSwitch}.tsx`)

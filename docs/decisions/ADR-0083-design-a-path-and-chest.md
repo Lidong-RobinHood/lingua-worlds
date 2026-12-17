@@ -66,3 +66,29 @@ has to stay honest (no invented progress) and guilt-free (nothing missed, nothin
   same rule and the same idempotent `ring:<day>` / `week:<key>` ids. A chest opens once, even on a double tap.
 - **Live region.** Only the Journal's ticket is a polite live region. The rail and the chest are outside it.
 
+## Addendum: the train drives the rail (owner, 17 Dec 2026)
+The owner chose "Train drives the rail" for a night-train animation. It replaces the one-step token hop.
+- **The token is a small night train** (own SVG, `TrainArt.tsx`): an engine with a headlight glow and one carriage
+  with warm lit windows, seen from above. It uses the pack's train stripe colour and night glass colour. It stands
+  on the line facing along it, on the Journal and on the stamp moment alike. The rail's accessible label is unchanged.
+- **The drive.** On the stamp moment, when the train really moves (after > before; never backwards, `railHop`), it
+  drives along the drawn line after the stamp has landed. It uses a CSS `offset-path` along the same cubic curves,
+  turns with the line and eases in and out. The drive takes 1.5–2.5 s, a little longer for a longer way
+  (`driveSeconds`). It passes the visit dots, and the line fills behind it. On arrival a small puff of steam rises from
+  the funnel and the next stop's ring pulses once. Transforms and opacity only.
+- **Sound.** `Sfx.drive(seconds)` replaces the `hop` cue. It plays a soft, synthesised clack-clack at the rail joints
+  that follows the drive's speed and fades out, then a gentle two-note arrival chime (no whistle, lower volume than
+  the chime). It plays only when the train really moves, with Sound effects on, `rewardSoundAllowed` and full motion.
+  Like the card sting, it is skipped (never delayed) while the target-language voice plays and in focus mode.
+  Leaving the screen stops it (`cancel()`).
+- **Reduced motion and focus mode.** There is no drive. The train fades in at its new place, without steam, pulse or
+  sound. A browser without `offset-path` shows the same fade.
+- **Stop names and the stop under the train (owner, 17 Dec 2026).** A stop's name never touches the train where it
+  stands before or after the drive. It also never touches a stop ring, a visit dot, the chest or the line
+  (`railLabels`). The name sits on the outer side of the bend, as in the first design, a little further out when the
+  train is close. It moves to the inner side, below or above only when the outer side is not clear, and it stays
+  inside a 320 px screen. The label font follows the drawing's scale (within 12–17 px), so the placement holds on the
+  Journal and on the smaller stamp-moment rail. The stop the train stands on keeps a visible ring drawn over the train.
+- **Idle.** On the Journal the train's windows flicker softly now and then, and the headlight glow breathes. None of
+  this happens under reduced motion or in focus mode.
+

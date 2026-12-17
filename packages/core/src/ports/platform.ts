@@ -92,8 +92,8 @@ export interface Recorder {
 
 /** UI_SPEC §8, ADR-0048, ADR-0080: short reward sounds. On by default since ADR-0080 (a setting turns them off); never
  * on a miss, never in car mode, audio-only contexts or audio episodes. `combo` = the "N in a row" moment. */
-/** ADR-0083: `hop` = the train token moves on along the rail; `chest` = a surprise chest opens. */
-export type SfxCue = 'correct' | 'combo' | 'notQuite' | 'complete' | 'tap' | 'hop' | 'chest';
+/** ADR-0083: `chest` = a surprise chest opens (the train's drive along the rail is `drive()`, ADR-0083 addendum). */
+export type SfxCue = 'correct' | 'combo' | 'notQuite' | 'complete' | 'tap' | 'chest';
 export interface Sfx {
   /** Plays the cue if sounds are on and the platform can; never throws, never blocks the caller. A cue asked for
    * while the target-language voice is playing waits until the voice has finished (ADR-0080), so it never overlaps it. */
@@ -105,6 +105,11 @@ export interface Sfx {
    * progress. Never over the target-language voice (skipped while it plays, never delayed), never in focus mode; it
    * also drops a cue still waiting, like cancel(). The caller decides where it is allowed (screen lessons, sound on). */
   card(step: number, total: number): void;
+  /** ADR-0083 addendum (owner 17 Dec 2026): the night train drives along the rail for `seconds` — a soft rhythmic
+   * clack-clack that follows the drive's speed and fades out, then a gentle arrival chime. Like the card sting it is
+   * skipped (never delayed) while the target-language voice plays and in focus mode; cancel() stops it at once (the
+   * learner left the screen). The caller decides where it is allowed (it really moves, reward sounds, full motion). */
+  drive(seconds: number): void;
   setEnabled(on: boolean): void;
 }
 
