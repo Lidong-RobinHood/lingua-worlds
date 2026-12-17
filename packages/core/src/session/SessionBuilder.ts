@@ -49,11 +49,19 @@ export type PlanItem =
   | { kind: 'opener'; id: string; scenes: FloorScene[]; textFirst: boolean; seconds: number; /** ADR-0072 addendum: listen, then answer this question about the scene (text hidden until answered) */ question?: ListenTask }
   | { kind: 'review'; id: string; step: SessionStep; production: boolean; seconds: number }
   | { kind: 'new'; id: string; step: SessionStep; production: boolean; seconds: number }
-  | { kind: 'natural'; id: string; items: FloorNatural[]; textFirst: boolean; seconds: number; tokens: number }
+  | { kind: 'natural'; id: string; items: FloorNatural[]; textFirst: boolean; seconds: number; tokens: number; /** ADR-0084: the sound-off delivery of this moment (§9.1 text minimum), chosen with the plan for "Can't listen now" */ textAlt?: NaturalText }
   | { kind: 'culture'; id: string; item: FloorCulture; seconds: number }
   | { kind: 'echo'; id: string; line: { id: string; text: string }; seconds: number; /** §9.7 playful framing of the theme (support languages). */ prompt?: Record<string, string> }
-  /** ADR-0072: one listening exercise per lesson (added by SeedRunner after the plan is built; outside the floor). */
-  | { kind: 'listen'; id: string; listen: ListenTask; seconds: number };
+  /** ADR-0072: one listening exercise per lesson (added by SeedRunner after the plan is built; outside the floor).
+   * ADR-0084: `read` = the reading version after "Can't listen now" (the sentence shown, no audio; same grading). */
+  | { kind: 'listen'; id: string; listen: ListenTask; seconds: number; read?: boolean };
+
+/** ADR-0084: a natural-speed moment delivered as text (TL text without glosses ≥ the §9.1 token minimum). */
+export interface NaturalText {
+  items: FloorNatural[];
+  tokens: number;
+  seconds: number;
+}
 
 export interface SessionPlan {
   minutes: number;
@@ -183,7 +191,13 @@ function naturalMoment(floor: FloorContent, minutes: number, soundOff: boolean, 
     const got = take(audioPool, (n) => n.audio!.durMs / 1000, minSec);
     if (got) {
       const seconds = Math.round(got.reduce((s, n) => s + n.audio!.durMs / 1000, 0));
-      return { kind: 'natural', id: 'natural', items: got, textFirst: false, seconds, tokens: got.reduce((s, n) => s + countTokens(n.text), 0) };
+      const tokens = got.reduce((s, n) => s + countTokens(n.text), 0);
+      // ADR-0084: the text delivery for "Can't listen now" — the same lines when they reach the text minimum, else the
+      // pick a sound-off plan makes from the same order (no extra random draw, so the plan itself is unchanged)
+      const alt = tokens >= minTok ? got : take(ordered, (n) => countTokens(n.text), minTok);
+      const altTokens = alt?.reduce((s, n) => s + countTokens(n.text), 0) ?? 0;
+      const textAlt = alt ? { textAlt: { items: alt, tokens: altTokens, seconds: Math.round(altTokens * TEXT_SEC_PER_TOKEN) } } : {};
+      return { kind: 'natural', id: 'natural', items: got, textFirst: false, seconds, tokens, ...textAlt };
     }
   }
   const got = take(ordered, (n) => countTokens(n.text), minTok);

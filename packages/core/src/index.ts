@@ -56,6 +56,7 @@ export * from './session/SeedSession';
 export * from './session/Accepted';
 export * from './session/Pieces';
 export * from './session/SayIt';
+export * from './session/CantListen';
 export * from './session/SeedRunner';
 export * from './session/PlacementService';
 export * from './profile/newProfile';

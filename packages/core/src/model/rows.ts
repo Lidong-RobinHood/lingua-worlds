@@ -95,6 +95,10 @@ export interface FloorReport {
   voiceFirst: 'audio' | 'text-fallback';
   naturalSource: 'tts' | 'human' | 'pd-recording' | 'text';
   output: 'verified' | 'prompted';
+  /** ADR-0084: the learner tapped "Can't listen now" on this plan item; the rest of the lesson ran sound-off. */
+  soundOffAt?: string;
+  /** ADR-0084: the learner tapped "Can't speak now" on this plan item; no speaking step after it. */
+  speakingOffAt?: string;
 }
 
 export interface SessionRow {
