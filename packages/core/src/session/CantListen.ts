@@ -128,6 +128,7 @@ export function quietSfx(real: Sfx): Sfx {
   return {
     play: () => undefined,
     card: () => undefined,
+    drive: () => undefined,
     cancel: () => real.cancel(),
     setEnabled: () => undefined,
   };
