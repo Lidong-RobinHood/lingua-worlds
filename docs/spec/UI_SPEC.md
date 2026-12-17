@@ -100,6 +100,24 @@ When answers were built from word pieces the moment says so ("n built from piece
 
 **Look of every screen.** **Tab screens** (Trip, Practice, Library, Me) open with the language switcher, the title in large condensed header type and one quiet line — no scene art or mascot. **Shapes:** flat cards, chips and buttons with thin lines; the main action is one solid slab. **Type:** uppercase condensed type only for tickets, headers and labels; all learning text in normal sentence case. **Colours:** the pack's day (light) and night (dark) palettes, painted before the first paint (§4.1); a neutral paper-and-ink train palette on the welcome and for a pack without journey colours; "not quite" is amber in every pack; high contrast as everywhere.
 
+**Design A (ADR-0083, owner decision 17 Dec 2026) — supersedes the layout of items 1–9 above where they differ.** The
+first screen is **one ticket, one rail, one button**: top bar (language switcher, the week's seven dots once a weekly goal
+is chosen, offline badge, Settings); the ticket — "Next stop" and the city in large header type, "n of N" and the place in
+the target language, the daily ring on the stub, the time and place·sound chips and the ride line; under it the **rail**
+(departure, the main line's stops — visited with a check, next ringed, open plain, later dashed — the train token and,
+when one waits, the **surprise chest**); then one gold **"▶ Board"** (or "Continue the ride" / the bookshop). The next
+stop is the story chapter's place (start/visit step) else today's place; the token stands (visit − 1) / need of the way
+to it and never moves back (`railView`). No window strip, kicker, from/to rows or ring caption. The milestone card, chapter
+card, kiosk, weekly-goal card, guide and culture strip follow below; the first-day tour's tips 1 and 4 sit right under the start button. **Journal pages fold**: stamp, city and date; a tap
+opens the line, facts and voice note. **Stamp moment (design A):** a big stamp, the title, three big counted-up numbers
+(recalled · new · most in a row), badges (ring with "n / goal min", kept for good, personal best), the rail where the
+token **hops** from before this visit to now with the `hop` sound (Sound effects and `rewardSoundAllowed` apply; reduced
+motion: no hop, the new state at once), then **"More"** (journal line, voice note, minutes, pieces, real-life card,
+next teaser, end scene stays visible). Dock: a small close button and one gold **"Next stop ▶"**, which starts the next
+lesson exactly as Board does. **Surprise chest:** earned once a day when the ring fills and once a week when the weekly
+goal is reached; tap to open (lid, sparkles, `chest` sound) → a sheet with one find (a place postcard or a metaphor
+tile, deterministic from the injected Rng, unowned first) and "Keep it". Cosmetic only; never expires; nothing "missed".
+
 ### 3.2-old Today (ADR-0048) — removed at the flip (historical)
 The Today screen below was the home until 7 Dec 2026. It is no longer in the app; its remembered settings (time, place, sound, daily goal), "More for you" and the plateau notice live on the Journal (§3.2). Kept for reference only.
 
@@ -221,6 +239,7 @@ Captured words/phrases with source; actions: add (creates `mined`/`captured` uni
 - **Passport** (ADR-0056 phase 4): every place visited in the current language with its stamp, "First visit … · last visit …" and "Visits: n", and the note that a stamp means "I was there" and mastery is counted above it; nothing for a pack without journey data.
 - **Milestones** (ADR-0081): one badge per reached milestone of the language ("25 known", "10 met"), from the same honest counters as above, placed above the passport; a badge stays once reached, also when a count later dips. Before the first one: "Your first milestone comes when you have met 10 words and grammar points."
 - **Progress metaphor** (pack): stamp book / carnet / mosaic / … with collectibles (cumulative).
+- **Design A (ADR-0083):** the practice trail is one big number of days practised with seven bars for the last week (the sentences stay for screen readers); the passport is a page of stamps with "×n" for repeat visits (dates and visits in words for screen readers); the milestone explanation sits behind the info button; **Your finds** — the surprise chest's album (postcards and tiles, "×n" for doubles) — sits above the metaphor; empty: "Fill your daily ring and a surprise chest appears on the rail.".
 - **Culture can-dos** ladder (Notice → Name → Explain → Compare → Mediate) and "future me" card.
 - **Error profile**: top tags this month with trend; interference meter per source language ("French influence on Spanish: 4 per 100 productions").
 - Plateau message (if active): "Time for a new challenge?" with the chosen actions.
@@ -256,6 +275,7 @@ A tab screen: the title ("Your trip") and one line naming the pack's rail line (
 4. **Station bookshop**: one row into the Library of the current language (the Journal keeps the kiosk, §3.2 item 5a).
 5. **Along the line**: the course in order — up to 8 units a step, five steps a chapter ("3 / 5 mastered"); chapters fold, the one with the next step is open. Step states are honest and come from the mastery fold (ALGORITHMS §8): new, learning, mastered, needs refresh, always in words; the next step is marked "Next". A step opens a sheet with its units (state per unit), a note that practice is a mixed session, ▶ Practise, and "Test me out of this" (the jump-ahead challenge, §3.4b). Never a single-topic lesson.
 A pack without journey data shows items 3–5 only. Trial packs have no trip (ADR-0029). No counts of what is "due", no red, no streaks.
+Design A (ADR-0083): the Trip keeps this map and list; its "Today's trip" and the Journal's next stop and rail follow the same rule (the story chapter's place, else today's place).
 
 ### 3.19 Practice hub (`#/practice`, ADR-0048)
 Shelves of large tiles: **Look again** (Your mistakes and Practise by level per study language, ADR-0064), **Listen** (audio episode per study language, story), **Read** (Read & listen, Word inbox, calendar), **Speak & write** (Write & talk, only when a pack has writing tasks or scenarios), **Play** (quest board, grammar quiz and exam practice per language). Empty shelves are hidden.
@@ -319,6 +339,7 @@ The pack colour themes of ADR-0014/ADR-0048 (`ja-sakura`, `fr-cafe`, `es-azulejo
 - Mascot rig slots: `#body #head #eyes #mouth #brows #cheeks #prop-left #prop-right #accessory #fx #speech-anchor`; 6 expressions (neutral, happy, wow, oops-kind, thinking, sleepy); CSS classes `idle react-correct react-retry celebrate`; sizes 56 / 120 / 240 px; ≤ 10 KB; `aria-hidden`.
 - Since ADR-0056 the mascot stands alone only on the welcome, empty states and About (no mascot lines; the ADR-0048 mascot copy was removed on 9 Dec 2026).
 - Collectibles carry a micro-lesson on the back (phrase/proverb in TL + support gloss).
+- **Surprise chest finds** (ADR-0083): a postcard of a pack place (its existing scene) or a tile of the pack's progress metaphor; the chest and the rail token are own SVG (DESIGN_PROVENANCE). Cosmetic only, kept per profile in the core settings (`chest`), shown in the Me album.
 - Originality guard-rails (W7 §0.1): geometric primitives, no franchise resemblance, reverse-image check, `DESIGN_PROVENANCE.md` entry; AI imagery only for mood boards, then hand-redrawn SVG.
 
 ### 4.2a Design system (ADR-0048 addendum 2; `ui/tokens/system.css`, `ui/components/{Screen,Sheet,Kit,LangSwitch}.tsx`)

@@ -61,3 +61,16 @@
 
 ## 2026-12-09 — story red thread (ADR-0062, owner decision)
 - **New screenshots** in `docs/screenshots/journey/` (the chapter card with tip 1 of the first-day tour, the chapter's opening letter on the place screen, the Trip chapter, the stamp moment that closes chapter 1 with the clue, and the Journal afterwards; ES light and dark, ja / fr Journal and place letter light and dark; Pixel 7 viewport): Playwright screenshots of this app's own screens (`apps/web/e2e/story.spec.ts`, `SHOTS=1`), captured by a test written by an AI assistant; this app's own assets and texts only (the guide portraits are the existing ADR-0056 portraits; no new art). Files: `es-story-journal-tour-light.png`, `es-story-journal-tour-dark.png`, `es-story-place-letter-light.png`, `es-story-place-letter-dark.png`, `es-story-trip-light.png`, `es-story-trip-dark.png`, `es-story-stamp-end-light.png`, `es-story-stamp-end-dark.png`, `es-story-journal-after.png`, `fr-story-journal-tour-light.png`, `fr-story-journal-tour-dark.png`, `fr-story-place-letter-light.png`, `fr-story-place-letter-dark.png`, `ja-story-journal-tour-light.png`, `ja-story-journal-tour-dark.png`, `ja-story-place-letter-light.png`, `ja-story-place-letter-dark.png`.
+
+## 2026-12-17 — design A "Night train, polished" (ADR-0083, owner decision)
+- **Rail and token** (`apps/web/src/ui/components/journey/Rail.tsx`, `railGeom.ts`, `rail.css`): own work by Claude Code
+  for the owner, 2026-12-17 — an S-curved line of circles drawn by code from numbers (cubic curves between stops in a
+  fixed zigzag), stop rings, a check mark, small visit dots and a round token with the app's existing train icon. No map
+  data, no third-party art, no image files; it copies no other app's path or lesson map. Licence CC BY 4.0.
+- **Surprise chest** (`apps/web/src/ui/components/journey/ChestArt.tsx`): own SVG by Claude Code for the owner,
+  2026-12-17 — a box, a rounded lid, bands, a lock and three spark dots from rectangles, one path and circles, coloured with the app's
+  tokens. Generic shape; no game's or app's chest artwork was used or traced. Licence CC BY 4.0.
+- **Chest finds** reuse existing art only: the place scenes of the isometric kit (2026-12-07 entry above) and the
+  packs' progress-metaphor tiles. No new pictures.
+- **Mock-up** the owner chose from (`design-A-reference.html`, kept outside the repository): hand-written HTML/CSS by an
+  AI assistant for this project; not shipped.
