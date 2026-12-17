@@ -51,3 +51,18 @@ has to stay honest (no invented progress) and guilt-free (nothing missed, nothin
 - Removed UI strings: the ticket's from/to/place/with/ride labels, "Arrived", the train kicker, "Board for …" plain
   label and "Minutes today"; new strings for the rail, "Next stop", "More", the chest and the album (en, de, zh).
 - e2e specs follow the new layout (details opened before reading what moved behind "More").
+
+## Clarifications (review, 17 Dec 2026)
+- **No dead end after the stamp.** The stamp moment's main action uses the Journal's rule. If a screen lesson at the
+  next stop would have nothing to do (0 planned steps), the gold "Next stop" is replaced by the Journal's calm
+  alternative, the station bookshop. Audio contexts always go on to the commute player.
+- **Hop.** The hop sound plays only when the token really moves (after > before), with reward sounds allowed and full
+  motion. On screen the token never moves backwards: `railHop` keeps it where it stood if a later view (for example a
+  level estimate that dropped) would place it behind.
+- **Rail window.** The drawn window (`railSpan`) always contains the token's positions before and after the hop and the
+  ringed next stop. It grows past four stops only when the next stop lies far behind the token. A property test
+  checks this.
+- **Chest earning** runs right after a lesson or an episode is stored, and still when the Journal opens. Both use the
+  same rule and the same idempotent `ring:<day>` / `week:<key>` ids. A chest opens once, even on a double tap.
+- **Live region.** Only the Journal's ticket is a polite live region. The rail and the chest are outside it.
+

@@ -35,6 +35,7 @@ import { nextReady } from './restLine';
 import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
 import { chestCatalog, useChest } from '../rewards/Chest';
+import { chestSignalsOf } from '../rewards/chestSync';
 import { useWeeklyGoal } from '../rewards/useRewards';
 import { useTRewards } from '../rewards/useTRewards';
 
@@ -136,7 +137,7 @@ function JournalHome() {
   const dayKey = s.clock.localDayKey(s.clock.now());
   // ADR-0083 surprise chest: the full daily ring (once a day) and the reached weekly goal (once a week)
   const catalog = useMemo(() => chestCatalog(entry, journey), [entry, journey]);
-  const chest = useChest(lang, catalog, goal && week ? { ...(goal.goal > 0 && goal.done >= goal.goal ? { ringFullDay: dayKey } : {}), ...(week.chosen !== undefined && week.view.reached ? { weekReached: week.view.weekKey } : {}) } : undefined);
+  const chest = useChest(lang, catalog, chestSignalsOf(goal, week, dayKey));
 
   if (!profile || !lang || !entry) return null;
   const manifest = entry.pack.manifest;
@@ -210,6 +211,8 @@ function JournalHome() {
   };
   const minutesNow = audio ? episode : prefs.minutes;
   const soundLabel = t(`home.sound.${prefs.sound ?? 'on'}`);
+  /** the start's visible hint for the audio contexts; also part of the start's accessible name */
+  const audioHint = t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint');
 
   const stops = rail && journey ? railStops(rail, journey) : [];
   const stop = rail ? stopOf(rail) : undefined;
@@ -235,9 +238,11 @@ function JournalHome() {
       <div className="j-journal j-home">
         <UpdateBanner />
         <WhatsNew />
-        <section className="j-board" data-testid="plan-card" aria-live="polite">
-          {/* design A (ADR-0083): the ticket names the next stop big, its place on the line, and carries the daily ring */}
-          <section className="j-ticket j-ticket-a" aria-label={tj('journey.ticket')} data-testid="ticket">
+        <section className="j-board" data-testid="plan-card">
+          {/* design A (ADR-0083): the ticket names the next stop big, its place on the line, and carries the daily ring.
+              Only the ticket is a live region (its ride line says what changed): the rail and the chest stay out, so a
+              screen reader does not read the whole trip on every load. */}
+          <section className="j-ticket j-ticket-a" aria-label={tj('journey.ticket')} data-testid="ticket" aria-live="polite">
             <div className="j-ticket-main">
               <div className="info-row info-row-end">
                 {place ? (
@@ -315,12 +320,12 @@ function JournalHome() {
               <small>{tj('journey.rest.sub')}</small>
             </button>
           ) : (
-            <button type="button" className="j-cta j-go" data-testid={resume ? 'resume' : 'start'} {...(!resume && place ? { 'aria-label': tj('journey.board', { city: place.city.text }) } : {})} onClick={board}>
+            <button type="button" className="j-cta j-go" data-testid={resume ? 'resume' : 'start'} {...(!resume && place ? { 'aria-label': `${tj('journey.board', { city: place.city.text })}${audio ? ` · ${audioHint}` : ''}` } : {})} onClick={board}>
               <span className="j-go-label">
                 <Icon name="play" size={22} />
                 {resume ? tj('journey.resume') : tj('journey.boardGo')}
               </span>
-              {audio && <small>{t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint')}</small>}
+              {audio && <small>{audioHint}</small>}
             </button>
           )}
           {resume && (

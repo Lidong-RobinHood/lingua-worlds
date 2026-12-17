@@ -3,7 +3,7 @@
 // the current pack's world — a postcard of one of its places, or a piece of its progress metaphor (UI_SPEC §4.4).
 // Cosmetic only: one core setting, picked with the injected Rng (core ChestService); nothing here touches review
 // events, cards, ratings or mastery. Nothing expires and nothing is "missed" (golden rule 11). The album is in Me.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChestService, chestAlbum, waitingChest } from '@lw/core';
 import type { ChestEarn, ChestSignals, ChestState, PackJourney } from '@lw/core';
 import { useProfile } from '../../state/profile';
@@ -45,12 +45,19 @@ export function useChest(lang: string | undefined, catalog: readonly string[], s
     };
   }, [svc, profile, known, ring, week]);
   const waiting = state && catalog.length && lang ? waitingChest(state) : undefined;
+  // a double tap opens one chest once (the second tap waits for nothing and does nothing)
+  const busy = useRef(false);
   const open = useCallback(async () => {
-    if (!profile || !lang || !waiting) return undefined;
-    const earn = await svc.open(profile.id, waiting.id, lang, catalog);
-    const next = await svc.state(profile.id);
-    setState(next);
-    return earn?.item ? { earn, count: chestAlbum(next, lang).find((f) => f.item === earn.item)?.count ?? 1 } : undefined;
+    if (!profile || !lang || !waiting || busy.current) return undefined;
+    busy.current = true;
+    try {
+      const earn = await svc.open(profile.id, waiting.id, lang, catalog);
+      const next = await svc.state(profile.id);
+      setState(next);
+      return earn?.item ? { earn, count: chestAlbum(next, lang).find((f) => f.item === earn.item)?.count ?? 1 } : undefined;
+    } finally {
+      busy.current = false;
+    }
   }, [svc, profile, lang, waiting, catalog]);
   return { ...(waiting ? { waiting } : {}), open };
 }
@@ -79,28 +86,34 @@ export function FindArt({ item, entry, journey, size = 'big' }: { item: string; 
   );
 }
 
-/** The accessible name of a find. */
-export function findName(item: string, entry: PackEntry | undefined, journey: PackJourney | undefined, postcard: (place: string) => string): string {
+/** The accessible name of a find; undefined while the pack data that names it is not known (never a raw id). */
+export function findName(item: string, entry: PackEntry | undefined, journey: PackJourney | undefined, postcard: (place: string) => string): string | undefined {
   const id = item.slice(item.indexOf(':') + 1);
   if (item.startsWith('postcard:')) {
     const p = journey?.places.find((x) => x.id === id);
-    return p ? postcard(p.city.text) : id;
+    return p ? postcard(p.city.text) : undefined;
   }
   const piece = entry?.pack.world?.progressMetaphor.collectibles.find((c) => c.id === id);
-  return piece ? (entry?.pack.text.typography.display(piece.phrase) ?? piece.phrase) : id;
+  return piece && entry ? entry.pack.text.typography.display(piece.phrase) : undefined;
 }
 
 /** The opened chest: the lid lifts, the find shows, one button keeps it. */
 export function ChestReveal({ earn, count, entry, journey, onClose }: { earn: ChestEarn; count: number; entry: PackEntry | undefined; journey: PackJourney | undefined; onClose(): void }) {
   const tr = useTRewards();
   const name = findName(earn.item ?? '', entry, journey, (place) => tr('chest.postcard', { place }));
+  // mounted closed, opened on the next frame, so the lid's transition runs (CSS: none under reduced motion)
+  const [lid, setLid] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setLid(true), 30);
+    return () => clearTimeout(id);
+  }, []);
   return (
     <Sheet label={tr('chest.title')} onClose={onClose} testId="chest-reveal">
       <div className="chest-reveal" data-item={earn.item}>
-        <ChestArt open size={88} />
+        <ChestArt open={lid} size={88} />
         <h2>{tr('chest.title')}</h2>
         {earn.item && <FindArt item={earn.item} entry={entry} journey={journey} />}
-        <p className="sr-only">{name}</p>
+        {name && <p className="sr-only">{name}</p>}
         <p className="muted small">{tr(earn.reason === 'week' ? 'chest.week' : 'chest.ring')}</p>
         {count > 1 && <p className="muted small">{tr('chest.again', { n: count })}</p>}
         <button type="button" className="btn btn-primary btn-wide" data-testid="chest-keep" onClick={onClose}>
@@ -125,8 +138,15 @@ export function ChestAlbum({ lang, entry, journey }: { lang: string; entry: Pack
       live = false;
     };
   }, [s, profile]);
-  if (!state) return null;
-  const finds = chestAlbum(state, lang);
+  if (!state || !entry) return null;
+  const nameOf = (item: string) => findName(item, entry, journey, (place) => tr('chest.postcard', { place }));
+  // a find shows once the pack data that names it is known (a raw id is never a name); while none is, the album waits
+  const all = chestAlbum(state, lang);
+  const finds = all.flatMap((f) => {
+    const name = nameOf(f.item);
+    return name === undefined ? [] : [{ ...f, name }];
+  });
+  if (all.length && !finds.length) return null;
   return (
     <section className="card stack" data-testid="chest-album" aria-labelledby="chest-album-h">
       <h3 className="card-kicker" id="chest-album-h">
@@ -140,7 +160,7 @@ export function ChestAlbum({ lang, entry, journey }: { lang: string; entry: Pack
         <ul className="chest-album">
           {finds.map((f) => (
             <li key={f.item} data-testid="chest-find">
-              <span className="sr-only">{`${findName(f.item, entry, journey, (place) => tr('chest.postcard', { place }))}${f.count > 1 ? ` · ${tr('album.count', { n: f.count })}` : ''}`}</span>
+              <span className="sr-only">{`${f.name}${f.count > 1 ? ` · ${tr('album.count', { n: f.count })}` : ''}`}</span>
               <FindArt item={f.item} entry={entry} journey={journey} size="small" />
               {f.count > 1 && (
                 <span className="chest-count" aria-hidden="true">

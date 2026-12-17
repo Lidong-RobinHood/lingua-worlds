@@ -37,6 +37,7 @@ import { useJourney } from '../journey/context';
 import { levelGated, placeLevelOf } from '../journey/usePlaceLevel';
 import { WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
+import { syncChests } from '../rewards/chestSync';
 
 // ADR-0056: a session at a place ends on the stamp moment (own chunk); the plain finish screen is for the very first
 // lesson of the welcome and for a pack without places
@@ -250,7 +251,11 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       explanation: explanation.current,
       completed: true,
       endedEarly: false,
-    });
+    })
+      // ADR-0083: the surprise chest is earned where the ring fills — right after the lesson is stored, so chaining
+      // lessons through "Next stop" or closing at the stamp moment still earns it (idempotent per day / week)
+      .then(() => syncChests(s, profile.id, langs))
+      .catch(() => undefined);
   }, [phase, profile, s, lang, minutes, query.context, query.sound, stats.retrievals, floorReport]);
 
   // "Continue where you left off": the point reached is kept while the lesson runs and cleared when it ends, so a
@@ -275,8 +280,14 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   useEffect(() => () => s.sfx.cancel(), [s, i]);
   // ADR-0082: each new card arrives with its short sting (after the cancel above; never the first card — the lesson
   // opens on the target-language voice — and only where reward sounds are allowed)
+  // the first card shown in this run (recorded once the plan is in) never gets one
+  const firstShown = useRef<number | undefined>(undefined);
+  const planned = items.length > 0;
   useEffect(() => {
-    const st = stingFor(items, i, rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off'));
+    if (planned && firstShown.current === undefined) firstShown.current = i;
+  }, [planned]);
+  useEffect(() => {
+    const st = stingFor(items, i, rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off'), firstShown.current ?? i);
     if (st) s.sfx.card(st.step, st.total);
   }, [s, i]);
 
@@ -704,6 +715,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     // ADR-0082 (design A): a right answer shows the ✓, the praise word and the sentence; a miss shows the right answer
     // big. Everything else (meaning, other accepted forms, variety notes, the memory hook, "see you in …") is folded
     // under "More" / "Why?", so nothing is lost and the panel stays light.
+    // the fold is offered only when it holds something (a right answer always has "see you in …")
+    const hasMore = ok || !!step.task.cue || step.task.expected.length > 1 || vn.length > 0 || hooked;
     const more = (
       <>
         {step.task.cue && (
@@ -750,13 +763,15 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             </button>
           )}
           {overridden && <p role="status">{t('session.overridden')}</p>}
-          <details className="fb-more" data-testid="fb-more">
-            <summary data-testid="fb-why">
-              <Icon name={ok ? 'info' : 'quiz'} size={18} />
-              <span>{ok ? t('session.more') : t('session.why')}</span>
-            </summary>
-            <div className="stack">{more}</div>
-          </details>
+          {hasMore && (
+            <details className="fb-more" data-testid="fb-more">
+              <summary data-testid="fb-why">
+                <Icon name={ok ? 'info' : 'quiz'} size={18} />
+                <span>{ok ? t('session.more') : t('session.why')}</span>
+              </summary>
+              <div className="stack">{more}</div>
+            </details>
+          )}
           {footer}
         {sheet === 'rescue' && (
           <RescueSheet

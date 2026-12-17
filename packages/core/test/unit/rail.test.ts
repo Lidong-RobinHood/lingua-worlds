@@ -1,7 +1,7 @@
 // ADR-0083 "path that moves on": the next stop and the token's place on the rail come from the stamps and the story
 // only. Every finished visit moves the token on; replaying the same stamps gives the same rail (nothing invented).
 import { describe, expect, it } from 'vitest';
-import { RAIL_ORIGIN, makeStamp, nextStopOf, railView } from '../../src';
+import { RAIL_ORIGIN, makeStamp, nextStopOf, railHop, railSpan, railView } from '../../src';
 import type { PackJourneyPlot, PlotChapter, StampRow } from '../../src';
 
 const t = (text: string) => ({ text, gloss: { xx: text } });
@@ -79,5 +79,40 @@ describe('rail (ADR-0083)', () => {
   it('is the same for the same stamps in any order (replayable)', () => {
     const st = [stamp('a', 1), stamp('b', 2), stamp('a', 3)];
     expect(railView(journey, plot, [...st].reverse(), DAY, 100)).toEqual(railView(journey, plot, st, DAY, 100));
+  });
+});
+
+describe('rail window and hop (ADR-0083)', () => {
+  it('a window of up to `size` stops starts one stop before the lowest position and holds every position', () => {
+    expect(railSpan(7, [2.5, 3])).toEqual({ lo: 1, hi: 4 });
+    expect(railSpan(7, [0])).toEqual({ lo: 0, hi: 3 });
+    expect(railSpan(7, [6])).toEqual({ lo: 3, hi: 6 });
+    expect(railSpan(2, [0, 1])).toEqual({ lo: 0, hi: 1 });
+    expect(railSpan(1, [0])).toEqual({ lo: 0, hi: 0 });
+  });
+
+  it('a next stop behind the token stays inside the window (the window grows when it has to)', () => {
+    // review repro: level 70, only stop 3 visited, story on → the token at 3, the next stop 1
+    expect(railSpan(7, [3, 1])).toEqual({ lo: 0, hi: 3 });
+    const w = railSpan(9, [6, 1]);
+    expect(w.lo).toBeLessThanOrEqual(1);
+    expect(w.hi).toBeGreaterThanOrEqual(6);
+    expect(railSpan(9, [6.5, 6.5])).toEqual({ lo: 5, hi: 8 });
+  });
+
+  it('the review repro on the fixture: next stop and token both drawn', () => {
+    const places = [{ id: 'a' }, { id: 'b', opensAt: 20 }, { id: 'c', opensAt: 40 }, { id: 'd', line: 0 }, { id: 'e', opensAt: 60 }];
+    const j = { places, upcoming: { stops: [{ id: 'u' }], lines: [{ stops: [{ id: 'v' }] }] } };
+    const p: PackJourneyPlot = { version: 1, review: 'unreviewed', title: t('j'), chapters: [written('a', 'a', 2), written('b', 'b', 3), written('c', 'c', 1), written('e', 'e', 2), coming('u', 'u')] };
+    const r = railView(j, p, [stamp('c', 1)], DAY, 70);
+    expect(r.next).toBeDefined();
+    const w = railSpan(r.stops.length, [r.at, r.next!]);
+    expect(r.next! >= w.lo && r.next! <= w.hi && w.lo <= Math.floor(r.at) && w.hi >= Math.ceil(r.at)).toBe(true);
+  });
+
+  it('the stamp moment hop never goes backwards (a level estimate that dropped shows no move)', () => {
+    const before = railView(journey, plot, [stamp('a', 1), stamp('a', 2)], DAY, 10);
+    expect(railHop(before, { ...before, at: before.at - 0.5 })).toEqual({ from: before.at, at: before.at });
+    expect(railHop(before, { ...before, at: before.at + 1 })).toEqual({ from: before.at, at: before.at + 1 });
   });
 });

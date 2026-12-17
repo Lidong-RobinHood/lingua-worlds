@@ -55,7 +55,7 @@
 .tools-row { justify-content: center; }
 .tools-row > .tool { flex: 0 1 auto; }
 /* the Check row: one big primary Check, a compact "not sure" beside it */
-.check-row .btn-unsure { flex: none; display: inline-flex; align-items: center; gap: var(--s-1); padding: 0 var(--s-3); }
+.check-row .btn-unsure { order: -1; flex: none; display: inline-flex; align-items: center; gap: var(--s-1); padding: 0 var(--s-3); }
 .check-row .btn-check { flex: 1 1 auto; }
 /* word pieces: rounded chips, centred, on a single answer line */
 .pieces-dock .pieces-line { justify-content: center; background: transparent; border-radius: 0; border-bottom: 2px solid var(--c-line); }

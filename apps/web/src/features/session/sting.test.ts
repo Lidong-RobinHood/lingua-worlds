@@ -27,4 +27,26 @@ describe('stingFor', () => {
     expect(stingFor(items, 2, false)).toBeUndefined();
     expect(stingFor(items, 6, true)).toBeUndefined();
   });
+  it('the closing three-note run only once: the last planned card gets it, a re-ask before or after it does not', () => {
+    // the Sfx adapter plays the run when step >= total - 1 (WebSfx cardSting)
+    const run = (x: { step: number; total: number } | undefined) => !!x && x.step >= x.total - 1;
+    const tail = [
+      { id: 'opener', kind: 'opener' },
+      { id: 'a', kind: 'review' },
+      { id: 'b', kind: 'new' },
+      { id: 'reask:a|W', kind: 'review' },
+      { id: 'c', kind: 'new' },
+      { id: 'reask:b|W', kind: 'review' },
+      { id: 'retest:c|W', kind: 'review' },
+    ];
+    const runs = tail.map((_, k) => run(stingFor(tail, k, true)));
+    expect(runs).toEqual([false, false, false, false, true, false, false]);
+    // the trailing re-asks still get their (two-note) sting
+    expect(stingFor(tail, 5, true)).toBeDefined();
+    expect(stingFor(tail, 6, true)).toBeDefined();
+  });
+  it('the first card shown in this run gets none (a lesson picked up again starts on its first shown card)', () => {
+    expect(stingFor(items, 2, true, 2)).toBeUndefined();
+    expect(stingFor(items, 3, true, 2)).toEqual({ step: 3, total: 5 });
+  });
 });

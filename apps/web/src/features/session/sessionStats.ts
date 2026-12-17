@@ -23,7 +23,7 @@ export function countOverride(s: SessionStats): SessionStats {
 }
 
 /** Items added during the session (the §9.4 re-ask, the hooked re-test) — extras that do not move the progress bar. */
-const isExtra = (id: string) => id.startsWith('reask:') || id.startsWith('retest:');
+export const isExtra = (id: string): boolean => id.startsWith('reask:') || id.startsWith('retest:');
 
 /**
  * UI_SPEC §3.3 thin progress "7 / 20": counted over the planned items only, so a re-ask added after a miss never

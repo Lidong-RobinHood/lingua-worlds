@@ -21,10 +21,11 @@ export interface RailStopView {
 export function Rail({ stops, at, from, visit, tlLang, label, chest, testId = 'rail' }: { stops: readonly RailStopView[]; at: number; /** where the token stood before (the stamp moment): it hops from there */ from?: number; visit?: { n: number; need: number }; tlLang: string; label: string; chest?: { label: string; onOpen(): void }; testId?: string }) {
   const start = from ?? at;
   const hop = from !== undefined && Math.abs(from - at) > 1e-6;
-  const w = railWindow(stops.length, start, at);
+  const next = stops.findIndex((x) => x.kind === 'next');
+  // the window always holds the token (before and after the hop) and the ringed next stop
+  const w = railWindow(stops.length, [start, at, ...(next >= 0 ? [next] : [])]);
   const tok = railPoint(w, at);
   const was = railPoint(w, start);
-  const next = stops.findIndex((x) => x.kind === 'next');
   const pips = visit && next > 0 && visit.need > 1 ? Array.from({ length: visit.need - 1 }, (_, k) => ({ x: next - 1 + (k + 1) / visit.need, done: k + 1 <= visit.n - 1 })) : [];
   // the chest waits half a stop ahead of the token (beside it at the end of the line)
   const chestAt = chest ? railPoint(w, at + 0.5 <= w.hi ? at + 0.5 : Math.max(w.lo, at - 0.5)) : undefined;

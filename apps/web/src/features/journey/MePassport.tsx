@@ -69,7 +69,7 @@ export default function MePassport({ lang, focus = false }: { lang: string; /** 
                   </span>
                 )}
                 <span className="sr-only">
-                  {place.name.text}
+                  <span lang={tl}>{place.name.text}</span>
                   {city !== place.city.text ? ` · ${city}` : ''} · {tj('journey.passport.dates', { first, last: dateLabel(v.lastTs, uiLang) })} · {tj('journey.passport.visits', { n: v.visits })}
                 </span>
               </li>

@@ -2,6 +2,7 @@
 // a few stops is laid out bottom → top as a gently winding line (S-curves between stops); positions are in "stop
 // units" (k = at stop k, k + f = the share f of the way to stop k + 1), as core's railView gives them. Own work
 // (DESIGN_PROVENANCE.md).
+import { railSpan } from '@lw/core';
 
 export const RAIL_W = 300;
 const GAP = 92;
@@ -19,11 +20,12 @@ export interface RailWindow {
   pts: [number, number][];
 }
 
-/** The stops shown: up to `size` of them, starting one stop before the lower of the two token positions. */
-export function railWindow(n: number, a: number, b: number, size = 4): RailWindow {
-  const count = Math.max(1, Math.min(size, n));
-  const lo = Math.max(0, Math.min(Math.floor(Math.min(a, b)) - 1, n - count));
-  const hi = lo + count - 1;
+/** The stops shown: core's railSpan — up to `size` of them from one stop before the lowest position, always holding
+ * every position given (the token before and after the hop, the ringed next stop). */
+export function railWindow(n: number, positions: readonly number[], size = 4): RailWindow {
+  const { lo, hi: last } = railSpan(Math.max(1, n), positions, size);
+  const hi = Math.max(lo, last);
+  const count = hi - lo + 1;
   const h = (count - 1) * GAP + 2 * PAD;
   const pts: [number, number][] = [];
   for (let i = 0; i < count; i++) pts.push([Math.round(RAIL_W * XS[(lo + i) % XS.length]!), h - PAD - i * GAP]);

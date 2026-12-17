@@ -53,3 +53,17 @@ export function railLabel(view: RailView, stops: readonly RailStopView[], tj: TJ
 export function stopOf(view: RailView): { n: number; total: number } | undefined {
   return view.next !== undefined && view.next > 0 ? { n: view.next, total: view.stops.length - 1 } : undefined;
 }
+
+/**
+ * ADR-0083: the stamp moment's main action follows the Journal's rule — the next lesson ("Next stop", as Board), or,
+ * when a screen lesson would have nothing to do (`steps` 0), the Journal's calm alternative (the bookshop), never a
+ * dead-end gold button. Audio contexts always open the commute player; `steps` undefined = not planned yet.
+ */
+export function stampAction(prefs: HomePrefs, steps: number | undefined): 'next' | 'rest' {
+  return !AUDIO_CONTEXTS.includes(prefs.context) && steps === 0 ? 'rest' : 'next';
+}
+
+/** ADR-0083: the hop's sound plays only when the token really moves on, with reward sounds allowed and full motion. */
+export function hopSound(hop: { from: number; at: number } | undefined, chime: boolean, reducedMotion: boolean): boolean {
+  return !!hop && chime && !reducedMotion && hop.at - hop.from > 1e-6;
+}

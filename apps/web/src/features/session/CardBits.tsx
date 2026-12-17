@@ -50,13 +50,14 @@ export function ToolPill({ icon, short, label, onClick, disabled, testId, presse
 export function CheckRow({ onCheck, disabled, onKeyDown, sureRef }: { onCheck(c: 'sure' | 'unsure'): void; disabled: boolean; onKeyDown?: (e: KeyboardEvent<HTMLDivElement>) => void; sureRef?: Ref<HTMLButtonElement> }) {
   const { t } = useI18n();
   return (
+    // "Check" first in the tab order; "Not sure" still shows on its left (CSS order)
     <div className="row check-row" onKeyDown={onKeyDown}>
+      <button ref={sureRef} type="button" className="btn btn-primary btn-study btn-check" onClick={() => onCheck('sure')} disabled={disabled}>
+        {t('session.checkSure')}
+      </button>
       <button type="button" className="btn btn-study btn-unsure" aria-label={t('session.checkUnsure')} title={t('session.checkUnsure')} onClick={() => onCheck('unsure')} disabled={disabled}>
         <Icon name="unsure" size={20} />
         <span aria-hidden="true">{t('session.notSureShort')}</span>
-      </button>
-      <button ref={sureRef} type="button" className="btn btn-primary btn-study btn-check" onClick={() => onCheck('sure')} disabled={disabled}>
-        {t('session.checkSure')}
       </button>
     </div>
   );

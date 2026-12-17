@@ -75,3 +75,26 @@ export function railView(j: RailJourney, plot: PackJourneyPlot | undefined, stam
   const here = stamps.some((s) => s.placeId === nextPlaceId);
   return { stops, at: Math.max(reached, here ? next : next - 1), nextPlaceId, next };
 }
+
+/**
+ * The stops a drawing of the rail shows (indices `lo`..`hi`): up to `size` stops starting one stop before the lowest
+ * position, and always every position given (the token before and after a visit, the next stop) — the next stop can
+ * lie behind the token (a later place visited first), so the window grows when it has to, never hiding the ring.
+ */
+export function railSpan(n: number, positions: readonly number[], size = 4): { lo: number; hi: number } {
+  if (n <= 0) return { lo: 0, hi: -1 };
+  const xs = positions.filter((x) => Number.isFinite(x)).map((x) => Math.max(0, Math.min(n - 1, x)));
+  const need = { lo: xs.length ? Math.floor(Math.min(...xs)) : 0, hi: xs.length ? Math.ceil(Math.max(...xs) - 1e-9) : 0 };
+  // one more than the span itself, so starting a stop early still reaches the highest position
+  const count = Math.max(1, Math.min(n, Math.max(size, need.hi - need.lo + 2)));
+  const lo = Math.max(0, Math.min(need.lo - 1, n - count));
+  return { lo, hi: lo + count - 1 };
+}
+
+/**
+ * The stamp moment's hop: from where the token stood before this visit to where it stands now — never backwards (a
+ * level estimate that dropped in between can make a later view stand behind; the drawing then simply stays put).
+ */
+export function railHop(before: Pick<RailView, 'at'>, after: Pick<RailView, 'at'>): { from: number; at: number } {
+  return { from: before.at, at: Math.max(before.at, after.at) };
+}

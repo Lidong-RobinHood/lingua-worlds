@@ -3,8 +3,9 @@
 // new, most in a row) count up; then the train token hops along the rail to where the stamps now put it (a short
 // sound when reward sounds are allowed; reduced motion shows the new place at once), and ONE button, "Next stop",
 // starts the next lesson the way the Journal's Board does. The journal line, the voice note, the real-life tips and
-// the honest note that mastery is checked elsewhere are one tap away ("More"). Mastery is not touched.
-import { chaptersClosed, helpLangs, plotProgress, railView } from '@lw/core';
+// the honest note that mastery is checked elsewhere are one tap away ("More"). Mastery is not touched. When the next
+// lesson would have nothing to do, the main action is the Journal's calm alternative (the bookshop), never a dead end.
+import { chaptersClosed, helpLangs, plotProgress, railHop, railView } from '@lw/core';
 import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import type { JourneyText, OutputAttempt, PlotChapter, StampRow, VisitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -19,7 +20,8 @@ import { Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
 import { Rail } from '../../ui/components/journey/Rail';
 import { glossOf } from '../../ui/components/journey/vars';
-import { HOME_PREFS, boardHref, railLabel, railStops, type HomePrefs } from './board';
+import { HOME_PREFS, boardHref, hopSound, railLabel, railStops, stampAction, type HomePrefs } from './board';
+import { planSession, ticketOf } from '../session/planSession';
 import { dateLabel, useJourney } from './context';
 import { FinishFacts } from './FinishFacts';
 import { VoiceNote } from './VoiceNote';
@@ -41,7 +43,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const { tj, journey, plot, ready } = useJourney();
-  const { profile } = useProfile();
+  const { profile, langs } = useProfile();
   const nav = useNav();
   const lvl = usePlaceLevel(lang);
   // the same rounding as the stored session (SessionRunner.finish: tenths of a minute)
@@ -51,6 +53,9 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   /** the stamps after this visit (the rail before = without this visit's stamp) */
   const [stamps, setStamps] = useState<StampRow[] | undefined>();
   const [prefs, setPrefs] = useState<HomePrefs>(HOME_PREFS);
+  const [prefsRead, setPrefsRead] = useState(false);
+  /** the next lesson's planned steps (the Journal's rule: none → the bookshop instead of "Next stop") */
+  const [nextSteps, setNextSteps] = useState<number | undefined>();
   /** ADR-0062: the chapter this visit closed (its end scene and clue play here), with its number */
   const [closed, setClosed] = useState<{ chapter: PlotChapter; n: number } | undefined>();
   const tour = useTour('stamp');
@@ -61,7 +66,11 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
     if (!place || !profileId) return;
     let live = true;
     if (chime) s.sfx.play('complete');
-    void s.repos.core.getSetting<HomePrefs>(profileId, 'home').then((p) => live && p && setPrefs(p));
+    void s.repos.core.getSetting<HomePrefs>(profileId, 'home').then((p) => {
+      if (!live) return;
+      if (p) setPrefs(p);
+      setPrefsRead(true);
+    });
     void s.journey.finishVisit({ profileId, lang, placeId, sessionId, attempts, minutes: actual, recalled: retrievals, fresh }).then(async (v) => {
       if (!live) return;
       setVisit(v);
@@ -81,13 +90,35 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
     };
   }, [s, place?.id, profileId, sessionId]);
 
-  // ADR-0083: the token hops once the stamp has landed (the sound with it, when reward sounds are allowed)
-  const hops = !!stamps && lvl.ready;
+  const dayKey = s.clock.localDayKey(s.clock.now());
+  const after = journey && stamps && visit && lvl.ready ? railView(journey, plot, stamps, dayKey, lvl.level) : undefined;
+  const before = journey && stamps && visit && lvl.ready ? railView(journey, plot, stamps.filter((x) => x.id !== visit.stamp.id), dayKey, lvl.level) : undefined;
+  // never backwards on screen (a level estimate that dropped shows the token staying put)
+  const hop = before && after ? railHop(before, after) : undefined;
+  const nextPlaceId = after?.nextPlaceId ?? placeId;
+
+  // ADR-0083: the token hops once the stamp has landed; the sound with it only when it really moves, reward sounds are
+  // allowed and motion is full (reduced motion shows the new place at once, silently)
+  const sound = hopSound(hop, chime, s.appearance.resolve(s.appearance.readPrefs()).motion === 'reduced');
   useEffect(() => {
-    if (!hops || !chime) return;
+    if (!sound) return;
     const id = setTimeout(() => s.sfx.play('hop'), HOP_AT + 250);
     return () => clearTimeout(id);
-  }, [s, hops, chime]);
+  }, [s, sound]);
+
+  // the next lesson planned the way the Journal plans it (after this lesson's answers are stored)
+  const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
+  useEffect(() => {
+    if (!visit || !prefsRead || !profile || !entry || stampAction(prefs, 0) === 'next') return;
+    let live = true;
+    void planSession({ s, entry, profile, langs, lang, minutes: prefs.minutes, context: prefs.context, soundOff: prefs.sound === 'off', place: nextPlaceId }).then(
+      ({ plan }) => live && setNextSteps(ticketOf(plan).steps),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [s, visit?.stamp.id, prefsRead, prefs.minutes, prefs.context, prefs.sound, nextPlaceId]);
 
   if (!ready) return <Skeleton label={t('common.loading')} />;
   if (!place || !profile) return <>{fallback}</>;
@@ -97,9 +128,6 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const city = g(place.city);
   const date = dateLabel(visit?.stamp.ts ?? s.clock.now().getTime(), uiLang);
   const line = visit?.entry.line;
-  const dayKey = s.clock.localDayKey(s.clock.now());
-  const after = journey && stamps && visit && lvl.ready ? railView(journey, plot, stamps, dayKey, lvl.level) : undefined;
-  const before = journey && stamps && visit && lvl.ready ? railView(journey, plot, stamps.filter((x) => x.id !== visit.stamp.id), dayKey, lvl.level) : undefined;
   const stops = after && journey ? railStops(after, journey) : [];
   const glossStop = (id: string) => {
     const p = journey?.places.find((x) => x.id === id);
@@ -110,8 +138,9 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   };
   const next = () => {
     leaveTour();
-    nav.go(boardHref(lang, after?.nextPlaceId ?? placeId, prefs), { replace: true });
+    nav.go(boardHref(lang, nextPlaceId, prefs), { replace: true });
   };
+  const rest = stampAction(prefs, nextSteps) === 'rest';
 
   return (
     <main className="screen j-moment j-moment-a" data-testid="stamp-moment" data-place={placeId}>
@@ -125,7 +154,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
           <TourCard tip={3} text={tj('journey.tour.3')} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(4) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
         </Suspense>
       )}
-      {after && before && journey && <Rail stops={stops} at={after.at} from={before.at} {...(after.visit ? { visit: after.visit } : {})} tlLang={bcp} label={railLabel(after, stops, tj, glossStop)} testId="stamp-rail" />}
+      {after && hop && journey && <Rail stops={stops} at={hop.at} from={hop.from} {...(after.visit ? { visit: after.visit } : {})} tlLang={bcp} label={railLabel(after, stops, tj, glossStop)} testId="stamp-rail" />}
       {closed?.chapter.end && (
         <Suspense fallback={null}>
           <PlotScene
@@ -191,12 +220,29 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
         >
           <Icon name="close" />
         </button>
-        <button type="button" className="j-cta j-go" data-testid="stamp-next" ref={focusOnMount} onClick={next}>
-          <span className="j-go-label">
-            {tj('journey.nextGo')}
-            <Icon name="play" size={22} />
-          </span>
-        </button>
+        {rest ? (
+          // nothing to do right now: the Journal's calm next step (reading only, nothing graded), never a dead end
+          <button
+            type="button"
+            className="j-cta"
+            data-testid="stamp-bookshop"
+            ref={focusOnMount}
+            onClick={() => {
+              leaveTour();
+              nav.go(`/library/${encodeURIComponent(lang)}`, { replace: true });
+            }}
+          >
+            {tj('journey.rest.cta')}
+            <small>{tj('journey.rest.sub')}</small>
+          </button>
+        ) : (
+          <button type="button" className="j-cta j-go" data-testid="stamp-next" ref={focusOnMount} onClick={next}>
+            <span className="j-go-label">
+              {tj('journey.nextGo')}
+              <Icon name="play" size={22} />
+            </span>
+          </button>
+        )}
       </div>
       <button type="button" className="j-cta quiet" data-testid="stamp-walk" onClick={onMore}>
         {tj('journey.walk')}
