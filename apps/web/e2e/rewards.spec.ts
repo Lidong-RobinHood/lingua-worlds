@@ -117,6 +117,9 @@ test('ES: praise, combo, quiet miss, "Got it this time!", filling bar, finish ce
 
   await toFirstRecall(page);
   const fb = page.getByTestId('feedback');
+  // the cards after the opener arrived with their sting (ADR-0082: 2 soft notes each)
+  const stung = await notes(page);
+  expect(stung).toBeGreaterThan(0);
   // 1) a miss: no praise, no combo, no sound (and the amber panel)
   await typeAnswer(page, 'zzz');
   await page.getByRole('button', { name: 'Check', exact: true }).click();
@@ -127,7 +130,7 @@ test('ES: praise, combo, quiet miss, "Got it this time!", filling bar, finish ce
   await expect(fb.getByTestId('combo')).toHaveCount(0);
   await expect(page.getByTestId('lesson-progress')).not.toHaveAttribute('data-answered', 'on'); // no gleam on a miss
   await expect(fb).not.toContainText(/streak|lost|lose/i);
-  expect(await notes(page)).toBe(0);
+  expect(await notes(page)).toBe(stung);
   await page.getByRole('button', { name: 'Next' }).click();
 
   // 2) right answers: praise each time, a chime, the bar fills at once, 3 in a row shows the combo

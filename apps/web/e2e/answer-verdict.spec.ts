@@ -88,7 +88,10 @@ for (const width of [839, 500]) {
         } else if (!seen.right) {
           await typeAnswer(page, right);
           await page.getByRole('button', { name: 'Check', exact: true }).click();
-          await expect(fb.getByText('✓ Right', { exact: true })).toBeVisible();
+          // ADR-0082: a right answer shows the ✓ and the praise word; the panel is named "✓ Right"
+          await expect(fb).toHaveAttribute('data-tone', 'ok');
+          await expect(fb).toHaveAttribute('aria-label', '✓ Right');
+          await expect(fb.getByTestId('praise')).toBeVisible();
           await expect(fb.getByTestId('fb-sentence')).toBeVisible();
           await axe(page);
           seen.right = true;

@@ -458,7 +458,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
         await page.getByRole('button', { name: 'I was right' }).click();
         await page.getByText('Counted as right.').waitFor();
       } else {
-        await page.getByText('✓ Right').waitFor();
+        await page.locator('[data-testid="feedback"][data-tone="ok"]').waitFor();
       }
       await page.getByRole('button', { name: 'Next' }).click();
       continue;

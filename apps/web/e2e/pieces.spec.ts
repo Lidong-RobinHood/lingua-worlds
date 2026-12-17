@@ -98,7 +98,7 @@ async function toPiecesRecall(page: Page): Promise<number> {
     if (await page.getByTestId('recall').getByTestId('type-instead').isVisible()) return typed;
     await typeAnswer(page, await correctAnswer(page, LANG));
     await page.getByRole('button', { name: 'Check', exact: true }).click();
-    await page.getByText('✓ Right').waitFor();
+    await page.locator('[data-testid="feedback"][data-tone="ok"]').waitFor();
     await page.getByRole('button', { name: 'Next', exact: true }).click();
     typed++;
   }
@@ -115,7 +115,11 @@ test('ADR-0047/0058: a new item opens with pieces → pieces event (Hard, 0.5, n
   // 1) a new item opens with the pieces (ADR-0047 addendum 4), an "easier step" caption and "Type it instead"
   const recall = page.getByTestId('recall');
   await expect(recall.getByTestId('pieces')).toBeVisible();
+  // ADR-0082: the "easier step" caption is behind the card's ⓘ
+  await recall.getByTestId('card-info').click();
   await expect(recall.getByTestId('pieces-easier')).toBeVisible();
+  await recall.getByTestId('card-info-sheet').getByTestId('sheet-close').click();
+  await recall.getByTestId('card-info-sheet').waitFor({ state: 'detached' });
   await expect(recall.getByTestId('type-instead')).toBeVisible();
   await expect(page.locator('#answer')).toHaveCount(0);
   const pieceButtons = recall.getByTestId('pieces-bank').getByRole('button');
@@ -137,7 +141,7 @@ test('ADR-0047/0058: a new item opens with pieces → pieces event (Hard, 0.5, n
   await recall.getByTestId('pieces-bank').getByRole('button', { name: lastLabel, exact: true }).first().click();
   await axe(page);
   await page.getByRole('button', { name: 'Check', exact: true }).click();
-  await page.getByText('✓ Right').waitFor();
+  await page.locator('[data-testid="feedback"][data-tone="ok"]').waitFor();
   await panelInView(page);
   let events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as { kind: string; taskFormat?: string; rating?: number; evidenceWeight: number; masteryEligible: boolean; ts: number }[];
   const last = events.filter((e) => e.kind === 'review').sort((a, b) => b.ts - a.ts)[0]!;
@@ -155,7 +159,7 @@ test('ADR-0047/0058: a new item opens with pieces → pieces event (Hard, 0.5, n
   await page.getByTestId('type-instead').click();
   await page.getByLabel('Your answer').fill(await correctAnswer(page, LANG));
   await page.getByRole('button', { name: 'Check', exact: true }).click();
-  await page.getByText('✓ Right').waitFor();
+  await page.locator('[data-testid="feedback"][data-tone="ok"]').waitFor();
   await panelInView(page);
   events = (await dump(page, `lingua-worlds:lang-${LANG}`, 'reviewLog')) as typeof events;
   expect(events.filter((e) => e.kind === 'review').sort((a, b) => b.ts - a.ts)[0]!.taskFormat).toBe('typedShort');

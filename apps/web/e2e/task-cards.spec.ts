@@ -77,15 +77,19 @@ test('ja, app language de → en: every non-target string follows the app langua
 
   // the opening scene: German title and help line
   await page.getByTestId('floor-opener').waitFor();
-  await expect(page.getByTestId('floor-opener').locator('.badge')).toHaveText('Hör dir eine Szene an');
-  // ADR-0068: numbered steps instead of one help line
+  await expect(page.getByTestId('floor-opener').locator('.card-kicker')).toHaveText('Hör dir eine Szene an');
+  // ADR-0068: numbered steps instead of one help line (ADR-0082: shown as icons; each step's words stay its text)
   await expect(page.locator('[data-testid="floor-steps"], [data-testid="listen-steps"]').first().locator('li').first()).toHaveText(/^Tippe auf „Anhören“/);
 
   // guess first: blank, German instruction, "Prüfen", "Prüfen – ich bin unsicher", "Muster zeigen", "Weiß ich nicht"
   const pre = page.getByTestId('pretest');
   await walkUntil(page, 'ja', 'de', async () => (await pre.isVisible()) && (await pre.getByTestId('show-pattern').isVisible()));
   await expect(pre.getByTestId('task-title')).toHaveText('Ergänze den Satz');
+  // ADR-0082: the instruction sentence is behind ⓘ
+  await pre.getByTestId('card-info').click();
   await expect(pre.getByTestId('task-help')).toHaveText(/^Tippe den fehlenden Teil ein/);
+  await pre.getByTestId('card-info-sheet').getByTestId('sheet-close').click();
+  await pre.getByTestId('card-info-sheet').waitFor({ state: 'detached' });
   await expect(pre.locator('#answer')).toBeVisible();
   await expect(pre.getByRole('button', { name: 'Prüfen', exact: true })).toBeVisible();
   await expect(pre.getByRole('button', { name: 'Prüfen – ich bin unsicher', exact: true })).toBeVisible();
