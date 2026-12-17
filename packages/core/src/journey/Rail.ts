@@ -52,8 +52,29 @@ export function nextStopOf(j: Pick<RailJourney, 'places'>, plot: PackJourneyPlot
   return todayPlace(open, stamps, dayKey)?.place.id;
 }
 
-/** The rail of the main line with the token's position (see the file note). */
+/**
+ * The rail of the main line with the token's position (see the file note). The token never stands behind a spot it
+ * already stood on after an earlier visit: the story can point ahead while an earlier chapter's place is still closed
+ * and come back once it opens, so the position is the highest of the plain view after each visit (on that visit's day
+ * and today) — a pure replay of the stamps, nothing stored.
+ */
 export function railView(j: RailJourney, plot: PackJourneyPlot | undefined, stamps: readonly StampRow[], dayKey: string, level?: number): RailView {
+  const view = railNow(j, plot, stamps, dayKey, level);
+  const ids = view.stops.map((x) => x.id).join('\u0000');
+  let at = view.at;
+  for (let i = 0; i < stamps.length; i++) {
+    const prefix = stamps.slice(0, i);
+    for (const d of new Set([dayKey, stamps[i]!.dayKey])) {
+      for (const st of [prefix, stamps.slice(0, i + 1)]) {
+        const v = railNow(j, plot, st, d, level);
+        if (v.stops.map((x) => x.id).join('\u0000') === ids) at = Math.max(at, v.at);
+      }
+    }
+  }
+  return { ...view, at: Math.min(at, view.stops.length - 1) };
+}
+
+function railNow(j: RailJourney, plot: PackJourneyPlot | undefined, stamps: readonly StampRow[], dayKey: string, level?: number): RailView {
   const mainIds = new Set(mainLineStopIds(j));
   const all = tripStops(j.places, stamps, dayKey, j.upcoming?.stops ?? [], level).filter((x) => mainIds.has(x.place.id));
   const nextPlaceId = nextStopOf(j, plot, stamps, dayKey, level);
