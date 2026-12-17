@@ -107,7 +107,7 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
 
 /** `extra`: an optional note under the opener or the culture touch (§9.7 theme of the day, media corner; ADR-0053).
  * On the opener it appears with the scene text — after the voice, or when the learner asks for the text (voice first). */
-export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt, onEcho, now, onListen }: { /** ADR-0072 addendum: the opener's question ("listen, then answer") */ now?: () => number; onListen?: (r: { correct: boolean }) => void; /** ADR-0056: reports the checked echo line */ onEcho?: (text: string, response: string, correct: boolean, exact: boolean) => void; item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
+export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt, onEcho, now, onListen, tool }: { /** ADR-0084: the "Can't listen now" tool in the card head (opener, natural-speed moment) */ tool?: ReactNode; /** ADR-0072 addendum: the opener's question ("listen, then answer") */ now?: () => number; onListen?: (r: { correct: boolean }) => void; /** ADR-0056: reports the checked echo line */ onEcho?: (text: string, response: string, correct: boolean, exact: boolean) => void; item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
   const { t } = useI18n();
   // UI_SPEC §3.12: a culture item shown in a session goes onto the culture shelf (`seen`)
   const seenId = item.kind === 'culture' ? item.item.id : undefined;
@@ -132,6 +132,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
           now={now ?? (() => 0)}
           onAnswer={(r) => onListen?.(r)}
           onDone={onDone}
+          tool={tool}
           reveal={
             <div className="stack">
               {item.scenes.map((x, k) => (
@@ -150,7 +151,9 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
   if (item.kind === 'opener')
     return (
       <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>
-        <CardHead icon="headphones" label={t('floor.scene')} />
+        <CardHead icon={item.textFirst ? 'book' : 'headphones'} label={t('floor.scene')}>
+          {tool}
+        </CardHead>
         <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={extra || sayIt ? <>{extra}{sayIt}</> : undefined} />
         {cont}
       </div>
@@ -158,7 +161,9 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
   if (item.kind === 'natural')
     return (
       <div className="stack" data-testid="floor-natural">
-        <CardHead icon="ear" label={t('floor.natural')} info={<p>{t('floor.naturalHelp')}</p>} />
+        <CardHead icon={item.textFirst ? 'book' : 'ear'} label={t('floor.natural')} info={<p>{t('floor.naturalHelp')}</p>}>
+          {tool}
+        </CardHead>
         <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={sayIt} />
         {cont}
       </div>
@@ -228,5 +233,18 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; p
         </button>
       )}
     </div>
+  );
+}
+
+/** ADR-0084: the reading alternative after "Can't speak now" — the line to read, nothing to say, nothing graded. */
+export function ReadInstead({ text, pack }: { text: string; pack: LanguagePack }) {
+  const { t } = useI18n();
+  return (
+    <section className="card stack say-read" data-testid="say-read" aria-label={t('quiet.readIt')}>
+      <CardHead icon="book" label={t('quiet.readIt')} info={<p>{t('quiet.readItHelp')}</p>} />
+      <p className="tl tl-hero" lang={pack.manifest.bcp47}>
+        {pack.text.typography.display(text)}
+      </p>
+    </section>
   );
 }

@@ -1,7 +1,7 @@
 // ADR-0084: "Can't listen now" / "Can't speak now" re-map the steps still ahead to their sound-off / no-speaking versions.
 import { describe, expect, it } from 'vitest';
-import { NATURAL_MOMENT_MIN, buildDeepPlan, buildScreenPlan, cantListen, cantSpeak, countTokens, floorAfterSwitch, needsSound, needsSpeaking, quietSwitchOffered, seededRng } from '../../src';
-import type { DeepItem, FloorContent, FloorReport, PlanItem, SessionStep } from '../../src';
+import { NATURAL_MOMENT_MIN, buildDeepPlan, buildScreenPlan, cantListen, cantSpeak, countTokens, floorAfterSwitch, needsSound, needsSpeaking, quietClips, quietSfx, quietSwitchOffered, seededRng } from '../../src';
+import type { ClipPlayer, DeepItem, FloorContent, FloorReport, PlanItem, SessionStep, Sfx } from '../../src';
 
 const step = (id: string, facet: 'W' | 'R'): SessionStep => ({ task: { unitId: id, facet, contextId: `${id}#1`, taskType: facet === 'W' ? 'seed-cloze' : 'seed-meaning', text: 'Abc.', cue: '', cueLang: 'en', situation: '', expected: ['x'], checkWith: facet === 'W' ? 'pack' : 'gloss', unreviewed: true } });
 const floor: FloorContent = {
@@ -113,5 +113,28 @@ describe('floorAfterSwitch and where the switches are offered', () => {
     expect(quietSwitchOffered('transit-screen', false)).toBe(true);
     expect(quietSwitchOffered('home', true)).toBe(false);
     for (const c of ['car', 'walk', 'gym', 'transit-audio'] as const) expect(quietSwitchOffered(c, false)).toBe(false);
+  });
+});
+
+describe('quiet audio for the rest of the lesson', () => {
+  it('no clip is offered or played; stop reaches the real player', async () => {
+    const calls: string[] = [];
+    const real: ClipPlayer = { has: () => true, play: async () => (calls.push('play'), true), stop: () => calls.push('stop'), url: () => 'u' };
+    const q = quietClips(real);
+    expect(q.has('es', 'h')).toBe(false);
+    expect(await q.play('es', 'h')).toBe(false);
+    expect(q.url('es', 'h')).toBeUndefined();
+    q.stop();
+    expect(calls).toEqual(['stop']);
+  });
+  it('no sting or chime; a waiting cue is still dropped; the Sounds setting is untouched', () => {
+    const calls: string[] = [];
+    const real: Sfx = { play: (c) => calls.push(`play:${c}`), card: () => calls.push('card'), cancel: () => calls.push('cancel'), setEnabled: (on) => calls.push(`enabled:${on}`) };
+    const q = quietSfx(real);
+    q.play('correct');
+    q.card(1, 5);
+    q.setEnabled(true);
+    q.cancel();
+    expect(calls).toEqual(['cancel']);
   });
 });

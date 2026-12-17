@@ -5,6 +5,7 @@ import { Sheet } from '../../ui/components/Sheet';
 import { Icon } from '../../ui/components/Icon';
 import { SpeakBox } from './SpeakBox';
 import { useTSpeak } from './useTSpeak';
+import { ToolPill } from '../session/CardBits';
 
 export interface SayLine {
   text: string;
@@ -18,12 +19,13 @@ interface Common {
   normalise(text: string): string;
 }
 
-export function SayIt({ lang, line, normalise }: Common & { line: SayLine }) {
+export function SayIt({ lang, line, normalise, onCantSpeak }: Common & { line: SayLine; /** ADR-0084: "Can't speak now" (always offered): the reading version instead, no speaking for the rest of the lesson */ onCantSpeak?: () => void }) {
   const t = useTSpeak();
   return (
     <section className="card stack say-it" data-testid="say-it" aria-label={t('speak.sayIt.title')}>
       <p className="say-it-head">
         <Icon name="mic" size={20} /> <strong>{t('speak.sayIt.title')}</strong>
+        {onCantSpeak && <ToolPill icon="micOff" short={t('speak.cantSpeakShort')} label={t('speak.cantSpeak')} onClick={onCantSpeak} testId="cant-speak" />}
       </p>
       <p className="muted small">{t('speak.sayIt.help')}</p>
       <SpeakBox mode="practise" lang={lang} expected={line.text} normalise={normalise} {...(line.playModel ? { playModel: line.playModel } : {})} />

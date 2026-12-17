@@ -1,8 +1,8 @@
 // UI_SPEC §3.3 session runner: the §9 screen plan (opener → reviews/new → natural moment → culture, echo when needed);
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
-import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { REWARDS, comboAfter, comboOverride, emptyCombo, emptyLongTerm, longTermCount, longTermNote, pickPraise, rewardSoundAllowed, hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor } from '@lw/core';
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { REWARDS, comboAfter, comboOverride, emptyCombo, emptyLongTerm, longTermCount, longTermNote, pickPraise, rewardSoundAllowed, hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor, cantListen, cantSpeak, floorAfterSwitch, needsSound, needsSpeaking, quietClips, quietSfx, quietSwitchOffered } from '@lw/core';
 import type { Rng, CheckResult, PackTaskCues, PackVarietyNotes, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
@@ -11,9 +11,9 @@ import { SessionFinish } from './SessionFinish';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
-import { usePack, useServices } from '../../state/services';
+import { ServicesContext, usePack, useServices } from '../../state/services';
 import { DeepCard, isDeepOnly } from './DeepCards';
-import { FloorCard } from './FloorCards';
+import { FloorCard, ReadInstead } from './FloorCards';
 import { ListenCard } from './ListenCard';
 import { HookNotes, MediaCorner, ThemeNote } from '../memory/Hooks';
 import { NoticeCard } from './NoticeCard';
@@ -27,6 +27,7 @@ import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
 import { Icon } from '../../ui/components/Icon';
 import { ListenButtons } from '../../ui/components/Kit';
+import { ToolPill } from './CardBits';
 import { TapText } from './TapText';
 import { IntroCard } from './IntroCard';
 import { AnswerLines, GuessVerdict, TypedLine, verdictTitle } from './Verdict';
@@ -52,7 +53,33 @@ const DAY = 86_400_000;
 /** situation line of a practised item (the "today I can…" close). */
 const situationOf = (x: DeepItem): string | undefined => stepOf(x)?.task.situation;
 
+/** ADR-0084: what the learner switched off for the rest of this lesson ("Can't listen now", "Can't speak now"). */
+interface Quiet {
+  /** the lesson's session id: a new lesson starts with sound and speaking back */
+  id: string;
+  listen: boolean;
+  speak: boolean;
+}
+
 export function SessionRunner({ id, query }: { id: string; query: Record<string, string> }) {
+  const s = useServices();
+  const [q, setQ] = useState<Quiet>({ id, listen: false, speak: false });
+  const quiet = q.id === id ? q : { id, listen: false, speak: false };
+  // ADR-0084: after "Can't listen now" every card of this lesson sees a player with no clips and no sound effects (so
+  // no play button, no auto audio, no sting or chime — the stamp moment included); the Sounds setting is not changed
+  const lessonServices = useMemo(() => {
+    if (!quiet.listen) return s;
+    const { tts: _tts, ...rest } = s;
+    return { ...rest, clips: quietClips(s.clips), sfx: quietSfx(s.sfx) };
+  }, [s, quiet.listen]);
+  return (
+    <ServicesContext.Provider value={lessonServices}>
+      <LessonRunner id={id} query={query} quiet={quiet} onQuiet={(x) => setQ({ ...quiet, ...x })} />
+    </ServicesContext.Provider>
+  );
+}
+
+function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record<string, string>; quiet: Quiet; onQuiet(x: Partial<Omit<Quiet, 'id'>>): void }) {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
@@ -102,6 +129,8 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   /** §26.3 clean run before a deeper spiral pass: current item and the answers so far. */
   const [clean, setClean] = useState<{ idx: number; results: SubmitResult[] }>({ idx: 0, results: [] });
   const shownAt = useRef(0);
+  /** ADR-0084: the card on which "Can't listen now" was tapped (its short note shows there) */
+  const quietAt = useRef<number | undefined>(undefined);
   /** the calm close sheet (X or browser back); answers are already saved, so leaving loses nothing */
   const [leaving, setLeaving] = useState(false);
   /** ADR-0055 addendum: a way to speak on this device (recogniser or recorder) — the optional "Say it" card needs one */
@@ -272,9 +301,9 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   useEffect(() => {
     if (!resumable || !profileId || phase === 'loading') return;
     const now = s.clock.now();
-    const value = done ? null : resumePoint({ lang, plannedMinutes: minutes, context: query.context ?? 'home', soundOff: query.sound === 'off', done: i, total: items.length, dayKey: s.clock.localDayKey(now), scenes: seenScenes.current });
+    const value = done ? null : resumePoint({ lang, plannedMinutes: minutes, context: query.context ?? 'home', soundOff: query.sound === 'off' || quiet.listen, done: i, total: items.length, dayKey: s.clock.localDayKey(now), scenes: seenScenes.current });
     void s.repos.core.putSetting({ profileId, key: RESUME_KEY, value, updatedAt: now.getTime() });
-  }, [resumable, profileId, i, done, phase === 'loading']);
+  }, [resumable, profileId, i, done, phase === 'loading', quiet.listen]);
   // ADR-0080: a chime still waiting for the voice is dropped once the lesson moves to the next card (or closes), so it
   // never sounds late over a later card or a miss
   useEffect(() => () => s.sfx.cancel(), [s, i]);
@@ -287,7 +316,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
     if (planned && firstShown.current === undefined) firstShown.current = i;
   }, [planned]);
   useEffect(() => {
-    const st = stingFor(items, i, rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off'), firstShown.current ?? i);
+    const st = stingFor(items, i, rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off' || quiet.listen), firstShown.current ?? i);
     if (st) s.sfx.card(st.step, st.total);
   }, [s, i]);
 
@@ -295,6 +324,24 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
   const pack = entry.pack;
   const item = items[i];
   const step = stepOf(item);
+  /** ADR-0084: "Can't listen now" — this card and the rest of the lesson in their reading versions. No answer, no
+   * evidence: the tap writes nothing; the floor report notes where it happened. */
+  function cantListenNow() {
+    s.clips.stop();
+    s.sfx.cancel();
+    quietAt.current = i;
+    setFloorReport((f) => (f ? floorAfterSwitch(f, items, i, 'listen') : f));
+    setItems((xs) => cantListen(xs, i));
+    onQuiet({ listen: true });
+  }
+  /** ADR-0084: "Can't speak now" — the reading version instead and no speaking step for the rest of the lesson (speaking
+   * is its own track and never blocks unit mastery, so nothing is lost or counted). */
+  function cantSpeakNow() {
+    s.clips.stop();
+    setFloorReport((f) => (f ? floorAfterSwitch(f, items, i, 'speak') : f));
+    setItems((xs) => cantSpeak(xs, i));
+    onQuiet({ speak: true });
+  }
   const next = () => {
     s.clips.stop();
     setGuess(undefined);
@@ -330,7 +377,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
    */
   /** ADR-0080: reward sounds only in a screen lesson with sound on (never car, commute or audio-only contexts). */
   function rewardSound(): boolean {
-    return rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off');
+    return rewardSoundAllowed((query.context ?? 'home') as PickerContext, query.sound === 'off' || quiet.listen);
   }
 
   function rewardAnswer(r: SubmitResult, reask: boolean) {
@@ -543,9 +590,35 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
 
   // ADR-0055 addendum: one optional "Say it" card per lesson, on a line just heard (home/desk, sound on, a microphone);
   // not in the very first lesson of onboarding (first win first, UI_SPEC §3.1)
-  const say = mic && query.first !== '1' ? sayItOffer({ items, context: (query.context ?? 'home') as PickerContext, soundOff: query.sound === 'off', microphone: true, playable: (h) => s.clips.has(lang, h) }) : undefined;
+  const say = mic && query.first !== '1' ? sayItOffer({ items, context: (query.context ?? 'home') as PickerContext, soundOff: query.sound === 'off' || quiet.listen, microphone: true, playable: (h) => s.clips.has(lang, h) }) : undefined;
+  // ADR-0084: "Can't speak now" is always offered on the Say it card; it turns into the line to read (nothing graded)
   const sayCard =
-    say && say.at === i ? <SayIt lang={pack.manifest.bcp47} line={{ text: say.line.text, playModel: () => void s.clips.play(lang, say.line.clipHash) }} normalise={(x) => pack.text.normalise(x).folded} /> : undefined;
+    say && say.at === i ? (
+      quiet.speak ? (
+        <ReadInstead text={say.line.text} pack={pack} />
+      ) : (
+        <SayIt lang={pack.manifest.bcp47} line={{ text: say.line.text, playModel: () => void s.clips.play(lang, say.line.clipHash) }} normalise={(x) => pack.text.normalise(x).folded} onCantSpeak={cantSpeakNow} />
+      )
+    ) : undefined;
+  // ADR-0084: "Can't listen now" on a card that needs sound (screen lessons with sound on; never car or audio-only)
+  const offerQuiet = quietSwitchOffered((query.context ?? 'home') as PickerContext, query.sound === 'off');
+  const listenTool =
+    item && offerQuiet && !quiet.listen && needsSound(item) ? (
+      <span className="quiet-tool">
+        <ToolPill icon="mute" short={t('quiet.listenShort')} label={t('quiet.listen')} onClick={cantListenNow} testId="cant-listen" />
+      </span>
+    ) : undefined;
+  const speakTool =
+    item && !quiet.speak && needsSpeaking(item) ? (
+      <span className="quiet-tool">
+        <ToolPill icon="micOff" short={t('quiet.speakShort')} label={t('quiet.speak')} onClick={cantSpeakNow} testId="cant-speak" />
+      </span>
+    ) : undefined;
+  const quietNote = quietAt.current === i && quiet.listen ? (
+    <p className="muted small quiet-note" role="status" data-testid="quiet-note">
+      {t('quiet.soundOffNote')}
+    </p>
+  ) : null;
   const floorExtra = (it: PlanItem) => {
     const th = themeRef.current;
     if (!th) return undefined;
@@ -558,9 +631,16 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
       <LessonShell {...shell}>
         {breakNote}
         {i === 0 && <LevelCoverageNote entry={entry} chosen={pl.selfRatedLevel} />}
+        {quietNote}
+        {isDeepOnly(item) && (listenTool || speakTool) && (
+          <div className="card-tools">
+            {listenTool}
+            {speakTool}
+          </div>
+        )}
         {isDeepOnly(item) ? (
           <DeepCard
-            key={i}
+            key={`${i}:${quiet.listen ? 'q' : ''}:${quiet.speak ? 's' : ''}`}
             item={item}
             all={items}
             pack={pack}
@@ -573,8 +653,10 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
           />
         ) : item.kind === 'listen' ? (
           <ListenCard
-            key={i}
+            key={`${i}:${quiet.listen ? 'q' : ''}`}
             task={(item as Extract<PlanItem, { kind: 'listen' }>).listen}
+            read={!!(item as Extract<PlanItem, { kind: 'listen' }>).read}
+            tool={listenTool}
             pack={pack}
             clips={s.clips}
             now={() => s.clock.now().getTime()}
@@ -585,7 +667,7 @@ export function SessionRunner({ id, query }: { id: string; query: Record<string,
             onDone={next}
           />
         ) : (
-          <FloorCard key={i} now={() => s.clock.now().getTime()} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={helpLangs(profile)} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
+          <FloorCard key={`${i}:${quiet.listen ? 'q' : ''}`} tool={listenTool} now={() => s.clock.now().getTime()} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={helpLangs(profile)} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
         )}
         <p className="muted small unreviewed-note">{t('common.unreviewed')}</p>
       </LessonShell>

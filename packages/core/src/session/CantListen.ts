@@ -5,6 +5,7 @@
 import { DEEP_OUTPUT } from '../config/defaults';
 import type { PickerContext } from '../model/enums';
 import type { FloorReport } from '../model/rows';
+import type { ClipPlayer, Sfx } from '../ports/platform';
 import type { DeepItem } from './DeepSessionTemplate';
 
 /** Audio-only contexts (the commute player): the lesson is sound by nature there, so neither switch is offered. */
@@ -106,5 +107,28 @@ export function floorAfterSwitch(floor: FloorReport, before: readonly DeepItem[]
     ...(ahead(floor.slots.voiceFirst) ? { voiceFirst: 'text-fallback' as const } : {}),
     ...(ahead(floor.slots.natural) ? { naturalSource: 'text' as const } : {}),
     ...(floor.soundOffAt ? {} : { soundOffAt: id }),
+  };
+}
+
+/**
+ * The lesson's audio after "Can't listen now": no clip is available or played (so no play button shows and nothing
+ * starts on its own), and `stop` still stops what the real player is playing.
+ */
+export function quietClips(real: ClipPlayer): ClipPlayer {
+  return {
+    has: () => false,
+    play: () => Promise.resolve(false),
+    stop: () => real.stop(),
+    url: () => undefined,
+  };
+}
+
+/** No sound effects (card sting, chimes) for the rest of the lesson; the learner's Sounds setting is not changed. */
+export function quietSfx(real: Sfx): Sfx {
+  return {
+    play: () => undefined,
+    card: () => undefined,
+    cancel: () => real.cancel(),
+    setEnabled: () => undefined,
   };
 }

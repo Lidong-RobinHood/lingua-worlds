@@ -716,6 +716,27 @@ Fillers come from the pack: `world.scenes`, `natural` layers of known units, PD 
 
 Unit tests: Say it is offered on the natural line, else the opener; not for lines over `SAY_IT`, without a clip, or with an unplayable clip; never with sound off, without a microphone, or outside home/desk; one offer per plan. Resumed plan: opener present, one scene, ≤ `OPENER_SEC.later`, a different scene when one exists, the seen scene when it is the only one.
 
+### 9.5b "Can't listen now" / "Can't speak now" inside a lesson (ADR-0084)
+- `cantListen(items, at)` re-maps the plan item the learner is on and every later one to its sound-off version (the
+  text-first fallback of §9.1): opener → TL scene text (its listening question dropped), natural-speed moment → TL text of
+  ≥ `NATURAL_MOMENT_MIN.textTokens` (the plan stores this text delivery as `textAlt` when it picks an audio moment; it is
+  the same lines when they reach the minimum, else the pick a sound-off plan makes from the same order — no extra random
+  draw, so the plan is unchanged), listening exercise → `read` (sentence shown, same options), deep input → text first,
+  fluency → `reread-timed`, spoken output → written. Earlier items are untouched; ids, order and count stay.
+- `floorAfterSwitch` updates the `FloorReport`: a slot still ahead reports its sound-off delivery (`voiceFirst:
+  'text-fallback'`, `naturalSource: 'text'`), a slot already delivered keeps its report; `soundOffAt` / `speakingOffAt`
+  name the plan item of the switch. All five slots stay in the plan; `output` stays `verified`.
+- `cantSpeak(items, at)`: no speaking step from there on (spoken output → written, shadowing → `relisten-faster`).
+- Neither switch writes evidence (no event, rating, lapse or miss); replacement items are graded by their own rules (the
+  reading version of a meaning exercise is the existing no-audio fallback: `quiz`, weight 0.5, never mastery-eligible).
+  Offered only in screen contexts with sound on (`quietSwitchOffered`), never in audio-only contexts or the car.
+
+Unit tests: every sound step from the tap on becomes its sound-off version, earlier steps stay; natural moment as text
+meets the token minimum; opener drops its question; idempotent; deep plans (input, fluency, written output); can't speak
+removes speaking steps only; report per slot before/after the tap; offered contexts. Property: a switch at any step of
+1,000 random 2/5/15-min plans keeps every slot, leaves no step that needs sound or speaking, and the natural moment ahead
+meets the text minimum.
+
 ### 9.6 Immersion dial (per language, 1–4)
 | Dial | Instructions | Feedback | Explanations | Support-language glosses |
 |---|---|---|---|---|

@@ -46,5 +46,7 @@ export const speechZh: Record<SpeechKey, string> = {
   'speak.routeNow': '本机当前方式',
   'speak.sayIt.title': '跟着说',
   'speak.sayIt.help': '可选：大声说出这句话，再和示范对比。不计分。',
+  "speak.cantSpeak": "现在不方便说：改为阅读",
+  "speak.cantSpeakShort": "不方便说",
   'speak.sheet.title': '大声说出来',
 };

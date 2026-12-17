@@ -46,6 +46,8 @@ export const speechEn = {
   'speak.routeNow': 'On this device now',
   'speak.sayIt.title': 'Say it',
   'speak.sayIt.help': 'Optional: say the line aloud, then compare with the model. Nothing is graded.',
+  "speak.cantSpeak": "Can't speak now: read instead",
+  "speak.cantSpeakShort": "Can't speak",
   'speak.sheet.title': 'Say it aloud',
 } as const;
 
