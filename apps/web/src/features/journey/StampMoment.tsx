@@ -1,7 +1,8 @@
 // ADR-0056 stamp moment, design A (ADR-0083, owner 17 Dec 2026): finish → stamp → hop → "Next stop". The passport
 // gets its stamp ("I was there" — a visit, never a score, never taken away), shown big; three big numbers (recalled,
-// new, most in a row) count up; then the train token hops along the rail to where the stamps now put it (a short
-// sound when reward sounds are allowed; reduced motion shows the new place at once), and ONE button, "Next stop",
+// new, most in a row) count up; then the night train drives along the rail to where the stamps now put it (ADR-0083
+// addendum: a soft clack-clack when reward sounds are allowed; reduced motion shows the new place at once, silently),
+// and ONE button, "Next stop",
 // starts the next lesson the way the Journal's Board does. The journal line, the voice note, the real-life tips and
 // the honest note that mastery is checked elsewhere are one tap away ("More"). Mastery is not touched. When the next
 // lesson would have nothing to do, the main action is the Journal's calm alternative (the bookshop), never a dead end.
@@ -19,6 +20,7 @@ import { focusOnMount } from '../../ui/components/focusOnMount';
 import { Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
 import { Rail } from '../../ui/components/journey/Rail';
+import { railDriveSeconds } from '../../ui/components/journey/railGeom';
 import { glossOf } from '../../ui/components/journey/vars';
 import { HOME_PREFS, boardHref, hopSound, railLabel, railStops, stampAction, type HomePrefs } from './board';
 import { planSession, ticketOf } from '../session/planSession';
@@ -32,7 +34,7 @@ import { plotLineId } from './plotText';
 import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
 
-/** ms before the token hops: the stamp lands first (matches rail.css on the stamp moment). */
+/** ms before the train drives off: the stamp lands first (matches --hop-delay on the stamp moment, journey.css). */
 const HOP_AT = 1300;
 
 // ADR-0062: the chapter's closing scene and the first-day tour, each its own chunk
@@ -97,14 +99,24 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const hop = before && after ? railHop(before, after) : undefined;
   const nextPlaceId = after?.nextPlaceId ?? placeId;
 
-  // ADR-0083: the token hops once the stamp has landed; the sound with it only when it really moves, reward sounds are
-  // allowed and motion is full (reduced motion shows the new place at once, silently)
+  // ADR-0083 addendum: the train drives off once the stamp has landed; the clack-clack with it only when it really
+  // moves, reward sounds are allowed and motion is full (reduced motion shows the new place at once, silently; focus
+  // mode keeps it quiet in the adapter). Leaving the screen stops it.
   const sound = hopSound(hop, chime, s.appearance.resolve(s.appearance.readPrefs()).motion === 'reduced');
+  const driveStops = after && journey ? railStops(after, journey) : [];
+  const driveS = sound && hop ? railDriveSeconds(driveStops.length, hop.from, hop.at, driveStops.findIndex((x) => x.kind === 'next')) : 0;
   useEffect(() => {
-    if (!sound) return;
-    const id = setTimeout(() => s.sfx.play('hop'), HOP_AT + 250);
-    return () => clearTimeout(id);
-  }, [s, sound]);
+    if (!sound || !driveS) return;
+    let started = false;
+    const id = setTimeout(() => {
+      started = true;
+      s.sfx.drive(driveS);
+    }, HOP_AT);
+    return () => {
+      clearTimeout(id);
+      if (started) s.sfx.cancel();
+    };
+  }, [s, sound, driveS]);
 
   // the next lesson planned the way the Journal plans it (after this lesson's answers are stored)
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);

@@ -1,5 +1,6 @@
 // ADR-0083 (design A, owner decision 17 Dec 2026): the rail that moves on and the surprise chest. The ES proof
-// (golden rule 2): the token stands where the story really is, hops on at the stamp moment (not under reduced motion),
+// (golden rule 2): the night train stands where the story really is, drives along the drawn rail to its new place at the
+// stamp moment (ADR-0083 addendum; not under reduced motion),
 // "Next stop" starts the next lesson the way Board does, and a chest waiting on the rail opens to a cosmetic find that
 // lands in the album on Me. Axe in light and dark; nothing leaves the device.
 import AxeBuilder from '@axe-core/playwright';
@@ -16,7 +17,40 @@ async function axeBoth(page: Page) {
   await page.emulateMedia({ colorScheme: 'light' });
 }
 
-test('ES: the token hops on after a visit, and "Next stop" starts the next lesson like Board', async ({ page }) => {
+/** Samples the train during its drive (in the rail's viewBox units): where its middle is, how far along the path the
+ * animation is, and how far the middle is from the drawn new stretch of line. */
+async function sampleDrive(rail: ReturnType<Page['getByTestId']>, ms: number) {
+  return rail.evaluate(
+    (el, ms) =>
+      new Promise<{ t: number; x: number; y: number; d: number; off: number }[]>((resolve) => {
+        const svg = el.querySelector('svg')!;
+        const train = el.querySelector('.rail-train') as SVGGElement;
+        const path = el.querySelector('.rail-new') as SVGPathElement;
+        const pts: [number, number][] = [];
+        const len = path.getTotalLength();
+        for (let i = 0; i <= 80; i++) {
+          const p = path.getPointAtLength((len * i) / 80);
+          pts.push([p.x, p.y]);
+        }
+        const out: { t: number; x: number; y: number; d: number; off: number }[] = [];
+        const t0 = performance.now();
+        const tick = () => {
+          // the train's own origin (its middle), through the drive's offset path, in the rail's viewBox units
+          const q = new DOMPoint(0, 0).matrixTransform(train.getScreenCTM()!).matrixTransform(svg.getScreenCTM()!.inverse());
+          const x = q.x;
+          const y = q.y;
+          const d = Math.min(...pts.map(([px, py]) => Math.hypot(px - x, py - y)));
+          out.push({ t: performance.now() - t0, x, y, d, off: parseFloat(getComputedStyle(train).offsetDistance) || 0 });
+          if (performance.now() - t0 < ms) setTimeout(tick, 60);
+          else resolve(out);
+        };
+        tick();
+      }),
+    ms,
+  );
+}
+
+test('ES: the train drives on along the rail after a visit, and "Next stop" starts the next lesson like Board', async ({ page }) => {
   test.setTimeout(240_000);
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
@@ -33,19 +67,36 @@ test('ES: the token hops on after a visit, and "Next stop" starts the next lesso
   const moment = page.getByTestId('stamp-moment');
   await moment.waitFor();
   const hop = moment.getByTestId('stamp-rail');
-  // the first of three visits to chapter 1's place moves the token a third of the way — and it is shown hopping
+  // the first of three visits to chapter 1's place moves the train a third of the way — and it drives there along the
+  // drawn line (its middle stays on the line, it only goes forward, up the screen), then stands still at the new place
   await expect(hop).toHaveAttribute('data-at', '0.33');
   await expect(hop).toHaveAttribute('data-hop', '');
-  expect(await hop.locator('.rail-token').evaluate((el) => getComputedStyle(el).animationName)).toBe('rail-hop');
+  const train = hop.getByTestId('rail-train');
+  expect(await train.evaluate((el) => getComputedStyle(el).animationName)).toBe('rail-drive');
+  const secs = Number(await hop.getAttribute('data-drive-s'));
+  expect(secs).toBeGreaterThanOrEqual(1.5);
+  expect(secs).toBeLessThanOrEqual(2.5);
+  const samples = await sampleDrive(hop, 1300 + secs * 1000 + 600);
+  const moving = samples.filter((p) => p.off > 0.5 && p.off < 99.5);
+  expect(moving.length).toBeGreaterThanOrEqual(5);
+  for (let k = 1; k < samples.length; k++) expect(samples[k]!.off).toBeGreaterThanOrEqual(samples[k - 1]!.off - 0.01);
+  for (const p of moving) expect(p.d).toBeLessThan(2);
+  expect(moving[moving.length - 1]!.y).toBeLessThan(moving[0]!.y);
+  const end = samples[samples.length - 1]!;
+  expect(end.off).toBe(100);
   // big numbers, the details behind "More"
   await expect(moment.locator('.j-facts.j-big li')).toHaveCount(3);
   await expect(moment.getByTestId('stamp-more')).not.toHaveAttribute('open', '');
   await expect(moment.getByTestId('stamp-next')).toBeInViewport({ ratio: 1 });
   await expect(moment).not.toContainText(/streak|XP|points|overdue|missed/i);
   await axeBoth(page);
-  // reduced motion: no hop, the new state at once
+  // reduced motion: no drive, the train simply fades in at its new place (no offset path) — the very spot where the
+  // drive ended
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  expect(await hop.locator('.rail-token').evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+  expect(await train.evaluate((el) => getComputedStyle(el).animationName)).toBe('rail-appear');
+  expect(await train.evaluate((el) => getComputedStyle(el).offsetPath)).toBe('none');
+  const calm = await sampleDrive(hop, 0);
+  expect(Math.abs(calm[0]!.x - end.x) + Math.abs(calm[0]!.y - end.y)).toBeLessThan(0.5);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 
   // "Next stop" = Board: the place screen of the next stop with the remembered time and place

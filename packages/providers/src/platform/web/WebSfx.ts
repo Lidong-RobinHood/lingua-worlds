@@ -43,11 +43,6 @@ export const SFX_NOTES: Record<SfxCue, SfxNote[]> = {
     { f: 1047, at: 0.33, len: 0.35, gain: 0.16, wave: 'triangle' },
   ],
   tap: [{ f: 660, at: 0, len: 0.04, gain: 0.06, wave: 'sine' }],
-  // ADR-0083: the token hops to its next place on the rail — a short soft up-step (D5 → A5)
-  hop: [
-    { f: 587, at: 0, len: 0.08, gain: 0.12, wave: 'sine' },
-    { f: 880, at: 0.09, len: 0.16, gain: 0.13, wave: 'triangle' },
-  ],
   // ADR-0083: a surprise chest opens — a bright rising sparkle (C6 – E6 – G6 – C7 – E7)
   chest: [
     { f: 1047, at: 0, len: 0.1, gain: 0.12, wave: 'triangle' },
@@ -82,6 +77,34 @@ export function cardSting(step: number, total: number): SfxNote[] {
     { f: f(0), at: 0, len: 0.09, gain: 0.06, wave: 'triangle' },
     { f: f(2), at: 0.07, len: 0.2, gain: 0.06, wave: 'sine' },
   ];
+}
+
+/**
+ * ADR-0083 addendum (owner 17 Dec 2026, "train drives the rail"): the night train's drive of `seconds` — pure and
+ * deterministic. Rail joints are evenly spaced along the way; the train passes them on the drive's ease-in-out
+ * (the CSS `cubic-bezier(0.37, 0, 0.63, 1)` ≈ a sine ease), so the clack-clack is slow at the start, quick in the
+ * middle and slow again on arrival. Each joint is a soft low "clack-clack" (two short low tones with a tiny click on
+ * top); the clacks fade out over the drive; then a gentle two-note arrival chime (no whistle). Quieter than the chime.
+ */
+export function trainNotes(seconds: number): SfxNote[] {
+  const dur = Math.max(0.5, Math.min(3, seconds));
+  const joints = Math.max(3, Math.round(dur * 2.4));
+  const out: SfxNote[] = [];
+  const r3 = (x: number) => Math.round(x * 1000) / 1000;
+  const clack = (at: number, f: number, gain: number) => {
+    out.push({ f, at: r3(at), len: 0.06, gain: r3(gain), wave: 'triangle' });
+    out.push({ f: 1100, at: r3(at), len: 0.02, gain: r3(gain * 0.3), wave: 'sine' });
+  };
+  for (let k = 1; k <= joints; k++) {
+    const share = (k - 0.5) / joints; // the joint's place along the way
+    const t = (dur * Math.acos(1 - 2 * share)) / Math.PI; // when the eased drive reaches it
+    const gain = 0.07 * (1 - 0.6 * (t / dur));
+    clack(t, 140, gain);
+    if (t + 0.085 < dur) clack(t + 0.085, 118, gain * 0.85);
+  }
+  out.push({ f: 659.26, at: r3(dur + 0.05), len: 0.25, gain: 0.06, wave: 'sine' });
+  out.push({ f: 880, at: r3(dur + 0.17), len: 0.4, gain: 0.055, wave: 'sine' });
+  return out;
 }
 
 /** Focus mode (UI_SPEC §8) is a root attribute; decoration like the card sting stays off there. */
@@ -121,6 +144,8 @@ export class WebSfx implements Sfx {
   private ctx: MiniCtx | undefined;
   /** Bumped by every play() and cancel(): a waiting cue from an older generation is dropped. */
   private gen = 0;
+  /** The drive's tones already handed to the audio context: cancel() stops them (the learner left the screen). */
+  private driving: { stop(t: number): void }[] = [];
   constructor(
     private enabled = false,
     private readonly makeCtx: () => MiniCtx | undefined = () => {
@@ -146,6 +171,35 @@ export class WebSfx implements Sfx {
 
   cancel(): void {
     this.gen++;
+    this.stopDrive();
+  }
+
+  drive(seconds: number): void {
+    this.stopDrive();
+    if (!this.enabled) return;
+    let skip = false;
+    try {
+      skip = this.quiet() || this.voice.busy();
+    } catch {
+      skip = true;
+    }
+    if (skip) return;
+    this.wake();
+    this.driving = this.notes(trainNotes(seconds));
+  }
+
+  private stopDrive(): void {
+    const list = this.driving;
+    this.driving = [];
+    if (!list.length) return;
+    const now = this.ctx?.currentTime ?? 0;
+    for (const o of list) {
+      try {
+        o.stop(now);
+      } catch {
+        // already stopped
+      }
+    }
   }
 
   card(step: number, total: number): void {
@@ -180,14 +234,18 @@ export class WebSfx implements Sfx {
     } catch {
       busy = false;
     }
-    if (!busy) return this.notes(SFX_NOTES[cue]);
+    if (!busy) {
+      this.notes(SFX_NOTES[cue]);
+      return;
+    }
     if (tries < WAIT_TRIES) this.later(() => this.afterVoice(cue, tries + 1, gen), WAIT_MS);
   }
 
-  private notes(list: readonly SfxNote[]): void {
+  private notes(list: readonly SfxNote[]): { stop(t: number): void }[] {
+    const started: { stop(t: number): void }[] = [];
     try {
       const ctx = this.ctx;
-      if (!ctx) return;
+      if (!ctx) return started;
       const t0 = ctx.currentTime + 0.01;
       for (const n of list) {
         const osc = ctx.createOscillator();
@@ -201,9 +259,11 @@ export class WebSfx implements Sfx {
         g.connect(ctx.destination);
         osc.start(t0 + n.at);
         osc.stop(t0 + n.at + n.len + 0.02);
+        started.push(osc);
       }
     } catch {
       // sound is decoration: a refused or missing audio context is ignored
     }
+    return started;
   }
 }

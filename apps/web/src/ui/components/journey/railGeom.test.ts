@@ -1,6 +1,6 @@
 // ADR-0083 rail geometry: the window follows the token, the drawn line and the token's point agree.
 import { describe, expect, it } from 'vitest';
-import { railPath, railPoint, railWindow } from './railGeom';
+import { driveSeconds, railLength, railPath, railPoint, railPose, railWindow } from './railGeom';
 
 describe('rail geometry (ADR-0083)', () => {
   it('shows up to four stops, one before the token, bottom to top', () => {
@@ -32,5 +32,37 @@ describe('rail geometry (ADR-0083)', () => {
     expect(w.lo).toBeLessThanOrEqual(1);
     expect(w.hi).toBeGreaterThanOrEqual(3);
     expect(w.pts).toHaveLength(w.hi - w.lo + 1);
+  });
+});
+
+describe('the train on the rail (ADR-0083 addendum: train drives the rail)', () => {
+  it('stands on the line, facing up the screen at a stop and along the bend between stops', () => {
+    const w = railWindow(5, [1]);
+    for (const x of [0, 1, 1.33, 2.5, 3]) {
+      const pose = railPose(w, x);
+      const p = railPoint(w, x);
+      expect(Math.abs((pose.x / 300) * 100 - p.left)).toBeLessThan(0.2);
+      expect(Math.abs((pose.y / w.h) * 100 - p.top)).toBeLessThan(0.2);
+    }
+    expect(railPose(w, 1).deg).toBeCloseTo(-90, 0);
+    const mid = railPose(w, 1.5).deg;
+    expect(mid).toBeGreaterThan(-180);
+    expect(mid).toBeLessThan(0);
+    expect(Math.abs(mid + 90)).toBeGreaterThan(10);
+    expect(railPose(railWindow(1, [0]), 0)).toEqual({ x: 120, y: 40, deg: -90 });
+  });
+
+  it('measures the way driven, and the drive lasts 1.5–2.5 s, longer for a longer way', () => {
+    const w = railWindow(5, [0, 2]);
+    const one = railLength(w, 0, 1);
+    expect(one).toBeGreaterThan(92);
+    expect(one).toBeLessThan(130);
+    expect(railLength(w, 0, 2)).toBeCloseTo(one + railLength(w, 1, 2), 0);
+    expect(railLength(w, 1, 1)).toBe(0);
+    expect(driveSeconds(0)).toBe(1.5);
+    expect(driveSeconds(35)).toBe(1.5);
+    expect(driveSeconds(one)).toBeGreaterThan(1.5);
+    expect(driveSeconds(one * 2)).toBeGreaterThan(driveSeconds(one));
+    expect(driveSeconds(10_000)).toBe(2.5);
   });
 });

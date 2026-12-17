@@ -68,6 +68,14 @@
   for the owner, 2026-12-17 — an S-curved line of circles drawn by code from numbers (cubic curves between stops in a
   fixed zigzag), stop rings, a check mark, small visit dots and a round token with the app's existing train icon. No map
   data, no third-party art, no image files; it copies no other app's path or lesson map. Licence CC BY 4.0.
+- **Night train on the rail** (`apps/web/src/ui/components/journey/TrainArt.tsx`, drive in `Rail.tsx`, `railGeom.ts`,
+  `rail.css`; ADR-0083 addendum "train drives the rail"): own SVG by Claude Code for the owner, 2026-12-17. It is a
+  top-down engine and carriage made from rectangles, one path and circles, with lit window rectangles, a radial-gradient
+  headlight glow and three steam circles. It is coloured with the pack's own train and glass colours. It is a generic
+  toy-train shape; no railway company's livery and no game's or app's train art was used or traced. The drive's
+  **clack-clack and arrival chime** (`trainNotes` in `packages/providers/src/platform/web/WebSfx.ts`) are synthesised
+  oscillator tones written as code, with no audio files and no recordings. Licence CC BY 4.0. It replaces the round token
+  with the app's train icon.
 - **Surprise chest** (`apps/web/src/ui/components/journey/ChestArt.tsx`): own SVG by Claude Code for the owner,
   2026-12-17 — a box, a rounded lid, bands, a lock and three spark dots from rectangles, one path and circles, coloured with the app's
   tokens. Generic shape; no game's or app's chest artwork was used or traced. Licence CC BY 4.0.
