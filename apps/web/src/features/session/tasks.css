@@ -94,7 +94,9 @@
 .fb-more > summary::before, details.meaning > summary::before { content: none; }
 .fb-more > summary .icon, details.meaning > summary .icon { color: var(--c-primary); }
 .fb-more[open] > summary, details.meaning[open] > summary { border-color: var(--c-primary); }
-.fb-more > .stack { margin-top: var(--s-2); animation: lw-tip-in var(--d-base) ease-out backwards; }
+.fb-more > .stack { margin-top: var(--s-2); }
+/* animate only when opened: inside a closed <details> Chromium never advances an animation (it would never finish) */
+.fb-more[open] > .stack { animation: lw-tip-in var(--d-base) ease-out backwards; }
 .intro-card .badge { display: inline-flex; align-items: center; gap: var(--s-1); align-self: flex-start; }
 @media (prefers-reduced-motion: reduce) { .step-dots li[aria-current='step'], .fb-more > .stack { animation: none; } }
 @media (max-height: 560px) {
