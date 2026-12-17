@@ -4,12 +4,13 @@
 // it, facing along the line; on the stamp moment it drives the drawn line from where it stood before the visit (CSS
 // offset-path along the same curves, ease-in-out, the line filling behind it), lets off a puff of steam on arrival and
 // the next stop's ring pulses once. Reduced motion or focus mode: no drive, the train fades in at its new place. On the
-// Journal its windows glow softly now and then (not under reduced motion). Visits of the current chapter are small pips
+// Journal its windows glow softly now and then (not under reduced motion). The stop it stands on keeps a visible ring
+// over it; the stop names are placed where they touch neither the train nor anything else drawn (railLabels). Visits of the current chapter are small pips
 // on the way to the next stop. A waiting surprise chest sits on the rail just ahead of the train. One labelled image for
 // screen readers; the chest is a real button. No language knowledge here. Own work (DESIGN_PROVENANCE.md).
 import type { CSSProperties } from 'react';
 import type { RailStopKind } from '@lw/core';
-import { RAIL_W, driveSeconds, railLength, railPath, railPoint, railPose, railWindowFor } from './railGeom';
+import { LABEL_EM, RAIL_W, driveSeconds, railLabels, railLength, railObstacles, railPath, railPoint, railPose, railWindowFor } from './railGeom';
 import { ChestArt } from './ChestArt';
 import { TRAIN_FUNNEL, TrainArt } from './TrainArt';
 import './rail.css';
@@ -35,10 +36,21 @@ export function Rail({ stops, at, from, visit, tlLang, label, chest, testId = 'r
   const nextPt = next >= w.lo && next <= w.hi ? w.pts[next - w.lo] : undefined;
   const pips = visit && next > 0 && visit.need > 1 ? Array.from({ length: visit.need - 1 }, (_, k) => ({ x: next - 1 + (k + 1) / visit.need, done: k + 1 <= visit.n - 1 })) : [];
   // the chest waits half a stop ahead of the train (beside it at the end of the line)
-  const chestAt = chest ? railPoint(w, at + 0.5 <= w.hi ? at + 0.5 : Math.max(w.lo, at - 0.5)) : undefined;
+  const chestX = at + 0.5 <= w.hi ? at + 0.5 : Math.max(w.lo, at - 0.5);
+  const chestAt = chest ? railPoint(w, chestX) : undefined;
+  // the names go where they touch nothing drawn: not the train (before and after its drive), a stop, a visit dot, the
+  // chest or the line (owner, 17 Dec 2026)
+  const shown = stops.slice(w.lo, w.hi + 1);
+  const labels = railLabels(
+    w,
+    shown.map((s) => ({ name: s.name, next: s.kind === 'next' })),
+    railObstacles(w, { from: start, at, pips: pips.map((p) => p.x), ...(chest ? { chest: chestX } : {}), ...(next >= 0 ? { nextIndex: next } : {}) }),
+  );
+  // the stop the train stands on keeps a visible ring over it, so the train never hides it
+  const under = shown.findIndex((_, k) => Math.hypot(w.pts[k]![0] - pose.x, w.pts[k]![1] - pose.y) < 30);
   return (
     <div className="rail" data-testid={testId} data-at={Math.round(at * 100) / 100} {...(hop ? { 'data-hop': '', 'data-drive-s': seconds } : {})} style={{ aspectRatio: `${RAIL_W} / ${w.h}`, ...(hop ? { '--drive-s': `${seconds}s` } : {}) } as CSSProperties}>
-      <div className="rail-box" role="img" aria-label={label}>
+      <div className="rail-box" role="img" aria-label={label} style={{ '--lab': `${Math.round((LABEL_EM * 10000) / w.h) / 100}cqh` } as CSSProperties}>
         <svg viewBox={`0 0 ${RAIL_W} ${w.h}`} aria-hidden="true" focusable="false">
           <path className="rail-line" d={railPath(w, w.lo, w.hi)} />
           <path className="rail-done" d={railPath(w, w.lo, start)} />
@@ -60,6 +72,7 @@ export function Rail({ stops, at, from, visit, tlLang, label, chest, testId = 'r
           <g className="rail-train" data-testid="rail-train" transform={`translate(${pose.x} ${pose.y}) rotate(${pose.deg})`} style={hop ? ({ '--drive': `path('${drive}')` } as CSSProperties) : undefined}>
             <TrainArt />
           </g>
+          {under >= 0 && <circle className="rail-under" data-kind={shown[under]!.kind} cx={w.pts[under]![0]} cy={w.pts[under]![1]} r={shown[under]!.kind === 'next' ? 21 : 18} />}
           {hop && (
             <g className="rail-steam" transform={`translate(${Math.round(funnel.x * 10) / 10} ${Math.round(funnel.y * 10) / 10})`}>
               <circle r={4} />
@@ -68,12 +81,12 @@ export function Rail({ stops, at, from, visit, tlLang, label, chest, testId = 'r
             </g>
           )}
         </svg>
-        {stops.slice(w.lo, w.hi + 1).map((s, k) => {
-          const [x, y] = w.pts[k]!;
-          // names sit on the outer side of the bend, so the train travelling along the line never covers them
-          const left = x < RAIL_W / 2;
+        {shown.map((s, k) => {
+          const l = labels[k]!;
+          const pc = (u: number) => `${Math.round((u / RAIL_W) * 1000) / 10}%`;
+          const pos: CSSProperties = l.anchor === 'end' ? { right: pc(RAIL_W - l.x1) } : l.anchor === 'start' ? { left: pc(l.x0) } : { left: pc((l.x0 + l.x1) / 2) };
           return (
-            <span key={s.id} className="rail-name" data-kind={s.kind} data-side={left ? 'left' : 'right'} lang={tlLang} aria-hidden="true" style={{ top: `${(y / w.h) * 100}%`, ...(left ? { right: `${100 - (x / RAIL_W) * 100 + 7}%` } : { left: `${(x / RAIL_W) * 100 + 7}%` }) }}>
+            <span key={s.id} className="rail-name" data-kind={s.kind} data-side={l.side} data-anchor={l.anchor} lang={tlLang} aria-hidden="true" style={{ top: `${Math.round((((l.y0 + l.y1) / 2 / w.h) * 1000)) / 10}%`, maxWidth: pc(l.max), ...pos }}>
               {s.name}
             </span>
           );

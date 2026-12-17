@@ -3,7 +3,7 @@
    colours only (every pack, day and night, high contrast). Motion only without reduced motion and outside focus mode;
    transforms, offset-path and opacity only (no layout). Own work (DESIGN_PROVENANCE.md). */
 .rail { position: relative; height: clamp(210px, 34dvh, 330px); max-width: 100%; margin: 0 auto; }
-.rail-box { position: absolute; inset: 0; }
+.rail-box { position: absolute; inset: 0; container-type: size; }
 .rail svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .rail-line, .rail-done { fill: none; stroke-linecap: round; stroke-width: 12; }
 .rail-line { stroke: var(--c-line); }
@@ -16,9 +16,13 @@
 .rail-stop[data-kind='opens'] circle { stroke-dasharray: 4 5; }
 .rail-stop[data-kind='unwritten'] circle { stroke-dasharray: 2 5; opacity: 0.6; }
 .rail-check { fill: none; stroke: var(--c-on-primary); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-.rail-name { position: absolute; transform: translateY(-50%); max-width: 9.5em; font: 700 var(--t-sm)/1.15 var(--font-text); color: var(--c-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rail-name[data-side='left'] { text-align: right; }
-.rail-name[data-kind='next'] { color: var(--c-text); font-size: var(--t-md); }
+/* a stop's name: placed by railLabels clear of the train, the stops and the line; its size follows the drawing
+   (--lab = LABEL_EM viewBox units), within readable bounds */
+.rail-name { position: absolute; transform: translateY(-50%); font: 700 clamp(12px, var(--lab, 15px), 16px)/1.15 var(--font-text); color: var(--c-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-name[data-anchor='end'] { text-align: right; }
+.rail-name[data-anchor='middle'] { transform: translate(-50%, -50%); text-align: center; }
+.rail-name[data-kind='next'] { color: var(--c-text); font-size: clamp(13px, calc(var(--lab, 15px) * 16 / 15), 17px); }
+.rail-under { fill: none; stroke: var(--c-primary); stroke-width: 3; }
 .rail-name:is([data-kind='opens'], [data-kind='unwritten']) { font-weight: 500; }
 /* the night train: the pack's stripe colour for the body, the night glass colour for the lit windows and the lamp */
 .rail-train { --tr-body: var(--sc-train-stripe, var(--c-primary)); --tr-lit: var(--sn-glass, var(--c-accent)); }

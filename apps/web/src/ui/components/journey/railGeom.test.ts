@@ -1,6 +1,6 @@
 // ADR-0083 rail geometry: the window follows the token, the drawn line and the token's point agree.
 import { describe, expect, it } from 'vitest';
-import { driveSeconds, railLength, railPath, railPoint, railPose, railWindow } from './railGeom';
+import { driveSeconds, labelHits, nameEms, railLabels, railLength, railObstacles, railPath, railPoint, railPose, railWindow, railWindowFor, trainCircles } from './railGeom';
 
 describe('rail geometry (ADR-0083)', () => {
   it('shows up to four stops, one before the token, bottom to top', () => {
@@ -64,5 +64,50 @@ describe('the train on the rail (ADR-0083 addendum: train drives the rail)', () 
     expect(driveSeconds(one)).toBeGreaterThan(1.5);
     expect(driveSeconds(one * 2)).toBeGreaterThan(driveSeconds(one));
     expect(driveSeconds(10_000)).toBe(2.5);
+  });
+});
+
+describe('stop names never touch the train, a stop, a visit dot or the line (owner, 17 Dec 2026)', () => {
+  const names = ['Madrid', 'Valencia', 'Tarragona', 'Barcelona', 'Zaragoza', '東京', '京都', 'Marseille-Saint-Charles'];
+  // the fixture positions: on a stop, a third and two thirds of the way, a drive of a third, and a drive over a stop
+  const cases: { n: number; from: number; at: number; next: number; need?: number }[] = [
+    { n: 6, from: 0, at: 0, next: 1, need: 3 },
+    { n: 6, from: 0, at: 1 / 3, next: 1, need: 3 },
+    { n: 6, from: 1 / 3, at: 2 / 3, next: 1, need: 3 },
+    { n: 6, from: 2, at: 2, next: 3 },
+    { n: 6, from: 2.5, at: 3, next: 3 },
+    { n: 8, from: 4, at: 5, next: 5 },
+    { n: 3, from: 0, at: 1, next: 2 },
+  ];
+  for (const c of cases)
+    for (const shift of [0, 5])
+      it(`${c.n} stops, ${c.from.toFixed(2)} → ${c.at.toFixed(2)} (names from #${shift})`, () => {
+        const w = railWindowFor(c.n, c.from, c.at, c.next);
+        const pips = c.need ? Array.from({ length: c.need - 1 }, (_, k) => c.next - 1 + (k + 1) / c.need!) : [];
+        const obs = railObstacles(w, { from: c.from, at: c.at, pips, nextIndex: c.next });
+        const shown = w.pts.map((_, k) => ({ name: names[(k + w.lo + shift) % names.length]!, next: k + w.lo === c.next }));
+        const labels = railLabels(w, shown, obs);
+        labels.forEach((l) => {
+          expect(labelHits(l, obs)).toBe(0);
+          expect(l.x0).toBeGreaterThanOrEqual(-60);
+          expect(l.x1).toBeLessThanOrEqual(360);
+        });
+        // no two names on top of each other
+        for (let i = 0; i < labels.length; i++)
+          for (let j = i + 1; j < labels.length; j++) {
+            const a = labels[i]!;
+            const b = labels[j]!;
+            expect(a.x1 <= b.x0 || b.x1 <= a.x0 || a.y1 <= b.y0 || b.y1 <= a.y0).toBe(true);
+          }
+      });
+
+  it('the train itself is where it is drawn: its circles hold its middle and reach along the line', () => {
+    const w = railWindow(5, [1]);
+    const cs = trainCircles(w, 1);
+    const p = railPose(w, 1);
+    expect(cs.some((c) => Math.hypot(c.x - p.x, c.y - p.y) < 1)).toBe(true);
+    expect(Math.max(...cs.map((c) => Math.abs(c.y - p.y) + c.r))).toBeGreaterThan(30);
+    expect(nameEms('東京')).toBe(2);
+    expect(nameEms('Madrid')).toBeCloseTo(3.36, 5);
   });
 });

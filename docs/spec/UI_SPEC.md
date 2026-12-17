@@ -106,7 +106,9 @@ is chosen, offline badge, Settings); the ticket — "Next stop" and the city in 
 the target language, the daily ring on the stub, the time and place·sound chips and the ride line; under it the **rail**
 (departure, the main line's stops — visited with a check, next ringed, open plain, later dashed — the small night train
 (ADR-0083 addendum: own SVG, lit windows, facing along the line; its windows glow softly now and then, not under
-reduced motion) and,
+reduced motion; the stop it stands on keeps a visible ring over it; stop names sit on the outer side of the bend and
+never touch the train, a stop, a visit dot, the chest or the line — `railLabels` moves a name further out, to the inner
+side, below or above only when needed, inside a 320 px screen) and,
 when one waits, the **surprise chest**); then one gold **"▶ Board"** (or "Continue the ride" / the bookshop). The next
 stop is the story chapter's place (start/visit step) else today's place; the token stands (visit − 1) / need of the way
 to it and never moves back (`railView`). No window strip, kicker, from/to rows or ring caption. The milestone card, chapter

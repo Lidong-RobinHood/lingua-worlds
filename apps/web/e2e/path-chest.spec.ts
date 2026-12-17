@@ -19,6 +19,24 @@ async function axeBoth(page: Page) {
 
 /** Samples the train during its drive (in the rail's viewBox units): where its middle is, how far along the path the
  * animation is, and how far the middle is from the drawn new stretch of line. */
+/** Every stop name is clear of the train's body (screen boxes), and inside the viewport. */
+async function namesClear(page: Page, rail: ReturnType<Page['getByTestId']>) {
+  const r = await rail.evaluate((el) => {
+    const boxes = Array.from(el.querySelectorAll('.tr-body')).map((b) => b.getBoundingClientRect());
+    return Array.from(el.querySelectorAll('.rail-name')).map((n) => {
+      const a = n.getBoundingClientRect();
+      const hit = boxes.some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
+      return { name: n.textContent, hit, left: a.left, right: a.right };
+    });
+  });
+  const vw = page.viewportSize()!.width;
+  for (const n of r) {
+    expect(n.hit, `${n.name} under the train`).toBe(false);
+    expect(n.left).toBeGreaterThanOrEqual(0);
+    expect(n.right).toBeLessThanOrEqual(vw);
+  }
+}
+
 async function sampleDrive(rail: ReturnType<Page['getByTestId']>, ms: number) {
   return rail.evaluate(
     (el, ms) =>
@@ -59,6 +77,10 @@ test('ES: the train drives on along the rail after a visit, and "Next stop" star
   // a new learner: the token at the departure, the next stop named on the ticket and on the rail
   await expect(rail).toHaveAttribute('data-at', '0');
   await expect(rail.getByRole('img')).toHaveAccessibleName(/Valencia/);
+  // the stop names never sit under the train (owner, 17 Dec 2026: "Madrid" was covered); the stop it stands on keeps
+  // a visible ring
+  await namesClear(page, rail);
+  await expect(rail.locator('.rail-under')).toHaveCount(1);
   await expect(page.getByTestId('ticket-where')).toContainText('1 of');
   await expect(page.getByTestId('start')).toContainText('Board');
   await startSession(page, 2);
@@ -84,6 +106,7 @@ test('ES: the train drives on along the rail after a visit, and "Next stop" star
   expect(moving[moving.length - 1]!.y).toBeLessThan(moving[0]!.y);
   const end = samples[samples.length - 1]!;
   expect(end.off).toBe(100);
+  await namesClear(page, hop);
   // big numbers, the details behind "More"
   await expect(moment.locator('.j-facts.j-big li')).toHaveCount(3);
   await expect(moment.getByTestId('stamp-more')).not.toHaveAttribute('open', '');
@@ -107,6 +130,10 @@ test('ES: the train drives on along the rail after a visit, and "Next stop" star
   // the Journal's rail keeps the new position (derived from the stamps, never stored)
   await expect(page.getByTestId('rail')).toHaveAttribute('data-at', '0.33');
   await expect(page.getByTestId('rail')).not.toHaveAttribute('data-hop', /.*/);
+  await namesClear(page, page.getByTestId('rail'));
+  // and at a phone of 320 px
+  await page.setViewportSize({ width: 320, height: 640 });
+  await namesClear(page, page.getByTestId('rail'));
   expect(foreign).toEqual([]);
 });
 

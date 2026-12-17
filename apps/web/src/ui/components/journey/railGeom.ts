@@ -154,3 +154,142 @@ export function railDriveSeconds(n: number, from: number, at: number, next: numb
   const w = railWindowFor(n, from, at, next);
   return driveSeconds(railLength(w, from, at));
 }
+
+// Stop names (owner, 17 Dec 2026: "Madrid" was covered by the train). Each name is placed where it touches nothing
+// drawn: not the train (at every point of its drive), not a stop ring, a visit dot, the chest or the line. The name's
+// size is in viewBox units (the rail sets the label font from the same number, so the estimate follows the drawing).
+
+/** The label font size in viewBox units (rail.css / Rail.tsx scale the font with the drawing from this). */
+export const LABEL_EM = 23;
+/** The estimate allows for a font clamped a little larger than the drawing on a small rail. */
+const EST_EM = LABEL_EM * 1.2;
+/** How far a name may reach outside the drawing's box (units): the box sits centred with room beside it. */
+const SPILL = 60;
+/** Half the train's width and the reach of its parts along its axis (TrainArt at TRAIN_SCALE 1.3), as circles. */
+const TRAIN_PARTS: [number, number][] = [
+  [-24, 12],
+  [-12, 12],
+  [0, 12],
+  [12, 12],
+  [24, 12],
+  [32, 8],
+];
+
+/** The clear margin kept round the train (units). */
+const TRAIN_CLEAR = 8;
+
+export type LabelSide = 'out' | 'in' | 'below' | 'above';
+export interface RailLabel {
+  side: LabelSide;
+  /** the box in viewBox units */
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+  /** the width the name may take before it is cut with an ellipsis (units) */
+  max: number;
+  /** where the box anchors: 'start' = left edge, 'end' = right edge, 'middle' = centre */
+  anchor: 'start' | 'end' | 'middle';
+}
+interface Circle {
+  x: number;
+  y: number;
+  r: number;
+  /** only touched in passing (the train during its drive): avoided when possible, never required */
+  soft?: boolean;
+}
+
+/** A rough width of a name in ems: wide (CJK, kana, hangul) characters count one em, others a little over half. */
+export function nameEms(name: string): number {
+  let n = 0;
+  for (const ch of name) n += (ch.codePointAt(0) ?? 0) >= 0x2e80 ? 1 : 0.56;
+  return n;
+}
+
+/** The circles that stand for the train at position x (TrainArt drawn round its middle, facing along the line). */
+export function trainCircles(w: RailWindow, x: number): Circle[] {
+  const p = railPose(w, x);
+  const c = Math.cos((p.deg * Math.PI) / 180);
+  const s = Math.sin((p.deg * Math.PI) / 180);
+  return TRAIN_PARTS.map(([d, r]) => ({ x: p.x + d * c, y: p.y + d * s, r }));
+}
+
+const hits = (b: { x0: number; x1: number; y0: number; y1: number }, c: Circle) => {
+  const dx = Math.max(b.x0 - c.x, 0, c.x - b.x1);
+  const dy = Math.max(b.y0 - c.y, 0, c.y - b.y1);
+  return dx * dx + dy * dy < c.r * c.r;
+};
+
+/** Everything a name must stay clear of: the train along its whole drive (from → at), the stop rings, the visit dots,
+ * the chest and the line itself. */
+export function railObstacles(w: RailWindow, o: { from: number; at: number; pips?: readonly number[]; chest?: number; nextIndex?: number }): Circle[] {
+  const out: Circle[] = [];
+  const a = Math.min(o.from, o.at);
+  const b = Math.max(o.from, o.at);
+  const steps = Math.max(1, Math.ceil((b - a) / 0.05));
+  // the train keeps a clear margin round it where it stands before and after the drive, so a name beside it reads
+  // easily; on the way it may pass a name for a moment
+  for (let i = 0; i <= steps; i++) out.push(...trainCircles(w, a + ((b - a) * i) / steps).map((c) => ({ ...c, r: c.r + TRAIN_CLEAR, ...(i > 0 && i < steps ? { soft: true } : {}) })));
+  w.pts.forEach(([x, y], k) => out.push({ x, y, r: (k + w.lo === o.nextIndex ? 17 : 13) + 6 }));
+  for (const p of o.pips ?? []) {
+    const q = railPose(w, p);
+    out.push({ x: q.x, y: q.y, r: 9 });
+  }
+  if (o.chest !== undefined) {
+    const q = railPose(w, o.chest);
+    out.push({ x: q.x, y: q.y, r: 34 });
+  }
+  for (let x = w.lo; x <= w.hi; x += 0.1) {
+    const q = railPose(w, x);
+    out.push({ x: q.x, y: q.y, r: 9 });
+  }
+  return out;
+}
+
+/** Where each stop's name goes: the outer side of the bend if it is clear, else the inner side, a little further out,
+ * below or above — the first place that touches nothing, fits and stays near the drawing; failing that, the one that
+ * touches least. */
+export function railLabels(w: RailWindow, names: readonly { name: string; next?: boolean }[], obstacles: readonly Circle[]): RailLabel[] {
+  return names.map(({ name, next }, k) => {
+    const [x, y] = w.pts[k]!;
+    const em = EST_EM * (next ? 16 / 15 : 1);
+    const want = Math.min(9.5, nameEms(name)) * em;
+    const half = (em * 1.3) / 2;
+    const gap = (next ? 17 : 13) + 8;
+    const outLeft = x < RAIL_W / 2;
+    const left = (max: number, extra: number): RailLabel => ({ side: outLeft ? 'out' : 'in', x0: x - gap - extra - Math.min(want, max - extra), x1: x - gap - extra, y0: y - half, y1: y + half, max: max - extra, anchor: 'end' });
+    const right = (max: number, extra: number): RailLabel => ({ side: outLeft ? 'in' : 'out', x0: x + gap + extra, x1: x + gap + extra + Math.min(want, max - extra), y0: y - half, y1: y + half, max: max - extra, anchor: 'start' });
+    const vert = (side: 'below' | 'above', extra: number): RailLabel => {
+      const max = Math.min(want, 2 * Math.min(x + SPILL, RAIL_W + SPILL - x));
+      const cy = side === 'below' ? y + gap + extra + half : y - gap - extra - half;
+      return { side, x0: x - max / 2, x1: x + max / 2, y0: cy - half, y1: cy + half, max, anchor: 'middle' };
+    };
+    const cands: RailLabel[] = [];
+    for (const extra of [0, 10, 20]) {
+      const l = left(x - gap + SPILL, extra);
+      const r = right(RAIL_W + SPILL - x - gap, extra);
+      cands.push(...(outLeft ? [l, r] : [r, l]));
+    }
+    for (const extra of [0, 12]) cands.push(vert('below', extra), vert('above', extra));
+    let best = cands[0]!;
+    let bestScore = Infinity;
+    cands.forEach((c, i) => {
+      const touched = obstacles.filter((o) => hits(c, o));
+      const hard = touched.filter((o) => !o.soft).length;
+      const soft = touched.length - hard;
+      const cut = c.max < want - 1e-6 ? 1 : 0;
+      const outside = c.y0 < -SPILL / 4 || c.y1 > w.h + SPILL / 4 ? 1 : 0;
+      const score = hard * 1000 + outside * 300 + soft * 20 + cut * 10 + i;
+      if (score < bestScore) {
+        bestScore = score;
+        best = c;
+      }
+    });
+    return best;
+  });
+}
+
+/** How many of the circles a label box touches; `soft` ones (the train in passing) only when asked. (tests) */
+export function labelHits(b: RailLabel, obstacles: readonly Circle[], withSoft = false): number {
+  return obstacles.filter((o) => (withSoft || !o.soft) && hits(b, o)).length;
+}

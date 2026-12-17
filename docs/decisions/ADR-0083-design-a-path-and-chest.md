@@ -83,6 +83,12 @@ The owner chose "Train drives the rail" for a night-train animation. It replaces
   Leaving the screen stops it (`cancel()`).
 - **Reduced motion and focus mode.** There is no drive. The train fades in at its new place, without steam, pulse or
   sound. A browser without `offset-path` shows the same fade.
+- **Stop names and the stop under the train (owner, 17 Dec 2026).** A stop's name never touches the train where it
+  stands before or after the drive. It also never touches a stop ring, a visit dot, the chest or the line
+  (`railLabels`). The name sits on the outer side of the bend, as in the first design, a little further out when the
+  train is close. It moves to the inner side, below or above only when the outer side is not clear, and it stays
+  inside a 320 px screen. The label font follows the drawing's scale (within 12–17 px), so the placement holds on the
+  Journal and on the smaller stamp-moment rail. The stop the train stands on keeps a visible ring drawn over the train.
 - **Idle.** On the Journal the train's windows flicker softly now and then, and the headlight glow breathes. None of
   this happens under reduced motion or in focus mode.
 
