@@ -100,6 +100,10 @@ export interface Sfx {
   /** Drops any cue still waiting for the voice (call when the session moves to a new card), so a chime never plays
    * late over a later card or a miss. A newer play() drops older waiting cues as well. */
   cancel(): void;
+  /** ADR-0082: the short sting of a new lesson card — `step` (0-based) of `total` planned cards; the pitch rises with
+   * progress. Never over the target-language voice (skipped while it plays, never delayed), never in focus mode; it
+   * also drops a cue still waiting, like cancel(). The caller decides where it is allowed (screen lessons, sound on). */
+  card(step: number, total: number): void;
   setEnabled(on: boolean): void;
 }
 

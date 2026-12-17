@@ -1,6 +1,6 @@
 // ADR-0048 / ADR-0080 reward sounds: synthesised notes only, failures ignored, never over the target-language voice.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SFX_NOTES, WebSfx } from '../src';
+import { SFX_NOTES, WebSfx, cardSting } from '../src';
 
 function fakeCtx() {
   const started: number[] = [];
@@ -137,5 +137,79 @@ describe('WebSfx', () => {
   });
   it('notes are short and soft (decoration, ≤ 0.6 s, gain ≤ 0.2)', () => {
     for (const notes of Object.values(SFX_NOTES)) for (const n of notes) expect(n.at + n.len <= 0.7 && n.gain <= 0.2).toBe(true);
+  });
+});
+
+// ADR-0082 (owner 17 Dec 2026, design A): a short musical sting with each new lesson card, its pitch rising with the
+// lesson's progress; never over the target-language voice, never late, never in focus mode.
+describe('card sting (ADR-0082)', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+  it('is 2–3 soft, short notes, the same for the same step (deterministic)', () => {
+    for (const [step, total] of [[1, 10], [5, 10], [9, 10], [0, 1], [3, 4]] as const) {
+      const a = cardSting(step, total);
+      expect(a).toEqual(cardSting(step, total));
+      expect(a.length).toBeGreaterThanOrEqual(2);
+      expect(a.length).toBeLessThanOrEqual(3);
+      for (const n of a) expect(n.at + n.len <= 0.4 && n.gain <= 0.1).toBe(true);
+      for (let k = 1; k < a.length; k++) expect(a[k]!.f).toBeGreaterThan(a[k - 1]!.f);
+    }
+  });
+  it('rises with lesson progress: never lower on a later card, clearly higher at the end than at the start', () => {
+    const total = 12;
+    const first = (s: number) => cardSting(s, total)[0]!.f;
+    for (let s = 1; s < total; s++) expect(first(s)).toBeGreaterThanOrEqual(first(s - 1));
+    expect(first(total - 1)).toBeGreaterThan(first(1) * 1.4);
+  });
+  it('the last card of the lesson gets the three-note sting; steps outside the range are clamped', () => {
+    expect(cardSting(9, 10)).toHaveLength(3);
+    expect(cardSting(4, 10)).toHaveLength(2);
+    expect(cardSting(50, 10)).toEqual(cardSting(9, 10));
+    expect(cardSting(-3, 10)).toEqual(cardSting(0, 10));
+    expect(cardSting(0, 0)).toHaveLength(3);
+  });
+  it('plays the sting of the step when sounds are on', () => {
+    const f = fakeCtx();
+    const s = new WebSfx(true, () => f.ctx);
+    s.card(3, 8);
+    expect(f.started).toEqual(cardSting(3, 8).map((n) => n.f));
+  });
+  it('is silent while sounds are off and creates no audio context', () => {
+    let made = 0;
+    const s = new WebSfx(false, () => (made++, fakeCtx().ctx));
+    s.card(3, 8);
+    expect(made).toBe(0);
+  });
+  it('never over the target-language voice: a busy voice skips the sting (no waiting, so it can never sound late)', () => {
+    vi.useFakeTimers();
+    const f = fakeCtx();
+    let busy = true;
+    const s = new WebSfx(true, () => f.ctx, { busy: () => busy });
+    s.card(2, 8);
+    busy = false;
+    vi.advanceTimersByTime(3000);
+    expect(f.started).toEqual([]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+  it('a new card drops a right-answer chime still waiting for the voice', () => {
+    vi.useFakeTimers();
+    const f = fakeCtx();
+    let busy = true;
+    const s = new WebSfx(true, () => f.ctx, { busy: () => busy });
+    s.play('correct');
+    vi.advanceTimersByTime(150);
+    busy = false;
+    s.card(4, 8);
+    vi.advanceTimersByTime(3000);
+    expect(f.started).toEqual(cardSting(4, 8).map((n) => n.f));
+  });
+  it('focus mode: no sting (the chime is unchanged)', () => {
+    const f = fakeCtx();
+    const s = new WebSfx(true, () => f.ctx, { busy: () => false }, undefined, () => true);
+    s.card(4, 8);
+    expect(f.started).toEqual([]);
+    s.play('correct');
+    expect(f.started).toEqual(SFX_NOTES.correct.map((n) => n.f));
   });
 });

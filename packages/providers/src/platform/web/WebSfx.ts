@@ -3,6 +3,8 @@
 // created and resumed synchronously inside play() (called from the learner's tap, so iOS unlocks it); only the notes
 // wait. A cue never plays over the target-language voice: it waits until the voice has finished, and is dropped if the
 // voice is still going after ~1.5 s, when a newer cue is played, or when cancel() is called (the session moved on).
+// ADR-0082 (owner 17 Dec 2026, design A): each new lesson card has a short sting (2–3 notes) whose pitch rises with the
+// lesson's progress. It never waits for the voice: a voice that is playing skips it, so it can never sound late.
 import type { Sfx, SfxCue } from '@lw/core';
 import { peekSharedAudio } from './sharedAudio';
 
@@ -42,6 +44,35 @@ export const SFX_NOTES: Record<SfxCue, SfxNote[]> = {
   ],
   tap: [{ f: 660, at: 0, len: 0.04, gain: 0.06, wave: 'sine' }],
 };
+
+/** C-major pentatonic from C5 up two octaves: the sting climbs it as the lesson goes on (always consonant). */
+const STING_SCALE = [523.25, 587.33, 659.26, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98] as const;
+/** How many scale steps the sting climbs from the first card to the last. */
+const STING_CLIMB = 6;
+
+/**
+ * ADR-0082: the sting of lesson card `step` (0-based) of `total` — pure and deterministic. Two notes a third apart
+ * (scale steps k and k + 2), k rising with progress; the last card gets a three-note run. Softer than the chime.
+ */
+export function cardSting(step: number, total: number): SfxNote[] {
+  const last = total <= 1 || step >= total - 1;
+  const p = total <= 1 ? 1 : Math.min(1, Math.max(0, step / (total - 1)));
+  const k = Math.round(p * STING_CLIMB);
+  const f = (j: number) => STING_SCALE[Math.min(k + j, STING_SCALE.length - 1)]!;
+  if (last)
+    return [
+      { f: f(0), at: 0, len: 0.08, gain: 0.07, wave: 'triangle' },
+      { f: f(1), at: 0.06, len: 0.08, gain: 0.07, wave: 'triangle' },
+      { f: f(2), at: 0.12, len: 0.2, gain: 0.07, wave: 'sine' },
+    ];
+  return [
+    { f: f(0), at: 0, len: 0.09, gain: 0.06, wave: 'triangle' },
+    { f: f(2), at: 0.07, len: 0.2, gain: 0.06, wave: 'sine' },
+  ];
+}
+
+/** Focus mode (UI_SPEC §8) is a root attribute; decoration like the card sting stays off there. */
+const rootFocusOn = (): boolean => (globalThis as { document?: { documentElement?: { getAttribute(n: string): string | null } } }).document?.documentElement?.getAttribute('data-focus') === 'on';
 
 interface MiniCtx {
   currentTime: number;
@@ -85,6 +116,8 @@ export class WebSfx implements Sfx {
     },
     private readonly voice: VoiceGate = { busy: () => false },
     private readonly later: (fn: () => void, ms: number) => void = (fn, ms) => void setTimeout(fn, ms),
+    /** ADR-0082: true while decoration should stay quiet (focus mode); the card sting is skipped then */
+    private readonly quiet: () => boolean = rootFocusOn,
   ) {}
 
   setEnabled(on: boolean): void {
@@ -100,6 +133,20 @@ export class WebSfx implements Sfx {
 
   cancel(): void {
     this.gen++;
+  }
+
+  card(step: number, total: number): void {
+    this.gen++; // a new card: a chime still waiting for the voice is dropped
+    if (!this.enabled) return;
+    let skip = false;
+    try {
+      skip = this.quiet() || this.voice.busy();
+    } catch {
+      skip = true;
+    }
+    if (skip) return;
+    this.wake();
+    this.notes(cardSting(step, total));
   }
 
   /** Creates / resumes the audio context now, inside the caller's tap (iOS only unlocks audio there). */
@@ -120,16 +167,16 @@ export class WebSfx implements Sfx {
     } catch {
       busy = false;
     }
-    if (!busy) return this.sound(cue);
+    if (!busy) return this.notes(SFX_NOTES[cue]);
     if (tries < WAIT_TRIES) this.later(() => this.afterVoice(cue, tries + 1, gen), WAIT_MS);
   }
 
-  private sound(cue: SfxCue): void {
+  private notes(list: readonly SfxNote[]): void {
     try {
       const ctx = this.ctx;
       if (!ctx) return;
       const t0 = ctx.currentTime + 0.01;
-      for (const n of SFX_NOTES[cue]) {
+      for (const n of list) {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = n.wave;
