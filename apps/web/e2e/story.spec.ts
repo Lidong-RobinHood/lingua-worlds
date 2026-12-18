@@ -116,7 +116,10 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   const trip = page.getByTestId('trip-chapter');
   await expect(trip).toHaveAttribute('data-chapter', '1');
   await expect(trip).toContainText('Chapter 1 of 6');
-  await expect(trip).toContainText('2 more visits to Valencia close this chapter; then the clue points to Tarragona.');
+  // ADR-0087: what closes the chapter sits behind the chapter's ⓘ
+  await trip.getByTestId('trip-chapter-info').click();
+  await expect(page.getByTestId('trip-chapter-info-sheet')).toContainText('2 more visits to Valencia close this chapter; then the clue points to Tarragona.');
+  await page.getByTestId('trip-chapter-info-sheet').getByTestId('sheet-close').click();
   await expect(page.getByTestId('trip-stop').getByTestId('trip-stop-chapter')).toHaveText('Chapter 1 · Visits: 1 of 3');
   await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText('Chapter 2 · Opens at A1');
   await expect(page.getByTestId('trip-thread')).toContainText('A second journal');
@@ -182,7 +185,9 @@ for (const P of [
       await page.getByTestId('place').getByRole('button', { name: 'Back to the journal' }).click();
       await page.getByTestId('tabbar').getByRole('button', { name: 'Trip' }).click();
       const trip = page.getByTestId('trip-chapter');
-      await expect(trip).toContainText(`3 more visits to ${P.city} close this chapter; then the clue points to ${P.next}.`);
+      await trip.getByTestId('trip-chapter-info').click();
+      await expect(page.getByTestId('trip-chapter-info-sheet')).toContainText(`3 more visits to ${P.city} close this chapter; then the clue points to ${P.next}.`);
+      await page.getByTestId('trip-chapter-info-sheet').getByTestId('sheet-close').click();
       await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText(/^Chapter 2 · Opens at /);
       await expect(page.getByTestId('trip-thread')).toHaveCount(0);
       await bothModes(page);
