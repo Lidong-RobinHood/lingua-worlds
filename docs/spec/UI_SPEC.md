@@ -14,6 +14,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 6. **Target language first.** Every session opens with TL audio (immersion floor). UI chrome follows the UI language; instructions follow the immersion dial.
 7. **Honest numbers.** Progress shows mastered (audited), learning, input hours, θ with uncertainty, honest-mastery rate; never XP. The reward meters are the self-chosen **daily minutes ring** (today only, it only fills; ADR-0048), the self-chosen **weekly goal** (N days a week, resets quietly on Monday) and the **milestone badges** for units known/met (once reached, they stay) — owner decision 16 Dec 2026, ADR-0081. None of them can be lost, none shows a miss.
 8. **Minimal and rewarding (ADR-0048, ADR-0080).** One primary action per screen, white space, few colours, progressive disclosure ("More"), short copy; reward = press bounce, a rotating praise word and a short rising chime on every right answer (sound effects on by default, never on a miss, never over the voice), "N in a row!" at 3, 5, 10 …, a bar that fills with each answer, the ring filling, a celebratory finish. Never XP or points; a miss stays quiet (no streak loss, nothing "lost").
+9. **Less text everywhere (ADR-0087, owner 18 Dec 2026).** On every screen only the target-language content, the one primary action and at most one short label per block stay in view; how-it-works paragraphs, "why" lines, setting explanations and secondary counts open behind a small ⓘ beside the title, heading or row (or fold under "More"); empty shelves show a faint placeholder; Journal prompts are one short question with big one-tap choices. Never hidden: consent and provider data notes, warnings, "not mastery" notes at the moment of choice that ADR-0087 lists, AI-written labels, licence credits, error and blocked states. Screen readers get every sentence (in the sheet or `sr-only`).
 
 ---
 
@@ -271,6 +272,8 @@ Sections: Profile & languages (repertoire, support languages, packs with **study
 
 **My languages** (`#/languages`, ADR-0048; from Me, Settings and the Today "+"): one card per active language (role pills Learn it / Just try it, "Check my level", "Stop studying"), a "+ Add a language" sheet with the onboarding cards and level pills (content installs through the existing ensure-content path), and a "Paused" list with "Study again". "Stop studying" asks in a sheet and sets the language inactive; no data is deleted. The last active language cannot be stopped. Settings itself lists My languages and About as rows; Appearance adds **Sound effects** (on by default, ADR-0080).
 
+**Addendum 3 (ADR-0087, 18 Dec 2026).** Section headers and controls only: each setting's explanation (app language, weekly goal, evening items, word pieces, romanisation, AI & speech) opens behind an ⓘ at the row's end; "Data is kept by the browser" sits behind the Backup heading's ⓘ, while the "may clear data" warning stays in view.
+
 **Addendum 2 (4 Dec 2026).** Settings is grouped list rows (icon · title · subtitle · chevron) and switches; saved choices confirm with a toast; "Export" comes before "Delete all data", which is a quiet link that opens a confirmation sheet. The network log and About are rows. "Stop studying" on My languages confirms with a toast that offers **Undo**. About shows CREDITS as formatted text (headings, lists, bold), never raw Markdown, and fits 390 px without sideways scrolling.
 
 ### 3.17 About
@@ -481,6 +484,7 @@ Lighthouse (performance, accessibility, best practices) ≥ 90 in CI.
 
 ## 11. Copy rules
 - Wrong answer: "Almost" family from the pack copy + the reason; never "Wrong!", never red.
+- Every other screen (ADR-0087): no explanatory paragraph under a title, a heading or a setting — it goes behind ⓘ beside it; a label is an icon plus one to three words.
 - Lesson cards (ADR-0082): no instruction sentences on the card — one short kicker with an icon; help sentences and captions behind ⓘ; the reason after a miss behind "Why?". Short words on buttons are always part of the button's full accessible name.
 - Missed days: "Welcome back" only. Never mention streak loss or overdue counts.
 - AI and estimates: "may", "estimate", "≈"; never promise levels by a date.
