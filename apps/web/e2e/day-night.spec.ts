@@ -93,6 +93,9 @@ test('ES: axe passes by day and by night on the Journal, a lesson card, Me and S
     await axe(page, `journal ${mode}`);
     await startSession(page, 2);
     await page.locator('main button').first().waitFor();
+    // ADR-0092: wait out the "Getting your train ready…" line (axe would read it mid fade-in)
+    await expect(page.getByTestId('getting-ready')).toHaveCount(0, { timeout: 30_000 });
+    await page.waitForTimeout(400);
     await expect(page.getByTestId('rail-sky')).toHaveCount(0);
     await axe(page, `lesson ${mode}`);
     await endLesson(page);

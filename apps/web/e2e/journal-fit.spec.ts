@@ -25,7 +25,7 @@ const wordsWhole = (page: Page) =>
       const at = s.indexOf(w, i);
       range.setStart(text, at);
       range.setEnd(text, at + w.length);
-      if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) return false;
+      if (new Set(Array.from(range.getClientRects()).map((r) => Math.round(r.top))).size > 1) return false;
       i = at + w.length;
     }
     return true;
