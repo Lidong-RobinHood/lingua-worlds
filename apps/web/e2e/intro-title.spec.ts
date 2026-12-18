@@ -18,7 +18,8 @@ const named = (page: Page) => page.getByTestId('intro-headline').and(page.locato
 
 test('es: a grammar unit\'s "New" card speaks German in de and says "in English only" in zh', async ({ page }) => {
   test.setTimeout(300_000);
-  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  // A1: a "New to it" learner meets one-word greetings first (ADR-0088 addendum), grammar cards only lessons later
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'A1' }] });
   await pickPlace(page, 'desk');
 
   await setAppLanguage(page, 'App language', 'Deutsch', 'de');

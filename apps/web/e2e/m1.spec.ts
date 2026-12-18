@@ -37,15 +37,16 @@ test('E1 (reduced): owner repertoire, ja + fr study, es not enabled; no third-pa
 });
 
 test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in lang-es', async ({ page }) => {
-  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  test.setTimeout(240_000);
+  // B2 (grammar first): a "New to it" learner meets one-word greetings first and grammar only lessons later (ADR-0088
+  // addendum), so the second lesson would not reliably start new grammar with a guess
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'B2' }] });
   await pickPlace(page, 'desk');
   await startSession(page, 5);
   // §9 floor: the session opens with a TL scene (text first: the ES pilot has no audio)
   await page.getByTestId('floor-opener').waitFor();
   await axe(page);
   await passOpener(page);
-  // ADR-0088: a "New to it" learner's first lesson is short words (the on-ramp); the first grammar unit follows in the
-  // next 5-minute lesson
   const first = await runSession(page, 'es');
   expect(first.items).toBeGreaterThan(1);
   await expect(page.getByText(new RegExp(`${await recalledCount(page, 'es')} recalled`))).toBeVisible();

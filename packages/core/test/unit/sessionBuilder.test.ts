@@ -185,6 +185,11 @@ describe('buildScreenPlan on the beginner on-ramp (ADR-0088 addendum, owner 18 D
     const p = buildScreenPlan(input({ floor: f(), firstOfDay: true, theme, reviews: Array.from({ length: 3 }, (_, i) => step(`u${i}`, 'R')), onRamp: { tokens: words, maxTokens: 8 } }));
     const echo = p.items.find((x) => x.kind === 'echo');
     expect(echo && echo.kind === 'echo' && echo.line).toEqual({ id: 'u0#1', text: 'Abc def ghi.' });
+    // the shortest one when several are short
+    const long2 = step('u0', 'R');
+    const p2 = buildScreenPlan(input({ floor: f(), firstOfDay: true, theme, reviews: [{ ...long2, task: { ...long2.task, text: 'Uno dos tres cuatro cinco seis.' } }, step('u1', 'R'), step('u2', 'R')], onRamp: { tokens: words, maxTokens: 8 } }));
+    const e2 = p2.items.find((x) => x.kind === 'echo');
+    expect(e2 && e2.kind === 'echo' && e2.line).toEqual({ id: 'u1#1', text: 'Abc def ghi.' });
     // the echo comes after the item it copies
     expect(p.items.findIndex((x) => x.kind === 'echo')).toBeGreaterThan(p.items.findIndex((x) => x.kind === 'review' && x.step.task.contextId === 'u0#1'));
   });

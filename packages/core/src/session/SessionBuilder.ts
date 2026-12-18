@@ -216,11 +216,15 @@ function naturalMoment(floor: FloorContent, minutes: number, soundOff: boolean, 
 
 /**
  * ADR-0088 addendum (owner 18 Dec 2026): the beginner's echo line — the opener scene when it is short enough, else the
- * first short sentence the lesson showed before the echo (a TL line just seen), else the scene's first clause.
+ * shortest sentence of ≤ maxTokens tokens the lesson showed before the echo (a TL line just seen), else the scene's
+ * first clause.
  */
 function onRampEcho(scene: { id: string; text: string }, before: readonly PlanItem[], r: { tokens: (text: string) => number; maxTokens: number }): { id: string; text: string } {
   if (r.tokens(scene.text) <= r.maxTokens) return { id: scene.id, text: scene.text };
-  for (const x of before) if ((x.kind === 'new' || x.kind === 'review') && r.tokens(x.step.task.text) <= r.maxTokens) return { id: x.step.task.contextId, text: x.step.task.text };
+  // the shortest of them (the earliest on a tie)
+  const seen = before.flatMap((x) => (x.kind === 'new' || x.kind === 'review' ? [{ id: x.step.task.contextId, text: x.step.task.text, n: r.tokens(x.step.task.text) }] : [])).filter((x) => x.n <= r.maxTokens);
+  const best = seen.reduce<(typeof seen)[number] | undefined>((a, x) => (!a || x.n < a.n ? x : a), undefined);
+  if (best) return { id: best.id, text: best.text };
   return { id: scene.id, text: onRampLine(scene.text, r.tokens, r.maxTokens) };
 }
 

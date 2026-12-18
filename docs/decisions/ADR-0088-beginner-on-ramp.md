@@ -86,7 +86,7 @@ office scene, and the line to copy was a 15-word scene. Decisions:
 3. **The place's scene first, the shortest one.** The visited place's themes lead the scene rotation; in the first
    lesson (no place passed) the open trip places' themes do; on the on-ramp in order of scene length. Without a theme
    scene the opener takes the shortest scene.
-4. **A short line to copy.** The echo copies the opener scene when it has ≤ 8 tokens, else the first sentence of ≤ 8
+4. **A short line to copy.** The echo copies the opener scene when it has ≤ 8 tokens, else the shortest sentence of ≤ 8
    tokens the lesson already showed, else the scene's first clause (`onRampLine`: a part between ; : or commas with at
    least `ONRAMP.clauseMinTokens` tokens). It stays the floor's verified output; the floor property test now also runs
    with the on-ramp.

@@ -79,7 +79,8 @@ test.describe('360 px', () => {
   test.use({ viewport: { width: 360, height: 740 } });
   test('the es accent bar is one row of equal keys at 360 px', async ({ page }) => {
     test.setTimeout(180_000);
-    await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+    // B2 as above: "New to it" starts with greetings read for meaning (ADR-0088 addendum: no accent bar on those)
+    await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'B2' }] });
     await page.goto('./#/session/new?lang=es&minutes=5&context=home');
     await toFirstRecall(page);
     await ensureTyping(page);
