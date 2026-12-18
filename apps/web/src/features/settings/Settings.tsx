@@ -14,7 +14,6 @@ import { RestoreBackup } from './RestoreBackup';
 import { Appearance } from './Appearance';
 import { WeeklyGoalSetting } from '../rewards/WeeklyGoalSetting';
 import { GOAL_CHOICES, useDailyGoal } from '../../state/goal';
-import { InfoButton } from '../../ui/components/InfoButton';
 
 function dateStr(ms: number, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(ms);
