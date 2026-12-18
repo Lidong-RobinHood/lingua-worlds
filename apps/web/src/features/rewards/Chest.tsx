@@ -4,7 +4,7 @@
 // Cosmetic only: one core setting, picked with the injected Rng (core ChestService); nothing here touches review
 // events, cards, ratings or mastery. Nothing expires and nothing is "missed" (golden rule 11). The album is in Me.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChestService, chestAlbum, waitingChest } from '@lw/core';
+import { ChestService, chestAlbum, helpLangs, waitingChest } from '@lw/core';
 import type { ChestEarn, ChestSignals, ChestState, PackJourney } from '@lw/core';
 import { useProfile } from '../../state/profile';
 import { useServices, type PackEntry } from '../../state/services';
@@ -65,6 +65,7 @@ export function useChest(lang: string | undefined, catalog: readonly string[], s
 
 /** A find's picture and its name: a postcard (the place's scene, its name in the target language) or a world piece. */
 export function FindArt({ item, entry, journey, size = 'big' }: { item: string; entry: PackEntry | undefined; journey: PackJourney | undefined; size?: 'big' | 'small' }) {
+  const { profile } = useProfile();
   const [kind, id] = [item.slice(0, item.indexOf(':')), item.slice(item.indexOf(':') + 1)];
   const tl = entry?.pack.manifest.bcp47 ?? '';
   if (kind === 'postcard') {
@@ -82,7 +83,20 @@ export function FindArt({ item, entry, journey, size = 'big' }: { item: string; 
   return (
     <figure className={`find find-tile ${size}`}>
       <CollectibleArt worldId={entry.pack.world.id} designId={piece.id} />
-      {size === 'big' && <figcaption lang={tl}>{entry.pack.text.typography.display(piece.phrase)}</figcaption>}
+      {size === 'big' && (
+        <figcaption>
+          <span lang={tl}>{entry.pack.text.typography.display(piece.phrase)}</span>
+          {/* ADR-0091 (Fable item 19): the meaning, small, in the reader's language (the pack's own back text) */}
+          {(() => {
+            const back = (profile ? helpLangs(profile) : []).map((l) => piece.backText[l]).find(Boolean);
+            return back ? (
+              <small className="find-gloss" data-testid="find-gloss">
+                {back}
+              </small>
+            ) : null;
+          })()}
+        </figcaption>
+      )}
     </figure>
   );
 }

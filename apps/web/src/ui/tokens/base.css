@@ -227,6 +227,7 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
    after it, one soft pulse when the goal is met; all off for reduced motion. */
 .goal-ring { container-type: inline-size; }
 .goal-ring .goal-num > span { white-space: nowrap; font-size: max(16px, 34cqi); letter-spacing: -0.02em; display: inline-block; animation: lw-ring-num var(--d-slow) var(--ease-world) 120ms backwards; }
+.goal-ring svg.goal-check { width: max(18px, 40cqi); height: auto; transform: none; color: var(--c-primary); }
 .goal-caption { margin: 0; min-width: 0; font-size: max(11px, var(--t-sm)); color: var(--c-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .goal-caption b { color: var(--c-text); font-weight: var(--fw-bold); display: inline-block; animation: lw-ring-goal var(--d-slow) ease-out 320ms backwards; }
 .goal-ring[data-full='true'] svg { animation: lw-ring-pulse var(--d-reward) ease-out var(--d-reward) 1 backwards; }
