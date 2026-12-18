@@ -110,3 +110,32 @@ describe('AA contrast of the journey palettes', () => {
     });
   }
 });
+
+// ADR-0089 (owner decision 18 Dec 2026): ONE gold for every primary button (Board, Check, Next, Done …) in day and night,
+// in every pack; the pack's colour stays the accent (ticket stripe, train, rail). High contrast keeps its own AAA set.
+describe('the gold primary (ADR-0089)', () => {
+  const BASE = readFileSync(join(ROOT, 'apps/web/src/ui/tokens/base.css'), 'utf8');
+  const MODES = readFileSync(join(ROOT, 'apps/web/src/ui/tokens/modes.css'), 'utf8');
+  const day = tokensOf(BASE, ':root');
+  const night = tokensOf(BASE, ":root[data-mode='dark']");
+  it('is one gold value per mode, the same for every pack (no pack palette maps it)', () => {
+    expect(day['--c-cta']).toMatch(/^#[0-9a-f]{6}$/);
+    expect(night['--c-cta']).toMatch(/^#[0-9a-f]{6}$/);
+    expect(CSS).not.toMatch(/--c-cta\s*:/);
+  });
+  it('its dark label passes AA in day and night', () => {
+    expect(contrast(day['--c-on-cta']!, day['--c-cta']!)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(night['--c-on-cta']!, night['--c-cta']!)).toBeGreaterThanOrEqual(4.5);
+  });
+  it('high contrast keeps its own AAA pair', () => {
+    for (const sel of [":root[data-contrast='high'][data-mode='light']", ":root[data-contrast='high'][data-mode='dark']"]) {
+      const v = tokensOf(MODES, sel);
+      expect(contrast(v['--c-on-cta']!, v['--c-cta']!), sel).toBeGreaterThanOrEqual(7);
+    }
+  });
+  it('the primary buttons and the journey start wear it', () => {
+    expect(BASE).toMatch(/\.btn-primary\s*\{[^}]*background:\s*var\(--c-cta\)/);
+    const JOURNEY = readFileSync(join(ROOT, 'apps/web/src/ui/components/journey/journey.css'), 'utf8');
+    expect(JOURNEY).toMatch(/\.j-cta\s*\{[^}]*background:\s*var\(--c-cta\)/);
+  });
+});

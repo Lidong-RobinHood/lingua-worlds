@@ -31,6 +31,9 @@
   --fw-bold: 750; --fw-black: 850;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --c-primary-edge: color-mix(in srgb, var(--c-primary) 72%, #000);
+  /* ADR-0089: ONE gold for every primary button (Board, Check, Next, Done …), every pack, day and night; the pack's colour
+     stays the accent (ticket stripe, train, rail). Dark label on gold ≥ 7:1 (journeyAa.test.ts). */
+  --c-cta: #e8a93b; --c-on-cta: #1d1406; --c-cta-edge: color-mix(in srgb, var(--c-cta) 72%, #000);
   --c-line-edge: color-mix(in srgb, var(--c-line) 78%, var(--c-text) 22%);
   /* the soft tints (--c-ok-soft, --c-retry-soft, --c-primary-soft) are SOLID colours set with each colour set: text sits
      on them, and a computed mix is not the same in every browser engine (known-pitfalls, WebKit contrast) */
@@ -51,11 +54,13 @@
     --c-primary: #8ecae6; --c-on-primary: #10202a; --c-accent: #e9c46a; --c-on-accent: #1f2a30;
     --c-ok: #7fd1a8; --c-retry: #e0b070; --c-line: #3a464d; --c-focus: #8ecae6; --c-ornament: #b8953f; --c-ornament-2: #5fb3a8;
     --c-ok-soft: #2d413e; --c-retry-soft: #424236; --c-primary-soft: #2b3941;
+    --c-cta: #f1c56c; --c-on-cta: #17110a; --c-cta-edge: color-mix(in srgb, var(--c-cta) 55%, #000);
     color-scheme: dark;
   }
 }
 /* dark: edges go darker than the surface */
-:root[data-mode='dark'] { --c-line-edge: color-mix(in srgb, var(--c-line) 55%, #000); --c-primary-edge: color-mix(in srgb, var(--c-primary) 55%, #000); }
+:root[data-mode='dark'] { --c-line-edge: color-mix(in srgb, var(--c-line) 55%, #000); --c-primary-edge: color-mix(in srgb, var(--c-primary) 55%, #000);
+  --c-cta: #f1c56c; --c-on-cta: #17110a; --c-cta-edge: color-mix(in srgb, var(--c-cta) 55%, #000); }
 @media (prefers-reduced-motion: reduce) { :root { --d-fast: 0ms; --d-base: 0ms; --d-slow: 0ms; --d-reward: 0ms; } }
 
 /* ---------- native-app feel: full height, safe areas, no browser chrome behaviour ---------- */
@@ -81,7 +86,7 @@ button, .btn, .pill, .tab, [role='button'] { -webkit-tap-highlight-color: transp
   box-shadow: 0 var(--depth) 0 var(--c-line-edge); margin-bottom: var(--depth); position: relative;
   transition: transform var(--d-instant) var(--ease-spring), box-shadow var(--d-instant) ease, background-color var(--d-fast) ease; }
 .btn:active:not(:disabled), .pill:active:not(:disabled), .tile:active { transform: translateY(var(--depth)); box-shadow: 0 0 0 transparent; }
-.btn-primary { background: var(--c-primary); color: var(--c-on-primary); border-color: var(--c-primary-edge); box-shadow: 0 var(--depth) 0 var(--c-primary-edge); }
+.btn-primary { background: var(--c-cta); color: var(--c-on-cta); border-color: var(--c-cta-edge); box-shadow: 0 var(--depth) 0 var(--c-cta-edge); }
 .btn-study { min-height: 56px; flex: 1; }
 .btn-wide { width: 100%; min-height: 56px; font-size: var(--t-lg); letter-spacing: 0.01em; }
 .btn:disabled { opacity: 0.55; cursor: default; filter: saturate(0.4); }
