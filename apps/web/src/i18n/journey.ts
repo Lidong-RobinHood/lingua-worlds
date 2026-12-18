@@ -118,7 +118,6 @@ export const journeyEn = {
   'journey.plot.chapters': 'The chapters',
   'journey.plot.second': 'A second journal',
   'journey.plot.comingNote': 'This chapter is still being written.',
-  'journey.plot.unreviewed': 'The story lines are AI-drafted and still await a native-speaker check.',
   'journey.plot.trip.at': 'Chapter {n} of {total} · {goal}',
   'journey.plot.trip.left': '{left, plural, one {# more visit} other {# more visits}} to {city} close this chapter; then the clue points to {next}.',
   'journey.plot.trip.leftLast': '{left, plural, one {# more visit} other {# more visits}} to {city} close this chapter.',

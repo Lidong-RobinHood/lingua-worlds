@@ -118,7 +118,6 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.plot.chapters': 'Die Kapitel',
   'journey.plot.second': 'Ein zweites Tagebuch',
   'journey.plot.comingNote': 'Dieses Kapitel wird noch geschrieben.',
-  'journey.plot.unreviewed': 'Die Zeilen der Geschichte sind KI-Entwürfe und warten noch auf eine muttersprachliche Prüfung.',
   'journey.plot.trip.at': 'Kapitel {n} von {total} · {goal}',
   'journey.plot.trip.left': '{left, plural, one {Noch # Besuch} other {Noch # Besuche}} in {city} schließen dieses Kapitel ab; dann führt der Hinweis nach {next}.',
   'journey.plot.trip.leftLast': '{left, plural, one {Noch # Besuch} other {Noch # Besuche}} in {city} schließen dieses Kapitel ab.',

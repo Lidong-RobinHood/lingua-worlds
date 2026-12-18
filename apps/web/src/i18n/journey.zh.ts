@@ -118,7 +118,6 @@ export const journeyZh: Record<JourneyKey, string> = {
   'journey.plot.chapters': '各章',
   'journey.plot.second': '第二本日记',
   'journey.plot.comingNote': '这一章还在写。',
-  'journey.plot.unreviewed': '故事文字由 AI 起草，尚待母语者审校。',
   'journey.plot.trip.at': '第 {n} 章（共 {total} 章）· {goal}',
   'journey.plot.trip.left': '再去{city} {left} 次，本章就完成了；然后线索会指向{next}。',
   'journey.plot.trip.leftLast': '再去{city} {left} 次，本章就完成了。',

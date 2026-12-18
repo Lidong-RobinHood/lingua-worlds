@@ -22,6 +22,7 @@ import { planSession, ticketOf } from '../session/planSession';
 import { plotLineId } from './plotText';
 import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
+import { HeadInfo } from '../../ui/components/InfoButton';
 
 // ADR-0062: the chapter's opening scene and the first-day tour, each its own chunk
 const PlotScene = lazy(() => import('./PlotScene'));
@@ -111,15 +112,12 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
         line && <GuideCard entry={entry} guide={guide} line={line} variety={place.variety} />
       )}
       <section className="j-here" aria-labelledby="j-here">
-        <h2 className="j-label" id="j-here">
-          {tj('journey.place.today')}
-        </h2>
+        <HeadInfo title={tj('journey.place.today')} className="j-label" id="j-here" info={<p>{tj('journey.place.mixed')}</p>} />
         <ul className="j-skills">
           {SKILLS.map((k) => (
             <li key={k}>{tj(`journey.skill.${k}`)}</li>
           ))}
         </ul>
-        <p className="j-quiet">{tj('journey.place.mixed')}</p>
         {visits > 0 && (
           <p className="j-quiet" data-testid="place-visits">
             {tj('journey.passport.visits', { n: visits })}
