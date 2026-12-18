@@ -285,8 +285,7 @@ function JournalHome() {
                   {g(place.city) !== place.city.text && <span className="j-gloss"> · {g(place.city)}</span>}
                   {visitLine && (
                     <span className="j-label j-visit" data-testid="ticket-visit">
-                      {' '}
-                      · {visitLine}
+                      {visitLine}
                     </span>
                   )}
                 </p>
