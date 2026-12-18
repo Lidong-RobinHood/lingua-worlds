@@ -7,7 +7,7 @@ import { useI18n } from '../../state/i18n';
 import { CheckRow } from './CardBits';
 import './pieces.css';
 
-export function PiecesAnswer({ pack, pieces, lang, display, disabled, explicit = false, resetKey, onSubmit, footer }: {
+export function PiecesAnswer({ pack, pieces, lang, display, disabled, explicit = false, resetKey, onSubmit, footer, grow = false, head }: {
   pack: LanguagePack;
   pieces: { options: string[]; join: PiecesJoin };
   /** BCP 47 tag of the answer language (set on every piece). */
@@ -20,6 +20,10 @@ export function PiecesAnswer({ pack, pieces, lang, display, disabled, explicit =
   onSubmit(answer: string, confidence: 'sure' | 'unsure'): void;
   /** shown under the Check buttons, inside the dock that stays on screen ("Type instead") */
   footer?: ReactNode;
+  /** ADR-0092: the bank grows with its pieces (no inner scroll; the card scrolls, Check stays docked) — "Copy the line" */
+  grow?: boolean;
+  /** ADR-0092: shown above the answer line and kept with it (the line to copy, pinned together with what is built) */
+  head?: ReactNode;
 }) {
   const { t } = useI18n();
   /** Indices into `pieces.options`, in the order the learner placed them. */
@@ -39,6 +43,8 @@ export function PiecesAnswer({ pack, pieces, lang, display, disabled, explicit =
     // line, the bank AND Check, so no piece can sit below the screen edge or under the buttons
     <div className="answer-dock pieces-dock" data-testid="pieces-check">
       <div className="stack pieces" data-testid="pieces">
+        <div className="pieces-head">
+        {head}
         <div className="pieces-line" role="group" aria-label={t('pieces.line')} data-testid="pieces-line" lang={lang}>
           {placed.length === 0 && <span className="sr-only">{t('pieces.empty')}</span>}
           {placed.map((k, pos) => (
@@ -47,7 +53,10 @@ export function PiecesAnswer({ pack, pieces, lang, display, disabled, explicit =
             </button>
           ))}
         </div>
-        <div className="pieces-bank" role="group" aria-label={t('pieces.bank')} data-testid="pieces-bank" lang={lang}>
+        </div>
+        {/* ADR-0092 (axe scrollable-region-focusable): a bank that can scroll on a short screen is itself focusable, so the
+            keyboard can scroll it; a growing bank never scrolls */}
+        <div className={`pieces-bank${grow ? ' pieces-bank-grow' : ''}`} role="group" aria-label={t('pieces.bank')} data-testid="pieces-bank" lang={lang} {...(grow ? {} : { tabIndex: 0 })}>
           {pieces.options.map((p, k) =>
             placed.includes(k) ? (
               <span key={k} className="piece piece-gap" aria-hidden="true">
@@ -61,8 +70,10 @@ export function PiecesAnswer({ pack, pieces, lang, display, disabled, explicit =
           )}
         </div>
       </div>
-      <CheckRow onCheck={submit} disabled={disabled || !placed.length} onKeyDown={onChoiceKey} />
-      {footer}
+      <div className="dock-foot">
+        <CheckRow onCheck={submit} disabled={disabled || !placed.length} onKeyDown={onChoiceKey} />
+        {footer}
+      </div>
     </div>
   );
 }

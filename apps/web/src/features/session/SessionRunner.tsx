@@ -36,7 +36,7 @@ import { SayIt } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
 import { useJourney } from '../journey/context';
 import { levelGated, placeLevelOf } from '../journey/usePlaceLevel';
-import { WindowView } from '../../ui/components/journey/Scene';
+import { TrainStrip, WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
 import { syncChests } from '../rewards/chestSync';
 
@@ -551,7 +551,16 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>
-        <Skeleton label={t('common.loading')} />
+        {/* ADR-0092 (Fable pass 2, item 15): the first lesson on a fresh device takes a few seconds — a short line with
+            the little train says what is happening (no fake progress) */}
+        <Skeleton label={t('session.gettingReady')}>
+          <div className="getting-ready" data-testid="getting-ready">
+            <span aria-hidden="true">
+              <TrainStrip label="" cars={2} />
+            </span>
+            <p className="muted">{t('session.gettingReady')}</p>
+          </div>
+        </Skeleton>
       </LessonShell>
     );
   if (phase === 'empty')

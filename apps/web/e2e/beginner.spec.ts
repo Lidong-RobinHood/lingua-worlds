@@ -24,7 +24,8 @@ async function walkFirstLesson(page: Page): Promise<{ recalls: number; echoes: n
   let recalls = 0;
   let echoes = 0;
   for (let guard = 0; guard < 120; guard++) {
-    if (await page.getByTestId('session-finish').isVisible()) return { recalls, echoes };
+    // ADR-0089: the first lesson ends on the stamp moment (the classic finish for a pack without places)
+    if (await page.locator('[data-testid="session-finish"], [data-testid="stamp-moment"]').first().isVisible()) return { recalls, echoes };
     if (await answerListen(page)) continue;
     const recall = page.getByTestId('recall');
     if (await recall.isVisible()) {
@@ -60,7 +61,9 @@ async function walkFirstLesson(page: Page): Promise<{ recalls: number; echoes: n
       }
       await echo.getByRole('button', { name: 'Check', exact: true }).click();
       await expect(echo.locator('.verdict-line')).toHaveAttribute('data-tone', 'ok');
-      await echo.getByRole('button', { name: 'Continue' }).click();
+      await expect(echo.getByTestId('echo-answer')).toBeVisible(); // ADR-0092: the built line stays after Check
+      await expect(echo.locator('input')).toHaveCount(0);
+      await echo.getByRole('button', { name: 'Next', exact: true }).click();
       continue;
     }
     const notice = page.getByTestId('notice');

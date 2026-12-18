@@ -95,7 +95,7 @@ test('ja, app language de → en: every non-target string follows the app langua
   await pre.getByTestId('card-info-sheet').waitFor({ state: 'detached' });
   await expect(pre.locator('#answer')).toBeVisible();
   await expect(pre.getByRole('button', { name: 'Prüfen', exact: true })).toBeVisible();
-  await expect(pre.getByRole('button', { name: 'Prüfen – ich bin unsicher', exact: true })).toBeVisible();
+  await expect(pre.getByRole('button', { name: 'Unsicher – prüfen', exact: true })).toBeVisible();
   await expect(pre.getByRole('button', { name: 'Weiß ich nicht', exact: true })).toBeVisible();
   await expect(pre.getByTestId('pattern-line')).toHaveCount(0);
   await pre.getByRole('button', { name: 'Muster zeigen' }).click();
@@ -150,7 +150,7 @@ test('ja, app language de → en: every non-target string follows the app langua
   const card = (await pre.isVisible()) ? pre : rec;
   await expect(card.getByTestId('task-title')).toHaveText('Complete the sentence');
   await expect(card.getByRole('button', { name: 'Check', exact: true })).toBeVisible();
-  await expect(card.getByRole('button', { name: "Check — I'm not sure", exact: true })).toBeVisible();
+  await expect(card.getByRole('button', { name: "Not sure — check", exact: true })).toBeVisible();
   await card.getByRole('button', { name: 'Show the pattern' }).click();
   await expect(card.getByTestId('pattern-line')).toContainText('Use the pattern');
   await expect(card.getByTestId('pattern-line').locator('[lang="en"]')).toBeVisible();

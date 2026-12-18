@@ -62,6 +62,31 @@
 .pieces-dock .pieces-line { justify-content: center; background: transparent; border-radius: 0; border-bottom: 2px solid var(--c-line); }
 .pieces-dock .pieces-bank { justify-content: center; }
 .pieces-dock .piece { border-radius: 14px; }
+/* ADR-0092 (axe): a bank that may scroll is focusable — its ring only for the keyboard */
+.pieces-bank:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-md); }
+.dock-foot > * + * { margin-top: var(--s-2); }
+/* ADR-0092 (Fable pass 2, items 8, 9, 14) "Copy the line" with pieces: the line to copy stays pinned under the top bar,
+   the pieces are part of the card (the bank grows, no inner scroll; the page scrolls), and only Check with the
+   Type pill stays docked at the bottom — so on a 320 px phone nothing covers the top bar or the line */
+.echo-card[data-pieces] .pieces-head { position: sticky; top: var(--appbar-h); z-index: calc(var(--z-sticky) + 1);
+  display: flex; flex-direction: column; gap: var(--s-2); margin-inline: calc(-1 * var(--s-4)); padding: var(--s-2) var(--s-4) 0; background: var(--c-bg); }
+.echo-card[data-pieces] .pieces-dock { position: static; margin-inline: 0; padding: 0; background: none; }
+.echo-card[data-pieces] .pieces-bank-grow { max-height: none; overflow: visible; }
+/* the line is built in order: a used piece leaves no gap, so the bank shrinks and the built line never scrolls away */
+.echo-card[data-pieces] .pieces-bank-grow .piece-gap { display: none; }
+.echo-card[data-pieces] .dock-foot { position: sticky; bottom: var(--kb, 0px); z-index: var(--z-sticky); margin-inline: calc(-1 * var(--s-4));
+  padding: var(--s-2) var(--s-4) calc(var(--s-2) + env(safe-area-inset-bottom, 0px)); background: var(--c-bg); }
+.echo-ask { margin: 0; text-align: center; color: var(--c-text-muted); font-weight: 600; }
+.echo-answer { margin: 0; padding: var(--s-2) var(--s-3); text-align: center; border-bottom: 2px solid var(--c-line); }
+@media (max-width: 380px), (max-height: 700px) {
+  /* small phone: the whole card fits without scrolling (line, built line, bank, Check + Type) */
+  .echo-card[data-pieces] .echo-line { font-size: var(--t-md); line-height: 1.35; padding: 0; }
+  .echo-card[data-pieces] .pieces-line { min-height: 44px; padding-block: var(--s-1); }
+  .echo-card[data-pieces] .piece { min-height: 44px; padding: 0 var(--s-3); font-size: var(--t-md); }
+  .echo-card[data-pieces] .pieces { gap: var(--s-2); }
+  .echo-card[data-pieces] .pieces-head { gap: var(--s-1); padding-top: var(--s-1); }
+  .echo-card[data-pieces] .dock-foot .btn-study { min-height: 48px; }
+}
 /* listening and floor steps: small icons in a row, the current one lit */
 .step-dots { display: flex; align-items: center; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
 .step-dots li { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--c-line); color: var(--c-text-muted); }
@@ -122,3 +147,9 @@
 /* nothing animates inside a closed More: Chromium keeps a closed <details>' content rendered-but-skipped, so an entry
    animation there would never finish (it held axe's wait for running animations in e2e) */
 .card-more:not([open]) > .stack, .card-more:not([open]) > .stack * { animation: none !important; }
+/* ADR-0092 (item 15): the lesson's loading line — the little train and one short sentence above the skeleton bars */
+.getting-ready { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); padding: var(--s-6) 0 var(--s-4); text-align: center; }
+.getting-ready .j-train { height: 40px; animation: lw-ready-roll 1.6s ease-in-out infinite alternate; }
+.getting-ready p { margin: 0; }
+@keyframes lw-ready-roll { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@media (prefers-reduced-motion: reduce) { .getting-ready .j-train { animation: none; } }

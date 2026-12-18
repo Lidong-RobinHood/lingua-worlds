@@ -240,7 +240,8 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 
 /* ---------- lesson (full screen) ---------- */
 .lesson { min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: var(--s-8); }
-.lesson-top { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; gap: var(--s-3); min-height: var(--appbar-h); background: var(--c-bg); margin: 0 calc(-1 * var(--s-4)); padding: 0 var(--s-3); }
+/* ADR-0092 (item 9): the top bar is opaque and above every docked part of a card (pieces, Check), never under them */
+.lesson-top { position: sticky; top: 0; z-index: calc(var(--z-sticky) + 2); display: flex; align-items: center; gap: var(--s-3); min-height: var(--appbar-h); background: var(--c-bg); margin: 0 calc(-1 * var(--s-4)); padding: 0 var(--s-3); }
 .lesson-body { flex: 1; animation: lw-screen-in var(--d-base) var(--ease-world) backwards; }
 .pbar { position: relative; flex: 1; height: 16px; border-radius: var(--r-pill); background: var(--c-surface-2); overflow: hidden; }
 .pbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: var(--r-pill); background: var(--c-ok); transition: width var(--d-slow) var(--ease-spring); min-width: 16px; }

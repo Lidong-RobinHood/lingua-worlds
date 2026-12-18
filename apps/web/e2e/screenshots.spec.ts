@@ -45,7 +45,7 @@ for (const w of WORLDS) {
     await page.screenshot({ path: out(`${w.id}-lesson`) });
     // a wrong answer → the amber "not quite" sheet
     await typeAnswer(page, w.wrong); // typed input (ADR-0059: cards start blank)
-    await page.getByRole('button', { name: "Check — I'm not sure" }).click();
+    await page.getByRole('button', { name: "Not sure — check" }).click();
     await page.getByTestId('feedback').waitFor();
     await page.screenshot({ path: out(`${w.id}-lesson-feedback`) });
     await page.getByRole('button', { name: 'Next' }).click();

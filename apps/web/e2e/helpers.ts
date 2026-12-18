@@ -464,7 +464,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       // ADR-0070: one extra letter on an answer of 4+ letters is a forgiven typo, so a wrong answer adds three
       const answer = !wrong ? right : garbage ? 'zzz' : [...right].length >= 4 ? `${right}zzz` : `${right}z`;
       await typeAnswer(page, answer);
-      await page.getByRole('button', { name: wrong ? "Check — I'm not sure" : 'Check', exact: true }).click();
+      await page.getByRole('button', { name: wrong ? "Not sure — check" : 'Check', exact: true }).click();
       items++;
       await page.getByTestId('feedback').waitFor();
       if (garbage) {

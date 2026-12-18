@@ -88,9 +88,10 @@ export function Pills<T extends string | number>({ label, options, value, onChan
 }
 
 /** Skeleton placeholder while data loads (instead of "Loading…"); the label stays for screen readers. */
-export function Skeleton({ label, lines = 3 }: { label: string; lines?: number }) {
+export function Skeleton({ label, lines = 3, children }: { label: string; lines?: number; /** ADR-0092: a short line above the bars (e.g. "Getting your train ready…") */ children?: ReactNode }) {
   return (
     <div role="status" aria-label={label} data-testid="skeleton">
+      {children}
       {Array.from({ length: lines }, (_, i) => (
         <span key={i} className="skeleton" style={{ height: i === 0 ? 72 : 24, width: i === 0 ? '100%' : `${85 - i * 12}%` }} />
       ))}

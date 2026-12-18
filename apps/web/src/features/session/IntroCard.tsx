@@ -5,6 +5,7 @@
 // one for this language; else no button. No answer is pending here, so the example is tap-for-meaning.
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { plainGloss } from '@lw/core';
 import type { ContentContextRow, PackVariety, TaskCue, UnitIntro, VarietyNote } from '@lw/core';
 import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { languageName, useI18n } from '../../state/i18n';
@@ -45,10 +46,15 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
   // re-checked") under More. A grammar name written in the meaning's language gets its short title (the unit's gloss)
   // as the headline when that is shorter; the full name moves under More.
   const short = info?.headlineLang && info.meaning && info.meaningLang === info.headlineLang && info.meaning !== info.headline && info.meaning.length < info.headline.length ? info.meaning : undefined;
-  const headline = short ?? info?.headline;
-  const cueLine = !!cue?.pattern;
-  const meaningLine = cueLine ? (cue!.kind === 'means' ? t('session.quoted', { m: cue!.meaning }) : cue!.meaning) : info?.meaning !== info?.headline && !short ? info?.meaning : undefined;
-  const extraGloss = cueLine && info?.meaning && info.meaning !== cue!.meaning && info.meaning !== info.headline && info.meaningLang === cue!.meaningLang && !short ? info.meaning : undefined;
+  // ADR-0092 (Fable pass 2, leftover 14): a target-language form written as notation ("N1はN2です", "A-い + です") is a
+  // formula, not a headline — the plain meaning (the pack cue, else the cleaned gloss) leads in the app language and
+  // the notation (with the full gloss) moves under More
+  const plain = info?.notation && !info.headlineLang ? (cue?.meaning ? { text: cue.meaning, lang: cue.meaningLang } : { text: plainGloss(info.meaning) || info.meaning, lang: info.meaningLang }) : undefined;
+  const headline = plain?.text ?? short ?? info?.headline;
+  const headLang = plain ? plain.lang : (info?.headlineLang ?? tl);
+  const cueLine = !!cue?.pattern && !plain;
+  const meaningLine = plain ? undefined : cueLine ? (cue!.kind === 'means' ? t('session.quoted', { m: cue!.meaning }) : cue!.meaning) : info?.meaning !== info?.headline && !short ? info?.meaning : undefined;
+  const extraGloss = plain ? (info?.meaning !== plain.text ? info?.meaning : undefined) : cueLine && info?.meaning && info.meaning !== cue!.meaning && info.meaning !== info.headline && info.meaningLang === cue!.meaningLang && !short ? info.meaning : undefined;
   return (
     <div className="card stack intro-card">
       <span className="badge">
@@ -56,9 +62,9 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
       </span>
       {/* learner check round 6 (N4): a grammar name shows in the app language; without a short title there it is
           marked like the Library marks it ("in English only"), never silently in another language */}
-      <p className={info?.headlineLang ? 'intro-title' : 'tl'} lang={info?.headlineLang ?? tl} data-testid="intro-headline">
+      <p className={info?.headlineLang || plain ? 'intro-title' : 'tl'} lang={headLang} data-testid="intro-headline" {...(plain ? { 'data-plain': '1' } : {})}>
         <strong>{headline}</strong>
-        {info?.reading && <span className="muted"> · {info.reading}</span>}
+        {info?.reading && !plain && <span className="muted"> · {info.reading}</span>}
       </p>
       {info?.headlineOnlyIn && (
         <p className="muted small" data-testid="intro-only-in">
@@ -92,6 +98,11 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
             </div>
           )}
           <CardMore testId="intro-more">
+            {plain && (
+              <p className="tl" lang={tl} data-testid="intro-notation">
+                {pack.text.typography.display(info!.headline)}
+              </p>
+            )}
             {short && (
               <p className="muted small" lang={info?.headlineLang} data-testid="intro-full-name">
                 {info?.headline}

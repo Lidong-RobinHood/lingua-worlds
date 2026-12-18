@@ -4,7 +4,7 @@
 // the instruction names the meaning in plain words in the app language. ADR-0082 (design A): a tap icon and the meaning
 // as a chip stand for the instruction line (its words stay for screen readers).
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { noticeHit, noticeSegments, readerSegmentsOf } from '@lw/core';
+import { findPattern, noticeHit, noticeSegments, readerSegmentsOf } from '@lw/core';
 import type { ClipPlayer, LanguagePack, NoticeTask, PreToken, TaskCue } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useServices } from '../../state/services';
@@ -57,12 +57,19 @@ export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone }: { 
   });
   if (pos < task.text.length) parts.push(<span key="tail">{show(task.text.slice(pos))}</span>);
   const meaning = cue ?? { meaning: task.meaning, meaningLang: task.meaningLang, kind: 'means' as const };
+  const find = meaning.kind === 'find' ? cue?.pattern : undefined;
   return (
     <div className="stack" data-testid="notice" data-span={`${task.span[0]},${task.span[1]}`}>
       <CardHead icon="tap" label={t('notice.title')} testId="task-title" />
-      <p className="notice-ask" data-testid="notice-prompt">
-        <span className="sr-only">{meaning.kind === 'means' ? t('notice.promptMeans') : t('notice.promptShows')} </span>
-        <strong className="notice-chip" lang={meaning.meaningLang}>{meaning.kind === 'means' ? t('session.quoted', { m: meaning.meaning }) : meaning.meaning}</strong>
+      {/* ADR-0092 (Fable pass 2, item 18): a meaning that describes the grammar ("i-adjective, describes a noun") is not
+          quoted as if the words meant it — the pack marks it `find` and the card asks to find the pattern instead */}
+      <p className="notice-ask" data-testid="notice-prompt" data-kind={find ? 'find' : meaning.kind}>
+        <span className={find ? 'notice-find' : 'sr-only'}>{find ? t('notice.promptFind') : meaning.kind === 'means' ? t('notice.promptMeans') : t('notice.promptShows')} </span>
+        {find ? (
+          <strong className="notice-chip" lang={pack.manifest.bcp47}>{show(findPattern(find))}</strong>
+        ) : (
+          <strong className="notice-chip" lang={meaning.meaningLang}>{meaning.kind === 'means' ? t('session.quoted', { m: meaning.meaning }) : meaning.meaning}</strong>
+        )}
       </p>
       <p className="tl tl-hero" lang={pack.manifest.bcp47} data-testid="notice-sentence">
         {parts}

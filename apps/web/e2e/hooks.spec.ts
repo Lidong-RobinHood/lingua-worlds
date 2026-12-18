@@ -143,7 +143,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
       const right = await correctAnswer(page, LANG);
       const wrong = asked % 2 === 1;
       await typeAnswer(page, wrong ? 'zzz' : right);
-      await page.getByRole('button', { name: wrong ? "Check — I'm not sure" : 'Check', exact: true }).click();
+      await page.getByRole('button', { name: wrong ? "Not sure — check" : 'Check', exact: true }).click();
       asked++;
       const fb = page.getByTestId('feedback');
       await fb.waitFor();

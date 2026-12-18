@@ -11,6 +11,7 @@ import { AccentBar } from '../../ui/components/AccentBar';
 import { ListenButtons } from '../../ui/components/Kit';
 import type { PackEntry } from '../../state/services';
 import { TapText } from './TapText';
+import { naturalLead } from './naturalLead';
 import { ListenCard } from './ListenCard';
 import { CardHead, StepDots, ToolPill, CardMore } from './CardBits';
 import { Icon } from '../../ui/components/Icon';
@@ -51,7 +52,7 @@ function CultureNote({ note, gloss, support }: { note: string; gloss: Record<str
   );
 }
 
-export function Listenable({ pack, entry, clips, items, textFirst, support, after, steps }: { /** ADR-0068: numbered steps above the player ("say": the Say it card is offered) */ steps?: { say: boolean }; pack: LanguagePack; /** with it, the shown lines are tap-for-meaning */ entry?: PackEntry; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[]; /** shown with the text, never before the voice */ after?: ReactNode }) {
+export function Listenable({ pack, entry, clips, items, textFirst, support, after, steps, lead }: { /** ADR-0092: read as text, one short passage leads and the rest folds under More */ lead?: boolean; /** ADR-0068: numbered steps above the player ("say": the Say it card is offered) */ steps?: { say: boolean }; pack: LanguagePack; /** with it, the shown lines are tap-for-meaning */ entry?: PackEntry; clips: ClipPlayer; items: Glossed[]; textFirst: boolean; support: string[]; /** shown with the text, never before the voice */ after?: ReactNode }) {
   const { t } = useI18n();
   const lang = pack.manifest.lang;
   const playable = items.filter((x) => x.audio && clips.has(lang, x.audio.clipHash));
@@ -68,6 +69,20 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
       setShown(true);
     }
   }
+  const split = lead && textFirst ? naturalLead(items) : undefined;
+  const lines = (xs: readonly Glossed[]) =>
+    xs.map((x, k) => (
+      <div key={k} className="stack">
+        {entry ? (
+          <TapText entry={entry} text={x.text} gloss={x.gloss} audio={x.audio} />
+        ) : (
+          <p className="tl" lang={pack.manifest.bcp47}>
+            {pack.text.typography.display(x.text)}
+          </p>
+        )}
+        <Meaning item={x} support={support} />
+      </div>
+    ));
   return (
     <div className="stack">
       <div className="listen-stage">
@@ -85,18 +100,10 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
       {playable.length > 0 && <ListenButtons clips={clips} lang={lang} testId="floor-listen" onPlay={playAll} variant={textFirst ? 'icons' : 'hero'} />}
       </div>
       {shown ? (
-        items.map((x, k) => (
-          <div key={k} className="stack">
-            {entry ? (
-              <TapText entry={entry} text={x.text} gloss={x.gloss} audio={x.audio} />
-            ) : (
-              <p className="tl" lang={pack.manifest.bcp47}>
-                {pack.text.typography.display(x.text)}
-              </p>
-            )}
-            <Meaning item={x} support={support} />
-          </div>
-        ))
+        <>
+          {lines(split ? split.lead : items)}
+          {split && split.more.length > 0 && <CardMore testId="natural-more">{lines(split.more)}</CardMore>}
+        </>
       ) : (
         <div className="card-tools">
           <ToolPill icon="book" short={t('floor.showText')} label={t('floor.showText')} onClick={() => setShown(true)} />
@@ -154,7 +161,8 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
   if (item.kind === 'opener')
     return (
       <div className="stack" data-testid="floor-opener" data-seconds={item.seconds} data-text-first={item.textFirst ? '1' : '0'}>
-        <CardHead icon={item.textFirst ? 'book' : 'headphones'} label={t('floor.scene')}>
+        {/* ADR-0092 (Fable pass 2, item 10): read, not heard — after "Can't listen" (or with sound off) the kicker says so */}
+        <CardHead icon={item.textFirst ? 'book' : 'headphones'} label={item.textFirst ? t('floor.sceneRead') : t('floor.scene')}>
           {tool}
         </CardHead>
         <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={extra || sayIt ? <>{sayIt}{extra && <CardMore testId="opener-more">{extra}</CardMore>}</> : undefined} />
@@ -168,7 +176,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
         <CardHead icon={item.textFirst ? 'book' : 'ear'} label={item.textFirst ? t('quiet.readBadge') : t('floor.natural')} info={<p>{t('floor.naturalHelp')}</p>}>
           {tool}
         </CardHead>
-        <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={sayIt} />
+        <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={sayIt} lead />
         {cont}
       </div>
     );
@@ -196,6 +204,8 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked, piecesFirst }: { te
   const [value, setValue] = useState('');
   const echoRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<'ask' | 'ok' | 'almost'>('ask');
+  /** ADR-0092 (Fable pass 2, item 8): the checked line stays on the card, read-only */
+  const [answered, setAnswered] = useState('');
   // ADR-0088: the line can also be built from its own word pieces (always offered; first on the beginner on-ramp) —
   // still the learner's verified output, checked the same way, no evidence
   const [pieces, setPieces] = useState<PiecesSet | undefined>();
@@ -216,6 +226,7 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked, piecesFirst }: { te
     if (!answer.trim()) return;
     const r = pack.check.check(answer, { forms: [text], unitId: '', facet: 'W' }, { mode: how });
     onChecked?.(text, answer, r.correct, r.partial == null);
+    setAnswered(answer);
     setState(r.correct ? 'ok' : 'almost');
   };
   const check = () => checkAnswer(value, mode);
@@ -236,37 +247,58 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked, piecesFirst }: { te
       check();
     }
   };
-  return (
-    <div className="stack" data-testid="floor-echo" data-text={text}>
-      <CardHead icon="pen" label={t('floor.echo')} info={<p>{t('floor.echoHelp')}</p>} />
-      <p className="tl tl-hero" lang={pack.manifest.bcp47}>
-        {pack.text.typography.display(text)}
+  const asking = state === 'ask';
+  const building = piecesMode && asking;
+  const line = (
+    <p className="tl tl-hero echo-line" lang={pack.manifest.bcp47} data-testid="echo-line">
+      {pack.text.typography.display(text)}
+    </p>
+  );
+  // while building: the line to copy, the instruction and the built line are pinned together under the top bar
+  const head = (
+    <>
+      {line}
+      <p className="echo-ask" data-testid="echo-ask">
+        {t('floor.echoBuild')}
       </p>
-      <label htmlFor="echo" {...(prompt ? { lang: prompt.lang, 'data-themed': '1' } : { className: 'sr-only' })}>
-        {prompt ? prompt.text : t('floor.echoPrompt')}
-      </label>
-      {piecesFirst && !ready ? null : piecesMode && state === 'ask' ? (
-        <PiecesAnswer pack={pack} pieces={pieces} lang={pack.manifest.bcp47} display disabled={false} resetKey={text} onSubmit={(a) => checkAnswer(a, 'lenient')} footer={switchRow} />
+    </>
+  );
+  return (
+    // ADR-0092 (Fable pass 2, items 8, 9): with pieces the instruction is "Build the line." (a themed "type" prompt would
+    // not fit), the line to copy stays pinned under the top bar while the pieces scroll, Check stays docked at the
+    // bottom; after Check the built (or typed) line stays visible, read-only — no empty field appears
+    <div className="stack echo-card" data-testid="floor-echo" data-text={text} data-pieces={building ? '1' : undefined}>
+      <CardHead icon="pen" label={t('floor.echo')} info={<p>{t('floor.echoHelp')}</p>} />
+      {!building && line}
+      {asking && !piecesMode && (
+        <label htmlFor="echo" {...(prompt ? { lang: prompt.lang, 'data-themed': '1' } : { className: 'sr-only' })}>
+          {prompt ? prompt.text : t('floor.echoPrompt')}
+        </label>
+      )}
+      {!asking ? (
+        <p className="tl echo-answer" lang={pack.manifest.bcp47} data-testid="echo-answer">
+          {pack.text.typography.display(answered)}
+        </p>
+      ) : piecesFirst && !ready ? null : building ? (
+        <PiecesAnswer pack={pack} pieces={pieces} lang={pack.manifest.bcp47} display disabled={false} resetKey={text} onSubmit={(a) => checkAnswer(a, 'lenient')} footer={switchRow} grow head={head} />
       ) : (
         <>
           <input id="echo" ref={echoRef} type="text" placeholder={t('floor.echoPrompt')} lang={pack.manifest.bcp47} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKey} autoFocus={!piecesFirst} />
-          {state === 'ask' && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={echoRef} value={value} onChange={setValue} label={t('session.accents')} />}
-          {state === 'ask' && (
-            <button type="button" className="btn btn-primary btn-wide bottom" onClick={check} disabled={!value.trim()}>
-              {t('floor.check')}
-            </button>
-          )}
-          {state === 'ask' && switchRow}
+          <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={echoRef} value={value} onChange={setValue} label={t('session.accents')} />
+          <button type="button" className="btn btn-primary btn-wide bottom" onClick={check} disabled={!value.trim()}>
+            {t('floor.check')}
+          </button>
+          {switchRow}
         </>
       )}
-      {state !== 'ask' && (
+      {!asking && (
         <p aria-live="polite" className="verdict-line" data-tone={state === 'ok' ? 'ok' : 'retry'}>
           <Icon name={state === 'ok' ? 'check' : 'sparkle'} size={22} />
           <strong>{state === 'ok' ? t('session.correct') : t('session.notThisTime')}</strong>
         </p>
       )}
-      {state !== 'ask' && (
-        <button type="button" className="btn btn-primary btn-wide bottom" onClick={onDone}>
+      {!asking && (
+        <button type="button" className="btn btn-primary btn-wide bottom" ref={focusQuietly} onClick={onDone}>
           {t('session.next')}
         </button>
       )}

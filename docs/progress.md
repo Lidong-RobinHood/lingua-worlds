@@ -749,3 +749,15 @@ minute after any practice, Me has one "Test me out" behind More, the Trip lists 
 "Audio only", the start screen shows city readings such as "京都 Kyoto", and "Just try it" moved to My languages.
 **How to try it.** Start fresh, pick Español → New to it → Board, finish the 2-minute lesson: the stamp lands and the
 train drives; back on the Journal tap **Board** once and you are in the next lesson.
+
+## 2026-12-18 — Second beginner walk-through fixes
+**Cards (ADR-0092).** "Copy the line" with word pieces now says "Build the line.", keeps the line to copy in view under
+the top bar (which is never covered any more), lets the pieces grow instead of scrolling in a little box, and after
+Check keeps the line you built on the card instead of showing an empty "type this line" box. An opening scene after
+"Can't listen" is headed "Read a scene". The real-speed moment read as text shows one short passage first, the rest
+under More (the lesson still offers the full text). Every small pill's screen-reader name now starts with the word you
+see (German "Teile", "Nicht hören" …). The Japanese "Find it" card says "Find: 〜い" instead of quoting a grammar
+description, and a "New" card no longer leads with notation like "N1はN2です" — it leads with the plain meaning, the
+notation is under More. While the first lesson loads you see the little train and "Getting your train ready…".
+**How to try it.** Start fresh with Español → New to it → Board on a small phone in German and build a "Copy the line"
+card; tap "Can't listen" on the opening scene; in Japanese, meet a new grammar point and a "Find it" card.

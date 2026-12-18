@@ -75,7 +75,7 @@ test('after Check on a miss with a memory hook, Next is on screen and the panel 
     await toRecall(page);
     await ensureTyping(page);
     await page.getByLabel('Your answer').fill('zzz');
-    await page.getByRole('button', { name: "Check — I'm not sure" }).click();
+    await page.getByRole('button', { name: "Not sure — check" }).click();
     const fb = page.getByTestId('feedback');
     await fb.waitFor();
     if (await page.getByTestId('rescue').isVisible()) await page.getByRole('button', { name: 'Not now' }).click();
