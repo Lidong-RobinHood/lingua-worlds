@@ -1075,6 +1075,30 @@ Unit tests: Easter 2027 = 28 March; "third Thursday of November 2026" = 19 Novem
 - **Calm mode**: hides surprise rewards, wardrobe, quests; keeps story and skill map.
 Unit tests: trail never decreases `totalDays`; 5-of-7 rule; collectibles idempotent per trigger; quests ≤ 3/week.
 
+### 22a. Journey rail (`journey/Rail.ts`, ADR-0083, ADR-0091)
+- **Next stop** (`nextStopOf`): the story chapter's place while it has visits to make (step start/visit, place open),
+  else today's place among the open places (`todayPlace`).
+- **Token** (`railView`, stop units: k = at stop k, k + f = share f toward stop k + 1): before the next chapter's place
+  it stands `(visit − 1) / need` of the way; never behind the furthest stop reached (a closed chapter; without a story a
+  visited stop); without a story at today's place once stamped, else one stop before. The result is the highest view
+  over a replay of the last `RAIL_REPLAY` (40) visits, so it never moves back as stamps are added; it is derived, never
+  stored. The stamp moment's hop is `railHop` (never backwards on screen).
+- **Toward a city that opens at a level (ADR-0091).** `railGate` names the story's next stop when it is not the first
+  place and opens at `opensAt` > the `opensAt` of the main-line place before it (band [from, to)). `gateCount` counts
+  the course units with difficulty in that band and how many are learned (Library state ≠ new; evidence is append-only),
+  named words / patterns / mixed by their kinds. With `toward = {placeId, learned, total}` for that gate, the token stands
+  at `gate − 1 + min(learned / total, RAIL_GATE_CAP)` (0.95) while the gate is closed (and the view carries `toward` for
+  the ticket); when the gate is open and the learner made a visit after the previous chapter closed and before the first
+  visit there, the token stands at the gate (it arrived when it opened) through that chapter; otherwise the visit
+  approach applies with the learned share as a floor. The level is the §6.5 reading position, the same estimate that
+  opens places (`openPlaces`); the stamp moment's "before" view uses the estimate and the count without the lesson's
+  events (`levels`/`gateCount` with `beforeSession`).
+Unit tests (`rail.test.ts`): gate and band; share, cap and the ticket's count; arrival exactly at the opening level after
+waiting visits, staying for the chapter; open-from-start stop keeps the visit approach with the share as a floor; counts
+by kind. Property (`rail.prop.test.ts`): monotone in learned items, never backwards over any visit order, never on a
+closed gate, on it exactly when it opens; existing forward/in-bounds/window properties. Integration
+(`seedRunner.integration.test.ts`): `gateCount` and `levels` with and without one session.
+
 ---
 
 ## 23. Transfer engine and transfer profile (`transfer/TransferEngine.ts`) **[ADR-0022]**

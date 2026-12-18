@@ -749,3 +749,21 @@ minute after any practice, Me has one "Test me out" behind More, the Trip lists 
 "Audio only", the start screen shows city readings such as "京都 Kyoto", and "Just try it" moved to My languages.
 **How to try it.** Start fresh, pick Español → New to it → Board, finish the 2-minute lesson: the stamp lands and the
 train drives; back on the Journal tap **Board** once and you are in the next lesson.
+
+## 2026-12-18 — Second beginner walk-through fixes
+
+**Next city progress, a compact Journal and clearer lesson ends (ADR-0091, journey items).** After the first chapter
+closes, the ticket now shows where the train is heading — e.g. "Tarragona · 12 of 292 words & patterns" with a small
+bar — and the train on the rail stands that share of the way there, driving a little further after every lesson until
+the city opens (then it has arrived). The number is real: the course words and patterns of that city's level that you
+have already met; the city still opens by the same level estimate as before. No "keep practising" any more. On small
+phones the city name on the ticket no longer breaks inside the word, Board is fully visible above the tab bar at
+320 × 640, the ticket line reads "Stop 1 of 6 · Visit 4", Japanese rail stops show their reading (京都 Kyoto), three
+visits on one day are one journal stamp "×3", and the Japanese script course button is no longer a second gold button.
+The lesson end hides zero numbers ("1 new word — forma" after lesson 1) and "Take a short walk" no longer peeks half cut
+above the dock. A chest tile shows its meaning; a full daily ring shows a check mark. On the Trip, "Units" are grouped by
+level (A1 first — the Spanish course data lists topics through all levels, which mixed A1 and B points in Part 1), only
+your current part shows and the rest is behind "All units", with short names. **How to try it.** New profile → Español →
+New to it → Board; do three 2-minute lessons: after the third, the ticket shows "Tarragona · n of 292 …" and the next
+lesson's stamp screen drives the train a little toward it.
+
