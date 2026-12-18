@@ -379,8 +379,9 @@
 .j-page-one + .j-page-one { border-top: 1px dashed var(--c-line); margin-top: var(--s-2); padding-top: var(--s-2); }
 /* item 12: only the numbers that say something; one number reads "1 new word — forma" */
 .j-big[data-count='1'], .j-big[data-count='2'] { display: flex; justify-content: center; gap: var(--s-6, 32px); }
-.j-new-word { white-space: nowrap; }
-.j-new-word b { font: inherit; font-weight: 700; color: var(--c-text); white-space: normal; }
+/* the word itself on its own line under "new word" (no dangling dash when the tile is narrow) */
+.j-new-word > span { display: none; }
+.j-new-word b { display: block; font: inherit; font-weight: 700; font-size: var(--t-md, 1.125rem); color: var(--c-text); overflow-wrap: anywhere; }
 /* item 15: the stamp moment's first screen fills the space above the dock, so "Take a short walk" starts under the
    dock (whole once scrolled to), never half cut above it */
 .j-moment-top { display: grid; gap: inherit; align-content: start; min-height: calc(100dvh - var(--s-4) - 96px - env(safe-area-inset-bottom, 0px)); }
