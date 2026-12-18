@@ -270,7 +270,7 @@ function JournalHome() {
                     {tj('journey.nextStop')}
                     {/* the target-language name big, the reader's language small (owner 11 Dec 2026); ADR-0089: a tap on the
                         city opens the place screen (its story and food stop) — Board itself goes straight into the lesson */}
-                    <button type="button" className="j-city-link" data-testid="ticket-city" aria-label={`${place.city.text} · ${place.name.text} · ${tj('journey.place.open')}`} onClick={() => visitPlace(place.id)}>
+                    <button type="button" className="j-city-link" data-testid="ticket-city" aria-label={`${place.city.text}${g(place.city) !== place.city.text ? ` ${g(place.city)}` : ''} · ${place.name.text} · ${tj('journey.place.open')}`} onClick={() => visitPlace(place.id)}>
                       <b lang={tl} style={{ '--ems': longestWordEms(place.city.text).toFixed(2) } as CSSProperties}>
                         {place.city.text}
                       </b>
