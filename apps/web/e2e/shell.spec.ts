@@ -28,7 +28,7 @@ test('3-tap start (ADR-0086): a ticket card tap advances; "Just try it" sits beh
   // the default is "learn it": a tap goes straight to the level
   await page.getByTestId('pack-es').click();
   await page.getByTestId('start-level').waitFor();
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   // "Just try it" → the ticket, no level, no first lesson; Board goes to the Journal (ADR-0029: out of the plan)
   await page.getByTestId('start-trial').click();
   await expect(page.getByTestId('start-trial')).toHaveAttribute('aria-pressed', 'true');
@@ -89,8 +89,8 @@ test('Settings keeps what left the first run (ADR-0086): daily goal, languages y
   await page.getByRole('heading', { name: 'Languages you know' }).waitFor();
   await expect(page.getByTestId('rep-en')).toBeVisible();
   await axeBoth(page);
-  await page.getByRole('button', { name: /Back/ }).click();
-  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByTestId('journal').waitFor();
   await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '15');
 });

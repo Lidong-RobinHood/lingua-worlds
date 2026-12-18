@@ -67,7 +67,7 @@ test.describe(() => {
     await page.getByRole('group', { name: 'Sprache der App' }).getByRole('button', { name: 'English', exact: true }).click();
     await expect(page.getByRole('group', { name: 'App language' })).toBeVisible();
     await expect(page.getByTestId('world-live')).toHaveText('');
-    await page.getByRole('button', { name: /Back/ }).click();
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'es');
 
     // UI_SPEC §4.1: after a restart the attributes are set before the app code runs (app bundle blocked here)

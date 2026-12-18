@@ -48,8 +48,8 @@ test('E9: consent sheet first, ladder steps, errors into the error bank, request
   const calls = await mockProviders(page, () => completion(FEEDBACK));
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await setupKey(page, 'mistral', 'sk-mistral-e9');
-  await page.getByRole('button', { name: /Back/ }).click();
-  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await toWritingTask(page);
   expect(calls).toEqual([]);
 

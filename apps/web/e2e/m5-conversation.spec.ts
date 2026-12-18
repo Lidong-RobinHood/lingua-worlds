@@ -26,8 +26,8 @@ test('conversation (ES): consent, turns, native say, report, error bank, capture
   });
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await setupKey(page, 'groq', 'gsk-conversation');
-  await page.getByRole('button', { name: /Back/ }).click();
-  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await tab(page, 'Practice');
   await page.getByRole('button', { name: 'Write & talk' }).click();
   await page.getByRole('button', { name: 'Conversation practice' }).click();

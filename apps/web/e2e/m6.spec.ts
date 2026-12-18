@@ -60,7 +60,7 @@ test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, co
   await put(page, `lingua-worlds:lang-${LANG}`, 'plateauState', [{ profileId, skill: 'reading', status: 'active', actions: ['stretch-week', 're-probe'], actionCursor: 2, weekKey, updatedAt: Date.now() }]);
   // a finished audio episode earns the first-audio collectible (variety, not volume)
   await put(page, 'lingua-worlds:core', 'sessions', [{ id: 'e2e-audio', profileId, dayKey: weekKey, startedAt: Date.now() - 60_000, plannedMinutes: 10, actualMinutes: 10, context: 'walk', mode: 'audio', langs: [LANG], soundOff: false, blocks: [], explanation: [], completed: true, endedEarly: false }]);
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   const plateau = page.getByTestId('plateau');
   await expect(plateau).toContainText('Time for a new challenge?');
   expect(await plateau.getByRole('button').count()).toBe(3); // 2 actions + "Not now"
@@ -98,7 +98,7 @@ test('M6 ES: a finished screen session moves the "screen sessions" quest', async
   await board.first().waitFor();
   const screenQuest = board.filter({ hasText: 'screen session' });
   const had = (await screenQuest.count()) > 0;
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await startSession(page);
   await runSession(page, LANG);
   await closeStamp(page);
@@ -147,7 +147,7 @@ test('calendar default region follows the study language (ADR-0057): fresh profi
   await expect(page.getByTestId('calendar-next').getByTestId('calendar-event').filter({ hasText: '大晦日' })).toBeVisible();
   await expect(page.getByTestId('calendar-other-region')).toHaveCount(0);
   await axe(page);
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await switchLang(page, LANG);
   await openMore(page);
   await page.getByRole('button', { name: 'Calendar · español' }).click();
@@ -181,7 +181,7 @@ test('M6 ES calendar: region override, Reyes in the Home strip, Semana Santa via
   await axe(page);
   const pl = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; calendarRegion?: string }[];
   expect(pl.find((r) => r.lang === LANG)!.calendarRegion).toBe('ES');
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   // day 1 is calm (owner decision 11 Dec 2026): the "this week" strip appears after the first visit
   await tab(page, 'Journal');
   await expect(page.getByTestId('culture-strip')).toHaveCount(0);
@@ -206,7 +206,7 @@ test('M6 ES culture shelf: the session culture line is on the shelf, re-readable
   await page.getByRole('button', { name: 'Culture shelf · español' }).click();
   await expect(page.getByTestId('shelf-empty')).toBeVisible();
   await axe(page);
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   let cultureText = '';
   await startSession(page);
   const r = await runSession(page, LANG, {
@@ -233,7 +233,7 @@ test('M6 ES culture shelf: the session culture line is on the shelf, re-readable
   await axe(page);
   // re-reading changes nothing
   expect(((await dump(page, `lingua-worlds:lang-${LANG}`, 'seen')) as { count: number }[])[0]!.count).toBe(seen[0]!.count);
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   // the first culture line met is a variety collectible
   await openMore(page);
   await expect(page.getByTestId('home-collectibles')).toContainText('Mosaic: 1');

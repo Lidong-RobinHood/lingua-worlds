@@ -105,7 +105,7 @@ for (const height of [839, 500])
       await expect(page.getByTestId('mistakes-empty')).toBeVisible();
       await axe(page);
       const { missed, units } = await seed(page, p.lang);
-      await page.getByRole('button', { name: 'Back' }).click();
+      await page.getByRole('button', { name: 'Back', exact: true }).click();
       await page.getByRole('button', { name: `Your mistakes · ${p.name}` }).click();
       const groups = page.getByTestId('mistake-group');
       await expect(groups).toHaveCount(3);

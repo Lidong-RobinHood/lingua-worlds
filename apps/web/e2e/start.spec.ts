@@ -83,7 +83,7 @@ test('ES: "I know a bit" seeds the pack\'s first level; "Not sure — check my l
   await page.getByTestId('start-level-bit').click();
   await expect(page.getByTestId('start-ticket-level')).toHaveText('A1');
   // back to tap 2 and the full list
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByTestId('start-level-lot').click();
   await expect(page.getByTestId('level-es').getByRole('button')).not.toHaveCount(0);
   await axeBoth(page);

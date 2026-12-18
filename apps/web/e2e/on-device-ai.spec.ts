@@ -88,8 +88,8 @@ for (const width of [839, 500]) {
       await axe(page);
       await guide.getByRole('button', { name: 'Not now' }).click();
       await expect(guide).toHaveCount(0);
-      await page.getByRole('button', { name: /Back/ }).click();
-      await page.getByRole('button', { name: /Back/ }).click();
+      await page.getByRole('button', { name: 'Back', exact: true }).click();
+      await page.getByRole('button', { name: 'Back', exact: true }).click();
       // a feature without any AI keeps its offline path
       await toWritingTask(page);
       await page.getByRole('button', { name: 'Get feedback' }).click();
@@ -121,8 +121,8 @@ for (const width of [839, 500]) {
       expect(log.map((r) => [r.providerId, r.purpose])).toEqual([['on-device-llm', 'on-device AI model download (by the browser)']]);
       await axe(page);
       // Settings: ready, switch on; off → the feature goes back to its offline path
-      await page.getByRole('button', { name: /Back/ }).click();
-      await page.getByRole('button', { name: /Back/ }).click();
+      await page.getByRole('button', { name: 'Back', exact: true }).click();
+      await page.getByRole('button', { name: 'Back', exact: true }).click();
       await tab(page, 'Journal');
       await toAiSettings(page);
       const od = page.getByTestId('ai-ondevice');
@@ -132,8 +132,8 @@ for (const width of [839, 500]) {
       await axe(page);
       await sw.click();
       await expect(sw).not.toBeChecked();
-      await page.getByRole('button', { name: /Back/ }).click();
-      await page.getByRole('button', { name: /Back/ }).click();
+      await page.getByRole('button', { name: 'Back', exact: true }).click();
+      await page.getByRole('button', { name: 'Back', exact: true }).click();
       const prompts = (await lm(page)).prompts;
       await toWritingTask(page);
       await page.getByRole('button', { name: 'Get feedback' }).click();

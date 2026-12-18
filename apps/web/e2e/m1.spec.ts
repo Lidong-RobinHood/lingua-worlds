@@ -121,7 +121,7 @@ test('E15: default settings, mixed use → request log empty, no request to othe
   await page.getByRole('button', { name: /^About(?!:)/ }).click();
   await expect(page.getByText(/written by AI, not yet checked: \d+ %/).first()).toBeVisible();
   await axe(page);
-  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.getByText('No network requests were made.')).toBeVisible();
   expect(await dump(page, 'lingua-worlds:core', 'requestLog')).toEqual([]);
   expect(foreign).toEqual([]);

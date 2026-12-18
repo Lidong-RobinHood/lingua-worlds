@@ -32,7 +32,7 @@ test('reader list: opens on the active language, level filter near my level, Bac
   const id = await last.getAttribute('data-id');
   await last.click();
   await page.getByTestId('reader-title').waitFor();
-  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(filter.getByRole('button', { name: 'All levels' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator(`[data-testid="reader-text"][data-id="${id}"]`)).toBeInViewport();
 });
@@ -48,7 +48,7 @@ test('ES: Practice lists Write & talk; Settings Back returns to Me when opened f
   await tab(page, 'Me');
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByTestId('appearance').waitFor();
-  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.getByTestId('progress-es')).toBeVisible();
 });
 
@@ -65,7 +65,7 @@ for (const lang of ['ja', 'es'] as const) {
     await page.getByTestId('start-level-lot').click();
     await expect(page.getByTestId(`level-${lang}`).getByRole('button').first()).toBeVisible();
     if (lang === 'ja') await expect(page.getByTestId('level-ja').getByRole('button', { name: /N5/ })).toBeVisible();
-    await page.getByRole('button', { name: 'Back' }).click();
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
     await page.getByTestId('start-level-new').click();
     await page.getByTestId('start-ticket').waitFor();
     await expect(page.getByTestId('level-coverage')).toHaveCount(0);
