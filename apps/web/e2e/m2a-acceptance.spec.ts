@@ -67,7 +67,7 @@ test('E4 (ja): Enter during IME composition does not submit', async ({ page }) =
 });
 
 test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Right — mind the accents" + counted as right + ACC tag', async ({ page }) => {
-  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'A1' }] }); // A1: the ADR-0088 on-ramp's short first words rarely carry accents
   await startSession(page, 5);
   test.setTimeout(240_000);
   let checkedBar = false;

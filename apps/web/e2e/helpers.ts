@@ -446,7 +446,8 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
         bar.push({ now: Number(await pb.getAttribute('aria-valuenow')), max: Number(await pb.getAttribute('aria-valuemax')) });
         // the re-ask keeps "I don't know"; the first ask answers "zzz" sure (a misconception → one re-ask)
         const dontKnow = recall.getByRole('button', { name: "I don't know" });
-        if (await dontKnow.isVisible()) {
+        if ((await recall.getAttribute('data-reask')) === '1') {
+          await expect(dontKnow).toBeVisible();
           reasks++;
           await dontKnow.click();
         } else {

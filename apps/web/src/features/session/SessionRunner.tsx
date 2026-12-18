@@ -790,7 +790,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
     return (
       <LessonShell {...shell}>
         {breakNote}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} cue={cueOf(step.task.unitId, step.task.checkWith === 'pack' ? step.task.expected[0] : undefined)} onHint={hint} testId="recall" onDontKnow={() => void submit('', 'unsure')} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} cue={cueOf(step.task.unitId, step.task.checkWith === 'pack' ? step.task.expected[0] : undefined)} onHint={hint} testId="recall" reask={!!step.reask} onDontKnow={() => void submit('', 'unsure')} />
         {footer}
       </LessonShell>
     );

@@ -139,7 +139,7 @@ test('ES: praise, combo, quiet miss, "Got it this time!", filling bar, finish ce
   for (let guard = 0; guard < 90; guard++) {
     if ((await toNextRecallOrEnd(page, 'es')) === 'end') break;
     const recall = page.getByTestId('recall');
-    const reask = await recall.getByRole('button', { name: "I don't know" }).isVisible();
+    const reask = (await recall.getAttribute('data-reask')) === '1'; // ADR-0088: "I don't know" is on every recall now
     const before = Number(await page.getByTestId('lesson-progress').getAttribute('aria-valuenow'));
     const n0 = await notes(page);
     await typeAnswer(page, await correctAnswer(page, 'es'));

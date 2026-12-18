@@ -52,7 +52,7 @@ test('N2: the first lesson finish opens at the top with its heading visible (320
 for (const lang of ['fr', 'es'] as const) {
   test(`N3: the ${lang} accent bar shows that it scrolls, without growing taller (320 × 568)`, async ({ page }) => {
     test.setTimeout(180_000);
-    await onboard(page, { packs: [{ id: lang, role: 'study', level: lang === 'fr' ? 'A1' : 'beginner' }] });
+    await onboard(page, { packs: [{ id: lang, role: 'study', level: lang === 'fr' ? 'A1' : 'B2' }] }); // ES B2: grammar first; "New to it" starts on the ADR-0088 word on-ramp (meanings, no accent bar)
     await page.goto(`./#/session/new?lang=${lang}&minutes=5&context=home`);
     await toFirstRecall(page);
     await ensureTyping(page); // ADR-0047 addendum 4: a card with pieces opens with them; the accent bar is the keyboard's
