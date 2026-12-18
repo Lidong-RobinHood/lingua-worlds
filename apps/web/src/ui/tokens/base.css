@@ -366,3 +366,6 @@ ins { text-decoration: none; }
 .info-row > :first-child { min-width: 0; }
 .info-row-end { align-items: flex-end; }
 .infobtn:active { background: var(--c-primary-soft); transform: scale(0.94); }
+/* ADR-0087: an empty shelf shows one faint placeholder instead of a sentence (the sentence sits behind its ⓘ) */
+.empty-slot { display: flex; align-items: center; gap: var(--s-2); margin: 0; opacity: 0.45; }
+.empty-stamp { display: inline-block; width: 56px; height: 56px; border: 2px dashed var(--c-line); border-radius: 50%; }

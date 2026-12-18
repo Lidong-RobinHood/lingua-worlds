@@ -19,13 +19,18 @@ export function MilestoneShelf({ lang, summary }: { lang: string; summary: Progr
         </h3>
         {/* design A (ADR-0083): the explanation behind the info button */}
         <InfoButton about={tr('badges.title')} testId="milestones-info">
+          {badges.length === 0 && <p>{tr('badges.empty')}</p>}
           <p>{tr('badges.help')}</p>
         </InfoButton>
       </div>
       {badges.length === 0 ? (
-        <p className="muted" data-testid="milestones-empty">
-          {tr('badges.empty')}
-        </p>
+        // ADR-0087: an empty shelf is a faint first badge; the sentence is in the ⓘ and for screen readers
+        <div className="empty-slot" data-testid="milestones-empty">
+          <span aria-hidden="true">
+            <MilestoneBadge n={10} kind="met" size={48} />
+          </span>
+          <span className="sr-only">{tr('badges.empty')}</span>
+        </div>
       ) : (
         <ul className="ms-list">
           {badges.map((b) => (

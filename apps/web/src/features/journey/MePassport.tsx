@@ -47,11 +47,16 @@ export default function MePassport({ lang, focus = false }: { lang: string; /** 
           {tj('journey.passport')}
         </h2>
         <InfoButton about={tj('journey.passport')} testId="passport-info">
+          {visited.length === 0 && <p>{tj('journey.passport.empty')}</p>}
           <p>{tj('journey.passport.meNote')}</p>
         </InfoButton>
       </div>
       {visited.length === 0 ? (
-        <p className="muted">{tj('journey.passport.empty')}</p>
+        // ADR-0087: an empty passport is one faint stamp slot; the sentence is in the ⓘ and for screen readers
+        <div className="empty-slot">
+          <span className="empty-stamp" aria-hidden="true" />
+          <span className="sr-only">{tj('journey.passport.empty')}</span>
+        </div>
       ) : (
         // design A (ADR-0083): the passport as a page of stamps — the city and "×n" visits under each, the dates in words
         // for screen readers
