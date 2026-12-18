@@ -4,7 +4,7 @@
 // from retrievals; with the setting off no pieces are offered. axe on the pieces screen.
 import AxeBuilder from '@axe-core/playwright';
 import { devices, expect, test, type Page } from '@playwright/test';
-import { closeStamp, correctAnswer, dump, onboard, pickPlace, recalledCount, runSession, startSession, typeAnswer, answerListen } from './helpers';
+import { closeStamp, correctAnswer, dump, onboard, pickPlace, recalledCount, runSession, startSession, typeAnswer, answerListen, echoInput } from './helpers';
 
 const LANG = 'es';
 
@@ -31,7 +31,7 @@ async function toRecall(page: Page): Promise<void> {
       continue;
     }
     if (await page.getByTestId('floor-echo').isVisible()) {
-      await page.getByTestId('floor-echo').locator('input').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       continue;
     }

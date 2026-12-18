@@ -1,6 +1,6 @@
 // ADR-0047 word pieces: splitting, distractors, determinism, check and the offering rule (synthetic data).
 import { describe, expect, it } from 'vitest';
-import { PIECES_MAX_NEEDED, piecesFit, piecesMeaningful, buildPieces, checkPieces, wordParts, graphemes, joinPieces, makeChecker, piecesDistractorCount, piecesOffered, seededRng, splitAnswer } from '../../src';
+import { PIECES_MAX_NEEDED, piecesFit, piecesMeaningful, buildPieces, checkPieces, wordParts, graphemes, joinPieces, makeChecker, piecesDistractorCount, piecesOffered, seededRng, splitAnswer, echoPieces } from '../../src';
 import type { NormaliseResult, WordSegment } from '../../src';
 
 const norm = (s: string): NormaliseResult => {
@@ -161,5 +161,28 @@ describe('no letter fragments for any single word (ADR-0047 addenda 2 and 3)', (
     expect(splitAnswer('green tea').kind).toBe('words');
     expect(splitAnswer("l'homme").kind).toBe('parts');
     expect(splitAnswer('matcha').kind).toBe('whole');
+  });
+});
+
+describe('echoPieces (ADR-0088: the copy-typed line built from its own pieces)', () => {
+  it('the pieces in line order rebuild the line; at most PIECES_MAX_NEEDED, merged runs for a long line', () => {
+    const line = 'uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece';
+    const set = echoPieces(line)!;
+    expect(set.answer.length).toBeLessThanOrEqual(PIECES_MAX_NEEDED);
+    expect(joinPieces(set.answer, set.join)).toBe(line);
+    expect([...set.options].sort()).toEqual([...set.answer].sort());
+    const short = echoPieces('Hola, buenos días.')!;
+    expect(short.answer).toEqual(['Hola,', 'buenos', 'días.']);
+  });
+  it('is deterministic for a line and never starts in order', () => {
+    const a = echoPieces('one two three four')!;
+    expect(echoPieces('one two three four')).toEqual(a);
+    expect(a.options).not.toEqual(a.answer);
+  });
+  it('uses the pack segmenter for unspaced text; one piece only → none', () => {
+    const seg = (t: string) => [...t].map((ch, k) => ({ text: ch, start: k, end: k + 1 }));
+    const set = echoPieces('あいう', seg)!;
+    expect(joinPieces(set.answer, set.join)).toBe('あいう');
+    expect(echoPieces('word')).toBeUndefined();
   });
 });

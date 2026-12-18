@@ -92,6 +92,8 @@ export interface ScreenPlanInput {
    * form and avoids the scenes the learner already met in that lesson when the pack has another one.
    */
   resumed?: { sceneIds: readonly string[] };
+  /** ADR-0088: scenes earlier lessons opened with today — the opener avoids them while the pack has another one. */
+  seenToday?: readonly string[];
   rng: Rng;
 }
 
@@ -210,7 +212,7 @@ function naturalMoment(floor: FloorContent, minutes: number, soundOff: boolean, 
 export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   if (!i.floor.scenes.length) throw new FloorViolation(['voiceFirst', 'scene']);
   if (!i.floor.culture.length) throw new FloorViolation(['culture']);
-  const open = opener(i.floor, i.soundOff, i.firstOfDay && !i.resumed, i.rng, i.theme?.sceneId, i.resumed?.sceneIds);
+  const open = opener(i.floor, i.soundOff, i.firstOfDay && !i.resumed, i.rng, i.theme?.sceneId, [...(i.resumed?.sceneIds ?? []), ...(i.seenToday ?? [])]);
   const nat = naturalMoment(i.floor, i.minutes, i.soundOff, i.readingPosition, i.rng);
   const firstCulture = i.cultureFirst ? i.floor.culture.find((c) => c.id === i.cultureFirst) : undefined;
   const themeCulture = i.theme ? i.floor.culture.find((c) => c.id === i.theme!.cultureId) : undefined;

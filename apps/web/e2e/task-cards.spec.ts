@@ -48,7 +48,7 @@ async function walkOrMore(page: Page, want: () => Promise<boolean>): Promise<voi
 // ja starts as N4: since the level fill (9 Dec 2026) a ja beginner's first lesson has one grammar point (its N5
 // prerequisite chain opens step by step), so the grammar cards these layout checks need come at N4.
 async function start(page: Page, lang: string, minutes = '15 min') {
-  await onboard(page, { packs: [{ id: lang, role: 'study', level: lang === 'ja' ? 'N4 (≈ A2)' : 'beginner' }] });
+  await onboard(page, { packs: [{ id: lang, role: 'study', level: lang === 'ja' ? 'N4 (≈ A2)' : 'B2' }] }); // ES B2: grammar first (a "New to it" learner starts on the ADR-0088 word on-ramp)
   await pickPlace(page, 'desk');
   await board(page, minutes);
 }

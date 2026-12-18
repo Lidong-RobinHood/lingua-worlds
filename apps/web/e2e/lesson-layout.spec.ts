@@ -1,7 +1,7 @@
 // Learner check S5 (UI_SPEC §3.3): the main button of a lesson screen is always on screen — Next after a miss with a
 // memory hook, Check under word pieces, and both question and Check with a short viewport (keyboard open). ES pack.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { correctAnswer, ensureTyping, onboard, pickMinutes, pickPlace, startSession, answerListen } from './helpers';
+import { correctAnswer, ensureTyping, onboard, pickMinutes, pickPlace, startSession, answerListen, echoInput } from './helpers';
 
 const LANG = 'es';
 
@@ -40,7 +40,7 @@ async function toRecall(page: Page): Promise<void> {
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await onScreen(page, page.getByRole('button', { name: 'Check', exact: true }), 'echo Check');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       continue;
@@ -114,9 +114,14 @@ test('with word pieces, Check is on screen', async ({ page }) => {
       await page.getByTestId('pieces-bank').getByRole('button').first().click();
       await onScreen(page, check, 'Check with a piece placed');
       await expect(check).toBeEnabled();
-      // no letter fragments: a one-word answer never gets pieces; only words or hyphen/apostrophe parts (ADR-0047 addendum 3)
-      const answer = await correctAnswer(page, LANG);
-      expect(answer.trim()).toMatch(/[\s'’-]/);
+      // no letter fragments: only words or hyphen/apostrophe parts (ADR-0047 addendum 3); on the beginner on-ramp a
+      // one-word answer is offered as a whole word among other words (ADR-0088)
+      const answer = (await correctAnswer(page, LANG)).trim();
+      if (!/[\s'’-]/.test(answer)) {
+        const labels = (await page.getByTestId('pieces-bank').getByRole('button').allTextContents()).map((x) => x.trim());
+        const placed = (await page.locator('.piece-placed').allTextContents()).map((x) => x.trim());
+        expect([...labels, ...placed]).toContain(answer);
+      }
       return;
     }
     await page.getByLabel('Your answer').fill(await correctAnswer(page, LANG));

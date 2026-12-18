@@ -40,7 +40,8 @@ async function sceneText(page: Page): Promise<string[]> {
   const show = opener.getByRole('button', { name: 'Show text' });
   if (await show.isVisible()) await show.click();
   await opener.locator('.tl').first().waitFor();
-  return opener.locator('.tl').allTextContents();
+  // the scene's own lines (ADR-0088: a later lesson can open with another theme, whose title sits in the theme note)
+  return opener.locator('.tl:not([data-testid="theme-note"] .tl)').allTextContents();
 }
 
 test('one current language (JA + ES study): the old bug path, every tab, a deep link, the place each language was left', async ({ page }) => {

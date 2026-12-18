@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export const APP_ORIGIN = `http://localhost:${process.env.E2E_PORT ?? 4174}`;
 
@@ -205,6 +205,17 @@ export async function ensureTyping(page: Page): Promise<void> {
 }
 
 /** Types an answer into the current card (switching away from word pieces first). */
+/** ADR-0088: "Copy the line" may start with word pieces (beginner on-ramp): switch to typing and return the field. */
+export async function echoInput(page: Page): Promise<Locator> {
+  const echo = page.getByTestId('floor-echo');
+  await echo.locator('input, [data-testid="type-instead"]').first().waitFor();
+  const ti = echo.getByTestId('type-instead');
+  if (await ti.isVisible()) await ti.click();
+  const input = echo.locator('input');
+  await input.waitFor();
+  return input;
+}
+
 export async function typeAnswer(page: Page, text: string): Promise<void> {
   await ensureTyping(page);
   await page.getByLabel('Your answer').fill(text);
@@ -403,7 +414,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await page.getByTestId('floor-echo').locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: /^(Next|Continue)$/ }).click();
       floor.push('echo');
@@ -435,7 +446,8 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
         bar.push({ now: Number(await pb.getAttribute('aria-valuenow')), max: Number(await pb.getAttribute('aria-valuemax')) });
         // the re-ask keeps "I don't know"; the first ask answers "zzz" sure (a misconception → one re-ask)
         const dontKnow = recall.getByRole('button', { name: "I don't know" });
-        if (await dontKnow.isVisible()) {
+        if ((await recall.getAttribute('data-reask')) === '1') {
+          await expect(dontKnow).toBeVisible();
           reasks++;
           await dontKnow.click();
         } else {

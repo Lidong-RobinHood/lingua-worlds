@@ -2,7 +2,9 @@
 // ADR-0082 (design A): a short kicker with an icon per screen (the help sentence behind ⓘ), the steps as icons, the big
 // round speaker first.
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import type { CheckMode, ClipPlayer, LanguagePack, PlanItem } from '@lw/core';
+import { echoPieces, piecesTokenizer } from '@lw/core';
+import type { CheckMode, ClipPlayer, LanguagePack, PiecesSet, PlanItem } from '@lw/core';
+import { PiecesAnswer } from './PiecesAnswer';
 import { FALLBACK_UI_LANG as FALLBACK_NOTE_LANG } from '../../i18n';
 import { languageName, useI18n } from '../../state/i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
@@ -107,7 +109,7 @@ export function Listenable({ pack, entry, clips, items, textFirst, support, afte
 
 /** `extra`: an optional note under the opener or the culture touch (§9.7 theme of the day, media corner; ADR-0053).
  * On the opener it appears with the scene text — after the voice, or when the learner asks for the text (voice first). */
-export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt, onEcho, now, onListen, tool }: { /** ADR-0084: the "Can't listen now" tool in the card head (opener, natural-speed moment) */ tool?: ReactNode; /** ADR-0072 addendum: the opener's question ("listen, then answer") */ now?: () => number; onListen?: (r: { correct: boolean }) => void; /** ADR-0056: reports the checked echo line */ onEcho?: (text: string, response: string, correct: boolean, exact: boolean) => void; item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
+export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onSeen, extra, sayIt, onEcho, now, onListen, tool, piecesFirst }: { /** ADR-0088: the echo starts with word pieces (the beginner on-ramp) */ piecesFirst?: boolean; /** ADR-0084: the "Can't listen now" tool in the card head (opener, natural-speed moment) */ tool?: ReactNode; /** ADR-0072 addendum: the opener's question ("listen, then answer") */ now?: () => number; onListen?: (r: { correct: boolean }) => void; /** ADR-0056: reports the checked echo line */ onEcho?: (text: string, response: string, correct: boolean, exact: boolean) => void; item: PlanItem; pack: LanguagePack; entry?: PackEntry; clips: ClipPlayer; support: string[]; mode: CheckMode; onDone(): void; onSeen?: (contentId: string) => void; extra?: ReactNode; /** ADR-0055 addendum: the optional "Say it" card for a line of this screen — shown with the text, after the voice */ sayIt?: ReactNode }) {
   const { t } = useI18n();
   // UI_SPEC §3.12: a culture item shown in a session goes onto the culture shelf (`seen`)
   const seenId = item.kind === 'culture' ? item.item.id : undefined;
@@ -183,23 +185,50 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
   if (item.kind === 'echo') {
     // §9.7: the theme's playful framing of the same copy-typed line (the check is unchanged)
     const pl = item.prompt ? support.find((l) => item.prompt![l]) : undefined;
-    return <Echo text={item.line.text} pack={pack} mode={mode} onDone={onDone} {...(onEcho ? { onChecked: onEcho } : {})} {...(pl ? { prompt: { text: item.prompt![pl]!, lang: pl } } : {})} />;
+    return <Echo text={item.line.text} pack={pack} mode={mode} onDone={onDone} piecesFirst={!!piecesFirst} {...(onEcho ? { onChecked: onEcho } : {})} {...(pl ? { prompt: { text: item.prompt![pl]!, lang: pl } } : {})} />;
   }
   return null;
 }
 
 /** §9 output fallback: copy-type a TL line; checked with the pack's normaliser (no FSRS evidence). */
-function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; pack: LanguagePack; mode: CheckMode; onDone(): void; /** ADR-0056: the checked copy-typed line (the journal's fallback candidate) */ onChecked?(text: string, response: string, correct: boolean, exact: boolean): void; prompt?: { text: string; lang: string } }) {
+function Echo({ text, pack, mode, onDone, prompt, onChecked, piecesFirst }: { text: string; pack: LanguagePack; mode: CheckMode; onDone(): void; /** ADR-0056: the checked copy-typed line (the journal's fallback candidate) */ onChecked?(text: string, response: string, correct: boolean, exact: boolean): void; prompt?: { text: string; lang: string }; /** ADR-0088 */ piecesFirst: boolean }) {
   const { t } = useI18n();
   const [value, setValue] = useState('');
   const echoRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<'ask' | 'ok' | 'almost'>('ask');
-  const check = () => {
-    if (!value.trim()) return;
-    const r = pack.check.check(value, { forms: [text], unitId: '', facet: 'W' }, { mode });
-    onChecked?.(text, value, r.correct, r.partial == null);
+  // ADR-0088: the line can also be built from its own word pieces (always offered; first on the beginner on-ramp) —
+  // still the learner's verified output, checked the same way, no evidence
+  const [pieces, setPieces] = useState<PiecesSet | undefined>();
+  const [ready, setReady] = useState(false);
+  const [usePieces, setUsePieces] = useState(piecesFirst);
+  useEffect(() => {
+    let live = true;
+    void piecesTokenizer(pack).then((tok) => {
+      if (!live) return;
+      setPieces(echoPieces(text, tok));
+      setReady(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, [pack, text]);
+  const checkAnswer = (answer: string, how: CheckMode) => {
+    if (!answer.trim()) return;
+    const r = pack.check.check(answer, { forms: [text], unitId: '', facet: 'W' }, { mode: how });
+    onChecked?.(text, answer, r.correct, r.partial == null);
     setState(r.correct ? 'ok' : 'almost');
   };
+  const check = () => checkAnswer(value, mode);
+  const switchRow = pieces ? (
+    <div className="help-row tools-row" data-testid="echo-tools">
+      {usePieces ? (
+        <ToolPill icon="keyboard" short={t('pieces.typeShort')} label={t('pieces.typeInstead')} testId="type-instead" onClick={() => { setUsePieces(false); setTimeout(() => echoRef.current?.focus(), 0); }} />
+      ) : (
+        <ToolPill icon="pieces" short={t('pieces.piecesShort')} label={t('pieces.usePieces')} testId="use-pieces" onClick={() => setUsePieces(true)} />
+      )}
+    </div>
+  ) : null;
+  const piecesMode = usePieces && !!pieces;
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     if (e.key === 'Enter') {
@@ -216,12 +245,19 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; p
       <label htmlFor="echo" {...(prompt ? { lang: prompt.lang, 'data-themed': '1' } : { className: 'sr-only' })}>
         {prompt ? prompt.text : t('floor.echoPrompt')}
       </label>
-      <input id="echo" ref={echoRef} type="text" placeholder={t('floor.echoPrompt')} lang={pack.manifest.bcp47} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKey} autoFocus />
-      {state === 'ask' && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={echoRef} value={value} onChange={setValue} label={t('session.accents')} />}
-      {state === 'ask' && (
-        <button type="button" className="btn btn-primary btn-wide bottom" onClick={check} disabled={!value.trim()}>
-          {t('floor.check')}
-        </button>
+      {piecesFirst && !ready ? null : piecesMode && state === 'ask' ? (
+        <PiecesAnswer pack={pack} pieces={pieces} lang={pack.manifest.bcp47} display disabled={false} resetKey={text} onSubmit={(a) => checkAnswer(a, 'lenient')} footer={switchRow} />
+      ) : (
+        <>
+          <input id="echo" ref={echoRef} type="text" placeholder={t('floor.echoPrompt')} lang={pack.manifest.bcp47} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKey} autoFocus={!piecesFirst} />
+          {state === 'ask' && <AccentBar chars={pack.input?.accentBar} lang={pack.manifest.bcp47} target={echoRef} value={value} onChange={setValue} label={t('session.accents')} />}
+          {state === 'ask' && (
+            <button type="button" className="btn btn-primary btn-wide bottom" onClick={check} disabled={!value.trim()}>
+              {t('floor.check')}
+            </button>
+          )}
+          {state === 'ask' && switchRow}
+        </>
       )}
       {state !== 'ask' && (
         <p aria-live="polite" className="verdict-line" data-tone={state === 'ok' ? 'ok' : 'retry'}>

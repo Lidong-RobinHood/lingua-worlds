@@ -2,7 +2,7 @@
 // optional "Say it" card of a lesson (once, on a line just heard) and "Speak" in the reader. The one SpeakBox
 // control: listen, speak, compare. Nothing is graded, stored or sent. Chromium's fake microphone (project flags).
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer, answerListen } from './helpers';
+import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer, answerListen, echoInput } from './helpers';
 import { axe } from './aiHelpers';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'fake microphone flags are Chromium-only');
@@ -83,7 +83,7 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: /^(Next|Continue)$/ }).click();
       continue;

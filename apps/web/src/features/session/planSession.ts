@@ -20,7 +20,8 @@ export interface PlanInput {
   soundOff?: boolean;
   /** "Continue where you left off": scenes the opener already showed today */
   resumed?: { sceneIds: readonly string[] };
-  /** pieces for the cards (only the lesson needs them) */
+  /** pieces for the cards (only the lesson needs them; the pack's word splitter is passed always: ADR-0088 counts the
+   * on-ramp's sentence lengths with it, so the ticket and the lesson pick the same items) */
   withPieces?: boolean;
   /** ADR-0064: a lesson limited to one Library level (and part) — "start new ones of this level" */
   focus?: { level: string; part?: 'grammar' | 'words' };
@@ -34,7 +35,7 @@ export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list:
   const pl = i.langs.find((l) => l.lang === i.lang);
   if (!pl) throw new Error(`no profile language ${i.lang}`);
   // ADR-0062 §5 (level + visits): the trip's places, so a place's own scenes and culture wait until it opens
-  const [floor, themed, tokenize, lib, journey, listen] = await Promise.all([i.entry.loadFloor(), loadThemes(i.entry.pack), i.withPieces ? piecesTokenizer(i.entry.pack) : Promise.resolve(undefined), i.focus ? i.entry.pack.library?.load() : undefined, i.entry.pack.journey?.load().catch(() => undefined), i.entry.pack.listen?.load().catch(() => undefined)]);
+  const [floor, themed, tokenize, lib, journey, listen] = await Promise.all([i.entry.loadFloor(), loadThemes(i.entry.pack), piecesTokenizer(i.entry.pack), i.focus ? i.entry.pack.library?.load() : undefined, i.entry.pack.journey?.load().catch(() => undefined), i.entry.pack.listen?.load().catch(() => undefined)]);
   const food = i.place && i.entry.pack.food ? (await i.entry.pack.food.load().catch(() => [])).find((f) => f.placeId === i.place) : undefined;
   const plan = await i.s.runner.plan({
     profileId: i.profile.id,
@@ -48,6 +49,8 @@ export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list:
     ...(themed ? { themes: themed.themes } : {}),
     ...(journey ? { places: journey.places } : {}),
     ...(food ? { placeCulture: foodCultureOf(food) } : {}),
+    // ADR-0088: the visited place's themes lead the day's scene rotation
+    ...(i.place ? { place: i.place } : {}),
     soundOff: i.soundOff ?? false,
     context: i.context as PickerContext,
     ...(i.resumed ? { resumed: i.resumed } : {}),

@@ -1,7 +1,8 @@
 // TEST_PLAN §7 for M1: E1 (reduced), E2 (M1 session, ES), E10 (backup), E15 (privacy) + axe on each screen.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, dump, onboard, pickPlace, recalledCount, runSession, startSession, trackForeignRequests, passOpener } from './helpers';
+import { closeStamp, dump, ensureTyping, onboard, pickPlace, recalledCount, runSession, startSession, trackForeignRequests, passOpener } from './helpers';
+import { walkUntil } from './walk';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -43,8 +44,17 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
   await page.getByTestId('floor-opener').waitFor();
   await axe(page);
   await passOpener(page);
+  // ADR-0088: a "New to it" learner's first lesson is short words (the on-ramp); the first grammar unit follows in the
+  // next 5-minute lesson
+  const first = await runSession(page, 'es');
+  expect(first.items).toBeGreaterThan(1);
+  await expect(page.getByText(new RegExp(`${await recalledCount(page, 'es')} recalled`))).toBeVisible();
+  await axe(page);
+  await closeStamp(page);
+  await startSession(page, 5);
   // §26.1: new grammar starts with a guess (typed, "I don't know" allowed)
-  await page.getByText('Guess first').waitFor();
+  await walkUntil(page, 'es', 'en', () => page.getByText('Guess first').isVisible());
+  await ensureTyping(page);
   await expect(page.getByRole('button', { name: 'Check', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: "I don't know" })).toBeVisible();
   await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
@@ -55,21 +65,19 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
   await page.getByTestId('intro-next').click();
   await page.getByTestId('notice').waitFor();
   await axe(page);
-  const { items, sawIntro, floor, notices } = await runSession(page, 'es');
-  expect(sawIntro).toBe(true);
+  const second = await runSession(page, 'es');
+  const items = first.items + second.items;
+  const notices = first.notices + second.notices;
   expect(notices).toBeGreaterThanOrEqual(1);
-  expect(floor).toEqual(expect.arrayContaining(['natural', 'culture']));
-  expect(items).toBeGreaterThan(1);
-  await expect(page.getByText(new RegExp(`${await recalledCount(page, 'es')} recalled`))).toBeVisible();
-  await axe(page);
+  expect([...first.floor, ...second.floor]).toEqual(expect.arrayContaining(['natural', 'culture']));
   const events = (await dump(page, 'lingua-worlds:lang-es', 'reviewLog')) as { kind: string; overridden?: boolean }[];
   expect(events.filter((e) => e.kind === 'review').length).toBeGreaterThanOrEqual(items);
   expect(events.some((e) => e.kind === 'pretest')).toBe(true);
   expect(events.filter((e) => e.kind === 'exposure').length).toBeGreaterThanOrEqual(notices);
   expect(events.some((e) => e.kind === 'void')).toBe(true);
   const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as { completed: boolean; langs: string[]; floor?: { slots: Record<string, string> } }[];
-  expect(sessions).toEqual([expect.objectContaining({ completed: true, langs: ['es'] })]);
-  expect(Object.keys(sessions[0]!.floor!.slots).sort()).toEqual(['culture', 'natural', 'output', 'scene', 'voiceFirst']);
+  for (const x of sessions) expect(x).toEqual(expect.objectContaining({ completed: true, langs: ['es'] }));
+  expect(Object.keys(sessions.at(-1)!.floor!.slots).sort()).toEqual(['culture', 'natural', 'output', 'scene', 'voiceFirst']);
 });
 
 test('E10: export → delete all data → import gives the same cards and events', async ({ page }) => {

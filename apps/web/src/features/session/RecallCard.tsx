@@ -56,7 +56,7 @@ export function PatternLine({ pack, cue }: { pack: LanguagePack; cue: TaskCue & 
  * switches to the keyboard (and "Choose from pieces" back).
  * `cue` (ADR-0059): with a pattern, "Show the pattern" reveals it and reports a hint (`onHint`).
  */
-export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro, tag }: { /** ADR-0082: a small chip in the card head ("Guess first") */ tag?: ReactNode; pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro, tag, reask }: { /** ADR-0088: a re-ask of a missed item (marked for the walk-throughs) */ reask?: boolean; /** ADR-0082: a small chip in the card head ("Guess first") */ tag?: ReactNode; pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
   const testIdent = testId ?? (onDontKnow ? 'pretest' : 'recall');
   const { t, lang: uiLang } = useI18n();
   const [value, setValue] = useState('');
@@ -165,7 +165,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
   const meaningOpen = task.checkWith === 'pack' && !!task.cue && meaningShown;
   const hookShown = !!hook && (!hook.hidden || hintShown);
   return (
-    <div className="stack ask-card" ref={cardRef} data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith}>
+    <div className="stack ask-card" ref={cardRef} data-testid={testIdent} data-context={task.contextId} data-check={task.checkWith} data-reask={reask ? '1' : undefined}>
       {/* the question block: with a short viewport or the keyboard open the prompt stays pinned under the top bar, and
           only as far as this block reaches — so it can never slide over the answer dock below it */}
       <div className="stack ask-top">

@@ -31,6 +31,9 @@ export interface RotationInput {
   avoidIds?: readonly string[];
   /** §14 leech option "simpler context": the shortest eligible sentence. */
   preferSimple?: boolean;
+  /** ADR-0088 on-ramp: only sentences of at most this many tokens (`tokens`) when one exists, else the shortest. */
+  maxTokens?: number;
+  tokens?: (text: string) => number;
 }
 
 export function isHeldOutFor(c: ContentContextRow, unitId: string): boolean {
@@ -59,6 +62,12 @@ export function rotateContext(i: RotationInput): ContentContextRow | null {
   if (i.facet === 'W') {
     const fair = pool.filter((c) => gapShare(c) <= MAX_CLOZE_GAP_SHARE);
     if (fair.length) pool = fair;
+  }
+  if (i.maxTokens !== undefined && i.tokens && pool.length) {
+    const n = new Map(pool.map((c) => [c.id, i.tokens!(c.text)]));
+    const short = pool.filter((c) => n.get(c.id)! <= i.maxTokens!);
+    const min = Math.min(...n.values());
+    pool = short.length ? short : pool.filter((c) => n.get(c.id) === min);
   }
   const bySeen = [...i.seen].sort((a, b) => b.lastShownAt - a.lastShownAt);
   const recentIds: string[] = [];

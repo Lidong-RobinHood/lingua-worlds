@@ -3,7 +3,7 @@
 // with the theme of the day; the media corner names a work without a link; no request leaves the origin; axe clean.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, onboard, startSession, trackForeignRequests, typeAnswer, answerListen } from './helpers';
+import { correctAnswer, onboard, startSession, trackForeignRequests, typeAnswer, answerListen, echoInput } from './helpers';
 
 const LANG = 'es';
 
@@ -41,10 +41,11 @@ test('memory hooks in the Library (ES): a grammar point and a word show their ho
 });
 
 test('session (ES): theme of the day on the opener, hooks on the new-item card and after a miss, never beside an open recall', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await startSession(page, 5);
+  // 15 min: the beginner on-ramp (ADR-0088) starts with short words; the everyday ones with hooks follow within the lesson
+  await startSession(page, 15);
 
   // first session of the day: the theme's scene opens the session and its note sits under it
   const opener = page.getByTestId('floor-opener');
@@ -71,7 +72,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
   let asked = 0;
   let media = 0;
   let themedEcho = 0;
-  for (let guard = 0; guard < 160; guard++) {
+  for (let guard = 0; guard < 400; guard++) {
     if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('stamp-moment').isVisible()) break;
     const gotIt = page.getByTestId('intro-next');
@@ -114,7 +115,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
       if (await echo.locator('label[data-themed]').count()) themedEcho++;
-      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: /^(Next|Continue)$/ }).click();
       continue;
