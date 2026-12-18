@@ -11,7 +11,7 @@ const go = (page: Page, hash: string) => page.evaluate((h) => (window.location.h
 const overflow = (page: Page) =>
   page.evaluate(() => {
     const doc = document.documentElement;
-    const tabs = [...document.querySelectorAll<HTMLElement>('[data-testid="tabbar"] .tab')].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent);
+    const tabs = Array.from(document.querySelectorAll<HTMLElement>('[data-testid="tabbar"] .tab')).filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent);
     return { page: doc.scrollWidth > doc.clientWidth + 1 ? doc.scrollWidth : 0, clippedTabs: tabs };
   });
 
@@ -39,6 +39,6 @@ test('320 px German: no main tab scrolls sideways and every tab label fits', asy
   await go(page, '#/settings');
   await expect(page.getByRole('heading', { name: 'Einstellungen' })).toBeVisible();
   expect((await overflow(page)).page, 'settings').toBe(0);
-  const clipped = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.pill, .seg-opt')].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent));
+  const clipped = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('.pill, .seg-opt')).filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent));
   expect(clipped).toEqual([]);
 });

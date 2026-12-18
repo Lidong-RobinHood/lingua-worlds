@@ -123,7 +123,7 @@ test('es lesson: no word can be looked up while an answer is pending; after the 
     if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('pretest').isVisible()) await page.getByRole('button', { name: "I don't know" }).click();
     const notice = page.getByTestId('notice');
-    if ((await notice.isVisible()) && !(await notice.getByRole('button', { name: 'Continue' }).isVisible()) && (await notice.locator('button.seg').count()) > 0) await notice.locator('button.seg').first().click();
+    if ((await notice.isVisible()) && !(await notice.getByRole('button', { name: 'Next', exact: true }).isVisible()) && (await notice.locator('button.seg').count()) > 0) await notice.locator('button.seg').first().click();
     if (await page.getByTestId('floor-echo').isVisible()) {
       await page.getByLabel('Type this line').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();

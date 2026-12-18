@@ -3,7 +3,8 @@
 // SpeakBox control: listen, speak, compare. Nothing here is graded, stored or counted (ADR-0034, ADR-0042).
 import { Sheet } from '../../ui/components/Sheet';
 import { Icon } from '../../ui/components/Icon';
-import { SpeakBox } from './SpeakBox';
+import { InfoButton } from '../../ui/components/InfoButton';
+import { SpeakBox, SpeechRouteInfo } from './SpeakBox';
 import { useTSpeak } from './useTSpeak';
 import { ToolPill } from '../session/CardBits';
 
@@ -23,12 +24,16 @@ export function SayIt({ lang, line, normalise, onCantSpeak }: Common & { line: S
   const t = useTSpeak();
   return (
     <section className="card stack say-it" data-testid="say-it" aria-label={t('speak.sayIt.title')}>
-      <p className="say-it-head">
+      {/* ADR-0090 (item 13): one mic button and "Can't speak"; the two sentences and the setup link sit behind ⓘ */}
+      <div className="say-it-head">
         <Icon name="mic" size={20} /> <strong>{t('speak.sayIt.title')}</strong>
         {onCantSpeak && <ToolPill icon="micOff" short={t('speak.cantSpeakShort')} label={t('speak.cantSpeak')} onClick={onCantSpeak} testId="cant-speak" />}
-      </p>
-      <p className="muted small">{t('speak.sayIt.help')}</p>
-      <SpeakBox mode="practise" lang={lang} expected={line.text} normalise={normalise} {...(line.playModel ? { playModel: line.playModel } : {})} />
+        <InfoButton about={t('speak.sayIt.title')} testId="say-it-info">
+          <p>{t('speak.sayIt.help')}</p>
+          <SpeechRouteInfo lang={lang} />
+        </InfoButton>
+      </div>
+      <SpeakBox compact mode="practise" lang={lang} expected={line.text} normalise={normalise} {...(line.playModel ? { playModel: line.playModel } : {})} />
     </section>
   );
 }

@@ -76,3 +76,18 @@ export function StepDots({ steps, current, testId }: { steps: readonly { icon: I
     </ol>
   );
 }
+
+/** ADR-0090: the card's extras (notes, hooks, culture, the scene's title) folded under one "More"; open on a tap,
+ * nothing lost for screen readers (native details/summary). */
+export function CardMore({ children, testId }: { children: ReactNode; testId: string }) {
+  const { t } = useI18n();
+  return (
+    <details className="fb-more card-more" data-testid={testId}>
+      <summary data-testid={`${testId}-open`}>
+        <Icon name="info" size={18} />
+        <span>{t('session.more')}</span>
+      </summary>
+      <div className="stack">{children}</div>
+    </details>
+  );
+}

@@ -1,6 +1,6 @@
 // Learner check round 6 (S3, 9 Dec 2026) on the smallest phone screen, 320 × 568 (iPhone SE 1st gen):
 // N2 — the stamp moment of a repeat visit ("Back in …") and the first lesson's finish open at the top of the page with
-// their heading visible (they opened about 48 px scrolled); N3 — the one-row accent-letter bar shows that it scrolls.
+// their heading visible (they opened about 48 px scrolled); N3 — the accent-letter bar fits in even rows without scrolling (ADR-0090).
 // ES is the proof pack (golden rule 2); FR checks the longer accent bar.
 import { expect, test, type Page } from '@playwright/test';
 import { ensureTyping, onboard, runSession, toFirstRecall, passOpener } from './helpers';
@@ -49,21 +49,43 @@ test('N2: the first lesson finish opens at the top with its heading visible (320
   await expect(page.getByTestId('finish-done')).toBeInViewport();
 });
 
+/** The accent bar's rows: keys per row (by their top edge), widths and heights, and whether it scrolls sideways. */
+const accentRows = (page: Page) =>
+  page.getByTestId('accent-bar').evaluate((el) => {
+    const keys = Array.from(el.querySelectorAll<HTMLElement>('.accent-key')).map((k) => k.getBoundingClientRect());
+    const rows = new Map<number, number>();
+    for (const r of keys) rows.set(Math.round(r.top), (rows.get(Math.round(r.top)) ?? 0) + 1);
+    return { overflow: el.scrollWidth > el.clientWidth + 1, perRow: [...rows.values()], minH: Math.min(...keys.map((r) => r.height)), widths: new Set(keys.map((r) => Math.round(r.width))).size };
+  });
+
+// ADR-0090 (item 17): the accent letters never scroll sideways; rows are even (no lone key) and every key is 44 px tall.
 for (const lang of ['fr', 'es'] as const) {
-  test(`N3: the ${lang} accent bar shows that it scrolls, without growing taller (320 × 568)`, async ({ page }) => {
+  test(`N3: the ${lang} accent bar fits without scrolling, in even rows (320 × 568)`, async ({ page }) => {
     test.setTimeout(180_000);
     await onboard(page, { packs: [{ id: lang, role: 'study', level: lang === 'fr' ? 'A1' : 'beginner' }] });
     await page.goto(`./#/session/new?lang=${lang}&minutes=5&context=home`);
     await toFirstRecall(page);
     await ensureTyping(page); // ADR-0047 addendum 4: a card with pieces opens with them; the accent bar is the keyboard's
-    const bar = page.getByTestId('accent-bar');
-    await expect(bar).toBeVisible();
-    const m = await bar.evaluate((el) => ({ overflow: el.scrollWidth > el.clientWidth + 1, height: el.getBoundingClientRect().height, hint: el.getAttribute('data-more') }));
-    expect(m.overflow, 'the bar is wider than the screen at 320 px').toBe(true);
-    // the hint: a faded edge on the side with more keys (data-more says which), never a second row
-    expect(m.hint).toBe('end');
-    expect(m.height).toBeLessThanOrEqual(56);
-    await bar.evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
-    await expect(bar).toHaveAttribute('data-more', 'start');
+    await expect(page.getByTestId('accent-bar')).toBeVisible();
+    const m = await accentRows(page);
+    expect(m.overflow).toBe(false);
+    expect(Math.max(...m.perRow) - Math.min(...m.perRow), `rows ${m.perRow.join('+')}`).toBeLessThanOrEqual(1);
+    expect(m.minH).toBeGreaterThanOrEqual(44);
+    expect(m.widths).toBe(1);
   });
 }
+
+test.describe('360 px', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+  test('the es accent bar is one row of equal keys at 360 px', async ({ page }) => {
+    test.setTimeout(180_000);
+    await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+    await page.goto('./#/session/new?lang=es&minutes=5&context=home');
+    await toFirstRecall(page);
+    await ensureTyping(page);
+    await expect(page.getByTestId('accent-bar')).toBeVisible();
+    const m = await accentRows(page);
+    expect(m).toMatchObject({ overflow: false, perRow: [9], widths: 1 });
+    expect(m.minH).toBeGreaterThanOrEqual(44);
+  });
+});

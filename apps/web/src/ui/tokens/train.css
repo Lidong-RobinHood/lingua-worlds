@@ -68,6 +68,9 @@ html[data-shell='journey'] {
    would pass through low-contrast mixes (measured 4.02:1 on a secondary button in the night palette) */
 :root[data-shell='journey'] .btn { transition: transform var(--d-instant) var(--ease-spring); }
 :root[data-shell='journey'] .btn-wide.btn-primary { font: 800 1.1875rem/1.15 var(--font-display); font-stretch: condensed; letter-spacing: 0.04em; text-transform: uppercase; }
+/* ADR-0090 (item 19): inside a lesson every card's main button looks like the recall card's Check — sentence case, the
+   body face, the same size; the condensed capitals stay for the big moments outside the cards (stamp, ticket, Board) */
+:root[data-shell='journey'] .lesson .btn-primary { font: var(--fw-bold) var(--t-md)/1.2 var(--font-ui); font-stretch: normal; letter-spacing: 0; text-transform: none; }
 :root[data-shell='journey'] :is(.pill, .seg-opt, .choice, .lang-chip)[aria-pressed='true'], :root[data-shell='journey'] .choice[aria-checked='true'] { box-shadow: none; }
 :root[data-shell='journey'] :is(input[type='text'], input[type='search'], input[type='password'], input[type='number'], input[type='email'], input[type='url'], textarea, select) { border-width: 2px; }
 :root[data-shell='journey'] .fb-ico, :root[data-shell='journey'] .choice-check, :root[data-shell='journey'] .stat, :root[data-shell='journey'] .step-done { animation: none; }

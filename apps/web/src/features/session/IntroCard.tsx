@@ -12,6 +12,7 @@ import { useServices, type PackEntry } from '../../state/services';
 import { ListenButtons } from '../../ui/components/Kit';
 import { TapText } from './TapText';
 import { Icon } from '../../ui/components/Icon';
+import { CardMore } from './CardBits';
 
 export function IntroCard({ entry, info, cue, picked, notes = [], support, collapsed, onExpand, children }: { entry: PackEntry; info: UnitIntro | undefined; /** ADR-0078 variety notes */ notes?: readonly { note: VarietyNote; variety: PackVariety }[]; /** ADR-0059 plain meaning + pattern (pack task cue) */ cue?: TaskCue | undefined; /** a shown sentence of the unit, for items without an example of their own */ picked: ContentContextRow | undefined; support: readonly string[]; collapsed: boolean; onExpand(): void; children?: ReactNode }) {
   const s = useServices();
@@ -39,6 +40,15 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
   const clip = !own && picked?.audio && s.clips.has(lang, picked.audio.clipHash) ? picked.audio.clipHash : undefined;
   // the device voice says the example when there is one, else the word itself (with its reading, when the pack gives one)
   const say = (rate: number) => void s.tts?.speak(example ?? info?.headline ?? '', { lang: tl, rate, ...(!example && info?.reading ? { reading: info.reading } : {}) });
+  // ADR-0090 (item 14, Fable's walk-through): the card shows what a beginner needs — a short label, one meaning line, the
+  // example — and folds the rest (the long syllabus line, a second gloss, variety notes, memory hook, culture, "fact not
+  // re-checked") under More. A grammar name written in the meaning's language gets its short title (the unit's gloss)
+  // as the headline when that is shorter; the full name moves under More.
+  const short = info?.headlineLang && info.meaning && info.meaningLang === info.headlineLang && info.meaning !== info.headline && info.meaning.length < info.headline.length ? info.meaning : undefined;
+  const headline = short ?? info?.headline;
+  const cueLine = !!cue?.pattern;
+  const meaningLine = cueLine ? (cue!.kind === 'means' ? t('session.quoted', { m: cue!.meaning }) : cue!.meaning) : info?.meaning !== info?.headline && !short ? info?.meaning : undefined;
+  const extraGloss = cueLine && info?.meaning && info.meaning !== cue!.meaning && info.meaning !== info.headline && info.meaningLang === cue!.meaningLang && !short ? info.meaning : undefined;
   return (
     <div className="card stack intro-card">
       <span className="badge">
@@ -47,7 +57,7 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
       {/* learner check round 6 (N4): a grammar name shows in the app language; without a short title there it is
           marked like the Library marks it ("in English only"), never silently in another language */}
       <p className={info?.headlineLang ? 'intro-title' : 'tl'} lang={info?.headlineLang ?? tl} data-testid="intro-headline">
-        <strong>{info?.headline}</strong>
+        <strong>{headline}</strong>
         {info?.reading && <span className="muted"> · {info.reading}</span>}
       </p>
       {info?.headlineOnlyIn && (
@@ -62,19 +72,10 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
         </button>
       ) : (
         <>
-          {cue?.pattern ? (
-            <>
-              <p lang={cue.meaningLang} data-testid="intro-meaning">
-                {cue.kind === 'means' ? t('session.quoted', { m: cue.meaning }) : cue.meaning}
-              </p>
-              {info?.meaning && info.meaning !== cue.meaning && info.meaning !== info.headline && info.meaningLang === cue.meaningLang && (
-                <p className="muted small" lang={info.meaningLang}>
-                  {info.meaning}
-                </p>
-              )}
-            </>
-          ) : (
-            info?.meaning !== info?.headline && <p lang={info?.meaningLang} data-testid="intro-meaning">{info?.meaning}</p>
+          {meaningLine && (
+            <p lang={cueLine ? cue!.meaningLang : info?.meaningLang} data-testid="intro-meaning">
+              {meaningLine}
+            </p>
           )}
           {example && (
             <div className="intro-example" data-testid="intro-example">
@@ -90,8 +91,20 @@ export function IntroCard({ entry, info, cue, picked, notes = [], support, colla
               )}
             </div>
           )}
-          <VarietyNotes notes={notes} support={support} />
-          {children}
+          <CardMore testId="intro-more">
+            {short && (
+              <p className="muted small" lang={info?.headlineLang} data-testid="intro-full-name">
+                {info?.headline}
+              </p>
+            )}
+            {extraGloss && (
+              <p className="muted small" lang={info?.meaningLang}>
+                {extraGloss}
+              </p>
+            )}
+            <VarietyNotes notes={notes} support={support} />
+            {children}
+          </CardMore>
         </>
       )}
     </div>

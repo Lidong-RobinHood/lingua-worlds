@@ -266,14 +266,14 @@ export async function answerListen(page: Page, o: { /** answer but leave the res
 /** The lesson's opening scene: answered when it asks (ADR-0072), else Continue. */
 export async function passOpener(page: Page): Promise<void> {
   await page.getByTestId('floor-opener').waitFor();
-  if (!(await answerListen(page))) await page.getByTestId('floor-opener').getByRole('button', { name: 'Continue' }).click();
+  if (!(await answerListen(page))) await page.getByTestId('floor-opener').getByRole('button', { name: 'Next', exact: true }).click();
 }
 
 /** Walks a running lesson to its first recall card (scene, intros, notices, pre-tests on the way). */
 export async function toFirstRecall(page: Page): Promise<void> {
   for (let k = 0; k < 80 && !(await page.getByTestId('recall').isVisible()); k++) {
     if (await answerListen(page)) continue;
-    for (const name of ['Continue', 'Got it', "I don't know"]) {
+    for (const name of ['Next', 'Continue', 'Got it', "I don't know"]) {
       const b = page.getByRole('button', { name, exact: true });
       if (await b.isVisible()) {
         await b.click();
@@ -333,7 +333,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       await page.getByRole('button', { name: 'Look it over' }).click();
       await page.getByTestId('deep-selfreview').waitFor();
       await opts.onFloor?.('deep-selfreview');
-      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: 'Next', exact: true }).click();
       continue;
     }
     if (await page.getByTestId('deep-capture').isVisible()) {
@@ -341,7 +341,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       await page.getByLabel('Word or phrase').fill('test');
       await page.getByRole('button', { name: 'Keep', exact: true }).click();
       await page.getByTestId('deep-capture').getByRole('listitem').first().waitFor();
-      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: 'Next', exact: true }).click();
       continue;
     }
     let deepHit = false;
@@ -349,13 +349,13 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       if (await page.getByTestId(`deep-${k}`).isVisible()) {
         floor.push(`deep-${k}`);
         await opts.onFloor?.(`deep-${k}`);
-        await page.getByRole('button', { name: 'Continue' }).click();
+        await page.getByRole('button', { name: 'Next', exact: true }).click();
         deepHit = true;
         break;
       }
     }
     if (deepHit) continue;
-    const gotIt = page.getByRole('button', { name: 'Got it' });
+    const gotIt = page.getByTestId('intro-next');
     if (await gotIt.isVisible()) {
       sawIntro = true;
       if (await page.getByTestId('intro-example').isVisible()) introExamples++;
@@ -370,8 +370,8 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     const notice = page.getByTestId('notice');
     if (await notice.isVisible()) {
-      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) {
-        await notice.getByRole('button', { name: 'Continue' }).click();
+      if (await notice.getByRole('button', { name: 'Next', exact: true }).isVisible()) {
+        await notice.getByRole('button', { name: 'Next', exact: true }).click();
         continue;
       }
       const [a, b] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
@@ -405,7 +405,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     if (await echo.isVisible()) {
       await page.getByTestId('floor-echo').locator('input').fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
-      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: /^(Next|Continue)$/ }).click();
       floor.push('echo');
       continue;
     }
@@ -424,7 +424,7 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       if (await page.getByTestId(`floor-${k}`).isVisible()) {
         floor.push(k);
         await opts.onFloor?.(k);
-        await page.getByRole('button', { name: 'Continue' }).click();
+        await page.getByRole('button', { name: 'Next', exact: true }).click();
         break;
       }
     }

@@ -108,9 +108,17 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 /* The main action of a lesson screen is always on screen: the answer dock (field + Check, or Check alone under word
    pieces) and the one big button of the other screens stick to the bottom edge, above the keyboard (--kb). Each is
    a direct child of its card, which starts at the top of the lesson, so it can always reach the edge. */
-.answer-dock { position: sticky; bottom: calc(var(--kb, 0px) + env(safe-area-inset-bottom, 0px)); z-index: var(--z-sticky); margin-left: calc(-1 * var(--s-4)); margin-right: calc(-1 * var(--s-4)); padding: var(--s-3) var(--s-4) var(--s-2);
+.answer-dock { position: sticky; bottom: var(--kb, 0px); z-index: var(--z-sticky); margin-left: calc(-1 * var(--s-4)); margin-right: calc(-1 * var(--s-4)); padding: var(--s-3) var(--s-4) calc(var(--s-2) + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(transparent, var(--c-bg) 12px); }
 .lesson .bottom { position: sticky; bottom: calc(var(--kb, 0px) + env(safe-area-inset-bottom, 0px) + var(--s-3)); z-index: var(--z-sticky); }
+/* ADR-0090 (item 15): the big bottom button is an opaque dock — a page-coloured band (a second, spread shadow) fills the
+   gutters and the gap down to the screen edge, so no card text shows through under or beside it while it sticks */
+.lesson .btn.bottom { --dock-edge: var(--c-line-edge); --dock-band: 0 calc(var(--s-3) + env(safe-area-inset-bottom, 0px)) 0 var(--s-4) var(--c-bg);
+  box-shadow: 0 var(--depth) 0 var(--dock-edge), var(--dock-band); }
+.lesson .btn-primary.bottom { --dock-edge: var(--c-primary-edge); }
+.lesson .btn.bottom:active:not(:disabled) { box-shadow: 0 0 0 transparent, 0 calc(var(--s-3) + env(safe-area-inset-bottom, 0px) - var(--depth)) 0 var(--s-4) var(--c-bg); }
+/* a disabled dock button stays opaque (opacity would let the text through): a muted fill instead */
+.lesson .btn.bottom:disabled { opacity: 1; filter: none; color: var(--c-text-muted); background: var(--c-surface-2); border-color: var(--c-line); --dock-edge: var(--c-line-edge); }
 /* the feedback panel never grows over the lesson's top bar, also with the keyboard open */
 .fb-panel { max-height: min(78dvh, calc(100dvh - var(--kb, 0px) - var(--appbar-h))); }
 /* Short viewport (small phone in landscape, split screen, keyboard that resizes the page) or keyboard open
@@ -120,18 +128,14 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 /* nothing below the answer dock while the keyboard is open, so the page cannot scroll the question away */
 .lesson { padding-bottom: calc((1 - var(--kb-open, 0)) * var(--s-8)); }
 :root[data-input='touch'] .keys-tip[data-keys] { display: none; }
+/* ADR-0090 (item 16): the keyboard hint only where a mouse or trackpad is the main pointer, even before the input-kind
+   adapter has run */
+@media not (pointer: fine) { .keys-tip[data-keys] { display: none; } }
 .lesson .keys-tip { max-height: calc((1 - var(--kb-open, 0)) * 12em); overflow: hidden; }
 .answer-dock > .linkbtn { margin-top: 0; }
-/* learner check S2-1: the help ladder is never hidden behind the dock. The accent letters are ONE row that scrolls
-   sideways (so fr/es docks are no taller than ja), the pieces bank lives inside the dock (PiecesAnswer), and once the
-   ladder is in use (tip open or pieces) the window strip of the journey frame steps aside to give the card its room. */
-.lesson .answer-dock .accent-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
-.lesson .answer-dock .accent-key { flex: none; }
-/* learner check round 6 (N3): the edge with more keys fades, so the next key shows half — a hint that the row scrolls
-   (same height; the keys stay reachable by swipe and by Tab, which scrolls them into view) */
-.accent-bar[data-more='end'] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
-.accent-bar[data-more='start'] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
-.accent-bar[data-more='both'] { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+/* learner check S2-1: the help ladder is never hidden behind the dock; the pieces bank lives inside the dock
+   (PiecesAnswer), and once the ladder is in use (tip open or pieces) the window strip of the journey frame steps aside.
+   ADR-0090: the accent letters are equal columns without sideways scrolling (AccentBar decides the rows). */
 .lesson.in-frame:has(#pattern-tip-body, .pieces-dock) .lesson-window { max-height: 0; margin-top: 0; }
 .pieces-dock .pieces { gap: var(--s-2); }
 .pieces-dock .pieces > * + * { margin-top: 0; }

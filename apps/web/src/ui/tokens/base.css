@@ -278,8 +278,8 @@ td, th { border-bottom: var(--bw) solid var(--c-line); padding: var(--s-1); text
 .ruler-mark { position: absolute; top: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--c-primary); border: 3px solid var(--c-surface); transform: translateX(-11px); box-shadow: var(--e-1); transition: left var(--d-reward) var(--ease-spring); }
 
 /* Accent bar (UI_SPEC §5 AnswerInput) */
-.accent-bar { flex-wrap: wrap; gap: var(--s-1); }
-.accent-key { min-width: 44px; min-height: 44px; border: var(--bw-chunky) solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--t-lg); cursor: pointer; box-shadow: 0 2px 0 var(--c-line-edge); }
+.accent-bar { display: grid; grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr)); gap: 2px; }
+.accent-key { min-width: 0; min-height: 44px; padding: 0; border: var(--bw-chunky) solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--t-lg); cursor: pointer; box-shadow: 0 2px 0 var(--c-line-edge); }
 .accent-key:active { transform: translateY(2px); box-shadow: none; }
 .accent-key:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 1px; }
 /* commute player (§12): large one-thumb targets; the car screen shows only the safety line and big controls */

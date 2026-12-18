@@ -115,3 +115,6 @@
 @media (max-width: 359px) {
   .quiet-tool .tool > span { display: none; }
 }
+/* ADR-0090: a "More" with nothing inside (no hook, no note for this item) is not shown */
+.card-more:has(> .stack:empty) { display: none; }
+.card-more > summary { list-style: none; cursor: pointer; }

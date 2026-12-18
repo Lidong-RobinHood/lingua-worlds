@@ -75,7 +75,7 @@ export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone }: { 
       )}
       {done && (
         <button type="button" className="btn btn-primary btn-wide bottom" onClick={onDone}>
-          {t('common.continue')}
+          {t('session.next')}
         </button>
       )}
     </div>

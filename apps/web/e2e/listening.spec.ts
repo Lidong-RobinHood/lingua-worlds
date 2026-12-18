@@ -51,7 +51,7 @@ test('ES: listen, then answer — the opener asks about its scene, a lesson hold
   await result.waitFor();
   await expect(result.getByTestId('tap-text').first()).toBeVisible(); // the scene text, tap-for-meaning, after the answer
   await axe(page);
-  await result.getByRole('button', { name: 'Continue' }).click();
+  await result.getByRole('button', { name: 'Next', exact: true }).click();
 
   // 2. one listening exercise in the lesson (pick the meaning, or a question about another scene)
   const card = page.getByTestId('listen-card');
@@ -72,7 +72,7 @@ test('ES: listen, then answer — the opener asks about its scene, a lesson hold
   await card.getByTestId('listen-result').waitFor();
   await expect(card.getByTestId('listen-result').locator('.tl').first()).toBeVisible();
   await axe(page);
-  await card.getByTestId('listen-result').getByRole('button', { name: 'Continue' }).click();
+  await card.getByTestId('listen-result').getByRole('button', { name: 'Next', exact: true }).click();
   if (kind === 'meaning') {
     await expect.poll(async () => ((await dump(page, 'lingua-worlds:lang-es', 'reviewLog')) as Ev[]).filter((e) => e.taskType === 'listen.meaning').length).toBe(1);
     const ev = ((await dump(page, 'lingua-worlds:lang-es', 'reviewLog')) as Ev[]).find((e) => e.taskType === 'listen.meaning')!;

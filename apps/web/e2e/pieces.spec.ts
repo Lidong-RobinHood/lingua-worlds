@@ -25,7 +25,7 @@ async function toRecall(page: Page): Promise<void> {
     }
     const notice = page.getByTestId('notice');
     if (await notice.isVisible()) {
-      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) await notice.getByRole('button', { name: 'Continue' }).click();
+      if (await notice.getByRole('button', { name: 'Next', exact: true }).isVisible()) await notice.getByRole('button', { name: 'Next', exact: true }).click();
       else if ((await notice.locator('button.seg').count()) > 0) await notice.locator('button.seg').first().click();
       await page.waitForTimeout(100);
       continue;

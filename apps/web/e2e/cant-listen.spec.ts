@@ -68,7 +68,7 @@ test("ES: Can't listen now — the listening card becomes a reading card, the re
     await card.locator('#listen-answer').fill('xyz');
     await card.getByRole('button', { name: 'Check', exact: true }).click();
   }
-  await card.getByTestId('listen-result').getByRole('button', { name: 'Continue' }).click();
+  await card.getByTestId('listen-result').getByRole('button', { name: 'Next', exact: true }).click();
   if (kind === 'meaning') {
     // graded like the no-audio fallback: one weak quiz event, never mastery-eligible
     await expect.poll(async () => (await events(page)).filter((e) => e.taskType === 'listen.meaning').length).toBe(1);

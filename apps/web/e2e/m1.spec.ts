@@ -50,9 +50,9 @@ test('E2 (M1): 5 min × desk on the ES fixture runs end to end; events land in l
   await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: "I don't know" }).click();
-  await page.getByRole('button', { name: 'Got it' }).waitFor();
+  await page.getByTestId('intro-next').waitFor();
   await axe(page);
-  await page.getByRole('button', { name: 'Got it' }).click();
+  await page.getByTestId('intro-next').click();
   await page.getByTestId('notice').waitFor();
   await axe(page);
   const { items, sawIntro, floor, notices } = await runSession(page, 'es');

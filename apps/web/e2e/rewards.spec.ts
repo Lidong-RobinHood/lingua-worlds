@@ -57,12 +57,12 @@ async function toNextRecallOrEnd(page: Page, lang: string): Promise<'recall' | '
     if (await echo.isVisible()) {
       await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
-      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: /^(Next|Continue)$/ }).click();
       continue;
     }
     if (await answerListen(page)) continue;
     const notice = page.getByTestId('notice');
-    if ((await notice.isVisible()) && !(await notice.getByRole('button', { name: 'Continue' }).isVisible())) {
+    if ((await notice.isVisible()) && !(await notice.getByRole('button', { name: 'Next', exact: true }).isVisible())) {
       const [a, b] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
       const segs = notice.locator('button.seg');
       for (let i = 0; i < (await segs.count()); i++) {

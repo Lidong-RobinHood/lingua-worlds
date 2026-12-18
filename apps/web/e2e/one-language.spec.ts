@@ -135,7 +135,7 @@ test('small comforts (ES): toast, offline badge, unknown address, resume, Back a
   let answered = 0;
   for (let guard = 0; guard < 40 && answered < 1; guard++) {
     if (await answerListen(page)) continue; // ADR-0072 listening cards
-    const go = page.getByRole('button', { name: /^(Continue|Got it)$/ });
+    const go = page.getByRole('button', { name: /^(Continue|Got it|Next)$/ });
     if (await page.getByTestId('recall').isVisible()) {
       await typeAnswer(page, await correctAnswer(page, 'es'));
       // Enter checks ("sure"), the feedback keeps the keyboard flow: Enter again goes on

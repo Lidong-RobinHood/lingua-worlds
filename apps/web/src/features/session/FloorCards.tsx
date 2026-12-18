@@ -10,7 +10,7 @@ import { ListenButtons } from '../../ui/components/Kit';
 import type { PackEntry } from '../../state/services';
 import { TapText } from './TapText';
 import { ListenCard } from './ListenCard';
-import { CardHead, StepDots, ToolPill } from './CardBits';
+import { CardHead, StepDots, ToolPill, CardMore } from './CardBits';
 import { Icon } from '../../ui/components/Icon';
 import './tasks.css';
 
@@ -116,7 +116,7 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
   }, [seenId]); // once per culture screen
   const cont = (
     <button type="button" className="btn btn-primary btn-wide bottom" ref={focusQuietly} onClick={onDone}>
-      {t('common.continue')}
+      {t('session.next')}
     </button>
   );
   const e = entry ? { entry } : {};
@@ -141,8 +141,9 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
                   <Meaning item={x} support={support} />
                 </div>
               ))}
-              {extra}
               {sayIt}
+              {/* ADR-0090 (item 13): verdict, the line and its meaning stay; the scene's title and description fold */}
+              {extra && <CardMore testId="opener-more">{extra}</CardMore>}
             </div>
           }
         />
@@ -154,14 +155,15 @@ export function FloorCard({ item, pack, entry, clips, support, mode, onDone, onS
         <CardHead icon={item.textFirst ? 'book' : 'headphones'} label={t('floor.scene')}>
           {tool}
         </CardHead>
-        <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={extra || sayIt ? <>{extra}{sayIt}</> : undefined} />
+        <Listenable pack={pack} {...e} clips={clips} items={item.scenes} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={extra || sayIt ? <>{sayIt}{extra && <CardMore testId="opener-more">{extra}</CardMore>}</> : undefined} />
         {cont}
       </div>
     );
   if (item.kind === 'natural')
     return (
       <div className="stack" data-testid="floor-natural">
-        <CardHead icon={item.textFirst ? 'book' : 'ear'} label={t('floor.natural')} info={<p>{t('floor.naturalHelp')}</p>}>
+        {/* ADR-0090 (item 12): read, not heard — the kicker says Read (the help still explains the real-life speed) */}
+        <CardHead icon={item.textFirst ? 'book' : 'ear'} label={item.textFirst ? t('quiet.readBadge') : t('floor.natural')} info={<p>{t('floor.naturalHelp')}</p>}>
           {tool}
         </CardHead>
         <Listenable pack={pack} {...e} clips={clips} items={item.items} textFirst={item.textFirst} support={support} steps={{ say: !!sayIt }} after={sayIt} />
@@ -229,7 +231,7 @@ function Echo({ text, pack, mode, onDone, prompt, onChecked }: { text: string; p
       )}
       {state !== 'ask' && (
         <button type="button" className="btn btn-primary btn-wide bottom" onClick={onDone}>
-          {t('common.continue')}
+          {t('session.next')}
         </button>
       )}
     </div>

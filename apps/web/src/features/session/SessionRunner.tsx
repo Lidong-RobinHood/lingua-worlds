@@ -765,6 +765,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
         <button
           type="button"
           className="btn btn-primary btn-wide bottom"
+          data-testid="intro-next"
           ref={focusQuietly}
           onClick={() => {
             if (step.notice?.length) {
@@ -773,7 +774,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
             } else toAsk();
           }}
         >
-          {t('session.introGotIt')}
+          {t('session.next')}
         </button>
       </LessonShell>
     );

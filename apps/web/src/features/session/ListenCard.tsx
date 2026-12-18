@@ -50,10 +50,13 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
         { icon: 'book' as const, text: t('floor.step.readAfter') },
       ]
     : [
-        read ? { icon: 'book' as const, text: t('quiet.readInstead') } : { icon: 'speaker' as const, text: t('listen.step.play') },
+        read ? { icon: 'book' as const, text: t('quiet.readIt') } : { icon: 'speaker' as const, text: t('listen.step.play') },
         { icon: task.kind !== 'meaning' && task.format === 'typed' ? ('keyboard' as const) : ('quiz' as const), text: answerStep },
       ];
-  const title = opener ? t('floor.scene') : t('listen.badge');
+  // ADR-0090 (item 12): after "Can't listen now" nothing on the card speaks of listening — the kicker says Read, the
+  // meaning question asks what the line means, and the "read it" instruction is said once (the step, for screen readers)
+  const title = opener ? t('floor.scene') : read ? t('quiet.readBadge') : t('listen.badge');
+  const meaningQ = read ? t('quiet.readQuestion') : t('listen.meaningTitle');
   return (
     <div className="stack listen-card" data-locked={ready ? undefined : '1'} data-testid={testId} data-kind={task.kind} data-format={task.kind === 'meaning' ? 'meaning' : task.format} data-read={read ? '1' : undefined}>
       <CardHead icon={read ? 'book' : 'headphones'} label={title} info={<ol className="stack info-steps">{steps.map((x, k) => <li key={k}>{x.text}</li>)}</ol>}>
@@ -62,16 +65,16 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
       </CardHead>
       {playable && <ListenButtons clips={clips} lang={lang} testId={opener ? 'floor-listen' : 'listen-play'} onPlay={play} variant="hero" />}
       {failed && done === undefined && (
-        <div className="stack">
-          <p className="muted small" data-testid={read ? 'listen-read' : 'listen-no-audio'}>{read ? t('quiet.readInstead') : t('listen.noAudio')}</p>
+        <div className="stack" {...(read ? { 'data-testid': 'listen-read' } : {})}>
+          {!read && <p className="muted small" data-testid="listen-no-audio">{t('listen.noAudio')}</p>}
           <p className="tl" lang={pack.manifest.bcp47}>{pack.text.typography.display(task.text)}</p>
         </div>
       )}
       <p className="task-label" data-testid="listen-question" lang={task.kind === 'meaning' ? undefined : task.qLang || undefined}>
-        {task.kind === 'meaning' ? t('listen.meaningTitle') : task.q}
+        {task.kind === 'meaning' ? meaningQ : task.q}
       </p>
       {choiceTask ? (
-        <div className="choice-list" role="group" aria-label={task.kind === 'meaning' ? t('listen.meaningTitle') : task.q}>
+        <div className="choice-list" role="group" aria-label={task.kind === 'meaning' ? meaningQ : task.q}>
           {options.map((o, k) => (
             <button
               key={k}
@@ -113,10 +116,12 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
             <span>{done ? t('session.correct') : verdictTitle(t, { correct: false, partial: null })}</span>
           </p>
           {task.kind === 'question' && task.format === 'typed' && !done && <p data-testid="listen-accepted">{t('session.answerWas', { a: task.accept[0] ?? '' })}</p>}
-          <p className="said-kicker">
-            <Icon name="ear" size={16} />
-            <span className="sr-only">{t('listen.whatWasSaid')}</span>
-          </p>
+          {!read && (
+            <p className="said-kicker">
+              <Icon name="ear" size={16} />
+              <span className="sr-only">{t('listen.whatWasSaid')}</span>
+            </p>
+          )}
           {reveal ?? (
             <>
               <p className="tl" lang={pack.manifest.bcp47} data-testid="listen-transcript">{pack.text.typography.display(task.text)}</p>
@@ -124,7 +129,7 @@ export function ListenCard({ task, pack, clips, now, onAnswer, onDone, opener, r
             </>
           )}
           <button type="button" className="btn btn-primary btn-wide bottom" ref={(el) => el?.focus({ preventScroll: true })} onClick={onDone}>
-            {t('common.continue')}
+            {t('session.next')}
           </button>
         </div>
       )}

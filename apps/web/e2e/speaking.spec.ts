@@ -62,8 +62,8 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
         await onSayIt?.();
       }
       // one tap skips it: the screen's own Continue, on screen without scrolling
-      await expect(card.getByRole('button', { name: 'Continue' })).toBeInViewport({ ratio: 1 });
-      await card.getByRole('button', { name: 'Continue' }).click();
+      await expect(card.getByRole('button', { name: 'Next', exact: true })).toBeInViewport({ ratio: 1 });
+      await card.getByRole('button', { name: 'Next', exact: true }).click();
       await card.waitFor({ state: 'detached' });
       hit = true;
       break;
@@ -76,7 +76,7 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
     }
     const notice = page.getByTestId('notice');
     if (await notice.isVisible()) {
-      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) await notice.getByRole('button', { name: 'Continue' }).click();
+      if (await notice.getByRole('button', { name: 'Next', exact: true }).isVisible()) await notice.getByRole('button', { name: 'Next', exact: true }).click();
       else await notice.locator('button.seg').first().click();
       await page.waitForTimeout(100);
       continue;
@@ -85,7 +85,7 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
     if (await echo.isVisible()) {
       await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
-      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: /^(Next|Continue)$/ }).click();
       continue;
     }
     if (await page.getByTestId('recall').isVisible()) {
@@ -119,7 +119,11 @@ for (const p of PACKS) {
     const first = await walkLesson(page, p.id, async () => {
       const card = page.getByTestId('say-it');
       await expect(card).toContainText('Say it');
-      await expect(card).toContainText('Nothing is graded');
+      // ADR-0090 (item 13): one mic button; the "nothing is graded" sentence and the route line sit behind ⓘ
+      await expect(card).not.toContainText('Nothing is graded');
+      await card.getByTestId('say-it-info').click();
+      await expect(page.getByTestId('say-it-info-sheet')).toContainText('Nothing is graded');
+      await page.getByTestId('say-it-info-sheet').getByTestId('sheet-close').click();
       await axe(page);
       const before = (await dump(page, `lingua-worlds:lang-${p.id}`, 'reviewLog')).length;
       await speakOnce(page, card);

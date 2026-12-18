@@ -57,11 +57,14 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
     await expect(theme).toHaveCount(0);
     await showText.click();
   }
+  // ADR-0090 (item 13): the scene's title and description fold under the opener's More
+  await expect(theme).toBeHidden();
+  await opener.getByTestId('opener-more-open').click();
   await expect(theme).toBeVisible();
   await expect(theme).toContainText('Scene of the day');
   await expect(theme.locator('[lang="es-ES"]')).toBeVisible();
   await axe(page, 'opener with theme');
-  await opener.getByRole('button', { name: 'Continue' }).click();
+  await opener.getByRole('button', { name: 'Next', exact: true }).click();
 
   let introHooks = 0;
   let missHooks = 0;
@@ -71,8 +74,10 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
   for (let guard = 0; guard < 160; guard++) {
     if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('stamp-moment').isVisible()) break;
-    const gotIt = page.getByRole('button', { name: 'Got it' });
+    const gotIt = page.getByTestId('intro-next');
     if (await gotIt.isVisible()) {
+      // ADR-0090 (item 14): the memory hook sits under the new-item card's More
+      if (await page.getByTestId('intro-more-open').isVisible()) await page.getByTestId('intro-more-open').click();
       if (await page.getByTestId('hook-notes').isVisible()) {
         if (introHooks === 0) await axe(page, 'intro with hook');
         introHooks++;
@@ -89,8 +94,8 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
     const notice = page.getByTestId('notice');
     if (await notice.isVisible()) {
       await expect(page.getByTestId('hook-notes')).toHaveCount(0);
-      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) {
-        await notice.getByRole('button', { name: 'Continue' }).click();
+      if (await notice.getByRole('button', { name: 'Next', exact: true }).isVisible()) {
+        await notice.getByRole('button', { name: 'Next', exact: true }).click();
         continue;
       }
       const [a, b] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
@@ -111,7 +116,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
       if (await echo.locator('label[data-themed]').count()) themedEcho++;
       await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
-      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: /^(Next|Continue)$/ }).click();
       continue;
     }
     let floorHit = false;
@@ -124,7 +129,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
           await expect(corner.locator('a')).toHaveCount(0);
           await axe(page, 'culture with media corner');
         }
-        await card.getByRole('button', { name: 'Continue' }).click();
+        await card.getByRole('button', { name: 'Next', exact: true }).click();
         floorHit = true;
         break;
       }

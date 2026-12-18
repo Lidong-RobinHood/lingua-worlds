@@ -31,7 +31,7 @@ for (const width of [839, 500]) {
           continue;
         }
         if (await page.getByTestId('guess-verdict').isVisible()) {
-          await page.getByRole('button', { name: 'Got it', exact: true }).click();
+          await page.getByTestId('intro-next').click();
           continue;
         }
         for (const name of ['Got it', 'Continue']) {
