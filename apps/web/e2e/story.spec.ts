@@ -1,7 +1,8 @@
 // ADR-0062 the story red thread ("the guide's letter", owner decision 9 Dec 2026), shown four ways: the chapter card
-// at the top of the Journal with ONE next step; the guide's scenes at the start (place screen) and end (stamp moment)
-// of a chapter, target language first; the chapter on the Trip map (visits close it, upcoming cities "coming", never
-// a lock); and the first-day tour (four skippable tips, not a modal, kept across a reload). ES is the proof (golden
+// at the top of the Journal with ONE next step; the guide's scenes at the start (a fold above the lesson's first card —
+// ADR-0089: Board goes straight in — and on the place screen) and end (stamp moment) of a chapter, target language
+// first; the chapter on the Trip map (visits close it, upcoming cities "coming", never a lock); and the first-day tour
+// (three skippable tips since ADR-0089, not a modal, kept across a reload). ES is the proof (golden
 // rule 2, including its second journal on the Tren Maya line); JA and FR run from their own data at 839 and 500 px.
 // Screenshots: SHOTS=1 E2E_PORT=4190 pnpm exec playwright test story --project=chromium
 import AxeBuilder from '@axe-core/playwright';
@@ -33,10 +34,10 @@ async function startOnFirstScreen(page: Page) {
   expect(cta.y + cta.height).toBeLessThanOrEqual(tabs.y);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 }
-/** one visit from the Journal: Board → place → start → mixed session → stamp moment */
+/** one visit from the Journal: Board → mixed session (straight in, ADR-0089) → stamp moment */
 async function visit(page: Page) {
   await page.getByTestId('start').click();
-  await page.getByTestId('place-go').click();
+  await page.getByTestId('lesson').waitFor();
   await runSession(page, 'es');
   await page.getByTestId('stamp-moment').waitFor();
 }
@@ -57,7 +58,7 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   // tip 1 of the tour sits under the start (design A, ADR-0083); the start stays on the first screen
   const tour = page.getByTestId('tour');
   await expect(tour).toHaveAttribute('data-tip', '1');
-  await expect(tour.getByRole('heading')).toHaveText('Tip 1 of 4 · First-day tour');
+  await expect(tour.getByRole('heading')).toHaveText('Tip 1 of 3 · First-day tour');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await startOnFirstScreen(page);
   await expect(page.getByTestId('journal')).not.toContainText(/streak|XP|points|overdue|missed|locked|deadline/i);
@@ -66,27 +67,32 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   await page.reload();
   await expect(page.getByTestId('tour')).toHaveAttribute('data-tip', '1');
 
-  // 3. Board → the place: tip 2 and the chapter's opening scene (the guide's letter) instead of her short line
+  // 3. ADR-0089: Board goes straight into the lesson; the chapter's opening scene (the guide's letter) is a fold above
+  // the first card, open on a tap
   await page.getByTestId('start').click();
-  const place = page.getByTestId('place');
-  await place.waitFor();
-  await expect(place.getByTestId('tour')).toHaveAttribute('data-tip', '2');
-  const letter = place.getByTestId('plot-start');
+  const lesson = page.getByTestId('lesson');
+  await lesson.waitFor();
+  const fold = lesson.getByTestId('lesson-story');
+  await expect(fold).toContainText('Chapter 1 · Valencia');
+  await fold.locator('summary').click();
+  const letter = fold.getByTestId('plot-start');
   await expect(letter.getByTestId('plot-line')).toHaveCount(4);
   await expect(letter.getByTestId('plot-line').first()).toHaveAttribute('lang', /^es/);
   await expect(letter).not.toContainText('My grandma Lola');
   await letter.getByTestId('plot-gloss').click();
   await expect(letter).toContainText('My grandma Lola left me a travel notebook.');
-  await expect(place.getByTestId('guide')).toHaveCount(0);
-  await expect(place.getByTestId('place-go')).toBeInViewport({ ratio: 1 });
-  await bothModes(page, 'es-story-place-letter');
-  await place.getByTestId('place-go').click();
+  await bothModes(page, 'es-story-lesson-letter');
   await runSession(page, 'es');
 
   // 4. the stamp moment: tip 3 (no chapter closes on the first of three visits)
   const moment = page.getByTestId('stamp-moment');
   await moment.waitFor();
   await expect(moment.getByTestId('tour')).toHaveAttribute('data-tip', '3');
+  await expect(moment.getByTestId('tour').getByRole('heading')).toHaveText('Tip 2 of 3 · First-day tour');
+  // ADR-0089 (Fable item 3): the tip sits below the rail, so the train's drive is never pushed under the dock
+  const railBox = (await moment.getByTestId('stamp-rail').boundingBox())!;
+  const tipBox = (await moment.getByTestId('tour').boundingBox())!;
+  expect(tipBox.y).toBeGreaterThanOrEqual(railBox.y + railBox.height - 1);
   await expect(moment.getByTestId('plot-end')).toHaveCount(0);
   await bothModes(page);
   await closeStamp(page);
@@ -175,7 +181,8 @@ for (const P of [
       await bothModes(page, height === 839 ? `${P.id}-story-journal-tour` : undefined);
       await skipTour(page);
       await expect(page.getByTestId('rail')).toBeVisible();
-      await page.getByTestId('start').click();
+      // ADR-0089: the place screen (with the letter) opens from the ticket's city name
+      await page.getByTestId('ticket-city').click();
       const letter = page.getByTestId('place').getByTestId('plot-start');
       await expect(letter.getByTestId('plot-line').first()).toHaveAttribute('lang', P.tl);
       await expect(letter.getByTestId('plot-line').first()).toContainText(P.line);

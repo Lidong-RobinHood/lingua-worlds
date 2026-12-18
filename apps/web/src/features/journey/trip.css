@@ -40,3 +40,6 @@
 .jt-chapter { display: grid; gap: var(--s-1); padding: var(--s-2) var(--s-3); border-left: 4px solid var(--c-primary); background: var(--c-surface); border-radius: var(--r-card); }
 .jt-chapter p { margin: 0; }
 
+/* ADR-0089 (Fable item 21): a group is named by its first units; long names wrap inside the row, never past the screen */
+.j-step-name { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.j-step-n { flex: none; }

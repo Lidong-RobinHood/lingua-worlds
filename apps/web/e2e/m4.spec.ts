@@ -67,6 +67,8 @@ test('M4 ES jump-ahead challenge from Progress: a pass puts the items on probati
   await tab(page, 'Me');
   const entry = page.getByTestId(`progress-${LANG}`).getByTestId('challenge-entry');
   await entry.waitFor();
+  // ADR-0089: the one "Test me out" for the next level sits behind More
+  await entry.locator('summary').click();
   await axe(page);
   const button = entry.getByRole('button').first();
   const label = (await button.textContent()) ?? '';
@@ -90,6 +92,7 @@ test('M4 ES jump-ahead challenge from Progress: a pass puts the items on probati
   expect(challenges.map((c) => c.passed)).toEqual([true]);
   // the same scope again → calm "later" note, no new set
   await page.getByRole('button', { name: 'Done' }).click();
+  await page.getByTestId(`progress-${LANG}`).getByTestId('challenge-entry').locator('summary').click();
   await page.getByTestId(`progress-${LANG}`).getByRole('button', { name: label }).click();
   await expect(page.getByTestId('challenge-later')).toContainText('can be taken again from');
 });

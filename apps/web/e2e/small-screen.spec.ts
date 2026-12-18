@@ -33,7 +33,7 @@ test('N2: the stamp moment of a repeat visit opens at the top with "Back in …"
   }
 });
 
-test('N2: the first lesson finish opens at the top with its heading visible (320 × 568)', async ({ page }) => {
+test('N2: the first lesson end (the stamp moment, ADR-0089) opens at the top with its heading visible (320 × 568)', async ({ page }) => {
   test.setTimeout(180_000);
   await page.goto('./');
   await page.getByTestId('start-board').click();
@@ -42,11 +42,11 @@ test('N2: the first lesson finish opens at the top with its heading visible (320
   await page.getByTestId('start-go').click();
   await passOpener(page);
   await runSession(page, 'es');
-  await expect(page.getByTestId('session-finish')).toBeVisible();
-  await expect.poll(() => atTop(page, 'session-finish')).toEqual({ scrollY: 0, heading: true });
+  await expect(page.getByTestId('stamp-moment')).toBeVisible();
+  await expect.poll(() => atTop(page, 'stamp-moment')).toEqual({ scrollY: 0, heading: true });
   await page.waitForTimeout(700);
-  expect(await atTop(page, 'session-finish')).toEqual({ scrollY: 0, heading: true });
-  await expect(page.getByTestId('finish-done')).toBeInViewport();
+  expect(await atTop(page, 'stamp-moment')).toEqual({ scrollY: 0, heading: true });
+  await expect(page.getByTestId('stamp-next')).toBeInViewport();
 });
 
 for (const lang of ['fr', 'es'] as const) {
