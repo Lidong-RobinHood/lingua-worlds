@@ -169,9 +169,9 @@ export function Settings() {
       {/* ADR-0087: the calm "kept" note sits behind ⓘ; the "may clear" warning stays in view */}
       {persisted === false && <p className="muted small">{t('settings.notPersisted')}</p>}
 
-      <h2 className="section-title">{t('ai.settings.title')}</h2>
+      <HeadInfo title={t('ai.settings.title')} info={<p>{t('ai.settings.short')}</p>} />
       <RowGroup>
-        <Row icon="bolt" tone="accent" title={t('ai.settings.open')} info={<p>{t('ai.settings.short')}</p>} onClick={() => nav.go('/settings/ai')} />
+        <Row icon="bolt" tone="accent" title={t('ai.settings.open')} onClick={() => nav.go('/settings/ai')} />
       </RowGroup>
 
       <h2 className="section-title">{t('settings.privacy')}</h2>
