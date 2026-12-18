@@ -26,7 +26,7 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'finish.first': '你刚完成了第一节{lang}课。',
   'path.none': '添加一门语言后即可看到它的路线。',
   'path.continue': '继续',
-  'path.chapter': '第 {n} 章',
+  'path.chapter': '第 {n} 部分',
   'path.chapterCount': '已掌握 {done} / {n}',
   'path.node': '第 {n} 步：{state}',
   'path.step': '第 {n} 步',
@@ -137,4 +137,5 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'finish.bestCombo': '最多连对',
   'finish.bestComboInfo': '最多连续答对：{n} 题',
   'finish.personalBest': '新纪录：连对 {n} 题！',
+  'home.audioOnly': '只听',
 };

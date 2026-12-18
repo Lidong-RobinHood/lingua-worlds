@@ -1,6 +1,7 @@
 // ADR-0083: the ONE start of the Journey shell, shared by the Journal's "Board" and the stamp moment's "Next stop":
 // the remembered choices (setting `home`) and the place the next lesson goes to (core nextStopOf) give the address.
-// Audio contexts open the commute player (no place, no stamp, §12); a screen context opens the place screen. Also
+// Audio contexts open the commute player (no place, no stamp, §12); a screen context starts the lesson at the place
+// at once (ADR-0089: one tap, one name "Board"; the place screen stays reachable from Trip and the ticket). Also
 // the rail's stops with their target-language names and the one sentence screen readers get for the drawing.
 import { RAIL_ORIGIN } from '@lw/core';
 import type { PackJourney, RailView } from '@lw/core';
@@ -24,13 +25,21 @@ export interface HomePrefs {
 }
 export const HOME_PREFS: HomePrefs = { context: 'home', minutes: 5 };
 
-/** The address the start opens (no resume: an unfinished session is the Journal's own case). */
+/** The address the start ("Board") opens (no resume: an unfinished session is the Journal's own case). ADR-0089: a
+ *  screen context goes straight into the lesson at the place — its food stop is the lesson's culture card and its
+ *  story opening the lesson's first fold. */
 export function boardHref(lang: string, placeId: string | undefined, prefs: HomePrefs): string {
   const l = encodeURIComponent(lang);
   const sound = prefs.sound === 'off' ? '&sound=off' : '';
   if (AUDIO_CONTEXTS.includes(prefs.context)) return `/commute?lang=${l}&minutes=${prefs.episode ?? 15}&context=${prefs.context}`;
-  if (placeId) return `/place/${l}/${encodeURIComponent(placeId)}?minutes=${prefs.minutes}&context=${prefs.context}${sound}`;
-  return `/session/new?lang=${l}&minutes=${prefs.minutes}&context=${prefs.context}${sound}`;
+  return `/session/new?lang=${l}&minutes=${prefs.minutes}&context=${prefs.context}${sound}${placeId ? `&place=${encodeURIComponent(placeId)}` : ''}`;
+}
+
+/** The place screen (story, food stop, what happens there), opened from Trip and the ticket's city name. An audio
+ *  context opens it for a screen lesson at home (a place visit is never audio-only). */
+export function placeHref(lang: string, placeId: string, prefs: HomePrefs): string {
+  const ctx = AUDIO_CONTEXTS.includes(prefs.context) ? 'home' : prefs.context;
+  return `/place/${encodeURIComponent(lang)}/${encodeURIComponent(placeId)}?minutes=${prefs.minutes}&context=${ctx}${prefs.sound === 'off' ? '&sound=off' : ''}`;
 }
 
 /** The rail's stops with their names in the target language (the departure, places, cities still coming). */

@@ -26,7 +26,7 @@ export const shellEn = {
   'finish.first': 'You just finished your first lesson in {lang}.',
   'path.none': 'Add a language to see its path.',
   'path.continue': 'Continue',
-  'path.chapter': 'Chapter {n}',
+  'path.chapter': 'Part {n}',
   'path.chapterCount': '{done} / {n} mastered',
   'path.node': 'Step {n}: {state}',
   'path.step': 'Step {n}',
@@ -137,4 +137,5 @@ export const shellEn = {
   'finish.bestCombo': 'most in a row',
   'finish.bestComboInfo': 'Most right answers in a row: {n}',
   'finish.personalBest': 'New personal best: {n} in a row!',
+  'home.audioOnly': 'Audio only',
 } as const;

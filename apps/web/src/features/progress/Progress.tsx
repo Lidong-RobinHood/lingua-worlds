@@ -153,7 +153,7 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
         const d = data[l.lang];
         return (
           <section key={l.lang} className="stack" data-testid={`progress-${l.lang}`}>
-            <h2 className="section-title" lang={m?.bcp47}>
+            <h2 className="card-kicker me-lang" lang={m?.bcp47}>
               {m?.displayName.native ?? l.lang}
             </h2>
             {!d ? (
@@ -171,16 +171,20 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                   {MODEL_SKILLS.map((k) => (
                     <Ruler key={k} name={t(`progress.skill.${k}`)} icon={SKILL_ICON[k]} position={d.rulers[k].position} label={d.rulers[k].label} ticks={d.ticks} />
                   ))}
-                  {d.scopes.length > 0 && (
-                    <div className="stack" data-testid="challenge-entry">
-                      <div className="row">
-                        {d.scopes.map((sc) => (
-                          <button key={sc.band.join('-')} type="button" className="btn" onClick={() => nav.go(`/challenge/${encodeURIComponent(l.lang)}/${Math.round(sc.band[0])}-${Math.round(sc.band[1])}`)}>
-                            {t('challenge.testMe', { level: sc.label })}
-                          </button>
-                        ))}
+                  {/* ADR-0089 (Fable item 21): ONE "Test me out" — the next level only — behind More (§26.2 scopes above the
+                      writing position; the first one is the next level) */}
+                  {d.scopes[0] && (
+                    <details className="j-more" data-testid="challenge-entry">
+                      <summary>
+                        <Icon name="down" size={18} />
+                        {t('session.more')}
+                      </summary>
+                      <div className="j-more-body">
+                        <button type="button" className="btn" onClick={() => nav.go(`/challenge/${encodeURIComponent(l.lang)}/${Math.round(d.scopes[0]!.band[0])}-${Math.round(d.scopes[0]!.band[1])}`)}>
+                          {t('challenge.testMe', { level: d.scopes[0].label })}
+                        </button>
                       </div>
-                    </div>
+                    </details>
                   )}
                 </div>
                 {/* owner decision 11 Dec 2026 (declutter): the counts as number tiles (big number, one or two words); each tile's
@@ -223,7 +227,8 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                     <ul>
                       {d.insights.focus.map((f) => (
                         <li key={f.tag}>
-                          {t(`errorCat.${f.category as ErrorCategory}`)} <span className="muted small">({f.tag})</span>
+                          {/* ADR-0089: words only, no internal codes */}
+                          {t(`errorCat.${f.category as ErrorCategory}`)}
                         </li>
                       ))}
                     </ul>

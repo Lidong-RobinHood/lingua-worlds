@@ -43,9 +43,10 @@ export default function MePassport({ lang, focus = false }: { lang: string; /** 
   return (
     <section ref={ref} className="card stack" aria-labelledby="me-passport" data-testid="me-passport">
       <div className="info-row">
-        <h2 className="section-title" id="me-passport">
+        {/* ADR-0089: one heading style on Me (the card kicker) */}
+        <h3 className="card-kicker" id="me-passport">
           {tj('journey.passport')}
-        </h2>
+        </h3>
         <InfoButton about={tj('journey.passport')} testId="passport-info">
           {visited.length === 0 && <p>{tj('journey.passport.empty')}</p>}
           <p>{tj('journey.passport.meNote')}</p>
