@@ -45,3 +45,14 @@
 .j-step-n { flex: none; }
 /* ADR-0089: a unit group's name is its first units — two lines at most in the list; the sheet shows it in full */
 .j-step > .j-step-name { flex: 1 1 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+/* ADR-0091 (Fable item 5): only the current part shows; the rest is behind "All units". The unit sheet's title is one
+   line; on a narrow screen the "Next" label goes (the thick border already marks the next group) */
+.j-part-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); min-height: 44px; margin: 0; }
+.j-part-head .j-label { flex: 1; margin-left: 0; }
+.j-all-units > summary { margin-bottom: var(--s-1); }
+.j-sheet-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.j-step .badge { flex: none; }
+@media (max-width: 380px) {
+  .j-step-next { display: none; }
+  .j-step { gap: var(--s-2); padding: var(--s-2); }
+}
