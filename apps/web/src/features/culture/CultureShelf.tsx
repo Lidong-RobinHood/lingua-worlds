@@ -58,8 +58,7 @@ export function CultureShelf({ lang }: { lang: string }) {
     }
   };
   return (
-    <Screen title={t('shelf.title', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
-      <p className="muted small">{t('shelf.help')}</p>
+    <Screen title={t('shelf.title', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/') }} info={<p>{t('shelf.help')}</p>}>
       {items === undefined ? (
         <Skeleton label={t('common.loading')} />
       ) : items.length === 0 ? (

@@ -171,14 +171,14 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
     );
 
   return (
-    <Screen title={t('commute.title')} back={back}>
+    <Screen title={t('commute.title')} back={back} info={<p>{graded ? t('commute.graded') : t('commute.auto')}</p>}>
       {car && (
         <p className="card safety" role="note" data-testid="car-safety">
           {t('commute.carSafety')}
         </p>
       )}
       <p className={car ? undefined : 'muted'}>
-        {t('commute.meta', { n: minutes, ctx: t(`home.ctx.${ctx}`) })} · {graded ? t('commute.graded') : t('commute.auto')}
+        {t('commute.meta', { n: minutes, ctx: t(`home.ctx.${ctx}`) })}
       </p>
       {phase === 'loading' && <Skeleton label={t('common.loading')} />}
       {phase === 'ready' && (

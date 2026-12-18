@@ -15,6 +15,7 @@ import { FeedbackPanel, LessonShell } from '../session/Lesson';
 import { PatternLine, RecallCard, Sentence } from '../session/RecallCard';
 import { LeechSheet, RescueSheet } from '../session/RescueSheet';
 import { AnswerLines, TypedLine, verdictTitle } from '../session/Verdict';
+import { InfoButton } from '../../ui/components/InfoButton';
 
 /** A drill is a screen session at home (its answers and its reward sound follow that context). */
 const DRILL_CONTEXT: PickerContext = 'home';
@@ -23,7 +24,7 @@ const enc = encodeURIComponent;
 const tlOf = (entry: PackEntry, checkWith: string, cueLang: string) => (checkWith === 'pack' ? entry.pack.manifest.bcp47 : cueLang);
 
 /** The four ways into one level: two rounds, the level-limited quiz and the level test (§26.2, never mastery). */
-export function LevelActions({ entry, label, levels }: { entry: PackEntry; label: string; levels: readonly LibraryLevelBand[] }) {
+export function LevelActions({ entry, label, levels, note = true }: { entry: PackEntry; label: string; levels: readonly LibraryLevelBand[]; /** ADR-0087: the "never mastery" note behind ⓘ here (false where the screen's own ⓘ holds it) */ note?: boolean }) {
   const { t } = useI18n();
   const nav = useNav();
   const lang = enc(entry.pack.manifest.lang);
@@ -41,8 +42,12 @@ export function LevelActions({ entry, label, levels }: { entry: PackEntry; label
         {btn('level.words', `/drill/${lang}/level?level=${lv}&part=words`, 'level-words')}
         {entry.pack.quiz && btn('level.quiz', `/quiz/${lang}?level=${lv}`, 'level-quiz')}
         {btn('level.test', `/challenge/${lang}/${band[0]}-${band[1]}`, 'level-test')}
+        {note && (
+          <InfoButton about={t('level.test')} testId="level-note">
+            <p>{t('level.testNote')}</p>
+          </InfoButton>
+        )}
       </div>
-      <p className="muted small">{t('level.testNote')}</p>
     </div>
   );
 }
@@ -58,12 +63,12 @@ export function Levels({ lang }: { lang: string }) {
   }, [entry]);
   if (!entry) return null;
   return (
-    <Screen title={t('level.title', { lang: entry.pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/practice') }}>
+    <Screen title={t('level.title', { lang: entry.pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/practice') }} info={<p>{t('level.testNote')}</p>}>
       {levels === null && <EmptyState>{t('drill.empty')}</EmptyState>}
       {levels?.map((l) => (
         <section key={l.label} className="card stack" aria-labelledby={`lv-${l.label}`}>
           <h2 id={`lv-${l.label}`}>{l.label}</h2>
-          <LevelActions entry={entry} label={l.label} levels={levels} />
+          <LevelActions entry={entry} label={l.label} levels={levels} note={false} />
         </section>
       ))}
     </Screen>
@@ -95,8 +100,7 @@ export function Mistakes({ lang }: { lang: string }) {
     </span>
   );
   return (
-    <Screen title={t('mistakes.title')} back={{ label: t('common.back'), onClick: () => nav.go('/practice') }}>
-      <p className="muted">{t('mistakes.lead')}</p>
+    <Screen title={t('mistakes.title')} back={{ label: t('common.back'), onClick: () => nav.go('/practice') }} info={<p>{t('mistakes.lead')}</p>}>
       {list && !open.length && <EmptyState testId="mistakes-empty">{t('mistakes.empty')}</EmptyState>}
       {open.length > 0 && (
         <div className="stack bottom">
