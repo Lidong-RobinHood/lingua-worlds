@@ -82,7 +82,10 @@ for (const height of [839, 500]) {
     const mx = page.getByTestId('trip-line');
     await expect(mx).toHaveCount(1);
     await expect(mx.getByRole('heading', { level: 2 })).toHaveText('Tren Maya (Maya Train)');
-    await expect(mx).toContainText('A separate line, not joined to this one.');
+    // ADR-0087: the line's note sits behind its ⓘ
+    await mx.getByTestId('trip-line-info').click();
+    await expect(page.getByTestId('trip-line-info-sheet')).toContainText('A separate line, not joined to this one.');
+    await page.getByTestId('trip-line-info-sheet').getByTestId('sheet-close').click();
     await expect(mx.getByRole('img')).toHaveAttribute('aria-label', /Cancún \(Opens at A2\), Valladolid \(Yucatán\) \(Opens at B1\), Chichén Itzá \(Opens at B1\), Izamal \(Opens at B2\), Mérida \(Yucatán\) \(Opens at B2\)$/);
     await expect(mx.getByTestId('trip-opens')).toHaveCount(5);
     await expect(map).not.toContainText(/Cancún|Mérida/);

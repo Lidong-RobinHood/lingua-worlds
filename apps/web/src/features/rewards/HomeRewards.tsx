@@ -7,6 +7,7 @@ import { WEEKLY_GOAL_DAYS } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useToast } from '../../state/toast';
 import { Icon } from '../../ui/components/Icon';
+import { InfoButton } from '../../ui/components/InfoButton';
 import { Confetti } from '../../ui/components/Confetti';
 import { MascotSlot } from '../../ui/components/Mascot';
 import { MilestoneBadge } from '../../ui/components/MilestoneBadge';
@@ -66,7 +67,6 @@ export function WeeklyGoalCard() {
   const { t, lang: uiLang } = useI18n();
   const toast = useToast();
   const [sheet, setSheet] = useState(false);
-  const [pick, setPick] = useState<number>(WEEKLY_GOAL_DAYS.default);
   if (!g) return null;
   const { view } = g;
   const dots = view.days.map((d) => ({
@@ -78,17 +78,24 @@ export function WeeklyGoalCard() {
     void g.choose(n);
     toast.show(tr('week.saved', { n }));
   };
+  // ADR-0087 (less text): one short question and big number taps; a tap keeps that goal (no second button), the why
+  // sits behind ⓘ
   if (g.chosen === undefined)
     return (
       <section className="card rewards-card" data-testid="week-offer" aria-labelledby="week-offer-title">
-        <h2 id="week-offer-title" className="rewards-head">
-          {tr('week.offer.title')}
-        </h2>
-        <p className="muted">{tr('week.offer.body')}</p>
-        <Pills<number> variant="seg" label={tr('week.settingTitle')} options={WEEK_CHOICES} value={pick} onChange={setPick} render={(n) => tr('week.option', { n })} />
-        <button type="button" className="btn btn-primary btn-wide" data-testid="week-offer-keep" onClick={() => choose(pick)}>
-          {tr('week.offer.keep', { n: pick })}
-        </button>
+        <div className="rewards-head">
+          <h2 id="week-offer-title">{tr('week.offer.title')}</h2>
+          <InfoButton about={tr('week.settingTitle')} testId="week-offer-info">
+            <p>{tr('week.offer.body')}</p>
+          </InfoButton>
+        </div>
+        <div className="week-picks" role="group" aria-label={tr('week.settingTitle')}>
+          {WEEK_CHOICES.map((n) => (
+            <button key={n} type="button" className="week-pick" aria-label={tr('week.offer.keep', { n })} {...(n === WEEKLY_GOAL_DAYS.default ? { 'data-suggested': 'true' } : {})} onClick={() => choose(n)}>
+              {n}
+            </button>
+          ))}
+        </div>
       </section>
     );
   return (

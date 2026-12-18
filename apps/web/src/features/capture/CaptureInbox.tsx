@@ -56,8 +56,7 @@ export function CaptureInbox() {
   };
   const empty = data && data.every((d) => d.inbox.length === 0);
   return (
-    <Screen title={t('capture.title')} back={{ label: t('common.back'), onClick: () => nav.go('/practice') }}>
-      <p className="small">{t('capture.intro')}</p>
+    <Screen title={t('capture.title')} back={{ label: t('common.back'), onClick: () => nav.go('/practice') }} info={<p>{t('capture.intro')}</p>}>
       <p role="status" aria-live="polite" className="small">
         {status}
       </p>

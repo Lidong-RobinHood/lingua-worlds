@@ -42,7 +42,8 @@ export function GuideCard({ entry, guide, line, variety }: { entry: PackEntry; g
             <span lang={tl}>{guide.name.text}</span>
             {name !== guide.name.text && ` · ${name}`}
           </strong>
-          <span className="j-quiet">{glossOf({ text: '', gloss: guide.role }, readerLangs)}</span>
+          {/* ADR-0087: the guide's role shows with the translation; screen readers always get it */}
+          <span className={gloss ? 'j-quiet' : 'sr-only'}>{glossOf({ text: '', gloss: guide.role }, readerLangs)}</span>
         </p>
         <p className="j-line" lang={tl} data-testid="guide-line">
           {entry.pack.text.typography.display(line.text)}

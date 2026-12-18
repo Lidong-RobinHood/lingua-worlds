@@ -691,3 +691,15 @@ Owner decision 11 Dec 2026: the Spanish "Pilot" badge stays until the word list 
 
 
 **Simpler start: 3 taps to the first lesson (ADR-0086, owner decision 18 Dec 2026; branch `ui/onb-1218`).** The first screens are now a ticket booking in the night-train / day-train look: Welcome shows a little train rolling in, the app name and one gold **Board** button (a globe top left changes the app language; the top right is kept for the Day/Night switch; "Stays on this device ⓘ" explains privacy). Then three taps: pick the language as a big ticket card (its name in its own script, its first city), say how much you know (**New to it / I know a bit / I know a lot**; "a lot" shows the levels and "Not sure — check my level"), and press **Board** on your ticket — the first lesson starts right away. "Just try it" is a small switch under the cards. The app language now simply follows the phone (German phone → German app). The old extra questions are out of the first run and live in Settings: daily goal (Settings → Study), languages you know (Settings → Languages you know), keep my data (Settings → Backup, a button), AI helpers (Settings → AI). **How to try it:** open the app in a fresh browser window (or Settings → Delete all data), tap Board → Español → New to it → Board. `e2e/start.spec.ts` walks it.
+
+**Less text everywhere (ADR-0087, owner 18 Dec 2026; branch `ui/text-1218`).** Outside the lesson cards the app
+now explains itself the same way the cards do: titles, the target-language content and one button stay on screen, and
+the "how it works" sentences open behind a small ⓘ next to the title, heading or setting. The Journal's weekly-goal
+card is one question with six big numbers (one tap keeps it); Trip, the place screen, every Practice start screen
+(mistakes, levels, audio episode, story, read & listen, word inbox, calendar, writing, conversation, quests, exam,
+culture shelf, level check), the Library's level bars, Me's empty shelves, Settings and the AI page lost their
+paragraphs. Consent and provider privacy notes, warnings, the "doesn't count as mastery" notes at Practise now and in
+the exam, AI-written labels and licence credits stay visible; screen readers still hear every sentence. Counted on 34
+screens in Spanish and Japanese: 666 → 450 visible explanatory sentences (most of the rest is learning content).
+**How to try it.** Open Trip, Practice → Mistakes or Settings and tap ⓘ beside a title or setting; on a fresh profile
+the Journal asks "How many days a week feel right?" — tap a number.

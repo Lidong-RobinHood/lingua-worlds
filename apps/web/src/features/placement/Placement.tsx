@@ -117,8 +117,7 @@ export function Placement({ lang, query }: { lang: string; query: Record<string,
 
   if (!cells)
     return (
-      <Screen title={t('placement.title', { lang: name })} back={skip}>
-        <p className="muted small">{t('placement.chooseIntro')}</p>
+      <Screen title={t('placement.title', { lang: name })} back={skip} info={<p>{t('placement.chooseIntro')}</p>}>
         <h2>{t('placement.length')}</h2>
         <Pills<number> label={t('placement.length')} options={LENGTHS} value={minutes} onChange={setMinutes} render={(n) => (n === QUICK ? t('placement.quick') : t('home.min', { n }))} />
         <p className="muted small" data-testid="placement-length-help">

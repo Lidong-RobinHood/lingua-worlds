@@ -117,7 +117,8 @@ test('E15: default settings, mixed use → request log empty, no request to othe
   await page.getByTestId('sheet-close').click();
   // About moved into Settings (ADR-0048)
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('button', { name: /^About Version/ }).click();
+  // the About row (its name starts "About Version …"), not an ⓘ ("About: …", ADR-0087)
+  await page.getByRole('button', { name: /^About(?!:)/ }).click();
   await expect(page.getByText(/written by AI, not yet checked: \d+ %/).first()).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: /Back/ }).click();

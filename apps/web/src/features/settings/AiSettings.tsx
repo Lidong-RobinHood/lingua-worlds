@@ -15,6 +15,7 @@ import { ConsentSheet, DataUse, UnlockPrompt } from '../ai/AiGate';
 import { LocalSpeechCard, SpeechRouteLine } from '../speech/LocalSpeechCard';
 import { AiHelpers } from '../ai/AiHelpers';
 import { PassphraseSetup } from '../ai/FreeKeyGuide';
+import { HeadInfo } from '../../ui/components/InfoButton';
 
 interface VaultState {
   protected: boolean;
@@ -107,8 +108,7 @@ export function AiSettings() {
   }
 
   return (
-    <Screen title={t('ai.settings.title')} back={{ label: t('common.back'), onClick: () => nav.go('/settings/profile') }}>
-      <p>{t('ai.settings.intro')}</p>
+    <Screen title={t('ai.settings.title')} back={{ label: t('common.back'), onClick: () => nav.go('/settings/profile') }} info={<p>{t('ai.settings.intro')}</p>}>
       <AiHelpers stamp={keys} onChange={() => void refresh()} />
 
       <h2>{t('ai.vault.title')}</h2>
@@ -143,8 +143,8 @@ export function AiSettings() {
         />
       )}
 
-      <h2>{t('ai.llm.title')}</h2>
-      <p className="muted small">{t('ai.llm.help')}</p>
+      {/* ADR-0087: how the order works sits behind ⓘ; each provider's data and terms notes stay in view */}
+      <HeadInfo title={t('ai.llm.title')} className="" info={<p>{t('ai.llm.help')}</p>} />
       {ai.llmProviders.map((p) => (
         <section key={p.meta.id} className="card stack" aria-labelledby={`prov-${p.meta.id}`} data-testid={`provider-${p.meta.id}`}>
           <div className="row">

@@ -14,6 +14,7 @@ import { ChestArt } from '../../ui/components/journey/ChestArt';
 import { SceneArt } from '../../ui/components/journey/Scene';
 import { useTRewards } from './useTRewards';
 import './chest.css';
+import { InfoButton } from '../../ui/components/InfoButton';
 
 /** What a chest of this pack can hold: postcards of its places, then the pieces of its progress metaphor. */
 export function chestCatalog(entry: PackEntry | undefined, journey: PackJourney | undefined): string[] {
@@ -149,12 +150,20 @@ export function ChestAlbum({ lang, entry, journey }: { lang: string; entry: Pack
   if (all.length && !finds.length) return null;
   return (
     <section className="card stack" data-testid="chest-album" aria-labelledby="chest-album-h">
-      <h3 className="card-kicker" id="chest-album-h">
-        {tr('album.title')}
-      </h3>
+      <div className="title-row">
+        <h3 className="card-kicker" id="chest-album-h">
+          {tr('album.title')}
+        </h3>
+        {finds.length === 0 && (
+          <InfoButton about={tr('album.title')} testId="album-info">
+            <p>{tr('album.empty')}</p>
+          </InfoButton>
+        )}
+      </div>
       {finds.length === 0 ? (
-        <p className="muted small chest-album-empty">
-          <ChestArt size={32} /> {tr('album.empty')}
+        // ADR-0087: an empty album is the closed chest; the sentence is in the ⓘ and for screen readers
+        <p className="chest-album-empty empty-slot">
+          <ChestArt size={40} /> <span className="sr-only">{tr('album.empty')}</span>
         </p>
       ) : (
         <ul className="chest-album">

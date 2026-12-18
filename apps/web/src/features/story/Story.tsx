@@ -14,6 +14,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { SpeakBox } from '../speech/SpeakBox';
+import { HeadInfo } from '../../ui/components/InfoButton';
 
 export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: string; chapter?: string }) {
   const s = useServices();
@@ -86,9 +87,8 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
             {tl(season.premise)}
           </p>
           <Gloss x={season.premise} pick={gloss} label={t('floor.meaning')} />
-          <p className="muted small">{t('story.help')}</p>
         </section>
-        <h2>{t('story.chapters')}</h2>
+        <HeadInfo title={t('story.chapters')} className="" info={<p>{t('story.help')}</p>} />
         <ol className="stack" data-testid="story-chapters">
           {season.chapters.map((c) => {
             const state = marks[c.id] ?? 'open';

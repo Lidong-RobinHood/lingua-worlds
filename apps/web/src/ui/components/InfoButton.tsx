@@ -22,3 +22,22 @@ export function InfoButton({ about, title, children, testId }: { /** what is exp
     </>
   );
 }
+
+/** ADR-0087 (less text everywhere): a heading with its explanation behind ⓘ beside it instead of a paragraph under it. */
+export function HeadInfo({ title, info, level = 2, className = 'section-title', id, testId }: { title: string; info?: ReactNode; level?: 2 | 3; className?: string; id?: string; testId?: string }) {
+  const H = level === 2 ? 'h2' : 'h3';
+  const head = (
+    <H className={className} {...(id ? { id } : {})}>
+      {title}
+    </H>
+  );
+  if (!info) return head;
+  return (
+    <div className="title-row">
+      {head}
+      <InfoButton about={title} {...(testId ? { testId } : {})}>
+        {info}
+      </InfoButton>
+    </div>
+  );
+}

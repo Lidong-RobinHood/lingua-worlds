@@ -10,6 +10,7 @@ import { ListenButton, StatusBadge } from './parts';
 import { HookNotes } from '../memory/Hooks';
 import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { languageName } from '../../state/i18n';
+import { HeadInfo } from '../../ui/components/InfoButton';
 import { grammarTitle, pickGloss, practiceContexts, useTLib } from './useLibrary';
 
 export interface DetailProps {
@@ -72,7 +73,7 @@ function StatusCard({ status, level, cefr }: { status: LibraryStatus; level: str
   const tLib = useTLib();
   return (
     <section className="card stack lib-section lib-status-card" data-testid="lib-your-status">
-      <h3>{tLib('library.yourStatus')}</h3>
+      <HeadInfo title={tLib('library.yourStatus')} level={3} className="" info={<p>{tLib(`library.statusHelp.${status}`)}</p>} />
       <div className="row">
         {level && (
           <span className="lib-chip lib-chip--static">
@@ -82,7 +83,6 @@ function StatusCard({ status, level, cefr }: { status: LibraryStatus; level: str
         )}
         <StatusBadge status={status} />
       </div>
-      <p className="small">{tLib(`library.statusHelp.${status}`)}</p>
     </section>
   );
 }

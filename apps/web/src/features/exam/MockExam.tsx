@@ -79,7 +79,6 @@ export function MockExam({ lang }: { lang: string }) {
       <EmptyState testId="exam-empty">{t('exam.empty')}</EmptyState>
     ) : (
       <div className="stack">
-        <p>{t('exam.help', { n: MOCK_ITEMS })}</p>
         <label className="row">
           <input type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} />
           {t('exam.timed', { min: Math.round((MOCK_ITEMS * MOCK_SEC_PER_ITEM) / 60) })}
@@ -155,7 +154,7 @@ export function MockExam({ lang }: { lang: string }) {
   }
 
   return (
-    <Screen title={t('exam.title', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+    <Screen title={t('exam.title', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: () => nav.go('/') }} info={<p>{t('exam.help', { n: MOCK_ITEMS })}</p>}>
       {header}
       {body}
       <p className="muted small">{t('common.unreviewed')}</p>

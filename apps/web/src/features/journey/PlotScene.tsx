@@ -23,7 +23,7 @@ export interface SceneLine {
 
 export default function PlotScene({ lang, heading, lines, clue, stop, testId = 'plot-scene' }: { lang: string; heading: string; lines: readonly SceneLine[]; /** ADR-0078: the chapter's stop (its place's variety sets the voice) */ stop?: string; /** the clue found here, shown after the scene */ clue?: { label: string } & SceneLine; testId?: string }) {
   const s = useServices();
-  const { lang: uiLang } = useI18n();
+  const { t, lang: uiLang } = useI18n();
   const { tj, journey, plot } = useJourney();
   const { profile } = useProfile();
   const entry = usePack(lang);
@@ -92,7 +92,7 @@ export default function PlotScene({ lang, heading, lines, clue, stop, testId = '
           {tj(gloss ? 'journey.guide.hide' : 'journey.guide.show')}
         </button>
       </div>
-      {plot?.review === 'unreviewed' && <p className="j-quiet">{tj('journey.plot.unreviewed')}</p>}
+      {plot?.review === 'unreviewed' && <p className="j-quiet">{t('common.unreviewed')}</p>}
       {lookup.current && <WordSheet word={lookup.current} entry={entry} onClose={lookup.close} />}
     </section>
   );

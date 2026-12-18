@@ -75,6 +75,7 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
   return (
     <Screen
       title={t('reader.title')}
+      info={<p>{t('reader.intro')}</p>}
       back={{ label: t('common.back'), onClick: () => nav.go('/practice') }}
       actions={
         <button type="button" className="linkbtn" onClick={() => nav.go('/capture')}>
@@ -82,7 +83,6 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
         </button>
       }
     >
-      <p className="small">{t('reader.intro')}</p>
       {learner !== undefined && hasLevels && (
         <div data-testid="reader-level-filter">
           <Pills<LevelFilter> variant="seg" label={t('reader.levelFilter')} options={['near', 'all']} value={filter} onChange={setFilter} render={(f) => (f === 'near' ? t('reader.levelNear', { level: levels[learner]!.label }) : t('reader.levelAll'))} />
