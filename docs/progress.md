@@ -703,3 +703,16 @@ the exam, AI-written labels and licence credits stay visible; screen readers sti
 screens in Spanish and Japanese: 666 → 450 visible explanatory sentences (most of the rest is learning content).
 **How to try it.** Open Trip, Practice → Mistakes or Settings and tap ⓘ beside a title or setting; on a fresh profile
 the Journal asks "How many days a week feel right?" — tap a number.
+
+## 2026-12-18 — Beginner-friendly fixes after Fable's walk-through
+**What changed (ADR-0089).** Every "go and learn" button is now called **Board**, is the same gold in every language,
+day and night (high contrast keeps its own blue), and starts the lesson with one tap — on the Journal, at the end of a
+lesson, on the Trip and on the place screen. The place screen is still there: tap the city name on the ticket or a stop
+on the Trip; when a chapter starts at a place, its opening scene is a folded card at the start of the lesson. The very
+first lesson now ends with the passport stamp and the train driving along the rail, also on small phones (the rail sits
+under the big numbers and scrolls into view; the bottom bar is solid). The tour has three tips, "What's new" no longer
+greets a brand-new learner, the ticket says "visit 1 of 3" with one time estimate, the daily ring shows at least one
+minute after any practice, Me has one "Test me out" behind More, the Trip lists "Units" by name, the place sheet groups
+"Audio only", the start screen shows city readings such as "京都 Kyoto", and "Just try it" moved to My languages.
+**How to try it.** Start fresh, pick Español → New to it → Board, finish the 2-minute lesson: the stamp lands and the
+train drives; back on the Journal tap **Board** once and you are in the next lesson.
