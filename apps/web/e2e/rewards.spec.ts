@@ -5,7 +5,7 @@
 // axe: no serious/critical violations on the right-answer panel and the finish.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { answerListen, correctAnswer, dump, onboard, pickPlace, startSession, toFirstRecall, typeAnswer } from './helpers';
+import { answerListen, correctAnswer, dump, onboard, pickPlace, startSession, toFirstRecall, typeAnswer, echoInput } from './helpers';
 
 /** Counts synthesised notes: the WebAudio context is replaced by a counter before the app starts. */
 async function countNotes(page: Page) {
@@ -55,7 +55,7 @@ async function toNextRecallOrEnd(page: Page, lang: string): Promise<'recall' | '
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Continue' }).click();
       continue;

@@ -115,6 +115,8 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
   const [busy, setBusy] = useState(false);
   const [langSheet, setLangSheet] = useState(false);
   const [journeys, setJourneys] = useState<Record<string, PackJourney>>({});
+  /** ADR-0088: the script course's name ("ひらがな · カタカナ") for a "New to it" ticket of a pack that has one */
+  const [scriptName, setScriptName] = useState<string | undefined>();
   // the old first-run steps (goal, your languages, keep data, app language, AI) now live in Settings: an old address
   // with a profile goes home
   useEffect(() => {
@@ -139,7 +141,7 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
   const m = entry?.pack.manifest;
 
   /** Creates the profile with safe defaults (repertoire = the app language, native), then where Board leads. */
-  async function create(then: 'lesson' | 'placement' | 'home') {
+  async function create(then: 'lesson' | 'placement' | 'home' | 'script') {
     if (!choice || !m) return;
     setBusy(true);
     const now = s.clock.now().getTime();
@@ -156,8 +158,23 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
     const lang = encodeURIComponent(choice.lang);
     if (then === 'lesson' && first) nav.go(`/session/new?lang=${lang}&minutes=${FIRST_MINUTES}&context=home&first=1`, { replace: true });
     else if (then === 'placement' && first) nav.go(`/placement/${lang}`, { replace: true });
+    else if (then === 'script' && first) nav.go(`/script/${lang}`, { replace: true });
     else nav.go('/', { replace: true });
   }
+
+  // ADR-0088: a true beginner of a pack with its own script is offered the script course before the first lesson
+  const scriptCourse = choice?.role === 'study' && choice.level === BEGINNER ? s.packs.find((p) => p.pack.manifest.lang === choice.lang)?.pack.scriptCourse : undefined;
+  useEffect(() => {
+    let live = true;
+    setScriptName(undefined);
+    void scriptCourse?.load().then(
+      (c) => live && setScriptName(c.scripts.map((x) => x.name[uiLang] ?? Object.values(x.name)[0] ?? '').filter(Boolean).join(' · ')),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [scriptCourse, uiLang]);
 
   if (has) return null;
 
@@ -372,6 +389,12 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
             </span>
             <small>{sub}</small>
           </button>
+          {scriptName && (
+            <button type="button" className="btn onb-script-first" disabled={busy} data-testid="start-script" onClick={() => void create('script')}>
+              <Icon name="book" size={20} />
+              {t('script.offer.title', { name: scriptName })}
+            </button>
+          )}
           {!isTrial && (
             <button type="button" className="linkbtn" disabled={busy} data-testid="start-skip" onClick={() => void create('home')}>
               {t('onb.skipLesson')}

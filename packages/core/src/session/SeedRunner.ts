@@ -7,7 +7,8 @@ import type { CheckMode, CheckResult, LanguagePack, PackManifestLite, WordSegmen
 import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
-import { ENGINE_PARAMS_VERSION, LISTEN, NOTICE_ITEMS } from '../config/defaults';
+import { ENGINE_PARAMS_VERSION, LISTEN, NOTICE_ITEMS, ONRAMP } from '../config/defaults';
+import { onRampActive, onRampCeiling, onRampPick, sentenceTokens } from './OnRamp';
 import { checkMeaning, glossAlternatives, typoMatch } from '../engine/answerCheck';
 import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, piecesTokenizer, type PiecePoolEntry } from './Pieces';
 import { helpLangs } from '../profile/appLanguage';
@@ -53,7 +54,7 @@ import {
 export type { SessionStep } from './SeedSession';
 import { buildScreenPlan, type FloorContent, type FloorCulture, type PlanItem, type SessionPlan } from './SessionBuilder';
 import { listenCard, listenEvent, openerQuestion, pickListening, withListening, type ListenContext, type ListenTask, type PackListen } from './Listening';
-import { themeOfDay, type SessionTheme } from '../memory/MemoryHooks';
+import { lessonTheme, type SessionTheme } from '../memory/MemoryHooks';
 import { planAllocation, weekFractionOf, type Allocation } from './Allocator';
 import { buildDeepPlan, deepPlanSeconds, type DeepSessionPlan } from './DeepSessionTemplate';
 import { deepBudgetOf, explainCode, langStateOf } from './DeepSession';
@@ -200,6 +201,9 @@ interface TaskCtx {
   events: ReviewEvent[];
   cards: CardRow[];
   simpler?: ReadonlySet<string>;
+  /** ADR-0088 on-ramp: sentences of at most this many tokens when the unit has one. */
+  maxTokens?: number;
+  tokens?: (text: string) => number;
 }
 
 /** ADR-0047: what `attachPieces` needs to find distractors. */
@@ -210,6 +214,8 @@ interface PiecesCtx {
   supportLangs: string[];
   rng: Rng;
   tokenize?: (text: string) => WordSegment[];
+  /** ADR-0088 on-ramp: a one-word answer gets whole-word pieces too. */
+  onRamp?: boolean;
 }
 /** Units of the same cluster/kind looked at for near-miss distractors. */
 const PIECES_NEAR_UNITS = 4;
@@ -348,7 +354,7 @@ export class SeedRunner {
 
   /** Builds the queue for one language: due reviews first, then new units in curriculum order. */
   /** 30/60-min screen budgets (§10, §11): `allocation` + `explanation` (codes, see `explainCode`); with a floor, `deep`. */
-  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; /** the pack's trip places (level + visits, ADR-0062 §5): a place's own scenes and culture wait until it opens */ places?: readonly { id: string; themeIds: readonly string[]; opensAt?: number }[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart }; /** ADR-0076: the culture card of the place this lesson visits (its food stop); it is the culture touch */ placeCulture?: FloorCulture; /** ADR-0072: the pack's listening exercises, in the app language */ listen?: { content: PackListen; lang: string; tlLang: string; /** the first lesson: options only */ tapsOnly?: boolean } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[] }> {
+  async plan(args: { profileId: string; lang: string; minutes: number; profile: Profile; supportLangs: string[]; calibrationLangs?: string[]; manifest?: PackManifestLite; floor?: FloorContent; themes?: readonly SessionTheme[]; /** the pack's trip places (level + visits, ADR-0062 §5): a place's own scenes and culture wait until it opens */ places?: readonly { id: string; themeIds: readonly string[]; opensAt?: number }[]; soundOff?: boolean; context?: PickerContext; llmAvailable?: boolean; tokenize?: (text: string) => WordSegment[]; /** continues a lesson left earlier today: scenes its opener already showed */ resumed?: { sceneIds: readonly string[] }; /** ADR-0064 "start new ones of this level": reviews and new units of one Library level only (no audits) */ focus?: { levels: readonly LibraryLevelBand[]; label: string; part?: LevelPart }; /** ADR-0076: the culture card of the place this lesson visits (its food stop); it is the culture touch */ placeCulture?: FloorCulture; /** ADR-0088: the trip place this lesson visits (its themes lead the scene rotation) */ place?: string; /** ADR-0072: the pack's listening exercises, in the app language */ listen?: { content: PackListen; lang: string; tlLang: string; /** the first lesson: options only */ tapsOnly?: boolean } }): Promise<{ steps: SessionStep[]; estSec: number; explicitConfidence: boolean; screen?: SessionPlan; deep?: DeepSessionPlan; allocation?: Allocation; explanation?: string[]; /** ADR-0088: the learner is on the beginner on-ramp (pieces first, short sentences) */ onRamp?: boolean; /** §9.1 displayed reading position (with a floor) */ readingPosition?: number }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
     const today = this.clock.localDayKey(now);
@@ -375,7 +381,22 @@ export class SeedRunner {
     const newBudget = remainingNewToday(forecast, newToday, 0);
     let candidates = focusIds ? units.filter((u) => focusIds.has(u.id)) : units;
     const nearestIds = new Set<string>();
-    if (args.manifest) {
+    // ADR-0088 beginner on-ramp (ALGORITHMS §6.3b): seed 0, no placement yet, fewer than ONRAMP.units units met
+    const introducedIds = new Set(cards.map((c) => c.unitId));
+    const onRamp = !!args.manifest && !focusIds && onRampActive({ d0: levelSeed(args.manifest.levels, pl?.selfRatedLevel), introduced: introducedIds.size, probed: events.some((e) => e.kind === 'probe') });
+    const tokens = (text: string) => sentenceTokens(text, args.tokenize);
+    if (args.manifest && onRamp) {
+      const ceiling = onRampCeiling(args.manifest.levels);
+      const scan = onRampPick({ units, introduced: introducedIds, ceiling, n: ONRAMP.scanUnits, shortest: () => undefined, maxTokens: ONRAMP.maxTokens });
+      const shortest = new Map<string, number>();
+      for (const u of scan) {
+        // a first production answer uses the unit's own register only (§5), so only those sentences count for it
+        const own = entryFacet(u) === 'W' ? (u.register ?? 'neutral') : undefined;
+        const practice = (await repo.contextsForUnit(u.id)).filter((c) => !isHeldOutFor(c, u.id) && (!own || c.register === own));
+        if (practice.length) shortest.set(u.id, Math.min(...practice.map((c) => tokens(c.text))));
+      }
+      candidates = onRampPick({ units: scan, introduced: introducedIds, ceiling, n: newBudget, shortest: (id) => shortest.get(id), maxTokens: ONRAMP.maxTokens }).map((u, k) => ({ ...u, order: k }));
+    } else if (args.manifest) {
       // §18 'stretch-week' plateau action: new items aim at 80 % success while it lasts (ADR-0041)
       const stretch = await this.repos.core.getSetting<{ until: number }>(args.profileId, `stretch:${args.lang}`);
       const frontier = frontierPick({ plateauStretch: !!stretch && now.getTime() < stretch.until, ...(focusIds ? { only: focusIds } : {}), manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
@@ -389,7 +410,7 @@ export class SeedRunner {
     const steps: SessionStep[] = [];
     const prof = await this.repos.core.getProfile(args.profileId);
     const cueLangs = cueLanguages(args.supportLangs, prof?.repertoire.languages ?? []);
-    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: cueLangs.length ? cueLangs : args.supportLangs, rng: this.rng.fork('ctx'), slang: pl?.slang ?? 'recognition', events, cards, simpler: new Set((await this.repos.core.getSetting<string[]>(args.profileId, `simplerContext:${args.lang}`)) ?? []) };
+    const tc: TaskCtx = { repo, profileId: args.profileId, supportLangs: args.supportLangs, cueLangs: cueLangs.length ? cueLangs : args.supportLangs, rng: this.rng.fork('ctx'), slang: pl?.slang ?? 'recognition', events, cards, simpler: new Set((await this.repos.core.getSetting<string[]>(args.profileId, `simplerContext:${args.lang}`)) ?? []), ...(onRamp ? { maxTokens: ONRAMP.maxTokens, tokens } : {}) };
     for (const c of plan.reviews) {
       const u = byId.get(c.unitId);
       const t = u && (await this.taskFor(tc, u, c.facet));
@@ -426,11 +447,12 @@ export class SeedRunner {
     }
     // ADR-0047: word pieces for new items and fragile reviews on screen (never audits, never audio/car)
     if (await this.piecesEnabled(args.profileId)) {
-      const pc: PiecesCtx = { repo, rows, steps: kept, supportLangs: args.supportLangs, rng: this.rng.fork('pieces'), ...(args.tokenize ? { tokenize: args.tokenize } : {}) };
+      const pc: PiecesCtx = { repo, rows, steps: kept, supportLangs: args.supportLangs, rng: this.rng.fork('pieces'), ...(args.tokenize ? { tokenize: args.tokenize } : {}), ...(onRamp ? { onRamp } : {}) };
       for (const st of kept) {
         if (st.audit) continue;
         const card = cards.find((c) => c.unitId === st.task.unitId && c.facet === st.task.facet);
-        if (piecesOffered({ enabled: true, mode: 'screen', context, kind: st.intro ? 'new' : 'review', stability: card?.stability ?? 0 })) await this.attachPieces(pc, st);
+        // ADR-0088: on the on-ramp every recall offers pieces (screen only, as always)
+        if (piecesOffered({ enabled: true, mode: 'screen', context, kind: st.intro || onRamp ? 'new' : 'review', stability: card?.stability ?? 0 })) await this.attachPieces(pc, st);
       }
     }
     const explicitConfidence = await this.explicitConfidence(args.profileId, args.calibrationLangs ?? [args.lang]);
@@ -443,7 +465,8 @@ export class SeedRunner {
       allocation = planAllocation({ budgetMin: budget, context, mode: 'screen', explicitLang: args.lang, now, langs: [state], weekFraction: weekFractionOf(this.clock, now) });
     }
     const explain = allocation ? { allocation, explanation: allocation.explanation.map(explainCode) } : {};
-    if (!args.floor || kept.length === 0) return { steps: kept, estSec: allocation && kept.length ? budget! * 60 : plan.estSec, explicitConfidence, ...explain };
+    const ramp = onRamp ? { onRamp: true } : {};
+    if (!args.floor || kept.length === 0) return { steps: kept, estSec: allocation && kept.length ? budget! * 60 : plan.estSec, explicitConfidence, ...explain, ...ramp };
     // §9: screen plan with the immersion floor; reading position = θ_reading − reading offset (§9.1 coverage labels)
     const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
     const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
@@ -455,7 +478,11 @@ export class SeedRunner {
     const floor0 = placed?.floor ?? args.floor;
     const pc = args.placeCulture;
     const floor = pc && floor0 ? { ...floor0, culture: [...floor0.culture.filter((c) => c.id !== pc.id), pc] } : floor0;
-    const theme = themeOfDay(placed ? placed.themes : args.themes, today);
+    // ADR-0088: no scene twice a day — the theme rotates past scenes earlier lessons opened with today (the visited
+    // place's themes first), the opener avoids those scenes and asks its question only about a scene new today
+    const seenToday = await this.openersToday(args.profileId, args.lang, today);
+    const placeThemes = args.place ? args.places?.find((p) => p.id === args.place)?.themeIds : undefined;
+    const theme = lessonTheme(placed ? placed.themes : args.themes, today, { seenScenes: seenToday, ...(placeThemes ? { preferIds: placeThemes } : {}) });
     if (budget && allocation?.shape === 'deep') {
       // §11: no pack ships deep input texts or output prompts yet, so the input block uses natural-speed clips
       const deep = buildDeepPlan({
@@ -474,7 +501,7 @@ export class SeedRunner {
         rng: this.rng.fork('deep'),
       });
       const inDeep = deep.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
-      return { steps: inDeep, estSec: deepPlanSeconds(deep), explicitConfidence, deep, ...explain };
+      return { steps: inDeep, estSec: deepPlanSeconds(deep), explicitConfidence, deep, ...explain, ...ramp, readingPosition };
     }
     const screen = buildScreenPlan({
       minutes: args.minutes,
@@ -487,6 +514,7 @@ export class SeedRunner {
       ...(theme ? { theme } : {}),
       ...(pc ? { cultureFirst: pc.id } : {}),
       ...(args.resumed ? { resumed: args.resumed } : {}),
+      ...(seenToday.length ? { seenToday } : {}),
       rng: this.rng.fork('screen'),
     });
     // ADR-0072 addendum: with sound on, the opener becomes "listen, then answer" when the pack has a question for its scene
@@ -497,7 +525,7 @@ export class SeedRunner {
       const tapsOnly = !!args.listen.tapsOnly;
       const qrng = this.rng.fork('opener-question');
       screen.items = screen.items.map((x) => {
-        if (x.kind !== 'opener' || x.textFirst || x.scenes.length !== 1) return x;
+        if (x.kind !== 'opener' || x.textFirst || x.scenes.length !== 1 || seenToday.includes(x.scenes[0]!.id)) return x;
         const sc = x.scenes[0]!;
         const question = openerQuestion({ content, scene: { id: sc.id, text: sc.text, ...(sc.audio ? { audio: { clipHash: sc.audio.clipHash, durMs: sc.audio.durMs } } : {}) }, lang, tapsOnly, rng: qrng });
         if (!question) return x;
@@ -521,7 +549,23 @@ export class SeedRunner {
       if (task) screen.items = withListening(screen.items, task, LISTEN.estSec) as PlanItem[];
     }
     const inPlan = screen.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
-    return { steps: inPlan, estSec: screen.items.reduce((a, x) => a + x.seconds, 0), explicitConfidence, screen };
+    return { steps: inPlan, estSec: screen.items.reduce((a, x) => a + x.seconds, 0), explicitConfidence, screen, ...ramp, readingPosition };
+  }
+
+  /** ADR-0088: the scenes lessons opened with today (`noteOpeners`), newest last. */
+  private async openersToday(profileId: string, lang: string, today: string): Promise<string[]> {
+    const v = await this.repos.core.getSetting<{ day: string; sceneIds: string[] }>(profileId, `openers:${lang}`);
+    return v?.day === today ? v.sceneIds : [];
+  }
+
+  /** ADR-0088: a lesson opened with these scenes (called when the lesson starts, not when a ticket only counts steps). */
+  async noteOpeners(args: { profileId: string; lang: string; sceneIds: readonly string[] }): Promise<void> {
+    if (!args.sceneIds.length) return;
+    const now = this.clock.now();
+    const today = this.clock.localDayKey(now);
+    const prev = await this.openersToday(args.profileId, args.lang, today);
+    const sceneIds = [...prev, ...args.sceneIds.filter((id) => !prev.includes(id))];
+    await this.repos.core.putSetting({ profileId: args.profileId, key: `openers:${args.lang}`, value: { day: today, sceneIds }, updatedAt: now.getTime() });
   }
 
   private readingPosition(manifest: PackManifestLite, units: SeedUnit[], events: ReviewEvent[], selfRated: string | undefined): number {
@@ -656,8 +700,9 @@ export class SeedRunner {
     const answer = task.expected[0];
     if (!answer) return undefined;
     const tokenize = task.checkWith === 'pack' ? pc.tokenize : undefined;
-    // addenda 2/3: one word the pack does not split would only give letter fragments — it stays typed
-    if (!piecesMeaningful(answer, tokenize)) return undefined;
+    // addenda 2/3: one word the pack does not split would only give letter fragments — it stays typed; ADR-0088 on the
+    // on-ramp it is offered whole among whole-word distractors (never letter fragments)
+    if (!piecesMeaningful(answer, tokenize) && !pc.onRamp) return undefined;
     const self = pc.rows.find((r) => r.id === task.unitId);
     const others = pc.rows.filter((r) => r.id !== task.unitId);
     // meaning answers: only units of the same kind — a grammar unit's gloss describes the point ("accent marks by
@@ -702,7 +747,7 @@ export class SeedRunner {
     const ownRegisterSuccesses = tc.events.filter((e) => e.unitId === u.id && e.facet === facet && e.correct && !e.voidsEventId && !voided.has(e.id) && (e.register ?? byCtx.get(e.contextId ?? '')?.register) === (u.register ?? 'neutral')).length;
     const variantActive = tc.cards.some((c) => c.unitId === u.id && c.facet === 'V' && c.status === 'active');
     const requireUnseen = preferUnseen || needsUnseenContext(tc.events, u.id, facet);
-    const rot = { unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(avoidIds?.length ? { avoidIds } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}) };
+    const rot = { unit: { id: u.id, ...(u.register ? { register: u.register } : {}) }, facet, slang: tc.slang, contexts, seen, ownRegisterSuccesses, variantActive, rng: tc.rng, requireUnseen, ...(avoid ? { avoidId: avoid } : {}), ...(avoidIds?.length ? { avoidIds } : {}), ...(tc.simpler?.has(`${u.id}|${facet}`) ? { preferSimple: true } : {}), ...(tc.maxTokens !== undefined && tc.tokens ? { maxTokens: tc.maxTokens, tokens: tc.tokens } : {}) };
     // §17: an audit uses a held-out context when the unit has one, else one not shown recently
     const picked = audit ? pickAuditContext({ ...rot, now: this.clock.now().getTime() }) : { context: rotateContext({ ...rot, purpose: 'practice' }), heldOut: false };
     const ctx = picked?.context;

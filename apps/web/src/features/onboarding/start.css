@@ -117,3 +117,5 @@
   :root:not([data-motion='reduced']) .onb-dest, :root:not([data-motion='reduced']) .onb-level { transition: transform var(--d-fast, 140ms), box-shadow var(--d-fast, 140ms); }
 }
 @keyframes onb-arrive { from { transform: translateX(-300px); } to { transform: none; } }
+/* ADR-0088: the script course offered before the first lesson ("New to it" with a pack that has its own script) */
+.onb-a .footer-cta > .onb-script-first { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; }

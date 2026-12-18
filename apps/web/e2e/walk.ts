@@ -1,6 +1,6 @@
 // Shared lesson walkers for the task-card and help-ladder specs (moved out of task-cards.spec.ts unchanged).
 import type { Page } from '@playwright/test';
-import { answerListen, correctAnswer } from './helpers';
+import { answerListen, correctAnswer, echoInput } from './helpers';
 
 /** UI words of the current app language that these walks press. */
 export const WORDS = {
@@ -71,7 +71,7 @@ export async function walkUntil(page: Page, lang: string, ui: keyof typeof WORDS
     }
     const echo = page.getByTestId('floor-echo');
     if ((await echo.isVisible()) && (await echo.getByRole('button', { name: w.check, exact: true }).isVisible())) {
-      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await echo.getByRole('button', { name: w.check, exact: true }).click();
       continue;
     }

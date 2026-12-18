@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 19;
+export const ENGINE_PARAMS_VERSION = 20;
 
 export const DAY_START_HOUR = 4;
 
@@ -469,3 +469,11 @@ export const WEEKLY_GOAL_DAYS = { min: 2, max: 7, default: 4 } as const;
  * share of the lesson bar already filled at the start (endowed progress, Kivetz et al. 2006; visual only — the "7 / 20"
  * text and the bar's aria values stay the honest counts). */
 export const REWARDS = { comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8, barEndowed: 0.08 } as const;
+
+/** ADR-0088 beginner on-ramp (ENGINE_PARAMS_VERSION 20, ALGORITHMS §6.3b): a learner with seed 0 ("New to it", "Not
+ * sure" before a placement) gets new units easiest first and never above the top of the pack's first level band (its
+ * second level's d0, else `maxDifficulty`) until `units` units were met; units with a practice sentence of ≤ `maxTokens`
+ * tokens come first and the sentences shown are cut to that length when the unit has one (`charsPerToken` letters per
+ * token for unspaced text without a pack segmenter). `scanUnits` = how many eligible units per plan get their sentence
+ * lengths looked up. Word pieces are offered on every recall then, a one-word answer as whole-word pieces. */
+export const ONRAMP = { units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToken: 2, scanUnits: 60 } as const;

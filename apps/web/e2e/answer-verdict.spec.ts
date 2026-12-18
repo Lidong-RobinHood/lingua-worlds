@@ -4,7 +4,7 @@
 // wide and a narrow phone width, with axe on every state.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { answerListen, correctAnswer, ensureTyping, onboard, startSession, typeAnswer } from './helpers';
+import { answerListen, correctAnswer, ensureTyping, onboard, startSession, typeAnswer, echoInput } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -44,7 +44,7 @@ for (const width of [839, 500]) {
           continue;
         }
         if (await page.getByTestId('floor-echo').isVisible()) {
-          await page.getByTestId('floor-echo').locator('input').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
+          await (await echoInput(page)).fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
           await page.getByRole('button', { name: 'Check', exact: true }).click();
           continue;
         }

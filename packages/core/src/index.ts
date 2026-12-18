@@ -53,6 +53,7 @@ export * from './script/ScriptCourse';
 export * from './journey/JourneyService';
 export * from './engine/answerCheck';
 export * from './session/SeedSession';
+export * from './session/OnRamp';
 export * from './session/Accepted';
 export * from './session/Pieces';
 export * from './session/SayIt';

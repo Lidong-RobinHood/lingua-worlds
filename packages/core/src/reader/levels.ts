@@ -40,3 +40,25 @@ export function contentLevels(levels: readonly { d0: number }[], difficulties: r
 export function startsAbove(content: { from: number } | undefined, chosen: number | undefined): boolean {
   return content !== undefined && chosen !== undefined && chosen < content.from;
 }
+
+/**
+ * ADR-0088: the learner's level index for level-graded tips (media corner, theme media tip): the self-rated level, else
+ * 0 (a beginner); a reading position that already holds a higher level (the last level with d0 ≤ position) wins.
+ */
+export function learnerLevelOf(levels: readonly { label: string; d0: number }[], selfRated: string | undefined, position?: number): number {
+  const rated = levelIndex(selfRated, levels) ?? 0;
+  if (position === undefined) return rated;
+  const held = levels.reduce((k, l, i) => (l.d0 <= position ? i : k), -1);
+  return Math.max(rated, held);
+}
+
+/** ADR-0088: a tip fits when its level range starts at most one level above the learner's (unreadable labels pass). */
+export function tipFits(label: string | undefined, learner: number, levels: readonly { label: string }[]): boolean {
+  const span = levelSpan(label, levels);
+  return !span || span[0] <= learner + 1;
+}
+
+/** ADR-0088: the tips that fit (pack order kept); may be empty — then no tip is shown. */
+export function tipsWithinReach<T extends { level?: string }>(items: readonly T[], learner: number, levels: readonly { label: string }[]): T[] {
+  return items.filter((x) => tipFits(x.level, learner, levels));
+}

@@ -120,3 +120,16 @@ export function themeOfDay(themes: readonly SessionTheme[] | undefined, dayKey: 
   const n = m ? Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86_400_000) : [...dayKey].reduce((a, c) => a + c.codePointAt(0)!, 0);
   return themes[((n % themes.length) + themes.length) % themes.length];
 }
+
+/**
+ * ADR-0088 (Fable walk-through 18 Dec 2026): the theme of one lesson. The theme of the day while its scene was not shown
+ * today; otherwise the next theme in pack order (wrapping) whose scene was not shown today — the visited place's themes
+ * (`preferIds`) first. Undefined when every theme scene was shown today. Deterministic (no clock, no random source).
+ */
+export function lessonTheme(themes: readonly SessionTheme[] | undefined, dayKey: string, i: { seenScenes: readonly string[]; preferIds?: readonly string[] }): SessionTheme | undefined {
+  const day = themeOfDay(themes, dayKey);
+  if (!themes?.length || !day) return undefined;
+  const k = themes.indexOf(day);
+  const ring = themes.map((_, n) => themes[(k + n) % themes.length]!).filter((t) => !i.seenScenes.includes(t.sceneId));
+  return ring.find((t) => i.preferIds?.includes(t.id)) ?? ring[0];
+}

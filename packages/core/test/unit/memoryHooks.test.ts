@@ -1,6 +1,6 @@
 // ADR-0053 memory hooks and session themes (LANGUAGE_PACK_SPEC §3.17c; ALGORITHMS §9.7, §14).
 import { describe, expect, it } from 'vitest';
-import { MEMORY_HOOKS_SHOWN, buildScreenPlan, hookMoment, hooksFor, mnemonicSuggestions, poolFromHooks, seededRng, themeOfDay } from '../../src';
+import { MEMORY_HOOKS_SHOWN, buildScreenPlan, hookMoment, hooksFor, lessonTheme, mnemonicSuggestions, poolFromHooks, seededRng, themeOfDay } from '../../src';
 import type { FloorContent, PackHook, RecallTask, ScreenPlanInput, SessionStep, SessionTheme } from '../../src';
 
 const hook = (n: number, over: Partial<PackHook> = {}): PackHook => ({ id: `u1#h${n}`, unitId: 'u1', kind: 'mnemonic', text: { en: `hook ${n}`, de: `Haken ${n}` }, review: 'unreviewed', ...over });
@@ -65,6 +65,33 @@ describe('themeOfDay', () => {
   });
 });
 
+describe('lessonTheme (ADR-0088: no scene twice a day)', () => {
+  const themes = [theme(1, { sceneId: 's1' }), theme(2, { sceneId: 's2' }), theme(3, { sceneId: 's3' }), theme(4, { sceneId: 's4' })];
+  const day = '2026-12-04';
+  it('is the theme of the day while its scene was not shown today', () => {
+    expect(lessonTheme(themes, day, { seenScenes: [] })).toBe(themeOfDay(themes, day));
+  });
+  it('moves on to the next theme (list order, wrapping) whose scene was not shown today', () => {
+    const first = themeOfDay(themes, day)!;
+    const k = themes.indexOf(first);
+    const next = lessonTheme(themes, day, { seenScenes: [first.sceneId] })!;
+    expect(next).toBe(themes[(k + 1) % themes.length]);
+    const third = lessonTheme(themes, day, { seenScenes: [first.sceneId, next.sceneId] })!;
+    expect(new Set([first.id, next.id, third.id]).size).toBe(3);
+  });
+  it("prefers the visited place's themes among the fresh ones", () => {
+    const first = themeOfDay(themes, day)!;
+    const other = themes.find((t) => t !== first)!;
+    expect(lessonTheme(themes, day, { seenScenes: [], preferIds: [other.id] })).toBe(other);
+    // a preferred theme whose scene was shown today is skipped
+    expect(lessonTheme(themes, day, { seenScenes: [other.sceneId], preferIds: [other.id] })).toBe(first);
+  });
+  it('no theme when every theme scene was shown today (the opener then takes another scene)', () => {
+    expect(lessonTheme(themes, day, { seenScenes: ['s1', 's2', 's3', 's4'] })).toBeUndefined();
+    expect(lessonTheme([], day, { seenScenes: [] })).toBeUndefined();
+  });
+});
+
 const task = (id: string, facet: 'W' | 'R'): RecallTask => ({ unitId: id, facet, contextId: `${id}#1`, taskType: facet === 'W' ? 'seed-cloze' : 'seed-meaning', text: 'Abc def ghi.', cue: '', cueLang: 'en', situation: '', expected: ['x'], checkWith: facet === 'W' ? 'pack' : 'gloss', unreviewed: true });
 const step = (id: string, facet: 'W' | 'R'): SessionStep => ({ task: task(id, facet) });
 const floor = (): FloorContent => ({
@@ -83,6 +110,30 @@ const floor = (): FloorContent => ({
 });
 const input = (over: Partial<ScreenPlanInput>): ScreenPlanInput => ({ minutes: 5, reviews: [], newSteps: [], floor: floor(), soundOff: false, firstOfDay: false, readingPosition: 50, rng: seededRng(1), ...over });
 const SLOTS = ['voiceFirst', 'scene', 'natural', 'culture', 'output'] as const;
+
+describe('buildScreenPlan: scenes shown earlier today (ADR-0088)', () => {
+  it('the opener never repeats a scene of an earlier lesson today while another usable one exists', () => {
+    for (let seed = 1; seed <= 40; seed++)
+      for (const firstOfDay of [false, true]) {
+        const p = buildScreenPlan(input({ firstOfDay, seenToday: ['s1', 's2'], rng: seededRng(seed) }));
+        const open = p.items[0]!;
+        expect(open.kind === 'opener' && ['s3', 's4'].includes(open.scenes[0]!.id)).toBe(true);
+        for (const s of SLOTS) expect(p.floor.slots[s]).toBeDefined();
+      }
+  });
+  it('a theme scene shown today does not lead again', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const p = buildScreenPlan(input({ theme: theme(1), seenToday: ['s2'], rng: seededRng(seed) }));
+      const open = p.items[0]!;
+      expect(open.kind === 'opener' && open.scenes[0]!.id).not.toBe('s2');
+    }
+  });
+  it('all scenes shown today: the floor still opens with a scene', () => {
+    const p = buildScreenPlan(input({ seenToday: ['s1', 's2', 's3', 's4'] }));
+    expect(p.items[0]!.kind).toBe('opener');
+    for (const s of SLOTS) expect(p.floor.slots[s]).toBeDefined();
+  });
+});
 
 describe('buildScreenPlan with a session theme (§9.7)', () => {
   it('opens with the theme scene, takes the theme culture touch and reports the theme, for any seed', () => {

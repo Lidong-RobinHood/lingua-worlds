@@ -2,20 +2,22 @@
 // Exported, not mounted anywhere yet (the shell decides where it goes). Generic: everything comes from the pack.
 import './corner-kiosk.css';
 import { useEffect, useState } from 'react';
-import { helpLangs, kioskPick, pickText, type KioskPick } from '@lw/core';
+import { helpLangs, kioskPick, learnerLevelOf, pickText, tipsWithinReach, type KioskPick } from '@lw/core';
 import { useI18n } from '../../../state/i18n';
 import { useProfile } from '../../../state/profile';
 import { useNav } from '../../../state/router';
 import { useServices } from '../../../state/services';
-import { cornerPath, learnerLevelIndex, loadCorner } from './cornerData';
+import { placeLevelOf } from '../../journey/usePlaceLevel';
+import { cornerPath, loadCorner } from './cornerData';
 
 export interface CornerKioskProps {
   /** The pack language (manifest `lang`) whose corner to show. */
   lang: string;
   /** Local day key `YYYY-MM-DD` to pick for; default: today from the app Clock (the same tip all day). */
   dayKey?: string;
-  /** Index of the learner's level in the pack's levels; default: from their self-rated level, if it is a pack level.
-   * Items more than one level away are skipped (unless that leaves nothing). */
+  /** Index of the learner's level in the pack's levels; default (ADR-0088): their self-rated level, else 0 (a beginner),
+   * or the level their reading position already holds when higher. Items more than one level away are skipped (unless
+   * that leaves nothing), and items starting more than one level above are never shown (then there is no tip). */
   learnerLevel?: number;
   /** Extra class on the card, for the host's layout. */
   className?: string;
@@ -36,19 +38,24 @@ export function CornerKiosk({ lang, dayKey, learnerLevel, className }: CornerKio
   const [pick, setPick] = useState<KioskPick | undefined>();
   const day = dayKey ?? s.clock.localDayKey(s.clock.now());
   const levels = entry?.pack.manifest.levels ?? [];
-  const level = learnerLevel ?? learnerLevelIndex(levels, langs.find((l) => l.lang === lang)?.selfRatedLevel);
+  const selfRated = langs.find((l) => l.lang === lang)?.selfRatedLevel;
 
   useEffect(() => {
     let live = true;
     setPick(undefined);
-    void loadCorner(entry)?.then(
-      (c) => live && setPick(kioskPick(c, day, { levels, ...(level !== undefined ? { learnerLevel: level } : {}) })),
+    const pos = learnerLevel === undefined && profile ? placeLevelOf(s, profile.id, lang).catch(() => undefined) : Promise.resolve(undefined);
+    void Promise.all([loadCorner(entry), pos]).then(
+      ([c, position]) => {
+        if (!live || !c) return;
+        const level = learnerLevel ?? learnerLevelOf(levels, selfRated, position);
+        setPick(kioskPick({ ...c, articles: tipsWithinReach(c.articles, level, levels), media: tipsWithinReach(c.media, level, levels) }, day, { levels, learnerLevel: level }));
+      },
       () => undefined,
     );
     return () => {
       live = false;
     };
-  }, [entry, day, level]); // levels follow entry
+  }, [entry, day, learnerLevel, selfRated, profile?.id]); // levels follow entry
 
   if (!entry || !pick) return null;
   const tl = entry.pack.manifest.bcp47;

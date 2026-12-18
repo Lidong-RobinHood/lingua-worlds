@@ -3,7 +3,7 @@
 // with the theme of the day; the media corner names a work without a link; no request leaves the origin; axe clean.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, onboard, startSession, trackForeignRequests, typeAnswer, answerListen } from './helpers';
+import { correctAnswer, onboard, startSession, trackForeignRequests, typeAnswer, answerListen, echoInput } from './helpers';
 
 const LANG = 'es';
 
@@ -109,7 +109,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
       if (await echo.locator('label[data-themed]').count()) themedEcho++;
-      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByRole('button', { name: 'Continue' }).click();
       continue;

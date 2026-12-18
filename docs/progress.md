@@ -703,3 +703,22 @@ the exam, AI-written labels and licence credits stay visible; screen readers sti
 screens in Spanish and Japanese: 666 → 450 visible explanatory sentences (most of the rest is learning content).
 **How to try it.** Open Trip, Practice → Mistakes or Settings and tap ⓘ beside a title or setting; on a fresh profile
 the Journal asks "How many days a week feel right?" — tap a number.
+
+## 2026-12-18 — Beginner-friendly fixes after Fable's walk-through
+
+**Easy first lessons, always an easy way to answer, no scene twice a day, tips at your level (ADR-0088,
+ALGORITHMS §6.3b, `ENGINE_PARAMS_VERSION` 20).** Someone who taps "New to it" now gets a gentle on-ramp for their
+first 30 words and grammar points: new items come easiest first and never above the first level (A1 / N5 band), items
+with a short example sentence (8 words or fewer) come first, and every sentence shown is cut to that length when the
+item has one. Before, a Japanese beginner met お手数をおかけします and 品質管理 in lesson 2, and Spanish started with a
+15-word spelling sentence; now Spanish starts with forma, tanto, ahí, casi, Japanese with は…です, は, の and the two
+adjective patterns, French with word order, et/ou/mais and numbers. On every answer card a beginner can now choose from word
+pieces (even a one-word answer like です, picked among near look-alikes; still the easier step that never counts as
+mastered) and every card has "I don't know" (it counts as a miss, honestly). "Copy the line" can be built from the
+line's own word pieces (it starts that way for beginners). A Japanese beginner sees "Start with the script: ひらがな ·
+カタカナ" on the booking ticket, before the first lesson. Later lessons of the same day open with a different scene (the
+visited place's scenes first) and the listen-and-answer question is asked only the first time a scene is met that
+day. Film and video tips (the Journal kiosk and the tip under a culture card) are shown only up to one level above
+yours, so a beginner no longer sees "La casa de papel · B1". **How to try it.** Start a new profile, pick Spanish or
+Japanese, tap "New to it", then Board: the cards start with pieces and have "I don't know"; do three lessons in a row
+and the opening scene changes each time.

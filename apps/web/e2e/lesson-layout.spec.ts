@@ -1,7 +1,7 @@
 // Learner check S5 (UI_SPEC §3.3): the main button of a lesson screen is always on screen — Next after a miss with a
 // memory hook, Check under word pieces, and both question and Check with a short viewport (keyboard open). ES pack.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { correctAnswer, ensureTyping, onboard, pickMinutes, pickPlace, startSession, answerListen } from './helpers';
+import { correctAnswer, ensureTyping, onboard, pickMinutes, pickPlace, startSession, answerListen, echoInput } from './helpers';
 
 const LANG = 'es';
 
@@ -40,7 +40,7 @@ async function toRecall(page: Page): Promise<void> {
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await onScreen(page, page.getByRole('button', { name: 'Check', exact: true }), 'echo Check');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       continue;

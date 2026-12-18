@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { REWARDS, comboAfter, comboOverride, emptyCombo, emptyLongTerm, longTermCount, longTermNote, pickPraise, rewardSoundAllowed, hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor, cantListen, cantSpeak, floorAfterSwitch, needsSound, needsSpeaking, quietClips, quietSfx, quietSwitchOffered } from '@lw/core';
+import { REWARDS, comboAfter, comboOverride, emptyCombo, emptyLongTerm, longTermCount, longTermNote, pickPraise, rewardSoundAllowed, hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor, cantListen, cantSpeak, floorAfterSwitch, needsSound, needsSpeaking, quietClips, quietSfx, quietSwitchOffered, tipFits, learnerLevelOf } from '@lw/core';
 import type { Rng, CheckResult, PackTaskCues, PackVarietyNotes, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
@@ -98,6 +98,8 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   const deepMeta = useRef<{ blocks: BlockSummary[]; breakAtSec?: number } | undefined>(undefined);
   const explanation = useRef<string[]>([]);
   /** §9.7 theme of the day as this plan uses it (opener note, media corner under the culture touch). */
+  /** ADR-0088: the learner is on the beginner on-ramp (the echo starts with pieces) */
+  const onRamp = useRef(false);
   const themeRef = useRef<{ theme: SessionTheme; scene: boolean; culture: boolean; tip?: MediaTip } | undefined>(undefined);
   const [breakPrompt, setBreakPrompt] = useState<'pending' | 'shown' | 'dismissed'>('pending');
   const [floorReport, setFloorReport] = useState<FloorReport | undefined>();
@@ -200,10 +202,13 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
       const { plan: p, list, themed } = await planSession({ s, entry, profile, langs, lang, minutes, context: query.context ?? 'home', soundOff, withPieces: true, ...(query.first === '1' ? { tapsOnly: true } : {}), ...(query.place && query.first !== '1' ? { place: query.place } : {}), ...(left ? { resumed: { sceneIds: left.scenes ?? [] } } : {}), ...(query.level ? { focus: { level: query.level, ...(query.part === 'words' || query.part === 'grammar' ? { part: query.part } : {}) } } : {}) });
       if (!live) return;
       setExplicit(p.explicitConfidence);
+      onRamp.current = !!p.onRamp;
       setFloorReport(p.deep?.floor ?? p.screen?.floor);
       const used = p.deep?.theme ?? p.screen?.theme;
       const th = used ? themed?.themes.find((y) => y.id === used.id) : undefined;
-      const tip = th?.mediaId ? themed?.media.find((m) => m.id === th.mediaId) : undefined;
+      const tip0 = th?.mediaId ? themed?.media.find((m) => m.id === th.mediaId) : undefined;
+      // ADR-0088: a media tip only at most one level above the learner (a beginner sees no B1 film tip)
+      const tip = tip0 && tipFits(tip0.level, learnerLevelOf(entry.pack.manifest.levels, pl.selfRatedLevel, p.readingPosition), entry.pack.manifest.levels) ? tip0 : undefined;
       themeRef.current = th && used ? { theme: th, scene: used.scene, culture: used.culture, ...(tip ? { tip } : {}) } : undefined;
       explanation.current = p.explanation ?? [];
       if (p.deep)
@@ -212,6 +217,8 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
           ...(p.deep.breakPromptAtSec !== undefined ? { breakAtSec: p.deep.breakPromptAtSec } : {}),
         };
       seenScenes.current = [...(left?.scenes ?? []), ...list.flatMap((x) => (x.kind === 'opener' ? x.scenes.map((sc) => sc.id) : []))];
+      // ADR-0088: later lessons today open with another scene (and ask its question only about a scene new today)
+      void s.runner.noteOpeners({ profileId: profile.id, lang, sceneIds: list.flatMap((x) => (x.kind === 'opener' ? x.scenes.map((sc) => sc.id) : [])) });
       setItems(list);
       setI(0);
       void enter(list, 0);
@@ -668,7 +675,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
             onDone={next}
           />
         ) : (
-          <FloorCard key={`${i}:${quiet.listen ? 'q' : ''}`} tool={listenTool} now={() => s.clock.now().getTime()} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={helpLangs(profile)} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} />
+          <FloorCard key={`${i}:${quiet.listen ? 'q' : ''}`} tool={listenTool} now={() => s.clock.now().getTime()} item={item as PlanItem} pack={pack} entry={entry} clips={s.clips} support={helpLangs(profile)} mode={pl.accentStrictness} onDone={next} onSeen={(contentId) => void s.fun.markSeen({ profileId: profile.id, lang, contentId })} extra={floorExtra(item as PlanItem)} sayIt={sayCard} onEcho={(text, response, correct, exact) => attempts.current.push({ text, response, correct, exact, format: 'echo' })} piecesFirst={onRamp.current} />
         )}
         <p className="muted small unreviewed-note">{t('common.unreviewed')}</p>
       </LessonShell>
@@ -783,7 +790,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
     return (
       <LessonShell {...shell}>
         {breakNote}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} cue={cueOf(step.task.unitId, step.task.checkWith === 'pack' ? step.task.expected[0] : undefined)} onHint={hint} testId="recall" {...(step.reask ? { onDontKnow: () => void submit('', 'unsure') } : {})} />
+        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} cue={cueOf(step.task.unitId, step.task.checkWith === 'pack' ? step.task.expected[0] : undefined)} onHint={hint} testId="recall" onDontKnow={() => void submit('', 'unsure')} />
         {footer}
       </LessonShell>
     );

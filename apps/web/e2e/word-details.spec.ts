@@ -3,7 +3,7 @@
 // without breaking honest mastery (the target stays closed; a lookup before the answer counts as a hint).
 // SHOTS=1 also saves docs/screenshots/{ja,fr,es}-word-sheet.png.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer, answerListen, moreAboutWord } from './helpers';
+import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer, answerListen, moreAboutWord, echoInput } from './helpers';
 import { axe } from './aiHelpers';
 
 const shot = async (page: Page, name: string) => {
@@ -125,7 +125,7 @@ test('es lesson: no word can be looked up while an answer is pending; after the 
     const notice = page.getByTestId('notice');
     if ((await notice.isVisible()) && !(await notice.getByRole('button', { name: 'Continue' }).isVisible()) && (await notice.locator('button.seg').count()) > 0) await notice.locator('button.seg').first().click();
     if (await page.getByTestId('floor-echo').isVisible()) {
-      await page.getByLabel('Type this line').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
     }
     for (const name of ['Got it', 'Continue', 'Next']) {

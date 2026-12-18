@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M2a: the §9 immersion floor in the app (voice-first opener with bundled clips) + axe.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, startSession, switchLang, tab, typeAnswer, answerListen } from './helpers';
+import { correctAnswer, dump, onboard, startSession, switchLang, tab, typeAnswer, answerListen, echoInput } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -65,7 +65,7 @@ test('E5 + §26.4: sure-but-wrong is re-asked; a second miss offers a hook; own 
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await page.getByTestId('floor-echo').locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       if (rescued) between++;
       continue;

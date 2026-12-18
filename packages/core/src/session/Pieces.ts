@@ -7,6 +7,7 @@ export { PIECES_MAX_NEEDED };
 import type { Mode, PickerContext } from '../model/enums';
 import type { CheckMode, CheckResult, LanguagePack, PreToken, WordSegment } from '../ports/pack';
 import type { Rng } from '../ports/platform';
+import { seededRng } from '../util/rng';
 import { isScreenContext } from '../engine/AuditService';
 import { tapSegments } from './FirstEncounter';
 
@@ -265,4 +266,21 @@ export function piecesTokenizer(pack: Pick<LanguagePack, 'text'> & { tokens?: La
     tokenizers.set(pack, t);
   }
   return t;
+}
+
+/**
+ * ADR-0088: the echo line ("copy the line", the floor's output fallback) built from its own pieces — no distractors,
+ * the line's words (pack segmenter for unspaced text) merged into at most PIECES_MAX_NEEDED runs, shuffled with a seed
+ * taken from the line (deterministic). Undefined when the line is one piece. Still a verified output, never evidence.
+ */
+export function echoPieces(text: string, tokenize?: (text: string) => WordSegment[]): PiecesSet | undefined {
+  const { pieces, join } = splitAnswer(text, tokenize);
+  if (pieces.length < 2) return undefined;
+  const runs = Math.ceil(pieces.length / PIECES_MAX_NEEDED);
+  const answer: string[] = [];
+  for (let k = 0; k < pieces.length; k += runs) answer.push(pieces.slice(k, k + runs).join(join));
+  const seed = [...text].reduce((a, c) => (a * 31 + c.codePointAt(0)!) >>> 0, 7);
+  let options = shuffle(answer, seededRng(seed));
+  if (answer.every((p, k) => options[k] === p)) options = [...options.slice(1), options[0]!];
+  return { options, answer, join };
 }

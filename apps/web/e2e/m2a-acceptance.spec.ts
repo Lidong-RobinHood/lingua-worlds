@@ -1,7 +1,7 @@
 // TEST_PLAN §7 E-scenarios of the M2a acceptance list (ROADMAP M2a): E3, E4, E11, E16, E17, E20 (E2, E5, E19 elsewhere).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, correctAnswer, dump, ensureTyping, onboard, pickMinutes, pickPlace, runSession, startSession, switchLang, tab, typeAnswer, passOpener, answerListen } from './helpers';
+import { closeStamp, correctAnswer, dump, ensureTyping, onboard, pickMinutes, pickPlace, runSession, startSession, switchLang, tab, typeAnswer, passOpener, answerListen, echoInput } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -96,7 +96,7 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Rig
       continue;
     }
     if (await page.getByTestId('floor-echo').isVisible()) {
-      await page.getByTestId('floor-echo').locator('input').fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await page.getByTestId('floor-echo').getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
       continue;
     }
