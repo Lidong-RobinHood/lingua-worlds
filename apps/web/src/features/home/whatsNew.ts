@@ -18,3 +18,12 @@ export function releaseToShow(seen: string | undefined, usedBefore: boolean, rel
   if (seen === undefined && !usedBefore) return undefined;
   return latest;
 }
+
+/** The setting that holds the last release the learner has seen. */
+export const WHATS_NEW_SEEN = 'whatsNewSeen';
+
+/** ADR-0089 (Fable item 5): the mark a new profile starts with — the newest release, so its first Journal (often after
+ *  the first lesson) never shows a changelog of things it never knew. */
+export function seenAtCreation(releases: readonly Release[] = RELEASES): string | undefined {
+  return releases[0]?.id;
+}

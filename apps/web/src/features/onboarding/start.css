@@ -71,15 +71,12 @@
 .onb-dest-ui { font-size: var(--t-sm); color: var(--c-text-muted); display: flex; flex-wrap: wrap; gap: var(--s-1); align-items: center; }
 .onb-dest-city { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-sm); font-weight: 700; color: var(--c-text); }
 .onb-dest-city .icon { color: var(--pk); }
+/* ADR-0089: the reader's name of the city, small (京都 · Kyoto) */
+.onb-dest-gloss { font-weight: 500; color: var(--c-text-muted); }
+.onb-dest-gloss::before { content: '· '; }
+.onb-ticket-gloss { display: block; font: 500 var(--t-xs)/1.2 var(--font-ui); color: var(--c-text-muted); }
 .onb-dest-train { flex: none; width: 64px; height: 26px; }
 .onb-dest > .icon:last-child { flex: none; color: var(--c-text-muted); margin-right: var(--s-2); }
-.onb-try { display: flex; align-items: center; justify-content: center; gap: var(--s-1); margin-top: var(--s-2); }
-.onb-switch { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-2); border: 0; background: none; color: var(--c-text-muted); font: inherit; font-weight: 700; cursor: pointer; border-radius: var(--r-md); }
-.onb-switch-knob { position: relative; width: 36px; height: 20px; border-radius: 10px; background: var(--c-line); flex: none; }
-.onb-switch-knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--c-surface); transition: transform var(--d-fast, 140ms); }
-.onb-switch.on { color: var(--c-text); }
-.onb-switch.on .onb-switch-knob { background: var(--c-primary); }
-.onb-switch.on .onb-switch-knob::after { transform: translateX(16px); }
 
 /* ---------- tap 2: how much you know ---------- */
 .onb-levels { display: grid; gap: var(--s-3); }
