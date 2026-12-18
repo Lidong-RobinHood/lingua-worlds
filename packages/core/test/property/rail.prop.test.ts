@@ -3,7 +3,7 @@
 // (before and after a visit) and the next stop; the stamp moment's hop never goes backwards.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { makeStamp, openPlaceIds, railHop, railSpan, railView } from '../../src';
+import { RAIL_GATE_CAP, makeStamp, openPlaceIds, railGate, railHop, railSpan, railView } from '../../src';
 import type { PackJourneyPlot, PlotChapter, StampRow } from '../../src';
 
 const t = (text: string) => ({ text, gloss: { xx: text } });
@@ -57,6 +57,70 @@ describe('rail (property)', () => {
           const w = railSpan(after.stops.length, [shown.from, shown.at, ...(after.next !== undefined ? [after.next] : [])], size);
           expect(w.lo <= Math.floor(shown.from) && w.hi >= Math.ceil(shown.at - 1e-9)).toBe(true);
         });
+      }),
+    );
+  });
+
+  // ADR-0091: progress toward a stop that opens at a level — the words learned on the way (append-only evidence, so the
+  // count only grows) move the token forward, never back, never onto the stop before it opens, and onto it when it does
+  it('toward a gated stop: monotone in learned words, never backwards, short of the stop until it opens, at it once open', () => {
+    fc.assert(
+      fc.property(fc.array(fc.constantFrom('a', 'b', 'c', 'd', 'e'), { maxLength: 30 }), fc.array(fc.integer({ min: 0, max: 5 }), { minLength: 30, maxLength: 30 }), fc.integer({ min: 1, max: 60 }), fc.integer({ min: 0, max: 100 }), (visits, gains, total, level) => {
+        const st: StampRow[] = [];
+        let learned = 0;
+        let prev = 0;
+        const check = (day: string) => {
+          const gate = railGate(journey, plot, st, day, level);
+          const toward = gate ? { placeId: gate.placeId, learned: Math.min(learned, total), total } : undefined;
+          const r = railView(journey, plot, st, day, level, toward);
+          expect(r.at).toBeGreaterThanOrEqual(prev - 1e-9);
+          if (gate && toward) {
+            const g = r.stops.findIndex((x) => x.id === gate.placeId);
+            const open = openPlaceIds(places, level, st).has(gate.placeId);
+            if (!open) {
+              // never on the stop before it opens (a later place visited first can hold the train further on)
+              expect(r.at).not.toBe(g);
+              if (r.at < g) expect(r.at).toBeLessThanOrEqual(g - 1 + RAIL_GATE_CAP + 1e-9);
+              // one more word learned never moves it back
+              const more = railView(journey, plot, st, day, level, { ...toward, learned: Math.min(total, toward.learned + 1) });
+              expect(more.at).toBeGreaterThanOrEqual(r.at - 1e-9);
+              expect(r.toward).toMatchObject({ placeId: gate.placeId, learned: toward.learned, total });
+            }
+            // the level that opens it (and nothing else on the way): opening never moves the train back while it is
+            // short of the stop (a train already past it — a later place visited first — follows the older rule that a
+            // newly open place behind it becomes the next stop; the stamp moment's railHop never shows that backwards)
+            const up = Math.max(level, gate.to);
+            const others = places.filter((x) => x.id !== gate.placeId && !openPlaceIds(places, level, st).has(x.id));
+            if (r.at <= g && others.every((x) => !openPlaceIds(places, up, st).has(x.id))) expect(railView(journey, plot, st, day, up, toward).at).toBeGreaterThanOrEqual(r.at - 1e-9);
+          }
+          prev = r.at;
+        };
+        visits.forEach((id, i) => {
+          // as in the app: a visit goes to an open place (the Trip offers no closed stop)
+          if (!openPlaceIds(places, level, st).has(id)) return;
+          st.push(makeStamp({ profileId: 'p', placeId: id, sessionId: `s${i}`, ts: i, dayKey: `k${i}` }));
+          check(`k${i}`);
+          learned += gains[i]!;
+          check(`k${i}`);
+        });
+      }),
+    );
+  });
+
+  it('reaches the gated stop exactly when it opens: below its level short of it, at its level on it (after a visit meanwhile)', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 1, max: 6 }), fc.integer({ min: 0, max: 40 }), fc.integer({ min: 1, max: 40 }), (extra, learnedRaw, total) => {
+        // chapter a closes (2 visits), then `extra` visits at a while b (opens at 20) waits
+        const st: StampRow[] = [];
+        for (let i = 0; i < 2 + extra; i++) st.push(makeStamp({ profileId: 'p', placeId: 'a', sessionId: `s${i}`, ts: i, dayKey: `k${i}` }));
+        const day = `k${st.length}`;
+        const toward = { placeId: 'b', learned: Math.min(learnedRaw, total), total };
+        const below = railView(journey, plot, st, day, 19, toward);
+        const at = railView(journey, plot, st, day, 20, toward);
+        const g = at.stops.findIndex((x) => x.id === 'b');
+        expect(below.at).toBeLessThan(g);
+        expect(at.at).toBe(g);
+        expect(at.nextPlaceId).toBe('b');
       }),
     );
   });

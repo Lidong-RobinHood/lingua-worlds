@@ -12,7 +12,7 @@ import { CountUp } from '../../ui/components/CountUp';
 import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 import { Icon } from '../../ui/components/Icon';
 
-export function FinishFacts({ sessionId, minutes, recalled, fresh, rewards, rail }: { sessionId: string; /** this lesson's minutes, as stored (tenths) */ minutes: number; recalled: number; fresh: number; rewards?: SessionRewards; /** ADR-0089: the stamp moment's rail, right under the numbers (above the badges) so the drive is on the first screen */ rail?: ReactNode }) {
+export function FinishFacts({ sessionId, minutes, recalled, fresh, newWord, rewards, rail }: { sessionId: string; /** this lesson's minutes, as stored (tenths) */ minutes: number; recalled: number; fresh: number; /** ADR-0091 (Fable item 12): the one new word, shown with its number ("1 new word — forma") */ newWord?: { text: string; lang: string }; rewards?: SessionRewards; /** ADR-0089: the stamp moment's rail, right under the numbers (above the badges) so the drive is on the first screen */ rail?: ReactNode }) {
   const { t } = useI18n();
   const { profile } = useProfile();
   const goal = useDailyGoal({ id: sessionId, minutes });
@@ -20,20 +20,36 @@ export function FinishFacts({ sessionId, minutes, recalled, fresh, rewards, rail
   const pb = usePersonalBest(rewards ? profile?.id : undefined, sessionId, best);
   return (
     <>
-      <ul className="j-facts j-big" aria-hidden="true">
-        <li>
-          <CountUp value={recalled} />
-          {t('finish.reviews')}
-        </li>
-        <li>
-          <CountUp value={fresh} />
-          {t('finish.new')}
-        </li>
-        <li data-testid="tile-combo">
-          <CountUp value={best} />
-          {t('finish.bestCombo')}
-        </li>
-      </ul>
+      {/* ADR-0091 (Fable item 12): only numbers that say something — a zero (or a "row" of one) is left out, so the first
+          lesson reads as a win: "1 new word — forma" */}
+      {(recalled > 0 || fresh > 0 || best > 1) && (
+        <ul className="j-facts j-big" aria-hidden="true" data-count={[recalled > 0, fresh > 0, best > 1].filter(Boolean).length}>
+          {recalled > 0 && (
+            <li data-testid="tile-recalled">
+              <CountUp value={recalled} />
+              {t('finish.reviews')}
+            </li>
+          )}
+          {fresh > 0 && (
+            <li data-testid="tile-new">
+              <CountUp value={fresh} />
+              {newWord ? (
+                <span className="j-new-word">
+                  {t('finish.newWord')}<span aria-hidden="true"> — </span><b lang={newWord.lang}>{newWord.text}</b>
+                </span>
+              ) : (
+                t('finish.new')
+              )}
+            </li>
+          )}
+          {best > 1 && (
+            <li data-testid="tile-combo">
+              <CountUp value={best} />
+              {t('finish.bestCombo')}
+            </li>
+          )}
+        </ul>
+      )}
       <p className="sr-only" aria-live="polite">
         {t('session.endSummary', { r: recalled, n: fresh })}
       </p>

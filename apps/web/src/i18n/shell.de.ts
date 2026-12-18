@@ -137,4 +137,5 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'finish.bestComboInfo': 'Meiste richtige Antworten am Stück: {n}',
   'finish.personalBest': 'Neue Bestmarke: {n} am Stück!',
   'home.audioOnly': 'Nur hören',
+  'finish.newWord': 'neues Wort',
 };

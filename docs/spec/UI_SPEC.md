@@ -126,6 +126,22 @@ lesson exactly as Board does. **Surprise chest:** earned once a day when the rin
 goal is reached; tap to open (lid, sparkles, `chest` sound) → a sheet with one find (a place postcard or a metaphor
 tile, deterministic from the injected Rng, unowned first) and "Keep it". Cosmetic only; never expires; nothing "missed".
 
+**Addendum (ADR-0091, owner 18 Dec 2026), next city progress and a compact Journal.** When the story's next city opens
+at a level not reached yet, the ticket shows a line under "Stop n of N · Visit n": the city (target-language name with
+its reading) · "12 of 292 words & patterns" and a small bar of the same share; the chapter card says "On the way to
+<city>: 12 of 292 words & patterns." The count is the course units of that city's level band (from the level the stop
+before it opens at up to its own) that are learned (Library state not "new"); the train stands at that share of the way
+on the rail (never on the city before it opens) and drives a little after every lesson on the stamp moment; once the city
+opens it has arrived. No "locked", no "keep practising". The ticket's line is plain "Stop 1 of 6 · Visit 4" (the place's
+own name is on the place screen); the city name is sized to the ticket's width and never breaks inside a word, the ring
+shrinks first (52 px on a ticket ≤ 380 px wide), and its reading sits small under it. On screens ≤ 760 px high the ticket
+is tighter, the chips stay on one row and the rail is shorter, so Board is fully above the tab bar at 320 × 640 and
+360 × 740 without scrolling. Rail stop names in another script carry the reading ("京都 Kyoto"). Journal pages of the
+same place on one day are one stamp "×3" (each line inside). The script course on a JA Journal is a secondary button
+(Board is the only gold one). Stamp moment: zero tiles (and a "row" of one) are left out; one new word reads "1 new word —
+forma"; the first screen fills the space above the dock, so "Take a short walk" starts under the dock and is never half
+cut. Chest: a tile's meaning shows small under its sentence; a full daily ring shows a check mark.
+
 ### 3.2-old Today (ADR-0048) — removed at the flip (historical)
 The Today screen below was the home until 7 Dec 2026. It is no longer in the app; its remembered settings (time, place, sound, daily goal), "More for you" and the plateau notice live on the Journal (§3.2). Kept for reference only.
 
@@ -296,6 +312,10 @@ A tab screen: the title ("Your trip") and one line naming the pack's rail line (
 3. **Continue**: one main button, a **normal mixed session** (ALGORITHMS §8.1 rule 6) at today's place.
 4. **Station bookshop**: one row into the Library of the current language (the Journal keeps the kiosk, §3.2 item 5a).
 5. **Units** (ADR-0089; was "Along the line"; each group is named by its first units, "Part n" when unnamed): the course in order — up to 8 units a step, five steps a chapter ("3 / 5 mastered"); chapters fold, the one with the next step is open. Step states are honest and come from the mastery fold (ALGORITHMS §8): new, learning, mastered, needs refresh, always in words; the next step is marked "Next". A step opens a sheet with its units (state per unit), a note that practice is a mixed session, ▶ Practise, and "Test me out of this" (the jump-ahead challenge, §3.4b). Never a single-topic lesson.
+*ADR-0091 (Fable item 5):* the units are grouped by the pack's Library level bands first (A1 before A2 …), in course order
+inside a band (a group or part never straddles two bands); only the part with the next group shows ("A1 · Part 2",
+"3 / 5 mastered"), every other part is behind **All units**; groups are named by short glosses (two at most, never the
+syllabus line); the unit sheet's title is one line; the "Next" label is dropped below 380 px (the thick border marks it).
 A pack without journey data shows items 3–5 only. Trial packs have no trip (ADR-0029). No counts of what is "due", no red, no streaks.
 Design A (ADR-0083): the Trip keeps this map and list; its "Today's trip" and the Journal's next stop and rail follow the same rule (the story chapter's place, else today's place).
 

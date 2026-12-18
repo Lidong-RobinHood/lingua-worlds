@@ -354,3 +354,48 @@
 /* ADR-0089 (Fable item 24): the place sheet's options start with a capital like the chip; the audio-only group has a label */
 .j-ctx .pill::first-letter { text-transform: uppercase; }
 .j-ctx-audio { display: flex; align-items: center; gap: var(--s-1); margin: var(--s-3) 0 var(--s-1); }
+
+/* ---------- ADR-0091 second beginner walk-through (owner 18 Dec 2026) ---------- */
+/* item 1: the ticket's city name never breaks inside a word — its size follows the ticket's width (container units,
+   --ems = the longest word's rough width in ems, set by the Journal); the ring gets smaller first on a narrow ticket */
+.j-ticket-a { container: ticket / inline-size; }
+.j-ticket-a .j-ticket-main { container-type: inline-size; }
+.j-ticket-a .j-mega b { display: block; font-size: clamp(1.375rem, calc(100cqi / var(--ems, 6)), 3.25rem); overflow-wrap: normal; word-break: keep-all; hyphens: manual; }
+.j-city-gloss { display: block; margin-top: 2px; font: 600 var(--t-sm)/1.3 var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--c-text-muted); }
+@container ticket (max-width: 380px) {
+  .j-ticket-ring { padding: var(--s-2) var(--s-2) var(--s-1) 0; }
+  .j-ticket-ring .goal-ring { width: 52px; height: 52px; }
+}
+/* item 20: "Stop 1 of 6 · Visit 4" in plain words (not the uppercase label style) */
+.j-where { gap: 0 var(--s-1); color: var(--c-text-muted); }
+.j-where .j-visit { display: inline; }
+/* item 4: on the way to a city that opens at a level — "Tarragona · 12 of 30 words" and a small bar */
+.j-toward { display: grid; gap: 4px; }
+.j-toward-line { margin: 0; font-size: var(--t-sm); line-height: 1.3; }
+.j-toward-bar { display: block; height: 6px; border-radius: 3px; background: var(--c-line); overflow: hidden; }
+.j-toward-bar > span { display: block; height: 100%; min-width: 3px; border-radius: 3px; background: var(--c-primary); }
+/* item 20: the same stamp on one day once, "×3" */
+.j-times { font: 800 var(--t-sm)/1 var(--font-ui); color: var(--c-text); padding: 2px var(--s-2); border-radius: 999px; background: var(--c-surface-2); }
+.j-page-one + .j-page-one { border-top: 1px dashed var(--c-line); margin-top: var(--s-2); padding-top: var(--s-2); }
+/* item 12: only the numbers that say something; one number reads "1 new word — forma" */
+.j-big[data-count='1'], .j-big[data-count='2'] { display: flex; justify-content: center; gap: var(--s-6, 32px); }
+/* the word itself on its own line under "new word" (no dangling dash when the tile is narrow) */
+.j-new-word > span { display: none; }
+.j-new-word b { display: block; font: inherit; font-weight: 700; font-size: var(--t-md, 1.125rem); color: var(--c-text); overflow-wrap: anywhere; }
+/* item 15: the stamp moment's first screen fills the space above the dock, so "Take a short walk" starts under the
+   dock (whole once scrolled to), never half cut above it */
+.j-moment-top { display: grid; gap: inherit; align-content: start; min-height: calc(100dvh - var(--s-4) - 96px - env(safe-area-inset-bottom, 0px)); }
+@media (max-height: 760px) {
+  .j-moment-top { min-height: calc(100dvh - var(--s-2) - 96px - env(safe-area-inset-bottom, 0px)); }
+}
+/* item 2: on a short screen the Journal's first screen (ticket, rail, Board) fits above the tab bar without scrolling:
+   the chips stay on one row, the ticket is tighter and the rail shorter */
+@media (max-height: 760px) {
+  .j-home .j-board { gap: var(--s-1); }
+  .j-ticket-a .j-ticket-main { padding: var(--s-2) var(--s-3) var(--s-1); gap: var(--s-1); }
+  .j-ticket-a .j-ticket-stub { padding: var(--s-1) var(--s-3); }
+  .j-ticket-a .j-chips { flex-wrap: nowrap; min-width: 0; }
+  .j-ticket-a .j-chip { min-height: 40px; padding: 0 var(--s-2); }
+  .j-home .rail { height: clamp(150px, 24dvh, 220px); }
+  .j-home .j-go { min-height: 56px; }
+}

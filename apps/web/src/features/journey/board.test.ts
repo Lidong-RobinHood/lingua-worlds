@@ -1,6 +1,6 @@
 // ADR-0083: the stamp moment's main action and the hop's sound.
 import { describe, expect, it } from 'vitest';
-import { HOME_PREFS, boardHref, hopSound, placeHref, stampAction } from './board';
+import { HOME_PREFS, boardHref, hopSound, longestWordEms, pageGroups, placeHref, stampAction } from './board';
 
 describe('stampAction', () => {
   it('nothing to do in a screen lesson → the calm alternative, never a dead-end "Next stop"', () => {
@@ -36,5 +36,26 @@ describe('boardHref', () => {
   it('the place screen stays reachable by its own address (Trip, the ticket\'s city)', () => {
     expect(placeHref('xx', 'p1', { context: 'home', minutes: 5 })).toBe('/place/xx/p1?minutes=5&context=home');
     expect(placeHref('xx', 'p1', { context: 'car', minutes: 5, sound: 'off' })).toBe('/place/xx/p1?minutes=5&context=home&sound=off');
+  });
+});
+
+describe('pageGroups (ADR-0091, Fable item 20)', () => {
+  const page = (id: string, placeId: string, dayKey: string) => ({ id, placeId, dayKey });
+  it('the same stamp on the same day is one page "×n"; another place or day starts a new page; order kept', () => {
+    const g = pageGroups([page('1', 'v', 'd2'), page('2', 'v', 'd2'), page('3', 'v', 'd2'), page('4', 't', 'd2'), page('5', 'v', 'd1')]);
+    expect(g.map((x) => [x.head.id, x.pages.length])).toEqual([
+      ['1', 3],
+      ['4', 1],
+      ['5', 1],
+    ]);
+  });
+});
+
+describe('longestWordEms (ADR-0091, Fable item 1)', () => {
+  it('measures the longest word; wide characters count one em', () => {
+    expect(longestWordEms('Valencia')).toBeCloseTo(8 * 0.62);
+    expect(longestWordEms('Saint-Jean de Luz')).toBeCloseTo(5 * 0.62);
+    expect(longestWordEms('京都')).toBe(2);
+    expect(longestWordEms('')).toBe(1);
   });
 });

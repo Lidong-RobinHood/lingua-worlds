@@ -159,7 +159,19 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   await expect(card).toHaveAttribute('data-chapter', '2');
   // level + visits (ADR-0062 §5): Tarragona opens at A1 — the card names the level, or offers the trip once it is open
   await expect(card.getByRole('heading', { level: 2 })).toContainText('Chapter 2 · Tarragona');
-  if ((await card.getAttribute('data-step')) === 'level') await expect(card.getByTestId('chapter-next')).toHaveText('Next stop: Tarragona — it opens at A1. Keep practising; every visit here counts meanwhile.');
+  // ADR-0091: no "keep practising" — an honest count toward the next city on the card and a bar on the ticket
+  if ((await card.getAttribute('data-step')) === 'level') {
+    await expect(card.getByTestId('chapter-next')).toHaveText(/^On the way to Tarragona: \d+ of \d+ words & patterns\.$/);
+    const toward = page.getByTestId('ticket-toward');
+    await expect(toward).toBeVisible();
+    await expect(toward).toContainText('Tarragona');
+    const learned = Number(await toward.getAttribute('data-learned'));
+    const total = Number(await toward.getAttribute('data-total'));
+    expect(total).toBeGreaterThan(0);
+    expect(learned).toBeGreaterThanOrEqual(0);
+    expect(learned).toBeLessThan(total);
+    await expect(card).not.toContainText(/keep practising|locked/i);
+  }
   await expect(page.getByTestId('start')).toBeEnabled();
   expect(foreign).toEqual([]);
 });

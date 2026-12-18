@@ -13,8 +13,15 @@ export function GoalRing({ done, goal, label }: { done: number; goal: number; la
         <circle className="track" cx="42" cy="42" r={R} fill="none" strokeWidth="9" />
         <circle className="fill anim" cx="42" cy="42" r={R} fill="none" strokeWidth="9" strokeDasharray={C} strokeDashoffset={C * (1 - f)} style={{ ['--ring-c' as string]: String(C) }} opacity={f > 0 ? 1 : 0} />
       </svg>
+      {/* ADR-0091 (Fable item 19): a full ring shows a check mark, never a number over the goal */}
       <span className="goal-num" aria-hidden="true">
-        <span data-testid="goal-num">{done}</span>
+        {goal > 0 && done >= goal ? (
+          <svg className="goal-check" data-testid="goal-check" viewBox="0 0 24 24" width="28" height="28" focusable="false">
+            <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        ) : (
+          <span data-testid="goal-num">{done}</span>
+        )}
       </span>
     </div>
   );

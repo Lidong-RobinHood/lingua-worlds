@@ -109,7 +109,12 @@ test('ES: the train drives on along the rail after a visit, and "Board" starts t
   expect(end.off).toBe(100);
   await namesClear(page, hop);
   // big numbers, the details behind "More"
-  await expect(moment.locator('.j-facts.j-big li')).toHaveCount(3);
+  // ADR-0091 item 12: only numbers that say something — no zero tile, the "most in a row" tile only above 1
+  const tiles = moment.locator('.j-facts.j-big li');
+  await expect(tiles.first()).toBeVisible();
+  expect(await tiles.count()).toBeGreaterThanOrEqual(1);
+  expect(await tiles.count()).toBeLessThanOrEqual(3);
+  for (const n of await tiles.locator('b.lw-count').allTextContents()) expect(Number(n)).toBeGreaterThan(0);
   await expect(moment.getByTestId('stamp-more')).not.toHaveAttribute('open', '');
   await expect(moment.getByTestId('stamp-next')).toBeInViewport({ ratio: 1 });
   await expect(moment).not.toContainText(/streak|XP|points|overdue|missed/i);

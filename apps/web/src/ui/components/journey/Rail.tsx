@@ -21,6 +21,8 @@ export interface RailStopView {
   kind: RailStopKind;
   /** the stop's name in the target language */
   name: string;
+  /** ADR-0091 (Fable item 16): the reader's reading of a name in another script ("Kyoto" for 京都), shown beside it */
+  reading?: string;
 }
 
 export function Rail({ stops, at, from, visit, tlLang, label, chest, testId = 'rail' }: { stops: readonly RailStopView[]; at: number; /** where the train stood before (the stamp moment): it drives from there */ from?: number; visit?: { n: number; need: number }; tlLang: string; label: string; chest?: { label: string; onOpen(): void }; testId?: string }) {
@@ -44,7 +46,7 @@ export function Rail({ stops, at, from, visit, tlLang, label, chest, testId = 'r
   const shown = stops.slice(w.lo, w.hi + 1);
   const labels = railLabels(
     w,
-    shown.map((s) => ({ name: s.name, next: s.kind === 'next' })),
+    shown.map((s) => ({ name: s.reading ? `${s.name} ${s.reading}` : s.name, next: s.kind === 'next' })),
     railObstacles(w, { from: start, at, pips: pips.map((p) => p.x), ...(chest ? { chest: chestX } : {}), ...(next >= 0 ? { nextIndex: next } : {}) }),
   );
   // the stop the train stands on keeps a visible ring over it, so the train never hides it
@@ -87,8 +89,9 @@ export function Rail({ stops, at, from, visit, tlLang, label, chest, testId = 'r
           const pc = (u: number) => `${Math.round((u / RAIL_W) * 1000) / 10}%`;
           const pos: CSSProperties = l.anchor === 'end' ? { right: pc(RAIL_W - l.x1) } : l.anchor === 'start' ? { left: pc(l.x0) } : { left: pc((l.x0 + l.x1) / 2) };
           return (
-            <span key={s.id} className="rail-name" data-kind={s.kind} data-side={l.side} data-anchor={l.anchor} lang={tlLang} aria-hidden="true" style={{ top: `${Math.round((((l.y0 + l.y1) / 2 / w.h) * 1000)) / 10}%`, maxWidth: pc(l.max), ...pos }}>
-              {s.name}
+            <span key={s.id} className="rail-name" data-kind={s.kind} data-side={l.side} data-anchor={l.anchor} aria-hidden="true" style={{ top: `${Math.round((((l.y0 + l.y1) / 2 / w.h) * 1000)) / 10}%`, maxWidth: pc(l.max), ...pos }}>
+              <span lang={tlLang}>{s.name}</span>
+              {s.reading && <small className="rail-reading"> {s.reading}</small>}
             </span>
           );
         })}

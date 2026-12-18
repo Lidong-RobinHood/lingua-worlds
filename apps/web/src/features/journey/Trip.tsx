@@ -11,7 +11,7 @@
 import './trip.css';
 import { Suspense, lazy, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { helpLangs, introOf, nextStopOf, plotProgress, tripStops } from '@lw/core';
-import type { ChapterProgress, ContentUnitRow, JourneyText, PackPlace, StampRow, TripStop, UnitMasteryState, UpcomingStop } from '@lw/core';
+import type { ChapterProgress, ContentUnitRow, JourneyText, LibraryLevelBand, PackPlace, StampRow, TripStop, UnitMasteryState, UpcomingStop } from '@lw/core';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -29,6 +29,7 @@ import { HOME_PREFS, boardHref, placeHref, type HomePrefs } from './board';
 import { stopCity } from './plotText';
 import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
+import { courseParts, type CourseStep } from './tripUnits';
 
 // ADR-0062 §4: the last tip of the first-day tour, its own chunk
 const TourCard = lazy(() => import('./TourCard'));
@@ -37,20 +38,9 @@ const TourCard = lazy(() => import('./TourCard'));
 const PER_NODE = 8;
 const PER_CHAPTER = 5;
 
-type Unit = { row: ContentUnitRow; state: UnitMasteryState };
-interface Step {
-  n: number;
-  units: Unit[];
-  state: UnitMasteryState;
-  band: [number, number];
-}
-
-export function nodeState(units: readonly { state: UnitMasteryState }[]): UnitMasteryState {
-  if (units.some((u) => u.state === 'needs-refresh')) return 'needs-refresh';
-  if (units.length && units.every((u) => u.state === 'mastered')) return 'mastered';
-  if (units.some((u) => u.state !== 'new')) return 'learning';
-  return 'new';
-}
+type Unit = { row: ContentUnitRow; order: number; state: UnitMasteryState };
+type Step = CourseStep<Unit>;
+export { nodeState } from './nodeState';
 
 const STATE_KEY: Record<UnitMasteryState, MessageKey> = { new: 'path.state.new', learning: 'path.state.learning', mastered: 'path.state.mastered', 'needs-refresh': 'path.state.refresh' };
 
@@ -67,6 +57,8 @@ export default function Trip() {
   /** The Journal's remembered start (setting `home`): Board and a place opened here keep its time, place and sound. */
   const [home, setHome] = useState<HomePrefs | null>();
   const [open, setOpen] = useState<Step | undefined>();
+  /** ADR-0091 (Fable item 5): the pack's Library level bands — the units are grouped by level first */
+  const [bands, setBands] = useState<LibraryLevelBand[] | null>();
   const data = journeyLang === lang ? journey : undefined;
   const lvl = usePlaceLevel(lang);
 
@@ -76,20 +68,19 @@ export default function Trip() {
     void s.runner.pathUnits({ profileId: profile.id, lang }).then((u) => live && setUnits(u));
     void s.journey.stamps(profile.id, lang).then((x) => live && setStamps(x.stamps));
     void s.repos.core.getSetting<HomePrefs>(profile.id, 'home').then((h) => live && setHome(h ?? null));
+    const lib = entry?.pack.library;
+    void (lib ? (lib.levels ? lib.levels() : lib.load().then((x) => x.levels)) : Promise.resolve(undefined)).then(
+      (b) => live && setBands(b ?? null),
+      () => live && setBands(null),
+    );
     return () => {
       live = false;
     };
-  }, [s, profile, lang]);
+  }, [s, profile, lang, entry]);
 
-  const steps = useMemo<Step[]>(() => {
-    const out: Step[] = [];
-    for (let k = 0; k < (units?.length ?? 0); k += PER_NODE) {
-      const us = units!.slice(k, k + PER_NODE);
-      const ds = us.map((u) => u.row.difficulty);
-      out.push({ n: out.length + 1, units: us, state: nodeState(us), band: [Math.max(0, Math.floor(Math.min(...ds))), Math.min(100, Math.ceil(Math.max(...ds)))] });
-    }
-    return out;
-  }, [units]);
+  // ADR-0091 (Fable item 5): by level band first, course order inside a band (the ES course order runs topic by topic)
+  const parts = useMemo(() => (units && bands !== undefined ? courseParts(units, bands ?? undefined, PER_NODE, PER_CHAPTER) : []), [units, bands]);
+  const steps = useMemo(() => parts.flatMap((p) => p.steps), [parts]);
 
   // every place with its state (today's place among all open places), then the main line's cities still coming
   const all = useMemo(() => (data && stamps && lvl.ready ? tripStops(data.places, stamps, s.clock.localDayKey(s.clock.now()), data.upcoming?.stops, lvl.level) : []), [data, stamps, s, lvl.ready, lvl.level]);
@@ -104,7 +95,7 @@ export default function Trip() {
   );
 
   if (!profile) return null;
-  if (!ready || (lang && (!units || (data && (!stamps || !lvl.ready))))) return <Skeleton label={t('common.loading')} lines={4} />;
+  if (!ready || (lang && (!units || bands === undefined || (data && (!stamps || !lvl.ready))))) return <Skeleton label={t('common.loading')} lines={4} />;
   const g = (x: JourneyText) => glossOf(x, helpLangs(profile));
   const tl = entry?.pack.manifest.bcp47 ?? '';
   const l = encodeURIComponent(lang ?? '');
@@ -115,12 +106,15 @@ export default function Trip() {
   const nextStop = data && stamps ? nextStopOf(data, plot, stamps, s.clock.localDayKey(s.clock.now()), lvl.ready ? lvl.level : 0) : undefined;
   const board = () => nav.go(boardHref(lang ?? '', nextStop, prefs));
   const visit = (placeId: string) => nav.go(placeHref(lang ?? '', placeId, prefs));
-  /** ADR-0089 (Fable item 21): a group of units is named by its first units (as the learner meets them), not "Step 3". */
-  const groupName = (st: Step) => {
-    const names = st.units.slice(0, 3).map((u) => {
-      const info = introOf(u.row, helpLangs(profile), entry?.pack.manifest.grammarFormLang);
-      return { id: u.row.id, text: info.headline, lang: info.headlineLang ?? tl };
-    });
+  /** ADR-0089 (Fable item 21): a group of units is named by its first units (as the learner meets them), not "Step 3";
+   *  ADR-0091 (Fable item 5): by their short glosses ("noun gender and plural"), never the syllabus line, two at most. */
+  const shortName = (row: ContentUnitRow) => {
+    const info = introOf(row, helpLangs(profile), entry?.pack.manifest.grammarFormLang);
+    const short = row.kind !== 'lexeme' && info.meaning && info.meaning.length < info.headline.length;
+    return short ? { text: info.meaning, lang: info.meaningLang } : { text: info.headline, lang: info.headlineLang ?? tl };
+  };
+  const groupName = (st: Step, max = 2) => {
+    const names = st.units.slice(0, max).map((u) => ({ id: u.row.id, ...shortName(u.row) }));
     return (
       <>
         {names.map((x, k) => (
@@ -133,8 +127,29 @@ export default function Trip() {
       </>
     );
   };
-  const chapters: Step[][] = [];
-  for (let k = 0; k < steps.length; k += PER_CHAPTER) chapters.push(steps.slice(k, k + PER_CHAPTER));
+  // ADR-0091 (Fable item 5): only the part the learner is in shows; every other part waits behind "All units"
+  const here = Math.max(0, parts.findIndex((p) => !!nextStep && p.steps.includes(nextStep)));
+  const partTitle = (p: (typeof parts)[number]) => (p.level ? `${p.level} · ${t('path.chapter', { n: p.n })}` : t('path.chapter', { n: p.n }));
+  const stepList = (list: readonly Step[]) => (
+    <ol className="j-steps">
+      {list.map((step) => (
+        <li key={step.n}>
+          <button type="button" className="j-step" data-state={step.state} data-next={step === nextStep} data-testid="path-node" onClick={() => setOpen(step)}>
+            <span className="j-step-n" aria-hidden="true">
+              {step.state === 'mastered' ? <Icon name="check" size={18} /> : step.state === 'needs-refresh' ? <Icon name="sparkle" size={18} /> : step.n}
+            </span>
+            <span className="grow j-step-name" data-testid="path-node-name">
+              {groupName(step)}
+            </span>
+            {step === nextStep && <span className="j-label j-step-next">{tj('journey.trip.next')}</span>}
+            <span className="badge" data-tone="quiet">
+              {t(STATE_KEY[step.state])}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
   const line = data ? g(data.rail.line) : '';
   const stateLabel = (x: { state: string; opensAt?: number }) => (x.state === 'opens' ? tj('journey.trip.opens', { level: lvl.label(x.opensAt ?? 0) }) : tj(`journey.trip.${x.state === 'unwritten' || x.state === 'today' || x.state === 'visited' ? x.state : 'open'}`));
   /** The map in the window frame: one line of stations, the train at `here`; from the first stop not written yet on, the picture fades. */
@@ -291,32 +306,34 @@ export default function Trip() {
       {lang && steps.length > 0 && (
         <section aria-labelledby="j-course" data-testid="path">
           <HeadInfo title={tj('journey.trip.course')} className="j-h2" id="j-course" info={data ? <p>{tj('journey.trip.courseHelp')}</p> : undefined} />
-          {chapters.map((ch, ci) => (
-            <details key={ci} className="j-chapter" open={!!nextStep && ch.includes(nextStep)}>
+          {parts[here] && (
+            <div className="j-chapter j-part-here" data-testid="path-part">
+              <p className="j-part-head">
+                <span className="j-label">{partTitle(parts[here])}</span>
+                <span className="j-quiet">{t('path.chapterCount', { done: parts[here].steps.filter((x) => x.state === 'mastered').length, n: parts[here].steps.length })}</span>
+              </p>
+              {stepList(parts[here].steps)}
+            </div>
+          )}
+          {parts.length > 1 && (
+            <details className="j-more j-all-units" data-testid="path-all">
               <summary>
-                <span className="j-label">{t('path.chapter', { n: ci + 1 })}</span>
-                <span className="j-quiet">{t('path.chapterCount', { done: ch.filter((x) => x.state === 'mastered').length, n: ch.length })}</span>
+                <Icon name="down" size={18} />
+                {tj('journey.trip.allUnits')}
               </summary>
-              <ol className="j-steps">
-                {ch.map((step) => (
-                  <li key={step.n}>
-                    <button type="button" className="j-step" data-state={step.state} data-next={step === nextStep} data-testid="path-node" onClick={() => setOpen(step)}>
-                      <span className="j-step-n" aria-hidden="true">
-                        {step.state === 'mastered' ? <Icon name="check" size={18} /> : step.state === 'needs-refresh' ? <Icon name="sparkle" size={18} /> : step.n}
-                      </span>
-                      <span className="grow j-step-name" data-testid="path-node-name">
-                        {groupName(step)}
-                      </span>
-                      {step === nextStep && <span className="j-label">{tj('journey.trip.next')}</span>}
-                      <span className="badge" data-tone="quiet">
-                        {t(STATE_KEY[step.state])}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
+              {parts.map((p, ci) =>
+                ci === here ? null : (
+                  <details key={ci} className="j-chapter">
+                    <summary>
+                      <span className="j-label">{partTitle(p)}</span>
+                      <span className="j-quiet">{t('path.chapterCount', { done: p.steps.filter((x) => x.state === 'mastered').length, n: p.steps.length })}</span>
+                    </summary>
+                    {stepList(p.steps)}
+                  </details>
+                ),
+              )}
             </details>
-          ))}
+          )}
         </section>
       )}
       {open && entry && (
@@ -337,7 +354,8 @@ export default function Trip() {
             </>
           }
         >
-          <h2 className="j-step-name">{groupName(open)}</h2>
+          {/* ADR-0091 (Fable item 5): one short line; every unit is listed below */}
+          <h2 className="j-step-name j-sheet-title">{groupName(open, 1)}</h2>
           <p className="muted small">{t(STATE_KEY[open.state])}</p>
           <ul className="card flush plain" aria-label={t('path.inside')}>
             {open.units.map((u) => {

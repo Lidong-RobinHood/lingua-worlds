@@ -68,7 +68,11 @@ describe('the train on the rail (ADR-0083 addendum: train drives the rail)', () 
 });
 
 describe('stop names never touch the train, a stop, a visit dot or the line (owner, 17 Dec 2026)', () => {
-  const names = ['Madrid', 'Valencia', 'Tarragona', 'Barcelona', 'Zaragoza', '東京', '京都', 'Marseille-Saint-Charles'];
+  // ADR-0091 (Fable item 16): a target-language name with the reader's reading ("京都 Kyoto") is placed as one name
+  const lists = [
+    ['Madrid', 'Valencia', 'Tarragona', 'Barcelona', 'Zaragoza', '東京', '京都', 'Marseille-Saint-Charles'],
+    ['東京 Tokyo', '京都 Kyoto', '大阪 Osaka', '名古屋 Nagoya', '神戸 Kobe', '広島 Hiroshima', '札幌 Sapporo', '奈良 Nara'],
+  ];
   // the fixture positions: on a stop, a third and two thirds of the way, a drive of a third, and a drive over a stop
   const cases: { n: number; from: number; at: number; next: number; need?: number }[] = [
     { n: 6, from: 0, at: 0, next: 1, need: 3 },
@@ -79,9 +83,10 @@ describe('stop names never touch the train, a stop, a visit dot or the line (own
     { n: 8, from: 4, at: 5, next: 5 },
     { n: 3, from: 0, at: 1, next: 2 },
   ];
+  for (const names of lists)
   for (const c of cases)
     for (const shift of [0, 5])
-      it(`${c.n} stops, ${c.from.toFixed(2)} → ${c.at.toFixed(2)} (names from #${shift})`, () => {
+      it(`${c.n} stops, ${c.from.toFixed(2)} → ${c.at.toFixed(2)} (names from #${shift}, ${names[0]})`, () => {
         const w = railWindowFor(c.n, c.from, c.at, c.next);
         const pips = c.need ? Array.from({ length: c.need - 1 }, (_, k) => c.next - 1 + (k + 1) / c.need!) : [];
         const obs = railObstacles(w, { from: c.from, at: c.at, pips, nextIndex: c.next });

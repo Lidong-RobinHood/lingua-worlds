@@ -137,4 +137,5 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'finish.bestComboInfo': '最多连续答对：{n} 题',
   'finish.personalBest': '新纪录：连对 {n} 题！',
   'home.audioOnly': '只听',
+  'finish.newWord': '个新词',
 };

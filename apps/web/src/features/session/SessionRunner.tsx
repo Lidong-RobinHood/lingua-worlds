@@ -116,6 +116,8 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
+  /** ADR-0091 (Fable item 12): the words met for the first time this lesson ("1 new word — forma" on the stamp) */
+  const freshWords = useRef<{ text: string; lang?: string }[]>([]);
   const [introCtx, setIntroCtx] = useState<ContentContextRow | undefined>();
   const [result, setResult] = useState<SubmitResult | undefined>();
   /** learner check 9 Dec 2026: the guess-first answer and its verdict, shown above the new item's explanation */
@@ -436,6 +438,10 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
         setItems((xs) => queueReask<DeepItem>(xs, i, reaskOffset(s.rng), re));
       }
       setStats((x) => countAnswer(x, { format: format === 'pieces' && step.pieces ? 'pieces' : 'typed', isNew: !!step.intro, correct: r.check.correct }));
+      if (step.intro && unit?.id === step.task.unitId && unit.kind === 'lexeme') {
+        const i = introOf(unit, helpLangs(profile), pack.manifest.grammarFormLang);
+        freshWords.current.push({ text: i.headline, ...(i.headlineLang ? { lang: i.headlineLang } : {}) });
+      }
       rewardAnswer(r, !!step.reask); // ADR-0048/0080: no sound and no praise on a miss
       setPhase('feedback');
     } finally {
@@ -594,7 +600,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
     if (!place) return classic;
     return (
       <Suspense fallback={<Skeleton label={t('common.loading')} />}>
-        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} pieces={stats.pieces} rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }} onMore={oneMore} onDone={onDone} chime={rewardSound()} fallback={classic} />
+        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} freshWords={freshWords.current} pieces={stats.pieces} rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }} onMore={oneMore} onDone={onDone} chime={rewardSound()} fallback={classic} />
       </Suspense>
     );
   }
