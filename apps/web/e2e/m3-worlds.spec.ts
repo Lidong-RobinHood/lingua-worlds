@@ -106,10 +106,12 @@ test('E13 (reduced motion): the switch is instant and still announced; Settings 
   expect(Date.now() - t0).toBeLessThan(1500);
   await expect(page.getByTestId('world-live')).toHaveText('español – world loaded');
 
-  // ADR-0048 addendum: no world pin, light/dark, contrast, motion or mascot choices — only sound effects
+  // ADR-0048 addendum: no world pin, light/dark, contrast, motion or mascot choices — only sound effects, and (ADR-0085)
+  // day / night / auto
   await page.getByRole('button', { name: 'Settings' }).click();
   const ap = page.getByTestId('appearance');
-  await expect(ap.getByRole('group')).toHaveCount(1);
+  await expect(ap.getByRole('group')).toHaveCount(2);
+  await expect(ap.getByRole('group', { name: 'Day or night' })).toBeVisible();
   await expect(ap.getByRole('group', { name: 'Sound effects' })).toBeVisible();
   for (const gone of ['World', 'Light or dark', 'Contrast', 'Motion', 'Mascot']) await expect(page.getByRole('group', { name: gone, exact: true })).toHaveCount(0);
   // preferences stored by an older version (pinned world, forced dark, mascot off) are ignored; sounds are kept

@@ -75,3 +75,27 @@
 @keyframes rail-glow { from { stroke-width: 4; } to { stroke-width: 7; } }
 @keyframes rail-wiggle { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(-8deg); } 88% { transform: rotate(7deg); } 92% { transform: rotate(-4deg); } }
 @keyframes chest-sparks { from { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+/* ADR-0085 the sky behind the rail (RailSky.tsx): day = a soft sky fading into the page, a sun, three slow clouds; night
+   = faint stars. Lighter than the page's text needs (the stop names keep their contrast: the sky top is lighter than
+   any pack's day page). High contrast: no sky. The day train gets a warm red engine and white steam. */
+.rail svg.rail-sky { position: absolute; top: 0; left: 50%; z-index: 0; width: min(100vw, 640px); height: 100%; overflow: hidden; transform: translateX(-50%); pointer-events: none; }
+/* the sky is as wide as the screen; the rail's own column cuts it (never a sideways scroll) */
+:has(> .rail) { overflow-x: clip; }
+.rail-box { z-index: 1; }
+.rail-sky .sky-top { stop-color: #e6f2fa; stop-opacity: 1; }
+.rail-sky .sky-low { stop-color: #e6f2fa; stop-opacity: 0; }
+.rail-sky .sky-halo { fill: #ffe7a3; opacity: 0.45; }
+.rail-sky .sky-sun { fill: #ffd66b; stroke: #f2b84b; stroke-width: 2; }
+.rail-sky .sky-cloud { fill: #fff; opacity: 0.95; }
+.rail-sky .sky-star { fill: #f1eadb; opacity: 0.45; }
+:root[data-mode='dark'] .rail-sky .sky-day, :root:not([data-mode='dark']) .rail-sky .sky-night, :root[data-contrast='high'] .rail-sky { display: none; }
+:root[data-mode='light']:not([data-contrast='high']) .rail-train { --tr-body: #c4472f; --tr-lit: #dcefff; }
+:root[data-mode='light']:not([data-contrast='high']) .train-art .tr-beam { display: none; }
+:root[data-mode='light']:not([data-contrast='high']) .rail-steam circle { fill: #fff; stroke: var(--c-line); stroke-width: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']):not([data-focus='on']) .rail-sky .sky-cloud { animation: sky-drift 70s ease-in-out infinite alternate; }
+  :root:not([data-motion='reduced']):not([data-focus='on']) .rail-sky .sky-twinkle { animation: sky-twinkle 4s ease-in-out infinite alternate; }
+}
+@keyframes sky-drift { from { transform: translateX(-18px); } to { transform: translateX(28px); } }
+@keyframes sky-twinkle { from { opacity: 0.2; } to { opacity: 0.7; } }

@@ -73,7 +73,15 @@ export const shellEn = {
   'appearance.sfx.on': 'On',
   'appearance.sfx.off': 'Off',
   'appearance.sfxHelp': 'A short chime when you get one right and when you finish. Never on a miss, never over the voice, never in the car or in listen-only lessons.',
-  'appearance.system': 'The look follows the language you study. Dark mode, contrast and reduced motion follow your phone\'s settings.',
+  'appearance.system': 'The look follows the language you study. Contrast and reduced motion follow your phone\'s settings.',
+  // ADR-0085 day / night train
+  'mode.label': 'Day or night',
+  'mode.day': 'Day',
+  'mode.night': 'Night',
+  'mode.auto': 'Auto',
+  'mode.help': 'Auto follows your phone.',
+  'mode.toNight': 'Night train',
+  'mode.toDay': 'Day train',
   // ADR-0048 addendum 2 (design system, one current language, quality-of-life)
   'shell.offline': 'Offline',
   'shell.offlineHelp': 'You are offline. Lessons still work — everything is on this device.',

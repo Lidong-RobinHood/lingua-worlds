@@ -84,3 +84,15 @@
   packs' progress-metaphor tiles. No new pictures.
 - **Mock-up** the owner chose from (`design-A-reference.html`, kept outside the repository): hand-written HTML/CSS by an
   AI assistant for this project; not shipped.
+
+## 2026-12-18 — day train, night train, Auto (ADR-0085, owner decision)
+- **Sky behind the rail** (`apps/web/src/ui/components/journey/RailSky.tsx`, `rail.css`): own SVG by Claude Code for the
+  owner, 2026-12-18 — a gradient sky, a sun (two circles), three clouds (an ellipse and three circles each) and a dozen
+  star dots at fixed positions, drawn as code. Generic shapes; no third-party art, no image files. Licence CC BY 4.0.
+- **Day train colours** (`rail.css`): the existing night train drawing (2026-12-17 entry) with a warm red body, pale
+  windows and white steam by day. No new shapes.
+- **Icons** `sun` and `moon` in `apps/web/src/ui/components/Icon.tsx`: own 24 px stroke paths in the existing set's
+  style, written as code by an AI assistant; no third-party icon set copied.
+- **Screenshots** of the day and night Journal, the day stamp moment and the Settings choice (ES and JA) are Playwright
+  captures of this app's own screens (`apps/web/e2e/day-night.spec.ts`, `DAY_SHOTS=<dir>`), kept outside the repository.
+

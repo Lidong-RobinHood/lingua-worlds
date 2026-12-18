@@ -73,7 +73,15 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'appearance.sfx.on': '开',
   'appearance.sfx.off': '关',
   'appearance.sfxHelp': '答对和完成时有一声简短的提示音。答错时没有，不会盖过语音，在车里和纯听课时也没有。',
-  'appearance.system': '界面风格跟随你正在学习的语言。深色模式、对比度和减少动态效果跟随手机设置。',
+  'appearance.system': '界面风格跟随你正在学习的语言。对比度和减少动态效果跟随手机设置。',
+  // ADR-0085 day / night train
+  'mode.label': '白天或夜晚',
+  'mode.day': '白天',
+  'mode.night': '夜晚',
+  'mode.auto': '自动',
+  'mode.help': '自动：跟随手机设置。',
+  'mode.toNight': '夜间列车',
+  'mode.toDay': '白天列车',
   // ADR-0048 addendum 2 (design system, one current language, quality-of-life)
   'shell.offline': '离线',
   'shell.offlineHelp': '当前离线。课程照常可用——所有内容都在这台设备上。',

@@ -12,6 +12,7 @@ import type { CSSProperties } from 'react';
 import type { RailStopKind } from '@lw/core';
 import { LABEL_EM, RAIL_W, driveSeconds, railLabels, railLength, railObstacles, railPath, railPoint, railPose, railWindowFor } from './railGeom';
 import { ChestArt } from './ChestArt';
+import { RailSky } from './RailSky';
 import { TRAIN_FUNNEL, TrainArt } from './TrainArt';
 import './rail.css';
 
@@ -92,6 +93,8 @@ export function Rail({ stops, at, from, visit, tlLang, label, chest, testId = 'r
           );
         })}
       </div>
+      {/* ADR-0085: behind the drawing (z-index), after it in the DOM so the rail's own svg stays the first one */}
+      <RailSky />
       {chest && chestAt && (
         <button type="button" className="rail-chest" data-testid="chest" aria-label={chest.label} style={{ left: `${chestAt.left}%`, top: `${chestAt.top}%` }} onClick={chest.onOpen}>
           <ChestArt />

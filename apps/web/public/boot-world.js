@@ -17,9 +17,12 @@
       return false;
     }
   }
-  // ADR-0048 addendum: dark mode, contrast and motion follow the phone only (older stored choices are ignored)
+  // ADR-0048 addendum: contrast and motion follow the phone only (older stored choices are ignored). ADR-0085: day or
+  // night is the learner's choice (`train` in the appearance prefs: 'day' | 'night'; anything else = follow the phone),
+  // the same rule as core's trainMode
   var last = read('world') || {};
-  var mode = media('(prefers-color-scheme: dark)') ? 'dark' : 'light';
+  var prefs = read('appearance') || {};
+  var mode = prefs.train === 'day' ? 'light' : prefs.train === 'night' ? 'dark' : media('(prefers-color-scheme: dark)') ? 'dark' : 'light';
   var motion = media('(prefers-reduced-motion: reduce)') ? 'reduced' : 'full';
   var contrast = media('(prefers-contrast: more)') ? 'high' : 'normal';
   root.setAttribute('data-world', last.world || 'neutral');

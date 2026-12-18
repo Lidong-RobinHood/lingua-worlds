@@ -73,7 +73,15 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'appearance.sfx.on': 'An',
   'appearance.sfx.off': 'Aus',
   'appearance.sfxHelp': 'Ein kurzer Klang bei einer richtigen Antwort und am Ende. Nie bei einem Fehler, nie über der Stimme, nie im Auto oder in reinen Hör-Lektionen.',
-  'appearance.system': 'Das Aussehen folgt der Sprache, die du lernst. Dunkelmodus, Kontrast und reduzierte Bewegung folgen den Einstellungen deines Handys.',
+  'appearance.system': 'Das Aussehen folgt der Sprache, die du lernst. Kontrast und reduzierte Bewegung folgen den Einstellungen deines Handys.',
+  // ADR-0085 day / night train
+  'mode.label': 'Tag oder Nacht',
+  'mode.day': 'Tag',
+  'mode.night': 'Nacht',
+  'mode.auto': 'Auto',
+  'mode.help': 'Auto folgt deinem Handy.',
+  'mode.toNight': 'Nachtzug',
+  'mode.toDay': 'Tageszug',
   // ADR-0048 addendum 2 (design system, one current language, quality-of-life)
   'shell.offline': 'Offline',
   'shell.offlineHelp': 'Du bist offline. Lektionen gehen trotzdem – alles liegt auf diesem Gerät.',

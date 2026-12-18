@@ -1,6 +1,6 @@
 // Appearance adapter (UI_SPEC §4.1, §4.5, §7, §8): the only code that writes the root theming attributes after start.
 // public/boot-world.js does the same before first paint from the same `lingua-worlds:` keys (keep both in step).
-import { normalizeAppearance } from '@lw/core';
+import { normalizeAppearance, trainMode } from '@lw/core';
 import type { AppearancePort, AppearancePrefs, AppliedWorld, RootAttrs, ShellSkin, WorldDefinition } from '@lw/core';
 
 const KEY_PREFS = 'lingua-worlds:appearance';
@@ -90,7 +90,8 @@ export class WebAppearance implements AppearancePort {
   }
   resolve(p: AppearancePrefs): Pick<RootAttrs, 'mode' | 'motion' | 'contrast'> {
     return {
-      mode: p.mode !== 'auto' ? p.mode : matches(QUERIES[0]!) ? 'dark' : 'light',
+      // ADR-0085: the learner's day/night choice, else the phone (an old stored `mode` is normalised away)
+      mode: trainMode(p.train, matches(QUERIES[0]!)),
       motion: p.motion !== 'auto' ? p.motion : matches(QUERIES[1]!) ? 'reduced' : 'full',
       contrast: p.contrast !== 'auto' ? p.contrast : matches(QUERIES[2]!) ? 'high' : 'normal',
     };

@@ -22,6 +22,7 @@ import { GoalRing } from '../../ui/components/GoalRing';
 import { Icon } from '../../ui/components/Icon';
 import { InfoButton } from '../../ui/components/InfoButton';
 import { LangSwitch, OfflineBadge } from '../../ui/components/LangSwitch';
+import { ModeToggle } from '../../ui/components/ModeToggle';
 import { Pills, Sheet, Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
 import { Rail } from '../../ui/components/journey/Rail';
@@ -232,6 +233,8 @@ function JournalHome() {
             <WeekMini />
           </Suspense>
           <OfflineBadge />
+          {/* ADR-0085: one tap switches day <-> night (Auto lives in Settings) */}
+          <ModeToggle />
           <button type="button" className="iconbtn" aria-label={t('home.settings')} onClick={() => nav.go('/settings/profile')}>
             <Icon name="settings" />
           </button>
