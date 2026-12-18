@@ -4,6 +4,7 @@
 // night train or Auto (follow the phone) — the same choice as the Journal's sun/moon button.
 import { ModeChoice } from '../../ui/components/ModeToggle';
 import { Pills } from '../../ui/components/Screen';
+import { HeadInfo } from '../../ui/components/InfoButton';
 import { useI18n } from '../../state/i18n';
 import { useWorld } from '../../state/world';
 import { useServices } from '../../state/services';
@@ -18,7 +19,17 @@ export function Appearance() {
     <section className="stack" data-testid="appearance">
       <h2 className="section-title">{t('mode.label')}</h2>
       <ModeChoice />
-      <h2 className="section-title">{t('appearance.sfx')}</h2>
+      {/* ADR-0090: the explanation sits behind ⓘ beside the heading */}
+      <HeadInfo
+        title={t('appearance.sfx')}
+        testId="sfx-info"
+        info={
+          <>
+            <p>{t('appearance.sfxHelp')}</p>
+            <p>{t('appearance.system')}</p>
+          </>
+        }
+      />
       <Pills<(typeof SFX)[number]>
         variant="seg"
         label={t('appearance.sfx')}
@@ -31,8 +42,6 @@ export function Appearance() {
         }}
         render={(v) => t(`appearance.sfx.${v}`)}
       />
-      <p className="muted small">{t('appearance.sfxHelp')}</p>
-      <p className="muted small">{t('appearance.system')}</p>
     </section>
   );
 }

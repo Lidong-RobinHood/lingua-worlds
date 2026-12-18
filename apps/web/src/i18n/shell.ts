@@ -91,7 +91,6 @@ export const shellEn = {
   'start.ticket.goCheck': 'Level check · about 5 min',
   'start.ticket.goTrial': 'Look around, no plan',
   'settings.known': 'Languages you know',
-  'settings.knownHelp': 'Helps with explanations and comparisons',
   'appearance.sfx': 'Sound effects',
   'appearance.sfx.on': 'On',
   'appearance.sfx.off': 'Off',

@@ -182,6 +182,8 @@
 :root[data-shell='journey'] .tab .tab-ico { width: auto; height: 24px; background: none; transform: none; }
 :root[data-shell='journey'] .tab[aria-current='page'] { color: var(--j-on-bar); border-top-color: var(--j-on-bar); }
 :root[data-shell='journey'] .tab[aria-current='page'] .tab-ico { background: none; transform: none; }
+/* 320 px (ADR-0090): five labels fit in de/en/zh — tighter tracking and a smaller size on narrow phones, never clipped */
+@media (max-width: 380px) { :root[data-shell='journey'] .tab { font-size: 0.5625rem; letter-spacing: 0.01em; } }
 :root[data-shell='journey'] .tab:focus-visible { outline-color: var(--j-on-bar); outline-offset: -4px; }
 
 /* ---------- 9. motion: only when the learner has not asked for less ---------- */

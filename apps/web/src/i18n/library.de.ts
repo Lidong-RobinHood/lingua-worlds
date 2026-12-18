@@ -5,7 +5,7 @@ export const libraryDe: Record<LibraryKey, string> = {
   'library.sections': 'Bereiche',
   'library.tab.grammar': 'Grammatik',
   'library.tab.words': 'Wortschatz',
-  'library.tab.cando': 'Kann-Beschreibungen',
+  'library.tab.cando': 'Ich kann',
   'library.levels': 'Niveaus',
   'library.level.all': 'Alle',
   'library.levelApprox': '≈ {cefr}',

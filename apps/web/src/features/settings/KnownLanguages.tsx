@@ -31,8 +31,7 @@ export function KnownLanguages() {
   const matches = available.filter((l) => !q || languageName(l, uiLang).toLowerCase().includes(q) || l.includes(q));
 
   return (
-    <Screen title={t('settings.known')} back={{ label: t('common.back'), onClick: () => nav.go('/settings') }}>
-      <p className="muted">{t('onb.rep.body')}</p>
+    <Screen title={t('settings.known')} back={{ label: t('common.back'), onClick: () => nav.go('/settings') }} info={<p>{t('onb.rep.body')}</p>}>
       {rep.map((r, i) => (
         <section key={r.lang} className="card stack" data-testid={`rep-${r.lang}`}>
           <div className="row" style={{ justifyContent: 'space-between' }}>

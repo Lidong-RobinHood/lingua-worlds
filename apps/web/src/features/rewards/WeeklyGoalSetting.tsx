@@ -20,7 +20,6 @@ export function WeeklyGoalSetting() {
         </InfoButton>
       </span>
       <Pills<number>
-        variant="seg"
         label={tr('week.settingTitle')}
         options={WEEK_CHOICES}
         value={g.chosen ?? g.view.goalDays}

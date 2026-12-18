@@ -91,7 +91,6 @@ export const shellZh: Record<keyof typeof shellEn, string> = {
   'start.ticket.goCheck': '水平测试 · 约 5 分钟',
   'start.ticket.goTrial': '随便看看，不进计划',
   'settings.known': '你会的语言',
-  'settings.knownHelp': '有助于解释和比较',
   'appearance.sfx': '音效',
   'appearance.sfx.on': '开',
   'appearance.sfx.off': '关',

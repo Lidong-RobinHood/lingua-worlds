@@ -104,7 +104,7 @@ export function Settings() {
       <h2 className="section-title">{t('settings.profile')}</h2>
       <RowGroup>
         <Row icon="globe" title={t('langs.title')} subtitle={langNames} onClick={() => nav.go('/languages')} />
-        <Row icon="chat" title={t('settings.known')} subtitle={t('settings.knownHelp')} testId="known-row" onClick={() => nav.go('/settings/known')} />
+        <Row icon="chat" title={t('settings.known')} testId="known-row" onClick={() => nav.go('/settings/known')} />
         <div className="list-row row-block">
           <span className="title-row">
             <span className="row-title" id="ui-lang-label">

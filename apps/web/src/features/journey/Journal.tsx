@@ -513,7 +513,6 @@ function JournalHome() {
           <h2>{t('goal.title')}</h2>
           <p className="muted">{t('goal.help')}</p>
           <Pills
-            variant="seg"
             label={t('goal.title')}
             options={GOAL_CHOICES}
             value={goal.chosen ?? goal.goal}

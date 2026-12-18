@@ -69,11 +69,12 @@
 .onb-dest:active { transform: translateY(var(--depth)); box-shadow: none; }
 .onb-dest:focus-visible, .onb-level:focus-visible, .onb-chip:focus-visible, .onb-check:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
 .onb-dest-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.onb-dest-tl { font: 800 clamp(1.625rem, 8vw, 2rem)/1.1 var(--font-text); overflow-wrap: anywhere; }
+/* ADR-0090: a language name never breaks mid-word — the size follows the screen and the little train shrinks first */
+.onb-dest-tl { font: 800 clamp(1.25rem, 6.4vw, 2rem)/1.1 var(--font-text); overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .onb-dest-ui { font-size: var(--t-sm); color: var(--c-text-muted); display: flex; flex-wrap: wrap; gap: var(--s-1); align-items: center; }
 .onb-dest-city { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-sm); font-weight: 700; color: var(--c-text); }
 .onb-dest-city .icon { color: var(--pk); }
-.onb-dest-train { flex: none; width: 64px; height: 26px; }
+.onb-dest-train { flex: 0 1 64px; min-width: 32px; width: 64px; height: 26px; }
 .onb-dest > .icon:last-child { flex: none; color: var(--c-text-muted); margin-right: var(--s-2); }
 .onb-try { display: flex; align-items: center; justify-content: center; gap: var(--s-1); margin-top: var(--s-2); }
 .onb-switch { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-2); border: 0; background: none; color: var(--c-text-muted); font: inherit; font-weight: 700; cursor: pointer; border-radius: var(--r-md); }

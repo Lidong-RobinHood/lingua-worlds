@@ -114,7 +114,7 @@ export function WeeklyGoalCard() {
         <Sheet label={tr('week.settingTitle')} onClose={() => setSheet(false)} testId="week-sheet">
           <h2>{tr('week.settingTitle')}</h2>
           <p className="muted">{tr('week.settingHelp')}</p>
-          <Pills<number> variant="seg" label={tr('week.settingTitle')} options={WEEK_CHOICES} value={g.chosen} onChange={choose} render={(n) => tr('week.option', { n })} />
+          <Pills<number> label={tr('week.settingTitle')} options={WEEK_CHOICES} value={g.chosen} onChange={choose} render={(n) => tr('week.option', { n })} />
           <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => setSheet(false)}>
             {t('common.done')}
           </button>

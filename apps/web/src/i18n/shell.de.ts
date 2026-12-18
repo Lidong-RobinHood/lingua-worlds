@@ -91,7 +91,6 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'start.ticket.goCheck': 'Niveau-Check · ca. 5 Min.',
   'start.ticket.goTrial': 'Umschauen, ohne Plan',
   'settings.known': 'Sprachen, die du kannst',
-  'settings.knownHelp': 'Hilft bei Erklärungen und Vergleichen',
   'appearance.sfx': 'Soundeffekte',
   'appearance.sfx.on': 'An',
   'appearance.sfx.off': 'Aus',
