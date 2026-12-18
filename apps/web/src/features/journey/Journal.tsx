@@ -7,8 +7,8 @@
 // "missed" (golden rule 11). A pack without journey data gets the same screen without a place or a rail.
 import { UpdateBanner, WhatsNew } from '../home/UpdateBanner';
 import { ScriptOffer } from '../script/ScriptOffer';
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { EPISODE_MINUTES, deepBudgetOf, helpLangs, nextStopOf, parseExplain, plotProgress, railView, rewardSoundAllowed } from '@lw/core';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { EPISODE_MINUTES, deepBudgetOf, helpLangs, nextStopOf, parseExplain, plotProgress, railGate, railView, rewardSoundAllowed } from '@lw/core';
 import type { ChestEarn, JournalPage, JourneyText, PassportPlace, PickerContext, StampRow } from '@lw/core';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
 import { planSession, ticketOf } from '../session/planSession';
@@ -29,7 +29,9 @@ import { Rail } from '../../ui/components/journey/Rail';
 import { glossOf } from '../../ui/components/journey/vars';
 import { dateLabel, useJourney } from './context';
 import { ChapterCard } from './ChapterCard';
-import { AUDIO_CONTEXTS, CONTEXTS, HOME_PREFS, MINUTES, SOUND, boardHref, placeHref, railLabel, railStops, stopOf, type HomePrefs } from './board';
+import { AUDIO_CONTEXTS, CONTEXTS, HOME_PREFS, MINUTES, SOUND, boardHref, longestWordEms, pageGroups, placeHref, railLabel, railStops, stopOf, type HomePrefs } from './board';
+import { TowardLine } from './TowardLine';
+import { useGateCount } from './useGate';
 import { GuideCard } from './GuideCard';
 import { lineLabelKey } from './lineLabel';
 import { nextReady } from './restLine';
@@ -140,7 +142,13 @@ function JournalHome() {
   const catalog = useMemo(() => chestCatalog(entry, journey), [entry, journey]);
   const chest = useChest(lang, catalog, chestSignalsOf(goal, week, dayKey));
 
-  const railMemo = useMemo(() => (journey && book && lvl.ready ? railView(journey, plot, book.stamps, dayKey, lvl.level) : undefined), [journey, plot, book, dayKey, lvl.ready, lvl.level]);
+  // ADR-0091: the story's next city opens at a level — the words and patterns learned on the way there move the train
+  const gate = journey && book && lvl.ready ? railGate(journey, plot, book.stamps, dayKey, lvl.level) : undefined;
+  const gateCount = useGateCount(lang, gate);
+  const railMemo = useMemo(
+    () => (journey && book && lvl.ready && gateCount.ready ? railView(journey, plot, book.stamps, dayKey, lvl.level, gateCount.count) : undefined),
+    [journey, plot, book, dayKey, lvl.ready, lvl.level, gateCount.ready, gateCount.count],
+  );
 
   if (!profile || !lang || !entry) return null;
   const manifest = entry.pack.manifest;
@@ -225,7 +233,7 @@ function JournalHome() {
   /** the start's visible hint for the audio contexts; also part of the start's accessible name */
   const audioHint = t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint');
 
-  const stops = rail && journey ? railStops(rail, journey) : [];
+  const stops = rail && journey ? railStops(rail, journey, g) : [];
   const stop = rail ? stopOf(rail) : undefined;
   const glossStop = (id: string) => {
     const p = journey?.places.find((x) => x.id === id);
@@ -262,8 +270,12 @@ function JournalHome() {
                     {tj('journey.nextStop')}
                     {/* the target-language name big, the reader's language small (owner 11 Dec 2026); ADR-0089: a tap on the
                         city opens the place screen (its story and food stop) — Board itself goes straight into the lesson */}
-                    <button type="button" className="j-city-link" data-testid="ticket-city" aria-label={`${place.city.text} · ${tj('journey.place.open')}`} onClick={() => visitPlace(place.id)}>
-                      <b lang={tl}>{place.city.text}</b>
+                    <button type="button" className="j-city-link" data-testid="ticket-city" aria-label={`${place.city.text} · ${place.name.text} · ${tj('journey.place.open')}`} onClick={() => visitPlace(place.id)}>
+                      <b lang={tl} style={{ '--ems': longestWordEms(place.city.text).toFixed(2) } as CSSProperties}>
+                        {place.city.text}
+                      </b>
+                      {/* the reading for a beginner (京都 Kyoto), small under the name (ADR-0091) */}
+                      {g(place.city) !== place.city.text && <small className="j-city-gloss">{g(place.city)}</small>}
                     </button>
                   </h1>
                 ) : (
@@ -278,18 +290,20 @@ function JournalHome() {
                   </InfoButton>
                 )}
               </div>
-              {place && (
+              {/* ADR-0091 (Fable item 20): one plain line, "Stop 1 of 6 · Visit 4"; the place's own name is on the place screen */}
+              {place && (stop || visitLine) && (
                 <p className="j-quiet j-where" data-testid="ticket-where">
-                  {stop && <span className="j-label">{tj('journey.stopOf', stop)}</span>}
-                  <span lang={tl}>{place.name.text}</span>
-                  {g(place.city) !== place.city.text && <span className="j-gloss"> · {g(place.city)}</span>}
+                  {stop && <span>{tj('journey.stopOf', stop)}</span>}
+                  {stop && visitLine && <span aria-hidden="true">·</span>}
                   {visitLine && (
-                    <span className="j-label j-visit" data-testid="ticket-visit">
+                    <span className="j-visit" data-testid="ticket-visit">
                       {visitLine}
                     </span>
                   )}
                 </p>
               )}
+              {/* ADR-0091: on the way to a city that opens at a level — "Tarragona · 12 of 30 words" with a small bar */}
+              {rail?.toward && journey && <TowardLine toward={rail.toward} unit={gateCount.count?.unit ?? 'mixed'} city={journey.places.find((p) => p.id === rail.toward!.placeId)?.city} tlLang={tl} gloss={g} />}
             </div>
             <div className="j-ticket-ring">
               {goal ? (
@@ -392,7 +406,7 @@ function JournalHome() {
         </Suspense>
         {/* ADR-0077: below the start, so Board stays on the first screen */}
         {entry?.pack.scriptCourse && <ScriptOffer entry={entry} />}
-        {story && settled && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} onRead={() => setSheet('story')} onGo={visitPlace} />}
+        {story && settled && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} {...(rail?.toward ? { toward: { ...rail.toward, unit: gateCount.count?.unit ?? 'mixed' } } : {})} onRead={() => setSheet('story')} onGo={visitPlace} />}
         {settled && (
           <Suspense fallback={null}>
             <CornerKiosk lang={lang} className="j-kiosk" />
@@ -415,41 +429,51 @@ function JournalHome() {
             </h2>
             {/* design A (ADR-0083): each page is its stamp; the line, the facts and the voice note open with a tap */}
             <ul className="j-pages" data-testid="journal-pages">
-              {book.pages.map((e) => {
+              {pageGroups(book.pages).map(({ head: e, pages }) => {
                 const p = placeOf(e.placeId);
                 const date = dateLabel(e.ts, uiLang);
                 return (
-                  <li key={e.id} className="j-page" data-testid="journal-page">
+                  <li key={e.id} className="j-page" data-testid="journal-page" data-count={pages.length}>
                     <details>
                       <summary className="j-page-head">
                         {p && <Stamp city={g(p.city)} cityTl={p.city.text} placeTl={p.name.text} date={date} tlLang={tl} label={tj('journey.stamp.label', { city: g(p.city), date })} size={56} />}
                         <b lang={tl}>{p ? p.city.text : ''}</b>
+                        {/* ADR-0091 (Fable item 20): three visits on one day are one stamp "×3" */}
+                        {pages.length > 1 && (
+                          <span className="j-times" data-testid="journal-page-times" aria-label={tj('journey.page.times', { n: pages.length })}>
+                            ×{pages.length}
+                          </span>
+                        )}
                         <span className="j-label">{date}</span>
-                        {e.hasVoice && <Icon name="mic" size={18} />}
+                        {pages.some((x) => x.hasVoice) && <Icon name="mic" size={18} />}
                       </summary>
-                      {e.line ? (
-                        <>
-                          <p className="j-line" lang={tl}>
-                            {entry.pack.text.typography.display(e.line)}
-                          </p>
-                          <p className="j-quiet">{tj(lineLabelKey(e.lineFormat))}</p>
-                        </>
-                      ) : (
-                        <p className="j-quiet">{tj('journey.page.noLine')}</p>
-                      )}
-                      <p className="j-quiet">{tj('journey.page.facts', { min: Math.max(1, Math.round(e.minutes)), r: e.recalled, n: e.fresh })}</p>
-                      {e.hasVoice && (
-                        <div className="j-page-acts">
-                          {s.clips.playBytes && (
-                            <button type="button" className="linkbtn" data-testid="voice-play" onClick={() => void playVoice(e.id)}>
-                              {tj('journey.voice.play')}
-                            </button>
+                      {pages.map((x) => (
+                        <div key={x.id} className="j-page-one">
+                          {x.line ? (
+                            <>
+                              <p className="j-line" lang={tl}>
+                                {entry.pack.text.typography.display(x.line)}
+                              </p>
+                              <p className="j-quiet">{tj(lineLabelKey(x.lineFormat))}</p>
+                            </>
+                          ) : (
+                            <p className="j-quiet">{tj('journey.page.noLine')}</p>
                           )}
-                          <button type="button" className="linkbtn" data-testid="voice-remove" onClick={() => void removeVoice(e.id)}>
-                            {tj('journey.voice.remove')}
-                          </button>
+                          <p className="j-quiet">{tj('journey.page.facts', { min: Math.max(1, Math.round(x.minutes)), r: x.recalled, n: x.fresh })}</p>
+                          {x.hasVoice && (
+                            <div className="j-page-acts">
+                              {s.clips.playBytes && (
+                                <button type="button" className="linkbtn" data-testid="voice-play" onClick={() => void playVoice(x.id)}>
+                                  {tj('journey.voice.play')}
+                                </button>
+                              )}
+                              <button type="button" className="linkbtn" data-testid="voice-remove" onClick={() => void removeVoice(x.id)}>
+                                {tj('journey.voice.remove')}
+                              </button>
+                            </div>
+                          )}
                         </div>
-                      )}
+                      ))}
                     </details>
                   </li>
                 );

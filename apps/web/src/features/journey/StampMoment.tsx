@@ -8,7 +8,7 @@
 // and the first-day tip comes below the rail, so the drive is never under the dock; the very first lesson ends here too. The journal line, the voice note, the real-life tips and
 // the honest note that mastery is checked elsewhere are one tap away ("More"). Mastery is not touched. When the next
 // lesson would have nothing to do, the main action is the Journal's calm alternative (the bookshop), never a dead end.
-import { chaptersClosed, helpLangs, plotProgress, railHop, railView } from '@lw/core';
+import { chaptersClosed, helpLangs, plotProgress, railGate, railHop, railView } from '@lw/core';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { JourneyText, OutputAttempt, PlotChapter, StampRow, VisitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -34,6 +34,7 @@ import { RealLifeCard } from './RealLifeCard';
 import { NextTeaserFor } from './NextTeaser';
 import { plotLineId } from './plotText';
 import { usePlaceLevel } from './usePlaceLevel';
+import { useGateCount } from './useGate';
 import { useTour } from './useTour';
 
 /** ms before the train drives off: the stamp lands first (matches --hop-delay on the stamp moment, journey.css). */
@@ -43,13 +44,15 @@ const HOP_AT = 1300;
 const PlotScene = lazy(() => import('./PlotScene'));
 const TourCard = lazy(() => import('./TourCard'));
 
-export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, pieces = 0, rewards, chime, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; /** ADR-0080: play the "complete" chime (rewardSoundAllowed: screen context, sound on) */ chime: boolean; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
+export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, freshWords = [], pieces = 0, rewards, chime, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** ADR-0091 (Fable item 12): the new words met, for "1 new word — forma" */ freshWords?: readonly { text: string; lang?: string }[]; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; /** ADR-0080: play the "complete" chime (rewardSoundAllowed: screen context, sound on) */ chime: boolean; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const { tj, journey, plot, ready } = useJourney();
   const { profile, langs } = useProfile();
   const nav = useNav();
   const lvl = usePlaceLevel(lang);
+  // ADR-0091: the level estimate as it stood before this lesson — the drive toward a city that opens at a level starts there
+  const lvlBefore = usePlaceLevel(lang, sessionId);
   // the same rounding as the stored session (SessionRunner.finish: tenths of a minute)
   const [actual] = useState(() => Math.round((s.clock.now().getTime() - startedAt) / 6000) / 10);
   const minutes = Math.round(actual);
@@ -97,9 +100,19 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   }, [s, place?.id, profileId, sessionId]);
 
   const dayKey = s.clock.localDayKey(s.clock.now());
+  // ADR-0091: before and after this lesson, each with its own gate (the city that opens at a level) and the words
+  // learned on the way there then and now — the train drives a little toward it after every lesson
+  const stampsBefore = useMemo(() => (stamps && visit ? stamps.filter((x) => x.id !== visit.stamp.id) : undefined), [stamps, visit]);
+  const gateAfter = journey && stamps && lvl.ready ? railGate(journey, plot, stamps, dayKey, lvl.level) : undefined;
+  const gateBefore = journey && stampsBefore && lvlBefore.ready ? railGate(journey, plot, stampsBefore, dayKey, lvlBefore.level) : undefined;
+  const countAfter = useGateCount(lang, gateAfter);
+  const countBefore = useGateCount(lang, gateBefore, sessionId);
   const [after, before] = useMemo(
-    () => (journey && stamps && visit && lvl.ready ? [railView(journey, plot, stamps, dayKey, lvl.level), railView(journey, plot, stamps.filter((x) => x.id !== visit.stamp.id), dayKey, lvl.level)] : [undefined, undefined]),
-    [journey, plot, stamps, visit, dayKey, lvl.ready, lvl.level],
+    () =>
+      journey && stamps && stampsBefore && lvl.ready && lvlBefore.ready && countAfter.ready && countBefore.ready
+        ? [railView(journey, plot, stamps, dayKey, lvl.level, countAfter.count), railView(journey, plot, stampsBefore, dayKey, lvlBefore.level, countBefore.count)]
+        : [undefined, undefined],
+    [journey, plot, stamps, stampsBefore, dayKey, lvl.ready, lvl.level, lvlBefore.ready, lvlBefore.level, countAfter.ready, countAfter.count, countBefore.ready, countBefore.count],
   );
   // never backwards on screen (a level estimate that dropped shows the token staying put)
   const hop = before && after ? railHop(before, after) : undefined;
@@ -110,6 +123,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   // mode keeps it quiet in the adapter). Leaving the screen stops it.
   const sound = hopSound(hop, chime, s.appearance.resolve(s.appearance.readPrefs()).motion === 'reduced');
   const driveStops = after && journey ? railStops(after, journey) : [];
+  const readerGloss = (x: JourneyText) => (profile ? glossOf(x, helpLangs(profile)) : x.text);
   const driveS = sound && hop ? railDriveSeconds(driveStops.length, hop.from, hop.at, driveStops.findIndex((x) => x.kind === 'next')) : 0;
   // ADR-0089: the drive is seen — the rail comes into view (above the dock) as soon as it is drawn, before the train leaves
   const railShown = !!(after && hop);
@@ -151,7 +165,8 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const city = g(place.city);
   const date = dateLabel(visit?.stamp.ts ?? s.clock.now().getTime(), uiLang);
   const line = visit?.entry.line;
-  const stops = after && journey ? railStops(after, journey) : [];
+  const stops = after && journey ? railStops(after, journey, readerGloss) : [];
+  const newWord = fresh === 1 && freshWords.length === 1 ? { text: freshWords[0]!.lang ? freshWords[0]!.text : tl ? tl.text.typography.display(freshWords[0]!.text) : freshWords[0]!.text, lang: freshWords[0]!.lang ?? bcp } : undefined;
   const glossStop = (id: string) => {
     const p = journey?.places.find((x) => x.id === id);
     return p ? g(p.city) : journey && id === stops[0]?.id ? g(journey.rail.origin.city) : '';
@@ -169,6 +184,9 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
     <main className="screen j-moment j-moment-a" data-testid="stamp-moment" data-place={placeId}>
       <span className="j-burst" aria-hidden="true" />
       <Confetti />
+      {/* ADR-0091 (Fable item 15): the first screen is one block as tall as the space above the dock, so the optional
+          walk below it starts under the dock (never half cut above it) and comes up whole when scrolled to */}
+      <div className="j-moment-top">
       <div className="j-hero">{visit ? <Stamp fresh city={city} cityTl={place.city.text} placeTl={place.name.text} date={date} tlLang={bcp} label={tj('journey.stamp.label', { city, date })} size={168} /> : <span className="j-hero-wait" aria-hidden="true" />}</div>
       <h1>
         {tj(visit && !visit.firstVisit ? 'journey.stamp.again' : 'journey.stamp.title', { city: place.city.text })}
@@ -180,6 +198,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
         minutes={actual}
         recalled={retrievals}
         fresh={fresh}
+        {...(newWord ? { newWord } : {})}
         {...(rewards ? { rewards } : {})}
         rail={
           <div ref={railRef} className="j-moment-rail">
@@ -244,6 +263,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
           </p>
         </div>
       </details>
+      </div>
       {/* learner check S2-6: the main action is docked at the bottom edge, so it is on the first screen at any height */}
       <div className="j-dock j-dock-two">
         <button

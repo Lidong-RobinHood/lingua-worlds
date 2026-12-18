@@ -137,4 +137,5 @@ export const shellEn = {
   'finish.bestComboInfo': 'Most right answers in a row: {n}',
   'finish.personalBest': 'New personal best: {n} in a row!',
   'home.audioOnly': 'Audio only',
+  'finish.newWord': 'new word',
 } as const;

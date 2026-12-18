@@ -55,7 +55,7 @@ export function ScriptOffer({ entry }: { entry: PackEntry }) {
         </InfoButton>
       </div>
       <div className="row">
-        <button type="button" className="btn btn-primary" data-testid="script-offer-start" onClick={() => nav.go(`/script/${encodeURIComponent(lang)}`)}>
+        <button type="button" className="btn" data-testid="script-offer-start" onClick={() => nav.go(`/script/${encodeURIComponent(lang)}`)}>
           {t(started ? 'script.offer.resume' : 'script.offer.start')}
         </button>
         <button type="button" className="btn" data-testid="script-offer-skip" onClick={dismiss}>

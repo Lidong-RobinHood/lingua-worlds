@@ -70,11 +70,15 @@
 /* ADR-0090: a language name never breaks mid-word — the size follows the screen and the little train shrinks first */
 .onb-dest-tl { font: 800 clamp(1.25rem, 6.4vw, 2rem)/1.1 var(--font-text); overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .onb-dest-ui { font-size: var(--t-sm); color: var(--c-text-muted); display: flex; flex-wrap: wrap; gap: var(--s-1); align-items: center; }
-.onb-dest-city { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-sm); font-weight: 700; color: var(--c-text); }
+.onb-dest-city { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; font-size: var(--t-sm); font-weight: 700; color: var(--c-text); }
+/* ADR-0091 (Fable leftover 7): the first stop "京都" and its reading "· Kyoto" each stay whole; at 320 the reading wraps as a unit */
+.onb-dest-city > span:not(.sr-only) { white-space: nowrap; }
 .onb-dest-city .icon { color: var(--pk); }
 /* ADR-0089: the reader's name of the city, small (京都 · Kyoto) */
 .onb-dest-gloss { font-weight: 500; color: var(--c-text-muted); }
 .onb-dest-gloss::before { content: '· '; }
+/* when the reading wraps under the city (320 px), it lines up under the name without a leading dot */
+@media (max-width: 340px) { .onb-dest-city { display: grid; grid-template-columns: auto auto; justify-content: start; } .onb-dest-gloss { grid-column: 2; } .onb-dest-gloss::before { content: none; } }
 .onb-ticket-gloss { display: block; font: 500 var(--t-xs)/1.2 var(--font-ui); color: var(--c-text-muted); }
 .onb-dest-train { flex: 0 1 64px; min-width: 32px; width: 64px; height: 26px; }
 .onb-dest > .icon:last-child { flex: none; color: var(--c-text-muted); margin-right: var(--s-2); }

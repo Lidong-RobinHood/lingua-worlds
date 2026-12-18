@@ -4,7 +4,7 @@
 // at once (ADR-0089: one tap, one name "Board"; the place screen stays reachable from Trip and the ticket). Also
 // the rail's stops with their target-language names and the one sentence screen readers get for the drawing.
 import { RAIL_ORIGIN } from '@lw/core';
-import type { PackJourney, RailView } from '@lw/core';
+import type { JourneyText, PackJourney, RailView } from '@lw/core';
 import type { RailStopView } from '../../ui/components/journey/Rail';
 import type { TJ } from './context';
 
@@ -42,10 +42,15 @@ export function placeHref(lang: string, placeId: string, prefs: HomePrefs): stri
   return `/place/${encodeURIComponent(lang)}/${encodeURIComponent(placeId)}?minutes=${prefs.minutes}&context=${ctx}${prefs.sound === 'off' ? '&sound=off' : ''}`;
 }
 
-/** The rail's stops with their names in the target language (the departure, places, cities still coming). */
-export function railStops(view: RailView, journey: PackJourney): RailStopView[] {
-  const name = (id: string) => (id === RAIL_ORIGIN ? journey.rail.origin.city.text : (journey.places.find((p) => p.id === id)?.city.text ?? journey.upcoming?.stops.find((u) => u.id === id)?.city.text ?? ''));
-  return view.stops.map((x) => ({ id: x.id, kind: x.kind, name: name(x.id) }));
+/** The rail's stops with their names in the target language (the departure, places, cities still coming); with
+ *  `gloss`, a name in another script also carries the reader's reading ("京都" + "Kyoto", ADR-0091). */
+export function railStops(view: RailView, journey: PackJourney, gloss?: (x: JourneyText) => string): RailStopView[] {
+  const city = (id: string) => (id === RAIL_ORIGIN ? journey.rail.origin.city : (journey.places.find((p) => p.id === id)?.city ?? journey.upcoming?.stops.find((u) => u.id === id)?.city));
+  return view.stops.map((x) => {
+    const c = city(x.id);
+    const reading = c && gloss ? gloss(c) : '';
+    return { id: x.id, kind: x.kind, name: c?.text ?? '', ...(reading && c && reading !== c.text ? { reading } : {}) };
+  });
 }
 
 /** One sentence for screen readers: every stop with its state, the next one with its visit count. */
@@ -75,4 +80,24 @@ export function stampAction(prefs: HomePrefs, steps: number | undefined): 'next'
 /** ADR-0083: the hop's sound plays only when the token really moves on, with reward sounds allowed and full motion. */
 export function hopSound(hop: { from: number; at: number } | undefined, chime: boolean, reducedMotion: boolean): boolean {
   return !!hop && chime && !reducedMotion && hop.at - hop.from > 1e-6;
+}
+
+/** ADR-0091 (Fable item 20): journal pages of the same place on the same day show as one stamp "×n" (newest first, as
+ *  the pages come); each page's line and facts stay inside it. */
+export function pageGroups<P extends { placeId: string; dayKey: string }>(pages: readonly P[]): { head: P; pages: P[] }[] {
+  const out: { head: P; pages: P[] }[] = [];
+  for (const p of pages) {
+    const last = out[out.length - 1];
+    if (last && last.head.placeId === p.placeId && last.head.dayKey === p.dayKey) last.pages.push(p);
+    else out.push({ head: p, pages: [p] });
+  }
+  return out;
+}
+
+/** ADR-0091 (Fable item 1): the rough width in ems of a name's longest word in a bold face (wide CJK/kana/hangul
+ *  characters one em, others about 0.62) — the ticket sizes the city name so that word never breaks. */
+export function longestWordEms(name: string): number {
+  const words = name.split(/[\s\u2010-\u2015-]+/).filter(Boolean);
+  const ems = (w: string) => [...w].reduce((n, ch) => n + ((ch.codePointAt(0) ?? 0) >= 0x2e80 ? 1 : 0.62), 0);
+  return Math.max(1, ...words.map(ems));
 }

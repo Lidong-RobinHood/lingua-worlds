@@ -3,16 +3,16 @@
 // next visit "any day you like", or — when every written chapter is closed — "still being written, visit any time".
 // Never a lock, a deadline or a count of anything missed (golden rule 11). "Read" opens the story sheet.
 // Level + visits (owner decision 9 Dec 2026): when the next stop opens at a level not reached yet, the card says so
-// calmly ("Next stop: <city> — it opens at <level>; keep practising"), with no "Go to" link.
+// calmly, with no "Go to" link; ADR-0091: "On the way to <city>: 12 of 30 words" (the level only when nothing is counted).
 import { helpLangs } from '@lw/core';
-import type { JourneyText, PlotProgress } from '@lw/core';
+import type { GateUnit, JourneyText, PlotProgress, RailToward } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { glossOf } from '../../ui/components/journey/vars';
 import { useJourney } from './context';
 import { stopCity } from './plotText';
 
-export function ChapterCard({ progress, todayPlaceId, levelLabel, onRead, onGo }: { progress: PlotProgress; /** where Board goes today */ todayPlaceId: string | undefined; /** the pack's level label of an `opensAt` */ levelLabel(d: number): string; onRead(): void; /** opens the step's place when Board goes elsewhere */ onGo(placeId: string): void }) {
+export function ChapterCard({ progress, todayPlaceId, levelLabel, toward, onRead, onGo }: { progress: PlotProgress; /** where Board goes today */ todayPlaceId: string | undefined; /** the pack's level label of an `opensAt` */ levelLabel(d: number): string; /** ADR-0091: learned on the way to a city that opens at a level */ toward?: RailToward & { unit: GateUnit }; onRead(): void; /** opens the step's place when Board goes elsewhere */ onGo(placeId: string): void }) {
   const { lang: uiLang } = useI18n();
   const { tj, journey } = useJourney();
   const { profile } = useProfile();
@@ -28,7 +28,10 @@ export function ChapterCard({ progress, todayPlaceId, levelLabel, onRead, onGo }
       : step.kind === 'visit'
         ? tj('journey.plot.next.visit', { n: step.visit, need: step.need })
         : step.kind === 'level'
-          ? tj('journey.plot.next.level', { city: stepCity, level: levelLabel(step.opensAt) })
+          ? // ADR-0091: the way there in words learned, never "keep practising"
+            toward && toward.placeId === step.placeId
+            ? tj('journey.plot.next.toward', { city: stepCity, count: tj(`journey.toward.${toward.unit}`, { n: toward.learned, total: toward.total }) })
+            : tj('journey.plot.next.level', { city: stepCity, level: levelLabel(step.opensAt) })
           : tj('journey.plot.next.wait', { n: cur.n, city: stepCity });
   return (
     <section className="j-chapter-card" data-testid="chapter-card" data-chapter={cur.n} data-state={cur.state} data-step={step.kind} aria-labelledby="j-chapter-h">
