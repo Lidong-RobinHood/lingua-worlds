@@ -703,3 +703,20 @@ the exam, AI-written labels and licence credits stay visible; screen readers sti
 screens in Spanish and Japanese: 666 → 450 visible explanatory sentences (most of the rest is learning content).
 **How to try it.** Open Trip, Practice → Mistakes or Settings and tap ⓘ beside a title or setting; on a fresh profile
 the Journal asks "How many days a week feel right?" — tap a number.
+
+## 2026-12-18 — Beginner-friendly fixes after Fable's walk-through
+
+**Card polish (ADR-0090, branch `ui/polish-1218`; Fable's items 6, 7, 12–17, 19, 23).** On a small phone in German
+nothing scrolls sideways any more: the five tab labels fit, the Library's sections are "Grammatik · Wortschatz · Ich
+kann", "Wohin?" no longer breaks "français" in the middle and the goal choices wrap. In lessons, every card's main
+button now looks the same and says **Next**; the big button at the bottom is solid down to the screen edge, so no text
+shows through under it. After **Can't listen**, the card says **Read** and asks "What does it mean?" instead of
+talking about listening. After the opening scene you see the verdict, the sentence and its meaning; **Say it** is one
+mic button with **Can't speak**, its explanations are behind ⓘ, and the scene of the day is under **More**. The "New"
+card shows a short name, one meaning and the example; notes, memory hooks and the Latin-America note are under
+**More**. The keyboard hint no longer shows on phones. Spanish accent letters are one tidy row (two even rows on the
+smallest phones), never a row that scrolls. Settings: the sound-effects text and the "Languages you know" intro are
+behind ⓘ.
+**How to try it.** Start a Spanish lesson at the desk: answer the opening scene, tap ⓘ on Say it and **More**; on a
+"New" card tap **More**; on a typing card look at the accent keys. In Settings switch to Deutsch and narrow the window
+to 320 px: Library, Me and Settings stay inside the screen.

@@ -114,7 +114,9 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 /* ADR-0090 (item 15): the big bottom button is an opaque dock — a page-coloured band (a second, spread shadow) fills the
    gutters and the gap down to the screen edge, so no card text shows through under or beside it while it sticks */
 .lesson .btn.bottom { --dock-edge: var(--c-line-edge); --dock-band: 0 calc(var(--s-3) + env(safe-area-inset-bottom, 0px)) 0 var(--s-4) var(--c-bg);
-  box-shadow: 0 var(--depth) 0 var(--dock-edge), var(--dock-band); }
+  box-shadow: 0 var(--depth) 0 var(--dock-edge), var(--dock-band);
+  /* the band reaches 28 px below the button: what follows the button starts below the band, never under it */
+  margin-bottom: calc(var(--s-3) + var(--s-4) + env(safe-area-inset-bottom, 0px)); }
 .lesson .btn-primary.bottom { --dock-edge: var(--c-primary-edge); }
 .lesson .btn.bottom:active:not(:disabled) { box-shadow: 0 0 0 transparent, 0 calc(var(--s-3) + env(safe-area-inset-bottom, 0px) - var(--depth)) 0 var(--s-4) var(--c-bg); }
 /* a disabled dock button stays opaque (opacity would let the text through): a muted fill instead */
@@ -130,7 +132,7 @@ td, th { padding: var(--s-2) var(--s-1); vertical-align: top; overflow-wrap: any
 :root[data-input='touch'] .keys-tip[data-keys] { display: none; }
 /* ADR-0090 (item 16): the keyboard hint only where a mouse or trackpad is the main pointer, even before the input-kind
    adapter has run */
-@media not (pointer: fine) { .keys-tip[data-keys] { display: none; } }
+@media not ((pointer: fine) and (hover: hover)), (max-width: 599px) { .keys-tip[data-keys] { display: none; } }
 .lesson .keys-tip { max-height: calc((1 - var(--kb-open, 0)) * 12em); overflow: hidden; }
 .answer-dock > .linkbtn { margin-top: 0; }
 /* learner check S2-1: the help ladder is never hidden behind the dock; the pieces bank lives inside the dock
