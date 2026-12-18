@@ -11,6 +11,7 @@ import { useNav } from '../../state/router';
 import { useServices, type PackEntry } from '../../state/services';
 import { placeLevelOf } from '../journey/usePlaceLevel';
 import { scriptKey, type ScriptProgress } from './ScriptCourse';
+import { InfoButton } from '../../ui/components/InfoButton';
 
 export function ScriptOffer({ entry }: { entry: PackEntry }) {
   const s = useServices();
@@ -44,10 +45,15 @@ export function ScriptOffer({ entry }: { entry: PackEntry }) {
   };
   return (
     <section className="card stack script-offer" data-testid="script-offer" aria-labelledby="script-offer-h">
-      <h2 id="script-offer-h" className="row-title">
-        {t(started ? 'script.offer.continue' : 'script.offer.title', { name })}
-      </h2>
-      <p className="small">{t('script.offer.body')}</p>
+      {/* ADR-0087: the title and two taps; what the course is opens behind ⓘ */}
+      <div className="title-row">
+        <h2 id="script-offer-h" className="row-title">
+          {t(started ? 'script.offer.continue' : 'script.offer.title', { name })}
+        </h2>
+        <InfoButton about={name}>
+          <p>{t('script.offer.body')}</p>
+        </InfoButton>
+      </div>
       <div className="row">
         <button type="button" className="btn btn-primary" data-testid="script-offer-start" onClick={() => nav.go(`/script/${encodeURIComponent(lang)}`)}>
           {t(started ? 'script.offer.resume' : 'script.offer.start')}
