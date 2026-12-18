@@ -17,14 +17,14 @@ describe('seedUnitOf / introOf', () => {
   });
   it('passes the unit example and its translation through; the translation language is the one whose gloss equals `meaning`', () => {
     const ex: ContentUnitRow = { id: 'xx.gram.G2', kind: 'grammar', difficulty: 50, json: { record: { form: 'X-po', meaning: 'only X', glosses: { yy: 'nur X', qq: 'only X' }, examplePattern: 'Tako-po bala.', exampleTranslation: 'Only octopus, please.' } } };
-    expect(introOf(ex, ['yy'])).toEqual({ headline: 'X-po', meaning: 'nur X', meaningLang: 'yy', example: 'Tako-po bala.', exampleTranslation: 'Only octopus, please.', exampleTranslationLang: 'qq' });
+    expect(introOf(ex, ['yy'])).toEqual({ headline: 'X-po', notation: true, meaning: 'nur X', meaningLang: 'yy', example: 'Tako-po bala.', exampleTranslation: 'Only octopus, please.', exampleTranslationLang: 'qq' });
     // no example (or an empty one) → no example fields; a translation without an example is dropped
     expect(introOf(gram, ['de'])).not.toHaveProperty('example');
-    const noEx: ContentUnitRow = { id: 'xx.gram.G3', kind: 'grammar', difficulty: 50, json: { record: { form: 'Y', meaning: 'm', glosses: { qq: 'm' }, examplePattern: ' ', exampleTranslation: 'T' } } };
-    expect(introOf(noEx, ['qq'])).toEqual({ headline: 'Y', meaning: 'm', meaningLang: 'qq' });
+    const noEx: ContentUnitRow = { id: 'xx.gram.G3', kind: 'grammar', difficulty: 50, json: { record: { form: 'Yo', meaning: 'm', glosses: { qq: 'm' }, examplePattern: ' ', exampleTranslation: 'T' } } };
+    expect(introOf(noEx, ['qq'])).toEqual({ headline: 'Yo', meaning: 'm', meaningLang: 'qq' });
     // example without a translation: shown alone
-    const exOnly: ContentUnitRow = { id: 'xx.gram.G4', kind: 'grammar', difficulty: 50, json: { record: { form: 'Z', meaning: 'm', glosses: { qq: 'm' }, examplePattern: 'Zo.', exampleTranslation: null } } };
-    expect(introOf(exOnly, ['qq'])).toEqual({ headline: 'Z', meaning: 'm', meaningLang: 'qq', example: 'Zo.' });
+    const exOnly: ContentUnitRow = { id: 'xx.gram.G4', kind: 'grammar', difficulty: 50, json: { record: { form: 'Za', meaning: 'm', glosses: { qq: 'm' }, examplePattern: 'Zo.', exampleTranslation: null } } };
+    expect(introOf(exOnly, ['qq'])).toEqual({ headline: 'Za', meaning: 'm', meaningLang: 'qq', example: 'Zo.' });
   });
   // learner check round 6 (N4): a grammar `form` that is a name in another language (the pack's `grammarFormLang`, e.g.
   // the curriculum's notes language) gives way to the short title in the app language; without one it stays and says so
@@ -42,6 +42,16 @@ describe('seedUnitOf / introOf', () => {
     expect(introOf(named, ['yy'])).not.toHaveProperty('headlineLang');
     expect(introOf(lex, ['de'], 'en')).toMatchObject({ headline: 'kaba' });
     expect(introOf(lex, ['de'], 'en')).not.toHaveProperty('headlineLang');
+  });
+  // ADR-0092 (leftover 14): a target-language grammar form written as notation is flagged, so the new-item card can
+  // lead with a plain gloss and keep the notation under More; names (grammarFormLang) and words are never flagged
+  it('flags a grammar form that is notation', () => {
+    const n: ContentUnitRow = { id: 'xx.gram.G6', kind: 'grammar', difficulty: 3, json: { record: { form: 'N1waN2da', meaning: 'X is Y', glosses: { qq: 'X is Y' } } } };
+    expect(introOf(n, ['qq'])).toMatchObject({ headline: 'N1waN2da', notation: true });
+    expect(introOf(gram, ['de'])).toMatchObject({ notation: true });
+    expect(introOf(lex, ['de'])).not.toHaveProperty('notation');
+    const named: ContentUnitRow = { id: 'xx.gram.G7', kind: 'grammar', difficulty: 3, json: { record: { form: 'V + inf', meaning: 'm', glosses: { qq: 'm', yy: 'mm' } } } };
+    expect(introOf(named, ['yy'], 'qq')).not.toHaveProperty('notation');
   });
 });
 

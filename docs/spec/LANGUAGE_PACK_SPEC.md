@@ -395,7 +395,7 @@ interface PackHook { id: string; unitId: string; kind: 'mnemonic' | 'media' | 'c
 ### 3.17f Task cues (optional capability `cues`; ADR-0059)
 ```ts
 cues?: { load(): Promise<PackTaskCues> };   // content/seed/cues.json, loaded on demand
-interface PackTaskCues { kind: 'means' | 'shows'; items: Record<unitId, { p: string /* pattern, TL */; m: Record<lang, string> /* plain meaning */ }> }
+interface PackTaskCues { kind: 'means' | 'shows'; items: Record<unitId, { p: string /* pattern, TL */; m: Record<lang, string> /* plain meaning */; find?: true /* ADR-0092: m describes the grammar — the notice step says "Find: <p>" */ }> }
 ```
 Plain words a session card uses to say what to do, in the app language only: the fill-the-gap "Show the pattern" hint ("Use the pattern 〜に限って — 'just when (unluckily)'") and the notice instruction ("Tap the words that mean …"; `kind: 'shows'` → "Tap the words that show: …" for points described by their form, e.g. fr/es grammar). Every seed grammar unit gets a pattern and a meaning in every support language; AI-drafted, own words, unreviewed (the file says so). Missing → the unit gloss with bracket notes and placeholders removed (core `plainGloss`). Not evidence; the pattern hint counts as a hint (ALGORITHMS §3.3). `pnpm check:packs <id>` checks it in both tiers.
 

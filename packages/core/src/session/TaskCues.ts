@@ -16,6 +16,11 @@ export interface PackTaskCue {
   forms?: { p: string; keys: string[]; m?: Record<string, string> }[];
   /** the unit treats its forms as interchangeable in the same slot: the checker accepts either (pack data, ADR-0059) */
   same?: true;
+  /**
+   * ADR-0092: the meaning describes the grammar ("i-adjective, describes a noun") rather than saying what the words
+   * mean; the notice step then asks to find the pattern (`kind: 'find'`) instead of quoting the description.
+   */
+  find?: true;
 }
 
 /**
@@ -33,7 +38,21 @@ export interface TaskCue {
   meaning: string;
   /** language of `meaning` (the app language unless the data has no text in it) */
   meaningLang: string;
-  kind: 'means' | 'shows';
+  /** 'find' (ADR-0092): the meaning is a grammar description — instructions name the pattern instead */
+  kind: 'means' | 'shows' | 'find';
+}
+
+/** ADR-0092: the pattern as a "Find: …" target — bracketed notes written in Latin letters ("(adj.)") are dropped. */
+export function findPattern(pattern: string): string {
+  return pattern.replace(/\s*\([A-Za-z][A-Za-z.\s/-]*\)/g, '').trim() || pattern.trim();
+}
+
+/**
+ * ADR-0092 (Fable pass 2, leftover 14): a grammar form written as notation — a standalone capital placeholder (N1, A-,
+ * V, X) or a "+" between parts — reads as a formula, not as a headline for a beginner.
+ */
+export function isNotation(form: string): boolean {
+  return /(?<![A-Za-z])[A-Z](?![A-Za-z])/.test(form) || form.includes('+');
 }
 
 /**
@@ -89,7 +108,7 @@ export function taskCueFor(i: { unitId: string; glosses?: Readonly<Record<string
   const base = i.cues?.items[i.unitId];
   const form = cueForm(base, i.answer);
   const cue = base && form ? { ...base, p: form.p, m: { ...base.m, ...(form.m ?? {}) } } : base;
-  const kind = cue ? (i.cues?.kind ?? 'means') : 'means';
+  const kind = cue?.find && cue.p ? 'find' : cue ? (i.cues?.kind ?? 'means') : 'means';
   const pattern = cue?.p ? { pattern: cue.p } : {};
   const glosses = i.glosses ?? {};
   for (const l of i.langs) {

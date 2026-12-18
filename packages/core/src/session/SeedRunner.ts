@@ -12,7 +12,7 @@ import { onRampActive, onRampCeiling, onRampPick, sentenceTokens } from './OnRam
 import { checkMeaning, glossAlternatives, typoMatch } from '../engine/answerCheck';
 import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, piecesTokenizer, type PiecePoolEntry } from './Pieces';
 import { helpLangs } from '../profile/appLanguage';
-import { equivalentAnswers, plainGloss, type PackTaskCues } from './TaskCues';
+import { equivalentAnswers, isNotation, plainGloss, type PackTaskCues } from './TaskCues';
 import { uuidv7 } from '../util/ids';
 import { unlockAfterApply } from '../scheduler/FacetService';
 import { buryAfterReview, isBuried, leakedUnits } from '../scheduler/SiblingService';
@@ -131,6 +131,8 @@ export interface UnitIntro {
   meaningLang: string;
   /** The unit's own example sentence (curriculum `examplePattern`, target language). */
   example?: string;
+  /** ADR-0092: the headline is a target-language grammar form written as notation (N1はN2です): lead with a gloss. */
+  notation?: true;
   /** Its translation (curriculum `exampleTranslation`), written in the language of `meaning`. */
   exampleTranslation?: string;
   /** That language: the gloss key whose text equals `meaning` (no language literal needed); absent when none matches. */
@@ -157,8 +159,10 @@ export function introOf(row: ContentUnitRow, supportLangs: string[], grammarForm
   const example = typeof rec.examplePattern === 'string' && rec.examplePattern.trim() ? rec.examplePattern.trim() : undefined;
   const translation = example && typeof rec.exampleTranslation === 'string' && rec.exampleTranslation.trim() ? rec.exampleTranslation.trim() : undefined;
   const translationLang = translation && typeof rec.meaning === 'string' ? Object.keys(glosses).find((l) => glosses[l] === rec.meaning) : undefined;
+  const notation = row.kind === 'grammar' && !named && typeof rec.form === 'string' && isNotation(rec.form);
   return {
     headline,
+    ...(notation ? { notation: true as const } : {}),
     ...(headlineLang ? { headlineLang } : {}),
     ...(headlineOnlyIn ? { headlineOnlyIn } : {}),
     ...(reading && !headlineLang ? { reading } : {}),
