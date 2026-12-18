@@ -225,7 +225,8 @@ test('E20: ja + fr seed only, sound on and off, 2/5 min → complete floor repor
     const r = await runSession(page, lang, {
       onFloor: async () => {
         floorScreens++;
-        await expect(page.getByText('Written by AI · not yet checked')).toBeVisible();
+        // the folded chapter opening at a place (ADR-0089) carries its own label too: check the visible one
+        await expect(page.getByText('Written by AI · not yet checked').locator('visible=true').first()).toBeVisible();
       },
     });
     expect(r.floor).toEqual(expect.arrayContaining(['opener', 'natural', 'culture']));
