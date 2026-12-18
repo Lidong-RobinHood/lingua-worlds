@@ -36,11 +36,10 @@ test('N2: the stamp moment of a repeat visit opens at the top with "Back in …"
 test('N2: the first lesson finish opens at the top with its heading visible (320 × 568)', async ({ page }) => {
   test.setTimeout(180_000);
   await page.goto('./');
-  await page.getByRole('button', { name: 'Let’s start' }).click();
-  await page.getByTestId('pack-es').locator('button.choice').click();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
-  await page.getByRole('button', { name: /Start my first lesson/ }).click();
+  await page.getByTestId('start-board').click();
+  await page.getByTestId('pack-es').click();
+  await page.getByTestId('start-level-new').click();
+  await page.getByTestId('start-go').click();
   await passOpener(page);
   await runSession(page, 'es');
   await expect(page.getByTestId('session-finish')).toBeVisible();

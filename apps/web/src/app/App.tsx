@@ -10,6 +10,7 @@ import { WorldProvider } from '../state/world';
 import { ToastHost } from '../state/toast';
 import { tabOf } from '../ui/components/TabBar';
 import { Skeleton } from '../ui/components/Screen';
+import { ModeToggle } from '../ui/components/ModeToggle';
 
 // UI_SPEC §10: every screen is its own chunk, loaded when first opened.
 const Onboarding = lazy(() => import('../features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
@@ -27,6 +28,7 @@ const GrammarQuiz = lazy(() => import('../features/quiz/GrammarQuiz').then((m) =
 const MockExam = lazy(() => import('../features/exam/MockExam').then((m) => ({ default: m.MockExam })));
 const Settings = lazy(() => import('../features/settings/Settings').then((m) => ({ default: m.Settings })));
 const AiSettings = lazy(() => import('../features/settings/AiSettings').then((m) => ({ default: m.AiSettings })));
+const KnownLanguages = lazy(() => import('../features/settings/KnownLanguages').then((m) => ({ default: m.KnownLanguages })));
 const NetworkLog = lazy(() => import('../features/settings/NetworkLog').then((m) => ({ default: m.NetworkLog })));
 const PracticeList = lazy(() => import('../features/write/WriteList').then((m) => ({ default: m.PracticeList })));
 const WritingCoach = lazy(() => import('../features/write/WritingCoach').then((m) => ({ default: m.WritingCoach })));
@@ -170,8 +172,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   const profileValue = useMemo(() => ({ ...profile, ...(current ? { currentLang: current } : {}), switchLang }), [profile, current, switchLang]);
   let screen;
   if (profile.loading) screen = null;
-  else if (!profile.profile) screen = <Onboarding step={head === 'onboarding' ? arg : undefined} />;
-  else if (head === 'welcome' || head === 'onboarding') screen = <Onboarding step={arg} />;
+  else if (!profile.profile) screen = <Onboarding step={head === 'onboarding' ? arg : undefined} modeToggle={<ModeToggle testId="welcome-mode-toggle" />} />;
+  else if (head === 'welcome' || head === 'onboarding') screen = <Onboarding step={arg} modeToggle={<ModeToggle testId="welcome-mode-toggle" />} />;
   else if (!contentReady) screen = <Skeleton label={i18n.t('common.loading')} />;
   else if (head === 'session' && arg) screen = <SessionRunner key={arg === 'new' ? `new-${query.lang}` : arg} id={arg} query={query} />;
   // ADR-0056 phase 3: arriving at a place
@@ -192,6 +194,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'talk') screen = <PracticeList key="talk" kind="talk" />;
   else if (head === 'settings' && arg === 'ai') screen = <AiSettings />;
   else if (head === 'settings' && arg === 'netlog') screen = <NetworkLog />;
+  else if (head === 'settings' && arg === 'known') screen = <KnownLanguages />;
   else if (head === 'quests') screen = <QuestBoard />;
   else if (head === 'calendar' && arg) screen = <CalendarView key={arg} lang={arg} />;
   else if (head === 'culture' && arg) screen = <CultureShelf key={arg} lang={arg} />;

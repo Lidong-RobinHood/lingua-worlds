@@ -90,7 +90,7 @@ test('E10: export → delete all data → import gives the same cards and events
   const file = await (await download).path();
   await page.getByRole('button', { name: 'Delete all data' }).click();
   await page.getByRole('button', { name: 'Delete everything' }).click();
-  await page.getByRole('heading', { name: 'Welcome' }).waitFor();
+  await page.getByTestId('start-welcome').waitFor(); // ADR-0086: the Welcome of the 3-tap start
   expect(await dump(page, 'lingua-worlds:lang-es', 'reviewLog')).toEqual([]);
 
   const chooser = page.waitForEvent('filechooser');
@@ -117,7 +117,7 @@ test('E15: default settings, mixed use → request log empty, no request to othe
   await page.getByTestId('sheet-close').click();
   // About moved into Settings (ADR-0048)
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('button', { name: 'About' }).click();
+  await page.getByRole('button', { name: /^About Version/ }).click();
   await expect(page.getByText(/written by AI, not yet checked: \d+ %/).first()).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: /Back/ }).click();

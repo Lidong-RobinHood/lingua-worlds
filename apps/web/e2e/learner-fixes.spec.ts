@@ -54,29 +54,32 @@ test('ES: Practice lists Write & talk; Settings Back returns to Me when opened f
 
 // Level step honesty: the note "Starter content here is around …" appears only when a pack's content starts above the
 // chosen level (logic: startsAbove, levelSpan.test.ts). Since the level fill (owner, 9 Dec 2026) every pack starts at
-// N5 / A1, so beginners see no note anywhere — on the level step, the first lesson or Today's plan card.
-test('level step honesty: with content from the first level, JA and ES beginners see no coverage note; first lesson neither', async ({ page }) => {
-  test.setTimeout(90_000);
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Let’s start' }).click();
-  await page.getByTestId('pack-ja').locator('button.choice').click();
-  await page.getByTestId('pack-es').locator('button.choice').click();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByTestId('level-ja').getByRole('button', { name: 'Just starting', exact: true }).click();
-  await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
-  await expect(page.getByTestId('level-coverage')).toHaveCount(0);
-  // every level stays offered
-  await expect(page.getByTestId('level-ja').getByRole('button', { name: /N5/ })).toBeVisible();
-  await axe(page);
-  await page.getByRole('button', { name: /Start my first lesson/ }).click();
-  await page.getByTestId('floor-opener').waitFor();
-  await expect(page.getByTestId('level-coverage')).toHaveCount(0);
-  await endLesson(page);
-  await page.goto('./#/');
-  await expect(page.getByTestId('plan-card')).toBeVisible();
-  await expect(page.getByTestId('plan-card').getByTestId('level-coverage')).toHaveCount(0);
-  await axe(page);
-});
+// N5 / A1, so beginners see no note anywhere — on the ticket (ADR-0086), the first lesson or the Journal.
+for (const lang of ['ja', 'es'] as const) {
+  test(`level step honesty (${lang}): with content from the first level, a beginner sees no coverage note; first lesson neither`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.goto('./');
+    await page.getByTestId('start-board').click();
+    await page.getByTestId(`pack-${lang}`).click();
+    // every level stays offered behind "I know a lot"
+    await page.getByTestId('start-level-lot').click();
+    await expect(page.getByTestId(`level-${lang}`).getByRole('button').first()).toBeVisible();
+    if (lang === 'ja') await expect(page.getByTestId('level-ja').getByRole('button', { name: /N5/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Back' }).click();
+    await page.getByTestId('start-level-new').click();
+    await page.getByTestId('start-ticket').waitFor();
+    await expect(page.getByTestId('level-coverage')).toHaveCount(0);
+    await axe(page);
+    await page.getByTestId('start-go').click();
+    await page.getByTestId('floor-opener').waitFor();
+    await expect(page.getByTestId('level-coverage')).toHaveCount(0);
+    await endLesson(page);
+    await page.goto('./#/');
+    await expect(page.getByTestId('plan-card')).toBeVisible();
+    await expect(page.getByTestId('plan-card').getByTestId('level-coverage')).toHaveCount(0);
+    await axe(page);
+  });
+}
 
 // Learner check S3 (7 Dec 2026): on Practice a language name such as 日本語 is never split over two lines and a last tile
 // on its own fills its row (no lone empty cell); the "Guess first" badge is neutral, never the pack's crimson accent (fr).

@@ -71,63 +71,70 @@ export interface OnboardOpts {
   tour?: boolean;
 }
 
-/** Level pill text in the first-win onboarding: 'beginner' → "Just starting"; others are the pack labels ("A1", "N2 (≈ B1–B2)"). */
+/** Level pill text in the "I know a lot" list and in My languages: the pack labels ("A1", "N2 (≈ B1–B2)"). */
 const levelPill = (l: string) => (l === 'beginner' ? 'Just starting' : l);
 
+/** ADR-0086 tap 2: "New to it", or "I know a lot" → the pack's level label. */
+export async function chooseStartLevel(page: Page, id: string, level: string | undefined): Promise<void> {
+  if (!level || level === 'beginner' || level === 'Just starting') return page.getByTestId('start-level-new').click();
+  await page.getByTestId('start-level-lot').click();
+  await page.getByTestId(`level-${id}`).getByRole('button', { name: level, exact: true }).click();
+}
+
 /**
- * UI_SPEC §3.1 "first win first" (ADR-0048): welcome → pick languages → level → "Skip for now" (tests start without a
- * session) → goal → languages you know → keep data → app language (the one help language, ADR-0059) → done.
+ * UI_SPEC §3.1 "3-tap start" (ADR-0086): Welcome → Board → the first pack's ticket card → level → the ticket →
+ * "Skip for now" (tests start without a session) → the Journal. Further packs are added through My languages and the
+ * languages you know through Settings → Languages you know (both moved out of the first run); `placement` then opens
+ * "Check my level" for the study packs, as the old last step did.
  */
 export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
+  const [first, ...rest] = o.packs;
+  if (!first) throw new Error('onboard: at least one pack');
   await page.goto('./');
-  await page.getByRole('heading', { name: 'Welcome' }).waitFor();
-  await page.getByRole('button', { name: 'Let’s start' }).click();
-  for (const p of o.packs) {
-    const card = page.getByTestId(`pack-${p.id}`);
-    await card.locator('button.choice').click();
-    if (p.role === 'trial') await card.getByRole('button', { name: 'Just try it', exact: true }).click();
-  }
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'Where are you now?' }).waitFor();
-  for (const p of o.packs) {
-    if (p.role === 'study' && p.level) await page.getByTestId(`level-${p.id}`).getByRole('button', { name: levelPill(p.level), exact: true }).click();
-  }
-  const skip = page.getByRole('button', { name: 'Skip for now' });
-  if (await skip.isVisible()) await skip.click();
-  else await page.getByRole('button', { name: 'Continue' }).click();
-  // daily goal
-  await page.getByRole('heading', { name: 'Daily goal' }).waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  // languages you know (the app language is already there as native)
-  await page.getByRole('heading', { name: 'Your languages' }).waitFor();
-  for (const l of o.extraLangs ?? []) {
+  await page.getByTestId('start-board').click();
+  if (first.role === 'trial') await page.getByTestId('start-trial').click();
+  await page.getByTestId(`pack-${first.id}`).click();
+  if (first.role === 'study') await chooseStartLevel(page, first.id, first.level);
+  await page.getByTestId('start-ticket').waitFor();
+  await page.getByTestId(first.role === 'trial' ? 'start-go' : 'start-skip').click();
+  await page.getByTestId('journal').waitFor();
+  if (!o.tour) await skipTour(page);
+  if (!rest.length && !o.extraLangs?.length && !o.placement) return;
+  for (const p of rest) {
+    await page.evaluate(() => (location.hash = '#/languages'));
     await page.getByRole('button', { name: 'Add a language' }).click();
-    const sheet = page.getByTestId('add-known');
-    await sheet.getByLabel('Search languages').fill(l.name);
-    // the sheet slides up (ADR-0048): a click during the slide can land its mousedown and mouseup on different spots
-    // and be lost (CI flake in E3), so wait for the slide to end and for the sheet to close
+    const sheet = page.getByTestId('add-lang');
     await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
-    await sheet.getByRole('button', { name: l.name, exact: true }).click();
-    await sheet.waitFor({ state: 'detached' });
-    await page.getByRole('group', { name: `Level: ${l.name}` }).getByRole('button', { name: l.level, exact: true }).click();
+    await sheet.getByTestId(`add-${p.id}`).click();
+    if (p.role === 'trial') await sheet.getByRole('button', { name: 'Just try it', exact: true }).click();
+    else await sheet.getByRole('button', { name: levelPill(p.level ?? 'beginner'), exact: true }).click();
+    await sheet.getByRole('button', { name: 'Add', exact: true }).click();
+    await page.getByTestId('lang-added').waitFor();
   }
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'Keep your data' }).waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'App language' }).waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  // ADR-0066: the optional AI step; Continue skips it
-  await page.getByRole('heading', { name: 'AI helpers' }).waitFor();
-  await page.getByRole('button', { name: 'Continue' }).click();
+  if (o.extraLangs?.length) {
+    await page.evaluate(() => (location.hash = '#/settings/known'));
+    for (const l of o.extraLangs) {
+      await page.getByRole('button', { name: 'Add a language' }).click();
+      const sheet = page.getByTestId('add-known');
+      await sheet.getByLabel('Search languages').fill(l.name);
+      // the sheet slides up (ADR-0048): a click during the slide can land its mousedown and mouseup on different spots
+      // and be lost (CI flake in E3), so wait for the slide to end and for the sheet to close
+      await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+      await sheet.getByRole('button', { name: l.name, exact: true }).click();
+      await sheet.waitFor({ state: 'detached' });
+      await page.getByRole('group', { name: `Level: ${l.name}` }).getByRole('button', { name: l.level, exact: true }).click();
+      await expect(page.getByRole('group', { name: `Level: ${l.name}` }).getByRole('button', { name: l.level, exact: true })).toHaveAttribute('aria-pressed', 'true');
+    }
+  }
   if (o.placement) {
-    await page.getByRole('button', { name: 'Check my level' }).click();
+    const study = o.packs.filter((p) => p.role === 'study').map((p) => p.id);
+    await page.evaluate((h) => (location.hash = h), `#/placement/${study[0]}?then=${study.slice(1).join(',')}`);
     // UI_SPEC §3.4 (M4): length choice; the quick 5-minute check is preselected
     await page.getByRole('button', { name: 'Begin' }).click();
     return;
   }
-  await page.getByRole('button', { name: 'Go to home' }).click();
+  await page.evaluate(() => (location.hash = '#/'));
   await page.getByTestId('journal').waitFor();
-  if (!o.tour) await skipTour(page);
 }
 
 /** ADR-0062 §4: the first-day tour shows on the first Journal of a new profile; "Skip the tour" ends it for good. */
