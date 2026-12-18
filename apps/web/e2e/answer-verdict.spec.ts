@@ -34,10 +34,9 @@ for (const width of [839, 500]) {
           await page.getByTestId('intro-next').click();
           continue;
         }
-        for (const name of ['Got it', 'Continue']) {
-          const b = page.getByRole('button', { name, exact: true });
-          if (await b.isVisible()) await b.click();
-        }
+        // a card's own big button (Next since ADR-0090); the feedback panel's Next is pressed below, after it is read
+        const cont = page.locator('button.bottom').filter({ hasText: /^(Next|Continue)$/ }).first();
+        if (await cont.isVisible()) await cont.click();
         const notice = page.getByTestId('notice');
         if ((await notice.isVisible()) && (await notice.locator('button.seg').count()) > 0 && !(await notice.getByTestId('notice-verdict').isVisible())) {
           await notice.locator('button.seg').first().click();

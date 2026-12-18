@@ -5,9 +5,10 @@
 .meaning-line { margin: 0; animation: lw-tip-in var(--d-base) ease-out backwards; }
 @keyframes lw-tip-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .pattern-line, .meaning-line { animation: none; } }
-/* the Enter / Shift+Enter tip only where a physical keyboard is likely (a fine pointer that can hover) */
+/* the Enter / Shift+Enter tip only where a physical keyboard is likely (a fine pointer that can hover) and the screen is
+   not phone-sized (ADR-0090, item 16: a phone-sized window never shows it) */
 .keys-tip[data-keys='1'] { display: none; }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 600px) {
   .keys-tip[data-keys='1'] { display: block; }
 }
 .unreviewed-note { font-size: var(--t-xs); }
@@ -118,3 +119,6 @@
 /* ADR-0090: a "More" with nothing inside (no hook, no note for this item) is not shown */
 .card-more:has(> .stack:empty) { display: none; }
 .card-more > summary { list-style: none; cursor: pointer; }
+/* nothing animates inside a closed More: Chromium keeps a closed <details>' content rendered-but-skipped, so an entry
+   animation there would never finish (it held axe's wait for running animations in e2e) */
+.card-more:not([open]) > .stack, .card-more:not([open]) > .stack * { animation: none !important; }

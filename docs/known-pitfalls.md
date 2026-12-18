@@ -112,3 +112,10 @@ To check on the phone: open a place you have visited before from the Journal (an
 ## Lesson cards: animations inside a closed `<details>`; the card sting on iOS (17 Dec 2026, ADR-0082)
 - **Chromium never advances a CSS animation inside a closed `<details>`** (its content is skipped from rendering), so the animation's `finished` promise never settles. The e2e `axe()` helper waits for all finite animations before it measures, and hung until the test timed out (`word-details.spec.ts`, "es lesson …"). Rule: animate a fold-out's content only under `details[open]` (see `.fb-more[open] > .stack` in `tasks.css`).
 - **Open, check on the iPhone (Home Screen app) — not yet verified on a device:** the card sting is started from the card change (a React effect right after the "Next" tap, not inside the tap handler itself). It uses the same `wake()` path as the reward chime, which keeps the context alive once a gesture unlocked it. Check that the sting is heard on card 2, after the screen was locked and unlocked, and that it never sounds over the target-language voice.
+
+## Chromium: CSS animations inside a closed `<details>` never finish (18 Dec 2026, ADR-0090)
+Chromium renders a closed `<details>`' content as "content-visibility: hidden" (skipped, not `display: none`), so a CSS
+entry animation on an element inside it starts but is never advanced: its `finished` promise stays pending. The e2e
+axe helper waits for all finite animations, so a page with such a folded "More" hung axe until the test timed out
+(romaji-jmdict, word-details on the JA opener). Fix: `.card-more:not([open])` switches animations off for its content
+(`features/session/tasks.css`). Any new disclosure that hides animated content should do the same.
