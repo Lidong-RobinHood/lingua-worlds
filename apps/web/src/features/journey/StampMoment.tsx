@@ -2,12 +2,14 @@
 // gets its stamp ("I was there" — a visit, never a score, never taken away), shown big; three big numbers (recalled,
 // new, most in a row) count up; then the night train drives along the rail to where the stamps now put it (ADR-0083
 // addendum: a soft clack-clack when reward sounds are allowed; reduced motion shows the new place at once, silently),
-// and ONE button, "Next stop",
-// starts the next lesson the way the Journal's Board does. The journal line, the voice note, the real-life tips and
+// and ONE gold button, "Board" (ADR-0089: one name for every start),
+// starts the next lesson straight away, the way the Journal's Board does. ADR-0089 (Fable item 3): the rail sits right
+// under the title and the numbers, is scrolled into view before the train drives, the stamp shrinks on short screens
+// and the first-day tip comes below the rail, so the drive is never under the dock; the very first lesson ends here too. The journal line, the voice note, the real-life tips and
 // the honest note that mastery is checked elsewhere are one tap away ("More"). Mastery is not touched. When the next
 // lesson would have nothing to do, the main action is the Journal's calm alternative (the bookshop), never a dead end.
 import { chaptersClosed, helpLangs, plotProgress, railHop, railView } from '@lw/core';
-import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { JourneyText, OutputAttempt, PlotChapter, StampRow, VisitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -61,6 +63,8 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   /** ADR-0062: the chapter this visit closed (its end scene and clue play here), with its number */
   const [closed, setClosed] = useState<{ chapter: PlotChapter; n: number } | undefined>();
   const tour = useTour('stamp');
+  /** the rail's box: scrolled into view before the train drives off (ADR-0089) */
+  const railRef = useRef<HTMLDivElement>(null);
   const place = journey?.places.find((p) => p.id === placeId);
   const profileId = profile?.id;
 
@@ -107,6 +111,11 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const sound = hopSound(hop, chime, s.appearance.resolve(s.appearance.readPrefs()).motion === 'reduced');
   const driveStops = after && journey ? railStops(after, journey) : [];
   const driveS = sound && hop ? railDriveSeconds(driveStops.length, hop.from, hop.at, driveStops.findIndex((x) => x.kind === 'next')) : 0;
+  // ADR-0089: the drive is seen — the rail comes into view (above the dock) as soon as it is drawn, before the train leaves
+  const railShown = !!(after && hop);
+  useEffect(() => {
+    if (railShown) railRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [railShown]);
   useEffect(() => {
     if (!sound || !driveS) return;
     let started = false;
@@ -161,14 +170,28 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
       <span className="j-burst" aria-hidden="true" />
       <Confetti />
       <div className="j-hero">{visit ? <Stamp fresh city={city} cityTl={place.city.text} placeTl={place.name.text} date={date} tlLang={bcp} label={tj('journey.stamp.label', { city, date })} size={168} /> : <span className="j-hero-wait" aria-hidden="true" />}</div>
-      <h1>{tj(visit && !visit.firstVisit ? 'journey.stamp.again' : 'journey.stamp.title', { city: place.city.text })}</h1>
-      <FinishFacts sessionId={sessionId} minutes={actual} recalled={retrievals} fresh={fresh} {...(rewards ? { rewards } : {})} />
+      <h1>
+        {tj(visit && !visit.firstVisit ? 'journey.stamp.again' : 'journey.stamp.title', { city: place.city.text })}
+        {/* the reading for a beginner (京都 → Kyoto): the reader's name of the city, small (ADR-0089) */}
+        {city !== place.city.text && <small className="j-h1-gloss">{city}</small>}
+      </h1>
+      <FinishFacts
+        sessionId={sessionId}
+        minutes={actual}
+        recalled={retrievals}
+        fresh={fresh}
+        {...(rewards ? { rewards } : {})}
+        rail={
+          <div ref={railRef} className="j-moment-rail">
+            {after && hop && journey && <Rail stops={stops} at={hop.at} from={hop.from} {...(after.visit ? { visit: after.visit } : {})} tlLang={bcp} label={railLabel(after, stops, tj, glossStop)} testId="stamp-rail" />}
+          </div>
+        }
+      />
       {tour.tip === 3 && visit && (
         <Suspense fallback={null}>
           <TourCard tip={3} text={tj('journey.tour.3')} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(4) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
         </Suspense>
       )}
-      {after && hop && journey && <Rail stops={stops} at={hop.at} from={hop.from} {...(after.visit ? { visit: after.visit } : {})} tlLang={bcp} label={railLabel(after, stops, tj, glossStop)} testId="stamp-rail" />}
       {closed?.chapter.end && (
         <Suspense fallback={null}>
           <PlotScene
@@ -206,7 +229,8 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
             ))}
           {visit && line && s.recorder && <VoiceNote lang={lang} entryId={visit.entry.id} profileId={profile.id} />}
           <p className="j-quiet">
-            {minutes < 1 ? '<1' : minutes} {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
+            {/* ADR-0089 (Fable item 25): a lesson counts as at least one minute */}
+            {Math.max(1, minutes)} {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
           </p>
           {pieces > 0 && (
             <p className="j-quiet" data-testid="end-pieces">
@@ -252,8 +276,8 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
         ) : (
           <button type="button" className="j-cta j-go" data-testid="stamp-next" ref={focusOnMount} onClick={next}>
             <span className="j-go-label">
-              {tj('journey.nextGo')}
               <Icon name="play" size={22} />
+              {tj('journey.boardGo')}
             </span>
           </button>
         )}

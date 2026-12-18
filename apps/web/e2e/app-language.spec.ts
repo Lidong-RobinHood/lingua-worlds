@@ -40,8 +40,7 @@ test('switching to Deutsch applies to every screen without a reload', async ({ p
   // a session card
   await tabbar.getByRole('button', { name: 'Tagebuch', exact: true }).click();
   await page.getByTestId('start').click();
-  await page.locator('[data-testid="place-go"], [data-testid="lesson"]').first().waitFor();
-  if (await page.getByTestId('place-go').isVisible()) await page.getByTestId('place-go').click();
+  await page.getByTestId('lesson').waitFor(); // Board goes straight into the lesson (ADR-0089)
   await expect(page.getByTestId('floor-opener').locator('.card-kicker')).toHaveText('Hör dir eine Szene an');
   expect(loads).toBe(0);
 });

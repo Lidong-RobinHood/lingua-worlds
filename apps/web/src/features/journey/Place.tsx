@@ -1,6 +1,6 @@
-// ADR-0056 §6 phase 3 — the place screen (UI_SPEC §3.2): arriving at today's place. The scene fills the train
-// window, the guide says one line in the target language, the ticket's plan is repeated (steps and minutes) and ONE
-// button starts the visit: the normal mixed session (ALGORITHMS §9) with this place as its scene. The session ends on
+// ADR-0056 §6 phase 3 — the place screen (UI_SPEC §3.2): a place's story, food stop and what happens there. ADR-0089:
+// Board on the Journal goes straight into the lesson; this screen opens from Trip and the ticket's city name. The scene
+// fills the train window, the guide says one line in the target language, and ONE button, "Board", starts the visit: the normal mixed session (ALGORITHMS §9) with this place as its scene. The session ends on
 // the stamp moment. Nothing is locked, nothing is counted here; an address the pack does not know goes back home.
 // Level + visits (owner decision 9 Dec 2026): a place whose level the learner has not reached yet says calmly when it
 // opens and offers no start (only open places are visited).
@@ -21,12 +21,10 @@ import { GuideCard } from './GuideCard';
 import { planSession, ticketOf } from '../session/planSession';
 import { plotLineId } from './plotText';
 import { usePlaceLevel } from './usePlaceLevel';
-import { useTour } from './useTour';
 import { HeadInfo } from '../../ui/components/InfoButton';
 
-// ADR-0062: the chapter's opening scene and the first-day tour, each its own chunk
+// ADR-0062: the chapter's opening scene, its own chunk
 const PlotScene = lazy(() => import('./PlotScene'));
-const TourCard = lazy(() => import('./TourCard'));
 const FoodStop = lazy(() => import('./FoodStop'));
 
 const SKILLS = ['listen', 'speak', 'read', 'write'] as const;
@@ -45,7 +43,6 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
   const place = journeyLang === lang ? journey?.places.find((p) => p.id === placeId) : undefined;
   const pl = langs.find((l) => l.lang === lang);
   const settled = ready && journeyLang === lang;
-  const tour = useTour('place');
   const lvl = usePlaceLevel(lang);
 
   useEffect(() => {
@@ -75,11 +72,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
   const story = plot ? plotProgress(plot, journey.places, stamps, s.clock.localDayKey(s.clock.now()), lvl.level) : undefined;
   const isOpen = openPlaceIds(journey.places, lvl.level, stamps).has(place.id);
   const opening = story && story.step.kind === 'start' && story.step.placeId === place.id ? story.chapters[story.step.chapter] : undefined;
-  const start = () => {
-    if (tour.tip === 2) tour.to(3);
-    go();
-  };
-  const go = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${context}${query.sound === 'off' ? '&sound=off' : ''}&place=${encodeURIComponent(place.id)}`, { replace: true });
+  const start = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${context}${query.sound === 'off' ? '&sound=off' : ''}&place=${encodeURIComponent(place.id)}`, { replace: true });
   const ride = !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
 
   return (
@@ -99,11 +92,6 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
         </p>
       </header>
       <WindowView scene={place.scene} label={tj('journey.window', { place: g(place.name) })} people />
-      {tour.tip === 2 && (
-        <Suspense fallback={null}>
-          <TourCard tip={2} text={tj('journey.tour.2')} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(3) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
-        </Suspense>
-      )}
       {opening?.chapter.start ? (
         <Suspense fallback={null}>
           <PlotScene lang={lang} heading={tj('journey.plot.chapter', { n: opening.n, city: g(place.city) })} lines={opening.chapter.start.map((x, i) => ({ id: plotLineId(opening.chapter.id, 'start', i), line: x }))} stop={opening.chapter.stop} testId="plot-start" />
@@ -131,9 +119,16 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
       )}
       <div className="j-dock">
         {isOpen ? (
-          <button type="button" className="j-cta" data-testid="place-go" ref={focusOnMount} onClick={start} disabled={plan?.steps === 0}>
-            {tj('journey.place.start')}
-            <small data-testid="place-ride">{ride}</small>
+          <button type="button" className="j-cta j-go" data-testid="place-go" ref={focusOnMount} onClick={start} disabled={plan?.steps === 0}>
+            <span className="j-go-label">
+              <Icon name="play" size={22} />
+              {tj('journey.boardGo')}
+            </span>
+            {/* ADR-0089: one estimate — the chosen minutes; the planned steps for screen readers */}
+            <small>{t('home.min', { n: minutes })}</small>
+            <small className="sr-only" data-testid="place-ride">
+              {ride}
+            </small>
           </button>
         ) : (
           <p className="j-quiet" data-testid="place-opens">

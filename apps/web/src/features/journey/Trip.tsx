@@ -2,14 +2,15 @@
 // from the departure station through the pack's places, drawn with the isometric kit; below it the same stops as
 // buttons (today's trip · visited · open — nothing is locked; a place opens the place screen; a place whose level the
 // learner has not reached yet shows calmly as "Opens at <level>", not a button — level + visits, owner 9 Dec 2026), then the pack's announced
-// cities faded as "Not written yet" (never buttons; a separate line on its own map, owner decision 9 Dec 2026), ONE "Continue", the
-// station bookshop into the Library, and "Along the line": the course in order, in steps and chapters with honest
-// states from the mastery fold (ALGORITHMS §8) — a step opens its units, a mixed session and "Test me out of this".
+// cities faded as "Not written yet" (never buttons; a separate line on its own map, owner decision 9 Dec 2026), ONE "Board"
+// (ADR-0089: the Journal's start, straight into the lesson at the next stop), the station bookshop into the Library,
+// and "Units": the course in order, in groups named by their first units and parts with honest states from the
+// mastery fold (ALGORITHMS §8) — a group opens its units, a mixed session and "Test me out of this".
 // Every session is a normal MIXED session (§8.1 rule 6); the map is a view of the engine, never a second scheduler.
 // Trial packs have no trip (ADR-0029). Nothing here knows a language.
 import './trip.css';
 import { Suspense, lazy, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { helpLangs, introOf, plotProgress, tripStops } from '@lw/core';
+import { helpLangs, introOf, nextStopOf, plotProgress, tripStops } from '@lw/core';
 import type { ChapterProgress, ContentUnitRow, JourneyText, PackPlace, StampRow, TripStop, UnitMasteryState, UpcomingStop } from '@lw/core';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -24,6 +25,7 @@ import { pinsIn, tripScene } from '../../ui/components/journey/tripMap';
 import { glossOf } from '../../ui/components/journey/vars';
 import type { MessageKey } from '../../i18n';
 import { useJourney } from './context';
+import { HOME_PREFS, boardHref, placeHref, type HomePrefs } from './board';
 import { stopCity } from './plotText';
 import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
@@ -34,8 +36,6 @@ const TourCard = lazy(() => import('./TourCard'));
 /** Display grouping only (not an engine parameter): units per step and steps per chapter (as on the old Path map). */
 const PER_NODE = 8;
 const PER_CHAPTER = 5;
-/** The Journal's remembered start (setting `home`): a place opened here keeps its time and sound. */
-const SCREEN_CONTEXTS: readonly string[] = ['transit-screen', 'home', 'desk'];
 
 type Unit = { row: ContentUnitRow; state: UnitMasteryState };
 interface Step {
@@ -64,7 +64,8 @@ export default function Trip() {
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
   const [units, setUnits] = useState<Unit[] | undefined>();
   const [stamps, setStamps] = useState<StampRow[] | undefined>();
-  const [home, setHome] = useState<{ minutes?: number; context?: string; sound?: string } | null>();
+  /** The Journal's remembered start (setting `home`): Board and a place opened here keep its time, place and sound. */
+  const [home, setHome] = useState<HomePrefs | null>();
   const [open, setOpen] = useState<Step | undefined>();
   const data = journeyLang === lang ? journey : undefined;
   const lvl = usePlaceLevel(lang);
@@ -74,7 +75,7 @@ export default function Trip() {
     let live = true;
     void s.runner.pathUnits({ profileId: profile.id, lang }).then((u) => live && setUnits(u));
     void s.journey.stamps(profile.id, lang).then((x) => live && setStamps(x.stamps));
-    void s.repos.core.getSetting<{ minutes?: number; context?: string; sound?: string }>(profile.id, 'home').then((h) => live && setHome(h ?? null));
+    void s.repos.core.getSetting<HomePrefs>(profile.id, 'home').then((h) => live && setHome(h ?? null));
     return () => {
       live = false;
     };
@@ -108,10 +109,29 @@ export default function Trip() {
   const tl = entry?.pack.manifest.bcp47 ?? '';
   const l = encodeURIComponent(lang ?? '');
   const nextStep = steps.find((x) => x.state !== 'mastered');
+  const prefs = home ?? HOME_PREFS;
   const startMixed = () => nav.go(`/session/new?lang=${l}&minutes=5&context=home`);
-  const visit = (placeId: string) => {
-    const ctx = home?.context && SCREEN_CONTEXTS.includes(home.context) ? home.context : 'home';
-    nav.go(`/place/${l}/${encodeURIComponent(placeId)}?minutes=${home?.minutes ?? 5}&context=${ctx}${home?.sound === 'off' ? '&sound=off' : ''}`);
+  // ADR-0089: "Board" here is the Journal's start — the lesson at the next stop, straight away
+  const nextStop = data && stamps ? nextStopOf(data, plot, stamps, s.clock.localDayKey(s.clock.now()), lvl.ready ? lvl.level : 0) : undefined;
+  const board = () => nav.go(boardHref(lang ?? '', nextStop, prefs));
+  const visit = (placeId: string) => nav.go(placeHref(lang ?? '', placeId, prefs));
+  /** ADR-0089 (Fable item 21): a group of units is named by its first units (as the learner meets them), not "Step 3". */
+  const groupName = (st: Step) => {
+    const names = st.units.slice(0, 3).map((u) => {
+      const info = introOf(u.row, helpLangs(profile), entry?.pack.manifest.grammarFormLang);
+      return { id: u.row.id, text: info.headline, lang: info.headlineLang ?? tl };
+    });
+    return (
+      <>
+        {names.map((x, k) => (
+          <span key={x.id}>
+            {k > 0 && ' · '}
+            <span lang={x.lang}>{x.text}</span>
+          </span>
+        ))}
+        {st.units.length > names.length && ' …'}
+      </>
+    );
   };
   const chapters: Step[][] = [];
   for (let k = 0; k < steps.length; k += PER_CHAPTER) chapters.push(steps.slice(k, k + PER_CHAPTER));
@@ -243,8 +263,11 @@ export default function Trip() {
         </>
       )}
       {lang && (
-        <button type="button" className="j-cta" onClick={startMixed} data-testid="path-continue">
-          {t('path.continue')}
+        <button type="button" className="j-cta j-go" onClick={board} data-testid="path-continue">
+          <span className="j-go-label">
+            <Icon name="play" size={22} />
+            {tj('journey.boardGo')}
+          </span>
           <small className="sr-only">{tj('journey.boardSub')}</small>
         </button>
       )}
@@ -281,7 +304,9 @@ export default function Trip() {
                       <span className="j-step-n" aria-hidden="true">
                         {step.state === 'mastered' ? <Icon name="check" size={18} /> : step.state === 'needs-refresh' ? <Icon name="sparkle" size={18} /> : step.n}
                       </span>
-                      <span className="grow">{t('path.step', { n: step.n })}</span>
+                      <span className="grow j-step-name" data-testid="path-node-name">
+                        {groupName(step)}
+                      </span>
                       {step === nextStep && <span className="j-label">{tj('journey.trip.next')}</span>}
                       <span className="badge" data-tone="quiet">
                         {t(STATE_KEY[step.state])}
@@ -312,7 +337,7 @@ export default function Trip() {
             </>
           }
         >
-          <h2>{t('path.step', { n: open.n })}</h2>
+          <h2 className="j-step-name">{groupName(open)}</h2>
           <p className="muted small">{t(STATE_KEY[open.state])}</p>
           <ul className="card flush plain" aria-label={t('path.inside')}>
             {open.units.map((u) => {

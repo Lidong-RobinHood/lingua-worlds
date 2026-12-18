@@ -26,7 +26,7 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'finish.first': 'Du hast gerade deine erste Lektion in {lang} geschafft.',
   'path.none': 'Füge eine Sprache hinzu, um ihren Pfad zu sehen.',
   'path.continue': 'Weiter',
-  'path.chapter': 'Kapitel {n}',
+  'path.chapter': 'Teil {n}',
   'path.chapterCount': '{done} / {n} gefestigt',
   'path.node': 'Schritt {n}: {state}',
   'path.step': 'Schritt {n}',
@@ -136,4 +136,5 @@ export const shellDe: Record<keyof typeof shellEn, string> = {
   'finish.bestCombo': 'meiste am Stück',
   'finish.bestComboInfo': 'Meiste richtige Antworten am Stück: {n}',
   'finish.personalBest': 'Neue Bestmarke: {n} am Stück!',
+  'home.audioOnly': 'Nur hören',
 };

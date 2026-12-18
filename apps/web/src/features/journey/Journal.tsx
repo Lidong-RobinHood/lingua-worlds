@@ -29,7 +29,7 @@ import { Rail } from '../../ui/components/journey/Rail';
 import { glossOf } from '../../ui/components/journey/vars';
 import { dateLabel, useJourney } from './context';
 import { ChapterCard } from './ChapterCard';
-import { AUDIO_CONTEXTS, CONTEXTS, HOME_PREFS, MINUTES, SOUND, boardHref, railLabel, railStops, stopOf, type HomePrefs } from './board';
+import { AUDIO_CONTEXTS, CONTEXTS, HOME_PREFS, MINUTES, SOUND, boardHref, placeHref, railLabel, railStops, stopOf, type HomePrefs } from './board';
 import { GuideCard } from './GuideCard';
 import { lineLabelKey } from './lineLabel';
 import { nextReady } from './restLine';
@@ -171,9 +171,10 @@ function JournalHome() {
   };
   const l = encodeURIComponent(lang);
   const at = place ? `&place=${encodeURIComponent(place.id)}` : '';
-  const visitPlace = (placeId: string) => nav.go(boardHref(lang, placeId, { ...prefs, context: AUDIO_CONTEXTS.includes(prefs.context) ? 'home' : prefs.context }));
+  // ADR-0089: the place screen (story, food stop) opens from the ticket's city and the story card; Board goes straight in
+  const visitPlace = (placeId: string) => nav.go(placeHref(lang, placeId, prefs));
   const board = () => {
-    if (tour.tip === 1) tour.to(2);
+    if (tour.tip === 1) tour.to(3);
     boardNow();
   };
   const boardNow = () => (resume ? nav.go(`/session/new?lang=${l}&minutes=${resume.minutes}&context=${resume.context}${resume.sound === 'off' ? '&sound=off' : ''}&resume=1${at}`) : nav.go(boardHref(lang, place?.id, prefs)));
@@ -185,6 +186,13 @@ function JournalHome() {
   };
   const ride = resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? tj('journey.ticket.episode', { n: episode }) : !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
   const rest = !resume && !audio && plan?.steps === 0;
+  // ADR-0089 (Fable item 11): one estimate on the ticket — the time chip is the chosen length; "7 steps · about 2 min"
+  // stays in the time sheet. The ticket's line only speaks when it says something else (resume, audio, nothing to do).
+  const rideOnTicket = resume || audio || rest;
+  // ADR-0089 (Fable item 10): the ticket shows progress at the next stop — "visit 2 of 3" while the story counts visits
+  // there, else the visit this lesson will be (the stamps there + 1); honest counts, never a lock
+  const visitsHere = place && book ? book.stamps.filter((x) => x.placeId === place.id).length : 0;
+  const visitLine = rail?.visit && rail.visit.need > 1 ? tj('journey.ticket.visit', { n: rail.visit.n, need: rail.visit.need }) : visitsHere > 0 ? tj('journey.ticket.visitN', { n: visitsHere + 1 }) : undefined;
   const nextLine = !next ? undefined : next.when === 'today' ? tj('journey.ticket.nextAt', { time: new Intl.DateTimeFormat(uiLang, { hour: 'numeric', minute: '2-digit' }).format(next.at) }) : next.when === 'tomorrow' ? tj('journey.ticket.nextTomorrow') : tj('journey.ticket.nextOn', { date: dateLabel(next.at, uiLang, { weekday: 'long', day: 'numeric', month: 'short' }) });
   const deep = !audio && !resume && deepBudgetOf(prefs.minutes) !== undefined && !!plan && plan.steps > 0;
   /** §10 "why?" lines of a 30/60-minute plan; the explicit-language line is left out (the learner just picked it). */
@@ -242,7 +250,6 @@ function JournalHome() {
       </div>
       <div className="j-journal j-home">
         <UpdateBanner />
-        <WhatsNew />
         <section className="j-board" data-testid="plan-card">
           {/* design A (ADR-0083): the ticket names the next stop big, its place on the line, and carries the daily ring.
               Only the ticket is a live region (its ride line says what changed): the rail and the chest stay out, so a
@@ -253,8 +260,11 @@ function JournalHome() {
                 {place ? (
                   <h1 className="j-mega">
                     {tj('journey.nextStop')}
-                    {/* the target-language name big, the reader's language small (owner 11 Dec 2026) */}
-                    <b lang={tl}>{place.city.text}</b>
+                    {/* the target-language name big, the reader's language small (owner 11 Dec 2026); ADR-0089: a tap on the
+                        city opens the place screen (its story and food stop) — Board itself goes straight into the lesson */}
+                    <button type="button" className="j-city-link" data-testid="ticket-city" aria-label={`${place.city.text} · ${tj('journey.place.open')}`} onClick={() => visitPlace(place.id)}>
+                      <b lang={tl}>{place.city.text}</b>
+                    </button>
                   </h1>
                 ) : (
                   <h1 className="j-mega">
@@ -273,6 +283,11 @@ function JournalHome() {
                   {stop && <span className="j-label">{tj('journey.stopOf', stop)}</span>}
                   <span lang={tl}>{place.name.text}</span>
                   {g(place.city) !== place.city.text && <span className="j-gloss"> · {g(place.city)}</span>}
+                  {visitLine && (
+                    <span className="j-label j-visit" data-testid="ticket-visit">
+                      {visitLine}
+                    </span>
+                  )}
                 </p>
               )}
             </div>
@@ -301,7 +316,8 @@ function JournalHome() {
                   </button>
                 </div>
               )}
-              <p className="j-ride">
+              {/* the steps line stays for screen readers (the chip's minutes are what the eye reads) */}
+              <p className={rideOnTicket ? 'j-ride' : 'sr-only'}>
                 <span data-testid="ticket-ride">{ride}</span>
                 {rest && nextLine && <span className="j-punch" data-testid="ticket-next"> · {nextLine}</span>}
               </p>
@@ -328,7 +344,8 @@ function JournalHome() {
             <button type="button" className="j-cta j-go" data-testid={resume ? 'resume' : 'start'} {...(!resume && place ? { 'aria-label': `${tj('journey.board', { city: place.city.text })}${audio ? ` · ${audioHint}` : ''}` } : {})} onClick={board}>
               <span className="j-go-label">
                 <Icon name="play" size={22} />
-                {resume ? tj('journey.resume') : tj('journey.boardGo')}
+                {/* ADR-0089: one name for every start — "Board" (a resume says where it picks up on the ticket) */}
+                {tj('journey.boardGo')}
               </span>
               {audio && <small>{audioHint}</small>}
             </button>
@@ -351,11 +368,13 @@ function JournalHome() {
             <LevelCoverageNote entry={entry} chosen={langs.find((x) => x.lang === lang)?.selfRatedLevel} />
           </Suspense>
         </section>
+        {/* ADR-0089: "What's new" (after an update only) sits below the ticket, the rail and Board */}
+        <WhatsNew />
         {(tour.tip === 1 || tour.tip === 4) && (
           // ADR-0062 §4 + design A (ADR-0083): the guide's tip sits right under the start, so Board stays on the first screen
           <Suspense fallback={null}>
             {tour.tip === 1 ? (
-              <TourCard tip={1} text={tj('journey.tour.1', { city: place ? g(place.city) : (manifest.displayName.native ?? '') })} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(2) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
+              <TourCard tip={1} text={tj('journey.tour.1', { city: place ? g(place.city) : (manifest.displayName.native ?? '') })} next={{ label: tj('journey.tour.next'), onClick: () => tour.to(3) }} skip={{ label: tj('journey.tour.skip'), onClick: () => tour.to(5) }} />
             ) : (
               <TourCard
                 tip={4}
@@ -418,7 +437,7 @@ function JournalHome() {
                       ) : (
                         <p className="j-quiet">{tj('journey.page.noLine')}</p>
                       )}
-                      <p className="j-quiet">{tj('journey.page.facts', { min: e.minutes < 1 ? '<1' : Math.round(e.minutes), r: e.recalled, n: e.fresh })}</p>
+                      <p className="j-quiet">{tj('journey.page.facts', { min: Math.max(1, Math.round(e.minutes)), r: e.recalled, n: e.fresh })}</p>
                       {e.hasVoice && (
                         <div className="j-page-acts">
                           {s.clips.playBytes && (
@@ -489,7 +508,15 @@ function JournalHome() {
       {sheet === 'place' && (
         <Sheet label={t('home.where')} onClose={() => setSheet(undefined)} testId="place-sheet">
           <h2>{t('home.where')}</h2>
-          <Pills<(typeof CONTEXTS)[number]> label={t('home.where')} options={CONTEXTS} value={prefs.context} onChange={(context) => save({ context })} render={(c) => t(`home.ctx.${c}`)} />
+          {/* ADR-0089 (Fable item 24): written like the chip ("Home"); the listen-only places under a headphones label */}
+          <div className="j-ctx">
+            <Pills<(typeof CONTEXTS)[number]> label={t('home.where')} options={CONTEXTS.filter((c) => !AUDIO_CONTEXTS.includes(c))} value={prefs.context} onChange={(context) => save({ context })} render={(c) => t(`home.ctx.${c}`)} />
+            <p className="j-label j-ctx-audio">
+              <Icon name="headphones" size={16} />
+              {t('home.audioOnly')}
+            </p>
+            <Pills<(typeof CONTEXTS)[number]> label={`${t('home.where')} · ${t('home.audioOnly')}`} options={CONTEXTS.filter((c) => AUDIO_CONTEXTS.includes(c))} value={prefs.context} onChange={(context) => save({ context })} render={(c) => t(`home.ctx.${c}`)} />
+          </div>
           {audio ? (
             <p className="muted small">{t(prefs.context === 'car' ? 'home.audioCar' : 'home.audioHint')}</p>
           ) : (

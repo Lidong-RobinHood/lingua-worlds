@@ -1,9 +1,9 @@
 // UI_SPEC §3.3 session end, ADR-0048/0056, design A (ADR-0083): three big honest numbers (recalled, new, most in a
 // row), the daily ring as a badge, the details one tap away, [Done] docked at the bottom edge, [One more mini-round?].
 // No "come back tomorrow" pressure, no score.
-// Learner check S3: the very first lesson's finish (and the fallback for a pack without places) wears the journey look of
-// the stamp moment — the place's picture, display heading, facts, ring — with no confetti and no mascot. It writes no
-// stamp: the first stamp comes with the first visit from the Journal (ADR-0056 P1, amended).
+// Learner check S3: the fallback for a pack without places wears the journey look of the stamp moment — display
+// heading, facts, ring — with no mascot. ADR-0089 (Fable item 4): the very first lesson of a pack WITH places ends on the
+// stamp moment (its first stamp); this screen is its fallback only.
 import { useEffect, useState } from 'react';
 import type { PackScene } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -61,7 +61,7 @@ export function SessionFinish({ lang, sessionId, startedAt, recalled, fresh, pie
         </summary>
         <div className="j-more-body">
           <p className="j-quiet">
-            {minutes < 1 ? '<1' : minutes} {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
+            {Math.max(1, minutes)} {t(minutes <= 1 ? 'finish.minute' : 'finish.minutes')}
           </p>
           {pieces > 0 && (
             <p className="j-quiet" data-testid="end-pieces">

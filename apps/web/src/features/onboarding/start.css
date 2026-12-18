@@ -1,11 +1,9 @@
 /* ADR-0086 "3-tap start" (owner decision 18 Dec 2026): the first run as a ticket booking in the design A look. Colours
    are the app's tokens (the neutral train palette before a language is chosen) and, on a destination card, the pack's
    own train colours (--pk-d day, --pk-n night) as a stripe and a little train. The gold of the one main action is a
-   fixed pair checked for contrast (dark text on gold ≥ 7:1 in both modes). Motion: the train rolls in once and the
+   app-wide primary pair (--c-cta, ADR-0089; dark text on gold ≥ 7:1 in both modes). Motion: the train rolls in once and the
    cards lift on press; nothing moves under reduced motion. Own work (DESIGN_PROVENANCE.md). */
-.onb-a { --onb-gold: #e8a93b; --onb-on-gold: #1d1406; padding-left: var(--s-4); padding-right: var(--s-4); }
-:root[data-mode='dark'] .onb-a { --onb-gold: #f1c56c; --onb-on-gold: #17110a; }
-:root[data-contrast='high'] .onb-a { --onb-gold: var(--c-primary); --onb-on-gold: var(--c-on-primary); }
+.onb-a { --onb-gold: var(--c-cta); --onb-on-gold: var(--c-on-cta); padding-left: var(--s-4); padding-right: var(--s-4); }
 .onb-a .onb-top { justify-content: space-between; }
 .onb-h1 { font: 800 clamp(1.75rem, 8vw, 2.25rem)/1.1 var(--font-display); font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.02em; margin: var(--s-2) 0 0; }
 .onb-for { margin: 0; font: 700 var(--t-lg)/1.2 var(--font-text); color: var(--c-text-muted); }
@@ -74,15 +72,12 @@
 .onb-dest-ui { font-size: var(--t-sm); color: var(--c-text-muted); display: flex; flex-wrap: wrap; gap: var(--s-1); align-items: center; }
 .onb-dest-city { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-sm); font-weight: 700; color: var(--c-text); }
 .onb-dest-city .icon { color: var(--pk); }
+/* ADR-0089: the reader's name of the city, small (京都 · Kyoto) */
+.onb-dest-gloss { font-weight: 500; color: var(--c-text-muted); }
+.onb-dest-gloss::before { content: '· '; }
+.onb-ticket-gloss { display: block; font: 500 var(--t-xs)/1.2 var(--font-ui); color: var(--c-text-muted); }
 .onb-dest-train { flex: 0 1 64px; min-width: 32px; width: 64px; height: 26px; }
 .onb-dest > .icon:last-child { flex: none; color: var(--c-text-muted); margin-right: var(--s-2); }
-.onb-try { display: flex; align-items: center; justify-content: center; gap: var(--s-1); margin-top: var(--s-2); }
-.onb-switch { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-2); border: 0; background: none; color: var(--c-text-muted); font: inherit; font-weight: 700; cursor: pointer; border-radius: var(--r-md); }
-.onb-switch-knob { position: relative; width: 36px; height: 20px; border-radius: 10px; background: var(--c-line); flex: none; }
-.onb-switch-knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--c-surface); transition: transform var(--d-fast, 140ms); }
-.onb-switch.on { color: var(--c-text); }
-.onb-switch.on .onb-switch-knob { background: var(--c-primary); }
-.onb-switch.on .onb-switch-knob::after { transform: translateX(16px); }
 
 /* ---------- tap 2: how much you know ---------- */
 .onb-levels { display: grid; gap: var(--s-3); }

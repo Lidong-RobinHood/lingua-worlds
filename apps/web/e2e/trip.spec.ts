@@ -120,7 +120,7 @@ test('after a visit from the Trip tab the stop counts it, and Me shows the passp
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await tab(page, 'Me');
-  await expect(page.getByTestId('me-passport')).toContainText('Your first stamp comes with your first trip.');
+  await expect(page.getByTestId('me-passport')).toContainText('Your first stamp comes with your first lesson.');
   await tab(page, 'Trip');
   await page.getByTestId('trip-stop').click();
   await page.getByTestId('place-go').click();

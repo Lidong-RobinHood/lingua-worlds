@@ -6,9 +6,7 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { Icon } from '../../ui/components/Icon';
-import { RELEASES, releaseToShow, type Release } from './whatsNew';
-
-const SEEN = 'whatsNewSeen';
+import { RELEASES, WHATS_NEW_SEEN as SEEN, releaseToShow, type Release } from './whatsNew';
 
 export function UpdateBanner() {
   const s = useServices();

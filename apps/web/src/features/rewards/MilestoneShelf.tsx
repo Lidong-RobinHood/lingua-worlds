@@ -14,7 +14,7 @@ export function MilestoneShelf({ lang, summary }: { lang: string; summary: Progr
   return (
     <section className="card stack" data-testid="milestones" aria-labelledby={`ms-${lang}`}>
       <div className="info-row">
-        <h3 id={`ms-${lang}`} className="section-title">
+        <h3 id={`ms-${lang}`} className="card-kicker">
           {tr('badges.title')}
         </h3>
         {/* design A (ADR-0083): the explanation behind the info button */}

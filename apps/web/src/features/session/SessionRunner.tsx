@@ -43,6 +43,8 @@ import { syncChests } from '../rewards/chestSync';
 // ADR-0056: a session at a place ends on the stamp moment (own chunk); the plain finish screen is for the very first
 // lesson of the welcome and for a pack without places
 const StampMoment = lazy(() => import('../journey/StampMoment'));
+// ADR-0089: the chapter's opening scene as a fold above the first card (Board skips the place screen)
+const StoryFold = lazy(() => import('../journey/StoryFold'));
 
 type Phase = 'loading' | 'floor' | 'cleanrun' | 'cleanfb' | 'cleanlater' | 'pretest' | 'intro' | 'notice' | 'ask' | 'feedback' | 'end' | 'empty';
 
@@ -559,7 +561,9 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
       </LessonShell>
     );
   if (phase === 'end') {
-    const place = query.first !== '1' ? query.place : undefined;
+    // ADR-0089 (Fable item 4): the very first lesson ends on the stamp moment too — the first stamp, the train leaving
+    // the departure station, gold Board for the next lesson (the classic finish stays for a pack without places)
+    const place = query.first !== '1' ? query.place : firstPlace;
     const oneMore = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}${place ? `&place=${encodeURIComponent(place)}` : ''}`, { replace: true });
     const onDone = () => nav.go('/', { replace: true });
     const classic = (
@@ -639,6 +643,11 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
       <LessonShell {...shell}>
         {breakNote}
         {i === 0 && <LevelCoverageNote entry={entry} chosen={pl.selfRatedLevel} />}
+        {i === 0 && query.first !== '1' && query.place && (
+          <Suspense fallback={null}>
+            <StoryFold lang={lang} placeId={query.place} />
+          </Suspense>
+        )}
         {quietNote}
         {isDeepOnly(item) && (listenTool || speakTool) && (
           <div className="card-tools">

@@ -18,6 +18,8 @@ export interface DailyGoal {
 export function dailyGoal(i: { langs: readonly Pick<ProfileLangRow, 'lang' | 'enabled' | 'role' | 'profile' | 'weeklyMinutesTarget'>[]; sessions: readonly Pick<SessionRow, 'dayKey' | 'actualMinutes'>[]; todayKey: string; chosenMin?: number }): DailyGoal {
   // the learner's own daily goal wins (onboarding / Today → goal sheet); otherwise one default
   const goalMin = i.chosenMin !== undefined && i.chosenMin > 0 ? Math.round(i.chosenMin) : DAILY_GOAL_DEFAULT_MIN;
-  const doneMin = Math.round(i.sessions.filter((s) => s.dayKey === i.todayKey).reduce((t, s) => t + Math.max(0, s.actualMinutes), 0));
+  const raw = i.sessions.filter((s) => s.dayKey === i.todayKey).reduce((t, s) => t + Math.max(0, s.actualMinutes), 0);
+  // ADR-0089: any practice today counts as at least one minute (a short first lesson never shows "0 min")
+  const doneMin = raw > 0 ? Math.max(1, Math.round(raw)) : 0;
   return { goalMin, doneMin, fraction: goalMin > 0 ? Math.min(1, doneMin / goalMin) : 0 };
 }

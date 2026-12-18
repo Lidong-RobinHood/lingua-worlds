@@ -7,7 +7,7 @@ import { TOUR_KEY, tourBegins, tourTip, tourTo, type TourScreen, type TourState,
 
 export interface Tour {
   /** The tip of this screen, if the tour shows one here today. */
-  tip: 1 | 2 | 3 | 4 | undefined;
+  tip: 1 | 3 | 4 | undefined;
   to(step: TourStep): void;
 }
 

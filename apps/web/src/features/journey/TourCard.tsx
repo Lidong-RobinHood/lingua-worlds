@@ -1,9 +1,10 @@
 // ADR-0062 §4 one tip of the first-day tour: a small card in the page (never a modal, no focus trap), the guide's
-// portrait, "Tip n of 4", one sentence and two plain buttons — the next step and "Skip the tour". Its own chunk.
+// portrait, "Tip n of 3" (ADR-0089), one sentence and two plain buttons — the next step and "Skip the tour". Its own chunk.
 import { GuidePortrait } from '../../ui/components/journey/Parts';
 import { useJourney } from './context';
+import { tourNumber } from './tour';
 
-export default function TourCard({ tip, text, next, skip }: { tip: number; text: string; next: { label: string; onClick(): void; testId?: string }; /** "Skip the tour" (or "Got it" on the last tip) */ skip?: { label: string; onClick(): void } }) {
+export default function TourCard({ tip, text, next, skip }: { tip: 1 | 3 | 4; text: string; next: { label: string; onClick(): void; testId?: string }; /** "Skip the tour" (or "Got it" on the last tip) */ skip?: { label: string; onClick(): void } }) {
   const { tj, journey } = useJourney();
   return (
     <section className="j-tour" data-testid="tour" data-tip={tip} aria-labelledby={`j-tour-${tip}`}>
@@ -11,7 +12,7 @@ export default function TourCard({ tip, text, next, skip }: { tip: number; text:
         <div className="j-tour-who">
           {journey && <GuidePortrait parts={journey.guide.portrait} size={28} />}
           <h2 className="j-label" id={`j-tour-${tip}`}>
-            {tj('journey.tour.step', { n: tip })} · {tj('journey.tour.label')}
+            {tj('journey.tour.step', { n: tourNumber(tip) })} · {tj('journey.tour.label')}
           </h2>
         </div>
         <p data-testid="tour-text">{text}</p>

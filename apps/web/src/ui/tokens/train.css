@@ -63,7 +63,7 @@ html[data-shell='journey'] {
   --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-world: cubic-bezier(0.2, 0.8, 0.2, 1); --e-1: none; --e-2: none; --e-3: 0 12px 28px rgb(0 0 0 / 16%);
 }
 :root[data-shell='journey'] :is(h1, h2, h3) { letter-spacing: 0; }
-:root[data-shell='journey'] .btn-primary { border-color: var(--c-primary); }
+:root[data-shell='journey'] .btn-primary { border-color: var(--c-cta); }
 /* a button's fill never fades: its text colour changes at once (day/night switch, a state change), so a fading fill
    would pass through low-contrast mixes (measured 4.02:1 on a secondary button in the night palette) */
 :root[data-shell='journey'] .btn { transition: transform var(--d-instant) var(--ease-spring); }

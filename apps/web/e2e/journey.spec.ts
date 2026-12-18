@@ -158,9 +158,10 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
 
   // a short day is a short ride: 2 minutes, the same engine session
   await pickMinutes(page, 2);
-  await page.getByTestId('start').click();
 
-  // the place screen (its own address): the scene in the window, the guide's short line, the plan and ONE start
+  // ADR-0089: the place screen (its own address) opens from the ticket's city name: the scene in the window, the guide's
+  // short line, the plan and ONE start, "Board"
+  await page.getByTestId('ticket-city').click();
   await expect(page).toHaveURL(/#\/place\/es\/es\.place\.valencia-mercado\?minutes=2/);
   const arrive = page.getByTestId('place');
   await expect(arrive).toHaveAttribute('data-place', P.id);
@@ -171,12 +172,22 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(arrive.getByTestId('plot-start')).toContainText(P.guide);
   await expect(arrive.getByTestId('plot-start').getByTestId('plot-line').first()).toHaveAttribute('lang', /^es/);
   await expect(arrive.getByTestId('place-ride')).toHaveText(/steps? · about \d+ min/);
+  await expect(arrive.getByTestId('place-go')).toContainText('Board');
   await expect(arrive.getByTestId('place-go')).toBeInViewport({ ratio: 1 });
   await expect(page.getByTestId('tabbar')).toHaveCount(0);
   await expect(arrive).not.toContainText(/streak|XP|points|overdue|missed|locked/i);
   await bothModes(page, 'es-place');
-  await arrive.getByTestId('place-go').click();
-  await expect(page).toHaveURL(/place=es\.place\.valencia-mercado/);
+  // ADR-0089: one tap — Board on the Journal goes straight into the lesson at the place (no place screen in between)
+  await page.getByRole('button', { name: 'Back to the journal' }).click();
+  await page.getByTestId('journal').waitFor();
+  await page.getByTestId('start').click();
+  await expect(page).toHaveURL(/#\/session\/.*place=es\.place\.valencia-mercado/);
+  await page.getByTestId('lesson').waitFor();
+  // the chapter's opening (the guide's letter) comes along as a fold above the first card
+  const fold = page.getByTestId('lesson-story');
+  await expect(fold).toBeVisible();
+  await fold.locator('summary').click();
+  await expect(fold.getByTestId('plot-start')).toContainText(P.guide);
   await expect(page.getByTestId('tabbar')).toHaveCount(0);
   await runSession(page, 'es');
 
@@ -186,9 +197,9 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await expect(moment.getByRole('heading', { level: 1 })).toContainText(`${P.tlCity} is in your passport`);
   await expect(moment.getByTestId('stamp')).toBeVisible();
   await expect(moment.getByTestId('goal-ring')).toBeVisible();
-  // design A (ADR-0083): the rail shows the token moving on; one "Next stop" and a small close in the dock
+  // design A (ADR-0083): the rail shows the token moving on; one "Board" (ADR-0089) and a small close in the dock
   await expect(moment.getByTestId('stamp-rail')).toBeVisible();
-  await expect(moment.getByTestId('stamp-next')).toBeVisible();
+  await expect(moment.getByTestId('stamp-next')).toHaveText('Board');
   // the details sit behind "More"
   await moment.getByTestId('stamp-more').locator('summary').click();
   await expect(moment.getByTestId('stamp-note')).toContainText('mastered');
@@ -268,6 +279,8 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   const bar = page.getByTestId('tabbar');
   await bar.getByRole('button', { name: 'Trip', exact: true }).click();
   await expect(page).toHaveURL(/#\/learn\/es/);
+  await page.getByTestId('path').waitFor();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await bar.getByRole('button', { name: 'Me', exact: true }).click();
   await expect(page).toHaveURL(/#\/progress/);
   await bothModes(page);
@@ -291,7 +304,7 @@ for (const lang of ['ja', 'fr'] as const) {
     if (!SHOTS) return;
     // screenshots only: the stamp moment in this pack's colours
     await pickMinutes(page, 2);
-    await page.getByTestId('start').click();
+    await page.getByTestId('ticket-city').click();
     await page.getByTestId('place').waitFor();
     await bothModes(page, `${lang}-place`);
     await page.getByTestId('place-go').click();
@@ -391,7 +404,7 @@ test('Journal → place: the place screen opens at the top (scrollY 0)', async (
     // the Journal was read further down before boarding
     await page.evaluate(() => window.scrollTo(0, 400));
     await pickMinutes(page, height === 839 ? 15 : 5); // the reviewer's path: the time sheet first
-    await page.getByTestId('start').click();
+    await page.getByTestId('ticket-city').click(); // ADR-0089: the place screen opens from the ticket's city
     await page.getByTestId('place-go').waitFor();
     await page.waitForTimeout(600); // late content (scene, plan) has arrived
     expect(await page.evaluate(() => window.scrollY), `scrollY at ${height} px`).toBe(0);
@@ -413,9 +426,9 @@ for (const lang of ['es', 'fr', 'ja'] as const) {
     await ride.getByText(/step/).waitFor();
     const onTicket = steps(await ride.textContent());
     expect(onTicket).toBeGreaterThan(0);
-    await page.getByTestId('start').click();
+    await page.getByTestId('ticket-city').click();
     const placeRide = page.getByTestId('place-ride');
-    await placeRide.getByText(/step/).waitFor();
+    await expect(placeRide).toHaveText(/step/);
     expect(steps(await placeRide.textContent()), 'place screen').toBe(onTicket);
     await page.getByTestId('place-go').click();
     const bar = page.getByTestId('lesson').getByRole('progressbar');

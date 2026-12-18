@@ -35,7 +35,7 @@ for (const w of WORLDS) {
     await page.getByTestId('library').waitFor();
     await page.screenshot({ path: out(`${w.id}-library`) });
     await tab(page, 'Journal');
-    await page.getByTestId('start').click();
+    await page.getByTestId('ticket-city').click();
     await page.getByTestId('place-ride').getByText(/step/).waitFor();
     await page.waitForTimeout(300);
     await page.screenshot({ path: out(`${w.id}-place`) });

@@ -1,7 +1,8 @@
 // ADR-0083 (design A, owner decision 17 Dec 2026): the rail that moves on and the surprise chest. The ES proof
 // (golden rule 2): the night train stands where the story really is, drives along the drawn rail to its new place at the
 // stamp moment (ADR-0083 addendum; not under reduced motion),
-// "Next stop" starts the next lesson the way Board does, and a chest waiting on the rail opens to a cosmetic find that
+// "Board" (ADR-0089: one name) starts the next lesson straight away the way the Journal's Board does, the drive stays
+// above the dock on day 1 and on small phones, and a chest waiting on the rail opens to a cosmetic find that
 // lands in the album on Me. Axe in light and dark; nothing leaves the device.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
@@ -68,7 +69,7 @@ async function sampleDrive(rail: ReturnType<Page['getByTestId']>, ms: number) {
   );
 }
 
-test('ES: the train drives on along the rail after a visit, and "Next stop" starts the next lesson like Board', async ({ page }) => {
+test('ES: the train drives on along the rail after a visit, and "Board" starts the next lesson straight away', async ({ page }) => {
   test.setTimeout(240_000);
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
@@ -122,10 +123,14 @@ test('ES: the train drives on along the rail after a visit, and "Next stop" star
   expect(Math.abs(calm[0]!.x - end.x) + Math.abs(calm[0]!.y - end.y)).toBeLessThan(0.5);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 
-  // "Next stop" = Board: the place screen of the next stop with the remembered time and place
+  // ADR-0089: one tap, one name — "Board" goes straight into the next lesson at the next stop, with the remembered
+  // time and place
+  await expect(moment.getByTestId('stamp-next')).toHaveText('Board');
   await moment.getByTestId('stamp-next').click();
-  await expect(page).toHaveURL(/#\/place\/es\/es\.place\.valencia-mercado\?minutes=2/);
-  await page.getByTestId('place').getByRole('button', { name: 'Back to the journal' }).click();
+  await expect(page).toHaveURL(/#\/session\/.*minutes=2&context=desk.*place=es\.place\.valencia-mercado/);
+  await page.getByTestId('lesson').waitFor();
+  await page.getByRole('button', { name: 'End session' }).click();
+  await page.getByTestId('leave-sheet').getByRole('button', { name: 'End for now' }).click();
   await page.getByTestId('journal').waitFor();
   // the Journal's rail keeps the new position (derived from the stamps, never stored)
   await expect(page.getByTestId('rail')).toHaveAttribute('data-at', '0.33');
@@ -136,6 +141,41 @@ test('ES: the train drives on along the rail after a visit, and "Next stop" star
   await namesClear(page, page.getByTestId('rail'));
   expect(foreign).toEqual([]);
 });
+
+// ADR-0089 (Fable item 3): on day 1 (the first-day tour on) and on a small phone the train's drive is seen — the rail sits
+// right under the stamp's numbers, the tour's tip below it, and the train never goes under the docked Board.
+for (const [w, h] of [[412, 839], [320, 640]] as const) {
+  test(`ES day 1 at ${w} × ${h}: the train drives above the dock, the tour tip below the rail`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize({ width: w, height: h });
+    await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }], tour: true });
+    await expect(page.getByTestId('tour')).toHaveAttribute('data-tip', '1');
+    await startSession(page, 2);
+    await runSession(page, 'es');
+    const moment = page.getByTestId('stamp-moment');
+    await moment.waitFor();
+    await expect(moment.getByTestId('tour')).toHaveAttribute('data-tip', '3');
+    const hop = moment.getByTestId('stamp-rail');
+    await expect(hop).toHaveAttribute('data-hop', '');
+    const train = hop.getByTestId('rail-train');
+    const dock = page.locator('.j-dock');
+    const clear = async () => {
+      const t = (await train.boundingBox())!;
+      const d = (await dock.boundingBox())!;
+      return t.y + t.height <= d.y;
+    };
+    // during the drive (it starts after the stamp lands, ~1.3 s) and after it
+    for (let k = 0; k < 8; k++) {
+      expect(await clear(), `train above the dock at ${k * 400} ms`).toBe(true);
+      await page.waitForTimeout(400);
+    }
+    expect(await clear(), 'train above the dock after the drive').toBe(true);
+    const r = (await hop.boundingBox())!;
+    const tip = (await moment.getByTestId('tour').boundingBox())!;
+    expect(tip.y).toBeGreaterThanOrEqual(r.y + r.height - 1);
+    if (process.env.FLOW_SHOTS) await page.screenshot({ path: `${process.env.FLOW_SHOTS}/stamp-day1-${w}x${h}.png` });
+  });
+}
 
 test('ES: a surprise chest waits on the rail, opens to a find, and the find is in the album on Me', async ({ page }) => {
   test.setTimeout(120_000);

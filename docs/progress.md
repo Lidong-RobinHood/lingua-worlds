@@ -737,3 +737,15 @@ day. Film and video tips (the Journal kiosk and the tip under a culture card) ar
 yours, so a beginner no longer sees "La casa de papel · B1". **How to try it.** Start a new profile, pick Spanish or
 Japanese, tap "New to it", then Board: the cards start with pieces and have "I don't know"; do three lessons in a row
 and the opening scene changes each time.
+
+**What changed (ADR-0089).** Every "go and learn" button is now called **Board**, is the same gold in every language,
+day and night (high contrast keeps its own blue), and starts the lesson with one tap — on the Journal, at the end of a
+lesson, on the Trip and on the place screen. The place screen is still there: tap the city name on the ticket or a stop
+on the Trip; when a chapter starts at a place, its opening scene is a folded card at the start of the lesson. The very
+first lesson now ends with the passport stamp and the train driving along the rail, also on small phones (the rail sits
+under the big numbers and scrolls into view; the bottom bar is solid). The tour has three tips, "What's new" no longer
+greets a brand-new learner, the ticket says "visit 1 of 3" with one time estimate, the daily ring shows at least one
+minute after any practice, Me has one "Test me out" behind More, the Trip lists "Units" by name, the place sheet groups
+"Audio only", the start screen shows city readings such as "京都 Kyoto", and "Just try it" moved to My languages.
+**How to try it.** Start fresh, pick Español → New to it → Board, finish the 2-minute lesson: the stamp lands and the
+train drives; back on the Journal tap **Board** once and you are in the next lesson.

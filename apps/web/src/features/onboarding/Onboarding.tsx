@@ -1,6 +1,6 @@
 // UI_SPEC §3.1 first run as a "ticket booking" (ADR-0086, owner decision 18 Dec 2026: 3 taps to the first lesson, in
 // the night-train / day-train look of design A). Welcome (the train arriving, the app name, one gold Board) →
-// tap 1: where to (the language as a big ticket card; "Just try it" behind a small switch, ADR-0029) → tap 2: how much
+// tap 1: where to (only the destination cards; ADR-0089 moved "Just try it" to My languages, ADR-0029) → tap 2: how much
 // you know (New to it / I know a bit / I know a lot; "a lot" opens the pack's level labels and "Not sure — check my
 // level", ALGORITHMS §6.4a / §6.5) → tap 3: the ticket and Board, which starts the first lesson right away (a normal
 // engine session, immersion floor intact) or "Skip for now". The app language follows the device (the globe on Welcome
@@ -13,12 +13,14 @@ import { Sheet } from '../../ui/components/Screen';
 import { Icon, type IconName } from '../../ui/components/Icon';
 import { InfoButton } from '../../ui/components/InfoButton';
 import { TrainArt } from '../../ui/components/journey/TrainArt';
+import { glossOf } from '../../ui/components/journey/vars';
 import '../../ui/components/journey/rail.css';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices, type PackEntry } from '../../state/services';
 import { RestoreBackup } from '../settings/RestoreBackup';
+import { WHATS_NEW_SEEN, seenAtCreation } from '../home/whatsNew';
 import { LevelCoverageNote } from './LevelNote';
 import './start.css';
 
@@ -111,7 +113,6 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
   const profile = useProfile();
   const has = !!profile.profile;
   const [choice, setChoice] = useState<Choice | undefined>();
-  const [trial, setTrial] = useState(false);
   const [busy, setBusy] = useState(false);
   const [langSheet, setLangSheet] = useState(false);
   const [journeys, setJourneys] = useState<Record<string, PackJourney>>({});
@@ -151,6 +152,9 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
     const { profile: row, langs } = newProfile({ id, now, uiLang, repertoire: rep, packs: [{ manifest: m, role: choice.role, ...(level ? { selfRatedLevel: level } : {}) }] });
     await s.repos.core.putProfile(row);
     for (const l of langs) await s.repos.core.putProfileLang(l);
+    // ADR-0089: a new learner has seen the newest "What's new" (it is for people who used an older version)
+    const seen = seenAtCreation();
+    if (seen) await s.repos.core.putSetting({ profileId: id, key: WHATS_NEW_SEEN, value: seen, updatedAt: now });
     await s.repos.core.setMeta('activeProfileId', id);
     if (!(await s.repos.core.getMeta('firstRunAt'))) await s.repos.core.setMeta('firstRunAt', now);
     await profile.reload();
@@ -259,6 +263,8 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
             const pm = pack.manifest;
             const j = journeys[pm.lang];
             const city = j?.places[0]?.city;
+            // ADR-0089 (Fable item 25): the reader's name of the city small beside the target-language one (京都 · Kyoto)
+            const cityGloss = city ? glossOf(city, [uiLang]) : '';
             const vars = j ? ({ '--pk-d': j.palettes.day.primary, '--pk-n': j.palettes.night.primary, '--pk-lit': j.scenePalettes.night.glass } as CSSProperties) : undefined;
             return (
               <button
@@ -268,8 +274,8 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
                 style={vars}
                 data-testid={`pack-${pm.id}`}
                 onClick={() => {
-                  setChoice({ lang: pm.lang, role: trial ? 'trial' : 'study', level: '' });
-                  go(trial ? 'ticket' : 'level');
+                  setChoice({ lang: pm.lang, role: 'study', level: '' });
+                  go('level');
                 }}
               >
                 <span className="onb-dest-main">
@@ -278,13 +284,13 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
                   </span>
                   <span className="onb-dest-ui">
                     {languageName(pm.lang, uiLang)} {pm.tier === 'pilot' && <span className="badge">{t('common.pilot')}</span>}
-                    {trial && <span className="badge">{t('onb.packs.trial')}</span>}
                   </span>
                   {city && (
                     <span className="onb-dest-city">
                       <span className="sr-only">{t('start.firstStop')}: </span>
                       <Icon name="pin" size={16} />
                       <span lang={pm.bcp47}>{city.text}</span>
+                      {cityGloss && cityGloss !== city.text && <span className="onb-dest-gloss">{cityGloss}</span>}
                     </span>
                   )}
                 </span>
@@ -295,15 +301,6 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
               </button>
             );
           })}
-        </div>
-        <div className="onb-try">
-          <button type="button" className={`onb-switch${trial ? ' on' : ''}`} aria-pressed={trial} data-testid="start-trial" onClick={() => setTrial(!trial)}>
-            <span className="onb-switch-knob" aria-hidden="true" />
-            {t('onb.packs.trial')}
-          </button>
-          <InfoButton about={`${t('onb.packs.study')} / ${t('onb.packs.trial')}`} testId="packs-info">
-            <p>{t('onb.packs.body')}</p>
-          </InfoButton>
         </div>
       </Page>
     );
@@ -373,6 +370,7 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
   const check = !isTrial && choice.level === NOT_SURE;
   const levelText = isTrial ? t('onb.packs.trial') : choice.level === BEGINNER ? t('start.level.new') : check ? t('start.ticket.check') : levelLabel(m.levels.find((l) => l.label === choice.level) ?? { label: choice.level, cefrApprox: choice.level });
   const from = j?.rail.origin.city;
+  const gl = (x: { text: string; gloss: Record<string, string> }) => glossOf(x, [uiLang]);
   const to = j?.places[0]?.city;
   const sub = isTrial ? t('start.ticket.goTrial') : check ? t('start.ticket.goCheck') : t('start.ticket.go', { n: FIRST_MINUTES });
   return (
@@ -410,13 +408,19 @@ export function Onboarding({ step, modeToggle }: { step: string | undefined; /**
           </p>
           {from && to && (
             <div className="onb-ticket-route">
-              <span lang={m.bcp47}>{from.text}</span>
+              <span lang={m.bcp47}>
+                {from.text}
+                {gl(from) !== from.text && <small className="onb-ticket-gloss">{gl(from)}</small>}
+              </span>
               <span className="onb-ticket-line" aria-hidden="true">
                 <svg viewBox="-34 -14 72 28" focusable="false">
                   <TrainArt />
                 </svg>
               </span>
-              <b lang={m.bcp47}>{to.text}</b>
+              <b lang={m.bcp47}>
+                {to.text}
+                {gl(to) !== to.text && <small className="onb-ticket-gloss">{gl(to)}</small>}
+              </b>
               <span className="sr-only">{t('start.firstStop')}</span>
             </div>
           )}

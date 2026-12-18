@@ -90,13 +90,14 @@ export async function chooseStartLevel(page: Page, id: string, level: string | u
 export async function onboard(page: Page, o: OnboardOpts): Promise<void> {
   const [first, ...rest] = o.packs;
   if (!first) throw new Error('onboard: at least one pack');
+  // "Just try it" lives in My languages now (ADR-0089), so the first pack is always a study pack
+  if (first.role === 'trial') throw new Error('onboard: the first pack must be a study pack');
   await page.goto('./');
   await page.getByTestId('start-board').click();
-  if (first.role === 'trial') await page.getByTestId('start-trial').click();
   await page.getByTestId(`pack-${first.id}`).click();
-  if (first.role === 'study') await chooseStartLevel(page, first.id, first.level);
+  await chooseStartLevel(page, first.id, first.level);
   await page.getByTestId('start-ticket').waitFor();
-  await page.getByTestId(first.role === 'trial' ? 'start-go' : 'start-skip').click();
+  await page.getByTestId('start-skip').click();
   await page.getByTestId('journal').waitFor();
   if (!o.tour) await skipTour(page);
   if (!rest.length && !o.extraLangs?.length && !o.placement) return;
@@ -168,14 +169,10 @@ export async function pickMinutes(page: Page, minutes: number | `${number} min`)
   await sheet.waitFor({ state: 'detached' });
 }
 
-/** Journal home → Board → the place screen → "Start the visit": the lesson is on screen when this returns. A pack
- * without places (or a day with nothing to do at a place) goes from Board straight into the lesson. */
+/** Journal home → Board: one tap straight into the lesson (ADR-0089); the lesson is on screen when this returns. */
 export async function startSession(page: Page, minutes?: number): Promise<void> {
   if (minutes !== undefined) await pickMinutes(page, minutes);
   await page.getByTestId('start').click();
-  await page.locator('[data-testid="place-go"], [data-testid="lesson"]').first().waitFor();
-  const go = page.getByTestId('place-go');
-  if (await go.isVisible()) await go.click();
   await page.getByTestId('lesson').waitFor();
 }
 

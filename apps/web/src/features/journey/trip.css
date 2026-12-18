@@ -40,3 +40,8 @@
 .jt-chapter { display: grid; gap: var(--s-1); padding: var(--s-2) var(--s-3); border-left: 4px solid var(--c-primary); background: var(--c-surface); border-radius: var(--r-card); }
 .jt-chapter p { margin: 0; }
 
+/* ADR-0089 (Fable item 21): a group is named by its first units; long names wrap inside the row, never past the screen */
+.j-step-name { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.j-step-n { flex: none; }
+/* ADR-0089: a unit group's name is its first units — two lines at most in the list; the sheet shows it in full */
+.j-step > .j-step-name { flex: 1 1 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }

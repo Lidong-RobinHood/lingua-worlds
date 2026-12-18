@@ -2,6 +2,7 @@
 // row of small badges: the daily ring (minutes today), what reached long-term memory, a new personal best. Honest
 // numbers only (UI_SPEC §1.7): the same counts the session stored; word-pieces answers are never "recalled". The
 // numbers are decorative for screen readers; each one is also said once in words.
+import type { ReactNode } from 'react';
 import type { SessionRewards } from '../session/Rewards';
 import { usePersonalBest } from '../session/Rewards';
 import { useDailyGoal } from '../../state/goal';
@@ -11,7 +12,7 @@ import { CountUp } from '../../ui/components/CountUp';
 import { GoalCaption, GoalRing } from '../../ui/components/GoalRing';
 import { Icon } from '../../ui/components/Icon';
 
-export function FinishFacts({ sessionId, minutes, recalled, fresh, rewards }: { sessionId: string; /** this lesson's minutes, as stored (tenths) */ minutes: number; recalled: number; fresh: number; rewards?: SessionRewards }) {
+export function FinishFacts({ sessionId, minutes, recalled, fresh, rewards, rail }: { sessionId: string; /** this lesson's minutes, as stored (tenths) */ minutes: number; recalled: number; fresh: number; rewards?: SessionRewards; /** ADR-0089: the stamp moment's rail, right under the numbers (above the badges) so the drive is on the first screen */ rail?: ReactNode }) {
   const { t } = useI18n();
   const { profile } = useProfile();
   const goal = useDailyGoal({ id: sessionId, minutes });
@@ -39,6 +40,7 @@ export function FinishFacts({ sessionId, minutes, recalled, fresh, rewards }: { 
       <p className="sr-only" data-testid="tile-combo-sr">
         {t('finish.bestComboInfo', { n: best })}
       </p>
+      {rail}
       <div className="j-badges">
         {goal && (
           <span className="j-badge-ring">
