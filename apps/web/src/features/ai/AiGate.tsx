@@ -9,6 +9,7 @@ import type { MessageKey } from '../../i18n';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
+import { OnDeviceGet } from './OnDeviceGet';
 
 const REGION_KEYS: Record<string, MessageKey> = { [PROVIDER_IDS.gemini]: 'ai.region.gemini', [PROVIDER_IDS.webSpeech]: 'ai.region.webSpeech' };
 const TRAINS_KEYS: Record<ProviderMeta['trainsOnInput'], MessageKey> = { yes: 'ai.trains.yes', no: 'ai.trains.no', unknown: 'ai.trains.unknown' };
@@ -134,6 +135,7 @@ export function UnlockPrompt({ onUnlocked, onCancel, onReset }: { onUnlocked(): 
 type Pending =
   | { kind: 'consent'; meta: ProviderMeta; sends: Sheet['sends']; retry(): void }
   | { kind: 'unlock'; retry(): void }
+  | { kind: 'download'; retry(): void; cancel(): void }
   | null;
 
 export interface GateRequest<T> {
@@ -154,6 +156,7 @@ export function useAiGate(): {
   requestStt(lang: string, req: GateRequest<STT>): Promise<void>;
 } {
   const { ai } = useServices();
+  const { t } = useI18n();
   const { profile } = useProfile();
   const [pending, setPending] = useState<Pending>(null);
   const [busy, setBusy] = useState(false);
@@ -168,6 +171,15 @@ export function useAiGate(): {
     if (r.kind === 'none') return req.onNone?.();
     if (r.kind === 'consent-needed') return setPending({ kind: 'consent', meta: r.providers[0]!.meta, sends: req.sends, retry });
     if (r.kind === 'locked') return setPending({ kind: 'unlock', retry });
+    if (r.kind === 'download-needed')
+      return setPending({
+        kind: 'download',
+        retry,
+        cancel: () => {
+          setPending(null);
+          req.onNone?.();
+        },
+      });
     setBusy(true);
     try {
       await req.run(r.chain as T[]);
@@ -185,6 +197,17 @@ export function useAiGate(): {
         onAllow={() => void ai.grantConsent(profileId, pending.meta.id).then(pending.retry)}
         onCancel={() => setPending(null)}
       />
+    );
+  else if (pending?.kind === 'download')
+    gate = (
+      <div className="card stack" role="dialog" aria-modal="true" aria-labelledby="od-title" data-testid="ondevice-sheet">
+        <h2 id="od-title">{t('ai.od.ask')}</h2>
+        <p>{t('ai.od.needsDownload')}</p>
+        <OnDeviceGet onDone={pending.retry} />
+        <button type="button" className="btn" onClick={pending.cancel}>
+          {t('common.cancel')}
+        </button>
+      </div>
     );
   else if (pending?.kind === 'unlock') gate = <UnlockPrompt onUnlocked={pending.retry} onCancel={() => setPending(null)} onReset={() => setPending(null)} />;
 

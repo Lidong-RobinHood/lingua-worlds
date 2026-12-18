@@ -1,0 +1,2025 @@
+{
+ "promptVersion": "contexts@1",
+ "units": [
+  {
+   "unitId": "es.lexeme.hotel",
+   "contexts": [
+    {
+     "text": "El proveedor nos ha reservado un hotel al lado de su fábrica, ¡qué detalle!",
+     "register": "casual",
+     "situation": "supplier email",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      33,
+      38
+     ],
+     "gloss": {
+      "en": "The supplier has booked us a hotel next to their factory, how thoughtful!",
+      "de": "Der Lieferant hat uns ein Hotel direkt neben seiner Fabrik gebucht, wie aufmerksam!",
+      "zh": "供应商在他们工厂旁边给我们订了酒店，真贴心！"
+     }
+    },
+    {
+     "text": "El cliente es una cadena de hoteles, así que revisaremos cada toalla del lote.",
+     "register": "formal",
+     "situation": "quality meeting",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      28,
+      35
+     ],
+     "gloss": {
+      "en": "The customer is a hotel chain, so we will check every towel in the batch.",
+      "de": "Der Kunde ist eine Hotelkette, deshalb prüfen wir jedes Handtuch der Charge.",
+      "zh": "客户是一家连锁酒店，所以我们会检查这批货里的每一条毛巾。"
+     }
+    },
+    {
+     "text": "¿Alguien conoce un hotel barato cerca de la playa para agosto?",
+     "register": "neutral",
+     "situation": "office small talk",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      19,
+      24
+     ],
+     "gloss": {
+      "en": "Does anyone know a cheap hotel near the beach for August?",
+      "de": "Kennt jemand ein günstiges Hotel in Strandnähe für August?",
+      "zh": "有人知道八月份海边附近有便宜的酒店吗？"
+     }
+    },
+    {
+     "text": "Cenamos en el restaurante del hotel porque llovía demasiado para salir.",
+     "register": "casual",
+     "situation": "restaurant",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      30,
+      35
+     ],
+     "gloss": {
+      "en": "We had dinner in the hotel restaurant because it was raining too hard to go out.",
+      "de": "Wir aßen im Hotelrestaurant zu Abend, weil es zu stark regnete, um rauszugehen.",
+      "zh": "雨下得太大出不去，我们就在酒店餐厅吃了晚饭。"
+     }
+    },
+    {
+     "text": "El hotel del centro abre una tienda de productos de la zona en su planta baja.",
+     "register": "neutral",
+     "situation": "shopping",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      8
+     ],
+     "gloss": {
+      "en": "The hotel in the centre is opening a shop selling local products on its ground floor.",
+      "de": "Das Hotel im Zentrum eröffnet im Erdgeschoss einen Laden mit regionalen Produkten.",
+      "zh": "市中心的酒店在一楼开了一家本地特产店。"
+     }
+    },
+    {
+     "text": "Debido a la tormenta, los pasajeros pasarán la noche en un hotel cerca del aeropuerto.",
+     "register": "formal",
+     "situation": "weather and seasons",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      59,
+      64
+     ],
+     "gloss": {
+      "en": "Due to the storm, passengers will spend the night in a hotel near the airport.",
+      "de": "Wegen des Unwetters übernachten die Passagiere in einem Hotel in Flughafennähe.",
+      "zh": "由于暴风雨，乘客们将在机场附近的酒店过夜。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.idea",
+   "contexts": [
+    {
+     "text": "La idea del Gobierno es bajar los impuestos a las empresas pequeñas el próximo año.",
+     "register": "formal",
+     "situation": "news about the economy",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      7
+     ],
+     "gloss": {
+      "en": "The government's idea is to lower taxes for small businesses next year.",
+      "de": "Die Idee der Regierung ist, nächstes Jahr die Steuern für kleine Unternehmen zu senken.",
+      "zh": "政府的想法是明年给小企业减税。"
+     }
+    },
+    {
+     "text": "A mi hermano se le ocurrió la idea de hacer una comida en el campo el domingo.",
+     "register": "neutral",
+     "situation": "family weekend",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      30,
+      34
+     ],
+     "gloss": {
+      "en": "My brother came up with the idea of having a meal in the countryside on Sunday.",
+      "de": "Mein Bruder kam auf die Idee, am Sonntag ein Essen auf dem Land zu machen.",
+      "zh": "我哥哥想出了星期天去郊外吃饭的主意。"
+     }
+    },
+    {
+     "text": "¡Qué buena idea! Vamos todos juntos al concierto.",
+     "register": "casual",
+     "situation": "friend chat",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      11,
+      15
+     ],
+     "gloss": {
+      "en": "What a good idea! Let's all go to the concert together.",
+      "de": "Was für eine gute Idee! Lasst uns alle zusammen zum Konzert gehen.",
+      "zh": "好主意！我们一起去听音乐会吧。"
+     }
+    },
+    {
+     "text": "No tengo ni idea de qué día tendré libre; ¿puedo llamarle mañana para la cita?",
+     "register": "formal",
+     "situation": "doctor appointment booking",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      12,
+      16
+     ],
+     "gloss": {
+      "en": "I have no idea which day I'll have free; may I call you tomorrow about the appointment?",
+      "de": "Ich habe keine Ahnung, welcher Tag bei mir frei ist; darf ich Sie morgen wegen des Termins anrufen?",
+      "zh": "我完全不知道哪天有空；我明天再打电话预约可以吗？"
+     }
+    },
+    {
+     "text": "La idea de esta mochila es buena, pero los bolsillos son demasiado pequeños.",
+     "register": "neutral",
+     "situation": "online review of a product",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      7
+     ],
+     "gloss": {
+      "en": "The idea behind this backpack is good, but the pockets are too small.",
+      "de": "Die Idee hinter diesem Rucksack ist gut, aber die Taschen sind zu klein.",
+      "zh": "这款背包的设计思路不错，但口袋太小了。"
+     }
+    },
+    {
+     "text": "Tengo una idea: si cargamos los camiones de noche, llegamos antes al puerto.",
+     "register": "casual",
+     "situation": "logistics update",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      10,
+      14
+     ],
+     "gloss": {
+      "en": "I have an idea: if we load the lorries at night, we'll get to the port earlier.",
+      "de": "Ich habe eine Idee: Wenn wir die Lkw nachts beladen, sind wir früher am Hafen.",
+      "zh": "我有个主意：如果我们晚上装车，就能更早到港口。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.idioma",
+   "contexts": [
+    {
+     "text": "Varios clientes se quejan de que las instrucciones solo vienen en un idioma.",
+     "register": "neutral",
+     "situation": "customer complaint",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      69,
+      75
+     ],
+     "gloss": {
+      "en": "Several customers complain that the instructions only come in one language.",
+      "de": "Mehrere Kunden beschweren sich, dass die Anleitung nur in einer Sprache beiliegt.",
+      "zh": "好几位顾客抱怨说明书只有一种语言。"
+     }
+    },
+    {
+     "text": "En el club de idiomas practicamos francés y alemán los jueves.",
+     "register": "casual",
+     "situation": "hobby club",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      21
+     ],
+     "gloss": {
+      "en": "At the language club we practise French and German on Thursdays.",
+      "de": "Im Sprachclub üben wir donnerstags Französisch und Deutsch.",
+      "zh": "在语言俱乐部，我们每周四练习法语和德语。"
+     }
+    },
+    {
+     "text": "¿En qué idioma prefiere que le enviemos la factura?",
+     "register": "formal",
+     "situation": "supplier email",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      14
+     ],
+     "gloss": {
+      "en": "In which language would you prefer us to send you the invoice?",
+      "de": "In welcher Sprache sollen wir Ihnen die Rechnung schicken?",
+      "zh": "您希望我们用哪种语言给您寄发票？"
+     }
+    },
+    {
+     "text": "Hay que revisar las etiquetas en cada idioma antes de imprimirlas.",
+     "register": "neutral",
+     "situation": "quality meeting",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      38,
+      44
+     ],
+     "gloss": {
+      "en": "We need to check the labels in each language before printing them.",
+      "de": "Wir müssen die Etiketten in jeder Sprache prüfen, bevor wir sie drucken.",
+      "zh": "打印之前要检查每种语言的标签。"
+     }
+    },
+    {
+     "text": "Mi compañera habla cuatro idiomas y siempre traduce en las reuniones.",
+     "register": "casual",
+     "situation": "office small talk",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      26,
+      33
+     ],
+     "gloss": {
+      "en": "My colleague speaks four languages and always translates in meetings.",
+      "de": "Meine Kollegin spricht vier Sprachen und übersetzt immer in den Besprechungen.",
+      "zh": "我同事会说四种语言，开会时总是她来翻译。"
+     }
+    },
+    {
+     "text": "Muchos restaurantes del centro ofrecen ya la carta en varios idiomas para los turistas.",
+     "register": "formal",
+     "situation": "restaurant",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      61,
+      68
+     ],
+     "gloss": {
+      "en": "Many restaurants in the centre now offer the menu in several languages for tourists.",
+      "de": "Viele Restaurants im Zentrum bieten die Speisekarte inzwischen für Touristen in mehreren Sprachen an.",
+      "zh": "市中心的许多餐馆现在为游客提供多种语言的菜单。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.iglesia",
+   "contexts": [
+    {
+     "text": "Las sillas son para la boda en la iglesia del pueblo, así que las necesito el viernes.",
+     "register": "casual",
+     "situation": "purchase order call",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      34,
+      41
+     ],
+     "gloss": {
+      "en": "The chairs are for the wedding at the village church, so I need them on Friday.",
+      "de": "Die Stühle sind für die Hochzeit in der Dorfkirche, ich brauche sie also am Freitag.",
+      "zh": "这些椅子是村里教堂婚礼用的，所以我周五就要。"
+     }
+    },
+    {
+     "text": "Durante las obras de la iglesia, no podremos usar la calle para la carga.",
+     "register": "formal",
+     "situation": "production planning",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      24,
+      31
+     ],
+     "gloss": {
+      "en": "During the works on the church, we will not be able to use the street for loading.",
+      "de": "Während der Bauarbeiten an der Kirche können wir die Straße nicht zum Beladen nutzen.",
+      "zh": "教堂施工期间，我们不能用那条街装货。"
+     }
+    },
+    {
+     "text": "La vieja iglesia del pueblo se convirtió en un museo que atrae a muchos turistas.",
+     "register": "neutral",
+     "situation": "news about the economy",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      9,
+      16
+     ],
+     "gloss": {
+      "en": "The old village church became a museum that attracts many tourists.",
+      "de": "Die alte Dorfkirche wurde zu einem Museum, das viele Touristen anzieht.",
+      "zh": "村里的老教堂变成了一座吸引众多游客的博物馆。"
+     }
+    },
+    {
+     "text": "Este domingo, la familia se reunió en la iglesia para el bautizo del pequeño.",
+     "register": "casual",
+     "situation": "family weekend",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      41,
+      48
+     ],
+     "gloss": {
+      "en": "This Sunday, the family gathered at the church for the little one's christening.",
+      "de": "Diesen Sonntag kam die Familie zur Taufe des Kleinen in der Kirche zusammen.",
+      "zh": "这个星期天，一家人聚在教堂参加小宝宝的洗礼。"
+     }
+    },
+    {
+     "text": "Quedamos delante de la iglesia de la plaza a las siete, ¿vale?",
+     "register": "neutral",
+     "situation": "friend chat",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      23,
+      30
+     ],
+     "gloss": {
+      "en": "Let's meet in front of the church on the square at seven, OK?",
+      "de": "Wir treffen uns um sieben vor der Kirche am Platz, okay?",
+      "zh": "我们七点在广场的教堂门口见，好吗？"
+     }
+    },
+    {
+     "text": "La clínica está justo enfrente de la iglesia, en la calle principal.",
+     "register": "formal",
+     "situation": "doctor appointment booking",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      37,
+      44
+     ],
+     "gloss": {
+      "en": "The clinic is right opposite the church, on the main street.",
+      "de": "Die Klinik liegt direkt gegenüber der Kirche, an der Hauptstraße.",
+      "zh": "诊所就在主街上教堂的正对面。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.igual",
+   "contexts": [
+    {
+     "text": "Todas las habitaciones del hotel eran iguales, con la misma cama y la misma mesa.",
+     "register": "formal",
+     "situation": "business trip",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      38,
+      45
+     ],
+     "gloss": {
+      "en": "All the hotel rooms were the same, with the same bed and the same table.",
+      "de": "Alle Hotelzimmer waren gleich, mit demselben Bett und demselben Tisch.",
+      "zh": "酒店所有房间都一样，床和桌子都相同。"
+     }
+    },
+    {
+     "text": "El precio del billete será igual en todos los horarios del fin de semana.",
+     "register": "neutral",
+     "situation": "train announcement",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      27,
+      32
+     ],
+     "gloss": {
+      "en": "The ticket price will be the same for all departure times at the weekend.",
+      "de": "Der Fahrpreis ist am Wochenende zu allen Abfahrtszeiten gleich.",
+      "zh": "周末所有班次的票价都一样。"
+     }
+    },
+    {
+     "text": "¡Pedí dos camisas iguales y una es más grande que la otra!",
+     "register": "casual",
+     "situation": "customer complaint",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      18,
+      25
+     ],
+     "gloss": {
+      "en": "I ordered two identical shirts and one is bigger than the other!",
+      "de": "Ich habe zwei gleiche Hemden bestellt, und eins ist größer als das andere!",
+      "zh": "我订了两件一模一样的衬衫，结果一件比另一件大！"
+     }
+    },
+    {
+     "text": "Todos los socios tienen los mismos derechos y un voto igual en las decisiones del club.",
+     "register": "formal",
+     "situation": "hobby club",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      54,
+      59
+     ],
+     "gloss": {
+      "en": "All members have the same rights and an equal vote in the club's decisions.",
+      "de": "Alle Mitglieder haben dieselben Rechte und eine gleiche Stimme bei den Entscheidungen des Clubs.",
+      "zh": "所有会员享有相同的权利，在俱乐部决策中拥有平等的投票权。"
+     }
+    },
+    {
+     "text": "El nuevo modelo es igual que el anterior, pero más barato.",
+     "register": "neutral",
+     "situation": "supplier email",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      19,
+      24
+     ],
+     "gloss": {
+      "en": "The new model is the same as the previous one, but cheaper.",
+      "de": "Das neue Modell ist genauso wie das vorherige, aber billiger.",
+      "zh": "新型号和之前的一样，只是更便宜。"
+     }
+    },
+    {
+     "text": "Las dos muestras parecían iguales, pero una pesaba mucho más.",
+     "register": "casual",
+     "situation": "quality meeting",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      26,
+      33
+     ],
+     "gloss": {
+      "en": "The two samples looked the same, but one weighed much more.",
+      "de": "Die beiden Proben sahen gleich aus, aber eine war viel schwerer.",
+      "zh": "两个样品看起来一样，但其中一个重得多。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.igual~adv",
+   "contexts": [
+    {
+     "text": "Llévate el paraguas, que igual llueve esta tarde.",
+     "register": "neutral",
+     "situation": "weather and seasons",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      25,
+      30
+     ],
+     "gloss": {
+      "en": "Take your umbrella, it might rain this afternoon.",
+      "de": "Nimm den Schirm mit, vielleicht regnet es heute Nachmittag.",
+      "zh": "带上伞吧，今天下午可能会下雨。"
+     }
+    },
+    {
+     "text": "Igual paso por tu casa luego, si me da tiempo.",
+     "register": "casual",
+     "situation": "neighbourhood",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      0,
+      5
+     ],
+     "gloss": {
+      "en": "Maybe I'll drop by your place later, if I have time.",
+      "de": "Vielleicht komme ich später bei dir vorbei, wenn ich Zeit habe.",
+      "zh": "如果来得及，我待会儿可能去你家一趟。"
+     }
+    },
+    {
+     "text": "Aunque el pedido llegue tarde, pagaremos igual el precio acordado.",
+     "register": "formal",
+     "situation": "purchase order call",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      41,
+      46
+     ],
+     "gloss": {
+      "en": "Even if the order arrives late, we will pay the agreed price all the same.",
+      "de": "Auch wenn die Bestellung spät ankommt, zahlen wir trotzdem den vereinbarten Preis.",
+      "zh": "即使订单晚到，我们也照样支付约定的价格。"
+     }
+    },
+    {
+     "text": "Aunque faltaban dos personas, el equipo terminó el pedido igual.",
+     "register": "neutral",
+     "situation": "production planning",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      58,
+      63
+     ],
+     "gloss": {
+      "en": "Although two people were missing, the team finished the order all the same.",
+      "de": "Obwohl zwei Leute fehlten, hat das Team den Auftrag trotzdem fertiggestellt.",
+      "zh": "虽然少了两个人，团队还是照样完成了订单。"
+     }
+    },
+    {
+     "text": "Los precios suben, pero la gente sigue comprando igual.",
+     "register": "casual",
+     "situation": "news about the economy",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      49,
+      54
+     ],
+     "gloss": {
+      "en": "Prices are rising, but people keep buying just the same.",
+      "de": "Die Preise steigen, aber die Leute kaufen genauso weiter.",
+      "zh": "价格在涨，但人们照样买。"
+     }
+    },
+    {
+     "text": "Mis hijos se portan igual en casa que en el colegio.",
+     "register": "formal",
+     "situation": "family weekend",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      20,
+      25
+     ],
+     "gloss": {
+      "en": "My children behave the same at home as at school.",
+      "de": "Meine Kinder benehmen sich zu Hause genauso wie in der Schule.",
+      "zh": "我的孩子们在家和在学校表现得一样。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.importante",
+   "contexts": [
+    {
+     "text": "Oye, es importante que el camión salga antes de las ocho.",
+     "register": "casual",
+     "situation": "logistics update",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      18
+     ],
+     "gloss": {
+      "en": "Hey, it's important that the lorry leaves before eight.",
+      "de": "Du, es ist wichtig, dass der Lkw vor acht losfährt.",
+      "zh": "嘿，卡车八点前出发很重要。"
+     }
+    },
+    {
+     "text": "La maestra explicó que la temperatura del agua es muy importante para el té verde.",
+     "register": "formal",
+     "situation": "tea tasting",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      54,
+      64
+     ],
+     "gloss": {
+      "en": "The teacher explained that the water temperature is very important for green tea.",
+      "de": "Die Lehrerin erklärte, dass die Wassertemperatur für grünen Tee sehr wichtig ist.",
+      "zh": "老师解释说，水温对绿茶非常重要。"
+     }
+    },
+    {
+     "text": "La empresa firmó un acuerdo importante durante su viaje a Japón.",
+     "register": "neutral",
+     "situation": "business trip",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      28,
+      38
+     ],
+     "gloss": {
+      "en": "The company signed an important agreement during its trip to Japan.",
+      "de": "Das Unternehmen unterzeichnete während seiner Reise nach Japan eine wichtige Vereinbarung.",
+      "zh": "公司在日本之行中签署了一项重要协议。"
+     }
+    },
+    {
+     "text": "¡Ojo, aviso importante! Hoy el tren de las cinco no para aquí.",
+     "register": "casual",
+     "situation": "train announcement",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      12,
+      22
+     ],
+     "gloss": {
+      "en": "Heads up, important notice! Today the five o'clock train doesn't stop here.",
+      "de": "Achtung, wichtige Durchsage! Heute hält der Fünf-Uhr-Zug hier nicht.",
+      "zh": "注意，重要通知！今天五点的火车不在这里停。"
+     }
+    },
+    {
+     "text": "Para nosotros su opinión es importante; cuéntenos qué ha pasado.",
+     "register": "neutral",
+     "situation": "customer complaint",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      28,
+      38
+     ],
+     "gloss": {
+      "en": "Your opinion is important to us; tell us what happened.",
+      "de": "Ihre Meinung ist uns wichtig; erzählen Sie uns, was passiert ist.",
+      "zh": "您的意见对我们很重要；请告诉我们发生了什么。"
+     }
+    },
+    {
+     "text": "Les recordamos que la reunión del jueves es muy importante, porque elegiremos al nuevo presidente.",
+     "register": "formal",
+     "situation": "hobby club",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      48,
+      58
+     ],
+     "gloss": {
+      "en": "We remind you that Thursday's meeting is very important, because we will elect the new president.",
+      "de": "Wir erinnern Sie daran, dass die Versammlung am Donnerstag sehr wichtig ist, weil wir den neuen Vorsitzenden wählen.",
+      "zh": "提醒各位，周四的会议非常重要，因为我们要选新会长。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.impuesto",
+   "contexts": [
+    {
+     "text": "Desde enero, los restaurantes pagarán un impuesto más bajo por sus terrazas.",
+     "register": "formal",
+     "situation": "restaurant",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      41,
+      49
+     ],
+     "gloss": {
+      "en": "From January, restaurants will pay a lower tax on their terraces.",
+      "de": "Ab Januar zahlen Restaurants eine niedrigere Steuer für ihre Terrassen.",
+      "zh": "从一月起，餐馆的露天座位税将降低。"
+     }
+    },
+    {
+     "text": "¿El precio incluye el impuesto o se paga aparte?",
+     "register": "neutral",
+     "situation": "shopping",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      22,
+      30
+     ],
+     "gloss": {
+      "en": "Does the price include tax or is it paid separately?",
+      "de": "Ist die Steuer im Preis enthalten, oder zahlt man sie extra?",
+      "zh": "这个价格含税吗，还是另付？"
+     }
+    },
+    {
+     "text": "Con este calor el aire acondicionado gasta muchísima luz, ¡y encima han subido el impuesto!",
+     "register": "casual",
+     "situation": "weather and seasons",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      82,
+      90
+     ],
+     "gloss": {
+      "en": "In this heat the air conditioning uses loads of electricity, and on top of that they've raised the tax!",
+      "de": "Bei dieser Hitze verbraucht die Klimaanlage wahnsinnig viel Strom, und obendrein haben sie die Steuer erhöht!",
+      "zh": "天这么热，空调特别费电，而且税还涨了！"
+     }
+    },
+    {
+     "text": "Les informamos de que el impuesto de la basura subirá un poco el próximo año.",
+     "register": "formal",
+     "situation": "neighbourhood",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      25,
+      33
+     ],
+     "gloss": {
+      "en": "We inform you that the waste collection tax will rise slightly next year.",
+      "de": "Wir teilen Ihnen mit, dass die Müllgebühr nächstes Jahr leicht steigen wird.",
+      "zh": "特此通知，明年垃圾税将略有上调。"
+     }
+    },
+    {
+     "text": "Al revisar la factura, el cliente vio que faltaba el impuesto en el precio final.",
+     "register": "neutral",
+     "situation": "purchase order call",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      53,
+      61
+     ],
+     "gloss": {
+      "en": "When checking the invoice, the customer saw that the tax was missing from the final price.",
+      "de": "Beim Prüfen der Rechnung sah der Kunde, dass im Endpreis die Steuer fehlte.",
+      "zh": "客户核对发票时发现最终价格里没有算税。"
+     }
+    },
+    {
+     "text": "El nuevo impuesto sobre el plástico obliga a la fábrica a cambiar sus envases.",
+     "register": "casual",
+     "situation": "production planning",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      9,
+      17
+     ],
+     "gloss": {
+      "en": "The new tax on plastic is forcing the factory to change its packaging.",
+      "de": "Die neue Plastiksteuer zwingt die Fabrik, ihre Verpackungen umzustellen.",
+      "zh": "新的塑料税迫使工厂更换包装。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.increíble",
+   "contexts": [
+    {
+     "text": "Es increíble: la primera cita libre es dentro de dos meses.",
+     "register": "neutral",
+     "situation": "doctor appointment booking",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      12
+     ],
+     "gloss": {
+      "en": "It's incredible: the first free appointment is in two months.",
+      "de": "Unglaublich: Der erste freie Termin ist in zwei Monaten.",
+      "zh": "真难以置信：最早的空号要等两个月。"
+     }
+    },
+    {
+     "text": "¡Estos auriculares son increíbles! Se oye todo perfecto.",
+     "register": "casual",
+     "situation": "online review of a product",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      23,
+      33
+     ],
+     "gloss": {
+      "en": "These headphones are amazing! You can hear everything perfectly.",
+      "de": "Diese Kopfhörer sind unglaublich! Man hört alles perfekt.",
+      "zh": "这副耳机太棒了！什么都听得清清楚楚。"
+     }
+    },
+    {
+     "text": "Aquel día, el equipo hizo algo increíble: cargó cincuenta camiones en una mañana.",
+     "register": "formal",
+     "situation": "logistics update",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      31,
+      40
+     ],
+     "gloss": {
+      "en": "That day, the team did something incredible: it loaded fifty lorries in one morning.",
+      "de": "An jenem Tag schaffte das Team etwas Unglaubliches: Es belud fünfzig Lkw an einem Vormittag.",
+      "zh": "那天，团队做了一件不可思议的事：一上午装了五十辆卡车。"
+     }
+    },
+    {
+     "text": "Los visitantes de la feria dicen que el aroma de este té es increíble.",
+     "register": "neutral",
+     "situation": "tea tasting",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      60,
+      69
+     ],
+     "gloss": {
+      "en": "Visitors to the fair say that the aroma of this tea is amazing.",
+      "de": "Die Messebesucher sagen, dass das Aroma dieses Tees unglaublich ist.",
+      "zh": "展会的参观者说这款茶的香气令人惊叹。"
+     }
+    },
+    {
+     "text": "¡Las vistas desde el hotel eran increíbles!",
+     "register": "casual",
+     "situation": "business trip",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      32,
+      42
+     ],
+     "gloss": {
+      "en": "The views from the hotel were incredible!",
+      "de": "Die Aussicht vom Hotel war unglaublich!",
+      "zh": "从酒店看出去的景色太美了！"
+     }
+    },
+    {
+     "text": "Es increíble que el tren llegue con dos horas de retraso sin ningún aviso.",
+     "register": "formal",
+     "situation": "train announcement",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      3,
+      12
+     ],
+     "gloss": {
+      "en": "It is incredible that the train is arriving two hours late without any notice.",
+      "de": "Es ist unglaublich, dass der Zug ohne jede Ankündigung zwei Stunden Verspätung hat.",
+      "zh": "火车晚点两个小时却没有任何通知，真是难以置信。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.independiente",
+   "contexts": [
+    {
+     "text": "Al final, un laboratorio independiente revisó las piezas y nos dio la razón.",
+     "register": "casual",
+     "situation": "quality meeting",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      25,
+      38
+     ],
+     "gloss": {
+      "en": "In the end, an independent laboratory checked the parts and agreed with us.",
+      "de": "Am Ende prüfte ein unabhängiges Labor die Teile und gab uns recht.",
+      "zh": "最后，一家独立实验室检测了零件，证明我们是对的。"
+     }
+    },
+    {
+     "text": "Cada vez más jóvenes quieren ser independientes y vivir solos antes de los treinta.",
+     "register": "formal",
+     "situation": "office small talk",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      33,
+      47
+     ],
+     "gloss": {
+      "en": "More and more young people want to be independent and live alone before thirty.",
+      "de": "Immer mehr junge Menschen wollen unabhängig sein und vor dreißig allein wohnen.",
+      "zh": "越来越多的年轻人希望在三十岁前独立生活。"
+     }
+    },
+    {
+     "text": "Este es un restaurante independiente; no pertenece a ninguna cadena.",
+     "register": "neutral",
+     "situation": "restaurant",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      23,
+      36
+     ],
+     "gloss": {
+      "en": "This is an independent restaurant; it doesn't belong to any chain.",
+      "de": "Das ist ein unabhängiges Restaurant; es gehört zu keiner Kette.",
+      "zh": "这是一家独立餐馆，不属于任何连锁店。"
+     }
+    },
+    {
+     "text": "Me gustan más las librerías independientes que las grandes tiendas.",
+     "register": "casual",
+     "situation": "shopping",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      28,
+      42
+     ],
+     "gloss": {
+      "en": "I like independent bookshops more than big stores.",
+      "de": "Mir gefallen unabhängige Buchhandlungen besser als große Ketten.",
+      "zh": "比起大书店，我更喜欢独立书店。"
+     }
+    },
+    {
+     "text": "Mi hija ya es muy independiente: se prepara sola la mochila para la excursión.",
+     "register": "neutral",
+     "situation": "weather and seasons",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      18,
+      31
+     ],
+     "gloss": {
+      "en": "My daughter is already very independent: she packs her own backpack for the outing.",
+      "de": "Meine Tochter ist schon sehr selbstständig: Sie packt ihren Rucksack für den Ausflug allein.",
+      "zh": "我女儿已经很独立了：出游的背包都是她自己收拾。"
+     }
+    },
+    {
+     "text": "Mi vecina, con noventa años, sigue siendo independiente y hace la compra sola.",
+     "register": "formal",
+     "situation": "neighbourhood",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      42,
+      55
+     ],
+     "gloss": {
+      "en": "My neighbour, at ninety, is still independent and does her shopping on her own.",
+      "de": "Meine Nachbarin ist mit neunzig noch selbstständig und kauft allein ein.",
+      "zh": "我的邻居九十岁了，仍然能独立生活，自己去买东西。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.ingeniero",
+   "contexts": [
+    {
+     "text": "Mi hijo mayor es ingeniero y trabaja en una empresa de trenes.",
+     "register": "formal",
+     "situation": "family weekend",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      17,
+      26
+     ],
+     "gloss": {
+      "en": "My eldest son is an engineer and works for a train company.",
+      "de": "Mein ältester Sohn ist Ingenieur und arbeitet bei einem Bahnunternehmen.",
+      "zh": "我大儿子是工程师，在一家铁路公司工作。"
+     }
+    },
+    {
+     "text": "¿Tu novia es ingeniera? ¡Qué bien!",
+     "register": "neutral",
+     "situation": "friend chat",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      13,
+      22
+     ],
+     "gloss": {
+      "en": "Your girlfriend is an engineer? How great!",
+      "de": "Deine Freundin ist Ingenieurin? Wie toll!",
+      "zh": "你女朋友是工程师？真不错！"
+     }
+    },
+    {
+     "text": "No puedo ir a la cita el lunes; viene el ingeniero a revisar las máquinas.",
+     "register": "casual",
+     "situation": "doctor appointment booking",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      41,
+      50
+     ],
+     "gloss": {
+      "en": "I can't go to the appointment on Monday; the engineer is coming to check the machines.",
+      "de": "Ich kann am Montag nicht zum Termin; der Ingenieur kommt, um die Maschinen zu prüfen.",
+      "zh": "我周一去不了预约了；工程师要来检查机器。"
+     }
+    },
+    {
+     "text": "El ingeniero que diseñó esta cafetera pensó en todo: es fácil de limpiar y no hace ruido.",
+     "register": "formal",
+     "situation": "online review of a product",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      12
+     ],
+     "gloss": {
+      "en": "The engineer who designed this coffee maker thought of everything: it's easy to clean and quiet.",
+      "de": "Der Ingenieur, der diese Kaffeemaschine entworfen hat, hat an alles gedacht: Sie ist leicht zu reinigen und leise.",
+      "zh": "设计这台咖啡机的工程师考虑得很周到：好清洗，也没有噪音。"
+     }
+    },
+    {
+     "text": "Los ingenieros del puerto prueban un nuevo sistema para cargar los barcos más rápido.",
+     "register": "neutral",
+     "situation": "logistics update",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      4,
+      14
+     ],
+     "gloss": {
+      "en": "The port's engineers are testing a new system to load ships faster.",
+      "de": "Die Ingenieure des Hafens testen ein neues System, um Schiffe schneller zu beladen.",
+      "zh": "港口的工程师们正在测试一套更快装船的新系统。"
+     }
+    },
+    {
+     "text": "Mi tío es ingeniero, pero su verdadera pasión es el té.",
+     "register": "casual",
+     "situation": "tea tasting",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      10,
+      19
+     ],
+     "gloss": {
+      "en": "My uncle is an engineer, but his real passion is tea.",
+      "de": "Mein Onkel ist Ingenieur, aber seine wahre Leidenschaft ist Tee.",
+      "zh": "我叔叔是工程师，但他真正热爱的是茶。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.interesante",
+   "contexts": [
+    {
+     "text": "La charla del sábado sobre las estrellas fue muy interesante.",
+     "register": "neutral",
+     "situation": "hobby club",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      49,
+      60
+     ],
+     "gloss": {
+      "en": "Saturday's talk about the stars was very interesting.",
+      "de": "Der Vortrag am Samstag über die Sterne war sehr interessant.",
+      "zh": "星期六关于星星的讲座非常有意思。"
+     }
+    },
+    {
+     "text": "El proveedor nos hizo una oferta tan interesante que no pudimos decir que no.",
+     "register": "casual",
+     "situation": "supplier email",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      37,
+      48
+     ],
+     "gloss": {
+      "en": "The supplier made us such an attractive offer that we couldn't say no.",
+      "de": "Der Lieferant machte uns ein so interessantes Angebot, dass wir nicht Nein sagen konnten.",
+      "zh": "供应商给我们的报价很有吸引力，我们没法拒绝。"
+     }
+    },
+    {
+     "text": "El informe de calidad incluye datos interesantes sobre los errores más comunes.",
+     "register": "formal",
+     "situation": "quality meeting",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      36,
+      48
+     ],
+     "gloss": {
+      "en": "The quality report includes interesting data on the most common errors.",
+      "de": "Der Qualitätsbericht enthält interessante Daten zu den häufigsten Fehlern.",
+      "zh": "质量报告中包含了关于最常见错误的有趣数据。"
+     }
+    },
+    {
+     "text": "¿Has leído algo interesante últimamente? Busco un libro para las vacaciones.",
+     "register": "neutral",
+     "situation": "office small talk",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      16,
+      27
+     ],
+     "gloss": {
+      "en": "Have you read anything interesting lately? I'm looking for a book for the holidays.",
+      "de": "Hast du in letzter Zeit etwas Interessantes gelesen? Ich suche ein Buch für den Urlaub.",
+      "zh": "你最近读过什么有意思的书吗？我在找一本假期看的书。"
+     }
+    },
+    {
+     "text": "El menú tiene platos muy interesantes, como pescado con fruta.",
+     "register": "casual",
+     "situation": "restaurant",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      25,
+      37
+     ],
+     "gloss": {
+      "en": "The menu has some very interesting dishes, like fish with fruit.",
+      "de": "Die Speisekarte hat sehr interessante Gerichte, zum Beispiel Fisch mit Obst.",
+      "zh": "菜单上有些菜很有意思，比如水果配鱼。"
+     }
+    },
+    {
+     "text": "Le informamos de que esta semana tenemos precios muy interesantes en ordenadores.",
+     "register": "formal",
+     "situation": "shopping",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      53,
+      65
+     ],
+     "gloss": {
+      "en": "We would like to let you know that this week we have very attractive prices on computers.",
+      "de": "Wir möchten Sie informieren, dass wir diese Woche sehr interessante Preise für Computer haben.",
+      "zh": "特此告知，本周电脑价格非常优惠。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.internet",
+   "contexts": [
+    {
+     "text": "Sin internet en la fábrica, no podemos ver los pedidos nuevos.",
+     "register": "casual",
+     "situation": "production planning",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      4,
+      12
+     ],
+     "gloss": {
+      "en": "Without internet in the factory, we can't see the new orders.",
+      "de": "Ohne Internet in der Fabrik können wir die neuen Bestellungen nicht sehen.",
+      "zh": "工厂没有网络，我们看不到新订单。"
+     }
+    },
+    {
+     "text": "Las ventas por internet han crecido mucho en los últimos cinco años.",
+     "register": "formal",
+     "situation": "news about the economy",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      15,
+      23
+     ],
+     "gloss": {
+      "en": "Online sales have grown a lot over the last five years.",
+      "de": "Der Onlinehandel ist in den letzten fünf Jahren stark gewachsen.",
+      "zh": "过去五年里，网络销售增长了很多。"
+     }
+    },
+    {
+     "text": "En la casa del pueblo no hay internet, así que jugamos a las cartas.",
+     "register": "neutral",
+     "situation": "family weekend",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      29,
+      37
+     ],
+     "gloss": {
+      "en": "There's no internet at the house in the village, so we play cards.",
+      "de": "Im Haus im Dorf gibt es kein Internet, also spielen wir Karten.",
+      "zh": "村里的房子没有网络，所以我们打牌。"
+     }
+    },
+    {
+     "text": "Mira en internet a qué hora abre el museo, porfa.",
+     "register": "casual",
+     "situation": "friend chat",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      16
+     ],
+     "gloss": {
+      "en": "Check online what time the museum opens, please.",
+      "de": "Schau bitte mal im Internet nach, wann das Museum öffnet.",
+      "zh": "麻烦你上网查一下博物馆几点开门。"
+     }
+    },
+    {
+     "text": "Mi abuela aprendió a pedir cita por internet con la ayuda de mi hermano.",
+     "register": "neutral",
+     "situation": "doctor appointment booking",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      36,
+      44
+     ],
+     "gloss": {
+      "en": "My grandmother learned to book appointments online with my brother's help.",
+      "de": "Meine Oma hat mit Hilfe meines Bruders gelernt, online Termine zu buchen.",
+      "zh": "我奶奶在我哥哥的帮助下学会了网上预约。"
+     }
+    },
+    {
+     "text": "Antes de comprar, la mayoría de los clientes consulta opiniones en internet.",
+     "register": "formal",
+     "situation": "online review of a product",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      67,
+      75
+     ],
+     "gloss": {
+      "en": "Before buying, most customers check reviews on the internet.",
+      "de": "Vor dem Kauf schauen sich die meisten Kunden Bewertungen im Internet an.",
+      "zh": "购买前，大多数顾客会在网上查看评价。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.invitar",
+   "contexts": [
+    {
+     "text": "Les invitamos a visitar el vagón cafetería, situado en el centro del tren.",
+     "register": "formal",
+     "situation": "train announcement",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      4,
+      13
+     ],
+     "gloss": {
+      "en": "We invite you to visit the café carriage, located in the middle of the train.",
+      "de": "Wir laden Sie ein, den Bistrowagen in der Mitte des Zuges zu besuchen.",
+      "zh": "欢迎各位光临位于列车中部的餐车。"
+     }
+    },
+    {
+     "text": "Para disculparse por el retraso, el restaurante nos invitó al postre.",
+     "register": "neutral",
+     "situation": "customer complaint",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      52,
+      58
+     ],
+     "gloss": {
+      "en": "To apologise for the delay, the restaurant treated us to dessert.",
+      "de": "Um sich für die Verspätung zu entschuldigen, lud uns das Restaurant zum Nachtisch ein.",
+      "zh": "为了对延误表示歉意，餐馆请我们吃了甜点。"
+     }
+    },
+    {
+     "text": "El club invitó a una fotógrafa del periódico local a dar una charla.",
+     "register": "casual",
+     "situation": "hobby club",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      8,
+      14
+     ],
+     "gloss": {
+      "en": "The club invited a photographer from the local paper to give a talk.",
+      "de": "Der Club lud eine Fotografin der Lokalzeitung zu einem Vortrag ein.",
+      "zh": "俱乐部邀请了当地报社的一位女摄影师来做讲座。"
+     }
+    },
+    {
+     "text": "El proveedor ha invitado a sus clientes a visitar la nueva fábrica en marzo.",
+     "register": "formal",
+     "situation": "supplier email",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      16,
+      24
+     ],
+     "gloss": {
+      "en": "The supplier has invited its customers to visit the new factory in March.",
+      "de": "Der Lieferant hat seine Kunden eingeladen, im März die neue Fabrik zu besichtigen.",
+      "zh": "供应商邀请客户三月参观新工厂。"
+     }
+    },
+    {
+     "text": "Os invito a todos a ver los resultados de las pruebas en la sala dos.",
+     "register": "neutral",
+     "situation": "quality meeting",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      9
+     ],
+     "gloss": {
+      "en": "I invite you all to see the test results in room two.",
+      "de": "Ich lade euch alle ein, euch die Testergebnisse in Raum zwei anzusehen.",
+      "zh": "请大家到二号会议室看测试结果。"
+     }
+    },
+    {
+     "text": "¡Hoy invito yo al café! Es mi cumpleaños.",
+     "register": "casual",
+     "situation": "office small talk",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      5,
+      11
+     ],
+     "gloss": {
+      "en": "Coffee's on me today! It's my birthday.",
+      "de": "Heute lade ich zum Kaffee ein! Ich habe Geburtstag.",
+      "zh": "今天的咖啡我请！我过生日。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.ir a",
+   "contexts": [
+    {
+     "text": "Los vecinos dijeron que iban a pintar juntos el portal del edificio.",
+     "register": "neutral",
+     "situation": "neighbourhood",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      24,
+      30
+     ],
+     "gloss": {
+      "en": "The neighbours said they were going to paint the building's entrance together.",
+      "de": "Die Nachbarn sagten, sie würden den Hauseingang gemeinsam streichen.",
+      "zh": "邻居们说他们要一起粉刷楼道门厅。"
+     }
+    },
+    {
+     "text": "Ojo: el proveedor va a subir los precios en enero.",
+     "register": "casual",
+     "situation": "purchase order call",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      18,
+      22
+     ],
+     "gloss": {
+      "en": "Watch out: the supplier is going to raise prices in January.",
+      "de": "Achtung: Der Lieferant wird im Januar die Preise erhöhen.",
+      "zh": "注意：供应商一月份要涨价。"
+     }
+    },
+    {
+     "text": "El próximo mes vamos a producir el doble de piezas.",
+     "register": "formal",
+     "situation": "production planning",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      15,
+      22
+     ],
+     "gloss": {
+      "en": "Next month we are going to produce twice as many parts.",
+      "de": "Nächsten Monat werden wir doppelt so viele Teile produzieren.",
+      "zh": "下个月我们要生产两倍的零件。"
+     }
+    },
+    {
+     "text": "¿Crees que van a bajar los precios de los pisos este año?",
+     "register": "neutral",
+     "situation": "news about the economy",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      11,
+      16
+     ],
+     "gloss": {
+      "en": "Do you think flat prices are going to fall this year?",
+      "de": "Glaubst du, dass die Wohnungspreise dieses Jahr sinken werden?",
+      "zh": "你觉得今年房价会降吗？"
+     }
+    },
+    {
+     "text": "Este finde voy a visitar a los abuelos con los niños.",
+     "register": "casual",
+     "situation": "family weekend",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      11,
+      16
+     ],
+     "gloss": {
+      "en": "This weekend I'm going to visit the grandparents with the kids.",
+      "de": "Dieses Wochenende besuche ich mit den Kindern die Großeltern.",
+      "zh": "这个周末我要带孩子们去看爷爷奶奶。"
+     }
+    },
+    {
+     "text": "Su amiga le prometió que iba a llamarla al llegar a casa.",
+     "register": "formal",
+     "situation": "friend chat",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      25,
+      30
+     ],
+     "gloss": {
+      "en": "Her friend promised her that she was going to call her when she got home.",
+      "de": "Ihre Freundin versprach ihr, sie anzurufen, sobald sie zu Hause sei.",
+      "zh": "她朋友答应她，到家后会给她打电话。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.izquierda",
+   "contexts": [
+    {
+     "text": "La taza va a la izquierda del plato, ¿vale?",
+     "register": "casual",
+     "situation": "tea tasting",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      16,
+      25
+     ],
+     "gloss": {
+      "en": "The cup goes to the left of the plate, OK?",
+      "de": "Die Tasse kommt links neben den Teller, okay?",
+      "zh": "杯子放在盘子左边，好吗？"
+     }
+    },
+    {
+     "text": "Al salir del hotel, gire a la izquierda y encontrará la parada del autobús.",
+     "register": "formal",
+     "situation": "business trip",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      30,
+      39
+     ],
+     "gloss": {
+      "en": "When you leave the hotel, turn left and you'll find the bus stop.",
+      "de": "Wenn Sie das Hotel verlassen, biegen Sie links ab, dann finden Sie die Bushaltestelle.",
+      "zh": "出了酒店向左转，就能看到公交车站。"
+     }
+    },
+    {
+     "text": "En la próxima estación, la salida está a la izquierda en el sentido de la marcha.",
+     "register": "neutral",
+     "situation": "train announcement",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      44,
+      53
+     ],
+     "gloss": {
+      "en": "At the next station, the exit is on the left in the direction of travel.",
+      "de": "An der nächsten Station befindet sich der Ausstieg in Fahrtrichtung links.",
+      "zh": "下一站请从行进方向左侧下车。"
+     }
+    },
+    {
+     "text": "El taxista giró a la izquierda en vez de a la derecha y llegamos tarde a todo.",
+     "register": "casual",
+     "situation": "customer complaint",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      21,
+      30
+     ],
+     "gloss": {
+      "en": "The taxi driver turned left instead of right and we were late for everything.",
+      "de": "Der Taxifahrer bog links statt rechts ab, und wir kamen überall zu spät.",
+      "zh": "出租车司机该右转却左转了，我们哪儿都迟到了。"
+     }
+    },
+    {
+     "text": "En el nuevo campo del club, los vestuarios están a la izquierda de la entrada.",
+     "register": "neutral",
+     "situation": "hobby club",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      54,
+      63
+     ],
+     "gloss": {
+      "en": "At the club's new ground, the changing rooms are to the left of the entrance.",
+      "de": "Auf dem neuen Platz des Vereins befinden sich die Umkleiden links vom Eingang.",
+      "zh": "俱乐部新球场的更衣室在入口左侧。"
+     }
+    },
+    {
+     "text": "En el almacén, deje las cajas en la estantería de la izquierda, por favor.",
+     "register": "formal",
+     "situation": "supplier email",
+     "medium": "speech",
+     "heldOut": true,
+     "targetSpan": [
+      53,
+      62
+     ],
+     "gloss": {
+      "en": "In the warehouse, please leave the boxes on the shelving on the left.",
+      "de": "Stellen Sie die Kisten im Lager bitte ins linke Regal.",
+      "zh": "在仓库里，请把箱子放在左边的货架上。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.jabón",
+   "contexts": [
+    {
+     "text": "Le confirmamos que el jabón de aceite de oliva vuelve a estar disponible en nuestra tienda.",
+     "register": "formal",
+     "situation": "shopping",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      22,
+      27
+     ],
+     "gloss": {
+      "en": "We confirm that the olive oil soap is available again in our shop.",
+      "de": "Wir bestätigen Ihnen, dass die Olivenölseife in unserem Geschäft wieder erhältlich ist.",
+      "zh": "我们确认橄榄油香皂已在本店重新到货。"
+     }
+    },
+    {
+     "text": "En verano, mi abuela hacía jabón en el patio con el aceite viejo de la cocina.",
+     "register": "neutral",
+     "situation": "weather and seasons",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      27,
+      32
+     ],
+     "gloss": {
+      "en": "In summer, my grandmother used to make soap in the courtyard with old cooking oil.",
+      "de": "Im Sommer machte meine Oma im Hof Seife aus dem alten Küchenöl.",
+      "zh": "夏天，奶奶常在院子里用厨房的旧油做肥皂。"
+     }
+    },
+    {
+     "text": "Una vecina del barrio vende jabones hechos a mano en el mercado de los sábados.",
+     "register": "casual",
+     "situation": "neighbourhood",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      28,
+      35
+     ],
+     "gloss": {
+      "en": "A woman from the neighbourhood sells handmade soaps at the Saturday market.",
+      "de": "Eine Nachbarin aus dem Viertel verkauft auf dem Samstagsmarkt handgemachte Seifen.",
+      "zh": "社区里的一位女邻居在周六集市上卖手工皂。"
+     }
+    },
+    {
+     "text": "Quisiéramos pedir quinientas pastillas de jabón para los baños del hotel.",
+     "register": "formal",
+     "situation": "purchase order call",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      42,
+      47
+     ],
+     "gloss": {
+      "en": "We would like to order five hundred bars of soap for the hotel bathrooms.",
+      "de": "Wir möchten fünfhundert Stück Seife für die Hotelbäder bestellen.",
+      "zh": "我们想为酒店浴室订五百块香皂。"
+     }
+    },
+    {
+     "text": "El martes paramos la línea del jabón líquido para limpiarla.",
+     "register": "neutral",
+     "situation": "production planning",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      31,
+      36
+     ],
+     "gloss": {
+      "en": "On Tuesday we're stopping the liquid soap line to clean it.",
+      "de": "Am Dienstag halten wir die Flüssigseifenlinie zum Reinigen an.",
+      "zh": "周二我们停下洗手液生产线进行清洁。"
+     }
+    },
+    {
+     "text": "¿Has visto? El jabón cuesta ahora casi el doble que hace un año.",
+     "register": "casual",
+     "situation": "news about the economy",
+     "medium": "email",
+     "heldOut": true,
+     "targetSpan": [
+      15,
+      20
+     ],
+     "gloss": {
+      "en": "Have you seen? Soap now costs almost double what it did a year ago.",
+      "de": "Hast du gesehen? Seife kostet jetzt fast doppelt so viel wie vor einem Jahr.",
+      "zh": "你看到了吗？肥皂现在的价格几乎是一年前的两倍。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.jamón",
+   "contexts": [
+    {
+     "text": "Según las opiniones de los clientes, este jamón es suave y no está demasiado salado.",
+     "register": "neutral",
+     "situation": "online review of a product",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      42,
+      47
+     ],
+     "gloss": {
+      "en": "According to customer reviews, this ham is mild and not too salty.",
+      "de": "Laut den Kundenbewertungen ist dieser Schinken mild und nicht zu salzig.",
+      "zh": "根据顾客评价，这款火腿口感温和，不太咸。"
+     }
+    },
+    {
+     "text": "Cuidado con las cajas de jamón, que pesan muchísimo.",
+     "register": "casual",
+     "situation": "logistics update",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      25,
+      30
+     ],
+     "gloss": {
+      "en": "Careful with the boxes of ham, they're really heavy.",
+      "de": "Vorsicht mit den Schinkenkisten, die sind sehr schwer.",
+      "zh": "小心那些火腿箱子，特别重。"
+     }
+    },
+    {
+     "text": "Para acompañar el té, les ofrecemos pan con jamón y queso.",
+     "register": "formal",
+     "situation": "tea tasting",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      44,
+      49
+     ],
+     "gloss": {
+      "en": "To go with the tea, we offer you bread with ham and cheese.",
+      "de": "Zum Tee bieten wir Ihnen Brot mit Schinken und Käse an.",
+      "zh": "配茶我们为您准备了火腿奶酪面包。"
+     }
+    },
+    {
+     "text": "En el viaje a Salamanca probamos un jamón buenísimo; os traigo un poco.",
+     "register": "neutral",
+     "situation": "business trip",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      36,
+      41
+     ],
+     "gloss": {
+      "en": "On the trip to Salamanca we tried some amazing ham; I'm bringing you some.",
+      "de": "Auf der Reise nach Salamanca haben wir einen hervorragenden Schinken probiert; ich bringe euch etwas mit.",
+      "zh": "去萨拉曼卡出差时我们尝到了特别好的火腿；我给你们带了一些。"
+     }
+    },
+    {
+     "text": "En el tren, una señora sacó un bocadillo de jamón y todo el vagón olió a comida.",
+     "register": "casual",
+     "situation": "train announcement",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      44,
+      49
+     ],
+     "gloss": {
+      "en": "On the train, a lady took out a ham sandwich and the whole carriage smelled of food.",
+      "de": "Im Zug packte eine Dame ein Schinkenbrötchen aus, und der ganze Wagen roch nach Essen.",
+      "zh": "火车上，一位女士拿出一个火腿三明治，整节车厢都是食物的味道。"
+     }
+    },
+    {
+     "text": "Un cliente reclama a la tienda porque el jamón que compró estaba seco.",
+     "register": "formal",
+     "situation": "customer complaint",
+     "medium": "news",
+     "heldOut": true,
+     "targetSpan": [
+      41,
+      46
+     ],
+     "gloss": {
+      "en": "A customer is complaining to the shop because the ham he bought was dry.",
+      "de": "Ein Kunde beschwert sich beim Geschäft, weil der gekaufte Schinken trocken war.",
+      "zh": "一位顾客向商店投诉，说他买的火腿太干了。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.jardín",
+   "contexts": [
+    {
+     "text": "¿Has visto el jardín nuevo del edificio? Hay hasta un banco para comer.",
+     "register": "casual",
+     "situation": "office small talk",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      14,
+      20
+     ],
+     "gloss": {
+      "en": "Have you seen the building's new garden? There's even a bench to eat on.",
+      "de": "Hast du den neuen Garten des Gebäudes gesehen? Da gibt es sogar eine Bank zum Essen.",
+      "zh": "你看到楼里新建的花园了吗？甚至还有一张可以吃饭的长椅。"
+     }
+    },
+    {
+     "text": "Para la cena, les hemos reservado una mesa en el jardín del restaurante.",
+     "register": "formal",
+     "situation": "restaurant",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      49,
+      55
+     ],
+     "gloss": {
+      "en": "For dinner, we have reserved you a table in the restaurant's garden.",
+      "de": "Für das Abendessen haben wir Ihnen einen Tisch im Garten des Restaurants reserviert.",
+      "zh": "晚餐我们为您在餐馆的花园里预留了一张桌子。"
+     }
+    },
+    {
+     "text": "Compramos unas sillas para el jardín en una tienda del pueblo.",
+     "register": "neutral",
+     "situation": "shopping",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      30,
+      36
+     ],
+     "gloss": {
+      "en": "We bought some garden chairs at a shop in the village.",
+      "de": "Wir kauften in einem Laden im Dorf ein paar Gartenstühle.",
+      "zh": "我们在村里的一家店买了几把花园椅。"
+     }
+    },
+    {
+     "text": "Con la lluvia de esta semana, los jardines de la ciudad están más verdes que nunca.",
+     "register": "casual",
+     "situation": "weather and seasons",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      34,
+      42
+     ],
+     "gloss": {
+      "en": "With this week's rain, the city's gardens are greener than ever.",
+      "de": "Durch den Regen dieser Woche sind die Gärten der Stadt grüner denn je.",
+      "zh": "这周下了雨，城里的花园比以往任何时候都绿。"
+     }
+    },
+    {
+     "text": "Los vecinos cuidan juntos el jardín del edificio los domingos.",
+     "register": "neutral",
+     "situation": "neighbourhood",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      29,
+      35
+     ],
+     "gloss": {
+      "en": "The neighbours look after the building's garden together on Sundays.",
+      "de": "Die Nachbarn pflegen sonntags gemeinsam den Garten des Hauses.",
+      "zh": "邻居们每周日一起打理楼里的花园。"
+     }
+    },
+    {
+     "text": "Quisiéramos pedir veinte plantas para el jardín de la oficina.",
+     "register": "formal",
+     "situation": "purchase order call",
+     "medium": "chat",
+     "heldOut": true,
+     "targetSpan": [
+      41,
+      47
+     ],
+     "gloss": {
+      "en": "We would like to order twenty plants for the office garden.",
+      "de": "Wir möchten zwanzig Pflanzen für den Garten des Büros bestellen.",
+      "zh": "我们想为办公室的花园订二十株植物。"
+     }
+    }
+   ]
+  },
+  {
+   "unitId": "es.lexeme.jefe",
+   "contexts": [
+    {
+     "text": "Su amigo le contó que su nuevo jefe era muy amable con todos.",
+     "register": "formal",
+     "situation": "friend chat",
+     "medium": "story",
+     "heldOut": false,
+     "targetSpan": [
+      31,
+      35
+     ],
+     "gloss": {
+      "en": "His friend told him that his new boss was very kind to everyone.",
+      "de": "Sein Freund erzählte ihm, dass sein neuer Chef zu allen sehr freundlich sei.",
+      "zh": "他朋友告诉他，自己的新老板对大家都很和善。"
+     }
+    },
+    {
+     "text": "La jefa de la clínica anuncia más horas de consulta por las tardes.",
+     "register": "neutral",
+     "situation": "doctor appointment booking",
+     "medium": "news",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      7
+     ],
+     "gloss": {
+      "en": "The head of the clinic announces more consultation hours in the afternoons.",
+      "de": "Die Leiterin der Klinik kündigt mehr Sprechstunden am Nachmittag an.",
+      "zh": "诊所负责人宣布下午增加门诊时间。"
+     }
+    },
+    {
+     "text": "Le regalé esta taza a mi jefe y le encantó.",
+     "register": "casual",
+     "situation": "online review of a product",
+     "medium": "speech",
+     "heldOut": false,
+     "targetSpan": [
+      25,
+      29
+     ],
+     "gloss": {
+      "en": "I gave this mug to my boss and he loved it.",
+      "de": "Ich habe meinem Chef diese Tasse geschenkt, und er fand sie toll.",
+      "zh": "我把这个杯子送给了老板，他很喜欢。"
+     }
+    },
+    {
+     "text": "El jefe de almacén confirmará la hora de salida de los camiones.",
+     "register": "formal",
+     "situation": "logistics update",
+     "medium": "chat",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      7
+     ],
+     "gloss": {
+      "en": "The warehouse manager will confirm the departure time of the lorries.",
+      "de": "Der Lagerleiter wird die Abfahrtszeit der Lkw bestätigen.",
+      "zh": "仓库主管会确认卡车的出发时间。"
+     }
+    },
+    {
+     "text": "Mi jefe nos invitó a todo el equipo a una cata de té.",
+     "register": "neutral",
+     "situation": "tea tasting",
+     "medium": "email",
+     "heldOut": false,
+     "targetSpan": [
+      3,
+      7
+     ],
+     "gloss": {
+      "en": "My boss invited the whole team to a tea tasting.",
+      "de": "Mein Chef hat das ganze Team zu einer Teeverkostung eingeladen.",
+      "zh": "我老板邀请全组去参加品茶会。"
+     }
+    },
+    {
+     "text": "En el viaje, mi jefe perdió la maleta y tuvo que comprarse ropa nueva.",
+     "register": "casual",
+     "situation": "business trip",
+     "medium": "story",
+     "heldOut": true,
+     "targetSpan": [
+      16,
+      20
+     ],
+     "gloss": {
+      "en": "On the trip, my boss lost his suitcase and had to buy himself new clothes.",
+      "de": "Auf der Reise verlor mein Chef seinen Koffer und musste sich neue Kleidung kaufen.",
+      "zh": "出差时，我老板丢了行李箱，只好买了新衣服。"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 // no timer, "I don't know" allowed. Pass (≥ 80 % correct and sure) → the items go on a two-week probation;
 // fail → "Not yet — these are the ones to look at" with the list. Challenge answers never count for mastery.
 import { useEffect, useRef, useState } from 'react';
-import { introOf, uuidv7 } from '@lw/core';
+import { introOf, uuidv7, helpLangs } from '@lw/core';
 import type { ChallengeAnswer, ChallengeTask, ContentUnitRow } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
@@ -37,7 +37,7 @@ export function Challenge({ lang, scope }: { lang: string; scope: string }) {
 
   useEffect(() => {
     if (!profile || !entry) return;
-    void s.placement.startChallenge({ profileId: profile.id, lang, manifest: entry.pack.manifest, scope: { band }, supportLangs: profile.supportLangs }).then((r) => {
+    void s.placement.startChallenge({ profileId: profile.id, lang, manifest: entry.pack.manifest, scope: { band }, supportLangs: helpLangs(profile) }).then((r) => {
       shownAt.current = s.clock.now().getTime();
       setState(r.status === 'ready' ? { kind: 'ask', scopeKey: r.scopeKey, items: r.items, i: 0 } : r.status === 'later' ? { kind: 'later', availableAt: r.availableAt } : { kind: 'empty' });
     });
@@ -62,7 +62,7 @@ export function Challenge({ lang, scope }: { lang: string; scope: string }) {
       const out = await s.placement.finishChallenge({ profileId: profile.id, lang, scope: { band }, scopeKey: state.scopeKey, answers: answers.current });
       const repo = await s.repos.lang(lang);
       const rows = (await Promise.all(out.missed.map((id) => repo.getUnit(id)))).filter((r): r is ContentUnitRow => !!r);
-      setNames(Object.fromEntries(rows.map((r) => [r.id, introOf(r, profile.supportLangs).headline])));
+      setNames(Object.fromEntries(rows.map((r) => [r.id, introOf(r, helpLangs(profile), s.packs.find((p) => p.pack.manifest.lang === lang)?.pack.manifest.grammarFormLang).headline])));
       setState({ kind: 'done', passed: out.passed, seeded: out.seeds.length, missed: out.missed });
     } finally {
       setBusy(false);

@@ -5,8 +5,9 @@
 import { PIECES_DISTRACTORS, PIECES_MAX_NEEDED, PIECES_MAX_PARTS, PIECES_MAX_STABILITY_DAYS } from '../config/defaults';
 export { PIECES_MAX_NEEDED };
 import type { Mode, PickerContext } from '../model/enums';
-import type { CheckMode, CheckResult, WordSegment } from '../ports/pack';
+import type { CheckMode, CheckResult, LanguagePack, PreToken, WordSegment } from '../ports/pack';
 import type { Rng } from '../ports/platform';
+import { seededRng } from '../util/rng';
 import { isScreenContext } from '../engine/AuditService';
 import { tapSegments } from './FirstEncounter';
 
@@ -204,4 +205,82 @@ export function piecesOffered(i: { enabled: boolean; mode: Mode; context?: Picke
   if (!i.enabled || !isScreenContext({ mode: i.mode, context: i.context ?? 'home' })) return false;
   if (i.kind === 'new' || i.kind === 'reask') return true;
   return (i.stability ?? 0) < PIECES_MAX_STABILITY_DAYS;
+}
+
+/**
+ * ADR-0059: a word splitter for answers from the pack's build-time tokens (packs without a runtime splitter, e.g. no
+ * spaces). An answer is cut into whole tokens when a run of consecutive tokens of one line spells it exactly
+ * (spaces ignored); otherwise there are no segments and the answer stays whole and typed (never letter fragments,
+ * ADR-0047 addenda 2/3). Results are cached per answer.
+ */
+export function tokenRunSegmenter(tokens: Readonly<Record<string, readonly PreToken[]>>): (text: string) => WordSegment[] {
+  const lines = [...new Set(Object.values(tokens))].map((toks) => {
+    const surfaces = toks.map((t) => t[0]);
+    const starts: number[] = [];
+    let pos = 0;
+    for (const sf of surfaces) {
+      starts.push(pos);
+      pos += sf.length;
+    }
+    return { joined: surfaces.join(''), surfaces, starts };
+  });
+  const cache = new Map<string, WordSegment[]>();
+  const runOf = (text: string, want: string): WordSegment[] => {
+    for (const l of lines) {
+      for (let at = l.joined.indexOf(want); at >= 0; at = l.joined.indexOf(want, at + 1)) {
+        const first = l.starts.indexOf(at);
+        const last = l.starts.findIndex((st, k) => st + l.surfaces[k]!.length === at + want.length);
+        if (first < 0 || last < first) continue;
+        // offsets index `text` (which may hold spaces the tokens do not)
+        let pos = 0;
+        const out = l.surfaces.slice(first, last + 1).map((sf) => {
+          const start = text.indexOf(sf, pos);
+          pos = start + sf.length;
+          return { text: sf, start, end: pos };
+        });
+        if (out.every((sg) => sg.start >= 0)) return out;
+      }
+    }
+    return [];
+  };
+  return (text: string) => {
+    let out = cache.get(text);
+    if (!out) {
+      const want = text.replace(/\s+/gu, '');
+      out = want ? runOf(text, want) : [];
+      cache.set(text, out);
+    }
+    return out;
+  };
+}
+
+const tokenizers = new WeakMap<object, Promise<((text: string) => WordSegment[]) | undefined>>();
+
+/** The word splitter word pieces use for a pack: its runtime splitter, else its build-time tokens, else none. */
+export function piecesTokenizer(pack: Pick<LanguagePack, 'text'> & { tokens?: LanguagePack['tokens'] }): Promise<((text: string) => WordSegment[]) | undefined> {
+  if (pack.text.segmentWords) return Promise.resolve(pack.text.segmentWords);
+  if (!pack.tokens) return Promise.resolve(undefined);
+  let t = tokenizers.get(pack);
+  if (!t) {
+    t = pack.tokens.load().then(tokenRunSegmenter, () => undefined);
+    tokenizers.set(pack, t);
+  }
+  return t;
+}
+
+/**
+ * ADR-0088: the echo line ("copy the line", the floor's output fallback) built from its own pieces — no distractors,
+ * the line's words (pack segmenter for unspaced text) merged into at most PIECES_MAX_NEEDED runs, shuffled with a seed
+ * taken from the line (deterministic). Undefined when the line is one piece. Still a verified output, never evidence.
+ */
+export function echoPieces(text: string, tokenize?: (text: string) => WordSegment[]): PiecesSet | undefined {
+  const { pieces, join } = splitAnswer(text, tokenize);
+  if (pieces.length < 2) return undefined;
+  const runs = Math.ceil(pieces.length / PIECES_MAX_NEEDED);
+  const answer: string[] = [];
+  for (let k = 0; k < pieces.length; k += runs) answer.push(pieces.slice(k, k + runs).join(join));
+  const seed = [...text].reduce((a, c) => (a * 31 + c.codePointAt(0)!) >>> 0, 7);
+  let options = shuffle(answer, seededRng(seed));
+  if (answer.every((p, k) => options[k] === p)) options = [...options.slice(1), options[0]!];
+  return { options, answer, join };
 }

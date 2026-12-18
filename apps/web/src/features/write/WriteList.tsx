@@ -15,8 +15,7 @@ export function PracticeList({ kind }: { kind: 'write' | 'talk' }) {
   const { currentLang } = useProfile();
   const packs = s.packs.filter((p) => p.pack.manifest.lang === currentLang);
   return (
-    <Screen title={t(kind === 'write' ? 'write.title' : 'talk.title')} back={{ label: t('common.back'), onClick: () => nav.go('/practice') }}>
-      <p className="small">{t(kind === 'write' ? 'write.intro' : 'talk.intro')}</p>
+    <Screen title={t(kind === 'write' ? 'write.title' : 'talk.title')} back={{ label: t('common.back'), onClick: () => nav.go('/practice') }} info={<p>{t(kind === 'write' ? 'write.intro' : 'talk.intro')}</p>}>
       <button type="button" className="linkbtn" onClick={() => nav.go(kind === 'write' ? '/talk' : '/write')}>
         {t(kind === 'write' ? 'talk.open' : 'write.open')}
       </button>

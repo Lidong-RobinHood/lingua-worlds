@@ -14,10 +14,11 @@ export function SceneArt({ scene, people = true, className = '' }: { scene: Pack
   return <svg className={`iso ${className}`} viewBox={d.box.join(' ')} aria-hidden="true" focusable="false" dangerouslySetInnerHTML={svg(d)} />;
 }
 
-export function WindowView({ scene, label, people = false }: { scene: PackScene; label: string; people?: boolean }) {
+/** `strip`: the low, wide header form (Journal home, lesson frame); the scene is cropped to its middle. */
+export function WindowView({ scene, label, people = false, strip = false }: { scene: PackScene; label: string; people?: boolean; strip?: boolean }) {
   const far = useMemo(() => ({ __html: drawFar(scene.far) }), [scene.far]);
   return (
-    <div className="j-window" role="img" aria-label={label} data-testid="window-view">
+    <div className={`j-window${strip ? ' strip' : ''}`} role="img" aria-label={label} data-testid="window-view">
       <div className="j-sky" aria-hidden="true" />
       <svg className="j-far iso" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={far} />
       <div className="j-near">

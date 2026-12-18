@@ -26,18 +26,8 @@ function stamp(motif: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="${INK}" stroke-width="1" stroke-dasharray="2 2"/>${MOTIFS[motif]}</svg>`;
 }
 
-const ORNAMENTS = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
-<symbol id="orn-divider" viewBox="0 0 120 12"><path d="M4 6h44M72 6h44" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor">${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="60" cy="2.5" rx="1.8" ry="3" transform="rotate(${a} 60 6)"/>`).join('')}</g></symbol>
-<symbol id="orn-corner" viewBox="0 0 24 24"><path d="M2 22V8q0-6 6-6h14" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6" r="2" fill="currentColor"/></symbol>
-<symbol id="orn-bullet" viewBox="0 0 12 12"><g fill="currentColor">${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="6" cy="3" rx="1.6" ry="2.6" transform="rotate(${a} 6 6)"/>`).join('')}</g></symbol>
-<symbol id="orn-badge-frame" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="currentColor" stroke-dasharray="2 2"/></symbol>
-<symbol id="orn-bubble-tail" viewBox="0 0 16 16"><path d="M0 0h16L4 16Z" fill="currentColor"/></symbol>
-<symbol id="orn-pattern-a" viewBox="0 0 40 40"><g fill="currentColor">${[0, 72, 144, 216, 288].map((a) => `<circle cx="20" cy="14" r="4" transform="rotate(${a} 20 20)"/>`).join('')}</g></symbol>
-<symbol id="orn-pattern-b" viewBox="0 0 40 40"><path d="M4 30q8-12 16-4t16-4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-</svg>`;
 
 export const art: WorldArt = {
   mascots: { 'kitsu-tan': kitsu },
   collectibles: Object.fromEntries(Object.keys(MOTIFS).map((m) => [`ja-stamp-${m}`, stamp(m)])),
-  ornaments: ORNAMENTS,
 };

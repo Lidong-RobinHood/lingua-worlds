@@ -22,6 +22,8 @@ export type EvidenceKind =
   | 'transfer'
   | 'mock'
   | 'manual'
+  /** ADR-0061 grammar quiz answer: Hard / Again at weight 0.5, never mastery-eligible, never starts needs-refresh. */
+  | 'quiz'
   | 'void';
 /** `pieces` (ADR-0047): the answer built by tapping pieces into order — an easier step, never mastery-eligible. */
 export type TaskFormat = 'choice' | 'typedShort' | 'typedSentence' | 'spoken' | 'pieces';

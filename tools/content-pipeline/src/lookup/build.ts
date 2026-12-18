@@ -78,7 +78,7 @@ function whitespaceWords(text: string): { text: string }[] {
 
 export interface ReaderSrc {
   id: string;
-  group: 'retelling' | 'floor' | 'context' | 'lesson';
+  group: 'retelling' | 'floor' | 'context' | 'lesson' | 'corner';
   text: string;
   gloss?: Record<string, string>;
   /** Level label of the retelling the sentence belongs to. */
@@ -106,6 +106,16 @@ export function readerSources(pack: string): ReaderSrc[] {
   }
   for (const h of read<{ id: string; tl?: string }[]>('hooks/hooks.json') ?? []) if (h.tl) out.push({ id: `${h.id}#tl`, group: 'lesson', text: h.tl });
   for (const t of read<{ themes?: { id: string; title: { text: string } }[] }>('hooks/themes.json')?.themes ?? []) out.push({ id: `${t.id}#title`, group: 'lesson', text: t.title.text });
+  // ADR-0058 Library corner (same ids as py/tokenise_ja.py); no glosses here, so corner lines are never word-sheet examples
+  type Txt = { text: string };
+  type Corner = { articles?: { id: string; title: Txt; paragraphs: (Txt & { id: string })[][]; questions?: { id: string; prompt: Txt; answer: Txt }[] }[]; media?: { id: string; phrases?: Txt[] }[] };
+  const corner = read<Corner>('corner/corner.json');
+  for (const a of corner?.articles ?? []) {
+    out.push({ id: `${a.id}#title`, group: 'corner', text: a.title.text });
+    for (const s of a.paragraphs.flat()) out.push({ id: s.id, group: 'corner', text: s.text });
+    for (const q of a.questions ?? []) out.push({ id: `${q.id}#prompt`, group: 'corner', text: q.prompt.text }, { id: `${q.id}#answer`, group: 'corner', text: q.answer.text });
+  }
+  for (const m of corner?.media ?? []) (m.phrases ?? []).forEach((p, i) => out.push({ id: `${m.id}#phrase${i + 1}`, group: 'corner', text: p.text }));
   return out;
 }
 
@@ -322,7 +332,7 @@ async function main() {
       st.hit += ok ? 1 : 0;
       st.content += content ? 1 : 0;
       st.contentHit += content && ok ? 1 : 0;
-      if (!ok && (todo ? s.group === 'retelling' || process.argv.includes('--all') : false)) {
+      if (!ok && (todo ? s.group === 'retelling' || s.group === 'corner' || process.argv.includes('--all') : false)) {
         const k = w.lemma ?? key(w.text);
         const m = missing.get(k) ?? { n: 0, at: s.id };
         m.n++;

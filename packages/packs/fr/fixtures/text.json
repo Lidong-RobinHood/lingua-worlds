@@ -1,12 +1,144 @@
 {
- "typography": [["Tu viens ? Oui !", "Tu viens ? Oui !"], ["Note : « oui »", "Note : « oui »"], ["l'eau", "l’eau"]],
+ "typography": [
+  [
+   "Tu viens ? Oui !",
+   "Tu viens ? Oui !"
+  ],
+  [
+   "Note : « oui »",
+   "Note : « oui »"
+  ],
+  [
+   "l'eau",
+   "l’eau"
+  ]
+ ],
  "checks": [
-  ["Dont", ["dont"], "strict", true, null],
-  ["j'en veux", ["j’en veux"], "strict", true, null],
-  ["qu’il vienne.", ["qu'il vienne"], "strict", true, null],
-  ["ou", ["où"], "lenient", true, "accent"],
-  ["ou", ["où"], "strict", false, "accent"],
-  ["coeur", ["cœur"], "lenient", true, "accent"],
-  ["lequel", ["dont"], "lenient", false, null]
+  [
+   "Dont",
+   [
+    "dont"
+   ],
+   "strict",
+   true,
+   null
+  ],
+  [
+   "j'en veux",
+   [
+    "j’en veux"
+   ],
+   "strict",
+   true,
+   null
+  ],
+  [
+   "qu’il vienne.",
+   [
+    "qu'il vienne"
+   ],
+   "strict",
+   true,
+   null
+  ],
+  [
+   "ou",
+   [
+    "où"
+   ],
+   "lenient",
+   true,
+   "accent"
+  ],
+  [
+   "ou",
+   [
+    "où"
+   ],
+   "strict",
+   false,
+   "accent"
+  ],
+  [
+   "coeur",
+   [
+    "cœur"
+   ],
+   "lenient",
+   true,
+   "accent"
+  ],
+  [
+   "lequel",
+   [
+    "dont"
+   ],
+   "lenient",
+   false,
+   null
+  ],
+  [
+   "pensez vous de",
+   [
+    "pensez-vous de"
+   ],
+   "lenient",
+   true,
+   "accent"
+  ],
+  [
+   "pensez vous de",
+   [
+    "pensez-vous de"
+   ],
+   "strict",
+   false,
+   "accent"
+  ],
+  [
+   "« oui »",
+   [
+    "oui"
+   ],
+   "strict",
+   true,
+   null
+  ],
+  [
+   "oui,",
+   [
+    "oui"
+   ],
+   "strict",
+   true,
+   null
+  ],
+  [
+   ", mais",
+   [
+    "mais"
+   ],
+   "strict",
+   true,
+   null
+  ],
+  [
+   "\"d'accord\"",
+   [
+    "d’accord"
+   ],
+   "strict",
+   true,
+   null
+  ],
+  [
+   "pensez-vous",
+   [
+    "pensez-vous de"
+   ],
+   "lenient",
+   false,
+   null
+  ]
  ]
 }

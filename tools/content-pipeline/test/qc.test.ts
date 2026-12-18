@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { coverageAt, formFragments, q13, q14, q20, q21, q22, q3, similarity } from '../src/qc/checks.ts';
-import { pickGrammar, pickSeedLexemes } from '../src/seed/selectSlice.ts';
+import { coverageAt, formFragments, gapShape, q13, q14, q20, q21, q22, q3, similarity } from '../src/qc/checks.ts';
+import fc from 'fast-check';
+import { pickAllLexemes, pickGrammar, pickSeedLexemes } from '../src/seed/selectSlice.ts';
 import type { GrammarItem, LexemeItem } from '../src/lib/curriculum.ts';
 import type { S1Context } from '../src/qc/schemas.ts';
 
@@ -12,6 +13,9 @@ describe('QC checks', () => {
     expect(q21(gram({}))).toEqual([]);
     expect(q21(gram({ meaning: 'mono_no' })).map((f) => f.message)).toEqual(['teaching field meaning missing or unusable']);
     expect(q21(gram({ examplePattern: null, commonError: '~ものの' }))).toHaveLength(2);
+    // a hyphenated English word is a real meaning, not a slug; slugs with digits or underscores still fail
+    expect(q21(gram({ meaning: 'half-done' }))).toEqual([]);
+    expect(q21(gram({ meaning: 'gram-g157' })).map((f) => f.message)).toEqual(['teaching field meaning missing or unusable']);
   });
   it('Q22 needs 6 contexts and a held-out', () => {
     expect(q22('u', [1, 2, 3, 4, 5].map(() => ctx('a')).concat(ctx('b', true)))).toEqual([]);
@@ -34,7 +38,7 @@ describe('QC checks', () => {
     const t = "La banque centrale vient d'annoncer une baisse des taux, et les marchés vont sans doute réagir.";
     expect(q3({ id: 'g', grammar: g }, [ctx(t, false, [19, 35])])).toEqual([]);
     const long = q3({ id: 'g', grammar: g }, [ctx(t, false, [19, t.length - 1])]);
-    expect(long.map((f) => [f.check, f.severity])).toEqual([['Q3', 'blocker']]);
+    expect(long.filter((f) => f.severity === 'blocker').map((f) => [f.check, f.severity])).toEqual([['Q3', 'blocker']]);
     expect(q3({ id: 'g', grammar: g }, [ctx('Si vienes el domingo, trae el postre.', false, [0, 26])])[0]!.severity).toBe('blocker');
     expect(q3({ id: 'g', grammar: g }, [ctx('Hoy llueve y hace viento mucho en la costa.', false, [0, 29])])[0]!.message).toMatch(/words/);
     expect(q3({ id: 'g', grammar: g }, [ctx('Buenos días.', false, [0, 11])])[0]!.message).toMatch(/sentence/);
@@ -69,6 +73,14 @@ describe('slice selection', () => {
     expect(pickSeedLexemes(['a1', 'a2', 'a3', 'b1', 'c1'], m, 4)).toEqual(['a1', 'b1', 'c1', 'a2']);
     expect(() => pickSeedLexemes(['zz'], m, 1)).toThrow();
   });
+  it('all lexemes (ADR-0078 words 1–4,000): earlier slice ids keep their order, then every entry of the kept domains by difficulty, tracked and receptive alike', () => {
+    const e = (id: string, domain: string, difficulty: number, active: boolean): LexemeItem => ({ id, lemma: id, reading: null, pos: 'n', glosses: {}, domain, active, seed: false, difficulty });
+    const all = [e('x', 'D', 30, true), e('y', 'D', 10, false), e('old2', 'D', 5, true), e('old1', 'D', 40, true), e('fw', 'function words', 1, false), e('z', 'E', 10, true)];
+    expect(pickAllLexemes(all, ['old1', 'old2', 'gone'], ['function words'])).toEqual(['old1', 'old2', 'y', 'z', 'x']);
+    // vulgar words stay in the lexicon (recognition in the dictionary) but get no practice sentences
+    const v = { ...e('v', 'D', 1, false), register: { value: 'vulgar', flags: [] } };
+    expect(pickAllLexemes([...all, v], [], ['function words'])).not.toContain('v');
+  });
   it('grammar: range, threaded first, prereqs inside the slice come first', () => {
     const items = [
       gram({ id: 'g1', difficulty: 66, clusterId: 'c1' }),
@@ -78,5 +90,50 @@ describe('slice selection', () => {
       gram({ id: 'g5', difficulty: 63, kind: 'module' }),
     ];
     expect(pickGrammar(items, { dFrom: 63, dTo: 80, count: 3 })).toEqual(['g3', 'g2', 'g1']);
+  });
+});
+
+describe('gapShape (ADR-0063 gap QC)', () => {
+  const at = (text: string, gap: string) => { const s = text.indexOf(gap); return gapShape(text, [s, s + gap.length]); };
+  it('passes a gap that is the taught word', () => {
+    expect(at('Mañana voy a Sevilla en tren.', 'a')).toEqual({ blockers: [], warnings: [] });
+    expect(at("Il s'agit d'un problème.", "s'agit d'")).toEqual({ blockers: [], warnings: [] });
+  });
+  it('blocks edge punctuation and a gap across a sentence end', () => {
+    expect(at('¡Hola! ¿Qué tal?', '¡Hola!').blockers).toContain('edge punctuation');
+    expect(at('¿Qué pides tú? Yo siempre pido el menú.', 'pides tú? Yo siempre pido').blockers).toContain('crosses a sentence end');
+  });
+  it('warns about digits, names inside and long gaps', () => {
+    expect(at('El camión sale el 3 de junio.', 'el 3 de junio').warnings).toEqual(expect.arrayContaining(['digit', '≥ 3 words']));
+    expect(at('Nuestra empresa es de Bilbao.', 'es de Bilbao').warnings).toContain('proper name');
+    expect(at('Hola, buenos días.', 'Hola').warnings).toEqual([]);
+  });
+});
+
+describe('q14 near-duplicates at scale', () => {
+  // the reference: every pair compared (the original quadratic check)
+  const brute = (all: { unitId: string; text: string }[]) => {
+    const out: string[] = [];
+    for (let i = 0; i < all.length; i++)
+      for (let j = i + 1; j < all.length; j++) {
+        const [a, b] = [all[i]!, all[j]!];
+        if (a.unitId !== b.unitId && a.text.length > 12 && similarity(a.text, b.text) >= 0.9) out.push(`${b.unitId}|${a.unitId}`);
+      }
+    return out.sort();
+  };
+  const near = (all: { unitId: string; text: string }[]) =>
+    q14(all)
+      .filter((f) => f.severity === 'warn')
+      .map((f) => `${f.unitId}|${f.message.replace('near-duplicate of a sentence in ', '')}`)
+      .sort();
+  it('finds exactly the pairs the all-pairs comparison finds', () => {
+    const word = fc.constantFrom('el', 'pedido', 'llega', 'mañana', 'hoy', 'la', 'tienda', 'abre', 'a', 'las', 'nueve', 'y', 'cierra', 'tarde', 'café');
+    const sentence = fc.array(word, { minLength: 2, maxLength: 9 }).map((w) => w.join(' ') + '.');
+    fc.assert(
+      fc.property(fc.array(fc.record({ unitId: fc.constantFrom('u1', 'u2', 'u3', 'u4'), text: sentence }), { maxLength: 40 }), (all) => {
+        expect(near(all)).toEqual(brute(all));
+      }),
+      { numRuns: 200 },
+    );
   });
 });

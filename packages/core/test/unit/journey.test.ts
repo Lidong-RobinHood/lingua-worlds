@@ -1,7 +1,7 @@
 // ADR-0056 Journey shell: stamps ("I was there": append-only, keyed by place, never revoked, never mastery), today's
 // place, the journal line (the session's verified output) and the voice-note limits.
 import { describe, expect, it } from 'vitest';
-import { JOURNAL_VOICE, addStamps, base64ToBytes, bytesToBase64, journalId, makeStamp, passport, stampId, todayPlace, verifiedLine, voiceNoteAllowed } from '../../src';
+import { JOURNAL_VOICE, addStamps, base64ToBytes, bytesToBase64, journalId, makeStamp, passport, stampId, todayPlace, tripStops, verifiedLine, voiceNoteAllowed } from '../../src';
 import type { OutputAttempt, StampRow } from '../../src';
 
 const stamp = (placeId: string, sessionId: string, ts: number, dayKey: string, profileId = 'p1'): StampRow => makeStamp({ profileId, placeId, sessionId, ts, dayKey });
@@ -133,5 +133,64 @@ describe('passport ties (CI counterexample, seed 408636528)', () => {
     const b: StampRow = { id: 'stamp:p1:xx.place.d:!', profileId: 'p1', placeId: 'xx.place.d', sessionId: '!', ts: 4, dayKey: '2026-12-01' };
     expect(passport([a, b])).toEqual(passport([b, a]));
     expect(passport([a, b])[0]).toMatchObject({ firstDayKey: '2026-12-01', lastDayKey: '2026-12-02', visits: 2 });
+  });
+});
+
+// ADR-0056 phase 4: the trip map — every place of the pack in pack order, each with an honest state. Nothing is locked.
+describe('trip stops', () => {
+  it('lists every place once, in pack order; before any trip the first is today’s and the rest are open', () => {
+    const t = tripStops(places, [], '2026-12-07');
+    expect(t.map((x) => [x.place.id, x.state, x.visits])).toEqual([
+      ['xx.place.a', 'today', 0],
+      ['xx.place.b', 'open', 0],
+      ['xx.place.c', 'open', 0],
+    ]);
+    expect(t[0]).not.toHaveProperty('firstTs');
+  });
+
+  it('marks stamped places as visited with first and last visit, and today’s place by the same rule as the Journal', () => {
+    const st = [stamp('xx.place.a', 's1', 10, '2026-12-01'), stamp('xx.place.a', 's2', 30, '2026-12-03'), stamp('xx.place.b', 's3', 20, '2026-12-02')];
+    const t = tripStops(places, st, '2026-12-07');
+    expect(t.map((x) => x.state)).toEqual(['visited', 'visited', 'today']);
+    expect(t[0]).toMatchObject({ visits: 2, firstTs: 10, lastTs: 30, firstDayKey: '2026-12-01', lastDayKey: '2026-12-03' });
+    expect(t[2]).toMatchObject({ visits: 0 });
+  });
+
+  it('keeps today’s place where a session was finished today, with its visits', () => {
+    const st = [stamp('xx.place.a', 's1', 10, '2026-12-01'), stamp('xx.place.b', 's2', 20, '2026-12-07')];
+    const t = tripStops(places, st, '2026-12-07');
+    expect(t.map((x) => x.state)).toEqual(['visited', 'today', 'open']);
+    expect(t[1]).toMatchObject({ visits: 1, arrived: true });
+    expect(t[0]!.arrived).toBe(false);
+  });
+
+  it('ignores stamps of places the pack no longer lists, and is empty for a pack without places', () => {
+    expect(tripStops(places, [stamp('xx.place.gone', 's1', 10, '2026-12-01')], '2026-12-07').map((x) => x.state)).toEqual(['today', 'open', 'open']);
+    expect(tripStops([], [stamp('xx.place.a', 's1', 10, '2026-12-01')], '2026-12-07')).toEqual([]);
+  });
+
+  // owner decision 9 Dec 2026 (ADR-0056 P11): cities further along the line are "not written yet"
+  it('puts upcoming cities after the places, in their order, as "not written yet": no visits, never today, never arrived', () => {
+    const up = [{ id: 'xx.upcoming.d' }, { id: 'xx.upcoming.e' }];
+    const t = tripStops(places, [], '2026-12-07', up);
+    expect(t.map((x) => [x.place.id, x.state, x.visits, x.arrived])).toEqual([
+      ['xx.place.a', 'today', 0, false],
+      ['xx.place.b', 'open', 0, false],
+      ['xx.place.c', 'open', 0, false],
+      ['xx.upcoming.d', 'unwritten', 0, false],
+      ['xx.upcoming.e', 'unwritten', 0, false],
+    ]);
+    expect(t[3]).not.toHaveProperty('firstTs');
+  });
+
+  it('never counts a stamp for an upcoming city, even one that carries its id, and leaves the places as they were', () => {
+    const st = [stamp('xx.upcoming.d', 's1', 10, '2026-12-07'), stamp('xx.place.b', 's2', 5, '2026-12-01')];
+    const t = tripStops(places, st, '2026-12-07', [{ id: 'xx.upcoming.d' }]);
+    expect(t[3]).toMatchObject({ state: 'unwritten', visits: 0, arrived: false });
+    expect(t.slice(0, 3)).toEqual(tripStops(places, st, '2026-12-07'));
+  });
+
+  it('lists a separate line of upcoming cities on its own (no places at all)', () => {
+    expect(tripStops([], [], '2026-12-07', [{ id: 'xx.upcoming.f' }, { id: 'xx.upcoming.g' }]).map((x) => x.state)).toEqual(['unwritten', 'unwritten']);
   });
 });

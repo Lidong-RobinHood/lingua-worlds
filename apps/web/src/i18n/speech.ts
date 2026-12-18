@@ -43,10 +43,11 @@ export const speechEn = {
   'speak.model.err.notPublished': 'The speech model is not on the site yet.',
   'speak.model.err.noSpace': 'There is not enough free storage for the speech model.',
   'speak.model.err.other': 'The download did not finish. Tap again to retry.',
-  'speak.offer.browser': 'Switch on the browser’s speech recognition',
   'speak.routeNow': 'On this device now',
   'speak.sayIt.title': 'Say it',
   'speak.sayIt.help': 'Optional: say the line aloud, then compare with the model. Nothing is graded.',
+  "speak.cantSpeak": "Can't speak now: read instead",
+  "speak.cantSpeakShort": "Can't speak",
   'speak.sheet.title': 'Say it aloud',
 } as const;
 

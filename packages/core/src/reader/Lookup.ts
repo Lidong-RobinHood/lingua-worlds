@@ -150,6 +150,13 @@ export function textLemmaCounts(text: string, segs: readonly WordSegment[], lx: 
       const m = unitMatch(text, segs, i, j, lx, o.fold);
       if (m) hit = { j, e: m[0]! };
     }
+    const surface = segs[i]!.text;
+    // ALGORITHMS §7: a closed-class word counts as known even when the pack also has a unit for it (es "y", "pero")
+    if ((!hit || hit.j === i) && o.alwaysKnown?.(surface)) {
+      add(`~${key(o.fold, surface)}`);
+      i++;
+      continue;
+    }
     if (hit) {
       add(hit.e.lemmaKey);
       i = hit.j + 1;

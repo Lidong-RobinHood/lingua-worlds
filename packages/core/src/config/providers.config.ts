@@ -31,6 +31,8 @@ export const PROVIDER_IDS = {
   groqWhisper: 'groq-whisper',
   webSpeech: 'web-speech',
   whisperLocal: 'whisper-local',
+  /** ADR-0066: the browser's built-in on-device language model (Chrome's Prompt API), where it exists. */
+  onDevice: 'on-device-llm',
 } as const;
 
 /** Suggested chain when the learner adds keys (PROMPTS §0.1, ADR-0031). Gemini is never suggested. */
@@ -180,7 +182,36 @@ export const WHISPER_LOCAL: ProviderConfig = {
   hints: { jsonReliability: 'high', maxOutputTokens: 0, supportsJsonSchema: false },
 };
 
-export const PROVIDERS: readonly ProviderConfig[] = [MISTRAL, GROQ, OPENROUTER, GEMINI, GROQ_WHISPER, WEB_SPEECH, WHISPER_LOCAL];
+/**
+ * ADR-0066: the browser's built-in on-device model (Chrome's Prompt API; absent in Safari/iOS and most browsers).
+ * It runs on the device, so no text leaves it and no consent sheet is needed; on by default where available. The
+ * browser downloads the model itself, only after the learner's tap. `endpoints` stays empty: the app contacts no host.
+ */
+export const ON_DEVICE_LLM: ProviderConfig = {
+  meta: {
+    id: PROVIDER_IDS.onDevice,
+    label: 'On-device AI (built into the browser)',
+    kind: 'free',
+    needsKey: false,
+    offline: true,
+    privacy: 'local',
+    trainsOnInput: 'no',
+    termsUrl: '',
+    termsCheckedOn: NOT_CHECKED,
+    endpoints: [],
+  },
+  caps: { streaming: false, structuredOutput: true },
+  keyId: '',
+  hints: { jsonReliability: 'medium', maxOutputTokens: 1024, supportsJsonSchema: true },
+};
+
+export const PROVIDERS: readonly ProviderConfig[] = [MISTRAL, GROQ, OPENROUTER, GEMINI, GROQ_WHISPER, WEB_SPEECH, WHISPER_LOCAL, ON_DEVICE_LLM];
+
+/**
+ * ADR-0066 "Get a free AI key": the one free-tier provider the guided step explains. Groq: free plan with rate
+ * limits, browser calls verified in M0 (`corsOk`), and the same key also enables Groq Whisper speech input.
+ */
+export const FREE_KEY_GUIDE = { providerId: PROVIDER_IDS.groq, keyPageUrl: 'https://console.groq.com/keys' } as const;
 
 /** Every origin any provider may contact (CSP `connect-src`, PRIVACY §3.2). */
 export function providerEndpoints(): string[] {

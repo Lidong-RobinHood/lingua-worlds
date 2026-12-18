@@ -22,7 +22,7 @@ describe('schema', () => {
     const names = (await deps.indexedDB.databases()).map((d) => d.name).sort();
     expect(names).toEqual(['lingua-worlds:core', 'lingua-worlds:lang-xx']);
     expect(await repos.langDbNames()).toEqual(['xx']);
-    expect(await repos.core.getMeta('schemaVersion')).toEqual({ core: 1, 'lang-xx': LANG_DB_VERSION });
+    expect(await repos.core.getMeta('schemaVersion')).toEqual({ core: 2, 'lang-xx': LANG_DB_VERSION });
     repos.close();
   });
 });
@@ -58,6 +58,29 @@ describe('CoreRepo', () => {
 });
 
 describe('LangRepo', () => {
+  it('listUnits reads the table once and is refreshed by replaceContent (a full pack has thousands of units)', async () => {
+    const repo = await (await DexieRepos.open(freshIdb())).lang('xx');
+    const u = (id: string) => ({ id, kind: 'lexeme' as const, difficulty: 1, json: {} });
+    await repo.replaceContent({ units: [u('xx.a')], contexts: [], meta: {} });
+    const table = (repo as unknown as { db: { table(n: string): { toArray(): Promise<unknown[]> } } }).db.table('c_units');
+    let reads = 0;
+    const proto = Object.getPrototypeOf(table) as { toArray(): Promise<unknown[]> };
+    const spy = proto.toArray;
+    proto.toArray = function (this: unknown) { reads++; return spy.call(this); };
+    try {
+      expect((await repo.listUnits()).map((x) => x.id)).toEqual(['xx.a']);
+      expect((await repo.listUnits()).map((x) => x.id)).toEqual(['xx.a']);
+      expect(reads).toBe(1);
+      const first = await repo.listUnits();
+      first.push(u('xx.junk'));
+      expect((await repo.listUnits()).map((x) => x.id)).toEqual(['xx.a']);
+      await repo.replaceContent({ units: [u('xx.b')], contexts: [], meta: {} });
+      expect((await repo.listUnits()).map((x) => x.id)).toEqual(['xx.b']);
+    } finally {
+      proto.toArray = spy;
+    }
+  });
+
   it('replaces content in one step and finds contexts by unit', async () => {
     const repos = await DexieRepos.open(freshIdb());
     const l = await repos.lang('xx');

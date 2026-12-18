@@ -1,14 +1,12 @@
 // t(key, vars) over the active UI catalog; {name} placeholders.
 import { createContext, useContext } from 'react';
 import type { MessageKey } from '../i18n';
+import { fillMessage } from '../i18n/format';
 
 export type T = (key: MessageKey, vars?: Record<string, string | number>) => string;
 
-export function makeT(catalog: Record<MessageKey, string>, fallback: Record<MessageKey, string>): T {
-  return (key, vars) => {
-    const s = catalog[key] ?? fallback[key] ?? key;
-    return vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s;
-  };
+export function makeT(catalog: Record<MessageKey, string>, fallback: Record<MessageKey, string>, lang?: string): T {
+  return (key, vars) => fillMessage(catalog[key] ?? fallback[key] ?? key, vars, lang);
 }
 
 export interface I18n {

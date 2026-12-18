@@ -26,15 +26,20 @@ describe('bundle', () => {
     const r = await parseBundle(JSON.stringify(b), sha);
     expect(r).toEqual({ ok: true, bundle: b });
   });
-  it('writes formatVersion 2 (ADR-0056: backups can carry journal tables)', async () => {
-    expect(BACKUP_FORMAT_VERSION).toBe(2);
-    expect((await createBundle(sample(), sha)).formatVersion).toBe(2);
+  it('writes formatVersion 3 (ADR-0056 journal tables, ADR-0058 corner articles)', async () => {
+    expect(BACKUP_FORMAT_VERSION).toBe(3);
+    expect((await createBundle(sample(), sha)).formatVersion).toBe(3);
+  });
+  it('still restores a formatVersion 2 backup, upgraded to the current shape', async () => {
+    const b = await createBundle(sample(), sha);
+    const r = await parseBundle(JSON.stringify({ ...b, formatVersion: 2 }), sha);
+    expect(r).toEqual({ ok: true, bundle: { ...b, formatVersion: 3 } });
   });
   it('still restores a formatVersion 1 backup, upgraded to the current shape', async () => {
     const b = await createBundle(sample(), sha);
     const v1 = { ...b, formatVersion: 1 };
     const r = await parseBundle(JSON.stringify(v1), sha);
-    expect(r).toEqual({ ok: true, bundle: { ...b, formatVersion: 2 } });
+    expect(r).toEqual({ ok: true, bundle: { ...b, formatVersion: 3 } });
   });
   it('rejects a formatVersion that is not a positive integer', async () => {
     const b = await createBundle(sample(), sha);
@@ -50,7 +55,7 @@ describe('bundle', () => {
   it('rejects non-JSON, unknown and newer formats, and unknown tables', async () => {
     expect(await parseBundle('{', sha)).toMatchObject({ error: 'not-json' });
     expect(await parseBundle('{"format":"other"}', sha)).toMatchObject({ error: 'unknown-format' });
-    expect(await parseBundle('{"format":"lingua-worlds-backup","formatVersion":3}', sha)).toMatchObject({ error: 'newer-format' });
+    expect(await parseBundle('{"format":"lingua-worlds-backup","formatVersion":4}', sha)).toMatchObject({ error: 'newer-format' });
     const b = await createBundle(sample(), sha);
     (b.core.tables as Record<string, unknown>).secrets = [{ x: 1 }];
     expect(await parseBundle(JSON.stringify(b), sha)).toMatchObject({ error: 'invalid' });

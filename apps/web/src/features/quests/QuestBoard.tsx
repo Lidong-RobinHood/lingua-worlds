@@ -31,10 +31,9 @@ export function QuestBoard() {
 
   if (!profile || quests === undefined) return null;
   return (
-    <Screen title={t('quest.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+    <Screen title={t('quest.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }} info={<p>{t('quest.help')}</p>}>
       {(
         <>
-          <p className="muted small">{t('quest.help')}</p>
           {quests.length === 0 && <EmptyState testId="quests-empty">{t('quest.none')}</EmptyState>}
           <ul className="stack">
             {quests.map((v) => (

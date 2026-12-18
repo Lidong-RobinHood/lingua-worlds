@@ -1,10 +1,12 @@
 // Appearance adapter (UI_SPEC §4.1, §4.5, §7, §8): the only code that writes the root theming attributes after start.
 // public/boot-world.js does the same before first paint from the same `lingua-worlds:` keys (keep both in step).
-import { normalizeAppearance } from '@lw/core';
+import { normalizeAppearance, trainMode } from '@lw/core';
 import type { AppearancePort, AppearancePrefs, AppliedWorld, RootAttrs, ShellSkin, WorldDefinition } from '@lw/core';
 
 const KEY_PREFS = 'lingua-worlds:appearance';
 const KEY_WORLD = 'lingua-worlds:world';
+/** ADR-0056: the shell skin last set (boot-world.js puts it back before the first paint). */
+const KEY_SHELL = 'lingua-worlds:shell-skin';
 /** §4.5: the pack transition stays under 450 ms (after the 120 ms mascot wave). */
 const TRANSITION_MS = 320;
 
@@ -37,10 +39,16 @@ export interface SkinRoot {
   style: { setProperty(name: string, value: string): void; removeProperty(name: string): void };
 }
 
+/** The entries of a skin that may be written: custom properties (`--…`) with plain colour-like values. Also the rule
+ * for what is stored for the pre-paint script, which checks the same two patterns again. */
+export function cleanSkinVars(vars: Readonly<Record<string, unknown>>): [string, string][] {
+  return Object.entries(vars).filter((e): e is [string, string] => /^--[a-z0-9-]+$/.test(e[0]) && typeof e[1] === 'string' && /^[#a-z0-9 (),.%-]+$/i.test(e[1]));
+}
+
 /** ADR-0056: sets or removes a shell skin on the root. Returns the property names now set (to remove next time).
  * Only custom properties (`--…`) with plain colour-like values are written. */
 export function applyShellSkin(root: SkinRoot, previous: readonly string[], shell: ShellSkin | null): string[] {
-  const next = shell ? Object.entries(shell.vars).filter(([k, v]) => /^--[a-z0-9-]+$/.test(k) && /^[#a-z0-9 (),.%-]+$/i.test(v)) : [];
+  const next = shell ? cleanSkinVars(shell.vars) : [];
   const keep = new Set(next.map(([k]) => k));
   for (const k of previous) if (!keep.has(k)) root.style.removeProperty(k);
   for (const [k, v] of next) root.style.setProperty(k, v);
@@ -50,9 +58,29 @@ export function applyShellSkin(root: SkinRoot, previous: readonly string[], shel
 }
 
 export class WebAppearance implements AppearancePort {
-  private skinVars: string[] = [];
+  /** undefined until the first call: the pre-paint script may have put the stored skin on the root already */
+  private skinVars: string[] | undefined;
   setShell(shell: ShellSkin | null): void {
-    this.skinVars = applyShellSkin(document.documentElement, this.skinVars, shell);
+    const previous = this.skinVars ?? cleanSkinVars(readJson<{ vars?: Record<string, unknown> }>(KEY_SHELL)?.vars ?? {}).map(([k]) => k);
+    this.skinVars = applyShellSkin(document.documentElement, previous, shell);
+    if (shell) writeJson(KEY_SHELL, { id: shell.id, vars: Object.fromEntries(cleanSkinVars(shell.vars)) });
+    else {
+      try {
+        localStorage.removeItem(KEY_SHELL);
+      } catch {
+        /* storage blocked */
+      }
+    }
+    this.syncChrome();
+  }
+  /** With a shell skin the browser chrome (status bar) takes the page colour of the skin, in the mode in use. */
+  private syncChrome(): boolean {
+    const root = document.documentElement;
+    if (!root.dataset.shell) return false;
+    const bg = getComputedStyle(root).getPropertyValue('--c-bg').trim();
+    if (!/^#[0-9a-f]{3,8}$/i.test(bg)) return false;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+    return true;
   }
   readPrefs(): AppearancePrefs {
     return normalizeAppearance(readJson<unknown>(KEY_PREFS));
@@ -62,7 +90,8 @@ export class WebAppearance implements AppearancePort {
   }
   resolve(p: AppearancePrefs): Pick<RootAttrs, 'mode' | 'motion' | 'contrast'> {
     return {
-      mode: p.mode !== 'auto' ? p.mode : matches(QUERIES[0]!) ? 'dark' : 'light',
+      // ADR-0085: the learner's day/night choice, else the phone (an old stored `mode` is normalised away)
+      mode: trainMode(p.train, matches(QUERIES[0]!)),
       motion: p.motion !== 'auto' ? p.motion : matches(QUERIES[1]!) ? 'reduced' : 'full',
       contrast: p.contrast !== 'auto' ? p.contrast : matches(QUERIES[2]!) ? 'high' : 'normal',
     };
@@ -84,17 +113,16 @@ export class WebAppearance implements AppearancePort {
   apply(a: RootAttrs, record: AppliedWorld): void {
     const root = document.documentElement;
     root.dataset.world = a.world;
-    root.dataset.theme = a.theme;
     root.dataset.mode = a.mode;
     root.dataset.motion = a.motion;
     root.dataset.contrast = a.contrast;
     root.dataset.focus ??= 'off';
     root.dataset.calm ??= 'off';
-    // the pre-paint background is only a bridge until the world CSS is attached
+    // the pre-paint background is only a bridge until the stylesheet is attached
     root.style.backgroundColor = '';
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', a.themeColor);
     writeJson(KEY_WORLD, record);
+    // ADR-0056: the browser chrome takes the page colour of the journey palette (falls back to the neutral colour)
+    if (!this.syncChrome()) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', a.themeColor);
   }
   async transition(a: RootAttrs, record: AppliedWorld, style: WorldDefinition['transition']): Promise<void> {
     // UI_SPEC §4.5 overlay fade in the new --c-bg, shaped by the pack's style. Not the View Transitions API: while a

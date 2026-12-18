@@ -55,6 +55,8 @@ function revoke(m: FacetMastery, e: ReviewEvent): void {
 }
 
 function step(m: FacetMastery, e: ReviewEvent, prevRated: number | undefined, dayOf: (ts: number) => string): void {
+  // ADR-0061: a quiz answer moves FSRS a little but never touches mastery (no recall, no transfer, no lapse here)
+  if (e.kind === 'quiz') return;
   if (e.kind === 'audit' && e.correct === false) return revoke(m, e);
   if (e.rating === 1 && m.masteredAt !== undefined) {
     if (m.needsRefreshSince !== undefined) {

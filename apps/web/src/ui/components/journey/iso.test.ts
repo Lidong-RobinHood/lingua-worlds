@@ -9,6 +9,7 @@ import type { PackJourney, PackScene, ScenePart } from '@lw/core';
 import { TILE_H, TILE_W, behind, drawFar, drawParts, drawScene, footprint, paintOrder, project } from './iso';
 import { glossOf, journeyVars, kebab } from './vars';
 
+const READING_VARS = ['--font-text', '--lh-text', '--fs-reading'];
 const PACKS = join(__dirname, '../../../../../../packages/packs');
 const file = (id: string) => join(PACKS, id, 'content/journey/journey.json');
 /** every pack that declares journey data (found on disk: nothing here names a language) */
@@ -130,8 +131,20 @@ describe('journey vars', () => {
       expect(v['--jn-on-bar-muted']).toBe(j.palettes.night.onBarMuted);
       expect(v['--sd-sky-top']).toBe(j.scenePalettes.day.skyTop);
       expect(v['--sn-train-stripe']).toBe(j.scenePalettes.night.trainStripe);
-      expect(Object.keys(v)).toHaveLength(2 * (23 + 27));
-      for (const [k, val] of Object.entries(v)) expect(val, k).toMatch(/^#[0-9a-f]{6}$/);
+      const colours = Object.entries(v).filter(([k]) => !READING_VARS.includes(k));
+      expect(colours).toHaveLength(2 * (23 + 27));
+      for (const [k, val] of colours) expect(val, k).toMatch(/^#[0-9a-f]{6}$/);
+    }
+  });
+  it('carries the pack reading type (UI_SPEC §6) as --font-text, --lh-text and --fs-reading, and nothing without it', () => {
+    for (const j of journeys) {
+      const v = journeyVars(j);
+      expect(j.reading, 'every shipped pack keeps its reading type').toBeDefined();
+      expect(v['--font-text']).toBe(j.reading!.font);
+      expect(v['--lh-text']).toBe(String(j.reading!.lineHeight));
+      expect(v['--fs-reading']).toBe(j.reading!.size);
+      const { reading: _r, ...without } = j;
+      for (const k of READING_VARS) expect(journeyVars(without)[k]).toBeUndefined();
     }
   });
   it('picks the gloss the reader can use', () => {

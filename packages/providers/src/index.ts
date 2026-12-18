@@ -20,6 +20,7 @@ export * from './platform/web/WebRecorder';
 export * from './platform/web/recordingMime';
 export * from './platform/web/appearance';
 export * from './platform/web/WebSfx';
+export * from './platform/web/WebExternalLinks';
 // BrowserTTS is loaded on demand through '@lw/providers/tts' (initial JS budget, UI_SPEC §10)
 export * from './platform/web/deviceState';
 // M5: AI adapters

@@ -1,6 +1,7 @@
 // ADR-0052 (Proposed): tap words with optional reading aids (ruby), shared by the reader, story lines and lesson
 // sentences (UI_SPEC §3.5, §6 `TlText` / `RubyText`). Native <ruby>; the button keeps the plain word as its
 // accessible name so a screen reader says the word once (the reading is in the sheet).
+import type { CSSProperties } from 'react';
 import type { LanguagePack, ReadingAnnotation, WordSegment } from '@lw/core';
 import type { TapSource, WordLookup } from './useWordLookup';
 import './words.css';
@@ -26,7 +27,7 @@ export function RubyWord({ text, spans, show }: { text: string; spans: readonly 
 
 export function WordButton({ seg, k, spans, show, pressed, marked, hit, onTap }: { /** part of the looked-up range (lesson style, ui/tokens/system.css) */ hit?: boolean; seg: WordSegment; k: number; spans: readonly ReadingAnnotation[] | undefined; show(x: string): string; pressed: boolean; marked: boolean; onTap(k: number, el: HTMLButtonElement): void }) {
   return (
-    <button type="button" className={`seg seg-word${marked ? ' mark' : ''}${hit ? ' is-hit' : ''}${spans?.length ? ' seg-ruby' : ''}`} data-start={seg.start} data-word={seg.text} aria-pressed={pressed} onClick={(e) => onTap(k, e.currentTarget)}>
+    <button type="button" className={`seg seg-word${marked ? ' mark' : ''}${hit ? ' is-hit' : ''}${spans?.length ? ' seg-ruby' : ''}`} data-start={seg.start} data-word={seg.text} style={{ '--i': k } as CSSProperties} aria-pressed={pressed} onClick={(e) => onTap(k, e.currentTarget)}>
       <RubyWord text={seg.text} spans={spans} show={show} />
     </button>
   );

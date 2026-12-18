@@ -27,9 +27,14 @@ export function alignRuby(surface: string, reading: string): ReadingAnnotation[]
   return runs.filter((r) => !r.kana).map((r) => ({ start: r.start, end: r.end, ruby: m[g++]! }));
 }
 
-/** Show all / smart (hide for known words) / none; smart is the default (ADR-0052). */
+/**
+ * Show all / smart (hide for known words) / none (ADR-0052). Owner decision 10 Dec 2026 (ADR-0073): furigana on every
+ * word below N3 (N5–N4, and before any level estimate), off from N3 up; the learner's own pick always wins.
+ */
+export const N3_D0 = 44;
 export const readingAids: ReadingAids = {
   modes: ['always', 'auto-known', 'never'],
-  defaultMode: 'auto-known',
+  defaultMode: 'never',
+  levelDefault: { below: N3_D0, mode: 'always' },
   annotate: (seg) => alignRuby(seg.text, seg.surfaceReading ?? seg.reading ?? ''),
 };

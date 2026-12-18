@@ -11,6 +11,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
 import { RECAP_KEY, type PendingRecap } from './recap';
+import { syncChests } from '../rewards/chestSync';
 
 const EPISODE_CTX: readonly EpisodeContext[] = ['transit-audio', 'walk', 'gym', 'car', 'home'];
 
@@ -131,6 +132,8 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
     epRef.current = undefined;
     player.stop();
     await s.commute.finish({ episode: e, endedEarly });
+    // ADR-0083: an episode can fill the daily ring too — the chest is earned here, not only when the Journal opens
+    void syncChests(s, profile.id, langs).catch(() => undefined);
     const items = await s.commute.recapItems(e);
     // the recap lists the drilled items actually reached (acted on or played to their end)
     const heard = new Set(e.plan.chapters.filter((c) => acted.current.has(c.id)).map((c) => `${c.unitId}|${c.facet}`));
@@ -168,14 +171,16 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
     );
 
   return (
-    <Screen title={t('commute.title')} back={back}>
+    <Screen title={t('commute.title')} back={back} {...(car ? {} : { info: <p>{graded ? t('commute.graded') : t('commute.auto')}</p> })}>
       {car && (
         <p className="card safety" role="note" data-testid="car-safety">
           {t('commute.carSafety')}
         </p>
       )}
       <p className={car ? undefined : 'muted'}>
-        {t('commute.meta', { n: minutes, ctx: t(`home.ctx.${ctx}`) })} · {graded ? t('commute.graded') : t('commute.auto')}
+        {t('commute.meta', { n: minutes, ctx: t(`home.ctx.${ctx}`) })}
+        {/* ADR-0087: in the car the "buttons only navigate" line stays in view (safety); elsewhere it sits behind ⓘ */}
+        {car && ` · ${graded ? t('commute.graded') : t('commute.auto')}`}
       </p>
       {phase === 'loading' && <Skeleton label={t('common.loading')} />}
       {phase === 'ready' && (

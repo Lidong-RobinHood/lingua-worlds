@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { RequestLogRow } from '@lw/core';
 import { Pills, Screen, Sheet } from '../../ui/components/Screen';
 import { Row, RowGroup, SwitchRow } from '../../ui/components/Kit';
+import { HeadInfo, InfoButton } from '../../ui/components/InfoButton';
 import { useToast } from '../../state/toast';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -11,6 +12,8 @@ import { parsePath, useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { RestoreBackup } from './RestoreBackup';
 import { Appearance } from './Appearance';
+import { WeeklyGoalSetting } from '../rewards/WeeklyGoalSetting';
+import { GOAL_CHOICES, useDailyGoal } from '../../state/goal';
 
 function dateStr(ms: number, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(ms);
@@ -30,6 +33,8 @@ export function Settings() {
   const [evening, setEvening] = useState(true);
   const [pieces, setPieces] = useState(true);
   const [romanised, setRomanised] = useState(false);
+  // ADR-0086: the daily goal, keeping data and the install tip moved here from the first run
+  const goal = useDailyGoal();
   /** Back returns where Settings was opened from: Me (the Progress tab) or Today */
   const backTo = parsePath(nav.path).query.from === 'me' ? '/progress' : '/';
 
@@ -99,9 +104,15 @@ export function Settings() {
       <h2 className="section-title">{t('settings.profile')}</h2>
       <RowGroup>
         <Row icon="globe" title={t('langs.title')} subtitle={langNames} onClick={() => nav.go('/languages')} />
+        <Row icon="chat" title={t('settings.known')} testId="known-row" onClick={() => nav.go('/settings/known')} />
         <div className="list-row row-block">
-          <span className="row-title" id="ui-lang-label">
-            {t('settings.uiLang')}
+          <span className="title-row">
+            <span className="row-title" id="ui-lang-label">
+              {t('settings.uiLang')}
+            </span>
+            <InfoButton about={t('settings.uiLang')} testId="ui-lang-info">
+              <p data-testid="ui-lang-help">{t('settings.uiLangHelp')}</p>
+            </InfoButton>
           </span>
           <Pills variant="seg" label={t('settings.uiLang')} options={s.uiLangs} value={uiLang} onChange={(l) => void changeUiLang(l)} render={(l) => languageName(l, l)} />
         </div>
@@ -111,10 +122,18 @@ export function Settings() {
 
       <h2 className="section-title">{t('settings.study')}</h2>
       <RowGroup>
+        {/* rendered once the stored goal is read, so the chosen pill does not fade in under a contrast check */}
+        {goal && (
+          <div className="list-row row-block" data-testid="daily-goal-setting">
+            <span className="row-title">{t('goal.title')}</span>
+            <Pills label={t('goal.title')} options={GOAL_CHOICES} value={goal.chosen ?? goal.goal} onChange={(n) => goal.choose(n)} render={(n) => t('home.min', { n })} />
+          </div>
+        )}
+        <WeeklyGoalSetting />
         <SwitchRow
           icon="clock"
           title={t('settings.eveningNew')}
-          subtitle={t('settings.eveningNewHelp')}
+          info={<p>{t('settings.eveningNewHelp')}</p>}
           checked={evening}
           onChange={(v) => {
             setEvening(v);
@@ -124,7 +143,7 @@ export function Settings() {
         <SwitchRow
           icon="sparkle"
           title={t('settings.offerPieces')}
-          subtitle={t('settings.offerPiecesHelp')}
+          info={<p>{t('settings.offerPiecesHelp')}</p>}
           testId="offer-pieces"
           checked={pieces}
           onChange={(v) => {
@@ -136,7 +155,7 @@ export function Settings() {
           <SwitchRow
             icon="globe"
             title={t('settings.showRomanised', { name: romanNames })}
-            subtitle={t('settings.showRomanisedHelp')}
+            info={<p>{t('settings.showRomanisedHelp')}</p>}
             testId="show-romanised"
             checked={romanised}
             onChange={(v) => {
@@ -147,7 +166,16 @@ export function Settings() {
         )}
       </RowGroup>
 
-      <h2 className="section-title">{t('settings.backup')}</h2>
+      <HeadInfo
+        title={t('settings.backup')}
+        info={
+          <>
+            {persisted && <p data-testid="persist-status">{t('settings.persisted')}</p>}
+            <p>{t('welcome.persist')}</p>
+            <p className="muted small">{t('welcome.install')}</p>
+          </>
+        }
+      />
       <RowGroup>
         <Row icon="save" tone="ok" title={t('settings.export')} subtitle={t('settings.lastBackup', { date: lastBackup ? dateStr(lastBackup, uiLang) : t('settings.never') })} onClick={() => void exportBackup()} />
         <div className="list-row row-block">
@@ -158,16 +186,27 @@ export function Settings() {
           />
         </div>
       </RowGroup>
-      <p className="muted small">{persisted ? t('settings.persisted') : t('settings.notPersisted')}</p>
+      {/* ADR-0087: the calm "kept" note and the how-to sit behind the Backup heading's ⓘ; the "may clear" warning and
+          the "Keep my data" button (ADR-0086, moved here from the first run) stay in view */}
+      {persisted === false && (
+        <div className="row" style={{ alignItems: 'center', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
+          <p className="muted small grow" data-testid="persist-status" role="status">
+            {t('settings.notPersisted')}
+          </p>
+          <button type="button" className="btn" data-testid="persist-ask" onClick={() => void s.persistence.persist().then((ok) => (setPersisted(ok), toast.show(ok ? t('welcome.persistOk') : t('welcome.persistNo'))))}>
+            {t('welcome.persistButton')}
+          </button>
+        </div>
+      )}
 
-      <h2 className="section-title">{t('ai.settings.title')}</h2>
+      <HeadInfo title={t('ai.settings.title')} info={<p>{t('ai.settings.short')}</p>} />
       <RowGroup>
-        <Row icon="bolt" tone="accent" title={t('ai.settings.open')} subtitle={t('ai.settings.short')} onClick={() => nav.go('/settings/ai')} />
+        <Row icon="bolt" tone="accent" title={t('ai.settings.open')} onClick={() => nav.go('/settings/ai')} />
       </RowGroup>
 
       <h2 className="section-title">{t('settings.privacy')}</h2>
       <RowGroup>
-        <Row icon="shield" tone="ok" title={t('settings.netlog')} subtitle={log.length === 0 ? t('settings.netlogEmpty') : t('netlog.open')} value={log.length > 0 ? String(log.length) : undefined} onClick={() => nav.go('/settings/netlog')} />
+        <Row icon="shield" tone="ok" title={t('settings.netlog')} subtitle={log.length === 0 ? t('settings.netlogEmpty') : undefined} value={log.length > 0 ? String(log.length) : undefined} onClick={() => nav.go('/settings/netlog')} />
         <Row icon="info" title={t('home.about')} subtitle={t('about.version', { v: s.appVersion })} onClick={() => nav.go('/about')} />
       </RowGroup>
 

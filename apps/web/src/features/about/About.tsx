@@ -29,14 +29,16 @@ export function About() {
         const m = pack.manifest;
         if (!(await s.repos.langDbNames()).includes(m.lang)) continue;
         const repo = await s.repos.lang(m.lang);
-        const units = await repo.listUnits();
-        let total = 0;
-        let unreviewed = 0;
-        for (const u of units)
-          for (const c of await repo.contextsForUnit(u.id)) {
-            total++;
-            if (c.review !== 'approved') unreviewed++;
-          }
+        const [units, meta] = await Promise.all([repo.listUnits(), repo.contentMeta()]);
+        // counted at install (SeedRunner.ensureContent); older installs fall back to counting the sentences
+        let total = typeof meta?.contexts === 'number' ? meta.contexts : 0;
+        let unreviewed = typeof meta?.unreviewedContexts === 'number' ? meta.unreviewedContexts : 0;
+        if (typeof meta?.contexts !== 'number')
+          for (const u of units)
+            for (const c of await repo.contextsForUnit(u.id)) {
+              total++;
+              if (c.review !== 'approved') unreviewed++;
+            }
         out.push({ id: m.id, name: `${m.displayName.native} (${languageName(m.lang, lang)})`, units: units.length, pct: total ? Math.round((unreviewed / total) * 100) : 0 });
       }
       setInfo(out);

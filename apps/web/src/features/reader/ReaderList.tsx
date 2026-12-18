@@ -2,7 +2,7 @@
 // example sentences — each with its coverage badge before opening (ALGORITHMS §7, live card data). Opens on the language
 // in use; a level filter starts near the learner's self-rated level ("All levels" one tap away); coming back from a
 // text restores the filter and scrolls to the text that was opened (in-memory, this visit only).
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { levelIndex, nearLevel } from '@lw/core';
 import type { ReaderText } from '@lw/core';
 import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
@@ -43,7 +43,6 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
     el?.scrollIntoView({ block: 'center' });
     el?.focus({ preventScroll: true });
   }, [texts, lang]);
-  const cov = useCoverage(entry, texts);
   const [more, setMore] = useState(CONTEXT_PAGE);
   const pack = entry?.pack;
   const tl = pack?.manifest.bcp47;
@@ -70,9 +69,13 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
   const contexts = texts?.filter((x) => x.source === 'context') ?? [];
   // the sentence the learner came back from is always inside the shown part
   const limit = Math.max(more, contexts.findIndex((x) => x.id === mem?.at) + 1);
+  // coverage only for what is on screen: a full pack has tens of thousands of example sentences
+  const visible = useMemo(() => (texts ? texts.filter((x) => x.source !== 'context').concat(texts.filter((x) => x.source === 'context').slice(0, limit)) : undefined), [texts, limit]);
+  const cov = useCoverage(entry, visible);
   return (
     <Screen
       title={t('reader.title')}
+      info={<p>{t('reader.intro')}</p>}
       back={{ label: t('common.back'), onClick: () => nav.go('/practice') }}
       actions={
         <button type="button" className="linkbtn" onClick={() => nav.go('/capture')}>
@@ -80,7 +83,6 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
         </button>
       }
     >
-      <p className="small">{t('reader.intro')}</p>
       {learner !== undefined && hasLevels && (
         <div data-testid="reader-level-filter">
           <Pills<LevelFilter> variant="seg" label={t('reader.levelFilter')} options={['near', 'all']} value={filter} onChange={setFilter} render={(f) => (f === 'near' ? t('reader.levelNear', { level: levels[learner]!.label }) : t('reader.levelAll'))} />

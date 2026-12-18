@@ -32,4 +32,9 @@ describe('dailyGoal', () => {
     expect(dailyGoal({ langs: [lang('a', 70), lang('b', 140)], sessions: [], todayKey: 'd1', chosenMin: 5 }).goalMin).toBe(5);
     expect(dailyGoal({ langs: [lang('a', 140)], sessions: [], todayKey: 'd1', chosenMin: 0 }).goalMin).toBe(DAILY_GOAL_DEFAULT_MIN);
   });
+  it('ADR-0089: any practice today shows as at least one minute (a short first lesson is never "0 min")', () => {
+    expect(dailyGoal({ langs: [lang('a', 70)], sessions: [ses('d1', 0.4)], todayKey: 'd1' }).doneMin).toBe(1);
+    expect(dailyGoal({ langs: [lang('a', 70)], sessions: [ses('d1', 0)], todayKey: 'd1' }).doneMin).toBe(0);
+    expect(dailyGoal({ langs: [lang('a', 70)], sessions: [], todayKey: 'd1' }).doneMin).toBe(0);
+  });
 });

@@ -1,0 +1,97 @@
+{
+ "fixes": [
+  {
+   "rank": 1754,
+   "lemma": "citar",
+   "set": {
+    "de": "zitieren; einbestellen"
+   },
+   "why": "German 'bestellen' alone reads as 'to order (goods)'; citar = to summon / give an appointment."
+  },
+  {
+   "rank": 1816,
+   "lemma": "promoción",
+   "set": {
+    "de": "Sonderangebot; Werbeaktion; Jahrgang"
+   },
+   "why": "German led with 'Beförderung' (job promotion = ascenso), not the dominant sense; en/zh lead with sales promotion."
+  },
+  {
+   "rank": 1986,
+   "lemma": "palo",
+   "set": {
+    "de": "Stock; Stange; Kartenfarbe"
+   },
+   "why": "'Farbe' alone reads as 'colour'; the sense is the suit in cards."
+  },
+  {
+   "rank": 2204,
+   "lemma": "advertir",
+   "set": {
+    "transfer": {
+     "en": "false-friend",
+     "de": "none",
+     "zh": "none"
+    }
+   },
+   "why": "Famous false friend: advertir = to warn/notice, not 'to advertise'."
+  },
+  {
+   "rank": 2406,
+   "lemma": "juzgar",
+   "set": {
+    "de": "urteilen; beurteilen; richten"
+   },
+   "why": "'verurteilen' means to convict/condemn (condenar), not juzgar."
+  },
+  {
+   "rank": 2491,
+   "lemma": "clasificación",
+   "set": {
+    "de": "Einteilung; Rangliste; Qualifikation"
+   },
+   "why": "'Tabelle' alone reads as 'table/chart'; the sense is ranking/standings."
+  },
+  {
+   "rank": 2574,
+   "lemma": "desgracia",
+   "set": {
+    "en": "misfortune; tragedy",
+    "de": "Unglück; Missgeschick",
+    "transfer": {
+     "en": "false-friend",
+     "de": "none",
+     "zh": "none"
+    }
+   },
+   "why": "desgracia is misfortune, not 'disgrace'/'Schande' (only in 'caer en desgracia'); classic English false friend. zh was already right."
+  },
+  {
+   "rank": 2756,
+   "lemma": "concha",
+   "set": {
+    "variety": {
+     "variety": "es-419",
+     "text": "concha",
+     "en": "In Argentina, Chile and nearby countries concha is also a vulgar word.",
+     "de": "In Argentinien, Chile und Nachbarländern ist concha auch ein vulgäres Wort.",
+     "zh": "在阿根廷、智利等国，concha 也是粗话。"
+    }
+   },
+   "why": "The vulgar meaning in the Southern Cone is well known; the suggested replacement 'conchilla' is doubtful as the everyday word, so the note now only gives the warning."
+  }
+ ],
+ "drops": [
+  {
+   "rank": 1768,
+   "lemma": "tuyo",
+   "why": "Duplicate of rank 1646 tuyo (det): same possessive, split only by form (tuyo vs tuya/tuyas/tuyos)."
+  },
+  {
+   "rank": 2300,
+   "lemma": "súper",
+   "why": "Duplicate of rank 1451 súper (adv, grouped from unaccented 'super'): same invariable casual word, split only by spelling; that entry already covers 'super'."
+  }
+ ],
+ "summary": "Batches 04-06 (ranks 1731-3029, 1,200 entries) read in full. 8 fixes: 5 misleading German glosses (citar, promoción, palo, juzgar, clasificación), 2 missed false friends (advertir; desgracia, whose 'disgrace/Schande' gloss was also wrong), 1 variety note rewritten (concha: doubtful 'conchilla' removed, vulgar warning kept). 2 drops as duplicates (tuyo pron 1768 = tuyo det 1646; súper adj 2300 = súper adv 1451). Checked and kept: titular (v) is a real verb (titulado/titulada), separate from titular nm 1591; ser (nm, 'seres') is the noun 'being', not a duplicate of the verb; torno and repente kept with their 'en torno a'/'de repente' glosses; variety notes fila, renta, media, agarrar->coger, reporte->informe, alquiler/renta, apartamento/departamento, suspender/reprobar, falla->fallo, cancha, gasolina/nafta, coste/costo, nomás, deber->tarea are correct and point the right way; all vulgar words (cagar, carajo, pedo, cabrón, coño, pendejo, pelotudo, verga, orto, jodido) are vulgar + active:false; che, pibe, mate, reporte, reportar, aporte, nomás carry 'regional'; false friends soportar, once, suceso, tender, bravo are flagged correctly. Not changed but worth knowing: amo (nm, rank 2014) owes its rank mostly to forms of amar (ama, amo)."
+}

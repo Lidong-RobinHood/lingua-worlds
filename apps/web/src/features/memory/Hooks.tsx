@@ -48,7 +48,7 @@ const pick = (m: Record<string, string>, support: readonly string[]): { text: st
 };
 
 /** 1–2 memory hooks of a unit. Renders nothing when the pack has none for it. */
-export function HookNotes({ pack, entry, unitId, support, quiet, className = 'hook-notes stack' }: { pack: LanguagePack; /** the card around it already carries the "AI-drafted, unreviewed" line: say it once per card */ quiet?: boolean; /** with it, the TL anchor is tap-for-meaning (ADR-0052 addendum; only where no answer is pending) */ entry?: PackEntry | undefined; unitId: string; support: string[]; className?: string }) {
+export function HookNotes({ pack, entry, unitId, support, quiet, labelExamples, className = 'hook-notes stack' }: { pack: LanguagePack; /** the card around it already carries the "AI-drafted, unreviewed" line: say it once per card */ quiet?: boolean; /** beside an answered sentence: a hook's own TL line is labelled "Another example" (learner check 9 Dec 2026) */ labelExamples?: boolean; /** with it, the TL anchor is tap-for-meaning (ADR-0052 addendum; only where no answer is pending) */ entry?: PackEntry | undefined; unitId: string; support: string[]; className?: string }) {
   const { t } = useI18n();
   const shown = hooksFor(usePackHooks(pack), unitId, support);
   if (shown.length === 0) return null;
@@ -57,6 +57,7 @@ export function HookNotes({ pack, entry, unitId, support, quiet, className = 'ho
       <span className="badge">{t('hooks.title')}</span>
       {shown.map((h) => (
         <div key={h.id} data-kind={h.kind}>
+          {h.tl && labelExamples && <p className="muted small" data-testid="hook-example-label">{t('hooks.anotherExample')}</p>}
           {h.tl &&
             (entry ? (
               <TapText entry={entry} text={h.tl} />

@@ -48,7 +48,7 @@ function allBuilt(): { id: string; text: string }[] {
 
 describe('prompt builders', () => {
   it('every runtime prompt id is versioned <name>@<n> and all eight M5 prompts exist', () => {
-    expect(RUNTIME_PROMPT_IDS).toEqual(['writing-correct@1', 'conversation-turn@1', 'conversation-report@1', 'native-say@1', 'why-grade@1', 'transfer-grade@1', 'more-examples@1', 'hooks-suggest@1']);
+    expect(RUNTIME_PROMPT_IDS).toEqual(['writing-correct@1', 'conversation-turn@1', 'conversation-report@1', 'native-say@1', 'why-grade@1', 'transfer-grade@1', 'more-examples@1', 'hooks-suggest@1', 'corner-article@1']);
     for (const id of RUNTIME_PROMPT_IDS) expect(id).toMatch(/^[a-z-]+@\d+$/);
   });
 

@@ -9,7 +9,7 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Not legal
 | # | Invariant | Test |
 |---|---|---|
 | P1 | No analytics, telemetry, crash reporting, feedback collection or tracking pixels of any kind. | Dependency allow-list; E2E asserts no request to any non-allowed origin. |
-| P2 | Nothing is sent automatically. Every third-party request is caused by an explicit learner action on a provider the learner enabled. | E2E: default install, full session, reader, commute → zero third-party requests (request log empty). |
+| P2 | Nothing is sent automatically. Every third-party request is caused by an explicit learner action on a provider the learner enabled. On-device AI (ADR-0066) is on by default because it sends nothing; the browser's model download for it starts only on a learner tap and is listed in the network log. | E2E: default install, full session, reader, commute → zero third-party requests (request log empty). |
 | P3 | No accounts, no server, no cookies. | Static hosting; CSP; no `document.cookie` use (lint). |
 | P4 | All learning data stays on the device (IndexedDB, Cache Storage). Export is a file the learner saves; sync (opt-in, to the learner's own private Gist) is [P]. | Unit tests of export contents; E2E of export/import. |
 | P5 | Data minimisation for AI calls (PROMPTS §0.2). | Prompt builder unit tests assert forbidden fields are absent. |
@@ -44,6 +44,7 @@ The `connect-src` list is generated from `providers.config.ts` and pack manifest
 |---|---|---|---|
 | STT | Groq Whisper (suggested once speech is enabled); Web Speech (browser vendor's service) only where available — not in iPhone Home Screen apps | audio of that utterance | "Your voice is sent to <vendor> for transcription." Default is no STT: the offline route keeps recordings on the device. On-device Whisper (`whisper-local`, ADR-0055) downloads the model from our own site on the learner's tap and sends no audio anywhere. |
 | LLM | Mistral, Groq (suggested default chain, bring-your-own-key); OpenRouter (optional); Gemini (optional, never default, with the EEA/CH/UK warning); later Claude, OpenAI | exercise + learner text (minimised) | per-provider "free tier may use your text to improve their models: <yes/no/unknown>" badge and "terms checked on <date>" link (§3.5). |
+| LLM, on-device (ADR-0066) | the browser's built-in model (Chrome's Prompt API) where it exists; on by default; "On-device AI" switch | nothing: prompts run on the device. The model is downloaded by the browser from its vendor (Google for Chrome), only after the learner taps "Get on-device AI"; no learner data goes with it; one request-log row records the download | "Runs inside your browser on this device. No key, and nothing you write leaves the device." Where absent: "Not available on this device." |
 | TTS (optional) | cloud TTS later | text to speak | pack audio is pre-generated, so this is rare. |
 | Sync **[P]** | GitHub Gist API | backup bundle (no keys) | private Gist; fine-grained token. |
 LanguageTool is not used at runtime in v1 (ADR-0011).
@@ -60,6 +61,7 @@ Every provider adapter carries `termsUrl` and `termsCheckedOn` (ARCHITECTURE §7
 - Storage: `secrets` table, AES-GCM-256 ciphertext; key = a **non-extractable** WebCrypto key created on first run and stored in IndexedDB (`deviceKeys`). Passphrase mode (**required on the shared origin, §3.4; built in M5 before the first key can be saved**): key derived with PBKDF2-SHA-256 (600,000 iterations, 16-byte salt); the vault is locked after 15 min idle or on app close.
 - Limits stated in Settings: encryption protects keys in exported files and casual inspection, not against malicious code running on this origin. Mitigations: strict CSP, small dependency set (allow-list reviewed per PR; `pnpm audit` in CI), no third-party scripts, no `eval`, Trusted Types where supported.
 - Export never includes keys by default; only if the learner ticks "include keys" and sets a passphrase (separate PBKDF2 envelope).
+- **Guided free key (ADR-0066):** an optional, skippable step (onboarding and Settings → AI) explains one free-tier provider (Groq), links to its key page, sets the passphrase if needed and saves the pasted key into this vault (`lingua-worlds:` databases, encrypted). Saving sends nothing; "Test" sends one minimal request through the `Http` port (request log). There is never a shared or built-in key.
 - Guidance shown when adding a key: use a key restricted to the minimum scope/quota (e.g. fine-grained GitHub token with Gist scope only; provider spending limits), and how to revoke it.
 - CI runs a secret scanner (e.g. gitleaks) on every PR.
 
@@ -81,7 +83,7 @@ CI (`pnpm check:licences`): every file under `assets/`, `packages/packs/*/conten
 | KRADFILE (EDRDG) | EDRDG licence (CC BY-SA 4.0) | not used | |
 | KanjiVG | CC BY-SA 3.0 (verify) | commit (needed kanji only) | attribution |
 | Lexique 4.15 | CC BY-SA 4.0 (verified W3) | commit (trimmed) | French frequency cross-check for S0 |
-| wordfreq data (ja, fr, es word frequencies) | CC BY-SA 4.0 for the data, Apache-2.0 for the code (as researched; **not yet verified** — check the project page and add the ledger row before the first S0 run, M3) | build-time only; derived ranks committed in the pack's share-alike data folder | S0 open frequency source (LANGUAGE_PACK_SPEC §9.1); data frozen in 2024, so ranks reflect older web/subtitle text |
+| wordfreq data (ja, fr, es word frequencies) | CC BY-SA 4.0 for the data, Apache-2.0 for the code (verified on the project README 11 Dec 2026; ledger row `wordfreq-3.1.1`; ES ranks first, ADR-0078) | build-time only; derived ranks committed in the pack's share-alike data folder | S0 open frequency source (LANGUAGE_PACK_SPEC §9.1); data frozen in 2024, so ranks reflect older web/subtitle text |
 | Wiktionary/Wiktextract subsets | CC BY-SA (Wikimedia) | commit (subset, build-time) | credit Wiktionary and kaikki.org |
 | Tatoeba sentences | CC BY 2.0 FR; CC0 file | commit (prefer CC0 file) | no Tatoeba audio (per-file licences) |
 | UniDic (build-time tokeniser) | BSD-3 (UniDic 2.1.2 via unidic-lite 1.0.8: GPL/LGPL/BSD triple licence, BSD option; verified 2026-12-03, ledger row `unidic-2.1.2`) | not shipped; derived readings/accents committed | credit in CREDITS/NOTICE |

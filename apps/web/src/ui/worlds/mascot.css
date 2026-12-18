@@ -25,13 +25,6 @@
 @keyframes lw-wave { 0% { transform: rotate(0); } 50% { transform: rotate(8deg); } 100% { transform: rotate(0); } }
 :root[data-motion='reduced'] .mascot-slot svg { animation: none !important; }
 
-.mascot-row { display: flex; align-items: flex-end; gap: var(--s-3); }
-.mascot-bubble { position: relative; flex: 1; background: var(--c-surface); color: var(--c-text); border: var(--bw-chunky) solid var(--c-line);
-  border-radius: var(--r-lg); padding: var(--s-2) var(--s-4); box-shadow: var(--e-1); font-weight: var(--fw-bold); }
-.mascot-bubble::before { content: ''; position: absolute; left: -8px; bottom: 14px; width: 13px; height: 13px; background: var(--c-surface);
-  border-left: var(--bw-chunky) solid var(--c-line); border-bottom: var(--bw-chunky) solid var(--c-line); transform: rotate(45deg); }
-/* feedback panel: the mascot reacts beside the verdict (ADR-0048 addendum) */
-.fb-head .fb-mascot { margin-left: auto; line-height: 0; }
 /* illustrated empty state: mascot on a small drawn island with sparkles, message in a bubble (own CSS art) */
 .empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--s-3); padding: var(--s-5) 0; text-align: center; }
 .empty-art { position: relative; display: grid; justify-items: center; width: 200px; padding-top: var(--s-3); }

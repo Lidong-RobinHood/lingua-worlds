@@ -44,7 +44,7 @@ export function DeepCard(p: Props) {
   const { t } = useI18n();
   const cont = (
     <button type="button" className="btn btn-primary btn-wide bottom" onClick={p.onDone}>
-      {t('common.continue')}
+      {t('session.next')}
     </button>
   );
   if (p.item.kind === 'input') return <InputBlock {...p} item={p.item} cont={cont} />;
@@ -166,7 +166,7 @@ function OutputBlock({ item, pack, onDone }: Props & { item: Extract<DeepItem, {
               </label>
             ))}
           <button type="button" className="btn btn-primary btn-wide bottom" onClick={onDone}>
-            {t('common.continue')}
+            {t('session.next')}
           </button>
         </div>
       )}

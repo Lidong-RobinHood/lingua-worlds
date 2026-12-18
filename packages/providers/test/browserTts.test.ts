@@ -25,6 +25,12 @@ function fake() {
 }
 
 describe('BrowserTTS', () => {
+  it('ADR-0078: tries the region fallbacks in order before any voice of the language', async () => {
+    const { tts, spoken } = fake();
+    await (await tts.speak('a', { lang: 'fr-BE' })).done;
+    await (await tts.speak('b', { lang: 'fr-BE', langFallbacks: ['fr-CH', 'fr-FR'] })).done;
+    expect(spoken.map((x) => x.voice)).toEqual(['local-fr-ca', 'local-fr']);
+  });
   it('lists only local voices of the language', async () => {
     const { tts } = fake();
     expect((await tts.listVoices('ja-JP')).map((v) => v.id)).toEqual(['local-ja']);

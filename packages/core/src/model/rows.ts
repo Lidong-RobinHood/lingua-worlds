@@ -38,7 +38,9 @@ export interface ProfileRow extends Mutable {
   id: string;
   displayName: string;
   repertoire: LanguageBackground;
-  supportLangs: string[];
+  /** @deprecated ADR-0059: profiles written before core DB v2 only; the migration folds it into `uiLang`. Never read. */
+  supportLangs?: string[];
+  /** ADR-0059: the app language — the ONE language of everything that is not the target language. */
   uiLang: string;
   goals: string[];
   contexts: PickerContext[];
@@ -93,6 +95,10 @@ export interface FloorReport {
   voiceFirst: 'audio' | 'text-fallback';
   naturalSource: 'tts' | 'human' | 'pd-recording' | 'text';
   output: 'verified' | 'prompted';
+  /** ADR-0084: the learner tapped "Can't listen now" on this plan item; the rest of the lesson ran sound-off. */
+  soundOffAt?: string;
+  /** ADR-0084: the learner tapped "Can't speak now" on this plan item; no speaking step after it. */
+  speakingOffAt?: string;
 }
 
 export interface SessionRow {

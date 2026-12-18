@@ -148,6 +148,11 @@
    "skyLow": "#5a4a7a"
   }
  },
+ "reading": {
+  "font": "Iowan Old Style, Palatino Linotype, Palatino, Georgia, Hiragino Mincho ProN, serif",
+  "lineHeight": 1.6,
+  "size": "1.15rem"
+ },
  "guide": {
   "id": "fr.guide.margaux",
   "name": {
@@ -189,6 +194,76 @@
      "en": "Shall we go? Take your time.",
      "de": "Gehen wir? Lass dir Zeit.",
      "zh": "我们走吧？慢慢来。"
+    }
+   },
+   {
+    "id": "fr.greet.valence",
+    "placeId": "fr.place.valence-champ-de-mars",
+    "text": "Bonjour ! Aujourd’hui, on est à Valence, au bord du Rhône. Regarde les montagnes !",
+    "gloss": {
+     "en": "Hello! Today we’re in Valence, on the banks of the Rhône. Look at the mountains!",
+     "de": "Hallo! Heute sind wir in Valence, am Ufer der Rhone. Schau dir die Berge an!",
+     "zh": "你好！今天我们在瓦朗斯，就在罗讷河边。看那些山！"
+    }
+   },
+   {
+    "id": "fr.greet.avignon",
+    "placeId": "fr.place.avignon-palais-des-papes",
+    "text": "Salut ! Ce matin, on visite Avignon. Mets une veste : le mistral souffle fort.",
+    "gloss": {
+     "en": "Hi! This morning we’re visiting Avignon. Put on a jacket: the mistral is blowing hard.",
+     "de": "Hallo! Heute Morgen besuchen wir Avignon. Zieh eine Jacke an: Der Mistral weht stark.",
+     "zh": "嗨！今天早上我们去参观阿维尼翁。穿件外套吧：密史脱拉风刮得很猛。"
+    }
+   },
+   {
+    "id": "fr.greet.aix",
+    "placeId": "fr.place.aix-cours-mirabeau",
+    "text": "Bonjour ! On se retrouve sur le cours Mirabeau ? Il y a une terrasse à l’ombre des platanes.",
+    "gloss": {
+     "en": "Hello! Shall we meet on the Cours Mirabeau? There’s a terrace in the shade of the plane trees.",
+     "de": "Hallo! Treffen wir uns auf dem Cours Mirabeau? Da gibt es eine Terrasse im Schatten der Platanen.",
+     "zh": "你好！我们在米拉波林荫大道见面好吗？那里有一个梧桐树荫下的露台。"
+    }
+   },
+   {
+    "id": "fr.greet.marseille",
+    "placeId": "fr.place.marseille-vieux-port",
+    "text": "Salut ! Aujourd’hui, on flâne au Vieux-Port. Si tu entends « dégun », ça veut dire « personne ».",
+    "gloss": {
+     "en": "Hi! Today we’re strolling round the Old Port. If you hear “dégun”, it means “nobody”.",
+     "de": "Hallo! Heute bummeln wir am Alten Hafen. Wenn du „dégun“ hörst, heißt das „niemand“.",
+     "zh": "嗨！今天我们去老港逛逛。要是听到“dégun”，意思是“没人”。"
+    }
+   },
+   {
+    "id": "fr.greet.toulon",
+    "placeId": "fr.place.toulon-cours-lafayette",
+    "text": "Bonjour ! Le marché bat son plein : on goûte une part de cade avant de monter au Faron ?",
+    "gloss": {
+     "en": "Hello! The market is in full swing: shall we try a piece of cade before going up the Faron?",
+     "de": "Hallo! Der Markt ist in vollem Gang: Probieren wir ein Stück Cade, bevor wir auf den Faron fahren?",
+     "zh": "你好！市场正热闹着呢：上法龙山之前，我们先尝一块卡德饼吧？"
+    }
+   },
+   {
+    "id": "fr.greet.cannes",
+    "placeId": "fr.place.cannes-croisette",
+    "text": "Salut ! Hors saison, la Croisette est à nous : on longe la mer jusqu’au port, face aux îles de Lérins.",
+    "gloss": {
+     "en": "Hi! Out of season the Croisette is ours: let’s walk along the sea to the harbour, facing the Lérins Islands.",
+     "de": "Hallo! Außerhalb der Saison gehört die Croisette uns: Wir gehen am Meer entlang bis zum Hafen, mit Blick auf die Lérins-Inseln.",
+     "zh": "嗨！淡季的十字大道属于我们：我们沿着海边一直走到港口，对面就是莱兰群岛。"
+    }
+   },
+   {
+    "id": "fr.greet.nice",
+    "placeId": "fr.place.nice-cours-saleya",
+    "text": "Bonjour ! Le cours Saleya s’éveille à peine : profitons-en avant que la foule n’envahisse les étals de fleurs.",
+    "gloss": {
+     "en": "Hello! The Cours Saleya is only just waking up: let’s make the most of it before the crowds take over the flower stalls.",
+     "de": "Hallo! Der Cours Saleya erwacht gerade erst: Nutzen wir es, bevor die Menge die Blumenstände überflutet.",
+     "zh": "你好！萨雷雅大道才刚刚苏醒：趁人群还没涌向花摊，我们好好逛逛吧。"
     }
    }
   ]
@@ -237,26 +312,131 @@
      "wwwwwwww"
     ],
     "parts": [
-     { "kind": "shop", "x": 0.3, "y": 1.2, "w": 2.7, "d": 2.4, "h": 44, "roof": "mansard", "rows": 2, "cols": 3, "front": "awning" },
-     { "kind": "shop", "x": 3.4, "y": 1.7, "w": 1.9, "d": 1.9, "h": 34, "roof": "mansard", "rows": 2, "cols": 2, "wall": "wall2", "front": "boards" },
-     { "kind": "house", "x": 5.7, "y": 1.2, "w": 2, "d": 2.4, "h": 50, "roof": "mansard", "rows": 3, "cols": 2, "door": true },
-     { "kind": "table", "x": 0.9, "y": 5.5 },
-     { "kind": "table", "x": 1.9, "y": 5.6 },
-     { "kind": "lantern", "x": 3.2, "y": 5.3 },
-     { "kind": "lantern", "x": 7.5, "y": 5.3 },
-     { "kind": "tree", "x": 4.3, "y": 6.4, "shape": "tall" },
-     { "kind": "tree", "x": 2.9, "y": 6.5 },
-     { "kind": "tree", "x": 0.7, "y": 6.6, "tone": "leaf2" },
-     { "kind": "bridge", "x": 5.6, "y": 6.6, "len": 1.8, "axis": "y" },
-     { "kind": "sign", "x": 4.9, "y": 5.2 },
-     { "kind": "person", "x": 4.1, "y": 4.6, "role": "guide", "scale": 1.25 },
-     { "kind": "person", "x": 1.5, "y": 4.3, "role": "other" },
-     { "kind": "person", "x": 6.6, "y": 4.5, "role": "other" }
+     {
+      "kind": "shop",
+      "x": 0.3,
+      "y": 1.2,
+      "w": 2.7,
+      "d": 2.4,
+      "h": 44,
+      "roof": "mansard",
+      "rows": 2,
+      "cols": 3,
+      "front": "awning"
+     },
+     {
+      "kind": "shop",
+      "x": 3.4,
+      "y": 1.7,
+      "w": 1.9,
+      "d": 1.9,
+      "h": 34,
+      "roof": "mansard",
+      "rows": 2,
+      "cols": 2,
+      "wall": "wall2",
+      "front": "boards"
+     },
+     {
+      "kind": "house",
+      "x": 5.7,
+      "y": 1.2,
+      "w": 2,
+      "d": 2.4,
+      "h": 50,
+      "roof": "mansard",
+      "rows": 3,
+      "cols": 2,
+      "door": true
+     },
+     {
+      "kind": "table",
+      "x": 0.9,
+      "y": 5.5
+     },
+     {
+      "kind": "table",
+      "x": 1.9,
+      "y": 5.6
+     },
+     {
+      "kind": "lantern",
+      "x": 3.2,
+      "y": 5.3
+     },
+     {
+      "kind": "lantern",
+      "x": 7.5,
+      "y": 5.3
+     },
+     {
+      "kind": "tree",
+      "x": 4.3,
+      "y": 6.4,
+      "shape": "tall"
+     },
+     {
+      "kind": "tree",
+      "x": 2.9,
+      "y": 6.5
+     },
+     {
+      "kind": "tree",
+      "x": 0.7,
+      "y": 6.6,
+      "tone": "leaf2"
+     },
+     {
+      "kind": "bridge",
+      "x": 5.6,
+      "y": 6.6,
+      "len": 1.8,
+      "axis": "y"
+     },
+     {
+      "kind": "sign",
+      "x": 4.9,
+      "y": 5.2
+     },
+     {
+      "kind": "person",
+      "x": 4.1,
+      "y": 4.6,
+      "role": "guide",
+      "scale": 1.25
+     },
+     {
+      "kind": "person",
+      "x": 1.5,
+      "y": 4.3,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 6.6,
+      "y": 4.5,
+      "role": "other"
+     }
     ],
-    "far": { "kind": "hills", "profile": [ 0.7, 0.85, 0.6, 0.45, 0.4, 0.5, 0.65, 0.55, 0.4, 0.3 ] }
+    "far": {
+     "kind": "hills",
+     "profile": [
+      0.7,
+      0.85,
+      0.6,
+      0.45,
+      0.4,
+      0.5,
+      0.65,
+      0.55,
+      0.4,
+      0.3
+     ]
+    }
    },
    "review": "unreviewed",
    "factCheck": "checked",
+   "opensAt": 0,
    "realLife": {
     "tips": [
      {
@@ -285,6 +465,1456 @@
      }
     ],
     "checked": "2026-12-07"
+   }
+  },
+  {
+   "id": "fr.place.valence-champ-de-mars",
+   "city": {
+    "text": "Valence",
+    "gloss": {
+     "en": "Valence",
+     "de": "Valence",
+     "zh": "瓦朗斯"
+    }
+   },
+   "name": {
+    "text": "le Champ de Mars",
+    "gloss": {
+     "en": "the Champ de Mars esplanade",
+     "de": "die Esplanade Champ de Mars",
+     "zh": "战神广场"
+    }
+   },
+   "station": {
+    "text": "Valence TGV",
+    "gloss": {
+     "en": "Valence TGV",
+     "de": "Valence TGV",
+     "zh": "瓦朗斯TGV站"
+    }
+   },
+   "themeIds": [
+    "fr.theme.valence-champ-de-mars",
+    "fr.theme.boulangerie"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "gggggggg",
+     "rrrrrrrr",
+     "wwwwwwww"
+    ],
+    "far": {
+     "kind": "hills",
+     "profile": [
+      0.55,
+      0.7,
+      0.8,
+      0.65,
+      0.5,
+      0.45,
+      0.6,
+      0.75,
+      0.6,
+      0.4
+     ]
+    },
+    "parts": [
+     {
+      "kind": "house",
+      "x": 0.3,
+      "y": 1.2,
+      "w": 2.5,
+      "d": 2.4,
+      "h": 36,
+      "roof": "gable",
+      "rh": 12,
+      "rows": 2,
+      "cols": 3,
+      "door": true
+     },
+     {
+      "kind": "house",
+      "x": 3.2,
+      "y": 1.6,
+      "w": 2,
+      "d": 2,
+      "h": 30,
+      "roof": "gable",
+      "rh": 10,
+      "rows": 2,
+      "cols": 2,
+      "wall": "wall2"
+     },
+     {
+      "kind": "shop",
+      "x": 5.7,
+      "y": 1.3,
+      "w": 2,
+      "d": 2.3,
+      "h": 32,
+      "roof": "flat",
+      "rows": 2,
+      "cols": 2,
+      "front": "awning"
+     },
+     {
+      "kind": "tree",
+      "x": 0.6,
+      "y": 5.5,
+      "tone": "leaf2"
+     },
+     {
+      "kind": "tree",
+      "x": 2.6,
+      "y": 5.6
+     },
+     {
+      "kind": "tree",
+      "x": 7.3,
+      "y": 5.5,
+      "shape": "tall"
+     },
+     {
+      "kind": "lantern",
+      "x": 3.3,
+      "y": 4.2
+     },
+     {
+      "kind": "lantern",
+      "x": 6.6,
+      "y": 4.2
+     },
+     {
+      "kind": "table",
+      "x": 1.4,
+      "y": 4.3
+     },
+     {
+      "kind": "sign",
+      "x": 5.2,
+      "y": 4.3
+     },
+     {
+      "kind": "bridge",
+      "x": 4.2,
+      "y": 7.1,
+      "len": 3.4,
+      "axis": "x"
+     },
+     {
+      "kind": "person",
+      "x": 4.1,
+      "y": 4.6,
+      "role": "guide",
+      "scale": 1.25
+     },
+     {
+      "kind": "person",
+      "x": 1.9,
+      "y": 4.5,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 6,
+      "y": 4.7,
+      "role": "other"
+     }
+    ]
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 13,
+   "realLife": {
+    "tips": [
+     {
+      "text": "La gare Valence TGV est à environ 10 km du centre-ville.",
+      "gloss": {
+       "en": "Valence TGV station is about 10 km from the town centre.",
+       "de": "Der Bahnhof Valence TGV liegt etwa 10 km vom Stadtzentrum entfernt.",
+       "zh": "瓦朗斯TGV站距离市中心约10公里。"
+      }
+     },
+     {
+      "text": "Des TER relient Valence TGV et la gare de Valence-Ville, au centre.",
+      "gloss": {
+       "en": "Regional TER trains link Valence TGV with Valence-Ville station in the centre.",
+       "de": "Regionalzüge (TER) verbinden Valence TGV mit dem Bahnhof Valence-Ville im Zentrum.",
+       "zh": "地区列车（TER）连接瓦朗斯TGV站和市中心的瓦朗斯城站。"
+      }
+     },
+     {
+      "text": "Le suisse se trouve dans les boulangeries, surtout autour de Pâques.",
+      "gloss": {
+       "en": "You find the suisse in bakeries, especially around Easter.",
+       "de": "Den Suisse findet man in Bäckereien, vor allem um Ostern.",
+       "zh": "面包店里能买到“瑞士兵”饼干，尤其是在复活节前后。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "fr.place.avignon-palais-des-papes",
+   "city": {
+    "text": "Avignon",
+    "gloss": {
+     "en": "Avignon",
+     "de": "Avignon",
+     "zh": "阿维尼翁"
+    }
+   },
+   "name": {
+    "text": "la place du Palais",
+    "gloss": {
+     "en": "the square in front of the Palace of the Popes",
+     "de": "der Platz vor dem Papstpalast",
+     "zh": "教皇宫前的广场"
+    }
+   },
+   "station": {
+    "text": "Avignon TGV",
+    "gloss": {
+     "en": "Avignon TGV",
+     "de": "Avignon TGV",
+     "zh": "阿维尼翁TGV站"
+    }
+   },
+   "themeIds": [
+    "fr.theme.avignon-palais"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "gggggggg",
+     "wwwwwwww"
+    ],
+    "far": {
+     "kind": "hills",
+     "profile": [
+      0.35,
+      0.4,
+      0.5,
+      0.45,
+      0.4,
+      0.55,
+      0.5,
+      0.4,
+      0.35,
+      0.3
+     ]
+    },
+    "parts": [
+     {
+      "kind": "house",
+      "x": 0.3,
+      "y": 0.6,
+      "w": 3.4,
+      "d": 3,
+      "h": 64,
+      "roof": "flat",
+      "top": 20,
+      "rows": 4,
+      "cols": 4,
+      "wall": "stone"
+     },
+     {
+      "kind": "house",
+      "x": 4.1,
+      "y": 1.4,
+      "w": 1.7,
+      "d": 2.1,
+      "h": 34,
+      "roof": "gable",
+      "rh": 10,
+      "rows": 2,
+      "cols": 2
+     },
+     {
+      "kind": "house",
+      "x": 6.1,
+      "y": 1.2,
+      "w": 1.7,
+      "d": 2.3,
+      "h": 40,
+      "roof": "flat",
+      "top": 14,
+      "rows": 3,
+      "cols": 2,
+      "wall": "wall2"
+     },
+     {
+      "kind": "gate",
+      "x": 2.4,
+      "y": 3.7,
+      "span": 1.4
+     },
+     {
+      "kind": "tree",
+      "x": 0.5,
+      "y": 6.3,
+      "tone": "leaf2"
+     },
+     {
+      "kind": "tree",
+      "x": 7.3,
+      "y": 6.4,
+      "shape": "tall"
+     },
+     {
+      "kind": "lantern",
+      "x": 3.6,
+      "y": 5.2
+     },
+     {
+      "kind": "lantern",
+      "x": 6.4,
+      "y": 5.2
+     },
+     {
+      "kind": "table",
+      "x": 5.6,
+      "y": 5.7
+     },
+     {
+      "kind": "table",
+      "x": 6.7,
+      "y": 5.8
+     },
+     {
+      "kind": "sign",
+      "x": 1.2,
+      "y": 5.2
+     },
+     {
+      "kind": "bridge",
+      "x": 0.6,
+      "y": 7.1,
+      "len": 2.6,
+      "axis": "x"
+     },
+     {
+      "kind": "person",
+      "x": 4.1,
+      "y": 4.6,
+      "role": "guide",
+      "scale": 1.25
+     },
+     {
+      "kind": "person",
+      "x": 1.7,
+      "y": 4.5,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 5.4,
+      "y": 4.8,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 6.9,
+      "y": 4.5,
+      "role": "other"
+     }
+    ]
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 25,
+   "realLife": {
+    "tips": [
+     {
+      "text": "La gare Avignon TGV est hors de la ville ; une navette en train va à Avignon Centre.",
+      "gloss": {
+       "en": "Avignon TGV station is outside the town; a shuttle train goes to Avignon Centre.",
+       "de": "Der Bahnhof Avignon TGV liegt außerhalb der Stadt; ein Pendelzug fährt nach Avignon Centre.",
+       "zh": "阿维尼翁TGV站在城外；有一趟短途接驳列车开往阿维尼翁中心站。"
+      }
+     },
+     {
+      "text": "Le festival de théâtre a lieu en juillet : réservez votre chambre tôt.",
+      "gloss": {
+       "en": "The theatre festival takes place in July: book your room early.",
+       "de": "Das Theaterfestival findet im Juli statt: Buche dein Zimmer früh.",
+       "zh": "戏剧节在七月举行：请尽早订房。"
+      }
+     },
+     {
+      "text": "Quand le mistral souffle, il fait plus froid : prenez une veste.",
+      "gloss": {
+       "en": "When the mistral blows it feels colder: take a jacket.",
+       "de": "Wenn der Mistral weht, ist es kälter: Nimm eine Jacke mit.",
+       "zh": "刮密史脱拉风的时候会更冷：带件外套吧。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "fr.place.aix-cours-mirabeau",
+   "city": {
+    "text": "Aix-en-Provence",
+    "gloss": {
+     "en": "Aix-en-Provence",
+     "de": "Aix-en-Provence",
+     "zh": "艾克斯普罗旺斯"
+    }
+   },
+   "name": {
+    "text": "le cours Mirabeau",
+    "gloss": {
+     "en": "the Cours Mirabeau avenue",
+     "de": "die Allee Cours Mirabeau",
+     "zh": "米拉波林荫大道"
+    }
+   },
+   "station": {
+    "text": "Aix-en-Provence TGV",
+    "gloss": {
+     "en": "Aix-en-Provence TGV",
+     "de": "Aix-en-Provence TGV",
+     "zh": "艾克斯普罗旺斯TGV站"
+    }
+   },
+   "themeIds": [
+    "fr.theme.aix-cours-mirabeau",
+    "fr.theme.cafe-du-coin"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "gggggggg",
+     "rrrrrrrr"
+    ],
+    "far": {
+     "kind": "hills",
+     "profile": [
+      0.3,
+      0.35,
+      0.45,
+      0.6,
+      0.85,
+      0.95,
+      0.8,
+      0.55,
+      0.4,
+      0.3
+     ]
+    },
+    "parts": [
+     {
+      "kind": "house",
+      "x": 0.3,
+      "y": 1.1,
+      "w": 2.6,
+      "d": 2.5,
+      "h": 46,
+      "roof": "gable",
+      "rh": 12,
+      "rows": 3,
+      "cols": 3,
+      "door": true
+     },
+     {
+      "kind": "shop",
+      "x": 3.2,
+      "y": 1.5,
+      "w": 2.1,
+      "d": 2.1,
+      "h": 40,
+      "roof": "gable",
+      "rh": 10,
+      "rows": 2,
+      "cols": 2,
+      "wall": "wall2",
+      "front": "awning"
+     },
+     {
+      "kind": "house",
+      "x": 5.6,
+      "y": 1.2,
+      "w": 2.1,
+      "d": 2.4,
+      "h": 46,
+      "roof": "gable",
+      "rh": 12,
+      "rows": 3,
+      "cols": 2
+     },
+     {
+      "kind": "tree",
+      "x": 0.4,
+      "y": 4.2,
+      "shape": "tall"
+     },
+     {
+      "kind": "tree",
+      "x": 2.6,
+      "y": 4.2,
+      "shape": "tall"
+     },
+     {
+      "kind": "tree",
+      "x": 5.4,
+      "y": 4.2,
+      "shape": "tall"
+     },
+     {
+      "kind": "tree",
+      "x": 7.4,
+      "y": 4.2,
+      "shape": "tall"
+     },
+     {
+      "kind": "tree",
+      "x": 1.5,
+      "y": 6.4,
+      "tone": "leaf2"
+     },
+     {
+      "kind": "table",
+      "x": 3.4,
+      "y": 3.9
+     },
+     {
+      "kind": "table",
+      "x": 4.4,
+      "y": 4
+     },
+     {
+      "kind": "lantern",
+      "x": 6.4,
+      "y": 5.8
+     },
+     {
+      "kind": "sign",
+      "x": 6.4,
+      "y": 4.1
+     },
+     {
+      "kind": "person",
+      "x": 4.1,
+      "y": 4.9,
+      "role": "guide",
+      "scale": 1.25
+     },
+     {
+      "kind": "person",
+      "x": 1.6,
+      "y": 4.9,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 6.6,
+      "y": 5.1,
+      "role": "other"
+     }
+    ]
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 45,
+   "realLife": {
+    "tips": [
+     {
+      "text": "La gare Aix-en-Provence TGV est à plus de 10 km du centre ; une navette en car vous y emmène.",
+      "gloss": {
+       "en": "Aix-en-Provence TGV station is more than 10 km from the centre; a shuttle coach takes you there.",
+       "de": "Der Bahnhof Aix-en-Provence TGV liegt über 10 km vom Zentrum entfernt; ein Shuttlebus bringt dich hin.",
+       "zh": "艾克斯普罗旺斯TGV站距离市中心十多公里，有接驳大巴往返。"
+      }
+     },
+     {
+      "text": "La gare d’Aix centre est une autre gare : elle ne reçoit que des trains régionaux.",
+      "gloss": {
+       "en": "Aix’s central station is a different station: it only has regional trains.",
+       "de": "Der Bahnhof im Zentrum von Aix ist ein anderer Bahnhof: Dort halten nur Regionalzüge.",
+       "zh": "艾克斯市中心的火车站是另一个车站，只停地区列车。"
+      }
+     },
+     {
+      "text": "Les calissons se vendent dans les confiseries du centre historique.",
+      "gloss": {
+       "en": "Calissons are sold in the confectioners’ shops of the old town.",
+       "de": "Calissons gibt es in den Konditoreien der Altstadt.",
+       "zh": "老城区的糖果店里有卖卡利松。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "fr.place.marseille-vieux-port",
+   "city": {
+    "text": "Marseille",
+    "gloss": {
+     "en": "Marseille",
+     "de": "Marseille",
+     "zh": "马赛"
+    }
+   },
+   "name": {
+    "text": "le Vieux-Port",
+    "gloss": {
+     "en": "the Old Port",
+     "de": "der Alte Hafen",
+     "zh": "老港"
+    }
+   },
+   "station": {
+    "text": "Marseille-Saint-Charles",
+    "gloss": {
+     "en": "Marseille-Saint-Charles",
+     "de": "Marseille-Saint-Charles",
+     "zh": "马赛圣夏尔站"
+    }
+   },
+   "themeIds": [
+    "fr.theme.marseille-vieux-port",
+    "fr.theme.marche"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "rrrrrrrr",
+     "pppppppp",
+     "pppppppp",
+     "wwwwwwww",
+     "wwwwwwww"
+    ],
+    "far": {
+     "kind": "coast",
+     "profile": [
+      0.4,
+      0.55,
+      0.75,
+      0.9,
+      0.7,
+      0.5,
+      0.45,
+      0.35,
+      0.3,
+      0.25
+     ]
+    },
+    "parts": [
+     {
+      "kind": "house",
+      "x": 0.3,
+      "y": 0.4,
+      "w": 2.5,
+      "d": 2.4,
+      "h": 50,
+      "roof": "flat",
+      "top": 16,
+      "rows": 3,
+      "cols": 3
+     },
+     {
+      "kind": "shop",
+      "x": 3.1,
+      "y": 0.8,
+      "w": 2.2,
+      "d": 2,
+      "h": 42,
+      "roof": "flat",
+      "rows": 2,
+      "cols": 3,
+      "wall": "wall2",
+      "front": "awning"
+     },
+     {
+      "kind": "house",
+      "x": 5.6,
+      "y": 0.5,
+      "w": 2.1,
+      "d": 2.3,
+      "h": 54,
+      "roof": "gable",
+      "rh": 12,
+      "rows": 4,
+      "cols": 2
+     },
+     {
+      "kind": "stall",
+      "x": 0.6,
+      "y": 4.6,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 1.8,
+      "y": 4.7,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 6.6,
+      "y": 4.7,
+      "goods": true
+     },
+     {
+      "kind": "lantern",
+      "x": 3.1,
+      "y": 4.1
+     },
+     {
+      "kind": "lantern",
+      "x": 5.8,
+      "y": 4.1
+     },
+     {
+      "kind": "tree",
+      "x": 7.4,
+      "y": 3.1,
+      "tone": "leaf2"
+     },
+     {
+      "kind": "sign",
+      "x": 5.2,
+      "y": 4.2
+     },
+     {
+      "kind": "bridge",
+      "x": 2.6,
+      "y": 6.1,
+      "len": 1.8,
+      "axis": "y"
+     },
+     {
+      "kind": "bridge",
+      "x": 5.4,
+      "y": 6.1,
+      "len": 1.6,
+      "axis": "y"
+     },
+     {
+      "kind": "person",
+      "x": 4.1,
+      "y": 4.6,
+      "role": "guide",
+      "scale": 1.25
+     },
+     {
+      "kind": "person",
+      "x": 1.2,
+      "y": 5.3,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 6.1,
+      "y": 5.4,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 2.4,
+      "y": 3.4,
+      "role": "other"
+     }
+    ]
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 54,
+   "realLife": {
+    "tips": [
+     {
+      "text": "À la sortie de la gare Saint-Charles, un grand escalier descend vers le centre-ville.",
+      "gloss": {
+       "en": "Outside Saint-Charles station, a grand staircase leads down to the town centre.",
+       "de": "Vor dem Bahnhof Saint-Charles führt eine große Treppe hinunter ins Stadtzentrum.",
+       "zh": "圣夏尔站出口有一道宏伟的大台阶通往市中心。"
+      }
+     },
+     {
+      "text": "Deux lignes de métro desservent la gare Saint-Charles.",
+      "gloss": {
+       "en": "Two metro lines serve Saint-Charles station.",
+       "de": "Zwei Metrolinien halten am Bahnhof Saint-Charles.",
+       "zh": "有两条地铁线经过圣夏尔站。"
+      }
+     },
+     {
+      "text": "Le matin, des pêcheurs vendent leur poisson sur le quai du Vieux-Port.",
+      "gloss": {
+       "en": "In the morning, fishermen sell their fish on the quay of the Old Port.",
+       "de": "Morgens verkaufen Fischer ihren Fang am Kai des Alten Hafens.",
+       "zh": "早上，渔民们在老港的码头上卖鱼。"
+      }
+     },
+     {
+      "text": "Un petit bateau traverse le Vieux-Port d’un quai à l’autre.",
+      "gloss": {
+       "en": "A small boat crosses the Old Port from one quay to the other.",
+       "de": "Ein kleines Boot fährt quer über den Alten Hafen von einem Kai zum anderen.",
+       "zh": "有一艘小渡船在老港两岸的码头之间往返。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "fr.place.toulon-cours-lafayette",
+   "city": {
+    "text": "Toulon",
+    "gloss": {
+     "en": "Toulon",
+     "de": "Toulon",
+     "zh": "土伦"
+    }
+   },
+   "name": {
+    "text": "le cours Lafayette",
+    "gloss": {
+     "en": "the Cours Lafayette market street",
+     "de": "die Marktstraße Cours Lafayette",
+     "zh": "拉法耶特街"
+    }
+   },
+   "station": {
+    "text": "Toulon",
+    "gloss": {
+     "en": "Toulon",
+     "de": "Toulon",
+     "zh": "土伦站"
+    }
+   },
+   "themeIds": [
+    "fr.theme.toulon-cours-lafayette",
+    "fr.theme.marche"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "gggggggg",
+     "wwwwwwww",
+     "wwwwwwww"
+    ],
+    "far": {
+     "kind": "hills",
+     "profile": [
+      0.5,
+      0.7,
+      0.85,
+      0.9,
+      0.8,
+      0.65,
+      0.5,
+      0.4,
+      0.3,
+      0.2
+     ]
+    },
+    "parts": [
+     {
+      "kind": "shop",
+      "x": 0.3,
+      "y": 0.6,
+      "w": 2.4,
+      "d": 2.2,
+      "h": 44,
+      "roof": "gable",
+      "rh": 10,
+      "rows": 3,
+      "cols": 3,
+      "front": "awning"
+     },
+     {
+      "kind": "shop",
+      "x": 3,
+      "y": 0.9,
+      "w": 2.1,
+      "d": 2,
+      "h": 38,
+      "roof": "gable",
+      "rh": 10,
+      "rows": 2,
+      "cols": 2,
+      "wall": "wall2",
+      "front": "boards"
+     },
+     {
+      "kind": "house",
+      "x": 5.5,
+      "y": 0.6,
+      "w": 2.2,
+      "d": 2.3,
+      "h": 50,
+      "roof": "gable",
+      "rh": 12,
+      "rows": 4,
+      "cols": 2,
+      "door": true
+     },
+     {
+      "kind": "stall",
+      "x": 0.5,
+      "y": 3.4,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 1.7,
+      "y": 3.5,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 5.9,
+      "y": 3.4,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 7,
+      "y": 3.5,
+      "goods": true
+     },
+     {
+      "kind": "tree",
+      "x": 2.9,
+      "y": 3.2,
+      "tone": "leaf2"
+     },
+     {
+      "kind": "tree",
+      "x": 5,
+      "y": 3.2,
+      "shape": "tall"
+     },
+     {
+      "kind": "lantern",
+      "x": 0.6,
+      "y": 5.4
+     },
+     {
+      "kind": "lantern",
+      "x": 7.3,
+      "y": 5.4
+     },
+     {
+      "kind": "sign",
+      "x": 3.3,
+      "y": 5.3
+     },
+     {
+      "kind": "bridge",
+      "x": 5.8,
+      "y": 6.1,
+      "len": 1.8,
+      "axis": "y"
+     },
+     {
+      "kind": "person",
+      "x": 4.1,
+      "y": 4.4,
+      "role": "guide",
+      "scale": 1.25
+     },
+     {
+      "kind": "person",
+      "x": 1.2,
+      "y": 4.3,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 6.4,
+      "y": 4.4,
+      "role": "other"
+     }
+    ]
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 63,
+   "realLife": {
+    "tips": [
+     {
+      "text": "La gare de Toulon est près du centre-ville, à pied du marché et du port.",
+      "gloss": {
+       "en": "Toulon station is close to the town centre, within walking distance of the market and the port.",
+       "de": "Der Bahnhof Toulon liegt nahe am Zentrum, zu Fuß erreichst du Markt und Hafen.",
+       "zh": "土伦火车站靠近市中心，步行就能到市场和港口。"
+      }
+     },
+     {
+      "text": "Le marché du cours Lafayette se tient le matin, sauf le lundi.",
+      "gloss": {
+       "en": "The Cours Lafayette market is held in the morning, except on Mondays.",
+       "de": "Der Markt am Cours Lafayette findet vormittags statt, außer montags.",
+       "zh": "拉法耶特街市场在上午开市，周一除外。"
+      }
+     },
+     {
+      "text": "Par grand vent, le téléphérique du mont Faron peut s’arrêter.",
+      "gloss": {
+       "en": "In strong wind, the Mont Faron cable car may stop running.",
+       "de": "Bei starkem Wind kann die Seilbahn auf den Mont Faron stillstehen.",
+       "zh": "风大的时候，法龙山缆车可能会停运。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "fr.place.cannes-croisette",
+   "city": {
+    "text": "Cannes",
+    "gloss": {
+     "en": "Cannes",
+     "de": "Cannes",
+     "zh": "戛纳"
+    }
+   },
+   "name": {
+    "text": "la Croisette",
+    "gloss": {
+     "en": "the Croisette seafront",
+     "de": "die Strandpromenade Croisette",
+     "zh": "十字大道"
+    }
+   },
+   "station": {
+    "text": "Cannes",
+    "gloss": {
+     "en": "Cannes",
+     "de": "Cannes",
+     "zh": "戛纳站"
+    }
+   },
+   "themeIds": [
+    "fr.theme.cannes-croisette"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "rrrrrrrr",
+     "pppppppp",
+     "gggggggg",
+     "wwwwwwww",
+     "wwwwwwww"
+    ],
+    "far": {
+     "kind": "coast",
+     "profile": [
+      0.3,
+      0.35,
+      0.45,
+      0.4,
+      0.3,
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.45
+     ]
+    },
+    "parts": [
+     {
+      "kind": "house",
+      "x": 0.3,
+      "y": 0.5,
+      "w": 3,
+      "d": 2.4,
+      "h": 58,
+      "roof": "flat",
+      "top": 18,
+      "rows": 4,
+      "cols": 4,
+      "wall": "wall"
+     },
+     {
+      "kind": "house",
+      "x": 3.6,
+      "y": 0.8,
+      "w": 2,
+      "d": 2.1,
+      "h": 46,
+      "roof": "mansard",
+      "rows": 3,
+      "cols": 2,
+      "wall": "wall2"
+     },
+     {
+      "kind": "house",
+      "x": 5.9,
+      "y": 0.6,
+      "w": 1.8,
+      "d": 2.3,
+      "h": 52,
+      "roof": "flat",
+      "top": 14,
+      "rows": 4,
+      "cols": 2
+     },
+     {
+      "kind": "tree",
+      "x": 0.5,
+      "y": 4.1,
+      "shape": "tall"
+     },
+     {
+      "kind": "tree",
+      "x": 2.5,
+      "y": 4.1,
+      "shape": "tall"
+     },
+     {
+      "kind": "tree",
+      "x": 5.5,
+      "y": 4.1,
+      "shape": "tall"
+     },
+     {
+      "kind": "tree",
+      "x": 7.4,
+      "y": 4.1,
+      "shape": "tall"
+     },
+     {
+      "kind": "lantern",
+      "x": 1.5,
+      "y": 4.2
+     },
+     {
+      "kind": "lantern",
+      "x": 6.5,
+      "y": 4.2
+     },
+     {
+      "kind": "table",
+      "x": 1,
+      "y": 5.3
+     },
+     {
+      "kind": "sign",
+      "x": 3.3,
+      "y": 4.2
+     },
+     {
+      "kind": "bridge",
+      "x": 6.2,
+      "y": 6.1,
+      "len": 1.8,
+      "axis": "y"
+     },
+     {
+      "kind": "person",
+      "x": 4.1,
+      "y": 4.6,
+      "role": "guide",
+      "scale": 1.25
+     },
+     {
+      "kind": "person",
+      "x": 2,
+      "y": 4.6,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 6.1,
+      "y": 4.7,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 4.9,
+      "y": 5.4,
+      "role": "other"
+     }
+    ]
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 72,
+   "realLife": {
+    "tips": [
+     {
+      "text": "La gare de Cannes est au centre, à quelques minutes à pied de la Croisette.",
+      "gloss": {
+       "en": "Cannes station is in the centre, a few minutes’ walk from the Croisette.",
+       "de": "Der Bahnhof Cannes liegt im Zentrum, wenige Gehminuten von der Croisette.",
+       "zh": "戛纳火车站位于市中心，步行几分钟就到十字大道。"
+      }
+     },
+     {
+      "text": "Des bateaux partent du port de Cannes pour les îles de Lérins.",
+      "gloss": {
+       "en": "Boats leave Cannes harbour for the Lérins Islands.",
+       "de": "Vom Hafen in Cannes fahren Boote zu den Lérins-Inseln.",
+       "zh": "从戛纳港有船开往莱兰群岛。"
+      }
+     },
+     {
+      "text": "Pendant le festival, en mai, la ville est très pleine : réservez tôt.",
+      "gloss": {
+       "en": "During the festival in May the town is very full: book early.",
+       "de": "Während des Festivals im Mai ist die Stadt sehr voll: Buche früh.",
+       "zh": "五月电影节期间城里人满为患：请尽早预订。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
+   }
+  },
+  {
+   "id": "fr.place.nice-cours-saleya",
+   "city": {
+    "text": "Nice",
+    "gloss": {
+     "en": "Nice",
+     "de": "Nizza",
+     "zh": "尼斯"
+    }
+   },
+   "name": {
+    "text": "le cours Saleya",
+    "gloss": {
+     "en": "the Cours Saleya in Old Nice",
+     "de": "der Cours Saleya in der Altstadt von Nizza",
+     "zh": "老尼斯的萨雷雅大道"
+    }
+   },
+   "station": {
+    "text": "Nice-Ville",
+    "gloss": {
+     "en": "Nice-Ville",
+     "de": "Nice-Ville",
+     "zh": "尼斯城站"
+    }
+   },
+   "themeIds": [
+    "fr.theme.nice-cours-saleya",
+    "fr.theme.marche"
+   ],
+   "scene": {
+    "ground": [
+     "gggggggg",
+     "gggggggg",
+     "gggggggg",
+     "pppppppp",
+     "pppppppp",
+     "pppppppp",
+     "rrrrrrrr",
+     "wwwwwwww"
+    ],
+    "far": {
+     "kind": "coast",
+     "profile": [
+      0.45,
+      0.6,
+      0.7,
+      0.55,
+      0.4,
+      0.35,
+      0.3,
+      0.35,
+      0.45,
+      0.4
+     ]
+    },
+    "parts": [
+     {
+      "kind": "shop",
+      "x": 0.3,
+      "y": 0.7,
+      "w": 2.4,
+      "d": 2.2,
+      "h": 46,
+      "roof": "gable",
+      "rh": 10,
+      "rows": 3,
+      "cols": 3,
+      "front": "awning"
+     },
+     {
+      "kind": "shop",
+      "x": 3,
+      "y": 1,
+      "w": 2.1,
+      "d": 1.9,
+      "h": 40,
+      "roof": "gable",
+      "rh": 10,
+      "rows": 3,
+      "cols": 2,
+      "wall": "wall2",
+      "front": "awning"
+     },
+     {
+      "kind": "house",
+      "x": 5.4,
+      "y": 0.6,
+      "w": 2.3,
+      "d": 2.3,
+      "h": 52,
+      "roof": "gable",
+      "rh": 12,
+      "rows": 4,
+      "cols": 3,
+      "door": true
+     },
+     {
+      "kind": "stall",
+      "x": 0.6,
+      "y": 3.6,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 1.8,
+      "y": 3.7,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 5.8,
+      "y": 3.6,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 7,
+      "y": 3.7,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 0.9,
+      "y": 5.5,
+      "goods": true
+     },
+     {
+      "kind": "stall",
+      "x": 6.8,
+      "y": 5.5,
+      "goods": true
+     },
+     {
+      "kind": "tree",
+      "x": 3,
+      "y": 3.2,
+      "tone": "leaf2"
+     },
+     {
+      "kind": "tree",
+      "x": 5.1,
+      "y": 3.3,
+      "shape": "tall"
+     },
+     {
+      "kind": "lantern",
+      "x": 2.6,
+      "y": 5.3
+     },
+     {
+      "kind": "lantern",
+      "x": 5.6,
+      "y": 5.3
+     },
+     {
+      "kind": "table",
+      "x": 3.3,
+      "y": 5.6
+     },
+     {
+      "kind": "sign",
+      "x": 4.8,
+      "y": 5.6
+     },
+     {
+      "kind": "person",
+      "x": 4.1,
+      "y": 4.5,
+      "role": "guide",
+      "scale": 1.25
+     },
+     {
+      "kind": "person",
+      "x": 1.3,
+      "y": 4.5,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 6.4,
+      "y": 4.6,
+      "role": "other"
+     },
+     {
+      "kind": "person",
+      "x": 2.1,
+      "y": 5.9,
+      "role": "other"
+     }
+    ]
+   },
+   "review": "unreviewed",
+   "factCheck": "checked",
+   "opensAt": 81,
+   "realLife": {
+    "tips": [
+     {
+      "text": "Le tramway relie la gare Nice-Ville au centre et au Vieux-Nice.",
+      "gloss": {
+       "en": "The tram links Nice-Ville station with the centre and Old Nice.",
+       "de": "Die Straßenbahn verbindet den Bahnhof Nice-Ville mit dem Zentrum und der Altstadt.",
+       "zh": "有轨电车连接尼斯城站、市中心和老尼斯。"
+      }
+     },
+     {
+      "text": "Sur le cours Saleya, le marché aux fleurs se tient le matin, sauf le lundi.",
+      "gloss": {
+       "en": "On the Cours Saleya, the flower market is held in the morning, except on Mondays.",
+       "de": "Auf dem Cours Saleya findet der Blumenmarkt vormittags statt, außer montags.",
+       "zh": "萨雷雅大道的花市在上午开市，周一除外。"
+      }
+     },
+     {
+      "text": "Les plages de Nice sont surtout faites de galets : prévoyez des chaussures adaptées.",
+      "gloss": {
+       "en": "Nice’s beaches are mostly pebbles: bring suitable shoes.",
+       "de": "Die Strände von Nizza bestehen meist aus Kieseln: Nimm passende Schuhe mit.",
+       "zh": "尼斯的海滩大多是鹅卵石：最好穿合适的鞋。"
+      }
+     }
+    ],
+    "checked": "2026-12-09"
    }
   }
  ]

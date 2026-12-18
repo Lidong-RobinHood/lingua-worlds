@@ -1,5 +1,6 @@
 // M3 reader helpers shared by the reader, listening, dictation and shadowing screens (UI_SPEC §3.5, §3.6).
 // Generic: texts, segmentation, typography and aids all come from the active pack (golden rule 1).
+import { helpLangs } from '@lw/core';
 import { useEffect, useState } from 'react';
 import type { Coverage, ReaderText } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -60,7 +61,7 @@ export function useGlossLang(gloss: Record<string, string> | undefined): string 
   const { profile } = useProfile();
   const { lang } = useI18n();
   if (!gloss) return undefined;
-  return [...(profile?.supportLangs ?? []), lang].find((l) => gloss[l]) ?? Object.keys(gloss)[0];
+  return [...helpLangs(profile), lang].find((l) => gloss[l]) ?? Object.keys(gloss)[0];
 }
 
 export function CoverageBadge({ c }: { c: Coverage | undefined }) {

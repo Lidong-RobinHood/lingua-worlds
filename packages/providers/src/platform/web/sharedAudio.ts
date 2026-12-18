@@ -5,6 +5,10 @@ export function sharedAudio(): HTMLAudioElement {
   el ??= new Audio();
   return el;
 }
+/** The shared element if one was created (never creates it): the reward chime checks whether a voice is playing. */
+export function peekSharedAudio(): HTMLAudioElement | undefined {
+  return el;
+}
 
 /** A mono 16-bit PCM WAV of `ms` silence (8 kHz keeps a 9 s gap at 144 KB). Pure: testable without a DOM. */
 export function silenceWav(ms: number, rate = 8000): Uint8Array {

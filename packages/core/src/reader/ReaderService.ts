@@ -129,7 +129,7 @@ export class ReaderService {
     const out: Record<string, Coverage> = {};
     for (const t of texts) {
       out[t.id] = this.cache.get(`${profileId}\u0000${lang}\u0000${selfRated ?? ''}\u0000${t.id}`, channel, day, () => {
-        const counts = textLemmaCounts(t.text, readerSegmentsOf(pack, t, tokens), lx, { fold, ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}) });
+        const counts = textLemmaCounts(t.text, readerSegmentsOf(pack, t, tokens), lx, { fold, ...(pack.text.lemmaCandidates ? { lemmaCandidates: pack.text.lemmaCandidates } : {}), ...(pack.text.alwaysKnown ? { alwaysKnown: pack.text.alwaysKnown } : {}) });
         const span = levelSpan(t.level, pack.manifest.levels ?? []);
         const gradedBelowLearner = learnerIdx !== undefined && span !== undefined && span[1] < learnerIdx;
         return coverage({ lemmaCounts: counts, ...(gradedBelowLearner ? { gradedBelowLearner } : {}) }, channel, deps);
@@ -168,10 +168,10 @@ export class ReaderService {
     return (seg) => segmentKnown(seg, kd);
   }
 
-  /** ADR-0052: the learner's reading-aid mode for this pack (stored per language), or the pack default. */
-  async aidMode(profileId: string, pack: LanguagePack): Promise<string | undefined> {
+  /** ADR-0052: the learner's reading-aid mode for this pack (stored per language), or the pack default (ADR-0073: by `level`). */
+  async aidMode(profileId: string, pack: LanguagePack, level?: number): Promise<string | undefined> {
     const row = (await this.repos.core.listProfileLangs(profileId)).find((l) => l.lang === pack.manifest.lang);
-    return (await import('./WordDetail')).resolveAidMode(pack.readingAids, row?.furigana);
+    return (await import('./WordDetail')).resolveAidMode(pack.readingAids, row?.furigana, level);
   }
 
   /** Remembers the reader toolbar's reading-aid mode for this language (DATA_MODEL `profileLangs.furigana`). */

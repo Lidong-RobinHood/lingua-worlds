@@ -6,6 +6,7 @@
 // (transfer, world, budgets, code capabilities) are listed as "not automated here" and do not pass or fail.
 // Prints a pass/fail list; exits 1 on any failure.
 import { existsSync, readFileSync } from 'node:fs';
+import { gapShapeCheck } from './check-packs-gaps.mjs';
 import { resolve } from 'node:path';
 
 const [id, ...rest] = process.argv.slice(2);
@@ -21,7 +22,7 @@ if (tier === 'pilot') {
   const { pilotChecks } = await import('./check-packs-pilot.mjs');
   process.exit(pilotChecks(id, dir, read));
 }
-// ROADMAP M1: ≈ sizes per pack (units; floor scenes / natural lines + passages / culture). ±10 % tolerance.
+// ROADMAP M1: sizes per pack (units; floor scenes / natural lines + passages / culture). ±10 % tolerance.
 const TARGET = {
   ja: { units: 100, scenes: 20, lines: 20, passages: 10, culture: 30 },
   fr: { units: 80, scenes: 20, lines: 20, passages: 10, culture: 30 },
@@ -33,6 +34,9 @@ if (!TARGET) {
   process.exit(2);
 }
 const near = (n, t) => n >= Math.floor(t * 0.9) && n <= Math.ceil(t * 1.1);
+// level fill (owner, 9 Dec 2026): every level gets exercises and every trip stop its scenes and culture lines, so the
+// M1 sizes are now floors for units, scene openers and culture lines
+const atLeast = (n, t) => n >= Math.floor(t * 0.9);
 const results = [];
 const check = (name, ok, detail = '') => results.push({ name, ok, detail });
 
@@ -40,7 +44,7 @@ const units = read('seed/units.json');
 const contexts = read('seed/contexts.json');
 const byUnit = new Map();
 for (const c of contexts) for (const u of c.unitIds.slice(0, 1)) byUnit.set(u, [...(byUnit.get(u) ?? []), c]);
-check('seed slice size', near(units.length, TARGET.units), `${units.length} units (≈ ${TARGET.units})`);
+check('seed slice size', atLeast(units.length, TARGET.units), `${units.length} units (≥ ${TARGET.units})`);
 const tracked = units.filter((u) => u.json?.tier === 'tracked');
 const short = tracked.filter((u) => (byUnit.get(u.id) ?? []).length < 6);
 check('6 contexts per tracked unit', short.length === 0, short.length ? `${short.length} short, e.g. ${short[0].id}` : `${tracked.length} units`);
@@ -53,11 +57,12 @@ const noAudio = contexts.filter((c) => !c.audio?.clipHash);
 if (!TARGET.fixture) check('audio for every context', noAudio.length === 0, noAudio.length ? `${noAudio.length} of ${contexts.length} without audio` : '');
 const labelled = contexts.every((c) => c.review === 'unreviewed' || c.review === 'approved');
 check('review label on every context', labelled);
+check(...gapShapeCheck(contexts));
 
 const scenes = read('floor/scenes.json');
 const natural = read('floor/natural.json');
 const culture = read('floor/culture.json');
-check('floor: scene openers', near(scenes.length, TARGET.scenes), `${scenes.length} (≈ ${TARGET.scenes})`);
+check('floor: scene openers', atLeast(scenes.length, TARGET.scenes), `${scenes.length} (≥ ${TARGET.scenes})`);
 if (TARGET.natural) check('floor: natural-speed items', near(natural.length, TARGET.natural), `${natural.length} (≈ ${TARGET.natural})`);
 else {
   const lines = natural.filter((n) => n.kind === 'line').length;
@@ -66,7 +71,7 @@ else {
   check('floor: natural-speed passages', near(passages, TARGET.passages), `${passages} (≈ ${TARGET.passages})`);
 }
 check('floor: coverageAt label on every natural item', natural.every((n) => typeof n.coverageAt === 'number'));
-check('floor: culture lines', near(culture.length, TARGET.culture), `${culture.length} (≈ ${TARGET.culture})`);
+check('floor: culture lines', atLeast(culture.length, TARGET.culture), `${culture.length} (≥ ${TARGET.culture})`);
 const checked = resolve(dir, 'floor/CHECKED.md');
 const checkedText = existsSync(checked) ? readFileSync(checked, 'utf8') : '';
 check('owner check recorded (content/floor/CHECKED.md)', /checked/i.test(checkedText));
@@ -94,9 +99,17 @@ pdChecks(dir, check);
 // ADR-0053 (Proposed): memory hooks, session themes and media corner, when the pack ships them
 const { hooksChecks } = await import('./check-packs-hooks.mjs');
 hooksChecks(dir, check);
+const { cuesChecks } = await import('./check-packs-hooks.mjs');
+cuesChecks(dir, check);
 // ADR-0056: Journey shell data (rail, guide, places), when the pack ships it
 const { journeyChecks } = await import('./check-packs-journey.mjs');
 journeyChecks(dir, id, check);
+// ADR-0058 (Proposed): Library corner (articles and media cards), when the pack ships it
+const { cornerChecks } = await import('./check-packs-corner.mjs');
+cornerChecks(dir, id, check);
+// ADR-0061: grammar quiz, when the pack ships it
+const { quizChecks } = await import('./check-packs-quiz.mjs');
+quizChecks(dir, id, check);
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`);
 const failed = results.filter((r) => !r.ok).length;
