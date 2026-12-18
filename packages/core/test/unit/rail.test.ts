@@ -1,7 +1,7 @@
 // ADR-0083 "path that moves on": the next stop and the token's place on the rail come from the stamps and the story
 // only. Every finished visit moves the token on; replaying the same stamps gives the same rail (nothing invented).
 import { describe, expect, it } from 'vitest';
-import { RAIL_ORIGIN, makeStamp, nextStopOf, railHop, railSpan, railView } from '../../src';
+import { RAIL_GATE_CAP, RAIL_ORIGIN, gateCount, makeStamp, nextStopOf, railGate, railHop, railSpan, railView } from '../../src';
 import type { PackJourneyPlot, PlotChapter, StampRow } from '../../src';
 
 const t = (text: string) => ({ text, gloss: { xx: text } });
@@ -114,5 +114,75 @@ describe('rail window and hop (ADR-0083)', () => {
     const before = railView(journey, plot, [stamp('a', 1), stamp('a', 2)], DAY, 10);
     expect(railHop(before, { ...before, at: before.at - 0.5 })).toEqual({ from: before.at, at: before.at });
     expect(railHop(before, { ...before, at: before.at + 1 })).toEqual({ from: before.at, at: before.at + 1 });
+  });
+});
+
+// ADR-0091 (owner 18 Dec 2026, "progress bar to the next city"): between the last closed stop and a stop that opens at
+// a level, the token stands at the share of the words learned on the way (the level band up to the stop), never at the
+// stop until it opens; once it opens after the learner kept visiting meanwhile, the train has arrived there.
+describe('rail toward a stop that opens at a level (ADR-0091)', () => {
+  const places = [{ id: 'a' }, { id: 'b', opensAt: 20 }, { id: 'c', opensAt: 40 }];
+  const j = { places, upcoming: { stops: [{ id: 'u' }] } };
+  const p: PackJourneyPlot = { version: 1, review: 'unreviewed', title: t('j'), chapters: [written('a', 'a', 2), written('b', 'b', 2), written('c', 'c', 1), coming('u', 'u')] };
+  const closedA = () => [stamp('a', 1), stamp('a', 2)];
+
+  it('names the gate and its level band: from the stop before it to the level it opens at', () => {
+    expect(railGate(j, p, closedA(), DAY, 10)).toEqual({ placeId: 'b', from: 0, to: 20 });
+    // still on chapter a: the next stop a opens at 0, no gate
+    expect(railGate(j, p, [stamp('a', 1)], DAY, 10)).toBeUndefined();
+    // no level (no gate at all) and no story: no gate
+    expect(railGate(j, p, closedA(), DAY)).toBeUndefined();
+    expect(railGate(j, undefined, closedA(), DAY, 10)).toBeUndefined();
+  });
+
+  it('the token stands at the share learned, the ticket gets the honest count; capped short of the stop', () => {
+    const st = [...closedA(), stamp('a', 3)];
+    const r0 = railView(j, p, st, DAY, 10, { placeId: 'b', learned: 0, total: 30 });
+    expect(r0.at).toBe(1);
+    expect(r0.toward).toEqual({ placeId: 'b', learned: 0, total: 30, fraction: 0 });
+    const r = railView(j, p, st, DAY, 10, { placeId: 'b', learned: 12, total: 30 });
+    expect(r.at).toBeCloseTo(1.4);
+    expect(r.toward).toMatchObject({ placeId: 'b', learned: 12, total: 30 });
+    expect(r.nextPlaceId).toBe('a');
+    const full = railView(j, p, st, DAY, 10, { placeId: 'b', learned: 30, total: 30 });
+    expect(full.at).toBeLessThan(2);
+    expect(full.at).toBeCloseTo(1 + RAIL_GATE_CAP);
+    // a count for another stop is never applied
+    expect(railView(j, p, st, DAY, 10, { placeId: 'c', learned: 12, total: 30 }).at).toBe(1);
+  });
+
+  it('reaches the stop exactly when it opens (after visits made meanwhile), and stays there for its chapter', () => {
+    const st = [...closedA(), stamp('a', 3)];
+    const toward = { placeId: 'b', learned: 12, total: 30 };
+    expect(railView(j, p, st, DAY, 19, toward).at).toBeLessThan(2);
+    const open = railView(j, p, st, DAY, 20, toward);
+    expect(open.at).toBe(2);
+    expect(open.nextPlaceId).toBe('b');
+    expect(open.toward).toBeUndefined();
+    expect(railView(j, p, [...st, stamp('b', 4)], DAY, 20, toward).at).toBe(2);
+    // the chapter at b closes: b is the furthest stop reached
+    expect(railView(j, p, [...st, stamp('b', 4), stamp('b', 5)], DAY, 20, toward).at).toBe(2);
+  });
+
+  it('a stop open from the start keeps the visit-by-visit approach (no waiting visits)', () => {
+    const toward = { placeId: 'b', learned: 0, total: 30 };
+    expect(railView(j, p, closedA(), DAY, 50, toward).at).toBe(1);
+    expect(railView(j, p, [...closedA(), stamp('b', 3)], DAY, 50, toward).at).toBeCloseTo(1.5);
+    // the share already learned is a floor, so opening never moves the token back
+    expect(railView(j, p, closedA(), DAY, 50, { ...toward, learned: 15 }).at).toBeCloseTo(1.5);
+  });
+
+  it('counts every unit of the band and names it by what the band holds; learned = any evidence', () => {
+    const units = [
+      { id: 'w1', kind: 'lexeme', difficulty: 2 },
+      { id: 'w2', kind: 'lexeme', difficulty: 12 },
+      { id: 'w3', kind: 'lexeme', difficulty: 20 },
+      { id: 'g1', kind: 'grammar', difficulty: 5 },
+      { id: 'g2', kind: 'grammar', difficulty: 25 },
+    ];
+    const learned = new Set(['w1', 'g1', 'g2']);
+    expect(gateCount(units, (id) => learned.has(id), { from: 0, to: 20 })).toEqual({ learned: 2, total: 3, unit: 'mixed' });
+    expect(gateCount(units, (id) => learned.has(id), { from: 10, to: 21 })).toEqual({ learned: 0, total: 2, unit: 'words' });
+    expect(gateCount(units, (id) => learned.has(id), { from: 21, to: 40 })).toEqual({ learned: 1, total: 1, unit: 'patterns' });
   });
 });

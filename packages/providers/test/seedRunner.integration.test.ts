@@ -350,4 +350,30 @@ describe('SeedRunner on the ES fixture', { timeout: 30_000 }, () => {
     const prog = await r.progress({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
     expect(prog.summary.learning).toBe(learning.length);
   });
+
+  it('ADR-0091 next city progress: the words of a level band learned so far, and the same count and level without one session', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(12));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const band = { from: 0, to: 13 };
+    const words = units.filter((u) => u.difficulty >= band.from && u.difficulty < band.to).length;
+    expect(await r.gateCount({ profileId: 'p1', lang: LANG, ...band })).toEqual({ learned: 0, total: words, unit: 'mixed' });
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'sg', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const touched = new Set(steps.map((s) => s.task.unitId));
+    const inBand = units.filter((u) => touched.has(u.id) && u.difficulty >= band.from && u.difficulty < band.to).length;
+    expect(inBand).toBeGreaterThan(0);
+    expect(await r.gateCount({ profileId: 'p1', lang: LANG, ...band })).toEqual({ learned: inBand, total: words, unit: 'mixed' });
+    // the stamp moment's "before": the same count without this session's evidence
+    expect(await r.gateCount({ profileId: 'p1', lang: LANG, ...band, beforeSession: 'sg' })).toEqual({ learned: 0, total: words, unit: 'mixed' });
+    const now = await r.levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
+    const before = await r.levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest, beforeSession: 'sg' });
+    const fresh = await new SeedRunner(await DexieRepos.open(freshIdb()), sched, clock, seededRng(13)).levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
+    expect(before.reading.position).toBe(fresh.reading.position);
+    expect(now.reading.position).toBeGreaterThanOrEqual(before.reading.position);
+  });
 });
+

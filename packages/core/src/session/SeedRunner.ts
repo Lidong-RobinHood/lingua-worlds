@@ -59,6 +59,7 @@ import { planAllocation, weekFractionOf, type Allocation } from './Allocator';
 import { buildDeepPlan, deepPlanSeconds, type DeepSessionPlan } from './DeepSessionTemplate';
 import { deepBudgetOf, explainCode, langStateOf } from './DeepSession';
 import { openPlaceIds, opensAtOf } from '../journey/Journey';
+import { gateCount, type GateUnit } from '../journey/Rail';
 import { contentForOpenPlaces } from '../journey/placeContent';
 
 const statsOf = (m: Pick<MasteryRow, 'lastAuditAt' | 'auditPasses' | 'auditFails'>): AuditStats => ({ auditPasses: m.auditPasses, auditFails: m.auditFails, ...(m.lastAuditAt !== undefined ? { lastAuditAt: m.lastAuditAt } : {}) });
@@ -829,8 +830,10 @@ export class SeedRunner {
     }
   }
 
-  async modelFor(repo: LangRepo, profileId: string, lang: string, manifest: PackManifestLite) {
-    const [rows, events, langs] = await Promise.all([repo.listUnits(), repo.listEvents(profileId), this.repos.core.listProfileLangs(profileId)]);
+  async modelFor(repo: LangRepo, profileId: string, lang: string, manifest: PackManifestLite, beforeSession?: string) {
+    const [rows, all, langs] = await Promise.all([repo.listUnits(), repo.listEvents(profileId), this.repos.core.listProfileLangs(profileId)]);
+    // ADR-0091: the estimate as it stood before one session (the stamp moment's drive starts there)
+    const events = beforeSession === undefined ? all : all.filter((e) => e.sessionId !== beforeSession);
     const units = rows.map(seedUnitOf);
     const byId = new Map(units.map((u) => [u.id, u]));
     const unitOf = (id: string) => {
@@ -843,9 +846,9 @@ export class SeedRunner {
   }
 
   /** §6.5 rulers: θ, displayed position (θ − offset) and the tick label per skill. */
-  async levels(args: { profileId: string; lang: string; manifest: PackManifestLite }): Promise<Record<ModelSkill, { theta: number; position: number; label: string }>> {
+  async levels(args: { profileId: string; lang: string; manifest: PackManifestLite; /** ADR-0091: leave this session's evidence out */ beforeSession?: string }): Promise<Record<ModelSkill, { theta: number; position: number; label: string }>> {
     const repo = await this.repos.lang(args.lang);
-    const { model } = await this.modelFor(repo, args.profileId, args.lang, args.manifest);
+    const { model } = await this.modelFor(repo, args.profileId, args.lang, args.manifest, args.beforeSession);
     const out = {} as Record<ModelSkill, { theta: number; position: number; label: string }>;
     for (const s of MODEL_SKILLS) {
       const theta = model.theta(`skill:${s}`);
@@ -890,6 +893,18 @@ export class SeedRunner {
     const pool = await this.poolStatuses(repo, rows, events);
     const st = libraryStatuses({ units: rows.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
     return Object.fromEntries(st);
+  }
+
+  /** ADR-0091 next city progress: the course words of a level band [from, to) and how many are learned (the Library's
+   *  state is not "new": the unit has evidence), optionally as it stood before one session (the stamp moment). */
+  async gateCount(args: { profileId: string; lang: string; from: number; to: number; beforeSession?: string }): Promise<{ learned: number; total: number; unit: GateUnit }> {
+    const repo = await this.repos.lang(args.lang);
+    const [rows, all] = await Promise.all([repo.listUnits(), repo.listEvents(args.profileId)]);
+    const events = args.beforeSession === undefined ? all : all.filter((e) => e.sessionId !== args.beforeSession);
+    const inBand = rows.filter((u) => u.difficulty >= args.from && u.difficulty < args.to);
+    const pool = await this.poolStatuses(repo, inBand, events);
+    const st = libraryStatuses({ units: inBand.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
+    return gateCount(inBand, (id) => (st.get(id) ?? 'new') !== 'new', args);
   }
 
   /** §5 tiers: pack flag `contextPoolShort`, or a user unit (< 3 contexts / no held-out) → "learning" (units with evidence only). */
