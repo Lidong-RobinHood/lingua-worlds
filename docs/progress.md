@@ -749,3 +749,18 @@ minute after any practice, Me has one "Test me out" behind More, the Trip lists 
 "Audio only", the start screen shows city readings such as "京都 Kyoto", and "Just try it" moved to My languages.
 **How to try it.** Start fresh, pick Español → New to it → Board, finish the 2-minute lesson: the stamp lands and the
 train drives; back on the Journal tap **Board** once and you are in the next lesson.
+
+## 2026-12-18 — Second beginner walk-through fixes
+
+**Hello first, easy listening, furigana before you answer (ADR-0088 addendum, ALGORITHMS §6.3b, `ENGINE_PARAMS_VERSION`
+21).** Someone who taps "New to it" now meets greetings first: Spanish starts with hola, then gracias, sí, no, adiós;
+French with "bonjour / merci / au revoir"; Japanese with はじめまして-style "N は N です" (Japanese still has no
+こんにちは / ありがとう item — that needs new content with audio). On the beginner on-ramp every listening question is
+answered by tapping one of three short options, asked in your app language (no typing, no question in the language you
+are learning), and the app picks the listening item with the shortest sentence and options. The first lesson opens
+with a scene of the place you are visiting (Valencia's market: the bakery scene, not the office), and "Copy the line"
+gives you a short line (8 words or fewer, or the first part of the scene). Japanese prompts now show furigana over the
+kanji before you answer (not over the gap), also on "Find it" cards, for beginners by default (the Aa switch in the
+reader still changes it). **How to try it.** New profile → Español → New to it → Board: lesson 1 teaches ¡Hola!, its
+listening question has three options, and the line to copy is short; do the same with 日本語 and look at the kanji in
+the first question.

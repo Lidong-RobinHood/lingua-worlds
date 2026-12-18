@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 20;
+export const ENGINE_PARAMS_VERSION = 21;
 
 export const DAY_START_HOUR = 4;
 
@@ -475,5 +475,8 @@ export const REWARDS = { comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21
  * second level's d0, else `maxDifficulty`) until `units` units were met; units with a practice sentence of ≤ `maxTokens`
  * tokens come first and the sentences shown are cut to that length when the unit has one (`charsPerToken` letters per
  * token for unspaced text without a pack segmenter). `scanUnits` = how many eligible units per plan get their sentence
- * lengths looked up. Word pieces are offered on every recall then, a one-word answer as whole-word pieces. */
-export const ONRAMP = { units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToken: 2, scanUnits: 60 } as const;
+ * lengths looked up. Word pieces are offered on every recall then, a one-word answer as whole-word pieces.
+ * Addendum (owner 18 Dec 2026, ENGINE_PARAMS_VERSION 21): the echo line is cut to its first clause when longer than
+ * `maxTokens` — a part between ; : or commas counts as a clause from `clauseMinTokens` tokens; a listening item fits a
+ * beginner with a sentence of ≤ `maxTokens` tokens and options of ≤ `optionChars` characters (else the closest one). */
+export const ONRAMP = { units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToken: 2, scanUnits: 60, clauseMinTokens: 4, optionChars: 24 } as const;

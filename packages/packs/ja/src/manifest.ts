@@ -22,4 +22,8 @@ export const manifest: PackManifestLite = {
   frontier: { targetSuccess: 0.85, band: [0.8, 0.9], widenTo: [0.7, 0.95], prereqThreshold: 0.7, thetaMax: 108, skillOffsets: { reading: 0, listening: 4, spoken_interaction: 8, spoken_production: 8, written_production: 6 }, skillOffsetOverrides: {} },
   copy: { almost: 'おしい' },
   world: { id: 'ja', mascots: ['kitsu-tan'], defaultMascot: 'kitsu-tan' },
+  // ADR-0088 addendum (owner 18 Dec 2026): a true beginner starts with はじめまして / N は N です, the yes/no question
+  // with か, "no, it is not" (じゃありません), polite verbs (ます, needed first) and すみませんが (the pack has no
+  // こんにちは / ありがとう unit yet)
+  firstUnits: ['ja.gram.GF001', 'ja.gram.GF011', 'ja.gram.GF024', 'ja.gram.GF021', 'ja.gram.GF074'],
 };

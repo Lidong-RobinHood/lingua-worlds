@@ -4,6 +4,9 @@
 .tl:not(.tap-text) > .tap-line .seg { display: inline-block; min-height: 44px; line-height: 44px; vertical-align: baseline; }
 .tl:not(.tap-text) > .tap-line .seg.seg-ruby, .reader-text .seg.seg-ruby { line-height: 2.1; padding-top: var(--s-2); }
 .reader-text:has(.seg-ruby) { line-height: 2.3; }
+/* ADR-0088 addendum (item 7): reading aids over a lesson prompt and the "Find it" words (not tappable lookups) */
+.aid-line ruby rt { font-size: 0.55em; font-weight: var(--fw-regular, 400); user-select: none; }
+.aid-line, .tl:has(> .seg-tap ruby) { line-height: 2.1; }
 .word-sheet > * { margin: 0; }
 .word-sheet > section { margin-top: var(--s-3); }
 .word-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-3); padding-right: 44px; }

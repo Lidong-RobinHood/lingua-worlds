@@ -4,6 +4,7 @@
 // language (pack data `listen.scenes`). The text stays hidden until the answer is checked. A meaning answer is weak
 // evidence on the unit (quiz rule: Hard / Again at weight 0.5, never mastery-eligible); a scene question is practice
 // only (scenes are not units, so it writes nothing).
+import { ONRAMP } from '../config/defaults';
 import { typoMatch, normaliseGloss } from '../engine/answerCheck';
 import type { Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
@@ -30,14 +31,32 @@ export function pickListening(i: {
   tlLang?: string;
   /** ADR-0072 addendum: the opener already asks a scene question, so the lesson item tries "pick the meaning" first */
   prefer?: 'meaning' | 'question';
+  /** ADR-0088 addendum (owner 18 Dec 2026): the beginner on-ramp — short sentences, short options, options only */
+  onRamp?: { tokens: (text: string) => number; maxTokens: number };
   rng: Rng;
 }): ListenTask | undefined {
+  const ramp = i.onRamp;
+  // on the on-ramp an item "fits" with a sentence of ≤ maxTokens and options of ≤ ONRAMP.optionChars characters; fitting
+  // items first, then the shortest options, then the shortest sentence (a random order breaks ties, so the draw stays
+  // seeded). Off the on-ramp: a random pick, as before.
+  const rank = <T>(x: T, text: (x: T) => string, options: (x: T) => readonly string[]) => {
+    const n = ramp!.tokens(text(x));
+    const w = Math.max(0, ...options(x).map((o) => o.length));
+    return { fit: n <= ramp!.maxTokens && w <= ONRAMP.optionChars ? 0 : 1, w, n };
+  };
+  type Ranked<T> = { x: T; k: number; fit: number; w: number; n: number };
+  const order = <T>(a: Ranked<T>, b: Ranked<T>) => a.fit - b.fit || a.w - b.w || a.n - b.n || a.k - b.k;
+  const easiest = <T>(pool: readonly T[], text: (x: T) => string, options: (x: T) => readonly string[]): Ranked<T> | undefined => {
+    const mixed = shuffle(pool, i.rng);
+    if (!ramp) return mixed.length ? { x: mixed[0]!, k: 0, fit: 0, w: 0, n: 0 } : undefined;
+    return mixed.map((x, k) => ({ x, k, ...rank(x, text, options) })).sort(order)[0];
+  };
   const meaning = (): ListenTask | undefined => {
     const pool = i.content.meaning.filter((m) => {
       const c = i.contexts.get(m.contextId);
       return i.metUnits.has(m.unitId) && c?.audio && c.gloss[i.lang] && m.wrong.length >= 2 && m.wrong.every((w) => w[i.lang]);
     });
-    const m = shuffle(pool, i.rng)[0];
+    const m = easiest(pool, (x) => i.contexts.get(x.contextId)!.text, (x) => [i.contexts.get(x.contextId)!.gloss[i.lang]!, ...x.wrong.slice(0, 2).map((w) => w[i.lang]!)])?.x;
     if (!m) return undefined;
     const c = i.contexts.get(m.contextId)!;
     const right = c.gloss[i.lang]!;
@@ -46,8 +65,9 @@ export function pickListening(i: {
   };
   const question = (): ListenTask | undefined => {
     const heard = new Map(i.scenes.filter((s) => s.audio && !i.avoidSceneIds.includes(s.id)).map((s) => [s.id, s]));
-    const pool = i.content.scenes.filter((s) => heard.has(s.sceneId)).flatMap((s) => s.questions.map((q, k) => ({ s, q, k })).filter(({ q }) => fits(q, i.lang)));
-    const pick = shuffle(pool, i.rng)[0];
+    // on the on-ramp only options asked in the app language (never typed, never a target-language question)
+    const pool = i.content.scenes.filter((s) => heard.has(s.sceneId)).flatMap((s) => s.questions.map((q, k) => ({ s, q, k })).filter(({ q }) => fits(q, i.lang) && (!ramp || q.format === 'choice')));
+    const pick = easiest(pool, (x) => heard.get(x.s.sceneId)!.text, (x) => (x.q.format === 'choice' ? x.q.options.map((o) => o[i.lang]!) : []))?.x;
     if (!pick) return undefined;
     const scene = heard.get(pick.s.sceneId)!;
     const base = { kind: 'question' as const, id: `listen.${pick.s.sceneId}.${pick.k}`, sceneId: scene.id, text: scene.text, audio: scene.audio! };
@@ -61,6 +81,15 @@ export function pickListening(i: {
     return { ...base, format: 'tl-choice', q: q.q, qLang: i.tlLang ?? '', options: order.map((k) => q.options[k]!), answer: order.indexOf(q.answer) };
   };
   const coin = i.rng.next();
+  if (ramp) {
+    // the on-ramp takes the easier of the two kinds (the opener's "prefer" only breaks a tie)
+    const [a, b] = i.prefer === 'question' ? [question(), meaning()] : [meaning(), question()];
+    if (!a || !b) return a ?? b;
+    const of = (t: ListenTask) => rank(t, (x) => x.text, (x) => ('options' in x ? x.options : []));
+    const ra = of(a);
+    const rb = of(b);
+    return (ra.fit - rb.fit || ra.w - rb.w || ra.n - rb.n) <= 0 ? a : b;
+  }
   const first = i.prefer ? (i.prefer === 'meaning' ? meaning : question) : coin < 0.5 ? meaning : question;
   return first() ?? (first === meaning ? question() : meaning());
 }

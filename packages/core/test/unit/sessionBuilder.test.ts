@@ -154,3 +154,38 @@ describe('resumed lesson: the opening scene is not replayed (ADR-0048 addendum 2
     expect(sceneOf(p)).toEqual(['s1']);
   });
 });
+
+describe('buildScreenPlan on the beginner on-ramp (ADR-0088 addendum, owner 18 Dec 2026)', () => {
+  const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
+  const long = { id: 's3', text: 'Es por la mañana y el mercado ya está abierto; hay fruta, pan y mucha gente.', gloss: { en: 'x' }, audio: { clipHash: 'a3', durMs: 5000 } };
+  const f = (): FloorContent => {
+    const base = floor();
+    return { ...base, scenes: [long, ...base.scenes.slice().reverse()] };
+  };
+  it('the opener takes the shortest scene when no theme scene leads (any seed)', () => {
+    for (let seed = 0; seed < 10; seed++) {
+      for (const firstOfDay of [true, false]) {
+        const p = buildScreenPlan(input({ floor: f(), firstOfDay, onRamp: { tokens: words, maxTokens: 8 }, rng: seededRng(seed) }));
+        const o = p.items[0]!;
+        expect(o.kind === 'opener' && o.scenes[0]!.id).toBe('s1');
+      }
+    }
+  });
+  it('the theme scene still leads (the visited place), and the echo copies its first clause', () => {
+    const theme = { id: 't', title: { text: 'T', gloss: {} }, sceneId: 's3', cultureId: 'c1', line: {} } as never;
+    const p = buildScreenPlan(input({ floor: f(), firstOfDay: true, theme, onRamp: { tokens: words, maxTokens: 8 } }));
+    const o = p.items[0]!;
+    expect(o.kind === 'opener' && o.scenes[0]!.id).toBe('s3');
+    const echo = p.items.find((x) => x.kind === 'echo');
+    expect(echo && echo.kind === 'echo' && echo.line).toEqual({ id: 's3', text: 'Es por la mañana y el mercado ya está abierto' });
+    expect(p.floor.slots.output).toBe('echo');
+  });
+  it('a short sentence the lesson already showed is copied before a clause of a long scene', () => {
+    const theme = { id: 't', title: { text: 'T', gloss: {} }, sceneId: 's3', cultureId: 'c1', line: {} } as never;
+    const p = buildScreenPlan(input({ floor: f(), firstOfDay: true, theme, reviews: Array.from({ length: 3 }, (_, i) => step(`u${i}`, 'R')), onRamp: { tokens: words, maxTokens: 8 } }));
+    const echo = p.items.find((x) => x.kind === 'echo');
+    expect(echo && echo.kind === 'echo' && echo.line).toEqual({ id: 'u0#1', text: 'Abc def ghi.' });
+    // the echo comes after the item it copies
+    expect(p.items.findIndex((x) => x.kind === 'echo')).toBeGreaterThan(p.items.findIndex((x) => x.kind === 'review' && x.step.task.contextId === 'u0#1'));
+  });
+});

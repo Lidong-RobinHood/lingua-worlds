@@ -35,4 +35,7 @@ export const manifest: PackManifestLite = {
     { id: 'es-419', bcp47: 'es-419', label: { en: 'Latin America', de: 'Lateinamerika', zh: '拉丁美洲' }, ttsFallback: ['es-MX', 'es-US', 'es-CO', 'es-AR'] },
   ],
   defaultVariety: 'es-ES',
+  // ADR-0088 addendum (owner 18 Dec 2026): a true beginner's first words — hello, thank you, yes, no, please, bye…,
+  // then the greetings-and-courtesy grammar unit that ties them together
+  firstUnits: ['es.lexeme.hola', 'es.lexeme.gracias', 'es.lexeme.sí', 'es.lexeme.no', 'es.lexeme.por favor', 'es.lexeme.adiós', 'es.lexeme.buenos días', 'es.lexeme.de nada', 'es.lexeme.perdón', 'es.gram.ES148'],
 };

@@ -86,6 +86,12 @@ describe('lessonTheme (ADR-0088: no scene twice a day)', () => {
     // a preferred theme whose scene was shown today is skipped
     expect(lessonTheme(themes, day, { seenScenes: [other.sceneId], preferIds: [other.id] })).toBe(first);
   });
+  it('with ordered preferences the first fresh preferred theme in that order wins (on-ramp: shortest place scene first)', () => {
+    const first = themeOfDay(themes, day)!;
+    const others = themes.filter((t) => t !== first);
+    expect(lessonTheme(themes, day, { seenScenes: [], preferIds: [others[2]!.id, others[0]!.id], ordered: true })).toBe(others[2]);
+    expect(lessonTheme(themes, day, { seenScenes: [others[2]!.sceneId], preferIds: [others[2]!.id, others[0]!.id], ordered: true })).toBe(others[0]);
+  });
   it('no theme when every theme scene was shown today (the opener then takes another scene)', () => {
     expect(lessonTheme(themes, day, { seenScenes: ['s1', 's2', 's3', 's4'] })).toBeUndefined();
     expect(lessonTheme([], day, { seenScenes: [] })).toBeUndefined();

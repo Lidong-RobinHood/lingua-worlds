@@ -8,6 +8,8 @@ import type { LanguagePack, RecallTask, SessionStep, TaskCue } from '@lw/core';
 import { languageName, useI18n } from '../../state/i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
 import { PiecesAnswer } from './PiecesAnswer';
+import { AidSentence } from './AidSentence';
+import type { PackEntry } from '../../state/services';
 import { CardHead, CheckRow, ToolPill } from './CardBits';
 import './tasks.css';
 
@@ -56,7 +58,7 @@ export function PatternLine({ pack, cue }: { pack: LanguagePack; cue: TaskCue & 
  * switches to the keyboard (and "Choose from pieces" back).
  * `cue` (ADR-0059): with a pattern, "Show the pattern" reveals it and reports a hint (`onHint`).
  */
-export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro, tag, reask }: { /** ADR-0088: a re-ask of a missed item (marked for the walk-throughs) */ reask?: boolean; /** ADR-0082: a small chip in the card head ("Guess first") */ tag?: ReactNode; pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro, tag, reask, aidsFrom }: { /** ADR-0088 addendum (item 7): the pack entry whose reading aids (furigana) go over the prompt, under the learner's mode */ aidsFrom?: PackEntry | undefined; /** ADR-0088: a re-ask of a missed item (marked for the walk-throughs) */ reask?: boolean; /** ADR-0082: a small chip in the card head ("Guess first") */ tag?: ReactNode; pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
   const testIdent = testId ?? (onDontKnow ? 'pretest' : 'recall');
   const { t, lang: uiLang } = useI18n();
   const [value, setValue] = useState('');
@@ -173,7 +175,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
         {tag}
       </CardHead>
       <div className="card prompt-card">
-        <Sentence pack={pack} task={task} />
+        {aidsFrom?.pack.readingAids ? <AidSentence entry={aidsFrom} task={task} plain={<Sentence pack={pack} task={task} />} /> : <Sentence pack={pack} task={task} />}
         {meaningOpen && (
           <p className="muted meaning-line" lang={task.cueLang} data-testid="task-meaning">
             {task.cue}
