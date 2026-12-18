@@ -761,3 +761,16 @@ description, and a "New" card no longer leads with notation like "N1はN2です"
 notation is under More. While the first lesson loads you see the little train and "Getting your train ready…".
 **How to try it.** Start fresh with Español → New to it → Board on a small phone in German and build a "Copy the line"
 card; tap "Can't listen" on the opening scene; in Japanese, meet a new grammar point and a "Find it" card.
+
+**Hello first, easy listening, furigana before you answer (ADR-0088 addendum, ALGORITHMS §6.3b, `ENGINE_PARAMS_VERSION`
+21).** Someone who taps "New to it" now meets greetings first: Spanish starts with hola, then gracias, sí, no, adiós;
+French with "bonjour / merci / au revoir"; Japanese with はじめまして-style "N は N です" (Japanese still has no
+こんにちは / ありがとう item — that needs new content with audio). On the beginner on-ramp every listening question is
+answered by tapping one of three short options, asked in your app language (no typing, no question in the language you
+are learning), and the app picks the listening item with the shortest sentence and options. The first lesson opens
+with a scene of the place you are visiting (Valencia's market: the bakery scene, not the office), and "Copy the line"
+gives you a short line (8 words or fewer, or the first part of the scene). Japanese prompts now show furigana over the
+kanji before you answer (not over the gap), also on "Find it" cards, for beginners by default (the Aa switch in the
+reader still changes it). **How to try it.** New profile → Español → New to it → Board: lesson 1 teaches ¡Hola!, its
+listening question has three options, and the line to copy is short; do the same with 日本語 and look at the kanji in
+the first question.

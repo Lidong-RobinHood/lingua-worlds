@@ -8,6 +8,7 @@ import type { Rng } from '../ports/platform';
 import type { SessionStep } from './SeedSession';
 import type { SessionTheme } from '../memory/MemoryHooks';
 import { TEXT_SEC_PER_TOKEN } from '../config/defaults';
+import { onRampLine } from './OnRamp';
 
 export interface FloorAudio {
   clipHash: string;
@@ -94,6 +95,9 @@ export interface ScreenPlanInput {
   resumed?: { sceneIds: readonly string[] };
   /** ADR-0088: scenes earlier lessons opened with today — the opener avoids them while the pack has another one. */
   seenToday?: readonly string[];
+  /** ADR-0088 addendum (owner 18 Dec 2026): the beginner on-ramp — without a theme scene the opener takes the shortest
+   * scene, and the echo copies at most `maxTokens` tokens of it (its first clause, `onRampLine`). */
+  onRamp?: { tokens: (text: string) => number; maxTokens: number };
   rng: Rng;
 }
 
@@ -136,7 +140,7 @@ export function planSeconds(p: SessionPlan): number {
   return p.items.reduce((s, i) => s + i.seconds, 0);
 }
 
-function opener(all: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: Rng, themeSceneId?: string, seen: readonly string[] = []): PlanItem {
+function opener(all: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: Rng, themeSceneId?: string, seen: readonly string[] = [], tokens?: (text: string) => number): PlanItem {
   const textFirst = soundOff || !all.scenes.some((s) => s.audio);
   // a resumed lesson: other scenes first; the seen ones stay as the fallback so the opener always exists
   const usable = all.scenes.filter((s) => textFirst || s.audio);
@@ -144,7 +148,9 @@ function opener(all: FloorContent, soundOff: boolean, firstOfDay: boolean, rng: 
   const floor = { scenes: fresh.length ? fresh : usable };
   const withAudio = floor.scenes.filter((s) => s.audio);
   // §9.7: the theme scene leads when it fits the opener rules (text-first: any; audio: has a clip; later: short enough)
-  const lead = (pool: readonly FloorScene[]) => (themeSceneId ? pool.find((s) => s.id === themeSceneId) : undefined);
+  const lead0 = (pool: readonly FloorScene[]) => (themeSceneId ? pool.find((s) => s.id === themeSceneId) : undefined);
+  // ADR-0088 addendum: on the on-ramp the shortest scene follows the theme scene (a random order breaks ties)
+  const lead = (pool: readonly FloorScene[]) => lead0(pool) ?? (tokens && pool.length ? shuffle(pool, rng).map((s, k) => ({ s, k, n: tokens(s.text) })).sort((a, b) => a.n - b.n || a.k - b.k)[0]!.s : undefined);
   if (textFirst) {
     const s = lead(floor.scenes) ?? shuffle(floor.scenes, rng)[0]!;
     return { kind: 'opener', id: 'opener', scenes: [s], textFirst, seconds: textSeconds(s.text) };
@@ -208,11 +214,25 @@ function naturalMoment(floor: FloorContent, minutes: number, soundOff: boolean, 
   return { kind: 'natural', id: 'natural', items: got, textFirst: true, seconds: Math.round(tokens * TEXT_SEC_PER_TOKEN), tokens };
 }
 
+/**
+ * ADR-0088 addendum (owner 18 Dec 2026): the beginner's echo line — the opener scene when it is short enough, else the
+ * shortest sentence of ≤ maxTokens tokens the lesson showed before the echo (a TL line just seen), else the scene's
+ * first clause.
+ */
+function onRampEcho(scene: { id: string; text: string }, before: readonly PlanItem[], r: { tokens: (text: string) => number; maxTokens: number }): { id: string; text: string } {
+  if (r.tokens(scene.text) <= r.maxTokens) return { id: scene.id, text: scene.text };
+  // the shortest of them (the earliest on a tie)
+  const seen = before.flatMap((x) => (x.kind === 'new' || x.kind === 'review' ? [{ id: x.step.task.contextId, text: x.step.task.text, n: r.tokens(x.step.task.text) }] : [])).filter((x) => x.n <= r.maxTokens);
+  const best = seen.reduce<(typeof seen)[number] | undefined>((a, x) => (!a || x.n < a.n ? x : a), undefined);
+  if (best) return { id: best.id, text: best.text };
+  return { id: scene.id, text: onRampLine(scene.text, r.tokens, r.maxTokens) };
+}
+
 /** §9.3 recipes for 2 / 5 / 15-minute screen sessions + §9.5 enforcement. Throws FloorViolation (a bug) on a gap. */
 export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
   if (!i.floor.scenes.length) throw new FloorViolation(['voiceFirst', 'scene']);
   if (!i.floor.culture.length) throw new FloorViolation(['culture']);
-  const open = opener(i.floor, i.soundOff, i.firstOfDay && !i.resumed, i.rng, i.theme?.sceneId, [...(i.resumed?.sceneIds ?? []), ...(i.seenToday ?? [])]);
+  const open = opener(i.floor, i.soundOff, i.firstOfDay && !i.resumed, i.rng, i.theme?.sceneId, [...(i.resumed?.sceneIds ?? []), ...(i.seenToday ?? [])], i.onRamp?.tokens);
   const nat = naturalMoment(i.floor, i.minutes, i.soundOff, i.readingPosition, i.rng);
   const firstCulture = i.cultureFirst ? i.floor.culture.find((c) => c.id === i.cultureFirst) : undefined;
   const themeCulture = i.theme ? i.floor.culture.find((c) => c.id === i.theme!.cultureId) : undefined;
@@ -258,9 +278,11 @@ export function buildScreenPlan(i: ScreenPlanInput): SessionPlan {
       else core.push(item);
       output = item;
     } else {
-      const line = open.kind === 'opener' ? open.scenes[0]! : i.floor.scenes[0]!;
-      output = { kind: 'echo', id: 'echo', line: { id: line.id, text: line.text }, seconds: FLOOR_EST_SEC.echo, ...(i.theme && line.id === i.theme.sceneId ? { prompt: i.theme.output } : {}) };
+      const scene = open.kind === 'opener' ? open.scenes[0]! : i.floor.scenes[0]!;
       // the 2-min cap holds: at the cap the echo takes the last item's place
+      const before = core.length >= maxItems ? core.slice(0, -1) : core;
+      const line = i.onRamp ? onRampEcho(scene, before, i.onRamp) : { id: scene.id, text: scene.text };
+      output = { kind: 'echo', id: 'echo', line, seconds: FLOOR_EST_SEC.echo, ...(i.theme && line.id === i.theme.sceneId ? { prompt: i.theme.output } : {}) };
       if (core.length >= maxItems) core[core.length - 1] = output;
       else core.push(output);
     }

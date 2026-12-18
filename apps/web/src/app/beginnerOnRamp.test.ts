@@ -80,6 +80,36 @@ describe('beginner on-ramp on real data (ADR-0088)', { timeout: 60_000 }, () => 
       expect(new Set(openers).size, `openers ${openers.join(', ')}`).toBe(openers.length);
     });
   }
+  // ADR-0088 addendum (owner 18 Dec 2026, second walk-through): greetings first, winnable listening, a place scene first
+  for (const mod of [es, ja, fr] as Mod[]) {
+    const id = mod.pack.manifest.id;
+    it(`${id} "New to it": lesson 1 starts with the pack's first units; listening is options in English with short lines; the first scene is the place's`, async () => {
+      const { lessons, tokens } = await firstLessons(mod);
+      const first = mod.pack.manifest.firstUnits ?? [];
+      const news = lessons.map((p) => p.screen!.items.flatMap((x) => (x.kind === 'new' ? [x.step.task.unitId] : [])));
+      expect(news[0]![0], `lesson 1 ${news[0]!.join(', ')}`).toBe(first[0]);
+      // the lesson lists for the walk-through report
+      console.log(id, JSON.stringify(lessons.map((p, k) => ({ lesson: k + 1, opener: p.screen!.items.flatMap((x) => (x.kind === 'opener' ? x.scenes.map((s) => s.id) : [])), news: news[k], listen: p.screen!.items.flatMap((x) => (x.kind === 'listen' ? [x.listen.kind === 'meaning' ? `meaning: ${x.listen.text} [${x.listen.options.join(' | ')}]` : `${x.listen.format}: ${x.listen.q}`] : x.kind === 'opener' && x.question ? [`opener ${x.question.kind === 'question' ? x.question.q : ''}`] : [])), echo: p.screen!.items.flatMap((x) => (x.kind === 'echo' ? [x.line.text] : [])), texts: p.screen!.items.flatMap((x) => (x.kind === 'new' ? [x.step.task.text] : [])) })), null, 1));
+      const met = news.flat();
+      // the rest follow as their prerequisites are met: at least two of them in the first three lessons
+      expect(met.filter((u) => first.includes(u)).length, met.join(', ')).toBeGreaterThanOrEqual(2);
+      const journey = await mod.pack.journey!.load();
+      const themes = (await mod.pack.themes!.load()).themes;
+      const placeScenes = new Set(journey.places[0]!.themeIds.map((t) => themes.find((x) => x.id === t)?.sceneId));
+      const o = lessons[0]!.screen!.items[0]!;
+      expect(o.kind === 'opener' && placeScenes.has(o.scenes[0]!.id), 'first opener scene belongs to the first place').toBe(true);
+      for (const p of lessons)
+        for (const x of p.screen!.items) {
+          const q = x.kind === 'opener' ? x.question : x.kind === 'listen' ? x.listen : undefined;
+          if (!q) continue;
+          if (q.kind === 'question') {
+            expect(q.format, `${q.id}: options`).toBe('choice');
+            expect(q.qLang).toBe('en');
+          } else expect(q.options.every((o) => o.length <= 60) || tokens(q.text) <= ONRAMP.maxTokens, `${q.id}: "${q.text}"`).toBe(true);
+          if (x.kind === 'echo') expect(tokens(x.line.text)).toBeLessThanOrEqual(20);
+        }
+    });
+  }
   it('an "I know a bit" learner (the first level label) is not on the on-ramp', async () => {
     const { lessons } = await firstLessons(es as Mod, es.pack.manifest.levels[0]!.label);
     expect(lessons[0]!.onRamp).toBeUndefined();

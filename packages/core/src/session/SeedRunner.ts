@@ -391,7 +391,9 @@ export class SeedRunner {
     const tokens = (text: string) => sentenceTokens(text, args.tokenize);
     if (args.manifest && onRamp) {
       const ceiling = onRampCeiling(args.manifest.levels);
-      const scan = onRampPick({ units, introduced: introducedIds, ceiling, n: ONRAMP.scanUnits, shortest: () => undefined, maxTokens: ONRAMP.maxTokens });
+      // ADR-0088 addendum: the pack's first units (greetings, courtesy, yes/no) lead
+      const first = args.manifest.firstUnits ? { first: args.manifest.firstUnits } : {};
+      const scan = onRampPick({ units, introduced: introducedIds, ceiling, n: ONRAMP.scanUnits, shortest: () => undefined, maxTokens: ONRAMP.maxTokens, ...first });
       const shortest = new Map<string, number>();
       for (const u of scan) {
         // a first production answer uses the unit's own register only (§5), so only those sentences count for it
@@ -399,7 +401,7 @@ export class SeedRunner {
         const practice = (await repo.contextsForUnit(u.id)).filter((c) => !isHeldOutFor(c, u.id) && (!own || c.register === own));
         if (practice.length) shortest.set(u.id, Math.min(...practice.map((c) => tokens(c.text))));
       }
-      candidates = onRampPick({ units: scan, introduced: introducedIds, ceiling, n: newBudget, shortest: (id) => shortest.get(id), maxTokens: ONRAMP.maxTokens }).map((u, k) => ({ ...u, order: k }));
+      candidates = onRampPick({ units: scan, introduced: introducedIds, ceiling, n: newBudget, shortest: (id) => shortest.get(id), maxTokens: ONRAMP.maxTokens, ...first }).map((u, k) => ({ ...u, order: k }));
     } else if (args.manifest) {
       // §18 'stretch-week' plateau action: new items aim at 80 % success while it lasts (ADR-0041)
       const stretch = await this.repos.core.getSetting<{ until: number }>(args.profileId, `stretch:${args.lang}`);
@@ -469,8 +471,8 @@ export class SeedRunner {
       allocation = planAllocation({ budgetMin: budget, context, mode: 'screen', explicitLang: args.lang, now, langs: [state], weekFraction: weekFractionOf(this.clock, now) });
     }
     const explain = allocation ? { allocation, explanation: allocation.explanation.map(explainCode) } : {};
-    const ramp = onRamp ? { onRamp: true } : {};
-    if (!args.floor || kept.length === 0) return { steps: kept, estSec: allocation && kept.length ? budget! * 60 : plan.estSec, explicitConfidence, ...explain, ...ramp };
+    const rampOut = onRamp ? { onRamp: true } : {};
+    if (!args.floor || kept.length === 0) return { steps: kept, estSec: allocation && kept.length ? budget! * 60 : plan.estSec, explicitConfidence, ...explain, ...rampOut };
     // §9: screen plan with the immersion floor; reading position = θ_reading − reading offset (§9.1 coverage labels)
     const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
     const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
@@ -478,15 +480,28 @@ export class SeedRunner {
     // ADR-0062 §5 (owner 9 Dec 2026, level + visits): the scenes, culture items and themes of places not open yet
     // (by the same reading position) wait; the floor stays fillable (contentForOpenPlaces falls back per section)
     const gated = !!args.places && args.places.some((p, k) => k > 0 && opensAtOf(p) > 0);
-    const placed = gated ? contentForOpenPlaces({ floor: args.floor, themes: args.themes ?? [], places: args.places!, open: openPlaceIds(args.places!, readingPosition, await repo.listStamps(args.profileId)) }) : undefined;
+    const openIds = gated ? openPlaceIds(args.places!, readingPosition, await repo.listStamps(args.profileId)) : undefined;
+    const placed = openIds ? contentForOpenPlaces({ floor: args.floor, themes: args.themes ?? [], places: args.places!, open: openIds }) : undefined;
     const floor0 = placed?.floor ?? args.floor;
     const pc = args.placeCulture;
     const floor = pc && floor0 ? { ...floor0, culture: [...floor0.culture.filter((c) => c.id !== pc.id), pc] } : floor0;
     // ADR-0088: no scene twice a day — the theme rotates past scenes earlier lessons opened with today (the visited
     // place's themes first), the opener avoids those scenes and asks its question only about a scene new today
     const seenToday = await this.openersToday(args.profileId, args.lang, today);
-    const placeThemes = args.place ? args.places?.find((p) => p.id === args.place)?.themeIds : undefined;
-    const theme = lessonTheme(placed ? placed.themes : args.themes, today, { seenScenes: seenToday, ...(placeThemes ? { preferIds: placeThemes } : {}) });
+    const themes = placed ? placed.themes : args.themes;
+    let placeThemes = args.place ? args.places?.find((p) => p.id === args.place)?.themeIds : undefined;
+    // ADR-0088 addendum (owner 18 Dec 2026): on the on-ramp the first lesson (no place passed) still opens at the trip's
+    // open places, and their shortest scene comes first (the market opens with a market scene)
+    const ramp = onRamp ? { tokens, maxTokens: ONRAMP.maxTokens } : undefined;
+    if (ramp && !placeThemes && args.places) placeThemes = args.places.filter((p) => !openIds || openIds.has(p.id)).flatMap((p) => p.themeIds);
+    if (ramp && placeThemes) {
+      const len = (id: string) => {
+        const sc = floor.scenes.find((x) => x.id === themes?.find((t) => t.id === id)?.sceneId);
+        return sc ? tokens(sc.text) : Infinity;
+      };
+      placeThemes = placeThemes.map((id, k) => ({ id, k, n: len(id) })).sort((a, b) => a.n - b.n || a.k - b.k).map((x) => x.id);
+    }
+    const theme = lessonTheme(themes, today, { seenScenes: seenToday, ...(placeThemes ? { preferIds: placeThemes, ...(ramp ? { ordered: true } : {}) } : {}) });
     if (budget && allocation?.shape === 'deep') {
       // §11: no pack ships deep input texts or output prompts yet, so the input block uses natural-speed clips
       const deep = buildDeepPlan({
@@ -505,7 +520,7 @@ export class SeedRunner {
         rng: this.rng.fork('deep'),
       });
       const inDeep = deep.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
-      return { steps: inDeep, estSec: deepPlanSeconds(deep), explicitConfidence, deep, ...explain, ...ramp, readingPosition };
+      return { steps: inDeep, estSec: deepPlanSeconds(deep), explicitConfidence, deep, ...explain, ...rampOut, readingPosition };
     }
     const screen = buildScreenPlan({
       minutes: args.minutes,
@@ -519,6 +534,7 @@ export class SeedRunner {
       ...(pc ? { cultureFirst: pc.id } : {}),
       ...(args.resumed ? { resumed: args.resumed } : {}),
       ...(seenToday.length ? { seenToday } : {}),
+      ...(ramp ? { onRamp: ramp } : {}),
       rng: this.rng.fork('screen'),
     });
     // ADR-0072 addendum: with sound on, the opener becomes "listen, then answer" when the pack has a question for its scene
@@ -526,7 +542,8 @@ export class SeedRunner {
     if (args.listen && !args.soundOff) {
       const content = args.listen.content;
       const lang = args.listen.lang;
-      const tapsOnly = !!args.listen.tapsOnly;
+      // ADR-0088 addendum: a beginner on the on-ramp always answers by tapping options
+      const tapsOnly = !!args.listen.tapsOnly || onRamp;
       const qrng = this.rng.fork('opener-question');
       screen.items = screen.items.map((x) => {
         if (x.kind !== 'opener' || x.textFirst || x.scenes.length !== 1 || seenToday.includes(x.scenes[0]!.id)) return x;
@@ -543,17 +560,18 @@ export class SeedRunner {
       const lrng = this.rng.fork('listen');
       const cand = args.listen.content.meaning.filter((m) => met.has(m.unitId)).map((m) => m.contextId);
       const contexts = new Map<string, ListenContext>();
-      for (const [, id] of cand.map((id) => [lrng.next(), id] as const).sort((a, b) => a[0] - b[0]).slice(0, 8)) {
+      // on the on-ramp every candidate is looked at (few units are met), so the shortest sentence can be found
+      for (const [, id] of cand.map((id) => [lrng.next(), id] as const).sort((a, b) => a[0] - b[0]).slice(0, ramp ? undefined : 8)) {
         const unitId = args.listen.content.meaning.find((m) => m.contextId === id)!.unitId;
         const c = (await repo.contextsForUnit(unitId)).find((x) => x.id === id);
         if (c) contexts.set(id, { text: c.text, gloss: c.gloss, ...(c.audio ? { audio: { clipHash: c.audio.clipHash, durMs: c.audio.durMs } } : {}) });
       }
       const opener = screen.items.flatMap((x) => (x.kind === 'opener' ? x.scenes.map((sc) => sc.id) : []));
-      const task = pickListening({ content: args.listen.content, contexts, scenes: floor.scenes, metUnits: met, avoidSceneIds: [...opener, ...(args.resumed?.sceneIds ?? [])], lang: args.listen.lang, tlLang: args.listen.tlLang, ...(openerAsks ? { prefer: 'meaning' as const } : {}), rng: lrng });
+      const task = pickListening({ content: args.listen.content, contexts, scenes: floor.scenes, metUnits: met, avoidSceneIds: [...opener, ...(args.resumed?.sceneIds ?? [])], lang: args.listen.lang, tlLang: args.listen.tlLang, ...(openerAsks ? { prefer: 'meaning' as const } : {}), ...(ramp ? { onRamp: ramp } : {}), rng: lrng });
       if (task) screen.items = withListening(screen.items, task, LISTEN.estSec) as PlanItem[];
     }
     const inPlan = screen.items.flatMap((x) => (x.kind === 'review' || x.kind === 'new' ? [x.step] : []));
-    return { steps: inPlan, estSec: screen.items.reduce((a, x) => a + x.seconds, 0), explicitConfidence, screen, ...ramp, readingPosition };
+    return { steps: inPlan, estSec: screen.items.reduce((a, x) => a + x.seconds, 0), explicitConfidence, screen, ...rampOut, readingPosition };
   }
 
   /** ADR-0088: the scenes lessons opened with today (`noteOpeners`), newest last. */

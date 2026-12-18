@@ -37,10 +37,11 @@ export interface OnRampUnit {
 
 /**
  * The on-ramp order: units not met yet, at or below `ceiling`, no slang or vulgar register, every installed
- * prerequisite already met; those with a practice sentence of ≤ maxTokens tokens (`shortest`) first, then by
- * difficulty, curriculum order and id; at most n.
+ * prerequisite already met; the pack's `first` units (greetings, courtesy, yes/no — ADR-0088 addendum) first in their
+ * list order, then those with a practice sentence of ≤ maxTokens tokens (`shortest`), then by difficulty, curriculum
+ * order and id; at most n.
  */
-export function onRampPick<U extends OnRampUnit>(i: { units: readonly U[]; introduced: ReadonlySet<string>; ceiling: number; n: number; shortest: (id: string) => number | undefined; maxTokens: number }): U[] {
+export function onRampPick<U extends OnRampUnit>(i: { units: readonly U[]; introduced: ReadonlySet<string>; ceiling: number; n: number; shortest: (id: string) => number | undefined; maxTokens: number; first?: readonly string[] }): U[] {
   const installed = new Set(i.units.map((u) => u.id));
   const d = (u: U) => u.difficulty ?? i.ceiling;
   const ok = i.units.filter((u) => !i.introduced.has(u.id) && d(u) <= i.ceiling && u.register !== 'slang' && u.register !== 'vulgar' && (u.prereqs ?? []).every((p) => !installed.has(p) || i.introduced.has(p)));
@@ -48,5 +49,20 @@ export function onRampPick<U extends OnRampUnit>(i: { units: readonly U[]; intro
     const n = i.shortest(u.id);
     return n !== undefined && n <= i.maxTokens ? 0 : 1;
   };
-  return ok.sort((a, b) => short(a) - short(b) || d(a) - d(b) || a.order - b.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, Math.max(0, i.n));
+  const lead = (u: U) => {
+    const k = i.first?.indexOf(u.id) ?? -1;
+    return k < 0 ? Infinity : k;
+  };
+  return ok.sort((a, b) => (lead(a) === lead(b) ? 0 : lead(a) < lead(b) ? -1 : 1) || short(a) - short(b) || d(a) - d(b) || a.order - b.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, Math.max(0, i.n));
+}
+
+/**
+ * ADR-0088 addendum (owner 18 Dec 2026): the line a beginner copies. The whole line when it has at most `maxTokens`
+ * tokens, else its first clause: the first part between ; : or commas with at least ONRAMP.clauseMinTokens tokens
+ * (the ideographic comma marks phrases rather than clauses, so it does not split), else the whole line.
+ */
+export function onRampLine(text: string, tokens: (text: string) => number, maxTokens: number): string {
+  if (tokens(text) <= maxTokens) return text;
+  const clause = text.split(/[;:,；：，]/u).map((x) => x.trim()).find((x) => tokens(x) >= ONRAMP.clauseMinTokens);
+  return clause && clause !== text.trim() ? clause.replace(/[.!?。！？]+$/u, '') : text;
 }

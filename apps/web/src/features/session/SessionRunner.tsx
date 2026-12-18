@@ -703,7 +703,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
     const task = step.cleanRun[clean.idx]!;
     return (
       <LessonShell {...shell}>
-        <RecallCard tag={<span className="badge">{t('cleanRun.title')}</span>} pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void cleanSubmit(a, c)} disabled={busy} testId="cleanrun" intro={t('cleanRun.intro', { i: clean.idx + 1, n: step.cleanRun.length })} />
+        <RecallCard aidsFrom={entry} tag={<span className="badge">{t('cleanRun.title')}</span>} pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void cleanSubmit(a, c)} disabled={busy} testId="cleanrun" intro={t('cleanRun.intro', { i: clean.idx + 1, n: step.cleanRun.length })} />
         <button type="button" className="linkbtn" onClick={toFirstEncounter}>
           {t('cleanRun.showAnyway')}
         </button>
@@ -750,7 +750,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   if (phase === 'pretest' && step?.pretest)
     return (
       <LessonShell {...shell}>
-        <RecallCard tag={<span className="badge" data-tone="quiet" data-testid="pretest-badge">{t('pretest.title')}</span>} pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c, f) => void pretest(a, c, f)} onDontKnow={() => void pretest(null)} disabled={busy} intro={t('pretest.intro')} cue={cueOf(step.pretest.unitId, step.pretest.expected[0])} onHint={hint} {...(step.pretestPieces ? { pieces: step.pretestPieces } : {})} />
+        <RecallCard aidsFrom={entry} tag={<span className="badge" data-tone="quiet" data-testid="pretest-badge">{t('pretest.title')}</span>} pack={pack} task={step.pretest} explicit={false} onSubmit={(a, c, f) => void pretest(a, c, f)} onDontKnow={() => void pretest(null)} disabled={busy} intro={t('pretest.intro')} cue={cueOf(step.pretest.unitId, step.pretest.expected[0])} onHint={hint} {...(step.pretestPieces ? { pieces: step.pretestPieces } : {})} />
         {footer}
       </LessonShell>
     );
@@ -761,6 +761,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
       <LessonShell {...shell}>
         <NoticeCard
           key={`${i}:${noticeIdx}`}
+          aidsFrom={entry}
           task={n}
           pack={pack}
           cue={cueOf(n.unitId, n.text.slice(n.span[0], n.span[1]))}
@@ -809,7 +810,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
     return (
       <LessonShell {...shell}>
         {breakNote}
-        <RecallCard pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} cue={cueOf(step.task.unitId, step.task.checkWith === 'pack' ? step.task.expected[0] : undefined)} onHint={hint} testId="recall" reask={!!step.reask} onDontKnow={() => void submit('', 'unsure')} />
+        <RecallCard aidsFrom={entry} pack={pack} task={step.task} explicit={explicit} onSubmit={(a, c, f) => void submit(a, c, f)} disabled={busy} {...(step.hook ? { hook: step.hook } : {})} {...(step.pieces ? { pieces: step.pieces } : {})} cue={cueOf(step.task.unitId, step.task.checkWith === 'pack' ? step.task.expected[0] : undefined)} onHint={hint} testId="recall" reask={!!step.reask} onDontKnow={() => void submit('', 'unsure')} />
         {footer}
       </LessonShell>
     );

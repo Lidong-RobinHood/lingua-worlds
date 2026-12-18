@@ -155,3 +155,55 @@ describe('openerQuestion (ADR-0072 addendum: the opener is "listen, then answer"
     for (let seed = 0; seed < 20; seed++) expect(pickListening({ ...base, prefer: 'meaning', rng: seededRng(seed) })!.kind).toBe('meaning');
   });
 });
+
+describe('pickListening on the beginner on-ramp (ADR-0088 addendum, owner 18 Dec 2026)', () => {
+  const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
+  const onRamp = { tokens: words, maxTokens: 8 };
+  const long = 'Tienes la información del proveedor y necesito saber la cantidad exacta hoy.';
+  const ramp: PackListen = {
+    meaning: [
+      { contextId: 'long#1', unitId: 'u1', wrong: [{ en: 'Do you have the supplier information? I need the exact amount today.' }, { en: 'Do you have the customer information? I need the exact amount today.' }] },
+      { contextId: 'mid#1', unitId: 'u2', wrong: [{ en: 'Good evening, madam.' }, { en: 'Good night, sir.' }] },
+      { contextId: 'short#1', unitId: 'u3', wrong: [{ en: 'Thanks.' }, { en: 'Bye.' }] },
+    ],
+    scenes: content.scenes,
+  };
+  const ctx = new Map<string, ListenContext>([
+    ['long#1', { text: long, gloss: { en: 'Do you have the supplier information? I need the exact quantity today.' }, audio: { clipHash: 'l', durMs: 5000 } }],
+    ['mid#1', { text: 'Buenos días, señora.', gloss: { en: 'Good morning, madam.' }, audio: { clipHash: 'm', durMs: 1500 } }],
+    ['short#1', { text: 'Hola.', gloss: { en: 'Hello.' }, audio: { clipHash: 's', durMs: 800 } }],
+  ]);
+  const b = { content: ramp, contexts: ctx, scenes: [], metUnits: new Set(['u1', 'u2', 'u3']), avoidSceneIds: [] as string[], lang: 'en', onRamp };
+  it('"pick the meaning" takes a sentence of ≤ maxTokens with the shortest options, never the long one', () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const t = pickListening({ ...b, rng: seededRng(seed) })!;
+      expect(t.kind).toBe('meaning');
+      expect(t.kind === 'meaning' && t.contextId).toBe('short#1');
+    }
+  });
+  it('without a short sentence it takes the shortest one there is', () => {
+    const t = pickListening({ ...b, metUnits: new Set(['u1', 'u2']), onRamp: { tokens: words, maxTokens: 2 }, rng: seededRng(3) })!;
+    expect(t.kind === 'meaning' && t.contextId).toBe('mid#1');
+  });
+  it('a scene question is always options, asked in the app language (never typed, never in the target language)', () => {
+    for (let seed = 0; seed < 40; seed++) {
+      const t = pickListening({ ...base, metUnits: new Set(), onRamp, rng: seededRng(seed) })!;
+      expect(t.kind).toBe('question');
+      if (t.kind !== 'question') continue;
+      expect(t.format).toBe('choice');
+      expect(t.qLang).toBe('en');
+    }
+  });
+});
+
+describe('pickListening on the on-ramp: the easier kind wins', () => {
+  const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
+  it('a scene question with short options beats a meaning item with long near-identical options', () => {
+    const longMeaning: PackListen = { meaning: [{ contextId: 'l#1', unitId: 'u1', wrong: [{ en: "Hi Raúl: I'm sending you the revised contract." }, { en: 'Hi Raúl: send me the revised quote.' }] }], scenes: content.scenes };
+    const ctx = new Map<string, ListenContext>([['l#1', { text: 'Hola, Raúl: te mando el presupuesto revisado.', gloss: { en: "Hi Raúl: I'm sending you the revised quote." }, audio: { clipHash: 'l', durMs: 3000 } }]]);
+    for (let seed = 0; seed < 20; seed++) {
+      const t = pickListening({ ...base, content: longMeaning, contexts: ctx, metUnits: new Set(['u1']), prefer: 'meaning', onRamp: { tokens: words, maxTokens: 8 }, rng: seededRng(seed) })!;
+      expect(t.kind === 'question' && t.format).toBe('choice');
+    }
+  });
+});

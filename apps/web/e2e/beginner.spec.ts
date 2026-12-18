@@ -3,7 +3,7 @@
 // recall card; "Copy the line" starts with the line's own pieces; a Japanese beginner is offered the kana course on the
 // ticket, before the first lesson; the Journal kiosk never shows a beginner a tip above A2. ES is the proof pack.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { answerListen, skipTour } from './helpers';
 
 async function axe(page: Page) {
@@ -19,17 +19,25 @@ async function bookNewToIt(page: Page, id: string): Promise<void> {
   await page.getByTestId('start-ticket').waitFor();
 }
 
-/** Walks the first lesson; checks every recall and echo on the way; returns what it saw. */
-async function walkFirstLesson(page: Page): Promise<{ recalls: number; echoes: number }> {
+/** Walks the first lesson; checks every recall and echo on the way; returns what it saw. ADR-0088 addendum (owner 18
+ * Dec 2026): every listening question on the on-ramp is answered by tapping options (never typed); `onPrompt` sees each
+ * recall and guess-first card before it is answered. */
+async function walkFirstLesson(page: Page, onPrompt?: (card: Locator) => Promise<void>): Promise<{ recalls: number; echoes: number; listens: number }> {
   let recalls = 0;
   let echoes = 0;
+  let listens = 0;
   for (let guard = 0; guard < 120; guard++) {
-    // ADR-0089: the first lesson ends on the stamp moment (the classic finish for a pack without places)
-    if (await page.locator('[data-testid="session-finish"], [data-testid="stamp-moment"]').first().isVisible()) return { recalls, echoes };
+    if ((await page.getByTestId('session-finish').isVisible()) || (await page.getByTestId('stamp-moment').isVisible())) return { recalls, echoes, listens };
+    const listen = page.locator('[data-testid="opener-listen"], [data-testid="listen-card"]').first();
+    if ((await listen.isVisible()) && !(await listen.getByTestId('listen-result').isVisible())) {
+      listens++;
+      await expect(listen.locator('#listen-answer')).toHaveCount(0);
+    }
     if (await answerListen(page)) continue;
     const recall = page.getByTestId('recall');
     if (await recall.isVisible()) {
       recalls++;
+      await onPrompt?.(recall);
       await expect(recall.getByTestId('dont-know')).toBeVisible();
       await expect(recall.getByTestId('pieces-bank')).toBeVisible();
       if (recalls === 1) await axe(page);
@@ -39,6 +47,7 @@ async function walkFirstLesson(page: Page): Promise<{ recalls: number; echoes: n
     }
     const pre = page.getByTestId('pretest');
     if (await pre.isVisible()) {
+      await onPrompt?.(pre);
       await expect(pre.getByTestId('pieces-bank')).toBeVisible();
       await pre.getByTestId('dont-know').click();
       await pre.waitFor({ state: 'detached' });
@@ -68,7 +77,8 @@ async function walkFirstLesson(page: Page): Promise<{ recalls: number; echoes: n
     }
     const notice = page.getByTestId('notice');
     if (await notice.isVisible()) {
-      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) await notice.getByRole('button', { name: 'Continue' }).click();
+      const go = notice.getByRole('button', { name: /^(Next|Continue)$/ });
+      if (await go.isVisible()) await go.click();
       else if ((await notice.locator('button.seg').count()) > 0) await notice.locator('button.seg').first().click();
       await page.waitForTimeout(100);
       continue;
@@ -120,4 +130,23 @@ test('es beginner: the Journal kiosk never shows a tip starting above A2', async
   await skipTour(page);
   const kiosk = page.getByTestId('corner-kiosk');
   if (await kiosk.count()) await expect(kiosk).not.toContainText(/· (B1|B2|C1)/);
+});
+
+// ADR-0088 addendum (owner 18 Dec 2026, second walk-through item 7): a Japanese beginner reads the prompt with furigana
+// before answering (the reading-aid mode's beginner default), never over the gap itself
+test('ja "New to it": prompts carry furigana before the answer; listening is options only', async ({ page }) => {
+  await bookNewToIt(page, 'ja');
+  await page.getByTestId('start-go').click();
+  await page.getByTestId('lesson').waitFor();
+  let withKanji = 0;
+  const seen = await walkFirstLesson(page, async (card) => {
+    const prompt = card.locator('.prompt-card .tl').first();
+    const text = (await prompt.textContent()) ?? '';
+    if (!/[\u4e00-\u9fff]/u.test(text)) return;
+    withKanji++;
+    await expect(card.getByTestId('aid-sentence').locator('ruby').first()).toBeVisible();
+    await expect(card.getByTestId('aid-sentence').locator('.gap ruby')).toHaveCount(0);
+  });
+  expect(seen.recalls).toBeGreaterThanOrEqual(0);
+  expect(withKanji, 'a prompt with kanji in the first lesson').toBeGreaterThan(0);
 });

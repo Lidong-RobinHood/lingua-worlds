@@ -31,15 +31,20 @@ describe('immersion floor property (TEST_PLAN §4.2)', () => {
         fc.boolean(),
         fc.integer({ min: 0, max: 100 }),
         fc.integer(),
-        (minutes, queue, floor, soundOff, firstOfDay, readingPosition, seed) => {
+        fc.boolean(),
+        (minutes, queue, floor, soundOff, firstOfDay, readingPosition, seed, onRamp) => {
           const reviews = queue.filter(([, n]) => !n).map(([f], i) => step(`r${i}`, f as 'W' | 'R', false));
           const newSteps = queue.filter(([, n]) => n).map(([f], i) => step(`n${i}`, f as 'W' | 'R', true));
-          const p = buildScreenPlan({ minutes, reviews, newSteps, floor, soundOff, firstOfDay, readingPosition, rng: seededRng(seed) });
+          // ADR-0088 addendum: the beginner on-ramp (shortest opener, short echo line) keeps every floor slot
+          const ramp = onRamp ? { onRamp: { tokens: (t: string) => t.split(/\s+/).filter(Boolean).length, maxTokens: 8 } } : {};
+          const p = buildScreenPlan({ minutes, reviews, newSteps, floor, soundOff, firstOfDay, readingPosition, ...ramp, rng: seededRng(seed) });
           for (const s of ['voiceFirst', 'scene', 'natural', 'culture', 'output'] as const) expect(p.floor.slots[s]).toBeDefined();
           expect(p.floor.output).toBe('verified');
           expect(p.items[0]!.kind).toBe('opener');
           if (soundOff) expect(p.floor.voiceFirst).toBe('text-fallback');
           expect(planSeconds(p)).toBeGreaterThan(0);
+          const echo = p.items.find((x) => x.kind === 'echo');
+          if (echo && echo.kind === 'echo') expect(echo.line.text.trim().length).toBeGreaterThan(0);
         },
       ),
       { numRuns: 1000 },

@@ -124,12 +124,17 @@ export function themeOfDay(themes: readonly SessionTheme[] | undefined, dayKey: 
 /**
  * ADR-0088 (Fable walk-through 18 Dec 2026): the theme of one lesson. The theme of the day while its scene was not shown
  * today; otherwise the next theme in pack order (wrapping) whose scene was not shown today — the visited place's themes
- * (`preferIds`) first. Undefined when every theme scene was shown today. Deterministic (no clock, no random source).
+ * (`preferIds`) first — with `ordered`, in the order of `preferIds` (ADR-0088 addendum: on the on-ramp the place's
+ * shortest scene first). Undefined when every theme scene was shown today. Deterministic (no clock, no random source).
  */
-export function lessonTheme(themes: readonly SessionTheme[] | undefined, dayKey: string, i: { seenScenes: readonly string[]; preferIds?: readonly string[] }): SessionTheme | undefined {
+export function lessonTheme(themes: readonly SessionTheme[] | undefined, dayKey: string, i: { seenScenes: readonly string[]; preferIds?: readonly string[]; ordered?: boolean }): SessionTheme | undefined {
   const day = themeOfDay(themes, dayKey);
   if (!themes?.length || !day) return undefined;
   const k = themes.indexOf(day);
   const ring = themes.map((_, n) => themes[(k + n) % themes.length]!).filter((t) => !i.seenScenes.includes(t.sceneId));
+  if (i.ordered) for (const id of i.preferIds ?? []) {
+    const t = ring.find((x) => x.id === id);
+    if (t) return t;
+  }
   return ring.find((t) => i.preferIds?.includes(t.id)) ?? ring[0];
 }

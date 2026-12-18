@@ -18,7 +18,9 @@ for (const width of [839, 500]) {
     test.use({ viewport: { width, height: 900 } });
     test(`es: right / right — mind the accents / not this time, and the guess-first verdict (${width} px)`, async ({ page }) => {
       test.setTimeout(300_000);
-      await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+      // B2 (grammar first), not "New to it": the beginner on-ramp starts with one-word greetings read for meaning
+      // (ADR-0088 addendum), so typed pack-checked answers and guess-first cards would come only lessons later
+      await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'B2' }] });
       await startSession(page, 5);
       const seen = { guess: false, right: false, slip: false, miss: false };
       let rounds = 0;

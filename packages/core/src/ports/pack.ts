@@ -251,6 +251,9 @@ export interface PackManifestLite {
   varieties?: PackVariety[];
   /** ADR-0078: the variety of items that name none and belong to no place. */
   defaultVariety?: string;
+  /** ADR-0088 addendum (owner 18 Dec 2026): unit ids a true beginner meets first on the on-ramp, in this order —
+   * greetings, courtesy, yes/no. Units missing from the installed content are skipped. */
+  firstUnits?: readonly string[];
 }
 
 /** LANGUAGE_PACK_SPEC §3.9 input method. */

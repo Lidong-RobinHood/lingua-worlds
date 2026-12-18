@@ -5,13 +5,16 @@
 // as a chip stand for the instruction line (its words stay for screen readers).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { findPattern, noticeHit, noticeSegments, readerSegmentsOf } from '@lw/core';
-import type { ClipPlayer, LanguagePack, NoticeTask, PreToken, TaskCue } from '@lw/core';
+import type { ClipPlayer, LanguagePack, NoticeTask, PreToken, TaskCue, WordSegment } from '@lw/core';
+import type { PackEntry } from '../../state/services';
+import { useWordLookup } from '../reader/useWordLookup';
+import { RubyWord } from '../reader/TapWords';
 import { useI18n } from '../../state/i18n';
 import { useServices } from '../../state/services';
 import { CardHead } from './CardBits';
 import './tasks.css';
 
-export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone }: { task: NoticeTask; pack: LanguagePack; clips: ClipPlayer; now: () => number; /** plain meaning (pack task cue) — else the task's own meaning */ cue?: TaskCue | undefined; onTapped(hit: boolean, rtMs: number): void; onDone(): void }) {
+export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone, aidsFrom }: { /** ADR-0088 addendum (item 7): reading aids (furigana) over the words, under the learner's mode */ aidsFrom?: PackEntry | undefined; task: NoticeTask; pack: LanguagePack; clips: ClipPlayer; now: () => number; /** plain meaning (pack task cue) — else the task's own meaning */ cue?: TaskCue | undefined; onTapped(hit: boolean, rtMs: number): void; onDone(): void }) {
   const { t } = useI18n();
   const s = useServices();
   // a pack with build-time tokens taps whole tokens: wait for them (plain sentence meanwhile)
@@ -28,6 +31,9 @@ export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone }: { 
   const [tapped, setTapped] = useState<number | undefined>();
   const shownAt = useRef(now());
   const show = (x: string) => pack.text.typography.display(x);
+  // only packs with reading aids load the lookup data
+  const lookup = useWordLookup(aidsFrom?.pack.readingAids ? aidsFrom : undefined);
+  const word = (sg: WordSegment) => <RubyWord text={sg.text} spans={lookup.ready ? lookup.aid(sg) : undefined} show={show} />;
   const lang = pack.manifest.lang;
   const tap = (k: number) => {
     if (tapped !== undefined) return;
@@ -45,11 +51,11 @@ export function NoticeCard({ task, pack, clips, now, cue, onTapped, onDone }: { 
     parts.push(
       done ? (
         <span key={k} className={inSpan ? 'mark' : undefined}>
-          {show(sg.text)}
+          {word(sg)}
         </span>
       ) : (
         <button key={k} type="button" className="seg seg-tap" data-start={sg.start} data-end={sg.end} aria-pressed={tapped === k} onClick={() => tap(k)}>
-          {show(sg.text)}
+          {word(sg)}
         </button>
       ),
     );

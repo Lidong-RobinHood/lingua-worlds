@@ -65,3 +65,35 @@ Fable walked through the app as a very lazy beginner who chose **New to it** (se
   will offer them later; that is a content gap (more N5 words), not an engine change.
 - Honest mastery, the immersion floor and Spanish varieties are unchanged; the on-ramp only changes which units come
   first and which sentence carries them.
+
+## Addendum — second walk-through (owner, 18 Dec 2026; `ENGINE_PARAMS_VERSION` 21)
+Fable's second lazy-beginner pass (items 3, 6, 7, 20 and the content part of 9) found the on-ramp stopped at the
+lesson items: listening cards and the opener still asked long or target-language questions with typed answers, the
+first lessons had no hello / thank you, Japanese prompts had no furigana before the answer, the market opened with an
+office scene, and the line to copy was a 15-word scene. Decisions:
+1. **Greetings first.** A pack manifest declares `firstUnits` (`PackManifestLite`, not the curriculum schema): unit ids
+   a true beginner meets first, in order; `onRampPick` puts the eligible ones first (ceiling, register and installed
+   prerequisites still apply). ES: hola, gracias, sí, no, por favor, adiós, buenos días, de nada, perdón, then ES148
+   (greetings and courtesy); FR: FF061 (greetings, thanks, farewells), then word order, subject pronouns, être/avoir,
+   yes/no questions (FF090), ne … pas and oui / non / si (FF057); JA: GF001 (N は N です, with はじめまして among its
+   sentences), か questions, じゃありません, ます, すみませんが. Content gap: JA has no こんにちは / ありがとう unit and FR no
+   single-word bonjour / merci units; a dedicated greeting unit (with audio) is a content task.
+2. **Winnable listening.** On the on-ramp every listening question is options in the app language (the opener's and the
+   lesson's; no typed answer, no target-language question). The item is chosen, not drawn: one with a sentence of
+   ≤ `ONRAMP.maxTokens` tokens and options of ≤ `ONRAMP.optionChars` (24) characters first, else the shortest options,
+   else the shortest sentence; between "pick the meaning" and a scene question the easier one wins. "Pick the meaning"
+   stays an honest perception task with near-miss distractors (weight 0.5, never mastery-eligible).
+3. **The place's scene first, the shortest one.** The visited place's themes lead the scene rotation; in the first
+   lesson (no place passed) the open trip places' themes do; on the on-ramp in order of scene length. Without a theme
+   scene the opener takes the shortest scene.
+4. **A short line to copy.** The echo copies the opener scene when it has ≤ 8 tokens, else the shortest sentence of ≤ 8
+   tokens the lesson already showed, else the scene's first clause (`onRampLine`: a part between ; : or commas with at
+   least `ONRAMP.clauseMinTokens` tokens). It stays the floor's verified output; the floor property test now also runs
+   with the on-ramp.
+5. **Furigana before the answer.** The pack's reading aids (§3.7, mode per ADR-0073: a beginner's default is "on every
+   word") now also go over recall and guess-first prompts and the "Find it" words, not only feedback and floor lines.
+   Never over the recall target (the gap or the marked word), and not tappable while a recall is open. Generic: the
+   ruby comes from the pack's `readingAids`; ES and FR declare none, so nothing changes there.
+Real data (`beginnerOnRamp.test.ts`): ES lesson 1 hola (opener: the panadería scene of Valencia's market; echo
+"¡Hola! ¿Qué tal el viaje?"), 2 gracias, sí, 3 no, adiós; JA 1 GF001, 2 GF011, GF024, 3 GF021, GF002; FR 1 FF061
+(au revoir), 2 FF088, FF001, 3 FF002, FF062; every listening question is options.

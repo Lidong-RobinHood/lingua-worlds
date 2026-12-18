@@ -1,6 +1,6 @@
 // ADR-0088 beginner on-ramp (ALGORITHMS §6.3b): who is on it, which new units come first, how long the sentences are.
 import { describe, expect, it } from 'vitest';
-import { ONRAMP, onRampActive, onRampCeiling, onRampPick, sentenceTokens } from '../../src';
+import { ONRAMP, onRampActive, onRampCeiling, onRampLine, onRampPick, sentenceTokens } from '../../src';
 import type { WordSegment } from '../../src';
 
 const levels = [
@@ -69,5 +69,38 @@ describe('onRampPick', () => {
   it('a unit without difficulty counts as the ceiling (kept, last)', () => {
     const units = [{ id: 'nod', kind: 'lexeme', order: 0 }, u('a', 2)];
     expect(onRampPick({ units, introduced: new Set(), ceiling: 35, n: 5, shortest: () => 5, maxTokens: 8 }).map((x) => x.id)).toEqual(['a', 'nod']);
+  });
+});
+
+describe('onRampPick: the pack\'s first units (ADR-0088 addendum, owner 18 Dec 2026)', () => {
+  it('puts the pack-declared first units (greetings, courtesy, yes/no) first, in their list order', () => {
+    const units = [u('easy', 1), u('thanks', 9), u('hello', 9), u('yes', 20)];
+    const got = onRampPick({ units, introduced: new Set(), ceiling: 35, n: 10, shortest: () => 5, maxTokens: 8, first: ['hello', 'thanks', 'yes'] });
+    expect(got.map((x) => x.id)).toEqual(['hello', 'thanks', 'yes', 'easy']);
+  });
+  it('a first unit already met, above the ceiling or not installed is skipped; the rest keep the usual order', () => {
+    const units = [u('b', 3), u('hello', 9), u('hard', 60), u('a', 2)];
+    const got = onRampPick({ units, introduced: new Set(['hello']), ceiling: 35, n: 10, shortest: () => 5, maxTokens: 8, first: ['hello', 'hard', 'missing'] });
+    expect(got.map((x) => x.id)).toEqual(['a', 'b']);
+  });
+  it('a first unit leads even when its sentence is longer than maxTokens', () => {
+    const units = [u('short', 1), u('hello', 9)];
+    const got = onRampPick({ units, introduced: new Set(), ceiling: 35, n: 10, shortest: (id) => (id === 'hello' ? 12 : 3), maxTokens: 8, first: ['hello'] });
+    expect(got.map((x) => x.id)).toEqual(['hello', 'short']);
+  });
+});
+
+describe('onRampLine (ADR-0088 addendum: the echo line on the on-ramp)', () => {
+  const words = (t: string) => sentenceTokens(t);
+  it('keeps a line of at most maxTokens tokens', () => {
+    expect(onRampLine('Hola, buenos días.', words, 8)).toBe('Hola, buenos días.');
+  });
+  it('takes the first clause of a longer line (split at ; : or a comma; a part shorter than ONRAMP.clauseMinTokens is no clause)', () => {
+    expect(onRampLine('Es por la mañana y el mercado ya está abierto; hay fruta, pan y mucha gente.', words, 8)).toBe('Es por la mañana y el mercado ya está abierto');
+    expect(onRampLine('Dans la boulangerie, la file d\'attente s\'allonge, et l\'odeur du pain chaud remplit la rue.', words, 8)).toBe('la file d\'attente s\'allonge');
+  });
+  it('keeps the whole line when it has no clause of at least ONRAMP.clauseMinTokens tokens', () => {
+    const long = 'Es lunes y en la oficina todos llegan con su abrigo y un café en la mano.';
+    expect(onRampLine(long, words, 8)).toBe(long);
   });
 });
