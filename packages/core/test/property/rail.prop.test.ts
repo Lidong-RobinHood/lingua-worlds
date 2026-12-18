@@ -86,14 +86,18 @@ describe('rail (property)', () => {
               expect(more.at).toBeGreaterThanOrEqual(r.at - 1e-9);
               expect(r.toward).toMatchObject({ placeId: gate.placeId, learned: toward.learned, total });
             }
-            // the level that opens it (and nothing else on the way): opening never moves the train back
+            // the level that opens it (and nothing else on the way): opening never moves the train back while it is
+            // short of the stop (a train already past it — a later place visited first — follows the older rule that a
+            // newly open place behind it becomes the next stop; the stamp moment's railHop never shows that backwards)
             const up = Math.max(level, gate.to);
             const others = places.filter((x) => x.id !== gate.placeId && !openPlaceIds(places, level, st).has(x.id));
-            if (others.every((x) => !openPlaceIds(places, up, st).has(x.id))) expect(railView(journey, plot, st, day, up, toward).at).toBeGreaterThanOrEqual(r.at - 1e-9);
+            if (r.at <= g && others.every((x) => !openPlaceIds(places, up, st).has(x.id))) expect(railView(journey, plot, st, day, up, toward).at).toBeGreaterThanOrEqual(r.at - 1e-9);
           }
           prev = r.at;
         };
         visits.forEach((id, i) => {
+          // as in the app: a visit goes to an open place (the Trip offers no closed stop)
+          if (!openPlaceIds(places, level, st).has(id)) return;
           st.push(makeStamp({ profileId: 'p', placeId: id, sessionId: `s${i}`, ts: i, dayKey: `k${i}` }));
           check(`k${i}`);
           learned += gains[i]!;
