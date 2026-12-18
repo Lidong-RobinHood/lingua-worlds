@@ -50,3 +50,9 @@
 .me-stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
 .me-stamps li { position: relative; display: grid; justify-items: center; gap: 2px; text-align: center; }
 .me-visits { position: absolute; top: 0; right: 4px; padding: 1px 6px; border-radius: 999px; background: var(--c-primary); color: var(--c-on-primary); font: 800 var(--t-xs)/1.4 var(--font-ui); }
+
+/* ADR-0087: the weekly goal offer is one question and six big number taps (≥ 56 px); the suggested one is ringed */
+.week-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.week-pick { min-height: 56px; border: 2px solid var(--c-line); border-radius: var(--r-md, 14px); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--t-xl, 1.5rem); font-weight: 800; cursor: pointer; }
+.week-pick[data-suggested='true'] { border-color: var(--c-primary); }
+.week-pick:active { background: var(--c-primary-soft); }

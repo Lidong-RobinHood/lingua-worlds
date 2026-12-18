@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Icon } from './Icon';
+import { InfoButton } from './InfoButton';
 import { LangSwitch, OfflineBadge } from './LangSwitch';
 
 /**
@@ -8,8 +9,10 @@ import { LangSwitch, OfflineBadge } from './LangSwitch';
  *   the header face and one short line (ADR-0056: no scene art or mascot here; the Journal has the window view).
  * - sub-screen: top bar with Back, then the title.
  * `skin` wraps the screen in the world skin (UI_SPEC §3.2, §3.11): same content, world tokens and ornaments.
+ * `info` (ADR-0087, less text): the screen's how-it-works sentences open behind a small ⓘ beside the title instead of a
+ * paragraph under it; the button's name says what it explains, the sheet keeps every sentence for screen readers.
  */
-export function Screen({ title, back, children, actions, skin, mascot, hub, lead, titleLang }: { title: string; back?: { label: string; onClick(): void }; actions?: ReactNode; children: ReactNode; skin?: string; mascot?: ReactNode; /** a tab's top-level screen */ hub?: boolean; /** one short line under the title (hub scene) */ lead?: ReactNode; /** language of a target-language title */ titleLang?: string }) {
+export function Screen({ title, back, children, actions, skin, mascot, hub, lead, titleLang, info }: { title: string; back?: { label: string; onClick(): void }; actions?: ReactNode; children: ReactNode; skin?: string; mascot?: ReactNode; /** a tab's top-level screen */ hub?: boolean; /** one short line under the title (hub scene) */ lead?: ReactNode; /** language of a target-language title */ titleLang?: string; /** ADR-0087: explanations behind ⓘ next to the title */ info?: ReactNode }) {
   return (
     <main className={`screen${skin ? ` world-skin skin-${skin}` : ''}`} {...(skin ? { 'data-skin': skin } : {})}>
       {hub ? (
@@ -36,12 +39,30 @@ export function Screen({ title, back, children, actions, skin, mascot, hub, lead
       )}
       {hub ? (
         <header className="hub-head" data-testid="hub-head">
-          <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+          {info ? (
+            <div className="title-row">
+              <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+              <InfoButton about={title} testId="screen-info">
+                {info}
+              </InfoButton>
+            </div>
+          ) : (
+            <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+          )}
           {lead && <div className="hub-lead">{lead}</div>}
         </header>
       ) : (
         <>
-          <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+          {info ? (
+            <div className="title-row">
+              <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+              <InfoButton about={title} testId="screen-info">
+                {info}
+              </InfoButton>
+            </div>
+          ) : (
+            <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+          )}
           {mascot}
         </>
       )}

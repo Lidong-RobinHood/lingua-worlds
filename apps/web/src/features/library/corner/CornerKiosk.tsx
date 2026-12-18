@@ -70,7 +70,8 @@ export function CornerKiosk({ lang, dayKey, learnerLevel, className }: CornerKio
         {show(title)}
       </p>
       {sub && (
-        <p className="corner-kiosk-sub small muted" lang={sub.lang}>
+        // ADR-0087: an article keeps its title's meaning in view; a media card's description is for screen readers only
+        <p className={isArticle ? 'corner-kiosk-sub small muted' : 'sr-only'} lang={sub.lang}>
           {sub.text}
         </p>
       )}

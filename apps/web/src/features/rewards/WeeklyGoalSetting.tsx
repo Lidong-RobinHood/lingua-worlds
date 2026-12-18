@@ -2,6 +2,7 @@
 // screen offers once; saved with a toast.
 import { useToast } from '../../state/toast';
 import { Pills } from '../../ui/components/Screen';
+import { InfoButton } from '../../ui/components/InfoButton';
 import { WEEK_CHOICES, useWeeklyGoal } from './useRewards';
 import { useTRewards } from './useTRewards';
 
@@ -12,8 +13,12 @@ export function WeeklyGoalSetting() {
   if (!g) return null;
   return (
     <div className="list-row row-block" data-testid="weekly-goal-setting">
-      <span className="row-title">{tr('week.settingTitle')}</span>
-      <span className="row-sub">{tr('week.settingHelp')}</span>
+      <span className="title-row">
+        <span className="row-title">{tr('week.settingTitle')}</span>
+        <InfoButton about={tr('week.settingTitle')}>
+          <p>{tr('week.settingHelp')}</p>
+        </InfoButton>
+      </span>
       <Pills<number>
         variant="seg"
         label={tr('week.settingTitle')}

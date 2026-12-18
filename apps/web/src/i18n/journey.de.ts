@@ -47,7 +47,7 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.passport.empty': 'Dein erster Stempel kommt mit deiner ersten Reise.',
   'journey.passport.visits': 'Besuche: {n}',
   'journey.passport.dates': 'Erster Besuch {first} · letzter Besuch {last}',
-  'journey.passport.open': 'Dein Reisepass ist unter „Ich“ — öffnen',
+  'journey.passport.open': 'Reisepass öffnen',
   'journey.passport.meNote': 'Ein Stempel heißt „Ich war dort“ und wird nie weggenommen. Was du beherrschst, steht oben.',
   'journey.trip.title': 'Deine Reise',
   'journey.trip.lead': 'Orte entlang der Strecke {line}. Nichts ist gesperrt.',

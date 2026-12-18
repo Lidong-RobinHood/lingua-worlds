@@ -47,7 +47,7 @@ export const journeyEn = {
   'journey.passport.empty': 'Your first stamp comes with your first trip.',
   'journey.passport.visits': 'Visits: {n}',
   'journey.passport.dates': 'First visit {first} · last visit {last}',
-  'journey.passport.open': 'Your passport is in Me — open it',
+  'journey.passport.open': 'Open your passport',
   'journey.passport.meNote': 'A stamp means “I was there” and is never taken away. Mastery is counted above.',
   'journey.trip.title': 'Your trip',
   'journey.trip.lead': 'Places along the {line}. Nothing is locked.',

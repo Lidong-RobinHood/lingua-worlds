@@ -47,7 +47,7 @@ export const journeyZh: Record<JourneyKey, string> = {
   'journey.passport.empty': '第一次旅行后，你会得到第一个印章。',
   'journey.passport.visits': '到访次数：{n}',
   'journey.passport.dates': '首次到访 {first} · 最近到访 {last}',
-  'journey.passport.open': '你的护照在“我”里——打开',
+  'journey.passport.open': '打开护照',
   'journey.passport.meNote': '印章表示“我到过这里”，永不收回。掌握程度见上方。',
   'journey.trip.title': '你的旅程',
   'journey.trip.lead': '{line}沿线的地方。没有任何锁定。',

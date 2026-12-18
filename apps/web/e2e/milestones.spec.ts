@@ -48,7 +48,7 @@ test('weekly goal and milestones: offered once, celebrated once, badges on Progr
   await expect(offer).toBeVisible();
   await expect(offer).toContainText('How many days a week feel right?');
   await axe(page);
-  await offer.getByRole('button', { name: '3 days', exact: true }).click();
+  // ADR-0087: one tap on the number keeps it
   await offer.getByRole('button', { name: 'Keep 3 days a week' }).click();
   const card = page.getByTestId('week-card');
   await expect(card).toBeVisible();

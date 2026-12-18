@@ -68,7 +68,10 @@ test('ja, app language de → en: every non-target string follows the app langua
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N4 (≈ A2)' }] });
   await pickPlace(page, 'desk');
   await setAppLanguage(page, 'App language', 'Deutsch');
+  // ADR-0087: the app language's explanation sits behind its ⓘ
+  await page.getByTestId('ui-lang-info').click();
   await expect(page.getByTestId('ui-lang-help')).toBeVisible();
+  await page.getByTestId('ui-lang-info-sheet').getByTestId('sheet-close').click();
   const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { uiLang: string; supportLangs?: string[] }[];
   expect(profile!.uiLang).toBe('de');
   expect(profile!.supportLangs).toBeUndefined();

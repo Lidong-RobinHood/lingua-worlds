@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { RequestLogRow } from '@lw/core';
 import { Pills, Screen, Sheet } from '../../ui/components/Screen';
 import { Row, RowGroup, SwitchRow } from '../../ui/components/Kit';
+import { HeadInfo, InfoButton } from '../../ui/components/InfoButton';
 import { useToast } from '../../state/toast';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -101,10 +102,14 @@ export function Settings() {
       <RowGroup>
         <Row icon="globe" title={t('langs.title')} subtitle={langNames} onClick={() => nav.go('/languages')} />
         <div className="list-row row-block">
-          <span className="row-title" id="ui-lang-label">
-            {t('settings.uiLang')}
+          <span className="title-row">
+            <span className="row-title" id="ui-lang-label">
+              {t('settings.uiLang')}
+            </span>
+            <InfoButton about={t('settings.uiLang')} testId="ui-lang-info">
+              <p data-testid="ui-lang-help">{t('settings.uiLangHelp')}</p>
+            </InfoButton>
           </span>
-          <span className="row-sub" data-testid="ui-lang-help">{t('settings.uiLangHelp')}</span>
           <Pills variant="seg" label={t('settings.uiLang')} options={s.uiLangs} value={uiLang} onChange={(l) => void changeUiLang(l)} render={(l) => languageName(l, l)} />
         </div>
       </RowGroup>
@@ -117,7 +122,7 @@ export function Settings() {
         <SwitchRow
           icon="clock"
           title={t('settings.eveningNew')}
-          subtitle={t('settings.eveningNewHelp')}
+          info={<p>{t('settings.eveningNewHelp')}</p>}
           checked={evening}
           onChange={(v) => {
             setEvening(v);
@@ -127,7 +132,7 @@ export function Settings() {
         <SwitchRow
           icon="sparkle"
           title={t('settings.offerPieces')}
-          subtitle={t('settings.offerPiecesHelp')}
+          info={<p>{t('settings.offerPiecesHelp')}</p>}
           testId="offer-pieces"
           checked={pieces}
           onChange={(v) => {
@@ -139,7 +144,7 @@ export function Settings() {
           <SwitchRow
             icon="globe"
             title={t('settings.showRomanised', { name: romanNames })}
-            subtitle={t('settings.showRomanisedHelp')}
+            info={<p>{t('settings.showRomanisedHelp')}</p>}
             testId="show-romanised"
             checked={romanised}
             onChange={(v) => {
@@ -150,7 +155,7 @@ export function Settings() {
         )}
       </RowGroup>
 
-      <h2 className="section-title">{t('settings.backup')}</h2>
+      <HeadInfo title={t('settings.backup')} info={persisted ? <p>{t('settings.persisted')}</p> : undefined} />
       <RowGroup>
         <Row icon="save" tone="ok" title={t('settings.export')} subtitle={t('settings.lastBackup', { date: lastBackup ? dateStr(lastBackup, uiLang) : t('settings.never') })} onClick={() => void exportBackup()} />
         <div className="list-row row-block">
@@ -161,16 +166,17 @@ export function Settings() {
           />
         </div>
       </RowGroup>
-      <p className="muted small">{persisted ? t('settings.persisted') : t('settings.notPersisted')}</p>
+      {/* ADR-0087: the calm "kept" note sits behind ⓘ; the "may clear" warning stays in view */}
+      {persisted === false && <p className="muted small">{t('settings.notPersisted')}</p>}
 
       <h2 className="section-title">{t('ai.settings.title')}</h2>
       <RowGroup>
-        <Row icon="bolt" tone="accent" title={t('ai.settings.open')} subtitle={t('ai.settings.short')} onClick={() => nav.go('/settings/ai')} />
+        <Row icon="bolt" tone="accent" title={t('ai.settings.open')} info={<p>{t('ai.settings.short')}</p>} onClick={() => nav.go('/settings/ai')} />
       </RowGroup>
 
       <h2 className="section-title">{t('settings.privacy')}</h2>
       <RowGroup>
-        <Row icon="shield" tone="ok" title={t('settings.netlog')} subtitle={log.length === 0 ? t('settings.netlogEmpty') : t('netlog.open')} value={log.length > 0 ? String(log.length) : undefined} onClick={() => nav.go('/settings/netlog')} />
+        <Row icon="shield" tone="ok" title={t('settings.netlog')} subtitle={log.length === 0 ? t('settings.netlogEmpty') : undefined} value={log.length > 0 ? String(log.length) : undefined} onClick={() => nav.go('/settings/netlog')} />
         <Row icon="info" title={t('home.about')} subtitle={t('about.version', { v: s.appVersion })} onClick={() => nav.go('/about')} />
       </RowGroup>
 
