@@ -84,3 +84,8 @@
   packs' progress-metaphor tiles. No new pictures.
 - **Mock-up** the owner chose from (`design-A-reference.html`, kept outside the repository): hand-written HTML/CSS by an
   AI assistant for this project; not shipped.
+- **3-tap start art** (`apps/web/src/features/onboarding/Onboarding.tsx`, `start.css`; ADR-0086): own SVG by Claude
+  Code for the owner, 2026-12-18 — the Welcome picture (two hill curves, a rail of rectangles and sleepers, a sun or a
+  crescent moon and six star dots, chosen by day/night mode) with the existing rail train (`TrainArt`) rolling in; the
+  destination cards and the ticket reuse `TrainArt` in each pack's own train colours. Generic shapes; no railway
+  company's, game's or app's art was used or traced. Licence CC BY 4.0.

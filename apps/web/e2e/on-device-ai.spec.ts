@@ -64,13 +64,14 @@ for (const width of [839, 500]) {
   test.describe(`at ${width} px`, () => {
     test.use({ viewport: { width, height: 900 } });
 
-    test(`built-in AI absent: the onboarding AI step is skippable, the switch says "not available", features stay offline (${width} px)`, async ({ page }) => {
+    test(`built-in AI absent: not in the first run (ADR-0086), Settings says "not available", features stay offline (${width} px)`, async ({ page }) => {
       test.setTimeout(120_000);
       const calls = await mockProviders(page, () => completion('x'));
-      await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] }); // Continue skipped the AI step
-      // the step itself (reachable again by its address)
+      await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+      // ADR-0086: the old onboarding AI step's address now leads home; the helpers live in Settings
       await page.evaluate(() => (location.hash = '#/onboarding/ai'));
-      await page.getByRole('heading', { name: 'AI helpers' }).waitFor();
+      await page.getByTestId('journal').waitFor();
+      await toAiSettings(page);
       const od = page.getByTestId('ai-ondevice');
       await expect(od.getByText('Not available on this device.')).toBeVisible();
       await expect(od.getByRole('switch', { name: 'On-device AI: on' })).toBeDisabled();
@@ -87,13 +88,6 @@ for (const width of [839, 500]) {
       await axe(page);
       await guide.getByRole('button', { name: 'Not now' }).click();
       await expect(guide).toHaveCount(0);
-      await page.getByRole('button', { name: 'Continue' }).click();
-      await page.getByRole('heading', { name: 'Ready' }).waitFor();
-      await page.getByRole('button', { name: 'Go to home' }).click();
-      // Settings shows the same switches
-      await toAiSettings(page);
-      await expect(page.getByTestId('ai-ondevice').getByText('Not available on this device.')).toBeVisible();
-      await axe(page);
       await page.getByRole('button', { name: /Back/ }).click();
       await page.getByRole('button', { name: /Back/ }).click();
       // a feature without any AI keeps its offline path

@@ -1,4 +1,4 @@
-// The app shell (ADR-0048 structure, ADR-0056 look): first-win onboarding, tab bar, the Trip tab's course steps, daily goal ring, "My languages" (add later,
+// The app shell (ADR-0048 structure, ADR-0056 look): the 3-tap start (ADR-0086), tab bar, the Trip tab's course steps, daily goal ring, "My languages" (add later,
 // stop studying). Axe in light and dark on the new screens. ES is the proof pack (golden rule 2).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
@@ -18,62 +18,81 @@ async function axeBoth(page: Page) {
   await page.emulateMedia({ colorScheme: 'light' });
 }
 
-test('onboarding: Continue stays disabled with a hint until a language is picked', async ({ page }) => {
+test('3-tap start (ADR-0086): a ticket card tap advances; "Just try it" sits behind a small switch and skips the level', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Let’s start' }).click();
-  const cont = page.getByRole('button', { name: 'Continue' });
-  await expect(cont).toBeDisabled();
-  await expect(page.getByTestId('learn-hint')).toBeVisible();
+  await page.getByTestId('start-board').click();
+  await page.getByTestId('start-learn').waitFor();
+  await expect(page.getByRole('button', { name: 'Continue' })).toHaveCount(0);
+  await expect(page.getByTestId('start-trial')).toHaveAttribute('aria-pressed', 'false');
   await axeBoth(page);
-  await page.getByTestId('pack-es').locator('button.choice').click();
-  await expect(page.getByTestId('pack-es').locator('button.choice')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByTestId('learn-hint')).toHaveCount(0);
-  await expect(cont).toBeEnabled();
-  // tapping the card again unselects it
-  await page.getByTestId('pack-es').locator('button.choice').click();
-  await expect(cont).toBeDisabled();
+  // the default is "learn it": a tap goes straight to the level
+  await page.getByTestId('pack-es').click();
+  await page.getByTestId('start-level').waitFor();
+  await page.getByRole('button', { name: 'Back' }).click();
+  // "Just try it" → the ticket, no level, no first lesson; Board goes to the Journal (ADR-0029: out of the plan)
+  await page.getByTestId('start-trial').click();
+  await expect(page.getByTestId('start-trial')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByTestId('pack-es').click();
+  await page.getByTestId('start-ticket').waitFor();
+  await expect(page.getByTestId('start-ticket-level')).toHaveText('Just try it');
+  await expect(page.getByTestId('start-skip')).toHaveCount(0);
+  await page.getByTestId('start-go').click();
+  await page.getByTestId('tabbar').waitFor();
+  const langs = (await dump(page, 'lingua-worlds:core', 'profileLangs')) as { lang: string; role: string }[];
+  expect(langs.map((l) => `${l.lang}:${l.role}`)).toEqual(['es:trial']);
 });
 
-test('onboarding first win (ES, taps only): welcome → language → level → 2-minute first lesson → first-win finish → short steps → Journal', async ({ page }) => {
+test('first run (ES, taps only): Welcome → Board → Español → New to it → Board → 2-minute first lesson → finish → the Journal', async ({ page }) => {
   test.setTimeout(150_000);
   await page.goto('./');
-  await page.getByRole('button', { name: 'Let’s start' }).click();
-  await page.getByTestId('pack-es').locator('button.choice').click();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
+  await page.getByTestId('start-board').click();
+  await page.getByTestId('pack-es').click();
+  await page.getByTestId('start-level-new').click();
   await axeBoth(page);
-  await page.getByRole('button', { name: /Start my first lesson/ }).click();
+  await page.getByTestId('start-go').click();
   // a normal engine session: the immersion floor opener comes first
   await page.getByTestId('floor-opener').waitFor();
   await expect(page.getByTestId('lesson-progress')).toBeVisible();
   await passOpener(page);
   await runSession(page, 'es');
   await expect(page.getByTestId('first-win')).toContainText('first lesson');
-  // one source of truth for the daily goal: before the goal step the ring shows the single default (finding 2)
+  // one source of truth for the daily goal: the ring shows the single default (finding 2)
   await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '10');
   await expect(page.getByRole('button', { name: 'One more' })).toHaveCount(0);
   await axeBoth(page);
   const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as { completed: boolean; plannedMinutes: number; langs: string[] }[];
   expect(sessions).toEqual([expect.objectContaining({ completed: true, plannedMinutes: 2, langs: ['es'] })]);
   await page.getByRole('button', { name: 'Done' }).click();
-  // the remaining questions, one per screen, with a progress bar
-  await page.getByRole('heading', { name: 'Daily goal' }).waitFor();
-  await expect(page.getByRole('progressbar')).toBeVisible();
-  await expect(page.getByRole('radio', { name: /10 min/ })).toHaveAttribute('aria-checked', 'true');
-  await page.getByRole('radio', { name: /15 min/ }).click();
-  await axeBoth(page);
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'Your languages' }).waitFor();
-  await axeBoth(page);
-  // stopping halfway keeps safe defaults
-  await page.getByRole('button', { name: 'Later' }).click();
+  // ADR-0086: no more questions after the first lesson — straight to the Journal
   await page.getByTestId('journal').waitFor();
-  await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '15');
+  await expect(page.getByRole('heading', { name: 'Daily goal' })).toHaveCount(0);
   const [profile] = (await dump(page, 'lingua-worlds:core', 'profiles')) as { repertoire: { languages: { lang: string; level: string }[] }; uiLang: string; supportLangs?: string[] }[];
   expect(profile!.repertoire.languages.map((l) => `${l.lang}:${l.level}`)).toEqual(['en:native']);
   // ADR-0059: one help language — the app language, no second gloss-language list
   expect(profile!.uiLang).toBe('en');
   expect(profile!.supportLangs).toBeUndefined();
+});
+
+test('Settings keeps what left the first run (ADR-0086): daily goal, languages you know, keep my data, AI, app language', async ({ page }) => {
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('heading', { name: 'Settings' }).waitFor();
+  await expect(page.getByRole('group', { name: 'App language' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Set up AI & speech/ })).toBeVisible();
+  await expect(page.getByTestId('persist-status')).toBeVisible();
+  const goal = page.getByTestId('daily-goal-setting');
+  await expect(goal.getByRole('button', { name: '10 min', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await goal.getByRole('button', { name: '15 min', exact: true }).click();
+  await expect(goal.getByRole('button', { name: '15 min', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await axeBoth(page);
+  await page.getByTestId('known-row').click();
+  await page.getByRole('heading', { name: 'Languages you know' }).waitFor();
+  await expect(page.getByTestId('rep-en')).toBeVisible();
+  await axeBoth(page);
+  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByTestId('journal').waitFor();
+  await expect(page.getByTestId('goal-ring')).toHaveAttribute('data-goal', '15');
 });
 
 test('tab bar: Journal · Trip · Practice · Library · Me; Library links to #/library/<lang>; axe light and dark', async ({ page }) => {
@@ -170,15 +189,14 @@ test('Trip tab course steps (ES, ADR-0056 phase 4): honest step states, nothing 
 });
 
 // learner check S3: the first lesson wears the journey frame (today's place), and its finish is the journey's calm end —
-// no confetti, no mascot, no stamp yet (ADR-0056 P1); a reload on that finish keeps the remaining onboarding steps.
-test('first lesson: journey frame and a calm finish; a reload on the finish keeps the onboarding steps (ES)', async ({ page }) => {
+// no confetti, no mascot, no stamp yet (ADR-0056 P1); a reload on that finish never starts a second lesson.
+test('first lesson: journey frame and a calm finish; a reload on the finish goes on to the Journal (ES)', async ({ page }) => {
   test.setTimeout(150_000);
   await page.goto('./');
-  await page.getByRole('button', { name: 'Let’s start' }).click();
-  await page.getByTestId('pack-es').locator('button.choice').click();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByTestId('level-es').getByRole('button', { name: 'Just starting', exact: true }).click();
-  await page.getByRole('button', { name: /Start my first lesson/ }).click();
+  await page.getByTestId('start-board').click();
+  await page.getByTestId('pack-es').click();
+  await page.getByTestId('start-level-new').click();
+  await page.getByTestId('start-go').click();
   await page.getByTestId('floor-opener').waitFor();
   await expect(page.getByTestId('lesson').getByTestId('window-view')).toBeVisible();
   await expect(page.getByTestId('lesson-place')).toContainText('Mercado Central');
@@ -195,11 +213,10 @@ test('first lesson: journey frame and a calm finish; a reload on the finish keep
   await axeBoth(page);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/first-lesson-finish.png` });
   await page.reload();
-  // still in the welcome: the finish (or straight the next question), never the Journal with the questions skipped
-  await expect(page.getByTestId('session-finish').or(page.getByRole('heading', { name: 'Daily goal' }))).toBeVisible();
-  await expect(page.getByTestId('journal')).toHaveCount(0);
+  // the finish (or straight the Journal), never a second lesson
+  await expect(page.getByTestId('session-finish').or(page.getByTestId('journal'))).toBeVisible();
   if (await page.getByTestId('session-finish').isVisible()) await page.getByRole('button', { name: 'Done' }).click();
-  await page.getByRole('heading', { name: 'Daily goal' }).waitFor();
+  await page.getByTestId('journal').waitFor();
   const sessions = (await dump(page, 'lingua-worlds:core', 'sessions')) as { completed: boolean }[];
   expect(sessions.filter((x) => x.completed)).toHaveLength(1); // the reload did not start a second lesson
 });

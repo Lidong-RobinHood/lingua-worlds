@@ -138,7 +138,8 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   /** opening scenes the lesson this one continues already showed (and, once planned, this lesson's own) */
   const seenScenes = useRef<string[]>([]);
   const guardLeave = nav.guardLeave;
-  /** learner check S3: a reload on the first lesson's finish — the lesson is done, the welcome goes on */
+  /** learner check S3: a reload on the first lesson's finish — the lesson is done, on to the Journal (ADR-0086: the
+   * first run ends with the first lesson; the other questions live in Settings) */
   const [firstDone, setFirstDone] = useState(false);
   const guarded = id !== 'new' && phase !== 'end' && phase !== 'empty' && !firstDone;
   useEffect(() => {
@@ -151,7 +152,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
     return () => guardLeave(undefined);
   }, [guarded, guardLeave]);
   useEffect(() => {
-    if (firstDone) nav.go('/onboarding/goal', { replace: true });
+    if (firstDone) nav.go('/', { replace: true });
   }, [firstDone, nav]);
 
   useEffect(() => {
@@ -553,7 +554,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   if (phase === 'end') {
     const place = query.first !== '1' ? query.place : undefined;
     const oneMore = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}${place ? `&place=${encodeURIComponent(place)}` : ''}`, { replace: true });
-    const onDone = () => nav.go(query.first === '1' ? '/onboarding/goal' : '/', { replace: true });
+    const onDone = () => nav.go('/', { replace: true });
     const classic = (
       <SessionFinish
         lang={lang}

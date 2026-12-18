@@ -12,6 +12,8 @@ import { useServices } from '../../state/services';
 import { RestoreBackup } from './RestoreBackup';
 import { Appearance } from './Appearance';
 import { WeeklyGoalSetting } from '../rewards/WeeklyGoalSetting';
+import { GOAL_CHOICES, useDailyGoal } from '../../state/goal';
+import { InfoButton } from '../../ui/components/InfoButton';
 
 function dateStr(ms: number, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(ms);
@@ -31,6 +33,8 @@ export function Settings() {
   const [evening, setEvening] = useState(true);
   const [pieces, setPieces] = useState(true);
   const [romanised, setRomanised] = useState(false);
+  // ADR-0086: the daily goal, keeping data and the install tip moved here from the first run
+  const goal = useDailyGoal();
   /** Back returns where Settings was opened from: Me (the Progress tab) or Today */
   const backTo = parsePath(nav.path).query.from === 'me' ? '/progress' : '/';
 
@@ -100,6 +104,7 @@ export function Settings() {
       <h2 className="section-title">{t('settings.profile')}</h2>
       <RowGroup>
         <Row icon="globe" title={t('langs.title')} subtitle={langNames} onClick={() => nav.go('/languages')} />
+        <Row icon="chat" title={t('settings.known')} subtitle={t('settings.knownHelp')} testId="known-row" onClick={() => nav.go('/settings/known')} />
         <div className="list-row row-block">
           <span className="row-title" id="ui-lang-label">
             {t('settings.uiLang')}
@@ -113,6 +118,13 @@ export function Settings() {
 
       <h2 className="section-title">{t('settings.study')}</h2>
       <RowGroup>
+        {/* rendered once the stored goal is read, so the chosen pill does not fade in under a contrast check */}
+        {goal && (
+          <div className="list-row row-block" data-testid="daily-goal-setting">
+            <span className="row-title">{t('goal.title')}</span>
+            <Pills label={t('goal.title')} options={GOAL_CHOICES} value={goal.chosen ?? goal.goal} onChange={(n) => goal.choose(n)} render={(n) => t('home.min', { n })} />
+          </div>
+        )}
         <WeeklyGoalSetting />
         <SwitchRow
           icon="clock"
@@ -161,7 +173,20 @@ export function Settings() {
           />
         </div>
       </RowGroup>
-      <p className="muted small">{persisted ? t('settings.persisted') : t('settings.notPersisted')}</p>
+      <div className="row" style={{ alignItems: 'center', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
+        <p className="muted small grow" data-testid="persist-status" role="status">
+          {persisted ? t('settings.persisted') : t('settings.notPersisted')}
+        </p>
+        {!persisted && (
+          <button type="button" className="btn" data-testid="persist-ask" onClick={() => void s.persistence.persist().then((ok) => (setPersisted(ok), toast.show(ok ? t('welcome.persistOk') : t('welcome.persistNo'))))}>
+            {t('welcome.persistButton')}
+          </button>
+        )}
+        <InfoButton about={t('onb.storage.title')} testId="persist-info">
+          <p>{t('welcome.persist')}</p>
+          <p className="muted small">{t('welcome.install')}</p>
+        </InfoButton>
+      </div>
 
       <h2 className="section-title">{t('ai.settings.title')}</h2>
       <RowGroup>

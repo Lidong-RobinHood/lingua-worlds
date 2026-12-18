@@ -27,6 +27,7 @@ const GrammarQuiz = lazy(() => import('../features/quiz/GrammarQuiz').then((m) =
 const MockExam = lazy(() => import('../features/exam/MockExam').then((m) => ({ default: m.MockExam })));
 const Settings = lazy(() => import('../features/settings/Settings').then((m) => ({ default: m.Settings })));
 const AiSettings = lazy(() => import('../features/settings/AiSettings').then((m) => ({ default: m.AiSettings })));
+const KnownLanguages = lazy(() => import('../features/settings/KnownLanguages').then((m) => ({ default: m.KnownLanguages })));
 const NetworkLog = lazy(() => import('../features/settings/NetworkLog').then((m) => ({ default: m.NetworkLog })));
 const PracticeList = lazy(() => import('../features/write/WriteList').then((m) => ({ default: m.PracticeList })));
 const WritingCoach = lazy(() => import('../features/write/WritingCoach').then((m) => ({ default: m.WritingCoach })));
@@ -192,6 +193,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'talk') screen = <PracticeList key="talk" kind="talk" />;
   else if (head === 'settings' && arg === 'ai') screen = <AiSettings />;
   else if (head === 'settings' && arg === 'netlog') screen = <NetworkLog />;
+  else if (head === 'settings' && arg === 'known') screen = <KnownLanguages />;
   else if (head === 'quests') screen = <QuestBoard />;
   else if (head === 'calendar' && arg) screen = <CalendarView key={arg} lang={arg} />;
   else if (head === 'culture' && arg) screen = <CultureShelf key={arg} lang={arg} />;
