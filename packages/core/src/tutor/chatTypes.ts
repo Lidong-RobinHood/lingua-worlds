@@ -114,6 +114,8 @@ export interface PackChat {
   threadRules?: ThreadRules;
   /** safety: danger recognised from word parts and rules, not only from whole phrases (`chatDanger.ts`) */
   danger?: DangerParts;
+  /** ADR-0102: answers a thread step takes: words per kind of answer, the neutral reactions per kind, and sample answers the validator runs through every step */
+  takes?: ChatTakes;
   /** everyday spellings read as another form before matching ("q" → "que"), `[from, to]` */
   rewrites: [string, string][];
   review: 'unreviewed' | 'approved';
@@ -222,4 +224,17 @@ export interface DangerParts {
   benignRe?: string[];
   /** objects that can "die" (phone, battery): a death word with one of them is no news of a person */
   things?: string[];
+}
+
+export const TAKE_KINDS = ['thing', 'person', 'place', 'time', 'amount', 'reason', 'feeling', 'yesno', 'any'] as const;
+export type TakeKind = (typeof TAKE_KINDS)[number];
+export interface ChatTakes {
+  /** words that make a line this kind of answer (a thing, a person, a place, a time word, an amount, a reason marker, an evaluation) */
+  words: Record<string, string[]>;
+  /** neutral reactions that refer to nothing specific, per kind (at least 3 each); `{word}` is never used */
+  taken: Record<string, ChatLine[]>;
+  /** short generic answers per kind that must be taken by every step of that kind (validator) */
+  samples: Record<string, string[]>;
+  /** frames the validator puts the samples in ("{}", "pues {}", "{}, la verdad"): each sample runs in every frame */
+  frames?: string[];
 }

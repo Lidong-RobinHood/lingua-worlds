@@ -26,6 +26,9 @@ const stepSchema = z
     other: lines(2).optional(),
     again: lines(1),
     back: lines(1).optional(),
+    takes: z.array(z.enum(['thing', 'person', 'place', 'time', 'amount', 'reason', 'feeling', 'yesno', 'any'])).min(1).optional(),
+    then: z.string().regex(/^(@end|@thread:[a-z0-9-]+|[a-z0-9-]+)$/).optional(),
+    taken: lines(3).optional(),
   })
   .strict();
 const threadSchema = z
@@ -33,7 +36,8 @@ const threadSchema = z
     id: slug,
     level: z.enum(['A1', 'A2', 'B1']),
     title: line,
-    opener: z.object({ examples: z.array(z.string().min(1).max(160)).min(5), keys: keys.optional(), react: lines(1), next: z.string().regex(/^[a-z0-9-]+$/) }).strict(),
+    opener: z.object({ examples: z.array(z.string().min(1).max(160)).min(5), keys: keys.optional(), react: lines(1), reactNeg: lines(1).optional(), next: z.string().regex(/^[a-z0-9-]+$/) }).strict(),
+    when: z.enum(['past', 'plan', 'habit', 'any']).optional(),
     first: slug,
     start: lines(1).max(2).optional(),
     other: lines(3).optional(),

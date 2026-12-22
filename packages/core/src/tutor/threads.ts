@@ -38,6 +38,12 @@ export interface RawStep {
   other?: RawLine[];
   /** the same question again, simpler or in other words (ends in a question) */
   again: RawLine[];
+  /** what kind of answer the question takes: thing | person | place | time | amount | reason | feeling | yesno | any (a plausible answer of that kind is taken even when no listed meaning matches) */
+  takes?: string[];
+  /** where a plain taken answer goes on: a step id, `@end` or `@thread:<id>` (default: the first expected meaning's next) */
+  then?: string;
+  /** own "taken" reactions (default: the pack's lines for the kind) */
+  taken?: RawLine[];
   /** "and you?": the partner's own answer; ends with a question that carries the thread on; the step stays */
   back?: RawLine[];
 }
@@ -47,7 +53,9 @@ export interface RawThread {
   /** [target-language title, ...glosses]: shown in reports only */
   title: RawLine;
   /** the learner starts the thread with a statement */
-  opener: { examples: string[]; keys?: string[][]; react: RawLine[]; next: string };
+  opener: { examples: string[]; keys?: string[][]; react: RawLine[]; /** when the learner's line is negated ("I do not cook much"); default: the pack's neutral line */ reactNeg?: RawLine[]; next: string };
+  /** the tense of the opening statement: past | plan | habit | any (default). A thread never starts from a line of another tense. */
+  when?: 'past' | 'plan' | 'habit' | 'any';
   first: string;
   /** only a thread with `start` can be begun by the partner: one statement of its own (no question) said before the first step's question */
   start?: RawLine[];
@@ -81,6 +89,9 @@ export interface Step {
   other: ChatLine[];
   again: ChatLine[];
   back: ChatLine[];
+  takes: string[];
+  then: string;
+  taken: ChatLine[];
 }
 export interface Thread {
   id: string;
@@ -88,7 +99,8 @@ export interface Thread {
   topic: string;
   level: ThreadLevel;
   title: Record<string, string>;
-  opener: { examples: string[]; keys?: string[][]; react: ChatLine[]; next: string };
+  opener: { examples: string[]; keys?: string[][]; react: ChatLine[]; reactNeg: ChatLine[]; next: string };
+  when: 'past' | 'plan' | 'habit' | 'any';
   first: string;
   start: ChatLine[];
   steps: Map<string, Step>;
@@ -122,6 +134,9 @@ export function expandThreadFile(raw: RawThreadFile, file: string, lang: string,
         other: s.other?.length ? lines(s.other, `${s.id}.other`) : threadOther,
         again: lines(s.again, `${s.id}.again`),
         back: lines(s.back ?? [], `${s.id}.back`),
+        takes: s.takes ?? [],
+        then: s.then ?? s.expects[0]?.next ?? '@end',
+        taken: lines(s.taken ?? [], `${s.id}.taken`),
         expects: s.expects.map((e) => ({
           id: e.id,
           ...(e.answer ? { answer: e.answer } : {}),
@@ -140,7 +155,8 @@ export function expandThreadFile(raw: RawThreadFile, file: string, lang: string,
       topic: raw.topic,
       level: t.level,
       title,
-      opener: { examples: t.opener.examples, ...(t.opener.keys ? { keys: t.opener.keys } : {}), react: lines(t.opener.react, 'open'), next: t.opener.next },
+      opener: { examples: t.opener.examples, ...(t.opener.keys ? { keys: t.opener.keys } : {}), react: lines(t.opener.react, 'open'), reactNeg: lines(t.opener.reactNeg ?? [], 'openNeg'), next: t.opener.next },
+      when: t.when ?? 'any',
       first: t.first,
       start: lines(t.start ?? [], 'start'),
       steps,
@@ -159,6 +175,7 @@ export interface ThreadIndexEntry {
   title: string[];
   examples: string[];
   keys?: string[][];
+  when?: 'past' | 'plan' | 'habit';
 }
 export interface ThreadIndex {
   version: 1;
@@ -176,7 +193,7 @@ export function buildThreadIndex(lang: string, support: readonly string[], files
     support: [...support],
     files: files.map((f) => ({ file: f.file, topic: f.raw.topic, bytes: f.bytes })),
     threads: files.flatMap((f) =>
-      f.raw.threads.map((t) => ({ id: t.id, file: f.file, topic: f.raw.topic, level: t.level, title: [...t.title], examples: t.opener.examples, ...(t.opener.keys ? { keys: t.opener.keys } : {}) })),
+      f.raw.threads.map((t) => ({ id: t.id, file: f.file, topic: f.raw.topic, level: t.level, title: [...t.title], examples: t.opener.examples, ...(t.opener.keys ? { keys: t.opener.keys } : {}), ...(t.when && t.when !== 'any' ? { when: t.when } : {}) })),
     ),
   };
 }

@@ -160,11 +160,14 @@
      ],
      "back": [
       [
-       "私は、おにぎりを入れます。あなたは？",
-       "I put in rice balls. And you?",
-       "Ich packe Onigiri ein. Und du?",
-       "我放饭团。你呢？"
+       "私は、おにぎりを入れます。",
+       "I put in rice balls.",
+       "Ich packe Onigiri ein.",
+       "我放饭团。"
       ]
+     ],
+     "takes": [
+      "thing"
      ]
     },
     {
@@ -246,6 +249,18 @@
        ],
        "next": "s3"
       }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "私は、前の晩に自分で作ります。",
+       "I make it myself the night before.",
+       "Ich mache es am Abend davor selbst.",
+       "我前一天晚上自己做。"
+      ]
      ]
     },
     {
@@ -307,6 +322,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "place",
+      "yesno"
+     ],
+     "back": [
+      [
+       "私は、いつもきれいに入れます。",
+       "I always pack it neatly.",
+       "Ich packe es immer ordentlich ein.",
+       "我总是装得很整齐。"
+      ]
      ]
     }
    ],
@@ -472,11 +499,14 @@
      ],
      "back": [
       [
-       "私は、定食をよく食べます。あなたは？",
-       "I often eat a set meal. And you?",
-       "Ich esse oft ein Teishoku. Und du?",
-       "我常吃定食。你呢？"
+       "私は、定食をよく食べます。",
+       "I often eat a set meal.",
+       "Ich esse oft ein Teishoku.",
+       "我常吃定食。"
       ]
+     ],
+     "takes": [
+      "thing"
      ]
     },
     {
@@ -540,6 +570,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "私は、たいていおいしいと思います。",
+       "I usually think it is tasty.",
+       "Ich finde es meistens lecker.",
+       "我通常觉得很好吃。"
+      ]
      ]
     },
     {
@@ -602,9 +644,22 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "私は、デザートがよければ行きます。",
+       "I go if the dessert is good.",
+       "Ich gehe hin, wenn der Nachtisch gut ist.",
+       "如果甜点好吃，我就去。"
+      ]
      ]
     }
-   ]
+   ],
+   "when": "past"
   },
   {
    "id": "asagohan",
@@ -623,7 +678,9 @@
      "今朝は何も食べませんでした",
      "朝にみそしるを飲みます",
      "朝はいつも急いでいます",
-     "あさごはんはトーストです"
+     "あさごはんはトーストです",
+     "朝は何も食べません",
+     "朝は牛乳を飲むだけです"
     ],
     "react": [
      [
@@ -638,6 +695,14 @@
      [
       "朝",
       "あさ"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "そうですか。朝は食べない人もいますね。",
+      "I see. Some people skip breakfast.",
+      "Ich verstehe. Manche frühstücken nicht.",
+      "这样啊，也有人不吃早饭。"
      ]
     ]
    },
@@ -743,11 +808,15 @@
      ],
      "back": [
       [
-       "私は、立ったままお茶を飲みます。あなたは？",
-       "I drink tea standing up. And you?",
-       "Ich trinke im Stehen Tee. Und du?",
-       "我站着喝茶。你呢？"
+       "私は、立ったままお茶を飲みます。",
+       "I drink tea standing up.",
+       "Ich trinke im Stehen Tee.",
+       "我站着喝茶。"
       ]
+     ],
+     "takes": [
+      "place",
+      "yesno"
      ]
     },
     {
@@ -809,6 +878,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "私は、週末だけ変えます。",
+       "I change only at the weekend.",
+       "Ich wechsle nur am Wochenende.",
+       "我只在周末换换口味。"
+      ]
      ]
     }
    ],
@@ -834,7 +915,7 @@
     "examples": [
      "家で料理をします",
      "私は料理が好きです",
-     "今日は自分で作りました",
+     "毎日自分で作っています",
      "毎日じぶんで料理します",
      "夕ごはんを作ります",
      "料理はあまりできません",
@@ -854,6 +935,14 @@
       "料理",
       "りょうり",
       "自炊"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "そうですか。あまり作らなくても、大丈夫です。",
+      "I see. You do not need to cook much.",
+      "Ich verstehe. Man muss nicht viel kochen.",
+      "这样啊，不常做饭也没关系。"
      ]
     ]
    },
@@ -959,11 +1048,15 @@
      ],
      "back": [
       [
-       "私は、卵焼きが得意です。あなたは？",
-       "My best is rolled omelette. And yours?",
-       "Mein bestes Gericht ist Tamagoyaki. Und deines?",
-       "我最拿手玉子烧。你呢？"
+       "私は、卵焼きが得意です。",
+       "My best is rolled omelette.",
+       "Mein bestes Gericht ist Tamagoyaki.",
+       "我最拿手玉子烧。"
       ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
      ]
     },
     {
@@ -1043,6 +1136,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "私は、祖母に習いました。",
+       "I learned from my grandmother.",
+       "Ich habe es von meiner Großmutter gelernt.",
+       "我是跟奶奶学的。"
+      ]
      ]
     }
    ],
@@ -1053,7 +1158,8 @@
      "Ich koche fast jeden Tag.",
      "我几乎每天都做饭。"
     ]
-   ]
+   ],
+   "when": "habit"
   }
  ]
 }

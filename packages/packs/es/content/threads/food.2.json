@@ -20,7 +20,11 @@
      "no me gusta nada el hígado",
      "detesto las cebollas",
      "no me gusta el picante",
-     "no me gustan los mariscos"
+     "no me gustan los mariscos",
+     "no me gusta la coliflor",
+     "no me gusta el brócoli",
+     "no me gusta la berenjena",
+     "odio las espinacas"
     ],
     "react": [
      [
@@ -156,6 +160,18 @@
        ],
        "next": "s2"
       }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "A mí no me gustan las acelgas, desde siempre.",
+       "I do not like chard, ever since I can remember.",
+       "Mangold mag ich nicht, schon immer.",
+       "我不喜欢甜菜，从小就这样。"
+      ]
      ]
     },
     {
@@ -216,6 +232,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Yo probé las acelgas con ajo, y mejor.",
+       "I tried chard with garlic, and it was better.",
+       "Ich habe Mangold mit Knoblauch probiert, und es war besser.",
+       "我试过加蒜的甜菜，好一些。"
+      ]
      ]
     }
    ]
@@ -256,6 +284,14 @@
       "comprar",
       "compras",
       "fruteria"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entiendo, no todos van al mercado.",
+      "I see, not everyone goes to the market.",
+      "Verstehe, nicht jeder geht auf den Markt.",
+      "明白，并不是每个人都去市场。"
      ]
     ]
    },
@@ -363,11 +399,14 @@
      ],
      "back": [
       [
-       "Yo llevo siempre naranjas de aquí. ¿Y tú, qué llevas?",
-       "I always take oranges from here. And you, what do you take?",
-       "Ich nehme immer Orangen von hier mit. Und du, was nimmst du mit?",
-       "我总是买这里的橙子。你呢，买什么？"
+       "Yo llevo siempre naranjas de aquí.",
+       "I always take oranges from here.",
+       "Ich nehme immer Orangen von hier mit.",
+       "我总是买这里的橙子。"
       ]
+     ],
+     "takes": [
+      "thing"
      ]
     },
     {
@@ -429,6 +468,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "feeling",
+      "time"
+     ],
+     "back": [
+      [
+       "Yo voy sin prisa, me gusta mirar.",
+       "I go without hurry, I like to look.",
+       "Ich gehe ohne Eile, ich schaue gern.",
+       "我不着急，喜欢到处看看。"
+      ]
      ]
     }
    ],
@@ -588,6 +639,18 @@
        ],
        "next": "s2"
       }
+     ],
+     "takes": [
+      "amount",
+      "person"
+     ],
+     "back": [
+      [
+       "Yo suelo invitar a cuatro o cinco.",
+       "I usually invite four or five.",
+       "Ich lade meist vier oder fünf ein.",
+       "我通常请四五个人。"
+      ]
      ]
     },
     {
@@ -669,6 +732,17 @@
        ],
        "next": "s3"
       }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo pongo siempre tortilla y ensalada.",
+       "I always put out tortilla and salad.",
+       "Ich stelle immer Tortilla und Salat auf den Tisch.",
+       "我总是摆上土豆饼和沙拉。"
+      ]
      ]
     },
     {
@@ -747,6 +821,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo dejo que traigan el postre.",
+       "I let them bring the dessert.",
+       "Ich lasse sie den Nachtisch mitbringen.",
+       "甜点我让他们带。"
+      ]
      ]
     }
    ]

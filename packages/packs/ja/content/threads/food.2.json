@@ -20,7 +20,11 @@
      "レバーが好きではありません",
      "玉ねぎが苦手です",
      "辛いものが苦手です",
-     "貝が食べられません"
+     "貝が食べられません",
+     "トマトが好きじゃありません",
+     "ピーマンがきらいです",
+     "なすが苦手です",
+     "にんじんが好きではありません"
     ],
     "react": [
      [
@@ -141,6 +145,18 @@
        ],
        "next": "s2"
       }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "私は、ピーマンが昔から苦手です。",
+       "I have disliked green peppers since long ago.",
+       "Paprika mag ich schon lange nicht.",
+       "青椒我从小就不喜欢。"
+      ]
      ]
     },
     {
@@ -202,6 +218,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "私は、いためると食べられます。",
+       "If it is stir-fried, I can eat it.",
+       "Wenn es gebraten ist, kann ich es essen.",
+       "炒过的话我能吃。"
+      ]
      ]
     }
    ]
@@ -243,6 +271,14 @@
       "かいもの",
       "買いました",
       "買います"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "そうですか。買い物をしない人もいますね。",
+      "I see. Some people do not shop.",
+      "Ich verstehe. Manche kaufen kaum ein.",
+      "这样啊，也有人不怎么买东西。"
      ]
     ]
    },
@@ -353,11 +389,14 @@
      ],
      "back": [
       [
-       "私は、いつも豆腐を買います。あなたは？",
-       "I always buy tofu. And you?",
-       "Ich kaufe immer Tofu. Und du?",
-       "我总买豆腐。你呢？"
+       "私は、いつも豆腐を買います。",
+       "I always buy tofu.",
+       "Ich kaufe immer Tofu.",
+       "我总买豆腐。"
       ]
+     ],
+     "takes": [
+      "thing"
      ]
     },
     {
@@ -419,6 +458,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "feeling",
+      "time"
+     ],
+     "back": [
+      [
+       "私は、ゆっくり見て回ります。",
+       "I take my time looking around.",
+       "Ich sehe mich in Ruhe um.",
+       "我慢慢地逛。"
+      ]
      ]
     }
    ],

@@ -855,14 +855,21 @@ thread idea may exist in several languages, but the lines, the examples and the 
 { "version": 1, "topic": "food", "review": "unreviewed",
   "threads": [ { "id": "market-saturday", "level": "A1",
      "title": ["<target>", "<en>", "<de>", "<zh>"],
-     "opener": { "examples": [ >= 5 ways a learner opens it ], "keys": [["word","word"], ["word"]]?, "react": [[line]], "next": "s1" },
+     "opener": { "examples": [ >= 5 ways a learner opens it ], "keys": [["word","word"], ["word"]]?, "react": [[line]],
+                 "reactNeg": [[line]]?,         // when the opening is negated ("I do not cook much"): refers to the "not", never cheerful
+                 "next": "s1" },
+     "when": "past"|"plan"|"habit"|"any"?,       // tense of the opening statement; a thread never starts from a line of another tense
      "start": [[line]]?,                       // only a thread the partner may begin by itself: one statement, no question
      "first": "s1",
      "other": [[line]],                         // >= 3 "anything else" lines for every step without its own
      "steps": [ { "id": "s1", "say": [[line]], "again": [[line]],       // the question, and the same question worded differently
+        "takes": ["thing","person"],                // REQUIRED: what the question takes: thing | person | place | time | amount | reason | feeling | yesno | any
+        "then": "s2"?,                              // where a plain taken answer goes on (default: the first meaning's `next`)
+        "taken": [[line]]?,                         // own reactions for a plain answer (default: the pack's `takes.taken` lines for the kind)
         "expects": [ { "id": "fruit", "examples": [ >= 3 wordings ], "react": [[line]], "next": "s2",
                        "answer": "yes"|"no"?, "facts": ["fact-id"]? } ],
-        "back": [[line]]? } ],                  // the partner's own answer to "and you?", ends in a question; the step stays
+        "back": [[line]] } ],                    // REQUIRED: the partner's own answer to "and you?" (a statement, her real answer to this question);
+                                                // the engine adds the step question again in other words; the step stays
      "recall": [ ["fact-id", target, en, de, zh] ]? } ] }
 line = [target, en, de, zh]        next = "<step id>" | "@end" | "@thread:<id>"
 ```
@@ -871,6 +878,19 @@ line = [target, en, de, zh]        next = "<step id>" | "@end" | "@thread:<id>"
 - `examples` are what real learners write: full sentences, one word, a short answer, with a mistake, without accents, spoken short
   forms, kana and kanji, a typo in a long word; plus **yes/no and short answers** (`answer: "yes"|"no"` makes "sí", "non", "はい" land
   on that meaning, resolved against the question just asked) and **answers with a question back** (use `back`).
+- **An open question takes any plausible answer** (ADR-0102 round 2). A step lists the specific meanings you can react to (`expects`), but
+  when none of them matches and the line is still a plausible answer (a short line in the language, or one of the `takes` kinds recognised
+  by the pack's word lists), the engine reacts with a neutral `taken` line and **goes on** (`then`). Never quote or comment on
+  something you do not know. "I did not understand" is only for really unreadable lines. So do not try to list every answer: write
+  the common specific ones with their own reaction, and make sure `takes` names the kinds the question invites. A negated line
+  ("no cocino mucho") never gets a cheerful reaction (`reactNeg`), a story with death, violence or illness never gets a cheerful one.
+- **"And you?" in any form** ("et toi tu manges quoi ?", "y tú, ¿qué cocinas?", "春子さんは何を食べますか") gets the step's `back` line, then the
+  step question again. Every step needs one.
+- **A new wish or plan inside a thread** ("quiero aprender a…", "来週すしを作りたいです") may open another thread; a plain statement that goes on
+  with the current step is never taken by another thread. Openers carry `when` so "voy a cenar" (plan) never starts "ayer cené".
+- Pack data in `content/chat/chat.json` (`takes`): `words` per kind (food, family, place, time words, reason markers, evaluation words),
+  `taken` lines per kind (3 or more, glossed), `samples` (at least 8 short generic answers per kind) and `frames` that wrap each sample
+  ("{}", "pues {}", "{}, la verdad"); the validator runs every sample in every frame through every step.
 - `keys` (opener): word groups that must all be in the line; they let a free wording of the same thing land on the thread. Give
   them to every opener whose topic has a plain noun or verb; keep them specific ("paella", not "cook").
 - `facts`: when the answer teaches the partner something ("pastry for my mother"), name it; add a `recall` line that asks about it
@@ -927,6 +947,6 @@ dangerous or medical wording never appears in a thread: care and danger answer i
 Schema; every step reachable and no dead end; links exist; 3 to 6 exchanges; four glosses everywhere; one question per line and only in
 `say` / `again` / `back` / `recall`; length per level; no formula openings, no repeated openings, no (near) duplicate partner lines
 (`dice ≥ 0.9` error, `≥ 0.8` warning); register (`threadRules` in `content/chat/chat.json`); no changing facts; no care-sensitive
-example; **every example wording lands on its own meaning in its step and every opener on its own thread** (the confusion list shows
+example; **every step has `takes` and a `back` line; a plain generic answer of every kind it takes (30 per kind: 10 samples × 3 frames) is taken by every step and never ends in "not understood"**; **every example wording lands on its own meaning in its step and every opener on its own thread** (the confusion list shows
 the line, the wanted and the taken meaning, and the confidence); partner-begun threads have a `start` line. After a topic is done,
 write 5 to 7 conversations of about 40 learner turns (TEST_PLAN §6b) **before** running them and judge the replies by reading.

@@ -48,6 +48,14 @@
    neutral "not sure I understood" (honest, never a wrong reaction by design); it cannot answer a question about the partner that has
    no line in the fact sheet. Hosted lines have no recorded audio yet (the device voice reads them).
 
+8. **Round 2: an open question takes any plausible answer (coordinator test, 22 Dec).** A step has `takes` (kinds of answer) and the engine
+   recognises the kinds from the pack's own word lists (`takes` in `chat.json`: words, neutral `taken` lines per kind, samples, frames); a
+   plausible answer without a listed meaning gets a neutral `taken` line and the thread goes on (`then`). "And you?" in any form gets the
+   step's `back` line and the question again; a thread opener has `when` (tense) and `reactNeg`; another thread is opened from inside a
+   thread only by a new wish/plan/dislike, never by a plain continuing statement; a line with death, violence, illness or a negated wish
+   never gets a cheerful reaction; a thing that "dies" (phone, battery) and everyday idioms ("muerto de cansancio", "mort de rire",
+   "疲れて死にそう") are not care. The validator runs 30 generic answers per kind through every step.
+
 ## Consequences
 - New code: `packages/core/src/tutor/{threads,threadSchema,threadCheck,chatDanger}.ts`, `ChatEngine` thread turns, `apps/web/build/packThreads.ts`
   (build and dev server), `packages/providers/src/platform/web/StaticThreadSource.ts`, `tools/chat/chatTools.ts`, `tools/scripts/chat.mjs`.

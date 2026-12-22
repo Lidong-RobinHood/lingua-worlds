@@ -161,11 +161,14 @@
      ],
      "back": [
       [
-       "Yo la hago con pollo y conejo, como en casa. ¿Y la tuya, de qué es?",
-       "I make it with chicken and rabbit, like at home. And yours, what is it?",
-       "Ich mache sie mit Huhn und Kaninchen, wie bei uns zu Hause. Und deine, was ist da drin?",
-       "我用鸡肉和兔肉做，和我家里一样。你的呢，是什么做的？"
+       "Yo la hago con pollo y conejo, como en casa.",
+       "I make it with chicken and rabbit, like at home.",
+       "Ich mache sie mit Huhn und Kaninchen, wie bei uns zu Hause.",
+       "我用鸡肉和兔肉做，和我家里一样。"
       ]
+     ],
+     "takes": [
+      "thing"
      ]
     },
     {
@@ -250,6 +253,18 @@
        ],
        "next": "s3"
       }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo la como con mi familia, siempre se pica de todo.",
+       "I eat it with my family, everyone picks from the pan.",
+       "Ich esse sie mit meiner Familie, jeder nimmt aus der Pfanne.",
+       "我和家人一起吃，大家一起从锅里夹。"
+      ]
      ]
     },
     {
@@ -329,6 +344,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "place",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo la hago fuera, con leña, si hace buen tiempo.",
+       "I make it outside over wood, if the weather is good.",
+       "Ich mache sie draußen über Holz, wenn das Wetter gut ist.",
+       "天气好的话我在外面用木柴做。"
+      ]
      ]
     }
    ],
@@ -488,11 +515,14 @@
      ],
      "back": [
       [
-       "Yo suelo pedir el menú del día. ¿Y tú, qué pediste?",
-       "I usually order the set menu. And you, what did you order?",
-       "Ich bestelle meist das Tagesmenü. Und du, was hast du bestellt?",
-       "我常点当日套餐。你呢，点了什么？"
+       "Yo suelo pedir el menú del día.",
+       "I usually order the set menu.",
+       "Ich bestelle meist das Tagesmenü.",
+       "我常点当日套餐。"
       ]
+     ],
+     "takes": [
+      "thing"
      ]
     },
     {
@@ -555,6 +585,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo casi siempre salgo contenta del restaurante.",
+       "I nearly always leave the restaurant happy.",
+       "Ich verlasse das Restaurant fast immer zufrieden.",
+       "我几乎总是高兴地离开餐厅。"
+      ]
      ]
     },
     {
@@ -616,9 +658,22 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Yo vuelvo si el postre es bueno.",
+       "I go back if the dessert is good.",
+       "Ich gehe wieder hin, wenn der Nachtisch gut ist.",
+       "如果甜点好吃，我就会再去。"
+      ]
      ]
     }
-   ]
+   ],
+   "when": "past"
   },
   {
    "id": "desayuno",
@@ -637,7 +692,12 @@
      "desayuno todos los días",
      "siempre desayuno leche con galletas",
      "desayuno muy poco",
-     "desayuno un café"
+     "desayuno un café",
+     "por la mañana tomo un café",
+     "solo tomo un café por la mañana",
+     "por las mañanas solo café",
+     "tomo un café y ya",
+     "a primera hora un café"
     ],
     "react": [
      [
@@ -654,6 +714,14 @@
       "desayunar",
       "desayunado",
       "desayunamos"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Vale, hay quien no desayuna.",
+      "Okay, some people skip breakfast.",
+      "Okay, manche frühstücken nicht.",
+      "好的，有些人不吃早饭。"
      ]
     ]
    },
@@ -759,11 +827,15 @@
      ],
      "back": [
       [
-       "Yo lo tomo en el mercado, de pie. ¿Y tú?",
-       "I have mine at the market, standing. And you?",
-       "Ich frühstücke auf dem Markt, im Stehen. Und du?",
-       "我在市场上站着吃。你呢？"
+       "Yo lo tomo en el mercado, de pie.",
+       "I have mine at the market, standing.",
+       "Ich frühstücke auf dem Markt, im Stehen.",
+       "我在市场上站着吃。"
       ]
+     ],
+     "takes": [
+      "place",
+      "yesno"
      ]
     },
     {
@@ -824,6 +896,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Yo cambio los fines de semana: churros.",
+       "I change at the weekend: churros.",
+       "Am Wochenende wechsle ich: Churros.",
+       "周末我会换：吃吉事果。"
+      ]
      ]
     }
    ],
@@ -872,6 +956,14 @@
       "cocina",
       "cocinamos",
       "cocinas"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Vale, no hace falta cocinar mucho para comer bien.",
+      "Fine, you do not need to cook much to eat well.",
+      "Gut, man muss nicht viel kochen, um gut zu essen.",
+      "好的，不用常做饭也能吃好。"
      ]
     ]
    },
@@ -978,11 +1070,15 @@
      ],
      "back": [
       [
-       "Yo hago una buena tortilla. ¿Y a ti, qué te sale bien?",
-       "I make a good potato omelette. And you, what works for you?",
-       "Ich mache eine gute Tortilla. Und dir, was gelingt dir?",
-       "我的土豆饼做得不错。你呢，什么做得好？"
+       "Yo hago una buena tortilla.",
+       "I make a good potato omelette.",
+       "Ich mache eine gute Tortilla.",
+       "我的土豆饼做得不错。"
       ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
      ]
     },
     {
@@ -1062,6 +1158,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "A mí me enseñó mi abuela, con paciencia.",
+       "My grandmother taught me, with patience.",
+       "Mir hat es meine Großmutter beigebracht, mit Geduld.",
+       "是我奶奶教我的，很有耐心。"
+      ]
      ]
     }
    ],
@@ -1072,7 +1180,8 @@
      "Ich koche fast jeden Tag.",
      "我几乎每天都做饭。"
     ]
-   ]
+   ],
+   "when": "habit"
   }
  ]
 }

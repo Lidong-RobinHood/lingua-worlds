@@ -54,7 +54,9 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   private readonly rewriteRes: [RegExp, string][] = [];
   // ADR-0102 threads
   private lib: ThreadLibrary | undefined;
-  private act: { thread: Thread; step: string; misses: number } | undefined;
+  private act: { thread: Thread; step: string; misses: number; fresh?: boolean } | undefined;
+  /** the step a thread ended at in the last turn: an "and you?" right after it still belongs to that step */
+  private prevEnd: { thread: Thread; step: string } | undefined;
   private readonly threadsDone = new Set<string>();
   private readonly facts = new Set<string>();
   private level: ThreadLevel = 'A2';
@@ -253,6 +255,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const negLine = this.any(line, c.neg ?? []) && !this.any(line, c.negOk ?? []);
     let mood: ChatMood = this.any(line, c.dislike) ? 'dislike' : this.any(line, c.like) ? 'like' : this.any(line, c.plan, 8) ? 'plan' : this.any(line, c.past, 8) ? 'past' : 'mention';
     if (negLine && mood === 'like') mood = 'dislike';
+    this.lastNeg = this.any(line, c.neg ?? []) && !this.any(line, c.negOk ?? []);
     const asks = ABOUT_KEYS.filter((k) => this.data.about[k].ask.some((ph) => this.phrase(line, ph, false, 99)) && !(k === 'name' && name) && !(k === 'from' && place));
     const question = /[?？]/.test(raw) || (!name && !place && c.ask.some((ph) => (NO_SPACE_SCRIPT.test(ph) || this.prep(ph).tokens.length > 1 ? this.phrase(line, ph) : this.startsWith(line, [ph]))));
     const short = this.short(line);
@@ -651,10 +654,19 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       kind = 'deflect';
       unclear = true;
     } else {
-      // not understood: say so in simple words (quoting a very short line), never pretend
-      first = this.notUnderstood(raw, slots());
-      kind = 'unclear';
-      unclear = true;
+      // a short plausible answer to the partner's own question ("desde pequeña", "oui, avec du beurre"): taken, never "not understood"
+      const stub: Step = { id: '', say: [], expects: [], other: [], again: [], back: [], takes: [], then: '@end', taken: [] };
+      const pk = this.data.takes && this.lib ? this.plausibleKind(stub, raw, r) : undefined;
+      const pool = pk ? this.data.takes?.taken[pk] ?? this.data.takes?.taken.any : undefined;
+      if (pool?.length && this.pick(pool, slots())) {
+        first = this.pick(pool, slots());
+        kind = 'react';
+      } else {
+        // not understood: say so in simple words (quoting a very short line), never pretend
+        first = this.notUnderstood(raw, slots());
+        kind = 'unclear';
+        unclear = true;
+      }
     }
 
     if (unclear) this.misses += 1;
@@ -727,6 +739,20 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
 
   // ------------------------------------------------------------------ threads (ADR-0102)
   /** Attach the hosted threads of this language (the library holds the small index; files come when a topic is near). */
+  /** The tense of a learner line as the opener `when` field sees it: a plan, a past event or neither (habit). */
+  tenseOf(raw: string): 'past' | 'plan' | 'habit' {
+    const line = this.prep(raw);
+    const past = this.any(line, this.data.cues.past, 8);
+    const plan = this.any(line, this.data.cues.plan, 8);
+    return plan && !past ? 'plan' : past && !plan ? 'past' : 'habit';
+  }
+  /** Validator and simulator only: put the conversation inside a step of a thread, as if the learner had just opened it. */
+  async enterStep(threadId: string, stepId: string): Promise<boolean> {
+    const t = this.lib?.thread(threadId);
+    if (!t || !t.steps.has(stepId)) return false;
+    this.act = { thread: t, step: stepId, misses: 0 };
+    return true;
+  }
   attachThreads(lib: ThreadLibrary): void {
     this.lib = lib;
     lib.buildShortlist((t) => this.prep(this.rewrite(t)));
@@ -782,7 +808,12 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (!lib) return undefined;
     const line = this.prep(raw);
     if (!line.dense) return undefined;
-    const cands = lib.shortlist(line, (t) => this.prep(this.rewrite(t))).filter((c) => (opts.all || !this.threadsDone.has(c.id)) && c.id !== opts.except);
+    const cc = this.data.cues;
+    const past = this.any(line, cc.past, 8);
+    const plan = this.any(line, cc.plan, 8);
+    // a thread never starts from a line of another tense ("voy a cenar" is no "ayer cené")
+    const tenseOk = (w: 'past' | 'plan' | 'habit' | undefined) => !w || opts.all || (w === 'past' ? !(plan && !past) : w === 'plan' ? !(past && !plan) : !(past || plan));
+    const cands = lib.shortlist(line, (t) => this.prep(this.rewrite(t))).filter((c) => (opts.all || !this.threadsDone.has(c.id)) && c.id !== opts.except && tenseOk(c.when));
     if (!cands.length) return undefined;
     const m = this.matcher.match(raw, cands.map((c) => ({ id: c.id, accepts: c.examples.map((e) => this.rewrite(e)), required: c.keys })));
     return m.best ? { id: m.best.id, confidence: m.best.confidence, verdict: m.verdict } : undefined;
@@ -815,23 +846,27 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const run = line.chars || NO_SPACE_SCRIPT.test(line.dense) ? /[\p{Script=Katakana}ー]{2,}|\p{Script=Han}{2,}/u.exec(raw)?.[0] : undefined;
     if (run) return clean(run, 20);
     if (line.chars) return undefined;
-    const long = [...line.tokens].sort((x, y) => Array.from(y).length - Array.from(x).length)[0];
+    // never a function word or a form of a cue word ("porque", "manges"), never punctuation
+    const fn = new Set<string>();
+    for (const list of Object.values(this.data.cues)) if (Array.isArray(list)) for (const w of list) if (typeof w === 'string') for (const t of this.prep(w).tokens) fn.add(t);
+    const long = [...line.tokens].filter((t) => !fn.has(t) && /^[\p{L}\p{M}]+$/u.test(t)).sort((x, y) => Array.from(y).length - Array.from(x).length)[0];
     if (!long || Array.from(long).length < 5) return undefined;
-    return clean(raw.split(/\s+/).find((w) => this.prep(w).dense === long) ?? long, 20);
+    return clean((raw.split(/\s+/).find((w) => this.prep(w).dense === long) ?? long).replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, ''), 20);
   }
   private sayStep(thread: Thread, id: string): TutorText | undefined {
     const st = thread.steps.get(id);
     if (!st) return undefined;
-    this.act = { thread, step: id, misses: 0 };
+    this.act = { thread, step: id, misses: 0, ...(this.act?.fresh && this.act.thread === thread && this.act.step === id ? { fresh: true } : {}) };
     return this.again(st.say);
   }
   private beginThread(thread: Thread, from: string): TutorText | undefined {
-    this.act = { thread, step: from, misses: 0 };
+    this.act = { thread, step: from, misses: 0, fresh: true };
     if (this.topics.has(thread.topic)) this.current = thread.topic;
     return this.sayStep(thread, from);
   }
   private endThread(thread: Thread): void {
     this.endedAt = this.learnerTurns;
+    this.prevEnd = this.act ? { thread, step: this.act.step } : undefined;
     this.threadsDone.add(thread.id);
     this.act = undefined;
   }
@@ -871,19 +906,27 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
         return undefined;
       }
       // "and you?": the partner's own answer, the step stays
-      if (r.back && this.short(line) && (!(line.chars || NO_SPACE_SCRIPT.test(line.dense)) || Array.from(line.dense).length <= 9) && step.back.length) {
-        const b = this.again(step.back, slots);
-        if (b) return { first: b, second: undefined };
+      // ("et toi, tu manges quoi ?", "春子さんは何を食べますか"): the line starts with "and you?" in any form
+      // (a thread the partner began a moment ago and the learner has not answered yet: the "and you?" is about the thread that just ended)
+      const fresh = !!this.act.fresh;
+      this.act.fresh = false;
+      const backOf = fresh && this.prevEnd && this.learnerTurns - this.endedAt <= 1 && this.prevEnd.thread.steps.get(this.prevEnd.step)?.back.length ? this.prevEnd.thread.steps.get(this.prevEnd.step)! : step;
+      if (backOf.back.length && (this.startsWith(line, this.data.cues.back) || (r.back && this.short(line)))) {
+        const b = this.again(backOf.back, slots);
+        if (b) return { first: b, second: this.again(step.again, slots) };
       }
       const m = this.stepMatch(step, raw, r);
       if (m) return this.takeExpect(thread, m.expect, slots);
-      // the learner changes the subject: another thread's opener wins over a vague reading of this step
-      const o = this.openerMatch(raw, { except: thread.id });
+      const kinds0 = this.answerKinds(step, raw, r, true);
+      // a new wish or plan ("quiero aprender a…", "来週すしを作りたいです") may open another thread; a plain statement that goes on with this step is not stolen
+      const c0 = this.data.cues;
+      const newWish = !r.yes && !r.no && (this.any(line, c0.plan, 8) || r.mood === 'plan' || r.mood === 'dislike' || (r.mood === 'like' && !kinds0.length));
+      const o = newWish || !kinds0.length ? this.openerMatch(raw, { except: thread.id }) : undefined;
       if (o?.verdict === 'match') {
         const t = lib.thread(o.id);
         if (t) return this.takeOpener(t);
       }
-      if (r.asks.length && hadName && hadPlace) {
+      if (r.asks.length && r.question && hadName && hadPlace) {
         // a question to the partner: its fact sheet, then the same question again
         const key = r.asks.find((k) => !this.aboutAnswered.has(k));
         if (key) {
@@ -893,7 +936,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
           return { first: this.fill(l, slots), second: this.again(step.again, slots) };
         }
       }
-      const elsewhere = r.topics[0] && r.topics[0].id !== thread.topic && !r.yes && !r.no;
+      const kinds = kinds0;
+      const plain = r.dunno || r.feel === 'bad' || !hadName || !hadPlace ? undefined : this.plausibleKind(step, raw, r, newWish ? ['any'] : this.answerKinds(step, raw, r));
+      if (plain) return this.takeGeneric(thread, step, newWish ? 'any' : kinds0[0] ?? 'any', slots);
+      const elsewhere = r.topics[0] && r.topics[0].id !== thread.topic && !r.yes && !r.no && !kinds.length;
       if (r.dunno || elsewhere || !hadName || !hadPlace || r.feel === 'bad') {
         this.act = undefined;
         return undefined;
@@ -918,9 +964,65 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     }
     return undefined;
   }
+  /** kinds of answer the pack's word lists find in the line, limited to what the step takes */
+  answerKinds(step: Step, raw: string, r: ChatReading, own = false): string[] {
+    const tk = this.data.takes;
+    if (!tk) return [];
+    const line = this.prep(raw);
+    const order = [...step.takes.filter((k) => k !== 'any'), ...Object.keys(tk.words).filter((k) => !step.takes.includes(k))];
+    const out: string[] = [];
+    for (const k of order) {
+      if (own && !step.takes.includes(k)) continue;
+      const ws = tk.words[k] ?? [];
+      if (ws.some((w) => this.phrase(line, w, false, 99)) || ((k === 'amount' || k === 'time') && /\d/.test(raw))) out.push(k);
+    }
+    if (r.yes && (!own || step.takes.includes('yesno'))) out.unshift('yesno');
+    return out;
+  }
+  private knownTokens?: Set<string>;
+  private known(): Set<string> {
+    if (this.knownTokens) return this.knownTokens;
+    const out = new Set<string>();
+    const add = (t: string) => {
+      for (const tok of this.prep(t).tokens) out.add(tok);
+    };
+    for (const list of Object.values(this.data.cues)) if (Array.isArray(list)) for (const w of list) if (typeof w === 'string') add(w);
+    for (const t of this.data.topics) for (const w of t.words) add(w);
+    for (const ws of Object.values(this.data.takes?.words ?? {})) for (const w of ws) add(w);
+    for (const ls of Object.values(this.data.general)) for (const l of ls) add(l.text);
+    this.knownTokens = out;
+    return out;
+  }
+  /** A line that is a plausible answer to this step's question although no listed meaning matched: a short answer in the language, or one of the kinds. Never a question, never gibberish. */
+  plausibleKind(step: Step, raw: string, r: ChatReading, kinds: string[] = this.answerKinds(step, raw, r)): string | undefined {
+    if (r.question || r.asks.length || r.bye) return undefined;
+    if (kinds.length) return kinds[0];
+    const line = this.prep(raw);
+    const chars = line.chars || NO_SPACE_SCRIPT.test(line.dense);
+    if (chars) {
+      const n = Array.from(line.dense).length;
+      const wordy = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(line.dense);
+      return wordy && n >= 2 && n <= 18 ? 'any' : undefined;
+    }
+    const toks = line.tokens;
+    if (!toks.length || toks.length > 9) return undefined;
+    const wordlike = toks.filter((t) => Array.from(t).length >= 2 && /[aeiouyàâäéèêëîïôöùûüœ]/i.test(t));
+    if (wordlike.length * 2 < toks.length) return undefined;
+    const kn = this.known();
+    const known = toks.filter((t) => kn.has(t)).length;
+    return toks.length <= 5 || known / toks.length >= (toks.length > 6 ? 0.45 : 0.3) ? 'any' : undefined;
+  }
+  /** A plausible answer without a listed meaning: a neutral reaction for its kind, and the thread goes on. */
+  private takeGeneric(thread: Thread, step: Step, kind: string, slots: { name?: string; place?: string }): { first: TutorText | undefined; second?: TutorText | undefined } {
+    const pool = step.taken.length ? step.taken : this.data.takes?.taken[kind] ?? this.data.takes?.taken.any ?? [];
+    return this.takeExpect(thread, { id: '*', examples: [], react: pool, next: step.then, facts: [] }, slots);
+  }
+  private lastNeg = false;
   private takeOpener(t: Thread): { first: TutorText | undefined; second: TutorText | undefined } {
     this.opened.add(t.topic);
-    const first = this.again(t.opener.react);
+    // a negated opening ("no cocino mucho"): her own neutral line, never the cheerful one
+    const neg = this.lastNeg;
+    const first = neg ? (t.opener.reactNeg.length ? this.again(t.opener.reactNeg) : this.general('negAck')) : this.again(t.opener.react);
     this.act = { thread: t, step: t.opener.next, misses: 0 };
     if (this.topics.has(t.topic)) this.current = t.topic;
     return { first, second: this.sayStep(t, t.opener.next) };

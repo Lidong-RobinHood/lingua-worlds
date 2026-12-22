@@ -60,7 +60,7 @@ describe('threads', () => {
   it('anything else never pretends to understand; it may quote the learner\'s word and asks again; the second miss leaves the thread', async () => {
     const { e } = await make(true, 2);
     say(e, 'hoy perdí el autobús');
-    const t = say(e, 'amarillo cortina verde');
+    const t = say(e, 'qqq zzz kkk');
     expect(t.kind).toBe('thread');
     expect(t.lines).toHaveLength(2);
     expect(text(t)).not.toMatch(/Qué pesadez|Menos mal/);

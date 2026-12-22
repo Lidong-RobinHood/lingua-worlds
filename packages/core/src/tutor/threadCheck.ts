@@ -173,7 +173,7 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
     }
     const q = (l.text.match(Q) ?? []).length;
     if (q > 1) err(`${where}: more than one question in one line ("${l.text}")`);
-    if ((kind === 'say' || kind === 'again' || kind === 'back' || kind === 'recall') && !ENDQ.test(l.text)) err(`${where}: a ${kind} line must end in a question ("${l.text}")`);
+    if ((kind === 'say' || kind === 'again' || kind === 'recall') && !ENDQ.test(l.text)) err(`${where}: a ${kind} line must end in a question ("${l.text}")`);
     if ((kind === 'react' || kind === 'open' || kind === 'other') && q) err(`${where}: a ${kind} line must not ask (the next question follows it): "${l.text}"`);
     // length per level
     const lim = THREAD_LIMITS[t.level];
@@ -230,6 +230,53 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
           else if (d >= 0.8 && a.x.kind === b.x.kind) warn(`${a.x.line.id} and ${b.x.line.id}: very similar (${d.toFixed(2)}): "${a.x.line.text}" / "${b.x.line.text}"`);
         }
     }
+  }
+
+  // ---- ADR-0102 round 2: what each step takes, and that a plain answer of that kind is always taken (never "not understood")
+  const tk = data.takes;
+  for (const t of threads) {
+    for (const s of t.steps.values()) {
+      const where = `${t.id}/${s.id}`;
+      if (!s.takes.length) {
+        err(`${where}: no \`takes\` (what kind of answer the question takes: thing, person, place, time, amount, reason, feeling, yesno, any)`);
+        continue;
+      }
+      if (!tk) {
+        err(`${where}: the pack has no \`takes\` data (words, taken lines and samples per kind)`);
+        continue;
+      }
+      if (!s.back.length && s.say.some((l) => /\?|？/.test(l.text))) err(`${where}: no \`back\` line (the partner's own answer to "and you?"; the question is asked again after it)`);
+      for (const b of s.back) if (ENDQ.test(b.text)) warn(`${b.id}: a back line is the partner's own answer, a statement (the step question follows by itself)`);
+      for (const kind of s.takes) {
+        const pool = s.taken.length ? s.taken : tk.taken[kind] ?? [];
+        if (pool.length < 3) err(`${where}: kind "${kind}" has fewer than 3 \`taken\` lines (in the pack data or in the step)`);
+        const base = tk.samples[kind] ?? [];
+        if (base.length < 8) err(`${where}: the pack has fewer than 8 sample answers for kind "${kind}"`);
+        const frames = tk.frames?.length ? tk.frames : ['{}'];
+        let bad = 0;
+        let n = 0;
+        for (const b of base)
+          for (const f of frames) {
+            const ex = f.replace('{}', b);
+            n++;
+            const raw = engine.normalise(ex);
+            const r = engine.read(raw);
+            const ok = !!engine.stepMatch(s, raw, r) || (!r.care && !r.asks.length && !r.back && !r.question && engine.plausibleKind(s, raw, r) !== undefined);
+            if (!ok) {
+              bad++;
+              if (bad <= 3) err(`${where}: a plain ${kind} answer would end in "not understood": "${ex}"`);
+            }
+          }
+        stats.examples += n;
+        if (bad > 3) err(`${where}: ${bad} of ${n} plain ${kind} answers would end in "not understood"`);
+      }
+    }
+    // the tense an opener takes: no example of another tense
+    if (t.when !== 'any')
+      for (const ex of t.opener.examples) {
+        const w = engine.tenseOf(ex);
+        if (w !== t.when) warn(`${t.id}/opener: example "${ex}" reads as ${w}, the thread says when=${t.when}`);
+      }
   }
 
   // ---- THE KEY CHECK: every example lands on its own meaning

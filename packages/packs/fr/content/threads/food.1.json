@@ -160,11 +160,14 @@
      ],
      "back": [
       [
-       "Moi, je fais un gratin dauphinois, comme à Lyon. Et toi ?",
-       "I make a gratin dauphinois, like in Lyon. And you?",
-       "Ich mache einen Gratin dauphinois, wie in Lyon. Und du?",
-       "我做土豆焗菜，像里昂那样。你呢？"
+       "Moi, je fais un gratin dauphinois, comme à Lyon.",
+       "I make a gratin dauphinois, like in Lyon.",
+       "Ich mache einen Gratin dauphinois, wie in Lyon.",
+       "我做土豆焗菜，像里昂那样。"
       ]
+     ],
+     "takes": [
+      "thing"
      ]
     },
     {
@@ -249,6 +252,18 @@
        ],
        "next": "s3"
       }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, je le mange en famille, tout le monde se sert.",
+       "I eat it with family, everyone helps themselves.",
+       "Ich esse es mit der Familie, jeder nimmt sich.",
+       "我和家人一起吃，大家自己取。"
+      ]
      ]
     },
     {
@@ -312,6 +327,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "place",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, je mets toujours une salade verte à côté.",
+       "I always put a green salad next to it.",
+       "Ich stelle immer einen grünen Salat dazu.",
+       "我总是配一份绿色沙拉。"
+      ]
      ]
     }
    ],
@@ -341,7 +368,7 @@
      "je suis allé dans un nouveau restaurant",
      "hier j’ai mangé dans une brasserie",
      "on est sortis dîner hier",
-     "ce midi j’ai mangé au restaurant avec mes amis",
+     "hier midi j’ai mangé au restaurant avec mes amis",
      "hier soir on a dîné au restaurant"
     ],
     "react": [
@@ -468,11 +495,14 @@
      ],
      "back": [
       [
-       "Moi, je prends souvent le plat du jour. Et toi, tu as pris quoi ?",
-       "I often take the dish of the day. And you, what did you have?",
-       "Ich nehme oft das Tagesgericht. Und du, was hattest du?",
-       "我常点今日特餐。你呢，点了什么？"
+       "Moi, je prends souvent le plat du jour.",
+       "I often take the dish of the day.",
+       "Ich nehme oft das Tagesgericht.",
+       "我常点今日特餐。"
       ]
+     ],
+     "takes": [
+      "thing"
      ]
     },
     {
@@ -536,6 +566,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, je sors presque toujours content du resto.",
+       "I nearly always leave the restaurant happy.",
+       "Ich gehe fast immer zufrieden aus dem Restaurant.",
+       "我几乎总是高兴地离开餐厅。"
+      ]
      ]
     },
     {
@@ -597,9 +639,22 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, j’y retourne si le dessert est bon.",
+       "I go back if the dessert is good.",
+       "Ich gehe wieder hin, wenn der Nachtisch gut ist.",
+       "如果甜点好吃，我就会再去。"
+      ]
      ]
     }
-   ]
+   ],
+   "when": "past"
   },
   {
    "id": "petit-dejeuner",
@@ -618,7 +673,11 @@
      "le matin je mange du pain",
      "je prends un croissant le dimanche",
      "je mange très peu le matin",
-     "je bois un café le matin"
+     "je bois un café le matin",
+     "le matin je prends juste un café",
+     "le matin je ne mange rien",
+     "je prends juste un jus d’orange le matin",
+     "au petit déjeuner, un café"
     ],
     "react": [
      [
@@ -639,6 +698,14 @@
       "dejeuner",
       "dejeune",
       "dejeuné"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "D’accord, certains sautent le petit-déjeuner.",
+      "Okay, some people skip breakfast.",
+      "Okay, manche frühstücken nicht.",
+      "好的，有些人不吃早饭。"
      ]
     ]
    },
@@ -744,11 +811,15 @@
      ],
      "back": [
       [
-       "Moi, je prends le mien debout au marché. Et toi ?",
-       "I have mine standing at the market. And you?",
-       "Ich frühstücke im Stehen auf dem Markt. Und du?",
-       "我在市场上站着吃。你呢？"
+       "Moi, je prends le mien debout au marché.",
+       "I have mine standing at the market.",
+       "Ich frühstücke im Stehen auf dem Markt.",
+       "我在市场上站着吃。"
       ]
+     ],
+     "takes": [
+      "place",
+      "yesno"
      ]
     },
     {
@@ -809,6 +880,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je change le week-end : des croissants.",
+       "I change at the weekend: croissants.",
+       "Am Wochenende wechsle ich: Croissants.",
+       "周末我会换：吃羊角面包。"
+      ]
      ]
     }
    ],
@@ -858,6 +941,14 @@
       "prépare",
       "prepare",
       "préparer"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "D’accord, pas besoin de beaucoup cuisiner pour bien manger.",
+      "Okay, you do not need to cook much to eat well.",
+      "Gut, man muss nicht viel kochen, um gut zu essen.",
+      "好的，不用常做饭也能吃好。"
      ]
     ]
    },
@@ -964,11 +1055,15 @@
      ],
      "back": [
       [
-       "Moi, je fais une bonne omelette. Et toi ?",
-       "I make a good omelette. And you?",
-       "Ich mache ein gutes Omelett. Und du?",
-       "我的煎蛋卷不错。你呢？"
+       "Moi, je fais une bonne omelette.",
+       "I make a good omelette.",
+       "Ich mache ein gutes Omelett.",
+       "我的煎蛋卷不错。"
       ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
      ]
     },
     {
@@ -1048,6 +1143,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, c’est ma grand-mère qui m’a appris.",
+       "As for me, my grandmother taught me.",
+       "Mir hat es meine Großmutter beigebracht.",
+       "我是奶奶教我的。"
+      ]
      ]
     }
    ],
@@ -1058,7 +1165,8 @@
      "Ich koche fast jeden Abend.",
      "我几乎每天晚上都做饭。"
     ]
-   ]
+   ],
+   "when": "habit"
   }
  ]
 }

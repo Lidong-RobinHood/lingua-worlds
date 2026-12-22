@@ -20,7 +20,11 @@
      "je n’aime pas du tout le foie",
      "je déteste les oignons",
      "je n’aime pas le piquant",
-     "je n’aime pas les fruits de mer"
+     "je n’aime pas les fruits de mer",
+     "je déteste les haricots verts",
+     "je n’aime pas les épinards",
+     "je n’aime pas les choux",
+     "je déteste le chou-fleur"
     ],
     "react": [
      [
@@ -156,6 +160,18 @@
        ],
        "next": "s2"
       }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, je n’ai jamais aimé les épinards.",
+       "I never liked spinach.",
+       "Ich mochte noch nie Spinat.",
+       "我从来不喜欢菠菜。"
+      ]
      ]
     },
     {
@@ -216,6 +232,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, j’ai essayé les épinards à la crème, c’était mieux.",
+       "I tried creamed spinach, it was better.",
+       "Ich habe Rahmspinat probiert, das war besser.",
+       "我试过奶油菠菜，好一些。"
+      ]
      ]
     }
    ]
@@ -257,6 +285,14 @@
       "achète",
       "acheter",
       "achete"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Je vois, tout le monde ne va pas au marché.",
+      "I see, not everyone goes to the market.",
+      "Verstehe, nicht jeder geht auf den Markt.",
+      "明白，并不是每个人都去市场。"
      ]
     ]
    },
@@ -364,11 +400,14 @@
      ],
      "back": [
       [
-       "Moi, je prends du fromage de chèvre. Et toi ?",
-       "I take goat cheese. And you?",
-       "Ich nehme Ziegenkäse. Und du?",
-       "我买山羊奶酪。你呢？"
+       "Moi, je prends du fromage de chèvre.",
+       "I take goat cheese.",
+       "Ich nehme Ziegenkäse.",
+       "我买山羊奶酪。"
       ]
+     ],
+     "takes": [
+      "thing"
      ]
     },
     {
@@ -430,6 +469,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "feeling",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je flâne, j’aime regarder les étals.",
+       "I stroll, I like looking at the stalls.",
+       "Ich schlendere, ich schaue gern die Stände an.",
+       "我慢慢逛，喜欢看摊位。"
+      ]
      ]
     }
    ],
@@ -591,6 +642,18 @@
        ],
        "next": "s2"
       }
+     ],
+     "takes": [
+      "amount",
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, j’invite d’habitude quatre ou cinq personnes.",
+       "I usually invite four or five people.",
+       "Ich lade meist vier oder fünf Leute ein.",
+       "我通常请四五个人。"
+      ]
      ]
     },
     {
@@ -672,6 +735,17 @@
        ],
        "next": "s3"
       }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, je mets toujours une quiche et une salade.",
+       "I always put out a quiche and a salad.",
+       "Ich stelle immer eine Quiche und einen Salat auf den Tisch.",
+       "我总是摆上咸派和沙拉。"
+      ]
      ]
     },
     {
@@ -750,6 +824,18 @@
        ],
        "next": "@end"
       }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, je laisse mes amis apporter le dessert.",
+       "I let my friends bring the dessert.",
+       "Ich lasse meine Freunde den Nachtisch mitbringen.",
+       "甜点我让朋友们带。"
+      ]
      ]
     }
    ]

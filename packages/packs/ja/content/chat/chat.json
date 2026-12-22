@@ -20,6 +20,9 @@
    },
    {
     "re": "([\\p{Script=Han}\\p{Script=Katakana}\\p{Script=Latin}ー]{1,10}?)(?:と申します|といいます|と言います|と呼んでください)"
+   },
+   {
+    "re": "(?:はじめまして|初めまして|こんにちは|どうも)[、,\\s]*([\\p{Script=Han}\\p{Script=Katakana}\\p{Script=Latin}ー]{1,10}?)(?:です|といいます|と申します)"
    }
   ],
   "place": [
@@ -5713,5 +5716,561 @@
   "stage": "chat@1",
   "generator": "claude-code",
   "generatedOn": "2026-12-22"
+ },
+ "takes": {
+  "words": {
+   "thing": [
+    "ピザ",
+    "パスタ",
+    "ごはん",
+    "ご飯",
+    "ライス",
+    "鶏肉",
+    "肉",
+    "魚",
+    "さかな",
+    "サラダ",
+    "スープ",
+    "卵",
+    "たまご",
+    "野菜",
+    "やさい",
+    "果物",
+    "くだもの",
+    "チーズ",
+    "パン",
+    "ケーキ",
+    "お菓子",
+    "アイス",
+    "チョコ",
+    "コーヒー",
+    "お茶",
+    "牛乳",
+    "水",
+    "ジュース",
+    "ワイン",
+    "ビール",
+    "トマト",
+    "玉ねぎ",
+    "ラーメン",
+    "うどん",
+    "そば",
+    "カレー",
+    "すし",
+    "寿司",
+    "おにぎり",
+    "弁当",
+    "味噌汁",
+    "天ぷら",
+    "唐揚げ"
+   ],
+   "person": [
+    "母",
+    "父",
+    "兄",
+    "弟",
+    "姉",
+    "妹",
+    "祖母",
+    "祖父",
+    "友だち",
+    "友達",
+    "家族",
+    "彼",
+    "彼女",
+    "夫",
+    "妻",
+    "息子",
+    "娘",
+    "おじ",
+    "おば",
+    "いとこ",
+    "隣",
+    "同僚",
+    "上司",
+    "先生",
+    "ひとり",
+    "一人",
+    "みんな"
+   ],
+   "place": [
+    "家",
+    "うち",
+    "台所",
+    "キッチン",
+    "店",
+    "レストラン",
+    "食堂",
+    "カフェ",
+    "市場",
+    "スーパー",
+    "会社",
+    "職場",
+    "学校",
+    "公園",
+    "海",
+    "庭",
+    "ベランダ",
+    "駅",
+    "町",
+    "街",
+    "近く",
+    "駅の近く"
+   ],
+   "time": [
+    "今日",
+    "昨日",
+    "明日",
+    "今夜",
+    "いつも",
+    "ときどき",
+    "たまに",
+    "毎日",
+    "毎朝",
+    "毎晩",
+    "今",
+    "あと",
+    "前",
+    "週",
+    "月",
+    "年",
+    "日曜日",
+    "土曜日",
+    "朝",
+    "昼",
+    "夜",
+    "夕方",
+    "週末",
+    "小さい",
+    "子どものとき"
+   ],
+   "amount": [
+    "少し",
+    "たくさん",
+    "ちょっと",
+    "かなり",
+    "全部",
+    "いくつ",
+    "二",
+    "三",
+    "四",
+    "五",
+    "六",
+    "十",
+    "ひとつ",
+    "二人",
+    "三人",
+    "十人",
+    "いっぱい"
+   ],
+   "reason": [
+    "から",
+    "ので",
+    "ため",
+    "理由",
+    "だって",
+    "なぜなら"
+   ],
+   "feeling": [
+    "おいしい",
+    "美味しい",
+    "まずい",
+    "すごく",
+    "とても",
+    "おいしかった",
+    "最高",
+    "いい",
+    "よかった",
+    "悪い",
+    "楽しい",
+    "好き",
+    "きらい",
+    "嫌い",
+    "甘い",
+    "辛い",
+    "苦い",
+    "普通",
+    "ふつう",
+    "まあまあ"
+   ]
+  },
+  "taken": {
+   "thing": [
+    {
+     "id": "ja.chat.takes.thing.1",
+     "text": "おいしそうですね。",
+     "gloss": {
+      "en": "That sounds tasty.",
+      "de": "Das klingt lecker.",
+      "zh": "听起来很好吃。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.thing.2",
+     "text": "いい選び方です。",
+     "gloss": {
+      "en": "A good choice.",
+      "de": "Eine gute Wahl.",
+      "zh": "选得不错。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.thing.3",
+     "text": "目に浮かびます。",
+     "gloss": {
+      "en": "I can picture it.",
+      "de": "Ich kann es mir vorstellen.",
+      "zh": "我能想象出来。"
+     }
+    }
+   ],
+   "person": [
+    {
+     "id": "ja.chat.takes.person.1",
+     "text": "家族はそれぞれですね。",
+     "gloss": {
+      "en": "Every family is different.",
+      "de": "Jede Familie ist anders.",
+      "zh": "每个家庭都不一样呢。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.person.2",
+     "text": "教えてもらえて、よかったです。",
+     "gloss": {
+      "en": "Good to know.",
+      "de": "Gut zu wissen.",
+      "zh": "知道了真好。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.person.3",
+     "text": "それも大切なことですね。",
+     "gloss": {
+      "en": "That matters too.",
+      "de": "Das ist auch wichtig.",
+      "zh": "这也很重要呢。"
+     }
+    }
+   ],
+   "place": [
+    {
+     "id": "ja.chat.takes.place.1",
+     "text": "どの場所にも良さがありますね。",
+     "gloss": {
+      "en": "Every place has its good side.",
+      "de": "Jeder Ort hat seine guten Seiten.",
+      "zh": "每个地方都有它的好处。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.place.2",
+     "text": "だいたい場所が分かりました。",
+     "gloss": {
+      "en": "I get the place.",
+      "de": "Ich kann mir den Ort vorstellen.",
+      "zh": "我大概知道那个地方了。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.place.3",
+     "text": "いい場所のようです。",
+     "gloss": {
+      "en": "It seems a nice place.",
+      "de": "Das scheint ein schöner Ort zu sein.",
+      "zh": "好像是个不错的地方。"
+     }
+    }
+   ],
+   "time": [
+    {
+     "id": "ja.chat.takes.time.1",
+     "text": "そういう流れなんですね。",
+     "gloss": {
+      "en": "So that is the flow.",
+      "de": "So läuft es also ab.",
+      "zh": "原来是这样的节奏。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.time.2",
+     "text": "人それぞれのリズムがありますね。",
+     "gloss": {
+      "en": "Everyone has their rhythm.",
+      "de": "Jeder hat seinen Rhythmus.",
+      "zh": "每个人都有自己的节奏。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.time.3",
+     "text": "よく分かります。",
+     "gloss": {
+      "en": "I understand well.",
+      "de": "Das verstehe ich gut.",
+      "zh": "我很明白。"
+     }
+    }
+   ],
+   "amount": [
+    {
+     "id": "ja.chat.takes.amount.1",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "So that is how much.",
+      "de": "So viel also.",
+      "zh": "原来是这个量啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.amount.2",
+     "text": "食卓の様子が目に浮かびます。",
+     "gloss": {
+      "en": "I can picture the table.",
+      "de": "Ich sehe den Tisch vor mir.",
+      "zh": "我能想象餐桌的样子。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.amount.3",
+     "text": "だいたい分かりました。",
+     "gloss": {
+      "en": "I get the picture.",
+      "de": "Ich habe eine Vorstellung.",
+      "zh": "我大概明白了。"
+     }
+    }
+   ],
+   "reason": [
+    {
+     "id": "ja.chat.takes.reason.1",
+     "text": "理由がよく分かります。",
+     "gloss": {
+      "en": "I understand the reason.",
+      "de": "Den Grund verstehe ich gut.",
+      "zh": "我很明白理由。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.reason.2",
+     "text": "それは、いい理由ですね。",
+     "gloss": {
+      "en": "That is a good reason.",
+      "de": "Das ist ein guter Grund.",
+      "zh": "这是个好理由。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.reason.3",
+     "text": "なるほど、少し分かってきました。",
+     "gloss": {
+      "en": "I understand a bit better now.",
+      "de": "Jetzt verstehe ich es etwas besser.",
+      "zh": "我现在更明白一点了。"
+     }
+    }
+   ],
+   "feeling": [
+    {
+     "id": "ja.chat.takes.feeling.1",
+     "text": "そう聞いて、うれしいです。",
+     "gloss": {
+      "en": "I am glad to hear that.",
+      "de": "Das zu hören freut mich.",
+      "zh": "听到这个我很高兴。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.feeling.2",
+     "text": "実際に経験したのが伝わります。",
+     "gloss": {
+      "en": "I can tell you experienced it.",
+      "de": "Man merkt, dass du es erlebt hast.",
+      "zh": "看得出你亲身经历过。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.feeling.3",
+     "text": "そうやって好みが分かっていくんですね。",
+     "gloss": {
+      "en": "That is how we learn our tastes.",
+      "de": "So findet man seinen Geschmack.",
+      "zh": "就是这样才了解自己的口味。"
+     }
+    }
+   ],
+   "yesno": [
+    {
+     "id": "ja.chat.takes.yesno.1",
+     "text": "分かりました、覚えておきます。",
+     "gloss": {
+      "en": "Understood, I will remember.",
+      "de": "Verstanden, ich merke es mir.",
+      "zh": "明白了，我记住了。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.yesno.2",
+     "text": "教えてくれて、ありがとうございます。",
+     "gloss": {
+      "en": "Thank you for telling me.",
+      "de": "Danke fürs Sagen.",
+      "zh": "谢谢你告诉我。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.yesno.3",
+     "text": "了解です。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "了解了。"
+     }
+    }
+   ],
+   "any": [
+    {
+     "id": "ja.chat.takes.any.1",
+     "text": "教えてくれて、ありがとうございます。",
+     "gloss": {
+      "en": "Thank you for telling me.",
+      "de": "Danke fürs Erzählen.",
+      "zh": "谢谢你告诉我。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.any.2",
+     "text": "だいたいイメージできました。",
+     "gloss": {
+      "en": "I get the picture.",
+      "de": "Ich kann es mir vorstellen.",
+      "zh": "我大概能想象了。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.any.3",
+     "text": "そう聞くと、よく分かります。",
+     "gloss": {
+      "en": "Hearing that, I understand well.",
+      "de": "Jetzt verstehe ich es gut.",
+      "zh": "这么一说我很明白。"
+     }
+    }
+   ]
+  },
+  "samples": {
+   "thing": [
+    "ピザを食べました。とてもおいしかったです",
+    "パスタです",
+    "とり肉とごはんです",
+    "魚とポテトです",
+    "サラダだけです",
+    "ハムサンドです",
+    "野菜スープです",
+    "卵焼きです",
+    "くだものとヨーグルトです",
+    "チーズとパンです"
+   ],
+   "person": [
+    "母に習いました",
+    "姉と一緒です",
+    "友だちと私です",
+    "彼氏と食べます",
+    "祖母です",
+    "同僚と一緒です",
+    "私ひとりです",
+    "家族です",
+    "息子と作ります",
+    "隣の人です"
+   ],
+   "place": [
+    "台所です",
+    "駅の近くの店です",
+    "駅前の居酒屋です",
+    "母の家です",
+    "公園です",
+    "小さなレストランです",
+    "市場です",
+    "会社です",
+    "ベランダです",
+    "庭です"
+   ],
+   "time": [
+    "日曜日です",
+    "午後です",
+    "ほとんど毎日です",
+    "三年前からです",
+    "ときどきです",
+    "朝早くです",
+    "昨日の夜です",
+    "一週間前です",
+    "いつも同じです",
+    "子どものときからです"
+   ],
+   "amount": [
+    "十人くらいです",
+    "少しです",
+    "かなりです",
+    "二、三人です",
+    "ちょっと多いです",
+    "五人くらいです",
+    "ほとんどありません",
+    "たくさんです",
+    "ひとつだけです",
+    "十個です"
+   ],
+   "reason": [
+    "においが苦手だからです",
+    "時間がないからです",
+    "好きだからです",
+    "安くて早いからです",
+    "母が作るからです",
+    "なんとなくです",
+    "体にいいからです",
+    "おなかがすいたからです",
+    "言われたからです",
+    "簡単なので"
+   ],
+   "feeling": [
+    "とてもおいしかったです",
+    "最高でした",
+    "ちょっと味がうすかったです",
+    "大好きになりました",
+    "ひどかったです",
+    "まあまあでした",
+    "とてもおいしい",
+    "ふつうです",
+    "すごくよかったです",
+    "失敗でした"
+   ],
+   "yesno": [
+    "はい、もちろん",
+    "いいえ、ぜんぜん",
+    "はい、よく",
+    "いいえ、一度も",
+    "はい、ときどき",
+    "いいえ、あまり",
+    "もちろんです",
+    "そうです",
+    "はい、いつも",
+    "いいえ、まだです"
+   ],
+   "any": [
+    "玉ねぎも入れます",
+    "砂糖なしです",
+    "日によります",
+    "いつも通りです",
+    "少しずつ色々です",
+    "ふつうです",
+    "特にありません",
+    "あるものです",
+    "天気しだいです",
+    "自分流です"
+   ]
+  },
+  "frames": [
+   "{}",
+   "えっと、{}",
+   "{}ね"
+  ]
  }
 }
