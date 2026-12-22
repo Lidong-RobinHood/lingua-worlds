@@ -147,3 +147,7 @@ axe helper waits for all finite animations, so a page with such a folded "More" 
 - Workbox `globPatterns` include `.json`: the hosted sentence pieces (`content/**`) and the recordings lists must be in `globIgnores`, or the install downloads the whole course. `cleanupOutdatedCaches` does not remove a runtime cache that was renamed: `trimLightCaches` deletes `lingua-worlds-pack-content` on start.
 - A page the service worker does not control yet (the very first visit) fills no runtime cache: measure and test a returning visit (`serviceWorker.ready`, then reload).
 - The leave guard of a running lesson answers in-app hash changes only; a test that must leave a lesson navigates through `about:blank`.
+
+- **WebGL canvas under a sticky bar (22 Dec 2026, Chromium with software rendering).** When the opaque sticky top bar covers part of the 3D stage, the compositor skips the covered part
+  and shows a black strip of the same height at the *bottom* of the canvas. Not a drawing fault (redrawing does not help). `.stage { opacity: 0.999 }` takes the stage out of the occlusion
+  culling and the strip is gone. Seen in headless Chromium (SwiftShader) only; phones with a GPU were not checked.
