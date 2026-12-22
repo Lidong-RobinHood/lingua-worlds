@@ -39,6 +39,20 @@ const dlgFile = resolve(packDir(pack), 'content/dialogue/dialogues.json');
 if (existsSync(dlgFile))
   for (const d of (JSON.parse(readFileSync(dlgFile, 'utf8')) as { dialogues: { nodes: { partner: T; again: T; intents: { model: T }[] }[] }[] }).dialogues)
     for (const n of d.nodes) for (const x of [n.partner, n.again, ...n.intents.map((i) => i.model)]) texts.add(x.text);
+// ADR-0098 free chat (written by src/chat/build.ts): every slot-free partner line is voiced; a line with {name}/{place}/{word}
+// is spoken by the browser voice at run time (the engine never lets a slot line carry a clip)
+const chatFile = resolve(packDir(pack), 'content/chat/chat.json');
+if (existsSync(chatFile)) {
+  const walk = (o: unknown): void => {
+    if (Array.isArray(o)) o.forEach(walk);
+    else if (o && typeof o === 'object') {
+      const r = o as { id?: unknown; text?: unknown };
+      if (typeof r.id === 'string' && typeof r.text === 'string' && r.id.includes('.chat.') && !/\{\w+\}/.test(r.text)) texts.add(r.text);
+      Object.values(o).forEach(walk);
+    }
+  };
+  walk(JSON.parse(readFileSync(chatFile, 'utf8')));
+}
 const jobs = [
   ...[...texts].map((text) => ({ clipHash: clipHash(v, text), text })),
   ...[...own].map(([text, voice]) => ({ clipHash: clipHash(voice, text), text, voice })),

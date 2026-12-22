@@ -126,3 +126,5 @@ export * from './session/overrideOffer';
 export * from './session/Listening';
 export * from './model/variety';
 export * from './tutor/types';
+export * from './tutor/chatTypes';
+export * from './tutor/PartnerRunner';

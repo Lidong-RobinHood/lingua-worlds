@@ -19,7 +19,7 @@ export function PracticeList({ kind }: { kind: 'write' | 'talk' }) {
   const packs = s.packs.filter((p) => p.pack.manifest.lang === currentLang);
   // ADR-0093: the partner's chunks and talks are not in the install precache; opening this list fetches them (so they are cached offline)
   useEffect(() => {
-    const warm = [import('../partner/Partner'), import('../partner/PartnerList'), import('../partner/HowDoISay'), import('@lw/core/tutor'), ...s.packs.map((p) => p.pack.dialogues?.load())];
+    const warm = [import('../partner/Partner'), import('../partner/PartnerList'), import('../partner/HowDoISay'), import('../partner/Chat'), import('@lw/core/tutor'), ...s.packs.map((p) => p.pack.dialogues?.load()), ...s.packs.map((p) => p.pack.chat?.load())];
     void Promise.allSettled(warm);
   }, [s]);
   return (

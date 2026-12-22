@@ -4,6 +4,7 @@
 // grade, no FSRS evidence (golden rule 6: the built-in partner never feeds mastery).
 import { DIALOGUE } from '../config/defaults';
 import type { IntentMatcher, LineDiff } from './IntentMatcher';
+import type { PartnerRunner } from './PartnerRunner';
 import type { Dialogue, DialogueIntent, DialogueNode, TutorText } from './types';
 
 export interface TranscriptEntry {
@@ -47,7 +48,7 @@ export interface DialogueReport {
   notes: Note[];
 }
 
-export class DialogueRunner {
+export class DialogueRunner implements PartnerRunner<Reply, Reply, DialogueReport> {
   private readonly nodes = new Map<string, DialogueNode>();
   private nodeId: string;
   private rung = 0;
@@ -94,6 +95,19 @@ export class DialogueRunner {
       this.finished = true;
       this.goal = n.end === 'goal';
     }
+  }
+
+  /** PartnerRunner: the partner line now. */
+  say(): readonly TutorText[] {
+    return [this.node.partner];
+  }
+  /** PartnerRunner: a learner line (same as `submit`). */
+  hear(line: string): Reply {
+    return this.submit(line);
+  }
+  /** PartnerRunner: the end report (same as `report`). */
+  end(): DialogueReport {
+    return this.report();
   }
 
   private primary(): DialogueIntent | undefined {

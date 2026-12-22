@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackStorySeason, PackJourney, PackJourneyPlot, PlaceFood } from '@lw/core';
-import type { PackGlossary, PackHook, PackTaskCues, PackVarietyNotes, PackPdText, PackThemes, PackCorner, PackQuiz, PackListen, PackDialogues } from '@lw/core';
+import type { PackGlossary, PackHook, PackTaskCues, PackVarietyNotes, PackPdText, PackThemes, PackCorner, PackQuiz, PackListen, PackDialogues, PackChat } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
@@ -69,6 +69,8 @@ export const pack: LanguagePack = {
   listen: { load: async () => (await import('../content/listen/listen.json')).default as PackListen },
   // ADR-0093 (LANGUAGE_PACK_SPEC §3.18): authored branching dialogues for the built-in partner, on demand with the pack download
   dialogues: { load: async () => (await import('../content/dialogue/dialogues.json')).default as PackDialogues },
+  // ADR-0098 (LANGUAGE_PACK_SPEC §3.20): built-in free chat data, on demand
+  chat: { load: async () => (await import('../content/chat/chat.json')).default as unknown as PackChat },
   corner: { sentenceSeparator: ' ', load: async () => (await import('../content/corner/corner.json')).default as PackCorner },
 };
 

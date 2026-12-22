@@ -1,0 +1,3919 @@
+{
+ "version": 1,
+ "persona": {
+  "id": "fr.guide.margaux",
+  "name": "Margaux",
+  "role": {
+   "en": "your neighbour in Lyon, who knows every shop on the hill",
+   "de": "deine Nachbarin in Lyon, die jeden Laden auf dem Hügel kennt",
+   "zh": "你在里昂的邻居，山坡上的每家店她都认识"
+  }
+ },
+ "firstTopic": "intro",
+ "cues": {
+  "name": [
+   {
+    "re": "(?:[Jj]e m['’ ]appelle|[Mm]on nom est|[Mm]on prénom est|[Oo]n m['’ ]appelle)\\s+([\\p{L}'’-]+(?:\\s\\p{Lu}[\\p{L}'’-]+)?)"
+   },
+   {
+    "re": "\\b[Jj]e suis\\s+(\\p{Lu}[\\p{L}'’-]+)"
+   },
+   {
+    "re": "\\b[Mm]oi,? c['’]est\\s+(\\p{Lu}[\\p{L}'’-]+)"
+   }
+  ],
+  "place": [
+   {
+    "re": "(?:[Jj]['’]habite (?:à|a|en|au|aux|près de|dans)|[Jj]e vis (?:à|en|au)|[Jj]e viens (?:de|d['’]|du)|[Jj]e suis (?:de|d['’]))\\s*(\\p{Lu}[\\p{L}'’.-]*(?:[ -]\\p{Lu}[\\p{L}'’-]*)?)"
+   }
+  ],
+  "like": [
+   "j'aime",
+   "j'adore",
+   "je préfère",
+   "j'aime bien",
+   "ça me plaît",
+   "mon préféré",
+   "ma préférée",
+   "je kiffe",
+   "j'ai envie de",
+   "je veux",
+   "je voudrais"
+  ],
+  "dislike": [
+   "je n'aime pas",
+   "je déteste",
+   "je ne supporte pas",
+   "ça ne me plaît pas",
+   "je ne veux pas",
+   "je hais",
+   "je n'aime pas du tout"
+  ],
+  "plan": [
+   "je vais",
+   "nous allons",
+   "on va",
+   "demain",
+   "après-demain",
+   "la semaine prochaine",
+   "ce week-end",
+   "ce soir",
+   "bientôt",
+   "l'année prochaine",
+   "plus tard",
+   "je compte",
+   "j'ai prévu"
+  ],
+  "past": [
+   "hier",
+   "hier soir",
+   "la semaine dernière",
+   "l'année dernière",
+   "le mois dernier",
+   "samedi dernier",
+   "je suis allé",
+   "je suis allée",
+   "j'ai visité",
+   "j'ai fait",
+   "j'étais",
+   "c'était",
+   "autrefois",
+   "avant"
+  ],
+  "yes": [
+   "oui",
+   "bien sûr",
+   "d'accord",
+   "ok",
+   "exactement",
+   "tout à fait",
+   "volontiers",
+   "carrément",
+   "moi aussi",
+   "ouais",
+   "si"
+  ],
+  "no": [
+   "non",
+   "jamais",
+   "pas du tout",
+   "pas vraiment",
+   "pas encore",
+   "moi non plus"
+  ],
+  "greet": [
+   "bonjour",
+   "salut",
+   "bonsoir",
+   "coucou",
+   "ça va",
+   "comment ça va",
+   "comment vas-tu",
+   "hello",
+   "allô"
+  ],
+  "thanks": [
+   "merci",
+   "merci beaucoup",
+   "merci bien",
+   "c'est gentil",
+   "c'est sympa"
+  ],
+  "bye": [
+   "au revoir",
+   "à bientôt",
+   "à demain",
+   "à plus",
+   "à plus tard",
+   "bonne journée",
+   "bonne soirée",
+   "je dois partir",
+   "je dois y aller",
+   "à la prochaine",
+   "ciao",
+   "bye"
+  ],
+  "ask": [
+   "qu'est-ce que",
+   "qu'est-ce",
+   "est-ce que",
+   "comment",
+   "où",
+   "quand",
+   "pourquoi",
+   "quel",
+   "quelle",
+   "quels",
+   "quelles",
+   "qui",
+   "combien",
+   "quoi",
+   "tu aimes",
+   "tu as",
+   "tu es",
+   "tu habites",
+   "tu peux",
+   "tu parles",
+   "tu veux",
+   "tu fais",
+   "tu travailles",
+   "dis-moi",
+   "raconte"
+  ],
+  "back": [
+   "et toi",
+   "et vous",
+   "et à toi",
+   "et toi alors",
+   "et de ton côté"
+  ],
+  "feelGood": [
+   "ça va bien",
+   "je vais bien",
+   "je suis content",
+   "je suis contente",
+   "je suis heureux",
+   "je suis heureuse",
+   "je suis en forme",
+   "très bien",
+   "je me sens bien",
+   "tout va bien",
+   "super"
+  ],
+  "feelBad": [
+   "je suis fatigué",
+   "je suis fatiguée",
+   "je vais mal",
+   "je suis triste",
+   "je suis malade",
+   "j'ai sommeil",
+   "je m'ennuie",
+   "je suis stressé",
+   "je suis stressée",
+   "je suis nerveux",
+   "je suis nerveuse",
+   "j'ai faim",
+   "j'ai froid",
+   "j'ai chaud",
+   "ça ne va pas"
+  ],
+  "dunno": [
+   "je ne sais pas",
+   "je sais pas",
+   "je ne comprends pas",
+   "je comprends pas",
+   "aucune idée",
+   "je ne sais pas quoi dire"
+  ]
+ },
+ "about": {
+  "name": {
+   "ask": [
+    "comment tu t'appelles",
+    "tu t'appelles comment",
+    "quel est ton nom",
+    "quel est ton prénom",
+    "ton prénom"
+   ],
+   "say": {
+    "id": "fr.chat.about.name.say.1",
+    "text": "Je m’appelle Margaux.",
+    "gloss": {
+     "en": "My name is Margaux.",
+     "de": "Ich heiße Margaux.",
+     "zh": "我叫玛尔戈。"
+    }
+   }
+  },
+  "age": {
+   "ask": [
+    "quel âge as-tu",
+    "quel âge tu as",
+    "tu as quel âge",
+    "ton âge"
+   ],
+   "say": {
+    "id": "fr.chat.about.age.say.1",
+    "text": "J’ai trente et un ans.",
+    "gloss": {
+     "en": "I am thirty-one years old.",
+     "de": "Ich bin einunddreißig Jahre alt.",
+     "zh": "我三十一岁。"
+    }
+   }
+  },
+  "from": {
+   "ask": [
+    "d'où viens-tu",
+    "d'où tu viens",
+    "tu viens d'où",
+    "tu es d'où"
+   ],
+   "say": {
+    "id": "fr.chat.about.from.say.1",
+    "text": "Je viens de Lyon, une ville entre deux fleuves.",
+    "gloss": {
+     "en": "I come from Lyon, a city between two rivers.",
+     "de": "Ich komme aus Lyon, einer Stadt zwischen zwei Flüssen.",
+     "zh": "我来自里昂，一座夹在两条河之间的城市。"
+    }
+   }
+  },
+  "live": {
+   "ask": [
+    "où habites-tu",
+    "où tu habites",
+    "tu habites où",
+    "tu habites en",
+    "où vis-tu"
+   ],
+   "say": {
+    "id": "fr.chat.about.live.say.1",
+    "text": "J’habite à Lyon, sur la colline de la Croix-Rousse.",
+    "gloss": {
+     "en": "I live in Lyon, on the Croix-Rousse hill.",
+     "de": "Ich wohne in Lyon, auf dem Hügel Croix-Rousse.",
+     "zh": "我住在里昂，在十字红山坡上。"
+    }
+   }
+  },
+  "how": {
+   "ask": [
+    "comment vas-tu",
+    "comment tu vas",
+    "ça va",
+    "comment ça va",
+    "comment tu te sens"
+   ],
+   "say": {
+    "id": "fr.chat.about.how.say.1",
+    "text": "Je vais très bien, merci. Il fait beau aujourd’hui.",
+    "gloss": {
+     "en": "I am very well, thanks. The weather is nice today.",
+     "de": "Mir geht es sehr gut, danke. Heute ist schönes Wetter.",
+     "zh": "我很好，谢谢。今天天气不错。"
+    }
+   }
+  },
+  "job": {
+   "ask": [
+    "tu fais quoi dans la vie",
+    "quel est ton métier",
+    "tu travailles où",
+    "où travailles-tu",
+    "tu travailles dans"
+   ],
+   "say": {
+    "id": "fr.chat.about.job.say.1",
+    "text": "Je travaille dans une petite boutique de la Croix-Rousse.",
+    "gloss": {
+     "en": "I work in a small shop on the Croix-Rousse.",
+     "de": "Ich arbeite in einem kleinen Laden auf der Croix-Rousse.",
+     "zh": "我在十字红山坡上的一家小店工作。"
+    }
+   }
+  },
+  "like": {
+   "ask": [
+    "qu'est-ce que tu aimes",
+    "tu aimes quoi",
+    "qu'est-ce qui te plaît",
+    "quel est ton préféré"
+   ],
+   "say": {
+    "id": "fr.chat.about.like.say.1",
+    "text": "J’aime les marchés, la musique et les voyages.",
+    "gloss": {
+     "en": "I like markets, music and travelling.",
+     "de": "Ich mag Märkte, Musik und Reisen.",
+     "zh": "我喜欢市场、音乐和旅行。"
+    }
+   }
+  },
+  "family": {
+   "ask": [
+    "tu as de la famille",
+    "tu as des frères",
+    "tu as des soeurs",
+    "tu as des enfants",
+    "comment est ta famille"
+   ],
+   "say": {
+    "id": "fr.chat.about.family.say.1",
+    "text": "J’ai une grande famille. Ma grand-mère Jeanne était ma personne préférée.",
+    "gloss": {
+     "en": "I have a big family. My grandmother Jeanne was my favourite person.",
+     "de": "Ich habe eine große Familie. Meine Oma Jeanne war mein Lieblingsmensch.",
+     "zh": "我有一个大家庭。我的奶奶珍妮是我最喜欢的人。"
+    }
+   }
+  },
+  "pet": {
+   "ask": [
+    "tu as un animal",
+    "tu as un chien",
+    "tu as un chat",
+    "tu as des animaux"
+   ],
+   "say": {
+    "id": "fr.chat.about.pet.say.1",
+    "text": "Je n’ai pas d’animal, mais ma voisine a un chat très gentil.",
+    "gloss": {
+     "en": "I have no pet, but my neighbour has a very kind cat.",
+     "de": "Ich habe kein Tier, aber meine Nachbarin hat eine sehr nette Katze.",
+     "zh": "我没有宠物，但我邻居有一只很乖的猫。"
+    }
+   }
+  },
+  "hobby": {
+   "ask": [
+    "qu'est-ce que tu fais pendant ton temps libre",
+    "quel est ton passe-temps",
+    "tes passe-temps",
+    "qu'est-ce que tu aimes faire",
+    "que fais-tu le week-end"
+   ],
+   "say": {
+    "id": "fr.chat.about.hobby.say.1",
+    "text": "Pendant mon temps libre, je lis, je me promène et je suis le carnet de ma grand-mère.",
+    "gloss": {
+     "en": "In my free time I read, take walks and follow my grandmother's notebook.",
+     "de": "In meiner Freizeit lese ich, gehe spazieren und folge dem Heft meiner Oma.",
+     "zh": "空闲时我读书、散步，还跟着奶奶的笔记本旅行。"
+    }
+   }
+  },
+  "food": {
+   "ask": [
+    "quel est ton plat préféré",
+    "qu'est-ce que tu aimes manger",
+    "qu'est-ce que tu manges",
+    "ton plat préféré"
+   ],
+   "say": {
+    "id": "fr.chat.about.food.say.1",
+    "text": "Mon plat préféré, c’est le gratin dauphinois en hiver.",
+    "gloss": {
+     "en": "My favourite dish is the potato gratin in winter.",
+     "de": "Mein Lieblingsgericht ist im Winter der Kartoffelgratin.",
+     "zh": "我最喜欢的菜是冬天的奶油焗土豆。"
+    }
+   }
+  },
+  "weekend": {
+   "ask": [
+    "qu'est-ce que tu fais ce week-end",
+    "tu fais quoi ce week-end",
+    "tu as des projets",
+    "qu'est-ce que tu as prévu"
+   ],
+   "say": {
+    "id": "fr.chat.about.weekend.say.1",
+    "text": "Ce week-end, je vais chercher un endroit du carnet de ma grand-mère.",
+    "gloss": {
+     "en": "This weekend I am going to look for a place from my grandmother's notebook.",
+     "de": "Dieses Wochenende suche ich einen Ort aus dem Heft meiner Oma.",
+     "zh": "这个周末我要去找奶奶笔记本里的一个地方。"
+    }
+   }
+  },
+  "language": {
+   "ask": [
+    "quelles langues parles-tu",
+    "tu parles anglais",
+    "tu parles d'autres langues",
+    "quelle langue tu parles"
+   ],
+   "say": {
+    "id": "fr.chat.about.language.say.1",
+    "text": "Je parle français et un peu d’anglais.",
+    "gloss": {
+     "en": "I speak French and a little English.",
+     "de": "Ich spreche Französisch und ein bisschen Englisch.",
+     "zh": "我说法语，还会一点英语。"
+    }
+   }
+  }
+ },
+ "general": {
+  "start": [
+   {
+    "id": "fr.chat.general.start.1",
+    "text": "Salut ! Je suis Margaux.",
+    "gloss": {
+     "en": "Hi! I am Margaux.",
+     "de": "Hallo! Ich bin Margaux.",
+     "zh": "嗨！我是玛尔戈。"
+    }
+   },
+   {
+    "id": "fr.chat.general.start.2",
+    "text": "Bonjour ! Je m’appelle Margaux.",
+    "gloss": {
+     "en": "Hello! My name is Margaux.",
+     "de": "Guten Tag! Ich heiße Margaux.",
+     "zh": "你好！我叫玛尔戈。"
+    }
+   }
+  ],
+  "greet": [
+   {
+    "id": "fr.chat.general.greet.1",
+    "text": "Re-bonjour ! Je suis contente de bavarder avec toi.",
+    "gloss": {
+     "en": "Hello again! I am happy to chat with you.",
+     "de": "Nochmal hallo! Ich freue mich, mit dir zu plaudern.",
+     "zh": "又见面啦！很高兴和你聊天。"
+    }
+   },
+   {
+    "id": "fr.chat.general.greet.2",
+    "text": "Contente de te voir ! De quoi on parle ?",
+    "gloss": {
+     "en": "Nice to see you! What shall we talk about?",
+     "de": "Schön, dich zu sehen! Worüber sprechen wir?",
+     "zh": "见到你真好！我们聊点什么？"
+    }
+   }
+  ],
+  "thanks": [
+   {
+    "id": "fr.chat.general.thanks.1",
+    "text": "Je t’en prie !",
+    "gloss": {
+     "en": "You are welcome!",
+     "de": "Gern geschehen!",
+     "zh": "不客气！"
+    }
+   },
+   {
+    "id": "fr.chat.general.thanks.2",
+    "text": "Avec plaisir. On continue à discuter ?",
+    "gloss": {
+     "en": "My pleasure. Shall we keep talking?",
+     "de": "Gern. Sollen wir weiterreden?",
+     "zh": "很乐意。我们继续聊吗？"
+    }
+   }
+  ],
+  "bye": [
+   {
+    "id": "fr.chat.general.bye.1",
+    "text": "À bientôt ! C’était un plaisir de discuter avec toi.",
+    "gloss": {
+     "en": "See you soon! It was a pleasure to talk with you.",
+     "de": "Bis bald! Es war schön, mit dir zu reden.",
+     "zh": "回头见！和你聊天很愉快。"
+    }
+   },
+   {
+    "id": "fr.chat.general.bye.2",
+    "text": "Au revoir ! Passe une bonne journée.",
+    "gloss": {
+     "en": "Goodbye! Have a good day.",
+     "de": "Auf Wiedersehen! Hab einen schönen Tag.",
+     "zh": "再见！祝你今天愉快。"
+    }
+   }
+  ],
+  "feelGood": [
+   {
+    "id": "fr.chat.general.feelGood.1",
+    "text": "Super ! Ça me fait très plaisir.",
+    "gloss": {
+     "en": "Great! That makes me very happy.",
+     "de": "Super! Das freut mich sehr.",
+     "zh": "太好了！我很高兴。"
+    }
+   },
+   {
+    "id": "fr.chat.general.feelGood.2",
+    "text": "Je suis contente pour toi !",
+    "gloss": {
+     "en": "I am happy for you!",
+     "de": "Ich freue mich für dich!",
+     "zh": "我为你高兴！"
+    }
+   }
+  ],
+  "feelBad": [
+   {
+    "id": "fr.chat.general.feelBad.1",
+    "text": "Oh, je suis désolée. Repose-toi un peu, d’accord ?",
+    "gloss": {
+     "en": "Oh, I am sorry. Rest a little, okay?",
+     "de": "Oje, das tut mir leid. Ruh dich ein bisschen aus, ja?",
+     "zh": "哦，我很抱歉。休息一会儿，好吗？"
+    }
+   },
+   {
+    "id": "fr.chat.general.feelBad.2",
+    "text": "Courage, demain ira mieux.",
+    "gloss": {
+     "en": "Cheer up, tomorrow will be better.",
+     "de": "Kopf hoch, morgen wird es besser.",
+     "zh": "加油，明天会更好。"
+    }
+   }
+  ],
+  "yes": [
+   {
+    "id": "fr.chat.general.yes.1",
+    "text": "Parfait !",
+    "gloss": {
+     "en": "Perfect!",
+     "de": "Perfekt!",
+     "zh": "太好了！"
+    }
+   },
+   {
+    "id": "fr.chat.general.yes.2",
+    "text": "Très bien, ça me fait plaisir.",
+    "gloss": {
+     "en": "Very good, I am glad.",
+     "de": "Sehr gut, das freut mich.",
+     "zh": "很好，我很高兴。"
+    }
+   },
+   {
+    "id": "fr.chat.general.yes.3",
+    "text": "Bien sûr !",
+    "gloss": {
+     "en": "Of course!",
+     "de": "Natürlich!",
+     "zh": "当然！"
+    }
+   }
+  ],
+  "no": [
+   {
+    "id": "fr.chat.general.no.1",
+    "text": "D’accord, ce n’est pas grave.",
+    "gloss": {
+     "en": "Okay, no problem.",
+     "de": "Okay, das ist nicht schlimm.",
+     "zh": "好的，没关系。"
+    }
+   },
+   {
+    "id": "fr.chat.general.no.2",
+    "text": "Ah, je comprends.",
+    "gloss": {
+     "en": "Ah, I understand.",
+     "de": "Ach so, ich verstehe.",
+     "zh": "啊，我明白了。"
+    }
+   },
+   {
+    "id": "fr.chat.general.no.3",
+    "text": "C’est normal, ça arrive.",
+    "gloss": {
+     "en": "That is normal, it happens.",
+     "de": "Das ist normal, das passiert.",
+     "zh": "很正常，有时就是这样。"
+    }
+   }
+  ],
+  "nameKnown": [
+   {
+    "id": "fr.chat.general.nameKnown.1",
+    "text": "Enchantée, {name} !",
+    "gloss": {
+     "en": "Nice to meet you, {name}!",
+     "de": "Freut mich, {name}!",
+     "zh": "很高兴认识你，{name}！"
+    }
+   },
+   {
+    "id": "fr.chat.general.nameKnown.2",
+    "text": "Ravie de te rencontrer, {name}.",
+    "gloss": {
+     "en": "Delighted to meet you, {name}.",
+     "de": "Sehr erfreut, dich kennenzulernen, {name}.",
+     "zh": "很高兴见到你，{name}。"
+    }
+   }
+  ],
+  "placeKnown": [
+   {
+    "id": "fr.chat.general.placeKnown.1",
+    "text": "Comment est {place} ?",
+    "gloss": {
+     "en": "What is {place} like?",
+     "de": "Wie ist {place}?",
+     "zh": "{place}是什么样的？"
+    }
+   },
+   {
+    "id": "fr.chat.general.placeKnown.2",
+    "text": "Tu aimes habiter là-bas, à {place} ?",
+    "gloss": {
+     "en": "Do you like living there, in {place}?",
+     "de": "Wohnst du gern dort, in {place}?",
+     "zh": "你喜欢住在那里，{place}吗？"
+    }
+   }
+  ],
+  "unclear": [
+   {
+    "id": "fr.chat.general.unclear.1",
+    "text": "Je ne comprends pas bien. Tu peux le dire avec des mots plus simples ?",
+    "gloss": {
+     "en": "I do not understand well. Can you say it with simpler words?",
+     "de": "Ich verstehe es nicht gut. Kannst du es mit einfacheren Wörtern sagen?",
+     "zh": "我没太听懂。你能用更简单的话说吗？"
+    }
+   },
+   {
+    "id": "fr.chat.general.unclear.2",
+    "text": "Pardon, je n’ai pas compris. Tu peux le dire autrement ?",
+    "gloss": {
+     "en": "Sorry, I did not understand. Can you say it differently?",
+     "de": "Entschuldige, das habe ich nicht verstanden. Kannst du es anders sagen?",
+     "zh": "抱歉，我没听懂。你能换个说法吗？"
+    }
+   },
+   {
+    "id": "fr.chat.general.unclear.3",
+    "text": "Cette phrase est difficile pour moi. Tu peux la faire plus courte ?",
+    "gloss": {
+     "en": "That sentence is hard for me. Can you make it shorter?",
+     "de": "Dieser Satz ist schwer für mich. Kannst du ihn kürzer machen?",
+     "zh": "这句话对我来说有点难。你能说得短一点吗？"
+    }
+   },
+   {
+    "id": "fr.chat.general.unclear.4",
+    "text": "Hmm, je ne sais pas ce que tu veux dire. Tu peux l’expliquer autrement ?",
+    "gloss": {
+     "en": "Hmm, I do not know what you mean. Can you explain it differently?",
+     "de": "Hmm, ich weiß nicht, was du meinst. Kannst du es anders erklären?",
+     "zh": "嗯，我不知道你是什么意思。你能换个方式解释吗？"
+    }
+   }
+  ],
+  "echo": [
+   {
+    "id": "fr.chat.general.echo.1",
+    "text": "Tu dis « {word} », mais je ne comprends pas bien. Tu peux dire une phrase courte ?",
+    "gloss": {
+     "en": "You say « {word} », but I do not understand well. Can you say a short sentence?",
+     "de": "Du sagst « {word} », aber ich verstehe es nicht gut. Kannst du einen kurzen Satz sagen?",
+     "zh": "你说「{word}」，但我没太明白。你能说一个短句吗？"
+    }
+   },
+   {
+    "id": "fr.chat.general.echo.2",
+    "text": "« {word} »… je ne suis pas sûre. Tu me le dis en une phrase ?",
+    "gloss": {
+     "en": "« {word} »… I am not sure. Can you tell me in one sentence?",
+     "de": "« {word} »… ich bin nicht sicher. Sagst du es mir in einem Satz?",
+     "zh": "「{word}」……我不确定。你能用一句话告诉我吗？"
+    }
+   }
+  ],
+  "deflect": [
+   {
+    "id": "fr.chat.general.deflect.1",
+    "text": "Cette question est difficile pour moi. On parle d’autre chose ?",
+    "gloss": {
+     "en": "That question is hard for me. Shall we talk about something else?",
+     "de": "Diese Frage ist schwer für mich. Sprechen wir über etwas anderes?",
+     "zh": "这个问题对我来说有点难。我们聊点别的吧？"
+    }
+   },
+   {
+    "id": "fr.chat.general.deflect.2",
+    "text": "Je ne sais pas quoi répondre. Et toi, tu fais quoi aujourd’hui ?",
+    "gloss": {
+     "en": "I do not know what to answer. And you, what are you doing today?",
+     "de": "Ich weiß nicht, was ich antworten soll. Und du, was machst du heute?",
+     "zh": "我不知道怎么回答。你今天做什么呢？"
+    }
+   },
+   {
+    "id": "fr.chat.general.deflect.3",
+    "text": "Ça, je ne le sais pas, désolée. Qu’est-ce que tu veux me raconter ?",
+    "gloss": {
+     "en": "I do not know that, sorry. What do you want to tell me?",
+     "de": "Das weiß ich nicht, tut mir leid. Was möchtest du mir erzählen?",
+     "zh": "这个我不知道，抱歉。你想告诉我什么呢？"
+    }
+   }
+  ],
+  "dunno": [
+   {
+    "id": "fr.chat.general.dunno.1",
+    "text": "Ce n’est pas grave. On peut parler de quelque chose de plus facile. Qu’est-ce que tu manges le matin ?",
+    "gloss": {
+     "en": "No problem. We can talk about something easier. What do you eat in the morning?",
+     "de": "Kein Problem. Wir können über etwas Leichteres sprechen. Was isst du morgens?",
+     "zh": "没关系。我们可以聊点更容易的。你早上吃什么？"
+    }
+   },
+   {
+    "id": "fr.chat.general.dunno.2",
+    "text": "Pas de souci, prends ton temps. Tu veux parler de ta journée ?",
+    "gloss": {
+     "en": "No worries, take your time. Do you want to talk about your day?",
+     "de": "Keine Sorge, lass dir Zeit. Möchtest du über deinen Tag sprechen?",
+     "zh": "别担心，慢慢来。你想聊聊你的一天吗？"
+    }
+   }
+  ],
+  "bridge": [
+   {
+    "id": "fr.chat.general.bridge.1",
+    "text": "Changeons un peu de sujet.",
+    "gloss": {
+     "en": "Let us change the subject a little.",
+     "de": "Wechseln wir ein bisschen das Thema.",
+     "zh": "我们换个话题吧。"
+    }
+   },
+   {
+    "id": "fr.chat.general.bridge.2",
+    "text": "Parlons d’autre chose.",
+    "gloss": {
+     "en": "Let us talk about something else.",
+     "de": "Reden wir über etwas anderes.",
+     "zh": "我们聊点别的吧。"
+    }
+   },
+   {
+    "id": "fr.chat.general.bridge.3",
+    "text": "Passons à un autre sujet, d’accord ?",
+    "gloss": {
+     "en": "Let us move on to another topic, okay?",
+     "de": "Gehen wir zu einem anderen Thema über, ja?",
+     "zh": "我们换一个话题，好吗？"
+    }
+   }
+  ],
+  "bridgeName": [
+   {
+    "id": "fr.chat.general.bridgeName.1",
+    "text": "{name}, changeons de sujet, d’accord ?",
+    "gloss": {
+     "en": "{name}, let us change the subject, okay?",
+     "de": "{name}, wechseln wir das Thema, ja?",
+     "zh": "{name}，我们换个话题，好吗？"
+    }
+   },
+   {
+    "id": "fr.chat.general.bridgeName.2",
+    "text": "Dis-moi, {name}, parlons d’autre chose.",
+    "gloss": {
+     "en": "Tell me, {name}, let us talk about something else.",
+     "de": "Sag mal, {name}, reden wir über etwas anderes.",
+     "zh": "说真的，{name}，我们聊点别的吧。"
+    }
+   }
+  ],
+  "close": [
+   {
+    "id": "fr.chat.general.close.1",
+    "text": "On a beaucoup parlé. Merci pour cette discussion !",
+    "gloss": {
+     "en": "We talked a lot. Thanks for this chat!",
+     "de": "Wir haben viel geredet. Danke für dieses Gespräch!",
+     "zh": "我们聊了很多。谢谢这次聊天！"
+    }
+   },
+   {
+    "id": "fr.chat.general.close.2",
+    "text": "Quelle belle discussion ! Maintenant, je dois aller au marché.",
+    "gloss": {
+     "en": "What a nice chat! Now I have to go to the market.",
+     "de": "Was für ein schönes Gespräch! Jetzt muss ich zum Markt.",
+     "zh": "聊得真开心！现在我得去市场了。"
+    }
+   }
+  ],
+  "already": [
+   {
+    "id": "fr.chat.general.already.1",
+    "text": "Je te l’ai déjà dit, tu te souviens ?",
+    "gloss": {
+     "en": "I have already told you, remember?",
+     "de": "Das habe ich dir schon gesagt, erinnerst du dich?",
+     "zh": "这个我已经告诉过你了，还记得吗？"
+    }
+   },
+   {
+    "id": "fr.chat.general.already.2",
+    "text": "Je te l’ai déjà raconté. Et toi, qu’est-ce que tu me racontes ?",
+    "gloss": {
+     "en": "I already told you. And what do you tell me?",
+     "de": "Das habe ich dir schon erzählt. Und was erzählst du mir?",
+     "zh": "我已经告诉过你了。你有什么要告诉我的？"
+    }
+   }
+  ],
+  "ack": [
+   {
+    "id": "fr.chat.general.ack.1",
+    "text": "Comme c’est intéressant !",
+    "gloss": {
+     "en": "How interesting!",
+     "de": "Wie interessant!",
+     "zh": "真有意思！"
+    }
+   },
+   {
+    "id": "fr.chat.general.ack.2",
+    "text": "Ah, d’accord, je comprends.",
+    "gloss": {
+     "en": "Ah, okay, I understand.",
+     "de": "Ach so, okay.",
+     "zh": "啊，好的，我明白了。"
+    }
+   },
+   {
+    "id": "fr.chat.general.ack.3",
+    "text": "Très bien.",
+    "gloss": {
+     "en": "Very good.",
+     "de": "Sehr gut.",
+     "zh": "很好。"
+    }
+   },
+   {
+    "id": "fr.chat.general.ack.4",
+    "text": "J’aime bien entendre ça.",
+    "gloss": {
+     "en": "I like hearing that.",
+     "de": "Das höre ich gern.",
+     "zh": "我很喜欢听到这个。"
+    }
+   },
+   {
+    "id": "fr.chat.general.ack.5",
+    "text": "Ah, c’est super !",
+    "gloss": {
+     "en": "Ah, that is great!",
+     "de": "Ach, das ist super!",
+     "zh": "啊，太棒了！"
+    }
+   }
+  ],
+  "tries": [
+   {
+    "id": "fr.chat.general.tries.1",
+    "text": "J’aime la musique.",
+    "gloss": {
+     "en": "I like music.",
+     "de": "Ich mag Musik.",
+     "zh": "我喜欢音乐。"
+    }
+   },
+   {
+    "id": "fr.chat.general.tries.2",
+    "text": "Ça va bien, merci.",
+    "gloss": {
+     "en": "I am fine, thanks.",
+     "de": "Mir geht es gut, danke.",
+     "zh": "我很好，谢谢。"
+    }
+   },
+   {
+    "id": "fr.chat.general.tries.3",
+    "text": "Aujourd’hui, je vais voir mes amis.",
+    "gloss": {
+     "en": "Today I am going to see my friends.",
+     "de": "Heute treffe ich meine Freunde.",
+     "zh": "今天我要去见朋友。"
+    }
+   },
+   {
+    "id": "fr.chat.general.tries.4",
+    "text": "Je veux parler de cuisine.",
+    "gloss": {
+     "en": "I want to talk about cooking.",
+     "de": "Ich möchte über das Kochen sprechen.",
+     "zh": "我想聊聊做饭。"
+    }
+   }
+  ]
+ },
+ "topics": [
+  {
+   "id": "intro",
+   "title": {
+    "en": "Getting to know each other",
+    "de": "Sich kennenlernen",
+    "zh": "互相认识"
+   },
+   "words": [
+    "prénom",
+    "appelle",
+    "ville",
+    "pays",
+    "village",
+    "habite",
+    "habites",
+    "âge",
+    "nationalité",
+    "français",
+    "française",
+    "allemand",
+    "allemande",
+    "chinois",
+    "japonais",
+    "anglais",
+    "américain",
+    "mexicain"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.intro.open.1",
+     "text": "Comment tu t’appelles, et d’où viens-tu ?",
+     "gloss": {
+      "en": "What is your name, and where do you come from?",
+      "de": "Wie heißt du, und woher kommst du?",
+      "zh": "你叫什么名字，来自哪里？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.intro.ask.1",
+     "text": "Où est-ce que tu habites maintenant ?",
+     "gloss": {
+      "en": "Where do you live now?",
+      "de": "Wo wohnst du jetzt?",
+      "zh": "你现在住在哪里？"
+     }
+    },
+    {
+     "id": "fr.chat.intro.ask.2",
+     "text": "Qu’est-ce que tu aimes dans ta ville ?",
+     "gloss": {
+      "en": "What do you like about your city?",
+      "de": "Was gefällt dir an deiner Stadt?",
+      "zh": "你喜欢你的城市什么？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.intro.react.like.1",
+      "text": "Super ! C’est important d’aimer l’endroit où on habite.",
+      "gloss": {
+       "en": "Great! It is important to love the place where you live.",
+       "de": "Schön! Es ist wichtig, den Ort zu mögen, an dem man wohnt.",
+       "zh": "真好！喜欢自己住的地方很重要。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.intro.react.dislike.1",
+      "text": "Oh là là, parfois une ville fatigue.",
+      "gloss": {
+       "en": "Oh dear, sometimes a city wears you out.",
+       "de": "Oje, manchmal ermüdet eine Stadt.",
+       "zh": "哎呀，有时候城市会让人累。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.intro.react.mention.1",
+      "text": "Ah, tu parles de ta maison et de ton pays.",
+      "gloss": {
+       "en": "Ah, you are talking about your home and your country.",
+       "de": "Ach, du sprichst von deinem Zuhause und deinem Land.",
+       "zh": "啊，你在说你的家和你的国家。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.intro.react.plan.1",
+      "text": "Quel beau projet !",
+      "gloss": {
+       "en": "What a lovely plan!",
+       "de": "Was für ein schöner Plan!",
+       "zh": "多好的计划！"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.intro.react.past.1",
+      "text": "Ah, c’est beau. Les souvenirs sont précieux.",
+      "gloss": {
+       "en": "Ah, that is lovely. Memories are precious.",
+       "de": "Ach, schön. Erinnerungen sind kostbar.",
+       "zh": "啊，真好。回忆很珍贵。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.intro.mine.1",
+     "text": "Moi, je viens de Lyon, et j’adore ma ville.",
+     "gloss": {
+      "en": "I come from Lyon, and I love my city.",
+      "de": "Ich komme aus Lyon und liebe meine Stadt.",
+      "zh": "我来自里昂，我很爱我的城市。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.intro.recall.1",
+     "text": "Tout à l’heure, tu m’as dit d’où tu viens. Comment est ta ville ?",
+     "gloss": {
+      "en": "Earlier you told me where you come from. What is your city like?",
+      "de": "Vorhin hast du mir gesagt, woher du kommst. Wie ist deine Stadt?",
+      "zh": "你之前告诉过我你来自哪里。你的城市是什么样的？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.intro.try.1",
+     "text": "Je m’appelle Anna et je viens d’Allemagne.",
+     "gloss": {
+      "en": "My name is Anna and I come from Germany.",
+      "de": "Ich heiße Anna und komme aus Deutschland.",
+      "zh": "我叫安娜，来自德国。"
+     }
+    },
+    {
+     "id": "fr.chat.intro.try.2",
+     "text": "J’habite dans une grande ville.",
+     "gloss": {
+      "en": "I live in a big city.",
+      "de": "Ich wohne in einer großen Stadt.",
+      "zh": "我住在一个大城市。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "title": {
+    "en": "Food",
+    "de": "Essen",
+    "zh": "食物"
+   },
+   "words": [
+    "nourriture",
+    "manger",
+    "manges",
+    "mange",
+    "orange",
+    "oranges",
+    "pomme",
+    "pommes",
+    "pain",
+    "pizza",
+    "fromage",
+    "pâtes",
+    "riz",
+    "viande",
+    "poisson",
+    "fruit",
+    "fruits",
+    "légumes",
+    "chocolat",
+    "glace",
+    "petit-déjeuner",
+    "dîner",
+    "déjeuner",
+    "soupe",
+    "salade",
+    "poulet",
+    "pommes de terre",
+    "dessert",
+    "croissant",
+    "baguette",
+    "faim",
+    "cuisiner",
+    "cuisine",
+    "plat",
+    "repas"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.food.open.1",
+     "text": "Au fait, qu’est-ce que tu aimes manger ?",
+     "gloss": {
+      "en": "By the way, what do you like to eat?",
+      "de": "Übrigens, was isst du gern?",
+      "zh": "对了，你喜欢吃什么？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.food.ask.1",
+     "text": "Quel est ton plat préféré ?",
+     "gloss": {
+      "en": "What is your favourite dish?",
+      "de": "Was ist dein Lieblingsgericht?",
+      "zh": "你最喜欢的菜是什么？"
+     }
+    },
+    {
+     "id": "fr.chat.food.ask.2",
+     "text": "Qu’est-ce que tu manges d’habitude au petit-déjeuner ?",
+     "gloss": {
+      "en": "What do you usually eat for breakfast?",
+      "de": "Was isst du normalerweise zum Frühstück?",
+      "zh": "你早餐通常吃什么？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.food.react.like.1",
+      "text": "Miam ! Moi aussi, j’aime bien manger.",
+      "gloss": {
+       "en": "Yum! I like eating too.",
+       "de": "Lecker! Ich esse auch gern.",
+       "zh": "好吃！我也喜欢吃东西。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.food.react.dislike.1",
+      "text": "Oh là là, tout le monde n’aime pas tout.",
+      "gloss": {
+       "en": "Oh dear, not everybody likes everything.",
+       "de": "Oje, nicht jeder mag alles.",
+       "zh": "哎呀，不是每个人都喜欢所有东西。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.food.react.mention.1",
+      "text": "Ah, tu parles de cuisine. Ça me donne toujours faim.",
+      "gloss": {
+       "en": "Ah, you are talking about food. That always makes me hungry.",
+       "de": "Ach, du sprichst über das Essen. Davon bekomme ich immer Hunger.",
+       "zh": "啊，你在说食物。一说我就饿了。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.food.react.plan.1",
+      "text": "Quelle bonne idée ! Ce sera sûrement délicieux.",
+      "gloss": {
+       "en": "What a good idea! It will surely be delicious.",
+       "de": "Was für eine gute Idee! Das wird bestimmt lecker.",
+       "zh": "好主意！一定很美味。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.food.react.past.1",
+      "text": "Ça a l’air délicieux ! C’était sûrement un bon repas.",
+      "gloss": {
+       "en": "That sounds delicious! It was surely a good meal.",
+       "de": "Das klingt köstlich! Das war bestimmt ein gutes Essen.",
+       "zh": "听起来很美味！一定是顿美餐。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.food.mine.1",
+     "text": "Moi, je mange du gratin chez ma voisine en hiver.",
+     "gloss": {
+      "en": "I eat gratin at my neighbour's in winter.",
+      "de": "Ich esse im Winter Gratin bei meiner Nachbarin.",
+      "zh": "冬天我在邻居家吃焗菜。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.food.recall.1",
+     "text": "Tu as dit que tu aimes la cuisine. Tu cuisines aussi ?",
+     "gloss": {
+      "en": "You said you like food. Do you cook too?",
+      "de": "Du hast gesagt, dass du gern isst. Kochst du auch?",
+      "zh": "你说你喜欢美食。你自己也做饭吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.food.try.1",
+     "text": "J’aime les oranges.",
+     "gloss": {
+      "en": "I like oranges.",
+      "de": "Ich mag Orangen.",
+      "zh": "我喜欢橙子。"
+     }
+    },
+    {
+     "id": "fr.chat.food.try.2",
+     "text": "Ce soir, je vais manger des pâtes.",
+     "gloss": {
+      "en": "Tonight I am going to eat pasta.",
+      "de": "Heute Abend esse ich Nudeln.",
+      "zh": "今晚我要吃意大利面。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drinks",
+   "title": {
+    "en": "Drinks",
+    "de": "Getränke",
+    "zh": "饮料"
+   },
+   "words": [
+    "café",
+    "thé",
+    "eau",
+    "bière",
+    "vin",
+    "jus",
+    "lait",
+    "limonade",
+    "boire",
+    "bois",
+    "boisson",
+    "boissons",
+    "chocolat chaud",
+    "soda",
+    "tisane"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.drinks.open.1",
+     "text": "Dis-moi, qu’est-ce que tu aimes boire le matin ?",
+     "gloss": {
+      "en": "Tell me, what do you like to drink in the morning?",
+      "de": "Sag mal, was trinkst du gern am Morgen?",
+      "zh": "说说看，你早上喜欢喝什么？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.drinks.ask.1",
+     "text": "Tu préfères le café ou le thé ?",
+     "gloss": {
+      "en": "Do you prefer coffee or tea?",
+      "de": "Magst du lieber Kaffee oder Tee?",
+      "zh": "你更喜欢咖啡还是茶？"
+     }
+    },
+    {
+     "id": "fr.chat.drinks.ask.2",
+     "text": "Tu bois combien d’eau par jour ?",
+     "gloss": {
+      "en": "How much water do you drink a day?",
+      "de": "Wie viel Wasser trinkst du am Tag?",
+      "zh": "你一天喝多少水？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.drinks.react.like.1",
+      "text": "Super ! Une bonne boisson change la journée.",
+      "gloss": {
+       "en": "Great! A good drink changes the day.",
+       "de": "Schön! Ein gutes Getränk verändert den Tag.",
+       "zh": "真好！一杯好饮料能改变一天。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.drinks.react.dislike.1",
+      "text": "D’accord, alors autre chose, c’est mieux.",
+      "gloss": {
+       "en": "Okay, then something else is better.",
+       "de": "Okay, dann lieber etwas anderes.",
+       "zh": "好吧，那还是换点别的。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.drinks.react.mention.1",
+      "text": "Ah, tu parles de boissons. J’ai soif maintenant.",
+      "gloss": {
+       "en": "Ah, you are talking about drinks. I am thirsty now.",
+       "de": "Ach, du sprichst über Getränke. Jetzt habe ich Durst.",
+       "zh": "啊，你在说饮料。我现在渴了。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.drinks.react.plan.1",
+      "text": "Bonne idée ! Moi aussi, je vais prendre quelque chose.",
+      "gloss": {
+       "en": "Good idea! I am going to have something too.",
+       "de": "Gute Idee! Ich nehme auch etwas.",
+       "zh": "好主意！我也要喝点什么。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.drinks.react.past.1",
+      "text": "Ah, ça a l’air bon. Une bonne boisson aide toujours.",
+      "gloss": {
+       "en": "Ah, sounds good. A good drink always helps.",
+       "de": "Ach, das klingt gut. Ein gutes Getränk hilft immer.",
+       "zh": "啊，听起来不错。一杯好饮料总是有帮助。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.drinks.mine.1",
+     "text": "Moi, je prends un café au lait chaque matin au marché.",
+     "gloss": {
+      "en": "I have a milky coffee every morning at the market.",
+      "de": "Ich trinke jeden Morgen auf dem Markt einen Milchkaffee.",
+      "zh": "我每天早上在市场喝一杯牛奶咖啡。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.drinks.recall.1",
+     "text": "Tu as dit que tu aimes les boissons. Qu’est-ce que tu bois aujourd’hui ?",
+     "gloss": {
+      "en": "You said you like drinks. What are you drinking today?",
+      "de": "Du hast gesagt, dass du Getränke magst. Was trinkst du heute?",
+      "zh": "你说你喜欢饮料。你今天喝什么？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.drinks.try.1",
+     "text": "J’aime le thé.",
+     "gloss": {
+      "en": "I like tea.",
+      "de": "Ich mag Tee.",
+      "zh": "我喜欢茶。"
+     }
+    },
+    {
+     "id": "fr.chat.drinks.try.2",
+     "text": "Le matin, je bois du café.",
+     "gloss": {
+      "en": "In the morning I drink coffee.",
+      "de": "Morgens trinke ich Kaffee.",
+      "zh": "我早上喝咖啡。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "title": {
+    "en": "Music",
+    "de": "Musik",
+    "zh": "音乐"
+   },
+   "words": [
+    "musique",
+    "chanson",
+    "chansons",
+    "chanter",
+    "chante",
+    "guitare",
+    "concert",
+    "concerts",
+    "rock",
+    "pop",
+    "danser",
+    "danse",
+    "piano",
+    "radio",
+    "chanteur",
+    "chanteuse",
+    "écouter",
+    "jazz"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.music.open.1",
+     "text": "Au fait, tu aimes la musique ?",
+     "gloss": {
+      "en": "By the way, do you like music?",
+      "de": "Übrigens, magst du Musik?",
+      "zh": "对了，你喜欢音乐吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.music.ask.1",
+     "text": "Quelle musique est-ce que tu écoutes le plus ?",
+     "gloss": {
+      "en": "What music do you listen to most?",
+      "de": "Welche Musik hörst du am meisten?",
+      "zh": "你最常听什么音乐？"
+     }
+    },
+    {
+     "id": "fr.chat.music.ask.2",
+     "text": "Tu chantes ou tu joues d’un instrument ?",
+     "gloss": {
+      "en": "Do you sing or play an instrument?",
+      "de": "Singst du oder spielst du ein Instrument?",
+      "zh": "你唱歌或者演奏乐器吗？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.music.react.like.1",
+      "text": "Super ! La musique rend les jours plus beaux.",
+      "gloss": {
+       "en": "Great! Music makes days more beautiful.",
+       "de": "Schön! Musik macht die Tage schöner.",
+       "zh": "真好！音乐让日子更美好。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.music.react.dislike.1",
+      "text": "Oh là là, parfois le bruit fatigue.",
+      "gloss": {
+       "en": "Oh dear, sometimes noise is tiring.",
+       "de": "Oje, manchmal ist Lärm anstrengend.",
+       "zh": "哎呀，有时候噪音确实累人。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.music.react.mention.1",
+      "text": "Ah, tu parles de musique. C’est un de mes sujets préférés.",
+      "gloss": {
+       "en": "Ah, you are talking about music. It is one of my favourite topics.",
+       "de": "Ach, du sprichst über Musik. Das ist eines meiner Lieblingsthemen.",
+       "zh": "啊，你在说音乐。这是我最喜欢的话题之一。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.music.react.plan.1",
+      "text": "Quel beau projet ! Profites-en bien.",
+      "gloss": {
+       "en": "What a lovely plan! Enjoy it a lot.",
+       "de": "Was für ein schöner Plan! Genieß es.",
+       "zh": "多好的计划！好好享受。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.music.react.past.1",
+      "text": "Quel beau souvenir ! La musique revient toujours.",
+      "gloss": {
+       "en": "What a lovely memory! Music always comes back.",
+       "de": "Was für eine schöne Erinnerung! Musik kommt immer wieder.",
+       "zh": "多美的回忆！音乐总会回来。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.music.mine.1",
+     "text": "Moi, j’aime écouter de l’accordéon dans les rues de Lyon.",
+     "gloss": {
+      "en": "I like listening to accordion in the streets of Lyon.",
+      "de": "Ich höre gern Akkordeon in den Straßen von Lyon.",
+      "zh": "我喜欢在里昂的街头听手风琴。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.music.recall.1",
+     "text": "Tu as dit que tu aimes la musique. Tu as écouté quelque chose de beau aujourd’hui ?",
+     "gloss": {
+      "en": "You said you like music. Did you listen to something nice today?",
+      "de": "Du hast gesagt, dass du Musik magst. Hast du heute etwas Schönes gehört?",
+      "zh": "你说你喜欢音乐。今天听到什么好听的了吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.music.try.1",
+     "text": "J’adore le rock.",
+     "gloss": {
+      "en": "I love rock.",
+      "de": "Ich liebe Rock.",
+      "zh": "我喜欢摇滚。"
+     }
+    },
+    {
+     "id": "fr.chat.music.try.2",
+     "text": "J’écoute de la musique tous les jours.",
+     "gloss": {
+      "en": "I listen to music every day.",
+      "de": "Ich höre jeden Tag Musik.",
+      "zh": "我每天都听音乐。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "title": {
+    "en": "Sport",
+    "de": "Sport",
+    "zh": "运动"
+   },
+   "words": [
+    "sport",
+    "sports",
+    "football",
+    "foot",
+    "courir",
+    "cours",
+    "nager",
+    "natation",
+    "tennis",
+    "basket",
+    "basketball",
+    "salle de sport",
+    "vélo",
+    "marcher",
+    "marche",
+    "match",
+    "équipe",
+    "yoga",
+    "entraîner",
+    "exercice",
+    "randonnée",
+    "rugby"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.sport.open.1",
+     "text": "Dis-moi, tu fais du sport ?",
+     "gloss": {
+      "en": "Tell me, do you do sport?",
+      "de": "Sag mal, machst du Sport?",
+      "zh": "说说看，你做运动吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.sport.ask.1",
+     "text": "Quel sport est-ce que tu préfères ?",
+     "gloss": {
+      "en": "Which sport do you like best?",
+      "de": "Welchen Sport magst du am liebsten?",
+      "zh": "你最喜欢哪种运动？"
+     }
+    },
+    {
+     "id": "fr.chat.sport.ask.2",
+     "text": "Tu préfères faire du sport seul ou avec des amis ?",
+     "gloss": {
+      "en": "Do you prefer doing sport alone or with friends?",
+      "de": "Machst du lieber allein oder mit Freunden Sport?",
+      "zh": "你更喜欢一个人运动还是和朋友一起？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.sport.react.like.1",
+      "text": "Super ! Le sport, c’est bon pour tout.",
+      "gloss": {
+       "en": "Great! Sport is good for everything.",
+       "de": "Schön! Sport ist für alles gut.",
+       "zh": "真好！运动对什么都有好处。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.sport.react.dislike.1",
+      "text": "Ce n’est pas grave. Se promener, ça compte aussi.",
+      "gloss": {
+       "en": "No problem. Going for a walk counts too.",
+       "de": "Das ist nicht schlimm. Spazieren zählt auch.",
+       "zh": "没关系。散步也算。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.sport.react.mention.1",
+      "text": "Ah, tu parles de sport. Moi, je marche beaucoup dans la ville.",
+      "gloss": {
+       "en": "Ah, you are talking about sport. I walk a lot around the city.",
+       "de": "Ach, du sprichst über Sport. Ich gehe viel durch die Stadt.",
+       "zh": "啊，你在说运动。我在城里走很多路。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.sport.react.plan.1",
+      "text": "Génial ! Tu te sentiras sûrement bien après.",
+      "gloss": {
+       "en": "Great! You will surely feel good afterwards.",
+       "de": "Super! Danach fühlst du dich bestimmt gut.",
+       "zh": "太棒了！之后你一定会感觉很好。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.sport.react.past.1",
+      "text": "Super ! Quand on fait du sport, ça se voit.",
+      "gloss": {
+       "en": "Nice! You can tell when you have done sport.",
+       "de": "Schön! Man sieht es, wenn man Sport gemacht hat.",
+       "zh": "真好！做了运动是看得出来的。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.sport.mine.1",
+     "text": "Moi, je monte les escaliers de la colline tous les jours.",
+     "gloss": {
+      "en": "I climb the hill's stairs every day.",
+      "de": "Ich steige jeden Tag die Treppen des Hügels hinauf.",
+      "zh": "我每天爬山坡上的楼梯。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.sport.recall.1",
+     "text": "Tu as dit que tu aimes le sport. Tu as fait quelque chose cette semaine ?",
+     "gloss": {
+      "en": "You said you like sport. Have you done something this week?",
+      "de": "Du hast gesagt, dass du Sport magst. Hast du diese Woche etwas gemacht?",
+      "zh": "你说你喜欢运动。这周你运动了吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.sport.try.1",
+     "text": "J’aime courir le matin.",
+     "gloss": {
+      "en": "I like running in the morning.",
+      "de": "Ich laufe gern am Morgen.",
+      "zh": "我喜欢早上跑步。"
+     }
+    },
+    {
+     "id": "fr.chat.sport.try.2",
+     "text": "Je joue au football avec mes amis.",
+     "gloss": {
+      "en": "I play football with my friends.",
+      "de": "Ich spiele mit meinen Freunden Fußball.",
+      "zh": "我和朋友踢足球。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "title": {
+    "en": "Family",
+    "de": "Familie",
+    "zh": "家人"
+   },
+   "words": [
+    "famille",
+    "mère",
+    "père",
+    "frère",
+    "soeur",
+    "sœur",
+    "frères",
+    "enfant",
+    "enfants",
+    "fille",
+    "fils",
+    "grand-mère",
+    "grand-père",
+    "maman",
+    "papa",
+    "cousin",
+    "cousine",
+    "oncle",
+    "tante",
+    "mari",
+    "femme",
+    "copain",
+    "copine",
+    "parents",
+    "bébé"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.family.open.1",
+     "text": "Au fait, comment est ta famille ?",
+     "gloss": {
+      "en": "By the way, what is your family like?",
+      "de": "Übrigens, wie ist deine Familie?",
+      "zh": "对了，你的家人是什么样的？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.family.ask.1",
+     "text": "Tu as des frères ou des sœurs ?",
+     "gloss": {
+      "en": "Do you have brothers or sisters?",
+      "de": "Hast du Brüder oder Schwestern?",
+      "zh": "你有兄弟姐妹吗？"
+     }
+    },
+    {
+     "id": "fr.chat.family.ask.2",
+     "text": "Avec qui est-ce que tu habites ?",
+     "gloss": {
+      "en": "Who do you live with?",
+      "de": "Mit wem wohnst du zusammen?",
+      "zh": "你和谁住在一起？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.family.react.like.1",
+      "text": "Que c’est beau ! La famille, c’est très important.",
+      "gloss": {
+       "en": "How lovely! Family is very important.",
+       "de": "Wie schön! Familie ist sehr wichtig.",
+       "zh": "真好！家人很重要。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.family.react.dislike.1",
+      "text": "Oh là là, parfois la famille, c’est compliqué.",
+      "gloss": {
+       "en": "Oh dear, sometimes family is complicated.",
+       "de": "Oje, manchmal ist Familie kompliziert.",
+       "zh": "哎呀，有时候家庭关系很复杂。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.family.react.mention.1",
+      "text": "Ah, tu parles de ta famille. J’aime bien entendre ça.",
+      "gloss": {
+       "en": "Ah, you are talking about your family. I like hearing that.",
+       "de": "Ach, du sprichst über deine Familie. Das höre ich gern.",
+       "zh": "啊，你在说你的家人。我很喜欢听。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.family.react.plan.1",
+      "text": "Quelle joie ! Passer du temps en famille, c’est génial.",
+      "gloss": {
+       "en": "How wonderful! Spending time with family is great.",
+       "de": "Wie schön! Zeit mit der Familie zu verbringen ist toll.",
+       "zh": "真期待！和家人共度时光很棒。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.family.react.past.1",
+      "text": "Comme c’est beau. Les souvenirs de famille sont un trésor.",
+      "gloss": {
+       "en": "How lovely. Family memories are a treasure.",
+       "de": "Wie schön. Familienerinnerungen sind ein Schatz.",
+       "zh": "真好。家庭回忆是一份珍宝。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.family.mine.1",
+     "text": "Moi, j’ai un cousin à Montréal. Il s’appelle Paul et il voyage beaucoup.",
+     "gloss": {
+      "en": "I have a cousin in Montreal. His name is Paul and he travels a lot.",
+      "de": "Ich habe einen Cousin in Montreal. Er heißt Paul und reist viel.",
+      "zh": "我在蒙特利尔有个表哥，叫保罗，他经常旅行。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.family.recall.1",
+     "text": "Tout à l’heure, tu as parlé de ta famille. Tu les vois quand ?",
+     "gloss": {
+      "en": "Earlier you talked about your family. When do you see them?",
+      "de": "Vorhin hast du von deiner Familie gesprochen. Wann siehst du sie?",
+      "zh": "你之前提到了你的家人。你什么时候见他们？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.family.try.1",
+     "text": "J’ai une sœur et un frère.",
+     "gloss": {
+      "en": "I have a sister and a brother.",
+      "de": "Ich habe eine Schwester und einen Bruder.",
+      "zh": "我有一个姐姐和一个弟弟。"
+     }
+    },
+    {
+     "id": "fr.chat.family.try.2",
+     "text": "Ma famille est très grande.",
+     "gloss": {
+      "en": "My family is very big.",
+      "de": "Meine Familie ist sehr groß.",
+      "zh": "我家人很多。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pets",
+   "title": {
+    "en": "Pets",
+    "de": "Haustiere",
+    "zh": "宠物"
+   },
+   "words": [
+    "chien",
+    "chiens",
+    "chat",
+    "chats",
+    "animal",
+    "animaux",
+    "oiseau",
+    "poisson rouge",
+    "lapin",
+    "cheval",
+    "chiot",
+    "chaton",
+    "hamster",
+    "tortue"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.pets.open.1",
+     "text": "Dis-moi, tu as un animal à la maison ?",
+     "gloss": {
+      "en": "Tell me, do you have a pet at home?",
+      "de": "Sag mal, hast du ein Haustier zu Hause?",
+      "zh": "说说看，你家有宠物吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.pets.ask.1",
+     "text": "Tu préfères les chiens ou les chats ?",
+     "gloss": {
+      "en": "Do you prefer dogs or cats?",
+      "de": "Magst du lieber Hunde oder Katzen?",
+      "zh": "你更喜欢狗还是猫？"
+     }
+    },
+    {
+     "id": "fr.chat.pets.ask.2",
+     "text": "Comment s’appelle ton animal préféré ?",
+     "gloss": {
+      "en": "What is your favourite animal called?",
+      "de": "Wie heißt dein Lieblingstier?",
+      "zh": "你最喜欢的动物叫什么？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.pets.react.like.1",
+      "text": "Super ! Les animaux rendent les gens heureux.",
+      "gloss": {
+       "en": "Great! Animals make people happy.",
+       "de": "Schön! Tiere machen Menschen glücklich.",
+       "zh": "真好！动物让人快乐。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.pets.react.dislike.1",
+      "text": "D’accord, tout le monde ne veut pas d’animaux à la maison.",
+      "gloss": {
+       "en": "Okay, not everybody wants animals at home.",
+       "de": "Okay, nicht jeder will Tiere im Haus.",
+       "zh": "好吧，不是每个人都想在家养动物。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.pets.react.mention.1",
+      "text": "Ah, tu parles d’animaux. Je les adore !",
+      "gloss": {
+       "en": "Ah, you are talking about animals. I love them!",
+       "de": "Ach, du sprichst über Tiere. Ich liebe sie!",
+       "zh": "啊，你在说动物。我太喜欢它们了！"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.pets.react.plan.1",
+      "text": "Quelle joie ! Un animal à la maison, c’est une belle compagnie.",
+      "gloss": {
+       "en": "How wonderful! An animal at home is lovely company.",
+       "de": "Wie schön! Ein Tier im Haus ist eine schöne Gesellschaft.",
+       "zh": "真期待！家里有只动物是很好的陪伴。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.pets.react.past.1",
+      "text": "Ah, quel beau souvenir.",
+      "gloss": {
+       "en": "Ah, what a lovely memory.",
+       "de": "Ach, was für eine schöne Erinnerung.",
+       "zh": "啊，多美的回忆。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.pets.mine.1",
+     "text": "Moi, je n’en ai pas, mais j’aime le chat de ma voisine.",
+     "gloss": {
+      "en": "I do not have one, but I like my neighbour's cat.",
+      "de": "Ich habe keins, aber ich mag die Katze meiner Nachbarin.",
+      "zh": "我没有，但我喜欢邻居的猫。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.pets.recall.1",
+     "text": "Tu as dit que tu aimes les animaux. Tu as une photo ?",
+     "gloss": {
+      "en": "You said you like animals. Do you have a photo?",
+      "de": "Du hast gesagt, dass du Tiere magst. Hast du ein Foto?",
+      "zh": "你说你喜欢动物。你有照片吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.pets.try.1",
+     "text": "J’ai un grand chien.",
+     "gloss": {
+      "en": "I have a big dog.",
+      "de": "Ich habe einen großen Hund.",
+      "zh": "我有一只大狗。"
+     }
+    },
+    {
+     "id": "fr.chat.pets.try.2",
+     "text": "J’aime les chats.",
+     "gloss": {
+      "en": "I like cats.",
+      "de": "Ich mag Katzen.",
+      "zh": "我喜欢猫。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "title": {
+    "en": "Work and studies",
+    "de": "Arbeit und Studium",
+    "zh": "工作和学习"
+   },
+   "words": [
+    "travail",
+    "travailler",
+    "travailles",
+    "travaille",
+    "étudier",
+    "étudie",
+    "études",
+    "université",
+    "école",
+    "classe",
+    "professeur",
+    "prof",
+    "bureau",
+    "étudiant",
+    "étudiante",
+    "patron",
+    "patronne",
+    "entreprise",
+    "examen",
+    "devoirs",
+    "médecin",
+    "ingénieur",
+    "enseignant"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.work.open.1",
+     "text": "Dis-moi, qu’est-ce que tu fais dans la vie ?",
+     "gloss": {
+      "en": "Tell me, what do you do for a living?",
+      "de": "Sag mal, was machst du beruflich?",
+      "zh": "说说看，你是做什么的？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.work.ask.1",
+     "text": "Tu travailles ou tu étudies en ce moment ?",
+     "gloss": {
+      "en": "Do you work or study at the moment?",
+      "de": "Arbeitest du oder studierst du gerade?",
+      "zh": "你现在工作还是学习？"
+     }
+    },
+    {
+     "id": "fr.chat.work.ask.2",
+     "text": "Qu’est-ce qui est le mieux dans ta journée de travail ?",
+     "gloss": {
+      "en": "What is the best part of your working day?",
+      "de": "Was ist das Beste an deinem Arbeitstag?",
+      "zh": "你工作日里最美好的部分是什么？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.work.react.like.1",
+      "text": "Super ! C’est génial d’aimer ce qu’on fait.",
+      "gloss": {
+       "en": "Great! It is wonderful to like what you do.",
+       "de": "Schön! Es ist toll, wenn man gern macht, was man tut.",
+       "zh": "真好！喜欢自己做的事很棒。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.work.react.dislike.1",
+      "text": "Oh là là, quel dommage ! Il y a sûrement de meilleurs jours.",
+      "gloss": {
+       "en": "Oh dear, what a pity! There surely are better days.",
+       "de": "Oje, schade! Es gibt bestimmt bessere Tage.",
+       "zh": "哎呀，真可惜！一定会有更好的日子。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.work.react.mention.1",
+      "text": "Ah, tu parles du travail. On a tous des journées longues.",
+      "gloss": {
+       "en": "Ah, you are talking about work. We all have long days.",
+       "de": "Ach, du sprichst über die Arbeit. Wir alle haben lange Tage.",
+       "zh": "啊，你在说工作。我们都有漫长的日子。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.work.react.plan.1",
+      "text": "Bonne chance ! Ça va sûrement très bien se passer.",
+      "gloss": {
+       "en": "Good luck! It will surely go very well.",
+       "de": "Viel Glück! Es wird bestimmt gut gehen.",
+       "zh": "祝你好运！一定会很顺利的。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.work.react.past.1",
+      "text": "Ah, je vois. Une journée de travail peut être très longue.",
+      "gloss": {
+       "en": "Ah, I see. A working day can be very long.",
+       "de": "Ach, ich verstehe. Ein Arbeitstag kann sehr lang sein.",
+       "zh": "啊，我明白了。工作的一天可能很漫长。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.work.mine.1",
+     "text": "Moi, je travaille dans une petite boutique et je l’aime beaucoup.",
+     "gloss": {
+      "en": "I work in a small shop and I like it a lot.",
+      "de": "Ich arbeite in einem kleinen Laden und mag ihn sehr.",
+      "zh": "我在一家小店工作，很喜欢。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.work.recall.1",
+     "text": "Tu as parlé de ton travail. Qu’est-ce que tu fais demain ?",
+     "gloss": {
+      "en": "You talked about your work. What are you doing tomorrow?",
+      "de": "Du hast von deiner Arbeit gesprochen. Was machst du morgen?",
+      "zh": "你提到了你的工作。你明天做什么？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.work.try.1",
+     "text": "Je suis étudiant.",
+     "gloss": {
+      "en": "I am a student.",
+      "de": "Ich bin Student.",
+      "zh": "我是学生。"
+     }
+    },
+    {
+     "id": "fr.chat.work.try.2",
+     "text": "Je travaille dans un bureau.",
+     "gloss": {
+      "en": "I work in an office.",
+      "de": "Ich arbeite in einem Büro.",
+      "zh": "我在办公室工作。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "title": {
+    "en": "The weather",
+    "de": "Das Wetter",
+    "zh": "天气"
+   },
+   "words": [
+    "temps",
+    "chaud",
+    "froid",
+    "pluie",
+    "pleut",
+    "soleil",
+    "neige",
+    "vent",
+    "nuageux",
+    "orage",
+    "température",
+    "été",
+    "hiver",
+    "automne",
+    "printemps",
+    "degrés",
+    "météo",
+    "il fait beau",
+    "il fait froid",
+    "il fait chaud"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.weather.open.1",
+     "text": "Dis-moi, quel temps il fait aujourd’hui chez toi ?",
+     "gloss": {
+      "en": "Tell me, what is the weather like at your place today?",
+      "de": "Sag mal, wie ist das Wetter heute bei dir?",
+      "zh": "说说看，你那儿今天天气怎么样？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.weather.ask.1",
+     "text": "Quelle saison est-ce que tu préfères ?",
+     "gloss": {
+      "en": "Which season do you like best?",
+      "de": "Welche Jahreszeit magst du am liebsten?",
+      "zh": "你最喜欢哪个季节？"
+     }
+    },
+    {
+     "id": "fr.chat.weather.ask.2",
+     "text": "Tu préfères la chaleur ou le froid ?",
+     "gloss": {
+      "en": "Do you prefer heat or cold?",
+      "de": "Magst du lieber Hitze oder Kälte?",
+      "zh": "你更喜欢热还是冷？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.weather.react.like.1",
+      "text": "Super ! Ce temps est parfait pour sortir.",
+      "gloss": {
+       "en": "Great! That weather is perfect for going out.",
+       "de": "Schön! Dieses Wetter ist perfekt zum Rausgehen.",
+       "zh": "真好！这种天气最适合出门。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.weather.react.dislike.1",
+      "text": "Oh là là, moi non plus, je n’aime pas quand le temps est comme ça.",
+      "gloss": {
+       "en": "Oh dear, I do not like it either when the weather is like that.",
+       "de": "Oje, mir gefällt es auch nicht, wenn das Wetter so ist.",
+       "zh": "哎呀，我也不喜欢这种天气。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.weather.react.mention.1",
+      "text": "Ah, tu parles du temps. À Lyon, il y a souvent du brouillard le matin.",
+      "gloss": {
+       "en": "Ah, you are talking about the weather. In Lyon there is often fog in the morning.",
+       "de": "Ach, du sprichst über das Wetter. In Lyon gibt es morgens oft Nebel.",
+       "zh": "啊，你在说天气。里昂早上常常有雾。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.weather.react.plan.1",
+      "text": "J’espère qu’il va faire beau !",
+      "gloss": {
+       "en": "I hope the weather will be nice!",
+       "de": "Hoffentlich wird das Wetter schön!",
+       "zh": "希望天气好！"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.weather.react.past.1",
+      "text": "Ah, je vois. Le temps change beaucoup parfois.",
+      "gloss": {
+       "en": "Ah, I see. The weather changes a lot sometimes.",
+       "de": "Ach, ich verstehe. Das Wetter ändert sich manchmal sehr.",
+       "zh": "啊，我明白了。天气有时变化很大。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.weather.mine.1",
+     "text": "Moi, j’aime le soleil, mais pas quand il fait trop chaud.",
+     "gloss": {
+      "en": "I like the sun, but not when it is too hot.",
+      "de": "Ich mag die Sonne, aber nicht, wenn es zu heiß ist.",
+      "zh": "我喜欢阳光，但不喜欢太热。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.weather.recall.1",
+     "text": "Tu as parlé du temps. Il fera comment demain ?",
+     "gloss": {
+      "en": "You talked about the weather. What will it be like tomorrow?",
+      "de": "Du hast über das Wetter gesprochen. Wie wird es morgen?",
+      "zh": "你提到了天气。明天会怎么样？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.weather.try.1",
+     "text": "Aujourd’hui, il fait beau.",
+     "gloss": {
+      "en": "Today the weather is nice.",
+      "de": "Heute ist schönes Wetter.",
+      "zh": "今天天气很好。"
+     }
+    },
+    {
+     "id": "fr.chat.weather.try.2",
+     "text": "Je n’aime pas le froid.",
+     "gloss": {
+      "en": "I do not like the cold.",
+      "de": "Ich mag die Kälte nicht.",
+      "zh": "我不喜欢冷。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "title": {
+    "en": "Travel",
+    "de": "Reisen",
+    "zh": "旅行"
+   },
+   "words": [
+    "voyage",
+    "voyages",
+    "voyager",
+    "vacances",
+    "plage",
+    "avion",
+    "train",
+    "hôtel",
+    "visiter",
+    "visite",
+    "valise",
+    "passeport",
+    "touriste",
+    "aéroport",
+    "étranger",
+    "carte",
+    "carnet",
+    "excursion"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.travel.open.1",
+     "text": "Au fait, tu aimes voyager ?",
+     "gloss": {
+      "en": "By the way, do you like to travel?",
+      "de": "Übrigens, reist du gern?",
+      "zh": "对了，你喜欢旅行吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.travel.ask.1",
+     "text": "Quel endroit est-ce que tu veux visiter un jour ?",
+     "gloss": {
+      "en": "Which place do you want to visit some day?",
+      "de": "Welchen Ort möchtest du eines Tages besuchen?",
+      "zh": "你有一天想去哪里？"
+     }
+    },
+    {
+     "id": "fr.chat.travel.ask.2",
+     "text": "Tu préfères la plage ou la montagne ?",
+     "gloss": {
+      "en": "Do you prefer the beach or the mountains?",
+      "de": "Magst du lieber den Strand oder die Berge?",
+      "zh": "你更喜欢海滩还是山？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.travel.react.like.1",
+      "text": "Super ! Voyager ouvre l’esprit.",
+      "gloss": {
+       "en": "Great! Travelling opens the mind.",
+       "de": "Schön! Reisen öffnet den Geist.",
+       "zh": "真好！旅行能开阔眼界。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.travel.react.dislike.1",
+      "text": "Oh là là, voyager fatigue parfois. La maison aussi, c’est bien.",
+      "gloss": {
+       "en": "Oh dear, travelling is sometimes tiring. Home is nice too.",
+       "de": "Oje, Reisen ist manchmal anstrengend. Zuhause ist auch schön.",
+       "zh": "哎呀，旅行有时很累。在家也很好。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.travel.react.mention.1",
+      "text": "Ah, tu parles de voyages. Moi, je suis le carnet de voyage de ma grand-mère.",
+      "gloss": {
+       "en": "Ah, you are talking about trips. I am following my grandmother's travel notebook.",
+       "de": "Ach, du sprichst über Reisen. Ich folge dem Reisenotizbuch meiner Oma.",
+       "zh": "啊，你在说旅行。我正跟着奶奶的旅行笔记本走。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.travel.react.plan.1",
+      "text": "Quelle joie ! Ce sera sûrement un beau voyage.",
+      "gloss": {
+       "en": "How wonderful! It will surely be a great trip.",
+       "de": "Wie schön! Das wird bestimmt eine tolle Reise.",
+       "zh": "好期待！一定会是一次很棒的旅行。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.travel.react.past.1",
+      "text": "Comme c’est beau ! Les voyages laissent les meilleurs souvenirs.",
+      "gloss": {
+       "en": "How lovely! Trips leave the best memories.",
+       "de": "Wie schön! Reisen hinterlassen die besten Erinnerungen.",
+       "zh": "真好！旅行留下最美的回忆。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.travel.mine.1",
+     "text": "Moi, je voyage en France et au Québec avec le carnet de ma grand-mère Jeanne.",
+     "gloss": {
+      "en": "I travel around France and Quebec with my grandmother Jeanne's notebook.",
+      "de": "Ich reise mit dem Heft meiner Oma Jeanne durch Frankreich und Québec.",
+      "zh": "我带着奶奶珍妮的笔记本在法国和魁北克旅行。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.travel.recall.1",
+     "text": "Tu as dit que tu aimes voyager. Où es-tu allé la dernière fois ?",
+     "gloss": {
+      "en": "You said you like travelling. Where did you go last time?",
+      "de": "Du hast gesagt, dass du gern reist. Wohin bist du das letzte Mal gereist?",
+      "zh": "你说你喜欢旅行。你上次去了哪里？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.travel.try.1",
+     "text": "Je veux visiter la France.",
+     "gloss": {
+      "en": "I want to visit France.",
+      "de": "Ich möchte Frankreich besuchen.",
+      "zh": "我想去法国。"
+     }
+    },
+    {
+     "id": "fr.chat.travel.try.2",
+     "text": "J’aime voyager en train.",
+     "gloss": {
+      "en": "I like travelling by train.",
+      "de": "Ich reise gern mit dem Zug.",
+      "zh": "我喜欢坐火车旅行。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hobbies",
+   "title": {
+    "en": "Hobbies",
+    "de": "Hobbys",
+    "zh": "爱好"
+   },
+   "words": [
+    "lire",
+    "lis",
+    "livre",
+    "livres",
+    "film",
+    "films",
+    "cinéma",
+    "série",
+    "séries",
+    "jeux vidéo",
+    "jouer",
+    "joue",
+    "peindre",
+    "peinture",
+    "photos",
+    "photographie",
+    "dessiner",
+    "écrire",
+    "jardin",
+    "passe-temps",
+    "loisir",
+    "loisirs",
+    "temps libre",
+    "bricolage"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.hobbies.open.1",
+     "text": "Dis-moi, qu’est-ce que tu fais pendant ton temps libre ?",
+     "gloss": {
+      "en": "Tell me, what do you do in your free time?",
+      "de": "Sag mal, was machst du in deiner Freizeit?",
+      "zh": "说说看，你空闲时间做什么？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.hobbies.ask.1",
+     "text": "Qu’est-ce que tu préfères : lire ou regarder des films ?",
+     "gloss": {
+      "en": "What do you prefer: reading or watching films?",
+      "de": "Was magst du lieber: lesen oder Filme schauen?",
+      "zh": "你更喜欢哪个：读书还是看电影？"
+     }
+    },
+    {
+     "id": "fr.chat.hobbies.ask.2",
+     "text": "Tu as un nouveau passe-temps ?",
+     "gloss": {
+      "en": "Do you have a new hobby?",
+      "de": "Hast du ein neues Hobby?",
+      "zh": "你有新的爱好吗？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.hobbies.react.like.1",
+      "text": "Super ! C’est beau d’avoir un loisir.",
+      "gloss": {
+       "en": "Great! It is nice to have a hobby.",
+       "de": "Schön! Es ist schön, ein Hobby zu haben.",
+       "zh": "真好！有个爱好很美好。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.hobbies.react.dislike.1",
+      "text": "Oh là là, tout n’est pas pour tout le monde.",
+      "gloss": {
+       "en": "Oh dear, not everything is for everybody.",
+       "de": "Oje, nicht alles ist für jeden.",
+       "zh": "哎呀，不是什么都适合每个人。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.hobbies.react.mention.1",
+      "text": "Ah, tu parles de tes loisirs. Ça en dit long sur une personne.",
+      "gloss": {
+       "en": "Ah, you are talking about your hobbies. That says a lot about a person.",
+       "de": "Ach, du sprichst über deine Hobbys. Das sagt viel über einen Menschen.",
+       "zh": "啊，你在说你的爱好。这很能说明一个人。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.hobbies.react.plan.1",
+      "text": "Quel beau programme ! Amuse-toi bien.",
+      "gloss": {
+       "en": "What a lovely programme! Have fun.",
+       "de": "Was für ein schöner Plan! Genieß es.",
+       "zh": "多好的计划！好好享受。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.hobbies.react.past.1",
+      "text": "Ça a l’air très bien. Tu as sûrement passé un bon moment.",
+      "gloss": {
+       "en": "Sounds very good. You surely had a good time.",
+       "de": "Das klingt sehr gut. Du hattest bestimmt eine schöne Zeit.",
+       "zh": "听起来不错。你一定玩得很开心。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.hobbies.mine.1",
+     "text": "Moi, j’aime lire des romans et prendre des photos du marché.",
+     "gloss": {
+      "en": "I like reading novels and taking photos of the market.",
+      "de": "Ich lese gern Romane und fotografiere den Markt.",
+      "zh": "我喜欢读小说，也喜欢拍市场的照片。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.hobbies.recall.1",
+     "text": "Tu as parlé d’un loisir que tu aimes. Tu le fais cette semaine ?",
+     "gloss": {
+      "en": "You mentioned a hobby you like. Are you doing it this week?",
+      "de": "Du hast ein Hobby erwähnt, das du magst. Machst du es diese Woche?",
+      "zh": "你提到了一个喜欢的爱好。这周你做了吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.hobbies.try.1",
+     "text": "J’aime lire des livres.",
+     "gloss": {
+      "en": "I like reading books.",
+      "de": "Ich lese gern Bücher.",
+      "zh": "我喜欢读书。"
+     }
+    },
+    {
+     "id": "fr.chat.hobbies.try.2",
+     "text": "Le soir, je regarde des séries.",
+     "gloss": {
+      "en": "In the evening I watch series.",
+      "de": "Abends schaue ich Serien.",
+      "zh": "我晚上看剧。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "weekend",
+   "title": {
+    "en": "The weekend",
+    "de": "Das Wochenende",
+    "zh": "周末"
+   },
+   "words": [
+    "week-end",
+    "weekend",
+    "samedi",
+    "dimanche",
+    "vendredi",
+    "fête",
+    "soirée",
+    "amis",
+    "ami",
+    "amie",
+    "amies",
+    "sortir",
+    "balade",
+    "se promener",
+    "après-midi",
+    "soir",
+    "nuit",
+    "se reposer",
+    "projet",
+    "projets",
+    "rendez-vous"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.weekend.open.1",
+     "text": "Dis-moi, qu’est-ce que tu fais ce week-end ?",
+     "gloss": {
+      "en": "Tell me, what are you doing this weekend?",
+      "de": "Sag mal, was machst du dieses Wochenende?",
+      "zh": "说说看，你这个周末做什么？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.weekend.ask.1",
+     "text": "Tu retrouves tes amis ?",
+     "gloss": {
+      "en": "Are you meeting your friends?",
+      "de": "Triffst du dich mit deinen Freunden?",
+      "zh": "你和朋友见面吗？"
+     }
+    },
+    {
+     "id": "fr.chat.weekend.ask.2",
+     "text": "Tu préfères sortir ou rester à la maison ?",
+     "gloss": {
+      "en": "Do you prefer going out or staying at home?",
+      "de": "Gehst du lieber aus oder bleibst du zu Hause?",
+      "zh": "你更喜欢出门还是待在家里？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.weekend.react.like.1",
+      "text": "Super ! Un week-end comme ça, c’est parfait.",
+      "gloss": {
+       "en": "Great! A weekend like that is perfect.",
+       "de": "Schön! So ein Wochenende ist perfekt.",
+       "zh": "真好！这样的周末太完美了。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.weekend.react.dislike.1",
+      "text": "Oh là là, parfois le week-end est ennuyeux.",
+      "gloss": {
+       "en": "Oh dear, sometimes the weekend is boring.",
+       "de": "Oje, manchmal ist das Wochenende langweilig.",
+       "zh": "哎呀，有时候周末很无聊。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.weekend.react.mention.1",
+      "text": "Ah, tu parles du week-end. Il arrive toujours vite.",
+      "gloss": {
+       "en": "Ah, you are talking about the weekend. It always comes fast.",
+       "de": "Ach, du sprichst über das Wochenende. Es kommt immer schnell.",
+       "zh": "啊，你在说周末。周末总是来得很快。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.weekend.react.plan.1",
+      "text": "Quel beau projet ! Tu vas sûrement bien t’amuser.",
+      "gloss": {
+       "en": "What a lovely plan! You will surely have fun.",
+       "de": "Was für ein schöner Plan! Du wirst bestimmt viel Spaß haben.",
+       "zh": "好计划！你一定会玩得很开心。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.weekend.react.past.1",
+      "text": "Ça a l’air bien ! Un bon week-end donne de l’énergie.",
+      "gloss": {
+       "en": "That sounds good! A good weekend gives energy.",
+       "de": "Das klingt gut! Ein gutes Wochenende gibt Energie.",
+       "zh": "听起来真好！一个好周末能带来能量。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.weekend.mine.1",
+     "text": "Moi, je vais me promener et voir un endroit du carnet de ma grand-mère.",
+     "gloss": {
+      "en": "I am going for a walk and to see a place from my grandmother's notebook.",
+      "de": "Ich gehe spazieren und besuche einen Ort aus dem Heft meiner Oma.",
+      "zh": "我要去散步，还要去看奶奶笔记本里的一个地方。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.weekend.recall.1",
+     "text": "Tu as parlé du week-end. C’était comment ?",
+     "gloss": {
+      "en": "You talked about the weekend. How was it?",
+      "de": "Du hast über das Wochenende gesprochen. Wie war es?",
+      "zh": "你提到了周末。过得怎么样？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.weekend.try.1",
+     "text": "Je vais me reposer à la maison.",
+     "gloss": {
+      "en": "I am going to rest at home.",
+      "de": "Ich werde zu Hause ausruhen.",
+      "zh": "我要在家休息。"
+     }
+    },
+    {
+     "id": "fr.chat.weekend.try.2",
+     "text": "Samedi, je retrouve mes amis.",
+     "gloss": {
+      "en": "On Saturday I meet my friends.",
+      "de": "Am Samstag treffe ich meine Freunde.",
+      "zh": "周六我和朋友见面。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": {
+    "en": "Home",
+    "de": "Zuhause",
+    "zh": "家"
+   },
+   "words": [
+    "maison",
+    "appartement",
+    "chambre",
+    "jardin",
+    "cuisine",
+    "salon",
+    "salle de bain",
+    "voisin",
+    "voisine",
+    "voisins",
+    "balcon",
+    "terrasse",
+    "lit",
+    "meubles",
+    "loyer",
+    "logement"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.home.open.1",
+     "text": "Au fait, comment est ta maison ?",
+     "gloss": {
+      "en": "By the way, what is your home like?",
+      "de": "Übrigens, wie ist dein Zuhause?",
+      "zh": "对了，你的家是什么样的？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.home.ask.1",
+     "text": "Quelle est ta pièce préférée dans la maison ?",
+     "gloss": {
+      "en": "What is your favourite room in the house?",
+      "de": "Was ist dein Lieblingszimmer im Haus?",
+      "zh": "家里你最喜欢哪个房间？"
+     }
+    },
+    {
+     "id": "fr.chat.home.ask.2",
+     "text": "Tu as un jardin ou un balcon ?",
+     "gloss": {
+      "en": "Do you have a garden or a balcony?",
+      "de": "Hast du einen Garten oder einen Balkon?",
+      "zh": "你有花园或者阳台吗？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.home.react.like.1",
+      "text": "Super ! C’est important de se sentir bien chez soi.",
+      "gloss": {
+       "en": "Great! It is important to feel good at home.",
+       "de": "Schön! Es ist wichtig, sich zu Hause wohlzufühlen.",
+       "zh": "真好！在家感觉舒服很重要。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.home.react.dislike.1",
+      "text": "Oh là là, j’espère que tu pourras l’améliorer petit à petit.",
+      "gloss": {
+       "en": "Oh dear, I hope you can improve it little by little.",
+       "de": "Oje, hoffentlich kannst du es nach und nach verbessern.",
+       "zh": "哎呀，希望你能一点点改善它。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.home.react.mention.1",
+      "text": "Ah, tu parles de ta maison. Un chez-soi compte beaucoup.",
+      "gloss": {
+       "en": "Ah, you are talking about your home. A home matters a lot.",
+       "de": "Ach, du sprichst über dein Zuhause. Ein Zuhause bedeutet viel.",
+       "zh": "啊，你在说你的家。家非常重要。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.home.react.plan.1",
+      "text": "Quelle joie ! Une nouvelle maison, c’est un nouveau départ.",
+      "gloss": {
+       "en": "How wonderful! A new home is a new beginning.",
+       "de": "Wie schön! Ein neues Zuhause ist ein Neuanfang.",
+       "zh": "真期待！新家是新的开始。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.home.react.past.1",
+      "text": "Ah, c’est beau. Les maisons gardent beaucoup de souvenirs.",
+      "gloss": {
+       "en": "Ah, lovely. Homes keep many memories.",
+       "de": "Ach, schön. Zuhause bewahrt viele Erinnerungen.",
+       "zh": "啊，真好。家里藏着许多回忆。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.home.mine.1",
+     "text": "Moi, j’habite dans un petit appartement avec un balcon et beaucoup de plantes.",
+     "gloss": {
+      "en": "I live in a small flat with a balcony and many plants.",
+      "de": "Ich wohne in einer kleinen Wohnung mit Balkon und vielen Pflanzen.",
+      "zh": "我住在一个有阳台和很多植物的小公寓里。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.home.recall.1",
+     "text": "Tu as parlé de ta maison. Qu’est-ce que tu y fais l’après-midi ?",
+     "gloss": {
+      "en": "You talked about your home. What do you do there in the afternoon?",
+      "de": "Du hast über dein Zuhause gesprochen. Was machst du dort nachmittags?",
+      "zh": "你提到了你的家。你下午在家做什么？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.home.try.1",
+     "text": "J’habite dans un petit appartement.",
+     "gloss": {
+      "en": "I live in a small flat.",
+      "de": "Ich wohne in einer kleinen Wohnung.",
+      "zh": "我住在一个小公寓里。"
+     }
+    },
+    {
+     "id": "fr.chat.home.try.2",
+     "text": "Ma cuisine est très grande.",
+     "gloss": {
+      "en": "My kitchen is very big.",
+      "de": "Meine Küche ist sehr groß.",
+      "zh": "我的厨房很大。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "languages",
+   "title": {
+    "en": "Languages",
+    "de": "Sprachen",
+    "zh": "语言"
+   },
+   "words": [
+    "langue",
+    "langues",
+    "parler",
+    "parle",
+    "parles",
+    "apprendre",
+    "apprends",
+    "mot",
+    "mots",
+    "grammaire",
+    "prononcer",
+    "prononciation",
+    "traduire",
+    "vocabulaire",
+    "accent",
+    "phrase",
+    "phrases"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.languages.open.1",
+     "text": "Dis-moi, pourquoi est-ce que tu apprends le français ?",
+     "gloss": {
+      "en": "Tell me, why are you learning French?",
+      "de": "Sag mal, warum lernst du Französisch?",
+      "zh": "说说看，你为什么学法语？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.languages.ask.1",
+     "text": "Qu’est-ce qui est le plus difficile en français pour toi ?",
+     "gloss": {
+      "en": "What is the hardest thing about French for you?",
+      "de": "Was ist für dich am schwierigsten am Französischen?",
+      "zh": "法语对你来说最难的是什么？"
+     }
+    },
+    {
+     "id": "fr.chat.languages.ask.2",
+     "text": "Tu parles combien de langues ?",
+     "gloss": {
+      "en": "How many languages do you speak?",
+      "de": "Wie viele Sprachen sprichst du?",
+      "zh": "你会说几种语言？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.languages.react.like.1",
+      "text": "Super ! Apprendre une langue, c’est une aventure.",
+      "gloss": {
+       "en": "Great! Learning a language is an adventure.",
+       "de": "Schön! Eine Sprache zu lernen ist ein Abenteuer.",
+       "zh": "真好！学一门语言是一场冒险。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.languages.react.dislike.1",
+      "text": "Oh là là, parfois c’est difficile. Mais petit à petit, on y arrive.",
+      "gloss": {
+       "en": "Oh dear, it is sometimes hard. But little by little you manage.",
+       "de": "Oje, manchmal ist es schwer. Aber nach und nach schafft man es.",
+       "zh": "哎呀，有时确实很难。但一点点就能学会。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.languages.react.mention.1",
+      "text": "Ah, tu parles de langues. J’aime beaucoup entendre ça.",
+      "gloss": {
+       "en": "Ah, you are talking about languages. I like hearing that very much.",
+       "de": "Ach, du sprichst über Sprachen. Das höre ich sehr gern.",
+       "zh": "啊，你在说语言。我很喜欢听。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.languages.react.plan.1",
+      "text": "Quel beau projet ! Un peu chaque jour, c’est suffisant.",
+      "gloss": {
+       "en": "What a lovely plan! A little every day is enough.",
+       "de": "Was für ein schöner Plan! Jeden Tag ein bisschen reicht.",
+       "zh": "好计划！每天一点点就够了。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.languages.react.past.1",
+      "text": "Très bien ! S’entraîner comme ça aide beaucoup.",
+      "gloss": {
+       "en": "Very good! Practising like that helps a lot.",
+       "de": "Sehr gut! So zu üben hilft sehr.",
+       "zh": "很好！这样练习很有帮助。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.languages.mine.1",
+     "text": "Moi, je parle français et un peu d’anglais, et je veux apprendre plus de mots de voyage.",
+     "gloss": {
+      "en": "I speak French and a little English, and I want to learn more travel words.",
+      "de": "Ich spreche Französisch und ein bisschen Englisch und möchte mehr Reisewörter lernen.",
+      "zh": "我说法语和一点英语，还想多学些旅行用语。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.languages.recall.1",
+     "text": "Tu as parlé des langues. Quel mot nouveau as-tu appris aujourd’hui ?",
+     "gloss": {
+      "en": "You talked about languages. What new word did you learn today?",
+      "de": "Du hast über Sprachen gesprochen. Welches neue Wort hast du heute gelernt?",
+      "zh": "你提到了语言。你今天学了什么新词？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.languages.try.1",
+     "text": "Je veux apprendre le français pour voyager.",
+     "gloss": {
+      "en": "I want to learn French to travel.",
+      "de": "Ich möchte Französisch lernen, um zu reisen.",
+      "zh": "我想学法语去旅行。"
+     }
+    },
+    {
+     "id": "fr.chat.languages.try.2",
+     "text": "Je parle anglais et un peu français.",
+     "gloss": {
+      "en": "I speak English and a little French.",
+      "de": "Ich spreche Englisch und ein bisschen Französisch.",
+      "zh": "我说英语，还会一点法语。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "title": {
+    "en": "Shopping",
+    "de": "Einkaufen",
+    "zh": "购物"
+   },
+   "words": [
+    "acheter",
+    "achète",
+    "magasin",
+    "magasins",
+    "boutique",
+    "marché",
+    "vêtements",
+    "chaussures",
+    "t-shirt",
+    "pantalon",
+    "prix",
+    "bon marché",
+    "cher",
+    "chère",
+    "cadeau",
+    "cadeaux",
+    "supermarché",
+    "argent",
+    "sac",
+    "robe",
+    "veste",
+    "courses"
+   ],
+   "open": [
+    {
+     "id": "fr.chat.shopping.open.1",
+     "text": "Dis-moi, tu aimes faire du shopping ?",
+     "gloss": {
+      "en": "Tell me, do you like going shopping?",
+      "de": "Sag mal, gehst du gern einkaufen?",
+      "zh": "说说看，你喜欢逛街购物吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.shopping.ask.1",
+     "text": "Qu’est-ce que tu achètes le plus : des vêtements, des livres ou à manger ?",
+     "gloss": {
+      "en": "What do you buy most: clothes, books or food?",
+      "de": "Was kaufst du am meisten: Kleidung, Bücher oder Essen?",
+      "zh": "你买得最多的是什么：衣服、书还是食物？"
+     }
+    },
+    {
+     "id": "fr.chat.shopping.ask.2",
+     "text": "Tu préfères acheter en magasin ou sur internet ?",
+     "gloss": {
+      "en": "Do you prefer to buy in shops or online?",
+      "de": "Kaufst du lieber im Laden oder im Internet?",
+      "zh": "你更喜欢在商店买还是网上买？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "fr.chat.shopping.react.like.1",
+      "text": "Super ! Acheter quelque chose de joli, ça fait plaisir.",
+      "gloss": {
+       "en": "Great! Buying something pretty is a pleasure.",
+       "de": "Schön! Etwas Hübsches zu kaufen macht Freude.",
+       "zh": "真好！买到好东西让人开心。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "fr.chat.shopping.react.dislike.1",
+      "text": "Oh là là, parfois faire les courses fatigue beaucoup.",
+      "gloss": {
+       "en": "Oh dear, sometimes shopping is very tiring.",
+       "de": "Oje, manchmal ist Einkaufen sehr anstrengend.",
+       "zh": "哎呀，有时候购物很累人。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "fr.chat.shopping.react.mention.1",
+      "text": "Ah, tu parles de courses. Moi, je vais au marché tous les jours.",
+      "gloss": {
+       "en": "Ah, you are talking about shopping. I go to the market every day.",
+       "de": "Ach, du sprichst über Einkäufe. Ich gehe jeden Tag auf den Markt.",
+       "zh": "啊，你在说购物。我每天都去市场。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "fr.chat.shopping.react.plan.1",
+      "text": "Bonne idée ! Tu vas sûrement trouver quelque chose de joli.",
+      "gloss": {
+       "en": "Good idea! You will surely find something pretty.",
+       "de": "Gute Idee! Du findest bestimmt etwas Hübsches.",
+       "zh": "好主意！你一定能找到好东西。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "fr.chat.shopping.react.past.1",
+      "text": "Ah, c’est bien. J’espère que c’est quelque chose d’utile.",
+      "gloss": {
+       "en": "Ah, nice. I hope it is something useful.",
+       "de": "Ach, schön. Ich hoffe, es ist etwas Nützliches.",
+       "zh": "啊，真好。希望是有用的东西。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "fr.chat.shopping.mine.1",
+     "text": "Moi, j’aime acheter des fruits frais au marché de la Croix-Rousse.",
+     "gloss": {
+      "en": "I like buying fresh fruit at the Croix-Rousse market.",
+      "de": "Ich kaufe gern frisches Obst auf dem Markt der Croix-Rousse.",
+      "zh": "我喜欢在十字红山坡的市场买新鲜水果。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "fr.chat.shopping.recall.1",
+     "text": "Tu as parlé de courses. Tu as acheté quelque chose de joli cette semaine ?",
+     "gloss": {
+      "en": "You talked about shopping. Have you bought something pretty this week?",
+      "de": "Du hast über Einkäufe gesprochen. Hast du diese Woche etwas Hübsches gekauft?",
+      "zh": "你提到了购物。这周你买了什么好东西吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "fr.chat.shopping.try.1",
+     "text": "J’aime acheter des vêtements.",
+     "gloss": {
+      "en": "I like buying clothes.",
+      "de": "Ich kaufe gern Kleidung.",
+      "zh": "我喜欢买衣服。"
+     }
+    },
+    {
+     "id": "fr.chat.shopping.try.2",
+     "text": "Aujourd’hui, je vais au supermarché.",
+     "gloss": {
+      "en": "Today I am going to the supermarket.",
+      "de": "Heute gehe ich in den Supermarkt.",
+      "zh": "今天我去超市。"
+     }
+    }
+   ]
+  }
+ ],
+ "meanings": [
+  {
+   "id": "goodNews",
+   "examples": [
+    "j'ai une bonne nouvelle",
+    "j'ai réussi mon examen",
+    "j'ai eu le travail",
+    "c'est mon anniversaire aujourd'hui",
+    "j'ai gagné un prix",
+    "je suis en vacances"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.goodNews.react.1",
+     "text": "Félicitations ! C’est une super nouvelle.",
+     "gloss": {
+      "en": "Congratulations! That is great news.",
+      "de": "Glückwunsch! Das sind tolle Neuigkeiten.",
+      "zh": "恭喜！这真是个好消息。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.goodNews.react.2",
+     "text": "Quelle joie ! Ça me rend très heureuse.",
+     "gloss": {
+      "en": "How wonderful! It makes me very happy.",
+      "de": "Wie schön! Das macht mich sehr froh.",
+      "zh": "太棒了！这让我很开心。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "badNews",
+   "examples": [
+    "j'ai un problème",
+    "j'ai perdu mon téléphone",
+    "je n'ai pas bien dormi",
+    "j'ai beaucoup de travail",
+    "j'ai raté mon examen",
+    "j'ai mal à la tête"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.badNews.react.1",
+     "text": "Oh là là, ça a l’air difficile. Je suis vraiment désolée.",
+     "gloss": {
+      "en": "Oh dear, that sounds hard. I am really sorry.",
+      "de": "Oje, das klingt schwer. Das tut mir wirklich leid.",
+      "zh": "哎呀，听起来很难。我真的很抱歉。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.badNews.react.2",
+     "text": "Quel dommage. J’espère que ça va s’arranger bientôt.",
+     "gloss": {
+      "en": "What a pity. I hope it gets sorted soon.",
+      "de": "Wie schade. Ich hoffe, es wird bald besser.",
+      "zh": "真遗憾。希望很快能解决。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "opinionGood",
+   "examples": [
+    "quelle chance",
+    "quel bonheur",
+    "c'est super",
+    "c'est très joli",
+    "je trouve ça génial",
+    "c'est fantastique",
+    "c'est très intéressant",
+    "c'est très bien",
+    "c'est parfait",
+    "c'est incroyable"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.opinionGood.react.1",
+     "text": "Je suis d’accord, c’est une bonne idée.",
+     "gloss": {
+      "en": "I agree, it is a good idea.",
+      "de": "Da stimme ich zu, das ist eine gute Idee.",
+      "zh": "我同意，这是个好主意。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.opinionGood.react.2",
+     "text": "Oui, moi aussi, je trouve ça très bien.",
+     "gloss": {
+      "en": "Yes, I think it is very good too.",
+      "de": "Ja, ich finde es auch sehr gut.",
+      "zh": "是的，我也觉得很不错。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "opinionBad",
+   "examples": [
+    "c'est très ennuyeux",
+    "je trouve ça horrible",
+    "ce n'est pas bien",
+    "c'est trop cher",
+    "c'est trop difficile",
+    "c'est dommage"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.opinionBad.react.1",
+     "text": "Je comprends, tout n’est pas parfait.",
+     "gloss": {
+      "en": "I understand, not everything is perfect.",
+      "de": "Ich verstehe, nicht alles ist perfekt.",
+      "zh": "我明白，并不是所有事都完美。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.opinionBad.react.2",
+     "text": "Oui, parfois c’est comme ça. Chacun pense différemment.",
+     "gloss": {
+      "en": "Yes, sometimes it is like that. Everyone thinks differently.",
+      "de": "Ja, manchmal ist das so. Jeder denkt anders.",
+      "zh": "是的，有时就是这样。每个人想法不同。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "agree",
+   "examples": [
+    "je suis d'accord",
+    "tu as raison",
+    "je pense pareil",
+    "c'est ce que je pense",
+    "je pense la même chose"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.agree.react.1",
+     "text": "Alors on pense pareil !",
+     "gloss": {
+      "en": "Then we think the same!",
+      "de": "Dann denken wir gleich!",
+      "zh": "那我们想的一样！"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.agree.react.2",
+     "text": "Ça me fait plaisir qu’on soit d’accord.",
+     "gloss": {
+      "en": "I am glad that we agree.",
+      "de": "Ich freue mich, dass wir uns einig sind.",
+      "zh": "很高兴我们意见一致。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "disagree",
+   "examples": [
+    "je ne suis pas d'accord",
+    "je ne crois pas",
+    "je ne pense pas pareil",
+    "ce n'est pas vrai",
+    "tu as tort"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.disagree.react.1",
+     "text": "C’est très bien, chacun pense à sa façon.",
+     "gloss": {
+      "en": "That is fine, everyone thinks their own way.",
+      "de": "Das ist in Ordnung, jeder denkt auf seine Weise.",
+      "zh": "没关系，每个人有自己的想法。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.disagree.react.2",
+     "text": "D’accord, je respecte ton avis.",
+     "gloss": {
+      "en": "Okay, I respect your opinion.",
+      "de": "Okay, ich respektiere deine Meinung.",
+      "zh": "好的，我尊重你的看法。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tellMore",
+   "examples": [
+    "raconte-moi plus",
+    "dis-moi plus",
+    "et quoi d'autre",
+    "continue s'il te plaît",
+    "je veux en savoir plus",
+    "explique-moi"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.tellMore.react.1",
+     "text": "Avec plaisir, mais d’abord je veux en savoir plus sur toi.",
+     "gloss": {
+      "en": "Gladly, but first I want to know more about you.",
+      "de": "Gern, aber zuerst möchte ich mehr über dich wissen.",
+      "zh": "乐意，不过我先想多了解你。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.tellMore.react.2",
+     "text": "Il y a beaucoup à raconter, mais maintenant, c’est ton tour.",
+     "gloss": {
+      "en": "There is a lot to tell, but now it is your turn.",
+      "de": "Es gibt viel zu erzählen, aber jetzt bist du dran.",
+      "zh": "要说的很多，不过现在轮到你了。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "compliment",
+   "examples": [
+    "tu es très sympa",
+    "tu parles très bien",
+    "je t'aime bien",
+    "tu es gentille",
+    "tu es très gentille",
+    "j'aime parler avec toi"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.compliment.react.1",
+     "text": "Merci beaucoup, tu es très gentil !",
+     "gloss": {
+      "en": "Thank you very much, you are very kind!",
+      "de": "Vielen Dank, du bist sehr nett!",
+      "zh": "非常感谢，你真好！"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.compliment.react.2",
+     "text": "Oh, comme c’est gentil ! Moi aussi, j’aime discuter avec toi.",
+     "gloss": {
+      "en": "Oh, how kind! I like chatting with you too.",
+      "de": "Oh, wie lieb! Ich plaudere auch gern mit dir.",
+      "zh": "哦，你真贴心！我也喜欢和你聊天。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laugh",
+   "examples": [
+    "haha",
+    "hahaha",
+    "mdr",
+    "c'est drôle",
+    "ça me fait rire",
+    "ha ha"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.laugh.react.1",
+     "text": "Haha, je suis contente que tu rigoles !",
+     "gloss": {
+      "en": "Haha, I am glad that you laugh!",
+      "de": "Haha, schön, dass du lachst!",
+      "zh": "哈哈，你笑了我真高兴！"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.laugh.react.2",
+     "text": "C’est bon de rire un peu, non ?",
+     "gloss": {
+      "en": "It is good to laugh a little, is it not?",
+      "de": "Es ist gut, ein bisschen zu lachen, oder?",
+      "zh": "笑一笑挺好的，对吧？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "busy",
+   "examples": [
+    "je suis très occupé",
+    "je suis très occupée",
+    "je n'ai pas le temps",
+    "j'ai beaucoup à faire",
+    "je suis pressé",
+    "je suis pressée"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.busy.react.1",
+     "text": "Je comprends, certains jours sont très longs. On parle calmement.",
+     "gloss": {
+      "en": "I understand, some days are very long. We will talk calmly.",
+      "de": "Ich verstehe, manche Tage sind sehr lang. Wir reden in Ruhe.",
+      "zh": "我明白，有些日子很漫长。我们慢慢聊。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.busy.react.2",
+     "text": "Pas de pression, ici, il n’y a pas d’horaire.",
+     "gloss": {
+      "en": "No pressure, there is no schedule here.",
+      "de": "Kein Druck, hier gibt es keinen Zeitplan.",
+      "zh": "不着急，这里没有时间表。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "askRepeat",
+   "examples": [
+    "plus lentement s'il te plaît",
+    "tu peux répéter",
+    "encore une fois s'il te plaît",
+    "répète s'il te plaît",
+    "je n'ai pas entendu",
+    "comment ça"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.askRepeat.react.1",
+     "text": "Bien sûr, je le dis encore une fois, plus lentement.",
+     "gloss": {
+      "en": "Of course, I will say it once more, more slowly.",
+      "de": "Klar, ich sage es noch einmal, langsamer.",
+      "zh": "当然，我再说一遍，慢一点。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.askRepeat.react.2",
+     "text": "Oui, je répète sans problème. Écoute tranquillement.",
+     "gloss": {
+      "en": "Yes, I will repeat it, no problem. Listen calmly.",
+      "de": "Ja, ich wiederhole es gern. Hör in Ruhe zu.",
+      "zh": "好的，我没问题再说一遍。慢慢听。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "askHelp",
+   "examples": [
+    "aide-moi s'il te plaît",
+    "j'ai besoin d'aide",
+    "je ne sais pas comment le dire",
+    "comment on dit",
+    "tu peux m'aider"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.askHelp.react.1",
+     "text": "Bien sûr que je t’aide. Dis-le avec des mots simples, je suis là.",
+     "gloss": {
+      "en": "Of course I will help you. Say it with simple words, I am here.",
+      "de": "Natürlich helfe ich dir. Sag es mit einfachen Wörtern, ich bin da.",
+      "zh": "当然帮你。用简单的词说就行，我在这儿。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.askHelp.react.2",
+     "text": "Doucement. Si tu ne connais pas un mot, écris-en un qui lui ressemble.",
+     "gloss": {
+      "en": "Gently. If you do not know a word, write a similar one.",
+      "de": "Ganz ruhig. Wenn du ein Wort nicht kennst, schreib ein ähnliches.",
+      "zh": "别急。不会的词可以换一个相近的词。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "wait",
+   "examples": [
+    "attends un moment",
+    "un petit moment",
+    "un instant",
+    "attends",
+    "une seconde",
+    "attends un peu",
+    "une minute",
+    "je reviens tout de suite"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.wait.react.1",
+     "text": "Bien sûr, prends ton temps.",
+     "gloss": {
+      "en": "Sure, take your time.",
+      "de": "Klar, lass dir Zeit.",
+      "zh": "好的，慢慢来。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.wait.react.2",
+     "text": "Pas de problème, je t’attends ici.",
+     "gloss": {
+      "en": "No problem, I will wait here.",
+      "de": "Kein Problem, ich warte hier.",
+      "zh": "没问题，我在这儿等你。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "maybe",
+   "examples": [
+    "peut-être",
+    "je ne suis pas sûr",
+    "je ne suis pas sûre",
+    "ça dépend",
+    "à peu près",
+    "il se peut"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.maybe.react.1",
+     "text": "C’est normal d’hésiter. Parfois le mieux, c’est d’essayer.",
+     "gloss": {
+      "en": "It is normal to hesitate. Sometimes the best thing is to try.",
+      "de": "Es ist normal zu zögern. Manchmal ist Ausprobieren am besten.",
+      "zh": "犹豫很正常。有时最好的办法就是试试看。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.maybe.react.2",
+     "text": "D’accord, tu n’as pas besoin de décider maintenant.",
+     "gloss": {
+      "en": "Okay, you do not have to decide now.",
+      "de": "Okay, du musst dich jetzt nicht entscheiden.",
+      "zh": "好的，现在不用决定。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorry",
+   "examples": [
+    "pardon",
+    "désolé",
+    "désolée",
+    "excuse-moi",
+    "pardon pour l'erreur",
+    "ma faute"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.sorry.react.1",
+     "text": "Ce n’est pas grave, ici, tout le monde apprend.",
+     "gloss": {
+      "en": "No problem, everyone learns here.",
+      "de": "Kein Problem, hier lernen alle.",
+      "zh": "没关系，这里大家都在学习。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.sorry.react.2",
+     "text": "Du calme, les erreurs sont normales.",
+     "gloss": {
+      "en": "Relax, mistakes are normal.",
+      "de": "Ganz ruhig, Fehler sind normal.",
+      "zh": "放心，犯错很正常。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "askOpinion",
+   "examples": [
+    "qu'est-ce que tu penses",
+    "qu'en penses-tu",
+    "et toi, qu'en penses-tu",
+    "ça te semble comment",
+    "quel est ton avis",
+    "tu en penses quoi"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.askOpinion.react.1",
+     "text": "Je pense que chaque jour apporte quelque chose de bien. Mais ton avis compte plus pour moi.",
+     "gloss": {
+      "en": "I think each day brings something good. But your opinion matters more to me.",
+      "de": "Ich glaube, jeder Tag bringt etwas Gutes. Aber deine Meinung ist mir wichtiger.",
+      "zh": "我觉得每一天都会有好事。但我更在乎你的看法。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.askOpinion.react.2",
+     "text": "Presque tout me semble bien, franchement. Et toi, qu’en penses-tu ?",
+     "gloss": {
+      "en": "Almost everything seems fine to me, honestly. And you, what do you think?",
+      "de": "Mir erscheint fast alles gut, ehrlich gesagt. Und was denkst du?",
+      "zh": "说实话，我觉得差不多都挺好。你觉得呢？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "excited",
+   "examples": [
+    "quelle joie",
+    "je suis très excité",
+    "je suis très excitée",
+    "j'ai hâte",
+    "j'ai trop hâte",
+    "je suis impatient",
+    "je suis impatiente"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.excited.react.1",
+     "text": "Quelle joie ! On voit que tu as hâte.",
+     "gloss": {
+      "en": "How wonderful! One can see you are looking forward to it.",
+      "de": "Wie schön! Man sieht, dass du dich freust.",
+      "zh": "太期待了！看得出你很兴奋。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.excited.react.2",
+     "text": "Ta joie me contamine !",
+     "gloss": {
+      "en": "Your joy is catching!",
+      "de": "Deine Freude steckt mich an!",
+      "zh": "你的快乐感染了我！"
+     }
+    }
+   ]
+  },
+  {
+   "id": "surprise",
+   "examples": [
+    "quelle surprise",
+    "je n'y crois pas",
+    "vraiment",
+    "sérieusement",
+    "c'est pas vrai",
+    "quelle bonne surprise"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.surprise.react.1",
+     "text": "Oui, vraiment. Parfois, la vie nous surprend.",
+     "gloss": {
+      "en": "Yes, really. Sometimes life surprises us.",
+      "de": "Ja, wirklich. Manchmal überrascht uns das Leben.",
+      "zh": "是的，真的。生活有时就是充满惊喜。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.surprise.react.2",
+     "text": "Oui, oui ! Moi aussi, j’ai été surprise.",
+     "gloss": {
+      "en": "Yes, yes! I was surprised too.",
+      "de": "Ja, ja! Ich war auch überrascht.",
+      "zh": "是啊是啊！我也很惊讶。"
+     }
+    }
+   ]
+  }
+ ],
+ "review": "unreviewed",
+ "provenance": {
+  "stage": "chat@1",
+  "generator": "claude-code",
+  "generatedOn": "2026-12-22"
+ }
+}

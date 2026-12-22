@@ -519,3 +519,9 @@ export const DIALOGUE = { maxNotes: 3, againAt: 1, hintAt: 2, modelAt: 3 } as co
  * many words (characters in scripts without spaces: `startChars`) step 2 shows. A line said after step 3 is assisted. */
 export const HELP_STEPS = { afterMs: [10000, 22000, 36000], startWords: 2, startChars: 3 } as const;
 export const PHRASE_FINDER = { results: 3, sliceMs: 8, pageRows: 400, minQueryChars: 2, nearestPool: 40 } as const;
+
+/** ADR-0098 free chat ("Chat freely"): built-in small talk and the model chat. No engine default changed (ENGINE_PARAMS_VERSION stays).
+ *  `maxLearnerTurns` ends a very long chat kindly; `maxLineChars` bounds what the engine reads of one line; `topicAsks` = follow-up
+ *  questions asked inside one topic before the partner moves on; `recallEvery` = every n-th partner turn may remember an earlier
+ *  like; `modelHistoryTurns` = turns sent to a model (minimisation, PROMPTS §0.2); `modelMaxTokens` keeps a reply to a few sentences. */
+export const CHAT = { maxLearnerTurns: 40, maxLineChars: 300, maxPartnerLines: 2, topicAsks: 2, recallEvery: 4, missesBeforeNewTopic: 2, modelHistoryTurns: 10, modelMaxTokens: 120, modelMaxLearnerTurns: 30, modelTimeoutMs: 9000, modelMaxChars: 260, modelMaxSentences: 3 } as const;

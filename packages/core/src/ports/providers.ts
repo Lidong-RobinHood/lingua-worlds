@@ -87,6 +87,8 @@ export interface LocalSpeechModel {
  */
 export type OnDeviceModelState = 'unavailable' | 'downloadable' | 'downloading' | 'available';
 export interface OnDeviceModel {
+  /** Download size in MB when the adapter knows it (a quiet "about N MB" line before any download); absent = the browser decides. */
+  readonly sizeMb?: number;
   /** Never starts a download. */
   status(): Promise<OnDeviceModelState>;
   /** Only on the learner's tap: asks the browser to fetch its model. `progress` is 0–1. */

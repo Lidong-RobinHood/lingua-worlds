@@ -89,6 +89,8 @@ export interface AiFacade extends SpeechFacade {
   localModels: LocalModelsFacade;
   /** The browser's built-in model; never starts a download. */
   onDeviceStatus(): Promise<OnDeviceModelState>;
+  /** Download size of the on-device model in MB when known (ADR-0098: stated before the chat offers the download). */
+  onDeviceSizeMb(): number | undefined;
   /** Only on the learner's tap ("Get on-device AI"). */
   downloadOnDevice(onProgress?: (progress: number) => void): Promise<void>;
   /**
@@ -253,6 +255,7 @@ export function createAiFacade(d: AiDeps, providers: readonly ProviderConfig[] =
       selectedId: async (profileId) => (await selectedLocal(profileId)) ?? undefined,
     },
     onDeviceStatus: async () => (d.onDevice ? d.onDevice.model.status() : 'unavailable'),
+    onDeviceSizeMb: () => d.onDevice?.model.sizeMb,
     async downloadOnDevice(onProgress) {
       if (!d.onDevice) throw new Error('unavailable');
       await d.onDevice.model.download(onProgress);
