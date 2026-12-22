@@ -25,6 +25,15 @@ test('ES: after a lesson the phone keeps own data and the next lesson; offline t
   const sentenceCaches = await page.evaluate(async () => (await caches.keys()).filter((n) => /pack-content/.test(n)));
   expect(sentenceCaches).toEqual([]); // no second copy of whole sentence files
 
+  // the partner's screens are fetched when its list opens (ADR-0093/0098 keep them out of the install): visit once, as a learner would
+  await page.goto('about:blank');
+  await page.goto('./#/phrase');
+  await expect(page.getByTestId('find-input')).toBeVisible();
+  await page.waitForTimeout(2000);
+  await page.goto('about:blank');
+  await page.goto('./');
+  await page.waitForTimeout(1000);
+
   await context.setOffline(true);
   await page.goto('./#/');
   await page.reload();
