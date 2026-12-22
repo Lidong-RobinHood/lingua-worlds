@@ -1,0 +1,1322 @@
+{
+ "version": 1,
+ "topic": "pets",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "inu-ga-iru",
+   "level": "A1",
+   "title": [
+    "犬を飼っている",
+    "My dog",
+    "Mein Hund",
+    "我的狗"
+   ],
+   "opener": {
+    "examples": [
+     "うちには犬がいます",
+     "犬が好きです",
+     "私の犬は小さいです",
+     "犬を二匹飼っています",
+     "いぬがいます",
+     "犬と住んでいます",
+     "犬の話をしたいです"
+    ],
+    "react": [
+     [
+      "わんちゃんですね。",
+      "A doggy.",
+      "Ein Hündchen.",
+      "是小狗呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "犬",
+      "いぬ",
+      "イヌ",
+      "ワンちゃん",
+      "柴犬"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "犬がいなくても、犬の話は楽しいですよ。",
+      "Dog talk is fun even without a dog.",
+      "Hundegespräche machen auch ohne Hund Spaß.",
+      "没有狗，聊狗也很有趣。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "犬の名前は、何ですか？",
+       "What is the dog called?",
+       "Wie heißt der Hund?",
+       "狗叫什么名字？"
+      ]
+     ],
+     "again": [
+      [
+       "名前を教えてください。何という名前ですか？",
+       "What is its name?",
+       "Wie ist sein Name?",
+       "叫什么名字？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "ココです",
+        "モモです",
+        "ハチです",
+        "ポチです",
+        "ももです",
+        "ここです",
+        "チョコです",
+        "チョコ"
+       ],
+       "react": [
+        [
+         "かわいい名前ですね。",
+         "A cute name.",
+         "Ein süßer Name.",
+         "名字很可爱。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "クッキーです",
+        "ジョンです",
+        "ルーシーです",
+        "マックスです",
+        "レオです",
+        "ベルです",
+        "ココアです",
+        "クッキー",
+        "ジョン",
+        "ルーシー",
+        "マックス",
+        "ココア"
+       ],
+       "react": [
+        [
+         "外国風の名前ですね。",
+         "A foreign-style name.",
+         "Ein Name mit internationalem Klang.",
+         "是外国风格的名字呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "unknown",
+       "examples": [
+        "名前はありません",
+        "まだ決めていません",
+        "つけていません",
+        "決まっていません",
+        "ありません",
+        "まだありません",
+        "名前がないです",
+        "名前がない"
+       ],
+       "react": [
+        [
+         "名前は、ゆっくり決めてもいいですよね。",
+         "A name can be decided slowly.",
+         "Einen Namen kann man in Ruhe aussuchen.",
+         "名字，慢慢取也行。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、犬を飼っていません。でも、近所に、犬がいます。",
+       "I have no dog, but a neighbour does.",
+       "Ich habe keinen Hund, aber in der Nachbarschaft gibt es einen.",
+       "我没有养狗，不过附近有一只。"
+      ]
+     ],
+     "taken": [
+      [
+       "朝、その犬の散歩の時間に、会います。",
+       "In the morning I meet it at walk time.",
+       "Morgens treffe ich ihn zur Gassizeit.",
+       "早晨，遇到它散步的时间。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "大きいですか？",
+       "Is it big?",
+       "Ist er groß?",
+       "大吗？"
+      ]
+     ],
+     "again": [
+      [
+       "大きさは、どのくらいですか？",
+       "How big is it?",
+       "Wie groß ist er?",
+       "有多大？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "small",
+       "examples": [
+        "小さいです",
+        "小型犬です",
+        "ちいさいです",
+        "軽いです",
+        "抱っこできます",
+        "膝に乗ります",
+        "小さめです",
+        "小さい",
+        "小型犬",
+        "ちいさい",
+        "小さめ"
+       ],
+       "react": [
+        [
+         "小さい犬は、抱っこしたくなりますね。",
+         "A small dog makes you want to hold it.",
+         "Einen kleinen Hund möchte man auf den Arm nehmen.",
+         "小狗，让人想抱抱。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "big",
+       "examples": [
+        "大きいです",
+        "大型犬です",
+        "おおきいです",
+        "重いです",
+        "力が強いです",
+        "大きめです",
+        "人より大きいです",
+        "大きい",
+        "大型犬",
+        "おおきい",
+        "力が強い",
+        "大きめ",
+        "人より大きい"
+       ],
+       "react": [
+        [
+         "大きいと、散歩も力が入りますね。",
+         "Big means a strong walk too.",
+         "Bei großen Hunden braucht der Spaziergang Kraft.",
+         "大狗，散步也要用力呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "中くらいです",
+        "ふつうです",
+        "中型犬です",
+        "ちょうどいいです",
+        "まあまあです",
+        "中くらい",
+        "普通の大きさです",
+        "ふつう",
+        "中型犬",
+        "ちょうどいい",
+        "まあまあ",
+        "普通の大きさ"
+       ],
+       "react": [
+        [
+         "ちょうどいい大きさですね。",
+         "Just the right size.",
+         "Genau die richtige Größe.",
+         "大小刚刚好。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私の近所の犬は、茶色くて、耳が長いです。",
+       "The neighbour's dog is brown with long ears.",
+       "Der Hund in der Nachbarschaft ist braun mit langen Ohren.",
+       "附近的那只狗，是棕色的，耳朵很长。"
+      ]
+     ],
+     "taken": [
+      [
+       "歩くたびに、耳がゆれます。",
+       "Its ears sway with each step.",
+       "Bei jedem Schritt wackeln die Ohren.",
+       "每走一步，耳朵都晃。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "どんなところが、かわいいですか？",
+       "What is cute about it?",
+       "Was ist daran niedlich?",
+       "哪里可爱？"
+      ]
+     ],
+     "again": [
+      [
+       "犬の、いちばん好きなところは、どこですか？",
+       "What do you like most about the dog?",
+       "Was magst du an dem Hund am meisten?",
+       "最喜欢狗的哪一点？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "face",
+       "examples": [
+        "顔です",
+        "目です",
+        "耳です",
+        "しっぽです",
+        "毛です",
+        "かおです",
+        "おなかです",
+        "しっぽ",
+        "おなか"
+       ],
+       "react": [
+        [
+         "顔を見ると、笑ってしまいますよね。",
+         "Seeing the face makes one smile.",
+         "Beim Anblick des Gesichts muss man lächeln.",
+         "看到那张脸，就会笑出来。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "act",
+       "examples": [
+        "待っているところです",
+        "走るところです",
+        "甘えるところです",
+        "遊ぶところです",
+        "ついてくるところです",
+        "しぐさです",
+        "帰ると喜ぶところです",
+        "待っているところ",
+        "走るところ",
+        "甘えるところ",
+        "遊ぶところ",
+        "ついてくるところ",
+        "しぐさ",
+        "帰ると喜ぶところ"
+       ],
+       "react": [
+        [
+         "迎えてくれるのは、うれしいですよね。",
+         "Being welcomed is a joy.",
+         "Begrüßt zu werden ist schön.",
+         "被迎接，是件开心的事。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "全部です",
+        "いるだけでいいです",
+        "性格です",
+        "やさしいところです",
+        "すべてです",
+        "ぜんぶです",
+        "いっしょにいるところです",
+        "いるだけでいい",
+        "やさしいところ",
+        "すべて",
+        "ぜんぶ",
+        "いっしょにいるところ"
+       ],
+       "react": [
+        [
+         "いるだけでいい存在って、いいですね。",
+         "Someone whose mere presence is enough, lovely.",
+         "Jemand, dessen bloße Anwesenheit genügt, ist schön.",
+         "只要在身边就好的存在，真好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、犬が、しっぽを振って歩く姿が、好きです。",
+       "I like the sight of a dog walking, tail wagging.",
+       "Ich mag es, wenn ein Hund mit wedelndem Schwanz läuft.",
+       "我喜欢狗摇着尾巴走路的样子。"
+      ]
+     ],
+     "taken": [
+      [
+       "見ていると、こちらも元気になります。",
+       "Watching it gives me energy too.",
+       "Beim Zusehen werde ich selbst auch munter.",
+       "看着它，我自己也有精神了。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neko-ga-iru",
+   "level": "A1",
+   "title": [
+    "猫を飼っている",
+    "My cat",
+    "Meine Katze",
+    "我的猫"
+   ],
+   "opener": {
+    "examples": [
+     "うちには猫がいます",
+     "猫が好きです",
+     "猫と住んでいます",
+     "猫を二匹飼っています",
+     "ねこがいます",
+     "猫が大好きです",
+     "私の猫は白いです"
+    ],
+    "react": [
+     [
+      "猫ちゃんですね。",
+      "A kitty.",
+      "Ein Kätzchen.",
+      "是小猫呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "猫",
+      "ねこ",
+      "ネコ",
+      "にゃんこ",
+      "子猫",
+      "こねこ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "何色ですか？",
+       "What colour is it?",
+       "Welche Farbe hat sie?",
+       "是什么颜色？"
+      ]
+     ],
+     "again": [
+      [
+       "毛の色は、何色ですか？",
+       "What colour is the fur?",
+       "Welche Fellfarbe hat sie?",
+       "毛是什么颜色？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "white",
+       "examples": [
+        "白です",
+        "白いです",
+        "白猫です",
+        "しろです",
+        "白と黒です",
+        "真っ白です",
+        "白と黒",
+        "真っ白"
+       ],
+       "react": [
+        [
+         "白い猫は、きれいですね。",
+         "A white cat is pretty.",
+         "Eine weiße Katze ist hübsch.",
+         "白猫，很漂亮。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "black",
+       "examples": [
+        "黒です",
+        "黒いです",
+        "黒猫です",
+        "くろです",
+        "真っ黒です",
+        "黒っぽいです",
+        "真っ黒",
+        "黒っぽい"
+       ],
+       "react": [
+        [
+         "黒猫は、目が光ってかっこいいですね。",
+         "A black cat has eyes that shine, cool.",
+         "Eine schwarze Katze hat leuchtende Augen, richtig cool.",
+         "黑猫，眼睛发亮，很帅。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mix",
+       "examples": [
+        "茶色です",
+        "三毛です",
+        "しま模様です",
+        "茶トラです",
+        "まだらです",
+        "グレーです",
+        "ぶちです",
+        "しま模様",
+        "茶トラ",
+        "まだら",
+        "グレー"
+       ],
+       "react": [
+        [
+         "模様がある猫は、一匹ずつ違いますね。",
+         "Patterned cats each look different.",
+         "Gemusterte Katzen sehen alle anders aus.",
+         "有花纹的猫，每只都不一样。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の近所に、三毛猫が来ます。",
+       "A calico cat comes around my place.",
+       "Zu mir kommt eine Glückskatze.",
+       "有只三花猫会来我家附近。"
+      ]
+     ],
+     "taken": [
+      [
+       "庭の石の上で、よく寝ています。",
+       "It often sleeps on a stone in the garden.",
+       "Sie schläft oft auf einem Stein im Garten.",
+       "它常在庭院的石头上睡觉。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どこで寝ますか？",
+       "Where does it sleep?",
+       "Wo schläft sie?",
+       "在哪里睡？"
+      ]
+     ],
+     "again": [
+      [
+       "猫は、どこで寝ることが多いですか？",
+       "Where does it mostly sleep?",
+       "Wo schläft sie meistens?",
+       "猫多半在哪里睡？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "bed",
+       "examples": [
+        "私のベッドです",
+        "ベッドです",
+        "布団の上です",
+        "私のそばです",
+        "ふとんです",
+        "いっしょに寝ます",
+        "ベッドの上です",
+        "私のベッド",
+        "ベッド",
+        "布団の上",
+        "私のそば",
+        "ふとん",
+        "ベッドの上"
+       ],
+       "react": [
+        [
+         "いっしょに寝るなんて、あたたかそうですね。",
+         "Sleeping together sounds warm.",
+         "Zusammen zu schlafen klingt warm.",
+         "一起睡，听着就暖和。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "sun",
+       "examples": [
+        "窓のそばです",
+        "日なたです",
+        "ソファです",
+        "いすの上です",
+        "日の当たるところです",
+        "ひなたです",
+        "窓です",
+        "窓のそば",
+        "日なた",
+        "ソファ",
+        "いすの上",
+        "日の当たるところ",
+        "ひなた"
+       ],
+       "react": [
+        [
+         "日なたを知っているんですね。",
+         "It knows the sunny spots.",
+         "Sie kennt die sonnigen Plätze.",
+         "真会找晒太阳的地方。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "box",
+       "examples": [
+        "箱の中です",
+        "猫ベッドです",
+        "かごの中です",
+        "段ボールです",
+        "自分のベッドです",
+        "はこです",
+        "毛布の上です",
+        "箱の中",
+        "猫ベッド",
+        "かごの中",
+        "段ボール",
+        "自分のベッド",
+        "毛布の上"
+       ],
+       "react": [
+        [
+         "箱が好きなのは、猫のふしぎですよね。",
+         "Loving boxes is the mystery of cats.",
+         "Die Vorliebe für Kartons ist das Rätsel der Katzen.",
+         "猫爱纸箱，真是个谜。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "近所の猫は、うちの縁側で、のびをします。",
+       "The neighbour's cat stretches on my veranda.",
+       "Die Nachbarskatze streckt sich auf meiner Veranda.",
+       "邻居的猫，在我家檐廊上伸懒腰。"
+      ]
+     ],
+     "taken": [
+      [
+       "私が座っても、気にしません。",
+       "It does not mind me sitting there.",
+       "Sie stört sich nicht daran, dass ich mich setze.",
+       "我坐下来，它也不在意。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "よく遊びますか？",
+       "Does it play a lot?",
+       "Spielt sie viel?",
+       "常玩吗？"
+      ]
+     ],
+     "again": [
+      [
+       "元気な猫ですか、おとなしい猫ですか？",
+       "A lively cat or a calm one?",
+       "Ist sie lebhaft oder ruhig?",
+       "是活泼的猫，还是安静的猫？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "lively",
+       "examples": [
+        "元気です",
+        "よく遊びます",
+        "走り回ります",
+        "やんちゃです",
+        "活発です",
+        "げんきです",
+        "夜に走ります",
+        "やんちゃ",
+        "げんき"
+       ],
+       "react": [
+        [
+         "元気な猫がいると、家が明るくなりますね。",
+         "A lively cat brightens the house.",
+         "Eine lebhafte Katze macht das Haus fröhlich.",
+         "活泼的猫，让家里热闹起来。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "おとなしいです",
+        "静かです",
+        "よく寝ます",
+        "のんびりです",
+        "ゆっくりです",
+        "落ち着いています",
+        "寝てばかりです",
+        "おとなしい",
+        "のんびり",
+        "ゆっくり",
+        "寝てばかり"
+       ],
+       "react": [
+        [
+         "のんびりした猫は、見ていて癒されますね。",
+         "A mellow cat is soothing to watch.",
+         "Eine gemütliche Katze ist beruhigend anzusehen.",
+         "悠闲的猫，看着就治愈。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "両方です",
+        "時と場合によります",
+        "気分によります",
+        "朝は元気です",
+        "夜は元気です",
+        "きぶんしだいです",
+        "どちらもです",
+        "朝は元気",
+        "夜は元気",
+        "きぶんしだい",
+        "どちらも"
+       ],
+       "react": [
+        [
+         "猫は、気分屋さんですよね。",
+         "Cats are moody.",
+         "Katzen sind launisch.",
+         "猫是心情派呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "近所の猫は、私が帰ると、そっとついてきます。",
+       "The neighbour's cat follows me quietly when I return.",
+       "Die Nachbarskatze folgt mir leise, wenn ich heimkomme.",
+       "邻居的猫，我回来时会悄悄跟着。"
+      ]
+     ],
+     "taken": [
+      [
+       "玄関の前まで来て、また帰ります。",
+       "It comes up to the door and goes back.",
+       "Sie kommt bis zur Tür und geht wieder.",
+       "它走到门前，又回去了。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pet-nashi",
+   "level": "A1",
+   "title": [
+    "ペットがいない",
+    "No pet",
+    "Kein Haustier",
+    "没有宠物"
+   ],
+   "opener": {
+    "examples": [
+     "動物は好きですが、飼っていません",
+     "飼いたいですが、飼えません",
+     "アパートなので飼えません",
+     "うちには動物はいません",
+     "何も飼っていません",
+     "飼っていません",
+     "動物は見るだけです",
+     "いきものは飼っていません"
+    ],
+    "react": [
+     [
+      "動物がいない暮らしも、静かでいいですよね。",
+      "Life without animals at home is quiet and nice too.",
+      "Ein Leben ohne Tiere daheim ist auch ruhig und schön.",
+      "家里没有动物，安静也不错。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "飼っていません",
+      "飼えません",
+      "動物はいません",
+      "動物は好き",
+      "飼いたい",
+      "いきもの",
+      "見るだけ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "飼いたいですか？",
+       "Do you want one?",
+       "Möchtest du eins?",
+       "想养吗？"
+      ]
+     ],
+     "again": [
+      [
+       "動物は、好きですか？",
+       "Do you like animals?",
+       "Magst du Tiere?",
+       "喜欢动物吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、好きです",
+        "はい",
+        "好きです",
+        "大好きです",
+        "動物は好きです",
+        "とても好きです",
+        "すきです",
+        "大好き",
+        "動物は好き",
+        "とても好き"
+       ],
+       "react": [
+        [
+         "動物が好きなら、見るだけでも楽しいですよね。",
+         "If you like animals, just watching is fun.",
+         "Wer Tiere mag, hat schon am Zuschauen Freude.",
+         "喜欢动物，光是看看也开心。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あまり好きではありません",
+        "苦手です",
+        "どちらでもありません",
+        "そうでもありません",
+        "あまりです",
+        "興味がありません",
+        "あまり"
+       ],
+       "react": [
+        [
+         "それも、ひとつの好みですね。",
+         "That is also a taste.",
+         "Auch das ist eine Vorliebe.",
+         "这也是一种喜好呢。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、動物が好きですが、今は飼っていません。",
+       "I like animals but have none now.",
+       "Ich mag Tiere, habe aber im Moment keine.",
+       "我喜欢动物，不过现在没有养。"
+      ]
+     ],
+     "taken": [
+      [
+       "近所の猫や鳥を見るだけで、十分うれしいです。",
+       "Just seeing the neighbour's cats and birds is happiness enough.",
+       "Schon der Anblick der Katzen und Vögel in der Nachbarschaft macht mich froh.",
+       "光是看附近的猫和鸟，我就很满足。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どうして飼わないのですか？",
+       "Why not keep one?",
+       "Warum hast du keins?",
+       "为什么不养？"
+      ]
+     ],
+     "again": [
+      [
+       "飼わない理由は、何ですか？",
+       "What is the reason?",
+       "Was ist der Grund?",
+       "不养的原因是什么？"
+      ]
+     ],
+     "takes": [
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "家が小さいからです",
+        "アパートだからです",
+        "住んでいる所がだめだからです",
+        "禁止されているからです",
+        "部屋が狭いからです",
+        "ルールがあるからです",
+        "いえがせまいからです",
+        "家が小さいから",
+        "アパートだから",
+        "住んでいる所がだめだから",
+        "禁止されているから",
+        "部屋が狭いから",
+        "ルールがあるから",
+        "いえがせまいから"
+       ],
+       "react": [
+        [
+         "住まいの事情なら、仕方ないですね。",
+         "If it is the housing, it cannot be helped.",
+         "Wenn es an der Wohnung liegt, geht es nicht anders.",
+         "是住处的原因，那没办法。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "time",
+       "examples": [
+        "時間がないからです",
+        "忙しいからです",
+        "世話ができないからです",
+        "仕事があるからです",
+        "旅行が多いからです",
+        "いそがしいからです",
+        "家にいないからです",
+        "時間がないから",
+        "忙しいから",
+        "世話ができないから",
+        "仕事があるから",
+        "旅行が多いから",
+        "いそがしいから",
+        "家にいないから"
+       ],
+       "react": [
+        [
+         "世話をする時間は、大事ですよね。",
+         "Time to care for it matters.",
+         "Die Zeit für die Pflege ist wichtig.",
+         "照顾它的时间，很重要。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "アレルギーです",
+        "まだ早いからです",
+        "考えていません",
+        "決めていません",
+        "なんとなくです",
+        "きっかけがないからです",
+        "そのうち飼いたいです",
+        "アレルギー",
+        "まだ早いから",
+        "なんとなく",
+        "きっかけがないから",
+        "そのうち飼いたい"
+       ],
+       "react": [
+        [
+         "きっかけがあれば、また考えられますね。",
+         "With a chance, you can think again.",
+         "Wenn sich die Gelegenheit ergibt, kann man neu überlegen.",
+         "有契机的话，还可以再想想。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私も、家を空けることがあるので、飼っていません。",
+       "I do not keep one either, because I am sometimes away for trips or work.",
+       "Auch ich habe keins, weil ich manchmal wegen Reisen oder Arbeit nicht daheim bin.",
+       "我也因为旅行和工作会不在家，所以没养。"
+      ]
+     ],
+     "taken": [
+      [
+       "動物のお世話は、毎日が大切ですから。",
+       "Caring for an animal matters every day.",
+       "Die Pflege von Tieren zählt jeden Tag.",
+       "照顾动物，每天都很重要。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "どんな動物を見るのが好きですか？",
+       "What animals do you like seeing?",
+       "Welche Tiere siehst du gern an?",
+       "喜欢看什么动物？"
+      ]
+     ],
+     "again": [
+      [
+       "好きな動物は、何ですか？",
+       "What is your favourite animal?",
+       "Was ist dein Lieblingstier?",
+       "喜欢的动物是什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "dog",
+       "examples": [
+        "犬です",
+        "いぬです",
+        "犬がいちばんです",
+        "ワンちゃんです",
+        "犬が好きです",
+        "柴犬です",
+        "犬がいちばん",
+        "ワンちゃん",
+        "犬が好き"
+       ],
+       "react": [
+        [
+         "犬は、人と気持ちが通じますよね。",
+         "Dogs connect with people.",
+         "Hunde verstehen sich mit Menschen.",
+         "狗和人心意相通。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "cat",
+       "examples": [
+        "猫です",
+        "ねこです",
+        "猫がいちばんです",
+        "ねこちゃんです",
+        "猫が好きです",
+        "子猫です",
+        "猫がいちばん",
+        "ねこちゃん",
+        "猫が好き"
+       ],
+       "react": [
+        [
+         "猫は、見ているだけで癒されますね。",
+         "Just watching a cat soothes.",
+         "Eine Katze anzuschauen entspannt schon.",
+         "猫，光看着就治愈。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "鳥です",
+        "うさぎです",
+        "馬です",
+        "魚です",
+        "パンダです",
+        "ペンギンです",
+        "いろいろです",
+        "うさぎ",
+        "パンダ",
+        "ペンギン",
+        "いろいろ"
+       ],
+       "react": [
+        [
+         "動物は、見ているだけで、楽しいですよね。",
+         "Animals are fun just to watch.",
+         "Tiere machen schon beim Zuschauen Freude.",
+         "动物，光看着就很开心。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、庭に来る小さな鳥を見るのが、好きです。",
+       "I like watching the small birds that come to my garden.",
+       "Ich mag die kleinen Vögel, die in meinen Garten kommen.",
+       "我喜欢看来庭院的小鸟。"
+      ]
+     ],
+     "taken": [
+      [
+       "朝、梅の枝に止まって、鳴きます。",
+       "In the morning they perch on the plum branch and sing.",
+       "Morgens sitzen sie auf dem Pflaumenzweig und singen.",
+       "早晨，它们停在梅树枝上鸣叫。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
