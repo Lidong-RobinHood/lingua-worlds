@@ -1,7 +1,7 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter, withAccepted } from '@lw/core';
+import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, LocalModelError, PROVIDER_IDS, RateLimiter, withAccepted } from '@lw/core';
 import type { ContentContextRow, ContentRemote, ExternalLinks, PackAccept } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, OnDeviceModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, LocalModelBuild, LocalModelEntry, LocalModelHost, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, OnDeviceModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
 import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebExternalLinks } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
 import { createAiFacade } from './aiFacade';
@@ -143,7 +143,35 @@ function composeAi(p: PlatformDeps) {
     model: { status: async () => (await model()).status(), download: async (onProgress?: (x: number) => void) => (await model()).download(onProgress) } satisfies OnDeviceModel,
     llm: async () => new (await ondevice()).OnDeviceLLM(),
   };
-  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock), localSpeech, recorderAvailable: async () => (p.recorder ? p.recorder.isAvailable() : false), onDevice });
+  // ADR-0095: downloadable open models: own lazy chunk (the runtime and its worker are further chunks, loaded when a model is used)
+  const localllm = () => import('@lw/providers/localllm');
+  let realHost: ReturnType<Awaited<ReturnType<typeof localllm>>['createBrowserLocalModelHost']> | Promise<undefined> | undefined;
+  const hostOf = async () => (realHost ??= (await localllm()).createBrowserLocalModelHost({ persist: async () => void (await p.persistence.persist()), log: (row) => p.repos.core.appendRequestLog(row), now: () => p.clock.now().getTime() }));
+  const none = { webgpu: { available: false, shaderF16: false, maxBufferMb: 0 }, wasm: false };
+  const localHost: LocalModelHost = {
+    device: async () => (await hostOf())?.device() ?? none,
+    isDownloaded: async (e, b) => (await (await hostOf())?.isDownloaded(e, b)) ?? false,
+    download: async (e, b, onProgress, signal) => {
+      const h = await hostOf();
+      if (!h) throw new LocalModelError('unsupported');
+      await h.download(e, b, onProgress, signal);
+    },
+    remove: async (e) => {
+      const h = await hostOf();
+      await h?.remove(e);
+    },
+    removeRuntime: async () => (await hostOf())?.removeRuntime(),
+    unload: async () => (await hostOf())?.unload(),
+  };
+  const localModels = {
+    host: localHost,
+    llm: async (e: LocalModelEntry, b: LocalModelBuild) => {
+      const h = await hostOf();
+      if (!h) throw new LocalModelError('unsupported');
+      return h.llm(e, b);
+    },
+  };
+  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock), localSpeech, recorderAvailable: async () => (p.recorder ? p.recorder.isAvailable() : false), onDevice, localModels });
 }
 
 export function compose(p: PlatformDeps): Services {

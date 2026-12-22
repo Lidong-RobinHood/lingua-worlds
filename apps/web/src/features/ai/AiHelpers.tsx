@@ -8,6 +8,7 @@ import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { FreeKeyGuide } from './FreeKeyGuide';
 import { OnDeviceGet } from './OnDeviceGet';
+import '../models/models.css';
 
 const OD_LINE: Record<OnDeviceModelState, 'ai.od.ready' | 'ai.od.needsDownload' | 'ai.od.downloading' | 'ai.od.none'> = {
   available: 'ai.od.ready',
@@ -49,9 +50,10 @@ export function AiHelpers({ onChange, stamp }: { onChange?(): void; stamp?: unkn
     <div className="stack" data-testid="ai-helpers">
       <section className="card stack" aria-labelledby="ai-od-title" data-testid="ai-ondevice">
         <h2 id="ai-od-title">{t('ai.od.title')}</h2>
-        <label className="row">
+        <label className="ai-switch">
           <input type="checkbox" role="switch" checked={odOn} disabled={od === 'unavailable'} onChange={(e) => set('onDevice', e.target.checked)} />
           <span>{t('ai.od.switch')}</span>
+          <span className="muted small" aria-hidden="true">{odOn ? t('ai.switch.on') : t('ai.switch.off')}</span>
         </label>
         <p className="small" role="status">
           {t(OD_LINE[od])}
@@ -61,9 +63,10 @@ export function AiHelpers({ onChange, stamp }: { onChange?(): void; stamp?: unkn
       </section>
       <section className="card stack" aria-labelledby="ai-cloud-title" data-testid="ai-cloud">
         <h2 id="ai-cloud-title">{t('ai.cloud.title')}</h2>
-        <label className="row">
+        <label className="ai-switch">
           <input type="checkbox" role="switch" checked={sw.cloud && hasKey} disabled={!hasKey} onChange={(e) => set('cloud', e.target.checked)} />
           <span>{t('ai.cloud.switch')}</span>
+          <span className="muted small" aria-hidden="true">{sw.cloud && hasKey ? t('ai.switch.on') : t('ai.switch.off')}</span>
         </label>
         <p className="muted small">{hasKey ? t('ai.cloud.help') : t('ai.cloud.noKey')}</p>
         {guide ? (

@@ -120,6 +120,28 @@ axe helper waits for all finite animations, so a page with such a folded "More" 
 (romaji-jmdict, word-details on the JA opener). Fix: `.card-more:not([open])` switches animations off for its content
 (`features/session/tasks.css`). Any new disclosure that hides animated content should do the same.
 
+## Downloadable language models: runtime and test-environment quirks (22 Dec 2026, ADR-0095)
+- **Headless Chromium here has WebGPU only through the software renderer (swiftshader) and no `shader-f16`**, so the
+  16-bit (q4f16) builds cannot run in CI or in this sandbox; the app then shows those rows as "Not possible" (reason
+  `no-f16`) unless the model has a 32-bit build. Software WebGPU is very slow: a real generation test there measures
+  almost nothing about a phone or a real graphics chip.
+- **The 4-bit embedding table uses `GatherBlockQuantized`, which the WebAssembly (CPU) runtime of onnxruntime-web
+  1.31.1 does not implement** (for the 4-bit and the 8-bit `embed_tokens` files alike). A CPU-only route for these
+  Qwen3.5 builds therefore does not exist; the catalogue has no `wasm` build.
+- **transformers.js asks for `config.json` and the tokeniser files at revision `main`, ignoring the pinned revision.**
+  The worker's cache `match` rewrites any revision segment to the pinned one; without it the offline guard
+  (`network-blocked`) fires.
+- **The WebGPU bundle of onnxruntime-web loads `ort-wasm-simd-threaded.asyncify.{mjs,wasm}`, not the `jsep` files**
+  (28.7 MB). Both are copied from the app's own site into the runtime cache bucket and handed to the runtime as blob/
+  bytes, so nothing of the runtime is fetched while a model runs.
+- **A Playwright incognito context fails `cache.put` of large files ("Unexpected internal error")**; use a persistent
+  context (and enough free disk) for download tests. The store reports such a failure as "not enough space" when free
+  space is low, otherwise as an unknown error with the browser's message.
+- **No browser event signals memory pressure**; unloading uses idle (3 min), background (60 s), out-of-memory errors
+  and lost GPU device.
+- **Open, check on devices:** download and one chat on a desktop Chrome with a real GPU, an Android phone with 8 GB, and
+  that iPhone/iPad shows "Not possible"; the Hugging Face CDN host (`us.aws.cdn.hf.co`) may differ by region.
+
 ## Hosted content, the preview server and the service worker (22 Dec 2026, ADR-0097)
 - `vite preview` takes `base` from the environment too: start it with `VITE_BASE=/lingua-worlds/` like the build, otherwise every `/lingua-worlds/…` file answers with the HTML fallback and the page crashes before it renders (looks like "Target crashed" in Playwright).
 - Workbox `globPatterns` include `.json`: the hosted sentence pieces (`content/**`) and the recordings lists must be in `globIgnores`, or the install downloads the whole course. `cleanupOutdatedCaches` does not remove a runtime cache that was renamed: `trimLightCaches` deletes `lingua-worlds-pack-content` on start.

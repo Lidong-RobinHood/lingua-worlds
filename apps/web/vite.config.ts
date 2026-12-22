@@ -19,6 +19,7 @@ const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRev
   // Pre-rendered recordings: a small cache (enough to finish a started lesson and replay recent sentences), oldest dropped first
   // The list of a language's recordings (which exist): fetched with the language's content, then kept and refreshed quietly
   { urlPattern: /\/clips\/[^/]+\/index\.json$/, handler: 'StaleWhileRevalidate', options: { cacheName: LIGHT_CACHES.clipLists, expiration: { maxEntries: 8 } } },
+  { urlPattern: /\/assets\/(?:Partner|PartnerList|Chat|HowDoISay|useTPartner|tutor|tutor\.de|tutor\.zh|partner)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
   { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: LIGHT_CACHES.clips, expiration: { maxEntries: LIGHT.clipMaxEntries, maxAgeSeconds: LIGHT.clipMaxAgeDays * 86400 } } },
 ];
 
@@ -60,7 +61,10 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         // ADR-0097: a language's code chunks are cached after first use (packChunksPlugin), not precached; its sentences are
         // hosted in pieces and kept in IndexedDB only (never cached a second time here); recordings: small cache below.
-        globIgnores: packChunkIgnores, // + the hosted sentence pieces (content/…): fetched on demand, never precached
+        // ADR-0095: the language-model worker (transformers.js, ~0.5 MB) is loaded only when a downloaded model is used; never precached.
+        // ADR-0093/0098: the partner's chunks (screens, engine, strings) stay out of the install precache (budget); the Talk list
+        // fetches them when it opens, so they are cached (small cache) for offline use from then on.
+        globIgnores: [...packChunkIgnores, '**/assets/llmWorker-*.js', '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         runtimeCaching: runtimeRules,
       },

@@ -813,6 +813,45 @@ are marked "unreviewed" until you approve them. **How to try it.** Español → 
 practice → Talk with your partner → "Fruta en el mercado"; wait a few seconds, or tap "I'm stuck" three times to see the
 three steps; then try "How do I say…?" with "the bill, please".
 
+## 2026-12-22 — Revise what you know
+
+**Revise: a quick round over everything you have met (ADR-0096, UI_SPEC §3.19a).** Practice has a new gold button
+**Revise** at the top (it only shows once you have met at least one word or pattern). One tap opens a round of five
+questions straight away, no set-up: the words and patterns you are shakiest on first, from every level, with any
+open mistake mixed in; each is a sentence you type from memory, as in a lesson (with "Not sure", "I don't know" and
+the word pieces for shaky items). After each answer the card turns over, says the sentence aloud (if your device has a
+voice) and tells you **From memory** or **It comes back soon**; five dots fill, and a missed item comes back once later in
+another sentence. At the end you see "4 of 5 from memory", one real fact from your memory data (for example which word
+had about a 60 % chance of coming back and how long it should now hold), a gold **5 more** and a quiet **Stop here**: no
+streak, nothing lost, no pressure. When everything is holding well, it says so and offers the next lesson instead of
+drilling strong items. Answers are normal reviews, but a Revise round never counts towards "mastered" (the strictest
+reading; to be confirmed). Also fixed from the Practice review: a level round, quiz or level test now returns to the
+page you started it from (Practice stays in Practice), the kana practice field is a proper text field, the write list
+shows the prompt and its translation on separate lines, level rounds offer "I don't know", and the exam says "nothing met
+yet" on opening. **How to try it.** Do a lesson or two (or use any profile with some words met) → Practice → Revise.
+Open for the owner: mastery eligibility of Revise answers, a Journal slot, and whether the Library's four level
+buttons should become one "Revise" after the new Practice look is approved. `ENGINE_PARAMS_VERSION` is now 22 (another
+branch may bump it too: keep the higher number when merging).
+
+## 2026-12-22 — Open models to download
+What changed: Settings → AI has one folded row, "Download a language model (optional)". The built-in partner needs no
+download and stays the recommendation; the row exists for anyone who wants a freer chat partner and has the space. It
+lists three open Qwen models (best first: 2B about 1.4 GB, 1.7B about 1.4 GB, 0.8B about 0.6 GB), each with its size on
+your device, your free space, the languages tried, one plain line and its state. Tapping Download opens a sheet that
+says what, from whom (Hugging Face), how big, that Wi-Fi is advised and that nothing you write is sent; only the
+button on that sheet starts a download. Every file is checked against a fixed fingerprint, a cancelled download leaves
+nothing behind, one model at a time, and Remove frees the model and the shared runtime. On an iPhone, or a device
+without enough memory or graphics support, the rows say "Not possible on this device" and point to the built-in
+partner. These models are for free chat only: they never correct, grade or touch your progress, and their answers are
+labelled "may be wrong" (in our test the 2B fixed only 1 of 6 faulty Spanish, 2 of 7 French and 1 of 6 Japanese
+sentences). Also fixed: the switch labels no longer contain their state, they have a 44 px tap area, and the "may use
+your text" note appears once per provider you turn on instead of seven times. How to try it: Settings → AI → open the
+row (nothing is requested until you confirm the sheet). Not checked on real phones; see the open items in ADR-0095 and
+the pitfalls entry of the same date.
+
+## 2026-12-22 — Chat freely
+Talk with your partner now starts with a new first card, "Chat freely", where you chat with your story guide (Carmen in Spanish, Margaux in French, Haruko in Japanese) about anything: food, music, family, work, travel, your day. It works at once for everyone, offline and without any key, using prepared small talk: about 280 complete, checked-by-reading lines per language that follow what you write (likes, plans, your name and city, questions to her, feelings, good or bad news), remember what you said earlier in the chat and never repeat a line. It cannot follow long or complicated sentences and says honestly when it did not understand. If you already have a ready on-device model or your own key with consent, that model writes her sentences instead (labelled "AI, may be wrong") and the prepared small talk takes over for any turn where the model is slow, offline, missing or answers badly; if the on-device model could be downloaded, one quiet line says so and states its size. Nothing is suggested up front: help comes in steps only when you are stuck. Nothing is scored or saved; the chat is gone when you close it. **How to try it:** Español → Practice → Write & talk → Conversation practice → Talk with your partner → "Chat freely". Not yet done: the audio clips of the prepared lines are not rendered (they show as text, and the browser voice reads them), and the painted travel-poster portraits come later.
+
 ## 2026-12-22 — Light on the phone
 
 The app now keeps the course on the web and only the learner's own things on the phone. The sentences of a language are

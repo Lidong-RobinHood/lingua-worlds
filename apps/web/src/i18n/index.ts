@@ -4,7 +4,9 @@ import { pickAppLanguage } from '@lw/core';
 import { en, type MessageKey } from './en';
 import type { JourneyKey } from './journey';
 import type { LibraryKey } from './library';
+import type { ModelsKey } from './models';
 import type { RewardsKey } from './rewards';
+import type { ReviseKey } from './revise';
 import type { SpeechKey } from './speech';
 import type { TutorKey } from './tutor';
 
@@ -54,11 +56,25 @@ export async function loadTutorCatalog(lang: string): Promise<Record<TutorKey, s
   return (await import('./tutor')).tutorEn;
 }
 
+/** ADR-0095: the downloadable-model list's strings, loaded with that list (not part of the start-up catalog). */
+export async function loadModelsCatalog(lang: string): Promise<Record<ModelsKey, string>> {
+  if (lang === 'de') return (await import('./models.de')).modelsDe;
+  if (lang === 'zh') return (await import('./models.zh')).modelsZh;
+  return (await import('./models')).modelsEn;
+}
+
 /** ADR-0081: the milestone and weekly-goal strings, loaded with the reward cards, Me and Settings. */
 export async function loadRewardsCatalog(lang: string): Promise<Record<RewardsKey, string>> {
   if (lang === 'de') return (await import('./rewards.de')).rewardsDe;
   if (lang === 'zh') return (await import('./rewards.zh')).rewardsZh;
   return (await import('./rewards')).rewardsEn;
+}
+
+/** ADR-0096: the Revise round's own strings, loaded with it and with the Practice entry. */
+export async function loadReviseCatalog(lang: string): Promise<Record<ReviseKey, string>> {
+  if (lang === 'de') return (await import('./revise.de')).reviseDe;
+  if (lang === 'zh') return (await import('./revise.zh')).reviseZh;
+  return (await import('./revise')).reviseEn;
 }
 
 /**
@@ -67,6 +83,6 @@ export async function loadRewardsCatalog(lang: string): Promise<Record<RewardsKe
  * A part that cannot load (offline chunk) is skipped: its screen keeps English until it loads.
  */
 export async function loadAllCatalogParts(lang: string): Promise<Catalog> {
-  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined)]);
+  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined), loadReviseCatalog(lang).catch(() => undefined), loadModelsCatalog(lang).catch(() => undefined)]);
   return main;
 }

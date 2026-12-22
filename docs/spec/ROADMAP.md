@@ -140,9 +140,8 @@ Parked items keep their spec text (marked **[P]**) so the design stays coherent;
 | Separate drive mode | — (dropped) | car = auto mode of the commute player (ADR-0027) |
 | Calendar tables to 2040; southern-hemisphere season flips | ALGORITHMS §21 | 5-year tables regenerated per release; region scope |
 | Second packs repository | ADR-0015 | packs under `/packs/` until the site nears 700 MB |
-| `WebLLM` | ARCHITECTURE §3.3 | Mistral/Groq |
 
-(`WhisperWasmSTT` was un-parked by the owner on 4 Dec 2026 as `whisper-local`, ADR-0055.)
+(`WebLLM` was un-parked by the owner on 22 Dec 2026 as an optional, downloadable list of open models for free chat only, ADR-0095.) (`WhisperWasmSTT` was un-parked by the owner on 4 Dec 2026 as `whisper-local`, ADR-0055.)
 | On-phone FSRS parameter optimisation | ALGORITHMS §26.8 | ts-fsrs defaults (later than M8) |
 | JA ranks 7,501–10,000 (`ja-R3`); FR C1 content (`fr-R3`, after the C1 authoring pass) | LANGUAGE_PACK_SPEC §9 | earlier slices |
 

@@ -844,6 +844,19 @@ export class SeedRunner {
     return set.options.length >= 2 && set.answer.length <= PIECES_MAX_NEEDED ? { options: set.options, join: set.join } : undefined;
   }
 
+  /** ADR-0096: word pieces (ADR-0047) for steps of a focused round, under the existing rule (screen only, reviews of
+   * fragile items below PIECES_MAX_STABILITY_DAYS, a re-ask after a miss always). */
+  async offerPieces(args: { pack: LanguagePack; profileId: string; supportLangs: string[]; steps: SessionStep[]; kind: 'review' | 'reask'; context?: PickerContext }): Promise<void> {
+    if (!(await this.piecesEnabled(args.profileId))) return;
+    const repo = await this.repos.lang(args.pack.manifest.lang);
+    const [rows, cards] = await Promise.all([repo.listUnits(), repo.listCards(args.profileId)]);
+    const pc: PiecesCtx = { repo, rows, steps: args.steps, supportLangs: args.supportLangs, rng: this.rng.fork('pieces'), ...(await this.tokenizerOf(args.pack)) };
+    for (const st of args.steps) {
+      const card = cards.find((c) => c.unitId === st.task.unitId && c.facet === st.task.facet);
+      if (piecesOffered({ enabled: true, mode: 'screen', context: args.context ?? 'home', kind: args.kind, stability: card?.stability ?? 0 })) await this.attachPieces(pc, st);
+    }
+  }
+
   /** A recall task for one unit/facet (practice context rotation); used by placement and challenges. */
   async taskForUnit(args: { profileId: string; lang: string; unit: SeedUnit; facet: FacetCode; supportLangs: string[]; avoid?: string | readonly string[]; preferUnseen?: boolean }): Promise<RecallTask | undefined> {
     const repo = await this.repos.lang(args.lang);
@@ -1207,6 +1220,8 @@ export class SeedRunner {
     context?: PickerContext;
     /** ADR-0064: a round from one cluster only is not a mixed block (§8.1 rule 6): normal review, never eligible. */
     singleCluster?: boolean;
+    /** ADR-0096 Revise: a normal review that is never mastery-eligible; word pieces still count as pieces (Hard at 0.5). */
+    neverEligible?: boolean;
   }): Promise<SubmitResult> {
     const { step, pack } = args;
     const lang = pack.manifest.lang;
@@ -1236,7 +1251,7 @@ export class SeedRunner {
     // §17: an audit item still open this week is logged as kind 'audit' and updates the audit row and counters
     const auditOpen = step.audit ? (await repo.listAudits(args.profileId, 'scheduled')).some((a) => a.id === step.audit!.auditId) : false;
     const priorEvents = auditOpen ? await repo.listEvents(args.profileId) : [];
-    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun || args.singleCluster ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
+    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun || args.singleCluster || args.neverEligible ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
     // §26.2 probation: an Again before probationUntil on a challenge-seeded card resets it to New (ADR-0039 item 4)
     const probation = g.event.rating !== undefined ? probationReview({ card, rating: g.event.rating, ts: g.event.ts }) : undefined;
     if (probation?.reset && probation.card) g.card = probation.card;

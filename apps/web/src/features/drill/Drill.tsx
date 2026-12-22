@@ -7,6 +7,7 @@ import { helpLangs, levelBand, overrideOffered, rewardSoundAllowed, taskCueFor }
 import type { LibraryLevelBand, MistakeView, MnemonicRow, PackTaskCues, PickerContext, Round, SubmitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
+import { fromParam, safeFrom } from '../../state/from';
 import { useNav } from '../../state/router';
 import { usePack, useServices, type PackEntry } from '../../state/services';
 import { EmptyState } from '../../ui/components/EmptyState';
@@ -24,12 +25,13 @@ const enc = encodeURIComponent;
 const tlOf = (entry: PackEntry, checkWith: string, cueLang: string) => (checkWith === 'pack' ? entry.pack.manifest.bcp47 : cueLang);
 
 /** The four ways into one level: two rounds, the level-limited quiz and the level test (§26.2, never mastery). */
-export function LevelActions({ entry, label, levels, note = true }: { entry: PackEntry; label: string; levels: readonly LibraryLevelBand[]; /** ADR-0087: the "never mastery" note behind ⓘ here (false where the screen's own ⓘ holds it) */ note?: boolean }) {
+export function LevelActions({ entry, label, levels, from, note = true }: { entry: PackEntry; label: string; levels: readonly LibraryLevelBand[]; /** the page these buttons are on: a round or test started here closes back to it */ from: string; /** ADR-0087: the "never mastery" note behind ⓘ here (false where the screen's own ⓘ holds it) */ note?: boolean }) {
   const { t } = useI18n();
   const nav = useNav();
   const lang = enc(entry.pack.manifest.lang);
   const lv = enc(label);
   const band = levelBand(label, levels, entry.pack.manifest.frontier.thetaMax);
+  const fp = fromParam(from);
   const btn = (key: Parameters<typeof t>[0], to: string, id: string) => (
     <button type="button" className="btn" onClick={() => nav.go(to)} data-testid={id}>
       {t(key)}
@@ -38,10 +40,10 @@ export function LevelActions({ entry, label, levels, note = true }: { entry: Pac
   return (
     <div className="stack" data-testid="level-actions" data-level={label}>
       <div className="row wrap">
-        {btn('level.grammar', `/drill/${lang}/level?level=${lv}&part=grammar`, 'level-grammar')}
-        {btn('level.words', `/drill/${lang}/level?level=${lv}&part=words`, 'level-words')}
-        {entry.pack.quiz && btn('level.quiz', `/quiz/${lang}?level=${lv}`, 'level-quiz')}
-        {btn('level.test', `/challenge/${lang}/${band[0]}-${band[1]}`, 'level-test')}
+        {btn('level.grammar', `/drill/${lang}/level?level=${lv}&part=grammar&${fp}`, 'level-grammar')}
+        {btn('level.words', `/drill/${lang}/level?level=${lv}&part=words&${fp}`, 'level-words')}
+        {entry.pack.quiz && btn('level.quiz', `/quiz/${lang}?level=${lv}&${fp}`, 'level-quiz')}
+        {btn('level.test', `/challenge/${lang}/${band[0]}-${band[1]}?${fp}`, 'level-test')}
         {note && (
           <InfoButton about={t('level.test')} testId="level-note">
             <p>{t('level.testNote')}</p>
@@ -68,7 +70,7 @@ export function Levels({ lang }: { lang: string }) {
       {levels?.map((l) => (
         <section key={l.label} className="card stack" aria-labelledby={`lv-${l.label}`}>
           <h2 id={`lv-${l.label}`}>{l.label}</h2>
-          <LevelActions entry={entry} label={l.label} levels={levels} note={false} />
+          <LevelActions entry={entry} label={l.label} levels={levels} from={`/levels/${enc(lang)}`} note={false} />
         </section>
       ))}
     </Screen>
@@ -182,7 +184,7 @@ export function Drill({ lang, mode, query }: { lang: string; mode: string; query
   const shownAt = useRef(0);
   const level = query.level ?? '';
   const part = query.part === 'words' ? 'words' : 'grammar';
-  const back = mode === 'level' ? `/library/${enc(lang)}?level=${enc(level)}` : `/mistakes/${enc(lang)}`;
+  const back = safeFrom(query.from, mode === 'level' ? `/library/${enc(lang)}?level=${enc(level)}` : `/mistakes/${enc(lang)}`);
   const start = () => {
     if (!profile || !entry) return;
     const support = helpLangs(profile);
@@ -273,7 +275,7 @@ export function Drill({ lang, mode, query }: { lang: string; mode: string; query
   if (phase === 'ask' || !result)
     return (
       <LessonShell {...shell}>
-        <RecallCard key={i} pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void submit(a, c)} disabled={busy} cue={taskCueFor({ unitId: task.unitId, cues, langs: helpLangs(profile), answer: task.checkWith === 'pack' ? task.expected[0] : undefined })} onHint={() => setHints((h) => h + 1)} testId="drill" />
+        <RecallCard key={i} pack={pack} task={task} explicit={explicit} onSubmit={(a, c) => void submit(a, c)} onDontKnow={() => void submit('', 'unsure')} disabled={busy} cue={taskCueFor({ unitId: task.unitId, cues, langs: helpLangs(profile), answer: task.checkWith === 'pack' ? task.expected[0] : undefined })} onHint={() => setHints((h) => h + 1)} testId="drill" />
       </LessonShell>
     );
   const ok = result.check.correct;

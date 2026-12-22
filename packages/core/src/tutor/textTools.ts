@@ -4,7 +4,7 @@ import { slipDistance } from '../engine/answerCheck';
 import { tapSegments } from '../session/FirstEncounter';
 import type { TutorPackText } from './types';
 
-const NO_SPACE_SCRIPT = /[\u0e00-\u0eff\u1000-\u109f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]/u;
+export const NO_SPACE_SCRIPT = /[\u0e00-\u0eff\u1000-\u109f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]/u;
 const EDGE = /^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu;
 
 /** The pack's segmenter, else words split at spaces; characters only for scripts written without spaces. */

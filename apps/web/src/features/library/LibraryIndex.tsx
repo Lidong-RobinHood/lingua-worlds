@@ -131,7 +131,7 @@ export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps)
             <LevelBar key={l.label} label={l.label} count={counts[l.label]!} kind={tab === 'words' ? 'words' : 'grammar'} {...(level === 'all' ? { onSelect: () => go({ level: l.label }) } : {})} />
           ))}
           {/* ADR-0064: practise and test the chosen level (rounds over met units, the level quiz, the level test) */}
-          {level === 'all' ? <p className="sr-only">{t('level.pick')}</p> : <LevelActions entry={entry} label={level} levels={lib.levels} />}
+          {level === 'all' ? <p className="sr-only">{t('level.pick')}</p> : <LevelActions entry={entry} label={level} levels={lib.levels} from={`/library/${encodeURIComponent(entry.pack.manifest.lang)}?level=${encodeURIComponent(level)}`} />}
         </div>
       )}
 

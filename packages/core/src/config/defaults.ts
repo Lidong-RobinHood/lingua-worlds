@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 22;
+export const ENGINE_PARAMS_VERSION = 23;
 
 export const DAY_START_HOUR = 4;
 
@@ -57,6 +57,9 @@ export const EVIDENCE_WEIGHT = {
 export const QUIZ = { items: 8 } as const;
 /** ADR-0064 (ENGINE_PARAMS_VERSION 11): items per "Practise these" (mistakes) and per Library level round (met units). */
 export const DRILL = { items: 8 } as const;
+/** ADR-0096 (ENGINE_PARAMS_VERSION 23): the quick Revise round over everything met (words and grammar). `items` per
+ * round, at most `mistakes` of them open mistakes, a unit whose recall chance is at or above `strongAt` is not drilled. */
+export const REVISE = { items: 5, mistakes: 2, strongAt: 0.95 } as const;
 
 /** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen; addendum 4 (owner 16 Dec 2026,
  * ENGINE_PARAMS_VERSION 17): pieces come first until an item is well learned (was 2). */
@@ -388,6 +391,16 @@ export const ON_DEVICE_LLM_TIMEOUT_MS = 60_000;
 export const AI_HEAVY_TASKS: readonly string[] = ['writing', 'corner', 'transfer', 'contexts'];
 /** ADR-0066 (not an engine parameter; owner, 9 Dec 2026): tasks that never use the on-device model (Library articles). */
 export const AI_CLOUD_ONLY_TASKS: readonly string[] = ['corner'];
+/**
+ * ADR-0095 (not an engine parameter; owner 22 Dec 2026): tasks a downloaded open model may take: free conversation only.
+ * Writing feedback only for a catalogue entry with `corrections: true`, and only without a cloud provider.
+ */
+export const LOCAL_MODEL_TASKS: readonly string[] = ['conversation'];
+export const LOCAL_MODEL_CORRECTION_TASKS: readonly string[] = ['writing'];
+/** ADR-0095: one reply of a downloaded model (a small model on a phone-class device is slow), idle unload, reply length. */
+export const LOCAL_MODEL_TIMEOUT_MS = 180_000;
+export const LOCAL_MODEL_IDLE_MS = 3 * 60_000;
+export const LOCAL_MODEL_MAX_NEW_TOKENS = 200;
 export const STT_TIMEOUT_MS = 30_000;
 export const PROVIDER_RATE_LIMIT = { perMinute: 20, cooldownSecAfter429: 60 } as const;
 
@@ -506,3 +519,9 @@ export const DIALOGUE = { maxNotes: 3, againAt: 1, hintAt: 2, modelAt: 3 } as co
  * many words (characters in scripts without spaces: `startChars`) step 2 shows. A line said after step 3 is assisted. */
 export const HELP_STEPS = { afterMs: [10000, 22000, 36000], startWords: 2, startChars: 3 } as const;
 export const PHRASE_FINDER = { results: 3, sliceMs: 8, pageRows: 400, minQueryChars: 2, nearestPool: 40 } as const;
+
+/** ADR-0098 free chat ("Chat freely"): built-in small talk and the model chat. No engine default changed (ENGINE_PARAMS_VERSION stays).
+ *  `maxLearnerTurns` ends a very long chat kindly; `maxLineChars` bounds what the engine reads of one line; `topicAsks` = follow-up
+ *  questions asked inside one topic before the partner moves on; `recallEvery` = every n-th partner turn may remember an earlier
+ *  like; `modelHistoryTurns` = turns sent to a model (minimisation, PROMPTS §0.2); `modelMaxTokens` keeps a reply to a few sentences. */
+export const CHAT = { maxLearnerTurns: 40, maxLineChars: 300, maxPartnerLines: 2, topicAsks: 2, recallEvery: 4, missesBeforeNewTopic: 2, modelHistoryTurns: 10, modelMaxTokens: 120, modelMaxLearnerTurns: 30, modelTimeoutMs: 9000, modelMaxChars: 260, modelMaxSentences: 3 } as const;
