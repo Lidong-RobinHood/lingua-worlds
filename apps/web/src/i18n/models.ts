@@ -8,7 +8,7 @@ export const modelsEn = {
   'models.free': 'Free now: {mb} MB',
   'models.freeUnknown': 'Free space: not reported by this browser',
   'models.langs': 'Tried in: {langs}',
-  'models.summary.best': 'The best answers of the three, and the largest. Chats naturally; leaves most mistakes as they are.',
+  'models.summary.best': 'The best answers of the three, and the largest. Still often odd or wrong, most of all in Japanese; it does not correct your mistakes.',
   'models.summary.balanced': 'Balanced. Chats well, a little stiff at times; leaves some mistakes as they are.',
   'models.summary.smallest': 'Smallest, basic chat only. Chats weakly and misses mistakes.',
   'models.state.missing': 'Not downloaded',
