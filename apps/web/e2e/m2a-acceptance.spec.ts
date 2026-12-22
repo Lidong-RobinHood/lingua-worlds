@@ -142,12 +142,16 @@ test('E11: offline after install → a session still runs', async ({ page, conte
   // Playwright's WebKit fails `page.reload()` while offline with a service worker ("internal error"); see
   // docs/known-pitfalls.md. Offline on iPhone is part of the on-device checklist instead.
   test.skip(browserName === 'webkit', 'Playwright WebKit cannot reload offline with a service worker');
+  test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
   await page.reload();
   await page.getByTestId('journal').waitFor();
+  // ADR-0097: the sentences are hosted; the first lesson is prepared quietly a few seconds after the start
+  await expect.poll(async () => (await dump(page, 'lingua-worlds:lang-es', 'c_contexts')).length, { timeout: 60_000 }).toBeGreaterThan(100);
+  await page.waitForTimeout(3000);
   await context.setOffline(true);
   await page.reload();
   await page.getByTestId('journal').waitFor();
