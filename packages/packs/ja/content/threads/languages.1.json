@@ -1,0 +1,1725 @@
+{
+ "version": 1,
+ "topic": "languages",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "naze-manabu",
+   "level": "A1",
+   "title": [
+    "なぜ学ぶか",
+    "Why I learn",
+    "Warum ich lerne",
+    "为什么学"
+   ],
+   "opener": {
+    "examples": [
+     "日本語を勉強しています",
+     "日本語を習っています",
+     "日本語を勉強するのが好きです",
+     "言葉の勉強をしています",
+     "日本語を勉強して一年です",
+     "にほんごをべんきょうしています",
+     "毎日、日本語を勉強します",
+     "日本語を学んでいます"
+    ],
+    "react": [
+     [
+      "日本語を勉強しているんですね。",
+      "So you study Japanese.",
+      "Du lernst also Japanisch.",
+      "在学日语呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "日本語",
+      "にほんご",
+      "勉強",
+      "べんきょう",
+      "習って",
+      "学んで"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どうして、日本語ですか？",
+       "Why Japanese?",
+       "Warum Japanisch?",
+       "为什么学日语？"
+      ]
+     ],
+     "again": [
+      [
+       "日本語を勉強する理由は、何ですか？",
+       "What is your reason for studying Japanese?",
+       "Aus welchem Grund lernst du Japanisch?",
+       "学日语的原因是什么？"
+      ]
+     ],
+     "takes": [
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "culture",
+       "examples": [
+        "日本の文化が好きだからです",
+        "アニメが好きだからです",
+        "日本の音楽が好きだからです",
+        "日本料理が好きだからです",
+        "日本が好きだからです",
+        "漫画が好きだからです",
+        "にほんがすきです",
+        "日本の文化が好きだから",
+        "アニメが好きだから",
+        "日本の音楽が好きだから",
+        "日本料理が好きだから",
+        "日本が好きだから",
+        "漫画が好きだから",
+        "にほんがすき"
+       ],
+       "react": [
+        [
+         "好きなものから入ると、続きますよね。",
+         "Starting from what you love, it lasts.",
+         "Wer vom Lieblingsthema ausgeht, bleibt dabei.",
+         "从喜欢的东西入手，才能坚持。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "trip",
+       "examples": [
+        "日本に行きたいからです",
+        "旅行のためです",
+        "日本に住みたいからです",
+        "日本で働きたいからです",
+        "日本に行く予定です",
+        "りょこうです",
+        "日本に友だちがいます",
+        "日本に行きたいから",
+        "旅行のため",
+        "日本に住みたいから",
+        "日本で働きたいから",
+        "日本に行く予定",
+        "りょこう"
+       ],
+       "react": [
+        [
+         "日本で使えると、勉強も楽しいですね。",
+         "Using it in Japan makes study fun.",
+         "Wer es in Japan anwendet, lernt mit Freude.",
+         "能在日本用上，学起来也开心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "仕事のためです",
+        "おもしろそうだからです",
+        "難しいからです",
+        "家族が日本人です",
+        "なんとなくです",
+        "挑戦したいからです",
+        "頭の体操です",
+        "仕事のため",
+        "おもしろそうだから",
+        "難しいから",
+        "家族が日本人",
+        "なんとなく",
+        "挑戦したいから",
+        "頭の体操"
+       ],
+       "react": [
+        [
+         "理由は、いろいろでいいですよね。",
+         "Reasons can be varied.",
+         "Gründe dürfen vielfältig sein.",
+         "理由，各种各样都行。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、日本語が母語なので、ちょっと不思議な気分です。",
+       "Japanese is my mother tongue, so it feels a little odd.",
+       "Japanisch ist meine Muttersprache, daher fühlt es sich etwas seltsam an.",
+       "日语是我的母语，所以有点不可思议。"
+      ]
+     ],
+     "taken": [
+      [
+       "でも、教えてもらうと、私も発見があります。",
+       "But being taught, I make discoveries too.",
+       "Aber wenn ich Dinge erklärt bekomme, entdecke ich auch selbst Neues.",
+       "不过听你们讲，我也有新发现。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いつ勉強しますか？",
+       "When do you study?",
+       "Wann lernst du?",
+       "什么时候学？"
+      ]
+     ],
+     "again": [
+      [
+       "勉強は、いつしますか？",
+       "When do you study?",
+       "Wann studierst du?",
+       "什么时候学习？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "朝です",
+        "朝、仕事の前です",
+        "朝ごはんのあとです",
+        "起きてすぐです",
+        "あさです",
+        "出かける前です",
+        "朝、仕事の前",
+        "朝ごはんのあと",
+        "起きてすぐ",
+        "出かける前"
+       ],
+       "react": [
+        [
+         "朝は、頭がすっきりしていますよね。",
+         "Mornings leave the head clear.",
+         "Morgens ist der Kopf klar.",
+         "早晨，头脑清醒。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "night",
+       "examples": [
+        "夜です",
+        "寝る前です",
+        "夕ごはんのあとです",
+        "仕事のあとです",
+        "よるです",
+        "夜遅くです",
+        "寝る前",
+        "夕ごはんのあと",
+        "仕事のあと",
+        "夜遅く"
+       ],
+       "react": [
+        [
+         "夜は、静かで集中できますね。",
+         "Nights are quiet and good for focus.",
+         "Abends ist es still, gut zum Konzentrieren.",
+         "夜里安静，能集中。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "any",
+       "examples": [
+        "いつでもです",
+        "時間があるときです",
+        "通勤のときです",
+        "昼休みです",
+        "すきな時間です",
+        "電車の中です",
+        "ちょっとした時間です",
+        "いつでも",
+        "時間があるとき",
+        "通勤のとき",
+        "昼休み",
+        "すきな時間",
+        "電車の中",
+        "ちょっとした時間"
+       ],
+       "react": [
+        [
+         "すきま時間を使うのは、上手ですね。",
+         "Using spare moments is clever.",
+         "Freie Momente zu nutzen ist geschickt.",
+         "利用空隙时间，很会安排。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、毎朝、ことばを一つ、味わいます。",
+       "Each morning I savour one word.",
+       "Jeden Morgen koste ich ein Wort aus.",
+       "我每天早上，品味一个词。"
+      ]
+     ],
+     "taken": [
+      [
+       "お茶と、ことばは、似ていると思います。",
+       "I think tea and words resemble each other.",
+       "Ich finde, Tee und Wörter ähneln sich.",
+       "我觉得茶和词，很相似。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "勉強は、もう長いですか？",
+       "Has your study been long?",
+       "Lernst du schon lange?",
+       "学习已经很久了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "日本語は、何年くらい勉強していますか？",
+       "How long have you studied Japanese?",
+       "Wie lange lernst du schon Japanisch?",
+       "日语学了多久？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "new",
+       "examples": [
+        "始めたばかりです",
+        "数か月です",
+        "まだ少しです",
+        "三か月です",
+        "半年です",
+        "はじめたばかりです",
+        "最近です",
+        "始めたばかり",
+        "数か月",
+        "まだ少し",
+        "三か月",
+        "はじめたばかり"
+       ],
+       "react": [
+        [
+         "始めたばかりでも、もう話せるのがすごいです。",
+         "Even new, you can already speak, impressive.",
+         "Auch frisch begonnen, schon sprechen zu können, ist beachtlich.",
+         "刚开始就能说话，很棒。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "一年です",
+        "一年くらいです",
+        "二年です",
+        "一、二年です",
+        "もうすぐ一年です",
+        "いちねんです",
+        "二年くらいです",
+        "一年くらい",
+        "一、二年",
+        "もうすぐ一年",
+        "いちねん",
+        "二年くらい"
+       ],
+       "react": [
+        [
+         "一、二年で、ここまで話せるんですね。",
+         "You speak this well after just a year or two.",
+         "Nach ein bis zwei Jahren schon so weit.",
+         "才一两年，就能说到这个程度。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "長いです",
+        "五年です",
+        "十年です",
+        "子どものころからです",
+        "ずっとです",
+        "何年もです",
+        "五年以上です",
+        "子どものころから",
+        "ずっと",
+        "何年も",
+        "五年以上"
+       ],
+       "react": [
+        [
+         "長く続けているのは、尊敬します。",
+         "Keeping it up so long earns respect.",
+         "Dass du so lange dranbleibst, verdient Respekt.",
+         "坚持这么久，令人敬佩。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私が、ことばに気づいたのは、子どものころです。",
+       "I noticed words as a child.",
+       "Auf Wörter aufmerksam wurde ich als Kind.",
+       "我是小时候开始留意词的。"
+      ]
+     ],
+     "taken": [
+      [
+       "祖母の京ことばが、とても、やわらかかったからです。",
+       "Because my grandmother's Kyoto speech was so soft.",
+       "Weil die Kyoto-Sprache meiner Großmutter so weich war.",
+       "因为奶奶的京都话，非常柔和。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suki-na-kotoba",
+   "level": "A1",
+   "title": [
+    "好きなことば",
+    "A word I like",
+    "Ein Wort, das ich mag",
+    "喜欢的词"
+   ],
+   "opener": {
+    "examples": [
+     "好きなことばがあります",
+     "好きな日本語があります",
+     "「ありがとう」が好きです",
+     "好きな言葉は「さくら」です",
+     "おもしろい言葉を見つけました",
+     "すきなことばがあります",
+     "好きなひらがながあります",
+     "日本語の音が好きです"
+    ],
+    "react": [
+     [
+      "好きなことば、教えてください。",
+      "Please tell me your favourite word.",
+      "Sag mir bitte dein Lieblingswort.",
+      "请告诉我你喜欢的词。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "好きな言葉",
+      "好きなことば",
+      "好きな日本語",
+      "おもしろい言葉",
+      "日本語の音",
+      "好きなことば",
+      "すきなことば",
+      "ありがとう",
+      "さくら"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな意味ですか？",
+       "What does it mean?",
+       "Was bedeutet es?",
+       "是什么意思？"
+      ]
+     ],
+     "again": [
+      [
+       "その言葉は、どんな意味ですか？",
+       "What does that word mean?",
+       "Was bedeutet dieses Wort?",
+       "那个词是什么意思？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "nice",
+       "examples": [
+        "いい意味です",
+        "うれしい意味です",
+        "ありがとうの意味です",
+        "やさしい意味です",
+        "きれいな意味です",
+        "あいさつです",
+        "いいことばです",
+        "いい意味",
+        "うれしい意味",
+        "ありがとうの意味",
+        "やさしい意味",
+        "きれいな意味",
+        "あいさつ",
+        "いいことば"
+       ],
+       "react": [
+        [
+         "いい意味のことばは、口に出すと気持ちいいですね。",
+         "A good meaning feels nice to say.",
+         "Ein Wort mit schöner Bedeutung zu sagen tut gut.",
+         "意思好的词，说出来很舒服。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nature",
+       "examples": [
+        "花の名前です",
+        "季節のことばです",
+        "自然のことばです",
+        "桜の意味です",
+        "雨のことばです",
+        "空のことばです",
+        "木のことばです",
+        "花の名前",
+        "季節のことば",
+        "自然のことば",
+        "桜の意味",
+        "雨のことば",
+        "空のことば",
+        "木のことば"
+       ],
+       "react": [
+        [
+         "自然のことばは、日本語に、たくさんありますね。",
+         "Japanese has many nature words.",
+         "Im Japanischen gibt es viele Naturwörter.",
+         "日语里有很多自然的词呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fun",
+       "examples": [
+        "おもしろい意味です",
+        "変な意味です",
+        "笑える意味です",
+        "動物の鳴き声です",
+        "おとのことばです",
+        "ふしぎな意味です",
+        "おかしいです",
+        "おもしろい意味",
+        "変な意味",
+        "笑える意味",
+        "動物の鳴き声",
+        "おとのことば",
+        "ふしぎな意味",
+        "おかしい"
+       ],
+       "react": [
+        [
+         "音がおもしろいことばは、覚えやすいですね。",
+         "Words with funny sounds are easy to remember.",
+         "Wörter mit lustigem Klang merkt man sich leicht.",
+         "发音有趣的词，容易记住。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、「こもれび」ということばが、好きです。",
+       "I like the word \"komorebi\".",
+       "Ich mag das Wort „Komorebi“.",
+       "我喜欢“木漏れ日”这个词。"
+      ]
+     ],
+     "taken": [
+      [
+       "木の葉のあいだから、光が落ちてくる様子です。",
+       "It is light falling through the gaps in leaves.",
+       "Es beschreibt Licht, das durch Blätter fällt.",
+       "是光从树叶间洒落的样子。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どこで覚えましたか？",
+       "Where did you learn it?",
+       "Wo hast du es gelernt?",
+       "在哪里学的？"
+      ]
+     ],
+     "again": [
+      [
+       "そのことばは、どこで知りましたか？",
+       "Where did you learn that word?",
+       "Wo hast du das Wort kennengelernt?",
+       "在哪里知道这个词的？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "class",
+       "examples": [
+        "授業です",
+        "学校です",
+        "先生に習いました",
+        "教科書です",
+        "授業で習いました",
+        "じゅぎょうです",
+        "日本語の授業です",
+        "教科書",
+        "じゅぎょう",
+        "日本語の授業"
+       ],
+       "react": [
+        [
+         "授業で出会ったことばは、思い出になりますね。",
+         "A word met in class becomes a memory.",
+         "Ein im Unterricht gelerntes Wort wird zur Erinnerung.",
+         "在课上遇到的词，会变成回忆。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "media",
+       "examples": [
+        "アニメです",
+        "歌です",
+        "映画です",
+        "ドラマです",
+        "本です",
+        "漫画です",
+        "ゲームです",
+        "アニメ",
+        "ドラマ",
+        "ゲーム"
+       ],
+       "react": [
+        [
+         "歌や映画で覚えたことばは、耳に残りますよね。",
+         "Words from songs and films stay in the ear.",
+         "Wörter aus Liedern und Filmen bleiben im Ohr.",
+         "从歌和电影里学的词，会留在耳边。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "person",
+       "examples": [
+        "友だちです",
+        "日本人の友だちです",
+        "家族です",
+        "旅行で聞きました",
+        "お店の人です",
+        "日本で聞きました",
+        "ともだちです",
+        "友だち",
+        "日本人の友だち",
+        "お店の人",
+        "ともだち"
+       ],
+       "react": [
+        [
+         "人から教わったことばは、特別ですよね。",
+         "A word taught by someone is special.",
+         "Ein von jemandem gelerntes Wort ist besonders.",
+         "别人教的词，很特别。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さいころ、庭で、祖母から聞きました。",
+       "As a child I heard it from my grandmother in the garden.",
+       "Als Kind hörte ich es im Garten von meiner Großmutter.",
+       "我小时候，在院子里听奶奶说的。"
+      ]
+     ],
+     "taken": [
+      [
+       "木の下で、お茶を飲んでいたときです。",
+       "It was while we drank tea under a tree.",
+       "Wir tranken gerade Tee unter einem Baum.",
+       "那是在树下喝茶的时候。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "よく使いますか？",
+       "Do you use it often?",
+       "Benutzt du es oft?",
+       "常用吗？"
+      ]
+     ],
+     "again": [
+      [
+       "そのことばを、よく言いますか？",
+       "Do you often say that word?",
+       "Sagst du das Wort oft?",
+       "常说那个词吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、よく言います",
+        "はい",
+        "よく使います",
+        "毎日使います",
+        "言います",
+        "使います",
+        "よくいいます"
+       ],
+       "react": [
+        [
+         "よく使うことばは、自分のものになりますね。",
+         "A word you use often becomes yours.",
+         "Ein oft benutztes Wort wird zum eigenen.",
+         "常用的词，就变成自己的了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あまり使いません",
+        "使いません",
+        "特別なときだけです",
+        "書くだけです",
+        "思うだけです",
+        "ほとんど言いません",
+        "特別なときだけ",
+        "書くだけ",
+        "思うだけ"
+       ],
+       "react": [
+        [
+         "大事なときのために、とっておくんですね。",
+         "You keep it for important moments.",
+         "Du hebst es für wichtige Momente auf.",
+         "留给重要的时刻用呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、「こもれび」を、庭を見ながら、ひとりで言います。",
+       "I say \"komorebi\" alone while looking at the garden.",
+       "Ich sage „Komorebi“ allein beim Blick in den Garten.",
+       "我看着庭院，一个人说“木漏れ日”。"
+      ]
+     ],
+     "taken": [
+      [
+       "声に出すと、光が、少し見える気がします。",
+       "Saying it aloud, I seem to see the light a bit.",
+       "Wenn ich es laut sage, glaube ich, das Licht zu sehen.",
+       "说出声来，就好像看见了一点光。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hatsuon",
+   "level": "A2",
+   "title": [
+    "言いにくい言葉",
+    "A word I cannot say",
+    "Ein Wort, das ich nicht aussprechen kann",
+    "说不好的词"
+   ],
+   "opener": {
+    "examples": [
+     "発音が難しいです",
+     "言いにくい言葉があります",
+     "日本語の発音は難しいです",
+     "うまく言えない言葉があります",
+     "「ん」の音が難しいです",
+     "はつおんがむずかしいです",
+     "発音の練習をしています",
+     "「つ」が言えません"
+    ],
+    "react": [
+     [
+      "発音は、むずかしいですよね。",
+      "Pronunciation is difficult.",
+      "Aussprache ist schwierig.",
+      "发音，确实难呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "発音",
+      "言いにくい",
+      "言えない",
+      "うまく言え",
+      "難しい音",
+      "はつおん",
+      "練習をして"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どの音が、難しいですか？",
+       "Which sound is hard?",
+       "Welcher Laut ist schwierig?",
+       "哪个音难？"
+      ]
+     ],
+     "again": [
+      [
+       "いちばん難しい音は、何ですか？",
+       "Which sound is the hardest?",
+       "Welcher Laut ist am schwierigsten?",
+       "最难的音是哪个？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "tsu",
+       "examples": [
+        "「つ」です",
+        "つです",
+        "「ふ」です",
+        "「ら」です",
+        "「り」です",
+        "ら行です",
+        "「ざ」です",
+        "「つ」",
+        "「ふ」",
+        "「ら」",
+        "「り」",
+        "「ざ」"
+       ],
+       "react": [
+        [
+         "その音は、多くの人が苦労しますよね。",
+         "Many people struggle with that sound.",
+         "Mit diesem Laut tun sich viele schwer.",
+         "那个音，很多人都很费劲。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "長い音です",
+        "長い母音です",
+        "「っ」です",
+        "小さい「っ」です",
+        "伸ばす音です",
+        "のばすおんです",
+        "「ー」です",
+        "長い音",
+        "長い母音",
+        "「っ」",
+        "小さい「っ」",
+        "伸ばす音",
+        "のばすおん",
+        "「ー」"
+       ],
+       "react": [
+        [
+         "長い音と短い音の違いは、日本語の大事なところですね。",
+         "Long and short sounds matter in Japanese.",
+         "Der Unterschied zwischen langen und kurzen Lauten ist im Japanischen wichtig.",
+         "长音短音的区别，是日语的关键。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "pitch",
+       "examples": [
+        "アクセントです",
+        "高低です",
+        "イントネーションです",
+        "抑揚です",
+        "リズムです",
+        "高い低いです",
+        "音の高さです",
+        "アクセント",
+        "イントネーション",
+        "リズム",
+        "高い低い",
+        "音の高さ"
+       ],
+       "react": [
+        [
+         "アクセントは、慣れるまで、時間がかかりますね。",
+         "Accent takes a while to get used to.",
+         "An den Akzent gewöhnt man sich erst nach einer Weile.",
+         "声调要习惯，需要时间。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、外国のことばの音が、ぜんぶ、おもしろいです。",
+       "I find all foreign sounds interesting.",
+       "Ich finde alle Laute fremder Sprachen interessant.",
+       "我觉得外语的音，全都很有趣。"
+      ]
+     ],
+     "taken": [
+      [
+       "知らない音を聞くと、耳が、そわそわします。",
+       "Hearing unfamiliar sounds makes my ears restless.",
+       "Unbekannte Laute lassen meine Ohren unruhig werden.",
+       "听到陌生的音，耳朵会躁动。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "練習は、どうしていますか？",
+       "How do you practise?",
+       "Wie übst du?",
+       "怎么练习？"
+      ]
+     ],
+     "again": [
+      [
+       "発音の練習は、どうしますか？",
+       "How do you practise pronunciation?",
+       "Wie übst du die Aussprache?",
+       "发音怎么练习？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "listen",
+       "examples": [
+        "聞いて、まねします",
+        "録音を聞きます",
+        "動画を見ます",
+        "まねをします",
+        "音声を聞きます",
+        "シャドーイングです",
+        "歌を聞きます",
+        "シャドーイング"
+       ],
+       "react": [
+        [
+         "まねをするのは、いちばんの近道ですね。",
+         "Imitating is the best shortcut.",
+         "Nachahmen ist der beste Weg.",
+         "模仿，是最快的捷径。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "say",
+       "examples": [
+        "声に出します",
+        "何回も言います",
+        "毎日言います",
+        "ひとりで言います",
+        "大きい声で言います",
+        "口を動かします",
+        "声にだします"
+       ],
+       "react": [
+        [
+         "声に出すのは、口の体操になりますね。",
+         "Saying it is exercise for the mouth.",
+         "Laut zu sprechen ist Gymnastik für den Mund.",
+         "出声读，是嘴巴的体操。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "person",
+       "examples": [
+        "友だちと話します",
+        "先生に聞きます",
+        "日本人と話します",
+        "会話をします",
+        "話す練習です",
+        "ともだちとです",
+        "授業で練習します",
+        "話す練習",
+        "ともだちと"
+       ],
+       "react": [
+        [
+         "人と話すと、すぐ直してもらえますね。",
+         "Talking with people gets quick corrections.",
+         "Beim Sprechen mit Menschen wird man gleich korrigiert.",
+         "和人说话，马上就有人纠正。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、朝、お茶をいれながら、ゆっくり、ことばを言います。",
+       "In the morning, brewing tea, I slowly say words.",
+       "Morgens spreche ich beim Teekochen langsam Wörter aus.",
+       "我早上泡茶时，慢慢说词。"
+      ]
+     ],
+     "taken": [
+      [
+       "ゆっくり言うと、音が、はっきりします。",
+       "Saying it slowly makes the sound clear.",
+       "Langsam gesprochen werden die Laute deutlich.",
+       "慢慢说，音就清楚了。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "言えたときは、うれしいですか？",
+       "Are you happy when you manage?",
+       "Freust du dich, wenn es klappt?",
+       "说好了会高兴吗？"
+      ]
+     ],
+     "again": [
+      [
+       "うまく言えたときは、どう思いますか？",
+       "How do you feel when you say it well?",
+       "Was empfindest du, wenn dir etwas gut gelingt?",
+       "说得好时，你怎么想？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "happy",
+       "examples": [
+        "うれしいです",
+        "すごくうれしいです",
+        "元気が出ます",
+        "もっとやりたくなります",
+        "自信がつきます",
+        "たのしいです",
+        "やる気が出ます",
+        "うれしい",
+        "すごくうれしい",
+        "たのしい"
+       ],
+       "react": [
+        [
+         "うれしい気持ちが、次の力になりますね。",
+         "Joy becomes strength for the next step.",
+         "Die Freude wird zur Kraft für den nächsten Schritt.",
+         "开心的心情，会变成下一步的力量。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "flat",
+       "examples": [
+        "ふつうです",
+        "あまり変わりません",
+        "当たり前です",
+        "少しほっとします",
+        "安心します",
+        "ほっとします",
+        "特にありません",
+        "ふつう",
+        "当たり前"
+       ],
+       "react": [
+        [
+         "少しほっとするのも、いい気持ちですね。",
+         "A little relief is a nice feeling too.",
+         "Ein bisschen Erleichterung ist auch ein schönes Gefühl.",
+         "稍微松口气，也是好心情。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "doubt",
+       "examples": [
+        "まだ自信がないです",
+        "もっと慣れたいです",
+        "合っているか分かりません",
+        "もっと練習したいです",
+        "まだまだです",
+        "もっとです",
+        "まだです",
+        "まだ自信がない",
+        "もっと慣れたい",
+        "もっと練習したい",
+        "まだまだ",
+        "もっと"
+       ],
+       "react": [
+        [
+         "もう一度、ゆっくり言ってみましょうか。",
+         "Shall we try saying it once more, slowly?",
+         "Wollen wir es nochmal langsam sagen?",
+         "我们再慢慢说一次，好吗？"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、日本語を、外国の人が話すのを聞くと、うれしくなります。",
+       "It makes me happy to hear foreigners speak Japanese.",
+       "Ich freue mich, wenn Ausländer Japanisch sprechen.",
+       "听到外国人说日语，我就高兴。"
+      ]
+     ],
+     "taken": [
+      [
+       "ひとつひとつの音が、大切に聞こえます。",
+       "Each single sound is heard with care.",
+       "Jeder einzelne Laut klingt sorgfältig.",
+       "每一个音，都听起来很用心。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kotoba-no-machigai",
+   "level": "A2",
+   "title": [
+    "ことばの失敗",
+    "A funny language mistake",
+    "Ein lustiger Sprachfehler",
+    "语言的小失误"
+   ],
+   "opener": {
+    "examples": [
+     "言い間違えました",
+     "おもしろい間違いをしました",
+     "言葉を間違えました",
+     "恥ずかしい間違いをしました",
+     "間違えて笑われました",
+     "いいまちがえました",
+     "言い間違いで笑いました",
+     "変なことを言ってしまいました"
+    ],
+    "react": [
+     [
+      "言い間違いは、思い出になりますよね。",
+      "Slips of the tongue become memories.",
+      "Versprecher werden zu Erinnerungen.",
+      "说错话，之后会成为回忆。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "間違え",
+      "間違い",
+      "言い間違",
+      "まちがえ",
+      "まちがい",
+      "変なことを言"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな間違いでしたか？",
+       "What was the mistake?",
+       "Was war der Fehler?",
+       "是什么样的错误？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなふうに言い間違えましたか？",
+       "How did you say it wrongly?",
+       "Wie hast du dich verhaspelt?",
+       "是怎么说错的？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "sound",
+       "examples": [
+        "発音を間違えました",
+        "似た音の言葉です",
+        "音が似ていました",
+        "違う言葉になりました",
+        "長い音を間違えました",
+        "おとです",
+        "似ている言葉でした",
+        "似た音の言葉"
+       ],
+       "react": [
+        [
+         "似た音の言葉は、間違えやすいですよね。",
+         "Similar-sounding words are easy to mix up.",
+         "Ähnlich klingende Wörter verwechselt man leicht.",
+         "发音相近的词，容易搞混。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "word",
+       "examples": [
+        "違う言葉を使いました",
+        "意味を間違えました",
+        "別の意味でした",
+        "変な意味になりました",
+        "言葉を知りませんでした",
+        "ことばです",
+        "意味が逆でした",
+        "ことば"
+       ],
+       "react": [
+        [
+         "意味が違うと、相手もびっくりしますね。",
+         "A different meaning surprises the listener.",
+         "Eine andere Bedeutung überrascht das Gegenüber.",
+         "意思不同，对方也会吃惊。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "polite",
+       "examples": [
+        "敬語を間違えました",
+        "丁寧な言い方を間違えました",
+        "失礼なことを言いました",
+        "です・ますを間違えました",
+        "友だちのような言い方をしました",
+        "けいごです",
+        "言い方を間違えました",
+        "けいご"
+       ],
+       "react": [
+        [
+         "丁寧な言い方は、むずかしいですよね。",
+         "Polite speech is difficult.",
+         "Höfliche Sprache ist schwierig.",
+         "礼貌的说法，确实难。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さいころ、「お茶」を、「おちゃ」と言わなくて、笑われました。",
+       "As a child I laughed at myself for not saying \"ocha\" properly.",
+       "Als Kind wurde ich ausgelacht, weil ich „Ocha“ nicht richtig sagte.",
+       "我小时候，把“茶”说错了，被人笑了。"
+      ]
+     ],
+     "taken": [
+      [
+       "今でも、家族が、その話をします。",
+       "Even now, my family tells that story.",
+       "Meine Familie erzählt bis heute davon.",
+       "现在家人还会提起这件事。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "相手は、どうしましたか？",
+       "What did the other person do?",
+       "Was hat das Gegenüber getan?",
+       "对方怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "相手は、笑いましたか？",
+       "Did the other person laugh?",
+       "Hat das Gegenüber gelacht?",
+       "对方笑了吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、笑いました",
+        "はい",
+        "みんな笑いました",
+        "笑われました",
+        "大笑いしました",
+        "わらいました",
+        "いっしょに笑いました"
+       ],
+       "react": [
+        [
+         "笑ってもらえると、気持ちが楽になりますね。",
+         "Being laughed with eases the mind.",
+         "Wenn gelacht wird, entspannt man sich.",
+         "有人笑，心里就轻松了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "笑いませんでした",
+        "やさしく直してくれました",
+        "教えてくれました",
+        "ほめてくれました",
+        "わらいません",
+        "静かでした"
+       ],
+       "react": [
+        [
+         "やさしく教えてくれる人は、ありがたいですね。",
+         "Someone who teaches gently is a blessing.",
+         "Jemand, der sanft korrigiert, ist ein Segen.",
+         "温柔地教你的人，很难得。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私の友だちは、間違えても、いつも、やさしく教えてくれます。",
+       "A friend of mine always teaches gently even when I slip.",
+       "Eine Freundin von mir korrigiert mich immer freundlich.",
+       "我的朋友，我说错了也总是温柔地教我。"
+      ]
+     ],
+     "taken": [
+      [
+       "だから、間違いも、こわくないと思います。",
+       "So I think mistakes are not scary.",
+       "Darum finde ich Fehler nicht schlimm.",
+       "所以我觉得，说错也不可怕。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "間違えたあと、何をしましたか？",
+       "What did you do after the slip?",
+       "Was hast du nach dem Versprecher getan?",
+       "说错之后，做了什么？"
+      ]
+     ],
+     "again": [
+      [
+       "言い間違えたとき、すぐにどうしますか？",
+       "What do you do right when you misspeak?",
+       "Was tust du sofort, wenn du dich versprichst?",
+       "说错话时，马上怎么做？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "again",
+       "examples": [
+        "もう一度言います",
+        "言い直します",
+        "すぐ直します",
+        "正しく言います",
+        "練習します",
+        "もういちどです",
+        "もう一回言います",
+        "もういちど"
+       ],
+       "react": [
+        [
+         "言い直せるのは、いい習慣ですね。",
+         "Saying it again is a good habit.",
+         "Sich zu korrigieren ist eine gute Gewohnheit.",
+         "能重说一遍，是个好习惯。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "note",
+       "examples": [
+        "メモします",
+        "書いておきます",
+        "調べます",
+        "辞書で調べます",
+        "ノートに書きます",
+        "めもします",
+        "覚えておきます"
+       ],
+       "react": [
+        [
+         "書いておくと、次は間違えませんね。",
+         "Noting it, you will not repeat it.",
+         "Wenn man es notiert, macht man ihn nicht wieder.",
+         "记下来，下次就不会错了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "laugh",
+       "examples": [
+        "笑います",
+        "気にしません",
+        "笑ってごまかします",
+        "次に進みます",
+        "そのままにします",
+        "わらいます",
+        "忘れます"
+       ],
+       "react": [
+        [
+         "気にしないのも、大事な強さですね。",
+         "Not minding is an important strength.",
+         "Nicht darauf zu achten ist auch eine wichtige Stärke.",
+         "不在意，也是一种重要的强大。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、間違いを書いて、ノートの端に、貼っておきます。",
+       "I write mistakes down and stick them on the edge of my notebook.",
+       "Ich schreibe Fehler auf und klebe sie an den Rand meines Notizbuchs.",
+       "我把错误写下来，贴在笔记本的边上。"
+      ]
+     ],
+     "taken": [
+      [
+       "ときどき見ると、ふっと笑えます。",
+       "Looking sometimes, I can smile.",
+       "Wenn ich sie ab und zu ansehe, muss ich schmunzeln.",
+       "偶尔看看，会忍不住笑。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  }
+ ]
+}
