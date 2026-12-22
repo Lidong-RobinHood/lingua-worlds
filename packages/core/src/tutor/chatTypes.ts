@@ -129,7 +129,11 @@ export interface PartnerTurn {
   /** the partner did not understand the learner (honest line) */
   unclear?: boolean;
   source: 'prepared' | 'model';
+  /** a model chat only: why the built-in small talk answered this turn instead of the model */
+  fallback?: ModelFallback;
 }
+
+export type ModelFallback = 'slow' | 'offline' | 'checks' | 'error' | 'limit';
 
 export type ChatReply = { kind: 'said'; turn: PartnerTurn } | { kind: 'empty' } | { kind: 'failed'; reason: string };
 

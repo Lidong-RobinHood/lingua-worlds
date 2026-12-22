@@ -73,6 +73,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   get turn(): PartnerTurn {
     return this.last;
   }
+  /** What the chat has learnt about the learner so far (for a model prompt). */
+  memory(): { name?: string; place?: string } {
+    return { ...(this.name ? { name: this.name } : {}), ...(this.place ? { place: this.place } : {}) };
+  }
   get helpRung(): number {
     return this.rung;
   }
@@ -254,6 +258,36 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   hear(text: string): ChatReply {
     if (this.finished || !text.trim()) return { kind: 'empty' };
     return this.apply(text, this.read(text));
+  }
+
+  /**
+   * A model wrote this turn (ADR-0098): keep what the learner said in the chat's memory (name, place, likes, current topic) and the
+   * transcript, without using up any prepared line, so the built-in small talk can take over at any turn with the same memory.
+   */
+  observe(text: string, modelLines: readonly string[]): PartnerTurn {
+    const r = this.read(text);
+    const helped = this.rung >= 3;
+    this.learnerTurns += 1;
+    if (helped) this.helped += 1;
+    else this.said += 1;
+    this.transcript.push({ speaker: 'learner', line: { text: text.trim().slice(0, CHAT.maxLineChars), gloss: {} }, ...(helped ? { helped: true } : {}) });
+    this.rung = 0;
+    this.lastTry = undefined;
+    if (r.name) this.name = r.name;
+    if (r.place) this.place = r.place;
+    const topic = r.topics[0]?.id;
+    if (topic) {
+      this.current = topic;
+      this.opened.add(topic);
+      if (r.mood === 'dislike') this.disliked.add(topic);
+      if (r.mood === 'like' && !this.liked.has(topic)) this.liked.set(topic, false);
+    }
+    const lines = modelLines.map((l) => ({ text: l, gloss: {} }));
+    const turn: PartnerTurn = { lines, ...(this.current ? { topic: this.current } : {}), ended: r.bye, source: 'model' };
+    this.last = turn;
+    if (r.bye) this.finished = true;
+    this.transcript.push(...lines.map((l) => ({ speaker: 'partner' as const, line: l, source: 'model' as const })));
+    return turn;
   }
 
   private apply(text: string, reading: ChatReading): ChatReply {

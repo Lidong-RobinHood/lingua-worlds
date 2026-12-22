@@ -10,5 +10,6 @@ export * from './HelpSteps';
 export * from './PartnerRunner';
 export * from './chatTypes';
 export * from './ChatEngine';
+export * from './ChatModel';
 export * from './chatChecks';
 export * from './chatLines';
