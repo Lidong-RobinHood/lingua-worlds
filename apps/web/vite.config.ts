@@ -9,6 +9,10 @@ import { speechModelPlugin } from './build/speechModel';
 // Base path from env (ARCHITECTURE §9 rule 2; ADR-0035): CI sets VITE_BASE=/lingua-worlds/.
 const base = process.env.VITE_BASE ?? './';
 
+// ADR-0103: chunk names that are cached on first use, not precached (see the comment in `workbox` below)
+const AI_CHUNKS = 'aiCompose|aiRuntime|speechFacade|speechAdapters|AiSettings|LocalModels|models|models\\.de|models\\.zh|localllm|worker';
+const AI_CHUNKS_GLOB = `**/assets/{${AI_CHUNKS.replace(/\\/g, '').replace(/\|/g, ',')}}-*.{js,css}`;
+
 export default defineConfig({
   base,
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
@@ -50,13 +54,14 @@ export default defineConfig({
         // never precached (the app does not rely on the service worker for it).
         // ADR-0093/0098: the built-in partner's chunks (screens, engine, strings) and a pack's dialogues and chat data stay out of the install precache
         // (budget); the Talk list fetches them when it opens, so they are cached for offline use from then on.
-        globIgnores: ['**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/chat-*.js', '**/assets/llmWorker-*.js', '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}'],
+        globIgnores: ['**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/chat-*.js', '**/assets/llmWorker-*.js', '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}', AI_CHUNKS_GLOB],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Seed clips (~40 MB) are not precached; each is cached on first play so it works offline afterwards.
         runtimeCaching: [
           { urlPattern: /\/assets\/contexts-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
           { urlPattern: /\/assets\/(?:dialogues|chat)-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
           { urlPattern: /\/assets\/(?:Partner|PartnerList|Chat|HowDoISay|useTPartner|tutor|tutor\.de|tutor\.zh|partner)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
+          { urlPattern: new RegExp(`/assets/(?:${AI_CHUNKS})-[^/]+\\.(?:js|css)$`), handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-ai', expiration: { maxEntries: 30 } } },
           { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-clips', expiration: { maxEntries: 3000 } } },
         ],
       },
@@ -65,5 +70,11 @@ export default defineConfig({
   // manifest: lets tools/scripts/check-bundle.mjs tell initial, route and pack chunks apart (UI_SPEC §10)
   // ADR-0055: the on-device recogniser runs in a module worker (its own chunk, loaded on first use)
   worker: { format: 'es' },
-  build: { target: 'es2020', sourcemap: false, manifest: true },
+  build: {
+    target: 'es2020',
+    sourcemap: false,
+    manifest: true,
+    // the speech adapters get their own name so that their chunk is told apart from the speaking strings (`speech-*`)
+    rollupOptions: { output: { chunkFileNames: (c) => (c.name === 'speech' && /providers\/src\/speech/.test(c.facadeModuleId ?? '') ? 'assets/speechAdapters-[hash].js' : 'assets/[name]-[hash].js') } },
+  },
 });

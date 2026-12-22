@@ -1,12 +1,26 @@
-import { readerZh } from './reader.zh';
 import { worldsZh } from './worlds.zh';
 import { shellZh } from './shell.zh';
-import { aiZh } from './ai.zh';
 import type { MessageKey } from './en';
 
 export const zh: Record<MessageKey, string> = {
-  ...aiZh,
+  'ai.settings.title': 'AI 与语音服务',
+  'ai.settings.short': '可选的写作反馈、对话和语音输入助手。浏览器支持时设备端 AI 默认开启；云端 AI 只在使用你自己的密钥时可用。',
+  'ai.settings.open': '设置 AI 与语音',
+  'onb.ai.title': 'AI 助手',
+  'onb.ai.body': '可选。AI 可以为你的写作提供反馈并和你对话。其他功能不用它也能使用。',
   'app.name': 'Lingua Worlds',
+  'home.writeTalk': '写作与对话',
+  'practice.none': '这种语言还没有任务。',
+  'home.readListen': '阅读与听力',
+  'home.capture': '生词收集箱',
+  'listen.title': '听力',
+  'listen.play': '播放',
+  'listen.speed': '语速',
+  'listen.after': '第一次听完后会显示原文。',
+  'listen.cannotPlay': '这里无法播放音频。你可以改为阅读原文。',
+  'listen.noClip': '这篇文章还没有音频。',
+  'listen.showText': '显示原文',
+  'listen.showTranslation': '显示译文',
   'common.continue': '继续',
   'common.onlyIn': '仅有{lang}：',
   'common.back': '返回',
@@ -441,7 +455,6 @@ export const zh: Record<MessageKey, string> = {
   "errorCat.ACC": "重音符号和标记",
   "errorCat.INT": "与其他语言混淆",
   // M3 reader, capture inbox, listening, dictation, shadowing
-  ...readerZh,
   "plateau.title": "该迎接新挑战了吗？",
   "plateau.body": "你一直在稳定地练习{lang}。这周想试试不一样的吗？",
   "plateau.notNow": "暂时不用",

@@ -5,7 +5,7 @@
 // (PitchyScorer, packs with prosody 'full') is not built yet.
 import { useEffect } from 'react';
 import { Screen, Skeleton } from '../../ui/components/Screen';
-import { useI18n } from '../../state/i18n';
+import { useTReader } from '../reader/useTReader';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { textHref, useReaderLang, useReaderTexts } from '../reader/shared';
@@ -16,7 +16,7 @@ const SLOW = 0.75;
 
 export function Shadowing({ textId, query }: { textId: string; query: Record<string, string> }) {
   const s = useServices();
-  const { t } = useI18n();
+  const t = useTReader();
   const nav = useNav();
   const lang = useReaderLang(query.lang);
   const { entry, texts } = useReaderTexts(lang);

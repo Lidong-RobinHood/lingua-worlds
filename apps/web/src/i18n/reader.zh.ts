@@ -2,8 +2,6 @@
 import type { ReaderKey } from './reader';
 
 export const readerZh: Record<ReaderKey, string> = {
-  'home.readListen': '阅读与听力',
-  'home.capture': '生词收集箱',
   'reader.title': '阅读与听力',
   'reader.intro': '用你所学语言写的文章。点一个词即可查询，想记住的词可以放进收集箱。',
   'reader.passages': '短文',
@@ -108,14 +106,6 @@ export const readerZh: Record<ReaderKey, string> = {
   'capture.mine': '我收起的词',
   'capture.learning': '学习中 · {n}/{m} 个例句',
   'capture.ready': '{n} 个例句',
-  'listen.title': '听力',
-  'listen.play': '播放',
-  'listen.speed': '语速',
-  'listen.after': '第一次听完后会显示原文。',
-  'listen.cannotPlay': '这里无法播放音频。你可以改为阅读原文。',
-  'listen.noClip': '这篇文章还没有音频。',
-  'listen.showText': '显示原文',
-  'listen.showTranslation': '显示译文',
   'dict.title': '听写',
   'dict.intro': '听，然后把听到的内容打出来。想听几遍都可以。',
   'dict.label': '你听到的内容',

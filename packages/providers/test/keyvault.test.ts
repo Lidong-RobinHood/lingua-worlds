@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { BackupService, SchedulerService, VAULT_KDF } from '@lw/core';
 import type { Clock } from '@lw/core';
-import { DexieRepos, PassphraseRequiredError, VaultLockedError, WebCryptoKeyVault } from '../src';
+import { DexieRepos } from '../src';
+import { PassphraseRequiredError, VaultLockedError, WebCryptoKeyVault } from '../src/cloud';
 import { freshIdb } from './helpers';
 
 const KEY = 'sk-PLAINTEXT-provider-key-42';

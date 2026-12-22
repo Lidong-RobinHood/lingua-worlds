@@ -2,9 +2,6 @@
 import type { AiKey } from './ai';
 
 export const aiZh: Record<AiKey, string> = {
-  'ai.settings.title': 'AI 与语音服务',
-  'ai.settings.short': '可选的写作反馈、对话和语音输入助手。浏览器支持时设备端 AI 默认开启；云端 AI 只在使用你自己的密钥时可用。',
-  'ai.settings.open': '设置 AI 与语音',
   'ai.settings.intro': '应用的所有功能不用 AI 也能使用。设备端 AI 在本设备上运行，不发送任何内容。对于云端服务，只有在你添加密钥、确认发送内容并按下按钮之后才会发送数据。',
   'ai.vault.title': '密钥口令',
   'ai.vault.limits': '密钥加密保存在本设备上，从不导出。加密能在文件中和随意查看时保护密钥，但不能防范在本网站运行的恶意代码。',
@@ -93,8 +90,6 @@ export const aiZh: Record<AiKey, string> = {
   'stt.check.rejectWrong': '改动句子被识别：{pct}（共 {n} 句）',
   'stt.check.passedBody': '这种语言中由语音识别评分的回答现在可以计入掌握。',
   'stt.check.notYetBody': '由语音识别评分的回答仍只算作练习。你可以随时重新检查。',
-  'home.writeTalk': '写作与对话',
-  'practice.none': '这种语言还没有任务。',
   'write.title': '写作教练',
   'write.open': '写作任务',
   'write.intro': '为真实情境写一段短文。如果设置了 AI 服务，反馈由它提供；否则与范文比较。',
@@ -202,6 +197,4 @@ export const aiZh: Record<AiKey, string> = {
   'ai.free.saved': '密钥已保存。云端 AI 已开启。',
   'ai.free.test': '测试（一次很小的请求）',
   'ai.free.skip': '暂不',
-  'onb.ai.title': 'AI 助手',
-  'onb.ai.body': '可选。AI 可以为你的写作提供反馈并和你对话。其他功能不用它也能使用。',
 };
