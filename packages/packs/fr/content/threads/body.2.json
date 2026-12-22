@@ -1,0 +1,895 @@
+{
+ "version": 1,
+ "topic": "body",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "etirements",
+   "level": "A2",
+   "title": [
+    "S’étirer",
+    "Stretching",
+    "Dehnen",
+    "伸展身体"
+   ],
+   "opener": {
+    "examples": [
+     "je fais des étirements",
+     "j'étire mes jambes",
+     "je fais de la gym douce",
+     "je m'étire devant la télé",
+     "je fais du yoga",
+     "je m'étire tous les jours",
+     "je fais du yoga à la maison",
+     "j'aime m'étirer",
+     "je fais un peu de gym chez moi"
+    ],
+    "react": [
+     [
+      "Bravo ! Moi, je m’étire comme un chat, sans aucune méthode.",
+      "Well done! I stretch like a cat, with no method at all.",
+      "Bravo! Ich strecke mich wie eine Katze, ganz ohne Methode.",
+      "真棒！我伸懒腰像猫一样，毫无章法。"
+     ]
+    ],
+    "keys": [
+     [
+      "étire",
+      "étirer",
+      "étirements",
+      "yoga",
+      "gym",
+      "souplesse",
+      "bouger"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu fais ça à quel moment ?",
+       "When do you do it?",
+       "Wann machst du das?",
+       "你在什么时候做？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est plutôt le matin, ou le soir ?",
+       "Is it rather morning or evening?",
+       "Eher morgens oder abends?",
+       "是早上做，还是晚上？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "le matin",
+        "au réveil",
+        "dès le matin",
+        "en me levant",
+        "tôt le matin",
+        "avant le petit déjeuner",
+        "chaque matin",
+        "le matin, avant le travail"
+       ],
+       "react": [
+        [
+         "Ah, le premier étirement, avec tous les os qui craquent !",
+         "Ah, the first stretch, with every bone cracking!",
+         "Ah, das erste Strecken, bei dem alle Knochen knacken!",
+         "啊，头一下伸展，骨头全在响！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "evening",
+       "examples": [
+        "le soir",
+        "avant de dormir",
+        "avant de me coucher",
+        "après le travail",
+        "le soir, avant de dormir",
+        "après le dîner",
+        "tard le soir",
+        "en rentrant"
+       ],
+       "react": [
+        [
+         "Oui, après ça, on dort comme un bébé !",
+         "Yes, after that you sleep like a baby!",
+         "Ja, danach schläft man wie ein Baby!",
+         "对，做完睡得像婴儿一样！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "au bureau",
+        "pendant la pause",
+        "au travail",
+        "pendant le travail",
+        "quand je suis assis",
+        "entre deux réunions",
+        "à midi",
+        "pendant ma pause"
+       ],
+       "react": [
+        [
+         "Haha, et les collègues, ils te regardent bizarrement !",
+         "Haha, and the colleagues give you funny looks!",
+         "Haha, und die Kollegen gucken komisch!",
+         "哈哈，同事们肯定用奇怪的眼神看你！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, juste avant de dormir, sur le tapis du salon, et j’y reste un moment !",
+       "Just before sleeping, on the living-room rug, and I stay there a while!",
+       "Direkt vor dem Schlafen, auf dem Teppich im Wohnzimmer, und ich bleibe da eine Weile!",
+       "我睡前在客厅地毯上做，然后就赖在那儿不起来！"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez moi, le tapis du salon est un peu mon terrain de jeu.",
+       "At mine, the living-room rug is a bit of my playground.",
+       "Bei mir ist der Wohnzimmerteppich ein bisschen mein Spielplatz.",
+       "我家客厅的地毯，算是我的小操场。"
+      ],
+      [
+       "Une fois, j’ai essayé le yoga, et je me suis endormie avant la fin.",
+       "Once I tried yoga and fell asleep before the end.",
+       "Einmal habe ich Yoga probiert und bin vor dem Ende eingeschlafen.",
+       "有一回我试了瑜伽，结果没做完就睡着了。"
+      ],
+      [
+       "Léa m’envoie parfois une vidéo d’étirements, et je la regarde allongée !",
+       "Léa sometimes sends me a stretching video and I watch it lying down!",
+       "Léa schickt mir manchmal ein Dehnvideo, und ich schaue es im Liegen an!",
+       "蕾雅有时发我伸展视频，我躺着看！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ça dure combien de temps ?",
+       "And how long does it last?",
+       "Und wie lange dauert es?",
+       "做多长时间？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu t’étires pendant combien de minutes ?",
+       "How many minutes do you stretch for?",
+       "Wie viele Minuten dehnst du dich?",
+       "你伸展多少分钟？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "cinq minutes",
+        "dix minutes",
+        "peu",
+        "pas longtemps",
+        "quelques minutes",
+        "un petit moment",
+        "trois minutes",
+        "un quart d'heure"
+       ],
+       "react": [
+        [
+         "C’est déjà très bien !",
+         "That is already very good!",
+         "Das ist doch schon super!",
+         "已经很好了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "une demi-heure",
+        "une heure",
+        "longtemps",
+        "trente minutes",
+        "quarante minutes",
+        "une heure entière",
+        "au moins vingt minutes",
+        "presque une heure"
+       ],
+       "react": [
+        [
+         "Waouh, quelle discipline !",
+         "Wow, what discipline!",
+         "Wow, was für eine Disziplin!",
+         "哇，真自律！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Cinq minutes, mais je prends mon temps pour la dernière.",
+       "Five minutes, but I take my time over the last one.",
+       "Fünf Minuten, aber bei der letzten lasse ich mir Zeit.",
+       "五分钟，不过最后一分钟我磨蹭得久。"
+      ]
+     ],
+     "taken": [
+      [
+       "Après, je reste allongée sur le tapis, et je n’en bouge plus !",
+       "Afterwards I stay lying on the rug and do not move again!",
+       "Danach bleibe ich auf dem Teppich liegen und rühre mich nicht mehr!",
+       "做完我就躺在地毯上，再也不动了！"
+      ],
+      [
+       "Je lève les bras, je bâille, et c’est fini.",
+       "I raise my arms, yawn, and that is it.",
+       "Ich hebe die Arme, gähne, und das war’s.",
+       "我举举胳膊，打个哈欠，就完事了。"
+      ],
+      [
+       "Tu me motives, j’essaie ce soir, promis !",
+       "You motivate me, I will try tonight, promise!",
+       "Du motivierst mich, ich probier’s heute Abend, versprochen!",
+       "你激励了我，今晚就试，说定了！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "apres-la-balade",
+   "level": "A2",
+   "title": [
+    "Marcher après le travail",
+    "A walk after work",
+    "Spazieren nach der Arbeit",
+    "下班后散步"
+   ],
+   "opener": {
+    "examples": [
+     "après le travail, je me promène",
+     "je marche après une longue journée",
+     "je fais un tour dehors le soir",
+     "j'aime me promener après le dîner",
+     "je sors marcher quand je rentre",
+     "une petite marche me détend",
+     "je marche pour me calmer",
+     "après le boulot, je prends l'air"
+    ],
+    "react": [
+     [
+      "Ah, j’adore ça ! On rentre, et la journée est déjà loin.",
+      "Ah, I love that! You come home and the day is already far away.",
+      "Ah, das liebe ich! Man kommt heim, und der Tag ist schon weit weg.",
+      "啊，我也喜欢！回到家，一天的事都远了。"
+     ]
+    ],
+    "keys": [
+     [
+      "marche",
+      "marcher",
+      "promène",
+      "balade",
+      "tour",
+      "prendre l'air",
+      "dehors"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu vas où, en général ?",
+       "Where do you usually go?",
+       "Wohin gehst du normalerweise?",
+       "你一般去哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu marches de quel côté, chez toi ?",
+       "Which way do you walk, near you?",
+       "In welcher Richtung gehst du bei dir?",
+       "在你家附近，你往哪边走？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "park",
+       "examples": [
+        "au parc",
+        "dans le parc",
+        "au jardin",
+        "autour du lac",
+        "au bord de la rivière",
+        "dans la forêt",
+        "au bord de l'eau",
+        "près de la rivière"
+       ],
+       "react": [
+        [
+         "Je t’envie ! Il y a sûrement plein d’oiseaux, à cette heure-là.",
+         "I envy you! There must be lots of birds at that hour.",
+         "Ich beneide dich! Um die Zeit gibt es da bestimmt viele Vögel.",
+         "真羡慕你！那个时候一定有好多鸟。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "neighbourhood",
+       "examples": [
+        "dans mon quartier",
+        "autour de chez moi",
+        "dans ma rue",
+        "près de chez moi",
+        "dans les rues",
+        "autour de mon immeuble",
+        "dans le quartier",
+        "en ville"
+       ],
+       "react": [
+        [
+         "Moi aussi, et je regarde les fenêtres allumées, je suis curieuse.",
+         "Me too, and I look at the lit windows, I am curious.",
+         "Ich auch, und ich schaue in die hellen Fenster, ich bin neugierig.",
+         "我也是，还爱看亮着灯的窗户，我很好奇。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shops",
+       "examples": [
+        "dans les magasins",
+        "au centre-ville",
+        "devant les vitrines",
+        "au marché",
+        "sur les grandes rues",
+        "au centre",
+        "vers les boutiques"
+       ],
+       "react": [
+        [
+         "Alors, tu passes peut-être devant mes vitrines !",
+         "Then maybe you walk past my shop windows!",
+         "Dann kommst du vielleicht an meinen Schaufenstern vorbei!",
+         "那你说不定会路过我布置的橱窗！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, au bord de la Saône, et je finis avec un thé quelque part.",
+       "By the Saône, and I finish with a tea somewhere.",
+       "An der Saône, und ich ende irgendwo mit einem Tee.",
+       "我去索恩河边，最后在哪儿喝杯茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le soir, vue de chez moi, la ville est pleine de petites lumières !",
+       "In the evening, from my place, the city is full of little lights!",
+       "Abends ist die Stadt von mir aus voller kleiner Lichter!",
+       "晚上从我家看出去，满城都是小灯光！"
+      ],
+      [
+       "Chez moi, tout monte, alors je rentre toujours essoufflée !",
+       "At my place everything goes uphill, so I always come home out of breath!",
+       "Bei mir geht alles bergauf, ich komme immer außer Atem heim!",
+       "我家那边全是上坡，每次回来都气喘吁吁！"
+      ],
+      [
+       "Je mettrais mes baskets tout de suite, si tu habitais à côté.",
+       "I would put my trainers on right now if you lived next door.",
+       "Ich würde sofort die Turnschuhe anziehen, wenn du nebenan wohnen würdest.",
+       "要是你住隔壁，我马上就换运动鞋。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu penses à quoi, quand tu marches ?",
+       "What do you think about when you walk?",
+       "Woran denkst du beim Gehen?",
+       "走路的时候你想什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as la tête pleine, ou plutôt vide ?",
+       "Is your head full or rather empty?",
+       "Hast du den Kopf voll oder eher leer?",
+       "你脑子里是满的，还是空的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "nothing",
+       "examples": [
+        "à rien",
+        "je ne pense à rien",
+        "je vide ma tête",
+        "je pense à rien du tout",
+        "rien",
+        "je me repose",
+        "je respire",
+        "je laisse passer les pensées"
+       ],
+       "react": [
+        [
+         "Quelle chance ! Moi, ma tête continue à parler toute seule.",
+         "Lucky you! My head keeps on talking by itself.",
+         "Hast du ein Glück! Mein Kopf redet einfach weiter.",
+         "真好！我的脑子还在自言自语。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "plans",
+       "examples": [
+        "à demain",
+        "à ce que je vais manger",
+        "à mes projets",
+        "à ma journée",
+        "au travail",
+        "à ce que je dois faire",
+        "à ma famille",
+        "à ma liste de courses"
+       ],
+       "react": [
+        [
+         "Moi aussi, et je trouve mes meilleures idées en marchant !",
+         "Me too, and I get my best ideas while walking!",
+         "Ich auch, und beim Gehen kommen mir die besten Ideen!",
+         "我也是，走路时点子最多！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "j'écoute de la musique",
+        "je téléphone",
+        "j'écoute un podcast",
+        "je regarde les gens",
+        "je regarde les vitrines",
+        "je regarde le ciel",
+        "je prends des photos",
+        "je parle avec un ami"
+       ],
+       "react": [
+        [
+         "Ça passe plus vite, comme ça, et on rentre sans s’en apercevoir.",
+         "It goes faster that way, and you are home before you notice.",
+         "So vergeht es schneller, und schon ist man wieder zu Hause.",
+         "这样过得快，不知不觉就到家了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, un peu à tout, et à ce que je vais manger !",
+       "Me, a bit of everything and what I will eat!",
+       "Ich an alles Mögliche und daran, was ich essen werde!",
+       "我什么都想一点，还想着吃什么！"
+      ]
+     ],
+     "taken": [
+      [
+       "Inès marche très vite, et moi, je la suis en soufflant.",
+       "Inès walks very fast, and I follow her, puffing.",
+       "Inès geht sehr schnell, und ich schnaufe hinterher.",
+       "伊内丝走得特别快，我喘着气跟在后面。"
+      ],
+      [
+       "Parfois, je vais juste jusqu’au pont, et ça me suffit.",
+       "Sometimes I only go as far as the bridge, and that is enough.",
+       "Manchmal gehe ich nur bis zur Brücke, und das reicht mir.",
+       "有时我只走到桥那儿，就够了。"
+      ],
+      [
+       "Et le lendemain, on a envie d’y retourner !",
+       "And the next day you want to go again!",
+       "Und am nächsten Tag möchte man wieder los!",
+       "第二天又想去了！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-coiffure",
+   "level": "A2",
+   "title": [
+    "Chez le coiffeur",
+    "At the hairdresser",
+    "Beim Friseur",
+    "去理发店"
+   ],
+   "opener": {
+    "examples": [
+     "je vais chez le coiffeur",
+     "je me suis coupé les cheveux",
+     "j'ai les cheveux courts",
+     "j'ai les cheveux longs",
+     "j'aime mes cheveux courts",
+     "j'ai changé de coiffure",
+     "je dois aller chez le coiffeur",
+     "j'aime bien aller chez la coiffeuse"
+    ],
+    "react": [
+     [
+      "Oh, les cheveux, tout un sujet ! Les miens font ce qu’ils veulent.",
+      "Oh, hair, what a topic! Mine does what it wants.",
+      "Oh, Haare, ein Thema für sich! Meine machen, was sie wollen.",
+      "哦，头发可是个大话题！我的根本不听话。"
+     ]
+    ],
+    "keys": [
+     [
+      "cheveux",
+      "coiffeur",
+      "coiffeuse",
+      "coiffure",
+      "coupe",
+      "couper",
+      "longs",
+      "courts"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu vas souvent chez le coiffeur ?",
+       "Do you go to the hairdresser’s often?",
+       "Gehst du oft zum Friseur?",
+       "你常去理发店吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça fait combien de temps, d’habitude, entre deux coupes ?",
+       "How long is it usually between two cuts?",
+       "Wie lange liegt normalerweise zwischen zwei Haarschnitten?",
+       "通常两次剪发间隔多久？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "examples": [
+        "souvent",
+        "tous les mois",
+        "chaque mois",
+        "tous les deux mois",
+        "toutes les six semaines",
+        "très souvent",
+        "régulièrement",
+        "une fois par mois"
+       ],
+       "react": [
+        [
+         "Tu es toujours impeccable, alors !",
+         "Then you always look immaculate!",
+         "Dann siehst du immer top aus!",
+         "那你总是一丝不乱！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "rarement",
+        "une fois par an",
+        "deux fois par an",
+        "pas souvent",
+        "quand je pense",
+        "de temps en temps",
+        "tous les six mois",
+        "quand c'est trop long"
+       ],
+       "react": [
+        [
+         "Comme moi, j’attends de ne plus rien voir.",
+         "Like me, I wait until I cannot see anything any more.",
+         "Wie ich, ich warte, bis ich nichts mehr sehe.",
+         "跟我一样，等头发挡住眼睛才去。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "self",
+       "examples": [
+        "je me coupe les cheveux moi-même",
+        "je coupe moi-même",
+        "je les coupe à la maison",
+        "ma mère me coupe les cheveux",
+        "un ami me les coupe",
+        "ma femme me les coupe",
+        "je ne vais pas chez le coiffeur",
+        "jamais"
+       ],
+       "react": [
+        [
+         "Quel courage, avec des ciseaux !",
+         "How brave, with scissors!",
+         "Wie mutig, mit der Schere!",
+         "真有勇气，敢动剪刀！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, tous les trois mois, et je dis toujours : « juste les pointes ».",
+       "Every three months, and I always say: \"just the ends\".",
+       "Ich alle drei Monate, und ich sage immer: „nur die Spitzen“.",
+       "我三个月去一次，每次都说：“只修发尾”。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ma coiffeuse connaît tout le quartier, je ressors avec toutes les nouvelles.",
+       "My hairdresser knows the whole neighbourhood, I leave with all the news.",
+       "Meine Friseurin kennt das ganze Viertel, ich gehe mit allen Neuigkeiten raus.",
+       "我的理发师认识整个街区，我出来时什么新闻都知道了。"
+      ],
+      [
+       "J’adore quand on me lave les cheveux, je pourrais m’endormir.",
+       "I love having my hair washed, I could fall asleep.",
+       "Ich liebe es, wenn man mir die Haare wäscht, ich könnte einschlafen.",
+       "我最喜欢别人给我洗头，都能睡着。"
+      ],
+      [
+       "Un jour, Hugo s’est coupé la frange tout seul, Léa a crié.",
+       "One day Hugo cut his own fringe, Léa screamed.",
+       "Einmal hat Hugo sich selbst den Pony geschnitten, Léa hat geschrien.",
+       "有一天雨果自己剪了刘海，蕾雅大叫一声。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu aimes changer de coiffure ?",
+       "Do you like changing your hairstyle?",
+       "Wechselst du gern die Frisur?",
+       "你喜欢换发型吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu changes parfois de tête ?",
+       "Do you sometimes change your look?",
+       "Änderst du manchmal dein Aussehen?",
+       "你偶尔会换个造型吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, j'aime changer",
+        "oui, souvent",
+        "oui, tous les ans",
+        "oui, j'adore",
+        "oui, pour l'été",
+        "oui, je teste",
+        "oui, de temps en temps"
+       ],
+       "react": [
+        [
+         "Tu as du cran, toi !",
+         "You have guts!",
+         "Du traust dich was!",
+         "你真敢！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "jamais",
+        "non, je garde le même style",
+        "non, j'aime pas changer",
+        "pas vraiment",
+        "non, je reste comme ça",
+        "non, c'est pareil depuis toujours",
+        "non, pas du tout"
+       ],
+       "react": [
+        [
+         "Je te comprends, quand ça nous va, on n’y touche plus.",
+         "I understand, when it suits you, you leave it alone.",
+         "Versteh ich, wenn es einem steht, lässt man es so.",
+         "我理解，适合自己就别动了。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "un peu",
+        "parfois",
+        "rarement",
+        "pas souvent",
+        "si j'ai envie",
+        "pour une occasion",
+        "seulement pour un changement important"
+       ],
+       "react": [
+        [
+         "Oui, il faut une bonne raison, ou une bonne coiffeuse.",
+         "Yes, you need a good reason, or a good hairdresser.",
+         "Ja, man braucht einen guten Grund oder eine gute Friseurin.",
+         "对，得有个好理由，或者一个好理发师。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, jamais ! Sauf une fois, une frange trop courte, une catastrophe.",
+       "Never! Except once, a fringe too short, a disaster.",
+       "Nie! Außer einmal, ein zu kurzer Pony, eine Katastrophe.",
+       "我从不！只有一次剪了太短的刘海，惨不忍睹。"
+      ]
+     ],
+     "taken": [
+      [
+       "Heureusement, les cheveux, ça repousse toujours !",
+       "Luckily hair always grows back!",
+       "Zum Glück wachsen Haare immer nach!",
+       "幸好头发总会再长！"
+      ],
+      [
+       "Inès change de couleur tous les trois mois, j’adore la surprise du lundi !",
+       "Inès changes colour every three months, I love the Monday surprise!",
+       "Inès wechselt alle drei Monate die Farbe, ich liebe die Montagsüberraschung!",
+       "伊内丝三个月换一次发色，我最爱周一的惊喜！"
+      ],
+      [
+       "Je sors bien coiffée, et le vent s’occupe du reste.",
+       "I go out with neat hair, and the wind does the rest.",
+       "Ich gehe gut frisiert raus, und den Rest macht der Wind.",
+       "我出门时头发好好的，剩下的就交给风了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

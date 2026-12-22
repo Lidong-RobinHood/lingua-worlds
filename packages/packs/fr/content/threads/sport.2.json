@@ -1,0 +1,882 @@
+{
+ "version": 1,
+ "topic": "sport",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "la-piscine",
+   "level": "A2",
+   "title": [
+    "La piscine",
+    "The swimming pool",
+    "Das Schwimmbad",
+    "游泳池"
+   ],
+   "opener": {
+    "examples": [
+     "je vais à la piscine",
+     "j'aime nager",
+     "je nage une fois par semaine",
+     "je nage tous les week-ends",
+     "la natation est mon sport",
+     "je fais des longueurs",
+     "je nage dans un lac l'été",
+     "j'aime nager à la piscine",
+     "j'adore l'eau"
+    ],
+    "react": [
+     [
+      "Tu m’impressionnes ! Moi, je mets surtout les pieds dans l’eau.",
+      "I am impressed! I mostly just put my feet in.",
+      "Du beeindruckst mich! Ich halte meistens nur die Füße rein.",
+      "真佩服你！我多半只把脚放进水里。"
+     ]
+    ],
+    "keys": [
+     [
+      "piscine",
+      "nager",
+      "nage",
+      "natation",
+      "longueurs",
+      "eau",
+      "lac",
+      "plonger"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu restes longtemps dans l’eau ?",
+       "Do you stay long in the water?",
+       "Bleibst du lange im Wasser?",
+       "你在水里待很久吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu nages pendant combien de temps ?",
+       "How long do you swim?",
+       "Wie lange schwimmst du?",
+       "你游多长时间？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "vingt minutes",
+        "peu",
+        "une demi-heure",
+        "pas longtemps",
+        "un quart d'heure",
+        "dix minutes",
+        "trente minutes",
+        "un petit moment"
+       ],
+       "react": [
+        [
+         "C’est bien assez, surtout si l’eau est froide.",
+         "That is quite enough, especially if the water is cold.",
+         "Das reicht völlig, vor allem wenn das Wasser kalt ist.",
+         "够了，尤其是水冷的时候。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "une heure",
+        "deux heures",
+        "longtemps",
+        "une heure et demie",
+        "très longtemps",
+        "toute la matinée",
+        "plus d'une heure",
+        "des heures"
+       ],
+       "react": [
+        [
+         "Oh là là, un vrai poisson !",
+         "Wow, a real fish!",
+         "Oh là là, ein richtiger Fisch!",
+         "哇，简直是条鱼！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, dix minutes, et j’ai déjà les doigts tout fripés.",
+       "Ten minutes, and my fingers are already all wrinkled.",
+       "Ich zehn Minuten, dann sind meine Finger schon ganz schrumpelig.",
+       "我下水十分钟，手指就全皱了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Et après, il faut encore se sécher les cheveux, c’est le plus long !",
+       "And then you still have to dry your hair, that takes longest!",
+       "Und danach muss man noch die Haare trocknen, das dauert am längsten!",
+       "之后还得吹头发，那才最费时间！"
+      ],
+      [
+       "Je m’arrête au bord et je discute avec tout le monde.",
+       "I stop at the edge and chat with everybody.",
+       "Ich halte am Rand an und plaudere mit allen.",
+       "我会停在池边跟大家聊天。"
+      ],
+      [
+       "Léa, elle, nage comme un poisson, depuis toute petite.",
+       "Léa swims like a fish, since she was little.",
+       "Léa schwimmt wie ein Fisch, seit sie klein ist.",
+       "蕾雅从小就游得像条鱼。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Qu’est-ce que tu aimes, quand tu nages ?",
+       "What do you like when you swim?",
+       "Was magst du, wenn du schwimmst?",
+       "游泳的时候你喜欢什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui te plaît, dans l’eau ?",
+       "What do you like about being in the water?",
+       "Was gefällt dir im Wasser?",
+       "在水里，你喜欢什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "le calme",
+        "le silence",
+        "me détendre",
+        "être seul",
+        "je pense à rien",
+        "la tranquillité",
+        "ne rien entendre",
+        "le silence sous l'eau"
+       ],
+       "react": [
+        [
+         "Ah oui, sous l’eau, pas de téléphone et pas de patronne !",
+         "Ah yes, under water there is no phone and no boss!",
+         "Ah ja, unter Wasser gibt es kein Telefon und keine Chefin!",
+         "啊对，水下没有电话，也没有老板！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "effort",
+       "examples": [
+        "l'effort",
+        "fatiguer mon corps",
+        "bouger tout le corps",
+        "la vitesse",
+        "le défi",
+        "mon record",
+        "les longueurs",
+        "me dépasser"
+       ],
+       "react": [
+        [
+         "Waouh, tu dois bien dormir après !",
+         "Wow, you must sleep well afterwards!",
+         "Wow, danach schläfst du bestimmt gut!",
+         "哇，游完肯定睡得香！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "water",
+       "examples": [
+        "l'eau",
+        "la fraîcheur",
+        "l'eau fraîche",
+        "flotter",
+        "la sensation de l'eau",
+        "être dans l'eau",
+        "le soleil sur l'eau",
+        "le contact de l'eau"
+       ],
+       "react": [
+        [
+         "Faire la planche et regarder le plafond, j’adore.",
+         "Floating on your back and looking at the ceiling, I love it.",
+         "Auf dem Rücken treiben und an die Decke schauen, das liebe ich.",
+         "仰面漂着看天花板，我最喜欢了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, le silence. Sous l’eau, on n’entend plus personne !",
+       "Me, the silence. Under water you hear nobody!",
+       "Mir die Stille. Unter Wasser hört man niemanden mehr!",
+       "我喜欢安静。在水下谁也听不见！"
+      ]
+     ],
+     "taken": [
+      [
+       "Sous l’eau, j’invente des chansons que je ne chante jamais.",
+       "Under water I make up songs that I never sing.",
+       "Unter Wasser erfinde ich Lieder, die ich nie singe.",
+       "我在水里编歌，可从来不唱出来。"
+      ],
+      [
+       "Après la piscine, même le plus petit sandwich a un goût de fête !",
+       "After the pool even the smallest sandwich tastes like a party!",
+       "Nach dem Schwimmbad schmeckt selbst das kleinste Sandwich wie ein Fest!",
+       "游完泳，连最小的三明治都像在过节！"
+      ],
+      [
+       "Tu me donnes presque envie de racheter un maillot.",
+       "You almost make me want to buy a new swimsuit.",
+       "Fast bekomme ich Lust, mir einen neuen Badeanzug zu kaufen.",
+       "你说得我都想再买件泳衣了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-velo",
+   "level": "A2",
+   "title": [
+    "Le vélo",
+    "Cycling",
+    "Radfahren",
+    "骑自行车"
+   ],
+   "opener": {
+    "examples": [
+     "je fais du vélo",
+     "je vais au travail à vélo",
+     "j'aime faire du vélo le week-end",
+     "je me promène à vélo",
+     "j'ai un vélo depuis longtemps",
+     "je fais du vélo dans la ville",
+     "je fais du vélo avec mes amis",
+     "je prends mon vélo tous les jours"
+    ],
+    "react": [
+     [
+      "Moi, j’ai un vélo aussi, et il dort au sous-sol, tout triste !",
+      "I have a bike too, and it sleeps in the basement, all sad!",
+      "Ich habe auch ein Rad, und es schläft im Keller, ganz traurig!",
+      "我也有辆自行车，它在地下室睡觉，可怜巴巴的！"
+     ]
+    ],
+    "keys": [
+     [
+      "vélo",
+      "velo",
+      "bicyclette",
+      "pédaler",
+      "rouler",
+      "piste cyclable"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu roules aussi quand il pleut ?",
+       "Do you ride when it rains too?",
+       "Fährst du auch bei Regen?",
+       "下雨你也骑吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Et sous la pluie, tu prends quand même ton vélo ?",
+       "And in the rain, do you still take your bike?",
+       "Und bei Regen, nimmst du trotzdem das Rad?",
+       "下雨天你还骑车吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, toujours",
+        "oui, tous les jours",
+        "bien sûr",
+        "oui, avec un imperméable",
+        "oui, pas de problème",
+        "oui, je mets une cape",
+        "je n'ai pas le choix",
+        "oui, même en hiver",
+        "oui, mais je n'aime pas ça"
+       ],
+       "react": [
+        [
+         "Respect !",
+         "Respect!",
+         "Respekt!",
+         "佩服！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, jamais",
+        "non, je prends le bus",
+        "je prends la voiture",
+        "non, c'est trop froid",
+        "pas du tout",
+        "non, je reste chez moi",
+        "non, ça glisse",
+        "je prends le métro",
+        "non, je n'aime pas la pluie"
+       ],
+       "react": [
+        [
+         "Tu as bien raison, mouillé dès le matin, non merci.",
+         "Quite right, soaked first thing in the morning, no thanks.",
+         "Recht hast du, schon morgens nass, nein danke.",
+         "说得对，一大早就湿透，算了吧。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "parfois",
+        "s'il pleut un peu",
+        "seulement une petite pluie",
+        "de temps en temps",
+        "un peu",
+        "si je suis pressé"
+       ],
+       "react": [
+        [
+         "Oui, trois gouttes, ça va, un orage, c’est autre chose.",
+         "Yes, three drops are fine, a storm is something else.",
+         "Ja, drei Tropfen gehen, ein Gewitter ist was anderes.",
+         "对，几滴雨没事，暴雨就是另一回事了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, jamais ! Une goutte, et je prends le tram.",
+       "Never! One drop, and I take the tram.",
+       "Ich nie! Ein Tropfen, und ich nehme die Straßenbahn.",
+       "我可不！掉一滴雨我就坐电车。"
+      ]
+     ],
+     "taken": [
+      [
+       "Avec un imperméable jaune, on ressemble vite à un canard !",
+       "In a yellow raincoat you soon look like a duck!",
+       "Mit gelber Regenjacke sieht man schnell aus wie eine Ente!",
+       "穿上黄雨衣，马上就像只鸭子！"
+      ],
+      [
+       "Ma cousine Camille, elle, pédale partout, même sous la neige !",
+       "My cousin Camille cycles everywhere, even in the snow!",
+       "Meine Cousine Camille radelt überallhin, sogar bei Schnee!",
+       "我表妹卡米耶骑车到处跑，下雪也骑！"
+      ],
+      [
+       "Et le vent de face, c’est encore pire !",
+       "And a headwind is even worse!",
+       "Und Gegenwind ist noch schlimmer!",
+       "逆风骑更难受！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "C’est facile de rouler, chez toi ?",
+       "Is it easy to ride where you live?",
+       "Ist es bei dir leicht zu fahren?",
+       "在你那儿骑车容易吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Chez toi, c’est plat, ou ça monte ?",
+       "Where you live, is it flat or does it go uphill?",
+       "Ist es bei dir flach, oder geht es bergauf?",
+       "你那儿是平的，还是有坡？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, c'est plat",
+        "oui, c'est facile",
+        "c'est très plat",
+        "oui, c'est agréable",
+        "oui, il y a des pistes cyclables",
+        "oui, partout",
+        "oui, pas de problème"
+       ],
+       "react": [
+        [
+         "Oh, le rêve, sans effort !",
+         "Oh, a dream, no effort!",
+         "Oh, ein Traum, ganz ohne Mühe!",
+         "哦，真理想，一点不费劲！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, ça monte",
+        "non, il y a trop de voitures",
+        "c'est difficile",
+        "il y a des collines",
+        "non, c'est dangereux",
+        "pas vraiment",
+        "non, il y a trop de monde"
+       ],
+       "react": [
+        [
+         "Alors, chapeau, et fais bien attention à toi.",
+         "Then hats off, and take good care.",
+         "Dann Hut ab, und pass gut auf dich auf.",
+         "那真佩服你，路上多小心。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "un peu",
+        "comme ci comme ça",
+        "parfois",
+        "selon l'endroit",
+        "en ville oui, ailleurs non",
+        "il y a de tout",
+        "ça va"
+       ],
+       "react": [
+        [
+         "Comme à Lyon ! En bas, ça roule, en haut, ça souffle.",
+         "Like in Lyon! Downhill you glide, uphill you puff.",
+         "Wie in Lyon! Unten rollt es, oben schnauft man.",
+         "跟里昂一样！山下好骑，上坡直喘。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Pas du tout ! La Croix-Rousse monte tellement que je descends du vélo.",
+       "Not at all! The Croix-Rousse is so steep that I get off the bike.",
+       "Gar nicht! Die Croix-Rousse ist so steil, dass ich absteige.",
+       "一点也不！十字红山坡太陡，我都下来推车。"
+      ]
+     ],
+     "taken": [
+      [
+       "Quand je descends, je vole ! Quand je monte, je marche.",
+       "Going down, I fly! Going up, I walk.",
+       "Bergab fliege ich! Bergauf gehe ich zu Fuß.",
+       "下坡我像在飞！上坡就得走。"
+      ],
+      [
+       "Les voitures, à Lyon, on les regarde toujours avec un peu de méfiance.",
+       "Cars in Lyon, you always look at them with a bit of suspicion.",
+       "Autos schaut man in Lyon immer mit etwas Misstrauen an.",
+       "在里昂，我们总是带点戒心看汽车。"
+      ],
+      [
+       "Hugo veut un vélo avec trois roues de plus, pour ne jamais tomber.",
+       "Hugo wants a bike with three extra wheels so he never falls.",
+       "Hugo will ein Rad mit drei Rädern mehr, um nie zu fallen.",
+       "雨果想要一辆多三个轮子的自行车，这样永远不会摔。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-course",
+   "level": "A2",
+   "title": [
+    "Courir",
+    "Running",
+    "Laufen",
+    "跑步"
+   ],
+   "opener": {
+    "examples": [
+     "je cours le matin",
+     "je fais du jogging",
+     "j'ai commencé à courir",
+     "je cours le dimanche",
+     "courir me détend",
+     "je cours trois fois par semaine",
+     "je cours avec un ami",
+     "je cours tous les jours"
+    ],
+    "react": [
+     [
+      "Courir ! Moi, je t’admire de loin, avec un croissant.",
+      "Running! I admire you from afar, with a croissant.",
+      "Laufen! Ich bewundere dich von Weitem, mit einem Croissant.",
+      "跑步！我拿着可颂，远远地佩服你。"
+     ]
+    ],
+    "keys": [
+     [
+      "cours",
+      "courir",
+      "jogging",
+      "footing",
+      "course",
+      "courses"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu cours où, d’habitude ?",
+       "Where do you usually run?",
+       "Wo läufst du normalerweise?",
+       "你一般在哪儿跑？"
+      ]
+     ],
+     "again": [
+      [
+       "Où est-ce que tu cours ?",
+       "Where do you run?",
+       "Wo läufst du?",
+       "你在哪里跑步？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "park",
+       "examples": [
+        "au parc",
+        "dans le parc",
+        "au jardin public",
+        "autour du lac",
+        "dans un parc près de chez moi",
+        "au parc le matin",
+        "dans la forêt",
+        "sur les chemins"
+       ],
+       "react": [
+        [
+         "Au moins, là-bas, il n’y a pas de feux rouges.",
+         "At least there are no red lights there.",
+         "Da gibt es wenigstens keine roten Ampeln.",
+         "那儿至少没有红灯。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "street",
+       "examples": [
+        "en ville",
+        "dans la rue",
+        "autour de chez moi",
+        "dans mon quartier",
+        "sur le trottoir",
+        "sur les quais",
+        "près de chez moi",
+        "au bord de la rivière"
+       ],
+       "react": [
+        [
+         "Moi, je m’arrêterais à chaque boulangerie !",
+         "I would stop at every bakery!",
+         "Ich würde an jeder Bäckerei anhalten!",
+         "换我每家面包店都会停下来！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "machine",
+       "examples": [
+        "sur un tapis",
+        "à la salle",
+        "en salle",
+        "sur un tapis de course",
+        "dans une salle de sport",
+        "à la gym",
+        "dans une salle",
+        "à la maison"
+       ],
+       "react": [
+        [
+         "Et on ne risque pas de se perdre, c’est déjà ça.",
+         "And you cannot get lost, that is something.",
+         "Und man kann sich nicht verlaufen, das ist doch was.",
+         "至少不会迷路。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, j’ai essayé une fois sur les quais avec Inès : on a surtout marché.",
+       "I tried once on the quays with Inès: we mostly walked.",
+       "Ich habe es einmal an den Uferwegen mit Inès versucht: Wir sind vor allem gegangen.",
+       "我和伊内丝在河岸试过一次：结果主要是在走。"
+      ]
+     ],
+     "taken": [
+      [
+       "Pour courir à Lyon, il faut aimer les ponts, il y en a partout.",
+       "To run in Lyon you must like bridges, there are some everywhere.",
+       "Wer in Lyon läuft, muss Brücken mögen, es gibt überall welche.",
+       "在里昂跑步，得喜欢桥，到处都是。"
+      ],
+      [
+       "Léa dit qu’on court mieux le matin, mais Léa dit beaucoup de choses.",
+       "Léa says you run better in the morning, but Léa says a lot of things.",
+       "Léa sagt, man läuft morgens besser, aber Léa sagt viele Dinge.",
+       "蕾雅说早上跑步更好，不过蕾雅说的话可多了。"
+      ],
+      [
+       "Moi, mes baskets servent surtout à marcher vers le marché.",
+       "My trainers mostly serve to walk to the market.",
+       "Meine Turnschuhe dienen vor allem dazu, zum Markt zu laufen.",
+       "我的运动鞋主要是穿去逛市场的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu écoutes de la musique en courant ?",
+       "Do you listen to music while running?",
+       "Hörst du beim Laufen Musik?",
+       "你跑步时听音乐吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu cours avec de la musique ?",
+       "Do you run with music?",
+       "Läufst du mit Musik?",
+       "你是听着音乐跑的吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "toujours",
+        "avec des écouteurs",
+        "je mets de la musique",
+        "oui, ça aide",
+        "oui, un podcast",
+        "oui, des chansons rapides",
+        "oui, ma playlist"
+       ],
+       "react": [
+        [
+         "Avec la bonne chanson, on oublie qu’on est fatigué !",
+         "With the right song you forget you are tired!",
+         "Beim richtigen Lied vergisst man, dass man müde ist!",
+         "遇上合适的歌，就忘了累！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "jamais",
+        "j'écoute les oiseaux",
+        "je préfère le silence",
+        "non, j'écoute ma respiration",
+        "j'aime pas",
+        "non, rien",
+        "non, je veux entendre la rue"
+       ],
+       "react": [
+        [
+         "C’est plus prudent, on entend les vélos arriver.",
+         "That is safer, you hear the bikes coming.",
+         "Das ist sicherer, man hört die Fahrräder kommen.",
+         "这样更安全，听得见自行车过来。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, il me faut de la musique, sinon je m’entends souffler.",
+       "I need music, otherwise I hear myself panting.",
+       "Ich brauche Musik, sonst höre ich mich schnaufen.",
+       "我得听音乐，不然只听见自己喘气。"
+      ]
+     ],
+     "taken": [
+      [
+       "Quand je cours après le tram, mon cœur bat fort !",
+       "When I run after the tram my heart beats hard!",
+       "Wenn ich der Tram hinterherrenne, klopft mein Herz laut!",
+       "我追电车时，心跳得好快！"
+      ],
+      [
+       "Dans ma playlist, il y a surtout des chansons lentes, pas idéal pour courir.",
+       "My playlist is mostly slow songs, not ideal for running.",
+       "In meiner Playlist sind vor allem langsame Lieder, nicht ideal zum Laufen.",
+       "我的歌单大多是慢歌，不太适合跑步。"
+      ],
+      [
+       "Mon voisin, lui, court avec un casque énorme, on dirait un pilote !",
+       "My neighbour runs with huge headphones, he looks like a pilot!",
+       "Mein Nachbar läuft mit riesigen Kopfhörern, er sieht aus wie ein Pilot!",
+       "我邻居戴着巨大的耳机跑步，像个飞行员！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

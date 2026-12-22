@@ -102,6 +102,8 @@ export interface ChatCues {
   feelBad: string[];
   /** "I do not know", "I don't understand": answered kindly */
   dunno: string[];
+  /** "I did not understand / say it again": the question comes back in other words (inside a thread) */
+  lost?: string[];
   /** negation words ("no", "pas", "ない"); a like or a plan with a negation is never answered cheerfully */
   neg: string[];
   /** phrases that contain a negation word but are not negative ("pas mal") */
@@ -186,6 +188,7 @@ export interface ChatReading {
   no: boolean;
   feel?: 'good' | 'bad';
   dunno: boolean;
+  lost?: boolean;
   /** the kind of sad or dangerous news the line carries (id of a `care` entry) */
   care?: string;
   neg: boolean;

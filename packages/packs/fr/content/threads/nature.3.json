@@ -1,0 +1,1303 @@
+{
+ "version": 1,
+ "topic": "nature",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "le-jardin-de-jeanne",
+   "level": "B1",
+   "title": [
+    "Le jardin de ma grand-mère",
+    "My grandmother’s garden",
+    "Der Garten meiner Großmutter",
+    "外婆的花园"
+   ],
+   "opener": {
+    "examples": [
+     "l'année dernière, j'ai visité le jardin de ma grand-mère",
+     "hier, j'ai pensé au jardin de ma grand-mère",
+     "ma grand-mère avait un grand jardin",
+     "l'année dernière, j'ai travaillé dans le jardin de mes grands-parents",
+     "mes grands-parents avaient un grand jardin",
+     "quand j'étais petit, je jouais dans le jardin de ma grand-mère",
+     "l'année dernière, j'ai passé une semaine dans le jardin de ma grand-mère",
+     "avant, ma grand-mère cultivait un potager"
+    ],
+    "react": [
+     [
+      "Oh, tu me rappelles celui de Jeanne, ma grand-mère, et ses fraises !",
+      "Oh, you remind me of my grandmother Jeanne’s, and her strawberries!",
+      "Oh, da denke ich an den von Jeanne, meiner Großmutter, und ihre Erdbeeren!",
+      "哦，你让我想起外婆珍妮的花园，还有她的草莓！"
+     ]
+    ],
+    "keys": [
+     [
+      "jardin",
+      "grand-mère",
+      "planté",
+      "cueilli",
+      "confiture",
+      "fruits",
+      "potager",
+      "fleurs"
+     ]
+    ],
+    "next": "s1"
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et il y avait quoi, dans ce jardin ?",
+       "And what was there in that garden?",
+       "Und was gab es in diesem Garten?",
+       "那个花园里有什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui poussait, là-bas ?",
+       "What grew there?",
+       "Was wuchs dort?",
+       "那儿都种了什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "veg",
+       "examples": [
+        "des légumes",
+        "des tomates",
+        "des carottes",
+        "des pommes de terre",
+        "des salades",
+        "des haricots",
+        "des courgettes",
+        "un potager"
+       ],
+       "react": [
+        [
+         "Les vrais légumes, avec de la terre dessus ! Rien à voir avec le supermarché.",
+         "Real vegetables with soil on them! Nothing like the supermarket.",
+         "Echtes Gemüse mit Erde dran! Kein Vergleich zum Supermarkt.",
+         "带着泥土的真蔬菜！跟超市的完全不一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fruit",
+       "examples": [
+        "des fruits",
+        "des pommes",
+        "des fraises",
+        "des poires",
+        "des cerises",
+        "un pommier",
+        "un cerisier",
+        "des framboises"
+       ],
+       "react": [
+        [
+         "Et on en mangeait plus qu’on n’en ramenait, avoue.",
+         "And you ate more than you brought back, admit it.",
+         "Und man hat mehr gegessen als mitgebracht, gib es zu.",
+         "吃的比带回去的还多，承认吧。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "flowers",
+       "examples": [
+        "des fleurs",
+        "des roses",
+        "des tulipes",
+        "des herbes",
+        "du jasmin",
+        "des fleurs sauvages",
+        "des fleurs jaunes",
+        "des arbres"
+       ],
+       "react": [
+        [
+         "Oh, ça devait sentir bon jusque dans la rue !",
+         "Oh, it must have smelled good all the way to the street!",
+         "Oh, das duftete bestimmt bis auf die Straße!",
+         "哦，一定香到街上去了！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Chez Jeanne, des tomates, des fraises, et une tortue qui mangeait tout.",
+       "At Jeanne’s, tomatoes, strawberries, and a tortoise that ate everything.",
+       "Bei Jeanne Tomaten, Erdbeeren und eine Schildkröte, die alles fraß.",
+       "珍妮那儿有番茄、草莓，还有一只什么都吃的乌龟。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je revenais toujours avec les genoux verts !",
+       "I always came back with green knees!",
+       "Ich kam immer mit grünen Knien zurück!",
+       "我每次回来膝盖都是绿的！"
+      ],
+      [
+       "Jeanne parlait à ses tomates, et je croyais qu’elles répondaient.",
+       "Jeanne talked to her tomatoes, and I thought they answered.",
+       "Jeanne redete mit ihren Tomaten, und ich dachte, sie antworten.",
+       "珍妮跟番茄说话，我还以为它们会回答。"
+      ],
+      [
+       "Un jardin comme ça, quand on est enfant, c’est immense !",
+       "A garden like that is huge when you are a child!",
+       "So ein Garten ist riesig, wenn man ein Kind ist!",
+       "小时候，那样的花园大得没边！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu donnais un coup de main ?",
+       "And did you lend a hand?",
+       "Und hast du mitgeholfen?",
+       "你会帮忙吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu aidais un peu, ou tu jouais ?",
+       "Did you help a bit, or did you play?",
+       "Hast du ein bisschen geholfen oder gespielt?",
+       "你帮点忙，还是只顾着玩？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "oui, je l'aidais",
+        "oui, tous les étés",
+        "oui, j'arrosais",
+        "oui, je plantais",
+        "oui, avec plaisir",
+        "oui, je cueillais des fruits"
+       ],
+       "react": [
+        [
+         "Alors, on t’a sûrement payé en fraises ou en gâteaux !",
+         "Then you were surely paid in strawberries or cakes!",
+         "Dann wurdest du bestimmt mit Erdbeeren oder Kuchen bezahlt!",
+         "那你的工钱一定是草莓或蛋糕！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, jamais",
+        "non, j'étais trop petit",
+        "non, je regardais",
+        "non, je jouais",
+        "non, je lisais",
+        "non, je mangeais",
+        "non, pas du tout"
+       ],
+       "react": [
+        [
+         "Haha, il faut bien quelqu’un pour goûter et pour courir partout !",
+         "Haha, somebody has to do the tasting and the running around!",
+         "Haha, irgendwer muss ja probieren und herumrennen!",
+         "哈哈，总得有人负责试吃和乱跑嘛！"
+        ]
+       ],
+       "answer": "no",
+       "next": "s3"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "un peu",
+        "parfois",
+        "de temps en temps",
+        "quelquefois",
+        "un petit peu",
+        "quand je venais",
+        "pendant les vacances",
+        "un peu, mais pas beaucoup"
+       ],
+       "react": [
+        [
+         "Dix minutes de travail, et une heure de jeu, je connais.",
+         "Ten minutes of work and an hour of play, I know that.",
+         "Zehn Minuten Arbeit und eine Stunde Spiel, das kenne ich.",
+         "干十分钟活，玩一个小时，我懂。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, je tenais le panier, et il arrivait toujours vide.",
+       "I held the basket, and it always arrived empty.",
+       "Ich hielt den Korb, und er kam immer leer an.",
+       "我负责提篮子，到家时总是空的。"
+      ]
+     ],
+     "taken": [
+      [
+       "Jeanne faisait semblant de ne rien voir, quand je volais les fraises.",
+       "Jeanne pretended not to notice when I stole the strawberries.",
+       "Jeanne tat so, als sähe sie nichts, wenn ich Erdbeeren stibitzte.",
+       "我偷草莓时，珍妮假装没看见。"
+      ],
+      [
+       "Aujourd’hui, mon jardin à moi, ce sont quatre pots sur un balcon !",
+       "Today my own garden is four pots on a balcony!",
+       "Heute besteht mein eigener Garten aus vier Töpfen auf dem Balkon!",
+       "如今我自己的花园，就是阳台上的四个花盆！"
+      ],
+      [
+       "On apprenait la patience, même si on trouvait ça trop long.",
+       "We learned patience, even if we found it too long.",
+       "Man lernte Geduld, auch wenn es einem zu lange dauerte.",
+       "我们学会了耐心，虽然总嫌太慢。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et toi, tu aimerais avoir un jardin comme ça ?",
+       "And would you like a garden like that?",
+       "Und hättest du gern so einen Garten?",
+       "你也想有个这样的花园吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as un petit coin à toi, avec des plantes ?",
+       "Do you have a little spot of your own with plants?",
+       "Hast du eine kleine Ecke mit eigenen Pflanzen?",
+       "你自己有个种花草的小角落吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, un jour",
+        "j'aimerais bien",
+        "oui, un petit",
+        "oui, avec des fruits",
+        "j'en rêve",
+        "oui, quand j'aurai une maison",
+        "bien sûr"
+       ],
+       "react": [
+        [
+         "Alors, garde-moi une chaise à l’ombre, je viendrai goûter.",
+         "Then keep me a chair in the shade, I will come and taste.",
+         "Dann halt mir einen Stuhl im Schatten frei, ich komme zum Probieren.",
+         "那给我留把树荫下的椅子，我来尝鲜。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, c'est trop de travail",
+        "pas vraiment",
+        "non, je n'ai pas le temps",
+        "non, je préfère la ville",
+        "non, pas pour moi",
+        "non, un balcon me suffit",
+        "je ne crois pas"
+       ],
+       "react": [
+        [
+         "Tu as raison, le parc, c’est un jardin où un autre travaille.",
+         "You are right, a park is a garden where somebody else does the work.",
+         "Recht hast du, der Park ist ein Garten, in dem andere arbeiten.",
+         "说得对，公园就是别人打理的花园。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "have",
+       "examples": [
+        "j'en ai déjà un",
+        "j'ai un petit jardin",
+        "j'ai un balcon",
+        "oui, j'ai un jardin",
+        "j'ai quelques pots",
+        "j'ai des plantes sur mon balcon",
+        "oui, j'en ai un",
+        "j'ai un potager"
+       ],
+       "react": [
+        [
+         "Bravo, tu as la main verte !",
+         "Well done, you have green fingers!",
+         "Bravo, du hast einen grünen Daumen!",
+         "真棒，你很会养花草！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, oui, avec un pommier, et quelqu’un d’autre pour les mauvaises herbes !",
+       "I would, with an apple tree, and somebody else for the weeds!",
+       "Ich ja, mit einem Apfelbaum, und jemand anderem fürs Unkraut!",
+       "我想，要有棵苹果树，再找个人除草！"
+      ]
+     ],
+     "taken": [
+      [
+       "Il suffit d’un pot, d’un peu de soleil, et ça commence.",
+       "All it takes is a pot and a bit of sun, and it starts.",
+       "Ein Topf und ein bisschen Sonne, und schon geht es los.",
+       "一个花盆，一点阳光，就能开始了。"
+      ],
+      [
+       "Chaque été, quand je sens des tomates, je pense à Jeanne.",
+       "Every summer, when I smell tomatoes, I think of Jeanne.",
+       "Jeden Sommer, wenn ich Tomaten rieche, denke ich an Jeanne.",
+       "每年夏天，闻到番茄的味道我就想起珍妮。"
+      ],
+      [
+       "Au moins, on emporte les souvenirs, et ça ne pèse rien.",
+       "At least you take the memories along, and they weigh nothing.",
+       "Die Erinnerungen nimmt man wenigstens mit, und die wiegen nichts.",
+       "至少回忆能带走，又不占分量。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-pique-nique",
+   "level": "B1",
+   "title": [
+    "Un pique-nique",
+    "A picnic",
+    "Ein Picknick",
+    "野餐"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime les pique-niques",
+     "ce week-end, on fait un pique-nique",
+     "je prépare un pique-nique pour demain",
+     "on mange dehors quand il fait beau",
+     "je vais faire un pique-nique avec mes amis",
+     "j'aime manger sur l'herbe",
+     "j'adore les pique-niques en été",
+     "dimanche, on va pique-niquer"
+    ],
+    "react": [
+     [
+      "Oh, compte sur moi pour goûter ! Tout est meilleur, dehors.",
+      "Oh, count on me for the tasting! Everything is better outside.",
+      "Oh, zum Probieren kannst du auf mich zählen! Draußen schmeckt alles besser.",
+      "哦，试吃算我一个！在外面吃什么都香。"
+     ]
+    ],
+    "keys": [
+     [
+      "pique-nique",
+      "pique-niques",
+      "couverture",
+      "herbe",
+      "manger dehors",
+      "panier",
+      "sandwich"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu mets quoi, dans le panier ?",
+       "And what do you put in the basket?",
+       "Und was kommt in den Korb?",
+       "篮子里放些什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu apportes quoi à manger ?",
+       "What do you bring to eat?",
+       "Was bringst du zu essen mit?",
+       "你带什么吃的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sandwich",
+       "examples": [
+        "des sandwichs",
+        "un sandwich",
+        "du pain",
+        "du jambon",
+        "des tartines",
+        "du fromage",
+        "des baguettes",
+        "des salades"
+       ],
+       "react": [
+        [
+         "Simple et parfait !",
+         "Simple and perfect!",
+         "Einfach und perfekt!",
+         "简单又完美！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fruit",
+       "examples": [
+        "des fruits",
+        "des fraises",
+        "des pommes",
+        "des cerises",
+        "du raisin",
+        "un melon",
+        "des abricots"
+       ],
+       "react": [
+        [
+         "Mmh, avec du soleil dessus, et un peu collant aux doigts !",
+         "Mmm, warmed by the sun and a bit sticky on the fingers!",
+         "Mmh, von der Sonne gewärmt und ein bisschen klebrig an den Fingern!",
+         "嗯，晒得暖暖的，手指还黏黏的！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "cake",
+       "examples": [
+        "un gâteau",
+        "des biscuits",
+        "du chocolat",
+        "une tarte",
+        "des gâteaux",
+        "une quiche",
+        "du thé",
+        "un thermos de thé"
+       ],
+       "react": [
+        [
+         "Garde-moi une part, j’arrive !",
+         "Save me a slice, I am coming!",
+         "Heb mir ein Stück auf, ich komme!",
+         "给我留一块，我马上来！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, du pain, du fromage, des tomates, et j’oublie toujours le couteau.",
+       "Bread, cheese, tomatoes, and I always forget the knife.",
+       "Brot, Käse, Tomaten, und ich vergesse immer das Messer.",
+       "我带面包、奶酪、番茄，总是忘了带刀。"
+      ]
+     ],
+     "taken": [
+      [
+       "Les fourmis aussi vont être contentes !",
+       "The ants will be happy too!",
+       "Die Ameisen werden sich auch freuen!",
+       "蚂蚁们也会很高兴！"
+      ],
+      [
+       "Il y a toujours quelqu’un qui apporte une guitare, et personne l’eau.",
+       "There is always somebody who brings a guitar, and nobody the water.",
+       "Irgendwer bringt immer eine Gitarre mit, und keiner das Wasser.",
+       "总有人带吉他，却没人带水。"
+      ],
+      [
+       "Moi, je prends deux fois trop, et il ne reste jamais rien !",
+       "I bring twice too much, and there is never anything left!",
+       "Ich nehme doppelt so viel mit wie nötig, und nie bleibt etwas übrig!",
+       "我总带多一倍，结果从来不剩！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et pour l’endroit, il te faut quoi ?",
+       "And what do you need for the spot?",
+       "Und was brauchst du für den Platz?",
+       "选地方时，你看重什么？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est où, le coin parfait, pour toi ?",
+       "Where is the perfect spot for you?",
+       "Wo ist für dich der perfekte Platz?",
+       "对你来说，最理想的地方在哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "shade",
+       "examples": [
+        "de l'ombre",
+        "un arbre",
+        "de la fraîcheur",
+        "un coin tranquille",
+        "sous un arbre",
+        "à l'ombre",
+        "un endroit frais",
+        "un grand arbre"
+       ],
+       "react": [
+        [
+         "Oui, sinon, au bout d’une heure, on est rouge comme une tomate.",
+         "Yes, otherwise after an hour you are as red as a tomato.",
+         "Ja, sonst ist man nach einer Stunde rot wie eine Tomate.",
+         "对，不然一个小时就晒得像番茄。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "view",
+       "examples": [
+        "une belle vue",
+        "la vue",
+        "un joli paysage",
+        "de l'eau",
+        "le lac",
+        "la rivière",
+        "la montagne",
+        "un point de vue"
+       ],
+       "react": [
+        [
+         "Alors, on s’assoit tous du même côté, comme au cinéma.",
+         "Then everybody sits on the same side, like at the cinema.",
+         "Dann sitzen alle auf derselben Seite, wie im Kino.",
+         "那大家都坐同一边，像看电影一样。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "du calme",
+        "pas de bruit",
+        "peu de gens",
+        "un endroit calme",
+        "la tranquillité",
+        "de l'espace",
+        "un endroit sans foule",
+        "du silence"
+       ],
+       "react": [
+        [
+         "Je te comprends, sans la musique des voisins, on mange mieux.",
+         "I understand, you eat better without the neighbours’ music.",
+         "Versteh ich, ohne die Musik der Nachbarn isst man besser.",
+         "我理解，没有旁边人的音乐，吃得更香。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, de l’ombre, et pas trop de guêpes, s’il te plaît !",
+       "Shade, and not too many wasps, please!",
+       "Schatten, und nicht zu viele Wespen, bitte!",
+       "我要有树荫，黄蜂别太多，拜托！"
+      ]
+     ],
+     "taken": [
+      [
+       "À Lyon, il faut marcher dix minutes de plus, et là, on est tranquille.",
+       "In Lyon you have to walk ten minutes more, and then you have peace.",
+       "In Lyon muss man zehn Minuten weiter laufen, dann hat man Ruhe.",
+       "在里昂，再多走十分钟就清静了。"
+      ],
+      [
+       "Je choisis toujours l’endroit où il y a une racine sous la couverture !",
+       "I always choose the spot with a root under the blanket!",
+       "Ich erwische immer den Platz mit einer Wurzel unter der Decke!",
+       "我挑的地方，毯子底下总有树根！"
+      ],
+      [
+       "Et après manger, on s’allonge, et on regarde les nuages !",
+       "And after eating you lie down and watch the clouds!",
+       "Und nach dem Essen legt man sich hin und schaut in die Wolken!",
+       "吃完往那儿一躺，看云！"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et tu emmènes qui, avec toi ?",
+       "And who do you take along?",
+       "Und wen nimmst du mit?",
+       "你会带谁一起去？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a du monde, ou c’est plutôt à deux ?",
+       "Are there lots of people, or is it more for two?",
+       "Sind viele dabei, oder eher zu zweit?",
+       "人多吗，还是两个人？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "ma famille",
+        "mes enfants",
+        "ma femme",
+        "mon mari",
+        "mes parents",
+        "mon fils",
+        "ma fille",
+        "ma sœur",
+        "toute la famille",
+        "avec ma famille"
+       ],
+       "react": [
+        [
+         "Alors, prévois des serviettes, beaucoup de serviettes !",
+         "Then bring napkins, lots of napkins!",
+         "Dann nimm Servietten mit, viele Servietten!",
+         "那带上纸巾，多带点！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "friends",
+       "examples": [
+        "des amis",
+        "mes amis",
+        "mes collègues",
+        "mes voisins",
+        "une amie",
+        "avec des amis",
+        "tout le monde",
+        "beaucoup de monde",
+        "un groupe d'amis"
+       ],
+       "react": [
+        [
+         "Chacun apporte un plat, et on arrive avec cinq salades de pâtes.",
+         "Everybody brings a dish, and you end up with five pasta salads.",
+         "Jeder bringt etwas mit, und am Ende gibt es fünf Nudelsalate.",
+         "每人带一道菜，结果来了五份意面沙拉。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "two",
+       "examples": [
+        "mon copain",
+        "ma copine",
+        "à deux",
+        "plutôt à deux",
+        "mon meilleur ami",
+        "juste nous deux",
+        "ma meilleure amie",
+        "personne",
+        "je vais seul"
+       ],
+       "react": [
+        [
+         "Comme ça, on ne se bat pas pour le dernier morceau.",
+         "That way nobody fights over the last piece.",
+         "So streitet man sich nicht ums letzte Stück.",
+         "这样就没人抢最后一块了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, Léa, Hugo, et Nougat, qui surveille le fromage.",
+       "Léa, Hugo, and Nougat, who keeps an eye on the cheese.",
+       "Ich Léa, Hugo und Nougat, der den Käse bewacht.",
+       "我带蕾雅、雨果，还有盯着奶酪的牛轧糖。"
+      ]
+     ],
+     "taken": [
+      [
+       "Il ne reste plus qu’à commander du soleil.",
+       "Now you only have to order some sunshine.",
+       "Jetzt musst du nur noch Sonne bestellen.",
+       "就差预订一个大晴天了。"
+      ],
+      [
+       "Et si la pluie arrive, on mange dans la voiture, c’est drôle aussi !",
+       "And if the rain comes, you eat in the car, that is fun too!",
+       "Und wenn Regen kommt, isst man im Auto, das ist auch lustig!",
+       "要是下雨，就在车里吃，也很好玩！"
+      ],
+      [
+       "Pense à moi quand tu ouvriras le fromage !",
+       "Think of me when you open the cheese!",
+       "Denk an mich, wenn du den Käse aufmachst!",
+       "打开奶酪时想着我啊！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-bouquet-du-marche",
+   "level": "B1",
+   "title": [
+    "Les fleurs du marché",
+    "Market flowers",
+    "Blumen vom Markt",
+    "市场上的花"
+   ],
+   "opener": {
+    "examples": [
+     "j'achète des fleurs au marché",
+     "chaque semaine, je prends un petit bouquet",
+     "le marchand de fleurs est sympa",
+     "j'aime les couleurs du marché",
+     "mon marchand de fleurs me connaît",
+     "j'aime acheter des fleurs",
+     "le samedi, j'achète un bouquet",
+     "je m'offre des fleurs de temps en temps"
+    ],
+    "react": [
+     [
+      "Ah, ça sent déjà bon ! Moi aussi, je rentre rarement les mains vides.",
+      "Ah, it smells good already! I rarely come home empty-handed either.",
+      "Ah, das duftet schon! Ich komme auch selten mit leeren Händen heim.",
+      "啊，都闻到香味了！我也很少空手回家。"
+     ]
+    ],
+    "keys": [
+     [
+      "fleurs",
+      "bouquet",
+      "marchand",
+      "saison",
+      "couleurs",
+      "pivoines",
+      "tulipes",
+      "roses"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu les choisis comment ?",
+       "And how do you choose them?",
+       "Und wie suchst du sie aus?",
+       "你是怎么挑的？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu regardes quoi, d’abord, chez le fleuriste ?",
+       "What do you look at first at the florist’s?",
+       "Worauf schaust du beim Blumenhändler zuerst?",
+       "在花店你先看什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "colour",
+       "examples": [
+        "selon la couleur",
+        "les couleurs",
+        "je prends les plus belles",
+        "celles qui me plaisent",
+        "la couleur",
+        "les fleurs jaunes",
+        "les fleurs rouges",
+        "les couleurs vives"
+       ],
+       "react": [
+        [
+         "Oui, il y en a toujours une qui crie « prends-moi ».",
+         "Yes, there is always one that shouts \"take me\".",
+         "Ja, eine ruft immer „nimm mich“.",
+         "对，总有一朵在喊“带我走”。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "season",
+       "examples": [
+        "selon la saison",
+        "les fleurs de saison",
+        "celles de la saison",
+        "ce qui pousse en ce moment",
+        "les fleurs du moment",
+        "les fleurs du printemps",
+        "en été, les tournesols",
+        "en hiver, les branches"
+       ],
+       "react": [
+        [
+         "Bien vu, elles tiennent plus longtemps, et elles sentent quelque chose.",
+         "Good thinking, they last longer, and they actually smell.",
+         "Gut so, die halten länger, und sie duften wirklich.",
+         "有眼光，这样的开得久，还真有香味。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "advice",
+       "examples": [
+        "je demande conseil",
+        "le marchand",
+        "un conseil",
+        "je me laisse conseiller",
+        "j'écoute le marchand",
+        "j'écoute le vendeur",
+        "je demande à la dame",
+        "je ne sais pas, alors je demande"
+       ],
+       "react": [
+        [
+         "Et on repart avec le nom latin de la moitié du bouquet !",
+         "And you leave knowing the Latin names of half the bunch!",
+         "Und man geht mit den lateinischen Namen vom halben Strauß heim!",
+         "离开时，半束花的拉丁名都学会了！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, je prends les moins droites, elles me font de la peine.",
+       "I take the crooked ones, I feel sorry for them.",
+       "Ich nehme die krummen, die tun mir leid.",
+       "我专挑长歪的，看着怪可怜的。"
+      ]
+     ],
+     "taken": [
+      [
+       "Mon marchand me glisse toujours une branche de plus, je l’adore.",
+       "My flower seller always slips in an extra stem, I love him.",
+       "Mein Händler legt mir immer einen Zweig extra dazu, ich liebe ihn.",
+       "我那位花贩总多塞一枝给我，真可爱。"
+      ],
+      [
+       "Les tulipes, elles, continuent de pousser dans le vase, je trouve ça drôle.",
+       "Tulips go on growing in the vase, I find that funny.",
+       "Tulpen wachsen in der Vase weiter, das finde ich lustig.",
+       "郁金香插在瓶里还会长高，真有意思。"
+      ],
+      [
+       "Avec un bouquet dans les bras, tout le monde te sourit dans la rue.",
+       "With a bouquet in your arms everybody smiles at you in the street.",
+       "Mit einem Strauß im Arm lächeln dich auf der Straße alle an.",
+       "抱着一束花走在街上，人人都对你微笑。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et chez toi, tu les mets où ?",
+       "And where do you put them at home?",
+       "Und wo stellst du sie zu Hause hin?",
+       "回家后你放在哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "Dans quelle pièce tu aimes les voir ?",
+       "In which room do you like to see them?",
+       "In welchem Zimmer siehst du sie gern?",
+       "你喜欢在哪个房间看到它们？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "kitchen",
+       "examples": [
+        "dans la cuisine",
+        "sur la table",
+        "sur la table de la cuisine",
+        "sur le comptoir",
+        "près de l'évier",
+        "dans la salle à manger"
+       ],
+       "react": [
+        [
+         "Comme moi ! Elles ont droit à l’odeur du café, au moins.",
+         "Like me! At least they get the smell of coffee.",
+         "Wie ich! Da bekommen sie wenigstens Kaffeeduft ab.",
+         "跟我一样！至少它们能闻到咖啡香。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "living",
+       "examples": [
+        "dans le salon",
+        "au salon",
+        "sur la table basse",
+        "près de la fenêtre",
+        "sur une étagère",
+        "près du canapé",
+        "dans le séjour",
+        "sur la cheminée",
+        "dans l'entrée"
+       ],
+       "react": [
+        [
+         "Et les invités disent « oh », avant même de dire bonjour !",
+         "And guests say \"oh\" even before they say hello!",
+         "Und die Gäste sagen „oh“, noch bevor sie Hallo sagen!",
+         "客人还没问好，就先“哇”一声！"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "bedroom",
+       "examples": [
+        "dans la chambre",
+        "près de mon lit",
+        "sur ma table de nuit",
+        "sur la table de nuit",
+        "à côté de mon lit",
+        "dans la chambre, près de la fenêtre"
+       ],
+       "react": [
+        [
+         "Oh, quel joli réveil !",
+         "Oh, what a lovely way to wake up!",
+         "Oh, was für ein schönes Aufwachen!",
+         "哦，醒来就能看见，真美！"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "sur mon bureau",
+        "dans mon bureau",
+        "au travail",
+        "au bureau",
+        "à côté de mon ordinateur",
+        "sur ma table de travail",
+        "dans mon atelier",
+        "au bureau, pour mes collègues"
+       ],
+       "react": [
+        [
+         "Bonne idée, ça égaie tout !",
+         "Good idea, it brightens everything up!",
+         "Gute Idee, das macht alles freundlicher!",
+         "好主意，整个屋子都亮了！"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, sur la table de la cuisine, pour les voir en mangeant !",
+       "On the kitchen table, to see them while eating!",
+       "Auf dem Küchentisch, um sie beim Essen zu sehen!",
+       "我放在厨房的桌上，吃饭时看得到！"
+      ]
+     ],
+     "taken": [
+      [
+       "Je les change de place tous les jours, elles voyagent.",
+       "I move them around every day, they travel.",
+       "Ich stelle sie jeden Tag woanders hin, sie reisen.",
+       "我每天给它们换地方，让它们也旅旅行。"
+      ],
+      [
+       "Moustache a déjà renversé deux vases, il dit que ce n’est pas lui.",
+       "Moustache has already knocked over two vases, he says it was not him.",
+       "Moustache hat schon zwei Vasen umgeworfen, er sagt, er war es nicht.",
+       "小胡子已经打翻两个花瓶了，它还说不是它干的。"
+      ],
+      [
+       "À la fin, j’en garde une ou deux, séchées dans un gros livre.",
+       "At the end I keep one or two, dried in a big book.",
+       "Am Ende hebe ich ein, zwei auf, getrocknet in einem dicken Buch.",
+       "最后我会留一两朵，夹在厚书里压干。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et tu en offres aussi, des fleurs ?",
+       "And do you give flowers to people too?",
+       "Und verschenkst du auch Blumen?",
+       "你也会送花给别人吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est toujours pour toi, ou parfois pour quelqu’un d’autre ?",
+       "Are they always for you, or sometimes for somebody else?",
+       "Sind sie immer für dich oder manchmal für jemand anderen?",
+       "总是给自己买，还是有时送人？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, à ma mère",
+        "oui, à mes amis",
+        "oui, souvent",
+        "à ma femme",
+        "oui, pour les anniversaires",
+        "parfois pour ma mère",
+        "oui, à ma voisine",
+        "à ma copine",
+        "oui, j'aime ça"
+       ],
+       "react": [
+        [
+         "Oh, tu es quelqu’un qu’on est content de voir arriver !",
+         "Oh, you are somebody people are glad to see coming!",
+         "Oh, dich sieht man bestimmt gern kommen!",
+         "哦，你一来，大家肯定都高兴！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, seulement pour moi",
+        "toujours pour moi",
+        "rarement",
+        "jamais",
+        "non, pas souvent",
+        "pas vraiment",
+        "c'est pour moi",
+        "non, je préfère offrir des livres"
+       ],
+       "react": [
+        [
+         "Tu as bien raison de te gâter, personne ne connaît mieux tes goûts.",
+         "You are right to spoil yourself, nobody knows your taste better.",
+         "Richtig, verwöhn dich ruhig, keiner kennt deinen Geschmack besser.",
+         "对自己好一点没错，谁都没你了解自己的喜好。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "de temps en temps",
+        "ça dépend",
+        "les deux",
+        "pour les grandes occasions",
+        "un peu des deux",
+        "une fois par an",
+        "quand je suis invité"
+       ],
+       "react": [
+        [
+         "Et quand on ne s’y attend pas, c’est encore plus joli.",
+         "And when it is unexpected, it is even lovelier.",
+         "Und wenn man nicht damit rechnet, ist es noch schöner.",
+         "不经意间收到，更让人开心。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, à Odette, et elle me rend toujours le vase avec un gâteau dedans !",
+       "To Odette, and she always gives the vase back with a cake in it!",
+       "Ich Odette, und sie gibt mir die Vase immer mit Kuchen drin zurück!",
+       "我送奥黛特，她还花瓶时总会塞块蛋糕！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, quand on m’en offre, je deviens aussi rouge qu’un coquelicot !",
+       "When I am given flowers, I turn as red as a poppy!",
+       "Wenn ich welche bekomme, werde ich rot wie eine Mohnblume!",
+       "别人送我花，我的脸就红得像罂粟花！"
+      ],
+      [
+       "Un petit bouquet, et on est pardonné pour tous les retards !",
+       "A little bunch, and all your lateness is forgiven!",
+       "Ein kleiner Strauß, und jede Verspätung ist verziehen!",
+       "一小束花，迟到什么的都能被原谅！"
+      ],
+      [
+       "Allez, samedi, je m’en achète un, tu m’as convaincue !",
+       "Right, on Saturday I will buy myself one, you have convinced me!",
+       "So, am Samstag kaufe ich mir einen, du hast mich überzeugt!",
+       "好，星期六我就给自己买一束，你说服我了！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

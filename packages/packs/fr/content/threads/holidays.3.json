@@ -1,0 +1,861 @@
+{
+ "version": 1,
+ "topic": "holidays",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "vacances-en-famille",
+   "level": "B1",
+   "title": [
+    "Les vacances en famille",
+    "Family holidays",
+    "Familienurlaub",
+    "和家人度假"
+   ],
+   "opener": {
+    "examples": [
+     "je pars en vacances avec ma famille",
+     "chaque été, on part ensemble",
+     "l'année dernière, on est partis en famille",
+     "mes meilleures vacances étaient en famille",
+     "pendant les vacances, on loue une maison",
+     "on se retrouve tous pour les vacances",
+     "j'adore les vacances avec mes cousins",
+     "on part toujours en famille l'été"
+    ],
+    "react": [
+     [
+      "Oh, ça me rappelle les nôtres, avec la voiture pleine jusqu’au toit !",
+      "Oh, that reminds me of ours, with the car packed to the roof!",
+      "Oh, das erinnert mich an unsere, mit dem Auto voll bis unters Dach!",
+      "哦，让我想起我们家的假期，车里塞得满满的！"
+     ]
+    ],
+    "keys": [
+     [
+      "vacances",
+      "famille",
+      "partir",
+      "ensemble",
+      "cousins",
+      "parents",
+      "été",
+      "maison"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et chez toi, qui organise tout ça ?",
+       "And who organises it all in your family?",
+       "Und wer organisiert das bei euch alles?",
+       "在你家，这些都是谁安排？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un s’occupe de tout, ou chacun fait sa part ?",
+       "Does somebody look after everything, or does each do their part?",
+       "Kümmert sich jemand um alles, oder macht jeder seinen Teil?",
+       "是有人包办一切，还是各人负责一部分？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "parents",
+       "examples": [
+        "mes parents",
+        "ma mère",
+        "mon père",
+        "maman",
+        "papa",
+        "mes parents s'en occupent",
+        "ma mère s'occupe de tout",
+        "mon père organise tout"
+       ],
+       "react": [
+        [
+         "Alors, toi, tu n’as plus qu’à fermer ta valise.",
+         "Then you only have to close your suitcase.",
+         "Dann musst du nur noch deinen Koffer zumachen.",
+         "那你只要合上行李箱就行了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "me",
+       "examples": [
+        "c'est moi",
+        "moi",
+        "je m'en occupe",
+        "j'organise tout",
+        "je prépare tout",
+        "c'est moi qui réserve",
+        "je fais tout",
+        "je m'occupe de tout"
+       ],
+       "react": [
+        [
+         "Chapeau, c’est du travail !",
+         "Hats off, that is hard work!",
+         "Hut ab, das ist viel Arbeit!",
+         "佩服，这可不轻松！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "chacun",
+        "tout le monde",
+        "chacun sa part",
+        "on s'organise ensemble",
+        "on partage",
+        "tous ensemble",
+        "toute la famille",
+        "on s'accorde"
+       ],
+       "react": [
+        [
+         "Le rêve, chacun fait sa part !",
+         "A dream, everybody does their bit!",
+         "Ein Traum, jeder macht mit!",
+         "真理想，人人都出力！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Chez nous, c’est maman, avec des listes pour tout, même pour les listes.",
+       "At ours it is Mum, with lists for everything, even for the lists.",
+       "Bei uns Mama, mit Listen für alles, sogar für die Listen.",
+       "我们家是妈妈，什么都列清单，连清单都有清单。"
+      ]
+     ],
+     "taken": [
+      [
+       "Il y a toujours quelqu’un qui oublie son maillot, chez nous, c’est papa !",
+       "Somebody always forgets their swimsuit, in our family it is Dad!",
+       "Irgendwer vergisst immer die Badehose, bei uns ist es Papa!",
+       "总有人忘带泳衣，我们家是我爸！"
+      ],
+      [
+       "Mon oncle, lui, tient la carte, et on se perd à chaque fois !",
+       "My uncle holds the map, and we get lost every time!",
+       "Mein Onkel hält die Karte, und wir verfahren uns jedes Mal!",
+       "我叔叔负责看地图，每次都迷路！"
+      ],
+      [
+       "Jeanne partait toujours avec un panier de quoi nourrir tout le train !",
+       "Jeanne always set off with a basket that could feed the whole train!",
+       "Jeanne fuhr immer mit einem Korb los, der für den ganzen Zug gereicht hätte!",
+       "珍妮出门总带一大篮吃的，够喂饱整列火车！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ton moment préféré, là-bas, c’est quoi ?",
+       "And what is your favourite moment there?",
+       "Und was ist dort dein Lieblingsmoment?",
+       "在那儿，你最喜欢什么时候、做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui te plaît, pendant ces vacances ?",
+       "What do you like during those holidays?",
+       "Was gefällt dir in diesem Urlaub?",
+       "那些假期里什么最让你喜欢？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "outside",
+       "examples": [
+        "la plage",
+        "la mer",
+        "la montagne",
+        "les promenades",
+        "nager",
+        "les balades",
+        "être dehors",
+        "faire des randonnées"
+       ],
+       "react": [
+        [
+         "Et le soir, tout le monde est épuisé, les chaussures pleines de sable ou de terre.",
+         "And in the evening everybody is exhausted, shoes full of sand or soil.",
+         "Und abends sind alle platt, mit Sand oder Erde in den Schuhen.",
+         "到晚上大家都累坏了，鞋里全是沙子或泥土。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "together",
+       "examples": [
+        "les repas",
+        "les repas en famille",
+        "parler ensemble",
+        "les soirées",
+        "jouer aux cartes",
+        "les discussions",
+        "rire ensemble",
+        "être tous ensemble",
+        "les repas du soir",
+        "les repas dehors"
+       ],
+       "react": [
+        [
+         "Oui, quand on rit tellement qu’on ne sait plus pourquoi.",
+         "Yes, when you laugh so much that you forget why.",
+         "Ja, wenn man so lacht, dass man nicht mehr weiß, warum.",
+         "对，笑到都忘了为什么笑。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "me reposer",
+        "dormir",
+        "lire",
+        "ne rien faire",
+        "le calme",
+        "prendre mon temps",
+        "me détendre",
+        "la sieste"
+       ],
+       "react": [
+        [
+         "Il faut juste trouver un coin où les cousins ne te trouvent pas !",
+         "You just need a spot where the cousins cannot find you!",
+         "Man muss nur eine Ecke finden, wo einen die Cousins nicht finden!",
+         "只要找个表兄妹找不到你的角落！"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, le matin, un café dehors, quand tout le monde dort encore.",
+       "A coffee outside in the morning, when everybody is still asleep.",
+       "Ich morgens einen Kaffee draußen, wenn alle noch schlafen.",
+       "我喜欢早上在外面喝咖啡，那时大家还在睡。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je me rappelle surtout les odeurs : la crème solaire et le pain chaud.",
+       "I mostly remember the smells: sun cream and warm bread.",
+       "Ich erinnere mich vor allem an die Gerüche: Sonnencreme und warmes Brot.",
+       "我记得最清楚的是气味：防晒霜和热面包。"
+      ],
+      [
+       "Avec mes cousins, on jouait aux cartes jusqu’à minuit, et tout le monde trichait.",
+       "With my cousins we played cards until midnight, and everybody cheated.",
+       "Mit meinen Cousins haben wir bis Mitternacht Karten gespielt, und alle haben geschummelt.",
+       "我和表兄妹打牌打到半夜，人人都作弊。"
+      ],
+      [
+       "Ça passe tellement vite, et déjà, il faut refaire les valises.",
+       "It goes by so fast, and then you have to pack again.",
+       "Das geht so schnell vorbei, und schon muss man wieder packen.",
+       "过得太快了，一转眼又要收拾行李。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "On retourne au même endroit, chez toi, ou ça change ?",
+       "Does your family go back to the same place, or does it change?",
+       "Fahrt ihr immer an denselben Ort, oder wechselt das?",
+       "你们家总去同一个地方，还是会换？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a un endroit où ta famille va toujours ?",
+       "Is there a place your family always goes to?",
+       "Gibt es einen Ort, an den deine Familie immer fährt?",
+       "有没有你们家总去的地方？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "same",
+       "examples": [
+        "toujours au même endroit",
+        "au même endroit",
+        "toujours pareil",
+        "oui, toujours",
+        "chez mes grands-parents",
+        "la même maison chaque année",
+        "oui, à la mer",
+        "au même endroit, à la mer",
+        "dans notre maison",
+        "dans la même maison",
+        "toujours dans la même maison"
+       ],
+       "react": [
+        [
+         "Alors, c’est un peu ta deuxième maison, là-bas !",
+         "Then it is a bit like your second home there!",
+         "Dann ist das fast dein zweites Zuhause!",
+         "那儿简直是你的第二个家了！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "change",
+       "examples": [
+        "ça change",
+        "on change chaque année",
+        "non, on change",
+        "jamais au même endroit",
+        "non, jamais",
+        "un endroit différent",
+        "un nouveau pays chaque année",
+        "ça change tous les ans"
+       ],
+       "react": [
+        [
+         "Au moins, personne ne peut dire « comme d’habitude ».",
+         "At least nobody can say \"as usual\".",
+         "Wenigstens kann keiner sagen: „wie immer“.",
+         "至少没人能说“又是老样子”。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "un peu des deux",
+        "parfois",
+        "ça dépend des années",
+        "souvent au même endroit",
+        "presque toujours",
+        "on alterne",
+        "les deux"
+       ],
+       "react": [
+        [
+         "C’est un bon mélange, un peu d’habitudes et un peu de surprises !",
+         "A good mix, some habits and some surprises!",
+         "Gute Mischung, ein bisschen Gewohnheit und ein bisschen Überraschung!",
+         "搭配得好，有老习惯也有新惊喜！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Nous, longtemps le même village, et la boulangère demandait des nouvelles de tout le monde !",
+       "For a long time the same village, and the baker asked after everybody!",
+       "Bei uns war es lange dasselbe Dorf, und die Bäckerin fragte nach allen!",
+       "我们很多年都去同一个村子，面包店老板娘会问候每个人！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, tant qu’il y a une boulangerie pas loin, je suis tout le monde.",
+       "As long as there is a bakery nearby, I go along with everybody.",
+       "Solange eine Bäckerei in der Nähe ist, fahre ich überall mit.",
+       "只要附近有面包店，去哪儿我都跟着。"
+      ],
+      [
+       "Et chaque fois, quelqu’un raconte les mêmes histoires, c’est obligé !",
+       "And every time somebody tells the same stories, that is a must!",
+       "Und jedes Mal erzählt jemand dieselben Geschichten, das muss so sein!",
+       "而且每次都有人讲老故事，少不了的！"
+      ],
+      [
+       "Il faut faire une photo de groupe chaque année, on rit bien, après.",
+       "You should take a group photo every year, it is good for a laugh later.",
+       "Man sollte jedes Jahr ein Gruppenfoto machen, darüber lacht man später.",
+       "每年都该拍张合影，以后看了会笑的。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tradition-que-j-aime",
+   "level": "B1",
+   "title": [
+    "Une tradition que j’aime",
+    "A tradition I like",
+    "Eine Tradition, die ich mag",
+    "我喜欢的传统"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime une tradition de mon pays",
+     "chez nous, il y a une tradition de Noël",
+     "ma famille a une tradition spéciale",
+     "nous avons un repas traditionnel chaque année",
+     "j'aime les traditions",
+     "on garde une vieille tradition",
+     "dans ma famille, on décore la maison",
+     "j'aime décorer la maison pour les fêtes"
+    ],
+    "react": [
+     [
+      "Oh, j’adore ! Chez nous aussi, il y en a une ou deux auxquelles personne ne touche.",
+      "Oh, I love it! We also have one or two that nobody may touch.",
+      "Oh, wie schön! Bei uns gibt es auch ein, zwei, an denen keiner rüttelt.",
+      "哦，真好！我们家也有一两样谁都不许改的。"
+     ]
+    ],
+    "keys": [
+     [
+      "tradition",
+      "traditions",
+      "traditionnel",
+      "décorer",
+      "décorations",
+      "coutume",
+      "habitude"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et ça dure depuis longtemps, cette histoire ?",
+       "And has that been going on for long?",
+       "Und geht das schon lange so?",
+       "这样已经很久了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça existe depuis longtemps dans ta famille ?",
+       "Has it existed for long in your family?",
+       "Gibt es das schon lange in deiner Familie?",
+       "在你们家，这个传统有很久了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "old",
+       "examples": [
+        "depuis toujours",
+        "depuis des siècles",
+        "depuis très longtemps",
+        "depuis mes grands-parents",
+        "depuis l'enfance de mes parents",
+        "de génération en génération",
+        "depuis ma naissance",
+        "depuis longtemps"
+       ],
+       "react": [
+        [
+         "Alors, personne n’oserait arrêter, j’imagine !",
+         "Then nobody would dare to stop, I imagine!",
+         "Dann würde sich wohl keiner trauen, damit aufzuhören!",
+         "那肯定没人敢停下来吧！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "recent",
+       "examples": [
+        "depuis peu",
+        "depuis quelques années",
+        "c'est nouveau",
+        "depuis que j'ai des enfants",
+        "depuis dix ans",
+        "depuis cinq ans",
+        "depuis l'an dernier"
+       ],
+       "react": [
+        [
+         "J’aime bien, il faut bien que quelqu’un commence.",
+         "I like that, somebody has to start.",
+         "Gefällt mir, irgendwer muss ja anfangen.",
+         "我喜欢，总得有人开个头。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "unknown",
+       "examples": [
+        "je ne sais pas",
+        "je ne sais plus",
+        "on ne sait pas",
+        "depuis toujours, je crois",
+        "personne ne sait",
+        "je ne connais pas l'histoire",
+        "c'est ancien, mais je ne sais pas",
+        "je ne me souviens pas"
+       ],
+       "react": [
+        [
+         "Il faudrait demander au plus vieux de la famille, il inventera quelque chose.",
+         "You should ask the oldest in the family, they will make something up.",
+         "Da müsste man den Ältesten in der Familie fragen, der erfindet schon was.",
+         "得问问家里最年长的人，他准能编出个来历。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Chez nous, Noël finit toujours en chansons, depuis que je suis petite.",
+       "At ours Christmas always ends in songs, since I was small.",
+       "Bei uns endet Weihnachten immer mit Liedern, seit ich klein bin.",
+       "在我家，圣诞总是以唱歌收尾，从我小时候就这样。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez nous, ça change un peu chaque année, et maman dit que non.",
+       "At ours it changes a little every year, and Mum says it does not.",
+       "Bei uns ändert sich jedes Jahr etwas, und Mama streitet es ab.",
+       "我们家每年都会变一点，我妈偏说没变。"
+      ],
+      [
+       "J’aime surtout la veille, quand toute la maison sent déjà bon.",
+       "I especially like the day before, when the whole house already smells good.",
+       "Ich mag vor allem den Tag davor, wenn das ganze Haus schon duftet.",
+       "我最喜欢前一天，整个屋子已经香喷喷的。"
+      ],
+      [
+       "La soupe de Jeanne, par exemple : si je change un légume, papa le remarque !",
+       "Jeanne’s soup, for example: if I change one vegetable, Dad notices!",
+       "Jeannes Suppe zum Beispiel: Wenn ich ein Gemüse ändere, merkt Papa das!",
+       "比如珍妮的汤：我换一样蔬菜，爸爸都能尝出来！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu aimerais garder ça plus tard, chez toi ?",
+       "And would you like to keep that later, in your own home?",
+       "Und möchtest du das später bei dir zu Hause beibehalten?",
+       "以后在你自己家，你也想保留这个习惯吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu veux la garder pour la suite, avec d’autres ?",
+       "Do you want to keep it for the future, with others?",
+       "Willst du sie für später behalten, mit anderen?",
+       "你想把它留给以后，和其他人一起延续吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "oui, je voudrais",
+        "oui, à mes enfants",
+        "oui, pour la suite",
+        "oui, je veux la garder",
+        "oui, c'est important",
+        "oui, à ma famille"
+       ],
+       "react": [
+        [
+         "Alors, dans trente ans, les plus jeunes te demanderont comment on fait.",
+         "Then in thirty years the young ones will ask you how it is done.",
+         "Dann fragen dich die Jüngeren in dreißig Jahren, wie das geht.",
+         "那三十年后，年轻人就该来问你怎么做了。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, je ne crois pas",
+        "non, c'est fini",
+        "pas sûr",
+        "non, ça ne m'intéresse pas",
+        "non, je préfère d'autres choses",
+        "je ne pense pas"
+       ],
+       "react": [
+        [
+         "Tu as bien le droit !",
+         "You have every right!",
+         "Das darfst du natürlich!",
+         "当然可以！"
+        ]
+       ],
+       "answer": "no",
+       "next": "s3"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "peut-être",
+        "je ne sais pas",
+        "ça dépend",
+        "pourquoi pas",
+        "un jour, peut-être",
+        "si on me le demande",
+        "je verrai",
+        "si ça marche"
+       ],
+       "react": [
+        [
+         "On verra bien ! Souvent, ça revient tout seul, le jour venu.",
+         "We will see! It often comes back by itself when the day comes.",
+         "Mal sehen! Oft kommt es am Tag selbst ganz von allein wieder.",
+         "到时候再说！那天一到，往往自然就想起来了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, oui : la soupe de Jeanne, je la fais déjà pour Hugo !",
+       "I do: I already make Jeanne’s soup for Hugo!",
+       "Ich ja: Jeannes Suppe koche ich schon für Hugo!",
+       "我会的：珍妮的汤，我已经在做给雨果喝了！"
+      ]
+     ],
+     "taken": [
+      [
+       "Hugo connaît déjà nos chansons par cœur, surtout les mauvaises.",
+       "Hugo already knows our songs by heart, especially the bad ones.",
+       "Hugo kann unsere Lieder schon auswendig, vor allem die schlechten.",
+       "雨果已经会背我们的歌了，尤其是难听的那几首。"
+      ],
+      [
+       "J’ai recopié les recettes de Jeanne dans mon carnet, avec les taches.",
+       "I copied Jeanne’s recipes into my notebook, stains included.",
+       "Ich habe Jeannes Rezepte in mein Heft abgeschrieben, samt Flecken.",
+       "我把珍妮的菜谱抄进本子里，连污渍都有。"
+      ],
+      [
+       "Même loin des siens, on peut garder un petit bout de tout ça.",
+       "Even far from your family you can keep a little piece of it all.",
+       "Auch weit weg von der Familie kann man ein Stückchen davon behalten.",
+       "就算离家很远，也能留住其中一小部分。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et il y a un plat qui va avec, bien sûr ?",
+       "And there is a dish that goes with it, of course?",
+       "Und dazu gehört natürlich ein bestimmtes Essen?",
+       "当然还得配一道菜吧？"
+      ]
+     ],
+     "again": [
+      [
+       "On mange quoi, ce jour-là, dans ta famille ?",
+       "What does your family eat that day?",
+       "Was isst deine Familie an dem Tag?",
+       "那天你们家吃什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "savoury",
+       "examples": [
+        "de la soupe",
+        "du poisson",
+        "de la viande",
+        "du poulet",
+        "du riz",
+        "des raviolis",
+        "de l'oie",
+        "un grand repas",
+        "des légumes",
+        "un plat traditionnel"
+       ],
+       "react": [
+        [
+         "Mmh, j’en veux une assiette !",
+         "Mmm, I want a plateful!",
+         "Mmh, davon will ich einen Teller!",
+         "嗯，给我来一盘！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sweet",
+       "examples": [
+        "un gâteau",
+        "des biscuits",
+        "du chocolat",
+        "des gâteaux",
+        "une tarte",
+        "des crêpes",
+        "des bonbons",
+        "un dessert spécial",
+        "des petits gâteaux"
+       ],
+       "react": [
+        [
+         "Oh, et je parie qu’il n’en reste plus une miette le soir !",
+         "Oh, and I bet there is not a crumb left by evening!",
+         "Oh, und ich wette, abends ist kein Krümel mehr übrig!",
+         "哦，我敢说到晚上一点渣都不剩！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "non",
+        "rien de spécial",
+        "pas vraiment",
+        "non, on mange comme d'habitude",
+        "rien",
+        "non, pas de plat",
+        "ça dépend",
+        "ça change",
+        "je ne sais pas"
+       ],
+       "react": [
+        [
+         "Alors, il y a une place à prendre, propose quelque chose.",
+         "Then there is an opening, suggest something.",
+         "Dann ist da noch was frei, schlag etwas vor.",
+         "那正好有空位，你来提议一道吧。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Chez nous, une bûche au chocolat que Léa rate avec beaucoup d’amour.",
+       "At ours a chocolate log that Léa gets wrong with a lot of love.",
+       "Bei uns eine Schokoladenrolle, die Léa mit viel Liebe verpatzt.",
+       "我们家是巧克力树桩蛋糕，蕾雅每次都满怀爱意地做砸。"
+      ]
+     ],
+     "taken": [
+      [
+       "Tu me donnes faim, avec tes histoires de famille !",
+       "You are making me hungry with your family stories!",
+       "Du machst mich hungrig mit deinen Familiengeschichten!",
+       "听你讲家里的事，我都饿了！"
+      ],
+      [
+       "Dans dix ans, rien que l’odeur te ramènera là-bas.",
+       "In ten years the smell alone will take you back there.",
+       "In zehn Jahren bringt dich allein der Duft wieder dorthin zurück.",
+       "十年后，光是闻到味道你就会想起那时候。"
+      ],
+      [
+       "Il faudrait que tu l’écrives, avant que quelqu’un change la recette !",
+       "You should write it down before somebody changes the recipe!",
+       "Schreib es lieber auf, bevor jemand das Rezept ändert!",
+       "你该把它写下来，免得有人改了做法！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

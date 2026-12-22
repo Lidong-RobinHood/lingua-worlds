@@ -74,3 +74,8 @@
 - New pack data: `content/threads/*.json` (hosted, not bundled), `threadRules` and `danger` in `content/chat/chat.json`, new `cues.change`.
 - One topic (food, 10 threads per language) is written as the model; the other topics are written file by file by following §10.
 - The learner's level (A1/A2/B1) is read from the learner model by the chat screen; the engine default is A2.
+
+## Addendum (22 Dec 2026): not knowing and not understanding
+- "I don't know" is never read as "no", and a bare "no" never lands in a group of "I don't know" answers.
+- "I don't know" does not end a thread: the partner gives their own answer to the question and the talk goes on.
+- "I did not understand" / "say it again" (optional pack cue list `lost`) brings the same question back in other words, once; the next time the partner answers it and moves on.

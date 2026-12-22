@@ -281,10 +281,10 @@ export class ThreadLibrary {
     await Promise.all(files.map((f) => this.load(f)));
   }
 
-  // ---- shortlist of opener candidates (cheap): threads that share a content token (or a character pair) with the line
+  // ---- shortlist of opener candidates (cheap): threads that share a content token (or a character pair) with the line; a rare word ("mer", "bus") counts more than a common one
   private keysOf(p: Prepared): string[] {
     if (p.chars) return [...p.grams];
-    return p.tokens.filter((t) => Array.from(t).length >= 4).map((t) => t.slice(0, 5));
+    return p.tokens.filter((t) => Array.from(t).length >= 3).map((t) => t.slice(0, 5));
   }
   buildShortlist(prep: (s: string) => Prepared): void {
     const inv = new Map<string, Set<string>>();
@@ -297,10 +297,16 @@ export class ThreadLibrary {
         }
     this.inv = inv;
   }
-  shortlist(line: Prepared, prep: (s: string) => Prepared, max = 14): ThreadIndexEntry[] {
+  shortlist(line: Prepared, prep: (s: string) => Prepared, max = 20): ThreadIndexEntry[] {
     if (!this.inv) this.buildShortlist(prep);
     const score = new Map<string, number>();
-    for (const k of this.keysOf(line)) for (const id of this.inv!.get(k) ?? []) score.set(id, (score.get(id) ?? 0) + 1);
+    const all = this.index.threads.length;
+    for (const k of new Set(this.keysOf(line))) {
+      const ids = this.inv!.get(k);
+      if (!ids) continue;
+      const w = Math.log(1 + all / ids.size);
+      for (const id of ids) score.set(id, (score.get(id) ?? 0) + w);
+    }
     return [...score.entries()]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .slice(0, max)

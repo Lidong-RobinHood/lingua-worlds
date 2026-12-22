@@ -1,0 +1,824 @@
+{
+ "version": 1,
+ "topic": "weather",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "le-temps-chez-moi",
+   "level": "B1",
+   "title": [
+    "Le temps chez toi",
+    "The weather where you live",
+    "Das Wetter bei dir",
+    "你那边的天气"
+   ],
+   "opener": {
+    "examples": [
+     "chez moi, il fait très chaud en été et très froid en hiver",
+     "dans mon pays, le temps change vite",
+     "chez moi, il pleut presque tous les jours",
+     "le temps est assez doux dans ma région",
+     "chez moi, c'est un climat sec",
+     "dans mon pays, il y a quatre saisons bien marquées",
+     "dans ma ville, il neige souvent",
+     "il fait toujours beau là où j'habite"
+    ],
+    "react": [
+     [
+      "Ah, voilà un sujet qu’on adore à Lyon, on en parle tous les jours !",
+      "Ah, there is a topic we love in Lyon, we talk about it every day!",
+      "Ah, das Thema lieben wir in Lyon, darüber reden wir jeden Tag!",
+      "啊，这可是里昂人最爱的话题，我们天天聊！"
+     ]
+    ],
+    "keys": [
+     [
+      "climat",
+      "pays",
+      "région",
+      "saisons",
+      "temps",
+      "température",
+      "neige",
+      "sec",
+      "humide"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que les gens font, chez toi, quand il fait mauvais ?",
+       "What do people do where you live when the weather is bad?",
+       "Was machen die Leute bei dir, wenn das Wetter schlecht ist?",
+       "你们那儿的人遇到坏天气会做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Que font les gens, chez toi, quand le temps est vilain ?",
+       "What do people do at yours when the weather is nasty?",
+       "Was tun die Leute bei dir bei schlechtem Wetter?",
+       "你们那儿天气不好时，人们做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "ils restent à la maison",
+        "les gens restent chez eux",
+        "on reste dedans",
+        "on regarde la télé",
+        "on cuisine",
+        "on dort",
+        "on se repose",
+        "on lit des livres"
+       ],
+       "react": [
+        [
+         "C’est partout pareil : une couverture, quelque chose de chaud, et on attend.",
+         "It is the same everywhere: a blanket, something warm, and you wait.",
+         "Das ist überall gleich: eine Decke, etwas Warmes, und dann wartet man.",
+         "哪儿都一样：盖条毯子，喝点热的，等着就好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "on sort quand même",
+        "on va au café",
+        "on sort avec un parapluie",
+        "ils vont au travail comme d'habitude",
+        "on se promène",
+        "on va au restaurant",
+        "on voit des amis",
+        "on va au marché"
+       ],
+       "react": [
+        [
+         "Bravo ! Ici, trois gouttes, et tout le monde court se cacher.",
+         "Well done! Here, three drops, and everybody runs for cover.",
+         "Bravo! Hier fallen drei Tropfen, und alle rennen weg.",
+         "真棒！我们这儿掉三滴雨，大家就都跑去躲了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "rien de spécial",
+        "ça dépend",
+        "rien",
+        "les gens s'en fichent",
+        "la même chose qu'avant",
+        "on ne change rien",
+        "je ne sais pas",
+        "les gens font comme d'habitude"
+       ],
+       "react": [
+        [
+         "C’est l’habitude, on ne regarde même plus par la fenêtre !",
+         "That is habit, you do not even look out of the window any more!",
+         "Das ist die Gewohnheit, man schaut nicht mal mehr aus dem Fenster!",
+         "习惯了，连窗外都懒得看了！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place",
+      "any"
+     ],
+     "back": [
+      [
+       "Ici, tout le monde va dans les cafés ou chez des amis, et on joue aux cartes !",
+       "Here everybody goes to cafés or to friends’ and we play cards!",
+       "Hier gehen alle in Cafés oder zu Freunden, und man spielt Karten!",
+       "这儿大家去咖啡馆或朋友家，玩纸牌！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, j’avoue, j’attends que ça passe avec un livre et un thé.",
+       "I admit, I wait for it to pass with a book and some tea.",
+       "Ich gebe zu, ich warte mit einem Buch und einem Tee, bis es vorbei ist.",
+       "说实话，我就拿本书、泡杯茶，等它过去。"
+      ],
+      [
+       "Jeanne notait la pluie dans son carnet, juste à côté des recettes !",
+       "Jeanne wrote down the rain in her notebook, right next to the recipes!",
+       "Jeanne notierte den Regen in ihrem Heft, gleich neben den Rezepten!",
+       "珍妮在她的本子里记下雨天，就在食谱旁边！"
+      ],
+      [
+       "Ici, quand le brouillard arrive sur la Saône, tout devient silencieux !",
+       "Here, when the fog comes onto the Saône, everything goes quiet!",
+       "Wenn hier der Nebel über die Saône kommt, wird alles still!",
+       "这儿，雾飘到索恩河上，一切都安静下来！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et toi, tu t’adaptes facilement à ce temps ?",
+       "And you, do you adapt easily to this weather?",
+       "Und du, gewöhnst du dich leicht an dieses Wetter?",
+       "你很容易适应这种天气吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ce temps, ça te va bien, ou plutôt pas ?",
+       "Does this weather suit you, or rather not?",
+       "Passt dir dieses Wetter, oder eher nicht?",
+       "这种天气你适应，还是不太适应？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien",
+        "oui, je m'adapte facilement",
+        "oui, j'y suis habitué",
+        "oui, c'est normal pour moi",
+        "oui, ça me va",
+        "oui, depuis toujours",
+        "je suis né ici"
+       ],
+       "react": [
+        [
+         "Tu as de la chance, moi, je râle à chaque changement.",
+         "Lucky you, I grumble at every change.",
+         "Du hast es gut, ich meckere bei jedem Wetterwechsel.",
+         "真好，天气一变我就抱怨。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, j'ai du mal",
+        "c'est difficile pour moi",
+        "non, je n'aime pas",
+        "non, c'est dur",
+        "pas du tout",
+        "non, il fait trop chaud"
+       ],
+       "react": [
+        [
+         "Je te comprends, parfois, on voudrait partir et revenir à la saison suivante.",
+         "I understand, sometimes you would like to leave and come back the next season.",
+         "Versteh ich, manchmal möchte man wegfahren und erst zur nächsten Jahreszeit wiederkommen.",
+         "我理解，有时真想走开，等下个季节再回来。"
+        ]
+       ],
+       "answer": "no",
+       "next": "s3"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "un peu",
+        "ça va",
+        "on s'habitue",
+        "petit à petit",
+        "je m'habitue",
+        "peu à peu",
+        "il faut du temps"
+       ],
+       "react": [
+        [
+         "Oui, et un jour, on se surprend à trouver ça normal.",
+         "Yes, and one day you catch yourself finding it normal.",
+         "Ja, und eines Tages findet man es plötzlich ganz normal.",
+         "是啊，某天会突然发现自己已经习惯了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, je m’habitue au froid, mais pas à la chaleur !",
+       "I get used to cold, but not to heat!",
+       "An die Kälte gewöhne ich mich, aber nicht an die Hitze!",
+       "我能适应冷，但适应不了热！"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque année, la première neige me surprend comme si c’était nouveau.",
+       "Every year the first snow surprises me as if it were new.",
+       "Mich überrascht der erste Schnee jedes Jahr, als wäre er etwas Neues.",
+       "每年第一场雪，我都像头一次见一样惊讶。"
+      ],
+      [
+       "Il faut bien faire avec, on ne peut pas se plaindre au directeur !",
+       "You have to live with it, you cannot complain to the manager!",
+       "Man muss damit leben, beim Chef beschweren kann man sich nicht!",
+       "只能接受，又没法找经理投诉！"
+      ],
+      [
+       "Ma mère dit que le problème, ce n’est jamais le temps, ce sont les chaussures !",
+       "My mother says the problem is never the weather, it is the shoes!",
+       "Meine Mutter sagt, das Problem ist nie das Wetter, sondern die Schuhe!",
+       "我妈说，问题从来不在天气，而在鞋子！"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Tu pourrais vivre dans un endroit où c’est l’été toute l’année ?",
+       "Could you live somewhere where it is summer all year round?",
+       "Könntest du an einem Ort leben, wo das ganze Jahr Sommer ist?",
+       "你能住在一年四季都是夏天的地方吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Un pays sans hiver, ça te plairait ?",
+       "Would you like a country without winter?",
+       "Würde dir ein Land ohne Winter gefallen?",
+       "没有冬天的国家，你喜欢吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "oui, j'adore la chaleur",
+        "oui, sans problème",
+        "oui, avec la mer",
+        "j'aimerais bien",
+        "oui, je déteste le froid",
+        "oui, pourquoi pas",
+        "avec plaisir",
+        "je vis déjà comme ça"
+       ],
+       "react": [
+        [
+         "Alors, je viendrai te voir en janvier, prépare le parasol.",
+         "Then I will visit you in January, get the parasol ready.",
+         "Dann besuche ich dich im Januar, stell schon mal den Sonnenschirm auf.",
+         "那我一月来看你，准备好遮阳伞。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, j'aime les saisons",
+        "non, trop chaud",
+        "non, j'aime la neige",
+        "pas toute l'année",
+        "non, c'est ennuyeux",
+        "pas du tout",
+        "non, l'hiver me manquerait",
+        "je ne crois pas",
+        "non, j'ai besoin du froid"
+       ],
+       "react": [
+        [
+         "On est d’accord, il faut un peu de froid pour aimer le chocolat chaud.",
+         "We agree, you need a bit of cold to enjoy hot chocolate.",
+         "Da sind wir uns einig, ohne Kälte macht heiße Schokolade keinen Spaß.",
+         "同意，得冷一点，热巧克力才好喝。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Oh non ! Sans automne, mes écharpes ne serviraient plus à rien.",
+       "Oh no! Without autumn my scarves would be no use any more.",
+       "Oh nein! Ohne Herbst bräuchte ich meine Schals gar nicht mehr.",
+       "哦不！没有秋天，我的围巾就全没用了。"
+      ]
+     ],
+     "taken": [
+      [
+       "En vacances, oui, mais toute l’année, c’est une autre histoire !",
+       "On holiday, yes, but all year round is another story!",
+       "Im Urlaub ja, aber das ganze Jahr ist eine andere Geschichte!",
+       "度假可以，一整年就是另一回事了！"
+      ],
+      [
+       "Ça dépend surtout s’il y a la mer à côté, je trouve.",
+       "It mostly depends on whether the sea is nearby, I think.",
+       "Das hängt vor allem davon ab, ob das Meer in der Nähe ist, finde ich.",
+       "我觉得主要看旁边有没有海。"
+      ],
+      [
+       "Il faudrait essayer un mois, pour voir qui craque en premier.",
+       "We should try it for a month, to see who gives in first.",
+       "Man müsste es einen Monat testen und schauen, wer zuerst aufgibt.",
+       "得试一个月，看谁先受不了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "premier-beau-jour",
+   "level": "B1",
+   "title": [
+    "Le premier beau jour",
+    "The first fine day",
+    "Der erste schöne Tag",
+    "第一个好天"
+   ],
+   "opener": {
+    "examples": [
+     "hier, c'était le premier beau jour",
+     "l'année dernière, j'ai fêté le premier soleil",
+     "samedi dernier, il faisait enfin beau",
+     "hier, j'ai mis ma première robe légère",
+     "l'autre jour, c'était un grand soleil",
+     "hier, je suis sortie sans manteau",
+     "le week-end dernier, c'était la première chaleur",
+     "hier, c'était enfin le printemps"
+    ],
+    "react": [
+     [
+      "Oh, après tout ce gris, ça devait faire un bien fou !",
+      "Oh, after all that grey, it must have felt so good!",
+      "Oh, nach all dem Grau muss das richtig gutgetan haben!",
+      "哦，灰蒙蒙了那么久，那一定舒服极了！"
+     ]
+    ],
+    "keys": [
+     [
+      "premier",
+      "beau",
+      "soleil",
+      "printemps",
+      "chaleur",
+      "hier",
+      "sorti"
+     ]
+    ],
+    "next": "s1"
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu as fait, ce jour-là ?",
+       "What did you do that day?",
+       "Was hast du an dem Tag gemacht?",
+       "那天你做了什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Comment tu as passé cette journée ?",
+       "How did you spend that day?",
+       "Wie hast du diesen Tag verbracht?",
+       "你那天是怎么过的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "out",
+       "examples": [
+        "je suis sortie",
+        "j'ai marché dehors",
+        "je me suis promené",
+        "je suis allé au parc",
+        "j'ai fait une longue balade",
+        "on est allés au bord de l'eau",
+        "j'ai fait du vélo",
+        "nous sommes sortis toute la journée"
+       ],
+       "react": [
+        [
+         "Je te comprends, impossible de rester enfermé un jour pareil.",
+         "I understand, you cannot stay inside on a day like that.",
+         "Versteh ich, an so einem Tag kann man unmöglich drinnen bleiben.",
+         "我理解，那样的日子哪能待在屋里。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "friends",
+       "examples": [
+        "j'ai vu des amis",
+        "on a mangé dehors",
+        "un pique-nique avec des amis",
+        "on a bu un verre en terrasse",
+        "j'ai invité ma famille",
+        "j'ai vu ma famille",
+        "j'ai déjeuné avec des amis",
+        "on a fait un barbecue"
+       ],
+       "react": [
+        [
+         "Et tout le monde a eu la même idée, j’imagine !",
+         "And everybody had the same idea, I imagine!",
+         "Und alle hatten dieselbe Idee, nehme ich an!",
+         "我猜大家都想到一块儿去了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "je suis restée chez moi",
+        "j'ai ouvert les fenêtres",
+        "j'ai lu au soleil",
+        "j'ai fait le ménage",
+        "j'ai dormi",
+        "j'ai rangé la maison",
+        "j'ai simplement regardé dehors",
+        "je n'ai rien fait de spécial"
+       ],
+       "react": [
+        [
+         "Rien qu’avec les fenêtres ouvertes, la maison change déjà d’odeur !",
+         "Just with the windows open, the house already smells different!",
+         "Allein mit offenen Fenstern riecht die Wohnung schon ganz anders!",
+         "光是开着窗，屋里的气味就不一样了！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place",
+      "any"
+     ],
+     "back": [
+      [
+       "Moi, j’ai pris mon café sur le balcon, et j’ai oublié l’heure.",
+       "I had my coffee on the balcony and forgot the time.",
+       "Ich habe meinen Kaffee auf dem Balkon getrunken und die Zeit vergessen.",
+       "我在阳台上喝了咖啡，忘了时间。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez moi, ce jour-là, les voisins sortent tous sur leur balcon !",
+       "At mine, on that day all the neighbours come out on their balcony!",
+       "Bei mir kommen an so einem Tag alle Nachbarn auf den Balkon!",
+       "那天，我们的邻居都跑到阳台上！"
+      ],
+      [
+       "Moi, j’ai tendance à mettre ma première crème solaire trop tôt !",
+       "I tend to put on my first sun cream too early!",
+       "Ich neige dazu, die erste Sonnencreme zu früh aufzutragen!",
+       "我总是把第一次防晒霜擦得太早！"
+      ],
+      [
+       "À la boutique, même Nadine a laissé la porte ouverte pour le soleil.",
+       "At the shop even Nadine left the door open for the sun.",
+       "Im Laden hat sogar Nadine die Tür für die Sonne offen gelassen.",
+       "店里连娜丁也把门敞开，好让阳光进来。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et qu’est-ce que tu as ressenti, après ce long hiver ?",
+       "And what did you feel after this long winter?",
+       "Und was hast du nach diesem langen Winter gespürt?",
+       "在漫长的冬天之后，你有什么感觉？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça t’a fait quoi, ce premier soleil ?",
+       "What did that first sun do to you?",
+       "Was hat dir die erste Sonne gemacht?",
+       "这第一缕阳光让你有什么感觉？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "happy",
+       "examples": [
+        "j'étais contente",
+        "j'étais très heureuse",
+        "j'ai été heureux",
+        "ça m'a fait du bien",
+        "j'étais de bonne humeur",
+        "j'avais le sourire",
+        "j'étais joyeux",
+        "j'ai ressenti de la joie"
+       ],
+       "react": [
+        [
+         "Et on sourit à tout le monde dans la rue, même au facteur.",
+         "And you smile at everybody in the street, even the postman.",
+         "Und man lächelt alle auf der Straße an, sogar den Briefträger.",
+         "在街上见谁都笑，连邮递员也不例外。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "energy",
+       "examples": [
+        "j'avais de l'énergie",
+        "j'étais en forme",
+        "j'avais envie de marcher",
+        "j'avais envie de bouger",
+        "j'étais pleine d'énergie",
+        "j'ai voulu sortir",
+        "j'avais envie de tout faire",
+        "je me sentais léger"
+       ],
+       "react": [
+        [
+         "Moi, ça dure deux heures, et puis je m’endors au soleil.",
+         "With me it lasts two hours, and then I fall asleep in the sun.",
+         "Bei mir hält das zwei Stunden, dann schlafe ich in der Sonne ein.",
+         "我能兴奋两个小时，然后就在太阳下睡着了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "j'étais calme",
+        "j'étais tranquille",
+        "je me sentais bien",
+        "j'étais détendue",
+        "rien de spécial",
+        "j'étais reposé",
+        "c'était paisible",
+        "j'ai pris mon temps"
+       ],
+       "react": [
+        [
+         "C’est bien aussi, juste fermer les yeux et sentir la chaleur.",
+         "That is good too, just closing your eyes and feeling the warmth.",
+         "Auch schön, einfach die Augen zumachen und die Wärme spüren.",
+         "也很好，就闭上眼睛，感受那份暖意。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "feeling",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, j’avais envie de chanter, alors j’ai chanté, faux.",
+       "I felt like singing, so I sang, out of tune.",
+       "Ich hatte Lust zu singen, also habe ich gesungen, falsch.",
+       "我想唱歌，就唱了，还跑调。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ce jour-là, je trouve tout le monde beau, même mon oncle !",
+       "On that day I find everybody handsome, even my uncle!",
+       "An so einem Tag finde ich alle schön, sogar meinen Onkel!",
+       "那一天我看谁都顺眼，连我叔叔也是！"
+      ],
+      [
+       "Le soir, j’ai mangé sur le balcon avec un pull, juste pour en profiter !",
+       "In the evening I ate on the balcony in a jumper, just to enjoy it!",
+       "Abends habe ich im Pulli auf dem Balkon gegessen, nur um es zu genießen!",
+       "晚上我穿着毛衣在阳台上吃饭，就为了多享受一会儿！"
+      ],
+      [
+       "Dans la rue, tout le monde se parle plus facilement, ces jours-là.",
+       "In the street everybody talks more easily on days like that.",
+       "Auf der Straße reden an solchen Tagen alle leichter miteinander.",
+       "那样的日子，街上的人都更爱搭话。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et tu as rangé tes gros pulls tout de suite après ?",
+       "And did you put your thick jumpers away right after?",
+       "Und hast du danach gleich die dicken Pullis weggeräumt?",
+       "之后你马上就把厚毛衣收起来了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tes affaires d’hiver, tu les as déjà mises au fond du placard ?",
+       "Have you already put your winter things at the back of the wardrobe?",
+       "Hast du deine Wintersachen schon ganz hinten in den Schrank gelegt?",
+       "冬天的衣服，你已经收到柜子最里面了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, tout de suite",
+        "oui, le soir même",
+        "oui, bien sûr",
+        "presque tous",
+        "oui, avec plaisir",
+        "oui, dans un carton",
+        "j'ai tout rangé",
+        "oui, trop vite"
+       ],
+       "react": [
+        [
+         "Et bien sûr, il a refait froid la semaine d’après, avoue.",
+         "And of course it turned cold again the week after, admit it.",
+         "Und natürlich wurde es eine Woche später wieder kalt, gib es zu.",
+         "然后下个星期肯定又冷了，承认吧。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas encore",
+        "non, il fait encore froid",
+        "non, j'attends",
+        "non, je suis prudent",
+        "jamais avant mai",
+        "non, je les mets encore",
+        "non, je n'ai pas eu le temps",
+        "non, le matin il fait froid"
+       ],
+       "react": [
+        [
+         "C’est plus prudent, l’hiver revient toujours dire au revoir.",
+         "That is wiser, winter always comes back to say goodbye.",
+         "Besser so, der Winter kommt immer noch mal zum Tschüssagen vorbei.",
+         "这样更稳妥，冬天总要再回来道个别。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, oui, et deux jours après, je cherchais mon écharpe partout !",
+       "I did, and two days later I was looking everywhere for my scarf!",
+       "Ich ja, und zwei Tage später habe ich überall meinen Schal gesucht!",
+       "我收了，结果两天后到处找围巾！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, ils restent sur une chaise jusqu’en juin, on ne sait jamais !",
+       "Mine stay on a chair until June, you never know!",
+       "Meine liegen bis Juni auf einem Stuhl, man weiß ja nie!",
+       "我的就放在椅子上，一直到六月，以防万一！"
+      ],
+      [
+       "Fermer l’armoire sur les gros manteaux, quel plaisir !",
+       "Closing the wardrobe on the heavy coats, what a pleasure!",
+       "Den Schrank mit den dicken Mänteln zuzumachen, das tut gut!",
+       "把厚大衣关进衣柜里，真痛快！"
+      ],
+      [
+       "Il y a toujours un gros pull qu’on garde pour les soirées fraîches.",
+       "There is always one thick jumper you keep for cool evenings.",
+       "Einen dicken Pulli behält man immer für kühle Abende draußen.",
+       "总有一件厚毛衣要留给微凉的夜晚。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

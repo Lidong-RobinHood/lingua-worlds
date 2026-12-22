@@ -1,0 +1,919 @@
+{
+ "version": 1,
+ "topic": "pets",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "animal-d-enfance",
+   "level": "A2",
+   "title": [
+    "Un animal de mon enfance",
+    "A pet from my childhood",
+    "Ein Tier aus meiner Kindheit",
+    "童年的小动物"
+   ],
+   "opener": {
+    "examples": [
+     "quand j'étais petit, j'avais un chien",
+     "enfant, j'avais un chat",
+     "petite, j'avais un lapin",
+     "j'avais un poisson rouge quand j'étais enfant",
+     "mon premier animal, c'était un chat",
+     "chez moi, il y avait toujours un chien",
+     "quand j'étais petit, on avait un oiseau",
+     "j'ai eu un hamster quand j'étais enfant"
+    ],
+    "react": [
+     [
+      "Oh, c’est mignon ! On n’oublie jamais son premier animal.",
+      "Oh, that is sweet! You never forget your first pet.",
+      "Oh, wie süß! Sein erstes Tier vergisst man nie.",
+      "哦，真可爱！第一只宠物永远忘不了。"
+     ]
+    ],
+    "keys": [
+     [
+      "enfant",
+      "petit",
+      "petite",
+      "enfance",
+      "avait",
+      "avais",
+      "premier animal"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Il s’appelait comment ?",
+       "What was he called?",
+       "Wie hieß er?",
+       "它叫什么名字？"
+      ]
+     ],
+     "again": [
+      [
+       "Quel nom tu lui avais donné ?",
+       "What name had you given him?",
+       "Welchen Namen hattest du ihm gegeben?",
+       "你给它起了什么名字？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "classic",
+       "examples": [
+        "Médor",
+        "Rex",
+        "Minou",
+        "Nemo",
+        "Tigrou",
+        "Max",
+        "Filou",
+        "Pompon"
+       ],
+       "react": [
+        [
+         "Ah, j’aime bien, ça sonne bien !",
+         "Ah, I like it, it sounds good!",
+         "Ah, gefällt mir, das klingt gut!",
+         "啊，我喜欢，真好听！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "Biscuit",
+        "Chocolat",
+        "Caramel",
+        "Noisette",
+        "Cannelle",
+        "Bonbon",
+        "Nougat",
+        "Pépite"
+       ],
+       "react": [
+        [
+         "Haha, on avait faim, dans ta famille ! Léa aussi, avec son Nougat.",
+         "Haha, your family was hungry! So was Léa, with her Nougat.",
+         "Haha, in deiner Familie hatte man Hunger! Bei Léa auch, mit ihrem Nougat.",
+         "哈哈，你们家的人是饿了吧！蕾雅也一样，她的狗叫牛轧糖。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "forgot",
+       "examples": [
+        "je ne me souviens plus",
+        "j'ai oublié",
+        "il n'avait pas de nom",
+        "on l'appelait « le chat »",
+        "je ne sais plus",
+        "aucun nom",
+        "pas de nom",
+        "je ne m'en souviens pas"
+       ],
+       "react": [
+        [
+         "Pas grave, tu te souviens de lui, et c’est ce qui compte.",
+         "Never mind, you remember him, and that is what counts.",
+         "Macht nichts, du erinnerst dich an ihn, und das zählt.",
+         "没关系，你还记得它就好。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Chez Jeanne, ma grand-mère, il y avait Gaston, une tortue qui mangeait mes fraises.",
+       "At my grandmother Jeanne’s there was Gaston, a tortoise who ate my strawberries.",
+       "Bei Jeanne, meiner Großmutter, gab es Gaston, eine Schildkröte, die meine Erdbeeren fraß.",
+       "我外婆珍妮家有只乌龟叫加斯东，专吃我的草莓。"
+      ]
+     ],
+     "taken": [
+      [
+       "À cet âge-là, moi, je voulais tout appeler « Princesse ».",
+       "At that age I wanted to call everything \"Princess\".",
+       "In dem Alter wollte ich alles „Prinzessin“ nennen.",
+       "那个年纪，我什么都想叫“公主”。"
+      ],
+      [
+       "Hugo donne des noms à ses camions, c’est presque pareil.",
+       "Hugo gives names to his trucks, it is almost the same.",
+       "Hugo gibt seinen Lastern Namen, das ist fast dasselbe.",
+       "雨果给他的卡车取名字，差不多。"
+      ],
+      [
+       "Si j’avais un chat, il s’appellerait Virgule.",
+       "If I had a cat, it would be called Virgule.",
+       "Wenn ich eine Katze hätte, würde sie Virgule heißen.",
+       "我要是有猫，就叫它“逗号”。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et qui s’occupait de lui, chez toi ?",
+       "And who took care of him at your place?",
+       "Und wer hat sich bei euch um ihn gekümmert?",
+       "那时候在你家，谁照顾它？"
+      ]
+     ],
+     "again": [
+      [
+       "C’était toi qui lui donnais à manger ?",
+       "Were you the one who fed him?",
+       "Hast du ihn gefüttert?",
+       "是你喂它吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "me",
+       "examples": [
+        "oui",
+        "oui, c'était moi",
+        "oui, tous les jours",
+        "c'était moi qui le nourrissais",
+        "oui, je le nourrissais",
+        "oui, je le promenais",
+        "oui, j'étais responsable",
+        "je m'en occupais"
+       ],
+       "react": [
+        [
+         "Bravo ! Tes parents devaient être fiers.",
+         "Well done! Your parents must have been proud.",
+         "Bravo! Deine Eltern waren bestimmt stolz.",
+         "真棒！你爸妈一定很骄傲。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "non",
+        "c'était ma mère",
+        "ma mère s'en occupait",
+        "mon père s'en occupait",
+        "mes parents",
+        "ma sœur",
+        "mon frère",
+        "toute la famille"
+       ],
+       "react": [
+        [
+         "Et toi, tu avais les câlins, j’imagine ! Bonne répartition.",
+         "And you got the cuddles, I imagine! A fair split.",
+         "Und du hattest das Kuscheln, nehme ich an! Gut aufgeteilt.",
+         "你就负责抱抱吧！分工不错。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "un peu",
+        "on s'en occupait ensemble",
+        "ça dépend",
+        "parfois",
+        "avec mes parents",
+        "tous ensemble",
+        "chacun son tour",
+        "à tour de rôle"
+       ],
+       "react": [
+        [
+         "Comme ça, il avait plusieurs chefs, et sûrement plusieurs repas.",
+         "So he had several bosses, and surely several meals.",
+         "So hatte er mehrere Chefs und sicher auch mehrere Mahlzeiten.",
+         "这样它有好几个主人，肯定也吃了好几顿。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, j’aidais, surtout pour les caresses !",
+       "I helped, mostly with the petting!",
+       "Ich habe geholfen, vor allem beim Streicheln!",
+       "我帮忙，主要负责抚摸！"
+      ]
+     ],
+     "taken": [
+      [
+       "Gaston marchait si lentement qu’on le retrouvait toujours au même endroit.",
+       "Gaston walked so slowly that we always found him in the same place.",
+       "Gaston lief so langsam, dass er immer noch an derselben Stelle war.",
+       "加斯东走得太慢，每次都在老地方找到它。"
+      ],
+      [
+       "Jeanne disait bonjour à sa tortue avant de me dire bonjour.",
+       "Jeanne used to say good morning to her tortoise before me.",
+       "Jeanne hat erst ihre Schildkröte begrüßt und dann mich.",
+       "珍妮总是先跟乌龟问好，再跟我问好。"
+      ],
+      [
+       "Ça fait de beaux souvenirs, et des photos un peu floues.",
+       "That makes lovely memories, and slightly blurry photos.",
+       "Das gibt schöne Erinnerungen und etwas unscharfe Fotos.",
+       "留下了美好的回忆，还有几张糊掉的照片。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nom-de-l-animal",
+   "level": "A2",
+   "title": [
+    "Le nom de mon animal",
+    "My pet’s name",
+    "Der Name meines Tiers",
+    "我的宠物的名字"
+   ],
+   "opener": {
+    "examples": [
+     "mon chat a un nom drôle",
+     "mon chien a un nom bizarre",
+     "j'ai appelé mon chien Max",
+     "mon chat a un nom de nourriture",
+     "mon poisson s'appelle Bulle",
+     "mon chat s'appelle Mochi",
+     "j'ai choisi le nom de mon animal avec mes enfants",
+     "j'ai donné un nom drôle à mon chien"
+    ],
+    "react": [
+     [
+      "Oh, j’adore ! Je collectionne les noms d’animaux, dans ma tête.",
+      "Oh, I love it! I collect pet names in my head.",
+      "Oh, wie schön! Ich sammle Tiernamen in meinem Kopf.",
+      "哦，我喜欢！我在脑子里收集宠物的名字。"
+     ]
+    ],
+    "keys": [
+     [
+      "nom",
+      "s'appelle",
+      "appelé",
+      "appeler",
+      "nommer",
+      "bizarre",
+      "drôle"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et pourquoi ce nom ?",
+       "And why that name?",
+       "Und warum dieser Name?",
+       "为什么取这个名字？"
+      ]
+     ],
+     "again": [
+      [
+       "Il vient d’où, ce nom ?",
+       "Where does that name come from?",
+       "Woher kommt dieser Name?",
+       "这个名字是怎么来的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "look",
+       "examples": [
+        "à cause de sa couleur",
+        "il est noir",
+        "il est tout blanc",
+        "sa tête",
+        "son poil",
+        "à cause de son look",
+        "il ressemble à un ours",
+        "parce qu'il est petit"
+       ],
+       "react": [
+        [
+         "Haha, au moins, on comprend tout de suite quand on le voit !",
+         "Haha, at least you understand at once when you see him!",
+         "Haha, wenigstens versteht man es sofort, wenn man ihn sieht!",
+         "哈哈，至少一看到它就明白了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fav",
+       "examples": [
+        "un personnage de film",
+        "un nom de livre",
+        "c'est un personnage que j'aime",
+        "un film",
+        "mon héros",
+        "ma série",
+        "un ami",
+        "un chanteur"
+       ],
+       "react": [
+        [
+         "Oh, il a de la chance, il porte le nom d’une star !",
+         "Oh, lucky thing, named after a star!",
+         "Oh, hat der ein Glück, er heißt wie ein Star!",
+         "哦，真幸运，用的是明星的名字！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "random",
+       "examples": [
+        "par hasard",
+        "je ne sais pas",
+        "au hasard",
+        "j'aimais le son",
+        "j'aimais bien ce nom",
+        "ça m'est venu comme ça",
+        "mes enfants l'ont choisi",
+        "c'est ma fille qui a choisi"
+       ],
+       "react": [
+        [
+         "Ça tombe bien, je parie qu’aucun autre nom ne lui irait.",
+         "That works out, I bet no other name would suit him.",
+         "Passt doch, ich wette, kein anderer Name würde zu ihm passen.",
+         "正好，我敢说别的名字都不适合它。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, j’aurais pris « Virgule », pour un chat avec une petite queue.",
+       "I would have gone for \"Virgule\", for a cat with a little tail.",
+       "Ich hätte „Virgule“ genommen, für eine Katze mit kleinem Schwanz.",
+       "换我就取“逗号”，给一只小尾巴的猫。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je pense toujours au moment où il faut le crier dans la rue.",
+       "I always think of the moment you have to shout it in the street.",
+       "Ich denke immer an den Moment, wo man ihn auf der Straße rufen muss.",
+       "我总会想到得在街上大喊那个名字的时候。"
+      ],
+      [
+       "Moustache, ce n’est pas très original, mais ça lui va si bien !",
+       "Moustache is not very original, but it suits him so well!",
+       "Moustache ist nicht sehr originell, aber es passt so gut zu ihm!",
+       "“小胡子”不算新鲜，可是太适合它了！"
+      ],
+      [
+       "Hugo voulait appeler le chien « Camion », Léa a dit non.",
+       "Hugo wanted to call the dog \"Truck\", Léa said no.",
+       "Hugo wollte den Hund „Laster“ nennen, Léa hat Nein gesagt.",
+       "雨果想给狗取名叫“卡车”，蕾雅没答应。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et il répond à son nom ?",
+       "And does he answer to his name?",
+       "Und hört er auf seinen Namen?",
+       "它会应声吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Il vient quand tu l’appelles ?",
+       "Does he come when you call him?",
+       "Kommt er, wenn du ihn rufst?",
+       "你叫它，它会来吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, toujours",
+        "oui, il vient",
+        "il répond",
+        "oui, il comprend",
+        "il vient tout de suite",
+        "oui, il est très obéissant",
+        "oui, en courant"
+       ],
+       "react": [
+        [
+         "Bravo, quel élève !",
+         "Well done, what a pupil!",
+         "Bravo, was für ein Schüler!",
+         "真棒，好学生！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "jamais",
+        "non, il fait semblant de ne pas entendre",
+        "non, il s'en fiche",
+        "non, il ne bouge pas",
+        "pas du tout",
+        "non, il est têtu",
+        "non, il m'ignore"
+       ],
+       "react": [
+        [
+         "Haha, il a très bien entendu, il réfléchit !",
+         "Haha, he heard perfectly well, he is thinking about it!",
+         "Haha, gehört hat er dich genau, er denkt nach!",
+         "哈哈，它听得清清楚楚，只是在考虑！"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "ça dépend",
+        "quand il a faim",
+        "quand il veut",
+        "seulement pour manger",
+        "un peu",
+        "pas toujours",
+        "si j'ai de la nourriture"
+       ],
+       "react": [
+        [
+         "Il a ses heures, comme Moustache !",
+         "He has his moments, like Moustache!",
+         "Er hat so seine Zeiten, wie Moustache!",
+         "它看心情，跟小胡子一样！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moustache, lui, vient seulement s’il entend le paquet de croquettes.",
+       "Moustache only comes if he hears the packet of cat food.",
+       "Moustache kommt nur, wenn er die Futterpackung hört.",
+       "小胡子只有听到猫粮袋子响才来。"
+      ]
+     ],
+     "taken": [
+      [
+       "Nougat, lui, écoute Hugo mieux que Léa, elle est vexée !",
+       "Nougat listens to Hugo better than to Léa, she is offended!",
+       "Nougat hört besser auf Hugo als auf Léa, sie ist beleidigt!",
+       "牛轧糖更听雨果的话，蕾雅很不服气！"
+      ],
+      [
+       "Il faut dire que toi aussi, tu viens quand il t’appelle, avoue !",
+       "Mind you, you come when he calls you too, admit it!",
+       "Man muss sagen, du kommst ja auch, wenn er dich ruft, gib es zu!",
+       "说起来，它叫你的时候你也会去吧，承认吧！"
+      ],
+      [
+       "Un oncle à moi avait un perroquet qui appelait le chien toute la journée.",
+       "An uncle of mine had a parrot that called the dog all day long.",
+       "Ein Onkel von mir hatte einen Papagei, der den ganzen Tag den Hund rief.",
+       "我有个叔叔养过鹦鹉，整天喊家里那只狗。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "promenade-du-chien",
+   "level": "A2",
+   "title": [
+    "La promenade du chien",
+    "Walking the dog",
+    "Mit dem Hund spazieren",
+    "遛狗"
+   ],
+   "opener": {
+    "examples": [
+     "je promène mon chien deux fois par jour",
+     "je sors mon chien le matin",
+     "chaque soir, je marche avec mon chien",
+     "mon chien a besoin de se promener",
+     "je promène le chien de mon voisin",
+     "mon chien adore ses promenades",
+     "j'aime promener mon chien",
+     "je sors avec mon chien tous les jours"
+    ],
+    "react": [
+     [
+      "Au moins, il te sort du canapé, même quand il pleut !",
+      "At least he gets you off the sofa, even when it rains!",
+      "Wenigstens holt er dich vom Sofa, auch wenn es regnet!",
+      "至少它能让你离开沙发，下雨天也一样！"
+     ]
+    ],
+    "keys": [
+     [
+      "promène",
+      "promener",
+      "sortir le chien",
+      "laisse",
+      "balade",
+      "parc",
+      "chien"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu l’emmènes où, en général ?",
+       "Where do you take him, usually?",
+       "Wohin nimmst du ihn normalerweise mit?",
+       "你一般带它去哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "Où est-ce que tu vas avec lui ?",
+       "Where do you go with him?",
+       "Wohin gehst du mit ihm?",
+       "你带它去哪里？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "park",
+       "examples": [
+        "au parc",
+        "dans le parc",
+        "au jardin",
+        "au jardin public",
+        "dans un grand parc",
+        "au parc près de chez moi",
+        "à côté de la maison",
+        "dans le square"
+       ],
+       "react": [
+        [
+         "Et il a déjà tous ses copains là-bas, je parie.",
+         "And he already has all his friends there, I bet.",
+         "Und seine ganzen Freunde sind auch schon da, wetten.",
+         "我敢说它的朋友都在那儿了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "street",
+       "examples": [
+        "dans mon quartier",
+        "autour de la maison",
+        "dans la rue",
+        "autour de chez moi",
+        "sur le trottoir",
+        "dans les rues",
+        "dans le village",
+        "autour du pâté de maisons"
+       ],
+       "react": [
+        [
+         "Il doit s’arrêter à chaque coin de rue, le pauvre, tant d’odeurs.",
+         "He must stop at every corner, poor thing, so many smells.",
+         "Der muss bestimmt an jeder Ecke anhalten, der Arme, so viele Gerüche.",
+         "它肯定每个街角都要停，气味太多了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nature",
+       "examples": [
+        "en forêt",
+        "dans la forêt",
+        "à la campagne",
+        "dans les champs",
+        "au bord de la rivière",
+        "au bord du lac",
+        "dans la nature",
+        "sur les chemins"
+       ],
+       "react": [
+        [
+         "Le paradis, pour un chien !",
+         "Paradise for a dog!",
+         "Das Paradies für einen Hund!",
+         "对狗来说简直是天堂！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "back": [
+      [
+       "Avec Nougat, on va dans la montagne : il court, et moi, je suis loin derrière !",
+       "With Nougat we go up the mountain: he runs, and I am far behind!",
+       "Mit Nougat gehen wir in die Berge: Er rennt, und ich bin weit hinten!",
+       "我们带牛轧糖去山里：它跑，我远远落在后面！"
+      ]
+     ],
+     "taken": [
+      [
+       "Quand je sors avec Nougat, tout le monde me parle, enfin, à lui surtout !",
+       "When I go out with Nougat everybody talks to me, well, mostly to him!",
+       "Wenn ich mit Nougat rausgehe, reden alle mit mir, na ja, vor allem mit ihm!",
+       "我带牛轧糖出门，人人都跟我说话，其实主要是跟它！"
+      ],
+      [
+       "Entre maîtres, on connaît le nom des chiens, jamais celui des gens !",
+       "Owners know the dogs’ names, never the people’s!",
+       "Unter Hundehaltern kennt man die Namen der Hunde, nie die der Leute!",
+       "遛狗的人只知道狗的名字，从来不知道人的！"
+      ],
+      [
+       "Il doit t’attendre devant la porte, avec des grands yeux.",
+       "He must wait for you at the door with big eyes.",
+       "Er wartet bestimmt schon mit großen Augen an der Tür.",
+       "它一定睁着大眼睛在门口等你。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Il marche à côté de toi, ou il tire ?",
+       "Does he walk beside you, or pull?",
+       "Läuft er neben dir, oder zieht er?",
+       "它跟在你身边走，还是拉着你？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est toi qui le guides, ou lui qui te guide ?",
+       "Is it you who guides him, or he who guides you?",
+       "Führst du ihn, oder führt er dich?",
+       "是你带它走，还是它带你走？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "il marche à côté de moi",
+        "tranquillement",
+        "il est sage",
+        "il marche bien",
+        "il est calme",
+        "il marche à mes côtés",
+        "il est obéissant",
+        "il reste près de moi"
+       ],
+       "react": [
+        [
+         "Quelle classe, ce chien !",
+         "What a classy dog!",
+         "Was für ein eleganter Hund!",
+         "这狗真有风度！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "pulls",
+       "examples": [
+        "il tire",
+        "il tire sur la laisse",
+        "il court devant",
+        "il court partout",
+        "il est fou",
+        "il tire fort",
+        "il veut tout sentir",
+        "il me traîne"
+       ],
+       "react": [
+        [
+         "Ah, c’est lui qui te promène, alors !",
+         "Ah, then he is the one walking you!",
+         "Ah, dann geht er also mit dir spazieren!",
+         "啊，那是它在遛你！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "un peu des deux",
+        "parfois",
+        "il tire un peu",
+        "quand il est calme",
+        "il est calme, puis il tire",
+        "il tire au début",
+        "selon son humeur"
+       ],
+       "react": [
+        [
+         "Ça dépend sûrement s’il y a un chat en face !",
+         "It surely depends on whether there is a cat ahead!",
+         "Hängt sicher davon ab, ob gegenüber eine Katze sitzt!",
+         "肯定要看对面有没有猫！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Nougat tire comme un petit tracteur, et Léa rit !",
+       "Nougat pulls like a little tractor, and Léa laughs!",
+       "Nougat zieht wie ein kleiner Traktor, und Léa lacht!",
+       "努加像小拖拉机一样拉着走，蕾雅就笑！"
+      ]
+     ],
+     "taken": [
+      [
+       "Un jour, Nougat m’a traînée jusqu’à une boulangerie, il a bon goût.",
+       "One day Nougat dragged me to a bakery, he has good taste.",
+       "Einmal hat mich Nougat bis zu einer Bäckerei gezogen, er hat Geschmack.",
+       "有一次牛轧糖把我拽到了面包店，真有品位。"
+      ],
+      [
+       "Après une bonne promenade, tout le monde dort, le chien et le maître.",
+       "After a good walk everybody sleeps, dog and owner.",
+       "Nach einem schönen Spaziergang schlafen alle, Hund und Herrchen.",
+       "好好走一圈，狗和主人都睡着了。"
+      ],
+      [
+       "Le plus dur, je trouve, c’est le dimanche matin, quand il pleut !",
+       "The hardest, I think, is Sunday morning when it rains!",
+       "Am schwersten finde ich es am Sonntagmorgen, wenn es regnet!",
+       "我觉得最难的是下雨的星期天早上！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

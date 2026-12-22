@@ -45,6 +45,7 @@ export const packChatSchema = z
         feelGood: phrases,
         feelBad: phrases,
         dunno: phrases,
+        lost: phrases.optional(),
         neg: phrases,
         negOk: z.array(z.string().min(1)),
         change: phrases.optional(),

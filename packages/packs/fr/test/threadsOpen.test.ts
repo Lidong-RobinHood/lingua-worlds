@@ -63,3 +63,27 @@ describe('fr threads, round 2', () => {
     expect(t.lines[0]!.text).not.toMatch(/[!！]/);
   });
 });
+
+describe('fr threads: not knowing and not understanding', () => {
+  it('"I did not understand" gets the same question in other words, once; then the partner answers it and the talk goes on', async () => {
+    const e = await make();
+    say(e, "je me suis perdu à Paris");
+    const step = e.activeThread;
+    expect(step).toBeDefined();
+    const first = say(e, "je comprends pas");
+    expect(e.activeThread).toEqual(step);
+    expect(first.lines.length).toBe(1);
+    say(e, "je comprends pas");
+    expect(e.activeThread?.id).toBe(step!.id);
+    expect(e.activeThread?.step).not.toBe(step!.step);
+  });
+  it('"I don\'t know" never ends the talk and never counts as "no"', async () => {
+    const e = await make();
+    say(e, "je me suis perdu à Paris");
+    const step = e.activeThread!;
+    const t = say(e, "je sais pas");
+    expect(t.kind).toBe('thread');
+    expect(e.activeThread?.id).toBe(step.id);
+    expect(e.activeThread?.step).not.toBe(step.step);
+  });
+});

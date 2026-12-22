@@ -32,6 +32,8 @@ export interface Match {
 }
 
 export interface MatchResult {
+  /** two candidates fit equally well (verdict 'near') */
+  tie?: boolean;
   /** `match` accept; `near` the line is probably this but not sure (ask "did you mean"); `none` off-topic or unclear */
   verdict: 'match' | 'near' | 'none';
   best?: Match;
@@ -140,8 +142,9 @@ export class IntentMatcher {
     if (!top) return { verdict: 'none', ranked };
     const second = ranked[1];
     let verdict: MatchResult['verdict'] = top.confidence >= this.cfg.match ? 'match' : top.confidence >= this.cfg.near ? 'near' : 'none';
-    if (verdict === 'match' && second && top.confidence < 1 && top.confidence - second.confidence < this.cfg.margin && second.confidence >= this.cfg.match) verdict = 'near';
-    return verdict === 'none' ? { verdict, ranked } : { verdict, best: top, ranked };
+    const tie = verdict === 'match' && !!second && top.confidence < 1 && top.confidence - second.confidence < this.cfg.margin && second.confidence >= this.cfg.match;
+    if (tie) verdict = 'near';
+    return verdict === 'none' ? { verdict, ranked } : { verdict, best: top, ranked, ...(tie ? { tie } : {}) };
   }
 
   /** What differs between a line and an accepted form (words only; never a verdict). */
