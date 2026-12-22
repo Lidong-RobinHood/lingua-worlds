@@ -56,6 +56,7 @@ export function packContentPlugin(packsDir: string): Plugin {
   let production = false;
   return {
     name: 'lw-pack-content',
+    enforce: 'pre',
     configResolved(c) {
       production = c.command === 'build';
     },
