@@ -1,0 +1,950 @@
+{
+ "version": 1,
+ "topic": "work",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "mon-metier",
+   "level": "A1",
+   "title": [
+    "Mon métier",
+    "My job",
+    "Mein Beruf",
+    "我的工作"
+   ],
+   "opener": {
+    "examples": [
+     "je suis professeur",
+     "je travaille dans un bureau",
+     "je suis cuisinier",
+     "je travaille dans un restaurant",
+     "j'ai un nouveau travail",
+     "je travaille dans une école",
+     "mon métier est ingénieur",
+     "je travaille dans un magasin",
+     "je suis vendeuse",
+     "je suis étudiant et je travaille",
+     "j'ai un travail"
+    ],
+    "react": [
+     [
+      "Un métier, c’est une bonne façon de connaître quelqu’un.",
+      "A job is a good way to get to know someone.",
+      "Ein Beruf ist eine gute Art, jemanden kennenzulernen.",
+      "工作是了解一个人的好办法。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Un travail qui ne plaît pas, on le regarde autrement.",
+      "A job you do not like, you look at differently.",
+      "Eine Arbeit, die einem nicht gefällt, sieht man anders an.",
+      "不喜欢的工作，看它的眼光也不一样。"
+     ]
+    ],
+    "keys": [
+     [
+      "travail",
+      "travaille",
+      "métier",
+      "metier",
+      "boulot",
+      "job",
+      "emploi",
+      "professeur",
+      "vendeur",
+      "vendeuse",
+      "cuisinier",
+      "ingénieur",
+      "ingenieur"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "C’est où, ton travail ?",
+       "Where is your work?",
+       "Wo ist deine Arbeit?",
+       "你的工作在哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu travailles où, exactement ?",
+       "Where do you work, exactly?",
+       "Wo arbeitest du genau?",
+       "你具体在哪儿工作？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "city",
+       "examples": [
+        "en ville",
+        "dans le centre",
+        "au centre-ville",
+        "dans mon quartier",
+        "près de chez moi",
+        "pas loin de chez moi",
+        "dans la ville",
+        "à côté de la gare",
+        "dans un bureau en ville",
+        "dans la rue principale"
+       ],
+       "react": [
+        [
+         "Près de chez soi, on gagne du temps.",
+         "Near home, you save time.",
+         "Nah am Zuhause spart man Zeit.",
+         "离家近，就省了时间。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "far",
+       "examples": [
+        "loin",
+        "loin de chez moi",
+        "dans une autre ville",
+        "à l'étranger",
+        "dans la banlieue",
+        "à une heure de chez moi",
+        "en périphérie",
+        "je prends le train",
+        "à Paris",
+        "en banlieue"
+       ],
+       "react": [
+        [
+         "Loin, c’est un peu de route, mais on s’habitue.",
+         "Far means some travel, but you get used to it.",
+         "Weit weg heißt etwas Fahrt, aber man gewöhnt sich.",
+         "离得远，路上花些时间，不过会习惯的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "à la maison",
+        "chez moi",
+        "à domicile",
+        "je travaille chez moi",
+        "dans mon salon",
+        "depuis la maison",
+        "à la maison, sur mon ordinateur",
+        "dans ma chambre",
+        "en télétravail"
+       ],
+       "react": [
+        [
+         "À la maison, on a son café sous la main.",
+         "At home, you have your coffee at hand.",
+         "Zu Hause hat man seinen Kaffee in Reichweite.",
+         "在家工作，咖啡就在手边。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, je travaille dans une petite boutique, tout près de chez moi.",
+       "I work in a little shop, very near my home.",
+       "Ich arbeite in einem kleinen Laden, ganz nah bei mir zu Hause.",
+       "我在一家小店工作，离家很近。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je me fais une idée de l’endroit.",
+       "I get a picture of the place.",
+       "Ich mache mir ein Bild von dem Ort.",
+       "我大概想象得出那个地方。"
+      ],
+      [
+       "Chaque lieu de travail a son odeur.",
+       "Every workplace has its smell.",
+       "Jeder Arbeitsplatz hat seinen Geruch.",
+       "每个工作的地方都有自己的气味。"
+      ],
+      [
+       "Un endroit de travail, c’est presque un deuxième chez-soi.",
+       "A workplace is almost a second home.",
+       "Ein Arbeitsplatz ist fast ein zweites Zuhause.",
+       "工作的地方，几乎是第二个家。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu aimes ce que tu fais ?",
+       "Do you like what you do?",
+       "Magst du, was du tust?",
+       "你喜欢自己做的事吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça te plaît, ton travail ?",
+       "Do you like your work?",
+       "Gefällt dir deine Arbeit?",
+       "你喜欢你的工作吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "j'aime bien",
+        "oui, j'adore",
+        "oui, ça me plaît",
+        "j'aime mon travail",
+        "oui, c'est intéressant",
+        "oui, j'aime",
+        "oui, beaucoup, je l'aime",
+        "ça me plaît beaucoup"
+       ],
+       "react": [
+        [
+         "Aimer son travail, ça se sent dans la voix.",
+         "Liking your work can be heard in your voice.",
+         "Wenn man seine Arbeit mag, hört man das an der Stimme.",
+         "喜欢自己的工作，听声音就能听出来。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "bof",
+        "non, pas trop",
+        "pas beaucoup",
+        "j'aime pas",
+        "non, c'est difficile",
+        "un peu ennuyeux",
+        "non, c'est fatigant",
+        "pas du tout"
+       ],
+       "react": [
+        [
+         "Ça arrive. On cherche alors un petit plaisir à côté.",
+         "It happens. Then you look for a little pleasure on the side.",
+         "Das kommt vor. Dann sucht man sich nebenbei eine kleine Freude.",
+         "这种事有的。那就在旁边找点小乐趣。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "so",
+       "examples": [
+        "comme ci comme ça",
+        "ça dépend",
+        "moyen",
+        "cela dépend des jours",
+        "un peu",
+        "parfois",
+        "ça dépend du jour",
+        "pas toujours",
+        "c'est correct",
+        "ça va"
+       ],
+       "react": [
+        [
+         "Selon les jours, c’est normal.",
+         "Depending on the day, that is normal.",
+         "Je nach Tag, das ist normal.",
+         "看每天的情况，这很正常。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Oui, j’aime parler avec les clients du quartier.",
+       "Yes, I like talking with the customers of the neighbourhood.",
+       "Ja, ich unterhalte mich gern mit den Kunden aus dem Viertel.",
+       "喜欢，我爱和街区里的顾客聊天。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un travail, c’est souvent mélangé : un peu de tout.",
+       "A job is often mixed: a bit of everything.",
+       "Eine Arbeit ist oft gemischt: ein bisschen von allem.",
+       "工作往往是混合的：什么都有一点。"
+      ],
+      [
+       "Je note ça, c’est personnel.",
+       "I note that, it is personal.",
+       "Das merke ich mir, es ist persönlich.",
+       "我记下了，这很个人。"
+      ],
+      [
+       "On apprend toujours quelque chose, quel que soit le métier.",
+       "One always learns something, whatever the job.",
+       "Man lernt immer etwas, egal in welchem Beruf.",
+       "不管什么工作，总能学到点什么。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trajet-travail",
+   "level": "A1",
+   "title": [
+    "Aller au travail",
+    "Going to work",
+    "Der Weg zur Arbeit",
+    "去上班的路"
+   ],
+   "opener": {
+    "examples": [
+     "je vais au travail à pied",
+     "je prends le bus pour aller au travail",
+     "je vais au travail en métro",
+     "j'y vais à vélo",
+     "je prends la voiture pour travailler",
+     "je vais au bureau en train",
+     "je marche jusqu'à mon travail",
+     "je prends le tram le matin",
+     "mon trajet est long",
+     "mon trajet est court"
+    ],
+    "react": [
+     [
+      "Le trajet du matin, c’est un petit temps à soi.",
+      "The morning journey is a little time of your own.",
+      "Der Weg am Morgen ist eine kleine Zeit für sich.",
+      "早上的这段路，是属于自己的一小段时间。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "trajet",
+      "bus",
+      "métro",
+      "metro",
+      "tram",
+      "vélo",
+      "velo",
+      "train",
+      "voiture",
+      "pied",
+      "marche"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Ça prend combien de temps ?",
+       "How long does it take?",
+       "Wie lange dauert es?",
+       "要多长时间？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu mets combien de temps ?",
+       "How long does it take you?",
+       "Wie lange brauchst du?",
+       "你要花多长时间？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "dix minutes",
+        "cinq minutes",
+        "un quart d'heure",
+        "vingt minutes",
+        "peu de temps",
+        "pas longtemps",
+        "un petit quart d'heure",
+        "dix minutes environ",
+        "quinze minutes",
+        "très court"
+       ],
+       "react": [
+        [
+         "Court, c’est confortable.",
+         "Short is comfortable.",
+         "Kurz ist bequem.",
+         "路短，就轻松。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "une heure",
+        "une heure et demie",
+        "longtemps",
+        "très long",
+        "deux heures",
+        "plus d'une heure",
+        "quarante minutes",
+        "trente-cinq minutes",
+        "trois quarts d'heure",
+        "environ une heure"
+       ],
+       "react": [
+        [
+         "Une heure de trajet, c’est un peu de lecture en plus.",
+         "An hour on the way is a bit of extra reading.",
+         "Eine Stunde Fahrt ist etwas zusätzliche Lesezeit.",
+         "路上一小时，正好多读一会儿书。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, dix minutes à pied, en descendant la colline.",
+       "Me, ten minutes on foot, down the hill.",
+       "Ich zehn Minuten zu Fuß, den Hügel hinunter.",
+       "我走路十分钟，一路下坡。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le temps de trajet dit beaucoup de la journée.",
+       "Travel time says a lot about the day.",
+       "Die Fahrzeit sagt viel über den Tag.",
+       "通勤时间，能说明一天的很多事。"
+      ],
+      [
+       "Je note, c’est un bon repère.",
+       "I note that, it is a good marker.",
+       "Das merke ich mir, es ist ein guter Anhaltspunkt.",
+       "我记下了，这是个很好的参照。"
+      ],
+      [
+       "Chacun a son rythme pour y arriver.",
+       "Everyone has their pace for getting there.",
+       "Jeder hat sein Tempo, um anzukommen.",
+       "每个人都有自己的节奏去到那里。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu écoutes quelque chose en route ?",
+       "Do you listen to something on the way?",
+       "Hörst du unterwegs etwas?",
+       "路上你会听点什么吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu fais quoi pendant le trajet ?",
+       "What do you do during the journey?",
+       "Was machst du während der Fahrt?",
+       "路上你都做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "de la musique",
+        "oui, de la musique",
+        "un podcast",
+        "la radio",
+        "des chansons",
+        "oui, des podcasts",
+        "j'écoute la radio",
+        "j'écoute de la musique",
+        "oui, un livre audio",
+        "des playlists"
+       ],
+       "react": [
+        [
+         "La musique du matin donne le ton.",
+         "Morning music sets the tone.",
+         "Die Musik am Morgen gibt den Ton an.",
+         "早上的音乐，定下一天的基调。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "je lis",
+        "un livre",
+        "je regarde mon téléphone",
+        "je lis les nouvelles",
+        "je regarde par la fenêtre",
+        "je dors",
+        "je regarde dehors",
+        "je lis un peu",
+        "je regarde les gens",
+        "je rêve"
+       ],
+       "react": [
+        [
+         "Lire ou rêver, les deux font passer le temps.",
+         "Reading or dreaming, both make the time pass.",
+         "Lesen oder träumen, beides lässt die Zeit vergehen.",
+         "看书或发呆，都能让时间过得快。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "rien",
+        "non",
+        "je n'écoute rien",
+        "rien de spécial",
+        "je suis concentré",
+        "je pense",
+        "non, rien",
+        "je réfléchis",
+        "je fais rien",
+        "je conduis"
+       ],
+       "react": [
+        [
+         "Le silence du matin, c’est parfois ce qu’il faut.",
+         "The morning silence is sometimes just what you need.",
+         "Die Stille am Morgen ist manchmal genau das Richtige.",
+         "清晨的安静，有时正是需要的。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, j’écoute de la musique, ou je regarde les gens.",
+       "I listen to music, or I watch people.",
+       "Ich höre Musik oder schaue Leute an.",
+       "我听音乐，或者看看路上的人。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chacun a son petit rituel de trajet.",
+       "Everyone has their little journey ritual.",
+       "Jeder hat sein kleines Wegritual.",
+       "每个人都有自己的上班小习惯。"
+      ],
+      [
+       "Le trajet est aussi une pause.",
+       "The journey is also a break.",
+       "Der Weg ist auch eine Pause.",
+       "路上也是一种休息。"
+      ],
+      [
+       "Moi aussi, j’ai besoin de ce petit moment.",
+       "I need that little moment too.",
+       "Ich brauche diesen kleinen Moment auch.",
+       "我也需要这一小段时间。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "journee-de-travail",
+   "level": "A2",
+   "title": [
+    "Une journée de travail",
+    "A working day",
+    "Ein Arbeitstag",
+    "一个工作日"
+   ],
+   "opener": {
+    "examples": [
+     "je commence à huit heures",
+     "ma journée de travail est longue",
+     "je finis tard le soir",
+     "aujourd'hui j'ai beaucoup de travail",
+     "j'ai une longue journée",
+     "j'ai beaucoup de travail cette semaine",
+     "je travaille de neuf heures à six heures",
+     "ma journée commence tôt",
+     "demain j'ai une grosse journée"
+    ],
+    "react": [
+     [
+      "Une journée de travail, ça se découpe en petits morceaux.",
+      "A working day divides into little pieces.",
+      "Ein Arbeitstag teilt sich in kleine Stücke.",
+      "一个工作日，可以切成许多小块。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "journée",
+      "journee",
+      "commence",
+      "finis",
+      "finir",
+      "travail",
+      "heures"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu fais quoi en premier, le matin ?",
+       "What do you do first, in the morning?",
+       "Was machst du morgens als Erstes?",
+       "早上你先做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce que tu fais d’abord en arrivant ?",
+       "What do you do first when you arrive?",
+       "Was machst du zuerst, wenn du ankommst?",
+       "到了以后你先做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "coffee",
+       "examples": [
+        "un café",
+        "je bois un café",
+        "mon café",
+        "je prends un café",
+        "d'abord un café",
+        "un thé",
+        "je bois du thé",
+        "un café avec mes collègues",
+        "je prends un thé",
+        "mon petit café"
+       ],
+       "react": [
+        [
+         "Un café, c’est le vrai début de la journée.",
+         "A coffee is the real start of the day.",
+         "Ein Kaffee ist der eigentliche Tagesbeginn.",
+         "一杯咖啡，才是一天真正的开始。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mails",
+       "examples": [
+        "mes mails",
+        "je lis mes mails",
+        "je regarde mes messages",
+        "mes courriels",
+        "j'ouvre mon ordinateur",
+        "j'allume l'ordinateur",
+        "je regarde mon agenda",
+        "mon planning",
+        "je vérifie mes messages",
+        "je regarde mes emails"
+       ],
+       "react": [
+        [
+         "Les messages, c’est le premier petit tas à trier.",
+         "Messages are the first little pile to sort.",
+         "Nachrichten sind der erste kleine Stapel zum Sortieren.",
+         "消息是第一堆需要整理的小东西。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "je dis bonjour",
+        "je salue mes collègues",
+        "je discute avec mes collègues",
+        "je parle avec mes collègues",
+        "je dis bonjour à tout le monde",
+        "je salue tout le monde",
+        "je parle avec les autres",
+        "bonjour à tout le monde"
+       ],
+       "react": [
+        [
+         "Un bonjour pour commencer, ça aide à tenir.",
+         "A hello to start helps you keep going.",
+         "Ein Hallo zum Anfang hilft durchzuhalten.",
+         "一开始道声早，有助于撑下去。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "En arrivant, j’ouvre le rideau et je prépare un thé.",
+       "When I arrive I open the blind and make a tea.",
+       "Wenn ich ankomme, öffne ich den Rollladen und mache einen Tee.",
+       "到了以后，我先拉开卷帘门，泡杯茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "On sent que chaque matin a son petit ordre.",
+       "One senses that every morning has its little order.",
+       "Man spürt, dass jeder Morgen seine kleine Ordnung hat.",
+       "感觉每个早晨都有自己的小秩序。"
+      ],
+      [
+       "Je vois la scène de ton arrivée.",
+       "I can see the scene of your arrival.",
+       "Ich sehe die Szene deiner Ankunft vor mir.",
+       "我能看见你到的那一幕。"
+      ],
+      [
+       "Les premiers gestes comptent beaucoup.",
+       "The first gestures matter a lot.",
+       "Die ersten Handgriffe zählen viel.",
+       "最初的几个动作很重要。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Le soir, tu es plutôt fatigué ou content ?",
+       "In the evening, are you rather tired or happy?",
+       "Bist du abends eher müde oder zufrieden?",
+       "晚上你是比较累，还是比较满足？"
+      ]
+     ],
+     "again": [
+      [
+       "À la fin de la journée, tu te sens comment ?",
+       "At the end of the day, how do you feel?",
+       "Wie fühlst du dich am Ende des Tages?",
+       "一天结束时，你感觉怎么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "tired",
+       "examples": [
+        "fatigué",
+        "fatiguée",
+        "très fatigué",
+        "crevé",
+        "un peu fatigué",
+        "épuisé",
+        "je suis fatigué",
+        "je suis crevée",
+        "un peu crevée",
+        "je suis fatiguée"
+       ],
+       "react": [
+        [
+         "Une bonne fatigue, ça aide à dormir.",
+         "A good tiredness helps you sleep.",
+         "Eine gute Müdigkeit hilft beim Schlafen.",
+         "累得踏实，反而容易睡着。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "happy",
+       "examples": [
+        "content",
+        "contente",
+        "satisfait",
+        "satisfaite",
+        "heureux",
+        "heureuse",
+        "de bonne humeur",
+        "bien",
+        "très content",
+        "plutôt content",
+        "plutôt contente"
+       ],
+       "react": [
+        [
+         "Finir content, c’est le meilleur salaire.",
+         "Ending happy is the best pay.",
+         "Zufrieden aufzuhören ist der beste Lohn.",
+         "带着满足收工，是最好的回报。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "les deux",
+        "un peu des deux",
+        "ça dépend",
+        "fatigué mais content",
+        "fatiguée mais contente",
+        "ça dépend des jours",
+        "parfois fatigué, parfois content",
+        "mélangé",
+        "tantôt l'un tantôt l'autre"
+       ],
+       "react": [
+        [
+         "Fatigué et content, c’est même assez courant.",
+         "Tired and happy is quite common.",
+         "Müde und zufrieden ist ziemlich häufig.",
+         "又累又满足，其实很常见。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, le soir, je suis un peu fatiguée, mais contente.",
+       "In the evening I am a little tired, but happy.",
+       "Abends bin ich ein bisschen müde, aber zufrieden.",
+       "我晚上有点累，但很满足。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque soir a sa petite humeur.",
+       "Every evening has its little mood.",
+       "Jeder Abend hat seine kleine Stimmung.",
+       "每个傍晚都有自己的小心情。"
+      ],
+      [
+       "Je note, la fin de journée dit beaucoup.",
+       "I note it, the end of the day says a lot.",
+       "Ich merke es mir, das Ende des Tages sagt viel.",
+       "我记下了，一天结束时的感受说明很多。"
+      ],
+      [
+       "Rentrer chez soi, c’est un vrai soulagement parfois.",
+       "Getting home is a real relief sometimes.",
+       "Nach Hause zu kommen ist manchmal eine echte Erleichterung.",
+       "回到家，有时真是一种解脱。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,918 @@
+{
+ "version": 1,
+ "topic": "work",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "le-chef",
+   "level": "B1",
+   "title": [
+    "Mon chef ou ma cheffe",
+    "My boss",
+    "Mein Chef oder meine Chefin",
+    "我的上司"
+   ],
+   "opener": {
+    "examples": [
+     "mon chef est sympa",
+     "ma patronne est exigeante",
+     "j'ai un nouveau chef",
+     "mon patron est gentil",
+     "ma cheffe est très organisée",
+     "mon chef me fait confiance",
+     "j'aime bien mon patron",
+     "mon chef travaille beaucoup"
+    ],
+    "react": [
+     [
+      "Chaque chef a son caractère, on s’y fait avec le temps.",
+      "Every boss has a character, you get used to it with time.",
+      "Jeder Chef hat seinen Charakter, mit der Zeit gewöhnt man sich daran.",
+      "每位上司都有自己的脾气，时间久了就习惯了。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Un chef difficile, ça se supporte mieux avec de bons collègues.",
+      "A difficult boss is easier to bear with good colleagues.",
+      "Einen schwierigen Chef erträgt man besser mit guten Kollegen.",
+      "上司难相处时，有好同事会好过些。"
+     ]
+    ],
+    "keys": [
+     [
+      "chef",
+      "cheffe",
+      "patron",
+      "patronne",
+      "directeur",
+      "directrice",
+      "responsable"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu apprécies le plus chez lui ou elle ?",
+       "What do you appreciate most about him or her?",
+       "Was schätzt du an ihm oder ihr am meisten?",
+       "你最欣赏他或她的什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui te plaît le plus dans sa façon de travailler ?",
+       "What do you like most about the way he or she works?",
+       "Was gefällt dir an seiner oder ihrer Arbeitsweise am meisten?",
+       "你最喜欢他或她工作的哪个方面？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "trust",
+       "examples": [
+        "la confiance",
+        "il me fait confiance",
+        "elle me fait confiance",
+        "la liberté",
+        "il me laisse faire",
+        "elle me laisse faire",
+        "l'autonomie",
+        "je suis libre",
+        "il me laisse libre",
+        "ma liberté",
+        "elle me laisse choisir"
+       ],
+       "react": [
+        [
+         "De la confiance, c’est la meilleure des consignes.",
+         "Trust is the best of instructions.",
+         "Vertrauen ist die beste aller Anweisungen.",
+         "被信任，是最好的指示。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "kind",
+       "examples": [
+        "sa gentillesse",
+        "il est gentil",
+        "elle est gentille",
+        "il écoute",
+        "elle écoute",
+        "sa patience",
+        "il est patient",
+        "elle est patiente",
+        "il est à l'écoute",
+        "elle est à l'écoute",
+        "son humour"
+       ],
+       "react": [
+        [
+         "Quelqu’un qui écoute, c’est déjà beaucoup.",
+         "Someone who listens is already a lot.",
+         "Jemand, der zuhört, ist schon viel.",
+         "会倾听的人，已经很难得。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "skill",
+       "examples": [
+        "son expérience",
+        "elle sait tout",
+        "il sait tout",
+        "ses conseils",
+        "il m'apprend beaucoup",
+        "elle m'apprend beaucoup",
+        "il connaît bien le métier",
+        "elle connaît son métier",
+        "j'apprends avec elle",
+        "j'apprends avec lui",
+        "ses idées"
+       ],
+       "react": [
+        [
+         "Apprendre auprès de quelqu’un qui sait, c’est précieux.",
+         "Learning from someone who knows is precious.",
+         "Von jemandem zu lernen, der etwas weiß, ist kostbar.",
+         "向行家学习，很宝贵。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Ma patronne Nadine me laisse choisir les vitrines.",
+       "My boss Nadine lets me choose the shop windows.",
+       "Meine Chefin Nadine lässt mich die Schaufenster aussuchen.",
+       "我的老板娜蒂娜让我自己挑橱窗的布置。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque chef a sa façon de tenir une équipe.",
+       "Every boss has his own way of leading a team.",
+       "Jeder Chef führt sein Team auf seine Art.",
+       "每位上司带团队的方式都不一样。"
+      ],
+      [
+       "Je comprends mieux l’ambiance, maintenant.",
+       "I understand the atmosphere better now.",
+       "Ich verstehe die Stimmung jetzt besser.",
+       "我现在更能理解那里的氛围了。"
+      ],
+      [
+       "Ça se voit dans les petits détails de tous les jours.",
+       "It shows in the little details of every day.",
+       "Man sieht es an den kleinen Details des Alltags.",
+       "这在日常的小细节里看得出来。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu lui parles facilement, en général ?",
+       "Do you talk to him or her easily, in general?",
+       "Sprichst du im Allgemeinen leicht mit ihm oder ihr?",
+       "一般来说，你和他或她说话轻松吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est facile de lui parler ?",
+       "Is it easy to talk to him or her?",
+       "Ist es leicht, mit ihm oder ihr zu sprechen?",
+       "和他或她说话容易吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "easy",
+       "examples": [
+        "oui",
+        "oui, facilement",
+        "très facile",
+        "oui, très",
+        "oui, on peut tout lui dire",
+        "oui, vraiment",
+        "oui, tout le temps",
+        "oui, on discute souvent",
+        "sans problème",
+        "oui, c'est facile"
+       ],
+       "react": [
+        [
+         "Pouvoir parler librement, ça change tout.",
+         "Being able to talk freely changes everything.",
+         "Frei sprechen zu können verändert alles.",
+         "能自由地说话，一切都不一样。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "hard",
+       "examples": [
+        "non",
+        "pas facilement",
+        "pas toujours",
+        "difficile",
+        "non, c'est difficile",
+        "c'est compliqué",
+        "rarement",
+        "pas vraiment",
+        "j'ose pas",
+        "non, il est trop occupé",
+        "elle est trop occupée"
+       ],
+       "react": [
+        [
+         "Quelqu’un de très occupé, il faut choisir le bon moment.",
+         "With someone very busy, you have to choose the right moment.",
+         "Bei jemandem, der sehr beschäftigt ist, muss man den richtigen Moment wählen.",
+         "对忙碌的人，得挑对时间。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Oui, on parle en buvant un thé, le matin.",
+       "Yes, we talk over a tea, in the morning.",
+       "Ja, wir reden bei einem Tee, am Morgen.",
+       "容易，我们早上喝着茶聊。"
+      ]
+     ],
+     "taken": [
+      [
+       "Une bonne conversation commence souvent par un petit rituel.",
+       "A good conversation often begins with a little ritual.",
+       "Ein gutes Gespräch beginnt oft mit einem kleinen Ritual.",
+       "一场好谈话，常常从一个小仪式开始。"
+      ],
+      [
+       "Je vois que ça compte pour toi.",
+       "I see that it matters to you.",
+       "Ich sehe, dass es dir wichtig ist.",
+       "我看得出这对你很重要。"
+      ],
+      [
+       "Parler au bon moment, c’est un art.",
+       "Speaking at the right moment is an art.",
+       "Im richtigen Moment zu sprechen ist eine Kunst.",
+       "在合适的时机开口，是一门艺术。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-projet",
+   "level": "B1",
+   "title": [
+    "Un projet au travail",
+    "A project at work",
+    "Ein Projekt bei der Arbeit",
+    "工作中的一个项目"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai un projet au travail",
+     "on prépare un nouveau projet",
+     "je travaille sur un projet",
+     "mon projet avance bien",
+     "j'ai un gros projet cette semaine",
+     "nous avons un projet important",
+     "je gère un projet",
+     "mon équipe lance un projet",
+     "j'ai commencé un nouveau projet"
+    ],
+    "react": [
+     [
+      "Un projet, c’est toujours un peu d’inconnu et beaucoup de listes.",
+      "A project is always a bit of the unknown and many lists.",
+      "Ein Projekt ist immer etwas Unbekanntes und viele Listen.",
+      "一个项目，总是有点未知，再加上很多清单。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Un projet qui n’avance pas, il faut parfois le regarder autrement.",
+      "A project that does not advance sometimes needs a different look.",
+      "Ein Projekt, das nicht vorankommt, muss man manchmal anders ansehen.",
+      "项目推进不动时，有时需要换个角度看。"
+     ]
+    ],
+    "keys": [
+     [
+      "projet",
+      "projets"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Il avance bien, ce projet ?",
+       "Is it going well, that project?",
+       "Kommt dieses Projekt gut voran?",
+       "这个项目进展顺利吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça avance comme tu veux ?",
+       "Is it moving the way you want?",
+       "Geht es voran, wie du willst?",
+       "进展得如你所愿吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "oui",
+        "oui, très bien",
+        "ça avance bien",
+        "très bien",
+        "oui, tout va bien",
+        "oui, bien",
+        "ça marche bien",
+        "ça se passe bien",
+        "oui, c'est bien parti",
+        "ça avance vite",
+        "en avance"
+       ],
+       "react": [
+        [
+         "Quand un projet avance, tout le monde sourit un peu plus.",
+         "When a project goes forward, everyone smiles a bit more.",
+         "Wenn ein Projekt vorankommt, lächeln alle ein bisschen mehr.",
+         "项目一顺利，大家笑得都多一点。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "slow",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "doucement",
+        "lentement",
+        "ça avance lentement",
+        "un peu lentement",
+        "difficilement",
+        "non, c'est lent",
+        "il y a du retard",
+        "en retard",
+        "ça traîne"
+       ],
+       "react": [
+        [
+         "Doucement, mais on avance, c’est déjà bien.",
+         "Slowly, but moving on, that is already good.",
+         "Langsam, aber es geht voran, das ist schon gut.",
+         "慢是慢，但总在前进，这就不错。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "stuck",
+       "examples": [
+        "je suis bloqué",
+        "je suis bloquée",
+        "ça bloque",
+        "il y a un problème",
+        "on est bloqués",
+        "on est coincés",
+        "il y a des difficultés",
+        "c'est compliqué",
+        "il y a un souci",
+        "on ne sait pas par où commencer"
+       ],
+       "react": [
+        [
+         "Un blocage, ça se débloque souvent en changeant de pièce.",
+         "A block often clears when you change rooms.",
+         "Eine Blockade löst sich oft, wenn man das Zimmer wechselt.",
+         "卡住的时候，换个房间往往就通了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Notre projet, c’est une nouvelle vitrine d’hiver, et ça avance doucement.",
+       "Our project is a new winter window, and it is moving slowly.",
+       "Unser Projekt ist ein neues Winterschaufenster, und es kommt langsam voran.",
+       "我们的项目是新的冬季橱窗，进展得很慢。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un projet, ça se mesure en petites étapes.",
+       "A project is measured in small steps.",
+       "Ein Projekt misst man in kleinen Schritten.",
+       "项目是靠一小步一小步来衡量的。"
+      ],
+      [
+       "Je vois que tu y penses beaucoup.",
+       "I see you think about it a lot.",
+       "Ich sehe, dass du viel daran denkst.",
+       "看得出你经常想着它。"
+      ],
+      [
+       "Il y a toujours un moment où tout se décide.",
+       "There is always a moment when everything is decided.",
+       "Es gibt immer einen Moment, in dem sich alles entscheidet.",
+       "总有一个时刻，一切都定下来。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu travailles dessus seul ou en équipe ?",
+       "Do you work on it alone or in a team?",
+       "Arbeitest du allein daran oder im Team?",
+       "你是一个人做，还是和团队一起？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a plusieurs personnes sur ce projet ?",
+       "Are there several people on this project?",
+       "Sind mehrere Leute an diesem Projekt?",
+       "这个项目有好几个人吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "seul",
+        "seule",
+        "tout seul",
+        "toute seule",
+        "je travaille seul",
+        "je travaille seule",
+        "en solo",
+        "moi seul",
+        "moi seule",
+        "je fais tout moi-même"
+       ],
+       "react": [
+        [
+         "En solo, on garde la main sur tout.",
+         "Solo, you keep a hand on everything.",
+         "Im Alleingang behält man alles in der Hand.",
+         "一个人干，什么都握在自己手里。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "team",
+       "examples": [
+        "en équipe",
+        "avec mes collègues",
+        "avec l'équipe",
+        "on est plusieurs",
+        "avec trois collègues",
+        "à deux",
+        "à plusieurs",
+        "avec mon équipe",
+        "ensemble",
+        "avec un collègue",
+        "on est cinq"
+       ],
+       "react": [
+        [
+         "En équipe, les bonnes idées viennent de partout.",
+         "In a team, good ideas come from everywhere.",
+         "Im Team kommen gute Ideen von überall.",
+         "团队合作，好主意四面八方都有。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "On est deux, Inès et moi, avec Nadine qui regarde de loin.",
+       "There are two of us, Inès and me, with Nadine watching from afar.",
+       "Wir sind zu zweit, Inès und ich, mit Nadine, die von weitem zuschaut.",
+       "我们两个人，伊内丝和我，娜蒂娜在远处看着。"
+      ]
+     ],
+     "taken": [
+      [
+       "Une bonne répartition des rôles aide beaucoup.",
+       "A good division of roles helps a lot.",
+       "Eine gute Aufgabenverteilung hilft sehr.",
+       "分工好，帮助很大。"
+      ],
+      [
+       "Chaque équipe a sa façon de se parler.",
+       "Every team has its way of talking.",
+       "Jedes Team hat seine Art, miteinander zu reden.",
+       "每个团队都有自己交流的方式。"
+      ],
+      [
+       "Je note, cela dit beaucoup sur l’ambiance.",
+       "I note it, it says a lot about the atmosphere.",
+       "Ich merke es mir, es sagt viel über die Stimmung.",
+       "我记下了，这说明了很多气氛的事。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jour-de-conge",
+   "level": "A1",
+   "title": [
+    "Un jour de congé",
+    "A day off",
+    "Ein freier Tag",
+    "一天假"
+   ],
+   "opener": {
+    "examples": [
+     "demain je ne travaille pas",
+     "j'ai un jour de congé",
+     "je suis en vacances",
+     "je suis libre lundi",
+     "aujourd'hui c'est mon jour de repos",
+     "je ne travaille pas demain",
+     "j'ai congé cette semaine",
+     "je suis en congé",
+     "demain c'est congé"
+    ],
+    "react": [
+     [
+      "Un jour de congé, ça se goûte du matin au soir.",
+      "A day off is enjoyed from morning to night.",
+      "Einen freien Tag genießt man von früh bis spät.",
+      "放假的一天，从早到晚都值得品味。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Un jour sans travail, c’est un jour qui change de rythme.",
+      "A day without work is a day with a different rhythm.",
+      "Ein Tag ohne Arbeit ist ein Tag mit anderem Rhythmus.",
+      "不用上班的一天，节奏就不一样了。"
+     ]
+    ],
+    "keys": [
+     [
+      "congé",
+      "conge",
+      "repos",
+      "vacances",
+      "libre",
+      "pas travailler",
+      "ne travaille pas"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu fais quoi, un jour comme ça ?",
+       "What do you do on a day like that?",
+       "Was machst du an so einem Tag?",
+       "这样的一天你都做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu prévois quelque chose pour ce jour ?",
+       "Are you planning something for that day?",
+       "Planst du etwas für diesen Tag?",
+       "你这一天有什么打算？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "rest",
+       "examples": [
+        "je me repose",
+        "je dors",
+        "je reste à la maison",
+        "je ne fais rien",
+        "rien",
+        "je me repose beaucoup",
+        "je traîne",
+        "je reste chez moi",
+        "rien de spécial",
+        "je dors beaucoup",
+        "je regarde des films"
+       ],
+       "react": [
+        [
+         "Ne rien faire, c’est aussi un vrai programme.",
+         "Doing nothing is also a real plan.",
+         "Nichts zu tun ist auch ein richtiges Programm.",
+         "什么都不做，也是一种正经安排。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "je sors",
+        "je me promène",
+        "je vais en ville",
+        "je vais au parc",
+        "je fais du sport",
+        "je vois des amis",
+        "je fais les courses",
+        "je fais une promenade",
+        "je vais au cinéma",
+        "je vais voir ma famille",
+        "je voyage"
+       ],
+       "react": [
+        [
+         "Sortir un peu, ça change les idées.",
+         "Going out a bit clears the head.",
+         "Ein bisschen rauszugehen bringt auf andere Gedanken.",
+         "出去走走，能换换脑子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "je range",
+        "je cuisine",
+        "je fais le ménage",
+        "je lis",
+        "je fais des choses à la maison",
+        "je jardine",
+        "je fais du rangement",
+        "je fais la cuisine",
+        "je prépare un repas",
+        "je bricole"
+       ],
+       "react": [
+        [
+         "Chez soi, on se remet en ordre aussi.",
+         "At home, you get yourself in order too.",
+         "Zu Hause bringt man auch sich selbst in Ordnung.",
+         "在家里，人也顺便把自己理顺了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Moi, je flâne sur le marché et je lis au soleil.",
+       "I wander round the market and read in the sun.",
+       "Ich schlendere über den Markt und lese in der Sonne.",
+       "我在市场上逛逛，然后在阳光下看书。"
+      ]
+     ],
+     "taken": [
+      [
+       "Une journée libre, ça se remplit tout seul.",
+       "A free day fills itself.",
+       "Ein freier Tag füllt sich von selbst.",
+       "空闲的一天，自己就会被填满。"
+      ],
+      [
+       "Je note, ça ressemble à toi.",
+       "I note that, it sounds like you.",
+       "Ich merke es mir, das klingt nach dir.",
+       "我记下了，这很像你。"
+      ],
+      [
+       "On a toujours une petite idée en tête.",
+       "One always has a little idea in mind.",
+       "Man hat immer eine kleine Idee im Kopf.",
+       "心里总有个小想法。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu te lèves plus tard ?",
+       "Do you get up later?",
+       "Stehst du später auf?",
+       "你会起得晚一点吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Le matin, tu dors plus longtemps ?",
+       "In the morning, do you sleep longer?",
+       "Schläfst du morgens länger?",
+       "早上你会多睡一会儿吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, plus tard",
+        "oui, beaucoup plus tard",
+        "oui, je dors plus",
+        "je dors jusqu'à dix heures",
+        "jusqu'à midi",
+        "oui, un peu",
+        "oui, je fais la grasse matinée",
+        "la grasse matinée",
+        "oui, je me lève tard"
+       ],
+       "react": [
+        [
+         "Une grasse matinée, c’est un petit luxe.",
+         "A lie-in is a little luxury.",
+         "Ausschlafen ist ein kleiner Luxus.",
+         "睡个懒觉，是个小奢侈。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "je me lève tôt",
+        "comme d'habitude",
+        "toujours à la même heure",
+        "non, pareil",
+        "non, je me lève tôt",
+        "à la même heure",
+        "comme les autres jours",
+        "non, je ne peux pas dormir plus",
+        "dès sept heures"
+       ],
+       "react": [
+        [
+         "Se lever tôt, c’est avoir la matinée pour soi.",
+         "Getting up early means having the morning to yourself.",
+         "Früh aufzustehen heißt, den Morgen für sich zu haben.",
+         "早起，就是把上午留给自己。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Oui, un peu plus tard, avec un grand café.",
+       "Yes, a little later, with a big coffee.",
+       "Ja, ein bisschen später, mit einem großen Kaffee.",
+       "会，稍微晚一点，然后喝一大杯咖啡。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque personne a son rythme de repos.",
+       "Everyone has their own rest rhythm.",
+       "Jeder hat seinen eigenen Ruherhythmus.",
+       "每个人有自己休息的节奏。"
+      ],
+      [
+       "Je comprends, le matin compte beaucoup.",
+       "I understand, the morning matters a lot.",
+       "Ich verstehe, der Morgen ist wichtig.",
+       "明白，早晨很重要。"
+      ],
+      [
+       "Un petit déjeuner lent, ça fait du bien.",
+       "A slow breakfast does you good.",
+       "Ein langsames Frühstück tut gut.",
+       "慢慢吃顿早饭，挺舒服的。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

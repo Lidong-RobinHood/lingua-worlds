@@ -12,3 +12,7 @@ Déjà dans chat.json : Croix-Rousse, petite boutique, vit seule, voisine avec u
 - Balcon : basilic, menthe, thym ; elle y boit son café dès qu’il y a du soleil. Voisine Odette (palier presque chaque jour, arrose ses plantes quand elle voyage) ; chat de la voisine.
 - Fauteuil vert trouvé aux puces de la Croix-Rousse, elle s’y assoit le soir avec un livre. Vue sur les toits ; elle regarde le soir quand les lumières s’allument.
 - Rangement : commence par la cuisine puis le salon, avec de la chanson française (chante faux).
+## work
+- Margaux travaille dans une petite boutique de la Croix-Rousse, à dix minutes à pied en descendant la colline ; elle y est avec une collègue, Inès (on rit dès le matin) ; la patronne s’appelle Nadine (elle la laisse choisir les vitrines ; on parle en buvant un thé le matin). Projet en cours : une nouvelle vitrine d’hiver, avec Inès, Nadine regarde de loin.
+- Arrivée : elle ouvre le rideau et prépare un thé ; le soir, un peu fatiguée mais contente. Trajet : musique ou regarder les gens. Midi : sur un banc quand il fait beau, trente minutes, sans téléphone.
+- Télétravail occasionnel sur la grande table de cuisine (le café reste chaud). Jour de congé : flâner au marché, lire au soleil, se lever un peu plus tard avec un grand café.
