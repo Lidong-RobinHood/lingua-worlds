@@ -890,3 +890,6 @@ danger is recognised from word parts (more than 80 wordings and 40 harmless near
 thread when you ask for another subject. How to try: open Talk, "Chat freely", write "hoy voy a hacer una paella" (Spanish),
 "hier j'ai mangé au restaurant" (French) or "きのうレストランで晩ごはんを食べました" (Japanese). For writers: `pnpm chat:check es`
 (validator), `pnpm chat:try es <file>` (play a conversation); the authoring guide is LANGUAGE_PACK_SPEC §10 and ADR-0102.
+
+## 2026-12-22 — Chat: safer and more coherent
+The chat now catches talk of suicide, self-harm and hopelessness in layers (clear danger gets the care line, softer despair gets a warm line that also names help, and for two turns afterwards there are no questions about towns or food); a first-person strongly negative line that no rule understood gets a neutral caring line, and heavy words (death, killing, illness) never get a cheerful reply. Threads skip a question the learner already answered, treat a short fragment as an answer, no longer read "no, not too expensive" as a plain no, end a negated opening without the positive question, and bridge before the next thread; neutral replies are now very short and natural. How to try: `pnpm chat:try <lang> <file>`; details in ADR-0098 and ADR-0102 item 9. Unreviewed by a native reader.
