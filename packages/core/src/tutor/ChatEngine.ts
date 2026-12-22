@@ -274,7 +274,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const yes = short && !negLine && this.startsWith(line, c.yes);
     const no = short && !yes && this.startsWith(line, c.no);
     const meaning = this.meaningOf(raw);
-    const dunno = this.any(line, c.dunno);
+    const lost = !!c.lost && this.any(line, c.lost, 8);
+    const dunno = lost || this.any(line, c.dunno);
     const neg = !dunno && negLine;
     const care = this.careOf(line, neg);
     const feel = this.any(line, c.feelBad) || (neg && this.any(line, c.feelGood)) ? ('bad' as const) : this.any(line, c.feelGood) ? ('good' as const) : undefined;
@@ -293,6 +294,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       no,
       ...(feel ? { feel } : {}),
       dunno,
+      ...(lost ? { lost } : {}),
       neg,
       ...(care ? { care } : {}),
       ...(meaning ? { meaning } : {}),
@@ -946,10 +948,22 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const m = this.matcher.match(raw, cands.map((c) => ({ id: c.id, accepts: c.examples.map((e) => this.rewrite(e)), required: c.keys })));
     return m.best ? { id: m.best.id, confidence: m.best.confidence, verdict: m.verdict } : undefined;
   }
+  private readonly dunnoGroups = new WeakMap<Expect, boolean>();
+  /** An expected meaning whose examples are ways to say "I don't know". */
+  private dunnoGroup(e: Expect): boolean {
+    let v = this.dunnoGroups.get(e);
+    if (v === undefined) {
+      const n = e.examples.filter((x) => this.any(this.prep(this.rewrite(x)), this.data.cues.dunno)).length;
+      this.dunnoGroups.set(e, (v = e.examples.length > 0 && n * 2 > e.examples.length));
+    }
+    return v;
+  }
   /** The expected meaning of a step a line says (null: none). Used by the engine and the validator. */
   stepMatch(step: Step, raw: string, r: ChatReading): { expect: Expect; how: 'example' | 'yesno' | 'near'; confidence: number } | undefined {
     const line = this.prep(raw);
-    const withEx = step.expects.filter((e) => e.examples.length);
+    // a bare "no" (or "yes") is never "I don't know", and "I don't know" is never "no": such groups only take lines of their own kind
+    const bare = (r.no || r.yes) && !r.dunno && (line.chars || NO_SPACE_SCRIPT.test(line.dense) ? Array.from(line.dense).length <= 5 : line.tokens.length <= 2);
+    const withEx = step.expects.filter((e) => e.examples.length && !(bare && this.dunnoGroup(e)) && !(r.dunno && !this.dunnoGroup(e) && e.answer));
     const m = withEx.length ? this.matcher.match(raw, withEx.map((e) => ({ id: e.id, accepts: e.examples.map((x) => this.rewrite(x)), required: e.keys }))) : undefined;
     const byId = (id: string) => step.expects.find((e) => e.id === id)!;
     if (m?.verdict === 'match' && m.best) return { expect: byId(m.best.id), how: 'example', confidence: m.best.confidence };
@@ -960,8 +974,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       // "non, pas trop cher": more than a plain yes or no, with a word of its own, is not an answer to this yes/no question
       const chars = line.chars || NO_SPACE_SCRIPT.test(line.dense);
       const rest = chars ? Array.from(line.dense).length > 8 : line.tokens.length > 3 || (line.tokens.length > 2 && this.answerKinds(step, raw, r).some((k) => k !== 'yesno' && (this.data.takes?.words[k] ?? []).some((w) => this.phrase(line, w, false, 99))));
-      const leadNo = !rest && (r.no || this.startsWith(line, c.no));
-      const leadYes = !rest && !leadNo && (r.yes || (!r.neg && this.startsWith(line, c.yes)));
+      const leadNo = !rest && !r.dunno && (r.no || this.startsWith(line, c.no));
+      const leadYes = !rest && !leadNo && !r.dunno && (r.yes || (!r.neg && this.startsWith(line, c.yes)));
       if (leadNo && noE) return { expect: noE, how: 'yesno', confidence: 1 };
       if (leadYes && yesE) return { expect: yesE, how: 'yesno', confidence: 1 };
     }
@@ -1050,6 +1064,11 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
         const b = this.again(backOf.back, slots);
         if (b) return { first: b, second: this.again(step.again, slots) };
       }
+      // "I did not understand": the same question in other words, once; after that the talk moves on as with "I don't know"
+      if (r.lost && hadName && hadPlace && this.act.misses === 0 && step.again.length) {
+        this.act.misses = 1;
+        return { first: this.again(step.again, slots) };
+      }
       const m = this.stepMatch(step, raw, r);
       if (m) return this.takeExpect(thread, m.expect, slots);
       const kinds0 = this.answerKinds(step, raw, r, true);
@@ -1075,6 +1094,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       const kinds = kinds0;
       const plain = r.dunno || r.feel === 'bad' || !hadName || !hadPlace ? undefined : this.plausibleKind(step, raw, r, newWish ? ['any'] : this.answerKinds(step, raw, r));
       if (plain) return this.takeGeneric(thread, step, newWish ? 'any' : kinds0[0] ?? 'any', slots);
+      // "I don't know": no trap; the partner gives an answer of their own (when the step has one) and the talk goes on
+      if (r.dunno && (r.lost || !r.question) && hadName && hadPlace && step.back.length && (line.chars || NO_SPACE_SCRIPT.test(line.dense) ? Array.from(line.dense).length <= 20 : line.tokens.length <= 8)) return this.takeExpect(thread, { id: '*', examples: [], react: step.back, next: step.then, facts: [] }, slots);
       const elsewhere = r.topics[0] && r.topics[0].id !== thread.topic && !r.yes && !r.no && !kinds.length;
       if (r.dunno || elsewhere || !hadName || !hadPlace || r.feel === 'bad') {
         this.act = undefined;
