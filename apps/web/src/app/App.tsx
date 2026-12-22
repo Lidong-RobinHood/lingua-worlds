@@ -13,6 +13,7 @@ import { tabOf } from '../ui/components/TabBar';
 import { Skeleton } from '../ui/components/Screen';
 const NeedsInternet = lazy(() => import('../ui/components/NeedsInternet').then((m) => ({ default: m.NeedsInternet })));
 import { ModeToggle } from '../ui/components/ModeToggle';
+import { FREE_TALK } from '../state/releaseFlags';
 
 // UI_SPEC §10: every screen is its own chunk, loaded when first opened.
 const Onboarding = lazy(() => import('../features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
@@ -225,6 +226,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'languages') screen = <MyLanguages key={query.added ?? ''} add={query.add === '1'} {...(query.added ? { added: query.added } : {})} />;
   else if (head === 'write' && arg) screen = <WritingCoach key={arg} taskId={arg} lang={query.lang ?? ''} />;
   else if (head === 'write') screen = <PracticeList key="write" kind="write" />;
+  else if (head === 'partner' && arg === 'chat' && !FREE_TALK) screen = <Redirect to="/partner" />;
   else if (head === 'partner' && arg === 'chat') screen = <Chat key={`chat-${query.lang}`} lang={query.lang ?? ''} />;
   else if (head === 'partner' && arg) screen = <Partner key={`${arg}-${query.lang}`} dialogueId={decodeURIComponent(arg)} lang={query.lang ?? ''} />;
   else if (head === 'partner') screen = <PartnerList key="partner" />;

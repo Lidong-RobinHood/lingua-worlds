@@ -8,6 +8,7 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { supportLangFor } from '../ai/context';
 import { useTPartner } from './useTPartner';
+import { FREE_TALK } from '../../state/releaseFlags';
 
 export function PartnerList() {
   const s = useServices();
@@ -29,6 +30,7 @@ export function PartnerList() {
   }, [entry]);
   const [persona, setPersona] = useState<string | undefined>();
   useEffect(() => {
+    if (!FREE_TALK) return;
     let live = true;
     void entry?.pack.chat?.load().then((c) => live && setPersona(c.persona.name), () => undefined);
     return () => {
