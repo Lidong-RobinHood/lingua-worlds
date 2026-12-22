@@ -14,21 +14,21 @@
    ],
    "opener": {
     "examples": [
-     "j'aime regarder les bateaux",
      "il y a un port dans ma ville",
      "j'ai vu un grand bateau hier",
      "je me promène sur le port",
      "les bateaux rentrent le matin",
-     "j'aime l'odeur du port",
-     "je regarde les pêcheurs",
-     "j'ai pris un bateau un jour"
+     "j'habite près du port",
+     "j'aime les ports",
+     "je vais souvent au port",
+     "j'adore me promener sur le port"
     ],
     "react": [
      [
-      "Un port, c’est un endroit où tout le monde part ou revient.",
-      "A harbour is a place where everybody leaves or returns.",
-      "Ein Hafen ist ein Ort, an dem alle aufbrechen oder zurückkehren.",
-      "港口是个人人出发或归来的地方。"
+      "Oh, ça me manque, ici, on n’a que des rivières !",
+      "Oh, I miss that, here we only have rivers!",
+      "Oh, das fehlt mir, hier haben wir nur Flüsse!",
+      "哦，我真想念，我们这儿只有河！"
      ]
     ],
     "keys": [
@@ -70,18 +70,18 @@
      "id": "s1",
      "say": [
       [
-       "Qu’est-ce qui te plaît sur le port ?",
-       "What do you like at the harbour?",
-       "Was gefällt dir am Hafen?",
-       "你喜欢港口的什么？"
+       "Et tu aimes quoi, là-bas ?",
+       "And what do you like there?",
+       "Und was magst du dort?",
+       "你喜欢那儿的什么？"
       ]
      ],
      "again": [
       [
-       "C’est quoi, ton plaisir, sur le port ?",
-       "What is your pleasure at the harbour?",
-       "Was ist dein Vergnügen am Hafen?",
-       "在港口，你最享受什么？"
+       "Qu’est-ce que tu regardes, sur le port ?",
+       "What do you look at in the harbour?",
+       "Was schaust du dir am Hafen an?",
+       "你在港口看什么？"
       ]
      ],
      "expects": [
@@ -99,10 +99,10 @@
        ],
        "react": [
         [
-         "Les bateaux, on pourrait les regarder jusqu’au soir.",
-         "Boats, you could watch them until evening.",
-         "Boote könnte man bis zum Abend ansehen.",
-         "船啊，看到傍晚也不腻。"
+         "Oui, et on essaie de deviner où ils vont !",
+         "Yes, and you try to guess where they are going!",
+         "Ja, und man rät, wohin sie fahren!",
+         "对，还会猜它们要去哪儿！"
         ]
        ],
        "next": "s2"
@@ -113,18 +113,17 @@
         "les gens",
         "les pêcheurs",
         "les marins",
-        "le marché aux poissons",
-        "l'ambiance",
         "les marchands",
         "les voyageurs",
-        "les cris des mouettes"
+        "parler avec les pêcheurs",
+        "les vieux marins"
        ],
        "react": [
         [
-         "Les pêcheurs qui réparent leurs filets, c’est un beau spectacle.",
-         "Fishermen mending their nets are a lovely sight.",
-         "Fischer, die ihre Netze flicken, sind ein schöner Anblick.",
-         "渔民补网，是很美的一幕。"
+         "Ah oui, ils ont toujours de bonnes histoires, et de grosses voix !",
+         "Ah yes, they always have good stories, and loud voices!",
+         "Ah ja, die haben immer gute Geschichten und laute Stimmen!",
+         "啊对，他们总有好故事，嗓门也大！"
         ]
        ],
        "next": "s2"
@@ -139,14 +138,17 @@
         "la brise",
         "le vent",
         "l'eau",
-        "l'odeur du poisson"
+        "l'odeur du poisson",
+        "l'ambiance",
+        "les cris des mouettes",
+        "les mouettes"
        ],
        "react": [
         [
-         "Une odeur de port, on la reconnaît les yeux fermés.",
-         "A harbour smell, you recognise it with eyes closed.",
-         "Den Geruch eines Hafens erkennt man mit geschlossenen Augen.",
-         "港口的气味，闭着眼睛也认得出。"
+         "Rien qu’à te lire, j’ai déjà du sel sur les joues.",
+         "Just reading you, I already have salt on my cheeks.",
+         "Schon beim Lesen habe ich Salz auf den Wangen.",
+         "光看你写的，我脸上就有海盐味了。"
         ]
        ],
        "next": "s2"
@@ -157,30 +159,30 @@
      ],
      "back": [
       [
-       "Moi, regarder les bateaux rentrer au petit matin.",
-       "Me, watching boats come back at dawn.",
-       "Ich: den Booten beim Heimkommen im Morgengrauen zusehen.",
-       "我喜欢清晨看船回港。"
+       "Moi, les bateaux qui rentrent le matin, avec les mouettes derrière.",
+       "The boats coming back in the morning with the seagulls behind them.",
+       "Ich die Boote, die morgens zurückkommen, mit den Möwen hinterher.",
+       "我爱看早上回港的渔船，后面跟着一群海鸥。"
       ]
      ],
      "taken": [
       [
-       "À Marseille, j’ai passé une matinée sur un banc, sans rien faire.",
-       "In Marseille I spent a morning on a bench doing nothing.",
-       "In Marseille habe ich einen Vormittag auf einer Bank verbracht, ohne etwas zu tun.",
-       "在马赛，我在长椅上坐了一个上午，什么也没干。"
+       "À Marseille, je suis restée une matinée entière sur un banc, à regarder.",
+       "In Marseille I spent a whole morning on a bench, watching.",
+       "In Marseille saß ich einen ganzen Vormittag auf einer Bank und habe geschaut.",
+       "在马赛，我坐在长椅上看了整整一上午。"
       ],
       [
-       "Les mouettes sont plus bavardes que les gens, et personne ne les arrête.",
-       "Gulls are chattier than people, and nobody stops them.",
-       "Möwen sind gesprächiger als Menschen, und niemand hält sie auf.",
-       "海鸥比人还爱说话，也没人拦它们。"
+       "Moi, là-bas, il me faut un sandwich, mais attention aux mouettes.",
+       "I need a sandwich there, but watch out for the seagulls.",
+       "Ich brauche da ein Sandwich, aber Vorsicht vor den Möwen.",
+       "我在那儿得来个三明治，不过要小心海鸥。"
       ],
       [
-       "Un port, c’est aussi un très bon endroit pour écrire dans son carnet.",
-       "A harbour is also a very good place to write in your notebook.",
-       "Ein Hafen ist auch ein sehr guter Ort, um in sein Heft zu schreiben.",
-       "港口也是个很适合写本子的地方。"
+       "Hugo veut toujours savoir qui conduit le plus gros bateau.",
+       "Hugo always wants to know who drives the biggest boat.",
+       "Hugo will immer wissen, wer das größte Schiff fährt.",
+       "雨果总想知道最大的那艘船是谁开的。"
       ]
      ]
     },
@@ -188,117 +190,121 @@
      "id": "s2",
      "say": [
       [
-       "Tu y es allé avec qui ?",
-       "Who did you go with?",
-       "Mit wem warst du dort?",
-       "你是跟谁去的？"
+       "Et tu montes sur un bateau, parfois ?",
+       "And do you sometimes go on a boat?",
+       "Und fährst du manchmal mit einem Boot?",
+       "你有时会坐船吗？"
       ]
      ],
      "again": [
       [
-       "Tu y es allé en famille, ou avec des amis ?",
-       "Did you go with family, or with friends?",
-       "Warst du mit der Familie dort, oder mit Freunden?",
-       "你是跟家人去的，还是跟朋友去的？"
+       "Tu es déjà monté sur un bateau ?",
+       "Have you ever been on a boat?",
+       "Warst du schon mal auf einem Boot?",
+       "你坐过船吗？"
       ]
      ],
      "expects": [
       {
-       "id": "family",
+       "id": "yes",
        "examples": [
-        "en famille",
-        "avec ma famille",
-        "avec mes parents",
-        "avec mes enfants",
-        "avec mon mari",
-        "avec ma femme",
-        "avec mes frères",
-        "avec mes cousins"
+        "oui",
+        "oui, souvent",
+        "oui, une fois",
+        "oui, avec mon père",
+        "oui, l'été",
+        "oui, j'adore ça",
+        "oui, sur un ferry",
+        "oui, un petit voilier",
+        "bien sûr"
        ],
        "react": [
         [
-         "En famille, un port, c’est une longue promenade avec beaucoup de questions.",
-         "With family a harbour is a long walk with many questions.",
-         "Mit der Familie ist ein Hafen ein langer Spaziergang mit vielen Fragen.",
-         "全家一起，港口就是一段问题很多的长散步。"
+         "Alors, tu as le pied marin !",
+         "Then you have sea legs!",
+         "Dann bist du seefest!",
+         "那你一点都不晕船！"
         ]
        ],
-       "next": "@end"
+       "next": "@end",
+       "answer": "yes"
       },
       {
-       "id": "friends",
+       "id": "no",
        "examples": [
-        "avec des amis",
-        "avec mes amis",
-        "avec ma copine",
-        "avec mon copain",
-        "entre amis",
-        "avec des collègues",
-        "avec mes camarades",
-        "avec un ami"
+        "non",
+        "non, jamais",
+        "pas encore",
+        "non, je préfère regarder",
+        "jamais",
+        "non, c'est trop cher",
+        "non, ça bouge trop",
+        "non, je n'aime pas les bateaux"
        ],
        "react": [
         [
-         "Entre amis, on s’installe à une terrasse, et le temps passe.",
-         "Among friends you settle on a terrace, and time passes.",
-         "Unter Freunden setzt man sich auf eine Terrasse, und die Zeit vergeht.",
-         "朋友们一起，坐到露天座上，时间就过去了。"
+         "Je te comprends, du quai, c’est très bien aussi.",
+         "I understand, from the quay it is very nice too.",
+         "Versteh ich, vom Kai aus ist es auch sehr schön.",
+         "我理解，在岸上看也很好。"
         ]
        ],
-       "next": "@end"
+       "next": "@end",
+       "answer": "no"
       },
       {
-       "id": "alone",
+       "id": "mid",
        "examples": [
-        "seul",
-        "toute seule",
-        "je vais seul",
-        "je vais seule",
-        "tout seul",
-        "seul avec un livre",
-        "avec personne",
-        "j'y vais seul"
+        "parfois",
+        "de temps en temps",
+        "rarement",
+        "une fois par an",
+        "pendant les vacances",
+        "ça dépend",
+        "ça dépend du temps",
+        "quand il fait beau"
        ],
        "react": [
         [
-         "Seul face aux bateaux, on pense à des voyages qu’on n’a pas faits.",
-         "Alone facing boats you think of journeys not yet made.",
-         "Allein vor den Booten denkt man an Reisen, die man noch nicht gemacht hat.",
-         "一个人面对船，会想起还没去过的旅程。"
+         "Quand la mer est calme, je veux bien venir aussi.",
+         "When the sea is calm, I would come too.",
+         "Wenn das Meer ruhig ist, komme ich gern mit.",
+         "风平浪静的时候，我也愿意去。"
         ]
        ],
        "next": "@end"
       }
      ],
      "takes": [
-      "person"
+      "yesno",
+      "reason"
      ],
      "back": [
       [
-       "Moi, avec Léa et Hugo, qui compte tous les bateaux.",
-       "Me, with Léa and Hugo, who counts all the boats.",
-       "Ich mit Léa und Hugo, der alle Boote zählt.",
-       "我跟蕾雅和雨果去，他会数所有的船。"
+       "Moi, une fois, et je suis devenue toute verte.",
+       "Once, and I turned completely green.",
+       "Ich einmal, und ich bin ganz grün geworden.",
+       "我坐过一次，脸都绿了。"
       ]
      ],
      "taken": [
       [
-       "Hugo dit toujours que le plus grand bateau est « le sien ».",
-       "Hugo always says the biggest boat is “his”.",
-       "Hugo sagt immer, das größte Boot sei „seins“.",
-       "雨果总说最大的那艘船是“他的”。"
+       "Un petit tour, le vent dans les cheveux, et on est en vacances !",
+       "A little trip, the wind in your hair, and you are on holiday!",
+       "Eine kleine Runde, Wind in den Haaren, und schon hat man Urlaub!",
+       "兜一圈，风吹着头发，就像在度假！"
       ],
       [
-       "Un sandwich sur le quai a toujours un goût de voyage.",
-       "A sandwich on the quay always tastes of travel.",
-       "Ein Sandwich am Kai schmeckt immer nach Reise.",
-       "码头上吃的三明治，总有旅行的味道。"
+       "Léa dort sur les bateaux, moi, je m’accroche !",
+       "Léa sleeps on boats, I hold on tight!",
+       "Léa schläft auf Booten, ich klammere mich fest!",
+       "蕾雅在船上能睡着，我却紧紧抓着栏杆！"
       ],
       [
-       "Léa dit que les bateaux sont des maisons qui bougent, et elle a raison.",
-       "Léa says boats are houses that move, and she is right.",
-       "Léa sagt, Boote seien Häuser, die sich bewegen, und sie hat recht.",
-       "蕾雅说船是会移动的房子，她说得对。"
+       "Hugo, lui, veut être capitaine, ou bien pirate !",
+       "Hugo wants to be a captain, or a pirate!",
+       "Hugo will Kapitän werden, oder Pirat!",
+       "雨果想当船长，要不就当海盗！"
       ]
      ]
     }
@@ -318,18 +324,18 @@
      "j'aime la forêt",
      "je me promène en forêt",
      "il y a une forêt près de chez moi",
-     "j'adore les arbres de la forêt",
      "dans la forêt, il y a des champignons",
      "je marche dans les bois",
      "la forêt est belle en automne",
-     "j'aime les feuilles qui tombent"
+     "j'aime les feuilles qui tombent",
+     "j'aime les arbres de la forêt"
     ],
     "react": [
      [
-      "Une forêt, c’est un endroit où le bruit de la ville s’éteint doucement.",
-      "A forest is a place where the city noise gently goes out.",
-      "Ein Wald ist ein Ort, an dem der Lärm der Stadt sanft verklingt.",
-      "森林是个让城市喧嚣渐渐安静下来的地方。"
+      "Ah, ça sent bon, la forêt, surtout après la pluie !",
+      "Ah, the forest smells good, especially after rain!",
+      "Ah, im Wald riecht es so gut, vor allem nach dem Regen!",
+      "啊，森林真好闻，尤其是雨后！"
      ]
     ],
     "keys": [
@@ -370,18 +376,18 @@
      "id": "s1",
      "say": [
       [
-       "Qu’est-ce qu’on entend, en forêt ?",
-       "What do you hear in a forest?",
-       "Was hört man im Wald?",
-       "在森林里能听到什么？"
+       "Et tu y entends quoi ?",
+       "And what do you hear there?",
+       "Und was hörst du dort?",
+       "你在那儿能听到什么？"
       ]
      ],
      "again": [
       [
-       "Il y a des bruits, dans cette forêt ?",
-       "Are there sounds in that forest?",
-       "Gibt es Geräusche in diesem Wald?",
-       "那片森林里有声音吗？"
+       "Il y a des animaux, ou c’est très calme ?",
+       "Are there animals, or is it very quiet?",
+       "Gibt es Tiere, oder ist es ganz still?",
+       "有动物吗，还是很安静？"
       ]
      ],
      "expects": [
@@ -399,10 +405,10 @@
        ],
        "react": [
         [
-         "Des oiseaux invisibles, c’est la plus belle musique d’un bois.",
-         "Invisible birds are the loveliest music of a wood.",
-         "Unsichtbare Vögel sind die schönste Musik eines Waldes.",
-         "看不见的鸟儿，是树林里最美的音乐。"
+         "Quelle chance ! Moi, je les entends, mais je ne les vois jamais.",
+         "Lucky you! I hear them, but I never see them.",
+         "Hast du ein Glück! Ich höre sie, aber ich sehe sie nie.",
+         "真好！我只听得见，从来看不见。"
         ]
        ],
        "next": "s2"
@@ -421,10 +427,10 @@
        ],
        "react": [
         [
-         "Le vent dans les branches, on dirait la mer, en plus doux.",
-         "Wind in the branches sounds like the sea, only softer.",
-         "Wind in den Ästen klingt wie das Meer, nur sanfter.",
-         "风吹树枝，像大海的声音，只是更温柔。"
+         "Oh oui, et au bout d’un moment, on parle tout bas !",
+         "Oh yes, and after a while you start whispering!",
+         "Oh ja, und nach einer Weile flüstert man nur noch!",
+         "对啊，过一会儿连说话都变小声了！"
         ]
        ],
        "next": "s2"
@@ -443,10 +449,10 @@
        ],
        "react": [
         [
-         "Un écureuil qui saute, il n’en faut pas plus pour sourire.",
-         "A squirrel that jumps, that is all it takes to smile.",
-         "Ein hüpfendes Eichhörnchen, mehr braucht es nicht zum Lächeln.",
-         "一只蹦跳的松鼠，就足够让人微笑。"
+         "Oh, j’aurais voulu voir ça !",
+         "Oh, I would have liked to see that!",
+         "Oh, das hätte ich gern gesehen!",
+         "哦，真想亲眼看看！"
         ]
        ],
        "next": "s2"
@@ -457,30 +463,30 @@
      ],
      "back": [
       [
-       "Moi, des oiseaux, des feuilles sous les pieds, et rien d’autre.",
-       "Birds, leaves underfoot, and nothing else.",
-       "Vögel, Blätter unter den Füßen, und sonst nichts.",
-       "鸟叫声，脚下的落叶声，别的什么都没有。"
+       "Moi, mes pas dans les feuilles, et Hugo qui crie « un ours ! »",
+       "My steps in the leaves, and Hugo shouting \"a bear!\"",
+       "Meine Schritte im Laub, und Hugo, der „ein Bär!“ ruft.",
+       "我听到自己踩落叶的声音，还有雨果在喊“有熊！”"
       ]
      ],
      "taken": [
       [
-       "En forêt, on parle plus bas sans que personne le demande.",
-       "In a forest you speak lower without anyone asking.",
-       "Im Wald spricht man leiser, ohne dass jemand darum bittet.",
-       "在森林里，人会不自觉压低声音。"
+       "On devrait y aller plus souvent, moi la première.",
+       "We should go more often, me first of all.",
+       "Man sollte öfter hingehen, ich zuallererst.",
+       "我们都该多去，尤其是我。"
       ],
       [
-       "En automne, les feuilles font un tapis, et on marche plus lentement.",
-       "In autumn leaves make a carpet and you walk more slowly.",
-       "Im Herbst bilden die Blätter einen Teppich, und man geht langsamer.",
-       "秋天落叶铺成地毯，人也走得更慢。"
+       "J’enlève mes écouteurs, exprès pour ça.",
+       "I take my earphones out just for that.",
+       "Ich nehme extra dafür die Kopfhörer raus.",
+       "我会专门为此摘下耳机。"
       ],
       [
-       "J’aime qu’une forêt ne s’explique pas, elle se traverse.",
-       "I like that a forest does not explain itself, you cross it.",
-       "Ich mag es, dass ein Wald sich nicht erklärt, man durchquert ihn.",
-       "我喜欢森林不用解释，只需要穿过它。"
+       "La nuit, par contre, j’aurais un peu peur.",
+       "At night, though, I would be a bit scared.",
+       "Nachts hätte ich allerdings ein bisschen Angst.",
+       "不过要是晚上，我会有点怕。"
       ]
      ]
     },
@@ -488,10 +494,10 @@
      "id": "s2",
      "say": [
       [
-       "Tu y retournes souvent ?",
-       "Do you go back there often?",
-       "Gehst du oft dorthin zurück?",
-       "你经常回去那儿吗？"
+       "Ça t’arrive souvent, une balade là-bas ?",
+       "Do you often go for a walk there?",
+       "Bist du oft dort unterwegs?",
+       "你常去那儿散步吗？"
       ]
      ],
      "again": [
@@ -517,10 +523,10 @@
        ],
        "react": [
         [
-         "Chaque semaine, la forêt doit te connaître par ton nom.",
-         "Every week, the forest must know you by name.",
-         "Jede Woche muss der Wald dich beim Namen kennen.",
-         "每周都去，森林大概都认得你了。"
+         "Alors, les écureuils doivent te connaître !",
+         "Then the squirrels must know you!",
+         "Dann kennen dich die Eichhörnchen bestimmt!",
+         "那松鼠们一定都认识你了！"
         ]
        ],
        "next": "@end"
@@ -539,10 +545,10 @@
        ],
        "react": [
         [
-         "Rarement, mais avec plaisir, c’est une jolie façon de l’aimer.",
-         "Rarely, but with pleasure, is a nice way to love it.",
-         "Selten, aber mit Freude, ist eine schöne Art, ihn zu lieben.",
-         "虽然少去，但很享受，这也是一种爱。"
+         "Quand on y va moins, on en profite plus.",
+         "The less you go, the more you enjoy it.",
+         "Wenn man seltener geht, genießt man es mehr.",
+         "去得少，反而更尽兴。"
         ]
        ],
        "next": "@end"
@@ -561,10 +567,10 @@
        ],
        "react": [
         [
-         "Un jour, une petite balade, et on découvre un autre monde.",
-         "One day a little walk, and you discover another world.",
-         "Eines Tages ein kleiner Spaziergang, und man entdeckt eine andere Welt.",
-         "哪天去走一小段，就会发现另一个世界。"
+         "Un jour, prends de bonnes chaussures et un goûter, et vas-y.",
+         "One day take good shoes and a snack, and go.",
+         "Nimm irgendwann gute Schuhe und etwas zu essen mit und geh los.",
+         "哪天穿双好鞋，带点吃的，就去吧。"
         ]
        ],
        "next": "@end"
@@ -575,30 +581,30 @@
      ],
      "back": [
       [
-       "Moi, pas assez, une fois par saison, avec Léa.",
-       "Me, not enough, once a season, with Léa.",
-       "Ich nicht genug, einmal pro Jahreszeit, mit Léa.",
-       "我去得不够，每个季节一次，跟蕾雅去。"
+       "Moi, pas assez ! Avec Léa, on dit « dimanche », et puis on dort.",
+       "Not enough! Léa and I say \"Sunday\", and then we sleep in.",
+       "Ich zu selten! Mit Léa sage ich „Sonntag“, und dann schlafen wir aus.",
+       "我去得太少！总跟蕾雅说“星期天去”，结果都在睡觉。"
       ]
      ],
      "taken": [
       [
-       "Une forêt change à chaque saison, alors on y retourne toujours un peu autrement.",
-       "A forest changes each season, so you always go back a little differently.",
-       "Ein Wald verändert sich mit jeder Jahreszeit, also kommt man immer ein wenig anders zurück.",
-       "森林每个季节都在变，所以每次回去都有些不同。"
+       "Je rapporte toujours une feuille, et je la retrouve dans un livre.",
+       "I always bring back a leaf, and find it later in a book.",
+       "Ich bringe immer ein Blatt mit und finde es später in einem Buch.",
+       "我总会带片叶子回来，后来又在书里发现它。"
       ],
       [
-       "Moi, je rapporte une feuille dans ma poche, et elle finit dans un livre.",
-       "I bring a leaf back in my pocket, and it ends up in a book.",
-       "Ich bringe ein Blatt in der Tasche mit, und es landet in einem Buch.",
-       "我把一片叶子放进口袋带回家，最后它会夹进某本书里。"
+       "Après une heure là-bas, j’ai la tête toute légère.",
+       "After an hour there my head feels light.",
+       "Nach einer Stunde dort ist mein Kopf ganz leicht.",
+       "在那儿待一个小时，脑袋都轻了。"
       ],
       [
-       "Après une heure en forêt, la tête est plus claire, c’est mon avis.",
-       "After an hour in a forest the head is clearer, that is my view.",
-       "Nach einer Stunde im Wald ist der Kopf klarer, das ist meine Meinung.",
-       "在森林里待一小时，脑子会更清楚，这是我的看法。"
+       "Et au retour, il y a de la terre dans toute l’entrée !",
+       "And afterwards there is soil all over the hallway!",
+       "Und danach ist der ganze Flur voller Erde!",
+       "回来以后，门口全是泥土！"
       ]
      ]
     }
@@ -618,18 +624,18 @@
      "il y a un oiseau sur mon balcon",
      "j'entends un oiseau le matin",
      "je regarde les oiseaux de ma fenêtre",
-     "un merle chante sur le toit",
      "j'aime les oiseaux",
      "un oiseau fait son nid près de chez moi",
      "je donne à manger aux oiseaux",
-     "un oiseau me réveille chaque matin"
+     "un oiseau me réveille chaque matin",
+     "les oiseaux chantent devant ma fenêtre"
     ],
     "react": [
      [
-      "Un oiseau le matin, c’est la plus belle sonnerie qui existe.",
-      "A bird in the morning is the loveliest alarm there is.",
-      "Ein Vogel am Morgen ist der schönste Wecker, den es gibt.",
-      "早晨的鸟叫，是世上最美的闹钟。"
+      "Oh, quelle jolie compagnie ! Moi, le mien commence à six heures et demie.",
+      "Oh, what lovely company! Mine starts at half past six.",
+      "Oh, was für nette Gesellschaft! Meiner fängt um halb sieben an.",
+      "哦，多好的伙伴！我家那只六点半就开唱了。"
      ]
     ],
     "keys": [
@@ -672,18 +678,18 @@
      "id": "s1",
      "say": [
       [
-       "Tu sais quel oiseau c’est ?",
-       "Do you know what bird it is?",
-       "Weißt du, was für ein Vogel das ist?",
-       "你知道那是什么鸟吗？"
+       "Et tu sais ce que c’est, comme oiseau ?",
+       "And do you know what kind of bird it is?",
+       "Und weißt du, was für ein Vogel das ist?",
+       "你知道是什么鸟吗？"
       ]
      ],
      "again": [
       [
-       "Tu connais son nom ?",
-       "Do you know its name?",
-       "Kennst du seinen Namen?",
-       "你知道它叫什么吗？"
+       "Tu connais un peu les oiseaux ?",
+       "Do you know a bit about birds?",
+       "Kennst du dich mit Vögeln ein bisschen aus?",
+       "你懂一点鸟类吗？"
       ]
      ],
      "expects": [
@@ -701,10 +707,10 @@
        ],
        "react": [
         [
-         "Tu connais ton oiseau, voilà un très bon voisin.",
-         "You know your bird, a very good neighbour.",
-         "Du kennst deinen Vogel, ein sehr guter Nachbar.",
-         "你认识自己的鸟，那就是个很好的邻居。"
+         "Bravo, quel œil !",
+         "Well done, what an eye!",
+         "Bravo, gutes Auge!",
+         "真棒，好眼力！"
         ]
        ],
        "answer": "yes",
@@ -724,10 +730,10 @@
        ],
        "react": [
         [
-         "Un oiseau mystère, c’est une belle excuse pour chercher.",
-         "A mystery bird is a lovely excuse to look it up.",
-         "Ein geheimnisvoller Vogel ist eine schöne Ausrede zum Nachschlagen.",
-         "一只神秘的鸟，是去查一查的好借口。"
+         "Pas grave, il chante quand même !",
+         "Never mind, it sings all the same!",
+         "Macht nichts, singen tut er trotzdem!",
+         "没关系，它照样唱！"
         ]
        ],
        "answer": "no",
@@ -747,10 +753,10 @@
        ],
        "react": [
         [
-         "Un peu sûr, c’est comme moi, on avance sans trop de preuves.",
-         "A bit sure, like me, we go on without much proof.",
-         "Ein bisschen sicher, wie ich, man macht ohne viele Beweise weiter.",
-         "有点把握，像我一样，没有太多证据也照样往前走。"
+         "Regarde son bec, ça aide beaucoup, paraît-il !",
+         "Look at its beak, that helps a lot, they say!",
+         "Schau dir den Schnabel an, das soll sehr helfen!",
+         "看看它的嘴，听说很管用！"
         ]
        ],
        "next": "s2"
@@ -762,30 +768,30 @@
      ],
      "back": [
       [
-       "Moi, pas toujours, mais un merle chante sur la cheminée en face.",
-       "Me, not always, but a blackbird sings on the chimney opposite.",
-       "Ich nicht immer, aber eine Amsel singt auf dem Kamin gegenüber.",
-       "我不总是知道，但对面烟囱上有只乌鸫在唱歌。"
+       "Chez moi, un merle, sur la cheminée d’en face, et il chante fort.",
+       "At mine, a blackbird on the chimney opposite, and it sings loudly.",
+       "Bei mir eine Amsel auf dem Schornstein gegenüber, und sie singt laut.",
+       "我那儿是只乌鸫，在对面烟囱上，嗓门可大了。"
       ]
      ],
      "taken": [
       [
-       "Le merle est là chaque matin à six heures et demie, très ponctuel.",
-       "The blackbird is there each morning at half past six, very punctual.",
-       "Die Amsel ist jeden Morgen um halb sieben da, sehr pünktlich.",
-       "乌鸫每天早上六点半准时出现。"
+       "Je les confonds tous, sauf les pigeons.",
+       "I mix them all up, except pigeons.",
+       "Ich verwechsle sie alle, außer Tauben.",
+       "除了鸽子，我什么鸟都分不清。"
       ],
       [
-       "Les pigeons de mon quartier sont plus nombreux que les voisins.",
-       "The pigeons of my district outnumber the neighbours.",
-       "Die Tauben in meinem Viertel sind zahlreicher als die Nachbarn.",
-       "我们街区的鸽子比邻居还多。"
+       "Ici, les pigeons se croient chez eux, même sur ma table !",
+       "Here the pigeons think they are at home, even on my table!",
+       "Hier fühlen sich die Tauben wie zu Hause, sogar auf meinem Tisch!",
+       "这儿的鸽子把哪儿都当家，连我的桌子也不放过！"
       ],
       [
-       "Hugo apprend le nom des oiseaux comme les noms de ses camions.",
-       "Hugo learns bird names like the names of his trucks.",
-       "Hugo lernt Vogelnamen wie die Namen seiner Lastwagen.",
-       "雨果记鸟的名字，就像记他的卡车。"
+       "Moustache s’y intéresse aussi, mais pour d’autres raisons !",
+       "Moustache is interested in them too, but for other reasons!",
+       "Moustache interessiert sich auch dafür, aber aus anderen Gründen!",
+       "小胡子也很感兴趣，不过原因不一样！"
       ]
      ]
     },
@@ -793,18 +799,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu l’écoutes longtemps ?",
-       "Do you listen to it for long?",
-       "Hörst du ihm lange zu?",
-       "你会听很久吗？"
+       "Et tu prends le temps de l’écouter ?",
+       "And do you take the time to listen to it?",
+       "Und nimmst du dir Zeit, ihm zuzuhören?",
+       "你会停下来听它唱吗？"
       ]
      ],
      "again": [
       [
-       "Tu t’arrêtes pour l’écouter ?",
-       "Do you stop to listen to it?",
-       "Bleibst du stehen, um zuzuhören?",
-       "你会停下来听吗？"
+       "Tu t’arrêtes un peu à la fenêtre, pour lui ?",
+       "Do you stop at the window for it?",
+       "Bleibst du für ihn kurz am Fenster stehen?",
+       "你会为它在窗边停一会儿吗？"
       ]
      ],
      "expects": [
@@ -822,10 +828,10 @@
        ],
        "react": [
         [
-         "Un café et un oiseau, voilà un bon début de journée.",
-         "A coffee and a bird, a good start to the day.",
-         "Ein Kaffee und ein Vogel, ein guter Start in den Tag.",
-         "一杯咖啡加一只鸟，是个好的开头。"
+         "La journée commence bien, comme ça !",
+         "The day starts well that way!",
+         "So fängt der Tag gut an!",
+         "这样一天就开了个好头！"
         ]
        ],
        "answer": "yes",
@@ -845,10 +851,10 @@
        ],
        "react": [
         [
-         "Sans temps pour l’écouter, il chante quand même pour toi.",
-         "Without time to listen, it still sings for you.",
-         "Auch wenn du keine Zeit zum Zuhören hast, singt er trotzdem für dich.",
-         "没空听，它也还是为你唱。"
+         "Il reviendra demain, il n’est pas vexé !",
+         "It will come back tomorrow, it is not offended!",
+         "Er kommt morgen wieder, er ist nicht beleidigt!",
+         "它明天还会来，不会生气的！"
         ]
        ],
        "answer": "no",
@@ -868,10 +874,10 @@
        ],
        "react": [
         [
-         "Le samedi, il reste du temps pour ces petits plaisirs.",
-         "On Saturday there is time left for these small pleasures.",
-         "Samstags bleibt Zeit für diese kleinen Freuden.",
-         "周六还有时间留给这些小乐趣。"
+         "Même deux minutes, il doit être content d’avoir un public.",
+         "Even two minutes, it must be glad to have an audience.",
+         "Schon zwei Minuten, er freut sich bestimmt über Publikum.",
+         "就算两分钟，有听众它也一定高兴。"
         ]
        ],
        "next": "@end"
@@ -883,30 +889,30 @@
      ],
      "back": [
       [
-       "Oui, avec mon café, à la fenêtre, avant tout le reste.",
-       "Yes, with my coffee, at the window, before everything else.",
-       "Ja, mit meinem Kaffee am Fenster, vor allem anderen.",
-       "会，端着咖啡站在窗边，在一切之前。"
+       "Moi, oui, avec mon thé, avant tout le reste.",
+       "I do, with my tea, before anything else.",
+       "Ich ja, mit meinem Tee, vor allem anderen.",
+       "我会，端着茶听，然后才做别的事。"
       ]
      ],
      "taken": [
       [
-       "Un oiseau, c’est la preuve qu’on n’est jamais vraiment seul en ville.",
-       "A bird is proof that one is never really alone in a city.",
-       "Ein Vogel ist der Beweis, dass man in der Stadt nie wirklich allein ist.",
-       "一只鸟证明了：在城里你从来不是真的一个人。"
+       "Le dimanche, par contre, j’aimerais qu’il commence plus tard.",
+       "On Sundays, though, I would like it to start later.",
+       "Sonntags könnte er allerdings später anfangen.",
+       "不过星期天，我希望它晚点开唱。"
       ],
       [
-       "Moi, je donne parfois des miettes de pain au rebord de la fenêtre.",
-       "I sometimes put bread crumbs on the window ledge.",
-       "Ich lege manchmal Brotkrumen auf das Fensterbrett.",
-       "我有时在窗台上撒些面包屑。"
+       "Quand il ne chante pas, moi, je m’inquiète un peu.",
+       "When it does not sing, I worry a little.",
+       "Wenn er nicht singt, mache ich mir ein bisschen Sorgen.",
+       "它不唱的时候，我还有点担心。"
       ],
       [
-       "Quand l’oiseau est absent, la fenêtre paraît un peu vide.",
-       "When the bird is absent the window seems a bit empty.",
-       "Wenn der Vogel fehlt, wirkt das Fenster ein bisschen leer.",
-       "鸟不在的时候，窗台看着有点空。"
+       "Je lui réponds en sifflant, il doit bien rire.",
+       "I whistle back at it, it must have a good laugh.",
+       "Ich pfeife zurück, der lacht bestimmt über mich.",
+       "我会吹口哨回应它，它一定在笑我。"
       ]
      ]
     }
