@@ -1,0 +1,1053 @@
+{
+ "version": 1,
+ "topic": "travel",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "ciudad-favorita",
+   "level": "A1",
+   "title": [
+    "Una ciudad favorita",
+    "A favourite city",
+    "Eine Lieblingsstadt",
+    "最喜欢的城市"
+   ],
+   "opener": {
+    "examples": [
+     "mi ciudad favorita es Sevilla",
+     "me gusta mucho Madrid",
+     "me encanta Barcelona",
+     "mi ciudad favorita es Roma",
+     "me gustan las ciudades grandes",
+     "prefiero las ciudades pequeñas",
+     "mi ciudad favorita es París",
+     "vivo en una ciudad bonita",
+     "me gusta Lima",
+     "mi ciudad favorita es Buenos Aires",
+     "me encanta Ciudad de México"
+    ],
+    "react": [
+     [
+      "Mi favorita es Sevilla, con sus patios y naranjos.",
+      "My favourite is Seville, with its patios and orange trees.",
+      "Meine Lieblingsstadt ist Sevilla, mit Patios und Orangenbäumen.",
+      "我最爱塞维利亚，有庭院和橙树。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "ciudad",
+      "ciudades",
+      "favorita",
+      "favorito",
+      "gusta",
+      "encanta",
+      "prefiero"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Por qué te gusta tanto?",
+       "Why do you like it so much?",
+       "Warum gefällt sie dir so sehr?",
+       "你为什么这么喜欢？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué tiene de especial?",
+       "What is special about it?",
+       "Was ist daran besonders?",
+       "它有什么特别的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "people",
+       "examples": [
+        "por la gente",
+        "la gente es simpática",
+        "la gente",
+        "la gente es amable",
+        "por la gente y su ambiente",
+        "por sus habitantes",
+        "por los amigos",
+        "porque tengo amigos allí"
+       ],
+       "react": [
+        [
+         "Si la gente es maja, la ciudad gana.",
+         "If the people are nice, the city wins.",
+         "Wenn die Leute nett sind, gewinnt die Stadt.",
+         "人好，城市就加分。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "por la comida",
+        "la comida es muy buena",
+        "la comida",
+        "por sus restaurantes",
+        "por la gastronomía",
+        "porque se come muy bien",
+        "por sus mercados",
+        "por los platos típicos"
+       ],
+       "react": [
+        [
+         "Ah, ¡una ciudad para comer!",
+         "Ah, a city for eating!",
+         "Ah, eine Stadt zum Essen!",
+         "啊，一座吃的城市！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sights",
+       "examples": [
+        "por los museos",
+        "por los monumentos",
+        "por la historia",
+        "por la arquitectura",
+        "por los edificios antiguos",
+        "los parques",
+        "por sus plazas",
+        "por las vistas"
+       ],
+       "react": [
+        [
+         "Muchas cosas bonitas que ver.",
+         "Many beautiful things to see.",
+         "Viele schöne Dinge zu sehen.",
+         "有很多好看的东西。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "feeling",
+       "examples": [
+        "por el ambiente",
+        "el ambiente",
+        "es muy bonita",
+        "es tranquila",
+        "me siento bien allí",
+        "por su ritmo",
+        "es alegre",
+        "es especial"
+       ],
+       "react": [
+        [
+         "Ese ambiente no se explica.",
+         "That atmosphere cannot be explained.",
+         "Diese Stimmung lässt sich nicht erklären.",
+         "那种气氛说不清。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason"
+     ],
+     "back": [
+      [
+       "A mí me gusta por sus calles pequeñas y su luz.",
+       "I like it for its small streets and its light.",
+       "Mir gefällt sie wegen ihrer kleinen Gassen und ihres Lichts.",
+       "我喜欢它的小街道和光线。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya veo.",
+       "I see.",
+       "Ich verstehe.",
+       "我明白了。"
+      ],
+      [
+       "Yo también me quedo mirando las calles pequeñas.",
+       "I also stand and look at small streets.",
+       "Ich bleibe auch stehen und betrachte kleine Gassen.",
+       "我也爱停下来看小街。"
+      ],
+      [
+       "Una ciudad se queda en la cabeza sin saber por qué.",
+       "A city stays in your head without knowing why.",
+       "Eine Stadt bleibt im Kopf, ohne dass man weiß, warum.",
+       "一座城市留在脑海里，却说不清为什么。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y te gustaría vivir allí?",
+       "And would you like to live there?",
+       "Und würdest du gern dort wohnen?",
+       "你想住在那里吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Vivirías allí?",
+       "Would you live there?",
+       "Würdest du dort leben?",
+       "你会住在那里吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "claro",
+        "sí, mucho",
+        "me encantaría",
+        "sí, algún día",
+        "sí, por supuesto",
+        "sí, me gustaría",
+        "sí, sería genial"
+       ],
+       "react": [
+        [
+         "Pues a ver si algún día.",
+         "Then let us hope one day.",
+         "Dann hoffentlich eines Tages.",
+         "那就希望有一天。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no, prefiero visitarla",
+        "no, mejor de visita",
+        "no, vivo bien aquí",
+        "no, solo para visitar",
+        "no, no me gustaría",
+        "no, nunca",
+        "no creo"
+       ],
+       "react": [
+        [
+         "De visita ya vale.",
+         "A visit is enough.",
+         "Zu Besuch reicht es schon.",
+         "去逛逛就够了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "maybe",
+       "examples": [
+        "no sé",
+        "quizás",
+        "tal vez",
+        "a lo mejor",
+        "depende",
+        "puede ser",
+        "no lo sé",
+        "quién sabe"
+       ],
+       "react": [
+        [
+         "Quién sabe.",
+         "Who knows.",
+         "Wer weiß.",
+         "谁知道呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo prefiero visitarla, la verdad.",
+       "I prefer visiting it, to be honest.",
+       "Ich besuche sie lieber, ehrlich gesagt.",
+       "说实话，我更喜欢去看看。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Ya.",
+       "Yes.",
+       "Ja.",
+       "嗯。"
+      ],
+      [
+       "Yo, cuando viajo, solo pienso en volver.",
+       "When I travel, all I think of is coming back.",
+       "Wenn ich reise, denke ich nur ans Zurückkommen.",
+       "我旅行时一心只想再回去。"
+      ],
+      [
+       "Visitar y vivir son dos cosas muy distintas.",
+       "Visiting and living are two very different things.",
+       "Besuchen und Leben sind zwei sehr verschiedene Dinge.",
+       "游览和生活是两回事。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tren",
+   "level": "A1",
+   "title": [
+    "Viajar en tren",
+    "Travelling by train",
+    "Mit dem Zug reisen",
+    "坐火车旅行"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta viajar en tren",
+     "prefiero el tren",
+     "viajo en tren a menudo",
+     "me encanta el tren",
+     "no me gusta el tren",
+     "viajo en tren al trabajo",
+     "prefiero el avión al tren",
+     "viajo mucho en tren",
+     "el tren es cómodo",
+     "voy en tren a casa de mis padres",
+     "el tren me parece lento"
+    ],
+    "react": [
+     [
+      "Yo viajo en tren con un libro y la ventanilla.",
+      "I travel by train with a book and the window.",
+      "Ich reise mit dem Zug, mit Buch und Fenster.",
+      "我坐火车，带着书和车窗。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "tren",
+      "trenes",
+      "ferrocarril",
+      "estacion",
+      "vagon",
+      "viajar"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces prefieres otra forma de viajar.",
+      "Then you prefer another way of travelling.",
+      "Dann reist du lieber anders.",
+      "那你更喜欢别的出行方式。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué haces durante el viaje?",
+       "What do you do during the trip?",
+       "Was machst du während der Fahrt?",
+       "旅途中你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo pasas el tiempo en el tren?",
+       "How do you pass the time on the train?",
+       "Wie vertreibst du dir die Zeit im Zug?",
+       "在火车上你怎么打发时间？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "read",
+       "examples": [
+        "leo",
+        "leo un libro",
+        "leo el periódico",
+        "leo una revista",
+        "leo en el móvil",
+        "leo mucho",
+        "leo un rato",
+        "leo novelas"
+       ],
+       "react": [
+        [
+         "Tren y libro, buena pareja.",
+         "Train and book, a good pair.",
+         "Zug und Buch, ein gutes Paar.",
+         "火车配书，好搭档。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "music",
+       "examples": [
+        "escucho música",
+        "escucho un podcast",
+        "escucho la radio",
+        "escucho música con auriculares",
+        "oigo música",
+        "escucho un audiolibro",
+        "canto",
+        "música"
+       ],
+       "react": [
+        [
+         "Con música, los kilómetros pasan.",
+         "With music, the kilometres pass.",
+         "Mit Musik vergehen die Kilometer.",
+         "有音乐，公里数就过去了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "window",
+       "examples": [
+        "miro por la ventana",
+        "miro el paisaje",
+        "miro los campos",
+        "miro la gente",
+        "veo el paisaje",
+        "miro las montañas",
+        "miro el mar",
+        "observo todo"
+       ],
+       "react": [
+        [
+         "El paisaje pasa como una película.",
+         "The landscape passes like a film.",
+         "Die Landschaft zieht vorbei wie ein Film.",
+         "风景像电影一样掠过。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sleep",
+       "examples": [
+        "duermo",
+        "me duermo",
+        "descanso",
+        "echo una cabezadita",
+        "duermo un rato",
+        "sueño",
+        "no hago nada",
+        "me relajo"
+       ],
+       "react": [
+        [
+         "Dormirse con el traqueteo, qué bien.",
+         "Falling asleep to the rattling, how nice.",
+         "Beim Rattern einzuschlafen, wie schön.",
+         "随着咔嗒声入睡，真好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "talk",
+       "examples": [
+        "hablo con mi amigo",
+        "hablo con mi pareja",
+        "hablo con gente",
+        "hablo por teléfono",
+        "hablo con mi familia",
+        "trabajo",
+        "trabajo con el portátil",
+        "hablo con el vecino"
+       ],
+       "react": [
+        [
+         "Se hacen amigos en un vagón.",
+         "Friends are made in a carriage.",
+         "Im Wagen schließt man Freundschaften.",
+         "车厢里能交到朋友。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo leo, miro por la ventana y a veces me duermo.",
+       "I read, look out of the window and sometimes fall asleep.",
+       "Ich lese, schaue aus dem Fenster und schlafe manchmal ein.",
+       "我看书，看窗外，有时睡着。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mm, claro.",
+       "Mm, of course.",
+       "Mm, klar.",
+       "嗯，当然。"
+      ],
+      [
+       "A mí se me pasa volando con un buen libro.",
+       "With a good book it flies by for me.",
+       "Mit einem guten Buch vergeht die Zeit für mich im Flug.",
+       "有本好书，时间过得飞快。"
+      ],
+      [
+       "En un tren cada uno inventa su pequeño mundo.",
+       "On a train everyone makes up their own little world.",
+       "In einem Zug erfindet jeder seine kleine Welt.",
+       "火车上人人都有自己的小世界。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Dónde te sientas, junto a la ventana o al pasillo?",
+       "Where do you sit, by the window or the aisle?",
+       "Wo sitzt du, am Fenster oder am Gang?",
+       "你坐哪里，靠窗还是靠过道？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Ventana o pasillo?",
+       "Window or aisle?",
+       "Fenster oder Gang?",
+       "靠窗还是靠过道？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "window",
+       "examples": [
+        "ventana",
+        "junto a la ventana",
+        "ventanilla",
+        "al lado de la ventana",
+        "en la ventana",
+        "siempre en la ventana",
+        "la ventana",
+        "en la ventanilla"
+       ],
+       "react": [
+        [
+         "Ventana, claro, como yo.",
+         "Window, of course, like me.",
+         "Fenster, klar, wie ich.",
+         "靠窗，当然，跟我一样。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "aisle",
+       "examples": [
+        "pasillo",
+        "junto al pasillo",
+        "el pasillo",
+        "al lado del pasillo",
+        "en el pasillo",
+        "siempre en el pasillo",
+        "me gusta el pasillo",
+        "prefiero el pasillo"
+       ],
+       "react": [
+        [
+         "El pasillo, para salir sin molestar.",
+         "The aisle, to get out without bothering anyone.",
+         "Der Gang, um ohne Störung aufzustehen.",
+         "靠过道，出来不打扰别人。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "any",
+       "examples": [
+        "me da igual",
+        "no importa",
+        "cualquiera",
+        "donde haya sitio",
+        "donde pueda",
+        "no tengo preferencia",
+        "el que sea",
+        "los dos"
+       ],
+       "react": [
+        [
+         "Con tal de sentarse, vale.",
+         "As long as one sits, fine.",
+         "Hauptsache, man sitzt.",
+         "只要有座就行。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Yo siempre pido ventanilla, aunque no vea nada.",
+       "I always ask for a window seat, even if I see nothing.",
+       "Ich bitte immer um einen Fensterplatz, auch wenn ich nichts sehe.",
+       "我总要靠窗，哪怕什么都看不见。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Vale, vale.",
+       "Okay, okay.",
+       "Okay, okay.",
+       "好，好。"
+      ],
+      [
+       "A mí sin ventanilla me parece que falta algo.",
+       "For me, without a window something seems missing.",
+       "Ohne Fenster fehlt mir irgendwie etwas.",
+       "没有窗户我总觉得少点什么。"
+      ],
+      [
+       "Quien se sienta junto a la ventana casi siempre se queda mirando.",
+       "Whoever sits by the window almost always ends up looking.",
+       "Wer am Fenster sitzt, schaut fast immer hinaus.",
+       "坐窗边的人几乎总会看着外面。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "playa",
+   "level": "A1",
+   "title": [
+    "La playa",
+    "The beach",
+    "Der Strand",
+    "海滩"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta la playa",
+     "me encanta ir a la playa",
+     "no me gusta la playa",
+     "prefiero la montaña a la playa",
+     "voy a la playa en verano",
+     "me gusta nadar en el mar",
+     "me gusta tomar el sol",
+     "la playa me relaja",
+     "no me gusta la arena",
+     "me encanta el mar",
+     "me gusta pasear por la playa"
+    ],
+    "react": [
+     [
+      "Yo voy en invierno: sin gente, solo el mar.",
+      "I go in winter: no people, just the sea.",
+      "Ich gehe im Winter: ohne Leute, nur das Meer.",
+      "我冬天去：没人，只有海。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "playa",
+      "playas",
+      "mar",
+      "arena",
+      "nadar",
+      "sol",
+      "costa",
+      "orilla"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces el mar no es lo tuyo.",
+      "Then the sea is not your thing.",
+      "Dann ist das Meer nichts für dich.",
+      "那大海不是你的菜。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué te gusta hacer allí?",
+       "What do you like to do there?",
+       "Was machst du dort gern?",
+       "你在那里喜欢做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué haces en la playa?",
+       "What do you do at the beach?",
+       "Was machst du am Strand?",
+       "你在海滩上做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "swim",
+       "examples": [
+        "nado",
+        "me baño",
+        "nado en el mar",
+        "me baño en el mar",
+        "hago surf",
+        "buceo",
+        "me meto en el agua",
+        "nado mucho"
+       ],
+       "react": [
+        [
+         "Un baño de mar, ¡qué ganas!",
+         "A swim in the sea, how tempting!",
+         "Ein Bad im Meer, was für eine Lust!",
+         "在海里游泳，好想去！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sun",
+       "examples": [
+        "tomo el sol",
+        "me tumbo al sol",
+        "me tumbo en la arena",
+        "descanso",
+        "me relajo",
+        "leo",
+        "leo un libro",
+        "duermo"
+       ],
+       "react": [
+        [
+         "Sol, arena y un libro, así sí.",
+         "Sun, sand and a book, now that is it.",
+         "Sonne, Sand und ein Buch, so ist es richtig.",
+         "阳光、沙滩和一本书，这才对。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "paseo",
+        "camino",
+        "paseo por la orilla",
+        "camino por la orilla",
+        "corro",
+        "juego con mi perro",
+        "hago fotos",
+        "miro el mar"
+       ],
+       "react": [
+        [
+         "Caminar con los pies en el agua.",
+         "Walking with the feet in the water.",
+         "Mit den Füßen im Wasser zu gehen.",
+         "脚泡在水里走路。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "como",
+        "como en un chiringuito",
+        "tomo algo",
+        "como pescado",
+        "tomo un helado",
+        "como un bocadillo",
+        "bebo algo fresco",
+        "como con mis amigos"
+       ],
+       "react": [
+        [
+         "Comer con vistas al mar.",
+         "Eating with a view of the sea.",
+         "Essen mit Blick aufs Meer.",
+         "看着海吃饭。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "games",
+       "examples": [
+        "juego a las palas",
+        "juego al voleibol",
+        "juego con mis hijos",
+        "juego con mis amigos",
+        "hago deporte",
+        "juego al fútbol",
+        "hago castillos de arena",
+        "juego en la arena"
+       ],
+       "react": [
+        [
+         "Castillos de arena, siempre un clásico.",
+         "Sandcastles, always a classic.",
+         "Sandburgen, immer ein Klassiker.",
+         "沙堡，永远的经典。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo camino por la orilla y recojo conchas.",
+       "I walk along the shore and collect shells.",
+       "Ich laufe am Ufer entlang und sammle Muscheln.",
+       "我沿着海边走，捡贝壳。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mira.",
+       "Look.",
+       "Schau.",
+       "瞧。"
+      ],
+      [
+       "A mí las conchas siempre me parecen un regalo pequeño.",
+       "Shells always seem like a small gift to me.",
+       "Muscheln kommen mir immer wie ein kleines Geschenk vor.",
+       "贝壳在我看来总像一份小礼物。"
+      ],
+      [
+       "En una playa cada persona encuentra su propia forma de estar.",
+       "On a beach each person finds their own way of being.",
+       "An einem Strand findet jeder seine eigene Art zu sein.",
+       "在海滩上，人人都有自己的待法。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Te acompaña alguien a la playa?",
+       "Does someone go to the beach with you?",
+       "Begleitet dich jemand an den Strand?",
+       "有人陪你去海滩吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Con quién vas a la playa?",
+       "Who do you go to the beach with?",
+       "Mit wem gehst du an den Strand?",
+       "你和谁一起去海滩？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "solo",
+        "sola",
+        "voy solo",
+        "voy sola",
+        "a veces solo",
+        "a veces sola",
+        "casi siempre solo",
+        "casi siempre sola"
+       ],
+       "react": [
+        [
+         "A solas, el mar se escucha mejor.",
+         "Alone, the sea is heard better.",
+         "Allein hört man das Meer besser.",
+         "一个人更能听见海。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "company",
+       "examples": [
+        "con amigos",
+        "con mi familia",
+        "con mi pareja",
+        "con mis hijos",
+        "con mis amigos",
+        "con mi hermano",
+        "con mi madre",
+        "con mis padres"
+       ],
+       "react": [
+        [
+         "Con compañía, el día se llena.",
+         "With company, the day fills up.",
+         "In Gesellschaft füllt sich der Tag.",
+         "有人陪，一天就满了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "depende",
+        "a veces solo, a veces con amigos",
+        "según el día",
+        "los dos",
+        "de las dos formas",
+        "me da igual",
+        "como sea",
+        "con quien pueda"
+       ],
+       "react": [
+        [
+         "Un poco de todo, perfecto.",
+         "A bit of everything, perfect.",
+         "Ein bisschen von allem, perfekt.",
+         "每样都来一点，很好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo voy a veces sola, a veces con mi hermana.",
+       "Sometimes I go alone, sometimes with my sister.",
+       "Ich gehe manchmal allein, manchmal mit meiner Schwester.",
+       "我有时一个人去，有时和姐姐去。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Ya.",
+       "Yes.",
+       "Ja.",
+       "嗯。"
+      ],
+      [
+       "Sola o acompañada, el mar suena igual.",
+       "Alone or with someone, the sea sounds the same.",
+       "Allein oder zu zweit, das Meer klingt gleich.",
+       "一个人还是有人陪，海声都一样。"
+      ],
+      [
+       "Para la playa basta una toalla y poco más.",
+       "For the beach a towel and little else is enough.",
+       "Für den Strand genügt ein Handtuch und wenig mehr.",
+       "去海滩有条毛巾就够了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
