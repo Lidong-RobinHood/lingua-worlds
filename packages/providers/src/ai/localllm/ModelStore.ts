@@ -20,6 +20,8 @@ export interface CacheLike {
 }
 export interface StoreEnv {
   openCache(name: string): Promise<CacheLike>;
+  /** Whether the bucket exists (asking never creates it: reading the state must leave nothing behind). */
+  hasCache(name: string): Promise<boolean>;
   deleteCache(name: string): Promise<boolean>;
   fetch(url: string, signal?: AbortSignal): Promise<Response>;
   /** Free space in MB (quota minus usage), if the browser tells. */
@@ -48,6 +50,7 @@ export class LocalModelStore {
   /** Every file present and verified. Reads the cache only; never the network. */
   async isDownloaded(entry: LocalModelEntry, build: LocalModelBuild): Promise<boolean> {
     try {
+      if (!(await this.env.hasCache(cacheNameOf(entry)))) return false;
       const cache = await this.env.openCache(cacheNameOf(entry));
       for (const file of build.files) {
         const url = modelUrl(entry, file.path);
@@ -132,7 +135,10 @@ export class LocalModelStore {
         await cache.delete(url).catch(() => false);
         if (signal?.aborted || (e as { name?: string })?.name === 'AbortError') throw new LocalModelError('aborted', file.path);
         if ((e as { name?: string })?.name === 'QuotaExceededError') throw new LocalModelError('no-space', file.path);
-        throw new LocalModelError(env.online() ? 'unknown' : 'offline', file.path);
+        if (!env.online()) throw new LocalModelError('offline', file.path);
+        // some browsers report a full disk as an internal error: space left below the file's size counts as "no space"
+        const free = await env.freeStorageMb();
+        throw new LocalModelError(free !== undefined && free * 1_000_000 < file.bytes * 1.1 ? 'no-space' : 'unknown', file.path, String(e));
       }
       if (size !== file.bytes || hasher.digest() !== file.sha256) {
         await cache.delete(url).catch(() => false);
@@ -150,6 +156,7 @@ export function browserStoreEnv(extra: { persist(): Promise<void>; log(row: Requ
   if (typeof caches === 'undefined' || typeof fetch === 'undefined') return undefined;
   return {
     openCache: (name) => caches.open(name) as unknown as Promise<CacheLike>,
+    hasCache: (name) => caches.has(name),
     deleteCache: (name) => caches.delete(name),
     // credentials omitted, no referrer: the request carries nothing from the learner
     fetch: (url, signal) => fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', ...(signal ? { signal } : {}) }),

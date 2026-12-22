@@ -122,7 +122,7 @@ describe('WorkerLlmEngine', () => {
     }
   }
   const make = (w: FakeWorker, over: { idleMs?: number; onUnloaded?: (why: string) => void } = {}) =>
-    new WorkerLlmEngine({ entry: { id: 'm', repo: 'o/m', revision: 'r' }, build: { backend: 'webgpu', dtype: 'q4f16' }, cache: 'c', runtimeCache: 'rc', runtimeKey: 'k', base: 'b/', createWorker: () => w, idleMs: over.idleMs ?? 1000, ...(over.onUnloaded ? { onUnloaded: over.onUnloaded } : {}) }, undefined);
+    new WorkerLlmEngine({ entry: { id: 'm', repo: 'o/m', revision: 'r' }, build: { backend: 'webgpu', dtype: 'q4f16' }, cache: 'c', runtimeCache: 'rc', runtimeKey: 'k', runtimeMjsKey: 'k2', base: 'b/', createWorker: () => w, idleMs: over.idleMs ?? 1000, ...(over.onUnloaded ? { onUnloaded: over.onUnloaded } : {}) }, undefined);
   const gen = async (e: WorkerLlmEngine, signal?: { aborted: boolean }) => {
     let s = '';
     for await (const p of e.generate({ messages: [{ role: 'user', content: 'x' }], maxNewTokens: 5, temperature: 0, ...(signal ? { signal } : {}) })) s += p;

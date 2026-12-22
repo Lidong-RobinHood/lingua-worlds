@@ -30,18 +30,20 @@ export function storageNeededMb(downloadBytes: number): number {
 
 /** The build this device runs, or the one plain reason it cannot. WebGPU first; WebAssembly only if the model has such a build. */
 export function assessModel(entry: LocalModelEntry, d: DeviceProfile): Assessment {
-  const gpu = entry.builds.find((b) => b.backend === 'webgpu');
   const cpu = entry.builds.find((b) => b.backend === 'wasm');
   // an iPhone or iPad closes pages that use this much memory; no catalogue entry fits
   if (d.mobileOs === 'ios' && entry.needs.memoryMb > 1000) return { ok: false, reason: 'phone', needMb: entry.needs.memoryMb };
   if (d.deviceMemoryGb !== undefined && d.deviceMemoryGb * 1024 < entry.needs.memoryMb * 2) return { ok: false, reason: 'memory', needMb: entry.needs.memoryMb * 2, haveMb: d.deviceMemoryGb * 1024 };
   let build: LocalModelBuild | undefined;
   let why: NotPossibleReason = 'no-engine';
-  if (gpu && d.webgpu.available) {
-    if (!d.webgpu.shaderF16 && gpu.dtype === 'q4f16') why = 'no-f16';
+  const gpuBuilds = entry.builds.filter((b) => b.backend === 'webgpu');
+  if (d.webgpu.available && gpuBuilds.length) {
+    // the 16-bit build is preferred; a model may carry a 32-bit one for chips without 16-bit shader maths
+    const usable = gpuBuilds.filter((b) => d.webgpu.shaderF16 || b.dtype !== 'q4f16');
+    if (!usable.length) why = 'no-f16';
     else if (d.webgpu.maxBufferMb < entry.needs.gpuBufferMb) why = 'gpu-buffer';
-    else build = gpu;
-  } else if (gpu && !cpu) why = 'no-engine';
+    else build = usable[0];
+  }
   if (!build && cpu && d.wasm) build = cpu;
   if (!build) return { ok: false, reason: why };
   const downloadBytes = buildBytes(build);
@@ -82,8 +84,10 @@ export class LocalModelError extends Error {
   constructor(
     public readonly code: LocalModelErrorCode,
     public readonly file?: string,
+    /** The underlying error text, for the network log and bug reports (never shown as the learner's message). */
+    public readonly detail?: string,
   ) {
-    super(code);
+    super(detail ? `${code}: ${detail}` : code);
   }
 }
 
@@ -99,7 +103,10 @@ export interface LocalModelHost {
   isDownloaded(entry: LocalModelEntry, build: LocalModelBuild): Promise<boolean>;
   /** Only on the learner's tap. Resumes per file; every file must match its SHA-256. */
   download(entry: LocalModelEntry, build: LocalModelBuild, onProgress: (p: LocalModelProgress) => void, signal?: { aborted: boolean; addEventListener?(t: 'abort', f: () => void): void }): Promise<void>;
+  /** Deletes everything stored for this model (every file, marker and partial file). */
   remove(entry: LocalModelEntry): Promise<void>;
+  /** Deletes the shared runtime file; the facade calls it when no model is left on the device. */
+  removeRuntime(): Promise<void>;
   /** Ends the model in memory (the files stay). */
   unload(): Promise<void>;
 }

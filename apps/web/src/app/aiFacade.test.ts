@@ -2,7 +2,7 @@
 // build CSP lists exactly the provider endpoints (PRIVACY §3.2). Fake adapters: no network.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { GROQ, MISTRAL, OPENROUTER, PROVIDERS, RateLimiter, providerEndpoints } from '@lw/core';
+import { GROQ, LOCAL_MODEL_HOSTS, MISTRAL, OPENROUTER, PROVIDERS, RateLimiter, providerEndpoints } from '@lw/core';
 import type { Clock, LLM, LocalSpeechModelStatus, ProviderConfig, STT } from '@lw/core';
 import { DexieRepos, WebCryptoKeyVault } from '@lw/providers';
 import { freshIdb } from '../../../../packages/providers/test/helpers';
@@ -100,10 +100,10 @@ describe('AI facade (PROMPTS §0.1)', () => {
 });
 
 describe('CSP connect-src (PRIVACY §3.2)', () => {
-  it('index.html allows exactly self + the provider endpoints', () => {
+  it('index.html allows exactly self + the provider endpoints + the model download hosts (ADR-0095)', () => {
     const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
     const csp = /connect-src ([^;]+);/.exec(html)![1]!.trim().split(/\s+/);
-    expect(csp).toEqual(["'self'", ...providerEndpoints()]);
+    expect(csp).toEqual(["'self'", ...providerEndpoints(), ...LOCAL_MODEL_HOSTS]);
     expect(providerEndpoints().length).toBe(new Set(PROVIDERS.flatMap((p) => p.meta.endpoints)).size);
   });
 });

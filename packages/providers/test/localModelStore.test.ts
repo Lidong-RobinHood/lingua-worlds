@@ -50,6 +50,7 @@ async function fixture(over: { corrupt?: string; freeMb?: number; online?: boole
   let persisted = 0;
   const env: StoreEnv = {
     openCache: async (n) => (caches.get(n) ?? caches.set(n, new FakeCache()).get(n)!),
+    hasCache: async (n) => caches.has(n),
     deleteCache: async (n) => caches.delete(n),
     fetch: async (url) => {
       requests.push(url);

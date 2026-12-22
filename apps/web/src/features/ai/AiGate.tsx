@@ -15,9 +15,8 @@ const REGION_KEYS: Record<string, MessageKey> = { [PROVIDER_IDS.gemini]: 'ai.reg
 const TRAINS_KEYS: Record<ProviderMeta['trainsOnInput'], MessageKey> = { yes: 'ai.trains.yes', no: 'ai.trains.no', unknown: 'ai.trains.unknown' };
 
 /** Data-use badge + "terms checked on" line + region note (Settings → AI and the consent sheet). */
-export function DataUse({ meta }: { meta: ProviderMeta }) {
+export function DataUse({ meta, noRegion }: { meta: ProviderMeta; noRegion?: boolean }) {
   const { t } = useI18n();
-  const region = meta.regionNotes ? REGION_KEYS[meta.id] : undefined;
   return (
     <div className="stack small">
       <p>
@@ -34,9 +33,16 @@ export function DataUse({ meta }: { meta: ProviderMeta }) {
           </>
         )}
       </p>
-      {meta.regionNotes && <p data-testid={`region-${meta.id}`}>{region ? t(region) : meta.regionNotes}</p>}
+      {!noRegion && <RegionNote meta={meta} />}
     </div>
   );
+}
+
+/** The regional restriction of a provider (shown whether or not it is switched on: it is the reason not to). */
+export function RegionNote({ meta }: { meta: ProviderMeta }) {
+  const { t } = useI18n();
+  const region = meta.regionNotes ? REGION_KEYS[meta.id] : undefined;
+  return meta.regionNotes ? <p className="small" data-testid={`region-${meta.id}`}>{region ? t(region) : meta.regionNotes}</p> : null;
 }
 
 export function ConsentSheet({ sheet, meta, onAllow, onCancel }: { sheet: Sheet; meta: ProviderMeta; onAllow(): void; onCancel(): void }) {

@@ -60,8 +60,8 @@ export interface LocalModelEntry {
 }
 
 const MB = 1_000_000;
-/** The WebAssembly runtime the app serves itself (onnxruntime-web `jsep` build, 29,520,971 bytes). */
-export const LOCAL_RUNTIME_BYTES = 29_520_971;
+/** The WebAssembly runtime the app serves itself (the WebGPU bundle of onnxruntime-web uses its `asyncify` build: 28,747,738 bytes of WebAssembly + 53,457 bytes of loader). */
+export const LOCAL_RUNTIME_BYTES = 28_801_195;
 /** Extra free space asked for on top of the download (temporary copies while storing, browser overhead). */
 export const LOCAL_STORAGE_SLACK_MB = 200;
 
@@ -155,7 +155,8 @@ export const LOCAL_MODELS: readonly LocalModelEntry[] = [
         ],
       },
       {
-        backend: 'wasm',
+        // for graphics chips without 16-bit shader maths (the 16-bit build above needs it): the same model with 32-bit activations
+        backend: 'webgpu',
         dtype: 'q4',
         files: [
           f('config.json', 2_849, '36fed6a902ccd06ef19a452bd5a0750bd88fe347d06ab75ef515615bac5b296d'),

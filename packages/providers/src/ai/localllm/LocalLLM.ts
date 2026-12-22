@@ -17,7 +17,7 @@ function toProviderError(e: unknown, id: string): ProviderError {
   if (e instanceof EngineError) {
     if (e.code === 'aborted') return new ProviderError('aborted', id, 'aborted');
     if (e.code === 'timeout') return new ProviderError('offline', id, 'timeout');
-    return new ProviderError('offline', id, e.code); // not-downloaded, memory, gpu-lost, network-blocked, failed
+    return new ProviderError('offline', id, e.detail ? `${e.code}: ${e.detail}` : e.code); // not-downloaded, memory, gpu-lost, network-blocked, failed
   }
   return new ProviderError('unknown', id, 'error');
 }

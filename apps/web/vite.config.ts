@@ -46,7 +46,9 @@ export default defineConfig({
         // A pack's sentence file is large (es words 1–4,000: 18 MB). It is not precached (every learner would download
         // every pack): it is fetched when its pack installs, stored in the pack DB (works offline from there) and kept
         // in a runtime cache. Pack content is outside the install budget (check:bundle).
-        globIgnores: ['**/assets/contexts-*.js'],
+        // ADR-0095: the language-model worker (transformers.js, ~0.5 MB) is loaded only when a downloaded model is used; it is
+        // never precached (the app does not rely on the service worker for it).
+        globIgnores: ['**/assets/contexts-*.js', '**/assets/llmWorker-*.js'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Seed clips (~40 MB) are not precached; each is cached on first play so it works offline afterwards.
         runtimeCaching: [

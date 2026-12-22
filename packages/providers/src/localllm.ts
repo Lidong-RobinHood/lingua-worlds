@@ -1,6 +1,7 @@
 // `@lw/providers/localllm` (ADR-0095): the downloadable open language models. A separate entry so nothing of it loads
 // at start-up (UI_SPEC §10 budgets): the app imports it with Settings → AI or the first chat with a downloaded model.
-import runtimeWasm from 'onnxruntime-web/ort-wasm-simd-threaded.jsep.wasm?url';
+import runtimeMjs from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url';
+import runtimeWasm from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url';
 import type { RequestLogRow } from '@lw/core';
 import { BrowserLocalModelHost } from './ai/localllm/LocalModelHost';
 import { browserStoreEnv } from './ai/localllm/ModelStore';
@@ -26,7 +27,8 @@ export function createBrowserLocalModelHost(deps: { persist(): Promise<void>; lo
   return new BrowserLocalModelHost({
     env,
     runtimeUrl,
+    runtimeMjsUrl: absolute(runtimeMjs),
     runtimeBase: runtimeUrl.slice(0, runtimeUrl.lastIndexOf('/') + 1),
-    createWorker: () => new Worker(new URL('./ai/localllm/worker.ts', import.meta.url), { type: 'module' }) as unknown as WorkerLike,
+    createWorker: () => new Worker(new URL('./ai/localllm/llmWorker.ts', import.meta.url), { type: 'module' }) as unknown as WorkerLike,
   });
 }

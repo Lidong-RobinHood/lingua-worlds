@@ -74,9 +74,9 @@ for (const width of [839, 500]) {
       await toAiSettings(page);
       const od = page.getByTestId('ai-ondevice');
       await expect(od.getByText('Not available on this device.')).toBeVisible();
-      await expect(od.getByRole('switch', { name: 'On-device AI: on' })).toBeDisabled();
-      await expect(od.getByRole('switch', { name: 'On-device AI: on' })).not.toBeChecked();
-      await expect(page.getByTestId('ai-cloud').getByRole('switch', { name: 'Cloud AI: on' })).toBeDisabled();
+      await expect(od.getByRole('switch', { name: 'On-device AI' })).toBeDisabled();
+      await expect(od.getByRole('switch', { name: 'On-device AI' })).not.toBeChecked();
+      await expect(page.getByTestId('ai-cloud').getByRole('switch', { name: 'Cloud AI' })).toBeDisabled();
       await axe(page);
       // the guided key step explains what is sent and to whom, links to the key page, and can be skipped
       await page.getByRole('button', { name: 'Get a free AI key (2 min)' }).click();
@@ -127,7 +127,7 @@ for (const width of [839, 500]) {
       await toAiSettings(page);
       const od = page.getByTestId('ai-ondevice');
       await expect(od.getByText('Ready on this device.')).toBeVisible();
-      const sw = od.getByRole('switch', { name: 'On-device AI: on' });
+      const sw = od.getByRole('switch', { name: 'On-device AI' });
       await expect(sw).toBeChecked();
       await axe(page);
       await sw.click();
@@ -158,7 +158,7 @@ for (const width of [839, 500]) {
       await guide.getByRole('button', { name: 'Save and allow' }).click();
       await expect(guide.getByText('Key saved. Cloud AI is on.')).toBeVisible();
       expect(calls).toEqual([]); // saving sends nothing
-      const cloud = page.getByTestId('ai-cloud').getByRole('switch', { name: 'Cloud AI: on' });
+      const cloud = page.getByTestId('ai-cloud').getByRole('switch', { name: 'Cloud AI' });
       await expect(cloud).toBeChecked();
       await guide.getByRole('button', { name: 'Test (one tiny request)' }).click();
       await expect(guide.getByText('Connection works.')).toBeVisible();

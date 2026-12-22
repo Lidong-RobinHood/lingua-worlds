@@ -19,6 +19,7 @@ export interface EngineConfig {
   cache: string;
   runtimeCache: string;
   runtimeKey: string;
+  runtimeMjsKey: string;
   /** Same-origin folder used as the runtime path prefix (nothing is requested from it when the binary is in the cache). */
   base: string;
   createWorker(): WorkerLike;
@@ -107,7 +108,7 @@ export class WorkerLlmEngine implements LlmEngine {
           else if (r.type === 'error') reject(new EngineError(r.code, r.detail));
         },
       });
-      this.send({ id, type: 'load', cache: c.cache, runtimeCache: c.runtimeCache, runtimeKey: c.runtimeKey, repo: c.entry.repo, revision: c.entry.revision, dtype: c.build.dtype, backend: c.build.backend, base: c.base });
+      this.send({ id, type: 'load', cache: c.cache, runtimeCache: c.runtimeCache, runtimeKey: c.runtimeKey, runtimeMjsKey: c.runtimeMjsKey, repo: c.entry.repo, revision: c.entry.revision, dtype: c.build.dtype, backend: c.build.backend, base: c.base });
     }).catch(async (e: unknown) => {
       await this.unload();
       throw e;

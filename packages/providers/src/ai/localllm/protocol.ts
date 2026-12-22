@@ -4,7 +4,7 @@ export interface WorkerChatMsg {
   content: string;
 }
 export type LlmRequest =
-  | { id: number; type: 'load'; cache: string; runtimeCache: string; runtimeKey: string; repo: string; revision: string; dtype: 'q4f16' | 'q4'; backend: 'webgpu' | 'wasm'; base: string }
+  | { id: number; type: 'load'; cache: string; runtimeCache: string; runtimeKey: string; runtimeMjsKey: string; repo: string; revision: string; dtype: 'q4f16' | 'q4'; backend: 'webgpu' | 'wasm'; base: string }
   | { id: number; type: 'generate'; messages: WorkerChatMsg[]; maxNewTokens: number; temperature: number }
   | { id: number; type: 'abort' }
   | { id: number; type: 'unload' };

@@ -12,19 +12,29 @@ type Generator = Awaited<ReturnType<typeof pipeline>> & { tokenizer: Constructor
 let generator: Generator | undefined;
 let stopping: InterruptableStoppingCriteria | undefined;
 let busy = false;
+/** Files the library asked for that are not on the device (named in the error, to make a gap in the file list easy to find). */
+const misses: string[] = [];
+const pinned = (key: string, revision: string): string => key.replace(/^(https:\/\/huggingface\.co\/[^/]+\/[^/]+\/resolve\/)[^/]+(\/.+)$/, `$1${revision}$2`);
 
 const looksLikeMemory = (e: unknown): boolean => /out of memory|allocation|memory access out of bounds|buffer.*(size|limit)|OOM|RangeError|Array buffer allocation/i.test(e instanceof Error ? `${e.name} ${e.message}` : String(e));
 
 async function load(m: Extract<LlmRequest, { type: 'load' }>): Promise<void> {
   const cache = await caches.open(m.cache);
-  const runtime = await (await caches.open(m.runtimeCache)).match(m.runtimeKey);
-  if (!runtime) throw new Error('not-downloaded');
+  const runtimeCache = await caches.open(m.runtimeCache);
+  const runtime = await runtimeCache.match(m.runtimeKey);
+  const loader = await runtimeCache.match(m.runtimeMjsKey);
+  if (!runtime || !loader) throw new Error('not-downloaded');
   env.allowLocalModels = false;
   env.allowRemoteModels = true; // the model id is a repository path; every file is answered from our own cache below
   env.useBrowserCache = false;
   env.useCustomCache = true;
   env.customCache = {
-    match: (key: string) => cache.match(key),
+    match: async (key: string) => {
+      // the library asks for some files (the config) at `main` whatever revision was given: always answer with the pinned one
+      const hit = await cache.match(pinned(key, m.revision));
+      if (!hit) misses.push(key);
+      return hit;
+    },
     put: async () => undefined,
   } as unknown as typeof env.customCache;
   env.useWasmCache = false;
@@ -33,7 +43,8 @@ async function load(m: Extract<LlmRequest, { type: 'load' }>): Promise<void> {
   };
   const ort = env.backends.onnx as { wasm: { wasmBinary?: ArrayBuffer; wasmPaths?: string | object; numThreads?: number; proxy?: boolean } };
   ort.wasm.wasmBinary = await runtime.arrayBuffer();
-  ort.wasm.wasmPaths = m.base;
+  // the loader script comes from the cache too (a blob), so nothing of the runtime is fetched while the model runs
+  ort.wasm.wasmPaths = { mjs: URL.createObjectURL(new Blob([await loader.text()], { type: 'text/javascript' })), wasm: m.base + 'unused.wasm' };
   ort.wasm.numThreads = 1;
   ort.wasm.proxy = false;
   const device = m.backend === 'webgpu' ? 'webgpu' : 'wasm';
@@ -79,7 +90,7 @@ self.onmessage = (ev: MessageEvent<LlmRequest>) => {
       const msg = e instanceof Error ? e.message : String(e);
       const code = /not-downloaded/.test(msg) ? 'not-downloaded' : /network-blocked/.test(msg) ? 'network-blocked' : looksLikeMemory(e) ? 'memory' : 'failed';
       if (m.type === 'load') generator = undefined;
-      post({ id: m.id, type: 'error', code, detail: msg.slice(0, 200) });
+      post({ id: m.id, type: 'error', code, detail: `${msg.slice(0, 200)}${misses.length ? ` [missing: ${misses.join(', ')}]` : ''}`.slice(0, 600) });
     }
   })();
 };
