@@ -25,10 +25,10 @@
     ],
     "react": [
      [
-      "Oh, il faut du courage pour essayer ! Moi, je me contente de regarder.",
-      "Oh, it takes courage to try! I am content to watch.",
-      "Oh, man braucht Mut, es auszuprobieren! Ich schaue lieber zu.",
-      "哦，试一试需要勇气！我就只会看看。"
+      "Bravo d’avoir osé ! Moi, je reste souvent devant la porte à regarder.",
+      "Well done for daring! I often stay at the door and watch.",
+      "Bravo, dass du dich getraut hast! Ich bleibe oft an der Tür stehen und schaue zu.",
+      "敢去试，真棒！我常常只站在门口看。"
      ]
     ],
     "keys": [
@@ -103,10 +103,10 @@
        ],
        "react": [
         [
-         "Tant mieux, ça donne envie de t’imiter !",
-         "Good, it makes me want to copy you!",
-         "Prima, da bekommt man Lust, dich nachzumachen!",
-         "太好了，让我也想学你了！"
+         "Je le sens, tu en parles encore avec le sourire.",
+         "I can tell, you still smile when you talk about it.",
+         "Das merkt man, du lächelst immer noch, wenn du davon erzählst.",
+         "看得出来，说起来你还在笑呢。"
         ]
        ],
        "answer": "yes",
@@ -126,10 +126,10 @@
        ],
        "react": [
         [
-         "Une fois, ça suffit parfois, on sait au moins que ce n’est pas pour soi.",
-         "Once is sometimes enough, at least you know it is not for you.",
-         "Einmal reicht manchmal, dann weiß man wenigstens, dass es nichts für einen ist.",
-         "有时一次就够了，至少知道它不适合自己。"
+         "Bon, au moins, ça te fait une histoire à raconter !",
+         "Well, at least you have a story to tell!",
+         "Na, wenigstens hast du eine Geschichte zu erzählen!",
+         "好吧，至少有个故事可讲！"
         ]
        ],
        "answer": "no",
@@ -149,10 +149,10 @@
        ],
        "react": [
         [
-         "Entre les deux, c’est souvent une bonne raison de réessayer.",
-         "Somewhere in between is often a good reason to try again.",
-         "Dazwischen ist oft ein guter Grund, es nochmal zu probieren.",
-         "不上不下，往往是再试一次的好理由。"
+         "Normal, la première fois, on pense surtout à ne pas tomber.",
+         "Of course, the first time you mostly think about not falling.",
+         "Normal, beim ersten Mal denkt man vor allem daran, nicht hinzufallen.",
+         "正常，头一次光想着别摔倒了。"
         ]
        ],
        "next": "s2"
@@ -165,18 +165,18 @@
      ],
      "back": [
       [
-       "Moi, j’ai essayé le yoga, et je me suis endormie sur le tapis !",
-       "I tried yoga and fell asleep on the mat!",
-       "Ich habe Yoga probiert und bin auf der Matte eingeschlafen!",
-       "我试过瑜伽，结果在垫子上睡着了！"
+       "Moi, j’ai essayé le yoga, et je me suis endormie sur le tapis.",
+       "I tried yoga and fell asleep on the mat.",
+       "Ich habe Yoga probiert und bin auf der Matte eingeschlafen.",
+       "我试过瑜伽，结果在垫子上睡着了。"
       ]
      ],
      "taken": [
       [
-       "La première fois, on se sent toujours un peu ridicule, et ça va.",
-       "The first time you always feel a bit ridiculous, and that is fine.",
-       "Beim ersten Mal fühlt man sich immer etwas lächerlich, und das ist okay.",
-       "第一次总会觉得有点可笑，这没关系。"
+       "On se sent tous un peu ridicules, la première fois, et personne ne le dit !",
+       "We all feel a bit silly the first time, and nobody says so!",
+       "Beim ersten Mal kommen sich alle ein bisschen albern vor, und keiner sagt es!",
+       "头一次大家都觉得自己有点可笑，只是没人说！"
       ],
       [
        "Léa m’avait dit : « Essaie, tu verras », et depuis, je me méfie de ses conseils.",
@@ -225,13 +225,14 @@
        ],
        "react": [
         [
-         "Alors, bravo, ça devient une habitude !",
-         "Then bravo, it is becoming a habit!",
-         "Dann bravo, das wird zur Gewohnheit!",
-         "那太好了，这就养成习惯了！"
+         "Alors, dans un an, c’est toi qui donneras le cours.",
+         "Then in a year you will be teaching the class.",
+         "Dann gibst du in einem Jahr selbst den Kurs.",
+         "那一年后就该你来教课了。"
         ]
        ],
-       "next": "@end"
+       "next": "s3",
+       "answer": "yes"
       },
       {
        "id": "stop",
@@ -247,13 +248,14 @@
        ],
        "react": [
         [
-         "Au moins, tu as essayé, et ça compte.",
-         "At least you tried, and that counts.",
-         "Wenigstens hast du es versucht, und das zählt.",
-         "至少你试过了，这也算数。"
+         "Et voilà, un sport de moins sur la liste.",
+         "There you go, one sport fewer on the list.",
+         "Na also, ein Sport weniger auf der Liste.",
+         "好了，清单上又少了一项运动。"
         ]
        ],
-       "next": "@end"
+       "next": "s3",
+       "answer": "no"
       },
       {
        "id": "maybe",
@@ -269,13 +271,13 @@
        ],
        "react": [
         [
-         "On verra, c’est une jolie réponse !",
-         "We will see is a lovely answer!",
-         "Mal sehen, das ist eine schöne Antwort!",
-         "“走着瞧”是个不错的回答！"
+         "Attends que les courbatures passent, et tu décideras après.",
+         "Wait until the sore muscles are gone, then decide.",
+         "Warte, bis der Muskelkater weg ist, und entscheide dann.",
+         "等肌肉酸痛过去了再决定吧。"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       }
      ],
      "takes": [
@@ -284,18 +286,18 @@
      ],
      "back": [
       [
-       "Moi, je veux retenter, mais sans m’endormir cette fois !",
-       "I want to try again, but without falling asleep this time!",
-       "Ich will es nochmal versuchen, aber diesmal ohne einzuschlafen!",
-       "我想再试，不过这次不要睡着！"
+       "Moi, je veux retenter, mais sans m’endormir cette fois.",
+       "I want to try again, but without falling asleep this time.",
+       "Ich will es nochmal versuchen, aber diesmal ohne einzuschlafen.",
+       "我想再试，不过这次不要睡着。"
       ]
      ],
      "taken": [
       [
-       "Moi, je reviens vite sur ce que j’aime, et je laisse tomber le reste.",
-       "I quickly return to what I like and drop the rest.",
-       "Ich kehre schnell zu dem zurück, was ich mag, und lasse den Rest.",
-       "我很快就回到自己喜欢的事上，其他的就放下。"
+       "Mon tapis de yoga, lui, dort sous le lit depuis des mois.",
+       "My yoga mat has been asleep under the bed for months.",
+       "Meine Yogamatte schläft seit Monaten unter dem Bett.",
+       "我的瑜伽垫在床底下睡了好几个月了。"
       ],
       [
        "Certaines choses, on ne les aime qu’à la troisième fois, comme le café.",
@@ -304,10 +306,114 @@
        "有些东西要试第三次才会喜欢，比如咖啡。"
       ],
       [
-       "Après chaque essai, je note une phrase dans mon carnet, juste pour m’en souvenir.",
-       "After each try I write a line in my notebook just to remember.",
-       "Nach jedem Versuch schreibe ich einen Satz in mein Heft, nur um mich zu erinnern.",
-       "每次尝试后，我都在本子上记一句，免得忘了。"
+       "Inès change de sport tous les trois mois, je ne suis plus.",
+       "Inès changes sport every three months, I cannot keep up.",
+       "Inès wechselt alle drei Monate den Sport, ich komme nicht mehr mit.",
+       "伊内丝每三个月换一项运动，我都跟不上了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Il y a un autre sport que tu aimerais essayer ?",
+       "Is there another sport you would like to try?",
+       "Gibt es noch einen Sport, den du gern ausprobieren würdest?",
+       "你还想试试别的运动吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Et si tu pouvais tout tester, tu commencerais par quoi ?",
+       "And if you could test everything, what would you start with?",
+       "Und wenn du alles testen könntest, womit würdest du anfangen?",
+       "如果什么都能试，你先试哪个？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, l'escalade",
+        "oui, le surf",
+        "la danse",
+        "le ski",
+        "oui, plusieurs",
+        "l'équitation",
+        "la plongée",
+        "la boxe",
+        "oui, le golf",
+        "le parachute",
+        "oui, la voile"
+       ],
+       "react": [
+        [
+         "Oh, préviens-moi, je viendrai t’applaudir !",
+         "Oh, let me know, I will come and cheer!",
+         "Oh, sag Bescheid, ich komme und klatsche!",
+         "哦，告诉我一声，我去给你加油！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, ça suffit",
+        "non, merci",
+        "aucun",
+        "pas vraiment",
+        "non, je n'aime pas le sport",
+        "non, un seul sport me suffit",
+        "non, je suis bien comme ça",
+        "pas pour le moment"
+       ],
+       "react": [
+        [
+         "Sage décision, le canapé, ça demande aussi de l’entraînement.",
+         "Wise decision, the sofa takes training too.",
+         "Weise Entscheidung, auch das Sofa braucht Training.",
+         "明智，躺沙发也是需要训练的。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, l’escrime ! Juste pour le costume, je l’avoue.",
+       "Fencing! Just for the outfit, I admit.",
+       "Ich Fechten! Nur wegen des Anzugs, ich geb’s zu.",
+       "我想试击剑！说实话，只是为了那身衣服。"
+      ]
+     ],
+     "taken": [
+      [
+       "Il faut trouver quelqu’un pour y aller avec toi, c’est plus drôle !",
+       "You need somebody to go with you, it is more fun!",
+       "Such dir jemanden, der mitkommt, das macht mehr Spaß!",
+       "得找个人陪你去，更好玩！"
+      ],
+      [
+       "Je choisis toujours en fonction du goûter d’après.",
+       "I always choose according to the snack afterwards.",
+       "Ich entscheide immer danach, was es hinterher zu essen gibt.",
+       "我总是看运动完有什么好吃的来选。"
+      ],
+      [
+       "Hugo veut tout essayer, le même jour si possible.",
+       "Hugo wants to try everything, on the same day if possible.",
+       "Hugo will alles ausprobieren, am liebsten am selben Tag.",
+       "雨果什么都想试，最好同一天试完。"
       ]
      ]
     }
@@ -335,10 +441,10 @@
     ],
     "react": [
      [
-      "Les bonnes résolutions, tout le monde en fait, la suite est plus difficile !",
-      "Good resolutions, everybody makes them, the rest is harder!",
-      "Gute Vorsätze machen alle, das Dranbleiben ist schwerer!",
-      "好决心人人都有，后面才是难的！"
+      "Ah, moi aussi, je prends de belles résolutions, et ça dure jusqu’au mardi !",
+      "Ah, I make fine resolutions too, and they last until Tuesday!",
+      "Ah, ich fasse auch schöne Vorsätze, und die halten bis Dienstag!",
+      "啊，我也会下决心，通常能坚持到星期二！"
      ]
     ],
     "keys": [
@@ -409,10 +515,10 @@
        ],
        "react": [
         [
-         "Quelqu’un qui nous attend, c’est la meilleure des alarmes.",
-         "Somebody waiting for us is the best alarm.",
-         "Jemand, der auf einen wartet, ist der beste Wecker.",
-         "有人在等你，就是最好的闹钟。"
+         "Impossible de rester au lit quand quelqu’un t’attend en bas !",
+         "You cannot stay in bed when somebody is waiting downstairs!",
+         "Man kann nicht im Bett bleiben, wenn unten jemand wartet!",
+         "有人在楼下等你，就没法赖床了！"
         ]
        ],
        "next": "s2"
@@ -431,10 +537,10 @@
        ],
        "react": [
         [
-         "Un petit programme, et on n’a plus à décider chaque jour.",
-         "A little plan and you no longer decide every day.",
-         "Ein kleiner Plan, und man muss nicht jeden Tag neu entscheiden.",
-         "有个小计划，就不用天天重新决定了。"
+         "Bonne méthode, si c’est écrit dans l’agenda, on ne discute plus !",
+         "Good method, if it is in the diary, there is no arguing!",
+         "Gute Methode, was im Kalender steht, wird nicht mehr diskutiert!",
+         "好办法，写进日程就没得商量了！"
         ]
        ],
        "next": "s2"
@@ -453,10 +559,10 @@
        ],
        "react": [
         [
-         "Si ça fait plaisir, c’est déjà gagné.",
-         "If it feels good, it is already won.",
-         "Wenn es Freude macht, ist schon alles gewonnen.",
-         "只要觉得开心，就已经赢了。"
+         "Alors, tu as le meilleur moteur, garde-le bien au chaud.",
+         "Then you have the best engine, keep it warm.",
+         "Dann hast du den besten Motor, halt ihn schön warm.",
+         "那你有最好的动力，好好保持。"
         ]
        ],
        "next": "s2"
@@ -469,10 +575,10 @@
      ],
      "back": [
       [
-       "Moi, un jour fixe avec Inès, sinon je reste dans mon fauteuil vert.",
-       "A fixed day with Inès, otherwise I stay in my green armchair.",
-       "Ein fester Tag mit Inès, sonst bleibe ich in meinem grünen Sessel.",
-       "我跟伊内丝定个固定的日子，不然就窝在绿扶手椅里。"
+       "Moi, un jour fixe avec Inès, sinon je reste dans mon fauteuil vert !",
+       "A fixed day with Inès, otherwise I stay in my green armchair!",
+       "Ein fester Tag mit Inès, sonst bleibe ich in meinem grünen Sessel!",
+       "我跟伊内丝定个固定的日子，不然就窝在绿扶手椅里！"
       ]
      ],
      "taken": [
@@ -489,10 +595,10 @@
        "卡米耶有条规矩：绝不超过两天不动。"
       ],
       [
-       "Une petite marche, même courte, vaut mieux qu’un grand projet oublié.",
-       "A short walk is better than a big forgotten project.",
-       "Ein kurzer Spaziergang ist besser als ein großes, vergessenes Vorhaben.",
-       "哪怕走一小段，也比一个被遗忘的大计划强。"
+       "Moi, une glace au bout du chemin, ça m’aide beaucoup.",
+       "An ice cream at the end of the road helps me a lot.",
+       "Mir hilft ein Eis am Ende des Weges sehr.",
+       "路的尽头有个冰淇淋，对我特别管用。"
       ]
      ]
     },
@@ -529,13 +635,13 @@
        ],
        "react": [
         [
-         "On commence, et le reste suit, voilà le secret.",
-         "You start, and the rest follows, that is the secret.",
-         "Man fängt an, und der Rest folgt, das ist das Geheimnis.",
-         "先开始，剩下的自然跟上，这就是秘诀。"
+         "Et après, on est toujours content d’y être allé, c’est agaçant.",
+         "And afterwards you are always glad you went, it is annoying.",
+         "Und danach ist man immer froh, dass man gegangen ist, ärgerlich.",
+         "去完之后总会觉得值，真气人。"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       },
       {
        "id": "skip",
@@ -551,13 +657,13 @@
        ],
        "react": [
         [
-         "Un jour de repos de temps en temps, ça ne fait de mal à personne.",
-         "A rest day now and then does nobody any harm.",
-         "Ein Ruhetag ab und zu schadet niemandem.",
-         "偶尔歇一天，对谁都没坏处。"
+         "Haha, on se retrouve sur le canapé, alors !",
+         "Haha, see you on the sofa, then!",
+         "Haha, dann treffen wir uns auf dem Sofa!",
+         "哈哈，那我们沙发上见！"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       },
       {
        "id": "other",
@@ -573,13 +679,13 @@
        ],
        "react": [
         [
-         "Changer de programme, c’est une bonne astuce, je la retiens.",
-         "Changing the programme is a good trick, I will remember it.",
-         "Das Programm wechseln ist ein guter Trick, den merke ich mir.",
-         "换个活动，这招不错，我记住了。"
+         "Malin, ça !",
+         "That is clever!",
+         "Das ist schlau!",
+         "真聪明！"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       }
      ],
      "takes": [
@@ -597,22 +703,169 @@
      ],
      "taken": [
       [
-       "Moi, je mets mes chaussures près de la porte, comme ça, elles me regardent.",
+       "Je mets mes chaussures près de la porte, comme ça, elles me regardent.",
        "I put my shoes by the door so they look at me.",
        "Ich stelle meine Schuhe an die Tür, damit sie mich anschauen.",
        "我把鞋放在门边，让它们盯着我。"
       ],
       [
-       "Il y a des jours où le meilleur sport, c’est un thé et un livre.",
-       "There are days when the best sport is a tea and a book.",
-       "Es gibt Tage, an denen der beste Sport ein Tee und ein Buch ist.",
-       "有些日子，最好的运动就是一杯茶加一本书。"
+       "Il y a des jours où le meilleur sport, c’est un thé et un livre !",
+       "There are days when the best sport is a tea and a book!",
+       "Es gibt Tage, an denen der beste Sport ein Tee und ein Buch ist!",
+       "有些日子，最好的运动就是一杯茶加一本书！"
       ],
       [
-       "Avec le temps, bouger devient comme se brosser les dents : on n’y pense plus.",
-       "With time moving becomes like brushing your teeth: you stop thinking about it.",
-       "Mit der Zeit wird Bewegung wie Zähneputzen: Man denkt nicht mehr darüber nach.",
-       "时间久了，运动就像刷牙一样，不用再想。"
+       "Le plus dur, c’est de passer la porte, après, les jambes suivent.",
+       "The hardest part is getting out of the door, then your legs follow.",
+       "Am schwersten ist es, zur Tür rauszukommen, danach laufen die Beine von allein.",
+       "最难的是出门，之后腿就自己动了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et quand tu as réussi ta semaine, tu t’offres quoi ?",
+       "And when you have had a good week, what do you treat yourself to?",
+       "Und wenn die Woche gut gelaufen ist, was gönnst du dir?",
+       "一周都坚持下来了，你会奖励自己什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu te donnes une petite récompense, de temps en temps ?",
+       "Do you give yourself a little reward now and then?",
+       "Gibst du dir ab und zu eine kleine Belohnung?",
+       "你偶尔会给自己一点奖励吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "un bon repas",
+        "du chocolat",
+        "un gâteau",
+        "une pizza",
+        "une glace",
+        "un restaurant",
+        "une bière",
+        "un bon dîner",
+        "un dessert",
+        "un verre avec des amis"
+       ],
+       "react": [
+        [
+         "Voilà un programme sportif qui me plaît !",
+         "Now that is a sports programme I like!",
+         "Das ist mal ein Sportprogramm nach meinem Geschmack!",
+         "这种运动计划我喜欢！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "du repos",
+        "une sieste",
+        "un bain",
+        "je me repose",
+        "une grasse matinée",
+        "un film",
+        "une soirée tranquille",
+        "une journée sans rien faire",
+        "un massage",
+        "dormir"
+       ],
+       "react": [
+        [
+         "Bien mérité !",
+         "Well deserved!",
+         "Verdient!",
+         "应得的！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "buy",
+       "examples": [
+        "un livre",
+        "des vêtements",
+        "des baskets",
+        "un cadeau",
+        "quelque chose de nouveau",
+        "des chaussures",
+        "je m'achète quelque chose",
+        "un petit cadeau",
+        "de la musique"
+       ],
+       "react": [
+        [
+         "Oh, un cadeau de moi à moi, ce sont les meilleurs !",
+         "Oh, a present from me to me, those are the best!",
+         "Oh, ein Geschenk von mir an mich, das sind die besten!",
+         "哦，自己送自己的礼物，最棒了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "rien",
+        "non",
+        "rien du tout",
+        "je ne sais pas",
+        "non, rien",
+        "pas de récompense",
+        "non, je ne fais pas ça",
+        "je n'y pense pas",
+        "non, le sport suffit"
+       ],
+       "react": [
+        [
+         "Oh non, il faut au moins un carré de chocolat !",
+         "Oh no, you need at least a square of chocolate!",
+         "Oh nein, wenigstens ein Stück Schokolade muss sein!",
+         "哦不，至少得来一小块巧克力！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Une grosse part de gâteau ! Je sais, ce n’est pas très logique.",
+       "A big slice of cake! I know, it is not very logical.",
+       "Ein großes Stück Kuchen! Ich weiß, nicht sehr logisch.",
+       "一大块蛋糕！我知道，不太合逻辑。"
+      ]
+     ],
+     "taken": [
+      [
+       "Tu l’as bien gagné, je suis témoin !",
+       "You have earned it, I am your witness!",
+       "Du hast es dir verdient, ich bin Zeugin!",
+       "你应得的，我作证！"
+      ],
+      [
+       "Et le lundi suivant, on recommence, avec le sourire si possible.",
+       "And the next Monday you start again, with a smile if possible.",
+       "Und am Montag darauf geht es wieder los, möglichst mit einem Lächeln.",
+       "下周一再重新开始，最好带着笑。"
+      ],
+      [
+       "Je vais t’imiter, mais je commence par la récompense.",
+       "I will copy you, but I will start with the reward.",
+       "Das mache ich dir nach, aber ich fange mit der Belohnung an.",
+       "我要学你，不过先从奖励开始。"
       ]
      ]
     }

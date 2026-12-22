@@ -25,10 +25,10 @@
     ],
     "react": [
      [
-      "Le sport, moi, je le pratique surtout en marchant !",
-      "Sport, I mostly do by walking!",
-      "Sport mache ich hauptsächlich beim Gehen!",
-      "说到运动，我主要靠走路！"
+      "Bravo ! Moi, je marche, et c’est tout !",
+      "Well done! I walk, and that is all!",
+      "Bravo! Ich gehe spazieren, und das war’s!",
+      "真棒！我只走走路，就这样！"
      ]
     ],
     "keys": [
@@ -69,69 +69,116 @@
      "id": "s1",
      "say": [
       [
-       "Et tu en fais souvent ?",
-       "And do you do it often?",
-       "Und machst du es oft?",
-       "你经常做吗？"
+       "Et tu fais quoi, comme sport ?",
+       "And what sport do you do?",
+       "Und was für Sport machst du?",
+       "你做什么运动？"
       ]
      ],
      "again": [
       [
-       "Tu fais du sport souvent ?",
-       "Do you do sport often?",
-       "Machst du oft Sport?",
-       "你常运动吗？"
+       "C’est un sport d’équipe, ou plutôt seul ?",
+       "Is it a team sport, or more on your own?",
+       "Ist es ein Mannschaftssport oder eher allein?",
+       "是团队运动，还是一个人练？"
       ]
      ],
      "expects": [
       {
-       "id": "often",
+       "id": "ball",
        "examples": [
-        "tous les jours",
-        "souvent",
-        "trois fois par semaine",
-        "chaque jour",
-        "tous les matins",
-        "très souvent",
-        "quatre fois par semaine",
-        "régulièrement"
+        "du football",
+        "du foot",
+        "du basket",
+        "du tennis",
+        "du volley",
+        "du handball",
+        "je joue au foot",
+        "un sport d'équipe",
+        "du rugby",
+        "je joue au tennis",
+        "du badminton"
        ],
        "react": [
         [
-         "Chaque jour ! Là, je dois me mettre à la page.",
-         "Every day! I have to catch up with that.",
-         "Jeden Tag! Da muss ich nachziehen.",
-         "天天！我得向你看齐了。"
+         "Oh, à plusieurs, c’est plus drôle !",
+         "Oh, with other people it is more fun!",
+         "Oh, zusammen macht es mehr Spaß!",
+         "哦，人多更有意思！"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "rare",
+       "id": "outside",
        "examples": [
-        "rarement",
-        "parfois",
-        "une fois par semaine",
-        "pas souvent",
-        "de temps en temps",
-        "le week-end seulement",
-        "un peu",
-        "une fois par mois"
+        "je cours",
+        "de la marche",
+        "je marche",
+        "du vélo",
+        "de la course",
+        "je fais du vélo",
+        "de la randonnée",
+        "du jogging",
+        "du ski",
+        "je fais de la course à pied"
        ],
        "react": [
         [
-         "Une fois, c’est déjà une victoire, avec la vie qu’on a !",
-         "Once is already a victory, with the lives we have!",
-         "Einmal ist schon ein Sieg, bei dem Leben, das wir haben!",
-         "能有一次就算赢了，我们日子这么忙！"
+         "Je veux bien te suivre, mais lentement !",
+         "I will gladly follow you, but slowly!",
+         "Ich komme gern mit, aber langsam!",
+         "我很乐意跟着你，不过得慢点！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "gym",
+       "examples": [
+        "de la gym",
+        "du yoga",
+        "de la musculation",
+        "je vais à la salle",
+        "du fitness",
+        "de la danse",
+        "du pilates",
+        "du judo",
+        "de la boxe",
+        "plutôt seul"
+       ],
+       "react": [
+        [
+         "Waouh, moi, je resterais près de la porte !",
+         "Wow, I would stay close to the door!",
+         "Wow, ich würde nah an der Tür bleiben!",
+         "哇，换我就待在门口了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "swim",
+       "examples": [
+        "de la natation",
+        "je nage",
+        "je vais à la piscine",
+        "de la natation, surtout",
+        "nager"
+       ],
+       "react": [
+        [
+         "Dans l’eau, au moins, on n’a jamais trop chaud.",
+         "In the water at least you never get too hot.",
+         "Im Wasser wird einem wenigstens nie zu heiß.",
+         "在水里至少不会太热。"
         ]
        ],
        "next": "s2"
       }
      ],
      "takes": [
-      "time",
-      "amount"
+      "thing"
      ],
      "back": [
       [
@@ -155,7 +202,7 @@
        "雨果到处跑，六岁了，这就是他的运动。"
       ],
       [
-       "Moi, mon sport, c’est surtout de monter la colline avec mes courses.",
+       "Mon sport, c’est surtout de monter la colline avec mes courses.",
        "My sport is mostly climbing the hill with my shopping.",
        "Mein Sport ist vor allem, mit meinen Einkäufen den Hügel hochzusteigen.",
        "我的运动，主要是拎着买的东西爬山坡。"
@@ -195,10 +242,10 @@
        ],
        "react": [
         [
-         "Ah, voilà qui donne envie !",
-         "Ah, that makes me want to!",
-         "Ah, das macht Lust darauf!",
-         "啊，听着真让人心动！"
+         "Et la nuit, on dort mieux !",
+         "And at night you sleep better!",
+         "Und nachts schläft man besser!",
+         "晚上还睡得更香！"
         ]
        ],
        "answer": "yes",
@@ -242,10 +289,10 @@
      ],
      "taken": [
       [
-       "Moi, un petit tour dehors, et mes idées sont rangées.",
-       "A little walk outside, and my thoughts are tidy.",
-       "Ein kleiner Spaziergang draußen, und meine Gedanken sind sortiert.",
-       "出去走一小圈，我的思绪就理顺了。"
+       "Moi, un petit tour dehors, et mes idées sont rangées !",
+       "A little walk outside, and my thoughts are tidy!",
+       "Ein kleiner Spaziergang draußen, und meine Gedanken sind sortiert!",
+       "出去走一小圈，我的思绪就理顺了！"
       ],
       [
        "Après l’effort, le thé a meilleur goût, c’est mon avis.",
@@ -254,10 +301,10 @@
        "运动之后茶更好喝，这是我的看法。"
       ],
       [
-       "Dans ma famille, on se retrouve souvent autour d’une longue marche.",
-       "In my family we often meet for a long walk.",
-       "In meiner Familie trifft man sich oft zu einem langen Spaziergang.",
-       "我家人常常相约一起长走。"
+       "Moi, après, j’ai surtout très faim !",
+       "Afterwards I am mostly very hungry!",
+       "Danach habe ich vor allem großen Hunger!",
+       "我运动完主要是特别饿！"
       ]
      ]
     }
@@ -279,17 +326,16 @@
      "j'aime le tennis",
      "mon sport, c'est la course",
      "je joue au basket",
-     "je fais du yoga",
      "j'adore le vélo",
      "je joue au tennis",
      "j'aime le rugby"
     ],
     "react": [
      [
-      "Celui-là, je le connais mal, mais tu en parles avec envie !",
-      "That one I know little, but you talk about it eagerly!",
-      "Den kenne ich kaum, aber du sprichst mit Lust davon!",
-      "这个我不太懂，不过你说起来很有劲！"
+      "Oh, moi, je suis nulle, mais j’aime regarder !",
+      "Oh, I am hopeless at it, but I like watching!",
+      "Oh, ich bin schlecht darin, aber ich schaue gern zu!",
+      "哦，我不擅长，不过喜欢看！"
      ]
     ],
     "keys": [
@@ -364,10 +410,10 @@
        ],
        "react": [
         [
-         "Oh là là, ça fait de l’expérience, tout ça !",
-         "Oh dear, that adds up to experience!",
-         "Oje, da kommt Erfahrung zusammen!",
-         "哎呀，这可都是经验！"
+         "Oh là là, tu es presque pro !",
+         "Wow, you are almost a pro!",
+         "Oh là là, du bist ja fast Profi!",
+         "哇，你都快成专业的了！"
         ]
        ],
        "next": "s2"
@@ -386,10 +432,10 @@
        ],
        "react": [
         [
-         "Alors, tu as encore tout à découvrir, c’est super pour l’envie !",
-         "Then you still have everything to discover, great for motivation!",
-         "Dann hast du noch alles zu entdecken, das motiviert!",
-         "那你还有好多要发现，劲头最足！"
+         "Le début, c’est toujours le plus amusant !",
+         "The beginning is always the most fun!",
+         "Der Anfang macht immer am meisten Spaß!",
+         "刚开始总是最好玩的！"
         ]
        ],
        "next": "s2"
@@ -401,30 +447,30 @@
      ],
      "back": [
       [
-       "Moi, la guitare : dix ans, et seulement trois chansons !",
-       "Me, the guitar: ten years, and only three songs!",
-       "Ich, die Gitarre: zehn Jahre und nur drei Lieder!",
-       "我弹吉他：十年，才会三首歌！"
+       "Moi, la marche, depuis que je tiens debout !",
+       "Walking for me, ever since I could stand!",
+       "Bei mir das Gehen, seit ich stehen kann!",
+       "我嘛，走路，从会站起来就开始了！"
       ]
      ],
      "taken": [
       [
        "Léa, elle, a commencé la marche en montagne à douze ans.",
        "Léa started mountain walking at twelve.",
-       "Léa hat mit zwölf mit dem Wandern in den Bergen angefangen.",
+       "Léa hat mit zwölf mit dem Bergwandern angefangen.",
        "蕾雅十二岁就开始爬山了。"
       ],
       [
-       "Moi, je m’y mets toujours trop tard, mais je m’y mets !",
+       "Je m’y mets toujours trop tard, mais je m’y mets !",
        "I always start too late, but I do start!",
        "Ich fange immer zu spät an, aber ich fange an!",
        "我总是开始得太晚，不过我会开始！"
       ],
       [
-       "Hugo me demande déjà de jouer au ballon avec lui chaque week-end.",
-       "Hugo already asks me to play ball with him every weekend.",
-       "Hugo bittet mich schon jedes Wochenende, mit ihm Ball zu spielen.",
-       "雨果已经每个周末都叫我陪他玩球了。"
+       "Hugo veut jouer au ballon avec moi tous les week-ends !",
+       "Hugo wants to play ball with me every weekend!",
+       "Hugo will jedes Wochenende mit mir Ball spielen!",
+       "雨果每个周末都要我陪他踢球！"
       ]
      ]
     },
@@ -461,10 +507,10 @@
        ],
        "react": [
         [
-         "Les rires et les amis, c’est la meilleure raison.",
-         "Laughter and friends, that is the best reason.",
-         "Lachen und Freunde, das ist der beste Grund.",
-         "欢笑和朋友，这是最好的理由。"
+         "Et après, on mange tous ensemble !",
+         "And afterwards everybody eats together!",
+         "Und danach essen alle zusammen!",
+         "之后还能一起吃饭！"
         ]
        ],
        "next": "@end"
@@ -483,10 +529,10 @@
        ],
        "react": [
         [
-         "Ah, bouger, ça change tout, la tête aussi.",
-         "Ah, moving changes everything, the head too.",
-         "Ah, Bewegung verändert alles, auch den Kopf.",
-         "啊，动一动，一切都不一样，脑子也是。"
+         "Oui, on oublie tout le reste !",
+         "Yes, you forget everything else!",
+         "Ja, dabei vergisst man alles andere!",
+         "对，别的全忘了！"
         ]
        ],
        "next": "@end"
@@ -505,10 +551,10 @@
        ],
        "react": [
         [
-         "Tu as l’esprit de compétition ! Moi, je suis plutôt battue d’avance.",
-         "You have a competitive spirit! I am rather beaten in advance.",
-         "Du hast Wettkampfgeist! Ich bin eher schon im Voraus geschlagen.",
-         "你有竞争精神！我基本是先认输的那种。"
+         "Haha, alors, je ne joue pas contre toi !",
+         "Haha, then I will not play against you!",
+         "Haha, dann spiele ich nicht gegen dich!",
+         "哈哈，那我可不跟你比！"
         ]
        ],
        "next": "@end"
@@ -529,7 +575,7 @@
      ],
      "taken": [
       [
-       "Moi, j’aime qu’après, on ait faim et qu’on mange avec plaisir.",
+       "J’aime qu’après, on ait faim et qu’on mange avec plaisir.",
        "I like that afterwards you are hungry and eat with pleasure.",
        "Ich mag, dass man danach Hunger hat und mit Freude isst.",
        "我喜欢运动完饿了，吃什么都香。"
@@ -541,10 +587,10 @@
        "在我家，总是围着一张桌子收尾。"
       ],
       [
-       "Un jour, je l’essayerai, ton sport.",
-       "One day I will try your sport.",
-       "Eines Tages probiere ich deinen Sport aus.",
-       "总有一天，我会试试你的运动。"
+       "Un jour, je l’essayerai, ton sport !",
+       "One day I will try your sport!",
+       "Eines Tages probiere ich deinen Sport aus!",
+       "总有一天，我会试试你的运动！"
       ]
      ]
     }
@@ -562,20 +608,20 @@
    "opener": {
     "examples": [
      "j'aime regarder le sport",
-     "je regarde le football à la télé",
-     "je regarde les matchs avec mes amis",
      "j'adore regarder le tennis",
      "je regarde le rugby le week-end",
      "je regarde les courses de vélo",
      "j'aime les matchs de basket",
-     "je regarde un match chaque semaine"
+     "je regarde un match chaque semaine",
+     "je regarde beaucoup de football",
+     "je regarde tous les matchs"
     ],
     "react": [
      [
-      "Les matchs, ça rassemble les gens, c’est sûr.",
-      "Matches bring people together, that is for sure.",
-      "Spiele bringen die Leute zusammen, das ist sicher.",
-      "比赛能把人聚在一起，这是肯定的。"
+      "Comme mon oncle ! Il ne rate pas un match.",
+      "Like my uncle! He never misses a match.",
+      "Wie mein Onkel! Er verpasst kein Spiel.",
+      "跟我叔叔一样！他一场都不落。"
      ]
     ],
     "keys": [
@@ -646,10 +692,10 @@
        ],
        "react": [
         [
-         "Sur le canapé, c’est le meilleur siège, avec des chips.",
-         "On the sofa is the best seat, with crisps.",
-         "Auf dem Sofa ist der beste Platz, mit Chips.",
-         "沙发上最好，再配上薯片。"
+         "Avec des chips et un coussin, c’est le bonheur !",
+         "With crisps and a cushion, bliss!",
+         "Mit Chips und Kissen, herrlich!",
+         "有薯片有靠垫，真幸福！"
         ]
        ],
        "next": "s2"
@@ -668,10 +714,10 @@
        ],
        "react": [
         [
-         "Dans un bar, tout le monde crie ! Ça, c’est l’ambiance.",
-         "In a bar, everybody shouts! That is the atmosphere.",
-         "In einer Bar schreien alle! Das ist Stimmung.",
-         "在酒吧里，大家一起喊！这才叫气氛。"
+         "Là, il y a de l’ambiance !",
+         "Now that is atmosphere!",
+         "Da ist was los!",
+         "那里气氛才好！"
         ]
        ],
        "next": "s2"
@@ -690,10 +736,10 @@
        ],
        "react": [
         [
-         "Sur le téléphone, ça se glisse partout, même dans le tram !",
-         "On the phone it slips in everywhere, even in the tram!",
-         "Auf dem Handy passt es überall rein, sogar in die Tram!",
-         "在手机上，哪里都能看，连电车上也行！"
+         "Pratique, même dans le tram !",
+         "Handy, even on the tram!",
+         "Praktisch, sogar in der Straßenbahn!",
+         "真方便，坐电车都能看！"
         ]
        ],
        "next": "s2"
@@ -713,7 +759,7 @@
      ],
      "taken": [
       [
-       "Moi, je ne comprends pas toutes les règles, mais j’adore l’ambiance.",
+       "Je ne comprends pas toutes les règles, mais j’adore l’ambiance.",
        "I do not understand all the rules, but I love the atmosphere.",
        "Ich verstehe nicht alle Regeln, aber ich liebe die Stimmung.",
        "规则我不全懂，不过我爱那股气氛。"
@@ -725,10 +771,10 @@
        "比赛那天，店里大家说话都大声。"
       ],
       [
-       "Chez mes parents, il y a toujours un bol de chips.",
-       "At my parents’ there is always a bowl of crisps.",
-       "Bei meinen Eltern steht immer eine Schüssel Chips.",
-       "我爸妈家总有一碗薯片。"
+       "Chez mes parents, il y a toujours un bol de chips !",
+       "At my parents’ there is always a bowl of crisps!",
+       "Bei meinen Eltern steht immer eine Schüssel Chips!",
+       "我爸妈家总有一碗薯片！"
       ]
      ]
     },
@@ -788,10 +834,10 @@
        ],
        "react": [
         [
-         "Le calme, c’est un joli talent devant un match.",
-         "Calm is a nice talent in front of a match.",
-         "Ruhe ist ein schönes Talent bei einem Spiel.",
-         "看比赛还能保持冷静，真是个好本事。"
+         "Toi, tu peux regarder avec ma mère !",
+         "You can watch with my mother!",
+         "Du kannst mit meiner Mutter schauen!",
+         "你可以跟我妈一起看！"
         ]
        ],
        "answer": "no",
@@ -811,10 +857,10 @@
        ],
        "react": [
         [
-         "Un peu, c’est déjà de la vraie passion !",
-         "A little is already real passion!",
-         "Ein bisschen ist schon echte Leidenschaft!",
-         "一点点，已经算是真爱了！"
+         "Un petit cri de temps en temps, ça fait du bien.",
+         "A little shout now and then feels good.",
+         "Ab und zu ein kleiner Schrei tut gut.",
+         "偶尔喊一嗓子，挺痛快。"
         ]
        ],
        "next": "@end"
