@@ -55,6 +55,11 @@ export class IntentMatcher {
     return p;
   }
 
+  /** Display words of a text and whether it is a script without spaces (for "the first word or two"). */
+  words(text: string): { words: string[]; chars: boolean } {
+    return { words: rawTokens(text, this.pack), chars: this.prep(text).chars };
+  }
+
   /** Does a required group hold in the line? (a whole token, a token with one slip, or — without spaces — a substring) */
   private groupHit(line: Prepared, group: readonly string[]): boolean {
     for (const alt of group) {

@@ -3,6 +3,7 @@
 // nobody gets stuck. The end report has the goal, the lines said alone and at most three gentle notes. No score, no
 // grade, no FSRS evidence (golden rule 6: the built-in partner never feeds mastery).
 import { DIALOGUE } from '../config/defaults';
+import { startOfLine } from './HelpSteps';
 import type { IntentMatcher, LineDiff } from './IntentMatcher';
 import type { Dialogue, DialogueIntent, DialogueNode, TutorText } from './types';
 
@@ -17,9 +18,12 @@ export interface TranscriptEntry {
 
 export type Reply =
   | { kind: 'advance'; intentId: string; confidence: number; ended: boolean; slip?: Note }
-  | { kind: 'again'; say: TutorText }
-  | { kind: 'hint'; meaning: Record<string, string>; keywords: string[] }
-  | { kind: 'model'; model: TutorText; meaning: Record<string, string> }
+  /** step 1: the partner says it again (`say` = the "sorry?" line, `repeat` = the partner line to play again) */
+  | { kind: 'again'; say: TutorText; repeat: TutorText }
+  /** step 2: the first word or two of a possible reply */
+  | { kind: 'hint'; starts: string }
+  /** step 3: a whole line (a line said after it is assisted) */
+  | { kind: 'model'; model: TutorText }
   /** probably this intent, not sure: the UI asks "did you mean …?" and calls `confirm` */
   | { kind: 'confirm'; intentId: string; form: string; diff: LineDiff }
   | { kind: 'empty' };
@@ -100,16 +104,20 @@ export class DialogueRunner {
   private ladder(rung: number): Reply {
     const n = this.node;
     const p = this.primary()!;
-    if (rung <= DIALOGUE.againAt) return { kind: 'again', say: n.again };
-    if (rung < DIALOGUE.modelAt) return { kind: 'hint', meaning: p.meaning, keywords: (p.required ?? []).map((g) => g[0]!).filter(Boolean) };
-    return { kind: 'model', model: p.model, meaning: p.meaning };
+    if (rung <= DIALOGUE.againAt) return { kind: 'again', say: n.again, repeat: n.partner };
+    if (rung < DIALOGUE.modelAt) {
+      const w = this.matcher.words(p.model.text);
+      return { kind: 'hint', starts: startOfLine(w.words, w.chars) };
+    }
+    return { kind: 'model', model: p.model };
   }
 
-  /** The hint button: one rung up (never the partner's "again", which only a miss triggers). */
-  hint(): Reply {
+  /** Raises the help to at least `step` (the timer, "I'm stuck", or a miss) and returns what to show; never lower, never
+   *  straight to the whole line from nothing. Nothing is suggested before this is called. */
+  help(step: number): Reply {
     if (this.finished || !this.primary()) return { kind: 'empty' };
-    this.rung = Math.min(DIALOGUE.modelAt, Math.max(this.rung + 1, DIALOGUE.hintAt));
-    return this.ladder(this.rung);
+    this.rung = Math.min(DIALOGUE.modelAt, Math.max(this.rung, Math.min(step, this.rung + 1)));
+    return this.rung === 0 ? { kind: 'empty' } : this.ladder(this.rung);
   }
 
   /** A learner line. */
@@ -134,10 +142,11 @@ export class DialogueRunner {
     return this.take(p.intent.id, p.closest, p.closest, undefined, 0.6, 'fuzzy', p.line);
   }
 
-  /** Skip with the model line: moves on, counted as helped. */
+  /** Skip with the model line: only once the whole line was shown (step 3); counted as helped. */
   skip(): Reply {
     const p = this.primary();
     if (this.finished || !p) return { kind: 'empty' };
+    if (this.rung < DIALOGUE.modelAt) return this.help(this.rung + 1);
     this.helped++;
     this.turns++;
     this.transcript.push({ speaker: 'learner', text: p.model.text, line: p.model, helped: true });

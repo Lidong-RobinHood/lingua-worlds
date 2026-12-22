@@ -490,4 +490,10 @@ export const ONRAMP = { units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToke
  * the end report; phrase finder: results, the per-slice time budget of the lazy index build, rows per page. */
 export const INTENT_MATCH = { match: 0.74, near: 0.55, accents: 0.97, closeEdit: 0.78, keywords: 0.8, keywordGram: 0.3, extraWords: 4, margin: 0.05 } as const;
 export const DIALOGUE = { maxNotes: 3, againAt: 1, hintAt: 2, modelAt: 3 } as const;
+/** ADR-0093 addendum (owner 22 Dec 2026: "only suggest a line if I can't keep going, and don't make it too easy"):
+ * nothing is suggested when a turn starts. Help comes in steps 1 (the partner says the line again), 2 (the first word or
+ * two of a possible reply), 3 (a whole line) — only after `afterMs[k-1]` ms without any input, or after k replies the
+ * partner did not understand, or when the learner asks (one step at a time, never straight to 3). `startWords` = how
+ * many words (characters in scripts without spaces: `startChars`) step 2 shows. A line said after step 3 is assisted. */
+export const HELP_STEPS = { afterMs: [10000, 22000, 36000], startWords: 2, startChars: 3 } as const;
 export const PHRASE_FINDER = { results: 3, sliceMs: 8, pageRows: 400, minQueryChars: 2, nearestPool: 40 } as const;

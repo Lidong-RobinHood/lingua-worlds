@@ -5,7 +5,7 @@
 // stay in memory; the rows are fetched again by id for the few shown.
 import { PHRASE_FINDER } from '../config/defaults';
 import { IntentMatcher } from './IntentMatcher';
-import { bigrams, prepare } from './textTools';
+import { bigrams, prepare, tlKeys } from './textTools';
 import type { SentenceRow, TutorPackText } from './types';
 
 export interface SentenceSource {
@@ -48,12 +48,21 @@ export function glossTokens(text: string): string[] {
   return out;
 }
 
+function post(map: Map<string, number[] | Int32Array>, key: string, k: number): void {
+  const a = map.get(key);
+  if (a) (a as number[]).push(k);
+  else map.set(key, [k]);
+}
+function compact(map: Map<string, number[] | Int32Array>): void {
+  for (const [key, a] of map) if (Array.isArray(a)) map.set(key, Int32Array.from(a));
+}
+
 export class SentenceIndex {
   private ids: string[] = [];
   private lens: number[] = [];
   private levels: number[] = [];
-  private gloss = new Map<string, number[]>();
-  private tl = new Map<string, number[]>();
+  private gloss = new Map<string, number[] | Int32Array>();
+  private tl = new Map<string, number[] | Int32Array>();
   private after: string | undefined;
   private done = false;
   private matcher: IntentMatcher;
@@ -82,10 +91,8 @@ export class SentenceIndex {
     this.lens.push(Array.from(r.text).length);
     this.levels.push(this.levelOf(r));
     const g = r.gloss[this.glossLang];
-    if (g) for (const t of new Set(glossTokens(g))) (this.gloss.get(t) ?? this.gloss.set(t, []).get(t)!).push(k);
-    const p = prepare(r.text, this.pack);
-    const keys = p.chars ? p.grams : new Set(p.tokens.filter((t) => Array.from(t).length >= 2));
-    for (const t of keys) (this.tl.get(t) ?? this.tl.set(t, []).get(t)!).push(k);
+    if (g) for (const t of new Set(glossTokens(g))) post(this.gloss, t, k);
+    for (const t of tlKeys(r.text, this.pack)) post(this.tl, t, k);
   }
 
   /** Builds (or continues) the index; safe to call again after an abort. */
@@ -97,6 +104,8 @@ export class SentenceIndex {
       const rows = await this.source.page(this.after, opts.pageRows ?? PHRASE_FINDER.pageRows);
       if (!rows.length) {
         this.done = true;
+        compact(this.gloss);
+        compact(this.tl);
         break;
       }
       for (const r of rows) {
@@ -159,7 +168,7 @@ export class SentenceIndex {
   /** The course sentence nearest to a free target-language line (shared words or character pairs, then similarity). */
   async nearest(line: string, n = 1): Promise<{ row: SentenceRow; similarity: number }[]> {
     const p = prepare(line, this.pack);
-    const keys = p.chars ? p.grams : new Set(p.tokens.filter((t) => Array.from(t).length >= 2));
+    const keys = tlKeys(line, this.pack);
     const N = Math.max(1, this.ids.length);
     const score = new Map<number, number>();
     for (const t of keys) {

@@ -6,3 +6,4 @@ export * from './dialogueGraph';
 export * from './SentenceIndex';
 export * from './LineCoach';
 export { prepare, bigrams, dice, type DiffPart } from './textTools';
+export * from './HelpSteps';

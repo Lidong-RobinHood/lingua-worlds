@@ -1,7 +1,8 @@
 // ADR-0093 built-in partner: matcher, runner, graph check, phrase index and line coach on a toy language
 // (no language data in core tests; the real packs run their own tables in packages/packs/*/test/tutor.test.ts).
 import { describe, expect, it } from 'vitest';
-import { DialogueRunner, IntentMatcher, LineCoach, SentenceIndex, checkDialogue, dialogueShape, glossTokens } from '../../src/tutor';
+import { DialogueRunner, IntentMatcher, LineCoach, SentenceIndex, askHelp, checkDialogue, dialogueShape, glossTokens, helpStep, missHelp, shownHelp, startHelp, startOfLine, touchHelp } from '../../src/tutor';
+import type { Clock } from '../../src';
 import type { Dialogue, SentenceRow, SentenceSource, TutorPackText, TutorText } from '../../src/tutor';
 
 const pack: TutorPackText = {
@@ -96,24 +97,25 @@ describe('DialogueRunner', () => {
     expect(rep.said).toHaveLength(3);
     expect(rep.notes).toHaveLength(1);
   });
-  it('climbs the ladder: asks again, hints, shows the model line; skip never leaves anyone stuck', () => {
+  it('suggests nothing at the start; the ladder is again, first words, whole line; skip only after the whole line', () => {
     const r = run();
-    expect(r.submit('blah blah').kind).toBe('again');
-    expect(r.submit('blah').kind).toBe('hint');
-    const third = r.submit('blah');
-    expect(third).toMatchObject({ kind: 'model', model: { text: 'quisiera un café' } });
+    expect(r.helpRung).toBe(0);
+    expect(r.submit('blah blah')).toMatchObject({ kind: 'again', repeat: { text: 'Buenos días, ¿qué desea?' } });
+    expect(r.submit('blah')).toMatchObject({ kind: 'hint', starts: 'quisiera un' });
+    expect(r.skip().kind).not.toBe('advance');
+    expect(r.submit('blah')).toMatchObject({ kind: 'model', model: { text: 'quisiera un café' } });
     expect(r.submit('quisiera un café')).toMatchObject({ kind: 'advance' });
     expect(r.report().helped).toBe(1);
     expect(r.report().said).toHaveLength(0);
-    expect(r.skip().kind).toBe('advance');
-    r.skip();
-    expect(r.ended).toBe(true);
-    expect(r.report().helped).toBe(3);
+    expect(r.skip().kind).toBe('again');
   });
-  it('the hint button skips the "ask again" rung', () => {
+  it('help(step) goes up one rung at a time and never straight to the whole line', () => {
     const r = run();
-    expect(r.hint().kind).toBe('hint');
-    expect(r.hint().kind).toBe('model');
+    expect(r.help(3).kind).toBe('again');
+    expect(r.help(3).kind).toBe('hint');
+    expect(r.help(1).kind).toBe('hint');
+    expect(r.help(3).kind).toBe('model');
+    expect(r.skip().kind).toBe('advance');
   });
   it('limits notes to three and keeps a near line for confirmation', () => {
     const r = run();
@@ -213,5 +215,49 @@ describe('LineCoach', () => {
     const sim = r.hints.find((h) => h.kind === 'similar');
     expect(sim).toMatchObject({ kind: 'similar', row: { id: 's1' } });
     if (sim?.kind === 'similar') expect(sim.diff.parts.some((p) => p.kind === 'changed' || p.kind === 'extra' || p.kind === 'missing')).toBe(true);
+  });
+});
+
+describe('help steps (stuck for a while, a reply not understood, or asking)', () => {
+  let ms = 1000;
+  const clock: Clock = { now: () => new Date(ms), localDayKey: () => 'x' } as Clock;
+  it('is 0 at the start and rises with waiting', () => {
+    ms = 1000;
+    const s = startHelp(clock);
+    expect(helpStep(s, clock)).toBe(0);
+    ms += 9999;
+    expect(helpStep(s, clock)).toBe(0);
+    ms += 1;
+    expect(helpStep(s, clock)).toBe(1);
+    ms += 12000;
+    expect(helpStep(s, clock)).toBe(2);
+    ms += 14000;
+    expect(helpStep(s, clock)).toBe(3);
+  });
+  it('typing resets the waiting but never lowers a step already shown', () => {
+    ms = 0;
+    let s = startHelp(clock);
+    ms = 11000;
+    s = shownHelp(s, helpStep(s, clock));
+    expect(s.shown).toBe(1);
+    ms = 15000;
+    s = touchHelp(s, clock);
+    ms = 16000;
+    expect(helpStep(s, clock)).toBe(1);
+  });
+  it('misses count as steps and asking goes one up only', () => {
+    ms = 0;
+    let s = startHelp(clock);
+    s = missHelp(s, clock);
+    expect(helpStep(s, clock)).toBe(1);
+    const a = askHelp(s, clock);
+    expect(a.step).toBe(2);
+    expect(askHelp(startHelp(clock), clock).step).toBe(1);
+    expect(askHelp(askHelp(askHelp(startHelp(clock), clock).state, clock).state, clock).step).toBe(3);
+    expect(askHelp({ ...a.state, shown: 3 }, clock).step).toBe(3);
+  });
+  it('the start of a line is one or two words, or three characters without spaces', () => {
+    expect(startOfLine(['quisiera', 'un', 'café'], false)).toBe('quisiera un');
+    expect(startOfLine(['お', '水', 'を', 'く'], true)).toBe('お水を');
   });
 });

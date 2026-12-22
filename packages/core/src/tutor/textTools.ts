@@ -117,3 +117,12 @@ export function rawTokens(text: string, pack: TutorPackText): string[] {
 }
 
 export { slipDistance };
+
+/** Index keys of a target-language text: its folded words, or character pairs for scripts without spaces (no lemmas: cheap). */
+export function tlKeys(text: string, pack: TutorPackText): Set<string> {
+  const n = pack.normalise(text);
+  const segs = (pack.segmentWords ? pack.segmentWords(text) : tapSegments(text)).map((s) => pack.normalise(s.text).folded).filter(Boolean);
+  const chars = segs.length > 0 && segs.join('').length / segs.length <= 1.3;
+  if (chars) return bigrams(n.folded.replace(SEP, ''));
+  return new Set(segs.filter((t) => Array.from(t).length >= 2));
+}
