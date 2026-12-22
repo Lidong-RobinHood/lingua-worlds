@@ -31,7 +31,7 @@ export function PracticeList({ kind }: { kind: 'write' | 'talk' }) {
             </h2>
             {items.length === 0 && <p className="muted small">{t('practice.none')}</p>}
             {items.map((it) => (
-              <button key={it.id} type="button" className="card stack" style={{ textAlign: 'left', width: '100%', font: 'inherit', color: 'inherit', cursor: 'pointer' }} onClick={() => nav.go(`/${kind}/${encodeURIComponent(it.id)}?lang=${encodeURIComponent(m.lang)}`)}>
+              <button key={it.id} type="button" className="card stack" style={{ display: 'grid', gap: 'var(--s-2)', textAlign: 'left', width: '100%', font: 'inherit', color: 'inherit', cursor: 'pointer' }} onClick={() => nav.go(`/${kind}/${encodeURIComponent(it.id)}?lang=${encodeURIComponent(m.lang)}`)}>
                 <span className="tl" lang={tl}>
                   {it.title}
                 </span>

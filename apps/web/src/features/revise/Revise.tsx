@@ -1,0 +1,328 @@
+// ADR-0096 Revise (`#/revise/:lang`, UI_SPEC §3.19a): a quick round of five typed recalls over everything met, weakest
+// first, no set-up screen. After an answer the card turns over (CSS 3D, none with reduced motion), says the sentence and
+// "From memory" or "It comes back soon"; five dots fill; a missed item returns once, in another sentence. The round ends
+// with what happened, one real fact, "5 more" and a quiet "Stop here". The answers are the normal reviews of the other
+// drills (SeedRunner.submit) but never mastery-eligible. No streak, no loss, no counts of what is owed (UI_SPEC §11).
+import { useEffect, useRef, useState } from 'react';
+import { fromMemory, helpLangs, reviseFact, taskCueFor } from '@lw/core';
+import type { PackTaskCues, ReviseResult, ReviseRound, SessionStep, SubmitResult } from '@lw/core';
+import { useI18n } from '../../state/i18n';
+import { useProfile } from '../../state/profile';
+import { safeFrom } from '../../state/from';
+import { useNav } from '../../state/router';
+import { usePack, useServices } from '../../state/services';
+import { Icon } from '../../ui/components/Icon';
+import { InfoButton } from '../../ui/components/InfoButton';
+import { RecallCard, Sentence } from '../session/RecallCard';
+import { RescueSheet, LeechSheet } from '../session/RescueSheet';
+import { AnswerLines, TypedLine } from '../session/Verdict';
+import { useTRevise } from './useTRevise';
+import './revise.css';
+
+/** Revise is a screen session at home (its pieces and its sounds follow that context). */
+const CONTEXT = 'home' as const;
+const enc = encodeURIComponent;
+
+type Phase = 'ask' | 'turn' | 'back' | 'end';
+interface Shown {
+  step: SessionStep;
+  result: SubmitResult;
+  fromMemory: boolean;
+  typed: string;
+}
+
+export function Revise({ lang, from }: { lang: string; from?: string }) {
+  const s = useServices();
+  const { t } = useI18n();
+  const tr = useTRevise();
+  const nav = useNav();
+  const { profile, langs } = useProfile();
+  const entry = usePack(lang);
+  const pl = langs.find((l) => l.lang === lang);
+  const [round, setRound] = useState<ReviseRound | null>();
+  const [queue, setQueue] = useState<SessionStep[]>([]);
+  const [i, setI] = useState(0);
+  const [phase, setPhase] = useState<Phase>('ask');
+  const [shown, setShown] = useState<Shown>();
+  const [firsts, setFirsts] = useState<(ReviseResult | undefined)[]>([]);
+  const [all, setAll] = useState<ReviseResult[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [hints, setHints] = useState(0);
+  const [cues, setCues] = useState<PackTaskCues>();
+  const [explicit, setExplicit] = useState(false);
+  const [voice, setVoice] = useState(false);
+  const [sheet, setSheet] = useState<'rescue' | 'leech'>();
+  const [upNext, setUpNext] = useState<ReviseRound | null>();
+  const shownAt = useRef(0);
+  const retried = useRef(new Set<string>());
+  const back = safeFrom(from, '/practice');
+  const tl = entry?.pack.manifest.bcp47 ?? '';
+
+  /** Builds a round (steps with their word pieces); `null` when nothing is met or nothing is worth revising. */
+  const build = async (): Promise<ReviseRound | null> => {
+    if (!profile || !entry) return null;
+    const support = helpLangs(profile);
+    const r = await s.drill.reviseRound({ profileId: profile.id, lang, supportLangs: support, ...(entry.pack.manifest.grammarFormLang ? { grammarFormLang: entry.pack.manifest.grammarFormLang } : {}) });
+    if (r.steps.length) await s.runner.offerPieces({ pack: entry.pack, profileId: profile.id, supportLangs: support, steps: r.steps, kind: 'review', context: CONTEXT });
+    return r;
+  };
+  const begin = (r: ReviseRound) => {
+    setRound(r);
+    setQueue(r.steps);
+    setI(0);
+    setPhase('ask');
+    setShown(undefined);
+    setFirsts(r.steps.map(() => undefined));
+    setAll([]);
+    setHints(0);
+    setSheet(undefined);
+    setUpNext(undefined);
+    retried.current = new Set();
+    shownAt.current = s.clock.now().getTime();
+  };
+  useEffect(() => {
+    if (!profile || !entry) return;
+    let live = true;
+    void build().then(
+      (r) => live && (r && r.steps.length ? begin(r) : setRound(r ? { ...r, steps: [] } : null)),
+      () => live && setRound(null),
+    );
+    return () => {
+      live = false;
+    };
+  }, [s, profile?.id, entry, lang]);
+  useEffect(() => {
+    void entry?.pack.cues?.load().then(setCues, () => undefined);
+    if (profile) void s.runner.explicitConfidence(profile.id, langs.filter((l) => l.role === 'study').map((l) => l.lang)).then(setExplicit);
+  }, [entry, s, profile, langs]);
+  useEffect(() => {
+    let live = true;
+    void (s.tts?.listVoices(tl) ?? Promise.resolve([])).then((v) => live && setVoice(v.length > 0), () => undefined);
+    return () => {
+      live = false;
+    };
+  }, [s, tl]);
+  const handle = useRef<{ stop(): void } | undefined>();
+  const say = (text: string) => {
+    handle.current?.stop();
+    void s.tts?.speak(text, { lang: tl }).then((h) => (handle.current = h), () => undefined);
+  };
+  // the card has turned: the sentence is said once (a voice, when the device has one)
+  const turned = phase === 'back' ? shown?.step.task.contextId : undefined;
+  useEffect(() => {
+    if (turned && voice && shown) say(shown.step.task.text);
+  }, [turned, voice]);
+  // the turn takes ~0.2 s; if its animation never reports (hidden tab, reduced motion), do not wait for it
+  useEffect(() => {
+    if (phase !== 'turn') return;
+    const id = setTimeout(() => setPhase('back'), 450);
+    return () => clearTimeout(id);
+  }, [phase]);
+
+  if (!entry || !profile || !pl || round === undefined) return null;
+  const pack = entry.pack;
+  const leave = () => {
+    s.sfx.cancel();
+    nav.go(back);
+  };
+  const nextLesson = () => nav.go(`/session/new?lang=${enc(lang)}&minutes=5&context=home`);
+  const n = round?.steps.length ?? 0;
+  const done = firsts.filter((f) => f !== undefined).length;
+  // the round's own ⓘ (what it is, that it never counts towards mastery) sits on the screens without a card of their own
+  const top = (info: boolean) => (
+    <div className="lesson-top">
+      <button type="button" className="iconbtn" aria-label={t('common.close')} onClick={leave} data-testid="revise-close">
+        <Icon name="close" />
+      </button>
+      <h1 className="rv-title">{tr('revise.title')}</h1>
+      {n > 0 && (
+        <div className="rv-dots" role="progressbar" aria-label={tr('revise.progress', { n: done, total: n })} aria-valuemin={0} aria-valuemax={n} aria-valuenow={done} data-testid="revise-dots">
+          {firsts.map((f, k) => (
+            <span key={k} className="rv-dot" data-fill={f ? (f.fromMemory ? 'ok' : 'soon') : 'empty'} />
+          ))}
+        </div>
+      )}
+      {info && (
+        <InfoButton about={tr('revise.title')} testId="revise-info">
+          <p>{tr('revise.lead')}</p>
+        </InfoButton>
+      )}
+    </div>
+  );
+
+  if (!round || !round.steps.length)
+    return (
+      <main className="lesson rv" data-testid="revise">
+        {top(true)}
+        <section className="lesson-body stack rv-end" data-testid="revise-nothing">
+          <p className="rv-score">{tr(round && round.met > 0 ? 'revise.nothing' : 'revise.noneMet')}</p>
+          <button type="button" className="btn btn-primary btn-wide" onClick={nextLesson} data-testid="revise-lesson">
+            {tr('revise.nextLesson')}
+          </button>
+          <button type="button" className="linkbtn rv-stop" onClick={leave} data-testid="revise-stop">
+            {tr('revise.stop')}
+          </button>
+        </section>
+      </main>
+    );
+
+  const step = queue[i];
+  const support = helpLangs(profile);
+
+  async function submit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces') {
+    if (!step || !round || busy) return;
+    setBusy(true);
+    try {
+      const f = format ?? 'typed';
+      const r = await s.runner.submit({ step, pack, profileId: profile!.id, sessionId: round.sessionId, profile: pl!.profile, response: answer, confidence, rtMs: s.clock.now().getTime() - shownAt.current, hintsUsed: hints, mode: pl!.accentStrictness, context: CONTEXT, neverEligible: true, ...(f === 'pieces' ? { format: 'pieces' as const } : {}) });
+      const fm = fromMemory({ correct: r.check.correct, hintsUsed: hints, format: f, confidence });
+      const res: ReviseResult = { unitId: step.task.unitId, fromMemory: fm, ...(r.event.retrievabilityAtReview !== undefined ? { rBefore: r.event.retrievabilityAtReview } : {}), stabilityBefore: r.cardBefore.stability, stabilityAfter: r.cardAfter.stability };
+      setAll((a) => [...a, res]);
+      const slot = round.steps.findIndex((x) => x.task.unitId === step.task.unitId);
+      if (!step.reask && slot >= 0) setFirsts((fs) => fs.map((x, k) => (k === slot ? res : x)));
+      // a miss returns once later in the round, in another sentence (the miss itself is already written: normal review)
+      const key = `${step.task.unitId}|${step.task.facet}`;
+      if (!r.check.correct && !step.reask && !retried.current.has(key)) {
+        retried.current.add(key);
+        const retry = await s.drill.reviseRetry({ profileId: profile!.id, lang, supportLangs: support, unitId: step.task.unitId, facet: step.task.facet, contextId: step.task.contextId });
+        if (retry) {
+          await s.runner.offerPieces({ pack, profileId: profile!.id, supportLangs: support, steps: [retry], kind: 'reask', context: CONTEXT });
+          setQueue((q) => [...q.slice(0, Math.min(i + 3, q.length)), retry, ...q.slice(Math.min(i + 3, q.length))]);
+        }
+      }
+      if (r.rescue) setSheet(r.rescue === 'offer' ? 'rescue' : 'leech');
+      setShown({ step, result: r, fromMemory: fm, typed: r.event.response?.text ?? '' });
+      setPhase('turn');
+    } finally {
+      setBusy(false);
+    }
+  }
+  const next = () => {
+    handle.current?.stop();
+    setSheet(undefined);
+    setHints(0);
+    setShown(undefined);
+    shownAt.current = s.clock.now().getTime();
+    if (i + 1 < queue.length) {
+      setI(i + 1);
+      setPhase('ask');
+      return;
+    }
+    setPhase('end');
+    // the next round is built now, so "5 more" starts at once — and an empty one says so instead of drilling strong items
+    void build().then(setUpNext, () => setUpNext(null));
+  };
+
+  if (phase === 'end') {
+    const total = firsts.length;
+    const good = firsts.filter((f) => f?.fromMemory).length;
+    const fact = reviseFact(all);
+    const intro = fact ? round.labels[fact.unitId] : undefined;
+    // a long pattern name reads badly in a sentence: its short meaning (app language) is used instead
+    const useMeaning = !!intro && intro.headline.length > 28 && !!intro.meaning && intro.meaning.length < intro.headline.length;
+    const label = intro ? (useMeaning ? { headline: intro.meaning!, headlineLang: intro.meaningLang } : { headline: intro.headline, headlineLang: intro.headlineLang }) : undefined;
+    const [fa = '', fb = ''] = fact && label ? tr(fact.holdsDays === 1 ? 'revise.factOne' : 'revise.factMany', { word: '\u0001', pct: fact.beforePct, days: fact.holdsDays }).split('\u0001') : [];
+    const more = upNext?.steps.length ?? 0;
+    return (
+      <main className="lesson rv" data-testid="revise">
+        {top(true)}
+        <section className="lesson-body stack rv-end" data-testid="revise-done">
+          <h2 className="rv-score" data-testid="revise-score">
+            {tr('revise.result', { n: good, total })}
+          </h2>
+          {fact && label && (
+            <p className="rv-fact" data-testid="revise-fact">
+              {fa}
+              <strong lang={label.headlineLang ?? tl}>{label.headlineLang ? label.headline : pack.text.typography.display(label.headline)}</strong>
+              {fb}
+            </p>
+          )}
+          {upNext === undefined ? null : more > 0 ? (
+            <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={() => upNext && begin(upNext)} data-testid="revise-more">
+              {tr('revise.more', { n: more })}
+            </button>
+          ) : (
+            <>
+              <p className="muted" data-testid="revise-nothing-left">
+                {tr('revise.nothing')}
+              </p>
+              <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={nextLesson} data-testid="revise-lesson">
+                {tr('revise.nextLesson')}
+              </button>
+            </>
+          )}
+          <button type="button" className="linkbtn rv-stop" onClick={leave} data-testid="revise-stop">
+            {tr('revise.stop')}
+          </button>
+        </section>
+      </main>
+    );
+  }
+
+  const task = step!.task;
+  const cue = taskCueFor({ unitId: task.unitId, cues, langs: support, answer: task.checkWith === 'pack' ? task.expected[0] : undefined });
+  const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
+  const ok = shown?.result.check.correct === true;
+  return (
+    <main className="lesson rv" data-testid="revise">
+      {top(false)}
+      <div className="lesson-body stack rv-stage" data-phase={phase} data-testid="revise-stage">
+        {phase !== 'back' && (
+          <RecallCard
+            key={`${i}:${task.contextId}`}
+            aidsFrom={entry}
+            pack={pack}
+            task={task}
+            explicit={explicit}
+            onSubmit={(a, c, f) => void submit(a, c, f)}
+            onDontKnow={() => void submit('', 'unsure')}
+            disabled={busy || phase === 'turn'}
+            cue={cue}
+            onHint={() => setHints((h) => h + 1)}
+            testId="revise-card"
+            reask={!!step!.reask}
+            {...(step!.reask ? { tag: <span className="badge" data-tone="quiet">{tr('revise.once')}</span> } : {})}
+            {...(step!.pieces ? { pieces: step!.pieces } : {})}
+          />
+        )}
+        {phase !== 'ask' && shown && (
+          <div className="rv-back card stack" data-testid="revise-back" data-ok={shown.fromMemory ? '1' : '0'}>
+            <p className="rv-chip" data-tone={shown.fromMemory ? 'ok' : 'soon'} role="status">
+              <Icon name={shown.fromMemory ? 'check' : 'sparkle'} size={20} />
+              {tr(shown.fromMemory ? 'revise.fromMemory' : 'revise.comesBack')}
+            </p>
+            <div className="rv-sentence">
+              <Sentence pack={pack} task={task} reveal />
+            </div>
+            {!shown.fromMemory && (
+              <>
+                {!ok || shown.typed ? <TypedLine typed={shown.typed} check={shown.result.check} expected={shown.result.expected} /> : null}
+                <AnswerLines expected={task.expected} lang={answerLang} />
+              </>
+            )}
+            {task.cue && (
+              <p className="muted" lang={task.cueLang}>
+                {task.cue}
+              </p>
+            )}
+            {voice && (
+              <button type="button" className="linkbtn" onClick={() => say(task.text)} data-testid="revise-hear">
+                {tr('revise.hear')}
+              </button>
+            )}
+            {sheet === 'rescue' && <RescueSheet pack={pack} unitId={task.unitId} support={support} onSave={(ty, tx, so) => void s.runner.saveHook({ pack, profileId: profile.id, unitId: task.unitId, facet: task.facet, type: ty, text: tx, source: so, supportLangs: support }).then(() => setSheet(undefined))} onDecline={(never) => (void s.runner.declineRescue({ lang, profileId: profile.id, unitId: task.unitId, facet: task.facet, never }), setSheet(undefined))} />}
+            {sheet === 'leech' && <LeechSheet onChoose={(choice) => (void s.runner.leechChoice({ pack, profileId: profile.id, unitId: task.unitId, facet: task.facet, choice, sessionId: round.sessionId }), setSheet(undefined))} />}
+          </div>
+        )}
+      </div>
+      {phase === 'back' && (
+        <div className="rv-dock">
+          <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={next} data-testid="revise-next">
+            {t('session.next')}
+          </button>
+        </div>
+      )}
+    </main>
+  );
+}
+

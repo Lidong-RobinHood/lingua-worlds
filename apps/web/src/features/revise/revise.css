@@ -1,0 +1,31 @@
+/* ADR-0096 Revise: five dots, a card that turns over (CSS 3D only), a calm end screen. Tokens only; day and night follow them. */
+.rv-title { font-size: var(--t-md); font-weight: var(--fw-black); margin: 0; flex: none; }
+.rv-dots { display: flex; gap: var(--s-2); align-items: center; flex: 1 1 auto; justify-content: center; min-width: 0; }
+.rv-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--c-text-muted); background: transparent; flex: none; transition: background var(--d-fast, 150ms) ease, transform var(--d-fast, 150ms) ease; }
+.rv-dot[data-fill='ok'] { background: var(--c-ok); border-color: var(--c-ok); transform: scale(1.15); }
+.rv-dot[data-fill='soon'] { background: var(--c-retry); border-color: var(--c-retry); transform: scale(1.15); }
+.rv-stage { perspective: 1100px; }
+.rv-back { margin-top: var(--s-3); text-align: center; justify-items: center; backface-visibility: hidden; }
+.rv-chip { display: inline-flex; align-items: center; gap: var(--s-2); margin: 0; padding: var(--s-1) var(--s-4); border-radius: 999px; font-weight: var(--fw-black); min-height: 32px; }
+.rv-chip[data-tone='ok'] { background: var(--c-ok-soft); color: var(--c-ok); }
+.rv-chip[data-tone='soon'] { background: var(--c-retry-soft); color: var(--c-retry); }
+.rv-sentence .tl { font-size: var(--t-xl); }
+.rv-dock { position: sticky; bottom: 0; padding: var(--s-3) 0 calc(var(--s-3) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--c-bg) 70%, transparent); }
+.rv-end { text-align: center; align-content: center; justify-items: center; min-height: 50dvh; gap: var(--s-4); }
+.rv-score { font-size: var(--t-2xl, 1.75rem); font-weight: var(--fw-black); margin: 0; }
+.rv-fact { margin: 0; max-width: 32ch; }
+.rv-stop { min-height: 44px; }
+.rv-end .btn-wide { max-width: 360px; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .rv-stage[data-phase='turn'] > .ask-card { animation: rv-out 200ms ease-in both; transform-origin: 50% 50%; backface-visibility: hidden; }
+  :root:not([data-motion='reduced']) .rv-stage > .rv-back { animation: rv-in 260ms ease-out 200ms both; transform-origin: 50% 50%; }
+  :root:not([data-motion='reduced']) .rv-dot[data-fill]:not([data-fill='empty']) { animation: rv-fill 260ms var(--ease-spring, ease-out) both; }
+}
+/* no flip with reduced motion (the system setting or the app's own): the card is swapped at once */
+@media (prefers-reduced-motion: reduce) { .rv-stage[data-phase='turn'] > .ask-card { display: none; } .rv-dot { transition: none; } }
+:root[data-motion='reduced'] .rv-stage[data-phase='turn'] > .ask-card { display: none; }
+@keyframes rv-out { from { transform: rotateY(0); } to { transform: rotateY(90deg); opacity: 0.4; } }
+@keyframes rv-in { from { transform: rotateY(-90deg); opacity: 0.4; } to { transform: rotateY(0); opacity: 1; } }
+@keyframes rv-fill { 0% { transform: scale(0.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1.15); } }
+.rv-stage[data-phase='turn'] { display: grid; align-content: start; }
+.rv-stage[data-phase='turn'] > * { grid-area: 1 / 1; min-width: 0; }

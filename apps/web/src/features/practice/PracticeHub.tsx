@@ -1,7 +1,7 @@
 // ADR-0048 Practice hub (UI_SPEC §2 `#/practice`): plain shelves — Look again (ADR-0064) · Listen · Read · Speak & write · Play — over the
 // existing screens. Entries a study pack has no content for are hidden (no empty rooms). Generic: everything comes
 // from the packs (story, AI profile, exam) and the existing routes.
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Screen } from '../../ui/components/Screen';
 import { Icon, type IconName } from '../../ui/components/Icon';
 import { InfoButton } from '../../ui/components/InfoButton';
@@ -9,6 +9,8 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { useTRevise } from '../revise/useTRevise';
+import './practice.css';
 
 /** Owner decision 11 Dec 2026 (declutter): icon + one or two words on the tile; the full name (with the language) stays
  * in the button's accessible name, after the visible word. */
@@ -28,7 +30,17 @@ export function PracticeHub() {
   const { t } = useI18n();
   const nav = useNav();
   // ADR-0048 addendum 2: the shelves of THE current language only (switch in the top bar)
-  const { currentLang } = useProfile();
+  const { currentLang, profile } = useProfile();
+  const tr = useTRevise();
+  // ADR-0096: the Revise entry shows once something is met (an active card); a new learner sees none
+  const [met, setMet] = useState(0);
+  useEffect(() => {
+    let live = true;
+    if (profile && currentLang) void s.drill.metCount({ profileId: profile.id, lang: currentLang }).then((n) => live && setMet(n), () => live && setMet(0));
+    return () => {
+      live = false;
+    };
+  }, [s, profile?.id, currentLang]);
   const study = s.packs.filter((p) => p.pack.manifest.lang === currentLang).map((p) => p.pack);
   const enc = encodeURIComponent;
   const name = (p: (typeof study)[number]) => p.manifest.displayName.native ?? p.manifest.lang;
@@ -74,6 +86,12 @@ export function PracticeHub() {
         </InfoButton>
       }
     >
+      {met > 0 && currentLang && (
+        <button type="button" className="btn btn-primary btn-wide rv-slab" onClick={() => nav.go(`/revise/${enc(currentLang)}?from=${enc('/practice')}`)} data-testid="practice-revise">
+          <strong>{tr('revise.tile')}</strong>
+          <small>{tr('revise.slabSub')}</small>
+        </button>
+      )}
       {shelves
         .filter((sh) => sh.tiles.length > 0)
         .map((sh) => (

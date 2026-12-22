@@ -170,6 +170,14 @@ export class DrillService {
     return { ...this.round(steps, byId), met, useful, labels };
   }
 
+  /** ADR-0096: how many units the learner has met (an active entry card); the Practice entry is hidden at 0. */
+  async metCount(a: { profileId: string; lang: string }): Promise<number> {
+    const repo = await this.repos.lang(a.lang);
+    const [rows, cards] = await Promise.all([repo.listUnits(), repo.listCards(a.profileId)]);
+    const active = new Set(cards.filter((c) => c.status === 'active').map((c) => `${c.unitId}|${c.facet}`));
+    return rows.filter((r) => active.has(`${r.id}|${entryFacet(seedUnitOf(r))}`)).length;
+  }
+
   /** ADR-0096: the one later retry of a missed item, in another sentence than the one just answered (none when it has no other). */
   async reviseRetry(a: { profileId: string; lang: string; supportLangs: string[]; unitId: string; facet: SessionStep['task']['facet']; contextId: string }): Promise<SessionStep | undefined> {
     const repo = await this.repos.lang(a.lang);

@@ -284,7 +284,7 @@ function GroupLesson(p: {
           </p>
           <label className="stack">
             <span className="small">{t('script.typeSound')}</span>
-            <input className="input" data-testid="script-input" value={typed} onChange={(e) => setTyped(e.target.value)} disabled={!!answer} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+            <input type="text" className="input" data-testid="script-input" value={typed} onChange={(e) => setTyped(e.target.value)} disabled={!!answer} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
           </label>
           {!answer && (
             <button type="submit" className="btn btn-primary" disabled={!typed.trim()}>
