@@ -85,3 +85,28 @@ lists; the lists and the language code are no longer precached, the budget is no
   most of its few pieces. Harmless for FR (1.7 MB), worth revisiting by cluster for a big pack.
 - Reader texts and the mock exam draw from the sentences on the device, so they are narrower than before on a pruned phone.
 - Rows that carry `unitIds` of several units are in each unit's piece (deduplicated on the device).
+
+## Addendum (22 Dec 2026, after the first review): nothing gets narrower
+The owner's rule: living on the web must not make a feature smaller. Changes:
+1. **Choose first, fetch second.** Revise (`reviseRound`, `reviseRetry`, the "k more" round), level rounds, "Your mistakes" and
+   "Practise these" choose their units from the FULL unit index (always on the device), then `DrillService.collect` asks for
+   the pieces of those units in one batch (also the second sentence of a re-ask: same unit, same piece). Online the result is
+   the same as with every sentence on the device. Offline the units whose sentences are on the device come first and a unit
+   that cannot be built is skipped for the next candidate; only when nothing fits does the screen show the calm line
+   (`NeedsInternet`, with Try again). The next Revise round is prepared with the next lesson (`SeedRunner.addKeepSource`:
+   the units of the next round are kept and fetched by `prepareNext`), so the Practice entry opens with a card at once.
+2. **Exam questions** come from the sentences of ALL met units (fetched in one batch): the same questions, in the same order, as
+   before; the wrong options come from the sentences the device holds (so they can differ from a full install). Offline: from the device.
+3. **Reader.** A new hosted file type `r<k>.json` holds the practice sentences in id order (100 a page, listed in the index with
+   each page's first id); the list shows the first N and a count from there, so it is the same list in the same order as with
+   every sentence on the device; a remembered sentence's page is fetched too; an opened text is fetched by its id.
+4. **Commute** fetches the pieces of its pool in one batch; offline it uses the units on the device, and only when none fits shows
+   the calm line instead of "no audio".
+5. **The whole sentence file is no longer bundled** (a 19.8 MB chunk for ES nobody loaded): a build-only stub replaces
+   `seed/contexts.json` in the app; the build still reads the real file to write the pieces. Dev and tests are unchanged.
+6. **Proof** (`apps/web/src/app/lightEquality.test.ts`, real ES/FR/JA packs, a learner with 300 met units): a full install and
+   a slim install (nothing on the device) with the same seed give the same Revise units, facets, sentences and re-ask, the
+   same exam questions, the same reader list and count; offline the slim install still plays a round from what it holds and
+   gives `ContentUnavailable` with nothing on the device.
+7. The Workbox exclusions of the partner, chat, dialogue, models and language-model worker chunks and their small caches are kept
+   (one shared ignore list; a spread copy would silently drop the chunks added to it during the build).
