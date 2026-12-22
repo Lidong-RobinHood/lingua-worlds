@@ -47,7 +47,7 @@ async function answer(page: Page, lang: string, plan: Plan, composing = false): 
 async function round(page: Page, lang: string, plans: Plan[], shots = false): Promise<{ chips: string[] }> {
   const chips: string[] = [];
   let k = 0;
-  let didShots = { card: false, right: false, missed: false };
+  const didShots = { card: false, right: false, missed: false };
   while (!(await page.getByTestId('revise-done').isVisible())) {
     const stage = page.locator('[data-testid="revise-card"], [data-testid="revise-done"]').first();
     await stage.waitFor();
@@ -158,6 +158,8 @@ test('es: at 320 × 640 with the keyboard-sized viewport the card, the answer fi
       expect(b.width).toBeGreaterThanOrEqual(44);
     }
     await axe(page);
+    await page.getByTestId('revise-close').click();
+    await page.getByTestId('practice-revise').waitFor();
   }
 });
 
