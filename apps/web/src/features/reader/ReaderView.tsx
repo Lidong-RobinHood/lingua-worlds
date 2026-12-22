@@ -10,6 +10,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { ReaderText } from '@lw/core';
 import { Pills, Screen } from '../../ui/components/Screen';
+import { useTReader } from './useTReader';
 import { useI18n } from '../../state/i18n';
 import { useNav } from '../../state/router';
 import { useServices, type PackEntry } from '../../state/services';
@@ -44,7 +45,8 @@ export interface ReaderViewProps {
 /** One reader text on its own screen (UI_SPEC §3.5); shared by the reader route and the Library corner (ADR-0058). */
 export function ReaderView({ entry, text, title, back, practice = true, paragraphs = false, before, after }: ReaderViewProps) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { lang: uiLang } = useI18n();
+  const t = useTReader();
   const one = useMemo(() => [text], [text]);
   const cov = useCoverage(entry, one);
   const lookup = useWordLookup(entry, true);
@@ -311,7 +313,7 @@ export function ReaderView({ entry, text, title, back, practice = true, paragrap
 }
 
 function PracticeLinks({ text, lang }: { text: ReaderText; lang: string }) {
-  const { t } = useI18n();
+  const t = useTReader();
   const nav = useNav();
   return (
     <nav aria-label={t('reader.practice')} className="row">

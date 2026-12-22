@@ -1,4 +1,3 @@
-import { readerZh } from './reader.zh';
 import { worldsZh } from './worlds.zh';
 import { shellZh } from './shell.zh';
 import type { MessageKey } from './en';
@@ -12,6 +11,16 @@ export const zh: Record<MessageKey, string> = {
   'app.name': 'Lingua Worlds',
   'home.writeTalk': '写作与对话',
   'practice.none': '这种语言还没有任务。',
+  'home.readListen': '阅读与听力',
+  'home.capture': '生词收集箱',
+  'listen.title': '听力',
+  'listen.play': '播放',
+  'listen.speed': '语速',
+  'listen.after': '第一次听完后会显示原文。',
+  'listen.cannotPlay': '这里无法播放音频。你可以改为阅读原文。',
+  'listen.noClip': '这篇文章还没有音频。',
+  'listen.showText': '显示原文',
+  'listen.showTranslation': '显示译文',
   'common.continue': '继续',
   'common.onlyIn': '仅有{lang}：',
   'common.back': '返回',
@@ -446,7 +455,6 @@ export const zh: Record<MessageKey, string> = {
   "errorCat.ACC": "重音符号和标记",
   "errorCat.INT": "与其他语言混淆",
   // M3 reader, capture inbox, listening, dictation, shadowing
-  ...readerZh,
   "plateau.title": "该迎接新挑战了吗？",
   "plateau.body": "你一直在稳定地练习{lang}。这周想试试不一样的吗？",
   "plateau.notNow": "暂时不用",

@@ -1,7 +1,8 @@
 // PRIVACY P7 (request log), §4 (KeyVault), PackStore, sha256, clock.
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { BundledPackStore, DexieRepos, FetchHttp, PassphraseRequiredError, WebClipPlayer, WebCryptoKeyVault, mapClipSource, staticClipSource, sha256Hex, systemClock } from '../src';
+import { PassphraseRequiredError, WebCryptoKeyVault } from '../src/cloud';
+import { BundledPackStore, DexieRepos, FetchHttp, WebClipPlayer, mapClipSource, staticClipSource, sha256Hex, systemClock } from '../src';
 import { freshIdb } from './helpers';
 
 describe('FetchHttp', () => {

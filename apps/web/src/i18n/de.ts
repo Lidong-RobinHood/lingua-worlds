@@ -1,4 +1,3 @@
-import { readerDe } from './reader.de';
 import { worldsDe } from './worlds.de';
 import { shellDe } from './shell.de';
 import type { MessageKey } from './en';
@@ -12,6 +11,16 @@ export const de: Record<MessageKey, string> = {
   'app.name': 'Lingua Worlds',
   'home.writeTalk': 'Schreiben & sprechen',
   'practice.none': 'Für diese Sprache gibt es noch keine Aufgaben.',
+  'home.readListen': 'Lesen & hören',
+  'home.capture': 'Wörter-Eingang',
+  'listen.title': 'Hören',
+  'listen.play': 'Abspielen',
+  'listen.speed': 'Tempo',
+  'listen.after': 'Der Text erscheint nach dem ersten Anhören.',
+  'listen.cannotPlay': 'Der Ton kann hier nicht abgespielt werden. Du kannst den Text stattdessen lesen.',
+  'listen.noClip': 'Zu diesem Text gibt es noch keinen Ton.',
+  'listen.showText': 'Text zeigen',
+  'listen.showTranslation': 'Übersetzung zeigen',
   'common.continue': 'Weiter',
   'common.onlyIn': 'Nur auf {lang}:',
   'common.back': 'Zurück',
@@ -446,7 +455,6 @@ export const de: Record<MessageKey, string> = {
   "errorCat.ACC": "Akzente und Zeichen",
   "errorCat.INT": "Verwechslungen mit einer anderen Sprache",
   // M3 reader, capture inbox, listening, dictation, shadowing
-  ...readerDe,
   "plateau.title": "Zeit für eine neue Herausforderung?",
   "plateau.body": "Du übst {lang} regelmäßig. Lust, diese Woche etwas anderes auszuprobieren?",
   "plateau.notNow": "Jetzt nicht",

@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GROQ, LOCAL_MODEL_HOSTS, MISTRAL, OPENROUTER, PROVIDERS, RateLimiter, providerEndpoints } from '@lw/core';
 import type { Clock, LLM, LocalSpeechModelStatus, ProviderConfig, STT } from '@lw/core';
-import { DexieRepos, WebCryptoKeyVault } from '@lw/providers';
+import { DexieRepos } from '@lw/providers';
+import { WebCryptoKeyVault } from '@lw/providers/cloud';
 import { freshIdb } from '../../../../packages/providers/test/helpers';
 import { createAiFacade } from './aiFacade';
 

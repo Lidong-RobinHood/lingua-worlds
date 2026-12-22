@@ -6,7 +6,7 @@ import { dictationDiff } from '@lw/core';
 import type { DictationResult } from '@lw/core';
 import { AccentBar } from '../../ui/components/AccentBar';
 import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
-import { useI18n } from '../../state/i18n';
+import { useTReader } from '../reader/useTReader';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -15,7 +15,7 @@ import { usePlayer, SPEEDS, type Speed } from './usePlayer';
 
 export function Dictation({ textId, query }: { textId: string; query: Record<string, string> }) {
   const s = useServices();
-  const { t } = useI18n();
+  const t = useTReader();
   const nav = useNav();
   const { profile } = useProfile();
   const lang = useReaderLang(query.lang);

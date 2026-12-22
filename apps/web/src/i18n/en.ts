@@ -1,5 +1,4 @@
 // UI strings (UI_SPEC §11 copy rules). Keys are shared by every catalog; en is the reference.
-import { readerEn } from './reader';
 import { worldsEn } from './worlds';
 import { shellEn } from './shell';
 export const en = {
@@ -11,6 +10,16 @@ export const en = {
   'app.name': 'Lingua Worlds',
   'home.writeTalk': 'Write & talk',
   'practice.none': 'No tasks for this language yet.',
+  'home.readListen': 'Read & listen',
+  'home.capture': 'Word inbox',
+  'listen.title': 'Listening',
+  'listen.play': 'Play',
+  'listen.speed': 'Speed',
+  'listen.after': 'The text appears after the first listen.',
+  'listen.cannotPlay': 'The audio cannot play here. You can read the text instead.',
+  'listen.noClip': 'This text has no audio yet.',
+  'listen.showText': 'Show the text',
+  'listen.showTranslation': 'Show translation',
   'common.continue': 'Continue',
   'common.onlyIn': 'Only in {lang}:',
   'common.back': 'Back',
@@ -445,7 +454,6 @@ export const en = {
   "errorCat.ACC": "Accents and marks",
   "errorCat.INT": "Mix-ups with another language",
   // M3 reader, capture inbox, listening, dictation, shadowing
-  ...readerEn,
   "plateau.title": "Time for a new challenge?",
   "plateau.body": "You practise {lang} steadily. Want to try something different this week?",
   "plateau.notNow": "Not now",

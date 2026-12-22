@@ -3,6 +3,7 @@
 import { helpLangs } from '@lw/core';
 import { useEffect, useState } from 'react';
 import type { Coverage, ReaderText } from '@lw/core';
+import { useTReader } from './useTReader';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices, type PackEntry } from '../../state/services';
@@ -65,7 +66,7 @@ export function useGlossLang(gloss: Record<string, string> | undefined): string 
 }
 
 export function CoverageBadge({ c }: { c: Coverage | undefined }) {
-  const { t } = useI18n();
+  const t = useTReader();
   if (!c) return null;
   return (
     <span className="badge" data-testid="coverage" data-band={c.band} title={t('reader.coverageHelp')}>

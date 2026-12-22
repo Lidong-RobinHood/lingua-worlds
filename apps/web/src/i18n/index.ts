@@ -3,6 +3,7 @@
 import { pickAppLanguage } from '@lw/core';
 import { en, type MessageKey } from './en';
 import type { AiKey } from './ai';
+import type { ReaderKey } from './reader';
 import type { JourneyKey } from './journey';
 import type { LibraryKey } from './library';
 import type { ModelsKey } from './models';
@@ -57,6 +58,13 @@ export async function loadTutorCatalog(lang: string): Promise<Record<TutorKey, s
   return (await import('./tutor')).tutorEn;
 }
 
+/** ADR-0097: the Reader, word sheet, dictation and word-inbox strings, loaded with those screens. */
+export async function loadReaderCatalog(lang: string): Promise<Record<ReaderKey, string>> {
+  if (lang === 'de') return (await import('./reader.de')).readerDe;
+  if (lang === 'zh') return (await import('./reader.zh')).readerZh;
+  return (await import('./reader')).readerEn;
+}
+
 /** ADR-0097: the AI screens' strings (Settings → AI, consent, writing coach, conversation), loaded with them. */
 export async function loadAiCatalog(lang: string): Promise<Record<AiKey, string>> {
   if (lang === 'de') return (await import('./ai.de')).aiDe;
@@ -91,6 +99,6 @@ export async function loadReviseCatalog(lang: string): Promise<Record<ReviseKey,
  * A part that cannot load (offline chunk) is skipped: its screen keeps English until it loads.
  */
 export async function loadAllCatalogParts(lang: string): Promise<Catalog> {
-  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined), loadReviseCatalog(lang).catch(() => undefined), loadModelsCatalog(lang).catch(() => undefined), loadAiCatalog(lang).catch(() => undefined)]);
+  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined), loadReviseCatalog(lang).catch(() => undefined), loadModelsCatalog(lang).catch(() => undefined), loadAiCatalog(lang).catch(() => undefined), loadReaderCatalog(lang).catch(() => undefined)]);
   return main;
 }
