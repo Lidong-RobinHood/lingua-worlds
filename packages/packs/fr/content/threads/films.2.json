@@ -27,19 +27,19 @@
     ],
     "react": [
      [
-      "Ah, un personnage !",
-      "Ah, a character!",
-      "Ah, eine Figur!",
-      "啊，一个角色！"
+      "Oh, je veux tout savoir, présente-nous !",
+      "Oh, I want to know everything, introduce us!",
+      "Oh, ich will alles wissen, stell uns vor!",
+      "哦，我都想知道，给我们介绍介绍！"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Ah ouais, pas de favori.",
-      "Oh yeah, no favourite.",
-      "Ach ja, kein Liebling.",
-      "哦，没有最爱。"
+      "Pas de souci, moi, j’en ai trop !",
+      "No worries, I have too many!",
+      "Kein Problem, ich habe zu viele!",
+      "没关系，我可太多了！"
      ]
     ],
     "keys": [
@@ -78,130 +78,103 @@
      "id": "s1",
      "say": [
       [
-       "Qu’est-ce que tu aimes chez lui ou elle ?",
-       "What do you like about him or her?",
-       "Was magst du an ihm oder ihr?",
-       "你喜欢他或她什么？"
+       "Tu lui ressembles un peu ?",
+       "Are you a bit like them?",
+       "Bist du der Figur ein bisschen ähnlich?",
+       "你跟这个角色有点像吗？"
       ]
      ],
      "again": [
       [
-       "Pourquoi ce personnage te plaît ?",
-       "Why do you like that character?",
-       "Warum gefällt dir diese Figur?",
-       "为什么你喜欢这个角色？"
+       "Est-ce que ce personnage a quelque chose de toi ?",
+       "Does this character have something of you?",
+       "Hat die Figur etwas von dir?",
+       "这个角色身上有你的影子吗？"
       ]
      ],
      "expects": [
       {
-       "id": "funny",
+       "id": "yes",
        "examples": [
-        "il est drôle",
-        "elle est drôle",
-        "il me fait rire",
-        "elle me fait rire",
-        "l'humour",
-        "il est amusant",
-        "elle est amusante",
-        "il fait des blagues",
-        "elle fait des blagues",
-        "il est très drôle",
-        "elle est très drôle",
-        "il est marrant"
+        "oui",
+        "oui, un peu",
+        "un peu",
+        "oui, beaucoup",
+        "oui, je crois",
+        "nous sommes pareils",
+        "oui, je suis drôle aussi",
+        "oui, on a le même caractère",
+        "je suis comme lui",
+        "je suis comme elle",
+        "oui, mes amis disent ça"
        ],
        "react": [
         [
-         "Ça fait du bien, un personnage drôle.",
-         "A funny character does you good.",
-         "Eine lustige Figur tut gut.",
-         "有趣的角色，让人开心。"
+         "Ah, alors je commence à mieux te connaître !",
+         "Ah, then I am getting to know you better!",
+         "Ah, dann lerne ich dich langsam besser kennen!",
+         "啊，那我更了解你一点了！"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "yes"
       },
       {
-       "id": "brave",
+       "id": "no",
        "examples": [
-        "il est courageux",
-        "elle est courageuse",
-        "il est fort",
-        "elle est forte",
-        "il est intelligent",
-        "elle est intelligente",
-        "il est malin",
-        "elle est maligne",
-        "il est gentil",
-        "elle est gentille",
-        "il est libre",
-        "elle est libre"
+        "non",
+        "pas du tout",
+        "non, pas du tout",
+        "non, mais j'aimerais",
+        "pas vraiment",
+        "non, je suis timide",
+        "non, au contraire",
+        "je ne crois pas",
+        "malheureusement non",
+        "non, je suis trop calme",
+        "je suis différent"
        ],
        "react": [
         [
-         "Une belle qualité, ça.",
-         "A fine quality, that.",
-         "Eine schöne Eigenschaft.",
-         "这是个好品质。"
+         "C’est souvent pour ça qu’on les aime, d’ailleurs.",
+         "That is often why we love them, actually.",
+         "Gerade deshalb mag man sie ja oft.",
+         "其实往往正因为这样，我们才喜欢他们。"
         ]
        ],
-       "next": "s2"
-      },
-      {
-       "id": "other",
-       "examples": [
-        "je ne sais pas",
-        "je l'aime bien",
-        "il me ressemble",
-        "elle me ressemble",
-        "son histoire",
-        "sa voix",
-        "son style",
-        "il est mystérieux",
-        "elle est mystérieuse",
-        "il est original",
-        "elle est originale",
-        "tout"
-       ],
-       "react": [
-        [
-         "Ça fait un beau personnage.",
-         "That makes a fine character.",
-         "Das macht eine schöne Figur.",
-         "这就成了个好角色。"
-        ]
-       ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "no"
       }
      ],
      "takes": [
-      "reason",
-      "feeling"
+      "yesno"
      ],
      "back": [
       [
-       "Moi, j’aime une vieille libraire de roman : elle sait quel livre il te faut.",
-       "I like an old bookseller in a novel: she knows which book you need.",
-       "Ich mag eine alte Buchhändlerin aus einem Roman: Sie weiß, welches Buch man braucht.",
-       "我喜欢某部小说里的老书店老板，她知道你该读哪本书。"
+       "Le mien est une vieille libraire qui parle à ses livres. Moi aussi, je le fais !",
+       "Mine is an old bookseller who talks to her books. I do it too!",
+       "Meine Figur ist eine alte Buchhändlerin, die mit ihren Büchern spricht. Das mache ich auch!",
+       "我的是一位会跟书说话的老书商。我也会这样！"
       ]
      ],
      "taken": [
       [
-       "Un personnage qu’on aime, on lui parle un peu dans sa tête.",
-       "A character you love, you talk to a bit in your head.",
-       "Mit einer Figur, die man liebt, spricht man im Kopf.",
-       "喜欢的角色，你会在心里跟他说话。"
+       "Je suis sûre que tes amis ont un avis sur la question !",
+       "I am sure your friends have an opinion on that!",
+       "Deine Freunde haben dazu bestimmt eine Meinung!",
+       "你的朋友们对这个肯定有话说！"
       ],
       [
-       "Moi, je relis ses pages quand j’ai envie de la voir.",
-       "I reread her pages when I want to see her.",
-       "Ich lese ihre Seiten noch einmal, wenn ich sie sehen will.",
-       "我想见她时，就重读她的那几页。"
+       "Ce serait drôle de le rencontrer pour de vrai.",
+       "It would be funny to meet them for real.",
+       "Es wäre lustig, die Figur mal wirklich zu treffen.",
+       "要是能真的见到，那就有意思了。"
       ],
       [
-       "Ça me donne envie de le rencontrer.",
-       "That makes me want to meet him.",
-       "Da will ich ihn kennenlernen.",
-       "听着我也想认识他。"
+       "On prend toujours un petit quelque chose à nos héros.",
+       "We always borrow a little something from our heroes.",
+       "Ein bisschen was schaut man sich von seinen Helden immer ab.",
+       "我们总会从喜欢的主角身上学点什么。"
       ]
      ]
     },
@@ -209,18 +182,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu connais son histoire par cœur ?",
-       "Do you know its story by heart?",
-       "Kennst du die Geschichte auswendig?",
-       "你对他的故事很熟吗？"
+       "Et tu connais toute son histoire ?",
+       "And do you know the whole story?",
+       "Und kennst du die ganze Geschichte?",
+       "整个故事你都熟吗？"
       ]
      ],
      "again": [
       [
-       "Tu as vu ou lu son histoire plusieurs fois ?",
-       "Have you seen or read its story several times?",
-       "Hast du die Geschichte mehrmals gesehen oder gelesen?",
-       "他的故事你看过好几遍吗？"
+       "Tu as lu ou regardé son histoire plusieurs fois ?",
+       "Have you read or watched the story several times?",
+       "Hast du die Geschichte mehrmals gelesen oder gesehen?",
+       "这个故事你看过好几遍吗？"
       ]
      ],
      "expects": [
@@ -242,10 +215,10 @@
        ],
        "react": [
         [
-         "Plusieurs fois, ça se comprend.",
-         "Several times, that is understandable.",
-         "Mehrmals, das versteht man.",
-         "看好几遍，能理解。"
+         "Oh, tu pourrais jouer le rôle, à force !",
+         "Oh, you could play the part by now!",
+         "Oh, du könntest die Rolle inzwischen selbst spielen!",
+         "哦，你都能去演这个角色了！"
         ]
        ],
        "next": "@end",
@@ -269,10 +242,10 @@
        ],
        "react": [
         [
-         "Pas grave.",
-         "No matter.",
-         "Nicht schlimm.",
-         "没关系。"
+         "Alors, il te reste de belles surprises !",
+         "Then you still have some lovely surprises ahead!",
+         "Dann warten noch schöne Überraschungen auf dich!",
+         "那还有好多惊喜等着你！"
         ]
        ],
        "next": "@end",
@@ -285,30 +258,30 @@
      ],
      "back": [
       [
-       "Moi, j’ai lu ce roman trois fois, avec le même signet.",
-       "I read that novel three times, with the same bookmark.",
-       "Ich habe den Roman dreimal gelesen, mit demselben Lesezeichen.",
-       "那本小说我读了三遍，用的还是同一个书签。"
+       "Moi, j’ai lu ce roman trois fois, et je connais presque les dialogues !",
+       "I have read that novel three times, and I almost know the dialogues!",
+       "Ich habe den Roman dreimal gelesen und kann die Dialoge fast auswendig!",
+       "那本小说我读了三遍，对话都快背下来了！"
       ]
      ],
      "taken": [
       [
-       "Le même signet, c’est devenu un petit porte-bonheur.",
-       "The same bookmark became a little lucky charm.",
-       "Dasselbe Lesezeichen wurde zum kleinen Glücksbringer.",
-       "同一个书签，成了我的小幸运符。"
+       "Quand l’histoire se termine, on a l’impression de quitter quelqu’un.",
+       "When the story ends, it feels like leaving somebody.",
+       "Wenn die Geschichte vorbei ist, fühlt es sich an wie ein Abschied.",
+       "故事结束时，感觉像在跟一个人告别。"
       ],
       [
-       "Moi, je revois d’abord la couverture, puis le nom.",
-       "I first see the cover again, then the name.",
-       "Ich sehe zuerst den Umschlag wieder, dann den Namen.",
-       "我先想到封面，然后才是名字。"
+       "Je vais le dire à mon neveu Hugo, il adore les héros.",
+       "I will tell my nephew Hugo, he loves heroes.",
+       "Das erzähle ich meinem Neffen Hugo, der liebt Helden.",
+       "我要告诉外甥雨果，他最喜欢英雄了。"
       ],
       [
-       "Moi, à la relecture, je trouve un détail nouveau.",
-       "On rereading I find a new detail.",
-       "Beim Wiederlesen finde ich ein neues Detail.",
-       "重读时，我会发现新细节。"
+       "À la deuxième fois, on remarque plein de petites choses.",
+       "The second time you notice lots of little things.",
+       "Beim zweiten Mal fallen einem viele Kleinigkeiten auf.",
+       "看第二遍时会发现好多小细节。"
       ]
      ]
     }
@@ -338,19 +311,19 @@
     ],
     "react": [
      [
-      "Ah, le cinéma !",
-      "Ah, the cinema!",
-      "Ah, das Kino!",
-      "啊，电影院！"
+      "Oh, la chance ! Garde-moi un peu de pop-corn.",
+      "Oh, lucky you! Save me some popcorn.",
+      "Oh, du hast es gut! Heb mir etwas Popcorn auf.",
+      "哦，真好！给我留点爆米花。"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Ah ouais, pas de cinéma.",
-      "Oh yeah, no cinema.",
-      "Ach ja, kein Kino.",
-      "哦，不去电影院。"
+      "On est bien sur le canapé aussi.",
+      "The sofa is nice too.",
+      "Auf dem Sofa ist es auch schön.",
+      "窝在沙发上也不错。"
      ]
     ],
     "keys": [
@@ -392,16 +365,16 @@
       [
        "Tu vas voir quel genre de film ?",
        "What kind of film are you going to see?",
-       "Welche Art Film siehst du dir an?",
-       "你打算看什么类型的电影？"
+       "Was für einen Film schaust du dir an?",
+       "你要看什么类型的电影？"
       ]
      ],
      "again": [
       [
-       "C’est plutôt un film drôle ou sérieux ?",
-       "Is it a funny or a serious film?",
-       "Ist es eher ein lustiger oder ein ernster Film?",
-       "是喜剧片，还是比较严肃的？"
+       "C’est plutôt pour rire, ou pour avoir des frissons ?",
+       "Is it more for a laugh or for thrills?",
+       "Eher was zum Lachen oder zum Gruseln?",
+       "是搞笑的，还是惊险的？"
       ]
      ],
      "expects": [
@@ -423,10 +396,10 @@
        ],
        "react": [
         [
-         "Une comédie, ça détend.",
-         "A comedy relaxes.",
-         "Eine Komödie entspannt.",
-         "喜剧，很放松。"
+         "Oh oui, rire avec toute la salle, il n’y a rien de mieux !",
+         "Oh yes, laughing with the whole room, nothing beats it!",
+         "Oh ja, mit dem ganzen Saal lachen, nichts ist besser!",
+         "对，跟全场一起笑，没什么比这更棒！"
         ]
        ],
        "next": "s2"
@@ -449,10 +422,10 @@
        ],
        "react": [
         [
-         "Un autre genre, alors.",
-         "Another genre, then.",
-         "Dann eine andere Sorte.",
-         "那是另一种类型。"
+         "Sur grand écran, ça va être impressionnant !",
+         "On the big screen it will be impressive!",
+         "Auf der großen Leinwand wird das beeindruckend!",
+         "在大银幕上看一定很震撼！"
         ]
        ],
        "next": "s2"
@@ -475,10 +448,10 @@
        ],
        "react": [
         [
-         "Tu verras bien.",
-         "You will see.",
-         "Du wirst sehen.",
-         "到时候就知道了。"
+         "Ah, j’aime bien choisir devant les affiches, au dernier moment.",
+         "Ah, I like choosing in front of the posters at the last moment.",
+         "Ah, ich suche auch gern erst vor den Plakaten aus, im letzten Moment.",
+         "啊，我也喜欢到海报前最后一刻再选。"
         ]
        ],
        "next": "s2"
@@ -489,30 +462,30 @@
      ],
      "back": [
       [
-       "Moi, j’aime les petites salles, avec un vieux film en noir et blanc.",
-       "I like small cinemas, with an old black-and-white film.",
-       "Ich mag kleine Kinos mit einem alten Schwarz-Weiß-Film.",
-       "我喜欢小影院，放老的黑白片。"
+       "Moi, j’aime les vieux films en noir et blanc, dans ma petite salle de quartier.",
+       "I like old black and white films at my little local cinema.",
+       "Ich mag alte Schwarz-Weiß-Filme in meinem kleinen Kino um die Ecke.",
+       "我喜欢在街区的小影院看黑白老片。"
       ]
      ],
      "taken": [
       [
-       "Moi, je lis les affiches comme des petites histoires.",
-       "I read posters like little stories.",
-       "Ich lese Plakate wie kleine Geschichten.",
-       "我把海报当小故事读。"
+       "J’attends ton avis, avant d’y aller à mon tour !",
+       "I will wait for your opinion before I go too!",
+       "Ich warte auf deine Meinung, bevor ich selbst gehe!",
+       "我等你看完说说，再决定去不去！"
       ],
       [
-       "Le noir de la salle, j’aime ce moment avant le début.",
-       "The dark of the hall, I love the moment before the start.",
-       "Das Dunkel im Saal, ich mag den Moment vor dem Beginn.",
-       "影厅暗下来，开场前的那一刻我很喜欢。"
+       "J’ai vu l’affiche, je crois, ça avait l’air bien.",
+       "I think I saw the poster, it looked good.",
+       "Ich glaube, ich habe das Plakat gesehen, sah gut aus.",
+       "我好像看过海报，看着不错。"
       ],
       [
-       "Ça me rappelle une petite salle de la Croix-Rousse.",
-       "That reminds me of a small hall in the Croix-Rousse.",
-       "Das erinnert mich an einen kleinen Saal in der Croix-Rousse.",
-       "让我想起十字绣坡的一间小影院。"
+       "Peu importe le film, j’aime le moment où la salle devient noire.",
+       "Whatever the film, I love the moment when the room goes dark.",
+       "Egal welcher Film, ich liebe den Moment, wenn es im Saal dunkel wird.",
+       "不管什么片子，我就喜欢灯暗下来的那一刻。"
       ]
      ]
     },
@@ -520,106 +493,120 @@
      "id": "s2",
      "say": [
       [
-       "Quelqu’un y va avec toi ?",
-       "Is someone going with you?",
-       "Geht jemand mit dir hin?",
-       "有人和你一起去吗？"
+       "Et tu t’assois où, dans la salle ?",
+       "And where do you sit?",
+       "Und wo setzt du dich im Kino hin?",
+       "你在影院里坐哪儿？"
       ]
      ],
      "again": [
       [
-       "Quelqu’un t’accompagne au cinéma ?",
-       "Is someone coming with you to the cinema?",
-       "Begleitet dich jemand ins Kino?",
-       "有人陪你去电影院吗？"
+       "Tu préfères être devant, au milieu ou au fond ?",
+       "Do you prefer the front, the middle or the back?",
+       "Sitzt du lieber vorne, in der Mitte oder hinten?",
+       "你喜欢坐前面、中间还是后面？"
       ]
      ],
      "expects": [
       {
-       "id": "with",
+       "id": "back",
        "examples": [
-        "oui",
-        "avec un ami",
-        "avec une amie",
-        "avec ma famille",
-        "avec mes amis",
-        "avec ma copine",
-        "avec mon copain",
-        "avec mes parents",
-        "avec ma sœur",
-        "avec mon frère",
-        "en famille",
-        "oui, avec quelqu'un"
+        "au fond",
+        "tout au fond",
+        "derrière",
+        "en haut",
+        "à l'arrière",
+        "au dernier rang",
+        "dans un coin",
+        "au bord",
+        "près de la sortie",
+        "sur le côté",
+        "à côté de la porte"
        ],
        "react": [
         [
-         "Plus sympa à deux.",
-         "Nicer in pairs.",
-         "Zu zweit netter.",
-         "两个人更好玩。"
+         "Ma place préférée ! De là, on voit tout, même les têtes.",
+         "My favourite place! You see everything from there, even the heads.",
+         "Mein Lieblingsplatz! Da sieht man alles, sogar die Köpfe.",
+         "我最爱的位置！从那儿什么都看得到，连人头都看得到。"
         ]
        ],
-       "next": "@end",
-       "answer": "yes"
+       "next": "@end"
       },
       {
-       "id": "alone",
+       "id": "middle",
        "examples": [
-        "non",
-        "seul",
-        "seule",
-        "tout seul",
-        "toute seule",
-        "non, seul",
-        "non, je vais seul",
-        "non, j'y vais seule",
-        "je préfère y aller seul",
-        "non, personne",
-        "non, pas cette fois",
-        "j'y vais seul"
+        "au milieu",
+        "au centre",
+        "dans le milieu",
+        "au milieu de la salle",
+        "plutôt au milieu",
+        "au milieu, bien sûr",
+        "entre les deux",
+        "au centre de la salle"
        ],
        "react": [
         [
-         "En solo, tu choisis ta place.",
-         "Solo, you choose your seat.",
-         "Solo wählst du deinen Platz.",
-         "一个人，座位随你选。"
+         "C’est la meilleure place, il faut juste arriver tôt !",
+         "That is the best seat, you just have to come early!",
+         "Das ist der beste Platz, man muss nur früh da sein!",
+         "那是最好的位置，就是得早点到！"
         ]
        ],
-       "next": "@end",
-       "answer": "no"
+       "next": "@end"
+      },
+      {
+       "id": "front",
+       "examples": [
+        "devant",
+        "tout devant",
+        "au premier rang",
+        "près de l'écran",
+        "au deuxième rang",
+        "plutôt devant",
+        "devant l'écran",
+        "à l'avant"
+       ],
+       "react": [
+        [
+         "Oh là là, moi, j’aurais mal au cou !",
+         "Wow, I would get a stiff neck!",
+         "Oh je, da täte mir der Nacken weh!",
+         "哎呀，我脖子会疼的！"
+        ]
+       ],
+       "next": "@end"
       }
      ],
      "takes": [
-      "yesno",
-      "person"
+      "place"
      ],
      "back": [
       [
-       "Moi, je m’assieds au fond, c’est ma place.",
-       "I sit at the back, that is my seat.",
-       "Ich sitze hinten, das ist mein Platz.",
-       "我坐最后一排，那是我的位子。"
+       "Tout au fond, avec une écharpe, parce que j’ai toujours froid.",
+       "Right at the back, with a scarf, because I am always cold.",
+       "Ganz hinten, mit Schal, weil mir immer kalt ist.",
+       "坐最后一排，围着围巾，因为我总觉得冷。"
       ]
      ],
      "taken": [
       [
-       "Un film, ça se partage, ou pas : les deux se tiennent.",
-       "A film can be shared or not: both work.",
-       "Einen Film kann man teilen oder nicht: beides geht.",
-       "电影可以一起看，也可以独自看，都可以。"
+       "L’important, c’est de ne pas être derrière quelqu’un de très grand !",
+       "The main thing is not to sit behind somebody very tall!",
+       "Hauptsache, man sitzt nicht hinter jemand sehr Großem!",
+       "只要别坐在大高个后面就行！"
       ],
       [
-       "Moi, j’emporte une écharpe, la salle est fraîche.",
-       "I take a scarf, the hall is cool.",
-       "Ich nehme einen Schal mit, der Saal ist kühl.",
-       "我会带条围巾，影厅有点凉。"
+       "Et après le film, il faut marcher un peu pour en parler.",
+       "And after the film you need to walk a bit and talk about it.",
+       "Und nach dem Film muss man ein Stück laufen und darüber reden.",
+       "看完电影，得走一走，聊一聊。"
       ],
       [
-       "Après la séance, j’aime marcher un peu pour y repenser.",
-       "After the screening I like to walk a bit and think it over.",
-       "Nach der Vorstellung gehe ich gern ein Stück und denke nach.",
-       "散场后，我喜欢走一会儿，回味一下。"
+       "Bonne séance, et éteins bien ton téléphone !",
+       "Enjoy the film, and do switch off your phone!",
+       "Viel Spaß im Kino, und mach dein Handy aus!",
+       "好好看，记得关手机！"
       ]
      ]
     }
@@ -645,23 +632,23 @@
      "on aime regarder des films ensemble",
      "le dimanche on regarde un film en famille",
      "on a une soirée cinéma",
-     "avec mes amis on choisit un film chaque semaine"
+     "avec mes amis on fait des soirées film"
     ],
     "react": [
      [
-      "Ah, une soirée film !",
-      "Ah, a film night!",
-      "Ah, ein Filmabend!",
-      "啊，电影之夜！"
+      "Oh, ça a l’air bien, ces soirées !",
+      "Oh, those evenings sound nice!",
+      "Oh, solche Abende klingen schön!",
+      "哦，这样的晚上听着真不错！"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Ah ouais, plutôt chacun chez soi.",
-      "Oh yeah, rather each at home.",
-      "Ach ja, eher jeder zu Hause.",
-      "哦，更像是各看各的。"
+      "Tranquille chez soi, c’est bien aussi.",
+      "A quiet evening at home is good too.",
+      "Ein ruhiger Abend zu Hause ist auch schön.",
+      "安静地待在家里也挺好。"
      ]
     ],
     "keys": [
@@ -701,18 +688,18 @@
      "id": "s1",
      "say": [
       [
-       "Qui choisit le film ?",
-       "Who chooses the film?",
-       "Wer wählt den Film aus?",
-       "谁来选电影？"
+       "Et qui choisit le film ?",
+       "And who chooses the film?",
+       "Und wer sucht den Film aus?",
+       "那谁来选电影？"
       ]
      ],
      "again": [
       [
-       "Quelqu’un choisit, ou on se met d’accord ensemble ?",
-       "Does someone choose, or do you all agree together?",
-       "Wählt jemand aus, oder einigt man sich zusammen?",
-       "是某个人选，还是大家一起决定？"
+       "C’est toujours la même personne, ou chacun son tour ?",
+       "Is it always the same person, or do you take turns?",
+       "Ist es immer dieselbe Person, oder wechselt ihr euch ab?",
+       "总是同一个人选，还是轮流来？"
       ]
      ],
      "expects": [
@@ -734,10 +721,10 @@
        ],
        "react": [
         [
-         "Un chef de film, ça arrive.",
-         "A film boss, it happens.",
-         "Einen Filmchef gibt es oft.",
-         "总会有个负责选片的人。"
+         "Au moins, c’est simple, et on peut râler après !",
+         "At least it is simple, and you can grumble afterwards!",
+         "Das ist wenigstens einfach, und danach darf man meckern!",
+         "至少简单，看完还能抱怨！"
         ]
        ],
        "next": "s2"
@@ -759,10 +746,10 @@
        ],
        "react": [
         [
-         "Ensemble, ça prend du temps.",
-         "Together takes time.",
-         "Gemeinsam dauert es.",
-         "一起选，要花些时间。"
+         "Oh là là, et à minuit, on cherche encore !",
+         "Goodness, and at midnight you are still looking!",
+         "Oh je, und um Mitternacht sucht ihr immer noch!",
+         "天哪，到半夜还在挑！"
         ]
        ],
        "next": "s2"
@@ -774,30 +761,30 @@
      ],
      "back": [
       [
-       "Chez nous, Inès choisit et moi je râle un peu, ha.",
-       "At ours Inès chooses and I grumble a bit, ha.",
-       "Bei uns wählt Inès aus, und ich murre ein bisschen, ha.",
-       "我们那儿伊内丝选，我小小抱怨一下，哈。"
+       "Avec Inès, c’est toujours elle. Moi, je râle, et à la fin, j’adore !",
+       "With Inès it is always her. I grumble, and in the end I love it!",
+       "Bei Inès und mir immer sie. Ich meckere, und am Ende liebe ich ihn!",
+       "跟伊内丝看，总是她选。我抱怨几句，最后却很喜欢！"
       ]
      ],
      "taken": [
       [
-       "Chez moi, ça se joue un peu à pile ou face.",
-       "At mine it is a bit of a coin toss.",
-       "Bei mir entscheidet manchmal die Münze.",
-       "在我家，有时靠抛硬币。"
+       "Et il y a toujours quelqu’un qui l’a déjà vu !",
+       "And there is always somebody who has already seen it!",
+       "Und einer hat ihn immer schon gesehen!",
+       "而且总有人已经看过了！"
       ],
       [
-       "Moi, je cède pour le film et je prends le plaid.",
-       "I give in on the film and take the blanket.",
-       "Beim Film gebe ich nach und nehme die Decke.",
-       "选片我让步，条件是我拿毯子。"
+       "C’est presque plus long que le film, de choisir.",
+       "Choosing almost takes longer than the film.",
+       "Das Aussuchen dauert fast länger als der Film.",
+       "选片几乎比看片还久。"
       ],
       [
-       "Moi, je propose, mais je perds souvent, ha.",
-       "I propose, but I often lose, ha.",
-       "Ich schlage vor, aber verliere oft, ha.",
-       "我提议，可常常输掉，哈。"
+       "Tant qu’on rit ensemble, peu importe le film.",
+       "As long as we laugh together, the film does not matter.",
+       "Solange man zusammen lacht, ist der Film egal.",
+       "只要能一起笑，看什么都行。"
       ]
      ]
     },
@@ -805,18 +792,18 @@
      "id": "s2",
      "say": [
       [
-       "Pendant le film, qu’est-ce qu’on mange ?",
-       "During the film, what does everyone eat?",
-       "Was isst man während des Films?",
-       "看电影的时候，大家吃什么？"
+       "Et il y a quoi à manger, pendant le film ?",
+       "And what is there to eat during the film?",
+       "Und was gibt es beim Film zu essen?",
+       "看电影时吃什么？"
       ]
      ],
      "again": [
       [
-       "Il y a quelque chose à grignoter pendant le film ?",
-       "Is there something to nibble on during the film?",
-       "Gibt es etwas zum Knabbern während des Films?",
-       "看电影时有零食吗？"
+       "On grignote quelque chose, chez toi ?",
+       "Do you nibble on something at your place?",
+       "Wird bei dir etwas geknabbert?",
+       "在你那儿会吃点零食吗？"
       ]
      ],
      "expects": [
@@ -838,10 +825,10 @@
        ],
        "react": [
         [
-         "Ça se grignote bien.",
-         "Good for nibbling.",
-         "Das lässt sich gut knabbern.",
-         "很适合边看边吃。"
+         "J’arrive ! Garde-moi une place sur le canapé.",
+         "I am on my way! Save me a place on the sofa.",
+         "Ich komme! Halt mir einen Platz auf dem Sofa frei.",
+         "我这就来！给我在沙发上留个位子。"
         ]
        ],
        "next": "@end",
@@ -865,10 +852,10 @@
        ],
        "react": [
         [
-         "Simple, comme ça.",
-         "Simple, like that.",
-         "Einfach so.",
-         "这样挺简单。"
+         "Au moins, on entend bien le film !",
+         "At least you can hear the film!",
+         "Wenigstens hört man den Film gut!",
+         "至少能好好听清电影！"
         ]
        ],
        "next": "@end",
@@ -881,30 +868,30 @@
      ],
      "back": [
       [
-       "Chez moi, c’est du pop-corn salé et du thé, rien d’autre.",
-       "At mine it is salty popcorn and tea, nothing else.",
-       "Bei mir gibt es salziges Popcorn und Tee, sonst nichts.",
-       "在我家，是咸味爆米花和茶，别的没有。"
+       "Du pop-corn salé ! Le bol est vide avant le début du film.",
+       "Salted popcorn! The bowl is empty before the film starts.",
+       "Salziges Popcorn! Die Schüssel ist leer, bevor der Film anfängt.",
+       "咸爆米花！电影还没开始，碗就空了。"
       ]
      ],
      "taken": [
       [
-       "Le bruit d’un sachet, au cinéma, c’est un classique.",
-       "The crackle of a bag at the cinema is a classic.",
-       "Das Rascheln einer Tüte im Kino ist ein Klassiker.",
-       "影院里零食袋沙沙响，是老场景了。"
+       "Le problème, c’est toujours celui qui mange des chips au moment triste.",
+       "The problem is always the one eating crisps in the sad part.",
+       "Das Problem ist immer der, der beim traurigen Teil Chips isst.",
+       "总有人在最伤感的时候嚼薯片。"
       ],
       [
-       "Moi, je pose un plaid sur les genoux de tout le monde.",
-       "I put a blanket on everyone’s knees.",
-       "Ich lege allen eine Decke auf die Knie.",
-       "我会给每个人腿上盖条毯子。"
+       "Moi, je pense au repas avant de penser au film, c’est lyonnais !",
+       "I think of the food before the film, that is Lyon for you!",
+       "Ich denke erst ans Essen und dann an den Film, typisch Lyon!",
+       "我先想吃的，再想电影，里昂人嘛！"
       ],
       [
-       "Ça sent le pop-corn dans ma tête, rien qu’à y penser.",
-       "I can smell popcorn just thinking of it.",
-       "Ich rieche schon Popcorn, wenn ich nur daran denke.",
-       "一想到，我脑子里就闻到爆米花香。"
+       "Et après, il y a des miettes partout dans le canapé !",
+       "And afterwards there are crumbs all over the sofa!",
+       "Und danach ist das ganze Sofa voller Krümel!",
+       "看完沙发上全是渣子！"
       ]
      ]
     }
