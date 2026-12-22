@@ -1,7 +1,7 @@
 // ADR-0097 measurement (manual, never in CI): storage, IndexedDB rows/bytes (content vs private), JS heap and network
 // transfer after a fresh start plus one lesson, per language. Run: LIGHT_MEASURE=/path/out.json E2E_PORT=4750 playwright test light-measure
 import { writeFileSync, existsSync, readFileSync } from 'node:fs';
-import { test } from '@playwright/test';
+import { test, type Page } from '@playwright/test';
 import { onboard, runSession, startSession } from './helpers';
 
 const OUT = process.env.LIGHT_MEASURE;
@@ -12,7 +12,7 @@ interface Snap {
   idb: Record<string, Record<string, { rows: number; bytes: number }>>;
 }
 
-async function snapshot(page: import('@playwright/test').Page): Promise<Snap> {
+async function snapshot(page: Page): Promise<Snap> {
   return page.evaluate(async () => {
     const est = await navigator.storage.estimate();
     const details = (est as unknown as { usageDetails?: { caches?: number; indexedDB?: number } }).usageDetails ?? {};

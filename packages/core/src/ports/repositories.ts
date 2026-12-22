@@ -2,6 +2,7 @@
 // Methods cover what is built so far; later milestones add theirs.
 import type { ProviderConfigRow } from '../ai/AiAccess';
 import type { ReviewEvent } from '../model/events';
+import type { SearchColumns, ShardIndex } from './content';
 import type { AuditRow, AuditStatus } from '../engine/AuditService';
 import type { CollectibleRow } from '../fun/Collectibles';
 import type { QuestRow } from '../fun/Quests';
@@ -84,14 +85,27 @@ export interface CoreRepo {
 export interface LangRepo {
   readonly lang: string;
   // content (c_*)
-  replaceContent(content: { units: ContentUnitRow[]; contexts: ContentContextRow[]; meta: Record<string, unknown> }): Promise<void>;
+  /** `shards`: the hosted-sentences index (ADR-0097); `keepContexts`: leave the sentences already on the device as they are. */
+  replaceContent(content: { units: ContentUnitRow[]; contexts: ContentContextRow[]; meta: Record<string, unknown>; shards?: ShardIndex; keepContexts?: boolean }): Promise<void>;
   contentMeta(): Promise<Record<string, unknown> | undefined>;
   listUnits(): Promise<ContentUnitRow[]>;
   getUnit(id: string): Promise<ContentUnitRow | undefined>;
-  contextsForUnit(unitId: string): Promise<ContentContextRow[]>;
-  /** ADR-0093 PhraseFinder: rows in id order after `after` (undefined = from the start), at most `limit`; no whole-table read. */
+  /** A unit's sentences: from the device, else fetched from the hosted piece and kept (ADR-0097). Rejects with ContentUnavailable when it cannot be fetched. */
+  contextsForUnit(unitId: string, opts?: { fetch?: boolean }): Promise<ContentContextRow[]>;
+  /** Sentences on the device only (never fetches): rows in id order after `after` (undefined = from the start), at most `limit`. */
   contextsPage(after: string | undefined, limit: number): Promise<ContentContextRow[]>;
+  /** By id; ids that are not on the device are fetched through their unit (ids carry their unit before the `#`). */
   contextsByIds(ids: readonly string[]): Promise<ContentContextRow[]>;
+  /** Everything on the device right now, never fetching. */
+  contextsLocal(): Promise<ContentContextRow[]>;
+  shardIndex(): Promise<ShardIndex | undefined>;
+  setShardIndex(index: ShardIndex): Promise<void>;
+  /** Fetches (in parallel) the pieces of these units that are not on the device yet. Rejects with ContentUnavailable. */
+  warmUnits(unitIds: readonly string[]): Promise<void>;
+  /** Drops the sentences of every unit not in `keep` (content only, refetchable); no-op without a hosted index. Returns the rows dropped. */
+  pruneContexts(keep: ReadonlySet<string>): Promise<number>;
+  /** The hosted search file of an app language ("How do I say…?"); in memory of the caller only, never stored. */
+  searchColumns(glossLang: string): Promise<SearchColumns | undefined>;
 
   // user state
   getCard(profileId: string, unitId: string, facet: string): Promise<CardRow | undefined>;

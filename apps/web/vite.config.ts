@@ -5,16 +5,29 @@ import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 import { packClipsPlugin } from './build/packClips';
 import { speechModelPlugin } from './build/speechModel';
+import { packChunksPlugin } from './build/packChunks';
+import { hostedVersions, packContentPlugin } from './build/packContent';
+import { LIGHT, LIGHT_CACHES } from '../../packages/core/src/config/lightCache';
 
 // Base path from env (ARCHITECTURE §9 rule 2; ADR-0035): CI sets VITE_BASE=/lingua-worlds/.
 const base = process.env.VITE_BASE ?? './';
+const packsDir = fileURLToPath(new URL('../../packages/packs', import.meta.url));
+
+// ADR-0097: filled by packChunksPlugin while the bundle is generated, read when the service worker is written
+const packChunkIgnores: string[] = [];
+const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst'; options: { cacheName: string; expiration: { maxEntries: number; maxAgeSeconds: number } } }[] = [
+  // Pre-rendered recordings: a small cache (enough to finish a started lesson and replay recent sentences), oldest dropped first
+  { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: LIGHT_CACHES.clips, expiration: { maxEntries: LIGHT.clipMaxEntries, maxAgeSeconds: LIGHT.clipMaxAgeDays * 86400 } } },
+];
 
 export default defineConfig({
   base,
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  define: { __APP_VERSION__: JSON.stringify(pkg.version), __HOSTED_CONTENT__: JSON.stringify(hostedVersions(packsDir)) }, // ADR-0097
   plugins: [
     react(),
-    packClipsPlugin(fileURLToPath(new URL('../../packages/packs', import.meta.url))),
+    packChunksPlugin(packChunkIgnores, runtimeRules),
+    packContentPlugin(packsDir),
+    packClipsPlugin(packsDir),
     speechModelPlugin(fileURLToPath(new URL('../../packs-dist/speech', import.meta.url))),
     VitePWA({
       registerType: 'prompt', // never reload mid-session (CLAUDE.md known traps)
@@ -43,20 +56,11 @@ export default defineConfig({
         // The spike and the packs folder are separate sites under the same origin.
         navigateFallbackDenylist: [/\/spike\//, /\/packs\//],
         cleanupOutdatedCaches: true,
-        // A pack's sentence file is large (es words 1–4,000: 18 MB). It is not precached (every learner would download
-        // every pack): it is fetched when its pack installs, stored in the pack DB (works offline from there) and kept
-        // in a runtime cache. Pack content is outside the install budget (check:bundle).
-        // ADR-0093: the built-in partner's chunks (screens, engine, strings) and a pack's dialogues stay out of the install precache
-        // (budget); the Talk list fetches them when it opens, so they are cached for offline use from then on.
-        globIgnores: ['**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/{Partner,PartnerList,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}'],
+        // ADR-0097: a language's code chunks are cached after first use (packChunksPlugin), not precached; its sentences are
+        // hosted in pieces and kept in IndexedDB only (never cached a second time here); recordings: small cache below.
+        globIgnores: packChunkIgnores,
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-        // Seed clips (~40 MB) are not precached; each is cached on first play so it works offline afterwards.
-        runtimeCaching: [
-          { urlPattern: /\/assets\/contexts-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
-          { urlPattern: /\/assets\/dialogues-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
-          { urlPattern: /\/assets\/(?:Partner|PartnerList|HowDoISay|useTPartner|tutor|tutor\.de|tutor\.zh|partner)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
-          { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-clips', expiration: { maxEntries: 3000 } } },
-        ],
+        runtimeCaching: runtimeRules,
       },
     }),
   ],

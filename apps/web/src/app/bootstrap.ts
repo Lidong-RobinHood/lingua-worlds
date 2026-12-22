@@ -5,7 +5,8 @@
 import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackInputKind, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx, sharedVoiceGate } from '@lw/providers';
+import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackInputKind, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, staticContentRemote, trimLightCaches, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx, sharedVoiceGate } from '@lw/providers';
+import type { CacheStorageLike } from '@lw/providers';
 import { pickUiLang } from '../i18n';
 import { App } from './App';
 import { compose } from './compose';
@@ -47,7 +48,8 @@ async function main() {
   // UI_SPEC §4.1: public/boot-world.js set the root attributes before first paint; the world's token CSS loads in
   // parallel with the database so the first render already has it.
   const appearance = new WebAppearance();
-  const repos = await DexieRepos.open();
+  const content = staticContentRemote(`${import.meta.env.BASE_URL}content/`); // ADR-0097
+  const repos = await DexieRepos.open(undefined, content);
   const hash = webHashNav();
   const webFiles = new WebFilePort();
   const files = native ? (await import('@lw/providers/native')).nativeAdapters({ files: webFiles }).files : webFiles;
@@ -57,6 +59,7 @@ async function main() {
     rng: systemRng(),
     sha: sha256Hex,
     files,
+    content,
     clips: new WebClipPlayer(staticClipSource(`${import.meta.env.BASE_URL}clips/`)),
     episodePlayer: new WebEpisodePlayer(),
     persistence: new WebStoragePersistence(),
@@ -84,6 +87,8 @@ async function main() {
       apply: () => void updateSW(true),
     },
   });
+  // ADR-0097: an installed app drops what it no longer keeps (the old whole-sentence cache; recordings beyond their limit)
+  if (!native && typeof caches !== 'undefined') void trimLightCaches(caches as unknown as CacheStorageLike).catch(() => undefined);
   // UI_SPEC §10: only the starting UI language's catalog is loaded before the first render
   await services.loadCatalog(uiLang ?? pickUiLang(deviceUiLanguages()));
   // PRIVACY §4: the passphrase vault locks when the app is closed or hidden away (page hide).

@@ -31,6 +31,8 @@ export const en = {
   'tile.quiz': "Quiz",
   'tile.exam': "Exam",
   'common.close': 'Close',
+  'offline.needs': 'This needs an internet connection. Your progress and everything you started stay safe on this device.',
+  'offline.retry': 'Try again',
   'common.loading': 'Loading…',
   "common.unreviewed": "Written by AI · not yet checked",
 

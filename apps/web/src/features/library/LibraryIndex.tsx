@@ -58,7 +58,7 @@ export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps)
     if (tab !== 'words') return;
     let live = true;
     const ids = lib.words.filter((w) => statuses.has(w.id)).map((w) => w.id);
-    void Promise.all(ids.map(async (id) => [id, (await practiceContexts(s, lang, id, 6)).find((c) => c.audio && s.clips.has(lang, c.audio.clipHash))?.audio?.clipHash] as const)).then((rows) => {
+    void Promise.all(ids.map(async (id) => [id, (await practiceContexts(s, lang, id, 6, false)).find((c) => c.audio && s.clips.has(lang, c.audio.clipHash))?.audio?.clipHash] as const)).then((rows) => {
       if (live) setClips(Object.fromEntries(rows.filter((r): r is readonly [string, string] => !!r[1])));
     });
     return () => {

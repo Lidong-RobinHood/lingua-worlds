@@ -73,7 +73,7 @@ function Runner({ pack, tl }: { pack: LanguagePack; tl: string }) {
     let live = true;
     void (async () => {
       const repo = await s.repos.lang(pack.manifest.lang);
-      const ctxs = (await repo.contextsForUnit(prompt.itemId)).sort((a, b) => a.text.length - b.text.length);
+      const ctxs = (await repo.contextsForUnit(prompt.itemId).catch(() => [])).sort((a, b) => a.text.length - b.text.length);
       const c = ctxs[i % Math.max(1, ctxs.length)];
       const span = ((c?.json as { targetSpan?: [number, number] } | undefined)?.targetSpan ?? [0, c?.text.length ?? 0]) as [number, number];
       const unit = await repo.getUnit(prompt.itemId);

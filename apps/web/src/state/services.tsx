@@ -1,6 +1,6 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { CornerService, ExternalLinks } from '@lw/core';
+import type { CornerService, ExternalLinks, ShardIndex } from '@lw/core';
 import type { BackupService, JourneyService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, QuizService, DrillService, AppearancePort, Sfx, TTS } from '@lw/core';
 import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
@@ -9,7 +9,10 @@ export interface PackEntry {
   pack: LanguagePack;
   /** Bundled content version (replaces c_* when it changes). */
   contentVersion: string;
+  /** ADR-0097: a hosted pack returns its units only; the sentences are fetched in pieces (see `hosted`). */
   loadContent(): Promise<{ units: unknown[]; contexts: unknown[] }>;
+  /** ADR-0097: the pack's sentences are hosted as small static pieces; `ver` names them, `index()` fetches the small index. */
+  hosted?: { ver: string; index(): Promise<ShardIndex> };
   /** The units alone (no sentences): cheap to load before the pack is installed. */
   loadUnits?(): Promise<unknown[]>;
   /** Floor starter set (ALGORITHMS §9); audio is kept only for clips this build actually bundles. */

@@ -57,9 +57,8 @@ export class ReaderService {
   ) {}
 
   private async contexts(lang: string): Promise<ContentContextRow[]> {
-    const repo = await this.repos.lang(lang);
-    const units = await repo.listUnits();
-    return (await Promise.all(units.map((u) => repo.contextsForUnit(u.id)))).flat();
+    // ADR-0097: the reader offers the course sentences on the device (the lessons around now); the rest stays hosted
+    return (await this.repos.lang(lang)).contextsLocal();
   }
 
   async texts(lang: string, floor: FloorContent, pd?: { sentenceSeparator: string; texts: readonly PackPdText[] }): Promise<ReaderText[]> {

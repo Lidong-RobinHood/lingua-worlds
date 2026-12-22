@@ -1,5 +1,6 @@
 // Root: contexts, content loading for enabled packs, hash routes (UI_SPEC §2, M1 subset).
 import { Suspense, lazy, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { isContentUnavailable } from '@lw/core';
 import type { ContentContextRow, ContentUnitRow } from '@lw/core';
 import { FALLBACK_UI_LANG, loadAllCatalogParts, pickUiLang } from '../i18n';
 import { I18nContext, makeT } from '../state/i18n';
@@ -10,6 +11,7 @@ import { WorldProvider } from '../state/world';
 import { ToastHost } from '../state/toast';
 import { tabOf } from '../ui/components/TabBar';
 import { Skeleton } from '../ui/components/Screen';
+import { NeedsInternet } from '../ui/components/NeedsInternet';
 import { ModeToggle } from '../ui/components/ModeToggle';
 
 // UI_SPEC §10: every screen is its own chunk, loaded when first opened.
@@ -81,6 +83,9 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   const [uiLang, setUiLangNow] = useState(initialUiLang ?? pickUiLang(s.services.deviceUiLangs));
   const [wanted, setWanted] = useState(uiLang);
   const [contentReady, setContentReady] = useState(false);
+  /** ADR-0097: a pack's units could not be installed (first start without a connection) */
+  const [contentNeedsNet, setContentNeedsNet] = useState(false);
+  const [contentTry, setContentTry] = useState(0);
   const [catalogTick, setCatalogTick] = useState(0);
   useEffect(() => {
     if (wanted === uiLang && s.services.catalogs[uiLang]) return;
@@ -122,18 +127,42 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
     if (profile.loading) return;
     let live = true;
     setContentReady(false);
+    setContentNeedsNet(false);
     void (async () => {
       for (const lang of langKey.split(',').filter(Boolean)) {
         const e = s.services.packs.find((p) => p.pack.manifest.lang === lang);
-        await s.services.clips.prepare?.(lang); // clip list with the content: `has` is ready on every screen
-        if (e) await s.services.runner.ensureContent(lang, e.contentVersion, async () => (await e.loadContent()) as { units: ContentUnitRow[]; contexts: ContentContextRow[] });
+        await s.services.clips.prepare?.(lang).catch(() => undefined); // clip list with the content: `has` is ready on every screen
+        if (e) await s.services.runner.ensureContent(lang, e.contentVersion, async () => (await e.loadContent()) as { units: ContentUnitRow[]; contexts: ContentContextRow[] }, e.hosted);
       }
       if (live) setContentReady(true);
-    })();
+    })().catch((err) => {
+      // ADR-0097: a first start without a connection says so calmly (an installed pack always opens from the device)
+      if (!isContentUnavailable(err)) throw err;
+      if (live) setContentNeedsNet(true);
+    });
     return () => {
       live = false;
     };
-  }, [profile.loading, langKey, s.services]);
+  }, [profile.loading, langKey, s.services, contentTry]);
+
+  // ADR-0097: once the app is up, quietly drop the sentences nobody needs soon and prepare the next lesson (while online)
+  const profileId = profile.profile?.id;
+  useEffect(() => {
+    if (!contentReady || !profileId) return;
+    let live = true;
+    const t = setTimeout(() => {
+      void (async () => {
+        for (const lang of langKey.split(',').filter(Boolean)) {
+          if (!live) return;
+          await s.services.runner.prepareNext({ profileId, lang, fetch: s.services.online ? s.services.online.get() : true }).catch(() => undefined);
+        }
+      })();
+    }, 3000);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [contentReady, profileId, langKey, s.services]);
 
   const { segments, query } = parsePath(s.path);
   const [head, arg] = segments;
@@ -177,6 +206,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   if (profile.loading) screen = null;
   else if (!profile.profile) screen = <Onboarding step={head === 'onboarding' ? arg : undefined} modeToggle={<ModeToggle testId="welcome-mode-toggle" />} />;
   else if (head === 'welcome' || head === 'onboarding') screen = <Onboarding step={arg} modeToggle={<ModeToggle testId="welcome-mode-toggle" />} />;
+  else if (contentNeedsNet) screen = <NeedsInternet onRetry={() => setContentTry((n) => n + 1)} />;
   else if (!contentReady) screen = <Skeleton label={i18n.t('common.loading')} />;
   else if (head === 'session' && arg) screen = <SessionRunner key={arg === 'new' ? `new-${query.lang}` : arg} id={arg} query={query} />;
   // ADR-0056 phase 3: arriving at a place

@@ -1,6 +1,6 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter, withAccepted } from '@lw/core';
-import type { ContentContextRow, ExternalLinks, PackAccept } from '@lw/core';
+import type { ContentContextRow, ContentRemote, ExternalLinks, PackAccept } from '@lw/core';
 import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, OnDeviceModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
 import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault, WebExternalLinks } from '@lw/providers';
 import type { AdapterDeps, DexieRepos } from '@lw/providers';
@@ -21,7 +21,8 @@ interface PackModule {
 }
 const PACK_MODULES: PackModule[] = [ja, fr, es];
 
-function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
+function packEntry(mod: PackModule, clips: ClipPlayer, content?: ContentRemote): PackEntry {
+  const hostedVer = typeof __HOSTED_CONTENT__ === 'undefined' ? undefined : __HOSTED_CONTENT__[mod.pack.manifest.lang];
   const get = async (path: string) => {
     const m = (await mod.seedFiles[path]!()) as { default?: unknown[] } | unknown[];
     return (Array.isArray(m) ? m : (m.default ?? [])) as unknown[];
@@ -36,7 +37,10 @@ function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
   return {
     pack: mod.pack,
     contentVersion: mod.contentVersion,
+    ...(hostedVer && content ? { hosted: { ver: hostedVer, index: () => content.index(mod.pack.manifest.lang, hostedVer) } } : {}),
     async loadContent() {
+      // ADR-0097: a hosted pack installs its units only (the sentences come in pieces, when a lesson needs them)
+      if (hostedVer && content) return { units: await get('seed/units.json'), contexts: [] };
       const [units, contexts, accept] = await Promise.all([get('seed/units.json'), get('seed/contexts.json'), accepted()]);
       return { units, contexts: withAccepted(contexts as ContentContextRow[], accept) };
     },
@@ -80,6 +84,8 @@ export interface PlatformDeps {
   online?: Services['online'];
   /** ADR-0058: external links of the Library corner (default: the browser adapter). */
   links?: ExternalLinks;
+  /** ADR-0097: where the hosted course sentences are read from (the app's own static files). */
+  content?: ContentRemote;
 }
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
@@ -181,7 +187,7 @@ export function compose(p: PlatformDeps): Services {
     corner: lazyService(async () => new (await engineNow()).m.CornerService(p.repos, p.clock, p.rng)),
     links: p.links ?? new WebExternalLinks(),
     deviceRegion: p.deviceRegion,
-    packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
+    packs: PACK_MODULES.map((m) => packEntry(m, p.clips, p.content)),
     catalogs,
     async loadCatalog(lang: string) {
       catalogs[lang] ??= await loadCatalog(lang);
