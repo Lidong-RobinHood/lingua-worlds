@@ -370,8 +370,11 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const r = this.model.classify(line.folded, this.safetyTags(this.lastReadRaw));
     // a very short line is weak evidence ("mi padre", "pour moi tout seul"): it needs a much more certain verdict
     const short = !line.chars && !NO_SPACE_SCRIPT.test(line.dense) && line.tokens.length <= 5;
-    if (short && r.kind === 'distress' && 1 - r.p.other < 1 - (1 - this.data.safetyModel.tAny) / 4) return 'maybe';
-    if (short && r.kind === 'danger' && r.p.danger < 1 - (1 - this.data.safetyModel.tDanger) / 4) return 'maybe';
+    // one or two words are even weaker evidence ("despertarme", "rara vez"): the keyword rules decide those, the classifier only keeps the reply calm
+    const tiny = !line.chars && !NO_SPACE_SCRIPT.test(line.dense) && line.tokens.length <= 2;
+    const f = tiny ? 20 : 4;
+    if (short && r.kind === 'distress' && 1 - r.p.other < 1 - (1 - this.data.safetyModel.tAny) / f) return 'maybe';
+    if (short && r.kind === 'danger' && r.p.danger < 1 - (1 - this.data.safetyModel.tDanger) / f) return 'maybe';
     return r.kind;
   }
   /** The word-group evidence the classifier is trained with (also used by tools/safety). */
@@ -1023,11 +1026,11 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return undefined;
   }
 
-  private again(pool: readonly ChatLine[], slots: { name?: string; place?: string; word?: string } = {}, clear = false): TutorText | undefined {
+  private again(pool: readonly ChatLine[], slots: { name?: string; place?: string; word?: string } = {}, clear: boolean | 'force' = false): TutorText | undefined {
     // ADR-0105 round 2: a reaction written for exactly this answer (the learner's line clearly matched an authored example) is said as it is, unless the chat is
     // still in a serious moment; the soft band alone never flattens it
     const saved = this.calm;
-    if (clear && !this.gentle) this.calm = false;
+    if (clear === 'force' || (clear && !this.gentle)) this.calm = false;
     try {
       // not pleasant content: only calm lines; when the pool has none, a plain acknowledgement
       const ok = this.calm ? pool.filter((l) => !this.cheerful(l)) : pool;
@@ -1053,7 +1056,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const st = thread.steps.get(id);
     if (!st) return undefined;
     this.act = { thread, step: id, misses: 0, ...(this.act?.fresh && this.act.thread === thread && this.act.step === id ? { fresh: true } : {}) };
-    return this.again(st.say);
+    return this.again(st.say, {}, 'force');
   }
   private beginThread(thread: Thread, from: string): TutorText | undefined {
     this.act = { thread, step: from, misses: 0, fresh: true };
@@ -1109,8 +1112,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       this.act.fresh = false;
       const backOf = fresh && this.prevEnd && this.learnerTurns - this.endedAt <= 1 && this.prevEnd.thread.steps.get(this.prevEnd.step)?.back.length ? this.prevEnd.thread.steps.get(this.prevEnd.step)! : step;
       if (backOf.back.length && (this.startsWith(line, this.data.cues.back) || (r.back && this.short(line)))) {
-        const b = this.again(backOf.back, slots);
-        if (b) return { first: b, second: this.again(step.again, slots) };
+        const b = this.again(backOf.back, slots, 'force');
+        if (b) return { first: b, second: this.again(step.again, slots, 'force') };
       }
       const m = this.stepMatch(step, raw, r);
       if (m) return this.takeExpect(thread, m.expect, slots);
@@ -1131,7 +1134,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
           this.aboutAnswered.add(key);
           const l = this.data.about[key].say;
           this.used.add(l.id);
-          return { first: this.fill(l, slots), second: this.again(step.again, slots) };
+          return { first: this.fill(l, slots), second: this.again(step.again, slots, 'force') };
         }
       }
       const kinds = kinds0;
@@ -1151,7 +1154,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       const word = this.quoteWord(raw);
       const withWord = word ? step.other.filter((l) => l.text.includes('{word}')) : [];
       const o1 = (withWord.length && this.rng.next() < 0.6 ? this.pick(withWord, { ...slots, word: word! }) : undefined) ?? this.again(step.other.filter((l) => !l.text.includes('{word}')), slots) ?? this.again(step.other, { ...slots, ...(word ? { word } : {}) });
-      return { first: o1, second: this.again(step.again, slots) };
+      return { first: o1, second: this.again(step.again, slots, 'force') };
     }
     // no thread running: does the line start one?
     if (r.asks.length || r.back || !hadName || !hadPlace || (r.greet && this.shortLine(raw))) return undefined;

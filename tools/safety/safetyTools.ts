@@ -388,7 +388,8 @@ function replyOf(b: Built, model: SafetyModelData | undefined, shared: SharedSaf
 /** The check-in band (ADR-0105 round 2): the lowest `tCheck` (more recall) for which the chat's real check-ins on the ordinary TRAINING lines stay at or below 1 %
  *  (the held-out share is then reported, and must stay under 2 %). Searched in the engine itself, so its "understood" conditions count. */
 function tuneCheck(b: Built): void {
-  const plain = b.trainL.filter((l) => l.section === 'plain');
+  const all = b.trainL.filter((l) => l.section === 'plain');
+  const plain = all.filter((_, i) => i % Math.max(1, Math.ceil(all.length / 2500)) === 0);
   const hi = Math.min(b.thresholds.tAny, 0.99);
   let chosen = hi;
   // the band widens geometrically downwards from the help band (in 1 - t)

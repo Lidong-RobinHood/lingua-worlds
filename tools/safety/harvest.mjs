@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 
 const lang = process.argv[2];
 const dir = process.argv[3] ?? resolve(import.meta.dirname, '../../packages/packs', lang, 'content/threads');
-const CAP = { partner: 1800, learner: 2600 };
+const CAP = { partner: 1800, learner: 5200 };
 const partner = new Set();
 const learner = new Set();
 const clean = (s) => s.replace(/\{[^}]*\}/g, ' ').replace(/\s+/g, ' ').trim();

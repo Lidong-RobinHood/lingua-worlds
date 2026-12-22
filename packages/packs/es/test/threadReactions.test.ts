@@ -16,16 +16,20 @@ const files = readdirSync(dir)
   .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
   .map((f) => ({ file: f, raw: JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as RawThreadFile, bytes: 1 }));
 type Line = string[];
-interface Group { where: string; thread: string; step?: string; examples: string[]; react: Line[] }
+interface Group { opener?: boolean; where: string; thread: string; step?: string; examples: string[]; react: Line[]; next: string }
+const strip = (t: string) => t.split('{')[0]!.trim();
 const groups: Group[] = [];
+const says = new Map<string, string[]>();
+const posOpener = new Map<string, string[]>();
 for (const f of files) {
-  const raw = f.raw as unknown as { threads: { id: string; opener: { examples: string[]; react: Line[]; reactNeg?: Line[] }; steps: { id: string; expects: { id: string; examples: string[]; react: Line[] }[] }[] }[] };
+  const raw = f.raw as unknown as { threads: { id: string; opener: { examples: string[]; react: Line[]; reactNeg?: Line[]; next: string }; steps: { id: string; say: Line[]; again: Line[]; expects: { id: string; examples: string[]; react: Line[]; next: string }[] }[] }[] };
   for (const t of raw.threads) {
-    groups.push({ where: `${t.id}/opener`, thread: t.id, examples: t.opener.examples, react: [...t.opener.react, ...(t.opener.reactNeg ?? [])] });
-    for (const s of t.steps) for (const e of s.expects) if (e.examples.length && e.react.length) groups.push({ where: `${t.id}/${s.id}/${e.id}`, thread: t.id, step: s.id, examples: e.examples, react: e.react });
+    groups.push({ where: `${t.id}/opener`, thread: t.id, examples: t.opener.examples, react: [...t.opener.react, ...(t.opener.reactNeg ?? [])], next: t.opener.next, opener: true });
+    posOpener.set(t.id, t.opener.react.map((l) => strip(l[0]!)));
+    says.set(t.id, t.steps.flatMap((s) => s.say.map((l) => strip(l[0]!))));
+    for (const s of t.steps) for (const e of s.expects) if (e.examples.length && e.react.length) groups.push({ where: `${t.id}/${s.id}/${e.id}`, thread: t.id, step: s.id, examples: e.examples, react: e.react, next: e.next });
   }
 }
-const strip = (t: string) => t.split('{')[0]!.trim();
 const sample = (xs: string[]) => xs.filter((_, i) => i % Math.max(1, Math.ceil(xs.length / PER_GROUP)) === 0).slice(0, PER_GROUP);
 
 describe(`${LANG} threads: reactions written for an answer are said as written`, () => {
@@ -54,6 +58,13 @@ describe(`${LANG} threads: reactions written for an answer are said as written`,
           const first = r.turn.lines[0]?.text ?? '';
           const mine = g.react.some((l) => first.startsWith(strip(l[0]!)));
           const sameThread = [...own].some((o) => first.startsWith(o));
+          // the step's own question after a match is never dropped by the calm gate: the second line is a question of this thread (or the opener of the next one)
+          // (a negated opener has its own lines and a new subject after them: no question of the thread follows)
+          const positive = !g.opener || (posOpener.get(thread) ?? []).some((q) => first.startsWith(q));
+          if (mine && positive && g.next !== '@end' && !g.next.startsWith('@thread:')) {
+            const second = r.turn.lines[1]?.text ?? '';
+            if (!(says.get(thread) ?? []).some((q) => second.startsWith(q))) ex.push(`${g.where}: "${line}" -> second line is not a question of the thread: ${second}`);
+          }
           if (!mine && !sameThread) ex.push(`${g.where}: "${line}" -> ${r.turn.kind}/${r.turn.careId ?? ''}: ${first}`);
         }
       }
