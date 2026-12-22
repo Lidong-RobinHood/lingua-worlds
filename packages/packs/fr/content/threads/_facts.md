@@ -27,3 +27,6 @@ Déjà dans chat.json : Croix-Rousse, petite boutique, vit seule, voisine avec u
 - Soir : dîne vers huit heures ; lit un chapitre puis éteint ; se couche vers onze heures avec un dernier chapitre ; met un réveil, même le dimanche.
 - Journée pleine : les petites choses (appel, colis, message) ; cinq minutes avec un thé sur le balcon. Journée calme : sans réveil ni écran ; une soupe qui mijote en lisant.
 - Routine : aime savoir où sont ses clés ; changerait son heure de lever sans le faire. Jour préféré : vendredi (un verre avec Inès).
+## travel
+- Marseille : les bateaux au petit matin (voyage fait, avec la mer qu’elle voudrait revoir). Turin : arcades, cafés, petite place avec une fontaine trouvée en se perdant ; elle y habiterait un mois, pas toute l’année. Elle voyage souvent trois ou quatre jours ; prépare une liste de cafés et de librairies ; prend le train (week-ends et vacances), regarde par la fenêtre puis lit.
+- Valise : un petit sac ; oublie toujours son parapluie. Hôtel : regarde d’abord par la fenêtre ; dort bien mais jamais la première nuit. Plage : nage un peu, préfère regarder les vagues, à l’ombre avec un chapeau. Montagne : quatre ou cinq heures de marche, eau + pull + sandwich. Perdue : demande à la première boulangerie.

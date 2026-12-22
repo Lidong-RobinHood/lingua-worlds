@@ -1,0 +1,918 @@
+{
+ "version": 1,
+ "topic": "travel",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "le-train",
+   "level": "A1",
+   "title": [
+    "Le train",
+    "The train",
+    "Der Zug",
+    "火车"
+   ],
+   "opener": {
+    "examples": [
+     "je prends le train",
+     "j'aime le train",
+     "je voyage en train",
+     "je prends le train tous les jours",
+     "le train est en retard",
+     "j'ai pris le train hier",
+     "je vais à la gare",
+     "je préfère le train à l'avion",
+     "j'adore voyager en train"
+    ],
+    "react": [
+     [
+      "Le train, c’est le seul moyen de voyager en regardant dehors.",
+      "The train is the only way to travel while looking outside.",
+      "Der Zug ist die einzige Art zu reisen und dabei nach draußen zu schauen.",
+      "火车，是唯一能一边旅行一边看窗外的方式。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Un train qui traîne, ça apprend la patience.",
+      "A train that drags teaches patience.",
+      "Ein Zug, der trödelt, lehrt Geduld.",
+      "火车晚点，也是在练耐心。"
+     ]
+    ],
+    "keys": [
+     [
+      "train",
+      "trains",
+      "gare"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu prends le train souvent ?",
+       "Do you take the train often?",
+       "Fährst du oft mit dem Zug?",
+       "你常坐火车吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Le train, c’est pour toi tous les jours, ou parfois ?",
+       "The train, is it every day for you, or sometimes?",
+       "Der Zug, ist er für dich täglich oder manchmal?",
+       "火车对你来说是每天，还是偶尔？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "examples": [
+        "oui",
+        "souvent",
+        "tous les jours",
+        "chaque jour",
+        "très souvent",
+        "oui, tous les jours",
+        "presque tous les jours",
+        "oui, souvent",
+        "chaque semaine",
+        "oui, chaque matin"
+       ],
+       "react": [
+        [
+         "Un habitué du train connaît chaque gare.",
+         "A regular knows every station.",
+         "Ein Stammfahrgast kennt jeden Bahnhof.",
+         "常坐火车的人，每个车站都熟。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "seldom",
+       "examples": [
+        "non",
+        "rarement",
+        "parfois",
+        "de temps en temps",
+        "pas souvent",
+        "une fois par an",
+        "peu",
+        "pour les vacances",
+        "seulement en vacances",
+        "presque jamais",
+        "jamais",
+        "un peu"
+       ],
+       "react": [
+        [
+         "Un train plus rare, c’est aussi une petite fête.",
+         "A rarer train is also a little celebration.",
+         "Ein selteneres Zugfahren ist auch ein kleines Fest.",
+         "难得坐一次火车，也像一个小节日。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, le train, c’est surtout pour les week-ends et les vacances.",
+       "For me the train is mostly for weekends and holidays.",
+       "Für mich ist der Zug vor allem für Wochenenden und Ferien.",
+       "对我来说，火车主要是周末和假期用。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque voyage en train a sa petite histoire.",
+       "Every train journey has its little story.",
+       "Jede Zugfahrt hat ihre kleine Geschichte.",
+       "每趟火车旅程都有自己的小故事。"
+      ],
+      [
+       "Je note, ça dit comment tu te déplaces.",
+       "I note it, it says how you get around.",
+       "Das merke ich mir, es sagt, wie du dich fortbewegst.",
+       "我记下了，这说明你怎么出行。"
+      ],
+      [
+       "Le bruit des rails, c’est un bon fond sonore.",
+       "The noise of the rails is a good soundtrack.",
+       "Das Geräusch der Schienen ist eine gute Geräuschkulisse.",
+       "铁轨的声音，是个不错的背景音。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu regardes par la fenêtre, ou tu lis ?",
+       "Do you look out of the window, or read?",
+       "Schaust du aus dem Fenster, oder liest du?",
+       "你是看窗外，还是看书？"
+      ]
+     ],
+     "again": [
+      [
+       "Dans le train, tu fais quoi ?",
+       "In the train, what do you do?",
+       "Was machst du im Zug?",
+       "在火车上你做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "window",
+       "examples": [
+        "je regarde par la fenêtre",
+        "la fenêtre",
+        "je regarde dehors",
+        "le paysage",
+        "je regarde le paysage",
+        "dehors",
+        "par la fenêtre",
+        "je regarde les champs",
+        "je regarde les gens",
+        "les montagnes",
+        "la campagne",
+        "je rêve"
+       ],
+       "react": [
+        [
+         "Le paysage défile comme un film sans paroles.",
+         "The scenery passes like a film without words.",
+         "Die Landschaft zieht vorbei wie ein Film ohne Worte.",
+         "窗外的风景，像一部没有台词的电影。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "je lis",
+        "un livre",
+        "je lis un livre",
+        "un magazine",
+        "le journal",
+        "un roman",
+        "je lis un journal",
+        "je lis mon livre",
+        "un livre audio",
+        "je lis des articles",
+        "ma tablette",
+        "un livre électronique"
+       ],
+       "react": [
+        [
+         "Dans un train, un livre avance deux fois plus vite.",
+         "In a train, a book moves twice as fast.",
+         "In einem Zug kommt man mit einem Buch doppelt so schnell voran.",
+         "在火车上，书读起来好像翻倍地快。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "je dors",
+        "j'écoute de la musique",
+        "je travaille",
+        "je parle",
+        "je regarde mon téléphone",
+        "je mange",
+        "je joue",
+        "je regarde un film",
+        "je me repose",
+        "j'écoute un podcast",
+        "je fais une sieste",
+        "j'écris"
+       ],
+       "react": [
+        [
+         "Un train, c’est aussi un bon endroit pour ne rien faire.",
+         "A train is also a good place to do nothing.",
+         "Ein Zug ist auch ein guter Ort, um nichts zu tun.",
+         "火车也是个适合什么都不做的好地方。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "any",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, je regarde par la fenêtre, puis je lis un peu.",
+       "I look out of the window, then read a little.",
+       "Ich schaue aus dem Fenster, dann lese ich ein bisschen.",
+       "我先看窗外，然后看一会儿书。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le trajet laisse le temps de tout faire, ou de rien.",
+       "The journey leaves time for everything, or nothing.",
+       "Die Fahrt lässt Zeit für alles oder nichts.",
+       "旅程里有时间做什么都行，或什么都不做。"
+      ],
+      [
+       "Je vois ça très bien, assise à côté de toi.",
+       "I see that very well, sitting next to you.",
+       "Ich sehe das sehr gut, neben dir sitzend.",
+       "我坐在你旁边，看得很清楚。"
+      ],
+      [
+       "Chacun a sa manière d’occuper le trajet.",
+       "Everyone has their way of filling the journey.",
+       "Jeder hat seine Art, die Fahrt zu füllen.",
+       "每个人有自己打发路途的方式。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-valise",
+   "level": "A1",
+   "title": [
+    "La valise",
+    "The suitcase",
+    "Der Koffer",
+    "行李箱"
+   ],
+   "opener": {
+    "examples": [
+     "je prépare ma valise",
+     "ma valise est trop lourde",
+     "j'ai oublié quelque chose dans ma valise",
+     "je voyage avec un petit sac",
+     "je fais mes valises",
+     "ma valise est prête",
+     "je prends beaucoup de choses en voyage",
+     "je voyage léger",
+     "j'ai trop de choses dans mon sac"
+    ],
+    "react": [
+     [
+      "Une valise, c’est une petite maison qu’on porte.",
+      "A suitcase is a little house you carry.",
+      "Ein Koffer ist ein kleines Haus, das man trägt.",
+      "行李箱，是一座可以提着走的小房子。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "valise",
+      "valises",
+      "bagage",
+      "bagages",
+      "sac"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu emportes beaucoup de choses ?",
+       "Do you take many things?",
+       "Nimmst du viele Sachen mit?",
+       "你带的东西多吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu pars léger, ou avec beaucoup d’affaires ?",
+       "Do you leave light, or with many things?",
+       "Reist du leicht, oder mit vielen Sachen?",
+       "你轻装出行，还是带很多东西？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "many",
+       "examples": [
+        "oui",
+        "beaucoup",
+        "oui, beaucoup",
+        "trop",
+        "trop de choses",
+        "beaucoup d'affaires",
+        "une grande valise",
+        "plein de choses",
+        "je prends tout",
+        "deux valises",
+        "oui, trop",
+        "je prends beaucoup"
+       ],
+       "react": [
+        [
+         "Beaucoup de choses, mais on a tout sous la main.",
+         "Many things, but everything is at hand.",
+         "Viele Sachen, aber man hat alles zur Hand.",
+         "东西多，但样样都在手边。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "few",
+       "examples": [
+        "non",
+        "peu",
+        "très peu",
+        "pas beaucoup",
+        "le minimum",
+        "un petit sac",
+        "juste l'essentiel",
+        "l'essentiel",
+        "je voyage léger",
+        "un sac à dos",
+        "un bagage à main",
+        "seulement quelques affaires"
+       ],
+       "react": [
+        [
+         "Peu de bagages, et on arrive plus vite partout.",
+         "Little luggage, and you arrive faster everywhere.",
+         "Wenig Gepäck, und man kommt überall schneller an.",
+         "行李少，到哪儿都更快。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, un petit sac, c’est tout.",
+       "Me, a small bag, that is all.",
+       "Ich, eine kleine Tasche, das ist alles.",
+       "我就一个小包，仅此而已。"
+      ]
+     ],
+     "taken": [
+      [
+       "On finit toujours par oublier un peu d’espace.",
+       "One always ends up forgetting a bit of space.",
+       "Am Ende vergisst man immer ein bisschen Platz.",
+       "总会忘了留出一点空位。"
+      ],
+      [
+       "Je note, chacun sa façon de faire sa valise.",
+       "I note it, everyone packs their own way.",
+       "Das merke ich mir, jeder packt auf seine Art.",
+       "我记下了，每个人收拾箱子的方式不同。"
+      ],
+      [
+       "Une valise bien faite, c’est un petit art.",
+       "A well-packed suitcase is a little art.",
+       "Ein gut gepackter Koffer ist eine kleine Kunst.",
+       "收拾得好的箱子，是门小艺术。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Il y a un objet que tu oublies toujours ?",
+       "Is there an object you always forget?",
+       "Gibt es einen Gegenstand, den du immer vergisst?",
+       "有没有一样东西你总是忘带？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu oublies quoi, d’habitude ?",
+       "What do you usually forget?",
+       "Was vergisst du normalerweise?",
+       "你通常忘带什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "charger",
+       "examples": [
+        "mon chargeur",
+        "le chargeur",
+        "le téléphone",
+        "mon téléphone",
+        "mes lunettes",
+        "mon adaptateur",
+        "mes clés",
+        "mon passeport",
+        "mes papiers",
+        "les écouteurs",
+        "mon livre",
+        "la batterie"
+       ],
+       "react": [
+        [
+         "Un chargeur oublié, et le voyage commence par une course.",
+         "A forgotten charger and the trip begins with a dash.",
+         "Ein vergessenes Ladegerät, und die Reise beginnt mit einem Sprint.",
+         "忘了充电器，旅程就从一阵小跑开始。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "clothes",
+       "examples": [
+        "des vêtements",
+        "mes chaussettes",
+        "mon pull",
+        "un pull",
+        "mes chaussures",
+        "une veste",
+        "un manteau",
+        "mon maillot",
+        "mon chapeau",
+        "mes lunettes de soleil",
+        "des chaussettes",
+        "ma brosse à dents"
+       ],
+       "react": [
+        [
+         "Un vêtement oublié, on le remplace avec un souvenir.",
+         "A forgotten garment is replaced with a souvenir.",
+         "Ein vergessenes Kleidungsstück ersetzt man durch ein Andenken.",
+         "忘带的衣服，到那儿买件纪念品代替。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "rien",
+        "je n'oublie rien",
+        "je n'oublie jamais rien",
+        "rien du tout",
+        "non, rien",
+        "tout",
+        "je fais une liste",
+        "j'ai une liste",
+        "je ne sais pas",
+        "je note tout",
+        "je vérifie tout",
+        "j'oublie jamais"
+       ],
+       "react": [
+        [
+         "Une liste, et plus aucune surprise.",
+         "A list, and no more surprises.",
+         "Eine Liste, und keine Überraschungen mehr.",
+         "有张清单，就没有意外了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Mon parapluie, toujours.",
+       "My umbrella, always.",
+       "Meinen Regenschirm, immer.",
+       "我的雨伞，总是忘。"
+      ]
+     ],
+     "taken": [
+      [
+       "On oublie toujours le même type de choses.",
+       "One always forgets the same kind of things.",
+       "Man vergisst immer dieselbe Art von Dingen.",
+       "总是忘同一类东西。"
+      ],
+      [
+       "Un petit oubli, ça fait partie du voyage.",
+       "A little oversight is part of travelling.",
+       "Ein kleines Vergessen gehört zum Reisen.",
+       "小小的忘记，也是旅行的一部分。"
+      ],
+      [
+       "Je me reconnais un peu, j’oublie toujours quelque chose.",
+       "I recognise myself a bit, I always forget something.",
+       "Ich erkenne mich ein bisschen wieder, ich vergesse immer etwas.",
+       "我也有点像，总忘点什么。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-l-hotel",
+   "level": "A2",
+   "title": [
+    "Dormir ailleurs",
+    "Sleeping elsewhere",
+    "Woanders schlafen",
+    "在外过夜"
+   ],
+   "opener": {
+    "examples": [
+     "je dors à l'hôtel",
+     "j'ai réservé un hôtel",
+     "on dort chez des amis",
+     "je loge dans un petit hôtel",
+     "mon hôtel est près de la gare",
+     "je dors chez un ami en voyage",
+     "j'ai dormi dans un bel hôtel",
+     "j'ai trouvé une chambre chez l'habitant",
+     "on va dormir dans un camping"
+    ],
+    "react": [
+     [
+      "Dormir ailleurs, c’est déjà un peu voyager.",
+      "Sleeping elsewhere is already a bit of travelling.",
+      "Woanders zu schlafen ist schon ein bisschen Reisen.",
+      "睡在别处，已经算是在旅行了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "hôtel",
+      "hotel",
+      "auberge",
+      "camping",
+      "chez l'habitant",
+      "chambre d'hôtes",
+      "loger",
+      "logement",
+      "dors",
+      "dormi"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu fais quoi en arrivant ?",
+       "What do you do on arriving?",
+       "Was machst du bei der Ankunft?",
+       "到了以后你先做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Quand tu arrives, tu commences par quoi ?",
+       "When you arrive, what do you start with?",
+       "Wenn du ankommst, womit fängst du an?",
+       "到了以后你从什么开始？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "unpack",
+       "examples": [
+        "je défais ma valise",
+        "je range mes affaires",
+        "je pose mes affaires",
+        "je dépose mes valises",
+        "je range",
+        "je m'installe",
+        "j'installe mes affaires",
+        "je défais mon sac",
+        "je range tout",
+        "je mets mes affaires dans l'armoire"
+       ],
+       "react": [
+        [
+         "S’installer d’abord, c’est se sentir chez soi plus vite.",
+         "Settling first makes you feel at home sooner.",
+         "Sich zuerst einzurichten lässt einen schneller heimisch fühlen.",
+         "先安顿下来，就更快有家的感觉。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "explore",
+       "examples": [
+        "je sors",
+        "je me promène",
+        "je visite",
+        "je vais me promener",
+        "je pars explorer",
+        "je fais un tour",
+        "je sors me promener",
+        "je vais voir la ville",
+        "je cherche un café",
+        "je vais manger",
+        "je sors dehors",
+        "j'explore"
+       ],
+       "react": [
+        [
+         "Sortir tout de suite, c’est la bonne curiosité.",
+         "Going out right away is the right curiosity.",
+         "Gleich hinauszugehen ist die richtige Neugier.",
+         "马上出门，是好奇心使然。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "je me repose",
+        "je dors",
+        "je fais une sieste",
+        "je prends une douche",
+        "une douche",
+        "je m'allonge",
+        "je me détends",
+        "un peu de repos",
+        "je me couche",
+        "je prends un bain",
+        "je ferme les yeux"
+       ],
+       "react": [
+        [
+         "Après un voyage, un peu de repos, c’est sage.",
+         "After a journey, a little rest is wise.",
+         "Nach einer Reise ist ein bisschen Ruhe klug.",
+         "旅途之后，先歇一下，很明智。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, d’abord, je regarde par la fenêtre pour voir la vue.",
+       "First, I look out of the window to see the view.",
+       "Zuerst schaue ich aus dem Fenster, um die Aussicht zu sehen.",
+       "我先看窗外，看看景色。"
+      ]
+     ],
+     "taken": [
+      [
+       "Les premières minutes donnent le ton du séjour.",
+       "The first minutes set the tone of the stay.",
+       "Die ersten Minuten geben dem Aufenthalt den Ton.",
+       "刚到的头几分钟，决定了整个停留的基调。"
+      ],
+      [
+       "Chaque arrivée a son petit rituel.",
+       "Every arrival has its little ritual.",
+       "Jede Ankunft hat ihr kleines Ritual.",
+       "每次抵达都有自己的小仪式。"
+      ],
+      [
+       "Je comprends, on a tous nos habitudes.",
+       "I understand, we all have our habits.",
+       "Ich verstehe, wir alle haben unsere Gewohnheiten.",
+       "明白，我们都有自己的习惯。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu dors bien en voyage ?",
+       "Do you sleep well when travelling?",
+       "Schläfst du gut auf Reisen?",
+       "旅行时你睡得好吗？"
+      ]
+     ],
+     "again": [
+      [
+       "La première nuit, ça se passe comment ?",
+       "The first night, how does it go?",
+       "Wie ist die erste Nacht?",
+       "第一个晚上过得怎么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, très bien",
+        "très bien",
+        "comme un bébé",
+        "oui, sans problème",
+        "oui, toujours",
+        "très bien, partout",
+        "oui, partout",
+        "sans problème",
+        "je dors partout",
+        "oui, bien",
+        "oui, même mieux"
+       ],
+       "react": [
+        [
+         "Dormir partout, c’est une vraie chance pour voyager.",
+         "Sleeping anywhere is real luck for travelling.",
+         "Überall schlafen zu können ist ein echtes Glück beim Reisen.",
+         "到哪儿都睡得着，旅行时真是福气。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "pas très bien",
+        "mal",
+        "non, mal",
+        "pas toujours",
+        "difficilement",
+        "non, pas bien",
+        "j'ai du mal",
+        "la première nuit",
+        "pas la première nuit",
+        "non, c'est difficile"
+       ],
+       "react": [
+        [
+         "Un nouveau lit, il faut le temps de le connaître.",
+         "A new bed needs time to get to know.",
+         "Ein neues Bett muss man erst kennenlernen.",
+         "陌生的床，需要时间熟悉。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Oui, mais jamais la première nuit.",
+       "Yes, but never the first night.",
+       "Ja, aber nie in der ersten Nacht.",
+       "睡得好，不过头一晚除外。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque lit a son caractère.",
+       "Every bed has its character.",
+       "Jedes Bett hat seinen Charakter.",
+       "每张床都有自己的脾气。"
+      ],
+      [
+       "Je note, c’est un détail qui compte beaucoup.",
+       "I note it, it is a detail that counts a lot.",
+       "Das merke ich mir, es ist ein Detail, das viel zählt.",
+       "我记下了，这个细节很重要。"
+      ],
+      [
+       "On s’habitue vite quand on est fatigué.",
+       "One gets used to it fast when tired.",
+       "Man gewöhnt sich schnell, wenn man müde ist.",
+       "累了的时候，很快就习惯了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

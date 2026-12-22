@@ -1,0 +1,911 @@
+{
+ "version": 1,
+ "topic": "travel",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "voyage-fait",
+   "level": "A2",
+   "title": [
+    "Un voyage que j’ai fait",
+    "A trip I made",
+    "Eine Reise, die ich gemacht habe",
+    "我去过的一次旅行"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai fait un voyage",
+     "je suis allé en Italie",
+     "j'ai visité Lisbonne",
+     "l'année dernière j'ai fait un grand voyage",
+     "je suis allée à la mer",
+     "l'année dernière je suis allé en Espagne",
+     "je suis allé à Rome",
+     "hier j'ai visité une ville",
+     "l'année dernière j'ai passé mes vacances en Grèce",
+     "j'ai fait un voyage en train"
+    ],
+    "react": [
+     [
+      "Un voyage, ça se raconte de plus en plus beau avec le temps.",
+      "A trip gets told more beautifully with time.",
+      "Eine Reise wird mit der Zeit immer schöner erzählt.",
+      "旅行的故事，时间越久，讲得越美。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "voyage",
+      "voyagé",
+      "voyage",
+      "parti",
+      "partie",
+      "allé",
+      "allée",
+      "visité",
+      "vacances",
+      "rentré",
+      "rentrée"
+     ]
+    ]
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce qui t’a le plus marqué, là-bas ?",
+       "What struck you most, there?",
+       "Was hat dich dort am meisten beeindruckt?",
+       "在那里什么最让你难忘？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a une chose dont tu te souviens surtout ?",
+       "Is there one thing you mostly remember?",
+       "Gibt es etwas, woran du dich besonders erinnerst?",
+       "有没有哪件事你记得特别清楚？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "la nourriture",
+        "la cuisine",
+        "les repas",
+        "les plats",
+        "un plat",
+        "la cuisine locale",
+        "le pain",
+        "les marchés",
+        "le marché",
+        "le fromage",
+        "les gâteaux",
+        "le café"
+       ],
+       "react": [
+        [
+         "Un voyage se goûte avant de se visiter.",
+         "A trip is tasted before it is visited.",
+         "Eine Reise schmeckt man, bevor man sie besichtigt.",
+         "旅行是先尝出来，再去逛的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "place",
+       "examples": [
+        "la ville",
+        "les rues",
+        "les maisons",
+        "les bâtiments",
+        "la mer",
+        "la plage",
+        "les montagnes",
+        "le paysage",
+        "les paysages",
+        "la vieille ville",
+        "les monuments",
+        "l'architecture"
+       ],
+       "react": [
+        [
+         "Un paysage qu’on garde en mémoire, c’est le meilleur souvenir.",
+         "A landscape kept in memory is the best souvenir.",
+         "Eine Landschaft, die man im Gedächtnis behält, ist das beste Andenken.",
+         "留在记忆里的风景，是最好的纪念品。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "les gens",
+        "les habitants",
+        "une rencontre",
+        "une personne",
+        "des amis",
+        "les rencontres",
+        "l'accueil",
+        "les voisins",
+        "la gentillesse",
+        "les sourires",
+        "les gens du coin",
+        "un chauffeur"
+       ],
+       "react": [
+        [
+         "Les rencontres font souvent le vrai voyage.",
+         "Encounters often make the real trip.",
+         "Begegnungen machen oft die wahre Reise aus.",
+         "旅途中的相遇，常常才是真正的旅行。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, à Marseille, ce sont les bateaux au petit matin.",
+       "For me, in Marseille, it is the boats early in the morning.",
+       "Bei mir sind es in Marseille die Boote am frühen Morgen.",
+       "我在马赛，印象最深的是清晨的小船。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un souvenir précis vaut mieux qu’une longue liste.",
+       "One precise memory beats a long list.",
+       "Eine genaue Erinnerung ist besser als eine lange Liste.",
+       "一个清晰的回忆，胜过一长串清单。"
+      ],
+      [
+       "Je me promène un peu dans ta mémoire.",
+       "I stroll a little through your memory.",
+       "Ich spaziere ein wenig durch deine Erinnerung.",
+       "我在你的记忆里走了一小圈。"
+      ],
+      [
+       "Un petit détail, et tout le voyage revient.",
+       "A little detail, and the whole trip comes back.",
+       "Ein kleines Detail, und die ganze Reise kommt zurück.",
+       "一个小细节，整个旅程就回来了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu referais ce voyage ?",
+       "Would you make that trip again?",
+       "Würdest du diese Reise noch einmal machen?",
+       "你会再走一次这趟旅行吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Cet endroit te donne envie d’y retourner ?",
+       "Does that place make you want to go back?",
+       "Macht dir dieser Ort Lust, zurückzukehren?",
+       "那个地方让你想再回去吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, volontiers",
+        "bien sûr",
+        "avec plaisir",
+        "oui, certainement",
+        "oui, un jour",
+        "oui, c'était super",
+        "oui, j'aimerais",
+        "oui, sans hésiter",
+        "oui, demain",
+        "j'y retournerai"
+       ],
+       "react": [
+        [
+         "On retourne là où on a laissé un petit morceau de soi.",
+         "You return to where you left a little piece of yourself.",
+         "Man kehrt dorthin zurück, wo man ein Stück von sich gelassen hat.",
+         "人会回到曾留下一小块自己的地方。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "plutôt non",
+        "je ne crois pas",
+        "non, une fois suffit",
+        "non, je préfère découvrir autre chose",
+        "non, j'ai vu ce que je voulais",
+        "pas sûr",
+        "non, je veux voir autre chose",
+        "non, jamais"
+       ],
+       "react": [
+        [
+         "Chaque voyage ne se fait qu’une fois, finalement.",
+         "Every trip is really only made once.",
+         "Jede Reise macht man im Grunde nur einmal.",
+         "每趟旅行其实都只有一次。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Oui, j’y retournerais pour revoir la mer.",
+       "Yes, I would go back to see the sea again.",
+       "Ja, ich würde zurückkehren, um das Meer wiederzusehen.",
+       "会，我想再去看一次海。"
+      ]
+     ],
+     "taken": [
+      [
+       "Revenir ou pas, c’est une affaire de cœur.",
+       "Returning or not is a matter of the heart.",
+       "Zurückzukehren oder nicht ist eine Herzenssache.",
+       "回不回去，是心里的事。"
+      ],
+      [
+       "Je note, c’est une belle réponse.",
+       "I note it, a nice answer.",
+       "Das merke ich mir, eine schöne Antwort.",
+       "我记下了，这个回答很好。"
+      ],
+      [
+       "On le saura vraiment le jour où l’occasion se présentera.",
+       "One will really know the day the chance arises.",
+       "Man weiß es wirklich erst, wenn sich die Gelegenheit bietet.",
+       "真有机会的时候，才会知道答案。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voyage-prevu",
+   "level": "A2",
+   "title": [
+    "Un voyage en préparation",
+    "A trip in preparation",
+    "Eine Reise in Planung",
+    "筹备中的旅行"
+   ],
+   "opener": {
+    "examples": [
+     "je vais partir en voyage",
+     "je pars en vacances bientôt",
+     "je vais visiter Rome",
+     "je vais préparer un voyage",
+     "l'année prochaine je vais voyager",
+     "je vais partir au Japon",
+     "on va partir à la mer cet été",
+     "je vais voyager bientôt",
+     "je vais bientôt partir"
+    ],
+    "react": [
+     [
+      "Un voyage qu’on prépare, on le fait déjà un peu dans sa tête.",
+      "A trip you prepare, you already take a little in your head.",
+      "Eine Reise, die man vorbereitet, macht man schon ein bisschen im Kopf.",
+      "在筹备的旅行，已经在脑子里走了一部分。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "voyage",
+      "voyager",
+      "partir",
+      "pars",
+      "vacances",
+      "visiter"
+     ]
+    ]
+   },
+   "when": "plan",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu pars pour combien de temps ?",
+       "For how long are you leaving?",
+       "Für wie lange fährst du weg?",
+       "你打算出去多久？"
+      ]
+     ],
+     "again": [
+      [
+       "Ce sera un long voyage, ou un court ?",
+       "Will it be a long trip, or a short one?",
+       "Wird es eine lange Reise oder eine kurze?",
+       "这会是一次长途，还是短途旅行？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "quelques jours",
+        "trois jours",
+        "deux jours",
+        "un week-end",
+        "trois ou quatre jours",
+        "pas longtemps",
+        "peu de temps",
+        "un long week-end",
+        "quatre jours",
+        "une petite semaine",
+        "court"
+       ],
+       "react": [
+        [
+         "Un court voyage, c’est une respiration.",
+         "A short trip is a breath.",
+         "Eine kurze Reise ist ein Atemholen.",
+         "短途旅行，就像换口气。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "week",
+       "examples": [
+        "une semaine",
+        "huit jours",
+        "dix jours",
+        "deux semaines",
+        "quinze jours",
+        "une semaine environ",
+        "une dizaine de jours",
+        "une quinzaine",
+        "deux semaines environ",
+        "sept jours"
+       ],
+       "react": [
+        [
+         "Une semaine, on a le temps de s’installer dans le voyage.",
+         "In a week you have time to settle into the trip.",
+         "In einer Woche hat man Zeit, sich in die Reise einzufinden.",
+         "一周的话，有时间慢慢融进旅程。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "un mois",
+        "plusieurs semaines",
+        "longtemps",
+        "trois semaines",
+        "deux mois",
+        "très longtemps",
+        "une longue durée",
+        "je ne sais pas",
+        "un long voyage",
+        "toute l'été",
+        "plusieurs mois"
+       ],
+       "react": [
+        [
+         "Un long voyage change un peu celui qui part.",
+         "A long trip changes the one who leaves a little.",
+         "Eine lange Reise verändert den, der aufbricht, ein wenig.",
+         "长途旅行，会让出发的人变一点点。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, je pars souvent trois ou quatre jours, pas plus.",
+       "I often leave for three or four days, no more.",
+       "Ich fahre oft drei oder vier Tage, nicht mehr.",
+       "我常常出去三四天，不会更久。"
+      ]
+     ],
+     "taken": [
+      [
+       "La durée donne déjà la couleur du voyage.",
+       "The length already gives the colour of the trip.",
+       "Die Dauer gibt der Reise schon ihre Farbe.",
+       "时间长短，已经决定了旅行的色调。"
+      ],
+      [
+       "Je note, ça aide à voir le voyage.",
+       "I note it, it helps to see the trip.",
+       "Das merke ich mir, es hilft, sich die Reise vorzustellen.",
+       "我记下了，这样我能想象这趟旅行。"
+      ],
+      [
+       "Le départ approche, on le sent presque.",
+       "The departure is near, you can almost feel it.",
+       "Die Abreise naht, man spürt es fast.",
+       "出发的日子近了，几乎能感觉到。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu as déjà préparé quelque chose ?",
+       "Have you already prepared something?",
+       "Hast du schon etwas vorbereitet?",
+       "你已经准备了什么吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as déjà commencé à t’organiser ?",
+       "Have you already started to get organised?",
+       "Hast du schon angefangen, dich zu organisieren?",
+       "你已经开始安排了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, un peu",
+        "j'ai déjà commencé",
+        "oui, j'ai tout préparé",
+        "j'ai fait ma valise",
+        "j'ai un plan",
+        "oui, j'ai cherché des idées",
+        "j'ai fait une liste",
+        "un itinéraire",
+        "oui, un programme",
+        "j'ai lu des guides",
+        "j'ai acheté un guide"
+       ],
+       "react": [
+        [
+         "Un plan, même petit, rend le voyage plus concret.",
+         "A plan, even a small one, makes the trip more concrete.",
+         "Ein Plan, selbst ein kleiner, macht die Reise greifbarer.",
+         "哪怕只是个小计划，也让旅行更具体。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas encore",
+        "pas du tout",
+        "non, rien",
+        "je n'ai rien préparé",
+        "pas encore commencé",
+        "je verrai plus tard",
+        "non, on verra sur place",
+        "je m'y prends au dernier moment",
+        "je prépare toujours au dernier moment"
+       ],
+       "react": [
+        [
+         "Partir à l’aventure, ça laisse la place aux surprises.",
+         "Leaving for adventure leaves room for surprises.",
+         "Ins Abenteuer aufzubrechen lässt Platz für Überraschungen.",
+         "随性出发，就给惊喜留了位置。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, je prépare toujours une petite liste de cafés et de librairies.",
+       "I always prepare a little list of cafés and bookshops.",
+       "Ich bereite immer eine kleine Liste mit Cafés und Buchhandlungen vor.",
+       "我总会列一张小清单，写上咖啡馆和书店。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chacun prépare un voyage à sa façon.",
+       "Everyone prepares a trip in their own way.",
+       "Jeder bereitet eine Reise auf seine Art vor.",
+       "每个人筹备旅行的方式不同。"
+      ],
+      [
+       "Une bonne préparation fait déjà partie du plaisir.",
+       "Good preparation is already part of the pleasure.",
+       "Eine gute Vorbereitung gehört schon zum Vergnügen.",
+       "好好准备，本身就是乐趣的一部分。"
+      ],
+      [
+       "Je vois, ça commence à prendre forme.",
+       "I see, it is starting to take shape.",
+       "Ich verstehe, es nimmt langsam Gestalt an.",
+       "明白，已经渐渐有模样了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ville-aimee",
+   "level": "B1",
+   "title": [
+    "Une ville que j’aime",
+    "A city I like",
+    "Eine Stadt, die ich mag",
+    "一座我喜欢的城市"
+   ],
+   "opener": {
+    "examples": [
+     "j'adore Paris",
+     "ma ville préférée est Rome",
+     "j'aime beaucoup Barcelone",
+     "il y a une ville que j'aime beaucoup",
+     "j'ai une ville préférée",
+     "j'adore cette ville",
+     "ma ville favorite est Lyon",
+     "j'aime beaucoup Amsterdam"
+    ],
+    "react": [
+     [
+      "Chaque ville aimée a une rue qu’on retrouve les yeux fermés.",
+      "Every loved city has a street you can find with your eyes closed.",
+      "Jede geliebte Stadt hat eine Straße, die man mit geschlossenen Augen findet.",
+      "每座爱上的城市，都有一条闭着眼也能找到的街。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "ville",
+      "ville préférée",
+      "ville favorite",
+      "adore",
+      "aime beaucoup"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu aimes là-bas ?",
+       "What do you like there?",
+       "Was magst du dort?",
+       "你喜欢那里的什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui te plaît dans cette ville ?",
+       "What do you like in that city?",
+       "Was gefällt dir an dieser Stadt?",
+       "你喜欢这座城市什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "atmosphere",
+       "examples": [
+        "l'ambiance",
+        "l'atmosphère",
+        "les gens",
+        "la vie",
+        "l'énergie",
+        "la vie nocturne",
+        "l'esprit",
+        "la douceur",
+        "le rythme",
+        "la liberté",
+        "l'ambiance des rues",
+        "le côté vivant"
+       ],
+       "react": [
+        [
+         "L’ambiance d’une ville, c’est ce qu’on ne peut pas photographier.",
+         "A city’s atmosphere is what you cannot photograph.",
+         "Die Atmosphäre einer Stadt kann man nicht fotografieren.",
+         "一座城市的氛围，是拍不下来的东西。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "monuments",
+       "examples": [
+        "les monuments",
+        "l'histoire",
+        "les musées",
+        "les vieilles rues",
+        "les églises",
+        "l'architecture",
+        "les bâtiments",
+        "la vieille ville",
+        "les places",
+        "les ponts",
+        "le patrimoine",
+        "les rues anciennes"
+       ],
+       "react": [
+        [
+         "Les vieilles pierres racontent leur propre histoire.",
+         "Old stones tell their own story.",
+         "Alte Steine erzählen ihre eigene Geschichte.",
+         "老石头自会讲自己的故事。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "la nourriture",
+        "les restaurants",
+        "la cuisine",
+        "les cafés",
+        "le café",
+        "les terrasses",
+        "les marchés",
+        "les glaces",
+        "le chocolat",
+        "les boulangeries",
+        "le vin",
+        "la gastronomie"
+       ],
+       "react": [
+        [
+         "On connaît une ville par ses tables.",
+         "You know a city by its tables.",
+         "Eine Stadt kennt man durch ihre Tische.",
+         "要认识一座城市，看它的餐桌就行。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, j’aime Turin, ses arcades et ses cafés.",
+       "I like Turin, its arcades and its cafés.",
+       "Ich mag Turin, seine Arkaden und seine Cafés.",
+       "我喜欢都灵，喜欢它的拱廊和咖啡馆。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque ville a un petit secret pour ceux qui l’aiment.",
+       "Every city has a little secret for those who love it.",
+       "Jede Stadt hat ein kleines Geheimnis für die, die sie lieben.",
+       "每座城市，都为爱它的人藏着一个小秘密。"
+      ],
+      [
+       "Je comprends mieux pourquoi tu y penses.",
+       "I understand better why you think of it.",
+       "Ich verstehe besser, warum du daran denkst.",
+       "我更明白你为什么会想着它了。"
+      ],
+      [
+       "On aime une ville comme on aime une personne : pour des riens.",
+       "You love a city as you love a person: for trifles.",
+       "Man liebt eine Stadt wie einen Menschen: wegen Kleinigkeiten.",
+       "爱一座城，就像爱一个人：为的是些小事。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu y habiterais ?",
+       "Would you live there?",
+       "Würdest du dort wohnen?",
+       "你会住在那里吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu pourrais y vivre, un jour ?",
+       "Could you live there, one day?",
+       "Könntest du eines Tages dort leben?",
+       "你有一天能在那里生活吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, volontiers",
+        "bien sûr",
+        "oui, un jour",
+        "oui, j'aimerais",
+        "oui, sans hésiter",
+        "oui, avec plaisir",
+        "oui, pourquoi pas",
+        "oui, je rêve d'y habiter",
+        "j'aimerais bien",
+        "je pourrais"
+       ],
+       "react": [
+        [
+         "Habiter une ville qu’on aime, c’est la voir autrement chaque jour.",
+         "Living in a city you love means seeing it differently every day.",
+         "In einer geliebten Stadt zu wohnen heißt, sie jeden Tag anders zu sehen.",
+         "住在爱的城市，每天都能看到它不同的样子。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "plutôt non",
+        "non, c'est mieux en vacances",
+        "je ne crois pas",
+        "je préfère y aller en vacances",
+        "non, j'aime ma ville",
+        "non, je préfère rester chez moi",
+        "non, trop de monde",
+        "non, ce serait trop",
+        "non, je préfère la visiter"
+       ],
+       "react": [
+        [
+         "Certaines villes sont faites pour les visites.",
+         "Some cities are made for visits.",
+         "Manche Städte sind für Besuche gemacht.",
+         "有些城市，天生适合造访。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Pas toute l’année, mais un mois, oui.",
+       "Not all year, but one month, yes.",
+       "Nicht das ganze Jahr, aber einen Monat, ja.",
+       "不会住一整年，但住一个月，可以。"
+      ]
+     ],
+     "taken": [
+      [
+       "On ne sait jamais avant d’y avoir vécu un peu.",
+       "You never know before having lived there a little.",
+       "Man weiß es nie, bevor man dort ein wenig gelebt hat.",
+       "没住过，是永远不知道的。"
+      ],
+      [
+       "Entre y passer et y vivre, il y a un monde.",
+       "Between passing and living there, there is a world.",
+       "Zwischen Durchreisen und Dort-Leben liegt eine Welt.",
+       "路过和居住，差得很远。"
+      ],
+      [
+       "Je note, c’est une très belle réponse.",
+       "I note it, a very nice answer.",
+       "Das merke ich mir, eine sehr schöne Antwort.",
+       "我记下了，这个回答很好。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
