@@ -102,7 +102,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return (!l.text.includes('{name}') || !!s.name) && (!l.text.includes('{place}') || !!s.place) && (!l.text.includes('{word}') || !!s.word);
   }
   private fill(l: ChatLine, s: { name?: string; place?: string; word?: string }): TutorText {
-    const sub = (x: string) => x.replace(/\{name\}/g, s.name ?? '').replace(/\{place\}/g, s.place ?? '').replace(/\{word\}/g, s.word ?? '');
+    const safe = { name: clean(s.name ?? '', 40), place: clean(s.place ?? '', 40), word: clean(s.word ?? '', 40) };
+    const sub = (x: string) => x.replace(/\{(name|place|word)\}/g, (_m, k: 'name' | 'place' | 'word') => safe[k]);
     const gloss: Record<string, string> = {};
     for (const [k, v] of Object.entries(l.gloss)) gloss[k] = sub(v);
     return { text: sub(l.text), gloss, ...(l.audio && !/\{(name|place|word)\}/.test(l.text) ? { audio: l.audio } : {}) };

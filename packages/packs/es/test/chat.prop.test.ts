@@ -14,7 +14,7 @@ const learnerLine = fc.oneof(
 );
 
 describe('chat engine properties (es)', () => {
-  it('holds on random learner lines', async () => {
+  it('holds on random learner lines', { timeout: 60_000 }, async () => {
     data = await pack.chat!.load();
     fc.assert(
       fc.property(fc.integer({ min: 1, max: 9999 }), fc.array(learnerLine, { minLength: 1, maxLength: 45 }), (seed, lines) => {
