@@ -11,3 +11,4 @@ export * from './PartnerRunner';
 export * from './chatTypes';
 export * from './ChatEngine';
 export * from './chatChecks';
+export * from './chatLines';

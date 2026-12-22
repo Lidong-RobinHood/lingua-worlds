@@ -129,6 +129,11 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   private any(line: Prepared, list: readonly string[]): boolean {
     return list.some((ph) => this.phrase(line, ph));
   }
+  /** at most three words (or eight characters without spaces): a greeting on its own */
+  private shortLine(raw: string): boolean {
+    const t = clean(raw, 40);
+    return NO_SPACE_SCRIPT.test(t) ? Array.from(t).length <= 12 : t.split(/\s+/).length <= 3;
+  }
   private short(line: Prepared): boolean {
     return line.chars || NO_SPACE_SCRIPT.test(line.dense) ? Array.from(line.dense).length <= 12 : line.tokens.length <= 4;
   }
@@ -176,8 +181,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     }
     hits.sort((a, b) => b.n - a.n);
     const mood: ChatMood = this.any(line, c.dislike) ? 'dislike' : this.any(line, c.like) ? 'like' : this.any(line, c.plan) ? 'plan' : this.any(line, c.past) ? 'past' : 'mention';
-    const asks = ABOUT_KEYS.filter((k) => this.data.about[k].ask.some((ph) => this.phrase(line, ph, false)) && !(k === 'name' && name) && !(k === 'from' && place));
-    const question = /[?？]/.test(raw) || c.ask.some((ph) => (NO_SPACE_SCRIPT.test(ph) || this.prep(ph).tokens.length > 1 ? this.phrase(line, ph) : this.startsWith(line, [ph])));
+    const asks = ABOUT_KEYS.filter((k) => this.data.about[k].ask.some((ph) => this.phrase(line, ph, false, 99)) && !(k === 'name' && name) && !(k === 'from' && place));
+    const question = /[?？]/.test(raw) || (!name && !place && c.ask.some((ph) => (NO_SPACE_SCRIPT.test(ph) || this.prep(ph).tokens.length > 1 ? this.phrase(line, ph) : this.startsWith(line, [ph]))));
     const short = this.short(line);
     const yes = short && this.startsWith(line, c.yes);
     const no = short && !yes && this.startsWith(line, c.no);
@@ -324,6 +329,12 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       first = this.general('placeKnown', slots());
       kind = 'place';
       skipFollow = true;
+    } else if (r.greet && r.mood === 'mention' && !r.feel && this.learnerTurns <= 2 && this.shortLine(raw)) {
+      first = this.general('greet', slots());
+      kind = 'greet';
+    } else if (r.feel && r.mood === 'mention') {
+      first = this.general(r.feel === 'good' ? 'feelGood' : 'feelBad', slots());
+      kind = 'feel';
     } else if (topic) {
       const pool = topic.react[r.mood];
       first = this.pick(pool, slots()) ?? this.pick(topic.react.mention, slots()) ?? this.general('ack', slots());
