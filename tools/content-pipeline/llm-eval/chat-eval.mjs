@@ -13,7 +13,7 @@ const limit = Number(opt('--limit', '99'));
 env.cacheDir = './cache';
 if (opt('--local')) { env.localModelPath = opt('--local'); env.allowRemoteModels = false; }
 const t0 = Date.now();
-const g = await pipeline('text-generation', model, { dtype: 'q4', device: 'cpu' });
+const g = await pipeline('text-generation', model, { dtype: 'q4', device: 'cpu', session_options: { intraOpNumThreads: Number(opt('--threads', '2')) } });
 const loadS = (Date.now() - t0) / 1000;
 const out = { model, loadS, chats: [] };
 let tokens = 0, ms = 0;
