@@ -5,7 +5,7 @@
 // switch, meaning and tap-a-word on demand, help in steps only when stuck (nothing is suggested up front), text or speech in.
 // No grade, no score, no review evidence, no mastery; the chat is kept in memory only and is gone when the screen closes.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ChatEngine, ChatHelp, ChatModel, ChatReply, ChatReport, PackChat, PartnerTurn, TutorText, askHelp, helpStep, missHelp, shownHelp, startHelp, touchHelp } from '@lw/core/tutor';
+import type { ChatEngine, ChatHelp, ChatModel, ChatReply, ChatReport, PackChat, PartnerTurn, TutorText, ThreadLibrary, openThreadLibrary, askHelp, helpStep, missHelp, shownHelp, startHelp, touchHelp } from '@lw/core/tutor';
 import type { HelpState, HelpStep } from '@lw/core/tutor';
 import type { LLM } from '@lw/core';
 import { AccentBar } from '../../ui/components/AccentBar';
@@ -23,7 +23,7 @@ import { GuidePortrait } from '../../ui/components/journey/Parts';
 import { useTPartner, type TPartner } from './useTPartner';
 import './partner.css';
 
-type Engine = { ChatEngine: typeof ChatEngine; ChatModel: typeof ChatModel; startHelp: typeof startHelp; helpStep: typeof helpStep; shownHelp: typeof shownHelp; askHelp: typeof askHelp; touchHelp: typeof touchHelp; missHelp: typeof missHelp };
+type Engine = { openThreadLibrary: typeof openThreadLibrary; ChatEngine: typeof ChatEngine; ChatModel: typeof ChatModel; startHelp: typeof startHelp; helpStep: typeof helpStep; shownHelp: typeof shownHelp; askHelp: typeof askHelp; touchHelp: typeof touchHelp; missHelp: typeof missHelp };
 /** What writes the replies now: the prepared small talk, a model on the device, or the learner's own cloud key. */
 type Source = 'prepared' | 'local' | 'cloud';
 interface Entry {
@@ -102,6 +102,7 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
 
   const [engine, setEngine] = useState<Engine | undefined>();
   const eng = useRef<ChatEngine | null>(null);
+  const threads = useRef<ThreadLibrary | undefined>(undefined);
   const model = useRef<ChatModel | null>(null);
   const chain = useRef<readonly LLM[]>([]);
   const helpState = useRef<HelpState | null>(null);
@@ -125,7 +126,14 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
 
   useEffect(() => {
     let live = true;
-    void Promise.all([import('@lw/core/tutor'), s.clips.prepare?.(lang), s.tts?.listVoices(tl).catch(() => [])]).then(([m, , voices]) => {
+    void Promise.all([import('@lw/core/tutor'), s.clips.prepare?.(lang), s.tts?.listVoices(tl).catch(() => [])]).then(async ([m, , voices]) => {
+      // ADR-0102: the language's small thread index (our own site, memory only); without it the small talk goes on as before
+      try {
+        const src = await s.threads?.();
+        threads.current = src ? await m.openThreadLibrary(src, lang) : undefined;
+      } catch {
+        threads.current = undefined;
+      }
       if (!live) return;
       setEngine(m);
       setClipsReady(true);
@@ -208,10 +216,12 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
   const start = useCallback(() => {
     if (!engine) return;
     const c = new engine.ChatEngine(data, pack.text, s.rng.fork('chat'));
+    if (threads.current) c.attachThreads(threads.current);
     eng.current = c;
     model.current = source === 'prepared' ? null : makeRunner(engine, c);
     setStarted(true);
     setReport(undefined);
+    if (threads.current) void threads.current.loadMany(c.nearFiles());
     const first = c.turn;
     setLog(first.lines.map((line) => ({ speaker: 'partner' as const, line })));
     beginTurn(engine, first);
@@ -275,8 +285,12 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
     if (!c || !text || pending) return;
     setPending(true);
     try {
+      // the thread this line may start is fetched first (at most 2.5 s; offline or slow: the small talk answers as before)
+      if (threads.current) await Promise.race([c.prepare(text), new Promise<void>((done) => setTimeout(done, 2500))]);
       const r = await (model.current ?? c).hear(text);
       take(text, r);
+      const lib = threads.current;
+      if (lib) void lib.loadMany(c.nearFiles());
     } finally {
       setPending(false);
     }
@@ -285,6 +299,7 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
     const c = eng.current;
     if (!engine || !c || pending) return;
     const turn = c.changeTopic();
+    if (threads.current) void threads.current.loadMany(c.nearFiles());
     setLog((l) => [...l, ...turn.lines.map((line) => ({ speaker: 'partner' as const, line }))]);
     if (turn.ended) {
       setCurrent(turn);

@@ -194,6 +194,7 @@ export function compose(p: PlatformDeps): Services {
     sha: p.sha,
     files: p.files,
     clips: p.clips,
+    threads: () => import('@lw/providers/threads').then((m) => m.staticThreadSource(`${import.meta.env.BASE_URL}chat/`)),
     persistence: p.persistence,
     runner,
     placement: lazyService(async () => { const e = await engineNow(); return new e.m.PlacementService(p.repos, e.runner, p.clock, p.rng); }),

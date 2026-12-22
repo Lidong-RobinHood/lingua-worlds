@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 import { packClipsPlugin } from './build/packClips';
+import { packThreadsPlugin } from './build/packThreads';
 import { speechModelPlugin } from './build/speechModel';
 
 // Base path from env (ARCHITECTURE §9 rule 2; ADR-0035): CI sets VITE_BASE=/lingua-worlds/.
@@ -15,6 +16,7 @@ export default defineConfig({
   plugins: [
     react(),
     packClipsPlugin(fileURLToPath(new URL('../../packages/packs', import.meta.url))),
+    packThreadsPlugin(fileURLToPath(new URL('../../packages/packs', import.meta.url))),
     speechModelPlugin(fileURLToPath(new URL('../../packs-dist/speech', import.meta.url))),
     VitePWA({
       registerType: 'prompt', // never reload mid-session (CLAUDE.md known traps)
@@ -50,11 +52,14 @@ export default defineConfig({
         // never precached (the app does not rely on the service worker for it).
         // ADR-0093/0098: the built-in partner's chunks (screens, engine, strings) and a pack's dialogues and chat data stay out of the install precache
         // (budget); the Talk list fetches them when it opens, so they are cached for offline use from then on.
-        globIgnores: ['**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/chat-*.js', '**/assets/llmWorker-*.js', '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}'],
+        globIgnores: ['**/chat/**', '**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/chat-*.js', '**/assets/llmWorker-*.js', '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Seed clips (~40 MB) are not precached; each is cached on first play so it works offline afterwards.
         runtimeCaching: [
           { urlPattern: /\/assets\/contexts-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
+          // ADR-0102: the conversation threads (index: network first, so a new version arrives; topic files carry a content hash in their name)
+          { urlPattern: /\/chat\/[^/]+\/index\.json$/, handler: 'NetworkFirst', options: { cacheName: 'lingua-worlds-threads', networkTimeoutSeconds: 3, expiration: { maxEntries: 4 } } },
+          { urlPattern: /\/chat\/[^/]+\/[^/]+\.[0-9a-f]{10}\.json$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-threads', expiration: { maxEntries: 12 } } },
           { urlPattern: /\/assets\/(?:dialogues|chat)-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
           { urlPattern: /\/assets\/(?:Partner|PartnerList|Chat|HowDoISay|useTPartner|tutor|tutor\.de|tutor\.zh|partner)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
           { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-clips', expiration: { maxEntries: 3000 } } },

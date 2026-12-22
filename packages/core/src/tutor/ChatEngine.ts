@@ -211,6 +211,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return undefined;
   }
 
+  /** The line as the engine reads it (everyday spellings rewritten, length cut). */
+  normalise(text: string): string {
+    return this.rewrite(text.slice(0, CHAT.maxLineChars));
+  }
   /** Everyday spellings read as the form the data knows ("q" → "qué", "finde" → "fin de semana"). */
   private rewrite(text: string): string {
     let out = text;

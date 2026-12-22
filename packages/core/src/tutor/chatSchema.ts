@@ -90,6 +90,7 @@ export const packChatSchema = z
       })
       .strict(),
     care: z.array(z.object({ id: z.enum(['danger', 'loss', 'illness', 'accident', 'breakup', 'fear']), cues: phrases, lines: lines(1) }).strict()).min(6),
+    threadRules: z.object({ forbid: z.array(z.string()), requireEnd: z.array(z.string()), allowEnd: z.array(z.string()), facts: z.array(z.string()), formula: z.array(z.string()) }).strict().optional(),
     danger: z.object({ parts: z.record(z.array(z.string().min(1)).min(1)), rules: z.array(z.array(z.string().min(1)).min(1)).min(3), window: z.number().int().min(3).max(20), benign: z.array(z.string().min(1)), story: z.array(z.string().min(1)), self: z.array(z.string().min(1)) }).strict().optional(),
     rewrites: z.array(z.tuple([z.string().min(1), z.string().min(1)])),
     topics: z.array(topic).min(12).max(20),

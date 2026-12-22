@@ -109,6 +109,8 @@ export interface PackChat {
   meanings: ChatMeaning[];
   /** sad or dangerous news, recognised before any topic reaction (death, illness, accident, break-up, fear, danger); `danger` first */
   care: ChatCare[];
+  /** ADR-0102: what the thread lines of this guide must keep (register, no changing facts, no formula openings) */
+  threadRules?: ThreadRules;
   /** safety: danger recognised from word parts and rules, not only from whole phrases (`chatDanger.ts`) */
   danger?: DangerParts;
   /** everyday spellings read as another form before matching ("q" → "que"), `[from, to]` */
@@ -188,4 +190,18 @@ export interface ChatReport {
   helped: number;
   /** the whole chat, to read */
   transcript: ChatEntry[];
+}
+
+/** Rules a pack's thread lines must keep (checked by `checkThreads`; every entry is a regular expression, case-insensitive). */
+export interface ThreadRules {
+  /** forms that break the guide's register ("usted" for Carmen, "vous" for Margaux) */
+  forbid: string[];
+  /** every sentence of a partner line must end like one of these (Haruko: です/ます); empty = no check */
+  requireEnd: string[];
+  /** sentences exempt from `requireEnd` (short interjections) */
+  allowEnd: string[];
+  /** wording that would state a changing real-world fact (opening times, prices) */
+  facts: string[];
+  /** formula openings of a reaction that sound like a script ("Qué interesante") */
+  formula: string[];
 }

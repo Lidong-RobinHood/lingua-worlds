@@ -282,3 +282,16 @@ export class ThreadLibrary {
       .map(([id]) => this.byId.get(id)!);
   }
 }
+
+/** Where thread files come from (the app's own site; a folder in tools and tests). Nothing is stored by the caller. */
+export interface ThreadSource {
+  /** The language's small index; undefined when the language has no threads. */
+  index(lang: string): Promise<ThreadIndex | undefined>;
+  file(lang: string, file: string): Promise<RawThreadFile | undefined>;
+}
+/** A library for a language through a source (undefined without an index). */
+export async function openThreadLibrary(source: ThreadSource, lang: string, keep = 6): Promise<ThreadLibrary | undefined> {
+  const index = await source.index(lang);
+  if (!index || !index.threads.length) return undefined;
+  return new ThreadLibrary(index, (f) => source.file(lang, f), keep);
+}
