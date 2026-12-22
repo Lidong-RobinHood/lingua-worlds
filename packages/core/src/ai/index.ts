@@ -7,4 +7,3 @@ export * from './GradingServices';
 export * from './SpeechGrading';
 export * from './CoachPersistence';
 export * from './SpeechRoute';
-export * from './GuideFilter';
