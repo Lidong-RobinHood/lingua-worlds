@@ -93,6 +93,7 @@ test('M4 ES jump-ahead challenge from Progress: a pass puts the items on probati
   expect(challenges.map((c) => c.passed)).toEqual([true]);
   // the same scope again → calm "later" note, no new set
   await page.getByRole('button', { name: 'Done' }).click();
+  await openMeRows(page);
   await page.getByTestId(`progress-${LANG}`).getByTestId('challenge-entry').locator('summary').click();
   await page.getByTestId(`progress-${LANG}`).getByRole('button', { name: label }).click();
   await expect(page.getByTestId('challenge-later')).toContainText('can be taken again from');

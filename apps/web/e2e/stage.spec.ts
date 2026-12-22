@@ -107,7 +107,8 @@ for (const [lang, n] of [['es', 0], ['es', 12], ['fr', 12], ['ja', 12]] as const
     await expect(page.getByTestId('me-level')).toBeVisible();
     await expect(page.getByTestId('me-settings')).toBeVisible();
     if (n) {
-      await page.getByTestId('town-list').locator('summary').click();
+      await page.getByTestId('town-list').locator('summary').focus(); // a screen-reader control: reached by keyboard
+      await page.keyboard.press('Enter');
       await expect(page.getByTestId('town-list').getByRole('button')).toHaveCount(n);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

@@ -74,8 +74,9 @@ export function Town({ lang, tl, rows, journey, tj }: { lang: string; tl: string
     return () => cancelAnimationFrame(id);
   }, [seen, n, env.reduced]);
 
+  const shapes = useMemo(() => [...new Set(journey.places.flatMap((p) => (p.scene.landmarks ?? []).map((l) => l.shape)))].sort(), [journey]);
   const pal = useMemo(() => paletteOf(journey.scenePalettes[env.night ? 'night' : 'day'], env.night), [journey, env.night]);
-  const base = useMemo(() => (seen === undefined ? undefined : townWorld(pal, ids, seen, whole ? overview(n) : undefined, 1)), [pal, ids, seen, whole, n]);
+  const base = useMemo(() => (seen === undefined ? undefined : townWorld(pal, ids, seen, whole ? overview(n) : undefined, 1, shapes)), [pal, ids, seen, whole, n, shapes]);
   const world = useMemo<StageWorld | undefined>(() => base && { ...base, rise }, [base, rise]);
 
   const hear = async (row: ContentUnitRow, text: string, reading?: string) => {

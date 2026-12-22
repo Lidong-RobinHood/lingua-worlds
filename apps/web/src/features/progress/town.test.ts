@@ -1,6 +1,6 @@
 // ADR-0100: the town's layout is stable (a place depends only on its index), never overlaps, and its islands never touch.
 import { describe, expect, it } from 'vitest';
-import { DISTRICT, ISLAND_R, districtCentre, districtsFor, kindOf, localSpot, overview, spotOf } from './town';
+import { DISTRICT, ISLAND_R, PLAZA, districtCentre, districtsFor, kindOf, localSpot, overview, spotOf } from './town';
 
 describe('town layout', () => {
   it('a word keeps its place when more words come', () => {
@@ -11,12 +11,13 @@ describe('town layout', () => {
   it('the same word is always the same kind of object, and all three kinds occur', () => {
     expect(kindOf('es.unit.hola')).toBe(kindOf('es.unit.hola'));
     const kinds = new Set(Array.from({ length: 200 }, (_, i) => kindOf(`u${i}`)));
-    expect(kinds.size).toBe(3);
+    expect(kinds.size).toBe(5);
   });
   it('no two places in a district are closer than a house is wide, and all lie on the island', () => {
     const p = Array.from({ length: DISTRICT }, (_, k) => localSpot(k));
     for (let i = 0; i < p.length; i++) {
-      expect(Math.hypot(...p[i]!)).toBeLessThan(ISLAND_R - 0.6);
+      expect(Math.hypot(...p[i]!)).toBeLessThan(ISLAND_R - 0.9);
+      expect(Math.hypot(...p[i]!)).toBeGreaterThan(PLAZA + 0.9);
       for (let j = i + 1; j < p.length; j++) expect(Math.hypot(p[i]![0] - p[j]![0], p[i]![1] - p[j]![1])).toBeGreaterThan(1.05);
     }
   });

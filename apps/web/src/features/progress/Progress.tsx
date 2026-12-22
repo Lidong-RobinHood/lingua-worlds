@@ -7,7 +7,7 @@
 // Design A (ADR-0083): big counted-up numbers, stamps, badges and pictures first; sentences behind the info buttons
 // (screen readers keep every fact in words). The surprise chest's finds are an album here.
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { ChestService, MILESTONES_MET, MODEL_SKILLS, chestAlbum, helpLangs, milestoneCounts } from '@lw/core';
+import { ChestService, MILESTONES_KNOWN, MILESTONES_MET, MODEL_SKILLS, chestAlbum, helpLangs, milestoneCounts } from '@lw/core';
 import type { CollectibleRow, ContentUnitRow, ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
 import './me.css';
 import { Screen, Skeleton } from '../../ui/components/Screen';
@@ -159,7 +159,8 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
         const m = entry?.pack.manifest;
         const d = data[l.lang];
         const met = d ? milestoneCounts(d.summary).met : (learned?.length ?? 0);
-        const goal = MILESTONES_MET.find((g) => g > met);
+        const goal = [...new Set([...MILESTONES_MET, ...MILESTONES_KNOWN])].sort((a, b) => a - b).find((g) => g > met);
+        const towardKey = goal === MILESTONES_MET[0] ? 'journey.stage.me.first' : 'journey.stage.me.toward';
         const jd = journeyLang === l.lang ? journey : undefined;
         return (
           <section key={l.lang} className="stack" data-testid={`progress-${l.lang}`}>
@@ -174,14 +175,14 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                       <CountUp value={met} />
                     </b>
                     <p className="me-hero-text">
-                      {goal ? tj('journey.stage.me.toward', { n: goal - met, goal }) : tj('journey.stage.me.after')}
+                      {goal ? tj(towardKey, { n: goal - met, goal }) : tj('journey.stage.me.after')}
                       <InfoButton about={tj('journey.stage.me.about')} testId="me-count-info">
                         <p>{tj('journey.stage.me.info', { goal: goal ?? met })}</p>
                       </InfoButton>
                     </p>
                   </div>
                   {goal && (
-                    <div className="poster-meter st-meter" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={met} aria-label={tj('journey.stage.me.toward', { n: goal - met, goal })}>
+                    <div className="poster-meter st-meter" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={met} aria-label={tj(towardKey, { n: goal - met, goal })}>
                       <i style={{ width: `${Math.round((met / goal) * 100)}%` }} />
                     </div>
                   )}

@@ -9,15 +9,15 @@ export const DISTRICT = 40;
 export const ISLAND_R = 6.4;
 const GAP = 15;
 
-export type Kind = 'house' | 'tree' | 'lamp';
+export type Kind = 'house' | 'shop' | 'tree' | 'lamp' | 'landmark';
 export interface Spot {
   index: number;
   district: number;
   x: number;
   z: number;
   kind: Kind;
-  /** a house's variation (0–2) */
-  v: number;
+  /** a stable number for the variety (height, colours, shape) of this object */
+  h: number;
 }
 
 export const districtCentre = (d: number): [number, number] => {
@@ -26,10 +26,23 @@ export const districtCentre = (d: number): [number, number] => {
   const a = d * 2.39996;
   return [Math.cos(a) * r, Math.sin(a) * r];
 };
-export const localSpot = (k: number): [number, number] => {
-  const r = k ? 1.05 + Math.sqrt(k) * 0.72 : 0;
-  const a = k * 2.39996;
+
+/** The small lanes of a district: seven gently curving lanes leave the plaza; the objects stand along them, one on each side of a lane. */
+export const LANES = 7;
+export const PLAZA = 1.3;
+export const lanePoint = (lane: number, r: number): [number, number] => {
+  const a = (lane / LANES) * Math.PI * 2 + 0.14 * r;
   return [Math.cos(a) * r, Math.sin(a) * r];
+};
+export const localSpot = (k: number): [number, number] => {
+  const lane = Math.floor(k / 2) % LANES;
+  const r = 2.8 + 1.12 * Math.floor(k / (2 * LANES));
+  const [px, pz] = lanePoint(lane, r);
+  const [qx, qz] = lanePoint(lane, r + 0.05);
+  const [dx, dz] = [qx - px, qz - pz];
+  const l = Math.hypot(dx, dz) || 1;
+  const side = k % 2 ? 0.6 : -0.6;
+  return [px - (dz / l) * side, pz + (dx / l) * side];
 };
 /** FNV-1a: the same word always becomes the same kind of object */
 export const hash = (s: string): number => {
@@ -38,15 +51,15 @@ export const hash = (s: string): number => {
   return h >>> 0;
 };
 export const kindOf = (id: string): Kind => {
-  const h = hash(id) % 20;
-  return h < 9 ? 'house' : h < 16 ? 'tree' : 'lamp';
+  const h = hash(id) % 40;
+  return h < 14 ? 'house' : h < 20 ? 'shop' : h < 30 ? 'tree' : h < 38 ? 'lamp' : 'landmark';
 };
 
 export function spotOf(index: number, id: string): Spot {
   const district = Math.floor(index / DISTRICT);
   const [cx, cz] = districtCentre(district);
   const [lx, lz] = localSpot(index % DISTRICT);
-  return { index, district, x: cx + lx, z: cz + lz, kind: kindOf(id), v: hash(id) % 3 };
+  return { index, district, x: cx + lx, z: cz + lz, kind: kindOf(id), h: hash(`${id}#`) };
 }
 export const districtsFor = (n: number): number => Math.max(1, Math.ceil(n / DISTRICT));
 /** where the camera looks to see the newest district, and how far for the whole town */
@@ -62,5 +75,5 @@ export function overview(n: number): { cen: V3; dist: number } {
     [x0, x1, z0, z1] = [Math.min(x0, x - ISLAND_R), Math.max(x1, x + ISLAND_R), Math.min(z0, z - ISLAND_R), Math.max(z1, z + ISLAND_R)];
   }
   const span = Math.max(x1 - x0, z1 - z0);
-  return { cen: [(x0 + x1) / 2, 0.6, (z0 + z1) / 2], dist: Math.max(26, span * 1.7) };
+  return { cen: [(x0 + x1) / 2, 0.6, (z0 + z1) / 2], dist: Math.max(26, span * 1.35) };
 }
