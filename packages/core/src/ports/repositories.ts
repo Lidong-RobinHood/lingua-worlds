@@ -96,6 +96,8 @@ export interface LangRepo {
   contextsPage(after: string | undefined, limit: number): Promise<ContentContextRow[]>;
   /** By id; ids that are not on the device are fetched through their unit (ids carry their unit before the `#`). */
   contextsByIds(ids: readonly string[]): Promise<ContentContextRow[]>;
+  /** Ids of the units whose sentences are on the device (an index read: cheap even for a whole course). */
+  localUnitIds(): Promise<Set<string>>;
   /** Everything on the device right now, never fetching. */
   contextsLocal(): Promise<ContentContextRow[]>;
   shardIndex(): Promise<ShardIndex | undefined>;

@@ -483,12 +483,14 @@ export class SeedRunner {
       // ADR-0097: new units come from those whose sentences are already on the device (the next lesson was prepared for
       // exactly this); only when they are too few is the whole course open (their pieces are then fetched)
       const pick = (only?: ReadonlySet<string>) => frontierPick({ plateauStretch: !!stretch && now.getTime() < stretch.until, ...(only ? { only } : {}), manifest: args.manifest!, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
-      let frontier = pick(focusIds);
-      if (!focusIds) {
-        const onDevice = new Set((await repo.contextsLocal()).flatMap((c) => c.unitIds));
+      let frontier: FrontierPick[];
+      if (focusIds) frontier = pick(focusIds);
+      else {
+        const onDevice = await repo.localUnitIds();
         const near = onDevice.size ? pick(onDevice) : [];
-        frontier = near.length >= Math.min(newBudget, frontier.length) ? near : frontier;
+        frontier = onDevice.size >= units.length || near.length >= newBudget ? near : pick(undefined);
       }
+
       candidates = frontier.map((x, k) => ({ ...x.unit.seed, order: k }));
       for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
     }

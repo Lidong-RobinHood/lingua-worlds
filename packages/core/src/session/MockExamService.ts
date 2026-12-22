@@ -22,7 +22,7 @@ export class MockExamService {
     // ADR-0097: distractors come from the sentences on the device; met units that are not there yet are fetched (a bounded
     // number, quietly: offline the exam is built from what the device holds)
     const all = new Map((await repo.contextsLocal()).map((c) => [c.id, c]));
-    const local = new Set([...all.values()].flatMap((c) => c.unitIds));
+    const local = await repo.localUnitIds();
     const missing = [...met].filter((id) => !local.has(id)).slice(0, LIGHT.mockFetchUnits);
     if (missing.length) {
       try {

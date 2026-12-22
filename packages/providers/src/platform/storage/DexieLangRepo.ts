@@ -72,6 +72,9 @@ export class DexieLangRepo implements LangRepo {
     }
     return rows.filter((r): r is ContentContextRow => r !== undefined);
   }
+  async localUnitIds(): Promise<Set<string>> {
+    return new Set((await this.db.table('c_contexts').orderBy('unitIds').uniqueKeys()) as string[]);
+  }
   contextsLocal(): Promise<ContentContextRow[]> {
     return this.db.table<ContentContextRow>('c_contexts').toArray();
   }
