@@ -18,3 +18,5 @@
 - Routine: she dries dishes then reads after lunch; puts the phone in the kitchen at night and reads in bed.
 - Routine: on Mondays the market is quietest; Friday makes her lazy; she always ends up tidying on a quiet day.
 - Weekend: she goes out little, to the same bar in the square, home around twelve; day trip with sister to a small village with a white church.
+- Travel: Seville favourite for patios and orange trees; Córdoba recently, got lost in its patios; asks a flower seller for directions; sleeps best in a village with distant bells; prefers low mountains with a sandwich; walks to the sierra near Valencia with pines.
+- Music: grandmother's bolero is her favourite song; plays soft instrumental music in the shop; sings in the kitchen and shower, half the words invented; cousin Pablo plays clarinet (village band); goes to a park concert with Marta every summer; wants to learn guitar, first song would be a lullaby; has three playlists (cleaning, cooking, travelling).
