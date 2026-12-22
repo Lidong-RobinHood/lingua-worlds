@@ -16,3 +16,4 @@ export * from './chatLines';
 export * from './threads';
 export * from './chatDanger';
 export * from './threadCheck';
+export * from './safetyModel';

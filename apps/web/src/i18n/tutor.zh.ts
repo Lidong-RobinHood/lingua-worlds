@@ -56,6 +56,7 @@ export const tutorZh: Record<TutorKey, string> = {
   'partner.chat.engine.prepared': "预设的闲聊。离线可用，不需要密钥。",
   'partner.chat.engine.local': "设备上的AI聊天。可能会出错。",
   'partner.chat.engine.cloud': "使用你自己密钥的AI聊天。可能会出错。",
+  'partner.chat.help': "向导是一个使用预设句子的角色，在紧急情况下无法提供帮助。如果你感觉不好，请和你信任的人谈谈，或拨打你所在国家的紧急电话。",
   'partner.chat.details': "详情",
   'partner.chat.details.hide': "隐藏详情",
   'partner.chat.details.prepared': "回答是为这个聊天准备好的现成句子。它们会跟着你写的内容走，但不是什么都能听懂，有时{name}会说她没听懂。什么都不会离开你的设备。",

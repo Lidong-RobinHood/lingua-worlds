@@ -360,6 +360,7 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
           </button>
         </p>
         {details && <p data-testid="chat-details-body">{detailsLine}</p>}
+        <p className="muted" data-testid="chat-help">{tp('partner.chat.help')}</p>
         {source === 'prepared' && offer && (
           <div className="stack" data-testid="chat-get">
             <p className="muted">{tp('partner.chat.get', { name: persona.name, size: mb ? tp('partner.chat.get.size', { mb }) : tp('partner.chat.get.unknown') })}</p>

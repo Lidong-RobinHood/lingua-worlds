@@ -74,7 +74,7 @@ describe('threads', () => {
     say(e, 'hoy perdí el autobús');
     const t = say(e, 'ayer vi una película');
     expect(e.activeThread?.id).toBe('film');
-    expect(text(t)).toMatch(/Una peli|peli/);
+    expect(text(t)).toMatch(/Una peli|pel[ií]cula/);
   });
   it('care and "are you real?" keep absolute priority and end the thread', async () => {
     const a = await make();

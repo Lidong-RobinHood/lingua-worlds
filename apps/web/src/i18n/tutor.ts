@@ -55,6 +55,7 @@ export const tutorEn = {
   'partner.chat.engine.prepared': "Prepared small talk. Works offline, no key.",
   'partner.chat.engine.local': "AI chat on your device. It may be wrong.",
   'partner.chat.engine.cloud': "AI chat with your own key. It may be wrong.",
+  'partner.chat.help': "The guide is a character with prepared lines and cannot help in an emergency. If you are not well, talk to someone you trust or call the emergency number of your country.",
   'partner.chat.details': "Details",
   'partner.chat.details.hide': "Hide details",
   'partner.chat.details.prepared': "The replies are ready-made lines written for this chat. They follow what you write, but they do not understand everything, and sometimes {name} will say she did not understand. Nothing leaves your device.",
