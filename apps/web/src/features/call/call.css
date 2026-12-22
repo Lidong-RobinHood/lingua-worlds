@@ -101,3 +101,17 @@
 .call-screen[data-phase] .call-stage.call-head-round { height: 64px; width: 64px; }
 .call-screen > .call-bar { width: min(100%, 520px); }
 .call-controls > * { flex: none; } .call-accents { min-height: 48px; }
+
+/* short screens (phone with the keyboard open, about 350 px high): a smaller head, the input and Send on one row, nothing scrolls inside the controls */
+@media (max-height: 520px) {
+  .call-bar { padding-top: var(--s-1); padding-bottom: var(--s-1); }
+  .call-stage.call-head-round, .call-screen .call-stage.call-head-round { width: 44px; height: 44px; }
+  .call-controls { display: grid; grid-template-columns: 1fr auto; column-gap: var(--s-2); row-gap: var(--s-1); max-height: none; overflow: visible; padding-top: var(--s-1); }
+  .call-controls > * { grid-column: 1 / -1; order: 5; min-width: 0; }
+  .call-controls > .call-help, .call-controls > [data-testid='chat-help'] { order: 0; }
+  .call-controls > label { grid-column: 1; order: 1; }
+  .call-controls > [data-testid='chat-send'] { grid-column: 2; order: 2; width: auto; padding-inline: var(--s-4); }
+  .call-controls > .call-accents { order: 3; min-height: 44px; }
+  .call-controls > .call-tri { order: 4; }
+  .call-last .tl { font-size: 1rem; line-height: 1.35; }
+}

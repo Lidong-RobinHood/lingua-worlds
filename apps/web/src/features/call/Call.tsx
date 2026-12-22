@@ -218,7 +218,7 @@ function CallView({ entry, data, kit, parts, gname, tp }: { entry: PackEntry; da
 
   const showAi = current?.source === 'model';
   const portraitEl = (head: boolean) => (
-    <Portrait kit={kit} urls={kitUrls} fallback={parts} label={label} speaking={talk.speaking && !hidden} level={talk.level} nod={nod} still={appearance.still} night={appearance.night} paused={hidden || phase === 'after'} head={head} />
+    <Portrait kit={kit} urls={kitUrls} fallback={parts} label={label} speaking={talk.speaking && !hidden} level={talk.level} nod={nod} still={appearance.still} night={appearance.night} paused={hidden} head={head} />
   );
   const portrait = portraitEl(false);
   const whoChip = (

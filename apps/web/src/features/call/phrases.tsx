@@ -31,8 +31,8 @@ export function Phrased({ text, lang }: { text: string; lang: string }): ReactNo
   const g = phraseGroups(noBreakHyphen, lang);
   if (!g) return noBreakHyphen;
   return g.map((x, i) => (
-    <span key={i} style={{ whiteSpace: 'nowrap' }}>
-      {x}
+    <span key={i}>
+      <span style={{ whiteSpace: 'nowrap' }}>{x}</span>
       <wbr />
     </span>
   ));

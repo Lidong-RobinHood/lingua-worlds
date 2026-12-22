@@ -338,6 +338,7 @@ test('call (ES): the end shows a round head, no greeting among the lines worth k
     await expect(keep).not.toContainText(/Soy Carmen|Encantada|¿Cómo te llamas/);
     await expect(keep).not.toContainText('?');
   }
+  await page.waitForTimeout(1500); // the round head paints a moment after the screen
   await shot(page, 'es-after-head-360');
 });
 
