@@ -8,3 +8,4 @@ export * from './SpeechGrading';
 export * from './CoachPersistence';
 export * from './SpeechRoute';
 export * from './GuideFilter';
+export * from './GuideModelParts';
