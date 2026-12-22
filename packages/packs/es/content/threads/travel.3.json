@@ -1,0 +1,1506 @@
+{
+ "version": 1,
+ "topic": "travel",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "alojamiento",
+   "level": "A2",
+   "title": [
+    "Dónde dormir",
+    "Where to sleep",
+    "Wo man schläft",
+    "住在哪里"
+   ],
+   "opener": {
+    "examples": [
+     "prefiero dormir en un hotel",
+     "me gusta alojarme en casas de amigos",
+     "siempre reservo un apartamento",
+     "me gustan los hoteles pequeños",
+     "duermo en albergues",
+     "prefiero una casa rural",
+     "me gusta acampar",
+     "me alojo siempre en el centro",
+     "busco un sitio tranquilo",
+     "me gusta dormir en un hotel con vistas",
+     "prefiero un apartamento con cocina"
+    ],
+    "react": [
+     [
+      "Yo soy de hotel pequeño, con escaleras viejas y una señora que te llama «cariño».",
+      "I like small hotels, with old stairs and a lady who calls you \"dear\".",
+      "Ich mag kleine Hotels mit alten Treppen und einer Dame, die „Schätzchen“ zu dir sagt.",
+      "我喜欢小旅馆，有老楼梯，还有管你叫“亲爱的”的老板娘。"
+     ],
+     [
+      "¡Me gusta! Yo dormí una vez encima de una panadería. Me desperté feliz.",
+      "I like it! I once slept above a bakery. I woke up happy.",
+      "Gefällt mir! Ich habe mal über einer Bäckerei geschlafen. Ich bin glücklich aufgewacht.",
+      "喜欢！我有次住在面包店楼上，醒来幸福极了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "hotel",
+      "hoteles",
+      "apartamento",
+      "apartamentos",
+      "alojo",
+      "alojarme",
+      "alojamiento",
+      "albergue",
+      "albergues",
+      "camping",
+      "acampar",
+      "dormir",
+      "casa rural",
+      "hostal"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Como tu cama no hay ninguna, eso lo entiendo.",
+      "No bed like your own, I understand that.",
+      "Nichts geht über das eigene Bett, das verstehe ich.",
+      "哪儿的床都不如自己的，我懂。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y en qué te fijas primero al llegar?",
+       "And what do you look at first when you arrive?",
+       "Und worauf achtest du zuerst, wenn du ankommst?",
+       "你一到先看什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué tiene que tener para gustarte?",
+       "What does it need to have for you to like it?",
+       "Was muss es haben, damit es dir gefällt?",
+       "要有什么你才会满意？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "quiet",
+       "examples": [
+        "que sea tranquilo",
+        "la tranquilidad",
+        "el silencio",
+        "que haya silencio",
+        "poco ruido",
+        "que no haya ruido",
+        "que sea silencioso",
+        "la calma",
+        "el ruido",
+        "en el ruido"
+       ],
+       "react": [
+        [
+         "¡Eso! A mí una vez me tocó al lado del ascensor. Toda la noche.",
+         "Yes! Once I got the room next to the lift. All night long.",
+         "Genau! Ich hatte mal das Zimmer neben dem Aufzug. Die ganze Nacht.",
+         "对！有次我住在电梯旁边。响了一整晚。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "location",
+       "examples": [
+        "la ubicación",
+        "que esté en el centro",
+        "que esté cerca de todo",
+        "cerca del mar",
+        "cerca de la estación",
+        "que esté bien situado",
+        "el barrio",
+        "que esté cerca de todo y a pie",
+        "la calle",
+        "la zona",
+        "el centro"
+       ],
+       "react": [
+        [
+         "Muy práctico. Así vuelves a dejar las bolsas y sales otra vez.",
+         "Very practical. You can go back, drop your bags and head out again.",
+         "Sehr praktisch. So bringst du die Tüten zurück und gehst wieder los.",
+         "很方便。可以回来放下东西再出门。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "clean",
+       "examples": [
+        "que esté limpio",
+        "la limpieza",
+        "una buena cama",
+        "una cama cómoda",
+        "un buen colchón",
+        "que sea cómodo",
+        "la comodidad",
+        "una buena ducha",
+        "la cama",
+        "en la cama",
+        "el baño",
+        "en el baño",
+        "la ducha",
+        "las sábanas",
+        "en la limpieza"
+       ],
+       "react": [
+        [
+         "¡Claro! Yo levanto las sábanas y miro, como mi madre.",
+         "Of course! I lift the sheets and look, like my mother.",
+         "Klar! Ich hebe das Laken hoch und schaue nach, wie meine Mutter.",
+         "当然！我会掀开床单看看，跟我妈妈一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "price",
+       "examples": [
+        "que sea barato",
+        "que sea económico",
+        "el precio",
+        "que no sea caro",
+        "que sea asequible",
+        "que cueste poco",
+        "lo barato",
+        "la oferta"
+       ],
+       "react": [
+        [
+         "Normal, así queda más para la cena.",
+         "Sure, that leaves more for dinner.",
+         "Logisch, dann bleibt mehr fürs Abendessen.",
+         "正常，这样晚饭就能多花点。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "view",
+       "examples": [
+        "las vistas",
+        "que tenga vistas",
+        "una terraza",
+        "un balcón",
+        "que haya sol",
+        "una ventana grande",
+        "luz natural",
+        "mucha luz",
+        "la ventana",
+        "en las vistas"
+       ],
+       "react": [
+        [
+         "¡Qué gusto, abrir la ventana y quedarse ahí un rato!",
+         "How nice to open the window and just stand there for a while!",
+         "Wie schön, das Fenster aufzumachen und eine Weile dazustehen!",
+         "打开窗户，在那儿站一会儿，真舒服！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "la gente",
+        "el desayuno",
+        "la recepción",
+        "la amabilidad",
+        "que sean amables",
+        "la cocina",
+        "que tenga cocina",
+        "el wifi",
+        "que haya internet"
+       ],
+       "react": [
+        [
+         "Me gusta. Esas cosas hacen que uno quiera volver.",
+         "I like that. Those things make you want to come back.",
+         "Gefällt mir. Wegen solcher Dinge kommt man gern wieder.",
+         "我喜欢。这些会让人想再来。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Yo miro la almohada. Si es mala, ya no veo nada más.",
+       "I check the pillow. If it is bad, I see nothing else.",
+       "Ich schaue aufs Kissen. Ist es schlecht, sehe ich nichts anderes mehr.",
+       "我看枕头。枕头不好，别的我都看不见了。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo miro las fotos cien veces y luego la habitación es la mitad de grande.",
+       "I look at the photos a hundred times and then the room is half the size.",
+       "Ich schaue mir hundertmal die Fotos an, und dann ist das Zimmer halb so groß.",
+       "我把照片看一百遍，结果房间只有一半大。"
+      ],
+      [
+       "Mi hermana cambia de habitación siempre. La segunda es la buena, dice.",
+       "My sister always changes rooms. The second one is the good one, she says.",
+       "Meine Schwester tauscht immer das Zimmer. Das zweite ist das richtige, sagt sie.",
+       "我姐姐每次都换房间。她说第二间才是好的。"
+      ],
+      [
+       "Yo con una silla para la ropa ya estoy contenta.",
+       "Give me a chair for my clothes and I am happy.",
+       "Mit einem Stuhl für meine Kleider bin ich schon zufrieden.",
+       "有把椅子放衣服，我就满足了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y desayunas allí o sales a buscar un bar?",
+       "And do you have breakfast there or go out to find a bar?",
+       "Und frühstückst du dort oder suchst du dir eine Bar?",
+       "早饭你在那儿吃，还是出去找酒吧？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Desayunas en el hotel?",
+       "Do you have breakfast at the hotel?",
+       "Frühstückst du im Hotel?",
+       "你在酒店吃早餐吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "me encanta",
+        "sí, mucho",
+        "claro",
+        "sí, me gusta",
+        "sí, casi siempre",
+        "sí, en el hotel",
+        "allí",
+        "desayuno allí",
+        "en la habitación",
+        "en la cocina",
+        "preparo el desayuno"
+       ],
+       "react": [
+        [
+         "¡Qué cómodo! Yo en los hoteles desayuno por tres.",
+         "So comfortable! In hotels I have breakfast for three.",
+         "Wie bequem! In Hotels frühstücke ich für drei.",
+         "真方便！在酒店我能吃三个人的早饭。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no, prefiero un bar",
+        "no, salgo fuera",
+        "no, voy a una cafetería",
+        "no, no me gusta",
+        "casi nunca",
+        "no, prefiero un café fuera",
+        "no, desayuno en la calle",
+        "en un bar",
+        "salgo",
+        "busco un bar",
+        "salgo a buscar un bar",
+        "fuera",
+        "en una cafetería"
+       ],
+       "react": [
+        [
+         "¡Como yo! Una tostada en la barra y ya eres del barrio.",
+         "Like me! Toast at the counter and you are one of the locals.",
+         "Wie ich! Ein Toast an der Theke, und schon gehörst du zum Viertel.",
+         "跟我一样！在吧台吃片吐司，就成了本地人。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo salgo. Me gusta oír qué piden los vecinos.",
+       "I go out. I like hearing what the locals order.",
+       "Ich gehe raus. Ich höre gern, was die Leute aus dem Viertel bestellen.",
+       "我出去吃。我喜欢听街坊们点什么。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Yo, donde haya café, ahí me siento.",
+       "Wherever there is coffee, I sit down.",
+       "Wo es Kaffee gibt, da setze ich mich hin.",
+       "哪儿有咖啡我就坐哪儿。"
+      ],
+      [
+       "Mi madre guarda un bollo del hotel en una servilleta. Siempre.",
+       "My mother takes a hotel bun in a napkin. Always.",
+       "Meine Mutter packt immer ein Brötchen aus dem Hotel in eine Serviette.",
+       "我妈妈总用餐巾包个酒店的小面包带走。"
+      ],
+      [
+       "Fuera de casa hasta las tostadas me saben mejor.",
+       "Away from home even toast tastes better.",
+       "Unterwegs schmeckt mir sogar der Toast besser.",
+       "出门在外，连吐司都更好吃。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Dónde has dormido mejor en tu vida?",
+       "Where have you slept best in your life?",
+       "Wo hast du in deinem Leben am besten geschlafen?",
+       "你这辈子在哪儿睡得最香？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Hay algún sitio donde dormiste de maravilla?",
+       "Is there a place where you slept wonderfully?",
+       "Gibt es einen Ort, an dem du wunderbar geschlafen hast?",
+       "有没有哪个地方让你睡得特别香？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "village",
+       "examples": [
+        "en un pueblo",
+        "en el campo",
+        "en una casa rural",
+        "en la montaña",
+        "en un pueblo pequeño",
+        "en una granja",
+        "en el pueblo de mis abuelos",
+        "en una cabaña"
+       ],
+       "react": [
+        [
+         "¡Ay, sí! Sin coches, y por la mañana los pájaros.",
+         "Oh yes! No cars, and birds in the morning.",
+         "Oh ja! Keine Autos, und morgens die Vögel.",
+         "啊，对！没有汽车，早上只有鸟叫。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "city",
+       "examples": [
+        "en una ciudad",
+        "en un hotel del centro",
+        "en un hotel",
+        "en un apartamento",
+        "en la ciudad",
+        "en un hostal",
+        "en un hotel de la costa",
+        "en un hotel con vistas"
+       ],
+       "react": [
+        [
+         "¡Con el ruido que hay! O tenías un cansancio enorme o era una cama buenísima.",
+         "With all that noise! Either you were exhausted or it was a great bed.",
+         "Bei dem Lärm! Entweder warst du todmüde oder das Bett war super.",
+         "那么吵还能睡好！要么累坏了，要么床特别好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "friends",
+       "examples": [
+        "en casa de un amigo",
+        "en casa de mis abuelos",
+        "en casa de mi familia",
+        "en casa de unos amigos",
+        "en casa de mi tía",
+        "en casa de mis primos",
+        "en casa de mi hermano",
+        "en casa de una amiga"
+       ],
+       "react": [
+        [
+         "Qué gusto. Y por la mañana, café y charla en pijama.",
+         "How nice. And in the morning, coffee and a chat in pyjamas.",
+         "Wie schön. Und morgens Kaffee und ein Schwatz im Schlafanzug.",
+         "真好。早上还能穿着睡衣喝咖啡聊天。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "en ninguno",
+        "no sé",
+        "no me acuerdo",
+        "siempre duermo mal",
+        "en ningún sitio",
+        "no duermo bien fuera"
+       ],
+       "react": [
+        [
+         "Ya. A mí la primera noche fuera también se me hace larga.",
+         "Right. The first night away feels long to me too.",
+         "Ja. Die erste Nacht auswärts kommt mir auch lang vor.",
+         "嗯。在外面的第一晚我也觉得特别长。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "en casa",
+        "en mi cama",
+        "en mi casa",
+        "en mi propia cama",
+        "en casa, claro",
+        "en casa de mis padres"
+       ],
+       "react": [
+        [
+         "Tanto viaje para acabar diciendo eso. Yo igual.",
+         "All that travelling just to say that. Same here.",
+         "So viel Reisen, um am Ende das zu sagen. Geht mir genauso.",
+         "走了那么多地方，最后还是这个答案。我也一样。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Yo, en casa de mi abuela, con tres mantas y olor a leña.",
+       "At my grandma's, with three blankets and the smell of firewood.",
+       "Bei meiner Oma, mit drei Decken und dem Geruch von Brennholz.",
+       "在奶奶家，盖着三条毯子，闻着柴火味。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo en el sofá de mis padres, después de la paella, duermo como un tronco.",
+       "On my parents' sofa, after the paella, I sleep like a log.",
+       "Auf dem Sofa meiner Eltern schlafe ich nach der Paella wie ein Stein.",
+       "吃完海鲜饭，在爸妈的沙发上，我睡得跟木头一样。"
+      ],
+      [
+       "Ahora mismo me dormiría yo en cualquier sitio.",
+       "Right now I could fall asleep anywhere.",
+       "Ich könnte gerade überall einschlafen.",
+       "我现在在哪儿都能睡着。"
+      ],
+      [
+       "Mi hermana viaja con su propia almohada. Yo antes me reía.",
+       "My sister travels with her own pillow. I used to laugh at that.",
+       "Meine Schwester reist mit eigenem Kissen. Früher habe ich gelacht.",
+       "我姐姐旅行都带自己的枕头。我以前还笑话她。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "montana",
+   "level": "B1",
+   "title": [
+    "La montaña",
+    "The mountains",
+    "Die Berge",
+    "山"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta caminar por la montaña",
+     "prefiero la montaña al mar",
+     "hago senderismo los fines de semana",
+     "me encanta subir a los picos",
+     "nunca he estado en la montaña",
+     "me gusta el aire de montaña",
+     "en invierno voy a esquiar",
+     "prefiero el campo",
+     "me gusta la naturaleza",
+     "subir una montaña es duro, pero merece la pena",
+     "me gusta salir a caminar al monte"
+    ],
+    "react": [
+     [
+      "Yo soy de montaña bajita, de las que se suben pensando en el bocadillo.",
+      "I am for small mountains, the kind you climb thinking of your sandwich.",
+      "Ich bin für niedrige Berge, die man in Gedanken an das belegte Brot hochgeht.",
+      "我喜欢矮山，一边爬一边想着三明治的那种。"
+     ],
+     [
+      "¡La montaña! Mi hermana corre hacia arriba y yo saludo a las vacas.",
+      "The mountains! My sister runs up and I say hello to the cows.",
+      "Die Berge! Meine Schwester rennt hoch, und ich grüße die Kühe.",
+      "大山啊！我姐姐往上跑，我跟牛打招呼。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "montana",
+      "montanas",
+      "senderismo",
+      "pico",
+      "picos",
+      "sierra",
+      "monte",
+      "cumbre",
+      "naturaleza",
+      "campo"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Te entiendo: el mar por lo menos es plano.",
+      "I understand: the sea at least is flat.",
+      "Verstehe ich: Das Meer ist wenigstens flach.",
+      "我懂：至少大海是平的。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué es lo mejor de un día en la montaña?",
+       "And what is the best thing about a day in the mountains?",
+       "Und was ist das Beste an einem Tag in den Bergen?",
+       "在山里待一天，最棒的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Con qué te quedas de un día así?",
+       "What stays with you from a day like that?",
+       "Was bleibt dir von so einem Tag?",
+       "这样的一天，最让你留恋的是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "view",
+       "examples": [
+        "las vistas",
+        "el paisaje",
+        "los paisajes",
+        "las montañas al fondo",
+        "ver todo desde arriba",
+        "el horizonte",
+        "ver el valle",
+        "las nubes"
+       ],
+       "react": [
+        [
+         "¡Eso sí! Yo digo que paro por las vistas, y es por las piernas.",
+         "Yes! I say I stop for the view, but it is for my legs.",
+         "Ja! Ich sage, ich bleibe wegen der Aussicht stehen, dabei sind es die Beine.",
+         "没错！我说停下来看风景，其实是腿不行了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "air",
+       "examples": [
+        "el aire",
+        "el aire puro",
+        "el aire fresco",
+        "respirar",
+        "el frío",
+        "el olor del bosque",
+        "el olor a pino",
+        "la naturaleza",
+        "el silencio",
+        "la tranquilidad",
+        "la calma",
+        "los animales",
+        "los árboles"
+       ],
+       "react": [
+        [
+         "Qué bien se está así. En mi calle eso no existe.",
+         "It feels so good. On my street there is nothing like that.",
+         "Da fühlt man sich wohl. In meiner Straße gibt es das nicht.",
+         "真舒服。我那条街可没有这个。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "effort",
+       "examples": [
+        "el esfuerzo",
+        "la subida",
+        "llegar a la cima",
+        "el reto",
+        "superarme",
+        "la satisfacción",
+        "cansarme",
+        "sentirme capaz"
+       ],
+       "react": [
+        [
+         "¡Tú y mi hermana, al frente! Yo voy detrás, protestando.",
+         "You and my sister go first! I follow behind, complaining.",
+         "Du und meine Schwester geht vor! Ich komme meckernd hinterher.",
+         "你跟我姐姐走前面吧！我在后面边走边抱怨。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "company",
+       "examples": [
+        "ir con amigos",
+        "la compañía",
+        "ir en grupo",
+        "ir con mi familia",
+        "hablar por el camino",
+        "compartir el camino",
+        "la conversación"
+       ],
+       "react": [
+        [
+         "Es verdad, en el monte se habla de todo. Hasta que empieza la subida.",
+         "True, on the trail you talk about everything. Until the climb starts.",
+         "Stimmt, in den Bergen redet man über alles. Bis es steil wird.",
+         "真的，在山里什么都聊。直到开始爬坡。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "el bocadillo",
+        "comer arriba",
+        "la comida",
+        "el bocadillo con amigos",
+        "comer",
+        "la cerveza al final",
+        "el picnic",
+        "volver a casa"
+       ],
+       "react": [
+        [
+         "¡Por fin alguien sincero! Yo subo solo por eso.",
+         "Finally someone honest! That is the only reason I go up.",
+         "Endlich jemand Ehrliches! Nur deshalb gehe ich hoch.",
+         "终于有人说实话了！我就是为了这个才爬的。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Para mí, sentarme arriba y no oír nada. Bueno, sí: mi respiración.",
+       "For me, sitting at the top and hearing nothing. Well, only my breathing.",
+       "Für mich: oben sitzen und nichts hören. Na ja, doch: meinen Atem.",
+       "对我来说，是坐在山顶什么都听不见。好吧，除了我自己的喘气声。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo al día siguiente no puedo bajar ni las escaleras de casa.",
+       "The next day I cannot even get down my own stairs.",
+       "Am nächsten Tag komme ich nicht mal meine Treppe runter.",
+       "第二天我连自家楼梯都下不去。"
+      ],
+      [
+       "Mi hermana siempre dice «ya casi estamos». Es mentira.",
+       "My sister always says \"nearly there\". It is a lie.",
+       "Meine Schwester sagt immer „gleich sind wir da“. Das ist gelogen.",
+       "我姐姐总说“快到了”。骗人的。"
+      ],
+      [
+       "Me están dando ganas de sacar las botas del armario.",
+       "You make me want to get my boots out of the wardrobe.",
+       "Da kriege ich Lust, die Stiefel aus dem Schrank zu holen.",
+       "说得我都想把登山鞋从柜子里拿出来了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y vas con botas y todo, o improvisas?",
+       "And do you go with boots and everything, or do you improvise?",
+       "Und gehst du mit Stiefeln und allem, oder improvisierst du?",
+       "你会穿登山鞋、备齐装备，还是随便走走？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Llevas lo necesario?",
+       "Do you take what is needed?",
+       "Hast du das Nötige dabei?",
+       "你带齐必需品了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "claro",
+        "sí, llevo todo",
+        "con botas y mochila",
+        "sí, muy preparado",
+        "sí, bien equipado",
+        "sí, con mapa y todo"
+       ],
+       "react": [
+        [
+         "Así me gusta. Contigo iría yo a cualquier sitio.",
+         "That is what I like. I would go anywhere with you.",
+         "So mag ich das. Mit dir würde ich überall hingehen.",
+         "这才对。跟你去哪儿我都放心。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "no, voy como puedo",
+        "no, voy con zapatillas",
+        "no, voy improvisando",
+        "no, casi nada",
+        "no, llevo lo justo",
+        "no, solo con una botella"
+       ],
+       "react": [
+        [
+         "¡Ay, madre! Pues mete por lo menos agua y una chaqueta.",
+         "Oh dear! Then at least pack some water and a jacket.",
+         "Oje! Dann pack wenigstens Wasser und eine Jacke ein.",
+         "哎呀！那至少带上水和一件外套。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo llevo botas, agua y tres naranjas. El mapa lo lleva Marta.",
+       "I take boots, water and three oranges. Marta has the map.",
+       "Ich nehme Stiefel, Wasser und drei Orangen mit. Die Karte hat Marta.",
+       "我穿登山鞋，带水和三个橙子。地图归玛尔塔拿。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Yo una vez subí con unas sandalias. Una vez.",
+       "I once went up in sandals. Once.",
+       "Ich bin mal in Sandalen hoch. Einmal.",
+       "我有一次穿着凉鞋上山。就那一次。"
+      ],
+      [
+       "La mochila de Marta parece una farmacia.",
+       "Marta's rucksack looks like a chemist's.",
+       "Martas Rucksack sieht aus wie eine Apotheke.",
+       "玛尔塔的背包像个药店。"
+      ],
+      [
+       "A mí lo que nunca se me olvida es el bocadillo.",
+       "The one thing I never forget is the sandwich.",
+       "Was ich nie vergesse, ist das belegte Brot.",
+       "我从来不会忘的是三明治。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Hay alguna montaña a la que quieras volver?",
+       "Is there a mountain you want to go back to?",
+       "Gibt es einen Berg, auf den du zurückwillst?",
+       "有没有哪座山你想再去？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es tu montaña favorita?",
+       "Which is your favourite mountain?",
+       "Welcher ist dein Lieblingsberg?",
+       "你最喜欢哪座山？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "near",
+       "examples": [
+        "una cerca de casa",
+        "una cerca",
+        "una sierra cercana",
+        "la de mi pueblo",
+        "el monte de mi pueblo",
+        "una pequeña",
+        "una de mi región",
+        "la de al lado de casa"
+       ],
+       "react": [
+        [
+         "Qué bien tenerla cerca. Te levantas, miras el cielo y vas.",
+         "Nice to have it close. You get up, look at the sky and go.",
+         "Schön, sie in der Nähe zu haben. Aufstehen, zum Himmel schauen und los.",
+         "离得近真好。起床看看天就能去。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "far",
+       "examples": [
+        "los Alpes",
+        "los Pirineos",
+        "los Andes",
+        "el Himalaya",
+        "una de otro país",
+        "una de Suiza",
+        "una muy alta",
+        "una que vi en una foto"
+       ],
+       "react": [
+        [
+         "¡Palabras mayores! Yo esa la subiría en foto.",
+         "That is serious stuff! I would climb that one in a photo.",
+         "Das ist eine Ansage! Den würde ich nur auf dem Foto besteigen.",
+         "这可厉害了！那座山我只在照片里爬。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ninguna",
+        "no sé",
+        "no tengo",
+        "no tengo una favorita",
+        "todas",
+        "me gustan todas",
+        "ninguna en particular",
+        "no me acuerdo"
+       ],
+       "react": [
+        [
+         "Bueno, así las montañas no se pelean.",
+         "Well, that way the mountains will not fight.",
+         "Na ja, so streiten sich die Berge nicht.",
+         "也好，省得几座山争风吃醋。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Yo volvería a una sierra cerca de Valencia. Huele a pino y a tomillo.",
+       "I would go back to some hills near Valencia. It smells of pine and thyme.",
+       "Ich würde in eine Sierra bei Valencia zurückgehen. Es riecht nach Kiefern und Thymian.",
+       "我想再去瓦伦西亚附近的一座山。有松树和百里香的味道。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Y seguro que arriba hay alguien vendiendo refrescos.",
+       "And I bet there is someone selling drinks at the top.",
+       "Und oben verkauft bestimmt jemand Limo.",
+       "山顶上肯定还有人卖汽水。"
+      ],
+      [
+       "Cuando vayas, mándame una foto. Yo te mando una de mi sofá.",
+       "When you go, send me a photo. I will send you one of my sofa.",
+       "Wenn du gehst, schick mir ein Foto. Ich schicke dir eins von meinem Sofa.",
+       "你去的时候给我发张照片。我给你发张我沙发的。"
+      ],
+      [
+       "Mi padre habla siempre de una que subió con veinte años. Cada año es más alta.",
+       "My father always talks about one he climbed at twenty. It gets taller every year.",
+       "Mein Vater redet immer von einem, den er mit zwanzig bestiegen hat. Der wird jedes Jahr höher.",
+       "我爸爸总说起他二十岁爬过的那座山。那山一年比一年高。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "perderse",
+   "level": "B1",
+   "title": [
+    "Perderse",
+    "Getting lost",
+    "Sich verlaufen",
+    "迷路"
+   ],
+   "opener": {
+    "examples": [
+     "una vez me perdí en una ciudad",
+     "me pierdo con facilidad",
+     "siempre me pierdo",
+     "me perdí en el metro",
+     "me perdí en el campo",
+     "no me pierdo nunca",
+     "una vez me perdí en un pueblo",
+     "me gusta perderme",
+     "me perdí en un viaje",
+     "me perdí con mi familia",
+     "el otro día me perdí"
+    ],
+    "react": [
+     [
+      "Te entiendo. Yo me pierdo hasta en los pueblos de una sola calle.",
+      "I understand. I get lost even in villages with a single street.",
+      "Verstehe ich. Ich verlaufe mich sogar in Dörfern mit nur einer Straße.",
+      "我懂。只有一条街的村子我都能迷路。"
+     ],
+     [
+      "Yo me perdí en Barcelona y encontré el puerto por el olor. Todavía presumo de eso.",
+      "I got lost in Barcelona and found the harbour by its smell. I still brag about it.",
+      "Ich habe mich in Barcelona verlaufen und den Hafen am Geruch gefunden. Damit gebe ich heute noch an.",
+      "我在巴塞罗那迷过路，闻着味儿找到了港口。到现在还拿这个吹牛。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "perdi",
+      "perdido",
+      "perdida",
+      "perderme",
+      "pierdo",
+      "perdimos",
+      "perdernos",
+      "perderse"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Pues tú llevas el mapa, está claro!",
+      "Then you carry the map, that is clear!",
+      "Dann nimmst du die Karte, das ist klar!",
+      "那地图肯定归你拿了！"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué haces cuando te pierdes?",
+       "And what do you do when you get lost?",
+       "Und was machst du, wenn du dich verläufst?",
+       "你迷路时怎么办？"
+      ]
+     ],
+     "again": [
+      [
+       "Si te pierdes, ¿preguntas o miras el mapa?",
+       "If you get lost, do you ask or look at the map?",
+       "Wenn du dich verläufst, fragst du oder schaust du auf die Karte?",
+       "迷路了你会问人还是看地图？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "ask",
+       "examples": [
+        "pregunto",
+        "pregunto a alguien",
+        "pregunto a la gente",
+        "pregunté",
+        "pregunto en una tienda",
+        "pregunté a un señor",
+        "hablo con alguien",
+        "pido ayuda"
+       ],
+       "react": [
+        [
+         "¡Bien hecho! Aquí la gente hasta te acompaña a la puerta.",
+         "Well done! Here people even walk you to the door.",
+         "Gut so! Hier bringen dich die Leute sogar bis zur Tür.",
+         "做得好！这儿的人还会把你送到门口呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "miro el móvil",
+        "miro el mapa",
+        "uso el mapa",
+        "el mapa",
+        "uso el GPS",
+        "llamo a un amigo",
+        "busco en el móvil",
+        "miré el móvil",
+        "llamo a alguien"
+       ],
+       "react": [
+        [
+         "Menos mal. Yo con el mapa delante también giro mal.",
+         "Thank goodness. Even with the map in front of me I turn the wrong way.",
+         "Zum Glück. Ich biege sogar mit Karte falsch ab.",
+         "还好有它。我看着地图都能拐错弯。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "sigo caminando",
+        "camino",
+        "sigo andando",
+        "doy vueltas",
+        "seguí andando",
+        "camino sin parar",
+        "vuelvo atrás",
+        "busco una calle conocida"
+       ],
+       "react": [
+        [
+         "¡Eso hago yo! Y a la media hora estoy otra vez en el mismo quiosco.",
+         "That is what I do! And half an hour later I am back at the same kiosk.",
+         "So mache ich es auch! Und nach einer halben Stunde stehe ich wieder am selben Kiosk.",
+         "我也这样！半小时后又回到同一个报亭前。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "wait",
+       "examples": [
+        "nada",
+        "espero",
+        "me siento",
+        "me paro",
+        "me siento en un café",
+        "tomo un café",
+        "disfruto",
+        "me río",
+        "me pongo a llorar"
+       ],
+       "react": [
+        [
+         "¡Qué calma tienes! Yo a los cinco minutos ya he llamado a mi hermana.",
+         "You are so calm! After five minutes I have already called my sister.",
+         "Du hast die Ruhe weg! Ich habe nach fünf Minuten schon meine Schwester angerufen.",
+         "真沉得住气！我五分钟就给姐姐打电话了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo pregunto a tres personas y me dan tres caminos distintos.",
+       "I ask three people and they give me three different ways.",
+       "Ich frage drei Leute und bekomme drei verschiedene Wege.",
+       "我问三个人，得到三条不同的路。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo primero digo «sé dónde estoy». Nunca lo sé.",
+       "First I say \"I know where I am\". I never do.",
+       "Ich sage erst mal „ich weiß, wo ich bin“. Ich weiß es nie.",
+       "我先说“我知道在哪儿”。其实从来不知道。"
+      ],
+      [
+       "Mi hermana ya no me deja llevar el mapa.",
+       "My sister no longer lets me carry the map.",
+       "Meine Schwester lässt mich die Karte nicht mehr halten.",
+       "我姐姐已经不让我拿地图了。"
+      ],
+      [
+       "Al final uno siempre llega. Tarde, pero llega.",
+       "In the end you always get there. Late, but you do.",
+       "Am Ende kommt man immer an. Spät, aber man kommt an.",
+       "最后总会到的。晚是晚点，但总会到。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y encontraste algo bonito por el camino?",
+       "And did you find something nice on the way?",
+       "Und hast du unterwegs etwas Schönes entdeckt?",
+       "路上发现什么好东西了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Descubriste algo por perderte?",
+       "Did you discover anything by getting lost?",
+       "Hast du durch das Verlaufen etwas entdeckt?",
+       "迷路让你发现了什么吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "una plaza",
+        "un bar",
+        "un café",
+        "una calle preciosa",
+        "sí, un parque",
+        "una tienda",
+        "un restaurante muy bueno",
+        "una iglesia",
+        "sí, una plaza muy bonita"
+       ],
+       "react": [
+        [
+         "¡Qué bueno! Eso no sale en ninguna guía.",
+         "Great! You will not find that in any guidebook.",
+         "Wie schön! Das steht in keinem Reiseführer.",
+         "太好了！这可是哪本旅游指南上都没有的。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "nada",
+        "no, nada",
+        "no, solo calles",
+        "solo edificios",
+        "no, era de noche",
+        "no, solo quería llegar",
+        "no me acuerdo",
+        "no, nada especial"
+       ],
+       "react": [
+        [
+         "Vaya, ni un bar. Entonces la próxima aventura te debe una.",
+         "Oh, not even a bar. Then your next adventure owes you one.",
+         "Schade, nicht mal eine Bar. Dann schuldet dir das nächste Abenteuer was.",
+         "哎，连家酒吧都没有。那下次冒险可得补偿你。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo, un bar con el mejor flan de mi vida. No he sabido volver.",
+       "A bar with the best flan of my life. I have never found it again.",
+       "Eine Bar mit dem besten Flan meines Lebens. Ich habe sie nie wiedergefunden.",
+       "我发现一家酒吧，有我这辈子吃过最好的布丁。再也没找到过。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Yo así descubrí mi panadería favorita, y vive en mi barrio.",
+       "That is how I found my favourite bakery, and it is in my own neighbourhood.",
+       "So habe ich meine Lieblingsbäckerei entdeckt, und die ist in meinem Viertel.",
+       "我就是这样发现了最喜欢的面包店，还就在我们街区。"
+      ],
+      [
+       "A mí me pasa hasta en el supermercado.",
+       "It even happens to me in the supermarket.",
+       "Mir passiert das sogar im Supermarkt.",
+       "我在超市里都会迷路。"
+      ],
+      [
+       "Bueno, por lo menos ya tienes algo que contar.",
+       "Well, at least you have a story to tell.",
+       "Na ja, wenigstens hast du was zu erzählen.",
+       "好歹有个故事可讲了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Y te agobias o te lo tomas con calma?",
+       "And do you get stressed or take it calmly?",
+       "Und kriegst du Stress oder nimmst du es gelassen?",
+       "你会着急，还是很淡定？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te asustaste o te lo tomaste con calma?",
+       "Did you panic or take it calmly?",
+       "Hast du dich erschrocken oder es ruhig genommen?",
+       "你慌了，还是很淡定？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "con calma",
+        "tranquilo",
+        "tranquila",
+        "me lo tomé con calma",
+        "no me preocupé",
+        "bien",
+        "no pasó nada",
+        "me reí"
+       ],
+       "react": [
+        [
+         "Qué envidia. Yo digo que estoy tranquila con una voz muy aguda.",
+         "I am jealous. I say I am calm in a very high voice.",
+         "Da bin ich neidisch. Ich sage mit sehr hoher Stimme, dass ich ruhig bin.",
+         "真羡慕。我会用很尖的声音说“我很冷静”。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nervous",
+       "examples": [
+        "nervioso",
+        "nerviosa",
+        "un poco nervioso",
+        "un poco nerviosa",
+        "me puse nervioso",
+        "me puse nerviosa",
+        "me agobié",
+        "me asusté"
+       ],
+       "react": [
+        [
+         "Normal. Yo, cuando me pongo nerviosa, compro algo de comer.",
+         "Sure. When I get nervous, I buy something to eat.",
+         "Verständlich. Wenn ich nervös werde, kaufe ich mir was zu essen.",
+         "正常。我一紧张就买点吃的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "fun",
+       "examples": [
+        "me divertí",
+        "fue divertido",
+        "fue una aventura",
+        "me gustó",
+        "fue emocionante",
+        "me hizo gracia",
+        "me reí mucho",
+        "disfruté"
+       ],
+       "react": [
+        [
+         "¡Entonces perderse contigo sería un buen plan!",
+         "Then getting lost with you would be a good plan!",
+         "Dann wäre es ein guter Plan, sich mit dir zu verlaufen!",
+         "那跟你一起迷路倒是个好计划！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "annoyed",
+       "examples": [
+        "enfadado",
+        "enfadada",
+        "molesto",
+        "molesta",
+        "me molestó",
+        "con prisa",
+        "me estresé",
+        "me puse de mal humor"
+       ],
+       "react": [
+        [
+         "Uf, sí, sobre todo cuando te están esperando y tú dando vueltas.",
+         "Ugh, yes, above all when people are waiting and you are going in circles.",
+         "Uff, ja, vor allem, wenn jemand wartet und du im Kreis läufst.",
+         "哎，是啊，尤其是有人等着，你还在兜圈子。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "back": [
+      [
+       "Yo me río, pero porque ya tengo práctica.",
+       "I laugh, but only because I have had practice.",
+       "Ich lache, aber nur, weil ich Übung habe.",
+       "我会笑，那是因为练出来了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Mi hermana se enfada y yo compro helados. Funciona.",
+       "My sister gets angry and I buy ice creams. It works.",
+       "Meine Schwester wird sauer, und ich kaufe Eis. Das hilft.",
+       "我姐姐生气，我就去买冰淇淋。管用。"
+      ],
+      [
+       "Diez años después todo hace gracia.",
+       "Ten years later it is all funny.",
+       "Zehn Jahre später ist alles lustig.",
+       "十年以后，什么都好笑。"
+      ],
+      [
+       "Yo depende de la hora: con hambre no me río nada.",
+       "It depends on the time: when I am hungry I do not laugh at all.",
+       "Bei mir kommt es auf die Uhrzeit an: Mit Hunger lache ich gar nicht.",
+       "我得看时间：饿着肚子我可笑不出来。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

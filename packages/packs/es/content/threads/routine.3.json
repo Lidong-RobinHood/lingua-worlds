@@ -1,0 +1,1309 @@
+{
+ "version": 1,
+ "topic": "routine",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "llegar-casa",
+   "level": "A2",
+   "title": [
+    "Al llegar a casa",
+    "Arriving home",
+    "Wenn man nach Hause kommt",
+    "到家的时候"
+   ],
+   "opener": {
+    "examples": [
+     "al llegar a casa me quito los zapatos",
+     "cuando llego a casa me siento",
+     "al llegar a casa enciendo la tele",
+     "lo primero al llegar es ducharme",
+     "al llegar a casa preparo la cena",
+     "cuando llego a casa pongo música",
+     "cuando llego, lo primero es el sofá",
+     "al llegar a casa me cambio de ropa",
+     "llego a casa y me tumbo",
+     "al llegar abro las ventanas",
+     "lo primero que hago en casa es beber agua"
+    ],
+    "react": [
+     [
+      "Yo llego, digo «hola, plantas» y me quito los zapatos en el pasillo.",
+      "I get in, say \"hello, plants\" and take my shoes off in the hall.",
+      "Ich komme rein, sage „hallo, Pflanzen“ und ziehe im Flur die Schuhe aus.",
+      "我一进门就说“植物们好”，然后在走廊脱鞋。"
+     ],
+     [
+      "¡Ese momento es el mejor! Yo subo tres pisos soñando con él.",
+      "That moment is the best! I climb three floors dreaming of it.",
+      "Das ist der beste Moment! Ich steige drei Stockwerke hoch und träume davon.",
+      "那一刻最棒了！我爬三层楼时一直盼着它。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "llegar",
+      "llego",
+      "llegada",
+      "casa"
+     ],
+     [
+      "primero",
+      "zapatos",
+      "sofa",
+      "ducho",
+      "cena",
+      "musica",
+      "tele",
+      "cambio",
+      "ventanas"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Anda! Yo hago siempre lo mismo, como un robot.",
+      "Oh! I always do the same thing, like a robot.",
+      "Ach! Ich mache immer dasselbe, wie ein Roboter.",
+      "哎！我每次都一样，像个机器人。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y luego qué haces?",
+       "And then what do you do?",
+       "Und was machst du dann?",
+       "然后你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué es lo siguiente?",
+       "What comes next?",
+       "Was kommt als Nächstes?",
+       "接下来是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "cook",
+       "examples": [
+        "cocino",
+        "preparo la cena",
+        "hago la cena",
+        "me hago algo de comer",
+        "caliento la comida",
+        "pongo la mesa",
+        "cocino algo rápido",
+        "me preparo un bocadillo"
+       ],
+       "react": [
+        [
+         "¡Mmm! Yo a esa hora hago una tortilla y ya está.",
+         "Mmm! At that hour I make an omelette and that is it.",
+         "Mmm! Ich mache um die Zeit eine Tortilla, und fertig.",
+         "嗯！我那个点就做个土豆饼，完事。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "descanso",
+        "me siento",
+        "me tumbo en el sofá",
+        "me relajo",
+        "me duermo un rato",
+        "leo",
+        "veo la tele",
+        "no hago nada"
+       ],
+       "react": [
+        [
+         "Te lo has ganado. Yo a veces me siento con el abrigo puesto.",
+         "You have earned it. Sometimes I sit down with my coat still on.",
+         "Das hast du dir verdient. Manchmal setze ich mich noch im Mantel hin.",
+         "你应得的。我有时候外套都没脱就坐下了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "clean",
+       "examples": [
+        "limpio",
+        "recojo la casa",
+        "pongo la lavadora",
+        "recojo la ropa",
+        "ordeno",
+        "saco la basura",
+        "lavo los platos",
+        "tiendo la ropa"
+       ],
+       "react": [
+        [
+         "¡Pero qué energía! Yo paso al lado de los platos sin mirar.",
+         "So much energy! I walk past the dishes without looking.",
+         "So viel Energie! Ich gehe an den Tellern vorbei, ohne hinzuschauen.",
+         "真有精神！我从脏盘子旁边走过，看都不看。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "hablo con mi familia",
+        "hablo con mis hijos",
+        "llamo a mi madre",
+        "ayudo a mis hijos",
+        "cuido a mi hermano",
+        "juego con mi hijo",
+        "ceno con mi pareja",
+        "hablo con mi compañero"
+       ],
+       "react": [
+        [
+         "¡Qué bonito! A mí me recibe el gato de Pilar, si tiene hambre.",
+         "How lovely! I am greeted by Pilar's cat, if he is hungry.",
+         "Wie schön! Mich begrüßt Pilars Katze, wenn sie Hunger hat.",
+         "真好！迎接我的是皮拉尔的猫，如果它饿了的话。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Luego miro la nevera, la cierro, y la miro otra vez.",
+       "Then I look in the fridge, close it, and look again.",
+       "Dann schaue ich in den Kühlschrank, mache ihn zu und schaue noch mal.",
+       "然后我看看冰箱，关上，再打开看看。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo pongo la radio y busco algo de comer.",
+       "I put the radio on and look for something to eat.",
+       "Ich mache das Radio an und suche mir was zu essen.",
+       "我打开收音机，找点吃的。"
+      ],
+      [
+       "Yo digo que voy a leer y me duermo en el sofá.",
+       "I say I am going to read and fall asleep on the sofa.",
+       "Ich sage, ich lese jetzt, und schlafe auf dem Sofa ein.",
+       "我说要看书，结果在沙发上睡着了。"
+      ],
+      [
+       "Mi madre llama justo en ese momento. Siempre.",
+       "My mother calls at exactly that moment. Always.",
+       "Meine Mutter ruft genau in dem Moment an. Immer.",
+       "我妈妈总是正好那个时候打电话来。总是。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué es lo mejor de estar en casa?",
+       "And what is the best thing about being home?",
+       "Und was ist das Beste am Zuhausesein?",
+       "在家最棒的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te gusta más de llegar a casa?",
+       "What do you like most about getting home?",
+       "Was magst du am liebsten am Heimkommen?",
+       "回到家你最喜欢什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "quiet",
+       "examples": [
+        "la tranquilidad",
+        "el silencio",
+        "la paz",
+        "estar tranquilo",
+        "estar tranquila",
+        "la calma",
+        "no hablar con nadie",
+        "estar solo en casa"
+       ],
+       "react": [
+        [
+         "¡Ay, sí! En la tienda me hablan todo el día, y en casa solo las plantas.",
+         "Oh yes! In the shop they talk to me all day, and at home only the plants do.",
+         "Oh ja! Im Laden reden alle den ganzen Tag mit mir, zu Hause nur die Pflanzen.",
+         "哎，对！在店里整天有人跟我说话，在家只有植物。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "comfy",
+       "examples": [
+        "el sofá",
+        "mi cama",
+        "el pijama",
+        "quitarme los zapatos",
+        "las zapatillas",
+        "la ropa cómoda",
+        "descansar",
+        "no hacer nada",
+        "la ducha"
+       ],
+       "react": [
+        [
+         "¡Sí! Ese primer minuto es el mejor del día.",
+         "Yes! That first minute is the best of the day.",
+         "Ja! Diese erste Minute ist die beste des Tages.",
+         "对！那第一分钟是一天里最棒的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "la cena",
+        "la comida",
+        "comer",
+        "la nevera",
+        "cenar",
+        "cocinar",
+        "un té",
+        "mi cocina"
+       ],
+       "react": [
+        [
+         "¡Claro! Yo subo la escalera pensando en la nevera.",
+         "Of course! I climb the stairs thinking of the fridge.",
+         "Klar! Ich steige die Treppe hoch und denke an den Kühlschrank.",
+         "当然！我一边爬楼梯一边想着冰箱。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "mi familia",
+        "ver a mi familia",
+        "mis hijos",
+        "mi pareja",
+        "mi perro",
+        "mi gato",
+        "estar con mi familia",
+        "la gente que vive conmigo"
+       ],
+       "react": [
+        [
+         "¡Qué bonito! Eso vale más que cualquier sofá.",
+         "How lovely! That is worth more than any sofa.",
+         "Wie schön! Das ist mehr wert als jedes Sofa.",
+         "真好！这比什么沙发都强。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Para mí, cerrar la puerta y dejar el día en la escalera.",
+       "For me, closing the door and leaving the day on the stairs.",
+       "Für mich: die Tür zumachen und den Tag auf der Treppe lassen.",
+       "对我来说，是关上门，把这一天留在楼梯上。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo, en cuanto me quito los zapatos, soy otra persona.",
+       "As soon as I take my shoes off, I am a different person.",
+       "Sobald ich die Schuhe ausziehe, bin ich ein anderer Mensch.",
+       "我一脱掉鞋子，就像换了个人。"
+      ],
+      [
+       "Con tres pisos a pie, a mí me vale hasta el felpudo.",
+       "After three floors on foot, even the doormat is enough for me.",
+       "Nach drei Stockwerken zu Fuß reicht mir schon die Fußmatte.",
+       "爬完三层楼，连门垫我都觉得亲切。"
+      ],
+      [
+       "Mi hermana dice que lo mejor de mi casa es irse. Qué simpática.",
+       "My sister says the best thing about my flat is leaving it. How charming.",
+       "Meine Schwester sagt, das Beste an meiner Wohnung ist das Weggehen. Wie nett.",
+       "我姐姐说我家最棒的是离开的时候。真会说话。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dia-tranquilo",
+   "level": "B1",
+   "title": [
+    "Un día tranquilo",
+    "A quiet day",
+    "Ein ruhiger Tag",
+    "悠闲的一天"
+   ],
+   "opener": {
+    "examples": [
+     "hoy no tengo nada que hacer",
+     "hoy es un día tranquilo",
+     "hoy tengo el día libre",
+     "no tengo prisa hoy",
+     "hoy me lo tomo con calma",
+     "hoy no tengo planes",
+     "mañana no tengo nada que hacer",
+     "hoy no hago nada especial",
+     "me gustan los días sin planes",
+     "hoy voy a descansar",
+     "hoy tengo un día tranquilo"
+    ],
+    "react": [
+     [
+      "¡Qué lujo! Yo un día así lo empiezo en pijama y lo termino en pijama.",
+      "What a luxury! I start a day like that in pyjamas and finish it in pyjamas.",
+      "Was für ein Luxus! So einen Tag beginne ich im Schlafanzug und beende ihn im Schlafanzug.",
+      "真奢侈！这样的日子我穿着睡衣开始，穿着睡衣结束。"
+     ],
+     [
+      "¡Qué envidia! Mi último día así empezó con tortitas y acabó con siesta.",
+      "I am jealous! My last day like that began with pancakes and ended with a nap.",
+      "Da bin ich neidisch! Mein letzter solcher Tag fing mit Pfannkuchen an und hörte mit einem Schläfchen auf.",
+      "真羡慕！我上一次这样的日子从煎饼开始，以午睡结束。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "tranquilo",
+      "tranquila",
+      "calma",
+      "libre",
+      "descanso",
+      "descansar",
+      "planes",
+      "prisa"
+     ],
+     [
+      "hoy",
+      "manana",
+      "dia",
+      "dias",
+      "tengo",
+      "voy"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Vaya. Pues resérvate aunque sea media hora para ti.",
+      "Oh. Then keep at least half an hour for yourself.",
+      "Schade. Dann heb dir wenigstens eine halbe Stunde für dich auf.",
+      "哎呀。那至少给自己留半个小时吧。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué te apetece hacer en un día así?",
+       "And what do you feel like doing on a day like that?",
+       "Und worauf hast du an so einem Tag Lust?",
+       "这样的日子你想做点什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Hay algo que te apetezca?",
+       "Is there anything you fancy?",
+       "Gibt es etwas, worauf du Lust hast?",
+       "有什么你想做的吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "rest",
+       "examples": [
+        "descansar",
+        "no hacer nada",
+        "dormir",
+        "quedarme en casa",
+        "quedarme en el sofá",
+        "tumbarme",
+        "relajarme",
+        "leer un libro"
+       ],
+       "react": [
+        [
+         "¡Eso es! Y si alguien llama, no estás.",
+         "That is it! And if anyone calls, you are not in.",
+         "Genau! Und wenn jemand anruft, bist du nicht da.",
+         "就该这样！有人打电话来，就说你不在。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "salir",
+        "dar un paseo",
+        "pasear",
+        "ir a la playa",
+        "ir al parque",
+        "salir a caminar",
+        "ver a un amigo",
+        "tomar algo fuera"
+       ],
+       "react": [
+        [
+         "Me gusta. Sin mirar el reloj, hasta el camino de siempre parece nuevo.",
+         "I like it. Without looking at the clock, even the usual route seems new.",
+         "Gefällt mir. Ohne auf die Uhr zu schauen, wirkt sogar der übliche Weg neu.",
+         "喜欢。不看时间的话，连平常走的路都像新的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "creative",
+       "examples": [
+        "dibujar",
+        "pintar",
+        "escribir",
+        "tocar la guitarra",
+        "tocar un instrumento",
+        "cocinar algo especial",
+        "hacer una tarta",
+        "arreglar algo"
+       ],
+       "react": [
+        [
+         "¡Qué buen plan! Yo en esos días saco las recetas de mi abuela y lío la cocina entera.",
+         "What a good plan! On days like that I get out my grandma's recipes and make a mess of the whole kitchen.",
+         "Toller Plan! An solchen Tagen hole ich Omas Rezepte raus und bringe die ganze Küche durcheinander.",
+         "好计划！那种日子我会翻出奶奶的菜谱，把整个厨房弄得一团乱。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "unsure",
+       "examples": [
+        "no sé",
+        "lo que surja",
+        "ya veremos",
+        "no tengo ni idea",
+        "lo que me apetezca",
+        "improvisar",
+        "no sé todavía",
+        "lo decido luego"
+       ],
+       "react": [
+        [
+         "Mejor todavía. Los planes, para los martes.",
+         "Even better. Plans are for Tuesdays.",
+         "Umso besser. Pläne sind was für Dienstage.",
+         "那更好。计划留给星期二吧。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "A mí me apetece pasear sin rumbo y volver con pan caliente.",
+       "I feel like wandering about and coming home with warm bread.",
+       "Ich habe Lust, ziellos herumzulaufen und mit warmem Brot heimzukommen.",
+       "我想漫无目的地走走，带着热面包回家。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo en esos días empiezo tres cosas y no termino ninguna.",
+       "On days like that I start three things and finish none.",
+       "An solchen Tagen fange ich drei Sachen an und mache keine fertig.",
+       "那种日子我开始做三件事，一件也做不完。"
+      ],
+      [
+       "Mi hermana me llama y dice «ven», y se acabó mi día tranquilo.",
+       "My sister calls and says \"come over\", and my quiet day is over.",
+       "Meine Schwester ruft an und sagt „komm her“, und vorbei ist mein ruhiger Tag.",
+       "我姐姐打电话来说“过来”，我的清闲日子就结束了。"
+      ],
+      [
+       "Pues hazlo sin prisa, que esos días hay que estirarlos.",
+       "Do it slowly then, days like that should be stretched out.",
+       "Dann mach es in Ruhe, solche Tage muss man in die Länge ziehen.",
+       "那就慢慢来，这种日子得好好拉长。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Eres capaz de no hacer nada de nada?",
+       "Are you able to do absolutely nothing?",
+       "Kannst du wirklich mal gar nichts tun?",
+       "你能做到什么都不干吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Se te da bien no hacer nada?",
+       "Are you good at doing nothing?",
+       "Bist du gut im Nichtstun?",
+       "你擅长什么都不做吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "easy",
+       "answer": "yes",
+       "examples": [
+        "me sale fácil",
+        "fácil",
+        "no me cuesta",
+        "es fácil",
+        "muy fácil",
+        "lo hago bien",
+        "sé hacerlo",
+        "me encanta",
+        "sí",
+        "sí, claro",
+        "sí, sin problema",
+        "se me da muy bien"
+       ],
+       "react": [
+        [
+         "¡Enséñame! Yo aguanto diez minutos y me pongo a ordenar libros.",
+         "Teach me! I last ten minutes and start tidying books.",
+         "Bring es mir bei! Ich halte zehn Minuten durch und sortiere dann Bücher.",
+         "教教我！我坚持十分钟就开始整理书。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "hard",
+       "answer": "no",
+       "examples": [
+        "me cuesta",
+        "me cuesta mucho",
+        "es difícil",
+        "no puedo estar quieto",
+        "no puedo estar quieta",
+        "difícil",
+        "siempre hago algo",
+        "me aburro",
+        "no",
+        "no, nunca",
+        "no, imposible",
+        "me pongo nervioso"
+       ],
+       "react": [
+        [
+         "Ya somos dos. Me siento y a los cinco minutos estoy regando plantas.",
+         "That makes two of us. I sit down and five minutes later I am watering plants.",
+         "Da sind wir schon zwei. Ich setze mich, und fünf Minuten später gieße ich Pflanzen.",
+         "咱俩一样。我刚坐下五分钟，就起来浇花了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo digo que sí, y a los diez minutos estoy ordenando los libros.",
+       "I say yes, and ten minutes later I am tidying the books.",
+       "Ich sage ja, und zehn Minuten später sortiere ich die Bücher.",
+       "我说能，结果十分钟后就在整理书了。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Mi padre es un maestro en eso. Se sienta bajo la higuera y ya.",
+       "My father is a master at that. He sits under the fig tree and that is it.",
+       "Mein Vater ist ein Meister darin. Er setzt sich unter den Feigenbaum, und fertig.",
+       "我爸爸是这方面的大师。往无花果树下一坐就行了。"
+      ],
+      [
+       "Yo necesito un libro en la mano, aunque no lo lea.",
+       "I need a book in my hand, even if I do not read it.",
+       "Ich brauche ein Buch in der Hand, auch wenn ich es nicht lese.",
+       "我手里得拿本书，哪怕不看。"
+      ],
+      [
+       "Es más difícil de lo que parece, te lo digo yo.",
+       "It is harder than it looks, believe me.",
+       "Das ist schwerer, als es aussieht, glaub mir.",
+       "我跟你说，这比看起来难多了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Cuándo fue la última vez que tuviste un día así?",
+       "When was the last time you had a day like that?",
+       "Wann hattest du zuletzt so einen Tag?",
+       "你上次有这样的日子是什么时候？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Recuerdas tu último día sin nada que hacer?",
+       "Do you remember your last day with nothing to do?",
+       "Erinnerst du dich an deinen letzten Tag ohne Pläne?",
+       "你还记得上次没事可做的日子吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "me quedé en casa",
+        "estuve en casa",
+        "no salí de casa",
+        "descansé en casa",
+        "vi una serie",
+        "leí",
+        "dormí mucho",
+        "cociné"
+       ],
+       "react": [
+        [
+         "Eso sí que es un buen día. Mi sofá te daría un aplauso.",
+         "Now that is a good day. My sofa would applaud you.",
+         "Das ist ein guter Tag. Mein Sofa würde dir applaudieren.",
+         "这才是好日子。我的沙发都要给你鼓掌。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "salí",
+        "di un paseo",
+        "fui a la playa",
+        "fui al campo",
+        "fui al parque",
+        "salí con amigos",
+        "paseé",
+        "fui a ver a un amigo"
+       ],
+       "react": [
+        [
+         "Suena de maravilla. Yo de esos paseos me acuerdo en pleno enero.",
+         "Sounds wonderful. I remember walks like that in the middle of January.",
+         "Klingt wunderbar. An solche Spaziergänge denke ich mitten im Januar.",
+         "听着真好。那样出去走走，我到一月份还会想起来。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "far",
+       "examples": [
+        "hace mucho",
+        "no me acuerdo",
+        "hace tiempo",
+        "hace semanas",
+        "hace meses",
+        "no recuerdo",
+        "no me acuerdo ya",
+        "creo que fue en verano"
+       ],
+       "react": [
+        [
+         "¡Madre mía! Entonces ya tocaba.",
+         "Goodness! Then it was about time.",
+         "Meine Güte! Dann wurde es ja Zeit.",
+         "我的天！那早该来一次了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "recent",
+       "examples": [
+        "el domingo",
+        "el domingo pasado",
+        "la semana pasada",
+        "hace poco",
+        "ayer",
+        "el fin de semana",
+        "el sábado",
+        "hace unos días"
+       ],
+       "react": [
+        [
+         "¡Qué bien te organizas! Yo a este paso, hasta el verano nada.",
+         "You organise yourself well! At this rate I will not have one until summer.",
+         "Du machst das gut! Bei mir wird das so vor dem Sommer nichts.",
+         "你安排得真好！照这样下去，我得等到夏天。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "El mío fue en agosto: una hamaca, un libro y cero mensajes.",
+       "Mine was in August: a hammock, a book and zero messages.",
+       "Meiner war im August: eine Hängematte, ein Buch und null Nachrichten.",
+       "我上次是八月：一张吊床、一本书、零条消息。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo debería tener uno al mes, por ley.",
+       "I should have one a month, by law.",
+       "Ich sollte per Gesetz jeden Monat einen haben.",
+       "法律应该规定我每个月有一天这样的日子。"
+      ],
+      [
+       "A mí el tiempo se me pasa volando en esos días.",
+       "Time flies for me on days like that.",
+       "An solchen Tagen vergeht die Zeit bei mir wie im Flug.",
+       "那种日子，时间对我来说过得飞快。"
+      ],
+      [
+       "Pues que el próximo llegue pronto.",
+       "I hope the next one comes soon.",
+       "Hoffentlich kommt der nächste bald.",
+       "希望下一次快点来。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rutina-cambiar",
+   "level": "B1",
+   "title": [
+    "Cambiar la rutina",
+    "Changing the routine",
+    "Die Routine ändern",
+    "改变日常习惯"
+   ],
+   "opener": {
+    "examples": [
+     "quiero cambiar mi rutina",
+     "me gustaría levantarme más temprano",
+     "quiero hacer más ejercicio",
+     "quiero dormir mejor",
+     "quiero tener más tiempo para mí",
+     "me gustaría cambiar mis horarios",
+     "quiero empezar a cocinar en casa",
+     "quiero leer más",
+     "quiero cambiar algo de mi día",
+     "mi rutina es demasiado igual",
+     "me gustaría ser más ordenado"
+    ],
+    "react": [
+     [
+      "¡Me apunto! Yo cada enero prometo caminar por las tardes.",
+      "I am in! Every January I promise to walk in the evenings.",
+      "Ich bin dabei! Ich verspreche jeden Januar, abends spazieren zu gehen.",
+      "算我一个！我每年一月都发誓傍晚要去散步。"
+     ],
+     [
+      "¡Buena idea! Lo mío es dejar de leer recetas a medianoche, y ahí sigo.",
+      "Good idea! Mine is to stop reading recipes at midnight, and I am still at it.",
+      "Gute Idee! Ich will aufhören, um Mitternacht Rezepte zu lesen, und mache es immer noch.",
+      "好主意！我想戒掉半夜看菜谱，到现在还没戒掉。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "rutina",
+      "rutinas",
+      "cambiar",
+      "horarios",
+      "habitos"
+     ],
+     [
+      "quiero",
+      "gustaria",
+      "mejorar",
+      "nuevo",
+      "diferente",
+      "igual"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Pues qué envidia! La mía tiene más agujeros que un queso.",
+      "I am jealous! Mine has more holes than a cheese.",
+      "Da bin ich neidisch! Meiner hat mehr Löcher als ein Käse.",
+      "真羡慕！我的作息漏洞比奶酪还多。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué ganarías con ese cambio?",
+       "And what would you gain from that change?",
+       "Und was hättest du von der Veränderung?",
+       "这个改变能给你带来什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Para qué quieres ese cambio?",
+       "What do you want that change for?",
+       "Wozu willst du diese Veränderung?",
+       "你为什么想要这个改变？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "energy",
+       "examples": [
+        "más energía",
+        "estar mejor",
+        "estar menos cansado",
+        "sentirme mejor",
+        "dormir mejor",
+        "tener energía",
+        "estar en forma",
+        "estar menos cansada"
+       ],
+       "react": [
+        [
+         "Eso vale mucho. Yo la energía la gasto toda en el mercado.",
+         "That is worth a lot. I use up all my energy at the market.",
+         "Das ist viel wert. Ich verbrauche meine ganze Energie auf dem Markt.",
+         "这很值。我的精力全花在市场上了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "tranquilidad",
+        "menos estrés",
+        "calma",
+        "vivir más tranquilo",
+        "menos prisas",
+        "paz",
+        "estar más tranquila",
+        "no correr tanto"
+       ],
+       "react": [
+        [
+         "Sí, por favor. Un poco menos de correr para todos.",
+         "Yes, please. A little less rushing for everyone.",
+         "Ja, bitte. Ein bisschen weniger Rennerei für alle.",
+         "对，拜托了。大家都少赶一点。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "nada",
+        "cambiar un poco",
+        "algo nuevo",
+        "no estoy seguro",
+        "no estoy segura",
+        "no aburrirme"
+       ],
+       "react": [
+        [
+         "También vale. A veces uno solo quiere que el martes no sea igual que el lunes.",
+         "Fine too. Sometimes you just want Tuesday not to be the same as Monday.",
+         "Auch gut. Manchmal will man nur, dass der Dienstag nicht wie der Montag ist.",
+         "也行。有时候只是不想让星期二跟星期一一模一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "time",
+       "examples": [
+        "más tiempo",
+        "tiempo para mí",
+        "tiempo libre",
+        "más tiempo libre",
+        "tiempo para leer",
+        "tiempo para mi familia",
+        "organizarme mejor"
+       ],
+       "react": [
+        [
+         "¡Tiempo! Si encuentras la tienda donde lo venden, me avisas.",
+         "Time! If you find the shop that sells it, let me know.",
+         "Zeit! Wenn du den Laden findest, der sie verkauft, sag Bescheid.",
+         "时间！你要是找到卖时间的店，告诉我一声。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Yo, un rato de aire. Y dormir sin pensar en croquetas.",
+       "Some fresh air. And sleeping without thinking about croquettes.",
+       "Ich ein bisschen frische Luft. Und schlafen, ohne an Kroketten zu denken.",
+       "我能透透气。还能睡觉时不想着炸丸子。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi hermana hace una tabla con colores para esas cosas. Yo pongo una nota en la nevera.",
+       "My sister makes a colour-coded chart for those things. I put a note on the fridge.",
+       "Meine Schwester macht dafür eine bunte Tabelle. Ich hänge einen Zettel an den Kühlschrank.",
+       "我姐姐会为这种事做个彩色表格。我就在冰箱上贴张纸条。"
+      ],
+      [
+       "Yo lo cambiaría todo menos el café.",
+       "I would change everything except the coffee.",
+       "Ich würde alles ändern außer dem Kaffee.",
+       "除了咖啡，我什么都愿意改。"
+      ],
+      [
+       "Suena a que lo tienes pensado. Yo improviso y así me va.",
+       "Sounds like you have thought about it. I improvise, and it shows.",
+       "Klingt, als hättest du darüber nachgedacht. Ich improvisiere, und das merkt man.",
+       "看来你想过了。我是随兴来，结果可想而知。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Lo has intentado ya alguna vez?",
+       "Have you ever tried it before?",
+       "Hast du es schon mal versucht?",
+       "你以前试过吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Ya lo probaste alguna vez?",
+       "Did you try it once?",
+       "Hast du es irgendwann probiert?",
+       "你以前试过吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, varias veces",
+        "una vez",
+        "sí, una vez",
+        "ya lo intenté",
+        "sí, pero no funcionó",
+        "sí, y funcionó",
+        "sí, un poco"
+       ],
+       "react": [
+        [
+         "¡Eso ya es más que yo! Mi récord es de cuatro días.",
+         "That is already more than me! My record is four days.",
+         "Das ist schon mehr als ich! Mein Rekord sind vier Tage.",
+         "那已经比我强了！我的纪录是四天。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "todavía no",
+        "aún no",
+        "no, es la primera vez",
+        "no, no he empezado",
+        "no, solo lo pienso",
+        "nunca",
+        "no, no me atrevo"
+       ],
+       "react": [
+        [
+         "Bueno, así vas sin malos recuerdos.",
+         "Well, then you start with no bad memories.",
+         "Na ja, dann startest du ohne schlechte Erinnerungen.",
+         "那正好，没有失败的回忆。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo, tres veces. Mi récord es hasta el jueves.",
+       "Three times. My record is until Thursday.",
+       "Ich dreimal. Mein Rekord ist bis Donnerstag.",
+       "我试过三次。纪录是坚持到星期四。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Yo cada vez empiezo muy bien. Lo malo es el segundo día.",
+       "I always start very well. The trouble is the second day.",
+       "Ich fange jedes Mal sehr gut an. Schlimm ist der zweite Tag.",
+       "我每次开头都很好。坏就坏在第二天。"
+      ],
+      [
+       "Mi jefe lleva veinte años intentando llegar puntual.",
+       "My boss has been trying to be on time for twenty years.",
+       "Mein Chef versucht seit zwanzig Jahren, pünktlich zu sein.",
+       "我老板二十年来一直在努力准时到店。"
+      ],
+      [
+       "Lo difícil es cuando llueve y el sofá está ahí.",
+       "The hard part is when it rains and the sofa is right there.",
+       "Schwer wird es, wenn es regnet und das Sofa dasteht.",
+       "难就难在下雨天，沙发就在眼前。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Y cuándo empezarías?",
+       "And when would you start?",
+       "Und wann würdest du anfangen?",
+       "那你打算什么时候开始？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tienes ya una fecha pensada?",
+       "Do you have a date in mind yet?",
+       "Hast du schon einen Termin im Kopf?",
+       "你想好日期了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "today",
+       "examples": [
+        "hoy",
+        "hoy mismo",
+        "ahora",
+        "ahora mismo",
+        "mañana",
+        "esta noche",
+        "esta semana",
+        "ya"
+       ],
+       "react": [
+        [
+         "¡Olé! Así, sin pensarlo mucho, es como sale.",
+         "Bravo! That is how it works, without thinking too much.",
+         "Olé! So klappt es, ohne viel nachzudenken.",
+         "太棒了！就这样别想太多，准能成。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "monday",
+       "examples": [
+        "el lunes",
+        "el próximo lunes",
+        "el lunes que viene",
+        "la semana que viene",
+        "el mes que viene",
+        "el año nuevo",
+        "el primero de mes",
+        "después de las vacaciones"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Ahí nos vemos, yo empiezo el mismo día.",
+         "Ha ha! See you there, I am starting the same day.",
+         "Haha! Da sehen wir uns, ich fange am selben Tag an.",
+         "哈哈！到时见，我也那天开始。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "unsure",
+       "examples": [
+        "no sé",
+        "algún día",
+        "cuando pueda",
+        "no tengo fecha",
+        "ya veré",
+        "cuando tenga tiempo",
+        "no lo sé",
+        "todavía no sé"
+       ],
+       "react": [
+        [
+         "Sin prisa. Yo tengo el calendario lleno de «algún día».",
+         "No hurry. My calendar is full of \"some day\".",
+         "Keine Eile. Mein Kalender ist voll mit „irgendwann“.",
+         "不着急。我的日历上写满了“总有一天”。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo, el lunes. Llevo desde marzo diciendo el lunes.",
+       "On Monday. I have been saying Monday since March.",
+       "Ich am Montag. Ich sage seit März „am Montag“.",
+       "我星期一开始。我从三月起就说星期一。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pues me lo cuentas, y así me animo yo también.",
+       "Tell me how it goes, and it will encourage me too.",
+       "Erzähl mir davon, dann traue ich mich auch.",
+       "到时候跟我说说，我也好有点动力。"
+      ],
+      [
+       "Yo pongo la fecha con lápiz, por si acaso.",
+       "I write the date in pencil, just in case.",
+       "Ich schreibe das Datum mit Bleistift, sicher ist sicher.",
+       "我用铅笔写日期，以防万一。"
+      ],
+      [
+       "Lo bueno es que nadie nos corre.",
+       "The good thing is that nobody is chasing us.",
+       "Das Gute ist, dass uns keiner hetzt.",
+       "好在没人催我们。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1417 @@
+{
+ "version": 1,
+ "topic": "weekend",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "noche-de-fiesta",
+   "level": "A2",
+   "title": [
+    "Salir de noche",
+    "A night out",
+    "Abends ausgehen",
+    "晚上出去玩"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta salir de noche",
+     "los sábados salgo con mis amigos",
+     "anoche salí a bailar",
+     "no me gusta salir de noche",
+     "me gusta bailar",
+     "salgo poco por la noche",
+     "salimos a cenar y a tomar algo",
+     "este sábado hay una fiesta",
+     "ayer fuimos a una fiesta",
+     "me quedo en casa por las noches",
+     "no salgo mucho"
+    ],
+    "react": [
+     [
+      "Yo salgo un rato, y a las doce me convierto en calabaza.",
+      "I go out for a bit, and at midnight I turn into a pumpkin.",
+      "Ich gehe kurz raus, und um zwölf werde ich zum Kürbis.",
+      "我出去一会儿，一到十二点就变成南瓜了。"
+     ],
+     [
+      "¡Qué marcha! Yo bailo dos canciones y busco una silla.",
+      "What a party person! I dance to two songs and look for a chair.",
+      "Du hast ja Energie! Ich tanze zwei Lieder und suche mir einen Stuhl.",
+      "真会玩！我跳两首歌就开始找椅子。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "salir",
+      "salgo",
+      "salimos",
+      "noche",
+      "noches",
+      "anoche",
+      "fiesta",
+      "bailar",
+      "bailo",
+      "discoteca",
+      "copas"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Te entiendo muy bien. Mi sofá y yo tenemos planes casi todas las noches.",
+      "I understand very well. My sofa and I have plans almost every night.",
+      "Das verstehe ich gut. Mein Sofa und ich haben fast jeden Abend was vor.",
+      "我太懂了。我和沙发几乎每晚都有约。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Y cuando sales, ¿adónde te gusta ir?",
+       "And when you go out, where do you like to go?",
+       "Und wenn du ausgehst, wohin gehst du gern?",
+       "你出去的时候喜欢去哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es tu sitio favorito para salir?",
+       "What is your favourite place to go out?",
+       "Wo gehst du am liebsten aus?",
+       "你出去玩最喜欢去哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "bar",
+       "examples": [
+        "a un bar",
+        "al bar de siempre",
+        "a un pub",
+        "a una cafetería",
+        "a una terraza",
+        "a tomar algo",
+        "a un bar de tapas",
+        "a un bar cerca de casa"
+       ],
+       "react": [
+        [
+         "¡Como nosotras! Con una mesa y unas aceitunas me tienes toda la noche.",
+         "Like us! Give me a table and some olives and I will stay all night.",
+         "Wie wir! Mit einem Tisch und ein paar Oliven bleibe ich den ganzen Abend.",
+         "跟我们一样！一张桌子加点橄榄，我能坐一整晚。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dance",
+       "examples": [
+        "a bailar",
+        "a una discoteca",
+        "a un club",
+        "a una sala",
+        "a un concierto",
+        "a una fiesta",
+        "a un baile",
+        "a una verbena"
+       ],
+       "react": [
+        [
+         "¡Me encanta! Yo bailo fatal, pero con mucha ilusión.",
+         "I love it! I dance terribly, but with great enthusiasm.",
+         "Toll! Ich tanze furchtbar, aber mit viel Begeisterung.",
+         "太好了！我跳得很烂，但特别投入。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "a cenar",
+        "a un restaurante",
+        "a una pizzería",
+        "a un sitio nuevo",
+        "a cenar con mis amigos",
+        "a una hamburguesería",
+        "a comer algo"
+       ],
+       "react": [
+        [
+         "Eso sí que me gusta. Yo salgo por la cena, no nos engañemos.",
+         "Now that I like. I go out for the dinner, let's be honest.",
+         "Das mag ich. Ich gehe wegen des Essens aus, seien wir ehrlich.",
+         "这个我喜欢。说实话，我出门就是为了吃晚饭。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "a casa de un amigo",
+        "a mi casa",
+        "a casa de mis amigos",
+        "en casa",
+        "nos quedamos en casa",
+        "a una fiesta en casa",
+        "a casa de mi hermano",
+        "a casa de alguien"
+       ],
+       "react": [
+        [
+         "¡Mis favoritas! Se habla mejor y siempre sobra tortilla.",
+         "My favourites! You can talk better and there is always tortilla left.",
+         "Die mag ich am liebsten! Man redet besser, und es bleibt immer Tortilla übrig.",
+         "我最喜欢这种！聊得更尽兴，还总有剩下的土豆饼。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Yo, al bar de la plaza. El camarero ya no pregunta qué quiero.",
+       "The bar in the square. The waiter no longer asks what I want.",
+       "In die Bar am Platz. Der Kellner fragt gar nicht mehr, was ich will.",
+       "我去广场那家酒吧。服务员都不用问我要什么了。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo voy a cualquier sitio donde me pueda sentar.",
+       "I go anywhere I can sit down.",
+       "Ich gehe überallhin, wo ich sitzen kann.",
+       "哪儿有地方坐我就去哪儿。"
+      ],
+      [
+       "Clara siempre propone un sitio nuevo y acabamos en el de siempre.",
+       "Clara always suggests a new place and we end up in the usual one.",
+       "Clara schlägt immer was Neues vor, und wir landen im Stammlokal.",
+       "克拉拉总提议去新地方，最后还是老地方。"
+      ],
+      [
+       "A mí me tienen que sacar de casa con una grúa.",
+       "They need a crane to get me out of the house.",
+       "Mich muss man mit dem Kran aus dem Haus holen.",
+       "要把我弄出门，得用起重机。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y hasta qué hora te quedas?",
+       "And how late do you stay?",
+       "Und bis wann bleibst du?",
+       "那你待到几点？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Vuelves pronto o tarde a casa?",
+       "Do you go home early or late?",
+       "Gehst du früh oder spät nach Hause?",
+       "你早回家还是晚回家？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "early",
+       "examples": [
+        "pronto",
+        "temprano",
+        "sobre las doce",
+        "a medianoche",
+        "a las doce",
+        "a las once",
+        "a las doce y media",
+        "antes de la una"
+       ],
+       "react": [
+        [
+         "¡Choca! A esa hora mi cama ya me está llamando.",
+         "High five! By then my bed is already calling me.",
+         "Schlag ein! Um die Zeit ruft mich mein Bett schon.",
+         "击掌！那个点我的床已经在叫我了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "late",
+       "examples": [
+        "tarde",
+        "muy tarde",
+        "a las tres",
+        "a las cuatro",
+        "a las cinco",
+        "de madrugada",
+        "cuando sale el sol",
+        "a las dos"
+       ],
+       "react": [
+        [
+         "¡Madre mía! A esa hora yo ya voy por el segundo sueño.",
+         "Goodness! By then I am already on my second dream.",
+         "Meine Güte! Um die Zeit bin ich schon beim zweiten Traum.",
+         "我的天！那时候我都做第二个梦了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "vary",
+       "examples": [
+        "depende",
+        "según el día",
+        "no sé",
+        "cuando me canso",
+        "cuando me apetece",
+        "no hay hora",
+        "a veces pronto, a veces tarde",
+        "cuando se acaba el plan"
+       ],
+       "react": [
+        [
+         "Así empiezan las noches largas.",
+         "That is how long nights begin.",
+         "So fangen lange Nächte an.",
+         "漫长的夜晚就是这么开始的。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo, hasta las doce. Luego solo pienso en mi pijama.",
+       "Until twelve. After that I only think of my pyjamas.",
+       "Bis zwölf. Danach denke ich nur noch an meinen Schlafanzug.",
+       "我到十二点。之后满脑子都是睡衣。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Clara siempre dice «la última» y nunca es la última.",
+       "Clara always says \"last one\" and it is never the last one.",
+       "Clara sagt immer „die letzte“, und es ist nie die letzte.",
+       "克拉拉总说“最后一杯”，可从来不是最后一杯。"
+      ],
+      [
+       "Yo sin siesta antes no llego ni a los postres.",
+       "Without a nap first I do not even make it to dessert.",
+       "Ohne Schläfchen vorher schaffe ich es nicht mal bis zum Nachtisch.",
+       "不先睡个午觉，我连甜点都撑不到。"
+      ],
+      [
+       "A mí a las once ya me ves bostezando.",
+       "At eleven you will already see me yawning.",
+       "Um elf siehst du mich schon gähnen.",
+       "十一点你就能看见我打哈欠了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Y al día siguiente, qué tal?",
+       "And the next day, how is it?",
+       "Und wie geht es dir am nächsten Tag?",
+       "第二天感觉怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo amaneces después?",
+       "How do you wake up after?",
+       "Wie wachst du danach auf?",
+       "第二天醒来什么感觉？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fine",
+       "examples": [
+        "bien",
+        "muy bien",
+        "genial",
+        "perfecto",
+        "no me pasa nada",
+        "me levanto bien",
+        "sin problema",
+        "con energía"
+       ],
+       "react": [
+        [
+         "¡Qué envidia me das! Yo necesito tres cafés.",
+         "I envy you! I need three coffees.",
+         "Da beneide ich dich! Ich brauche drei Kaffee.",
+         "真羡慕你！我得喝三杯咖啡。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "tired",
+       "examples": [
+        "cansado",
+        "cansada",
+        "con sueño",
+        "muerto de sueño",
+        "hecho polvo",
+        "durmiendo",
+        "me cuesta levantarme",
+        "con ganas de dormir"
+       ],
+       "react": [
+        [
+         "Normal. Toca sofá, manta y que nadie te hable.",
+         "Only natural. Time for the sofa, a blanket and nobody talking to you.",
+         "Normal. Dann ist Sofa angesagt, eine Decke, und keiner redet mit dir.",
+         "正常。那就该躺沙发、盖毯子，谁也别跟你说话。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "plans",
+       "examples": [
+        "duermo hasta tarde",
+        "me quedo en la cama",
+        "desayuno tarde",
+        "descanso",
+        "veo una peli",
+        "no hago nada",
+        "me quedo en casa",
+        "voy a comer a casa de mi madre"
+       ],
+       "react": [
+        [
+         "¡Buen plan! Ese día no existe el despertador.",
+         "Good plan! On that day the alarm clock does not exist.",
+         "Guter Plan! An dem Tag gibt es keinen Wecker.",
+         "好计划！那一天闹钟不存在。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo solo quiero tostadas, silencio y gafas de sol.",
+       "I only want toast, silence and sunglasses.",
+       "Ich will nur Toast, Stille und eine Sonnenbrille.",
+       "我只想要烤面包、安静和墨镜。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo ese día no contesto ni al teléfono.",
+       "That day I do not even answer the phone.",
+       "An dem Tag gehe ich nicht mal ans Telefon.",
+       "那天我连电话都不接。"
+      ],
+      [
+       "A los veinte años era más fácil.",
+       "At twenty it was easier.",
+       "Mit zwanzig war das leichter.",
+       "二十岁那会儿可容易多了。"
+      ],
+      [
+       "A mí me salva la paella de los domingos.",
+       "Sunday paella saves me.",
+       "Mich rettet die Paella am Sonntag.",
+       "我全靠星期天的海鲜饭救命。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "excursion",
+   "level": "B1",
+   "title": [
+    "Una excursión",
+    "A day trip",
+    "Ein Ausflug",
+    "一日游"
+   ],
+   "opener": {
+    "examples": [
+     "el domingo pasado fuimos a la montaña",
+     "hace poco hice una excursión",
+     "el sábado fuimos a un pueblo",
+     "ayer hicimos una excursión",
+     "el fin de semana pasado salimos al campo",
+     "hace dos semanas fuimos al mar",
+     "el domingo hicimos senderismo",
+     "la semana pasada fuimos de excursión",
+     "fui con mis amigos a la montaña",
+     "hicimos una excursión preciosa"
+    ],
+    "react": [
+     [
+      "¡Qué bien suena! Yo fui con Marta a un pueblo y me dormí en el autobús de vuelta.",
+      "That sounds great! I went to a village with Marta and fell asleep on the bus back.",
+      "Klingt toll! Ich war mit Marta in einem Dorf und bin im Bus zurück eingeschlafen.",
+      "听着真好！我跟玛尔塔去了个村子，回来在车上睡着了。"
+     ],
+     [
+      "¡Una excursión! A mí salir un día me arregla la semana.",
+      "A day trip! One day out makes my week.",
+      "Ein Ausflug! Ein Tag draußen rettet mir die ganze Woche.",
+      "去郊游了！出去一天，我整个星期都有精神。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "excursion",
+      "excursiones",
+      "senderismo",
+      "montana",
+      "campo",
+      "pueblo",
+      "ruta"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Vaya. Bueno, la montaña no se mueve, ya iréis.",
+      "Oh well. The mountains are not going anywhere, you will get there.",
+      "Schade. Na ja, die Berge laufen nicht weg, das wird schon noch.",
+      "哎呀。反正山又不会跑，总会去成的。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué tiempo os hizo?",
+       "And what was the weather like?",
+       "Und wie war das Wetter?",
+       "那天天气怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tuvisteis buen tiempo?",
+       "Did you have good weather?",
+       "Hattet ihr gutes Wetter?",
+       "天气好吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sun",
+       "examples": [
+        "buen tiempo",
+        "sol",
+        "hizo sol",
+        "muy bueno",
+        "hizo buen tiempo",
+        "mucho sol",
+        "perfecto",
+        "sí, muy bueno",
+        "genial"
+       ],
+       "react": [
+        [
+         "¡Qué gusto! Con sol a mí se me olvida hasta que voy andando.",
+         "How lovely! In the sun I even forget that I am walking.",
+         "Wie schön! Bei Sonne vergesse ich sogar, dass ich laufe.",
+         "真舒服！有太阳的话，我连自己在走路都忘了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rain",
+       "examples": [
+        "lluvia",
+        "llovió",
+        "malo",
+        "mal tiempo",
+        "llovió todo el día",
+        "hizo mal tiempo",
+        "hizo viento",
+        "hizo frío",
+        "mucho frío",
+        "fatal"
+       ],
+       "react": [
+        [
+         "¡Vaya! Pero esas excursiones son las que luego se cuentan más.",
+         "Oh no! But those are the trips you talk about the most afterwards.",
+         "Oje! Aber von solchen Ausflügen erzählt man später am meisten.",
+         "哎呀！不过这种郊游以后讲得最多。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "hot",
+       "examples": [
+        "calor",
+        "mucho calor",
+        "hizo calor",
+        "hizo mucho calor",
+        "demasiado calor",
+        "un calor horrible"
+       ],
+       "react": [
+        [
+         "¡Uf! Yo con calor solo busco sombra y un helado.",
+         "Ugh! In the heat I only look for shade and an ice cream.",
+         "Uff! Bei Hitze suche ich nur Schatten und ein Eis.",
+         "哎！天一热我只想找树荫和冰淇淋。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "A nosotras nos hizo un sol buenísimo. Volví roja como un tomate.",
+       "We had wonderful sunshine. I came back red as a tomato.",
+       "Wir hatten herrliche Sonne. Ich kam rot wie eine Tomate zurück.",
+       "我们那天阳光特别好。我回来时红得像番茄。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo siempre llevo la ropa equivocada, haga lo que haga.",
+       "I always wear the wrong clothes, whatever the weather.",
+       "Ich habe immer das Falsche an, egal, was für Wetter ist.",
+       "不管什么天气，我总穿错衣服。"
+      ],
+      [
+       "Marta mira el tiempo diez veces antes de salir. Yo, ninguna.",
+       "Marta checks the weather ten times before leaving. I never do.",
+       "Marta schaut zehnmal nach dem Wetter, bevor wir losfahren. Ich nie.",
+       "出门前玛尔塔要查十遍天气。我一遍也不查。"
+      ],
+      [
+       "Bueno, lo importante es salir de casa un rato.",
+       "Well, the main thing is getting out of the house for a while.",
+       "Na ja, Hauptsache, man kommt mal raus.",
+       "反正最要紧的是出去透透气。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y con qué momento te quedas?",
+       "And which moment is your favourite?",
+       "Und welcher Moment war der schönste?",
+       "哪个瞬间你最喜欢？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué es lo que más os gustó?",
+       "What did you like most?",
+       "Was hat euch am besten gefallen?",
+       "你们最喜欢什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "walk",
+       "examples": [
+        "caminamos",
+        "paseamos",
+        "hicimos una ruta",
+        "subimos",
+        "subimos a la cima",
+        "bajamos",
+        "anduvimos mucho",
+        "caminamos mucho",
+        "caminar",
+        "la caminata",
+        "la ruta",
+        "el paseo"
+       ],
+       "react": [
+        [
+         "¡Qué piernas! Yo a mitad de camino ya pregunto cuánto falta.",
+         "What legs! Halfway there I am already asking how far it is.",
+         "Was für Beine! Ich frage auf halbem Weg schon, wie weit es noch ist.",
+         "好脚力！我走到一半就开始问还有多远。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "comimos",
+        "comimos algo",
+        "comimos en un bar",
+        "hicimos un picnic",
+        "comimos en el campo",
+        "tomamos algo",
+        "bebimos algo",
+        "compramos comida",
+        "la comida",
+        "el picnic",
+        "el bocadillo",
+        "la paella"
+       ],
+       "react": [
+        [
+         "¡Estamos de acuerdo! Fuera de casa hasta un bocadillo sabe a gloria.",
+         "We agree! Away from home even a sandwich tastes heavenly.",
+         "Da sind wir uns einig! Unterwegs schmeckt sogar ein belegtes Brot himmlisch.",
+         "我们意见一致！在外面连三明治都好吃极了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "see",
+       "examples": [
+        "vimos una iglesia",
+        "visitamos el pueblo",
+        "vimos un castillo",
+        "vimos las vistas",
+        "hicimos fotos",
+        "vimos muchas cosas",
+        "vimos un museo",
+        "vimos un río",
+        "las vistas",
+        "el paisaje",
+        "el pueblo",
+        "el mar",
+        "la iglesia"
+       ],
+       "react": [
+        [
+         "¡Qué bonito! Me imagino que volviste con doscientas fotos.",
+         "How lovely! I imagine you came back with two hundred photos.",
+         "Wie schön! Ich nehme an, du bist mit zweihundert Fotos zurückgekommen.",
+         "真美！我猜你带回来两百张照片。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "descansamos",
+        "nos sentamos",
+        "nos tumbamos",
+        "nos relajamos",
+        "no hicimos mucho",
+        "nada especial",
+        "leímos",
+        "dormimos",
+        "la siesta",
+        "descansar",
+        "la tranquilidad",
+        "el silencio"
+       ],
+       "react": [
+        [
+         "¡Eso sí que es una excursión! Marta no me deja ni sentarme.",
+         "Now that is a day trip! Marta does not even let me sit down.",
+         "Das nenne ich einen Ausflug! Marta lässt mich nicht mal sitzen.",
+         "这才叫郊游！玛尔塔连坐都不让我坐。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "la gente",
+        "estar con mis amigos",
+        "estar juntos",
+        "la compañía",
+        "mis amigos",
+        "reírnos",
+        "las risas",
+        "estar con mi familia"
+       ],
+       "react": [
+        [
+         "¡Claro! Con ellos hasta perderse tiene gracia.",
+         "Of course! With them even getting lost is fun.",
+         "Klar! Mit ihnen macht sogar das Verlaufen Spaß.",
+         "当然！跟他们在一起，连迷路都有意思。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Un bocadillo al sol, en la plaza del pueblo. Marta dice que fue la iglesia.",
+       "A sandwich in the sun, in the village square. Marta says it was the church.",
+       "Ein belegtes Brot in der Sonne, auf dem Dorfplatz. Marta sagt, es war die Kirche.",
+       "在村子广场上晒着太阳吃三明治。玛尔塔说是那座教堂。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "A mí siempre me gana la hora de comer.",
+       "For me it is always lunchtime.",
+       "Bei mir gewinnt immer die Mittagspause.",
+       "对我来说永远是吃饭的时候。"
+      ],
+      [
+       "Ay, qué ganas de campo me están entrando.",
+       "Oh, now I really feel like going to the countryside.",
+       "Ach, da bekomme ich richtig Lust auf einen Ausflug ins Grüne.",
+       "哎，说得我都想去郊外了。"
+      ],
+      [
+       "Yo de cada excursión me acuerdo de una tontería, nunca del monumento.",
+       "From every trip I remember some silly thing, never the monument.",
+       "Ich erinnere mich bei jedem Ausflug an irgendeine Kleinigkeit, nie an das Denkmal.",
+       "每次郊游我记住的都是些傻事，从来不是名胜。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Volveríais otra vez?",
+       "Would you go back again?",
+       "Würdet ihr noch einmal hinfahren?",
+       "你们还会再去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Repetiríais?",
+       "Would you repeat it?",
+       "Würdet ihr es wiederholen?",
+       "你们会再去吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "claro",
+        "seguro",
+        "sí, seguro",
+        "sí, otra vez",
+        "por supuesto",
+        "sí, me encantaría",
+        "sí, con ganas"
+       ],
+       "react": [
+        [
+         "Pues ya tenéis plan para el próximo fin de semana.",
+         "Then you already have a plan for next weekend.",
+         "Dann habt ihr ja schon einen Plan fürs nächste Wochenende.",
+         "那下个周末的计划就有了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no creo",
+        "no, una vez basta",
+        "no, ya está",
+        "no, prefiero otro sitio",
+        "quizá no",
+        "la verdad es que no",
+        "no, hay mucho por ver"
+       ],
+       "react": [
+        [
+         "Pues a por el siguiente, que el mapa es muy grande.",
+         "On to the next one, then; the map is big.",
+         "Dann eben der nächste Ort, die Karte ist groß.",
+         "那就去下一个地方，地图大着呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo volvería mañana. Me quedé sin probar el flan del bar.",
+       "I would go back tomorrow. I never got to try the flan at the bar.",
+       "Ich würde morgen wieder hinfahren. Den Flan in der Bar habe ich nicht mehr probiert.",
+       "我明天就想再去。那家酒吧的布丁我还没尝到。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo necesito un par de días de sofá antes de pensarlo.",
+       "I need a couple of days on the sofa before I think about it.",
+       "Ich brauche erst ein paar Tage Sofa, bevor ich darüber nachdenke.",
+       "我得先在沙发上躺两天再想。"
+      ],
+      [
+       "La próxima vez me avisas, que yo llevo las naranjas.",
+       "Let me know next time, I will bring the oranges.",
+       "Sag mir nächstes Mal Bescheid, ich bringe die Orangen mit.",
+       "下次叫上我，我带橙子。"
+      ],
+      [
+       "Marta ya tiene una lista con veinte pueblos más.",
+       "Marta already has a list with twenty more villages.",
+       "Marta hat schon eine Liste mit zwanzig weiteren Dörfern.",
+       "玛尔塔已经列了二十个村子的清单。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lunes",
+   "level": "B1",
+   "title": [
+    "El lunes",
+    "Monday",
+    "Der Montag",
+    "周一"
+   ],
+   "opener": {
+    "examples": [
+     "no me gustan los lunes",
+     "el lunes es mi día más difícil",
+     "los lunes empiezo la semana con energía",
+     "los lunes me cuesta madrugar",
+     "me gusta el lunes",
+     "el lunes me siento perezoso",
+     "los lunes siempre estoy cansado",
+     "el lunes es un día como otro",
+     "odio los lunes",
+     "los lunes me levanto con ganas"
+    ],
+    "react": [
+     [
+      "¡Ay, los lunes! En la librería mi jefe y yo no hablamos hasta el segundo café.",
+      "Oh, Mondays! At the bookshop my boss and I do not speak until the second coffee.",
+      "Ach, Montage! In der Buchhandlung reden mein Chef und ich erst nach dem zweiten Kaffee.",
+      "哎，星期一！在书店里，我和老板喝完第二杯咖啡才开口。"
+     ],
+     [
+      "Pues a mí el lunes no me cae tan mal: el mercado está vacío.",
+      "I do not mind Mondays that much: the market is empty.",
+      "Ich finde den Montag gar nicht so schlimm: Der Markt ist leer.",
+      "我倒不怎么讨厌星期一：市场里空空的。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "lunes",
+      "lunes"
+     ],
+     [
+      "semana",
+      "empezar",
+      "empiezo",
+      "odio",
+      "gustan"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "El lunes tiene muy pocos amigos.",
+      "Monday has very few friends.",
+      "Der Montag hat sehr wenige Freunde.",
+      "星期一可没几个朋友。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo peor del lunes para ti?",
+       "What is the worst thing about Monday for you?",
+       "Was ist für dich das Schlimmste am Montag?",
+       "对你来说，星期一最糟的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué es lo que más pesa del lunes?",
+       "What weighs the most on Monday?",
+       "Was wiegt am Montag am schwersten?",
+       "周一最沉重的是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "wake",
+       "examples": [
+        "levantarme",
+        "madrugar",
+        "despertarme",
+        "el despertador",
+        "salir de la cama",
+        "dejar el fin de semana",
+        "volver a empezar",
+        "dejar la cama"
+       ],
+       "react": [
+        [
+         "Uf, ese ruido del despertador debería estar prohibido.",
+         "Ugh, that alarm clock noise should be banned.",
+         "Uff, dieses Weckergeräusch sollte verboten sein.",
+         "哎，闹钟那种声音就该禁止。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "el trabajo",
+        "volver al trabajo",
+        "las reuniones",
+        "el tráfico",
+        "los correos",
+        "el jefe",
+        "las tareas pendientes",
+        "la oficina"
+       ],
+       "react": [
+        [
+         "Ya. Dejas la mesa limpia el viernes y el lunes hay una montaña.",
+         "Right. You leave your desk clean on Friday and on Monday there is a mountain.",
+         "Ja. Freitags lässt du den Tisch leer zurück, und montags liegt ein Berg da.",
+         "嗯。星期五桌子收拾得干干净净，星期一又堆成了山。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mood",
+       "examples": [
+        "el cansancio",
+        "la pereza",
+        "el sueño",
+        "la falta de ganas",
+        "el mal humor",
+        "la gente",
+        "que acabe el fin de semana",
+        "la rutina"
+       ],
+       "react": [
+        [
+         "Te entiendo, mi cuerpo sigue en domingo hasta el martes.",
+         "I understand, my body stays in Sunday until Tuesday.",
+         "Verstehe ich, mein Körper ist bis Dienstag noch im Sonntag.",
+         "我懂，我的身体要到星期二才从星期天里出来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "no hay nada malo",
+        "nada en especial",
+        "el lunes me gusta",
+        "me da igual",
+        "no tengo nada malo",
+        "no me molesta",
+        "nada, de verdad"
+       ],
+       "react": [
+        [
+         "¡Anda! Eres la primera persona que conozco sin quejas del lunes.",
+         "Wow! You are the first person I know with no complaints about Monday.",
+         "Wow! Du bist der erste Mensch, den ich kenne, der sich nicht über Montag beschwert.",
+         "哎！你是我认识的第一个不抱怨星期一的人。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Para mí, las cajas. Los lunes llegan todas las cajas de libros a la vez.",
+       "The boxes. On Mondays all the boxes of books arrive at once.",
+       "Die Kisten. Montags kommen alle Bücherkisten auf einmal.",
+       "对我来说是箱子。星期一所有书箱一起到。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Uf, y todavía faltan cuatro días para el viernes.",
+       "Ugh, and there are still four days until Friday.",
+       "Uff, und es sind noch vier Tage bis Freitag.",
+       "哎，离星期五还有四天呢。"
+      ],
+      [
+       "Mi hermana dice que el lunes se inventó para probar la paciencia.",
+       "My sister says Monday was invented to test our patience.",
+       "Meine Schwester sagt, der Montag wurde erfunden, um die Geduld zu testen.",
+       "我姐姐说，发明星期一就是为了考验耐心。"
+      ],
+      [
+       "A mí me salva Julia, que llega con galletas.",
+       "Julia saves me; she arrives with biscuits.",
+       "Mich rettet Julia, die mit Keksen kommt.",
+       "我靠胡莉娅救命，她会带饼干来。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué te ayuda a llevarlo mejor?",
+       "And what helps you get through it?",
+       "Und was hilft dir, ihn besser zu überstehen?",
+       "什么能让你好过一点？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tienes algún truco para el lunes?",
+       "Do you have a trick for Monday?",
+       "Hast du einen Trick für den Montag?",
+       "你对付周一有什么办法吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "música",
+        "escuchar música",
+        "ponerme música",
+        "ponerme mi canción favorita",
+        "una canción",
+        "una lista de música",
+        "música alegre",
+        "una playlist"
+       ],
+       "react": [
+        [
+         "¡Eso! Yo voy cantando por la calle, y la gente se aparta.",
+         "Yes! I sing along the street, and people step aside.",
+         "Genau! Ich singe auf der Straße, und die Leute machen Platz.",
+         "对！我一路唱着走，别人都给我让道。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "un buen desayuno",
+        "un café",
+        "desayunar bien",
+        "un buen café",
+        "un desayuno rico",
+        "comer algo rico",
+        "mi tostada",
+        "un dulce"
+       ],
+       "react": [
+        [
+         "¡Claro! Yo los lunes desayuno dos veces, por si acaso.",
+         "Of course! On Mondays I have breakfast twice, just in case.",
+         "Klar! Montags frühstücke ich zweimal, sicher ist sicher.",
+         "当然！星期一我吃两顿早饭，以防万一。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "plan",
+       "examples": [
+        "una lista",
+        "organizarme",
+        "planificar el día",
+        "hacer una lista de tareas",
+        "empezar por lo fácil",
+        "ir despacio",
+        "tomármelo con calma",
+        "una agenda"
+       ],
+       "react": [
+        [
+         "¡Qué orden! Yo apunto algo que ya he hecho, solo para tacharlo.",
+         "So organised! I write down something I have already done, just to cross it off.",
+         "So ordentlich! Ich schreibe etwas auf, was schon erledigt ist, nur um es durchzustreichen.",
+         "真有条理！我会写下已经做完的事，就为了划掉它。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "nada",
+        "no tengo trucos",
+        "no sé",
+        "nada especial",
+        "ninguno",
+        "no hay nada",
+        "resignarme",
+        "aguantar"
+       ],
+       "react": [
+        [
+         "Bueno, por lo menos solo pasa una vez a la semana.",
+         "Well, at least it only happens once a week.",
+         "Na ja, zum Glück ist das nur einmal pro Woche.",
+         "好在一个星期只有一次。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo me pongo mi jersey favorito y compro algo rico para comer.",
+       "I put on my favourite jumper and buy something nice for lunch.",
+       "Ich ziehe meinen Lieblingspulli an und kaufe mir was Leckeres zum Mittag.",
+       "我穿上最喜欢的毛衣，再买点好吃的当午饭。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Yo sin mi café no salgo ni a la escalera.",
+       "Without my coffee I do not even make it to the stairs.",
+       "Ohne Kaffee schaffe ich es nicht mal ins Treppenhaus.",
+       "没喝咖啡，我连楼梯口都不去。"
+      ],
+      [
+       "Yo intento no mirar el reloj hasta la hora de comer.",
+       "I try not to look at the clock until lunchtime.",
+       "Ich versuche, bis zum Mittagessen nicht auf die Uhr zu schauen.",
+       "我尽量在午饭前不看表。"
+      ],
+      [
+       "Pues que funcione, que el lunes que viene ya está cerca.",
+       "I hope it works, next Monday is not far off.",
+       "Hoffentlich klappt es, der nächste Montag kommt bestimmt.",
+       "希望管用，下个星期一可不远了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Y el viernes, te gusta más?",
+       "And Friday, do you like it better?",
+       "Und den Freitag, magst du den lieber?",
+       "那星期五呢，你更喜欢吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿El viernes te cae mejor?",
+       "Do you get on better with Friday?",
+       "Kommst du mit dem Freitag besser klar?",
+       "你对星期五印象更好吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "mucho",
+        "muchísimo",
+        "claro",
+        "sí, me encanta",
+        "sí, es el mejor",
+        "es mi día favorito",
+        "sí, siempre"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! No sé ni por qué lo pregunto.",
+         "Ha ha! I do not even know why I ask.",
+         "Haha! Ich weiß gar nicht, warum ich frage.",
+         "哈哈！我都不知道自己为什么要问。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "no, me da igual",
+        "no, prefiero el lunes",
+        "no, el viernes me cansa",
+        "para nada",
+        "no especialmente",
+        "no, prefiero el domingo"
+       ],
+       "react": [
+        [
+         "¡Pobre viernes, con la fama que tiene!",
+         "Poor Friday, with its great reputation!",
+         "Der arme Freitag, bei seinem guten Ruf!",
+         "可怜的星期五，名声那么好！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo el viernes por la tarde ya no sirvo para nada. Miro la puerta y espero.",
+       "On Friday afternoons I am good for nothing. I watch the door and wait.",
+       "Freitagnachmittags bin ich zu nichts mehr zu gebrauchen. Ich schaue zur Tür und warte.",
+       "星期五下午我就什么都干不了了，只盯着门等下班。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo creo que el viernes a las seis es la mejor hora de la semana.",
+       "I think Friday at six is the best hour of the week.",
+       "Ich glaube, Freitag um sechs ist die beste Stunde der Woche.",
+       "我觉得星期五六点是一周里最好的时刻。"
+      ],
+      [
+       "Mi jefe canta los viernes. No te digo más.",
+       "My boss sings on Fridays. Need I say more.",
+       "Mein Chef singt freitags. Mehr sage ich nicht.",
+       "我老板一到星期五就唱歌。你懂的。"
+      ],
+      [
+       "En la librería los viernes entra gente solo para charlar.",
+       "At the bookshop people come in on Fridays just to chat.",
+       "In die Buchhandlung kommen freitags Leute nur zum Plaudern.",
+       "星期五有人来书店就是为了聊天。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

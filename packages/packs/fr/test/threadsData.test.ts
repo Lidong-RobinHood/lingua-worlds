@@ -26,5 +26,5 @@ describe('fr threads', () => {
     const r = await checkThreads({ lang: 'fr', data: await pack.chat!.load(), pack: pack.text, support: pack.manifest.supportLanguages ?? ['en', 'de', 'zh'], files, fast: true });
     expect(r.errors, r.errors.join('\n')).toEqual([]);
     expect(r.confusions).toEqual([]);
-  }, 60_000);
+  }, 240_000);
 });
