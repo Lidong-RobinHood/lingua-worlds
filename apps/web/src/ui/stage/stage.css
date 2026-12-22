@@ -1,0 +1,14 @@
+/* The 3D window (ADR-0100): a poster plate — sky fills the frame, thin ink line, labels as small ink-edged plates. Tokens
+   of the app only; the canvas colours come from the pack's own palette (day and night). */
+.stage { position: relative; width: 100%; height: 100%; min-height: 240px; overflow: hidden; background: var(--c-surface-2, #efe4cf); outline-offset: -3px; }
+.stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.stage-canvas:active { cursor: grabbing; }
+.stage-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s-3); }
+.stage-fallback > * { max-width: 100%; max-height: 100%; }
+.stage-label { position: absolute; left: 0; top: 0; max-width: calc(100% - 12px); display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 6px; padding: 4px 10px; min-height: 28px; border: 2px solid rgba(255, 248, 234, 0.6); border-radius: 999px; background: #1c1330; color: #fff8ea; font: 700 var(--t-sm, 0.875rem)/1.25 var(--font-text); text-align: center; overflow-wrap: anywhere; translate: -50% -100%; }
+.stage-label small { font-weight: 500; font-size: 0.8em; opacity: 0.92; }
+button.stage-label { cursor: pointer; min-height: 44px; padding-block: 8px; }
+.stage-label[data-tone='word'] { background: #fff8ea; color: #2b1a33; border-color: #2b1a33; }
+.stage-label:focus-visible { outline: 3px solid var(--c-focus, #f5bb74); outline-offset: 2px; }
+.stage-hint { position: absolute; right: 10px; bottom: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(28, 19, 48, 0.8); color: #fff8ea; font: 500 var(--t-xs, 0.75rem)/1.4 var(--font-text); pointer-events: none; }
+.stage:focus-visible { outline: 3px solid var(--c-focus, #f5bb74); }
