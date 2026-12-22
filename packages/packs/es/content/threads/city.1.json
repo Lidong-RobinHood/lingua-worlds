@@ -1,0 +1,1165 @@
+{
+ "version": 1,
+ "topic": "city",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "moverse-ciudad",
+   "level": "A1",
+   "title": [
+    "Cómo me muevo",
+    "How I get around",
+    "Wie ich mich bewege",
+    "我怎么出行"
+   ],
+   "opener": {
+    "examples": [
+     "me muevo en metro",
+     "voy a pie a todas partes",
+     "me muevo en autobús por la ciudad",
+     "cojo el metro todos los días",
+     "tomo el metro todos los días",
+     "en mi ciudad uso el tranvía",
+     "uso mucho el metro",
+     "me muevo en coche",
+     "me muevo a pie",
+     "voy en moto por la ciudad",
+     "no uso el coche",
+     "me muevo en carro por la ciudad"
+    ],
+    "react": [
+     [
+      "Y yo, a pie. Mis zapatos lo saben muy bien.",
+      "On foot. My shoes know it very well.",
+      "Ich gehe zu Fuß. Meine Schuhe wissen das gut.",
+      "我走路，我的鞋最清楚。"
+     ],
+     [
+      "¡Así se conoce una ciudad de verdad!",
+      "That is how you really get to know a city!",
+      "So lernt man eine Stadt wirklich kennen!",
+      "这样才能真正了解一座城市！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "pie",
+      "metro",
+      "autobus",
+      "tranvia",
+      "coche",
+      "carro",
+      "moto",
+      "camion",
+      "muevo"
+     ],
+     [
+      "muevo",
+      "uso",
+      "tomo",
+      "cojo",
+      "voy",
+      "ciudad",
+      "todos"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Tus zapatos y yo te aplaudimos.",
+      "Your shoes and I applaud you.",
+      "Deine Schuhe und ich klatschen.",
+      "你的鞋和我一起给你鼓掌。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Está todo cerca de tu casa?",
+       "Is everything near your home?",
+       "Ist alles in der Nähe deiner Wohnung?",
+       "你家附近什么都有吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tienes las cosas importantes cerca?",
+       "Do you have the important things nearby?",
+       "Hast du das Wichtige in der Nähe?",
+       "重要的地方都离你家近吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, todo",
+        "sí, muy cerca",
+        "sí, vivo en el centro",
+        "casi todo",
+        "todo está cerca",
+        "vivo en el centro",
+        "sí, a cinco minutos"
+       ],
+       "react": [
+        [
+         "¡Qué lujo! Puedes salir en zapatillas de casa.",
+         "What luxury! You can go out in your slippers.",
+         "Was für ein Luxus! Du kannst in Hausschuhen raus.",
+         "真奢侈！穿着拖鞋就能出门。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, está lejos",
+        "no, vivo lejos",
+        "está lejos",
+        "no, vivo en un pueblo",
+        "vivo fuera de la ciudad",
+        "no, nada",
+        "todo está lejos",
+        "no mucho"
+       ],
+       "react": [
+        [
+         "Entonces conoces bien el camino. ¡Y a los conductores!",
+         "Then you know the way well. And the drivers!",
+         "Dann kennst du den Weg gut. Und die Fahrer!",
+         "那路你都走熟了，司机也都认识了！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "algunas cosas",
+        "depende",
+        "el trabajo no",
+        "el supermercado sí",
+        "una parte",
+        "más o menos",
+        "las tiendas sí",
+        "el parque sí"
+       ],
+       "react": [
+        [
+         "La panadería, al menos. Lo demás puede esperar.",
+         "The bakery, at least. The rest can wait.",
+         "Wenigstens die Bäckerei. Der Rest kann warten.",
+         "至少面包店得近，别的可以等。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Cuenta los pasos hasta el pan. Eso es todo.",
+         "Count the steps to the bread. That is all.",
+         "Zähl die Schritte bis zum Brot. Das ist alles.",
+         "数数到面包店几步路就行了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "place"
+     ],
+     "back": [
+      [
+       "Sí: mercado, tienda y panadería. No necesito más.",
+       "Yes: market, shop and bakery. I need nothing more.",
+       "Ja: Markt, Laden und Bäckerei. Mehr brauche ich nicht.",
+       "是的：市场、书店、面包店，够了。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Para mi padre, «cerca» es una hora andando.",
+       "For my father, \"near\" is an hour's walk.",
+       "Für meinen Vater ist „nah“ eine Stunde zu Fuß.",
+       "对我爸来说，走一小时也叫“近”。"
+      ],
+      [
+       "Ahora quiero ver tu mapa.",
+       "Now I want to see your map.",
+       "Jetzt will ich deinen Stadtplan sehen.",
+       "现在我想看看你的地图了。"
+      ],
+      [
+       "Con buena música, todo queda más cerca.",
+       "With good music, everything is closer.",
+       "Mit guter Musik ist alles näher.",
+       "有好听的音乐，哪儿都变近了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Qué miras por el camino?",
+       "What do you look at on the way?",
+       "Was schaust du dir unterwegs an?",
+       "路上你看什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué ves cuando vas por la ciudad?",
+       "What do you see when you go through the city?",
+       "Was siehst du, wenn du durch die Stadt fährst?",
+       "在城里走动时你看到什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "people",
+       "examples": [
+        "la gente",
+        "a la gente",
+        "las personas",
+        "los niños",
+        "los turistas",
+        "las caras",
+        "miro a la gente",
+        "los perros"
+       ],
+       "react": [
+        [
+         "¡Yo también! Y les invento una vida entera.",
+         "Me too! And I invent a whole life for them.",
+         "Ich auch! Und ich erfinde ihnen ein ganzes Leben.",
+         "我也是！还给他们编出一整段人生。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "el móvil",
+        "mi móvil",
+        "el teléfono",
+        "nada",
+        "el celular",
+        "leo",
+        "un libro",
+        "los mensajes",
+        "cierro los ojos",
+        "la carretera",
+        "el tráfico"
+       ],
+       "react": [
+        [
+         "Cuidado con la parada. Yo, leyendo, llego al final.",
+         "Mind your stop. When I read, I end up at the last one.",
+         "Achte auf die Haltestelle. Ich lande beim Lesen immer an der Endstation.",
+         "小心坐过站，我一看书就坐到终点。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sights",
+       "examples": [
+        "las tiendas",
+        "los escaparates",
+        "los edificios",
+        "las calles",
+        "los árboles",
+        "los balcones",
+        "el río",
+        "el cielo",
+        "las casas",
+        "las vitrinas"
+       ],
+       "react": [
+        [
+         "¡Buenos ojos! La gente siempre mira al suelo.",
+         "Good eyes! People always look at the ground.",
+         "Gute Augen! Die Leute schauen immer auf den Boden.",
+         "好眼力！大家总是看着地面。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mañana mira hacia arriba. Es gratis.",
+         "Look up tomorrow. It is free.",
+         "Schau morgen nach oben. Es ist gratis.",
+         "明天抬头看看，免费的。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo miro balcones, y a veces piso charcos.",
+       "I look at balconies, and sometimes I step in puddles.",
+       "Ich schaue auf Balkone und trete manchmal in Pfützen.",
+       "我看阳台，有时会踩到水坑。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo veo siempre algo nuevo. O me pierdo, no sé.",
+       "I always see something new. Or I am lost, who knows.",
+       "Ich sehe immer etwas Neues. Oder ich habe mich verlaufen.",
+       "我总能看到新东西，也可能是我迷路了。"
+      ],
+      [
+       "Tus ojos trabajan bien por la mañana.",
+       "Your eyes work well in the morning.",
+       "Deine Augen arbeiten morgens gut.",
+       "你的眼睛早上就很能干。"
+      ],
+      [
+       "La ciudad es una tele muy grande.",
+       "The city is a very big TV.",
+       "Die Stadt ist ein sehr großer Fernseher.",
+       "城市就是一台大电视。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "el-autobus",
+   "level": "A1",
+   "title": [
+    "El autobús",
+    "The bus",
+    "Der Bus",
+    "公交车"
+   ],
+   "opener": {
+    "examples": [
+     "espero el autobús",
+     "estoy en el autobús",
+     "el autobús llega tarde",
+     "el autobús siempre está lleno",
+     "me gusta ir en autobús",
+     "tomo el autobús cada mañana",
+     "espero el camión",
+     "estoy en la parada del autobús",
+     "no me gusta el autobús",
+     "el autobús es muy lento",
+     "tomo el colectivo"
+    ],
+    "react": [
+     [
+      "El mío pasa cuando cierro la puerta de casa. Siempre.",
+      "Mine goes by when I close my front door. Always.",
+      "Meiner fährt vorbei, wenn ich die Haustür schließe. Immer.",
+      "我那班车总在我关门时开过去。每次都是。"
+     ],
+     [
+      "¡Buen sitio para leer, si hay asiento!",
+      "A good place to read, if there is a seat!",
+      "Ein guter Ort zum Lesen, wenn ein Platz frei ist!",
+      "有座位的话，是看书的好地方！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "autobus",
+      "bus",
+      "camion",
+      "colectivo",
+      "guagua",
+      "parada"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Caminar también vale, y no hay que esperar.",
+      "Walking is fine too, and there is no waiting.",
+      "Zu Fuß geht auch, und man muss nicht warten.",
+      "走路也行，还不用等。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Te sientas o vas de pie?",
+       "Do you sit or stand?",
+       "Sitzt du oder stehst du?",
+       "你是坐着还是站着？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Encuentras asiento normalmente?",
+       "Do you usually find a seat?",
+       "Findest du normalerweise einen Platz?",
+       "你一般有座位吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sit",
+       "examples": [
+        "sí",
+        "me siento",
+        "sentado",
+        "sentada",
+        "me siento junto a la ventana",
+        "al lado de la ventana",
+        "atrás",
+        "delante",
+        "siempre me siento",
+        "sí, junto a la ventana"
+       ],
+       "react": [
+        [
+         "¡Bien! Y ahora, a mirar por la ventana.",
+         "Good! And now, look out of the window.",
+         "Gut! Und jetzt aus dem Fenster schauen.",
+         "好！现在就看看窗外吧。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "stand",
+       "examples": [
+        "no",
+        "de pie",
+        "voy de pie",
+        "no hay asientos",
+        "está lleno",
+        "parado",
+        "parada",
+        "casi nunca hay sitio",
+        "no, siempre de pie",
+        "siempre de pie"
+       ],
+       "react": [
+        [
+         "Es como surfear, pero con bolsas.",
+         "It is like surfing, but with bags.",
+         "Das ist wie Surfen, nur mit Tüten.",
+         "就像冲浪，只是手里还拎着袋子。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "depende",
+        "depende de la hora",
+        "por la mañana de pie",
+        "si hay sitio",
+        "por la noche sentado",
+        "a veces me siento",
+        "dejo mi asiento a los mayores"
+       ],
+       "react": [
+        [
+         "Lo justo. Unos días las piernas, otros la ventana.",
+         "Fair enough. Some days legs, other days the window.",
+         "Fair. Mal die Beine, mal das Fenster.",
+         "公平，有时练腿，有时看窗外。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mira tus pies en el próximo viaje.",
+         "Look at your feet on the next trip.",
+         "Schau bei der nächsten Fahrt auf deine Füße.",
+         "下次坐车看看你的脚。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo me siento atrás. Allí se oyen las mejores historias.",
+       "I sit at the back. You hear the best stories there.",
+       "Ich sitze hinten. Da hört man die besten Geschichten.",
+       "我坐后排，那儿能听到最精彩的故事。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Aquí las señoras con carrito tienen siempre preferencia. ¡Y con razón!",
+       "Here ladies with trolleys always go first. And rightly so!",
+       "Hier haben Damen mit Einkaufswagen immer Vorrang. Zu Recht!",
+       "我们这儿拉小推车的太太总是优先，应该的！"
+      ],
+      [
+       "El conductor de mi línea canta boleros. Muy bajito.",
+       "The driver on my line sings boleros. Very softly.",
+       "Der Fahrer auf meiner Linie singt Boleros. Ganz leise.",
+       "我那条线的司机会唱波莱罗，声音很小。"
+      ],
+      [
+       "En las curvas somos todos familia.",
+       "On the bends we are all family.",
+       "In den Kurven sind wir alle Familie.",
+       "一拐弯，大家都成一家人了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y hablas con la gente allí?",
+       "And do you talk to people there?",
+       "Und redest du dort mit den Leuten?",
+       "你会跟车上的人聊天吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Conoces a alguien del autobús?",
+       "Do you know anyone from the bus?",
+       "Kennst du jemanden aus dem Bus?",
+       "车上有你认识的人吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, a veces hablo",
+        "sí, con el conductor",
+        "hablo con todos",
+        "sí, con mis vecinos",
+        "sí, con una señora",
+        "saludo al conductor",
+        "sí, siempre saludo"
+       ],
+       "react": [
+        [
+         "¡Un club sobre ruedas! Me gusta.",
+         "A club on wheels! I like it.",
+         "Ein Club auf Rädern! Gefällt mir.",
+         "一个带轮子的俱乐部！我喜欢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nunca",
+        "no, escucho música",
+        "no, leo",
+        "no hablo con nadie",
+        "no, tengo sueño",
+        "aquí nadie habla",
+        "no, miro el móvil",
+        "llevo auriculares"
+       ],
+       "react": [
+        [
+         "Bueno, tampoco es una fiesta. Es un autobús.",
+         "Well, it is not a party either. It is a bus.",
+         "Na ja, es ist ja keine Party. Es ist ein Bus.",
+         "好吧，本来也不是派对，是公交车嘛。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "un poco",
+        "muy poco",
+        "depende",
+        "si me preguntan",
+        "solo «buenos días»",
+        "de vez en cuando",
+        "solo digo hola"
+       ],
+       "react": [
+        [
+         "«Buenos días» ya es una buena conversación.",
+         "\"Good morning\" is already a good conversation.",
+         "„Guten Morgen“ ist schon ein gutes Gespräch.",
+         "“早上好”就已经是很好的对话了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues un día di «qué calor» y espera.",
+         "Then one day say \"so hot\" and wait.",
+         "Sag mal „so heiß heute“ und warte ab.",
+         "哪天说句“真热”，等着看吧。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "Sí. Una señora ya me guarda recetas.",
+       "Yes. One lady already keeps recipes for me.",
+       "Ja. Eine Dame hebt mir schon Rezepte auf.",
+       "会，有位太太都开始替我攒菜谱了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo oigo historias a medias. ¡Se bajan en lo mejor!",
+       "I hear half stories. They get off at the best part!",
+       "Ich höre halbe Geschichten. Sie steigen im besten Moment aus!",
+       "我总听到半截故事，到精彩处人家就下车了！"
+      ],
+      [
+       "En mi pueblo el conductor sabe dónde vive cada uno.",
+       "In my village the driver knows where everyone lives.",
+       "In meinem Dorf weiß der Fahrer, wo jeder wohnt.",
+       "我们村的司机知道每个人住在哪儿。"
+      ],
+      [
+       "Cada mañana las mismas caras. Casi primos.",
+       "The same faces every morning. Almost cousins.",
+       "Jeden Morgen dieselben Gesichter. Fast schon Cousins.",
+       "每天早上都是那些面孔，快成亲戚了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mi-barrio",
+   "level": "A1",
+   "title": [
+    "Mi barrio",
+    "My neighbourhood",
+    "Mein Viertel",
+    "我住的街区"
+   ],
+   "opener": {
+    "examples": [
+     "mi barrio es tranquilo",
+     "vivo en un barrio bonito",
+     "mi calle es muy ruidosa",
+     "me gusta mi barrio",
+     "mi calle es pequeña",
+     "vivo en una calle tranquila",
+     "mi barrio es muy animado",
+     "en mi barrio hay muchas tiendas",
+     "mi colonia es muy bonita",
+     "no me gusta mi barrio",
+     "mi barrio es antiguo"
+    ],
+    "react": [
+     [
+      "En el mío, Pilar es la alcaldesa. Sin elecciones.",
+      "In mine, Pilar is the mayor. Without elections.",
+      "In meinem ist Pilar die Bürgermeisterin. Ohne Wahlen.",
+      "在我们街区，皮拉尔就是市长，不用选举。"
+     ],
+     [
+      "¡Dame un paseo! Yo te sigo.",
+      "Take me for a walk! I will follow you.",
+      "Führ mich herum! Ich gehe mit.",
+      "带我逛逛！我跟着你。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "barrio",
+      "calle",
+      "colonia",
+      "zona"
+     ],
+     [
+      "mi",
+      "vivo",
+      "barrio"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Vaya. A veces una buena panadería lo cambia todo.",
+      "Oh well. Sometimes a good bakery changes everything.",
+      "Schade. Manchmal ändert eine gute Bäckerei alles.",
+      "哎，有时一家好面包店就能改变一切。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cuál es el mejor sitio de tu barrio?",
+       "What is the best place in your neighbourhood?",
+       "Was ist der beste Ort in deinem Viertel?",
+       "你们街区最棒的地方是哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Adónde vas más en tu barrio?",
+       "Where do you go most in your neighbourhood?",
+       "Wohin gehst du in deinem Viertel am meisten?",
+       "在街区里你最常去哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "green",
+       "examples": [
+        "el parque",
+        "un parque",
+        "la plaza",
+        "el jardín",
+        "el río",
+        "un parque pequeño",
+        "los árboles",
+        "la fuente",
+        "el lago"
+       ],
+       "react": [
+        [
+         "¡Con un banco a la sombra! No pido más.",
+         "With a bench in the shade! I ask for nothing more.",
+         "Mit einer Bank im Schatten! Mehr brauche ich nicht.",
+         "再有张树荫下的长椅！我别无所求。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "un café",
+        "el bar",
+        "la panadería",
+        "una cafetería",
+        "un restaurante",
+        "el bar de la esquina",
+        "una heladería",
+        "los tacos de la esquina",
+        "una pizzería"
+       ],
+       "react": [
+        [
+         "Dime el nombre y qué pedir. Es importante.",
+         "Tell me the name and what to order. It is important.",
+         "Sag mir den Namen und was man bestellt. Das ist wichtig.",
+         "告诉我店名和该点什么，这很重要。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shop",
+       "examples": [
+        "el mercado",
+        "el supermercado",
+        "la librería",
+        "las tiendas",
+        "una tienda pequeña",
+        "la biblioteca",
+        "la farmacia",
+        "la estación",
+        "el cine",
+        "el gimnasio"
+       ],
+       "react": [
+        [
+         "Muy útil. Y siempre encuentras a alguien allí.",
+         "Very useful. And you always meet someone there.",
+         "Sehr nützlich. Und man trifft dort immer jemanden.",
+         "很方便，在那儿总能碰到熟人。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "mi casa",
+        "ninguno",
+        "mi balcón",
+        "no hay nada",
+        "nada",
+        "mi sofá",
+        "mi calle",
+        "todo",
+        "todo el barrio"
+       ],
+       "react": [
+        [
+         "Corto y claro. Así hablaba mi abuela también.",
+         "Short and clear. My grandmother talked like that too.",
+         "Kurz und klar. So redete meine Oma auch.",
+         "简短明了，我奶奶说话也这样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Sal a pasear y manda un informe.",
+         "Go for a walk and send me a report.",
+         "Geh spazieren und schick mir einen Bericht.",
+         "出去走走，给我写份报告。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "back": [
+      [
+       "El mercado, a las nueve, cuando huele a fruta.",
+       "The market, at nine, when it smells of fruit.",
+       "Der Markt, um neun, wenn es nach Obst duftet.",
+       "九点的市场，满是水果香。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Todo barrio tiene su rincón secreto.",
+       "Every neighbourhood has its secret corner.",
+       "Jedes Viertel hat seine geheime Ecke.",
+       "每个街区都有自己的秘密角落。"
+      ],
+      [
+       "Marta haría un mapa con colores.",
+       "Marta would make a map with colours.",
+       "Marta würde eine bunte Karte zeichnen.",
+       "玛尔塔会画一张彩色地图。"
+      ],
+      [
+       "Yo voy por allí y pregunto por ti.",
+       "I will go there and ask for you.",
+       "Ich gehe da vorbei und frage nach dir.",
+       "我去那儿打听你。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y conoces a tus vecinos de la calle?",
+       "And do you know the people in your street?",
+       "Und kennst du die Leute in deiner Straße?",
+       "你认识街上的邻居吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿La gente se saluda por la calle?",
+       "Do people greet each other in the street?",
+       "Grüßt man sich auf der Straße?",
+       "街上的人会互相打招呼吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, a todos",
+        "sí, a muchos",
+        "conozco a muchos",
+        "sí, nos saludamos",
+        "sí, son muy amables",
+        "sí, hablamos mucho",
+        "conozco a casi todos",
+        "sí, aquí todos se conocen"
+       ],
+       "react": [
+        [
+         "¡Así da gusto! Nadie se queda sin sal.",
+         "That is nice! Nobody runs out of salt.",
+         "So ist es schön! Keinem fehlt das Salz.",
+         "这样真好！谁家都不会缺盐。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, a nadie",
+        "no mucho",
+        "no conozco a nadie",
+        "no, soy nuevo aquí",
+        "no, soy nueva aquí",
+        "aquí nadie saluda",
+        "casi no",
+        "no, la gente tiene prisa"
+       ],
+       "react": [
+        [
+         "Un perro o un bizcocho, y mañana conoces a todos.",
+         "A dog or a cake, and tomorrow you know everyone.",
+         "Ein Hund oder ein Kuchen, und morgen kennst du alle.",
+         "牵条狗或端个蛋糕，明天你就全认识了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a algunos",
+        "un poco",
+        "a dos o tres",
+        "a veces",
+        "solo a uno",
+        "al panadero",
+        "a la señora de abajo",
+        "de vista",
+        "solo de vista"
+       ],
+       "react": [
+        [
+         "Suficiente. Uno de ellos sabe todo, seguro.",
+         "Enough. One of them knows everything, for sure.",
+         "Reicht. Einer davon weiß bestimmt alles.",
+         "够了，其中肯定有一个什么都知道。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Ellos a ti sí. Créeme.",
+         "They do know you. Believe me.",
+         "Sie dich schon. Glaub mir.",
+         "他们可认识你，相信我。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "A todos. Salgo por pan y tardo una hora.",
+       "All of them. I go out for bread and it takes an hour.",
+       "Alle. Ich gehe Brot holen und brauche eine Stunde.",
+       "全认识，我出门买个面包要花一小时。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Aquí el que barre la acera es el periodista.",
+       "Here the one who sweeps the pavement is the journalist.",
+       "Wer hier den Gehweg fegt, ist der Journalist.",
+       "我们这儿扫人行道的人就是记者。"
+      ],
+      [
+       "Primero una sonrisa, después el nombre. Con calma.",
+       "First a smile, then the name. No rush.",
+       "Erst ein Lächeln, dann der Name. Ganz in Ruhe.",
+       "先微笑，再问名字，慢慢来。"
+      ],
+      [
+       "Un día pregunto por ti en la panadería.",
+       "One day I will ask about you at the bakery.",
+       "Eines Tages frage ich in der Bäckerei nach dir.",
+       "哪天我去面包店打听打听你。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

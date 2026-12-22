@@ -144,6 +144,28 @@
        ],
        "next": "s2",
        "answer": "no"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Muy diplomático. Los primos leen estas cosas.",
+         "Very diplomatic. Cousins read these things.",
+         "Sehr diplomatisch. Cousins lesen so etwas.",
+         "真会说话，表亲们会看到的。"
+        ]
+       ],
+       "next": "s2"
       }
      ],
      "takes": [
@@ -594,6 +616,28 @@
        ],
        "next": "s2",
        "answer": "no"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mira los peinados. Los peinados nunca mienten.",
+         "Look at the hairstyles. Hairstyles never lie.",
+         "Schau dir die Frisuren an. Frisuren lügen nie.",
+         "看看发型，发型从不说谎。"
+        ]
+       ],
+       "next": "s2"
       }
      ],
      "takes": [
@@ -787,6 +831,28 @@
          "That is a miracle! We need twenty tries.",
          "Das ist ein Wunder! Wir brauchen zwanzig Versuche.",
          "简直是奇迹！我们得拍二十次。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues acércate a la foto, que siempre hay alguno.",
+         "Then look closer at the photo, there is always one.",
+         "Schau genauer hin, einer ist immer dabei.",
+         "凑近看看，总会有一个的。"
         ]
        ],
        "next": "@end"
@@ -1189,11 +1255,9 @@
        "answer": "no",
        "examples": [
         "no",
-        "no sé",
         "no creo",
         "no mucho",
         "quizá no",
-        "todavía no lo sé",
         "puede que no",
         "me da igual"
        ],
@@ -1203,6 +1267,28 @@
          "Well, that is fine too. Maybe you will invent one of your own.",
          "Na ja, auch nicht schlimm. Vielleicht erfindest du eine eigene.",
          "没关系。说不定你会发明一个自己的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Normal, eso no se decide en un chat. Un día te ves repitiéndola sin darte cuenta.",
+         "Of course, you do not decide that in a chat. One day you find yourself repeating it without noticing.",
+         "Klar, so etwas entscheidet man nicht im Chat. Eines Tages machst du sie einfach nach, ohne es zu merken.",
+         "正常，这种事不是聊天时决定的。哪天你会不知不觉就照着做了。"
         ]
        ],
        "next": "@end"

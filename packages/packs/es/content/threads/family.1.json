@@ -304,6 +304,28 @@
         ]
        ],
        "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues mándale un mensaje y pregunta.",
+         "Then send a message and ask.",
+         "Dann schick eine Nachricht und frag.",
+         "那就发个消息问问。"
+        ]
+       ],
+       "next": "@end"
       }
      ],
      "takes": [
@@ -488,6 +510,28 @@
        ],
        "next": "s2",
        "answer": "no"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pregunta en tu casa, allí lo tienen claro.",
+         "Ask at home, they are sure about it there.",
+         "Frag zu Hause, dort weiß man es genau.",
+         "回家问问，家里人心里有数。"
+        ]
+       ],
+       "next": "s2"
       }
      ],
      "takes": [
@@ -574,8 +618,7 @@
         "yo creo",
         "no, solo yo",
         "yo lo veo",
-        "nadie lo dice",
-        "no sé"
+        "nadie lo dice"
        ],
        "react": [
         [
@@ -583,6 +626,28 @@
          "Well, you have a mirror at home. I believe you!",
          "Na ja, du hast einen Spiegel zu Hause. Ich glaube dir!",
          "好吧，你家里有镜子。我信你！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Una foto y un espejo, y lo sabemos.",
+         "A photo and a mirror, and we will know.",
+         "Ein Foto und ein Spiegel, dann wissen wir es.",
+         "一张照片加一面镜子就知道了。"
         ]
        ],
        "next": "@end"

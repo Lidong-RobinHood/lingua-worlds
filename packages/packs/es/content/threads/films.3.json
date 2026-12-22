@@ -151,6 +151,28 @@
        ],
        "next": "s2",
        "answer": "no"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Tu madre seguro que lo sabía. Ellas ven la luz por debajo de la puerta.",
+         "Your mother surely knew. Mothers see the light under the door.",
+         "Deine Mutter wusste es bestimmt. Mütter sehen das Licht unter der Tür.",
+         "你妈妈肯定知道，妈妈们看得见门缝里的光。"
+        ]
+       ],
+       "next": "s2"
       }
      ],
      "takes": [
@@ -414,6 +436,28 @@
          "Oh. Sometimes they turn up in a box at your parents' house.",
          "Schade. Manchmal tauchen sie in einer Kiste bei den Eltern auf.",
          "哎。有时候会在爸妈家的箱子里冒出来。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Busca en casa de tus padres, en la caja que nadie abre.",
+         "Look at your parents' place, in the box nobody opens.",
+         "Such bei deinen Eltern, in der Kiste, die keiner aufmacht.",
+         "去爸妈家找找，在那个谁也不打开的箱子里。"
         ]
        ],
        "next": "@end"
@@ -774,6 +818,28 @@
          "Ha ha! The sofa wins by a landslide.",
          "Haha! Das Sofa hat haushoch gewonnen.",
          "哈哈！沙发大获全胜。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Ve un martes, con la sala medio vacía, y me lo dices.",
+         "Go on a Tuesday, when it is half empty, and tell me.",
+         "Geh an einem Dienstag, wenn der Saal halb leer ist, und sag es mir dann.",
+         "挑个星期二，影厅半空的时候去一趟，再告诉我。"
         ]
        ],
        "next": "s3"
@@ -1265,6 +1331,28 @@
          "I respect that. There are things you like to keep for yourself.",
          "Respektiere ich. Manches behält man gern für sich.",
          "尊重。有些东西就想自己留着。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Seguro que sí, y esa persona todavía finge que la ha empezado.",
+         "I bet you have, and that person still pretends to have started it.",
+         "Bestimmt, und die Person tut immer noch so, als hätte sie angefangen.",
+         "肯定推荐过，而那个人还在假装已经开始看了。"
         ]
        ],
        "next": "s3"

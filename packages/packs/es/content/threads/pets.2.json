@@ -1,0 +1,1144 @@
+{
+ "version": 1,
+ "topic": "pets",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "mascota-infancia",
+   "level": "A2",
+   "title": [
+    "Una mascota de la infancia",
+    "A childhood pet",
+    "Ein Haustier aus der Kindheit",
+    "童年的宠物"
+   ],
+   "opener": {
+    "examples": [
+     "de pequeño tenía un perro",
+     "de niña tenía un gato",
+     "cuando era niño tenía un conejo",
+     "cuando era pequeña tenía una tortuga",
+     "de niño tenía un hámster",
+     "en mi infancia teníamos un perro grande",
+     "cuando era pequeño teníamos un canario",
+     "de niña tuve un perro",
+     "cuando era chico tenía un perro",
+     "de pequeña tenía peces"
+    ],
+    "react": [
+     [
+      "En mi casa había una tortuga en el patio. Desaparecía en noviembre y volvía en abril.",
+      "We had a tortoise in the yard. It vanished in November and came back in April.",
+      "Wir hatten eine Schildkröte im Hof. Sie verschwand im November und kam im April wieder.",
+      "我家院子里有只乌龟，十一月就不见了，四月又出来。"
+     ],
+     [
+      "¡Qué tiempos! En aquella época yo quería un burro. Mi madre dijo que no.",
+      "Those were the days! Back then I wanted a donkey. My mother said no.",
+      "Das waren Zeiten! Damals wollte ich einen Esel. Meine Mutter sagte nein.",
+      "那时候啊！我当时想要一头驴，我妈说不行。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "pequeño",
+      "pequeña",
+      "niño",
+      "niña",
+      "infancia",
+      "chico",
+      "chica"
+     ],
+     [
+      "perro",
+      "gato",
+      "conejo",
+      "tortuga",
+      "hamster",
+      "pajaro",
+      "mascota",
+      "animal",
+      "perra",
+      "peces",
+      "canario"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Yo pedía un burro cada Navidad. Todavía espero.",
+      "I asked for a donkey every Christmas. I am still waiting.",
+      "Ich wünschte mir jedes Jahr zu Weihnachten einen Esel. Ich warte noch.",
+      "我每年圣诞节都要一头驴，现在还在等。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y cómo se llamaba?",
+       "And what was its name?",
+       "Und wie hieß das Tier?",
+       "它叫什么名字？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué nombre tenía?",
+       "What name did it have?",
+       "Welchen Namen hatte es?",
+       "它的名字是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "name",
+       "examples": [
+        "se llamaba Toby",
+        "Luna",
+        "Max",
+        "se llamaba Luna",
+        "Rex",
+        "Coco",
+        "Bola de Nieve",
+        "se llamaba Pelusa",
+        "Nico",
+        "Firulais"
+       ],
+       "react": [
+        [
+         "¡Buen nombre! Se grita bien desde una ventana.",
+         "Good name! It is easy to shout from a window.",
+         "Guter Name! Den kann man gut aus dem Fenster rufen.",
+         "好名字！从窗口喊起来很顺口。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "forgot",
+       "examples": [
+        "no me acuerdo",
+        "no recuerdo",
+        "se me ha olvidado",
+        "ya no me acuerdo",
+        "no me acuerdo del nombre",
+        "no lo recuerdo",
+        "lo he olvidado",
+        "se me olvidó"
+       ],
+       "react": [
+        [
+         "Los álbumes de tu madre lo saben, seguro.",
+         "Your mother's albums surely know.",
+         "Die Fotoalben deiner Mutter wissen es bestimmt.",
+         "你妈妈的相册肯定知道。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "no tenía nombre",
+        "sin nombre",
+        "ninguno",
+        "solo perro",
+        "le decíamos gordo",
+        "tenía muchos nombres",
+        "cada uno lo llamaba de una forma",
+        "lo llamábamos bicho"
+       ],
+       "react": [
+        [
+         "¡Eso pasa en las mejores familias! Con el plato lleno venía igual.",
+         "It happens in the best families! With a full bowl it came anyway.",
+         "Das kommt in den besten Familien vor! Bei vollem Napf kam es trotzdem.",
+         "最好的人家也会这样！碗里有吃的，它照样会来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues pregúntale a tu familia, que ahí empieza una buena charla.",
+         "Then ask your family, that is the start of a good chat.",
+         "Frag deine Familie, da beginnt ein gutes Gespräch.",
+         "问问家里人吧，准能聊上半天。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "La tortuga de casa se llamaba Rayo. Mi padre es así.",
+       "Our tortoise was called Lightning. My father is like that.",
+       "Unsere Schildkröte hieß Blitz. So ist mein Vater.",
+       "我家的乌龟叫“闪电”，我爸就是这样的人。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Los nombres los poníamos entre todos, y ganaba el que más gritaba.",
+       "We all chose the names together, and whoever shouted loudest won.",
+       "Die Namen suchten alle zusammen aus, und wer am lautesten schrie, gewann.",
+       "名字是大家一起取的，谁嗓门大谁赢。"
+      ],
+      [
+       "Yo, de esa edad, recuerdo mejor a los animales que a los profesores.",
+       "From that age I remember the animals better than the teachers.",
+       "Aus der Zeit erinnere ich mich besser an die Tiere als an die Lehrer.",
+       "那个年纪的事，动物我记得比老师还清楚。"
+      ],
+      [
+       "Con siete años eso es lo más importante del mundo.",
+       "When you are seven, that is the most important thing in the world.",
+       "Mit sieben ist das das Wichtigste auf der Welt.",
+       "七岁的时候，那可是世上最重要的事。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Quién lo cuidaba de verdad?",
+       "Who really looked after it?",
+       "Wer hat sich wirklich darum gekümmert?",
+       "到底是谁在照顾它？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Quién le daba de comer en tu casa?",
+       "Who fed it at your home?",
+       "Wer hat es bei euch gefüttert?",
+       "你家谁喂它？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "me",
+       "examples": [
+        "yo",
+        "lo cuidaba yo",
+        "yo, todos los días",
+        "yo solo",
+        "yo sola",
+        "mi hermano y yo",
+        "mi hermana y yo",
+        "era mi trabajo"
+       ],
+       "react": [
+        [
+         "¡Qué responsable! Yo le daba el pan y me comía el queso.",
+         "How responsible! I gave it the bread and ate the cheese.",
+         "So verantwortungsvoll! Ich gab ihm das Brot und aß den Käse.",
+         "真负责！我那时把面包给它，奶酪自己吃了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "parents",
+       "examples": [
+        "mi madre",
+        "mi padre",
+        "mis padres",
+        "mi mamá",
+        "mi papá",
+        "mi abuela",
+        "mi abuelo",
+        "mis abuelos",
+        "mi madre, claro"
+       ],
+       "react": [
+        [
+         "¡Lo sabía! Los niños prometen y los mayores limpian.",
+         "I knew it! Children promise and grown-ups clean.",
+         "Wusste ich es doch! Kinder versprechen, Erwachsene putzen.",
+         "我就知道！孩子负责答应，大人负责打扫。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "todos",
+        "entre todos",
+        "toda la familia",
+        "todos un poco",
+        "por turnos",
+        "cada día uno",
+        "mis hermanos",
+        "mi hermano",
+        "mi hermana"
+       ],
+       "react": [
+        [
+         "Entonces comería tres veces por la mañana. Tonto no era.",
+         "Then it must have eaten three times every morning. It was no fool.",
+         "Dann hat es morgens wohl dreimal gefressen. Dumm war es nicht.",
+         "那它一早上准能吃三顿，可不傻。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pregunta en casa y cada uno dirá «yo».",
+         "Ask at home and everyone will say \"me\".",
+         "Frag zu Hause, und jeder wird „ich“ sagen.",
+         "回家问问，每个人都会说“是我”。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Todos decíamos «yo», y siempre era mi madre.",
+       "We all said \"me\", and it was always my mother.",
+       "Alle sagten „ich“, und immer war es meine Mutter.",
+       "我们都说“我来”，结果总是我妈。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Mi hermana, con ocho años, ya hacía una tabla de turnos.",
+       "At eight my sister was already making a rota.",
+       "Meine Schwester machte mit acht schon einen Dienstplan.",
+       "我姐八岁就会排值日表了。"
+      ],
+      [
+       "Y el animal quería siempre al que menos hacía.",
+       "And the animal always loved the one who did least.",
+       "Und das Tier liebte immer den, der am wenigsten machte.",
+       "而动物总是最喜欢干活最少的那个人。"
+      ],
+      [
+       "Qué recuerdo tan tierno. Hoy eso me alegra la tarde.",
+       "What a tender memory. That brightens my afternoon.",
+       "Was für eine zarte Erinnerung. Das macht mir den Nachmittag schöner.",
+       "多温柔的回忆，让我今天下午都开心了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nombre-mascota",
+   "level": "A2",
+   "title": [
+    "El nombre de mi mascota",
+    "My pet's name",
+    "Der Name meines Haustiers",
+    "我宠物的名字"
+   ],
+   "opener": {
+    "examples": [
+     "mi perro tiene un nombre gracioso",
+     "busco un nombre para mi gato",
+     "mi gato se llama Pizza",
+     "le puse un nombre raro a mi perro",
+     "no sé qué nombre ponerle a mi perro",
+     "mi perra se llama Canela",
+     "el nombre de mi mascota es divertido",
+     "mi conejo se llama Turbo",
+     "mi perro se llama como un actor",
+     "quiero ponerle un nombre bonito a mi gata",
+     "buscamos un nombre para el perrito"
+    ],
+    "react": [
+     [
+      "Churro iba a llamarse León. Luego robó el desayuno y quedó claro.",
+      "Churro was going to be called Lion. Then he stole breakfast and it was clear.",
+      "Churro sollte erst Löwe heißen. Dann klaute er das Frühstück, und die Sache war klar.",
+      "“油条”本来要叫“狮子”，后来它偷了早饭，名字就定了。"
+     ],
+     [
+      "Pilar pensó en Beethoven, pero al gato le salieron esos bigotes.",
+      "Pilar thought of Beethoven, but then the cat grew those whiskers.",
+      "Pilar dachte an Beethoven, aber dann bekam der Kater diese Schnurrhaare.",
+      "皮拉尔本想叫它贝多芬，可那猫长出了那样的胡须。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "nombre",
+      "llama",
+      "llamar",
+      "llame",
+      "puse"
+     ],
+     [
+      "perro",
+      "gato",
+      "mascota",
+      "gata",
+      "perra",
+      "conejo",
+      "perrito",
+      "gatito"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Hay animales que responden mejor a «¡ven, bonito!».",
+      "Some animals answer better to \"come here, lovely!\".",
+      "Manche Tiere hören besser auf „komm, Süßer!“.",
+      "有些动物更听“过来，小宝贝！”这句。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y de quién fue la idea?",
+       "And whose idea was it?",
+       "Und wessen Idee war das?",
+       "这是谁的主意？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Quién decide los nombres en tu casa?",
+       "Who decides the names in your home?",
+       "Wer entscheidet bei euch über Namen?",
+       "你家谁来定名字？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "me",
+       "examples": [
+        "mía",
+        "fue idea mía",
+        "yo",
+        "lo elegí yo",
+        "fue mi idea",
+        "yo solo",
+        "yo sola",
+        "mía, claro",
+        "se me ocurrió a mí"
+       ],
+       "react": [
+        [
+         "Entonces la fama es toda tuya. Y las bromas en el veterinario, también.",
+         "Then all the fame is yours. And the jokes at the vet's too.",
+         "Dann gebührt dir der Ruhm. Und die Witze beim Tierarzt auch.",
+         "那名声全归你，兽医那儿的玩笑也归你。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "kids",
+       "examples": [
+        "de mis hijos",
+        "de mi hija",
+        "de mi hijo",
+        "de los niños",
+        "mi hija",
+        "mi hijo",
+        "de mi hermana pequeña",
+        "de mi sobrino",
+        "mis hijos"
+       ],
+       "react": [
+        [
+         "Los niños no fallan nunca con eso. Dicen lo que ven.",
+         "Children never miss with that. They say what they see.",
+         "Kinder liegen da nie daneben. Sie sagen, was sie sehen.",
+         "孩子取名从不出错，看到什么就说什么。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "others",
+       "examples": [
+        "de mi pareja",
+        "de mi madre",
+        "de mi hermano",
+        "de todos",
+        "de un amigo",
+        "de mi novia",
+        "de mi marido",
+        "ya venía con ese nombre",
+        "ya tenía nombre",
+        "de mi novio"
+       ],
+       "react": [
+        [
+         "Al final uno lo grita en el parque y se acostumbra.",
+         "In the end you shout it in the park and get used to it.",
+         "Am Ende ruft man ihn im Park und gewöhnt sich dran.",
+         "最后在公园里喊几次就习惯了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Las mejores ideas no tienen dueño.",
+         "The best ideas have no owner.",
+         "Die besten Ideen gehören keinem.",
+         "最好的主意没有主人。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person",
+      "reason"
+     ],
+     "back": [
+      [
+       "Lo de Churro fue de mi padre, con la boca llena.",
+       "Churro was my father's idea, with his mouth full.",
+       "Churro war die Idee meines Vaters, mit vollem Mund.",
+       "“油条”是我爸的主意，当时他嘴里还塞着东西。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi hermana haría una votación, con papelitos.",
+       "My sister would hold a vote, with slips of paper.",
+       "Meine Schwester würde abstimmen lassen, mit Zettelchen.",
+       "我姐会搞个投票，用小纸条。"
+      ],
+      [
+       "En la tienda tenemos una planta que se llama Cervantes. No contesta.",
+       "In the shop we have a plant called Cervantes. It does not answer.",
+       "Im Laden haben wir eine Pflanze, die Cervantes heißt. Sie antwortet nicht.",
+       "店里有盆植物叫塞万提斯，它从不回话。"
+      ],
+      [
+       "Yo ya tengo pensado uno para mi burro del futuro: Don Quijote.",
+       "I already have one for my future donkey: Don Quixote.",
+       "Ich habe schon einen für meinen künftigen Esel: Don Quijote.",
+       "我未来那头驴的名字已经想好了：堂吉诃德。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y viene cuando lo llamas?",
+       "And does it come when you call?",
+       "Und kommt es, wenn du rufst?",
+       "你叫它，它会来吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te hace caso con ese nombre?",
+       "Does it listen to you with that name?",
+       "Hört es auf diesen Namen?",
+       "用这个名字叫它，它理你吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "sí, enseguida",
+        "viene corriendo",
+        "sí, muy rápido",
+        "claro que viene",
+        "sí, casi siempre",
+        "sí, es muy listo",
+        "me hace caso"
+       ],
+       "react": [
+        [
+         "¡Qué maravilla! A mí no me hace caso ni la tostadora.",
+         "How wonderful! Not even my toaster listens to me.",
+         "Wunderbar! Auf mich hört nicht mal der Toaster.",
+         "太棒了！我家连烤面包机都不听我的。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nunca",
+        "nunca",
+        "no me hace caso",
+        "no, es un gato",
+        "pasa de mí",
+        "no, me ignora",
+        "no viene",
+        "no escucha"
+       ],
+       "react": [
+        [
+         "Oírte, te oye. Es que está ocupado con lo suyo.",
+         "It hears you all right. It is just busy with its own things.",
+         "Hören tut es dich schon. Es hat nur zu tun.",
+         "它听是听见了，只是忙着自己的事。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "solo si hay comida",
+        "cuando hay comida",
+        "a veces",
+        "con una galleta, sí",
+        "si tiene hambre",
+        "depende",
+        "cuando quiere",
+        "solo con comida",
+        "si oye la bolsa"
+       ],
+       "react": [
+        [
+         "Es un trato justo: tú pones el queso y él pone las patas.",
+         "It is a fair deal: you bring the cheese and it brings the paws.",
+         "Ein fairer Handel: Du bringst den Käse, es bringt die Pfoten.",
+         "公平交易：你出奶酪，它出爪子。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Haz la prueba con un trozo de jamón en la mano.",
+         "Try it with a piece of ham in your hand.",
+         "Mach den Test mit einem Stück Schinken in der Hand.",
+         "手里拿片火腿试一试。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Churro viene con ese nombre y con cualquier ruido de bolsa.",
+       "Churro comes to that name and to any rustle of a bag.",
+       "Churro kommt bei seinem Namen und bei jedem Tütenrascheln.",
+       "叫名字“油条”会来，听到袋子响它也来。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Bigotes solo gira una oreja. Con eso ya me doy por contenta.",
+       "Bigotes only turns one ear. I am happy with that.",
+       "Bigotes dreht nur ein Ohr. Damit bin ich schon zufrieden.",
+       "“胡须”只转一只耳朵，我就很满足了。"
+      ],
+      [
+       "Un amigo de mi padre silba, y vienen el perro y el cartero.",
+       "A friend of my father's whistles, and the dog and the postman come.",
+       "Ein Freund meines Vaters pfeift, und es kommen der Hund und der Briefträger.",
+       "我爸有个朋友一吹口哨，狗和邮递员都来。"
+      ],
+      [
+       "El tono es lo importante. Y la nevera de fondo.",
+       "The tone is what matters. And the fridge in the background.",
+       "Der Ton macht es. Und der Kühlschrank im Hintergrund.",
+       "关键是语气，还有背景里的冰箱声。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pasear-perro",
+   "level": "A2",
+   "title": [
+    "Sacar al perro",
+    "Walking the dog",
+    "Mit dem Hund rausgehen",
+    "遛狗"
+   ],
+   "opener": {
+    "examples": [
+     "saco al perro dos veces al día",
+     "paseo a mi perro por la mañana",
+     "tengo que sacar al perro",
+     "saco a pasear al perro",
+     "paseo con mi perro por el parque",
+     "salgo con el perro cada noche",
+     "acabo de sacar al perro",
+     "camino mucho con mi perro",
+     "mi hijo saca al perro",
+     "paseo perros los fines de semana"
+    ],
+    "react": [
+     [
+      "Con Churro yo no paseo: él camina y yo voy detrás, pidiendo perdón.",
+      "I do not walk Churro: he walks and I follow, apologising.",
+      "Ich führe Churro nicht aus: Er läuft, und ich laufe hinterher und entschuldige mich.",
+      "不是我遛“油条”，是它走，我在后面道歉。"
+     ],
+     [
+      "Llueva o no llueva, a la calle. ¡Mis respetos!",
+      "Rain or no rain, out you go. My respects!",
+      "Ob Regen oder nicht, raus muss man. Respekt!",
+      "不管下不下雨都得出门。佩服！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "perro",
+      "perra",
+      "perros"
+     ],
+     [
+      "saco",
+      "sacar",
+      "paseo",
+      "pasear",
+      "camino",
+      "salgo",
+      "correa",
+      "paseamos"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues ese rato lo ganas de sofá.",
+      "Then you win that time for the sofa.",
+      "Dann gewinnst du die Zeit fürs Sofa.",
+      "那这段时间就赚给沙发了。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Por dónde vais?",
+       "Where do you two go?",
+       "Wo geht ihr lang?",
+       "你们一般去哪儿走？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es vuestro camino de siempre?",
+       "What is your usual way?",
+       "Was ist euer üblicher Weg?",
+       "你们常走哪条路？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "park",
+       "examples": [
+        "al parque",
+        "por el parque",
+        "un parque cerca de casa",
+        "al parque de perros",
+        "al jardín",
+        "por el río",
+        "por el campo",
+        "al bosque",
+        "por la playa"
+       ],
+       "react": [
+        [
+         "Allí se olvida de ti hasta que tienes la correa en la mano.",
+         "There he forgets about you until you have the lead in your hand.",
+         "Dort vergisst er dich, bis du die Leine in der Hand hast.",
+         "到了那儿它就忘了你，直到你拿起牵绳。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "street",
+       "examples": [
+        "por mi calle",
+        "por el barrio",
+        "por la calle",
+        "alrededor de casa",
+        "una vuelta corta",
+        "por mi colonia",
+        "por el centro",
+        "a la plaza",
+        "una vuelta a la manzana"
+       ],
+       "react": [
+        [
+         "Cuatro árboles, y cada uno con sus noticias para leer.",
+         "Four trees, and each one with news for him to read.",
+         "Vier Bäume, und an jedem gibt es Neuigkeiten zu lesen.",
+         "四棵树，每棵都有新闻可读。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dog",
+       "examples": [
+        "donde él quiere",
+        "él decide",
+        "donde quiere el perro",
+        "depende",
+        "siempre un camino distinto",
+        "por todas partes",
+        "cada día un sitio",
+        "donde ella quiere"
+       ],
+       "react": [
+        [
+         "¡Eso es confianza! Y luego apareces en otro barrio.",
+         "That is trust! And then you turn up in another neighbourhood.",
+         "Das ist Vertrauen! Und dann seid ihr plötzlich in einem anderen Viertel.",
+         "这就是信任！走着走着就到别的街区去了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Tranquilidad, tu perro lo sabe de memoria.",
+         "No worries, your dog knows it by heart.",
+         "Keine Sorge, dein Hund kennt ihn auswendig.",
+         "别担心，你的狗记得清清楚楚。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Churro va siempre a la panadería. Allí tiene una amiga.",
+       "Churro always goes to the bakery. He has a friend there.",
+       "Churro geht immer zur Bäckerei. Dort hat er eine Freundin.",
+       "“油条”总去面包店，它在那儿有个朋友。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Seguro que ya sabes dónde vive cada gato del barrio.",
+       "You surely know where every cat in the neighbourhood lives.",
+       "Du weißt bestimmt schon, wo jede Katze im Viertel wohnt.",
+       "街区里每只猫住哪儿你肯定都知道了。"
+      ],
+      [
+       "Yo me pararía a mirar escaparates, y él a oler esquinas.",
+       "I would stop to look at shop windows, and he to sniff corners.",
+       "Ich würde vor Schaufenstern stehen bleiben und er an jeder Ecke.",
+       "我会停下来看橱窗，它会停下来闻墙角。"
+      ],
+      [
+       "Con lluvia, tres minutos y a casa. Los dos de acuerdo.",
+       "In the rain, three minutes and home. You both agree.",
+       "Bei Regen drei Minuten und nach Hause. Da seid ihr euch einig.",
+       "下雨就走三分钟回家，你俩意见一致。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y la gente se para a hablar contigo?",
+       "And do people stop to talk to you?",
+       "Und bleiben die Leute stehen und reden mit dir?",
+       "路上有人停下来跟你聊天吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Has conocido a alguien gracias al perro?",
+       "Have you met anyone thanks to the dog?",
+       "Hast du durch den Hund jemanden kennengelernt?",
+       "因为狗，你认识过什么人吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, mucha gente",
+        "sí, siempre",
+        "sí, otros dueños",
+        "sí, los vecinos",
+        "conozco a todos",
+        "hablan con el perro",
+        "sí, los niños",
+        "tengo amigos del parque"
+       ],
+       "react": [
+        [
+         "Y saben el nombre del perro, pero el tuyo no. ¡Siempre igual!",
+         "And they know the dog's name, but not yours. Always the same!",
+         "Und sie kennen den Namen des Hundes, aber deinen nicht. Immer dasselbe!",
+         "他们知道狗的名字，却不知道你的，总是这样！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, casi nadie",
+        "no, voy muy temprano",
+        "no mucho",
+        "no, nadie",
+        "no, mi perro ladra",
+        "no, voy con auriculares",
+        "aquí la gente no habla"
+       ],
+       "react": [
+        [
+         "Entonces es un paseo de los tranquilos, tú, él y las farolas.",
+         "Then it is a quiet walk, you, him and the street lamps.",
+         "Dann ist es ein ruhiger Spaziergang, du, er und die Laternen.",
+         "那是安静的散步：你、它，还有路灯。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "alguna vez",
+        "de vez en cuando",
+        "un poco",
+        "solo los domingos",
+        "depende del día",
+        "solo los que tienen perro",
+        "una señora mayor"
+       ],
+       "react": [
+        [
+         "Suficiente. Con una buena charla de esquina ya vuelves de buen humor.",
+         "Enough. One good chat on the corner and you go home in a good mood.",
+         "Reicht. Ein gutes Schwätzchen an der Ecke, und du kommst gut gelaunt heim.",
+         "够了，街角聊一次好天，回家心情就好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "El que lo sabe es el perro, que saluda a todos.",
+         "The dog knows, he greets everyone.",
+         "Der Hund weiß es, der grüßt alle.",
+         "狗知道，它跟谁都打招呼。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "En el pueblo todos saludan a Churro. A mí, a veces.",
+       "In the village everyone greets Churro. Me, sometimes.",
+       "Im Dorf grüßen alle Churro. Mich manchmal.",
+       "村里人人都跟“油条”打招呼，跟我嘛，偶尔。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Julia conoció así a su mejor amiga. Se enredaron las correas.",
+       "That is how Julia met her best friend. The leads got tangled.",
+       "So hat Julia ihre beste Freundin kennengelernt. Die Leinen hatten sich verheddert.",
+       "胡莉娅就是这样认识她最好的朋友的，两根牵绳缠到了一起。"
+      ],
+      [
+       "Un perro abre más conversaciones que yo en un año.",
+       "A dog starts more conversations than I do in a year.",
+       "Ein Hund bringt mehr Gespräche in Gang als ich im ganzen Jahr.",
+       "一只狗引出的话题，比我一年的都多。"
+      ],
+      [
+       "Me gustaría veros pasar desde mi balcón.",
+       "I would like to see you two go by from my balcony.",
+       "Ich würde euch gern von meinem Balkon aus vorbeigehen sehen.",
+       "真想从我家阳台看你们走过。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
