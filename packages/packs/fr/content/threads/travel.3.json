@@ -1,0 +1,1060 @@
+{
+ "version": 1,
+ "topic": "travel",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "la-plage",
+   "level": "A1",
+   "title": [
+    "La plage",
+    "The beach",
+    "Der Strand",
+    "海滩"
+   ],
+   "opener": {
+    "examples": [
+     "je vais à la plage",
+     "j'adore la mer",
+     "je passe mes vacances à la mer",
+     "j'ai passé la journée à la plage",
+     "j'aime le sable",
+     "la mer est belle",
+     "je vais au bord de la mer",
+     "j'adore la plage"
+    ],
+    "react": [
+     [
+      "Oh, la mer, je l’adore !",
+      "Oh, the sea, I love it!",
+      "Oh, das Meer, das liebe ich!",
+      "哦，大海，我太爱了！"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "D’accord, alors on ira à la montagne !",
+      "Okay, then we will go to the mountains!",
+      "Okay, dann fahren wir in die Berge!",
+      "好，那我们去山里！"
+     ]
+    ],
+    "keys": [
+     [
+      "plage",
+      "mer",
+      "sable",
+      "vagues",
+      "nager",
+      "baigner"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu vas dans l’eau, même froide ?",
+       "Do you go in the water, even when it is cold?",
+       "Gehst du ins Wasser, auch wenn es kalt ist?",
+       "水很冷你也下水吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu nages, ou tu restes sur le sable ?",
+       "Do you swim, or do you stay on the sand?",
+       "Schwimmst du oder bleibst du im Sand?",
+       "你游泳，还是待在沙滩上？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, j'adore",
+        "j'aime nager",
+        "oui, beaucoup",
+        "oui, tous les jours",
+        "je nage tous les jours",
+        "oui, je me baigne",
+        "oui, longtemps",
+        "j'adore nager",
+        "oui, tout le temps",
+        "oui, j'aime",
+        "je nage souvent",
+        "oui, un peu"
+       ],
+       "react": [
+        [
+         "Brrr, quel courage !",
+         "Brrr, how brave!",
+         "Brrr, wie mutig!",
+         "哇，好勇敢！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "je regarde seulement",
+        "je regarde",
+        "je ne nage pas",
+        "je ne sais pas nager",
+        "non, je regarde",
+        "je préfère regarder",
+        "non, je me repose",
+        "je lis sur la plage",
+        "je ne me baigne pas",
+        "non, l'eau est trop froide",
+        "non, je reste sur le sable"
+       ],
+       "react": [
+        [
+         "Je reste avec toi sur la serviette !",
+         "I will stay on the towel with you!",
+         "Ich bleibe mit dir auf dem Handtuch!",
+         "我陪你待在毛巾上！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, juste les pieds ! Après, je crie.",
+       "Just my feet! After that I scream.",
+       "Ich nur mit den Füßen! Danach schreie ich.",
+       "我只把脚放进去！再深就要叫了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Avec du soleil, ça va mieux !",
+       "It is better with sunshine!",
+       "Mit Sonne geht es besser!",
+       "有太阳就好多了！"
+      ],
+      [
+       "À Marseille, moi, je regarde surtout les bateaux.",
+       "In Marseille I mostly look at the boats.",
+       "In Marseille schaue ich mir vor allem die Boote an.",
+       "在马赛，我主要是看船。"
+      ],
+      [
+       "Oui, les vagues décident !",
+       "Yes, the waves decide!",
+       "Ja, die Wellen entscheiden!",
+       "对，由海浪来决定！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et après, soleil ou parasol ?",
+       "And then, sun or parasol?",
+       "Und danach, Sonne oder Sonnenschirm?",
+       "然后呢，晒太阳还是躲伞下？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu restes au soleil, ou à l’ombre ?",
+       "Do you stay in the sun or in the shade?",
+       "Bleibst du in der Sonne oder im Schatten?",
+       "你待在太阳下，还是阴凉处？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sun",
+       "examples": [
+        "au soleil",
+        "le soleil",
+        "en plein soleil",
+        "dans le soleil",
+        "j'adore le soleil",
+        "au soleil toujours",
+        "je bronze",
+        "je prends le soleil",
+        "sur le sable",
+        "au soleil tout le temps",
+        "je reste au soleil",
+        "le soleil, pour bronzer"
+       ],
+       "react": [
+        [
+         "N’oublie pas la crème, hein !",
+         "Do not forget the sun cream!",
+         "Vergiss die Sonnencreme nicht!",
+         "别忘了涂防晒霜！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "shade",
+       "examples": [
+        "à l'ombre",
+        "l'ombre",
+        "sous un parasol",
+        "sous un arbre",
+        "sous le parasol",
+        "dans l'ombre",
+        "sous mon chapeau",
+        "j'ai un parasol",
+        "à l'abri du soleil",
+        "je reste à l'ombre",
+        "parasol",
+        "l'ombre, je suis très blanc",
+        "à l'ombre, le soleil est trop fort",
+        "le parasol, il fait trop chaud"
+       ],
+       "react": [
+        [
+         "Avec un livre et de l’eau, c’est le rêve !",
+         "With a book and some water, it is a dream!",
+         "Mit einem Buch und Wasser ist das ein Traum!",
+         "带本书和一瓶水，太美了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "les deux",
+        "un peu des deux",
+        "ça dépend",
+        "un peu au soleil et un peu à l'ombre",
+        "je change",
+        "je bouge",
+        "parfois au soleil parfois à l'ombre",
+        "ça dépend de l'heure",
+        "je ne reste pas en place",
+        "je me déplace",
+        "un peu partout"
+       ],
+       "react": [
+        [
+         "Tu suis l’ombre, comme les chats !",
+         "You follow the shade, like cats!",
+         "Du folgst dem Schatten, wie die Katzen!",
+         "你像猫一样跟着阴凉走！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place",
+      "any"
+     ],
+     "back": [
+      [
+       "Le parasol ! Moi, je deviens rouge en dix minutes.",
+       "The parasol! I turn red in ten minutes.",
+       "Der Sonnenschirm! Ich werde in zehn Minuten rot.",
+       "遮阳伞！我十分钟就晒红了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Et une glace, bien sûr !",
+       "And an ice cream, of course!",
+       "Und ein Eis, natürlich!",
+       "当然还要来个冰淇淋！"
+      ],
+      [
+       "Oh, je sens déjà le sable dans mes chaussures.",
+       "Oh, I can already feel the sand in my shoes.",
+       "Oh, ich spüre schon den Sand in den Schuhen.",
+       "哦，我已经感觉到鞋里的沙子了。"
+      ],
+      [
+       "Et le soir, on a encore du sable partout !",
+       "And in the evening you still have sand everywhere!",
+       "Und abends hat man immer noch überall Sand!",
+       "到晚上身上还到处是沙子！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-montagne",
+   "level": "A2",
+   "title": [
+    "La montagne",
+    "The mountains",
+    "Die Berge",
+    "山里"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime la montagne",
+     "je fais de la randonnée",
+     "je suis allé dans les Alpes",
+     "j'ai marché en montagne",
+     "j'adore marcher dans la nature",
+     "je pars en randonnée ce week-end",
+     "j'ai fait une randonnée",
+     "je passe mes vacances à la montagne",
+     "j'aime l'air frais des montagnes"
+    ],
+    "react": [
+     [
+      "Ah, l’air de là-haut, il n’y a rien de mieux !",
+      "Ah, the air up there, nothing beats it!",
+      "Ah, die Luft da oben, nichts ist besser!",
+      "啊，山上的空气，没什么比这更好！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "montagne",
+      "montagnes",
+      "randonnée",
+      "randonnee",
+      "sommet",
+      "alpes",
+      "pyrénées"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu marches combien de temps, là-haut ?",
+       "And how long do you walk up there?",
+       "Und wie lange wanderst du da oben?",
+       "你在山上走多久？"
+      ]
+     ],
+     "again": [
+      [
+       "Tes balades, là-haut, elles durent combien de temps ?",
+       "How long are your walks up there?",
+       "Wie lange dauern deine Touren da oben?",
+       "你在山上徒步要多长时间？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "une heure",
+        "deux heures",
+        "peu",
+        "pas longtemps",
+        "un peu",
+        "une petite marche",
+        "une courte randonnée",
+        "une heure ou deux",
+        "trente minutes",
+        "une demi-heure",
+        "moins de deux heures"
+       ],
+       "react": [
+        [
+         "C’est l’essentiel, et on garde des forces pour le fromage !",
+         "That is all you need, and you save energy for the cheese!",
+         "Das reicht doch, und man hat noch Kraft für den Käse!",
+         "够了，还能留点力气吃奶酪！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "half",
+       "examples": [
+        "une demi-journée",
+        "trois heures",
+        "quatre heures",
+        "cinq heures",
+        "la matinée",
+        "quatre ou cinq heures",
+        "toute la matinée",
+        "trois ou quatre heures",
+        "environ quatre heures",
+        "une demi-journée environ"
+       ],
+       "react": [
+        [
+         "Ah, là, on a bien mérité son sandwich.",
+         "Ah, then you have really earned your sandwich.",
+         "Ah, da hat man sich sein Brot verdient.",
+         "啊，那三明治可是应得的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "toute la journée",
+        "la journée entière",
+        "six heures",
+        "huit heures",
+        "sept heures",
+        "plusieurs jours",
+        "longtemps",
+        "du matin au soir",
+        "très longtemps",
+        "une journée complète",
+        "plus de six heures"
+       ],
+       "react": [
+        [
+         "Waouh ! Moi, il faudrait me porter pour redescendre.",
+         "Wow! I would have to be carried back down.",
+         "Wow! Mich müsste man wieder runtertragen.",
+         "哇！换我下山得有人背。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, quatre heures, et la moitié pour le sandwich et la vue !",
+       "Four hours, and half of that is for the sandwich and the view!",
+       "Vier Stunden, und die Hälfte davon für das Brot und die Aussicht!",
+       "四个小时，其中一半用来吃三明治和看风景！"
+      ]
+     ],
+     "taken": [
+      [
+       "Là-haut, on ne regarde plus sa montre !",
+       "Up there you stop looking at your watch!",
+       "Da oben schaut man nicht mehr auf die Uhr!",
+       "在山上就不看表了！"
+      ],
+      [
+       "Ma sœur Léa marche beaucoup, à Grenoble. Moi, je la suis de loin.",
+       "My sister Léa walks a lot, in Grenoble. I follow at a distance.",
+       "Meine Schwester Léa wandert viel, in Grenoble. Ich folge mit Abstand.",
+       "我妹妹蕾雅在格勒诺布尔常徒步，我远远地跟着。"
+      ],
+      [
+       "Bien ! Et on dort comme une pierre, le soir.",
+       "Nice! And you sleep like a log at night.",
+       "Gut! Und abends schläft man wie ein Stein.",
+       "真好！晚上睡得可香了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu mets quoi dans ton sac ?",
+       "What do you put in your backpack?",
+       "Was packst du in deinen Rucksack?",
+       "你背包里放什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce que tu prends toujours avec toi ?",
+       "What do you always take with you?",
+       "Was nimmst du immer mit?",
+       "你总会带上什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "de l'eau",
+        "un sandwich",
+        "à manger",
+        "des fruits",
+        "des biscuits",
+        "de la nourriture",
+        "une gourde",
+        "du chocolat",
+        "un pique-nique",
+        "des barres de céréales",
+        "des noix",
+        "du pain et du fromage"
+       ],
+       "react": [
+        [
+         "Bien ! Tout est meilleur là-haut, même l’eau.",
+         "Good! Everything tastes better up there, even water.",
+         "Gut! Da oben schmeckt alles besser, sogar Wasser.",
+         "好！在山上什么都更好吃，连水都是。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "clothes",
+       "examples": [
+        "un pull",
+        "une veste",
+        "un manteau",
+        "des vêtements",
+        "un imperméable",
+        "un chapeau",
+        "des chaussettes",
+        "des gants",
+        "un k-way",
+        "un bonnet",
+        "un vêtement chaud",
+        "une écharpe"
+       ],
+       "react": [
+        [
+         "Tu as raison, en haut, il fait toujours plus froid qu’on pense.",
+         "You are right, it is always colder up there than you think.",
+         "Recht hast du, oben ist es immer kälter, als man denkt.",
+         "对，山上总比想的更冷。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "tools",
+       "examples": [
+        "un appareil photo",
+        "mon téléphone",
+        "une carte",
+        "un plan",
+        "des jumelles",
+        "des lunettes de soleil",
+        "un couteau",
+        "de la crème solaire",
+        "une lampe",
+        "une boussole",
+        "un bâton",
+        "des bâtons"
+       ],
+       "react": [
+        [
+         "Bien équipé, on se promène plus tranquille.",
+         "With good gear you walk with an easier mind.",
+         "Gut ausgerüstet wandert es sich entspannter.",
+         "装备齐全，走起来更安心。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "amount"
+     ],
+     "back": [
+      [
+       "De l’eau, un pull, du chocolat. Surtout du chocolat !",
+       "Water, a jumper, chocolate. Especially chocolate!",
+       "Wasser, einen Pulli, Schokolade. Vor allem Schokolade!",
+       "水、毛衣、巧克力。尤其是巧克力！"
+      ]
+     ],
+     "taken": [
+      [
+       "Et on est toujours trop chargé, je connais !",
+       "And you always carry too much, I know that!",
+       "Und man schleppt immer zu viel, das kenne ich!",
+       "总是背太多，我懂！"
+      ],
+      [
+       "Pense aussi à des pansements, pour les pieds !",
+       "Think of plasters for your feet too!",
+       "Denk auch an Pflaster für die Füße!",
+       "也别忘了给脚带点创可贴！"
+      ],
+      [
+       "Fais une photo du sommet pour moi.",
+       "Take a photo of the summit for me.",
+       "Mach für mich ein Foto vom Gipfel.",
+       "帮我拍张山顶的照片。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "se-perdre",
+   "level": "B1",
+   "title": [
+    "Se perdre en route",
+    "Getting lost",
+    "Sich verlaufen",
+    "迷路"
+   ],
+   "opener": {
+    "examples": [
+     "je me suis perdu en ville",
+     "on s'est perdus",
+     "je me perds toujours",
+     "je n'ai pas de sens de l'orientation",
+     "je me suis trompé de chemin",
+     "j'ai pris la mauvaise rue",
+     "hier je me suis perdue dans une ville",
+     "en voyage je me perds souvent",
+     "je me suis égaré"
+    ],
+    "react": [
+     [
+      "Haha, bienvenue ! Moi, je me perds même avec un plan.",
+      "Haha, welcome! I get lost even with a map.",
+      "Haha, willkommen! Ich verlaufe mich sogar mit Stadtplan.",
+      "哈哈，同道中人！我拿着地图也会迷路。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "perdu",
+      "perdue",
+      "perdus",
+      "perds",
+      "perdre",
+      "orientation",
+      "trompé",
+      "trompe",
+      "égaré",
+      "egare",
+      "mauvaise rue",
+      "mauvaise direction"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et qu’est-ce que tu fais, dans ces cas-là ?",
+       "And what do you do in cases like that?",
+       "Und was machst du in solchen Fällen?",
+       "这种时候你怎么办？"
+      ]
+     ],
+     "again": [
+      [
+       "Comment est-ce que tu retrouves ton chemin ?",
+       "How do you find your way again?",
+       "Wie findest du wieder zurück?",
+       "你怎么找到路的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "ask",
+       "examples": [
+        "j'ai demandé",
+        "j'ai demandé mon chemin",
+        "j'ai demandé à quelqu'un",
+        "j'ai demandé à un passant",
+        "j'ai demandé à un commerçant",
+        "j'ai demandé à un policier",
+        "j'ai demandé à des gens",
+        "j'ai posé la question",
+        "on m'a aidé",
+        "on m'a aidée",
+        "des gens m'ont aidé",
+        "j'ai parlé à quelqu'un",
+        "je demande",
+        "je demande à quelqu'un",
+        "je demande mon chemin"
+       ],
+       "react": [
+        [
+         "C’est le mieux, et parfois, les gens t’accompagnent jusqu’au coin de la rue.",
+         "That is best, and sometimes people walk you to the corner.",
+         "Das ist am besten, und manchmal bringen dich die Leute bis zur Ecke.",
+         "这样最好，有时人家还会陪你走到街角。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tool",
+       "examples": [
+        "j'ai regardé mon téléphone",
+        "mon téléphone",
+        "le GPS",
+        "une carte",
+        "j'ai utilisé le GPS",
+        "j'ai ouvert une carte",
+        "j'ai utilisé mon téléphone",
+        "Google Maps",
+        "une application",
+        "j'ai regardé la carte",
+        "mon plan",
+        "j'ai cherché sur mon téléphone",
+        "je regarde mon téléphone",
+        "je regarde une carte"
+       ],
+       "react": [
+        [
+         "Oui, et le petit point bleu part toujours dans le mauvais sens !",
+         "Yes, and the little blue dot always goes the wrong way!",
+         "Ja, und der kleine blaue Punkt läuft immer in die falsche Richtung!",
+         "对，而且那个小蓝点总往反方向走！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "j'ai continué",
+        "j'ai marché",
+        "j'ai continué à marcher",
+        "j'ai attendu",
+        "j'ai fait demi-tour",
+        "j'ai suivi la rue",
+        "j'ai pris une autre rue",
+        "j'ai cherché",
+        "j'ai tourné en rond",
+        "j'ai suivi mon instinct",
+        "j'ai marché au hasard",
+        "j'ai suivi la foule",
+        "je continue",
+        "je marche"
+       ],
+       "react": [
+        [
+         "J’aime bien cet esprit ! Il y a toujours une surprise au coin de la rue.",
+         "I like that spirit! There is always a surprise round the corner.",
+         "Die Einstellung mag ich! Hinter der nächsten Ecke wartet immer eine Überraschung.",
+         "我喜欢这种精神！街角总有惊喜。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, j’entre dans la première boulangerie. Je demande mon chemin, et je ressors avec un croissant.",
+       "I go into the first bakery. I ask the way, and I come out with a croissant.",
+       "Ich gehe in die erste Bäckerei, frage nach dem Weg und komme mit einem Croissant wieder raus.",
+       "我走进第一家面包店问路，出来时手里多了个可颂。"
+      ]
+     ],
+     "taken": [
+      [
+       "L’essentiel, c’est de ne pas s’énerver, surtout à deux !",
+       "The main thing is not to get annoyed, especially as a couple!",
+       "Hauptsache, man regt sich nicht auf, vor allem zu zweit!",
+       "关键是别着急，尤其是两个人的时候！"
+      ],
+      [
+       "Moi, au bout d’une demi-heure, je décide que c’était prévu.",
+       "After half an hour, I decide that it was planned.",
+       "Nach einer halben Stunde beschließe ich, dass es so geplant war.",
+       "过了半小时，我就当是计划好的。"
+      ],
+      [
+       "Ça se termine toujours bien, puisque tu es là pour le raconter.",
+       "It always ends well, since you are here to tell the story.",
+       "Es geht ja immer gut aus, du bist hier und kannst davon erzählen.",
+       "总会有好结果的，你不是在这儿讲给我听吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ça t’a déjà fait découvrir un joli endroit ?",
+       "And has that ever led you to a lovely place?",
+       "Und hast du dadurch schon mal einen schönen Ort entdeckt?",
+       "有没有因此发现过好地方？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu es déjà tombé sur quelque chose de beau, par hasard ?",
+       "Have you ever come across something beautiful by chance?",
+       "Bist du schon mal zufällig auf etwas Schönes gestoßen?",
+       "你有没有偶然遇见过美的东西？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, une place",
+        "oui, un café",
+        "oui, un parc",
+        "oui, une rue",
+        "oui, une petite rue",
+        "oui, un joli endroit",
+        "oui, un restaurant",
+        "oui, une église",
+        "oui, une boutique",
+        "oui, un jardin",
+        "oui, une vue magnifique"
+       ],
+       "react": [
+        [
+         "Tu vois, sans te tromper de rue, tu ne l’aurais jamais trouvé !",
+         "You see, without taking the wrong street you would never have found it!",
+         "Siehst du, ohne die falsche Straße hättest du das nie gefunden!",
+         "你看，要不是走错路，你永远找不到！"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "rien de spécial",
+        "non, rien",
+        "non, j'étais fatigué",
+        "non, j'étais fatiguée",
+        "non, j'avais hâte de rentrer",
+        "non, j'étais stressé",
+        "j'étais pressé",
+        "non, j'étais pressée",
+        "pas cette fois"
+       ],
+       "react": [
+        [
+         "Pas de chance !",
+         "Bad luck!",
+         "Pech!",
+         "真不巧！"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "place"
+     ],
+     "back": [
+      [
+       "Oui, à Turin : une petite place avec une fontaine, et personne d’autre que moi.",
+       "Yes, in Turin: a little square with a fountain, and nobody there but me.",
+       "Ja, in Turin: ein kleiner Platz mit einem Brunnen, und niemand da außer mir.",
+       "有，在都灵：一个有喷泉的小广场，除了我没有别人。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je suis sûre que tu as marché deux fois plus que prévu !",
+       "I am sure you walked twice as far as planned!",
+       "Bestimmt bist du doppelt so weit gelaufen wie geplant!",
+       "你肯定比计划多走了一倍的路！"
+      ],
+      [
+       "C’est le genre d’endroit qu’on ne retrouve jamais après.",
+       "That is the kind of place you never find again.",
+       "So einen Ort findet man danach nie wieder.",
+       "这种地方之后就再也找不到了。"
+      ],
+      [
+       "Inès, elle, ne s’est jamais perdue. Elle rate quelque chose, je trouve.",
+       "Inès has never got lost. She is missing something, I think.",
+       "Inès hat sich noch nie verlaufen. Ihr entgeht etwas, finde ich.",
+       "伊内丝从没迷过路。我觉得她错过了些什么。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Tu pourrais passer une journée dans une ville inconnue sans téléphone ni plan ?",
+       "Could you spend a day in an unknown city without a phone or a map?",
+       "Könntest du einen Tag in einer fremden Stadt ohne Handy und Plan verbringen?",
+       "你能在陌生城市不带手机、不带地图过一天吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Une journée au hasard, sans rien pour te guider, ça te tenterait ?",
+       "A day of wandering with nothing to guide you, would that tempt you?",
+       "Ein Tag aufs Geratewohl, ohne Hilfsmittel, würde dich das reizen?",
+       "随便走一天，没有任何指引，你会心动吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, pourquoi pas",
+        "oui, avec plaisir",
+        "bien sûr",
+        "oui, j'aimerais",
+        "je l'ai déjà fait",
+        "oui, sans problème",
+        "oui, avec un ami",
+        "peut-être",
+        "j'adorerais"
+       ],
+       "react": [
+        [
+         "Alors, on part ensemble, mais c’est toi qui demandes le chemin !",
+         "Then we go together, but you do the asking!",
+         "Dann gehen wir zusammen, aber du fragst nach dem Weg!",
+         "那我们一起去，不过问路归你！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, jamais",
+        "jamais de la vie",
+        "non, c'est trop difficile",
+        "pas du tout",
+        "non, j'ai besoin de mon téléphone",
+        "impossible",
+        "non, je préfère avoir un plan",
+        "non merci"
+       ],
+       "react": [
+        [
+         "Je te comprends ! Garde au moins l’adresse de l’hôtel dans ta poche.",
+         "I understand you! At least keep the hotel address in your pocket.",
+         "Versteh ich! Behalt wenigstens die Adresse vom Hotel in der Tasche.",
+         "我理解！至少把酒店地址放在口袋里。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Je l’ai fait une fois, à Turin. Je suis rentrée à minuit, épuisée et ravie.",
+       "I did it once, in Turin. I got back at midnight, worn out and delighted.",
+       "Ich habe es einmal gemacht, in Turin. Um Mitternacht war ich zurück, erschöpft und glücklich.",
+       "我在都灵试过一次。半夜才回来，累坏了，但特别开心。"
+      ]
+     ],
+     "taken": [
+      [
+       "Avec un bon petit-déjeuner avant, tout est possible.",
+       "With a good breakfast first, anything is possible.",
+       "Mit einem guten Frühstück vorher ist alles möglich.",
+       "先吃顿好早餐，什么都有可能。"
+      ],
+      [
+       "Il faudrait choisir une petite ville, pour commencer doucement !",
+       "You would have to pick a small town, to start gently!",
+       "Man müsste eine kleine Stadt nehmen, für den sanften Einstieg!",
+       "得先选个小城市，慢慢来！"
+      ],
+      [
+       "Si tu le fais un jour, je veux le récit complet.",
+       "If you ever do it, I want the full story.",
+       "Wenn du das mal machst, will ich die ganze Geschichte.",
+       "哪天你真做了，我要听完整的故事。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

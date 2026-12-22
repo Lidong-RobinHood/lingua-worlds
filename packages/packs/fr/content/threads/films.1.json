@@ -1,0 +1,881 @@
+{
+ "version": 1,
+ "topic": "films",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "film-vu",
+   "level": "A1",
+   "title": [
+    "Un film",
+    "A film",
+    "Ein Film",
+    "一部电影"
+   ],
+   "opener": {
+    "examples": [
+     "hier j'ai vu un film",
+     "samedi dernier j'ai vu un film",
+     "hier soir j'ai regardé un film",
+     "j'ai vu un film français hier",
+     "j'ai vu un film au cinéma samedi dernier",
+     "hier j'ai regardé un film à la maison",
+     "hier soir j'ai regardé un vieux film",
+     "samedi dernier j'ai regardé un film italien",
+     "hier j'ai vu un film anglais"
+    ],
+    "react": [
+     [
+      "Oh, j’adore les soirées film !",
+      "Oh, I love film evenings!",
+      "Oh, ich liebe Filmabende!",
+      "哦，我最爱电影之夜！"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Ce sera pour une autre fois !",
+      "Another time, then!",
+      "Dann ein andermal!",
+      "那就下次吧！"
+     ]
+    ],
+    "keys": [
+     [
+      "film",
+      "films",
+      "regardé",
+      "vu",
+      "cinéma"
+     ]
+    ]
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et il était comment, ce film ?",
+       "And what was the film like?",
+       "Und wie war der Film?",
+       "电影怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as aimé ce film ?",
+       "Did you like the film?",
+       "Hat dir der Film gefallen?",
+       "你喜欢这部电影吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "très bien",
+        "beau",
+        "drôle",
+        "j'ai aimé",
+        "c'était bien",
+        "excellent",
+        "intéressant",
+        "magnifique",
+        "génial",
+        "c'était super",
+        "il était drôle",
+        "j'ai adoré",
+        "il était beau",
+        "il était très bien",
+        "pas mal"
+       ],
+       "react": [
+        [
+         "Oh, tu me donnes envie de le voir !",
+         "Oh, you make me want to see it!",
+         "Oh, jetzt will ich ihn auch sehen!",
+         "哦，你说得我也想看了！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "meh",
+       "examples": [
+        "bof",
+        "pas terrible",
+        "long",
+        "un peu long",
+        "j'ai pas aimé",
+        "c'était ennuyeux",
+        "pas très bien",
+        "moyen",
+        "je n'ai pas aimé",
+        "un peu bizarre",
+        "décevant",
+        "trop long",
+        "pas super"
+       ],
+       "react": [
+        [
+         "Aïe, deux heures, c’est long !",
+         "Ouch, two hours is a long time!",
+         "Autsch, zwei Stunden sind da lang!",
+         "哎呀，两个小时可真长！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "back": [
+      [
+       "Dimanche, j’ai vu un film triste. J’ai pleuré dans mon thé !",
+       "On Sunday I saw a sad film. I cried into my tea!",
+       "Am Sonntag habe ich einen traurigen Film gesehen. Ich habe in meinen Tee geweint!",
+       "星期天我看了部悲伤的电影，眼泪都掉进茶里了！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je m’endors toujours au milieu.",
+       "I always fall asleep in the middle.",
+       "Ich schlafe immer in der Mitte ein.",
+       "我总是看到一半就睡着了。"
+      ],
+      [
+       "J’aime bien quand on en parle après.",
+       "I like talking about it afterwards.",
+       "Ich mag es, danach darüber zu reden.",
+       "我喜欢看完后聊一聊。"
+      ],
+      [
+       "Je vais le chercher ce soir !",
+       "I will look for it tonight!",
+       "Den suche ich heute Abend!",
+       "今晚我就去找来看！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu veux le revoir un jour ?",
+       "Do you want to see it again one day?",
+       "Willst du ihn noch mal sehen?",
+       "你还想再看一遍吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Une deuxième fois, ça te dit ?",
+       "A second time, would you like that?",
+       "Hättest du Lust auf ein zweites Mal?",
+       "再看一遍，你愿意吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "oui, un jour",
+        "oui, avec toi",
+        "oui, peut-être",
+        "oui, avec mes amis",
+        "pourquoi pas",
+        "demain",
+        "oui, il est super",
+        "je veux bien",
+        "oui, en français"
+       ],
+       "react": [
+        [
+         "Avec moi, alors ! J’apporte le pop-corn.",
+         "With me, then! I will bring the popcorn.",
+         "Dann mit mir! Ich bringe Popcorn mit.",
+         "那跟我一起看！我带爆米花。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, merci",
+        "non, une fois, ça suffit",
+        "jamais",
+        "pas vraiment",
+        "non, je connais la fin",
+        "non, il est trop long",
+        "une fois, c'est bien",
+        "non, je préfère un autre film",
+        "non, il est triste"
+       ],
+       "react": [
+        [
+         "Une fois, c’est bien aussi. Il y a tellement de films !",
+         "Once is fine too. There are so many films!",
+         "Einmal reicht auch. Es gibt so viele Filme!",
+         "一遍也够了，电影那么多！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, je revois les vieux films dix fois.",
+       "I watch old films ten times.",
+       "Alte Filme sehe ich zehnmal.",
+       "老电影我能看十遍。"
+      ]
+     ],
+     "taken": [
+      [
+       "Et la prochaine fois, regarde un film français !",
+       "And next time, watch a French film!",
+       "Und nächstes Mal schaust du einen französischen Film!",
+       "下次看部法国电影吧！"
+      ],
+      [
+       "Oui, il faut être d’humeur pour ça.",
+       "Yes, you have to be in the mood for it.",
+       "Ja, dafür muss man in Stimmung sein.",
+       "是啊，得有那个心情。"
+      ],
+      [
+       "Tu me raconteras la fin, moi, je dors !",
+       "You can tell me the ending, I will be asleep!",
+       "Du erzählst mir dann das Ende, ich schlafe!",
+       "结局你讲给我听，我会睡着的！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "livre-en-cours",
+   "level": "A1",
+   "title": [
+    "Un livre",
+    "A book",
+    "Ein Buch",
+    "一本书"
+   ],
+   "opener": {
+    "examples": [
+     "je lis un livre",
+     "je lis un roman",
+     "en ce moment je lis un livre",
+     "je lis un livre français",
+     "j'ai un livre dans mon sac",
+     "je lis un livre le soir",
+     "j'aime lire",
+     "je lis un livre sur un voyage",
+     "je lis beaucoup",
+     "je lis un livre avant de dormir"
+    ],
+    "react": [
+     [
+      "Ah, on va bien s’entendre ! J’ai des livres partout.",
+      "Ah, we will get on! I have books everywhere.",
+      "Ah, wir verstehen uns! Bei mir liegen überall Bücher.",
+      "啊，我们合得来！我家到处都是书。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Je t’en prête un quand tu veux !",
+      "I will lend you one any time!",
+      "Ich leihe dir jederzeit eins!",
+      "你什么时候想看，我借你一本！"
+     ]
+    ],
+    "keys": [
+     [
+      "livre",
+      "livres",
+      "lire",
+      "lis",
+      "lecture",
+      "roman"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu lis vite, ou tout doucement ?",
+       "Do you read fast, or slowly?",
+       "Liest du schnell oder ganz langsam?",
+       "你看书快，还是慢慢看？"
+      ]
+     ],
+     "again": [
+      [
+       "Un livre par semaine, ou un livre par an ?",
+       "One book a week, or one book a year?",
+       "Ein Buch pro Woche oder ein Buch pro Jahr?",
+       "一周一本，还是一年一本？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fast",
+       "examples": [
+        "vite",
+        "très vite",
+        "je lis vite",
+        "un livre par semaine",
+        "beaucoup",
+        "deux livres par mois",
+        "en trois jours",
+        "assez vite",
+        "un livre en deux jours",
+        "je lis toute la nuit",
+        "je lis tous les jours"
+       ],
+       "react": [
+        [
+         "Oh là là, je n’arrive pas à te suivre !",
+         "Goodness, I cannot keep up with you!",
+         "Oh là là, da komme ich nicht mit!",
+         "哎呀，我可跟不上你！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "slow",
+       "examples": [
+        "doucement",
+        "lentement",
+        "tout doucement",
+        "très lentement",
+        "je lis lentement",
+        "un livre par an",
+        "une page par jour",
+        "dix pages par soir",
+        "un peu chaque soir",
+        "un chapitre par soir",
+        "un livre par mois",
+        "lentement, avec un dictionnaire",
+        "lentement, je cherche les mots"
+       ],
+       "react": [
+        [
+         "C’est bien, on reste longtemps avec l’histoire.",
+         "That is nice, you stay with the story for a long time.",
+         "Schön, so bleibt man lange in der Geschichte.",
+         "挺好，能和故事多待一阵子。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Doucement ! Un petit chapitre, et je dors.",
+       "Slowly! A short chapter, and I am asleep.",
+       "Langsam! Ein kleines Kapitel, und ich schlafe.",
+       "慢慢看！看一小章就睡着了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ça dépend du livre, c’est vrai !",
+       "It depends on the book, true!",
+       "Das kommt aufs Buch an, stimmt!",
+       "确实，要看是什么书！"
+      ],
+      [
+       "Avec un bon livre, j’oublie de manger.",
+       "With a good book I forget to eat.",
+       "Bei einem guten Buch vergesse ich zu essen.",
+       "看到好书，我会忘了吃饭。"
+      ],
+      [
+       "Et en français, tu vas voir, ça aide beaucoup !",
+       "And in French, you will see, it helps a lot!",
+       "Und auf Französisch, du wirst sehen, das hilft viel!",
+       "看法语书，你会发现很有帮助！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu achètes tes livres, ou tu vas à la bibliothèque ?",
+       "Do you buy your books, or do you go to the library?",
+       "Kaufst du deine Bücher, oder gehst du in die Bibliothek?",
+       "你的书是买的，还是去图书馆借？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu les trouves où, tes livres ?",
+       "Where do you find your books?",
+       "Woher hast du deine Bücher?",
+       "你的书从哪儿来？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "buy",
+       "examples": [
+        "j'achète",
+        "je les achète",
+        "à la librairie",
+        "dans une librairie",
+        "sur internet",
+        "j'achète des livres",
+        "au marché",
+        "dans un magasin",
+        "je commande",
+        "au marché aux livres",
+        "j'ai acheté dans une librairie"
+       ],
+       "react": [
+        [
+         "Comme moi ! C’est difficile de sortir les mains vides.",
+         "Like me! It is hard to leave empty-handed.",
+         "Wie ich! Es ist schwer, mit leeren Händen rauszugehen.",
+         "跟我一样！空手出来太难了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "borrow",
+       "examples": [
+        "à la bibliothèque",
+        "la bibliothèque",
+        "je vais à la bibliothèque",
+        "mes amis",
+        "un ami me prête des livres",
+        "ma mère",
+        "ma sœur",
+        "c'est gratuit",
+        "des amis",
+        "je prends les livres de ma sœur"
+       ],
+       "react": [
+        [
+         "C’est malin, et ça ne prend pas de place !",
+         "That is clever, and it takes up no room!",
+         "Schlau, und es braucht keinen Platz!",
+         "真聪明，还不占地方！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "screen",
+       "examples": [
+        "sur mon téléphone",
+        "sur ma tablette",
+        "en ligne",
+        "sur une liseuse",
+        "j'ai une liseuse",
+        "sur l'ordinateur",
+        "j'écoute des livres",
+        "des livres audio",
+        "une application"
+       ],
+       "react": [
+        [
+         "Pratique ! Ton sac est moins lourd que le mien.",
+         "Handy! Your bag is lighter than mine.",
+         "Praktisch! Deine Tasche ist leichter als meine.",
+         "方便！你的包比我的轻。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "J’achète, j’achète, et il n’y a plus de place chez moi !",
+       "I buy and buy, and there is no room left at home!",
+       "Ich kaufe und kaufe, und zu Hause ist kein Platz mehr!",
+       "我买了又买，家里都没地方放了！"
+      ]
+     ],
+     "taken": [
+      [
+       "Et après, on les prête et on ne les revoit jamais !",
+       "And then you lend them and never see them again!",
+       "Und dann verleiht man sie und sieht sie nie wieder!",
+       "然后借出去，就再也见不着了！"
+      ],
+      [
+       "J’adore l’odeur des vieux livres.",
+       "I love the smell of old books.",
+       "Ich liebe den Geruch von alten Büchern.",
+       "我喜欢旧书的味道。"
+      ],
+      [
+       "Viens à Lyon, je te montre ma librairie !",
+       "Come to Lyon, I will show you my bookshop!",
+       "Komm nach Lyon, ich zeige dir meine Buchhandlung!",
+       "来里昂吧，我带你去我常去的书店！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "serie",
+   "level": "A1",
+   "title": [
+    "Une série",
+    "A series",
+    "Eine Serie",
+    "一部剧"
+   ],
+   "opener": {
+    "examples": [
+     "je regarde une série",
+     "j'ai une série préférée",
+     "je regarde une série le soir",
+     "en ce moment je regarde une série",
+     "j'aime les séries",
+     "je regarde une série française",
+     "je regarde des séries sur mon ordinateur",
+     "j'ai commencé une série",
+     "je regarde une série drôle",
+     "je regarde beaucoup de séries"
+    ],
+    "react": [
+     [
+      "Oh, dis-moi le titre, je cherche une série !",
+      "Oh, tell me the title, I am looking for a series!",
+      "Oh, sag mir den Titel, ich suche eine Serie!",
+      "哦，告诉我名字，我正找剧看呢！"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Tu as de la chance, tu dors la nuit !",
+      "Lucky you, you sleep at night!",
+      "Du hast es gut, du schläfst nachts!",
+      "你真好，晚上能睡觉！"
+     ]
+    ],
+    "keys": [
+     [
+      "série",
+      "séries",
+      "serie",
+      "series",
+      "épisode",
+      "saison"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Un seul épisode le soir, ou plusieurs ?",
+       "Just one episode in the evening, or several?",
+       "Nur eine Folge am Abend oder mehrere?",
+       "一晚上看一集，还是好几集？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu regardes combien d’épisodes par soir ?",
+       "How many episodes do you watch per evening?",
+       "Wie viele Folgen schaust du pro Abend?",
+       "你一晚上看几集？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "one",
+       "examples": [
+        "un",
+        "un seul",
+        "un épisode",
+        "un par soir",
+        "un seul épisode",
+        "juste un",
+        "un ou deux",
+        "un seul par jour",
+        "un, pas plus",
+        "un épisode par soir",
+        "seulement un",
+        "un petit"
+       ],
+       "react": [
+        [
+         "Quelle volonté ! J’en suis incapable.",
+         "What willpower! I cannot do that.",
+         "Was für ein Wille! Das kann ich nicht.",
+         "真有毅力！我可做不到。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "trois",
+        "quatre",
+        "plusieurs",
+        "beaucoup",
+        "cinq",
+        "deux ou trois",
+        "trois ou quatre",
+        "tout d'un coup",
+        "toute la saison",
+        "six",
+        "la nuit entière",
+        "trop"
+       ],
+       "react": [
+        [
+         "Haha, et le matin, on dort debout !",
+         "Haha, and in the morning you are asleep on your feet!",
+         "Haha, und morgens schläft man im Stehen!",
+         "哈哈，早上站着都能睡着！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      }
+     ],
+     "takes": [
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, je dis « un seul », et j’en regarde trois !",
+       "I say \"just one\", and I watch three!",
+       "Ich sage „nur eine“, und dann schaue ich drei!",
+       "我总说“就一集”，结果看了三集！"
+      ]
+     ],
+     "taken": [
+      [
+       "La fin d’un épisode, c’est un piège !",
+       "The end of an episode is a trap!",
+       "Das Ende einer Folge ist eine Falle!",
+       "每集的结尾都是个陷阱！"
+      ],
+      [
+       "Ça dépend si on travaille le lendemain.",
+       "It depends if you work the next day.",
+       "Kommt darauf an, ob man am nächsten Tag arbeitet.",
+       "要看第二天上不上班。"
+      ],
+      [
+       "Avec un plaid et un thé, je reste toute la soirée.",
+       "With a blanket and tea, I stay all evening.",
+       "Mit Decke und Tee bleibe ich den ganzen Abend.",
+       "有毯子和茶，我能坐一整晚。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu regardes en français ?",
+       "Do you watch in French?",
+       "Schaust du auf Französisch?",
+       "你看法语的吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est en français, ou dans ta langue ?",
+       "Is it in French, or in your language?",
+       "Ist das auf Französisch oder in deiner Sprache?",
+       "是法语的，还是你母语的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, en français",
+        "en français",
+        "oui, un peu",
+        "oui, parfois",
+        "oui, avec des sous-titres",
+        "avec des sous-titres",
+        "oui, mais c'est difficile",
+        "oui, pour apprendre",
+        "j'essaie",
+        "oui, toujours"
+       ],
+       "react": [
+        [
+         "Bravo ! Même avec des sous-titres, ça aide beaucoup.",
+         "Well done! Even with subtitles it helps a lot.",
+         "Bravo! Auch mit Untertiteln hilft das sehr.",
+         "真棒！就算带字幕也很有帮助。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, en anglais",
+        "en anglais",
+        "dans ma langue",
+        "non, dans ma langue",
+        "pas encore",
+        "non, c'est trop difficile",
+        "non, c'est trop rapide",
+        "en allemand",
+        "jamais",
+        "non, pas en français"
+       ],
+       "react": [
+        [
+         "Essaie un jour, juste dix minutes !",
+         "Try it one day, just ten minutes!",
+         "Versuch es mal, nur zehn Minuten!",
+         "哪天试试，就十分钟！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, j’apprends l’italien comme ça, un mot par soir !",
+       "That is how I learn Italian, one word an evening!",
+       "So lerne ich Italienisch, ein Wort pro Abend!",
+       "我就这样学意大利语，一晚一个词！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je mets toujours les sous-titres, même en français !",
+       "I always put the subtitles on, even in French!",
+       "Ich mache immer Untertitel an, sogar auf Französisch!",
+       "我总是开字幕，法语的也开！"
+      ],
+      [
+       "Les acteurs parlent si vite, c’est vrai.",
+       "The actors talk so fast, true.",
+       "Stimmt, die Schauspieler reden so schnell.",
+       "确实，演员说话太快了。"
+      ],
+      [
+       "Et on apprend des petits mots de tous les jours !",
+       "And you learn little everyday words!",
+       "Und man lernt kleine Wörter für den Alltag!",
+       "还能学到日常的小词！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

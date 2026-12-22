@@ -20,14 +20,15 @@
      "je veux apprendre à faire un gratin",
      "ce soir je fais un gratin",
      "j’adore faire des gratins",
-     "je prépare un gratin pour ma famille"
+     "j’ai mis un gratin au four",
+     "on mange un gratin ce soir"
     ],
     "react": [
      [
-      "Un gratin, ça sent bon toute la maison.",
-      "A gratin makes the whole house smell good.",
-      "Ein Gratin lässt das ganze Haus gut duften.",
-      "焗菜会让整个屋子都香香的。"
+      "Oh, j’ai faim rien qu’à lire ça !",
+      "Oh, I am hungry just reading that!",
+      "Oh, ich habe schon beim Lesen Hunger!",
+      "哦，光是看到这句我就饿了！"
      ]
     ],
     "next": "s1",
@@ -64,18 +65,18 @@
      "id": "s1",
      "say": [
       [
-       "Tu le fais avec quoi, des pommes de terre ?",
-       "What do you make it with, potatoes?",
-       "Womit machst du ihn, mit Kartoffeln?",
-       "你用什么做，土豆吗？"
+       "Et tu mets quoi dedans ?",
+       "And what do you put in it?",
+       "Und was kommt bei dir rein?",
+       "你在里面放什么？"
       ]
      ],
      "again": [
       [
-       "Il est fait avec quoi, ton gratin ?",
-       "What is your gratin made with?",
-       "Woraus besteht dein Gratin?",
-       "你的焗菜是用什么做的？"
+       "C’est un gratin de pommes de terre, ou de légumes ?",
+       "Is it a potato gratin or a vegetable one?",
+       "Ist das ein Kartoffelgratin oder eins mit Gemüse?",
+       "是土豆焗菜，还是蔬菜的？"
       ]
      ],
      "expects": [
@@ -91,10 +92,10 @@
        ],
        "react": [
         [
-         "Le classique, on ne s’en lasse pas.",
-         "The classic, you never get tired of it.",
-         "Der Klassiker, man wird ihn nie leid.",
-         "经典做法，永远吃不腻。"
+         "Le meilleur ! Moi, je veux toujours le coin bien doré.",
+         "The best! I always want the nice golden corner.",
+         "Das beste! Ich will immer die knusprige Ecke.",
+         "最好吃的那种！我总想要烤得金黄的那个角。"
         ]
        ],
        "next": "s2"
@@ -111,10 +112,10 @@
        ],
        "react": [
         [
-         "Avec de bons légumes, c’est léger et plein de goût.",
-         "With good vegetables, it is light and tasty.",
-         "Mit gutem Gemüse ist er leicht und aromatisch.",
-         "用好蔬菜做，清爽又入味。"
+         "Oh, ça me plaît, et avec du fromage dessus, tout le monde en reprend.",
+         "Oh, I like that, and with cheese on top everybody has seconds.",
+         "Oh, das gefällt mir, und mit Käse drauf nehmen alle nach.",
+         "哦，我喜欢，上面撒点奶酪，大家都会再来一份。"
         ]
        ],
        "next": "s2"
@@ -131,10 +132,10 @@
        ],
        "react": [
         [
-         "Un gratin plus copieux, parfait pour l’hiver.",
-         "A heartier gratin, perfect for winter.",
-         "Ein deftigerer Gratin, ideal für den Winter.",
-         "更扎实的焗菜，冬天正合适。"
+         "Ah, là, personne ne sort de table avec la faim !",
+         "Ah, nobody leaves the table hungry with that!",
+         "Ah, da steht keiner hungrig vom Tisch auf!",
+         "啊，这个保证谁都吃得饱饱的！"
         ]
        ],
        "next": "s2"
@@ -149,10 +150,10 @@
        ],
        "react": [
         [
-         "Alors, on choisit en faisant les courses.",
-         "Then you choose while shopping.",
-         "Dann entscheidest du beim Einkaufen.",
-         "那就买菜时再决定。"
+         "Regarde dans le frigo, un gratin, ça accepte tout !",
+         "Look in the fridge, a gratin takes anything!",
+         "Schau in den Kühlschrank, in ein Gratin passt alles!",
+         "看看冰箱里有什么，焗菜什么都能放！"
         ]
        ],
        "next": "s2"
@@ -160,32 +161,52 @@
      ],
      "back": [
       [
-       "Moi, je fais un gratin dauphinois, comme à Lyon.",
-       "I make a gratin dauphinois, like in Lyon.",
-       "Ich mache einen Gratin dauphinois, wie in Lyon.",
-       "我做土豆焗菜，像里昂那样。"
+       "Moi, l’hiver, c’est pommes de terre et crème. Beaucoup de crème !",
+       "For me in winter it is potatoes and cream. Lots of cream!",
+       "Bei mir im Winter Kartoffeln und Sahne. Viel Sahne!",
+       "冬天我就放土豆和奶油，好多奶油！"
       ]
      ],
      "takes": [
       "thing"
+     ],
+     "taken": [
+      [
+       "Oh, je vais essayer comme ça, un de ces dimanches.",
+       "Oh, I will try it like that one of these Sundays.",
+       "Oh, so probiere ich das mal an einem Sonntag.",
+       "哦，哪个星期天我也这样试试。"
+      ],
+      [
+       "Avec un peu de fromage par-dessus, je dis oui à tout !",
+       "With a little cheese on top, I say yes to anything!",
+       "Mit ein bisschen Käse obendrauf sage ich zu allem Ja!",
+       "上面撒点奶酪，我什么都爱吃！"
+      ],
+      [
+       "Et l’odeur dans toute la maison, c’est presque le meilleur.",
+       "And the smell all over the house is almost the best part.",
+       "Und der Duft im ganzen Haus ist fast das Beste.",
+       "满屋子的香味，几乎是最棒的部分。"
+      ]
      ]
     },
     {
      "id": "s2",
      "say": [
       [
-       "Tu le manges avec qui ?",
-       "Who do you eat it with?",
-       "Mit wem isst du ihn?",
-       "你和谁一起吃？"
+       "Et tu le partages avec qui ?",
+       "And who do you share it with?",
+       "Und mit wem teilst du es?",
+       "你跟谁一起吃？"
       ]
      ],
      "again": [
       [
-       "Tu manges avec du monde ou seul ?",
-       "Do you eat with people or alone?",
-       "Isst du mit anderen oder allein?",
-       "你和别人吃还是一个人吃？"
+       "Il est pour toi, ou pour une grande table ?",
+       "Is it for you, or for a big table?",
+       "Ist es für dich oder für eine große Runde?",
+       "是你自己吃，还是一大桌人吃？"
       ]
      ],
      "expects": [
@@ -202,10 +223,10 @@
        ],
        "react": [
         [
-         "Un gratin, ça se partage, c’est fait pour ça.",
-         "A gratin is for sharing, that is what it is for.",
-         "Ein Gratin teilt man, dafür ist er da.",
-         "焗菜就该分着吃。"
+         "Ils ont de la chance, tes invités !",
+         "Your guests are lucky!",
+         "Deine Gäste haben Glück!",
+         "你的客人真有口福！"
         ]
        ],
        "next": "s3",
@@ -225,10 +246,10 @@
        ],
        "react": [
         [
-         "Et il en reste pour demain, c’est encore meilleur.",
-         "And there is some left for tomorrow, it is even better.",
-         "Und es bleibt etwas für morgen, dann ist er noch besser.",
-         "还会剩一些留到明天，那更好吃。"
+         "Et demain midi, il sera encore meilleur !",
+         "And tomorrow lunchtime it will be even better!",
+         "Und morgen Mittag schmeckt es noch besser!",
+         "明天中午吃，味道更好！"
         ]
        ],
        "next": "s3"
@@ -244,10 +265,10 @@
        ],
        "react": [
         [
-         "Une belle occasion, alors, il faut qu’il soit réussi.",
-         "A good occasion, then, it has to turn out well.",
-         "Ein schöner Anlass, da muss er gelingen.",
-         "那是个好场合，得做好才行。"
+         "Oh là là, alors, il ne faut pas le brûler !",
+         "Oh dear, then you must not burn it!",
+         "Oh je, dann darf es nicht anbrennen!",
+         "哎呀，那可千万别烤糊了！"
         ]
        ],
        "next": "s3"
@@ -259,10 +280,30 @@
      ],
      "back": [
       [
-       "Moi, je le mange en famille, tout le monde se sert.",
-       "I eat it with family, everyone helps themselves.",
-       "Ich esse es mit der Familie, jeder nimmt sich.",
-       "我和家人一起吃，大家自己取。"
+       "Chez mes parents, on est dix, et il n’en reste jamais une miette.",
+       "At my parents' there are ten of us, and there is never a crumb left.",
+       "Bei meinen Eltern sind wir zu zehnt, und es bleibt nie ein Krümel übrig.",
+       "在我爸妈家我们有十个人，从来一点都不剩。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je peux être chez toi dans une heure, avec ma fourchette.",
+       "I can be at your place in an hour, with my fork.",
+       "In einer Stunde bin ich bei dir, mit meiner Gabel.",
+       "我一小时后就能带着叉子到你家。"
+      ],
+      [
+       "Un grand plat au milieu de la table, j’adore ça.",
+       "A big dish in the middle of the table, I love that.",
+       "Eine große Form mitten auf dem Tisch, das liebe ich.",
+       "桌子中间摆上一大盘，我最喜欢了。"
+      ],
+      [
+       "J’espère que tu gardes la plus belle part pour toi !",
+       "I hope you keep the best piece for yourself!",
+       "Ich hoffe, du behältst das schönste Stück für dich!",
+       "希望你把最好的那块留给自己！"
       ]
      ]
     },
@@ -270,18 +311,18 @@
      "id": "s3",
      "say": [
       [
-       "Tu le sers avec une salade ?",
-       "Do you serve it with a salad?",
-       "Servierst du ihn mit einem Salat?",
-       "你会配沙拉吗？"
+       "Tu fais une salade avec ?",
+       "Do you make a salad to go with it?",
+       "Machst du einen Salat dazu?",
+       "你会配个沙拉吗？"
       ]
      ],
      "again": [
       [
-       "Avec une salade verte, peut-être ?",
-       "With a green salad, perhaps?",
-       "Vielleicht mit einem grünen Salat?",
-       "也许配一份青菜沙拉？"
+       "Il y a une salade verte à côté ?",
+       "Is there a green salad on the side?",
+       "Gibt es grünen Salat dazu?",
+       "旁边配绿叶沙拉吗？"
       ]
      ],
      "expects": [
@@ -298,10 +339,10 @@
        ],
        "react": [
         [
-         "C’est la bonne idée, la salade coupe le gras.",
-         "That is the right idea, the salad cuts the richness.",
-         "Das ist die richtige Idee, der Salat nimmt die Schwere.",
-         "这主意好，沙拉能解腻。"
+         "Comme ça, on peut reprendre du gratin sans remords !",
+         "That way you can have more gratin without guilt!",
+         "So kann man ohne schlechtes Gewissen nachnehmen!",
+         "这样就能心安理得地再来一份焗菜了！"
         ]
        ],
        "next": "@end"
@@ -319,25 +360,45 @@
        ],
        "react": [
         [
-         "Un bon gratin se suffit à lui-même, c’est vrai.",
-         "A good gratin is enough by itself, true.",
-         "Ein guter Gratin reicht allein, das stimmt.",
-         "好焗菜自己就够了，没错。"
+         "Tu as raison, ça laisse plus de place pour le gratin !",
+         "You are right, that leaves more room for the gratin!",
+         "Recht hast du, so bleibt mehr Platz fürs Gratin!",
+         "对，这样能多留点肚子吃焗菜！"
         ]
        ],
        "next": "@end"
       }
      ],
      "takes": [
-      "place",
-      "yesno"
+      "yesno",
+      "thing"
      ],
      "back": [
       [
-       "Moi, je mets toujours une salade verte à côté.",
-       "I always put a green salad next to it.",
-       "Ich stelle immer einen grünen Salat dazu.",
-       "我总是配一份绿色沙拉。"
+       "Oui, une salade verte, pour faire semblant de manger léger !",
+       "Yes, a green salad, to pretend it is a light meal!",
+       "Ja, grünen Salat, damit es wenigstens leicht aussieht!",
+       "配，来点绿叶沙拉，假装吃得清淡！"
+      ]
+     ],
+     "taken": [
+      [
+       "Et du bon pain pour finir le plat, bien sûr !",
+       "And good bread to wipe the dish clean, of course!",
+       "Und gutes Brot für den Rest in der Form, natürlich!",
+       "当然还要有好面包，把盘子蘸干净！"
+      ],
+      [
+       "Bon appétit, et pense à moi à la première bouchée !",
+       "Enjoy your meal, and think of me at the first bite!",
+       "Guten Appetit, und denk beim ersten Bissen an mich!",
+       "祝你好胃口，吃第一口时想想我！"
+      ],
+      [
+       "Je crois que je sais ce que je mange ce soir, maintenant.",
+       "I think I know what I am eating tonight now.",
+       "Jetzt weiß ich, glaube ich, was ich heute Abend esse.",
+       "我想我知道今晚吃什么了。"
       ]
      ]
     }
@@ -345,10 +406,10 @@
    "recall": [
     [
      "gratin-company",
-     "Au fait, il a plu à tes invités, ton gratin ?",
-     "By the way, did your guests like your gratin?",
-     "Übrigens, hat deinen Gästen dein Gratin geschmeckt?",
-     "对了，你的客人喜欢那道焗菜吗？"
+     "Au fait, tout le monde a aimé ton gratin ?",
+     "By the way, did everybody like your gratin?",
+     "Übrigens, hat dein Gratin allen geschmeckt?",
+     "对了，大家都喜欢你做的焗菜吗？"
     ]
    ]
   },
@@ -368,15 +429,18 @@
      "je suis allé dans un nouveau restaurant",
      "hier j’ai mangé dans une brasserie",
      "on est sortis dîner hier",
-     "hier midi j’ai mangé au restaurant avec mes amis",
-     "hier soir on a dîné au restaurant"
+     "hier soir on a dîné au restaurant",
+     "hier midi j’ai mangé au restaurant",
+     "hier je suis allé au restaurant",
+     "samedi dernier je suis allée au restaurant",
+     "hier soir on est allés au restaurant"
     ],
     "react": [
      [
-      "Sortir dîner, c’est toujours un bon plan.",
-      "Going out for dinner is always a good plan.",
-      "Essen zu gehen ist immer ein guter Plan.",
-      "出去吃饭总是个好主意。"
+      "Oh, ça fait du bien, de se faire servir !",
+      "Oh, it is so nice to be served!",
+      "Oh, sich bedienen zu lassen tut gut!",
+      "哦，有人伺候吃饭，真舒服！"
      ]
     ],
     "next": "s1",
@@ -417,18 +481,18 @@
      "id": "s1",
      "say": [
       [
-       "Qu’est-ce que tu as pris ?",
-       "What did you have?",
-       "Was hast du genommen?",
-       "你点了什么？"
+       "Et tu as mangé quoi de bon ?",
+       "And what nice things did you eat?",
+       "Und was hast du Gutes gegessen?",
+       "你吃了什么好吃的？"
       ]
      ],
      "again": [
       [
-       "Tu as mangé quoi, là-bas ?",
-       "What did you eat there?",
-       "Was hast du dort gegessen?",
-       "你在那里吃了什么？"
+       "Qu’est-ce qu’il y avait dans ton assiette ?",
+       "What was on your plate?",
+       "Was war auf deinem Teller?",
+       "你盘子里是什么？"
       ]
      ],
      "expects": [
@@ -440,14 +504,16 @@
         "du poulet",
         "un burger",
         "un magret",
-        "j’ai pris de la viande"
+        "j’ai pris de la viande",
+        "un steak avec des frites",
+        "du poulet avec du riz"
        ],
        "react": [
         [
-         "Une belle viande bien cuite, ça réconcilie avec tout.",
-         "A nice well-cooked piece of meat puts everything right.",
-         "Gutes, richtig gebratenes Fleisch macht alles gut.",
-         "一块做得好的肉，什么烦恼都没了。"
+         "Miam, avec une bonne petite sauce, je ne dis jamais non.",
+         "Yum, with a nice little sauce I never say no.",
+         "Mmh, mit einer guten Soße sage ich nie Nein.",
+         "真香，配上好酱汁，我从来不拒绝。"
         ]
        ],
        "next": "s2"
@@ -460,14 +526,16 @@
         "des crevettes",
         "des moules",
         "un poisson grillé",
-        "j’ai pris du poisson"
+        "j’ai pris du poisson",
+        "du poisson avec du riz",
+        "du saumon avec des légumes"
        ],
        "react": [
         [
-         "Dans un bon endroit, on sent tout de suite la fraîcheur du poisson.",
-         "In a good place, you notice the fish’s freshness right away.",
-         "An einem guten Ort merkt man die Frische des Fisches sofort.",
-         "在好店里，鱼的新鲜一尝就知道。"
+         "Ah, j’en prends souvent dehors, chez moi, l’odeur reste trois jours !",
+         "Ah, I often have that out, at home the smell stays for three days!",
+         "Ah, das esse ich auch lieber auswärts, zu Hause riecht es drei Tage!",
+         "啊，我也常在外面吃这个，在家做味道三天都散不掉！"
         ]
        ],
        "next": "s2"
@@ -484,10 +552,10 @@
        ],
        "react": [
         [
-         "Un plat simple et bien fait, bon choix.",
-         "A simple dish, well made, a good choice.",
-         "Ein einfaches, gut gemachtes Gericht, eine gute Wahl.",
-         "简单又做得好，不错的选择。"
+         "Simple et bon, c’est ce que je préfère.",
+         "Simple and good, that is what I like best.",
+         "Einfach und gut, so mag ich es am liebsten.",
+         "简单又好吃，我最喜欢这样。"
         ]
        ],
        "next": "s2"
@@ -495,32 +563,52 @@
      ],
      "back": [
       [
-       "Moi, je prends souvent le plat du jour.",
-       "I often take the dish of the day.",
-       "Ich nehme oft das Tagesgericht.",
-       "我常点今日特餐。"
+       "Moi, je prends le plat du jour, sinon je lis la carte pendant une heure.",
+       "I take the dish of the day, otherwise I read the menu for an hour.",
+       "Ich nehme das Tagesgericht, sonst lese ich eine Stunde lang die Karte.",
+       "我就点当日特餐，不然菜单能看一个小时。"
       ]
      ],
      "takes": [
       "thing"
+     ],
+     "taken": [
+      [
+       "Tu me donnes faim, et il n’y a rien dans mon frigo !",
+       "You are making me hungry, and there is nothing in my fridge!",
+       "Du machst mir Hunger, und mein Kühlschrank ist leer!",
+       "你说得我都饿了，可我冰箱里什么都没有！"
+      ],
+      [
+       "Et moi, j’ai mangé une soupe, hier, je suis jalouse.",
+       "And I had soup yesterday, I am jealous.",
+       "Und ich hatte gestern nur Suppe, ich bin neidisch.",
+       "我昨天只喝了汤，好羡慕。"
+      ],
+      [
+       "Oh, je n’en mange pas souvent, tiens.",
+       "Oh, I do not eat that often, actually.",
+       "Oh, das esse ich eigentlich nicht oft.",
+       "哦，这个我倒不常吃。"
+      ]
      ]
     },
     {
      "id": "s2",
      "say": [
       [
-       "C’était bon ?",
-       "Was it good?",
-       "War es gut?",
+       "Et c’était bon ?",
+       "And was it good?",
+       "Und war es gut?",
        "好吃吗？"
       ]
      ],
      "again": [
       [
-       "Tu as aimé ?",
-       "Did you like it?",
-       "Hat es dir geschmeckt?",
-       "你喜欢吗？"
+       "Le repas t’a plu ?",
+       "Did you enjoy the meal?",
+       "Hat dir das Essen geschmeckt?",
+       "这顿饭你满意吗？"
       ]
      ],
      "expects": [
@@ -537,10 +625,10 @@
        ],
        "react": [
         [
-         "Alors tu sais où retourner.",
-         "Then you know where to go back to.",
-         "Dann weißt du ja, wohin du zurückgehst.",
-         "那你就知道该回哪儿了。"
+         "Oh, tu m’as mis l’eau à la bouche !",
+         "Oh, you have made my mouth water!",
+         "Oh, da läuft mir das Wasser im Mund zusammen!",
+         "哦，你说得我都流口水了！"
         ]
        ],
        "next": "s3"
@@ -558,10 +646,10 @@
        ],
        "react": [
         [
-         "Dommage, ça arrive à tout le monde.",
-         "A pity, it happens to everyone.",
-         "Schade, das passiert jedem mal.",
-         "可惜，谁都会遇到。"
+         "Oh non, et en plus, il faut payer !",
+         "Oh no, and you have to pay on top of it!",
+         "Oh nein, und bezahlen muss man auch noch!",
+         "哎呀，还得付钱呢！"
         ]
        ],
        "next": "@end"
@@ -573,10 +661,30 @@
      ],
      "back": [
       [
-       "Moi, je sors presque toujours content du resto.",
-       "I nearly always leave the restaurant happy.",
-       "Ich gehe fast immer zufrieden aus dem Restaurant.",
-       "我几乎总是高兴地离开餐厅。"
+       "Moi, si le pain est bon, je suis déjà contente.",
+       "If the bread is good, I am already happy.",
+       "Wenn das Brot gut ist, bin ich schon zufrieden.",
+       "只要面包好吃，我就满意了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ça dépend aussi de la compagnie, je trouve.",
+       "It also depends on the company, I think.",
+       "Das hängt auch von der Gesellschaft ab, finde ich.",
+       "我觉得也要看跟谁一起吃。"
+      ],
+      [
+       "L’essentiel, c’est de passer un bon moment.",
+       "The main thing is to have a nice time.",
+       "Hauptsache, man hat eine schöne Zeit.",
+       "最重要的是过得开心。"
+      ],
+      [
+       "Un bon dessert, et moi, j’oublie tout le reste !",
+       "A good dessert, and I forget everything else!",
+       "Ein guter Nachtisch, und ich vergesse alles andere!",
+       "有好吃的甜点，别的我全忘了！"
       ]
      ]
     },
@@ -592,10 +700,10 @@
      ],
      "again": [
       [
-       "Tu y retournerais ?",
-       "Would you go back?",
-       "Würdest du wieder hingehen?",
-       "你会再去吗？"
+       "C’est une adresse à garder, tu crois ?",
+       "Is it a place to remember, do you think?",
+       "Ist das eine Adresse zum Merken, meinst du?",
+       "你觉得这家店值得记下来吗？"
       ]
      ],
      "expects": [
@@ -606,14 +714,15 @@
         "oui, sûrement",
         "bien sûr",
         "certainement",
-        "oui, avec ma famille"
+        "oui, avec ma famille",
+        "oui, avec ma copine"
        ],
        "react": [
         [
-         "Note le nom, au cas où.",
-         "Write down the name, just in case.",
-         "Schreib dir den Namen auf, für alle Fälle.",
-         "记下名字，以防万一。"
+         "Tu me donneras l’adresse, on ne sait jamais !",
+         "You will have to give me the address, you never know!",
+         "Gib mir die Adresse, man weiß ja nie!",
+         "把地址给我，说不定用得上！"
         ]
        ],
        "next": "@end"
@@ -627,14 +736,16 @@
         "pas sûr",
         "je ne pense pas",
         "à voir",
-        "non"
+        "non",
+        "non, c'est trop loin",
+        "non, c'était mauvais"
        ],
        "react": [
         [
-         "On verra, il y a tant d’adresses à essayer.",
-         "We will see, there are so many places to try.",
-         "Mal sehen, es gibt so viele Adressen zum Ausprobieren.",
-         "走着瞧，还有那么多地方可以试。"
+         "Oui, il y a tellement d’autres restaurants à essayer.",
+         "Yes, there are so many other restaurants to try.",
+         "Ja, es gibt so viele andere Restaurants zum Ausprobieren.",
+         "是啊，还有那么多别的餐馆可以试。"
         ]
        ],
        "next": "@end"
@@ -646,10 +757,30 @@
      ],
      "back": [
       [
-       "Moi, j’y retourne si le dessert est bon.",
-       "I go back if the dessert is good.",
-       "Ich gehe wieder hin, wenn der Nachtisch gut ist.",
-       "如果甜点好吃，我就会再去。"
+       "Moi, quand j’aime un endroit, le serveur finit par connaître mon nom !",
+       "When I like a place, the waiter ends up knowing my name!",
+       "Wenn mir ein Lokal gefällt, kennt der Kellner irgendwann meinen Namen!",
+       "我要是喜欢一家店，服务员最后都会记住我的名字！"
+      ]
+     ],
+     "taken": [
+      [
+       "La prochaine fois, prends aussi un dessert pour moi.",
+       "Next time have a dessert for me too.",
+       "Nimm nächstes Mal auch einen Nachtisch für mich.",
+       "下次也替我点个甜品。"
+      ],
+      [
+       "Bon, il faut que je réserve quelque chose, moi aussi.",
+       "Right, I need to book something too.",
+       "Gut, ich muss auch mal wieder etwas reservieren.",
+       "好吧，我也该订个位子了。"
+      ],
+      [
+       "En tout cas, tu n’as pas fait la vaisselle, c’est déjà ça !",
+       "Anyway, you did not do the washing-up, that is something!",
+       "Immerhin musstest du nicht abwaschen, das ist doch was!",
+       "反正你不用洗碗，这就很不错了！"
       ]
      ]
     }
@@ -675,16 +806,16 @@
      "je mange très peu le matin",
      "je bois un café le matin",
      "le matin je prends juste un café",
-     "le matin je ne mange rien",
      "je prends juste un jus d’orange le matin",
-     "au petit déjeuner, un café"
+     "au petit déjeuner, un café",
+     "le matin je bois un café"
     ],
     "react": [
      [
-      "Un bon petit-déjeuner aide à bien commencer la journée.",
-      "A good breakfast helps start the day well.",
-      "Ein gutes Frühstück hilft beim Start in den Tag.",
-      "一顿好早餐有助于开启新的一天。"
+      "Ah, c’est mon repas préféré !",
+      "Ah, that is my favourite meal!",
+      "Ah, das ist meine Lieblingsmahlzeit!",
+      "啊，这是我最喜欢的一餐！"
      ]
     ],
     "next": "s1",
@@ -702,10 +833,10 @@
     ],
     "reactNeg": [
      [
-      "D’accord, certains sautent le petit-déjeuner.",
-      "Okay, some people skip breakfast.",
-      "Okay, manche frühstücken nicht.",
-      "好的，有些人不吃早饭。"
+      "Alors, tu dois avoir faim à midi !",
+      "Then you must be hungry at noon!",
+      "Dann hast du mittags bestimmt Hunger!",
+      "那中午你一定很饿！"
      ]
     ]
    },
@@ -735,18 +866,18 @@
      "id": "s1",
      "say": [
       [
-       "Tu le prends à la maison ?",
-       "Do you have it at home?",
-       "Frühstückst du zu Hause?",
-       "你在家吃吗？"
+       "Et tu le prends chez toi, ton petit-déjeuner ?",
+       "And do you have your breakfast at home?",
+       "Und frühstückst du zu Hause?",
+       "你在家吃早餐吗？"
       ]
      ],
      "again": [
       [
-       "Chez toi ou au café ?",
-       "At home or in a café?",
-       "Zu Hause oder im Café?",
-       "在家还是在咖啡馆？"
+       "C’est à la maison, ou au café ?",
+       "Is it at home or at the café?",
+       "Ist das zu Hause oder im Café?",
+       "在家吃，还是在咖啡馆？"
       ]
      ],
      "expects": [
@@ -757,14 +888,15 @@
         "chez moi",
         "dans la cuisine",
         "toujours chez moi",
-        "à la maison avec ma famille"
+        "à la maison avec ma famille",
+        "oui, à la maison"
        ],
        "react": [
         [
-         "À la maison, on prend son temps, quel luxe.",
-         "At home you take your time, what luxury.",
-         "Zu Hause nimmt man sich Zeit, ein Luxus.",
-         "在家慢慢吃，真奢侈。"
+         "C’est là qu’on est le mieux, en pyjama !",
+         "That is the best place, in pyjamas!",
+         "Da ist es am schönsten, im Schlafanzug!",
+         "还是在家好，穿着睡衣！"
         ]
        ],
        "next": "s2"
@@ -778,14 +910,15 @@
         "au travail",
         "au bureau",
         "dans le train",
-        "en route"
+        "en route",
+        "non, au travail"
        ],
        "react": [
         [
-         "Un café au comptoir, ça a son charme.",
-         "A coffee at the counter has its charm.",
-         "Ein Kaffee an der Theke hat seinen Charme.",
-         "在吧台喝杯咖啡也别有风味。"
+         "Ah, il faut manger vite, alors !",
+         "Ah, then you have to eat fast!",
+         "Ah, da muss man schnell essen!",
+         "啊，那得吃快点了！"
         ]
        ],
        "next": "s2"
@@ -800,10 +933,10 @@
        ],
        "react": [
         [
-         "Il y a des matins pressés, je comprends.",
-         "There are rushed mornings, I understand.",
-         "Es gibt eilige Morgen, das kenne ich.",
-         "有些早晨很赶，我明白。"
+         "Prends au moins une pomme dans ton sac !",
+         "At least put an apple in your bag!",
+         "Pack wenigstens einen Apfel ein!",
+         "至少在包里放个苹果吧！"
         ]
        ],
        "next": "s2"
@@ -811,33 +944,53 @@
      ],
      "back": [
       [
-       "Moi, je prends le mien debout au marché.",
-       "I have mine standing at the market.",
-       "Ich frühstücke im Stehen auf dem Markt.",
-       "我在市场上站着吃。"
+       "Chez moi, à la fenêtre. Je regarde les toits.",
+       "At home, by the window. I look at the roofs.",
+       "Zu Hause, am Fenster. Ich schaue auf die Dächer.",
+       "在家，坐在窗边，看着屋顶。"
       ]
      ],
      "takes": [
       "place",
       "yesno"
+     ],
+     "taken": [
+      [
+       "Et le café sent si bon le matin !",
+       "And coffee smells so good in the morning!",
+       "Und Kaffee duftet morgens so gut!",
+       "早上的咖啡真香！"
+      ],
+      [
+       "Oui, ça change un peu le matin.",
+       "Yes, that makes the morning a bit different.",
+       "Ja, das macht den Morgen etwas anders.",
+       "是啊，早上也有点变化。"
+      ],
+      [
+       "Miam, j’arrive avec des croissants !",
+       "Yum, I am coming with croissants!",
+       "Mmh, ich komme mit Croissants!",
+       "真香，我带着可颂来啦！"
+      ]
      ]
     },
     {
      "id": "s2",
      "say": [
       [
-       "C’est toujours pareil ?",
-       "Is it always the same?",
-       "Ist es immer dasselbe?",
-       "总是一样吗？"
+       "Et tu manges la même chose tous les jours ?",
+       "And do you eat the same thing every day?",
+       "Und isst du jeden Tag das Gleiche?",
+       "你每天都吃一样的吗？"
       ]
      ],
      "again": [
       [
-       "Tu manges toujours la même chose ?",
-       "Do you always eat the same thing?",
-       "Isst du immer dasselbe?",
-       "你总吃一样的东西吗？"
+       "C’est toujours pareil, ton petit-déjeuner ?",
+       "Is your breakfast always the same?",
+       "Ist dein Frühstück immer gleich?",
+       "你的早餐总是一样的吗？"
       ]
      ],
      "expects": [
@@ -848,14 +1001,15 @@
         "oui, toujours",
         "presque toujours",
         "tous les jours pareil",
-        "toujours la même chose"
+        "toujours la même chose",
+        "oui"
        ],
        "react": [
         [
-         "Moi aussi j’aime la routine du matin.",
-         "I like the morning routine too.",
-         "Ich mag die Morgenroutine auch.",
-         "我也喜欢早晨的惯例。"
+         "Pareil pour moi, le matin, je ne réfléchis pas !",
+         "Same for me, I do not think in the morning!",
+         "Bei mir auch, morgens denke ich nicht nach!",
+         "我也是，早上我不动脑子！"
         ]
        ],
        "next": "@end"
@@ -868,14 +1022,15 @@
         "ça dépend",
         "parfois autre chose",
         "tous les jours différent",
-        "le week-end c’est mieux"
+        "le week-end c’est mieux",
+        "non"
        ],
        "react": [
         [
-         "Changer, ça donne du piquant au matin.",
-         "Changing gives the morning some spice.",
-         "Abwechslung macht den Morgen interessant.",
-         "换换花样让早晨更有趣。"
+         "C’est plus drôle comme ça !",
+         "It is more fun that way!",
+         "So macht es mehr Spaß!",
+         "这样更有意思！"
         ]
        ],
        "next": "@end"
@@ -887,20 +1042,40 @@
      ],
      "back": [
       [
-       "Moi, je change le week-end : des croissants.",
-       "I change at the weekend: croissants.",
-       "Am Wochenende wechsle ich: Croissants.",
-       "周末我会换：吃羊角面包。"
+       "Oui, sauf le dimanche : je veux un croissant !",
+       "Yes, except on Sundays: I want a croissant!",
+       "Ja, außer sonntags: Da will ich ein Croissant!",
+       "对，除了星期天：我要吃可颂！"
+      ]
+     ],
+     "taken": [
+      [
+       "Le week-end, on a plus de temps pour ça.",
+       "At the weekend you have more time for that.",
+       "Am Wochenende hat man mehr Zeit dafür.",
+       "周末时间更充裕。"
+      ],
+      [
+       "Un jour, je te prépare un petit-déjeuner lyonnais !",
+       "One day I will make you a Lyon breakfast!",
+       "Eines Tages mache ich dir ein Lyoner Frühstück!",
+       "哪天我给你做一顿里昂早餐！"
+      ],
+      [
+       "Avec de la confiture maison, tout est bon !",
+       "With home-made jam everything is good!",
+       "Mit selbst gemachter Marmelade schmeckt alles!",
+       "配上自制果酱，什么都好吃！"
       ]
      ]
     }
    ],
    "start": [
     [
-     "Moi, j’aime prendre mon temps le matin.",
-     "I like to take my time in the morning.",
-     "Ich nehme mir morgens gern Zeit.",
-     "我喜欢早晨慢慢来。"
+     "Moi, le matin, c’est tartine et café au lait.",
+     "In the morning I have bread and butter and a milky coffee.",
+     "Morgens gibt es bei mir ein Butterbrot und Milchkaffee.",
+     "早上我吃黄油面包，喝牛奶咖啡。"
     ]
    ]
   },
@@ -920,15 +1095,15 @@
      "aujourd’hui j’ai cuisiné",
      "je prépare le dîner",
      "je cuisine pour ma famille",
-     "je ne sais pas cuisiner",
-     "je cuisine peu"
+     "je cuisine peu",
+     "je cuisine tous les soirs"
     ],
     "react": [
      [
-      "Cuisiner, c’est un peu de science et beaucoup de pratique.",
-      "Cooking is a bit of science and a lot of practice.",
-      "Kochen ist ein wenig Wissenschaft und viel Übung.",
-      "做饭有一点学问，更多靠练习。"
+      "Oh, j’aime déjà ta cuisine !",
+      "Oh, I already like your cooking!",
+      "Oh, ich mag deine Küche jetzt schon!",
+      "哦，我已经喜欢上你做的菜了！"
      ]
     ],
     "next": "s1",
@@ -945,10 +1120,10 @@
     ],
     "reactNeg": [
      [
-      "D’accord, pas besoin de beaucoup cuisiner pour bien manger.",
-      "Okay, you do not need to cook much to eat well.",
-      "Gut, man muss nicht viel kochen, um gut zu essen.",
-      "好的，不用常做饭也能吃好。"
+      "Haha, alors, je t’invite !",
+      "Haha, then I will invite you!",
+      "Haha, dann lade ich dich ein!",
+      "哈哈，那我请你吃饭！"
      ]
     ]
    },
@@ -978,18 +1153,18 @@
      "id": "s1",
      "say": [
       [
-       "Quel plat te réussit le mieux ?",
-       "Which dish turns out best for you?",
-       "Welches Gericht gelingt dir am besten?",
-       "你哪道菜做得最好？"
+       "Et c’est quoi, ton meilleur plat ?",
+       "And what is your best dish?",
+       "Und was ist dein bestes Gericht?",
+       "你最拿手的菜是什么？"
       ]
      ],
      "again": [
       [
-       "Qu’est-ce que tu fais le mieux ?",
-       "What do you do best?",
-       "Was machst du am besten?",
-       "你最拿手做什么？"
+       "Qu’est-ce que tu fais de meilleur ?",
+       "What do you make best?",
+       "Was kannst du am besten kochen?",
+       "你做什么最好吃？"
       ]
      ],
      "expects": [
@@ -1007,10 +1182,10 @@
        ],
        "react": [
         [
-         "Ça a l’air bon, tu dois l’avoir refait souvent.",
-         "That sounds good, you must have made it often.",
-         "Das klingt gut, das hast du sicher oft gemacht.",
-         "听起来不错，你肯定做过很多次。"
+         "Miam ! J’arrive avec du pain.",
+         "Yum! I am coming with bread.",
+         "Mmh! Ich komme mit Brot.",
+         "真香！我带着面包就来。"
         ]
        ],
        "next": "s2"
@@ -1026,10 +1201,10 @@
        ],
        "react": [
         [
-         "Avec de la pratique, tout s’améliore, ne t’inquiète pas.",
-         "With practice everything improves, do not worry.",
-         "Mit Übung wird alles besser, keine Sorge.",
-         "多练习就会进步，别担心。"
+         "Haha, on commence avec des œufs, c’est facile !",
+         "Haha, we will start with eggs, that is easy!",
+         "Haha, wir fangen mit Eiern an, das ist leicht!",
+         "哈哈，我们从鸡蛋开始，很简单！"
         ]
        ],
        "next": "s2"
@@ -1044,10 +1219,10 @@
        ],
        "react": [
         [
-         "Quelle chance, savoir tout faire !",
-         "What luck, knowing how to make everything!",
-         "Was für ein Glück, alles zubereiten zu können!",
-         "什么都会做，真幸运！"
+         "Waouh, je viens habiter chez toi !",
+         "Wow, I am moving in with you!",
+         "Wow, ich ziehe bei dir ein!",
+         "哇，我要搬到你家住！"
         ]
        ],
        "next": "s2"
@@ -1055,33 +1230,53 @@
      ],
      "back": [
       [
-       "Moi, je fais une bonne omelette.",
-       "I make a good omelette.",
-       "Ich mache ein gutes Omelett.",
-       "我的煎蛋卷不错。"
+       "Moi, c’est l’omelette. Et ma sœur Léa en demande encore !",
+       "For me it is omelette. And my sister Léa asks for more!",
+       "Bei mir das Omelett. Und meine Schwester Léa will immer mehr!",
+       "我的是煎蛋卷，妹妹蕾雅总要再来一份！"
       ]
      ],
      "takes": [
       "thing",
       "yesno"
+     ],
+     "taken": [
+      [
+       "Oh, je ne sais pas faire ça, moi !",
+       "Oh, I cannot make that!",
+       "Oh, das kann ich nicht!",
+       "哦，这个我可不会做！"
+      ],
+      [
+       "Je veux bien goûter !",
+       "I would love to try it!",
+       "Das würde ich gern probieren!",
+       "我很想尝尝！"
+      ],
+      [
+       "Tu peux ouvrir un petit restaurant !",
+       "You can open a little restaurant!",
+       "Du kannst ein kleines Restaurant aufmachen!",
+       "你可以开个小餐馆了！"
+      ]
      ]
     },
     {
      "id": "s2",
      "say": [
       [
-       "Qui t’a appris à cuisiner ?",
-       "Who taught you to cook?",
-       "Wer hat dir das Kochen beigebracht?",
-       "谁教你做饭的？"
+       "Et tu as appris avec qui ?",
+       "And who did you learn from?",
+       "Und bei wem hast du das gelernt?",
+       "你是跟谁学的？"
       ]
      ],
      "again": [
       [
-       "Tu as appris avec quelqu’un ?",
-       "Did you learn with someone?",
-       "Hast du es mit jemandem gelernt?",
-       "你是跟谁学的？"
+       "Quelqu’un t’a montré comment faire ?",
+       "Did somebody show you how?",
+       "Hat dir jemand gezeigt, wie es geht?",
+       "有人教过你怎么做吗？"
       ]
      ],
      "expects": [
@@ -1097,10 +1292,10 @@
        ],
        "react": [
         [
-         "Les recettes de famille sont les meilleures.",
-         "Family recipes are the best.",
-         "Familienrezepte sind die besten.",
-         "家传的食谱最好。"
+         "Oh, c’est comme chez moi !",
+         "Oh, just like in my family!",
+         "Oh, genau wie bei mir!",
+         "哦，跟我家一样！"
         ]
        ],
        "next": "@end"
@@ -1117,10 +1312,10 @@
        ],
        "react": [
         [
-         "Apprendre seul, ça a beaucoup de mérite.",
-         "Learning alone takes real effort.",
-         "Allein zu lernen verdient Anerkennung.",
-         "自学很不容易。"
+         "Bravo ! Et on rate un peu, au début.",
+         "Well done! And you get it wrong a bit at first.",
+         "Bravo! Und am Anfang geht einiges schief.",
+         "真棒！刚开始总会失败几次。"
         ]
        ],
        "next": "@end"
@@ -1135,10 +1330,10 @@
        ],
        "react": [
         [
-         "On est tous là pour ça, apprendre petit à petit.",
-         "That is what we are all here for, to learn bit by bit.",
-         "Dafür sind wir alle da, nach und nach zu lernen.",
-         "我们都是一点一点学的。"
+         "Alors, viens, je te montre !",
+         "Then come over, I will show you!",
+         "Dann komm, ich zeige es dir!",
+         "那来吧，我教你！"
         ]
        ],
        "next": "@end"
@@ -1150,20 +1345,40 @@
      ],
      "back": [
       [
-       "Moi, c’est ma grand-mère qui m’a appris.",
-       "As for me, my grandmother taught me.",
-       "Mir hat es meine Großmutter beigebracht.",
-       "我是奶奶教我的。"
+       "Moi, avec ma grand-mère Jeanne. J’ai encore son carnet !",
+       "With my grandmother Jeanne. I still have her notebook!",
+       "Bei meiner Oma Jeanne. Ich habe noch ihr Heft!",
+       "跟奶奶珍妮学的，她的本子我还留着！"
+      ]
+     ],
+     "taken": [
+      [
+       "La cuisine, on apprend toute la vie !",
+       "You learn cooking all your life!",
+       "Kochen lernt man ein Leben lang!",
+       "做饭可是要学一辈子的！"
+      ],
+      [
+       "Le plus dur, c’est de tout faire en même temps.",
+       "The hardest part is doing everything at the same time.",
+       "Am schwersten ist es, alles gleichzeitig zu machen.",
+       "最难的是同时做好几件事。"
+      ],
+      [
+       "Et après, il y a la vaisselle !",
+       "And then there is the washing-up!",
+       "Und danach kommt der Abwasch!",
+       "做完了还得洗碗！"
       ]
      ]
     }
    ],
    "start": [
     [
-     "Moi, je cuisine presque tous les soirs.",
-     "I cook almost every evening.",
-     "Ich koche fast jeden Abend.",
-     "我几乎每天晚上都做饭。"
+     "Moi, je cuisine presque tous les soirs, avec la radio.",
+     "I cook almost every evening, with the radio on.",
+     "Ich koche fast jeden Abend, mit Radio.",
+     "我几乎每晚都做饭，听着收音机。"
     ]
    ],
    "when": "habit"
