@@ -1,0 +1,1266 @@
+{
+ "version": 1,
+ "topic": "work",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "reuniones",
+   "level": "A2",
+   "title": [
+    "Las reuniones",
+    "Meetings",
+    "Die Besprechungen",
+    "会议"
+   ],
+   "opener": {
+    "examples": [
+     "tengo una reunión",
+     "hoy tuve una reunión muy larga",
+     "en mi trabajo hay muchas reuniones",
+     "odio las reuniones",
+     "mañana tengo una reunión importante",
+     "tenemos reunión cada semana",
+     "estoy en una reunión",
+     "las reuniones me aburren",
+     "salgo de una reunión",
+     "hoy hay reunión de equipo"
+    ],
+    "react": [
+     [
+      "¡Uf, las reuniones! En mi tienda somos tres y ya es un lío.",
+      "Ugh, meetings! There are three of us in my shop and it is already chaos.",
+      "Uff, Besprechungen! Wir sind im Laden zu dritt, und schon das ist ein Chaos.",
+      "哎，开会！我们店才三个人，就已经够乱了。"
+     ],
+     [
+      "En la librería la reunión es un café y mi jefe hablando de libros.",
+      "At the bookshop a meeting is a coffee and my boss talking about books.",
+      "In der Buchhandlung ist eine Besprechung ein Kaffee und mein Chef, der über Bücher redet.",
+      "在我们书店，开会就是喝杯咖啡，听老板聊书。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "reunion",
+      "reuniones",
+      "reunirnos"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Qué envidia me das! Disfrútalo mientras dure.",
+      "I envy you! Enjoy it while it lasts.",
+      "Da beneide ich dich! Genieß es, solange es dauert.",
+      "真羡慕你！趁现在好好享受吧。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Quién habla más en las reuniones?",
+       "Who talks most in meetings?",
+       "Wer redet in den Besprechungen am meisten?",
+       "开会时谁说得最多？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Quién lleva siempre la palabra?",
+       "Who always has the floor?",
+       "Wer führt immer das Wort?",
+       "谁总是主导发言？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "boss",
+       "examples": [
+        "el jefe",
+        "mi jefe",
+        "la jefa",
+        "los jefes",
+        "los directores",
+        "mi jefa",
+        "el director",
+        "la directora"
+       ],
+       "react": [
+        [
+         "¡Claro! Y el mío, además, cuenta cada historia dos veces.",
+         "Of course! And mine tells every story twice.",
+         "Klar! Und meiner erzählt jede Geschichte auch noch zweimal.",
+         "当然！我老板还每个故事都讲两遍。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "me",
+       "examples": [
+        "yo",
+        "yo hablo más",
+        "yo, claro",
+        "soy yo",
+        "yo hablo mucho",
+        "hablo yo",
+        "yo mismo"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Bueno, alguien tiene que hacerlo.",
+         "Ha ha! Well, someone has to do it.",
+         "Haha! Na ja, einer muss es ja machen.",
+         "哈哈！总得有人说嘛。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "same",
+       "examples": [
+        "todos",
+        "todos igual",
+        "unos y otros",
+        "todos hablamos",
+        "todos a la vez",
+        "hablamos todos"
+       ],
+       "react": [
+        [
+         "¡Madre mía, qué jaleo! Eso parece la mesa de mi familia.",
+         "Goodness, what a racket! That sounds like my family's table.",
+         "Meine Güte, was für ein Durcheinander! Wie bei meiner Familie am Tisch.",
+         "我的天，真热闹！跟我们家饭桌一样。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "En las nuestras, mi jefe. Empieza con las cuentas y acaba con una novela.",
+       "In ours, my boss. He starts with the accounts and ends with a novel.",
+       "Bei uns mein Chef. Er fängt mit der Abrechnung an und hört mit einem Roman auf.",
+       "我们那儿是老板。从账目讲起，最后讲到小说。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo soy de las que miran el reloj.",
+       "I am one of those who watch the clock.",
+       "Ich gehöre zu denen, die auf die Uhr schauen.",
+       "我是那种一直看表的。"
+      ],
+      [
+       "Y luego alguien pregunta algo al final y son diez minutos más.",
+       "And then someone asks something at the end and it is ten more minutes.",
+       "Und dann fragt jemand am Ende noch was, und es dauert zehn Minuten länger.",
+       "最后再有人提个问题，又多十分钟。"
+      ],
+      [
+       "Me lo puedo imaginar.",
+       "I can imagine.",
+       "Das kann ich mir vorstellen.",
+       "我能想象。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y sirven para algo?",
+       "And are they any use?",
+       "Und bringen sie was?",
+       "那开会有用吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Las reuniones ayudan de verdad?",
+       "Do meetings really help?",
+       "Helfen Besprechungen wirklich?",
+       "开会真的有帮助吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "useful",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "claro",
+        "sí, a veces",
+        "algunas sí",
+        "sí, para organizarnos",
+        "sí, para decidir",
+        "sí, ayudan"
+       ],
+       "react": [
+        [
+         "¡Anda, menos mal! No todo el mundo puede decirlo.",
+         "Well, thank goodness! Not everyone can say that.",
+         "Na, zum Glück! Das kann nicht jeder sagen.",
+         "哎，那就好！不是谁都能这么说的。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "useless",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no sirven",
+        "casi nunca",
+        "no, para nada",
+        "la mayoría no",
+        "son una pérdida de tiempo",
+        "no, no mucho",
+        "no, es mejor un correo"
+       ],
+       "react": [
+        [
+         "Eso era un mensaje de dos líneas.",
+         "That could have been a two-line message.",
+         "Das hätte eine Nachricht mit zwei Zeilen sein können.",
+         "两行字的消息就能解决的事。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Las nuestras sí, pero solo los primeros cinco minutos.",
+       "Ours are, but only for the first five minutes.",
+       "Unsere schon, aber nur die ersten fünf Minuten.",
+       "我们的有用，不过只有前五分钟。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Bueno, si hay galletas, yo voy a cualquiera.",
+       "Well, if there are biscuits, I will go to any of them.",
+       "Na ja, wenn es Kekse gibt, gehe ich in jede.",
+       "反正有饼干的话，什么会我都去。"
+      ],
+      [
+       "Las mejores son las que acaban antes de tiempo.",
+       "The best ones are those that finish early.",
+       "Die besten sind die, die früher aufhören.",
+       "提前结束的会才是最好的会。"
+      ],
+      [
+       "Julia dice que solo sirven para tomar café.",
+       "Julia says they are only good for drinking coffee.",
+       "Julia sagt, sie sind nur zum Kaffeetrinken gut.",
+       "胡莉娅说开会只是为了喝咖啡。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Qué haces cuando la reunión es muy larga?",
+       "What do you do when the meeting is very long?",
+       "Was machst du, wenn die Besprechung sehr lang ist?",
+       "会开得很长时你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué haces mientras escuchas?",
+       "What do you do while you listen?",
+       "Was machst du, während du zuhörst?",
+       "听的时候你做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "notes",
+       "examples": [
+        "tomo notas",
+        "escribo",
+        "apunto cosas",
+        "escribo todo",
+        "hago apuntes",
+        "tomo apuntes",
+        "escribo notas",
+        "apunto lo importante"
+       ],
+       "react": [
+        [
+         "¡Qué profesional! A mí las notas me salen con flores.",
+         "How professional! My notes turn into flowers.",
+         "Wie professionell! Meine Notizen werden zu Blumen.",
+         "真专业！我的笔记写着写着就变成花了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "doodle",
+       "examples": [
+        "dibujo",
+        "hago garabatos",
+        "dibujo cosas",
+        "garabateo",
+        "hago dibujos",
+        "dibujo en el cuaderno",
+        "pinto",
+        "dibujo monigotes"
+       ],
+       "react": [
+        [
+         "¡Como yo! Tengo un cuaderno entero de margaritas.",
+         "Like me! I have a whole notebook of daisies.",
+         "Wie ich! Ich habe ein ganzes Heft voller Gänseblümchen.",
+         "跟我一样！我有整整一本雏菊。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "miro el móvil",
+        "el móvil",
+        "miro mensajes",
+        "miro el ordenador",
+        "leo correos",
+        "leo el móvil"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Debajo de la mesa, supongo.",
+         "Ha ha! Under the table, I suppose.",
+         "Haha! Unter dem Tisch, nehme ich an.",
+         "哈哈！在桌子底下看吧，我猜。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dream",
+       "examples": [
+        "pienso en otras cosas",
+        "sueño despierto",
+        "pienso en la comida",
+        "miro por la ventana",
+        "nada",
+        "me duermo",
+        "escucho"
+       ],
+       "react": [
+        [
+         "Te entiendo. Yo a los veinte minutos ya estoy en la playa.",
+         "I know what you mean. After twenty minutes I am already at the beach.",
+         "Verstehe ich. Nach zwanzig Minuten bin ich schon am Strand.",
+         "我懂。二十分钟后我的心就在海滩上了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo dibujo flores. Mi jefe cree que tomo notas.",
+       "I draw flowers. My boss thinks I am taking notes.",
+       "Ich zeichne Blumen. Mein Chef glaubt, ich mache Notizen.",
+       "我画花。老板以为我在做笔记。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "No se lo digo a nadie.",
+       "I will not tell anyone.",
+       "Ich verrate es keinem.",
+       "我不告诉别人。"
+      ],
+      [
+       "Mi jefe, por ejemplo, se come todas las galletas.",
+       "My boss, for example, eats all the biscuits.",
+       "Mein Chef zum Beispiel isst alle Kekse auf.",
+       "比如我老板，会把饼干全吃光。"
+      ],
+      [
+       "Julia mira por la ventana y cuenta gatos.",
+       "Julia looks out of the window and counts cats.",
+       "Julia schaut aus dem Fenster und zählt Katzen.",
+       "胡莉娅看着窗外数猫。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "companeros",
+   "level": "A2",
+   "title": [
+    "Los compañeros",
+    "Colleagues",
+    "Die Kollegen",
+    "同事"
+   ],
+   "opener": {
+    "examples": [
+     "mis compañeros son simpáticos",
+     "tengo buenos compañeros",
+     "trabajo con mucha gente",
+     "mis compañeros me ayudan mucho",
+     "me llevo bien con mis compañeros",
+     "mi compañera es muy graciosa",
+     "no conozco a mis compañeros",
+     "somos un equipo pequeño",
+     "trabajo con dos compañeros",
+     "mis compañeros de trabajo son jóvenes",
+     "mis compañeros son muy amables"
+    ],
+    "react": [
+     [
+      "Yo trabajo con Julia, que trae galletas. Con eso te lo digo todo.",
+      "I work with Julia, who brings biscuits. That tells you everything.",
+      "Ich arbeite mit Julia, die Kekse mitbringt. Damit ist alles gesagt.",
+      "我和胡莉娅一起工作，她会带饼干。这就说明一切了。"
+     ],
+     [
+      "Con buenos compañeros el lunes es menos lunes. Yo tengo a Julia.",
+      "With good colleagues, Monday is less of a Monday. I have Julia.",
+      "Mit guten Kollegen ist der Montag weniger schlimm. Ich habe Julia.",
+      "有好同事，星期一就没那么难熬。我有胡莉娅。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "compañero",
+      "compañeros",
+      "compañera",
+      "companeros",
+      "equipo",
+      "colegas"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Ya, al principio cuesta. Con Julia yo empecé hablando de galletas.",
+      "Right, it is hard at first. With Julia I started by talking about biscuits.",
+      "Ja, am Anfang ist es schwer. Mit Julia ging es bei Keksen los.",
+      "嗯，刚开始都难。我和胡莉娅是从聊饼干开始的。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Hacéis algo juntos fuera del trabajo?",
+       "Do you do anything together outside work?",
+       "Macht ihr außerhalb der Arbeit etwas zusammen?",
+       "你们下班后会一起做点什么吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Quedáis alguna vez después del trabajo?",
+       "Do you ever meet up after work?",
+       "Trefft ihr euch manchmal nach der Arbeit?",
+       "下班后你们会约吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "coffee",
+       "examples": [
+        "tomar café",
+        "vamos a tomar un café",
+        "un café",
+        "tomamos algo",
+        "tapas",
+        "cenamos",
+        "comemos juntos",
+        "desayunamos juntos"
+       ],
+       "react": [
+        [
+         "¡Eso es lo mejor del día! Y ahí se cuentan las cosas de verdad.",
+         "That is the best part of the day! That is where people tell the real stuff.",
+         "Das ist das Beste am Tag! Und da erzählt man sich die richtigen Sachen.",
+         "这是一天里最棒的！真心话都在那时候说。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sport",
+       "examples": [
+        "deporte",
+        "jugamos al fútbol",
+        "vamos al gimnasio",
+        "salimos a correr",
+        "vamos a caminar",
+        "jugamos al pádel",
+        "hacemos deporte",
+        "paseamos"
+       ],
+       "react": [
+        [
+         "¡Qué energía! Julia y yo, como mucho, corremos detrás del autobús.",
+         "So much energy! Julia and I only ever run for the bus.",
+         "So viel Energie! Julia und ich rennen höchstens dem Bus hinterher.",
+         "真有活力！我和胡莉娅顶多追追公交车。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "no hacemos nada",
+        "solo trabajamos",
+        "solo nos vemos en el trabajo",
+        "no quedamos",
+        "casi nada",
+        "poco",
+        "no salimos"
+       ],
+       "react": [
+        [
+         "Normal. Después de ocho horas, cada uno a su sofá.",
+         "Fair enough. After eight hours, everyone to their own sofa.",
+         "Normal. Nach acht Stunden geht jeder auf sein Sofa.",
+         "正常。八小时下来，各回各的沙发。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Julia y yo tomamos algo los viernes. Una hora, decimos. Ya, ya.",
+       "Julia and I go for a drink on Fridays. One hour, we say. Yeah, right.",
+       "Julia und ich gehen freitags was trinken. Eine Stunde, sagen wir. Von wegen.",
+       "我和胡莉娅星期五去喝一杯。说好一小时，才怪呢。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Julia y yo nos perdemos en otras librerías. Es nuestro vicio.",
+       "Julia and I get lost in other bookshops. It is our weakness.",
+       "Julia und ich stöbern in anderen Buchhandlungen. Das ist unser Laster.",
+       "我和胡莉娅爱去别的书店闲逛。改不掉的毛病。"
+      ],
+      [
+       "Nosotras quedamos los viernes, si no llueve.",
+       "We meet on Fridays, if it does not rain.",
+       "Wir treffen uns freitags, wenn es nicht regnet.",
+       "我们星期五见，不下雨的话。"
+      ],
+      [
+       "Mi jefe siempre dice que viene y nunca viene.",
+       "My boss always says he is coming and never does.",
+       "Mein Chef sagt immer, er kommt, und kommt nie.",
+       "我老板总说要来，却从来不来。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Quién organiza las cosas en el grupo?",
+       "Who organises things in the group?",
+       "Wer organisiert bei euch die Sachen?",
+       "你们那群人里谁负责张罗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Quién se encarga de organizar?",
+       "Who takes care of organising?",
+       "Wer kümmert sich um die Organisation?",
+       "谁负责组织？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "me",
+       "examples": [
+        "yo",
+        "yo, siempre",
+        "lo organizo yo",
+        "la organizo yo",
+        "yo organizo todo",
+        "me encargo yo",
+        "yo lo hago",
+        "soy yo"
+       ],
+       "react": [
+        [
+         "¡Uy! Entonces también te llegan todas las quejas.",
+         "Oh! Then you get all the complaints too.",
+         "Oh! Dann landen bei dir auch alle Beschwerden.",
+         "哎哟！那抱怨也全都找你了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "colleague",
+       "examples": [
+        "una compañera",
+        "un compañero",
+        "mi compañera",
+        "mi compañero",
+        "una amiga del trabajo",
+        "mi amiga",
+        "la más joven",
+        "el más antiguo"
+       ],
+       "react": [
+        [
+         "¡Vuestra Julia! Hay que cuidar a esa persona.",
+         "Your very own Julia! Look after that person.",
+         "Eure Julia! Auf so jemanden muss man gut aufpassen.",
+         "你们的胡莉娅！这样的人要好好珍惜。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "nobody",
+       "examples": [
+        "nadie",
+        "cada uno",
+        "entre todos",
+        "nadie en especial",
+        "todos",
+        "no lo organiza nadie"
+       ],
+       "react": [
+        [
+         "Sin Julia, nosotros ni compraríamos café.",
+         "Without Julia we would not even buy coffee.",
+         "Ohne Julia würden wir nicht mal Kaffee kaufen.",
+         "没有胡莉娅，我们连咖啡都没人买。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "boss",
+       "examples": [
+        "el jefe",
+        "mi jefe",
+        "la jefa",
+        "mi jefa",
+        "lo organiza el jefe"
+       ],
+       "react": [
+        [
+         "¡Mira! El mío no organiza ni su mesa.",
+         "Look at that! Mine does not even organise his desk.",
+         "Sieh an! Meiner organisiert nicht mal seinen Schreibtisch.",
+         "瞧！我老板连自己的桌子都理不清。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "En mi tienda, Julia. Tiene una lista hasta para las listas.",
+       "In my shop, Julia. She even has a list for her lists.",
+       "Bei uns im Laden Julia. Sie hat sogar für ihre Listen eine Liste.",
+       "我们店里是胡莉娅。她连清单都有清单。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "En la mía, si Julia está de vacaciones, se nota enseguida.",
+       "In mine, you notice at once when Julia is on holiday.",
+       "Bei uns merkt man sofort, wenn Julia im Urlaub ist.",
+       "在我们店，胡莉娅一休假马上就看得出来。"
+      ],
+      [
+       "Yo me ofrezco para probar las galletas, nada más.",
+       "I only volunteer to taste the biscuits.",
+       "Ich melde mich nur zum Kekseprobieren.",
+       "我只报名负责试吃饼干。"
+      ],
+      [
+       "Mi jefe opina mucho y organiza poco.",
+       "My boss has many opinions and organises little.",
+       "Mein Chef hat viele Meinungen und organisiert wenig.",
+       "我老板意见多，张罗得少。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Tomáis café juntos por la mañana?",
+       "Do you have coffee together in the morning?",
+       "Trinkt ihr morgens zusammen Kaffee?",
+       "你们早上一起喝咖啡吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Hay un café en común por la mañana?",
+       "Is there a shared coffee in the morning?",
+       "Gibt es morgens einen gemeinsamen Kaffee?",
+       "早上有一起喝咖啡的习惯吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, todos",
+        "todas las mañanas",
+        "sí, siempre",
+        "claro",
+        "sí, cada día",
+        "casi todos los días",
+        "sí, a las diez"
+       ],
+       "react": [
+        [
+         "¡Como debe ser! Diez minutos que siempre son veinte.",
+         "As it should be! Ten minutes that always turn into twenty.",
+         "So muss es sein! Zehn Minuten, die immer zwanzig werden.",
+         "就该这样！说是十分钟，总变成二十分钟。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no, cada uno el suyo",
+        "cada uno por su lado",
+        "no, no tenemos tiempo",
+        "no, solo yo",
+        "casi nunca",
+        "no, no solemos",
+        "nunca"
+       ],
+       "react": [
+        [
+         "Vaya. Pues un día lleva galletas y verás cómo vienen todos.",
+         "Oh. Take biscuits one day and you will see them all come.",
+         "Schade. Bring mal Kekse mit, dann kommen alle.",
+         "哎呀。哪天带点饼干去，你看大家来不来。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Nosotras sí, en la trastienda, entre cajas.",
+       "We do, in the back room, among the boxes.",
+       "Wir schon, im Hinterzimmer, zwischen den Kisten.",
+       "我们会，在店后面的小屋里，箱子中间。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Ya. En la tienda la cafetera tiene más años que yo.",
+       "Right. The coffee machine in our shop is older than me.",
+       "Ja. Die Kaffeemaschine im Laden ist älter als ich.",
+       "嗯。我们店的咖啡机比我年纪还大。"
+      ],
+      [
+       "Bueno, con café o sin él, lo bueno es charlar un rato.",
+       "Well, with or without coffee, the good part is chatting a bit.",
+       "Na ja, mit oder ohne Kaffee, das Schöne ist das Reden.",
+       "有没有咖啡都行，聊一会儿才是最好的。"
+      ],
+      [
+       "Julia lo toma sin azúcar. No sé cómo puede.",
+       "Julia drinks hers without sugar. I do not know how she does it.",
+       "Julia trinkt ihn ohne Zucker. Keine Ahnung, wie sie das schafft.",
+       "胡莉娅喝咖啡不加糖。真不知道她怎么喝得下。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jefe",
+   "level": "A2",
+   "title": [
+    "El jefe",
+    "The boss",
+    "Der Chef",
+    "老板"
+   ],
+   "opener": {
+    "examples": [
+     "mi jefe es muy amable",
+     "mi jefa es exigente",
+     "tengo un jefe muy tranquilo",
+     "mi jefe es estricto",
+     "me llevo bien con mi jefe",
+     "mi jefe trabaja mucho",
+     "mi jefa es muy simpática",
+     "mi jefe es mayor",
+     "mi jefe habla poco",
+     "no me gusta mi jefe"
+    ],
+    "react": [
+     [
+      "El mío es un señor mayor que lee más de lo que vende.",
+      "Mine is an older man who reads more than he sells.",
+      "Meiner ist ein älterer Herr, der mehr liest als verkauft.",
+      "我老板是位老先生，看的书比卖的还多。"
+     ],
+     [
+      "¡Ah, los jefes! El mío me recomienda novelas en vez de darme trabajo.",
+      "Ah, bosses! Mine recommends novels instead of giving me work.",
+      "Ach, Chefs! Meiner empfiehlt mir Romane, statt mir Arbeit zu geben.",
+      "哦，老板！我那位不给我派活，净给我推荐小说。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "jefe",
+      "jefa",
+      "jefes"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Vaya, qué rabia. Bueno, por lo menos hay fines de semana.",
+      "Oh, how annoying. Well, at least there are weekends.",
+      "Ach, wie blöd. Na ja, wenigstens gibt es Wochenenden.",
+      "哎，真烦人。好在还有周末。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cómo es un buen jefe para ti?",
+       "What is a good boss like, for you?",
+       "Wie ist für dich ein guter Chef?",
+       "在你看来，好老板是什么样的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué hace un buen jefe?",
+       "What does a good boss do?",
+       "Was macht ein guter Chef?",
+       "好老板会做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "listen",
+       "examples": [
+        "que escuche",
+        "que me escuche",
+        "escuchar",
+        "que escuche a todos",
+        "que hable conmigo",
+        "que tenga paciencia",
+        "que sea paciente",
+        "que explique bien"
+       ],
+       "react": [
+        [
+         "Sí, que escuche y no mire el móvil mientras hablas.",
+         "Yes, one who listens and does not look at the phone while you talk.",
+         "Ja, einer, der zuhört und nicht aufs Handy schaut, während du redest.",
+         "对，能听人说话，而不是你讲话时看手机。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fair",
+       "examples": [
+        "que sea justo",
+        "justo",
+        "que sea amable",
+        "amable",
+        "que sea honesto",
+        "que sea sincero",
+        "que sea correcto",
+        "que respete a todos"
+       ],
+       "react": [
+        [
+         "Eso, buena gente. Con eso ya tienes medio trabajo hecho.",
+         "Exactly, a good person. That is half the work done.",
+         "Genau, ein guter Mensch. Damit ist die halbe Arbeit getan.",
+         "对，人要好。这就成功一半了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "free",
+       "examples": [
+        "que me deje libertad",
+        "que confíe en mí",
+        "libertad",
+        "que no me controle",
+        "que me deje trabajar",
+        "que no esté encima",
+        "autonomía",
+        "que me deje decidir"
+       ],
+       "react": [
+        [
+         "¡Eso! El mío me da las llaves y se va a leer.",
+         "Exactly! Mine gives me the keys and goes off to read.",
+         "Genau! Meiner gibt mir die Schlüssel und geht lesen.",
+         "对！我老板把钥匙给我，自己就去看书了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Para mí, uno que pregunta antes de mandar. Y que trae café.",
+       "For me, one who asks before giving orders. And brings coffee.",
+       "Für mich einer, der fragt, bevor er bestimmt. Und Kaffee mitbringt.",
+       "对我来说，是先问再吩咐的那种。还会带咖啡来。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "A ver si lo lee mi jefe.",
+       "I hope my boss reads this.",
+       "Hoffentlich liest das mein Chef.",
+       "希望我老板能看到。"
+      ],
+      [
+       "Yo le pido buen humor los lunes, nada más.",
+       "I only ask for a good mood on Mondays.",
+       "Ich verlange nur gute Laune am Montag.",
+       "我只要求星期一心情好就行。"
+      ],
+      [
+       "Julia dice que el mejor jefe es el que está de vacaciones.",
+       "Julia says the best boss is one who is on holiday.",
+       "Julia sagt, der beste Chef ist der im Urlaub.",
+       "胡莉娅说，最好的老板是正在休假的老板。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y con el tuyo hablas mucho?",
+       "And do you talk to yours a lot?",
+       "Und redest du mit deinem viel?",
+       "你和你老板常聊天吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Hablas a menudo con tu jefe?",
+       "Do you often talk to your boss?",
+       "Sprichst du oft mit deinem Chef?",
+       "你经常和老板说话吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "todos los días",
+        "a menudo",
+        "bastante",
+        "sí, cada día",
+        "sí, siempre",
+        "muy a menudo"
+       ],
+       "react": [
+        [
+         "¡Anda, como yo! Aunque nosotros hablamos de todo menos de trabajo.",
+         "Oh, like me! Although we talk about everything except work.",
+         "Ach, wie ich! Nur reden wir über alles außer über die Arbeit.",
+         "哎，跟我一样！不过我们什么都聊，就是不聊工作。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "seldom",
+       "answer": "no",
+       "examples": [
+        "no",
+        "poco",
+        "no mucho",
+        "casi nunca",
+        "rara vez",
+        "no, apenas",
+        "solo en las reuniones",
+        "casi no hablamos"
+       ],
+       "react": [
+        [
+         "Bueno, hay jefes que cuanto más lejos, mejor.",
+         "Well, with some bosses, the further away the better.",
+         "Na ja, bei manchen Chefs gilt: je weiter weg, desto besser.",
+         "嗯，有的老板离得越远越好。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo hablo con el mío todos los días, casi siempre de novelas.",
+       "I talk to mine every day, almost always about novels.",
+       "Ich rede mit meinem jeden Tag, fast immer über Romane.",
+       "我每天都跟老板聊，几乎都是聊小说。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Con el mío, si preguntas algo, coge una silla: va para largo.",
+       "With mine, if you ask something, take a chair: it will be long.",
+       "Wenn du meinen was fragst, nimm dir einen Stuhl: Das dauert.",
+       "问我老板什么事，得先搬把椅子：说来话长。"
+      ],
+      [
+       "El mío me deja notas dentro de los libros.",
+       "Mine leaves me notes inside the books.",
+       "Meiner lässt mir Zettel in den Büchern.",
+       "我老板会在书里给我留纸条。"
+      ],
+      [
+       "Ya. Con el mío lo mejor es llevar una pregunta corta.",
+       "Right. With mine it is best to bring a short question.",
+       "Ja. Zu meinem geht man am besten mit einer kurzen Frage.",
+       "嗯。找我老板最好带个短问题。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Te deja decidir cosas por tu cuenta?",
+       "Does he let you decide things on your own?",
+       "Lässt er dich Dinge selbst entscheiden?",
+       "他让你自己做决定吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tienes libertad para decidir?",
+       "Do you have freedom to decide?",
+       "Hast du die Freiheit, selbst zu entscheiden?",
+       "你有自主决定的自由吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, bastante",
+        "sí, mucho",
+        "casi siempre",
+        "claro",
+        "sí, me deja",
+        "con libertad",
+        "sí, confía en mí"
+       ],
+       "react": [
+        [
+         "¡Eso es que se fía de ti!",
+         "That means they trust you!",
+         "Dann vertraut man dir!",
+         "说明信任你呀！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "casi nada",
+        "poco",
+        "no, decide él",
+        "todo lo decide él",
+        "no, siempre pregunta",
+        "no me deja"
+       ],
+       "react": [
+        [
+         "Uf, qué pesado. A mí eso me pondría de los nervios.",
+         "Ugh, how tiresome. That would get on my nerves.",
+         "Uff, wie nervig. Das würde mich wahnsinnig machen.",
+         "哎，真烦。换我可受不了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "A mí me deja elegir los libros del escaparate. ¡Poder absoluto!",
+       "He lets me choose the books for the window. Absolute power!",
+       "Er lässt mich die Bücher fürs Schaufenster aussuchen. Absolute Macht!",
+       "他让我选橱窗里的书。绝对权力！"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo decido el escaparate, y cada mes hay una pelea con Julia.",
+       "I decide the window display, and every month I fight about it with Julia.",
+       "Ich bestimme das Schaufenster, und jeden Monat streite ich mit Julia darüber.",
+       "橱窗归我定，每个月都要跟胡莉娅争一回。"
+      ],
+      [
+       "Bueno, y si no, se le convence con un café.",
+       "Well, and if not, a coffee will convince them.",
+       "Na ja, und sonst überzeugt man ihn mit einem Kaffee.",
+       "不行的话，一杯咖啡就能说服。"
+      ],
+      [
+       "El mío dice «tú misma» y luego lo cambia todo.",
+       "Mine says \"up to you\" and then changes everything.",
+       "Meiner sagt „entscheide du“, und dann ändert er alles.",
+       "我老板说“你定吧”，然后全给改了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

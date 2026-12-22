@@ -1,0 +1,1447 @@
+{
+ "version": 1,
+ "topic": "music",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "instrumento",
+   "level": "A2",
+   "title": [
+    "Un instrumento",
+    "An instrument",
+    "Ein Instrument",
+    "乐器"
+   ],
+   "opener": {
+    "examples": [
+     "toco la guitarra",
+     "toco el piano",
+     "no toco ningún instrumento",
+     "toco la flauta",
+     "me gustaría tocar la guitarra",
+     "toqué el violín de pequeño",
+     "mi hermano toca la batería",
+     "toco un poco el piano",
+     "mi primo toca el clarinete",
+     "toco el ukelele",
+     "no sé tocar nada"
+    ],
+    "react": [
+     [
+      "Yo solo toco el timbre. En mi familia el músico es mi primo Pablo.",
+      "I only play the doorbell. In my family the musician is my cousin Pablo.",
+      "Ich spiele nur Türklingel. Der Musiker in der Familie ist mein Cousin Pablo.",
+      "我只会“演奏”门铃。我们家的音乐家是我表哥巴勃罗。"
+     ],
+     [
+      "¡Qué envidia! Yo quiero tocar la guitarra desde hace diez años.",
+      "I am jealous! I have wanted to play the guitar for ten years.",
+      "Da bin ich neidisch! Ich will seit zehn Jahren Gitarre spielen.",
+      "真羡慕！我十年前就想学吉他了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "toco",
+      "tocar",
+      "toca",
+      "tocaba",
+      "tocas",
+      "instrumento",
+      "instrumentos",
+      "guitarra",
+      "piano",
+      "violin",
+      "flauta",
+      "bateria"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Ya somos dos. Alguien tiene que aplaudir.",
+      "That makes two of us. Someone has to clap.",
+      "Da sind wir schon zwei. Einer muss ja klatschen.",
+      "咱俩一样。总得有人鼓掌嘛。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué instrumento te gusta más oír?",
+       "Which instrument do you most like to hear?",
+       "Welches Instrument hörst du am liebsten?",
+       "你最喜欢听哪种乐器？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué instrumento suena mejor para ti?",
+       "Which instrument sounds best to you?",
+       "Welches Instrument klingt für dich am schönsten?",
+       "哪种乐器在你听来最好听？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "string",
+       "examples": [
+        "la guitarra",
+        "el violín",
+        "el violonchelo",
+        "el arpa",
+        "la guitarra eléctrica",
+        "el ukelele",
+        "el bajo"
+       ],
+       "react": [
+        [
+         "¡Ay, a mí también! Con dos cuerdas ya se me pone la piel de gallina.",
+         "Oh, me too! Two strings and I have goosebumps.",
+         "Ach, ich auch! Zwei Saiten, und ich habe schon Gänsehaut.",
+         "哎，我也是！两根弦一响，我就起鸡皮疙瘩。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "keys",
+       "examples": [
+        "el piano",
+        "un teclado",
+        "el órgano",
+        "el acordeón",
+        "el piano, claro",
+        "un piano de cola",
+        "el sintetizador",
+        "el teclado"
+       ],
+       "react": [
+        [
+         "¡Qué bonito! Con uno en casa yo no saldría nunca.",
+         "How lovely! With one at home I would never go out.",
+         "Wie schön! Mit so einem zu Hause würde ich nie rausgehen.",
+         "真美！家里要是有一架，我就不出门了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "wind",
+       "examples": [
+        "la flauta",
+        "el saxofón",
+        "la trompeta",
+        "el clarinete",
+        "la armónica",
+        "el oboe",
+        "el trombón",
+        "la flauta dulce"
+       ],
+       "react": [
+        [
+         "¡Pablo estaría muy contento de oír eso!",
+         "Pablo would be very happy to hear that!",
+         "Pablo würde sich sehr freuen, das zu hören!",
+         "巴勃罗听了会很高兴的！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "drums",
+       "examples": [
+        "la batería",
+        "las percusiones",
+        "el tambor",
+        "los timbales",
+        "las maracas",
+        "los bongos",
+        "la caja",
+        "el cajón"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Tus vecinos y los míos deberían hablar.",
+         "Ha ha! Your neighbours and mine should talk.",
+         "Haha! Deine Nachbarn und meine sollten mal reden.",
+         "哈哈！你的邻居跟我的邻居该聊聊。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "voice",
+       "examples": [
+        "la voz",
+        "las voces",
+        "el coro",
+        "la voz humana",
+        "una voz bonita",
+        "cantar",
+        "me gusta cantar",
+        "las voces de un coro"
+       ],
+       "react": [
+        [
+         "Y no hay que llevarla en una maleta. Muy práctico.",
+         "And you do not have to carry it in a case. Very practical.",
+         "Und man braucht keinen Koffer dafür. Sehr praktisch.",
+         "而且不用装箱子里提着。真方便。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo, el clarinete. Pero no a las cuatro de la tarde, Pablo.",
+       "The clarinet for me. But not at four in the afternoon, Pablo.",
+       "Ich die Klarinette. Aber nicht um vier Uhr nachmittags, Pablo.",
+       "我喜欢单簧管。不过巴勃罗，别在下午四点吹。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "En mi pueblo suena de todo a la vez, y nadie se queja.",
+       "In my village everything plays at once, and nobody complains.",
+       "In meinem Dorf spielt alles gleichzeitig, und keiner beschwert sich.",
+       "在我们村，什么乐器都一起响，也没人抱怨。"
+      ],
+      [
+       "A mí me gusta casi todo, menos un violín que está empezando.",
+       "I like almost everything, except a violin that is just starting.",
+       "Ich mag fast alles, außer einer Geige am Anfang.",
+       "我几乎都喜欢，除了刚开始学的小提琴。"
+      ],
+      [
+       "Mi abuela tocaba la mesa con dos cucharas. Y muy bien.",
+       "My grandma played the table with two spoons. And very well.",
+       "Meine Oma hat mit zwei Löffeln auf dem Tisch gespielt. Und zwar sehr gut.",
+       "我奶奶会用两把勺子敲桌子。敲得可好了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Hay más músicos en tu familia?",
+       "Are there other musicians in your family?",
+       "Gibt es noch mehr Musiker in deiner Familie?",
+       "你家里还有别人会乐器吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Alguien de tu familia toca algo?",
+       "Does anyone in your family play anything?",
+       "Spielt jemand in deiner Familie etwas?",
+       "你家有人会演奏什么吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, mi hermano",
+        "sí, mi padre",
+        "sí, mi madre",
+        "sí, mi hermana",
+        "sí, un primo",
+        "sí, mi tío",
+        "sí, yo mismo"
+       ],
+       "react": [
+        [
+         "¡Qué bien suenan entonces las fiestas en tu casa!",
+         "Then parties at your place must sound great!",
+         "Dann klingen die Feste bei euch bestimmt toll!",
+         "那你们家聚会一定很好听！"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "nadie",
+        "no, nadie",
+        "ninguno",
+        "en mi familia no",
+        "nadie toca nada",
+        "no, nadie toca",
+        "solo yo"
+       ],
+       "react": [
+        [
+         "Bueno, así en Navidad se puede hablar.",
+         "Well, that way you can talk at Christmas.",
+         "Na ja, dann kann man sich an Weihnachten unterhalten.",
+         "也好，圣诞节还能好好说话。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "En la mía, Pablo. Toca en la banda del pueblo desde los ocho años.",
+       "In mine, Pablo. He has played in the village band since he was eight.",
+       "In meiner Pablo. Er spielt seit seinem achten Lebensjahr in der Dorfkapelle.",
+       "我们家是巴勃罗。他八岁起就在村里的乐队演奏。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Mi tía dice que ella toca el horno, y tiene razón.",
+       "My aunt says she plays the oven, and she is right.",
+       "Meine Tante sagt, sie spielt Backofen, und sie hat recht.",
+       "我姑姑说她“演奏”烤箱，说得没错。"
+      ],
+      [
+       "Con Pablo en casa, la siesta es muy corta.",
+       "With Pablo at home, the nap is very short.",
+       "Mit Pablo im Haus ist das Schläfchen sehr kurz.",
+       "有巴勃罗在家，午睡就特别短。"
+      ],
+      [
+       "Yo solo canto, y en mi familia eso no cuenta.",
+       "I only sing, and in my family that does not count.",
+       "Ich singe nur, und das zählt bei uns nicht.",
+       "我只会唱歌，在我们家不算数。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Qué instrumento te gustaría aprender ahora?",
+       "Which instrument would you like to learn now?",
+       "Welches Instrument würdest du jetzt gern lernen?",
+       "现在你想学哪种乐器？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Hay alguno que te llame la atención?",
+       "Is there one that attracts you?",
+       "Gibt es eines, das dich reizt?",
+       "有哪种乐器吸引你？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "string",
+       "examples": [
+        "la guitarra",
+        "el violín",
+        "el ukelele",
+        "el violonchelo",
+        "el arpa",
+        "el bajo",
+        "la guitarra eléctrica",
+        "el banjo"
+       ],
+       "react": [
+        [
+         "¡Me encanta! Tú tocas y yo canto fatal al lado.",
+         "I love it! You play and I will sing terribly next to you.",
+         "Toll! Du spielst, und ich singe furchtbar daneben.",
+         "太好了！你弹，我在旁边乱唱。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "keys",
+       "examples": [
+        "el piano",
+        "un teclado",
+        "el órgano",
+        "el acordeón",
+        "el piano, claro",
+        "un piano",
+        "el sintetizador",
+        "un teclado eléctrico"
+       ],
+       "react": [
+        [
+         "¡Qué elegante! Pero subirlo a mi piso sería una película.",
+         "How elegant! But getting one up to my flat would be quite a film.",
+         "Wie elegant! Aber so was in meine Wohnung zu tragen, wäre filmreif.",
+         "真优雅！不过要搬上我家楼，那就像演电影了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "wind",
+       "examples": [
+        "la flauta",
+        "el saxofón",
+        "la trompeta",
+        "el clarinete",
+        "la armónica",
+        "el oboe",
+        "el trombón",
+        "la flauta dulce"
+       ],
+       "react": [
+        [
+         "¡Muy valiente! Los primeros meses de Pablo fueron terribles.",
+         "Very brave! Pablo's first months were terrible.",
+         "Sehr mutig! Pablos erste Monate waren schrecklich.",
+         "真勇敢！巴勃罗头几个月吹得可吓人了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "drums",
+       "examples": [
+        "la batería",
+        "las percusiones",
+        "el tambor",
+        "los timbales",
+        "las maracas",
+        "los bongos",
+        "la caja",
+        "el cajón"
+       ],
+       "react": [
+        [
+         "¡Olé! Ya me imagino la cara de los vecinos.",
+         "Bravo! I can just picture the neighbours' faces.",
+         "Olé! Ich sehe schon die Gesichter der Nachbarn.",
+         "太棒了！我都能想象邻居们的表情。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ninguno",
+        "ninguno en particular",
+        "no sé",
+        "no me interesa",
+        "no quiero aprender",
+        "no tengo ganas",
+        "nada",
+        "ninguno, gracias"
+       ],
+       "react": [
+        [
+         "También hace falta público. Yo traigo las palomitas.",
+         "You need an audience too. I will bring the popcorn.",
+         "Publikum braucht man auch. Ich bringe das Popcorn mit.",
+         "观众也很需要。我带爆米花。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo, la guitarra. Llevo diez años diciéndolo.",
+       "The guitar. I have been saying so for ten years.",
+       "Ich Gitarre. Das sage ich seit zehn Jahren.",
+       "我想学吉他。都说了十年了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo me veo en el balcón con una guitarra. Solo me falta la guitarra.",
+       "I can see myself on the balcony with a guitar. All I need is the guitar.",
+       "Ich sehe mich mit einer Gitarre auf dem Balkon. Mir fehlt nur die Gitarre.",
+       "我能想象自己在阳台弹吉他的样子。就差一把吉他了。"
+      ],
+      [
+       "Si lo haces, quiero estar en el primer concierto.",
+       "If you do it, I want to be at the first concert.",
+       "Wenn du das machst, will ich beim ersten Konzert dabei sein.",
+       "你要是真学了，第一场音乐会我一定到。"
+      ],
+      [
+       "Pablo dice que con diez minutos al día basta. Yo no tengo ni eso.",
+       "Pablo says ten minutes a day is enough. I do not even have that.",
+       "Pablo sagt, zehn Minuten am Tag reichen. Nicht mal die habe ich.",
+       "巴勃罗说每天十分钟就够。我连十分钟都没有。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concierto",
+   "level": "A2",
+   "title": [
+    "Un concierto",
+    "A concert",
+    "Ein Konzert",
+    "音乐会"
+   ],
+   "opener": {
+    "examples": [
+     "me gustan los conciertos",
+     "fui a un concierto el año pasado",
+     "nunca he ido a un concierto",
+     "me encantan los conciertos en directo",
+     "voy a muchos conciertos",
+     "fui a un concierto con mis amigos",
+     "prefiero los conciertos pequeños",
+     "me gustan los festivales",
+     "fui a un concierto al aire libre",
+     "este verano voy a un concierto",
+     "voy a un concierto de música clásica"
+    ],
+    "react": [
+     [
+      "¡Qué ilusión! Yo voy cada verano al del parque, con mi hermana y una manta.",
+      "How exciting! Every summer I go to the one in the park, with my sister and a blanket.",
+      "Wie schön! Ich gehe jeden Sommer mit meiner Schwester und einer Decke zu dem im Park.",
+      "真让人开心！我每年夏天跟姐姐带条毯子去公园听音乐会。"
+     ],
+     [
+      "¡Conciertos! Yo vuelvo siempre sin voz y con los pies hechos polvo.",
+      "Concerts! I always come home with no voice and aching feet.",
+      "Konzerte! Ich komme immer ohne Stimme und mit müden Füßen zurück.",
+      "音乐会啊！我回来时总是嗓子哑了，脚也累坏了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "concierto",
+      "conciertos",
+      "festival",
+      "festivales",
+      "directo",
+      "gira",
+      "escenario"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Te entiendo. En el sofá siempre tienes la primera fila.",
+      "I understand. On the sofa you always have the front row.",
+      "Verstehe ich. Auf dem Sofa sitzt man immer in der ersten Reihe.",
+      "我懂。坐在沙发上，永远是第一排。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Tú dónde te pones, delante o detrás?",
+       "Where do you stand, at the front or at the back?",
+       "Wo stehst du, vorne oder hinten?",
+       "你站哪儿，前面还是后面？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Prefieres estar cerca del escenario o tranquilo al fondo?",
+       "Do you prefer being near the stage or relaxed at the back?",
+       "Bist du lieber nah an der Bühne oder gemütlich hinten?",
+       "你喜欢靠近舞台，还是在后面轻松待着？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "front",
+       "examples": [
+        "delante",
+        "delante del todo",
+        "en primera fila",
+        "cerca del escenario",
+        "muy cerca",
+        "lo más cerca posible",
+        "siempre delante",
+        "en las primeras filas"
+       ],
+       "react": [
+        [
+         "¡Qué valiente! Ahí mi hermana me pierde a los dos minutos.",
+         "How brave! There my sister loses me within two minutes.",
+         "Wie mutig! Da verliert mich meine Schwester nach zwei Minuten.",
+         "真勇敢！在那儿我姐姐两分钟就跟我走散了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "back2",
+       "examples": [
+        "detrás",
+        "al fondo",
+        "lejos",
+        "al final",
+        "detrás del todo",
+        "cerca de la salida",
+        "lejos del ruido",
+        "cerca del bar"
+       ],
+       "react": [
+        [
+         "¡Muy lista esa posición! Se ve todo y nadie te pisa.",
+         "A very clever spot! You see everything and nobody steps on your feet.",
+         "Ein sehr kluger Platz! Man sieht alles, und keiner tritt dir auf die Füße.",
+         "这位置真聪明！什么都看得见，还没人踩你。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "middle",
+       "examples": [
+        "en medio",
+        "en el medio",
+        "en el centro",
+        "ni delante ni detrás",
+        "me da igual",
+        "donde pueda",
+        "depende",
+        "donde haya sitio",
+        "sentado"
+       ],
+       "react": [
+        [
+         "¡Choca! Ni sorda ni perdida, ese es mi sitio.",
+         "High five! Neither deafened nor lost, that is my spot.",
+         "Schlag ein! Weder taub noch verloren, da stehe ich auch.",
+         "击掌！既不会震聋，也不会走丢，那就是我的位置。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Yo, en medio, cerca de los bocadillos.",
+       "In the middle, near the sandwiches.",
+       "Ich in der Mitte, in der Nähe der belegten Brote.",
+       "我在中间，离三明治近的地方。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Con mi suerte, delante de mí siempre hay alguien altísimo.",
+       "With my luck, there is always someone very tall in front of me.",
+       "Bei meinem Glück steht immer jemand Riesiges vor mir.",
+       "我这运气，前面总站着个大高个儿。"
+      ],
+      [
+       "Mi hermana me busca siempre por el abrigo amarillo.",
+       "My sister always finds me by my yellow coat.",
+       "Meine Schwester findet mich immer an meinem gelben Mantel.",
+       "我姐姐总靠我的黄外套找到我。"
+      ],
+      [
+       "Yo donde haya sitio para bailar un poco.",
+       "Wherever there is room to dance a bit.",
+       "Ich gehe dahin, wo man ein bisschen tanzen kann.",
+       "有地方跳两下就行。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué es lo mejor de un concierto para ti?",
+       "And what is the best part of a concert for you?",
+       "Und was ist für dich das Beste an einem Konzert?",
+       "对你来说，音乐会最棒的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué sientes en un concierto?",
+       "What do you feel at a concert?",
+       "Was fühlst du bei einem Konzert?",
+       "你在音乐会上有什么感受？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sound",
+       "examples": [
+        "el sonido",
+        "escuchar la música en directo",
+        "el volumen",
+        "la música en directo",
+        "oír los instrumentos",
+        "la música",
+        "cómo suena",
+        "los bajos"
+       ],
+       "react": [
+        [
+         "¡Sí! En casa, por mucho que subas el volumen, no es lo mismo.",
+         "Yes! At home, however loud you turn it up, it is not the same.",
+         "Ja! Zu Hause ist es nicht dasselbe, egal, wie laut du aufdrehst.",
+         "对！在家声音开再大，也不是那个感觉。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "crowd",
+       "examples": [
+        "el ambiente",
+        "la gente",
+        "el público",
+        "la energía",
+        "cantar todos juntos",
+        "la emoción",
+        "sentirse parte de algo",
+        "la multitud"
+       ],
+       "react": [
+        [
+         "¡Es verdad! Yo he abrazado a gente que no conocía de nada.",
+         "True! I have hugged people I did not know at all.",
+         "Stimmt! Ich habe schon wildfremde Leute umarmt.",
+         "真的！我都抱过完全不认识的人。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "artist",
+       "examples": [
+        "ver al cantante",
+        "ver al grupo",
+        "ver a mi artista favorito",
+        "ver al artista",
+        "ver a la banda",
+        "ver a mi grupo",
+        "ver de cerca al cantante",
+        "ver cómo tocan"
+       ],
+       "react": [
+        [
+         "¡Claro! Y luego descubres que es más bajito de lo que pensabas.",
+         "Of course! And then you find out they are shorter than you thought.",
+         "Klar! Und dann merkst du, dass er kleiner ist, als du dachtest.",
+         "当然！然后你发现，本人比想象的矮。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "dance",
+       "examples": [
+        "bailar",
+        "bailar toda la noche",
+        "saltar",
+        "moverme",
+        "cantar y bailar",
+        "bailar con mis amigos",
+        "la fiesta",
+        "pasarlo bien"
+       ],
+       "react": [
+        [
+         "¡Eso me gusta! Yo al día siguiente no puedo ni con las escaleras.",
+         "I like that! The next day I cannot even manage the stairs.",
+         "Das gefällt mir! Am nächsten Tag schaffe ich nicht mal die Treppe.",
+         "喜欢！我第二天连楼梯都爬不动。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Para mí, cuando se apagan las luces y todo el mundo grita.",
+       "For me, when the lights go out and everyone shouts.",
+       "Für mich, wenn das Licht ausgeht und alle schreien.",
+       "对我来说，是灯一灭、全场尖叫的那一刻。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Yo lloro con las lentas y piso a la gente con las rápidas.",
+       "I cry at the slow songs and step on people at the fast ones.",
+       "Bei den langsamen Liedern weine ich, bei den schnellen trete ich Leuten auf die Füße.",
+       "慢歌我会哭，快歌我就踩别人的脚。"
+      ],
+      [
+       "Y a la vuelta, un bocadillo a la una de la mañana.",
+       "And on the way home, a sandwich at one in the morning.",
+       "Und auf dem Heimweg ein belegtes Brot um ein Uhr nachts.",
+       "回家路上，凌晨一点再来个三明治。"
+      ],
+      [
+       "Yo siempre grabo un vídeo y solo se oye a mi hermana.",
+       "I always record a video and all you can hear is my sister.",
+       "Ich nehme immer ein Video auf, und man hört nur meine Schwester.",
+       "我总会录视频，结果只听见我姐姐的声音。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Te gustaría ir a otro pronto?",
+       "Would you like to go to another one soon?",
+       "Würdest du bald gern wieder zu einem gehen?",
+       "你想很快再去一场吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te apetece otro concierto este año?",
+       "Do you fancy another concert this year?",
+       "Hast du dieses Jahr Lust auf noch ein Konzert?",
+       "今年还想再去听一场吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "claro",
+        "sí, mucho",
+        "sí, me encantaría",
+        "por supuesto",
+        "sí, muchísimo",
+        "sí, con ganas",
+        "sí, más"
+       ],
+       "react": [
+        [
+         "¡Pues corre a por la entrada, que luego vuelan!",
+         "Then run and get a ticket, they go fast!",
+         "Dann schnell Karten holen, die sind immer gleich weg!",
+         "那快去抢票，一会儿就没了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no, una vez es suficiente",
+        "no, prefiero casa",
+        "no, prefiero los discos",
+        "no, no me gustan",
+        "no, me agobia la gente",
+        "no, es mucho ruido",
+        "no, gracias"
+       ],
+       "react": [
+        [
+         "Lo entiendo. Con tanta gente, una se cansa antes de la primera canción.",
+         "I understand. With so many people you get tired before the first song.",
+         "Verstehe ich. Bei so vielen Leuten ist man vor dem ersten Lied schon müde.",
+         "我懂。那么多人，第一首歌还没唱就累了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo sí, pero siempre me entero cuando ya no hay entradas.",
+       "I would, but I always find out when the tickets are gone.",
+       "Ich schon, aber ich erfahre immer erst davon, wenn es keine Karten mehr gibt.",
+       "我想，可我总是票卖光了才知道。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo este verano tengo el del parque. Marta ya tiene la manta.",
+       "This summer I have the one in the park. Marta has the blanket ready.",
+       "Ich habe diesen Sommer das im Park. Marta hat die Decke schon.",
+       "今年夏天我有公园那场。玛尔塔毯子都准备好了。"
+      ],
+      [
+       "Pablo toca en agosto en la plaza, y ese es gratis.",
+       "Pablo plays in the square in August, and that one is free.",
+       "Pablo spielt im August auf dem Platz, und das ist umsonst.",
+       "八月巴勃罗在广场演出，那场是免费的。"
+      ],
+      [
+       "Después de cada uno digo «nunca más», y al año siguiente ahí estoy.",
+       "After each one I say \"never again\", and the next year there I am.",
+       "Nach jedem sage ich „nie wieder“, und im nächsten Jahr bin ich wieder da.",
+       "每次听完我都说“再也不来了”，第二年又去了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grupo-musical",
+   "level": "A2",
+   "title": [
+    "Un grupo o cantante",
+    "A band or singer",
+    "Eine Band oder ein Sänger",
+    "乐队或歌手"
+   ],
+   "opener": {
+    "examples": [
+     "mi grupo favorito es muy antiguo",
+     "me gusta una cantante española",
+     "mi cantante favorito es mexicano",
+     "escucho mucho a un grupo de rock",
+     "mi grupo favorito es de mi país",
+     "me gusta un cantante que canta en francés",
+     "mi grupo preferido toca jazz",
+     "me encanta una banda de pop",
+     "mi cantante favorita es argentina",
+     "escucho siempre al mismo grupo",
+     "no tengo un grupo favorito"
+    ],
+    "react": [
+     [
+      "¡Quiero saber más! Yo escucho a una cantante de boleros más vieja que mi madre.",
+      "I want to know more! I listen to a bolero singer older than my mother.",
+      "Ich will mehr wissen! Ich höre eine Bolerosängerin, die älter ist als meine Mutter.",
+      "我想多了解一点！我听的那位波莱罗歌手比我妈妈年纪还大。"
+     ],
+     [
+      "Yo soy muy fiel: la misma cantante de boleros desde niña.",
+      "I am very loyal: the same bolero singer since I was a child.",
+      "Ich bin sehr treu: seit der Kindheit dieselbe Bolerosängerin.",
+      "我很专一：从小就听同一位波莱罗歌手。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "grupo",
+      "grupos",
+      "cantante",
+      "cantantes",
+      "banda",
+      "bandas",
+      "artista",
+      "artistas",
+      "cantautor"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Bueno, así no discutes con nadie en los viajes largos.",
+      "Well, that way you do not argue with anyone on long trips.",
+      "Na ja, so streitest du auf langen Fahrten mit niemandem.",
+      "也好，长途路上就不会为这个跟人争。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cómo descubres tú la música nueva?",
+       "How do you discover new music?",
+       "Wie entdeckst du neue Musik?",
+       "你是怎么发现新音乐的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo llega la música nueva a tus oídos?",
+       "How does new music reach your ears?",
+       "Wie kommt neue Musik an deine Ohren?",
+       "新音乐是怎么传到你耳朵里的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "friends",
+       "examples": [
+        "por un amigo",
+        "por una amiga",
+        "por mis amigos",
+        "me lo recomendó un amigo",
+        "por mi hermano",
+        "por mi hermana",
+        "por mi primo",
+        "por mi pareja"
+       ],
+       "react": [
+        [
+         "¡Así da gusto! A mí Julia me pone una nueva cada lunes, me guste o no.",
+         "That is how it should be! Julia plays me a new one every Monday, like it or not.",
+         "So macht das Spaß! Julia spielt mir jeden Montag was Neues vor, ob ich will oder nicht.",
+         "这样真好！胡莉娅每星期一都给我放一首新的，不管我喜不喜欢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "en casa",
+        "por mis padres",
+        "por mi madre",
+        "por mi padre",
+        "por mi familia",
+        "por mis abuelos",
+        "de pequeño en casa",
+        "por mi abuela"
+       ],
+       "react": [
+        [
+         "¡Como yo! Lo que suena en la cocina de niña no se olvida.",
+         "Like me! You never forget what was playing in the kitchen when you were little.",
+         "Wie ich! Was früher in der Küche lief, vergisst man nie.",
+         "跟我一样！小时候厨房里放的歌忘不了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "net",
+       "examples": [
+        "en internet",
+        "por internet",
+        "en la radio",
+        "en la tele",
+        "en una película",
+        "en una serie",
+        "en YouTube",
+        "en una lista de música"
+       ],
+       "react": [
+        [
+         "Yo empiezo con una canción y dos horas después no sé dónde estoy.",
+         "I start with one song and two hours later I do not know where I am.",
+         "Ich fange mit einem Lied an, und zwei Stunden später weiß ich nicht mehr, wo ich bin.",
+         "我从一首歌开始，两小时后都不知道听到哪儿了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "chance",
+       "examples": [
+        "por casualidad",
+        "de pronto",
+        "sin querer",
+        "no me acuerdo",
+        "un día",
+        "lo escuché una vez",
+        "lo oí en la calle",
+        "en una tienda"
+       ],
+       "react": [
+        [
+         "¡Esa es la mejor manera! A mí me pasó con una canción en un taxi.",
+         "That is the best way! It happened to me with a song in a taxi.",
+         "So ist es am schönsten! Mir ist das mit einem Lied im Taxi passiert.",
+         "这样最好！我有次在出租车里就碰上了一首。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason"
+     ],
+     "back": [
+      [
+       "Yo, tarde. Julia me la pone en la tienda dos años después.",
+       "Late. Julia plays it to me in the shop two years later.",
+       "Ich spät. Julia spielt sie mir zwei Jahre später im Laden vor.",
+       "我发现得很晚。两年后胡莉娅才在店里放给我听。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi primo solo me recomienda clarinetes. Imagínate.",
+       "My cousin only recommends clarinets. Just imagine.",
+       "Mein Cousin empfiehlt mir nur Klarinetten. Stell dir das vor.",
+       "我表哥只推荐单簧管。你想想看。"
+      ],
+      [
+       "Yo en la tienda pregunto siempre quién canta, y Julia se ríe de mí.",
+       "In the shop I always ask who is singing, and Julia laughs at me.",
+       "Im Laden frage ich immer, wer da singt, und Julia lacht mich aus.",
+       "我在店里总问是谁在唱，胡莉娅就笑话我。"
+      ],
+      [
+       "Cuando por fin me gusta algo nuevo, ya es viejo.",
+       "When I finally like something new, it is already old.",
+       "Wenn mir endlich was Neues gefällt, ist es schon alt.",
+       "等我终于喜欢上什么新歌，它已经是老歌了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Con qué canción empiezo yo?",
+       "Which song should I start with?",
+       "Mit welchem Lied soll ich anfangen?",
+       "我该从哪首歌听起？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué canción me recomiendas primero?",
+       "Which song do you recommend first?",
+       "Welches Lied empfiehlst du mir zuerst?",
+       "你先推荐我听哪首？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "title",
+       "examples": [
+        "la primera",
+        "la del primer disco",
+        "la más famosa",
+        "el título",
+        "la que sale en la radio",
+        "una muy conocida",
+        "la más conocida",
+        "la de siempre"
+       ],
+       "react": [
+        [
+         "¡Buena pista! Seguro que ya la he oído sin saber de quién era.",
+         "Good tip! I bet I have heard it without knowing who it was.",
+         "Guter Tipp! Bestimmt habe ich es schon gehört, ohne zu wissen, von wem es ist.",
+         "好提示！我肯定听过，只是不知道是谁唱的。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "slow",
+       "examples": [
+        "la más lenta",
+        "una lenta",
+        "una tranquila",
+        "una suave",
+        "la más tranquila",
+        "una de las lentas",
+        "una balada",
+        "una de guitarra"
+       ],
+       "react": [
+        [
+         "¡Me conoces bien! Esta noche, con la luz bajita.",
+         "You know me well! Tonight, with the lights low.",
+         "Du kennst mich gut! Heute Abend, bei wenig Licht.",
+         "你真懂我！今晚调暗灯光听。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "fast",
+       "examples": [
+        "la más alegre",
+        "una alegre",
+        "una rápida",
+        "la más movida",
+        "una animada",
+        "la más bailable",
+        "una con ritmo",
+        "la de bailar"
+       ],
+       "react": [
+        [
+         "¡Bien! Esa la pongo el sábado, para limpiar la casa.",
+         "Good! I will play that one on Saturday, for cleaning the flat.",
+         "Gut! Das mache ich am Samstag beim Putzen an.",
+         "好！星期六打扫屋子时就放它。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "new",
+       "examples": [
+        "la última",
+        "la más nueva",
+        "la última que salió",
+        "una nueva",
+        "el último disco",
+        "su último disco",
+        "la más reciente",
+        "la más moderna"
+       ],
+       "react": [
+        [
+         "¡Uy, algo de este siglo! Julia va a estar orgullosa de mí.",
+         "Oh, something from this century! Julia will be proud of me.",
+         "Oh, etwas aus diesem Jahrhundert! Julia wird stolz auf mich sein.",
+         "哟，这个世纪的歌！胡莉娅会为我骄傲的。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "todas",
+        "cualquiera",
+        "da igual",
+        "todas son buenas",
+        "cualquiera sirve",
+        "no hay una mejor",
+        "empieza por la que quieras",
+        "son todas buenas"
+       ],
+       "react": [
+        [
+         "Eso es amor de verdad.",
+         "That is true love.",
+         "Das ist wahre Liebe.",
+         "这是真爱啊。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Tú empieza por la más lenta de mi cantante. Con pañuelos.",
+       "Start with my singer's slowest one. With tissues.",
+       "Fang mit dem langsamsten Lied meiner Sängerin an. Mit Taschentüchern.",
+       "你先听我那位歌手最慢的一首。记得备纸巾。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Mañana la busco en la tienda, cuando mi jefe esté leyendo.",
+       "I will look it up in the shop tomorrow, while my boss is reading.",
+       "Ich suche es morgen im Laden, wenn mein Chef liest.",
+       "明天在店里趁老板看书时我就找来听。"
+      ],
+      [
+       "Aviso: si me gusta, la canto una semana entera.",
+       "Warning: if I like it, I will sing it for a whole week.",
+       "Warnung: Wenn es mir gefällt, singe ich es eine ganze Woche.",
+       "先说好：要是喜欢，我会唱上整整一星期。"
+      ],
+      [
+       "A cambio te mando un bolero.",
+       "In return I will send you a bolero.",
+       "Dafür schicke ich dir einen Bolero.",
+       "作为交换，我给你发一首波莱罗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Y en directo, has podido verlos?",
+       "And live, have you been able to see them?",
+       "Und live, hast du sie schon sehen können?",
+       "现场呢，你看过吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Has ido a un concierto suyo?",
+       "Have you been to a concert of theirs?",
+       "Warst du auf einem Konzert von ihnen?",
+       "你去过他们的音乐会吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, una vez",
+        "sí, varias veces",
+        "claro",
+        "sí, dos veces",
+        "sí, el año pasado",
+        "sí, muchas veces",
+        "sí, en un festival"
+       ],
+       "react": [
+        [
+         "¡No me digas! Yo habría llorado desde la primera canción.",
+         "You don't say! I would have cried from the first song on.",
+         "Echt? Ich hätte vom ersten Lied an geweint.",
+         "真的吗！换成我，第一首歌就哭了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "todavía no",
+        "nunca",
+        "no, todavía no",
+        "no, ya no existe",
+        "no, no he tenido ocasión",
+        "no, me gustaría",
+        "no, pero quiero"
+       ],
+       "react": [
+        [
+         "Ya llegará. Y ese día te quedas sin voz, ya verás.",
+         "It will come. And that day you will lose your voice, you will see.",
+         "Das kommt noch. Und an dem Tag bist du heiser, wirst schon sehen.",
+         "会有机会的。到那天你准把嗓子喊哑。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo a la mía, no. Cuando cantaba, yo todavía no había nacido.",
+       "Not mine. When she sang, I was not born yet.",
+       "Meine nicht. Als sie sang, war ich noch nicht geboren.",
+       "我那位没看过。她唱歌的时候，我还没出生呢。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo a los conciertos llego tarde hasta con el reloj en la mano.",
+       "I am late for concerts even with a watch in my hand.",
+       "Zu Konzerten komme ich sogar mit der Uhr in der Hand zu spät.",
+       "去音乐会，我手里拿着表都能迟到。"
+      ],
+      [
+       "A mi hermana le firmaron una vez una servilleta. La tiene en un marco.",
+       "My sister once got a napkin signed. She has it framed.",
+       "Meine Schwester hat mal eine Serviette signiert bekommen. Die hängt im Rahmen.",
+       "我姐姐有次让人在餐巾纸上签了名。她还裱起来了。"
+      ],
+      [
+       "Bueno, y mientras tanto, conciertos en la cocina.",
+       "Well, and in the meantime, concerts in the kitchen.",
+       "Na ja, und bis dahin gibt es Konzerte in der Küche.",
+       "反正在那之前，先在厨房开音乐会。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
