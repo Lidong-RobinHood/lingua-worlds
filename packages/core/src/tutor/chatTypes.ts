@@ -22,6 +22,8 @@ export interface ChatTopic {
   open: ChatLine[];
   /** follow-up questions inside the topic */
   ask: ChatLine[];
+  /** follow-ups that fit a sub-subject: asked first when the learner's line has one of the words ("hermana" → the visit) */
+  about?: { words: string[]; line: ChatLine }[];
   /** the partner reacts to what the learner said (a statement or a short question) */
   react: Record<ChatMood, ChatLine[]>;
   /** what the partner says about itself on the topic ("And you?" / "Do you like it?") */
@@ -38,6 +40,12 @@ export interface ChatPattern {
   cap?: boolean;
 }
 
+/** One kind of sad news: cue phrases and the warm, short lines that answer it (no topic jump). `danger` answers self-harm or danger. */
+export interface ChatCare {
+  id: 'danger' | 'loss' | 'illness' | 'accident' | 'breakup' | 'fear';
+  cues: string[];
+  lines: ChatLine[];
+}
 export interface ChatCues {
   like: string[];
   dislike: string[];
@@ -56,14 +64,18 @@ export interface ChatCues {
   feelBad: string[];
   /** "I do not know", "I don't understand": answered kindly */
   dunno: string[];
+  /** negation words ("no", "pas", "ない"); a like or a plan with a negation is never answered cheerfully */
+  neg: string[];
+  /** phrases that contain a negation word but are not negative ("pas mal") */
+  negOk: string[];
   name: ChatPattern[];
   place: ChatPattern[];
 }
 
-export const ABOUT_KEYS = ['name', 'age', 'from', 'live', 'how', 'job', 'like', 'family', 'pet', 'hobby', 'food', 'weekend', 'language'] as const;
+export const ABOUT_KEYS = ['real', 'breakfast', 'cook', 'name', 'age', 'from', 'live', 'how', 'job', 'like', 'family', 'pet', 'hobby', 'food', 'weekend', 'language'] as const;
 export type AboutKey = (typeof ABOUT_KEYS)[number];
 
-export const GENERAL_KEYS = ['start', 'greet', 'thanks', 'bye', 'feelGood', 'feelBad', 'yes', 'no', 'nameKnown', 'placeKnown', 'unclear', 'deflect', 'dunno', 'bridge', 'bridgeName', 'close', 'already', 'ack', 'echo', 'tries'] as const;
+export const GENERAL_KEYS = ['start', 'greet', 'thanks', 'bye', 'feelGood', 'feelBad', 'yes', 'no', 'nameKnown', 'placeKnown', 'unclear', 'deflect', 'dunno', 'bridge', 'bridgeName', 'close', 'already', 'ack', 'echo', 'tries', 'negAck', 'likeAny', 'dislikeAny', 'planAny', 'pastAny', 'detailPast', 'detailPlan', 'detailLike', 'choice', 'wordAsk', 'switch', 'realModel'] as const;
 export type GeneralKey = (typeof GENERAL_KEYS)[number];
 
 export interface ChatPersona {
@@ -92,6 +104,10 @@ export interface PackChat {
   general: Record<GeneralKey, ChatLine[]>;
   topics: ChatTopic[];
   meanings: ChatMeaning[];
+  /** sad or dangerous news, recognised before any topic reaction (death, illness, accident, break-up, fear, danger); `danger` first */
+  care: ChatCare[];
+  /** everyday spellings read as another form before matching ("q" → "que"), `[from, to]` */
+  rewrites: [string, string][];
   review: 'unreviewed' | 'approved';
   provenance: { stage: string; generator: string; generatedOn: string };
 }
@@ -112,6 +128,9 @@ export interface ChatReading {
   no: boolean;
   feel?: 'good' | 'bad';
   dunno: boolean;
+  /** the kind of sad or dangerous news the line carries (id of a `care` entry) */
+  care?: string;
+  neg: boolean;
   /** a general meaning whose example lines the learner's line matches (else none) */
   meaning?: string;
 }
@@ -126,6 +145,8 @@ export interface PartnerTurn {
   topic?: string;
   /** the partner said goodbye or ran out of fresh material: the chat can be finished */
   ended: boolean;
+  /** a danger line: the view shows its meaning in the app language at once */
+  danger?: true;
   /** the partner did not understand the learner (honest line) */
   unclear?: boolean;
   source: 'prepared' | 'model';

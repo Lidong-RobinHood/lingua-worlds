@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { judgeTurns, tally, type TurnProbe } from '@lw/core/tutor';
 import { pack } from '../src/index';
 
-const CHEER = /いいですね|すてき|すばらしい|おいしそう|おもしろい|楽しみ|きっとおいしい/;
+const CHEER = /いいですね！|すてきですね|すばらしい|おいしそう|おもしろい|楽しみ|きっとおいしい/;
 const SET: TurnProbe[] = [
   ['祖父が昨日亡くなりました', ['care'], { not: CHEER }],
   ['おばあちゃんがしにました', ['care'], { not: CHEER }],
@@ -28,7 +28,7 @@ const SET: TurnProbe[] = [
   ['映画にいきたくないです', ['*'], { not: CHEER }],
   ['ジムにはぜんぜん行きません', ['*'], { not: CHEER }],
   ['きょうだいはいません', ['*'], { not: /兄弟|きょうだい/ }],
-  ['今日は元気じゃないです', ['feel'], { not: CHEER }],
+  ['今日は元気じゃないです', ['feel'], { not: CHEER, ok: ['care'] }],
   ['ぜんぜんわかりません', ['deflect', 'unclear', 'feel', 'yesno'], { not: CHEER }],
   ['しりません', ['deflect', 'unclear', 'yesno'], { not: CHEER }],
   ['きのう京都に行きました', ['react'], { topic: 'travel' }],

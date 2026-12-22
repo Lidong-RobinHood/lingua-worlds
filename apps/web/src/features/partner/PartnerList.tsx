@@ -49,10 +49,10 @@ export function PartnerList() {
       {list?.length === 0 && <p>{tp('partner.none')}</p>}
       {list?.map((d) => (
         <button key={d.id} type="button" className="card stack" data-testid={`partner-card-${d.id}`} style={{ textAlign: 'left', width: '100%', font: 'inherit', color: 'inherit', cursor: 'pointer', minHeight: 44 }} onClick={() => nav.go(`/partner/${encodeURIComponent(d.id)}?lang=${encodeURIComponent(entry!.pack.manifest.lang)}`)}>
-          <span className="tl" lang={tl}>
+          <span className="tl" lang={tl} style={{ display: 'block' }}>
             {d.title.text}
           </span>
-          <span className="small muted">
+          <span className="small muted" style={{ display: 'block' }}>
             {d.level} · {d.title.gloss[sl] ?? d.title.gloss[entry?.pack.manifest.supportLanguages[0] ?? sl]}
           </span>
         </button>

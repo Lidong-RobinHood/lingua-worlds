@@ -31,7 +31,7 @@ const SET: TurnProbe[] = [
   ['no quiero ir al cine', ['*'], { not: CHEER }],
   ['nunca voy al gimnasio', ['*'], { not: CHEER }],
   ['no tengo hermanos', ['*'], { not: /hermanos|hermanas/ }],
-  ['hoy no estoy bien', ['feel'], { not: CHEER }],
+  ['hoy no estoy bien', ['feel'], { not: CHEER, ok: ['care'] }],
   ['no entiendo nada', ['deflect', 'unclear', 'feel'], { not: CHEER }],
   ['ni idea', ['deflect', 'unclear', 'yesno'], { not: CHEER }],
   // simple past, trips, sights, food, friends, weather, health, busy, learning

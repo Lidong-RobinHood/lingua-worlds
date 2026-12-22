@@ -28,7 +28,7 @@ const SET: TurnProbe[] = [
   ['je veux pas aller au cinéma', ['*'], { not: CHEER }],
   ['je vais jamais à la salle de sport', ['*'], { not: CHEER }],
   ['j’ai pas de frères', ['*'], { not: /frères|soeurs|sœurs/ }],
-  ['aujourdhui je vais pas bien', ['feel'], { not: CHEER }],
+  ['aujourdhui je vais pas bien', ['feel'], { not: CHEER, ok: ['care'] }],
   ['je comprends rien', ['deflect', 'unclear', 'feel'], { not: CHEER }],
   ['aucune idée', ['deflect', 'unclear', 'yesno'], { not: CHEER }],
   ['hier je suis allé à Paris', ['react'], { topic: 'travel' }],

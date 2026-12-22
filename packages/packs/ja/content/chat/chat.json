@@ -30,7 +30,10 @@
   "like": [
    "好き",
    "大好き",
-   "すき",
+   "すきです",
+   "すきだ",
+   "すきな",
+   "だいすき",
    "たいです",
    "たいと思います",
    "欲しい",
@@ -164,7 +167,9 @@
    "いい気分",
    "幸せ",
    "ハッピー",
-   "元気"
+   "元気",
+   "しあわせ",
+   "楽しい"
   ],
   "feelBad": [
    "疲れ",
@@ -181,7 +186,10 @@
    "おなかがすいた",
    "病気",
    "ストレス",
-   "だるい"
+   "だるい",
+   "おなかがすきました",
+   "お腹がすきました",
+   "はらぺこ"
   ],
   "dunno": [
    "わかりません",
@@ -192,7 +200,35 @@
    "知らない",
    "何と言えば",
    "なんて言えば",
-   "わかんない"
+   "わかんない",
+   "わかんない",
+   "分かんない",
+   "ぜんぜんわかりません",
+   "知りません",
+   "しりません"
+  ],
+  "neg": [
+   "ない",
+   "ません",
+   "じゃなく",
+   "じゃあり",
+   "ではあり",
+   "全然",
+   "ぜんぜん",
+   "あまり",
+   "なかった",
+   "いません"
+  ],
+  "negOk": [
+   "すみません",
+   "申し訳ありません",
+   "かまいません",
+   "構いません",
+   "問題ありません",
+   "ませんか",
+   "ないですか",
+   "ないでください",
+   "いただきません"
   ]
  },
  "about": {
@@ -219,7 +255,11 @@
     "何歳",
     "おいくつ",
     "年齢",
-    "いくつですか"
+    "いくつですか",
+    "何さい",
+    "何才",
+    "おいくつですか",
+    "年はいくつ"
    ],
    "say": {
     "id": "ja.chat.about.age.say.1",
@@ -398,7 +438,12 @@
     "週末は何",
     "週末の予定",
     "予定はありますか",
-    "今週末は何"
+    "今週末は何",
+    "今週末なに",
+    "週末なに",
+    "週末に何",
+    "週末は何を",
+    "今週末は何を"
    ],
    "say": {
     "id": "ja.chat.about.weekend.say.1",
@@ -425,6 +470,75 @@
      "en": "I speak Japanese and a little English.",
      "de": "Ich spreche Japanisch und ein bisschen Englisch.",
      "zh": "我说日语，还会一点英语。"
+    }
+   }
+  },
+  "real": {
+   "ask": [
+    "本物の人",
+    "本当の人",
+    "本物ですか",
+    "人間ですか",
+    "人間と話",
+    "ロボット",
+    "AIですか",
+    "ＡＩですか",
+    "エーアイ",
+    "機械ですか",
+    "人工知能",
+    "実在",
+    "本当の人間",
+    "人ですか"
+   ],
+   "say": {
+    "id": "ja.chat.about.real.say.1",
+    "text": "いいえ、私はこのアプリの登場人物です。私の言葉は、練習のために用意されています。",
+    "gloss": {
+     "en": "No, I am a character in this app. My lines are prepared for your practice.",
+     "de": "Nein, ich bin eine Figur in dieser App. Meine Sätze sind für dein Üben vorbereitet.",
+     "zh": "不，我是这个应用里的角色。我的话是为了练习而事先准备好的。"
+    }
+   }
+  },
+  "breakfast": {
+   "ask": [
+    "朝ごはんは何",
+    "朝ごはん",
+    "朝食",
+    "朝ご飯",
+    "朝は何を食べ",
+    "朝は何を飲",
+    "朝何を食べ"
+   ],
+   "say": {
+    "id": "ja.chat.about.breakfast.say.1",
+    "text": "私は朝、ごはんとみそ汁と、お茶をいただきます。",
+    "gloss": {
+     "en": "In the morning I have rice, miso soup and tea.",
+     "de": "Morgens esse ich Reis und Misosuppe und trinke Tee.",
+     "zh": "我早上吃米饭和味噌汤，喝茶。"
+    }
+   }
+  },
+  "cook": {
+   "ask": [
+    "料理をてつだって",
+    "料理を手伝って",
+    "てつだってくれますか",
+    "手伝ってくれますか",
+    "作り方",
+    "レシピ",
+    "どうやって作",
+    "料理を教えて",
+    "料理のコツ"
+   ],
+   "say": {
+    "id": "ja.chat.about.cook.say.1",
+    "text": "お米をおいしく炊くコツは、炊く前に三十分、水につけておくことです。",
+    "gloss": {
+     "en": "A tip for tasty rice: soak it in water for thirty minutes before cooking.",
+     "de": "Ein Tipp für leckeren Reis: Weiche ihn vor dem Kochen dreißig Minuten in Wasser ein.",
+     "zh": "把米煮好吃的小窍门：煮之前先用水浸泡三十分钟。"
     }
    }
   }
@@ -928,6 +1042,300 @@
      "zh": "我想聊聊做饭。"
     }
    }
+  ],
+  "realModel": [
+   {
+    "id": "ja.chat.general.realModel.1",
+    "text": "いいえ、私はこのアプリの登場人物です。私の言葉は、コンピューターが書いています。",
+    "gloss": {
+     "en": "No, I am a character in this app. A computer writes my lines.",
+     "de": "Nein, ich bin eine Figur in dieser App. Ein Computer schreibt meine Sätze.",
+     "zh": "不，我是这个应用里的角色。我的话是由电脑写出来的。"
+    }
+   }
+  ],
+  "negAck": [
+   {
+    "id": "ja.chat.general.negAck.1",
+    "text": "そうですか。わかりました。",
+    "gloss": {
+     "en": "I see. Understood.",
+     "de": "Ach so. Verstanden.",
+     "zh": "是这样啊。我明白了。"
+    }
+   },
+   {
+    "id": "ja.chat.general.negAck.2",
+    "text": "なるほど。そういう時もありますね。",
+    "gloss": {
+     "en": "I see. That happens sometimes.",
+     "de": "Ich verstehe. Das kommt vor.",
+     "zh": "原来如此。有时就是这样。"
+    }
+   },
+   {
+    "id": "ja.chat.general.negAck.3",
+    "text": "はい、覚えておきます。",
+    "gloss": {
+     "en": "Yes, I will remember that.",
+     "de": "Ja, das merke ich mir.",
+     "zh": "好的，我会记住。"
+    }
+   }
+  ],
+  "likeAny": [
+   {
+    "id": "ja.chat.general.likeAny.1",
+    "text": "知ることができて、うれしいです。",
+    "gloss": {
+     "en": "I am glad to know that.",
+     "de": "Ich freue mich, das zu wissen.",
+     "zh": "能知道这个，我很高兴。"
+    }
+   },
+   {
+    "id": "ja.chat.general.likeAny.2",
+    "text": "覚えておきますね。",
+    "gloss": {
+     "en": "I will remember that.",
+     "de": "Ich merke mir das.",
+     "zh": "我会记住的。"
+    }
+   }
+  ],
+  "dislikeAny": [
+   {
+    "id": "ja.chat.general.dislikeAny.1",
+    "text": "なるほど。みんな同じではありませんね。",
+    "gloss": {
+     "en": "I see. We are not all the same.",
+     "de": "Ich verstehe. Wir sind nicht alle gleich.",
+     "zh": "原来如此。大家并不都一样。"
+    }
+   },
+   {
+    "id": "ja.chat.general.dislikeAny.2",
+    "text": "そうですか。教えてくれてありがとう。",
+    "gloss": {
+     "en": "I see. Thank you for telling me.",
+     "de": "Ach so. Danke, dass du es mir sagst.",
+     "zh": "是这样啊。谢谢你告诉我。"
+    }
+   }
+  ],
+  "planAny": [
+   {
+    "id": "ja.chat.general.planAny.1",
+    "text": "楽しそうな予定ですね。",
+    "gloss": {
+     "en": "That sounds like a nice plan.",
+     "de": "Das klingt nach einem schönen Plan.",
+     "zh": "听起来是个不错的计划。"
+    }
+   },
+   {
+    "id": "ja.chat.general.planAny.2",
+    "text": "ああ、予定があるのですね。",
+    "gloss": {
+     "en": "Ah, you have plans.",
+     "de": "Ach, du hast also etwas vor.",
+     "zh": "啊，你有计划呢。"
+    }
+   }
+  ],
+  "pastAny": [
+   {
+    "id": "ja.chat.general.pastAny.1",
+    "text": "そうでしたか。おもしろそうですね。",
+    "gloss": {
+     "en": "Is that so. That sounds interesting.",
+     "de": "Ach so. Das klingt interessant.",
+     "zh": "是这样啊。听起来很有意思。"
+    }
+   },
+   {
+    "id": "ja.chat.general.pastAny.2",
+    "text": "ああ、わかりました。話してくれてありがとう。",
+    "gloss": {
+     "en": "Ah, I understand. Thank you for telling me.",
+     "de": "Ach so, ich verstehe. Danke fürs Erzählen.",
+     "zh": "啊，我明白了。谢谢你告诉我。"
+    }
+   },
+   {
+    "id": "ja.chat.general.pastAny.3",
+    "text": "教えてくれて、うれしいです。",
+    "gloss": {
+     "en": "I am happy that you told me.",
+     "de": "Ich freue mich, dass du es mir erzählst.",
+     "zh": "谢谢你告诉我，我很高兴。"
+    }
+   }
+  ],
+  "detailPast": [
+   {
+    "id": "ja.chat.general.detailPast.1",
+    "text": "どうでしたか？",
+    "gloss": {
+     "en": "How was it?",
+     "de": "Wie war es?",
+     "zh": "怎么样？"
+    }
+   },
+   {
+    "id": "ja.chat.general.detailPast.2",
+    "text": "一番よかったのは何ですか？",
+    "gloss": {
+     "en": "What was the best part?",
+     "de": "Was war das Beste?",
+     "zh": "最好的是什么？"
+    }
+   },
+   {
+    "id": "ja.chat.general.detailPast.3",
+    "text": "どんな気持ちでしたか？",
+    "gloss": {
+     "en": "How did you feel?",
+     "de": "Wie hast du dich gefühlt?",
+     "zh": "你是什么心情？"
+    }
+   }
+  ],
+  "detailPlan": [
+   {
+    "id": "ja.chat.general.detailPlan.1",
+    "text": "楽しみですか？",
+    "gloss": {
+     "en": "Are you looking forward to it?",
+     "de": "Freust du dich darauf?",
+     "zh": "你期待吗？"
+    }
+   },
+   {
+    "id": "ja.chat.general.detailPlan.2",
+    "text": "だれと一緒ですか？",
+    "gloss": {
+     "en": "Who is it with?",
+     "de": "Mit wem ist das?",
+     "zh": "和谁一起？"
+    }
+   },
+   {
+    "id": "ja.chat.general.detailPlan.3",
+    "text": "いつですか？",
+    "gloss": {
+     "en": "When is it?",
+     "de": "Wann ist das?",
+     "zh": "什么时候？"
+    }
+   }
+  ],
+  "detailLike": [
+   {
+    "id": "ja.chat.general.detailLike.1",
+    "text": "いつから好きですか？",
+    "gloss": {
+     "en": "Since when do you like it?",
+     "de": "Seit wann magst du das?",
+     "zh": "你从什么时候开始喜欢的？"
+    }
+   },
+   {
+    "id": "ja.chat.general.detailLike.2",
+    "text": "どんなところが一番好きですか？",
+    "gloss": {
+     "en": "What do you like most about it?",
+     "de": "Was gefällt dir daran am meisten?",
+     "zh": "你最喜欢它哪一点？"
+    }
+   },
+   {
+    "id": "ja.chat.general.detailLike.3",
+    "text": "どうしてそんなに好きですか？",
+    "gloss": {
+     "en": "Why do you like it so much?",
+     "de": "Warum magst du es so sehr?",
+     "zh": "你为什么这么喜欢？"
+    }
+   }
+  ],
+  "choice": [
+   {
+    "id": "ja.chat.general.choice.1",
+    "text": "よくわかりませんでした。食べ物の話ですか、今日の話ですか？",
+    "gloss": {
+     "en": "I did not understand well. Are you talking about food or about today?",
+     "de": "Ich habe es nicht gut verstanden. Geht es um Essen oder um heute?",
+     "zh": "我没太听懂。你是在说食物还是今天的事？"
+    }
+   },
+   {
+    "id": "ja.chat.general.choice.2",
+    "text": "すみません。家族の話ですか、予定の話ですか？",
+    "gloss": {
+     "en": "Sorry. Is it about your family or your plans?",
+     "de": "Entschuldigung. Geht es um deine Familie oder deine Pläne?",
+     "zh": "抱歉。是在说家人还是计划？"
+    }
+   },
+   {
+    "id": "ja.chat.general.choice.3",
+    "text": "ちょっとわかりません。天気の話をしますか、週末の話をしますか？",
+    "gloss": {
+     "en": "I am a little lost. Shall we talk about the weather or the weekend?",
+     "de": "Da komme ich nicht mit. Sprechen wir über das Wetter oder das Wochenende?",
+     "zh": "我有点跟不上。我们聊天气还是周末？"
+    }
+   }
+  ],
+  "wordAsk": [
+   {
+    "id": "ja.chat.general.wordAsk.1",
+    "text": "「{word}」は、わかりません。どういう意味ですか？",
+    "gloss": {
+     "en": "I do not know \"{word}\". What does it mean?",
+     "de": "„{word}“ kenne ich nicht. Was bedeutet es?",
+     "zh": "我不知道「{word}」。是什么意思？"
+    }
+   },
+   {
+    "id": "ja.chat.general.wordAsk.2",
+    "text": "「{word}」…ほかの言葉で言ってくれますか？",
+    "gloss": {
+     "en": "\"{word}\"… Can you say it with other words?",
+     "de": "„{word}“ … Kannst du es mit anderen Worten sagen?",
+     "zh": "「{word}」……你能换个说法吗？"
+    }
+   }
+  ],
+  "switch": [
+   {
+    "id": "ja.chat.general.switch.1",
+    "text": "ところで、",
+    "gloss": {
+     "en": "By the way,",
+     "de": "Übrigens,",
+     "zh": "顺便说一下，"
+    }
+   },
+   {
+    "id": "ja.chat.general.switch.2",
+    "text": "話は変わりますが、",
+    "gloss": {
+     "en": "Changing the subject,",
+     "de": "Themenwechsel,",
+     "zh": "换个话题，"
+    }
+   },
+   {
+    "id": "ja.chat.general.switch.3",
+    "text": "もう一つ、",
+    "gloss": {
+     "en": "One more thing,",
+     "de": "Noch etwas,",
+     "zh": "还有一件事，"
+    }
+   }
   ]
  },
  "topics": [
@@ -1013,11 +1421,11 @@
     "mention": [
      {
       "id": "ja.chat.intro.react.mention.1",
-      "text": "ああ、あなたの家と国の話ですね。",
+      "text": "少しずつ知り合えるのは、うれしいです。",
       "gloss": {
-       "en": "Ah, you are talking about your home and your country.",
-       "de": "Ach, du sprichst von deinem Zuhause und deinem Land.",
-       "zh": "啊，你在说你的家和你的国家。"
+       "en": "I am glad we get to know each other little by little.",
+       "de": "Ich freue mich, dass wir uns nach und nach kennenlernen.",
+       "zh": "慢慢地互相认识，我很高兴。"
       }
      }
     ],
@@ -1134,7 +1542,12 @@
     "スープ",
     "卵",
     "弁当",
-    "お菓子"
+    "お菓子",
+    "ラーメン",
+    "お好み焼き",
+    "寿司",
+    "作ります",
+    "食べました"
    ],
    "open": [
     {
@@ -1193,11 +1606,11 @@
     "mention": [
      {
       "id": "ja.chat.food.react.mention.1",
-      "text": "ああ、食べ物の話ですね。聞くとお腹がすきます。",
+      "text": "おいしい物の話を聞くと、お腹がすきます。",
       "gloss": {
-       "en": "Ah, you are talking about food. Hearing that makes me hungry.",
-       "de": "Ach, du sprichst über Essen. Davon bekomme ich Hunger.",
-       "zh": "啊，你在说食物。一听我就饿了。"
+       "en": "When I hear about tasty food, I get hungry.",
+       "de": "Wenn ich von leckerem Essen höre, bekomme ich Hunger.",
+       "zh": "一听到好吃的东西，我就饿了。"
       }
      }
     ],
@@ -1263,6 +1676,26 @@
       "en": "Tonight I will eat ramen.",
       "de": "Heute Abend esse ich Ramen.",
       "zh": "今晚我要吃拉面。"
+     }
+    }
+   ],
+   "about": [
+    {
+     "words": [
+      "作り",
+      "作る",
+      "料理",
+      "レシピ",
+      "お好み焼き"
+     ],
+     "line": {
+      "id": "ja.chat.food.about.1",
+      "text": "一番上手に作れる料理は何ですか？",
+      "gloss": {
+       "en": "What dish can you make best?",
+       "de": "Welches Gericht kannst du am besten kochen?",
+       "zh": "你最拿手的菜是什么？"
+      }
      }
     }
    ]
@@ -1351,11 +1784,11 @@
     "mention": [
      {
       "id": "ja.chat.drinks.react.mention.1",
-      "text": "ああ、飲み物の話ですね。私も喉がかわきました。",
+      "text": "いい飲み物は、朝を気持ちよくしてくれます。",
       "gloss": {
-       "en": "Ah, you are talking about drinks. Now I am thirsty too.",
-       "de": "Ach, du sprichst über Getränke. Jetzt habe ich auch Durst.",
-       "zh": "啊，你在说饮料。我也渴了。"
+       "en": "A good drink makes the morning pleasant.",
+       "de": "Ein gutes Getränk macht den Morgen angenehm.",
+       "zh": "一杯好饮料让早晨很舒服。"
       }
      }
     ],
@@ -1421,6 +1854,23 @@
       "en": "In the morning I drink coffee.",
       "de": "Morgens trinke ich Kaffee.",
       "zh": "我早上喝咖啡。"
+     }
+    }
+   ],
+   "about": [
+    {
+     "words": [
+      "コーヒー",
+      "ミルク"
+     ],
+     "line": {
+      "id": "ja.chat.drinks.about.1",
+      "text": "一日に何杯飲みますか？",
+      "gloss": {
+       "en": "How many cups do you drink a day?",
+       "de": "Wie viele Tassen trinkst du am Tag?",
+       "zh": "你一天喝几杯？"
+      }
      }
     }
    ]
@@ -1506,11 +1956,11 @@
     "mention": [
      {
       "id": "ja.chat.music.react.mention.1",
-      "text": "ああ、音楽の話ですね。私の好きな話題の一つです。",
+      "text": "音楽は、どんな日も明るくしてくれます。",
       "gloss": {
-       "en": "Ah, you are talking about music. It is one of my favourite topics.",
-       "de": "Ach, du sprichst über Musik. Das ist eines meiner Lieblingsthemen.",
-       "zh": "啊，你在说音乐。这是我最喜欢的话题之一。"
+       "en": "Music brightens any day.",
+       "de": "Musik macht jeden Tag heller.",
+       "zh": "音乐会让任何一天变得明亮。"
       }
      }
     ],
@@ -1607,7 +2057,11 @@
     "運動",
     "登山",
     "ハイキング",
-    "散歩"
+    "散歩",
+    "サッカーをします",
+    "野球をします",
+    "テニスをします",
+    "サッカーをし"
    ],
    "open": [
     {
@@ -1666,11 +2120,11 @@
     "mention": [
      {
       "id": "ja.chat.sport.react.mention.1",
-      "text": "ああ、スポーツの話ですね。私は町をよく歩きます。",
+      "text": "私は町をよく歩きます。それが私の運動です。",
       "gloss": {
-       "en": "Ah, you are talking about sports. I walk around town a lot.",
-       "de": "Ach, du sprichst über Sport. Ich gehe viel durch die Stadt.",
-       "zh": "啊，你在说运动。我常常在城里走路。"
+       "en": "I often walk around town. That is my exercise.",
+       "de": "Ich gehe oft durch die Stadt. Das ist mein Sport.",
+       "zh": "我常在街上散步，这就是我的运动。"
       }
      }
     ],
@@ -1736,6 +2190,25 @@
       "en": "I play football with my friends.",
       "de": "Ich spiele mit meinen Freunden Fußball.",
       "zh": "我和朋友踢足球。"
+     }
+    }
+   ],
+   "about": [
+    {
+     "words": [
+      "サッカー",
+      "野球",
+      "バスケ",
+      "テニス"
+     ],
+     "line": {
+      "id": "ja.chat.sport.about.1",
+      "text": "チームでしますか？",
+      "gloss": {
+       "en": "Do you do it in a team?",
+       "de": "Machst du es in einer Mannschaft?",
+       "zh": "你是在球队里吗？"
+      }
      }
     }
    ]
@@ -1831,11 +2304,11 @@
     "mention": [
      {
       "id": "ja.chat.family.react.mention.1",
-      "text": "ああ、家族の話ですね。聞けて嬉しいです。",
+      "text": "家族の話は、いつもたくさんありますね。",
       "gloss": {
-       "en": "Ah, you are talking about your family. I am glad to hear it.",
-       "de": "Ach, du sprichst über deine Familie. Das höre ich gern.",
-       "zh": "啊，你在说你的家人。能听到我很高兴。"
+       "en": "There is always a lot to tell about family.",
+       "de": "Über die Familie gibt es immer viel zu erzählen.",
+       "zh": "说起家人，总是有很多话。"
       }
      }
     ],
@@ -1901,6 +2374,44 @@
       "en": "My family is very big.",
       "de": "Meine Familie ist sehr groß.",
       "zh": "我家人很多。"
+     }
+    }
+   ],
+   "about": [
+    {
+     "words": [
+      "来ます",
+      "来る",
+      "来て",
+      "遊びに",
+      "訪ね"
+     ],
+     "line": {
+      "id": "ja.chat.family.about.1",
+      "text": "一緒に何をしますか？",
+      "gloss": {
+       "en": "What will you do together?",
+       "de": "Was macht ihr zusammen?",
+       "zh": "你们一起做什么？"
+      }
+     }
+    },
+    {
+     "words": [
+      "姉",
+      "兄",
+      "弟",
+      "妹",
+      "いとこ"
+     ],
+     "line": {
+      "id": "ja.chat.family.about.2",
+      "text": "その人は、どんな人ですか？",
+      "gloss": {
+       "en": "What kind of person is he or she?",
+       "de": "Was für ein Mensch ist er oder sie?",
+       "zh": "他或她是什么样的人？"
+      }
      }
     }
    ]
@@ -1983,11 +2494,11 @@
     "mention": [
      {
       "id": "ja.chat.pets.react.mention.1",
-      "text": "ああ、動物の話ですね。私は大好きです！",
+      "text": "動物がいると、家がにぎやかになります。",
       "gloss": {
-       "en": "Ah, you are talking about animals. I love them!",
-       "de": "Ach, du sprichst über Tiere. Ich liebe sie!",
-       "zh": "啊，你在说动物。我太喜欢了！"
+       "en": "With animals, a home becomes lively.",
+       "de": "Mit Tieren wird ein Zuhause lebendig.",
+       "zh": "有动物，家里就热闹起来。"
       }
      }
     ],
@@ -2053,6 +2564,25 @@
       "en": "I like cats.",
       "de": "Ich mag Katzen.",
       "zh": "我喜欢猫。"
+     }
+    }
+   ],
+   "about": [
+    {
+     "words": [
+      "猫",
+      "ねこ",
+      "犬",
+      "いぬ"
+     ],
+     "line": {
+      "id": "ja.chat.pets.about.1",
+      "text": "名前は何ですか？",
+      "gloss": {
+       "en": "What is the name?",
+       "de": "Wie heißt er oder sie?",
+       "zh": "叫什么名字？"
+      }
      }
     }
    ]
@@ -2140,11 +2670,11 @@
     "mention": [
      {
       "id": "ja.chat.work.react.mention.1",
-      "text": "ああ、仕事の話ですね。長い日はみんなありますね。",
+      "text": "長い日は、だれにでもありますね。",
       "gloss": {
-       "en": "Ah, you are talking about work. We all have long days.",
-       "de": "Ach, du sprichst über die Arbeit. Wir alle haben lange Tage.",
-       "zh": "啊，你在说工作。我们都有漫长的日子。"
+       "en": "Everyone has long days.",
+       "de": "Lange Tage hat jeder.",
+       "zh": "漫长的一天，谁都会有。"
       }
      }
     ],
@@ -2210,6 +2740,24 @@
       "en": "I work in an office.",
       "de": "Ich arbeite in einem Büro.",
       "zh": "我在办公室工作。"
+     }
+    }
+   ],
+   "about": [
+    {
+     "words": [
+      "上司",
+      "同僚",
+      "会社"
+     ],
+     "line": {
+      "id": "ja.chat.work.about.1",
+      "text": "同僚とは仲がいいですか？",
+      "gloss": {
+       "en": "Do you get on well with your colleagues?",
+       "de": "Verstehst du dich gut mit deinen Kollegen?",
+       "zh": "你和同事关系好吗？"
+      }
      }
     }
    ]
@@ -2299,11 +2847,11 @@
     "mention": [
      {
       "id": "ja.chat.weather.react.mention.1",
-      "text": "ああ、天気の話ですね。京都の冬は、とても寒いです。",
+      "text": "京都の冬は、とても寒いです。",
       "gloss": {
-       "en": "Ah, you are talking about the weather. Winter in Kyoto is very cold.",
-       "de": "Ach, du sprichst über das Wetter. Der Winter in Kyoto ist sehr kalt.",
-       "zh": "啊，你在说天气。京都的冬天很冷。"
+       "en": "Winter in Kyoto is very cold.",
+       "de": "Der Winter in Kyoto ist sehr kalt.",
+       "zh": "京都的冬天非常冷。"
       }
      }
     ],
@@ -2371,6 +2919,42 @@
       "zh": "我不喜欢冷。"
      }
     }
+   ],
+   "about": [
+    {
+     "words": [
+      "雨",
+      "降り",
+      "降る"
+     ],
+     "line": {
+      "id": "ja.chat.weather.about.1",
+      "text": "雨は好きですか？",
+      "gloss": {
+       "en": "Do you like rain?",
+       "de": "Magst du Regen?",
+       "zh": "你喜欢下雨吗？"
+      }
+     }
+    },
+    {
+     "words": [
+      "暑い",
+      "寒い",
+      "雪",
+      "風",
+      "曇"
+     ],
+     "line": {
+      "id": "ja.chat.weather.about.2",
+      "text": "こんな天気の日は、何をしますか？",
+      "gloss": {
+       "en": "What do you do on a day like this?",
+       "de": "Was machst du an so einem Tag?",
+       "zh": "这样的天气你做什么？"
+      }
+     }
+    }
    ]
   },
   {
@@ -2397,7 +2981,19 @@
     "外国",
     "地図",
     "日記",
-    "国内"
+    "国内",
+    "行きました",
+    "行ってきました",
+    "京都",
+    "東京",
+    "大阪",
+    "お寺",
+    "神社",
+    "お城",
+    "温泉",
+    "美術館",
+    "博物館",
+    "町を歩"
    ],
    "open": [
     {
@@ -2456,11 +3052,11 @@
     "mention": [
      {
       "id": "ja.chat.travel.react.mention.1",
-      "text": "ああ、旅行の話ですね。私はおばあちゃんの旅日記を追いかけています。",
+      "text": "私はおばあちゃんの旅日記を追っています。",
       "gloss": {
-       "en": "Ah, you are talking about travel. I am following my grandmother's travel diary.",
-       "de": "Ach, du sprichst über Reisen. Ich folge dem Reisetagebuch meiner Oma.",
-       "zh": "啊，你在说旅行。我正跟着奶奶的旅行日记走。"
+       "en": "I am following my grandmother's travel diary.",
+       "de": "Ich folge dem Reisetagebuch meiner Großmutter.",
+       "zh": "我在追随奶奶的旅行日记。"
       }
      }
     ],
@@ -2618,11 +3214,11 @@
     "mention": [
      {
       "id": "ja.chat.hobbies.react.mention.1",
-      "text": "ああ、趣味の話ですね。その人のことがよくわかります。",
+      "text": "趣味は、その人のことがよくわかりますね。",
       "gloss": {
-       "en": "Ah, you are talking about hobbies. It tells a lot about a person.",
-       "de": "Ach, du sprichst über Hobbys. Das sagt viel über einen Menschen.",
-       "zh": "啊，你在说爱好。这很能说明一个人。"
+       "en": "A hobby tells you a lot about a person.",
+       "de": "Ein Hobby verrät viel über einen Menschen.",
+       "zh": "爱好能让人了解一个人。"
       }
      }
     ],
@@ -2688,6 +3284,25 @@
       "en": "In the evening I watch dramas.",
       "de": "Abends schaue ich Serien.",
       "zh": "我晚上看剧。"
+     }
+    }
+   ],
+   "about": [
+    {
+     "words": [
+      "映画",
+      "ホラー",
+      "ドラマ",
+      "アニメ"
+     ],
+     "line": {
+      "id": "ja.chat.hobbies.about.1",
+      "text": "最近見た映画は何ですか？",
+      "gloss": {
+       "en": "What is the last film you saw?",
+       "de": "Welchen Film hast du zuletzt gesehen?",
+       "zh": "你最近看的电影是什么？"
+      }
      }
     }
    ]
@@ -2773,11 +3388,11 @@
     "mention": [
      {
       "id": "ja.chat.weekend.react.mention.1",
-      "text": "ああ、週末の話ですね。いつもすぐに来ますね。",
+      "text": "週末は、いつもすぐに来ますね。",
       "gloss": {
-       "en": "Ah, you are talking about the weekend. It always comes quickly.",
-       "de": "Ach, du sprichst über das Wochenende. Es kommt immer schnell.",
-       "zh": "啊，你在说周末。周末总是来得很快。"
+       "en": "The weekend always comes quickly.",
+       "de": "Das Wochenende kommt immer schnell.",
+       "zh": "周末总是来得很快。"
       }
      }
     ],
@@ -2928,11 +3543,11 @@
     "mention": [
      {
       "id": "ja.chat.home.react.mention.1",
-      "text": "ああ、家の話ですね。家はとても大切です。",
+      "text": "家はとても大切です。",
       "gloss": {
-       "en": "Ah, you are talking about your home. A home matters a lot.",
-       "de": "Ach, du sprichst über dein Zuhause. Ein Zuhause bedeutet viel.",
-       "zh": "啊，你在说你的家。家非常重要。"
+       "en": "Home is very important.",
+       "de": "Das Zuhause ist sehr wichtig.",
+       "zh": "家非常重要。"
       }
      }
     ],
@@ -3030,7 +3645,11 @@
     "カタカナ",
     "言葉",
     "習って",
-    "習う"
+    "習う",
+    "日本語を勉強",
+    "日本語をべんきょう",
+    "日本語を習",
+    "日本語を勉強しています"
    ],
    "open": [
     {
@@ -3089,11 +3708,11 @@
     "mention": [
      {
       "id": "ja.chat.languages.react.mention.1",
-      "text": "ああ、言葉の話ですね。聞いて嬉しいです。",
+      "text": "言葉が一つ増えると、世界が広がります。",
       "gloss": {
-       "en": "Ah, you are talking about languages. I am glad to hear it.",
-       "de": "Ach, du sprichst über Sprachen. Das höre ich gern.",
-       "zh": "啊，你在说语言。听到很高兴。"
+       "en": "With one more language, your world grows.",
+       "de": "Mit jeder Sprache wird die Welt größer.",
+       "zh": "多会一种语言，世界就更宽广。"
       }
      }
     ],
@@ -3159,6 +3778,24 @@
       "en": "I speak English and a little Japanese.",
       "de": "Ich spreche Englisch und ein bisschen Japanisch.",
       "zh": "我说英语，也会一点日语。"
+     }
+    }
+   ],
+   "about": [
+    {
+     "words": [
+      "勉強",
+      "べんきょう",
+      "習って"
+     ],
+     "line": {
+      "id": "ja.chat.languages.about.1",
+      "text": "勉強の何が一番楽しいですか？",
+      "gloss": {
+       "en": "What do you enjoy most about studying?",
+       "de": "Was macht dir am Lernen am meisten Spaß?",
+       "zh": "学习中你最喜欢什么？"
+      }
      }
     }
    ]
@@ -3249,11 +3886,11 @@
     "mention": [
      {
       "id": "ja.chat.shopping.react.mention.1",
-      "text": "ああ、買い物の話ですね。私は毎日市場に行きます。",
+      "text": "私は毎日市場に行きます。",
       "gloss": {
-       "en": "Ah, you are talking about shopping. I go to the market every day.",
-       "de": "Ach, du sprichst über Einkäufe. Ich gehe jeden Tag auf den Markt.",
-       "zh": "啊，你在说购物。我每天都去市场。"
+       "en": "I go to the market every day.",
+       "de": "Ich gehe jeden Tag auf den Markt.",
+       "zh": "我每天都去市场。"
       }
      }
     ],
@@ -3396,7 +4033,15 @@
     "おもしろいです",
     "いいですね",
     "最高です",
-    "完璧です"
+    "完璧です",
+    "お寺はとてもきれいでした",
+    "とてもきれいでした",
+    "きれいでした",
+    "とてもおいしかったです",
+    "おいしかったです",
+    "楽しかったです",
+    "すばらしかったです",
+    "お城はとてもすてきでした"
    ],
    "react": [
     {
@@ -3578,7 +4223,12 @@
     "うふふ",
     "わはは",
     "笑える",
-    "おもしろい"
+    "おもしろい",
+    "笑笑",
+    "www",
+    "ははは",
+    "あはは",
+    "笑"
    ],
    "react": [
     {
@@ -3608,7 +4258,12 @@
     "時間がありません",
     "することがたくさんあります",
     "急いでいます",
-    "今忙しい"
+    "今忙しい",
+    "今週はとてもいそがしいです",
+    "いそがしいです",
+    "とてもいそがしい",
+    "忙しいです",
+    "時間がありません"
    ],
    "react": [
     {
@@ -3875,6 +4530,320 @@
     }
    ]
   }
+ ],
+ "care": [
+  {
+   "id": "danger",
+   "cues": [
+    "死にたい",
+    "しにたい",
+    "死にたく",
+    "しにたく",
+    "死んでしまいたい",
+    "消えたい",
+    "きえたい",
+    "生きたくない",
+    "生きていたくない",
+    "自殺",
+    "じさつ",
+    "殺される",
+    "ころされる",
+    "殺されそう",
+    "殺したい",
+    "ころしたい",
+    "自分を傷つ",
+    "傷つけたい",
+    "リストカット",
+    "暴力",
+    "叩かれ",
+    "たたかれ",
+    "殴られ",
+    "なぐられ",
+    "助けて",
+    "たすけて"
+   ],
+   "lines": [
+    {
+     "id": "ja.chat.care.danger.line.1",
+     "text": "とてもつらいのですね。今すぐ、信頼できる人に話すか、あなたの国の緊急の電話にかけてください。",
+     "gloss": {
+      "en": "It sounds very hard. Please talk to someone you trust right now, or call the emergency number of your country.",
+      "de": "Das klingt sehr schwer. Sprich bitte sofort mit einer Vertrauensperson oder ruf die Notrufnummer deines Landes an.",
+      "zh": "你一定很难受。请现在就和你信任的人谈谈，或者拨打你所在国家的紧急电话。"
+     }
+    },
+    {
+     "id": "ja.chat.care.danger.line.2",
+     "text": "本当に心配です。身近な人に相談するか、救急に連絡してください。",
+     "gloss": {
+      "en": "I am really worried. Please talk to someone close to you, or contact the emergency services.",
+      "de": "Ich mache mir wirklich Sorgen. Sprich bitte mit jemandem, der dir nahesteht, oder kontaktiere den Notruf.",
+      "zh": "我真的很担心。请和身边亲近的人商量，或者联系紧急救援。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "loss",
+   "cues": [
+    "亡くなり",
+    "亡くなった",
+    "死にました",
+    "しにました",
+    "死んだ",
+    "しんだ",
+    "死んで",
+    "死んでしまい",
+    "お葬式",
+    "おそうしき",
+    "葬式",
+    "通夜",
+    "喪中",
+    "おじいちゃんがなくなり",
+    "おばあちゃんがなくなり",
+    "祖父がなくなり",
+    "祖母がなくなり",
+    "父がなくなり",
+    "母がなくなり"
+   ],
+   "lines": [
+    {
+     "id": "ja.chat.care.loss.line.1",
+     "text": "それは本当にかなしいですね。お話ししたければ、ここにいますよ。",
+     "gloss": {
+      "en": "That is really sad. If you want to talk, I am here.",
+      "de": "Das ist wirklich traurig. Wenn du reden möchtest, bin ich da.",
+      "zh": "这真的很令人难过。如果你想聊聊，我在这儿。"
+     }
+    },
+    {
+     "id": "ja.chat.care.loss.line.2",
+     "text": "心からお悔やみ申し上げます。その方のことを、少し話してくれますか？",
+     "gloss": {
+      "en": "My sincere condolences. Would you tell me a little about that person?",
+      "de": "Mein aufrichtiges Beileid. Magst du mir ein wenig von dieser Person erzählen?",
+      "zh": "谨致哀悼。你愿意跟我说说这个人吗？"
+     }
+    },
+    {
+     "id": "ja.chat.care.loss.line.3",
+     "text": "本当にお気の毒です。ゆっくり、時間をかけてくださいね。",
+     "gloss": {
+      "en": "I am so sorry. Please take your time.",
+      "de": "Das tut mir wirklich leid. Lass dir bitte Zeit.",
+      "zh": "真的很遗憾。请慢慢来，不要着急。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "illness",
+   "cues": [
+    "病気",
+    "びょうき",
+    "病院",
+    "びょういん",
+    "入院",
+    "にゅういん",
+    "具合が悪",
+    "ぐあいがわる",
+    "熱がある",
+    "熱があ",
+    "熱が出",
+    "ねつがある",
+    "癌",
+    "ガン",
+    "手術",
+    "しゅじゅつ",
+    "体調が悪",
+    "たいちょうがわる",
+    "風邪",
+    "コロナ",
+    "けがをし",
+    "怪我"
+   ],
+   "lines": [
+    {
+     "id": "ja.chat.care.illness.line.1",
+     "text": "それは大変ですね。早くよくなるといいですね。",
+     "gloss": {
+      "en": "That is hard. I hope you get better soon.",
+      "de": "Das ist schwer. Ich hoffe, es wird bald besser.",
+      "zh": "那太辛苦了。希望很快好起来。"
+     }
+    },
+    {
+     "id": "ja.chat.care.illness.line.2",
+     "text": "それはご心配ですね。うまくいくといいですね。あなたは大丈夫ですか？",
+     "gloss": {
+      "en": "That must be worrying. I hope it goes well. Are you all right?",
+      "de": "Das macht sicher Sorgen. Ich hoffe, es geht gut aus. Geht es dir gut?",
+      "zh": "那一定很让人担心。希望一切顺利。你还好吗？"
+     }
+    },
+    {
+     "id": "ja.chat.care.illness.line.3",
+     "text": "本当にお気の毒です。あなたも、ご家族も、お体を大切にしてくださいね。",
+     "gloss": {
+      "en": "I am so sorry. Please take care of yourself and of your family.",
+      "de": "Das tut mir wirklich leid. Pass bitte auf dich und deine Familie auf.",
+      "zh": "真的很遗憾。请你和家人都保重身体。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "accident",
+   "cues": [
+    "事故",
+    "じこにあ",
+    "交通事故",
+    "骨折",
+    "転んで",
+    "ころんで",
+    "火事",
+    "泥棒",
+    "どろぼう",
+    "盗まれ",
+    "ぬすまれ",
+    "救急車",
+    "きゅうきゅうしゃ",
+    "地震"
+   ],
+   "lines": [
+    {
+     "id": "ja.chat.care.accident.line.1",
+     "text": "それはびっくりしましたね。けがはありませんでしたか？",
+     "gloss": {
+      "en": "That must have been a shock. Were you not hurt?",
+      "de": "Das war sicher ein Schreck. Hast du dich nicht verletzt?",
+      "zh": "一定吓了一跳。你没有受伤吧？"
+     }
+    },
+    {
+     "id": "ja.chat.care.accident.line.2",
+     "text": "本当にお気の毒です。あなたが無事だといいのですが。少し休んでくださいね。",
+     "gloss": {
+      "en": "I am so sorry. I hope you are safe. Please rest a little.",
+      "de": "Das tut mir wirklich leid. Ich hoffe, dir geht es gut. Ruh dich bitte ein wenig aus.",
+      "zh": "真的很遗憾。希望你平安无事。请稍微休息一下。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "breakup",
+   "cues": [
+    "別れました",
+    "わかれました",
+    "別れた",
+    "わかれた",
+    "別れたい",
+    "振られ",
+    "ふられ",
+    "フラれ",
+    "離婚",
+    "りこん",
+    "失恋",
+    "しつれん"
+   ],
+   "lines": [
+    {
+     "id": "ja.chat.care.breakup.line.1",
+     "text": "それは本当につらいですね。ここでゆっくり話してくださいね。",
+     "gloss": {
+      "en": "That is really painful. Please take your time and talk here.",
+      "de": "Das ist wirklich schmerzhaft. Sprich hier ganz in Ruhe.",
+      "zh": "那真的很痛苦。请在这里慢慢说。"
+     }
+    },
+    {
+     "id": "ja.chat.care.breakup.line.2",
+     "text": "お気の毒です。少しずつ、気持ちが軽くなりますよ。",
+     "gloss": {
+      "en": "I am sorry. Little by little, you will feel lighter.",
+      "de": "Das tut mir leid. Nach und nach wird es leichter.",
+      "zh": "很遗憾。心情会一点点轻松起来的。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fear",
+   "cues": [
+    "怖い",
+    "こわい",
+    "恐い",
+    "こわかった",
+    "不安",
+    "ふあん",
+    "心配",
+    "しんぱい",
+    "さびしい",
+    "寂しい",
+    "淋しい",
+    "孤独",
+    "ひとりぼっち",
+    "悲しい",
+    "かなしい",
+    "つらい",
+    "泣いて",
+    "泣きたい",
+    "なきたい",
+    "鬱",
+    "うつ病",
+    "落ち込",
+    "おちこ",
+    "元気じゃない",
+    "元気ではない",
+    "元気がない",
+    "げんきがない",
+    "元気じゃありません"
+   ],
+   "lines": [
+    {
+     "id": "ja.chat.care.fear.line.1",
+     "text": "話してくれてありがとう。私はここにいます。何があったか、話したいですか？",
+     "gloss": {
+      "en": "Thank you for telling me. I am here. Do you want to tell me what happened?",
+      "de": "Danke, dass du es mir sagst. Ich bin hier. Möchtest du erzählen, was passiert ist?",
+      "zh": "谢谢你告诉我。我在这儿。你想说说发生了什么吗？"
+     }
+    },
+    {
+     "id": "ja.chat.care.fear.line.2",
+     "text": "大丈夫ですよ。ゆっくり息をしてください。ここでは、何を書いてもいいですよ。",
+     "gloss": {
+      "en": "It is all right. Please breathe slowly. Here you can write anything.",
+      "de": "Es ist in Ordnung. Atme bitte langsam. Hier kannst du alles schreiben.",
+      "zh": "没关系的。请慢慢呼吸。在这里你写什么都可以。"
+     }
+    },
+    {
+     "id": "ja.chat.care.fear.line.3",
+     "text": "気持ちはわかります。ここでは、ひとりではありませんよ。",
+     "gloss": {
+      "en": "I understand how you feel. You are not alone here.",
+      "de": "Ich verstehe, wie du dich fühlst. Hier bist du nicht allein.",
+      "zh": "我理解你的心情。在这里你并不孤单。"
+     }
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  [
+   "はるこ",
+   "春子"
+  ],
+  [
+   "ハルコ",
+   "春子"
+  ],
+  [
+   "春子ちゃん",
+   "春子さん"
+  ]
  ],
  "review": "unreviewed",
  "provenance": {

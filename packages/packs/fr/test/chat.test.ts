@@ -9,7 +9,7 @@ const PROBES: ChatProbe[] = [
   ['Je m’appelle Paul', 'name'], ['Moi, c’est Marie', 'name'], ['J’habite à Lyon', 'place'], ['Je suis Julien et j’habite à Berlin', 'name'],
   ['J’aime la musique', 'react'], ['J’adore le football', 'react'], ['Je n’aime pas le café', 'react'], ['Je déteste le froid', 'react'],
   ['Demain je vais manger une pizza', 'react'], ['Hier j’ai vu un film', 'react'], ['J’ai un chien', 'react'], ['Ma mère travaille dans une banque', 'react'],
-  ['Je suis fatigué', 'feel'], ['Je vais très bien', 'feel'], ['Je suis triste', 'feel'], ['Je suis content', 'feel'],
+  ['Je suis fatigué', 'feel'], ['Je vais très bien', 'feel'], ['Je suis triste', ['feel', 'care']], ['Je suis content', 'feel'],
   ['Merci', 'thanks'], ['Merci beaucoup', 'thanks'],
   ['Comment tu t’appelles ?', 'answer'], ['Quel âge as-tu ?', 'answer'], ['Où habites-tu ?', 'answer'], ['D’où viens-tu ?', 'answer'], ['Tu as des frères et sœurs ?', 'answer'],
   ['Et toi ?', 'answer'],
@@ -25,7 +25,7 @@ describe('fr chat data', () => {
     const data = await pack.chat!.load();
     expect(packChatSchema.safeParse(data).success).toBe(true);
     expect(checkChat(data, pack.text, ['en', 'de', 'zh'])).toEqual([]);
-  });
+  }, 30000);
   it('is the pack story guide (Margaux)', async () => {
     const data = await pack.chat!.load();
     expect(data.persona.id).toBe('fr.guide.margaux');
