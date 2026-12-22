@@ -44,7 +44,7 @@ const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRev
   { urlPattern: /\/assets\/portrait-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-portraits', expiration: { maxEntries: 16 } } },
   { urlPattern: /\/portraits\/[^/]+\/[^/]+\.webp$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-portraits', expiration: { maxEntries: 16 } } },
   // ADR-0106: the posters of the places seen last (about 85 KB each)
-  { urlPattern: /\/pictures\/[^/]+\/[^/]+\.webp$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pictures', expiration: { maxEntries: 8 } } },
+  { urlPattern: /\/pictures\/[^/]+\/[^/]+\.webp$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pictures', expiration: { maxEntries: 10 } } },
   { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: LIGHT_CACHES.clips, expiration: { maxEntries: LIGHT.clipMaxEntries, maxAgeSeconds: LIGHT.clipMaxAgeDays * 86400 } } },
 ];
 export default defineConfig({

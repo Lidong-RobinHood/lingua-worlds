@@ -26,7 +26,7 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
   it('every place has its painted poster, every poster belongs to a place, each at most 160 KB (ADR-0106)', () => {
     const dir = new URL('../picture/', import.meta.url);
     const files = readdirSync(dir).filter((f) => f.endsWith('.webp')).sort();
-    expect(journey.places.map((p) => p.picture).sort()).toEqual(files);
+    expect([journey.guide.picture, ...journey.places.map((p) => p.picture)].sort()).toEqual(files);
     for (const f of files) expect(readFileSync(new URL(f, dir)).length, f).toBeLessThanOrEqual(160_000);
   });
 

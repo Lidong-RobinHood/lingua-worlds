@@ -101,6 +101,8 @@
 .j-stamp .city { font-family: var(--font-text); font-weight: 800; }
 .j-stamp .place { font-family: var(--font-text); font-weight: 500; }
 
+.j-head { position: relative; flex: none; display: inline-grid; }
+.j-head .j-poster { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; border: 1.5px solid var(--c-line); }
 .j-portrait .bg { fill: var(--c-surface-2); }
 .j-portrait .frame { fill: none; stroke: var(--c-line); stroke-width: 2; }
 

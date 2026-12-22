@@ -101,6 +101,8 @@ export interface PackGuide {
   /** Who she or he is, per support language ("your neighbour in …"). */
   role: Record<string, string>;
   portrait: GuidePortrait;
+  /** ADR-0106: the painted head (`pictures/<lang>/<file>`), shown over the drawn one when it has arrived. */
+  picture?: string;
   /** Invitations in the target language with translations; `placeId` ties a line to one place. */
   greetings: (JourneyText & { id: string; placeId?: string })[];
 }

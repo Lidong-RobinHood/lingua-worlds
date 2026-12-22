@@ -10,6 +10,7 @@ import { Icon } from '../../ui/components/Icon';
 import { GuidePortrait } from '../../ui/components/journey/Parts';
 import { glossOf } from '../../ui/components/journey/vars';
 import { useJourney } from './context';
+import { posterUrl } from './posterUrl';
 
 export function GuideCard({ entry, guide, line, variety }: { entry: PackEntry; guide: PackGuide; line: JourneyText; /** ADR-0078: the place's variety */ variety?: string | undefined }) {
   const s = useServices();
@@ -35,7 +36,7 @@ export function GuideCard({ entry, guide, line, variety }: { entry: PackEntry; g
   const name = glossOf(guide.name, readerLangs);
   return (
     <section className="j-guide" data-testid="guide">
-      <GuidePortrait parts={guide.portrait} />
+      <GuidePortrait parts={guide.portrait} picture={posterUrl(s, entry.pack.manifest.lang, guide)} />
       <div>
         <p className="j-guide-who">
           <strong>
