@@ -1,0 +1,830 @@
+{
+ "version": 1,
+ "topic": "sport",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "tameshita-supootsu",
+   "level": "B1",
+   "title": [
+    "試したスポーツ",
+    "A sport I tried",
+    "Ein Sport, den ich probiert habe",
+    "试过的运动"
+   ],
+   "opener": {
+    "examples": [
+     "新しいスポーツを試しました",
+     "初めてテニスをしました",
+     "ヨガを始めてみました",
+     "やってみたスポーツがありました",
+     "初めてスキーをしました",
+     "新しいスポーツに挑戦しました",
+     "はじめてやってみました",
+     "体験教室に行きました"
+    ],
+    "react": [
+     [
+      "挑戦したんですね。",
+      "You gave it a go.",
+      "Du hast es versucht.",
+      "尝试过了呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "試し",
+      "やってみ",
+      "初めて",
+      "挑戦",
+      "体験",
+      "はじめて",
+      "始めてみ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どうして、試してみようと思いましたか？",
+       "Why did you want to try it?",
+       "Warum wolltest du es ausprobieren?",
+       "为什么想试试？"
+      ]
+     ],
+     "again": [
+      [
+       "試そうと思ったのは、どうしてですか？",
+       "Why did you decide to try?",
+       "Warum hast du es probieren wollen?",
+       "为什么决定试试？"
+      ]
+     ],
+     "takes": [
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "invite",
+       "examples": [
+        "友だちに誘われたからです",
+        "誘われました",
+        "すすめられました",
+        "みんながやっていたからです",
+        "家族に言われたからです",
+        "さそわれました",
+        "一緒にやろうと言われました",
+        "友だちに誘われたから",
+        "みんながやっていたから",
+        "家族に言われたから"
+       ],
+       "react": [
+        [
+         "誘ってもらえるのは、ありがたいですね。",
+         "Being invited is a blessing.",
+         "Eingeladen zu werden ist ein Geschenk.",
+         "有人邀请，很难得。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "curious",
+       "examples": [
+        "興味があったからです",
+        "おもしろそうだったからです",
+        "やってみたかったからです",
+        "気になったからです",
+        "前から憧れていました",
+        "きょうみがありました",
+        "新しいことをしたかったからです",
+        "興味があったから",
+        "おもしろそうだったから",
+        "やってみたかったから",
+        "気になったから",
+        "新しいことをしたかったから"
+       ],
+       "react": [
+        [
+         "気になったことは、やってみるのがいちばんですね。",
+         "When curious, trying is best.",
+         "Was einen reizt, sollte man ausprobieren.",
+         "感兴趣的事，试一试最好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "body",
+       "examples": [
+        "体を動かしたかったからです",
+        "運動不足だったからです",
+        "健康のためです",
+        "変わりたかったからです",
+        "気分転換です",
+        "からだのためです",
+        "元気になりたかったからです",
+        "体を動かしたかったから",
+        "運動不足だったから",
+        "健康のため",
+        "変わりたかったから",
+        "気分転換",
+        "からだのため",
+        "元気になりたかったから"
+       ],
+       "react": [
+        [
+         "体を動かすきっかけは、小さなことから始まりますね。",
+         "The push to move starts small.",
+         "Der Anstoß zur Bewegung beginnt oft klein.",
+         "开始运动的契机，往往很小。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、ヨガ教室に、行ってみたことがあります。",
+       "I once went to try a yoga class.",
+       "Ich war einmal in einer Yogaklasse.",
+       "我去过一次瑜伽课试试。"
+      ]
+     ],
+     "taken": [
+      [
+       "ゆっくり息をするところが、お茶に似ていました。",
+       "The slow breathing resembled brewing tea.",
+       "Das langsame Atmen erinnerte mich ans Teekochen.",
+       "慢慢呼吸的地方，很像泡茶。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "やってみて、どうでしたか？",
+       "How was it after trying?",
+       "Wie war es?",
+       "试了之后怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "難しかったですか？",
+       "Was it difficult?",
+       "War es schwierig?",
+       "难吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "hard",
+       "examples": [
+        "はい、難しかったです",
+        "はい",
+        "難しかったです",
+        "むずかしかったです",
+        "思ったより大変でした",
+        "体が動きませんでした",
+        "できませんでした",
+        "難しかった",
+        "むずかしかった"
+       ],
+       "react": [
+        [
+         "初めては、体が思うように動かないですよね。",
+         "The first time, the body does not move as wished.",
+         "Beim ersten Mal tut der Körper nicht, was man will.",
+         "第一次，身体不听使唤呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "easy",
+       "examples": [
+        "いいえ",
+        "簡単でした",
+        "楽しかったです",
+        "思ったより楽でした",
+        "すぐできました",
+        "おもしろかったです",
+        "やさしかったです",
+        "楽しかった",
+        "おもしろかった",
+        "やさしかった"
+       ],
+       "react": [
+        [
+         "すぐ楽しめたなんて、いいスタートですね。",
+         "Enjoying it at once is a good start.",
+         "Gleich Freude zu haben ist ein guter Start.",
+         "一下子就玩得开心，起步很好。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、ポーズがうまくできなくて、少し笑ってしまいました。",
+       "I could not do the poses well and laughed a little.",
+       "Ich konnte die Haltungen nicht gut und musste etwas lachen.",
+       "我摆不好姿势，有点笑场了。"
+      ]
+     ],
+     "taken": [
+      [
+       "先生は、できなくても大丈夫、と言ってくれました。",
+       "The teacher said it was fine not to manage.",
+       "Die Lehrerin sagte, es sei in Ordnung, es nicht zu können.",
+       "老师说，做不到也没关系。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "続けたいと思いますか？",
+       "Do you want to continue?",
+       "Möchtest du weitermachen?",
+       "想继续吗？"
+      ]
+     ],
+     "again": [
+      [
+       "また、やってみたいですか？",
+       "Would you like to try again?",
+       "Möchtest du es nochmal versuchen?",
+       "还想再试试吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、続けたいです",
+        "はい",
+        "また、やってみたいです",
+        "続けます",
+        "もっとやりたいです",
+        "やりたいです",
+        "つづけたいです",
+        "また、やってみたい",
+        "もっとやりたい",
+        "やりたい",
+        "つづけたい"
+       ],
+       "react": [
+        [
+         "続けたいと思えたなら、いい出会いですね。",
+         "If you want to continue, it was a good encounter.",
+         "Wenn du weitermachen willst, war es eine gute Begegnung.",
+         "想继续，说明是一次好的相遇。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "一度で十分です",
+        "もうやりません",
+        "続けません",
+        "別のことをします",
+        "わかりません",
+        "やめました",
+        "一度で十分"
+       ],
+       "react": [
+        [
+         "一度やってみた、という経験も大事ですね。",
+         "The experience of having tried once matters.",
+         "Die Erfahrung, es einmal versucht zu haben, zählt.",
+         "试过一次这个经历，也很重要。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、またやってみたい気持ちが、少しあります。",
+       "I have a little wish to try it again.",
+       "Ich habe ein bisschen Lust, es nochmal zu probieren.",
+       "我有点想再试一次。"
+      ]
+     ],
+     "taken": [
+      [
+       "朝の庭で、一人でやってみようかと思っています。",
+       "I am thinking of trying it alone in the garden in the morning.",
+       "Ich überlege, es morgens allein im Garten zu versuchen.",
+       "我在想，早上在庭院里一个人试试。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "undou-no-keizoku",
+   "level": "B1",
+   "title": [
+    "運動を続ける",
+    "Keeping up exercise",
+    "Dranbleiben beim Sport",
+    "坚持运动"
+   ],
+   "opener": {
+    "examples": [
+     "運動を続けたいです",
+     "運動が続きません",
+     "毎日の運動を決めています",
+     "運動の習慣があります",
+     "三日坊主になってしまいます",
+     "運動を習慣にしたいです",
+     "うんどうがつづきません",
+     "続けるのが難しいです"
+    ],
+    "react": [
+     [
+      "続けるのは大変ですよね。",
+      "Continuing is hard.",
+      "Dranbleiben ist schwer.",
+      "坚持确实不容易。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "続け",
+      "続き",
+      "習慣",
+      "三日坊主",
+      "つづけ",
+      "つづき",
+      "しゅうかん"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "続くように、何か決めていますか？",
+       "Have you set anything so it lasts?",
+       "Hast du etwas festgelegt, damit es hält?",
+       "为了能坚持，定了什么规矩？"
+      ]
+     ],
+     "again": [
+      [
+       "続けるための工夫は、ありますか？",
+       "Any tricks for keeping going?",
+       "Gibt es Tricks fürs Dranbleiben?",
+       "有什么坚持的办法吗？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "time",
+       "examples": [
+        "時間を決めています",
+        "毎日同じ時間にします",
+        "朝にします",
+        "夜にします",
+        "決まった時間です",
+        "じかんをきめます",
+        "仕事のあとです",
+        "決まった時間",
+        "仕事のあと"
+       ],
+       "react": [
+        [
+         "時間が決まっていると、迷わなくていいですね。",
+         "With a set time you do not hesitate.",
+         "Mit festen Zeiten muss man nicht überlegen.",
+         "时间固定了，就不用犹豫。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちといっしょにします",
+        "仲間がいます",
+        "記録しています",
+        "アプリを使います",
+        "約束しています",
+        "ともだちです",
+        "日記に書きます",
+        "ともだち"
+       ],
+       "react": [
+        [
+         "いっしょにやる人がいると、励みになりますね。",
+         "Having someone with you is encouraging.",
+         "Mit jemandem zusammen motiviert es.",
+         "有人一起，就有动力。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "小さく始めます",
+        "短い時間だけです",
+        "無理をしません",
+        "少しだけします",
+        "簡単なことだけです",
+        "ちいさくです",
+        "五分だけです",
+        "短い時間だけ",
+        "簡単なことだけ",
+        "ちいさく",
+        "五分だけ"
+       ],
+       "react": [
+        [
+         "小さく始めるのは、続くコツですよね。",
+         "Starting small is the knack.",
+         "Klein anzufangen ist der Kniff.",
+         "从小处开始，是坚持的窍门。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、お茶をいれたら、歩きに出る、と決めています。",
+       "I have decided to go out walking once the tea is brewed.",
+       "Ich habe festgelegt, nach dem Teekochen spazieren zu gehen.",
+       "我定了规矩：泡好茶，就出去走。"
+      ]
+     ],
+     "taken": [
+      [
+       "順番が決まっていると、考えずに動けます。",
+       "With a fixed order, I move without thinking.",
+       "Mit fester Reihenfolge handle ich, ohne nachzudenken.",
+       "顺序定好了，就能不假思索地动起来。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "できなかった日は、どうしますか？",
+       "What do you do on days you cannot?",
+       "Was machst du an Tagen, an denen es nicht klappt?",
+       "做不到的日子怎么办？"
+      ]
+     ],
+     "again": [
+      [
+       "休んだ日は、どう思いますか？",
+       "How do you feel about days you skip?",
+       "Was denkst du über ausgelassene Tage?",
+       "漏掉的日子，你怎么想？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "again",
+       "examples": [
+        "次の日にまたやります",
+        "また始めます",
+        "気にしません",
+        "すぐ戻ります",
+        "あしたやります",
+        "つぎの日です",
+        "翌日に取り戻します",
+        "つぎの日"
+       ],
+       "react": [
+        [
+         "切り替えが早いのは、続く人の特徴ですね。",
+         "Quick resetting is a trait of those who last.",
+         "Schnelles Umschalten zeichnet Durchhalter aus.",
+         "转换得快，是能坚持的人的特点。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "worry",
+       "examples": [
+        "気になります",
+        "反省します",
+        "自分を責めます",
+        "がっかりします",
+        "しょんぼりします",
+        "きになります",
+        "やめたくなります"
+       ],
+       "react": [
+        [
+         "気にするのは、大事にしている証拠ですね。",
+         "Minding it shows you care.",
+         "Dass es dich beschäftigt, zeigt, dass es dir wichtig ist.",
+         "会在意，说明你很重视。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "休みも大事です",
+        "体を休めます",
+        "休みます",
+        "仕方ないです",
+        "そんな日もあります",
+        "しかたないです",
+        "ゆっくりします",
+        "休みも大事",
+        "仕方ない",
+        "しかたない"
+       ],
+       "react": [
+        [
+         "休むのも、運動のうちかもしれませんね。",
+         "Resting may be part of exercising.",
+         "Ausruhen gehört vielleicht auch zum Sport.",
+         "休息，也算运动的一部分吧。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、歩けなかった日は、窓から空を見ます。",
+       "On days I cannot walk, I look at the sky from the window.",
+       "An Tagen, an denen ich nicht gehen kann, schaue ich aus dem Fenster in den Himmel.",
+       "没能走的日子，我就从窗口看天空。"
+      ]
+     ],
+     "taken": [
+      [
+       "そして、あしたは歩こう、と思います。",
+       "And I think, tomorrow I will walk.",
+       "Und ich denke: Morgen gehe ich wieder.",
+       "然后想，明天再去走吧。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "続けて、よかったことは、何ですか？",
+       "What was good about continuing?",
+       "Was war gut am Dranbleiben?",
+       "坚持下来，有什么好处？"
+      ]
+     ],
+     "again": [
+      [
+       "続けてみて、変わったことは、ありますか？",
+       "Has anything changed since you kept going?",
+       "Hat sich etwas verändert, seit du dranbleibst?",
+       "坚持之后，有什么变化吗？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "body",
+       "examples": [
+        "体が軽くなりました",
+        "よく眠れます",
+        "疲れにくくなりました",
+        "元気になりました",
+        "姿勢がよくなりました",
+        "からだがかるいです",
+        "食事がおいしいです",
+        "からだがかるい",
+        "食事がおいしい"
+       ],
+       "react": [
+        [
+         "体が軽いと、毎日が楽になりますね。",
+         "A light body makes every day easier.",
+         "Ein leichter Körper erleichtert jeden Tag.",
+         "身体轻了，每天都轻松。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mind",
+       "examples": [
+        "気持ちが落ち着きます",
+        "前向きになりました",
+        "自信がつきました",
+        "頭がすっきりします",
+        "ストレスが減りました",
+        "きもちがいいです",
+        "笑うことが増えました",
+        "きもちがいい"
+       ],
+       "react": [
+        [
+         "気持ちが整うのは、うれしい変化ですね。",
+         "Calmer feelings are a happy change.",
+         "Ein ruhigeres Gemüt ist eine schöne Veränderung.",
+         "心情平稳，是让人高兴的变化。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "まだ分かりません",
+        "変わっていません",
+        "特にありません",
+        "よく分かりません",
+        "これからです",
+        "まだです",
+        "変化はありません",
+        "これから"
+       ],
+       "react": [
+        [
+         "変化は、あとからゆっくり分かることもありますよ。",
+         "Change sometimes shows up slowly, later.",
+         "Veränderung zeigt sich manchmal erst später.",
+         "变化有时要过一阵子才看得出来。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、朝の空気の違いに、気づくようになりました。",
+       "I have started noticing differences in the morning air.",
+       "Ich habe angefangen, Unterschiede in der Morgenluft zu bemerken.",
+       "我开始能察觉到早晨空气的不同。"
+      ]
+     ],
+     "taken": [
+      [
+       "季節の変わり目が、においで分かります。",
+       "I can tell the change of seasons by the smell.",
+       "Den Wechsel der Jahreszeiten erkenne ich am Geruch.",
+       "季节更替，我能从气味里分辨出来。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

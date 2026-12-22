@@ -1,0 +1,1257 @@
+{
+ "version": 1,
+ "topic": "sport",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "undou",
+   "level": "A1",
+   "title": [
+    "運動",
+    "Exercise",
+    "Bewegung",
+    "运动"
+   ],
+   "opener": {
+    "examples": [
+     "運動をしています",
+     "毎日、運動します",
+     "運動が好きです",
+     "運動はあまりしません",
+     "週に二回、運動します",
+     "うんどうをします",
+     "体を動かすのが好きです",
+     "運動は苦手です"
+    ],
+    "react": [
+     [
+      "運動のお話ですね。",
+      "Talking about exercise.",
+      "Es geht um Bewegung.",
+      "聊聊运动呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "運動",
+      "うんどう",
+      "体を動かす",
+      "動かす",
+      "スポーツ"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "運動をしない日も、ありますよね。",
+      "Some days have no exercise.",
+      "An manchen Tagen macht man keinen Sport.",
+      "也有不运动的日子呢。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな運動ですか？",
+       "What kind of exercise?",
+       "Was für Bewegung?",
+       "是什么运动？"
+      ]
+     ],
+     "again": [
+      [
+       "よくする運動は、何ですか？",
+       "What exercise do you do often?",
+       "Was machst du oft?",
+       "常做什么运动？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "run",
+       "examples": [
+        "走ります",
+        "ジョギングです",
+        "ランニングです",
+        "マラソンです",
+        "はしります",
+        "少し走ります",
+        "ジョギング",
+        "ランニング",
+        "マラソン"
+       ],
+       "react": [
+        [
+         "走るんですね！",
+         "You run!",
+         "Du läufst!",
+         "跑步呢！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "歩きます",
+        "散歩です",
+        "ウォーキングです",
+        "歩くだけです",
+        "よく歩きます",
+        "あるきます",
+        "ウォーキング",
+        "歩くだけ"
+       ],
+       "react": [
+        [
+         "歩くのは、いちばん続けやすいですよね。",
+         "Walking is the easiest to keep up.",
+         "Gehen lässt sich am leichtesten durchhalten.",
+         "走路，是最容易坚持的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "gym",
+       "examples": [
+        "ジムです",
+        "筋トレです",
+        "ヨガです",
+        "ストレッチです",
+        "体操です",
+        "水泳です",
+        "ようがです",
+        "筋トレ",
+        "ストレッチ",
+        "ようが"
+       ],
+       "react": [
+        [
+         "体を整える運動ですね。",
+         "Exercise that sets the body right.",
+         "Bewegung, die den Körper in Form bringt.",
+         "是调整身体的运动呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の運動は、毎日の長い散歩です。",
+       "My exercise is a long daily walk.",
+       "Meine Bewegung ist ein langer täglicher Spaziergang.",
+       "我的运动，就是每天的长时间散步。"
+      ]
+     ],
+     "taken": [
+      [
+       "鴨川のそばを歩くと、頭がすっきりします。",
+       "Walking by the Kamo River clears my head.",
+       "Am Kamo-Fluss zu gehen macht den Kopf klar.",
+       "沿着鸭川走，头脑会清爽。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どこでしますか？",
+       "Where do you do it?",
+       "Wo machst du es?",
+       "在哪里做？"
+      ]
+     ],
+     "again": [
+      [
+       "運動する場所は、どこですか？",
+       "Where do you exercise?",
+       "Wo bewegst du dich?",
+       "在哪里运动？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "out",
+       "examples": [
+        "外です",
+        "公園です",
+        "川のそばです",
+        "道です",
+        "近所です",
+        "そとです",
+        "川のそば"
+       ],
+       "react": [
+        [
+         "外だと、空気も景色も気持ちいいですね。",
+         "Outdoors, the air and view feel good.",
+         "Draußen tun Luft und Aussicht gut.",
+         "在户外，空气和景色都舒服。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "家です",
+        "部屋です",
+        "家の中です",
+        "リビングです",
+        "うちです",
+        "いえです",
+        "家の中",
+        "リビング"
+       ],
+       "react": [
+        [
+         "家なら、天気を気にしなくていいですね。",
+         "At home you can ignore the weather.",
+         "Zu Hause muss man sich nicht ums Wetter kümmern.",
+         "在家的话，不用管天气。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "gym",
+       "examples": [
+        "ジムです",
+        "プールです",
+        "体育館です",
+        "運動場です",
+        "スポーツクラブです",
+        "じむです",
+        "プール",
+        "体育館",
+        "運動場",
+        "スポーツクラブ"
+       ],
+       "react": [
+        [
+         "運動のための場所があると、気分が入りますね。",
+         "A place meant for exercise puts you in the mood.",
+         "Ein Ort für Sport bringt in Stimmung.",
+         "有专门运动的地方，就容易进入状态。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、家の近くの川沿いを歩きます。",
+       "I walk along the river near home.",
+       "Ich gehe am Fluss in der Nähe meines Hauses.",
+       "我沿着家附近的河边走。"
+      ]
+     ],
+     "taken": [
+      [
+       "川には、白い鳥がいます。",
+       "There are white birds on the river.",
+       "Am Fluss gibt es weiße Vögel.",
+       "河边有白色的鸟。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "運動のあとは、どうですか？",
+       "How is it afterwards?",
+       "Wie ist es danach?",
+       "运动之后怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "運動したあとは、どんな気分ですか？",
+       "How do you feel after exercise?",
+       "Wie fühlst du dich nach dem Sport?",
+       "运动后是什么心情？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "気持ちいいです",
+        "すっきりします",
+        "元気になります",
+        "気分がいいです",
+        "さっぱりします",
+        "うれしいです",
+        "気持ちいい",
+        "気分がいい",
+        "うれしい"
+       ],
+       "react": [
+        [
+         "すっきりするんですね。",
+         "It clears you up.",
+         "Das macht frisch.",
+         "会觉得清爽呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "tired",
+       "examples": [
+        "疲れます",
+        "つかれます",
+        "眠くなります",
+        "おなかがすきます",
+        "くたくたです",
+        "汗をかきます",
+        "くたくた"
+       ],
+       "react": [
+        [
+         "体を動かしたあとの食事は、おいしいですよね。",
+         "Food after moving is delicious.",
+         "Das Essen nach der Bewegung schmeckt gut.",
+         "动过之后的饭，特别香。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "same",
+       "examples": [
+        "いつもと同じです",
+        "変わりません",
+        "特にありません",
+        "ふつうです",
+        "何も感じません",
+        "同じです",
+        "いつもと同じ",
+        "ふつう"
+       ],
+       "react": [
+        [
+         "普通なのが、続く秘訣かもしれません。",
+         "Feeling ordinary may be the secret to lasting.",
+         "Normal zu bleiben ist vielleicht das Geheimnis fürs Dranbleiben.",
+         "平常心，也许正是坚持的秘诀。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、歩いたあと、冷たい麦茶を飲みます。",
+       "After walking I drink cold barley tea.",
+       "Nach dem Gehen trinke ich kalten Gerstentee.",
+       "走完后，我喝冰麦茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "それから、少しだけ縁側で休みます。",
+       "Then I rest a little on the veranda.",
+       "Danach ruhe ich mich kurz auf der Veranda aus.",
+       "然后在檐廊上稍微休息一下。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suki-na-supootsu",
+   "level": "A1",
+   "title": [
+    "好きなスポーツ",
+    "A favourite sport",
+    "Ein Lieblingssport",
+    "喜欢的运动"
+   ],
+   "opener": {
+    "examples": [
+     "サッカーが好きです",
+     "テニスをします",
+     "野球が好きです",
+     "水泳が好きです",
+     "スポーツは見るだけです",
+     "バスケットボールをします",
+     "すきなスポーツはテニスです",
+     "卓球をします"
+    ],
+    "react": [
+     [
+      "スポーツの話ですね。",
+      "Talking about sports.",
+      "Es geht um Sport.",
+      "聊聊体育呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "サッカー",
+      "テニス",
+      "野球",
+      "水泳",
+      "バスケ",
+      "卓球",
+      "スポーツ",
+      "すぽーつ",
+      "バレー",
+      "ゴルフ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "そのスポーツは、いつ始めましたか？",
+       "When did you begin that sport?",
+       "Wann hast du mit dem Sport begonnen?",
+       "那项运动是什么时候开始的？"
+      ]
+     ],
+     "again": [
+      [
+       "いつごろ始めましたか？",
+       "When did you start?",
+       "Wann hast du angefangen?",
+       "什么时候开始的？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "child",
+       "examples": [
+        "子どものころからです",
+        "小さいころからです",
+        "小学生のときからです",
+        "昔からです",
+        "生まれたときからです",
+        "こどものころです",
+        "子どものころから",
+        "小さいころから",
+        "小学生のときから",
+        "昔から",
+        "生まれたときから",
+        "こどものころ"
+       ],
+       "react": [
+        [
+         "子どものころからなら、体が覚えていますね。",
+         "Since childhood, the body remembers.",
+         "Seit der Kindheit, der Körper erinnert sich.",
+         "从小开始的话，身体都记住了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "student",
+       "examples": [
+        "学生のときからです",
+        "高校のときからです",
+        "中学生のときからです",
+        "大学のときからです",
+        "学校で始めました",
+        "がくせいです",
+        "学生のときから",
+        "高校のときから",
+        "中学生のときから",
+        "大学のときから",
+        "がくせい"
+       ],
+       "react": [
+        [
+         "学生のときの部活、懐かしいですよね。",
+         "School club days, nostalgic.",
+         "Die Schulclub-Zeit, wie nostalgisch.",
+         "学生时代的社团，真怀念。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "recent",
+       "examples": [
+        "最近です",
+        "去年からです",
+        "今年からです",
+        "数か月前からです",
+        "つい最近です",
+        "さいきんです",
+        "去年から",
+        "今年から",
+        "数か月前から",
+        "つい最近",
+        "さいきん"
+       ],
+       "react": [
+        [
+         "始めたばかりなんですね。",
+         "You have just begun.",
+         "Du hast gerade erst angefangen.",
+         "刚开始呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、スポーツは、子どものころに少しだけでした。",
+       "As a child I did only a little sport.",
+       "Als Kind habe ich nur wenig Sport getrieben.",
+       "我小时候，只做过一点点运动。"
+      ]
+     ],
+     "taken": [
+      [
+       "走るのは遅かったので、見る側でした。",
+       "I was slow, so I was on the watching side.",
+       "Ich war langsam und habe lieber zugeschaut.",
+       "我跑得慢，所以是看别人跑的人。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "ひとりでしますか？",
+       "Do you do it alone?",
+       "Machst du es allein?",
+       "一个人做吗？"
+      ]
+     ],
+     "again": [
+      [
+       "だれといっしょにしますか？",
+       "Who do you do it with?",
+       "Mit wem machst du es?",
+       "和谁一起做？"
+      ]
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人です",
+        "ひとりでします",
+        "自分だけです",
+        "はい",
+        "ひとりが好きです",
+        "ひとり",
+        "自分だけ",
+        "ひとりが好き"
+       ],
+       "react": [
+        [
+         "ひとりだと、自分のペースでできますね。",
+         "Alone you can use your own pace.",
+         "Allein kann man das eigene Tempo gehen.",
+         "一个人，可以按自己的节奏。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "friends",
+       "examples": [
+        "友だちです",
+        "チームです",
+        "みんなです",
+        "家族です",
+        "クラブです",
+        "いいえ",
+        "仲間です",
+        "友だち",
+        "チーム",
+        "みんな",
+        "クラブ"
+       ],
+       "react": [
+        [
+         "仲間がいると、続けやすいですね。",
+         "With companions it is easier to keep going.",
+         "Mit Gefährten bleibt man leichter dran.",
+         "有伙伴，更容易坚持。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、ひとりで歩くのが、好きです。",
+       "I like walking alone.",
+       "Ich gehe gern allein.",
+       "我喜欢一个人走。"
+      ]
+     ],
+     "taken": [
+      [
+       "でも、ときどき近所の人と、歩くこともあります。",
+       "But sometimes I walk with a neighbour.",
+       "Manchmal gehe ich aber auch mit einer Nachbarin.",
+       "不过有时也会和邻居一起走。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "そのスポーツの、どこが好きですか？",
+       "What do you like about that sport?",
+       "Was gefällt dir an dem Sport?",
+       "那项运动哪里好？"
+      ]
+     ],
+     "again": [
+      [
+       "いちばん楽しいところは、どこですか？",
+       "What is the most fun part?",
+       "Was macht am meisten Spaß?",
+       "最有趣的地方是哪里？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "move",
+       "examples": [
+        "体を動かすところです",
+        "走るところです",
+        "汗をかくところです",
+        "動くことです",
+        "速く動けるところです",
+        "からだです",
+        "全部です",
+        "体を動かすところ",
+        "走るところ",
+        "汗をかくところ",
+        "動くこと",
+        "速く動けるところ",
+        "からだ"
+       ],
+       "react": [
+        [
+         "体を動かすと、気持ちも動きますね。",
+         "When the body moves, feelings move too.",
+         "Wenn sich der Körper bewegt, bewegt sich auch die Stimmung.",
+         "身体动起来，心情也跟着动。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "win",
+       "examples": [
+        "勝つことです",
+        "ゴールです",
+        "点を取ることです",
+        "上手になることです",
+        "うまくなることです",
+        "点が入ったときです",
+        "かつことです",
+        "勝つこと",
+        "ゴール",
+        "点を取ること",
+        "上手になること",
+        "うまくなること",
+        "点が入ったとき",
+        "かつこと"
+       ],
+       "react": [
+        [
+         "うまくいった瞬間は、忘れられませんね。",
+         "The moment it works is unforgettable.",
+         "Der Moment, in dem es gelingt, ist unvergesslich.",
+         "成功的那一瞬间，忘不了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "仲間です",
+        "みんなと会えることです",
+        "チームです",
+        "話せることです",
+        "友だちができることです",
+        "ひとです",
+        "応援です",
+        "みんなと会えること",
+        "チーム",
+        "話せること",
+        "友だちができること"
+       ],
+       "react": [
+        [
+         "人との時間が、楽しいんですね。",
+         "The time with people is the fun.",
+         "Die Zeit mit Menschen macht Freude.",
+         "和人在一起的时间，才是快乐。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、歩きながら、景色が変わるのが好きです。",
+       "I like the scenery changing as I walk.",
+       "Ich mag es, wenn sich beim Gehen die Landschaft ändert.",
+       "我喜欢走着走着，景色变化。"
+      ]
+     ],
+     "taken": [
+      [
+       "同じ道でも、毎日少し違います。",
+       "Even the same road is a little different each day.",
+       "Auch derselbe Weg ist jeden Tag ein wenig anders.",
+       "同一条路，每天也有点不同。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "supootsu-wo-miru",
+   "level": "A1",
+   "title": [
+    "スポーツを見る",
+    "Watching sports",
+    "Sport anschauen",
+    "看体育比赛"
+   ],
+   "opener": {
+    "examples": [
+     "スポーツを見るのが好きです",
+     "テレビでスポーツを見ます",
+     "野球を見ます",
+     "サッカーの試合を見ます",
+     "見るだけです",
+     "スポーツ番組が好きです",
+     "すぽーつをみます",
+     "試合を見るのが好きです"
+    ],
+    "react": [
+     [
+      "見るほうなんですね。",
+      "So you are a spectator.",
+      "Du schaust also lieber zu.",
+      "是看比赛的那一派呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "見る",
+      "みる",
+      "観戦",
+      "試合",
+      "スポーツ番組",
+      "テレビでスポーツ",
+      "見ます"
+     ],
+     [
+      "スポーツ",
+      "野球",
+      "サッカー",
+      "試合",
+      "テニス",
+      "相撲",
+      "すぽーつ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "試合は、どこで見ることが多いですか？",
+       "Where do you mostly watch matches?",
+       "Wo schaust du meistens Spiele?",
+       "比赛多半在哪里看？"
+      ]
+     ],
+     "again": [
+      [
+       "テレビですか、スタジアムですか？",
+       "On TV or in a stadium?",
+       "Im Fernsehen oder im Stadion?",
+       "是看电视，还是去球场？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "tv",
+       "examples": [
+        "テレビです",
+        "家です",
+        "スマホです",
+        "ネットです",
+        "動画です",
+        "てれびです",
+        "テレビ",
+        "スマホ",
+        "ネット",
+        "てれび"
+       ],
+       "react": [
+        [
+         "家で見ると、気楽ですね。",
+         "At home it is easy.",
+         "Zu Hause ist es bequem.",
+         "在家看，轻松自在。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "stadium",
+       "examples": [
+        "スタジアムです",
+        "競技場です",
+        "球場です",
+        "会場です",
+        "現地です",
+        "行きます",
+        "スタジアム",
+        "競技場"
+       ],
+       "react": [
+        [
+         "現地の空気は、特別でしょうね。",
+         "The atmosphere on site must be special.",
+         "Die Atmosphäre vor Ort ist bestimmt besonders.",
+         "现场的气氛，一定很特别。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "pub",
+       "examples": [
+        "友だちの家です",
+        "お店です",
+        "みんなで見ます",
+        "集まって見ます",
+        "カフェです",
+        "ともだちとです",
+        "友だちの家",
+        "カフェ",
+        "ともだちと"
+       ],
+       "react": [
+        [
+         "みんなで見ると、盛り上がりますね。",
+         "Watching together gets lively.",
+         "Gemeinsam schauen macht Stimmung.",
+         "大家一起看，气氛热烈。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、近所の人と、居間でいっしょに見ることがあります。",
+       "Sometimes I watch with a neighbour in the living room.",
+       "Manchmal schaue ich mit einer Nachbarin im Wohnzimmer.",
+       "有时我会和邻居在客厅一起看。"
+      ]
+     ],
+     "taken": [
+      [
+       "お菓子を食べながら、のんびり見ます。",
+       "We watch slowly, eating sweets.",
+       "Wir schauen gemütlich und essen Süßigkeiten.",
+       "边吃点心边悠闲地看。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "応援しているチームは、ありますか？",
+       "Is there a team you support?",
+       "Gibt es ein Team, das du unterstützt?",
+       "有支持的队伍吗？"
+      ]
+     ],
+     "again": [
+      [
+       "好きなチームや選手は、いますか？",
+       "Do you have a favourite team or player?",
+       "Hast du ein Lieblingsteam oder einen Lieblingsspieler?",
+       "有喜欢的队伍或选手吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、います",
+        "はい",
+        "あります",
+        "います",
+        "好きなチームがあります",
+        "好きな選手がいます",
+        "ひいきのチームです",
+        "ひいきのチーム"
+       ],
+       "react": [
+        [
+         "応援する相手がいると、見るのが楽しくなりますね。",
+         "With someone to cheer for, watching is fun.",
+         "Mit jemandem zum Anfeuern macht Zuschauen Spaß.",
+         "有应援的对象，看比赛更有意思。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "いません",
+        "ありません",
+        "特にいません",
+        "決まっていません",
+        "どこでもいいです",
+        "なんでも見ます",
+        "どこでもいい"
+       ],
+       "react": [
+        [
+         "決まっていないほうが、気楽に見られますね。",
+         "Without a fixed side, you can watch easily.",
+         "Ohne feste Seite schaut man entspannter.",
+         "没有固定支持的，反而看得轻松。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、決まったチームはありません。",
+       "I have no fixed team.",
+       "Ich habe kein festes Team.",
+       "我没有固定支持的队伍。"
+      ]
+     ],
+     "taken": [
+      [
+       "でも、一生けんめいな人を見ると、応援したくなります。",
+       "But seeing someone try hard makes me want to cheer.",
+       "Aber wenn jemand sich anstrengt, möchte ich anfeuern.",
+       "不过看到拼命努力的人，就想为他加油。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "見たあとは、だれかと話しますか？",
+       "Do you talk to someone afterwards?",
+       "Sprichst du danach mit jemandem darüber?",
+       "看完会和别人聊吗？"
+      ]
+     ],
+     "again": [
+      [
+       "試合のあとは、だれかと話しますか？",
+       "Do you talk with someone after a match?",
+       "Redest du nach einem Spiel mit jemandem?",
+       "比赛后会和人聊吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、話します",
+        "はい",
+        "話します",
+        "友だちと話します",
+        "家族と話します",
+        "メッセージを送ります",
+        "よく話します"
+       ],
+       "react": [
+        [
+         "試合の話は、盛り上がりますよね。",
+         "Talk about a match gets lively.",
+         "Gespräche über Spiele werden lebhaft.",
+         "聊比赛，总是越聊越热闹。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "話しません",
+        "ひとりで見ます",
+        "あまり話しません",
+        "見るだけです",
+        "話す人がいません",
+        "はなしません",
+        "見るだけ"
+       ],
+       "react": [
+        [
+         "ひとりで余韻を楽しむのも、いいですね。",
+         "Savouring the aftermath alone is fine too.",
+         "Das Nachklingen allein zu genießen ist auch schön.",
+         "一个人回味，也不错。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、見たあと、お茶を飲みながら、静かに思い出します。",
+       "After watching I recall it quietly over tea.",
+       "Nach dem Zuschauen denke ich beim Tee in Ruhe zurück.",
+       "我看完后，一边喝茶一边静静回想。"
+      ]
+     ],
+     "taken": [
+      [
+       "いい試合は、少しのあいだ、頭に残ります。",
+       "A good match stays in my head a while.",
+       "Ein gutes Spiel bleibt eine Weile im Kopf.",
+       "好比赛，会在脑海里留一阵子。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
