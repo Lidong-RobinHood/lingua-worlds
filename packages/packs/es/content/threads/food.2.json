@@ -1,0 +1,694 @@
+{
+ "version": 1,
+ "topic": "food",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "no-me-gusta",
+   "level": "A2",
+   "title": [
+    "Lo que no me gusta",
+    "What I do not like",
+    "Was ich nicht mag",
+    "我不爱吃的"
+   ],
+   "opener": {
+    "examples": [
+     "no me gustan las verduras",
+     "odio el pescado",
+     "no soporto el queso",
+     "no me gusta nada el hígado",
+     "detesto las cebollas",
+     "no me gusta el picante",
+     "no me gustan los mariscos"
+    ],
+    "react": [
+     [
+      "Todos tenemos algo que no nos entra.",
+      "We all have something we cannot stomach.",
+      "Wir alle haben etwas, das wir nicht runterbekommen.",
+      "每个人都有吃不下去的东西。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Siempre te ha pasado o es algo nuevo?",
+       "Has it always been so, or is it something new?",
+       "War das schon immer so oder ist es neu?",
+       "一直都这样，还是最近才这样？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Desde cuándo no te gusta?",
+       "Since when do you not like it?",
+       "Seit wann magst du es nicht?",
+       "你从什么时候开始不喜欢的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "always",
+       "examples": [
+        "siempre",
+        "desde pequeño",
+        "desde niño",
+        "desde pequeña",
+        "toda la vida",
+        "desde siempre"
+       ],
+       "react": [
+        [
+         "Los gustos de la infancia se quedan mucho tiempo.",
+         "Tastes from childhood stay for a long time.",
+         "Der Geschmack der Kindheit bleibt lange.",
+         "小时候的口味会留很久。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "new",
+       "examples": [
+        "desde hace poco",
+        "hace unos años",
+        "últimamente",
+        "ya no me gusta",
+        "antes me gustaba",
+        "cambió con el tiempo"
+       ],
+       "react": [
+        [
+         "Los gustos cambian, es de lo más normal.",
+         "Tastes change, that is quite normal.",
+         "Der Geschmack ändert sich, das ist ganz normal.",
+         "口味会变，这很正常。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no me acuerdo",
+        "ni idea",
+        "no recuerdo"
+       ],
+       "react": [
+        [
+         "A veces ni se sabe el porqué.",
+         "Sometimes you do not even know why.",
+         "Manchmal weiß man nicht einmal, warum.",
+         "有时候连原因都不知道。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Lo has probado de otra forma?",
+       "Have you tried it another way?",
+       "Hast du es schon anders zubereitet probiert?",
+       "你试过别的做法吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Lo probaste alguna vez cocinado de otra manera?",
+       "Did you ever try it cooked another way?",
+       "Hast du es mal anders gekocht probiert?",
+       "你试过用别的方式做吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí, pero tampoco",
+        "sí, lo probé frito",
+        "sí, varias veces",
+        "he probado de todo"
+       ],
+       "react": [
+        [
+         "Entonces lo has intentado de verdad.",
+         "Then you have really tried.",
+         "Dann hast du es wirklich versucht.",
+         "那你是认真试过了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no, nunca",
+        "no lo pruebo",
+        "ni lo intento",
+        "no quiero probarlo",
+        "jamás"
+       ],
+       "react": [
+        [
+         "Está bien, nadie te obliga a comerlo.",
+         "That is fine, nobody forces you to eat it.",
+         "Ist in Ordnung, niemand zwingt dich dazu.",
+         "没关系，没人逼你吃。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mercado-sabado",
+   "level": "A1",
+   "title": [
+    "El mercado",
+    "The market",
+    "Der Markt",
+    "菜市场"
+   ],
+   "opener": {
+    "examples": [
+     "voy al mercado los sábados",
+     "compro fruta en el mercado",
+     "hoy fui al mercado",
+     "me gusta ir al mercado",
+     "compro verdura en el mercado",
+     "fui a comprar al mercado",
+     "voy al supermercado cada semana"
+    ],
+    "react": [
+     [
+      "Comprar es una buena excusa para pasear.",
+      "Shopping is a good excuse for a walk.",
+      "Einkaufen ist eine gute Ausrede für einen Spaziergang.",
+      "买东西是散步的好借口。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué compras siempre?",
+       "What do you always buy?",
+       "Was kaufst du immer?",
+       "你总是买什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué es lo que nunca falta en tu cesta?",
+       "What is always in your basket?",
+       "Was fehlt nie in deinem Korb?",
+       "你的篮子里总有什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fruit",
+       "examples": [
+        "fruta",
+        "naranjas",
+        "manzanas",
+        "plátanos",
+        "fruta y verdura",
+        "uvas"
+       ],
+       "react": [
+        [
+         "La fruta de temporada sabe mucho mejor.",
+         "Seasonal fruit tastes much better.",
+         "Obst der Saison schmeckt viel besser.",
+         "当季水果好吃得多。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "veg",
+       "examples": [
+        "verdura",
+        "tomates",
+        "patatas",
+        "cebollas",
+        "lechuga",
+        "pimientos"
+       ],
+       "react": [
+        [
+         "Con buena verdura ya tienes media comida hecha.",
+         "With good vegetables, half the meal is done.",
+         "Mit gutem Gemüse ist das halbe Essen fertig.",
+         "有好蔬菜，饭就做好一半了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "protein",
+       "examples": [
+        "carne",
+        "pescado",
+        "jamón",
+        "queso",
+        "huevos",
+        "pollo"
+       ],
+       "react": [
+        [
+         "Un buen producto no necesita mucho más.",
+         "A good product does not need much more.",
+         "Ein gutes Produkt braucht nicht viel mehr.",
+         "好食材不需要太多别的。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Yo llevo siempre naranjas de aquí. ¿Y tú, qué llevas?",
+       "I always take oranges from here. And you, what do you take?",
+       "Ich nehme immer Orangen von hier mit. Und du, was nimmst du mit?",
+       "我总是买这里的橙子。你呢，买什么？"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Vas con prisa o das una vuelta?",
+       "Are you in a hurry or do you wander around?",
+       "Hast du es eilig oder schlenderst du?",
+       "你赶时间，还是转一转？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Compras rápido o paseas un poco?",
+       "Do you shop fast or stroll a bit?",
+       "Kaufst du schnell oder schlenderst du ein wenig?",
+       "你买得快，还是逛一逛？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fast",
+       "examples": [
+        "con prisa",
+        "rápido",
+        "compro rápido",
+        "voy con prisa",
+        "no tengo tiempo",
+        "muy rápido"
+       ],
+       "react": [
+        [
+         "Con prisa también se puede, aunque se pierde lo bueno.",
+         "You can do it in a hurry too, though you miss the good part.",
+         "Auch in Eile geht es, nur verpasst man das Schöne.",
+         "匆匆也能买，只是错过了乐趣。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "stroll",
+       "examples": [
+        "doy una vuelta",
+        "paseo",
+        "con calma",
+        "sin prisa",
+        "miro todo",
+        "tranquilamente"
+       ],
+       "react": [
+        [
+         "Esa es la mejor manera de ir al mercado.",
+         "That is the best way to go to the market.",
+         "So geht man am besten auf den Markt.",
+         "这才是逛市场的最好方式。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cena-con-amigos",
+   "level": "B1",
+   "title": [
+    "Una cena con amigos",
+    "A dinner with friends",
+    "Ein Abendessen mit Freunden",
+    "朋友聚餐"
+   ],
+   "opener": {
+    "examples": [
+     "invité a mis amigos a cenar",
+     "esta noche tengo gente a cenar",
+     "organicé una cena en casa",
+     "cené con mis amigos en mi casa",
+     "preparo una cena para unos amigos",
+     "hicimos una cena entre amigos",
+     "mañana vienen mis amigos a cenar"
+    ],
+    "react": [
+     [
+      "Una cena en casa siempre se recuerda más que una en un restaurante.",
+      "A dinner at home is always remembered more than one in a restaurant.",
+      "An ein Essen zu Hause erinnert man sich immer länger als an eines im Restaurant.",
+      "在家聚餐总比在餐厅更难忘。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Una cena con amigos da para mucho. ¿Cuántas personas son?",
+       "A dinner with friends offers a lot. How many people is it?",
+       "Ein Essen mit Freunden gibt viel her. Wie viele Personen sind es?",
+       "朋友聚餐很有意思。一共几个人？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuántos sois en la mesa?",
+       "How many of you are at the table?",
+       "Wie viele seid ihr am Tisch?",
+       "你们一桌几个人？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "cuatro",
+        "tres",
+        "somos pocos",
+        "unos cuatro",
+        "cinco",
+        "somos cinco"
+       ],
+       "react": [
+        [
+         "Pocos y buenos, así se habla mejor.",
+         "Few and good, that way you talk better.",
+         "Wenige und gute, so redet es sich besser.",
+         "人少而合得来，聊起来更自在。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "muchos",
+        "unos diez",
+        "ocho",
+        "más de diez",
+        "somos muchos",
+        "diez personas",
+        "doce"
+       ],
+       "react": [
+        [
+         "¡Con tanta gente habrá que apretar la mesa!",
+         "With so many people you will have to squeeze the table!",
+         "Bei so vielen muss man den Tisch eng zusammenrücken!",
+         "这么多人，桌子得挤一挤了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "couple",
+       "examples": [
+        "solo mi pareja y yo",
+        "dos personas",
+        "mi pareja y yo",
+        "somos dos"
+       ],
+       "react": [
+        [
+         "Una cena a dos también es un gran plan.",
+         "A dinner for two is a great plan as well.",
+         "Ein Abendessen zu zweit ist auch ein toller Plan.",
+         "两个人的晚餐也很棒。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué vas a poner en la mesa?",
+       "And what are you going to put on the table?",
+       "Und was kommt bei dir auf den Tisch?",
+       "你打算上什么菜？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué vas a cocinar para todos?",
+       "What are you going to cook for everyone?",
+       "Was wirst du für alle kochen?",
+       "你要给大家做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "main",
+       "examples": [
+        "un asado",
+        "pollo al horno",
+        "una lasaña",
+        "pasta",
+        "arroz",
+        "pescado",
+        "carne"
+       ],
+       "react": [
+        [
+         "Un plato principal bien hecho hace la noche.",
+         "A well-made main dish makes the evening.",
+         "Ein gutes Hauptgericht macht den Abend.",
+         "一道做得好的主菜能成就一晚。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "tapas",
+       "examples": [
+        "tapas",
+        "picoteo",
+        "varios platos pequeños",
+        "cosas para picar",
+        "tapitas",
+        "entrantes"
+       ],
+       "react": [
+        [
+         "Picar de varios platos anima la conversación.",
+         "Sharing several small dishes livens up the conversation.",
+         "Von mehreren kleinen Gerichten zu naschen belebt das Gespräch.",
+         "分享几道小菜能让气氛更热闹。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "takeaway",
+       "examples": [
+        "pido comida",
+        "comida preparada",
+        "lo compro hecho",
+        "comida a domicilio",
+        "pedimos sushi"
+       ],
+       "react": [
+        [
+         "Pedir comida también es una forma de disfrutar la noche.",
+         "Ordering food is also a way to enjoy the evening.",
+         "Essen zu bestellen ist auch eine Art, den Abend zu genießen.",
+         "点外卖也是享受夜晚的一种方式。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Alguien trae algo, o lo preparas todo tú?",
+       "Does anyone bring something, or do you prepare everything?",
+       "Bringt jemand etwas mit, oder bereitest du alles vor?",
+       "有人带东西来，还是你全都准备？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Lo cocinas todo tú o ayuda alguien?",
+       "Do you cook it all or does someone help?",
+       "Kochst du alles oder hilft jemand?",
+       "你全部自己做，还是有人帮忙？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "me",
+       "examples": [
+        "todo yo",
+        "lo preparo yo todo",
+        "yo lo hago todo",
+        "todo lo cocino yo"
+       ],
+       "react": [
+        [
+         "Mucho trabajo, pero seguro que luego lo disfrutas.",
+         "A lot of work, but I am sure you will enjoy it afterwards.",
+         "Viel Arbeit, aber danach genießt du es bestimmt.",
+         "活儿不少，不过之后你一定会享受的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bring",
+       "examples": [
+        "cada uno trae algo",
+        "traen el postre",
+        "mi amigo trae el vino",
+        "traen bebida",
+        "cada uno trae un plato"
+       ],
+       "react": [
+        [
+         "Así todos aportan y la mesa queda más variada.",
+         "That way everybody contributes and the table is more varied.",
+         "So trägt jeder bei und der Tisch wird abwechslungsreicher.",
+         "这样人人出力，桌上更丰富。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "help",
+       "examples": [
+        "me ayudan",
+        "entre todos",
+        "cocinamos juntos",
+        "cocinamos entre todos",
+        "me ayuda mi pareja",
+        "todos ayudan"
+       ],
+       "react": [
+        [
+         "Cocinar juntos es medio plan de la noche.",
+         "Cooking together is half of the evening's plan.",
+         "Gemeinsam zu kochen ist schon der halbe Abend.",
+         "一起做饭就是晚上一半的乐趣。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

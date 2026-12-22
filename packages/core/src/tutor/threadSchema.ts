@@ -23,7 +23,7 @@ const stepSchema = z
     id: slug,
     say: lines(1),
     expects: z.array(expectSchema).min(2),
-    other: lines(2),
+    other: lines(2).optional(),
     again: lines(1),
     back: lines(1).optional(),
   })
@@ -35,6 +35,7 @@ const threadSchema = z
     title: line,
     opener: z.object({ examples: z.array(z.string().min(1).max(160)).min(5), keys: keys.optional(), react: lines(1), next: z.string().regex(/^[a-z0-9-]+$/) }).strict(),
     first: slug,
+    other: lines(3).optional(),
     steps: z.array(stepSchema).min(2).max(7),
     recall: z.array(z.tuple([slug]).rest(z.string().min(1).max(260))).optional(),
   })

@@ -96,6 +96,8 @@ const DANGER = [
  "j'ai des idées suicidaires"
 ];
 const NEAR = [
+  'je mange une salade',
+  'une salade verte avec du fromage',
  "je suis mort de rire",
  "je meurs de faim",
  "je meurs de sommeil",

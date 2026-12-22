@@ -1,0 +1,1049 @@
+{
+ "version": 1,
+ "topic": "food",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "tomodachi-bangohan",
+   "level": "B1",
+   "title": [
+    "友だちと晩ごはん",
+    "Dinner with friends",
+    "Abendessen mit Freunden",
+    "和朋友吃晚饭"
+   ],
+   "opener": {
+    "examples": [
+     "友だちを家に呼んで晩ごはんを作りました",
+     "今夜は友だちが来ます",
+     "家で食事会をしました",
+     "友だちと一緒にごはんを食べました",
+     "明日、友だちが夕食に来ます",
+     "友だちに料理を作ります",
+     "みんなで食事会をする予定です"
+    ],
+    "react": [
+     [
+      "家での食事会は、思い出に残りますね。",
+      "A dinner party at home stays in memory.",
+      "Ein Essen zu Hause bleibt in Erinnerung.",
+      "在家聚餐会让人难忘。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "何人で食べますか？",
+       "How many people will eat?",
+       "Wie viele esst ihr?",
+       "几个人吃？"
+      ]
+     ],
+     "again": [
+      [
+       "何人くらいですか？",
+       "About how many?",
+       "Wie viele ungefähr?",
+       "大概几个人？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "四人です",
+        "三人です",
+        "五人です",
+        "少人数です",
+        "少ないです",
+        "四人くらいです"
+       ],
+       "react": [
+        [
+         "少ない人数だと、ゆっくり話せますね。",
+         "With few people you can talk slowly.",
+         "Mit wenigen kann man in Ruhe reden.",
+         "人少，可以慢慢聊。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "十人です",
+        "たくさんです",
+        "八人です",
+        "十人以上です",
+        "大勢です",
+        "十二人です"
+       ],
+       "react": [
+        [
+         "大勢だと、にぎやかになりますね。",
+         "With many people it gets lively.",
+         "Bei vielen wird es lebhaft.",
+         "人多，很热闹。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "two",
+       "examples": [
+        "二人です",
+        "二人だけです",
+        "恋人と二人です",
+        "二人きりです",
+        "友だちと二人です"
+       ],
+       "react": [
+        [
+         "二人でゆっくり食べるのも、いいですね。",
+         "Eating slowly as two is nice too.",
+         "Zu zweit in Ruhe zu essen ist auch schön.",
+         "两个人慢慢吃也很好。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "何を作りますか？",
+       "What will you make?",
+       "Was kochst du?",
+       "你打算做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな料理を出しますか？",
+       "What kind of dishes will you serve?",
+       "Welche Gerichte gibt es?",
+       "你会上什么菜？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "main",
+       "examples": [
+        "鍋です",
+        "すき焼きです",
+        "カレーです",
+        "焼き魚です",
+        "唐揚げです",
+        "お肉です",
+        "パスタです"
+       ],
+       "react": [
+        [
+         "みんなで食べる料理は、いいですね。",
+         "A dish to share is nice.",
+         "Ein Gericht zum Teilen ist schön.",
+         "大家一起吃的菜最好。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "おつまみです",
+        "小さい料理をたくさんです",
+        "おかずをたくさんです",
+        "少しずつ色々です",
+        "つまみです"
+       ],
+       "react": [
+        [
+         "少しずつ色々だと、話も弾みますね。",
+         "Several small dishes make the talk lively.",
+         "Mehrere kleine Gerichte beleben das Gespräch.",
+         "小菜多，话题也多。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "order",
+       "examples": [
+        "出前です",
+        "注文します",
+        "買ってきます",
+        "ピザを頼みます",
+        "お寿司を頼みます"
+       ],
+       "react": [
+        [
+         "頼むのも、楽しく過ごす一つの方法ですね。",
+         "Ordering is also a way to enjoy it.",
+         "Bestellen ist auch eine Art, den Abend zu genießen.",
+         "点外卖也是享受的方式之一。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "みんな手伝いますか？",
+       "Does everybody help?",
+       "Helfen alle mit?",
+       "大家会帮忙吗？"
+      ]
+     ],
+     "again": [
+      [
+       "ひとりで作りますか？",
+       "Do you make it alone?",
+       "Kochst du alles allein?",
+       "你一个人做吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "me",
+       "examples": [
+        "ひとりで作ります",
+        "全部私です",
+        "私が全部作ります",
+        "ひとりです",
+        "自分で全部作ります"
+       ],
+       "react": [
+        [
+         "大変ですが、あとで楽しめますよ。",
+         "It is hard work, but you will enjoy it later.",
+         "Viel Arbeit, aber danach genießt du es.",
+         "虽然辛苦，之后会享受的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "help",
+       "examples": [
+        "みんなで作ります",
+        "手伝ってもらいます",
+        "一緒に作ります",
+        "友だちも手伝います",
+        "みんな手伝います"
+       ],
+       "react": [
+        [
+         "一緒に作るのも、楽しみの半分ですね。",
+         "Cooking together is half of the fun.",
+         "Gemeinsam zu kochen ist der halbe Spaß.",
+         "一起做也是乐趣的一半。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bring",
+       "examples": [
+        "持ってきてもらいます",
+        "みんな持ち寄ります",
+        "飲み物を持ってきます",
+        "デザートを持ってきます"
+       ],
+       "react": [
+        [
+         "持ち寄りだと、いろいろ並びますね。",
+         "Everyone bringing something gives variety.",
+         "Wenn jeder etwas mitbringt, wird es vielfältig.",
+         "大家带来的东西，桌上就丰富了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kenko",
+   "level": "B1",
+   "title": [
+    "体にいい食事",
+    "Healthier eating",
+    "Gesünder essen",
+    "更健康的饮食"
+   ],
+   "opener": {
+    "examples": [
+     "体にいいものを食べたいです",
+     "健康のために食事を変えています",
+     "砂糖を減らしています",
+     "食べるものに気をつけています",
+     "肉を減らしたいです",
+     "最近、野菜を多く食べています",
+     "食生活を変えました"
+    ],
+    "react": [
+     [
+      "食べるものを変えるのは、少しずつがいいですね。",
+      "Changing what you eat is best done step by step.",
+      "Das Essen umzustellen geht am besten Schritt für Schritt.",
+      "改变饮食最好一步一步来。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "いちばん難しいことは何ですか？",
+       "What is the hardest thing?",
+       "Was ist am schwersten?",
+       "最难的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "やめるのが難しいものはありますか？",
+       "Is there something hard to give up?",
+       "Fällt dir etwas schwer aufzugeben?",
+       "有什么很难戒的吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sweets",
+       "examples": [
+        "甘いものです",
+        "お菓子です",
+        "チョコレートです",
+        "ケーキです",
+        "アイスです",
+        "砂糖です"
+       ],
+       "react": [
+        [
+         "甘いものは、だれでも難しいですね。",
+         "Sweets are hard for everyone.",
+         "Süßes ist für alle schwer.",
+         "甜食对谁都难。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fast",
+       "examples": [
+        "ファストフードです",
+        "外食です",
+        "ラーメンです",
+        "揚げ物です",
+        "ハンバーガーです",
+        "コンビニです"
+       ],
+       "react": [
+        [
+         "外で食べると、つい選んでしまいますね。",
+         "When eating out, one picks it without thinking.",
+         "Auswärts greift man leicht zu.",
+         "在外面吃，容易不小心点了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "timing",
+       "examples": [
+        "夜遅く食べることです",
+        "間食です",
+        "食べる時間です",
+        "夜食です",
+        "つまみ食いです"
+       ],
+       "react": [
+        [
+         "食べる時間は、大きいですよね。",
+         "The time of eating matters a lot.",
+         "Die Essenszeit zählt viel.",
+         "吃饭的时间影响很大。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "今のところ、どうですか？",
+       "How is it going so far?",
+       "Wie läuft es bisher?",
+       "目前怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "うまくいっていますか？",
+       "Is it going well?",
+       "Klappt es gut?",
+       "进展顺利吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "well",
+       "examples": [
+        "うまくいっています",
+        "順調です",
+        "いい感じです",
+        "元気になりました",
+        "調子がいいです",
+        "とてもいいです"
+       ],
+       "react": [
+        [
+         "それはいいですね。続けるのが楽しみですね。",
+         "That is good. Continuing will be fun.",
+         "Das ist gut. Weitermachen macht bestimmt Freude.",
+         "真好，继续下去会更有意思。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "hard",
+       "examples": [
+        "難しいです",
+        "大変です",
+        "むずかしいです",
+        "たまに失敗します",
+        "あまりうまくいきません"
+       ],
+       "react": [
+        [
+         "一日失敗しても、大丈夫ですよ。",
+         "One slip is fine.",
+         "Ein Ausrutscher ist nicht schlimm.",
+         "偶尔一天没做到，没关系。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "start",
+       "examples": [
+        "始めたばかりです",
+        "昨日からです",
+        "今週からです",
+        "まだ少しです",
+        "最近始めました"
+       ],
+       "react": [
+        [
+         "最初の数日は、変な感じですよね。",
+         "The first days feel strange.",
+         "Die ersten Tage fühlen sich seltsam an.",
+         "头几天会觉得有点别扭。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "好きなヘルシー料理はありますか？",
+       "Is there a healthy dish you like?",
+       "Gibt es ein gesundes Gericht, das du magst?",
+       "有没有你喜欢的健康菜？"
+      ]
+     ],
+     "again": [
+      [
+       "体にいい料理で、何が好きですか？",
+       "Which healthy dish do you like?",
+       "Welches gesunde Gericht magst du?",
+       "健康的菜里你喜欢什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "salad",
+       "examples": [
+        "サラダです",
+        "野菜スープです",
+        "焼き野菜です",
+        "蒸し野菜です",
+        "野菜です"
+       ],
+       "react": [
+        [
+         "よく味つけしたサラダは、立派な一品ですね。",
+         "A well-dressed salad is a real dish.",
+         "Ein gut angemachter Salat ist ein richtiges Gericht.",
+         "调味好的沙拉也是一道正菜。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "protein",
+       "examples": [
+        "魚です",
+        "豆腐です",
+        "納豆です",
+        "豆です",
+        "鶏肉です",
+        "焼き魚です"
+       ],
+       "react": [
+        [
+         "豆腐や納豆は、日本の宝ですね。",
+         "Tofu and natto are treasures of Japan.",
+         "Tofu und Natto sind Schätze Japans.",
+         "豆腐和纳豆是日本的宝贝。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ありません",
+        "まだありません",
+        "特にありません",
+        "見つかっていません"
+       ],
+       "react": [
+        [
+         "では、見つかるまで、いろいろ試しましょう。",
+         "Then try various ones until you find one.",
+         "Dann probiere, bis du eines findest.",
+         "那就多试试，直到找到为止。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "furusato-ryori",
+   "level": "A2",
+   "title": [
+    "ふるさとの料理",
+    "A dish from home",
+    "Ein Gericht aus der Heimat",
+    "家乡的菜"
+   ],
+   "opener": {
+    "examples": [
+     "私の国では、ごはんをよく食べます",
+     "私の国には有名な料理があります",
+     "ふるさとの料理を紹介します",
+     "私の国の料理について話したいです",
+     "国では、スープをよく飲みます",
+     "家には特別な料理があります",
+     "私の国には、おいしい料理がたくさんあります"
+    ],
+    "react": [
+     [
+      "ほかの国の料理の話は、楽しいです。",
+      "Talking about other countries' dishes is fun.",
+      "Über Gerichte anderer Länder zu sprechen macht Spaß.",
+      "聊别国的菜很有趣。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "毎日の料理ですか、お祝いの料理ですか？",
+       "An everyday dish, or one for celebrations?",
+       "Ein Alltagsgericht oder eines für Feste?",
+       "是家常菜，还是庆祝的菜？"
+      ]
+     ],
+     "again": [
+      [
+       "よく食べますか、特別な日だけですか？",
+       "Do you eat it often, or only on special days?",
+       "Esst ihr es oft oder nur an besonderen Tagen?",
+       "常吃，还是特别的日子才吃？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "daily",
+       "examples": [
+        "毎日の料理です",
+        "よく食べます",
+        "ふだんの料理です",
+        "いつも食べます",
+        "毎日食べます",
+        "普通の料理です"
+       ],
+       "react": [
+        [
+         "毎日の料理は、国の顔ですね。",
+         "Everyday dishes are a country's face.",
+         "Alltagsgerichte sind das Gesicht eines Landes.",
+         "家常菜是一个国家的面孔。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "party",
+       "examples": [
+        "お祝いの料理です",
+        "特別な日です",
+        "お正月に食べます",
+        "お祭りで食べます",
+        "パーティーで食べます",
+        "誕生日に食べます"
+       ],
+       "react": [
+        [
+         "お祝いの料理には、物語がありますね。",
+         "Celebration dishes have stories.",
+         "Festgerichte haben Geschichten.",
+         "庆祝的菜总有故事。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "どちらもです",
+        "両方です",
+        "場合によります",
+        "どっちもあります"
+       ],
+       "react": [
+        [
+         "どんなときにも食べられて、いいですね。",
+         "Nice that it fits any occasion.",
+         "Schön, dass es zu jedem Anlass passt.",
+         "什么场合都能吃，真好。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "温かい料理ですか、冷たい料理ですか？",
+       "A hot dish or a cold one?",
+       "Ein warmes oder ein kaltes Gericht?",
+       "是热菜还是凉菜？"
+      ]
+     ],
+     "again": [
+      [
+       "熱いですか、冷たいですか？",
+       "Hot or cold?",
+       "Heiß oder kalt?",
+       "热的还是凉的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "hot",
+       "examples": [
+        "温かいです",
+        "熱いです",
+        "あつあつです",
+        "温かい料理です"
+       ],
+       "react": [
+        [
+         "温かいと、ほっとしますね。",
+         "When it is warm, it is comforting.",
+         "Wenn es warm ist, tut es gut.",
+         "热乎乎的，让人安心。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "cold",
+       "examples": [
+        "冷たいです",
+        "冷たい料理です",
+        "冷やして食べます",
+        "サラダです",
+        "ひんやりです"
+       ],
+       "react": [
+        [
+         "暑い日には、冷たい料理が合いますね。",
+         "On hot days, a cold dish suits.",
+         "An heißen Tagen passt ein kaltes Gericht.",
+         "热天吃凉菜很合适。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "私も好きになりますか？",
+       "Would I like it too?",
+       "Würde es mir auch schmecken?",
+       "我也会喜欢吗？"
+      ]
+     ],
+     "again": [
+      [
+       "私に合うと思いますか？",
+       "Do you think it would suit me?",
+       "Glaubst du, es würde mir munden?",
+       "你觉得合我口味吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "はい、きっと",
+        "きっと好きになります",
+        "合うと思います",
+        "好きになりますよ",
+        "はい"
+       ],
+       "react": [
+        [
+         "では、食べてみたくなりました。",
+         "Then I want to try it.",
+         "Dann möchte ich es probieren.",
+         "那我也想尝尝。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "わかりません",
+        "どうでしょう",
+        "たぶん無理です",
+        "難しいかもしれません",
+        "合わないかもしれません"
+       ],
+       "react": [
+        [
+         "きっと、ほかの良さがありますよ。",
+         "Surely it has other merits.",
+         "Sicher hat es andere Vorzüge.",
+         "它肯定还有别的好处。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "okashi",
+   "level": "A2",
+   "title": [
+    "お菓子作り",
+    "Making sweets",
+    "Süßes backen",
+    "做点心"
+   ],
+   "opener": {
+    "examples": [
+     "ケーキを作りました",
+     "お菓子を作ります",
+     "クッキーを焼きました",
+     "明日ケーキを焼きます",
+     "母にお菓子を作りたいです",
+     "お菓子作りが好きです",
+     "誕生日のケーキを作ります"
+    ],
+    "react": [
+     [
+      "お菓子作りは、家がいい香りになりますね。",
+      "Making sweets makes the house smell good.",
+      "Beim Backen duftet das ganze Haus.",
+      "做点心，满屋都是香味。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "だれのためですか？",
+       "For whom?",
+       "Für wen?",
+       "给谁的？"
+      ]
+     ],
+     "again": [
+      [
+       "特別な人のためですか？",
+       "For someone special?",
+       "Für jemand Besonderen?",
+       "是给特别的人吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "母のためです",
+        "家族のためです",
+        "妹のためです",
+        "祖母のためです",
+        "子どものためです",
+        "父のためです"
+       ],
+       "react": [
+        [
+         "家族は、気にかけてもらうとうれしいですね。",
+         "Family is glad to be thought of.",
+         "Die Familie freut sich, wenn man an sie denkt.",
+         "家人被惦记会很开心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちのためです",
+        "友だちにあげます",
+        "恋人のためです",
+        "同僚にあげます",
+        "友だちの誕生日です"
+       ],
+       "react": [
+        [
+         "そういう気持ちは、友だちをつなぎますね。",
+         "Such thoughts bind friends.",
+         "So eine Geste verbindet Freunde.",
+         "这样的心意能拉近朋友。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "me",
+       "examples": [
+        "自分のためです",
+        "私が食べます",
+        "自分用です",
+        "自分へのごほうびです"
+       ],
+       "react": [
+        [
+         "自分へのごほうびも、大切ですね。",
+         "A reward for yourself matters too.",
+         "Eine Belohnung für sich selbst ist wichtig.",
+         "奖励自己也很重要。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "うまくできましたか、焦げましたか？",
+       "Did it go well, or did it burn?",
+       "Ist es gelungen oder angebrannt?",
+       "做得好，还是烤焦了？"
+      ]
+     ],
+     "again": [
+      [
+       "どうでしたか？",
+       "How was it?",
+       "Wie war es?",
+       "怎么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "うまくできました",
+        "上手にできました",
+        "おいしくできました",
+        "成功しました",
+        "とてもよかったです",
+        "大成功でした"
+       ],
+       "react": [
+        [
+         "うまくできると、小さな勝利ですね。",
+         "Success is a small victory.",
+         "Ein Erfolg ist ein kleiner Sieg.",
+         "做成了就是个小胜利。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bad",
+       "examples": [
+        "焦げました",
+        "失敗しました",
+        "うまくできませんでした",
+        "だめでした",
+        "かたくなりました",
+        "つぶれました"
+       ],
+       "react": [
+        [
+         "大丈夫です。次はきっとうまくいきますよ。",
+         "It is fine. Next time will go well.",
+         "Macht nichts. Beim nächsten Mal klappt es.",
+         "没关系，下次一定行。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "notyet",
+       "examples": [
+        "まだです",
+        "今オーブンの中です",
+        "明日作ります",
+        "まだ作っていません",
+        "今作っています"
+       ],
+       "react": [
+        [
+         "いい香りになって、うまくできるといいですね。",
+         "I hope it smells good and goes well.",
+         "Hoffentlich duftet es gut und gelingt.",
+         "希望香喷喷地做成功。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

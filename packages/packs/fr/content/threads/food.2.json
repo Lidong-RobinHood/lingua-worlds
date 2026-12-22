@@ -1,0 +1,694 @@
+{
+ "version": 1,
+ "topic": "food",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "je-naime-pas",
+   "level": "A2",
+   "title": [
+    "Ce que je n’aime pas",
+    "What I do not like",
+    "Was ich nicht mag",
+    "我不爱吃的"
+   ],
+   "opener": {
+    "examples": [
+     "je n’aime pas les légumes",
+     "je déteste le poisson",
+     "je ne supporte pas le fromage",
+     "je n’aime pas du tout le foie",
+     "je déteste les oignons",
+     "je n’aime pas le piquant",
+     "je n’aime pas les fruits de mer"
+    ],
+    "react": [
+     [
+      "Tout le monde a un aliment qui ne passe pas.",
+      "Everyone has a food that will not go down.",
+      "Jeder hat ein Essen, das nicht runtergeht.",
+      "每个人都有吃不下的东西。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "C’est depuis toujours ou c’est nouveau ?",
+       "Has it always been so, or is it new?",
+       "War das schon immer so oder ist es neu?",
+       "一直都这样，还是新的？"
+      ]
+     ],
+     "again": [
+      [
+       "Depuis quand tu n’aimes pas ça ?",
+       "Since when do you not like it?",
+       "Seit wann magst du das nicht?",
+       "你从什么时候起不喜欢的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "always",
+       "examples": [
+        "depuis toujours",
+        "depuis petit",
+        "depuis l’enfance",
+        "depuis ma jeunesse",
+        "toute ma vie",
+        "depuis petite"
+       ],
+       "react": [
+        [
+         "Les goûts de l’enfance restent longtemps.",
+         "Childhood tastes stay a long time.",
+         "Der Geschmack der Kindheit bleibt lange.",
+         "小时候的口味会留很久。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "new",
+       "examples": [
+        "depuis peu",
+        "depuis quelques années",
+        "ces derniers temps",
+        "je n’aime plus",
+        "avant j’aimais",
+        "ça a changé"
+       ],
+       "react": [
+        [
+         "Les goûts changent, c’est tout à fait normal.",
+         "Tastes change, that is quite normal.",
+         "Der Geschmack ändert sich, das ist ganz normal.",
+         "口味会变，这很正常。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "je ne sais pas",
+        "je ne me souviens pas",
+        "aucune idée",
+        "je ne sais plus"
+       ],
+       "react": [
+        [
+         "Parfois on ne sait même pas pourquoi.",
+         "Sometimes you do not even know why.",
+         "Manchmal weiß man nicht einmal, warum.",
+         "有时连原因都不知道。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu as déjà essayé autrement cuisiné ?",
+       "Have you tried it cooked differently?",
+       "Hast du es schon anders zubereitet probiert?",
+       "你试过别的做法吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu l’as déjà goûté préparé autrement ?",
+       "Did you ever taste it prepared another way?",
+       "Hast du es schon mal anders zubereitet gekostet?",
+       "你尝过别的做法吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "oui, mais non plus",
+        "oui, frit",
+        "oui, plusieurs fois",
+        "j’ai tout essayé"
+       ],
+       "react": [
+        [
+         "Alors tu as vraiment essayé.",
+         "Then you really tried.",
+         "Dann hast du es wirklich versucht.",
+         "那你是真的试过了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "non, jamais",
+        "je n’essaie pas",
+        "je ne veux pas essayer",
+        "jamais de la vie",
+        "non"
+       ],
+       "react": [
+        [
+         "C’est très bien, personne ne t’oblige.",
+         "That is fine, nobody forces you.",
+         "Das ist in Ordnung, niemand zwingt dich.",
+         "没关系，没人逼你。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "au-marche",
+   "level": "A1",
+   "title": [
+    "Le marché",
+    "The market",
+    "Der Markt",
+    "菜市场"
+   ],
+   "opener": {
+    "examples": [
+     "je vais au marché le samedi",
+     "j’achète des fruits au marché",
+     "aujourd’hui je suis allé au marché",
+     "j’aime aller au marché",
+     "j’achète mes légumes au marché",
+     "je suis allé faire les courses",
+     "je vais au supermarché chaque semaine"
+    ],
+    "react": [
+     [
+      "Faire son marché, c’est une bonne excuse pour se promener.",
+      "Going to the market is a good excuse for a stroll.",
+      "Auf den Markt zu gehen ist eine gute Ausrede für einen Spaziergang.",
+      "逛菜市场是散步的好借口。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu achètes toujours ?",
+       "What do you always buy?",
+       "Was kaufst du immer?",
+       "你总是买什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui ne manque jamais dans ton panier ?",
+       "What is never missing in your basket?",
+       "Was fehlt nie in deinem Korb?",
+       "你的篮子里总有什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fruit",
+       "examples": [
+        "des fruits",
+        "des pommes",
+        "des oranges",
+        "des bananes",
+        "des fraises",
+        "du raisin"
+       ],
+       "react": [
+        [
+         "Les fruits de saison ont bien plus de goût.",
+         "Seasonal fruit has much more flavour.",
+         "Obst der Saison hat viel mehr Geschmack.",
+         "当季水果味道好得多。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "veg",
+       "examples": [
+        "des légumes",
+        "des tomates",
+        "des pommes de terre",
+        "des oignons",
+        "de la salade",
+        "des carottes"
+       ],
+       "react": [
+        [
+         "Avec de bons légumes, la moitié du repas est faite.",
+         "With good vegetables, half the meal is done.",
+         "Mit gutem Gemüse ist das halbe Essen fertig.",
+         "有好蔬菜，饭就做好一半了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "protein",
+       "examples": [
+        "de la viande",
+        "du poisson",
+        "du jambon",
+        "du fromage",
+        "des œufs",
+        "du poulet"
+       ],
+       "react": [
+        [
+         "Un bon produit n’a pas besoin de grand-chose.",
+         "A good product does not need much.",
+         "Ein gutes Produkt braucht nicht viel.",
+         "好食材不需要太多别的。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Moi, je prends du fromage de chèvre. Et toi ?",
+       "I take goat cheese. And you?",
+       "Ich nehme Ziegenkäse. Und du?",
+       "我买山羊奶酪。你呢？"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu es pressé ou tu flâne un peu ?",
+       "Are you in a hurry or do you wander?",
+       "Hast du es eilig oder schlenderst du?",
+       "你赶时间，还是逛一逛？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu achètes vite ou tu te promènes ?",
+       "Do you buy fast or stroll?",
+       "Kaufst du schnell oder schlenderst du?",
+       "你买得快，还是逛一逛？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fast",
+       "examples": [
+        "je suis pressé",
+        "vite",
+        "j’achète vite",
+        "je n’ai pas le temps",
+        "très vite",
+        "je me dépêche"
+       ],
+       "react": [
+        [
+         "Pressé, ça se fait aussi, mais on rate le plaisir.",
+         "In a hurry works too, but you miss the pleasure.",
+         "Auch in Eile geht es, aber man verpasst das Vergnügen.",
+         "匆匆也行，只是少了乐趣。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "stroll",
+       "examples": [
+        "je flâne",
+        "je me promène",
+        "tranquillement",
+        "sans me presser",
+        "je regarde tout",
+        "je prends mon temps"
+       ],
+       "react": [
+        [
+         "C’est la meilleure façon d’aller au marché.",
+         "That is the best way to go to the market.",
+         "So geht man am besten auf den Markt.",
+         "这才是逛市场的最好方式。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diner-entre-amis",
+   "level": "B1",
+   "title": [
+    "Un dîner entre amis",
+    "A dinner with friends",
+    "Ein Abendessen mit Freunden",
+    "朋友聚餐"
+   ],
+   "opener": {
+    "examples": [
+     "j’ai invité des amis à dîner",
+     "ce soir j’ai du monde à dîner",
+     "j’ai organisé un dîner chez moi",
+     "j’ai dîné avec mes amis chez moi",
+     "je prépare un dîner pour des amis",
+     "on a fait un dîner entre amis",
+     "demain mes amis viennent dîner"
+    ],
+    "react": [
+     [
+      "Un dîner à la maison marque plus qu’un repas au restaurant.",
+      "A dinner at home is more memorable than a restaurant meal.",
+      "Ein Essen zu Hause bleibt mehr in Erinnerung als eines im Restaurant.",
+      "在家聚餐比在餐厅更让人难忘。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Un dîner entre amis, ça donne envie. Ils sont combien, tes amis ?",
+       "A dinner with friends sounds nice. How many are you?",
+       "Ein Essen mit Freunden klingt schön. Wie viele seid ihr?",
+       "朋友聚餐很不错。你们几个人？"
+      ]
+     ],
+     "again": [
+      [
+       "Ils seront combien à table ?",
+       "How many of you will be at the table?",
+       "Wie viele seid ihr am Tisch?",
+       "你们一桌几个人？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "quatre",
+        "trois",
+        "peu nombreux",
+        "environ quatre",
+        "cinq",
+        "nous sommes cinq"
+       ],
+       "react": [
+        [
+         "Peu nombreux, on se parle mieux.",
+         "Few of you, you talk better.",
+         "Wenige, da redet es sich besser.",
+         "人少，聊得更自在。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "beaucoup",
+        "une dizaine",
+        "huit",
+        "plus de dix",
+        "nous sommes nombreux",
+        "dix personnes",
+        "douze"
+       ],
+       "react": [
+        [
+         "Avec autant de monde, il va falloir serrer la table !",
+         "With so many people you will have to squeeze the table!",
+         "Bei so vielen muss man den Tisch eng zusammenrücken!",
+         "这么多人，桌子得挤一挤了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "couple",
+       "examples": [
+        "juste mon copain et moi",
+        "deux personnes",
+        "ma copine et moi",
+        "nous sommes deux"
+       ],
+       "react": [
+        [
+         "Un dîner à deux, c’est très bien aussi.",
+         "A dinner for two is very nice as well.",
+         "Ein Abendessen zu zweit ist auch sehr schön.",
+         "两个人的晚餐也很棒。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et qu’est-ce que tu vas mettre sur la table ?",
+       "And what will you put on the table?",
+       "Und was kommt bei dir auf den Tisch?",
+       "你打算上什么菜？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu cuisines quoi pour tout le monde ?",
+       "What are you cooking for everyone?",
+       "Was kochst du für alle?",
+       "你给大家做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "main",
+       "examples": [
+        "un rôti",
+        "du poulet au four",
+        "une lasagne",
+        "des pâtes",
+        "du riz",
+        "du poisson",
+        "de la viande"
+       ],
+       "react": [
+        [
+         "Un bon plat principal fait la soirée.",
+         "A good main dish makes the evening.",
+         "Ein gutes Hauptgericht macht den Abend.",
+         "一道好主菜能成就一晚。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "apero",
+       "examples": [
+        "un apéro dînatoire",
+        "plein de petits plats",
+        "des choses à grignoter",
+        "des amuse-bouches",
+        "des petites assiettes",
+        "des entrées"
+       ],
+       "react": [
+        [
+         "Grignoter plusieurs petits plats, ça anime la discussion.",
+         "Nibbling several small dishes livens up the conversation.",
+         "Von mehreren kleinen Gerichten zu naschen belebt das Gespräch.",
+         "分享几道小菜能让气氛更热闹。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "takeaway",
+       "examples": [
+        "je commande",
+        "des plats préparés",
+        "j’achète tout fait",
+        "de la livraison",
+        "on commande des sushis"
+       ],
+       "react": [
+        [
+         "Commander, c’est aussi une façon de profiter de la soirée.",
+         "Ordering is also a way to enjoy the evening.",
+         "Zu bestellen ist auch eine Art, den Abend zu genießen.",
+         "点外卖也是享受夜晚的一种方式。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Quelqu’un apporte quelque chose, ou tu prépares tout ?",
+       "Does someone bring something, or do you prepare everything?",
+       "Bringt jemand etwas mit, oder bereitest du alles vor?",
+       "有人带东西来，还是你全包？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu fais tout ou quelqu’un t’aide ?",
+       "Do you do it all or does someone help?",
+       "Machst du alles oder hilft dir jemand?",
+       "你全做还是有人帮忙？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "me",
+       "examples": [
+        "tout moi",
+        "je prépare tout",
+        "je fais tout",
+        "c’est moi qui cuisine tout"
+       ],
+       "react": [
+        [
+         "Beaucoup de travail, mais tu en profiteras après.",
+         "A lot of work, but you will enjoy it afterwards.",
+         "Viel Arbeit, aber danach genießt du es.",
+         "活儿不少，之后你会享受的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bring",
+       "examples": [
+        "chacun apporte quelque chose",
+        "ils apportent le dessert",
+        "mon ami apporte le vin",
+        "ils apportent à boire",
+        "chacun apporte un plat"
+       ],
+       "react": [
+        [
+         "Comme ça, tout le monde participe et la table est plus variée.",
+         "That way everyone takes part and the table is more varied.",
+         "So trägt jeder bei und der Tisch wird abwechslungsreicher.",
+         "这样人人出力，桌上更丰富。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "help",
+       "examples": [
+        "on m’aide",
+        "tous ensemble",
+        "on cuisine ensemble",
+        "on cuisine à plusieurs",
+        "mon copain m’aide",
+        "tout le monde aide"
+       ],
+       "react": [
+        [
+         "Cuisiner ensemble, c’est déjà la moitié de la soirée.",
+         "Cooking together is already half the evening.",
+         "Gemeinsam zu kochen ist schon der halbe Abend.",
+         "一起做饭就是晚上的一半乐趣。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

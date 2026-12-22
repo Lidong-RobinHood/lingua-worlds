@@ -293,12 +293,22 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       // the danger phrases are read on the line without harmless idioms, and not at all in a story about somebody else
       const ln = k.id === 'danger' && dr ? (dr.story ? undefined : this.prep(dr.text)) : line;
       if (!ln) continue;
-      const hits = k.cues.filter((ph) => this.phrase(ln, ph, false, 6));
+      const hits = k.cues.filter((ph) => this.phrase(ln, ph, false, 6) && !this.slipOfKnownWord(ln, ph));
       if (!hits.length) continue;
       if (k.id !== 'danger' && neg && hits.every((ph) => this.negNear(line, ph) && !this.any(this.prep(ph), this.data.cues.neg ?? []))) continue;
       return k.id;
     }
     return undefined;
+  }
+
+  private knownWords?: Set<string>;
+  /** A one-word cue that matches only through a one-letter slip, where the learner's word is itself a word of a topic ("salade" for "malade"): no news. */
+  private slipOfKnownWord(line: Prepared, ph: string): boolean {
+    const p = this.prep(ph);
+    if (p.tokens.length !== 1 || this.phrase(line, ph, false, 99)) return false;
+    this.knownWords ??= new Set(this.data.topics.flatMap((t) => t.words.flatMap((w) => this.prep(w).tokens)));
+    const at = this.phraseAt(line, ph, false, 6);
+    return at >= 0 && this.knownWords.has(line.tokens[at]!);
   }
 
   private meaningIntents?: DialogueIntent[];

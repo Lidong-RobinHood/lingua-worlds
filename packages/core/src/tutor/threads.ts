@@ -33,8 +33,9 @@ export interface RawStep {
   /** the partner's question at this step (every line ends in a question) */
   say: RawLine[];
   expects: RawExpect[];
-  /** the learner's line is none of the expected: neutral, never pretends to have understood; may quote the learner's word with `{word}` */
-  other: RawLine[];
+  /** the learner's line is none of the expected: neutral, never pretends to have understood; may quote the learner's word with `{word}`.
+   *  Optional: the thread's own `other` lines are used when a step has none. */
+  other?: RawLine[];
   /** the same question again, simpler or in other words (ends in a question) */
   again: RawLine[];
   /** "and you?": the partner's own answer; ends with a question that carries the thread on; the step stays */
@@ -48,6 +49,8 @@ export interface RawThread {
   /** the learner starts the thread with a statement */
   opener: { examples: string[]; keys?: string[][]; react: RawLine[]; next: string };
   first: string;
+  /** "anything else" lines for every step of the thread that has no `other` of its own (at least 3) */
+  other?: RawLine[];
   steps: RawStep[];
   /** later in the chat: `[fact, line]` (the line ends in a question and is said once, when the fact is known) */
   recall?: [string, ...RawLine][];
@@ -108,11 +111,12 @@ export function expandThreadFile(raw: RawThreadFile, file: string, lang: string,
     const base = `${lang}.chat.${t.id}`;
     const lines = (rs: readonly RawLine[], key: string): ChatLine[] => rs.map((r, i) => expandLine(r, `${base}.${key}.${i + 1}`, support));
     const steps = new Map<string, Step>();
+    const threadOther = lines(t.other ?? [], 'other');
     for (const s of t.steps)
       steps.set(s.id, {
         id: s.id,
         say: lines(s.say, `${s.id}.say`),
-        other: lines(s.other, `${s.id}.other`),
+        other: s.other?.length ? lines(s.other, `${s.id}.other`) : threadOther,
         again: lines(s.again, `${s.id}.again`),
         back: lines(s.back ?? [], `${s.id}.back`),
         expects: s.expects.map((e) => ({

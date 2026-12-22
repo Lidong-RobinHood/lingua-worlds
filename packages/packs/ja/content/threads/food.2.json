@@ -1,0 +1,402 @@
+{
+ "version": 1,
+ "topic": "food",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "kirai",
+   "level": "A2",
+   "title": [
+    "苦手な食べもの",
+    "Foods I dislike",
+    "Was ich nicht mag",
+    "不爱吃的东西"
+   ],
+   "opener": {
+    "examples": [
+     "野菜が苦手です",
+     "魚が嫌いです",
+     "チーズは食べられません",
+     "レバーが好きではありません",
+     "玉ねぎが苦手です",
+     "辛いものが苦手です",
+     "貝が食べられません"
+    ],
+    "react": [
+     [
+      "だれでも、苦手なものはありますよね。",
+      "Everyone has something they cannot eat.",
+      "Jeder hat etwas, das er nicht mag.",
+      "谁都有不爱吃的东西。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "昔からですか？",
+       "Since long ago?",
+       "Schon immer?",
+       "从以前就这样吗？"
+      ]
+     ],
+     "again": [
+      [
+       "いつから苦手ですか？",
+       "Since when is it hard for you?",
+       "Seit wann magst du es nicht?",
+       "从什么时候开始的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "always",
+       "examples": [
+        "昔からです",
+        "小さいときからです",
+        "子どものときからです",
+        "ずっとです",
+        "生まれたときからです",
+        "むかしからです"
+       ],
+       "react": [
+        [
+         "子どものころの好みは、長く続きますね。",
+         "Tastes from childhood last long.",
+         "Der Geschmack aus der Kindheit hält lange.",
+         "小时候的口味会持续很久。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "new",
+       "examples": [
+        "最近です",
+        "数年前からです",
+        "前は好きでした",
+        "だんだん苦手になりました",
+        "大人になってからです"
+       ],
+       "react": [
+        [
+         "好みは、変わりますからね。",
+         "Tastes do change.",
+         "Der Geschmack ändert sich eben.",
+         "口味是会变的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "わかりません",
+        "覚えていません",
+        "忘れました",
+        "理由はありません"
+       ],
+       "react": [
+        [
+         "理由が分からないこともありますよね。",
+         "Sometimes you do not know the reason.",
+         "Manchmal kennt man den Grund nicht.",
+         "有时也说不出原因。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "料理を変えると、食べられますか？",
+       "Can you eat it if it is cooked differently?",
+       "Kannst du es essen, wenn es anders zubereitet ist?",
+       "换种做法能吃吗？"
+      ]
+     ],
+     "again": [
+      [
+       "ほかの作り方で、試しましたか？",
+       "Did you try another way of cooking?",
+       "Hast du es anders zubereitet probiert?",
+       "试过别的做法吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "はい、試しました",
+        "はい、でもだめでした",
+        "何回も試しました",
+        "全部試しました",
+        "はい"
+       ],
+       "react": [
+        [
+         "ちゃんと試したんですね。",
+         "You really tried.",
+         "Du hast es wirklich versucht.",
+         "你是认真试过了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "いいえ",
+        "試していません",
+        "試したくありません",
+        "いやです",
+        "食べたくないです"
+       ],
+       "react": [
+        [
+         "それでいいと思います。無理しなくていいですよ。",
+         "That is fine. You need not force it.",
+         "Das ist in Ordnung. Du musst dich nicht zwingen.",
+         "这样就好，不用勉强。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kaimono",
+   "level": "A1",
+   "title": [
+    "買い物",
+    "Shopping for food",
+    "Einkaufen",
+    "买菜"
+   ],
+   "opener": {
+    "examples": [
+     "スーパーで買い物をします",
+     "市場に行きました",
+     "週末に買い物に行きます",
+     "今日は野菜を買いました",
+     "果物を買いに行きます",
+     "毎週スーパーに行きます",
+     "買い物が好きです"
+    ],
+    "react": [
+     [
+      "買い物は、いい散歩になりますね。",
+      "Shopping is a good walk.",
+      "Einkaufen ist ein guter Spaziergang.",
+      "买东西也是不错的散步。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "いつも何を買いますか？",
+       "What do you always buy?",
+       "Was kaufst du immer?",
+       "你总买什么？"
+      ]
+     ],
+     "again": [
+      [
+       "かごに、いつも入っているものは何ですか？",
+       "What is always in your basket?",
+       "Was ist immer in deinem Korb?",
+       "你的篮子里总有什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fruit",
+       "examples": [
+        "果物です",
+        "くだものです",
+        "りんごです",
+        "バナナです",
+        "みかんです",
+        "いちごです"
+       ],
+       "react": [
+        [
+         "季節の果物は、おいしいですね。",
+         "Seasonal fruit is tasty.",
+         "Obst der Saison schmeckt gut.",
+         "当季水果很好吃。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "veg",
+       "examples": [
+        "野菜です",
+        "やさいです",
+        "トマトです",
+        "じゃがいもです",
+        "玉ねぎです",
+        "キャベツです"
+       ],
+       "react": [
+        [
+         "いい野菜があれば、料理が楽ですね。",
+         "With good vegetables, cooking is easy.",
+         "Mit gutem Gemüse ist Kochen leicht.",
+         "有好蔬菜，做饭就轻松。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "protein",
+       "examples": [
+        "肉です",
+        "魚です",
+        "卵です",
+        "とうふです",
+        "豆腐です",
+        "牛乳です"
+       ],
+       "react": [
+        [
+         "いい材料は、それだけで十分ですね。",
+         "Good ingredients are enough by themselves.",
+         "Gute Zutaten reichen von allein.",
+         "好材料本身就够了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、いつも豆腐を買います。あなたは？",
+       "I always buy tofu. And you?",
+       "Ich kaufe immer Tofu. Und du?",
+       "我总买豆腐。你呢？"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "急ぎますか、ゆっくりですか？",
+       "Do you hurry, or take your time?",
+       "Hast du es eilig oder lässt du dir Zeit?",
+       "你赶时间，还是慢慢逛？"
+      ]
+     ],
+     "again": [
+      [
+       "買い物は早いですか？",
+       "Do you shop quickly?",
+       "Kaufst du schnell ein?",
+       "你买东西快吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fast",
+       "examples": [
+        "急ぎます",
+        "早いです",
+        "すぐ買います",
+        "時間がありません",
+        "いそぎます",
+        "さっと買います"
+       ],
+       "react": [
+        [
+         "急ぐときも、ありますよね。",
+         "Sometimes one is in a hurry.",
+         "Manchmal hat man es eilig.",
+         "有时候确实赶。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "slow",
+       "examples": [
+        "ゆっくりです",
+        "のんびり見ます",
+        "ゆっくり見ます",
+        "ぶらぶらします",
+        "ゆっくり歩きます",
+        "いろいろ見ます"
+       ],
+       "react": [
+        [
+         "それがいちばん楽しい買い物ですね。",
+         "That is the most enjoyable way to shop.",
+         "So macht Einkaufen am meisten Spaß.",
+         "这样买东西最开心。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

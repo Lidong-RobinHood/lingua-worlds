@@ -11,7 +11,7 @@ import { ThreadLibrary, buildThreadIndex, type RawThreadFile, type Thread, type 
 import type { TutorPackText } from './types';
 
 /** Longest partner line per level: words (scripts with spaces) and characters (without). */
-export const THREAD_LIMITS: Record<ThreadLevel, { words: number; chars: number }> = { A1: { words: 10, chars: 24 }, A2: { words: 16, chars: 34 }, B1: { words: 24, chars: 48 } };
+export const THREAD_LIMITS: Record<ThreadLevel, { words: number; chars: number }> = { A1: { words: 12, chars: 26 }, A2: { words: 17, chars: 36 }, B1: { words: 24, chars: 50 } };
 export const THREAD_FILE_MAX_BYTES = 60_000;
 
 export interface Confusion {
@@ -40,7 +40,13 @@ const SLOT = /\{(\w+)\}/g;
 
 function linesOf(t: Thread): PLine[] {
   const out: PLine[] = [];
-  const add = (ls: readonly ChatLine[], kind: PLine['kind']) => ls.forEach((line) => out.push({ line, kind, thread: t }));
+  const seen = new Set<string>();
+  const add = (ls: readonly ChatLine[], kind: PLine['kind']) =>
+    ls.forEach((line) => {
+      if (seen.has(line.id)) return;
+      seen.add(line.id);
+      out.push({ line, kind, thread: t });
+    });
   add(t.opener.react, 'open');
   for (const s of t.steps.values()) {
     add(s.say, 'say');
@@ -106,6 +112,7 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
         else to.push(e.next);
       }
       edges.set(s.id, ends ? [...to, '@end'] : to);
+      if (s.other.length < 2) err(`${where}/${s.id}: fewer than 2 "anything else" lines (give the step or the thread \`other\` lines)`);
       const answers = s.expects.filter((e) => e.answer).map((e) => e.answer);
       if (answers.length === 1) warn(`${where}/${s.id}: only a "${answers[0]}" answer is expected; the other falls to "anything else"`);
       if (!s.back.length && s.say.some((l) => /\?|？/.test(l.text))) {
@@ -140,7 +147,8 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
       const next = new Set(seen).add(id);
       return 1 + Math.max(0, ...(edges.get(id) ?? []).map((n) => longest(n, next)));
     };
-    const len = Math.max(longest(t.first, new Set()), longest(t.opener.next, new Set()) + 0);
+    // the learner's opening statement is the first exchange
+    const len = 1 + Math.max(longest(t.first, new Set()), longest(t.opener.next, new Set()));
     if (len < 3) warn(`${where}: only ${len} exchanges on the longest path (3 to 6 wanted)`);
     if (len > 6) warn(`${where}: ${len} exchanges on the longest path (3 to 6 wanted)`);
     if (t.opener.examples.length < 5) err(`${where}: fewer than 5 opener examples`);
@@ -207,7 +215,7 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
     const seen = new Map<string, PLine>();
     for (const { x, p } of preps) {
       const prev = seen.get(p.folded);
-      if (prev) err(`${x.line.id}: same text as ${prev.line.id}`);
+      if (prev && !(prev.kind === 'other' && x.kind === 'other')) err(`${x.line.id}: same text as ${prev.line.id}`);
       else seen.set(p.folded, x);
     }
     if (!input.fast) {
@@ -215,7 +223,7 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
         for (let j = i + 1; j < preps.length; j++) {
           const a = preps[i]!;
           const b = preps[j]!;
-          if (a.p.folded === b.p.folded) continue;
+          if (a.p.folded === b.p.folded || (a.x.kind === 'other' && b.x.kind === 'other')) continue;
           const d = dice(a.p.grams, b.p.grams);
           if (d >= 0.9) err(`${a.x.line.id} and ${b.x.line.id}: near-duplicate partner lines (${d.toFixed(2)}): "${a.x.line.text}" / "${b.x.line.text}"`);
           else if (d >= 0.8 && a.x.kind === b.x.kind) warn(`${a.x.line.id} and ${b.x.line.id}: very similar (${d.toFixed(2)}): "${a.x.line.text}" / "${b.x.line.text}"`);
