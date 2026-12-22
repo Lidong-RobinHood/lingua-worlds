@@ -26,10 +26,10 @@
     ],
     "react": [
      [
-      "Ah ouais, tiens.",
-      "Oh yeah, well.",
-      "Ach ja, soso.",
-      "哦，是吗。"
+      "Ah, c’est drôle, ces choses-là !",
+      "Ah, it is funny how that works!",
+      "Ah, lustig, so etwas!",
+      "啊，这种事真有意思！"
      ]
     ],
     "next": "s1",
@@ -72,124 +72,123 @@
      "id": "s1",
      "say": [
       [
-       "C’est surtout les yeux, ou plutôt le caractère ?",
-       "Mostly the eyes, or rather the character?",
-       "Vor allem die Augen oder eher der Charakter?",
-       "主要是眼睛，还是性格？"
+       "Et pour le caractère, c’est pareil ?",
+       "And is it the same with your character?",
+       "Und beim Charakter, ist es da auch so?",
+       "那性格也一样吗？"
       ]
      ],
      "again": [
       [
-       "Tu lui ressembles en quoi, au juste ?",
-       "In what way do you look like that person?",
-       "Worin ähnelst du ihm oder ihr genau?",
-       "你究竟哪一点像他或她？"
+       "Tu as aussi le même caractère ?",
+       "Do you have the same character too?",
+       "Hast du auch denselben Charakter?",
+       "你们性格也像吗？"
       ]
      ],
      "expects": [
       {
-       "id": "looks",
+       "id": "same",
        "examples": [
-        "les yeux",
-        "le visage",
-        "le sourire",
-        "les cheveux",
-        "le nez",
-        "la taille",
-        "la bouche",
-        "les mains",
-        "physiquement",
-        "le physique",
-        "les cheveux et les yeux"
+        "oui",
+        "oui, pareil",
+        "oui, exactement",
+        "je suis têtu aussi",
+        "on est têtus tous les deux",
+        "le même caractère",
+        "oui, malheureusement",
+        "on a le même humour",
+        "oui, je crois",
+        "on est pareils"
        ],
        "react": [
         [
-         "Ça saute aux yeux.",
-         "It jumps out.",
-         "Das springt ins Auge.",
-         "一眼就看出来。"
+         "Haha, alors ça doit faire des étincelles, parfois !",
+         "Haha, sparks must fly sometimes!",
+         "Haha, da fliegen bestimmt manchmal die Funken!",
+         "哈哈，那有时候肯定会擦出火花！"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "yes"
       },
       {
-       "id": "character",
+       "id": "diff",
        "examples": [
-        "le caractère",
-        "la personnalité",
-        "la façon de parler",
-        "la façon d'être",
-        "les manies",
-        "l'humour",
-        "la façon de rire",
-        "le rire",
-        "la voix",
-        "le côté têtu",
-        "la patience"
+        "non",
+        "pas du tout",
+        "non, pas du tout",
+        "je suis plus calme",
+        "on est très différents",
+        "non, je suis différent",
+        "le contraire",
+        "tout le contraire",
+        "non, je suis plus timide"
        ],
        "react": [
         [
-         "Ça se sent, ça.",
-         "You can feel that.",
-         "Das spürt man.",
-         "这个能感觉出来。"
+         "Ah, tant mieux, comme ça chacun est unique !",
+         "Ah, good, so everybody is unique!",
+         "Ah, umso besser, so ist jeder einzigartig!",
+         "啊，那更好，每个人都独一无二！"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "no"
       },
       {
-       "id": "both",
+       "id": "part",
        "examples": [
-        "les deux",
-        "tout",
-        "un peu des deux",
-        "les deux à la fois",
-        "un peu de tout",
-        "physique et caractère",
-        "tout, je crois",
-        "un peu les deux"
+        "un peu",
+        "ça dépend",
+        "un peu, oui",
+        "pour certaines choses",
+        "à moitié",
+        "parfois",
+        "je ne sais pas",
+        "peut-être"
        ],
        "react": [
         [
-         "Un peu de chaque, alors.",
-         "A bit of each, then.",
-         "Ein bisschen von jedem also.",
-         "那是两样都像。"
+         "C’est difficile à dire soi-même, c’est vrai.",
+         "It is hard to say about oneself, true.",
+         "Das ist schwer selbst zu sagen, stimmt.",
+         "自己确实不太好说。"
         ]
        ],
        "next": "s2"
       }
      ],
      "takes": [
-      "thing",
+      "yesno",
       "feeling"
      ],
      "back": [
       [
-       "Moi, je tiens mon rire de ma grand-mère, très fort.",
-       "I get my laugh from my grandmother, very loud.",
-       "Mein Lachen habe ich von meiner Oma, sehr laut.",
-       "我的笑声像我奶奶，特别响。"
+       "Moi, j’ai le rire de ma grand-mère. On l’entend de loin !",
+       "I have my grandmother's laugh. You can hear it from far away!",
+       "Ich habe das Lachen meiner Oma. Man hört es von Weitem!",
+       "我的笑声像奶奶。老远就能听见！"
       ]
      ],
      "taken": [
       [
-       "Je me demande ce qu’on dirait de moi.",
-       "I wonder what people would say about me.",
-       "Ich frage mich, was man über mich sagen würde.",
-       "我在想别人会怎么说我。"
+       "Ah, je vois ! Ma sœur et moi, on n’a rien en commun.",
+       "Ah, I see! My sister and I have nothing in common.",
+       "Ah, verstehe! Meine Schwester und ich haben nichts gemeinsam.",
+       "啊，明白了！我和妹妹一点都不像。"
       ],
       [
-       "On me dit que j’ai le sourire de Jeanne.",
-       "People say I have Jeanne’s smile.",
-       "Man sagt, ich habe Jeannes Lächeln.",
-       "大家说我有珍妮的笑容。"
+       "Oui, le caractère, c’est toute une histoire.",
+       "Yes, character is a whole other story.",
+       "Ja, der Charakter, das ist so eine Sache.",
+       "是啊，性格就说来话长了。"
       ],
       [
-       "Léa dit que j’ai la même façon de rire que maman.",
-       "Léa says I laugh like mum.",
-       "Léa sagt, ich lache wie Mama.",
-       "蕾雅说我笑起来像妈妈。"
+       "Il faudrait demander à ta famille !",
+       "We would have to ask your family!",
+       "Da müsste man deine Familie fragen!",
+       "那得问问你家人了！"
       ]
      ]
     },
@@ -197,18 +196,18 @@
      "id": "s2",
      "say": [
       [
-       "Les gens le remarquent tout de suite ?",
-       "Do people notice it right away?",
-       "Merken die Leute das sofort?",
-       "别人马上就能看出来吗？"
+       "Et ça te plaît, cette ressemblance ?",
+       "And do you like that you look alike?",
+       "Und gefällt dir diese Ähnlichkeit?",
+       "你喜欢这种相像吗？"
       ]
      ],
      "again": [
       [
-       "On te le dit souvent ?",
-       "Do people tell you that often?",
-       "Sagt man dir das oft?",
-       "别人经常这么说吗？"
+       "Tu es content de cette ressemblance, ou pas trop ?",
+       "Are you happy about it, or not so much?",
+       "Freust du dich darüber oder eher nicht?",
+       "你为此高兴吗，还是不太喜欢？"
       ]
      ],
      "expects": [
@@ -216,21 +215,21 @@
        "id": "yes",
        "examples": [
         "oui",
-        "oui, tout de suite",
-        "souvent",
-        "tout le monde",
-        "oui, toujours",
-        "à chaque fois",
-        "oui, on me le dit tout le temps",
-        "oui, souvent",
-        "tous les gens"
+        "oui, beaucoup",
+        "oui, bien sûr",
+        "j'aime bien",
+        "je suis fier",
+        "je suis fière",
+        "oui, ça me plaît",
+        "oui, je suis content",
+        "ça me fait plaisir"
        ],
        "react": [
         [
-         "Ça se voit !",
-         "It shows!",
-         "Man sieht es!",
-         "看得出来！"
+         "Oh, c’est beau. Tu devrais le lui dire !",
+         "Oh, that is lovely. You should tell them!",
+         "Oh, wie schön. Das solltest du mal sagen!",
+         "哦，真好。你应该告诉他们！"
         ]
        ],
        "next": "@end",
@@ -241,20 +240,20 @@
        "examples": [
         "non",
         "pas vraiment",
-        "rarement",
-        "non, personne",
-        "jamais",
-        "peu de gens",
-        "ma famille seulement",
-        "seulement ma famille",
-        "pas tout de suite"
+        "pas trop",
+        "pas du tout",
+        "bof",
+        "ça m'énerve un peu",
+        "ça m'est égal",
+        "je m'en fiche",
+        "non, pas trop"
        ],
        "react": [
         [
-         "Ah ouais, c’est discret.",
-         "Oh yeah, it is subtle.",
-         "Ach ja, das ist dezent.",
-         "哦，不太明显。"
+         "Haha, je te comprends. On préfère être soi-même.",
+         "Haha, I get it. We would rather be ourselves.",
+         "Haha, versteh ich. Man will lieber man selbst sein.",
+         "哈哈，我懂。谁都更想做自己。"
         ]
        ],
        "next": "@end",
@@ -263,34 +262,34 @@
      ],
      "takes": [
       "yesno",
-      "time"
+      "feeling"
      ],
      "back": [
       [
-       "Chez moi, on me le répète à chaque repas de famille.",
-       "In my family they repeat it to me at every family meal.",
-       "Bei mir sagt man es mir bei jedem Familienessen.",
-       "我家每次聚餐都有人跟我这么说。"
+       "Moi, ça me touche, parce que j’aimais beaucoup Jeanne.",
+       "It touches me, because I loved Jeanne very much.",
+       "Mich berührt das, weil ich Jeanne sehr gern hatte.",
+       "我很感动，因为我很爱珍妮。"
       ]
      ],
      "taken": [
       [
-       "Moi, je vois mieux sur les anciennes photos.",
-       "I see it better in old photos.",
-       "Auf alten Fotos sehe ich es besser.",
-       "我在老照片上看得更清楚。"
+       "Avec le temps, on s’y fait.",
+       "You get used to it with time.",
+       "Mit der Zeit gewöhnt man sich daran.",
+       "时间久了就习惯了。"
       ],
       [
-       "Les ressemblances apparaissent avec l’âge.",
-       "Resemblances appear with age.",
-       "Ähnlichkeiten treten mit dem Alter hervor.",
-       "相似之处会随着年纪浮现出来。"
+       "Moi, avant, ça me gênait. Maintenant, j’aime bien.",
+       "It used to bother me. Now I like it.",
+       "Früher hat es mich gestört. Jetzt mag ich es.",
+       "以前我有点介意，现在挺喜欢的。"
       ],
       [
-       "On ne se voit pas comme les autres nous voient.",
-       "We do not see ourselves as others see us.",
-       "Wir sehen uns nicht so, wie andere uns sehen.",
-       "我们看自己和别人看我们并不一样。"
+       "Et attends, ça se voit encore plus avec l’âge !",
+       "And just wait, it shows even more with age!",
+       "Und warte ab, mit dem Alter sieht man es noch mehr!",
+       "等着吧，年纪越大越明显！"
       ]
      ]
     }
@@ -319,10 +318,10 @@
     ],
     "react": [
      [
-      "Beaucoup de cousins, ça fait du monde !",
-      "Lots of cousins, that is a crowd!",
-      "Viele Cousins, das ist eine Menge Leute!",
-      "表亲很多，那可热闹了！"
+      "Ah, les cousins, c’est un peu des frères sans les disputes !",
+      "Ah, cousins are a bit like brothers without the arguments!",
+      "Ah, Cousins sind ein bisschen wie Brüder, nur ohne Streit!",
+      "啊，表兄弟就像不吵架的亲兄弟！"
      ]
     ],
     "next": "s1",
@@ -361,65 +360,41 @@
      "id": "s1",
      "say": [
       [
-       "Tu les retrouves à quelle occasion, en général ?",
-       "On what occasion do you usually meet them?",
-       "Zu welchem Anlass triffst du sie normalerweise?",
-       "你一般在什么场合见到他们？"
+       "Et quand toute la famille se retrouve, ça se passe comment ?",
+       "And when the whole family gets together, what is it like?",
+       "Und wenn die ganze Familie zusammenkommt, wie ist das dann?",
+       "全家人聚在一起的时候是什么样的？"
       ]
      ],
      "again": [
       [
-       "Quand est-ce que tu retrouves tes cousins ?",
-       "When do you meet your cousins?",
-       "Wann triffst du deine Cousins?",
-       "你什么时候见到表亲们？"
+       "Qu’est-ce qu’on fait, chez toi, quand la famille est réunie ?",
+       "What do people do in your family when everyone is together?",
+       "Was macht man bei dir, wenn die Familie zusammen ist?",
+       "你们家聚会时都做些什么？"
       ]
      ],
      "expects": [
       {
-       "id": "holiday",
-       "examples": [
-        "à Noël",
-        "pendant les vacances",
-        "en été",
-        "pour les fêtes",
-        "à Pâques",
-        "à l'été",
-        "l'été",
-        "au Nouvel An",
-        "aux fêtes de famille",
-        "pendant les fêtes"
-       ],
-       "react": [
-        [
-         "Les fêtes et les vacances, ah.",
-         "Holidays and festivities, ah.",
-         "Feste und Ferien, ah.",
-         "节日和假期，啊。"
-        ]
-       ],
-       "next": "s2"
-      },
-      {
        "id": "party",
        "examples": [
-        "pour un mariage",
-        "pour un anniversaire",
-        "aux anniversaires",
-        "pour des fêtes",
-        "à un mariage",
-        "aux mariages",
-        "aux réunions de famille",
-        "quand il y a une fête",
-        "les grands événements",
-        "les repas de famille"
+        "on mange beaucoup",
+        "on fait un grand repas",
+        "on mange ensemble",
+        "un barbecue",
+        "on cuisine ensemble",
+        "on mange et on boit",
+        "un grand repas",
+        "on fait la fête",
+        "une grande fête",
+        "on fête Noël ensemble"
        ],
        "react": [
         [
-         "Les fêtes de famille, ah oui.",
-         "Family parties, ah yes.",
-         "Familienfeiern, ach ja.",
-         "家庭聚会，是呢。"
+         "Ah, comme chez nous ! Après, personne ne peut plus bouger.",
+         "Ah, like in my family! Afterwards nobody can move.",
+         "Ah, wie bei uns! Danach kann sich keiner mehr bewegen.",
+         "啊，跟我们家一样！吃完谁都动不了。"
         ]
        ],
        "next": "s2"
@@ -427,58 +402,105 @@
       {
        "id": "seldom",
        "examples": [
-        "rarement",
-        "presque jamais",
-        "pas souvent",
-        "quand on peut",
-        "une fois par an",
-        "quelques fois par an",
         "on se voit peu",
-        "pas assez",
-        "rarement, ils habitent loin",
-        "on s'appelle seulement"
+        "rarement",
+        "c'est rare",
+        "pas souvent",
+        "on ne se voit presque jamais",
+        "une fois par an",
+        "ils habitent trop loin",
+        "seulement à Noël",
+        "on se voit presque jamais"
        ],
        "react": [
         [
-         "Alors c’est spécial.",
-         "Then it is special.",
-         "Dann ist es besonders.",
-         "那就很特别。"
+         "C’est dommage, mais ça rend ces moments plus précieux.",
+         "It is a pity, but it makes those moments more precious.",
+         "Schade, aber das macht diese Momente umso kostbarer.",
+         "有点可惜，不过这样的时刻更珍贵。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "play",
+       "examples": [
+        "on joue",
+        "on joue aux cartes",
+        "on joue au foot",
+        "on se baigne",
+        "on fait des jeux",
+        "on danse",
+        "on va à la plage",
+        "on joue ensemble",
+        "les enfants jouent dehors",
+        "on chante"
+       ],
+       "react": [
+        [
+         "Oh, invite-moi la prochaine fois !",
+         "Oh, invite me next time!",
+         "Oh, lad mich nächstes Mal ein!",
+         "哦，下次叫上我！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "talk",
+       "examples": [
+        "on parle beaucoup",
+        "on discute",
+        "on rigole",
+        "on parle toute la nuit",
+        "tout le monde parle en même temps",
+        "on se raconte des histoires",
+        "c'est bruyant",
+        "on parle du passé",
+        "c'est animé",
+        "on rit beaucoup"
+       ],
+       "react": [
+        [
+         "J’adore ça, quand tout le monde se raconte des histoires.",
+         "I love it when everybody tells stories.",
+         "Das liebe ich, wenn alle Geschichten erzählen.",
+         "我最喜欢大家互相讲故事的时候。"
         ]
        ],
        "next": "s2"
       }
      ],
      "takes": [
-      "time",
-      "any"
+      "any",
+      "feeling"
      ],
      "back": [
       [
-       "Chez nous, on se retrouve à Noël et en été, chez mes parents.",
-       "We get together at Christmas and in summer, at my parents’.",
-       "Bei uns trifft man sich an Weihnachten und im Sommer, bei meinen Eltern.",
-       "我们是在圣诞节和夏天，在我爸妈家聚。"
+       "Chez mes parents, à Noël, on mange pendant des heures et ça finit en chansons.",
+       "At my parents' at Christmas, we eat for hours and it ends in songs.",
+       "Bei meinen Eltern essen wir an Weihnachten stundenlang, und am Ende wird gesungen.",
+       "在我父母家，圣诞节一吃就是几小时，最后大家一起唱歌。"
       ]
      ],
      "taken": [
       [
-       "Une grande famille s’organise autour de quelques dates.",
-       "A big family is organised around a few dates.",
-       "Eine große Familie organisiert sich um ein paar Termine herum.",
-       "大家族总是围绕几个日子安排聚会。"
+       "Chaque famille a ses habitudes, et les autres les trouvent bizarres !",
+       "Every family has its ways, and everyone else finds them strange!",
+       "Jede Familie hat ihre Gewohnheiten, und die anderen finden sie seltsam!",
+       "每家都有自己的习惯，别人看了都觉得怪！"
       ],
       [
-       "Je vois d’ici la maison pleine de monde.",
-       "I can see the house full of people from here.",
-       "Ich sehe das Haus schon voller Leute vor mir.",
-       "我已经想象得出屋子里挤满人的样子。"
+       "Je t’envie un peu, ma cousine et moi, on se croise surtout au marché.",
+       "I envy you a bit, my cousin and I mostly bump into each other at the market.",
+       "Ich beneide dich etwas, meine Cousine und ich treffen uns vor allem auf dem Markt.",
+       "有点羡慕你，我和表姐大多是在市场碰到。"
       ],
       [
-       "À Noël, chez nous, ça finit en chansons.",
-       "At Christmas at ours it ends in singing.",
-       "An Weihnachten bei uns endet es mit Singen.",
-       "圣诞节我们家以唱歌收场。"
+       "Ah oui, je vois bien le tableau !",
+       "Ah yes, I can picture it!",
+       "Ah ja, das kann ich mir gut vorstellen!",
+       "啊，那场面我想象得出来！"
       ]
      ]
     },
@@ -486,18 +508,18 @@
      "id": "s2",
      "say": [
       [
-       "Il y en a un que tu vois plus que les autres ?",
-       "Is there one you see more than the others?",
-       "Gibt es einen, den du öfter siehst als die anderen?",
-       "有没有哪一位你见得比别人多？"
+       "Il y en a un avec qui tu t’entends mieux qu’avec les autres ?",
+       "Is there one you get along with better than the others?",
+       "Gibt es einen, mit dem du dich besser verstehst als mit den anderen?",
+       "有没有哪个和你特别合得来？"
       ]
      ],
      "again": [
       [
-       "Tu as un cousin ou une cousine plus proche ?",
-       "Do you have a closer cousin?",
-       "Hast du einen Cousin oder eine Cousine, der oder die dir näher ist?",
-       "你有没有哪位表亲和你更亲近？"
+       "Tu as un cousin ou une cousine plus proche de toi ?",
+       "Do you have a cousin who is closer to you?",
+       "Hast du einen Cousin oder eine Cousine, die dir näher steht?",
+       "有没有和你比较亲的表兄弟姐妹？"
       ]
      ],
      "expects": [
@@ -517,13 +539,13 @@
        ],
        "react": [
         [
-         "Tu as des préférés, alors.",
-         "You have favourites, then.",
-         "Du hast also Lieblinge.",
-         "你有偏爱的，对吧。"
+         "Ça se choisit un peu, même dans une famille !",
+         "You do choose a little, even in a family!",
+         "Ein bisschen sucht man sich das aus, auch in der Familie!",
+         "就算是家人，也多少会挑一挑！"
         ]
        ],
-       "next": "@end",
+       "next": "s3",
        "answer": "yes"
       },
       {
@@ -540,13 +562,13 @@
        ],
        "react": [
         [
-         "Tous au même niveau, alors.",
-         "All on the same level, then.",
-         "Alle auf demselben Niveau also.",
-         "那就一视同仁。"
+         "Tant mieux, comme ça, pas de jaloux !",
+         "Good, so nobody gets jealous!",
+         "Umso besser, dann ist keiner eifersüchtig!",
+         "那更好，谁也不吃醋！"
         ]
        ],
-       "next": "@end",
+       "next": "s3",
        "answer": "no"
       }
      ],
@@ -556,30 +578,132 @@
      ],
      "back": [
       [
-       "Moi, j’ai une cousine, Camille, qui habite aussi à Lyon.",
-       "I have a cousin, Camille, who also lives in Lyon.",
-       "Ich habe eine Cousine, Camille, die auch in Lyon wohnt.",
-       "我有个表姐叫卡米耶，也住在里昂。"
+       "Moi, c’est Camille. Elle habite aussi à Lyon, à deux rues de chez moi.",
+       "For me it is Camille. She lives in Lyon too, two streets from me.",
+       "Bei mir ist es Camille. Sie wohnt auch in Lyon, zwei Straßen weiter.",
+       "我是和卡米耶。她也住里昂，离我家两条街。"
       ]
      ],
      "taken": [
       [
-       "Dans une famille nombreuse, on a ses préférences.",
-       "In a big family you have your favourites.",
-       "In einer großen Familie hat man seine Lieblinge.",
-       "在大家庭里，总有自己更亲的人。"
+       "Moi, avec Camille, on se comprend sans parler.",
+       "Camille and I understand each other without words.",
+       "Camille und ich verstehen uns ohne Worte.",
+       "我和卡米耶不用说话就懂对方。"
       ],
       [
-       "Avec Camille, on jouait dans la même cour à Lyon.",
-       "With Camille I played in the same yard in Lyon.",
-       "Mit Camille habe ich im selben Hof in Lyon gespielt.",
-       "我和卡米耶小时候在里昂同一个院子里玩。"
+       "C’est vrai que l’âge joue beaucoup, enfant.",
+       "True, age matters a lot when you are a child.",
+       "Stimmt, als Kind macht das Alter viel aus.",
+       "确实，小时候年龄很重要。"
       ],
       [
-       "Je note ça, ça compte dans une famille.",
-       "I will note that, it matters in a family.",
-       "Das merke ich mir, es zählt in einer Familie.",
-       "我记下了，这在一个家庭里很重要。"
+       "Et avec les années, ça change encore.",
+       "And over the years it changes again.",
+       "Und mit den Jahren ändert sich das wieder.",
+       "过几年又会变的。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Tu te souviens d’une bêtise que tu as faite avec tes cousins ?",
+       "Do you remember something silly you did with your cousins?",
+       "Erinnerst du dich an einen Streich mit deinen Cousins?",
+       "你还记得和表兄弟们干过什么傻事吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Enfant, tu as fait des bêtises avec eux ?",
+       "Did you get up to mischief with them as a child?",
+       "Hast du als Kind mit ihnen Unsinn gemacht?",
+       "小时候和他们一起调皮过吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, plein",
+        "on a cassé une fenêtre",
+        "on a mangé tous les gâteaux",
+        "on s'est cachés dans la cave",
+        "on a volé des cerises",
+        "on faisait beaucoup de bêtises",
+        "oui, on a peint le mur",
+        "on a perdu les clés"
+       ],
+       "react": [
+        [
+         "Haha ! J’espère que personne n’a rien dit aux parents.",
+         "Haha! I hope nobody told the parents.",
+         "Haha! Ich hoffe, niemand hat den Eltern etwas verraten.",
+         "哈哈！希望没人告诉爸妈。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, on était sages",
+        "je ne me souviens pas",
+        "non, jamais",
+        "on était très sages",
+        "pas vraiment",
+        "j'ai oublié",
+        "non, on habitait loin",
+        "je ne sais plus"
+       ],
+       "react": [
+        [
+         "Mouais, je ne te crois qu’à moitié !",
+         "Hmm, I only half believe you!",
+         "Na ja, das glaube ich dir nur halb!",
+         "嗯……我只信一半！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Avec Camille, on a sonné à toutes les portes de l’immeuble. Jeanne était furieuse !",
+       "Camille and I rang every doorbell in the building. Jeanne was furious!",
+       "Camille und ich haben im ganzen Haus geklingelt. Jeanne war wütend!",
+       "我和卡米耶按遍了整栋楼的门铃。珍妮气坏了！"
+      ]
+     ],
+     "taken": [
+      [
+       "Ce sont les meilleurs souvenirs, ces histoires.",
+       "Those stories are the best memories.",
+       "Solche Geschichten sind die besten Erinnerungen.",
+       "这些故事是最美好的回忆。"
+      ],
+      [
+       "Haha, il faut garder ça pour le prochain repas de famille.",
+       "Haha, save that for the next family meal.",
+       "Haha, das musst du beim nächsten Familienessen erzählen.",
+       "哈哈，下次家庭聚餐再拿出来讲。"
+      ],
+      [
+       "Moi, si je raconte tout, ma mère va enfin comprendre pour le vase.",
+       "If I tell everything, my mother will finally understand about the vase.",
+       "Wenn ich alles erzähle, versteht meine Mutter endlich die Sache mit der Vase.",
+       "我要是全说出来，我妈就知道花瓶的事了。"
       ]
      ]
     }
@@ -608,13 +732,13 @@
     ],
     "react": [
      [
-      "Ah, raconte.",
-      "Ah, tell me.",
-      "Ah, erzähl.",
-      "啊，说来听听。"
+      "Ah, j’adore ce genre de choses !",
+      "Ah, I love that kind of thing!",
+      "Ah, so etwas liebe ich!",
+      "啊，我就喜欢这种事！"
      ]
     ],
-    "next": "s1",
+    "next": "s0",
     "keys": [
      [
       "tradition",
@@ -626,7 +750,7 @@
      ]
     ]
    },
-   "first": "s1",
+   "first": "s0",
    "other": [
     [
      "Hm, je ne suis pas sûre de t’avoir bien compris.",
@@ -683,10 +807,10 @@
        ],
        "react": [
         [
-         "Les grands-parents, ça ne m’étonne pas.",
-         "Grandparents, no surprise.",
-         "Die Großeltern, das überrascht mich nicht.",
-         "祖父母啊，不意外。"
+         "Ah, les grands-parents ! Chez moi aussi, tout vient de Jeanne.",
+         "Ah, grandparents! In my family everything comes from Jeanne too.",
+         "Ah, die Großeltern! Bei mir kommt auch alles von Jeanne.",
+         "啊，祖父母！我们家也全是从珍妮那儿来的。"
         ]
        ],
        "next": "s2"
@@ -707,10 +831,10 @@
        ],
        "react": [
         [
-         "Tes parents, ah.",
-         "Your parents, ah.",
-         "Deine Eltern, ah.",
-         "你父母，啊。"
+         "Alors, un grand bravo à tes parents !",
+         "Then well done to your parents!",
+         "Dann ein großes Lob an deine Eltern!",
+         "那要给你父母鼓掌！"
         ]
        ],
        "next": "s2"
@@ -731,10 +855,10 @@
        ],
        "react": [
         [
-         "Un mystère !",
-         "A mystery!",
-         "Ein Rätsel!",
-         "一个谜！"
+         "Tant pis, on dira que c’est un mystère de famille !",
+         "Never mind, we will call it a family mystery!",
+         "Macht nichts, dann ist es eben ein Familiengeheimnis!",
+         "没关系，就当是家族之谜吧！"
         ]
        ],
        "next": "s2"
@@ -754,22 +878,22 @@
      ],
      "taken": [
       [
-       "Chez nous, il y a la soupe de Jeanne, tout simplement.",
-       "At ours there is Jeanne’s soup, quite simply.",
-       "Bei uns gibt es einfach Jeannes Suppe.",
-       "我们家有珍妮的汤，就这么简单。"
+       "Et ça dure encore, c’est ça qui est beau.",
+       "And it still goes on, that is the beautiful part.",
+       "Und es geht immer weiter, das ist das Schöne.",
+       "而且一直延续到现在，这才是最美的。"
       ],
       [
-       "Chez nous, c’est plutôt Jeanne et son carnet.",
-       "At ours it is rather Jeanne and her notebook.",
-       "Bei uns sind es eher Jeanne und ihr Heft.",
-       "我们家多半是珍妮和她的小本子。"
+       "Cette personne serait contente que tu en parles ici.",
+       "That person would be happy that you talk about it here.",
+       "Diese Person würde sich freuen, dass du davon erzählst.",
+       "那个人要是知道你在这儿说起，一定很高兴。"
       ],
       [
-       "Je me demande depuis combien de temps ça dure.",
-       "I wonder how long it has been going.",
-       "Ich frage mich, seit wann das so geht.",
-       "我在想这已经持续多久了。"
+       "Chez nous, sans Jeanne, on mangerait un dessert du supermarché.",
+       "Without Jeanne, we would be eating a supermarket dessert.",
+       "Ohne Jeanne gäbe es bei uns Nachtisch aus dem Supermarkt.",
+       "要不是珍妮，我们家就只能吃超市甜点了。"
       ]
      ]
     },
@@ -777,18 +901,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu voudrais la garder plus tard, toi aussi ?",
-       "Would you like to keep it later, too?",
-       "Möchtest du sie später auch beibehalten?",
-       "以后你也想把它保留下去吗？"
+       "Et toi, tu voudrais continuer cette tradition plus tard ?",
+       "And you, would you like to carry on this tradition later?",
+       "Und du, möchtest du diese Tradition später weiterführen?",
+       "那你以后想把这个传统继续下去吗？"
       ]
      ],
      "again": [
       [
-       "Tu la garderais, plus tard ?",
-       "Would you keep it, later?",
-       "Würdest du sie später beibehalten?",
-       "以后你会继续保留吗？"
+       "Tu la feras aussi, plus tard, avec tes proches ?",
+       "Will you do it later too, with the people close to you?",
+       "Machst du das später auch mit deinen Leuten?",
+       "以后你也会和身边的人这样做吗？"
       ]
      ],
      "expects": [
@@ -807,10 +931,10 @@
        ],
        "react": [
         [
-         "Moi aussi, pour le dessert de Noël de Jeanne.",
-         "Me too, for Jeanne’s Christmas dessert.",
-         "Ich auch, beim Weihnachtsdessert von Jeanne.",
-         "我也是，为了珍妮的圣诞甜点。"
+         "Ah, ça me fait plaisir ! Je suis comme toi.",
+         "Ah, I am glad! I am like you.",
+         "Ah, das freut mich! Ich bin da wie du.",
+         "啊，真高兴！我和你一样。"
         ]
        ],
        "next": "@end",
@@ -832,10 +956,10 @@
        ],
        "react": [
         [
-         "Rien ne presse.",
-         "No hurry.",
-         "Das eilt nicht.",
-         "不着急。"
+         "Tu as raison, on verra bien. Tu en inventeras peut-être une autre !",
+         "You are right, we will see. Maybe you will invent another one!",
+         "Du hast recht, mal sehen. Vielleicht erfindest du eine neue!",
+         "你说得对，到时候再看。也许你会发明一个新的！"
         ]
        ],
        "next": "@end",
@@ -848,30 +972,155 @@
      ],
      "back": [
       [
-       "Moi, oui, j’aimerais la garder, c’est un fil qui relie à Jeanne.",
-       "I would like to keep it, it is a thread that links me to Jeanne.",
-       "Ich würde sie gern beibehalten, sie verbindet mich mit Jeanne.",
-       "我想继续，这是一条连着珍妮的线。"
+       "Moi, oui. Le dessert de Jeanne, c’est ma façon de penser à elle.",
+       "I would. Jeanne's dessert is my way of thinking of her.",
+       "Ich schon. Mit Jeannes Nachtisch denke ich an sie.",
+       "我会的。做珍妮的甜点就是我想念她的方式。"
       ]
      ],
      "taken": [
       [
-       "Moi, je pense au dessert de Noël de Jeanne.",
-       "I think of Jeanne’s Christmas dessert.",
-       "Ich denke an Jeannes Weihnachtsdessert.",
-       "我想起珍妮的圣诞甜点。"
+       "On n’est pas obligé de décider maintenant, heureusement.",
+       "Luckily you do not have to decide now.",
+       "Zum Glück muss man das nicht jetzt entscheiden.",
+       "好在不用现在就决定。"
       ],
       [
-       "Moi, je note les recettes de Jeanne dans mon carnet.",
-       "I copy Jeanne’s recipes into my notebook.",
-       "Ich schreibe Jeannes Rezepte in mein Heft.",
-       "我把珍妮的食谱抄进我的小本子。"
+       "Je comprends. Moi, j’ai déjà changé deux ou trois choses à la recette.",
+       "I understand. I have already changed two or three things in the recipe.",
+       "Verstehe. Ich habe am Rezept schon zwei, drei Sachen geändert.",
+       "我懂。菜谱我已经改了两三个地方。"
       ],
       [
-       "Jeanne gardait tout dans son carnet.",
-       "Jeanne kept everything in her notebook.",
-       "Jeanne hat alles in ihrem Heft aufgehoben.",
-       "珍妮把一切都记在小本子里。"
+       "En tout cas, tu m’as donné envie d’appeler ma mère.",
+       "Anyway, now I feel like calling my mother.",
+       "Jedenfalls habe ich jetzt Lust, meine Mutter anzurufen.",
+       "总之，你让我想给妈妈打电话了。"
+      ]
+     ]
+    },
+    {
+     "id": "s0",
+     "say": [
+      [
+       "C’est quoi exactement, cette tradition ?",
+       "What exactly is this tradition?",
+       "Was genau ist das für eine Tradition?",
+       "具体是什么传统呢？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qu’on fait ce jour-là, chez toi ?",
+       "What do people do on that day in your family?",
+       "Was macht man an dem Tag bei dir?",
+       "那天你们家都做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "on fait un gâteau",
+        "un plat spécial",
+        "on fait des crêpes",
+        "on cuisine ensemble",
+        "on mange du poisson",
+        "un gâteau",
+        "on prépare des biscuits",
+        "on fait des raviolis",
+        "une soupe spéciale",
+        "on mange toujours la même chose"
+       ],
+       "react": [
+        [
+         "Une tradition qui se mange, ce sont les meilleures !",
+         "A tradition you can eat, those are the best!",
+         "Eine Tradition zum Essen, das sind die besten!",
+         "能吃的传统才是最好的传统！"
+        ]
+       ],
+       "next": "s1"
+      },
+      {
+       "id": "game",
+       "examples": [
+        "on joue aux cartes",
+        "on fait une promenade",
+        "on regarde un film",
+        "on chante",
+        "on danse",
+        "on joue ensemble",
+        "on va à la montagne",
+        "on regarde le même film",
+        "on fait un jeu",
+        "on va se baigner"
+       ],
+       "react": [
+        [
+         "Oh, ça a l’air sympa, je signerais tout de suite !",
+         "Oh, that sounds fun, I would sign up right away!",
+         "Oh, das klingt nett, ich wäre sofort dabei!",
+         "哦，听起来真好玩，我立刻报名！"
+        ]
+       ],
+       "next": "s1"
+      },
+      {
+       "id": "meet",
+       "examples": [
+        "on se retrouve tous",
+        "on va chez mes grands-parents",
+        "on mange tous ensemble",
+        "toute la famille se réunit",
+        "on se réunit",
+        "on fait une grande fête",
+        "on fait un grand repas",
+        "on se retrouve chez ma mère",
+        "on ouvre les cadeaux",
+        "on décore la maison"
+       ],
+       "react": [
+        [
+         "C’est précieux, d’avoir un moment comme ça tous les ans.",
+         "It is precious to have a moment like that every year.",
+         "Es ist kostbar, jedes Jahr so einen Moment zu haben.",
+         "每年都有这样的时刻，真珍贵。"
+        ]
+       ],
+       "next": "s1"
+      }
+     ],
+     "takes": [
+      "any",
+      "thing"
+     ],
+     "back": [
+      [
+       "Chez nous, à Noël, tout le monde prépare ensemble le dessert de Jeanne.",
+       "In our family, at Christmas, we all make Jeanne's dessert together.",
+       "Bei uns machen an Weihnachten alle zusammen Jeannes Nachtisch.",
+       "我们家圣诞节大家一起做珍妮的甜点。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ah, je ne connaissais pas, merci de m’expliquer !",
+       "Ah, I did not know that, thanks for explaining!",
+       "Ah, das kannte ich nicht, danke fürs Erklären!",
+       "啊，我以前不知道，谢谢你告诉我！"
+      ],
+      [
+       "C’est joli, comme habitude.",
+       "That is a lovely habit.",
+       "Das ist eine schöne Gewohnheit.",
+       "这个习惯真好。"
+      ],
+      [
+       "Tu vois, chez moi, on n’aurait jamais pensé à ça.",
+       "You see, my family would never have thought of that.",
+       "Siehst du, darauf wären wir nie gekommen.",
+       "你看，我们家就从没想到过。"
       ]
      ]
     }

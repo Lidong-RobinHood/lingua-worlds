@@ -27,10 +27,10 @@
     ],
     "react": [
      [
-      "Ah, une fratrie !",
-      "Ah, siblings!",
-      "Ah, Geschwister!",
-      "啊，有兄弟姐妹！"
+      "Ah, c’est bien de ne pas être tout seul !",
+      "Ah, it is nice not to be the only one!",
+      "Ah, schön, wenn man nicht allein ist!",
+      "啊，有个伴真好！"
      ]
     ],
     "next": "s1",
@@ -73,66 +73,66 @@
      "id": "s1",
      "say": [
       [
-       "Tu habites près de lui, ou d’elle ?",
-       "Do you live near him, or her?",
-       "Wohnst du in seiner oder ihrer Nähe?",
-       "你住得离他或她近吗？"
+       "Tout le monde s’entend bien, chez toi ?",
+       "Does everybody get along at your place?",
+       "Verstehen sich bei dir alle gut?",
+       "你们家大家相处得好吗？"
       ]
      ],
      "again": [
       [
-       "C’est près de chez toi, chez lui ou chez elle ?",
-       "Is it near your place, his or her home?",
-       "Ist es nah bei dir, bei ihm oder ihr?",
-       "他或她家离你家近吗？"
+       "C’est calme entre frères et sœurs, ou pas toujours ?",
+       "Is it peaceful between brothers and sisters, or not always?",
+       "Ist es friedlich unter Geschwistern, oder nicht immer?",
+       "兄弟姐妹之间相安无事，还是有时会吵？"
       ]
      ],
      "expects": [
       {
-       "id": "near",
+       "id": "good",
        "examples": [
         "oui",
-        "oui, très près",
-        "dans la même ville",
-        "dans le même immeuble",
-        "à côté",
-        "dans la même rue",
-        "on habite ensemble",
-        "pas loin",
-        "oui on habite pas loin",
-        "même quartier"
+        "oui, très bien",
+        "oui ça va",
+        "on s'entend bien",
+        "on rigole beaucoup",
+        "on est très proches",
+        "super bien",
+        "c'est ma meilleure amie",
+        "on s'aime beaucoup",
+        "oui, toujours"
        ],
        "react": [
         [
-         "Pratique, ça.",
-         "Handy.",
-         "Praktisch.",
-         "挺方便。"
+         "Ah, ça fait plaisir à lire !",
+         "Ah, that is lovely to read!",
+         "Ah, das freut mich!",
+         "啊，看你这么说真开心！"
         ]
        ],
        "next": "s2",
        "answer": "yes"
       },
       {
-       "id": "far",
+       "id": "bad",
        "examples": [
         "non",
-        "non, loin",
-        "dans une autre ville",
-        "à l'étranger",
-        "à Paris",
-        "dans un autre pays",
-        "trois heures de train",
-        "pas du tout",
-        "non pas près",
-        "très loin"
+        "pas toujours",
+        "on se dispute",
+        "parfois on se dispute",
+        "pas trop",
+        "ça dépend",
+        "non, pas vraiment",
+        "on se dispute souvent",
+        "un peu",
+        "des fois non"
        ],
        "react": [
         [
-         "Ah, loin. Alors le téléphone sert.",
-         "Ah, far. Then the phone gets used.",
-         "Ah, weit weg. Da wird viel telefoniert.",
-         "啊，挺远。那电话就派上用场了。"
+         "Ah, je connais ça ! Avec Léa, c’est pareil.",
+         "Ah, I know that! It is the same with Léa.",
+         "Ah, das kenne ich! Mit Léa ist es genauso.",
+         "啊，我懂！我和蕾雅也一样。"
         ]
        ],
        "next": "s2",
@@ -141,34 +141,34 @@
      ],
      "takes": [
       "yesno",
-      "place"
+      "feeling"
      ],
      "back": [
       [
-       "Ma sœur Léa habite à Grenoble, entre les montagnes.",
-       "My sister Léa lives in Grenoble, among the mountains.",
-       "Meine Schwester Léa wohnt in Grenoble, zwischen den Bergen.",
-       "我妹妹蕾雅住在格勒诺布尔，在群山之间。"
+       "Avec ma sœur Léa, on rit beaucoup, mais on se dispute aussi.",
+       "My sister Léa and I laugh a lot, but we argue too.",
+       "Meine Schwester Léa und ich lachen viel, aber wir streiten auch.",
+       "我和妹妹蕾雅常常一起笑，不过也会吵架。"
       ]
      ],
      "taken": [
       [
-       "Tiens, je pense à Léa en te lisant.",
-       "Funny, I think of Léa reading you.",
-       "Komisch, ich denke beim Lesen an Léa.",
-       "读你的话，我想到了蕾雅。"
+       "C’est drôle, les frères et sœurs.",
+       "Brothers and sisters are funny.",
+       "Geschwister sind schon was Lustiges.",
+       "兄弟姐妹真有意思。"
       ],
       [
-       "Je me fais une petite image de vos maisons.",
-       "I am forming a little picture of your homes.",
-       "Ich mache mir ein kleines Bild von euren Häusern.",
-       "我在脑海里想象你们各自的家。"
+       "Ah, je vois. Moi, j’ai une petite sœur.",
+       "Ah, I see. I have a little sister.",
+       "Ah, verstehe. Ich habe eine kleine Schwester.",
+       "啊，这样啊。我有一个妹妹。"
       ],
       [
-       "Léa et moi, on se dispute encore pour les clés.",
-       "Léa and I still argue over the keys.",
-       "Léa und ich streiten uns immer noch um die Schlüssel.",
-       "我和蕾雅还在为钥匙吵嘴。"
+       "Je pense à ma sœur, là.",
+       "That makes me think of my sister.",
+       "Da muss ich an meine Schwester denken.",
+       "这让我想起我妹妹。"
       ]
      ]
     },
@@ -176,18 +176,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu le vois souvent, ou tu l’appelles surtout ?",
-       "Do you see him often, or mostly call?",
-       "Siehst du ihn oft, oder rufst du eher an?",
-       "你常见到他，还是主要打电话？"
+       "Et tu vois souvent ta famille ?",
+       "And do you see your family often?",
+       "Und siehst du deine Familie oft?",
+       "你常见到家人吗？"
       ]
      ],
      "again": [
       [
-       "Tu passes souvent du temps avec lui ou elle ?",
-       "Do you often spend time with him or her?",
-       "Verbringst du oft Zeit mit ihm oder ihr?",
-       "你常和他或她一起度过时间吗？"
+       "C’est tous les jours, ou seulement de temps en temps ?",
+       "Is it every day, or only now and then?",
+       "Seht ihr euch jeden Tag oder nur ab und zu?",
+       "是每天见面，还是偶尔才见？"
       ]
      ],
      "expects": [
@@ -202,14 +202,16 @@
         "on se voit beaucoup",
         "oui souvent",
         "oui, tout le temps",
-        "presque tous les jours"
+        "presque tous les jours",
+        "on habite ensemble",
+        "oui"
        ],
        "react": [
         [
-         "Ça fait beaucoup de nouvelles !",
-         "That is a lot of news!",
-         "Das sind viele Neuigkeiten!",
-         "新鲜事一定不少！"
+         "La chance ! Moi, ma sœur habite trop loin.",
+         "Lucky you! My sister lives too far away.",
+         "Du hast es gut! Meine Schwester wohnt zu weit weg.",
+         "真好！我妹妹住得太远了。"
         ]
        ],
        "next": "@end",
@@ -231,10 +233,10 @@
        ],
        "react": [
         [
-         "Ah ouais.",
-         "Oh yeah.",
-         "Ach ja.",
-         "哦。"
+         "Oh, c’est dommage. Elle doit te manquer un peu, ta famille.",
+         "Oh, that is a pity. You must miss your family a bit.",
+         "Oh, schade. Deine Familie fehlt dir sicher ein bisschen.",
+         "哦，有点可惜。你应该会有点想家人吧。"
         ]
        ],
        "next": "@end",
@@ -255,10 +257,10 @@
        ],
        "react": [
         [
-         "Moi aussi, je fais des messages vocaux à Léa.",
-         "I send voice messages to Léa too.",
-         "Ich schicke Léa auch Sprachnachrichten.",
-         "我也给蕾雅发语音。"
+         "Pareil pour moi, j’envoie des messages vocaux à Léa.",
+         "Same for me, I send Léa voice messages.",
+         "Geht mir auch so, ich schicke Léa Sprachnachrichten.",
+         "我也是，我常给蕾雅发语音。"
         ]
        ],
        "next": "@end"
@@ -278,22 +280,22 @@
      ],
      "taken": [
       [
-       "Moi, j’envoie des vocaux à Léa dans le tram.",
-       "I send Léa voice notes in the tram.",
-       "Ich schicke Léa Sprachnachrichten in der Tram.",
-       "我在电车上给蕾雅发语音。"
+       "D’accord ! Moi, Léa me manque souvent.",
+       "Okay! I often miss Léa.",
+       "Okay! Léa fehlt mir oft.",
+       "好的！我常常想念蕾雅。"
       ],
       [
-       "Je note ça pour tout à l’heure.",
-       "I will keep that in mind for later.",
-       "Das merke ich mir für später.",
-       "我先记下来，待会儿用。"
+       "Ah, je vois. Ma mère dit toujours que ce n’est pas assez.",
+       "Ah, I see. My mother always says it is not enough.",
+       "Ah, verstehe. Meine Mutter sagt immer, es ist nicht genug.",
+       "啊，明白了。我妈妈总说还不够。"
       ],
       [
-       "On a tous notre façon de rester proches.",
-       "We all have our way of staying close.",
-       "Jeder hat seine Art, sich nah zu bleiben.",
-       "每个人都有自己保持亲近的方式。"
+       "Tiens, il faut que j’appelle ma sœur, moi.",
+       "Oh, that reminds me, I have to call my sister.",
+       "Ach, ich muss mal meine Schwester anrufen.",
+       "对了，我得给妹妹打个电话。"
       ]
      ]
     }
@@ -325,10 +327,10 @@
     ],
     "react": [
      [
-      "Ah, tu vas avoir du monde !",
-      "Ah, you are going to have company!",
-      "Ah, du bekommst Besuch!",
-      "啊，要有人来了！"
+      "Oh, c’est chouette, ça !",
+      "Oh, that is great!",
+      "Oh, wie schön!",
+      "哦，真好！"
      ]
     ],
     "next": "s1",
@@ -375,18 +377,18 @@
      "id": "s1",
      "say": [
       [
-       "C’est loin pour y aller ?",
-       "Is it far to get there?",
-       "Ist es weit dorthin?",
-       "过去远吗？"
+       "Elle habite loin de chez toi, ta famille ?",
+       "Does your family live far from you?",
+       "Wohnt deine Familie weit weg von dir?",
+       "你家人住得离你远吗？"
       ]
      ],
      "again": [
       [
-       "Il faut beaucoup de temps pour y aller ?",
-       "Does it take a long time to get there?",
-       "Braucht man lange dorthin?",
-       "过去要很长时间吗？"
+       "C’est un long voyage, ou c’est tout près ?",
+       "Is it a long journey, or very near?",
+       "Ist es eine lange Reise oder ganz nah?",
+       "路很远，还是就在附近？"
       ]
      ],
      "expects": [
@@ -406,10 +408,10 @@
        ],
        "react": [
         [
-         "Ça fait un bon bout de route.",
-         "That is quite a stretch of road.",
-         "Das ist ein ordentliches Stück Weg.",
-         "路可不近。"
+         "Ah oui, quand même ! Ça fait de la route.",
+         "Oh wow, that is quite a way!",
+         "Oh, das ist ein ganzes Stück!",
+         "哇，那还挺远的！"
         ]
        ],
        "next": "s2",
@@ -429,10 +431,10 @@
        ],
        "react": [
         [
-         "Tout près !",
-         "Right nearby!",
-         "Ganz nah!",
-         "很近！"
+         "Ah, c’est pratique !",
+         "Ah, that is handy!",
+         "Ah, das ist praktisch!",
+         "啊，那很方便！"
         ]
        ],
        "next": "s2",
@@ -445,30 +447,30 @@
      ],
      "back": [
       [
-       "Chez mes parents, c’est un village, deux heures de route.",
-       "My parents live in a village, two hours by road.",
-       "Meine Eltern wohnen in einem Dorf, zwei Stunden mit dem Auto.",
-       "我父母住在一个村子里，开车两小时。"
+       "Mes parents habitent dans un village, à deux heures de Lyon.",
+       "My parents live in a village, two hours from Lyon.",
+       "Meine Eltern wohnen in einem Dorf, zwei Stunden von Lyon.",
+       "我父母住在一个村子里，离里昂两小时。"
       ]
      ],
      "taken": [
       [
-       "Je me représente le chemin.",
-       "I can picture the way there.",
-       "Ich stelle mir den Weg vor.",
-       "我能想象那段路。"
+       "Je vois ! Moi, je dois prendre la voiture.",
+       "I see! I have to take the car.",
+       "Verstehe! Ich muss mit dem Auto fahren.",
+       "明白了！我得开车去。"
       ],
       [
-       "Mes parents me demandent toujours de prévenir à l’avance, ha.",
-       "My parents want a heads-up, ha.",
-       "Meine Eltern wollen vorher Bescheid wissen, ha.",
-       "我爸妈总要我提前说一声，哈。"
+       "D’accord. Moi, mes parents aimeraient me voir plus souvent.",
+       "Okay. My parents would like to see me more often.",
+       "Okay. Meine Eltern würden mich gern öfter sehen.",
+       "好的。我爸妈希望能多见见我。"
       ],
       [
-       "On s’habitue vite à son propre chemin.",
-       "One quickly gets used to one’s own route.",
-       "An den eigenen Weg gewöhnt man sich schnell.",
-       "自己的那条路很快就走熟了。"
+       "C’est bien de se voir, en tout cas.",
+       "It is nice to see each other, anyway.",
+       "Schön jedenfalls, dass ihr euch seht.",
+       "不管怎样，能见面就好。"
       ]
      ]
     },
@@ -476,69 +478,94 @@
      "id": "s2",
      "say": [
       [
-       "Tu apportes quelque chose ?",
-       "Are you bringing something?",
-       "Bringst du etwas mit?",
-       "你会带点东西吗？"
+       "Tu as prévu quelque chose de spécial ?",
+       "Have you planned something special?",
+       "Hast du etwas Besonderes geplant?",
+       "你安排了什么特别的吗？"
       ]
      ],
      "again": [
       [
-       "Tu prends un petit cadeau avec toi ?",
-       "Are you taking a little gift with you?",
-       "Nimmst du ein kleines Geschenk mit?",
-       "你会带个小礼物吗？"
+       "Il y a quelque chose au programme ?",
+       "Is there anything on the programme?",
+       "Gibt es ein Programm?",
+       "有什么安排吗？"
       ]
      ],
      "expects": [
-      {
-       "id": "gift",
-       "examples": [
-        "un gâteau",
-        "des fleurs",
-        "du vin",
-        "du chocolat",
-        "un cadeau",
-        "des bonbons",
-        "une tarte",
-        "du pain",
-        "un livre",
-        "des fleurs et du chocolat"
-       ],
-       "react": [
-        [
-         "Joli geste.",
-         "Nice gesture.",
-         "Eine nette Geste.",
-         "这份心意不错。"
-        ]
-       ],
-       "next": "@end",
-       "answer": "yes"
-      },
       {
        "id": "no",
        "examples": [
         "non",
         "rien",
         "non, rien",
-        "pas cette fois",
-        "j'ai oublié",
+        "pas encore",
         "je ne sais pas encore",
-        "pas de cadeau",
-        "non, juste moi",
-        "je viens les mains vides"
+        "rien de spécial",
+        "juste parler",
+        "on reste à la maison",
+        "non, on se repose",
+        "pas vraiment"
        ],
        "react": [
         [
-         "Pas de souci, tu viens, c’est déjà beaucoup.",
-         "No worries, you coming is already a lot.",
-         "Kein Problem, dass du kommst, ist schon viel.",
-         "没关系，你来了就很好。"
+         "C’est très bien aussi. Être ensemble, ça suffit.",
+         "That is fine too. Being together is enough.",
+         "Das ist auch schön. Zusammen sein reicht doch.",
+         "那也很好。在一起就够了。"
         ]
        ],
        "next": "@end",
        "answer": "no"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "un grand repas",
+        "on va manger ensemble",
+        "on va au restaurant",
+        "un gâteau",
+        "je fais un gâteau",
+        "un barbecue",
+        "je cuisine",
+        "un bon dîner",
+        "on mange tous ensemble",
+        "je prépare le repas"
+       ],
+       "react": [
+        [
+         "Miam, ça me donne faim !",
+         "Yum, that makes me hungry!",
+         "Mmh, da bekomme ich Hunger!",
+         "哇，听得我都饿了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "oui",
+        "une promenade",
+        "on va se promener",
+        "visiter la ville",
+        "un musée",
+        "on va à la plage",
+        "une balade",
+        "on va au cinéma",
+        "oui, une surprise",
+        "oui, une fête"
+       ],
+       "react": [
+        [
+         "Oh, quelle bonne idée !",
+         "Oh, what a good idea!",
+         "Oh, was für eine gute Idee!",
+         "哦，好主意！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
       }
      ],
      "takes": [
@@ -547,30 +574,30 @@
      ],
      "back": [
       [
-       "Moi, j’apporte souvent des pralines roses de Lyon.",
-       "I often bring pink pralines from Lyon.",
-       "Ich bringe oft rosa Pralinen aus Lyon mit.",
-       "我常常带里昂的玫瑰色杏仁糖。"
+       "Chez mes parents, on mange, on parle, et on mange encore !",
+       "At my parents' we eat, we talk, and we eat again!",
+       "Bei meinen Eltern essen wir, reden wir und essen wieder!",
+       "在我父母家，就是吃饭、聊天，然后再吃！"
       ]
      ],
      "taken": [
       [
-       "Je prends un livre pour la route, en général.",
-       "I usually take a book for the road.",
-       "Ich nehme meistens ein Buch für den Weg mit.",
-       "路上我一般带本书。"
+       "Super, j’espère que tout le monde sera content !",
+       "Great, I hope everybody will be happy!",
+       "Super, ich hoffe, alle freuen sich!",
+       "太好了，希望大家都开心！"
       ],
       [
-       "Bonne idée de réfléchir à ça avant de partir.",
-       "Good idea to think about it before leaving.",
-       "Gute Idee, vorher darüber nachzudenken.",
-       "出发前想想这个挺好。"
+       "Ah, ça me donne envie d’aller voir mes parents.",
+       "Ah, that makes me want to visit my parents.",
+       "Ah, da will ich auch gleich meine Eltern besuchen.",
+       "啊，我也想去看看我爸妈了。"
       ],
       [
-       "Ma mère ouvre la porte avant que je sonne.",
-       "My mother opens the door before I ring.",
-       "Meine Mutter öffnet die Tür, bevor ich klingle.",
-       "我妈总在我按铃前就开了门。"
+       "Alors, bon moment en famille !",
+       "Have a good time with your family, then!",
+       "Dann eine schöne Zeit mit der Familie!",
+       "那祝你和家人玩得开心！"
       ]
      ]
     }
@@ -592,18 +619,19 @@
      "j'ai deux enfants",
      "j'ai un neveu",
      "j'ai une nièce",
-     "mon fils a cinq ans",
      "ma fille est petite",
      "j'ai un bébé",
      "j'ai des neveux",
-     "j'ai trois enfants"
+     "j'ai trois enfants",
+     "mon fils s'appelle Tom",
+     "ma fille s'appelle Emma"
     ],
     "react": [
      [
-      "Ah, un petit !",
-      "Ah, a little one!",
-      "Ah, ein Kleiner!",
-      "啊，有个小家伙！"
+      "Oh, c’est mignon !",
+      "Oh, how sweet!",
+      "Oh, wie süß!",
+      "哦，好可爱！"
      ]
     ],
     "next": "s1",
@@ -648,124 +676,123 @@
      "id": "s1",
      "say": [
       [
-       "Il ou elle a quel âge ?",
-       "How old is he or she?",
-       "Wie alt ist er oder sie?",
-       "他或她多大了？"
+       "Et c’est calme, ou pas du tout ?",
+       "And is it calm, or not at all?",
+       "Und, ist es ruhig oder gar nicht?",
+       "平时安静吗，还是完全不安静？"
       ]
      ],
      "again": [
       [
-       "C’est quel âge, au juste ?",
-       "What age is that, exactly?",
-       "Wie alt ist das Kind denn genau?",
-       "到底多大了呢？"
+       "Ça bouge beaucoup, ou c’est tranquille ?",
+       "Is there a lot going on, or is it quiet?",
+       "Ist viel los oder ist es ruhig?",
+       "很好动，还是很安静？"
       ]
      ],
      "expects": [
       {
-       "id": "small",
+       "id": "quiet",
        "examples": [
-        "deux ans",
-        "trois ans",
-        "un an",
-        "quatre ans",
-        "il est petit",
-        "elle est petite",
-        "un bébé",
-        "quelques mois",
-        "cinq ans",
-        "elle a deux ans",
-        "il a trois ans"
+        "calme",
+        "très calme",
+        "c'est calme",
+        "oui, très calme",
+        "tranquille",
+        "il est calme",
+        "elle est calme",
+        "assez calme",
+        "elle dort beaucoup",
+        "il est sage"
        ],
        "react": [
         [
-         "Tout petit !",
-         "So little!",
-         "So klein!",
-         "好小！"
+         "La chance ! Hugo, lui, court partout.",
+         "Lucky you! Hugo runs everywhere.",
+         "Du hast es gut! Hugo rennt überall herum.",
+         "真幸运！雨果可是到处跑。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "school",
+       "id": "wild",
        "examples": [
-        "six ans",
-        "sept ans",
-        "huit ans",
-        "dix ans",
-        "neuf ans",
-        "il va à l'école",
-        "elle va à l'école",
-        "onze ans",
-        "douze ans",
-        "il a huit ans"
+        "pas du tout",
+        "pas calme du tout",
+        "il bouge beaucoup",
+        "elle bouge tout le temps",
+        "il court partout",
+        "elle crie beaucoup",
+        "non, il ne dort pas",
+        "agité",
+        "très agité",
+        "ça bouge beaucoup",
+        "il parle tout le temps"
        ],
        "react": [
         [
-         "Il est déjà à l’école, alors.",
-         "Already at school, then.",
-         "Dann geht er schon zur Schule.",
-         "那已经上学了。"
+         "Haha, j’imagine ! Tu dois être fatigué, le soir.",
+         "Haha, I can imagine! You must be tired in the evening.",
+         "Haha, kann ich mir vorstellen! Abends ist man sicher müde.",
+         "哈哈，我能想象！晚上一定很累吧。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "big",
+       "id": "mixed",
        "examples": [
-        "quinze ans",
-        "seize ans",
-        "vingt ans",
-        "il est grand",
-        "elle est grande",
-        "un ado",
-        "adolescent",
-        "quatorze ans",
-        "plus de vingt ans",
-        "dix-huit ans"
+        "ça dépend",
+        "les deux",
+        "parfois calme",
+        "ça dépend des jours",
+        "un peu des deux",
+        "calme le matin",
+        "ça dépend du jour",
+        "pas toujours"
        ],
        "react": [
         [
-         "Presque grand !",
-         "Almost grown!",
-         "Fast groß!",
-         "快长大了！"
+         "Oui, avec les enfants, on ne sait jamais !",
+         "Yes, with children you never know!",
+         "Ja, bei Kindern weiß man nie!",
+         "是啊，小孩子可说不准！"
         ]
        ],
        "next": "s2"
       }
      ],
      "takes": [
-      "amount"
+      "yesno",
+      "feeling"
      ],
      "back": [
       [
-       "Mon neveu Hugo, le fils de Léa, a six ans.",
-       "My nephew Hugo, Léa’s son, is six.",
-       "Mein Neffe Hugo, Léas Sohn, ist sechs.",
-       "我外甥雨果，蕾雅的儿子，六岁。"
+       "Hugo, le fils de ma sœur, ne reste jamais assis !",
+       "Hugo, my sister's son, never sits still!",
+       "Hugo, der Sohn meiner Schwester, sitzt nie still!",
+       "我妹妹的儿子雨果从来坐不住！"
       ]
      ],
      "taken": [
       [
-       "Merci, je me fais une idée.",
-       "Thanks, I am getting an idea.",
-       "Danke, ich mache mir ein Bild.",
-       "谢谢，我大概有数了。"
+       "C’est la vie avec les enfants !",
+       "That is life with children!",
+       "So ist das Leben mit Kindern!",
+       "有孩子的生活就是这样！"
       ],
       [
-       "Hugo, lui, compte les jours avant son anniversaire.",
-       "Hugo counts the days to his birthday.",
-       "Hugo zählt die Tage bis zu seinem Geburtstag.",
-       "雨果在数着离生日还有几天。"
+       "Je vois. Moi, je suis juste la tante, c’est plus facile.",
+       "I see. I am only the aunt, that is easier.",
+       "Verstehe. Ich bin nur die Tante, das ist leichter.",
+       "明白。我只是姨妈，轻松多了。"
       ],
       [
-       "Les enfants changent vite, on dirait.",
-       "Children change fast, it seems.",
-       "Kinder verändern sich schnell, scheint es.",
-       "孩子变化好像很快。"
+       "Ah, tu me fais sourire.",
+       "Ah, you make me smile.",
+       "Ah, da muss ich lächeln.",
+       "啊，你让我笑了。"
       ]
      ]
     },
@@ -773,46 +800,41 @@
      "id": "s2",
      "say": [
       [
-       "Qu’est-ce qu’il aime faire ?",
-       "What does he like to do?",
-       "Was macht er gern?",
-       "他喜欢做什么？"
+       "Et on joue à quoi, chez toi ?",
+       "And what do you play at home?",
+       "Und was wird bei dir gespielt?",
+       "在家都玩什么？"
       ]
      ],
      "again": [
       [
-       "Il ou elle joue à quoi, d’habitude ?",
-       "What does he or she usually play?",
-       "Was spielt er oder sie normalerweise?",
-       "他或她通常玩什么？"
+       "C’est quoi, le jeu préféré ?",
+       "What is the favourite game?",
+       "Was ist das Lieblingsspiel?",
+       "最喜欢玩什么？"
       ]
      ],
      "expects": [
       {
        "id": "play",
        "examples": [
-        "jouer",
         "il joue au ballon",
         "elle joue à la poupée",
         "les voitures",
-        "les jeux",
         "le football",
         "les legos",
         "dessiner",
         "les puzzles",
-        "elle aime jouer",
-        "il joue dehors",
-        "chanter",
-        "la musique",
-        "il aime chanter",
-        "elle chante tout le temps"
+        "les jeux de société",
+        "à cache-cache",
+        "aux voitures"
        ],
        "react": [
         [
-         "Il s’occupe, alors.",
-         "He keeps busy, then.",
-         "Er beschäftigt sich also.",
-         "那他不会闲着。"
+         "Oh, je veux bien jouer aussi !",
+         "Oh, I would like to play too!",
+         "Oh, da spiele ich gern mit!",
+         "哦，我也想一起玩！"
         ]
        ],
        "next": "@end"
@@ -830,34 +852,54 @@
        ],
        "react": [
         [
-         "Hugo aime ça aussi.",
-         "Hugo likes that too.",
-         "Hugo mag das auch.",
-         "雨果也喜欢这个。"
+         "C’est bien, ça. Hugo veut toujours la même histoire !",
+         "That is nice. Hugo always wants the same story!",
+         "Das ist schön. Hugo will immer dieselbe Geschichte!",
+         "真好。雨果总要听同一个故事！"
         ]
        ],
        "next": "@end"
       },
       {
-       "id": "eat",
+       "id": "music",
        "examples": [
-        "manger",
-        "les gâteaux",
-        "les bonbons",
-        "les pâtes",
-        "dormir",
-        "il mange tout",
-        "elle adore manger",
-        "les crêpes",
-        "le chocolat",
-        "les frites"
+        "chanter",
+        "la musique",
+        "il aime chanter",
+        "elle chante tout le temps",
+        "danser",
+        "on danse",
+        "on chante",
+        "elle adore danser"
        ],
        "react": [
         [
-         "Un bon coup de fourchette, ça.",
-         "A good appetite, that.",
-         "Ein guter Esser, der.",
-         "胃口不错嘛。"
+         "Trop mignon ! J’aimerais bien voir ça.",
+         "So cute! I would love to see that.",
+         "Total süß! Das würde ich gern sehen.",
+         "太可爱了！真想看看。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "dehors",
+        "au parc",
+        "on va au parc",
+        "il joue dehors",
+        "elle joue dans le jardin",
+        "le vélo",
+        "on fait du vélo",
+        "la balançoire"
+       ],
+       "react": [
+        [
+         "Dehors, c’est l’idéal ! Après, tout le monde dort bien.",
+         "Outside is ideal! Then everybody sleeps well.",
+         "Draußen ist ideal! Danach schlafen alle gut.",
+         "在外面最好了！玩完大家都睡得香。"
         ]
        ],
        "next": "@end"
@@ -869,30 +911,30 @@
      ],
      "back": [
       [
-       "Hugo adore les camions et les histoires avant de dormir.",
-       "Hugo loves trucks and bedtime stories.",
-       "Hugo liebt Lastwagen und Geschichten vor dem Schlafen.",
-       "雨果喜欢卡车，还有睡前故事。"
+       "Avec Hugo, on joue aux camions, toujours aux camions.",
+       "With Hugo we play with trucks, always trucks.",
+       "Mit Hugo spiele ich mit Lastwagen, immer mit Lastwagen.",
+       "我和雨果玩卡车，永远是卡车。"
       ]
      ],
      "taken": [
       [
-       "Hugo me demande toujours de lui faire les voix.",
-       "Hugo always asks me to do the voices.",
-       "Hugo bittet mich immer, die Stimmen zu machen.",
-       "雨果总要我给故事配音。"
+       "Ça me rappelle les après-midi avec Hugo.",
+       "That reminds me of my afternoons with Hugo.",
+       "Das erinnert mich an die Nachmittage mit Hugo.",
+       "这让我想起和雨果在一起的下午。"
       ],
       [
-       "On sent que tu en parles avec plaisir.",
-       "One can tell you enjoy talking about it.",
-       "Man merkt, dass du gern davon erzählst.",
-       "听得出你说起来很开心。"
+       "Je vais dire ça à ma sœur, pour Hugo.",
+       "I will tell my sister, for Hugo.",
+       "Das erzähle ich meiner Schwester, für Hugo.",
+       "我要告诉我妹妹，给雨果试试。"
       ],
       [
-       "Les enfants changent vite, on dirait.",
-       "Children change fast, it seems.",
-       "Kinder verändern sich schnell, scheint es.",
-       "孩子变化好像很快。"
+       "Ah, on ne s’ennuie pas, chez toi !",
+       "Ah, nobody gets bored at your place!",
+       "Ah, bei dir wird es nicht langweilig!",
+       "啊，你家可真不无聊！"
       ]
      ]
     }
