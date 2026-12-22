@@ -381,12 +381,13 @@ export class SeedRunner {
 
   /**
    * ADR-0097 "prepare the next lesson quietly": drops the sentences nobody needs soon, then fetches those the next lesson
-   * and the reviews due soon need. Quiet: a failed fetch (offline) changes nothing.
+   * and the reviews due soon need. Quiet: a failed fetch (offline) changes nothing. `drop: false` while an exercise is
+   * open: its sentences stay on the device until the learner is back on a tab.
    */
-  async prepareNext(args: { profileId: string; lang: string; manifest?: PackManifestLite; fetch?: boolean }): Promise<{ dropped: number; warmed: boolean }> {
+  async prepareNext(args: { profileId: string; lang: string; manifest?: PackManifestLite; fetch?: boolean; drop?: boolean }): Promise<{ dropped: number; warmed: boolean }> {
     const repo = await this.repos.lang(args.lang);
     const { keep } = await this.keepSet(args);
-    const dropped = await repo.pruneContexts(keep);
+    const dropped = args.drop === false ? 0 : await repo.pruneContexts(keep);
     if (args.fetch === false) return { dropped, warmed: false };
     try {
       await repo.warmUnits([...keep]);

@@ -1,5 +1,5 @@
 // Root: contexts, content loading for enabled packs, hash routes (UI_SPEC §2, M1 subset).
-import { Suspense, lazy, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { isContentUnavailable } from '@lw/core';
 import type { ContentContextRow, ContentUnitRow } from '@lw/core';
 import { FALLBACK_UI_LANG, loadAllCatalogParts, pickUiLang } from '../i18n';
@@ -151,6 +151,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
 
   // ADR-0097: once the app is up, quietly drop the sentences nobody needs soon and prepare the next lesson (while online)
   const profileId = profile.profile?.id;
+  const pathNow = useRef(s.path);
+  pathNow.current = s.path;
   useEffect(() => {
     if (!contentReady || !profileId) return;
     let live = true;
@@ -159,7 +161,9 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
         for (const lang of langKey.split(',').filter(Boolean)) {
           if (!live) return;
           const manifest = s.services.packs.find((p) => p.pack.manifest.lang === lang)?.pack.manifest;
-          await s.services.runner.prepareNext({ profileId, lang, ...(manifest ? { manifest } : {}), fetch: s.services.online ? s.services.online.get() : true }).catch(() => undefined);
+          // an open exercise keeps its sentences (Practice holds the revision cards): only a screen without one tidies up
+          const onTab = ['', 'learn', 'progress', 'settings'].includes(parsePath(pathNow.current).segments[0] ?? '');
+          await s.services.runner.prepareNext({ profileId, lang, drop: onTab, ...(manifest ? { manifest } : {}), fetch: s.services.online ? s.services.online.get() : true }).catch(() => undefined);
         }
       })();
     }, 3000);

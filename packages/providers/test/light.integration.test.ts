@@ -147,6 +147,19 @@ describe('ADR-0097 slimming an existing full installation', () => {
     rem.offline = true;
     expect((await runner.prepareNext({ profileId: 'p', lang: LANG })).warmed).toBe(true); // everything already here: nothing to fetch
   });
+
+  it('does not drop the sentences of an open exercise (drop: false), and tidies up afterwards', async () => {
+    const { repos, repo } = await setupFullInstall();
+    const runner = new SeedRunner(repos, sched, clock, seededRng(1));
+    await runner.ensureContent(LANG, 'v1', async () => ({ units, contexts: [] }), { ver: 'v1', index: async () => built.index });
+    const { keep } = await runner.keepSet({ profileId: 'p', lang: LANG });
+    const open = units.find((u) => !keep.has(u.id))!.id;
+    expect((await repo.contextsForUnit(open, { fetch: false })).length).toBeGreaterThan(0);
+    expect((await runner.prepareNext({ profileId: 'p', lang: LANG, drop: false })).dropped).toBe(0);
+    expect((await repo.contextsForUnit(open, { fetch: false })).length).toBeGreaterThan(0);
+    expect((await runner.prepareNext({ profileId: 'p', lang: LANG })).dropped).toBeGreaterThan(0);
+    expect((await repo.contextsForUnit(open, { fetch: false })).length).toBe(0);
+  });
 });
 
 describe('ADR-0097 old caches shrink on update', () => {
