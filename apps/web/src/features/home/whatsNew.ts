@@ -1,12 +1,12 @@
 // Owner decision 10 Dec 2026 (ADR-0075): after an update, a short "What's new" card on the start screen lists the
-// changes in plain words. Add one release per deploy that changes something learners notice, newest first; its lines
-// are UI strings (`whatsNew.<id>.<n>` in every catalog).
+// changes in plain words. Add one release per deploy that changes something learners notice, newest first (only the
+// newest is ever shown, so older ones and their strings can go); its lines are UI strings (`whatsNew.<id>.<n>` in every catalog).
 export interface Release {
   id: string;
   /** Number of lines (keys `whatsNew.<id>.1` … `.n`). */
   lines: number;
 }
-export const RELEASES: readonly Release[] = [{ id: 'r20261210', lines: 5 }];
+export const RELEASES: readonly Release[] = [{ id: 'r20261222', lines: 5 }];
 
 /**
  * The release to show: the newest one when the learner has seen an older one, or — with no "seen" mark yet — when the
