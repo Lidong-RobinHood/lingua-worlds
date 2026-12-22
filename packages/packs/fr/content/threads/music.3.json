@@ -15,31 +15,30 @@
    "opener": {
     "examples": [
      "je vais apprendre le piano",
-     "je vais suivre des leçons de guitare",
      "demain je commence le violon",
      "je vais bientôt jouer de la flûte",
      "ce week-end j'achète une guitare",
      "j'ai prévu d'apprendre la batterie",
-     "on va m'offrir un piano",
-     "bientôt je commence des cours de musique",
      "je vais apprendre la guitare",
-     "ce soir je regarde des vidéos de piano"
+     "ce soir je regarde des vidéos de piano",
+     "je vais me mettre à la guitare",
+     "je commence le piano la semaine prochaine"
     ],
     "react": [
      [
-      "Ah, tu te lances !",
-      "Ah, you are taking the plunge!",
-      "Ah, du legst los!",
-      "啊，你要开始了！"
+      "Oh, la bonne idée ! Tu vas te régaler.",
+      "Oh, what a good idea! You are going to love it.",
+      "Oh, was für eine gute Idee! Das wird dir Spaß machen.",
+      "哦，好主意！你会很享受的。"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Ah ouais, un jour peut-être.",
-      "Oh yeah, one day maybe.",
-      "Ach ja, vielleicht eines Tages.",
-      "哦，也许哪天吧。"
+      "Pas de problème, il n’y a pas d’âge pour s’y mettre.",
+      "No problem, you can start at any age.",
+      "Kein Problem, anfangen kann man in jedem Alter.",
+      "没关系，什么年纪开始都行。"
      ]
     ],
     "keys": [
@@ -84,106 +83,146 @@
      "id": "s1",
      "say": [
       [
-       "Tu auras un professeur, ou tu apprends seul ?",
-       "Will you have a teacher, or learn alone?",
-       "Hast du einen Lehrer, oder lernst du allein?",
-       "你会有老师，还是自己学？"
+       "Et qu’est-ce qui t’a donné envie ?",
+       "And what made you want to?",
+       "Und wie bist du auf die Idee gekommen?",
+       "是什么让你想学的？"
       ]
      ],
      "again": [
       [
-       "Quelqu’un va t’apprendre, ou tu apprends tout seul ?",
-       "Is someone going to teach you, or do you learn alone?",
-       "Bringt es dir jemand bei, oder lernst du allein?",
-       "会有人教你，还是你自己学？"
+       "Pourquoi cet instrument, et pas un autre ?",
+       "Why this instrument and not another?",
+       "Warum dieses Instrument und kein anderes?",
+       "为什么选这个乐器，而不是别的？"
       ]
      ],
      "expects": [
       {
-       "id": "teacher",
+       "id": "sound",
        "examples": [
-        "un professeur",
-        "une prof",
-        "des cours",
-        "à l'école de musique",
-        "un ami m'apprend",
-        "avec un professeur",
-        "oui, un professeur",
-        "ma mère m'apprend",
-        "mon père m'apprend",
-        "je prends des cours",
-        "avec une prof",
-        "un cours par semaine"
+        "le son",
+        "j'aime le son",
+        "une chanson",
+        "un concert",
+        "j'ai vu un concert",
+        "un film",
+        "une vidéo",
+        "j'adore cette musique",
+        "la musique",
+        "c'est un bel instrument",
+        "un musicien"
        ],
        "react": [
         [
-         "Un prof, c’est rassurant.",
-         "A teacher is reassuring.",
-         "Mit Lehrer ist es beruhigend.",
-         "有老师，心里踏实。"
+         "Ah oui, parfois, une seule chanson suffit pour se décider !",
+         "Ah yes, sometimes one song is enough to decide!",
+         "Ah ja, manchmal reicht ein einziges Lied für die Entscheidung!",
+         "啊对，有时一首歌就能让人下决心！"
         ]
        ],
-       "next": "s2",
-       "answer": "yes"
+       "next": "s2"
       },
       {
-       "id": "alone",
+       "id": "person",
        "examples": [
-        "seul",
-        "seule",
-        "tout seul",
-        "toute seule",
-        "avec des vidéos",
-        "sur internet",
-        "avec une application",
-        "avec un livre",
-        "je regarde des vidéos",
-        "non, seul",
-        "je vais apprendre seul",
-        "je cherche un cours"
+        "mon père joue",
+        "ma mère joue du piano",
+        "un ami joue",
+        "mon frère joue",
+        "ma famille",
+        "mes amis jouent",
+        "ma fille",
+        "mon grand-père jouait",
+        "pour jouer avec des amis",
+        "un ami musicien"
        ],
        "react": [
         [
-         "Sans prof, ça demande de la patience.",
-         "Without a teacher takes patience.",
-         "Ohne Lehrer braucht man Geduld.",
-         "没有老师，需要耐心。"
+         "Oh, bientôt, il y aura des concerts à la maison !",
+         "Oh, soon there will be concerts at home!",
+         "Oh, dann gibt es bald Hauskonzerte!",
+         "哦，很快家里就能开音乐会了！"
         ]
        ],
-       "next": "s2",
-       "answer": "no"
+       "next": "s2"
+      },
+      {
+       "id": "dream",
+       "examples": [
+        "c'est un vieux rêve",
+        "un rêve d'enfant",
+        "j'en rêve depuis longtemps",
+        "depuis toujours",
+        "c'est mon rêve",
+        "quand j'étais petit, je voulais jouer",
+        "j'ai toujours voulu",
+        "j'ai enfin le temps"
+       ],
+       "react": [
+        [
+         "Enfin ! Je suis contente pour toi.",
+         "At last! I am happy for you.",
+         "Endlich! Ich freue mich für dich.",
+         "终于！我真为你高兴。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fun",
+       "examples": [
+        "pour le plaisir",
+        "pour me détendre",
+        "je ne sais pas",
+        "comme ça",
+        "j'ai besoin d'un hobby",
+        "pour essayer",
+        "pour m'amuser",
+        "c'est facile à transporter",
+        "pour faire quelque chose de nouveau"
+       ],
+       "react": [
+        [
+         "Ça suffit largement, comme raison !",
+         "That is more than enough of a reason!",
+         "Das ist Grund genug!",
+         "这个理由就足够了！"
+        ]
+       ],
+       "next": "s2"
       }
      ],
      "takes": [
-      "yesno",
-      "person"
+      "reason",
+      "thing"
      ],
      "back": [
       [
-       "Moi, j’aimerais un piano, mais je n’ai pas la place.",
-       "I would like a piano, but I have no room.",
-       "Ich hätte gern ein Klavier, aber ich habe keinen Platz.",
-       "我想要一台钢琴，可是家里没地方。"
+       "Moi, je rêve d’un piano, mais il faudrait dormir dessous !",
+       "I dream of a piano, but I would have to sleep under it!",
+       "Ich träume von einem Klavier, aber ich müsste darunter schlafen!",
+       "我梦想有架钢琴，但家里太小，我得睡在琴底下！"
       ]
      ],
      "taken": [
       [
-       "Moi, j’ai commencé la guitare avec la vieille méthode de ma sœur.",
-       "I started guitar with my sister’s old method book.",
-       "Ich habe mit der alten Gitarrenschule meiner Schwester angefangen.",
-       "我是用姐姐的旧教材开始学吉他的。"
+       "J’imagine déjà le premier morceau !",
+       "I can already imagine the first piece!",
+       "Ich höre schon das erste Stück!",
+       "我已经能想象第一首曲子了！"
       ],
       [
-       "Mes premiers accords étaient affreux, ha.",
-       "My first chords were awful, ha.",
-       "Meine ersten Akkorde waren schrecklich, ha.",
-       "我最初弹的和弦糟透了，哈。"
+       "Moi, je me suis lancée pour impressionner quelqu’un. Raté !",
+       "I started in order to impress somebody. Failed!",
+       "Ich habe angefangen, um jemanden zu beeindrucken. Hat nicht geklappt!",
+       "我当初学是为了给人留下好印象，失败了！"
       ],
       [
-       "Ça me donne envie d’essayer le piano.",
-       "That makes me want to try the piano.",
-       "Da bekomme ich Lust, Klavier zu probieren.",
-       "听着让我也想试试钢琴。"
+       "C’est une belle histoire, j’aime bien.",
+       "That is a nice story, I like it.",
+       "Das ist eine schöne Geschichte, gefällt mir.",
+       "这故事真好，我喜欢。"
       ]
      ]
     },
@@ -191,18 +230,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu vas t’exercer souvent ?",
-       "Will you practise often?",
-       "Wirst du oft üben?",
-       "你会常练习吗？"
+       "Tu vas pouvoir jouer un peu tous les jours ?",
+       "Will you be able to play a little every day?",
+       "Kannst du dann jeden Tag ein bisschen spielen?",
+       "你能每天练一会儿吗？"
       ]
      ],
      "again": [
       [
-       "Tu penses jouer un peu tous les jours ?",
-       "Do you plan to play a little every day?",
-       "Planst du, ein wenig jeden Tag zu spielen?",
-       "你打算每天练一点吗？"
+       "Tu auras le temps de t’exercer ?",
+       "Will you have time to practise?",
+       "Hast du dann Zeit zum Üben?",
+       "你会有时间练习吗？"
       ]
      ],
      "expects": [
@@ -224,10 +263,10 @@
        ],
        "react": [
         [
-         "Un peu par jour, ça marche mieux.",
-         "A little a day works better.",
-         "Ein wenig täglich funktioniert besser.",
-         "每天一点，效果更好。"
+         "Avec dix minutes par jour, tu vas vite m’épater.",
+         "With ten minutes a day you will soon amaze me.",
+         "Mit zehn Minuten am Tag wirst du mich bald verblüffen.",
+         "每天十分钟，你很快就会让我刮目相看。"
         ]
        ],
        "next": "@end",
@@ -251,10 +290,10 @@
        ],
        "react": [
         [
-         "Au rythme que tu peux, ça va.",
-         "At the pace you can, that is fine.",
-         "In deinem Tempo ist es gut.",
-         "按你的节奏来，就好。"
+         "Ce n’est pas grave, même un peu, ça compte.",
+         "It does not matter, even a little counts.",
+         "Macht nichts, auch ein bisschen zählt.",
+         "没关系，练一点也算数。"
         ]
        ],
        "next": "@end",
@@ -267,30 +306,30 @@
      ],
      "back": [
       [
-       "Moi, avec la guitare, c’était dix minutes, puis plus rien, ha.",
-       "With the guitar it was ten minutes, then nothing, ha.",
-       "Bei der Gitarre waren es zehn Minuten, dann nichts mehr, ha.",
-       "我弹吉他时，练十分钟就没下文了，哈。"
+       "Moi, au début, c’était dix minutes par jour. Et puis il y a eu les séries…",
+       "At first I did ten minutes a day. And then came the TV series...",
+       "Bei mir waren es am Anfang zehn Minuten am Tag. Und dann kamen die Serien …",
+       "我一开始每天练十分钟，后来就去追剧了……"
       ]
      ],
      "taken": [
       [
-       "Moi, mes doigts ont besoin de temps pour apprendre.",
-       "My fingers need time to learn.",
-       "Meine Finger brauchen Zeit zum Lernen.",
-       "我的手指需要时间学。"
+       "Et quand tu sauras un morceau, je veux l’entendre !",
+       "And when you know a piece, I want to hear it!",
+       "Und wenn du ein Stück kannst, will ich es hören!",
+       "等你会一首曲子了，我要听！"
       ],
       [
-       "Chez moi, la guitare vit à côté du fauteuil vert.",
-       "At mine the guitar lives next to the green armchair.",
-       "Bei mir wohnt die Gitarre neben dem grünen Sessel.",
-       "在我家，吉他住在绿扶手椅旁边。"
+       "Le plus dur, c’est la première semaine, après, on s’amuse.",
+       "The hardest part is the first week, then it is fun.",
+       "Am schwersten ist die erste Woche, danach macht es Spaß.",
+       "最难的是第一周，之后就好玩了。"
       ],
       [
-       "Je t’imagine déjà avec les premières notes.",
-       "I already imagine you with the first notes.",
-       "Ich stelle dich mir schon mit den ersten Noten vor.",
-       "我已经想象你弹出第一批音符了。"
+       "Et préviens tes voisins, c’est plus gentil !",
+       "And warn your neighbours, it is kinder!",
+       "Und sag den Nachbarn Bescheid, das ist netter!",
+       "记得先跟邻居说一声，这样比较好！"
       ]
      ]
     }
@@ -308,30 +347,30 @@
    "opener": {
     "examples": [
      "la musique de mon pays est très variée",
-     "chez moi on écoute beaucoup de musique traditionnelle",
-     "dans mon pays on danse sur de la musique populaire",
      "j'aime la musique de ma région",
      "chez nous il y a une chanson que tout le monde connaît",
      "je viens d'un pays où la musique est importante",
      "la musique traditionnelle de ma ville est très jolie",
      "j'écoute la musique de chez moi",
-     "dans ma famille on chante les chansons de chez nous"
+     "dans ma famille on chante les chansons de chez nous",
+     "dans mon pays il y a une musique très populaire",
+     "j'aime la musique traditionnelle de mon pays"
     ],
     "react": [
      [
-      "Ah, raconte-moi ça.",
-      "Ah, tell me about it.",
-      "Ah, erzähl mir davon.",
-      "啊，讲给我听听。"
+      "Ah, j’aimerais tellement entendre ça !",
+      "Ah, I would so love to hear that!",
+      "Ah, das würde ich so gern mal hören!",
+      "啊，我真想听听！"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Ah ouais, pas trop ton truc.",
-      "Oh yeah, not really your thing.",
-      "Ach ja, nicht so dein Ding.",
-      "哦，不太是你的菜。"
+      "Ça arrive, on aime parfois plus la musique des autres.",
+      "It happens, sometimes you like other people's music more.",
+      "Kommt vor, manchmal mag man die Musik der anderen lieber.",
+      "很正常，有时更喜欢别处的音乐。"
      ]
     ],
     "keys": [
@@ -373,129 +412,129 @@
      "id": "s1",
      "say": [
       [
-       "On l’écoute plutôt, ou on danse dessus ?",
-       "Do people mostly listen, or dance to it?",
-       "Hört man sie eher, oder tanzt man dazu?",
-       "大家多半是听，还是跟着跳舞？"
+       "On l’entend à quelles occasions ?",
+       "On what occasions do you hear it?",
+       "Zu welchen Anlässen hört man sie?",
+       "一般在什么场合能听到？"
       ]
      ],
      "again": [
       [
-       "Cette musique, c’est pour danser ou pour écouter tranquillement ?",
-       "Is that music for dancing or for quiet listening?",
-       "Ist diese Musik zum Tanzen oder zum ruhigen Zuhören?",
-       "这种音乐是用来跳舞，还是安静地听？"
+       "C’est une musique de fête, ou plutôt de tous les jours ?",
+       "Is it music for celebrations or more for every day?",
+       "Ist das Musik für Feste oder eher für jeden Tag?",
+       "是节日音乐，还是日常听的？"
       ]
      ],
      "expects": [
       {
-       "id": "dance",
+       "id": "party",
        "examples": [
-        "on danse",
-        "on danse dessus",
-        "pour danser",
-        "surtout danser",
-        "les gens dansent",
-        "on danse beaucoup",
-        "on danse aux fêtes",
+        "aux mariages",
         "pour les fêtes",
-        "on danse en famille",
-        "c'est pour danser",
-        "les mariages",
-        "on danse, oui"
+        "aux fêtes",
+        "dans les mariages",
+        "aux anniversaires",
+        "quand on fait la fête",
+        "en famille",
+        "à la fête du village",
+        "pour danser",
+        "aux grandes fêtes",
+        "le samedi soir"
        ],
        "react": [
         [
-         "Ça bouge, donc.",
-         "So it moves.",
-         "Da ist also Bewegung drin.",
-         "那是很动感的。"
+         "Oh, je veux une invitation pour la prochaine fête !",
+         "Oh, I want an invitation to the next party!",
+         "Oh, zum nächsten Fest möchte ich eingeladen werden!",
+         "哦，下次聚会我要一张请帖！"
         ]
        ],
-       "next": "s2",
-       "answer": "yes"
+       "next": "s2"
       },
       {
-       "id": "listen",
+       "id": "everyday",
        "examples": [
-        "on écoute",
-        "on l'écoute",
-        "plutôt écouter",
-        "pour écouter",
-        "on écoute tranquillement",
-        "on écoute à la maison",
-        "surtout écouter",
-        "on l'écoute à la radio",
-        "pour écouter, oui",
-        "on écoute le soir",
-        "c'est tranquille",
-        "à la radio"
+        "tous les jours",
+        "à la radio",
+        "partout",
+        "à la maison",
+        "dans la rue",
+        "dans les cafés",
+        "tout le temps",
+        "dans les restaurants",
+        "dans les taxis",
+        "le soir",
+        "dans les bars",
+        "chez ma grand-mère"
        ],
        "react": [
         [
-         "Une musique à écouter, ça se savoure.",
-         "Music to listen to is to be savoured.",
-         "Musik zum Zuhören genießt man in Ruhe.",
-         "用来听的音乐，要慢慢品。"
+         "C’est bien quand une musique vit vraiment avec les gens.",
+         "It is good when music really lives with people.",
+         "Schön, wenn Musik wirklich zu den Leuten gehört.",
+         "音乐真正融入生活，真好。"
         ]
        ],
-       "next": "s2",
-       "answer": "no"
+       "next": "s2"
       },
       {
-       "id": "both",
+       "id": "season",
        "examples": [
-        "les deux",
-        "on danse et on écoute",
-        "un peu des deux",
-        "ça dépend",
-        "selon les fêtes",
-        "pour tout",
-        "on fait les deux",
-        "danser et écouter",
-        "ça dépend des moments",
-        "les deux, oui"
+        "à noël",
+        "au nouvel an",
+        "pour la fête nationale",
+        "en été",
+        "au printemps",
+        "pendant le carnaval",
+        "une fois par an",
+        "pour les fêtes religieuses",
+        "à pâques",
+        "en hiver",
+        "pendant les festivals"
        ],
        "react": [
         [
-         "Un peu des deux, c’est riche.",
-         "A bit of both is rich.",
-         "Ein bisschen von beidem ist reich.",
-         "两样都有，很丰富。"
+         "Ah, on l’attend toute l’année, et puis tout le monde la chante !",
+         "Ah, you wait for it all year, and then everybody sings it!",
+         "Ah, man wartet das ganze Jahr darauf, und dann singen es alle!",
+         "啊，盼了一整年，然后大家一起唱！"
         ]
        ],
        "next": "s2"
       }
      ],
      "takes": [
+      "time",
+      "place",
       "thing"
      ],
      "back": [
       [
-       "Chez moi, ce sont des accordéons et des chansons de fête qu’on connaît tous.",
-       "At mine, it is accordions and party songs we all know.",
-       "Bei mir sind es Akkordeons und Partylieder, die wir alle kennen.",
-       "在我家乡，是手风琴和大家都会唱的节庆歌。"
+       "Dans ma famille, dès que quelqu’un sort un accordéon, on sait que la nuit sera longue.",
+       "In my family, as soon as someone brings out an accordion, we know it will be a long night.",
+       "In meiner Familie weiß man: Sobald jemand ein Akkordeon rausholt, wird die Nacht lang.",
+       "在我家，只要有人拿出手风琴，就知道今晚要闹到很晚了。"
       ]
      ],
      "taken": [
       [
-       "Chez moi, l’accordéon, c’est plutôt le dimanche en famille.",
-       "At mine, the accordion is more a Sunday family thing.",
-       "Bei mir ist das Akkordeon eher etwas für den Familiensonntag.",
-       "在我家，手风琴多是周日家人聚会时用。"
+       "J’imagine très bien l’ambiance, avec les voisins qui arrivent.",
+       "I can picture the mood, with the neighbours turning up.",
+       "Ich kann mir die Stimmung gut vorstellen, mit den Nachbarn, die dazukommen.",
+       "我能想象那种气氛，邻居们也都来了。"
       ],
       [
-       "Ça se danse mieux avec les gens qu’on connaît.",
-       "It is better danced with people you know.",
-       "Man tanzt es besser mit Leuten, die man kennt.",
-       "跟熟人一起跳，更自在。"
+       "On ne l’écoute sûrement pas de la même façon quand on a grandi avec.",
+       "You surely hear it differently when you grew up with it.",
+       "Wenn man damit aufgewachsen ist, hört man sie bestimmt anders.",
+       "从小听到大，感受一定不一样。"
       ],
       [
-       "Une musique de chez soi, on la reconnaît dès la première note.",
-       "Music from home, you recognise it from the first note.",
-       "Musik von zu Hause erkennt man schon beim ersten Ton.",
-       "家乡的音乐，第一个音就听得出。"
+       "Chez nous, tout commence par un oncle qui chante trop fort.",
+       "With us, it all starts with an uncle singing too loudly.",
+       "Bei uns fängt alles mit einem Onkel an, der zu laut singt.",
+       "我们家总是从一个叔叔唱得太大声开始。"
       ]
      ]
     },
@@ -503,18 +542,122 @@
      "id": "s2",
      "say": [
       [
-       "Tu l’as déjà fait écouter à quelqu’un d’ici ?",
-       "Have you played it for someone here?",
-       "Hast du sie schon jemandem von hier vorgespielt?",
-       "你给这里的人放过吗？"
+       "Et toi, tu sais danser là-dessus ?",
+       "And can you dance to it?",
+       "Und kannst du dazu tanzen?",
+       "那你会跟着跳吗？"
       ]
      ],
      "again": [
       [
-       "Quelqu’un d’ici connaît cette musique grâce à toi ?",
-       "Does someone here know that music thanks to you?",
-       "Kennt jemand hier diese Musik dank dir?",
-       "这里有人因为你而听过这种音乐吗？"
+       "Quand tu l’entends, tu te lèves pour danser ?",
+       "When you hear it, do you get up and dance?",
+       "Stehst du auf und tanzt, wenn du sie hörst?",
+       "听到时，你会站起来跳舞吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, un peu",
+        "oui, bien sûr",
+        "je danse",
+        "oui, depuis petit",
+        "oui, ma mère m'a appris",
+        "oui, j'adore danser",
+        "un peu",
+        "oui, tout le monde sait",
+        "oui, toujours",
+        "je danse mal, mais je danse"
+       ],
+       "react": [
+        [
+         "Alors, il va falloir m’apprendre, et je te préviens, je suis lente !",
+         "Then you will have to teach me, and I warn you, I am slow!",
+         "Dann musst du es mir beibringen, und ich warne dich, ich bin langsam!",
+         "那你得教教我，先说好，我学得很慢！"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas du tout",
+        "non, je ne danse pas",
+        "je préfère écouter",
+        "non, je danse mal",
+        "non, je regarde",
+        "non, je reste assis",
+        "pas vraiment",
+        "non, je suis timide",
+        "on ne danse pas dessus",
+        "non, c'est difficile"
+       ],
+       "react": [
+        [
+         "Ce n’est pas grave, on restera assis ensemble à taper dans les mains !",
+         "It does not matter, we will sit together and clap!",
+         "Macht nichts, wir bleiben zusammen sitzen und klatschen mit!",
+         "没关系，我们就一起坐着拍手！"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, je connais trois pas, et je les répète avec beaucoup de conviction.",
+       "I know three steps, and I repeat them with great conviction.",
+       "Ich kann drei Schritte, und die wiederhole ich mit großer Überzeugung.",
+       "我会三个舞步，反复跳，还特别自信。"
+      ]
+     ],
+     "taken": [
+      [
+       "Il y a toujours quelqu’un pour tirer les autres sur la piste !",
+       "There is always somebody to pull the others onto the dance floor!",
+       "Einer zieht die anderen immer auf die Tanzfläche!",
+       "总有人会把别人拉进舞池！"
+      ],
+      [
+       "Ma grand-mère Jeanne dansait en faisant la soupe, c’était quelque chose.",
+       "My grandmother Jeanne used to dance while making soup, that was a sight.",
+       "Meine Oma Jeanne hat beim Suppekochen getanzt, das war ein Anblick.",
+       "我奶奶珍妮一边做汤一边跳舞，那场面真好看。"
+      ],
+      [
+       "Après un verre, tout le monde sait danser, de toute façon !",
+       "After a drink everybody can dance anyway!",
+       "Nach einem Glas kann sowieso jeder tanzen!",
+       "反正喝一杯之后谁都会跳舞！"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Tu l’as déjà fait écouter à des amis d’un autre pays ?",
+       "Have you ever played it to friends from another country?",
+       "Hast du sie schon mal Freunden aus einem anderen Land vorgespielt?",
+       "你给外国朋友听过吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Des amis étrangers connaissent cette musique grâce à toi ?",
+       "Do foreign friends know this music thanks to you?",
+       "Kennen ausländische Freunde diese Musik durch dich?",
+       "有外国朋友因为你知道这种音乐吗？"
       ]
      ],
      "expects": [
@@ -523,23 +666,22 @@
        "examples": [
         "oui",
         "oui, à mes amis",
-        "oui, à ma famille",
         "oui, à mes collègues",
         "oui, à un ami",
         "oui, à ma voisine",
         "oui, une fois",
         "oui, souvent",
         "oui, à ma prof",
-        "oui, à mon voisin",
         "je leur ai fait écouter",
-        "oui, ils ont aimé"
+        "oui, ils ont aimé",
+        "oui, ils ont ri"
        ],
        "react": [
         [
-         "On sent que ça te fait plaisir.",
-         "You sound pleased about it.",
-         "Man merkt, dass du dich freust.",
-         "听得出你挺高兴。"
+         "Tu vois, c’est comme inviter les gens chez soi, en quelque sorte.",
+         "You see, it is like inviting people home, in a way.",
+         "Siehst du, das ist ein bisschen, als würde man Leute zu sich einladen.",
+         "你看，这就像请人到家里做客一样。"
         ]
        ],
        "next": "@end",
@@ -550,23 +692,21 @@
        "examples": [
         "non",
         "pas encore",
-        "personne",
         "non, pas encore",
         "je n'ai pas essayé",
         "non, jamais",
         "pas vraiment",
-        "non, je ne l'ai pas fait",
         "non, mais j'aimerais",
-        "je ne sais pas",
-        "non, ce n'est pas facile",
-        "peut-être un jour"
+        "non, ils ne comprennent pas",
+        "peut-être un jour",
+        "non, à personne"
        ],
        "react": [
         [
-         "Pas encore, ça viendra peut-être.",
-         "Not yet, it may come.",
-         "Noch nicht, vielleicht kommt es noch.",
-         "还没有，也许以后会。"
+         "Dans ce cas, commence par moi, je suis très bon public !",
+         "In that case, start with me, I am an easy audience!",
+         "Dann fang mit mir an, ich bin ein dankbares Publikum!",
+         "那就从我开始吧，我可是很捧场的听众！"
         ]
        ],
        "next": "@end",
@@ -579,30 +719,30 @@
      ],
      "back": [
       [
-       "Moi, j’ai fait écouter des chansons de chez moi à Inès, elle a ri puis elle a dansé.",
-       "I played Inès songs from home, she laughed and then danced.",
-       "Ich habe Inès Lieder von zu Hause vorgespielt, sie hat gelacht und dann getanzt.",
-       "我给伊内丝放过家乡的歌，她先笑，然后跳起了舞。"
+       "Moi, j’ai mis de l’accordéon à la boutique, un matin. Inès a ri, et puis elle a dansé.",
+       "One morning I played accordion music at the shop. Inès laughed, and then she danced.",
+       "Ich habe eines Morgens im Laden Akkordeonmusik angemacht. Inès hat gelacht, und dann hat sie getanzt.",
+       "有天早上我在店里放手风琴曲，伊内丝先是笑，然后就跳起来了。"
       ]
      ],
      "taken": [
       [
-       "Moi, ça m’a fait plaisir de découvrir la sienne en retour.",
-       "I enjoyed discovering hers in return.",
-       "Mir hat es gefallen, im Gegenzug ihre zu entdecken.",
-       "反过来听到她的，我也很高兴。"
+       "On apprend plus avec une chanson qu’avec un guide, je trouve.",
+       "You learn more from a song than from a guidebook, I think.",
+       "Aus einem Lied lernt man mehr als aus einem Reiseführer, finde ich.",
+       "我觉得一首歌比一本旅行指南教人更多。"
       ],
       [
-       "Une chanson d’ailleurs, ça se partage mieux avec un café.",
-       "A song from elsewhere is easier to share over coffee.",
-       "Ein Lied von woanders teilt sich leichter bei einem Kaffee.",
-       "外地的歌，配着咖啡更好分享。"
+       "Avec un bon repas en plus, ce serait parfait.",
+       "With a good meal as well, it would be perfect.",
+       "Mit einem guten Essen dazu wäre es perfekt.",
+       "再配上一顿好饭就完美了。"
       ],
       [
-       "Je serais curieuse d’entendre ça, un jour.",
-       "I would be curious to hear that one day.",
-       "Ich wäre neugierig, das eines Tages zu hören.",
-       "我很想有一天听听。"
+       "J’en parlerai à Léa, elle adore ce genre de découvertes.",
+       "I will tell Léa, she loves discoveries like that.",
+       "Das erzähle ich Léa, sie liebt solche Entdeckungen.",
+       "我要告诉蕾雅，她最爱这种新发现。"
       ]
      ]
     }
@@ -622,29 +762,28 @@
      "j'ai fait une playlist",
      "j'ai une playlist pour le matin",
      "je fais des listes de chansons",
-     "ma playlist de cuisine est longue",
      "j'ai une liste de chansons pour le voyage",
-     "je range mes chansons par humeur",
      "j'ai créé une playlist pour le week-end",
-     "je partage mes playlists avec des amis",
      "j'écoute ma playlist préférée",
-     "ma playlist de voiture est très longue"
+     "j'ai une playlist pour la cuisine",
+     "j'ai une playlist pour la voiture",
+     "je range mes chansons dans des playlists"
     ],
     "react": [
      [
-      "Ah, une playlist !",
-      "Ah, a playlist!",
-      "Ah, eine Playlist!",
-      "啊，一个歌单！"
+      "Ah, j’y passe des soirées entières, à faire les miennes !",
+      "Ah, I spend whole evenings making mine!",
+      "Ah, ich verbringe ganze Abende mit meinen!",
+      "啊，我能花一整晚整理自己的歌单！"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Ah ouais, pas de playlist chez toi.",
-      "Oh yeah, no playlist at yours.",
-      "Ach ja, keine Playlist bei dir.",
-      "哦，你那儿没有歌单。"
+      "Pas besoin, la radio fait très bien le travail.",
+      "No need, the radio does the job very well.",
+      "Braucht man nicht, das Radio macht das sehr gut.",
+      "不用，听收音机就很好。"
      ]
     ],
     "keys": [
@@ -682,104 +821,123 @@
      "id": "s1",
      "say": [
       [
-       "Elle sert à quel moment, ta playlist ?",
-       "When do you use your playlist?",
-       "Wann hörst du deine Playlist?",
-       "你的歌单是什么时候用的？"
+       "C’est plutôt des vieilles chansons ou des nouvelles ?",
+       "Is it more old songs or new ones?",
+       "Sind es eher alte oder neue Lieder?",
+       "多是老歌还是新歌？"
       ]
      ],
      "again": [
       [
-       "C’est pour quel moment de la journée, cette playlist ?",
-       "Which moment of the day is this playlist for?",
-       "Für welchen Moment des Tages ist diese Playlist?",
-       "这个歌单是为一天里的哪个时刻准备的？"
+       "Dedans, il y a surtout des chansons anciennes ou récentes ?",
+       "Are there mostly old or recent songs in it?",
+       "Sind vor allem alte oder aktuelle Lieder drin?",
+       "里面主要是老歌还是新歌？"
       ]
      ],
      "expects": [
       {
-       "id": "moment",
+       "id": "old",
        "examples": [
-        "le matin",
-        "pour le matin",
-        "le soir",
-        "pour le soir",
-        "pour la cuisine",
-        "pour travailler",
-        "pour le voyage",
-        "en voiture",
-        "dans le tram",
-        "pour le week-end",
-        "quand je range",
-        "au réveil"
+        "des vieilles",
+        "des vieilles chansons",
+        "des anciennes",
+        "plutôt vieilles",
+        "des classiques",
+        "des chansons des années quatre-vingt",
+        "les chansons de mes parents",
+        "de vieilles chansons",
+        "surtout des anciennes",
+        "les chansons de mon enfance"
        ],
        "react": [
         [
-         "Un bon moment pour ça.",
-         "A good moment for it.",
-         "Ein guter Zeitpunkt dafür.",
-         "这个时刻挺合适。"
+         "Ah, celles qu’on connaît par cœur dès la première note !",
+         "Ah, the ones you know by heart from the first note!",
+         "Ah, die kann man ab dem ersten Ton auswendig!",
+         "啊，就是一听前奏就能背下来的那些！"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "mood",
+       "id": "new",
        "examples": [
-        "pour me détendre",
-        "pour me réveiller",
-        "pour danser",
-        "pour l'ambiance",
-        "selon l'humeur",
-        "pour me concentrer",
-        "pour me calmer",
-        "pour être de bonne humeur",
-        "pour rêver",
-        "pour chanter",
-        "quand je suis fatigué",
-        "quand je suis content"
+        "des nouvelles",
+        "des nouvelles chansons",
+        "des chansons récentes",
+        "plutôt nouvelles",
+        "des tubes",
+        "ce qui sort",
+        "la musique du moment",
+        "surtout des récentes",
+        "des nouveautés",
+        "de la pop actuelle"
        ],
        "react": [
         [
-         "Selon l'humeur, bonne idée.",
-         "By mood, good idea.",
-         "Nach Stimmung, gute Idee.",
-         "按心情选，好主意。"
+         "Il faudra que tu me fasses une petite mise à jour, je suis très en retard !",
+         "You will have to update me, I am way behind!",
+         "Du musst mich mal auf den neuesten Stand bringen, ich hinke weit hinterher!",
+         "你得帮我更新一下，我落后太多了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mix",
+       "examples": [
+        "les deux",
+        "un mélange",
+        "un peu de tout",
+        "ça dépend",
+        "de tout",
+        "un peu des deux",
+        "des vieilles et des nouvelles",
+        "toutes sortes de chansons",
+        "ça change"
+       ],
+       "react": [
+        [
+         "C’est comme une soupe, il faut un peu de tout dedans !",
+         "It is like a soup, you need a bit of everything in it!",
+         "Das ist wie bei einer Suppe, da muss von allem etwas rein!",
+         "就像煮汤，什么都得放一点！"
         ]
        ],
        "next": "s2"
       }
      ],
      "takes": [
-      "time",
-      "thing"
+      "thing",
+      "time"
      ],
      "back": [
       [
-       "Moi, j’ai une liste de vieilles chansons que Jeanne fredonnait.",
-       "I have a list of old songs that Jeanne used to hum.",
-       "Ich habe eine Liste alter Lieder, die Jeanne summte.",
-       "我有一份歌单，都是珍妮从前哼过的老歌。"
+       "Chez moi, ce sont surtout les chansons que Jeanne fredonnait dans sa cuisine.",
+       "Mine is mostly songs that Jeanne used to hum in her kitchen.",
+       "Bei mir sind es vor allem die Lieder, die Jeanne in ihrer Küche gesummt hat.",
+       "我的歌单里多是珍妮在厨房里哼过的歌。"
       ]
      ],
      "taken": [
       [
-       "Moi, j’ai aussi une liste pour la cuisine, avec trop de chansons lentes.",
-       "I also have a kitchen list with too many slow songs.",
-       "Ich habe auch eine Küchenliste mit zu vielen langsamen Liedern.",
-       "我也有一份做饭歌单，慢歌太多。"
+       "Il y a toujours une chanson dont on a un peu honte, avoue !",
+       "There is always one song you are a bit ashamed of, admit it!",
+       "Ein Lied, für das man sich ein bisschen schämt, ist immer dabei, gib es zu!",
+       "总有一首让你有点不好意思的歌，承认吧！"
       ],
       [
-       "Les vieilles chansons de Jeanne, je les range à part.",
-       "Jeanne’s old songs I keep apart.",
-       "Jeannes alte Lieder bewahre ich separat auf.",
-       "珍妮的老歌，我单独放着。"
+       "J’imagine bien, ça doit vraiment te ressembler.",
+       "I can imagine, it must be really like you.",
+       "Kann ich mir vorstellen, das passt bestimmt richtig zu dir.",
+       "能想象，一定很像你。"
       ],
       [
-       "Une liste, ça se remplit vite le soir.",
-       "A list fills up quickly in the evening.",
-       "Eine Liste füllt sich abends schnell.",
-       "歌单在晚上一下子就加满了。"
+       "Dans la mienne, il y a beaucoup trop de chansons lentes.",
+       "There are far too many slow songs in mine.",
+       "In meiner sind viel zu viele langsame Lieder.",
+       "我的歌单里慢歌太多了。"
       ]
      ]
     },
@@ -787,18 +945,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu la partages avec quelqu’un ?",
-       "Do you share it with anyone?",
-       "Teilst du sie mit jemandem?",
-       "你会把它分享给别人吗？"
+       "Et tu la changes souvent ?",
+       "And do you change it often?",
+       "Und änderst du sie oft?",
+       "你经常更新吗？"
       ]
      ],
      "again": [
       [
-       "Quelqu’un d’autre écoute ta playlist ?",
-       "Does someone else listen to your playlist?",
-       "Hört noch jemand deine Playlist?",
-       "还有别人听你的歌单吗？"
+       "Tu ajoutes des chansons régulièrement, ou tu n’y touches plus ?",
+       "Do you add songs regularly, or do you leave it alone?",
+       "Fügst du regelmäßig Lieder hinzu, oder lässt du sie, wie sie ist?",
+       "你会定期加歌，还是不再动它？"
       ]
      ],
      "expects": [
@@ -806,7 +964,111 @@
        "id": "yes",
        "examples": [
         "oui",
-        "oui, avec mes amis",
+        "oui, souvent",
+        "chaque semaine",
+        "tout le temps",
+        "oui, j'ajoute des chansons",
+        "tous les mois",
+        "de temps en temps",
+        "oui, je l'écoute trop",
+        "j'ajoute une chanson par jour",
+        "oui, quand je découvre une chanson",
+        "parfois"
+       ],
+       "react": [
+        [
+         "Tu fais bien, sinon, on se lasse même des meilleures.",
+         "Good thinking, otherwise you get tired of even the best ones.",
+         "Gut so, sonst wird man sogar die besten irgendwann leid.",
+         "这样好，不然再好听的也会听腻。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "jamais",
+        "non, jamais",
+        "presque jamais",
+        "non, elle est parfaite",
+        "rarement",
+        "non, toujours les mêmes",
+        "pas souvent",
+        "non, je la garde comme ça",
+        "non, pas vraiment"
+       ],
+       "react": [
+        [
+         "On ne change pas une équipe qui gagne, comme on dit !",
+         "Never change a winning team, as they say!",
+         "Never change a winning team, sagt man!",
+         "俗话说，赢球的队伍不换人！"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Presque chaque dimanche, parce que Léa m’envoie toujours une nouvelle chanson.",
+       "Almost every Sunday, because Léa always sends me a new song.",
+       "Fast jeden Sonntag, weil Léa mir immer ein neues Lied schickt.",
+       "几乎每个星期天，因为蕾雅总给我发新歌。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le plus dur, c’est d’en retirer une, je n’y arrive jamais.",
+       "The hardest part is taking one out, I never manage.",
+       "Am schwersten ist es, eins rauszuwerfen, das schaffe ich nie.",
+       "最难的是删掉一首，我总舍不得。"
+      ],
+      [
+       "Et puis un jour, on retrouve une vieille liste, et on rit !",
+       "And then one day you find an old list and laugh!",
+       "Und eines Tages findet man eine alte Liste wieder und lacht!",
+       "哪天翻到旧歌单，还会笑出来！"
+      ],
+      [
+       "C’est un vrai petit travail, quand on y pense.",
+       "It is quite a bit of work, when you think about it.",
+       "Das ist richtig Arbeit, wenn man so überlegt.",
+       "想想看，这也是件费心的事呢。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et tu la fais écouter à quelqu’un ?",
+       "And do you play it to anybody?",
+       "Und spielst du sie jemandem vor?",
+       "你会放给别人听吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu la partages, ou elle est juste pour toi ?",
+       "Do you share it, or is it just for you?",
+       "Teilst du sie, oder ist sie nur für dich?",
+       "你会分享，还是只留给自己？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, à mes amis",
         "avec ma sœur",
         "avec mon frère",
         "avec ma famille",
@@ -820,10 +1082,10 @@
        ],
        "react": [
         [
-         "Partager ses chansons, ça fait un lien.",
-         "Sharing songs makes a link.",
-         "Lieder zu teilen schafft eine Verbindung.",
-         "分享歌，就多了一份联系。"
+         "C’est un joli cadeau, quelques chansons bien choisies.",
+         "A few well-chosen songs make a lovely gift.",
+         "Ein paar gut ausgesuchte Lieder sind ein schönes Geschenk.",
+         "几首精心挑选的歌，是份很好的礼物。"
         ]
        ],
        "next": "@end",
@@ -841,16 +1103,15 @@
         "non, jamais",
         "je ne la partage pas",
         "non, pas vraiment",
-        "c'est ma playlist",
         "je préfère la garder",
         "non, je n'aime pas partager"
        ],
        "react": [
         [
-         "Une playlist rien que pour toi, c’est bien aussi.",
-         "A playlist just for you is fine too.",
-         "Eine Playlist nur für dich ist auch schön.",
-         "只属于自己的歌单，也不错。"
+         "Ça se comprend, c’est presque un journal intime !",
+         "That makes sense, it is almost a diary!",
+         "Verständlich, das ist fast ein Tagebuch!",
+         "可以理解，这几乎就是日记！"
         ]
        ],
        "next": "@end",
@@ -863,30 +1124,30 @@
      ],
      "back": [
       [
-       "Moi, j’échange des chansons avec Léa, on se les envoie le dimanche.",
-       "I swap songs with Léa, we send them on Sundays.",
-       "Ich tausche Lieder mit Léa, wir schicken sie uns sonntags.",
-       "我和蕾雅交换歌曲，周日互相发。"
+       "Inès a écouté la mienne une fois, à la boutique. Elle a tenu trois chansons.",
+       "Inès listened to mine once, at the shop. She lasted three songs.",
+       "Inès hat meine einmal im Laden gehört. Sie hat drei Lieder durchgehalten.",
+       "伊内丝在店里听过一次我的歌单，撑了三首歌。"
       ]
      ],
      "taken": [
       [
-       "Moi, à chaque envoi de Léa, je découvre un chanteur inconnu.",
-       "With each of Léa’s sends I find an unknown singer.",
-       "Mit jeder Sendung von Léa entdecke ich einen unbekannten Sänger.",
-       "蕾雅每次发来，我都会遇到一个陌生的歌手。"
+       "Si tu veux des chansons françaises, j’en ai plein pour toi !",
+       "If you want French songs, I have plenty for you!",
+       "Wenn du französische Lieder willst, ich habe jede Menge für dich!",
+       "想要法语歌的话，我有好多！"
       ],
       [
-       "Un lien à envoyer, et la chanson voyage.",
-       "A link to send and the song travels.",
-       "Ein Link zum Senden, und das Lied reist.",
-       "发个链接，歌就上路了。"
+       "Moi, on peut tout savoir de moi rien qu’avec la mienne.",
+       "You can know everything about me just from mine.",
+       "Über mich erfährt man allein durch meine schon alles.",
+       "光听我的歌单就能了解我的一切。"
       ],
       [
-       "Je crois que la mienne contient des chansons trop vieilles.",
-       "I think mine holds songs that are too old.",
-       "Ich glaube, meine hat zu alte Lieder.",
-       "我的歌单里，好像老歌太多。"
+       "La musique, c’est encore mieux quand quelqu’un chante à côté.",
+       "Music is even better when somebody sings along beside you.",
+       "Musik ist noch besser, wenn jemand neben einem mitsingt.",
+       "有人在旁边跟着唱，音乐更好听。"
       ]
      ]
     }
