@@ -1,12 +1,17 @@
 import { readerDe } from './reader.de';
 import { worldsDe } from './worlds.de';
 import { shellDe } from './shell.de';
-import { aiDe } from './ai.de';
 import type { MessageKey } from './en';
 
 export const de: Record<MessageKey, string> = {
-  ...aiDe,
+  'ai.settings.title': 'KI- & Sprachdienste',
+  'ai.settings.short': 'Optionale Helfer für Schreib-Feedback, Gespräche und Spracheingabe. KI auf dem Gerät ist an, wo dein Browser sie hat; Cloud-KI nur mit deinem eigenen Schlüssel.',
+  'ai.settings.open': 'KI & Sprache einrichten',
+  'onb.ai.title': 'KI-Helfer',
+  'onb.ai.body': 'Optional. KI kann dir Feedback zu deinen Texten geben und mit dir sprechen. Alles andere funktioniert ohne.',
   'app.name': 'Lingua Worlds',
+  'home.writeTalk': 'Schreiben & sprechen',
+  'practice.none': 'Für diese Sprache gibt es noch keine Aufgaben.',
   'common.continue': 'Weiter',
   'common.onlyIn': 'Nur auf {lang}:',
   'common.back': 'Zurück',

@@ -1,12 +1,17 @@
 import { readerZh } from './reader.zh';
 import { worldsZh } from './worlds.zh';
 import { shellZh } from './shell.zh';
-import { aiZh } from './ai.zh';
 import type { MessageKey } from './en';
 
 export const zh: Record<MessageKey, string> = {
-  ...aiZh,
+  'ai.settings.title': 'AI 与语音服务',
+  'ai.settings.short': '可选的写作反馈、对话和语音输入助手。浏览器支持时设备端 AI 默认开启；云端 AI 只在使用你自己的密钥时可用。',
+  'ai.settings.open': '设置 AI 与语音',
+  'onb.ai.title': 'AI 助手',
+  'onb.ai.body': '可选。AI 可以为你的写作提供反馈并和你对话。其他功能不用它也能使用。',
   'app.name': 'Lingua Worlds',
+  'home.writeTalk': '写作与对话',
+  'practice.none': '这种语言还没有任务。',
   'common.continue': '继续',
   'common.onlyIn': '仅有{lang}：',
   'common.back': '返回',

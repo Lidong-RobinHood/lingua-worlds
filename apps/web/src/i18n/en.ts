@@ -2,10 +2,15 @@
 import { readerEn } from './reader';
 import { worldsEn } from './worlds';
 import { shellEn } from './shell';
-import { aiEn } from './ai';
 export const en = {
-  ...aiEn,
+  'ai.settings.title': 'AI & speech providers',
+  'ai.settings.short': 'Optional helpers for writing feedback, conversation and speech input. On-device AI is on where your browser has it; cloud AI only with your own key.',
+  'ai.settings.open': 'Set up AI & speech',
+  'onb.ai.title': 'AI helpers',
+  'onb.ai.body': 'Optional. AI can give feedback on your writing and talk with you. Everything else works without it.',
   'app.name': 'Lingua Worlds',
+  'home.writeTalk': 'Write & talk',
+  'practice.none': 'No tasks for this language yet.',
   'common.continue': 'Continue',
   'common.onlyIn': 'Only in {lang}:',
   'common.back': 'Back',
