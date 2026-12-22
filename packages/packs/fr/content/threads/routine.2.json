@@ -19,17 +19,17 @@
      "je me couche tôt",
      "je vais au lit à onze heures",
      "je dors huit heures",
-     "je lis avant de dormir",
      "je me couche toujours à la même heure",
      "je vais me coucher tôt ce soir",
-     "en général je me couche vers minuit"
+     "en général je me couche vers minuit",
+     "le soir je me couche tard"
     ],
     "react": [
      [
-      "Ah, le lit !",
-      "Ah, bed!",
-      "Ah, das Bett!",
-      "啊，床！"
+      "Ah, mon lit, mon meilleur ami !",
+      "Ah, my bed, my best friend!",
+      "Ah, mein Bett, mein bester Freund!",
+      "啊，我的床，我最好的朋友！"
      ]
     ],
     "next": "s1",
@@ -70,144 +70,18 @@
      "id": "s1",
      "say": [
       [
-       "Tu éteins la lumière à quelle heure ?",
-       "At what time do you turn off the light?",
-       "Um wie viel Uhr machst du das Licht aus?",
-       "你几点关灯？"
+       "Et tu t’endors vite ?",
+       "And do you fall asleep quickly?",
+       "Und schläfst du schnell ein?",
+       "你很快就能睡着吗？"
       ]
      ],
      "again": [
       [
-       "Tu te couches à quelle heure, en général ?",
-       "At what time do you usually go to bed?",
-       "Um wie viel Uhr gehst du normalerweise ins Bett?",
-       "你一般几点睡觉？"
-      ]
-     ],
-     "expects": [
-      {
-       "id": "early",
-       "examples": [
-        "neuf heures",
-        "dix heures",
-        "vers dix heures",
-        "à dix heures",
-        "tôt",
-        "de bonne heure",
-        "à neuf heures",
-        "neuf heures et demie",
-        "dix heures et demie",
-        "très tôt",
-        "vers neuf heures"
-       ],
-       "react": [
-        [
-         "Tôt ! Bravo.",
-         "Early! Well done.",
-         "Früh! Bravo.",
-         "好早！厉害。"
-        ]
-       ],
-       "next": "s2"
-      },
-      {
-       "id": "normal",
-       "examples": [
-        "onze heures",
-        "vers onze heures",
-        "minuit",
-        "vers minuit",
-        "à onze heures",
-        "à minuit",
-        "onze heures et demie",
-        "vers onze heures et demie",
-        "minuit moins le quart",
-        "aux alentours de onze heures"
-       ],
-       "react": [
-        [
-         "À peu près comme moi.",
-         "About like me.",
-         "Ungefähr wie ich.",
-         "跟我差不多。"
-        ]
-       ],
-       "next": "s2"
-      },
-      {
-       "id": "late",
-       "examples": [
-        "tard",
-        "une heure",
-        "vers une heure",
-        "deux heures",
-        "très tard",
-        "à deux heures",
-        "après minuit",
-        "vers une heure du matin",
-        "à une heure",
-        "trois heures",
-        "tard dans la nuit"
-       ],
-       "react": [
-        [
-         "Tard, ouh là.",
-         "Late, whoa.",
-         "Spät, uh.",
-         "好晚，哎呀。"
-        ]
-       ],
-       "next": "s2"
-      }
-     ],
-     "takes": [
-      "time"
-     ],
-     "back": [
-      [
-       "Moi, vers onze heures, avec un dernier chapitre.",
-       "Me, around eleven, with one last chapter.",
-       "Ich gegen elf Uhr, mit einem letzten Kapitel.",
-       "我大概十一点，再看最后一章。"
-      ]
-     ],
-     "taken": [
-      [
-       "Moi, j’éteins vers onze heures, avec un livre sur le nez.",
-       "I switch off around eleven, a book on my nose.",
-       "Ich mache gegen elf aus, ein Buch auf der Nase.",
-       "我十一点前后关灯，书压在鼻子上。"
-      ],
-      [
-       "Je me fais une idée de ton rythme.",
-       "I get an idea of your rhythm.",
-       "Ich bekomme eine Vorstellung von deinem Rhythmus.",
-       "我大概知道了你的节奏。"
-      ],
-      [
-       "Ma lampe de chevet est vieille, mais elle tient.",
-       "My bedside lamp is old, but it holds.",
-       "Meine Nachttischlampe ist alt, aber sie hält.",
-       "我的床头灯旧了，但还撑得住。"
-      ]
-     ]
-    },
-    {
-     "id": "s2",
-     "say": [
-      [
-       "Tu mets un réveil pour le lendemain ?",
-       "Do you set an alarm for the next day?",
-       "Stellst du einen Wecker für den nächsten Tag?",
-       "你会为第二天定闹钟吗？"
-      ]
-     ],
-     "again": [
-      [
-       "Le réveil est prêt pour demain ?",
-       "Is the alarm ready for tomorrow?",
-       "Ist der Wecker für morgen gestellt?",
-       "明天的闹钟设好了吗？"
+       "Tu lis un peu, ou tu dors tout de suite ?",
+       "Do you read a bit, or do you sleep right away?",
+       "Liest du noch oder schläfst du sofort?",
+       "你会看会儿书，还是马上睡？"
       ]
      ],
      "expects": [
@@ -215,8 +89,129 @@
        "id": "yes",
        "examples": [
         "oui",
-        "toujours",
-        "oui, toujours",
+        "oui, très vite",
+        "tout de suite",
+        "en deux minutes",
+        "oui, tout de suite",
+        "en cinq minutes",
+        "je dors tout de suite",
+        "oui, je suis fatigué",
+        "oui, facilement"
+       ],
+       "react": [
+        [
+         "Quelle chance ! Moi, je pense à mille choses.",
+         "How lucky! I think about a thousand things.",
+         "So ein Glück! Ich denke an tausend Dinge.",
+         "真幸运！我会想东想西。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas toujours",
+        "non, pas vraiment",
+        "je pense trop",
+        "ça dépend",
+        "non, c'est difficile",
+        "une heure après",
+        "non, je regarde mon téléphone",
+        "pas vite"
+       ],
+       "react": [
+        [
+         "Oh, essaie avec une tisane !",
+         "Oh, try a herbal tea!",
+         "Oh, probier es mal mit Kräutertee!",
+         "哦，试试喝杯花草茶！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "je lis",
+        "je lis un peu",
+        "un livre",
+        "je lis avant de dormir",
+        "j'écoute de la musique",
+        "je regarde une série",
+        "je lis un chapitre",
+        "un podcast"
+       ],
+       "react": [
+        [
+         "C’est mon moment préféré, ça !",
+         "That is my favourite moment!",
+         "Das ist mein liebster Moment!",
+         "那是我最喜欢的时刻！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je lis, et le livre me tombe sur le nez !",
+       "I read, and the book falls on my nose!",
+       "Ich lese, und dann fällt mir das Buch auf die Nase!",
+       "我看书，看着看着书就砸到鼻子上了！"
+      ]
+     ],
+     "taken": [
+      [
+       "Le chat d’Odette, lui, dort partout, tout le temps !",
+       "Odette's cat sleeps everywhere, all the time!",
+       "Odettes Katze schläft überall und immer!",
+       "奥黛特的猫随时随地都能睡！"
+      ],
+      [
+       "Je vois. Et quand il pleut, on dort encore mieux !",
+       "I see. And when it rains, you sleep even better!",
+       "Verstehe. Und bei Regen schläft man noch besser!",
+       "明白。下雨时睡得更香！"
+      ],
+      [
+       "Le principal, c’est de bien dormir.",
+       "The main thing is to sleep well.",
+       "Hauptsache, man schläft gut.",
+       "睡得好最重要。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et le matin, il te faut un réveil ?",
+       "And in the morning, do you need an alarm?",
+       "Und morgens, brauchst du einen Wecker?",
+       "早上你需要闹钟吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu te réveilles sans réveil ?",
+       "Do you wake up without an alarm?",
+       "Wachst du ohne Wecker auf?",
+       "你不用闹钟就能醒吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
         "bien sûr",
         "oui, sur mon téléphone",
         "oui, deux réveils",
@@ -224,14 +219,15 @@
         "évidemment",
         "oui, j'en mets un",
         "oui, même le week-end",
-        "oui, il sonne à sept heures"
+        "oui, il sonne à sept heures",
+        "oui, il me faut un réveil"
        ],
        "react": [
         [
-         "Bien prévu.",
-         "Well planned.",
-         "Gut vorbereitet.",
-         "准备得周到。"
+         "Et tu l’éteins trois fois, avoue !",
+         "And you switch it off three times, admit it!",
+         "Und du drückst ihn dreimal weg, gib's zu!",
+         "而且你会按掉三次，承认吧！"
         ]
        ],
        "next": "@end",
@@ -241,7 +237,6 @@
        "id": "no",
        "examples": [
         "non",
-        "pas toujours",
         "jamais",
         "non, je me réveille seul",
         "non, je me réveille seule",
@@ -254,10 +249,10 @@
        ],
        "react": [
         [
-         "Quelle chance !",
-         "Lucky you!",
-         "Was für ein Glück!",
-         "真幸运！"
+         "Alors ça, c’est un super-pouvoir !",
+         "Now that is a superpower!",
+         "Also das ist eine Superkraft!",
+         "这可是超能力！"
         ]
        ],
        "next": "@end",
@@ -269,30 +264,30 @@
      ],
      "back": [
       [
-       "Oui, toujours, même le dimanche.",
-       "Yes, always, even on Sunday.",
-       "Ja, immer, auch am Sonntag.",
-       "会，总是会，周日也一样。"
+       "Oh oui ! Sinon, je dors jusqu’à midi.",
+       "Oh yes! Otherwise I sleep until noon.",
+       "Oh ja! Sonst schlafe ich bis mittags.",
+       "当然！不然我会睡到中午。"
       ]
      ],
      "taken": [
       [
-       "Moi, je mets un réveil, même le dimanche.",
-       "I set an alarm, even on Sundays.",
-       "Ich stelle einen Wecker, sogar sonntags.",
-       "我设一个闹钟，周日也设。"
+       "Les vacances, c’est fait pour oublier tout ça !",
+       "Holidays are made for forgetting all that!",
+       "Der Urlaub ist da, um das alles zu vergessen!",
+       "放假就是为了忘掉这些！"
       ],
       [
-       "Je note, on dirait une bonne habitude.",
-       "I note it, it sounds like a good habit.",
-       "Das merke ich mir, es klingt nach einer guten Gewohnheit.",
-       "我记下了，听起来是个好习惯。"
+       "Allez, fais de beaux rêves !",
+       "Come on, sweet dreams!",
+       "Na dann, träum schön!",
+       "好啦，做个好梦！"
       ],
       [
-       "Moi, je prépare mon sac la veille, ou pas.",
-       "I prepare my bag the night before, or not.",
-       "Ich packe meine Tasche am Vorabend, oder auch nicht.",
-       "我前一晚收拾包，有时也不收拾。"
+       "Rien ne vaut une bonne nuit.",
+       "Nothing beats a good night's sleep.",
+       "Nichts geht über eine gute Nacht.",
+       "没什么比睡个好觉更好。"
       ]
      ]
     }
@@ -321,10 +316,10 @@
     ],
     "react": [
      [
-      "Ah, et c’est lequel !",
-      "Ah, which one is it!",
-      "Ah, und welcher bist du!",
-      "啊，是哪一种！"
+      "Ah, moi, je suis du matin, comme ma grand-mère !",
+      "Ah, I am a morning person, like my grandmother!",
+      "Ah, ich bin ein Morgenmensch, wie meine Oma!",
+      "啊，我是早起型，跟我奶奶一样！"
      ]
     ],
     "next": "s1",
@@ -366,18 +361,18 @@
      "id": "s1",
      "say": [
       [
-       "C’est depuis toujours, ou ça a changé ?",
-       "Has it always been so, or has it changed?",
-       "War das schon immer so, oder hat es sich geändert?",
-       "一直都这样，还是变过？"
+       "Tu as toujours été comme ça ?",
+       "Have you always been like that?",
+       "Warst du schon immer so?",
+       "你一直都这样吗？"
       ]
      ],
      "again": [
       [
-       "Tu as toujours été comme ça ?",
-       "Have you always been like that?",
-       "Warst du schon immer so?",
-       "你一直是这样吗？"
+       "C’est depuis toujours, ou c’est nouveau ?",
+       "Has it always been so, or is it new?",
+       "Ist das schon immer so oder neu?",
+       "是一直如此，还是最近才这样？"
       ]
      ],
      "expects": [
@@ -394,14 +389,15 @@
         "depuis ma jeunesse",
         "depuis longtemps",
         "oui, depuis toujours",
-        "depuis que je suis petit"
+        "depuis que je suis petit",
+        "oui"
        ],
        "react": [
         [
-         "Depuis toujours, ah.",
-         "Forever, ah.",
-         "Schon immer, ah.",
-         "一直如此，啊。"
+         "Tes parents ont dû s’amuser !",
+         "Your parents must have had fun!",
+         "Da hatten deine Eltern sicher ihren Spaß!",
+         "你爸妈当年一定很“开心”！"
         ]
        ],
        "next": "s2",
@@ -420,14 +416,15 @@
         "depuis mon travail",
         "depuis mon déménagement",
         "depuis un an",
-        "non, avant c'était différent"
+        "non, avant c'était différent",
+        "non"
        ],
        "react": [
         [
-         "Ça change avec la vie, ouais.",
-         "It changes with life, yeah.",
-         "Das ändert sich mit dem Leben, ja.",
-         "会随着生活变，对。"
+         "C’est drôle comme on change, avec la vie qu’on mène.",
+         "Funny how we change with the life we lead.",
+         "Komisch, wie man sich mit dem Leben verändert.",
+         "真有意思，生活会改变人。"
         ]
        ],
        "next": "s2",
@@ -440,30 +437,30 @@
      ],
      "back": [
       [
-       "Moi, depuis toujours du matin, comme ma grand-mère.",
-       "Me, always a morning person, like my grandmother.",
-       "Ich war schon immer ein Morgenmensch, wie meine Oma.",
-       "我一直是早起型，像我奶奶。"
+       "Oui ! Petite, je réveillais toute la maison.",
+       "Yes! As a little girl I woke up the whole house.",
+       "Ja! Als Kind habe ich das ganze Haus geweckt.",
+       "对！我小时候总把全家都吵醒。"
       ]
      ],
      "taken": [
       [
-       "Un rythme, ça se découvre avec le temps.",
-       "A rhythm is discovered over time.",
-       "Einen Rhythmus entdeckt man mit der Zeit.",
-       "节奏需要时间慢慢发现。"
+       "Inès, c’est l’inverse de moi, elle vit la nuit.",
+       "Inès is the opposite of me, she lives at night.",
+       "Inès ist das Gegenteil von mir, sie lebt nachts.",
+       "伊内丝和我相反，她是夜猫子。"
       ],
       [
-       "Je comprends mieux ton quotidien.",
-       "I understand your daily life better.",
-       "Ich verstehe deinen Alltag besser.",
-       "我更明白你的日常了。"
+       "On ne se refait pas, comme on dit !",
+       "You cannot change who you are, as they say!",
+       "Man kann nicht aus seiner Haut, wie man sagt!",
+       "俗话说，本性难移！"
       ],
       [
-       "Moi, j’ai toujours été du matin, comme Jeanne.",
-       "I have always been a morning person, like Jeanne.",
-       "Ich war schon immer ein Morgenmensch, wie Jeanne.",
-       "我一直是早起型，跟珍妮一样。"
+       "Ah, d’accord, je vois le genre.",
+       "Ah, okay, I see the type.",
+       "Ah, okay, ich kenne den Typ.",
+       "啊，好的，我懂这类人。"
       ]
      ]
     },
@@ -471,18 +468,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu fais quoi de mieux à ce moment-là ?",
-       "What do you do best at that time?",
-       "Was machst du dann am besten?",
-       "在那个时段你做什么事最顺手？"
+       "Et qu’est-ce que tu fais de mieux, à ce moment-là ?",
+       "And what do you do best at that time?",
+       "Und was kannst du zu dieser Zeit am besten?",
+       "那个时候你最擅长做什么？"
       ]
      ],
      "again": [
       [
-       "C’est le moment idéal pour quoi, chez toi ?",
-       "What is the ideal moment for, at your place?",
-       "Wofür ist das bei dir der ideale Moment?",
-       "对你来说，那是做什么的最佳时刻？"
+       "C’est l’heure idéale pour faire quoi, chez toi ?",
+       "What is it the ideal time for, in your case?",
+       "Wofür ist das bei dir die ideale Zeit?",
+       "对你来说，那是做什么的理想时间？"
       ]
      ],
      "expects": [
@@ -506,10 +503,10 @@
        ],
        "react": [
         [
-         "Alors c’est là qu’il faut bosser.",
-         "Then that is when to work.",
-         "Dann ist das die Zeit zum Arbeiten.",
-         "那正好用来干活。"
+         "Il faut en profiter, le reste du temps, le cerveau dort !",
+         "Make the most of it, the brain sleeps the rest of the time!",
+         "Das muss man nutzen, sonst schläft das Gehirn ja!",
+         "得好好利用，其他时间脑子都在睡！"
         ]
        ],
        "next": "@end"
@@ -532,10 +529,10 @@
        ],
        "react": [
         [
-         "Du sport, bravo.",
-         "Sport, well done.",
-         "Sport, Bravo.",
-         "运动，好样的。"
+         "Rien que de l’écrire, je suis fatiguée !",
+         "Just writing that makes me tired!",
+         "Schon beim Schreiben werde ich müde!",
+         "光是打出来我就累了！"
         ]
        ],
        "next": "@end"
@@ -558,10 +555,10 @@
        ],
        "react": [
         [
-         "Un moment qui se partage.",
-         "A moment that is shared.",
-         "Ein Moment, den man teilt.",
-         "一个可以分享的时刻。"
+         "Tu dois être de bonne compagnie, à cette heure-là !",
+         "You must be good company at that hour!",
+         "Um die Zeit bist du sicher eine gute Gesellschaft!",
+         "那个时候和你在一起一定很开心！"
         ]
        ],
        "next": "@end"
@@ -573,30 +570,30 @@
      ],
      "back": [
       [
-       "Je pense mieux le matin, avec un thé.",
-       "I think better in the morning, with a tea.",
-       "Morgens denke ich besser, mit einem Tee.",
-       "早上我想事情更清楚，配一杯茶。"
+       "Moi, le matin, je réfléchis bien. Le soir, je ne sais plus mon nom !",
+       "In the morning I think well. In the evening I forget my own name!",
+       "Morgens kann ich gut denken. Abends weiß ich meinen Namen nicht mehr!",
+       "我早上脑子灵。晚上连自己叫什么都忘了！"
       ]
      ],
      "taken": [
       [
-       "Moi, je pense mieux le matin, avec un thé.",
-       "I think better in the morning, with a tea.",
-       "Morgens denke ich besser, mit einem Tee.",
-       "我早上思路更清楚，配着茶。"
+       "C’est bien de connaître son heure.",
+       "It is good to know your best hour.",
+       "Gut, wenn man seine beste Zeit kennt.",
+       "知道自己的最佳时间真好。"
       ],
       [
-       "Moi, je me connais : avant neuf heures, je ne parle pas.",
-       "I know myself: before nine I do not talk.",
-       "Ich kenne mich: vor neun Uhr rede ich nicht.",
-       "我了解自己：九点前我不说话。"
+       "On fera un café à mi-chemin, vers midi !",
+       "We will have a coffee halfway, around noon!",
+       "Treffen wir uns in der Mitte, auf einen Kaffee am Mittag!",
+       "我们折中一下，中午喝杯咖啡！"
       ],
       [
-       "Moi, mon moment, c’est le matin, quand la rue dort encore.",
-       "My moment is the morning, while the street is still asleep.",
-       "Mein Moment ist der Morgen, wenn die Straße noch schläft.",
-       "我的好时刻是早晨，街还没醒的时候。"
+       "J’aimerais avoir autant d’énergie !",
+       "I wish I had that much energy!",
+       "So viel Energie hätte ich auch gern!",
+       "我也想有这么多精力！"
       ]
      ]
     }
@@ -625,19 +622,19 @@
     ],
     "react": [
      [
-      "Aïe, la course !",
-      "Ouch, the rush!",
-      "Autsch, die Hetze!",
-      "哎呀，真忙！"
+      "Oh là là, respire ! C’est gentil de m’écrire quand même.",
+      "Goodness, breathe! It is nice of you to write to me anyway.",
+      "Oje, atme durch! Lieb, dass du mir trotzdem schreibst.",
+      "哎呀，深呼吸！你还抽空给我写信，真好。"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Quand on n’a pas le temps, une pause de deux minutes devient précieuse.",
-      "When you have no time, a two-minute pause becomes precious.",
-      "Wenn man keine Zeit hat, wird eine Pause von zwei Minuten kostbar.",
-      "没时间的时候，两分钟的小憩就很宝贵。"
+      "Oh là là, respire ! C’est gentil de prendre une minute pour moi.",
+      "Goodness, breathe! It is kind of you to take a minute for me.",
+      "Oje, atme durch! Lieb, dass du dir eine Minute für mich nimmst.",
+      "哎呀，深呼吸！谢谢你抽一分钟给我。"
      ]
     ],
     "keys": [
@@ -681,16 +678,16 @@
       [
        "Qu’est-ce qui te prend le plus de temps ?",
        "What takes up most of your time?",
-       "Was nimmt dir am meisten Zeit?",
+       "Was kostet dich am meisten Zeit?",
        "什么最占你的时间？"
       ]
      ],
      "again": [
       [
-       "Il y a une chose qui prend plus de temps que les autres ?",
-       "Is there one thing that takes more time than the others?",
-       "Gibt es eine Sache, die mehr Zeit braucht als die anderen?",
-       "有没有哪件事比别的更费时间？"
+       "C’est quoi, le plus long, dans ta journée ?",
+       "What is the longest part of your day?",
+       "Was dauert an deinem Tag am längsten?",
+       "一天里什么最费时间？"
       ]
      ],
      "expects": [
@@ -711,10 +708,10 @@
        ],
        "react": [
         [
-         "Le travail, ouais.",
-         "Work, yeah.",
-         "Die Arbeit, ja.",
-         "工作，对。"
+         "J’espère au moins que ça avance !",
+         "I hope at least it is moving forward!",
+         "Hoffentlich geht es wenigstens voran!",
+         "希望至少有进展！"
         ]
        ],
        "next": "s2"
@@ -732,15 +729,14 @@
         "les repas",
         "les tâches ménagères",
         "le linge",
-        "les devoirs",
         "ma famille"
        ],
        "react": [
         [
-         "La maison, ça ne finit jamais.",
-         "The house never ends.",
-         "Das Haus hört nie auf.",
-         "家里的事，没完没了。"
+         "On finit d’un côté, et ça recommence de l’autre !",
+         "You finish on one side, and it starts again on the other!",
+         "Kaum ist man hier fertig, geht es dort wieder los!",
+         "这头刚忙完，那头又开始了！"
         ]
        ],
        "next": "s2"
@@ -758,15 +754,37 @@
         "attendre",
         "les attentes",
         "les files d'attente",
-        "les courses en ville",
         "la circulation"
        ],
        "react": [
         [
-         "Les trajets, ça avale des heures.",
-         "Journeys swallow hours.",
-         "Wege fressen Stunden.",
-         "路上的时间，一吞就是几小时。"
+         "Oh, ça, c’est du temps perdu, c’est rageant.",
+         "Oh, that is wasted time, so annoying.",
+         "Oh, das ist verlorene Zeit, wie ärgerlich.",
+         "哦，那是白白浪费时间，真气人。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "study",
+       "examples": [
+        "les études",
+        "mes études",
+        "les cours",
+        "les devoirs",
+        "mes examens",
+        "j'apprends le français",
+        "étudier",
+        "l'école",
+        "l'université"
+       ],
+       "react": [
+        [
+         "Ça, c’est du temps pour toi, au moins. Tiens bon !",
+         "At least that is time spent on yourself. Hang in there!",
+         "Das ist wenigstens Zeit für dich. Halt durch!",
+         "至少这是为自己花的时间。坚持住！"
         ]
        ],
        "next": "s2"
@@ -778,30 +796,30 @@
      ],
      "back": [
       [
-       "Moi, c’est souvent les petites choses : un appel, un colis, un message.",
-       "For me it is often the small things: a call, a parcel, a message.",
-       "Bei mir sind es oft die kleinen Dinge: ein Anruf, ein Paket, eine Nachricht.",
-       "我常常是被小事占去时间：一个电话、一个包裹、一条消息。"
+       "Moi, ce sont les petites choses. Un colis, un appel, et il est déjà six heures !",
+       "The little things. A parcel, a call, and it is six o'clock already!",
+       "Bei mir die kleinen Dinge. Ein Paket, ein Anruf, und schon ist es sechs!",
+       "都是些小事。一个包裹、一通电话，就已经六点了！"
       ]
      ],
      "taken": [
       [
-       "Moi, les jours chargés, je mange debout.",
-       "On busy days I eat standing up.",
-       "An vollen Tagen esse ich im Stehen.",
-       "忙的日子，我站着吃。"
+       "Moi, je fais des listes, et je perds mes listes.",
+       "I make lists, and I lose my lists.",
+       "Ich mache Listen, und dann verliere ich die Listen.",
+       "我会列清单，然后把清单弄丢。"
       ],
       [
-       "Moi, au boulot, ça court entre la vitrine et la caisse.",
-       "At work I run between the window and the till.",
-       "Bei der Arbeit renne ich zwischen Schaufenster und Kasse hin und her.",
-       "我上班在橱窗和收银台之间来回跑。"
+       "Une chose à la fois, sinon on devient fou !",
+       "One thing at a time, or you go mad!",
+       "Eins nach dem anderen, sonst wird man verrückt!",
+       "一件一件来，不然会疯的！"
       ],
       [
-       "Je note, on sent que ça te mange du temps.",
-       "I note it, you can tell it eats your time.",
-       "Ich merke es mir, man spürt, dass es dir Zeit frisst.",
-       "我记下了，听得出这件事很吃时间。"
+       "C’est fou comme les heures filent, ces jours-là.",
+       "It is crazy how the hours fly on days like that.",
+       "Verrückt, wie an solchen Tagen die Stunden verfliegen.",
+       "这种日子时间过得真快。"
       ]
      ]
     },
@@ -809,18 +827,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu trouves quand même un moment pour toi ?",
-       "Do you still find a moment for yourself?",
-       "Findest du trotzdem einen Moment für dich?",
-       "你还能给自己留点时间吗？"
+       "Tu trouves quand même cinq minutes pour toi ?",
+       "Do you still find five minutes for yourself?",
+       "Findest du trotzdem fünf Minuten für dich?",
+       "你还能给自己留五分钟吗？"
       ]
      ],
      "again": [
       [
-       "Il y a un petit moment à toi dans la journée ?",
-       "Is there a little moment of your own in the day?",
-       "Gibt es in deinem Tag einen kleinen Moment für dich?",
-       "一天里有没有一小段时间属于你自己？"
+       "Il te reste un petit moment, rien que pour toi ?",
+       "Is there a little moment left just for you?",
+       "Bleibt dir ein kleiner Moment nur für dich?",
+       "有没有一小段完全属于你的时间？"
       ]
      ],
      "expects": [
@@ -841,10 +859,10 @@
        ],
        "react": [
         [
-         "Déjà ça !",
-         "Already something!",
-         "Schon etwas!",
-         "也算数！"
+         "Garde-les bien, ces minutes-là !",
+         "Hold on to those minutes!",
+         "Halt diese Minuten gut fest!",
+         "好好守住这几分钟！"
         ]
        ],
        "next": "@end",
@@ -867,10 +885,10 @@
        ],
        "react": [
         [
-         "Ça passera.",
-         "It will pass.",
-         "Das geht vorbei.",
-         "会过去的。"
+         "Alors, ce soir, téléphone éteint et pieds sur la table !",
+         "Then tonight, phone off and feet on the table!",
+         "Dann heute Abend Handy aus und Füße hoch!",
+         "那今晚关掉手机，把脚搭起来！"
         ]
        ],
        "next": "@end",
@@ -883,30 +901,30 @@
      ],
      "back": [
       [
-       "Oui, cinq minutes avec un thé sur le balcon.",
-       "Yes, five minutes with a tea on the balcony.",
-       "Ja, fünf Minuten mit einem Tee auf dem Balkon.",
-       "有，五分钟，在阳台上喝杯茶。"
+       "Moi, je me cache sur le balcon avec un thé.",
+       "I hide on the balcony with a tea.",
+       "Ich verstecke mich mit einem Tee auf dem Balkon.",
+       "我会端杯茶躲到阳台上。"
       ]
      ],
      "taken": [
       [
-       "Un petit moment à soi change toute une journée.",
-       "A little moment for oneself changes a whole day.",
-       "Ein kleiner Moment für sich verändert einen ganzen Tag.",
-       "一小段属于自己的时间，能改变整个一天。"
+       "Même deux minutes, ça compte.",
+       "Even two minutes count.",
+       "Schon zwei Minuten zählen.",
+       "哪怕两分钟也算。"
       ],
       [
-       "Moi, les jours pleins, je respire sur le balcon deux minutes.",
-       "On full days I breathe on the balcony for two minutes.",
-       "An vollen Tagen atme ich zwei Minuten auf dem Balkon.",
-       "忙的日子，我在阳台上喘两分钟。"
+       "Je t’envoie un peu de calme de Lyon !",
+       "I am sending you some calm from Lyon!",
+       "Ich schicke dir ein bisschen Ruhe aus Lyon!",
+       "我从里昂给你送去一点宁静！"
       ],
       [
-       "Moi, mon moment à moi, c’est le thé du matin, seule.",
-       "My own moment is the morning tea, alone.",
-       "Mein eigener Moment ist der Morgentee, allein.",
-       "我的专属时刻是早晨独自喝茶。"
+       "Demain sera plus tranquille, j’espère pour toi.",
+       "Tomorrow will be quieter, I hope so for you.",
+       "Morgen wird es hoffentlich ruhiger für dich.",
+       "希望你明天会轻松些。"
       ]
      ]
     }

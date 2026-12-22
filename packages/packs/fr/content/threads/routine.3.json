@@ -26,10 +26,10 @@
     ],
     "react": [
      [
-      "Ah, une journée off !",
-      "Ah, a day off!",
-      "Ah, ein freier Tag!",
-      "啊，一天空闲！"
+      "Oh, ça fait du bien, une journée comme ça !",
+      "Oh, a day like that does you good!",
+      "Oh, so ein Tag tut gut!",
+      "哦，这样的一天真舒服！"
      ]
     ],
     "next": "s1",
@@ -70,94 +70,109 @@
      "id": "s1",
      "say": [
       [
-       "Qu’est-ce qui rend une journée calme, pour toi ?",
-       "What makes a day quiet, for you?",
-       "Was macht für dich einen Tag ruhig?",
-       "对你来说，什么让一天变得平静？"
+       "Et tu vas en profiter comment ?",
+       "And how are you going to enjoy it?",
+       "Und wie wirst du ihn genießen?",
+       "那你打算怎么享受？"
       ]
      ],
      "again": [
       [
-       "C’est quoi, une journée calme, pour toi ?",
-       "What is a quiet day, for you?",
-       "Was ist für dich ein ruhiger Tag?",
-       "对你来说，平静的一天是什么样？"
+       "Tu as envie de faire quoi, de ce temps libre ?",
+       "What do you feel like doing with this free time?",
+       "Worauf hast du Lust in dieser freien Zeit?",
+       "这段空闲时间你想做什么？"
       ]
      ],
      "expects": [
       {
-       "id": "noplan",
+       "id": "read",
        "examples": [
-        "pas de programme",
-        "rien à faire",
-        "pas de rendez-vous",
-        "pas d'obligations",
-        "pas de travail",
-        "rien de prévu",
-        "du temps libre",
-        "le temps de ne rien faire",
-        "pas de réunions",
-        "aucune obligation",
-        "personne ne m'attend"
+        "je lis",
+        "lire",
+        "un livre",
+        "je regarde un film",
+        "une série",
+        "je regarde des séries",
+        "de la musique",
+        "j'écoute de la musique",
+        "je joue",
+        "je dessine"
        ],
        "react": [
         [
-         "Rien de prévu.",
-         "Nothing planned.",
-         "Nichts geplant.",
-         "什么都没安排。"
+         "Avec un plaid et un thé, c’est le paradis.",
+         "With a blanket and a tea, that is paradise.",
+         "Mit Decke und Tee ist das das Paradies.",
+         "盖条毯子，来杯茶，简直是天堂。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "silence",
+       "id": "sleep",
        "examples": [
-        "le silence",
-        "le calme",
-        "pas de bruit",
-        "être seul",
-        "être seule",
-        "la tranquillité",
-        "la paix",
-        "être tranquille",
-        "la solitude",
-        "personne",
-        "le silence de la maison",
-        "pas de monde"
+        "dormir",
+        "je dors",
+        "rien",
+        "je ne fais rien",
+        "une sieste",
+        "je me repose",
+        "je reste au lit",
+        "rien du tout",
+        "rester sur le canapé"
        ],
        "react": [
         [
-         "Le calme, ouais.",
-         "Calm, yeah.",
-         "Die Ruhe, ja.",
-         "清净，对。"
+         "Quel beau programme ! Ne laisse personne te déranger.",
+         "What a lovely plan! Do not let anybody disturb you.",
+         "Was für ein schönes Programm! Lass dich von niemandem stören.",
+         "多好的安排！别让任何人打扰你。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "nature",
+       "id": "out",
        "examples": [
-        "la nature",
-        "le jardin",
         "une promenade",
-        "le soleil",
-        "le soleil et un livre",
-        "la campagne",
-        "le balcon",
-        "un parc",
+        "je me promène",
+        "je vais au parc",
         "marcher",
-        "les arbres",
-        "le ciel",
-        "être dehors"
+        "je sors un peu",
+        "je vais voir un ami",
+        "au soleil",
+        "un café en ville",
+        "je jardine"
        ],
        "react": [
         [
-         "Dehors, au vert.",
-         "Outside, in the green.",
-         "Draußen im Grünen.",
-         "在外面，亲近绿色。"
+         "Oh oui, et profite du soleil pour moi aussi !",
+         "Oh yes, and enjoy the sun for me too!",
+         "Oh ja, und genieß die Sonne auch für mich!",
+         "好啊，也替我晒晒太阳！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "je cuisine",
+        "cuisiner",
+        "je range",
+        "je fais un gâteau",
+        "le ménage",
+        "je fais la lessive",
+        "j'appelle ma famille",
+        "je prépare un bon repas"
+       ],
+       "react": [
+        [
+         "Sans se presser, même ça devient agréable.",
+         "When you do not rush, even that becomes pleasant.",
+         "Ohne Eile macht sogar das Spaß.",
+         "不着急的话，连这个都变得愉快了。"
         ]
        ],
        "next": "s2"
@@ -165,34 +180,34 @@
      ],
      "takes": [
       "thing",
-      "feeling"
+      "any"
      ],
      "back": [
       [
-       "Pour moi, c’est une journée sans réveil et sans écran.",
-       "For me it is a day without an alarm and without a screen.",
-       "Für mich ist es ein Tag ohne Wecker und ohne Bildschirm.",
-       "对我来说，就是没有闹钟、没有屏幕的一天。"
+       "Moi, ces jours-là, je laisse mijoter une soupe et je lis à côté.",
+       "On days like that I let a soup simmer and read next to it.",
+       "An solchen Tagen lasse ich eine Suppe köcheln und lese daneben.",
+       "这种日子我会炖一锅汤，在旁边看书。"
       ]
      ],
      "taken": [
       [
-       "Chez moi, une journée calme, ça sent la soupe qui mijote.",
-       "At mine a calm day smells of simmering soup.",
-       "Bei mir riecht ein ruhiger Tag nach köchelnder Suppe.",
-       "我家安静的日子，闻起来是炖汤的味道。"
+       "Tu as raison, il ne faut surtout pas se presser.",
+       "You are right, no need to rush at all.",
+       "Recht hast du, bloß keine Eile.",
+       "你说得对，千万别着急。"
       ],
       [
-       "Moi, quand c’est calme, je range ma boutique sans musique.",
-       "When it is calm I tidy my boutique without music.",
-       "Wenn es ruhig ist, räume ich meine Boutique ohne Musik auf.",
-       "安静时，我不放音乐收拾小店。"
+       "Rien que d’y penser, je me détends.",
+       "Just thinking about it relaxes me.",
+       "Schon beim Gedanken daran entspanne ich mich.",
+       "光是想想我就放松了。"
       ],
       [
-       "Une journée calme, ça se mérite parfois.",
-       "A quiet day is sometimes earned.",
-       "Einen ruhigen Tag muss man sich manchmal verdienen.",
-       "平静的一天，有时是挣来的。"
+       "Je prends la même chose, s’il te plaît !",
+       "I will have the same, please!",
+       "Für mich bitte dasselbe!",
+       "请给我也来一份一样的！"
       ]
      ]
     },
@@ -200,18 +215,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu en profites pour faire quelque chose de lent ?",
-       "Do you use it to do something slow?",
-       "Nutzt du ihn, um etwas Langsames zu tun?",
-       "你会趁机做点慢悠悠的事吗？"
+       "Et ça t’arrive souvent, des jours comme ça ?",
+       "And do you often have days like that?",
+       "Und hast du oft solche Tage?",
+       "你常有这样的日子吗？"
       ]
      ],
      "again": [
       [
-       "Tu fais quelque chose de lent, ces jours-là ?",
-       "Do you do something slow on those days?",
-       "Machst du an solchen Tagen etwas Langsames?",
-       "那样的日子你会做点慢事吗？"
+       "C’est rare, une journée si tranquille ?",
+       "Is such a quiet day rare?",
+       "Ist so ein ruhiger Tag selten?",
+       "这么安静的日子很难得吗？"
       ]
      ],
      "expects": [
@@ -219,25 +234,21 @@
        "id": "yes",
        "examples": [
         "oui",
-        "oui, je cuisine",
-        "je lis",
-        "je cuisine doucement",
-        "oui, je jardine",
-        "je me promène",
-        "oui, un peu",
-        "oui, un bon livre",
-        "un puzzle",
-        "je dessine",
-        "oui, un long bain",
-        "je tricote",
-        "oui, je me repose"
+        "souvent",
+        "oui, souvent",
+        "tous les dimanches",
+        "chaque week-end",
+        "oui, le week-end",
+        "une fois par semaine",
+        "assez souvent",
+        "presque tous les jours"
        ],
        "react": [
         [
-         "Du lent, ça fait du bien.",
-         "Something slow does you good.",
-         "Etwas Langsames tut gut.",
-         "慢悠悠的，挺舒服。"
+         "Tu as trouvé l’équilibre, on dirait.",
+         "It seems you have found the balance.",
+         "Du hast wohl das richtige Maß gefunden.",
+         "看来你找到平衡了。"
         ]
        ],
        "next": "@end",
@@ -247,23 +258,22 @@
        "id": "no",
        "examples": [
         "non",
-        "rien",
-        "je ne fais rien",
-        "je ne fais rien de spécial",
-        "non, rien du tout",
-        "je me repose",
-        "juste me reposer",
-        "je ne fais rien du tout",
-        "non, je reste sur le canapé",
-        "je dors",
-        "non, je dors"
+        "rarement",
+        "pas souvent",
+        "non, jamais",
+        "presque jamais",
+        "une fois par mois",
+        "non, c'est rare",
+        "de temps en temps",
+        "oui, c'est rare",
+        "pas assez"
        ],
        "react": [
         [
-         "Rien du tout, ça a du charme.",
-         "Nothing at all, that has charm.",
-         "Gar nichts, das hat Charme.",
-         "什么都不做，也有魅力。"
+         "Raison de plus pour savourer celle-ci !",
+         "All the more reason to savour this one!",
+         "Ein Grund mehr, diesen zu genießen!",
+         "那更要好好享受这一天！"
         ]
        ],
        "next": "@end",
@@ -272,34 +282,34 @@
      ],
      "takes": [
       "yesno",
-      "thing"
+      "time"
      ],
      "back": [
       [
-       "Oui, souvent une soupe qui mijote pendant que je lis.",
-       "Yes, often a soup simmering while I read.",
-       "Ja, oft eine Suppe, die vor sich hin köchelt, während ich lese.",
-       "会，常常是一锅慢慢炖着的汤，我就在旁边看书。"
+       "Pas assez à mon goût ! Un dimanche sur deux, peut-être.",
+       "Not enough for my taste! Every other Sunday, perhaps.",
+       "Nicht oft genug für meinen Geschmack! Vielleicht jeden zweiten Sonntag.",
+       "我觉得还不够！大概隔一个星期天有一次吧。"
       ]
      ],
      "taken": [
       [
-       "On remplit une journée calme avec peu de choses.",
-       "One fills a quiet day with few things.",
-       "Einen ruhigen Tag füllt man mit wenigen Dingen.",
-       "平静的一天，只需很少的事就能填满。"
+       "On devrait en avoir une par semaine, c’est tout !",
+       "We should have one every week, that is all!",
+       "Einen pro Woche sollte jeder haben, basta!",
+       "每周都该有一天这样，就这么定！"
       ],
       [
-       "Moi, je lis une page de mon carnet, pas plus.",
-       "I read one page of my notebook, no more.",
-       "Ich lese eine Seite aus meinem Heft, mehr nicht.",
-       "我读一页小本子，不多读。"
+       "Repose-toi bien, alors.",
+       "Have a good rest, then.",
+       "Dann ruh dich gut aus.",
+       "那你好好休息。"
       ],
       [
-       "Ça me donne envie de ralentir un peu.",
-       "It makes me want to slow down a little.",
-       "Das macht mir Lust, ein bisschen langsamer zu werden.",
-       "这让我也想放慢一点。"
+       "Et puis demain, on reprend, tranquillement.",
+       "And then tomorrow we start again, gently.",
+       "Und morgen geht es dann in Ruhe weiter.",
+       "明天再慢慢开始。"
       ]
      ]
     }
@@ -328,19 +338,19 @@
     ],
     "react": [
      [
-      "Ah, une routine.",
-      "Ah, a routine.",
-      "Ah, eine Routine.",
-      "啊，有固定节奏。"
+      "Haha, on se ressemble, alors ! Mon thé, ma tasse, ma chaise.",
+      "Haha, then we are alike! My tea, my cup, my chair.",
+      "Haha, dann sind wir uns ähnlich! Mein Tee, meine Tasse, mein Stuhl.",
+      "哈哈，那我们很像！我的茶、我的杯子、我的椅子。"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Sans routine, chaque jour est une petite surprise.",
-      "Without routine every day is a little surprise.",
-      "Ohne Routine ist jeder Tag eine kleine Überraschung.",
-      "没有固定的节奏，每天都是个小惊喜。"
+      "Ah, toi, tu aimes les surprises !",
+      "Ah, you like surprises!",
+      "Ah, du magst also Überraschungen!",
+      "啊，看来你喜欢惊喜！"
      ]
     ],
     "keys": [
@@ -382,18 +392,18 @@
      "id": "s1",
      "say": [
       [
-       "Qu’est-ce qui te plaît le plus dans la routine ?",
-       "What do you like most about routine?",
-       "Was gefällt dir an Routine am meisten?",
-       "你最喜欢日常节奏的什么？"
+       "Et qu’est-ce que ça t’apporte, à ton avis ?",
+       "And what does it give you, do you think?",
+       "Und was bringt dir das, deiner Meinung nach?",
+       "你觉得这给你带来了什么？"
       ]
      ],
      "again": [
       [
-       "Pourquoi la routine, pour toi ?",
-       "Why routine, for you?",
-       "Warum Routine, für dich?",
-       "对你来说，为什么要有固定节奏？"
+       "Pourquoi est-ce que ça te convient si bien ?",
+       "Why does it suit you so well?",
+       "Warum passt dir das so gut?",
+       "为什么这么适合你？"
       ]
      ],
      "expects": [
@@ -415,10 +425,10 @@
        ],
        "react": [
         [
-         "Ça rassure.",
-         "Reassuring.",
-         "Beruhigend.",
-         "让人安心。"
+         "Ah oui, quand tout bouge autour, ça repose.",
+         "Ah yes, when everything around you is moving, that is restful.",
+         "Ah ja, wenn sich ringsum alles bewegt, ist das erholsam.",
+         "是啊，周围什么都在变，这样就很安心。"
         ]
        ],
        "next": "s2"
@@ -440,10 +450,10 @@
        ],
        "react": [
         [
-         "Du temps gagné.",
-         "Time saved.",
-         "Gewonnene Zeit.",
-         "省时间。"
+         "Et on garde sa tête pour les choses importantes, bien vu !",
+         "And you save your mind for the important things, good point!",
+         "Und man behält den Kopf frei für Wichtiges, stimmt!",
+         "还能把精力留给重要的事，说得对！"
         ]
        ],
        "next": "s2"
@@ -465,10 +475,10 @@
        ],
        "react": [
         [
-         "Le corps suit.",
-         "The body follows.",
-         "Der Körper folgt.",
-         "身体跟着走。"
+         "Le corps aime bien qu’on soit à l’heure, je crois.",
+         "The body likes us to be on time, I think.",
+         "Der Körper mag es, wenn man pünktlich ist, glaube ich.",
+         "我觉得身体喜欢规律。"
         ]
        ],
        "next": "s2"
@@ -480,30 +490,30 @@
      ],
      "back": [
       [
-       "Moi, ce qui me plaît, c’est de savoir où sont mes clés.",
-       "What I like is knowing where my keys are.",
-       "Was mir gefällt, ist zu wissen, wo meine Schlüssel sind.",
-       "我喜欢的是，知道钥匙放在哪儿。"
+       "Moi, au moins, je sais où sont mes clés. Le reste, c’est du bonus !",
+       "At least I know where my keys are. The rest is a bonus!",
+       "Ich weiß wenigstens, wo meine Schlüssel sind. Alles andere ist Bonus!",
+       "至少我知道钥匙在哪儿。其他的都算赚到！"
       ]
      ],
      "taken": [
       [
-       "Chez moi, le café du matin est à la même place depuis cinq ans.",
-       "At mine the morning coffee has had the same spot for five years.",
-       "Bei mir hat der Morgenkaffee seit fünf Jahren denselben Platz.",
-       "我家的晨间咖啡，五年来都在同一个位置。"
+       "C’est une bonne raison, et personne ne peut dire le contraire.",
+       "That is a good reason, and nobody can say otherwise.",
+       "Das ist ein guter Grund, da kann keiner widersprechen.",
+       "这理由很好，谁都没法反驳。"
       ],
       [
-       "Moi, une routine, c’est mon thé et mes plantes.",
-       "A routine, for me, is my tea and my plants.",
-       "Eine Routine ist für mich mein Tee und meine Pflanzen.",
-       "对我，规律就是我的茶和我的植物。"
+       "Moi, si on change ma place à table, je suis perdue !",
+       "If someone changes my seat at the table, I am lost!",
+       "Wenn jemand meinen Platz am Tisch ändert, bin ich verloren!",
+       "要是换了我餐桌上的位子，我就懵了！"
       ],
       [
-       "Chez moi, tout est à sa place, surtout les clés.",
-       "At mine everything has its place, especially the keys.",
-       "Bei mir hat alles seinen Platz, vor allem die Schlüssel.",
-       "我家东西都有固定位置，尤其是钥匙。"
+       "Je n’y avais jamais pensé comme ça.",
+       "I had never thought of it like that.",
+       "So habe ich das noch nie gesehen.",
+       "我从没这样想过。"
       ]
      ]
     },
@@ -511,18 +521,18 @@
      "id": "s2",
      "say": [
       [
-       "Il y a une chose que tu changerais ?",
-       "Is there something you would change?",
-       "Gibt es etwas, das du ändern würdest?",
-       "有没有什么你想改变的？"
+       "Il y a quand même une habitude que tu aimerais changer ?",
+       "Is there still a habit you would like to change?",
+       "Gibt es trotzdem eine Gewohnheit, die du gern ändern würdest?",
+       "有没有哪个习惯你还是想改？"
       ]
      ],
      "again": [
       [
-       "Tu changerais quelque chose à ta routine ?",
-       "Would you change something in your routine?",
-       "Würdest du etwas an deiner Routine ändern?",
-       "你想改变自己日常的什么吗？"
+       "Si tu devais changer une seule chose, ce serait quoi ?",
+       "If you had to change just one thing, what would it be?",
+       "Wenn du nur eine Sache ändern müsstest, was wäre das?",
+       "如果只能改一件事，会是什么？"
       ]
      ],
      "expects": [
@@ -540,17 +550,19 @@
         "oui, le matin",
         "oui, le soir",
         "oui, la nourriture",
-        "oui, mon temps d'écran"
+        "oui, mon temps d'écran",
+        "me coucher plus tôt",
+        "moins de téléphone"
        ],
        "react": [
         [
-         "Pourquoi pas.",
-         "Why not.",
-         "Warum nicht.",
-         "为什么不呢。"
+         "Commence petit, sinon ça ne tient pas trois jours, je me connais !",
+         "Start small, or it will not last three days, I know myself!",
+         "Fang klein an, sonst hält es keine drei Tage, ich kenne mich!",
+         "从小事开始，不然坚持不了三天，我太了解自己了！"
         ]
        ],
-       "next": "@end",
+       "next": "s3",
        "answer": "yes"
       },
       {
@@ -570,13 +582,13 @@
        ],
        "react": [
         [
-         "N’y touche pas.",
-         "Do not touch it.",
-         "Lass sie so.",
-         "别动它。"
+         "Quand ça marche, on n’y touche pas !",
+         "When it works, you leave it alone!",
+         "Was gut läuft, lässt man so!",
+         "好用就别动它！"
         ]
        ],
-       "next": "@end",
+       "next": "s3",
        "answer": "no"
       }
      ],
@@ -586,30 +598,153 @@
      ],
      "back": [
       [
-       "Je changerais mon heure de lever, mais je ne le fais pas.",
-       "I would change my getting-up time, but I do not do it.",
-       "Ich würde meine Aufstehzeit ändern, aber ich tue es nicht.",
-       "我想改起床的时间，但一直没改。"
+       "Je voudrais me lever plus tôt. J’en parle depuis cinq ans !",
+       "I would like to get up earlier. I have been talking about it for five years!",
+       "Ich würde gern früher aufstehen. Davon rede ich seit fünf Jahren!",
+       "我想早点起床。这话我说了五年了！"
       ]
      ],
      "taken": [
       [
-       "Moi, j’ai seulement changé de tasse, pour une jaune.",
-       "I only changed my cup, to a yellow one.",
-       "Ich habe nur die Tasse gewechselt, zu einer gelben.",
-       "我只是换了杯子，换成黄色的。"
+       "On en reparle dans un mois, pour voir !",
+       "Let us talk about it again in a month, to see!",
+       "Reden wir in einem Monat noch mal, dann sehen wir!",
+       "过一个月再聊，看看怎么样！"
       ],
       [
-       "Un petit réglage peut tout changer.",
-       "A small adjustment can change everything.",
-       "Eine kleine Anpassung kann alles verändern.",
-       "一个小调整，也许就能改变一切。"
+       "Le plus dur, c’est la deuxième semaine, je trouve.",
+       "The hardest part is the second week, I think.",
+       "Am schwersten ist die zweite Woche, finde ich.",
+       "我觉得最难的是第二周。"
       ],
       [
-       "Je note, ça demande un peu de réflexion.",
-       "I note it, it needs some thought.",
-       "Das merke ich mir, es braucht etwas Nachdenken.",
-       "我记下了，这需要想一想。"
+       "Moi, Inès me surveille, c’est la seule méthode !",
+       "Inès keeps an eye on me, that is the only way!",
+       "Bei mir passt Inès auf, anders geht es nicht!",
+       "我靠伊内丝监督，只有这招管用！"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et la dernière chose un peu folle que tu as faite, c’était quoi ?",
+       "And what was the last slightly crazy thing you did?",
+       "Und was war das letzte ein bisschen Verrückte, das du gemacht hast?",
+       "你最近做的一件有点疯狂的事是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Quand est-ce que tu as cassé la routine pour la dernière fois ?",
+       "When did you last break the routine?",
+       "Wann hast du zuletzt die Routine durchbrochen?",
+       "你上一次打破常规是什么时候？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "trip",
+       "examples": [
+        "un voyage",
+        "je suis parti en voyage",
+        "je suis allé à la mer",
+        "j'ai pris un train",
+        "je suis partie seule",
+        "un week-end à Paris",
+        "j'ai voyagé seul",
+        "j'ai dormi dehors",
+        "une nuit à la plage"
+       ],
+       "react": [
+        [
+         "Oh, j’adore ! C’est comme ça qu’on se fait des souvenirs.",
+         "Oh, I love it! That is how memories are made.",
+         "Oh, wunderbar! So entstehen Erinnerungen.",
+         "哦，太棒了！回忆就是这么来的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dare",
+       "examples": [
+        "j'ai changé de travail",
+        "j'ai coupé mes cheveux",
+        "j'ai chanté devant tout le monde",
+        "j'ai dansé dans la rue",
+        "j'ai nagé dans un lac froid",
+        "j'ai appris le français",
+        "j'ai sauté en parachute",
+        "j'ai mangé une glace au petit déjeuner",
+        "j'ai couru un marathon",
+        "j'ai dansé toute la nuit"
+       ],
+       "react": [
+        [
+         "Alors là, je ne m’y attendais pas du tout !",
+         "Well, I did not expect that at all!",
+         "Also, damit hätte ich gar nicht gerechnet!",
+         "这我可完全没想到！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "rien",
+        "je ne sais pas",
+        "jamais",
+        "je ne fais jamais rien de fou",
+        "je ne me souviens pas",
+        "aucune",
+        "rien de fou",
+        "je suis trop sage",
+        "je suis très sage"
+       ],
+       "react": [
+        [
+         "Il va falloir y remédier, alors, je compte sur toi !",
+         "Then we will have to fix that, I am counting on you!",
+         "Dann müssen wir das ändern, ich zähle auf dich!",
+         "那得补上啊，我看好你！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Un mardi, j’ai pris un train pour Marseille, juste pour voir la mer !",
+       "One Tuesday I took a train to Marseille, just to see the sea!",
+       "An einem Dienstag bin ich mit dem Zug nach Marseille gefahren, nur um das Meer zu sehen!",
+       "有个星期二，我坐火车去马赛，就为了看看海！"
+      ]
+     ],
+     "taken": [
+      [
+       "Haha, et tu me dis que tu es sage !",
+       "Haha, and you tell me you are well-behaved!",
+       "Haha, und du sagst, du bist brav!",
+       "哈哈，你还说自己很乖！"
+      ],
+      [
+       "Il en faut, des moments comme ça, de temps en temps.",
+       "We need moments like that now and then.",
+       "Solche Momente braucht man ab und zu.",
+       "偶尔就需要这样的时刻。"
+      ],
+      [
+       "Je le raconterai à Inès, ça va lui plaire !",
+       "I will tell Inès, she will like that!",
+       "Das erzähle ich Inès, das gefällt ihr sicher!",
+       "我要讲给伊内丝听，她一定喜欢！"
       ]
      ]
     }
@@ -633,15 +768,14 @@
      "mon jour préféré est le samedi",
      "le lundi est mon jour préféré",
      "j'aime le milieu de la semaine",
-     "mon jour préféré est le dimanche",
-     "chaque jour de la semaine est différent"
+     "mon jour préféré est le dimanche"
     ],
     "react": [
      [
-      "Ah, ton jour à toi.",
-      "Ah, your own day.",
-      "Ah, dein eigener Tag.",
-      "啊，属于你的那一天。"
+      "Bon choix ! Moi, je vote pour le vendredi soir.",
+      "Good choice! My vote goes to Friday evening.",
+      "Gute Wahl! Ich stimme für den Freitagabend.",
+      "选得好！我投周五晚上一票。"
      ]
     ],
     "next": "s1",
@@ -685,18 +819,18 @@
      "id": "s1",
      "say": [
       [
-       "Pourquoi celui-là ?",
-       "Why that one?",
-       "Warum gerade der?",
-       "为什么是那一天？"
+       "Et pourquoi celui-là ?",
+       "And why that one?",
+       "Und warum gerade der?",
+       "为什么是那天？"
       ]
      ],
      "again": [
       [
-       "Qu’est-ce qu’il a de spécial, ce jour ?",
-       "What is special about that day?",
-       "Was ist an diesem Tag besonders?",
-       "那一天有什么特别的？"
+       "Qu’est-ce qu’il a de plus que les autres ?",
+       "What does it have that the others do not?",
+       "Was hat er, was die anderen nicht haben?",
+       "它比别的日子好在哪儿？"
       ]
      ],
      "expects": [
@@ -718,10 +852,10 @@
        ],
        "react": [
         [
-         "Un jour libre, ça se comprend.",
-         "A free day, understandable.",
-         "Ein freier Tag, verständlich.",
-         "有空的一天，能理解。"
+         "Rien que d’y penser, on respire mieux !",
+         "Just thinking about it, you breathe easier!",
+         "Schon beim Gedanken daran atmet man auf!",
+         "光是想到就轻松了！"
         ]
        ],
        "next": "s2"
@@ -739,15 +873,15 @@
         "on sort ensemble",
         "je vois mes collègues",
         "j'ai une soirée",
-        "j'ai un cours",
-        "j'ai du sport"
+        "je vois mes copains",
+        "je joue avec mes enfants"
        ],
        "react": [
         [
-         "Quelqu’un à voir, ça change tout.",
-         "Someone to see changes everything.",
-         "Jemanden zu sehen verändert alles.",
-         "有人要见，就不一样了。"
+         "Voilà, c’est ça qui fait un bon jour, pas la date.",
+         "There, that is what makes a good day, not the date.",
+         "Genau das macht einen guten Tag aus, nicht das Datum.",
+         "对，好日子靠的是这个，不是日期。"
         ]
        ],
        "next": "s2"
@@ -770,10 +904,33 @@
        ],
        "react": [
         [
-         "Sans raison, c’est permis.",
-         "Without reason is allowed.",
-         "Ohne Grund ist erlaubt.",
-         "没理由也可以。"
+         "Oui, certains jours ont juste une bonne couleur.",
+         "Yes, some days simply have a good colour.",
+         "Ja, manche Tage haben einfach eine gute Farbe.",
+         "是啊，有些日子就是色彩明亮。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "hobby",
+       "examples": [
+        "j'ai un cours",
+        "j'ai du sport",
+        "je fais du sport",
+        "j'ai mon cours de français",
+        "je joue au foot",
+        "je danse",
+        "mon cours de danse",
+        "j'ai piscine",
+        "je cuisine"
+       ],
+       "react": [
+        [
+         "Ah, on l’attend toute la semaine, ce petit moment !",
+         "Ah, you look forward to that little moment all week!",
+         "Ah, auf so einen Moment freut man sich die ganze Woche!",
+         "啊，一整周都盼着这一刻！"
         ]
        ],
        "next": "s2"
@@ -785,30 +942,30 @@
      ],
      "back": [
       [
-       "Parce que le vendredi soir, tout semble possible.",
-       "Because on Friday evening everything seems possible.",
-       "Weil am Freitagabend alles möglich scheint.",
-       "因为周五晚上，一切仿佛都有可能。"
+       "Le vendredi soir, tout le week-end est encore devant moi, intact !",
+       "On Friday evening the whole weekend still lies ahead of me, untouched!",
+       "Am Freitagabend liegt das ganze Wochenende noch vor mir, unberührt!",
+       "周五晚上，整个周末都还完整地摆在我面前！"
       ]
      ],
      "taken": [
       [
-       "Le vendredi, chez moi, la boutique ferme de bonne humeur.",
-       "On Friday at mine the boutique closes in good spirits.",
-       "Freitags schließt meine Boutique gut gelaunt.",
-       "周五，我们小店在好心情中关门。"
+       "Tu m’as presque convaincue de changer d’avis.",
+       "You have almost convinced me to change my mind.",
+       "Du hast mich fast überzeugt, meine Meinung zu ändern.",
+       "你差点让我改变主意了。"
       ],
       [
-       "Moi, mon vendredi, c’est un verre avec Inès après la boutique.",
-       "My Friday is a drink with Inès after the boutique.",
-       "Mein Freitag ist ein Glas mit Inès nach der Boutique.",
-       "我的周五，是下班后跟伊内丝喝一杯。"
+       "Ça se défend ! Inès dirait la même chose que toi.",
+       "Fair enough! Inès would say the same as you.",
+       "Da ist was dran! Inès würde dasselbe sagen.",
+       "有道理！伊内丝会跟你说一样的话。"
       ],
       [
-       "Je pense à ce jour-là avec toi.",
-       "I think of that day with you.",
-       "Ich denke mit dir an diesen Tag.",
-       "我和你一起想着那一天。"
+       "Chacun a son petit jour à lui, c’est vrai.",
+       "Everybody has their own special day, true.",
+       "Jeder hat so seinen eigenen Tag, stimmt.",
+       "确实，每个人都有自己特别的一天。"
       ]
      ]
     },
@@ -816,18 +973,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu fais quelque chose de spécial ce jour-là ?",
-       "Do you do something special on that day?",
-       "Machst du an diesem Tag etwas Besonderes?",
-       "那一天你会做什么特别的事吗？"
+       "Tu fais toujours la même chose, ce jour-là ?",
+       "Do you always do the same thing on that day?",
+       "Machst du an dem Tag immer dasselbe?",
+       "那天你总做同样的事吗？"
       ]
      ],
      "again": [
       [
-       "Il y a une petite habitude liée à ce jour ?",
-       "Is there a little habit linked to that day?",
-       "Gibt es eine kleine Gewohnheit, die zu diesem Tag gehört?",
-       "这一天有什么相关的小习惯吗？"
+       "Tu as une petite tradition pour ce jour-là ?",
+       "Do you have a little tradition for that day?",
+       "Hast du für den Tag eine kleine Tradition?",
+       "那天有什么小传统吗？"
       ]
      ],
      "expects": [
@@ -850,13 +1007,13 @@
        ],
        "react": [
         [
-         "J’aime ça.",
-         "I like that.",
-         "Das mag ich.",
-         "我喜欢。"
+         "J’aime bien cette idée, un jour qui a son petit rituel.",
+         "I like that idea, a day with its little ritual.",
+         "Die Idee gefällt mir, ein Tag mit seinem kleinen Ritual.",
+         "我喜欢这个主意，一天有它的小仪式。"
         ]
        ],
-       "next": "@end",
+       "next": "s3",
        "answer": "yes"
       },
       {
@@ -875,13 +1032,13 @@
        ],
        "react": [
         [
-         "Rien de spécial, mais préféré quand même.",
-         "Nothing special, but still preferred.",
-         "Nichts Besonderes, aber trotzdem bevorzugt.",
-         "没什么特别，却照样最爱。"
+         "L’improvisation, c’est bien aussi, on ne s’ennuie pas !",
+         "Improvising is good too, you never get bored!",
+         "Improvisieren ist auch gut, da wird es nie langweilig!",
+         "随性一点也好，不会无聊！"
         ]
        ],
-       "next": "@end",
+       "next": "s3",
        "answer": "no"
       }
      ],
@@ -891,30 +1048,150 @@
      ],
      "back": [
       [
-       "Oui, le vendredi soir, je prends un verre avec Inès.",
-       "Yes, on Friday evening I have a drink with Inès.",
-       "Ja, am Freitagabend trinke ich ein Glas mit Inès.",
-       "有，周五晚上我会和伊内丝喝一杯。"
+       "Oui, un verre avec Inès, toujours au même bar, toujours à la même table.",
+       "Yes, a drink with Inès, always in the same bar, always at the same table.",
+       "Ja, was trinken mit Inès, immer dieselbe Bar, immer derselbe Tisch.",
+       "对，和伊内丝喝一杯，总是同一家酒吧、同一张桌子。"
       ]
      ],
      "taken": [
       [
-       "Moi, le vendredi, c’est le même bar avec Inès, près de la Croix-Rousse.",
-       "On Fridays it is the same bar with Inès near the Croix-Rousse.",
-       "Freitags ist es dieselbe Bar mit Inès nahe der Croix-Rousse.",
-       "周五，我和伊内丝去十字绣坡附近同一家酒吧。"
+       "Je t’imagine bien, ce jour-là, avec le sourire.",
+       "I can picture you on that day, smiling.",
+       "Ich kann mir dich an dem Tag gut vorstellen, mit einem Lächeln.",
+       "我能想象你那天笑着的样子。"
       ],
       [
-       "Moi, je mets un petit point jaune sur mon calendrier.",
-       "I put a little yellow dot on my calendar.",
-       "Ich mache einen kleinen gelben Punkt in meinen Kalender.",
-       "我在日历上画个小黄点。"
+       "Et si quelqu’un l’annule, ce jour-là, gare à lui !",
+       "And woe to anybody who cancels it!",
+       "Und wehe, jemand sagt an dem Tag ab!",
+       "那天谁敢取消，可要小心！"
       ],
       [
-       "On construit sa semaine avec ces petits repères.",
-       "One builds one’s week with these little landmarks.",
-       "Man baut seine Woche mit diesen kleinen Orientierungspunkten.",
-       "人用这些小小的标记来搭建一周。"
+       "Tu devrais le noter en rouge sur ton calendrier.",
+       "You should mark it in red on your calendar.",
+       "Den solltest du rot im Kalender anstreichen.",
+       "你该在日历上用红笔圈出来。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et le jour que tu aimes le moins, c’est lequel ?",
+       "And which day do you like least?",
+       "Und welchen Tag magst du am wenigsten?",
+       "那你最不喜欢哪一天？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a un jour que tu supprimerais de la semaine ?",
+       "Is there a day you would remove from the week?",
+       "Gibt es einen Tag, den du aus der Woche streichen würdest?",
+       "有没有哪天你想从一周里删掉？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "monday",
+       "examples": [
+        "le lundi",
+        "lundi",
+        "le lundi, bien sûr",
+        "le lundi matin",
+        "je déteste le lundi",
+        "lundi, évidemment",
+        "le dimanche soir"
+       ],
+       "react": [
+        [
+         "Pauvre lundi, personne ne le défend jamais !",
+         "Poor Monday, nobody ever defends it!",
+         "Der arme Montag, keiner verteidigt ihn je!",
+         "可怜的周一，从来没人替它说话！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "le mardi",
+        "mardi",
+        "le mercredi",
+        "le jeudi",
+        "le dimanche",
+        "mercredi",
+        "jeudi",
+        "le samedi",
+        "le vendredi"
+       ],
+       "react": [
+        [
+         "Tiens, c’est original ! D’habitude, on me dit lundi.",
+         "Well, that is unusual! People usually tell me Monday.",
+         "Na, das ist mal was anderes! Sonst sagen alle Montag.",
+         "咦，挺特别！一般人都说周一。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "aucun",
+        "je les aime tous",
+        "tous les jours sont bons",
+        "je ne sais pas",
+        "pas de jour",
+        "ils sont tous pareils",
+        "aucun en particulier",
+        "non",
+        "ils sont tous bien"
+       ],
+       "react": [
+        [
+         "Tu dois être facile à vivre, toi !",
+         "You must be easy to live with!",
+         "Mit dir lebt es sich sicher leicht!",
+         "跟你相处一定很轻松！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time",
+      "reason"
+     ],
+     "back": [
+      [
+       "Le mardi ! On est fatigué comme un lundi, et le week-end est encore loin.",
+       "Tuesday! You are as tired as on a Monday, and the weekend is still far off.",
+       "Der Dienstag! Man ist müde wie am Montag, und das Wochenende ist noch weit weg.",
+       "周二！跟周一一样累，周末却还远着呢。"
+      ]
+     ],
+     "taken": [
+      [
+       "On devrait l’échanger contre un deuxième samedi !",
+       "We should swap it for a second Saturday!",
+       "Den sollte man gegen einen zweiten Samstag tauschen!",
+       "应该拿它换第二个周六！"
+      ],
+      [
+       "C’est vrai, il y a des jours qui traînent.",
+       "True, some days drag on.",
+       "Stimmt, manche Tage ziehen sich.",
+       "确实，有些日子特别漫长。"
+      ],
+      [
+       "Un bon café, et ça passe quand même !",
+       "A good coffee, and it passes anyway!",
+       "Ein guter Kaffee, und er geht auch vorbei!",
+       "来杯好咖啡，也就过去了！"
       ]
      ]
     }
