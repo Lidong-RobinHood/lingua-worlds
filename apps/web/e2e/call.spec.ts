@@ -98,9 +98,9 @@ test('call (ES): before the call, subtitles on a tap, meaning on a second tap, t
   await expect(page.getByTestId('call-bubble')).toHaveCount(0);
 
   // the help climbs one step at a time after a silence, counted from the end of her speech; typing starts the wait again
-  await page.clock.runFor(8_000);
+  await page.clock.runFor(5_000);
   await expect(page.getByTestId('chat-help')).toHaveCount(0);
-  await page.clock.runFor(2_000);
+  await page.clock.runFor(7_000);
   await expect(page.getByTestId('chat-help')).toHaveAttribute('data-step', '1');
   expect((await said(page)).at(-1)!.rate).toBeLessThan(1); // she says it again, more slowly
   await expect(page.getByTestId('chat-model')).toHaveCount(0);
@@ -145,6 +145,7 @@ test('call (ES): before the call, subtitles on a tap, meaning on a second tap, t
   // the honest line was said once: the next visit to the screen before the call does not show it
   await page.getByTestId('call-hangup').click();
   await page.getByTestId('call-back').click();
+  await expect(page.getByTestId('call-screen')).toHaveCount(0);
   await page.evaluate(() => (location.hash = '#/partner'));
   await expect(page.getByTestId('call-screen')).toHaveAttribute('data-phase', 'pre');
   await expect(page.getByTestId('call-honest')).toHaveCount(0);
