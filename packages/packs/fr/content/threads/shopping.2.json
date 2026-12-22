@@ -1,0 +1,946 @@
+{
+ "version": 1,
+ "topic": "shopping",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "des-chaussures",
+   "level": "A2",
+   "title": [
+    "Des chaussures",
+    "Shoes",
+    "Schuhe",
+    "鞋子"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai besoin de nouvelles chaussures",
+     "j'aime les chaussures confortables",
+     "je cherche des chaussures pour marcher",
+     "j'ai acheté des chaussures",
+     "mes chaussures sont trop petites",
+     "je porte toujours les mêmes chaussures",
+     "j'ai trop de chaussures",
+     "j'aime les belles chaussures"
+    ],
+    "react": [
+     [
+      "Ah, ma faiblesse ! Et à Lyon, avec les pentes, on en use beaucoup.",
+      "Ah, my weakness! And in Lyon, with the hills, you wear out a lot of them.",
+      "Ah, meine Schwäche! Und in Lyon mit den Hügeln verschleißt man viele.",
+      "啊，我的软肋！里昂坡多，鞋子磨得特别快。"
+     ]
+    ],
+    "keys": [
+     [
+      "chaussures",
+      "baskets",
+      "bottes",
+      "sandales",
+      "souliers",
+      "pieds",
+      "pointure"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu portes quoi, le plus souvent ?",
+       "And what do you wear most often?",
+       "Und was trägst du meistens?",
+       "你平时最常穿什么鞋？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as une paire préférée, celle de tous les jours ?",
+       "Do you have a favourite pair, the everyday one?",
+       "Hast du ein Lieblingspaar für jeden Tag?",
+       "你有一双最喜欢、天天穿的鞋吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sport",
+       "examples": [
+        "des baskets",
+        "mes baskets",
+        "des chaussures de sport",
+        "des chaussures de marche",
+        "des sneakers",
+        "des tennis",
+        "des chaussures de course",
+        "des chaussures confortables"
+       ],
+       "react": [
+        [
+         "Tu as raison, on peut courir après le tram, avec ça.",
+         "You are right, you can run after the tram in those.",
+         "Recht hast du, damit kann man der Straßenbahn hinterherrennen.",
+         "说得对，穿着能追电车。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "boots",
+       "examples": [
+        "des bottes",
+        "des bottines",
+        "des chaussures en cuir",
+        "des chaussures brunes",
+        "des chaussures noires",
+        "mes bottes",
+        "des chaussures solides",
+        "des chaussures d'hiver"
+       ],
+       "react": [
+        [
+         "Solide et chic, on est tranquille pour des années.",
+         "Sturdy and chic, you are fine for years.",
+         "Robust und schick, damit hat man jahrelang Ruhe.",
+         "又结实又好看，能穿好多年。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "summer",
+       "examples": [
+        "des sandales",
+        "des tongs",
+        "des chaussures d'été",
+        "des chaussons",
+        "des chaussures légères",
+        "des espadrilles",
+        "des chaussures ouvertes",
+        "des ballerines"
+       ],
+       "react": [
+        [
+         "Les pieds à l’air, le bonheur !",
+         "Feet in the open air, bliss!",
+         "Luft an den Füßen, herrlich!",
+         "脚透着气，真舒服！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, des bottines brunes de sept ans, je ne veux pas les jeter !",
+       "Seven-year-old brown ankle boots, I refuse to throw them away!",
+       "Sieben Jahre alte braune Stiefeletten, ich will sie nicht wegwerfen!",
+       "我穿一双七年的棕色短靴，舍不得扔！"
+      ]
+     ],
+     "taken": [
+      [
+       "Je garde aussi une belle paire qui fait mal, pour les photos !",
+       "I also keep a beautiful pair that hurts, for the photos!",
+       "Ich habe auch ein schönes Paar, das drückt, für die Fotos!",
+       "我还留着一双好看却磨脚的，拍照用！"
+      ],
+      [
+       "À la boutique, on est debout toute la journée, alors je choisis bien.",
+       "At the shop we stand all day, so I choose carefully.",
+       "Im Laden stehen wir den ganzen Tag, da wähle ich gut aus.",
+       "在店里要站一整天，所以我挑得很仔细。"
+      ],
+      [
+       "Hugo met toujours les siennes à l’envers, et il court plus vite, paraît-il !",
+       "Hugo always puts his on the wrong feet, and runs faster, he says!",
+       "Hugo zieht seine immer verkehrt herum an und rennt angeblich schneller!",
+       "雨果总把鞋穿反，还说这样跑得更快！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu les essaies avant d’acheter ?",
+       "Do you try them before buying?",
+       "Probierst du sie an, bevor du kaufst?",
+       "买之前你会试穿吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu les testes dans le magasin ?",
+       "Do you test them in the shop?",
+       "Testest du sie im Laden?",
+       "你会在店里试一试吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, toujours",
+        "oui, bien sûr",
+        "oui, je les essaie",
+        "oui, c'est important",
+        "oui, je marche un peu",
+        "oui, plusieurs fois",
+        "oui, je les teste"
+       ],
+       "react": [
+        [
+         "C’est plus sûr, les pieds ne pardonnent pas !",
+         "Safer that way, feet do not forgive!",
+         "Ist auch sicherer, Füße verzeihen nichts!",
+         "这样保险，脚可不讲情面！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, jamais",
+        "non, je les achète en ligne",
+        "non, je connais ma pointure",
+        "non, pas toujours",
+        "non, je n'ai pas le temps",
+        "non, je choisis vite",
+        "non, je les prends comme ça"
+       ],
+       "react": [
+        [
+         "Tu aimes le risque, toi !",
+         "You like taking risks!",
+         "Du liebst das Risiko!",
+         "你真敢冒险！"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "ça dépend",
+        "un peu",
+        "si j'ai le temps",
+        "si ce sont des chaussures chères",
+        "pour les bottes",
+        "seulement les chaussures de marche",
+        "quand je doute"
+       ],
+       "react": [
+        [
+         "Quand on hésite, deux pas dans le magasin, et on sait.",
+         "When in doubt, two steps in the shop and you know.",
+         "Wenn man zweifelt: zwei Schritte im Laden, und man weiß es.",
+         "拿不准时，在店里走两步就知道了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, je fais trois fois le tour du magasin, et j’hésite encore !",
+       "I walk round the shop three times and still hesitate!",
+       "Ich laufe dreimal durch den Laden und zögere immer noch!",
+       "我在店里走三圈，还是拿不定主意！"
+      ]
+     ],
+     "taken": [
+      [
+       "Le pire, c’est la chaussette trouée au moment d’essayer !",
+       "The worst is the holey sock when you try them on!",
+       "Am schlimmsten ist das Loch in der Socke beim Anprobieren!",
+       "最尴尬的是试鞋时袜子破了个洞！"
+      ],
+      [
+       "J’ai déjà rendu une paire le lendemain, j’avais mal partout !",
+       "I once returned a pair the next day, I ached all over!",
+       "Ich habe mal ein Paar am nächsten Tag zurückgebracht, alles tat weh!",
+       "有一次我第二天就退了一双，浑身都疼！"
+      ],
+      [
+       "Un vrai test, c’est cinq cents marches à la Croix-Rousse !",
+       "A real test is five hundred steps at the Croix-Rousse!",
+       "Der echte Test sind fünfhundert Stufen auf der Croix-Rousse!",
+       "真正的考验，是十字红山坡的五百级台阶！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-fauteuil-vert",
+   "level": "A2",
+   "title": [
+    "Un objet pour la maison",
+    "An object for the home",
+    "Ein Gegenstand fürs Zuhause",
+    "一件家里的东西"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai acheté une lampe pour mon salon",
+     "j'ai acheté un tapis pour ma chambre",
+     "j'ai trouvé une vieille table",
+     "j'ai acheté un nouveau fauteuil",
+     "hier, j'ai acheté une plante",
+     "j'ai acheté des rideaux",
+     "samedi dernier, j'ai acheté un meuble",
+     "hier, j'ai trouvé une belle lampe"
+    ],
+    "react": [
+     [
+      "Oh, j’adore quand quelque chose de nouveau arrive à la maison !",
+      "Oh, I love it when something new arrives in the home!",
+      "Oh, ich liebe es, wenn etwas Neues ins Haus kommt!",
+      "哦，家里添了新东西，我最喜欢了！"
+     ]
+    ],
+    "keys": [
+     [
+      "lampe",
+      "tapis",
+      "table",
+      "fauteuil",
+      "brocante",
+      "rideaux",
+      "plante",
+      "objet",
+      "meuble"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu as trouvé ça où ?",
+       "And where did you find it?",
+       "Und wo hast du das gefunden?",
+       "你在哪儿找到的？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça vient d’un magasin, ou d’ailleurs ?",
+       "Is it from a shop, or from somewhere else?",
+       "Ist das aus einem Laden oder von woanders?",
+       "是商店买的，还是别处来的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "second",
+       "examples": [
+        "dans une brocante",
+        "sur un marché",
+        "chez un antiquaire",
+        "dans une boutique d'occasion",
+        "d'occasion",
+        "dans un vide-grenier",
+        "au marché aux puces"
+       ],
+       "react": [
+        [
+         "Mon endroit préféré !",
+         "My favourite kind of place!",
+         "Mein Lieblingsort!",
+         "我最爱的地方！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shop",
+       "examples": [
+        "dans un magasin",
+        "dans une boutique",
+        "dans un grand magasin",
+        "chez un artisan",
+        "dans une boutique de meubles",
+        "dans un magasin de décoration",
+        "en ville",
+        "au centre commercial"
+       ],
+       "react": [
+        [
+         "Moi, là-dedans, il ne faut pas me laisser seule plus de dix minutes !",
+         "You must not leave me alone in there for more than ten minutes!",
+         "Da darf man mich nicht länger als zehn Minuten allein lassen!",
+         "在那种店里，可不能让我一个人待超过十分钟！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "online",
+       "examples": [
+        "en ligne",
+        "sur internet",
+        "sur un site",
+        "sur mon téléphone",
+        "je l'ai commandé",
+        "je l'ai commandé en ligne",
+        "sur un site de vente",
+        "sur internet, bien sûr"
+       ],
+       "react": [
+        [
+         "Et le plus drôle, c’est d’ouvrir le carton !",
+         "And the most fun part is opening the box!",
+         "Und am schönsten ist es, den Karton aufzumachen!",
+         "最好玩的是拆箱子！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, mon fauteuil vert, dans une brocante, et je l’ai porté à pied avec Léa !",
+       "My green armchair came from a flea market, and Léa and I carried it home on foot!",
+       "Mein grüner Sessel ist vom Trödel, und Léa und ich haben ihn zu Fuß heimgetragen!",
+       "我的绿扶手椅是旧货摊买的，我和蕾雅一路抬回家！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je tourne trois fois autour avant de décider !",
+       "I walk round it three times before deciding!",
+       "Ich gehe dreimal drum herum, bevor ich mich entscheide!",
+       "我得绕着看三圈才决定！"
+      ],
+      [
+       "Tu m’enverras une photo, j’espère !",
+       "You will send me a photo, I hope!",
+       "Du schickst mir hoffentlich ein Foto!",
+       "希望你给我发张照片！"
+      ],
+      [
+       "Chez moi, il n’y a plus de place, et je continue à chercher.",
+       "I have no room left, and I keep on looking.",
+       "Bei mir ist kein Platz mehr, und ich suche trotzdem weiter.",
+       "我家早没地方了，可我还在到处找。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ça va où, chez toi ?",
+       "And where does it go in your home?",
+       "Und wo kommt es bei dir hin?",
+       "在你家放哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu l’as mis dans quelle pièce, finalement ?",
+       "Which room did you put it in in the end?",
+       "In welches Zimmer hast du es am Ende gestellt?",
+       "最后你放在哪个房间了？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "living",
+       "examples": [
+        "dans le salon",
+        "au salon",
+        "dans la salle à manger",
+        "près du canapé",
+        "dans le séjour",
+        "près de la fenêtre",
+        "dans le coin salon",
+        "dans mon salon",
+        "sur la table",
+        "sur la table du salon"
+       ],
+       "react": [
+        [
+         "Bon choix, tes invités vont te demander où tu l’as eu !",
+         "Good choice, your guests will ask where you got it!",
+         "Gute Wahl, deine Gäste werden fragen, woher du es hast!",
+         "选得好，客人们会问你哪儿买的！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bedroom",
+       "examples": [
+        "dans la chambre",
+        "dans ma chambre",
+        "près du lit",
+        "sur la table de nuit",
+        "dans le bureau",
+        "dans ma chambre, près de la fenêtre",
+        "dans la chambre des enfants"
+       ],
+       "react": [
+        [
+         "Comme ça, tu le vois en te réveillant.",
+         "That way you see it when you wake up.",
+         "So siehst du es gleich beim Aufwachen.",
+         "这样一醒来就能看见。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "sur le balcon",
+        "dans le jardin",
+        "sur la terrasse",
+        "à l'extérieur",
+        "dans un coin",
+        "sur le mur",
+        "dans la salle de bain",
+        "dans la cuisine",
+        "dans l'entrée",
+        "dans le couloir"
+       ],
+       "react": [
+        [
+         "Bien vu ! Ces coins-là, on les oublie toujours.",
+         "Well spotted! We always forget those corners.",
+         "Gute Idee! Diese Ecken vergisst man immer.",
+         "有眼光！那些角落总被人忘掉。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "unsure",
+       "examples": [
+        "je ne sais pas encore",
+        "je ne sais pas",
+        "pas encore décidé",
+        "j'hésite",
+        "ça dépend",
+        "il est encore dans le carton",
+        "je cherche la bonne place",
+        "on verra"
+       ],
+       "react": [
+        [
+         "Rien ne presse !",
+         "There is no rush!",
+         "Das eilt ja nicht!",
+         "不着急！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, le fauteuil est près de la fenêtre, et Moustache croit qu’il est à lui !",
+       "The armchair is by the window, and Moustache thinks it is his!",
+       "Der Sessel steht am Fenster, und Moustache denkt, er gehört ihm!",
+       "扶手椅在窗边，小胡子以为那是它的！"
+      ]
+     ],
+     "taken": [
+      [
+       "Je déplace les meubles le dimanche, les voisins adorent.",
+       "I move furniture on Sundays, the neighbours love it.",
+       "Ich verrücke sonntags Möbel, die Nachbarn sind begeistert.",
+       "我星期天挪家具，邻居们可“高兴”了。"
+      ],
+      [
+       "Et tout à coup, le reste de la pièce a l’air vieux !",
+       "And suddenly the rest of the room looks old!",
+       "Und plötzlich sieht der Rest vom Zimmer alt aus!",
+       "突然间，屋里其他东西都显旧了！"
+      ],
+      [
+       "Le soir, avec une petite lumière, ça va être parfait !",
+       "In the evening, with a small light, it will be perfect!",
+       "Abends mit einem kleinen Licht wird das perfekt!",
+       "晚上开盏小灯，一定很完美！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-pull-rendu",
+   "level": "A2",
+   "title": [
+    "Un pull que j’ai rendu",
+    "A jumper I returned",
+    "Ein Pullover, den ich zurückgebracht habe",
+    "我退掉的一件毛衣"
+   ],
+   "opener": {
+    "examples": [
+     "hier, j'ai rapporté un pull",
+     "samedi dernier, j'ai échangé un manteau",
+     "samedi dernier, j'ai rendu un vêtement au magasin",
+     "j'ai rapporté des chaussures hier",
+     "hier, j'ai échangé une chemise",
+     "j'ai fait un échange au magasin",
+     "hier, j'ai rapporté un cadeau",
+     "hier, j'ai rendu une robe au magasin"
+    ],
+    "react": [
+     [
+      "Bravo ! Moi, je n’ose pas, et ça reste au fond de l’armoire.",
+      "Well done! I do not dare, and it stays at the back of the wardrobe.",
+      "Bravo! Ich traue mich nicht, und dann liegt es hinten im Schrank.",
+      "真棒！我不好意思退，就一直压在衣柜底。"
+     ]
+    ],
+    "keys": [
+     [
+      "rapporté",
+      "rendu",
+      "échangé",
+      "échange",
+      "pull",
+      "manteau",
+      "vêtement",
+      "magasin"
+     ]
+    ],
+    "next": "s1"
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et il y avait un problème ?",
+       "And was there a problem?",
+       "Und was hat nicht gestimmt?",
+       "是有什么问题吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui n’allait pas, avec ça ?",
+       "What was wrong with it?",
+       "Was war denn daran nicht in Ordnung?",
+       "哪里不合适？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "size",
+       "examples": [
+        "la taille",
+        "il était trop petit",
+        "il était trop grand",
+        "trop serré",
+        "trop large",
+        "pas à ma taille",
+        "les manches étaient courtes",
+        "il ne m'allait pas"
+       ],
+       "react": [
+        [
+         "Ça, c’est la faute des miroirs du magasin.",
+         "That is the fault of the shop mirrors.",
+         "Daran sind die Spiegel im Laden schuld.",
+         "这都怪店里的镜子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "colour",
+       "examples": [
+        "la couleur",
+        "il n'était pas joli",
+        "le style",
+        "il ne me plaisait pas",
+        "je n'aimais pas la couleur",
+        "il était trop vif",
+        "il était trop foncé",
+        "il était trop clair"
+       ],
+       "react": [
+        [
+         "Je connais bien, ça !",
+         "I know that well!",
+         "Das kenne ich gut!",
+         "这我太懂了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "quality",
+       "examples": [
+        "la qualité",
+        "le tissu",
+        "il grattait",
+        "il était abîmé",
+        "il était mal fait",
+        "il y avait un trou",
+        "il était fragile",
+        "le tissu était mauvais"
+       ],
+       "react": [
+        [
+         "Ah non, ça, on ne garde pas !",
+         "Oh no, you do not keep that!",
+         "Ah nein, so was behält man nicht!",
+         "啊不，这可不能留！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, la dernière fois, un pull qui grattait, je ressemblais à un mouton fâché !",
+       "Last time, a scratchy jumper, I looked like an angry sheep!",
+       "Bei mir war es ein kratziger Pulli, ich sah aus wie ein wütendes Schaf!",
+       "我上次退的是件扎人的毛衣，穿着像只生气的绵羊！"
+      ]
+     ],
+     "taken": [
+      [
+       "À la boutique, on préfère un échange à un client triste.",
+       "At the shop we prefer an exchange to a sad customer.",
+       "Im Laden ist uns ein Umtausch lieber als ein trauriger Kunde.",
+       "我们店宁可换货，也不要顾客不开心。"
+      ],
+      [
+       "Mieux vaut le rendre que le regarder dans l’armoire !",
+       "Better to return it than to look at it in the wardrobe!",
+       "Besser zurückgeben, als es im Schrank anzuschauen!",
+       "与其挂在衣柜里看着，不如退掉！"
+      ],
+      [
+       "Moi, je garde toujours le ticket, et je le perds toujours !",
+       "I always keep the receipt, and I always lose it!",
+       "Ich hebe den Kassenzettel immer auf und verliere ihn immer!",
+       "我总会留着小票，也总会弄丢！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ça s’est bien passé, au magasin ?",
+       "And did it go well at the shop?",
+       "Und ist es im Laden gut gelaufen?",
+       "在店里还顺利吗？"
+      ]
+     ],
+     "again": [
+      [
+       "La personne au magasin était gentille ?",
+       "Was the person at the shop nice?",
+       "War die Person im Laden nett?",
+       "店里的人态度好吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, très bien",
+        "oui, la vendeuse était gentille",
+        "oui, sans problème",
+        "oui, c'était rapide",
+        "très bien",
+        "oui, facile",
+        "oui, j'ai pris autre chose"
+       ],
+       "react": [
+        [
+         "Ouf, affaire réglée !",
+         "Phew, all sorted!",
+         "Uff, erledigt!",
+         "呼，搞定了！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, pas vraiment",
+        "non, j'ai attendu longtemps",
+        "la vendeuse n'était pas gentille",
+        "non, je n'avais plus le ticket",
+        "non, ils ont dit non",
+        "non, c'était compliqué",
+        "pas du tout",
+        "non, ils ont refusé",
+        "ils ont refusé"
+       ],
+       "react": [
+        [
+         "Oh, quel dommage !",
+         "Oh, what a pity!",
+         "Oh, wie schade!",
+         "哦，真可惜！"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça va",
+        "plus ou moins",
+        "un peu long",
+        "c'était long",
+        "j'ai dû attendre",
+        "ça allait",
+        "comme ci comme ça",
+        "il y avait du monde"
+       ],
+       "react": [
+        [
+         "Bon, au moins, c’est fait, tu peux passer à autre chose !",
+         "Well, at least it is done, you can move on!",
+         "Na, wenigstens ist es erledigt, und du hast deine Ruhe!",
+         "好吧，至少办完了，可以想别的事了！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, oui, et je suis repartie avec deux pulls au lieu d’un !",
+       "It did, and I left with two jumpers instead of one!",
+       "Ja, und ich bin mit zwei Pullis statt einem gegangen!",
+       "很顺利，结果我带了两件毛衣回来！"
+      ]
+     ],
+     "taken": [
+      [
+       "Je suis de l’autre côté du comptoir, et je dis toujours oui.",
+       "I am on the other side of the counter, and I always say yes.",
+       "Ich stehe auf der anderen Seite der Theke und sage immer Ja.",
+       "我站在柜台另一边，总是说可以。"
+      ],
+      [
+       "Et la prochaine fois, emmène quelqu’un qui dit la vérité !",
+       "And next time take somebody who tells the truth!",
+       "Und nimm nächstes Mal jemanden mit, der die Wahrheit sagt!",
+       "下次带个肯说真话的人去！"
+      ],
+      [
+       "Hugo choisit ses pulls les yeux fermés, et ça marche mieux.",
+       "Hugo chooses his jumpers with his eyes closed, and it works better.",
+       "Hugo sucht seine Pullis mit geschlossenen Augen aus, und das klappt besser.",
+       "雨果闭着眼睛挑毛衣，反而更准。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

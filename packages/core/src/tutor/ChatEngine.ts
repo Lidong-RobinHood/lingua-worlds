@@ -946,7 +946,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const cands = lib.shortlist(line, (t) => this.prep(this.rewrite(t))).filter((c) => (opts.all || !this.threadsDone.has(c.id)) && c.id !== opts.except && tenseOk(c.when));
     if (!cands.length) return undefined;
     const m = this.matcher.match(raw, cands.map((c) => ({ id: c.id, accepts: c.examples.map((e) => this.rewrite(e)), required: c.keys })));
-    return m.best ? { id: m.best.id, confidence: m.best.confidence, verdict: m.verdict } : undefined;
+    // two threads fit equally well: either one is a good answer (the validator still sees the tie)
+    return m.best ? { id: m.best.id, confidence: m.best.confidence, verdict: m.tie && !opts.all ? 'match' : m.verdict } : undefined;
   }
   private readonly dunnoGroups = new WeakMap<Expect, boolean>();
   /** An expected meaning whose examples are ways to say "I don't know". */

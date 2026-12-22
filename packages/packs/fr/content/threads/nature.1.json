@@ -1,0 +1,948 @@
+{
+ "version": 1,
+ "topic": "nature",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "le-parc",
+   "level": "A1",
+   "title": [
+    "Le parc",
+    "The park",
+    "Der Park",
+    "公园"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime aller au parc",
+     "il y a un grand parc près de chez moi",
+     "j'adore les parcs",
+     "il y a de grands arbres dans le parc",
+     "mon parc a un petit lac",
+     "je vais souvent au parc",
+     "mon parc est très grand",
+     "le parc est beau"
+    ],
+    "react": [
+     [
+      "Ah, un peu de vert, ça fait du bien !",
+      "Ah, a bit of green does you good!",
+      "Ah, ein bisschen Grün tut gut!",
+      "啊，看看绿色真舒服！"
+     ]
+    ],
+    "keys": [
+     [
+      "parc",
+      "jardin public",
+      "lac",
+      "pelouse",
+      "promenade",
+      "bancs"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu y vas avec qui, en général ?",
+       "Who do you usually go with?",
+       "Mit wem gehst du meistens hin?",
+       "你一般跟谁去？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un vient au parc avec toi ?",
+       "Does somebody come to the park with you?",
+       "Kommt jemand mit dir in den Park?",
+       "有人陪你去公园吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "avec ma famille",
+        "avec mes enfants",
+        "avec mes parents",
+        "avec ma femme",
+        "avec mon mari",
+        "avec mon frère",
+        "avec ma sœur",
+        "en famille"
+       ],
+       "react": [
+        [
+         "Et tout le monde rentre fatigué !",
+         "And everybody comes home tired!",
+         "Und alle kommen müde nach Hause!",
+         "回家时大家都累了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "friends",
+       "examples": [
+        "avec des amis",
+        "avec mon ami",
+        "avec mon amie",
+        "avec mes amis",
+        "avec des collègues",
+        "avec un ami",
+        "avec des copains"
+       ],
+       "react": [
+        [
+         "Avec des chips et des histoires, le rêve !",
+         "With crisps and stories, a dream!",
+         "Mit Chips und Geschichten, ein Traum!",
+         "有薯片，有故事，太美了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "alone",
+       "examples": [
+        "seul",
+        "tout seul",
+        "toute seule",
+        "je vais seul",
+        "je vais seule",
+        "seul, avec un livre",
+        "toujours seul",
+        "seul avec ma musique"
+       ],
+       "react": [
+        [
+         "Ah, la paix !",
+         "Ah, peace!",
+         "Ah, die Ruhe!",
+         "啊，真清静！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dog",
+       "examples": [
+        "avec mon chien",
+        "mon chien",
+        "avec mes deux chiens",
+        "je promène mon chien",
+        "avec le chien",
+        "juste mon chien"
+       ],
+       "react": [
+        [
+         "Lui, il doit courir partout !",
+         "He must run everywhere!",
+         "Der rennt bestimmt überall herum!",
+         "它肯定到处跑！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, avec Léa et Hugo, ou avec un livre.",
+       "With Léa and Hugo, or with a book.",
+       "Ich mit Léa und Hugo oder mit einem Buch.",
+       "我跟蕾雅和雨果去，或者带本书。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, j’ai mon banc, sous un grand arbre !",
+       "I have my bench, under a big tree!",
+       "Ich habe meine Bank unter einem großen Baum!",
+       "我有张专属长椅，在一棵大树下！"
+      ],
+      [
+       "Au printemps, tout le monde y prend des photos !",
+       "In spring everybody takes photos there!",
+       "Im Frühling machen dort alle Fotos!",
+       "春天大家都在那儿拍照！"
+      ],
+      [
+       "À Lyon, dans le grand parc, il y a des girafes.",
+       "In Lyon, in the big park, there are giraffes.",
+       "In Lyon gibt es im großen Park Giraffen.",
+       "里昂的大公园里有长颈鹿。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu y fais quoi ?",
+       "And what do you do there?",
+       "Und was machst du dort?",
+       "你在那儿做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu marches, ou tu t’assois un peu ?",
+       "Do you walk, or do you sit down for a bit?",
+       "Gehst du spazieren, oder setzt du dich ein bisschen hin?",
+       "你走走，还是坐一会儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "walk",
+       "examples": [
+        "je marche",
+        "je me promène",
+        "je fais une promenade",
+        "je fais un tour",
+        "je fais le tour du lac",
+        "je marche vite",
+        "je fais de la marche",
+        "je cours un peu"
+       ],
+       "react": [
+        [
+         "Et les joues toutes rouges après !",
+         "And red cheeks afterwards!",
+         "Und danach ganz rote Wangen!",
+         "走完脸蛋红扑扑的！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "je lis",
+        "je m'assois",
+        "je me repose",
+        "je regarde les gens",
+        "je prends le soleil",
+        "je mange un sandwich",
+        "je fais la sieste",
+        "je bois un café",
+        "manger une glace",
+        "je mange une glace"
+       ],
+       "react": [
+        [
+         "Le bonheur !",
+         "Bliss!",
+         "Herrlich!",
+         "真幸福！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "play",
+       "examples": [
+        "je joue",
+        "je joue avec mes enfants",
+        "je joue au ballon",
+        "je fais du vélo",
+        "je joue avec mon chien",
+        "on fait un pique-nique",
+        "on joue aux cartes",
+        "je fais du sport"
+       ],
+       "react": [
+        [
+         "Oh, j’arrive, je veux jouer aussi !",
+         "Oh, I am coming, I want to play too!",
+         "Oh, ich komme, ich will mitspielen!",
+         "哦，我来啦，我也想玩！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, un tour du lac, et après, une glace.",
+       "Once around the lake, and then an ice cream.",
+       "Ich gehe einmal um den See, und dann gibt es ein Eis.",
+       "我绕湖走一圈，然后吃个冰淇淋。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le dimanche, il y a du monde partout, c’est joyeux.",
+       "On Sundays there are people everywhere, it is cheerful.",
+       "Sonntags sind überall Leute, das ist fröhlich.",
+       "星期天到处是人，很热闹。"
+      ],
+      [
+       "Moi, je laisse le téléphone dans mon sac !",
+       "I leave my phone in my bag!",
+       "Ich lasse das Handy in der Tasche!",
+       "我会把手机留在包里！"
+      ],
+      [
+       "Hugo donne des noms à tous les canards.",
+       "Hugo gives names to all the ducks.",
+       "Hugo gibt allen Enten Namen.",
+       "雨果给每只鸭子都取了名字。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-riviere",
+   "level": "A1",
+   "title": [
+    "Le fleuve",
+    "The river",
+    "Der Fluss",
+    "河"
+   ],
+   "opener": {
+    "examples": [
+     "j'habite près d'une rivière",
+     "il y a un fleuve dans ma ville",
+     "j'adore la rivière",
+     "le fleuve est près de chez moi",
+     "je regarde la rivière",
+     "il y a un pont sur la rivière",
+     "j'aime regarder l'eau couler",
+     "j'aime les rivières",
+     "ma ville est au bord d'un fleuve"
+    ],
+    "react": [
+     [
+      "Ah, comme à Lyon ! Ici, il y en a deux !",
+      "Ah, like in Lyon! Here there are two!",
+      "Ah, wie in Lyon! Hier gibt es zwei!",
+      "啊，跟里昂一样！我们这儿有两条！"
+     ]
+    ],
+    "keys": [
+     [
+      "rivière",
+      "fleuve",
+      "eau",
+      "pont",
+      "bord",
+      "quai",
+      "berges"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et c’est grand, chez toi ?",
+       "And is it big where you live?",
+       "Und ist der Fluss bei dir groß?",
+       "你那儿的河大吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est un grand fleuve, ou une petite rivière ?",
+       "Is it a big river or a small one?",
+       "Ist es ein großer Strom oder ein kleiner Fluss?",
+       "是大河还是小河？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "big",
+       "examples": [
+        "grande",
+        "très grande",
+        "assez grande",
+        "c'est un grand fleuve",
+        "large",
+        "longue",
+        "grande et large",
+        "très large",
+        "oui",
+        "oui, très grand"
+       ],
+       "react": [
+        [
+         "Waouh, ça doit être beau !",
+         "Wow, it must be beautiful!",
+         "Wow, das ist bestimmt schön!",
+         "哇，一定很美！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "petite",
+        "pas très grande",
+        "petite et calme",
+        "un petit ruisseau",
+        "étroite",
+        "un ruisseau",
+        "assez petite",
+        "pas grande",
+        "non",
+        "non, c'est petit"
+       ],
+       "react": [
+        [
+         "Petite, mais jolie, j’en suis sûre !",
+         "Small but pretty, I am sure!",
+         "Klein, aber hübsch, da bin ich sicher!",
+         "虽然小，一定很美！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "calme",
+        "tranquille",
+        "lente",
+        "elle est calme",
+        "elle coule doucement",
+        "paisible",
+        "elle est tranquille",
+        "elle est lente"
+       ],
+       "react": [
+        [
+         "Oh, on doit bien dormir, à côté !",
+         "Oh, you must sleep well next to it!",
+         "Oh, daneben schläft man bestimmt gut!",
+         "哦，住在旁边一定睡得很香！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "any"
+     ],
+     "back": [
+      [
+       "La Saône est calme, le Rhône, lui, est pressé.",
+       "The Saône is calm, the Rhône is in a hurry.",
+       "Die Saône ist ruhig, die Rhône hat es eilig.",
+       "索恩河很安静，罗讷河却急匆匆的。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, le soir, je m’arrête toujours sur le pont.",
+       "In the evening I always stop on the bridge.",
+       "Ich bleibe abends immer auf der Brücke stehen.",
+       "晚上我总会在桥上停一停。"
+      ],
+      [
+       "L’été, à Lyon, tout le monde mange au bord de l’eau.",
+       "In summer in Lyon everybody eats by the water.",
+       "Im Sommer essen in Lyon alle am Wasser.",
+       "夏天在里昂，大家都在河边吃饭。"
+      ],
+      [
+       "Hugo jette des cailloux dedans pendant des heures.",
+       "Hugo throws pebbles into it for hours.",
+       "Hugo wirft stundenlang Steinchen hinein.",
+       "雨果能往水里扔好几个小时的石子。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu te promènes au bord ?",
+       "And do you go for walks along it?",
+       "Und gehst du am Ufer spazieren?",
+       "你会去河边散步吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu y vas parfois, juste pour marcher ?",
+       "Do you sometimes go there, just to walk?",
+       "Gehst du manchmal hin, nur zum Spazieren?",
+       "你有时会去那儿走走吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "oui, tous les jours",
+        "oui, le week-end",
+        "oui, j'aime ça",
+        "oui, le soir",
+        "oui, le matin",
+        "oui, avec mon chien"
+       ],
+       "react": [
+        [
+         "La chance ! On respire mieux, là-bas.",
+         "Lucky you! You breathe better there.",
+         "Du Glückspilz! Da atmet man gleich besser.",
+         "真好！在那儿呼吸都更顺畅。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "rarement",
+        "non, jamais",
+        "non, c'est loin",
+        "non, je n'ai pas le temps",
+        "non, je préfère le parc",
+        "non, pas vraiment",
+        "non, je ne marche pas"
+       ],
+       "react": [
+        [
+         "Essaie un dimanche, avec un bon croissant !",
+         "Try it one Sunday, with a good croissant!",
+         "Versuch es mal an einem Sonntag, mit einem guten Croissant!",
+         "找个星期天试试，带个好吃的可颂！"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "de temps en temps",
+        "quand il fait beau",
+        "le dimanche",
+        "un peu",
+        "selon le temps",
+        "quand j'ai le temps",
+        "une fois par mois"
+       ],
+       "react": [
+        [
+         "Oui, et avec du soleil, c’est parfait !",
+         "Yes, and with some sun it is perfect!",
+         "Ja, und mit Sonne ist es perfekt!",
+         "对，有太阳就更完美了！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Oui, souvent, le long de la Saône, avec un thé !",
+       "Yes, often, along the Saône, with a cup of tea!",
+       "Ja, oft, an der Saône entlang, mit einem Tee!",
+       "会，常沿着索恩河走，手里拿杯茶！"
+      ]
+     ],
+     "taken": [
+      [
+       "Quand j’ai trop de choses en tête, j’y vais.",
+       "When I have too much on my mind, I go there.",
+       "Wenn ich zu viel im Kopf habe, gehe ich dahin.",
+       "我心里事情太多时，就去那儿。"
+      ],
+      [
+       "Je regarde passer les bateaux, et j’oublie l’heure.",
+       "I watch the boats go by and forget the time.",
+       "Ich schaue den Schiffen zu und vergesse die Zeit.",
+       "我看着船来船往，就忘了时间。"
+      ],
+      [
+       "Un jour, j’ai fait tomber ma chaussure dans l’eau.",
+       "One day I dropped my shoe in the water.",
+       "Einmal ist mir ein Schuh ins Wasser gefallen.",
+       "有一次我把鞋掉进水里了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mes-plantes",
+   "level": "A1",
+   "title": [
+    "Mes plantes",
+    "My plants",
+    "Meine Pflanzen",
+    "我的植物"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai des plantes à la maison",
+     "j'ai un petit jardin",
+     "j'aime les plantes vertes",
+     "j'ai des herbes sur ma fenêtre",
+     "je m'occupe de mes plantes",
+     "je cultive un peu de menthe",
+     "j'ai beaucoup de plantes",
+     "j'adore mes plantes",
+     "j'ai une plante"
+    ],
+    "react": [
+     [
+      "Ah, moi aussi, et je leur parle, chut !",
+      "Ah, me too, and I talk to them, shh!",
+      "Ah, ich auch, und ich rede mit ihnen, psst!",
+      "啊，我也有，还跟它们说话，嘘！"
+     ]
+    ],
+    "keys": [
+     [
+      "plantes",
+      "fleurs",
+      "herbes",
+      "menthe",
+      "jardin",
+      "balcon",
+      "pot",
+      "cultive"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu penses à les arroser ?",
+       "And do you remember to water them?",
+       "Und denkst du ans Gießen?",
+       "你记得给它们浇水吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu leur donnes de l’eau souvent ?",
+       "Do you give them water often?",
+       "Gibst du ihnen oft Wasser?",
+       "你常给它们浇水吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "examples": [
+        "souvent",
+        "tous les jours",
+        "chaque matin",
+        "deux fois par semaine",
+        "le soir",
+        "trois fois par semaine",
+        "presque tous les jours",
+        "chaque semaine",
+        "oui",
+        "oui, toujours"
+       ],
+       "react": [
+        [
+         "Oh, elles sont gâtées, tes plantes !",
+         "Oh, your plants are spoilt!",
+         "Oh, deine Pflanzen werden verwöhnt!",
+         "哦，你的植物真有福气！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "rarement",
+        "de temps en temps",
+        "parfois",
+        "une fois par semaine",
+        "quand j'y pense",
+        "quand elles sont sèches",
+        "un peu",
+        "pas souvent"
+       ],
+       "react": [
+        [
+         "Juste assez, alors ! Beaucoup de plantes préfèrent ça.",
+         "Just enough, then! Many plants prefer it.",
+         "Gerade genug! Viele Pflanzen mögen das lieber.",
+         "刚刚好！很多植物就喜欢这样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "forget",
+       "examples": [
+        "j'oublie",
+        "j'oublie souvent",
+        "je les oublie",
+        "j'oublie toujours",
+        "jamais",
+        "je n'y pense pas",
+        "pas assez",
+        "mes plantes sont tristes",
+        "non",
+        "pas toujours"
+       ],
+       "react": [
+        [
+         "Oups, les pauvres !",
+         "Oops, poor things!",
+         "Ups, die Armen!",
+         "哎呀，真可怜！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, le dimanche, sauf quand j’oublie !",
+       "On Sundays, except when I forget!",
+       "Ich sonntags, außer wenn ich es vergesse!",
+       "我星期天浇，忘了的时候除外！"
+      ]
+     ],
+     "taken": [
+      [
+       "Ma menthe pousse partout, elle veut tout le balcon.",
+       "My mint grows everywhere, it wants the whole balcony.",
+       "Meine Minze wächst überall, sie will den ganzen Balkon.",
+       "我的薄荷到处长，想霸占整个阳台。"
+      ],
+      [
+       "Moustache, lui, mange mes plantes, merci !",
+       "Moustache eats my plants, thanks a lot!",
+       "Moustache frisst meine Pflanzen, na danke!",
+       "小胡子会吃我的花草，真是谢谢它！"
+      ],
+      [
+       "Mon basilic est mort trois fois.",
+       "My basil has died three times.",
+       "Mein Basilikum ist schon dreimal eingegangen.",
+       "我的罗勒已经死过三回了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu as des fleurs aussi ?",
+       "And do you have flowers too?",
+       "Und hast du auch Blumen?",
+       "你也有花吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a des fleurs, chez toi ?",
+       "Are there flowers at your place?",
+       "Gibt es bei dir Blumen?",
+       "你家有花吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, des roses",
+        "oui, des tulipes",
+        "oui, sur mon balcon",
+        "oui, des fleurs rouges",
+        "oui, des fleurs jaunes",
+        "oui, quelques-unes"
+       ],
+       "react": [
+        [
+         "Oh, ça doit être joli, chez toi !",
+         "Oh, it must be pretty at your place!",
+         "Oh, bei dir ist es bestimmt hübsch!",
+         "哦，你家一定很漂亮！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas de fleurs",
+        "non, seulement des plantes",
+        "non, je n'aime pas",
+        "non, je ne sais pas les garder",
+        "non, jamais",
+        "non, pas encore",
+        "non, rien"
+       ],
+       "react": [
+        [
+         "Le vert, ça repose les yeux !",
+         "Green is restful for the eyes!",
+         "Grün tut den Augen gut!",
+         "绿色看着就舒服！"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "un peu",
+        "quand j'en reçois",
+        "pour les fêtes",
+        "en été",
+        "en saison",
+        "un petit bouquet",
+        "de temps en temps"
+       ],
+       "react": [
+        [
+         "Comme ça, on les regarde encore plus !",
+         "That way you look at them even more!",
+         "So schaut man sie noch öfter an!",
+         "这样反而会多看几眼！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, un petit bouquet du marché, sur la table.",
+       "A little bunch from the market, on the table.",
+       "Ich einen kleinen Strauß vom Markt, auf dem Tisch.",
+       "我有一小束市场买的，放在桌上。"
+      ]
+     ],
+     "taken": [
+      [
+       "J’aime les tulipes jaunes, elles me réveillent.",
+       "I like yellow tulips, they wake me up.",
+       "Ich mag gelbe Tulpen, die machen mich wach.",
+       "我喜欢黄色郁金香，看着就精神。"
+      ],
+      [
+       "Odette m’en donne parfois, de son balcon.",
+       "Odette sometimes gives me some from her balcony.",
+       "Odette gibt mir manchmal welche von ihrem Balkon.",
+       "奥黛特有时会从阳台上剪几枝给我。"
+      ],
+      [
+       "Même une petite fleur dans un verre, ça suffit.",
+       "Even one little flower in a glass is enough.",
+       "Schon eine kleine Blume im Glas reicht.",
+       "杯子里插一小朵就够了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

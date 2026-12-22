@@ -1,0 +1,921 @@
+{
+ "version": 1,
+ "topic": "holidays",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "fete-de-mon-pays",
+   "level": "A2",
+   "title": [
+    "Une fête de mon pays",
+    "A festival of my country",
+    "Ein Fest meines Landes",
+    "我们国家的节日"
+   ],
+   "opener": {
+    "examples": [
+     "il y a une grande fête dans mon pays",
+     "ma ville a une fête traditionnelle",
+     "on fête quelque chose en été chez moi",
+     "dans mon pays, il y a une fête de la lumière",
+     "le festival de ma ville est célèbre",
+     "il y a un grand festival chez nous",
+     "on célèbre une vieille fête chez moi",
+     "j'aime les fêtes de mon pays"
+    ],
+    "react": [
+     [
+      "Oh, j’adore apprendre ce qu’on fête ailleurs !",
+      "Oh, I love learning what people celebrate elsewhere!",
+      "Oh, ich erfahre so gern, was man anderswo feiert!",
+      "哦，我最爱了解别处过什么节！"
+     ]
+    ],
+    "keys": [
+     [
+      "fête",
+      "fêtes",
+      "festival",
+      "traditionnelle",
+      "célèbre",
+      "célèbre",
+      "pays",
+      "danses"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et on fait quoi, ce jour-là ?",
+       "And what do people do that day?",
+       "Und was macht man an dem Tag?",
+       "那天大家做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Il se passe quoi, pendant cette fête ?",
+       "What happens during that festival?",
+       "Was passiert während dieses Festes?",
+       "这个节日期间会有什么活动？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "eat",
+       "examples": [
+        "on mange",
+        "on mange des plats spéciaux",
+        "des plats traditionnels",
+        "un grand repas",
+        "on cuisine",
+        "on mange ensemble",
+        "beaucoup de nourriture",
+        "des gâteaux"
+       ],
+       "react": [
+        [
+         "Miam, je veux le menu !",
+         "Yum, I want the menu!",
+         "Lecker, ich will die Speisekarte!",
+         "真香，我要看菜单！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dance",
+       "examples": [
+        "on danse",
+        "on chante",
+        "de la musique",
+        "des concerts",
+        "on joue de la musique",
+        "il y a des défilés",
+        "des danses",
+        "un spectacle"
+       ],
+       "react": [
+        [
+         "Oh, on doit entendre la musique dans toutes les rues !",
+         "Oh, you must hear the music in every street!",
+         "Oh, da hört man bestimmt in allen Straßen Musik!",
+         "哦，肯定满街都是音乐！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "on voit la famille",
+        "on rend visite à la famille",
+        "on se retrouve",
+        "on est ensemble",
+        "on offre des cadeaux",
+        "on se réunit",
+        "on rentre à la maison",
+        "on est tous ensemble"
+       ],
+       "react": [
+        [
+         "Alors, il y a du monde sur les routes, et de longues tables, j’imagine.",
+         "Then there are lots of people on the roads, and long tables, I imagine.",
+         "Dann sind die Straßen voll und die Tische lang, nehme ich an.",
+         "那路上一定人很多，饭桌也很长吧。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "À Lyon, en décembre, on met des bougies à toutes les fenêtres.",
+       "In Lyon, in December, we put candles in every window.",
+       "In Lyon stellen wir im Dezember Kerzen in alle Fenster.",
+       "在里昂，十二月家家窗口都点蜡烛。"
+      ]
+     ],
+     "taken": [
+      [
+       "Les enfants doivent attendre ça toute l’année.",
+       "The children must wait for it all year.",
+       "Die Kinder warten bestimmt das ganze Jahr darauf.",
+       "孩子们肯定盼一整年。"
+      ],
+      [
+       "À la boutique, on change la vitrine pour chaque fête, j’adore ça !",
+       "At the shop we change the window for every holiday, I love it!",
+       "Im Laden machen wir für jedes Fest ein neues Schaufenster, das liebe ich!",
+       "我们店每个节日都换橱窗，我可喜欢了！"
+      ],
+      [
+       "J’aimerais bien voir ça une fois, cachée dans un coin.",
+       "I would love to see it once, hidden in a corner.",
+       "Das würde ich gern mal sehen, aus einer Ecke heraus.",
+       "真想躲在角落里看一次。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu y participes tous les ans ?",
+       "And do you take part every year?",
+       "Und machst du jedes Jahr mit?",
+       "你每年都参加吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est une fête que tu fais tous les ans ?",
+       "Is it a festival you take part in every year?",
+       "Ist es ein Fest, bei dem du jedes Jahr dabei bist?",
+       "这个节日你每年都参加吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, chaque année",
+        "tous les ans",
+        "oui, toujours",
+        "oui, bien sûr",
+        "je ne le rate jamais",
+        "oui, avec ma famille",
+        "oui, depuis toujours"
+       ],
+       "react": [
+        [
+         "Ça se comprend, ce serait dommage de rater ça !",
+         "Of course, it would be a pity to miss it!",
+         "Klar, das zu verpassen wäre schade!",
+         "可以理解，错过就太可惜了！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas chaque année",
+        "non, rarement",
+        "non, je n'y vais pas",
+        "non, je travaille",
+        "non, j'habite loin",
+        "pas toujours",
+        "non, jamais"
+       ],
+       "react": [
+        [
+         "C’est la vie ! Les autres t’enverront des photos, au moins.",
+         "That is life! At least the others will send you photos.",
+         "So ist das Leben! Die anderen schicken dir wenigstens Fotos.",
+         "没办法！至少别人会给你发照片。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "de temps en temps",
+        "ça dépend",
+        "un an sur deux",
+        "quand je peux",
+        "si j'ai le temps",
+        "selon l'année",
+        "une fois sur deux"
+       ],
+       "react": [
+        [
+         "Comme ça, quand tu y es, tu en profites encore plus !",
+         "That way you enjoy it even more when you are there!",
+         "So genießt du es umso mehr, wenn du da bist!",
+         "这样去的时候更尽兴！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, oui, je mets mes bougies, et je descends voir la ville briller.",
+       "I do, I put out my candles and go down to see the city shine.",
+       "Ich ja, ich stelle meine Kerzen auf und gehe runter, um die Stadt leuchten zu sehen.",
+       "我每年都参加，摆好蜡烛，再下山看满城灯火。"
+      ]
+     ],
+     "taken": [
+      [
+       "On attend des semaines, et en un soir, c’est fini.",
+       "You wait for weeks, and in one evening it is over.",
+       "Man wartet wochenlang, und an einem Abend ist es vorbei.",
+       "盼了几个星期，一晚上就结束了。"
+      ],
+      [
+       "Le lendemain, chez nous, tout le monde est fatigué et content.",
+       "The next day, at ours, everybody is tired and happy.",
+       "Am nächsten Tag sind bei uns alle müde und zufrieden.",
+       "第二天，我们这儿人人又累又开心。"
+      ],
+      [
+       "Ces soirs-là, même les voisins grognons se disent bonsoir.",
+       "On those evenings even the grumpy neighbours say good evening.",
+       "An solchen Abenden grüßen sich sogar die mürrischen Nachbarn.",
+       "那样的晚上，连爱板脸的邻居也互相问好。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feux-d-artifice",
+   "level": "A2",
+   "title": [
+    "Les feux d’artifice",
+    "Fireworks",
+    "Das Feuerwerk",
+    "烟花"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime les feux d'artifice",
+     "je regarde les feux d'artifice avec ma famille",
+     "il y a un feu d'artifice dans ma ville",
+     "mon enfant adore les feux d'artifice",
+     "j'ai vu un beau feu d'artifice",
+     "je vais voir le feu d'artifice",
+     "les feux d'artifice sont magnifiques",
+     "chaque été, il y a un feu d'artifice chez nous"
+    ],
+    "react": [
+     [
+      "Ah, moi, je fais « oh » à chaque fois, comme une enfant !",
+      "Ah, I go \"ooh\" every time, like a child!",
+      "Ah, ich mache jedes Mal „oh“, wie ein Kind!",
+      "啊，我每次都会“哇”一声，像个孩子！"
+     ]
+    ],
+    "keys": [
+     [
+      "feu",
+      "feux",
+      "artifice",
+      "fusées",
+      "étincelles",
+      "feux d'artifice"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu te mets où, pour bien voir ?",
+       "And where do you go to get a good view?",
+       "Und wo stellst du dich hin, um gut zu sehen?",
+       "你在哪儿看得最清楚？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu regardes depuis chez toi, ou dehors ?",
+       "Do you watch from home, or outside?",
+       "Schaust du von zu Hause oder draußen?",
+       "你在家看，还是出门看？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "de chez moi",
+        "de ma fenêtre",
+        "du toit",
+        "du balcon",
+        "de la maison",
+        "depuis ma terrasse",
+        "de mon jardin",
+        "de la fenêtre",
+        "depuis mon balcon",
+        "sur mon balcon"
+       ],
+       "react": [
+        [
+         "La meilleure place, sans la foule !",
+         "The best spot, without the crowd!",
+         "Der beste Platz, ohne Gedränge!",
+         "最好的位置，还不用挤！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "crowd",
+       "examples": [
+        "dans la rue",
+        "au parc",
+        "sur la place",
+        "dans la foule",
+        "au bord de la rivière",
+        "sur le pont",
+        "au bord de l'eau",
+        "au stade"
+       ],
+       "react": [
+        [
+         "Là, on y est vraiment, on sent même la fumée.",
+         "There you are really in it, you can even smell the smoke.",
+         "Da ist man richtig dabei, man riecht sogar den Rauch.",
+         "那才叫身临其境，连烟味都闻得到。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tv",
+       "examples": [
+        "à la télé",
+        "sur mon téléphone",
+        "à la télévision",
+        "sur internet",
+        "je ne les vois pas",
+        "en ligne",
+        "sur l'écran",
+        "je préfère la télé"
+       ],
+       "react": [
+        [
+         "Au moins, on a chaud, et personne devant soi !",
+         "At least you are warm, with nobody in front of you!",
+         "Wenigstens ist es warm, und keiner steht vor einem!",
+         "至少暖和，前面也没人挡着！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, sur mon balcon, je vois toute la ville, avec Odette juste à côté !",
+       "On my balcony, I see the whole city, with Odette right next door!",
+       "Auf meinem Balkon, da sehe ich die ganze Stadt, und Odette steht gleich nebenan!",
+       "我在阳台上看，全城都看得见，奥黛特就在隔壁！"
+      ]
+     ],
+     "taken": [
+      [
+       "Hugo se bouche les oreilles, et il en redemande.",
+       "Hugo covers his ears and asks for more.",
+       "Hugo hält sich die Ohren zu und will noch mehr.",
+       "雨果捂着耳朵，还想再看。"
+      ],
+      [
+       "Il faut arriver tôt, sinon on voit surtout des têtes.",
+       "You have to come early, otherwise you mostly see heads.",
+       "Man muss früh da sein, sonst sieht man vor allem Köpfe.",
+       "得早点去，不然只能看到人头。"
+      ],
+      [
+       "Moustache, lui, passe la soirée sous le lit d’Odette.",
+       "Moustache spends the evening under Odette’s bed.",
+       "Moustache verbringt den Abend unter Odettes Bett.",
+       "小胡子整晚都躲在奥黛特的床底下。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu préfères quel moment ?",
+       "And which moment do you like best?",
+       "Und welchen Moment magst du am liebsten?",
+       "你最喜欢哪个时刻？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a quelque chose que tu attends, à chaque fois ?",
+       "Is there something you wait for every time?",
+       "Gibt es etwas, worauf du jedes Mal wartest?",
+       "每次你都最期待什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "end",
+       "examples": [
+        "la fin",
+        "le bouquet final",
+        "à la fin",
+        "le grand final",
+        "le dernier",
+        "tout à la fin",
+        "la fin, c'est le plus beau",
+        "le final"
+       ],
+       "react": [
+        [
+         "Ah oui, quand ça part de partout, et que tout le monde applaudit !",
+         "Ah yes, when it goes off everywhere and everybody claps!",
+         "Ah ja, wenn es überall losgeht und alle klatschen!",
+         "啊对，到处同时绽放，大家都鼓掌！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "colour",
+       "examples": [
+        "les couleurs",
+        "le rouge",
+        "les étoiles",
+        "les lumières",
+        "le bleu",
+        "le doré",
+        "les formes",
+        "les étincelles",
+        "quand il y a beaucoup de couleurs"
+       ],
+       "react": [
+        [
+         "Moi, j’ai un faible pour les dorés, ceux qui tombent lentement.",
+         "I have a soft spot for the golden ones that fall slowly.",
+         "Ich habe eine Schwäche für die goldenen, die langsam herunterfallen.",
+         "我偏爱金色的，慢慢落下来的那种。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mood",
+       "examples": [
+        "le bruit",
+        "la musique",
+        "le silence après",
+        "l'ambiance",
+        "les cris",
+        "les gens",
+        "l'attente",
+        "la foule"
+       ],
+       "react": [
+        [
+         "C’est vrai, on est serrés, on ne se connaît pas, et on rit ensemble.",
+         "True, we are squeezed together, strangers, and we laugh together.",
+         "Stimmt, man steht dicht gedrängt, kennt sich nicht und lacht zusammen.",
+         "真的，大家挤在一起，互不相识，却一起笑。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, la fin, quand tout s’allume en même temps !",
+       "The end, when everything lights up at once!",
+       "Das Ende, wenn alles gleichzeitig aufleuchtet!",
+       "我喜欢结尾，所有的光一起亮起来！"
+      ]
+     ],
+     "taken": [
+      [
+       "J’essaie de prendre des photos, elles sont toujours ratées.",
+       "I try to take photos, they always turn out badly.",
+       "Ich versuche, Fotos zu machen, die misslingen immer.",
+       "我总想拍照，每次都拍糊。"
+      ],
+      [
+       "Et après, on rentre à pied, encore un peu dans les étoiles.",
+       "And afterwards you walk home, still a bit starry-eyed.",
+       "Und danach geht man zu Fuß heim, noch ein bisschen verzaubert.",
+       "看完走路回家，心里还在闪闪发光。"
+      ],
+      [
+       "Tu me donnes envie que ce soit ce soir !",
+       "You make me wish it were tonight!",
+       "Jetzt wünschte ich, es wäre heute Abend!",
+       "说得我真希望今晚就有！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-cadeau",
+   "level": "A2",
+   "title": [
+    "Un cadeau",
+    "A gift",
+    "Ein Geschenk",
+    "一份礼物"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai reçu un cadeau",
+     "j'ai acheté un cadeau pour mon ami",
+     "j'aime offrir des cadeaux",
+     "j'offre toujours un livre",
+     "je prépare un cadeau pour ma mère",
+     "mon meilleur cadeau, c'est un livre",
+     "je cherche un cadeau",
+     "j'adore les surprises"
+    ],
+    "react": [
+     [
+      "Ah, les cadeaux, mon sujet préféré !",
+      "Ah, presents, my favourite topic!",
+      "Ah, Geschenke, mein Lieblingsthema!",
+      "啊，礼物，我最爱的话题！"
+     ]
+    ],
+    "keys": [
+     [
+      "cadeau",
+      "cadeaux",
+      "offrir",
+      "offert",
+      "surprise",
+      "reçu"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et quand tu offres quelque chose, tu choisis comment ?",
+       "And when you give something, how do you choose?",
+       "Und wenn du etwas verschenkst, wie suchst du es aus?",
+       "你送人东西时，是怎么挑的？"
+      ]
+     ],
+     "again": [
+      [
+       "Comment tu trouves une bonne idée de cadeau ?",
+       "How do you find a good gift idea?",
+       "Wie findest du eine gute Geschenkidee?",
+       "你怎么想到好的礼物点子？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "thought",
+       "examples": [
+        "je pense à la personne",
+        "je regarde ses goûts",
+        "je cherche ce qu'elle aime",
+        "je réfléchis longtemps",
+        "je pense à ses passions",
+        "je pense à ses envies",
+        "je pense à ce dont il a besoin",
+        "je demande à sa famille"
+       ],
+       "react": [
+        [
+         "Tes amis ont bien de la chance !",
+         "Your friends are really lucky!",
+         "Deine Freunde haben es gut!",
+         "你的朋友真有福气！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shop",
+       "examples": [
+        "je me promène dans les magasins",
+        "je regarde en ville",
+        "je cherche sur internet",
+        "je vais au marché",
+        "je regarde dans les boutiques",
+        "j'achète sur internet",
+        "je cherche dans les magasins",
+        "au hasard"
+       ],
+       "react": [
+        [
+         "Moi aussi, et je ressors avec un cadeau pour moi, c’est malin.",
+         "Me too, and I come out with a present for myself, clever me.",
+         "Ich auch, und dann komme ich mit einem Geschenk für mich raus, toll gemacht.",
+         "我也是，结果出来时给自己买了一份，真行。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "handmade",
+       "examples": [
+        "je le fais moi-même",
+        "je prépare quelque chose",
+        "un gâteau",
+        "une carte",
+        "un dessin",
+        "je fabrique",
+        "quelque chose de fait main",
+        "un cadeau fait maison"
+       ],
+       "react": [
+        [
+         "Oh, ce sont ceux qu’on garde des années !",
+         "Oh, those are the ones you keep for years!",
+         "Oh, die hebt man jahrelang auf!",
+         "哦，这种礼物会珍藏好多年！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, j’écoute les gens toute l’année, et je note tout dans mon carnet.",
+       "I listen to people all year and write everything in my notebook.",
+       "Ich höre den Leuten das ganze Jahr zu und schreibe alles in mein Notizbuch.",
+       "我一年到头听大家说话，全记在小本子里。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, souvent un livre, avec un petit mot sur la première page !",
+       "Often a book for me, with a little note on the first page!",
+       "Bei mir oft ein Buch, mit ein paar Worten auf der ersten Seite!",
+       "我常送书，在第一页写几句话！"
+      ],
+      [
+       "Hugo, c’est simple : un camion, encore un camion, toujours un camion.",
+       "Hugo is easy: a truck, another truck, always a truck.",
+       "Bei Hugo ist es einfach: ein Laster, noch ein Laster, immer ein Laster.",
+       "雨果最简单：卡车，还是卡车，永远是卡车。"
+      ],
+      [
+       "Le plus dur, pour moi, c’est de garder le secret !",
+       "The hardest part for me is keeping the secret!",
+       "Am schwersten ist es für mich, das Geheimnis zu bewahren!",
+       "对我来说，最难的是保守秘密！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu fais un joli paquet ?",
+       "And do you make a nice parcel?",
+       "Und machst du ein hübsches Päckchen?",
+       "你会包得漂漂亮亮吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu emballes toi-même, ou on emballe pour toi ?",
+       "Do you wrap it yourself, or does someone wrap it for you?",
+       "Packst du es selbst ein, oder wird es für dich eingepackt?",
+       "你自己包，还是请人包？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, toujours",
+        "j'emballe moi-même",
+        "oui, avec du papier",
+        "oui, avec un ruban",
+        "oui, j'aime ça",
+        "oui, du papier cadeau",
+        "je fais un joli paquet"
+       ],
+       "react": [
+        [
+         "Alors, la personne n’ose même pas l’ouvrir !",
+         "Then people do not even dare to open it!",
+         "Dann traut man sich gar nicht, es aufzumachen!",
+         "那人家都舍不得拆了！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas toujours",
+        "non, jamais",
+        "non, c'est compliqué",
+        "non, je ne sais pas faire",
+        "j'ai pas le temps",
+        "non, on emballe pour moi",
+        "non, c'est trop long"
+       ],
+       "react": [
+        [
+         "Pas grave, le papier, ça finit par terre de toute façon.",
+         "Never mind, the paper ends up on the floor anyway.",
+         "Macht nichts, das Papier landet sowieso auf dem Boden.",
+         "没关系，包装纸反正都扔地上。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "un peu",
+        "parfois",
+        "quand j'ai le temps",
+        "si c'est un cadeau important",
+        "un petit paquet",
+        "juste un ruban",
+        "je fais simple"
+       ],
+       "react": [
+        [
+         "Un petit ruban, et hop, ça change tout.",
+         "A little ribbon, and there, it makes all the difference.",
+         "Eine kleine Schleife, und schon sieht es ganz anders aus.",
+         "系条丝带，马上就不一样了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, avec du papier journal et une ficelle, ça plaît toujours.",
+       "With newspaper and string, it always pleases.",
+       "Ich mit Zeitungspapier und einer Schnur, das gefällt immer.",
+       "我用报纸和细绳，大家总是喜欢。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez mes parents, on garde le papier, on le plie, et il ressert l’année d’après.",
+       "My parents keep the paper, fold it and use it again the next year.",
+       "Meine Eltern heben das Papier auf, falten es und nehmen es im nächsten Jahr wieder.",
+       "我爸妈会把包装纸留下叠好，第二年再用。"
+      ],
+      [
+       "Je mets du scotch partout, on dirait un colis !",
+       "I put tape everywhere, it looks like a parcel!",
+       "Ich klebe überall Tesa drauf, das sieht aus wie ein Paket!",
+       "我到处贴胶带，看着像个快递包裹！"
+      ],
+      [
+       "L’important, c’est la tête de la personne qui l’ouvre.",
+       "What matters is the face of the person opening it.",
+       "Hauptsache, man sieht das Gesicht beim Auspacken.",
+       "重要的是看人家拆开时的表情。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

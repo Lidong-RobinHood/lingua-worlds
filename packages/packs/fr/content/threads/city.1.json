@@ -1,0 +1,913 @@
+{
+ "version": 1,
+ "topic": "city",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "comment-je-me-deplace",
+   "level": "A1",
+   "title": [
+    "Comment je me déplace",
+    "How I get around",
+    "Wie ich mich fortbewege",
+    "我怎么出行"
+   ],
+   "opener": {
+    "examples": [
+     "je me déplace à pied",
+     "je prends le bus pour aller en ville",
+     "je prends le métro",
+     "je me déplace en tram",
+     "je prends la voiture pour tout",
+     "je marche en ville",
+     "je me déplace à pied dans mon quartier",
+     "je prends mon vélo pour aller au travail"
+    ],
+    "react": [
+     [
+      "Moi, à pied, et Lyon, ça monte !",
+      "On foot for me, and Lyon is hilly!",
+      "Ich zu Fuß, und in Lyon geht es bergauf!",
+      "我走路，里昂可全是坡！"
+     ]
+    ],
+    "keys": [
+     [
+      "pied",
+      "bus",
+      "métro",
+      "tram",
+      "voiture",
+      "train",
+      "déplace",
+      "marche",
+      "transports"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu mets longtemps, d’habitude ?",
+       "And does it usually take you long?",
+       "Und brauchst du normalerweise lange?",
+       "一般要花很长时间吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Le trajet dure combien de temps ?",
+       "How long is the journey?",
+       "Wie lange dauert der Weg?",
+       "路上要多久？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "near",
+       "examples": [
+        "dix minutes",
+        "cinq minutes",
+        "un quart d'heure",
+        "pas loin",
+        "pas long",
+        "quinze minutes",
+        "vingt minutes",
+        "très près",
+        "non",
+        "non, pas longtemps"
+       ],
+       "react": [
+        [
+         "Pratique ! Tu peux dormir plus longtemps.",
+         "Handy! You can sleep longer.",
+         "Praktisch! Da kannst du länger schlafen.",
+         "真方便！可以多睡一会儿。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "far",
+       "examples": [
+        "une heure",
+        "longtemps",
+        "trente minutes",
+        "quarante minutes",
+        "très loin",
+        "plus d'une heure",
+        "deux heures",
+        "un peu loin",
+        "oui",
+        "oui, longtemps"
+       ],
+       "react": [
+        [
+         "Oh là là, quel trajet !",
+         "Wow, what a journey!",
+         "Oh là là, was für ein Weg!",
+         "哇，好远的路！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Dix minutes en descendant, vingt en remontant !",
+       "Ten minutes going down, twenty coming back up!",
+       "Runter zehn Minuten, wieder rauf zwanzig!",
+       "下山十分钟，上山二十分钟！"
+      ]
+     ],
+     "taken": [
+      [
+       "Je pars toujours cinq minutes trop tard.",
+       "I always leave five minutes too late.",
+       "Ich gehe immer fünf Minuten zu spät los.",
+       "我总是晚出门五分钟。"
+      ],
+      [
+       "Ici, avec les escaliers, on a de bonnes jambes.",
+       "Here, with the stairs, we have strong legs.",
+       "Hier bekommt man von den Treppen gute Beine.",
+       "这儿全是台阶，腿脚都练出来了。"
+      ],
+      [
+       "Le soir, ça me paraît toujours plus long !",
+       "In the evening it always seems longer to me!",
+       "Abends kommt es mir immer länger vor!",
+       "晚上回来，总觉得更远！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu l’aimes bien, ce trajet ?",
+       "And do you like that journey?",
+       "Und magst du diesen Weg?",
+       "那你喜欢这段路吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est un moment agréable, pour toi ?",
+       "Is it a pleasant moment for you?",
+       "Ist das für dich ein angenehmer Moment?",
+       "对你来说，这段时间愉快吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, j'aime bien",
+        "oui, c'est agréable",
+        "oui, je me réveille",
+        "oui, je lis",
+        "j'adore",
+        "c'est calme",
+        "oui, j'écoute de la musique"
+       ],
+       "react": [
+        [
+         "Bien ! Un petit moment rien que pour toi.",
+         "Good! A little moment just for you.",
+         "Schön! Ein kleiner Moment nur für dich.",
+         "真好！一段只属于你的时间。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas du tout",
+        "non, il y a trop de monde",
+        "non, c'est long",
+        "non, c'est fatigant",
+        "pas vraiment",
+        "je n'aime pas ça",
+        "non, je suis fatigué",
+        "c'est ennuyeux"
+       ],
+       "react": [
+        [
+         "Oh, courage, c’est bientôt le week-end !",
+         "Oh, hang in there, it is nearly the weekend!",
+         "Oh, halt durch, bald ist Wochenende!",
+         "哦，加油，快到周末了！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "ça va",
+        "parfois",
+        "un peu",
+        "quand il fait beau",
+        "ça dépend du temps",
+        "le matin, non",
+        "pas toujours"
+       ],
+       "react": [
+        [
+         "Oui, avec du soleil, c’est tout de suite mieux.",
+         "Yes, with some sun it is better straight away.",
+         "Ja, mit Sonne ist es gleich besser.",
+         "对，有太阳就好多了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, oui, je dis bonjour à tous les chats.",
+       "I do, I say hello to all the cats.",
+       "Ich ja, ich grüße alle Katzen.",
+       "我喜欢，路上跟每只猫打招呼。"
+      ]
+     ],
+     "taken": [
+      [
+       "J’ai mes petites habitudes, toujours le même trottoir.",
+       "I have my little habits, always the same pavement.",
+       "Ich habe meine Gewohnheiten, immer derselbe Gehweg.",
+       "我有我的小习惯，总走同一边。"
+      ],
+      [
+       "Je connais toutes les boulangeries du chemin, c’est dangereux !",
+       "I know every bakery on the way, it is risky!",
+       "Ich kenne alle Bäckereien auf dem Weg, das ist gefährlich!",
+       "路上的面包店我全认识，太危险了！"
+      ],
+      [
+       "Alors, bonne route demain !",
+       "Then have a good trip tomorrow!",
+       "Dann gute Fahrt morgen!",
+       "那明天一路顺利！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-bus-ou-le-tram",
+   "level": "A1",
+   "title": [
+    "Le bus ou le tram",
+    "The bus or the tram",
+    "Bus oder Tram",
+    "公交或电车"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime le tram",
+     "je prends le bus tous les jours",
+     "le bus est souvent plein",
+     "j'attends le bus",
+     "le tram passe devant chez moi",
+     "le bus est en retard",
+     "j'aime le métro",
+     "j'adore le tram"
+    ],
+    "react": [
+     [
+      "Moi, je lis dedans, et je rate mon arrêt !",
+      "I read on it, and I miss my stop!",
+      "Ich lese darin und verpasse meine Haltestelle!",
+      "我在车上看书，常坐过站！"
+     ]
+    ],
+    "keys": [
+     [
+      "bus",
+      "tram",
+      "tramway",
+      "métro",
+      "arrêt",
+      "attends",
+      "plein"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu trouves une place assise ?",
+       "And do you find a seat?",
+       "Und bekommst du einen Sitzplatz?",
+       "能找到座位吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu es assis, ou debout ?",
+       "Are you sitting or standing?",
+       "Sitzt du oder stehst du?",
+       "你是坐着还是站着？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sit",
+       "examples": [
+        "assis",
+        "je m'assois",
+        "je m'assieds",
+        "assise",
+        "toujours assis",
+        "j'ai une place",
+        "je prends une place",
+        "je m'assois près de la fenêtre",
+        "oui",
+        "oui, toujours"
+       ],
+       "react": [
+        [
+         "Bien joué !",
+         "Well done!",
+         "Gut gemacht!",
+         "真行！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "stand",
+       "examples": [
+        "debout",
+        "je reste debout",
+        "je suis debout",
+        "debout, souvent",
+        "pas de place",
+        "il n'y a pas de place",
+        "je me tiens à la barre",
+        "toujours debout",
+        "non",
+        "non, jamais"
+       ],
+       "react": [
+        [
+         "Aïe, tes pauvres pieds !",
+         "Ouch, your poor feet!",
+         "Autsch, deine armen Füße!",
+         "哎哟，脚都累坏了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "ça dépend",
+        "les deux",
+        "parfois assis",
+        "parfois debout",
+        "quand il y a de la place",
+        "ça dépend du jour",
+        "selon l'heure",
+        "un peu des deux"
+       ],
+       "react": [
+        [
+         "Comme à la loterie !",
+         "Like the lottery!",
+         "Wie in der Lotterie!",
+         "就像抽奖！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, je suis debout, avec trop de sacs.",
+       "I am standing, with too many bags.",
+       "Ich stehe, mit zu vielen Taschen.",
+       "我站着，手里还提着好几个包。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le matin, à Lyon, on est serrés comme des sardines !",
+       "In the morning in Lyon we are packed like sardines!",
+       "Morgens steht man in Lyon wie die Sardinen!",
+       "早上在里昂，挤得像沙丁鱼！"
+      ],
+      [
+       "Une fois, on m’a laissé une place, je portais trois livres.",
+       "Once somebody gave me a seat, I was carrying three books.",
+       "Einmal hat mir jemand Platz gemacht, ich trug drei Bücher.",
+       "有一次有人给我让座，我抱着三本书。"
+      ],
+      [
+       "Je regarde les chaussures des gens, c’est drôle !",
+       "I look at people’s shoes, it is funny!",
+       "Ich schaue auf die Schuhe der Leute, das ist lustig!",
+       "我爱看别人的鞋子，很好玩！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu fais quoi, pendant le trajet ?",
+       "And what do you do during the ride?",
+       "Und was machst du während der Fahrt?",
+       "路上你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu dors, tu lis, tu rêves un peu ?",
+       "Do you sleep, read, daydream a bit?",
+       "Schläfst du, liest du, träumst du ein bisschen?",
+       "你睡觉、看书，还是发发呆？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "look",
+       "examples": [
+        "je regarde dehors",
+        "je regarde par la fenêtre",
+        "je regarde la ville",
+        "je regarde les gens",
+        "rien",
+        "je rêve",
+        "je regarde les rues",
+        "je ne fais rien"
+       ],
+       "react": [
+        [
+         "Moi aussi ! Il y a toujours quelque chose de drôle.",
+         "Me too! There is always something funny.",
+         "Ich auch! Es gibt immer etwas Lustiges zu sehen.",
+         "我也是！总能看到好玩的事。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "busy",
+       "examples": [
+        "je lis",
+        "je lis un livre",
+        "j'écoute de la musique",
+        "je regarde mon téléphone",
+        "j'apprends le français",
+        "j'écoute un podcast",
+        "je joue sur mon téléphone",
+        "je lis les nouvelles"
+       ],
+       "react": [
+        [
+         "Et hop, on est déjà arrivé !",
+         "And there, you have already arrived!",
+         "Und zack, schon ist man da!",
+         "一眨眼就到了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sleep",
+       "examples": [
+        "je dors",
+        "je ferme les yeux",
+        "je dors un peu",
+        "je me repose",
+        "je finis ma nuit",
+        "je fais une sieste",
+        "dormir",
+        "je dors encore"
+       ],
+       "react": [
+        [
+         "Haha, et tu te réveilles au bon arrêt, j’espère !",
+         "Haha, and you wake up at the right stop, I hope!",
+         "Haha, und du wachst hoffentlich an der richtigen Haltestelle auf!",
+         "哈哈，希望你醒来刚好到站！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, un livre, et un œil sur les toits !",
+       "A book, and one eye on the roofs!",
+       "Ein Buch, und ein Auge auf die Dächer!",
+       "我看书，也瞄几眼屋顶！"
+      ]
+     ],
+     "taken": [
+      [
+       "J’ai déjà raté trois arrêts pour finir un chapitre.",
+       "I once missed three stops to finish a chapter.",
+       "Ich habe schon drei Haltestellen verpasst, um ein Kapitel zu beenden.",
+       "我为了看完一章，坐过了三站。"
+      ],
+      [
+       "Une vieille dame me raconte sa vie, tous les mardis !",
+       "An old lady tells me her life story every Tuesday!",
+       "Eine alte Dame erzählt mir jeden Dienstag ihr Leben!",
+       "每个星期二，都有位老太太跟我讲她的故事！"
+      ],
+      [
+       "Il y a de quoi écrire un livre, dans un tram !",
+       "You could write a book about a tram!",
+       "Über eine Straßenbahn könnte man ein Buch schreiben!",
+       "电车上的事，够写一本书了！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ma-rue",
+   "level": "A1",
+   "title": [
+    "Ma rue",
+    "My street",
+    "Meine Straße",
+    "我住的那条街"
+   ],
+   "opener": {
+    "examples": [
+     "ma rue est calme",
+     "j'habite dans une rue tranquille",
+     "ma rue est très bruyante",
+     "j'habite près d'un parc",
+     "ma rue est étroite",
+     "j'aime vivre dans ma rue",
+     "ma rue a un petit café",
+     "ma rue est jolie"
+    ],
+    "react": [
+     [
+      "Ah, j’imagine bien ! La mienne monte beaucoup trop.",
+      "Ah, I can picture it! Mine is much too steep.",
+      "Ah, kann ich mir vorstellen! Meine ist viel zu steil.",
+      "啊，我能想象！我那条街太陡了。"
+     ]
+    ],
+    "keys": [
+     [
+      "rue",
+      "quartier",
+      "calme",
+      "tranquille",
+      "bruyante",
+      "étroite",
+      "arbres",
+      "voisins"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et il y a des arbres dans ta rue ?",
+       "And are there trees in your street?",
+       "Und gibt es Bäume in deiner Straße?",
+       "你那条街上有树吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu vois des arbres par la fenêtre ?",
+       "Can you see trees from the window?",
+       "Siehst du Bäume vom Fenster aus?",
+       "从窗户能看见树吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, quelques-uns",
+        "oui, de grands arbres",
+        "oui, devant chez moi",
+        "oui, un grand arbre",
+        "oui, des arbres partout",
+        "il y en a"
+       ],
+       "react": [
+        [
+         "Super, de l’ombre et des oiseaux !",
+         "Great, shade and birds!",
+         "Super, Schatten und Vögel!",
+         "太好了，有树荫也有小鸟！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "s2"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas d'arbres",
+        "non, pas beaucoup",
+        "non, il n'y en a pas",
+        "non, seulement des maisons",
+        "non, c'est la ville",
+        "il n'y en a pas",
+        "non, aucun"
+       ],
+       "react": [
+        [
+         "Oh ! Quelques fleurs aux fenêtres, alors.",
+         "Oh! A few flowers in the windows, then.",
+         "Oh! Dann eben ein paar Blumen am Fenster.",
+         "哦！那就在窗台种几盆花吧。"
+        ]
+       ],
+       "answer": "no",
+       "next": "s2"
+      },
+      {
+       "id": "few",
+       "examples": [
+        "un peu",
+        "quelques arbres",
+        "un ou deux",
+        "un seul",
+        "un petit arbre",
+        "pas beaucoup",
+        "quelques-uns",
+        "très peu"
+       ],
+       "react": [
+        [
+         "Mieux que rien !",
+         "Better than nothing!",
+         "Besser als nichts!",
+         "总比没有好！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Oui, des platanes, et un banc devant chez moi !",
+       "Yes, plane trees, and a bench in front of my place!",
+       "Ja, Platanen, und eine Bank vor meinem Haus!",
+       "有，几棵梧桐树，门口还有一条长椅！"
+      ]
+     ],
+     "taken": [
+      [
+       "Dans ma rue, le matin, ça sent le pain chaud.",
+       "In my street it smells of warm bread in the morning.",
+       "In meiner Straße duftet es morgens nach warmem Brot.",
+       "我那条街早上飘着热面包的香味。"
+      ],
+      [
+       "Le soir, moi, j’aime voir les fenêtres s’allumer.",
+       "In the evening I like to see the windows light up.",
+       "Abends sehe ich gern, wie die Fenster angehen.",
+       "晚上我喜欢看一扇扇窗亮起来。"
+      ],
+      [
+       "À la Croix-Rousse, il y a surtout des escaliers !",
+       "At the Croix-Rousse there are mostly stairs!",
+       "Auf der Croix-Rousse gibt es vor allem Treppen!",
+       "十字红山坡这里，多的是台阶！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et les voisins, tu les connais ?",
+       "And do you know the neighbours?",
+       "Und kennst du die Nachbarn?",
+       "邻居你都认识吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu parles à tes voisins ?",
+       "Do you talk to your neighbours?",
+       "Sprichst du mit deinen Nachbarn?",
+       "你会跟邻居说话吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "oui, tous",
+        "oui, très bien",
+        "oui, un peu",
+        "oui, mon voisin est sympa",
+        "oui, on se parle",
+        "oui, on se salue"
+       ],
+       "react": [
+        [
+         "Ah, c’est bien, surtout quand on n’a plus de sucre !",
+         "Ah, that is good, especially when you run out of sugar!",
+         "Ah, das ist gut, vor allem wenn der Zucker alle ist!",
+         "啊，真好，尤其是糖用完的时候！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, pas du tout",
+        "non, je ne les connais pas",
+        "non, personne",
+        "non, je suis nouveau",
+        "non, pas encore",
+        "non, jamais"
+       ],
+       "react": [
+        [
+         "Un bonjour dans l’escalier, et ça commence !",
+         "A hello on the stairs, and it starts!",
+         "Ein Hallo im Treppenhaus, und schon geht es los!",
+         "楼道里打个招呼，就认识了！"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "un peu",
+        "seulement un",
+        "seulement mon voisin d'en face",
+        "juste de vue",
+        "je les salue",
+        "de vue",
+        "je les croise",
+        "quelques-uns"
+       ],
+       "react": [
+        [
+         "C’est déjà un début !",
+         "That is already a start!",
+         "Das ist schon mal ein Anfang!",
+         "已经是个开始了！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, surtout Odette, et son chat, bien sûr.",
+       "Mostly Odette, and her cat, of course.",
+       "Ich vor allem Odette, und natürlich ihren Kater.",
+       "我主要认识奥黛特，当然还有她的猫。"
+      ]
+     ],
+     "taken": [
+      [
+       "Avec Odette, tout a commencé avec un colis perdu.",
+       "With Odette it all started with a lost parcel.",
+       "Mit Odette fing alles mit einem verlorenen Paket an.",
+       "我和奥黛特，是从一个丢失的包裹开始的。"
+      ],
+      [
+       "Je reconnais les gens à leurs pas !",
+       "I recognise people by their footsteps!",
+       "Ich erkenne die Leute an ihren Schritten!",
+       "我听脚步声就知道是谁！"
+      ],
+      [
+       "Un gâteau devant la porte, et on a un nouvel ami !",
+       "A cake at the door, and you have a new friend!",
+       "Ein Kuchen vor der Tür, und man hat einen neuen Freund!",
+       "在门口放个蛋糕，就多个新朋友！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
