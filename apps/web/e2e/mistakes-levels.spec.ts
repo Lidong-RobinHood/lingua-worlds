@@ -52,6 +52,17 @@ async function seed(page: Page, lang: string): Promise<{ missed: Map<string, str
   const profileId = ((await dump(page, 'lingua-worlds:core', 'profiles')) as { id: string }[])[0]!.id;
   await expect.poll(async () => (await dump(page, db, 'c_units')).length, { timeout: 15_000 }).toBeGreaterThan(0);
   const units = (await dump(page, db, 'c_units')) as Unit[];
+  // ADR-0097: the device keeps few sentences; fetch the hosted pieces of the first grammar units of each cluster, as a lesson would
+  const hosted = ((await dump(page, db, 'c_meta')) as { key: string; value?: { ver: string; unit: Record<string, number> } }[]).find((m) => m.key === 'shards')?.value;
+  if (hosted) {
+    const firstOfCluster = new Map<string, string>();
+    for (const u of units) if (u.kind === 'grammar' && u.clusterId && !firstOfCluster.has(u.clusterId)) firstOfCluster.set(u.clusterId, u.id);
+    const pieces = [...new Set([...firstOfCluster.values()].slice(0, 12).map((id) => hosted.unit[id]).filter((n): n is number => n !== undefined))];
+    for (const n of pieces) {
+      const rows = await page.evaluate(async ([l, v, k]) => (await fetch(`./content/${l}/${v}/s${k}.json`)).json(), [lang, hosted.ver, n] as const);
+      await put(page, db, 'c_contexts', rows as unknown[]);
+    }
+  }
   const contexts = (await dump(page, db, 'c_contexts')) as Ctx[];
   const now = Date.now();
   const card = (u: Unit) => ({ profileId, unitId: u.id, facet: u.kind === 'grammar' ? 'W' : 'R', status: 'active', state: 2, due: now + 5 * DAY, stability: 5, difficulty: 5, elapsedDays: 1, scheduledDays: 5, reps: 2, lapses: 0, learningSteps: 0, lastReview: now - DAY, schedulerVersion: 'e2e', paramsGroup: 'default', lapseRescueOffered: 0, updatedAt: now });

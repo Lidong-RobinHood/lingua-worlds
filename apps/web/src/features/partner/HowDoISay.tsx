@@ -3,7 +3,9 @@
 // that exist in the pack). The index builds lazily in short slices the first time (measured on the full Spanish pack in
 // docs/progress.md), with progress shown, so the screen never freezes; later visits reuse it while the app stays open.
 import { useEffect, useRef, useState } from 'react';
+import { isContentUnavailable, unitOfContextId } from '@lw/core';
 import type { SentenceIndex, SentenceRow } from '@lw/core/tutor';
+import { NeedsInternet } from '../../ui/components/NeedsInternet';
 import { Screen } from '../../ui/components/Screen';
 import { ListenButtons } from '../../ui/components/Kit';
 import { useI18n } from '../../state/i18n';
@@ -15,6 +17,8 @@ import { TapText } from '../session/TapText';
 import { useTPartner } from './useTPartner';
 import './partner.css';
 
+// ADR-0097: the index lives only while the screen is open (the hosted search file is read into memory, indexed in slices and
+// dropped; the index keeps compact numbers only), so a phone never holds all sentences for this screen.
 const indexes = new Map<string, Promise<SentenceIndex>>();
 
 export function HowDoISay() {
@@ -45,6 +49,7 @@ function Finder({ entry, uiLang }: { entry: PackEntry; uiLang: string }) {
   const [rows, setRows] = useState(0);
   const [index, setIndex] = useState<SentenceIndex | undefined>();
   const [hits, setHits] = useState<SentenceRow[] | undefined>();
+  const [needsNet, setNeedsNet] = useState(false);
   const abort = useRef({ aborted: false });
 
   useEffect(() => {
@@ -58,8 +63,16 @@ function Finder({ entry, uiLang }: { entry: PackEntry; uiLang: string }) {
         p = (async () => {
           const m = await import('@lw/core/tutor');
           const repo = await s.repos.lang(lang);
+          // ADR-0097: the hosted search file of the app language (ids, text and gloss only); without one (a pack bundled
+          // whole, tests) the sentences on the device are paged as before
+          const cols = await repo.searchColumns(sl);
           const ix = new m.SentenceIndex(pack.text, sl, {
-            page: async (after, limit) => (await repo.contextsPage(after, limit)).filter((c) => !c.heldOut).map(toRow),
+            page: cols
+              ? async (after, limit) => {
+                  const at = after === undefined ? 0 : cols.ids.lastIndexOf(after) + 1;
+                  return cols.ids.slice(at, at + limit).map((id, k) => ({ id, text: cols.text[at + k]!, gloss: { [sl]: cols.gloss[at + k]! }, unitIds: [unitOfContextId(id)], register: '' }));
+                }
+              : async (after, limit) => (await repo.contextsPage(after, limit)).filter((c) => !c.heldOut).map(toRow),
             byIds: async (ids) => (await repo.contextsByIds(ids)).map(toRow),
           });
           await ix.build({ now: () => s.clock.now().getTime(), yieldNow: () => new Promise<void>((r) => setTimeout(r, 0)), signal: flag, onProgress: (n) => !flag.aborted && setRows(n) });
@@ -70,15 +83,23 @@ function Finder({ entry, uiLang }: { entry: PackEntry; uiLang: string }) {
       }
       const ix = await p;
       if (!flag.aborted) setIndex(ix);
-    })().catch(() => undefined);
+    })().catch((e) => {
+      if (!flag.aborted && isContentUnavailable(e)) setNeedsNet(true);
+    });
     return () => {
       flag.aborted = true;
+      indexes.delete(`${lang}/${sl}`); // dropped when the screen closes
     };
   }, [s, lang, sl, pack]);
 
   async function find() {
     if (!index || !query.trim()) return;
-    setHits((await index.find(query.trim())).map((h) => h.row));
+    try {
+      setHits((await index.find(query.trim())).map((h) => h.row));
+    } catch (e) {
+      if (!isContentUnavailable(e)) throw e;
+      setNeedsNet(true);
+    }
   }
 
   const tl = pack.input?.inputAttrs.lang ?? pack.manifest.bcp47;
@@ -99,7 +120,8 @@ function Finder({ entry, uiLang }: { entry: PackEntry; uiLang: string }) {
           {tp('partner.find.go')}
         </button>
       </form>
-      {!index && (
+      {needsNet && <NeedsInternet />}
+      {!index && !needsNet && (
         <p role="status" className="muted small" data-testid="find-preparing">
           {tp('partner.find.preparing', { n: rows })}
         </p>

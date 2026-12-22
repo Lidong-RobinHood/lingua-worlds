@@ -175,6 +175,8 @@ db.version(1).stores({
 
 ### 3.1 Content tables (`c_*`)
 
+> **ADR-0097:** `c_contexts` is a *cache*, not a full copy. A hosted pack installs `c_units` and `c_meta` (incl. `shards`, the small unit → piece index and counts) only; a unit's sentences are fetched from the hosted piece when a lesson needs them and kept for the reviews due soon and the next lesson, and pruned at the next start. Ids are stable; any reference in evidence (`contextId`) resolves through its unit and is fetched when missing. No store or index changed (Dexie versions unchanged); bundled packs (tests) still carry all sentences.
+
 | Table | Fields | Notes |
 |---|---|---|
 | `c_meta` | `packVersion`, `contentHash`, `schemaVersion`, `installedAt`, `idMapApplied: string[]` | |

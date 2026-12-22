@@ -2,10 +2,11 @@
 // on-screen buttons share one path (previous = again + replay in the grading window, next = skip/exposure);
 // "Knew it" only on screen during a graded drill's window; car = passive (safety line, no text, auto grading).
 import { useEffect, useRef, useState } from 'react';
-import { episodeEntries } from '@lw/core';
+import { episodeEntries, isContentUnavailable } from '@lw/core';
 import type { Cadence, EpisodeChapter, EpisodeContext, EpisodeMinutes, FloorContent, RenderedEpisode } from '@lw/core';
 import type { Episode } from '@lw/core';
 import { Screen, Skeleton } from '../../ui/components/Screen';
+import { NeedsInternet } from '../../ui/components/NeedsInternet';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
@@ -28,7 +29,8 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
   const cadence: Cadence = query.cadence === 'slow' || query.cadence === 'fast' ? query.cadence : 'normal';
   const [ep, setEp] = useState<Episode | undefined>();
   const [texts, setTexts] = useState<Record<string, string>>({});
-  const [phase, setPhase] = useState<'loading' | 'ready' | 'playing' | 'paused' | 'done' | 'noaudio'>('loading');
+  const [phase, setPhase] = useState<'loading' | 'ready' | 'playing' | 'paused' | 'done' | 'noaudio' | 'needsnet'>('loading');
+  const [retry, setRetry] = useState(0);
   const [ch, setCh] = useState(0);
   const [pos, setPos] = useState(0);
   const [showText, setShowText] = useState(false);
@@ -47,14 +49,14 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
       let e: Episode;
       try {
         e = await s.commute.plan({ profileId: profile.id, lang, minutes, ctx, cadence, floor });
-      } catch {
-        if (live) setPhase('noaudio');
+      } catch (err) {
+        if (live) setPhase(isContentUnavailable(err) ? 'needsnet' : 'noaudio');
         return;
       }
       const repo = await s.repos.lang(lang);
       const tx: Record<string, string> = {};
       for (const f of [...floor.scenes, ...floor.natural, ...floor.culture]) tx[f.id] = f.text;
-      for (const c of e.plan.chapters) if (c.unitId && c.contextId && !tx[c.contextId]) tx[c.contextId] = (await repo.contextsForUnit(c.unitId)).find((x) => x.id === c.contextId)?.text ?? '';
+      for (const c of e.plan.chapters) if (c.unitId && c.contextId && !tx[c.contextId]) tx[c.contextId] = (await repo.contextsForUnit(c.unitId).catch(() => [])).find((x) => x.id === c.contextId)?.text ?? '';
       if (!live) return;
       epRef.current = e;
       setEp(e);
@@ -64,7 +66,7 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
     return () => {
       live = false;
     };
-  }, [s, profile, entry, lang, minutes, ctx, cadence]);
+  }, [s, profile, entry, lang, minutes, ctx, cadence, retry]);
 
   useEffect(() => () => player.stop(), [player]);
 
@@ -154,6 +156,12 @@ export function CommutePlayer({ query }: { query: Record<string, string> }) {
   const text = cur ? (cur.contextId ? texts[cur.contextId] : cur.floorId?.split(',').map((id) => texts[id]).filter(Boolean).join(' ')) : '';
   const back = { label: t('commute.end'), onClick: () => (phase === 'playing' || phase === 'paused' ? void finish(true) : nav.go('/')) };
 
+  if (phase === 'needsnet')
+    return (
+      <Screen title={t('commute.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>
+        <NeedsInternet onRetry={() => (setPhase('loading'), setRetry((n) => n + 1))} />
+      </Screen>
+    );
   if (phase === 'noaudio')
     return (
       <Screen title={t('commute.title')} back={{ label: t('common.back'), onClick: () => nav.go('/') }}>

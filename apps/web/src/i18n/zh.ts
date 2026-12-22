@@ -46,6 +46,8 @@ export const zh: Record<MessageKey, string> = {
   'tile.quiz': "测验",
   'tile.exam': "考试",
   'common.close': '关闭',
+  'offline.needs': '这需要联网。你的进度和已经开始的内容都安全地保存在这台设备上。',
+  'offline.retry': '再试一次',
   'common.loading': '加载中…',
   "common.unreviewed": "AI 撰写 · 尚未审核",
 

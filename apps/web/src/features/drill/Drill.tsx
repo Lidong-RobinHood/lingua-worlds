@@ -3,7 +3,7 @@
 // (`#/levels/:lang`). Calm: no counts, no red, no "overdue"; the why is the unit's meaning in the app language. Rounds
 // reuse the lesson shell, the recall card and the verdict; answers are normal reviews (SeedRunner.submit). A lazy chunk.
 import { useEffect, useRef, useState } from 'react';
-import { helpLangs, levelBand, overrideOffered, rewardSoundAllowed, taskCueFor } from '@lw/core';
+import { helpLangs, isContentUnavailable, levelBand, overrideOffered, rewardSoundAllowed, taskCueFor } from '@lw/core';
 import type { LibraryLevelBand, MistakeView, MnemonicRow, PackTaskCues, PickerContext, Round, SubmitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -11,6 +11,7 @@ import { fromParam, safeFrom } from '../../state/from';
 import { useNav } from '../../state/router';
 import { usePack, useServices, type PackEntry } from '../../state/services';
 import { EmptyState } from '../../ui/components/EmptyState';
+import { NeedsInternet } from '../../ui/components/NeedsInternet';
 import { Screen } from '../../ui/components/Screen';
 import { FeedbackPanel, LessonShell } from '../session/Lesson';
 import { PatternLine, RecallCard, Sentence } from '../session/RecallCard';
@@ -172,6 +173,8 @@ export function Drill({ lang, mode, query }: { lang: string; mode: string; query
   const entry = usePack(lang);
   const pl = langs.find((l) => l.lang === lang);
   const [round, setRound] = useState<(Round & { notMet?: number }) | null>();
+  const [needsNet, setNeedsNet] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('ask');
   const [result, setResult] = useState<SubmitResult>();
@@ -199,10 +202,10 @@ export function Drill({ lang, mode, query }: { lang: string; mode: string; query
         setPhase('ask');
         shownAt.current = s.clock.now().getTime();
       },
-      () => setRound(null),
+      (e) => (isContentUnavailable(e) ? setNeedsNet(true) : setRound(null)),
     );
   };
-  useEffect(start, [s, profile?.id, entry, lang, mode, level, part]);
+  useEffect(start, [s, profile?.id, entry, lang, mode, level, part, retry]);
   useEffect(() => {
     void entry?.pack.cues?.load().then(setCues, () => undefined);
     // §3.4 over-confidence rule: the same explicit sure / not sure choice as in lessons
@@ -212,6 +215,12 @@ export function Drill({ lang, mode, query }: { lang: string; mode: string; query
   const pack = entry.pack;
   const title = mode === 'level' ? t(`level.drillTitle.${part}`, { level }) : t('mistakes.practise');
   const close = () => nav.go(back);
+  if (needsNet && round === undefined)
+    return (
+      <Screen title={title} back={{ label: t('common.back'), onClick: close }}>
+        <NeedsInternet onRetry={() => (setNeedsNet(false), setRetry((k) => k + 1))} />
+      </Screen>
+    );
   if (round === undefined) return null;
   const n = round?.steps.length ?? 0;
   const startNew = mode === 'level' && (round?.notMet ?? 1) > 0 && (

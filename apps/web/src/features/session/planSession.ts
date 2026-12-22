@@ -37,6 +37,8 @@ export async function planSession(i: PlanInput): Promise<{ plan: SeedPlan; list:
   // ADR-0062 §5 (level + visits): the trip's places, so a place's own scenes and culture wait until it opens
   const [floor, themed, tokenize, lib, journey, listen] = await Promise.all([i.entry.loadFloor(), loadThemes(i.entry.pack), piecesTokenizer(i.entry.pack), i.focus ? i.entry.pack.library?.load() : undefined, i.entry.pack.journey?.load().catch(() => undefined), i.entry.pack.listen?.load().catch(() => undefined)]);
   const food = i.place && i.entry.pack.food ? (await i.entry.pack.food.load().catch(() => [])).find((f) => f.placeId === i.place) : undefined;
+  // ADR-0097: the pieces the lesson will need (reviews due soon, the next new units) arrive together, not one by one while it plans
+  await i.s.runner.prepareNext({ profileId: i.profile.id, lang: i.lang, manifest: i.entry.pack.manifest });
   const plan = await i.s.runner.plan({
     profileId: i.profile.id,
     lang: i.lang,

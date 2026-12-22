@@ -864,3 +864,18 @@ You asked for a small AI model that writes its own sentences and is hosted on ou
 **How to try it.** `pnpm dev`, open Practice and Library; try the search with "hol" (Spanish) or "benkyou" (Japanese). Not yet checked on real phones.
 - Next 3 tasks: the call screen behind "Call" (replace `CALL_ROUTE`), a length choice for "Listen", single-word recordings for the shelf.
 - Open questions: see the end of ADR-0101 (title, button layout, Listen length, how "Read something" counts).
+
+## 2026-12-22 — Light on the phone
+
+The app now keeps the course on the web and only the learner's own things on the phone. The sentences of a language are
+hosted as small files next to the app and fetched when a lesson needs them; the phone keeps the reviews due soon, the
+lesson in progress and a quietly prepared next lesson, plus everything of yours (answers, progress, journal, settings, keys,
+own words), which never leaves the device and is never touched by the clean-up. After a lesson and a few seconds of
+quiet, the next lesson is prepared; without internet the app opens, your data is there, a started lesson can be finished
+and a prepared next lesson works, while everything else (a first start of a language, "How do I say…?") says calmly in one
+line that it needs internet. The recordings cache is 150 clips instead of up to 3,000 and the old whole-sentence cache is
+removed on the next start, so a colleague's existing installation shrinks by itself without losing progress. Measured on a
+phone-sized Chromium after one lesson: Spanish 84 MB of storage down to 18, French 27 down to 6, Japanese 35 down to 10;
+Spanish memory 96 MB down to 36. How to try it: open the app, do a lesson, then switch to airplane mode and start the next
+lesson; open Practice, "How do I say…?" offline to see the calm line. Details and numbers: ADR-0097. Next: slim the unit
+index (4.5 MB for Spanish), decide whether to add a "Keep more for offline" switch.

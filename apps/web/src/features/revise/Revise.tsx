@@ -19,6 +19,8 @@ import { AidSentence } from '../session/AidSentence';
 import { RecallCard, Sentence } from '../session/RecallCard';
 import { RescueSheet, LeechSheet } from '../session/RescueSheet';
 import { AnswerLines, TypedLine } from '../session/Verdict';
+import { isContentUnavailable } from '@lw/core';
+import { NeedsInternet } from '../../ui/components/NeedsInternet';
 import { useTRevise } from './useTRevise';
 import './revise.css';
 
@@ -81,6 +83,7 @@ export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: strin
   const entry = usePack(lang);
   const pl = langs.find((l) => l.lang === lang);
   const [round, setRound] = useState<ReviseRound | null>();
+  const [needsNet, setNeedsNet] = useState(0); // ADR-0097: a round needs sentences that are not on the device and there is no connection; >0 = retry counter
   const [queue, setQueue] = useState<SessionStep[]>([]);
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('ask');
@@ -94,6 +97,7 @@ export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: strin
   const [voice, setVoice] = useState(false);
   const [sheet, setSheet] = useState<'rescue' | 'leech'>();
   const [upNext, setUpNext] = useState<ReviseRound | null>();
+  const [retry, setRetry] = useState(0);
   const shownAt = useRef(0);
   const retried = useRef(new Set<string>());
   const back = safeFrom(from, '/practice');
@@ -126,12 +130,12 @@ export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: strin
     let live = true;
     void build().then(
       (r) => live && (r && r.steps.length ? begin(r) : setRound(r ? { ...r, steps: [] } : null)),
-      () => live && setRound(null),
+      (e) => live && (isContentUnavailable(e) ? setNeedsNet(1) : setRound(null)),
     );
     return () => {
       live = false;
     };
-  }, [s, profile?.id, entry, lang]);
+  }, [s, profile?.id, entry, lang, retry]);
   useEffect(() => {
     void entry?.pack.cues?.load().then(setCues, () => undefined);
     if (profile) void s.runner.explicitConfidence(profile.id, langs.filter((l) => l.role === 'study').map((l) => l.lang)).then(setExplicit);
@@ -171,6 +175,23 @@ export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: strin
   }, [phase]);
 
   if (!entry || !profile || !pl) return null;
+  if (needsNet && round === undefined) {
+    const net = <NeedsInternet onRetry={() => (setNeedsNet(0), setRetry((n) => n + 1))} />;
+    if (embedded)
+      return (
+        <div className="rv rv-embed poster-card" data-testid="revise">
+          {net}
+        </div>
+      );
+    return (
+      <main className="lesson rv" data-testid="revise">
+        {net}
+        <button type="button" className="linkbtn rv-stop" onClick={() => nav.go(back)} data-testid="revise-stop">
+          {tr('revise.stop')}
+        </button>
+      </main>
+    );
+  }
   if (round === undefined) return embedded ? <div className="rv rv-embed rv-wait poster-card" aria-hidden="true" /> : null;
   const pack = entry.pack;
   const leave = () => {
