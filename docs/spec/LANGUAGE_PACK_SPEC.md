@@ -857,6 +857,7 @@ thread idea may exist in several languages, but the lines, the examples and the 
      "title": ["<target>", "<en>", "<de>", "<zh>"],
      "opener": { "examples": [ >= 5 ways a learner opens it ], "keys": [["word","word"], ["word"]]?, "react": [[line]],
                  "reactNeg": [[line]]?,         // when the opening is negated ("I do not cook much"): refers to the "not", never cheerful
+                 "negNext": "s1"?,              // only for a thread that is negative by nature ("I do not like …"); otherwise a negated opening ends without the thread
                  "next": "s1" },
      "when": "past"|"plan"|"habit"|"any"?,       // tense of the opening statement; a thread never starts from a line of another tense
      "start": [[line]]?,                       // only a thread the partner may begin by itself: one statement, no question

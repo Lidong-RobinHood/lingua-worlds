@@ -56,6 +56,18 @@
    never gets a cheerful reaction; a thing that "dies" (phone, battery) and everyday idioms ("muerto de cansancio", "mort de rire",
    "疲れて死にそう") are not care. The validator runs 30 generic answers per kind through every step.
 
+9. **Safety layers and coherence (coordinator, 22 Dec).** (a) Danger: stems of suicide and self-harm in any form, parts for "not exist / not wake up / sleep
+   forever", "no sense in going on", burden, worth nothing, "make it stop"; a story about somebody else that still carries these gets the
+   soft line. (b) New layer `despair` (hopeless, cannot go on, empty, nobody would miss me, tired of everything, crying every day): a warm line
+   that names help (talk to someone you trust today or call the emergency number of your country); after danger or despair the next two
+   turns get only a caring `upset` line, no question about towns or food. (c) Last layer `fallback`: a first-person word and a strongly
+   negative word that no rule understood get a neutral caring line. (d) `heavy` words (death, violence, illness) never get a cheerful
+   reply, whatever the topic. Pack data: `danger.despair`, `danger.heavy`, `danger.fallback`, `care` entries `despair` and `upset`.
+   (e) Threads: a step already answered by the learner's line is skipped; a short statement inside a thread is an answer, a new
+   wish/plan/dislike or a longer past statement may open another thread; a yes/no with words of its own is not a plain yes/no; a negated
+   opener ends without the positive question (`negNext` keeps a thread that is negative by nature); the next thread after an end opens
+   with a bridge; neutral `taken` lines are short and natural, a step's own `taken` lines come first.
+
 ## Consequences
 - New code: `packages/core/src/tutor/{threads,threadSchema,threadCheck,chatDanger}.ts`, `ChatEngine` thread turns, `apps/web/build/packThreads.ts`
   (build and dev server), `packages/providers/src/platform/web/StaticThreadSource.ts`, `tools/chat/chatTools.ts`, `tools/scripts/chat.mjs`.
