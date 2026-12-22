@@ -1,0 +1,1667 @@
+{
+ "version": 1,
+ "topic": "city",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "machi-no-ido",
+   "level": "A1",
+   "title": [
+    "町での移動",
+    "Getting around town",
+    "Unterwegs in der Stadt",
+    "在城里出行"
+   ],
+   "opener": {
+    "examples": [
+     "町では、歩きます",
+     "町では、バスに乗ります",
+     "町では、自転車を使います",
+     "電車で町に行きます",
+     "町の中を歩きます",
+     "まちではあるきます",
+     "町では車を使いません",
+     "町で移動します"
+    ],
+    "react": [
+     [
+      "町の移動ですね。",
+      "Getting around town.",
+      "Die Fortbewegung in der Stadt.",
+      "是在城里的出行呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "町では",
+      "まちでは",
+      "町の中",
+      "町で移動",
+      "町を歩",
+      "まちでは"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どれを一番よく使いますか？",
+       "Which do you use most?",
+       "Was nutzt du am häufigsten?",
+       "最常用哪个？"
+      ]
+     ],
+     "again": [
+      [
+       "町では、何でいちばんよく移動しますか？",
+       "What do you use most to get around town?",
+       "Womit bewegst du dich in der Stadt am meisten fort?",
+       "在城里最常用什么出行？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "walk",
+       "examples": [
+        "歩きます",
+        "徒歩です",
+        "歩くことが多いです",
+        "歩きです",
+        "あるきます",
+        "足です",
+        "歩くことが多い"
+       ],
+       "react": [
+        [
+         "歩くと、町の様子がよく見えますね。",
+         "Walking lets you see the town.",
+         "Zu Fuß sieht man die Stadt gut.",
+         "走路，能看清城里的样子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "transit",
+       "examples": [
+        "バスです",
+        "電車です",
+        "地下鉄です",
+        "公共交通です",
+        "路面電車です",
+        "でんしゃです",
+        "バスと電車です",
+        "地下鉄",
+        "公共交通",
+        "路面電車",
+        "でんしゃ",
+        "バスと電車"
+       ],
+       "react": [
+        [
+         "乗り物は、窓の外を見るのが楽しいですよね。",
+         "On vehicles, watching outside is fun.",
+         "In Verkehrsmitteln macht der Blick aus dem Fenster Spaß.",
+         "坐车时，看窗外很有意思。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "own",
+       "examples": [
+        "自転車です",
+        "車です",
+        "バイクです",
+        "自分の車です",
+        "じてんしゃです",
+        "スクーターです",
+        "タクシーです",
+        "自転車",
+        "バイク",
+        "自分の車",
+        "じてんしゃ",
+        "スクーター",
+        "タクシー"
+       ],
+       "react": [
+        [
+         "自分の足があると、自由ですね。",
+         "With your own wheels, you are free.",
+         "Mit einem eigenen Gefährt ist man frei.",
+         "有自己的交通工具，很自由。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、ほとんど歩きます。バスは、ときどきです。",
+       "I mostly walk. Buses only sometimes.",
+       "Ich gehe meistens zu Fuß, den Bus nur manchmal.",
+       "我大多走路，公交车偶尔坐。"
+      ]
+     ],
+     "taken": [
+      [
+       "歩くと、道の花に気づきます。",
+       "Walking, I notice flowers on the road.",
+       "Beim Gehen bemerke ich die Blumen am Weg.",
+       "走路时，会注意到路边的花。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "時間は、かかりますか？",
+       "Does it take long?",
+       "Dauert es lange?",
+       "要花很多时间吗？"
+      ]
+     ],
+     "again": [
+      [
+       "家から町の中心まで、どれくらいかかりますか？",
+       "How long from home to the town centre?",
+       "Wie lange von zu Hause bis ins Stadtzentrum?",
+       "从家到市中心要多久？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "近いです",
+        "十分です",
+        "五分です",
+        "すぐです",
+        "歩いて十分です",
+        "ちかいです",
+        "二十分くらいです",
+        "歩いて十分",
+        "ちかい",
+        "二十分くらい"
+       ],
+       "react": [
+        [
+         "近いと、気軽に出かけられますね。",
+         "Being close, you can go lightly.",
+         "Wenn es nah ist, kann man leicht losgehen.",
+         "近的话，出门轻松。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "三十分です",
+        "一時間です",
+        "バスで三十分です",
+        "電車で四十分です",
+        "まあまあです",
+        "三十分くらいです",
+        "ちょうどいいです",
+        "三十分",
+        "一時間",
+        "バスで三十分",
+        "電車で四十分",
+        "まあまあ",
+        "三十分くらい",
+        "ちょうどいい"
+       ],
+       "react": [
+        [
+         "三十分くらいなら、本も読めますね。",
+         "Thirty minutes allows some reading.",
+         "Bei dreißig Minuten kann man sogar lesen.",
+         "三十分钟的话，还能读点书。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "遠いです",
+        "一時間以上です",
+        "二時間です",
+        "とおいです",
+        "かなりかかります",
+        "長いです",
+        "毎回大変です",
+        "一時間以上",
+        "二時間",
+        "とおい",
+        "毎回大変"
+       ],
+       "react": [
+        [
+         "遠いと、一回の外出が、ちょっとした旅ですね。",
+         "When far, each outing is a small trip.",
+         "Bei weiter Strecke ist jeder Ausflug eine kleine Reise.",
+         "远的话，出一次门就像小旅行。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私の家から、町の中心まで、歩いて三十分くらいです。",
+       "From my house to the centre is about thirty minutes on foot.",
+       "Von meinem Haus bis ins Zentrum sind es etwa dreißig Minuten zu Fuß.",
+       "从我家到市中心，走路三十分钟左右。"
+      ]
+     ],
+     "taken": [
+      [
+       "川の道を通ると、気持ちがいいです。",
+       "The river path is pleasant.",
+       "Der Weg am Fluss ist angenehm.",
+       "走河边的路，很舒服。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "道に迷ったことは、ありますか？",
+       "Have you ever got lost?",
+       "Hast du dich schon einmal verlaufen?",
+       "迷过路吗？"
+      ]
+     ],
+     "again": [
+      [
+       "道に迷うことは、ありますか？",
+       "Do you ever get lost?",
+       "Verläufst du dich manchmal?",
+       "会迷路吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、あります",
+        "はい",
+        "よくあります",
+        "あります",
+        "たまにあります",
+        "ありました",
+        "迷いました"
+       ],
+       "react": [
+        [
+         "迷った道で、いい発見があることもありますよね。",
+         "Sometimes a wrong path brings a find.",
+         "Manchmal findet man auf dem falschen Weg etwas Schönes.",
+         "迷路时，有时也会有好发现。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "ありません",
+        "ないです",
+        "あまりありません",
+        "地図を見ます",
+        "スマホを見ます",
+        "迷いません"
+       ],
+       "react": [
+        [
+         "道に強いのは、頼もしいですね。",
+         "Being good with directions is reassuring.",
+         "Ein guter Orientierungssinn ist beruhigend.",
+         "认路很强，很可靠。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、道に迷ったら、まず、お店で聞きます。",
+       "When lost, I first ask in a shop.",
+       "Wenn ich mich verlaufe, frage ich zuerst in einem Laden.",
+       "我迷路了，先去店里问。"
+      ]
+     ],
+     "taken": [
+      [
+       "お店の人は、たいてい、親切です。",
+       "Shop people are usually kind.",
+       "Leute in Läden sind meist freundlich.",
+       "店里的人，大多很亲切。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "basu",
+   "level": "A1",
+   "title": [
+    "バス",
+    "The bus",
+    "Der Bus",
+    "公交车"
+   ],
+   "opener": {
+    "examples": [
+     "バスに乗ります",
+     "毎日、バスに乗ります",
+     "バスが好きです",
+     "バスで買い物に行きます",
+     "今日はバスに乗りました",
+     "ばすにのります",
+     "バスは便利です",
+     "バスで学校に行きます"
+    ],
+    "react": [
+     [
+      "バスですね。",
+      "The bus.",
+      "Der Bus.",
+      "是公交车呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "バス",
+      "ばす",
+      "バス停",
+      "路線バス"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "バスの中で、何をしますか？",
+       "What do you do on the bus?",
+       "Was machst du im Bus?",
+       "在车里做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "バスに乗っている間は、何をしますか？",
+       "What do you do while riding the bus?",
+       "Was machst du während der Busfahrt?",
+       "坐车时做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "phone",
+       "examples": [
+        "スマホを見ます",
+        "音楽を聞きます",
+        "メッセージを送ります",
+        "動画を見ます",
+        "ゲームをします",
+        "すまほです",
+        "ニュースを見ます",
+        "すまほ"
+       ],
+       "react": [
+        [
+         "スマホで時間を使うのは、ちょうどいいですね。",
+         "Phones fill the time nicely.",
+         "Mit dem Handy vergeht die Zeit gut.",
+         "用手机打发时间，正合适。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "本を読みます",
+        "本です",
+        "読書です",
+        "新聞を読みます",
+        "勉強します",
+        "ほんです",
+        "漫画を読みます"
+       ],
+       "react": [
+        [
+         "揺れながら読む本は、不思議と進みますね。",
+         "Books read in the sway somehow go quickly.",
+         "Bücher im Schaukeln lesen sich seltsam schnell.",
+         "摇晃中读书，意外地快。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "外を見ます",
+        "窓の外を見ます",
+        "景色を見ます",
+        "ぼんやりします",
+        "寝ます",
+        "人を見ます",
+        "ぼうっとします"
+       ],
+       "react": [
+        [
+         "窓の外を見るのは、いい時間ですね。",
+         "Watching outside is good time.",
+         "Der Blick aus dem Fenster ist gute Zeit.",
+         "看窗外，是好时光。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、バスの窓から、道の木を見るのが好きです。",
+       "I like looking at trees on the road from the bus window.",
+       "Ich schaue gern aus dem Busfenster auf die Bäume an der Straße.",
+       "我喜欢从车窗看路边的树。"
+      ]
+     ],
+     "taken": [
+      [
+       "季節ごとに、色が変わります。",
+       "Their colour changes with each season.",
+       "Mit jeder Jahreszeit ändert sich die Farbe.",
+       "每个季节，颜色都不同。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "座れますか？",
+       "Can you sit?",
+       "Kannst du sitzen?",
+       "能坐吗？"
+      ]
+     ],
+     "again": [
+      [
+       "バスでは、座れることが多いですか？",
+       "Do you often get a seat on the bus?",
+       "Bekommst du im Bus meistens einen Sitzplatz?",
+       "公交车上常有座位吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、座れます",
+        "はい",
+        "座れます",
+        "たいてい座れます",
+        "朝は座れます",
+        "ほとんど座れます",
+        "すわれます"
+       ],
+       "react": [
+        [
+         "座れると、移動も楽ですね。",
+         "With a seat, travel is easy.",
+         "Mit Sitzplatz fährt es sich bequem.",
+         "有座位，出行就轻松。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "座れません",
+        "立ちます",
+        "混んでいます",
+        "立ったままです",
+        "すわれません",
+        "あまり座れません",
+        "立ったまま"
+       ],
+       "react": [
+        [
+         "混んでいるときは、立つのも大変ですよね。",
+         "Standing when crowded is hard.",
+         "Im vollen Bus ist Stehen anstrengend.",
+         "拥挤时，站着也很辛苦。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、空いているバスでは、いちばん後ろに座ります。",
+       "On an empty bus, I sit at the very back.",
+       "In einem leeren Bus sitze ich ganz hinten.",
+       "空的公交车上，我坐最后一排。"
+      ]
+     ],
+     "taken": [
+      [
+       "高い所から、町がよく見えるからです。",
+       "From up high the town is easy to see.",
+       "Von dort oben sieht man die Stadt gut.",
+       "因为从高处，能看清城里。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "バスを待つ間は、どうしますか？",
+       "How do you wait?",
+       "Wie wartest du?",
+       "等车时做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "バス停で待つとき、何をしますか？",
+       "What do you do waiting at the stop?",
+       "Was machst du an der Haltestelle?",
+       "在车站等车时做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "phone",
+       "examples": [
+        "スマホを見ます",
+        "時間を見ます",
+        "アプリを見ます",
+        "音楽を聞きます",
+        "メッセージを見ます",
+        "すまほです",
+        "ニュースを読みます",
+        "すまほ"
+       ],
+       "react": [
+        [
+         "待つ時間も、使い方しだいですね。",
+         "Waiting time depends on how you use it.",
+         "Wartezeit hängt davon ab, wie man sie nutzt.",
+         "等车的时间，看怎么用。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "stand",
+       "examples": [
+        "ただ立っています",
+        "ぼんやりします",
+        "空を見ます",
+        "人を見ます",
+        "何もしません",
+        "まわりを見ます",
+        "ただまちます"
+       ],
+       "react": [
+        [
+         "ぼんやりする時間は、頭を休めますね。",
+         "Spacing out rests the head.",
+         "Gedankenverloren zu sein erholt den Kopf.",
+         "发呆的时间，能让头脑休息。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "talk",
+       "examples": [
+        "友だちと話します",
+        "近所の人と話します",
+        "話します",
+        "電話します",
+        "隣の人と話します",
+        "はなします",
+        "おしゃべりします"
+       ],
+       "react": [
+        [
+         "ちょっと話せると、待つのも短く感じますね。",
+         "A small chat makes waiting feel short.",
+         "Mit einem kleinen Gespräch wird das Warten kurz.",
+         "聊几句，等待就觉得短。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、バス停の木を見て、待ちます。",
+       "At the stop I look at the tree and wait.",
+       "An der Haltestelle schaue ich den Baum an und warte.",
+       "我在车站，看着树等车。"
+      ]
+     ],
+     "taken": [
+      [
+       "待つのは、あまり、いやではありません。",
+       "Waiting does not bother me much.",
+       "Das Warten stört mich kaum.",
+       "等车，我不怎么讨厌。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shizuka-na-michi",
+   "level": "A2",
+   "title": [
+    "静かな通り",
+    "A quiet street",
+    "Eine ruhige Straße",
+    "安静的小路"
+   ],
+   "opener": {
+    "examples": [
+     "静かな道が好きです",
+     "静かな通りを歩きます",
+     "私の町には静かな道があります",
+     "静かな場所を探しています",
+     "人の少ない道が好きです",
+     "しずかなみちがすきです",
+     "住宅街を歩くのが好きです",
+     "裏道を歩きます"
+    ],
+    "react": [
+     [
+      "静かな通り、いいですね。",
+      "A quiet street, nice.",
+      "Eine ruhige Straße, schön.",
+      "安静的小路，真好。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "静かな道",
+      "静かな通り",
+      "静かな場所",
+      "人の少ない",
+      "裏道",
+      "住宅街",
+      "しずかなみち",
+      "路地"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "その道沿いに、何かありますか？",
+       "Is there anything along that road?",
+       "Gibt es etwas entlang der Straße?",
+       "那条路边有什么吗？"
+      ]
+     ],
+     "again": [
+      [
+       "道の両側は、どんな感じですか？",
+       "What are both sides of the road like?",
+       "Wie sieht es zu beiden Seiten der Straße aus?",
+       "路的两边是什么样子？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "houses",
+       "examples": [
+        "古い家です",
+        "小さな家です",
+        "住宅です",
+        "家が並んでいます",
+        "木の家です",
+        "いえです",
+        "細い路地です",
+        "古い家",
+        "小さな家",
+        "木の家",
+        "細い路地"
+       ],
+       "react": [
+        [
+         "古い家が並ぶ道は、時間が止まったようですね。",
+         "A street of old houses feels like time has stopped.",
+         "Eine Straße mit alten Häusern wirkt, als stünde die Zeit still.",
+         "老房子排列的路，像时间停住了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "green",
+       "examples": [
+        "木です",
+        "花です",
+        "緑です",
+        "小さな公園です",
+        "川です",
+        "きです",
+        "庭の花です",
+        "小さな公園",
+        "庭の花"
+       ],
+       "react": [
+        [
+         "緑が多いと、空気も違いますよね。",
+         "With lots of green, the air differs.",
+         "Mit viel Grün riecht die Luft anders.",
+         "绿意多，空气也不同。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shop",
+       "examples": [
+        "小さなお店です",
+        "喫茶店です",
+        "パン屋です",
+        "お店が少しあります",
+        "お寺です",
+        "みせです",
+        "神社です",
+        "小さなお店",
+        "喫茶店",
+        "パン屋"
+       ],
+       "react": [
+        [
+         "小さなお店が、道の楽しみですね。",
+         "Small shops are the street's pleasure.",
+         "Kleine Läden sind die Freude der Straße.",
+         "小店，是这条路的乐趣。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、鴨川のそばの、細い道が好きです。",
+       "I like a narrow path by the Kamo River.",
+       "Ich mag einen schmalen Weg am Kamo-Fluss.",
+       "我喜欢鸭川旁边的窄路。"
+      ]
+     ],
+     "taken": [
+      [
+       "朝は、ほとんど人がいません。",
+       "In the morning almost nobody is there.",
+       "Morgens ist dort fast niemand.",
+       "早晨，几乎没有人。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いつ歩きますか？",
+       "When do you walk it?",
+       "Wann gehst du dort?",
+       "什么时候走？"
+      ]
+     ],
+     "again": [
+      [
+       "その道は、いつ歩きますか？",
+       "When do you walk that road?",
+       "Wann gehst du diese Straße entlang?",
+       "什么时候走那条路？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "朝です",
+        "朝早くです",
+        "朝の散歩です",
+        "朝ごはんの前です",
+        "あさです",
+        "毎朝です",
+        "朝早く",
+        "朝の散歩",
+        "朝ごはんの前"
+       ],
+       "react": [
+        [
+         "朝の静けさは、特別ですよね。",
+         "Morning stillness is special.",
+         "Die Morgenstille ist etwas Besonderes.",
+         "早晨的安静，很特别。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "evening",
+       "examples": [
+        "夕方です",
+        "夜です",
+        "帰りです",
+        "暗くなってからです",
+        "夕ごはんのあとです",
+        "ゆうがたです",
+        "仕事のあとです",
+        "暗くなってから",
+        "夕ごはんのあと",
+        "ゆうがた",
+        "仕事のあと"
+       ],
+       "react": [
+        [
+         "夕方の静かな道は、気持ちが落ち着きますね。",
+         "A quiet evening road calms the mind.",
+         "Eine ruhige Abendstraße beruhigt das Gemüt.",
+         "傍晚安静的路，让心情平静。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "any",
+       "examples": [
+        "いつでもです",
+        "休みの日です",
+        "週末です",
+        "ときどきです",
+        "決まっていません",
+        "いつもです",
+        "気が向いたときです",
+        "いつでも",
+        "休みの日",
+        "ときどき",
+        "いつも",
+        "気が向いたとき"
+       ],
+       "react": [
+        [
+         "気が向いたときに歩けるのは、いいですね。",
+         "Walking when you feel like it is nice.",
+         "Zu gehen, wann einem danach ist, ist schön.",
+         "心血来潮时走走，真好。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、朝、仕事の前に、その道を通ります。",
+       "I pass that road in the morning before work.",
+       "Morgens vor der Arbeit gehe ich diese Straße entlang.",
+       "我早上上班前，会走那条路。"
+      ]
+     ],
+     "taken": [
+      [
+       "三分だけでも、心が静かになります。",
+       "Even three minutes quiet the mind.",
+       "Schon drei Minuten beruhigen das Gemüt.",
+       "哪怕三分钟，心也静下来。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "音は、聞こえますか？",
+       "Do you hear sounds?",
+       "Hörst du Geräusche?",
+       "能听到声音吗？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな音が聞こえますか？",
+       "What sounds do you hear?",
+       "Was für Geräusche hörst du?",
+       "能听到什么声音？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "nature",
+       "examples": [
+        "鳥の声です",
+        "風の音です",
+        "水の音です",
+        "虫の声です",
+        "葉の音です",
+        "とりです",
+        "川の音です",
+        "鳥の声",
+        "風の音",
+        "水の音",
+        "虫の声",
+        "葉の音",
+        "川の音"
+       ],
+       "react": [
+        [
+         "自然の音は、耳にやさしいですね。",
+         "Nature sounds are gentle to the ear.",
+         "Naturgeräusche sind sanft fürs Ohr.",
+         "自然的声音，对耳朵很温柔。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "town",
+       "examples": [
+        "車の音です",
+        "人の声です",
+        "工事の音です",
+        "電車の音です",
+        "遠くの音です",
+        "くるまです",
+        "子どもの声です",
+        "車の音",
+        "人の声",
+        "工事の音",
+        "電車の音",
+        "遠くの音",
+        "くるま",
+        "子どもの声"
+       ],
+       "react": [
+        [
+         "町の音が遠くに聞こえるのも、いいですね。",
+         "Town sounds heard from afar are fine too.",
+         "Städtische Geräusche aus der Ferne sind auch schön.",
+         "远远听到城里的声音，也不错。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "何も聞こえません",
+        "静かです",
+        "あまり聞こえません",
+        "音がありません",
+        "しんとしています",
+        "しずかです",
+        "自分の足音だけです",
+        "しずか",
+        "自分の足音だけ"
+       ],
+       "react": [
+        [
+         "自分の足音だけの道は、贅沢ですね。",
+         "A road with just your footsteps is a luxury.",
+         "Ein Weg nur mit den eigenen Schritten ist ein Luxus.",
+         "只有自己脚步声的路，是奢侈。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、足音と、遠くの川の音が聞こえます。",
+       "I hear my footsteps and the far river.",
+       "Ich höre meine Schritte und den fernen Fluss.",
+       "我听到脚步声，和远处的河声。"
+      ]
+     ],
+     "taken": [
+      [
+       "その二つの音が、ちょうどいいんです。",
+       "Those two sounds are just right.",
+       "Diese beiden Geräusche sind genau richtig.",
+       "那两种声音，刚刚好。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "machi-no-hiroba",
+   "level": "A2",
+   "title": [
+    "町の広場",
+    "A town square",
+    "Ein Stadtplatz",
+    "城里的广场"
+   ],
+   "opener": {
+    "examples": [
+     "広場が好きです",
+     "町に広場があります",
+     "広場で休みます",
+     "広場でお茶を飲みます",
+     "広場でよく会います",
+     "ひろばがすきです",
+     "広場でイベントがあります",
+     "広場のベンチが好きです"
+    ],
+    "react": [
+     [
+      "広場ですね。町の真ん中ですね。",
+      "A square, the heart of town.",
+      "Ein Platz, das Herz der Stadt.",
+      "是广场呢，城里的中心。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "広場",
+      "ひろば",
+      "ベンチ",
+      "噴水",
+      "市場の広場",
+      "広い場所"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "広場の真ん中には、何がありますか？",
+       "What is in the middle of the square?",
+       "Was steht in der Mitte des Platzes?",
+       "广场中央有什么？"
+      ]
+     ],
+     "again": [
+      [
+       "広場には、どんな物が見えますか？",
+       "What things can you see in the square?",
+       "Was sieht man auf dem Platz?",
+       "广场上能看到什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "bench",
+       "examples": [
+        "ベンチです",
+        "木です",
+        "花壇です",
+        "噴水です",
+        "時計です",
+        "ベンチと木です",
+        "べんちです",
+        "ベンチ",
+        "ベンチと木",
+        "べんち"
+       ],
+       "react": [
+        [
+         "ベンチがあると、座って眺められますね。",
+         "Benches let you sit and watch.",
+         "Bänke laden zum Sitzen und Schauen ein.",
+         "有长椅，可以坐着看。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shops",
+       "examples": [
+        "お店です",
+        "屋台です",
+        "市場です",
+        "カフェです",
+        "売店です",
+        "みせです",
+        "小さな店が並んでいます",
+        "カフェ"
+       ],
+       "react": [
+        [
+         "お店があると、人が集まりますね。",
+         "With shops, people gather.",
+         "Mit Läden kommen Menschen zusammen.",
+         "有店，人就聚集过来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "empty",
+       "examples": [
+        "広いだけです",
+        "何もありません",
+        "空き地です",
+        "草です",
+        "広いです",
+        "なにもありません",
+        "地面だけです",
+        "広いだけ",
+        "空き地",
+        "地面だけ"
+       ],
+       "react": [
+        [
+         "何もない広さも、気持ちがいいですね。",
+         "Empty space feels good too.",
+         "Auch leere Weite tut gut.",
+         "什么都没有的空旷，也让人舒服。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の町の広場には、大きな木が一本あります。",
+       "My town's square has one big tree.",
+       "Auf dem Platz meiner Stadt steht ein großer Baum.",
+       "我们镇的广场上，有一棵大树。"
+      ]
+     ],
+     "taken": [
+      [
+       "夏は、木の下に、人が集まります。",
+       "In summer people gather under the tree.",
+       "Im Sommer sammeln sich die Leute unter dem Baum.",
+       "夏天，人们聚在树下。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "広場で、何をしますか？",
+       "What do you do there?",
+       "Was machst du dort?",
+       "在广场做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "広場で、何をすることが多いですか？",
+       "What do you often do in the square?",
+       "Was machst du auf dem Platz meistens?",
+       "在广场多半做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "rest",
+       "examples": [
+        "休みます",
+        "ベンチに座ります",
+        "のんびりします",
+        "本を読みます",
+        "お茶を飲みます",
+        "すわります",
+        "昼ごはんを食べます"
+       ],
+       "react": [
+        [
+         "広場で休むと、町の動きが見えますね。",
+         "Resting in the square, you see the town move.",
+         "Beim Ausruhen auf dem Platz sieht man das Treiben der Stadt.",
+         "在广场休息，能看到城里的动静。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "meet",
+       "examples": [
+        "待ち合わせです",
+        "友だちに会います",
+        "人に会います",
+        "集まります",
+        "話します",
+        "まちあわせです",
+        "約束をします",
+        "待ち合わせ",
+        "まちあわせ"
+       ],
+       "react": [
+        [
+         "広場は、待ち合わせにぴったりですね。",
+         "A square is perfect for meeting.",
+         "Ein Platz ist ideal zum Verabreden.",
+         "广场，最适合碰头。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "watch",
+       "examples": [
+        "人を見ます",
+        "見ているだけです",
+        "通る人を見ます",
+        "景色を見ます",
+        "子どもを見ます",
+        "ひとです",
+        "ぼんやりします",
+        "見ているだけ"
+       ],
+       "react": [
+        [
+         "人を眺めるのは、飽きませんよね。",
+         "Watching people never gets old.",
+         "Menschen zu beobachten wird nie langweilig.",
+         "看人，怎么也看不腻。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、広場で、小さな鳥にパンをあげる人を、見ます。",
+       "In the square I watch someone feeding small birds bread.",
+       "Auf dem Platz sehe ich jemanden, der kleine Vögel mit Brot füttert.",
+       "我在广场，看人给小鸟喂面包。"
+      ]
+     ],
+     "taken": [
+      [
+       "鳥は、よく知っているようです。",
+       "The birds seem to know them well.",
+       "Die Vögel scheinen ihn gut zu kennen.",
+       "鸟儿好像很熟悉那个人。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "広場は、にぎやかですか？",
+       "Is it lively?",
+       "Ist es dort lebhaft?",
+       "热闹吗？"
+      ]
+     ],
+     "again": [
+      [
+       "広場は、いつも、にぎやかですか？",
+       "Is the square always lively?",
+       "Ist der Platz immer lebhaft?",
+       "广场总是热闹吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、にぎやかです",
+        "はい",
+        "にぎやかです",
+        "人が多いです",
+        "いつもにぎやかです",
+        "いつも人がいます",
+        "賑やかです",
+        "にぎやか",
+        "人が多い",
+        "いつもにぎやか",
+        "賑やか"
+       ],
+       "react": [
+        [
+         "人が多いと、町の元気を感じますね。",
+         "Many people mean the town feels alive.",
+         "Viele Menschen lassen die Stadt lebendig wirken.",
+         "人多，能感觉到城里的活力。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "静かです",
+        "あまり人がいません",
+        "ときどきです",
+        "朝は静かです",
+        "しずかです",
+        "夜は静かです",
+        "ときどき",
+        "朝は静か",
+        "しずか",
+        "夜は静か"
+       ],
+       "react": [
+        [
+         "静かな広場も、落ち着いていいですね。",
+         "A quiet square is calm and good.",
+         "Ein ruhiger Platz ist auch angenehm.",
+         "安静的广场，也让人安心。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私の町の広場は、朝は静かで、昼はにぎやかです。",
+       "My town's square is quiet in the morning and lively at noon.",
+       "Der Platz in meiner Stadt ist morgens ruhig und mittags lebhaft.",
+       "我们镇的广场，早晨安静，中午热闹。"
+      ]
+     ],
+     "taken": [
+      [
+       "どちらも、好きです。",
+       "I like both.",
+       "Beides mag ich.",
+       "两种我都喜欢。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
