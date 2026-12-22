@@ -31,16 +31,16 @@
     ],
     "react": [
      [
-      "Yo tengo una hermana mayor, Marta.",
-      "I have an older sister, Marta.",
-      "Ich habe eine ältere Schwester, Marta.",
-      "我有一个姐姐，叫玛尔塔。"
+      "Yo tengo una hermana mayor, Marta. ¡Y manda mucho!",
+      "I have an older sister, Marta. And she is so bossy!",
+      "Ich habe eine ältere Schwester, Marta. Und sie bestimmt gern!",
+      "我有一个姐姐，叫玛尔塔。她可爱管人了！"
      ],
      [
-      "Mi hermana mayor sabía siempre más que yo.",
-      "My older sister always knew more than me.",
-      "Meine ältere Schwester wusste immer mehr als ich.",
-      "我姐姐总比我懂得多。"
+      "En mi casa somos dos: mi hermana Marta y yo.",
+      "There are two of us: my sister Marta and me.",
+      "Wir sind zu zweit: meine Schwester Marta und ich.",
+      "我们家是两个孩子：我姐姐玛尔塔和我。"
      ]
     ],
     "next": "s1",
@@ -58,10 +58,10 @@
     ],
     "reactNeg": [
      [
-      "Entonces la casa era solo tuya.",
-      "Then the house was all yours.",
-      "Dann gehörte das Haus ganz dir.",
-      "那房子就全是你的了。"
+      "¡Anda! Entonces todos los juguetes para ti.",
+      "Oh! So all the toys for you.",
+      "Na so was! Dann waren alle Spielsachen für dich.",
+      "哎呀！那玩具全是你的了。"
      ]
     ]
    },
@@ -114,16 +114,15 @@
         "con mi madre",
         "mi mama",
         "mis padres",
-        "mi padre",
-        "mi papá",
-        "con mi padre"
+        "con mi mamá",
+        "con mis padres"
        ],
        "react": [
         [
-         "Los padres siempre preguntan qué has comido.",
-         "Parents always ask what you have eaten.",
-         "Eltern fragen immer, was du gegessen hast.",
-         "父母总会问你吃了什么。"
+         "Yo también. Mi madre siempre pregunta si como bien.",
+         "Me too. My mother always asks if I am eating well.",
+         "Ich auch. Meine Mutter fragt immer, ob ich gut esse.",
+         "我也是。我妈妈总问我吃得好不好。"
         ]
        ],
        "next": "s2"
@@ -141,10 +140,10 @@
        ],
        "react": [
         [
-         "Sin secretos, entonces.",
-         "No secrets, then.",
-         "Also keine Geheimnisse.",
-         "那就没有秘密了。"
+         "¡Igual que yo con Marta!",
+         "Just like me with Marta!",
+         "Genau wie ich mit Marta!",
+         "跟我和玛尔塔一样！"
         ]
        ],
        "next": "s2"
@@ -152,21 +151,59 @@
       {
        "id": "friend",
        "examples": [
-        "mis amigos",
-        "un amigo",
-        "con mi amiga",
         "mi abuela",
         "mi abuelo",
-        "mi tía",
-        "mi primo",
-        "con mi pareja"
+        "con mi abuela",
+        "con mi abuelo",
+        "mis abuelos",
+        "mi abuela, claro"
        ],
        "react": [
         [
-         "¡Anda, no me lo esperaba!",
-         "Well, I did not expect that!",
-         "Ach, damit hatte ich nicht gerechnet!",
-         "哎呀，我没想到！"
+         "¡Qué bonito! Yo también hablaba mucho con mi abuela.",
+         "How lovely! I used to talk a lot with my grandma too.",
+         "Wie schön! Ich habe auch viel mit meiner Oma geredet.",
+         "真好！我以前也常跟奶奶聊天。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "father",
+       "examples": [
+        "mi padre",
+        "mi papá",
+        "con mi padre",
+        "con mi papá",
+        "con mi padre, claro"
+       ],
+       "react": [
+        [
+         "¡Con tu padre! El mío habla muy poco por teléfono.",
+         "With your father! Mine says very little on the phone.",
+         "Mit deinem Vater! Meiner redet am Telefon sehr wenig.",
+         "跟爸爸呀！我爸爸打电话话很少。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "others",
+       "examples": [
+        "mis amigos",
+        "un amigo",
+        "con mi amiga",
+        "mi tía",
+        "mi primo",
+        "con mi pareja",
+        "mi mejor amiga"
+       ],
+       "react": [
+        [
+         "¡Anda! Yo a veces llamo a mi prima y hablamos una hora.",
+         "Oh! I sometimes call my cousin and we talk for an hour.",
+         "Ach! Ich rufe manchmal meine Cousine an, und wir reden eine Stunde.",
+         "哎！我有时给表妹打电话，一聊就一个小时。"
         ]
        ],
        "next": "s2"
@@ -177,31 +214,31 @@
      ],
      "back": [
       [
-       "Yo hablo mucho con Marta, casi cada día.",
-       "I talk a lot with Marta, almost every day.",
-       "Ich spreche viel mit Marta, fast jeden Tag.",
-       "我常跟玛尔塔说话，几乎每天。"
+       "Yo hablo con mi hermana Marta casi todos los días.",
+       "I talk to my sister Marta almost every day.",
+       "Ich rede fast jeden Tag mit meiner Schwester Marta.",
+       "我几乎每天都跟姐姐玛尔塔聊天。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Vaya.",
-       "Well.",
-       "Na so was.",
-       "哎呀。"
+       "Yo hablo más con mi hermana. ¡Y mi madre lo sabe!",
+       "I talk more with my sister. And my mother knows it!",
+       "Ich rede mehr mit meiner Schwester. Und meine Mutter weiß es!",
+       "我跟姐姐聊得更多。我妈妈也知道！"
       ],
       [
-       "Yo con Marta hablo de todo, hasta de recetas.",
-       "With Marta I talk about everything, even recipes.",
-       "Mit Marta rede ich über alles, sogar über Rezepte.",
-       "我和玛尔塔什么都聊，连食谱也聊。"
+       "¡Ja, ja! Mi madre dice que yo hablo demasiado.",
+       "Ha ha! My mother says I talk too much.",
+       "Haha! Meine Mutter sagt, ich rede zu viel.",
+       "哈哈！我妈妈说我话太多。"
       ],
       [
-       "Seguro que esa persona sabe más de ti que nadie.",
-       "Surely that person knows more about you than anyone.",
-       "Diese Person weiß bestimmt mehr über dich als alle anderen.",
-       "那个人肯定比谁都了解你。"
+       "Pues a mí Marta me llama siempre a la hora de comer.",
+       "Marta always calls me at lunchtime.",
+       "Mich ruft Marta immer zur Mittagszeit an.",
+       "玛尔塔总在午饭时间给我打电话。"
       ]
      ]
     },
@@ -238,10 +275,10 @@
        ],
        "react": [
         [
-         "¡Qué cerca!",
-         "How close!",
-         "Wie nah!",
-         "真近！"
+         "¡Qué envidia! Yo tengo que tomar un tren.",
+         "I am jealous! I have to take a train.",
+         "Da bin ich neidisch! Ich muss den Zug nehmen.",
+         "真羡慕！我得坐火车。"
         ]
        ],
        "next": "@end"
@@ -260,10 +297,10 @@
        ],
        "react": [
         [
-         "Vaya, qué lejos.",
-         "Oh, how far.",
-         "Oh, wie weit.",
-         "哎呀，好远。"
+         "¡Uf, qué lejos! Pero siempre queda el teléfono.",
+         "Oh, so far! But there is always the phone.",
+         "Uff, so weit! Aber es gibt ja das Telefon.",
+         "哎，真远！不过还有电话呢。"
         ]
        ],
        "next": "@end"
@@ -277,29 +314,29 @@
       [
        "Marta vive a media hora de mí, en tren.",
        "Marta lives half an hour from me, by train.",
-       "Marta wohnt eine halbe Stunde von mir entfernt, mit dem Zug.",
-       "玛尔塔住的地方离我坐火车半小时。"
+       "Marta wohnt eine halbe Stunde mit dem Zug von mir.",
+       "玛尔塔住得离我坐火车半小时。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Mira.",
-       "Look.",
-       "Schau an.",
-       "瞧。"
+       "Ah, vale. Yo veo a Marta los domingos.",
+       "Ah, okay. I see Marta on Sundays.",
+       "Ah, okay. Ich sehe Marta sonntags.",
+       "哦，这样。我星期天见玛尔塔。"
       ],
       [
-       "Marta y yo nos vemos poco, pero nos escribimos mucho.",
-       "Marta and I meet little, but we write a lot.",
-       "Marta und ich sehen uns wenig, aber wir schreiben viel.",
-       "我和玛尔塔见面少，但常发消息。"
+       "Ya. A mí me gusta tener a mi familia cerca.",
+       "Right. I like having my family close.",
+       "Ja. Ich habe meine Familie gern in der Nähe.",
+       "嗯。我喜欢家人住得近。"
       ],
       [
-       "Con un tren o con una llamada, se arregla.",
-       "With a train or a call, it gets sorted.",
-       "Mit einem Zug oder einem Anruf lässt sich das lösen.",
-       "一趟火车或一个电话就能解决。"
+       "Marta y yo, además, nos mandamos muchas fotos.",
+       "Marta and I also send each other lots of photos.",
+       "Marta und ich schicken uns auch viele Fotos.",
+       "我和玛尔塔还常互相发照片。"
       ]
      ]
     }
@@ -329,16 +366,16 @@
     ],
     "react": [
      [
-      "Yo tengo la risa de mi abuela Lola.",
-      "I have my grandmother Lola's laugh.",
-      "Ich habe das Lachen meiner Oma Lola.",
-      "我有奶奶洛拉的笑声。"
+      "¡Qué gracia! Yo tengo la risa de mi abuela Lola.",
+      "How funny! I have my grandma Lola's laugh.",
+      "Wie lustig! Ich habe das Lachen meiner Oma Lola.",
+      "真有意思！我的笑声像奶奶洛拉。"
      ],
      [
-      "A mí me dicen que tengo la nariz de mi padre.",
-      "They tell me I have my father's nose.",
-      "Man sagt mir, ich hätte die Nase meines Vaters.",
-      "人家说我有爸爸的鼻子。"
+      "Pues yo tengo la nariz de mi padre. ¡Es grande!",
+      "Well, I have my father's nose. It is big!",
+      "Ich habe die Nase von meinem Vater. Sie ist groß!",
+      "我的鼻子像爸爸。可大了！"
      ]
     ],
     "next": "s1",
@@ -357,10 +394,10 @@
     ],
     "reactNeg": [
      [
-      "Pues no te pareces a nadie, eso también tiene mérito.",
-      "Then you look like nobody, that is an achievement too.",
-      "Dann siehst du niemandem ähnlich, auch das ist eine Leistung.",
-      "那你谁也不像，这也算本事。"
+      "¡Anda! Yo sí, yo tengo la nariz de mi padre.",
+      "Oh! I do, I have my father's nose.",
+      "Na so was! Ich schon, ich habe die Nase von meinem Vater.",
+      "哎呀！我可像，我的鼻子像爸爸。"
      ]
     ]
    },
@@ -390,96 +427,100 @@
      "id": "s1",
      "say": [
       [
-       "¿En qué os parecéis?",
-       "In what do you look alike?",
-       "Worin ähnelt ihr euch?",
-       "你们哪里像？"
+       "¿Y en el carácter también os parecéis?",
+       "And are you alike in character too?",
+       "Und seid ihr euch auch im Charakter ähnlich?",
+       "你们性格也像吗？"
       ]
      ],
      "again": [
       [
-       "¿Qué tenéis igual?",
-       "What do you have in common?",
-       "Was habt ihr gemeinsam?",
-       "你们有什么一样的地方？"
+       "¿Tenéis el mismo carácter?",
+       "Do you have the same character?",
+       "Habt ihr den gleichen Charakter?",
+       "你们性格一样吗？"
       ]
      ],
      "expects": [
       {
-       "id": "face",
+       "id": "yes",
        "examples": [
-        "los ojos",
-        "el pelo",
-        "la nariz",
-        "la cara",
-        "la sonrisa",
-        "somos altos",
-        "el color del pelo",
-        "los dos tenemos los ojos azules"
+        "sí",
+        "sí, mucho",
+        "somos iguales",
+        "el carácter también",
+        "los dos hablamos mucho",
+        "sí, un poco",
+        "somos muy tranquilos",
+        "en todo",
+        "la risa"
        ],
        "react": [
         [
-         "Se nota enseguida.",
-         "It shows right away.",
-         "Das sieht man sofort.",
-         "一眼就看得出来。"
+         "¡Dos iguales en casa! Mi madre dice que con una basta.",
+         "Two the same at home! My mother says one is enough.",
+         "Zwei Gleiche zu Hause! Meine Mutter sagt, eine reicht.",
+         "家里两个一样的！我妈妈说一个就够了。"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "yes"
       },
       {
-       "id": "character",
+       "id": "no",
        "examples": [
-        "el carácter",
-        "somos muy tranquilos",
-        "somos iguales",
-        "la forma de ser",
-        "los dos hablamos mucho",
-        "la risa",
-        "somos muy simpáticos",
-        "en todo"
+        "no",
+        "no, nada",
+        "somos muy distintos",
+        "no mucho",
+        "solo los ojos",
+        "solo la cara",
+        "el carácter no",
+        "somos muy diferentes"
        ],
        "react": [
         [
-         "Ya, eso sale en cuanto uno habla.",
-         "Yes, that comes out as soon as one talks.",
-         "Ja, das merkt man, sobald man redet.",
-         "对，一开口就能看出来。"
+         "¡Mejor! Dos personas iguales en casa es mucho.",
+         "Better that way! Two of the same at home is a lot.",
+         "Besser so! Zwei Gleiche zu Hause sind viel.",
+         "那更好！家里两个一样的可够受的。"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "no"
       }
      ],
      "takes": [
+      "yesno",
       "thing"
      ],
      "back": [
       [
-       "Mi abuela y yo tenemos la misma risa.",
-       "My grandmother and I have the same laugh.",
-       "Meine Oma und ich haben dasselbe Lachen.",
-       "我和奶奶笑起来一模一样。"
+       "Mi abuela y yo, sí: las dos hablamos mucho.",
+       "My grandma and I, yes: we both talk a lot.",
+       "Meine Oma und ich schon: Wir reden beide viel.",
+       "我和奶奶像：两个人都话多。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Ajá.",
-       "Aha.",
-       "Aha.",
-       "嗯哼。"
+       "Marta y yo no nos parecemos nada. Ella es muy seria.",
+       "Marta and I are not alike at all. She is very serious.",
+       "Marta und ich sind uns gar nicht ähnlich. Sie ist sehr ernst.",
+       "我和玛尔塔一点也不像。她很严肃。"
       ],
       [
-       "Yo me río como mi abuela, y se nota desde lejos.",
-       "I laugh like my grandmother, and you can tell from afar.",
-       "Ich lache wie meine Oma, und man hört es von weitem.",
-       "我笑起来像我奶奶，隔老远就听得出来。"
+       "¡Qué gracia! Yo tengo hasta las manos de mi madre.",
+       "How funny! I even have my mother's hands.",
+       "Wie lustig! Ich habe sogar die Hände meiner Mutter.",
+       "真有意思！我连手都像妈妈。"
       ],
       [
-       "Me lo imagino en una foto de familia.",
-       "I can picture it in a family photo.",
-       "Ich stelle es mir auf einem Familienfoto vor.",
-       "我能想象它出现在全家福里。"
+       "Yo soy como mi abuela: canto todo el día.",
+       "I am like my grandma: I sing all day.",
+       "Ich bin wie meine Oma: Ich singe den ganzen Tag.",
+       "我像奶奶：整天唱歌。"
       ]
      ]
     },
@@ -516,10 +557,10 @@
        ],
        "react": [
         [
-         "Entonces será verdad.",
-         "Then it must be true.",
-         "Dann wird es stimmen.",
-         "那应该是真的。"
+         "¡Ja, ja! Entonces es verdad.",
+         "Ha ha! Then it is true.",
+         "Haha! Dann stimmt es.",
+         "哈哈！那就是真的。"
         ]
        ],
        "next": "@end"
@@ -538,10 +579,10 @@
        ],
        "react": [
         [
-         "Pues tú te conoces mejor que nadie.",
-         "Well, you know yourself best.",
-         "Du kennst dich ja am besten.",
-         "那你最了解自己。"
+         "Bueno, tú tienes un espejo en casa. ¡Te creo!",
+         "Well, you have a mirror at home. I believe you!",
+         "Na ja, du hast einen Spiegel zu Hause. Ich glaube dir!",
+         "好吧，你家里有镜子。我信你！"
         ]
        ],
        "next": "@end"
@@ -552,31 +593,31 @@
      ],
      "back": [
       [
-       "A mí me lo dicen siempre en las comidas de familia.",
-       "They always tell me at family meals.",
-       "Das sagt man mir immer bei Familienessen.",
-       "家庭聚餐的时候总有人这么说我。"
+       "A mí me lo dice toda la familia, cada domingo.",
+       "My whole family tells me, every Sunday.",
+       "Mir sagt es die ganze Familie, jeden Sonntag.",
+       "全家人都这么跟我说，每个星期天都说。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Ya, normal.",
-       "Yes, normal.",
-       "Ja, normal.",
-       "嗯，正常。"
+       "En mi familia cada uno dice una cosa.",
+       "In my family everyone says something different.",
+       "In meiner Familie sagt jeder etwas anderes.",
+       "我们家每个人说的都不一样。"
       ],
       [
-       "En mi familia todos opinan, y casi nunca coinciden.",
-       "In my family everyone has an opinion, and they hardly ever agree.",
-       "In meiner Familie hat jeder eine Meinung, und sie stimmen fast nie überein.",
-       "我家人人都有意见，而且几乎从不一致。"
+       "¡Ja, ja! Mi tía dice que soy igual que todos.",
+       "Ha ha! My aunt says I look like everyone.",
+       "Haha! Meine Tante sagt, ich sehe allen ähnlich.",
+       "哈哈！我姑姑说我谁都像。"
       ],
       [
-       "Algo de razón tendrán.",
-       "They must have a point.",
-       "Etwas Wahres wird schon dran sein.",
-       "总有点道理吧。"
+       "Ya. Yo lo veo sobre todo en las fotos.",
+       "Right. I see it most in photos.",
+       "Ja. Ich sehe es vor allem auf Fotos.",
+       "嗯。我主要是看照片才觉得像。"
       ]
      ]
     }
@@ -607,10 +648,10 @@
     ],
     "react": [
      [
-      "En mi familia hay mucho ruido a la hora de comer.",
-      "In my family there is a lot of noise at mealtimes.",
-      "In meiner Familie ist es beim Essen sehr laut.",
-      "我家吃饭的时候很吵。"
+      "Mis padres, mi hermana y yo somos cuatro. ¡Y muchos primos!",
+      "My parents, my sister and I are four. And lots of cousins!",
+      "Meine Eltern, meine Schwester und ich sind vier. Und viele Cousins!",
+      "爸妈、姐姐和我，一共四个。还有好多表兄弟姐妹！"
      ]
     ],
     "next": "s1",
@@ -623,10 +664,10 @@
     ],
     "reactNeg": [
      [
-      "Una casa tranquila también tiene sus ventajas.",
-      "A quiet house has its advantages too.",
-      "Ein ruhiges Haus hat auch seine Vorteile.",
-      "安静的家也有它的好处。"
+      "Ah, vale. Con menos gente hay más silencio.",
+      "Ah, okay. With fewer people it is quieter.",
+      "Ah, okay. Mit weniger Leuten ist es ruhiger.",
+      "哦，这样。人少就更安静。"
      ]
     ]
    },
@@ -656,97 +697,154 @@
      "id": "s1",
      "say": [
       [
-       "¿Cuántos sois en casa?",
-       "How many of you are at home?",
-       "Wie viele seid ihr zu Hause?",
-       "你们家有几口人？"
+       "¿Quién hace más ruido en tu casa?",
+       "Who makes the most noise at your home?",
+       "Wer macht bei euch zu Hause am meisten Lärm?",
+       "你们家谁最吵？"
       ]
      ],
      "again": [
       [
-       "¿Quiénes sois en casa?",
-       "Who is in your household?",
-       "Wer gehört zu deinem Haushalt?",
-       "你们家都有谁？"
+       "¿Quién habla más en tu casa?",
+       "Who talks the most at your home?",
+       "Wer redet bei euch am meisten?",
+       "你们家谁话最多？"
       ]
      ],
      "expects": [
       {
-       "id": "few",
+       "id": "me",
        "examples": [
-        "dos",
-        "tres",
-        "somos tres",
-        "mis padres y yo",
-        "vivo con mi madre",
-        "mi pareja y yo",
-        "vivo con mi hermana",
-        "solo yo"
+        "yo",
+        "yo, claro",
+        "soy yo",
+        "yo hablo mucho",
+        "siempre yo",
+        "creo que yo",
+        "yo canto mucho"
        ],
        "react": [
         [
-         "Más calma, entonces.",
-         "More calm, then.",
-         "Dann mehr Ruhe.",
-         "那就更安静些。"
+         "¡Ja, ja! Yo también. Canto en la ducha y en la cocina.",
+         "Ha ha! Me too. I sing in the shower and in the kitchen.",
+         "Haha! Ich auch. Ich singe in der Dusche und in der Küche.",
+         "哈哈！我也是。我在浴室唱，在厨房也唱。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "many",
+       "id": "kids",
        "examples": [
-        "cinco",
-        "seis",
-        "siete",
-        "muchos",
-        "somos muchos",
-        "seis personas",
-        "ocho o nueve",
-        "toda la familia"
+        "mi hermano",
+        "mi hermana",
+        "mis hermanos",
+        "mi hijo",
+        "mi hija",
+        "los niños",
+        "mi hermano pequeño",
+        "el perro"
        ],
        "react": [
         [
-         "¡Madre mía!",
-         "Goodness!",
-         "Du meine Güte!",
-         "天哪！"
+         "¡Pobres vecinos! Pero así la casa está muy viva.",
+         "Poor neighbours! But it makes the house very lively.",
+         "Die armen Nachbarn! Aber so ist das Haus voller Leben.",
+         "可怜的邻居！不过这样家里很热闹。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "parent",
+       "examples": [
+        "mi padre",
+        "mi madre",
+        "mi mamá",
+        "mi papá",
+        "mi abuela",
+        "mi abuelo",
+        "mis padres"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Mi padre también habla muy alto.",
+         "Ha ha! My father talks very loudly too.",
+         "Haha! Mein Vater redet auch sehr laut.",
+         "哈哈！我爸爸说话也很大声。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nobody",
+       "examples": [
+        "nadie",
+        "somos muy tranquilos",
+        "nadie hace ruido",
+        "no hay ruido"
+       ],
+       "react": [
+        [
+         "¡Qué paz! Mis domingos no son así.",
+         "So peaceful! My Sundays are not like that.",
+         "Wie ruhig! Meine Sonntage sind nicht so.",
+         "真清静！我的星期天可不是这样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "todos",
+        "todos hablan mucho",
+        "todos juntos",
+        "hay mucho ruido",
+        "todos gritan",
+        "somos muy ruidosos"
+       ],
+       "react": [
+        [
+         "¡Como en mi familia! Hablamos todos a la vez.",
+         "Like in my family! We all talk at once.",
+         "Wie in meiner Familie! Wir reden alle gleichzeitig.",
+         "跟我们家一样！大家一起说话。"
         ]
        ],
        "next": "s2"
       }
      ],
      "takes": [
-      "amount",
       "person"
      ],
      "back": [
       [
-       "Vivo sola, pero los domingos somos muchos en casa de mis padres.",
-       "I live alone, but on Sundays there are many of us at my parents' place.",
-       "Ich wohne allein, aber sonntags sind wir viele bei meinen Eltern.",
-       "我一个人住，但周日在我父母家人很多。"
+       "Yo vivo sola, pero canto. Mi vecina lo sabe.",
+       "I live alone, but I sing. My neighbour knows.",
+       "Ich wohne allein, aber ich singe. Meine Nachbarin weiß das.",
+       "我一个人住，但我爱唱歌。邻居都知道。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "¡Anda!",
-       "Well, well!",
-       "Ach was!",
-       "哎呀！"
+       "En casa de mis padres es mi primo Pablo, con su clarinete.",
+       "At my parents' house it is my cousin Pablo, with his clarinet.",
+       "Bei meinen Eltern ist es mein Cousin Pablo mit seiner Klarinette.",
+       "在我爸妈家是我表哥巴勃罗，吹他的单簧管。"
       ],
       [
-       "Yo vivo con mis libros, que ocupan por tres.",
-       "I live with my books, which take up space for three.",
-       "Ich lebe mit meinen Büchern, die Platz für drei brauchen.",
-       "我和我的书住在一起，它们占了三个人的地方。"
+       "¡Ja, ja! Los domingos no nos gana nadie.",
+       "Ha ha! On Sundays nobody beats us.",
+       "Haha! Sonntags sind wir nicht zu schlagen.",
+       "哈哈！星期天没人比得过我们家。"
       ],
       [
-       "Así se imagina uno el ruido de la cocina.",
-       "That is how you picture the noise in the kitchen.",
-       "So stellt man sich den Lärm in der Küche vor.",
-       "这样就能想象厨房里的热闹了。"
+       "A mí me gusta un poco de ruido en casa.",
+       "I like a little noise at home.",
+       "Ich mag ein bisschen Lärm zu Hause.",
+       "我喜欢家里有点声音。"
       ]
      ]
     },
@@ -754,10 +852,10 @@
      "id": "s2",
      "say": [
       [
-       "¿Quién llega primero a la mesa?",
-       "Who gets to the table first?",
-       "Wer sitzt als Erstes am Tisch?",
-       "谁最先坐到桌边？"
+       "¿Quién llega primero a la mesa para comer?",
+       "Who gets to the table first at mealtimes?",
+       "Wer ist beim Essen zuerst am Tisch?",
+       "吃饭时谁最先到饭桌？"
       ]
      ],
      "again": [
@@ -782,10 +880,10 @@
        ],
        "react": [
         [
-         "¡Ja! El mejor sitio.",
-         "Ha! The best spot.",
-         "Ha! Der beste Platz.",
-         "哈！最好的位置。"
+         "¡Ja, ja! Yo también. Tengo siempre hambre.",
+         "Ha ha! Me too. I am always hungry.",
+         "Haha! Ich auch. Ich habe immer Hunger.",
+         "哈哈！我也是。我总是饿。"
         ]
        ],
        "next": "@end"
@@ -806,10 +904,10 @@
        ],
        "react": [
         [
-         "¡Anda, qué puntual!",
-         "Well, how punctual!",
-         "Na, wie pünktlich!",
-         "哟，真准时！"
+         "¡Como mi padre! Él come el pan antes que nadie.",
+         "Like my father! He eats the bread before anyone else.",
+         "Wie mein Vater! Er isst das Brot vor allen anderen.",
+         "像我爸爸！他比谁都先吃面包。"
         ]
        ],
        "next": "@end"
@@ -822,15 +920,14 @@
         "todos juntos",
         "no hay orden",
         "cada uno cuando puede",
-        "no tenemos mesa",
         "depende"
        ],
        "react": [
         [
-         "Sin orden se come más relajado.",
-         "Without order you eat more relaxed.",
-         "Ohne Ordnung isst man entspannter.",
-         "没有次序吃得更放松。"
+         "¡Ja, ja! En mi casa hay que llamar tres veces.",
+         "Ha ha! In my family you have to call three times.",
+         "Haha! Bei uns muss man dreimal rufen.",
+         "哈哈！我们家得喊三遍。"
         ]
        ],
        "next": "@end"
@@ -841,31 +938,31 @@
      ],
      "back": [
       [
-       "En mi familia llega primero mi padre, siempre con hambre.",
-       "In my family my father gets there first, always hungry.",
-       "Bei uns ist mein Vater als Erster da, immer hungrig.",
-       "我家总是爸爸先到，总是饿着肚子。"
+       "En casa de mis padres, mi padre. ¡Siempre tiene hambre!",
+       "At my parents' house, my father. He is always hungry!",
+       "Bei meinen Eltern mein Vater. Er hat immer Hunger!",
+       "在我爸妈家是我爸爸。他总是饿！"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Ah, claro.",
-       "Ah, of course.",
-       "Ach, klar.",
-       "啊，当然。"
+       "¡Ja, ja! Yo llego cuando huele a paella.",
+       "Ha ha! I arrive when it smells of paella.",
+       "Haha! Ich komme, wenn es nach Paella riecht.",
+       "哈哈！我一闻到海鲜饭香就来。"
       ],
       [
-       "En mi mesa el último es siempre mi primo Pablo.",
-       "At my table the last one is always my cousin Pablo.",
-       "An meinem Tisch kommt immer mein Cousin Pablo als Letzter.",
-       "在我的饭桌上，最后到的总是我表哥巴勃罗。"
+       "En mi familia el último es mi primo Pablo.",
+       "In my family the last one is my cousin Pablo.",
+       "In meiner Familie kommt mein Cousin Pablo als Letzter.",
+       "我们家最后到的是我表哥巴勃罗。"
       ],
       [
-       "Eso lo sabe toda la mesa, seguro.",
-       "The whole table knows that, surely.",
-       "Das weiß der ganze Tisch bestimmt.",
-       "全桌人肯定都知道。"
+       "Ah, vale. Yo pongo la mesa y me siento la última.",
+       "Ah, okay. I lay the table and sit down last.",
+       "Ah, okay. Ich decke den Tisch und setze mich als Letzte.",
+       "哦，这样。我摆桌子，最后才坐下。"
       ]
      ]
     }

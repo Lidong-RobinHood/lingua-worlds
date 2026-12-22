@@ -29,16 +29,16 @@
     ],
     "react": [
      [
-      "Mi abuela Lola también cocinaba cantando.",
-      "My grandmother Lola also cooked while singing.",
-      "Meine Oma Lola hat auch singend gekocht.",
-      "我奶奶洛拉做饭时也会唱歌。"
+      "¡Ay, los abuelos! La mía, Lola, cantaba mientras cocinaba.",
+      "Ah, grandparents! Mine, Lola, used to sing while she cooked.",
+      "Ach, Großeltern! Meine Oma Lola hat beim Kochen gesungen.",
+      "哎，爷爷奶奶！我奶奶洛拉以前边做饭边唱歌。"
      ],
      [
-      "Los abuelos guardan las mejores historias de la familia.",
-      "Grandparents keep the best family stories.",
-      "Großeltern bewahren die besten Familiengeschichten.",
-      "爷爷奶奶藏着家里最好的故事。"
+      "¡Qué bonito! Yo a mi abuela Lola la llamaba para todo.",
+      "How lovely! I used to call my grandma Lola about everything.",
+      "Wie schön! Ich habe meine Oma Lola wegen allem angerufen.",
+      "真好！我以前什么事都打电话找奶奶洛拉。"
      ]
     ],
     "next": "s1",
@@ -55,10 +55,10 @@
     ],
     "reactNeg": [
      [
-      "Entonces no los ves tanto como querrías.",
-      "Then you do not see them as much as you would like.",
-      "Dann siehst du sie nicht so oft, wie du möchtest.",
-      "那你没能经常见到他们。"
+      "Ya, no siempre se puede. Yo me acuerdo mucho de la mía.",
+      "Right, it is not always possible. I think of mine a lot.",
+      "Ja, das geht nicht immer. Ich denke oft an meine.",
+      "嗯，不是总能如愿。我常想起我奶奶。"
      ]
     ]
    },
@@ -88,18 +88,18 @@
      "id": "s1",
      "say": [
       [
-       "¿Qué le gusta hacer en su tiempo libre?",
-       "What does your grandmother like doing in her free time?",
-       "Was macht deine Oma gern in ihrer Freizeit?",
-       "她空闲的时候喜欢做什么？"
+       "¿Y qué les gusta hacer a tus abuelos en su tiempo libre?",
+       "And what do your grandparents like doing in their free time?",
+       "Und was machen deine Großeltern gern in ihrer Freizeit?",
+       "你的爷爷奶奶空闲时喜欢做什么？"
       ]
      ],
      "again": [
       [
-       "¿Qué hace durante el día?",
-       "What does she do during the day?",
-       "Was macht sie den Tag über?",
-       "她白天都做些什么？"
+       "¿Qué hacen durante el día?",
+       "What do they do during the day?",
+       "Was machen sie tagsüber?",
+       "他们白天做什么？"
       ]
      ],
      "expects": [
@@ -116,10 +116,10 @@
        ],
        "react": [
         [
-         "Garantía total.",
-         "Total guarantee.",
-         "Volle Garantie.",
-         "绝对有保证。"
+         "¡Mmm! Y seguro que siempre te ponen otro plato.",
+         "Mmm! And I bet they always give you a second helping.",
+         "Mmm! Und bestimmt bekommst du immer noch einen Teller.",
+         "嗯！肯定总要再给你盛一盘。"
         ]
        ],
        "next": "s2"
@@ -131,17 +131,18 @@
         "las plantas",
         "la jardinería",
         "cuida su jardín",
-        "pasea",
-        "sale a caminar",
         "la huerta",
-        "el campo"
+        "el campo",
+        "trabajar en el huerto",
+        "cuidar las plantas",
+        "cuidan el jardín"
        ],
        "react": [
         [
-         "Olor a tierra mojada.",
-         "The smell of wet earth.",
-         "Duft nasser Erde.",
-         "湿泥土的味道。"
+         "¡Qué envidia! A mí se me mueren hasta los geranios.",
+         "I am jealous! Even my geraniums die on me.",
+         "Da bin ich neidisch! Mir gehen sogar die Geranien ein.",
+         "真羡慕！我连天竺葵都养不活。"
         ]
        ],
        "next": "s2"
@@ -160,10 +161,31 @@
        ],
        "react": [
         [
-         "Tiene su mérito.",
-         "That has its merit.",
-         "Das hat was.",
-         "这也不容易。"
+         "Ese plan lo firmo yo ahora mismo.",
+         "I would sign up for that right now.",
+         "Das würde ich sofort auch machen.",
+         "这样的日子我现在就想过。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "pasear",
+        "pasean",
+        "pasea",
+        "sale a caminar",
+        "caminar",
+        "dar un paseo",
+        "salir a pasear"
+       ],
+       "react": [
+        [
+         "¡Mira! Hay abuelos que andan más que yo.",
+         "Look at that! Some grandparents walk more than I do.",
+         "Sieh an! Manche Großeltern laufen mehr als ich.",
+         "瞧！有些爷爷奶奶走得比我还多。"
         ]
        ],
        "next": "s2"
@@ -174,31 +196,31 @@
      ],
      "back": [
       [
-       "A mi abuela Lola le gustaba leer y cantar en la cocina.",
-       "My grandmother Lola liked reading and singing in the kitchen.",
-       "Meine Oma Lola las gern und sang in der Küche.",
-       "我奶奶洛拉喜欢读书，在厨房里唱歌。"
+       "A mi abuela Lola le gustaba cantar boleros y leer en la cocina.",
+       "My grandma Lola liked singing boleros and reading in the kitchen.",
+       "Meine Oma Lola hat gern Boleros gesungen und in der Küche gelesen.",
+       "我奶奶洛拉喜欢唱波莱罗，在厨房里看书。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Ni tan mal.",
-       "Not bad.",
-       "Gar nicht schlecht.",
-       "还不错。"
+       "Mi abuela ponía la radio por la mañana y ya no paraba.",
+       "My grandma put the radio on in the morning and never stopped.",
+       "Meine Oma hat morgens das Radio angemacht und war nicht mehr zu bremsen.",
+       "我奶奶早上一打开收音机就忙个不停。"
       ],
       [
-       "A mi abuela Lola le encantaba tener la radio puesta.",
-       "My grandmother Lola loved having the radio on.",
-       "Meine Oma Lola liebte es, das Radio laufen zu haben.",
-       "我奶奶洛拉爱开着收音机。"
+       "¡Anda! La mía, cuando no cocinaba, escribía en su cuaderno.",
+       "Oh! When mine was not cooking, she wrote in her notebook.",
+       "Ach! Wenn meine nicht kochte, schrieb sie in ihr Heft.",
+       "哎呀！我奶奶不做饭时就在笔记本上写东西。"
       ],
       [
-       "Seguro que ella lo hace con mucho gusto.",
-       "She surely does it with great pleasure.",
-       "Sie macht es bestimmt mit viel Freude.",
-       "她一定做得很开心。"
+       "Ya me caen bien, tus abuelos.",
+       "I like your grandparents already.",
+       "Deine Großeltern sind mir schon sympathisch.",
+       "我已经喜欢上你的爷爷奶奶了。"
       ]
      ]
     },
@@ -206,99 +228,116 @@
      "id": "s2",
      "say": [
       [
-       "¿Los visitas a menudo?",
-       "Do you visit them often?",
-       "Besuchst du sie oft?",
-       "你常去看他们吗？"
+       "¿Y cuándo vas a verlos otra vez?",
+       "And when are you going to see them again?",
+       "Und wann siehst du sie wieder?",
+       "你什么时候再去看他们？"
       ]
      ],
      "again": [
       [
-       "¿Cada cuánto los ves?",
-       "How often do you see them?",
-       "Wie oft siehst du sie?",
-       "你隔多久见他们一次？"
+       "¿Tienes ya plan para la próxima visita?",
+       "Do you have a plan for the next visit yet?",
+       "Hast du schon einen Plan für den nächsten Besuch?",
+       "下次什么时候去，有打算了吗？"
       ]
      ],
      "expects": [
       {
-       "id": "often",
-       "answer": "yes",
+       "id": "soon",
        "examples": [
-        "sí",
-        "sí, a menudo",
-        "cada semana",
-        "todos los domingos",
-        "casi cada día",
-        "vivimos juntos",
-        "los veo mucho",
-        "todos los fines de semana"
+        "pronto",
+        "este domingo",
+        "el fin de semana",
+        "mañana",
+        "esta semana",
+        "el domingo que viene",
+        "hoy",
+        "vivimos juntos"
        ],
        "react": [
         [
-         "Cuánto cariño.",
-         "So much affection.",
-         "So viel Zuneigung.",
-         "好多疼爱。"
+         "¡Qué bien suena! Seguro que ya están pensando en la comida.",
+         "That sounds lovely! I bet they are already thinking about the food.",
+         "Klingt schön! Bestimmt denken sie schon ans Essen.",
+         "真好！他们肯定已经在想做什么饭了。"
         ]
        ],
        "next": "s3"
       },
       {
-       "id": "seldom",
-       "answer": "no",
+       "id": "later",
        "examples": [
-        "no",
-        "no mucho",
-        "casi nunca",
-        "una vez al año",
+        "en verano",
+        "en Navidad",
+        "el año que viene",
         "en vacaciones",
+        "dentro de unos meses",
         "viven lejos",
-        "muy poco",
-        "solo en Navidad"
+        "tarde, viven en otro país"
        ],
        "react": [
         [
-         "Pues cuando os veis, será fiesta.",
-         "Then when you meet, it will be a celebration.",
-         "Dann wird es ein Fest, wenn ihr euch seht.",
-         "那见面时就是节日。"
+         "Uf, eso es mucho tiempo. Una llamada larga les va a encantar.",
+         "Oh, that is a long time. They will love a long phone call.",
+         "Uff, das ist lange hin. Über einen langen Anruf freuen sie sich bestimmt.",
+         "哎，还要好久。打个长长的电话，他们一定高兴。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "todavía no lo sé",
+        "cuando pueda",
+        "no tengo ni idea",
+        "ya veremos",
+        "no hay plan"
+       ],
+       "react": [
+        [
+         "Bueno, a los abuelos les gustan mucho las sorpresas.",
+         "Well, grandparents love surprises.",
+         "Na ja, Großeltern lieben Überraschungen.",
+         "没关系，爷爷奶奶最喜欢惊喜了。"
         ]
        ],
        "next": "s3"
       }
      ],
      "takes": [
-      "time",
-      "place"
+      "time"
      ],
      "back": [
       [
-       "Yo voy a ver a mis padres todos los domingos.",
-       "I go to see my parents every Sunday.",
-       "Ich besuche meine Eltern jeden Sonntag.",
-       "我每个周日去看我父母。"
+       "Yo a mi abuela la veía los domingos. Ahora los domingos veo a mis padres.",
+       "I used to see my grandma on Sundays. Now I see my parents on Sundays.",
+       "Meine Oma habe ich sonntags gesehen. Jetzt sehe ich sonntags meine Eltern.",
+       "我以前星期天去看奶奶。现在星期天去看爸妈。"
       ]
      ],
      "then": "s3",
      "taken": [
       [
-       "Pues sí.",
-       "Well, yes.",
-       "Na ja.",
-       "是啊。"
+       "A mi abuela siempre le parecía demasiado tarde.",
+       "For my grandma it was always too late.",
+       "Meiner Oma war es immer zu spät.",
+       "我奶奶总嫌太晚。"
       ],
       [
-       "Yo voy a casa de mis padres cada domingo, con paella o sin ella.",
-       "I go to my parents' every Sunday, with or without paella.",
-       "Ich gehe jeden Sonntag zu meinen Eltern, mit oder ohne Paella.",
-       "我每周日去父母家，有没有海鲜饭都去。"
+       "Mi abuela me esperaba siempre con una tortilla.",
+       "My grandma always had an omelette waiting for me.",
+       "Meine Oma hat immer mit einer Tortilla auf mich gewartet.",
+       "我奶奶总是做好土豆饼等着我。"
       ],
       [
-       "Una visita corta también se agradece.",
-       "A short visit is appreciated too.",
-       "Auch ein kurzer Besuch wird geschätzt.",
-       "短暂的探望也让人感激。"
+       "Yo a la mía le llevaba flores del mercado.",
+       "I used to take mine flowers from the market.",
+       "Ich habe meiner immer Blumen vom Markt mitgebracht.",
+       "我以前总从市场给奶奶带花。"
       ]
      ]
     },
@@ -306,18 +345,18 @@
      "id": "s3",
      "say": [
       [
-       "¿Qué te cuenta cuando os veis?",
-       "What does she tell you when you meet?",
-       "Was erzählt sie dir, wenn ihr euch seht?",
-       "你们见面时她跟你讲什么？"
+       "¿De qué habláis cuando os veis?",
+       "What do you talk about when you see each other?",
+       "Worüber redet ihr, wenn ihr euch seht?",
+       "你们见面时聊什么？"
       ]
      ],
      "again": [
       [
-       "¿De qué hablan los dos?",
-       "What do you two talk about?",
-       "Worüber sprecht ihr beide?",
-       "你们俩聊些什么？"
+       "¿Qué te cuentan?",
+       "What do they tell you?",
+       "Was erzählen sie dir?",
+       "他们跟你讲些什么？"
       ]
      ],
      "expects": [
@@ -335,10 +374,10 @@
        ],
        "react": [
         [
-         "Se queda grabado.",
-         "It stays recorded.",
-         "Das bleibt hängen.",
-         "会一直记着。"
+         "¡Me encantan esas historias! Yo las pedía hasta tres veces.",
+         "I love those stories! I used to ask for them three times over.",
+         "Ich liebe solche Geschichten! Ich wollte sie bis zu dreimal hören.",
+         "我最爱听这些故事！以前我能缠着奶奶讲三遍。"
         ]
        ],
        "next": "@end"
@@ -356,10 +395,10 @@
        ],
        "react": [
         [
-         "Lo mío eran las recetas, claro.",
-         "Mine were the recipes, of course.",
-         "Bei mir waren es natürlich die Rezepte.",
-         "我这边当然是食谱。"
+         "¡Ja, ja! Todos los abuelos preguntan si comes bien.",
+         "Ha ha! All grandparents ask if you are eating well.",
+         "Haha! Alle Großeltern fragen, ob du gut isst.",
+         "哈哈！所有爷爷奶奶都会问你吃得好不好。"
         ]
        ],
        "next": "@end"
@@ -378,10 +417,10 @@
        ],
        "react": [
         [
-         "Estar ya es mucho.",
-         "Being there is a lot.",
-         "Da zu sein ist viel.",
-         "在场已经很多。"
+         "También está bien. Yo con mi abuela pelaba judías sin decir nada.",
+         "That is fine too. My grandma and I used to shell beans without a word.",
+         "Auch schön. Ich habe mit meiner Oma Bohnen geputzt, ohne ein Wort zu sagen.",
+         "那也挺好。我以前和奶奶一起剥豆子，什么也不说。"
         ]
        ],
        "next": "@end"
@@ -392,31 +431,31 @@
      ],
      "back": [
       [
-       "A mí mi abuela me contaba sus viajes.",
-       "My grandmother told me about her trips.",
-       "Meine Oma hat mir von ihren Reisen erzählt.",
-       "我奶奶给我讲她的旅行。"
+       "Mi abuela me contaba sus viajes, siempre con algún detalle nuevo.",
+       "My grandma told me about her travels, always with some new detail.",
+       "Meine Oma hat mir von ihren Reisen erzählt, immer mit einem neuen Detail.",
+       "奶奶给我讲她的旅行，每次都有新的细节。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Fíjate.",
-       "Imagine that.",
-       "Stell dir vor.",
-       "你看。"
+       "La mía empezaba con una receta y acababa hablando de Sevilla.",
+       "Mine started with a recipe and ended up talking about Seville.",
+       "Meine fing mit einem Rezept an und redete am Ende über Sevilla.",
+       "我奶奶从一道菜谱开始，最后讲到塞维利亚。"
       ],
       [
-       "Mi abuela me contaba cosas de su pueblo con todo detalle.",
-       "My grandmother told me things about her village in great detail.",
-       "Meine Oma erzählte mir sehr detailliert von ihrem Dorf.",
-       "我奶奶会把村子里的事讲得很详细。"
+       "Yo ahora tengo mil preguntas para mi abuela, fíjate.",
+       "Now I have a thousand questions for my grandma, you see.",
+       "Heute hätte ich tausend Fragen an meine Oma, stell dir vor.",
+       "你看，我现在有一千个问题想问奶奶。"
       ],
       [
-       "Se me ocurre que un día lo contarás tú.",
-       "It occurs to me that one day you will be the one telling it.",
-       "Ich glaube, eines Tages erzählst du es selbst.",
-       "我想有一天你也会讲给别人听。"
+       "Ay, qué ganas de una tarde así, con café y galletas.",
+       "Oh, I would love an afternoon like that, with coffee and biscuits.",
+       "Ach, ich hätte Lust auf so einen Nachmittag, mit Kaffee und Keksen.",
+       "哎，真想过这样一个下午，有咖啡和饼干。"
       ]
      ]
     }
@@ -447,16 +486,16 @@
     ],
     "react": [
      [
-      "Una sobremesa larga, qué envidia.",
-      "A long chat after the meal, how enviable.",
-      "Ein langes Beisammensein nach dem Essen, wie beneidenswert.",
-      "饭后聊很久，好羡慕。"
+      "¡Como nosotros! Yo los domingos como en casa de mis padres.",
+      "Just like us! On Sundays I eat at my parents' house.",
+      "Wie bei uns! Ich esse sonntags bei meinen Eltern.",
+      "跟我们一样！我星期天在爸妈家吃饭。"
      ],
      [
-      "Yo como en casa de mis padres los domingos.",
-      "I eat at my parents' place on Sundays.",
-      "Ich esse sonntags bei meinen Eltern.",
-      "我每个周日在父母家吃饭。"
+      "¡Eso me gusta! En mi casa la comida del domingo dura hasta las cinco.",
+      "I like that! In my family Sunday lunch lasts until five.",
+      "Das gefällt mir! Bei uns dauert das Sonntagsessen bis fünf.",
+      "这我喜欢！我们家星期天的午饭能吃到五点。"
      ]
     ],
     "next": "s1",
@@ -482,10 +521,10 @@
     ],
     "reactNeg": [
      [
-      "Los horarios, que nunca coinciden.",
-      "Timetables, which never match.",
-      "Die Zeitpläne, die nie zusammenpassen.",
-      "时间表总是对不上。"
+      "Ya, juntar a todos no es fácil. En mi casa solo pasa los domingos.",
+      "Right, getting everyone together is not easy. With us it only happens on Sundays.",
+      "Ja, alle zusammenzubringen ist nicht leicht. Bei uns klappt das nur sonntags.",
+      "嗯，把大家凑齐不容易。我们家也只有星期天才行。"
      ]
     ]
    },
@@ -543,10 +582,10 @@
        ],
        "react": [
         [
-         "Sabe a casa.",
-         "It tastes of home.",
-         "Das schmeckt nach Zuhause.",
-         "有家的味道。"
+         "¡Mmm! La comida de casa. En la mía las recetas son de mi abuela.",
+         "Mmm! Home cooking. In my family the recipes come from my grandma.",
+         "Mmm! Hausgemachtes Essen. Bei uns sind die Rezepte von meiner Oma.",
+         "嗯！家里的味道。我们家的菜谱都是奶奶的。"
         ]
        ],
        "next": "s2"
@@ -565,10 +604,10 @@
        ],
        "react": [
         [
-         "¡Anda! Con público.",
-         "Well! With an audience.",
-         "Na! Mit Publikum.",
-         "哎！还有观众。"
+         "¡Mira qué bien! Mi padre hace el fuego y luego opina.",
+         "How nice! My father makes the fire and then gives his opinions.",
+         "Wie schön! Mein Vater macht das Feuer und gibt dann Ratschläge.",
+         "真好！我爸爸生完火就在旁边指点。"
         ]
        ],
        "next": "s2"
@@ -580,17 +619,35 @@
         "todos ayudamos",
         "entre todos",
         "cada uno hace algo",
-        "yo",
-        "yo cocino",
-        "cocino yo",
         "lo hacemos entre todos"
        ],
        "react": [
         [
-         "Pues eso es medio trabajo hecho.",
-         "Then that is half the work done.",
-         "Dann ist die halbe Arbeit getan.",
-         "那就省了一半活儿。"
+         "Así da gusto. Y luego friegan todos, ¡espero!",
+         "That is how it should be. And then everyone washes up, I hope!",
+         "So macht es Spaß. Und danach spülen alle ab, hoffe ich!",
+         "这样才好。然后大家一起洗碗，但愿吧！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "me",
+       "examples": [
+        "yo",
+        "yo cocino",
+        "cocino yo",
+        "siempre yo",
+        "normalmente yo",
+        "yo, claro",
+        "casi siempre cocino yo"
+       ],
+       "react": [
+        [
+         "¡Anda, como yo! Entonces te toca descansar en la sobremesa.",
+         "Oh, like me! Then you get to rest after the meal.",
+         "Ach, wie ich! Dann darfst du nach dem Essen ausruhen.",
+         "哎，跟我一样！那饭后就该你休息了。"
         ]
        ],
        "next": "s2"
@@ -601,31 +658,31 @@
      ],
      "back": [
       [
-       "Los domingos mi padre enciende la leña y yo hago la paella.",
-       "On Sundays my father lights the fire and I make the paella.",
-       "Sonntags macht mein Vater das Feuer an und ich koche die Paella.",
-       "周日爸爸生火，我来做海鲜饭。"
+       "Los domingos mi padre hace el fuego y yo hago la paella.",
+       "On Sundays my father makes the fire and I make the paella.",
+       "Sonntags macht mein Vater das Feuer und ich mache die Paella.",
+       "星期天我爸爸生火，我做海鲜饭。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Ajá, qué reparto.",
-       "Aha, what a division of labour.",
-       "Aha, was für eine Aufgabenteilung.",
-       "嗯，这分工不错。"
+       "En mi casa hay una ley: el que no cocina, friega.",
+       "In my family there is a law: whoever does not cook washes up.",
+       "Bei uns gibt es ein Gesetz: Wer nicht kocht, spült.",
+       "我们家有条规矩：谁不做饭谁洗碗。"
       ],
       [
-       "En mi casa el que no cocina friega, es la ley.",
-       "At my place whoever does not cook washes up, that is the law.",
-       "Bei uns spült der, der nicht kocht, das ist das Gesetz.",
-       "在我家，不做饭的人就洗碗，这是规矩。"
+       "En la mía siempre hay alguien que prueba la salsa antes de tiempo.",
+       "In mine there is always someone tasting the sauce too early.",
+       "Bei uns probiert immer jemand zu früh die Soße.",
+       "我们家总有人提前偷尝酱汁。"
       ],
       [
-       "Y siempre hay uno que prueba la salsa antes de tiempo.",
-       "And there is always one who tastes the sauce too early.",
-       "Und immer gibt es einen, der die Soße zu früh probiert.",
-       "总有个人提前偷尝酱汁。"
+       "Ya me está entrando hambre.",
+       "I am getting hungry already.",
+       "Ich bekomme schon Hunger.",
+       "我都开始饿了。"
       ]
      ]
     },
@@ -662,10 +719,10 @@
        ],
        "react": [
         [
-         "Me entra hambre.",
-         "It makes me hungry.",
-         "Da bekomme ich Hunger.",
-         "听得我饿了。"
+         "¡Uy, qué hambre! De eso yo repito siempre.",
+         "Oh, I am hungry now! I always have seconds of that.",
+         "Oh, da kriege ich Hunger! Davon nehme ich immer nach.",
+         "哎呀，好饿！这个我总要再来一份。"
         ]
        ],
        "next": "s3"
@@ -678,16 +735,14 @@
         "el pastel",
         "el flan",
         "el helado",
-        "las galletas",
-        "la fruta",
-        "el café"
+        "las galletas"
        ],
        "react": [
         [
-         "Lo dulce, al final.",
-         "The sweet, at the end.",
-         "Das Süße am Ende.",
-         "甜的留到最后。"
+         "¡Eso! Yo siempre dejo sitio para el postre.",
+         "Exactly! I always leave room for dessert.",
+         "Genau! Ich lasse immer Platz für den Nachtisch.",
+         "对！我总会给甜点留点肚子。"
         ]
        ],
        "next": "s3"
@@ -706,10 +761,10 @@
        ],
        "react": [
         [
-         "Lo sencillo, nunca falla.",
-         "Simple, never fails.",
-         "Das Einfache klappt immer.",
-         "简单的从不出错。"
+         "¡Ja, ja! A mí ponme pan y queso y ya no me levanto.",
+         "Ha ha! Give me bread and cheese and I am not getting up.",
+         "Haha! Gib mir Brot und Käse, und ich stehe nicht mehr auf.",
+         "哈哈！给我面包和奶酪，我就不起来了。"
         ]
        ],
        "next": "s3"
@@ -720,31 +775,31 @@
      ],
      "back": [
       [
-       "En casa de mis padres nunca falta el pan con tomate.",
-       "At my parents' there is always bread with tomato.",
-       "Bei meinen Eltern fehlt nie das Brot mit Tomate.",
-       "我父母家桌上总有抹番茄的面包。"
+       "En casa de mis padres siempre hay pan con tomate.",
+       "At my parents' house there is always bread with tomato.",
+       "Bei meinen Eltern gibt es immer Brot mit Tomate.",
+       "我爸妈家总有番茄面包。"
       ]
      ],
      "then": "s3",
      "taken": [
       [
-       "Mira por dónde.",
-       "Look at that.",
-       "Sieh mal an.",
-       "看看这个。"
+       "¡Qué rico! Apúntame para el domingo.",
+       "Yum! Put me down for Sunday.",
+       "Lecker! Schreib mich für Sonntag auf.",
+       "真香！星期天算我一个。"
       ],
       [
-       "En mi casa se arma jaleo si falta el pan.",
-       "At my place there is a fuss if the bread is missing.",
-       "Bei uns gibt es Aufruhr, wenn das Brot fehlt.",
-       "在我家，没面包就会闹起来。"
+       "En mi casa, si falta el pan, mi padre protesta.",
+       "In my family, if there is no bread, my father complains.",
+       "Bei uns beschwert sich mein Vater, wenn das Brot fehlt.",
+       "我们家要是没面包，我爸爸就要抗议。"
       ],
       [
-       "Esa mesa debe de oler muy bien.",
-       "That table must smell very good.",
-       "Dieser Tisch muss sehr gut riechen.",
-       "那张桌子一定香气扑鼻。"
+       "¡Mmm! Y yo aquí con un bocadillo.",
+       "Mmm! And here I am with a sandwich.",
+       "Mmm! Und ich sitze hier mit einem belegten Brot.",
+       "嗯！而我这儿只有个三明治。"
       ]
      ]
     },
@@ -781,10 +836,10 @@
        ],
        "react": [
         [
-         "Ah, la crónica familiar completa.",
-         "Ah, the complete family chronicle.",
-         "Ach, die komplette Familienchronik.",
-         "啊，全套家庭新闻。"
+         "Igual que nosotros. Con el café ya sabemos la vida de todos.",
+         "Same as us. By coffee we know everyone's life.",
+         "Wie bei uns. Beim Kaffee wissen wir schon alles von allen.",
+         "跟我们一样。喝咖啡时，大家的事就都知道了。"
         ]
        ],
        "next": "@end"
@@ -796,17 +851,16 @@
         "de la comida",
         "de recetas",
         "de lo que comemos",
-        "del tiempo",
-        "del fútbol",
-        "de deporte",
-        "de viajes"
+        "de cocina",
+        "de la próxima comida",
+        "de lo que vamos a cenar"
        ],
        "react": [
         [
-         "Hablar de comer mientras se come, qué lujo.",
-         "Talking about eating while eating, what a luxury.",
-         "Beim Essen über das Essen zu reden, was für ein Luxus.",
-         "边吃边聊吃，真奢侈。"
+         "¡Ja, ja! Nosotros en el postre ya hablamos de la cena.",
+         "Ha ha! By dessert we are already talking about dinner.",
+         "Haha! Wir reden beim Nachtisch schon übers Abendessen.",
+         "哈哈！我们吃甜点时就开始聊晚饭了。"
         ]
        ],
        "next": "@end"
@@ -825,10 +879,31 @@
        ],
        "react": [
         [
-         "Sin hablar, también.",
-         "Without talking, too.",
-         "Auch ohne Reden.",
-         "不说话也行。"
+         "¡Madre mía, qué paz! En mi casa eso es imposible.",
+         "Goodness, how peaceful! In my family that is impossible.",
+         "Meine Güte, wie ruhig! Bei uns ist das unmöglich.",
+         "我的天，真清静！在我们家可不可能。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "hobby",
+       "examples": [
+        "del fútbol",
+        "de fútbol",
+        "de deporte",
+        "de viajes",
+        "del tiempo",
+        "de películas",
+        "de música"
+       ],
+       "react": [
+        [
+         "En mi casa con ese tema hablan todos a la vez.",
+         "In my family everyone talks at once about that.",
+         "Bei uns reden bei dem Thema alle gleichzeitig.",
+         "我们家一聊这个，大家就一起说。"
         ]
        ],
        "next": "@end"
@@ -839,31 +914,31 @@
      ],
      "back": [
       [
-       "En mi familia se habla de la comida mientras se come.",
-       "In my family we talk about the food while we eat.",
-       "In meiner Familie redet man beim Essen über das Essen.",
-       "我家一边吃一边聊吃的。"
+       "En mi familia se habla de comida mientras se come.",
+       "In my family we talk about food while we eat.",
+       "In meiner Familie redet man beim Essen über Essen.",
+       "我们家边吃边聊吃的。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Bueno, bueno.",
-       "Well, well.",
-       "Na, na.",
-       "好吧好吧。"
+       "¡Ja, ja! En la mía siempre sale el fútbol con el postre.",
+       "Ha ha! In mine, football always comes up with dessert.",
+       "Haha! Bei uns kommt zum Nachtisch immer Fußball dran.",
+       "哈哈！我们家一到甜点就聊足球。"
       ],
       [
-       "En la mía, después del postre, empiezan las discusiones de fútbol.",
-       "At mine, after dessert the football arguments start.",
-       "Bei mir fangen nach dem Nachtisch die Fußballdiskussionen an.",
-       "在我家，甜点后就开始争论足球。"
+       "Ya. Nosotros no nos levantamos hasta después del segundo café.",
+       "Right. We do not get up until after the second coffee.",
+       "Ja. Wir stehen erst nach dem zweiten Kaffee auf.",
+       "嗯。我们要喝完第二杯咖啡才离桌。"
       ],
       [
-       "Y nadie se levanta hasta que se acaba el café.",
-       "And nobody gets up until the coffee is finished.",
-       "Und keiner steht auf, bevor der Kaffee leer ist.",
-       "咖啡没喝完，谁也不起身。"
+       "Pues en la mía hablan todos y no escucha nadie.",
+       "Well, in mine everyone talks and nobody listens.",
+       "Bei uns reden alle und keiner hört zu.",
+       "我们家是人人都说，没人在听。"
       ]
      ]
     }
@@ -893,16 +968,16 @@
     ],
     "react": [
      [
-      "Una visita pone la casa patas arriba, pero compensa.",
-      "A visit turns the house upside down, but it is worth it.",
-      "Ein Besuch stellt das Haus auf den Kopf, aber es lohnt sich.",
-      "来客会把家里弄得乱糟糟，但很值得。"
+      "¡Visita en casa, qué ilusión! Yo el día antes limpio hasta debajo del sofá.",
+      "Visitors, how exciting! The day before, I even clean under the sofa.",
+      "Besuch, wie schön! Ich putze am Tag davor sogar unter dem Sofa.",
+      "有客人来，真开心！我前一天连沙发底下都会打扫。"
      ],
      [
-      "Cuando viene alguien de la familia, se limpia hasta lo que no se ve.",
-      "When family comes, you clean even what you cannot see.",
-      "Wenn jemand aus der Familie kommt, putzt man sogar, was man nicht sieht.",
-      "家里人要来，连看不见的地方也要打扫。"
+      "¡Anda, visita! Cuando viene mi madre, lo primero que mira es la nevera.",
+      "Oh, visitors! When my mother comes, the first thing she looks at is the fridge.",
+      "Oh, Besuch! Wenn meine Mutter kommt, schaut sie zuerst in den Kühlschrank.",
+      "哦，有客人！我妈妈一来，第一件事就是看冰箱。"
      ]
     ],
     "next": "s1",
@@ -920,10 +995,10 @@
     ],
     "reactNeg": [
      [
-      "Si no viene nadie, tendrás la casa para ti sola.",
-      "If nobody comes, you will have the house all to yourself.",
-      "Wenn niemand kommt, hast du das Haus ganz für dich.",
-      "如果没人来，你就能独享整个家。"
+      "Vaya. Bueno, otra vez será, y así no hay que limpiar tanto.",
+      "Oh dear. Well, another time, and at least there is less cleaning.",
+      "Schade. Na ja, ein andermal, und so muss man nicht so viel putzen.",
+      "哎呀。下次吧，这样也不用大扫除了。"
      ]
     ]
    },
@@ -953,18 +1028,18 @@
      "id": "s1",
      "say": [
       [
-       "¿Cuánto tiempo se van a quedar?",
-       "How long are they going to stay?",
-       "Wie lange werden sie bleiben?",
-       "他们打算待多久？"
+       "¿Cuánto va a durar la visita?",
+       "How long will the visit last?",
+       "Wie lange dauert der Besuch?",
+       "这次来住多久？"
       ]
      ],
      "again": [
       [
-       "¿Se quedan mucho o es una visita corta?",
-       "Do they stay long or is it a short visit?",
-       "Bleiben sie lange, oder ist es ein kurzer Besuch?",
-       "他们待很久，还是只是短暂来访？"
+       "¿Es una visita corta o de varios días?",
+       "Is it a short visit or several days?",
+       "Ist es ein kurzer Besuch oder für mehrere Tage?",
+       "是短短来一下，还是住好几天？"
       ]
      ],
      "expects": [
@@ -982,10 +1057,10 @@
        ],
        "react": [
         [
-         "Poco tiempo, entonces.",
-         "Little time, then.",
-         "Dann wenig Zeit.",
-         "那时间不多。"
+         "Se os va a pasar volando, ya verás.",
+         "It will fly by, you will see.",
+         "Die Zeit wird wie im Flug vergehen, du wirst sehen.",
+         "你看吧，时间会过得飞快。"
         ]
        ],
        "next": "s2"
@@ -1004,10 +1079,10 @@
        ],
        "react": [
         [
-         "¡Una semana!",
-         "A whole week!",
-         "Eine ganze Woche!",
-         "一整个星期！"
+         "¡Madre mía! Pues ve comprando café.",
+         "Goodness! Then start buying coffee.",
+         "Meine Güte! Dann kauf schon mal Kaffee.",
+         "我的天！那你赶紧多买点咖啡。"
         ]
        ],
        "next": "s2"
@@ -1019,31 +1094,31 @@
      ],
      "back": [
       [
-       "Cuando me visitan mis padres, se quedan un par de días.",
-       "When my parents visit me, they stay a couple of days.",
-       "Wenn meine Eltern mich besuchen, bleiben sie ein paar Tage.",
-       "我父母来看我时，会住几天。"
+       "Cuando vienen mis padres, dicen un día y se quedan tres.",
+       "When my parents come, they say one day and stay three.",
+       "Wenn meine Eltern kommen, sagen sie einen Tag und bleiben drei.",
+       "我爸妈来的时候，说住一天，结果住三天。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Pues vale.",
-       "All right then.",
-       "Na gut.",
-       "好吧。"
+       "Mis padres, por si acaso, traen comida para un mes.",
+       "My parents bring food for a month, just in case.",
+       "Meine Eltern bringen für alle Fälle Essen für einen Monat mit.",
+       "我爸妈以防万一，会带够吃一个月的东西来。"
       ],
       [
-       "Mis padres siempre dicen un día y se quedan tres.",
-       "My parents always say one day and stay three.",
-       "Meine Eltern sagen immer einen Tag und bleiben drei.",
-       "我父母总说待一天，结果住三天。"
+       "A mí el primer día se me va hablando en la cocina.",
+       "I spend the whole first day talking in the kitchen.",
+       "Ich verquatsche den ersten Tag immer in der Küche.",
+       "我第一天光在厨房聊天就过去了。"
       ],
       [
-       "Con eso ya se puede preparar la nevera.",
-       "With that you can already prepare the fridge.",
-       "Damit kann man schon den Kühlschrank vorbereiten.",
-       "这样就能准备冰箱了。"
+       "Bueno, con mi madre nunca se sabe: una vez perdió el tren a propósito.",
+       "Well, with my mother you never know: once she missed the train on purpose.",
+       "Bei meiner Mutter weiß man nie: Einmal hat sie den Zug absichtlich verpasst.",
+       "我妈妈可说不准：有一次她故意误了火车。"
       ]
      ]
     },
@@ -1051,18 +1126,18 @@
      "id": "s2",
      "say": [
       [
-       "¿Qué te gustaría enseñarles de tu ciudad?",
-       "What would you like to show them in your city?",
-       "Was möchtest du ihnen von deiner Stadt zeigen?",
-       "你想带他们看看你们城市的什么？"
+       "¿Qué te gustaría enseñar de tu ciudad?",
+       "What would you like to show them of your city?",
+       "Was würdest du gern von deiner Stadt zeigen?",
+       "你想带客人看看你的城市的什么？"
       ]
      ],
      "again": [
       [
-       "¿Adónde piensas llevarlos?",
-       "Where do you plan to take them?",
-       "Wohin willst du sie mitnehmen?",
-       "你打算带他们去哪里？"
+       "¿Adónde pensáis ir juntos?",
+       "Where are you thinking of going together?",
+       "Wohin wollt ihr zusammen gehen?",
+       "你们打算一起去哪儿？"
       ]
      ],
      "expects": [
@@ -1082,10 +1157,10 @@
        ],
        "react": [
         [
-         "Buena lista, no os va a sobrar tiempo.",
-         "Good list, you will not have time to spare.",
-         "Gute Liste, da bleibt euch keine Zeit übrig.",
-         "清单不错，时间可不够用。"
+         "¡Buen plan! Mi madre, además, se para en todos los escaparates.",
+         "Good plan! And my mother stops at every shop window.",
+         "Guter Plan! Meine Mutter bleibt noch dazu vor jedem Schaufenster stehen.",
+         "好主意！我妈妈还会在每个橱窗前停下来。"
         ]
        ],
        "next": "s3"
@@ -1104,10 +1179,10 @@
        ],
        "react": [
         [
-         "Por el estómago, qué buen camino.",
-         "Through the stomach, what a good way.",
-         "Durch den Magen, ein guter Weg.",
-         "从胃入手，好路子。"
+         "¡Eso es ir a lo importante! Con mi padre también funciona.",
+         "Straight to the important things! It works with my father too.",
+         "Gleich das Wichtigste! Bei meinem Vater klappt das auch.",
+         "直奔重点！这招对我爸爸也管用。"
         ]
        ],
        "next": "s3"
@@ -1126,10 +1201,10 @@
        ],
        "react": [
         [
-         "Sin plan salen las mejores sorpresas.",
-         "Without a plan come the best surprises.",
-         "Ohne Plan kommen die besten Überraschungen.",
-         "没计划反而有惊喜。"
+         "Tranquilidad. Yo tampoco preparo nada y acabamos siempre en el mercado.",
+         "Take it easy. I do not plan anything either and we always end up at the market.",
+         "Ganz ruhig. Ich plane auch nichts, und wir landen immer auf dem Markt.",
+         "别着急。我也什么都不安排，最后总是去了市场。"
         ]
        ],
        "next": "s3"
@@ -1141,31 +1216,31 @@
      ],
      "back": [
       [
-       "A mí me gusta llevar a mis visitas al mercado y al antiguo cauce del Turia.",
-       "I like to take my visitors to the market and the old Turia riverbed.",
-       "Ich nehme meine Gäste gern mit zum Markt und zum alten Turia-Flussbett.",
-       "我喜欢带客人去市场和图里亚旧河床。"
+       "Yo a mis padres los llevo al mercado y a pasear por el Turia.",
+       "I take my parents to the market and for a walk along the Turia.",
+       "Ich gehe mit meinen Eltern auf den Markt und am Turia spazieren.",
+       "我带爸妈去市场，再去图里亚公园散步。"
       ]
      ],
      "then": "s3",
      "taken": [
       [
-       "Anda, mira.",
-       "Well, look.",
-       "Na sieh mal.",
-       "来，看看。"
+       "Yo soy una guía malísima: siempre acabamos en una librería.",
+       "I am a terrible guide: we always end up in a bookshop.",
+       "Ich bin eine furchtbare Stadtführerin: Wir landen immer in einer Buchhandlung.",
+       "我是个糟糕的导游：最后总是逛进书店。"
       ],
       [
-       "Yo suelo empezar por el mercado, y luego ya veremos.",
-       "I usually start at the market, and then we will see.",
-       "Ich fange meistens auf dem Markt an, und dann sehen wir weiter.",
-       "我通常从市场开始，然后再看。"
+       "Conmigo hay que llevar zapatos cómodos. Mi padre siempre se queja.",
+       "With me you need comfortable shoes. My father always complains.",
+       "Mit mir braucht man bequeme Schuhe. Mein Vater beschwert sich immer.",
+       "跟我出门得穿舒服的鞋。我爸爸总是抱怨。"
       ],
       [
-       "Se ve que ya tienes el recorrido pensado.",
-       "You can see you already have the route in mind.",
-       "Man sieht, dass du die Route schon im Kopf hast.",
-       "看来你已经想好路线了。"
+       "Lo mejor es que yo, enseñando mi ciudad, también descubro cosas.",
+       "The best part is that I discover things too when I show my city.",
+       "Das Beste ist: Wenn ich meine Stadt zeige, entdecke ich selbst Neues.",
+       "最棒的是，带人逛我的城市，我自己也会有新发现。"
       ]
      ]
     },
@@ -1173,10 +1248,10 @@
      "id": "s3",
      "say": [
       [
-       "¿Y dónde van a dormir, en tu casa o en un hotel?",
-       "And where will they sleep, at your place or in a hotel?",
-       "Und wo werden sie schlafen, bei dir oder in einem Hotel?",
-       "他们住哪儿，住你家还是住酒店？"
+       "¿Y para dormir, tu casa o un hotel?",
+       "And for sleeping, your place or a hotel?",
+       "Und zum Schlafen, bei dir oder im Hotel?",
+       "晚上住你家还是住酒店？"
       ]
      ],
      "again": [
@@ -1202,10 +1277,10 @@
        ],
        "react": [
         [
-         "Un sofá o una cama de invitados, lo que haya.",
-         "A sofa or a guest bed, whatever there is.",
-         "Ein Sofa oder ein Gästebett, was eben da ist.",
-         "沙发或客床，有什么用什么。"
+         "¡Qué bien, desayuno en pijama para todos!",
+         "How nice, breakfast in pyjamas for everyone!",
+         "Wie schön, Frühstück im Schlafanzug für alle!",
+         "真好，大家可以穿着睡衣吃早饭！"
         ]
        ],
        "next": "@end"
@@ -1224,10 +1299,10 @@
        ],
        "react": [
         [
-         "Así nadie estorba.",
-         "That way nobody is in the way.",
-         "So steht keiner im Weg.",
-         "这样谁也不碍事。"
+         "Pues también es cómodo: cada uno con su baño.",
+         "That is comfortable too: everyone with their own bathroom.",
+         "Auch bequem: jeder mit eigenem Bad.",
+         "那也挺舒服：各有各的浴室。"
         ]
        ],
        "next": "@end"
@@ -1239,31 +1314,31 @@
      ],
      "back": [
       [
-       "A mis padres les gusta dormir en mi sofá, aunque sea incómodo.",
-       "My parents like to sleep on my sofa, even though it is uncomfortable.",
-       "Meine Eltern schlafen gern auf meinem Sofa, obwohl es unbequem ist.",
-       "我父母喜欢睡我的沙发，虽然不舒服。"
+       "Mis padres duermen en mi cama y yo en el sofá, que cruje.",
+       "My parents sleep in my bed and I sleep on the sofa, which creaks.",
+       "Meine Eltern schlafen in meinem Bett und ich auf dem Sofa, das knarrt.",
+       "爸妈睡我的床，我睡沙发，那沙发还吱吱响。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Hombre, claro.",
-       "Of course.",
-       "Na klar.",
-       "当然。"
+       "En mi casa el sofá ya tiene la forma de mi hermana.",
+       "In my flat the sofa already has my sister's shape.",
+       "Bei mir hat das Sofa schon die Form meiner Schwester.",
+       "我家沙发都睡出我姐姐的形状了。"
       ],
       [
-       "Una cama prestada y un desayuno rico, y todos contentos.",
-       "A borrowed bed and a good breakfast, and everyone is happy.",
-       "Ein geliehenes Bett und ein gutes Frühstück, und alle sind zufrieden.",
-       "借来的床加一顿好早餐，大家都高兴。"
+       "Bueno, lo importante es el café de la mañana todos juntos.",
+       "Well, the main thing is the morning coffee all together.",
+       "Na ja, Hauptsache, morgens gibt es zusammen Kaffee.",
+       "反正最要紧的是早上一起喝咖啡。"
       ],
       [
-       "Lo importante es que se queden a gusto.",
-       "The important thing is that they feel comfortable.",
-       "Hauptsache, sie fühlen sich wohl.",
-       "重要的是让他们住得舒心。"
+       "¡Pues a disfrutar! Ya me contarás.",
+       "Enjoy it, then! You will have to tell me about it.",
+       "Dann viel Spaß! Du musst mir davon erzählen.",
+       "那就好好享受！回头跟我说说。"
       ]
      ]
     }

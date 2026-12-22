@@ -27,16 +27,16 @@
     ],
     "react": [
      [
-      "Yo tengo muchos primos, casi todos en el pueblo de mi madre.",
-      "I have many cousins, almost all in my mother's village.",
-      "Ich habe viele Cousins und Cousinen, fast alle im Dorf meiner Mutter.",
-      "我有很多表亲，大多在我妈妈的村子里。"
+      "¡Yo tengo un montón de primos! En verano éramos una banda.",
+      "I have loads of cousins! In summer we were quite a gang.",
+      "Ich habe einen Haufen Cousins! Im Sommer waren wir eine richtige Bande.",
+      "我有一大堆表兄弟姐妹！夏天我们就是一伙儿。"
      ],
      [
-      "Los primos son como hermanos que se eligen menos.",
-      "Cousins are like siblings you chose less.",
-      "Cousins sind wie Geschwister, die man sich weniger ausgesucht hat.",
-      "表亲就像不是自己挑的兄弟姐妹。"
+      "¡Qué bien, los primos! El mío, Pablo, toca el clarinete.",
+      "Cousins, how nice! Mine, Pablo, plays the clarinet.",
+      "Wie schön, Cousins! Meiner, Pablo, spielt Klarinette.",
+      "有表兄弟真好！我表哥巴勃罗会吹单簧管。"
      ]
     ],
     "next": "s1",
@@ -50,10 +50,10 @@
     ],
     "reactNeg": [
      [
-      "Pues no tendrás a nadie con quien compartir secretos de familia.",
-      "Then you have nobody to share family secrets with.",
-      "Dann hast du niemanden, mit dem du Familiengeheimnisse teilen kannst.",
-      "那你就没有人可以分享家里的秘密了。"
+      "¡Anda! Pues si quieres, te presto unos cuantos de los míos.",
+      "Oh! If you want, I can lend you a few of mine.",
+      "Ach! Wenn du willst, leihe ich dir ein paar von meinen.",
+      "哎呀！你要的话，我借你几个我的。"
      ]
     ]
    },
@@ -83,99 +83,100 @@
      "id": "s1",
      "say": [
       [
-       "¿Os reunís a menudo?",
-       "Do you get together often?",
-       "Trefft ihr euch oft?",
-       "你们常聚会吗？"
+       "Dime la verdad, ¿tienes un primo favorito?",
+       "Tell me the truth, do you have a favourite cousin?",
+       "Sag mal ehrlich, hast du einen Lieblingscousin?",
+       "说实话，你有最喜欢的表兄弟姐妹吗？"
       ]
      ],
      "again": [
       [
-       "¿Cada cuánto os juntáis?",
-       "How often do you get together?",
-       "Wie oft trefft ihr euch?",
-       "你们多久聚一次？"
+       "¿Con qué primo te ríes más?",
+       "Which cousin do you laugh with the most?",
+       "Mit welchem Cousin lachst du am meisten?",
+       "跟哪个表兄弟姐妹在一起最开心？"
       ]
      ],
      "expects": [
       {
-       "id": "often",
-       "answer": "yes",
+       "id": "yes",
        "examples": [
         "sí",
-        "sí, mucho",
-        "cada semana",
-        "todos los fines de semana",
-        "muy a menudo",
-        "casi cada día",
-        "los veo mucho",
-        "vivimos cerca"
+        "sí, mi prima",
+        "mi primo mayor",
+        "sí, el pequeño",
+        "mi prima Ana",
+        "sí, claro",
+        "la mayor",
+        "mi primo Juan",
+        "una prima"
        ],
        "react": [
         [
-         "¡Qué piña!",
-         "What a close bunch!",
-         "Was für ein Zusammenhalt!",
-         "真团结！"
+         "¡Lo sabía! Todos tenemos uno, aunque no se dice.",
+         "I knew it! We all have one, although nobody says so.",
+         "Ich wusste es! Alle haben einen, aber man sagt es nicht.",
+         "我就知道！人人都有，只是不说出来。"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "yes"
       },
       {
-       "id": "seldom",
-       "answer": "no",
+       "id": "no",
        "examples": [
         "no",
-        "no mucho",
-        "poco",
-        "solo en verano",
-        "una vez al año",
-        "en fiestas",
-        "casi nunca",
-        "viven lejos"
+        "todos",
+        "no, todos igual",
+        "no puedo elegir",
+        "ninguno",
+        "todos son simpáticos",
+        "no, qué va",
+        "no los veo mucho"
        ],
        "react": [
         [
-         "Ya, la distancia.",
-         "Yes, the distance.",
-         "Ja, die Entfernung.",
-         "嗯，距离。"
+         "¡Qué diplomacia! En mi familia eso no se lo cree nadie.",
+         "How diplomatic! In my family nobody would believe that.",
+         "Wie diplomatisch! Bei uns glaubt dir das keiner.",
+         "真会说话！在我们家可没人信。"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "no"
       }
      ],
      "takes": [
-      "time",
-      "yesno"
+      "yesno",
+      "person"
      ],
      "back": [
       [
-       "Yo veo a mis primos en las fiestas y en verano.",
-       "I see my cousins at parties and in summer.",
-       "Ich sehe meine Cousins bei Festen und im Sommer.",
-       "我在聚会和夏天见到表亲们。"
+       "Yo sí: mi primo Pablo. Pero no se lo digas, que se lo cree.",
+       "I do: my cousin Pablo. But do not tell him, it would go to his head.",
+       "Ich schon: mein Cousin Pablo. Aber sag es ihm nicht, sonst bildet er sich was ein.",
+       "我有：我表哥巴勃罗。可别告诉他，他会得意的。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Total.",
-       "Right.",
-       "Eben.",
-       "就是。"
+       "El mío es Pablo, aunque toca el clarinete a la hora de la siesta.",
+       "Mine is Pablo, although he plays the clarinet at nap time.",
+       "Meiner ist Pablo, obwohl er zur Mittagsruhe Klarinette spielt.",
+       "我最喜欢巴勃罗，虽然他总在午睡时间吹单簧管。"
       ],
       [
-       "Con los míos, siempre hay uno que organiza y el resto sigue.",
-       "With mine, one always organises and the rest follow.",
-       "Bei meinen organisiert immer einer, und der Rest folgt.",
-       "我家总是一个人组织，其他人跟着。"
+       "En mi familia hay tantos que confundo los cumpleaños.",
+       "In my family there are so many that I mix up the birthdays.",
+       "Bei uns gibt es so viele, dass ich die Geburtstage verwechsle.",
+       "我们家表兄弟太多，生日我都记混了。"
       ],
       [
-       "Un buen plan es el que reúne a todos.",
-       "A good plan is one that gathers everybody.",
-       "Ein guter Plan ist einer, der alle zusammenbringt.",
-       "好计划就是能让大家聚在一起的。"
+       "Vale, no se lo cuento a nadie.",
+       "Okay, I will not tell anyone.",
+       "Okay, ich verrate es keinem.",
+       "好，我谁也不告诉。"
       ]
      ]
     },
@@ -206,16 +207,15 @@
         "con la pelota",
         "al balón",
         "fútbol",
-        "a las cartas",
-        "a las cartas y al parchís",
-        "con bicicletas"
+        "jugábamos al fútbol",
+        "al baloncesto"
        ],
        "react": [
         [
-         "¡Un partido!",
-         "A match!",
-         "Ein Spiel!",
-         "来一场比赛！"
+         "¡Y seguro que alguna ventana acabó mal!",
+         "And I bet some window came off badly!",
+         "Und bestimmt ging dabei mal ein Fenster kaputt!",
+         "肯定有哪扇窗户遭了殃！"
         ]
        ],
        "next": "s3"
@@ -234,10 +234,10 @@
        ],
        "react": [
         [
-         "Acaba en risas.",
-         "It ends in laughter.",
-         "Es endet im Gelächter.",
-         "最后总是笑。"
+         "¡Qué recuerdos! Yo me reía y me encontraban la primera.",
+         "What memories! I used to laugh and got found first.",
+         "Da kommen Erinnerungen hoch! Ich musste lachen und wurde als Erste gefunden.",
+         "好多回忆！我一笑就第一个被找到。"
         ]
        ],
        "next": "s3"
@@ -250,16 +250,34 @@
         "a la consola",
         "con el ordenador",
         "con el móvil",
-        "a juegos de mesa",
-        "a los videojuegos",
-        "con juguetes"
+        "a los videojuegos"
        ],
        "react": [
         [
-         "Otros tiempos, otros juegos.",
-         "Other times, other games.",
-         "Andere Zeiten, andere Spiele.",
-         "时代不同，游戏也不同。"
+         "¡Ja, ja! Y peleas por el mando, me imagino.",
+         "Ha ha! And fights over the controller, I imagine.",
+         "Haha! Und Streit um den Controller, denke ich mir.",
+         "哈哈！我猜还抢手柄吧。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "board",
+       "examples": [
+        "a las cartas",
+        "a las cartas y al parchís",
+        "a juegos de mesa",
+        "al parchís",
+        "al dominó",
+        "a la oca"
+       ],
+       "react": [
+        [
+         "¡Uy! En mi familia hacen trampas hasta con el dominó.",
+         "Oh! In my family they even cheat at dominoes.",
+         "Oh! In meiner Familie wird sogar beim Domino geschummelt.",
+         "哎哟！我们家连玩多米诺都有人耍赖。"
         ]
        ],
        "next": "s3"
@@ -270,31 +288,31 @@
      ],
      "back": [
       [
-       "Nosotros jugábamos al escondite entre los árboles de la huerta.",
-       "We played hide and seek among the trees of the orchard.",
-       "Wir haben zwischen den Bäumen im Obstgarten Verstecken gespielt.",
-       "我们在果园的树间玩捉迷藏。"
+       "Nosotros jugábamos al escondite en el huerto. Yo siempre perdía.",
+       "We played hide-and-seek in the vegetable garden. I always lost.",
+       "Wir haben im Gemüsegarten Verstecken gespielt. Ich habe immer verloren.",
+       "我们在菜园里玩捉迷藏。我总是输。"
       ]
      ],
      "then": "s3",
      "taken": [
       [
-       "¡Qué recuerdos!",
-       "What memories!",
-       "Was für Erinnerungen!",
-       "好多回忆！"
+       "Nosotros hacíamos cabañas con las sábanas de mi abuela.",
+       "We used to make dens with my grandma's sheets.",
+       "Wir haben mit Omas Bettlaken Höhlen gebaut.",
+       "我们那时用奶奶的床单搭小屋。"
       ],
       [
-       "Los míos construían cabañas con sábanas, y yo era la ayudante.",
-       "Mine built huts with sheets, and I was the assistant.",
-       "Meine bauten Hütten aus Laken, und ich war die Gehilfin.",
-       "我的表亲们用床单搭小屋，我当助手。"
+       "¡Ay, qué recuerdos! Mi tía nos llamaba a merendar y nadie iba.",
+       "Oh, what memories! My aunt called us for a snack and nobody went.",
+       "Ach, was für Erinnerungen! Meine Tante rief zum Imbiss, und keiner kam.",
+       "哎，好多回忆！姑姑叫我们吃点心，谁也不去。"
       ],
       [
-       "Seguro que alguno acababa llorando de risa.",
-       "Surely someone ended up crying with laughter.",
-       "Bestimmt hat einer Tränen gelacht.",
-       "肯定有人笑出了眼泪。"
+       "Yo volvía siempre a casa con las rodillas sucias.",
+       "I always came home with dirty knees.",
+       "Ich kam immer mit schmutzigen Knien nach Hause.",
+       "我回家时膝盖总是脏的。"
       ]
      ]
     },
@@ -331,10 +349,10 @@
        ],
        "react": [
         [
-         "¡El alma de la fiesta!",
-         "The life of the party!",
-         "Die Seele der Party!",
-         "派对的灵魂！"
+         "¡Ja, ja! Lo sabía.",
+         "Ha ha! I knew it.",
+         "Haha! Ich wusste es.",
+         "哈哈！我就知道。"
         ]
        ],
        "next": "@end"
@@ -353,10 +371,10 @@
        ],
        "react": [
         [
-         "¡Ese primo existe en todas partes!",
-         "That cousin exists everywhere!",
-         "Diesen Cousin gibt es überall!",
-         "这样的表亲到处都有！"
+         "Como mi primo Pablo. ¡Se los presentamos!",
+         "Like my cousin Pablo. Let us introduce them!",
+         "Wie mein Cousin Pablo. Die müssen sich kennenlernen!",
+         "跟我表哥巴勃罗一样。介绍他们认识吧！"
         ]
        ],
        "next": "@end"
@@ -369,16 +387,33 @@
         "mi abuelo",
         "mi padre",
         "mi hermano",
-        "mi hermana",
-        "nadie",
-        "ninguno"
+        "mi hermana"
        ],
        "react": [
         [
-         "El humor viene de arriba.",
-         "Humour comes from above.",
-         "Der Humor kommt von oben.",
-         "幽默是有传承的。"
+         "¡Ja, ja! Entonces en vuestras comidas nadie se aburre.",
+         "Ha ha! Then nobody gets bored at your family meals.",
+         "Haha! Dann langweilt sich bei euren Essen keiner.",
+         "哈哈！那你们家聚餐谁也不会无聊。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "nadie",
+        "ninguno",
+        "no hay nadie gracioso",
+        "todos son serios",
+        "somos muy serios"
+       ],
+       "react": [
+        [
+         "¡Uy, qué formales! Yo ahí no aguanto ni cinco minutos.",
+         "Oh, so serious! I would not last five minutes there.",
+         "Oh, so ernst! Da halte ich keine fünf Minuten aus.",
+         "哎哟，这么正经！我在那儿五分钟都待不住。"
         ]
        ],
        "next": "@end"
@@ -389,31 +424,31 @@
      ],
      "back": [
       [
-       "Mi primo Pablo, el del clarinete, siempre cuenta chistes.",
-       "My cousin Pablo, the clarinet one, always tells jokes.",
-       "Mein Cousin Pablo, der mit der Klarinette, erzählt immer Witze.",
-       "我表哥巴勃罗，吹单簧管的那个，总爱讲笑话。"
+       "Mi primo Pablo. Cuenta chistes larguísimos y se ríe solo.",
+       "My cousin Pablo. He tells very long jokes and laughs at them himself.",
+       "Mein Cousin Pablo. Er erzählt ewig lange Witze und lacht selbst darüber.",
+       "我表哥巴勃罗。他讲超长的笑话，自己先笑。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Quién lo diría.",
-       "Who would have thought.",
-       "Wer hätte das gedacht.",
-       "谁想得到。"
+       "¡Ja, ja! En mi familia hay mucha competencia para eso.",
+       "Ha ha! In my family there is a lot of competition for that.",
+       "Haha! In meiner Familie gibt es dafür viel Konkurrenz.",
+       "哈哈！我们家抢这个头衔的人可多了。"
       ],
       [
-       "Con mi primo Pablo hay que tener cuidado: sus chistes son largos.",
-       "With my cousin Pablo you have to be careful: his jokes are long.",
-       "Bei meinem Cousin Pablo muss man aufpassen: Seine Witze sind lang.",
-       "我表哥巴勃罗得小心：他的笑话很长。"
+       "Mi primo Pablo empieza un chiste en la sopa y acaba en el postre.",
+       "My cousin Pablo starts a joke with the soup and ends with dessert.",
+       "Mein Cousin Pablo fängt bei der Suppe einen Witz an und ist beim Nachtisch fertig.",
+       "我表哥巴勃罗喝汤时开始讲笑话，到甜点才讲完。"
       ],
       [
-       "Seguro que ya se sabe de memoria sus mejores chistes.",
-       "Surely they already know their best jokes by heart.",
-       "Bestimmt kennt man schon ihre besten Witze auswendig.",
-       "大概他们的拿手笑话已经背得滚瓜烂熟。"
+       "En todas las familias hace falta alguien así.",
+       "Every family needs someone like that.",
+       "So jemanden braucht jede Familie.",
+       "每个家庭都需要这么一个人。"
       ]
      ]
     }
@@ -443,16 +478,16 @@
     ],
     "react": [
      [
-      "Yo tengo una foto de toda mi familia en casa de mi abuela.",
-      "I have a photo of my whole family at my grandmother's.",
-      "Ich habe ein Foto meiner ganzen Familie bei meiner Oma.",
-      "我有一张全家人在奶奶家的合影。"
+      "¡Qué bonito! En la nuestra estamos todos debajo de la higuera.",
+      "How lovely! In ours we are all under the fig tree.",
+      "Wie schön! Auf unserem stehen wir alle unter dem Feigenbaum.",
+      "真好！我们那张是全家人在无花果树下。"
      ],
      [
-      "Una foto de familia dice más que muchas palabras.",
-      "A family photo says more than many words.",
-      "Ein Familienfoto sagt mehr als viele Worte.",
-      "一张全家福胜过千言万语。"
+      "¡Me encantan las fotos de familia! Sobre todo los peinados.",
+      "I love family photos! Especially the hairstyles.",
+      "Ich liebe Familienfotos! Vor allem die Frisuren.",
+      "我最爱看全家福！尤其是那些发型。"
      ]
     ],
     "next": "s1",
@@ -466,10 +501,10 @@
     ],
     "reactNeg": [
      [
-      "Hay familias que se ven mejor en persona.",
-      "Some families look better in person.",
-      "Manche Familien sieht man besser im echten Leben.",
-      "有些家庭当面见更好。"
+      "Ya, siempre falta alguien o no hay quien la haga.",
+      "Right, someone is always missing or nobody takes it.",
+      "Ja, immer fehlt jemand, oder keiner macht das Foto.",
+      "嗯，总是缺人，要不就是没人拍。"
      ]
     ]
    },
@@ -499,96 +534,99 @@
      "id": "s1",
      "say": [
       [
-       "¿Quién sale en la foto?",
-       "Who is in the photo?",
-       "Wer ist auf dem Foto?",
-       "照片里有谁？"
+       "¿Es una foto antigua?",
+       "Is it an old photo?",
+       "Ist es ein altes Foto?",
+       "是老照片吗？"
       ]
      ],
      "again": [
       [
-       "¿Quiénes aparecen?",
-       "Who appears in it?",
-       "Wer ist darauf zu sehen?",
-       "照片上都有哪些人？"
+       "¿De cuándo es la foto?",
+       "When is the photo from?",
+       "Von wann ist das Foto?",
+       "照片是什么时候的？"
       ]
      ],
      "expects": [
       {
-       "id": "family",
+       "id": "old",
        "examples": [
-        "toda mi familia",
-        "mis padres",
-        "mis abuelos",
-        "mis hermanos y yo",
-        "mi familia",
-        "mis primos",
-        "mis padres y mis hermanos",
-        "todos"
+        "sí",
+        "sí, muy antigua",
+        "de hace muchos años",
+        "sí, en blanco y negro",
+        "de cuando era pequeño",
+        "de cuando era pequeña",
+        "tiene veinte años",
+        "sí, bastante"
        ],
        "react": [
         [
-         "Con tanta gente, hacer la foto es una misión.",
-         "With so many people, taking the photo is a mission.",
-         "Bei so vielen Leuten ist das Foto eine Mission.",
-         "人那么多，拍照可是项任务。"
+         "¡Esas son las mejores! Con esos peinados y esos jerséis.",
+         "Those are the best! With those hairstyles and those jumpers.",
+         "Das sind die besten! Mit den Frisuren und den Pullovern.",
+         "这种最棒了！还有那些发型和毛衣。"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "yes"
       },
       {
-       "id": "few",
+       "id": "new",
        "examples": [
-        "mi hermana y yo",
-        "mi madre y yo",
-        "mi abuelo",
-        "mi padre",
-        "solo mis padres",
-        "mi pareja y yo",
-        "yo con mi hermano",
-        "dos personas"
+        "no",
+        "no, es nueva",
+        "es de este año",
+        "del verano pasado",
+        "de hace poco",
+        "es reciente",
+        "no mucho",
+        "del año pasado"
        ],
        "react": [
         [
-         "Pocos, pero juntos.",
-         "Few, but together.",
-         "Wenige, aber zusammen.",
-         "人少，但挤在一起。"
+         "Entonces guárdala bien, dentro de veinte años os vais a reír mucho.",
+         "Then keep it safe, in twenty years you will laugh a lot.",
+         "Dann heb es gut auf, in zwanzig Jahren werdet ihr viel lachen.",
+         "那要收好，二十年后你们会笑得不行。"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "no"
       }
      ],
      "takes": [
-      "person"
+      "yesno",
+      "time"
      ],
      "back": [
       [
-       "En mi foto salimos todos, hasta un gato que pasaba.",
-       "In my photo we are all there, even a cat that was passing.",
-       "Auf meinem Foto sind wir alle drauf, sogar eine Katze, die vorbeilief.",
-       "我的照片里我们都在，连路过的一只猫也在。"
+       "La mía tiene más de veinte años. Yo llevo dos coletas.",
+       "Mine is more than twenty years old. I have two pigtails.",
+       "Meins ist über zwanzig Jahre alt. Ich habe zwei Zöpfe.",
+       "我那张有二十多年了。我扎着两条小辫子。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Ya ves.",
-       "There you go.",
-       "Siehst du.",
-       "你看。"
+       "En la mía yo llevo un flequillo horrible.",
+       "In mine I have a terrible fringe.",
+       "Auf meinem habe ich einen schrecklichen Pony.",
+       "我那张里我的刘海难看死了。"
       ],
       [
-       "En la mía hay una abuela con delantal y siete cucharas.",
-       "In mine there is a grandmother with an apron and seven spoons.",
-       "Auf meinem ist eine Oma mit Schürze und sieben Löffeln.",
-       "我那张里有个系围裙的奶奶，还有七把勺子。"
+       "Ay, me gustaría verla.",
+       "Oh, I would like to see it.",
+       "Ach, das würde ich gern sehen.",
+       "哎，我真想看看。"
       ],
       [
-       "Una foto así tiene mucho que mirar.",
-       "A photo like that has a lot to look at.",
-       "Auf so einem Foto gibt es viel zu sehen.",
-       "这样的照片有很多可看的。"
+       "En la mía mi abuela sale con el delantal puesto.",
+       "In mine my grandma still has her apron on.",
+       "Auf meinem hat meine Oma noch die Schürze an.",
+       "我那张里奶奶还围着围裙。"
       ]
      ]
     },
@@ -625,10 +663,10 @@
        ],
        "react": [
         [
-         "En casa todos salen más naturales.",
-         "At home everyone looks more natural.",
-         "Zu Hause wirken alle natürlicher.",
-         "在家里大家更自然。"
+         "En casa, como la nuestra. Seguro que se ve algo sin recoger.",
+         "At home, like ours. I bet you can see something untidy.",
+         "Zu Hause, wie unseres. Bestimmt sieht man irgendwo Unordnung.",
+         "在家拍的，跟我们一样。肯定能看见哪儿没收拾。"
         ]
        ],
        "next": "s3"
@@ -647,10 +685,10 @@
        ],
        "react": [
         [
-         "Con aire libre, la foto sale luminosa.",
-         "Outdoors, the photo comes out bright.",
-         "Im Freien wird das Foto hell.",
-         "户外拍的照片明亮。"
+         "¡Fuera de casa, mejor luz! Seguro que la hizo alguien que pasaba por allí.",
+         "Away from home, better light! I bet a passer-by took it.",
+         "Draußen ist das Licht besser! Bestimmt hat es jemand gemacht, der gerade vorbeikam.",
+         "外面光线更好！肯定是请路过的人拍的。"
         ]
        ],
        "next": "s3"
@@ -661,31 +699,31 @@
      ],
      "back": [
       [
-       "A nosotros nos la hicieron en el jardín de mi abuela, bajo la higuera.",
-       "Ours was taken in my grandmother's garden, under the fig tree.",
-       "Unseres wurde im Garten meiner Oma gemacht, unter dem Feigenbaum.",
-       "我们的是在奶奶的院子里拍的，在无花果树下。"
+       "La nuestra es de casa de mi abuela, debajo de la higuera.",
+       "Ours is from my grandma's house, under the fig tree.",
+       "Unseres ist von meiner Oma zu Hause, unter dem Feigenbaum.",
+       "我们那张是在奶奶家拍的，在无花果树下。"
       ]
      ],
      "then": "s3",
      "taken": [
       [
-       "Qué cosas.",
-       "What things.",
-       "Was es nicht alles gibt.",
-       "真有意思。"
+       "Yo tengo la nuestra en casa, al lado de los libros.",
+       "I keep ours at home, next to my books.",
+       "Unseres steht bei mir zu Hause neben den Büchern.",
+       "我们那张放在我家书旁边。"
       ],
       [
-       "La mía se hizo con un temporizador apoyado en una silla.",
-       "Mine was taken with a timer propped on a chair.",
-       "Meines wurde mit einem Selbstauslöser auf einem Stuhl gemacht.",
-       "我那张是把定时器架在椅子上拍的。"
+       "La nuestra la hizo mi primo y salió corriendo para llegar a tiempo.",
+       "My cousin took ours and ran to get into it in time.",
+       "Unseres hat mein Cousin gemacht und ist losgerannt, um noch draufzukommen.",
+       "我们那张是表哥按的快门，然后飞跑进来。"
       ],
       [
-       "Y seguro que alguien corrió para llegar a tiempo.",
-       "And surely someone ran to get there in time.",
-       "Und bestimmt ist jemand gerannt, um rechtzeitig dazusein.",
-       "肯定有人跑着赶回来入镜。"
+       "Ah, vale. El día de la nuestra hacía un calor horrible.",
+       "Ah, okay. The day of ours it was terribly hot.",
+       "Ah, okay. Am Tag von unserem war es furchtbar heiß.",
+       "哦，这样。拍我们那张的那天热得要命。"
       ]
      ]
     },
@@ -694,17 +732,17 @@
      "say": [
       [
        "¿Alguien sale con los ojos cerrados?",
-       "Is anyone in it with their eyes closed?",
-       "Hat jemand auf dem Foto die Augen zu?",
-       "有人在照片里闭着眼吗？"
+       "Does anyone have their eyes closed in it?",
+       "Hat darauf jemand die Augen zu?",
+       "有人闭着眼睛吗？"
       ]
      ],
      "again": [
       [
-       "¿Siempre hay alguien que parpadea, verdad?",
-       "There is always someone who blinks, right?",
-       "Immer blinzelt jemand, oder?",
-       "总有人眨眼睛，对吧？"
+       "¿Todos miran a la cámara?",
+       "Is everyone looking at the camera?",
+       "Schauen alle in die Kamera?",
+       "大家都看镜头吗？"
       ]
      ],
      "expects": [
@@ -723,10 +761,10 @@
        ],
        "react": [
         [
-         "Ese se recuerda.",
-         "That one is remembered.",
-         "An den erinnert man sich.",
-         "那个会被记住。"
+         "¡Ja, ja! En todas las familias hay uno.",
+         "Ha ha! There is one in every family.",
+         "Haha! In jeder Familie gibt es einen.",
+         "哈哈！每家都有这么一个。"
         ]
        ],
        "next": "@end"
@@ -745,10 +783,10 @@
        ],
        "react": [
         [
-         "Ninguno, qué raro.",
-         "Nobody, how rare.",
-         "Keiner, wie selten.",
-         "一个也没有，真少见。"
+         "¡Eso es un milagro! Nosotros necesitamos veinte intentos.",
+         "That is a miracle! We need twenty tries.",
+         "Das ist ein Wunder! Wir brauchen zwanzig Versuche.",
+         "简直是奇迹！我们得拍二十次。"
         ]
        ],
        "next": "@end"
@@ -759,31 +797,31 @@
      ],
      "back": [
       [
-       "En la mía mi primo sale con los ojos cerrados, como siempre.",
-       "In mine my cousin has his eyes closed, as always.",
-       "Auf meinem hat mein Cousin die Augen zu, wie immer.",
-       "我的照片里我表哥闭着眼睛，一如既往。"
+       "En la mía Pablo sale con los ojos cerrados, como siempre.",
+       "In mine Pablo has his eyes closed, as always.",
+       "Auf meinem hat Pablo die Augen zu, wie immer.",
+       "我那张里巴勃罗闭着眼，老样子。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Eso sí.",
-       "That is true.",
-       "Das stimmt.",
-       "这倒是。"
+       "Yo salgo siempre hablando, con la boca abierta.",
+       "I am always talking in photos, with my mouth open.",
+       "Ich rede auf Fotos immer, mit offenem Mund.",
+       "我每张都在说话，张着嘴。"
       ],
       [
-       "Yo siempre salgo con la boca abierta, a mitad de frase.",
-       "I am always in it with my mouth open, mid-sentence.",
-       "Ich bin immer mit offenem Mund mitten im Satz drauf.",
-       "我总是张着嘴，说到一半。"
+       "A mí las fotos un poco raras son las que más me gustan.",
+       "I like the slightly odd photos best.",
+       "Mir gefallen die etwas komischen Fotos am besten.",
+       "我最喜欢有点怪的照片。"
       ],
       [
-       "Esas son las fotos que más gustan luego.",
-       "Those are the photos people like most afterwards.",
-       "Das sind die Fotos, die danach am meisten gefallen.",
-       "这些照片事后最招人喜欢。"
+       "¡Ja, ja! Hay que mirarla otra vez con lupa.",
+       "Ha ha! You need to look at it again with a magnifying glass.",
+       "Haha! Das muss man sich noch mal mit der Lupe ansehen.",
+       "哈哈！得拿放大镜再看一遍。"
       ]
      ]
     }
@@ -813,16 +851,16 @@
     ],
     "react": [
      [
-      "En mi familia hay una: cada primavera hacemos una paella en el huerto.",
-      "In my family there is one: every spring we make a paella in the orchard.",
-      "In meiner Familie gibt es eine: Jeden Frühling machen wir eine Paella im Obstgarten.",
-      "我家也有一个：每年春天我们在果园里做海鲜饭。"
+      "¡Me encanta! En la mía hacemos una paella en el huerto cada primavera.",
+      "I love that! In mine we make a paella in the garden every spring.",
+      "Das finde ich toll! Bei uns gibt es jedes Frühjahr eine Paella im Garten.",
+      "太好了！我们家每年春天都在菜园里做海鲜饭。"
      ],
      [
-      "Una tradición es una forma de reunir a la familia sin pensar en ello.",
-      "A tradition is a way of bringing the family together without thinking.",
-      "Eine Tradition bringt die Familie zusammen, ohne dass man darüber nachdenken muss.",
-      "传统让一家人聚在一起，不用多想。"
+      "¡Qué bonito! Nosotros tenemos una, y ay de quien falte.",
+      "How lovely! We have one, and woe betide anyone who misses it.",
+      "Wie schön! Wir haben auch eine, und wehe, jemand fehlt.",
+      "真好！我们也有一个，谁敢缺席可不得了。"
      ]
     ],
     "next": "s1",
@@ -836,10 +874,10 @@
     ],
     "reactNeg": [
      [
-      "Entonces cada año es una sorpresa, y eso gusta.",
-      "Then every year is a surprise, and that is nice.",
-      "Dann ist jedes Jahr eine Überraschung, und das ist schön.",
-      "那每年都是惊喜，这也不错。"
+      "Bueno, así nadie se enfada si faltas. En mi casa se pasa lista.",
+      "Well, then nobody gets cross if you miss it. In my family they take the register.",
+      "Na ja, so ist keiner böse, wenn du fehlst. Bei uns wird die Anwesenheit kontrolliert.",
+      "这样你缺席也没人生气。我们家可是要点名的。"
      ]
     ]
    },
@@ -869,10 +907,10 @@
      "id": "s1",
      "say": [
       [
-       "¿Desde cuándo la tenéis, que tú sepas?",
-       "Since when have you had it, as far as you know?",
-       "Seit wann habt ihr sie, soweit du weißt?",
-       "就你所知，你们是从什么时候开始的？"
+       "¿Y desde cuándo lo hacéis?",
+       "And how long have you been doing it?",
+       "Und seit wann macht ihr das?",
+       "你们从什么时候开始这样做的？"
       ]
      ],
      "again": [
@@ -898,10 +936,10 @@
        ],
        "react": [
         [
-         "Ha visto de todo.",
-         "It has seen it all.",
-         "Die hat alles gesehen.",
-         "什么都见过。"
+         "¡Tanto tiempo! Entonces ya nadie se atreve a cambiar nada.",
+         "So long! Then nobody dares to change anything any more.",
+         "So lange schon! Dann traut sich keiner mehr, etwas zu ändern.",
+         "这么久了！那谁也不敢改了。"
         ]
        ],
        "next": "s2"
@@ -920,10 +958,10 @@
        ],
        "react": [
         [
-         "Todas empezaron así.",
-         "All began like that.",
-         "Alle haben so angefangen.",
-         "都是这样开头的。"
+         "¡Qué bien, así la habéis inventado vosotros!",
+         "How nice, so you invented it yourselves!",
+         "Wie schön, dann habt ihr sie selbst erfunden!",
+         "真好，那是你们自己发明的！"
         ]
        ],
        "next": "s2"
@@ -942,10 +980,10 @@
        ],
        "react": [
         [
-         "Cuando nadie recuerda el origen, ya es tradición de verdad.",
-         "When nobody remembers the origin, it is a real tradition.",
-         "Wenn sich keiner an den Ursprung erinnert, ist es echte Tradition.",
-         "没人记得起源，才算真传统。"
+         "¡Ja, ja! Pregunta a la persona más mayor, seguro que tiene su versión.",
+         "Ha ha! Ask the oldest person, they surely have their version.",
+         "Haha! Frag die älteste Person, die hat bestimmt ihre eigene Version.",
+         "哈哈！去问问年纪最大的那位，肯定有自己的说法。"
         ]
        ],
        "next": "s2"
@@ -956,31 +994,31 @@
      ],
      "back": [
       [
-       "La nuestra empezó con mi abuela Lola, hace muchísimos años.",
-       "Ours began with my grandmother Lola, many, many years ago.",
-       "Unsere begann mit meiner Oma Lola, vor sehr langer Zeit.",
-       "我们的是从奶奶洛拉开始的，很多很多年前。"
+       "Lo nuestro empezó con mi abuela Lola, antes de nacer yo.",
+       "Ours started with my grandma Lola, before I was born.",
+       "Bei uns hat meine Oma Lola damit angefangen, noch vor meiner Geburt.",
+       "我们家是奶奶洛拉开的头，那时我还没出生。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Mira tú.",
-       "Fancy that.",
-       "Sieh einer an.",
-       "瞧瞧。"
+       "En mi casa cada uno da una fecha distinta, y luego discuten.",
+       "In my family everyone gives a different date, and then they argue.",
+       "Bei uns nennt jeder ein anderes Datum, und dann wird diskutiert.",
+       "我们家每人说的日期都不一样，然后就争起来。"
       ],
       [
-       "Mi abuela decía que la tradición era un secreto de cocina.",
-       "My grandmother said tradition was a kitchen secret.",
-       "Meine Oma sagte, Tradition sei ein Küchengeheimnis.",
-       "我奶奶说传统是个厨房秘密。"
+       "Nosotros tenemos fotos de casi todos los años, y siempre lleva mi padre el mismo jersey.",
+       "We have photos from almost every year, and my father always wears the same jumper.",
+       "Wir haben Fotos aus fast jedem Jahr, und mein Vater trägt immer denselben Pullover.",
+       "我们几乎每年都有照片，我爸爸总穿着同一件毛衣。"
       ],
       [
-       "Con tantos años, ya forma parte del calendario.",
-       "After so many years, it is part of the calendar already.",
-       "Nach so vielen Jahren gehört sie schon zum Kalender.",
-       "这么多年了，已经是日历上的一部分。"
+       "Pues que dure. La nuestra ha sobrevivido a dos tormentas y a mi tío.",
+       "Long may it last. Ours has survived two storms and my uncle.",
+       "Möge sie lange halten. Unsere hat zwei Gewitter und meinen Onkel überstanden.",
+       "愿它长久。我们家的传统挺过了两场暴雨和我叔叔。"
       ]
      ]
     },
@@ -988,18 +1026,18 @@
      "id": "s2",
      "say": [
       [
-       "¿Qué es lo que más te gusta de esa tradición?",
-       "What do you like most about that tradition?",
-       "Was gefällt dir an dieser Tradition am meisten?",
-       "你最喜欢这个传统的哪一点？"
+       "¿Qué parte te gusta más?",
+       "Which part do you like best?",
+       "Welcher Teil gefällt dir am besten?",
+       "你最喜欢哪个部分？"
       ]
      ],
      "again": [
       [
-       "¿Qué parte disfrutas más?",
-       "Which part do you enjoy most?",
-       "Welchen Teil genießt du am meisten?",
-       "你最享受哪一部分？"
+       "¿Qué es lo mejor de ese día?",
+       "What is the best thing about that day?",
+       "Was ist das Beste an dem Tag?",
+       "那一天最棒的是什么？"
       ]
      ],
      "expects": [
@@ -1017,10 +1055,10 @@
        ],
        "react": [
         [
-         "Juntarse, eso mantiene viva cualquier tradición.",
-         "Getting together keeps any tradition alive.",
-         "Zusammenkommen hält jede Tradition am Leben.",
-         "聚在一起，传统就活着。"
+         "Sí, ver a todos otra vez. Yo ese día abrazo hasta al perro.",
+         "Yes, seeing everyone again. That day I even hug the dog.",
+         "Ja, alle wiederzusehen. Ich umarme an dem Tag sogar den Hund.",
+         "是啊，又见到大家。那天我连狗都抱一抱。"
         ]
        ],
        "next": "s3"
@@ -1039,10 +1077,10 @@
        ],
        "react": [
         [
-         "La mesa, claro.",
-         "The table, of course.",
-         "Der Tisch, natürlich.",
-         "当然是餐桌。"
+         "¡Claro, la comida! Yo voy por mi familia, pero también por el arroz.",
+         "The food, of course! I go for my family, but also for the rice.",
+         "Klar, das Essen! Ich komme wegen meiner Familie, aber auch wegen des Reises.",
+         "当然是吃的！我是为家人去的，可也是为那锅饭。"
         ]
        ],
        "next": "s3"
@@ -1061,10 +1099,10 @@
        ],
        "react": [
         [
-         "Con música o juegos cambia el ambiente.",
-         "With music or games the mood changes.",
-         "Mit Musik oder Spielen ändert sich die Stimmung.",
-         "有音乐或游戏，气氛就变了。"
+         "¡Qué divertido! En la nuestra Pablo saca el clarinete y ya no hay quien lo pare.",
+         "What fun! In ours Pablo gets his clarinet out and there is no stopping him.",
+         "Wie lustig! Bei uns holt Pablo die Klarinette raus, und dann ist er nicht mehr zu bremsen.",
+         "真热闹！我们家巴勃罗一掏出单簧管就停不下来了。"
         ]
        ],
        "next": "s3"
@@ -1076,31 +1114,31 @@
      ],
      "back": [
       [
-       "A mí me gusta el momento en que todos nos sentamos a la mesa.",
-       "I like the moment when we all sit down at the table.",
-       "Ich mag den Moment, in dem wir uns alle an den Tisch setzen.",
-       "我喜欢大家一起坐到桌边的那一刻。"
+       "A mí me gusta cuando por fin nos sentamos todos y alguien brinda.",
+       "I like it when we finally all sit down and someone makes a toast.",
+       "Ich mag es, wenn wir endlich alle sitzen und jemand einen Toast ausspricht.",
+       "我喜欢大家终于都坐下，有人举杯的那一刻。"
       ]
      ],
      "then": "s3",
      "taken": [
       [
-       "Ahí queda eso.",
-       "There you go.",
-       "Das war's.",
-       "就是这样。"
+       "A mí me gusta hasta el olor a leña en la ropa al día siguiente.",
+       "I even like the smell of wood smoke on my clothes the next day.",
+       "Ich mag sogar den Holzgeruch in den Kleidern am nächsten Tag.",
+       "我连第二天衣服上的柴火味都喜欢。"
       ],
       [
-       "Yo me quedo con el olor a leña que se pega a la ropa.",
-       "I keep the smell of wood smoke that sticks to the clothes.",
-       "Ich behalte den Holzrauchgeruch, der an der Kleidung hängt.",
-       "我最爱衣服上沾的柴火味。"
+       "Y la siesta de después, no la olvidemos.",
+       "And the nap afterwards, let us not forget that.",
+       "Und das Schläfchen danach, das darf man nicht vergessen.",
+       "还有之后的午觉，可别忘了。"
       ],
       [
-       "Ese olor lo recuerdas más que una fecha.",
-       "You remember that smell more than a date.",
-       "An diesen Geruch erinnert man sich mehr als an ein Datum.",
-       "那种气味比日期更让人记得。"
+       "Me están dando ganas de apuntarme.",
+       "You are making me want to join in.",
+       "Da bekomme ich richtig Lust mitzumachen.",
+       "说得我都想参加了。"
       ]
      ]
     },
@@ -1108,18 +1146,18 @@
      "id": "s3",
      "say": [
       [
-       "¿Te gustaría que continúe cuando tengas tu propia casa?",
-       "Would you like it to continue when you have your own home?",
-       "Würdest du dir wünschen, dass sie weitergeht, wenn du ein eigenes Zuhause hast?",
-       "等你有了自己的家，你希望它继续下去吗？"
+       "¿Te gustaría seguir con ella en tu propia casa?",
+       "Would you like to keep it going in your own home?",
+       "Würdest du sie gern bei dir zu Hause weiterführen?",
+       "你想在自己家里把它延续下去吗？"
       ]
      ],
      "again": [
       [
-       "¿La mantendrías en el futuro?",
-       "Would you keep it in the future?",
-       "Würdest du sie in Zukunft beibehalten?",
-       "你以后会延续它吗？"
+       "¿Crees que la mantendrás en el futuro?",
+       "Do you think you will keep it up in the future?",
+       "Glaubst du, dass du sie in Zukunft beibehältst?",
+       "你觉得以后会继续保持吗？"
       ]
      ],
      "expects": [
@@ -1138,10 +1176,10 @@
        ],
        "react": [
         [
-         "Me gusta.",
-         "I like it.",
-         "Das gefällt mir.",
-         "我喜欢。"
+         "¡Olé! A tu familia le va a encantar oírlo.",
+         "Wonderful! Your family will love to hear that.",
+         "Wunderbar! Das wird deine Familie gern hören.",
+         "太棒了！你家人听了会很高兴的。"
         ]
        ],
        "next": "@end"
@@ -1161,10 +1199,10 @@
        ],
        "react": [
         [
-         "Ya lo decidirán los que vengan.",
-         "Those who come will decide.",
-         "Das entscheiden dann die, die nachkommen.",
-         "那就让后来的人去决定吧。"
+         "Bueno, tampoco pasa nada. A lo mejor inventas una tuya.",
+         "Well, that is fine too. Maybe you will invent one of your own.",
+         "Na ja, auch nicht schlimm. Vielleicht erfindest du eine eigene.",
+         "没关系。说不定你会发明一个自己的。"
         ]
        ],
        "next": "@end"
@@ -1176,31 +1214,31 @@
      ],
      "back": [
       [
-       "Yo quiero seguirla, aunque sea en mi piso pequeño.",
-       "I want to continue it, even if it is in my small flat.",
-       "Ich möchte sie fortsetzen, auch wenn es in meiner kleinen Wohnung ist.",
-       "我想继续下去，哪怕是在我的小公寓里。"
+       "Yo sí, aunque en mi piso solo caben cuatro sillas.",
+       "I would, although only four chairs fit in my flat.",
+       "Ich schon, auch wenn in meine Wohnung nur vier Stühle passen.",
+       "我想啊，虽然我的公寓只放得下四把椅子。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Ojalá.",
-       "Let us hope so.",
-       "Hoffentlich.",
-       "但愿。"
+       "Ya veremos. Yo la paella en el balcón la veo difícil.",
+       "We shall see. I find a paella on the balcony hard to imagine.",
+       "Mal sehen. Eine Paella auf dem Balkon stelle ich mir schwierig vor.",
+       "到时候再说吧。在阳台上做海鲜饭，我看有点难。"
       ],
       [
-       "Yo la llevaría a mi balcón, aunque sea con dos sillas.",
-       "I would take it to my balcony, even with two chairs.",
-       "Ich würde sie auf meinen Balkon mitnehmen, und sei es mit zwei Stühlen.",
-       "我会把它搬到我的阳台，哪怕只有两把椅子。"
+       "Bueno, sin prisa. Mi hermana dice que de eso se encarga ella.",
+       "Well, no hurry. My sister says she will take care of that.",
+       "Na ja, keine Eile. Meine Schwester sagt, darum kümmert sie sich.",
+       "不着急。我姐姐说这事归她管。"
       ],
       [
-       "Con el tiempo se verá cuál queda.",
-       "In time we will see which one stays.",
-       "Mit der Zeit sieht man, welche bleibt.",
-       "时间久了就知道哪些会留下。"
+       "Pues si un año os falta cocinera, me llamas.",
+       "Well, if one year you need a cook, call me.",
+       "Und wenn euch mal eine Köchin fehlt, ruf mich an.",
+       "哪年你们缺厨师，就叫我。"
       ]
      ]
     }
