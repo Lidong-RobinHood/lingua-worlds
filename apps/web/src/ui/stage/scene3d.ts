@@ -62,6 +62,7 @@ export function addIsland(m: Mesh, scene: PackScene, pal: Pal, cx: number, cz: n
   // one landmark is the biggest shape and stands free: with a landmark the island keeps only a few houses, trees and
   // lamps away from it, and no figures, tables, signs or standing train (the Trip draws its own train)
   const left: Record<string, number> = { house: 5, shop: 2, tree: 4, lantern: 2, stall: 2 };
+  if (lms.some((l) => l.shape.startsWith('keep'))) Object.assign(left, { house: 0, shop: 0, stall: 1 });
   const drop = new Set(['person', 'table', 'sign', 'train', 'gate']);
   scene.parts.forEach((p, i) => {
     if (hidden.has(i) || (opts.people === false && p.kind === 'person')) return;

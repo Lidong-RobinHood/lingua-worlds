@@ -72,7 +72,7 @@ describe.each(PACKS)('islands from the %s pack', (id) => {
           expect(Math.abs(pk.data[i * 4]! - isl.cx), p.id).toBeLessThanOrEqual(r);
           expect(Math.abs(pk.data[i * 4 + 2]! - isl.cz), p.id).toBeLessThanOrEqual(r);
           expect(pk.data[i * 4 + 1]!).toBeGreaterThan(-1.6);
-          expect(pk.data[i * 4 + 1]!).toBeLessThan(7);
+          expect(pk.data[i * 4 + 1]!).toBeLessThan(8);
         }
         // the colours came from the pack palette: no pure black fill
         expect(new Set(new Uint32Array(pk.data.buffer).filter((_, i) => i % 4 === 3)).size).toBeGreaterThan(5);

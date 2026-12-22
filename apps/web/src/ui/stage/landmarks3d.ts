@@ -129,12 +129,12 @@ export function addLandmark(m: Mesh, lm: SceneLandmark, pal: Pal, x: number, z: 
       const [w0, r0] = lm.shape === 'keepBlack' ? [scale(stone, 0.3), scale(stone, 0.2)] : lm.shape === 'keepGreen' ? [hex('#fbf8ef'), hex('#4f8a63')] : [hex('#fdfbf4'), scale(stone, 0.42)];
       m.box(x, Y, z, 2.5 * k, 0.45 * k, 2.3 * k, scale(stone, 0.8), 0.05);
       let y = Y + 0.45 * k;
-      [[1.5, 0.5], [1.22, 0.46], [0.94, 0.42], [0.66, 0.38]].forEach(([w, h]) => {
+      [[1.5, 0.8], [1.2, 0.7], [0.92, 0.6], [0.64, 0.5]].forEach(([w, h]) => {
         m.box(x, y, z, w! * k, h! * k, w! * k, w0, 0.05);
         const f = w! * 0.5 * k + 0.006;
         for (const o of [-0.28, 0.28]) m.poly([[x + o * w! * k - 0.07 * k, y + 0.14 * k, z + f], [x + o * w! * k + 0.07 * k, y + 0.14 * k, z + f], [x + o * w! * k + 0.07 * k, y + 0.34 * k, z + f], [x + o * w! * k - 0.07 * k, y + 0.34 * k, z + f]], pal.night ? pal.glow : scale(stone, 0.3), [0, 0, 1]);
-        m.box(x, y + h! * k, z, (w! + 0.75) * k, 0.07 * k, (w! + 0.75) * k, r0, 0.04);
-        m.gable(x, y + (h! + 0.07) * k, z, (w! + 0.5) * k, 0.24 * k, (w! + 0.5) * k, r0, 0.05);
+        m.box(x, y + h! * k, z, (w! + 0.3) * k, 0.05 * k, (w! + 0.3) * k, r0, 0.04);
+        m.gable(x, y + (h! + 0.05) * k, z, (w! + 0.2) * k, 0.12 * k, (w! + 0.2) * k, r0, 0.05);
         y += (h! + 0.2) * k;
       });
       m.cyl(x, y, z, 0.04 * k, 0.03 * k, 0.4 * k, pal.accent, 5, 0.02);
