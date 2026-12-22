@@ -1,0 +1,1201 @@
+{
+ "version": 1,
+ "topic": "sport",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "deporte-favorito",
+   "level": "A1",
+   "title": [
+    "Mi deporte favorito",
+    "My favourite sport",
+    "Mein Lieblingssport",
+    "我最喜欢的运动"
+   ],
+   "opener": {
+    "examples": [
+     "mi deporte favorito es el fútbol",
+     "me gusta el tenis",
+     "hago deporte",
+     "juego al fútbol",
+     "me gusta mucho el baloncesto",
+     "hago deporte dos veces por semana",
+     "me encanta el deporte",
+     "juego al tenis",
+     "juego voleibol",
+     "me gusta el básquetbol",
+     "no hago deporte",
+     "no me gusta el deporte"
+    ],
+    "react": [
+     [
+      "Yo subo tres pisos todos los días. Es mi deporte olímpico.",
+      "I climb three floors every day. It is my Olympic sport.",
+      "Ich steige jeden Tag drei Stockwerke hoch. Das ist mein olympischer Sport.",
+      "我每天爬三层楼，这是我的奥运项目。"
+     ],
+     [
+      "¡Qué energía! Yo solo corro detrás del autobús.",
+      "What energy! I only run after the bus.",
+      "So viel Energie! Ich renne nur dem Bus hinterher.",
+      "真有活力！我只会追公交车。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "deporte",
+      "deportes",
+      "futbol",
+      "tenis",
+      "baloncesto",
+      "basquetbol",
+      "voleibol",
+      "baile",
+      "beisbol",
+      "padel"
+     ],
+     [
+      "favorito",
+      "gusta",
+      "encanta",
+      "hago",
+      "juego",
+      "practico"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Bien dicho! El sofá también necesita compañía.",
+      "Well said! The sofa needs company too.",
+      "Gut gesagt! Das Sofa braucht auch Gesellschaft.",
+      "说得好！沙发也需要人陪。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo más divertido del deporte?",
+       "What is the most fun thing about sport?",
+       "Was macht am Sport am meisten Spaß?",
+       "运动最有趣的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te gusta de hacer deporte?",
+       "What do you like about doing sport?",
+       "Was magst du am Sport?",
+       "你喜欢运动的什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "win",
+       "examples": [
+        "ganar",
+        "me gusta ganar",
+        "competir",
+        "los goles",
+        "marcar un gol",
+        "jugar partidos",
+        "los partidos",
+        "la emoción"
+       ],
+       "react": [
+        [
+         "¡Cuidado! Contigo no juego yo al dominó.",
+         "Careful! I am not playing dominoes with you.",
+         "Vorsicht! Mit dir spiele ich kein Domino.",
+         "小心！我可不跟你玩多米诺。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "team",
+       "examples": [
+        "el equipo",
+        "mis amigos",
+        "jugar con amigos",
+        "estar con gente",
+        "mis compañeros",
+        "conocer gente",
+        "jugar en equipo",
+        "las risas"
+       ],
+       "react": [
+        [
+         "Claro, y después todos a la plaza a tomar algo.",
+         "Of course, and then everyone to the square for a drink.",
+         "Klar, und danach alle auf den Platz, etwas trinken.",
+         "是啊，然后大家一起去广场喝点东西。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "move",
+       "examples": [
+        "correr",
+        "moverme",
+        "estar al aire libre",
+        "sudar",
+        "saltar",
+        "no pensar en nada",
+        "me relaja",
+        "olvidar el trabajo",
+        "bailar"
+       ],
+       "react": [
+        [
+         "Te creo. A mí me pasa igual cuando camino.",
+         "I believe you. It is the same for me when I walk.",
+         "Das glaube ich dir. Mir geht es beim Laufen genauso.",
+         "我信。我走路时也是这种感觉。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "no me gusta nada",
+        "nada, es aburrido",
+        "terminar",
+        "la ducha",
+        "la ducha después",
+        "descansar después",
+        "cuando termina"
+       ],
+       "react": [
+        [
+         "¡Qué sinceridad! Mi amiga Clara diría lo mismo.",
+         "How honest! My friend Clara would say the same.",
+         "Wie ehrlich! Meine Freundin Clara würde dasselbe sagen.",
+         "真坦率！我朋友克拉拉也会这么说。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Piensa con calma. Yo también busco la respuesta.",
+         "Think calmly. I am looking for the answer too.",
+         "Denk in Ruhe nach. Ich suche die Antwort auch noch.",
+         "慢慢想。我也在找答案呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "person"
+     ],
+     "back": [
+      [
+       "Para mí, el bocadillo de después.",
+       "For me, the sandwich afterwards.",
+       "Für mich das belegte Brot danach.",
+       "对我来说，是之后的那个三明治。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi primo Pablo dice que tocar en la banda es deporte.",
+       "My cousin Pablo says playing in the band is sport.",
+       "Mein Cousin Pablo sagt, in der Kapelle zu spielen ist Sport.",
+       "我表哥巴勃罗说在乐队吹奏也是运动。"
+      ],
+      [
+       "¡Ya tienes medio equipo hecho!",
+       "You have half a team already!",
+       "Die halbe Mannschaft hast du schon!",
+       "你都快凑成半支队了！"
+      ],
+      [
+       "Yo miro, aplaudo y llevo el agua. Alguien tiene que hacerlo.",
+       "I watch, clap and bring the water. Someone has to.",
+       "Ich schaue zu, klatsche und bringe Wasser. Einer muss es ja tun.",
+       "我负责看、鼓掌、送水。总得有人做嘛。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y cuándo es tu próximo día de deporte?",
+       "And when is your next sports day?",
+       "Und wann ist dein nächster Sporttag?",
+       "你下次运动是哪天？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué día te toca otra vez?",
+       "On which day is it your turn again?",
+       "An welchem Tag bist du wieder dran?",
+       "下次轮到哪一天？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "soon",
+       "examples": [
+        "hoy",
+        "mañana",
+        "esta tarde",
+        "hoy por la tarde",
+        "esta noche",
+        "mañana por la mañana",
+        "ahora",
+        "en un rato"
+       ],
+       "react": [
+        [
+         "¡Entonces ya tienes la bolsa en la puerta!",
+         "Then your bag is already at the door!",
+         "Dann steht deine Tasche ja schon an der Tür!",
+         "那你的包已经放在门口了吧！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "week",
+       "examples": [
+        "el sábado",
+        "el domingo",
+        "el lunes",
+        "el martes",
+        "el miércoles",
+        "el jueves",
+        "el viernes",
+        "el fin de semana",
+        "la semana que viene"
+       ],
+       "react": [
+        [
+         "Bueno, así las piernas descansan un poco.",
+         "Well, then your legs can rest a little.",
+         "Na, dann können sich die Beine ein bisschen erholen.",
+         "好，这样腿可以歇一歇。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "never",
+       "examples": [
+        "nunca",
+        "nunca más",
+        "no hago deporte",
+        "el año que viene",
+        "en verano",
+        "cuando tenga tiempo",
+        "no tengo tiempo",
+        "algún día"
+       ],
+       "react": [
+        [
+         "¡Eso está muy lejos! Me gusta cómo piensas.",
+         "That is very far away! I like how you think.",
+         "Das ist noch weit weg! Mir gefällt, wie du denkst.",
+         "那还远着呢！我喜欢你的思路。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces decide la lluvia. O las ganas.",
+         "Then the rain decides. Or your mood.",
+         "Dann entscheidet der Regen. Oder die Lust.",
+         "那就让雨来决定，或者看心情。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo empiezo el lunes. Siempre digo el lunes.",
+       "I start on Monday. I always say Monday.",
+       "Ich fange am Montag an. Ich sage immer Montag.",
+       "我星期一开始。我总说星期一。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Mi hermana ya tiene escrito todo el mes.",
+       "My sister already has the whole month written down.",
+       "Meine Schwester hat schon den ganzen Monat eingetragen.",
+       "我姐已经把整个月都排好了。"
+      ],
+      [
+       "Las zapatillas te esperan, y no hablan.",
+       "Your trainers are waiting for you, and they do not talk.",
+       "Deine Turnschuhe warten auf dich, und sie sagen nichts.",
+       "运动鞋在等你，它们可不会说话。"
+      ],
+      [
+       "Me cansas solo con leerte. ¡Pero sigue!",
+       "I get tired just reading you. But keep going!",
+       "Ich werde schon vom Lesen müde. Aber mach weiter!",
+       "光看你写我就累了。不过继续加油！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gimnasio",
+   "level": "A1",
+   "title": [
+    "El gimnasio",
+    "The gym",
+    "Das Fitnessstudio",
+    "健身房"
+   ],
+   "opener": {
+    "examples": [
+     "voy al gimnasio",
+     "voy al gimnasio tres veces por semana",
+     "no me gusta el gimnasio",
+     "me gusta ir al gimnasio",
+     "voy al gimnasio por la mañana",
+     "estoy en el gimnasio",
+     "hago pesas en el gimnasio",
+     "voy mucho al gym",
+     "odio el gimnasio",
+     "mi gimnasio es pequeño",
+     "voy al gimnasio después del trabajo"
+    ],
+    "react": [
+     [
+      "¡Bravo! Mis pesas son las cajas de libros.",
+      "Bravo! My weights are the boxes of books.",
+      "Bravo! Meine Gewichte sind die Bücherkisten.",
+      "厉害！我的哑铃就是一箱箱书。"
+     ],
+     [
+      "Clara y yo pagamos un gimnasio un año entero. Fuimos dos veces.",
+      "Clara and I paid for a gym for a whole year. We went twice.",
+      "Clara und ich haben ein ganzes Jahr bezahlt. Wir waren zweimal da.",
+      "我和克拉拉交了整整一年的健身费，去了两次。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "gimnasio",
+      "gym",
+      "pesas"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Yo tampoco soy de gimnasios. Prefiero la calle.",
+      "I am not a gym person either. I prefer the street.",
+      "Ich bin auch kein Studiomensch. Ich bin lieber draußen.",
+      "我也不爱去健身房，更喜欢在外面走。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Cuando llegas, ¿cuál es tu plan?",
+       "When you get there, what is your plan?",
+       "Was ist dein Plan, wenn du ankommst?",
+       "到了那儿，你有什么计划？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Con qué empiezas?",
+       "What do you start with?",
+       "Womit fängst du an?",
+       "你从什么开始？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "run",
+       "examples": [
+        "corro",
+        "la cinta",
+        "corro en la cinta",
+        "la bici",
+        "hago bici",
+        "bicicleta",
+        "la caminadora",
+        "corro diez minutos",
+        "la elíptica"
+       ],
+       "react": [
+        [
+         "¡Kilómetros y kilómetros, y siempre en el mismo sitio!",
+         "Kilometres and kilometres, and always in the same place!",
+         "Kilometer um Kilometer, und immer am selben Fleck!",
+         "跑了好几公里，还在原地！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "weights",
+       "examples": [
+        "pesas",
+        "hago pesas",
+        "levanto pesas",
+        "las máquinas",
+        "los brazos",
+        "las piernas",
+        "hago piernas",
+        "hago fuerza",
+        "uso las máquinas"
+       ],
+       "react": [
+        [
+         "Te necesito el día que llegan los libros.",
+         "I need you on the day the books arrive.",
+         "Dich brauche ich an dem Tag, an dem die Bücher kommen.",
+         "新书到货那天我需要你。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "class",
+       "examples": [
+        "una clase",
+        "clase de yoga",
+        "zumba",
+        "yoga",
+        "clase de baile",
+        "spinning",
+        "pilates",
+        "hago yoga",
+        "una clase con música"
+       ],
+       "react": [
+        [
+         "En clase, yo me pongo atrás. Siempre detrás de alguien alto.",
+         "In class I stand at the back. Always behind someone tall.",
+         "Im Kurs stehe ich hinten. Immer hinter jemand Großem.",
+         "上课我都站后排，躲在高个子后面。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "chat",
+       "examples": [
+        "hablo con la gente",
+        "saludo a todos",
+        "bebo agua",
+        "me cambio de ropa",
+        "miro el móvil",
+        "estiro",
+        "caliento un poco",
+        "hablo con mis amigos"
+       ],
+       "react": [
+        [
+         "¡Con calma! Eso también cuenta.",
+         "Easy does it! That counts too.",
+         "Immer mit der Ruhe! Das zählt auch.",
+         "慢慢来！这也算。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces mira a los demás y haz lo mismo.",
+         "Then look at the others and do the same.",
+         "Dann schau, was die anderen tun, und mach das auch.",
+         "那就看看别人，跟着做。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo primero busco un espejo sin nadie delante.",
+       "First I look for a mirror with nobody in front of it.",
+       "Ich suche zuerst einen Spiegel, vor dem keiner steht.",
+       "我先找一面前面没人的镜子。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi abuela decía: «con fregar el suelo, ya está».",
+       "My grandmother used to say: \"mopping the floor is enough\".",
+       "Meine Oma sagte: „Boden wischen reicht.“",
+       "我奶奶常说：“拖拖地就够了。”"
+      ],
+      [
+       "Las máquinas de allí me parecen naves espaciales.",
+       "The machines there look like spaceships to me.",
+       "Die Geräte dort sehen für mich aus wie Raumschiffe.",
+       "那儿的器械在我看来像宇宙飞船。"
+      ],
+      [
+       "Yo ya estoy pensando en la merienda.",
+       "I am already thinking about the snack.",
+       "Ich denke schon an den Imbiss danach.",
+       "我已经在想点心了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y cómo te sientes después?",
+       "And how do you feel afterwards?",
+       "Und wie fühlst du dich danach?",
+       "之后你感觉怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Sales con energía?",
+       "Do you leave with energy?",
+       "Gehst du mit Energie raus?",
+       "出来的时候有精神吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "bien",
+        "muy bien",
+        "me siento bien",
+        "con energía",
+        "feliz",
+        "genial",
+        "con mucha energía",
+        "sí, con energía",
+        "relajado",
+        "relajada",
+        "contento",
+        "contenta"
+       ],
+       "react": [
+        [
+         "¡Se nota! Hasta escribes más rápido.",
+         "I can tell! You even write faster.",
+         "Das merkt man! Du schreibst sogar schneller.",
+         "看得出来！你打字都快了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "tired",
+       "examples": [
+        "cansado",
+        "cansada",
+        "muy cansado",
+        "muy cansada",
+        "con sueño",
+        "con hambre",
+        "agotado",
+        "agotada",
+        "tengo mucha hambre",
+        "no, con sueño"
+       ],
+       "react": [
+        [
+         "Entonces cena rica, ducha y a la cama.",
+         "Then a good dinner, a shower and off to bed.",
+         "Dann gutes Abendessen, Dusche und ab ins Bett.",
+         "那就好好吃顿晚饭，洗个澡，上床睡觉。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "depende",
+        "depende del día",
+        "más o menos",
+        "normal",
+        "igual que antes",
+        "regular",
+        "a veces bien",
+        "igual",
+        "unos días bien"
+       ],
+       "react": [
+        [
+         "Como yo después de limpiar la casa, entonces.",
+         "Like me after cleaning the flat, then.",
+         "Also wie ich nach dem Putzen.",
+         "那就跟我打扫完屋子一样。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pregúntales a las piernas mañana.",
+         "Ask your legs tomorrow.",
+         "Frag morgen deine Beine.",
+         "明天问问你的腿吧。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo, como una reina. Pero al día siguiente no puedo reírme.",
+       "Like a queen. But the next day I cannot laugh.",
+       "Wie eine Königin. Aber am nächsten Tag kann ich nicht lachen.",
+       "像个女王。可第二天连笑都笑不动。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Julia va, y al día siguiente baja la escalera de lado.",
+       "Julia goes, and the next day she comes downstairs sideways.",
+       "Julia geht hin, und am nächsten Tag kommt sie seitwärts die Treppe runter.",
+       "胡莉娅去健身，第二天就得侧着下楼梯。"
+      ],
+      [
+       "Lo mejor es llegar a casa y quitarse las zapatillas.",
+       "The best thing is getting home and taking off your trainers.",
+       "Das Beste ist, zu Hause die Turnschuhe auszuziehen.",
+       "最棒的是回到家脱掉运动鞋。"
+      ],
+      [
+       "Después de eso, el pan con tomate sabe a gloria.",
+       "After that, bread with tomato tastes like heaven.",
+       "Danach schmeckt Brot mit Tomate himmlisch.",
+       "之后再吃番茄面包，简直是天堂。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ver-deporte",
+   "level": "A1",
+   "title": [
+    "Ver deporte",
+    "Watching sport",
+    "Sport anschauen",
+    "看体育比赛"
+   ],
+   "opener": {
+    "examples": [
+     "veo el fútbol en la tele",
+     "me gusta ver deporte",
+     "veo todos los partidos",
+     "veo los partidos con mi padre",
+     "me gusta ver el tenis",
+     "miro los partidos de fútbol",
+     "no veo deporte",
+     "veo el baloncesto",
+     "veo deporte los domingos",
+     "me gusta ver partidos con amigos",
+     "hoy veo el partido"
+    ],
+    "react": [
+     [
+      "Los días de partido no necesito tele. Pilar me lo cuenta gritando.",
+      "On match days I need no TV. Pilar tells me everything by shouting.",
+      "An Spieltagen brauche ich keinen Fernseher. Pilar schreit mir alles vor.",
+      "比赛日我不用看电视，皮拉尔喊得我全知道。"
+     ],
+     [
+      "Mi padre ve los partidos de pie. Dice que ayuda.",
+      "My father watches the matches standing up. He says it helps.",
+      "Mein Vater schaut die Spiele im Stehen. Er sagt, das hilft.",
+      "我爸站着看比赛，说这样有帮助。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "veo",
+      "ver",
+      "miro",
+      "mirar",
+      "viendo"
+     ],
+     [
+      "partido",
+      "partidos",
+      "futbol",
+      "deporte",
+      "tenis",
+      "carreras",
+      "baloncesto",
+      "ciclismo"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Mejor para tus vecinos. Pilar grita cada gol.",
+      "Better for your neighbours. Pilar shouts every goal.",
+      "Besser für deine Nachbarn. Pilar schreit bei jedem Tor.",
+      "你的邻居有福了。皮拉尔每进一球都大喊。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Dónde lo ves mejor?",
+       "Where do you watch it best?",
+       "Wo schaust du es am liebsten?",
+       "你在哪儿看最过瘾？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es tu sitio para ver deporte?",
+       "What is your place for watching sport?",
+       "Wo ist dein Platz zum Sportschauen?",
+       "你一般在哪儿看比赛？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "en casa",
+        "en el sofá",
+        "en mi casa",
+        "en la tele",
+        "en el salón",
+        "en mi cuarto",
+        "en la sala",
+        "en casa de mis padres"
+       ],
+       "react": [
+        [
+         "¡El mejor sitio! Y la nevera está cerca.",
+         "The best seat! And the fridge is close.",
+         "Der beste Platz! Und der Kühlschrank ist nah.",
+         "最好的位子！冰箱还近。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bar",
+       "examples": [
+        "en un bar",
+        "en el bar",
+        "en el bar con amigos",
+        "en un bar con pantalla grande",
+        "en la cafetería",
+        "en un pub",
+        "en el bar de mi calle",
+        "en la cantina"
+       ],
+       "react": [
+        [
+         "Allí todos son entrenadores, ya lo sé.",
+         "Everyone there is a coach, I know.",
+         "Dort ist jeder Trainer, ich weiß.",
+         "那儿人人都是教练，我懂。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "stadium",
+       "examples": [
+        "en el estadio",
+        "en el campo",
+        "en la cancha",
+        "voy al estadio",
+        "en el pabellón",
+        "en vivo",
+        "en directo",
+        "en el campo de mi barrio"
+       ],
+       "react": [
+        [
+         "¡Con bocadillo y bufanda! Eso es otra cosa.",
+         "With a sandwich and a scarf! That is another thing.",
+         "Mit Brot und Schal! Das ist etwas ganz anderes.",
+         "带着三明治和围巾！那可不一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "en el móvil",
+        "en el celular",
+        "en el ordenador",
+        "en la computadora",
+        "en internet",
+        "en el tren",
+        "en la tableta",
+        "en el trabajo"
+       ],
+       "react": [
+        [
+         "¡Tan pequeño! Entonces no se ve ni la pelota.",
+         "So small! Then you cannot even see the ball.",
+         "So klein! Da sieht man ja nicht mal den Ball.",
+         "那么小！连球都看不见吧。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Donde hay patatas, ese es el sitio.",
+         "Where there are crisps, that is the place.",
+         "Wo es Chips gibt, da ist der Platz.",
+         "哪儿有薯片，就在哪儿看。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place",
+      "person"
+     ],
+     "back": [
+      [
+       "Yo en el bar de la plaza. Allí las patatas son mejores.",
+       "In the bar on the square. The crisps are better there.",
+       "Ich in der Bar am Platz. Dort sind die Chips besser.",
+       "我在广场的酒吧看，那儿的薯片更好吃。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi padre tiene su silla. Nadie más se sienta allí.",
+       "My father has his chair. Nobody else sits there.",
+       "Mein Vater hat seinen Stuhl. Da setzt sich sonst niemand hin.",
+       "我爸有他专用的椅子，别人都不坐。"
+      ],
+      [
+       "Yo pregunto las reglas cada vez, y ya nadie contesta.",
+       "I ask about the rules every time, and nobody answers any more.",
+       "Ich frage jedes Mal nach den Regeln, und keiner antwortet mehr.",
+       "我每次都问规则，已经没人理我了。"
+      ],
+      [
+       "Lo importante es ver bien la pantalla. Y la comida.",
+       "The important thing is to see the screen well. And the food.",
+       "Wichtig ist, den Bildschirm gut zu sehen. Und das Essen.",
+       "重要的是看得清屏幕，还有吃的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y gritas mucho durante el partido?",
+       "And do you shout a lot during the match?",
+       "Und schreist du viel beim Spiel?",
+       "看比赛时你喊得厉害吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Haces mucho ruido cuando miras?",
+       "Do you make a lot of noise when you watch?",
+       "Bist du laut beim Zuschauen?",
+       "你看的时候很吵吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "grito mucho",
+        "sí, grito los goles",
+        "sí, con mis amigos",
+        "siempre",
+        "sí, como un loco",
+        "sí, como una loca",
+        "canto y grito"
+       ],
+       "react": [
+        [
+         "¡Pobres vecinos! Seguro que ya saben el resultado.",
+         "Poor neighbours! They surely know the result.",
+         "Arme Nachbarn! Die kennen das Ergebnis bestimmt schon.",
+         "可怜的邻居！他们肯定早知道比分了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nada",
+        "estoy tranquilo",
+        "estoy tranquila",
+        "no, soy muy tranquilo",
+        "no, miro en silencio",
+        "no grito",
+        "no, mi familia duerme"
+       ],
+       "react": [
+        [
+         "¡Qué control! Mi padre necesita clases contigo.",
+         "What control! My father needs lessons from you.",
+         "So beherrscht! Mein Vater braucht Unterricht bei dir.",
+         "真沉得住气！我爸得跟你学学。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "un poco",
+        "solo en los goles",
+        "solo si ganamos",
+        "depende del partido",
+        "solo al final",
+        "cuando perdemos",
+        "en los partidos importantes"
+       ],
+       "react": [
+        [
+         "Justo. La voz hay que guardarla para el final.",
+         "Fair. You have to save your voice for the end.",
+         "Richtig. Die Stimme muss man sich fürs Ende aufheben.",
+         "有道理，嗓子得留到最后。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pregunta a tus vecinos. Ellos lo saben.",
+         "Ask your neighbours. They know.",
+         "Frag deine Nachbarn. Die wissen es.",
+         "问问你的邻居，他们知道。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo grito tarde. Primero pregunto quién es quién.",
+       "I shout late. First I ask who is who.",
+       "Ich schreie zu spät. Erst frage ich, wer wer ist.",
+       "我总是喊晚了，得先问谁是谁。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "El gato de Pilar se esconde en cada gol.",
+       "Pilar's cat hides at every goal.",
+       "Pilars Kater versteckt sich bei jedem Tor.",
+       "每进一球，皮拉尔的猫就躲起来。"
+      ],
+      [
+       "Y si pierden, en el bar nadie habla.",
+       "And if they lose, nobody in the bar talks.",
+       "Und wenn sie verlieren, redet in der Bar keiner.",
+       "要是输了，酒吧里谁都不说话。"
+      ],
+      [
+       "El próximo partido lo vemos juntos, por chat.",
+       "We will watch the next match together, by chat.",
+       "Das nächste Spiel schauen wir zusammen, per Chat.",
+       "下场比赛咱们一起看，在聊天里。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

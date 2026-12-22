@@ -1,0 +1,1232 @@
+{
+ "version": 1,
+ "topic": "languages",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "por-que-espanol",
+   "level": "A1",
+   "title": [
+    "Por qué aprendo español",
+    "Why I learn Spanish",
+    "Warum ich Spanisch lerne",
+    "我为什么学西班牙语"
+   ],
+   "opener": {
+    "examples": [
+     "aprendo español",
+     "estudio español",
+     "aprendo español por mi trabajo",
+     "aprendo español porque me gusta",
+     "quiero hablar español",
+     "estoy aprendiendo español",
+     "aprendo español para viajar",
+     "estudio español en una escuela",
+     "aprendo español por mi pareja",
+     "tomo clases de español",
+     "aprendo español desde hace un año"
+    ],
+    "react": [
+     [
+      "¡Y yo feliz! Así tengo con quién hablar.",
+      "And I am happy! That way I have someone to talk to.",
+      "Und ich freue mich! So habe ich jemanden zum Reden.",
+      "我可开心了！这样就有人跟我聊天了。"
+     ],
+     [
+      "¡Bienvenida sea otra persona más a la mesa!",
+      "Welcome to one more person at the table!",
+      "Willkommen am Tisch!",
+      "欢迎又一位朋友入座！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "espanol",
+      "castellano"
+     ],
+     [
+      "aprendo",
+      "estudio",
+      "aprender",
+      "aprendiendo",
+      "estudiar",
+      "estudiando",
+      "clase",
+      "clases",
+      "hablar"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues lo escribes de maravilla para no estudiarlo.",
+      "You write it wonderfully for someone who does not study it.",
+      "Dafür schreibst du es aber wunderbar.",
+      "没学过还写得这么好啊。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo más difícil para ti?",
+       "What is the hardest thing for you?",
+       "Was ist für dich am schwersten?",
+       "对你来说最难的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te da más problemas?",
+       "What gives you the most trouble?",
+       "Was macht dir am meisten Probleme?",
+       "什么让你最头疼？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "verbs",
+       "examples": [
+        "los verbos",
+        "el subjuntivo",
+        "el pasado",
+        "la gramática",
+        "ser y estar",
+        "por y para",
+        "los tiempos verbales",
+        "las conjugaciones",
+        "el género de las palabras"
+       ],
+       "react": [
+        [
+         "¡Ay, la gramática! Mi primo Pablo también se equivoca.",
+         "Oh, grammar! My cousin Pablo makes mistakes too.",
+         "Ach, die Grammatik! Mein Cousin Pablo macht auch Fehler.",
+         "语法啊！我表哥巴勃罗也会说错。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "speed",
+       "examples": [
+        "hablan muy rápido",
+        "entender a la gente",
+        "escuchar",
+        "la gente habla rápido",
+        "entender",
+        "hablan rápido",
+        "el acento",
+        "entender las películas"
+       ],
+       "react": [
+        [
+         "Lo sé, hablamos sin comas. Dime «¡despacio!» y ya está.",
+         "I know, we speak without commas. Tell me \"slowly!\" and that is it.",
+         "Ich weiß, wir reden ohne Komma. Sag einfach „langsam!“.",
+         "我知道，我们说话没有逗号。跟我说声“慢点！”就行。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "speak",
+       "examples": [
+        "hablar",
+        "la pronunciación",
+        "hablar con gente",
+        "pronunciar la erre",
+        "la erre",
+        "hablar por teléfono",
+        "escribir",
+        "hablar rápido",
+        "las palabras nuevas",
+        "el vocabulario"
+       ],
+       "react": [
+        [
+         "Aquí nadie tiene prisa. Y yo nunca corrijo con la boca llena.",
+         "Nobody is in a hurry here. And I never correct with my mouth full.",
+         "Hier hat es keiner eilig. Und mit vollem Mund korrigiere ich nie.",
+         "这儿谁都不着急。而且我嘴里有东西时从不纠正人。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "nada, es fácil",
+        "es fácil",
+        "no es difícil",
+        "todo",
+        "todo es difícil",
+        "todo un poco",
+        "un poco de todo"
+       ],
+       "react": [
+        [
+         "¡Eso sí es una respuesta clara! Me gusta.",
+         "Now that is a clear answer! I like it.",
+         "Das ist mal eine klare Antwort! Gefällt mir.",
+         "这回答真干脆！我喜欢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces no puede ser tan difícil.",
+         "Then it cannot be that difficult.",
+         "Dann kann es nicht so schwer sein.",
+         "那就不会太难。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Para mí, del inglés, todo. Aprendo con canciones.",
+       "For me, in English, everything. I learn with songs.",
+       "Für mich im Englischen alles. Ich lerne mit Liedern.",
+       "对我来说，英语什么都难，我靠歌曲学。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Tranquilidad: yo digo «jau ar yu» y me entienden.",
+       "Do not worry: I say \"how are you\" badly and they understand me.",
+       "Keine Sorge: Mein „how are you“ klingt schlimm, und man versteht mich.",
+       "别担心：我的“how are you”说得糟糕，人家照样听懂。"
+      ],
+      [
+       "Y con hambre todo se habla mejor.",
+       "And when you are hungry you speak everything better.",
+       "Und mit Hunger spricht man alles besser.",
+       "肚子饿的时候，什么话都说得更好。"
+      ],
+      [
+       "Mi jefe habla español desde hace setenta años, y duda.",
+       "My boss has spoken Spanish for seventy years, and he hesitates.",
+       "Mein Chef spricht seit siebzig Jahren Spanisch, und er zweifelt noch.",
+       "我老板说了七十年西班牙语，还会犹豫呢。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y cuándo estudias normalmente?",
+       "And when do you usually study?",
+       "Und wann lernst du normalerweise?",
+       "你一般什么时候学？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tienes un momento fijo para el español?",
+       "Do you have a fixed time for Spanish?",
+       "Hast du eine feste Zeit für Spanisch?",
+       "你有固定的学习时间吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "por la mañana",
+        "temprano",
+        "antes del trabajo",
+        "en el desayuno",
+        "por las mañanas",
+        "a las siete",
+        "muy temprano",
+        "con el café"
+       ],
+       "react": [
+        [
+         "¡Con el primer café! Yo a esa hora no hablo ningún idioma.",
+         "With the first coffee! At that hour I speak no language at all.",
+         "Beim ersten Kaffee! Um die Zeit spreche ich keine Sprache.",
+         "喝第一杯咖啡的时候！那会儿我什么语言都不会说。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "evening",
+       "examples": [
+        "por la noche",
+        "por la tarde",
+        "después del trabajo",
+        "antes de dormir",
+        "después de cenar",
+        "por las noches",
+        "en la cama",
+        "después de clase"
+       ],
+       "react": [
+        [
+         "Así sueñas con verbos. Buenas noches a los dos.",
+         "That way you dream of verbs. Good night to you both.",
+         "So träumst du von Verben. Gute Nacht euch beiden.",
+         "这样你会梦见动词。祝你们俩晚安。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "moving",
+       "examples": [
+        "en el tren",
+        "en el metro",
+        "en el autobús",
+        "en el camión",
+        "de camino al trabajo",
+        "en la pausa",
+        "en clase",
+        "en el coche",
+        "cuando puedo",
+        "los sábados",
+        "los fines de semana"
+       ],
+       "react": [
+        [
+         "¡Bien aprovechado! Y la gente cree que miras fotos.",
+         "Time well used! And people think you are looking at photos.",
+         "Gut genutzt! Und die Leute denken, du schaust Fotos an.",
+         "真会利用时间！别人还以为你在看照片。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "always",
+       "examples": [
+        "todos los días",
+        "cada día",
+        "siempre",
+        "un poco cada día",
+        "a todas horas",
+        "ahora mismo",
+        "diez minutos al día",
+        "media hora cada día"
+       ],
+       "react": [
+        [
+         "¡Vas a hablar mejor que Pilar! No se lo digas.",
+         "You are going to speak better than Pilar! Do not tell her.",
+         "Bald sprichst du besser als Pilar! Sag es ihr nicht.",
+         "你会比皮拉尔说得还好！别告诉她。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Ahora, por ejemplo. ¡Ya estás estudiando!",
+         "Now, for example. You are already studying!",
+         "Jetzt zum Beispiel. Du lernst ja gerade!",
+         "比如现在，你不正在学嘛！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time",
+      "place"
+     ],
+     "back": [
+      [
+       "Yo estudio inglés en la ducha, cantando.",
+       "I study English in the shower, singing.",
+       "Ich lerne Englisch unter der Dusche, beim Singen.",
+       "我边洗澡边唱歌学英语。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Un poco cada vez, como el pan.",
+       "A little at a time, like bread.",
+       "Immer ein bisschen, wie beim Brot.",
+       "每次一点点，像吃面包一样。"
+      ],
+      [
+       "Mi hermana ya tiene un plan hecho para ti, seguro.",
+       "My sister surely has a plan ready for you.",
+       "Meine Schwester hat bestimmt schon einen Plan für dich.",
+       "我姐肯定已经给你做好计划了。"
+      ],
+      [
+       "Pues hablar conmigo también cuenta como deberes.",
+       "Talking to me counts as homework too.",
+       "Mit mir zu reden zählt auch als Hausaufgabe.",
+       "跟我聊天也算做作业。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "palabra-favorita",
+   "level": "A1",
+   "title": [
+    "Mi palabra favorita",
+    "My favourite word",
+    "Mein Lieblingswort",
+    "我最喜欢的词"
+   ],
+   "opener": {
+    "examples": [
+     "mi palabra favorita es «gracias»",
+     "me gusta la palabra «mariposa»",
+     "mi palabra favorita en español es «sol»",
+     "me gusta una palabra en español",
+     "me encanta la palabra «chocolate»",
+     "mi palabra favorita es «amor»",
+     "la palabra más bonita es «luz»",
+     "me gusta la palabra «ojalá»",
+     "tengo una palabra favorita",
+     "me gustan las palabras largas en español",
+     "no tengo palabra favorita"
+    ],
+    "react": [
+     [
+      "La mía es «sobremesa»: comer, y luego hablar dos horas.",
+      "Mine is \"sobremesa\": eating, and then talking for two hours.",
+      "Meins ist „Sobremesa“: essen und dann zwei Stunden reden.",
+      "我的是“sobremesa”：吃完饭再聊两个小时。"
+     ],
+     [
+      "¡Dila otra vez, en voz alta!",
+      "Say it again, out loud!",
+      "Sag es noch einmal, ganz laut!",
+      "再大声说一遍！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "palabra",
+      "palabras"
+     ],
+     [
+      "favorita",
+      "gusta",
+      "encanta",
+      "bonita",
+      "divertida"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Ya aparecerá. A mí me encontró en la mesa.",
+      "It will turn up. Mine found me at the table.",
+      "Es kommt schon noch. Meins hat mich am Tisch gefunden.",
+      "会出现的，我的那个是在饭桌上找到我的。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué te gusta de esa palabra?",
+       "What do you like about that word?",
+       "Was magst du an dem Wort?",
+       "你喜欢这个词的什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Es por el sonido o por otra cosa?",
+       "Is it the sound or something else?",
+       "Ist es der Klang oder etwas anderes?",
+       "是因为发音，还是别的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sound",
+       "examples": [
+        "el sonido",
+        "suena bien",
+        "cómo suena",
+        "suena bonito",
+        "es musical",
+        "porque suena bien",
+        "la música",
+        "la pronunciación",
+        "es divertida",
+        "es graciosa"
+       ],
+       "react": [
+        [
+         "Entonces hay que cantarla. En la ducha, mejor.",
+         "Then you have to sing it. In the shower, best of all.",
+         "Dann muss man es singen. Am besten unter der Dusche.",
+         "那就得唱出来，最好在浴室里唱。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "meaning",
+       "examples": [
+        "el significado",
+        "lo que significa",
+        "es positiva",
+        "es bonita",
+        "es una palabra alegre",
+        "significa mucho",
+        "porque es bonita",
+        "es dulce",
+        "me pone de buen humor"
+       ],
+       "react": [
+        [
+         "Hay palabras que son como una manta.",
+         "Some words are like a blanket.",
+         "Manche Wörter sind wie eine Decke.",
+         "有些词就像一条毯子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "memory",
+       "examples": [
+        "un recuerdo",
+        "me recuerda a mi abuela",
+        "me recuerda un viaje",
+        "la dice mi madre",
+        "mi primera palabra",
+        "la dice una amiga",
+        "me recuerda a España",
+        "me recuerda a México"
+       ],
+       "react": [
+        [
+         "¡Ah! Entonces la palabra viene con una persona dentro.",
+         "Ah! Then the word comes with a person inside.",
+         "Ah! Dann steckt in dem Wort ein Mensch.",
+         "啊！那这个词里住着一个人。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "easy",
+       "examples": [
+        "es fácil",
+        "es corta",
+        "es muy corta",
+        "es muy larga",
+        "la digo bien",
+        "es fácil de decir",
+        "la uso mucho",
+        "se parece a mi idioma"
+       ],
+       "react": [
+        [
+         "¡Muy práctico! También hacen falta palabras así.",
+         "Very practical! We need words like that too.",
+         "Sehr praktisch! Solche Wörter braucht man auch.",
+         "很实用！这样的词也需要。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Te gusta y punto. Como a mí el chocolate.",
+         "You just like it. Like me and chocolate.",
+         "Du magst es einfach. Wie ich Schokolade.",
+         "就是喜欢呗，像我喜欢巧克力。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason",
+      "thing"
+     ],
+     "back": [
+      [
+       "A mí, que huele a café y a pan.",
+       "For me, that it smells of coffee and bread.",
+       "Dass es nach Kaffee und Brot riecht.",
+       "我喜欢它有咖啡和面包的味道。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo la escribo en la nevera ahora mismo.",
+       "I am writing it on my fridge right now.",
+       "Ich schreibe es gleich an meinen Kühlschrank.",
+       "我这就把它写在冰箱上。"
+      ],
+      [
+       "Julia pone palabras bonitas en la puerta de la tienda.",
+       "Julia puts nice words on the shop door.",
+       "Julia hängt schöne Wörter an die Ladentür.",
+       "胡莉娅会把漂亮的词贴在店门上。"
+      ],
+      [
+       "Una palabra así vale por diez.",
+       "A word like that is worth ten.",
+       "So ein Wort ist zehn andere wert.",
+       "这样一个词顶得上十个。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y la usas mucho?",
+       "And do you use it a lot?",
+       "Und benutzt du es oft?",
+       "你常用这个词吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿La dices a menudo?",
+       "Do you say it often?",
+       "Sagst du es häufig?",
+       "你经常说它吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "sí, todos los días",
+        "la uso mucho",
+        "la digo siempre",
+        "sí, siempre",
+        "sí, con mis amigos",
+        "cada día",
+        "sí, con mi familia"
+       ],
+       "react": [
+        [
+         "¡Así entra en casa y se queda!",
+         "That way it comes in and stays!",
+         "So zieht es ein und bleibt!",
+         "这样它就在你家住下了！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "casi nunca",
+        "no, nunca",
+        "no tengo ocasión",
+        "no, no hablo mucho",
+        "poco",
+        "no, solo me gusta",
+        "todavía no"
+       ],
+       "react": [
+        [
+         "Bueno, hoy ya la has usado conmigo.",
+         "Well, today you have already used it with me.",
+         "Na, heute hast du es schon mit mir benutzt.",
+         "好吧，今天你已经跟我用过了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "de vez en cuando",
+        "un poco",
+        "solo en clase",
+        "cuando puedo",
+        "depende",
+        "solo en vacaciones",
+        "cuando hablo español"
+       ],
+       "react": [
+        [
+         "Eso. Las cosas buenas, sin gastarlas.",
+         "Right. Good things should not be worn out.",
+         "Genau. Gute Dinge soll man nicht abnutzen.",
+         "对，好东西不能用旧了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Escúchate mañana, a ver.",
+         "Listen to yourself tomorrow and see.",
+         "Hör dir morgen mal zu.",
+         "明天留意听听自己说的话。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Cada domingo. En mi pueblo es obligatoria.",
+       "Every Sunday. In my village it is compulsory.",
+       "Jeden Sonntag. In meinem Dorf ist es Pflicht.",
+       "每个星期天都用，在我们村是必须的。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Mañana la digo en la tienda, y Julia pregunta.",
+       "Tomorrow I will say it in the shop, and Julia will ask.",
+       "Morgen sage ich es im Laden, und Julia fragt nach.",
+       "明天我在店里说这个词，胡莉娅准会问。"
+      ],
+      [
+       "Mi padre usa cuatro palabras al día. Una es «pan».",
+       "My father uses four words a day. One is \"bread\".",
+       "Mein Vater benutzt vier Wörter am Tag. Eins ist „Brot“.",
+       "我爸一天只说四个词，其中一个是“面包”。"
+      ],
+      [
+       "¡Que viaje de boca en boca!",
+       "May it travel from mouth to mouth!",
+       "Möge es von Mund zu Mund reisen!",
+       "愿它在大家嘴里传开！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mis-idiomas",
+   "level": "A1",
+   "title": [
+    "Mis idiomas",
+    "My languages",
+    "Meine Sprachen",
+    "我的语言"
+   ],
+   "opener": {
+    "examples": [
+     "hablo dos idiomas",
+     "hablo inglés y alemán",
+     "hablo tres idiomas",
+     "hablo un poco de francés",
+     "hablo chino",
+     "solo hablo un idioma",
+     "hablo inglés en el trabajo",
+     "hablo muchos idiomas",
+     "hablo alemán y un poco de español",
+     "hablo italiano",
+     "soy bilingüe"
+    ],
+    "react": [
+     [
+      "Yo hablo español, valenciano con la familia, e inglés de canciones.",
+      "I speak Spanish, Valencian with the family, and English from songs.",
+      "Ich spreche Spanisch, Valencianisch mit der Familie und Englisch aus Liedern.",
+      "我说西班牙语，跟家人说瓦伦西亚语，还有从歌里学的英语。"
+     ],
+     [
+      "¡Eres una pequeña radio internacional!",
+      "You are a little international radio station!",
+      "Du bist ein kleiner internationaler Radiosender!",
+      "你就是个小小的国际电台！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "idioma",
+      "idiomas",
+      "lenguas",
+      "ingles",
+      "aleman",
+      "chino",
+      "frances",
+      "italiano",
+      "japones",
+      "arabe",
+      "ruso",
+      "portugues",
+      "bilingue"
+     ],
+     [
+      "hablo",
+      "hablamos",
+      "habla",
+      "se",
+      "entiendo"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Con uno y dos manos se llega lejos.",
+      "With one and two hands you get far.",
+      "Mit einer und zwei Händen kommt man weit.",
+      "会一种，再加两只手，就能走很远。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué idioma hablas en casa?",
+       "What language do you speak at home?",
+       "Welche Sprache sprichst du zu Hause?",
+       "你在家说什么语言？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Y con tu familia, qué hablas?",
+       "And with your family, what do you speak?",
+       "Und was sprichst du mit deiner Familie?",
+       "跟家人你说什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "one",
+       "examples": [
+        "inglés",
+        "alemán",
+        "chino",
+        "francés",
+        "hablo alemán",
+        "hablo inglés",
+        "hablo chino",
+        "ruso",
+        "árabe",
+        "portugués",
+        "italiano",
+        "japonés",
+        "polaco"
+       ],
+       "react": [
+        [
+         "¡Cómo me gustaría oír una cena en tu casa!",
+         "How I would love to hear a dinner at your home!",
+         "Ich würde so gern mal ein Abendessen bei dir hören!",
+         "真想听听你家吃晚饭时的声音！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "two",
+       "examples": [
+        "dos idiomas",
+        "los dos",
+        "un poco de todo",
+        "alemán e inglés",
+        "inglés y chino",
+        "depende de la persona",
+        "mezclamos",
+        "mezclamos dos idiomas",
+        "con mi madre uno y con mi padre otro"
+       ],
+       "react": [
+        [
+         "¡Qué lío tan bonito! Así las discusiones duran el doble.",
+         "What a lovely mess! That way arguments last twice as long.",
+         "Was für ein schönes Durcheinander! Da dauert Streiten doppelt so lange.",
+         "多美的混乱！这样拌嘴能拌两倍久。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "spanish",
+       "examples": [
+        "español",
+        "hablo español en casa",
+        "español con mi pareja",
+        "español con mi mujer",
+        "español con mi marido",
+        "español con mis hijos",
+        "hablamos español",
+        "español, un poco"
+       ],
+       "react": [
+        [
+         "¡Entonces tienes profesor en la cocina!",
+         "Then you have a teacher in the kitchen!",
+         "Dann hast du einen Lehrer in der Küche!",
+         "那你家厨房里就有老师！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nobody",
+       "examples": [
+        "vivo solo",
+        "vivo sola",
+        "con nadie",
+        "ninguno",
+        "hablo con mi gato",
+        "no hablo mucho",
+        "nada",
+        "hablo solo"
+       ],
+       "react": [
+        [
+         "Silencio, entonces. Es un idioma muy fácil.",
+         "Silence, then. It is a very easy language.",
+         "Also Stille. Eine sehr leichte Sprache.",
+         "那就是安静，这是门很容易的语言。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Escucha en la próxima cena.",
+         "Listen at the next dinner.",
+         "Hör beim nächsten Abendessen mal hin.",
+         "下次吃晚饭时听听看。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "person"
+     ],
+     "back": [
+      [
+       "En casa hablo sola, en español. Las plantas entienden todo.",
+       "At home I talk to myself, in Spanish. The plants understand everything.",
+       "Zu Hause rede ich mit mir selbst, auf Spanisch. Die Pflanzen verstehen alles.",
+       "我在家自言自语，说西班牙语，植物全听得懂。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi abuela cantaba en uno y reñía en otro.",
+       "My grandmother sang in one and told us off in another.",
+       "Meine Oma sang in einer und schimpfte in einer anderen.",
+       "我奶奶用一种语言唱歌，用另一种骂人。"
+      ],
+      [
+       "En la mesa, el idioma más importante es «pásame el pan».",
+       "At the table, the most important language is \"pass me the bread\".",
+       "Am Tisch ist die wichtigste Sprache „gib mir das Brot“.",
+       "饭桌上最重要的语言是“把面包递给我”。"
+      ],
+      [
+       "Cada casa tiene también sus palabras secretas.",
+       "Every home also has its secret words.",
+       "Jedes Zuhause hat auch seine geheimen Wörter.",
+       "每个家还都有自己的暗号。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y en qué idioma cuentas: uno, dos, tres?",
+       "And in which language do you count: one, two, three?",
+       "Und in welcher Sprache zählst du: eins, zwei, drei?",
+       "那你用什么语言数一二三？"
+      ]
+     ],
+     "again": [
+      [
+       "Cuando cuentas dinero, ¿qué idioma usas?",
+       "When you count money, which language do you use?",
+       "Welche Sprache benutzt du beim Geldzählen?",
+       "数钱的时候你用什么语言？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "mother",
+       "examples": [
+        "en mi idioma",
+        "en alemán",
+        "en inglés",
+        "en chino",
+        "en mi lengua",
+        "siempre en alemán",
+        "siempre en inglés",
+        "en francés",
+        "en mi lengua materna"
+       ],
+       "react": [
+        [
+         "Es lo normal. Los números no quieren viajar.",
+         "That is normal. Numbers do not like to travel.",
+         "Ganz normal. Zahlen reisen nicht gern.",
+         "很正常，数字不爱出门旅行。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "spanish",
+       "examples": [
+        "en español",
+        "cuento en español",
+        "uno, dos, tres",
+        "ya en español",
+        "en español también",
+        "a veces en español",
+        "en español, claro",
+        "con los dedos"
+       ],
+       "react": [
+        [
+         "¡Olé! Entonces te mando a pagar el mercado.",
+         "Olé! Then I will send you to pay at the market.",
+         "Olé! Dann schicke ich dich zum Bezahlen auf den Markt.",
+         "太棒了！那以后市场付钱就派你去。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mix",
+       "examples": [
+        "depende",
+        "en dos idiomas",
+        "mezclo",
+        "en los dos",
+        "no cuento",
+        "con el móvil",
+        "según el día",
+        "en el idioma de la tienda",
+        "con una calculadora"
+       ],
+       "react": [
+        [
+         "¡Qué cabeza tan ocupada! La mía cuenta magdalenas.",
+         "What a busy head! Mine counts cupcakes.",
+         "So ein beschäftigter Kopf! Meiner zählt Muffins.",
+         "好忙的脑袋！我的脑袋只数小蛋糕。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Prueba ahora con los dedos. Yo espero.",
+         "Try now with your fingers. I will wait.",
+         "Probier es jetzt mit den Fingern. Ich warte.",
+         "现在用手指试试，我等着。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Siempre en español. En inglés me pierdo después del doce.",
+       "Always in Spanish. In English I get lost after twelve.",
+       "Immer auf Spanisch. Auf Englisch verirre ich mich nach der Zwölf.",
+       "总用西班牙语，英语数过十二我就乱了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pilar cuenta los escalones cada día. Siempre son cincuenta y uno.",
+       "Pilar counts the steps every day. There are always fifty-one.",
+       "Pilar zählt jeden Tag die Stufen. Es sind immer einundfünfzig.",
+       "皮拉尔每天数台阶，总是五十一级。"
+      ],
+      [
+       "Eso dice mucho de una persona, creo yo.",
+       "That says a lot about a person, I think.",
+       "Das sagt viel über einen Menschen, glaube ich.",
+       "我觉得这很能说明一个人。"
+      ],
+      [
+       "Mi hermana cuenta hasta diez antes de contestarme.",
+       "My sister counts to ten before answering me.",
+       "Meine Schwester zählt bis zehn, bevor sie mir antwortet.",
+       "我姐回我话之前要先数到十。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

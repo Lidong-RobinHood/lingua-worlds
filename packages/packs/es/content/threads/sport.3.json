@@ -1,0 +1,812 @@
+{
+ "version": 1,
+ "topic": "sport",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "deporte-probado",
+   "level": "B1",
+   "title": [
+    "Un deporte que probé",
+    "A sport I tried",
+    "Ein Sport, den ich ausprobiert habe",
+    "我尝试过的一项运动"
+   ],
+   "opener": {
+    "examples": [
+     "el mes pasado probé el yoga",
+     "ayer probé la escalada",
+     "el verano pasado probé el surf",
+     "he probado el pádel",
+     "la semana pasada fui a mi primera clase de yoga",
+     "el año pasado probé el boxeo",
+     "ayer fui a una clase de escalada",
+     "probé un deporte nuevo",
+     "una vez probé el golf",
+     "hace poco probé el buceo"
+    ],
+    "react": [
+     [
+      "Yo probé el yoga con Clara. Me dormí en la esterilla y me despertó el aplauso final.",
+      "I tried yoga with Clara. I fell asleep on the mat and the final applause woke me up.",
+      "Ich habe mit Clara Yoga probiert. Ich schlief auf der Matte ein, und der Schlussapplaus weckte mich.",
+      "我和克拉拉试过瑜伽。我在垫子上睡着了，最后的掌声才把我吵醒。"
+     ],
+     [
+      "¡Eso es tener ganas! Yo de los deportes nuevos pruebo primero la cafetería.",
+      "That is what I call spirit! With new sports, I try the café first.",
+      "Das nenne ich Lust! Bei neuen Sportarten teste ich zuerst das Café.",
+      "真有劲头！新运动我都是先试试那儿的咖啡馆。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "probe",
+      "probado",
+      "primera"
+     ],
+     [
+      "clase",
+      "yoga",
+      "escalada",
+      "surf",
+      "boxeo",
+      "padel",
+      "deporte",
+      "buceo",
+      "vez",
+      "esgrima",
+      "golf"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues una idea menos en la lista, que también está bien.",
+      "Then that is one idea less on the list, which is fine too.",
+      "Dann ist eine Idee weniger auf der Liste, auch gut.",
+      "那清单上就少了一项，也挺好。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué tal la primera vez?",
+       "And how was the first time?",
+       "Und wie war das erste Mal?",
+       "第一次感觉怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo te fue ese primer día?",
+       "How did it go on that first day?",
+       "Wie lief es an diesem ersten Tag?",
+       "那第一天怎么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "muy bien",
+        "me encantó",
+        "fue divertido",
+        "fue increíble",
+        "genial",
+        "me gustó mucho",
+        "fue una pasada",
+        "estuvo padrísimo",
+        "me lo pasé muy bien"
+       ],
+       "react": [
+        [
+         "¡Eso engancha! Luego uno ve un vídeo y ya quiere comprarse todo el equipo.",
+         "That is addictive! Then you watch a video and want to buy all the gear.",
+         "Das macht süchtig! Dann sieht man ein Video und will gleich die ganze Ausrüstung.",
+         "会上瘾的！看个视频就想把全套装备买下来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "hard",
+       "examples": [
+        "fue difícil",
+        "muy difícil",
+        "terminé en el suelo",
+        "fue duro",
+        "agotador",
+        "muy cansado",
+        "complicado",
+        "no podía ni moverme",
+        "estuvo pesado"
+       ],
+       "react": [
+        [
+         "La primera vez siempre parece que tu cuerpo es de otra persona.",
+         "The first time it always feels as if your body belongs to someone else.",
+         "Beim ersten Mal fühlt sich der Körper immer an, als gehörte er jemand anderem.",
+         "第一次总觉得身体好像是别人的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bad",
+       "examples": [
+        "mal",
+        "fatal",
+        "no me gustó",
+        "fue aburrido",
+        "un desastre",
+        "horrible",
+        "no es para mí",
+        "me aburrí",
+        "no me convenció"
+       ],
+       "react": [
+        [
+         "Pues ya tienes una buena historia, y las zapatillas casi nuevas.",
+         "Then you have a good story, and trainers that are almost new.",
+         "Dann hast du eine gute Geschichte und fast neue Turnschuhe.",
+         "那你得了个好故事，还有一双几乎全新的运动鞋。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "regular",
+        "más o menos",
+        "normal",
+        "ni bien ni mal",
+        "divertido pero difícil",
+        "no estuvo mal",
+        "raro",
+        "al principio mal",
+        "un poco raro"
+       ],
+       "react": [
+        [
+         "Es que un solo día engaña mucho, para bien y para mal.",
+         "A single day can be misleading, for better and for worse.",
+         "Ein einziger Tag täuscht eben, im Guten wie im Schlechten.",
+         "只试一天常常会骗人，好的坏的都一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces fue de esas cosas que se entienden una semana después.",
+         "Then it was one of those things you understand a week later.",
+         "Dann war das so etwas, das man erst eine Woche später versteht.",
+         "那就是过一周才明白的那种事。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "back": [
+      [
+       "La mía, muy relajante. Dicen que ronqué.",
+       "Mine was very relaxing. They say I snored.",
+       "Meins war sehr entspannend. Man sagt, ich hätte geschnarcht.",
+       "我那次非常放松。他们说我打呼噜了。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Lo peor para mí es el vestuario: nunca sé dónde poner las gafas.",
+       "The worst for me is the changing room: I never know where to put my glasses.",
+       "Am schlimmsten finde ich die Umkleide: Ich weiß nie, wohin mit der Brille.",
+       "我最头疼的是更衣室：从来不知道眼镜该放哪儿。"
+      ],
+      [
+       "Me lo imagino, y te aplaudo, que ir la primera vez ya tiene mérito.",
+       "I can picture it, and I clap: just going the first time is an achievement.",
+       "Ich kann es mir vorstellen und klatsche: Überhaupt hinzugehen ist schon etwas.",
+       "我能想象，给你鼓掌，第一次肯去就很了不起。"
+      ],
+      [
+       "Yo habría salido por la puerta de atrás en el calentamiento.",
+       "I would have left by the back door during the warm-up.",
+       "Ich wäre beim Aufwärmen zur Hintertür raus.",
+       "换作我，热身时就从后门溜了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Piensas volver?",
+       "Are you planning to go back?",
+       "Willst du wieder hingehen?",
+       "你还打算去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Lo harías otra vez?",
+       "Would you do it again?",
+       "Würdest du es noch einmal machen?",
+       "你会再试一次吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, claro",
+        "sí, la semana que viene",
+        "ya me apunté",
+        "sí, quiero seguir",
+        "voy todas las semanas",
+        "sí, seguro",
+        "ya he vuelto",
+        "sí, me inscribí"
+       ],
+       "react": [
+        [
+         "¡Entonces ya no es una prueba, es un romance!",
+         "Then it is no longer a trial, it is a romance!",
+         "Dann ist es kein Test mehr, sondern eine Romanze!",
+         "那就不是尝试了，是恋爱！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nunca más",
+        "no creo",
+        "no, gracias",
+        "no, una vez y ya",
+        "con una vez basta",
+        "no, no es para mí",
+        "no tengo tiempo"
+       ],
+       "react": [
+        [
+         "Bien claro. Así te queda libre la tarde para algo mejor.",
+         "Nice and clear. So your afternoon is free for something better.",
+         "Schön klar. So bleibt der Nachmittag frei für etwas Besseres.",
+         "很干脆。这样下午就能做点更喜欢的事。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "maybe",
+       "examples": [
+        "quizás",
+        "tal vez",
+        "a lo mejor",
+        "puede ser",
+        "depende",
+        "si va un amigo, sí",
+        "con alguien, sí",
+        "más adelante",
+        "ya veré"
+       ],
+       "react": [
+        [
+         "Eso, con alguien que se ría contigo y no de ti.",
+         "Right, with someone who laughs with you and not at you.",
+         "Genau, mit jemandem, der mit dir lacht und nicht über dich.",
+         "对，找个陪你笑、不笑话你的人一起。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Deja la bolsa cerca de la puerta y ya decidirá ella.",
+         "Leave the bag near the door and let it decide.",
+         "Lass die Tasche an der Tür stehen, dann entscheidet sie.",
+         "把包放门口，让它来决定吧。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo sí volvería al yoga, pero con almohada propia.",
+       "I would go back to yoga, but with my own pillow.",
+       "Zum Yoga würde ich wieder gehen, aber mit eigenem Kissen.",
+       "瑜伽我还会去的，不过要自带枕头。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Clara va cada semana, siempre en la segunda mitad de la clase.",
+       "Clara goes every week, always to the second half of the class.",
+       "Clara geht jede Woche hin, immer zur zweiten Hälfte.",
+       "克拉拉每周都去，每次都赶上后半节课。"
+      ],
+      [
+       "Mi jefe dice que él ya hizo deporte en el siglo pasado.",
+       "My boss says he already did sport in the last century.",
+       "Mein Chef sagt, er habe im letzten Jahrhundert schon Sport gemacht.",
+       "我老板说他上个世纪已经运动过了。"
+      ],
+      [
+       "Pase lo que pase, la foto con el equipo puesto ya no te la quita nadie.",
+       "Whatever happens, nobody can take away the photo in full gear.",
+       "Was auch passiert, das Foto in voller Montur nimmt dir keiner mehr.",
+       "不管怎样，穿着全套装备的那张照片谁也抢不走。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "partido-jugado",
+   "level": "B1",
+   "title": [
+    "Un partido emocionante",
+    "An exciting match",
+    "Ein spannendes Spiel",
+    "一场激动人心的比赛"
+   ],
+   "opener": {
+    "examples": [
+     "el sábado jugué un partido",
+     "ayer jugamos un partido",
+     "ayer vi un partido emocionante",
+     "mi equipo ganó el partido",
+     "ayer ganamos el partido",
+     "la semana pasada fui a un partido",
+     "perdimos el partido",
+     "jugamos un torneo con amigos",
+     "ayer mi equipo jugó la final",
+     "fui al estadio a ver un partido"
+    ],
+    "react": [
+     [
+      "Mi padre me contaría ese partido con saleros y vasos encima de la mesa.",
+      "My father would explain that match to me with salt shakers and glasses on the table.",
+      "Mein Vater würde mir so ein Spiel mit Salzstreuern und Gläsern auf dem Tisch erklären.",
+      "我爸会用桌上的盐瓶和杯子给我讲解那样的比赛。"
+     ],
+     [
+      "¡Venga, quiero la crónica completa! Prometo no preguntar qué es un fuera de juego.",
+      "Come on, I want the full report! I promise not to ask what offside is.",
+      "Los, ich will den ganzen Bericht! Ich frage auch nicht, was Abseits ist.",
+      "来吧，我要听完整报道！我保证不问什么叫越位。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "partido",
+      "final",
+      "campeonato",
+      "torneo"
+     ],
+     [
+      "jugue",
+      "jugamos",
+      "ganamos",
+      "ganado",
+      "emocionante",
+      "gano",
+      "vi",
+      "equipo",
+      "estadio",
+      "ayer",
+      "perdimos",
+      "empatamos"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Bueno, los domingos sin partido también tienen su silencio bonito.",
+      "Well, Sundays without a match have a lovely silence too.",
+      "Na ja, Sonntage ohne Spiel haben auch ihre schöne Ruhe.",
+      "好吧，没有比赛的星期天也有它美好的安静。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cuál fue el mejor momento?",
+       "What was the best moment?",
+       "Was war der beste Moment?",
+       "最精彩的是哪一刻？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué momento contarías a tus nietos?",
+       "Which moment would you tell your grandchildren about?",
+       "Von welchem Moment würdest du deinen Enkeln erzählen?",
+       "哪一刻你会讲给孙子听？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "goal",
+       "examples": [
+        "el gol",
+        "el último gol",
+        "mi gol",
+        "un gol en el último minuto",
+        "metí un gol",
+        "la última canasta",
+        "un golazo",
+        "el primer gol",
+        "el penalti"
+       ],
+       "react": [
+        [
+         "¡Y ese segundo de silencio justo antes del grito! Hasta yo lo entiendo.",
+         "And that second of silence just before the scream! Even I get that.",
+         "Und diese Sekunde Stille kurz vor dem Schrei! Das verstehe sogar ich.",
+         "还有欢呼前那一秒的寂静！连我都懂。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "end",
+       "examples": [
+        "el final",
+        "cuando ganamos",
+        "ganar",
+        "la victoria",
+        "el pitido final",
+        "cuando terminó",
+        "cuando levantamos la copa",
+        "los últimos minutos"
+       ],
+       "react": [
+        [
+         "Seguro que os abrazasteis todos, sudados y todo.",
+         "I bet you all hugged, sweat and all.",
+         "Bestimmt habt ihr euch alle umarmt, verschwitzt, wie ihr wart.",
+         "肯定大家抱成一团，浑身是汗也不管。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "crowd",
+       "examples": [
+        "el ambiente",
+        "la gente",
+        "los cánticos",
+        "cuando todos cantaban",
+        "la afición",
+        "los aplausos",
+        "la fiesta después",
+        "celebrar con mis amigos",
+        "la porra"
+       ],
+       "react": [
+        [
+         "Es que un estadio cantando pone la piel de gallina, aunque no sepas quién juega.",
+         "A singing stadium gives you goosebumps, even if you do not know who is playing.",
+         "Ein singendes Stadion macht Gänsehaut, auch wenn man nicht weiß, wer spielt.",
+         "全场一起唱歌真让人起鸡皮疙瘩，哪怕不知道谁在踢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ninguno",
+        "no hubo",
+        "fue muy malo",
+        "nada, perdimos",
+        "el descanso",
+        "cuando acabó",
+        "nada especial",
+        "fue aburrido"
+       ],
+       "react": [
+        [
+         "Vaya tarde. Al menos quedaba el bocadillo.",
+         "What an afternoon. At least there was the sandwich.",
+         "Was für ein Nachmittag. Wenigstens gab es noch das Brot.",
+         "真是个难熬的下午。至少还有三明治。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Con tanta emoción se mezcla todo. A mí me pasa con las bodas.",
+         "With so much excitement it all gets mixed up. That happens to me with weddings.",
+         "Bei so viel Aufregung vermischt sich alles. Mir geht das bei Hochzeiten so.",
+         "太激动就全混在一起了，我参加婚礼时也这样。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "En el último que vi, cuando un perro entró en el campo y se llevó la pelota.",
+       "In the last one I saw, when a dog ran onto the pitch and took the ball.",
+       "Beim letzten, das ich sah: als ein Hund aufs Feld lief und den Ball klaute.",
+       "我上次看的那场，一只狗跑进场把球叼走了。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Lo cuentas con pocas palabras, pero ya veo hasta la hierba.",
+       "You use few words, but I can already see the grass.",
+       "Du brauchst wenige Worte, aber ich sehe schon den Rasen.",
+       "你说得不多，可我连草地都看见了。"
+      ],
+      [
+       "Mi primo Pablo toca el himno del equipo del pueblo en cada partido. Ganen o pierdan, desafina.",
+       "My cousin Pablo plays the village team's anthem at every match. Win or lose, he is out of tune.",
+       "Mein Cousin Pablo spielt bei jedem Spiel die Hymne der Dorfmannschaft. Immer schief, egal, wie es ausgeht.",
+       "每场比赛我表哥巴勃罗都吹村队的队歌，不管输赢都跑调。"
+      ],
+      [
+       "Eso en el bar de la plaza da conversación para una semana.",
+       "In the bar on the square, that is a week of conversation.",
+       "In der Bar am Platz reicht das für eine Woche Gespräch.",
+       "这在广场的酒吧里够聊一个星期。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y después lo celebrasteis?",
+       "And did you celebrate afterwards?",
+       "Und habt ihr danach gefeiert?",
+       "之后你们庆祝了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué hicisteis al terminar?",
+       "What did you do when it was over?",
+       "Was habt ihr danach gemacht?",
+       "结束后你们做了什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, toda la noche",
+        "fuimos a cenar",
+        "sí, con unas cervezas",
+        "tomamos algo",
+        "sí, fuimos a un bar",
+        "sí, con una pizza",
+        "celebramos mucho",
+        "salimos todos juntos"
+       ],
+       "react": [
+        [
+         "¡Así se celebra! A la segunda ronda, el partido ya era histórico, seguro.",
+         "That is how to celebrate! By the second round, the match was surely historic.",
+         "Richtig so! Bei der zweiten Runde war das Spiel sicher schon legendär.",
+         "庆祝得好！喝到第二轮，那场比赛肯定已经载入史册了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nos fuimos a casa",
+        "no, estábamos cansados",
+        "no, perdimos",
+        "no, era tarde",
+        "cada uno a su casa",
+        "me fui a dormir",
+        "me duché y a la cama"
+       ],
+       "react": [
+        [
+         "Ducha larga y a dormir. El cuerpo también celebra así.",
+         "A long shower and off to sleep. The body celebrates like that too.",
+         "Lange duschen und schlafen. So feiert der Körper auch.",
+         "好好洗个澡就睡，身体也是这样庆祝的。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "bit",
+       "examples": [
+        "un poco",
+        "solo un rato",
+        "una cerveza y ya",
+        "en el vestuario",
+        "algunos sí",
+        "solo un café",
+        "un ratito",
+        "una foto y nada más"
+       ],
+       "react": [
+        [
+         "Lo justo para comentar las jugadas y culpar al árbitro.",
+         "Just enough to go over the plays and blame the referee.",
+         "Gerade genug, um die Spielzüge zu besprechen und den Schiri zu beschuldigen.",
+         "刚好够聊聊精彩球，再怪怪裁判。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces fue una gran fiesta. De las buenas nadie se acuerda.",
+         "Then it was a great party. Nobody remembers the good ones.",
+         "Dann war es ein großes Fest. An die guten erinnert sich keiner.",
+         "那肯定是场大派对，好派对谁也记不清。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Nosotros lo celebramos siempre, aunque perdamos. La excusa son las croquetas.",
+       "We always celebrate, even when we lose. The excuse is the croquettes.",
+       "Wir feiern immer, auch wenn wir verlieren. Der Vorwand sind die Kroketten.",
+       "我们总是庆祝，输了也庆祝，借口是吃炸丸子。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "En mi pueblo da igual el resultado: luego hay paella.",
+       "In my village the result does not matter: there is paella afterwards.",
+       "In meinem Dorf ist das Ergebnis egal: Danach gibt es Paella.",
+       "在我们村，比分无所谓，反正之后有海鲜饭。"
+      ],
+      [
+       "Y al día siguiente uno descubre músculos nuevos, hasta el que solo miraba.",
+       "And the next day you discover new muscles, even if you only watched.",
+       "Und am nächsten Tag entdeckt man neue Muskeln, sogar beim Zuschauen.",
+       "第二天会发现新的肌肉，连只看不踢的人也是。"
+      ],
+      [
+       "La próxima vez avísame y llevo a mi padre con sus saleros.",
+       "Next time let me know and I will bring my father with his salt shakers.",
+       "Sag mir nächstes Mal Bescheid, dann bringe ich meinen Vater mit seinen Salzstreuern mit.",
+       "下次告诉我，我带上我爸和他的盐瓶。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

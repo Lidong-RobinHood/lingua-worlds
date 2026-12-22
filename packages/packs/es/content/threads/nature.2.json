@@ -1,0 +1,1181 @@
+{
+ "version": 1,
+ "topic": "nature",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "el-bosque",
+   "level": "A2",
+   "title": [
+    "El bosque",
+    "The forest",
+    "Der Wald",
+    "森林"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta el bosque",
+     "hay un bosque cerca de mi casa",
+     "ayer fui al bosque",
+     "me encantan los bosques",
+     "vivo al lado de un bosque",
+     "me gusta el olor del bosque",
+     "busco setas en el bosque",
+     "los domingos vamos al bosque",
+     "mi lugar favorito es el bosque",
+     "me gustan mucho los árboles del bosque",
+     "no me gusta el bosque de noche"
+    ],
+    "react": [
+     [
+      "Aquí tenemos pinos, y huele a resina y a verano.",
+      "Here we have pines, and it smells of resin and summer.",
+      "Hier haben wir Kiefern, und es riecht nach Harz und Sommer.",
+      "我们这儿有松树，闻起来是树脂和夏天的味道。"
+     ],
+     [
+      "Yo crecí con el cuento de un zorro. En un bosque lo busco siempre.",
+      "I grew up with the tale of a fox. In a forest I always look for him.",
+      "Ich bin mit einem Märchen vom Fuchs aufgewachsen. Im Wald suche ich ihn immer.",
+      "我是听狐狸的故事长大的，一进森林就找它。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "bosque",
+      "bosques",
+      "selva",
+      "arboles",
+      "setas"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Normal, de noche un árbol tiene cara de persona.",
+      "Natural, at night a tree looks like a person.",
+      "Klar, nachts sieht ein Baum aus wie ein Mensch.",
+      "正常，夜里树看着都像人。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué buscas tú allí?",
+       "And what do you look for there?",
+       "Und was suchst du dort?",
+       "你在那儿寻找什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te gusta hacer entre los árboles?",
+       "What do you like doing among the trees?",
+       "Was machst du gern zwischen den Bäumen?",
+       "你喜欢在树林里做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "quiet",
+       "examples": [
+        "tranquilidad",
+        "la tranquilidad",
+        "silencio",
+        "el silencio",
+        "paz",
+        "respirar",
+        "aire fresco",
+        "el aire limpio",
+        "descansar",
+        "estar solo",
+        "estar sola"
+       ],
+       "react": [
+        [
+         "Allí hasta los pensamientos hablan más bajo.",
+         "There even your thoughts speak more softly.",
+         "Dort reden sogar die Gedanken leiser.",
+         "在那儿连思绪都会放低声音。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "collect",
+       "examples": [
+        "setas",
+        "buscar setas",
+        "recoger setas",
+        "moras",
+        "frutos rojos",
+        "castañas",
+        "hongos",
+        "piedras",
+        "hojas de colores",
+        "leña"
+       ],
+       "react": [
+        [
+         "¡Con cesta! Mi madre haría una tortilla con eso en diez minutos.",
+         "With a basket! My mother would make an omelette with that in ten minutes.",
+         "Mit Korb! Meine Mutter macht daraus in zehn Minuten eine Tortilla.",
+         "还挎着篮子！我妈十分钟就能用这个做份蛋饼。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "caminar",
+        "pasear",
+        "correr",
+        "pasear con mi perro",
+        "hacer senderismo",
+        "andar",
+        "pasear con mis hijos",
+        "montar en bici",
+        "dar paseos largos"
+       ],
+       "react": [
+        [
+         "Y las raíces te hacen bailar un poco, quieras o no.",
+         "And the roots make you dance a little, like it or not.",
+         "Und die Wurzeln lassen dich ein bisschen tanzen, ob du willst oder nicht.",
+         "树根会让你跳上几步，不管你乐不乐意。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "animales",
+        "ver animales",
+        "pájaros",
+        "ciervos",
+        "hacer fotos",
+        "mirar los árboles",
+        "ardillas",
+        "la luz entre los árboles",
+        "escuchar los pájaros",
+        "sacar fotos"
+       ],
+       "react": [
+        [
+         "Con paciencia y sin patatas en la bolsa, que hacen ruido.",
+         "With patience and no crisps in your bag, they are noisy.",
+         "Mit Geduld und ohne Chips in der Tasche, die rascheln.",
+         "要有耐心，包里别带薯片，会响。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Se entra sin saberlo y se sale con hojas en el pelo.",
+         "You go in without knowing and come out with leaves in your hair.",
+         "Man geht ohne Plan hinein und kommt mit Blättern im Haar heraus.",
+         "糊里糊涂地进去，出来时头发上挂着树叶。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "El silencio. Y una piedra plana para el bocadillo.",
+       "Silence. And a flat stone for my sandwich.",
+       "Die Stille. Und einen flachen Stein für mein Brot.",
+       "安静，还有一块放三明治的平石头。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya sé a quién llamar si me pierdo entre pinos.",
+       "Now I know who to call if I get lost among the pines.",
+       "Jetzt weiß ich, wen ich anrufe, wenn ich mich zwischen Kiefern verlaufe.",
+       "要是在松林里迷路，我知道该给谁打电话了。"
+      ],
+      [
+       "Un rato entre árboles y la semana parece más corta.",
+       "A while among trees and the week seems shorter.",
+       "Ein Weilchen zwischen Bäumen, und die Woche wirkt kürzer.",
+       "在树林里待一会儿，一周都显得短了。"
+      ],
+      [
+       "Eso el Turia no lo tiene, aunque lo intenta.",
+       "The Turia does not have that, although it tries.",
+       "Das hat der Turia nicht, obwohl er sich Mühe gibt.",
+       "图里亚可没有这个，虽然它挺努力。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Has visto allí algún animal?",
+       "Have you seen an animal there?",
+       "Hast du dort schon mal ein Tier gesehen?",
+       "你在那儿见过什么动物吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te has cruzado con algún animal?",
+       "Have you ever come across an animal?",
+       "Ist dir schon mal ein Tier begegnet?",
+       "你遇到过动物吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, un ciervo",
+        "sí, muchos",
+        "sí, una ardilla",
+        "un zorro",
+        "sí, un zorro",
+        "sí, un jabalí",
+        "sí, un conejo",
+        "vi un ciervo",
+        "muchos pájaros"
+       ],
+       "react": [
+        [
+         "¡Qué momento! Los dos quietos, sin saber quién se va primero.",
+         "What a moment! Both still, not knowing who leaves first.",
+         "Was für ein Moment! Beide ganz still, und keiner weiß, wer zuerst geht.",
+         "多奇妙的一刻！两边都不动，不知谁先走。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nunca",
+        "todavía no",
+        "no, ninguno",
+        "no, solo mosquitos",
+        "solo hormigas",
+        "no, solo perros",
+        "no, los oigo pero no los veo",
+        "nunca he visto ninguno"
+       ],
+       "react": [
+        [
+         "Ellos a ti sí, seguro. Y lo comentan detrás de un árbol.",
+         "They have surely seen you. And they talk about it behind a tree.",
+         "Sie dich bestimmt schon. Und sie reden hinter einem Baum darüber.",
+         "它们肯定见过你，还躲在树后面议论呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "maybe",
+       "examples": [
+        "creo que sí",
+        "quizás",
+        "a lo mejor",
+        "algo se movió",
+        "solo sus huellas",
+        "de lejos",
+        "una sombra",
+        "creo que era un ciervo",
+        "no lo vi bien"
+       ],
+       "react": [
+        [
+         "¡Eso es mejor todavía! Con una sombra se cuenta una historia de una hora.",
+         "Even better! A shadow makes for an hour-long story.",
+         "Noch besser! Ein Schatten reicht für eine Stunde Geschichte.",
+         "那更妙！一个影子能讲上一小时的故事。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Si algo te miraba, no lo ha dicho.",
+         "If something was watching you, it did not say so.",
+         "Wenn dich etwas beobachtet hat, hat es nichts gesagt.",
+         "要是有什么在看你，它也没吭声。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Un jabalí, una vez. Él también se llevó un susto.",
+       "A wild boar, once. He got a shock too.",
+       "Einmal ein Wildschwein. Es hat sich auch erschrocken.",
+       "有一次碰到一头野猪，它也吓了一跳。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Los animales listos salen cuando ya hemos guardado la cámara.",
+       "Clever animals come out once we have put the camera away.",
+       "Schlaue Tiere kommen, wenn die Kamera schon weggepackt ist.",
+       "聪明的动物总等我们收好相机才出来。"
+      ],
+      [
+       "Lo cuentas y ya oigo las ramas. Sigue así y me pongo las botas.",
+       "You tell it and I can hear the branches. Keep going and I will put my boots on.",
+       "Du erzählst, und ich höre schon die Äste. Mach weiter, und ich ziehe die Stiefel an.",
+       "听你一说，我都听见树枝响了。再说下去我就穿靴子了。"
+      ],
+      [
+       "Yo saludo a todos los ruidos, por educación.",
+       "I greet every noise, out of politeness.",
+       "Ich grüße jedes Geräusch, aus Höflichkeit.",
+       "出于礼貌，我会跟每个声响打招呼。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rio-o-lago",
+   "level": "A2",
+   "title": [
+    "Un río o un lago",
+    "A river or a lake",
+    "Ein Fluss oder ein See",
+    "河或湖"
+   ],
+   "opener": {
+    "examples": [
+     "vivo cerca de un río",
+     "me gusta ir al lago",
+     "hay un lago cerca de mi casa",
+     "paseo junto al río",
+     "mi ciudad tiene un río muy grande",
+     "ayer fuimos al lago",
+     "me siento a la orilla del río",
+     "me encanta el lago en verano",
+     "hay un río en mi pueblo",
+     "me gusta mirar el río",
+     "los fines de semana vamos a un lago"
+    ],
+    "react": [
+     [
+      "Al río de Valencia lo mudaron de sitio. Ahora hay un jardín donde estaba.",
+      "They moved Valencia's river. Now there is a garden where it was.",
+      "Den Fluss von Valencia haben sie umgeleitet. Jetzt ist dort ein Garten.",
+      "瓦伦西亚的河被改了道，原来的地方现在是花园。"
+     ],
+     [
+      "¡Qué envidia! El agua que tengo más cerca es la fuente de la plaza.",
+      "I am jealous! The nearest water I have is the fountain in the square.",
+      "Beneidenswert! Mein nächstes Wasser ist der Brunnen am Platz.",
+      "真羡慕！离我最近的水是广场上的喷泉。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "rio",
+      "lago",
+      "laguna",
+      "rios",
+      "lagos",
+      "orilla",
+      "cascada"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Bueno, los mosquitos tampoco te echan de menos.",
+      "Well, the mosquitoes do not miss you either.",
+      "Na ja, die Mücken vermissen dich auch nicht.",
+      "好吧，蚊子也不会想你。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué se hace por allí?",
+       "And what do people do around there?",
+       "Und was macht man dort so?",
+       "在那儿一般做些什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué haces tú cuando estás junto al agua?",
+       "What do you do when you are by the water?",
+       "Was machst du am Wasser?",
+       "到了水边你做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "in",
+       "examples": [
+        "nadar",
+        "nado",
+        "me baño",
+        "bañarse",
+        "hago kayak",
+        "remar",
+        "paseo en barca",
+        "ir en barco",
+        "pescar",
+        "pesco",
+        "meter los pies en el agua"
+       ],
+       "react": [
+        [
+         "¡Directo al agua! Yo voy detrás, con un dedo primero.",
+         "Straight into the water! I follow, one toe first.",
+         "Direkt ins Wasser! Ich komme nach, erst mal mit einem Zeh.",
+         "直接下水！我跟在后面，先伸一个脚趾。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "side",
+       "examples": [
+        "pasear",
+        "caminar",
+        "sentarse",
+        "me siento",
+        "leer",
+        "mirar el agua",
+        "correr",
+        "descansar",
+        "tomar el sol",
+        "paseo por la orilla",
+        "dar de comer a los patos"
+       ],
+       "react": [
+        [
+         "Mirar el agua es como mirar el fuego: se va la tarde.",
+         "Watching water is like watching a fire: the afternoon is gone.",
+         "Aufs Wasser zu schauen ist wie ins Feuer: Der Nachmittag ist weg.",
+         "看水就像看火，一下午就过去了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "un pícnic",
+        "comer",
+        "tomar algo",
+        "una barbacoa",
+        "beber una cerveza",
+        "comer un helado",
+        "un asado",
+        "hacer una parrillada",
+        "cenar en la orilla",
+        "comer con amigos"
+       ],
+       "react": [
+        [
+         "¡Ahora hablamos! Yo llevo la tortilla y tú vigilas a los patos.",
+         "Now we are talking! I bring the omelette and you watch the ducks.",
+         "Jetzt reden wir! Ich bringe die Tortilla, und du passt auf die Enten auf.",
+         "这就对了！我带土豆饼，你盯着鸭子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "A veces solo hace falta sentarse y dejar que pase el agua.",
+         "Sometimes you only need to sit and let the water go by.",
+         "Manchmal reicht es, sich hinzusetzen und das Wasser vorbeifließen zu lassen.",
+         "有时候只要坐下，让水流过去就行。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo tiro piedras. Dos saltos es mi récord.",
+       "I skim stones. Two jumps is my record.",
+       "Ich lasse Steine springen. Zwei Sprünge sind mein Rekord.",
+       "我打水漂，最高纪录是跳两下。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi primo ensaya cerca del agua, y los patos ya bailan.",
+       "My cousin rehearses near the water, and the ducks already dance.",
+       "Mein Cousin übt am Wasser, und die Enten tanzen schon.",
+       "我表哥在水边练习，鸭子都会跳舞了。"
+      ],
+      [
+       "Siempre hay alguien con una silla plegable y mucha paz.",
+       "There is always someone with a folding chair and a lot of peace.",
+       "Immer ist da jemand mit Klappstuhl und viel Ruhe.",
+       "那儿总有个带折叠椅、一脸平静的人。"
+      ],
+      [
+       "El agua cerca de casa vale por dos ventanas.",
+       "Water near home is worth two windows.",
+       "Wasser vor der Tür ist so gut wie zwei Fenster.",
+       "家附近有水，抵得上两扇窗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿En qué época está más bonito?",
+       "At what time of year is it prettiest?",
+       "Zu welcher Jahreszeit ist es dort am schönsten?",
+       "什么季节那儿最美？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuándo te gusta más ir?",
+       "When do you most like to go?",
+       "Wann gehst du am liebsten hin?",
+       "你最喜欢什么时候去？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "warm",
+       "examples": [
+        "en verano",
+        "en primavera",
+        "en mayo",
+        "en julio",
+        "en junio",
+        "en agosto",
+        "cuando hace calor",
+        "en verano, claro",
+        "cuando todo está verde"
+       ],
+       "react": [
+        [
+         "Con chanclas y sin horas. Me apunto a la próxima.",
+         "In flip-flops and with no clock. I am in for the next one.",
+         "In Flipflops und ohne Uhr. Nächstes Mal bin ich dabei.",
+         "穿着人字拖，不看钟点，下次算我一个。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "cold",
+       "examples": [
+        "en otoño",
+        "en invierno",
+        "en octubre",
+        "cuando hay niebla",
+        "con nieve",
+        "cuando está helado",
+        "en diciembre",
+        "cuando caen las hojas",
+        "en enero"
+       ],
+       "react": [
+        [
+         "¡Con bufanda y casi sin nadie! Esas orillas son para los poetas.",
+         "With a scarf and hardly anyone around! Those shores are for poets.",
+         "Mit Schal und fast ohne Leute! Solche Ufer sind für Dichter.",
+         "围着围巾，几乎没有人！那样的水岸属于诗人。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "always",
+       "examples": [
+        "siempre",
+        "todo el año",
+        "en todas las épocas",
+        "me gusta siempre",
+        "cada época es diferente",
+        "al amanecer",
+        "al atardecer",
+        "por la mañana",
+        "por la tarde"
+       ],
+       "react": [
+        [
+         "Un sitio fiel, entonces. Como mi bar de la plaza, pero con peces.",
+         "A faithful place, then. Like my bar on the square, but with fish.",
+         "Ein treuer Ort also. Wie meine Bar am Platz, nur mit Fischen.",
+         "很靠得住的地方，就像我广场上的酒吧，只是有鱼。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Eso pide una visita al mes, para hacer un buen estudio.",
+         "That needs a visit a month, for a proper study.",
+         "Das braucht einen Besuch pro Monat, für eine gründliche Studie.",
+         "那得每个月去一次，好好研究研究。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "En otoño, cuando ya solo quedamos los patos y yo.",
+       "In autumn, when only the ducks and I are left.",
+       "Im Herbst, wenn nur noch die Enten und ich da sind.",
+       "秋天，那时候只剩鸭子和我了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Haz una foto desde el mismo sitio cada mes. Julia lo hace con un árbol.",
+       "Take a photo from the same spot every month. Julia does it with a tree.",
+       "Mach jeden Monat vom selben Platz ein Foto. Julia macht das mit einem Baum.",
+       "每个月在同一个地方拍张照，胡莉娅就这样拍一棵树。"
+      ],
+      [
+       "Dicen que el agua nunca es la misma. Los mosquitos, sí.",
+       "They say the water is never the same. The mosquitoes are.",
+       "Man sagt, das Wasser ist nie dasselbe. Die Mücken schon.",
+       "人说水永远不是同一片水，蚊子却是。"
+      ],
+      [
+       "Ya me lo imagino, y me falta solo la barca.",
+       "I can picture it already, and all I need is the boat.",
+       "Ich sehe es schon vor mir, mir fehlt nur noch das Boot.",
+       "我已经能想象了，就差一条小船。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-picnic",
+   "level": "A2",
+   "title": [
+    "Un pícnic",
+    "A picnic",
+    "Ein Picknick",
+    "野餐"
+   ],
+   "opener": {
+    "examples": [
+     "hacemos un pícnic el domingo",
+     "me gustan los pícnics",
+     "ayer hicimos un pícnic",
+     "preparo un pícnic para mañana",
+     "me encanta hacer un pícnic",
+     "vamos de pícnic con los niños",
+     "quiero hacer un pícnic en el parque",
+     "hacemos un pícnic cuando hace sol",
+     "organizo un pícnic con amigos",
+     "el sábado vamos de pícnic",
+     "no me gustan los pícnics"
+    ],
+    "react": [
+     [
+      "En mi familia un pícnic lleva mesa, sillas, mantel y una sandía entera.",
+      "In my family a picnic means a table, chairs, a tablecloth and a whole watermelon.",
+      "In meiner Familie gehören zum Picknick Tisch, Stühle, Tischdecke und eine ganze Wassermelone.",
+      "在我家，野餐要带桌子、椅子、桌布，还有一整个西瓜。"
+     ],
+     [
+      "¡Que nadie olvide el abridor! Yo ya lo olvidé tres veces.",
+      "Nobody forget the bottle opener! I have forgotten it three times.",
+      "Bloß den Flaschenöffner nicht vergessen! Ich habe ihn schon dreimal vergessen.",
+      "谁都别忘了开瓶器！我已经忘过三次了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "picnic",
+      "merienda",
+      "merendar"
+     ],
+     [
+      "picnic",
+      "campo",
+      "parque",
+      "hierba"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Las hormigas lo van a sentir mucho.",
+      "The ants will be very sorry.",
+      "Die Ameisen werden es sehr bedauern.",
+      "蚂蚁会很遗憾的。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué va seguro en la cesta?",
+       "What definitely goes in the basket?",
+       "Was kommt auf jeden Fall in den Korb?",
+       "篮子里必带什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué comida no puede faltar?",
+       "Which food must not be missing?",
+       "Welches Essen darf nicht fehlen?",
+       "什么吃的不能少？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "bread",
+       "examples": [
+        "bocadillos",
+        "pan",
+        "pan y queso",
+        "sándwiches",
+        "queso",
+        "tortilla",
+        "tortilla de patatas",
+        "jamón",
+        "empanadas",
+        "una quiche",
+        "tortas"
+       ],
+       "react": [
+        [
+         "¡Lo clásico! Y migas en la manta hasta Navidad.",
+         "The classic! And crumbs in the blanket until Christmas.",
+         "Der Klassiker! Und Krümel in der Decke bis Weihnachten.",
+         "经典！毯子里的面包屑能留到圣诞节。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fresh",
+       "examples": [
+        "fruta",
+        "ensalada",
+        "sandía",
+        "tomates",
+        "uvas",
+        "fresas",
+        "ensalada de pasta",
+        "verduras",
+        "aceitunas",
+        "guacamole",
+        "una ensalada de patata"
+       ],
+       "react": [
+        [
+         "Fresco, bien. Y a los diez minutos vienen las avispas a saludar.",
+         "Fresh, good. And ten minutes later the wasps come to say hello.",
+         "Frisch, gut. Und nach zehn Minuten kommen die Wespen zum Grüßen.",
+         "清爽，不错。十分钟后黄蜂就来打招呼了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sweet",
+       "examples": [
+        "un bizcocho",
+        "galletas",
+        "pastel",
+        "tarta",
+        "chocolate",
+        "algo dulce",
+        "dulces",
+        "magdalenas",
+        "helado",
+        "un pastel de manzana"
+       ],
+       "react": [
+        [
+         "¡Empiezas por lo importante! Al sol, el chocolate se come con cuchara.",
+         "You start with what matters! In the sun, chocolate is eaten with a spoon.",
+         "Du fängst mit dem Wichtigen an! In der Sonne isst man Schokolade mit dem Löffel.",
+         "先说要紧的！太阳底下，巧克力得用勺子吃。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "drink",
+       "examples": [
+        "agua",
+        "vino",
+        "una botella de vino",
+        "limonada",
+        "cerveza",
+        "zumo",
+        "jugo",
+        "té frío",
+        "café en un termo",
+        "bebidas frías",
+        "una manta"
+       ],
+       "react": [
+        [
+         "Bien frío y a la sombra. Que alguien vigile los vasos, por el viento.",
+         "Nice and cool, in the shade. Someone watch the glasses, because of the wind.",
+         "Schön kühl und im Schatten. Und jemand passt wegen des Windes auf die Becher auf.",
+         "冰冰凉凉放树荫下，还得有人看着杯子，防着风。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Cada uno trae algo y siempre salen cinco tortillas.",
+         "Everyone brings something and you always end up with five omelettes.",
+         "Jeder bringt etwas mit, und immer sind es fünf Tortillas.",
+         "每人带一样，结果总是五份土豆饼。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "La tortilla de mi madre. Sin ella no salimos del pueblo.",
+       "My mother's omelette. We do not leave the village without it.",
+       "Die Tortilla meiner Mutter. Ohne sie verlassen wir das Dorf nicht.",
+       "我妈的土豆饼，没有它我们不出村。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Marta reparte la comida en cajas con nombre. Una vez me tocó «Varios».",
+       "Marta puts the food in labelled boxes. Once I got \"Miscellaneous\".",
+       "Marta packt das Essen in beschriftete Dosen. Ich bekam mal „Verschiedenes“.",
+       "玛尔塔把吃的装进写了名字的盒子，有一次我那盒写着“其他”。"
+      ],
+      [
+       "Eso, en el suelo y con los dedos, sabe el doble.",
+       "That, on the ground and with your fingers, tastes twice as good.",
+       "Auf dem Boden und mit den Fingern schmeckt das doppelt so gut.",
+       "坐在地上用手抓着吃，加倍好吃。"
+      ],
+      [
+       "Pues mucho, por favor. Los que «no tienen hambre» comen más.",
+       "Plenty of it, please. The ones who \"are not hungry\" eat the most.",
+       "Dann bitte viel davon. Wer „keinen Hunger“ hat, isst am meisten.",
+       "那就多带点，说“不饿”的人吃得最多。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y dónde ponéis la manta?",
+       "And where do you put the blanket?",
+       "Und wo legt ihr die Decke hin?",
+       "毯子铺在哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es el sitio perfecto?",
+       "What is the perfect spot?",
+       "Was ist der perfekte Platz?",
+       "哪儿是最佳位置？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "shade",
+       "examples": [
+        "bajo un árbol",
+        "a la sombra",
+        "debajo de un árbol",
+        "en la sombra",
+        "bajo los árboles",
+        "en el bosque",
+        "bajo un pino",
+        "a la sombra de un árbol"
+       ],
+       "react": [
+        [
+         "Con sombra, la siesta viene incluida.",
+         "With shade, a nap is included.",
+         "Mit Schatten ist das Nickerchen inklusive.",
+         "有树荫，午睡就包含在内了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sun",
+       "examples": [
+        "al sol",
+        "en la hierba",
+        "en el césped",
+        "en medio del parque",
+        "en el parque",
+        "en un prado",
+        "en el pasto",
+        "en el jardín",
+        "en el campo"
+       ],
+       "react": [
+        [
+         "Con sombrero, y girando con el sol como los girasoles.",
+         "With a hat, turning with the sun like sunflowers.",
+         "Mit Hut, und immer der Sonne nach wie Sonnenblumen.",
+         "戴上帽子，像向日葵一样跟着太阳转。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "water",
+       "examples": [
+        "en la playa",
+        "junto al río",
+        "al lado del lago",
+        "cerca del agua",
+        "a la orilla del río",
+        "en la arena",
+        "junto al lago",
+        "frente al mar"
+       ],
+       "react": [
+        [
+         "¡Bien! Y si la botella rueda, llega fría.",
+         "Good! And if the bottle rolls, it arrives cold.",
+         "Gut! Und wenn die Flasche wegrollt, ist sie wenigstens kalt.",
+         "好！瓶子要是滚下去，正好冰镇。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Donde la hierba esté seca. Compruébalo antes de sentarte.",
+         "Where the grass is dry. Check before you sit down.",
+         "Da, wo das Gras trocken ist. Prüf das, bevor du dich hinsetzt.",
+         "找草地干的地方，坐下前先摸一摸。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "back": [
+      [
+       "Bajo la higuera de mis padres, y caen higos en los platos.",
+       "Under my parents' fig tree, and figs fall on the plates.",
+       "Unter dem Feigenbaum meiner Eltern, und Feigen fallen auf die Teller.",
+       "我爸妈家的无花果树下，无花果会掉进盘子里。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Siempre hay una piedra justo debajo de mí. Da igual el sitio.",
+       "There is always a stone right under me. The place does not matter.",
+       "Immer liegt genau unter mir ein Stein. Egal, wo.",
+       "不管在哪儿，我身子底下总有块石头。"
+      ],
+      [
+       "Clara llega cuando doblamos la manta. Le guardo un trozo.",
+       "Clara arrives when we are folding the blanket. I save her a piece.",
+       "Clara kommt, wenn wir die Decke falten. Ich hebe ihr ein Stück auf.",
+       "我们收毯子的时候克拉拉才到，我给她留了一块。"
+      ],
+      [
+       "Con esas vistas, hasta el pan de ayer sabe bien.",
+       "With that view even yesterday's bread tastes good.",
+       "Bei der Aussicht schmeckt sogar das Brot von gestern.",
+       "有那样的风景，隔夜的面包都好吃。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

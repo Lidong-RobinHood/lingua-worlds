@@ -1,0 +1,1182 @@
+{
+ "version": 1,
+ "topic": "pets",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "mi-perro",
+   "level": "A1",
+   "title": [
+    "Mi perro",
+    "My dog",
+    "Mein Hund",
+    "我的狗"
+   ],
+   "opener": {
+    "examples": [
+     "tengo un perro",
+     "mi perro es pequeño",
+     "tengo dos perros",
+     "mi perro es muy grande",
+     "me gustan los perros",
+     "tengo una perra",
+     "mi perro es muy bueno",
+     "tenemos un perro en casa",
+     "mi perrito es blanco",
+     "me encantan los perros",
+     "tengo un cachorro",
+     "no me gustan los perros"
+    ],
+    "react": [
+     [
+      "Mi padre tiene uno en el pueblo: Churro, ladrón de pan.",
+      "My father has one in the village: Churro, bread thief.",
+      "Mein Vater hat einen im Dorf: Churro, den Brotdieb.",
+      "我爸在村里有一只，叫“油条”，专偷面包。"
+     ],
+     [
+      "¡Un saludo para su nariz!",
+      "Say hello to his nose!",
+      "Grüße an seine Nase!",
+      "替我向它的鼻子问好！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "perro",
+      "perra",
+      "perros",
+      "perrito",
+      "perrita",
+      "cachorro"
+     ],
+     [
+      "tengo",
+      "mi",
+      "tenemos",
+      "gustan",
+      "encantan",
+      "es"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "A mí me ladran todos, así que te comprendo.",
+      "They all bark at me, so I know what you mean.",
+      "Mich bellen alle an, ich kann dich verstehen.",
+      "狗都爱冲我叫，所以我理解你。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué hace todo el día?",
+       "What does he do all day?",
+       "Was macht er den ganzen Tag?",
+       "它一整天都做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es su pasatiempo favorito?",
+       "What is his favourite pastime?",
+       "Was ist seine Lieblingsbeschäftigung?",
+       "它最喜欢干什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sleep",
+       "examples": [
+        "duerme",
+        "duerme mucho",
+        "duerme todo el día",
+        "descansa",
+        "duerme en el sofá",
+        "está en el sofá",
+        "nada, duerme",
+        "está en su cama"
+       ],
+       "react": [
+        [
+         "¡Qué buena vida! Yo quiero ese trabajo.",
+         "What a good life! I want that job.",
+         "Was für ein schönes Leben! Den Job will ich auch.",
+         "真会享福！我也想要这份工作。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "come",
+        "come mucho",
+        "pide comida",
+        "come todo",
+        "espera la comida",
+        "busca comida",
+        "roba comida",
+        "come y come"
+       ],
+       "react": [
+        [
+         "¡Ese y Churro son familia, seguro!",
+         "He and Churro are family, surely!",
+         "Der ist sicher mit Churro verwandt!",
+         "它跟“油条”肯定是一家的！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "play",
+       "examples": [
+        "juega",
+        "juega mucho",
+        "corre",
+        "juega con la pelota",
+        "corre por el jardín",
+        "juega con los niños",
+        "salta",
+        "pasea",
+        "rompe cosas"
+       ],
+       "react": [
+        [
+         "¡Tiene pilas nuevas cada mañana!",
+         "He has new batteries every morning!",
+         "Der hat jeden Morgen neue Batterien!",
+         "它每天早上都像换了新电池！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bark",
+       "examples": [
+        "ladra",
+        "ladra mucho",
+        "mira por la ventana",
+        "me sigue",
+        "me sigue por la casa",
+        "espera en la puerta",
+        "ladra a los gatos",
+        "ladra a todos"
+       ],
+       "react": [
+        [
+         "Alguien tiene que cuidar la casa. ¡Muy serio él!",
+         "Someone has to look after the house. Very serious!",
+         "Einer muss ja aufs Haus aufpassen. Ganz ernst!",
+         "总得有人看家嘛。它可认真了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces tiene una vida secreta. ¡Un espía!",
+         "Then he has a secret life. A spy!",
+         "Dann hat er ein geheimes Leben. Ein Spion!",
+         "那它有秘密生活，是个间谍！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Churro duerme bajo la higuera y vigila la mesa.",
+       "Churro sleeps under the fig tree and watches the table.",
+       "Churro schläft unter dem Feigenbaum und bewacht den Tisch.",
+       "“油条”睡在无花果树下，盯着餐桌。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Y tú trabajas para comprar su comida. ¡Qué listo!",
+       "And you work to buy his food. How clever!",
+       "Und du arbeitest für sein Futter. Ganz schön schlau!",
+       "而你上班给它买吃的。它真聪明！"
+      ],
+      [
+       "Quiero una foto. Una con la lengua fuera.",
+       "I want a photo. One with his tongue out.",
+       "Ich will ein Foto. Eins mit Zunge raus.",
+       "我想看照片，要吐舌头的那种。"
+      ],
+      [
+       "Los perros saben vivir mejor que nosotros.",
+       "Dogs know how to live better than we do.",
+       "Hunde können besser leben als wir.",
+       "狗比我们会生活。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y dónde duerme por la noche?",
+       "And where does he sleep at night?",
+       "Und wo schläft er nachts?",
+       "晚上它睡在哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tiene su propia cama?",
+       "Does he have his own bed?",
+       "Hat er sein eigenes Bett?",
+       "它有自己的床吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "mine",
+       "examples": [
+        "en mi cama",
+        "en la cama",
+        "conmigo",
+        "en mi cama, claro",
+        "en nuestra cama",
+        "con mis hijos",
+        "conmigo, en la cama",
+        "en la cama de mi hija"
+       ],
+       "react": [
+        [
+         "¡Y tú en la esquina, sin manta!",
+         "And you in the corner, without a blanket!",
+         "Und du in der Ecke, ohne Decke!",
+         "而你缩在角落里，没有被子！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "own",
+       "examples": [
+        "en su cama",
+        "tiene su cama",
+        "en su cesta",
+        "en su casita",
+        "en su cojín",
+        "en una manta",
+        "en su camita",
+        "en su sitio"
+       ],
+       "react": [
+        [
+         "¡Con casa propia! Yo pago alquiler.",
+         "A home of his own! I pay rent.",
+         "Ein eigenes Zuhause! Ich zahle Miete.",
+         "它有自己的房子！我还得付房租呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "around",
+       "examples": [
+        "en la cocina",
+        "en el salón",
+        "en el sofá",
+        "en el pasillo",
+        "en el suelo",
+        "en el jardín",
+        "en el patio",
+        "en la sala",
+        "delante de la puerta"
+       ],
+       "react": [
+        [
+         "Buen puesto. Desde allí controla la casa entera.",
+         "A good post. From there he controls the whole house.",
+         "Guter Posten. Von dort hat er das ganze Haus im Blick.",
+         "好位置，从那儿能管住整个家。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mira esta noche, sin hacer ruido.",
+         "Look tonight, without making a noise.",
+         "Schau heute Nacht nach, ganz leise.",
+         "今晚悄悄去看看。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Churro, en la puerta. Así nadie sale sin él.",
+       "Churro, at the door. That way nobody leaves without him.",
+       "Churro an der Tür. So geht keiner ohne ihn raus.",
+       "“油条”睡在门口，谁出门都得带上它。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Y seguro que ronca. Mi padre también.",
+       "And he surely snores. My father does too.",
+       "Und er schnarcht bestimmt. Mein Vater auch.",
+       "它肯定打呼噜，我爸也是。"
+      ],
+      [
+       "Donde duerme él, manda él.",
+       "Where he sleeps, he is the boss.",
+       "Wo er schläft, ist er der Chef.",
+       "它睡哪儿，哪儿就归它管。"
+      ],
+      [
+       "¡Buenas noches de mi parte, y un hueso!",
+       "Good night from me, and a bone!",
+       "Gute Nacht von mir, und einen Knochen!",
+       "替我说晚安，再给根骨头！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mi-gato",
+   "level": "A1",
+   "title": [
+    "Mi gato",
+    "My cat",
+    "Meine Katze",
+    "我的猫"
+   ],
+   "opener": {
+    "examples": [
+     "tengo un gato",
+     "mi gato es negro",
+     "tengo dos gatos",
+     "me gustan los gatos",
+     "mi gata se llama Luna",
+     "mi gato es muy gordo",
+     "tengo una gata",
+     "mi gato duerme mucho",
+     "me encantan los gatos",
+     "tenemos un gatito",
+     "mi gata es blanca",
+     "no me gustan los gatos"
+    ],
+    "react": [
+     [
+      "Yo tengo medio gato: Bigotes vive con Pilar y come conmigo.",
+      "I have half a cat: Bigotes lives with Pilar and eats with me.",
+      "Ich habe eine halbe Katze: Bigotes wohnt bei Pilar und frisst bei mir.",
+      "我有半只猫：“胡须”住在皮拉尔家，在我这儿吃饭。"
+     ],
+     [
+      "Cuidado, Bigotes lee esto y se pone celoso.",
+      "Careful, Bigotes is reading this and getting jealous.",
+      "Vorsicht, Bigotes liest mit und wird eifersüchtig.",
+      "小心，“胡须”看到会吃醋的。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "gato",
+      "gata",
+      "gatos",
+      "gatito",
+      "gatita"
+     ],
+     [
+      "tengo",
+      "mi",
+      "tenemos",
+      "gustan",
+      "encantan",
+      "es",
+      "quiero"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "A ellos tampoco les gusta casi nadie. Estáis en paz.",
+      "They hardly like anyone either. You are even.",
+      "Sie mögen ja auch fast niemanden. Ihr seid quitt.",
+      "它们也几乎谁都不喜欢，你们扯平了。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Es un gato cariñoso?",
+       "Is it an affectionate cat?",
+       "Ist es eine verschmuste Katze?",
+       "它亲人吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué carácter tiene?",
+       "What is its character like?",
+       "Was hat sie für einen Charakter?",
+       "它性格怎么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "muy cariñoso",
+        "muy cariñosa",
+        "es muy dulce",
+        "duerme conmigo",
+        "es muy bueno",
+        "le gustan las caricias",
+        "es muy buena"
+       ],
+       "react": [
+        [
+         "¡Qué amor! ¡Y los pelos en el jersey, un regalo!",
+         "How sweet! And the hairs on your jumper, a present!",
+         "Wie süß! Und die Haare am Pulli gibt es gratis dazu!",
+         "真可爱！毛衣上的猫毛就当礼物吧！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "no, es muy independiente",
+        "es independiente",
+        "es serio",
+        "es arisco",
+        "tiene mal genio",
+        "no, araña",
+        "no le gusta la gente"
+       ],
+       "react": [
+        [
+         "Un gato de verdad, entonces. Tú solo vives en su casa.",
+         "A real cat, then. You only live in its home.",
+         "Eine echte Katze also. Du wohnst nur bei ihr.",
+         "那是只真正的猫，你只是住在它家里。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "depende",
+        "cuando tiene hambre",
+        "solo por la noche",
+        "depende del día",
+        "cuando quiere",
+        "cuando hace frío",
+        "un poco",
+        "más o menos"
+       ],
+       "react": [
+        [
+         "Cariño con cita previa. ¡Muy de gato!",
+         "Affection by appointment. Very cat-like!",
+         "Liebe nur mit Termin. Typisch Katze!",
+         "亲热得先预约，这很猫！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Los gatos tampoco lo cuentan todo.",
+         "Cats do not tell everything either.",
+         "Katzen erzählen auch nicht alles.",
+         "猫也不会什么都说。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Bigotes me quiere mucho, si tengo atún.",
+       "Bigotes loves me a lot, if I have tuna.",
+       "Bigotes liebt mich sehr, wenn ich Thunfisch habe.",
+       "“胡须”很爱我，前提是我有金枪鱼。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo hablo con Bigotes y él mira la pared.",
+       "I talk to Bigotes and he looks at the wall.",
+       "Ich rede mit Bigotes, und er schaut die Wand an.",
+       "我跟“胡须”说话，它却盯着墙。"
+      ],
+      [
+       "Cada gato es un rey diferente.",
+       "Every cat is a different king.",
+       "Jede Katze ist ein anderer König.",
+       "每只猫都是一位不同的国王。"
+      ],
+      [
+       "Me gusta ya, y no lo conozco.",
+       "I like it already, and we have not met.",
+       "Ich mag sie jetzt schon, ohne sie zu kennen.",
+       "还没见过，我已经喜欢上它了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y cuál es su sitio favorito?",
+       "And what is its favourite place?",
+       "Und wo ist ihr Lieblingsplatz?",
+       "它最喜欢待在哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Dónde se sienta siempre?",
+       "Where does it always sit?",
+       "Wo sitzt sie immer?",
+       "它总是坐在哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "soft",
+       "examples": [
+        "el sofá",
+        "mi cama",
+        "en el sofá",
+        "en mi cama",
+        "una manta",
+        "encima de mí",
+        "mi silla",
+        "su cojín",
+        "mis piernas"
+       ],
+       "react": [
+        [
+         "Claro, lo blando y caliente es siempre suyo.",
+         "Of course, soft and warm is always theirs.",
+         "Klar, alles Weiche und Warme gehört ihr.",
+         "当然，软的暖的永远归它。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "window",
+       "examples": [
+        "la ventana",
+        "en la ventana",
+        "el balcón",
+        "al sol",
+        "donde hay sol",
+        "la terraza",
+        "en el jardín",
+        "junto a la ventana",
+        "el tejado"
+       ],
+       "react": [
+        [
+         "Mirando pájaros, seguro. Es su televisión.",
+         "Watching birds, for sure. That is its television.",
+         "Bestimmt schaut sie Vögel an. Das ist ihr Fernseher.",
+         "肯定在看鸟，那是它的电视。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "odd",
+       "examples": [
+        "una caja",
+        "en una caja",
+        "el armario",
+        "encima del armario",
+        "el teclado",
+        "mi ordenador",
+        "debajo de la cama",
+        "la nevera",
+        "en el lavabo",
+        "mi mochila"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Y su cama cara, vacía. Los conozco.",
+         "Ha ha! And its expensive bed, empty. I know them.",
+         "Haha! Und das teure Bettchen bleibt leer. Ich kenne sie.",
+         "哈哈！花大价钱买的猫窝空着。我太了解它们了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mira donde quieres sentarte tú. Ahí está.",
+         "Look where you want to sit. There it is.",
+         "Schau, wo du sitzen willst. Da ist sie.",
+         "看看你想坐哪儿，它就在哪儿。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "El de Bigotes, mi silla del balcón. La única.",
+       "For Bigotes, my balcony chair. The only one.",
+       "Bei Bigotes mein Stuhl auf dem Balkon. Der einzige.",
+       "“胡须”最爱我阳台上的椅子，唯一的那把。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Y tú te sientas en el suelo, claro.",
+       "And you sit on the floor, of course.",
+       "Und du sitzt auf dem Boden, klar.",
+       "当然，你就坐地上。"
+      ],
+      [
+       "Bigotes mandaría allí en dos minutos.",
+       "Bigotes would be in charge there in two minutes.",
+       "Bigotes wäre dort in zwei Minuten der Chef.",
+       "要是“胡须”去了，两分钟就称王。"
+      ],
+      [
+       "Tienen siempre buen gusto, eso es verdad.",
+       "They always have good taste, that is true.",
+       "Guten Geschmack haben sie immer, das stimmt.",
+       "它们的品味总是很好，这倒是真的。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sin-mascota",
+   "level": "A1",
+   "title": [
+    "Sin mascota",
+    "No pet",
+    "Kein Haustier",
+    "没有宠物"
+   ],
+   "opener": {
+    "examples": [
+     "no tengo mascota",
+     "no tengo animales",
+     "no tengo ninguna mascota",
+     "en mi casa no hay animales",
+     "quiero tener una mascota",
+     "vivo sin mascotas",
+     "no puedo tener animales",
+     "me gustan los animales",
+     "no tengo perro ni gato, ningún animal",
+     "mi casera no quiere animales",
+     "me gustaría tener un animal"
+    ],
+    "react": [
+     [
+      "Yo tampoco. Pero un gato de otra persona entra sin llamar.",
+      "Me neither. But somebody else's cat comes in without knocking.",
+      "Ich auch nicht. Aber eine fremde Katze kommt ohne Klopfen rein.",
+      "我也没有，可别人家的猫不敲门就进来。"
+     ],
+     [
+      "Yo tengo geranios. Comen poco y no ladran.",
+      "I have geraniums. They eat little and do not bark.",
+      "Ich habe Geranien. Die fressen wenig und bellen nicht.",
+      "我有天竺葵，吃得少，也不叫。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "mascota",
+      "mascotas",
+      "animal",
+      "animales"
+     ],
+     [
+      "no",
+      "sin",
+      "quiero",
+      "tengo",
+      "gustan"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Mis geranios también son tranquilos. Y no ladran.",
+      "My geraniums are quiet too. And they do not bark.",
+      "Meine Geranien sind auch ruhig. Und sie bellen nicht.",
+      "我的天竺葵也很安静，还不会叫。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué animal te gusta más?",
+       "Which animal do you like most?",
+       "Welches Tier magst du am liebsten?",
+       "你最喜欢什么动物？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tienes un animal favorito?",
+       "Do you have a favourite animal?",
+       "Hast du ein Lieblingstier?",
+       "你有最喜欢的动物吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "dog",
+       "examples": [
+        "el perro",
+        "los perros",
+        "perro",
+        "un perro",
+        "los perros grandes",
+        "un perro pequeño",
+        "me gustan los perros",
+        "un labrador"
+       ],
+       "react": [
+        [
+         "Entonces tú necesitas zapatos cómodos. ¡Y un parque!",
+         "Then you need comfortable shoes. And a park!",
+         "Dann brauchst du bequeme Schuhe. Und einen Park!",
+         "那你需要一双舒服的鞋，还有一个公园！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "cat",
+       "examples": [
+        "el gato",
+        "los gatos",
+        "gato",
+        "un gato",
+        "un gatito",
+        "me gustan los gatos",
+        "los gatos negros",
+        "un gato gris"
+       ],
+       "react": [
+        [
+         "Te mando a Bigotes por correo. Con agujeros en la caja.",
+         "I will send you Bigotes by post. With holes in the box.",
+         "Ich schicke dir Bigotes per Post. Mit Löchern im Karton.",
+         "我把“胡须”邮寄给你，箱子上打好孔。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "wild",
+       "examples": [
+        "el elefante",
+        "el león",
+        "el tigre",
+        "los delfines",
+        "el oso",
+        "los pingüinos",
+        "las jirafas",
+        "los monos",
+        "el lobo",
+        "el panda"
+       ],
+       "react": [
+        [
+         "¡Uf! Para ese necesitas un sofá más grande.",
+         "Phew! For that one you need a bigger sofa.",
+         "Uff! Dafür brauchst du ein größeres Sofa.",
+         "哎哟！养它你得换个大沙发。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "los pájaros",
+        "un pájaro",
+        "los conejos",
+        "un conejo",
+        "los peces",
+        "las tortugas",
+        "los caballos",
+        "un hámster",
+        "un loro",
+        "las vacas"
+       ],
+       "react": [
+        [
+         "¡Me gusta! Ese animal nunca sale en las encuestas.",
+         "I like it! That animal never comes up in surveys.",
+         "Gefällt mir! Das Tier kommt in Umfragen nie vor.",
+         "我喜欢！调查里从来没人选它。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Son muchos, es verdad. Yo tampoco elijo rápido.",
+         "There are many, it is true. I do not choose fast either.",
+         "Es gibt viele, stimmt. Ich wähle auch nicht schnell.",
+         "动物太多了，确实。我也选不快。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "El zorro, por un cuento de mi abuela.",
+       "The fox, because of one of my grandmother's tales.",
+       "Der Fuchs, wegen eines Märchens von meiner Oma.",
+       "狐狸，因为我奶奶讲的一个故事。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi hermana diría «el que limpia».",
+       "My sister would say \"the one that cleans\".",
+       "Meine Schwester würde sagen: „das, das putzt“.",
+       "我姐会说：“会打扫的那种。”"
+      ],
+      [
+       "En mi pueblo hay de todo, hasta un burro famoso.",
+       "My village has everything, even a famous donkey.",
+       "In meinem Dorf gibt es alles, sogar einen berühmten Esel.",
+       "我们村里什么都有，连出名的驴都有一头。"
+      ],
+      [
+       "¡Y qué ojos tienen! No puedo decir que no.",
+       "And those eyes! I cannot say no.",
+       "Und diese Augen! Da kann ich nicht Nein sagen.",
+       "那双眼睛哟！我没法说不。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Quieres uno en casa algún día?",
+       "Do you want one at home some day?",
+       "Willst du irgendwann eins zu Hause haben?",
+       "你以后想在家养一只吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te imaginas con un animal en casa?",
+       "Can you imagine having an animal at home?",
+       "Kannst du dir ein Tier zu Hause vorstellen?",
+       "你能想象家里有只动物吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, claro",
+        "sí, algún día",
+        "sí, me gustaría",
+        "sí, un perro",
+        "sí, cuando tenga jardín",
+        "quiero un gato",
+        "sí, mucho",
+        "ojalá"
+       ],
+       "react": [
+        [
+         "¡Bien! Ya puedes pensar en el nombre.",
+         "Good! You can start thinking of the name.",
+         "Gut! Dann kannst du schon an den Namen denken.",
+         "好！现在就可以想名字了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, gracias",
+        "no, es mucho trabajo",
+        "no, viajo mucho",
+        "no, mi casa es pequeña",
+        "no tengo tiempo",
+        "no, tengo alergia",
+        "no, prefiero sin animales"
+       ],
+       "react": [
+        [
+         "Muy claro. Y tu sofá está limpio. ¡Qué paz!",
+         "Very clear. And your sofa is clean. What peace!",
+         "Ganz klar. Und dein Sofa ist sauber. Herrlich!",
+         "很明确。而且你的沙发干干净净，多清静！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "maybe",
+       "examples": [
+        "quizás",
+        "tal vez",
+        "a lo mejor",
+        "puede ser",
+        "depende",
+        "más adelante",
+        "un día, quizá",
+        "con una casa grande"
+       ],
+       "react": [
+        [
+         "Con calma. Los animales a veces eligen ellos.",
+         "No rush. Sometimes the animals do the choosing.",
+         "In Ruhe. Manchmal wählen die Tiere aus.",
+         "不急，有时候是动物来挑人。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces prueba con el gato de un vecino.",
+         "Then try with a neighbour's cat.",
+         "Dann probier es mit der Katze eines Nachbarn.",
+         "那先拿邻居家的猫试试。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo sí, un día. Con patio y sin tres pisos.",
+       "I do, one day. With a yard and without three floors.",
+       "Ich ja, irgendwann. Mit Hof und ohne drei Stockwerke.",
+       "我想，有一天吧。要有院子，不要三层楼梯。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pilar me presta el suyo sin preguntar.",
+       "Pilar lends me hers without asking.",
+       "Pilar leiht mir ihren ungefragt.",
+       "皮拉尔问都不问就把她的借给我。"
+      ],
+      [
+       "Mientras tanto, los del parque son de todos.",
+       "Meanwhile, the ones in the park belong to everyone.",
+       "Bis dahin gehören die im Park allen.",
+       "在那之前，公园里的动物是大家的。"
+      ],
+      [
+       "Mi madre siempre dice «no», y siempre hay un perro.",
+       "My mother always says \"no\", and there is always a dog.",
+       "Meine Mutter sagt immer „nein“, und immer ist ein Hund da.",
+       "我妈总说“不行”，可家里总有一只狗。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

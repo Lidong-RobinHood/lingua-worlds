@@ -1,0 +1,1140 @@
+{
+ "version": 1,
+ "topic": "shopping",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "ir-de-compras",
+   "level": "A1",
+   "title": [
+    "Ir de compras",
+    "Going shopping",
+    "Einkaufen gehen",
+    "去逛街购物"
+   ],
+   "opener": {
+    "examples": [
+     "voy de compras",
+     "me gusta ir de compras",
+     "hoy voy de compras",
+     "voy de compras los sábados",
+     "no me gusta ir de compras",
+     "voy de compras con mi hermana",
+     "mañana voy de compras",
+     "odio ir de compras",
+     "voy de compras al centro",
+     "me encanta ir de compras",
+     "voy de compras una vez al mes"
+    ],
+    "react": [
+     [
+      "Yo salgo a por calcetines y vuelvo con una planta.",
+      "I go out for socks and come back with a plant.",
+      "Ich gehe Socken kaufen und komme mit einer Pflanze zurück.",
+      "我出门买袜子，回来抱着一盆花。"
+     ],
+     [
+      "¡Zapatos cómodos y bolsa grande!",
+      "Comfortable shoes and a big bag!",
+      "Bequeme Schuhe und eine große Tasche!",
+      "舒服的鞋，再带个大袋子！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "compras",
+      "shopping",
+      "centro"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Pues lista corta y a casa! Como mi padre.",
+      "Then a short list and home! Like my father.",
+      "Dann kurze Liste und ab nach Hause! Wie mein Vater.",
+      "那就列张短清单，买完回家！跟我爸一样。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué tienda te gusta más?",
+       "Which shop do you like most?",
+       "Welches Geschäft magst du am liebsten?",
+       "你最喜欢什么店？"
+      ]
+     ],
+     "again": [
+      [
+       "¿A qué tienda vas primero?",
+       "Which shop do you go to first?",
+       "In welches Geschäft gehst du zuerst?",
+       "你先去哪家店？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "clothes",
+       "examples": [
+        "las tiendas de ropa",
+        "ropa",
+        "la ropa",
+        "una tienda de ropa",
+        "zapatos",
+        "las zapaterías",
+        "las tiendas de zapatos",
+        "miro ropa",
+        "una tienda de segunda mano"
+       ],
+       "react": [
+        [
+         "¡Y el espejo grande! Ahí empieza el teatro.",
+         "And the big mirror! That is where the show starts.",
+         "Und der große Spiegel! Da beginnt das Theater.",
+         "还有那面大镜子！好戏从那儿开始。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "books",
+       "examples": [
+        "las librerías",
+        "una librería",
+        "libros",
+        "la librería",
+        "los libros",
+        "las papelerías",
+        "una papelería",
+        "la tienda de música",
+        "tiendas de discos"
+       ],
+       "react": [
+        [
+         "¡Ay, qué alegría! Julia te pone un café.",
+         "Oh, what joy! Julia will make you a coffee.",
+         "Ach, wie schön! Julia macht dir einen Kaffee.",
+         "哎，太开心了！胡莉娅给你倒杯咖啡。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "el supermercado",
+        "la panadería",
+        "el mercado",
+        "tiendas de comida",
+        "la frutería",
+        "una pastelería",
+        "la carnicería",
+        "una tienda de té"
+       ],
+       "react": [
+        [
+         "Conmigo eso es peligroso: siempre tengo hambre.",
+         "With me that is dangerous: I am always hungry.",
+         "Mit mir ist das gefährlich: Ich habe immer Hunger.",
+         "带上我可危险，我总是饿。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tech",
+       "examples": [
+        "la tienda de deportes",
+        "tiendas de tecnología",
+        "una tienda de muebles",
+        "las tiendas de cosas para la casa",
+        "cosas para la casa",
+        "una juguetería",
+        "una tienda de móviles",
+        "la ferretería",
+        "las tiendas pequeñas"
+       ],
+       "react": [
+        [
+         "Mi padre se queda allí dos horas y sale con un tornillo.",
+         "My father stays there two hours and leaves with one screw.",
+         "Mein Vater bleibt da zwei Stunden und kommt mit einer Schraube raus.",
+         "我爸能在那儿待两小时，出来只买了一颗螺丝。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces la primera con aire acondicionado.",
+         "Then the first one with air conditioning.",
+         "Dann das erste mit Klimaanlage.",
+         "那就去第一家有空调的。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Las papelerías. Tengo veinte cuadernos sin una palabra.",
+       "Stationery shops. I have twenty notebooks without a word in them.",
+       "Schreibwarenläden. Ich habe zwanzig Hefte ohne ein Wort darin.",
+       "文具店，我有二十个一个字都没写的本子。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Clara entra en todas. Yo espero en un banco.",
+       "Clara goes into all of them. I wait on a bench.",
+       "Clara geht in alle rein. Ich warte auf einer Bank.",
+       "克拉拉每家都进，我在长椅上等。"
+      ],
+      [
+       "Una buena tienda huele bien desde la puerta.",
+       "A good shop smells good from the door.",
+       "Ein gutes Geschäft duftet schon an der Tür.",
+       "好店在门口就能闻到香味。"
+      ],
+      [
+       "Vamos juntos un día. Tú decides, yo opino.",
+       "Let us go together one day. You decide, I comment.",
+       "Gehen wir mal zusammen. Du entscheidest, ich kommentiere.",
+       "哪天一起去，你做主，我点评。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y compras mucho?",
+       "And do you buy a lot?",
+       "Und kaufst du viel?",
+       "你买得多吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Vuelves con muchas bolsas?",
+       "Do you come back with many bags?",
+       "Kommst du mit vielen Tüten zurück?",
+       "你会拎很多袋子回来吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "compro mucho",
+        "demasiado",
+        "sí, siempre",
+        "muchas cosas",
+        "sí, muchas bolsas",
+        "compro demasiado",
+        "siempre compro algo"
+       ],
+       "react": [
+        [
+         "¡Tus brazos hacen gimnasia! Yo llevo dos bolsas, venga.",
+         "Your arms get a workout! I will carry two bags, come on.",
+         "Deine Arme trainieren! Ich nehme dir zwei Tüten ab.",
+         "你的胳膊等于健身了！来，我帮你拎两袋。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "poco",
+        "no, solo miro",
+        "casi nada",
+        "compro poco",
+        "nada",
+        "no, muy poco",
+        "solo lo necesario"
+       ],
+       "react": [
+        [
+         "¡Qué cabeza! Pasear entre tiendas ya es divertido.",
+         "How sensible! Walking around shops is already fun.",
+         "Vernünftig! Durch Läden zu bummeln macht schon Spaß.",
+         "真理智！逛逛本身就很有趣。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "depende",
+        "a veces",
+        "depende del mes",
+        "en Navidad sí",
+        "una cosa o dos",
+        "más o menos",
+        "solo a principios de mes",
+        "un poco"
+       ],
+       "react": [
+        [
+         "Como yo en las papelerías: unos días sí y otros más.",
+         "Like me in stationery shops: some days yes, other days more.",
+         "Wie ich im Schreibwarenladen: mal viel, mal noch mehr.",
+         "跟我进文具店一样，有时买，有时买更多。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Abre el armario y cuenta. ¡Con valor!",
+         "Open the wardrobe and count. Be brave!",
+         "Mach den Schrank auf und zähl. Nur Mut!",
+         "打开衣柜数一数，鼓起勇气！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "amount"
+     ],
+     "back": [
+      [
+       "Poco. Mi casa es pequeña y dice que no.",
+       "Little. My flat is small and says no.",
+       "Wenig. Meine Wohnung ist klein und sagt Nein.",
+       "不多，我家小，它不答应。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "A mi madre no le digo nada. Ella ve la bolsa.",
+       "I say nothing to my mother. She sees the bag.",
+       "Meiner Mutter sage ich nichts. Sie sieht die Tüte.",
+       "我什么都不跟我妈说，她看见袋子就懂了。"
+      ],
+      [
+       "Lo importante es encontrar algo para merendar después.",
+       "The important thing is to find a snack afterwards.",
+       "Wichtig ist, danach etwas zum Naschen zu finden.",
+       "重要的是之后找点好吃的。"
+      ],
+      [
+       "Marta compra una cosa nueva y saca una vieja.",
+       "Marta buys one new thing and takes out an old one.",
+       "Marta kauft etwas Neues und gibt etwas Altes weg.",
+       "玛尔塔买一件新的，就扔一件旧的。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zapatos",
+   "level": "A1",
+   "title": [
+    "Los zapatos",
+    "Shoes",
+    "Schuhe",
+    "鞋子"
+   ],
+   "opener": {
+    "examples": [
+     "necesito zapatos nuevos",
+     "me gustan los zapatos",
+     "compro zapatos",
+     "busco unas zapatillas cómodas",
+     "quiero unas botas nuevas",
+     "tengo muchos zapatos",
+     "me encantan las zapatillas",
+     "quiero comprar zapatos",
+     "tengo zapatos nuevos",
+     "necesito unos tenis nuevos",
+     "no me gusta comprar zapatos"
+    ],
+    "react": [
+     [
+      "Los míos suben tres pisos al día. Tienen mucho mérito.",
+      "Mine climb three floors a day. They deserve a medal.",
+      "Meine steigen jeden Tag drei Stockwerke. Die haben Respekt verdient.",
+      "我的鞋每天爬三层楼，很了不起。"
+     ],
+     [
+      "Los zapatos nuevos los conozco por el ruido, desde la cocina.",
+      "I recognise new shoes by the sound, from the kitchen.",
+      "Neue Schuhe erkenne ich am Klang, von der Küche aus.",
+      "新鞋我在厨房里光听声音就听得出来。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "zapatos",
+      "zapatillas",
+      "botas",
+      "tenis",
+      "sandalias",
+      "tacones"
+     ],
+     [
+      "necesito",
+      "compro",
+      "comprar",
+      "nuevos",
+      "nuevas",
+      "gustan",
+      "busco",
+      "encantan",
+      "tengo",
+      "quiero"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Los viejos ya conocen el camino a casa.",
+      "The old ones already know the way home.",
+      "Die alten kennen den Weg nach Hause schon.",
+      "旧鞋都认得回家的路了。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es más importante, bonitos o cómodos?",
+       "What matters more, pretty or comfortable?",
+       "Was ist wichtiger, schön oder bequem?",
+       "好看重要还是舒服重要？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo los prefieres?",
+       "How do you prefer them?",
+       "Wie magst du sie lieber?",
+       "你喜欢什么样的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "comfy",
+       "examples": [
+        "cómodos",
+        "más cómodos",
+        "cómodos, claro",
+        "la comodidad",
+        "cómodas",
+        "que sean cómodos",
+        "prefiero cómodos",
+        "sin tacón",
+        "zapatillas"
+       ],
+       "react": [
+        [
+         "Tus pies te mandan un beso.",
+         "Your feet send you a kiss.",
+         "Deine Füße schicken dir einen Kuss.",
+         "你的脚给你一个飞吻。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "pretty",
+       "examples": [
+        "bonitos",
+        "bonitos, claro",
+        "elegantes",
+        "con tacón",
+        "que sean bonitos",
+        "bonitas",
+        "prefiero bonitos",
+        "de color rojo",
+        "tacones altos"
+       ],
+       "react": [
+        [
+         "¡Olé! Y las tiritas, en el bolso.",
+         "Olé! And plasters in your bag.",
+         "Olé! Und Pflaster in die Tasche.",
+         "真棒！创可贴放包里。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "los dos",
+        "las dos cosas",
+        "bonitos y cómodos",
+        "todo",
+        "depende",
+        "para el trabajo cómodos",
+        "para la fiesta bonitos",
+        "depende del día",
+        "cómodos y bonitos"
+       ],
+       "react": [
+        [
+         "Ese zapato existe. Mi madre lo busca desde siempre.",
+         "That shoe exists. My mother has always been looking for it.",
+         "Diesen Schuh gibt es. Meine Mutter sucht ihn schon immer.",
+         "这样的鞋是有的，我妈找了一辈子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Camina diez minutos y pregunta a los pies.",
+         "Walk for ten minutes and ask your feet.",
+         "Geh zehn Minuten und frag deine Füße.",
+         "走上十分钟，问问你的脚。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Cómodos. Los bonitos viven en su caja.",
+       "Comfortable. The pretty ones live in their box.",
+       "Bequem. Die schönen wohnen in ihrer Schachtel.",
+       "舒服的，好看的都住在鞋盒里。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Clara llega tarde, sí, pero con zapatos fantásticos.",
+       "Clara is late, yes, but in fantastic shoes.",
+       "Clara kommt zu spät, ja, aber in tollen Schuhen.",
+       "克拉拉迟到是迟到，可鞋子真漂亮。"
+      ],
+      [
+       "Tus pies ya tienen una opinión, seguro.",
+       "Your feet surely have an opinion already.",
+       "Deine Füße haben bestimmt schon eine Meinung.",
+       "你的脚肯定早有主意了。"
+      ],
+      [
+       "Yo primero miro el escaparate y después mis pies. Pobres.",
+       "First I look at the window and then at my feet. Poor things.",
+       "Erst schaue ich ins Schaufenster und dann auf meine Füße. Die armen.",
+       "我先看橱窗，再看看自己的脚，可怜的脚。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y cuántos pares tienes?",
+       "And how many pairs do you have?",
+       "Und wie viele Paare hast du?",
+       "你有几双鞋？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tienes muchos en casa?",
+       "Do you have many at home?",
+       "Hast du viele zu Hause?",
+       "你家里的鞋多吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "dos",
+        "tres",
+        "cuatro",
+        "pocos",
+        "cinco",
+        "solo dos",
+        "uno",
+        "un par",
+        "tres pares",
+        "no muchos",
+        "casi ninguno"
+       ],
+       "react": [
+        [
+         "¡Qué fácil es tu mañana!",
+         "Your mornings must be so easy!",
+         "Morgens hast du es ja leicht!",
+         "你早上可真省事！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "diez",
+        "muchos",
+        "veinte",
+        "quince",
+        "demasiados",
+        "doce",
+        "treinta",
+        "sí, muchos",
+        "más de diez",
+        "un montón"
+       ],
+       "react": [
+        [
+         "¡Tienes más pies que una araña!",
+         "You have more feet than a spider!",
+         "Du hast mehr Füße als eine Spinne!",
+         "你的脚比蜘蛛还多！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mira debajo de la cama. Allí viven los demás.",
+         "Look under the bed. The others live there.",
+         "Schau unter dem Bett nach. Da wohnen die anderen.",
+         "看看床底下，其他的都住在那儿。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "amount"
+     ],
+     "back": [
+      [
+       "Cinco. Y siempre llevo los mismos.",
+       "Five. And I always wear the same ones.",
+       "Fünf. Und ich trage immer dieselben.",
+       "五双，可我总穿同一双。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Mi hermana los guarda con foto en cada caja.",
+       "My sister keeps them with a photo on every box.",
+       "Meine Schwester klebt auf jede Schachtel ein Foto.",
+       "我姐在每个鞋盒上贴照片。"
+      ],
+      [
+       "En mi casa duermen en el pasillo, en fila.",
+       "In my flat they sleep in the hallway, in a row.",
+       "Bei mir schlafen sie im Flur, in einer Reihe.",
+       "在我家，它们排成一排睡在走廊。"
+      ],
+      [
+       "Y los favoritos siempre están mojados.",
+       "And the favourites are always wet.",
+       "Und die Lieblingsschuhe sind immer nass.",
+       "而最喜欢的那双总是湿的。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "escaparates",
+   "level": "A1",
+   "title": [
+    "Mirar escaparates",
+    "Window-shopping",
+    "Schaufensterbummel",
+    "看橱窗"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta mirar escaparates",
+     "miro los escaparates",
+     "me encanta mirar tiendas",
+     "miro vitrinas",
+     "me gustan las tiendas pequeñas",
+     "miro tiendas sin comprar",
+     "me gusta mirar vitrinas",
+     "miro los escaparates del centro",
+     "entro en las tiendas solo para mirar",
+     "no me gusta mirar escaparates",
+     "me gustan los escaparates de Navidad"
+    ],
+    "react": [
+     [
+      "El de la librería lo hago yo. Pongo siempre una regadera.",
+      "I do the one at the bookshop. I always put in a watering can.",
+      "Das in der Buchhandlung mache ich. Es ist immer eine Gießkanne dabei.",
+      "书店的橱窗是我布置的，总会放一把浇水壶。"
+     ],
+     [
+      "¡El mejor cine de la calle!",
+      "The best cinema in the street!",
+      "Das beste Kino der Straße!",
+      "街上最棒的电影院！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "escaparate",
+      "escaparates",
+      "vitrina",
+      "vitrinas",
+      "vidrieras",
+      "tiendas"
+     ],
+     [
+      "miro",
+      "mirar",
+      "gustan",
+      "tienda",
+      "comprar",
+      "encanta"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Tú pasas rápido y llegas antes. Yo, nunca.",
+      "You walk past fast and get there first. I never do.",
+      "Du gehst schnell vorbei und bist früher da. Ich nie.",
+      "你走得快，先到；我从来不行。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Entras o solo miras?",
+       "Do you go in or just look?",
+       "Gehst du rein oder schaust du nur?",
+       "你会进去还是只看看？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Pasas dentro o te quedas en la calle?",
+       "Do you go inside or stay in the street?",
+       "Gehst du hinein oder bleibst du draußen?",
+       "你进店还是待在街上？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "in",
+       "examples": [
+        "sí",
+        "entro",
+        "sí, entro",
+        "entro siempre",
+        "entro y pregunto",
+        "sí, siempre entro",
+        "entro a mirar",
+        "entro un momento",
+        "dentro"
+       ],
+       "react": [
+        [
+         "¡Con valor! Y sales con algo en la mano.",
+         "Brave! And you come out with something in your hand.",
+         "Mutig! Und kommst mit etwas in der Hand raus.",
+         "有胆量！出来时手里准有东西。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "no",
+        "solo miro",
+        "no, solo miro",
+        "desde la calle",
+        "me quedo fuera",
+        "no entro",
+        "no entro nunca",
+        "no, me da vergüenza",
+        "en la calle"
+       ],
+       "react": [
+        [
+         "Entonces todo es tuyo, y no pesa nada.",
+         "Then everything is yours, and it weighs nothing.",
+         "Dann gehört alles dir und wiegt nichts.",
+         "那一切都是你的，还一点不重。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "depende",
+        "a veces entro",
+        "si me gusta mucho",
+        "si no hay mucha gente",
+        "cuando hace frío",
+        "si hay algo bonito",
+        "si llueve, entro"
+       ],
+       "react": [
+        [
+         "Haces bien. La puerta no se va a ningún sitio.",
+         "Quite right. The door is not going anywhere.",
+         "Richtig so. Die Tür läuft nicht weg.",
+         "做得对，门又不会跑。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Los pies van solos, lo sé.",
+         "Your feet go by themselves, I know.",
+         "Die Füße gehen von allein, ich weiß.",
+         "脚自己会走，我懂。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "place"
+     ],
+     "back": [
+      [
+       "Yo entro solo si veo un gato dentro.",
+       "I only go in if I see a cat inside.",
+       "Ich gehe nur rein, wenn drinnen eine Katze ist.",
+       "店里有猫我才进去。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "A veces mi jefe saluda desde dentro. La gente se asusta.",
+       "Sometimes my boss waves from inside. People get a fright.",
+       "Manchmal winkt mein Chef von drinnen. Die Leute erschrecken.",
+       "有时我老板从里面挥手，把人吓一跳。"
+      ],
+      [
+       "Con chocolate en la ventana, yo no respondo.",
+       "With chocolate in the window, I cannot promise anything.",
+       "Bei Schokolade im Fenster garantiere ich für nichts.",
+       "橱窗里有巧克力的话，我可管不住自己。"
+      ],
+      [
+       "Por la noche, con luces, es todavía mejor.",
+       "At night, with lights, it is even better.",
+       "Abends mit Lichtern ist es noch schöner.",
+       "晚上亮着灯更好看。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué miras más tiempo?",
+       "And what do you look at the longest?",
+       "Und was schaust du dir am längsten an?",
+       "你看什么看得最久？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Dónde te paras siempre?",
+       "Where do you always stop?",
+       "Wo bleibst du immer stehen?",
+       "你总会在什么前面停下？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "cakes",
+       "examples": [
+        "los pasteles",
+        "el chocolate",
+        "la comida",
+        "las tartas",
+        "el pan",
+        "los quesos",
+        "los helados",
+        "los dulces",
+        "las pastelerías"
+       ],
+       "react": [
+        [
+         "¡Mi nariz está en el mismo cristal!",
+         "My nose is on the same glass!",
+         "Meine Nase klebt am selben Glas!",
+         "我的鼻子也贴在同一块玻璃上！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "clothes",
+       "examples": [
+        "la ropa",
+        "los zapatos",
+        "los vestidos",
+        "las chaquetas",
+        "los bolsos",
+        "las joyas",
+        "los relojes",
+        "los abrigos",
+        "las gafas",
+        "los sombreros"
+       ],
+       "react": [
+        [
+         "Y te imaginas ya en una fiesta. Es gratis.",
+         "And you already picture yourself at a party. It is free.",
+         "Und stellst dir schon ein Fest vor. Kostet nichts.",
+         "已经想象自己在派对上了，反正免费。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "things",
+       "examples": [
+        "los libros",
+        "las plantas",
+        "las lámparas",
+        "los muebles",
+        "los juguetes",
+        "las flores",
+        "las cosas viejas",
+        "los cuadros",
+        "los instrumentos",
+        "los colores",
+        "los discos"
+       ],
+       "react": [
+        [
+         "¡Tenemos el mismo problema con las casas llenas!",
+         "We have the same problem with full homes!",
+         "Wir haben dasselbe Problem mit vollen Wohnungen!",
+         "咱俩有一样的毛病：家里都塞满了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mi abuela decía: «mirar no gasta los ojos».",
+         "My grandmother used to say: \"looking does not wear out your eyes\".",
+         "Meine Oma sagte: „Schauen nutzt die Augen nicht ab.“",
+         "我奶奶常说：“看看又不会把眼睛看坏。”"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Los pasteles. Dejo la nariz en el cristal.",
+       "The cakes. I leave my nose on the glass.",
+       "Die Kuchen. Meine Nase klebt am Glas.",
+       "蛋糕，我的鼻子都贴在玻璃上。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Clara también, y así perdemos siempre el autobús.",
+       "Clara too, and that is how we always miss the bus.",
+       "Clara auch, und so verpassen wir immer den Bus.",
+       "克拉拉也是，所以我们老是错过公交车。"
+      ],
+      [
+       "Los escaparates cambian y nosotros seguimos ahí.",
+       "The windows change and we are still there.",
+       "Die Fenster wechseln, und wir stehen immer noch da.",
+       "橱窗换了又换，我们还在那儿。"
+      ],
+      [
+       "Ven a ver el mío. Este mes hay limones.",
+       "Come and see mine. This month there are lemons.",
+       "Komm und schau dir meins an. Diesen Monat gibt es Zitronen.",
+       "来看看我的橱窗吧，这个月有柠檬。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
