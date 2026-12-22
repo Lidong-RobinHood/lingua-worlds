@@ -73,10 +73,10 @@ export interface ChatCues {
   place: ChatPattern[];
 }
 
-export const ABOUT_KEYS = ['real', 'breakfast', 'cook', 'alone', 'since', 'name', 'age', 'from', 'live', 'how', 'job', 'like', 'family', 'pet', 'hobby', 'food', 'weekend', 'language'] as const;
+export const ABOUT_KEYS = ['real', 'breakfast', 'cook', 'alone', 'since', 'name', 'age', 'from', 'live', 'how', 'job', 'like', 'family', 'pet', 'hobby', 'food', 'weekend', 'language', 'tipFood', 'tipSee', 'secret', 'others'] as const;
 export type AboutKey = (typeof ABOUT_KEYS)[number];
 
-export const GENERAL_KEYS = ['start', 'greet', 'thanks', 'bye', 'feelGood', 'feelBad', 'yes', 'no', 'nameKnown', 'placeKnown', 'unclear', 'deflect', 'dunno', 'bridge', 'bridgeName', 'close', 'already', 'ack', 'echo', 'tries', 'negAck', 'likeAny', 'dislikeAny', 'planAny', 'pastAny', 'detailPast', 'detailPlan', 'detailLike', 'choice', 'wordAsk', 'switch', 'realModel'] as const;
+export const GENERAL_KEYS = ['start', 'greet', 'thanks', 'bye', 'feelGood', 'feelBad', 'yes', 'no', 'nameKnown', 'placeKnown', 'unclear', 'deflect', 'dunno', 'bridge', 'bridgeName', 'close', 'already', 'ack', 'echo', 'tries', 'negAck', 'likeAny', 'dislikeAny', 'planAny', 'pastAny', 'detailPast', 'detailPlan', 'detailLike', 'choice', 'wordAsk', 'switch', 'realModel', 'othersModel'] as const;
 export type GeneralKey = (typeof GENERAL_KEYS)[number];
 
 export interface ChatPersona {
@@ -92,6 +92,8 @@ export interface ChatMeaning {
   /** example learner lines (target language, no gloss needed) */
   examples: string[];
   react: ChatLine[];
+  /** optional questions that follow this meaning (a question that fits it, instead of a question of the current topic) */
+  ask?: ChatLine[];
 }
 
 export interface PackChat {

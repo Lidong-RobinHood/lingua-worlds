@@ -362,8 +362,12 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return [...out];
   }
   private repeats(l: ChatLine): boolean {
-    const d = this.prep(l.text).dense;
-    return this.stems.some((st) => d.includes(st));
+    const p = this.prep(l.text);
+    if (this.stems.some((st) => p.dense.includes(st))) return true;
+    // the same word in another form ("vivo con mi novio" answers "¿con quién vives?"): a shared lemma of a long enough word
+    const said = this.prep(this.lastRaw);
+    if (said.chars || p.chars) return false;
+    return p.lemmas.some((ls, i) => Array.from(p.tokens[i]!).length >= 4 && said.lemmas.some((ms) => [...ls].some((x) => Array.from(x).length >= 4 && ms.has(x))));
   }
   private followUp(topic: string | undefined, r?: ChatReading): TutorText | undefined {
     const st = r?.neg ? undefined : this.startPartnerThread(topic);
@@ -515,10 +519,15 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       skipFollow = !!th.second;
     } else if (r.asks.length) {
       // a question about the partner: its fact sheet
-      const key = r.asks.find((k) => k === 'real' || k === 'cook' || !this.aboutAnswered.has(k));
-      if (key) {
+      const key = r.asks.find((k) => k === 'real' || k === 'cook' || k === 'others' || !this.aboutAnswered.has(k));
+      const cur = this.current ? this.topics.get(this.current) : undefined;
+      if (key === 'like' && !topic && cur && this.short(this.prep(raw)) && cur.mine.some((l) => !this.used.has(l.id))) {
+        // a bare "do you like it?" is about what was just talked about, not about the partner's likes in general
+        first = this.pick(cur.mine, slots());
+        kind = 'answer';
+      } else if (key) {
         this.aboutAnswered.add(key);
-        const l = key === 'real' && this.viaModel ? (this.data.general.realModel[0] ?? this.data.about.real.say) : this.data.about[key].say;
+        const l = key === 'real' && this.viaModel ? (this.data.general.realModel[0] ?? this.data.about.real.say) : key === 'others' && this.viaModel ? (this.data.general.othersModel[0] ?? this.data.about.others.say) : this.data.about[key].say;
         this.used.add(l.id);
         first = this.fill(l, slots());
         kind = 'answer';
@@ -548,7 +557,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     } else if (r.feel && (r.mood === 'mention' || (r.mood === 'past' && this.short(this.prep(raw))))) {
       first = this.general(r.feel === 'good' ? 'feelGood' : 'feelBad', slots());
       kind = 'feel';
-    } else if (r.meaning && this.meaningLine(r.meaning, slots()) && this.short(this.prep(raw))) {
+    } else if (r.meaning && this.meaningLine(r.meaning, slots()) && (this.short(this.prep(raw)) || r.mood === 'mention')) {
       first = this.meaningLine(r.meaning, slots(), true);
       kind = 'meaning';
     } else if (topic && r.neg && r.mood !== 'dislike') {
@@ -595,6 +604,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     } else if (r.neg && !r.question) {
       first = this.general('negAck', slots());
       kind = 'react';
+    } else if (r.question && this.current && this.short(this.prep(raw)) && this.topics.get(this.current)?.mine.some((l) => !this.used.has(l.id))) {
+      // a very short question after a statement ("¿te gusta?", "すきですか"): it is about the same subject
+      first = this.pick(this.topics.get(this.current)!.mine, slots());
+      kind = 'answer';
     } else if (r.question) {
       first = this.general('deflect', slots());
       kind = 'deflect';
@@ -622,7 +635,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       else lines.splice(0, lines.length, first);
     } else if (!unclear && !skipFollow && !endsWithQuestion(first)) {
       const recall = this.recallTurn(topic?.id);
-      second = recall ?? this.followUp(this.current, r) ?? this.announce(this.newTopic());
+      second = recall ?? (kind === 'meaning' ? this.meaningAsk(r.meaning, slots()) : undefined) ?? this.followUp(this.current, r) ?? this.announce(this.newTopic());
       if (!second && !recall) {
         // out of fresh material: end kindly
         return done('close', [first, this.general('close', slots())], { ended: true });
@@ -645,6 +658,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return done(kind, out, { ...(unclear ? { unclear: true } : {}) });
   }
 
+  private meaningAsk(id: string | undefined, slots: { name?: string; place?: string }): TutorText | undefined {
+    const m = this.data.meanings.find((x) => x.id === id);
+    return m?.ask ? this.pick(m.ask, slots) : undefined;
+  }
   private meaningLine(id: string, slots: { name?: string; place?: string }, take = false): TutorText | undefined {
     const m = this.data.meanings.find((x) => x.id === id);
     if (!m) return undefined;

@@ -585,6 +585,107 @@
      "zh": "我从出生起就一直住在京都。"
     }
    }
+  },
+  "tipSee": {
+   "ask": [
+    "どこがおすすめ",
+    "おすすめの場所",
+    "おすすめのところ",
+    "おすすめの観光",
+    "観光地",
+    "見どころ",
+    "どこに行けば",
+    "どこへ行けば",
+    "どこに行くと",
+    "何を見",
+    "どこを見",
+    "行くといい",
+    "行った方がいい",
+    "おすすめスポット"
+   ],
+   "say": {
+    "id": "ja.chat.about.tipSee.say.1",
+    "text": "京都なら、伏見稲荷大社の千本鳥居、嵐山の竹林、清水寺は、これからもずっと見る価値がありますよ。ほかの町はあまり詳しくないんです。お寺と自然、どちらが好きですか？",
+    "gloss": {
+     "en": "In Kyoto, the thousand torii of Fushimi Inari, the bamboo grove of Arashiyama and Kiyomizu-dera will be worth seeing for a long time to come. I do not know other towns so well. Which do you like more, temples or nature?",
+     "de": "In Kyoto lohnen sich die tausend Torii von Fushimi Inari, der Bambushain von Arashiyama und der Kiyomizu-dera auch in Zukunft. Andere Städte kenne ich nicht so gut. Was magst du lieber, Tempel oder Natur?",
+     "zh": "在京都，伏见稻荷大社的千本鸟居、岚山的竹林和清水寺，将来也一直值得一看。别的城市我不太熟。你更喜欢寺庙还是自然？"
+    }
+   }
+  },
+  "tipFood": {
+   "ask": [
+    "おすすめのレストラン",
+    "おいしいお店",
+    "おいしいレストラン",
+    "何を食べ",
+    "どこで食べ",
+    "おすすめの店",
+    "食べるといい",
+    "名物",
+    "おすすめの料理",
+    "おすすめのお店",
+    "美味しいお店",
+    "いいお店"
+   ],
+   "say": {
+    "id": "ja.chat.about.tipFood.say.1",
+    "text": "京都なら、湯豆腐やおばんざい、それに抹茶のお菓子がおすすめです。地元の人が行くお店がいいですよ。旅行では何を食べるのが好きですか？",
+    "gloss": {
+     "en": "In Kyoto I recommend yudofu, obanzai home cooking and matcha sweets. A shop where local people go is best. What do you like to eat when you travel?",
+     "de": "In Kyoto empfehle ich Yudofu, Obanzai-Hausmannskost und Matcha-Süßes. Am besten ein Laden, in den Einheimische gehen. Was isst du auf Reisen gern?",
+     "zh": "在京都，我推荐汤豆腐、家常小菜（おばんざい）和抹茶点心。去当地人去的店最好。你旅行时喜欢吃什么？"
+    }
+   }
+  },
+  "secret": {
+   "ask": [
+    "ひみつ",
+    "秘密",
+    "秘密を話",
+    "秘密があります",
+    "秘密を聞いて",
+    "秘密を守",
+    "ひみつを"
+   ],
+   "say": {
+    "id": "ja.chat.about.secret.say.1",
+    "text": "何でも話していいですよ。でも、あまり個人的なことは話さないでください。私はこのアプリの登場人物で、本当の人ではないので、秘密を守ることはできません。何を話したいですか？",
+    "gloss": {
+     "en": "You can tell me anything, but please do not tell me anything too personal. I am a character in this app, not a real person, so I cannot keep a secret. What would you like to tell me?",
+     "de": "Du kannst mir alles erzählen, aber bitte nichts zu Persönliches. Ich bin eine Figur in dieser App, keine echte Person, und kann daher kein Geheimnis bewahren. Was möchtest du mir erzählen?",
+     "zh": "你什么都可以说，但请不要说太私人的事。我是这个应用里的角色，不是真人，所以不能保守秘密。你想说什么？"
+    }
+   }
+  },
+  "others": {
+   "ask": [
+    "ほかの人と話",
+    "他の人と話",
+    "他の人とも話",
+    "ほかの人とも話",
+    "だれと話して",
+    "誰と話して",
+    "ほかの人が読",
+    "他の人が読",
+    "だれかが読",
+    "誰かが読",
+    "誰かが聞",
+    "だれかが聞",
+    "送られ",
+    "送信され",
+    "記録して",
+    "保存して"
+   ],
+   "say": {
+    "id": "ja.chat.about.others.say.1",
+    "text": "話しているのはあなただけです。このアプリの中だけで、書いたことはスマホの中にあって、どこにも送られません。ほかに話したいことはありますか？",
+    "gloss": {
+     "en": "I only talk to you, here in this app. What you write stays on your phone and is not sent anywhere. Is there anything else you would like to talk about?",
+     "de": "Ich spreche nur mit dir, hier in dieser App. Was du schreibst, bleibt auf deinem Handy und wird nirgendwohin gesendet. Gibt es noch etwas, worüber du sprechen möchtest?",
+     "zh": "我只和你说话，就在这个应用里。你写的内容留在你的手机里，不会发送到任何地方。你还有别的想聊的吗？"
+    }
+   }
   }
  },
  "general": {
@@ -1380,6 +1481,17 @@
      "zh": "还有一件事，"
     }
    }
+  ],
+  "othersModel": [
+   {
+    "id": "ja.chat.general.othersModel.1",
+    "text": "話しているのはあなただけです。でも私の返事をあなた自身のアカウントのAIが書いている場合は、書いたことがそのサービスにだけ送られます。それはあなたが選んだものです。スマホの中のモデルなら、何も外に出ません。続けましょうか？",
+    "gloss": {
+     "en": "I only talk to you. But if my replies are written by an AI from your own account, what you write is sent only to that service, which you chose. With a model on your phone nothing leaves it. Shall we go on?",
+     "de": "Ich spreche nur mit dir. Wenn meine Antworten aber von einer KI aus deinem eigenen Konto geschrieben werden, geht dein Text nur an diesen Dienst, den du gewählt hast. Bei einem Modell auf dem Handy verlässt nichts das Gerät. Machen wir weiter?",
+     "zh": "我只和你说话。但如果我的回答由你自己账号的人工智能写出，你写的内容只会发给你选择的那个服务。如果是手机上的模型，则不会发出任何内容。我们继续吗？"
+    }
+   }
   ]
  },
  "topics": [
@@ -1941,7 +2053,11 @@
     "ラジオ",
     "歌手",
     "バンド",
-    "楽器"
+    "楽器",
+    "ギターを弾",
+    "ギターをひ",
+    "弾きます",
+    "楽器を"
    ],
    "open": [
     {
@@ -2164,11 +2280,11 @@
     "mention": [
      {
       "id": "ja.chat.sport.react.mention.1",
-      "text": "私は町をよく歩きます。それが私の運動です。",
+      "text": "毎日少し体を動かすのは、いいですね。",
       "gloss": {
-       "en": "I often walk around town. That is my exercise.",
-       "de": "Ich gehe oft durch die Stadt. Das ist mein Sport.",
-       "zh": "我常在街上散步，这就是我的运动。"
+       "en": "Moving a little every day is nice.",
+       "de": "Sich jeden Tag ein wenig zu bewegen ist schön.",
+       "zh": "每天活动一点很不错呢。"
       }
      }
     ],
@@ -2833,11 +2949,6 @@
     "曇",
     "嵐",
     "気温",
-    "夏",
-    "冬",
-    "秋",
-    "春は",
-    "春が",
     "涼しい",
     "暖かい",
     "台風",
@@ -3056,7 +3167,20 @@
     "けしき",
     "眺め",
     "タワー",
-    "塔"
+    "塔",
+    "イタリア",
+    "フランス",
+    "スペイン",
+    "ドイツ",
+    "アメリカ",
+    "中国",
+    "韓国",
+    "ヨーロッパ",
+    "ハワイ",
+    "海外",
+    "ローマ",
+    "パリ",
+    "ロンドン"
    ],
    "open": [
     {
@@ -3115,11 +3239,11 @@
     "mention": [
      {
       "id": "ja.chat.travel.react.mention.1",
-      "text": "私はおばあちゃんの旅日記を追っています。",
+      "text": "旅行の話は、いつもたくさんありますね。",
       "gloss": {
-       "en": "I am following my grandmother's travel diary.",
-       "de": "Ich folge dem Reisetagebuch meiner Großmutter.",
-       "zh": "我在追随奶奶的旅行日记。"
+       "en": "There is always a lot to say about trips.",
+       "de": "Über Reisen gibt es immer viel zu erzählen.",
+       "zh": "旅行总是有很多可聊的。"
       }
      }
     ],
@@ -3699,7 +3823,6 @@
     "フランス語",
     "スペイン語",
     "話せ",
-    "覚え",
     "単語",
     "文法",
     "発音",
@@ -3709,8 +3832,6 @@
     "ひらがな",
     "カタカナ",
     "言葉",
-    "習って",
-    "習う",
     "日本語を勉強",
     "日本語をべんきょう",
     "日本語を習",
@@ -3949,11 +4070,11 @@
     "mention": [
      {
       "id": "ja.chat.shopping.react.mention.1",
-      "text": "私は毎日市場に行きます。",
+      "text": "買い物の話は、いろいろありますね。",
       "gloss": {
-       "en": "I go to the market every day.",
-       "de": "Ich gehe jeden Tag auf den Markt.",
-       "zh": "我每天都去市场。"
+       "en": "Shopping has many stories.",
+       "de": "Über das Einkaufen gibt es vieles zu erzählen.",
+       "zh": "购物有很多故事呢。"
       }
      }
     ],
@@ -4605,6 +4726,109 @@
       "en": "Yes! I was surprised too.",
       "de": "Ja! Ich war auch überrascht.",
       "zh": "是啊！我也很惊讶。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "missedTransport",
+   "examples": [
+    "バスに乗り遅れました",
+    "電車に乗り遅れた",
+    "バスを逃しました",
+    "電車が遅れました",
+    "朝のバスに間に合いませんでした",
+    "バスに乗りおくれました",
+    "電車に間に合わなかった"
+   ],
+   "react": [
+    {
+     "id": "ja.chat.meaning.missedTransport.react.1",
+     "text": "それは大変でしたね。朝から困りますよね。",
+     "gloss": {
+      "en": "That was hard. It is trouble from the morning.",
+      "de": "Das war bestimmt anstrengend. Schon am Morgen Ärger.",
+      "zh": "那可真麻烦。一大早就不顺。"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.missedTransport.react.2",
+     "text": "乗り遅れると、ちょっとがっかりしますよね。",
+     "gloss": {
+      "en": "Missing it is a little disappointing, isn't it.",
+      "de": "Wenn man ihn verpasst, ist man schon etwas enttäuscht.",
+      "zh": "错过了，会有点沮丧呢。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "ja.chat.meaning.missedTransport.ask.1",
+     "text": "次のバスまで、長く待ちましたか？",
+     "gloss": {
+      "en": "Did you wait long for the next bus?",
+      "de": "Hast du lange auf den nächsten Bus gewartet?",
+      "zh": "你等下一班等了很久吗？"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.missedTransport.ask.2",
+     "text": "会社には遅れましたか？",
+     "gloss": {
+      "en": "Were you late for work?",
+      "de": "Bist du zu spät zur Arbeit gekommen?",
+      "zh": "上班迟到了吗？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "noise",
+   "examples": [
+    "となりの人がうるさいです",
+    "隣の人がうるさい",
+    "夜、近所がうるさいです",
+    "うるさくて寝られません",
+    "隣の音がうるさいです",
+    "となりの人がよるにうるさいです"
+   ],
+   "react": [
+    {
+     "id": "ja.chat.meaning.noise.react.1",
+     "text": "それはつらいですね。うるさいとよく寝られません。",
+     "gloss": {
+      "en": "That sounds hard. With noise you cannot sleep well.",
+      "de": "Das ist schwer. Bei Lärm schläft man schlecht.",
+      "zh": "那很辛苦。吵的话睡不好。"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.noise.react.2",
+     "text": "それは疲れますね。",
+     "gloss": {
+      "en": "That is tiring.",
+      "de": "Das ist anstrengend.",
+      "zh": "那很累人呢。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "ja.chat.meaning.noise.ask.1",
+     "text": "毎晩ですか、それとも今週だけですか？",
+     "gloss": {
+      "en": "Is it every night, or only this week?",
+      "de": "Ist es jede Nacht oder nur diese Woche?",
+      "zh": "是每天晚上，还是只有这周？"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.noise.ask.2",
+     "text": "となりの人に話せましたか？",
+     "gloss": {
+      "en": "Were you able to talk to your neighbour?",
+      "de": "Konntest du mit deinem Nachbarn sprechen?",
+      "zh": "你能和邻居谈谈吗？"
      }
     }
    ]
