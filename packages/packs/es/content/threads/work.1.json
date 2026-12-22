@@ -1,0 +1,909 @@
+{
+ "version": 1,
+ "topic": "work",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "mi-trabajo",
+   "level": "A1",
+   "when": "habit",
+   "title": [
+    "Mi trabajo",
+    "My job",
+    "Meine Arbeit",
+    "我的工作"
+   ],
+   "opener": {
+    "examples": [
+     "trabajo en una oficina",
+     "soy profesor",
+     "soy enfermera",
+     "trabajo en un banco",
+     "trabajo en una tienda",
+     "soy ingeniero",
+     "trabajo en un restaurante",
+     "trabajo con ordenadores",
+     "trabajo con niños",
+     "soy camarero",
+     "soy profesora de inglés",
+     "no trabajo ahora",
+     "trabajo en una empresa pequeña"
+    ],
+    "react": [
+     [
+      "Yo trabajo en una librería pequeña, entre libros todo el día.",
+      "I work in a small bookshop, among books all day.",
+      "Ich arbeite in einer kleinen Buchhandlung, den ganzen Tag zwischen Büchern.",
+      "我在一家小书店工作，整天和书在一起。"
+     ],
+     [
+      "Cada trabajo tiene sus propias historias.",
+      "Every job has its own stories.",
+      "Jede Arbeit hat ihre eigenen Geschichten.",
+      "每份工作都有自己的故事。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "trabajo",
+      "trabajar",
+      "profesor",
+      "profesora",
+      "enfermera",
+      "enfermero",
+      "ingeniero",
+      "ingeniera",
+      "camarero",
+      "camarera",
+      "medico",
+      "oficina",
+      "banco",
+      "tienda",
+      "empresa",
+      "restaurante",
+      "hospital",
+      "escuela"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces tu tiempo es más tuyo.",
+      "Then your time is more your own.",
+      "Dann gehört dir deine Zeit mehr.",
+      "那你的时间更属于自己。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Estás a gusto con lo que haces?",
+       "Are you comfortable with what you do?",
+       "Fühlst du dich wohl mit dem, was du tust?",
+       "你对自己做的事满意吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Estás contento con lo que haces?",
+       "Are you happy with what you do?",
+       "Bist du zufrieden mit dem, was du tust?",
+       "你对自己做的事满意吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "me encanta",
+        "sí, bastante",
+        "claro",
+        "me gusta mucho",
+        "sí, es interesante",
+        "sí, me gusta"
+       ],
+       "react": [
+        [
+         "Trabajar en lo que gusta es un buen plan.",
+         "Working at what you like is a good plan.",
+         "Das zu arbeiten, was man mag, ist ein guter Plan.",
+         "做自己喜欢的事是个好安排。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "soso",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "regular",
+        "más o menos",
+        "no, es aburrido",
+        "no me gusta",
+        "no, estoy cansado",
+        "es duro"
+       ],
+       "react": [
+        [
+         "Un trabajo duro se lleva mejor con buenos ratos.",
+         "A hard job is easier with good moments.",
+         "Eine harte Arbeit trägt sich leichter mit schönen Momenten.",
+         "辛苦的工作有愉快时刻就好受些。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Me gusta mi trabajo, sobre todo cuando alguien busca un libro.",
+       "I like my job, especially when someone looks for a book.",
+       "Ich mag meine Arbeit, besonders wenn jemand ein Buch sucht.",
+       "我喜欢我的工作，尤其是有人来找书的时候。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Trabajar a gusto cambia el día.",
+       "Working happily changes the day.",
+       "Mit Freude zu arbeiten verändert den Tag.",
+       "工作顺心，一天都不一样。"
+      ],
+      [
+       "Cada día trae algo distinto.",
+       "Each day brings something different.",
+       "Jeder Tag bringt etwas anderes.",
+       "每一天都有点不同。"
+      ],
+      [
+       "Lo que uno hace dice mucho de él.",
+       "What one does says a lot about one.",
+       "Was man tut, sagt viel über einen.",
+       "一个人做的事很能说明他。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Cuál es lo mejor de tu día?",
+       "What is the best part of your day?",
+       "Was ist das Beste an deinem Tag?",
+       "你一天里最好的时刻是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué momento del día prefieres?",
+       "Which moment of the day do you prefer?",
+       "Welcher Moment des Tages ist dir am liebsten?",
+       "你一天中最喜欢哪个时刻？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "por la mañana",
+        "el café",
+        "la mañana",
+        "el desayuno",
+        "empezar",
+        "cuando llego",
+        "temprano",
+        "el principio del día"
+       ],
+       "react": [
+        [
+         "La mañana tiene algo de promesa.",
+         "The morning has something of a promise.",
+         "Der Morgen hat etwas von einem Versprechen.",
+         "早晨带着点承诺的味道。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "lunch",
+       "examples": [
+        "la comida",
+        "el almuerzo",
+        "la hora de comer",
+        "el descanso",
+        "a mediodía",
+        "el café de la tarde",
+        "la pausa",
+        "cuando como"
+       ],
+       "react": [
+        [
+         "Una buena pausa lo arregla casi todo.",
+         "A good break fixes almost everything.",
+         "Eine gute Pause rettet fast alles.",
+         "好好休息一下几乎能解决一切。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "end",
+       "examples": [
+        "la salida",
+        "cuando termino",
+        "volver a casa",
+        "el final",
+        "salir",
+        "cuando acabo",
+        "la tarde",
+        "irme a casa"
+       ],
+       "react": [
+        [
+         "Terminar el día también es un momento bonito.",
+         "Finishing the day is a nice moment too.",
+         "Das Ende des Tages ist auch ein schöner Moment.",
+         "结束一天也是个美好的时刻。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "los compañeros",
+        "la gente",
+        "hablar con la gente",
+        "los clientes",
+        "mis compañeros",
+        "mi equipo",
+        "los niños",
+        "mis alumnos"
+       ],
+       "react": [
+        [
+         "Con buena gente alrededor, cualquier día mejora.",
+         "With good people around, any day improves.",
+         "Mit guten Leuten um sich wird jeder Tag besser.",
+         "身边有好人，什么日子都会好些。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "Lo mejor es el café de la mañana con mi compañera.",
+       "The best is the morning coffee with my colleague.",
+       "Das Beste ist der Morgenkaffee mit meiner Kollegin.",
+       "最好的是早上和同事喝咖啡。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Cada uno tiene su momento favorito.",
+       "Everyone has a favourite moment.",
+       "Jeder hat seinen Lieblingsmoment.",
+       "每个人都有最爱的时刻。"
+      ],
+      [
+       "Un buen momento ayuda con el resto.",
+       "A good moment helps with the rest.",
+       "Ein guter Moment hilft beim Rest.",
+       "一个美好时刻能帮你熬过其余的。"
+      ],
+      [
+       "Eso se lleva todo el día.",
+       "That stays with you all day.",
+       "Das bleibt den ganzen Tag.",
+       "这会陪你一整天。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "camino-trabajo",
+   "level": "A1",
+   "when": "habit",
+   "title": [
+    "El camino al trabajo",
+    "The way to work",
+    "Der Weg zur Arbeit",
+    "上班的路上"
+   ],
+   "opener": {
+    "examples": [
+     "voy al trabajo en autobús",
+     "voy en bici al trabajo",
+     "voy andando al trabajo",
+     "voy en metro a la oficina",
+     "voy en coche al trabajo",
+     "tardo veinte minutos en llegar al trabajo",
+     "mi trabajo está lejos de mi casa",
+     "mi oficina está cerca de casa",
+     "voy en tren al trabajo",
+     "voy en moto a la oficina",
+     "voy en carro al trabajo"
+    ],
+    "react": [
+     [
+      "Yo voy andando, diez minutos, y paso por el mercado.",
+      "I walk, ten minutes, and pass through the market.",
+      "Ich gehe zu Fuß, zehn Minuten, und komme am Markt vorbei.",
+      "我步行，十分钟，还会路过市场。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "voy",
+      "tardo",
+      "llego",
+      "esta",
+      "camino",
+      "ir"
+     ],
+     [
+      "trabajo",
+      "oficina",
+      "trabajar",
+      "metro",
+      "autobus",
+      "bici",
+      "bicicleta"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cuánto tiempo tardas?",
+       "How long does it take you?",
+       "Wie lange brauchst du?",
+       "你要花多长时间？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuánto dura el camino?",
+       "How long is the trip?",
+       "Wie lange dauert der Weg?",
+       "路上要多久？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "poco",
+        "cinco minutos",
+        "diez minutos",
+        "un cuarto de hora",
+        "menos de media hora",
+        "muy poco",
+        "casi nada",
+        "es cerca"
+       ],
+       "react": [
+        [
+         "Cerca es un lujo que se agradece.",
+         "Close is a luxury you appreciate.",
+         "Nah ist ein Luxus, den man zu schätzen weiß.",
+         "近是件让人感激的事。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "mucho",
+        "una hora",
+        "media hora",
+        "una hora y media",
+        "mucho tiempo",
+        "más de una hora",
+        "bastante",
+        "casi una hora"
+       ],
+       "react": [
+        [
+         "Con tanto camino, se necesita algo bueno que hacer en él.",
+         "With so much way, you need something good to do on it.",
+         "Bei so viel Weg braucht man etwas Gutes zu tun.",
+         "路这么长，得有点好事可做。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Yo tardo diez minutos andando.",
+       "I take ten minutes on foot.",
+       "Ich brauche zehn Minuten zu Fuß.",
+       "我走路要十分钟。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Cada camino tiene su duración.",
+       "Every way has its length.",
+       "Jeder Weg hat seine Dauer.",
+       "每条路有自己的时长。"
+      ],
+      [
+       "Con eso se hace una idea del día.",
+       "With that you get an idea of the day.",
+       "Damit bekommt man eine Vorstellung vom Tag.",
+       "这样就大概知道一天怎么过了。"
+      ],
+      [
+       "Se hace corto o largo según el día.",
+       "It feels short or long depending on the day.",
+       "Er wird kurz oder lang, je nach Tag.",
+       "路程长短看当天心情。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Qué haces por el camino?",
+       "What do you do on the way?",
+       "Was machst du unterwegs?",
+       "你在路上做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo pasas ese rato?",
+       "How do you spend that time?",
+       "Wie verbringst du diese Zeit?",
+       "你怎么打发这段时间？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "música",
+        "escucho música",
+        "un pódcast",
+        "la radio",
+        "escucho un pódcast",
+        "escucho la radio",
+        "canciones",
+        "audiolibros"
+       ],
+       "react": [
+        [
+         "Con música, hasta el atasco tiene banda sonora.",
+         "With music, even a traffic jam has a soundtrack.",
+         "Mit Musik hat sogar der Stau einen Soundtrack.",
+         "有音乐，连堵车都有配乐。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "leo",
+        "leo un libro",
+        "leo el periódico",
+        "leo en el tren",
+        "leo las noticias",
+        "leo el móvil",
+        "miro el móvil",
+        "leo en el autobús"
+       ],
+       "react": [
+        [
+         "Leer por el camino convierte el trayecto en un rato propio.",
+         "Reading on the way turns the trip into time of your own.",
+         "Unterwegs zu lesen macht die Fahrt zu eigener Zeit.",
+         "路上读书让这段路成了属于自己的时间。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "pienso",
+        "miro por la ventana",
+        "descanso",
+        "duermo",
+        "voy pensando",
+        "observo la gente",
+        "miro la calle"
+       ],
+       "react": [
+        [
+         "A veces mirar es el mejor plan.",
+         "Sometimes looking is the best plan.",
+         "Manchmal ist Schauen der beste Plan.",
+         "有时候看看四周就是最好的计划。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo escucho música o miro los escaparates.",
+       "I listen to music or look at the shop windows.",
+       "Ich höre Musik oder schaue in die Schaufenster.",
+       "我听音乐或者看橱窗。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Un buen rato para uno mismo.",
+       "A good time for oneself.",
+       "Eine gute Zeit für sich selbst.",
+       "这是留给自己的好时光。"
+      ],
+      [
+       "Así el camino no se hace largo.",
+       "That way the way does not feel long.",
+       "So wird der Weg nicht lang.",
+       "这样路就不显得长了。"
+      ],
+      [
+       "Cada uno tiene su costumbre en el camino.",
+       "Everyone has their habit on the way.",
+       "Jeder hat seine Gewohnheit unterwegs.",
+       "每个人路上都有自己的习惯。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comida-trabajo",
+   "level": "A1",
+   "when": "habit",
+   "title": [
+    "La comida en el trabajo",
+    "Lunch at work",
+    "Das Mittagessen bei der Arbeit",
+    "工作午餐"
+   ],
+   "opener": {
+    "examples": [
+     "como en el trabajo",
+     "traigo la comida de casa",
+     "como un bocadillo en la oficina",
+     "como en un restaurante cerca del trabajo",
+     "como con mis compañeros",
+     "como solo en mi mesa",
+     "vuelvo a casa a comer",
+     "llevo un tupper al trabajo",
+     "a mediodía como en la oficina",
+     "como rápido en el trabajo"
+    ],
+    "react": [
+     [
+      "Yo como un bocadillo en la trastienda de la librería.",
+      "I eat a sandwich in the back room of the bookshop.",
+      "Ich esse ein Sandwich im Hinterzimmer der Buchhandlung.",
+      "我在书店的里屋吃个三明治。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "como",
+      "comemos",
+      "traigo",
+      "llevo",
+      "vuelvo",
+      "comer"
+     ],
+     [
+      "trabajo",
+      "oficina",
+      "compañeros",
+      "tupper",
+      "tapper",
+      "mediodia"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Comes solo o con compañeros?",
+       "Do you eat alone or with colleagues?",
+       "Isst du allein oder mit Kollegen?",
+       "你一个人吃，还是跟同事一起？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Con quién comes normalmente?",
+       "Who do you usually eat with?",
+       "Mit wem isst du normalerweise?",
+       "你通常跟谁一起吃？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "solo",
+        "sola",
+        "yo solo",
+        "sola, con mi móvil",
+        "solo, en mi mesa",
+        "sola, tranquila",
+        "solo, leyendo",
+        "casi siempre solo"
+       ],
+       "react": [
+        [
+         "Comer a solas también tiene su paz.",
+         "Eating alone has its peace too.",
+         "Allein zu essen hat auch seine Ruhe.",
+         "一个人吃也有它的清静。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "team",
+       "examples": [
+        "con mis compañeros",
+        "con compañeros",
+        "con mi jefe",
+        "con un amigo",
+        "con mis amigos",
+        "con todos",
+        "con mi equipo",
+        "con unos compañeros"
+       ],
+       "react": [
+        [
+         "Comer en equipo une más que una reunión.",
+         "Eating as a team binds more than a meeting.",
+         "Zusammen zu essen verbindet mehr als eine Besprechung.",
+         "一起吃饭比开会更能凝聚人心。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Yo como con mi compañera Julia, y hablamos de libros.",
+       "I eat with my colleague Julia, and we talk about books.",
+       "Ich esse mit meiner Kollegin Julia, und wir reden über Bücher.",
+       "我和同事胡莉娅一起吃，我们聊书。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Comer acompañado sabe distinto.",
+       "Eating together tastes different.",
+       "Zusammen zu essen schmeckt anders.",
+       "有人一起吃，味道不同。"
+      ],
+      [
+       "Cada hora de comer tiene su ambiente.",
+       "Every lunch hour has its atmosphere.",
+       "Jede Mittagspause hat ihre Stimmung.",
+       "每个午餐时间气氛不同。"
+      ],
+      [
+       "Eso se nota en la tarde.",
+       "You notice that in the afternoon.",
+       "Das merkt man am Nachmittag.",
+       "下午就能感觉出来。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Comes con prisa o con calma?",
+       "Do you eat in a hurry or calmly?",
+       "Isst du in Eile oder in Ruhe?",
+       "你吃得匆忙，还是慢慢吃？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tienes tiempo para comer con calma?",
+       "Do you have time to eat calmly?",
+       "Hast du Zeit, in Ruhe zu essen?",
+       "你有时间慢慢吃吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "con calma",
+        "tranquilo",
+        "tranquila",
+        "sin prisa",
+        "despacio",
+        "con tiempo",
+        "con mucho tiempo",
+        "con calma, me gusta"
+       ],
+       "react": [
+        [
+         "Con tiempo, la comida sabe a más.",
+         "With time, the meal tastes of more.",
+         "Mit Zeit schmeckt das Essen nach mehr.",
+         "有时间，饭菜更有味。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "hurry",
+       "examples": [
+        "con prisa",
+        "rápido",
+        "muy rápido",
+        "deprisa",
+        "corriendo",
+        "en diez minutos",
+        "a toda prisa",
+        "casi no tengo tiempo"
+       ],
+       "react": [
+        [
+         "Comer con prisa es mejor que no comer, pero poco.",
+         "Eating in a hurry is better than not eating, but only just.",
+         "In Eile zu essen ist besser als gar nicht, aber nur knapp.",
+         "匆忙吃总比不吃强，但也强不了多少。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Yo como con calma, un rato sin mirar el reloj.",
+       "I eat calmly, a while without looking at the clock.",
+       "Ich esse in Ruhe, eine Weile ohne auf die Uhr zu schauen.",
+       "我慢慢吃，一阵子不看钟。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Una pausa bien hecha da fuerzas.",
+       "A well-made break gives strength.",
+       "Eine gute Pause gibt Kraft.",
+       "好好休息能恢复力气。"
+      ],
+      [
+       "El mediodía cambia mucho el día.",
+       "Midday changes the day a lot.",
+       "Der Mittag verändert den Tag sehr.",
+       "中午很能改变一整天。"
+      ],
+      [
+       "Cada trabajo marca su manera de comer.",
+       "Each job sets its way of eating.",
+       "Jede Arbeit prägt die Art zu essen.",
+       "每份工作决定吃饭的方式。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
