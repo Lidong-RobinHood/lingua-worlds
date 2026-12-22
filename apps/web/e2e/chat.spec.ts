@@ -117,20 +117,20 @@ test('chat (ES) threads: hosted topic files come from our own site when a topic 
   });
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await openChat(page);
-  await page.getByTestId('chat-start').click();
+  await startChat(page);
   await say(page, 'Hoy voy a hacer una paella');
   // the opener of a thread: her reaction and the thread's first question
-  await expect(page.getByTestId('chat-turn')).toContainText('paella', { timeout: 15_000 });
-  await expect(page.getByTestId('chat-turn')).toContainText('pollo y conejo');
+  await expect(page.getByTestId('chat-last')).toContainText('paella', { timeout: 15_000 });
+  await expect(page.getByTestId('chat-last')).toContainText('pollo y conejo');
   expect(own.some((f) => f === 'index.json')).toBe(true);
   expect(own.some((f) => /^food\.\d\.[0-9a-f]{10}\.json$/.test(f))).toBe(true);
   // from here on without a network: the topic file is held in memory
   await context.setOffline(true);
   await say(page, 'de marisco');
-  await expect(page.getByTestId('chat-turn')).toContainText('mar', { timeout: 8_000 });
-  await expect(page.getByTestId('chat-turn')).toContainText('¿Y con quién');
+  await expect(page.getByTestId('chat-last')).toContainText('mar', { timeout: 8_000 });
+  await expect(page.getByTestId('chat-last')).toContainText('¿Y con quién');
   await say(page, 'con mis amigos');
-  await expect(page.getByTestId('chat-turn')).toContainText('fuego de leña');
+  await expect(page.getByTestId('chat-last')).toContainText('fuego de leña');
   await context.setOffline(false);
   expect(calls).toEqual([]);
 });
@@ -149,7 +149,7 @@ test('chat (ES) with a ready on-device model: the model writes, a failed reply f
   await startChat(page);
   await say(page, 'Me llamo Pedro');
   await expect(page.getByTestId('chat-ai-label')).toHaveText('AI, may be wrong');
-  await expect(page.getByTestId('chat-history')).toContainText('Encantada, Pedro. ¿Qué haces hoy?');
+  await expect(page.getByTestId('chat-last')).toContainText('Encantada, Pedro. ¿Qué haces hoy?');
   await page.getByTestId('chat-mean').click();
   await expect(page.getByTestId('chat-meaning').first()).toContainText('No translation for AI lines');
   await axe(page);
