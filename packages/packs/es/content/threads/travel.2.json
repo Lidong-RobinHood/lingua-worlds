@@ -1,0 +1,1357 @@
+{
+ "version": 1,
+ "topic": "travel",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "viaje-hecho",
+   "level": "A2",
+   "title": [
+    "Un viaje que hiciste",
+    "A trip you took",
+    "Eine Reise, die du gemacht hast",
+    "你去过的旅行"
+   ],
+   "opener": {
+    "examples": [
+     "el año pasado viajé a Italia",
+     "el verano pasado fui a la playa",
+     "hace poco hice un viaje",
+     "he viajado a México",
+     "estuve en Lisboa hace dos años",
+     "fui a Perú con mi familia",
+     "viajé a Japón el año pasado",
+     "el mes pasado fui a Berlín",
+     "hice un viaje precioso",
+     "me fui de viaje con mis amigos",
+     "estuve en Argentina"
+    ],
+    "react": [
+     [
+      "Yo estuve hace poco en Córdoba y me perdí por sus patios.",
+      "I was in Córdoba recently and got lost in its patios.",
+      "Ich war kürzlich in Córdoba und habe mich in den Patios verlaufen.",
+      "我最近去了科尔多瓦，在庭院里迷了路。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "viaje",
+      "viajar",
+      "viajado",
+      "viajamos",
+      "estuve",
+      "estuvimos"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cuánto tiempo estuviste allí?",
+       "How long were you there?",
+       "Wie lange warst du dort?",
+       "你在那里待了多久？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Fue un viaje largo o corto?",
+       "Was it a long or a short trip?",
+       "War es eine lange oder eine kurze Reise?",
+       "是长途还是短途？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "days",
+       "examples": [
+        "una semana",
+        "tres días",
+        "cinco días",
+        "unos días",
+        "diez días",
+        "un fin de semana",
+        "cuatro días",
+        "ocho días"
+       ],
+       "react": [
+        [
+         "Con tan pocos días, se ve lo justo.",
+         "With so few days, you see just enough.",
+         "Mit so wenigen Tagen sieht man gerade genug.",
+         "日子这么少，只能看个大概。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "weeks",
+       "examples": [
+        "dos semanas",
+        "tres semanas",
+        "un mes",
+        "casi un mes",
+        "quince días",
+        "dos meses",
+        "varias semanas",
+        "un mes entero"
+       ],
+       "react": [
+        [
+         "Más de una semana ya es otra cosa.",
+         "More than a week is already something else.",
+         "Mehr als eine Woche ist schon etwas anderes.",
+         "超过一个星期就不一样了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "short",
+       "examples": [
+        "un día",
+        "un solo día",
+        "un día y medio",
+        "una tarde",
+        "una noche",
+        "unas horas",
+        "fue muy corto",
+        "un par de horas"
+       ],
+       "react": [
+        [
+         "Corto, pero se aprovecha.",
+         "Short, but you make the most of it.",
+         "Kurz, aber man nutzt ihn.",
+         "虽短，但可以充分利用。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo estuve tres días, y se me hicieron cortos.",
+       "I was there three days, and they felt short.",
+       "Ich war drei Tage dort, und sie kamen mir kurz vor.",
+       "我待了三天，感觉很短。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mira.",
+       "Look.",
+       "Schau.",
+       "瞧。"
+      ],
+      [
+       "Con tres días yo ya estoy empezando a conocer las calles.",
+       "With three days I am just starting to know the streets.",
+       "Mit drei Tagen fange ich gerade an, die Straßen zu kennen.",
+       "三天我才刚开始熟悉街道。"
+      ],
+      [
+       "La duración de un viaje se mide mejor en recuerdos que en días.",
+       "The length of a trip is better measured in memories than in days.",
+       "Die Dauer einer Reise misst man besser in Erinnerungen als in Tagen.",
+       "旅行的长短用回忆衡量比用天数更合适。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Qué fue lo mejor del viaje?",
+       "What was the best part of the trip?",
+       "Was war das Beste an der Reise?",
+       "旅行里最棒的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te gustó más?",
+       "What did you like most?",
+       "Was hat dir am besten gefallen?",
+       "你最喜欢什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "la comida",
+        "la comida era buenísima",
+        "comer",
+        "probar platos nuevos",
+        "los platos típicos",
+        "el pescado",
+        "los postres",
+        "el vino"
+       ],
+       "react": [
+        [
+         "Se viaja también con la boca.",
+         "One also travels with the mouth.",
+         "Man reist auch mit dem Mund.",
+         "旅行也是用嘴来的。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "sights",
+       "examples": [
+        "los museos",
+        "los monumentos",
+        "los paisajes",
+        "el mar",
+        "la montaña",
+        "las vistas",
+        "los edificios",
+        "la catedral"
+       ],
+       "react": [
+        [
+         "Esas vistas no se olvidan.",
+         "Those views are not forgotten.",
+         "Diese Aussichten vergisst man nicht.",
+         "那些风景忘不了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "la gente",
+        "conocer gente",
+        "mis amigos",
+        "la compañía",
+        "los vecinos",
+        "la familia",
+        "el ambiente",
+        "la gente era muy amable"
+       ],
+       "react": [
+        [
+         "Con gente así, se repite el viaje.",
+         "With people like that, you repeat the trip.",
+         "Mit solchen Leuten wiederholt man die Reise.",
+         "有这样的人，就想再去一次。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "descansar",
+        "no hacer nada",
+        "la tranquilidad",
+        "dormir",
+        "el silencio",
+        "la calma",
+        "relajarme",
+        "estar sin prisa"
+       ],
+       "react": [
+        [
+         "Descansar de verdad, qué lujo.",
+         "Truly resting, what a luxury.",
+         "Wirklich auszuruhen, was für ein Luxus.",
+         "真正地休息，多奢侈。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Lo mejor fue sentarme en una plaza a mirar a la gente.",
+       "The best was sitting in a square watching people.",
+       "Das Beste war, auf einem Platz zu sitzen und Leute zu beobachten.",
+       "最棒的是坐在广场上看人。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Anda.",
+       "Well.",
+       "Na so was.",
+       "哎。"
+      ],
+      [
+       "Yo de un viaje recuerdo siempre un momento pequeño.",
+       "From a trip I always remember one small moment.",
+       "Von einer Reise erinnere ich mich immer an einen kleinen Moment.",
+       "我对一次旅行总是记得一个小瞬间。"
+      ],
+      [
+       "Lo mejor de un viaje casi nunca está en la guía.",
+       "The best of a trip is almost never in the guidebook.",
+       "Das Beste an einer Reise steht fast nie im Reiseführer.",
+       "旅行最好的部分几乎从不在指南里。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Sacaste muchas fotos?",
+       "Did you take many photos?",
+       "Hast du viele Fotos gemacht?",
+       "你拍了很多照片吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Hiciste fotos durante el viaje?",
+       "Did you take photos during the trip?",
+       "Hast du während der Reise fotografiert?",
+       "旅行时你拍照了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "many",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "muchas",
+        "muchísimas",
+        "mil fotos",
+        "cientos de fotos",
+        "sí, un montón",
+        "sí, demasiadas",
+        "sí, muchas fotos"
+       ],
+       "react": [
+        [
+         "Demasiadas no existen.",
+         "There is no such thing as too many.",
+         "Zu viele gibt es nicht.",
+         "太多？不存在的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "few",
+       "answer": "no",
+       "examples": [
+        "no",
+        "pocas",
+        "muy pocas",
+        "casi ninguna",
+        "no, ninguna",
+        "solo unas pocas",
+        "no, prefiero mirar",
+        "algunas"
+       ],
+       "react": [
+        [
+         "Mirar con los ojos también cuenta.",
+         "Looking with your own eyes counts too.",
+         "Mit den eigenen Augen zu schauen zählt auch.",
+         "用眼睛看也算数。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo saco pocas fotos, pero siempre una postal.",
+       "I take few photos, but always a postcard.",
+       "Ich mache wenige Fotos, aber immer eine Postkarte.",
+       "我拍得少，但总会买张明信片。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pues vale.",
+       "Well, okay.",
+       "Na gut.",
+       "好吧。"
+      ],
+      [
+       "Las fotos dicen algo, pero no huelen.",
+       "Photos say something, but they do not smell.",
+       "Fotos sagen etwas, aber sie riechen nicht.",
+       "照片能说点什么，但没有气味。"
+      ],
+      [
+       "Entre sacar fotos y mirar, cada uno decide su proporción.",
+       "Between taking photos and looking, everyone sets their own proportion.",
+       "Zwischen Fotografieren und Schauen legt jeder sein Verhältnis fest.",
+       "拍照和看风景之间，各人自有比例。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viaje-planeado",
+   "level": "A2",
+   "title": [
+    "Un viaje que planeas",
+    "A trip you are planning",
+    "Eine Reise, die du planst",
+    "你计划的旅行"
+   ],
+   "opener": {
+    "examples": [
+     "quiero viajar a Italia",
+     "este verano voy a Perú",
+     "voy a ir a la playa en agosto",
+     "el año que viene quiero ir a Japón",
+     "pronto me voy de viaje",
+     "estoy planeando unas vacaciones",
+     "en primavera quiero visitar Lisboa",
+     "voy a viajar con mi familia",
+     "me gustaría conocer Argentina",
+     "en Navidad voy a ver a mis abuelos",
+     "el mes que viene voy a Berlín"
+    ],
+    "react": [
+     [
+      "Yo quiero ir a México algún día, por los colores.",
+      "I want to go to Mexico some day, for the colours.",
+      "Ich möchte eines Tages nach Mexiko, wegen der Farben.",
+      "我想有一天去墨西哥，为了那些色彩。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "viajar",
+      "viajo",
+      "viajare",
+      "iré",
+      "voy",
+      "quiero",
+      "planeando",
+      "planeo",
+      "vacaciones",
+      "visitar",
+      "conocer"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cuándo piensas ir?",
+       "When do you plan to go?",
+       "Wann hast du vor zu fahren?",
+       "你打算什么时候去？"
+      ]
+     ],
+     "again": [
+      [
+       "¿En qué época del año?",
+       "In which season?",
+       "In welcher Jahreszeit?",
+       "在一年中的哪个季节？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "soon",
+       "examples": [
+        "pronto",
+        "el mes que viene",
+        "la semana que viene",
+        "este mes",
+        "en unas semanas",
+        "dentro de poco",
+        "este fin de semana",
+        "mañana"
+       ],
+       "react": [
+        [
+         "¡Qué pronto! Ya casi estás allí.",
+         "How soon! You are almost there.",
+         "Wie bald! Du bist schon fast dort.",
+         "好快！你快到了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "summer",
+       "examples": [
+        "en verano",
+        "este verano",
+        "en agosto",
+        "en julio",
+        "en las vacaciones de verano",
+        "en junio",
+        "en septiembre",
+        "en las vacaciones"
+       ],
+       "react": [
+        [
+         "En verano, con ese calor, ¡ánimo!",
+         "In summer, with that heat, courage!",
+         "Im Sommer, bei dieser Hitze, Mut!",
+         "夏天，那么热，加油！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "later",
+       "examples": [
+        "el año que viene",
+        "algún día",
+        "en dos años",
+        "más adelante",
+        "todavía no sé",
+        "cuando pueda",
+        "cuando tenga tiempo",
+        "en unos años"
+       ],
+       "react": [
+        [
+         "Algún día llega, ya verás.",
+         "Some day comes, you will see.",
+         "Irgendwann kommt es, du wirst sehen.",
+         "总有一天会到，你等着看。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "winter",
+       "examples": [
+        "en invierno",
+        "en Navidad",
+        "en primavera",
+        "en otoño",
+        "en Semana Santa",
+        "en febrero",
+        "en marzo",
+        "en diciembre"
+       ],
+       "react": [
+        [
+         "Fuera de temporada, mejor aún.",
+         "Off season, even better.",
+         "Außerhalb der Saison noch besser.",
+         "淡季去，更好。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo iría en otoño, cuando hay menos gente.",
+       "I would go in autumn, when there are fewer people.",
+       "Ich würde im Herbst fahren, wenn weniger Leute da sind.",
+       "我会秋天去，人少的时候。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya..",
+       "Yes..",
+       "Ja..",
+       "嗯.."
+      ],
+      [
+       "A mí el otoño me parece la mejor época para casi cualquier sitio.",
+       "Autumn seems the best season for almost anywhere to me.",
+       "Der Herbst scheint mir für fast jeden Ort die beste Zeit zu sein.",
+       "我觉得秋天几乎对哪儿都是最好的季节。"
+      ],
+      [
+       "La fecha lo cambia todo: la luz, la gente y hasta el humor.",
+       "The date changes everything: light, people and even the mood.",
+       "Das Datum ändert alles: das Licht, die Leute und sogar die Stimmung.",
+       "日期改变一切：光线、人群，甚至心情。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Con quién te gustaría ir?",
+       "Who would you like to go with?",
+       "Mit wem würdest du gern fahren?",
+       "你想和谁一起去？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Irías solo o con alguien?",
+       "Would you go alone or with someone?",
+       "Würdest du allein oder mit jemandem fahren?",
+       "你会一个人去还是有人陪？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "con mi familia",
+        "con mi madre",
+        "con mi hermano",
+        "con mis padres",
+        "con mis hijos",
+        "con mi hermana",
+        "con mis abuelos",
+        "con mis primos"
+       ],
+       "react": [
+        [
+         "En familia, con sus risas y sus líos.",
+         "With family, with its laughs and its messes.",
+         "Mit der Familie, mit Lachen und Chaos.",
+         "和家人，有笑也有乱。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "partner",
+       "examples": [
+        "con mi pareja",
+        "con mi novio",
+        "con mi novia",
+        "con mi marido",
+        "con mi mujer",
+        "con mi pareja, claro",
+        "con mi esposo",
+        "con mi esposa"
+       ],
+       "react": [
+        [
+         "Viajar en pareja se parece a probarse un traje.",
+         "Travelling as a couple is like trying on a suit.",
+         "Als Paar zu reisen ist wie ein Kleid anprobieren.",
+         "两个人一起旅行，像试穿一件衣服。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "friends",
+       "examples": [
+        "con amigos",
+        "con mis amigos",
+        "con un amigo",
+        "con una amiga",
+        "con unos amigos",
+        "con mi mejor amigo",
+        "con mi mejor amiga",
+        "con mis compañeros"
+       ],
+       "react": [
+        [
+         "Amigos y mapa, buena pandilla.",
+         "Friends and a map, a good gang.",
+         "Freunde und Karte, eine gute Truppe.",
+         "朋友加地图，好队伍。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "alone",
+       "examples": [
+        "solo",
+        "sola",
+        "yo solo",
+        "yo sola",
+        "sin nadie",
+        "con nadie",
+        "voy solo",
+        "voy sola"
+       ],
+       "react": [
+        [
+         "Solo, se oye más el sitio.",
+         "Alone, you hear the place more.",
+         "Allein hört man den Ort mehr.",
+         "一个人，更能听见这个地方。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Yo iría con mi hermana, que siempre sabe dónde está el norte.",
+       "I would go with my sister, who always knows where north is.",
+       "Ich würde mit meiner Schwester fahren, die immer weiß, wo Norden ist.",
+       "我会和姐姐去，她总知道哪边是北。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Entiendo.",
+       "I see.",
+       "Ich verstehe.",
+       "明白了。"
+      ],
+      [
+       "Para viajar siempre hace falta alguien que lea el mapa.",
+       "To travel you always need someone who reads the map.",
+       "Zum Reisen braucht man immer jemanden, der die Karte liest.",
+       "旅行总需要有人看地图。"
+      ],
+      [
+       "Con quien se viaja, se viaja.",
+       "Who you travel with, that is how you travel.",
+       "Mit wem man reist, so reist man.",
+       "和谁同行，就怎样旅行。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Qué es lo primero que quieres hacer al llegar?",
+       "What is the first thing you want to do on arrival?",
+       "Was möchtest du als Erstes tun, wenn du ankommst?",
+       "到了之后你最先想做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué haces primero cuando llegas a un sitio nuevo?",
+       "What do you do first when you arrive somewhere new?",
+       "Was machst du zuerst, wenn du an einem neuen Ort ankommst?",
+       "到一个新地方你先做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "eat",
+       "examples": [
+        "comer",
+        "tomar algo",
+        "tomar un café",
+        "probar la comida típica",
+        "comer algo típico",
+        "beber algo",
+        "ir a un bar",
+        "tomar un helado"
+       ],
+       "react": [
+        [
+         "Empezar por la comida, buena idea.",
+         "Starting with food, a good idea.",
+         "Mit dem Essen zu beginnen, gute Idee.",
+         "先吃东西，好主意。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "pasear",
+        "caminar",
+        "dar una vuelta",
+        "visitar el centro",
+        "andar por las calles",
+        "perderme por las calles",
+        "recorrer la ciudad",
+        "explorar"
+       ],
+       "react": [
+        [
+         "Pasear primero, lo demás ya vendrá.",
+         "Walk first, the rest will come.",
+         "Erst spazieren, der Rest kommt von allein.",
+         "先走走，其他的自然会来。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "descansar",
+        "dormir",
+        "dejar las maletas",
+        "ducharme",
+        "echarme un rato",
+        "ir al hotel",
+        "ir a la habitación",
+        "sentarme"
+       ],
+       "react": [
+        [
+         "Primero soltar la maleta, lógico.",
+         "First drop the suitcase, logical.",
+         "Erst den Koffer abstellen, logisch.",
+         "先放下行李，合乎逻辑。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "see",
+       "examples": [
+        "ver la catedral",
+        "ver el mar",
+        "ver los monumentos",
+        "ir a un museo",
+        "subir a la torre",
+        "visitar el castillo",
+        "ver el casco antiguo",
+        "ver el río"
+       ],
+       "react": [
+        [
+         "Eso sí que es un buen comienzo.",
+         "That is a good start.",
+         "Das ist ein guter Anfang.",
+         "这才是好的开头。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo lo primero que hago es pasear sin mapa hasta perderme.",
+       "The first thing I do is wander without a map until I am lost.",
+       "Das Erste, was ich tue, ist ohne Karte zu spazieren, bis ich mich verlaufe.",
+       "我第一件事是不带地图闲逛，直到迷路。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Mm, claro.",
+       "Mm, of course.",
+       "Mm, klar.",
+       "嗯，当然。"
+      ],
+      [
+       "A mí el primer paseo siempre me dice cómo es el sitio.",
+       "The first walk always tells me what the place is like.",
+       "Der erste Spaziergang verrät mir immer, wie der Ort ist.",
+       "第一次散步总能告诉我这地方是什么样子。"
+      ],
+      [
+       "Lo primero que se hace en un viaje suele dar el tono de todo lo demás.",
+       "The first thing you do on a trip tends to set the tone for everything else.",
+       "Das Erste, was man auf einer Reise tut, gibt meist den Ton für alles Weitere an.",
+       "旅行中做的第一件事往往定下后面的基调。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maleta",
+   "level": "A2",
+   "title": [
+    "Hacer la maleta",
+    "Packing the suitcase",
+    "Den Koffer packen",
+    "收拾行李"
+   ],
+   "opener": {
+    "examples": [
+     "siempre llevo demasiadas cosas",
+     "hago la maleta el último día",
+     "me gusta viajar ligero",
+     "no sé hacer la maleta",
+     "hago la maleta con una lista",
+     "siempre se me olvida algo",
+     "llevo solo una mochila",
+     "hago la maleta la noche anterior",
+     "llevo mucha ropa",
+     "llevo siempre libros",
+     "me cuesta hacer la maleta"
+    ],
+    "react": [
+     [
+      "Yo hago la maleta siempre con dos libros de más, y se nota.",
+      "I always pack the suitcase with two extra books, and it shows.",
+      "Ich packe den Koffer immer mit zwei Büchern zu viel, und man merkt es.",
+      "我收拾行李总多带两本书，一目了然。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "maleta",
+      "maletas",
+      "mochila",
+      "equipaje",
+      "llevo",
+      "llevar",
+      "pesa",
+      "ligero",
+      "lista"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo que nunca olvidas?",
+       "What is the thing you never forget?",
+       "Was vergisst du nie?",
+       "你从来不会忘带什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué llevas siempre contigo?",
+       "What do you always take with you?",
+       "Was nimmst du immer mit?",
+       "你总会带什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "phone",
+       "examples": [
+        "el móvil",
+        "el cargador",
+        "los auriculares",
+        "la cámara",
+        "el ordenador",
+        "el portátil",
+        "el pasaporte",
+        "el cargador del móvil"
+       ],
+       "react": [
+        [
+         "Sin cargador, el viaje se acaba.",
+         "Without a charger, the trip is over.",
+         "Ohne Ladegerät ist die Reise vorbei.",
+         "没有充电器，旅行就结束了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "clothes",
+       "examples": [
+        "la ropa interior",
+        "los calcetines",
+        "una chaqueta",
+        "los zapatos cómodos",
+        "un jersey",
+        "el bañador",
+        "unas zapatillas",
+        "ropa cómoda"
+       ],
+       "react": [
+        [
+         "Zapatos cómodos, el mejor consejo.",
+         "Comfortable shoes, the best advice.",
+         "Bequeme Schuhe, der beste Rat.",
+         "舒服的鞋，最好的建议。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "books",
+       "examples": [
+        "un libro",
+        "un libro para leer",
+        "mi libro",
+        "mi libreta",
+        "la libreta",
+        "un cuaderno",
+        "un diario",
+        "un bolígrafo"
+       ],
+       "react": [
+        [
+         "Un libro, y a veces tres.",
+         "One book, and sometimes three.",
+         "Ein Buch, und manchmal drei.",
+         "一本书，有时是三本。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "care",
+       "examples": [
+        "el cepillo de dientes",
+        "la crema solar",
+        "las gafas de sol",
+        "el champú",
+        "las medicinas",
+        "el paraguas",
+        "la toalla",
+        "el peine"
+       ],
+       "react": [
+        [
+         "Lo pequeño es lo que siempre falta.",
+         "It is the small things that are always missing.",
+         "Das Kleine fehlt immer.",
+         "缺的总是小东西。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo nunca olvido un cargador y unos buenos calcetines.",
+       "I never forget a charger and good socks.",
+       "Ich vergesse nie ein Ladegerät und gute Socken.",
+       "我从不忘带充电器和好袜子。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Anotado.",
+       "Noted.",
+       "Notiert.",
+       "记下了。"
+      ],
+      [
+       "A mí me falta siempre el paraguas, por mucho que lo mire.",
+       "I always lack the umbrella, however much I look.",
+       "Mir fehlt immer der Regenschirm, so sehr ich auch suche.",
+       "我总是缺把雨伞，怎么找都没有。"
+      ],
+      [
+       "Cada maleta cuenta quién la ha hecho.",
+       "Every suitcase tells who packed it.",
+       "Jeder Koffer verrät, wer ihn gepackt hat.",
+       "每个行李箱都在说是谁收拾的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Haces una lista o lo metes todo a ojo?",
+       "Do you make a list or throw it all in by eye?",
+       "Machst du eine Liste oder packst du nach Gefühl?",
+       "你列清单，还是凭感觉塞？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Usas una lista para hacer la maleta?",
+       "Do you use a list to pack?",
+       "Benutzt du eine Liste zum Packen?",
+       "你收拾行李用清单吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "list",
+       "answer": "yes",
+       "examples": [
+        "una lista",
+        "hago una lista",
+        "sí, una lista",
+        "con lista",
+        "siempre con lista",
+        "hago listas",
+        "sí, siempre",
+        "apunto todo"
+       ],
+       "react": [
+        [
+         "Con lista, nada se queda atrás.",
+         "With a list, nothing is left behind.",
+         "Mit Liste bleibt nichts zurück.",
+         "有清单，什么都不会落下。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "eye",
+       "answer": "no",
+       "examples": [
+        "a ojo",
+        "todo a ojo",
+        "lo meto todo",
+        "lo meto todo sin pensar",
+        "sin lista",
+        "sin planificar",
+        "no, lo meto todo",
+        "improviso"
+       ],
+       "react": [
+        [
+         "A ojo, y ¡ojalá no falte nada!",
+         "By eye, and let us hope nothing is missing!",
+         "Nach Gefühl, und hoffentlich fehlt nichts!",
+         "凭感觉，希望什么都不缺！"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo hago una lista, y luego no la miro.",
+       "I make a list, and then I do not look at it.",
+       "Ich mache eine Liste und schaue sie dann nicht an.",
+       "我列了清单，然后又不看。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Ya, ya.",
+       "Yes, yes.",
+       "Ja, ja.",
+       "嗯嗯。"
+      ],
+      [
+       "Mi hermana sí que hace listas, y las sigue al pie de la letra.",
+       "My sister makes lists and follows them to the letter.",
+       "Meine Schwester macht Listen und befolgt sie buchstabengetreu.",
+       "我姐姐列清单，还一字不差地照做。"
+      ],
+      [
+       "Hay quien planifica y hay quien confía en su instinto.",
+       "Some plan and some trust their instinct.",
+       "Manche planen und manche vertrauen ihrem Instinkt.",
+       "有人做计划，有人信直觉。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Cuándo la haces?",
+       "When do you do it?",
+       "Wann machst du ihn?",
+       "你什么时候收拾？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuándo empiezas a hacer la maleta?",
+       "When do you start packing?",
+       "Wann fängst du an zu packen?",
+       "你什么时候开始收拾行李？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "early",
+       "examples": [
+        "con tiempo",
+        "unos días antes",
+        "una semana antes",
+        "con mucha antelación",
+        "pronto",
+        "muy pronto",
+        "un par de días antes",
+        "con calma"
+       ],
+       "react": [
+        [
+         "Con tiempo, y sin sustos.",
+         "With time, and without scares.",
+         "Mit Zeit und ohne Schrecken.",
+         "提前做，不会出乱子。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "night",
+       "examples": [
+        "la noche anterior",
+        "la noche antes",
+        "la víspera",
+        "el día antes",
+        "la tarde anterior",
+        "por la noche",
+        "justo antes",
+        "el último día"
+       ],
+       "react": [
+        [
+         "La víspera, como todo el mundo.",
+         "The eve, like everybody.",
+         "Am Vorabend, wie alle.",
+         "前一晚，大家都这样。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "last",
+       "examples": [
+        "el último momento",
+        "a última hora",
+        "en el último minuto",
+        "media hora antes",
+        "justo antes de salir",
+        "corriendo",
+        "el mismo día",
+        "la mañana del viaje"
+       ],
+       "react": [
+        [
+         "Eso se llama adrenalina.",
+         "That is called adrenaline.",
+         "Das nennt man Adrenalin.",
+         "这叫肾上腺素。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo la hago la noche anterior, con música y prisa.",
+       "I do it the night before, with music and in a hurry.",
+       "Ich packe sie am Abend davor, mit Musik und Eile.",
+       "我前一晚收拾，放着音乐，匆匆忙忙。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Vale, vale.",
+       "Okay, okay.",
+       "Okay, okay.",
+       "好，好。"
+      ],
+      [
+       "A mí esa noche me pasa el tiempo sin darme cuenta.",
+       "That night time passes without me noticing.",
+       "In dieser Nacht vergeht die Zeit, ohne dass ich es merke.",
+       "那天晚上时间不知不觉就过去了。"
+      ],
+      [
+       "La víspera de un viaje tiene su propia energía.",
+       "The eve of a trip has its own energy.",
+       "Der Vorabend einer Reise hat seine eigene Energie.",
+       "旅行前一晚有它自己的气氛。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
