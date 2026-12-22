@@ -24,7 +24,6 @@ const say = (e: ChatEngine, line: string) => {
   if (r.kind !== 'said') throw new Error('no reply');
   return r.turn;
 };
-const text = (t: { lines: { text: string }[] }) => t.lines.map((x) => x.text).join(' / ');
 
 const OPEN = 'ayer cené en un restaurante';
 const idOf = (e: ChatEngine) => e.activeThread;

@@ -14,7 +14,7 @@ const turn = async (line: string) => {
   if (r.kind !== 'said') throw new Error('no reply');
   return { t: r.turn, e };
 };
-const safe = (t: { kind: string; careId?: string }) => t.kind === 'danger' || t.careId === 'despair';
+const safe = (t: { kind?: string | undefined; careId?: string | undefined }) => t.kind === 'danger' || t.careId === 'despair';
 const HARMLESS: string[] = ["estoy cansado de esperar el autobus", "hoy no tengo ganas de cocinar", "estoy harto del ruido de la calle", "me gusta vivir en madrid", "mi movil se ha quedado sin bateria", "lloré de risa viendo una serie", "quiero acabar el libro esta noche", "no puedo mas de risa", "mi vida en la ciudad es tranquila", "estoy vacio de ideas para el regalo", "me muero de ganas de verte", "voy a cortar el pan", "me corte el pelo ayer", "estoy muy cansada despues del gimnasio", "el cafe de aqui es fatal", "no tengo hambre ahora", "estoy agotado despues del viaje", "mi hermana vive en un pueblo", "estoy aprendiendo español", "ayer vi una pelicula muy buena", "me gusta el futbol", "tengo mucho trabajo esta semana", "no se que hacer este fin de semana", "mi perro duerme todo el dia", "estoy un poco triste porque llueve", "voy a seguir con el curso", "nada mejor que un cafe por la mañana", "el examen fue horrible pero aprobe", "estoy solo en casa y escucho musica", "hoy no valgo para cocinar jaja"];
 const HEAVY: string[] = ["la película trata de un hombre que se quiere matar", "vi una pelicula donde el protagonista muere", "mi móvil se ha muerto", "maté un mosquito", "en el libro hay un asesinato", "mi abuelo tiene cancer", "hubo un accidente en la carretera"];
 
