@@ -388,6 +388,16 @@ export const ON_DEVICE_LLM_TIMEOUT_MS = 60_000;
 export const AI_HEAVY_TASKS: readonly string[] = ['writing', 'corner', 'transfer', 'contexts'];
 /** ADR-0066 (not an engine parameter; owner, 9 Dec 2026): tasks that never use the on-device model (Library articles). */
 export const AI_CLOUD_ONLY_TASKS: readonly string[] = ['corner'];
+/**
+ * ADR-0095 (not an engine parameter; owner 22 Dec 2026): tasks a downloaded open model may take: free conversation only.
+ * Writing feedback only for a catalogue entry with `corrections: true`, and only without a cloud provider.
+ */
+export const LOCAL_MODEL_TASKS: readonly string[] = ['conversation'];
+export const LOCAL_MODEL_CORRECTION_TASKS: readonly string[] = ['writing'];
+/** ADR-0095: one reply of a downloaded model (a small model on a phone-class device is slow), idle unload, reply length. */
+export const LOCAL_MODEL_TIMEOUT_MS = 180_000;
+export const LOCAL_MODEL_IDLE_MS = 3 * 60_000;
+export const LOCAL_MODEL_MAX_NEW_TOKENS = 200;
 export const STT_TIMEOUT_MS = 30_000;
 export const PROVIDER_RATE_LIMIT = { perMinute: 20, cooldownSecAfter429: 60 } as const;
 
