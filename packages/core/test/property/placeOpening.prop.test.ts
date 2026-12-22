@@ -1,11 +1,11 @@
-// Owner decision 9 Dec 2026 ("level + visits", ADR-0062 §5) — invariants: raising the level never closes a city and
-// never reopens or un-closes a chapter (chapters close by visits only); visits never close a city; the first place is
-// always open; today's place and the story's next visit are always open places; a place that is not open yet is
-// never "current".
+// Owner decision 22 Dec 2026 (ADR-0094, cities open after a fixed count) — invariants: more words and patterns met
+// never close a city and never un-close a chapter (chapters close by visits only); visits never close a city; the
+// first place is always open; today's place and the story's next visit are always open places; a place that is not
+// open yet is never "current"; the k-th city after the last one open from the start opens at exactly 30 × k.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { addStamps, contentForOpenPlaces, makeStamp, openPlaceIds, openPlaces, plotProgress, todayPlace } from '../../src';
-import type { PackJourneyPlot, PlotChapter, SessionTheme, StampRow } from '../../src';
+import { CITY_OPEN_COUNT, addStamps, contentForOpenPlaces, makeStamp, openPlaceIds, openPlaces, placeLegs, plotProgress, todayPlace } from '../../src';
+import type { PackJourneyPlot, PlaceOpening, PlotChapter, SessionTheme, StampRow } from '../../src';
 
 const t = (text: string) => ({ text, gloss: { en: text } });
 const ids = ['es.place.madrid', 'es.place.valencia', 'es.place.barcelona', 'es.place.sevilla'];
@@ -14,49 +14,69 @@ const stampArb: fc.Arbitrary<StampRow> = fc
   .record({ placeId: fc.constantFrom(...ids), sessionId: fc.string({ minLength: 1, maxLength: 4 }), ts: fc.integer({ min: 0, max: 10_000 }), day: fc.integer({ min: 1, max: 28 }) })
   .map((x) => makeStamp({ profileId: 'p1', placeId: x.placeId, sessionId: x.sessionId, ts: x.ts, dayKey: `2026-12-${String(x.day).padStart(2, '0')}` }));
 const stampsArb = fc.array(stampArb, { maxLength: 20 });
-const levelArb = fc.double({ min: 0, max: 108, noNaN: true });
+const levelArb = fc.integer({ min: 0, max: 200 });
+const startArb = fc.integer({ min: 0, max: 108 });
+const op = (startLevel: number, progress: number): PlaceOpening => ({ startLevel, progress });
 const chapter = (stop: string, i: number, visits: number): PlotChapter => ({ id: `es.chapter.${i}`, stop, goal: t('g'), clue: t('c'), visits, start: [t('a'), t('b'), t('c')], end: [t('x'), t('y'), t('z')] });
 const plotArb: fc.Arbitrary<PackJourneyPlot> = fc
   .tuple(...ids.map(() => fc.integer({ min: 1, max: 4 })))
   .map((vs) => ({ version: 1 as const, review: 'unreviewed' as const, title: t('j'), chapters: [...ids.map((id, i) => chapter(id, i, vs[i]!)), { id: 'es.chapter.up', stop: 'es.upcoming.x', goal: t('g'), clue: t('c') }] }));
 
-describe('level + visits (property)', () => {
-  it('raising the level never closes a city; more stamps never close one either; the first place is always open', () => {
+describe('start level + count (property)', () => {
+  it('more words and patterns met never close a city; more stamps never close one either; the first place is always open', () => {
     fc.assert(
-      fc.property(placesArb, stampsArb, stampsArb, levelArb, levelArb, (places, have, more, a, b) => {
+      fc.property(placesArb, stampsArb, stampsArb, startArb, levelArb, levelArb, (places, have, more, start, a, b) => {
         const [lo, hi] = a <= b ? [a, b] : [b, a];
-        const low = openPlaceIds(places, lo, have);
-        const high = openPlaceIds(places, hi, have);
-        const later = openPlaceIds(places, lo, addStamps(have, more));
+        const low = openPlaceIds(places, op(start, lo), have);
+        const high = openPlaceIds(places, op(start, hi), have);
+        const later = openPlaceIds(places, op(start, lo), addStamps(have, more));
         for (const id of low) expect(high.has(id) && later.has(id)).toBe(true);
         expect(low.has(ids[0]!)).toBe(true);
       }),
     );
   });
 
-  it('raising the level never un-closes a chapter; places not open yet are never current; the next visit is at an open place', () => {
+  it('more words met never un-close a chapter; places not open yet are never current; the next visit is at an open place', () => {
     fc.assert(
-      fc.property(plotArb, placesArb, stampsArb, levelArb, levelArb, (plot, places, stamps, a, b) => {
+      fc.property(plotArb, placesArb, stampsArb, startArb, levelArb, levelArb, (plot, places, stamps, start, a, b) => {
         const [lo, hi] = a <= b ? [a, b] : [b, a];
-        const p = plotProgress(plot, places, stamps, '2026-12-09', lo)!;
-        const q = plotProgress(plot, places, stamps, '2026-12-09', hi)!;
-        const open = openPlaceIds(places, lo, stamps);
+        const p = plotProgress(plot, places, stamps, '2026-12-09', op(start, lo))!;
+        const q = plotProgress(plot, places, stamps, '2026-12-09', op(start, hi))!;
+        const open = openPlaceIds(places, op(start, lo), stamps);
         p.chapters.forEach((c, i) => {
           if (c.state === 'done') expect(q.chapters[i]!.state).toBe('done');
           if (c.state === 'opens') expect(open.has(c.chapter.stop)).toBe(false);
           if (c.state === 'current' || c.state === 'open') expect(open.has(c.chapter.stop)).toBe(true);
         });
-        if (p.step.kind !== 'level') expect(open.has(p.step.placeId)).toBe(true);
+        if (p.step.kind !== 'count') expect(open.has(p.step.placeId)).toBe(true);
         else expect(open.has(p.step.placeId)).toBe(false);
+      }),
+    );
+  });
+
+  it('the k-th city after the last one open from the start opens at exactly CITY_OPEN_COUNT × k (and not one word earlier)', () => {
+    fc.assert(
+      fc.property(placesArb, startArb, (places, start) => {
+        const legs = placeLegs(places, start);
+        for (const p of places) {
+          const k = legs.get(p.id)!;
+          if (k === 0) continue;
+          expect(openPlaceIds(places, op(start, k * CITY_OPEN_COUNT), []).has(p.id)).toBe(true);
+          expect(openPlaceIds(places, op(start, k * CITY_OPEN_COUNT - 1), []).has(p.id)).toBe(false);
+        }
+        // legs are 0 up to the last open-from-start place, then 1, 2, 3 …
+        const ks = places.map((p) => legs.get(p.id)!);
+        const firstClosed = ks.findIndex((k) => k > 0);
+        if (firstClosed >= 0) ks.slice(firstClosed).forEach((k, i) => expect(k).toBe(i + 1));
       }),
     );
   });
 
   it('today’s place among the open places is always open', () => {
     fc.assert(
-      fc.property(placesArb, stampsArb, levelArb, (places, stamps, level) => {
-        const open = openPlaces(places, level, stamps);
-        expect(openPlaceIds(places, level, stamps).has(todayPlace(open, stamps, '2026-12-09')!.place.id)).toBe(true);
+      fc.property(placesArb, stampsArb, startArb, levelArb, (places, stamps, start, progress) => {
+        const open = openPlaces(places, op(start, progress), stamps);
+        expect(openPlaceIds(places, op(start, progress), stamps).has(todayPlace(open, stamps, '2026-12-09')!.place.id)).toBe(true);
       }),
     );
   });

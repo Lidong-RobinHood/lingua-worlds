@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 21;
+export const ENGINE_PARAMS_VERSION = 22;
 
 export const DAY_START_HOUR = 4;
 
@@ -480,3 +480,13 @@ export const REWARDS = { comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21
  * `maxTokens` — a part between ; : or commas counts as a clause from `clauseMinTokens` tokens; a listening item fits a
  * beginner with a sentence of ≤ `maxTokens` tokens and options of ≤ `optionChars` characters (else the closest one). */
 export const ONRAMP = { units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToken: 2, scanUnits: 60, clauseMinTokens: 4, optionChars: 24 } as const;
+
+/**
+ * ADR-0094 (owner 22 Dec 2026, ENGINE_PARAMS_VERSION 22): a city opens after a fixed count. The k-th city of a line that
+ * is not open from the start opens when the learner has met `CITY_OPEN_COUNT × k` more course words and patterns
+ * (units with evidence, counted from the start) — the ticket reads "Tarragona · 12 of 30". `CITY_RULE_FROM` is the day
+ * the rule began (UTC ms): evidence before it, and the first placement, belong to the learner's start (what opened
+ * then stays open; nothing is counted twice).
+ */
+export const CITY_OPEN_COUNT = 30;
+export const CITY_RULE_FROM = Date.UTC(2026, 11, 22);

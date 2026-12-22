@@ -4,7 +4,7 @@
 // visibly AI-drafted. The same test runs in every pack with the pack's own data (golden rule 2).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { libraryLevelOf, makeStamp, openPlaces, opensAtOf, plotProgress } from '@lw/core';
+import { CITY_OPEN_COUNT, libraryLevelOf, makeStamp, openPlaces, opensAtOf, placeLegs, plotProgress } from '@lw/core';
 import type { PlotChapter } from '@lw/core';
 import { checkPackPlot, packPlotSchema } from '@lw/core/journey-schema';
 import { manifest, pack } from '../src/index';
@@ -45,7 +45,7 @@ describe(`${manifest.id} story red thread (ADR-0062)`, () => {
     expect(plot.review).toBe('unreviewed');
     expect(readFileSync(new URL('../content/journey/PROVENANCE.md', import.meta.url), 'utf8')).toContain('Story red thread (ADR-0062)');
   });
-  it('level + visits (owner 9 Dec 2026): places open at their level, the first at once; chapters still close by visits', async () => {
+  it('start level + count (owner 22 Dec 2026, ADR-0094): places open from the start level or after 30 more words and patterns each; chapters still close by visits', async () => {
     const levels = await pack.library!.levels!();
     expect(opensAtOf(journey.places[0]!)).toBe(0);
     for (const p of journey.places) expect(libraryLevelOf(opensAtOf(p), levels)).toBeDefined();
@@ -56,18 +56,24 @@ describe(`${manifest.id} story red thread (ADR-0062)`, () => {
     const written = plot.chapters.filter((c) => c.visits);
     const extra: PlotChapter = { ...written[0]!, id: `${written[0]!.id}-later`, stop: later.id };
     const story = { ...plot, chapters: [...written, extra, ...plot.chapters.filter((c) => !c.visits)] };
-    // a learner who rated themselves at the first level: the later stop waits for the second level, calmly
-    const low = plotProgress(story, places, [], '2026-12-09', first!.d0)!;
+    // a learner who rated themselves at the first level: the later stop waits for its leg of words and patterns, calmly
+    const start = { startLevel: first!.d0, progress: 0 };
+    const leg = placeLegs(places, first!.d0).get(later.id)!;
+    expect(leg).toBeGreaterThan(0);
+    const low = plotProgress(story, places, [], '2026-12-09', start)!;
     expect(low.step).toMatchObject({ kind: 'start', placeId: journey.places[0]!.id });
-    expect(low.chapters[written.length]).toMatchObject({ state: 'opens', opensAt: later.opensAt });
+    expect(low.chapters[written.length]).toMatchObject({ state: 'opens', left: leg * CITY_OPEN_COUNT });
     expect(libraryLevelOf(later.opensAt, levels)).toBe(levels[1]!.label);
-    expect(openPlaces(places, first!.d0, []).map((p) => p.id)).not.toContain(later.id);
-    // every written chapter closed by visits while the level stays: the next stop "opens at <level>"
+    expect(openPlaces(places, start, []).map((p) => p.id)).not.toContain(later.id);
+    // after exactly leg × 30 words and patterns met it opens, not one word earlier
+    expect(openPlaces(places, { ...start, progress: leg * CITY_OPEN_COUNT - 1 }, []).map((p) => p.id)).not.toContain(later.id);
+    expect(openPlaces(places, { ...start, progress: leg * CITY_OPEN_COUNT }, []).map((p) => p.id)).toContain(later.id);
+    // every written chapter closed by visits while the count stays: the next stop names the words and patterns still to meet
     let k = 0;
     const visits = journey.places.flatMap((p) => [1, 2, 3].map((d) => makeStamp({ profileId: 'p1', placeId: p.id, sessionId: `s${k++}`, ts: k, dayKey: `2026-12-0${d}` })));
-    expect(plotProgress(story, places, visits, '2026-12-09', first!.d0)!.step).toEqual({ kind: 'level', chapter: written.length, placeId: later.id, opensAt: later.opensAt });
+    expect(plotProgress(story, places, visits, '2026-12-09', start)!.step).toEqual({ kind: 'count', chapter: written.length, placeId: later.id, left: leg * CITY_OPEN_COUNT });
     // placed at the second level: it is open from the start and becomes the current chapter
-    expect(openPlaces(places, second!.d0, []).map((p) => p.id)).toContain(later.id);
-    expect(plotProgress(story, places, visits, '2026-12-09', second!.d0)!.step).toMatchObject({ kind: 'start', placeId: later.id });
+    expect(openPlaces(places, { startLevel: second!.d0, progress: 0 }, []).map((p) => p.id)).toContain(later.id);
+    expect(plotProgress(story, places, visits, '2026-12-09', { startLevel: second!.d0, progress: 0 })!.step).toMatchObject({ kind: 'start', placeId: later.id });
   });
 });

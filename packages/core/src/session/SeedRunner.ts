@@ -58,8 +58,8 @@ import { lessonTheme, type SessionTheme } from '../memory/MemoryHooks';
 import { planAllocation, weekFractionOf, type Allocation } from './Allocator';
 import { buildDeepPlan, deepPlanSeconds, type DeepSessionPlan } from './DeepSessionTemplate';
 import { deepBudgetOf, explainCode, langStateOf } from './DeepSession';
-import { openPlaceIds, opensAtOf } from '../journey/Journey';
-import { gateCount, type GateUnit } from '../journey/Rail';
+import { OPENING_AT_START, openPlaceIds, opensAtOf, type PlaceOpening } from '../journey/Journey';
+import { gateUnitOf, startEvents, unitsMet } from '../journey/Opening';
 import { contentForOpenPlaces } from '../journey/placeContent';
 
 const statsOf = (m: Pick<MasteryRow, 'lastAuditAt' | 'auditPasses' | 'auditFails'>): AuditStats => ({ auditPasses: m.auditPasses, auditFails: m.auditFails, ...(m.lastAuditAt !== undefined ? { lastAuditAt: m.lastAuditAt } : {}) });
@@ -478,10 +478,10 @@ export class SeedRunner {
     const readingPosition = args.manifest ? this.readingPosition(args.manifest, units, events, pl?.selfRatedLevel) : 0;
     const firstOfDay = !(await this.repos.core.listSessions(args.profileId, 50)).some((r) => r.dayKey === today);
     // §9.7 (ADR-0053): one theme per local day from the pack's list; the builder applies it inside the floor rules
-    // ADR-0062 §5 (owner 9 Dec 2026, level + visits): the scenes, culture items and themes of places not open yet
-    // (by the same reading position) wait; the floor stays fillable (contentForOpenPlaces falls back per section)
+    // ADR-0062 §5 / ADR-0094 (owner 22 Dec 2026, cities open after a fixed count): the scenes, culture items and themes of
+    // places not open yet (by the same opening as the Journal) wait; the floor stays fillable (contentForOpenPlaces falls back per section)
     const gated = !!args.places && args.places.some((p, k) => k > 0 && opensAtOf(p) > 0);
-    const openIds = gated ? openPlaceIds(args.places!, readingPosition, await repo.listStamps(args.profileId)) : undefined;
+    const openIds = gated ? openPlaceIds(args.places!, args.manifest ? this.openingFrom(args.manifest, rows, events, pl?.selfRatedLevel) : OPENING_AT_START, await repo.listStamps(args.profileId)) : undefined;
     const placed = openIds ? contentForOpenPlaces({ floor: args.floor, themes: args.themes ?? [], places: args.places!, open: openIds }) : undefined;
     const floor0 = placed?.floor ?? args.floor;
     const pc = args.placeCulture;
@@ -917,16 +917,23 @@ export class SeedRunner {
     return Object.fromEntries(st);
   }
 
-  /** ADR-0091 next city progress: the course words of a level band [from, to) and how many are learned (the Library's
-   *  state is not "new": the unit has evidence), optionally as it stood before one session (the stamp moment). */
-  async gateCount(args: { profileId: string; lang: string; from: number; to: number; beforeSession?: string }): Promise<{ learned: number; total: number; unit: GateUnit }> {
+  /**
+   * ADR-0094 what opens the trip's places: the level the learner STARTED at and the course words and patterns met since
+   * (all course units, units with evidence), optionally as they stood before one session (the stamp moment's drive
+   * starts there). Derived from the append-only review log, nothing stored; a level estimate that moves later plays no part.
+   */
+  async cityOpening(args: { profileId: string; lang: string; manifest: PackManifestLite; beforeSession?: string }): Promise<PlaceOpening> {
     const repo = await this.repos.lang(args.lang);
-    const [rows, all] = await Promise.all([repo.listUnits(), repo.listEvents(args.profileId)]);
+    const [rows, all, langs] = await Promise.all([repo.listUnits(), repo.listEvents(args.profileId), this.repos.core.listProfileLangs(args.profileId)]);
     const events = args.beforeSession === undefined ? all : all.filter((e) => e.sessionId !== args.beforeSession);
-    const inBand = rows.filter((u) => u.difficulty >= args.from && u.difficulty < args.to);
-    const pool = await this.poolStatuses(repo, inBand, events);
-    const st = libraryStatuses({ units: inBand.map(seedUnitOf), events, dayOf: (ts) => this.clock.localDayKey(new Date(ts)), poolStatus: (id) => pool.get(id) ?? 'ok' });
-    return gateCount(inBand, (id) => (st.get(id) ?? 'new') !== 'new', args);
+    return this.openingFrom(args.manifest, rows, events, langs.find((l) => l.lang === args.lang)?.selfRatedLevel);
+  }
+
+  private openingFrom(manifest: PackManifestLite, rows: readonly ContentUnitRow[], events: readonly ReviewEvent[], selfRated: string | undefined): PlaceOpening {
+    const start = startEvents(events);
+    const ids = new Set(rows.map((r) => r.id));
+    const startLevel = this.readingPosition(manifest, rows.map(seedUnitOf), start as ReviewEvent[], selfRated);
+    return { startLevel, progress: Math.max(0, unitsMet(events, ids) - unitsMet(start, ids)), unit: gateUnitOf(rows) };
   }
 
   /** §5 tiers: pack flag `contextPoolShort`, or a user unit (< 3 contexts / no held-out) → "learning" (units with evidence only). */

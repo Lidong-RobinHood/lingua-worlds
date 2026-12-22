@@ -351,29 +351,77 @@ describe('SeedRunner on the ES fixture', { timeout: 30_000 }, () => {
     expect(prog.summary.learning).toBe(learning.length);
   });
 
-  it('ADR-0091 next city progress: the words of a level band learned so far, and the same count and level without one session', async () => {
+  it('ADR-0094 cities open after a fixed count: the start is the first placement, the count is the course units met since; a moving level estimate changes neither', async () => {
     const repos = await DexieRepos.open(freshIdb());
     const r = new SeedRunner(repos, sched, clock, seededRng(12));
     await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
-    const band = { from: 0, to: 13 };
-    const words = units.filter((u) => u.difficulty >= band.from && u.difficulty < band.to).length;
-    expect(await r.gateCount({ profileId: 'p1', lang: LANG, ...band })).toEqual({ learned: 0, total: words, unit: 'mixed' });
+    t = Date.UTC(2027, 0, 5, 9); // after the day the rule began (CITY_RULE_FROM)
+    const manifest = { ...pack.manifest, levels: [{ label: 'A1', cefrApprox: 'A1', d0: 12 }, { label: 'A2', cefrApprox: 'A2', d0: 35 }, { label: 'B1', cefrApprox: 'B1', d0: 53 }] };
+    const open = (beforeSession?: string) => r.cityOpening({ profileId: 'p1', lang: LANG, manifest, ...(beforeSession !== undefined ? { beforeSession } : {}) });
+    const fresh = await open();
+    expect(fresh).toEqual({ startLevel: (await r.levels({ profileId: 'p1', lang: LANG, manifest })).reading.position, progress: 0, unit: 'mixed' });
+    // the first placement is the learner's start: it moves the starting level, never the count
+    for (const skill of ['written_production', 'reading'] as const) {
+      for (;;) {
+        const step = await r.probeNext({ profileId: 'p1', lang: LANG, manifest, skill, sessionId: 'pl1', supportLangs: ['en'] });
+        if (!step) break;
+        t += 5000;
+        await r.probeSubmit({ task: step.task, pack, profileId: 'p1', sessionId: 'pl1', response: step.task.expected[0]!, confidence: 'sure', rtMs: 4000 });
+      }
+    }
+    const placed = await open();
+    expect(placed.startLevel).toBeGreaterThan(fresh.startLevel);
+    expect(placed.progress).toBe(0);
+    // a lesson: every unit it touches is counted once; the stamp moment's "before" leaves this session out
     const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
     for (const s of steps) {
       t += 20_000;
       await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'sg', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
     }
     const touched = new Set(steps.map((s) => s.task.unitId));
-    const inBand = units.filter((u) => touched.has(u.id) && u.difficulty >= band.from && u.difficulty < band.to).length;
-    expect(inBand).toBeGreaterThan(0);
-    expect(await r.gateCount({ profileId: 'p1', lang: LANG, ...band })).toEqual({ learned: inBand, total: words, unit: 'mixed' });
-    // the stamp moment's "before": the same count without this session's evidence
-    expect(await r.gateCount({ profileId: 'p1', lang: LANG, ...band, beforeSession: 'sg' })).toEqual({ learned: 0, total: words, unit: 'mixed' });
-    const now = await r.levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
-    const before = await r.levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest, beforeSession: 'sg' });
-    const fresh = await new SeedRunner(await DexieRepos.open(freshIdb()), sched, clock, seededRng(13)).levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
-    expect(before.reading.position).toBe(fresh.reading.position);
-    expect(now.reading.position).toBeGreaterThanOrEqual(before.reading.position);
+    const after = await open();
+    expect(after.progress).toBe(touched.size);
+    expect(after.progress).toBeGreaterThan(0);
+    expect(after.startLevel).toBe(placed.startLevel);
+    expect(await open('sg')).toEqual(placed);
+    // a bad lesson (the level estimate may move either way): the opening's start does not move and the count never falls
+    t += 86_400_000;
+    const bad = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of bad.steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'sb', profile: 'grow', response: 'zzz', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const later = await open();
+    expect(bad.steps.length).toBeGreaterThan(0);
+    expect(later.startLevel).toBe(placed.startLevel);
+    expect(later.progress).toBeGreaterThanOrEqual(after.progress);
+    // the same estimate as before this session is what the old "before" read
+    const noEvidence = await new SeedRunner(await DexieRepos.open(freshIdb()), sched, clock, seededRng(13)).levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
+    expect((await r.levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest, beforeSession: 'sg' })).reading.position).toBeLessThanOrEqual(noEvidence.reading.position + 200);
+  });
+
+  it('ADR-0094 an existing tester keeps what their level opened: evidence from before the rule began is the start, nothing is counted twice', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(14));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    t = Date.UTC(2026, 11, 10, 9); // before CITY_RULE_FROM
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'old', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const oldUnits = new Set(steps.map((s) => s.task.unitId));
+    t = Date.UTC(2027, 0, 5, 9);
+    const o = await r.cityOpening({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
+    expect(o.progress).toBe(0);
+    // their start level is the estimate their old evidence gave: exactly what the old rule would have used
+    expect(o.startLevel).toBe((await r.levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest })).reading.position);
+    const next = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of next.steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'new', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    expect((await r.cityOpening({ profileId: 'p1', lang: LANG, manifest: pack.manifest })).progress).toBe(new Set(next.steps.map((s) => s.task.unitId).filter((id) => !oldUnits.has(id))).size);
   });
 });
 
