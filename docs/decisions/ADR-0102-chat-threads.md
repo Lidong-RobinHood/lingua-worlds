@@ -1,0 +1,56 @@
+# ADR-0102 — Conversation threads for the built-in chat (a few thousand prepared lines per language, hosted)
+
+- Status: Accepted (owner, 22 Dec 2026: "yes build the big built-in chat for all languages"; "it should do its own sentences as the
+  data transfer is 100 GB per month so it should host it"; the UI and data must not stand out against Carmen)
+- Context: ADR-0098 (free chat), ADR-0099 (own small model tried, not shipped), ADR-0097 (light on the phone: course content stays on
+  the web), ADR-0046 (static files of our own site are not third-party calls), golden rules 1, 3, 4, 9, 11; LANGUAGE_PACK_SPEC §10 (authoring guide)
+
+## Decision
+1. **Threads.** The partner's prepared material grows from single replies to *threads*: small conversations of 3 to 6 exchanges inside
+   a topic (a topic has 8 to 10 of them). A thread has an opener (the learner's statement that starts it, five or more example wordings),
+   steps (the partner's line, the expected learner meanings with example wordings, a fitting reaction and the next step), an "anything
+   else" path per step, a natural end or a link to a neighbouring thread, and optional facts that the partner remembers and picks up
+   later ("recall"). A thread has a level (A1, A2, B1) and the chat serves only threads up to the learner's level. A thread with a
+   `start` line can also be begun by the partner; the others only start when the learner opens them. Everything the AI wrote is
+   marked `review: "unreviewed"` until a native reader signs it.
+2. **Matching by rules only, in this order.** Care and danger (always first, ADR-0098 addendum below) → "are you real?" → the current
+   step of the active thread → "and you?" (the step's own answer) → the openers of all other threads (a change of subject) → a question
+   to the guide (fact sheet) → today's general handling. Inside a step: example wordings with the existing `IntentMatcher` (lemmas,
+   missing accents, spoken short forms, kana/kanji, one-letter slips), yes/no resolved against the question just asked, a near match
+   only with a clear margin. A line the step does not understand gets one neutral reply that never pretends to have understood
+   (it may quote the learner's one word where the grammar allows) and the same question again; a second miss drops the thread and the
+   general handling takes over. Deterministic (`Rng`), no browser API, no language literal; all words are pack data.
+3. **Hosting and size.** Per language: one small index (`chat/<lang>/index.json`: thread ids, levels, titles, opener wordings) and
+   topic files of at most 60 KB raw (`chat/<lang>/<name>.<hash10>.json`, the hash is in the name so a file never changes under its
+   address). Both are fetched from the app's own site when a topic comes near (the learner's line names it, or the partner is about
+   to open it) and held in memory only (at most six files); the service worker keeps the last few in one small runtime cache (index:
+   network first with a 3 s timeout, files: cache first). Nothing is precached, nothing runs at start-up (the code is in the chat
+   chunks), the install budget and the initial JS budget are untouched. Offline: the index and files already seen keep working; without
+   them the built-in small talk of ADR-0098 answers as before (`StaticThreadSource` returns "none", never an error). The requests go
+   to our own origin, outside the request log, like the clips (ADR-0097); no learner data is in them.
+4. **Remembering.** Facts learned in a thread (`facts` on an expected meaning) are kept for the chat (memory only, like the likes) and a
+   thread's `recall` line asks about them later, never in the turn a thread just ended and at most once.
+5. **Validator and simulator.** `pnpm chat:check <lang>` (under a minute, five seconds for three languages today; its fast form runs in
+   every normal test run, `packages/packs/<lang>/test/threadsData.test.ts`) checks: schema; no dead ends; every step reachable; every
+   link target exists; 3 to 6 exchanges; glosses in all support languages; one question at most per line and where it belongs;
+   length per level; no formula openings ("Interesting!"); no repeated openings; no duplicate or near-duplicate partner lines;
+   register (`threadRules`: Carmen tú, Margaux tu, Haruko です/ます); no changing real-world facts (prices, opening times: `facts`
+   regular expressions); sensitive wording only through care; and **every example learner line lands on its own meaning in its step,
+   every opener on its own thread against all others** (the confusion list is printed with the closest wording and the confidence).
+   `pnpm chat:try <lang> <file>` plays a file of learner lines (blank line = new conversation, `@level B1`, `@seed 4`) through the real engine
+   and prints both sides with the thread and step.
+6. **Danger from parts (ADR-0098 addendum, coordinator decision 22 Dec).** Danger is no longer a list of whole phrases. A pack lists small
+   word groups (`parts`: no, want, live, die, hurt, vanish …) and `rules` (which parts must all be present within a window, in any
+   order); harmless idioms are blanked first (`benign`), a line about a film or a book without a first-person word is a story. When in
+   doubt between danger and anything else, the calm danger line is shown. Tests: 93/87/93 wordings and 44/42/41 harmless near misses
+   (es/fr/ja), written before the change.
+7. **Known limits.** The built-in thread chat does not follow long or complex sentences; a wording nobody wrote may land in the
+   neutral "not sure I understood" (honest, never a wrong reaction by design); it cannot answer a question about the partner that has
+   no line in the fact sheet. Hosted lines have no recorded audio yet (the device voice reads them).
+
+## Consequences
+- New code: `packages/core/src/tutor/{threads,threadSchema,threadCheck,chatDanger}.ts`, `ChatEngine` thread turns, `apps/web/build/packThreads.ts`
+  (build and dev server), `packages/providers/src/platform/web/StaticThreadSource.ts`, `tools/chat/chatTools.ts`, `tools/scripts/chat.mjs`.
+- New pack data: `content/threads/*.json` (hosted, not bundled), `threadRules` and `danger` in `content/chat/chat.json`, new `cues.change`.
+- One topic (food, 10 threads per language) is written as the model; the other topics are written file by file by following §10.
+- The learner's level (A1/A2/B1) is read from the learner model by the chat screen; the engine default is A2.

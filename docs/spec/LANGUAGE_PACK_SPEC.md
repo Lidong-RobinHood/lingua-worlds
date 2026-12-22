@@ -841,3 +841,92 @@ Each pack stays under the ≤ 300 MB pack budget (CONTENT_PIPELINE §7); the who
 The context generator (CONTENT_PIPELINE S1) needs `meaning`, `examplePattern` and `commonError` for every grammar unit of a slice. Where the curriculum data is empty or a slug (REVIEW F-03 table: JA `examplePattern`/`commonError` empty in all 548 items, FR `meaning` unusable in all 319, ES empty in all 160), they are filled **before** the slice is generated: either in the curriculum data by the curriculum builder, or as a pack overlay `packages/packs/<id>/content/teaching.json` keyed by unit id (owner-checked, labelled AI-drafted if generated). QC Q21 blocks S1 for a unit without them.
 
 **Addendum (ADR-0076, owner 10 Dec 2026): food stops.** Optional capability `food: { load(): Promise<PlaceFood[]> }` — one local dish per journey place (dish, kind, five lines banded 2 beginner / 2 intermediate / 1 advanced, four words, a culture card with its note in every app language; readings where the script needs them). Built with `pnpm content:food <pack>` (QC blocks unknown places, wrong bands, missing languages). Shown on the place screen; the culture card is the culture touch of a lesson at that place.
+
+## 10. Chat threads: authoring guide (ADR-0102)
+
+Writers work **file by file**: one file = one topic slice of three to four threads, at most 60 KB compact (in practice 12 to 20 KB
+pretty-printed). Files live in `packages/packs/<lang>/content/threads/<topic>.<n>.json` (`food.1.json`, `food.2.json` …; a file
+starting with `_` is ignored). A language is written natively by its own writer, never translated from another language: the same
+thread idea may exist in several languages, but the lines, the examples and the cultural detail are the language's own. Run
+`pnpm chat:check <lang>` after every file (about five seconds) and `pnpm chat:try <lang> <file>` to play a conversation through it.
+
+### 10.1 File format (compact; the build expands it, ids are generated)
+```
+{ "version": 1, "topic": "food", "review": "unreviewed",
+  "threads": [ { "id": "market-saturday", "level": "A1",
+     "title": ["<target>", "<en>", "<de>", "<zh>"],
+     "opener": { "examples": [ >= 5 ways a learner opens it ], "keys": [["word","word"], ["word"]]?, "react": [[line]], "next": "s1" },
+     "start": [[line]]?,                       // only a thread the partner may begin by itself: one statement, no question
+     "first": "s1",
+     "other": [[line]],                         // >= 3 "anything else" lines for every step without its own
+     "steps": [ { "id": "s1", "say": [[line]], "again": [[line]],       // the question, and the same question worded differently
+        "expects": [ { "id": "fruit", "examples": [ >= 3 wordings ], "react": [[line]], "next": "s2",
+                       "answer": "yes"|"no"?, "facts": ["fact-id"]? } ],
+        "back": [[line]]? } ],                  // the partner's own answer to "and you?", ends in a question; the step stays
+     "recall": [ ["fact-id", target, en, de, zh] ]? } ] }
+line = [target, en, de, zh]        next = "<step id>" | "@end" | "@thread:<id>"
+```
+- 3 to 6 exchanges on the longest path (the learner's opening statement counts as the first); 2 to 5 steps; 2 to 4 expected meanings
+  per step; the last step of every path ends (`@end`) or links to a neighbouring thread.
+- `examples` are what real learners write: full sentences, one word, a short answer, with a mistake, without accents, spoken short
+  forms, kana and kanji, a typo in a long word; plus **yes/no and short answers** (`answer: "yes"|"no"` makes "sí", "non", "はい" land
+  on that meaning, resolved against the question just asked) and **answers with a question back** (use `back`).
+- `keys` (opener): word groups that must all be in the line; they let a free wording of the same thing land on the thread. Give
+  them to every opener whose topic has a plain noun or verb; keep them specific ("paella", not "cook").
+- `facts`: when the answer teaches the partner something ("pastry for my mother"), name it; add a `recall` line that asks about it
+  later. Facts are only remembered for the chat; nothing is stored.
+- Slots: `{word}` (one quoted word of the learner's line) only in `other` lines, where the grammar allows quoting.
+
+### 10.2 Style (the guide is a person with her own life)
+Short, warm, curious, concrete. She has her own small life, consistent with her story and fact sheet (Carmen: Valencia, her
+grandmother's notebook; Margaux: Lyon; Haruko: Kyoto), and says one thing about it now and then, never a lecture. No flattery
+("Great answer!"), no formula openings ("Interesting!", "I see", "なるほど", "そうですか" as the first words), no list of options, **one
+question at a time**, and the reaction picks up the *content* of the learner's answer ("an omelette smells of the kitchen"), not its
+form. Register is fixed per guide: Carmen tú and Spain Spanish (understands Latin American Spanish; never marks it wrong);
+Margaux tu; Haruko です/ます. Length per level: A1 about 10 words / 24 characters, A2 16 / 34, B1 24 / 48. No prices, opening times,
+dates of events or any fact that changes; tips are about lasting things of the guide's own city (a quarter, a river, a dish). Sad,
+dangerous or medical wording never appears in a thread: care and danger answer it before any thread (ADR-0098); keep it out of the
+`examples` too (the checker refuses it). A negative answer ("I do not like it") is acknowledged, never cheered at.
+
+| Bad | Good | Why |
+|---|---|---|
+| "Great! What do you eat? And where? And with whom?" | "What did you order?" | one question |
+| "Interesting! You cook." | "Cooking takes practice and patience." | no formula, a thought of her own |
+| "Mmm, paella is the best dish in the world!" | "Valencia makes it over a wood fire." | concrete, her own life, no superlative |
+| "I understand you." (after a line she cannot read) | "You said «{word}», but I am not sure I understood it." | never pretends |
+| "Do you like it too? Or do you prefer fish?" | "Do you make it with meat or with seafood?" | one question, no list |
+
+### 10.3 Topics and thread ideas (about 25 topics; write 8 to 10 threads each, 3 to 4 per file; **food is done**, it is the model)
+1. **food** (done: Sunday dish, eating out, breakfast, cooking at home, what I dislike, the market, dinner with friends, eating healthier, a dish from home, baking).
+2. **drinks**: coffee or tea in the morning; a favourite café; water and thirst; the first coffee; a drink from home; tea time; fruit juice; a drink with friends; a hot-chocolate evening.
+3. **home**: my flat; my room; the kitchen; a neighbour; moving; the balcony or garden; tidying; a favourite object; noise at night; the view from the window.
+4. **family**: a sister or brother; grandparents; a family meal; cousins; a family photo; a visit; the family's favourite dish; who I look like; a family tradition.
+5. **friends**: a friend I call often; meeting a new person; a best friend; a birthday with friends; a disagreement settled; a friend far away; shared hobby; a surprise; going out.
+6. **pets**: my dog; my cat; no pet; a pet as a child; names for pets; a walk with a dog; a neighbour's cat; the pet I would like; animals at the zoo.
+7. **work**: my job; a day at work; colleagues; the way to work; a boss; lunch at work; working from home; a project; a day off.
+8. **study**: what I study; a teacher; a class I like; exams; homework; the library; learning a language; a group project; a new school year.
+9. **hobbies**: reading; drawing; gardening; collecting; games; handicrafts; photography; a new hobby; a hobby I stopped.
+10. **music**: a favourite song; an instrument; a concert; music while working; singing; a band; learning an instrument; music from my country; a playlist.
+11. **films and books**: a film I saw; a book I am reading; a series; a favourite character; the cinema; a book from childhood; a film with friends; a story that stayed with me.
+12. **sport**: running; football; swimming; the gym; walking; a match; cycling; a sport I tried; watching sport.
+13. **weather and seasons**: today's weather; a favourite season; rain; snow; summer heat; what I wear; a storm; the weather at home; the first warm day.
+14. **travel**: a trip I made; a trip I plan; a city I like; the train; luggage; a hotel; a beach; the mountains; getting lost; a souvenir.
+15. **city and transport**: the way I get around; the bus or tram; cycling in town; a quiet street; a market square; a park; the station; a late train; a taxi.
+16. **weekend**: Saturday plans; Sunday rest; a walk; seeing friends; a lazy morning; chores; a trip out; the evening; Monday coming.
+17. **daily routine**: waking up; the first hour; the commute; lunch; the evening; bedtime; an early bird or a night owl; a busy day; a quiet day.
+18. **shopping**: clothes; a gift; a market stall; the supermarket list; a thing I wanted; shoes; a bargain without numbers; online or in a shop; returning something.
+19. **clothes and style**: a favourite jacket; what I wear to work; a colour; a hat; shoes; a traditional costume; packing; fashion; a present I wore.
+20. **body and rest (light, never medical)**: sleep; a walk after a long day; drinking enough water; stretching; a good night; a tired morning; a haircut; a healthy day; a quiet evening with tea.
+21. **holidays and festivals**: a birthday; New Year; a festival of my country; a family holiday; a gift; decorations; fireworks; a day off; a tradition I like.
+22. **languages**: why I learn this language; a word I like; a mistake that made us laugh; a word I cannot say; my first language; a film in the language; a friend who speaks it; my next goal.
+23. **technology**: my phone; a photo; messages with friends; a video call; a game on the phone; a broken charger; a new device; being offline for a day.
+24. **nature and walks**: a park; a river; the sea; a forest; birds; a mountain walk; a garden; flowers; a picnic.
+25. **memories and plans**: my childhood home; my first school day; a summer from the past; a dream for next year; a place I want to see; a skill I want to learn; what I would tell my younger self; the next week.
+
+### 10.4 Checks a file must pass (all by `pnpm chat:check <lang>`)
+Schema; every step reachable and no dead end; links exist; 3 to 6 exchanges; four glosses everywhere; one question per line and only in
+`say` / `again` / `back` / `recall`; length per level; no formula openings, no repeated openings, no (near) duplicate partner lines
+(`dice ≥ 0.9` error, `≥ 0.8` warning); register (`threadRules` in `content/chat/chat.json`); no changing facts; no care-sensitive
+example; **every example wording lands on its own meaning in its step and every opener on its own thread** (the confusion list shows
+the line, the wanted and the taken meaning, and the confidence); partner-begun threads have a `start` line. After a topic is done,
+write 5 to 7 conversations of about 40 learner turns (TEST_PLAN §6b) **before** running them and judge the replies by reading.

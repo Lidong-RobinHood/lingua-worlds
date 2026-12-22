@@ -854,3 +854,14 @@ Talk with your partner now starts with a new first card, "Chat freely", where yo
 
 ## 2026-12-22 — A small AI of our own
 You asked for a small AI model that writes its own sentences and is hosted on our own website. I tried it and it is not good enough yet, so nothing was added to the app and the built-in chat stays as it is. I cut the biggest open model that fits (Qwen3.5 0.8B, Apache-2.0) from 648 MB down to 348 MB by throwing away the words of languages we do not teach, and I judged it on 42 scripted chats each in Spanish, French and Japanese, next to the untouched model and the larger 2B model (about 1.5 GB). The cut model broke words and the plain ones were wrong or off the topic in roughly a third to a half of the replies, in all three languages; the 2B was better in French and Spanish but still invented prices, stations and counts. Training our own version does not fit on this computer (about 10 hours just to make the training sentences). I am not a native speaker, so a real check would need one. The tools for cutting, judging and splitting a model into 50 MB parts are kept in the repository; ADR-0099 has the numbers. If you still want it, the next step is the 2B model hosted the same way (about 1.1 GB, so roughly 90 downloads per month on your 100 GB), shown as optional and marked "may be wrong".
+
+## 2026-12-22 — Conversations inside the chat
+The built-in chat can now hold small conversations of three to six exchanges (threads), for example "I am making a paella" leads
+to what is in it, who eats it and where it is cooked, and the partner remembers the answers and picks them up later. They are
+hosted as small files on our own site (60 KB or less each), fetched only when a topic comes near, kept in memory and in one small
+cache, so the phone stores almost nothing and the app size does not change; offline the old small talk goes on. One complete
+topic, food, is written in Spanish, French and Japanese (ten threads each, unreviewed by a native reader). Safety was reworked:
+danger is recognised from word parts (more than 80 wordings and 40 harmless near misses per language) and the chat now ends a
+thread when you ask for another subject. How to try: open Talk, "Chat freely", write "hoy voy a hacer una paella" (Spanish),
+"hier j'ai mangé au restaurant" (French) or "きのうレストランで晩ごはんを食べました" (Japanese). For writers: `pnpm chat:check es`
+(validator), `pnpm chat:try es <file>` (play a conversation); the authoring guide is LANGUAGE_PACK_SPEC §10 and ADR-0102.
