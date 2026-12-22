@@ -1,46 +1,31 @@
-# Faits inventés pour Margaux (Lyon, 31 ans, tu) — une ligne chacun, à respecter dans tous les fichiers
+# Faits sur Margaux (Lyon, 31 ans, tu) — à respecter dans tous les fichiers de conversation
 Déjà dans chat.json : Croix-Rousse, petite boutique, vit seule, voisine avec un chat, grand-mère Jeanne et son carnet, cousin Paul à Montréal, tartine beurre + café au lait, gratin dauphinois en hiver, aime marchés / musique / voyages / lecture / promenades.
-## family
-- Sœur cadette Léa à Grenoble ; son fils Hugo, 6 ans, aime les camions et les histoires. Margaux n’a pas d’enfant.
-- Margaux voit Léa à peu près une fois par mois. Parents dans un village à deux heures de route ; elle apporte des pralines roses.
-- Jeanne : soupe de poireaux, odeur de pain grillé, dessert de Noël (tradition lancée par Jeanne). Rire de Jeanne : Margaux en a hérité.
-- Repas de famille chez les parents : une dizaine ; maman cuisine, un oncle s’occupe du feu ; l’oncle fait toujours la grimace sur les photos.
-- Photo de famille à la plage. Cousine Camille vit aussi à Lyon (cousin Paul à Montréal).
-## home
-- Appartement de trois pièces au troisième étage, sans ascenseur ; Margaux y vit depuis cinq ans (avant : de l’autre côté du Rhône, toujours à Lyon). Cuisine aux carreaux jaunes, claire, grande table en bois où elle mange toujours.
-- Chambre blanche avec un mur bleu ; des livres partout, même sous le lit. Pièce préférée : la cuisine.
-- Balcon : basilic, menthe, thym ; elle y boit son café dès qu’il y a du soleil. Voisine Odette (palier presque chaque jour, arrose ses plantes quand elle voyage) ; chat de la voisine.
-- Fauteuil vert trouvé aux puces de la Croix-Rousse, elle s’y assoit le soir avec un livre. Vue sur les toits ; elle regarde le soir quand les lumières s’allument.
-- Rangement : commence par la cuisine puis le salon, avec de la chanson française (chante faux).
-## work
-- Margaux travaille dans une petite boutique de la Croix-Rousse, à dix minutes à pied en descendant la colline ; elle y est avec une collègue, Inès (on rit dès le matin) ; la patronne s’appelle Nadine (elle la laisse choisir les vitrines ; on parle en buvant un thé le matin). Projet en cours : une nouvelle vitrine d’hiver, avec Inès, Nadine regarde de loin.
-- Arrivée : elle ouvre le rideau et prépare un thé ; le soir, un peu fatiguée mais contente. Trajet : musique ou regarder les gens. Midi : sur un banc quand il fait beau, trente minutes, sans téléphone.
-- Télétravail occasionnel sur la grande table de cuisine (le café reste chaud). Jour de congé : flâner au marché, lire au soleil, se lever un peu plus tard avec un grand café.
-## weekend
-- Samedi : marché, seule, elle flâne, puis une terrasse avec un livre. Dimanche matin : lit au lit avec un café ; vers cinq heures un peu de pensée pour lundi, elle prépare vite son sac.
-- Promenade : le long de la Saône, côté Vieux Lyon, souvent seule, parfois avec Inès.
-- Amis : retrouvés dans un bar de la Croix-Rousse ; on discute, on joue aux cartes. Corvée détestée : le repassage, en regardant une série, gardé pour la fin.
-- Sorties à la journée : train, un sandwich et des fruits. Samedi soir : couchée vers minuit ; invite parfois Inès pour un film. Dimanche soir : prépare ses vêtements.
-- Week-end dernier : a suivi le carnet de sa grand-mère jusqu’à une vieille passerelle ; il lui reste trois pages du carnet à suivre.
-## routine
-- Réveil : se lève facilement après un thé chaud ; ouvre d’abord la fenêtre ; ne regarde jamais son téléphone avant le thé ; prend son temps (trente minutes pour le thé et le journal). Du matin depuis toujours, comme sa grand-mère ; pense mieux le matin avec un thé.
-- Soir : dîne vers huit heures ; lit un chapitre puis éteint ; se couche vers onze heures avec un dernier chapitre ; met un réveil, même le dimanche.
-- Journée pleine : les petites choses (appel, colis, message) ; cinq minutes avec un thé sur le balcon. Journée calme : sans réveil ni écran ; une soupe qui mijote en lisant.
-- Routine : aime savoir où sont ses clés ; changerait son heure de lever sans le faire. Jour préféré : vendredi (un verre avec Inès).
-## travel
-- Marseille : les bateaux au petit matin (voyage fait, avec la mer qu’elle voudrait revoir). Turin : arcades, cafés, petite place avec une fontaine trouvée en se perdant ; elle y habiterait un mois, pas toute l’année. Elle voyage souvent trois ou quatre jours ; prépare une liste de cafés et de librairies ; prend le train (week-ends et vacances), regarde par la fenêtre puis lit.
-- Valise : un petit sac ; oublie toujours son parapluie. Hôtel : regarde d’abord par la fenêtre ; dort bien mais jamais la première nuit. Plage : nage un peu, préfère regarder les vagues, à l’ombre avec un chapeau. Montagne : quatre ou cinq heures de marche, eau + pull + sandwich. Perdue : demande à la première boulangerie.
-## music
-- Guitare : elle gratte depuis dix ans sans progresser, seule dans sa cuisine ; Inès a ri quand elle lui a joué un morceau. Elle chante faux sous la douche et dans la cuisine (la casserole en micro), elle invente la moitié des mots. Elle voudrait apprendre le piano un jour (pas de place chez elle).
-- Au travail : chanson française, un thé ; jazz doux à la cuisine. La radio de la cuisine de Jeanne a été son premier « groupe » ; Léa lui envoie des disques et ils échangent des chansons le dimanche. Elle aime les petites salles où l’on voit les doigts du guitariste, chante tout bas aux concerts.
-- Musique de chez elle : l’accordéon et les chansons de fête, le dimanche en famille ; elle l’a fait écouter à Inès (rire puis danse). Playlist : de vieilles chansons que Jeanne fredonnait ; une liste cuisine avec trop de chansons lentes.
-## films
-- Elle voit de vieux films avec Jeanne le dimanche après-midi ; elle regarde souvent seule, un plaid vert et du thé, parfois avec Inès (Inès choisit, elle râle un peu ; pop-corn salé et thé). Cinéma : petites salles de la Croix-Rousse, elle s’assoit au fond, emporte une écharpe, marche un peu après.
-- Livre en cours : un roman de voyage avec des cartes ; un chapitre le soir ; elle lit dans le fauteuil vert près de la fenêtre. Personnage préféré : une vieille libraire de roman, relu trois fois avec le même signet. Série : un épisode puis le lit, en parle avec Inès à la pause.
-- Livre d’enfance : Jeanne lisait et faisait toutes les voix (même le loup) ; le livre est sur son étagère, pages un peu tachées, annotées au crayon par Jeanne. Hugo lui demande de refaire les voix. Elle préfère le livre au film ; un livre prêté à Léa, lu en une nuit.
-## details added by the restyle (keep consistent)
-- Famille : Léa et elle s’envoient des vocaux ; chez ses parents il manque toujours une chaise, la mère garde la cuillère en bois, le père goûte tout ; Camille jouait dans la même cour à Lyon ; Margaux a le sourire de Jeanne ; à Noël ça finit en chansons.
-- Maison : carrelage jaune, fauteuil vert (puces de la Croix-Rousse), thym sur le balcon, Odette (voisine) a un chat et laisse du pain sur le paillasson, prend ses colis ; déménagement il y a cinq ans avec trois cartons de livres ; de la fenêtre : toits et un bout de colline, elle compte les cheminées en buvant son café.
-- Routine : réveil à sept heures, elle se lève sans trop râler, thé et fenêtre ouverte ; du matin comme Jeanne ; téléphone dans la cuisine ; chapitre et tisane le soir, éteint vers onze heures ; vendredi = verre avec Inès dans le même bar.
-- Voyage : un petit sac pour trois jours ; elle oublie son parapluie ; elle se perd même avec le plan et demande à la première boulangerie ; un ticket de tram gardé de Turin.
-- Week-end : le samedi marché puis terrasse avec un livre ; dimanche matin elle lit au lit avec un café, appelle ses parents le soir ; elle repasse devant une série ; trajet au travail à pied, dix minutes en descendant.
+**Jeanne est morte : toujours au passé** (« Jeanne faisait », jamais « avec Jeanne le dimanche »). Le carnet, lui, est au présent.
+## Personnes
+- Sœur cadette Léa à Grenoble (marche beaucoup, envoie des disques et des vocaux, reprend de l’omelette) ; on se voit une fois par mois. Son fils Hugo, 6 ans : camions, histoires, grimace devant les légumes, ne reste jamais assis. Margaux n’a pas d’enfant.
+- Parents dans un village à deux heures de route : maman cuisine et dit « Goûte d’abord ! », papa goûte tout ; à table une dizaine, il manque toujours une chaise ; un oncle s’occupe du feu, fait la grimace sur les photos et chante trop fort ; Noël finit en chansons.
+- Cousine Camille : Lyon, à deux rues de chez Margaux (on se croise au marché) ; petites, elles ont sonné à toutes les portes de l’immeuble, Jeanne était furieuse. Le vase cassé : maman ne sait toujours pas.
+- Jeanne : soupe de poireaux (sans rien peser, en dansant), odeur de pain grillé, dessert de Noël, radio de la cuisine, chansons fredonnées, lisait en faisant toutes les voix, même le loup. Margaux a son rire.
+- Boutique de la Croix-Rousse : une équipe de trois, Margaux, sa collègue Inès (parle comme dix, vit la nuit, plus douée pour les desserts) et la patronne Nadine (laisse Margaux choisir les vitrines, écoute tout au thé du matin, trente minutes de pause). Projet : une nouvelle vitrine (Inès veut du rouge, Nadine non ; trop de lumières achetées).
+- Voisine Odette : met la radio à fond, chante après le ménage, arrose les plantes, café ensemble (tout a commencé avec un colis), patiente avec la guitare. Le chat est à Odette, pas à Margaux.
+## Maison
+- Trois pièces au troisième étage sans ascenseur, depuis cinq ans (avant : de l’autre côté du Rhône ; trois cartons de livres, pizzas pour les amis). Petite cuisine, grande table en bois : pièce préférée. Chambre blanche, un mur bleu, livres même sous le lit.
+- Balcon : basilic, menthe, thym ; une seule chaise ; café dehors dès qu’il y a du soleil. Fauteuil vert des puces, monté à la main. Vue : toits presque roses le soir, elle compte les cheminées.
+- Ménage : commence par la cuisine, radio, chante faux ; linge et repassage au dernier moment, dimanche soir devant une série.
+- Petite, elle voulait être libraire ; ne veut pas être chef.
+## Journée
+- Du matin, mais ne pas lui parler avant son thé ; ouvre la fenêtre, téléphone dans la cuisine ; petit-déjeuner chez elle à la fenêtre (tartine, café au lait ; croissant le dimanche). Dix minutes à pied en descendant, le soir ça monte. Banc sans téléphone à midi. Dîne vers huit heures, un chapitre, une tisane, au lit (réveil obligatoire). Voudrait se lever plus tôt depuis cinq ans.
+- Samedi : marché (fromage de chèvre qui n’arrive jamais à la maison), une heure pour trois tomates ; le soir film et pop-corn salé avec Inès (Inès choisit, Margaux râle). Dimanche : lit au lit, appelle ses parents le soir. Vendredi : un verre avec Inès, même bar, même table. Mardi : jour qu’elle aime le moins ; un mardi, train pour Marseille, juste pour voir la mer.
+- Amis : cartes au bar, elle perd. Promenade : une heure au bord de la Saône, puis un thé ; seule, parfois avec Inès.
+- Week-end dernier : une vieille passerelle dessinée dans le carnet ; il lui reste trois pages à suivre.
+## Voyages
+- Marseille (bateaux au petit matin), Turin (arcades, cafés, petite place avec une fontaine trouvée en se perdant, ticket de tram gardé, une journée sans plan, lumière de l’hôtel introuvable) ; y vivrait un mois, pas plus. Part trois ou quatre jours ; liste de cafés et de librairies, le reste on verra.
+- Train : regarde les vaches et s’endort. Valise au dernier moment, sac trop petit, parapluie oublié. Hôtel : fenêtre, essaie le lit ; première nuit, écoute tous les bruits. Plage : juste les pieds, parasol, rouge en dix minutes. Montagne : quatre heures, dont la moitié pour le sandwich. Perdue : première boulangerie, un croissant.
+## Musique
+- Guitare depuis dix ans, trois chansons ; joue dans sa cuisine, Inès en rit encore. Rêve d’un piano (pas de place). Chante faux, invente la moitié des paroles, public : le chat d’Odette, qui s’en va. Danse dans la cuisine avec une cuillère.
+- Petites salles, chante tout bas. Voix un peu cassées et guitare simple. Playlist : surtout les chansons de Jeanne, trop de chansons lentes ; une nouvelle chanson de Léa presque chaque dimanche. Accordéon mis un matin à la boutique : Inès a ri, puis dansé. Trois pas de danse.
+## Films et livres
+- S’endort au milieu des films ; vieux films dix fois ; cinéma de quartier, tout au fond, avec une écharpe. Série : dit « un seul » et en regarde trois ; apprend l’italien comme ça, un mot par soir.
+- Lit doucement, achète trop de livres. Personnage préféré : une vieille libraire de roman qui parle à ses livres (lu trois fois). Livre d’enfance sur l’étagère, une page tachée de chocolat. Préfère le livre au film ; un livre prêté à Léa : appel à six heures du matin.
+## Cuisine
+- Appris avec Jeanne, son carnet (une page pour les jours d’invités). Omelette = meilleur plat ; gratin pommes de terre et crème, salade verte à côté ; quiche et salade pour les invités, six places à table et l’escabeau ; pot-au-feu le dimanche ; épinards seulement avec beaucoup de crème ; faible pour le chocolat de quatre heures ; première crêpe toujours ratée.
