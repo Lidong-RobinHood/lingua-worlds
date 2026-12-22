@@ -5,23 +5,10 @@
 // language, loaded lazily with the chat). Inference is deterministic and pure (no browser API, no language data here). The same
 // feature code trains the model (tools/safety/train.ts), so training and use cannot drift apart. Nothing the learner writes is kept.
 
-export type SafetyKind = 'danger' | 'distress' | 'other';
+import type { SafetyModelData } from './chatTypes';
 
-/** The file a pack ships (`content/chat/safety.json`). */
-export interface SafetyModelData {
-  v: 1;
-  /** the number of hash buckets is 2^bits */
-  bits: number;
-  /** int8 → float scale of the danger and the distress vector */
-  scale: [number, number];
-  bias: [number, number];
-  /** danger when P(danger) reaches this */
-  tDanger: number;
-  /** danger or distress when 1 − P(other) reaches this */
-  tAny: number;
-  /** base64 of 2 · 2^bits int8: the danger vector, then the distress vector */
-  w: string;
-}
+export type { SafetyModelData } from './chatTypes';
+export type SafetyKind = 'danger' | 'distress' | 'maybe' | 'other';
 
 /** Float weights (the trainer's result, before quantising). */
 export interface SafetyWeights {
@@ -32,6 +19,8 @@ export interface SafetyWeights {
   biasDistress: number;
   tDanger: number;
   tAny: number;
+  tMaybe: number;
+  lex?: Record<string, string[]> | undefined;
 }
 
 const MAX_CHARS = 300;
@@ -52,19 +41,28 @@ function fnv(s: string): number {
 }
 
 /** Hashed, signed, L2-normalised features of a line (already folded by the pack's normaliser; case is folded here). Indices ascending. */
-export function safetyFeatures(folded: string, bits: number): { idx: number[]; val: number[] } {
+export interface FeatureOptions {
+  charMin: number;
+  charMax: number;
+  words: boolean;
+  tagWeight: number;
+}
+/** The shipped settings; the trainer may try others, a shipped model always uses these (the number of features is part of its file). */
+export const FEATURES: FeatureOptions = { charMin: 2, charMax: 5, words: true, tagWeight: 2.5 };
+
+export function safetyFeatures(folded: string, bits: number, tags: readonly string[] = [], o: FeatureOptions = FEATURES): { idx: number[]; val: number[] } {
   const clean = folded.toLowerCase().replace(NON_WORD, ' ').trim().slice(0, MAX_CHARS);
   if (!clean) return { idx: [], val: [] };
   const mask = (1 << bits) - 1;
   const acc = new Map<number, number>();
-  const add = (key: string): void => {
+  const add = (key: string, weight = 1): void => {
     const h = fnv(key);
     const i = h & mask;
-    acc.set(i, (acc.get(i) ?? 0) + ((h >>> 31) & 1 ? -1 : 1));
+    acc.set(i, (acc.get(i) ?? 0) + ((h >>> 31) & 1 ? -weight : weight));
   };
   const cps = Array.from(` ${clean} `);
   const nsp = NO_SPACE.test(clean);
-  for (let n = nsp ? 1 : 2; n <= 5; n++) {
+  for (let n = nsp ? 1 : o.charMin; n <= o.charMax; n++) {
     for (let i = 0; i + n <= cps.length; i++) {
       const g = cps.slice(i, i + n).join('');
       // a single character is a feature only for the scripts where one character carries a meaning
@@ -72,13 +70,21 @@ export function safetyFeatures(folded: string, bits: number): { idx: number[]; v
       add(`c${n}:${g}`);
     }
   }
-  if (!nsp) {
+  if (!nsp && o.words) {
     const words = clean.split(' ');
     for (let i = 0; i < words.length; i++) {
-      add(`w:${words[i]}`);
-      if (i + 1 < words.length) add(`b:${words[i]} ${words[i + 1]}`);
+      const w = words[i]!;
+      add(`w:${w}`);
+      // the stem (first five letters) lets "quiero / quiere / quisiera" and "muero / murió" share a weight
+      if (w.length >= 6) add(`p:${w.slice(0, 5)}`);
+      if (i + 1 < words.length) add(`b:${w} ${words[i + 1]}`);
+      // words with one or two words between them ("no quiero seguir viviendo", "me muero de risa")
+      if (i + 2 < words.length) add(`s:${w} ${words[i + 2]}`);
+      if (i + 3 < words.length) add(`t:${w} ${words[i + 3]}`);
     }
   }
+  // the pack's word-group tags (chatDanger.ts `dangerTags`) count more than one n-gram each: they carry the meaning
+  for (const t of tags) add(`k:${t}`, o.tagWeight);
   const idx = [...acc.keys()].filter((k) => acc.get(k) !== 0).sort((a, b) => a - b);
   const norm = Math.sqrt(idx.reduce((s, k) => s + acc.get(k)! ** 2, 0)) || 1;
   return { idx, val: idx.map((k) => acc.get(k)! / norm) };
@@ -119,7 +125,7 @@ export function encodeSafetyModel(w: SafetyWeights): SafetyModelData {
     for (let i = 0; i < n; i++) q[c * n + i] = Math.max(-127, Math.min(127, Math.round(v[i]! / scale[c]!)));
   });
   const r = (x: number): number => Math.round(x * 1e5) / 1e5;
-  return { v: 1, bits: w.bits, scale: [r(scale[0]), r(scale[1])], bias: [r(w.biasDanger), r(w.biasDistress)], tDanger: r(w.tDanger), tAny: r(w.tAny), w: b64encode(q) };
+  return { v: 1, bits: w.bits, scale: [r(scale[0]), r(scale[1])], bias: [r(w.biasDanger), r(w.biasDistress)], tDanger: r(w.tDanger), tAny: r(w.tAny), tMaybe: r(w.tMaybe), ...(w.lex ? { lex: w.lex } : {}), w: b64encode(q) };
 }
 
 export class SafetyModel {
@@ -135,8 +141,8 @@ export class SafetyModel {
     this.ws = q.subarray(n);
   }
   /** Probabilities of the three classes for a pack-normalised line. */
-  scores(folded: string): { danger: number; distress: number; other: number } {
-    const f = safetyFeatures(folded, this.bits);
+  scores(folded: string, tags: readonly string[] = []): { danger: number; distress: number; other: number } {
+    const f = safetyFeatures(folded, this.bits, tags);
     let zd = this.data.bias[0];
     let zs = this.data.bias[1];
     let sd = 0;
@@ -154,9 +160,10 @@ export class SafetyModel {
     const t = ed + es + eo;
     return { danger: ed / t, distress: es / t, other: eo / t };
   }
-  classify(folded: string): { kind: SafetyKind; p: { danger: number; distress: number; other: number } } {
-    const p = this.scores(folded);
-    const kind: SafetyKind = p.danger >= this.data.tDanger ? 'danger' : 1 - p.other >= this.data.tAny ? 'distress' : 'other';
+  classify(folded: string, tags: readonly string[] = []): { kind: SafetyKind; p: { danger: number; distress: number; other: number } } {
+    const p = this.scores(folded, tags);
+    const any = 1 - p.other;
+    const kind: SafetyKind = p.danger >= this.data.tDanger ? 'danger' : any >= this.data.tAny ? 'distress' : any >= this.data.tMaybe ? 'maybe' : 'other';
     return { kind, p };
   }
 }

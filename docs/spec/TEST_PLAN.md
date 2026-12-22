@@ -120,6 +120,9 @@ For random event sequences:
 ### 6b. Conversation threads (ADR-0102)
 `pnpm chat:check <lang>` must print 0 errors and an empty confusion list (every example wording lands on its own meaning, every opener on its own thread); its fast form runs in the normal tests (`threadsData.test.ts` per pack, the danger tests `chatDanger.test.ts`). A new topic is accepted after a blind reading: 40 learner turns in 5 to 7 food-like conversations written before the first run (`packages/packs/<lang>/test/chat-sessions/*.txt`), judged fit / acceptable / wrong by a reader; bar: at most 1 wrong in 10 turns inside a thread and no careless reply to sad or negative content.
 
+### 6c. Chat safety classifier (ADR-0105)
+`pnpm safety:eval <lang>` prints recall and false alarms on held-out ideas (rules only / classifier only / both); `--write` retrains and writes `content/chat/safety.json`. The normal tests run `safetyModel.test.ts` per pack (file size ≤ 60 KB, 30 serious lines written apart from the training data, 200 negative or unknown lines through `hear()` with 0 cheerful replies, gentle state, farewell in a serious moment, plain acknowledgements) and `packages/core/test/unit/safetyModel.test.ts`.
+
 ### 6a. Judging a self-writing chat model (ADR-0099, manual, not in CI)
 `tools/content-pipeline/llm-eval/`: 42 scripted three-turn chats per language (`scenarios.json`), `chat-eval.mjs` writes every raw reply, `analyze.py` counts rule failures; a native reader must read the replies. Bar: at most about 1 wrong reply in 20 before a model may be switched on by default. Result 22 Dec 2026: Qwen3.5 0.8B (pruned and untouched) and 2B did not pass; nothing shipped.
 

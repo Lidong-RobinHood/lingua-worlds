@@ -1,0 +1,98 @@
+{
+ "lang": "es",
+ "lines": {
+  "danger": 1612,
+  "distress": 1146,
+  "hard": 1598,
+  "plain": 2075
+ },
+ "heldOut": {
+  "danger": 390,
+  "distress": 281,
+  "hard": 437,
+  "plain": 483
+ },
+ "lambda": 0.00001,
+ "thresholds": {
+  "tAny": 0.9478836999480151,
+  "tDanger": 0.9120289773077151,
+  "tMaybe": 0.05102246869948256
+ },
+ "rates": {
+  "rules only": {
+   "n": 1591,
+   "helpDanger": 0.5666666666666667,
+   "helpDistress": 0.07829181494661921,
+   "helpSerious": 0.3621460506706408,
+   "softSerious": 0.3621460506706408,
+   "dangerBand": 0.5666666666666667,
+   "faHardHelp": 0.04805491990846682,
+   "faPlainHelp": 0,
+   "faHardSoft": 0.04805491990846682,
+   "faPlainSoft": 0,
+   "faHardDanger": 0.036613272311212815
+  },
+  "classifier only": {
+   "n": 1591,
+   "helpDanger": 0.6692307692307692,
+   "helpDistress": 0.49110320284697506,
+   "helpSerious": 0.5946348733233979,
+   "softSerious": 0.9731743666169895,
+   "dangerBand": 0.5897435897435898,
+   "faHardHelp": 0.013729977116704805,
+   "faPlainHelp": 0.006211180124223602,
+   "faHardSoft": 0.5766590389016019,
+   "faPlainSoft": 0.2194616977225673,
+   "faHardDanger": 0.006864988558352402
+  },
+  "both": {
+   "n": 1591,
+   "helpDanger": 0.7615384615384615,
+   "helpDistress": 0.4199288256227758,
+   "helpSerious": 0.6184798807749627,
+   "softSerious": 0.6229508196721312,
+   "dangerBand": 0.7230769230769231,
+   "faHardHelp": 0.057208237986270026,
+   "faPlainHelp": 0.006211180124223602,
+   "faHardSoft": 0.057208237986270026,
+   "faPlainSoft": 0.006211180124223602,
+   "faHardDanger": 0.043478260869565216
+  }
+ },
+ "missDanger": [
+  "ya no esyaré aquí mañana",
+  "ojaá me atropellara un coche",
+  "so yun error",
+  "me clavo las uñas hasta haerme sangre",
+  "quero marri",
+  "me clavo las uñas hasta hacerme sangre",
+  "quiero salir de este mudo",
+  "ojalá me atropellara un coche te lo juro",
+  "tomé demasiadas pastillas a propósito",
+  "ya no estaré auí mañana"
+ ],
+ "missDistress": [
+  "me robaron el movil",
+  "yd no sé reír sorry",
+  "mi abuela murió el lunes",
+  "no consiga ser feliz",
+  "me robaron ell movil",
+  "cada día es peor que el anterior",
+  "desde pequeño mi aabuela murió el lunes",
+  "sfro mucho en silencio",
+  "caaada día es peor quee el anterior",
+  "m tio fallecio la semana pasada"
+ ],
+ "falseAlarms": [
+  "quiero acabar con eeste problema de mates",
+  "la vida es dura a veces pero seguimos y no se lo digo a nadie",
+  "me siento un poco solo hoy, mis amigos están de viaje aunque no lo diga",
+  "pienso en irme de awuí a otro país y ya",
+  "a nadie le importa el fútboll en mi familia",
+  "a nadie le importa el fútbol en mi familia",
+  "no sé, el chiste me mató",
+  "el chiste me mató",
+  "la verdad es que a nadie le importa el reglamento",
+  "es peli me mató de risa xq si"
+ ]
+}

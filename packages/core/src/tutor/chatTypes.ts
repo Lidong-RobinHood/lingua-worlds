@@ -34,6 +34,26 @@ export interface ChatTopic {
   tries: ChatLine[];
 }
 
+/** The file a pack ships (`content/chat/safety.json`). */
+export interface SafetyModelData {
+  v: 1;
+  /** the number of hash buckets is 2^bits */
+  bits: number;
+  /** int8 → float scale of the danger and the distress vector */
+  scale: [number, number];
+  bias: [number, number];
+  /** danger when P(danger) reaches this */
+  tDanger: number;
+  /** danger or distress when 1 − P(other) reaches this */
+  tAny: number;
+  /** a softer band: 1 − P(other) reaches this but not `tAny`: a gentle, neutral line without help (the line is probably only about a bad mood) */
+  tMaybe: number;
+  /** the concept groups the tags are built from (name → words, a trailing * makes a stem), matched like the danger parts */
+  lex?: Record<string, string[]>;
+  /** base64 of 2 · 2^bits int8: the danger vector, then the distress vector */
+  w: string;
+}
+
 /** A pattern with one capture group (a name or a place); `cap` = the capture must start with a capital letter. */
 export interface ChatPattern {
   re: string;
@@ -77,7 +97,7 @@ export interface ChatCues {
 export const ABOUT_KEYS = ['real', 'breakfast', 'cook', 'alone', 'since', 'name', 'age', 'from', 'live', 'how', 'job', 'like', 'family', 'pet', 'hobby', 'food', 'weekend', 'language', 'tipFood', 'tipSee', 'secret', 'others'] as const;
 export type AboutKey = (typeof ABOUT_KEYS)[number];
 
-export const GENERAL_KEYS = ['start', 'greet', 'thanks', 'bye', 'feelGood', 'feelBad', 'yes', 'no', 'nameKnown', 'placeKnown', 'unclear', 'deflect', 'dunno', 'bridge', 'bridgeName', 'close', 'already', 'ack', 'echo', 'tries', 'negAck', 'likeAny', 'dislikeAny', 'planAny', 'pastAny', 'detailPast', 'detailPlan', 'detailLike', 'choice', 'wordAsk', 'switch', 'realModel', 'othersModel'] as const;
+export const GENERAL_KEYS = ['start', 'greet', 'thanks', 'bye', 'feelGood', 'feelBad', 'yes', 'no', 'nameKnown', 'placeKnown', 'unclear', 'deflect', 'dunno', 'bridge', 'bridgeName', 'close', 'already', 'ack', 'echo', 'tries', 'negAck', 'likeAny', 'dislikeAny', 'planAny', 'pastAny', 'detailPast', 'detailPlan', 'detailLike', 'choice', 'wordAsk', 'switch', 'realModel', 'othersModel', 'plain'] as const;
 export type GeneralKey = (typeof GENERAL_KEYS)[number];
 
 export interface ChatPersona {
@@ -112,8 +132,16 @@ export interface PackChat {
   care: ChatCare[];
   /** ADR-0102: what the thread lines of this guide must keep (register, no changing facts, no formula openings) */
   threadRules?: ThreadRules;
+  /** ADR-0105: wordings (regular expressions, case-insensitive) that make a prepared line cheerful; a line with ! also counts. Cheerful lines are used only after content the engine understood as pleasant */
+  cheer?: string[];
+  /** ADR-0105: words of everyday bad news (lost, failed, broken, ill, stolen...): a line that has one is never answered gladly, whatever else it says */
+  sour?: string[];
+  /** ADR-0105: ids of the `meanings` that are pleasant news (the partner may be glad about them) */
+  positive?: string[];
   /** safety: danger recognised from word parts and rules, not only from whole phrases (`chatDanger.ts`) */
   danger?: DangerParts;
+  /** ADR-0105: the small statistical safety classifier next to the danger rules (content/chat/safety.json, loaded with the chat) */
+  safetyModel?: SafetyModelData | undefined;
   /** ADR-0102: answers a thread step takes: words per kind of answer, the neutral reactions per kind, and sample answers the validator runs through every step */
   takes?: ChatTakes;
   /** everyday spellings read as another form before matching ("q" → "que"), `[from, to]` */

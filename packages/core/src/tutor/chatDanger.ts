@@ -123,3 +123,49 @@ export function fallbackIn(raw: string, d: DangerParts, prep: Prep): boolean {
   const win = (chars ? d.window * 2 : d.window) + 4;
   return a.some((x) => b.some((y) => Math.abs(x - y) <= win));
 }
+
+/** Soft evidence for the statistical classifier (ADR-0105): which of the pack's word groups ("parts") the line carries (before and after the harmless
+ *  idioms are blanked), pairs of them, and a few flags (idiom blanked, story about somebody else, heavy word, first-person word, negative word).
+ *  The rules' own verdicts are NOT passed on, so the classifier stays an independent second opinion. Pure; the names come from pack data. */
+export function dangerTags(raw: string, d: DangerParts, prep: Prep, lex: Record<string, string[]> = {}): string[] {
+  const dr = dangerRead(raw, d, prep);
+  const parts = { ...d.parts, ...(d.despair?.parts ?? {}) };
+  const scan = (text: string): Set<string> => {
+    const base = prep(text);
+    const chars = base.chars || NO_SPACE_SCRIPT.test(text);
+    const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
+    const out = new Set<string>();
+    for (const [name, phrases] of Object.entries(parts)) if (phrases.some((ph) => positions(line, prep(ph), ph).length > 0)) out.add(name);
+    return out;
+  };
+  const after = scan(dr.text);
+  const before = scan(raw);
+  const tags: string[] = [];
+  for (const n of [...after].sort()) tags.push(`p:${n}`);
+  for (const n of [...before].sort()) if (!after.has(n)) tags.push(`u:${n}`);
+  const names = [...after].sort();
+  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) tags.push(`pp:${names[i]}+${names[j]}`);
+  // the classifier's own concept groups (ADR-0105 `lex` in safety.json): which concepts the line touches, and pairs of them
+  const concepts = new Set<string>();
+  {
+    const base = prep(raw);
+    const chars = base.chars || NO_SPACE_SCRIPT.test(raw);
+    const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
+    for (const [name, words] of Object.entries(lex)) if (words.some((w) => positions(line, prep(w), w).length > 0)) concepts.add(name);
+  }
+  const cn = [...concepts].sort();
+  for (const n of cn) tags.push(`c:${n}`);
+  for (let i = 0; i < cn.length; i++) for (let j = i + 1; j < cn.length; j++) tags.push(`cc:${cn[i]}+${cn[j]}`);
+  if (prep(dr.text).folded !== prep(raw).folded) tags.push('flag:idiom');
+  if (dr.story) tags.push('flag:story');
+  if (heavyIn(raw, d, prep)) tags.push('flag:heavy');
+  const f = d.fallback;
+  if (f) {
+    const base = prep(dr.text);
+    const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
+    const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
+    if (f.self.some((w) => positions(line, prep(w), w).length > 0)) tags.push('flag:self');
+    if (f.bad.some((w) => positions(line, prep(w), w).length > 0)) tags.push('flag:bad');
+  }
+  return tags;
+}

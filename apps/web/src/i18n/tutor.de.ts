@@ -56,6 +56,7 @@ export const tutorDe: Record<TutorKey, string> = {
   'partner.chat.engine.prepared': "Vorbereitetes Plaudern. Funktioniert offline, ohne Schlüssel.",
   'partner.chat.engine.local': "KI-Chat auf deinem Gerät. Sie kann sich irren.",
   'partner.chat.engine.cloud': "KI-Chat mit deinem eigenen Schlüssel. Sie kann sich irren.",
+  'partner.chat.help': "Die Begleiterin ist eine Figur mit vorbereiteten Sätzen und kann in einem Notfall nicht helfen. Wenn es dir nicht gut geht, sprich mit jemandem, dem du vertraust, oder ruf die Notrufnummer deines Landes an.",
   'partner.chat.details': "Details",
   'partner.chat.details.hide': "Details ausblenden",
   'partner.chat.details.prepared': "Die Antworten sind fertige Sätze für diesen Chat. Sie folgen dem, was du schreibst, verstehen aber nicht alles, und manchmal sagt {name}, dass sie dich nicht verstanden hat. Nichts verlässt dein Gerät.",

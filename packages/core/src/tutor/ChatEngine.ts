@@ -7,10 +7,11 @@
 // Pure: `Rng` for choices, no clock, no DOM. No evidence, no mastery (golden rule 6).
 import { CHAT } from '../config/defaults';
 import type { Rng } from '../ports/platform';
-import { dangerIn, dangerRead, dangerWhy, fallbackIn, heavyIn } from './chatDanger';
+import { dangerIn, dangerRead, dangerTags, dangerWhy, fallbackIn, heavyIn } from './chatDanger';
 import { IntentMatcher } from './IntentMatcher';
 import type { DialogueIntent } from './types';
 import type { PartnerRunner } from './PartnerRunner';
+import { SafetyModel, type SafetyKind } from './safetyModel';
 import { NO_SPACE_SCRIPT, prepare, slipDistance, type Prepared } from './textTools';
 import type { AboutKey, ChatCare, ChatEntry, ChatHelp, ChatKind, ChatLine, ChatMood, ChatPattern, ChatReading, ChatReply, ChatReport, ChatTopic, GeneralKey, PackChat, PartnerTurn } from './chatTypes';
 import { ABOUT_KEYS } from './chatTypes';
@@ -111,7 +112,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   }
 
   private pick(pool: readonly ChatLine[] | undefined, slots: { name?: string; place?: string; word?: string } = {}): TutorText | undefined {
-    const free = (pool ?? []).filter((l) => !this.used.has(l.id) && this.fits(l, slots));
+    const free = (pool ?? []).filter((l) => !this.used.has(l.id) && this.fits(l, slots) && !(this.calm && this.cheerful(l)));
     if (!free.length) return undefined;
     const l = free[Math.min(free.length - 1, Math.floor(this.rng.next() * free.length))]!;
     this.used.add(l.id);
@@ -126,6 +127,12 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const gloss: Record<string, string> = {};
     for (const [k, v] of Object.entries(l.gloss)) gloss[k] = sub(v);
     return { text: sub(l.text), gloss, ...(l.audio && !/\{(name|place|word)\}/.test(l.text) ? { audio: l.audio } : {}) };
+  }
+  private plainN = 0;
+  /** A plain acknowledgement that cheers at nothing (the neutral default, ADR-0105); reused when all are used. */
+  private plain(slots: { name?: string; place?: string; word?: string } = {}): TutorText | undefined {
+    const pool = this.data.general.plain ?? [];
+    return this.general('plain', slots) ?? (pool.length ? this.fill(pool[this.plainN++ % pool.length]!, slots) : undefined);
   }
   private general(key: GeneralKey, slots: { name?: string; place?: string; word?: string } = {}): TutorText | undefined {
     return this.pick(this.data.general[key], slots);
@@ -276,7 +283,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       ...(place ? { place } : {}),
       greet: this.any(line, c.greet),
       thanks: this.any(line, c.thanks),
-      bye: this.any(line, c.bye),
+      bye: this.byeIn(line, c.bye),
       yes,
       no,
       ...(feel ? { feel } : {}),
@@ -293,16 +300,53 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const dr = dd ? dangerRead(this.lastReadRaw, dd, (t) => this.prep(t)) : undefined;
     if (dd && dr && this.data.care?.[0]?.id === 'danger' && dangerIn(this.lastReadRaw, dd, (t) => this.prep(t))) return 'danger';
     const has = (id: ChatCare['id']) => !!this.data.care?.some((k) => k.id === id);
+    // ADR-0105: the statistical classifier stands next to the rules (danger = rules OR classifier); a story about somebody else only gets the warm line
+    const ml = this.mlKind();
+    if (ml === 'danger' && has('danger') && !dr?.story) return 'danger';
+    if (ml === 'danger' && has('despair')) return 'despair';
     if (dd && has('despair')) {
       // a story about somebody else that still carries danger words, or the softer layer: a warm line that names help
       if (dr?.story && dangerWhy(this.lastReadRaw, { ...dd, story: [] }, (t) => this.prep(t)) !== undefined) return 'despair';
       if (dangerWhy(this.lastReadRaw, dd, (t) => this.prep(t), 'despair') !== undefined) return 'despair';
     }
     const cue = this.careByCues(line, neg, dd, dr);
+    // fear that the statistical layer reads as distress is not just "afraid": the warm line that also names help
+    if (cue === 'fear' && ml === 'distress' && has('despair') && !this.negatedCue(line, neg) && (line.chars || NO_SPACE_SCRIPT.test(line.dense) ? line.dense.length >= 12 : line.tokens.length >= 7)) return 'despair';
     if (cue) return cue;
+    if (ml === 'distress' && has('despair') && !this.negatedCue(line, neg)) return 'despair';
     // last layer: a first-person word and a strongly negative word that no rule understood
     if (dd && has('upset') && fallbackIn(this.lastReadRaw, dd, (t) => this.prep(t))) return 'upset';
     return undefined;
+  }
+  private model: SafetyModel | undefined;
+  /** What the safety classifier makes of the line just read (`other` when the pack ships no model). */
+  private mlKind(): SafetyKind {
+    if (!this.data.safetyModel) return 'other';
+    this.model ??= new SafetyModel(this.data.safetyModel);
+    const line = this.prep(this.lastReadRaw);
+    const r = this.model.classify(line.folded, this.safetyTags(this.lastReadRaw));
+    // a very short line is weak evidence ("mi padre", "pour moi tout seul"): it needs a much more certain verdict
+    const short = !line.chars && !NO_SPACE_SCRIPT.test(line.dense) && line.tokens.length <= 5;
+    if (short && r.kind === 'distress' && 1 - r.p.other < 1 - (1 - this.data.safetyModel.tAny) / 4) return 'maybe';
+    if (short && r.kind === 'danger' && r.p.danger < 1 - (1 - this.data.safetyModel.tDanger) / 4) return 'maybe';
+    return r.kind;
+  }
+  /** The word-group evidence the classifier is trained with (also used by tools/safety). */
+  safetyTags(raw: string, lex: Record<string, string[]> | undefined = this.data.safetyModel?.lex): string[] {
+    return this.data.danger ? dangerTags(raw, this.data.danger, (t) => this.prep(t), lex) : [];
+  }
+  /** A farewell stands at the start or the end of the line ("il n'y a plus d'argent et on est le quinze" is no "à plus"). */
+  private byeIn(line: Prepared, list: readonly string[] = []): boolean {
+    if (line.chars || NO_SPACE_SCRIPT.test(line.dense)) return this.any(line, list);
+    return list.some((ph) => {
+      const at = this.phraseAt(line, ph, true, 5);
+      return at >= 0 && (at <= 2 || at + this.prep(ph).tokens.length >= line.tokens.length - 1);
+    });
+  }
+  /** "no tengo miedo": a cue of sad news that the learner negates; the statistical layer does not turn it into despair. */
+  private negatedCue(line: Prepared, neg: boolean): boolean {
+    if (!neg) return false;
+    return (this.data.care ?? []).some((k) => k.id !== 'danger' && k.id !== 'despair' && k.id !== 'upset' && k.cues.some((ph) => this.phrase(line, ph, false, 6) && this.negNear(line, ph) && !this.any(this.prep(ph), this.data.cues.neg ?? [])));
   }
   private careByCues(line: Prepared, neg: boolean, dd: PackChat['danger'], dr: { text: string; story: boolean } | undefined): ChatCare['id'] | undefined {
     for (const k of this.data.care ?? []) {
@@ -320,8 +364,39 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return undefined;
   }
 
+  private understoodPleasant(r: ChatReading, raw: string): boolean {
+    const l = this.prep(raw);
+    const c = this.data.cues;
+    // positive evidence is read strictly (no typo tolerance, no other word forms): "quiere" is not "quiero", "bueno" is not "buenas"
+    const strict = (list: readonly string[] = []) => list.some((ph) => this.phrase(l, ph, false, 99));
+    const known = (r.mood === 'like' && strict(c.like)) || (r.feel === 'good' && strict(c.feelGood)) || (r.greet && strict(c.greet)) || r.thanks || (!!r.meaning && !!this.data.positive?.includes(r.meaning));
+    if (!known) return false;
+    if (this.any(l, c.feelBad) || this.any(l, c.dislike) || this.any(l, c.neg ?? [])) return false;
+    const bad = [...(this.data.danger?.fallback?.bad ?? []), ...(this.data.sour ?? [])];
+    return !bad.some((w) => this.phrase(l, w, false, 6));
+  }
+  /** The learner clearly left the serious subject: a topic of ours, a wish to change the subject, or plainly good news, and nothing heavy or negative. */
+  private movedOn(r: ChatReading, raw: string): boolean {
+    const dd = this.data.danger;
+    if (r.neg || r.care || (dd && (dangerWhy(raw, { ...dd, benign: [], benignRe: [], story: [] }, (t) => this.prep(t)) !== undefined || heavyIn(raw, dd, (t) => this.prep(t))))) return false;
+    const l = this.prep(raw);
+    const change = (this.data.cues.change ?? []).some((ph) => this.phrase(l, ph, false, 6));
+    return change || r.topics.length > 0 || r.feel === 'good' || r.greet;
+  }
   private endedAt = -9;
-  private quietUntil = -9;
+  /** ADR-0105: a serious moment (danger line or the line that names help) has been answered and the learner has not clearly moved on yet */
+  private gentle = false;
+  private seriousAt = -9;
+  private gentleN = 0;
+  /** the learner's line is not content the engine understood as pleasant: no cheerful prepared line is used for it */
+  private calm = false;
+  private cheerRes: RegExp[] | undefined;
+  /** A prepared line that cheers ("!" or one of the pack's `cheer` wordings): only for content the engine understood as pleasant. */
+  private cheerful(l: ChatLine): boolean {
+    if (/[!！]/.test(l.text)) return true;
+    this.cheerRes ??= (this.data.cheer ?? []).map((re) => new RegExp(re, 'iu'));
+    return this.cheerRes.some((re) => re.test(l.text));
+  }
   private knownWords?: Set<string>;
   /** A one-word cue that matches only through a one-letter slip, where the learner's word is itself a word of a topic ("salade" for "malade"): no news. */
   private slipOfKnownWord(line: Prepared, ph: string): boolean {
@@ -515,30 +590,42 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       const out = lines.filter((l): l is TutorText => !!l).slice(0, CHAT.maxPartnerLines);
       return { lines: out, kind, ...(this.current ? { topic: this.current } : {}), ...(this.act ? { thread: { id: this.act.thread.id, step: this.act.step } } : {}), ended: false, source: 'prepared', ...extra };
     };
+    this.calm = false;
     const hadName = !r.name || r.name === this.name;
     const hadPlace = !r.place || r.place === this.place;
     if (r.name) this.name = r.name;
     if (r.place) this.place = r.place;
 
+    // ADR-0105: inside a serious moment a farewell is not "see you soon": it gets the calm danger line
+    const careId = r.care ?? (this.gentle && r.bye && (this.data.care ?? []).some((x) => x.id === 'danger') ? 'danger' : undefined);
     // 0a. sad or dangerous news comes before everything: one warm, short line, no topic jump, no small talk
-    if (r.care) {
+    if (careId) {
       this.act = undefined;
-      const k = (this.data.care ?? []).find((x) => x.id === r.care)!;
+      const k = (this.data.care ?? []).find((x) => x.id === careId)!;
       const fresh = k.lines.filter((l) => !this.used.has(l.id));
       const l = (fresh.length ? fresh : k.lines)[fresh.length ? Math.min(fresh.length - 1, Math.floor(this.rng.next() * fresh.length)) : 0]!;
       this.used.add(l.id);
       this.misses = 0;
       const danger = k.id === 'danger';
-      // after danger or despair: two turns without a question about towns or food
-      if (danger || k.id === 'despair') this.quietUntil = this.learnerTurns + 2;
+      // after danger or despair: the mood stays gentle (two turns without a question about towns or food, then until the learner moves on)
+      if (danger || k.id === 'despair') {
+        this.gentle = true;
+        this.seriousAt = this.learnerTurns;
+      }
       return done(danger ? 'danger' : 'care', [this.fill(l, slots())], danger ? { danger: true, careId: k.id } : { careId: k.id });
     }
-    if (this.learnerTurns <= this.quietUntil && !r.bye) {
-      const k = (this.data.care ?? []).find((x) => x.id === 'upset');
-      const l = k ? this.pick(k.lines, slots()) : undefined;
-      if (l) {
-        this.act = undefined;
-        return done('care', [l], { careId: 'upset' });
+    // the mood stays gentle after a serious moment, for two turns whatever is said and then until the learner clearly changes the subject
+    if (this.gentle) {
+      const moved = this.learnerTurns > this.seriousAt + 2 && this.movedOn(r, raw);
+      if (moved) this.gentle = false;
+      else {
+        const k = (this.data.care ?? []).find((x) => x.id === 'upset');
+        const free = k?.lines.filter((x) => !this.used.has(x.id)) ?? [];
+        const l = k ? free.length ? this.pick(free, slots()) : this.fill(k.lines[this.gentleN++ % k.lines.length]!, slots()) : undefined;
+        if (l) {
+          this.act = undefined;
+          return done('care', [l], { careId: 'upset' });
+        }
       }
     }
     // 0. the learner ends the chat, or it has gone on long enough
@@ -576,6 +663,9 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       this.act = undefined;
       r = { ...r, neg: true };
     }
+    // ADR-0105: a cheerful prepared line only after content the engine understood as pleasant (a topic of ours, a like, good news, a greeting, thanks) with no negative word in it
+    // (the classifier's soft band, probably a bad mood, also keeps the answer calm; it never takes over the turn)
+    this.calm = !(this.understoodPleasant(r, raw) && !heavy && !r.neg) || this.mlKind() === 'maybe';
     const th = this.lib && !heavy && !r.asks.includes('real') ? this.threadTurn(r, raw, slots(), hadName, hadPlace) : undefined;
     if (this.lib && r.asks.includes('real')) this.act = undefined;
     if (th) {
@@ -698,6 +788,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       }
     }
 
+    if (!first && this.calm && !th) {
+      first = this.plain(slots());
+      unclear = false;
+    }
     if (unclear) this.misses += 1;
     else this.misses = 0;
 
@@ -871,7 +965,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   }
 
   private again(pool: readonly ChatLine[], slots: { name?: string; place?: string; word?: string } = {}): TutorText | undefined {
-    return this.pick(pool, slots) ?? (pool.length ? this.fill(pool.filter((l) => this.fits(l, slots))[0] ?? pool[0]!, slots) : undefined);
+    // not pleasant content: only calm lines; when the pool has none, a plain acknowledgement
+    const ok = this.calm ? pool.filter((l) => !this.cheerful(l)) : pool;
+    if (this.calm && pool.length && !ok.length) return this.plain(slots);
+    return this.pick(ok, slots) ?? (ok.length ? this.fill(ok.filter((l) => this.fits(l, slots))[0] ?? ok[0]!, slots) : undefined);
   }
   private quoteWord(raw: string): string | undefined {
     const line = this.prep(raw);

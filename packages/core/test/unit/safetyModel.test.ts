@@ -36,7 +36,7 @@ describe('SafetyModel', () => {
   const bits = 14;
   const toy = (): SafetyWeights => {
     // hand-made: the feature of "die" gives danger, "sad" gives distress
-    const w: SafetyWeights = { bits, danger: new Float32Array(1 << bits), distress: new Float32Array(1 << bits), biasDanger: -3, biasDistress: -3, tDanger: 0.5, tAny: 0.5 };
+    const w: SafetyWeights = { bits, danger: new Float32Array(1 << bits), distress: new Float32Array(1 << bits), biasDanger: -3, biasDistress: -3, tDanger: 0.5, tAny: 0.5, tMaybe: 0.45 };
     for (const [word, d, s] of [['die', 3, 0], ['sad', 0, 3]] as const) {
       const f = safetyFeatures(word, bits);
       f.idx.forEach((i, k) => {

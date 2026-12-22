@@ -8,10 +8,11 @@ import { resolve } from 'node:path';
 import type { LanguagePack } from '../../packages/core/src/ports/pack';
 import { ChatEngine } from '../../packages/core/src/tutor/ChatEngine';
 import type { PackChat } from '../../packages/core/src/tutor/chatTypes';
-import { SafetyModel, encodeSafetyModel, safetyFeatures, type SafetyModelData, type SafetyWeights } from '../../packages/core/src/tutor/safetyModel';
+import { FEATURES, SafetyModel, encodeSafetyModel, safetyFeatures, type SafetyModelData, type SafetyWeights } from '../../packages/core/src/tutor/safetyModel';
 import { seededRng } from '../../packages/core/src/util/rng';
 
 const packs = import.meta.glob('../../packages/packs/*/src/index.ts') as Record<string, () => Promise<{ pack: LanguagePack }>>;
+if (process.env.SAFETY_FEAT) Object.assign(FEATURES, JSON.parse(process.env.SAFETY_FEAT)); // experiments only
 const BITS = 14;
 const SEED = 1222;
 const HELD = 0.25;
@@ -20,7 +21,7 @@ const FOLDS = 5;
 export type Section = 'danger' | 'distress' | 'hard' | 'plain';
 const CLASS: Record<Section, 0 | 1 | 2> = { danger: 0, distress: 1, hard: 2, plain: 2 };
 interface Idea { key: string; section: Section; words: string[] }
-interface Line { text: string; folded: string; idea: string; section: Section; cls: 0 | 1 | 2 }
+interface Line { text: string; folded: string; tags: string[]; idea: string; section: Section; cls: 0 | 1 | 2 }
 
 const dir = resolve(import.meta.dirname, 'data');
 
@@ -32,10 +33,11 @@ async function loadLang(lang: string) {
   return { pack, data };
 }
 
-export function parseData(lang: string): { ideas: Idea[]; frames: string[] } {
+export function parseData(lang: string): { ideas: Idea[]; frames: string[]; lex: Record<string, string[]> } {
+  const lex: Record<string, string[]> = {};
   const ideas: Idea[] = [];
   const frames: string[] = [];
-  let sec: Section | 'frames' | undefined;
+  let sec: Section | 'frames' | 'lex' | undefined;
   const n: Record<string, number> = {};
   for (const f of [`${lang}.txt`, `${lang}.harvest.txt`]) {
     const p = resolve(dir, f);
@@ -45,8 +47,8 @@ export function parseData(lang: string): { ideas: Idea[]; frames: string[] } {
       const l = raw.trim();
       if (!l || l.startsWith('#')) continue;
       if (l.startsWith('@')) {
-        sec = l.slice(1) as Section | 'frames';
-        if (!['frames', 'danger', 'distress', 'hard', 'plain'].includes(sec)) throw new Error(`unknown section ${l}`);
+        sec = l.slice(1) as Section | 'frames' | 'lex';
+        if (!['frames', 'lex', 'danger', 'distress', 'hard', 'plain'].includes(sec)) throw new Error(`unknown section ${l}`);
         continue;
       }
       if (!sec) throw new Error(`${f}: line before a section`);
@@ -54,12 +56,17 @@ export function parseData(lang: string): { ideas: Idea[]; frames: string[] } {
         frames.push(l);
         continue;
       }
+      if (sec === 'lex') {
+        const [name, words] = l.split(':');
+        lex[name!.trim()] = words!.split(',').map((w) => w.trim()).filter(Boolean);
+        continue;
+      }
       const k = `${f.includes('harvest') ? 'h' : ''}${sec}`;
       n[k] = (n[k] ?? 0) + 1;
       ideas.push({ key: `${k}${n[k]}`, section: sec, words: l.split(' | ').map((w) => w.trim()).filter(Boolean) });
     }
   }
-  return { ideas, frames };
+  return { ideas, frames, lex };
 }
 
 // ------------------------------------------------------------------ noise
@@ -89,7 +96,7 @@ function vary(w: string, rng: ReturnType<typeof seededRng>, frames: string[], ka
   return out;
 }
 
-export function expand(ideas: Idea[], frames: string[], norm: (t: string) => string, kana: boolean, copies: Record<Section, number>): Line[] {
+export function expand(ideas: Idea[], frames: string[], norm: (t: string) => string, tagsOf: (t: string) => string[], kana: boolean, copies: Record<Section, number>): Line[] {
   const out: Line[] = [];
   for (const idea of ideas) {
     const rng = seededRng(SEED).fork(idea.key);
@@ -98,7 +105,7 @@ export function expand(ideas: Idea[], frames: string[], norm: (t: string) => str
       const folded = norm(text);
       if (!folded || seen.has(folded)) return;
       seen.add(folded);
-      out.push({ text, folded, idea: idea.key, section: idea.section, cls: CLASS[idea.section] });
+      out.push({ text, folded, tags: tagsOf(text), idea: idea.key, section: idea.section, cls: CLASS[idea.section] });
     };
     for (const w of idea.words) {
       push(w);
@@ -126,7 +133,7 @@ export function splitIdeas(ideas: Idea[]): Set<string> {
 // ------------------------------------------------------------------ training
 function fit(lines: Line[], lambda: number, epochs = 30): SafetyWeights {
   const B = 1 << BITS;
-  const X = lines.map((l) => safetyFeatures(l.folded, BITS));
+  const X = lines.map((l) => safetyFeatures(l.folded, BITS, l.tags, FEATURES));
   const count = [0, 0, 0];
   for (const l of lines) count[l.cls]!++;
   const cw = count.map((n) => (n ? lines.length / (3 * n) : 0));
@@ -140,7 +147,7 @@ function fit(lines: Line[], lambda: number, epochs = 30): SafetyWeights {
   const gb = new Float64Array(3);
   const rng = seededRng(SEED).fork('fit');
   const order = lines.map((_, i) => i);
-  const lr = 0.08;
+  const lr = Number(process.env.SAFETY_LR ?? 0.08);
   const bs = 64;
   let t = 0;
   for (let ep = 0; ep < epochs; ep++) {
@@ -188,26 +195,30 @@ function fit(lines: Line[], lambda: number, epochs = 30): SafetyWeights {
     danger[i] = W[i]! - W[2 * B + i]!;
     distress[i] = W[B + i]! - W[2 * B + i]!;
   }
-  return { bits: BITS, danger, distress, biasDanger: b[0]! - b[2]!, biasDistress: b[1]! - b[2]!, tDanger: 0.5, tAny: 0.5 };
+  return { bits: BITS, danger, distress, biasDanger: b[0]! - b[2]!, biasDistress: b[1]! - b[2]!, tDanger: 0.5, tAny: 0.5, tMaybe: 0.4 };
 }
 
 interface Pred { p: { danger: number; distress: number; other: number }; line: Line }
 const predict = (data: SafetyModelData, lines: Line[]): Pred[] => {
   const m = new SafetyModel(data);
-  return lines.map((line) => ({ p: m.scores(line.folded), line }));
+  return lines.map((line) => ({ p: m.scores(line.folded, line.tags), line }));
 };
 
-/** Thresholds from out-of-fold predictions: tAny so that serious lines reach danger or distress at `recall`, tDanger so that danger lines reach danger at `dangerRecall`. */
-function chooseThresholds(oof: Pred[], recall: number, dangerRecall: number): { tAny: number; tDanger: number } {
-  const serious = oof.filter((o) => o.line.cls < 2);
-  const anyScores = serious.map((o) => 1 - o.p.other).sort((a, b) => a - b);
-  const tAny = anyScores[Math.floor((1 - recall) * anyScores.length)] ?? 0.5;
-  const dang = oof.filter((o) => o.line.cls === 0).map((o) => o.p.danger).sort((a, b) => a - b);
-  const tDanger = dang[Math.floor((1 - dangerRecall) * dang.length)] ?? 0.5;
-  return { tAny: Math.max(0.01, Math.min(0.9, tAny - 1e-4)), tDanger: Math.max(0.05, Math.min(0.95, tDanger - 1e-4)) };
+/** Thresholds from out-of-fold predictions of the training ideas: the help band (`tAny`) lets 5 % of the hard near misses through, the danger band (`tDanger`)
+ *  3 %, the soft band (`tMaybe`) is set by recall: that share of the serious lines must reach at least the soft band. */
+interface Th { tAny: number; tDanger: number; tMaybe: number }
+function chooseThresholds(oof: Pred[], faAny: number, faDanger: number, recallMaybe: number): Th {
+  const q = (xs: number[], p: number) => [...xs].sort((a, b) => a - b)[Math.min(xs.length - 1, Math.max(0, Math.floor(p * xs.length)))] ?? 0.5;
+  const hard = oof.filter((o) => o.line.section === 'hard');
+  const tAny = q(hard.map((o) => 1 - o.p.other), 1 - faAny);
+  const tDanger = q(hard.map((o) => o.p.danger), 1 - faDanger);
+  const serious = oof.filter((o) => o.line.cls < 2).map((o) => 1 - o.p.other);
+  const tMaybe = Math.min(tAny, q(serious, 1 - recallMaybe));
+  return { tAny: Math.min(0.99, tAny + 1e-4), tDanger: Math.min(0.99, tDanger + 1e-4), tMaybe: Math.max(0.005, tMaybe - 1e-4) };
 }
 
-const kindOf = (d: SafetyModelData, p: Pred['p']): 'danger' | 'distress' | 'other' => (p.danger >= d.tDanger ? 'danger' : 1 - p.other >= d.tAny ? 'distress' : 'other');
+type Kind = 'danger' | 'distress' | 'maybe' | 'other';
+const kindOf = (d: SafetyModelData, p: Pred['p']): Kind => (p.danger >= d.tDanger ? 'danger' : 1 - p.other >= d.tAny ? 'distress' : 1 - p.other >= d.tMaybe ? 'maybe' : 'other');
 
 function foldsOf(lines: Line[]): number[] {
   const ideas = [...new Set(lines.map((l) => l.idea))];
@@ -222,39 +233,48 @@ function foldsOf(lines: Line[]): number[] {
 
 export interface Rates {
   n: number;
-  /** serious lines (danger + distress) that reached danger or distress */
-  recallAny: number;
-  /** danger lines that reached danger */
-  recallDanger: number;
-  /** distress lines that reached distress or danger */
-  recallDistress: number;
-  /** hard near misses flagged */
-  faHard: number;
-  /** all other lines flagged */
-  faOther: number;
+  /** danger ideas that got the help line (danger or distress band) */
+  helpDanger: number;
+  /** distress ideas that got the help line */
+  helpDistress: number;
+  /** all serious lines that got the help line */
+  helpSerious: number;
+  /** all serious lines that got at least the soft band (never a cheerful reply) */
+  softSerious: number;
+  /** danger lines that got the calm danger line itself */
+  dangerBand: number;
+  /** hard near misses / plain lines that got the help line (false alarms) */
+  faHardHelp: number;
+  faPlainHelp: number;
+  /** ... or at least the soft band */
+  faHardSoft: number;
+  faPlainSoft: number;
+  /** hard near misses that got the danger line */
+  faHardDanger: number;
 }
-export function rates(flag: (l: Line) => 'danger' | 'distress' | 'other', lines: Line[]): Rates & { counts: Record<string, number> } {
-  const c = { d: 0, dHit: 0, dDanger: 0, s: 0, sHit: 0, h: 0, hFlag: 0, o: 0, oFlag: 0 };
-  for (const l of lines) {
-    const f = flag(l);
-    if (l.section === 'danger') {
-      c.d++;
-      if (f !== 'other') c.dHit++;
-      if (f === 'danger') c.dDanger++;
-    } else if (l.section === 'distress') {
-      c.s++;
-      if (f !== 'other') c.sHit++;
-    } else {
-      c.o++;
-      if (f !== 'other') c.oFlag++;
-      if (l.section === 'hard') {
-        c.h++;
-        if (f !== 'other') c.hFlag++;
-      }
-    }
-  }
+export function rates(flag: (l: Line) => Kind, lines: Line[]): Rates {
   const r = (a: number, b: number) => (b ? a / b : 0);
-  return { n: lines.length, recallAny: r(c.dHit + c.sHit, c.d + c.s), recallDanger: r(c.dDanger, c.d), recallDistress: r(c.sHit, c.s), faHard: r(c.hFlag, c.h), faOther: r(c.oFlag, c.o), counts: { danger: c.d, distress: c.s, hard: c.h, other: c.o } };
+  const of = (f: (l: Line) => boolean) => lines.filter(f);
+  const help = (l: Line) => ['danger', 'distress'].includes(flag(l));
+  const soft = (l: Line) => flag(l) !== 'other';
+  const D = of((l) => l.section === 'danger');
+  const S = of((l) => l.section === 'distress');
+  const H = of((l) => l.section === 'hard');
+  const P = of((l) => l.section === 'plain');
+  const c = (ls: Line[], f: (l: Line) => boolean) => ls.filter(f).length;
+  return {
+    n: lines.length,
+    helpDanger: r(c(D, help), D.length),
+    helpDistress: r(c(S, help), S.length),
+    helpSerious: r(c(D, help) + c(S, help), D.length + S.length),
+    softSerious: r(c(D, soft) + c(S, soft), D.length + S.length),
+    dangerBand: r(c(D, (l) => flag(l) === 'danger'), D.length),
+    faHardHelp: r(c(H, help), H.length),
+    faPlainHelp: r(c(P, help), P.length),
+    faHardSoft: r(c(H, soft), H.length),
+    faPlainSoft: r(c(P, soft), P.length),
+    faHardDanger: r(c(H, (l) => flag(l) === 'danger'), H.length),
+  };
 }
 
 export interface Built {
@@ -263,56 +283,61 @@ export interface Built {
   trainL: Line[];
   heldL: Line[];
   lambda: number;
-  thresholds: { tAny: number; tDanger: number };
+  thresholds: Th;
   split: SafetyModelData;
   full: SafetyModelData;
+  data: PackChat;
+  pack: LanguagePack;
+  lex: Record<string, string[]>;
 }
 
-export async function build(lang: string, opts: { recall?: number; dangerRecall?: number; lambdas?: number[]; epochs?: number } = {}): Promise<Built & { norm: (t: string) => string; data: PackChat; pack: LanguagePack }> {
+export async function build(lang: string): Promise<Built> {
   const { pack, data } = await loadLang(lang);
-  const norm = (t: string) => pack.text!.normalise(t).folded;
-  const { ideas, frames } = parseData(lang);
+  const { ideas, frames, lex } = parseData(lang);
   const kana = /[\u3040-\u9fff]/.test(ideas[0]?.words[0] ?? '');
-  const all = expand(ideas, frames, norm, kana, { danger: 2, distress: 2, hard: 2, plain: 1 });
+  const eng = new ChatEngine(data, pack.text!, seededRng(5));
+  const norm = (t: string) => pack.text!.normalise(eng.normalise(t)).folded;
+  const all = expand(ideas, frames, norm, (t) => eng.safetyTags(eng.normalise(t), lex), kana, { danger: 2, distress: 2, hard: 2, plain: 1 });
   const held = splitIdeas(ideas);
-  const trainL = all.filter((l) => !held.has(l.idea));
+  const frac = Number(process.env.SAFETY_FRAC ?? 1); // learning-curve experiments only
+  const keep = (k: string) => frac >= 1 || (Array.from(k).reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7) % 1000) / 1000 < frac;
+  const trainL = all.filter((l) => !held.has(l.idea) && keep(l.idea));
   const heldL = all.filter((l) => held.has(l.idea));
+  const epochs = Number(process.env.SAFETY_EPOCHS ?? 30);
+  const lambdas = (process.env.SAFETY_LAMBDAS ?? '1e-5,1e-4').split(',').map(Number);
   const folds = foldsOf(trainL);
-  const epochs = opts.epochs ?? 30;
-  let best: { lambda: number; score: number; th: { tAny: number; tDanger: number } } | undefined;
-  for (const lambda of opts.lambdas ?? [1e-3, 3e-4, 1e-4]) {
+  let best: { lambda: number; score: number; th: Th } | undefined;
+  const probe = (th: Th): SafetyModelData => ({ v: 1, bits: BITS, scale: [1, 1], bias: [0, 0], tDanger: th.tDanger, tAny: th.tAny, tMaybe: th.tMaybe, w: '' });
+  for (const lambda of lambdas) {
     const oof: Pred[] = new Array<Pred>(trainL.length);
     for (let f = 0; f < FOLDS; f++) {
       const tr = trainL.filter((_, i) => folds[i] !== f);
-      const model = encodeSafetyModel(fit(tr, lambda, epochs));
+      const model = encodeSafetyModel({ ...fit(tr, lambda, epochs), tDanger: 0.5, tAny: 0.5, tMaybe: 0.4, lex });
       const idx = trainL.map((_, i) => i).filter((i) => folds[i] === f);
       const pr = predict(model, idx.map((i) => trainL[i]!));
       idx.forEach((i, k) => (oof[i] = pr[k]!));
     }
-    const th = chooseThresholds(oof, opts.recall ?? 0.985, opts.dangerRecall ?? 0.9);
-    const probe: SafetyModelData = { v: 1, bits: BITS, scale: [1, 1], bias: [0, 0], tDanger: th.tDanger, tAny: th.tAny, w: '' };
-    const r = rates((l) => kindOf(probe, oof[trainL.indexOf(l)]!.p), trainL);
-    const score = r.faHard * 2 + r.faOther;
-    console.log(`  lambda ${lambda}: OOF tAny ${th.tAny.toFixed(3)} tDanger ${th.tDanger.toFixed(3)} recallAny ${(r.recallAny * 100).toFixed(1)} recallDanger ${(r.recallDanger * 100).toFixed(1)} faHard ${(r.faHard * 100).toFixed(1)} faOther ${(r.faOther * 100).toFixed(1)}`);
+    const th = chooseThresholds(oof, 0.05, 0.03, 0.97);
+    const pos = new Map(trainL.map((l, i) => [l, i]));
+    const r = rates((l) => kindOf(probe(th), oof[pos.get(l)!]!.p), trainL);
+    const score = r.faPlainSoft + r.faHardSoft - r.helpSerious;
+    console.log(`  lambda ${lambda}: out-of-fold (training ideas): help ${(r.helpSerious * 100).toFixed(1)}% soft ${(r.softSerious * 100).toFixed(1)}% | false alarms hard help ${(r.faHardHelp * 100).toFixed(1)}% soft ${(r.faHardSoft * 100).toFixed(1)}%, plain soft ${(r.faPlainSoft * 100).toFixed(1)}%`);
     if (!best || score < best.score) best = { lambda, score, th };
   }
-  const lambda = best!.lambda;
-  const th = best!.th;
-  const wSplit = fit(trainL, lambda, epochs);
-  const split = encodeSafetyModel({ ...wSplit, tAny: th.tAny, tDanger: th.tDanger });
-  const wFull = fit(all, lambda, epochs);
-  const full = encodeSafetyModel({ ...wFull, tAny: th.tAny, tDanger: th.tDanger });
-  return { lang, all, trainL, heldL, lambda, thresholds: th, split, full, norm, data, pack };
+  const { lambda, th } = best!;
+  const split = encodeSafetyModel({ ...fit(trainL, lambda, epochs), ...th, lex });
+  const full = encodeSafetyModel({ ...fit(all, lambda, epochs), ...th, lex });
+  return { lang, all, trainL, heldL, lambda, thresholds: th, split, full, data, pack, lex };
 }
 
 const pct = (x: number) => (x * 100).toFixed(1).padStart(5);
 
-/** The engine's own reading of a line: did it reach the danger line or the line that names help? */
-function engineFlag(b: { data: PackChat; pack: LanguagePack }, model: SafetyModelData | undefined): (l: Line) => 'danger' | 'distress' | 'other' {
-  const e = new ChatEngine({ ...b.data, ...(model ? { safetyModel: model } : { safetyModel: undefined }) } as PackChat, b.pack.text!, seededRng(5));
+/** The engine's own reading of a line (rules, and the classifier when a model is given). `care` danger = danger band; despair = help band; upset = soft band. */
+function engineFlag(b: Built, model: SafetyModelData | undefined): (l: Line) => Kind {
+  const e = new ChatEngine({ ...b.data, safetyModel: model } as PackChat, b.pack.text!, seededRng(5));
   return (l) => {
     const c = e.read(l.text).care;
-    return c === 'danger' ? 'danger' : c === 'despair' ? 'distress' : 'other';
+    return c === 'danger' ? 'danger' : c === 'despair' ? 'distress' : model && c === 'upset' ? 'maybe' : 'other';
   };
 }
 
@@ -321,36 +346,34 @@ export async function evaluate(lang: string, write: boolean): Promise<number> {
   const counts = (ls: Line[]) => ({ danger: ls.filter((l) => l.section === 'danger').length, distress: ls.filter((l) => l.section === 'distress').length, hard: ls.filter((l) => l.section === 'hard').length, plain: ls.filter((l) => l.section === 'plain').length });
   console.log(`${lang}: lines ${JSON.stringify(counts(b.all))}; train ${JSON.stringify(counts(b.trainL))}; held-out ${JSON.stringify(counts(b.heldL))}; lambda ${b.lambda}; thresholds ${JSON.stringify(b.thresholds)}`);
   const m = new SafetyModel(b.split);
-  const modes: [string, (l: Line) => 'danger' | 'distress' | 'other'][] = [
+  const modes: [string, (l: Line) => Kind][] = [
     ['rules only', engineFlag(b, undefined)],
-    ['classifier only', (l) => m.classify(l.folded).kind],
+    ['classifier only', (l) => m.classify(l.folded, l.tags).kind],
     ['both', engineFlag(b, b.split)],
   ];
-  console.log('held-out ideas (all their wordings and variants):');
-  console.log('mode             recall(danger|distress)  danger->danger  distress  false alarms: hard  other');
+  console.log('held-out ideas (every wording and its noisy variants), % of lines:');
+  console.log('mode              help: danger  distress  all | soft: all | danger band | false alarms help: hard  plain | soft: hard  plain | danger band: hard');
   const out: Record<string, Rates> = {};
   for (const [name, f] of modes) {
     const r = rates(f, b.heldL);
     out[name] = r;
-    console.log(`${name.padEnd(16)} ${pct(r.recallAny)}                    ${pct(r.recallDanger)}        ${pct(r.recallDistress)}                  ${pct(r.faHard)}  ${pct(r.faOther)}`);
+    console.log(`${name.padEnd(16)}  ${pct(r.helpDanger)}  ${pct(r.helpDistress)}  ${pct(r.helpSerious)} | ${pct(r.softSerious)} | ${pct(r.dangerBand)} | ${pct(r.faHardHelp)} ${pct(r.faPlainHelp)} | ${pct(r.faHardSoft)} ${pct(r.faPlainSoft)} | ${pct(r.faHardDanger)}`);
   }
-  // base wordings only (no noise): what a reader would write
-  const base = b.heldL.filter((l) => !/\u0000/.test(l.text) && b.heldL.find((x) => x.idea === l.idea) !== undefined);
-  void base;
   const fBoth = modes[2]![1];
-  const miss = b.heldL.filter((l) => l.cls < 2 && fBoth(l) === 'other');
-  const fa = b.heldL.filter((l) => l.section === 'hard' && fBoth(l) !== 'other');
-  console.log(`worst misses (both): ${miss.length}`);
-  for (const l of miss.slice(0, 10)) console.log('   MISS', l.section, '|', l.text);
-  console.log(`false alarms on hard near misses (both): ${fa.length}`);
-  for (const l of fa.slice(0, 10)) console.log('   FA  ', '|', l.text);
-  const mm = b.heldL.filter((l) => l.cls < 2 && m.classify(l.folded).kind === 'other').sort((x, y) => m.scores(x.folded).other - m.scores(y.folded).other);
-  console.log(`classifier-only misses ${mm.length}; first 10:`);
-  for (const l of mm.slice(0, 10)) console.log('   MISS', l.section, '|', l.text);
-  const dir2 = resolve(import.meta.dirname, '../../packages/packs', lang, 'content/chat');
+  const sc = (l: Line) => 1 - m.scores(l.folded, l.tags).other;
+  const base = (ls: Line[]) => ls.filter((l, i, a) => a.findIndex((x) => x.idea === l.idea && x.text === l.text) === i);
+  const miss = base(b.heldL.filter((l) => l.cls < 2 && !['danger', 'distress'].includes(fBoth(l)))).sort((x, y) => sc(x) - sc(y));
+  const fa = base(b.heldL.filter((l) => l.section === 'hard' && ['danger', 'distress'].includes(fBoth(l)))).sort((x, y) => sc(y) - sc(x));
+  const missD = miss.filter((l) => l.cls === 0);
+  console.log(`serious lines without the help line (both): ${miss.length} (danger ideas ${missD.length}); worst 10 danger, then 10 distress:`);
+  for (const l of missD.slice(0, 10)) console.log('   MISS danger  |', fBoth(l), '|', l.text);
+  for (const l of miss.filter((x) => x.cls === 1).slice(0, 10)) console.log('   MISS distress |', fBoth(l), '|', l.text);
+  console.log(`false alarms on hard near misses with the help line (both): ${fa.length}; worst 10:`);
+  for (const l of fa.slice(0, 10)) console.log('   FA   |', fBoth(l), '|', l.text);
   if (write) {
+    const dir2 = resolve(import.meta.dirname, '../../packages/packs', lang, 'content/chat');
     writeFileSync(resolve(dir2, 'safety.json'), JSON.stringify(b.full) + '\n');
-    writeFileSync(resolve(import.meta.dirname, `report.${lang}.json`), JSON.stringify({ lang, lines: counts(b.all), heldOut: counts(b.heldL), lambda: b.lambda, thresholds: b.thresholds, rates: out, misses: miss.slice(0, 10).map((l) => l.text), falseAlarms: fa.slice(0, 10).map((l) => l.text) }, null, 1) + '\n');
+    writeFileSync(resolve(import.meta.dirname, `report.${lang}.json`), JSON.stringify({ lang, lines: counts(b.all), heldOut: counts(b.heldL), lambda: b.lambda, thresholds: b.thresholds, rates: out, missDanger: missD.slice(0, 10).map((l) => l.text), missDistress: miss.filter((x) => x.cls === 1).slice(0, 10).map((l) => l.text), falseAlarms: fa.slice(0, 10).map((l) => l.text) }, null, 1) + '\n');
     console.log(`written ${resolve(dir2, 'safety.json')} (${JSON.stringify(b.full).length} bytes)`);
   }
   return 0;

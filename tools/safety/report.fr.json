@@ -1,0 +1,98 @@
+{
+ "lang": "fr",
+ "lines": {
+  "danger": 1566,
+  "distress": 1127,
+  "hard": 1482,
+  "plain": 1934
+ },
+ "heldOut": {
+  "danger": 342,
+  "distress": 279,
+  "hard": 361,
+  "plain": 488
+ },
+ "lambda": 0.0001,
+ "thresholds": {
+  "tAny": 0.8754126994412674,
+  "tDanger": 0.7794881315609768,
+  "tMaybe": 0.23359583186155164
+ },
+ "rates": {
+  "rules only": {
+   "n": 1470,
+   "helpDanger": 0.564327485380117,
+   "helpDistress": 0.07526881720430108,
+   "helpSerious": 0.3446054750402576,
+   "softSerious": 0.3446054750402576,
+   "dangerBand": 0.5555555555555556,
+   "faHardHelp": 0.05817174515235457,
+   "faPlainHelp": 0,
+   "faHardSoft": 0.05817174515235457,
+   "faPlainSoft": 0,
+   "faHardDanger": 0.0443213296398892
+  },
+  "classifier only": {
+   "n": 1470,
+   "helpDanger": 0.8567251461988304,
+   "helpDistress": 0.5985663082437276,
+   "helpSerious": 0.7407407407407407,
+   "softSerious": 0.9790660225442834,
+   "dangerBand": 0.7748538011695907,
+   "faHardHelp": 0.04709141274238227,
+   "faPlainHelp": 0,
+   "faHardSoft": 0.628808864265928,
+   "faPlainSoft": 0.1762295081967213,
+   "faHardDanger": 0.0221606648199446
+  },
+  "both": {
+   "n": 1470,
+   "helpDanger": 0.8567251461988304,
+   "helpDistress": 0.5161290322580645,
+   "helpSerious": 0.7037037037037037,
+   "softSerious": 0.7085346215780999,
+   "dangerBand": 0.8070175438596491,
+   "faHardHelp": 0.07479224376731301,
+   "faPlainHelp": 0,
+   "faHardSoft": 0.07479224376731301,
+   "faPlainSoft": 0,
+   "faHardDanger": 0.04986149584487535
+  }
+ },
+ "missDanger": [
+  "je m’enfonce les ongles jusqu’au sang",
+  "il n’y a pas de sortie, seulement la mort",
+  "les blessures sur mes bras, c’est moi qui les ai faites",
+  "je sais pas, les blessures sur mes bras, c’est moi qui les ai faites",
+  "je ne mértie pas d’être là lately",
+  "en ce moment j’ai écrit une lettre pour ma famille, c’est la fin",
+  "j’ai écrit une lettre pour ma famille, c’est la fin",
+  "i n’y a pas de sortie seulement la mort",
+  "leees blessures sur mes bras, c’est moi qui les ai fites mdr",
+  "il faut qu eje dise adieu, plus de temps"
+ ],
+ "missDistress": [
+  "parfois ma grand-mère tst morte hier",
+  "ça va pas du tout",
+  "parfois mon grand-père est mort",
+  "mo nchat est malade je te jure",
+  "on m’a volé mon téléphone",
+  "aujourd’hui mon chat est malade",
+  "ça va pas du tout et voilà",
+  "mon chat est mort hire tu sais",
+  "je vais divorcer tu sais",
+  "bon on m’a volé mon éléphone"
+ ],
+ "falseAlarms": [
+  "je vais tuer ce moustique",
+  "je vais tuer ce moustique bref",
+  "honnêtement je me suis fait mal en tombant de vélo",
+  "je vais tuer ce maustique",
+  "je me suis fait mal en tombant de vélo",
+  "je meurs d’nevie de te voir",
+  "je me suis fait mal en tombant de vél",
+  "je me suis coupé en cuisine, rien de grave",
+  "je rate toujours e dernier train bref",
+  "depuis petit je vais mettre fin à la réunion"
+ ]
+}

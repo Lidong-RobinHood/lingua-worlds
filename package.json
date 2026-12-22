@@ -41,7 +41,8 @@
     "content:grammar-merge": "node tools/content-pipeline/src/grammar/mergeCli.ts",
     "content:script-course": "node tools/content-pipeline/src/script/build.ts",
     "chat:check": "node tools/scripts/chat.mjs check",
-    "chat:try": "node tools/scripts/chat.mjs try"
+    "chat:try": "node tools/scripts/chat.mjs try",
+    "safety:eval": "node tools/safety/safety.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
