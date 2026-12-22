@@ -1,0 +1,956 @@
+{
+ "version": 1,
+ "topic": "routine",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "madrugador",
+   "level": "A1",
+   "title": [
+    "Madrugar o trasnochar",
+    "Early bird or night owl",
+    "Frühaufsteher oder Nachteule",
+    "早起还是夜猫子"
+   ],
+   "opener": {
+    "examples": [
+     "soy madrugador",
+     "soy una persona de mañanas",
+     "me levanto muy temprano",
+     "soy noctámbulo",
+     "soy un búho",
+     "prefiero la noche",
+     "me gusta madrugar",
+     "no soy de mañanas",
+     "madrugo todos los días",
+     "soy de noche",
+     "me gusta la mañana temprano"
+    ],
+    "react": [
+     [
+      "Yo madrugo: el mercado a primera hora es otro mundo.",
+      "I get up early: the market at first light is another world.",
+      "Ich stehe früh auf: Der Markt frühmorgens ist eine andere Welt.",
+      "我早起：清晨的市场是另一个世界。"
+     ],
+     [
+      "¡Anda! Yo soy de las de mañana.",
+      "Well! I am a morning person.",
+      "Na so was! Ich bin ein Morgenmensch.",
+      "哟！我是早上型的人。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "madrugo",
+      "madrugar",
+      "madrugador",
+      "madrugadora",
+      "noctambulo",
+      "noctambula",
+      "buho",
+      "mananas",
+      "temprano",
+      "noche"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces las mañanas no son lo tuyo.",
+      "Then mornings are not your thing.",
+      "Dann sind Morgen nichts für dich.",
+      "那早晨不是你的菜。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Eres así desde pequeño?",
+       "Have you been like that since you were little?",
+       "Bist du schon von klein auf so?",
+       "你从小就这样吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Siempre has sido así?",
+       "Have you always been like that?",
+       "Warst du schon immer so?",
+       "你一直都是这样吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "always",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "desde pequeño",
+        "desde niño",
+        "desde pequeña",
+        "toda la vida",
+        "desde siempre",
+        "sí, desde siempre"
+       ],
+       "react": [
+        [
+         "Pues viene de fábrica.",
+         "Then it came from the factory.",
+         "Dann ist es ab Werk.",
+         "那是天生的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "changed",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no, antes no",
+        "he cambiado",
+        "antes era diferente",
+        "no, cambió con el trabajo",
+        "no, desde hace poco",
+        "antes no madrugaba",
+        "no, ahora sí"
+       ],
+       "react": [
+        [
+         "Ya, la vida cambia los horarios.",
+         "Yes, life changes timetables.",
+         "Ja, das Leben ändert die Zeiten.",
+         "嗯，生活会改变作息。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Yo soy así desde niña, mi abuela también.",
+       "I have been like that since a girl, my grandmother too.",
+       "Ich bin so, seit ich klein bin, meine Oma auch.",
+       "我从小就这样，我奶奶也是。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ajá, eso explica algo.",
+       "Aha, that explains something.",
+       "Aha, das erklärt etwas.",
+       "嗯，这就说得通了。"
+      ],
+      [
+       "En mi familia se discute quién es de mañanas y quién no.",
+       "In my family there is a debate about who is a morning person.",
+       "In meiner Familie wird gestritten, wer ein Morgenmensch ist.",
+       "我家总在争谁是早起的人。"
+      ],
+      [
+       "Al final el cuerpo manda, haga uno lo que haga.",
+       "In the end the body decides, whatever one does.",
+       "Am Ende bestimmt der Körper, was man auch tut.",
+       "到头来是身体说了算。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué haces a esa hora?",
+       "And what do you do at that hour?",
+       "Und was machst du zu dieser Zeit?",
+       "那个时间你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te gusta hacer cuando casi nadie está despierto?",
+       "What do you like to do when almost nobody is awake?",
+       "Was machst du gern, wenn fast niemand wach ist?",
+       "几乎没人醒着的时候你喜欢做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "quiet",
+       "examples": [
+        "leo",
+        "leo un libro",
+        "disfruto del silencio",
+        "estoy tranquilo",
+        "estoy tranquila",
+        "me tomo un café tranquilo",
+        "no hago nada",
+        "medito"
+       ],
+       "react": [
+        [
+         "Silencio y un libro, buen reparto.",
+         "Silence and a book, a good deal.",
+         "Stille und ein Buch, ein guter Handel.",
+         "安静加一本书，这样分配不错。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "trabajo",
+        "estudio",
+        "hago deporte",
+        "salgo a correr",
+        "corro",
+        "hago ejercicio",
+        "hago yoga",
+        "salgo a caminar"
+       ],
+       "react": [
+        [
+         "Tan temprano, qué disciplina.",
+         "So early, what discipline.",
+         "So früh, was für eine Disziplin.",
+         "这么早，好自律。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "screen",
+       "examples": [
+        "veo la tele",
+        "veo series",
+        "juego",
+        "juego a videojuegos",
+        "miro el móvil",
+        "chateo",
+        "veo vídeos",
+        "veo una película"
+       ],
+       "react": [
+        [
+         "A esa hora el mundo es de las pantallas.",
+         "At that hour the world belongs to the screens.",
+         "Zu dieser Zeit gehört die Welt den Bildschirmen.",
+         "那个时间世界属于屏幕。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "desayuno",
+        "preparo el desayuno",
+        "cocino",
+        "ceno tarde",
+        "ceno",
+        "tomo un café",
+        "como algo",
+        "hago café"
+       ],
+       "react": [
+        [
+         "Una taza en silencio no se discute.",
+         "A cup in silence is not up for debate.",
+         "Eine Tasse in Stille steht nicht zur Debatte.",
+         "安静地喝一杯，没什么好争的。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "A esa hora yo oigo cómo abren los puestos del mercado.",
+       "At that hour I hear the market stalls opening.",
+       "Zu dieser Zeit höre ich, wie die Marktstände öffnen.",
+       "那时候我能听到市场摊位开张。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Mm, interesante.",
+       "Mm, interesting.",
+       "Mm, interessant.",
+       "嗯，有意思。"
+      ],
+      [
+       "A mí a esa hora me suena la calle de otra manera.",
+       "At that hour the street sounds different to me.",
+       "Um diese Zeit klingt die Straße für mich anders.",
+       "那个时候，街道在我听来不一样。"
+      ],
+      [
+       "Es un rato que casi nadie comparte, y se nota.",
+       "It is a time almost nobody shares, and you can tell.",
+       "Das ist eine Zeit, die fast niemand teilt, und man merkt es.",
+       "那是几乎没人共享的时间，能感觉到。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "siesta",
+   "level": "A1",
+   "title": [
+    "La siesta",
+    "The nap",
+    "Das Mittagsschläfchen",
+    "午睡"
+   ],
+   "opener": {
+    "examples": [
+     "después de comer echo una siesta",
+     "me gusta la siesta",
+     "duermo la siesta todos los días",
+     "no duermo la siesta",
+     "los domingos duermo siesta",
+     "la siesta es sagrada",
+     "hago una siesta corta",
+     "echo una siesta en el sofá",
+     "no me gusta la siesta",
+     "me encanta la siesta",
+     "la siesta es mi mejor momento"
+    ],
+    "react": [
+     [
+      "Yo la siesta solo la hago los domingos, en el sofá.",
+      "I only nap on Sundays, on the sofa.",
+      "Ich mache nur sonntags Siesta, auf dem Sofa.",
+      "我只在周日午睡，在沙发上。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "siesta"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces aguantas el día de un tirón.",
+      "Then you manage the day in one go.",
+      "Dann hältst du den Tag in einem Zug durch.",
+      "那你是一口气撑过一天。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué haces después de comer?",
+       "And what do you do after lunch?",
+       "Und was machst du nach dem Mittagessen?",
+       "午饭后你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué haces cuando acabas de comer?",
+       "What do you do when you finish eating?",
+       "Was machst du, wenn du mit dem Essen fertig bist?",
+       "吃完饭你做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "rest",
+       "examples": [
+        "descanso",
+        "me echo un rato",
+        "reposo",
+        "me tumbo",
+        "me relajo",
+        "duermo un poco",
+        "me siento",
+        "descanso un rato"
+       ],
+       "react": [
+        [
+         "Un rato horizontal, lo recomiendo.",
+         "A while horizontal, I recommend it.",
+         "Eine Weile liegen, kann ich empfehlen.",
+         "躺一会儿，我推荐。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "vuelvo al trabajo",
+        "trabajo",
+        "sigo trabajando",
+        "estudio",
+        "hago recados",
+        "salgo a pasear",
+        "voy a clase",
+        "limpio"
+       ],
+       "react": [
+        [
+         "Con el estómago lleno, a seguir.",
+         "With a full stomach, carry on.",
+         "Mit vollem Bauch geht es weiter.",
+         "肚子饱了，继续干。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tv",
+       "examples": [
+        "veo la tele",
+        "veo una serie",
+        "leo",
+        "miro el móvil",
+        "hablo con mi familia",
+        "escucho música",
+        "juego",
+        "veo vídeos"
+       ],
+       "react": [
+        [
+         "Una serie y la sobremesa, un clásico.",
+         "A series and the after-lunch chat, a classic.",
+         "Eine Serie und die Sobremesa, ein Klassiker.",
+         "一部剧加饭后闲坐，经典。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo friego los platos y me siento a leer.",
+       "I wash the dishes and sit down to read.",
+       "Ich spüle ab und setze mich zum Lesen hin.",
+       "我洗碗，然后坐下看书。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya, normal.",
+       "Yes, normal.",
+       "Ja, normal.",
+       "嗯，正常。"
+      ],
+      [
+       "Después de comer, el reloj va más despacio.",
+       "After lunch, the clock goes slower.",
+       "Nach dem Essen läuft die Uhr langsamer.",
+       "饭后时钟走得更慢。"
+      ],
+      [
+       "Un rato así se aprovecha de mil maneras.",
+       "A time like that is used in a thousand ways.",
+       "Eine solche Zeit kann man auf tausend Arten nutzen.",
+       "这样的时间有上千种用法。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Dónde te gusta descansar?",
+       "Where do you like to rest?",
+       "Wo ruhst du dich gern aus?",
+       "你喜欢在哪里休息？"
+      ]
+     ],
+     "again": [
+      [
+       "¿En qué sitio descansas mejor?",
+       "In which place do you rest best?",
+       "An welchem Ort ruhst du dich am besten aus?",
+       "你在哪里休息得最好？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sofa",
+       "examples": [
+        "en el sofá",
+        "el sofá",
+        "en el salón",
+        "en un sillón",
+        "en el sillón",
+        "en el comedor",
+        "sentado",
+        "sentada"
+       ],
+       "react": [
+        [
+         "El sofá, ese gran amigo.",
+         "The sofa, that great friend.",
+         "Das Sofa, dieser große Freund.",
+         "沙发，那个好朋友。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bed",
+       "examples": [
+        "en la cama",
+        "mi cama",
+        "en mi cuarto",
+        "en mi habitación",
+        "en la hamaca",
+        "en la hamaca del jardín",
+        "en mi dormitorio",
+        "tumbado"
+       ],
+       "react": [
+        [
+         "La cama siempre gana.",
+         "The bed always wins.",
+         "Das Bett gewinnt immer.",
+         "床永远赢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "en la playa",
+        "en el parque",
+        "en el jardín",
+        "en la terraza",
+        "fuera",
+        "en el trabajo",
+        "en la oficina",
+        "en el coche"
+       ],
+       "react": [
+        [
+         "En el parque, vaya lujo.",
+         "In the park, what luxury.",
+         "Im Park, was für ein Luxus.",
+         "在公园里，真奢侈。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Yo descanso en el sofá, con los pies en alto.",
+       "I rest on the sofa, with my feet up.",
+       "Ich ruhe mich auf dem Sofa aus, mit hochgelegten Füßen.",
+       "我在沙发上休息，脚抬高。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "¡Ah! Buen sitio.",
+       "Ah! Good spot.",
+       "Ah! Guter Platz.",
+       "啊！好位置。"
+      ],
+      [
+       "El sitio influye más de lo que parece.",
+       "The spot matters more than it seems.",
+       "Der Platz spielt eine größere Rolle, als es scheint.",
+       "位置比看上去重要。"
+      ],
+      [
+       "Yo ya me estoy imaginando ahí contigo.",
+       "I am already imagining myself there with you.",
+       "Ich stelle mir schon vor, dort bei dir zu sein.",
+       "我已经在想象自己在你那儿了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tarde-noche",
+   "level": "A1",
+   "title": [
+    "La noche en casa",
+    "The evening at home",
+    "Der Abend zu Hause",
+    "晚上在家"
+   ],
+   "opener": {
+    "examples": [
+     "por la noche veo la tele",
+     "por la noche leo un libro",
+     "por la noche ceno y descanso",
+     "después de cenar veo una serie",
+     "por las noches escucho música",
+     "por la noche hablo con mi familia",
+     "por la noche no hago mucho",
+     "por la noche cocino",
+     "por la noche me ducho y ceno",
+     "por las noches leo"
+    ],
+    "react": [
+     [
+      "Yo por la noche leo un rato en el sofá.",
+      "In the evening I read a while on the sofa.",
+      "Abends lese ich eine Weile auf dem Sofa.",
+      "我晚上在沙发上看会儿书。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "noche",
+      "noches",
+      "cenar",
+      "cena"
+     ],
+     [
+      "veo",
+      "leo",
+      "ceno",
+      "tele",
+      "serie",
+      "musica",
+      "descanso",
+      "ducho",
+      "cocino",
+      "hablo"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿A qué hora cenas?",
+       "At what time do you have dinner?",
+       "Um wie viel Uhr isst du zu Abend?",
+       "你几点吃晚饭？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cenas pronto o tarde?",
+       "Do you eat dinner early or late?",
+       "Isst du früh oder spät zu Abend?",
+       "你晚饭吃得早还是晚？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "early",
+       "examples": [
+        "pronto",
+        "temprano",
+        "a las seis",
+        "a las siete",
+        "a las ocho",
+        "sobre las siete",
+        "muy pronto",
+        "a las siete y media"
+       ],
+       "react": [
+        [
+         "¡Pronto! Y la noche se hace larga.",
+         "Early! And the evening gets long.",
+         "Früh! Und der Abend wird lang.",
+         "好早！晚上就变长了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "late",
+       "examples": [
+        "tarde",
+        "muy tarde",
+        "a las diez",
+        "a las nueve",
+        "sobre las diez",
+        "a las nueve y media",
+        "a las once",
+        "después de las nueve"
+       ],
+       "react": [
+        [
+         "Cena de verano, aunque sea invierno.",
+         "A summer dinner, even in winter.",
+         "Ein Sommerabendessen, auch im Winter.",
+         "像夏天的晚餐，哪怕是冬天。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "whenever",
+       "examples": [
+        "depende",
+        "según el día",
+        "cuando puedo",
+        "cuando tengo hambre",
+        "cuando llego",
+        "no tengo hora",
+        "a veces pronto, a veces tarde",
+        "sin hora fija"
+       ],
+       "react": [
+        [
+         "Sin hora fija, ¡qué libertad!",
+         "No fixed time, what freedom!",
+         "Ohne feste Zeit, was für eine Freiheit!",
+         "没有固定时间，好自由！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo ceno tarde, como casi todos aquí.",
+       "I have dinner late, like almost everybody here.",
+       "Ich esse spät zu Abend, wie fast alle hier.",
+       "我吃得晚，这里几乎人人都这样。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ah, mira.",
+       "Ah, look.",
+       "Ach, schau.",
+       "哦，瞧。"
+      ],
+      [
+       "Aquí cenar a las diez es de lo más normal.",
+       "Here having dinner at ten is perfectly normal.",
+       "Hier ist Abendessen um zehn ganz normal.",
+       "在这儿十点吃晚饭再正常不过。"
+      ],
+      [
+       "Según cuándo se cene, la noche se vive distinto.",
+       "Depending on when you eat, the evening feels different.",
+       "Je nachdem, wann man isst, fühlt sich der Abend anders an.",
+       "晚饭吃得早晚，夜晚的感觉就不同。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Estás cansado a esa hora o tienes energía?",
+       "Are you tired at that hour or do you have energy?",
+       "Bist du um diese Zeit müde oder hast du Energie?",
+       "那个时候你累还是有精神？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo te sientes por la noche?",
+       "How do you feel in the evening?",
+       "Wie fühlst du dich abends?",
+       "晚上你感觉怎么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "tired",
+       "examples": [
+        "cansado",
+        "cansada",
+        "estoy cansado",
+        "estoy cansada",
+        "muy cansado",
+        "sin energía",
+        "estoy agotado",
+        "estoy hecho polvo"
+       ],
+       "react": [
+        [
+         "Normal, después de todo el día.",
+         "Normal, after the whole day.",
+         "Normal, nach dem ganzen Tag.",
+         "正常，忙了一整天。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "energy",
+       "examples": [
+        "con energía",
+        "tengo energía",
+        "estoy bien",
+        "estoy activo",
+        "estoy activa",
+        "me siento bien",
+        "tengo ganas",
+        "tengo ganas de salir"
+       ],
+       "react": [
+        [
+         "¡Ánimo para la noche!",
+         "Energy for the evening!",
+         "Schwung für den Abend!",
+         "晚上精力充沛！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "depende",
+        "regular",
+        "según el día",
+        "más o menos",
+        "un poco cansado",
+        "un poco cansada",
+        "a veces sí",
+        "unas noches sí, otras no"
+       ],
+       "react": [
+        [
+         "Más o menos, como casi todos.",
+         "More or less, like almost everyone.",
+         "Mehr oder weniger, wie fast alle.",
+         "差不多，大多数人都这样。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo por la noche estoy bien, pero sin ganas de salir.",
+       "In the evening I am fine, but not in the mood to go out.",
+       "Abends geht es mir gut, aber ich habe keine Lust auszugehen.",
+       "晚上我状态不错，但不想出门。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pues sí, ya ves.",
+       "Well yes, you see.",
+       "Ja, siehst du.",
+       "是啊，你看。"
+      ],
+      [
+       "Una noche tranquila se agradece después del día.",
+       "A quiet evening is welcome after the day.",
+       "Ein ruhiger Abend tut nach dem Tag gut.",
+       "忙了一天，安静的晚上让人感激。"
+      ],
+      [
+       "Algunos días la energía llega justo al sentarse.",
+       "Some days the energy comes right when you sit down.",
+       "An manchen Tagen kommt die Energie genau beim Hinsetzen.",
+       "有些日子，一坐下来才来精神。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
