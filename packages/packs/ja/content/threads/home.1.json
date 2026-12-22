@@ -1,0 +1,1184 @@
+{
+ "version": 1,
+ "topic": "home",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "ie",
+   "level": "A1",
+   "title": [
+    "私の家",
+    "My home",
+    "Mein Zuhause",
+    "我的家"
+   ],
+   "opener": {
+    "examples": [
+     "小さい家が好きです",
+     "古い家です",
+     "アパートです",
+     "私の家は大きいです",
+     "マンションの家です",
+     "新しい家です",
+     "いえは小さいです",
+     "家がすきです",
+     "うちは広いです"
+    ],
+    "react": [
+     [
+      "どんな家か、聞いてみたいです。",
+      "I would like to hear about your home.",
+      "Ich möchte gern hören, wie dein Zuhause ist.",
+      "我想听听你家是什么样子。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "家",
+      "うち",
+      "アパート",
+      "マンション",
+      "いえ",
+      "住まい"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな家ですか？",
+       "What kind of home is it?",
+       "Was für ein Zuhause ist es?",
+       "是什么样的家？"
+      ]
+     ],
+     "again": [
+      [
+       "家は、どんな感じですか？",
+       "What is the home like?",
+       "Wie ist das Zuhause?",
+       "家是什么感觉？"
+      ]
+     ],
+     "takes": [
+      "feeling",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "small",
+       "examples": [
+        "小さいです",
+        "ちいさいです",
+        "せまいです",
+        "小さな家です",
+        "ふつうです",
+        "こじんまりしています"
+       ],
+       "react": [
+        [
+         "小さな家は、手が届いて、気持ちがいいですね。",
+         "A small home is within reach and pleasant.",
+         "Ein kleines Zuhause ist überschaubar und angenehm.",
+         "小房子什么都够得着，很舒服。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "big",
+       "examples": [
+        "大きいです",
+        "ひろいです",
+        "広いです",
+        "とても大きいです",
+        "おおきいです",
+        "広くて明るいです"
+       ],
+       "react": [
+        [
+         "広い家は、掃除が大変そうですね。",
+         "A big home sounds like a lot of cleaning.",
+         "Ein großes Haus bedeutet wohl viel Putzarbeit.",
+         "房子大，打扫起来一定很辛苦。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "old",
+       "examples": [
+        "古いです",
+        "新しいです",
+        "古い家です",
+        "新しい家です",
+        "ふるいです",
+        "古いけど好きです"
+       ],
+       "react": [
+        [
+         "古い家には、時間の音がありますね。",
+         "An old home has the sound of time.",
+         "Ein altes Haus hat den Klang der Zeit.",
+         "老房子里有时间的声音。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の家は、小さくて古い家です。",
+       "My home is small and old.",
+       "Mein Zuhause ist klein und alt.",
+       "我的家又小又旧。"
+      ]
+     ],
+     "taken": [
+      [
+       "家には、その人の暮らしが出ますね。",
+       "A home shows the life of its person.",
+       "Ein Zuhause zeigt das Leben seines Menschen.",
+       "家里能看出一个人的生活。"
+      ],
+      [
+       "聞くと、少し見えてきます。",
+       "Hearing it, I can begin to see it.",
+       "Beim Zuhören sehe ich es allmählich vor mir.",
+       "听着听着，慢慢能想象出来。"
+      ],
+      [
+       "家の話は、いつ聞いても楽しいです。",
+       "Talk about homes is always fun.",
+       "Gespräche über das Zuhause sind immer schön.",
+       "聊家里的事，什么时候都有意思。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "だれと住んでいますか？",
+       "Who do you live with?",
+       "Mit wem wohnst du?",
+       "你和谁一起住？"
+      ]
+     ],
+     "again": [
+      [
+       "ひとりで住んでいますか？",
+       "Do you live alone?",
+       "Wohnst du allein?",
+       "你一个人住吗？"
+      ]
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人暮らしです",
+        "ひとりで住んでいます",
+        "私だけです",
+        "一人です",
+        "はい"
+       ],
+       "react": [
+        [
+         "ひとり暮らしは、自由ですね。",
+         "Living alone means freedom.",
+         "Allein zu wohnen bedeutet Freiheit.",
+         "一个人住，很自由。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "家族です",
+        "母と住んでいます",
+        "両親と住んでいます",
+        "家族といっしょです",
+        "きょうだいと住んでいます",
+        "いいえ"
+       ],
+       "react": [
+        [
+         "家族がいると、家に声がありますね。",
+         "With family, the house has voices.",
+         "Mit Familie hat das Haus Stimmen.",
+         "有家人在，家里就有声音。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "友だちです",
+        "ルームメイトです",
+        "犬と住んでいます",
+        "猫です",
+        "同僚です",
+        "友だちと住んでいます"
+       ],
+       "react": [
+        [
+         "友だちと住むのも、楽しそうですね。",
+         "Living with friends sounds fun.",
+         "Mit Freunden zu wohnen, klingt lustig.",
+         "和朋友住在一起，感觉很有趣。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、ひとりで住んでいますが、近所の人がよく来ます。",
+       "I live alone, but neighbours often drop by.",
+       "Ich wohne allein, aber Nachbarn kommen oft vorbei.",
+       "我一个人住，但邻居常来串门。"
+      ]
+     ],
+     "taken": [
+      [
+       "住む人数で、家の音が変わりますね。",
+       "The sound of a home changes with who lives in it.",
+       "Je nach Zahl der Bewohner klingt ein Haus anders.",
+       "一起住的人不同，家里的声音也不同。"
+      ],
+      [
+       "暮らし方は、人それぞれですね。",
+       "Ways of living differ.",
+       "Wohnformen sind verschieden.",
+       "生活方式因人而异。"
+      ],
+      [
+       "だれと住むかは、大切なことですね。",
+       "Who you live with matters.",
+       "Mit wem man wohnt, ist wichtig.",
+       "和谁住，是件重要的事。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "好きなところは、どこですか？",
+       "Which spot do you like?",
+       "Welcher Ort gefällt dir?",
+       "你最喜欢哪个地方？"
+      ]
+     ],
+     "again": [
+      [
+       "家で、どこがいちばん好きですか？",
+       "Where in the home do you like most?",
+       "Wo im Haus gefällt es dir am besten?",
+       "在家里最喜欢哪里？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "kitchen",
+       "examples": [
+        "台所です",
+        "キッチンです",
+        "食べるところです",
+        "食卓です",
+        "だいどころです",
+        "台所がいいです"
+       ],
+       "react": [
+        [
+         "台所は、家の真ん中ですね。",
+         "The kitchen is the heart of the home.",
+         "Die Küche ist die Mitte des Hauses.",
+         "厨房是家的中心。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "window",
+       "examples": [
+        "窓のそばです",
+        "窓です",
+        "ベランダです",
+        "庭です",
+        "縁側です",
+        "外が見えるところです"
+       ],
+       "react": [
+        [
+         "外の光が入る場所は、落ち着きますね。",
+         "A place with outside light is calming.",
+         "Ein Ort mit Tageslicht beruhigt.",
+         "有外面光线照进来的地方，让人安心。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "room",
+       "examples": [
+        "自分の部屋です",
+        "ベッドです",
+        "ソファです",
+        "部屋です",
+        "寝室です",
+        "リビングです",
+        "机の前です"
+       ],
+       "react": [
+        [
+         "自分の場所があるのは、いいことです。",
+         "Having a place of your own is a good thing.",
+         "Einen eigenen Platz zu haben, ist schön.",
+         "有自己的位置，是件好事。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さな縁側が好きです。",
+       "I like my small veranda.",
+       "Ich mag meine kleine Veranda.",
+       "我喜欢家里的小走廊。"
+      ]
+     ],
+     "taken": [
+      [
+       "好きな場所は、毎日の居場所ですね。",
+       "A favourite spot is your daily place.",
+       "Ein Lieblingsplatz ist der tägliche Aufenthaltsort.",
+       "最喜欢的地方，就是每天待的地方。"
+      ],
+      [
+       "その場所で過ごす姿が、目に浮かびます。",
+       "I can picture you spending time there.",
+       "Ich sehe dich dort sitzen.",
+       "我能想象你在那里的样子。"
+      ],
+      [
+       "どの家にも、そういう場所がありますよね。",
+       "Every home has such a place.",
+       "Jedes Zuhause hat so einen Platz.",
+       "每个家里都有这样一个地方。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heya",
+   "level": "A1",
+   "title": [
+    "私の部屋",
+    "My room",
+    "Mein Zimmer",
+    "我的房间"
+   ],
+   "opener": {
+    "examples": [
+     "私の部屋は小さいです",
+     "部屋にベッドと机があります",
+     "部屋が好きです",
+     "自分の部屋があります",
+     "部屋はきれいです",
+     "へやはしずかです",
+     "部屋がちらかっています",
+     "今、部屋にいます",
+     "部屋は二階です"
+    ],
+    "react": [
+     [
+      "自分の部屋は、いちばん落ち着く場所ですね。",
+      "Your own room is the most relaxing place.",
+      "Das eigene Zimmer ist der ruhigste Ort.",
+      "自己的房间，是最让人安心的地方。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "部屋",
+      "へや",
+      "寝室",
+      "しんしつ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "部屋に、何がありますか？",
+       "What is in your room?",
+       "Was ist in deinem Zimmer?",
+       "房间里有什么？"
+      ]
+     ],
+     "again": [
+      [
+       "部屋には、何が入っていますか？",
+       "What is inside it?",
+       "Was ist darin?",
+       "房间里有什么东西？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "furn",
+       "examples": [
+        "ベッドと机です",
+        "ベッドです",
+        "机と本棚です",
+        "いすです",
+        "テーブルです",
+        "ソファです",
+        "ベッドとつくえです"
+       ],
+       "react": [
+        [
+         "ベッドと机があれば、まず十分ですね。",
+         "A bed and a desk are enough to start.",
+         "Bett und Tisch genügen erst einmal.",
+         "有床和桌子，首先就够了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "things",
+       "examples": [
+        "本がたくさんあります",
+        "本です",
+        "服です",
+        "ものがたくさんあります",
+        "楽器です",
+        "ゲームです",
+        "花です"
+       ],
+       "react": [
+        [
+         "好きなものがあると、部屋に表情が出ますね。",
+         "Things you love give the room a face.",
+         "Lieblingsdinge geben dem Zimmer ein Gesicht.",
+         "有喜欢的东西，房间就有了表情。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "little",
+       "examples": [
+        "あまりありません",
+        "何もありません",
+        "ほとんど何もありません",
+        "少しだけです",
+        "ものが少ないです",
+        "すっきりしています"
+       ],
+       "react": [
+        [
+         "すっきりした部屋は、頭も休まりますね。",
+         "A clear room rests the mind too.",
+         "Ein aufgeräumtes Zimmer beruhigt auch den Kopf.",
+         "整洁的房间，让头脑也能休息。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の部屋には、畳と小さな机があります。",
+       "My room has tatami and a small desk.",
+       "In meinem Zimmer sind Tatami und ein kleiner Tisch.",
+       "我的房间里有榻榻米和一张小桌子。"
+      ]
+     ],
+     "taken": [
+      [
+       "部屋の中は、その人らしさが出ますね。",
+       "A room shows its person.",
+       "Ein Zimmer zeigt die Persönlichkeit.",
+       "房间里能看出一个人的风格。"
+      ],
+      [
+       "部屋の様子が、少し分かりました。",
+       "I get a little picture of the room.",
+       "Ich habe nun ein kleines Bild vom Zimmer.",
+       "我对你的房间有点了解了。"
+      ],
+      [
+       "置くものは、人によって全然違いますね。",
+       "What people put in a room differs completely.",
+       "Was man im Zimmer hat, ist ganz verschieden.",
+       "房间里放什么，各人完全不同。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "きれいですか？",
+       "Is it tidy?",
+       "Ist es aufgeräumt?",
+       "整洁吗？"
+      ]
+     ],
+     "again": [
+      [
+       "部屋は、片づいていますか？",
+       "Is the room in order?",
+       "Ist das Zimmer in Ordnung?",
+       "房间收拾好了吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "tidy",
+       "examples": [
+        "はい、きれいです",
+        "はい",
+        "きれいです",
+        "片づいています",
+        "いつもきれいです",
+        "だいたいきれいです"
+       ],
+       "react": [
+        [
+         "片づいた部屋は、気持ちがいいですね。",
+         "A tidy room feels good.",
+         "Ein aufgeräumtes Zimmer fühlt sich gut an.",
+         "收拾好的房间，让人心情舒畅。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "messy",
+       "examples": [
+        "いいえ",
+        "ちらかっています",
+        "きたないです",
+        "あまりきれいではありません",
+        "ぐちゃぐちゃです",
+        "ものが多いです"
+       ],
+       "react": [
+        [
+         "ちらかっていても、どこに何があるか分かりますよね。",
+         "Even messy, you know where things are.",
+         "Auch im Chaos weiß man, wo was liegt.",
+         "虽然乱，但东西在哪里自己是知道的。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私の部屋は、だいたいきれいです。",
+       "My room is mostly tidy.",
+       "Mein Zimmer ist meistens ordentlich.",
+       "我的房间大体上很整洁。"
+      ]
+     ],
+     "taken": [
+      [
+       "部屋の状態は、その日の気持ちに似ますね。",
+       "The state of a room matches the day's mood.",
+       "Der Zustand des Zimmers gleicht der Tagesstimmung.",
+       "房间的样子，就像当天的心情。"
+      ],
+      [
+       "きれいかどうかは、人それぞれですね。",
+       "Tidiness is a personal thing.",
+       "Wie ordentlich es ist, ist verschieden.",
+       "整不整洁，因人而异。"
+      ],
+      [
+       "それも、その人の暮らし方ですね。",
+       "That is a way of living too.",
+       "Auch das ist eine Art zu leben.",
+       "这也是那个人的生活方式。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "部屋で、何をしますか？",
+       "What do you do in your room?",
+       "Was machst du in deinem Zimmer?",
+       "你在房间里做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "部屋では、何をして過ごしますか？",
+       "How do you spend time in it?",
+       "Was machst du dort so?",
+       "在房间里怎么度过？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "rest",
+       "examples": [
+        "寝ます",
+        "休みます",
+        "ゆっくりします",
+        "ごろごろします",
+        "昼寝をします",
+        "のんびりします"
+       ],
+       "react": [
+        [
+         "何もしない時間は、いい休みですね。",
+         "Doing nothing is good rest.",
+         "Nichtstun ist gute Erholung.",
+         "什么都不做的时间，是很好的休息。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "hobby",
+       "examples": [
+        "本を読みます",
+        "音楽を聞きます",
+        "ゲームをします",
+        "絵をかきます",
+        "映画を見ます",
+        "ギターをひきます",
+        "日記を書きます"
+       ],
+       "react": [
+        [
+         "部屋で好きなことをする時間は、いいですね。",
+         "Time for your hobby in your own room is good.",
+         "Zeit für Hobbys im eigenen Zimmer ist schön.",
+         "在房间里做喜欢的事，很惬意。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "勉強します",
+        "仕事をします",
+        "宿題をします",
+        "パソコンを使います",
+        "机に向かいます",
+        "メールを書きます"
+       ],
+       "react": [
+        [
+         "落ち着く部屋だと、集中できますよね。",
+         "In a calm room you can concentrate.",
+         "In einem ruhigen Zimmer kann man sich konzentrieren.",
+         "在安静的房间里，能专心。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、部屋で本を読んだり、日記を書いたりします。",
+       "In my room I read and write in my diary.",
+       "In meinem Zimmer lese ich oder schreibe Tagebuch.",
+       "我在房间里看书，写日记。"
+      ]
+     ],
+     "taken": [
+      [
+       "部屋での時間は、一日の大切な一部ですね。",
+       "Time in your room is an important part of the day.",
+       "Die Zeit im Zimmer ist ein wichtiger Teil des Tages.",
+       "在房间里的时间，是一天的重要部分。"
+      ],
+      [
+       "部屋で過ごす姿が、想像できます。",
+       "I can imagine you in the room.",
+       "Ich kann mir dich im Zimmer vorstellen.",
+       "我能想象你在房间里的样子。"
+      ],
+      [
+       "同じ部屋でも、使い方はいろいろですね。",
+       "The same room can be used in many ways.",
+       "Dasselbe Zimmer kann man ganz verschieden nutzen.",
+       "同样的房间，用法也各种各样。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daidokoro",
+   "level": "A1",
+   "title": [
+    "台所",
+    "The kitchen",
+    "Die Küche",
+    "厨房"
+   ],
+   "opener": {
+    "examples": [
+     "台所は小さいです",
+     "台所で料理をします",
+     "台所が好きです",
+     "毎日台所に立ちます",
+     "うちの台所はきれいです",
+     "キッチンはせまいです",
+     "台所は広いです",
+     "いつも台所でごはんを作ります",
+     "台所でお茶をいれます"
+    ],
+    "react": [
+     [
+      "台所は、家のいちばん温かい場所ですね。",
+      "The kitchen is the warmest place in the home.",
+      "Die Küche ist der wärmste Ort im Haus.",
+      "厨房是家里最温暖的地方。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "台所",
+      "キッチン",
+      "だいどころ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "台所には、何がありますか？",
+       "What is in your kitchen?",
+       "Was gibt es in deiner Küche?",
+       "厨房里有什么？"
+      ]
+     ],
+     "again": [
+      [
+       "台所に、何を置いていますか？",
+       "What do you keep in it?",
+       "Was hast du dort stehen?",
+       "厨房里放着什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "pots",
+       "examples": [
+        "なべです",
+        "フライパンです",
+        "ガスです",
+        "電子レンジです",
+        "包丁です",
+        "炊飯器です",
+        "おなべです"
+       ],
+       "react": [
+        [
+         "道具がそろっていると、作るのが楽しいですね。",
+         "With the tools ready, cooking is fun.",
+         "Mit guten Geräten macht Kochen Spaß.",
+         "工具齐全，做饭才有乐趣。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "お米です",
+        "野菜です",
+        "調味料です",
+        "冷蔵庫です",
+        "食べ物です",
+        "お酒です",
+        "卵です"
+       ],
+       "react": [
+        [
+         "食べ物がいつもあると、安心ですね。",
+         "Having food always at hand is reassuring.",
+         "Immer etwas zu essen im Haus zu haben, beruhigt.",
+         "总有吃的在，心里踏实。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "drink",
+       "examples": [
+        "お茶です",
+        "ポットです",
+        "コーヒーです",
+        "やかんです",
+        "コーヒーメーカーです",
+        "急須です"
+       ],
+       "react": [
+        [
+         "飲み物の道具があると、台所がくつろぎの場所になりますね。",
+         "Drink tools make the kitchen a relaxing place.",
+         "Mit Getränkezubehör wird die Küche zum Wohlfühlort.",
+         "有饮品的用具，厨房就成了放松的地方。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の台所には、土鍋と、祖母の急須があります。",
+       "My kitchen has an earthen pot and my grandmother's teapot.",
+       "In meiner Küche stehen ein Tontopf und die Teekanne meiner Großmutter.",
+       "我的厨房里有土锅和奶奶的茶壶。"
+      ]
+     ],
+     "taken": [
+      [
+       "台所の道具は、その人の味を作りますね。",
+       "Kitchen tools make a person's taste.",
+       "Küchengeräte formen den Geschmack eines Menschen.",
+       "厨房的用具，造就一个人的味道。"
+      ],
+      [
+       "聞いていると、おなかがすいてきます。",
+       "Listening makes me hungry.",
+       "Beim Zuhören bekomme ich Hunger.",
+       "听着听着，肚子都饿了。"
+      ],
+      [
+       "台所の様子が、少し見えてきました。",
+       "I begin to see your kitchen.",
+       "Ich sehe deine Küche allmählich vor mir.",
+       "你的厨房，我有点看到了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "毎日、使いますか？",
+       "Do you use it every day?",
+       "Benutzt du sie jeden Tag?",
+       "每天都用吗？"
+      ]
+     ],
+     "again": [
+      [
+       "毎日、台所に立ちますか？",
+       "Do you stand in the kitchen daily?",
+       "Stehst du jeden Tag in der Küche?",
+       "每天都下厨吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "daily",
+       "examples": [
+        "はい、毎日です",
+        "はい",
+        "毎日使います",
+        "毎日料理します",
+        "ほとんど毎日です",
+        "よく使います"
+       ],
+       "react": [
+        [
+         "毎日使う台所は、手になじみますね。",
+         "A kitchen used daily becomes familiar to the hand.",
+         "Eine täglich genutzte Küche wird vertraut.",
+         "每天用的厨房，会变得得心应手。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "seldom",
+       "examples": [
+        "いいえ",
+        "あまり使いません",
+        "ときどきです",
+        "週末だけです",
+        "ほとんど使いません",
+        "外で食べます"
+       ],
+       "react": [
+        [
+         "外で食べる日が多いと、台所は静かですね。",
+         "If you eat out often, the kitchen stays quiet.",
+         "Wer oft auswärts isst, hat eine stille Küche.",
+         "常在外面吃的话，厨房就很安静。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、毎朝お茶をいれるので、毎日使います。",
+       "I brew tea every morning, so I use it daily.",
+       "Ich brühe jeden Morgen Tee auf, also nutze ich sie täglich.",
+       "我每天早上泡茶，所以天天用。"
+      ]
+     ],
+     "taken": [
+      [
+       "台所の使い方は、生活のリズムに合いますね。",
+       "How you use the kitchen fits your rhythm of life.",
+       "Wie man die Küche nutzt, passt zum Lebensrhythmus.",
+       "厨房怎么用，和生活节奏有关。"
+      ],
+      [
+       "毎日でも、たまにでも、台所は台所ですね。",
+       "Daily or rarely, a kitchen is a kitchen.",
+       "Ob täglich oder selten, eine Küche bleibt Küche.",
+       "不管天天用还是偶尔用，厨房就是厨房。"
+      ],
+      [
+       "よく使う道具は、自然に決まってきますよね。",
+       "Your often-used tools settle by themselves.",
+       "Die oft benutzten Geräte ergeben sich von selbst.",
+       "常用的工具，自然就固定下来了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "いちばん好きなものは、何ですか？",
+       "What do you like best there?",
+       "Was magst du dort am liebsten?",
+       "你最喜欢的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "台所で、お気に入りは何ですか？",
+       "What is your favourite thing there?",
+       "Was ist dein Liebling dort?",
+       "厨房里你最中意什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "tool",
+       "examples": [
+        "包丁です",
+        "まな板です",
+        "なべです",
+        "フライパンです",
+        "やかんです",
+        "おたまです",
+        "お皿です"
+       ],
+       "react": [
+        [
+         "お気に入りの道具は、手が覚えていますね。",
+         "Your hands remember a favourite tool.",
+         "Ein Lieblingswerkzeug kennt die Hand genau.",
+         "喜欢的工具，手会记住。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "fridge",
+       "examples": [
+        "冷蔵庫です",
+        "オーブンです",
+        "電子レンジです",
+        "コンロです",
+        "炊飯器です",
+        "洗い場です"
+       ],
+       "react": [
+        [
+         "大きな道具は、台所の主役ですね。",
+         "Big appliances are the kitchen's stars.",
+         "Große Geräte sind die Hauptdarsteller der Küche.",
+         "大件的电器，是厨房的主角。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "window",
+       "examples": [
+        "窓です",
+        "光です",
+        "においです",
+        "朝の台所です",
+        "音です",
+        "テーブルです",
+        "いすです"
+       ],
+       "react": [
+        [
+         "台所の雰囲気を好きなのは、すてきです。",
+         "Loving the kitchen's atmosphere is lovely.",
+         "Die Atmosphäre der Küche zu mögen, ist schön.",
+         "喜欢厨房的氛围，真好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、台所の小さな窓が好きです。朝の光が入ります。",
+       "I like the small kitchen window. Morning light comes in.",
+       "Ich mag das kleine Küchenfenster. Morgens fällt Licht herein.",
+       "我喜欢厨房那扇小窗，早上有光照进来。"
+      ]
+     ],
+     "taken": [
+      [
+       "お気に入りがあると、台所に立つのが楽しくなりますね。",
+       "A favourite makes standing in the kitchen a joy.",
+       "Mit einem Liebling macht es Freude, in der Küche zu stehen.",
+       "有了中意的东西，下厨就变得愉快。"
+      ],
+      [
+       "小さなお気に入りが、毎日を明るくしますね。",
+       "Small favourites brighten the days.",
+       "Kleine Lieblinge machen die Tage heller.",
+       "小小的最爱，会让每天变明亮。"
+      ],
+      [
+       "それを見ながら料理するのは、楽しそうです。",
+       "Cooking while looking at it sounds nice.",
+       "Dabei zu kochen, klingt schön.",
+       "看着它做饭，一定很愉快。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

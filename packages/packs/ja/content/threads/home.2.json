@@ -1,0 +1,1191 @@
+{
+ "version": 1,
+ "topic": "home",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "tonari",
+   "level": "A2",
+   "title": [
+    "隣の人",
+    "A neighbour",
+    "Ein Nachbar",
+    "邻居"
+   ],
+   "opener": {
+    "examples": [
+     "隣の人はやさしいです",
+     "隣に面白い人が住んでいます",
+     "隣の人と話しました",
+     "隣の家に犬がいます",
+     "となりの人に会いました",
+     "近所の人とあいさつします",
+     "隣の人はあまり話しません",
+     "となりは静かです",
+     "近所の人はみんな親切です"
+    ],
+    "react": [
+     [
+      "隣の人がいい人だと、毎日が楽になりますね。",
+      "A good neighbour makes every day easier.",
+      "Ein guter Nachbar macht den Alltag leichter.",
+      "邻居是个好人，每天都轻松些。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "隣",
+      "となり",
+      "近所",
+      "きんじょ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな人ですか？",
+       "What kind of person?",
+       "Was für ein Mensch?",
+       "是什么样的人？"
+      ]
+     ],
+     "again": [
+      [
+       "隣の人は、どんな人ですか？",
+       "What is your neighbour like?",
+       "Wie ist dein Nachbar?",
+       "你的邻居是什么样的人？"
+      ]
+     ],
+     "takes": [
+      "feeling",
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "kind",
+       "examples": [
+        "やさしいです",
+        "親切です",
+        "いい人です",
+        "優しい人です",
+        "しんせつです",
+        "あたたかい人です"
+       ],
+       "react": [
+        [
+         "やさしい人が近くにいると、心強いですね。",
+         "A kind person nearby is reassuring.",
+         "Ein freundlicher Mensch in der Nähe gibt Sicherheit.",
+         "身边有温柔的人，让人安心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "静かです",
+        "あまり話しません",
+        "おとなしい人です",
+        "会いません",
+        "よく知りません",
+        "静かな人です"
+       ],
+       "react": [
+        [
+         "静かな人でも、あいさつだけで十分ですよね。",
+         "Even with a quiet person, a greeting is enough.",
+         "Auch bei einem stillen Menschen genügt ein Gruß.",
+         "对安静的人，打个招呼就够了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "talk",
+       "examples": [
+        "おしゃべりです",
+        "にぎやかです",
+        "おもしろい人です",
+        "話が長いです",
+        "明るい人です",
+        "元気な人です"
+       ],
+       "react": [
+        [
+         "おしゃべりな人がいると、町が明るくなりますね。",
+         "A chatty person brightens the street.",
+         "Ein gesprächiger Mensch macht die Straße heller.",
+         "爱聊天的人，让街区都明亮起来。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の隣の人は、おしゃべり好きで、猫を飼っています。",
+       "My neighbour loves to chat and keeps a cat.",
+       "Meine Nachbarin plaudert gern und hat eine Katze.",
+       "我的邻居爱聊天，养了一只猫。"
+      ]
+     ],
+     "taken": [
+      [
+       "隣の人は、毎日の風景の一部ですね。",
+       "A neighbour is part of the daily scenery.",
+       "Ein Nachbar gehört zur täglichen Landschaft.",
+       "邻居是每天风景的一部分。"
+      ],
+      [
+       "隣の様子が、少し分かりました。",
+       "I get a little picture of the neighbour.",
+       "Ich habe ein kleines Bild vom Nachbarn.",
+       "对你的邻居，我有点了解了。"
+      ],
+      [
+       "どんな人でも、隣は隣ですね。",
+       "Whoever it is, a neighbour is a neighbour.",
+       "Wer es auch ist, ein Nachbar bleibt ein Nachbar.",
+       "不管是怎样的人，邻居就是邻居。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "よく話しますか？",
+       "Do you talk often?",
+       "Redet ihr oft miteinander?",
+       "你们常聊天吗？"
+      ]
+     ],
+     "again": [
+      [
+       "会うと、話しますか？",
+       "Do you chat when you meet?",
+       "Plaudert ihr, wenn ihr euch seht?",
+       "见面时会聊吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、よく話します",
+        "はい",
+        "よく話します",
+        "毎日話します",
+        "会うと話します",
+        "立ち話をします"
+       ],
+       "react": [
+        [
+         "立ち話は、近所づきあいの基本ですね。",
+         "A chat on the street is the basis of neighbourliness.",
+         "Ein kurzer Plausch ist die Grundlage der Nachbarschaft.",
+         "站着聊几句，是邻里交往的基本。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あまり話しません",
+        "あいさつだけです",
+        "ほとんど話しません",
+        "会いません",
+        "時間がありません"
+       ],
+       "react": [
+        [
+         "あいさつだけでも、そこにいると分かるのは大事ですね。",
+         "Even just a greeting, knowing someone is there matters.",
+         "Auch nur ein Gruß zeigt, dass jemand da ist.",
+         "只是打招呼，知道对方在也很重要。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、道で会うと、少し立ち話をします。",
+       "When I meet her on the road, we chat a little.",
+       "Wenn ich sie auf der Straße treffe, plaudern wir kurz.",
+       "在路上遇到，我们会站着聊几句。"
+      ]
+     ],
+     "taken": [
+      [
+       "話す回数は、距離の近さとは別ですね。",
+       "How often you talk is separate from how close you live.",
+       "Wie oft man redet, hängt nicht allein von der Nähe ab.",
+       "聊天的次数，和住得多近不一定有关。"
+      ],
+      [
+       "ちょうどいい距離が、それぞれにありますね。",
+       "Everyone has their own comfortable distance.",
+       "Jeder hat seinen eigenen angenehmen Abstand.",
+       "每个人都有各自合适的距离。"
+      ],
+      [
+       "話しても話さなくても、お互いに気にしていますよね。",
+       "Talking or not, you still keep an eye out for each other.",
+       "Ob man redet oder nicht, man achtet aufeinander.",
+       "不管聊不聊，彼此都会留意对方。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "何か、分けることがありますか？",
+       "Do you share things sometimes?",
+       "Teilt ihr manchmal etwas?",
+       "你们会互相分东西吗？"
+      ]
+     ],
+     "again": [
+      [
+       "おみやげなどを渡しますか？",
+       "Do you hand over gifts and such?",
+       "Gebt ihr einander Mitbringsel?",
+       "会互相送点东西吗？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "veg",
+       "examples": [
+        "野菜です",
+        "野菜をもらいます",
+        "くだものです",
+        "お米です",
+        "果物をもらいます",
+        "お花です"
+       ],
+       "react": [
+        [
+         "もらった野菜は、いつもよりおいしい気がしますね。",
+         "Vegetables you were given taste better somehow.",
+         "Geschenktes Gemüse schmeckt irgendwie besser.",
+         "别人送的蔬菜，总觉得更好吃。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sweets",
+       "examples": [
+        "お菓子です",
+        "おかしです",
+        "おみやげです",
+        "お茶です",
+        "ケーキです",
+        "パンです"
+       ],
+       "react": [
+        [
+         "お菓子を渡すと、会話が始まりますね。",
+         "Handing over sweets starts a conversation.",
+         "Mit Süßigkeiten kommt das Gespräch in Gang.",
+         "递上点心，话题就开始了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ありません",
+        "いいえ",
+        "特にありません",
+        "何もありません",
+        "あまりありません",
+        "しません"
+       ],
+       "react": [
+        [
+         "物がなくても、あいさつが贈り物ですね。",
+         "Even without things, a greeting is the gift.",
+         "Auch ohne Dinge ist der Gruß ein Geschenk.",
+         "即使没有东西，打招呼就是礼物。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "yes",
+       "examples": [
+        "はい",
+        "あります",
+        "よくあります",
+        "ときどきあります",
+        "もらいます"
+       ],
+       "react": [
+        [
+         "分け合う関係は、いいですね。",
+         "A sharing relationship is nice.",
+         "Eine Beziehung, in der man teilt, ist schön.",
+         "能互相分享，是很好的关系。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      }
+     ],
+     "back": [
+      [
+       "私は、お茶を渡して、野菜をもらいます。",
+       "I hand over tea and get vegetables.",
+       "Ich gebe Tee und bekomme Gemüse.",
+       "我送茶，收蔬菜。"
+      ]
+     ],
+     "taken": [
+      [
+       "分けるものは、土地によって違いますね。",
+       "What is shared differs from place to place.",
+       "Was man teilt, ist von Ort zu Ort verschieden.",
+       "分享的东西，因地方而异。"
+      ],
+      [
+       "ご近所づきあいは、小さなことの積み重ねですね。",
+       "Neighbourliness is made of small things.",
+       "Nachbarschaft besteht aus vielen kleinen Dingen.",
+       "邻里交往，是小事的积累。"
+      ],
+      [
+       "そういうやり取りを聞くと、温かい気持ちになります。",
+       "Hearing such exchanges warms my heart.",
+       "Solche Gesten zu hören, macht mir warm ums Herz.",
+       "听到这样的往来，心里暖暖的。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mado",
+   "level": "A2",
+   "title": [
+    "窓の外",
+    "The view from the window",
+    "Der Blick aus dem Fenster",
+    "窗外"
+   ],
+   "opener": {
+    "examples": [
+     "窓から山が見えます",
+     "窓から海が見えます",
+     "窓から公園が見えます",
+     "窓の外に木があります",
+     "窓から見える景色が好きです",
+     "窓から隣の家が見えます",
+     "窓の外はきれいです",
+     "まどから空が見えます",
+     "窓から川が見えます"
+    ],
+    "react": [
+     [
+      "窓の外の景色は、毎日の贈り物ですね。",
+      "The view outside is a daily gift.",
+      "Der Blick nach draußen ist ein tägliches Geschenk.",
+      "窗外的风景，是每天的礼物。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "窓",
+      "まど"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "何が見えますか？",
+       "What can you see?",
+       "Was siehst du?",
+       "能看到什么？"
+      ]
+     ],
+     "again": [
+      [
+       "窓の外には、何がありますか？",
+       "What is outside?",
+       "Was ist draußen?",
+       "窗外有什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "nature",
+       "examples": [
+        "山です",
+        "木です",
+        "空です",
+        "海です",
+        "川です",
+        "公園です",
+        "花です",
+        "みどりです"
+       ],
+       "react": [
+        [
+         "自然が見える窓は、季節が分かって楽しいですね。",
+         "A window with nature shows the seasons.",
+         "Ein Fenster mit Natur zeigt die Jahreszeiten.",
+         "能看到自然的窗，可以感受季节。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "town",
+       "examples": [
+        "ビルです",
+        "隣の家です",
+        "屋根です",
+        "道です",
+        "駅です",
+        "町です",
+        "車です",
+        "人です"
+       ],
+       "react": [
+        [
+         "町が見える窓は、人の動きが見えて面白いですね。",
+         "A town view shows people moving, which is fun.",
+         "Der Blick auf die Stadt zeigt Menschen in Bewegung.",
+         "能看到街景的窗，看人来人往也有意思。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "何も見えません",
+        "壁だけです",
+        "あまり見えません",
+        "何もありません",
+        "隣の壁です",
+        "見えません"
+       ],
+       "react": [
+        [
+         "壁でも、光が入れば十分ですよね。",
+         "Even a wall is fine when light comes in.",
+         "Auch eine Wand genügt, wenn Licht hereinfällt.",
+         "就算是墙，只要有光照进来就够了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の窓からは、屋根の向こうに東山が見えます。",
+       "From my window I see Higashiyama beyond the roofs.",
+       "Aus meinem Fenster sehe ich hinter den Dächern den Higashiyama.",
+       "从我的窗户可以看到屋顶对面的东山。"
+      ]
+     ],
+     "taken": [
+      [
+       "窓から見えるものは、住む人の毎日ですね。",
+       "What the window shows is the resident's daily life.",
+       "Was das Fenster zeigt, ist der Alltag seiner Bewohner.",
+       "窗外的景色，就是住在那里的人的日常。"
+      ],
+      [
+       "外の景色を聞くと、その町が見えてきます。",
+       "Hearing the view, I begin to see the town.",
+       "Beim Blick nach draußen sehe ich die Stadt vor mir.",
+       "听了窗外的景色，那座城市就浮现出来了。"
+      ],
+      [
+       "窓は、小さな額縁のようですね。",
+       "A window is like a small picture frame.",
+       "Ein Fenster ist wie ein kleiner Bilderrahmen.",
+       "窗户就像一个小画框。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "朝と夜で、違いますか？",
+       "Does it differ between morning and night?",
+       "Ist es morgens anders als abends?",
+       "早上和晚上不一样吗？"
+      ]
+     ],
+     "again": [
+      [
+       "時間によって、景色は変わりますか？",
+       "Does the view change with the time?",
+       "Verändert sich der Blick je nach Tageszeit?",
+       "景色会随时间变化吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、違います",
+        "はい",
+        "変わります",
+        "朝は静かです",
+        "夜は明るいです",
+        "夕方がきれいです",
+        "とても違います"
+       ],
+       "react": [
+        [
+         "時間で変わる景色は、飽きませんね。",
+         "A view that changes with time never bores.",
+         "Ein Blick, der sich mit der Zeit ändert, wird nie langweilig.",
+         "会随时间变化的景色，看不腻。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あまり変わりません",
+        "同じです",
+        "変わりません",
+        "ほとんど同じです"
+       ],
+       "react": [
+        [
+         "変わらない景色も、安心できますね。",
+         "An unchanging view is reassuring too.",
+         "Auch ein gleichbleibender Blick beruhigt.",
+         "不变的景色，也让人安心。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、朝は静かで、夕方は空が赤くなるのが好きです。",
+       "I like the quiet morning and the sky turning red in the evening.",
+       "Ich mag die stille Morgenstimmung und den roten Abendhimmel.",
+       "我喜欢早上的安静，和傍晚天空变红。"
+      ]
+     ],
+     "taken": [
+      [
+       "朝と夜では、同じ景色でも別の顔ですね。",
+       "Morning and night show different faces of the same view.",
+       "Morgens und abends hat derselbe Blick ein anderes Gesicht.",
+       "早晚的同一片景色，像是两张脸。"
+      ],
+      [
+       "時間によって、窓の外は少しずつ違いますね。",
+       "The outside changes slightly with time.",
+       "Draußen ändert sich mit der Zeit manches ein wenig.",
+       "窗外会随着时间一点点变化。"
+      ],
+      [
+       "窓を見る時間は、人それぞれですね。",
+       "When people look out differs.",
+       "Wann man aus dem Fenster schaut, ist verschieden.",
+       "什么时候看窗外，因人而异。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "窓のそばで、何をしますか？",
+       "What do you do by the window?",
+       "Was machst du am Fenster?",
+       "在窗边做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "窓のそばでは、何をしますか？",
+       "What do you do near it?",
+       "Was machst du in seiner Nähe?",
+       "在窗边做点什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "drink",
+       "examples": [
+        "お茶を飲みます",
+        "コーヒーを飲みます",
+        "朝ごはんを食べます",
+        "お茶です",
+        "コーヒーです",
+        "ごはんを食べます"
+       ],
+       "react": [
+        [
+         "窓のそばで飲むお茶は、おいしそうですね。",
+         "Tea by the window sounds delicious.",
+         "Tee am Fenster klingt köstlich.",
+         "在窗边喝茶，一定很好喝。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "本を読みます",
+        "勉強します",
+        "仕事をします",
+        "日記を書きます",
+        "手紙を書きます",
+        "編み物をします"
+       ],
+       "react": [
+        [
+         "光があるところで読むのは、目にもいいですね。",
+         "Reading in the light is good for the eyes.",
+         "Im Licht zu lesen, ist auch gut für die Augen.",
+         "在有光的地方看书，对眼睛也好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "外を見ます",
+        "ぼんやりします",
+        "景色を見ます",
+        "空を見ます",
+        "人を見ます",
+        "鳥を見ます",
+        "何もしません"
+       ],
+       "react": [
+        [
+         "ぼんやり外を見る時間も、大切ですね。",
+         "Time spent gazing outside is precious too.",
+         "Auch die Zeit, nachdenklich hinauszuschauen, ist kostbar.",
+         "发呆看窗外的时间，也很宝贵。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、朝、窓を開けて、空気を入れかえます。",
+       "In the morning I open the window and let in fresh air.",
+       "Morgens öffne ich das Fenster und lasse frische Luft herein.",
+       "我早上会打开窗户换气。"
+      ]
+     ],
+     "taken": [
+      [
+       "窓のそばは、家の中の特等席ですね。",
+       "The window side is the best seat in the house.",
+       "Der Platz am Fenster ist der Ehrenplatz im Haus.",
+       "窗边是家里的特等座。"
+      ],
+      [
+       "窓辺の過ごし方は、人それぞれですね。",
+       "Everyone spends time at the window differently.",
+       "Jeder verbringt die Zeit am Fenster anders.",
+       "在窗边怎么度过，因人而异。"
+      ],
+      [
+       "聞いていると、窓辺に座りたくなりました。",
+       "Listening, I want to sit by a window.",
+       "Beim Zuhören möchte ich mich ans Fenster setzen.",
+       "听着听着，我也想坐到窗边去了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "niwa",
+   "level": "A2",
+   "title": [
+    "庭とベランダ",
+    "A garden or balcony",
+    "Garten oder Balkon",
+    "院子和阳台"
+   ],
+   "opener": {
+    "examples": [
+     "庭があります",
+     "ベランダがあります",
+     "庭で花を育てています",
+     "ベランダで植物を育てています",
+     "庭に木があります",
+     "小さな庭があります",
+     "ベランダが好きです",
+     "庭の手入れをしました"
+    ],
+    "react": [
+     [
+      "庭やベランダがあると、季節を近くに感じますね。",
+      "With a garden or balcony, you feel the seasons close.",
+      "Mit Garten oder Balkon spürt man die Jahreszeiten nah.",
+      "有院子或阳台，就能近距离感受季节。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "庭",
+      "ベランダ",
+      "にわ",
+      "バルコニー",
+      "ガーデン"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "庭がなくても、窓辺に小さな鉢を置くのも楽しいですよ。",
+      "Even without a garden, a small pot on a sill is fun.",
+      "Auch ohne Garten macht ein kleiner Topf am Fenster Freude.",
+      "没有院子，也可以在窗边放个小花盆。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "何を育てていますか？",
+       "What do you grow?",
+       "Was baust du an?",
+       "你养了什么？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなものを育てていますか？",
+       "What kind of things do you grow?",
+       "Was ziehst du da so?",
+       "养的是什么样的东西？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "flower",
+       "examples": [
+        "花です",
+        "バラです",
+        "チューリップです",
+        "花を育てています",
+        "あさがおです",
+        "ひまわりです",
+        "はなです"
+       ],
+       "react": [
+        [
+         "花は、咲いた日の朝がうれしいですね。",
+         "The morning a flower opens is a happy one.",
+         "Der Morgen, an dem eine Blume aufgeht, ist schön.",
+         "花开的那天早上，最令人高兴。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "veg",
+       "examples": [
+        "野菜です",
+        "トマトです",
+        "ハーブです",
+        "ねぎです",
+        "きゅうりです",
+        "野菜を育てています",
+        "ミントです"
+       ],
+       "react": [
+        [
+         "自分で育てた野菜は、特別においしいですよね。",
+         "Vegetables you grew yourself taste special.",
+         "Selbst gezogenes Gemüse schmeckt besonders.",
+         "自己种的蔬菜，格外好吃。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "何も育てていません",
+        "何もありません",
+        "まだ何もありません",
+        "育てていません",
+        "枯れました",
+        "ありません"
+       ],
+       "react": [
+        [
+         "これから、何か置いてみるのもいいですね。",
+         "You could try putting something there from now on.",
+         "Du könntest künftig etwas hinstellen.",
+         "以后放点什么试试，也不错。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さい庭で、梅の木を見守っています。",
+       "In my small garden I look after a plum tree.",
+       "In meinem kleinen Garten kümmere ich mich um einen Pflaumenbaum.",
+       "我在小院子里照看一棵梅树。"
+      ]
+     ],
+     "taken": [
+      [
+       "育てるものには、その人の好みが出ますね。",
+       "What you grow shows your taste.",
+       "Was man zieht, zeigt den Geschmack.",
+       "养什么，能看出一个人的喜好。"
+      ],
+      [
+       "緑があると、家の空気が変わりますね。",
+       "Greenery changes the air of a home.",
+       "Grün verändert die Luft im Haus.",
+       "有了绿色，家里的空气都不一样。"
+      ],
+      [
+       "育てる話は、聞くのも楽しいです。",
+       "Talk of growing things is fun to hear.",
+       "Vom Anbauen zu hören, macht Freude.",
+       "听人说养植物的事，也很有趣。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "毎日、水をやりますか？",
+       "Do you water them every day?",
+       "Gießt du jeden Tag?",
+       "每天浇水吗？"
+      ]
+     ],
+     "again": [
+      [
+       "世話は、毎日しますか？",
+       "Do you look after them daily?",
+       "Kümmerst du dich jeden Tag?",
+       "每天照料吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "daily",
+       "examples": [
+        "はい、毎日です",
+        "はい",
+        "毎日水をやります",
+        "毎朝やります",
+        "毎日見ます",
+        "よくやります"
+       ],
+       "react": [
+        [
+         "毎日見ていると、小さな変化に気づきますね。",
+         "Looking daily, you notice small changes.",
+         "Wer täglich schaut, bemerkt kleine Veränderungen.",
+         "每天看，就会发现细小的变化。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "weekly",
+       "examples": [
+        "いいえ",
+        "ときどきです",
+        "週に一度です",
+        "忘れます",
+        "雨のときは休みです",
+        "あまりしません"
+       ],
+       "react": [
+        [
+         "ときどきでも、続ければ十分ですね。",
+         "Even now and then, if you keep going, it is enough.",
+         "Auch ab und zu reicht, wenn man dranbleibt.",
+         "偶尔也行，坚持下来就够了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、朝、庭に水をまきます。",
+       "In the morning I water the garden.",
+       "Morgens gieße ich den Garten.",
+       "我早上给院子浇水。"
+      ]
+     ],
+     "taken": [
+      [
+       "世話の仕方は、育てるものによって違いますね。",
+       "The care depends on what you grow.",
+       "Die Pflege hängt davon ab, was man zieht.",
+       "照料的方式，因养的东西而异。"
+      ],
+      [
+       "お世話は、少しずつ習慣になりますね。",
+       "Care slowly becomes a habit.",
+       "Die Pflege wird nach und nach zur Gewohnheit.",
+       "照料久了，就慢慢成了习惯。"
+      ],
+      [
+       "育つのを待つのも、楽しみの一つですね。",
+       "Waiting for growth is part of the pleasure.",
+       "Das Warten aufs Wachsen gehört zum Vergnügen.",
+       "等它们长大，也是乐趣之一。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "いちばん楽しいのは、いつですか？",
+       "When is it most fun?",
+       "Wann macht es am meisten Spaß?",
+       "什么时候最开心？"
+      ]
+     ],
+     "again": [
+      [
+       "季節では、いつがいちばん好きですか？",
+       "Which season do you like best?",
+       "Welche Jahreszeit magst du am liebsten?",
+       "最喜欢哪个季节？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "spring",
+       "examples": [
+        "春です",
+        "花が咲いたときです",
+        "春がいちばんです",
+        "はるです",
+        "梅の季節です",
+        "桜の季節です"
+       ],
+       "react": [
+        [
+         "春は、庭がいちばん忙しくなりますね。",
+         "In spring the garden is at its busiest.",
+         "Im Frühling ist der Garten am lebhaftesten.",
+         "春天，院子最热闹。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "summer",
+       "examples": [
+        "夏です",
+        "収穫のときです",
+        "夏がいちばんです",
+        "なつです",
+        "雨のあとです",
+        "実がなったときです"
+       ],
+       "react": [
+        [
+         "夏は、緑が濃くて元気が出ますね。",
+         "In summer the green is deep and invigorating.",
+         "Im Sommer ist das Grün satt und belebend.",
+         "夏天绿意浓，让人精神。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "autumn",
+       "examples": [
+        "秋です",
+        "冬です",
+        "葉が色づくときです",
+        "あきです",
+        "朝です",
+        "冬の朝です"
+       ],
+       "react": [
+        [
+         "秋や冬の庭にも、静かな良さがありますね。",
+         "Gardens in autumn or winter have quiet charm.",
+         "Auch ein Garten im Herbst oder Winter hat stillen Reiz.",
+         "秋冬的院子，也有静静的好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、梅の花が咲く春が、いちばん楽しいです。",
+       "I enjoy spring most, when the plum blossoms open.",
+       "Am meisten freue ich mich auf den Frühling, wenn der Pflaumenbaum blüht.",
+       "我最期待梅花盛开的春天。"
+      ]
+     ],
+     "taken": [
+      [
+       "好きな季節が分かると、人柄も見えますね。",
+       "Knowing your favourite season shows something of you.",
+       "Wer die Lieblingsjahreszeit kennt, kennt etwas vom Menschen.",
+       "知道你喜欢的季节，也能看出你的性格。"
+      ],
+      [
+       "季節ごとに、庭の顔が違いますね。",
+       "The garden's face changes with each season.",
+       "Mit jeder Jahreszeit hat der Garten ein anderes Gesicht.",
+       "院子每个季节的样子都不同。"
+      ],
+      [
+       "楽しみな季節があるのは、いいことです。",
+       "Having a season to look forward to is good.",
+       "Eine Jahreszeit, auf die man sich freut, ist etwas Schönes.",
+       "有期待的季节，是件好事。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
