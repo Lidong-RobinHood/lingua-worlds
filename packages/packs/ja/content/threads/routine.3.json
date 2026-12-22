@@ -1,0 +1,951 @@
+{
+ "version": 1,
+ "topic": "routine",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "isogashii",
+   "level": "B1",
+   "title": [
+    "忙しい日々",
+    "Busy days",
+    "Volle Tage",
+    "忙碌的日子"
+   ],
+   "opener": {
+    "examples": [
+     "最近、忙しい日が続いています",
+     "忙しくて時間がありません",
+     "今週は仕事が多いです",
+     "毎日忙しいです",
+     "やることがたくさんあります",
+     "予定がいっぱいです",
+     "忙しい一週間でした",
+     "いそがしくてたいへんです",
+     "最近は余裕がありません"
+    ],
+    "react": [
+     [
+      "忙しい時期は、気持ちが先に走りますよね。",
+      "In busy times, the mind runs ahead.",
+      "In vollen Zeiten rennt der Kopf voraus.",
+      "忙的时候，心总是跑在前面。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "忙し",
+      "いそが",
+      "余裕",
+      "予定がいっぱい",
+      "やることが",
+      "時間がありません",
+      "時間がない"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "それは、いつまで続きますか？",
+       "How long will it last?",
+       "Wie lange dauert das noch?",
+       "这种忙碌会持续到什么时候？"
+      ]
+     ],
+     "again": [
+      [
+       "いつごろ、落ち着きそうですか？",
+       "When might it calm down?",
+       "Wann beruhigt es sich wohl?",
+       "大概什么时候能平静下来？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "soon",
+       "examples": [
+        "もうすぐ終わります",
+        "来週までです",
+        "週末までです",
+        "あと少しです",
+        "もうすぐです",
+        "もうすぐおわります",
+        "明日までです",
+        "来週まで",
+        "週末まで",
+        "あと少し",
+        "もうすぐ",
+        "明日まで"
+       ],
+       "react": [
+        [
+         "終わりが近いと、頑張れますね。",
+         "With the end near, you can push through.",
+         "Wenn das Ende nah ist, hält man durch.",
+         "快结束了，就能坚持下去。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "month",
+       "examples": [
+        "月末までです",
+        "来月までです",
+        "今月いっぱいです",
+        "しばらく続きます",
+        "数週間です",
+        "二週間ぐらいです",
+        "つきまつまでです",
+        "月末まで",
+        "来月まで",
+        "今月いっぱい",
+        "数週間",
+        "二週間ぐらい",
+        "つきまつまで"
+       ],
+       "react": [
+        [
+         "月末までなら、あと少しの辛抱ですね。",
+         "Until the end of the month, it is a bit more patience.",
+         "Bis Monatsende braucht es noch etwas Geduld.",
+         "到月底的话，再忍耐一阵就好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "unknown",
+       "examples": [
+        "まだ分かりません",
+        "分かりません",
+        "いつまでか分かりません",
+        "ずっとです",
+        "終わりが見えません",
+        "わかりません",
+        "未定です",
+        "ずっと"
+       ],
+       "react": [
+        [
+         "終わりが見えないときは、少しずつ区切るといいかもしれませんね。",
+         "When no end is in sight, splitting it up may help.",
+         "Wenn kein Ende in Sicht ist, hilft vielleicht, es in Etappen zu teilen.",
+         "看不到尽头的时候，也许分成小段会好些。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、冬のお茶の時期が終わるころには、落ち着きます。",
+       "For me it calms down when the winter tea season ends.",
+       "Bei mir beruhigt es sich, wenn die Wintertee-Zeit zu Ende geht.",
+       "等冬茶的季节结束，我这边就会平静下来。"
+      ]
+     ],
+     "taken": [
+      [
+       "忙しい時期には、終わりを知っておきたいですよね。",
+       "In busy times, you want to know the end.",
+       "In stressigen Zeiten will man das Ende kennen.",
+       "忙的时候，总想知道什么时候结束。"
+      ],
+      [
+       "忙しさにも、波がありますね。",
+       "Busyness comes in waves.",
+       "Auch Stress kommt in Wellen.",
+       "忙碌也有起伏。"
+      ],
+      [
+       "話を聞いていると、少し息がつけます。",
+       "Hearing this, I can take a small breath.",
+       "Beim Zuhören kann ich ein wenig durchatmen.",
+       "听着听着，我也松了口气。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "忙しいとき、最初に減らすものは何ですか？",
+       "What do you cut first when busy?",
+       "Was lässt du zuerst weg, wenn viel los ist?",
+       "忙的时候，最先减少什么？"
+      ]
+     ],
+     "again": [
+      [
+       "忙しいときは、何をあとまわしにしますか？",
+       "When busy, what do you put off?",
+       "Was schiebst du auf, wenn viel los ist?",
+       "忙的时候，把什么往后推？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "hobby",
+       "examples": [
+        "趣味です",
+        "好きなことです",
+        "本を読む時間です",
+        "運動です",
+        "散歩です",
+        "ゲームです",
+        "しゅみです",
+        "好きなこと",
+        "本を読む時間",
+        "ゲーム",
+        "しゅみ"
+       ],
+       "react": [
+        [
+         "好きなことを減らすのは、気持ちの余裕がなくなりますよね。",
+         "Cutting what you love thins out your inner room.",
+         "Wer Liebes streicht, verliert Gelassenheit.",
+         "削减喜欢的事，心里就没了余裕。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "meal",
+       "examples": [
+        "食事です",
+        "料理です",
+        "ごはんです",
+        "掃除です",
+        "家事です",
+        "洗濯です",
+        "しょくじです",
+        "ごはん",
+        "しょくじ"
+       ],
+       "react": [
+        [
+         "食事や家事は、つい簡単になりますよね。",
+         "Meals and chores get simplified.",
+         "Mahlzeiten und Haushalt werden schnell einfacher.",
+         "吃饭和家务，不知不觉就变简单了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "友だちと会うことです",
+        "連絡です",
+        "人に会う時間です",
+        "家族との時間です",
+        "メールの返事です",
+        "ゆうじんです",
+        "電話です",
+        "友だちと会うこと",
+        "人に会う時間",
+        "家族との時間",
+        "メールの返事",
+        "ゆうじん"
+       ],
+       "react": [
+        [
+         "会う時間が減ると、あとで寂しくなりますよね。",
+         "When meetings shrink, it feels lonely later.",
+         "Wenn Treffen weniger werden, fehlt später etwas.",
+         "见面的时间少了，之后会觉得有点冷清。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、市場に行く回数を、少し減らします。",
+       "I cut down a little on my trips to the market.",
+       "Ich gehe etwas seltener auf den Markt.",
+       "我会少去几次市场。"
+      ]
+     ],
+     "taken": [
+      [
+       "減らすものには、その人の大切なものが逆に見えますね。",
+       "What you cut shows, in reverse, what matters to you.",
+       "Was man streicht, zeigt im Umkehrschluss, was wichtig ist.",
+       "削减的东西，反而能看出什么对你重要。"
+      ],
+      [
+       "どれを減らすか決めるのは、難しいですよね。",
+       "Deciding what to cut is hard.",
+       "Zu entscheiden, was man kürzt, ist schwer.",
+       "决定减掉什么，很难。"
+      ],
+      [
+       "そのやり方は、人によって違いますね。",
+       "The way differs by person.",
+       "Die Art, damit umzugehen, ist verschieden.",
+       "处理的办法，因人而异。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "忙しくても、続けることは何ですか？",
+       "What do you keep up even when busy?",
+       "Was behältst du auch bei viel Arbeit bei?",
+       "再忙也坚持的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "これだけは続ける、ということはありますか？",
+       "Is there something you keep up no matter what?",
+       "Gibt es etwas, das du auf jeden Fall beibehältst?",
+       "有没有「这个一定要坚持」的事？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "body",
+       "examples": [
+        "運動です",
+        "散歩です",
+        "ストレッチです",
+        "睡眠です",
+        "早く寝ることです",
+        "朝の散歩です",
+        "うんどうです",
+        "ストレッチ",
+        "早く寝ること",
+        "朝の散歩",
+        "うんどう"
+       ],
+       "react": [
+        [
+         "体を動かす習慣は、忙しいときほど助けになりますね。",
+         "A movement habit helps most when busy.",
+         "Die Bewegungsgewohnheit hilft gerade in vollen Zeiten.",
+         "活动身体的习惯，越忙越有用。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "tea",
+       "examples": [
+        "お茶です",
+        "コーヒーです",
+        "朝ごはんです",
+        "食事です",
+        "お昼ごはんです",
+        "一杯のお茶です",
+        "朝のコーヒーです",
+        "コーヒー",
+        "朝ごはん",
+        "お昼ごはん",
+        "一杯のお茶",
+        "朝のコーヒー"
+       ],
+       "react": [
+        [
+         "一杯の時間があると、気持ちが落ち着きますね。",
+         "A cup's worth of time calms the mind.",
+         "Die Zeit für eine Tasse beruhigt.",
+         "有一杯的时间，心就安定了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "家族との電話です",
+        "友だちとの連絡です",
+        "日記です",
+        "読書です",
+        "話すことです",
+        "メッセージです",
+        "にっきです",
+        "家族との電話",
+        "友だちとの連絡",
+        "話すこと",
+        "メッセージ",
+        "にっき"
+       ],
+       "react": [
+        [
+         "続けていることがあると、毎日の軸になりますね。",
+         "Something you keep up becomes the axis of the days.",
+         "Was man beibehält, wird zur Achse der Tage.",
+         "有坚持的事，就成了每天的轴心。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ありません",
+        "特にありません",
+        "ないです",
+        "何もありません",
+        "全部減らします",
+        "いいえ"
+       ],
+       "react": [
+        [
+         "全部あとまわしになるくらい忙しいときも、ありますよね。",
+         "Sometimes it is so busy that everything gets put off.",
+         "Manchmal ist es so voll, dass alles liegen bleibt.",
+         "也有忙到什么都得往后推的时候。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、忙しくても、朝のお茶だけは、必ず飲みます。",
+       "Even when busy, I always have my morning tea.",
+       "Auch wenn viel zu tun ist, trinke ich meinen Morgentee auf jeden Fall.",
+       "再忙，我也一定会喝早晨的茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "続けていることは、毎日を支えてくれますね。",
+       "What you keep up supports the days.",
+       "Was man beibehält, trägt durch die Tage.",
+       "坚持的事，会支撑着每一天。"
+      ],
+      [
+       "小さなことでも、続けるのは力になりますよね。",
+       "Even small things give strength when continued.",
+       "Schon kleine Dinge geben Kraft, wenn man dranbleibt.",
+       "再小的事，坚持下来也是力量。"
+      ],
+      [
+       "その習慣が、あなたを守ってくれそうですね。",
+       "That habit seems to protect you.",
+       "Diese Gewohnheit scheint dich zu schützen.",
+       "这个习惯，好像能守护着你。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shuukan",
+   "level": "B1",
+   "title": [
+    "新しい習慣",
+    "A new habit",
+    "Eine neue Gewohnheit",
+    "新习惯"
+   ],
+   "opener": {
+    "examples": [
+     "新しい習慣を始めました",
+     "毎朝、散歩することにしました",
+     "毎日日記を書くことにしました",
+     "早起きを始めました",
+     "運動を始めようと思います",
+     "毎日、少しずつ勉強しています",
+     "習慣を変えたいです",
+     "新しい生活リズムを作っています",
+     "しゅうかんをはじめました"
+    ],
+    "react": [
+     [
+      "新しい習慣を始めるときは、少しどきどきしますね。",
+      "Starting a new habit gives a little flutter.",
+      "Eine neue Gewohnheit zu beginnen, macht ein bisschen aufgeregt.",
+      "开始新习惯的时候，有点心跳加速。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "習慣",
+      "しゅうかん",
+      "毎日",
+      "毎朝",
+      "生活リズム",
+      "リズム"
+     ],
+     [
+      "始め",
+      "はじめ",
+      "変え",
+      "続け",
+      "作って",
+      "することにしました",
+      "ことにしました"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どうして、始めようと思いましたか？",
+       "Why did you decide to start?",
+       "Warum hast du beschlossen, anzufangen?",
+       "为什么想开始呢？"
+      ]
+     ],
+     "again": [
+      [
+       "きっかけは、何でしたか？",
+       "What was the trigger?",
+       "Was war der Anlass?",
+       "契机是什么？"
+      ]
+     ],
+     "takes": [
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "body",
+       "examples": [
+        "体のためです",
+        "健康のためです",
+        "元気になりたいからです",
+        "体を動かしたいからです",
+        "運動不足だからです",
+        "やせたいからです",
+        "からだのためです",
+        "体のため",
+        "健康のため",
+        "元気になりたいから",
+        "体を動かしたいから",
+        "運動不足だから",
+        "やせたいから",
+        "からだのため"
+       ],
+       "react": [
+        [
+         "体のためを思うのは、いいきっかけですね。",
+         "Thinking of your body is a good trigger.",
+         "An den eigenen Körper zu denken, ist ein guter Anlass.",
+         "为了身体着想，是个好契机。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mind",
+       "examples": [
+        "気持ちを整えたいからです",
+        "落ち着きたいからです",
+        "ストレスのためです",
+        "自分の時間がほしいからです",
+        "変わりたかったからです",
+        "新しくしたかったからです",
+        "気分を変えたいからです",
+        "気持ちを整えたいから",
+        "落ち着きたいから",
+        "ストレスのため",
+        "自分の時間がほしいから",
+        "変わりたかったから",
+        "新しくしたかったから",
+        "気分を変えたいから"
+       ],
+       "react": [
+        [
+         "気持ちを整える時間は、大切ですよね。",
+         "Time to compose yourself is important.",
+         "Zeit, sich zu sammeln, ist wichtig.",
+         "整理心情的时间，很重要。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "友だちに言われたからです",
+        "本を読んだからです",
+        "新年だからです",
+        "なんとなくです",
+        "時間ができたからです",
+        "おもしろそうだったからです",
+        "人にすすめられました",
+        "友だちに言われたから",
+        "本を読んだから",
+        "新年だから",
+        "なんとなく",
+        "時間ができたから",
+        "おもしろそうだったから"
+       ],
+       "react": [
+        [
+         "小さなきっかけから始まることも、多いですよね。",
+         "Many things start from a small trigger.",
+         "Vieles beginnt mit einem kleinen Anlass.",
+         "很多事都是从小小的契机开始的。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、一日の始まりに、静かな時間がほしかったからです。",
+       "I wanted a quiet time at the start of the day.",
+       "Ich wollte zu Beginn des Tages etwas Stille.",
+       "因为我想在一天的开头有一段安静的时间。"
+      ]
+     ],
+     "taken": [
+      [
+       "始めるきっかけは、人それぞれですね。",
+       "Triggers differ.",
+       "Der Anlass ist bei jedem anders.",
+       "开始的契机，因人而异。"
+      ],
+      [
+       "理由を聞くと、その習慣が身近に感じられます。",
+       "Hearing the reason, the habit feels closer.",
+       "Beim Grund wird die Gewohnheit greifbarer.",
+       "听了理由，这个习惯就觉得亲近了。"
+      ],
+      [
+       "始めたいと思えたこと自体が、すてきですね。",
+       "That you wanted to start is lovely in itself.",
+       "Schon, dass man anfangen wollte, ist schön.",
+       "能想到要开始，这本身就很棒。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "続けるために、何か工夫していますか？",
+       "Do you do something to keep it going?",
+       "Tust du etwas, um dranzubleiben?",
+       "为了坚持，有什么办法吗？"
+      ]
+     ],
+     "again": [
+      [
+       "続けるコツは、ありますか？",
+       "Do you have a trick for keeping it up?",
+       "Hast du einen Trick zum Dranbleiben?",
+       "有什么坚持的诀窍吗？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "write",
+       "examples": [
+        "書いておきます",
+        "カレンダーに書きます",
+        "記録します",
+        "印をつけます",
+        "メモします",
+        "日記に書きます",
+        "きろくします"
+       ],
+       "react": [
+        [
+         "記録すると、続いているのが目に見えて励みになりますね。",
+         "Recording lets you see the streak, which encourages.",
+         "Aufschreiben macht den Fortschritt sichtbar und motiviert.",
+         "记录下来，看得见自己在坚持，会很受鼓舞。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "小さな目標です",
+        "少しだけします",
+        "無理をしません",
+        "短い時間でします",
+        "簡単にします",
+        "ちょっとだけです",
+        "ハードルを下げます",
+        "小さな目標",
+        "ちょっとだけ"
+       ],
+       "react": [
+        [
+         "小さく始めるのは、続けるいちばんの方法ですね。",
+         "Starting small is the best way to continue.",
+         "Klein anzufangen, ist der beste Weg zum Dranbleiben.",
+         "从小处开始，是坚持的最好方法。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "person",
+       "examples": [
+        "友だちといっしょにします",
+        "家族に話します",
+        "仲間がいます",
+        "約束します",
+        "報告します",
+        "いっしょにやります",
+        "ともだちとです",
+        "ともだちと"
+       ],
+       "react": [
+        [
+         "いっしょにする人がいると、励まし合えますね。",
+         "With someone to share it, you can cheer each other on.",
+         "Mit einem Partner kann man sich gegenseitig ermutigen.",
+         "有人一起做，能互相鼓励。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "特にありません",
+        "何もしていません",
+        "ありません",
+        "なんとなくです",
+        "気分です",
+        "いいえ",
+        "ないです",
+        "なんとなく"
+       ],
+       "react": [
+        [
+         "工夫がなくても続けられるのは、強いですね。",
+         "Continuing without tricks is strong.",
+         "Auch ohne Tricks dranzubleiben, ist stark.",
+         "不用什么办法也能坚持，很厉害。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、お茶をいれたら始める、と決めています。",
+       "I have decided to start once I have brewed the tea.",
+       "Ich habe mir vorgenommen, nach dem Teekochen anzufangen.",
+       "我定了个规矩：泡好茶就开始。"
+      ]
+     ],
+     "taken": [
+      [
+       "続けるコツは、人によって違いますね。",
+       "The knack for continuing differs.",
+       "Der Trick zum Dranbleiben ist verschieden.",
+       "坚持的诀窍，因人而异。"
+      ],
+      [
+       "工夫を聞くと、自分も試したくなります。",
+       "Hearing your trick, I want to try it myself.",
+       "Bei deinem Trick möchte ich es selbst probieren.",
+       "听了你的办法，我也想试试。"
+      ],
+      [
+       "自分に合う方法を見つけるのが、大切ですね。",
+       "Finding the way that suits you matters.",
+       "Die passende Methode zu finden, ist wichtig.",
+       "找到适合自己的方法，很重要。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "続けられなかった日は、どうしますか？",
+       "What do you do on days you cannot keep it up?",
+       "Was machst du an Tagen, an denen es nicht klappt?",
+       "没能坚持的日子，怎么办？"
+      ]
+     ],
+     "again": [
+      [
+       "できなかった日は、どう思いますか？",
+       "How do you feel on a day you missed?",
+       "Was denkst du an einem Tag, an dem es nicht ging?",
+       "没做到的那天，你怎么想？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "again",
+       "examples": [
+        "次の日にまた始めます",
+        "また始めます",
+        "次の日からです",
+        "すぐ戻ります",
+        "続けます",
+        "あした、またやります",
+        "またやります",
+        "次の日から"
+       ],
+       "react": [
+        [
+         "次の日からまた始められるのは、続くコツですね。",
+         "Restarting the next day is the knack of lasting.",
+         "Am nächsten Tag neu anzufangen, ist das Geheimnis des Durchhaltens.",
+         "第二天再开始，就是坚持的诀窍。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "relax",
+       "examples": [
+        "気にしません",
+        "気にしないです",
+        "しかたないです",
+        "休みます",
+        "大丈夫です",
+        "そんな日もあります",
+        "きにしません",
+        "気にしない",
+        "しかたない",
+        "大丈夫"
+       ],
+       "react": [
+        [
+         "気にしないでいられるのは、心が軽くていいですね。",
+         "Not minding keeps the heart light.",
+         "Sich nicht zu sorgen, hält das Herz leicht.",
+         "不放在心上，心里就轻松。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "hard",
+       "examples": [
+        "くやしいです",
+        "がっかりします",
+        "自分に厳しいです",
+        "やめたくなります",
+        "続かないです",
+        "あきらめます",
+        "がっかりです",
+        "くやしい",
+        "自分に厳しい",
+        "続かない",
+        "がっかり"
+       ],
+       "react": [
+        [
+         "そう思うのは、真剣にやっているからですね。",
+         "You feel that because you are serious about it.",
+         "Du fühlst so, weil du es ernst meinst.",
+         "会这样想，是因为你认真对待。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、できなかった日も、気にしないで、次の日からまた始めます。",
+       "On days I could not do it, I do not mind and start again the next day.",
+       "An Tagen, an denen es nicht klappt, mache ich mir nichts daraus und fange am nächsten wieder an.",
+       "没做到的日子，我也不介意，第二天再重新开始。"
+      ]
+     ],
+     "taken": [
+      [
+       "続けられない日があるのは、自然なことですよね。",
+       "Having days you cannot continue is natural.",
+       "Dass es Tage gibt, an denen es nicht klappt, ist natürlich.",
+       "有做不到的日子，是很自然的事。"
+      ],
+      [
+       "どう向き合うかは、人それぞれですね。",
+       "How you face it differs.",
+       "Wie man damit umgeht, ist verschieden.",
+       "怎么面对，因人而异。"
+      ],
+      [
+       "正直に話してくれて、ありがとうございます。",
+       "Thank you for telling me honestly.",
+       "Danke, dass du ehrlich bist.",
+       "谢谢你坦诚地说。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
