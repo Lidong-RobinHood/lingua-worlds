@@ -14,7 +14,7 @@ export const shelfZh: Record<ShelfKey, string> = {
   'shelf.how': '怎么说……？',
   'shelf.script': '文字练习',
   'shelf.culture': '文化',
-  'shelf.title': '资料库',
+  'shelf.libTitle': '资料库',
   'shelf.search': '搜索',
   'shelf.searchHint': '词、读音或意思',
   'shelf.searchClose': '关闭搜索',

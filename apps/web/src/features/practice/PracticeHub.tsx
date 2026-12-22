@@ -23,7 +23,7 @@ const enc = encodeURIComponent;
 /** The visible name is short; the full name (with the language) stays the button's accessible name, after the visible word. */
 function Row({ label, full, onClick, testId }: { label: string; full?: string; onClick(): void; testId?: string }) {
   return (
-    <button type="button" className="poster-row" {...(full ? { 'aria-label': `${label} · ${full}` } : {})} onClick={onClick} {...(testId ? { 'data-testid': testId } : {})}>
+    <button type="button" className="poster-row" {...(full ? { "aria-label": full.toLowerCase().includes(label.toLowerCase()) ? full : `${label} · ${full}` } : {})} onClick={onClick} {...(testId ? { 'data-testid': testId } : {})}>
       {label}
       <span aria-hidden="true">›</span>
     </button>

@@ -39,7 +39,7 @@ test('Library corner (ES): article reader, media card, Open only on tap, fetch w
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
 
   await tab(page, 'Library');
-  await page.getByTestId('lib-corner-link').click();
+  await page.getByTestId('shelf-read').click();
   const corner = page.getByTestId('corner');
   await expect(corner).toBeVisible();
   // News first; the tabs the ES pack fills (no anime cards → no Anime tab)

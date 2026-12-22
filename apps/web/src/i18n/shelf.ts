@@ -14,7 +14,7 @@ export const shelfEn = {
   'shelf.how': 'How do I say…?',
   'shelf.script': 'Script drills',
   'shelf.culture': 'Culture',
-  'shelf.title': 'Library',
+  'shelf.libTitle': 'Library',
   'shelf.search': 'Search',
   'shelf.searchHint': 'Word, reading or meaning',
   'shelf.searchClose': 'Close search',

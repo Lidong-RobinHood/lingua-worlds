@@ -247,7 +247,7 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
 
   return (
     <Screen
-      title={ts('shelf.title')}
+      title={ts('shelf.libTitle')}
       skin={pack.world?.id}
       hub
       actions={

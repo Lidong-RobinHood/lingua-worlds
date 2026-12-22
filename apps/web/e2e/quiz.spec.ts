@@ -60,6 +60,7 @@ for (const height of [839, 500])
       await expect(page.getByTestId('quiz-empty')).toBeVisible();
       await seedGrammar(page, p.lang);
       await page.getByRole('button', { name: 'Back', exact: true }).click();
+      await openPracticeMore(page);
       await page.getByRole('button', { name: `Grammar quiz · ${p.name}` }).click();
       await page.getByTestId('quiz-item').waitFor();
       const types = new Set<string>();

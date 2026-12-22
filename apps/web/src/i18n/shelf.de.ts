@@ -14,7 +14,7 @@ export const shelfDe: Record<ShelfKey, string> = {
   'shelf.how': 'Wie sagt man…?',
   'shelf.script': 'Schriftübungen',
   'shelf.culture': 'Kultur',
-  'shelf.title': 'Bibliothek',
+  'shelf.libTitle': 'Bibliothek',
   'shelf.search': 'Suchen',
   'shelf.searchHint': 'Wort, Lesung oder Bedeutung',
   'shelf.searchClose': 'Suche schließen',

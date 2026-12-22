@@ -63,7 +63,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
 
   if (!detail && !listView && entry && state.status === 'ready' && state.lib)
     return (
-      <div ref={top} className="lib-root">
+      <div ref={top} className="lib-root" data-testid="library">
         <LibI18nContext.Provider value={tLib}>
           <Shelf entry={entry} lib={state.lib} statuses={state.statuses} order={order} />
         </LibI18nContext.Provider>
@@ -105,7 +105,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
       </>
     );
 
-  const sectionTitle = detail ? tLib(detail === 'grammar' ? 'library.tab.grammar' : 'library.tab.words') : listView ? title : ts('shelf.title');
+  const sectionTitle = detail ? tLib(detail === 'grammar' ? 'library.tab.grammar' : 'library.tab.words') : listView ? title : ts('shelf.libTitle');
   return (
     <div ref={top} className="lib-root">
       <LibI18nContext.Provider value={tLib}>

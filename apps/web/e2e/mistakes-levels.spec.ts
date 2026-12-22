@@ -107,6 +107,7 @@ for (const height of [839, 500])
       await axe(page);
       const { missed, units } = await seed(page, p.lang);
       await page.getByRole('button', { name: 'Back', exact: true }).click();
+      await openPracticeMore(page);
       await page.getByRole('button', { name: `Your mistakes · ${p.name}` }).click();
       const groups = page.getByTestId('mistake-group');
       await expect(groups).toHaveCount(3);
@@ -146,6 +147,7 @@ for (const height of [839, 500])
       const levels = levelsOf(p.lang);
       const label = levels.find((l) => units.some((u) => u.kind === 'grammar' && levelOf(u.difficulty, levels) === l.label))!.label;
       await tab(page, 'Library');
+      await page.getByTestId('shelf-levels').click();
       await page.getByTestId(`lib-level-${label}`).click();
       const actions = page.getByTestId('level-actions');
       await expect(actions).toHaveAttribute('data-level', label);
