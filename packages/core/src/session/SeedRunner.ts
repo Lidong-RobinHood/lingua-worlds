@@ -8,6 +8,8 @@ import type { Clock, Rng } from '../ports/platform';
 import type { LangRepo, Repos } from '../ports/repositories';
 import { schedulerVersion, type SchedulerService } from '../scheduler/SchedulerService';
 import { ENGINE_PARAMS_VERSION, LISTEN, NOTICE_ITEMS, ONRAMP } from '../config/defaults';
+import { LIGHT } from '../config/lightCache';
+import type { ShardIndex } from '../ports/content';
 import { onRampActive, onRampCeiling, onRampPick, sentenceTokens } from './OnRamp';
 import { checkMeaning, glossAlternatives, typoMatch } from '../engine/answerCheck';
 import { PIECES_MAX_NEEDED, buildPieces, piecesMeaningful, piecesOffered, piecesTokenizer, type PiecePoolEntry } from './Pieces';
@@ -304,15 +306,94 @@ export class SeedRunner {
     private readonly rng: Rng,
   ) {}
 
-  /** Replaces c_* when the bundled content version differs (DATA_MODEL §3.1). */
-  async ensureContent(lang: string, version: string, load: () => Promise<{ units: ContentUnitRow[]; contexts: ContentContextRow[] }>): Promise<boolean> {
+  /**
+   * Replaces c_* when the bundled content version differs (DATA_MODEL §3.1). ADR-0097 `hosted`: the course sentences are
+   * hosted in pieces; only the small index is fetched (when its version is not the stored one) and the units are
+   * installed. The sentences already on the device stay when the hosted version is unchanged. A first install without
+   * the index cannot start (rejects with ContentUnavailable); an installed pack works from what it has.
+   */
+  async ensureContent(lang: string, version: string, load: () => Promise<{ units: ContentUnitRow[]; contexts: ContentContextRow[] }>, hosted?: { ver: string; index(): Promise<ShardIndex> }): Promise<boolean> {
     const repo = await this.repos.lang(lang);
     const meta = await repo.contentMeta();
-    if (meta?.packVersion === version) return false;
+    const same = meta?.packVersion === version;
+    const had = hosted ? await repo.shardIndex() : undefined;
+    const wantIndex = !!hosted && had?.ver !== hosted.ver;
+    if (same && !wantIndex) return false;
+    let index: ShardIndex | undefined;
+    if (wantIndex) {
+      try {
+        index = await hosted!.index();
+      } catch (e) {
+        if (!had && !(await repo.contextsPage(undefined, 1)).length) throw e; // nothing to work from
+      }
+    }
+    if (same) {
+      if (index) await repo.setShardIndex(index);
+      return false;
+    }
     const { units, contexts } = await load();
+    if (hosted) {
+      // hosted pack: the units are installed, the sentences are fetched when a lesson needs them
+      await repo.replaceContent({ units, contexts: [], meta: { packVersion: version, loadedAt: this.clock.now().getTime(), contexts: index?.contexts ?? meta?.contexts ?? 0, unreviewedContexts: index?.unreviewed ?? meta?.unreviewedContexts ?? 0 }, ...(index ? { shards: index } : {}), keepContexts: true });
+      return true;
+    }
     const unreviewedContexts = contexts.filter((c) => c.review !== 'approved').length;
     await repo.replaceContent({ units, contexts, meta: { packVersion: version, loadedAt: this.clock.now().getTime(), contexts: contexts.length, unreviewedContexts } });
     return true;
+  }
+
+  /**
+   * ADR-0097: which units' sentences the device keeps: reviews due within `keepDueDays`, units practised within
+   * `keepRecentDays`, and the units the next lesson may take: the planner's own selection (the beginner on-ramp's scan, or
+   * `frontierPick` asked for `prefetchFrontier` units) so what is prepared is what the lesson reads.
+   */
+  /** ADR-0097: other services name units whose sentences the next screen opens with (the next Revise round). */
+  private readonly keepSources: ((a: { profileId: string; lang: string }) => Promise<string[]>)[] = [];
+  addKeepSource(fn: (a: { profileId: string; lang: string }) => Promise<string[]>): void {
+    this.keepSources.push(fn);
+  }
+
+  async keepSet(args: { profileId: string; lang: string; manifest?: PackManifestLite }): Promise<{ keep: Set<string>; soon: string[] }> {
+    const repo = await this.repos.lang(args.lang);
+    const now = this.clock.now();
+    const [cards, rows, events, langs] = await Promise.all([repo.listCards(args.profileId), repo.listUnits(), repo.listEvents(args.profileId), this.repos.core.listProfileLangs(args.profileId)]);
+    const day = 86400000;
+    const soon = new Set<string>();
+    for (const c of cards) if (c.due <= now.getTime() + LIGHT.keepDueDays * day || (c.lastReview ?? 0) >= now.getTime() - LIGHT.keepRecentDays * day) soon.add(c.unitId);
+    const units = rows.map(seedUnitOf);
+    const introduced = new Set(cards.map((c) => c.unitId));
+    const selfRated = langs.find((l) => l.lang === args.lang)?.selfRatedLevel;
+    const next = new Set<string>();
+    if (args.manifest) {
+      const m = args.manifest;
+      if (onRampActive({ d0: levelSeed(m.levels, selfRated), introduced: introduced.size, probed: events.some((e) => e.kind === 'probe') })) {
+        const first = m.firstUnits ? { first: m.firstUnits } : {};
+        for (const u of onRampPick({ units, introduced, ceiling: onRampCeiling(m.levels), n: ONRAMP.scanUnits, shortest: () => undefined, maxTokens: ONRAMP.maxTokens, ...first })) next.add(u.id);
+      } else {
+        for (const f of frontierPick({ manifest: m, units, cards, events, selfRated, n: LIGHT.prefetchFrontier, now, rng: this.rng.fork('prefetch'), retrievability: (c, t) => this.sched.retrievability(c, t) })) next.add(f.unit.id);
+      }
+    } else {
+      for (const u of [...units].sort((a, b) => (a.difficulty ?? 0) - (b.difficulty ?? 0) || a.id.localeCompare(b.id)).filter((u) => !introduced.has(u.id)).slice(0, LIGHT.prefetchFrontier)) next.add(u.id);
+    }
+    const extra = (await Promise.all(this.keepSources.map((f) => f(args).catch(() => [] as string[])))).flat();
+    return { keep: new Set([...soon, ...next, ...extra]), soon: [...soon] };
+  }
+
+  /**
+   * ADR-0097 "prepare the next lesson quietly": drops the sentences nobody needs soon, then fetches those the next lesson
+   * and the reviews due soon need. Quiet: a failed fetch (offline) changes nothing.
+   */
+  async prepareNext(args: { profileId: string; lang: string; manifest?: PackManifestLite; fetch?: boolean }): Promise<{ dropped: number; warmed: boolean }> {
+    const repo = await this.repos.lang(args.lang);
+    const { keep } = await this.keepSet(args);
+    const dropped = await repo.pruneContexts(keep);
+    if (args.fetch === false) return { dropped, warmed: false };
+    try {
+      await repo.warmUnits([...keep]);
+      return { dropped, warmed: true };
+    } catch {
+      return { dropped, warmed: false };
+    }
   }
 
   async deviceId(): Promise<string> {
@@ -406,7 +487,17 @@ export class SeedRunner {
     } else if (args.manifest) {
       // §18 'stretch-week' plateau action: new items aim at 80 % success while it lasts (ADR-0041)
       const stretch = await this.repos.core.getSetting<{ until: number }>(args.profileId, `stretch:${args.lang}`);
-      const frontier = frontierPick({ plateauStretch: !!stretch && now.getTime() < stretch.until, ...(focusIds ? { only: focusIds } : {}), manifest: args.manifest, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
+      // ADR-0097: new units come from those whose sentences are already on the device (the next lesson was prepared for
+      // exactly this); only when they are too few is the whole course open (their pieces are then fetched)
+      const pick = (only?: ReadonlySet<string>) => frontierPick({ plateauStretch: !!stretch && now.getTime() < stretch.until, ...(only ? { only } : {}), manifest: args.manifest!, units, cards, events, selfRated: pl?.selfRatedLevel, n: newBudget, now, rng: this.rng.fork('frontier'), retrievability: (c, t) => this.sched.retrievability(c, t) });
+      let frontier: FrontierPick[];
+      if (focusIds) frontier = pick(focusIds);
+      else {
+        const onDevice = await repo.localUnitIds();
+        const near = onDevice.size ? pick(onDevice) : [];
+        frontier = onDevice.size >= units.length || near.length >= newBudget ? near : pick(undefined);
+      }
+
       candidates = frontier.map((x, k) => ({ ...x.unit.seed, order: k }));
       for (const x of frontier) if (x.reason === 'nearest-content') nearestIds.add(x.unit.id);
     }
@@ -732,13 +823,20 @@ export class SeedRunner {
     // stress type"), so its words are no translation and make junk distractors
     const sameCluster = self?.clusterId ? others.filter((r) => r.clusterId === self.clusterId && (task.checkWith === 'pack' || r.kind === self.kind)) : [];
     const sameKind = others.filter((r) => r.kind === self?.kind && !sameCluster.includes(r));
-    const nearRows = [...shuffled(sameCluster, pc.rng), ...shuffled(sameKind, pc.rng)].slice(0, PIECES_NEAR_UNITS);
+    const nearCandidates = [...shuffled(sameCluster, pc.rng), ...shuffled(sameKind, pc.rng)];
+    const nearRows = nearCandidates.slice(0, PIECES_NEAR_UNITS);
     const pool: PiecePoolEntry[] = [];
     if (task.checkWith === 'pack') {
-      for (const r of nearRows) {
-        const ctx = (await pc.repo.contextsForUnit(r.id))[0];
-        const span = (ctx?.json as { targetSpan?: [number, number] } | null)?.targetSpan;
-        if (ctx && span) pool.push({ text: ctx.text.slice(span[0], span[1]), near: true });
+      // ADR-0097: distractors come from sentences already on the device (a lesson never fetches a piece just for a
+      // distractor); the first PIECES_NEAR_UNITS candidates that have theirs. Everything on the device = the same choice as before.
+      let used = 0;
+      for (const r of nearCandidates) {
+        if (used >= PIECES_NEAR_UNITS) break;
+        const ctx = (await pc.repo.contextsForUnit(r.id, { fetch: false }))[0];
+        if (!ctx) continue;
+        used++;
+        const span = (ctx.json as { targetSpan?: [number, number] } | null)?.targetSpan;
+        if (span) pool.push({ text: ctx.text.slice(span[0], span[1]), near: true });
       }
     } else {
       for (const r of nearRows) {
@@ -958,7 +1056,7 @@ export class SeedRunner {
       const j = (r.json ?? {}) as { contextPoolShort?: boolean; record?: { contextPoolShort?: boolean } };
       const unit = { id: r.id, kind: r.kind, contextPoolShort: !!(j.contextPoolShort ?? j.record?.contextPoolShort) };
       const probe = contextPoolStatus(unit, []);
-      pool.set(r.id, probe === 'learning' && !unit.contextPoolShort ? contextPoolStatus(unit, await repo.contextsForUnit(r.id)) : probe);
+      pool.set(r.id, probe === 'learning' && !unit.contextPoolShort ? contextPoolStatus(unit, await repo.contextsForUnit(r.id, { fetch: false })) : probe);
     }
     return pool;
   }

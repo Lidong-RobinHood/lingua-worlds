@@ -2,8 +2,6 @@
 // en/de/zh so `MessageKey` covers them; kept in one file so each catalog changes by one line.
 // Copy rules (UI_SPEC §11): calm, no guilt, "≈" for estimates.
 export const readerEn = {
-  'home.readListen': 'Read & listen',
-  'home.capture': 'Word inbox',
   'reader.title': 'Read & listen',
   'reader.intro': 'Texts in your study language. Tap a word to look it up, and keep the words you want in your inbox.',
   'reader.passages': 'Passages',
@@ -108,14 +106,6 @@ export const readerEn = {
   'capture.mine': 'My kept words',
   'capture.learning': 'learning · {n} of {m} example sentences',
   'capture.ready': '{n, plural, one {# example sentence} other {# example sentences}}',
-  'listen.title': 'Listening',
-  'listen.play': 'Play',
-  'listen.speed': 'Speed',
-  'listen.after': 'The text appears after the first listen.',
-  'listen.cannotPlay': 'The audio cannot play here. You can read the text instead.',
-  'listen.noClip': 'This text has no audio yet.',
-  'listen.showText': 'Show the text',
-  'listen.showTranslation': 'Show translation',
   'dict.title': 'Dictation',
   'dict.intro': 'Listen, then type what you hear. Play it as often as you like.',
   'dict.label': 'What you hear',

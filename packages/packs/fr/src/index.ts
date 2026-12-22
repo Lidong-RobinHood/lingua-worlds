@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney, PackJourneyPlot, PlaceFood } from '@lw/core';
-import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackThemes, PackCorner, PackQuiz, PackListen, PackDialogues } from '@lw/core';
+import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackThemes, PackCorner, PackQuiz, PackListen, PackDialogues, PackChat } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
@@ -32,8 +32,8 @@ export const pack: LanguagePack = {
   // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
   library: {
     load: async () => {
-      const [meta, grammar, words] = await Promise.all([import('../content/library/meta.json'), import('../content/library/grammar.json'), import('../content/library/words.json')]);
-      return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
+      const [meta, grammar, words, domains] = await Promise.all([import('../content/library/meta.json'), import('../content/library/grammar.json'), import('../content/library/words.json'), import('../content/library/domains.json')]);
+      return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), domainGloss: (domains.default as { gloss: PackLibrary['domainGloss'] }).gloss, domainRank: (domains.default as { rank: PackLibrary['domainRank'] }).rank, grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
     },
     // ADR-0062 §5 (level + visits): only the level bands, for "opens at <level>" on the trip
     levels: async () => ((await import('../content/library/meta.json')).default as Omit<PackLibrary, 'grammar' | 'words'>).levels,
@@ -55,6 +55,8 @@ export const pack: LanguagePack = {
   listen: { load: async () => (await import('../content/listen/listen.json')).default as PackListen },
   // ADR-0093 (LANGUAGE_PACK_SPEC §3.18): authored branching dialogues for the built-in partner, on demand with the pack download
   dialogues: { load: async () => (await import('../content/dialogue/dialogues.json')).default as PackDialogues },
+  // ADR-0098 (LANGUAGE_PACK_SPEC §3.20): built-in free chat data, on demand
+  chat: { load: async () => (await import('../content/chat/chat.json')).default as unknown as PackChat },
   corner: { sentenceSeparator: ' ', load: async () => (await import('../content/corner/corner.json')).default as PackCorner },
 };
 

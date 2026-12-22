@@ -3,7 +3,7 @@
 // Loop and A–B repeat are not built yet (ADR-0042).
 import { useEffect, useState } from 'react';
 import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
-import { useI18n } from '../../state/i18n';
+import { useTReader } from '../reader/useTReader';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { textHref, useGlossLang, useReaderLang, useReaderTexts } from '../reader/shared';
@@ -11,10 +11,10 @@ import { usePlayer, SPEEDS, type Speed } from './usePlayer';
 
 export function Listening({ textId, query }: { textId: string; query: Record<string, string> }) {
   const s = useServices();
-  const { t } = useI18n();
+  const t = useTReader();
   const nav = useNav();
   const lang = useReaderLang(query.lang);
-  const { entry, texts } = useReaderTexts(lang);
+  const { entry, texts } = useReaderTexts(lang, textId);
   const text = texts?.find((x) => x.id === textId);
   const player = usePlayer(lang, text);
   const [step, setStep] = useState(0);

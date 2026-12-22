@@ -18,13 +18,15 @@ import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices, type PackEntry } from '../../state/services';
 import { RubyWord } from './TapWords';
+import { useTReader } from './useTReader';
 import type { OpenWord } from './useWordLookup';
 
 type Example = { id: string; text: string; gloss: Record<string, string>; audio?: { clipHash: string; durMs: number } };
 
 export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: PackEntry; onClose(): void }) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { lang: uiLang } = useI18n();
+  const t = useTReader();
   const { profile } = useProfile();
   const pack = entry.pack;
   const lang = pack.manifest.lang;

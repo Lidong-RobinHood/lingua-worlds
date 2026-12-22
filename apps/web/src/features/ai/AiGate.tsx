@@ -5,18 +5,18 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { PROVIDER_IDS, consentSheet, termsChecked } from '@lw/core';
 import type { AiTask, ConsentSheet as Sheet, LLM, ProviderMeta, STT } from '@lw/core';
-import type { MessageKey } from '../../i18n';
-import { useI18n } from '../../state/i18n';
+import type { AiKey } from './useTAi';
+import { useTAi } from './useTAi';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { OnDeviceGet } from './OnDeviceGet';
 
-const REGION_KEYS: Record<string, MessageKey> = { [PROVIDER_IDS.gemini]: 'ai.region.gemini', [PROVIDER_IDS.webSpeech]: 'ai.region.webSpeech' };
-const TRAINS_KEYS: Record<ProviderMeta['trainsOnInput'], MessageKey> = { yes: 'ai.trains.yes', no: 'ai.trains.no', unknown: 'ai.trains.unknown' };
+const REGION_KEYS: Record<string, AiKey> = { [PROVIDER_IDS.gemini]: 'ai.region.gemini', [PROVIDER_IDS.webSpeech]: 'ai.region.webSpeech' };
+const TRAINS_KEYS: Record<ProviderMeta['trainsOnInput'], AiKey> = { yes: 'ai.trains.yes', no: 'ai.trains.no', unknown: 'ai.trains.unknown' };
 
 /** Data-use badge + "terms checked on" line + region note (Settings → AI and the consent sheet). */
 export function DataUse({ meta, noRegion }: { meta: ProviderMeta; noRegion?: boolean }) {
-  const { t } = useI18n();
+  const t = useTAi();
   return (
     <div className="stack small">
       <p>
@@ -40,13 +40,13 @@ export function DataUse({ meta, noRegion }: { meta: ProviderMeta; noRegion?: boo
 
 /** The regional restriction of a provider (shown whether or not it is switched on: it is the reason not to). */
 export function RegionNote({ meta }: { meta: ProviderMeta }) {
-  const { t } = useI18n();
+  const t = useTAi();
   const region = meta.regionNotes ? REGION_KEYS[meta.id] : undefined;
   return meta.regionNotes ? <p className="small" data-testid={`region-${meta.id}`}>{region ? t(region) : meta.regionNotes}</p> : null;
 }
 
 export function ConsentSheet({ sheet, meta, onAllow, onCancel }: { sheet: Sheet; meta: ProviderMeta; onAllow(): void; onCancel(): void }) {
-  const { t } = useI18n();
+  const t = useTAi();
   return (
     <div className="card stack" role="dialog" aria-modal="true" aria-labelledby="consent-title" data-testid="consent-sheet">
       <h2 id="consent-title">{t('ai.consent.title', { provider: sheet.providerLabel })}</h2>
@@ -68,7 +68,7 @@ export function ConsentSheet({ sheet, meta, onAllow, onCancel }: { sheet: Sheet;
 /** Passphrase prompt for a locked vault; "forgot" deletes the vault and every key (after a confirm). */
 export function UnlockPrompt({ onUnlocked, onCancel, onReset }: { onUnlocked(): void; onCancel?(): void; onReset?(): void }) {
   const { ai } = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const [pw, setPw] = useState('');
   const [wrong, setWrong] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -162,7 +162,7 @@ export function useAiGate(): {
   requestStt(lang: string, req: GateRequest<STT>): Promise<void>;
 } {
   const { ai } = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const { profile } = useProfile();
   const [pending, setPending] = useState<Pending>(null);
   const [busy, setBusy] = useState(false);

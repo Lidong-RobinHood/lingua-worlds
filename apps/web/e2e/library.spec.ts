@@ -30,6 +30,9 @@ test('Library (ES): levels, grammar detail, word search and detail, capture; axe
   await tab(page, 'Library');
   await expect(page.getByTestId('library')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-world', LANG);
+  // the tab opens on the shelf (ADR-0101); the levels and the list are one row away
+  await expect(page.getByTestId('shelf')).toBeVisible();
+  await page.getByTestId('shelf-levels').click();
   // level chips are the pack's own labels
   for (const l of ['A1', 'A2', 'B1', 'B2', 'C1']) await expect(page.getByTestId(`lib-level-${l}`)).toBeVisible();
   await expect(page.getByTestId('lib-levelbar')).toHaveCount(5);

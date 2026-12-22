@@ -3,7 +3,7 @@
 // Playwright's Chromium has no built-in model: one test mocks it in the page with an init script; every provider
 // origin is mocked (page.route), so no real call ever leaves the test.
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, tab } from './helpers';
+import { dump, onboard, tab, openPracticeMore } from './helpers';
 import { axe, completion, mockProviders } from './aiHelpers';
 
 const KEY = 'gsk_PLAINTEXT_free_key_e2e';
@@ -49,6 +49,7 @@ const lm = (page: Page) => page.evaluate(() => (window as unknown as { __lm: { c
 
 async function toWritingTask(page: Page) {
   await tab(page, 'Practice');
+  await openPracticeMore(page);
   await page.getByRole('button', { name: 'Write & talk' }).click();
   await page.getByRole('heading', { name: 'Writing coach' }).waitFor();
   await page.getByRole('button', { name: /Escribe a una amiga/ }).click();

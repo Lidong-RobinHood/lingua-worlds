@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { RecorderError, STT_CHECK, STT_CHECK_SETTINGS_KEY, evaluateSttCheck, gradeByTranscript, planSttCheck, recordSttCheck } from '@lw/core';
 import type { LanguagePack, STT, SttCheckPrompt, SttCheckResult, SttCheckSetting, SttSession } from '@lw/core';
 import { Screen, Skeleton } from '../../ui/components/Screen';
-import { useI18n } from '../../state/i18n';
+import { useTAi } from '../ai/useTAi';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -24,7 +24,7 @@ interface Shown {
 
 export function SttCheck({ lang }: { lang: string }) {
   const s = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const pack = s.packs.find((p) => p.pack.manifest.lang === lang)?.pack;
   const tl = pack ? (pack.input?.inputAttrs.lang ?? pack.manifest.bcp47) : '';
@@ -48,7 +48,7 @@ export function SttCheck({ lang }: { lang: string }) {
 
 function Runner({ pack, tl }: { pack: LanguagePack; tl: string }) {
   const s = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const { profile } = useProfile();
   const gate = useAiGate();
@@ -73,7 +73,7 @@ function Runner({ pack, tl }: { pack: LanguagePack; tl: string }) {
     let live = true;
     void (async () => {
       const repo = await s.repos.lang(pack.manifest.lang);
-      const ctxs = (await repo.contextsForUnit(prompt.itemId)).sort((a, b) => a.text.length - b.text.length);
+      const ctxs = (await repo.contextsForUnit(prompt.itemId).catch(() => [])).sort((a, b) => a.text.length - b.text.length);
       const c = ctxs[i % Math.max(1, ctxs.length)];
       const span = ((c?.json as { targetSpan?: [number, number] } | undefined)?.targetSpan ?? [0, c?.text.length ?? 0]) as [number, number];
       const unit = await repo.getUnit(prompt.itemId);

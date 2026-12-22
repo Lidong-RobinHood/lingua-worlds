@@ -142,6 +142,9 @@ Triggered by "Finish & get feedback". Input: transcript (learner and persona tur
 ```
 Uses: corrections → error bank; `targetUses` correct + register fit ≠ mismatch → transfer evidence (`transferSource: 'conversation'`); `newWordsWanted` → capture inbox (learner confirms). The "how would a native say that?" button sends one learner line with the persona's register (`native-say@1`, response `{ natural: string, registerLabel, note }`).
 
+### 3.4 Free chat (`free-chat@1`, ADR-0098)
+Plain text, streamed, `temperature` 0.7, `maxTokens` 120, purpose "free chat" (request log). System: the pack's story guide (name and role from the chat data) chats a few minutes with a learner in the target language only, at about the learner's level, **one or two short sentences (about 12 words each at most) ending with one easy question that follows what the learner said**; warm and light; **never corrects, grades, explains grammar or praises the language**; no translation, brackets, emoji, lists, links or markdown; kind and fit for any age; one simple sentence declining personal advice on health, law or money; a character in a practice app, not a real person who can meet or call; does not invent facts about the learner; learner messages arrive in `<learner_text>`. Optional "Remember:" line with the name and place the chat has learnt. The last 10 turns are sent. The reply is checked by `checkModelReply` (≤ 260 characters, ≤ 3 sentences, ends with a question, no markup/link/emoji/delimiter, not a repeat, optional app check); a reply that fails, a timeout (9 s), an offline or provider error makes the built-in small talk answer that turn. Never evidence, never mastery. Gold tests with the mocked LLM: `packages/packs/es/test/chatModel.test.ts`.
+
 ---
 
 ## 4. "Why?" probe grading (`why-grade@1`)

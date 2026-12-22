@@ -12,7 +12,7 @@ import { LangSwitch, OfflineBadge } from './LangSwitch';
  * `info` (ADR-0087, less text): the screen's how-it-works sentences open behind a small ⓘ beside the title instead of a
  * paragraph under it; the button's name says what it explains, the sheet keeps every sentence for screen readers.
  */
-export function Screen({ title, back, children, actions, skin, mascot, hub, lead, titleLang, info }: { title: string; back?: { label: string; onClick(): void }; actions?: ReactNode; children: ReactNode; skin?: string; mascot?: ReactNode; /** a tab's top-level screen */ hub?: boolean; /** one short line under the title (hub scene) */ lead?: ReactNode; /** language of a target-language title */ titleLang?: string; /** ADR-0087: explanations behind ⓘ next to the title */ info?: ReactNode }) {
+export function Screen({ title, back, children, actions, skin, mascot, hub, lead, titleLang, info, aside }: { title: string; back?: { label: string; onClick(): void }; actions?: ReactNode; children: ReactNode; skin?: string; mascot?: ReactNode; /** a tab's top-level screen */ hub?: boolean; /** one short line under the title (hub scene) */ lead?: ReactNode; /** language of a target-language title */ titleLang?: string; /** ADR-0087: explanations behind ⓘ next to the title */ info?: ReactNode; /** ADR-0101: a slot on the title's line (the Practice tab puts the round's dots there) */ aside?: ReactNode }) {
   return (
     <main className={`screen${skin ? ` world-skin skin-${skin}` : ''}`} {...(skin ? { 'data-skin': skin } : {})}>
       {hub ? (
@@ -45,6 +45,11 @@ export function Screen({ title, back, children, actions, skin, mascot, hub, lead
               <InfoButton about={title} testId="screen-info">
                 {info}
               </InfoButton>
+            </div>
+          ) : aside ? (
+            <div className="title-row hub-aside">
+              <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>
+              {aside}
             </div>
           ) : (
             <h1 {...(titleLang ? { lang: titleLang } : {})}>{title}</h1>

@@ -4,7 +4,8 @@
 // "From memory" or "It comes back soon"; five dots fill; a missed item returns once, in another sentence. The round ends
 // with what happened, one real fact, "5 more" and a quiet "Stop here". The answers are the normal reviews of the other
 // drills (SeedRunner.submit) but never mastery-eligible. No streak, no loss, no counts of what is owed (UI_SPEC §11).
-import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { fromMemory, helpLangs, reviseFact, taskCueFor } from '@lw/core';
 import type { PackTaskCues, ReviseResult, ReviseRound, SessionStep, SubmitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -18,12 +19,45 @@ import { AidSentence } from '../session/AidSentence';
 import { RecallCard, Sentence } from '../session/RecallCard';
 import { RescueSheet, LeechSheet } from '../session/RescueSheet';
 import { AnswerLines, TypedLine } from '../session/Verdict';
+import { isContentUnavailable } from '@lw/core';
+import { NeedsInternet } from '../../ui/components/NeedsInternet';
 import { useTRevise } from './useTRevise';
 import './revise.css';
+
+/** ADR-0101: a small drag tilts the card on the deck (CSS applies it only with motion allowed; nothing is read or written). */
+const tilt = {
+  onPointerMove(e: PointerEvent<HTMLDivElement>) {
+    if (e.buttons !== 1 || (e.target as HTMLElement).closest('input,button,a,textarea,select')) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    e.currentTarget.style.setProperty('--rx', `${(-y * 5).toFixed(1)}deg`);
+    e.currentTarget.style.setProperty('--ry', `${(x * 7).toFixed(1)}deg`);
+  },
+  onPointerUp: untilt,
+  onPointerLeave: untilt,
+  onPointerCancel: untilt,
+};
+function untilt(e: PointerEvent<HTMLDivElement>) {
+  e.currentTarget.style.removeProperty('--rx');
+  e.currentTarget.style.removeProperty('--ry');
+}
 
 /** Revise is a screen session at home (its pieces and its sounds follow that context). */
 const CONTEXT = 'home' as const;
 const enc = encodeURIComponent;
+
+function Frame({ embedded, children }: { embedded: boolean; children: ReactNode }) {
+  return embedded ? (
+    <section className="rv rv-embed poster-page" data-testid="revise">
+      {children}
+    </section>
+  ) : (
+    <main className="lesson rv" data-testid="revise">
+      {children}
+    </main>
+  );
+}
 
 type Phase = 'ask' | 'turn' | 'back' | 'end';
 interface Shown {
@@ -38,7 +72,9 @@ function revealed({ blank, ...task }: SessionStep['task']): SessionStep['task'] 
   return blank ? { ...task, highlight: blank } : task;
 }
 
-export function Revise({ lang, from }: { lang: string; from?: string }) {
+/** `embedded` (ADR-0101): the Practice tab's own deck: the same round and answers, drawn inside the tab (no full-screen
+ * frame, no close button, no keyboard on arrival, nothing written before an answer). */
+export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: string; from?: string; embedded?: boolean; /** ADR-0101: the element on the tab's title line that carries the five dots (without it the dots sit above the card) */ dotsSlot?: HTMLElement | null }) {
   const s = useServices();
   const { t } = useI18n();
   const tr = useTRevise();
@@ -47,6 +83,7 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
   const entry = usePack(lang);
   const pl = langs.find((l) => l.lang === lang);
   const [round, setRound] = useState<ReviseRound | null>();
+  const [needsNet, setNeedsNet] = useState(0); // ADR-0097: a round needs sentences that are not on the device and there is no connection; >0 = retry counter
   const [queue, setQueue] = useState<SessionStep[]>([]);
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('ask');
@@ -60,6 +97,7 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
   const [voice, setVoice] = useState(false);
   const [sheet, setSheet] = useState<'rescue' | 'leech'>();
   const [upNext, setUpNext] = useState<ReviseRound | null>();
+  const [retry, setRetry] = useState(0);
   const shownAt = useRef(0);
   const retried = useRef(new Set<string>());
   const back = safeFrom(from, '/practice');
@@ -92,12 +130,12 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
     let live = true;
     void build().then(
       (r) => live && (r && r.steps.length ? begin(r) : setRound(r ? { ...r, steps: [] } : null)),
-      () => live && setRound(null),
+      (e) => live && (isContentUnavailable(e) ? setNeedsNet(1) : setRound(null)),
     );
     return () => {
       live = false;
     };
-  }, [s, profile?.id, entry, lang]);
+  }, [s, profile?.id, entry, lang, retry]);
   useEffect(() => {
     void entry?.pack.cues?.load().then(setCues, () => undefined);
     if (profile) void s.runner.explicitConfidence(profile.id, langs.filter((l) => l.role === 'study').map((l) => l.lang)).then(setExplicit);
@@ -136,52 +174,80 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
     return () => clearTimeout(id);
   }, [phase]);
 
-  if (!entry || !profile || !pl || round === undefined) return null;
+  if (!entry || !profile || !pl) return null;
+  if (needsNet && round === undefined) {
+    const net = <NeedsInternet onRetry={() => (setNeedsNet(0), setRetry((n) => n + 1))} />;
+    if (embedded)
+      return (
+        <div className="rv rv-embed poster-card" data-testid="revise">
+          {net}
+        </div>
+      );
+    return (
+      <main className="lesson rv" data-testid="revise">
+        {net}
+        <button type="button" className="linkbtn rv-stop" onClick={() => nav.go(back)} data-testid="revise-stop">
+          {tr('revise.stop')}
+        </button>
+      </main>
+    );
+  }
+  if (round === undefined) return embedded ? <div className="rv rv-embed rv-wait poster-card" aria-hidden="true" /> : null;
   const pack = entry.pack;
   const leave = () => {
     hush();
     s.sfx.cancel();
     nav.go(back);
   };
+  const gold = embedded ? 'poster-gold' : 'btn btn-primary btn-wide';
   const nextLesson = () => nav.go(`/session/new?lang=${enc(lang)}&minutes=5&context=home`);
   const n = round?.steps.length ?? 0;
   const done = firsts.filter((f) => f !== undefined).length;
   // the round's own ⓘ (what it is, that it never counts towards mastery) sits on the screens without a card of their own
-  const top = (info: boolean) => (
-    <div className="lesson-top">
-      <button type="button" className="iconbtn" aria-label={t('common.close')} onClick={leave} data-testid="revise-close">
-        <Icon name="close" />
-      </button>
-      <h1 className="rv-title">{tr('revise.title')}</h1>
-      {n > 0 && (
-        <div className="rv-dots" role="progressbar" aria-label={tr('revise.progress', { n: done, total: n })} aria-valuemin={0} aria-valuemax={n} aria-valuenow={done} data-testid="revise-dots">
-          {firsts.map((f, k) => (
-            <span key={k} className="rv-dot" data-fill={f ? (f.fromMemory ? 'ok' : 'soon') : 'empty'} />
-          ))}
-        </div>
+  const dotsEl =
+    n > 0 ? (
+      <div className="rv-dots" role="progressbar" aria-label={tr('revise.progress', { n: done, total: n })} aria-valuemin={0} aria-valuemax={n} aria-valuenow={done} data-testid="revise-dots">
+        {firsts.map((f, k) => (
+          <span key={k} className="rv-dot" data-fill={f ? (f.fromMemory ? 'ok' : 'soon') : 'empty'} />
+        ))}
+      </div>
+    ) : null;
+  const top = (info: boolean) =>
+    embedded && dotsSlot ? (
+      dotsEl && createPortal(dotsEl, dotsSlot)
+    ) : (
+    <div className={embedded ? 'rv-top' : 'lesson-top'}>
+      {!embedded && (
+        <button type="button" className="iconbtn" aria-label={t('common.close')} onClick={leave} data-testid="revise-close">
+          <Icon name="close" />
+        </button>
       )}
-      {info && (
+      {!embedded && <h1 className="rv-title">{tr('revise.title')}</h1>}
+      {dotsEl}
+      {info && !embedded && (
         <InfoButton about={tr('revise.title')} testId="revise-info">
           <p>{tr('revise.lead')}</p>
         </InfoButton>
       )}
     </div>
-  );
+    );
 
   if (!round || !round.steps.length)
     return (
-      <main className="lesson rv" data-testid="revise">
+      <Frame embedded={embedded}>
         {top(true)}
         <section className="lesson-body stack rv-end" data-testid="revise-nothing">
           <p className="rv-score">{tr(round && round.met > 0 ? 'revise.nothing' : 'revise.noneMet')}</p>
-          <button type="button" className="btn btn-primary btn-wide" onClick={nextLesson} data-testid="revise-lesson">
+          <button type="button" className={gold} onClick={nextLesson} data-testid="revise-lesson">
             {tr('revise.nextLesson')}
           </button>
-          <button type="button" className="linkbtn rv-stop" onClick={leave} data-testid="revise-stop">
-            {tr('revise.stop')}
-          </button>
+          {!embedded && (
+            <button type="button" className="linkbtn rv-stop" onClick={leave} data-testid="revise-stop">
+              {tr('revise.stop')}
+            </button>
+          )}
         </section>
-      </main>
+      </Frame>
     );
 
   const step = queue[i];
@@ -244,7 +310,7 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
     const [fa = '', fb = ''] = fact && label ? tr(fact.holdsDays === 1 ? 'revise.factOne' : 'revise.factMany', { word: '\u0001', pct: fact.beforePct, days: fact.holdsDays }).split('\u0001') : [];
     const more = upNext?.steps.length ?? 0;
     return (
-      <main className="lesson rv" data-testid="revise">
+      <Frame embedded={embedded}>
         {top(true)}
         <section className="lesson-body stack rv-end" data-testid="revise-done">
           <h2 className="rv-score" data-testid="revise-score">
@@ -258,7 +324,7 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
             </p>
           )}
           {upNext === undefined ? null : more > 0 ? (
-            <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={() => upNext && begin(upNext)} data-testid="revise-more">
+            <button type="button" className={gold} autoFocus={!embedded} onClick={() => upNext && begin(upNext)} data-testid="revise-more">
               {tr('revise.more', { n: more })}
             </button>
           ) : (
@@ -266,16 +332,18 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
               <p className="muted" data-testid="revise-nothing-left">
                 {tr('revise.nothing')}
               </p>
-              <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={nextLesson} data-testid="revise-lesson">
+              <button type="button" className={gold} autoFocus={!embedded} onClick={nextLesson} data-testid="revise-lesson">
                 {tr('revise.nextLesson')}
               </button>
             </>
           )}
-          <button type="button" className="linkbtn rv-stop" onClick={leave} data-testid="revise-stop">
-            {tr('revise.stop')}
-          </button>
+          {!embedded && (
+            <button type="button" className="linkbtn rv-stop" onClick={leave} data-testid="revise-stop">
+              {tr('revise.stop')}
+            </button>
+          )}
         </section>
-      </main>
+      </Frame>
     );
   }
 
@@ -284,9 +352,9 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
   const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
   const ok = shown?.result.check.correct === true;
   return (
-    <main className="lesson rv" data-testid="revise">
+    <Frame embedded={embedded}>
       {top(false)}
-      <div className="lesson-body stack rv-stage" data-phase={phase} data-testid="revise-stage">
+      <div className={`lesson-body stack rv-stage${embedded ? ' rv-deck' : ''}`} data-phase={phase} data-testid="revise-stage" {...(embedded ? tilt : {})}>
         {phase !== 'back' && (
           <RecallCard
             key={`${i}:${task.contextId}`}
@@ -301,6 +369,7 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
             onHint={() => setHints((h) => h + 1)}
             testId="revise-card"
             reask={!!step!.reask}
+            noAutoFocus={embedded && all.length === 0}
             {...(step!.reask ? { tag: <span className="badge" data-tone="quiet">{tr('revise.once')}</span> } : {})}
             {...(step!.pieces ? { pieces: step!.pieces } : {})}
           />
@@ -337,13 +406,13 @@ export function Revise({ lang, from }: { lang: string; from?: string }) {
         )}
       </div>
       {phase === 'back' && (
-        <div className="rv-dock">
-          <button type="button" className="btn btn-primary btn-wide" autoFocus onClick={next} data-testid="revise-next">
+        <div className={embedded ? 'rv-dock rv-dock--embed' : 'rv-dock'}>
+          <button type="button" className={gold} autoFocus={!embedded} onClick={next} data-testid="revise-next">
             {t('session.next')}
           </button>
         </div>
       )}
-    </main>
+    </Frame>
   );
 }
 

@@ -82,6 +82,6 @@ test('es: no script course — no offer, no Library link', async ({ page }) => {
   await page.waitForTimeout(500);
   await expect(page.getByTestId('script-offer')).toHaveCount(0);
   await tab(page, 'Library');
-  await expect(page.getByTestId('lib-corner-link')).toBeVisible();
+  await expect(page.getByTestId('shelf-read')).toBeVisible();
   await expect(page.getByTestId('lib-script-link')).toHaveCount(0);
 });

@@ -9,6 +9,7 @@ import type { MessageKey } from '../../i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
+import { useTAi } from '../ai/useTAi';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -18,7 +19,7 @@ import { SpeakBox } from '../speech/SpeakBox';
 
 export function Conversation({ scenarioId, lang }: { scenarioId: string; lang: string }) {
   const s = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const pack = s.packs.find((p) => p.pack.manifest.lang === lang)?.pack;
   const scenario = pack?.ai?.scenarios.find((c) => c.id === scenarioId);
@@ -35,7 +36,8 @@ export function Conversation({ scenarioId, lang }: { scenarioId: string; lang: s
 
 function Talk({ pack, scenario, persona }: { pack: LanguagePack; scenario: ScenarioDef; persona: Persona }) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { lang: uiLang } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const { profile, langs } = useProfile();
   const gate = useAiGate();
@@ -234,7 +236,7 @@ function Talk({ pack, scenario, persona }: { pack: LanguagePack; scenario: Scena
 }
 
 function Report({ outcome, tl, added, captured, onCapture }: { outcome: ConversationOutcome; tl: string; added: number; captured: string[]; onCapture(w: string): void }) {
-  const { t } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const r = outcome.report;
   const reg = (x: string) => t(`register.${x}` as MessageKey);

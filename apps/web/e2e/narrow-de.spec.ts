@@ -30,6 +30,7 @@ test('320 px German: no main tab scrolls sideways and every tab label fits', asy
   }
   // the Library's three sections, each one open
   await tabbar.getByRole('button', { name: 'Bibliothek', exact: true }).click();
+  await page.getByTestId('shelf-levels').click(); // the shelf comes first (ADR-0101); its list is one row away
   for (const k of ['words', 'cando', 'grammar']) {
     await page.getByTestId(`lib-tab-${k}`).click();
     await page.waitForTimeout(300);

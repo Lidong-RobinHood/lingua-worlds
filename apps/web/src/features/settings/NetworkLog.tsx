@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react';
 import type { RequestLogRow } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
+import { useTAi } from '../ai/useTAi';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 
 export function NetworkLog() {
   const s = useServices();
-  const { t, lang } = useI18n();
+  const { lang } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const [rows, setRows] = useState<RequestLogRow[] | null>(null);
   useEffect(() => {

@@ -2,9 +2,6 @@
 import type { AiKey } from './ai';
 
 export const aiDe: Record<AiKey, string> = {
-  'ai.settings.title': 'KI- & Sprachdienste',
-  'ai.settings.short': 'Optionale Helfer für Schreib-Feedback, Gespräche und Spracheingabe. KI auf dem Gerät ist an, wo dein Browser sie hat; Cloud-KI nur mit deinem eigenen Schlüssel.',
-  'ai.settings.open': 'KI & Sprache einrichten',
   'ai.settings.intro': 'Alles in der App funktioniert ohne KI. KI auf dem Gerät läuft auf diesem Gerät und sendet nichts. Bei einem Cloud-Dienst wird nichts gesendet, bis du deinen Schlüssel hinzufügst, bestätigst, was gesendet wird, und eine Taste drückst.',
   'ai.vault.title': 'Passphrase für deine Schlüssel',
   'ai.vault.limits': 'Schlüssel werden verschlüsselt auf diesem Gerät gespeichert und nie exportiert. Die Verschlüsselung schützt sie in Dateien und vor flüchtigen Blicken, nicht vor schädlichem Code auf dieser Seite.',
@@ -93,8 +90,6 @@ export const aiDe: Record<AiKey, string> = {
   'stt.check.rejectWrong': 'Geänderte Sätze erkannt: {pct} (von {n})',
   'stt.check.passedBody': 'Per Spracherkennung bewertete Antworten können jetzt für diese Sprache zur Beherrschung zählen.',
   'stt.check.notYetBody': 'Per Spracherkennung bewertete Antworten zählen weiter nur als Übung. Du kannst den Check jederzeit wiederholen.',
-  'home.writeTalk': 'Schreiben & sprechen',
-  'practice.none': 'Für diese Sprache gibt es noch keine Aufgaben.',
   'write.title': 'Schreibcoach',
   'write.open': 'Schreibaufgaben',
   'write.intro': 'Schreib einen kurzen Text für eine echte Situation. Feedback kommt von einem KI-Dienst, wenn du einen eingerichtet hast; sonst vergleichst du mit einer Musterantwort.',
@@ -202,6 +197,4 @@ export const aiDe: Record<AiKey, string> = {
   'ai.free.saved': 'Schlüssel gespeichert. Cloud-KI ist an.',
   'ai.free.test': 'Testen (eine winzige Anfrage)',
   'ai.free.skip': 'Jetzt nicht',
-  'onb.ai.title': 'KI-Helfer',
-  'onb.ai.body': 'Optional. KI kann dir Feedback zu deinen Texten geben und mit dir sprechen. Alles andere funktioniert ohne.',
 };

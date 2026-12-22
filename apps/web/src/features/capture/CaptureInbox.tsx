@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CAPTURE_LEARNING_CONTEXTS, capturedStatus } from '@lw/core';
 import type { CaptureRow, CapturedUnitJson, UserUnitRow } from '@lw/core';
 import { Screen, Skeleton } from '../../ui/components/Screen';
-import { useI18n } from '../../state/i18n';
+import { useTReader } from '../reader/useTReader';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -21,7 +21,7 @@ interface LangInbox {
 
 export function CaptureInbox() {
   const s = useServices();
-  const { t } = useI18n();
+  const t = useTReader();
   const nav = useNav();
   // ADR-0048 addendum 2: the inbox of THE current language only
   const { profile, langs: allLangs, currentLang } = useProfile();

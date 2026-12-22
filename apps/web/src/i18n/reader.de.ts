@@ -2,8 +2,6 @@
 import type { ReaderKey } from './reader';
 
 export const readerDe: Record<ReaderKey, string> = {
-  'home.readListen': 'Lesen & hören',
-  'home.capture': 'Wörter-Eingang',
   'reader.title': 'Lesen & hören',
   'reader.intro': 'Texte in deiner Lernsprache. Tippe auf ein Wort, um es nachzuschlagen, und behalte die Wörter, die du willst, in deinem Eingang.',
   'reader.passages': 'Texte',
@@ -108,14 +106,6 @@ export const readerDe: Record<ReaderKey, string> = {
   'capture.mine': 'Meine behaltenen Wörter',
   'capture.learning': 'am Lernen · {n} von {m} Beispielsätzen',
   'capture.ready': '{n, plural, one {# Beispielsatz} other {# Beispielsätze}}',
-  'listen.title': 'Hören',
-  'listen.play': 'Abspielen',
-  'listen.speed': 'Tempo',
-  'listen.after': 'Der Text erscheint nach dem ersten Anhören.',
-  'listen.cannotPlay': 'Der Ton kann hier nicht abgespielt werden. Du kannst den Text stattdessen lesen.',
-  'listen.noClip': 'Zu diesem Text gibt es noch keinen Ton.',
-  'listen.showText': 'Text zeigen',
-  'listen.showTranslation': 'Übersetzung zeigen',
   'dict.title': 'Diktat',
   'dict.intro': 'Hör zu und tippe, was du hörst. Spiel es so oft ab, wie du willst.',
   'dict.label': 'Was du hörst',

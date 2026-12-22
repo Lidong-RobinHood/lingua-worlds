@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
+import { useTAi } from '../ai/useTAi';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -11,7 +12,8 @@ import { useTPartner } from '../partner/useTPartner';
 
 export function PracticeList({ kind }: { kind: 'write' | 'talk' }) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { lang: uiLang } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const tp = useTPartner();
   // ADR-0048 addendum 2: the tasks of THE current language only
@@ -19,7 +21,7 @@ export function PracticeList({ kind }: { kind: 'write' | 'talk' }) {
   const packs = s.packs.filter((p) => p.pack.manifest.lang === currentLang);
   // ADR-0093: the partner's chunks and talks are not in the install precache; opening this list fetches them (so they are cached offline)
   useEffect(() => {
-    const warm = [import('../partner/Partner'), import('../partner/PartnerList'), import('../partner/HowDoISay'), import('@lw/core/tutor'), ...s.packs.map((p) => p.pack.dialogues?.load())];
+    const warm = [import('../partner/Partner'), import('../partner/PartnerList'), import('../partner/HowDoISay'), import('../partner/Chat'), import('@lw/core/tutor'), ...s.packs.map((p) => p.pack.dialogues?.load()), ...s.packs.map((p) => p.pack.chat?.load())];
     void Promise.allSettled(warm);
   }, [s]);
   return (

@@ -2,7 +2,7 @@
 // stop studying). Axe in light and dark on the new screens. ES is the proof pack (golden rule 2).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, pickMinutes, runSession, startSession, tab, passOpener, openAllStops, openMeRows } from './helpers';
+import { dump, onboard, pickMinutes, runSession, startSession, tab, passOpener, openAllStops, openMeRows, openPracticeMore } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -101,7 +101,8 @@ test('tab bar: Journal · Trip · Practice · Library · Me; Library links to #/
   await expect(bar.getByRole('button', { name: 'Library', exact: true })).toHaveAttribute('data-href', '#/library/es');
   await axeBoth(page);
   await tab(page, 'Practice');
-  await page.getByRole('heading', { name: 'Practice', level: 1 }).waitFor();
+  await openPracticeMore(page);
+  await page.getByRole('heading', { name: 'Revise', level: 1 }).waitFor();
   await expect(bar.getByRole('button', { name: 'Practice', exact: true })).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('button', { name: 'Read & listen' })).toBeVisible();
   await axeBoth(page);

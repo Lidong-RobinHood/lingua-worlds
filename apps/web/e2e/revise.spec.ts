@@ -91,16 +91,18 @@ for (const p of [
     await page.setViewportSize({ width: 360, height: 740 });
     await onboard(page, { packs: [{ id: p.lang, role: 'study', level: 'beginner' }] });
     await tab(page, 'Practice');
-    // a new learner has nothing to revise: no entry
-    await expect(page.getByTestId('practice-revise')).toHaveCount(0);
+    // a new learner has nothing to revise: one friendly line and one button to the next lesson (ADR-0101)
+    await expect(page.getByTestId('revise-nothing')).toContainText('first lesson');
+    await expect(page.getByTestId('revise-lesson')).toBeVisible();
     await seedMet(page, p.lang, { count: 9 });
     await tab(page, 'Journal');
     await tab(page, 'Practice');
-    await expect(page.getByTestId('practice-revise')).toBeVisible();
-    await axe(page);
-    await page.getByTestId('practice-revise').click();
-    // opens on the first card: no set-up screen, five empty dots
+    // the tab opens directly on the first card, ready to answer: no set-up screen, no close button, and the keyboard
+    // does not open by itself (the answer field is not focused on arrival)
     await page.getByTestId('revise-card').waitFor();
+    await expect(page.getByTestId('revise-close')).toHaveCount(0);
+    await expect(page.locator('input:focus')).toHaveCount(0);
+    await axe(page);
     await expect(page.getByTestId('revise-dots')).toHaveAttribute('aria-valuemax', '5');
     await expect(page.locator('.rv-dot')).toHaveCount(5);
     await expect(page.getByTestId('dont-know')).toBeVisible();
@@ -112,7 +114,8 @@ for (const p of [
     // the end: what happened, a real fact if something was recalled from memory, one primary button, a quiet stop
     await expect(page.getByTestId('revise-score')).toHaveText(/^\d of 5 from memory$/);
     await expect(page.getByTestId('revise-more')).toHaveText(/^\d more$/);
-    await expect(page.getByTestId('revise-stop')).toHaveText('Stop here');
+    // inside the tab there is nothing to leave: no "Stop here" (the full-screen route keeps it)
+    await expect(page.getByTestId('revise-stop')).toHaveCount(0);
     await expect(page.locator('body')).not.toContainText(/streak|overdue|lost|behind/i);
     await shot(page, p.lang, '4-end');
     await axe(page);
@@ -127,10 +130,18 @@ for (const p of [
     await page.getByTestId('revise-more').click();
     await page.getByTestId('revise-card').waitFor();
     await expect(page.locator('.rv-dot[data-fill="empty"]').first()).toBeVisible();
-    await page.getByTestId('revise-close').click();
-    await expect.poll(() => new URL(page.url()).hash).toMatch(/^#\/practice/);
   });
 }
+
+test('es: the full-screen route #/revise/es stays: close and "Stop here" go back to Practice', async ({ page }) => {
+  test.setTimeout(120_000);
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await seedMet(page, 'es', { count: 8 });
+  await page.goto('./#/revise/es');
+  await page.getByTestId('revise-card').waitFor();
+  await page.getByTestId('revise-close').click();
+  await expect.poll(() => new URL(page.url()).hash).toMatch(/^#\/practice/);
+});
 
 test('es: at 320 × 640 with the keyboard-sized viewport the card, the answer field and Next stay reachable; day and night', async ({ page }) => {
   test.setTimeout(120_000);
@@ -159,7 +170,7 @@ test('es: at 320 × 640 with the keyboard-sized viewport the card, the answer fi
     }
     await axe(page);
     await page.getByTestId('revise-close').click();
-    await page.getByTestId('practice-revise').waitFor();
+    await page.getByTestId('revise-card').waitFor();
   }
 });
 

@@ -9,7 +9,7 @@ export const modelsZh: Record<ModelsKey, string> = {
   'models.free': '当前可用：{mb} MB',
   'models.freeUnknown': '可用空间：此浏览器未提供',
   'models.langs': '已测试语言：{langs}',
-  'models.summary.best': '三者中回答最好，也是最大的。聊天自然；大多数错误会原样保留。',
+  'models.summary.best': '三者中回答最好，也是最大的。但回答仍常常奇怪或有误，日语尤其明显；不会纠正你的错误。',
   'models.summary.balanced': '均衡。聊得不错，有时略显生硬；有些错误会原样保留。',
   'models.summary.smallest': '最小，只能基础聊天。回答较弱，会漏掉错误。',
   'models.state.missing': '未下载',
