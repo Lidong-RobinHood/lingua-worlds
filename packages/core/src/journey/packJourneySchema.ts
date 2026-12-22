@@ -87,6 +87,7 @@ export const packJourneySchema = z
             station: text,
             themeIds: z.array(z.string().min(1)).min(1),
             scene,
+            picture: z.string().regex(/^[a-z0-9]+-[0-9a-f]{10}\.webp$/).optional(),
             review: z.enum(['unreviewed', 'approved']),
             factCheck: z.enum(['not-rechecked', 'checked']),
             // owner decision 9 Dec 2026 (level + visits): the learner position d (0–100, the curriculum difficulty scale)

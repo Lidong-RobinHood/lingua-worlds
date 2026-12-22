@@ -37,6 +37,7 @@ import { SayIt } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
 import { useJourney } from '../journey/context';
 import { levelGated, placeOpeningOf } from '../journey/usePlaceLevel';
+import { posterUrl } from '../journey/posterUrl';
 import { TrainStrip, WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
 import { syncChests } from '../rewards/chestSync';
@@ -557,7 +558,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
     title: at.name.text,
     titleLang: pack.manifest.bcp47,
     sub: `${glossOf(at.name, readers)} · ${glossOf(at.city, readers)}`,
-    window: <WindowView strip scene={at.scene} label={jny.tj('journey.window', { place: glossOf(at.name, readers) })} />,
+    window: <WindowView strip scene={at.scene} label={jny.tj('journey.window', { place: glossOf(at.name, readers) })} poster={posterUrl(s, lang, at)} />,
   };
   // ADR-0080: the bar starts slightly filled and an answer fills its share at once; a ring while a combo runs
   const answered = phase === 'feedback' && !!result;

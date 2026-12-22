@@ -29,6 +29,7 @@ const packChunkIgnores: string[] = [
   '**/assets/{Partner,PartnerList,Call,HowDoISay,useTPartner,useChatTalk,tutor,tutor.de,tutor.zh,partner,call,live}-*.{js,css}',
   '**/assets/portrait-*.js', // ADR-0104: the call's picture list and the pictures themselves are fetched when a call opens
   '**/portraits/**',
+  '**/pictures/**', // ADR-0106: place posters, fetched when a place is shown
 ]; // the same array object is handed to Workbox: packChunksPlugin adds the language chunks to it later
 const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRevalidate' | 'NetworkFirst'; options: { networkTimeoutSeconds?: number; cacheName: string; expiration: { maxEntries: number; maxAgeSeconds?: number } } }[] = [
   // Pre-rendered recordings: a small cache (enough to finish a started lesson and replay recent sentences), oldest dropped first
@@ -42,6 +43,8 @@ const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRev
   // ADR-0104: the guide's call pictures (a few hundred KB per guide), kept after the first call, oldest dropped first
   { urlPattern: /\/assets\/portrait-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-portraits', expiration: { maxEntries: 16 } } },
   { urlPattern: /\/portraits\/[^/]+\/[^/]+\.webp$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-portraits', expiration: { maxEntries: 16 } } },
+  // ADR-0106: the posters of the places seen last (about 85 KB each)
+  { urlPattern: /\/pictures\/[^/]+\/[^/]+\.webp$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pictures', expiration: { maxEntries: 8 } } },
   { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: LIGHT_CACHES.clips, expiration: { maxEntries: LIGHT.clipMaxEntries, maxAgeSeconds: LIGHT.clipMaxAgeDays * 86400 } } },
 ];
 export default defineConfig({

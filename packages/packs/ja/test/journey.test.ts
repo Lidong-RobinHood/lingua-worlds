@@ -1,7 +1,7 @@
 // LANGUAGE_PACK_SPEC §3.17d (ADR-0056): the pack's journey data — rail, day/night colours, the one local guide and
 // the places — loads on demand, has the declared shape, is worded in every support language, points at real session
 // themes and is visibly unreviewed. All art is drawn by code from these numbers (no image files).
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS } from '@lw/core';
 import { checkPackJourney, packJourneySchema } from '@lw/core/journey-schema';
@@ -21,6 +21,13 @@ describe(`${manifest.id} journey (ADR-0056)`, () => {
 
   it('is complete for this pack: ids, glosses in every support language, real themes, scenes that stand on their ground', () => {
     expect(checkPackJourney(journey, { lang: manifest.lang, supportLanguages: manifest.supportLanguages, themeIds: new Set(themes.map((t) => t.id)) })).toEqual([]);
+  });
+
+  it('every place has its painted poster, every poster belongs to a place, each at most 160 KB (ADR-0106)', () => {
+    const dir = new URL('../picture/', import.meta.url);
+    const files = readdirSync(dir).filter((f) => f.endsWith('.webp')).sort();
+    expect(journey.places.map((p) => p.picture).sort()).toEqual(files);
+    for (const f of files) expect(readFileSync(new URL(f, dir)).length, f).toBeLessThanOrEqual(160_000);
   });
 
   it('has one guide, at least one place and a greeting for every place', () => {
