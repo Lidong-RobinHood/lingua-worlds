@@ -1,0 +1,3604 @@
+{
+ "version": 1,
+ "dialogues": [
+  {
+   "id": "fr.dlg.boulangerie-pain",
+   "placeId": "fr.place.lyon-croix-rousse",
+   "level": "A1",
+   "register": "neutral",
+   "title": {
+    "text": "À la boulangerie",
+    "gloss": {
+     "en": "At the bakery",
+     "de": "In der Bäckerei",
+     "zh": "在面包店"
+    }
+   },
+   "situation": {
+    "en": "You are in a bakery on the Croix-Rousse hill in Lyon. The baker says \"vous\" to you.",
+    "de": "Du bist in einer Bäckerei auf der Croix-Rousse in Lyon. Die Bäckerin siezt dich.",
+    "zh": "你在里昂十字架山的一家面包店里，面包师用“vous”称呼你。"
+   },
+   "goal": {
+    "en": "Buy a baguette and a croissant and pay.",
+    "de": "Ein Baguette und ein Croissant kaufen und bezahlen.",
+    "zh": "买一根法棍和一个羊角面包并付款。"
+   },
+   "side": {
+    "en": "Ask how much it is.",
+    "de": "Nach dem Preis fragen.",
+    "zh": "问价钱。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Bonjour ! Vous désirez ?",
+      "gloss": {
+       "en": "Hello! What would you like?",
+       "de": "Guten Tag! Was darf es sein?",
+       "zh": "您好！您要点什么？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "baguette",
+       "meaning": {
+        "en": "Ask for a baguette",
+        "de": "Um ein Baguette bitten",
+        "zh": "要一根法棍"
+       },
+       "accepts": [
+        "Bonjour, une baguette, s'il vous plaît.",
+        "Une baguette, s'il vous plaît.",
+        "Je voudrais une baguette, s'il vous plaît.",
+        "Bonjour ! Je voudrais une baguette.",
+        "Je prends une baguette, s'il vous plaît.",
+        "Une baguette tradition, s'il vous plaît.",
+        "Une baguette, merci.",
+        "Pour moi, une baguette, s'il vous plaît."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Bonjour, une baguette, s'il vous plaît.",
+        "gloss": {
+         "en": "Hello, a baguette, please.",
+         "de": "Guten Tag, ein Baguette, bitte.",
+         "zh": "您好，请给我一根法棍。"
+        }
+       },
+       "required": [
+        [
+         "baguette"
+        ]
+       ]
+      },
+      {
+       "id": "croissant",
+       "meaning": {
+        "en": "Ask for a croissant",
+        "de": "Um ein Croissant bitten",
+        "zh": "要一个羊角面包"
+       },
+       "accepts": [
+        "Bonjour, un croissant, s'il vous plaît.",
+        "Un croissant, s'il vous plaît.",
+        "Je voudrais un croissant, s'il vous plaît.",
+        "Je prends un croissant, s'il vous plaît.",
+        "Un croissant au beurre, s'il vous plaît.",
+        "Un croissant, merci.",
+        "Bonjour ! Je voudrais un croissant.",
+        "Pour moi, un croissant, s'il vous plaît."
+       ],
+       "next": "n2c",
+       "model": {
+        "text": "Bonjour, un croissant, s'il vous plaît.",
+        "gloss": {
+         "en": "Hello, a croissant, please.",
+         "de": "Guten Tag, ein Croissant, bitte.",
+         "zh": "您好，请给我一个羊角面包。"
+        }
+       },
+       "required": [
+        [
+         "croissant"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2c",
+     "partner": {
+      "text": "Bien sûr. Et avec ceci ?",
+      "gloss": {
+       "en": "Of course. And with that?",
+       "de": "Gern. Und dazu?",
+       "zh": "好的。还要别的吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "baguette",
+       "meaning": {
+        "en": "Add a baguette",
+        "de": "Ein Baguette dazunehmen",
+        "zh": "再要一根法棍"
+       },
+       "accepts": [
+        "Oui, et une baguette, s'il vous plaît.",
+        "Et une baguette, s'il vous plaît.",
+        "Je voudrais aussi une baguette.",
+        "Oui, je prends aussi une baguette.",
+        "Avec une baguette, s'il vous plaît.",
+        "Et une baguette tradition, s'il vous plaît.",
+        "Oui, ajoutez une baguette.",
+        "Et aussi une baguette, merci."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Oui, et une baguette, s'il vous plaît.",
+        "gloss": {
+         "en": "Yes, and a baguette, please.",
+         "de": "Ja, und ein Baguette, bitte.",
+         "zh": "好的，再来一根法棍。"
+        }
+       },
+       "required": [
+        [
+         "baguette"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Voilà. Une baguette tradition. Je suis désolée, il n'y a plus de croissants, mais il reste des pains au chocolat.",
+      "gloss": {
+       "en": "Here you are. A traditional baguette. I am sorry, there are no croissants left, but there are some pains au chocolat.",
+       "de": "Bitte sehr. Ein Baguette tradition. Es tut mir leid, es gibt keine Croissants mehr, aber noch Schokobrötchen.",
+       "zh": "给您，一根传统法棍。很抱歉，羊角面包卖完了，但还有巧克力面包。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "chocolat",
+       "meaning": {
+        "en": "Take a pain au chocolat instead",
+        "de": "Stattdessen ein Pain au chocolat nehmen",
+        "zh": "改要一个巧克力面包"
+       },
+       "accepts": [
+        "Alors un pain au chocolat, s'il vous plaît.",
+        "Dans ce cas, un pain au chocolat, s'il vous plaît.",
+        "Je prends un pain au chocolat, alors.",
+        "D'accord, un pain au chocolat, s'il vous plaît.",
+        "Très bien, un pain au chocolat.",
+        "Alors je voudrais un pain au chocolat.",
+        "Oui, un pain au chocolat, merci.",
+        "Alors, un pain au chocolat, ça me va."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Alors un pain au chocolat, s'il vous plaît.",
+        "gloss": {
+         "en": "Then a pain au chocolat, please.",
+         "de": "Dann ein Pain au chocolat, bitte.",
+         "zh": "那请给我一个巧克力面包。"
+        }
+       },
+       "required": [
+        [
+         "chocolat"
+        ]
+       ]
+      },
+      {
+       "id": "rien",
+       "meaning": {
+        "en": "Say that is all",
+        "de": "Sagen, dass das alles ist",
+        "zh": "说这样就够了"
+       },
+       "accepts": [
+        "Non, merci, ce sera tout.",
+        "Ce sera tout, merci.",
+        "Non, merci, c'est tout.",
+        "C'est tout, merci.",
+        "Non, rien d'autre, merci.",
+        "Non merci, la baguette suffit.",
+        "Ce sera tout, je vous remercie.",
+        "Non, ça ira, merci."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Non, merci, ce sera tout.",
+        "gloss": {
+         "en": "No, thank you, that will be all.",
+         "de": "Nein, danke, das ist alles.",
+         "zh": "不用了，谢谢，这样就够了。"
+        }
+       },
+       "required": [
+        [
+         "tout",
+         "rien",
+         "suffit",
+         "ira"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Très bien. Ça fait deux euros quatre-vingt-dix.",
+      "gloss": {
+       "en": "Very well. That is two euros ninety.",
+       "de": "Sehr gut. Das macht zwei Euro neunzig.",
+       "zh": "好的，一共两欧九十分。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "carte",
+       "meaning": {
+        "en": "Pay with a card",
+        "de": "Mit Karte bezahlen",
+        "zh": "刷卡"
+       },
+       "accepts": [
+        "Je peux payer par carte ?",
+        "Par carte, s'il vous plaît.",
+        "Est-ce que je peux payer par carte ?",
+        "Avec la carte, s'il vous plaît.",
+        "Je paie par carte, merci.",
+        "Vous prenez la carte ?",
+        "Par carte, ça va ?",
+        "Je règle par carte, s'il vous plaît."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Je peux payer par carte ?",
+        "gloss": {
+         "en": "Can I pay by card?",
+         "de": "Kann ich mit Karte zahlen?",
+         "zh": "可以刷卡吗？"
+        }
+       },
+       "required": [
+        [
+         "carte"
+        ]
+       ]
+      },
+      {
+       "id": "especes",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "Je paie en espèces, voilà.",
+        "En espèces, s'il vous plaît.",
+        "Voilà, en espèces.",
+        "Je règle en espèces, merci.",
+        "Voici dix euros.",
+        "Voilà dix euros, merci.",
+        "Je vous donne dix euros.",
+        "Tenez, dix euros."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Je paie en espèces, voilà.",
+        "gloss": {
+         "en": "I will pay in cash, here you are.",
+         "de": "Ich zahle bar, bitte sehr.",
+         "zh": "我付现金，给您。"
+        }
+       },
+       "required": [
+        [
+         "espèces",
+         "especes",
+         "euros",
+         "voilà",
+         "voici",
+         "tenez"
+        ]
+       ]
+      },
+      {
+       "id": "combien",
+       "meaning": {
+        "en": "Ask how much it is",
+        "de": "Nach dem Preis fragen",
+        "zh": "问价钱"
+       },
+       "accepts": [
+        "Pardon, ça fait combien ?",
+        "Ça fait combien, s'il vous plaît ?",
+        "C'est combien ?",
+        "Je vous dois combien ?",
+        "Combien je vous dois ?",
+        "Excusez-moi, c'est combien ?",
+        "Pardon, c'est combien en tout ?",
+        "Combien ça coûte, s'il vous plaît ?"
+       ],
+       "next": "n3b",
+       "model": {
+        "text": "Pardon, ça fait combien ?",
+        "gloss": {
+         "en": "Sorry, how much is that?",
+         "de": "Entschuldigung, wie viel macht das?",
+         "zh": "请问一共多少钱？"
+        }
+       },
+       "required": [
+        [
+         "combien"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n3b",
+     "partner": {
+      "text": "Deux euros quatre-vingt-dix, madame, monsieur.",
+      "gloss": {
+       "en": "Two euros ninety.",
+       "de": "Zwei Euro neunzig.",
+       "zh": "两欧九十分。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "carte",
+       "meaning": {
+        "en": "Pay with a card",
+        "de": "Mit Karte bezahlen",
+        "zh": "刷卡"
+       },
+       "accepts": [
+        "Je peux payer par carte ?",
+        "Par carte, s'il vous plaît.",
+        "Est-ce que je peux payer par carte ?",
+        "Avec la carte, s'il vous plaît.",
+        "Je paie par carte, merci.",
+        "Vous prenez la carte ?",
+        "Par carte, ça va ?",
+        "Je règle par carte, s'il vous plaît."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Je peux payer par carte ?",
+        "gloss": {
+         "en": "Can I pay by card?",
+         "de": "Kann ich mit Karte zahlen?",
+         "zh": "可以刷卡吗？"
+        }
+       },
+       "required": [
+        [
+         "carte"
+        ]
+       ]
+      },
+      {
+       "id": "especes",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "Je paie en espèces, voilà.",
+        "En espèces, s'il vous plaît.",
+        "Voilà, en espèces.",
+        "Je règle en espèces, merci.",
+        "Voici dix euros.",
+        "Voilà dix euros, merci.",
+        "Je vous donne dix euros.",
+        "Tenez, dix euros."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Je paie en espèces, voilà.",
+        "gloss": {
+         "en": "I will pay in cash, here you are.",
+         "de": "Ich zahle bar, bitte sehr.",
+         "zh": "我付现金，给您。"
+        }
+       },
+       "required": [
+        [
+         "espèces",
+         "especes",
+         "euros",
+         "voilà",
+         "voici",
+         "tenez"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "Voilà votre monnaie. Vous voulez un sac ?",
+      "gloss": {
+       "en": "Here is your change. Would you like a bag?",
+       "de": "Hier ist Ihr Wechselgeld. Möchten Sie eine Tüte?",
+       "zh": "这是找您的零钱。您要袋子吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "bag-no",
+       "meaning": {
+        "en": "Say no to the bag",
+        "de": "Die Tüte ablehnen",
+        "zh": "说不用袋子"
+       },
+       "accepts": [
+        "Non, merci, pas de sac.",
+        "Non, merci, ça ira.",
+        "Non, c'est bon, merci.",
+        "Non merci, j'ai mon sac.",
+        "Pas de sac, merci.",
+        "Non, je n'en ai pas besoin, merci.",
+        "Non, merci, je le mets dans mon sac.",
+        "Ça va, merci, pas de sac."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Non, merci, pas de sac.",
+        "gloss": {
+         "en": "No, thank you, no bag.",
+         "de": "Nein, danke, keine Tüte.",
+         "zh": "不用了，谢谢，不要袋子。"
+        }
+       },
+       "required": [
+        [
+         "non",
+         "pas",
+         "ça"
+        ]
+       ]
+      },
+      {
+       "id": "bag-yes",
+       "meaning": {
+        "en": "Say yes to the bag",
+        "de": "Die Tüte annehmen",
+        "zh": "说要一个袋子"
+       },
+       "accepts": [
+        "Oui, un sac, s'il vous plaît.",
+        "Oui, je veux bien un sac.",
+        "Oui, merci, un sac, ce serait bien.",
+        "Oui, s'il vous plaît.",
+        "Oui, un petit sac, s'il vous plaît.",
+        "Oui, je veux bien, merci.",
+        "Un sac, s'il vous plaît.",
+        "Oui, avec plaisir, un sac."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Oui, un sac, s'il vous plaît.",
+        "gloss": {
+         "en": "Yes, a bag, please.",
+         "de": "Ja, eine Tüte, bitte.",
+         "zh": "要，请给我一个袋子。"
+        }
+       },
+       "required": [
+        [
+         "oui",
+         "sac",
+         "veux"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "Merci ! Bonne journée et à bientôt !",
+      "gloss": {
+       "en": "Thank you! Have a nice day and see you soon!",
+       "de": "Danke! Einen schönen Tag und bis bald!",
+       "zh": "谢谢！祝您今天愉快，回头见！"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "fr.dlg.valence-champ-de-mars",
+   "placeId": "fr.place.valence-champ-de-mars",
+   "level": "A1",
+   "register": "casual",
+   "title": {
+    "text": "Faire connaissance",
+    "gloss": {
+     "en": "Getting to know someone",
+     "de": "Jemanden kennenlernen",
+     "zh": "认识新朋友"
+    }
+   },
+   "situation": {
+    "en": "You sit on a bench in the Champ de Mars in Valence. A young woman your age says hello. You say \"tu\" to each other.",
+    "de": "Du sitzt auf einer Bank im Champ de Mars in Valence. Eine junge Frau in deinem Alter spricht dich an. Ihr duzt euch.",
+    "zh": "你坐在瓦朗斯的战神广场长椅上，一位同龄的年轻女子向你打招呼。你们互相用“tu”。"
+   },
+   "goal": {
+    "en": "Introduce yourself and say if you want to go to the concert tonight.",
+    "de": "Dich vorstellen und sagen, ob du abends zum Konzert gehst.",
+    "zh": "自我介绍，并说你今晚想不想去音乐会。"
+   },
+   "side": {
+    "en": "Ask when the concert starts.",
+    "de": "Fragen, wann das Konzert beginnt.",
+    "zh": "问音乐会几点开始。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Salut ! Moi, c'est Léa. Et toi, tu t'appelles comment ?",
+      "gloss": {
+       "en": "Hi! I am Léa. And you, what is your name?",
+       "de": "Hallo! Ich bin Léa. Und du, wie heißt du?",
+       "zh": "嗨！我叫蕾雅。你叫什么名字？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Tu peux répéter ?",
+      "gloss": {
+       "en": "Sorry? Can you say that again?",
+       "de": "Wie bitte? Kannst du das wiederholen?",
+       "zh": "什么？你能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "name",
+       "meaning": {
+        "en": "Say your name",
+        "de": "Deinen Namen sagen",
+        "zh": "说出你的名字"
+       },
+       "accepts": [
+        "Moi, c'est Paul. Enchanté !",
+        "Je m'appelle Paul. Enchanté !",
+        "Moi, c'est Paul. Et toi, tu es de Valence ?",
+        "Salut ! Je m'appelle Paul.",
+        "Moi, c'est Paul, enchanté.",
+        "Moi, je m'appelle Paul. Enchanté, Léa.",
+        "Je suis Paul. Enchanté !",
+        "Salut Léa ! Moi, c'est Paul."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Moi, c'est Paul. Enchanté !",
+        "gloss": {
+         "en": "I am Paul. Nice to meet you!",
+         "de": "Ich bin Paul. Freut mich!",
+         "zh": "我叫保罗。很高兴认识你！"
+        }
+       },
+       "required": [
+        [
+         "appelle",
+         "moi",
+         "suis",
+         "enchanté",
+         "enchantée",
+         "enchante",
+         "enchantee"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Enchantée ! Tu es ici en vacances, ou tu habites à Valence ?",
+      "gloss": {
+       "en": "Nice to meet you! Are you here on holiday, or do you live in Valence?",
+       "de": "Freut mich! Bist du hier im Urlaub oder wohnst du in Valence?",
+       "zh": "很高兴认识你！你是来这里度假，还是住在瓦朗斯？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Tu peux répéter ?",
+      "gloss": {
+       "en": "Sorry? Can you say that again?",
+       "de": "Wie bitte? Kannst du das wiederholen?",
+       "zh": "什么？你能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "holiday",
+       "meaning": {
+        "en": "Say you are on holiday",
+        "de": "Sagen, dass du im Urlaub bist",
+        "zh": "说你是来度假的"
+       },
+       "accepts": [
+        "Je suis en vacances.",
+        "Je suis ici en vacances.",
+        "Je suis en vacances pour une semaine.",
+        "Moi, je suis en vacances ici.",
+        "Je suis là en vacances avec des amis.",
+        "Je suis juste en vacances.",
+        "Je suis venu en vacances.",
+        "Je passe quelques jours ici, en vacances."
+       ],
+       "next": "n2h",
+       "model": {
+        "text": "Je suis en vacances.",
+        "gloss": {
+         "en": "I am on holiday.",
+         "de": "Ich bin im Urlaub.",
+         "zh": "我是来度假的。"
+        }
+       },
+       "required": [
+        [
+         "vacances",
+         "passe",
+         "quelques"
+        ]
+       ]
+      },
+      {
+       "id": "live",
+       "meaning": {
+        "en": "Say you live here",
+        "de": "Sagen, dass du hier wohnst",
+        "zh": "说你住在这里"
+       },
+       "accepts": [
+        "J'habite à Valence.",
+        "J'habite ici depuis un mois.",
+        "J'habite à Valence depuis un an.",
+        "Moi, j'habite ici.",
+        "J'habite à Valence avec ma famille.",
+        "Moi, j'habite à Valence.",
+        "J'habite ici depuis peu.",
+        "Je vis à Valence depuis deux ans."
+       ],
+       "next": "n2l",
+       "model": {
+        "text": "J'habite à Valence.",
+        "gloss": {
+         "en": "I live in Valence.",
+         "de": "Ich wohne in Valence.",
+         "zh": "我住在瓦朗斯。"
+        }
+       },
+       "required": [
+        [
+         "habite",
+         "vis"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2h",
+     "partner": {
+      "text": "Super ! Tu restes combien de temps ?",
+      "gloss": {
+       "en": "Great! How long are you staying?",
+       "de": "Super! Wie lange bleibst du?",
+       "zh": "太好了！你要待多久？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Tu peux répéter ?",
+      "gloss": {
+       "en": "Sorry? Can you say that again?",
+       "de": "Wie bitte? Kannst du das wiederholen?",
+       "zh": "什么？你能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "stay",
+       "meaning": {
+        "en": "Say how long you are staying",
+        "de": "Sagen, wie lange du bleibst",
+        "zh": "说你要待多久"
+       },
+       "accepts": [
+        "Je reste une semaine.",
+        "Je reste une semaine ici.",
+        "Je reste jusqu'à samedi.",
+        "Je reste quatre jours.",
+        "Je suis là pour une semaine.",
+        "Je reste encore deux jours.",
+        "Je reste dix jours ici.",
+        "Je reste jusqu'à dimanche."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Je reste une semaine.",
+        "gloss": {
+         "en": "I am staying for a week.",
+         "de": "Ich bleibe eine Woche.",
+         "zh": "我待一个星期。"
+        }
+       },
+       "required": [
+        [
+         "reste",
+         "là",
+         "semaine",
+         "jours"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2l",
+     "partner": {
+      "text": "Ah oui ? Moi aussi, j'habite tout près. Tu habites là depuis quand ?",
+      "gloss": {
+       "en": "Oh yes? I live very close too. Since when have you lived there?",
+       "de": "Ach ja? Ich wohne auch ganz in der Nähe. Seit wann wohnst du da?",
+       "zh": "是吗？我也住得很近。你住在这儿多久了？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Tu peux répéter ?",
+      "gloss": {
+       "en": "Sorry? Can you say that again?",
+       "de": "Wie bitte? Kannst du das wiederholen?",
+       "zh": "什么？你能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "since",
+       "meaning": {
+        "en": "Say how long you have lived here",
+        "de": "Sagen, seit wann du hier wohnst",
+        "zh": "说你住了多久"
+       },
+       "accepts": [
+        "J'habite ici depuis un mois.",
+        "Depuis un mois, environ.",
+        "Depuis six mois.",
+        "Ça fait un an que j'habite ici.",
+        "J'habite ici depuis deux ans.",
+        "Depuis deux semaines seulement.",
+        "Depuis septembre.",
+        "Depuis l'année dernière."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "J'habite ici depuis un mois.",
+        "gloss": {
+         "en": "I have lived here for a month.",
+         "de": "Ich wohne seit einem Monat hier.",
+         "zh": "我住在这里一个月了。"
+        }
+       },
+       "required": [
+        [
+         "depuis",
+         "ça",
+         "fait"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Dis, ce soir, il y a un concert gratuit ici, sur le Champ de Mars. Ça te dit ?",
+      "gloss": {
+       "en": "Listen, tonight there is a free concert here, on the Champ de Mars. Do you fancy it?",
+       "de": "Sag mal, heute Abend gibt es hier auf dem Champ de Mars ein kostenloses Konzert. Hast du Lust?",
+       "zh": "听着，今晚这里的战神广场有个免费音乐会。你想去吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Tu peux répéter ?",
+      "gloss": {
+       "en": "Sorry? Can you say that again?",
+       "de": "Wie bitte? Kannst du das wiederholen?",
+       "zh": "什么？你能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "yes",
+       "meaning": {
+        "en": "Say yes to the concert",
+        "de": "Ja zum Konzert sagen",
+        "zh": "答应去音乐会"
+       },
+       "accepts": [
+        "Oui, avec plaisir !",
+        "Oui, avec plaisir !",
+        "Ah oui, pourquoi pas !",
+        "Oui, ça me dit bien !",
+        "Avec plaisir, j'adore la musique.",
+        "Oui, bonne idée, je viens.",
+        "Super, je viens avec toi !",
+        "Oui, d'accord, je viens."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Oui, avec plaisir !",
+        "gloss": {
+         "en": "Yes, I would love to!",
+         "de": "Ja, sehr gern!",
+         "zh": "好啊，我很乐意！"
+        }
+       },
+       "required": [
+        [
+         "oui",
+         "plaisir",
+         "pourquoi",
+         "super",
+         "bonne",
+         "viens",
+         "accord"
+        ]
+       ]
+      },
+      {
+       "id": "time",
+       "meaning": {
+        "en": "Ask what time it starts",
+        "de": "Fragen, wann es anfängt",
+        "zh": "问几点开始"
+       },
+       "accepts": [
+        "Ça commence à quelle heure ?",
+        "Il commence à quelle heure, ce concert ?",
+        "À quelle heure ça commence ?",
+        "C'est à quelle heure, le concert ?",
+        "Et ça commence quand ?",
+        "Ça commence à quelle heure, ce soir ?",
+        "Quand est-ce que ça commence ?",
+        "Il est à quelle heure, ce concert ?"
+       ],
+       "next": "n3t",
+       "model": {
+        "text": "Ça commence à quelle heure ?",
+        "gloss": {
+         "en": "What time does it start?",
+         "de": "Wann fängt es an?",
+         "zh": "几点开始？"
+        }
+       },
+       "required": [
+        [
+         "heure",
+         "quand",
+         "commence"
+        ]
+       ],
+       "side": true
+      },
+      {
+       "id": "no",
+       "meaning": {
+        "en": "Say no, you are tired",
+        "de": "Nein sagen, du bist müde",
+        "zh": "说不去，你累了"
+       },
+       "accepts": [
+        "Merci, mais ce soir je suis fatigué.",
+        "Non, merci, je suis trop fatigué ce soir.",
+        "Ce soir, je ne peux pas, désolé.",
+        "Merci, mais je suis déjà fatigué.",
+        "Une autre fois, peut-être ?",
+        "Non, merci. Ce soir, je reste à l'hôtel.",
+        "Désolé, je ne peux pas ce soir.",
+        "Pas ce soir, merci. Une autre fois !"
+       ],
+       "next": "ne2",
+       "model": {
+        "text": "Merci, mais ce soir je suis fatigué.",
+        "gloss": {
+         "en": "Thanks, but I am tired tonight.",
+         "de": "Danke, aber heute Abend bin ich müde.",
+         "zh": "谢谢，不过我今晚累了。"
+        }
+       },
+       "required": [
+        [
+         "non",
+         "merci",
+         "désolé",
+         "fatigué",
+         "peux",
+         "autre"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n3t",
+     "partner": {
+      "text": "À vingt heures, près du kiosque. Tu viens ?",
+      "gloss": {
+       "en": "At eight, near the bandstand. Are you coming?",
+       "de": "Um zwanzig Uhr, beim Musikpavillon. Kommst du?",
+       "zh": "晚上八点，在音乐亭旁边。你来吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Tu peux répéter ?",
+      "gloss": {
+       "en": "Sorry? Can you say that again?",
+       "de": "Wie bitte? Kannst du das wiederholen?",
+       "zh": "什么？你能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "yes",
+       "meaning": {
+        "en": "Say yes to the concert",
+        "de": "Ja zum Konzert sagen",
+        "zh": "答应去音乐会"
+       },
+       "accepts": [
+        "Oui, avec plaisir ! À vingt heures, près du kiosque.",
+        "Oui, avec plaisir !",
+        "Ah oui, pourquoi pas !",
+        "Oui, ça me dit bien !",
+        "Avec plaisir, j'adore la musique.",
+        "Oui, bonne idée, je viens.",
+        "Super, je viens avec toi !",
+        "Oui, d'accord, je viens."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Oui, avec plaisir ! À vingt heures, près du kiosque.",
+        "gloss": {
+         "en": "Yes, I would love to!",
+         "de": "Ja, sehr gern!",
+         "zh": "好啊，我很乐意！"
+        }
+       },
+       "required": [
+        [
+         "oui",
+         "plaisir",
+         "pourquoi",
+         "super",
+         "bonne",
+         "viens",
+         "accord"
+        ]
+       ]
+      },
+      {
+       "id": "no",
+       "meaning": {
+        "en": "Say no, you are tired",
+        "de": "Nein sagen, du bist müde",
+        "zh": "说不去，你累了"
+       },
+       "accepts": [
+        "Merci, mais ce soir je suis fatigué.",
+        "Non, merci, je suis trop fatigué ce soir.",
+        "Ce soir, je ne peux pas, désolé.",
+        "Merci, mais je suis déjà fatigué.",
+        "Une autre fois, peut-être ?",
+        "Non, merci. Ce soir, je reste à l'hôtel.",
+        "Désolé, je ne peux pas ce soir.",
+        "Pas ce soir, merci. Une autre fois !"
+       ],
+       "next": "ne2",
+       "model": {
+        "text": "Merci, mais ce soir je suis fatigué.",
+        "gloss": {
+         "en": "Thanks, but I am tired tonight.",
+         "de": "Danke, aber heute Abend bin ich müde.",
+         "zh": "谢谢，不过我今晚累了。"
+        }
+       },
+       "required": [
+        [
+         "non",
+         "merci",
+         "désolé",
+         "fatigué",
+         "peux",
+         "autre"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "Génial ! Alors, rendez-vous à vingt heures près du kiosque.",
+      "gloss": {
+       "en": "Brilliant! Then let us meet at eight near the bandstand.",
+       "de": "Genial! Dann treffen wir uns um zwanzig Uhr beim Musikpavillon.",
+       "zh": "太棒了！那我们晚上八点在音乐亭旁见。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Tu peux répéter ?",
+      "gloss": {
+       "en": "Sorry? Can you say that again?",
+       "de": "Wie bitte? Kannst du das wiederholen?",
+       "zh": "什么？你能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "ok",
+       "meaning": {
+        "en": "Agree and say see you tonight",
+        "de": "Zustimmen und bis heute Abend sagen",
+        "zh": "答应并说晚上见"
+       },
+       "accepts": [
+        "D'accord, à ce soir !",
+        "Parfait, à ce soir !",
+        "Super, à vingt heures alors. À ce soir !",
+        "Ça marche, à ce soir !",
+        "D'accord, rendez-vous à vingt heures.",
+        "À ce soir, Léa !",
+        "OK, à tout à l'heure !",
+        "Très bien, à ce soir."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "D'accord, à ce soir !",
+        "gloss": {
+         "en": "OK, see you tonight!",
+         "de": "In Ordnung, bis heute Abend!",
+         "zh": "好的，晚上见！"
+        }
+       },
+       "required": [
+        [
+         "soir",
+         "accord",
+         "parfait",
+         "marche",
+         "heure",
+         "ok"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "À ce soir, alors ! Salut !",
+      "gloss": {
+       "en": "See you tonight, then! Bye!",
+       "de": "Dann bis heute Abend! Tschüss!",
+       "zh": "那晚上见！拜拜！"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Tu peux répéter ?",
+      "gloss": {
+       "en": "Sorry? Can you say that again?",
+       "de": "Wie bitte? Kannst du das wiederholen?",
+       "zh": "什么？你能再说一遍吗？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    },
+    {
+     "id": "ne2",
+     "partner": {
+      "text": "Pas de souci ! Une autre fois, alors. Bonne soirée !",
+      "gloss": {
+       "en": "No problem! Another time, then. Have a good evening!",
+       "de": "Kein Problem! Dann ein anderes Mal. Schönen Abend noch!",
+       "zh": "没关系！那下次吧。晚上愉快！"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Tu peux répéter ?",
+      "gloss": {
+       "en": "Sorry? Can you say that again?",
+       "de": "Wie bitte? Kannst du das wiederholen?",
+       "zh": "什么？你能再说一遍吗？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "fr.dlg.avignon-palais",
+   "placeId": "fr.place.avignon-palais-des-papes",
+   "level": "A2",
+   "register": "formal",
+   "title": {
+    "text": "Billets pour le palais des Papes",
+    "gloss": {
+     "en": "Tickets for the Palais des Papes",
+     "de": "Eintrittskarten für den Papstpalast",
+     "zh": "购买教皇宫门票"
+    }
+   },
+   "situation": {
+    "en": "You are at the ticket office of the Palais des Papes in Avignon with a friend who is a student. The clerk says \"vous\".",
+    "de": "Du bist mit einer studierenden Freundin an der Kasse des Papstpalastes in Avignon. Der Angestellte siezt euch.",
+    "zh": "你和一位学生朋友在阿维尼翁教皇宫的售票处，工作人员用“vous”称呼你们。"
+   },
+   "goal": {
+    "en": "Buy one adult and one student ticket and pay.",
+    "de": "Eine Erwachsenen- und eine Studentenkarte kaufen und bezahlen.",
+    "zh": "买一张成人票和一张学生票并付款。"
+   },
+   "side": {
+    "en": "Ask how long the visit takes.",
+    "de": "Fragen, wie lange der Besuch dauert.",
+    "zh": "问参观要多久。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Bonjour. Je peux vous aider ?",
+      "gloss": {
+       "en": "Hello. Can I help you?",
+       "de": "Guten Tag. Kann ich Ihnen helfen?",
+       "zh": "您好。有什么可以帮您的吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "tickets",
+       "meaning": {
+        "en": "Ask for an adult and a student ticket",
+        "de": "Eine Erwachsenen- und eine Studentenkarte verlangen",
+        "zh": "要一张成人票和一张学生票"
+       },
+       "accepts": [
+        "Bonjour, deux entrées, un adulte et un étudiant, s'il vous plaît.",
+        "Je voudrais deux billets : un adulte et un étudiant.",
+        "Un billet adulte et un billet étudiant, s'il vous plaît.",
+        "Bonjour, une entrée adulte et une entrée étudiant, s'il vous plaît.",
+        "Deux billets, s'il vous plaît : un plein tarif et un tarif étudiant.",
+        "Nous voudrions deux billets, un adulte et un étudiant.",
+        "Un adulte et un étudiant, s'il vous plaît.",
+        "Bonjour, deux places, une adulte et une étudiante."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Bonjour, deux entrées, un adulte et un étudiant, s'il vous plaît.",
+        "gloss": {
+         "en": "Hello, two tickets, one adult and one student, please.",
+         "de": "Guten Tag, zwei Karten, eine für Erwachsene und eine für Studierende, bitte.",
+         "zh": "您好，请给我两张票，一张成人票，一张学生票。"
+        }
+       },
+       "required": [
+        [
+         "billet",
+         "billets",
+         "entrée",
+         "entrées",
+         "entrees",
+         "places",
+         "place",
+         "adulte"
+        ]
+       ]
+      },
+      {
+       "id": "duree",
+       "meaning": {
+        "en": "Ask how long the visit takes",
+        "de": "Fragen, wie lange der Besuch dauert",
+        "zh": "问参观要多久"
+       },
+       "accepts": [
+        "La visite dure combien de temps ?",
+        "Combien de temps dure la visite ?",
+        "Il faut combien de temps pour visiter ?",
+        "La visite dure environ combien de temps ?",
+        "On met combien de temps pour tout visiter ?",
+        "Pardon, la visite dure combien de temps ?",
+        "Ça dure combien de temps, la visite ?",
+        "Il faut prévoir combien de temps ?"
+       ],
+       "next": "n1d",
+       "model": {
+        "text": "La visite dure combien de temps ?",
+        "gloss": {
+         "en": "How long does the visit take?",
+         "de": "Wie lange dauert der Besuch?",
+         "zh": "参观要多长时间？"
+        }
+       },
+       "required": [
+        [
+         "dure",
+         "temps",
+         "combien",
+         "prévoir",
+         "prevoir",
+         "met"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n1d",
+     "partner": {
+      "text": "Il faut prévoir environ une heure et demie. Vous voulez des billets ?",
+      "gloss": {
+       "en": "You should allow about an hour and a half. Would you like tickets?",
+       "de": "Sie sollten etwa anderthalb Stunden einplanen. Möchten Sie Karten?",
+       "zh": "大约需要一个半小时。您要买票吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "tickets",
+       "meaning": {
+        "en": "Ask for an adult and a student ticket",
+        "de": "Eine Erwachsenen- und eine Studentenkarte verlangen",
+        "zh": "要一张成人票和一张学生票"
+       },
+       "accepts": [
+        "Oui, un adulte et un étudiant, s'il vous plaît.",
+        "Oui, deux billets : un adulte et un étudiant.",
+        "Oui, un billet adulte et un billet étudiant.",
+        "Oui, deux entrées, un adulte et un étudiant.",
+        "Alors, un adulte et un étudiant, s'il vous plaît.",
+        "Très bien, un billet adulte et un billet étudiant.",
+        "D'accord, deux billets, un adulte et un étudiant.",
+        "Oui, un plein tarif et un tarif étudiant, s'il vous plaît."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Oui, un adulte et un étudiant, s'il vous plaît.",
+        "gloss": {
+         "en": "Yes, an adult and a student ticket, please.",
+         "de": "Ja, eine Karte für Erwachsene und eine für Studierende, bitte.",
+         "zh": "要，一张成人票和一张学生票。"
+        }
+       },
+       "required": [
+        [
+         "billet",
+         "billets",
+         "entrées",
+         "entrees",
+         "adulte"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Très bien. Vous avez une carte d'étudiant, mademoiselle ? Je dois la voir.",
+      "gloss": {
+       "en": "Very well. Do you have a student card, miss? I have to see it.",
+       "de": "Sehr gut. Haben Sie einen Studentenausweis? Ich muss ihn sehen.",
+       "zh": "好的。您有学生证吗？我需要看一下。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "card-yes",
+       "meaning": {
+        "en": "Show the student card",
+        "de": "Den Studentenausweis zeigen",
+        "zh": "出示学生证"
+       },
+       "accepts": [
+        "Oui, voilà ma carte d'étudiant.",
+        "Oui, la voilà.",
+        "Oui, bien sûr. Voilà.",
+        "Oui, tenez, voici ma carte.",
+        "Oui, je l'ai. Voilà.",
+        "Oui, un instant... voilà ma carte d'étudiante.",
+        "Bien sûr, la voici.",
+        "Oui, la voilà, merci."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Oui, voilà ma carte d'étudiant.",
+        "gloss": {
+         "en": "Yes, here is my student card.",
+         "de": "Ja, hier ist mein Studentenausweis.",
+         "zh": "有，这是我的学生证。"
+        }
+       },
+       "required": [
+        [
+         "oui",
+         "voilà",
+         "voici",
+         "tenez",
+         "sûr"
+        ]
+       ]
+      },
+      {
+       "id": "card-no",
+       "meaning": {
+        "en": "Say she has left it at the hotel",
+        "de": "Sagen, dass sie ihn im Hotel gelassen hat",
+        "zh": "说学生证落在酒店了"
+       },
+       "accepts": [
+        "Non, je l'ai oubliée à l'hôtel.",
+        "Désolée, ma carte est à l'hôtel.",
+        "Non, je ne l'ai pas sur moi.",
+        "Non, je l'ai laissée à l'hôtel.",
+        "Je suis désolée, je l'ai oubliée.",
+        "Non, elle est restée à l'hôtel.",
+        "Pardon, je n'ai pas ma carte aujourd'hui.",
+        "Je n'ai pas ma carte sur moi, désolée."
+       ],
+       "next": "n2n",
+       "model": {
+        "text": "Non, je l'ai oubliée à l'hôtel.",
+        "gloss": {
+         "en": "No, I forgot it at the hotel.",
+         "de": "Nein, ich habe ihn im Hotel vergessen.",
+         "zh": "没有，我忘在酒店了。"
+        }
+       },
+       "required": [
+        [
+         "non",
+         "oubliée",
+         "oubliee",
+         "laissée",
+         "laissee",
+         "désolée",
+         "désolé",
+         "pas"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n2n",
+     "partner": {
+      "text": "Ce n'est pas grave. Avec une photo de la carte sur votre téléphone, c'est bon aussi.",
+      "gloss": {
+       "en": "That is all right. A photo of the card on your phone is fine too.",
+       "de": "Das ist nicht schlimm. Ein Foto des Ausweises auf Ihrem Handy genügt auch.",
+       "zh": "没关系。手机里有学生证照片也可以。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "photo",
+       "meaning": {
+        "en": "Say she has a photo on her phone",
+        "de": "Sagen, dass sie ein Foto auf dem Handy hat",
+        "zh": "说手机里有照片"
+       },
+       "accepts": [
+        "Oui, j'ai une photo sur mon téléphone. Voilà.",
+        "Oui, j'ai une photo, regardez.",
+        "Ah oui, j'ai une photo de ma carte. Voilà.",
+        "Oui, la photo est là, sur mon téléphone.",
+        "Oui, je vous montre la photo.",
+        "Oui, j'ai ça sur mon téléphone, voilà.",
+        "Bonne idée, voilà la photo.",
+        "Oui, regardez, j'ai une photo de ma carte."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Oui, j'ai une photo sur mon téléphone. Voilà.",
+        "gloss": {
+         "en": "Yes, I have a photo on my phone. Here.",
+         "de": "Ja, ich habe ein Foto auf dem Handy. Bitte.",
+         "zh": "有，我手机里有照片。给您。"
+        }
+       },
+       "required": [
+        [
+         "photo"
+        ],
+        [
+         "oui",
+         "voilà",
+         "regardez",
+         "voici",
+         "ah",
+         "idée"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Parfait. Ça fait vingt-trois euros en tout. Vous payez comment ?",
+      "gloss": {
+       "en": "Perfect. That is twenty-three euros in total. How will you pay?",
+       "de": "Perfekt. Das macht insgesamt dreiundzwanzig Euro. Wie zahlen Sie?",
+       "zh": "好的。一共二十三欧。您怎么付款？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay by card",
+        "de": "Mit Karte bezahlen",
+        "zh": "刷卡"
+       },
+       "accepts": [
+        "Voilà, par carte, s'il vous plaît.",
+        "Je peux payer par carte ?",
+        "Par carte, s'il vous plaît.",
+        "Voilà ma carte, merci.",
+        "Je paie par carte.",
+        "Avec la carte, s'il vous plaît.",
+        "Voilà, merci. Par carte.",
+        "Oui, par carte, merci."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Voilà, par carte, s'il vous plaît.",
+        "gloss": {
+         "en": "Here you are, by card, please.",
+         "de": "Bitte sehr, mit Karte, bitte.",
+         "zh": "给您，请刷卡。"
+        }
+       },
+       "required": [
+        [
+         "carte"
+        ]
+       ]
+      },
+      {
+       "id": "duree",
+       "meaning": {
+        "en": "Ask how long the visit takes",
+        "de": "Fragen, wie lange der Besuch dauert",
+        "zh": "问参观要多久"
+       },
+       "accepts": [
+        "La visite dure combien de temps ?",
+        "Combien de temps dure la visite ?",
+        "Il faut combien de temps pour visiter ?",
+        "La visite dure environ combien de temps ?",
+        "On met combien de temps pour tout visiter ?",
+        "Pardon, la visite dure combien de temps ?",
+        "Ça dure combien de temps, la visite ?",
+        "Il faut prévoir combien de temps ?"
+       ],
+       "next": "n3d",
+       "model": {
+        "text": "La visite dure combien de temps ?",
+        "gloss": {
+         "en": "How long does the visit take?",
+         "de": "Wie lange dauert der Besuch?",
+         "zh": "参观要多长时间？"
+        }
+       },
+       "required": [
+        [
+         "dure",
+         "temps",
+         "combien",
+         "prévoir",
+         "prevoir",
+         "met"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n3d",
+     "partner": {
+      "text": "Environ une heure et demie. Vous payez par carte ou en espèces ?",
+      "gloss": {
+       "en": "About an hour and a half. Are you paying by card or in cash?",
+       "de": "Etwa anderthalb Stunden. Zahlen Sie mit Karte oder bar?",
+       "zh": "大约一个半小时。刷卡还是付现金？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay by card",
+        "de": "Mit Karte bezahlen",
+        "zh": "刷卡"
+       },
+       "accepts": [
+        "Voilà, par carte, s'il vous plaît.",
+        "Je peux payer par carte ?",
+        "Par carte, s'il vous plaît.",
+        "Voilà ma carte, merci.",
+        "Je paie par carte.",
+        "Avec la carte, s'il vous plaît.",
+        "Voilà, merci. Par carte.",
+        "Oui, par carte, merci."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Voilà, par carte, s'il vous plaît.",
+        "gloss": {
+         "en": "Here you are, by card, please.",
+         "de": "Bitte sehr, mit Karte, bitte.",
+         "zh": "给您，请刷卡。"
+        }
+       },
+       "required": [
+        [
+         "carte"
+        ]
+       ]
+      },
+      {
+       "id": "cash",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "En espèces, s'il vous plaît.",
+        "Je paie en espèces.",
+        "Voilà, en espèces.",
+        "Je règle en espèces, merci.",
+        "En espèces, voilà.",
+        "Je préfère payer en espèces.",
+        "Espèces, s'il vous plaît.",
+        "Oui, en espèces, merci."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "En espèces, s'il vous plaît.",
+        "gloss": {
+         "en": "In cash, please.",
+         "de": "Bar, bitte.",
+         "zh": "付现金。"
+        }
+       },
+       "required": [
+        [
+         "espèces",
+         "especes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "Merci. Voici vos billets. Bonne visite !",
+      "gloss": {
+       "en": "Thank you. Here are your tickets. Enjoy your visit!",
+       "de": "Danke. Hier sind Ihre Karten. Viel Vergnügen!",
+       "zh": "谢谢。这是你们的票。参观愉快！"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "fr.dlg.aix-terrasse",
+   "placeId": "fr.place.aix-cours-mirabeau",
+   "level": "A2",
+   "register": "formal",
+   "title": {
+    "text": "Sur une terrasse du cours Mirabeau",
+    "gloss": {
+     "en": "On a terrace on the Cours Mirabeau",
+     "de": "Auf einer Terrasse am Cours Mirabeau",
+     "zh": "在米拉波大道的露台咖啡馆"
+    }
+   },
+   "situation": {
+    "en": "You sit down at a café terrace on the Cours Mirabeau in Aix-en-Provence. The waitress says \"vous\".",
+    "de": "Du setzt dich auf eine Café-Terrasse am Cours Mirabeau in Aix-en-Provence. Die Kellnerin siezt dich.",
+    "zh": "你在艾克斯的米拉波大道坐到一家咖啡馆的露台上，女服务员用“vous”称呼你。"
+   },
+   "goal": {
+    "en": "Order a drink, ask for the bill and pay.",
+    "de": "Ein Getränk bestellen, die Rechnung verlangen und bezahlen.",
+    "zh": "点一杯饮料，要账单并付款。"
+   },
+   "side": {
+    "en": "Ask whether there is Wi-Fi.",
+    "de": "Fragen, ob es WLAN gibt.",
+    "zh": "问有没有无线网络。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Bonjour ! Vous désirez boire quelque chose ?",
+      "gloss": {
+       "en": "Hello! Would you like something to drink?",
+       "de": "Guten Tag! Möchten Sie etwas trinken?",
+       "zh": "您好！想喝点什么吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "coffee",
+       "meaning": {
+        "en": "Order a coffee",
+        "de": "Einen Kaffee bestellen",
+        "zh": "点一杯咖啡"
+       },
+       "accepts": [
+        "Un café crème, s'il vous plaît.",
+        "Un café, s'il vous plaît.",
+        "Je voudrais un café crème, s'il vous plaît.",
+        "Bonjour, un café, s'il vous plaît.",
+        "Je prends un café, merci.",
+        "Un petit café, s'il vous plaît.",
+        "Pour moi, un café crème.",
+        "Un grand café, s'il vous plaît."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Un café crème, s'il vous plaît.",
+        "gloss": {
+         "en": "A café crème, please.",
+         "de": "Einen Milchkaffee, bitte.",
+         "zh": "请来一杯奶咖。"
+        }
+       },
+       "required": [
+        [
+         "café",
+         "cafe"
+        ]
+       ]
+      },
+      {
+       "id": "citron",
+       "meaning": {
+        "en": "Order a lemon juice",
+        "de": "Eine Zitronenlimonade bestellen",
+        "zh": "点一杯柠檬汁"
+       },
+       "accepts": [
+        "Un citron pressé, s'il vous plaît.",
+        "Je voudrais un citron pressé, s'il vous plaît.",
+        "Bonjour, un citron pressé, s'il vous plaît.",
+        "Je prends un citron pressé, merci.",
+        "Pour moi, un citron pressé.",
+        "Un citron pressé avec de l'eau, s'il vous plaît.",
+        "Un citron pressé bien frais, s'il vous plaît.",
+        "Je voudrais un citron pressé."
+       ],
+       "next": "n1s",
+       "model": {
+        "text": "Un citron pressé, s'il vous plaît.",
+        "gloss": {
+         "en": "A fresh lemon juice, please.",
+         "de": "Eine frisch gepresste Zitronenlimonade, bitte.",
+         "zh": "请来一杯鲜榨柠檬汁。"
+        }
+       },
+       "required": [
+        [
+         "citron"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n1s",
+     "partner": {
+      "text": "Désolée, il n'y a plus de citrons. Mais j'ai un jus d'orange pressé, ou de l'eau.",
+      "gloss": {
+       "en": "Sorry, there are no more lemons. But I have a fresh orange juice, or water.",
+       "de": "Tut mir leid, Zitronen sind aus. Aber ich habe frisch gepressten Orangensaft oder Wasser.",
+       "zh": "抱歉，柠檬卖完了。不过有鲜榨橙汁，也有水。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "orange",
+       "meaning": {
+        "en": "Take the orange juice",
+        "de": "Den Orangensaft nehmen",
+        "zh": "改要橙汁"
+       },
+       "accepts": [
+        "Alors un jus d'orange, s'il vous plaît.",
+        "Un jus d'orange pressé, alors.",
+        "D'accord, je prends un jus d'orange.",
+        "Dans ce cas, un jus d'orange, s'il vous plaît.",
+        "Très bien, un jus d'orange.",
+        "Alors, je voudrais un jus d'orange pressé.",
+        "Un jus d'orange, ça me va.",
+        "Oui, un jus d'orange, merci."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Alors un jus d'orange, s'il vous plaît.",
+        "gloss": {
+         "en": "Then an orange juice, please.",
+         "de": "Dann einen Orangensaft, bitte.",
+         "zh": "那请来一杯橙汁。"
+        }
+       },
+       "required": [
+        [
+         "orange"
+        ]
+       ]
+      },
+      {
+       "id": "water",
+       "meaning": {
+        "en": "Take water",
+        "de": "Wasser nehmen",
+        "zh": "要水"
+       },
+       "accepts": [
+        "Alors une carafe d'eau, s'il vous plaît.",
+        "De l'eau, s'il vous plaît.",
+        "Une carafe d'eau, alors.",
+        "Je prends de l'eau, merci.",
+        "D'accord, de l'eau fraîche, s'il vous plaît.",
+        "Alors juste de l'eau, merci.",
+        "Une bouteille d'eau, s'il vous plaît.",
+        "Dans ce cas, de l'eau, merci."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Alors une carafe d'eau, s'il vous plaît.",
+        "gloss": {
+         "en": "Then a jug of water, please.",
+         "de": "Dann eine Karaffe Wasser, bitte.",
+         "zh": "那请来一壶水。"
+        }
+       },
+       "required": [
+        [
+         "eau"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Très bien. Vous voulez manger quelque chose avec ?",
+      "gloss": {
+       "en": "Very well. Would you like something to eat with it?",
+       "de": "Sehr gut. Möchten Sie dazu etwas essen?",
+       "zh": "好的。要配点吃的吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "tarte",
+       "meaning": {
+        "en": "Order a fruit tart",
+        "de": "Ein Obsttörtchen bestellen",
+        "zh": "点一块水果塔"
+       },
+       "accepts": [
+        "Oui, une tarte aux fruits, s'il vous plaît.",
+        "Oui, je prends une tarte aux fruits.",
+        "Oui, une part de tarte, s'il vous plaît.",
+        "Je voudrais une tarte au citron, s'il vous plaît.",
+        "Oui, une petite tarte, merci.",
+        "Oui, avec une tarte aux fruits.",
+        "Oui, une tarte, s'il vous plaît.",
+        "Pourquoi pas une tarte aux fruits ?"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Oui, une tarte aux fruits, s'il vous plaît.",
+        "gloss": {
+         "en": "Yes, a fruit tart, please.",
+         "de": "Ja, ein Obsttörtchen, bitte.",
+         "zh": "好的，请来一块水果塔。"
+        }
+       },
+       "required": [
+        [
+         "tarte"
+        ]
+       ]
+      },
+      {
+       "id": "rien",
+       "meaning": {
+        "en": "Say that is all for now",
+        "de": "Sagen, dass das erst mal alles ist",
+        "zh": "说暂时这样就好"
+       },
+       "accepts": [
+        "Non, merci, juste ça pour l'instant.",
+        "Non, merci, ça ira.",
+        "Non, pas pour l'instant, merci.",
+        "Non, c'est tout, merci.",
+        "Non, merci, juste la boisson.",
+        "Pas maintenant, merci.",
+        "Non merci, ce sera tout.",
+        "Non, je n'ai pas faim, merci."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Non, merci, juste ça pour l'instant.",
+        "gloss": {
+         "en": "No, thank you, just this for now.",
+         "de": "Nein, danke, erst mal nur das.",
+         "zh": "不用了，谢谢，暂时只要这个。"
+        }
+       },
+       "required": [
+        [
+         "non",
+         "pas"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Voilà ! Tout se passe bien ?",
+      "gloss": {
+       "en": "Here you are! Is everything all right?",
+       "de": "Bitte sehr! Ist alles in Ordnung?",
+       "zh": "给您！一切都好吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "ok",
+       "meaning": {
+        "en": "Say everything is fine",
+        "de": "Sagen, dass alles gut ist",
+        "zh": "说一切都好"
+       },
+       "accepts": [
+        "Oui, merci, c'est très bon.",
+        "Oui, tout va bien, merci.",
+        "Oui, c'est délicieux, merci.",
+        "Tout est parfait, merci.",
+        "Oui, très bien, merci.",
+        "Oui, c'est excellent, merci beaucoup.",
+        "Oui, merci, ça va très bien.",
+        "C'est très bon, merci."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Oui, merci, c'est très bon.",
+        "gloss": {
+         "en": "Yes, thank you, it is very good.",
+         "de": "Ja, danke, es ist sehr gut.",
+         "zh": "是的，谢谢，很好吃。"
+        }
+       },
+       "required": [
+        [
+         "oui",
+         "bon",
+         "délicieux",
+         "parfait",
+         "bien",
+         "excellent"
+        ]
+       ]
+      },
+      {
+       "id": "cold",
+       "meaning": {
+        "en": "Say politely that the drink is a bit cold or not right",
+        "de": "Höflich sagen, dass das Getränk nicht ganz in Ordnung ist",
+        "zh": "礼貌地说饮料有点问题"
+       },
+       "accepts": [
+        "Excusez-moi, mon café est un peu froid.",
+        "Pardon, ma boisson est un peu froide.",
+        "Excusez-moi, ce n'est pas tout à fait chaud.",
+        "Pardon, vous pouvez me changer le café ? Il est froid.",
+        "Excusez-moi, le café est froid. Vous pouvez en apporter un autre ?",
+        "Pardon, mon café est froid, je crois.",
+        "Excusez-moi, il est un peu froid, ce café.",
+        "Pardon, le café est tiède."
+       ],
+       "next": "n3f",
+       "model": {
+        "text": "Excusez-moi, mon café est un peu froid.",
+        "gloss": {
+         "en": "Excuse me, my coffee is a bit cold.",
+         "de": "Entschuldigung, mein Kaffee ist etwas kalt.",
+         "zh": "不好意思，我的咖啡有点凉。"
+        }
+       },
+       "required": [
+        [
+         "froid",
+         "froide",
+         "tiède",
+         "tiede",
+         "chaud",
+         "changer"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3f",
+     "partner": {
+      "text": "Oh, pardon ! Je vous en apporte un autre tout de suite.",
+      "gloss": {
+       "en": "Oh, sorry! I will bring you another one right away.",
+       "de": "Oh, Entschuldigung! Ich bringe Ihnen sofort einen anderen.",
+       "zh": "哦，抱歉！我马上给您换一杯。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "thanks",
+       "meaning": {
+        "en": "Thank her",
+        "de": "Sich bedanken",
+        "zh": "向她道谢"
+       },
+       "accepts": [
+        "Merci beaucoup, c'est gentil.",
+        "Merci, c'est très gentil.",
+        "Merci, ce n'est pas grave.",
+        "Merci beaucoup, vous êtes gentille.",
+        "Ce n'est pas grave, merci.",
+        "Merci, c'est aimable.",
+        "Pas de problème, merci.",
+        "Merci, c'est très aimable à vous."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Merci beaucoup, c'est gentil.",
+        "gloss": {
+         "en": "Thank you very much, that is kind.",
+         "de": "Vielen Dank, das ist nett.",
+         "zh": "非常感谢，您真好。"
+        }
+       },
+       "required": [
+        [
+         "merci",
+         "problème",
+         "grave"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "Je vous ressers quelque chose ?",
+      "gloss": {
+       "en": "Can I get you anything else?",
+       "de": "Soll ich Ihnen noch etwas bringen?",
+       "zh": "还要再来点什么吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "addition",
+       "meaning": {
+        "en": "Ask for the bill",
+        "de": "Um die Rechnung bitten",
+        "zh": "要买单"
+       },
+       "accepts": [
+        "L'addition, s'il vous plaît.",
+        "Je pourrais avoir l'addition, s'il vous plaît ?",
+        "Vous pouvez m'apporter l'addition ?",
+        "L'addition, je vous prie.",
+        "Je voudrais payer, s'il vous plaît.",
+        "On peut payer, s'il vous plaît ?",
+        "Excusez-moi, l'addition, s'il vous plaît.",
+        "Pardon, vous pouvez m'apporter l'addition ?"
+       ],
+       "next": "n5",
+       "model": {
+        "text": "L'addition, s'il vous plaît.",
+        "gloss": {
+         "en": "The bill, please.",
+         "de": "Die Rechnung, bitte.",
+         "zh": "请买单。"
+        }
+       },
+       "required": [
+        [
+         "addition",
+         "payer"
+        ]
+       ]
+      },
+      {
+       "id": "wifi",
+       "meaning": {
+        "en": "Ask whether there is Wi-Fi",
+        "de": "Fragen, ob es WLAN gibt",
+        "zh": "问有没有无线网络"
+       },
+       "accepts": [
+        "Il y a du wifi ici ?",
+        "Est-ce qu'il y a le wifi ici ?",
+        "Vous avez le wifi, s'il vous plaît ?",
+        "Pardon, il y a du wifi ?",
+        "Est-ce que je peux me connecter au wifi ?",
+        "Il y a un wifi gratuit ici ?",
+        "Vous avez du wifi ?",
+        "Excusez-moi, c'est quoi le code du wifi ?"
+       ],
+       "next": "n4w",
+       "model": {
+        "text": "Il y a du wifi ici ?",
+        "gloss": {
+         "en": "Is there Wi-Fi here?",
+         "de": "Gibt es hier WLAN?",
+         "zh": "这里有无线网络吗？"
+        }
+       },
+       "required": [
+        [
+         "wifi",
+         "wi-fi",
+         "internet"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n4w",
+     "partner": {
+      "text": "Oui, le code est écrit sur la carte. Je vous apporte l'addition ?",
+      "gloss": {
+       "en": "Yes, the code is written on the menu. Shall I bring the bill?",
+       "de": "Ja, der Code steht auf der Karte. Soll ich die Rechnung bringen?",
+       "zh": "有的，密码写在菜单上。我给您拿账单吧？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "yes",
+       "meaning": {
+        "en": "Say yes please",
+        "de": "Ja, bitte sagen",
+        "zh": "说好的，请拿来"
+       },
+       "accepts": [
+        "Oui, s'il vous plaît.",
+        "Oui, je veux bien, merci.",
+        "Oui, apportez-la-moi, s'il vous plaît.",
+        "Oui, avec plaisir.",
+        "Oui, merci, ce serait bien.",
+        "Oui, volontiers.",
+        "Oui, tout de suite, s'il vous plaît.",
+        "Oui, c'est gentil, merci."
+       ],
+       "next": "n5",
+       "model": {
+        "text": "Oui, s'il vous plaît.",
+        "gloss": {
+         "en": "Yes, please.",
+         "de": "Ja, bitte.",
+         "zh": "好的，请。"
+        }
+       },
+       "required": [
+        [
+         "oui"
+        ]
+       ]
+      },
+      {
+       "id": "addition",
+       "meaning": {
+        "en": "Ask for the bill",
+        "de": "Um die Rechnung bitten",
+        "zh": "要买单"
+       },
+       "accepts": [
+        "L'addition, s'il vous plaît.",
+        "Je pourrais avoir l'addition, s'il vous plaît ?",
+        "Vous pouvez m'apporter l'addition ?",
+        "L'addition, je vous prie.",
+        "Je voudrais payer, s'il vous plaît.",
+        "On peut payer, s'il vous plaît ?",
+        "Excusez-moi, l'addition, s'il vous plaît.",
+        "Pardon, vous pouvez m'apporter l'addition ?"
+       ],
+       "next": "n5",
+       "model": {
+        "text": "L'addition, s'il vous plaît.",
+        "gloss": {
+         "en": "The bill, please.",
+         "de": "Die Rechnung, bitte.",
+         "zh": "请买单。"
+        }
+       },
+       "required": [
+        [
+         "addition",
+         "payer"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n5",
+     "partner": {
+      "text": "Voilà. Ça fait six euros cinquante.",
+      "gloss": {
+       "en": "Here you are. That is six euros fifty.",
+       "de": "Bitte sehr. Das macht sechs Euro fünfzig.",
+       "zh": "给您。一共六欧五十分。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "carte",
+       "meaning": {
+        "en": "Pay with a card",
+        "de": "Mit Karte bezahlen",
+        "zh": "刷卡"
+       },
+       "accepts": [
+        "Je peux payer par carte ?",
+        "Par carte, s'il vous plaît.",
+        "Est-ce que je peux payer par carte ?",
+        "Avec la carte, s'il vous plaît.",
+        "Je paie par carte, merci.",
+        "Vous prenez la carte ?",
+        "Par carte, ça va ?",
+        "Je règle par carte, s'il vous plaît."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Je peux payer par carte ?",
+        "gloss": {
+         "en": "Can I pay by card?",
+         "de": "Kann ich mit Karte zahlen?",
+         "zh": "可以刷卡吗？"
+        }
+       },
+       "required": [
+        [
+         "carte"
+        ]
+       ]
+      },
+      {
+       "id": "especes",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "Je paie en espèces, voilà.",
+        "En espèces, s'il vous plaît.",
+        "Voilà, en espèces.",
+        "Je règle en espèces, merci.",
+        "Voici dix euros.",
+        "Voilà dix euros, merci.",
+        "Je vous donne dix euros.",
+        "Tenez, dix euros."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Je paie en espèces, voilà.",
+        "gloss": {
+         "en": "I will pay in cash, here you are.",
+         "de": "Ich zahle bar, bitte sehr.",
+         "zh": "我付现金，给您。"
+        }
+       },
+       "required": [
+        [
+         "espèces",
+         "especes",
+         "euros",
+         "voilà",
+         "voici",
+         "tenez"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "Merci beaucoup. Bonne journée à Aix !",
+      "gloss": {
+       "en": "Thank you very much. Have a nice day in Aix!",
+       "de": "Vielen Dank. Einen schönen Tag in Aix!",
+       "zh": "非常感谢。祝您在艾克斯过得愉快！"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "fr.dlg.marseille-reservation",
+   "placeId": "fr.place.marseille-vieux-port",
+   "level": "B1",
+   "register": "formal",
+   "title": {
+    "text": "Une table sur le Vieux-Port",
+    "gloss": {
+     "en": "A table on the Vieux-Port",
+     "de": "Ein Tisch am Vieux-Port",
+     "zh": "老港边订位"
+    }
+   },
+   "situation": {
+    "en": "You are at the host stand of a restaurant on the Vieux-Port in Marseille, with a friend. You would love to try a bouillabaisse.",
+    "de": "Du stehst mit einem Freund am Empfang eines Restaurants am Vieux-Port in Marseille. Du möchtest gern eine Bouillabaisse probieren.",
+    "zh": "你和朋友站在马赛老港一家餐厅的接待台前，很想尝尝马赛鱼汤。"
+   },
+   "goal": {
+    "en": "Get a table, tonight or another day.",
+    "de": "Einen Tisch bekommen, heute Abend oder an einem anderen Tag.",
+    "zh": "订到座位，今晚或改天都可以。"
+   },
+   "side": {
+    "en": "Mention an allergy.",
+    "de": "Eine Allergie erwähnen.",
+    "zh": "说明有过敏。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Bonsoir, messieurs-dames. Vous avez réservé ?",
+      "gloss": {
+       "en": "Good evening. Have you booked?",
+       "de": "Guten Abend. Haben Sie reserviert?",
+       "zh": "晚上好。你们订位了吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "book",
+       "meaning": {
+        "en": "Say you have not booked and ask for a table for two",
+        "de": "Sagen, dass ihr nicht reserviert habt, und nach einem Tisch für zwei fragen",
+        "zh": "说没订位，询问有没有两人桌"
+       },
+       "accepts": [
+        "Non, nous n'avons pas réservé. Vous avez une table pour deux ?",
+        "Non, pas de réservation. Vous auriez une table pour deux ?",
+        "Bonsoir, non, nous n'avons pas réservé. Une table pour deux, c'est possible ?",
+        "Non, malheureusement. Vous avez de la place pour deux personnes ?",
+        "Non, on n'a pas réservé. Il vous reste une table pour deux ?",
+        "Non, nous sommes deux. Il y a une table de libre ?",
+        "Non, pas de réservation, mais nous sommes deux. C'est possible ?",
+        "Bonsoir, non, nous n'avons pas réservé. Il reste de la place ?"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Non, nous n'avons pas réservé. Vous avez une table pour deux ?",
+        "gloss": {
+         "en": "No, we have not booked. Do you have a table for two?",
+         "de": "Nein, wir haben nicht reserviert. Haben Sie einen Tisch für zwei?",
+         "zh": "没有，我们没订位。有两人桌吗？"
+        }
+       },
+       "required": [
+        [
+         "non"
+        ],
+        [
+         "table",
+         "place",
+         "deux",
+         "réservé",
+         "réservation"
+        ]
+       ]
+      },
+      {
+       "id": "bouill",
+       "meaning": {
+        "en": "Ask whether a bouillabaisse is possible tonight",
+        "de": "Fragen, ob heute Abend eine Bouillabaisse möglich ist",
+        "zh": "问今晚能不能吃马赛鱼汤"
+       },
+       "accepts": [
+        "Nous voudrions goûter la bouillabaisse. C'est possible ce soir ?",
+        "Bonsoir, on voudrait manger une bouillabaisse. Vous en servez ce soir ?",
+        "Est-ce qu'on peut avoir une bouillabaisse ce soir ?",
+        "Nous aimerions goûter la bouillabaisse, c'est possible ?",
+        "Bonsoir, vous servez de la bouillabaisse ?",
+        "Je voudrais goûter la bouillabaisse. Vous avez de la place ce soir ?",
+        "Nous cherchons une table pour la bouillabaisse, ce soir.",
+        "On voudrait la bouillabaisse, s'il vous plaît. C'est possible tout de suite ?"
+       ],
+       "next": "n1b",
+       "model": {
+        "text": "Nous voudrions goûter la bouillabaisse. C'est possible ce soir ?",
+        "gloss": {
+         "en": "We would like to try the bouillabaisse. Is that possible tonight?",
+         "de": "Wir möchten die Bouillabaisse probieren. Ist das heute Abend möglich?",
+         "zh": "我们想尝尝马赛鱼汤。今晚可以吗？"
+        }
+       },
+       "required": [
+        [
+         "bouillabaisse"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n1b",
+     "partner": {
+      "text": "Ah, pour la bouillabaisse, il faut réserver vingt-quatre heures à l'avance, c'est un plat spécial. Je suis désolé.",
+      "gloss": {
+       "en": "Ah, for the bouillabaisse you have to book twenty-four hours ahead, it is a special dish. I am sorry.",
+       "de": "Ach, für die Bouillabaisse muss man vierundzwanzig Stunden vorher reservieren, es ist ein besonderes Gericht. Es tut mir leid.",
+       "zh": "啊，马赛鱼汤要提前二十四小时预订，是一道特别的菜。很抱歉。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "tomorrow",
+       "meaning": {
+        "en": "Book for tomorrow evening",
+        "de": "Für morgen Abend reservieren",
+        "zh": "预订明晚"
+       },
+       "accepts": [
+        "Alors nous voudrions réserver pour demain soir, s'il vous plaît.",
+        "Dans ce cas, on peut réserver pour demain soir ?",
+        "Alors, une table pour demain soir, c'est possible ?",
+        "Très bien, nous réservons pour demain soir.",
+        "D'accord, nous voudrions venir demain soir.",
+        "Alors nous revenons demain. Vous avez de la place ?",
+        "Je comprends. On peut réserver pour demain ?",
+        "Alors réservons pour demain soir, avec la bouillabaisse."
+       ],
+       "next": "n1c",
+       "model": {
+        "text": "Alors nous voudrions réserver pour demain soir, s'il vous plaît.",
+        "gloss": {
+         "en": "Then we would like to book for tomorrow evening, please.",
+         "de": "Dann würden wir gern für morgen Abend reservieren.",
+         "zh": "那我们想预订明天晚上。"
+        }
+       },
+       "required": [
+        [
+         "demain"
+        ],
+        [
+         "réserver",
+         "reserver",
+         "réservons",
+         "revenons",
+         "venir",
+         "table",
+         "place"
+        ]
+       ]
+      },
+      {
+       "id": "other",
+       "meaning": {
+        "en": "Say you will eat something else tonight",
+        "de": "Sagen, dass ihr heute etwas anderes esst",
+        "zh": "说今晚吃别的"
+       },
+       "accepts": [
+        "Je comprends. Alors, nous mangerons autre chose ce soir.",
+        "Dans ce cas, nous prendrons autre chose ce soir.",
+        "Pas de problème, nous mangeons autre chose ce soir.",
+        "Alors une table pour ce soir, avec autre chose.",
+        "D'accord, ce soir, autre chose alors.",
+        "Tant pis, nous prendrons autre chose ce soir.",
+        "Alors ce soir, nous prendrons le menu du jour.",
+        "Très bien, une table pour deux ce soir, alors."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Je comprends. Alors, nous mangerons autre chose ce soir.",
+        "gloss": {
+         "en": "I understand. Then we will have something else tonight.",
+         "de": "Ich verstehe. Dann essen wir heute Abend etwas anderes.",
+         "zh": "明白了。那我们今晚吃别的。"
+        }
+       },
+       "required": [
+        [
+         "autre",
+         "tant",
+         "ce soir"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n1c",
+     "partner": {
+      "text": "Oui, nous avons de la place demain à vingt heures ou à vingt et une heures. Vous préférez quelle heure ?",
+      "gloss": {
+       "en": "Yes, we have room tomorrow at eight or at nine. Which time do you prefer?",
+       "de": "Ja, morgen haben wir um zwanzig oder um einundzwanzig Uhr Platz. Welche Uhrzeit bevorzugen Sie?",
+       "zh": "可以，明天八点或九点有位。你们喜欢哪个时间？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "eight",
+       "meaning": {
+        "en": "Choose eight o'clock",
+        "de": "Zwanzig Uhr wählen",
+        "zh": "选八点"
+       },
+       "accepts": [
+        "À vingt heures, s'il vous plaît.",
+        "Plutôt à vingt heures, merci.",
+        "Vingt heures, ce sera parfait.",
+        "À huit heures du soir, s'il vous plaît.",
+        "On préfère vingt heures.",
+        "À vingt heures, c'est très bien.",
+        "Vingt heures, avec plaisir.",
+        "Nous prenons vingt heures, merci."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "À vingt heures, s'il vous plaît.",
+        "gloss": {
+         "en": "At eight o'clock, please.",
+         "de": "Um zwanzig Uhr, bitte.",
+         "zh": "请订八点。"
+        }
+       },
+       "required": [
+        [
+         "vingt heures",
+         "huit heures",
+         "huit"
+        ]
+       ]
+      },
+      {
+       "id": "nine",
+       "meaning": {
+        "en": "Choose nine o'clock",
+        "de": "Einundzwanzig Uhr wählen",
+        "zh": "选九点"
+       },
+       "accepts": [
+        "À vingt et une heures, s'il vous plaît.",
+        "Plutôt à vingt et une heures, merci.",
+        "Vingt et une heures, ce sera parfait.",
+        "À neuf heures du soir, s'il vous plaît.",
+        "On préfère vingt et une heures.",
+        "À vingt et une heures, c'est très bien.",
+        "Vingt et une heures, avec plaisir.",
+        "Nous prenons vingt et une heures, merci."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "À vingt et une heures, s'il vous plaît.",
+        "gloss": {
+         "en": "At nine o'clock, please.",
+         "de": "Um einundzwanzig Uhr, bitte.",
+         "zh": "请订九点。"
+        }
+       },
+       "required": [
+        [
+         "vingt et une",
+         "neuf",
+         "vingt et un"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Oui, nous avons une table. Vous préférez la terrasse ou la salle ?",
+      "gloss": {
+       "en": "Yes, we have a table. Do you prefer the terrace or the dining room?",
+       "de": "Ja, wir haben einen Tisch. Möchten Sie lieber auf der Terrasse oder im Saal sitzen?",
+       "zh": "有的，我们有位子。你们想坐露台还是室内？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "terrace",
+       "meaning": {
+        "en": "Choose the terrace",
+        "de": "Die Terrasse wählen",
+        "zh": "选露台"
+       },
+       "accepts": [
+        "Sur la terrasse, s'il vous plaît.",
+        "Dehors, sur la terrasse, si possible.",
+        "Nous préférons la terrasse.",
+        "La terrasse, ce sera parfait.",
+        "Plutôt sur la terrasse, merci.",
+        "Dehors, s'il vous plaît.",
+        "On prend la terrasse, avec plaisir.",
+        "Sur la terrasse, c'est possible ?"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Sur la terrasse, s'il vous plaît.",
+        "gloss": {
+         "en": "On the terrace, please.",
+         "de": "Auf der Terrasse, bitte.",
+         "zh": "请安排在露台。"
+        }
+       },
+       "required": [
+        [
+         "terrasse",
+         "dehors"
+        ]
+       ]
+      },
+      {
+       "id": "inside",
+       "meaning": {
+        "en": "Choose inside",
+        "de": "Drinnen wählen",
+        "zh": "选室内"
+       },
+       "accepts": [
+        "À l'intérieur, s'il vous plaît.",
+        "Plutôt à l'intérieur, merci.",
+        "Dans la salle, s'il vous plaît.",
+        "Nous préférons la salle.",
+        "À l'intérieur, ce sera mieux.",
+        "Dedans, s'il vous plaît.",
+        "On prend la salle, merci.",
+        "Dans la salle, c'est possible ?"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "À l'intérieur, s'il vous plaît.",
+        "gloss": {
+         "en": "Inside, please.",
+         "de": "Drinnen, bitte.",
+         "zh": "请安排在室内。"
+        }
+       },
+       "required": [
+        [
+         "intérieur",
+         "interieur",
+         "salle",
+         "dedans"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Très bien. C'est à quel nom ?",
+      "gloss": {
+       "en": "Very well. In what name?",
+       "de": "Sehr gut. Auf welchen Namen?",
+       "zh": "好的。用什么名字？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "name",
+       "meaning": {
+        "en": "Give a name for the booking",
+        "de": "Einen Namen für die Reservierung nennen",
+        "zh": "说预订的名字"
+       },
+       "accepts": [
+        "Au nom de Martin.",
+        "Martin, M-A-R-T-I-N.",
+        "C'est au nom de Martin.",
+        "La réservation est au nom de Martin.",
+        "Mon nom est Martin.",
+        "Je m'appelle Martin.",
+        "Au nom de Martin, s'il vous plaît.",
+        "Martin, pour deux personnes."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Au nom de Martin.",
+        "gloss": {
+         "en": "In the name of Martin.",
+         "de": "Auf den Namen Martin.",
+         "zh": "用马丹的名字。"
+        }
+       },
+       "required": [
+        [
+         "nom",
+         "martin",
+         "appelle"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "Merci. Et vous avez des allergies ou des régimes particuliers ?",
+      "gloss": {
+       "en": "Thank you. And do you have any allergies or special diets?",
+       "de": "Danke. Und haben Sie Allergien oder besondere Ernährungswünsche?",
+       "zh": "谢谢。你们有过敏或特殊饮食要求吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "allergy",
+       "meaning": {
+        "en": "Mention an allergy",
+        "de": "Eine Allergie erwähnen",
+        "zh": "说明有过敏"
+       },
+       "accepts": [
+        "Oui, je suis allergique aux cacahuètes.",
+        "Oui, mon ami est allergique aux cacahuètes.",
+        "Oui, je ne peux pas manger de cacahuètes.",
+        "Oui, j'ai une allergie aux cacahuètes.",
+        "Oui, je suis allergique aux fruits à coque.",
+        "Oui, une allergie aux cacahuètes, s'il vous plaît.",
+        "Oui, ma femme est allergique aux noix.",
+        "Oui, malheureusement, aux cacahuètes."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Oui, je suis allergique aux cacahuètes.",
+        "gloss": {
+         "en": "Yes, I am allergic to peanuts.",
+         "de": "Ja, ich bin allergisch gegen Erdnüsse.",
+         "zh": "有，我对花生过敏。"
+        }
+       },
+       "required": [
+        [
+         "allergique",
+         "allergie",
+         "peux",
+         "malheureusement"
+        ]
+       ],
+       "side": true
+      },
+      {
+       "id": "none",
+       "meaning": {
+        "en": "Say there are no allergies",
+        "de": "Sagen, dass es keine Allergien gibt",
+        "zh": "说没有过敏"
+       },
+       "accepts": [
+        "Non, pas d'allergies.",
+        "Non, nous mangeons de tout.",
+        "Non, rien de particulier, merci.",
+        "Non, tout va bien.",
+        "Non, pas de régime particulier.",
+        "Non, aucune allergie.",
+        "Non, nous n'avons pas d'allergies.",
+        "Non, merci, il n'y a pas de problème."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Non, pas d'allergies.",
+        "gloss": {
+         "en": "No, no allergies.",
+         "de": "Nein, keine Allergien.",
+         "zh": "没有，没有过敏。"
+        }
+       },
+       "required": [
+        [
+         "non",
+         "rien",
+         "aucune"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "C'est noté, nous ferons attention. Je vous attends. À bientôt !",
+      "gloss": {
+       "en": "Noted, we will be careful. I will be expecting you. See you soon!",
+       "de": "Notiert, wir passen auf. Ich erwarte Sie. Bis bald!",
+       "zh": "记下了，我们会注意。恭候你们。回头见！"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "fr.dlg.nice-socca",
+   "placeId": "fr.place.nice-cours-saleya",
+   "level": "B1",
+   "register": "neutral",
+   "title": {
+    "text": "Socca au marché",
+    "gloss": {
+     "en": "Socca at the market",
+     "de": "Socca auf dem Markt",
+     "zh": "在市场吃socca"
+    }
+   },
+   "situation": {
+    "en": "You walk along the flower market on the Cours Saleya in Nice. A woman at a stall offers you a local speciality.",
+    "de": "Du schlenderst über den Blumenmarkt am Cours Saleya in Nizza. Eine Frau an einem Stand bietet dir eine lokale Spezialität an.",
+    "zh": "你在尼斯萨雷亚大道的花市里闲逛，一位摊主向你推荐一种当地特产。"
+   },
+   "goal": {
+    "en": "Taste the socca, buy some and pay.",
+    "de": "Die Socca probieren, etwas kaufen und bezahlen.",
+    "zh": "尝socca，买一些并付款。"
+   },
+   "side": {
+    "en": "Find out what socca is.",
+    "de": "Herausfinden, was Socca ist.",
+    "zh": "问清楚socca是什么。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Bonjour ! Ça vous tente, de la socca toute chaude ?",
+      "gloss": {
+       "en": "Hello! Fancy some piping hot socca?",
+       "de": "Guten Tag! Hätten Sie Lust auf ganz heiße Socca?",
+       "zh": "您好！想来点热腾腾的socca吗？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "what",
+       "meaning": {
+        "en": "Ask what socca is",
+        "de": "Fragen, was Socca ist",
+        "zh": "问socca是什么"
+       },
+       "accepts": [
+        "C'est quoi, la socca ?",
+        "Excusez-moi, qu'est-ce que c'est, la socca ?",
+        "La socca ? Qu'est-ce que c'est exactement ?",
+        "Je ne connais pas la socca. C'est quoi ?",
+        "Pardon, vous pouvez m'expliquer ce que c'est, la socca ?",
+        "Qu'est-ce que c'est, la socca ?",
+        "Bonjour ! La socca, qu'est-ce que c'est ?",
+        "Je ne sais pas ce que c'est. Vous pouvez m'expliquer ?"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "C'est quoi, la socca ?",
+        "gloss": {
+         "en": "What is socca?",
+         "de": "Was ist Socca?",
+         "zh": "socca是什么？"
+        }
+       },
+       "required": [
+        [
+         "socca"
+        ],
+        [
+         "quoi",
+         "quest",
+         "expliquer",
+         "connais",
+         "sais"
+        ]
+       ],
+       "side": true
+      },
+      {
+       "id": "taste",
+       "meaning": {
+        "en": "Say you would like to taste it",
+        "de": "Sagen, dass du sie gern probieren möchtest",
+        "zh": "说想尝一尝"
+       },
+       "accepts": [
+        "Oui, avec plaisir, je voudrais goûter.",
+        "Oui, je veux bien goûter, merci.",
+        "Pourquoi pas, je voudrais bien goûter.",
+        "Avec plaisir, je veux bien goûter.",
+        "Oui, volontiers, je voudrais goûter.",
+        "D'accord, je peux goûter ?",
+        "Oui, j'aimerais bien goûter.",
+        "Oui, je goûte avec plaisir."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Oui, avec plaisir, je voudrais goûter.",
+        "gloss": {
+         "en": "Yes, I would like to taste it.",
+         "de": "Ja, ich möchte sie gern probieren.",
+         "zh": "好的，我想尝一尝。"
+        }
+       },
+       "required": [
+        [
+         "goûter",
+         "gouter",
+         "goûte"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "C'est une galette de farine de pois chiches, cuite au four à bois. C'est une spécialité de Nice !",
+      "gloss": {
+       "en": "It is a flatbread made of chickpea flour, baked in a wood oven. It is a speciality of Nice!",
+       "de": "Es ist ein Fladen aus Kichererbsenmehl, im Holzofen gebacken. Eine Spezialität aus Nizza!",
+       "zh": "这是用鹰嘴豆粉做的薄饼，用柴火炉烤的。是尼斯的特产！"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "taste",
+       "meaning": {
+        "en": "Say you would like to taste it",
+        "de": "Sagen, dass du sie gern probieren möchtest",
+        "zh": "说想尝一尝"
+       },
+       "accepts": [
+        "Ah, d'accord ! Je voudrais bien goûter.",
+        "Oui, je veux bien goûter, merci.",
+        "Pourquoi pas, je voudrais bien goûter.",
+        "Avec plaisir, je veux bien goûter.",
+        "Oui, volontiers, je voudrais goûter.",
+        "D'accord, je peux goûter ?",
+        "Oui, j'aimerais bien goûter.",
+        "Oui, je goûte avec plaisir."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Ah, d'accord ! Je voudrais bien goûter.",
+        "gloss": {
+         "en": "Yes, I would like to taste it.",
+         "de": "Ja, ich möchte sie gern probieren.",
+         "zh": "好的，我想尝一尝。"
+        }
+       },
+       "required": [
+        [
+         "goûter",
+         "gouter",
+         "goûte"
+        ]
+       ]
+      },
+      {
+       "id": "no",
+       "meaning": {
+        "en": "Say no thank you",
+        "de": "Dankend ablehnen",
+        "zh": "谢绝"
+       },
+       "accepts": [
+        "Merci, mais je viens de manger.",
+        "Non, merci, je n'ai pas faim.",
+        "C'est gentil, mais pas maintenant.",
+        "Merci, peut-être plus tard.",
+        "Non merci, je ne mange pas de pois chiches.",
+        "Pas aujourd'hui, merci.",
+        "Merci, mais je n'ai pas très faim.",
+        "C'est gentil, mais je vais passer mon tour."
+       ],
+       "next": "nx",
+       "model": {
+        "text": "Merci, mais je viens de manger.",
+        "gloss": {
+         "en": "Thanks, but I have just eaten.",
+         "de": "Danke, aber ich habe gerade gegessen.",
+         "zh": "谢谢，不过我刚吃过。"
+        }
+       },
+       "required": [
+        [
+         "merci",
+         "non",
+         "pas",
+         "gentil"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nx",
+     "partner": {
+      "text": "Pas de souci ! Bonne promenade sur le marché !",
+      "gloss": {
+       "en": "No problem! Enjoy your walk around the market!",
+       "de": "Kein Problem! Viel Spaß beim Bummeln über den Markt!",
+       "zh": "没关系！祝您逛市场愉快！"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [],
+     "end": "close"
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Tenez, goûtez, elle est encore chaude. Et voilà aussi une olive de Nice, c'est offert ! Alors ?",
+      "gloss": {
+       "en": "Here, taste it, it is still hot. And here is an olive from Nice too, it is on the house! Well?",
+       "de": "Hier, probieren Sie, sie ist noch heiß. Und hier noch eine Olive aus Nizza, die schenke ich Ihnen! Und?",
+       "zh": "来，尝尝，还热着呢。再送您一颗尼斯橄榄！怎么样？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "like",
+       "meaning": {
+        "en": "Say you like it and thank her",
+        "de": "Sagen, dass es dir schmeckt, und danken",
+        "zh": "说好吃并道谢"
+       },
+       "accepts": [
+        "Mmm, c'est délicieux ! Merci beaucoup.",
+        "Elle est très bonne, merci pour l'olive !",
+        "C'est délicieux, merci beaucoup !",
+        "Oh, elle est vraiment bonne ! Merci.",
+        "Excellente, et l'olive aussi ! Merci.",
+        "Elle est super bonne, merci beaucoup !",
+        "C'est vraiment très bon, merci.",
+        "Mmm, très bon ! Merci pour l'olive."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Mmm, c'est délicieux ! Merci beaucoup.",
+        "gloss": {
+         "en": "Mmm, it is delicious! Thank you very much.",
+         "de": "Mmm, das ist köstlich! Vielen Dank.",
+         "zh": "嗯，真好吃！非常感谢。"
+        }
+       },
+       "required": [
+        [
+         "merci",
+         "délicieux",
+         "délicieuse",
+         "excellente"
+        ]
+       ]
+      },
+      {
+       "id": "spicy",
+       "meaning": {
+        "en": "Say it is good but a bit peppery",
+        "de": "Sagen, dass es gut, aber etwas scharf ist",
+        "zh": "说好吃但有点辣"
+       },
+       "accepts": [
+        "Elle est bonne, mais un peu poivrée pour moi.",
+        "C'est bon, mais il y a beaucoup de poivre.",
+        "Elle est très bonne, mais un peu forte pour moi.",
+        "C'est bon, mais un peu trop poivré.",
+        "Elle est bonne, mais le poivre est fort pour moi.",
+        "J'aime bien, mais c'est un peu épicé.",
+        "Pas mal, mais un peu poivré pour moi.",
+        "Bonne, mais je préfère avec moins de poivre."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Elle est bonne, mais un peu poivrée pour moi.",
+        "gloss": {
+         "en": "It is good, but a bit peppery for me.",
+         "de": "Sie ist gut, aber für mich etwas zu pfeffrig.",
+         "zh": "很好吃，不过对我来说胡椒有点多。"
+        }
+       },
+       "required": [
+        [
+         "poivrée",
+         "poivre",
+         "poivré",
+         "forte",
+         "épicé"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "Vous en prenez combien ? Une part, c'est trois euros.",
+      "gloss": {
+       "en": "How many do you take? One portion is three euros.",
+       "de": "Wie viele nehmen Sie? Eine Portion kostet drei Euro.",
+       "zh": "您要几份？一份三欧。"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "two",
+       "meaning": {
+        "en": "Take two portions",
+        "de": "Zwei Portionen nehmen",
+        "zh": "要两份"
+       },
+       "accepts": [
+        "Je vais en prendre deux parts, s'il vous plaît.",
+        "Deux parts, s'il vous plaît.",
+        "Je prends deux parts, merci.",
+        "Je voudrais deux parts, s'il vous plaît.",
+        "Deux parts pour moi, merci.",
+        "Je vais en prendre deux, s'il vous plaît.",
+        "Mettez-m'en deux parts, s'il vous plaît.",
+        "Je vais prendre deux parts à emporter."
+       ],
+       "next": "n5",
+       "model": {
+        "text": "Je vais en prendre deux parts, s'il vous plaît.",
+        "gloss": {
+         "en": "I will take two portions, please.",
+         "de": "Ich nehme zwei Portionen, bitte.",
+         "zh": "我要两份，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "deux"
+        ]
+       ]
+      },
+      {
+       "id": "one",
+       "meaning": {
+        "en": "Take one portion",
+        "de": "Eine Portion nehmen",
+        "zh": "要一份"
+       },
+       "accepts": [
+        "Je vais en prendre une part, s'il vous plaît.",
+        "Une part, s'il vous plaît.",
+        "Je prends une part, merci.",
+        "Je voudrais une part, s'il vous plaît.",
+        "Une part pour moi, merci.",
+        "Je vais en prendre une, s'il vous plaît.",
+        "Mettez-m'en une part, s'il vous plaît.",
+        "Une seule part à emporter, merci."
+       ],
+       "next": "n5",
+       "model": {
+        "text": "Je vais en prendre une part, s'il vous plaît.",
+        "gloss": {
+         "en": "I will take one portion, please.",
+         "de": "Ich nehme eine Portion, bitte.",
+         "zh": "我要一份，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "une",
+         "seule"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n5",
+     "partner": {
+      "text": "Très bien. Ça fait six euros. Vous payez comment ?",
+      "gloss": {
+       "en": "Very well. That is six euros. How are you paying?",
+       "de": "Sehr gut. Das macht sechs Euro. Wie zahlen Sie?",
+       "zh": "好的。一共六欧。您怎么付款？"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [
+      {
+       "id": "especes",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "Je paie en espèces, voilà.",
+        "En espèces, s'il vous plaît.",
+        "Voilà, en espèces.",
+        "Je règle en espèces, merci.",
+        "Voici dix euros.",
+        "Voilà dix euros, merci.",
+        "Je vous donne dix euros.",
+        "Tenez, dix euros."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Je paie en espèces, voilà.",
+        "gloss": {
+         "en": "I will pay in cash, here you are.",
+         "de": "Ich zahle bar, bitte sehr.",
+         "zh": "我付现金，给您。"
+        }
+       },
+       "required": [
+        [
+         "espèces",
+         "especes",
+         "euros",
+         "voilà",
+         "voici",
+         "tenez"
+        ]
+       ]
+      },
+      {
+       "id": "carte",
+       "meaning": {
+        "en": "Pay with a card",
+        "de": "Mit Karte bezahlen",
+        "zh": "刷卡"
+       },
+       "accepts": [
+        "Je peux payer par carte ?",
+        "Par carte, s'il vous plaît.",
+        "Est-ce que je peux payer par carte ?",
+        "Avec la carte, s'il vous plaît.",
+        "Je paie par carte, merci.",
+        "Vous prenez la carte ?",
+        "Par carte, ça va ?",
+        "Je règle par carte, s'il vous plaît."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Je peux payer par carte ?",
+        "gloss": {
+         "en": "Can I pay by card?",
+         "de": "Kann ich mit Karte zahlen?",
+         "zh": "可以刷卡吗？"
+        }
+       },
+       "required": [
+        [
+         "carte"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "Merci ! Bon appétit et bonne journée à Nice !",
+      "gloss": {
+       "en": "Thank you! Enjoy your meal and have a nice day in Nice!",
+       "de": "Danke! Guten Appetit und einen schönen Tag in Nizza!",
+       "zh": "谢谢！祝您好胃口，在尼斯玩得愉快！"
+      }
+     },
+     "again": {
+      "text": "Pardon ? Vous pouvez répéter ?",
+      "gloss": {
+       "en": "Sorry? Could you repeat that?",
+       "de": "Wie bitte? Können Sie das wiederholen?",
+       "zh": "不好意思？您能再说一遍吗？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  }
+ ]
+}

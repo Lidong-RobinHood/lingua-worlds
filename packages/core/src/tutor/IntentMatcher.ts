@@ -2,7 +2,7 @@
 // normaliser (strict and folded), token overlap with lemmas, character bigrams (the only signal for scripts without
 // spaces), edit distance (typos, missing accents) and the intent's required word groups. It rejects off-topic lines
 // instead of guessing. Pure and deterministic; never grades, never writes evidence.
-import { INTENT_MATCH } from '../config/defaults';
+import { HELP_STEPS, INTENT_MATCH } from '../config/defaults';
 import { dice, diffTokens, prepare, rawTokens, slipDistance, tokenF1, type DiffPart, type Prepared } from './textTools';
 import type { TutorPackText } from './types';
 
@@ -55,6 +55,19 @@ export class IntentMatcher {
     return p;
   }
 
+  /** The first word or two of a text, cut from the original spelling (step 2 of the help: characters for unspaced scripts). */
+  startOf(text: string): string {
+    const { words, chars } = this.words(text);
+    const n = chars ? HELP_STEPS.startChars : HELP_STEPS.startWords;
+    let at = 0;
+    for (const w of words.slice(0, n)) {
+      const i = text.indexOf(w, at);
+      if (i < 0) break;
+      at = i + w.length;
+    }
+    return text.slice(0, at).trim();
+  }
+
   /** Display words of a text and whether it is a script without spaces (for "the first word or two"). */
   words(text: string): { words: string[]; chars: boolean } {
     return { words: rawTokens(text, this.pack), chars: this.prep(text).chars };
@@ -74,7 +87,7 @@ export class IntentMatcher {
         continue;
       }
       const t = a.tokens[0]!;
-      if (line.tokens.some((x, i) => x === t || (Array.from(t).length >= 4 && Array.from(x).length >= 4 && slipDistance(x, t, 1) <= 1) || line.lemmas[i]!.has(t))) return true;
+      if (line.tokens.some((x, i) => x === t || (Array.from(t).length >= 4 && Array.from(x).length >= 4 && slipDistance(x, t, 1) <= 1) || (Array.from(t).length >= 4 && line.lemmas[i]!.has(t)))) return true;
     }
     return false;
   }
@@ -106,14 +119,15 @@ export class IntentMatcher {
       }
       if (!best) continue;
       let { score, how } = best;
-      if (c.required?.length && how !== 'exact' && how !== 'accents' && how !== 'close') {
+      if (c.required?.length && how !== 'exact' && how !== 'accents') {
         const hits = c.required.filter((g) => this.groupHit(l, g)).length;
         const frac = hits / c.required.length;
         if (frac < 1) score *= 0.5 + 0.35 * frac;
         else if (score < this.cfg.match) {
           // every key group is there: a free phrasing of the same thing, as long as it stays near the topic
-          const gram = dice(l.grams, this.prep(best.form).grams);
-          if (gram >= this.cfg.keywordGram && l.tokens.length <= this.prep(best.form).tokens.length + this.cfg.extraWords) {
+          const fp = this.prep(best.form);
+          const gram = dice(l.grams, fp.grams);
+          if (gram >= this.cfg.keywordGram && (l.chars || tokenF1(l, fp) >= this.cfg.keywordF1) && l.tokens.length <= fp.tokens.length + this.cfg.extraWords) {
             score = Math.max(score, this.cfg.keywords);
             how = 'keywords';
           }

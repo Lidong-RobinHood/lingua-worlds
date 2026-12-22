@@ -3,7 +3,6 @@
 // nobody gets stuck. The end report has the goal, the lines said alone and at most three gentle notes. No score, no
 // grade, no FSRS evidence (golden rule 6: the built-in partner never feeds mastery).
 import { DIALOGUE } from '../config/defaults';
-import { startOfLine } from './HelpSteps';
 import type { IntentMatcher, LineDiff } from './IntentMatcher';
 import type { Dialogue, DialogueIntent, DialogueNode, TutorText } from './types';
 
@@ -106,8 +105,7 @@ export class DialogueRunner {
     const p = this.primary()!;
     if (rung <= DIALOGUE.againAt) return { kind: 'again', say: n.again, repeat: n.partner };
     if (rung < DIALOGUE.modelAt) {
-      const w = this.matcher.words(p.model.text);
-      return { kind: 'hint', starts: startOfLine(w.words, w.chars) };
+      return { kind: 'hint', starts: this.matcher.startOf(p.model.text) };
     }
     return { kind: 'model', model: p.model };
   }

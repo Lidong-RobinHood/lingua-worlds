@@ -1,0 +1,3530 @@
+{
+ "version": 1,
+ "dialogues": [
+  {
+   "id": "es.dlg.mercado-fruta",
+   "placeId": "es.place.valencia-mercado",
+   "level": "A1",
+   "register": "neutral",
+   "title": {
+    "text": "Fruta en el mercado",
+    "gloss": {
+     "en": "Fruit at the market",
+     "de": "Obst auf dem Markt",
+     "zh": "在市场买水果"
+    }
+   },
+   "situation": {
+    "en": "You are at a fruit stall in the Central Market in Valencia. The seller speaks to you politely.",
+    "de": "Du stehst an einem Obststand im Zentralmarkt von Valencia. Die Verkäuferin spricht dich höflich an.",
+    "zh": "你在瓦伦西亚中央市场的一个水果摊前，摊主礼貌地跟你说话。"
+   },
+   "goal": {
+    "en": "Buy a kilo of oranges and pay.",
+    "de": "Ein Kilo Orangen kaufen und bezahlen.",
+    "zh": "买一公斤橙子并付钱。"
+   },
+   "side": {
+    "en": "Find out where the oranges come from.",
+    "de": "Herausfinden, woher die Orangen kommen.",
+    "zh": "问清楚橙子产自哪里。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "¡Buenos días! ¿Qué le pongo?",
+      "gloss": {
+       "en": "Good morning! What can I get you?",
+       "de": "Guten Morgen! Was darf es sein?",
+       "zh": "早上好！您要点什么？"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "oranges",
+       "meaning": {
+        "en": "Ask for a kilo of oranges",
+        "de": "Um ein Kilo Orangen bitten",
+        "zh": "要一公斤橙子"
+       },
+       "accepts": [
+        "Un kilo de naranjas, por favor.",
+        "Quiero un kilo de naranjas.",
+        "Póngame un kilo de naranjas, por favor.",
+        "Quería un kilo de naranjas, por favor.",
+        "Me da un kilo de naranjas, por favor.",
+        "Deme un kilo de naranjas.",
+        "Quisiera un kilo de naranjas, por favor.",
+        "Buenos días, un kilo de naranjas, por favor.",
+        "Me regala un kilo de naranjas, por favor."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Un kilo de naranjas, por favor.",
+        "gloss": {
+         "en": "A kilo of oranges, please.",
+         "de": "Ein Kilo Orangen, bitte.",
+         "zh": "请给我一公斤橙子。"
+        }
+       },
+       "required": [
+        [
+         "naranja",
+         "naranjas"
+        ],
+        [
+         "kilo"
+        ]
+       ]
+      },
+      {
+       "id": "strawberries",
+       "meaning": {
+        "en": "Ask whether they have strawberries",
+        "de": "Fragen, ob es Erdbeeren gibt",
+        "zh": "问有没有草莓"
+       },
+       "accepts": [
+        "¿Tiene fresas?",
+        "¿Hay fresas?",
+        "¿Tienen fresas?",
+        "¿Le quedan fresas?",
+        "Buenos días, ¿tiene fresas?",
+        "Buenos días. ¿Tiene fresas, por favor?",
+        "¿Tiene fresas hoy?",
+        "¿Vende fresas?"
+       ],
+       "next": "ns",
+       "model": {
+        "text": "¿Tiene fresas?",
+        "gloss": {
+         "en": "Do you have strawberries?",
+         "de": "Haben Sie Erdbeeren?",
+         "zh": "您有草莓吗？"
+        }
+       },
+       "required": [
+        [
+         "fresa",
+         "fresas"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ns",
+     "partner": {
+      "text": "Hoy no, todavía no es temporada. Pero las naranjas están muy dulces.",
+      "gloss": {
+       "en": "Not today, it isn't the season yet. But the oranges are very sweet.",
+       "de": "Heute nicht, es ist noch nicht die Saison. Aber die Orangen sind sehr süß.",
+       "zh": "今天没有，还不到季节。不过橙子特别甜。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "yes-oranges",
+       "meaning": {
+        "en": "Take the oranges instead",
+        "de": "Dann die Orangen nehmen",
+        "zh": "那就买橙子"
+       },
+       "accepts": [
+        "Entonces un kilo de naranjas, por favor.",
+        "Vale, un kilo de naranjas.",
+        "Pues póngame un kilo de naranjas.",
+        "Entonces quiero un kilo de naranjas.",
+        "Está bien, un kilo de naranjas, por favor.",
+        "De acuerdo, deme un kilo de naranjas.",
+        "Entonces me da un kilo de naranjas, por favor.",
+        "Bueno, un kilo de naranjas."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Entonces un kilo de naranjas, por favor.",
+        "gloss": {
+         "en": "Then a kilo of oranges, please.",
+         "de": "Dann ein Kilo Orangen, bitte.",
+         "zh": "那请给我一公斤橙子。"
+        }
+       },
+       "required": [
+        [
+         "naranja",
+         "naranjas"
+        ],
+        [
+         "kilo"
+        ]
+       ]
+      },
+      {
+       "id": "no-thanks",
+       "meaning": {
+        "en": "Say you will come another day",
+        "de": "Sagen, dass du an einem anderen Tag wiederkommst",
+        "zh": "说改天再来"
+       },
+       "accepts": [
+        "Entonces nada, gracias.",
+        "Pues nada, gracias.",
+        "Entonces no quiero nada, gracias.",
+        "Otro día, gracias.",
+        "Vuelvo otro día, gracias.",
+        "No, gracias. Volveré otro día.",
+        "Mejor otro día, gracias.",
+        "No, entonces nada."
+       ],
+       "next": "nc",
+       "model": {
+        "text": "Entonces nada, gracias.",
+        "gloss": {
+         "en": "Then nothing, thank you.",
+         "de": "Dann nichts, danke.",
+         "zh": "那就不要了，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "nada",
+         "otro día"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "nc",
+     "partner": {
+      "text": "Hasta otro día, entonces. ¡Adiós!",
+      "gloss": {
+       "en": "Until another day, then. Goodbye!",
+       "de": "Dann bis ein anderes Mal. Auf Wiedersehen!",
+       "zh": "那就改天见。再见！"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [],
+     "end": "close"
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Muy bien, un kilo de naranjas. ¿Algo más?",
+      "gloss": {
+       "en": "Very well, a kilo of oranges. Anything else?",
+       "de": "Sehr gut, ein Kilo Orangen. Sonst noch etwas?",
+       "zh": "好的，一公斤橙子。还要别的吗？"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "tomatoes",
+       "meaning": {
+        "en": "Add half a kilo of tomatoes",
+        "de": "Ein halbes Kilo Tomaten dazunehmen",
+        "zh": "再要半公斤西红柿"
+       },
+       "accepts": [
+        "Sí, también medio kilo de tomates.",
+        "Sí, y medio kilo de tomates, por favor.",
+        "Póngame también medio kilo de tomates.",
+        "También quiero medio kilo de tomates.",
+        "Y medio kilo de tomates, por favor.",
+        "Sí, medio kilo de tomates también.",
+        "Sí, deme también medio kilo de tomates.",
+        "Me da también medio kilo de tomates, por favor.",
+        "Sí, y medio kilo de jitomates, por favor."
+       ],
+       "next": "n3a",
+       "model": {
+        "text": "Sí, también medio kilo de tomates.",
+        "gloss": {
+         "en": "Yes, also half a kilo of tomatoes.",
+         "de": "Ja, auch ein halbes Kilo Tomaten.",
+         "zh": "要，再来半公斤西红柿。"
+        }
+       },
+       "required": [
+        [
+         "tomate",
+         "tomates",
+         "jitomate",
+         "jitomates"
+        ]
+       ]
+      },
+      {
+       "id": "nothing",
+       "meaning": {
+        "en": "Say that is all",
+        "de": "Sagen, dass das alles ist",
+        "zh": "说这样就够了"
+       },
+       "accepts": [
+        "No, nada más, gracias.",
+        "Nada más, gracias.",
+        "No, eso es todo, gracias.",
+        "Eso es todo, gracias.",
+        "No, gracias, nada más.",
+        "Con eso está bien, gracias.",
+        "No, así está bien, gracias.",
+        "Es todo, gracias."
+       ],
+       "next": "n3b",
+       "model": {
+        "text": "No, nada más, gracias.",
+        "gloss": {
+         "en": "No, nothing else, thank you.",
+         "de": "Nein, sonst nichts, danke.",
+         "zh": "不要了，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "nada",
+         "todo",
+         "así",
+         "eso"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3a",
+     "partner": {
+      "text": "Perfecto. Un kilo de naranjas y medio de tomates: son cuatro euros con ochenta.",
+      "gloss": {
+       "en": "Perfect. A kilo of oranges and half a kilo of tomatoes: that is four euros eighty.",
+       "de": "Perfekt. Ein Kilo Orangen und ein halbes Kilo Tomaten: das macht vier Euro achtzig.",
+       "zh": "好的。一公斤橙子和半公斤西红柿，一共四欧八十分。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "origin",
+       "meaning": {
+        "en": "Ask where the oranges come from",
+        "de": "Fragen, woher die Orangen kommen",
+        "zh": "问橙子产自哪里"
+       },
+       "accepts": [
+        "¿De dónde son las naranjas?",
+        "¿De dónde vienen las naranjas?",
+        "¿Las naranjas son de aquí?",
+        "¿Son de Valencia las naranjas?",
+        "¿Son de aquí, de Valencia?",
+        "Perdone, ¿de dónde son estas naranjas?",
+        "¿Y de dónde son las naranjas?",
+        "¿Son naranjas de la zona?"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "¿De dónde son las naranjas?",
+        "gloss": {
+         "en": "Where are the oranges from?",
+         "de": "Woher kommen die Orangen?",
+         "zh": "橙子是哪里产的？"
+        }
+       },
+       "required": [
+        [
+         "naranja",
+         "naranjas"
+        ],
+        [
+         "dónde",
+         "aquí",
+         "valencia",
+         "zona"
+        ]
+       ],
+       "side": true
+      },
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay and hand over the money",
+        "de": "Bezahlen und das Geld reichen",
+        "zh": "付钱"
+       },
+       "accepts": [
+        "Aquí tiene, gracias.",
+        "Aquí tiene.",
+        "Tome, gracias.",
+        "Aquí está, gracias.",
+        "Tenga, gracias.",
+        "Aquí tiene cinco euros.",
+        "Aquí tiene diez euros, gracias.",
+        "Tome, aquí tiene."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Aquí tiene, gracias.",
+        "gloss": {
+         "en": "Here you are, thank you.",
+         "de": "Bitte sehr, danke.",
+         "zh": "给您，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "aquí",
+         "tome",
+         "tenga"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3b",
+     "partner": {
+      "text": "Perfecto. Un kilo de naranjas: son tres euros con cincuenta.",
+      "gloss": {
+       "en": "Perfect. A kilo of oranges: that is three euros fifty.",
+       "de": "Perfekt. Ein Kilo Orangen: das macht drei Euro fünfzig.",
+       "zh": "好的。一公斤橙子，三欧五十分。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "origin",
+       "meaning": {
+        "en": "Ask where the oranges come from",
+        "de": "Fragen, woher die Orangen kommen",
+        "zh": "问橙子产自哪里"
+       },
+       "accepts": [
+        "¿De dónde son las naranjas?",
+        "¿De dónde vienen las naranjas?",
+        "¿Las naranjas son de aquí?",
+        "¿Son de Valencia las naranjas?",
+        "¿Son de aquí, de Valencia?",
+        "Perdone, ¿de dónde son estas naranjas?",
+        "¿Y de dónde son las naranjas?",
+        "¿Son naranjas de la zona?"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "¿De dónde son las naranjas?",
+        "gloss": {
+         "en": "Where are the oranges from?",
+         "de": "Woher kommen die Orangen?",
+         "zh": "橙子是哪里产的？"
+        }
+       },
+       "required": [
+        [
+         "naranja",
+         "naranjas"
+        ],
+        [
+         "dónde",
+         "aquí",
+         "valencia",
+         "zona"
+        ]
+       ],
+       "side": true
+      },
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay and hand over the money",
+        "de": "Bezahlen und das Geld reichen",
+        "zh": "付钱"
+       },
+       "accepts": [
+        "Aquí tiene, gracias.",
+        "Aquí tiene.",
+        "Tome, gracias.",
+        "Aquí está, gracias.",
+        "Tenga, gracias.",
+        "Aquí tiene cinco euros.",
+        "Aquí tiene diez euros, gracias.",
+        "Tome, aquí tiene."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Aquí tiene, gracias.",
+        "gloss": {
+         "en": "Here you are, thank you.",
+         "de": "Bitte sehr, danke.",
+         "zh": "给您，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "aquí",
+         "tome",
+         "tenga"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "De Alzira, aquí al lado. Son las mejores de la zona.",
+      "gloss": {
+       "en": "From Alzira, right next door. They are the best in the area.",
+       "de": "Aus Alzira, gleich nebenan. Die besten der Gegend.",
+       "zh": "来自阿尔西拉，就在附近。是这一带最好的。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay and hand over the money",
+        "de": "Bezahlen und das Geld reichen",
+        "zh": "付钱"
+       },
+       "accepts": [
+        "Aquí tiene, gracias.",
+        "Aquí tiene.",
+        "Tome, gracias.",
+        "Aquí está, gracias.",
+        "Tenga, gracias.",
+        "Aquí tiene cinco euros.",
+        "Aquí tiene diez euros, gracias.",
+        "Tome, aquí tiene."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Aquí tiene, gracias.",
+        "gloss": {
+         "en": "Here you are, thank you.",
+         "de": "Bitte sehr, danke.",
+         "zh": "给您，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "aquí",
+         "tome",
+         "tenga"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "Gracias a usted. ¡Que le vaya bien!",
+      "gloss": {
+       "en": "Thank you. Have a good day!",
+       "de": "Danke Ihnen. Machen Sie es gut!",
+       "zh": "谢谢您。祝您一切顺利！"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "es.dlg.tarragona-entradas",
+   "placeId": "es.place.tarragona-anfiteatro",
+   "level": "A1",
+   "register": "neutral",
+   "title": {
+    "text": "Entradas al anfiteatro",
+    "gloss": {
+     "en": "Tickets for the amphitheatre",
+     "de": "Eintrittskarten für das Amphitheater",
+     "zh": "购买圆形剧场门票"
+    }
+   },
+   "situation": {
+    "en": "You are at the ticket desk of the Roman amphitheatre in Tarragona with a friend. The clerk uses \"usted\".",
+    "de": "Du bist mit einer Freundin am Kartenschalter des römischen Amphitheaters in Tarragona. Der Angestellte siezt dich.",
+    "zh": "你和朋友在塔拉戈纳古罗马圆形剧场的售票处，工作人员用“usted”称呼你们。"
+   },
+   "goal": {
+    "en": "Buy two tickets and pay.",
+    "de": "Zwei Eintrittskarten kaufen und bezahlen.",
+    "zh": "买两张票并付款。"
+   },
+   "side": {
+    "en": "Ask where the toilets are.",
+    "de": "Fragen, wo die Toiletten sind.",
+    "zh": "问洗手间在哪里。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Buenas tardes. Bienvenidos al anfiteatro. ¿Qué desean?",
+      "gloss": {
+       "en": "Good afternoon. Welcome to the amphitheatre. What would you like?",
+       "de": "Guten Tag. Willkommen im Amphitheater. Was möchten Sie?",
+       "zh": "下午好，欢迎来到圆形剧场。您需要什么？"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "tickets",
+       "meaning": {
+        "en": "Ask for two tickets",
+        "de": "Um zwei Karten bitten",
+        "zh": "要两张票"
+       },
+       "accepts": [
+        "Dos entradas, por favor.",
+        "Quería dos entradas, por favor.",
+        "Quiero dos entradas.",
+        "Me da dos entradas, por favor.",
+        "Póngame dos entradas.",
+        "Dos entradas para el anfiteatro, por favor.",
+        "Quisiera dos entradas, por favor.",
+        "Buenas tardes, dos entradas, por favor.",
+        "Dos boletos, por favor."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Dos entradas, por favor.",
+        "gloss": {
+         "en": "Two tickets, please.",
+         "de": "Zwei Karten, bitte.",
+         "zh": "请给我两张票。"
+        }
+       },
+       "required": [
+        [
+         "entrada",
+         "entradas",
+         "boleto",
+         "boletos",
+         "billete",
+         "billetes"
+        ],
+        [
+         "dos"
+        ]
+       ]
+      },
+      {
+       "id": "hours",
+       "meaning": {
+        "en": "Ask what time it closes",
+        "de": "Fragen, wann geschlossen wird",
+        "zh": "问几点关门"
+       },
+       "accepts": [
+        "¿A qué hora cierra?",
+        "¿A qué hora cierran?",
+        "Perdone, ¿a qué hora cierra el anfiteatro?",
+        "¿Hasta qué hora está abierto?",
+        "¿Hasta qué hora están abiertos?",
+        "Una pregunta: ¿a qué hora cierran hoy?",
+        "¿Hasta cuándo se puede entrar?",
+        "Buenas tardes, ¿a qué hora cierran?"
+       ],
+       "next": "n1b",
+       "model": {
+        "text": "¿A qué hora cierra?",
+        "gloss": {
+         "en": "What time do you close?",
+         "de": "Wann schließen Sie?",
+         "zh": "你们几点关门？"
+        }
+       },
+       "required": [
+        [
+         "cierra",
+         "cierran",
+         "abierto",
+         "abiertos",
+         "entrar"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n1b",
+     "partner": {
+      "text": "Cerramos a las ocho de la tarde. ¿Quieren entradas?",
+      "gloss": {
+       "en": "We close at eight in the evening. Would you like tickets?",
+       "de": "Wir schließen um acht Uhr abends. Möchten Sie Karten?",
+       "zh": "晚上八点关门。你们要买票吗？"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "tickets",
+       "meaning": {
+        "en": "Ask for two tickets",
+        "de": "Um zwei Karten bitten",
+        "zh": "要两张票"
+       },
+       "accepts": [
+        "Sí, dos entradas, por favor.",
+        "Sí, quiero dos entradas.",
+        "Sí, póngame dos entradas.",
+        "Sí, quería dos entradas.",
+        "Dos entradas, por favor.",
+        "Vale, dos entradas, por favor.",
+        "Sí, me da dos entradas, por favor.",
+        "Sí, dos boletos, por favor."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Sí, dos entradas, por favor.",
+        "gloss": {
+         "en": "Yes, two tickets, please.",
+         "de": "Ja, zwei Karten, bitte.",
+         "zh": "要，请给我两张票。"
+        }
+       },
+       "required": [
+        [
+         "entrada",
+         "entradas",
+         "boleto",
+         "boletos",
+         "billete",
+         "billetes"
+        ],
+        [
+         "dos"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Muy bien. Son diez euros. Y hoy hay una visita guiada a las doce. ¿Les interesa?",
+      "gloss": {
+       "en": "Very well. That is ten euros. And there is a guided tour at twelve today. Are you interested?",
+       "de": "Sehr gut. Das macht zehn Euro. Und heute gibt es um zwölf eine Führung. Interessiert Sie das?",
+       "zh": "好的，一共十欧。今天十二点还有一场导览，你们感兴趣吗？"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "guided-yes",
+       "meaning": {
+        "en": "Say yes to the guided tour",
+        "de": "Ja zur Führung sagen",
+        "zh": "答应参加导览"
+       },
+       "accepts": [
+        "Sí, nos interesa, gracias.",
+        "Sí, por favor, nos apuntamos.",
+        "Sí, nos gustaría.",
+        "Sí, queremos la visita guiada.",
+        "Claro, nos apuntamos a la visita.",
+        "Sí, me interesa mucho.",
+        "Vale, nos apuntamos, gracias.",
+        "Sí, con mucho gusto."
+       ],
+       "next": "n3y",
+       "model": {
+        "text": "Sí, nos interesa, gracias.",
+        "gloss": {
+         "en": "Yes, we are interested, thank you.",
+         "de": "Ja, das interessiert uns, danke.",
+         "zh": "感兴趣，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "sí",
+         "claro",
+         "vale",
+         "apuntamos",
+         "gustaría",
+         "gusto"
+        ]
+       ]
+      },
+      {
+       "id": "guided-no",
+       "meaning": {
+        "en": "Say no, only the tickets",
+        "de": "Nein sagen, nur die Karten",
+        "zh": "说不用，只要门票"
+       },
+       "accepts": [
+        "No, gracias, solo las entradas.",
+        "No, gracias, solo queremos entrar.",
+        "No, muchas gracias, solo las entradas.",
+        "Hoy no, gracias.",
+        "No, gracias, solo las entradas, por favor.",
+        "Mejor no, gracias.",
+        "No, gracias, vamos por libre.",
+        "No nos interesa, gracias."
+       ],
+       "next": "n3n",
+       "model": {
+        "text": "No, gracias, solo las entradas.",
+        "gloss": {
+         "en": "No, thank you, just the tickets.",
+         "de": "Nein, danke, nur die Karten.",
+         "zh": "不用了，谢谢，只要门票。"
+        }
+       },
+       "required": [
+        [
+         "no",
+         "mejor",
+         "hoy"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n3y",
+     "partner": {
+      "text": "Estupendo. Con la visita son quince euros. Empieza a las doce en la puerta principal.",
+      "gloss": {
+       "en": "Great. With the tour it is fifteen euros. It starts at twelve at the main gate.",
+       "de": "Wunderbar. Mit der Führung sind es fünfzehn Euro. Sie beginnt um zwölf am Haupteingang.",
+       "zh": "太好了。加上导览一共十五欧。十二点在正门开始。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay",
+        "de": "Bezahlen",
+        "zh": "付款"
+       },
+       "accepts": [
+        "Aquí tiene, gracias.",
+        "Aquí tiene.",
+        "Tome, gracias.",
+        "Aquí está.",
+        "Tenga, gracias.",
+        "Sí, pago ahora, gracias.",
+        "Sí, aquí tiene.",
+        "Pago con tarjeta, gracias."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Aquí tiene, gracias.",
+        "gloss": {
+         "en": "Here you are, thank you.",
+         "de": "Bitte sehr, danke.",
+         "zh": "给您，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "aquí",
+         "tome",
+         "tenga",
+         "pago",
+         "pagar"
+        ]
+       ]
+      },
+      {
+       "id": "wc",
+       "meaning": {
+        "en": "Ask where the toilets are",
+        "de": "Fragen, wo die Toiletten sind",
+        "zh": "问洗手间在哪里"
+       },
+       "accepts": [
+        "¿Dónde están los servicios, por favor?",
+        "¿Dónde están los baños?",
+        "Perdone, ¿dónde está el baño?",
+        "¿Dónde están los aseos?",
+        "¿Hay baños aquí cerca?",
+        "Una pregunta: ¿dónde están los servicios?",
+        "¿Me puede decir dónde están los baños?",
+        "Disculpe, ¿los servicios, por favor?"
+       ],
+       "next": "n4t",
+       "model": {
+        "text": "¿Dónde están los servicios, por favor?",
+        "gloss": {
+         "en": "Where are the toilets, please?",
+         "de": "Wo sind die Toiletten, bitte?",
+         "zh": "请问洗手间在哪里？"
+        }
+       },
+       "required": [
+        [
+         "servicios",
+         "baños",
+         "baño",
+         "aseos",
+         "aseo"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n3n",
+     "partner": {
+      "text": "Muy bien. Entonces son diez euros.",
+      "gloss": {
+       "en": "Very well. Then it is ten euros.",
+       "de": "Sehr gut. Dann sind es zehn Euro.",
+       "zh": "好的，那就是十欧。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay",
+        "de": "Bezahlen",
+        "zh": "付款"
+       },
+       "accepts": [
+        "Aquí tiene, gracias.",
+        "Aquí tiene.",
+        "Tome, gracias.",
+        "Aquí está.",
+        "Tenga, gracias.",
+        "Sí, pago ahora, gracias.",
+        "Sí, aquí tiene.",
+        "Pago con tarjeta, gracias."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Aquí tiene, gracias.",
+        "gloss": {
+         "en": "Here you are, thank you.",
+         "de": "Bitte sehr, danke.",
+         "zh": "给您，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "aquí",
+         "tome",
+         "tenga",
+         "pago",
+         "pagar"
+        ]
+       ]
+      },
+      {
+       "id": "wc",
+       "meaning": {
+        "en": "Ask where the toilets are",
+        "de": "Fragen, wo die Toiletten sind",
+        "zh": "问洗手间在哪里"
+       },
+       "accepts": [
+        "¿Dónde están los servicios, por favor?",
+        "¿Dónde están los baños?",
+        "Perdone, ¿dónde está el baño?",
+        "¿Dónde están los aseos?",
+        "¿Hay baños aquí cerca?",
+        "Una pregunta: ¿dónde están los servicios?",
+        "¿Me puede decir dónde están los baños?",
+        "Disculpe, ¿los servicios, por favor?"
+       ],
+       "next": "n4t",
+       "model": {
+        "text": "¿Dónde están los servicios, por favor?",
+        "gloss": {
+         "en": "Where are the toilets, please?",
+         "de": "Wo sind die Toiletten, bitte?",
+         "zh": "请问洗手间在哪里？"
+        }
+       },
+       "required": [
+        [
+         "servicios",
+         "baños",
+         "baño",
+         "aseos",
+         "aseo"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n4t",
+     "partner": {
+      "text": "Al fondo, a la derecha, junto a la tienda. ¿Quieren pagar ahora?",
+      "gloss": {
+       "en": "At the back, on the right, next to the shop. Would you like to pay now?",
+       "de": "Ganz hinten rechts, neben dem Laden. Möchten Sie jetzt bezahlen?",
+       "zh": "在最里面右边，商店旁边。现在付款吗？"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay",
+        "de": "Bezahlen",
+        "zh": "付款"
+       },
+       "accepts": [
+        "Aquí tiene, gracias.",
+        "Aquí tiene.",
+        "Tome, gracias.",
+        "Aquí está.",
+        "Tenga, gracias.",
+        "Sí, pago ahora, gracias.",
+        "Sí, aquí tiene.",
+        "Pago con tarjeta, gracias."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Aquí tiene, gracias.",
+        "gloss": {
+         "en": "Here you are, thank you.",
+         "de": "Bitte sehr, danke.",
+         "zh": "给您，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "aquí",
+         "tome",
+         "tenga",
+         "pago",
+         "pagar"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "Gracias. Aquí tienen las entradas. ¡Disfruten de la visita!",
+      "gloss": {
+       "en": "Thank you. Here are your tickets. Enjoy your visit!",
+       "de": "Danke. Hier sind Ihre Karten. Viel Spaß beim Besuch!",
+       "zh": "谢谢。这是你们的票。祝参观愉快！"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "es.dlg.barcelona-comida",
+   "placeId": "es.place.barcelona-port-vell",
+   "level": "A2",
+   "register": "neutral",
+   "title": {
+    "text": "Comer junto al puerto",
+    "gloss": {
+     "en": "Lunch by the harbour",
+     "de": "Mittagessen am Hafen",
+     "zh": "港口边吃午饭"
+    }
+   },
+   "situation": {
+    "en": "You and a friend have lunch in a small restaurant at Port Vell. The waiter is friendly.",
+    "de": "Du isst mit einer Freundin in einem kleinen Restaurant am Port Vell. Der Kellner ist freundlich.",
+    "zh": "你和朋友在旧港的一家小餐馆吃午饭，服务员很友好。"
+   },
+   "goal": {
+    "en": "Order lunch and pay the bill.",
+    "de": "Mittagessen bestellen und die Rechnung bezahlen.",
+    "zh": "点午餐并买单。"
+   },
+   "side": {
+    "en": "Ask the waiter what he recommends.",
+    "de": "Den Kellner nach seiner Empfehlung fragen.",
+    "zh": "问服务员有什么推荐。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Hola, buenas tardes. ¿Mesa para cuántos?",
+      "gloss": {
+       "en": "Hello, good afternoon. A table for how many?",
+       "de": "Hallo, guten Tag. Ein Tisch für wie viele?",
+       "zh": "你好，下午好。几位？"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "two",
+       "meaning": {
+        "en": "Ask for a table for two",
+        "de": "Um einen Tisch für zwei bitten",
+        "zh": "要一张两人桌"
+       },
+       "accepts": [
+        "Para dos, por favor.",
+        "Una mesa para dos, por favor.",
+        "Somos dos.",
+        "Mesa para dos, por favor.",
+        "Buenas tardes, una mesa para dos.",
+        "Para dos personas, por favor.",
+        "¿Tienen una mesa para dos?",
+        "Para dos, si es posible."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Para dos, por favor.",
+        "gloss": {
+         "en": "A table for two, please.",
+         "de": "Einen Tisch für zwei, bitte.",
+         "zh": "请给我们两人桌。"
+        }
+       },
+       "required": [
+        [
+         "dos"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Muy bien, pasen. Aquí tienen la carta. Hoy hay menú del día por catorce euros. ¿Qué van a tomar?",
+      "gloss": {
+       "en": "Very well, come in. Here is the menu. Today there is a set menu for fourteen euros. What will you have?",
+       "de": "Sehr gut, kommen Sie. Hier ist die Karte. Heute gibt es ein Tagesmenü für vierzehn Euro. Was nehmen Sie?",
+       "zh": "好的，请进。这是菜单。今天有十四欧的套餐。你们想吃什么？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "menu",
+       "meaning": {
+        "en": "Choose the set menu of the day",
+        "de": "Das Tagesmenü wählen",
+        "zh": "选今日套餐"
+       },
+       "accepts": [
+        "Dos menús del día, por favor.",
+        "Tomamos el menú del día, por favor.",
+        "Queremos el menú del día.",
+        "Dos menús del día, por favor.",
+        "Vamos a tomar el menú del día.",
+        "Nos pone dos menús del día.",
+        "Dos menús, por favor.",
+        "Pues el menú del día para los dos."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Dos menús del día, por favor.",
+        "gloss": {
+         "en": "We will have the set menu, please.",
+         "de": "Wir nehmen das Tagesmenü, bitte.",
+         "zh": "我们点今日套餐。"
+        }
+       },
+       "required": [
+        [
+         "menú",
+         "menu",
+         "menús"
+        ]
+       ]
+      },
+      {
+       "id": "paella",
+       "meaning": {
+        "en": "Ask for the paella for two",
+        "de": "Die Paella für zwei bestellen",
+        "zh": "点双人海鲜饭"
+       },
+       "accepts": [
+        "Queremos la paella para dos, por favor.",
+        "Una paella para dos, por favor.",
+        "Nos gustaría tomar la paella.",
+        "Vamos a tomar la paella para dos.",
+        "Pues una paella para dos.",
+        "Quisiéramos la paella para dos personas.",
+        "Nos pone una paella para dos, por favor.",
+        "La paella para dos, por favor."
+       ],
+       "next": "n3p",
+       "model": {
+        "text": "Queremos la paella para dos, por favor.",
+        "gloss": {
+         "en": "We would like the paella for two, please.",
+         "de": "Wir hätten gern die Paella für zwei, bitte.",
+         "zh": "我们想点双人海鲜饭。"
+        }
+       },
+       "required": [
+        [
+         "paella"
+        ]
+       ]
+      },
+      {
+       "id": "recommend",
+       "meaning": {
+        "en": "Ask what he recommends",
+        "de": "Fragen, was er empfiehlt",
+        "zh": "问他推荐什么"
+       },
+       "accepts": [
+        "¿Qué nos recomienda?",
+        "¿Qué me recomienda?",
+        "¿Qué recomienda usted?",
+        "Perdone, ¿qué nos recomienda hoy?",
+        "¿Qué es lo mejor de hoy?",
+        "¿Qué nos aconseja?",
+        "¿Qué plato nos recomienda?",
+        "¿Qué recomienda de la carta?"
+       ],
+       "next": "n2r",
+       "model": {
+        "text": "¿Qué nos recomienda?",
+        "gloss": {
+         "en": "What do you recommend?",
+         "de": "Was empfehlen Sie uns?",
+         "zh": "您推荐什么？"
+        }
+       },
+       "required": [
+        [
+         "recomienda",
+         "recomiendas",
+         "aconseja",
+         "mejor"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n2r",
+     "partner": {
+      "text": "El arroz negro está muy bueno, y el pescado del día es la lubina. Pero el menú es la mejor opción.",
+      "gloss": {
+       "en": "The black rice is very good, and the fish of the day is sea bass. But the set menu is the best choice.",
+       "de": "Der schwarze Reis ist sehr gut, und der Fisch des Tages ist Wolfsbarsch. Aber das Menü ist die beste Wahl.",
+       "zh": "墨鱼饭很好吃，今日鱼是鲈鱼。不过套餐是最好的选择。"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "menu",
+       "meaning": {
+        "en": "Choose the set menu of the day",
+        "de": "Das Tagesmenü wählen",
+        "zh": "选今日套餐"
+       },
+       "accepts": [
+        "Pues el menú del día, por favor.",
+        "Tomamos el menú del día, por favor.",
+        "Queremos el menú del día.",
+        "Dos menús del día, por favor.",
+        "Vamos a tomar el menú del día.",
+        "Nos pone dos menús del día.",
+        "Dos menús, por favor.",
+        "Pues el menú del día para los dos."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Pues el menú del día, por favor.",
+        "gloss": {
+         "en": "We will have the set menu, please.",
+         "de": "Wir nehmen das Tagesmenü, bitte.",
+         "zh": "我们点今日套餐。"
+        }
+       },
+       "required": [
+        [
+         "menú",
+         "menu",
+         "menús"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3p",
+     "partner": {
+      "text": "Lo siento, la paella solo la hacemos por la noche. ¿Quieren probar el menú del día?",
+      "gloss": {
+       "en": "I am sorry, we only make the paella in the evening. Would you like to try the set menu?",
+       "de": "Es tut mir leid, die Paella machen wir nur abends. Möchten Sie das Tagesmenü probieren?",
+       "zh": "抱歉，海鲜饭我们只在晚上做。你们想试试套餐吗？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "menu",
+       "meaning": {
+        "en": "Choose the set menu of the day",
+        "de": "Das Tagesmenü wählen",
+        "zh": "选今日套餐"
+       },
+       "accepts": [
+        "Entonces el menú del día, por favor.",
+        "Tomamos el menú del día, por favor.",
+        "Queremos el menú del día.",
+        "Dos menús del día, por favor.",
+        "Vamos a tomar el menú del día.",
+        "Nos pone dos menús del día.",
+        "Dos menús, por favor.",
+        "Pues el menú del día para los dos."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Entonces el menú del día, por favor.",
+        "gloss": {
+         "en": "We will have the set menu, please.",
+         "de": "Wir nehmen das Tagesmenü, bitte.",
+         "zh": "我们点今日套餐。"
+        }
+       },
+       "required": [
+        [
+         "menú",
+         "menu",
+         "menús"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Perfecto, dos menús. ¿Y para beber?",
+      "gloss": {
+       "en": "Perfect, two set menus. And to drink?",
+       "de": "Perfekt, zwei Menüs. Und zu trinken?",
+       "zh": "好的，两份套餐。喝点什么？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "water",
+       "meaning": {
+        "en": "Ask for water",
+        "de": "Wasser bestellen",
+        "zh": "要水"
+       },
+       "accepts": [
+        "Una botella de agua, por favor.",
+        "Agua, por favor.",
+        "Una botella de agua sin gas, por favor.",
+        "Una botella de agua con gas, por favor.",
+        "Nos trae una botella de agua.",
+        "Para beber, agua, por favor.",
+        "Agua para los dos, por favor.",
+        "Una jarra de agua, por favor."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Una botella de agua, por favor.",
+        "gloss": {
+         "en": "A bottle of water, please.",
+         "de": "Eine Flasche Wasser, bitte.",
+         "zh": "请来一瓶水。"
+        }
+       },
+       "required": [
+        [
+         "agua"
+        ]
+       ]
+      },
+      {
+       "id": "wine",
+       "meaning": {
+        "en": "Ask for a glass of wine each",
+        "de": "Je ein Glas Wein bestellen",
+        "zh": "每人一杯葡萄酒"
+       },
+       "accepts": [
+        "Dos copas de vino tinto, por favor.",
+        "Dos copas de vino blanco, por favor.",
+        "Una copa de vino tinto cada uno.",
+        "Vino tinto de la casa, por favor.",
+        "Una botella de vino tinto, por favor.",
+        "Para beber, vino de la casa.",
+        "Dos copas de vino de la casa, por favor.",
+        "Nos trae dos copas de vino, por favor."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Dos copas de vino tinto, por favor.",
+        "gloss": {
+         "en": "Two glasses of red wine, please.",
+         "de": "Zwei Gläser Rotwein, bitte.",
+         "zh": "请来两杯红葡萄酒。"
+        }
+       },
+       "required": [
+        [
+         "vino"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "Aquí tienen. ¿Desean algún postre o un café?",
+      "gloss": {
+       "en": "Here you are. Would you like a dessert or a coffee?",
+       "de": "Bitte sehr. Möchten Sie ein Dessert oder einen Kaffee?",
+       "zh": "给你们。要甜点或者咖啡吗？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "coffee",
+       "meaning": {
+        "en": "Order two coffees",
+        "de": "Zwei Kaffee bestellen",
+        "zh": "点两杯咖啡"
+       },
+       "accepts": [
+        "Dos cafés con leche, por favor.",
+        "Sí, dos cafés, por favor.",
+        "Dos cafés solos, por favor.",
+        "Un café con leche y un cortado, por favor.",
+        "Para mí un café, por favor.",
+        "Sí, un café para cada uno.",
+        "Dos cafés, por favor.",
+        "Nos trae dos cafés, por favor."
+       ],
+       "next": "n5",
+       "model": {
+        "text": "Dos cafés con leche, por favor.",
+        "gloss": {
+         "en": "Two coffees with milk, please.",
+         "de": "Zwei Milchkaffee, bitte.",
+         "zh": "请来两杯咖啡。"
+        }
+       },
+       "required": [
+        [
+         "café",
+         "cafés",
+         "cortado"
+        ]
+       ]
+      },
+      {
+       "id": "no-dessert",
+       "meaning": {
+        "en": "Say no, just the bill",
+        "de": "Nein sagen, nur die Rechnung",
+        "zh": "不要甜点，买单"
+       },
+       "accepts": [
+        "No, gracias. La cuenta, por favor.",
+        "No, nada más, gracias.",
+        "Nada más, gracias. La cuenta, por favor.",
+        "No, gracias, ya estamos.",
+        "Ya está todo, gracias.",
+        "No, gracias, solo la cuenta.",
+        "Postre no, gracias. La cuenta, por favor.",
+        "No queremos postre, gracias."
+       ],
+       "next": "n6",
+       "model": {
+        "text": "No, gracias. La cuenta, por favor.",
+        "gloss": {
+         "en": "No, thank you. The bill, please.",
+         "de": "Nein, danke. Die Rechnung, bitte.",
+         "zh": "不要了，谢谢。请买单。"
+        }
+       },
+       "required": [
+        [
+         "no",
+         "nada",
+         "ya"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n5",
+     "partner": {
+      "text": "Muy bien, dos cafés. Enseguida se los traigo.",
+      "gloss": {
+       "en": "Very well, two coffees. I will bring them right away.",
+       "de": "Sehr gut, zwei Kaffee. Ich bringe sie gleich.",
+       "zh": "好的，两杯咖啡。马上给你们送来。"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "bill",
+       "meaning": {
+        "en": "Ask for the bill",
+        "de": "Um die Rechnung bitten",
+        "zh": "要买单"
+       },
+       "accepts": [
+        "La cuenta, por favor.",
+        "¿Nos trae la cuenta, por favor?",
+        "¿Me trae la cuenta, por favor?",
+        "Cuando pueda, la cuenta, por favor.",
+        "Queremos pagar, por favor.",
+        "¿Nos cobra, por favor?",
+        "La cuenta, cuando pueda.",
+        "Perdone, ¿nos trae la cuenta?"
+       ],
+       "next": "n6",
+       "model": {
+        "text": "La cuenta, por favor.",
+        "gloss": {
+         "en": "The bill, please.",
+         "de": "Die Rechnung, bitte.",
+         "zh": "请买单。"
+        }
+       },
+       "required": [
+        [
+         "cuenta",
+         "pagar",
+         "cobra"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n6",
+     "partner": {
+      "text": "Son veintiocho euros con cincuenta. ¿Con tarjeta o en efectivo?",
+      "gloss": {
+       "en": "That is twenty-eight euros fifty. By card or in cash?",
+       "de": "Das macht achtundzwanzig Euro fünfzig. Mit Karte oder bar?",
+       "zh": "一共二十八欧五十分。刷卡还是付现金？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "card",
+       "meaning": {
+        "en": "Pay by card",
+        "de": "Mit Karte bezahlen",
+        "zh": "刷卡"
+       },
+       "accepts": [
+        "Con tarjeta, por favor.",
+        "Pagamos con tarjeta.",
+        "Con tarjeta, gracias.",
+        "Con tarjeta, si es posible.",
+        "Voy a pagar con tarjeta.",
+        "Tarjeta, por favor.",
+        "Con tarjeta, ¿puede ser?",
+        "Pago con tarjeta, gracias."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Con tarjeta, por favor.",
+        "gloss": {
+         "en": "By card, please.",
+         "de": "Mit Karte, bitte.",
+         "zh": "请刷卡。"
+        }
+       },
+       "required": [
+        [
+         "tarjeta"
+        ]
+       ]
+      },
+      {
+       "id": "cash",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "En efectivo, por favor.",
+        "Pagamos en efectivo.",
+        "En efectivo, gracias.",
+        "Con efectivo, por favor.",
+        "Voy a pagar en efectivo.",
+        "En metálico, por favor.",
+        "En efectivo, ¿puede ser?",
+        "Pago en efectivo, gracias."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "En efectivo, por favor.",
+        "gloss": {
+         "en": "In cash, please.",
+         "de": "Bar, bitte.",
+         "zh": "付现金。"
+        }
+       },
+       "required": [
+        [
+         "efectivo",
+         "metálico",
+         "metalico",
+         "cash"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "Muchas gracias. ¡Que tengan una buena tarde!",
+      "gloss": {
+       "en": "Thank you very much. Have a good afternoon!",
+       "de": "Vielen Dank. Einen schönen Nachmittag noch!",
+       "zh": "非常感谢。祝你们下午愉快！"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "es.dlg.cordoba-mezquita",
+   "placeId": "es.place.cordoba-juderia",
+   "level": "B1",
+   "register": "neutral",
+   "title": {
+    "text": "Cómo llegar a la Mezquita",
+    "gloss": {
+     "en": "How to get to the Mosque-Cathedral",
+     "de": "Der Weg zur Mezquita",
+     "zh": "去清真寺大教堂怎么走"
+    }
+   },
+   "situation": {
+    "en": "You are lost in the narrow streets of the old Jewish quarter in Córdoba. A local passer-by offers to help.",
+    "de": "Du hast dich in den engen Gassen des alten Judenviertels von Córdoba verlaufen. Ein Einheimischer bietet seine Hilfe an.",
+    "zh": "你在科尔多瓦犹太区狭窄的小巷里迷路了，一位当地人主动来帮忙。"
+   },
+   "goal": {
+    "en": "Find out the way to the Mezquita.",
+    "de": "Den Weg zur Mezquita erfragen.",
+    "zh": "问清去清真寺大教堂的路。"
+   },
+   "side": {
+    "en": "Find out how long it takes on foot.",
+    "de": "Erfragen, wie lange man zu Fuß braucht.",
+    "zh": "问步行要多久。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Buenas tardes. ¿Le puedo ayudar en algo? Parece que busca algo.",
+      "gloss": {
+       "en": "Good afternoon. Can I help you with something? You seem to be looking for something.",
+       "de": "Guten Tag. Kann ich Ihnen helfen? Sie scheinen etwas zu suchen.",
+       "zh": "下午好。需要帮忙吗？您好像在找什么。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "ask-mezquita",
+       "meaning": {
+        "en": "Ask the way to the Mezquita",
+        "de": "Nach dem Weg zur Mezquita fragen",
+        "zh": "问去清真寺大教堂的路"
+       },
+       "accepts": [
+        "Perdone, ¿cómo llego a la Mezquita?",
+        "¿Podría decirme cómo llegar a la Mezquita?",
+        "Busco la Mezquita. ¿Está lejos?",
+        "¿Sabe dónde está la Mezquita?",
+        "Sí, ¿me puede decir dónde está la Mezquita?",
+        "¿Para ir a la Mezquita, por favor?",
+        "Disculpe, ¿por dónde se va a la Mezquita?",
+        "Sí, estoy buscando la Mezquita. ¿Cómo llego?"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Perdone, ¿cómo llego a la Mezquita?",
+        "gloss": {
+         "en": "Excuse me, how do I get to the Mezquita?",
+         "de": "Entschuldigung, wie komme ich zur Mezquita?",
+         "zh": "请问去清真寺大教堂怎么走？"
+        }
+       },
+       "required": [
+        [
+         "mezquita"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Está muy cerca. Siga todo recto por esta calle y gire en la segunda a la derecha. Verá la torre.",
+      "gloss": {
+       "en": "It is very near. Go straight on along this street and turn right at the second one. You will see the tower.",
+       "de": "Es ist ganz in der Nähe. Gehen Sie diese Straße geradeaus und biegen Sie in die zweite rechts ab. Dann sehen Sie den Turm.",
+       "zh": "很近。沿这条街一直走，在第二个路口右转，就能看到塔楼。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "understood",
+       "meaning": {
+        "en": "Say you understood and thank them",
+        "de": "Sagen, dass du verstanden hast, und danken",
+        "zh": "说明白了并道谢"
+       },
+       "accepts": [
+        "Muy bien, todo recto y la segunda a la derecha. Muchas gracias.",
+        "Entendido, todo recto y la segunda a la derecha. Muchas gracias.",
+        "Muy bien, gracias. Todo recto y luego a la derecha.",
+        "Vale, ya lo tengo. Muchas gracias.",
+        "Perfecto, ahora lo entiendo. Gracias.",
+        "Todo recto y la segunda a la derecha. Gracias por la ayuda.",
+        "Muy amable, muchas gracias. Ya sé cómo llegar.",
+        "Entiendo, muchas gracias por su ayuda."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Muy bien, todo recto y la segunda a la derecha. Muchas gracias.",
+        "gloss": {
+         "en": "Got it, thank you very much.",
+         "de": "Verstanden, vielen Dank.",
+         "zh": "明白了，非常感谢。"
+        }
+       },
+       "required": [
+        [
+         "gracias",
+         "entendido",
+         "entiendo",
+         "vale",
+         "perfecto",
+         "amable"
+        ]
+       ]
+      },
+      {
+       "id": "slow",
+       "meaning": {
+        "en": "Ask them to repeat more slowly",
+        "de": "Bitten, es langsamer zu wiederholen",
+        "zh": "请对方说慢一点"
+       },
+       "accepts": [
+        "¿Puede repetirlo más despacio, por favor?",
+        "Perdone, ¿puede hablar más despacio?",
+        "¿Podría repetir más despacio, por favor?",
+        "No le he entendido bien. ¿Puede repetir?",
+        "Más despacio, por favor. No lo he entendido.",
+        "¿Me lo puede repetir otra vez, más despacio?",
+        "Perdone, ¿puede repetirlo, por favor?",
+        "Otra vez, por favor, más despacio."
+       ],
+       "next": "n2s",
+       "model": {
+        "text": "¿Puede repetirlo más despacio, por favor?",
+        "gloss": {
+         "en": "Could you repeat that more slowly, please?",
+         "de": "Könnten Sie das bitte langsamer wiederholen?",
+         "zh": "请您说慢一点，好吗？"
+        }
+       },
+       "required": [
+        [
+         "repetir",
+         "repetirlo",
+         "despacio",
+         "otra"
+        ]
+       ]
+      },
+      {
+       "id": "time",
+       "meaning": {
+        "en": "Ask how long it takes on foot",
+        "de": "Fragen, wie lange man zu Fuß braucht",
+        "zh": "问步行要多久"
+       },
+       "accepts": [
+        "¿Cuánto se tarda andando?",
+        "¿Cuánto se tarda a pie?",
+        "¿Cuánto tiempo se tarda andando?",
+        "¿Y cuánto se tarda caminando?",
+        "¿Está a muchos minutos andando?",
+        "¿Cuántos minutos son andando?",
+        "¿Cuánto tardo andando hasta allí?",
+        "¿Se tarda mucho andando?"
+       ],
+       "next": "n2t",
+       "model": {
+        "text": "¿Cuánto se tarda andando?",
+        "gloss": {
+         "en": "How long does it take on foot?",
+         "de": "Wie lange braucht man zu Fuß?",
+         "zh": "步行要多久？"
+        }
+       },
+       "required": [
+        [
+         "tarda",
+         "tardo",
+         "tiempo",
+         "minutos",
+         "mucho"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n2s",
+     "partner": {
+      "text": "Claro. Todo recto, y luego la segunda calle a la derecha. Si ve una tienda de abanicos, es la calle correcta.",
+      "gloss": {
+       "en": "Of course. Straight on, and then the second street on the right. If you see a fan shop, it is the right street.",
+       "de": "Natürlich. Immer geradeaus und dann die zweite Straße rechts. Wenn Sie ein Fächergeschäft sehen, sind Sie richtig.",
+       "zh": "好的。一直走，然后第二条街右转。如果看到一家卖扇子的店，就是这条街。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "understood",
+       "meaning": {
+        "en": "Say you understood and thank them",
+        "de": "Sagen, dass du verstanden hast, und danken",
+        "zh": "说明白了并道谢"
+       },
+       "accepts": [
+        "Ahora sí, muchas gracias. Todo recto y la segunda a la derecha.",
+        "Entendido, todo recto y la segunda a la derecha. Muchas gracias.",
+        "Muy bien, gracias. Todo recto y luego a la derecha.",
+        "Vale, ya lo tengo. Muchas gracias.",
+        "Perfecto, ahora lo entiendo. Gracias.",
+        "Todo recto y la segunda a la derecha. Gracias por la ayuda.",
+        "Muy amable, muchas gracias. Ya sé cómo llegar.",
+        "Entiendo, muchas gracias por su ayuda."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Ahora sí, muchas gracias. Todo recto y la segunda a la derecha.",
+        "gloss": {
+         "en": "Got it, thank you very much.",
+         "de": "Verstanden, vielen Dank.",
+         "zh": "明白了，非常感谢。"
+        }
+       },
+       "required": [
+        [
+         "gracias",
+         "entendido",
+         "entiendo",
+         "vale",
+         "perfecto",
+         "amable"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2t",
+     "partner": {
+      "text": "Unos cinco minutos andando, no más.",
+      "gloss": {
+       "en": "About five minutes on foot, no more.",
+       "de": "Etwa fünf Minuten zu Fuß, nicht mehr.",
+       "zh": "步行大约五分钟，不会更久。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "understood",
+       "meaning": {
+        "en": "Say you understood and thank them",
+        "de": "Sagen, dass du verstanden hast, und danken",
+        "zh": "说明白了并道谢"
+       },
+       "accepts": [
+        "Perfecto, solo cinco minutos. Muchas gracias.",
+        "Entendido, todo recto y la segunda a la derecha. Muchas gracias.",
+        "Muy bien, gracias. Todo recto y luego a la derecha.",
+        "Vale, ya lo tengo. Muchas gracias.",
+        "Perfecto, ahora lo entiendo. Gracias.",
+        "Todo recto y la segunda a la derecha. Gracias por la ayuda.",
+        "Muy amable, muchas gracias. Ya sé cómo llegar.",
+        "Entiendo, muchas gracias por su ayuda."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Perfecto, solo cinco minutos. Muchas gracias.",
+        "gloss": {
+         "en": "Got it, thank you very much.",
+         "de": "Verstanden, vielen Dank.",
+         "zh": "明白了，非常感谢。"
+        }
+       },
+       "required": [
+        [
+         "gracias",
+         "entendido",
+         "entiendo",
+         "vale",
+         "perfecto",
+         "amable"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Eso es. Y si le interesan los patios, hoy hay uno abierto en la calle Martín de Roa. Es gratis. ¿Quiere saber dónde está?",
+      "gloss": {
+       "en": "That is it. And if you are interested in the patios, there is one open today in Martín de Roa street. It is free. Do you want to know where it is?",
+       "de": "Genau. Und wenn Sie sich für die Patios interessieren: Heute ist einer in der Calle Martín de Roa geöffnet. Er ist kostenlos. Möchten Sie wissen, wo er ist?",
+       "zh": "没错。如果您对庭院感兴趣，今天马丁·德·罗阿街有一个开放，免费的。您想知道在哪儿吗？"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "yes-patio",
+       "meaning": {
+        "en": "Say you would love to know",
+        "de": "Sagen, dass du es gern wissen möchtest",
+        "zh": "说想知道"
+       },
+       "accepts": [
+        "Sí, me encantaría. ¿Dónde está?",
+        "Sí, por favor. ¿Dónde está exactamente?",
+        "Claro que sí. ¿Dónde está el patio?",
+        "Sí, me interesa mucho. ¿Dónde está?",
+        "Sí, me gustaría verlo. ¿Dónde está?",
+        "Por supuesto. ¿Me dice dónde está?",
+        "Sí, dígame, por favor.",
+        "Me encantaría, ¿cómo llego?"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Sí, me encantaría. ¿Dónde está?",
+        "gloss": {
+         "en": "Yes, I would love to. Where is it?",
+         "de": "Ja, sehr gern. Wo ist er?",
+         "zh": "想知道，它在哪儿？"
+        }
+       },
+       "required": [
+        [
+         "sí",
+         "claro",
+         "supuesto",
+         "encantaría",
+         "gustaría",
+         "dígame",
+         "interesa"
+        ]
+       ]
+      },
+      {
+       "id": "no-patio",
+       "meaning": {
+        "en": "Say no thanks, maybe tomorrow",
+        "de": "Danken und sagen, vielleicht morgen",
+        "zh": "谢谢，说也许明天再去"
+       },
+       "accepts": [
+        "No, gracias. Quizá mañana.",
+        "Hoy no, gracias, quizá mañana.",
+        "No, muchas gracias. Hoy tengo poco tiempo.",
+        "Gracias, pero hoy no puedo. Quizá otro día.",
+        "Es muy amable, pero hoy no.",
+        "No, gracias, hoy quiero ver la Mezquita.",
+        "Mejor mañana, gracias.",
+        "Hoy no, gracias, pero lo apunto para mañana."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "No, gracias. Quizá mañana.",
+        "gloss": {
+         "en": "No, thank you. Maybe tomorrow.",
+         "de": "Nein, danke. Vielleicht morgen.",
+         "zh": "不了，谢谢。也许明天。"
+        }
+       },
+       "required": [
+        [
+         "no",
+         "mejor",
+         "hoy"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "Es la segunda casa con la puerta azul, la que tiene muchas flores en la entrada.",
+      "gloss": {
+       "en": "It is the second house with the blue door, the one with lots of flowers at the entrance.",
+       "de": "Es ist das zweite Haus mit der blauen Tür, das mit den vielen Blumen am Eingang.",
+       "zh": "是第二栋有蓝色门的房子，入口处有很多花的那栋。"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [
+      {
+       "id": "thanks",
+       "meaning": {
+        "en": "Thank them for everything",
+        "de": "Für alles danken",
+        "zh": "感谢对方"
+       },
+       "accepts": [
+        "Muchas gracias por todo. Es usted muy amable.",
+        "Muchísimas gracias por su ayuda.",
+        "Gracias por todo, es muy amable.",
+        "Perfecto, muchas gracias por todo.",
+        "Muy amable. Muchas gracias por la información.",
+        "Se lo agradezco mucho. Gracias.",
+        "Gracias, ha sido muy amable.",
+        "Mil gracias por la ayuda."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Muchas gracias por todo. Es usted muy amable.",
+        "gloss": {
+         "en": "Thank you very much for everything. You are very kind.",
+         "de": "Vielen Dank für alles. Sie sind sehr freundlich.",
+         "zh": "非常感谢您。您人真好。"
+        }
+       },
+       "required": [
+        [
+         "gracias",
+         "amable",
+         "agradezco"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "De nada. ¡Que disfrute de Córdoba!",
+      "gloss": {
+       "en": "You are welcome. Enjoy Córdoba!",
+       "de": "Gern geschehen. Genießen Sie Córdoba!",
+       "zh": "不客气。祝您在科尔多瓦玩得开心！"
+      }
+     },
+     "again": {
+      "text": "¿Perdón? ¿Cómo dice?",
+      "gloss": {
+       "en": "Sorry? What did you say?",
+       "de": "Wie bitte? Was haben Sie gesagt?",
+       "zh": "对不起？您说什么？"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "es.dlg.sevilla-cuenta",
+   "placeId": "es.place.sevilla-triana",
+   "level": "B1",
+   "register": "neutral",
+   "title": {
+    "text": "Un error en la cuenta",
+    "gloss": {
+     "en": "A mistake in the bill",
+     "de": "Ein Fehler in der Rechnung",
+     "zh": "账单上的错误"
+    }
+   },
+   "situation": {
+    "en": "You and a friend had three tapas and two drinks in a bar in Triana. The bill shows four tapas.",
+    "de": "Du und ein Freund habt in einer Bar in Triana drei Tapas und zwei Getränke gehabt. Auf der Rechnung stehen vier Tapas.",
+    "zh": "你和朋友在特里亚纳的一家酒吧点了三份小吃和两杯饮料，但账单上写着四份小吃。"
+   },
+   "goal": {
+    "en": "Get the bill corrected and pay.",
+    "de": "Die Rechnung korrigieren lassen und bezahlen.",
+    "zh": "让服务员改正账单，然后付款。"
+   },
+   "side": {
+    "en": "Ask for the receipt.",
+    "de": "Um den Beleg bitten.",
+    "zh": "要一张小票。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "Aquí tienen la cuenta. Son treinta y dos euros con cincuenta.",
+      "gloss": {
+       "en": "Here is the bill. That is thirty-two euros fifty.",
+       "de": "Hier ist die Rechnung. Das macht zweiunddreißig Euro fünfzig.",
+       "zh": "这是账单。一共三十二欧五十分。"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "error",
+       "meaning": {
+        "en": "Say politely that there is a mistake",
+        "de": "Höflich sagen, dass da ein Fehler ist",
+        "zh": "礼貌地指出账单有误"
+       },
+       "accepts": [
+        "Perdone, creo que hay un error en la cuenta.",
+        "Disculpe, me parece que la cuenta no está bien.",
+        "Perdone, hemos pedido tres tapas, no cuatro.",
+        "Creo que nos han cobrado una tapa de más.",
+        "Un momento, aquí hay una tapa de más.",
+        "Disculpe, hay un error. Solo tomamos tres tapas.",
+        "Perdone, ¿podría revisar la cuenta, por favor?",
+        "Me parece que hay un error en la cuenta."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Perdone, creo que hay un error en la cuenta.",
+        "gloss": {
+         "en": "Excuse me, I think there is a mistake in the bill.",
+         "de": "Entschuldigung, ich glaube, in der Rechnung ist ein Fehler.",
+         "zh": "不好意思，我觉得账单有误。"
+        }
+       },
+       "required": [
+        [
+         "cuenta",
+         "tapa",
+         "tapas"
+        ],
+        [
+         "error",
+         "más",
+         "revisar",
+         "equivocado",
+         "mal",
+         "bien"
+        ]
+       ]
+      },
+      {
+       "id": "pay-anyway",
+       "meaning": {
+        "en": "Just pay without saying anything",
+        "de": "Einfach bezahlen, ohne etwas zu sagen",
+        "zh": "什么都不说直接付款"
+       },
+       "accepts": [
+        "Está bien, gracias. ¿Puedo pagar con tarjeta?",
+        "Vale, gracias. ¿Se puede pagar con tarjeta?",
+        "Muy bien. ¿Aceptan tarjeta?",
+        "Perfecto, pago con tarjeta.",
+        "De acuerdo. ¿Puedo pagar con tarjeta?",
+        "Gracias. ¿Pagamos con tarjeta?",
+        "Está bien, pagamos con tarjeta.",
+        "Vale, aquí tiene la tarjeta."
+       ],
+       "next": "nq",
+       "model": {
+        "text": "Está bien, gracias. ¿Puedo pagar con tarjeta?",
+        "gloss": {
+         "en": "That is fine, thank you. Can I pay by card?",
+         "de": "In Ordnung, danke. Kann ich mit Karte zahlen?",
+         "zh": "好的，谢谢。可以刷卡吗？"
+        }
+       },
+       "required": [
+        [
+         "tarjeta"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nq",
+     "partner": {
+      "text": "Claro. Un momento, que traigo el datáfono. Que tengan buena tarde.",
+      "gloss": {
+       "en": "Of course. One moment, I will bring the card machine. Have a good afternoon.",
+       "de": "Natürlich. Einen Moment, ich hole das Kartenlesegerät. Einen schönen Nachmittag.",
+       "zh": "当然。稍等，我去拿刷卡机。祝你们下午愉快。"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [],
+     "end": "close"
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "A ver... Es verdad, aquí hay una ración de jamón que no han pedido. Disculpen. ¿Quieren que la quite?",
+      "gloss": {
+       "en": "Let me see... It is true, there is a portion of ham here that you did not order. Sorry. Do you want me to take it off?",
+       "de": "Mal sehen... Stimmt, hier steht eine Portion Schinken, die Sie nicht bestellt haben. Entschuldigung. Soll ich sie streichen?",
+       "zh": "我看看……确实，这里有一份你们没点的火腿。抱歉。要我把它去掉吗？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "yes-remove",
+       "meaning": {
+        "en": "Ask them to remove it",
+        "de": "Bitten, sie zu streichen",
+        "zh": "请他去掉"
+       },
+       "accepts": [
+        "Sí, por favor, quítela de la cuenta.",
+        "Sí, por favor, quítela.",
+        "Sí, gracias, quítela de la cuenta, por favor.",
+        "Claro, quítela, por favor.",
+        "Sí, por favor, corríjalo.",
+        "Sí, quíteme esa ración de la cuenta.",
+        "Por favor, corrija la cuenta.",
+        "Sí, gracias. ¿Puede corregir la cuenta?"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Sí, por favor, quítela de la cuenta.",
+        "gloss": {
+         "en": "Yes, please take it off the bill.",
+         "de": "Ja, bitte streichen Sie sie von der Rechnung.",
+         "zh": "是的，请从账单上去掉。"
+        }
+       },
+       "required": [
+        [
+         "quite",
+         "quítela",
+         "quiteme",
+         "quíteme",
+         "corrija",
+         "corríjalo",
+         "corregir",
+         "corrígelo"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Ahora son veintiséis euros con cincuenta. Y por las molestias, la casa les invita a un café. ¿Les apetece?",
+      "gloss": {
+       "en": "Now it is twenty-six euros fifty. And for the trouble, the house invites you to a coffee. Would you like one?",
+       "de": "Jetzt sind es sechsundzwanzig Euro fünfzig. Und für die Unannehmlichkeiten lädt das Haus Sie zu einem Kaffee ein. Möchten Sie?",
+       "zh": "现在是二十六欧五十分。为了表示歉意，本店请你们喝杯咖啡。想喝吗？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "coffee-yes",
+       "meaning": {
+        "en": "Accept the coffee",
+        "de": "Den Kaffee annehmen",
+        "zh": "接受咖啡"
+       },
+       "accepts": [
+        "Muchas gracias, qué amable. Sí, dos cafés.",
+        "Sí, gracias, qué detalle. Dos cafés, por favor.",
+        "Pues sí, muchas gracias. Dos cafés.",
+        "Es muy amable, aceptamos encantados.",
+        "Sí, por favor, muchas gracias.",
+        "Encantados, muchas gracias.",
+        "Claro, qué amable. Gracias.",
+        "Sí, gracias. Un café con leche y un solo."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "Muchas gracias, qué amable. Sí, dos cafés.",
+        "gloss": {
+         "en": "Thank you, how kind. Yes, two coffees.",
+         "de": "Vielen Dank, wie nett. Ja, zwei Kaffee.",
+         "zh": "谢谢，您真客气。好的，两杯咖啡。"
+        }
+       },
+       "required": [
+        [
+         "sí",
+         "aceptamos",
+         "encantados",
+         "claro"
+        ]
+       ]
+      },
+      {
+       "id": "coffee-no",
+       "meaning": {
+        "en": "Politely decline the coffee",
+        "de": "Den Kaffee höflich ablehnen",
+        "zh": "礼貌地谢绝咖啡"
+       },
+       "accepts": [
+        "No, muchas gracias, ya nos vamos.",
+        "Muy amable, pero tenemos prisa.",
+        "No hace falta, gracias, ya nos vamos.",
+        "Se lo agradecemos, pero no, gracias.",
+        "No, gracias, es muy amable, pero tenemos prisa.",
+        "No, gracias. Otro día, quizá.",
+        "Gracias, pero ya hemos tomado café.",
+        "Mejor no, gracias, ya nos íbamos."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "No, muchas gracias, ya nos vamos.",
+        "gloss": {
+         "en": "No, thank you very much, we are just leaving.",
+         "de": "Nein, vielen Dank, wir gehen gleich.",
+         "zh": "不用了，非常感谢，我们正要走。"
+        }
+       },
+       "required": [
+        [
+         "no",
+         "prisa",
+         "mejor",
+         "agradecemos"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "Perfecto. ¿Pagan juntos o por separado?",
+      "gloss": {
+       "en": "Perfect. Are you paying together or separately?",
+       "de": "Perfekt. Zahlen Sie zusammen oder getrennt?",
+       "zh": "好的。一起付还是分开付？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "together",
+       "meaning": {
+        "en": "Say you pay together",
+        "de": "Sagen, dass ihr zusammen zahlt",
+        "zh": "说一起付"
+       },
+       "accepts": [
+        "Todo junto, por favor.",
+        "Juntos, por favor.",
+        "Pagamos juntos.",
+        "Todo junto, gracias.",
+        "Vamos a pagar juntos.",
+        "Junto, si es posible.",
+        "En una sola cuenta, por favor.",
+        "Todo en una cuenta, por favor."
+       ],
+       "next": "n5",
+       "model": {
+        "text": "Todo junto, por favor.",
+        "gloss": {
+         "en": "All together, please.",
+         "de": "Alles zusammen, bitte.",
+         "zh": "一起付，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "junto",
+         "juntos",
+         "una"
+        ]
+       ]
+      },
+      {
+       "id": "separate",
+       "meaning": {
+        "en": "Say you pay separately",
+        "de": "Sagen, dass ihr getrennt zahlt",
+        "zh": "说分开付"
+       },
+       "accepts": [
+        "Por separado, por favor.",
+        "Separado, por favor.",
+        "Pagamos por separado.",
+        "Cada uno paga lo suyo.",
+        "Vamos a pagar por separado.",
+        "Separadas, por favor.",
+        "Cuentas separadas, por favor.",
+        "Por separado, si es posible."
+       ],
+       "next": "n5",
+       "model": {
+        "text": "Por separado, por favor.",
+        "gloss": {
+         "en": "Separately, please.",
+         "de": "Getrennt, bitte.",
+         "zh": "分开付，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "separado",
+         "separadas",
+         "suyo",
+         "separada"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n5",
+     "partner": {
+      "text": "¿Y en efectivo o con tarjeta?",
+      "gloss": {
+       "en": "And in cash or by card?",
+       "de": "Und bar oder mit Karte?",
+       "zh": "现金还是刷卡？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "card",
+       "meaning": {
+        "en": "Pay by card",
+        "de": "Mit Karte bezahlen",
+        "zh": "刷卡"
+       },
+       "accepts": [
+        "Con tarjeta, por favor.",
+        "Pagamos con tarjeta.",
+        "Con tarjeta, gracias.",
+        "Voy a pagar con tarjeta.",
+        "Tarjeta, por favor.",
+        "Con tarjeta, ¿puede ser?",
+        "Pago con tarjeta, gracias.",
+        "Con la tarjeta, por favor."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Con tarjeta, por favor.",
+        "gloss": {
+         "en": "By card, please.",
+         "de": "Mit Karte, bitte.",
+         "zh": "请刷卡。"
+        }
+       },
+       "required": [
+        [
+         "tarjeta"
+        ]
+       ]
+      },
+      {
+       "id": "cash",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "En efectivo, por favor.",
+        "Pagamos en efectivo.",
+        "En efectivo, gracias.",
+        "Con efectivo, por favor.",
+        "Voy a pagar en efectivo.",
+        "En metálico, por favor.",
+        "En efectivo, ¿puede ser?",
+        "Pago en efectivo, gracias."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "En efectivo, por favor.",
+        "gloss": {
+         "en": "In cash, please.",
+         "de": "Bar, bitte.",
+         "zh": "付现金。"
+        }
+       },
+       "required": [
+        [
+         "efectivo",
+         "metálico"
+        ]
+       ]
+      },
+      {
+       "id": "receipt",
+       "meaning": {
+        "en": "Ask for the receipt",
+        "de": "Um den Beleg bitten",
+        "zh": "要小票"
+       },
+       "accepts": [
+        "¿Me da el ticket, por favor?",
+        "¿Nos puede dar el ticket?",
+        "¿Me da el recibo, por favor?",
+        "Un ticket, por favor.",
+        "¿Me puede dar un ticket?",
+        "¿Nos da el ticket, por favor?",
+        "Quiero el ticket, por favor.",
+        "¿Podría darme el recibo?"
+       ],
+       "next": "n6",
+       "model": {
+        "text": "¿Me da el ticket, por favor?",
+        "gloss": {
+         "en": "Could I have the receipt, please?",
+         "de": "Könnte ich bitte den Beleg haben?",
+         "zh": "请给我小票，好吗？"
+        }
+       },
+       "required": [
+        [
+         "ticket",
+         "recibo",
+         "factura"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n6",
+     "partner": {
+      "text": "Por supuesto. Aquí tiene. ¿Efectivo o tarjeta?",
+      "gloss": {
+       "en": "Of course. Here you are. Cash or card?",
+       "de": "Selbstverständlich. Bitte sehr. Bar oder Karte?",
+       "zh": "当然。给您。现金还是刷卡？"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "card",
+       "meaning": {
+        "en": "Pay by card",
+        "de": "Mit Karte bezahlen",
+        "zh": "刷卡"
+       },
+       "accepts": [
+        "Con tarjeta, por favor.",
+        "Pagamos con tarjeta.",
+        "Con tarjeta, gracias.",
+        "Voy a pagar con tarjeta.",
+        "Tarjeta, por favor.",
+        "Con tarjeta, ¿puede ser?",
+        "Pago con tarjeta, gracias.",
+        "Con la tarjeta, por favor."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Con tarjeta, por favor.",
+        "gloss": {
+         "en": "By card, please.",
+         "de": "Mit Karte, bitte.",
+         "zh": "请刷卡。"
+        }
+       },
+       "required": [
+        [
+         "tarjeta"
+        ]
+       ]
+      },
+      {
+       "id": "cash",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "En efectivo, por favor.",
+        "Pagamos en efectivo.",
+        "En efectivo, gracias.",
+        "Con efectivo, por favor.",
+        "Voy a pagar en efectivo.",
+        "En metálico, por favor.",
+        "En efectivo, ¿puede ser?",
+        "Pago en efectivo, gracias."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "En efectivo, por favor.",
+        "gloss": {
+         "en": "In cash, please.",
+         "de": "Bar, bitte.",
+         "zh": "付现金。"
+        }
+       },
+       "required": [
+        [
+         "efectivo",
+         "metálico"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "Muchas gracias y perdonen otra vez. ¡Hasta pronto!",
+      "gloss": {
+       "en": "Thank you very much, and sorry again. See you soon!",
+       "de": "Vielen Dank, und nochmals Entschuldigung. Bis bald!",
+       "zh": "非常感谢，再次抱歉。回头见！"
+      }
+     },
+     "again": {
+      "text": "¿Cómo? No te he entendido bien.",
+      "gloss": {
+       "en": "Sorry? I didn't catch that.",
+       "de": "Wie bitte? Das habe ich nicht verstanden.",
+       "zh": "什么？我没听清楚。"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "es.dlg.cancun-excursion",
+   "placeId": "es.place.cancun-playa",
+   "level": "B1",
+   "register": "neutral",
+   "title": {
+    "text": "Una excursión a Chichén Itzá",
+    "gloss": {
+     "en": "A trip to Chichén Itzá",
+     "de": "Ein Ausflug nach Chichén Itzá",
+     "zh": "去奇琴伊察的一日游"
+    }
+   },
+   "situation": {
+    "en": "You are at a tour agency on the beach in Cancún with a friend. The agent speaks Mexican Spanish (\"ustedes\", \"boletos\"). Both varieties of Spanish are fine.",
+    "de": "Du bist mit einem Freund in einem Reisebüro am Strand von Cancún. Der Mitarbeiter spricht mexikanisches Spanisch („ustedes“, „boletos“). Beide Varianten des Spanischen sind in Ordnung.",
+    "zh": "你和朋友在坎昆海滩边的旅行社。工作人员说墨西哥西班牙语（ustedes、boletos）。两种西班牙语都可以用。"
+   },
+   "goal": {
+    "en": "Book two places on the tour for tomorrow.",
+    "de": "Zwei Plätze für die Tour von morgen buchen.",
+    "zh": "预订明天一日游的两个名额。"
+   },
+   "side": {
+    "en": "Find out what the price includes.",
+    "de": "Herausfinden, was im Preis enthalten ist.",
+    "zh": "问清楚价格包含什么。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "¡Buenas tardes! Bienvenidos a Cancún. ¿En qué los puedo ayudar?",
+      "gloss": {
+       "en": "Good afternoon! Welcome to Cancún. How can I help you?",
+       "de": "Guten Tag! Willkommen in Cancún. Wie kann ich Ihnen helfen?",
+       "zh": "下午好！欢迎来到坎昆。有什么可以帮您的吗？"
+      }
+     },
+     "again": {
+      "text": "Perdón, ¿cómo? No los escuché bien.",
+      "gloss": {
+       "en": "Sorry, what was that? I didn't hear you well.",
+       "de": "Wie bitte? Ich habe Sie nicht gut gehört.",
+       "zh": "不好意思，您说什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "ask-tour",
+       "meaning": {
+        "en": "Ask about the trip to Chichén Itzá",
+        "de": "Nach dem Ausflug nach Chichén Itzá fragen",
+        "zh": "询问去奇琴伊察的行程"
+       },
+       "accepts": [
+        "Buenas tardes, queremos información sobre la excursión a Chichén Itzá.",
+        "Quisiéramos hacer una excursión a Chichén Itzá.",
+        "Buenas tardes, ¿tienen excursiones a Chichén Itzá?",
+        "Nos gustaría ir a Chichén Itzá. ¿Qué tours tienen?",
+        "¿Cuánto cuesta la excursión a Chichén Itzá?",
+        "Queremos visitar Chichén Itzá. ¿Cómo se puede ir?",
+        "Hola, ¿organizan viajes a Chichén Itzá?",
+        "Buenas tardes, estamos interesados en el tour a Chichén Itzá."
+       ],
+       "next": "n2",
+       "model": {
+        "text": "Buenas tardes, queremos información sobre la excursión a Chichén Itzá.",
+        "gloss": {
+         "en": "Good afternoon, we would like information about the trip to Chichén Itzá.",
+         "de": "Guten Tag, wir hätten gern Informationen zum Ausflug nach Chichén Itzá.",
+         "zh": "下午好，我们想了解去奇琴伊察的行程。"
+        }
+       },
+       "required": [
+        [
+         "chichén",
+         "chichen",
+         "excursión",
+         "excursion",
+         "excursiones",
+         "tour",
+         "tours"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "Claro. El tour sale todos los días a las ocho de la mañana. El boleto cuesta ochocientos pesos por persona.",
+      "gloss": {
+       "en": "Of course. The tour leaves every day at eight in the morning. The ticket costs eight hundred pesos per person.",
+       "de": "Gern. Die Tour startet jeden Tag um acht Uhr morgens. Das Ticket kostet achthundert Pesos pro Person.",
+       "zh": "没问题。行程每天早上八点出发。每人票价八百比索。"
+      }
+     },
+     "again": {
+      "text": "Perdón, ¿cómo? No los escuché bien.",
+      "gloss": {
+       "en": "Sorry, what was that? I didn't hear you well.",
+       "de": "Wie bitte? Ich habe Sie nicht gut gehört.",
+       "zh": "不好意思，您说什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "book",
+       "meaning": {
+        "en": "Book two places for tomorrow",
+        "de": "Zwei Plätze für morgen buchen",
+        "zh": "预订明天的两个名额"
+       },
+       "accepts": [
+        "Nos gustaría reservar dos boletos para mañana.",
+        "Quisiéramos reservar dos lugares para mañana.",
+        "Queremos reservar dos lugares para mañana.",
+        "Dos boletos para mañana, por favor.",
+        "¿Podemos reservar dos lugares para mañana?",
+        "Queremos apartar dos lugares para mañana.",
+        "Queríamos reservar dos billetes para mañana.",
+        "Quiero reservar dos plazas para mañana."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Nos gustaría reservar dos boletos para mañana.",
+        "gloss": {
+         "en": "We would like to book two tickets for tomorrow.",
+         "de": "Wir würden gern zwei Tickets für morgen buchen.",
+         "zh": "我们想预订明天的两张票。"
+        }
+       },
+       "required": [
+        [
+         "boleto",
+         "boletos",
+         "billete",
+         "billetes",
+         "lugares",
+         "lugar",
+         "plazas",
+         "plaza",
+         "reservar",
+         "apartar"
+        ],
+        [
+         "dos"
+        ]
+       ]
+      },
+      {
+       "id": "includes",
+       "meaning": {
+        "en": "Ask what the price includes",
+        "de": "Fragen, was im Preis enthalten ist",
+        "zh": "问价格包含什么"
+       },
+       "accepts": [
+        "¿Qué incluye el precio exactamente?",
+        "¿Qué incluye el boleto?",
+        "¿Qué incluye el tour?",
+        "¿Y qué incluye el precio?",
+        "¿El precio incluye la comida?",
+        "¿Qué está incluido en el precio?",
+        "Perdone, ¿qué incluye el boleto?",
+        "¿Qué incluye esa excursión?"
+       ],
+       "next": "n2i",
+       "model": {
+        "text": "¿Qué incluye el precio exactamente?",
+        "gloss": {
+         "en": "What exactly does the price include?",
+         "de": "Was genau ist im Preis enthalten?",
+         "zh": "价格具体包含什么？"
+        }
+       },
+       "required": [
+        [
+         "incluye",
+         "incluido",
+         "incluida",
+         "incluyen"
+        ]
+       ],
+       "side": true
+      },
+      {
+       "id": "too-early",
+       "meaning": {
+        "en": "Ask for something later",
+        "de": "Nach etwas Späterem fragen",
+        "zh": "问有没有晚一点的"
+       },
+       "accepts": [
+        "¿No hay algo más tarde? Las ocho es muy temprano para nosotros.",
+        "¿Hay otro horario más tarde?",
+        "¿No sale otro más tarde?",
+        "Las ocho es muy temprano. ¿Tienen otro horario?",
+        "¿Hay salidas más tarde, por favor?",
+        "¿Y no hay uno a las diez, más o menos?",
+        "Preferimos salir más tarde. ¿Hay otro tour?",
+        "¿Hay otro horario? Las ocho nos queda muy temprano."
+       ],
+       "next": "n2e",
+       "model": {
+        "text": "¿No hay algo más tarde? Las ocho es muy temprano para nosotros.",
+        "gloss": {
+         "en": "Is there nothing later? Eight is too early for us.",
+         "de": "Gibt es nichts Späteres? Acht ist zu früh für uns.",
+         "zh": "有没有晚一点的？八点对我们太早了。"
+        }
+       },
+       "required": [
+        [
+         "tarde",
+         "horario",
+         "temprano",
+         "otro",
+         "diez"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2i",
+     "partner": {
+      "text": "Incluye el transporte, la entrada a la zona arqueológica, un guía y una comida tipo buffet. También se nada en un cenote.",
+      "gloss": {
+       "en": "It includes transport, entry to the archaeological site, a guide and a buffet lunch. There is also a swim in a cenote.",
+       "de": "Enthalten sind der Transport, der Eintritt zur archäologischen Stätte, ein Führer und ein Buffet-Mittagessen. Außerdem wird in einem Cenote geschwommen.",
+       "zh": "包含交通、遗址门票、导游和自助午餐，还可以在天然井里游泳。"
+      }
+     },
+     "again": {
+      "text": "Perdón, ¿cómo? No los escuché bien.",
+      "gloss": {
+       "en": "Sorry, what was that? I didn't hear you well.",
+       "de": "Wie bitte? Ich habe Sie nicht gut gehört.",
+       "zh": "不好意思，您说什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "book",
+       "meaning": {
+        "en": "Book two places for tomorrow",
+        "de": "Zwei Plätze für morgen buchen",
+        "zh": "预订明天的两个名额"
+       },
+       "accepts": [
+        "Entonces nos gustaría reservar dos boletos para mañana.",
+        "Perfecto, queremos reservar dos lugares para mañana.",
+        "Qué bien. Dos boletos para mañana, por favor.",
+        "Muy bien, ¿podemos reservar dos lugares para mañana?",
+        "Entonces quisiéramos reservar dos lugares.",
+        "Perfecto, apártenos dos lugares para mañana.",
+        "Entonces dos boletos para mañana, por favor.",
+        "Muy bien, quiero reservar dos plazas para mañana."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Entonces nos gustaría reservar dos boletos para mañana.",
+        "gloss": {
+         "en": "Then we would like to book two tickets for tomorrow.",
+         "de": "Dann würden wir gern zwei Tickets für morgen buchen.",
+         "zh": "那我们想预订明天的两张票。"
+        }
+       },
+       "required": [
+        [
+         "boleto",
+         "boletos",
+         "billetes",
+         "lugares",
+         "plazas",
+         "reservar",
+         "apártenos"
+        ],
+        [
+         "dos"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2e",
+     "partner": {
+      "text": "Hay otro a las diez, pero se llena rápido. ¿Los anoto en ese?",
+      "gloss": {
+       "en": "There is another one at ten, but it fills up fast. Shall I put you down for that one?",
+       "de": "Es gibt noch eine um zehn, aber sie ist schnell voll. Soll ich Sie dafür eintragen?",
+       "zh": "十点还有一班，不过很快就满了。我给你们登记那一班吧？"
+      }
+     },
+     "again": {
+      "text": "Perdón, ¿cómo? No los escuché bien.",
+      "gloss": {
+       "en": "Sorry, what was that? I didn't hear you well.",
+       "de": "Wie bitte? Ich habe Sie nicht gut gehört.",
+       "zh": "不好意思，您说什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "yes-ten",
+       "meaning": {
+        "en": "Say yes to the ten o'clock tour",
+        "de": "Ja zur Tour um zehn sagen",
+        "zh": "同意十点那班"
+       },
+       "accepts": [
+        "Sí, anótenos en el de las diez, por favor.",
+        "Sí, por favor, en el de las diez.",
+        "Sí, el de las diez está perfecto.",
+        "Claro, apúntenos en el de las diez.",
+        "Sí, a las diez, por favor. Dos lugares.",
+        "Perfecto, el de las diez, gracias.",
+        "Sí, anótenos, por favor.",
+        "Vale, a las diez entonces. Dos boletos."
+       ],
+       "next": "n3",
+       "model": {
+        "text": "Sí, anótenos en el de las diez, por favor.",
+        "gloss": {
+         "en": "Yes, please put us down for the ten o'clock one.",
+         "de": "Ja, tragen Sie uns bitte für die um zehn ein.",
+         "zh": "好的，请给我们登记十点那班。"
+        }
+       },
+       "required": [
+        [
+         "sí",
+         "claro",
+         "perfecto",
+         "vale",
+         "diez",
+         "anótenos",
+         "apúntenos"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "Perfecto. ¿A nombre de quién hago la reserva y en qué hotel se hospedan?",
+      "gloss": {
+       "en": "Perfect. In whose name shall I make the booking, and which hotel are you staying at?",
+       "de": "Perfekt. Auf wessen Namen soll ich buchen, und in welchem Hotel wohnen Sie?",
+       "zh": "好的。预订写谁的名字？你们住在哪家酒店？"
+      }
+     },
+     "again": {
+      "text": "Perdón, ¿cómo? No los escuché bien.",
+      "gloss": {
+       "en": "Sorry, what was that? I didn't hear you well.",
+       "de": "Wie bitte? Ich habe Sie nicht gut gehört.",
+       "zh": "不好意思，您说什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "name-hotel",
+       "meaning": {
+        "en": "Give a name and the hotel",
+        "de": "Einen Namen und das Hotel nennen",
+        "zh": "说名字和酒店"
+       },
+       "accepts": [
+        "A nombre de García, en el hotel Marina.",
+        "Me llamo Ana García y estamos en el hotel Marina.",
+        "La reserva es a nombre de García. Nos hospedamos en el hotel Marina.",
+        "A nombre de Ana García, del hotel Marina.",
+        "Mi nombre es García y nos alojamos en el hotel Marina.",
+        "Estamos en el hotel Marina, a nombre de García.",
+        "A nombre de García. Estamos en el hotel Marina.",
+        "Ana García, hotel Marina."
+       ],
+       "next": "n4",
+       "model": {
+        "text": "A nombre de García, en el hotel Marina.",
+        "gloss": {
+         "en": "In the name of García, at the Hotel Marina.",
+         "de": "Auf den Namen García, im Hotel Marina.",
+         "zh": "用加西亚的名字，住在码头酒店。"
+        }
+       },
+       "required": [
+        [
+         "nombre",
+         "llamo",
+         "garcía",
+         "García"
+        ],
+        [
+         "hotel"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "Listo. Pasamos por ustedes al hotel media hora antes. ¿Quieren pagar ahora con tarjeta o mañana en efectivo?",
+      "gloss": {
+       "en": "Done. We pick you up at the hotel half an hour before. Would you like to pay now by card or tomorrow in cash?",
+       "de": "Fertig. Wir holen Sie eine halbe Stunde vorher am Hotel ab. Möchten Sie jetzt mit Karte oder morgen bar zahlen?",
+       "zh": "好了。我们提前半小时到酒店接你们。你们想现在刷卡还是明天付现金？"
+      }
+     },
+     "again": {
+      "text": "Perdón, ¿cómo? No los escuché bien.",
+      "gloss": {
+       "en": "Sorry, what was that? I didn't hear you well.",
+       "de": "Wie bitte? Ich habe Sie nicht gut gehört.",
+       "zh": "不好意思，您说什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "card",
+       "meaning": {
+        "en": "Pay now by card",
+        "de": "Jetzt mit Karte bezahlen",
+        "zh": "现在刷卡"
+       },
+       "accepts": [
+        "Ahora con tarjeta, por favor.",
+        "Pagamos ahora con tarjeta.",
+        "Con tarjeta ahora, gracias.",
+        "Mejor ahora, con tarjeta.",
+        "Queremos pagar ahora con tarjeta.",
+        "Vamos a pagar ahora con tarjeta.",
+        "Ahora, con tarjeta, si se puede.",
+        "Pago ahora con tarjeta, gracias."
+       ],
+       "next": "n5",
+       "model": {
+        "text": "Ahora con tarjeta, por favor.",
+        "gloss": {
+         "en": "Now by card, please.",
+         "de": "Jetzt mit Karte, bitte.",
+         "zh": "现在刷卡。"
+        }
+       },
+       "required": [
+        [
+         "tarjeta"
+        ]
+       ]
+      },
+      {
+       "id": "cash-tomorrow",
+       "meaning": {
+        "en": "Pay tomorrow in cash",
+        "de": "Morgen bar bezahlen",
+        "zh": "明天付现金"
+       },
+       "accepts": [
+        "Mañana en efectivo, si se puede.",
+        "Pagamos mañana en efectivo.",
+        "Mañana en efectivo, por favor.",
+        "Mejor mañana, en efectivo.",
+        "Preferimos pagar mañana en efectivo.",
+        "Vamos a pagar mañana en efectivo.",
+        "Mañana, en efectivo, gracias.",
+        "Pago mañana en efectivo."
+       ],
+       "next": "n5",
+       "model": {
+        "text": "Mañana en efectivo, si se puede.",
+        "gloss": {
+         "en": "Tomorrow in cash, if possible.",
+         "de": "Morgen bar, wenn es geht.",
+         "zh": "如果可以，明天付现金。"
+        }
+       },
+       "required": [
+        [
+         "efectivo",
+         "mañana"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n5",
+     "partner": {
+      "text": "Muy bien. Recuerden traer sombrero, bloqueador y traje de baño.",
+      "gloss": {
+       "en": "Very good. Remember to bring a hat, sunscreen and swimwear.",
+       "de": "Sehr gut. Denken Sie an Hut, Sonnencreme und Badesachen.",
+       "zh": "很好。请记得带帽子、防晒霜和泳衣。"
+      }
+     },
+     "again": {
+      "text": "Perdón, ¿cómo? No los escuché bien.",
+      "gloss": {
+       "en": "Sorry, what was that? I didn't hear you well.",
+       "de": "Wie bitte? Ich habe Sie nicht gut gehört.",
+       "zh": "不好意思，您说什么？我没听清楚。"
+      }
+     },
+     "intents": [
+      {
+       "id": "thanks",
+       "meaning": {
+        "en": "Thank them and say goodbye",
+        "de": "Danken und sich verabschieden",
+        "zh": "道谢并告别"
+       },
+       "accepts": [
+        "Gracias por la información. ¡Hasta mañana!",
+        "Muchas gracias. Nos vemos mañana.",
+        "Perfecto, gracias. ¡Hasta mañana!",
+        "Qué amable, muchas gracias. Hasta mañana.",
+        "Gracias por todo. Hasta mañana a las diez.",
+        "Muy bien, no se nos olvida. ¡Hasta mañana!",
+        "Gracias, hasta mañana.",
+        "Entendido, gracias. Nos vemos mañana."
+       ],
+       "next": "ne",
+       "model": {
+        "text": "Gracias por la información. ¡Hasta mañana!",
+        "gloss": {
+         "en": "Thank you for the information. See you tomorrow!",
+         "de": "Danke für die Informationen. Bis morgen!",
+         "zh": "谢谢您的介绍。明天见！"
+        }
+       },
+       "required": [
+        [
+         "gracias",
+         "mañana"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "Con gusto. ¡Que la pasen muy bien!",
+      "gloss": {
+       "en": "My pleasure. Have a great time!",
+       "de": "Gern geschehen. Viel Spaß!",
+       "zh": "不客气。祝你们玩得开心！"
+      }
+     },
+     "again": {
+      "text": "Perdón, ¿cómo? No los escuché bien.",
+      "gloss": {
+       "en": "Sorry, what was that? I didn't hear you well.",
+       "de": "Wie bitte? Ich habe Sie nicht gut gehört.",
+       "zh": "不好意思，您说什么？我没听清楚。"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  }
+ ]
+}

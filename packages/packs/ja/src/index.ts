@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney, PackJourneyPlot, PlaceFood, ScriptCourse } from '@lw/core';
-import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackScript, PackThemes, PreToken, PackCorner, PackQuiz, PackListen } from '@lw/core';
+import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackScript, PackThemes, PreToken, PackCorner, PackQuiz, PackListen, PackDialogues } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
@@ -60,6 +60,8 @@ export const pack: LanguagePack = {
   quiz: { load: async () => (await import('../content/quiz/quiz.json')).default as PackQuiz },
   // ADR-0072: listening exercises (pick the meaning of a heard sentence, answer a question about a heard scene)
   listen: { load: async () => (await import('../content/listen/listen.json')).default as PackListen },
+  // ADR-0093 (LANGUAGE_PACK_SPEC §3.18): authored branching dialogues for the built-in partner, on demand with the pack download
+  dialogues: { load: async () => (await import('../content/dialogue/dialogues.json')).default as PackDialogues },
   corner: { sentenceSeparator: '', load: async () => (await import('../content/corner/corner.json')).default as PackCorner },
   // LANGUAGE_PACK_SPEC §3.1: build-time tokens of the reader texts (fugashi + UniDic: word, lemma, reading), on demand
   tokens: { load: async () => (await import('../content/lookup/tokens.json')).default as unknown as Record<string, PreToken[]> },

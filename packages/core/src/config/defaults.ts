@@ -488,7 +488,7 @@ export const ONRAMP = { units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToke
  * `keywordGram` of the form's character pairs and has at most `extraWords` more words), the margin that separates two
  * intents; the dialogue hint ladder (`againAt`, `hintAt`, `modelAt` = misses before each rung) and the notes limit of
  * the end report; phrase finder: results, the per-slice time budget of the lazy index build, rows per page. */
-export const INTENT_MATCH = { match: 0.74, near: 0.55, accents: 0.97, closeEdit: 0.78, keywords: 0.8, keywordGram: 0.3, extraWords: 4, margin: 0.05 } as const;
+export const INTENT_MATCH = { match: 0.74, near: 0.55, accents: 0.97, closeEdit: 0.78, keywords: 0.8, keywordGram: 0.3, keywordF1: 0.4, extraWords: 6, margin: 0.05 } as const;
 export const DIALOGUE = { maxNotes: 3, againAt: 1, hintAt: 2, modelAt: 3 } as const;
 /** ADR-0093 addendum (owner 22 Dec 2026: "only suggest a line if I can't keep going, and don't make it too easy"):
  * nothing is suggested when a turn starts. Help comes in steps 1 (the partner says the line again), 2 (the first word or

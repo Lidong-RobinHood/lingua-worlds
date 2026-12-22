@@ -4,6 +4,20 @@ import { slipDistance } from '../engine/answerCheck';
 import { tapSegments } from '../session/FirstEncounter';
 import type { TutorPackText } from './types';
 
+const NO_SPACE_SCRIPT = /[\u0e00-\u0eff\u1000-\u109f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]/u;
+const EDGE = /^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu;
+
+/** The pack's segmenter, else words split at spaces; characters only for scripts written without spaces. */
+export function segments(text: string, pack: TutorPackText): { text: string }[] {
+  if (pack.segmentWords) return pack.segmentWords(text);
+  if (NO_SPACE_SCRIPT.test(text)) return tapSegments(text);
+  return text
+    .split(/\s+/)
+    .map((w) => w.replace(EDGE, ''))
+    .filter(Boolean)
+    .map((w) => ({ text: w }));
+}
+
 const SEP = /[\s\p{P}\p{S}]+/gu;
 
 export interface Prepared {
@@ -28,7 +42,7 @@ export function bigrams(dense: string): Set<string> {
 
 export function prepare(text: string, pack: TutorPackText): Prepared {
   const n = pack.normalise(text);
-  const segs = (pack.segmentWords ? pack.segmentWords(text) : tapSegments(text)).map((s) => pack.normalise(s.text).folded).filter(Boolean);
+  const segs = segments(text, pack).map((s) => pack.normalise(s.text).folded).filter(Boolean);
   const tokens = segs.length ? segs : n.folded.split(/\s+/).filter(Boolean);
   const dense = n.folded.replace(SEP, '');
   const chars = tokens.length > 0 && tokens.join('').length / tokens.length <= 1.3;
@@ -46,7 +60,7 @@ export function dice(a: ReadonlySet<string>, b: ReadonlySet<string>): number {
 /** Token equality: same, small slip in a longer word, or a shared lemma. */
 export function sameToken(a: string, b: string, la?: ReadonlySet<string>, lb?: ReadonlySet<string>): boolean {
   if (a === b) return true;
-  if (la && lb) for (const x of la) if (lb.has(x)) return true;
+  if (la && lb && Array.from(a).length >= 4 && Array.from(b).length >= 4) for (const x of la) if (lb.has(x)) return true;
   return Array.from(a).length >= 5 && Array.from(b).length >= 5 && slipDistance(a, b, 1) <= 1;
 }
 
@@ -112,7 +126,7 @@ export function diffTokens(line: Prepared, form: Prepared, rawLine: readonly str
 
 /** Display tokens of a text (as written), aligned with `prepare().tokens`. */
 export function rawTokens(text: string, pack: TutorPackText): string[] {
-  const segs = (pack.segmentWords ? pack.segmentWords(text) : tapSegments(text)).map((s) => s.text).filter((t) => pack.normalise(t).folded);
+  const segs = segments(text, pack).map((s) => s.text).filter((t) => pack.normalise(t).folded);
   return segs;
 }
 
@@ -121,7 +135,7 @@ export { slipDistance };
 /** Index keys of a target-language text: its folded words, or character pairs for scripts without spaces (no lemmas: cheap). */
 export function tlKeys(text: string, pack: TutorPackText): Set<string> {
   const n = pack.normalise(text);
-  const segs = (pack.segmentWords ? pack.segmentWords(text) : tapSegments(text)).map((s) => pack.normalise(s.text).folded).filter(Boolean);
+  const segs = segments(text, pack).map((s) => pack.normalise(s.text).folded).filter(Boolean);
   const chars = segs.length > 0 && segs.join('').length / segs.length <= 1.3;
   if (chars) return bigrams(n.folded.replace(SEP, ''));
   return new Set(segs.filter((t) => Array.from(t).length >= 2));

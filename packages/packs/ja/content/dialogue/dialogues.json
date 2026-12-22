@@ -1,0 +1,3686 @@
+{
+ "version": 1,
+ "dialogues": [
+  {
+   "id": "ja.dlg.nishiki-tsukemono",
+   "placeId": "ja.place.kyoto-nishiki",
+   "level": "N5",
+   "register": "polite",
+   "title": {
+    "text": "錦市場で漬物を買う",
+    "gloss": {
+     "en": "Buying pickles at Nishiki Market",
+     "de": "Eingelegtes auf dem Nishiki-Markt kaufen",
+     "zh": "在锦市场买腌菜"
+    }
+   },
+   "situation": {
+    "en": "You are at a pickle shop in Nishiki Market in Kyoto. The shop owner is friendly and speaks politely.",
+    "de": "Du bist in einem Geschäft für eingelegtes Gemüse auf dem Nishiki-Markt in Kyoto. Der Inhaber ist freundlich und spricht höflich.",
+    "zh": "你在京都锦市场的一家腌菜店，店主很亲切，说话很有礼貌。"
+   },
+   "goal": {
+    "en": "Buy a pickle and pay.",
+    "de": "Eine Sorte Eingelegtes kaufen und bezahlen.",
+    "zh": "买一种腌菜并付款。"
+   },
+   "side": {
+    "en": "Find out the price.",
+    "de": "Den Preis erfragen.",
+    "zh": "问清价钱。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "いらっしゃいませ！何かお探しですか。",
+      "gloss": {
+       "en": "Welcome! Are you looking for something?",
+       "de": "Willkommen! Suchen Sie etwas Bestimmtes?",
+       "zh": "欢迎光临！您在找什么吗？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "ask-this",
+       "meaning": {
+        "en": "Ask what this is",
+        "de": "Fragen, was das ist",
+        "zh": "问这是什么"
+       },
+       "accepts": [
+        "すみません、これは何ですか。",
+        "これは何ですか。",
+        "それは何ですか。",
+        "この漬物は何ですか。",
+        "これは、何の漬物ですか。",
+        "すみません、これは何の漬物ですか。",
+        "あの、これは何ですか。",
+        "ちょっと、これは何ですか。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "すみません、これは何ですか。",
+        "gloss": {
+         "en": "Excuse me, what is this?",
+         "de": "Entschuldigung, was ist das?",
+         "zh": "请问，这是什么？"
+        }
+       },
+       "required": [
+        [
+         "何",
+         "なに",
+         "なん"
+        ]
+       ]
+      },
+      {
+       "id": "cucumber",
+       "meaning": {
+        "en": "Ask for cucumber pickles",
+        "de": "Um Gurken-Eingelegtes bitten",
+        "zh": "要黄瓜腌菜"
+       },
+       "accepts": [
+        "きゅうりの漬物をください。",
+        "きゅうりの漬物を一つください。",
+        "きゅうりの漬物をお願いします。",
+        "すみません、きゅうりの漬物をください。",
+        "きゅうりの漬物をひとつお願いします。",
+        "きゅうりのをください。",
+        "きゅうりの漬物がほしいです。",
+        "きゅうりの漬物を一つお願いします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "きゅうりの漬物をください。",
+        "gloss": {
+         "en": "Cucumber pickles, please.",
+         "de": "Gurken-Eingelegtes, bitte.",
+         "zh": "请给我黄瓜腌菜。"
+        }
+       },
+       "required": [
+        [
+         "きゅうり",
+         "キュウリ",
+         "胡瓜"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "これは千枚漬けです。京都の有名な漬物ですよ。",
+      "gloss": {
+       "en": "This is senmaizuke. It is a famous pickle from Kyoto.",
+       "de": "Das ist Senmaizuke. Es ist ein berühmtes Eingelegtes aus Kyoto.",
+       "zh": "这是千枚渍，是京都有名的腌菜。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "price",
+       "meaning": {
+        "en": "Ask the price",
+        "de": "Nach dem Preis fragen",
+        "zh": "问价钱"
+       },
+       "accepts": [
+        "いくらですか。",
+        "これはいくらですか。",
+        "おいくらですか。",
+        "すみません、いくらですか。",
+        "一つ、いくらですか。",
+        "これ、いくらですか。",
+        "あの、おいくらですか。",
+        "ひとついくらですか。"
+       ],
+       "next": "n2p",
+       "model": {
+        "text": "いくらですか。",
+        "gloss": {
+         "en": "How much is it?",
+         "de": "Wie viel kostet das?",
+         "zh": "多少钱？"
+        }
+       },
+       "required": [
+        [
+         "いくら"
+        ]
+       ],
+       "side": true
+      },
+      {
+       "id": "taste",
+       "meaning": {
+        "en": "Ask if you can taste it",
+        "de": "Fragen, ob du probieren darfst",
+        "zh": "问能不能尝一下"
+       },
+       "accepts": [
+        "味見をしてもいいですか。",
+        "味見してもいいですか。",
+        "ちょっと食べてもいいですか。",
+        "すみません、味見できますか。",
+        "一つ味見をお願いします。",
+        "味見はできますか。",
+        "ちょっと味見をしてもいいですか。",
+        "少し食べてみてもいいですか。"
+       ],
+       "next": "n2t",
+       "model": {
+        "text": "味見をしてもいいですか。",
+        "gloss": {
+         "en": "May I taste it?",
+         "de": "Darf ich probieren?",
+         "zh": "可以尝一下吗？"
+        }
+       },
+       "required": [
+        [
+         "味見",
+         "あじみ",
+         "食べて",
+         "たべて"
+        ]
+       ]
+      },
+      {
+       "id": "buy-this",
+       "meaning": {
+        "en": "Say you will take this one",
+        "de": "Sagen, dass du das nimmst",
+        "zh": "说就买这个"
+       },
+       "accepts": [
+        "じゃあ、これをください。",
+        "これをください。",
+        "これを一つください。",
+        "じゃあ、これを一つお願いします。",
+        "それでは、これをください。",
+        "これにします。",
+        "これをお願いします。",
+        "じゃあ、これにします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "じゃあ、これをください。",
+        "gloss": {
+         "en": "Then I will take this one, please.",
+         "de": "Dann nehme ich das, bitte.",
+         "zh": "那我要这个。"
+        }
+       },
+       "required": [
+        [
+         "これを",
+         "これに",
+         "これで"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2p",
+     "partner": {
+      "text": "一つ六百円です。",
+      "gloss": {
+       "en": "It is six hundred yen each.",
+       "de": "Es kostet sechshundert Yen pro Stück.",
+       "zh": "一份六百日元。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "taste",
+       "meaning": {
+        "en": "Ask if you can taste it",
+        "de": "Fragen, ob du probieren darfst",
+        "zh": "问能不能尝一下"
+       },
+       "accepts": [
+        "味見をしてもいいですか。",
+        "味見してもいいですか。",
+        "ちょっと食べてもいいですか。",
+        "すみません、味見できますか。",
+        "一つ味見をお願いします。",
+        "味見はできますか。",
+        "ちょっと味見をしてもいいですか。",
+        "少し食べてみてもいいですか。"
+       ],
+       "next": "n2t",
+       "model": {
+        "text": "味見をしてもいいですか。",
+        "gloss": {
+         "en": "May I taste it?",
+         "de": "Darf ich probieren?",
+         "zh": "可以尝一下吗？"
+        }
+       },
+       "required": [
+        [
+         "味見",
+         "あじみ",
+         "食べて",
+         "たべて"
+        ]
+       ]
+      },
+      {
+       "id": "buy-this",
+       "meaning": {
+        "en": "Say you will take this one",
+        "de": "Sagen, dass du das nimmst",
+        "zh": "说就买这个"
+       },
+       "accepts": [
+        "じゃあ、これをください。",
+        "これをください。",
+        "これを一つください。",
+        "じゃあ、これを一つお願いします。",
+        "それでは、これをください。",
+        "これにします。",
+        "これをお願いします。",
+        "じゃあ、これにします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "じゃあ、これをください。",
+        "gloss": {
+         "en": "Then I will take this one, please.",
+         "de": "Dann nehme ich das, bitte.",
+         "zh": "那我要这个。"
+        }
+       },
+       "required": [
+        [
+         "これを",
+         "これに",
+         "これで"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2t",
+     "partner": {
+      "text": "はい、どうぞ！おいしいでしょう？今日は特別に、もう一つサービスしますよ。",
+      "gloss": {
+       "en": "Yes, here you are! Delicious, isn't it? Today I will give you one more as a special treat.",
+       "de": "Bitte sehr! Lecker, oder? Heute gebe ich Ihnen als Extra noch eins dazu.",
+       "zh": "请！好吃吧？今天特别再送您一份。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "delicious",
+       "meaning": {
+        "en": "Say it is delicious and thank them",
+        "de": "Sagen, dass es lecker ist, und danken",
+        "zh": "说好吃并道谢"
+       },
+       "accepts": [
+        "とてもおいしいです。ありがとうございます。",
+        "おいしいです。ありがとうございます。",
+        "すごくおいしいです。いいんですか。ありがとうございます。",
+        "おいしいですね。ありがとうございます。",
+        "わあ、おいしいです。ありがとうございます。",
+        "とてもおいしいです。うれしいです。",
+        "おいしいです。じゃあ、これをください。",
+        "ありがとうございます。とてもおいしいです。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "とてもおいしいです。ありがとうございます。",
+        "gloss": {
+         "en": "It is very delicious. Thank you very much.",
+         "de": "Es ist sehr lecker. Vielen Dank.",
+         "zh": "非常好吃，谢谢您。"
+        }
+       },
+       "required": [
+        [
+         "おいしい",
+         "美味しい",
+         "ありがとう"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "ありがとうございます。いくつにしますか。",
+      "gloss": {
+       "en": "Thank you. How many would you like?",
+       "de": "Danke. Wie viele möchten Sie?",
+       "zh": "谢谢。您要几份？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "one",
+       "meaning": {
+        "en": "Ask for one",
+        "de": "Um eins bitten",
+        "zh": "要一份"
+       },
+       "accepts": [
+        "一つください。",
+        "ひとつお願いします。",
+        "一つでお願いします。",
+        "じゃあ、一つください。",
+        "一つだけお願いします。",
+        "ひとつだけください。",
+        "一つにします。",
+        "とりあえず一つください。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "一つください。",
+        "gloss": {
+         "en": "One, please.",
+         "de": "Eins, bitte.",
+         "zh": "要一份。"
+        }
+       },
+       "required": [
+        [
+         "一つ",
+         "ひとつ",
+         "1つ"
+        ]
+       ]
+      },
+      {
+       "id": "two",
+       "meaning": {
+        "en": "Ask for two",
+        "de": "Um zwei bitten",
+        "zh": "要两份"
+       },
+       "accepts": [
+        "二つください。",
+        "ふたつお願いします。",
+        "二つでお願いします。",
+        "じゃあ、二つください。",
+        "二つお願いします。",
+        "ふたつください。",
+        "二つにします。",
+        "おみやげに二つください。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "二つください。",
+        "gloss": {
+         "en": "Two, please.",
+         "de": "Zwei, bitte.",
+         "zh": "要两份。"
+        }
+       },
+       "required": [
+        [
+         "二つ",
+         "ふたつ",
+         "2つ"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "はい、お待たせしました。お支払いはどうしますか。",
+      "gloss": {
+       "en": "Here you are, thank you for waiting. How would you like to pay?",
+       "de": "Bitte sehr, danke fürs Warten. Wie möchten Sie zahlen?",
+       "zh": "让您久等了。您怎么付款？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "cash",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "現金でお願いします。",
+        "はい、現金で払います。",
+        "これでお願いします。",
+        "現金でお願いします、はい。",
+        "はい、これでお願いします。",
+        "じゃあ、現金で払います。",
+        "現金でいいですか。",
+        "はい、千円でお願いします。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "現金でお願いします。",
+        "gloss": {
+         "en": "In cash, please.",
+         "de": "Bar, bitte.",
+         "zh": "请收现金。"
+        }
+       },
+       "required": [
+        [
+         "現金",
+         "げんきん",
+         "これで",
+         "千円",
+         "せんえん"
+        ]
+       ]
+      },
+      {
+       "id": "card",
+       "meaning": {
+        "en": "Ask whether you can pay by card",
+        "de": "Fragen, ob man mit Karte zahlen kann",
+        "zh": "问能不能刷卡"
+       },
+       "accepts": [
+        "カードは使えますか。",
+        "カードで払えますか。",
+        "クレジットカードでもいいですか。",
+        "すみません、カードは使えますか。",
+        "カードで払ってもいいですか。",
+        "カードでお願いできますか。",
+        "クレジットカードは使えますか。",
+        "カードでも大丈夫ですか。"
+       ],
+       "next": "n4c",
+       "model": {
+        "text": "カードは使えますか。",
+        "gloss": {
+         "en": "Can I use a card?",
+         "de": "Kann ich mit Karte zahlen?",
+         "zh": "可以刷卡吗？"
+        }
+       },
+       "required": [
+        [
+         "カード",
+         "かーど"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4c",
+     "partner": {
+      "text": "すみません、カードは使えません。現金だけです。",
+      "gloss": {
+       "en": "I am sorry, we cannot take cards. Cash only.",
+       "de": "Entschuldigung, Karten nehmen wir nicht. Nur Bargeld.",
+       "zh": "不好意思，不能刷卡，只收现金。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "cash",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "現金でお願いします。",
+        "はい、現金で払います。",
+        "これでお願いします。",
+        "現金でお願いします、はい。",
+        "はい、これでお願いします。",
+        "じゃあ、現金で払います。",
+        "現金でいいですか。",
+        "はい、千円でお願いします。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "現金でお願いします。",
+        "gloss": {
+         "en": "In cash, please.",
+         "de": "Bar, bitte.",
+         "zh": "请收现金。"
+        }
+       },
+       "required": [
+        [
+         "現金",
+         "げんきん",
+         "これで",
+         "千円",
+         "せんえん"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "ありがとうございました。またどうぞ！",
+      "gloss": {
+       "en": "Thank you very much. Please come again!",
+       "de": "Vielen Dank. Kommen Sie gern wieder!",
+       "zh": "谢谢惠顾。欢迎再来！"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "ja.dlg.dotonbori-takoyaki",
+   "placeId": "ja.place.osaka-dotonbori",
+   "level": "N5",
+   "register": "polite",
+   "title": {
+    "text": "道頓堀でたこ焼き",
+    "gloss": {
+     "en": "Takoyaki in Dotonbori",
+     "de": "Takoyaki in Dotonbori",
+     "zh": "在道顿堀吃章鱼烧"
+    }
+   },
+   "situation": {
+    "en": "You are at a takoyaki stand in Dotonbori in Osaka. The cook calls out to you.",
+    "de": "Du stehst an einem Takoyaki-Stand in Dotonbori in Osaka. Der Koch spricht dich an.",
+    "zh": "你在大阪道顿堀的一个章鱼烧摊前，摊主向你招呼。"
+   },
+   "goal": {
+    "en": "Order eight takoyaki and pay.",
+    "de": "Acht Takoyaki bestellen und bezahlen.",
+    "zh": "点八个章鱼烧并付款。"
+   },
+   "side": {
+    "en": "Ask for the cook's recommendation.",
+    "de": "Den Koch nach einer Empfehlung fragen.",
+    "zh": "问摊主有什么推荐。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "いらっしゃい！何にしますか。",
+      "gloss": {
+       "en": "Welcome! What will it be?",
+       "de": "Willkommen! Was darf es sein?",
+       "zh": "欢迎！您要点什么？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "eight",
+       "meaning": {
+        "en": "Ask for eight takoyaki",
+        "de": "Acht Takoyaki bestellen",
+        "zh": "点八个章鱼烧"
+       },
+       "accepts": [
+        "たこ焼きを八個ください。",
+        "たこ焼き八個お願いします。",
+        "八個入りをください。",
+        "たこ焼きを八つください。",
+        "たこ焼きを8個ください。",
+        "すみません、たこ焼きを八個ください。",
+        "たこ焼き、八個でお願いします。",
+        "八個のたこ焼きをください。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "たこ焼きを八個ください。",
+        "gloss": {
+         "en": "Eight takoyaki, please.",
+         "de": "Acht Takoyaki, bitte.",
+         "zh": "请给我八个章鱼烧。"
+        }
+       },
+       "required": [
+        [
+         "たこ焼",
+         "たこやき",
+         "タコ焼"
+        ],
+        [
+         "八",
+         "8",
+         "はち"
+        ]
+       ]
+      },
+      {
+       "id": "recommend",
+       "meaning": {
+        "en": "Ask what he recommends",
+        "de": "Fragen, was er empfiehlt",
+        "zh": "问他推荐什么"
+       },
+       "accepts": [
+        "おすすめはどれですか。",
+        "おすすめは何ですか。",
+        "すみません、おすすめはありますか。",
+        "どれがおすすめですか。",
+        "いちばん人気はどれですか。",
+        "おすすめを教えてください。",
+        "どれがおいしいですか。",
+        "いちばんおいしいのはどれですか。"
+       ],
+       "next": "n1r",
+       "model": {
+        "text": "おすすめはどれですか。",
+        "gloss": {
+         "en": "Which one do you recommend?",
+         "de": "Welches empfehlen Sie?",
+         "zh": "您推荐哪一种？"
+        }
+       },
+       "required": [
+        [
+         "おすすめ",
+         "オススメ",
+         "人気",
+         "おいしい"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n1r",
+     "partner": {
+      "text": "ソースがおすすめです。ネギ入りも人気ですよ。",
+      "gloss": {
+       "en": "The one with sauce is recommended. The one with green onions is popular too.",
+       "de": "Die mit Sauce ist empfehlenswert. Die mit Frühlingszwiebeln ist auch beliebt.",
+       "zh": "推荐酱汁口味。加葱的也很受欢迎。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "negi",
+       "meaning": {
+        "en": "Ask for the one with green onions",
+        "de": "Die Variante mit Frühlingszwiebeln bestellen",
+        "zh": "要加葱的"
+       },
+       "accepts": [
+        "じゃあ、ネギ入りをください。",
+        "ネギ入りを八個ください。",
+        "ネギのをお願いします。",
+        "それなら、ネギ入りをお願いします。",
+        "ネギ入りにします。",
+        "ネギ入りの八個入りをください。",
+        "じゃあ、ネギ入りにします。",
+        "ネギ入りを八個お願いします。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "じゃあ、ネギ入りをください。",
+        "gloss": {
+         "en": "Then the one with green onions, please.",
+         "de": "Dann die mit Frühlingszwiebeln, bitte.",
+         "zh": "那请给我加葱的。"
+        }
+       },
+       "required": [
+        [
+         "ネギ",
+         "ねぎ",
+         "葱"
+        ]
+       ]
+      },
+      {
+       "id": "eight",
+       "meaning": {
+        "en": "Ask for eight takoyaki",
+        "de": "Acht Takoyaki bestellen",
+        "zh": "点八个章鱼烧"
+       },
+       "accepts": [
+        "じゃあ、普通のを八個ください。",
+        "たこ焼き八個お願いします。",
+        "八個入りをください。",
+        "たこ焼きを八つください。",
+        "たこ焼きを8個ください。",
+        "すみません、たこ焼きを八個ください。",
+        "たこ焼き、八個でお願いします。",
+        "八個のたこ焼きをください。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "じゃあ、普通のを八個ください。",
+        "gloss": {
+         "en": "Eight takoyaki, please.",
+         "de": "Acht Takoyaki, bitte.",
+         "zh": "请给我八个章鱼烧。"
+        }
+       },
+       "required": [
+        [
+         "たこ焼",
+         "たこやき",
+         "タコ焼"
+        ],
+        [
+         "八",
+         "8",
+         "はち"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "はい、八個ですね。ソースとマヨネーズはどうしますか。",
+      "gloss": {
+       "en": "Yes, eight. What about sauce and mayonnaise?",
+       "de": "Ja, acht Stück. Wie sieht es mit Sauce und Mayonnaise aus?",
+       "zh": "好的，八个。酱汁和蛋黄酱怎么加？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "both",
+       "meaning": {
+        "en": "Say you want both sauce and mayonnaise",
+        "de": "Sagen, dass du Sauce und Mayonnaise möchtest",
+        "zh": "说两样都要"
+       },
+       "accepts": [
+        "ソースもマヨネーズもお願いします。",
+        "両方お願いします。",
+        "ソースとマヨネーズをお願いします。",
+        "ソースもマヨネーズも付けてください。",
+        "どっちもお願いします。",
+        "両方かけてください。",
+        "ソースとマヨネーズ、両方お願いします。",
+        "ソースもマヨネーズも大丈夫です。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "ソースもマヨネーズもお願いします。",
+        "gloss": {
+         "en": "Both sauce and mayonnaise, please.",
+         "de": "Sowohl Sauce als auch Mayonnaise, bitte.",
+         "zh": "酱汁和蛋黄酱都要。"
+        }
+       },
+       "required": [
+        [
+         "両方",
+         "りょうほう",
+         "どっちも",
+         "マヨネーズも"
+        ]
+       ]
+      },
+      {
+       "id": "sauce",
+       "meaning": {
+        "en": "Say you want only the sauce",
+        "de": "Sagen, dass du nur Sauce möchtest",
+        "zh": "说只要酱汁"
+       },
+       "accepts": [
+        "ソースだけお願いします。",
+        "ソースだけでいいです。",
+        "マヨネーズはいりません。ソースだけお願いします。",
+        "ソースだけかけてください。",
+        "マヨネーズなしでお願いします。",
+        "ソースだけで大丈夫です。",
+        "マヨネーズはなしで、お願いします。",
+        "ソースだけにします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "ソースだけお願いします。",
+        "gloss": {
+         "en": "Only the sauce, please.",
+         "de": "Nur die Sauce, bitte.",
+         "zh": "只要酱汁。"
+        }
+       },
+       "required": [
+        [
+         "だけ",
+         "なし",
+         "いりません",
+         "抜き"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "ここで食べますか。持ち帰りですか。",
+      "gloss": {
+       "en": "Will you eat here, or take it away?",
+       "de": "Essen Sie hier oder nehmen Sie es mit?",
+       "zh": "在这里吃，还是带走？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "here",
+       "meaning": {
+        "en": "Say you eat here",
+        "de": "Sagen, dass du hier isst",
+        "zh": "说在这里吃"
+       },
+       "accepts": [
+        "ここで食べます。",
+        "ここで食べたいです。",
+        "ここでお願いします。",
+        "はい、ここで食べます。",
+        "ここで食べていきます。",
+        "ここでいただきます。",
+        "お店の前で食べます。",
+        "ここで食べます、お願いします。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "ここで食べます。",
+        "gloss": {
+         "en": "I will eat here.",
+         "de": "Ich esse hier.",
+         "zh": "在这里吃。"
+        }
+       },
+       "required": [
+        [
+         "ここで",
+         "ここ",
+         "前で"
+        ]
+       ]
+      },
+      {
+       "id": "takeout",
+       "meaning": {
+        "en": "Say you take it away",
+        "de": "Sagen, dass du es mitnimmst",
+        "zh": "说带走"
+       },
+       "accepts": [
+        "持ち帰りでお願いします。",
+        "持ち帰りです。",
+        "テイクアウトでお願いします。",
+        "持って帰ります。",
+        "持ち帰りにします。",
+        "ホテルで食べるので、持ち帰りでお願いします。",
+        "お持ち帰りでお願いします。",
+        "持ち帰りでいいです。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "持ち帰りでお願いします。",
+        "gloss": {
+         "en": "To take away, please.",
+         "de": "Zum Mitnehmen, bitte.",
+         "zh": "请打包带走。"
+        }
+       },
+       "required": [
+        [
+         "持ち帰",
+         "もちかえ",
+         "テイクアウト",
+         "持って",
+         "持ち"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "ごめんなさい、焼きたてなので、あと五分かかります。待てますか。",
+      "gloss": {
+       "en": "I am sorry, they are fresh off the grill, so it will take another five minutes. Can you wait?",
+       "de": "Tut mir leid, sie werden frisch gebacken, es dauert noch fünf Minuten. Können Sie warten?",
+       "zh": "不好意思，是现烤的，还要五分钟。您能等吗？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "wait",
+       "meaning": {
+        "en": "Say you will wait",
+        "de": "Sagen, dass du wartest",
+        "zh": "说愿意等"
+       },
+       "accepts": [
+        "はい、待ちます。",
+        "はい、大丈夫です。待ちます。",
+        "いいですよ。待ちます。",
+        "はい、五分ぐらいなら待てます。",
+        "はい、待てます。お願いします。",
+        "大丈夫です。ここで待ちます。",
+        "はい、待ちますから、お願いします。",
+        "わかりました。待ちます。"
+       ],
+       "next": "n5",
+       "model": {
+        "text": "はい、待ちます。",
+        "gloss": {
+         "en": "Yes, I will wait.",
+         "de": "Ja, ich warte.",
+         "zh": "好的，我等。"
+        }
+       },
+       "required": [
+        [
+         "待ち",
+         "まち",
+         "待て"
+        ]
+       ]
+      },
+      {
+       "id": "cancel",
+       "meaning": {
+        "en": "Say you are in a hurry",
+        "de": "Sagen, dass du in Eile bist",
+        "zh": "说赶时间"
+       },
+       "accepts": [
+        "すみません、急いでいるので、また今度にします。",
+        "今日は急いでいるので、やめておきます。",
+        "すみません、時間がないので、また来ます。",
+        "急いでいるので、また今度お願いします。",
+        "ごめんなさい、また今度にします。",
+        "今日は時間がないので、また来ます。",
+        "そうですか。では、また今度にします。",
+        "すみません、急ぐので、今日はやめます。"
+       ],
+       "next": "nc",
+       "model": {
+        "text": "すみません、急いでいるので、また今度にします。",
+        "gloss": {
+         "en": "Sorry, I am in a hurry, so I will come another time.",
+         "de": "Entschuldigung, ich habe es eilig, ich komme ein andermal.",
+         "zh": "不好意思，我赶时间，下次再来。"
+        }
+       },
+       "required": [
+        [
+         "急い",
+         "いそ",
+         "今度",
+         "こんど",
+         "時間",
+         "やめ"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "nc",
+     "partner": {
+      "text": "そうですか。じゃあ、またぜひ来てくださいね。",
+      "gloss": {
+       "en": "I see. Then please come again.",
+       "de": "Ach so. Dann kommen Sie bitte wieder.",
+       "zh": "这样啊。那欢迎您再来。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [],
+     "end": "close"
+    },
+    {
+     "id": "n5",
+     "partner": {
+      "text": "お待たせしました。八個で七百円です。",
+      "gloss": {
+       "en": "Thank you for waiting. Eight pieces are seven hundred yen.",
+       "de": "Danke fürs Warten. Acht Stück kosten siebenhundert Yen.",
+       "zh": "让您久等了。八个七百日元。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "cash",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "現金でお願いします。",
+        "はい、現金で払います。",
+        "これでお願いします。",
+        "現金でお願いします、はい。",
+        "はい、これでお願いします。",
+        "じゃあ、現金で払います。",
+        "現金でいいですか。",
+        "はい、千円でお願いします。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "現金でお願いします。",
+        "gloss": {
+         "en": "In cash, please.",
+         "de": "Bar, bitte.",
+         "zh": "请收现金。"
+        }
+       },
+       "required": [
+        [
+         "現金",
+         "げんきん",
+         "これで",
+         "千円",
+         "せんえん"
+        ]
+       ]
+      },
+      {
+       "id": "card",
+       "meaning": {
+        "en": "Ask whether you can pay by card",
+        "de": "Fragen, ob man mit Karte zahlen kann",
+        "zh": "问能不能刷卡"
+       },
+       "accepts": [
+        "カードは使えますか。",
+        "カードで払えますか。",
+        "クレジットカードでもいいですか。",
+        "すみません、カードは使えますか。",
+        "カードで払ってもいいですか。",
+        "カードでお願いできますか。",
+        "クレジットカードは使えますか。",
+        "カードでも大丈夫ですか。"
+       ],
+       "next": "n5c",
+       "model": {
+        "text": "カードは使えますか。",
+        "gloss": {
+         "en": "Can I use a card?",
+         "de": "Kann ich mit Karte zahlen?",
+         "zh": "可以刷卡吗？"
+        }
+       },
+       "required": [
+        [
+         "カード",
+         "かーど"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n5c",
+     "partner": {
+      "text": "すみません、現金だけなんです。",
+      "gloss": {
+       "en": "I am sorry, it is cash only.",
+       "de": "Entschuldigung, es geht nur bar.",
+       "zh": "不好意思，只收现金。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "cash",
+       "meaning": {
+        "en": "Pay in cash",
+        "de": "Bar bezahlen",
+        "zh": "付现金"
+       },
+       "accepts": [
+        "現金でお願いします。",
+        "はい、現金で払います。",
+        "これでお願いします。",
+        "現金でお願いします、はい。",
+        "はい、これでお願いします。",
+        "じゃあ、現金で払います。",
+        "現金でいいですか。",
+        "はい、千円でお願いします。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "現金でお願いします。",
+        "gloss": {
+         "en": "In cash, please.",
+         "de": "Bar, bitte.",
+         "zh": "请收现金。"
+        }
+       },
+       "required": [
+        [
+         "現金",
+         "げんきん",
+         "これで",
+         "千円",
+         "せんえん"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "ありがとうございました！熱いので、気をつけてくださいね。",
+      "gloss": {
+       "en": "Thank you very much! They are hot, so be careful.",
+       "de": "Vielen Dank! Sie sind heiß, passen Sie also auf.",
+       "zh": "谢谢！很烫，请小心。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "ja.dlg.kobe-shashin",
+   "placeId": "ja.place.kobe-harbour",
+   "level": "N4",
+   "register": "polite",
+   "title": {
+    "text": "メリケンパークで写真",
+    "gloss": {
+     "en": "A photo at Meriken Park",
+     "de": "Ein Foto im Meriken-Park",
+     "zh": "在美利坚公园拍照"
+    }
+   },
+   "situation": {
+    "en": "You stand at Meriken Park in Kobe with the Port Tower behind you. A kind passer-by speaks to you.",
+    "de": "Du stehst im Meriken-Park in Kobe, hinter dir der Port Tower. Ein freundlicher Passant spricht dich an.",
+    "zh": "你站在神户美利坚公园，身后是神户港塔。一位热心的路人跟你搭话。"
+   },
+   "goal": {
+    "en": "Have your photo taken and ask the way to Kitano.",
+    "de": "Dich fotografieren lassen und nach dem Weg nach Kitano fragen.",
+    "zh": "请对方帮你拍照，并问去北野的路。"
+   },
+   "side": {
+    "en": "Ask how to get to Kitano.",
+    "de": "Fragen, wie man nach Kitano kommt.",
+    "zh": "问怎么去北野。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "こんにちは。写真を撮りましょうか。",
+      "gloss": {
+       "en": "Hello. Shall I take a photo of you?",
+       "de": "Guten Tag. Soll ich ein Foto von Ihnen machen?",
+       "zh": "你好。我来帮您拍张照吧？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "please",
+       "meaning": {
+        "en": "Accept the offer politely",
+        "de": "Das Angebot höflich annehmen",
+        "zh": "礼貌地接受"
+       },
+       "accepts": [
+        "はい、お願いします。ありがとうございます。",
+        "ありがとうございます。お願いします。",
+        "いいんですか。お願いします。",
+        "すみません、お願いします。",
+        "助かります。お願いします。",
+        "はい、ぜひお願いします。",
+        "ありがとうございます。じゃあ、お願いします。",
+        "わあ、ありがとうございます。お願いします。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "はい、お願いします。ありがとうございます。",
+        "gloss": {
+         "en": "Yes, please. Thank you very much.",
+         "de": "Ja, bitte. Vielen Dank.",
+         "zh": "好的，麻烦您了，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "お願い",
+         "おねがい",
+         "助か",
+         "ぜひ"
+        ]
+       ]
+      },
+      {
+       "id": "no-thanks",
+       "meaning": {
+        "en": "Politely decline",
+        "de": "Höflich ablehnen",
+        "zh": "礼貌地谢绝"
+       },
+       "accepts": [
+        "大丈夫です。ありがとうございます。",
+        "いいえ、大丈夫です。ありがとうございます。",
+        "ありがとうございます。でも、大丈夫です。",
+        "すみません、けっこうです。",
+        "ご親切にありがとうございます。でも、大丈夫です。",
+        "いえ、自分で撮ります。ありがとうございます。",
+        "ありがとうございます。今は大丈夫です。",
+        "すみません、今日は大丈夫です。"
+       ],
+       "next": "nx",
+       "model": {
+        "text": "大丈夫です。ありがとうございます。",
+        "gloss": {
+         "en": "That is all right, thank you.",
+         "de": "Danke, das ist nicht nötig.",
+         "zh": "不用了，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "大丈夫",
+         "だいじょうぶ",
+         "けっこう",
+         "自分で"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nx",
+     "partner": {
+      "text": "そうですか。じゃあ、楽しんでくださいね。",
+      "gloss": {
+       "en": "I see. Then enjoy yourself.",
+       "de": "Ach so. Dann viel Spaß noch.",
+       "zh": "这样啊。那祝您玩得开心。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [],
+     "end": "close"
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "どこで撮りますか。ポートタワーを入れましょうか。",
+      "gloss": {
+       "en": "Where shall I take it? Shall I include the Port Tower?",
+       "de": "Wo soll ich es machen? Soll ich den Port Tower mit aufnehmen?",
+       "zh": "在哪里拍？要把港塔拍进去吗？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "tower",
+       "meaning": {
+        "en": "Ask to include the tower",
+        "de": "Bitten, den Turm mit aufzunehmen",
+        "zh": "请把塔拍进去"
+       },
+       "accepts": [
+        "はい、ポートタワーも入れてください。",
+        "ポートタワーが見えるようにお願いします。",
+        "タワーを入れてください。",
+        "はい、ポートタワーをバックにお願いします。",
+        "タワーも一緒に撮ってください。",
+        "ポートタワーを入れてもらえますか。",
+        "はい、ポートタワーを入れてお願いします。",
+        "タワーが入るようにお願いします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "はい、ポートタワーも入れてください。",
+        "gloss": {
+         "en": "Yes, please include the Port Tower.",
+         "de": "Ja, bitte nehmen Sie den Port Tower mit auf.",
+         "zh": "好的，请把港塔也拍进去。"
+        }
+       },
+       "required": [
+        [
+         "タワー",
+         "たわー"
+        ]
+       ]
+      },
+      {
+       "id": "sea",
+       "meaning": {
+        "en": "Ask for the sea behind you",
+        "de": "Um das Meer im Hintergrund bitten",
+        "zh": "请以大海为背景"
+       },
+       "accepts": [
+        "海をバックにお願いします。",
+        "海が見えるようにお願いします。",
+        "海を入れてください。",
+        "海も一緒に撮ってください。",
+        "海をバックに撮ってもらえますか。",
+        "海が入るようにお願いします。",
+        "うしろの海を入れてお願いします。",
+        "海がきれいなので、海をバックにお願いします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "海をバックにお願いします。",
+        "gloss": {
+         "en": "With the sea behind me, please.",
+         "de": "Mit dem Meer im Hintergrund, bitte.",
+         "zh": "请以大海为背景。"
+        }
+       },
+       "required": [
+        [
+         "海",
+         "うみ"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "じゃあ、撮りますよ。はい、チーズ。……撮れました。もう一枚撮りましょうか。",
+      "gloss": {
+       "en": "Then I will take it. Say cheese. ... Done. Shall I take one more?",
+       "de": "Dann mache ich es. Sagen Sie Cheese. ... Fertig. Soll ich noch eins machen?",
+       "zh": "那我拍了。茄子——拍好了。要不要再拍一张？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "again",
+       "meaning": {
+        "en": "Ask for one more",
+        "de": "Um noch eins bitten",
+        "zh": "请再拍一张"
+       },
+       "accepts": [
+        "はい、もう一枚お願いします。",
+        "ありがとうございます。もう一枚お願いします。",
+        "すみません、もう一枚お願いできますか。",
+        "はい、もう一枚撮ってください。",
+        "じゃあ、もう一枚お願いします。",
+        "もう一枚お願いします。目をつぶったかもしれません。",
+        "できれば、もう一枚お願いします。",
+        "はい、念のためにもう一枚お願いします。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "はい、もう一枚お願いします。",
+        "gloss": {
+         "en": "Yes, one more, please.",
+         "de": "Ja, noch eins, bitte.",
+         "zh": "好的，请再拍一张。"
+        }
+       },
+       "required": [
+        [
+         "もう一枚",
+         "もういちまい",
+         "もう1枚"
+        ]
+       ]
+      },
+      {
+       "id": "enough",
+       "meaning": {
+        "en": "Say one is enough and thank them",
+        "de": "Sagen, dass eins genügt, und danken",
+        "zh": "说一张就够了并道谢"
+       },
+       "accepts": [
+        "いいえ、これで大丈夫です。ありがとうございます。",
+        "これで大丈夫です。ありがとうございました。",
+        "いえ、十分です。ありがとうございます。",
+        "もう大丈夫です。ありがとうございます。",
+        "とてもきれいに撮れました。ありがとうございます。",
+        "いいえ、けっこうです。ありがとうございます。",
+        "これで十分です。どうもありがとうございます。",
+        "ありがとうございます。これでいいです。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "いいえ、これで大丈夫です。ありがとうございます。",
+        "gloss": {
+         "en": "No, this is fine. Thank you.",
+         "de": "Nein, so ist es gut. Danke.",
+         "zh": "不用了，这样就好，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "大丈夫",
+         "十分",
+         "けっこう",
+         "いいです",
+         "きれい"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "ここは景色がきれいですよね。神戸は初めてですか。",
+      "gloss": {
+       "en": "The view here is beautiful, isn't it? Is it your first time in Kobe?",
+       "de": "Die Aussicht hier ist schön, nicht wahr? Sind Sie zum ersten Mal in Kobe?",
+       "zh": "这里的景色很美吧。您是第一次来神户吗？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "first",
+       "meaning": {
+        "en": "Say it is your first time",
+        "de": "Sagen, dass es dein erstes Mal ist",
+        "zh": "说是第一次来"
+       },
+       "accepts": [
+        "はい、初めてです。",
+        "はい、神戸は初めてです。",
+        "はい、昨日着いたばかりです。",
+        "はい、初めて来ました。",
+        "そうです。今日初めて来ました。",
+        "はい、初めてです。とてもきれいですね。",
+        "はい、初めてなので、うれしいです。",
+        "はい、初めてです。すてきな町ですね。"
+       ],
+       "next": "n5",
+       "model": {
+        "text": "はい、初めてです。",
+        "gloss": {
+         "en": "Yes, it is my first time.",
+         "de": "Ja, es ist mein erstes Mal.",
+         "zh": "是的，第一次来。"
+        }
+       },
+       "required": [
+        [
+         "初めて",
+         "はじめて",
+         "着いた"
+        ]
+       ]
+      },
+      {
+       "id": "second",
+       "meaning": {
+        "en": "Say you have been before",
+        "de": "Sagen, dass du schon einmal hier warst",
+        "zh": "说以前来过"
+       },
+       "accepts": [
+        "いいえ、二回目です。",
+        "いいえ、前にも来たことがあります。",
+        "いいえ、去年も来ました。",
+        "いえ、二回目です。",
+        "いいえ、三年前に来たことがあります。",
+        "いいえ、これで二回目です。",
+        "いえ、前に一度来ました。",
+        "いいえ、二回目ですが、やっぱりきれいですね。"
+       ],
+       "next": "n5",
+       "model": {
+        "text": "いいえ、二回目です。",
+        "gloss": {
+         "en": "No, it is my second time.",
+         "de": "Nein, es ist mein zweites Mal.",
+         "zh": "不是，第二次来了。"
+        }
+       },
+       "required": [
+        [
+         "二回",
+         "にかい",
+         "ことがあります",
+         "去年",
+         "前に"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n5",
+     "partner": {
+      "text": "そうですか。北野の異人館もおすすめですよ。",
+      "gloss": {
+       "en": "I see. The Kitano foreign residences are also worth a visit.",
+       "de": "Ach so. Die Ijinkan in Kitano sind auch empfehlenswert.",
+       "zh": "这样啊。北野的异人馆也很值得一看。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "where",
+       "meaning": {
+        "en": "Ask how to get to Kitano",
+        "de": "Fragen, wie man nach Kitano kommt",
+        "zh": "问怎么去北野"
+       },
+       "accepts": [
+        "北野へはどうやって行きますか。",
+        "北野まで、どう行けばいいですか。",
+        "北野はどこにありますか。",
+        "すみません、北野にはどうやって行きますか。",
+        "北野までは、歩いて行けますか。",
+        "北野へ行きたいんですが、どう行けばいいですか。",
+        "どうやって北野へ行きますか。",
+        "北野まで遠いですか。"
+       ],
+       "next": "n5w",
+       "model": {
+        "text": "北野へはどうやって行きますか。",
+        "gloss": {
+         "en": "How do I get to Kitano?",
+         "de": "Wie komme ich nach Kitano?",
+         "zh": "去北野怎么走？"
+        }
+       },
+       "required": [
+        [
+         "北野",
+         "きたの"
+        ]
+       ],
+       "side": true
+      },
+      {
+       "id": "thanks",
+       "meaning": {
+        "en": "Thank them and say goodbye",
+        "de": "Danken und sich verabschieden",
+        "zh": "道谢告别"
+       },
+       "accepts": [
+        "ありがとうございます。行ってみます。",
+        "そうですか。行ってみたいです。ありがとうございます。",
+        "ありがとうございます。じゃあ、失礼します。",
+        "いろいろありがとうございました。",
+        "おすすめありがとうございます。行ってみます。",
+        "今日はありがとうございました。",
+        "写真もありがとうございました。失礼します。",
+        "ありがとうございました。楽しみです。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "ありがとうございます。行ってみます。",
+        "gloss": {
+         "en": "Thank you. I will try going.",
+         "de": "Danke. Ich werde hingehen.",
+         "zh": "谢谢。我去看看。"
+        }
+       },
+       "required": [
+        [
+         "ありがとう",
+         "失礼",
+         "楽しみ"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n5w",
+     "partner": {
+      "text": "三宮駅から歩いて二十分ぐらいです。バスもありますよ。",
+      "gloss": {
+       "en": "It is about twenty minutes on foot from Sannomiya Station. There is also a bus.",
+       "de": "Von der Station Sannomiya sind es etwa zwanzig Minuten zu Fuß. Es gibt auch einen Bus.",
+       "zh": "从三宫站步行大约二十分钟，也有公交车。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "thanks",
+       "meaning": {
+        "en": "Thank them and say goodbye",
+        "de": "Danken und sich verabschieden",
+        "zh": "道谢告别"
+       },
+       "accepts": [
+        "ありがとうございます。行ってみます。",
+        "わかりました。ありがとうございます。",
+        "ありがとうございます。じゃあ、失礼します。",
+        "いろいろありがとうございました。",
+        "教えてくれてありがとうございます。",
+        "今日はありがとうございました。",
+        "写真もありがとうございました。失礼します。",
+        "ありがとうございました。歩いて行ってみます。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "ありがとうございます。行ってみます。",
+        "gloss": {
+         "en": "Thank you. I will try going.",
+         "de": "Danke. Ich werde hingehen.",
+         "zh": "谢谢。我去看看。"
+        }
+       },
+       "required": [
+        [
+         "ありがとう",
+         "失礼",
+         "わかりました"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "いえいえ。神戸を楽しんでくださいね。",
+      "gloss": {
+       "en": "Not at all. Enjoy Kobe!",
+       "de": "Gern geschehen. Genießen Sie Kobe!",
+       "zh": "不客气。祝您在神户玩得开心！"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "ja.dlg.himeji-nyujo",
+   "placeId": "ja.place.himeji-castle",
+   "level": "N4",
+   "register": "polite",
+   "title": {
+    "text": "姫路城の入場券",
+    "gloss": {
+     "en": "Tickets for Himeji Castle",
+     "de": "Eintrittskarten für die Burg Himeji",
+     "zh": "购买姬路城门票"
+    }
+   },
+   "situation": {
+    "en": "You are at the ticket counter of Himeji Castle with a friend. The clerk speaks politely.",
+    "de": "Du bist mit einem Freund am Ticketschalter der Burg Himeji. Die Angestellte spricht höflich.",
+    "zh": "你和朋友在姬路城的售票处，工作人员说话很有礼貌。"
+   },
+   "goal": {
+    "en": "Buy two adult tickets and pay.",
+    "de": "Zwei Erwachsenenkarten kaufen und bezahlen.",
+    "zh": "买两张成人票并付款。"
+   },
+   "side": {
+    "en": "Ask how long the visit takes.",
+    "de": "Fragen, wie lange der Besuch dauert.",
+    "zh": "问参观要多久。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "こんにちは。ご入場ですか。",
+      "gloss": {
+       "en": "Hello. Are you entering the castle?",
+       "de": "Guten Tag. Möchten Sie die Burg besichtigen?",
+       "zh": "您好。是要入场参观吗？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "tickets",
+       "meaning": {
+        "en": "Ask for two adult tickets",
+        "de": "Zwei Erwachsenenkarten verlangen",
+        "zh": "要两张成人票"
+       },
+       "accepts": [
+        "大人二枚ください。",
+        "大人二枚お願いします。",
+        "大人を二人お願いします。",
+        "はい、大人二枚ください。",
+        "すみません、大人二枚をお願いします。",
+        "大人二人分のチケットをください。",
+        "入場券を大人二枚お願いします。",
+        "大人二枚でお願いします。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "大人二枚ください。",
+        "gloss": {
+         "en": "Two adult tickets, please.",
+         "de": "Zwei Erwachsenenkarten, bitte.",
+         "zh": "请给我两张成人票。"
+        }
+       },
+       "required": [
+        [
+         "大人",
+         "おとな"
+        ],
+        [
+         "二枚",
+         "二人",
+         "にまい",
+         "ふたり",
+         "2枚"
+        ]
+       ]
+      },
+      {
+       "id": "student",
+       "meaning": {
+        "en": "Ask for one adult and one student ticket",
+        "de": "Eine Erwachsenen- und eine Studentenkarte verlangen",
+        "zh": "要一张成人票和一张学生票"
+       },
+       "accepts": [
+        "大人一枚と学生一枚ください。",
+        "大人一枚と学生一枚お願いします。",
+        "大人と学生を一枚ずつお願いします。",
+        "はい、大人一枚と学生一枚ください。",
+        "すみません、大人一人と学生一人です。",
+        "大人一枚、学生一枚でお願いします。",
+        "学生が一人と大人が一人です。",
+        "大人と学生、一枚ずつください。"
+       ],
+       "next": "n2s",
+       "model": {
+        "text": "大人一枚と学生一枚ください。",
+        "gloss": {
+         "en": "One adult and one student ticket, please.",
+         "de": "Eine Erwachsenen- und eine Studentenkarte, bitte.",
+         "zh": "请给我一张成人票和一张学生票。"
+        }
+       },
+       "required": [
+        [
+         "学生",
+         "がくせい"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2s",
+     "partner": {
+      "text": "学生証はお持ちですか。見せていただけますか。",
+      "gloss": {
+       "en": "Do you have a student ID? May I see it?",
+       "de": "Haben Sie einen Studentenausweis? Darf ich ihn sehen?",
+       "zh": "您有学生证吗？可以给我看一下吗？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "show",
+       "meaning": {
+        "en": "Show the student ID",
+        "de": "Den Studentenausweis zeigen",
+        "zh": "出示学生证"
+       },
+       "accepts": [
+        "はい、これです。どうぞ。",
+        "はい、持っています。どうぞ。",
+        "はい、学生証です。どうぞ。",
+        "はい、これでいいですか。",
+        "あります。どうぞ。",
+        "はい、ここにあります。",
+        "はい、見てください。どうぞ。",
+        "はい、持っています。これです。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "はい、これです。どうぞ。",
+        "gloss": {
+         "en": "Yes, here it is.",
+         "de": "Ja, hier ist er.",
+         "zh": "有，给您。"
+        }
+       },
+       "required": [
+        [
+         "どうぞ",
+         "これ",
+         "ここ",
+         "持って",
+         "あります"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "ありがとうございます。お城の中は靴を脱いでください。靴を入れる袋をどうぞ。",
+      "gloss": {
+       "en": "Thank you. Please take off your shoes inside the castle. Here is a bag for your shoes.",
+       "de": "Danke. Im Inneren der Burg bitte die Schuhe ausziehen. Hier ist eine Tüte für Ihre Schuhe.",
+       "zh": "谢谢。进城内请脱鞋。这是装鞋的袋子。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "duration",
+       "meaning": {
+        "en": "Ask how long the visit takes",
+        "de": "Fragen, wie lange der Besuch dauert",
+        "zh": "问参观要多久"
+       },
+       "accepts": [
+        "見学にどのくらいかかりますか。",
+        "見学は何時間ぐらいかかりますか。",
+        "お城を見るのに、どのくらいかかりますか。",
+        "すみません、見学はどのくらいかかりますか。",
+        "どのくらい時間がかかりますか。",
+        "全部見るのに、何分ぐらいかかりますか。",
+        "見学の時間は、どのくらいですか。",
+        "中を見るのに、どれぐらいかかりますか。"
+       ],
+       "next": "n2d",
+       "model": {
+        "text": "見学にどのくらいかかりますか。",
+        "gloss": {
+         "en": "How long does the visit take?",
+         "de": "Wie lange dauert der Besuch?",
+         "zh": "参观要多长时间？"
+        }
+       },
+       "required": [
+        [
+         "どのくらい",
+         "どれぐらい",
+         "どのぐらい",
+         "何時間",
+         "何分",
+         "かかり"
+        ]
+       ],
+       "side": true
+      },
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay",
+        "de": "Bezahlen",
+        "zh": "付款"
+       },
+       "accepts": [
+        "はい、これでお願いします。",
+        "はい、二千円です。どうぞ。",
+        "はい、どうぞ。",
+        "これでお願いします。",
+        "はい、お願いします。",
+        "じゃあ、これでお願いします。",
+        "はい、二千円でお願いします。",
+        "すみません、これでお願いします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "はい、これでお願いします。",
+        "gloss": {
+         "en": "Yes, here you are.",
+         "de": "Ja, bitte sehr.",
+         "zh": "好的，给您。"
+        }
+       },
+       "required": [
+        [
+         "どうぞ",
+         "これで",
+         "お願い",
+         "二千円"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n2d",
+     "partner": {
+      "text": "だいたい一時間ぐらいです。では、お支払いをお願いします。",
+      "gloss": {
+       "en": "About an hour. Now, payment please.",
+       "de": "Ungefähr eine Stunde. Dann bitte die Bezahlung.",
+       "zh": "大约一个小时。那请付款。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay",
+        "de": "Bezahlen",
+        "zh": "付款"
+       },
+       "accepts": [
+        "はい、これでお願いします。",
+        "はい、二千円です。どうぞ。",
+        "はい、どうぞ。",
+        "これでお願いします。",
+        "はい、お願いします。",
+        "じゃあ、これでお願いします。",
+        "はい、二千円でお願いします。",
+        "すみません、これでお願いします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "はい、これでお願いします。",
+        "gloss": {
+         "en": "Yes, here you are.",
+         "de": "Ja, bitte sehr.",
+         "zh": "好的，给您。"
+        }
+       },
+       "required": [
+        [
+         "どうぞ",
+         "これで",
+         "お願い",
+         "二千円"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "二千円です。ちょうどですね。入口はあちらです。写真はいいですが、フラッシュは使わないでください。",
+      "gloss": {
+       "en": "That is two thousand yen. Exactly right. The entrance is over there. Photos are fine, but please do not use a flash.",
+       "de": "Das macht zweitausend Yen, genau richtig. Der Eingang ist dort drüben. Fotos sind erlaubt, aber bitte ohne Blitz.",
+       "zh": "两千日元，正好。入口在那边。可以拍照，但请不要用闪光灯。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "ok",
+       "meaning": {
+        "en": "Say you understood and thank them",
+        "de": "Sagen, dass du verstanden hast, und danken",
+        "zh": "说明白了并道谢"
+       },
+       "accepts": [
+        "わかりました。ありがとうございます。",
+        "はい、わかりました。ありがとうございます。",
+        "わかりました。気をつけます。",
+        "はい、気をつけます。ありがとうございます。",
+        "了解です。ありがとうございます。",
+        "ありがとうございます。わかりました。",
+        "はい、ありがとうございます。",
+        "わかりました。楽しみです。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "わかりました。ありがとうございます。",
+        "gloss": {
+         "en": "Understood, thank you.",
+         "de": "Verstanden, danke.",
+         "zh": "明白了，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "わかりました",
+         "ありがとう",
+         "了解",
+         "気をつけ"
+        ]
+       ]
+      },
+      {
+       "id": "tripod",
+       "meaning": {
+        "en": "Ask if you may use a tripod",
+        "de": "Fragen, ob du ein Stativ benutzen darfst",
+        "zh": "问能不能用三脚架"
+       },
+       "accepts": [
+        "三脚は使ってもいいですか。",
+        "三脚を使ってもいいですか。",
+        "すみません、三脚は使えますか。",
+        "三脚を持っているんですが、使ってもいいですか。",
+        "三脚はだめですか。",
+        "三脚で撮ってもいいですか。",
+        "あの、三脚は大丈夫ですか。",
+        "三脚を使うことはできますか。"
+       ],
+       "next": "n3t",
+       "model": {
+        "text": "三脚は使ってもいいですか。",
+        "gloss": {
+         "en": "May I use a tripod?",
+         "de": "Darf ich ein Stativ benutzen?",
+         "zh": "可以用三脚架吗？"
+        }
+       },
+       "required": [
+        [
+         "三脚",
+         "さんきゃく"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3t",
+     "partner": {
+      "text": "すみません、三脚はご遠慮ください。人が多いので。",
+      "gloss": {
+       "en": "I am sorry, please refrain from using a tripod. There are many people.",
+       "de": "Entschuldigung, bitte verzichten Sie auf ein Stativ. Es sind viele Leute da.",
+       "zh": "不好意思，请不要使用三脚架，人比较多。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "ok",
+       "meaning": {
+        "en": "Say you understood and thank them",
+        "de": "Sagen, dass du verstanden hast, und danken",
+        "zh": "说明白了并道谢"
+       },
+       "accepts": [
+        "わかりました。ありがとうございます。",
+        "はい、わかりました。ありがとうございます。",
+        "わかりました。気をつけます。",
+        "はい、気をつけます。ありがとうございます。",
+        "了解です。ありがとうございます。",
+        "ありがとうございます。わかりました。",
+        "はい、ありがとうございます。",
+        "わかりました。楽しみです。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "わかりました。ありがとうございます。",
+        "gloss": {
+         "en": "Understood, thank you.",
+         "de": "Verstanden, danke.",
+         "zh": "明白了，谢谢。"
+        }
+       },
+       "required": [
+        [
+         "わかりました",
+         "ありがとう",
+         "了解",
+         "気をつけ"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "ごゆっくりどうぞ。",
+      "gloss": {
+       "en": "Please take your time.",
+       "de": "Lassen Sie sich Zeit.",
+       "zh": "请慢慢参观。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "ja.dlg.hiroshima-shiryokan",
+   "placeId": "ja.place.hiroshima-peace-park",
+   "level": "N3",
+   "register": "polite",
+   "title": {
+    "text": "平和記念資料館へ",
+    "gloss": {
+     "en": "To the Peace Memorial Museum",
+     "de": "Zum Friedensmuseum",
+     "zh": "前往和平纪念资料馆"
+    }
+   },
+   "situation": {
+    "en": "You are at the information desk in Peace Memorial Park in Hiroshima. A staff member speaks politely and offers help.",
+    "de": "Du bist am Informationsschalter im Friedenspark in Hiroshima. Eine Mitarbeiterin spricht höflich und bietet Hilfe an.",
+    "zh": "你在广岛和平纪念公园的咨询处，工作人员礼貌地问你是否需要帮助。"
+   },
+   "goal": {
+    "en": "Find out how to get to the museum and its opening hours.",
+    "de": "Erfragen, wie man zum Museum kommt und wann es geöffnet ist.",
+    "zh": "问清去资料馆的路和开馆时间。"
+   },
+   "side": {
+    "en": "Ask about an audio guide in another language.",
+    "de": "Nach einem Audioguide in einer anderen Sprache fragen.",
+    "zh": "问有没有其他语言的语音导览。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "いらっしゃいませ。何かご案内しましょうか。",
+      "gloss": {
+       "en": "Welcome. May I help you with something?",
+       "de": "Willkommen. Kann ich Ihnen weiterhelfen?",
+       "zh": "欢迎光临。需要我为您介绍什么吗？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "museum",
+       "meaning": {
+        "en": "Ask where the museum is",
+        "de": "Fragen, wo das Museum ist",
+        "zh": "问资料馆在哪里"
+       },
+       "accepts": [
+        "平和記念資料館はどこにありますか。",
+        "資料館に行きたいんですが、どう行けばいいですか。",
+        "すみません、平和記念資料館はどちらですか。",
+        "資料館へ行きたいのですが、道を教えていただけますか。",
+        "平和記念資料館までは、どう行けばいいですか。",
+        "資料館は、ここから近いですか。",
+        "資料館の場所を教えていただけませんか。",
+        "あの、平和記念資料館に行きたいんですが。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "平和記念資料館はどこにありますか。",
+        "gloss": {
+         "en": "Where is the Peace Memorial Museum?",
+         "de": "Wo ist das Friedensmuseum?",
+         "zh": "请问和平纪念资料馆在哪里？"
+        }
+       },
+       "required": [
+        [
+         "資料館",
+         "しりょうかん"
+        ]
+       ]
+      },
+      {
+       "id": "tour",
+       "meaning": {
+        "en": "Ask about guided tours",
+        "de": "Nach Führungen fragen",
+        "zh": "问有没有导览"
+       },
+       "accepts": [
+        "ガイドツアーはありますか。",
+        "ボランティアのガイドさんはいますか。",
+        "公園を案内してもらうことはできますか。",
+        "ガイドツアーに参加したいんですが。",
+        "公園のガイドツアーはありますか。",
+        "案内してくださるガイドさんはいますか。",
+        "すみません、ガイドツアーについて教えてください。",
+        "日本語のガイドツアーはありますか。"
+       ],
+       "next": "n2g",
+       "model": {
+        "text": "ガイドツアーはありますか。",
+        "gloss": {
+         "en": "Are there guided tours?",
+         "de": "Gibt es Führungen?",
+         "zh": "有导览吗？"
+        }
+       },
+       "required": [
+        [
+         "ガイド",
+         "がいど",
+         "案内"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2g",
+     "partner": {
+      "text": "ボランティアの方が、毎日午前十時と午後二時に案内しています。予約はいりません。",
+      "gloss": {
+       "en": "Volunteers give tours every day at ten in the morning and two in the afternoon. No booking is needed.",
+       "de": "Freiwillige führen jeden Tag um zehn Uhr morgens und um vierzehn Uhr. Eine Reservierung ist nicht nötig.",
+       "zh": "志愿者每天上午十点和下午两点带领参观，不需要预约。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "museum",
+       "meaning": {
+        "en": "Now ask where the museum is",
+        "de": "Jetzt fragen, wo das Museum ist",
+        "zh": "再问资料馆在哪里"
+       },
+       "accepts": [
+        "ありがとうございます。それから、資料館はどこにありますか。",
+        "わかりました。資料館はどう行けばいいですか。",
+        "ありがとうございます。平和記念資料館はどちらですか。",
+        "では、先に資料館に行きたいんですが、どう行けばいいですか。",
+        "資料館にも行きたいんですが、場所を教えてください。",
+        "ありがとうございます。資料館までの道を教えていただけますか。",
+        "そうですか。資料館はここから近いですか。",
+        "まず資料館に行きたいので、道を教えてください。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "ありがとうございます。それから、資料館はどこにありますか。",
+        "gloss": {
+         "en": "Thank you. And where is the museum?",
+         "de": "Danke. Und wo ist das Museum?",
+         "zh": "谢谢。那资料馆在哪里？"
+        }
+       },
+       "required": [
+        [
+         "資料館",
+         "しりょうかん"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "この道をまっすぐ行って、原爆ドームの手前を左に曲がってください。歩いて五分ぐらいです。",
+      "gloss": {
+       "en": "Go straight along this road and turn left just before the Atomic Bomb Dome. It is about five minutes on foot.",
+       "de": "Gehen Sie diese Straße geradeaus und biegen Sie kurz vor der Atombombenkuppel links ab. Es sind etwa fünf Minuten zu Fuß.",
+       "zh": "沿这条路一直走，在原爆圆顶馆前面左转。步行大约五分钟。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "hours",
+       "meaning": {
+        "en": "Ask until when it is open",
+        "de": "Fragen, bis wann geöffnet ist",
+        "zh": "问开到几点"
+       },
+       "accepts": [
+        "何時まで開いていますか。",
+        "開館時間を教えていただけますか。",
+        "資料館は何時まで見学できますか。",
+        "何時までやっていますか。",
+        "閉館は何時ですか。",
+        "すみません、何時に閉まりますか。",
+        "今日は何時まで入れますか。",
+        "開館時間は何時から何時までですか。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "何時まで開いていますか。",
+        "gloss": {
+         "en": "Until what time is it open?",
+         "de": "Bis wann ist es geöffnet?",
+         "zh": "开到几点？"
+        }
+       },
+       "required": [
+        [
+         "何時",
+         "なんじ",
+         "開館",
+         "閉館",
+         "閉まり"
+        ]
+       ]
+      },
+      {
+       "id": "price",
+       "meaning": {
+        "en": "Ask about the entrance fee",
+        "de": "Nach dem Eintrittspreis fragen",
+        "zh": "问门票多少钱"
+       },
+       "accepts": [
+        "入場料はいくらですか。",
+        "入館料はいくらかかりますか。",
+        "チケットはいくらですか。",
+        "見学するのに、お金はかかりますか。",
+        "すみません、入場料はおいくらですか。",
+        "入るのに、いくらかかりますか。",
+        "入場料は必要ですか。",
+        "大人はいくらですか。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "入場料はいくらですか。",
+        "gloss": {
+         "en": "How much is the entrance fee?",
+         "de": "Wie viel kostet der Eintritt?",
+         "zh": "门票多少钱？"
+        }
+       },
+       "required": [
+        [
+         "入場料",
+         "入館料",
+         "いくら",
+         "お金",
+         "チケット"
+        ]
+       ]
+      },
+      {
+       "id": "thanks",
+       "meaning": {
+        "en": "Thank them and leave",
+        "de": "Danken und sich verabschieden",
+        "zh": "道谢并离开"
+       },
+       "accepts": [
+        "ありがとうございました。行ってみます。",
+        "いろいろ教えていただいて、ありがとうございました。",
+        "親切に教えてくださって、ありがとうございます。",
+        "助かりました。ありがとうございました。",
+        "ご丁寧にありがとうございました。",
+        "わかりました。ありがとうございました。",
+        "とても参考になりました。ありがとうございます。",
+        "どうもありがとうございました。失礼します。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "ありがとうございました。行ってみます。",
+        "gloss": {
+         "en": "Thank you very much. I will go there now.",
+         "de": "Vielen Dank. Ich gehe jetzt dorthin.",
+         "zh": "非常感谢，我这就过去。"
+        }
+       },
+       "required": [
+        [
+         "ありがとう",
+         "助かり",
+         "失礼"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "午後六時までです。最後の入館は五時半です。",
+      "gloss": {
+       "en": "Until six in the evening. The last entry is at five thirty.",
+       "de": "Bis achtzehn Uhr. Der letzte Einlass ist um siebzehn Uhr dreißig.",
+       "zh": "开到下午六点。最后入馆时间是五点半。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "price",
+       "meaning": {
+        "en": "Ask about the entrance fee",
+        "de": "Nach dem Eintrittspreis fragen",
+        "zh": "问门票多少钱"
+       },
+       "accepts": [
+        "入場料はいくらですか。",
+        "入館料はいくらかかりますか。",
+        "チケットはいくらですか。",
+        "見学するのに、お金はかかりますか。",
+        "すみません、入場料はおいくらですか。",
+        "入るのに、いくらかかりますか。",
+        "入場料は必要ですか。",
+        "大人はいくらですか。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "入場料はいくらですか。",
+        "gloss": {
+         "en": "How much is the entrance fee?",
+         "de": "Wie viel kostet der Eintritt?",
+         "zh": "门票多少钱？"
+        }
+       },
+       "required": [
+        [
+         "入場料",
+         "入館料",
+         "いくら",
+         "お金",
+         "チケット"
+        ]
+       ]
+      },
+      {
+       "id": "audio",
+       "meaning": {
+        "en": "Ask for an audio guide in another language",
+        "de": "Nach einem Audioguide in einer anderen Sprache fragen",
+        "zh": "问有没有其他语言的语音导览"
+       },
+       "accepts": [
+        "日本語以外の音声ガイドはありますか。",
+        "英語の音声ガイドはありますか。",
+        "外国語の音声ガイドを借りることはできますか。",
+        "音声ガイドは何語がありますか。",
+        "英語か中国語の音声ガイドはありますか。",
+        "日本語がまだ苦手なので、音声ガイドを借りたいんですが。",
+        "音声ガイドは、他の言語でもありますか。",
+        "すみません、外国語のガイドはありますか。"
+       ],
+       "next": "n4a",
+       "model": {
+        "text": "日本語以外の音声ガイドはありますか。",
+        "gloss": {
+         "en": "Is there an audio guide in a language other than Japanese?",
+         "de": "Gibt es einen Audioguide in einer anderen Sprache als Japanisch?",
+         "zh": "有日语以外的语音导览吗？"
+        }
+       },
+       "required": [
+        [
+         "音声ガイド",
+         "ガイド",
+         "おんせい"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "大人は二百円です。あ、今日は特別に、無料の日なんですよ。",
+      "gloss": {
+       "en": "It is two hundred yen for adults. Oh, and today is a special free day.",
+       "de": "Für Erwachsene kostet es zweihundert Yen. Ach, und heute ist ausnahmsweise ein kostenloser Tag.",
+       "zh": "成人两百日元。啊，今天正好是特别的免费日。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "really",
+       "meaning": {
+        "en": "Say that is lucky and ask about audio guides",
+        "de": "Sagen, dass das ein Glück ist, und nach Audioguides fragen",
+        "zh": "说真幸运，并问语音导览"
+       },
+       "accepts": [
+        "本当ですか。それは助かります。音声ガイドもありますか。",
+        "そうなんですか。ラッキーです。外国語の音声ガイドはありますか。",
+        "わあ、ありがとうございます。音声ガイドは日本語以外もありますか。",
+        "本当ですか。うれしいです。英語の音声ガイドはありますか。",
+        "それはよかったです。音声ガイドはありますか。",
+        "ラッキーですね。日本語以外の音声ガイドもありますか。",
+        "そうですか。助かります。ガイドは外国語でもありますか。",
+        "無料なんですか。それはうれしいです。音声ガイドはありますか。"
+       ],
+       "next": "n4a",
+       "model": {
+        "text": "本当ですか。それは助かります。音声ガイドもありますか。",
+        "gloss": {
+         "en": "Really? That helps. Is there an audio guide too?",
+         "de": "Wirklich? Das ist hilfreich. Gibt es auch einen Audioguide?",
+         "zh": "真的吗？那太好了。有语音导览吗？"
+        }
+       },
+       "required": [
+        [
+         "ガイド",
+         "がいど"
+        ],
+        [
+         "ありますか",
+         "できますか"
+        ]
+       ]
+      },
+      {
+       "id": "thanks",
+       "meaning": {
+        "en": "Thank them and leave",
+        "de": "Danken und sich verabschieden",
+        "zh": "道谢并离开"
+       },
+       "accepts": [
+        "ありがとうございました。行ってみます。",
+        "いろいろ教えていただいて、ありがとうございました。",
+        "親切に教えてくださって、ありがとうございます。",
+        "助かりました。ありがとうございました。",
+        "ご丁寧にありがとうございました。",
+        "わかりました。ありがとうございました。",
+        "とても参考になりました。ありがとうございます。",
+        "どうもありがとうございました。失礼します。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "ありがとうございました。行ってみます。",
+        "gloss": {
+         "en": "Thank you very much. I will go there now.",
+         "de": "Vielen Dank. Ich gehe jetzt dorthin.",
+         "zh": "非常感谢，我这就过去。"
+        }
+       },
+       "required": [
+        [
+         "ありがとう",
+         "助かり",
+         "失礼"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n4a",
+     "partner": {
+      "text": "はい、英語、中国語、韓国語などの音声ガイドがあります。受付で借りられますよ。",
+      "gloss": {
+       "en": "Yes, there are audio guides in English, Chinese, Korean and others. You can borrow one at reception.",
+       "de": "Ja, es gibt Audioguides auf Englisch, Chinesisch, Koreanisch und anderen Sprachen. Sie können sie an der Rezeption ausleihen.",
+       "zh": "有的，有英语、中文、韩语等语音导览，可以在前台借。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "thanks",
+       "meaning": {
+        "en": "Thank them and leave",
+        "de": "Danken und sich verabschieden",
+        "zh": "道谢并离开"
+       },
+       "accepts": [
+        "ありがとうございました。行ってみます。",
+        "いろいろ教えていただいて、ありがとうございました。",
+        "親切に教えてくださって、ありがとうございます。",
+        "助かりました。ありがとうございました。",
+        "ご丁寧にありがとうございました。",
+        "わかりました。ありがとうございました。",
+        "とても参考になりました。ありがとうございます。",
+        "どうもありがとうございました。失礼します。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "ありがとうございました。行ってみます。",
+        "gloss": {
+         "en": "Thank you very much. I will go there now.",
+         "de": "Vielen Dank. Ich gehe jetzt dorthin.",
+         "zh": "非常感谢，我这就过去。"
+        }
+       },
+       "required": [
+        [
+         "ありがとう",
+         "助かり",
+         "失礼"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "どういたしまして。どうぞゆっくりご覧ください。",
+      "gloss": {
+       "en": "You are welcome. Please take your time.",
+       "de": "Gern geschehen. Lassen Sie sich Zeit beim Besuch.",
+       "zh": "不客气。请慢慢参观。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  },
+  {
+   "id": "ja.dlg.fukuoka-yatai",
+   "placeId": "ja.place.fukuoka-nakasu",
+   "level": "N3",
+   "register": "polite",
+   "title": {
+    "text": "中洲の屋台で",
+    "gloss": {
+     "en": "At a yatai in Nakasu",
+     "de": "An einem Yatai in Nakasu",
+     "zh": "在中洲的屋台"
+    }
+   },
+   "situation": {
+    "en": "You find a seat at a yatai, an open-air food stall, on the river in Nakasu, Fukuoka. The owner is friendly and speaks politely.",
+    "de": "Du findest einen Platz an einem Yatai, einem Imbissstand im Freien, am Fluss in Nakasu, Fukuoka. Der Inhaber ist freundlich und spricht höflich.",
+    "zh": "你在福冈中洲河边的屋台（露天小吃摊）找到了座位，老板很亲切，说话有礼貌。"
+   },
+   "goal": {
+    "en": "Order food and a drink, and pay.",
+    "de": "Essen und ein Getränk bestellen und bezahlen.",
+    "zh": "点餐和饮料并结账。"
+   },
+   "side": {
+    "en": "Say that you cannot eat spicy food.",
+    "de": "Sagen, dass du nichts Scharfes essen kannst.",
+    "zh": "说明你不能吃辣。"
+   },
+   "start": "n1",
+   "nodes": [
+    {
+     "id": "n1",
+     "partner": {
+      "text": "いらっしゃい！何名さまですか。",
+      "gloss": {
+       "en": "Welcome! How many people?",
+       "de": "Willkommen! Wie viele Personen?",
+       "zh": "欢迎！几位？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "one",
+       "meaning": {
+        "en": "Say you are alone",
+        "de": "Sagen, dass du allein bist",
+        "zh": "说一个人"
+       },
+       "accepts": [
+        "一人です。",
+        "一人なんですが、いいですか。",
+        "一人ですけど、空いていますか。",
+        "すみません、一人です。",
+        "一人です。席は空いていますか。",
+        "一人なんですが、大丈夫ですか。",
+        "一人でも大丈夫ですか。",
+        "はい、一人です。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "一人です。",
+        "gloss": {
+         "en": "Just one person.",
+         "de": "Nur eine Person.",
+         "zh": "一个人。"
+        }
+       },
+       "required": [
+        [
+         "一人",
+         "ひとり",
+         "1人"
+        ]
+       ]
+      },
+      {
+       "id": "two",
+       "meaning": {
+        "en": "Say you are two",
+        "de": "Sagen, dass ihr zu zweit seid",
+        "zh": "说两个人"
+       },
+       "accepts": [
+        "二人です。",
+        "二人なんですが、いいですか。",
+        "二人ですけど、空いていますか。",
+        "すみません、二人です。",
+        "二人です。席は空いていますか。",
+        "二人なんですが、大丈夫ですか。",
+        "二人で来ました。",
+        "はい、二人です。"
+       ],
+       "next": "n2",
+       "model": {
+        "text": "二人です。",
+        "gloss": {
+         "en": "Two people.",
+         "de": "Zwei Personen.",
+         "zh": "两个人。"
+        }
+       },
+       "required": [
+        [
+         "二人",
+         "ふたり",
+         "2人"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "partner": {
+      "text": "どうぞ、こちらの席へ。何にしますか。",
+      "gloss": {
+       "en": "Please, this seat here. What will you have?",
+       "de": "Bitte, setzen Sie sich hierher. Was nehmen Sie?",
+       "zh": "请坐这边。您想吃点什么？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "recommend",
+       "meaning": {
+        "en": "Ask what is popular",
+        "de": "Fragen, was beliebt ist",
+        "zh": "问什么受欢迎"
+       },
+       "accepts": [
+        "おすすめは何ですか。",
+        "何が人気ですか。",
+        "ここのおすすめを教えてください。",
+        "はじめてなんですが、おすすめはありますか。",
+        "いちばん人気のものは何ですか。",
+        "この店のおすすめを教えていただけますか。",
+        "おすすめのものをお願いしたいんですが。",
+        "どれがおいしいですか。"
+       ],
+       "next": "n2r",
+       "model": {
+        "text": "おすすめは何ですか。",
+        "gloss": {
+         "en": "What do you recommend?",
+         "de": "Was empfehlen Sie?",
+         "zh": "您推荐什么？"
+        }
+       },
+       "required": [
+        [
+         "おすすめ",
+         "オススメ",
+         "人気",
+         "おいしい"
+        ]
+       ]
+      },
+      {
+       "id": "yakitori",
+       "meaning": {
+        "en": "Order grilled chicken skewers",
+        "de": "Gegrillte Hähnchenspieße bestellen",
+        "zh": "点烤鸡肉串"
+       },
+       "accepts": [
+        "焼き鳥を五本お願いします。",
+        "焼き鳥を五本ください。",
+        "とりあえず、焼き鳥を五本お願いします。",
+        "焼き鳥、五本でお願いします。",
+        "焼き鳥を五本いただけますか。",
+        "まず焼き鳥を五本お願いします。",
+        "焼き鳥を五本、お願いできますか。",
+        "焼き鳥の盛り合わせを一つください。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "焼き鳥を五本お願いします。",
+        "gloss": {
+         "en": "Five skewers of yakitori, please.",
+         "de": "Fünf Yakitori-Spieße, bitte.",
+         "zh": "请来五串烤鸡肉串。"
+        }
+       },
+       "required": [
+        [
+         "焼き鳥",
+         "やきとり",
+         "焼鳥"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n2r",
+     "partner": {
+      "text": "ここは焼き鳥と、豚骨ラーメンが人気ですよ。",
+      "gloss": {
+       "en": "Here, yakitori and tonkotsu ramen are popular.",
+       "de": "Hier sind Yakitori und Tonkotsu-Ramen beliebt.",
+       "zh": "这里的烤鸡肉串和豚骨拉面很受欢迎。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "yakitori",
+       "meaning": {
+        "en": "Order grilled chicken skewers",
+        "de": "Gegrillte Hähnchenspieße bestellen",
+        "zh": "点烤鸡肉串"
+       },
+       "accepts": [
+        "じゃあ、焼き鳥を五本お願いします。",
+        "それなら、焼き鳥を五本ください。",
+        "焼き鳥にします。五本お願いします。",
+        "では、焼き鳥を五本いただけますか。",
+        "じゃあ、焼き鳥を五本ください。",
+        "いいですね。焼き鳥を五本お願いします。",
+        "では、まず焼き鳥を五本お願いします。",
+        "じゃあ、焼き鳥の五本セットをお願いします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "じゃあ、焼き鳥を五本お願いします。",
+        "gloss": {
+         "en": "Then five skewers of yakitori, please.",
+         "de": "Dann fünf Yakitori-Spieße, bitte.",
+         "zh": "那请来五串烤鸡肉串。"
+        }
+       },
+       "required": [
+        [
+         "焼き鳥",
+         "やきとり",
+         "焼鳥"
+        ]
+       ]
+      },
+      {
+       "id": "ramen",
+       "meaning": {
+        "en": "Order tonkotsu ramen",
+        "de": "Tonkotsu-Ramen bestellen",
+        "zh": "点豚骨拉面"
+       },
+       "accepts": [
+        "じゃあ、豚骨ラーメンをお願いします。",
+        "豚骨ラーメンを一つください。",
+        "それなら、豚骨ラーメンにします。",
+        "では、豚骨ラーメンをお願いします。",
+        "じゃあ、ラーメンをください。",
+        "いいですね。豚骨ラーメンをお願いします。",
+        "では、豚骨ラーメンを一つお願いします。",
+        "じゃあ、豚骨ラーメンにします。"
+       ],
+       "next": "n3",
+       "model": {
+        "text": "じゃあ、豚骨ラーメンをお願いします。",
+        "gloss": {
+         "en": "Then tonkotsu ramen, please.",
+         "de": "Dann Tonkotsu-Ramen, bitte.",
+         "zh": "那请来一碗豚骨拉面。"
+        }
+       },
+       "required": [
+        [
+         "ラーメン",
+         "らーめん",
+         "豚骨"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "partner": {
+      "text": "はい、かしこまりました。辛いものは大丈夫ですか。",
+      "gloss": {
+       "en": "Certainly. Is spicy food all right for you?",
+       "de": "Sehr gern. Ist Scharfes in Ordnung für Sie?",
+       "zh": "好的，明白了。您能吃辣吗？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "ok",
+       "meaning": {
+        "en": "Say spicy is fine",
+        "de": "Sagen, dass Scharfes in Ordnung ist",
+        "zh": "说能吃辣"
+       },
+       "accepts": [
+        "はい、大丈夫です。",
+        "はい、辛いものは好きです。",
+        "はい、辛くても大丈夫です。",
+        "大丈夫です。辛いのは好きです。",
+        "はい、辛いほうがうれしいです。",
+        "はい、問題ありません。",
+        "辛いのは大丈夫です。",
+        "はい、むしろ辛いほうが好きです。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "はい、大丈夫です。",
+        "gloss": {
+         "en": "Yes, that is fine.",
+         "de": "Ja, das ist in Ordnung.",
+         "zh": "可以，没问题。"
+        }
+       },
+       "required": [
+        [
+         "大丈夫",
+         "だいじょうぶ",
+         "好き",
+         "問題"
+        ]
+       ]
+      },
+      {
+       "id": "notspicy",
+       "meaning": {
+        "en": "Say you cannot eat spicy food",
+        "de": "Sagen, dass du nichts Scharfes essen kannst",
+        "zh": "说不能吃辣"
+       },
+       "accepts": [
+        "辛いものは苦手なので、辛くしないでください。",
+        "辛いのは苦手です。辛くないのをお願いします。",
+        "すみません、辛いのは食べられません。",
+        "辛くないようにしてください。",
+        "辛いものは苦手なんです。",
+        "辛いのはちょっと苦手なので、辛くないのでお願いします。",
+        "辛いものは食べられないので、辛さは抜きでお願いします。",
+        "辛いものは苦手なので、辛くしないでいただけますか。"
+       ],
+       "next": "n4",
+       "model": {
+        "text": "辛いものは苦手なので、辛くしないでください。",
+        "gloss": {
+         "en": "I do not like spicy food, so please do not make it spicy.",
+         "de": "Ich vertrage Scharfes nicht gut, bitte nicht scharf machen.",
+         "zh": "我不太能吃辣，请不要放辣。"
+        }
+       },
+       "required": [
+        [
+         "苦手",
+         "にがて",
+         "食べられ",
+         "辛くな",
+         "辛くし",
+         "抜き"
+        ]
+       ],
+       "side": true
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "partner": {
+      "text": "飲み物はどうしますか。",
+      "gloss": {
+       "en": "What would you like to drink?",
+       "de": "Was möchten Sie trinken?",
+       "zh": "要喝点什么？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "beer",
+       "meaning": {
+        "en": "Order a beer",
+        "de": "Ein Bier bestellen",
+        "zh": "点啤酒"
+       },
+       "accepts": [
+        "ビールを一杯ください。",
+        "生ビールをお願いします。",
+        "とりあえず、ビールをお願いします。",
+        "ビールを一つお願いします。",
+        "まずは、ビールをください。",
+        "ビールをいただけますか。",
+        "冷たいビールをお願いします。",
+        "生ビールを一杯お願いします。"
+       ],
+       "next": "n5",
+       "model": {
+        "text": "ビールを一杯ください。",
+        "gloss": {
+         "en": "A beer, please.",
+         "de": "Ein Bier, bitte.",
+         "zh": "请来一杯啤酒。"
+        }
+       },
+       "required": [
+        [
+         "ビール",
+         "びーる"
+        ]
+       ]
+      },
+      {
+       "id": "tea",
+       "meaning": {
+        "en": "Order tea",
+        "de": "Tee bestellen",
+        "zh": "点茶"
+       },
+       "accepts": [
+        "お茶をお願いします。",
+        "温かいお茶をください。",
+        "お茶をいただけますか。",
+        "お酒は飲めないので、お茶をお願いします。",
+        "緑茶をお願いします。",
+        "ウーロン茶をください。",
+        "お茶を一つお願いします。",
+        "冷たいお茶をお願いします。"
+       ],
+       "next": "n5",
+       "model": {
+        "text": "お茶をお願いします。",
+        "gloss": {
+         "en": "Tea, please.",
+         "de": "Tee, bitte.",
+         "zh": "请来茶。"
+        }
+       },
+       "required": [
+        [
+         "お茶",
+         "おちゃ",
+         "緑茶",
+         "ウーロン"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n5",
+     "partner": {
+      "text": "はい、お待たせしました。あ、これはサービスです。おでんの大根をどうぞ。",
+      "gloss": {
+       "en": "Here you are, sorry for the wait. Oh, and this is on the house: a piece of daikon from the oden.",
+       "de": "Bitte sehr, danke fürs Warten. Ach, und das hier geht aufs Haus: ein Stück Rettich aus dem Oden.",
+       "zh": "让您久等了。啊，这是赠送的，请吃关东煮里的萝卜。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "thanks",
+       "meaning": {
+        "en": "Thank him for the gift",
+        "de": "Für das Geschenk danken",
+        "zh": "感谢他的赠送"
+       },
+       "accepts": [
+        "えっ、いいんですか。ありがとうございます。",
+        "ありがとうございます。いただきます。",
+        "わあ、うれしいです。ありがとうございます。",
+        "いいんですか。ありがとうございます。いただきます。",
+        "ありがとうございます。おいしそうですね。",
+        "ありがとうございます。遠慮なくいただきます。",
+        "うれしいです。ありがとうございます。",
+        "すみません、ありがとうございます。"
+       ],
+       "next": "n7",
+       "model": {
+        "text": "えっ、いいんですか。ありがとうございます。",
+        "gloss": {
+         "en": "Oh, really? Thank you very much.",
+         "de": "Oh, wirklich? Vielen Dank.",
+         "zh": "诶，可以吗？谢谢您。"
+        }
+       },
+       "required": [
+        [
+         "ありがとう",
+         "いただきます",
+         "うれしい"
+        ]
+       ]
+      }
+     ],
+     "surprise": true
+    },
+    {
+     "id": "n7",
+     "partner": {
+      "text": "ありがとうございます。もうお帰りですか。",
+      "gloss": {
+       "en": "Thank you. Are you leaving already?",
+       "de": "Danke. Gehen Sie schon?",
+       "zh": "谢谢。您要走了吗？"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "bill",
+       "meaning": {
+        "en": "Ask for the bill",
+        "de": "Um die Rechnung bitten",
+        "zh": "请结账"
+       },
+       "accepts": [
+        "お会計をお願いします。",
+        "すみません、お会計お願いします。",
+        "お勘定をお願いします。",
+        "そろそろお会計をお願いします。",
+        "ごちそうさまでした。お会計をお願いします。",
+        "お会計お願いできますか。",
+        "すみません、お勘定をお願いします。",
+        "お会計は、いくらですか。"
+       ],
+       "next": "n8",
+       "model": {
+        "text": "お会計をお願いします。",
+        "gloss": {
+         "en": "The bill, please.",
+         "de": "Die Rechnung, bitte.",
+         "zh": "请结账。"
+        }
+       },
+       "required": [
+        [
+         "会計",
+         "かいけい",
+         "勘定",
+         "かんじょう"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n8",
+     "partner": {
+      "text": "はい、ありがとうございます。二千五百円です。",
+      "gloss": {
+       "en": "Certainly. That is two thousand five hundred yen.",
+       "de": "Gern. Das macht zweitausendfünfhundert Yen.",
+       "zh": "好的，谢谢。一共两千五百日元。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [
+      {
+       "id": "pay",
+       "meaning": {
+        "en": "Pay",
+        "de": "Bezahlen",
+        "zh": "付款"
+       },
+       "accepts": [
+        "はい、これでお願いします。",
+        "はい、三千円でお願いします。",
+        "じゃあ、これでお願いします。",
+        "はい、どうぞ。",
+        "これでお願いします。おつりはいりません。",
+        "はい、三千円からお願いします。",
+        "はい、ちょうどあります。どうぞ。",
+        "すみません、三千円でお願いします。"
+       ],
+       "next": "ne",
+       "model": {
+        "text": "はい、これでお願いします。",
+        "gloss": {
+         "en": "Yes, here you are.",
+         "de": "Ja, bitte sehr.",
+         "zh": "好的，给您。"
+        }
+       },
+       "required": [
+        [
+         "どうぞ",
+         "これで",
+         "三千円",
+         "お願い"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ne",
+     "partner": {
+      "text": "ありがとうございました。また福岡に来てくださいね。",
+      "gloss": {
+       "en": "Thank you very much. Please come to Fukuoka again.",
+       "de": "Vielen Dank. Kommen Sie bald wieder nach Fukuoka.",
+       "zh": "谢谢惠顾。欢迎再来福冈。"
+      }
+     },
+     "again": {
+      "text": "すみません、もう一度お願いします。",
+      "gloss": {
+       "en": "Sorry, could you say that again, please?",
+       "de": "Entschuldigung, könnten Sie das bitte noch einmal sagen?",
+       "zh": "不好意思，请您再说一遍。"
+      }
+     },
+     "intents": [],
+     "end": "goal"
+    }
+   ],
+   "review": "unreviewed",
+   "provenance": {
+    "stage": "dialogue@1",
+    "generator": "claude-code",
+    "generatedOn": "2026-12-22"
+   }
+  }
+ ]
+}
