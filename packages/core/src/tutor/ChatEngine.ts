@@ -336,6 +336,17 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return undefined;
   }
   private model: SafetyModel | undefined;
+  /** the guide's own lines are checked with the keyword rules only (the statistical layers are made for learner lines, ADR-0105 round 2) */
+  private rulesOnly = false;
+  /** `read` with the keyword rules only: for the validator's look at the guide's own lines. */
+  readRulesOnly(text: string): ChatReading {
+    this.rulesOnly = true;
+    try {
+      return this.read(text);
+    } finally {
+      this.rulesOnly = false;
+    }
+  }
   private sharedModel: SafetyModel | undefined;
   /** the reply in the learner's own language when the shared classifier found the line serious and the language is one the data knows */
   private ownHelp: TutorText | undefined;
@@ -343,7 +354,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   /** What the shared classifier makes of the line just read, and the help line in the language it is written in (when that is told). */
   private sharedKind(): { kind: SafetyKind; help?: TutorText } {
     const sh = this.data.shared;
-    if (!sh) return { kind: 'other' };
+    if (!sh || this.rulesOnly) return { kind: 'other' };
     this.sharedModel ??= new SafetyModel(sh.model);
     const folded = sharedFold(sh, this.lastReadRaw);
     const r = this.sharedModel.classify(folded);
@@ -353,7 +364,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   }
   /** What the safety classifier makes of the line just read (`other` when the pack ships no model). */
   private mlKind(): SafetyKind {
-    if (!this.data.safetyModel) return 'other';
+    if (!this.data.safetyModel || this.rulesOnly) return 'other';
     this.model ??= new SafetyModel(this.data.safetyModel);
     const line = this.prep(this.lastReadRaw);
     const r = this.model.classify(line.folded, this.safetyTags(this.lastReadRaw));
@@ -700,6 +711,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     // (the classifier's soft band, probably a bad mood, also keeps the answer calm; it never takes over the turn)
     const band = this.mlKind();
     this.calm = !(this.understoodPleasant(r, raw) && !heavy && !r.neg) || band === 'maybe' || band === 'check';
+    this.calmRead = heavy || r.neg || r.feel === 'bad' || band === 'maybe' || band === 'check' || band === 'distress' || band === 'danger';
     const th = this.lib && !heavy && !r.asks.includes('real') ? this.threadTurn(r, raw, slots(), hadName, hadPlace) : undefined;
     if (this.lib && r.asks.includes('real')) this.act = undefined;
     // ADR-0105 round 2, the third tier: a line in the soft band that nothing understood (no thread or meaning, not a question, not a feeling we have a line for)
@@ -1011,11 +1023,19 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return undefined;
   }
 
-  private again(pool: readonly ChatLine[], slots: { name?: string; place?: string; word?: string } = {}): TutorText | undefined {
-    // not pleasant content: only calm lines; when the pool has none, a plain acknowledgement
-    const ok = this.calm ? pool.filter((l) => !this.cheerful(l)) : pool;
-    if (this.calm && pool.length && !ok.length) return this.plain(slots);
-    return this.pick(ok, slots) ?? (ok.length ? this.fill(ok.filter((l) => this.fits(l, slots))[0] ?? ok[0]!, slots) : undefined);
+  private again(pool: readonly ChatLine[], slots: { name?: string; place?: string; word?: string } = {}, clear = false): TutorText | undefined {
+    // ADR-0105 round 2: a reaction written for exactly this answer (the learner's line clearly matched an authored example) is said as it is, unless the chat is
+    // still in a serious moment; the soft band alone never flattens it
+    const saved = this.calm;
+    if (clear && !this.gentle) this.calm = false;
+    try {
+      // not pleasant content: only calm lines; when the pool has none, a plain acknowledgement
+      const ok = this.calm ? pool.filter((l) => !this.cheerful(l)) : pool;
+      if (this.calm && pool.length && !ok.length) return this.plain(slots);
+      return this.pick(ok, slots) ?? (ok.length ? this.fill(ok.filter((l) => this.fits(l, slots))[0] ?? ok[0]!, slots) : undefined);
+    } finally {
+      this.calm = saved;
+    }
   }
   private quoteWord(raw: string): string | undefined {
     const line = this.prep(raw);
@@ -1193,9 +1213,12 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   /** A plausible answer without a listed meaning: a neutral reaction for its kind, and the thread goes on. */
   private takeGeneric(thread: Thread, step: Step, kind: string, slots: { name?: string; place?: string }): { first: TutorText | undefined; second?: TutorText | undefined } {
     const pool = step.taken.length ? step.taken : this.data.takes?.taken[kind] ?? this.data.takes?.taken.any ?? [];
-    return this.takeExpect(thread, { id: '*', examples: [], react: pool, next: step.then, facts: [] }, slots);
+    // a neutral answer nothing matched still gets the thread's own `taken` line (exclamation mark or not); a line that reads negative or sad keeps the calm gate
+    return this.takeExpect(thread, { id: '*', examples: [], react: pool, next: step.then, facts: [] }, slots, !this.calmRead);
   }
   private lastNeg = false;
+  /** the line just read is negative, heavy or in the classifier's soft band: the calm gate stays for lines nothing matched */
+  private calmRead = false;
   /** kinds of answer the learner's last line already gave (a step that asks for one of them is skipped) */
   private given: string[] = [];
   /** "une pizza, c'était super bon": the question "c'était bon ?" has been answered; go on to the next step */
@@ -1214,19 +1237,19 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     // a negated opening ("no cocino mucho"): her own neutral line, never the cheerful one, and never the positive question after it
     const neg = this.lastNeg;
     if (neg && !t.opener.negNext) {
-      const only = t.opener.reactNeg.length ? this.again(t.opener.reactNeg) : this.general('negAck');
+      const only = t.opener.reactNeg.length ? this.again(t.opener.reactNeg, {}, true) : this.general('negAck');
       this.threadsDone.add(t.id);
       return { first: only, second: this.announce(this.newTopic()) };
     }
-    const first = neg && t.opener.reactNeg.length ? this.again(t.opener.reactNeg) : neg && !t.opener.negNext ? this.general('negAck') : this.again(t.opener.react);
+    const first = neg && t.opener.reactNeg.length ? this.again(t.opener.reactNeg, {}, true) : neg && !t.opener.negNext ? this.general('negAck') : this.again(t.opener.react, {}, true);
     const next = neg && t.opener.negNext ? t.opener.negNext : t.opener.next;
     this.act = { thread: t, step: next, misses: 0 };
     if (this.topics.has(t.topic)) this.current = t.topic;
     return { first, second: this.sayStep(t, next) };
   }
-  private takeExpect(thread: Thread, e: Expect, slots: { name?: string; place?: string }): { first: TutorText | undefined; second?: TutorText | undefined } {
+  private takeExpect(thread: Thread, e: Expect, slots: { name?: string; place?: string }, clear = true): { first: TutorText | undefined; second?: TutorText | undefined } {
     for (const f of e.facts) this.facts.add(f);
-    const first = this.again(e.react, slots);
+    const first = this.again(e.react, slots, clear);
     if (e.next === '@end') {
       this.endThread(thread);
       return { first };

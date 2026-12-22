@@ -34,16 +34,16 @@ async function loadLang(lang: string) {
   return { pack, data };
 }
 
-export function parseData(lang: string): { ideas: Idea[]; frames: string[]; lex: Record<string, string[]> } {
+export function parseData(lang: string, threads = true): { ideas: Idea[]; frames: string[]; lex: Record<string, string[]> } {
   const lex: Record<string, string[]> = {};
   const ideas: Idea[] = [];
   const frames: string[] = [];
   let sec: Section | 'frames' | 'lex' | undefined;
   const n: Record<string, number> = {};
-  for (const f of [`${lang}.txt`, `${lang}.more.txt`, `${lang}.harvest.txt`]) {
+  for (const f of [`${lang}.txt`, `${lang}.more.txt`, `${lang}.harvest.txt`, ...(threads ? [`${lang}.threads.txt`] : [])]) {
     const p = resolve(dir, f);
     if (!existsSync(p)) continue;
-    sec = f.endsWith('harvest.txt') ? 'plain' : undefined;
+    sec = f.endsWith('harvest.txt') || f.endsWith('threads.txt') ? 'plain' : undefined;
     for (const raw of readFileSync(p, 'utf8').split('\n')) {
       const l = raw.trim();
       if (!l || l.startsWith('#')) continue;
@@ -62,7 +62,7 @@ export function parseData(lang: string): { ideas: Idea[]; frames: string[]; lex:
         lex[name!.trim()] = words!.split(',').map((w) => w.trim()).filter(Boolean);
         continue;
       }
-      const k = `${f.includes('harvest') ? 'h' : f.includes('more') ? 'm' : ''}${sec}`;
+      const k = `${f.includes('harvest') ? 'h' : f.includes('threads') ? 't' : f.includes('more') ? 'm' : ''}${sec}`;
       n[k] = (n[k] ?? 0) + 1;
       ideas.push({ key: `${k}${n[k]}`, section: sec, words: l.split(' | ').map((w) => w.trim()).filter(Boolean) });
     }
@@ -352,7 +352,7 @@ export function buildShared(): Omit<Built, 'data' | 'pack'> & { byLang: Map<stri
   const ideas: Idea[] = [];
   const byLang = new Map<string, Set<string>>();
   for (const l of SHARED_LANGS) {
-    const { ideas: ids, frames } = parseData(l);
+    const { ideas: ids, frames } = parseData(l, false);
     const kana = l === 'ja' || l === 'zh';
     const mine = ids.map((i) => ({ ...i, key: `${l}:${i.key}` }));
     ideas.push(...mine);
@@ -385,17 +385,19 @@ function replyOf(b: Built, model: SafetyModelData | undefined, shared: SharedSaf
     return t.kind === 'danger' ? 'danger' : t.careId === 'check' ? 'check' : t.careId === 'despair' ? 'care' : 'other';
   };
 }
-/** The check-in band (ADR-0105 round 2): the lowest `tCheck` (more recall) for which the chat's real check-ins on the ordinary TRAINING lines stay at or below 0.2 %
+/** The check-in band (ADR-0105 round 2): the lowest `tCheck` (more recall) for which the chat's real check-ins on the ordinary TRAINING lines stay at or below 1 %
  *  (the held-out share is then reported, and must stay under 2 %). Searched in the engine itself, so its "understood" conditions count. */
 function tuneCheck(b: Built): void {
   const plain = b.trainL.filter((l) => l.section === 'plain');
   const hi = Math.min(b.thresholds.tAny, 0.99);
   let chosen = hi;
-  for (let i = 0; i <= 12; i++) {
-    const t = hi - ((hi - b.thresholds.tMaybe) * i) / 12;
+  // the band widens geometrically downwards from the help band (in 1 - t)
+  for (let i = 1; i <= 16; i++) {
+    const t = 1 - (1 - hi) * 1.5 ** i;
+    if (t <= b.thresholds.tMaybe) break;
     const rep = replyOf(b, { ...b.split, tCheck: t }, b.data.shared);
     const rate = plain.filter((l) => rep(l) === 'check').length / Math.max(1, plain.length);
-    if (rate > 0.002) break;
+    if (rate > 0.01) break;
     chosen = t;
   }
   b.thresholds.tCheck = chosen;

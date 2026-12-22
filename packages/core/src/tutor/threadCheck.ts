@@ -196,7 +196,7 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
     }
     if (rules?.formula.length && (kind === 'react' || kind === 'open')) for (const f of rules.formula) if (new RegExp(`^\\s*${f}`, 'iu').test(l.text)) warn(`${where}: formula opening (/${f}/): "${l.text}"`);
     // sensitive wording in partner lines
-    const care = engine.read(l.text.replace(/\{\w+\}/g, 'X')).care;
+    const care = engine.readRulesOnly(l.text.replace(/\{\w+\}/g, 'X')).care;
     if (care) warn(`${where}: the partner line touches a sensitive topic (${care}); keep it to care: "${l.text}"`);
   }
   // opening repetition
