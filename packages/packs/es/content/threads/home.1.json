@@ -30,16 +30,16 @@
     ],
     "react": [
      [
-      "Mi piso es pequeño, pero tiene mucha luz.",
-      "My flat is small, but it has a lot of light.",
-      "Meine Wohnung ist klein, aber sie hat viel Licht.",
-      "我的公寓不大，但光线很好。"
+      "Yo vivo en un tercero sin ascensor. ¡Muchas escaleras!",
+      "I live on the third floor, no lift. So many stairs!",
+      "Ich wohne im dritten Stock ohne Aufzug. Viele Treppen!",
+      "我住四楼，没有电梯。楼梯可多了！"
      ],
      [
-      "Una casa se hace con el tiempo, cosa a cosa.",
-      "A home is made over time, piece by piece.",
-      "Ein Zuhause entsteht mit der Zeit, Stück für Stück.",
-      "家是一点一点慢慢变成的。"
+      "Mi piso es pequeño, pero entra mucho sol.",
+      "My flat is small, but it gets lots of sun.",
+      "Meine Wohnung ist klein, aber sie hat viel Sonne.",
+      "我的公寓很小，但阳光很多。"
      ]
     ],
     "next": "s1",
@@ -56,10 +56,10 @@
     ],
     "reactNeg": [
      [
-      "Vivir de alquiler tiene su parte buena: nada que arreglar.",
-      "Renting has a good side: nothing to repair.",
-      "Zur Miete zu wohnen hat auch etwas Gutes: nichts zu reparieren.",
-      "租房也有好处：什么都不用修。"
+      "Ah, vale. Cada casa es un mundo.",
+      "Ah, okay. Every home is its own world.",
+      "Ah, okay. Jedes Zuhause ist anders.",
+      "哦，这样。每个家都不一样。"
      ]
     ]
    },
@@ -89,96 +89,99 @@
      "id": "s1",
      "say": [
       [
-       "¿Cuántas habitaciones tiene?",
-       "How many rooms does it have?",
-       "Wie viele Zimmer hat es?",
-       "有几个房间？"
+       "¿Vives allí desde hace mucho tiempo?",
+       "Have you lived there for a long time?",
+       "Wohnst du schon lange dort?",
+       "你在那儿住很久了吗？"
       ]
      ],
      "again": [
       [
-       "¿Cuántos cuartos hay en total?",
-       "How many rooms are there in total?",
-       "Wie viele Zimmer gibt es insgesamt?",
-       "一共有几个房间？"
+       "¿Desde cuándo vives allí?",
+       "How long have you lived there?",
+       "Seit wann wohnst du dort?",
+       "你从什么时候开始住在那儿？"
       ]
      ],
      "expects": [
       {
-       "id": "few",
+       "id": "long",
        "examples": [
-        "una",
-        "dos",
-        "una habitación",
-        "dos habitaciones",
-        "solo una",
-        "dos cuartos",
-        "un dormitorio",
-        "pocas"
+        "sí",
+        "sí, mucho",
+        "desde siempre",
+        "desde hace diez años",
+        "muchos años",
+        "toda la vida",
+        "sí, cinco años",
+        "desde niño"
        ],
        "react": [
         [
-         "Compacto.",
-         "Compact.",
-         "Kompakt.",
-         "小巧。"
+         "¡Entonces conoces todos los ruidos de la casa!",
+         "Then you know every noise in the house!",
+         "Dann kennst du alle Geräusche im Haus!",
+         "那家里的各种声音你都熟了！"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "yes"
       },
       {
-       "id": "many",
+       "id": "short",
        "examples": [
-        "tres",
-        "cuatro",
-        "cinco",
-        "tres habitaciones",
-        "cuatro cuartos",
-        "muchas",
-        "seis",
-        "muchas habitaciones"
+        "no",
+        "no, un año",
+        "poco tiempo",
+        "desde hace un mes",
+        "unos meses",
+        "no mucho",
+        "es nuevo",
+        "desde este año"
        ],
        "react": [
         [
-         "¡Anda, qué lujo!",
-         "Well, what luxury!",
-         "Na, was für ein Luxus!",
-         "哇，真奢侈！"
+         "¡Todo nuevo! Yo el primer mes no encontraba nada.",
+         "All new! In my first month I could not find anything.",
+         "Alles neu! Ich habe im ersten Monat nichts gefunden.",
+         "一切都新鲜！我头一个月什么都找不到。"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "no"
       }
      ],
      "takes": [
-      "amount"
+      "yesno",
+      "time"
      ],
      "back": [
       [
-       "Mi piso tiene un dormitorio, un salón y una cocina.",
-       "My flat has a bedroom, a living room and a kitchen.",
-       "Meine Wohnung hat ein Schlafzimmer, ein Wohnzimmer und eine Küche.",
-       "我的公寓有一间卧室、一个客厅和一个厨房。"
+       "Yo vivo en mi piso desde hace cinco años.",
+       "I have lived in my flat for five years.",
+       "Ich wohne seit fünf Jahren in meiner Wohnung.",
+       "我在我的公寓住了五年了。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Ya me hago una idea.",
-       "I get the picture.",
-       "Ich kann es mir vorstellen.",
-       "我大概有数了。"
+       "Yo llevo cinco años en mi piso y todavía hay cajas.",
+       "I have been in my flat for five years and there are still boxes.",
+       "Ich bin seit fünf Jahren in meiner Wohnung und habe noch Kisten.",
+       "我在公寓住了五年，还有箱子没拆。"
       ],
       [
-       "En el mío, la cocina y el salón casi se tocan.",
-       "In mine, the kitchen and the living room almost touch.",
-       "Bei mir berühren sich Küche und Wohnzimmer fast.",
-       "我家厨房和客厅几乎挨在一起。"
+       "Ah, vale. A mí mi piso me gustó el primer día.",
+       "Ah, okay. I liked my flat from the first day.",
+       "Ah, okay. Mir hat meine Wohnung vom ersten Tag an gefallen.",
+       "哦，这样。我第一天就喜欢上了我的公寓。"
       ],
       [
-       "Con ese número ya se sabe cuánta gente cabe.",
-       "With that number you know how many people fit.",
-       "Mit dieser Zahl weiß man, wie viele hineinpassen.",
-       "有了这个数字，就知道能住几个人了。"
+       "Yo no quiero otra casa. Bueno, una con ascensor.",
+       "I do not want another home. Well, one with a lift.",
+       "Ich will keine andere Wohnung. Na ja, eine mit Aufzug.",
+       "我不想换房子。嗯，有电梯的可以考虑。"
       ]
      ]
     },
@@ -215,10 +218,10 @@
        ],
        "react": [
         [
-         "Gran sofá.",
-         "Great sofa.",
-         "Tolles Sofa.",
-         "好沙发。"
+         "¡Igual que yo! El sofá y yo somos amigos.",
+         "Same as me! The sofa and I are friends.",
+         "Genau wie ich! Das Sofa und ich sind Freunde.",
+         "跟我一样！沙发和我是好朋友。"
         ]
        ],
        "next": "@end"
@@ -237,10 +240,10 @@
        ],
        "react": [
         [
-         "Normal, es el refugio.",
-         "Normal, it is the refuge.",
-         "Normal, es ist der Rückzugsort.",
-         "正常，那是避风港。"
+         "¡Claro! La cama es muy buena amiga.",
+         "Of course! A bed is a very good friend.",
+         "Klar! Ein Bett ist ein sehr guter Freund.",
+         "当然！床是很好的朋友。"
         ]
        ],
        "next": "@end"
@@ -259,10 +262,10 @@
        ],
        "react": [
         [
-         "¡Cómo no!",
-         "Of course!",
-         "Natürlich!",
-         "当然！"
+         "¡Mmm! En la mía siempre hay café.",
+         "Mmm! In mine there is always coffee.",
+         "Mmm! In meiner gibt es immer Kaffee.",
+         "嗯！我的厨房里总有咖啡。"
         ]
        ],
        "next": "@end"
@@ -273,18 +276,33 @@
         "la terraza",
         "el balcón",
         "el jardín",
-        "el baño",
-        "el patio",
-        "el estudio",
-        "la oficina",
-        "el garaje"
+        "el patio"
        ],
        "react": [
         [
-         "Mira, qué original.",
-         "Look, how original.",
-         "Sieh an, wie originell.",
-         "瞧，真别致。"
+         "¡Qué bonito! Yo en el balcón tengo mis plantas.",
+         "How lovely! I have my plants on the balcony.",
+         "Wie schön! Ich habe meine Pflanzen auf dem Balkon.",
+         "真好！我阳台上有我的植物。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "el baño",
+        "el estudio",
+        "la oficina",
+        "el garaje",
+        "mi despacho"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Allí nadie molesta.",
+         "Ha ha! Nobody bothers you there.",
+         "Haha! Da stört dich niemand.",
+         "哈哈！在那儿没人打扰。"
         ]
        ],
        "next": "@end"
@@ -295,31 +313,31 @@
      ],
      "back": [
       [
-       "Yo prefiero el salón, con mi sofá y mis libros.",
-       "I prefer the living room, with my sofa and my books.",
-       "Ich mag das Wohnzimmer am liebsten, mit meinem Sofa und meinen Büchern.",
-       "我最喜欢客厅，有我的沙发和书。"
+       "A mí me gusta el salón, con mi sofá y mis libros.",
+       "I like the living room, with my sofa and my books.",
+       "Ich mag das Wohnzimmer, mit meinem Sofa und meinen Büchern.",
+       "我喜欢客厅，有沙发和我的书。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "¡Anda, mira!",
-       "Well, look!",
-       "Na sieh mal!",
-       "哟，瞧瞧！"
+       "Yo siempre estoy en el sofá con un libro.",
+       "I am always on the sofa with a book.",
+       "Ich bin immer mit einem Buch auf dem Sofa.",
+       "我总是在沙发上看书。"
       ],
       [
-       "Yo acabo siempre en el sofá, con una manta y un libro.",
-       "I always end up on the sofa, with a blanket and a book.",
-       "Ich lande immer auf dem Sofa, mit Decke und Buch.",
-       "我总是窝在沙发上，盖条毯子看书。"
+       "Ah, vale. Mi vecina siempre está en mi cocina.",
+       "Ah, okay. My neighbour is always in my kitchen.",
+       "Ah, okay. Meine Nachbarin ist immer in meiner Küche.",
+       "哦，这样。我邻居总在我家厨房里。"
       ],
       [
-       "Ahí se pasan muchas horas sin darse cuenta.",
-       "You spend many hours there without noticing.",
-       "Dort vergehen viele Stunden, ohne dass man es merkt.",
-       "在那儿一待就是好几个小时，浑然不觉。"
+       "Pues a mí me gusta el sol del salón por la mañana.",
+       "I like the sun in the living room in the morning.",
+       "Mir gefällt die Sonne im Wohnzimmer am Morgen.",
+       "我喜欢早上客厅里的阳光。"
       ]
      ]
     }
@@ -351,10 +369,10 @@
     ],
     "react": [
      [
-      "Yo tengo geranios y un poco de albahaca en el balcón.",
-      "I have geraniums and a little basil on the balcony.",
-      "Ich habe Geranien und etwas Basilikum auf dem Balkon.",
-      "我的阳台上有天竺葵和一点罗勒。"
+      "¡Me gusta! Yo tengo un balcón pequeño con geranios.",
+      "I like that! I have a small balcony with geraniums.",
+      "Das gefällt mir! Ich habe einen kleinen Balkon mit Geranien.",
+      "真喜欢！我有个小阳台，种着天竺葵。"
      ]
     ],
     "next": "s1",
@@ -369,10 +387,10 @@
     ],
     "reactNeg": [
      [
-      "Sin balcón, siempre queda la ventana.",
-      "Without a balcony, there is always the window.",
-      "Ohne Balkon bleibt immer das Fenster.",
-      "没有阳台，还有窗户。"
+      "Ah, vale. Y el mío es pequeño: una silla y yo.",
+      "Ah, okay. And mine is small: a chair and me.",
+      "Ah, okay. Und meiner ist klein: ein Stuhl und ich.",
+      "哦，这样。我的也很小：一把椅子加我。"
      ]
     ]
    },
@@ -402,18 +420,18 @@
      "id": "s1",
      "say": [
       [
-       "¿Dónde te gusta tomar el aire en casa?",
-       "Where do you like to get some fresh air at home?",
-       "Wo holst du zu Hause gern frische Luft?",
-       "在家你喜欢在哪里透透气？"
+       "¿Dónde te gusta más estar cuando hace sol?",
+       "Where do you like to be most when it is sunny?",
+       "Wo bist du am liebsten, wenn die Sonne scheint?",
+       "出太阳时，你最喜欢待在哪儿？"
       ]
      ],
      "again": [
       [
-       "¿Dónde estás mejor al aire libre?",
-       "Where are you best outdoors?",
-       "Wo bist du draußen am liebsten?",
-       "你在户外哪里最自在？"
+       "Hace sol. ¿Dónde te sientas?",
+       "It is sunny. Where do you sit?",
+       "Die Sonne scheint. Wo setzt du dich hin?",
+       "出太阳了。你坐在哪儿？"
       ]
      ],
      "expects": [
@@ -431,10 +449,10 @@
        ],
        "react": [
         [
-         "¡Qué gusto!",
-         "What a pleasure!",
-         "Wie schön!",
-         "真惬意！"
+         "¡Qué gusto! Un café, sol y nada más.",
+         "How lovely! A coffee, the sun and nothing else.",
+         "Herrlich! Ein Kaffee, Sonne und sonst nichts.",
+         "真舒服！一杯咖啡、阳光，别的都不要。"
         ]
        ],
        "next": "s2"
@@ -453,10 +471,10 @@
        ],
        "react": [
         [
-         "Con aire, vale.",
-         "With air, fine.",
-         "Mit Luft, gut.",
-         "有风就行。"
+         "¡Buen sitio! Y al lado tienes la cocina.",
+         "Good spot! And the kitchen is right there.",
+         "Guter Platz! Und die Küche ist gleich daneben.",
+         "好地方！旁边就是厨房。"
         ]
        ],
        "next": "s2"
@@ -475,10 +493,10 @@
        ],
        "react": [
         [
-         "Balcón callejero.",
-         "A street balcony.",
-         "Ein Straßenbalkon.",
-         "街上的阳台。"
+         "¡Claro! Con sol yo tampoco estoy en casa.",
+         "Of course! When it is sunny I am not at home either.",
+         "Klar! Bei Sonne bin ich auch nicht zu Hause.",
+         "当然！出太阳我也不在家待着。"
         ]
        ],
        "next": "s2"
@@ -492,28 +510,28 @@
        "Yo me siento en el balcón con un café.",
        "I sit on the balcony with a coffee.",
        "Ich setze mich mit einem Kaffee auf den Balkon.",
-       "我带着一杯咖啡坐在阳台上。"
+       "我端杯咖啡坐在阳台上。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Ah, bien.",
-       "Ah, good.",
-       "Ah, gut.",
-       "啊，不错。"
+       "Yo, con sol, desayuno en el balcón.",
+       "When it is sunny, I have breakfast on the balcony.",
+       "Bei Sonne frühstücke ich auf dem Balkon.",
+       "出太阳时，我在阳台上吃早饭。"
       ],
       [
-       "A mí me gusta el balcón cuando huele a albahaca mojada.",
-       "I like the balcony when it smells of wet basil.",
-       "Ich mag den Balkon, wenn er nach nassem Basilikum riecht.",
-       "阳台上有湿罗勒味时我最爱。"
+       "¡Mmm, sol! En Valencia hay mucho.",
+       "Mmm, sun! There is plenty of it in Valencia.",
+       "Mmm, Sonne! In Valencia gibt es viel davon.",
+       "嗯，阳光！瓦伦西亚多的是。"
       ],
       [
-       "Cualquier rincón con aire es un buen rincón.",
-       "Any corner with some air is a good corner.",
-       "Jede Ecke mit Luft ist eine gute Ecke.",
-       "只要有风，哪个角落都是好角落。"
+       "Ah, vale. Al gato de mi vecina le gusta mi balcón.",
+       "Ah, okay. My neighbour's cat likes my balcony.",
+       "Ah, okay. Die Katze meiner Nachbarin mag meinen Balkon.",
+       "哦，这样。邻居家的猫喜欢我的阳台。"
       ]
      ]
     },
@@ -551,10 +569,10 @@
        ],
        "react": [
         [
-         "Ya se nota.",
-         "You can tell.",
-         "Das merkt man.",
-         "看得出来。"
+         "¡Pues ven a mi balcón, por favor!",
+         "Then come to my balcony, please!",
+         "Dann komm bitte auf meinen Balkon!",
+         "那请你来我的阳台吧！"
         ]
        ],
        "next": "@end"
@@ -574,10 +592,10 @@
        ],
        "react": [
         [
-         "Hay plantas que no se mueren ni a propósito.",
-         "There are plants that do not die even on purpose.",
-         "Es gibt Pflanzen, die nicht mal mit Absicht eingehen.",
-         "有些植物你想弄死都难。"
+         "¡Ja, ja! Como yo. Pilar me ayuda con las mías.",
+         "Ha ha! Like me. Pilar helps me with mine.",
+         "Haha! Wie ich. Pilar hilft mir mit meinen.",
+         "哈哈！跟我一样。皮拉尔帮我照顾我的。"
         ]
        ],
        "next": "@end"
@@ -588,31 +606,31 @@
      ],
      "back": [
       [
-       "A mí se me secan las plantas si me voy de viaje.",
-       "My plants dry out if I go on a trip.",
-       "Meine Pflanzen vertrocknen, wenn ich verreise.",
-       "我一出门旅行，植物就干了。"
+       "Yo voy de viaje y mis plantas se secan. ¡Pobres!",
+       "I go on a trip and my plants dry out. Poor things!",
+       "Ich verreise, und meine Pflanzen vertrocknen. Die Armen!",
+       "我一出门旅行，植物就干了。真可怜！"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Pues sí.",
-       "Well, yes.",
-       "Na ja.",
-       "是啊。"
+       "Yo olvido el agua. Mis geranios son muy pacientes.",
+       "I forget the water. My geraniums are very patient.",
+       "Ich vergesse das Wasser. Meine Geranien sind sehr geduldig.",
+       "我老忘浇水。我的天竺葵很有耐心。"
       ],
       [
-       "Mis geranios aguantan casi todo, menos mis vacaciones.",
-       "My geraniums put up with almost everything, except my holidays.",
-       "Meine Geranien halten fast alles aus, nur nicht meinen Urlaub.",
-       "我的天竺葵什么都扛得住，除了我的假期。"
+       "Ya. Las plantas de Pilar son mucho más bonitas.",
+       "Right. Pilar's plants are much prettier.",
+       "Ja. Die Pflanzen von Pilar sind viel schöner.",
+       "嗯。皮拉尔的植物漂亮多了。"
       ],
       [
-       "Una planta regada a tiempo lo agradece.",
-       "A plant watered in time is grateful.",
-       "Eine rechtzeitig gegossene Pflanze ist dankbar.",
-       "按时浇水的植物会很感激。"
+       "Yo hablo con mis plantas. ¡No contestan!",
+       "I talk to my plants. They do not answer!",
+       "Ich rede mit meinen Pflanzen. Sie antworten nicht!",
+       "我跟我的植物说话。它们不回答！"
       ]
      ]
     }
@@ -643,10 +661,10 @@
     ],
     "react": [
      [
-      "Desde mi ventana veo tejados y un naranjo.",
-      "From my window I see roofs and an orange tree.",
-      "Aus meinem Fenster sehe ich Dächer und einen Orangenbaum.",
-      "从我的窗户能看到屋顶和一棵橙子树。"
+      "Yo veo tejados y un naranjo. Y al gato de Pilar.",
+      "I see roofs and an orange tree. And Pilar's cat.",
+      "Ich sehe Dächer und einen Orangenbaum. Und Pilars Katze.",
+      "我能看到屋顶和一棵橙树。还有皮拉尔的猫。"
      ]
     ],
     "next": "s1",
@@ -660,10 +678,10 @@
     ],
     "reactNeg": [
      [
-      "Una pared también es una vista, aunque más callada.",
-      "A wall is a view too, though a quieter one.",
-      "Eine Wand ist auch eine Aussicht, wenn auch eine stillere.",
-      "一面墙也是一种风景，只是安静些。"
+      "Ya. Desde mi baño yo solo veo una pared.",
+      "Right. From my bathroom I only see a wall.",
+      "Ja. Aus meinem Bad sehe ich nur eine Wand.",
+      "嗯。从我家浴室只能看到一面墙。"
      ]
     ]
    },
@@ -693,18 +711,18 @@
      "id": "s1",
      "say": [
       [
-       "¿Te gusta lo que ves?",
-       "Do you like what you see?",
-       "Gefällt dir, was du siehst?",
-       "你喜欢看到的景色吗？"
+       "¿Es una calle tranquila?",
+       "Is it a quiet street?",
+       "Ist es eine ruhige Straße?",
+       "那条街安静吗？"
       ]
      ],
      "again": [
       [
-       "¿Es una buena vista para ti?",
-       "Is it a good view for you?",
-       "Ist es für dich eine gute Aussicht?",
-       "对你来说是好风景吗？"
+       "¿Hay mucho ruido allí?",
+       "Is there a lot of noise there?",
+       "Ist es dort sehr laut?",
+       "那儿很吵吗？"
       ]
      ],
      "expects": [
@@ -714,19 +732,19 @@
        "examples": [
         "sí",
         "sí, mucho",
-        "me encanta",
-        "es muy bonita",
-        "sí, es preciosa",
-        "me gusta mucho",
         "claro",
-        "es bonita"
+        "es muy tranquila",
+        "sí, muy tranquila",
+        "tranquila",
+        "no hay ruido",
+        "bastante tranquila"
        ],
        "react": [
         [
-         "Qué envidia.",
-         "How enviable.",
-         "Wie beneidenswert.",
-         "好羡慕。"
+         "¡Qué envidia! Mi calle nunca duerme.",
+         "I am jealous! My street never sleeps.",
+         "Da bin ich neidisch! Meine Straße schläft nie.",
+         "真羡慕！我那条街从不睡觉。"
         ]
        ],
        "next": "s2"
@@ -737,19 +755,20 @@
        "examples": [
         "no",
         "no mucho",
-        "no me gusta",
-        "es fea",
-        "no, es aburrida",
         "regular",
-        "no es bonita",
-        "no mucho, la verdad"
+        "no mucho, la verdad",
+        "hay mucho ruido",
+        "mucho ruido",
+        "hay muchos coches",
+        "no, pasa mucha gente",
+        "es muy ruidosa"
        ],
        "react": [
         [
-         "Una planta en el alféizar, mira.",
-         "A plant on the sill, look.",
-         "Eine Pflanze auf dem Fensterbrett, schau.",
-         "窗台放盆植物，瞧。"
+         "¡Como la mía! Pero siempre hay algo para mirar.",
+         "Like mine! But there is always something to look at.",
+         "Wie meine! Aber es gibt immer was zu sehen.",
+         "跟我那条一样！不过总有东西可看。"
         ]
        ],
        "next": "s2"
@@ -761,31 +780,31 @@
      ],
      "back": [
       [
-       "A mí me encanta mi naranjo, sobre todo en primavera.",
-       "I love my orange tree, especially in spring.",
-       "Ich liebe meinen Orangenbaum, besonders im Frühling.",
-       "我很爱我的橙子树，尤其是春天。"
+       "La mía no. ¡Los camiones del mercado llegan muy temprano!",
+       "Mine is not. The market lorries arrive very early!",
+       "Meine nicht. Die Marktlaster kommen sehr früh!",
+       "我那条不安静。市场的卡车来得特别早！"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Vaya.",
-       "Well.",
-       "Tja.",
-       "哎呀。"
+       "Yo miro mucho a la gente de la calle.",
+       "I watch the people in the street a lot.",
+       "Ich schaue viel den Leuten auf der Straße zu.",
+       "我常看街上的人。"
       ],
       [
-       "De mi ventana, lo mejor es cuando huele a azahar.",
-       "From my window the best is when it smells of orange blossom.",
-       "An meinem Fenster ist es am schönsten, wenn es nach Orangenblüten duftet.",
-       "我窗外最好的时候是飘着橙花香的时候。"
+       "Ah, vale. Yo veo a mis vecinos con su ropa al sol.",
+       "Ah, okay. I see my neighbours and their washing in the sun.",
+       "Ah, okay. Ich sehe meine Nachbarn und ihre Wäsche in der Sonne.",
+       "哦，这样。我能看见邻居在太阳下晒衣服。"
       ],
       [
-       "Lo que se ve desde una ventana acaba siendo de uno.",
-       "What you see from a window ends up being yours.",
-       "Was man aus einem Fenster sieht, wird irgendwann einem selbst.",
-       "窗外的景色看久了就成了自己的。"
+       "En primavera mi ventana huele a flores de naranjo.",
+       "In spring my window smells of orange blossom.",
+       "Im Frühling duftet es an meinem Fenster nach Orangenblüten.",
+       "春天，我窗边有橙花的香味。"
       ]
      ]
     },
@@ -822,10 +841,10 @@
        ],
        "react": [
         [
-         "Con luz, más.",
-         "With light, more.",
-         "Mit Licht mehr.",
-         "有光看得多。"
+         "¡Como yo! Primero el café y luego la calle.",
+         "Like me! First coffee, then the street.",
+         "Wie ich! Erst der Kaffee, dann die Straße.",
+         "跟我一样！先喝咖啡，再看街景。"
         ]
        ],
        "next": "@end"
@@ -844,10 +863,10 @@
        ],
        "react": [
         [
-         "Las luces.",
-         "The lights.",
-         "Die Lichter.",
-         "那些灯光。"
+         "¡Qué bonito, con todas las luces!",
+         "How lovely, with all the lights!",
+         "Wie schön, mit all den Lichtern!",
+         "真美，到处是灯光！"
         ]
        ],
        "next": "@end"
@@ -859,17 +878,33 @@
         "los dos",
         "a todas horas",
         "siempre",
-        "depende",
-        "cuando puedo",
-        "casi nunca miro",
         "de día y de noche"
        ],
        "react": [
         [
-         "Cuando se puede.",
-         "When one can.",
-         "Wenn man kann.",
-         "有空时。"
+         "¡Ja, ja! Como el gato de mi vecina.",
+         "Ha ha! Like my neighbour's cat.",
+         "Haha! Wie die Katze meiner Nachbarin.",
+         "哈哈！跟我邻居的猫一样。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "casi nunca miro",
+        "casi nunca",
+        "nunca",
+        "no miro mucho",
+        "no tengo tiempo"
+       ],
+       "react": [
+        [
+         "Pues mañana mira un poco, con el café.",
+         "Then look out a little tomorrow, with your coffee.",
+         "Dann schau morgen ein bisschen raus, mit deinem Kaffee.",
+         "那明天喝咖啡时看一会儿吧。"
         ]
        ],
        "next": "@end"
@@ -880,31 +915,31 @@
      ],
      "back": [
       [
-       "Yo miro por la mañana, mientras me tomo el café.",
-       "I look in the morning, while I drink my coffee.",
-       "Ich schaue morgens hinaus, während ich meinen Kaffee trinke.",
-       "我早上喝咖啡的时候看。"
+       "Yo miro por la mañana, con mi café.",
+       "I look out in the morning, with my coffee.",
+       "Ich schaue morgens raus, mit meinem Kaffee.",
+       "我早上看，端着咖啡。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Total.",
-       "Right.",
-       "Eben.",
-       "就是。"
+       "Yo miro mucho cuando llueve.",
+       "I look out a lot when it rains.",
+       "Ich schaue viel raus, wenn es regnet.",
+       "下雨时我常往外看。"
       ],
       [
-       "Yo miro sobre todo cuando espero a que hierva el agua.",
-       "I mostly look while waiting for the water to boil.",
-       "Ich schaue vor allem, wenn ich auf kochendes Wasser warte.",
-       "我主要在等水烧开时看。"
+       "Ya. A mí a las siete me despierta el mercado.",
+       "Right. The market wakes me at seven.",
+       "Ja. Mich weckt um sieben der Markt.",
+       "嗯。七点市场的声音就把我吵醒了。"
       ],
       [
-       "Se nota que le dedicas tiempo a mirar.",
-       "You can tell you spend time looking.",
-       "Man merkt, dass du dir Zeit zum Schauen nimmst.",
-       "看得出你花时间看窗外。"
+       "Pilar mira todo el día. ¡Lo sabe todo!",
+       "Pilar looks out all day. She knows everything!",
+       "Pilar schaut den ganzen Tag raus. Sie weiß alles!",
+       "皮拉尔整天往外看。她什么都知道！"
       ]
      ]
     }
