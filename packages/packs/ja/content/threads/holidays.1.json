@@ -1,0 +1,1668 @@
+{
+ "version": 1,
+ "topic": "holidays",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "oshougatsu",
+   "level": "A1",
+   "title": [
+    "お正月",
+    "New Year",
+    "Neujahr",
+    "新年"
+   ],
+   "opener": {
+    "examples": [
+     "お正月が好きです",
+     "お正月は家族と過ごします",
+     "お正月は何もしません",
+     "お正月に実家に帰ります",
+     "お正月が楽しみです",
+     "おしょうがつがすきです",
+     "年末年始は休みです",
+     "新しい年が好きです"
+    ],
+    "react": [
+     [
+      "お正月の話ですね。",
+      "A New Year talk.",
+      "Es geht um Neujahr.",
+      "聊聊新年呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "お正月",
+      "おしょうがつ",
+      "年末年始",
+      "新年",
+      "新しい年",
+      "年越し"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どこで過ごしますか？",
+       "Where do you spend it?",
+       "Wo verbringst du es?",
+       "在哪里过？"
+      ]
+     ],
+     "again": [
+      [
+       "お正月は、どこで過ごしますか？",
+       "Where do you spend New Year?",
+       "Wo verbringst du Neujahr?",
+       "新年在哪里过？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "家です",
+        "自分の家です",
+        "家でゆっくりします",
+        "うちです",
+        "家にいます",
+        "いえです",
+        "家で過ごします",
+        "自分の家"
+       ],
+       "react": [
+        [
+         "家でゆっくりするのも、いいお正月ですね。",
+         "A relaxed New Year at home is good.",
+         "Ein gemütliches Neujahr zu Hause ist schön.",
+         "在家悠闲，也是好新年。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "実家です",
+        "親の家です",
+        "家族のところです",
+        "故郷です",
+        "おじいちゃんの家です",
+        "じっかです",
+        "田舎です",
+        "親の家",
+        "家族のところ",
+        "おじいちゃんの家",
+        "じっか"
+       ],
+       "react": [
+        [
+         "実家に帰ると、ほっとしますね。",
+         "Going to the family home brings relief.",
+         "Im Elternhaus fühlt man sich geborgen.",
+         "回老家，会安心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "trip",
+       "examples": [
+        "旅行です",
+        "旅行に行きます",
+        "海外です",
+        "温泉です",
+        "友だちの家です",
+        "出かけます",
+        "遠くです",
+        "友だちの家"
+       ],
+       "react": [
+        [
+         "お正月に出かけるのも、特別ですね。",
+         "Going out at New Year is special too.",
+         "Zu Neujahr zu verreisen ist auch besonders.",
+         "新年出门，也很特别。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、家で、お雑煮を食べて、神社に行きます。",
+       "At home I eat ozoni and visit a shrine.",
+       "Zu Hause esse ich Ozoni und besuche einen Schrein.",
+       "我在家吃杂煮，然后去神社。"
+      ]
+     ],
+     "taken": [
+      [
+       "お餅の入ったお雑煮は、うちの味です。",
+       "Ozoni with mochi is the taste of my house.",
+       "Ozoni mit Mochi ist der Geschmack meines Zuhauses.",
+       "放年糕的杂煮，是我家的味道。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "お正月らしい食べ物は、ありますか？",
+       "Is there a typical New Year food?",
+       "Gibt es ein typisches Neujahrsessen?",
+       "有新年特有的食物吗？"
+      ]
+     ],
+     "again": [
+      [
+       "お正月は、どんな料理を食べますか？",
+       "What food do you eat at New Year?",
+       "Was isst du zu Neujahr?",
+       "新年吃什么菜？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "osechi",
+       "examples": [
+        "おせちです",
+        "おせち料理です",
+        "重箱の料理です",
+        "おせちを食べます",
+        "おせちとお餅です",
+        "おせちです。",
+        "黒豆です",
+        "おせち",
+        "おせち料理",
+        "重箱の料理",
+        "おせちとお餅"
+       ],
+       "react": [
+        [
+         "おせちは、見た目もきれいですよね。",
+         "Osechi looks beautiful too.",
+         "Osechi sieht auch schön aus.",
+         "年菜，外观也好看。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "mochi",
+       "examples": [
+        "お餅です",
+        "お雑煮です",
+        "お餅を焼きます",
+        "雑煮です",
+        "もちです",
+        "お餅を食べます",
+        "きなこ餅です",
+        "お雑煮",
+        "きなこ餅"
+       ],
+       "react": [
+        [
+         "お餅は、お正月の味ですね。",
+         "Mochi is the taste of New Year.",
+         "Mochi schmeckt nach Neujahr.",
+         "年糕，是新年的味道。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "いつもの料理です",
+        "ごちそうです",
+        "肉です",
+        "ラーメンです",
+        "そばです",
+        "ケーキです",
+        "いろいろです",
+        "いつもの料理",
+        "ごちそう",
+        "ラーメン",
+        "ケーキ",
+        "いろいろ"
+       ],
+       "react": [
+        [
+         "いつもの料理も、家族といっしょなら、特別ですね。",
+         "Even usual dishes are special with family.",
+         "Auch gewohnte Gerichte sind mit der Familie besonders.",
+         "平常的菜，和家人一起也特别。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、黒豆を、少しずつ食べるのが好きです。",
+       "I like eating black beans little by little.",
+       "Ich esse gern nach und nach schwarze Bohnen.",
+       "我喜欢一点一点吃黑豆。"
+      ]
+     ],
+     "taken": [
+      [
+       "甘くて、お茶によく合います。",
+       "Sweet, and a good match with tea.",
+       "Süß und passt gut zum Tee.",
+       "甜甜的，很配茶。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "お正月に、新しくすることは、ありますか？",
+       "Do you start anything new at New Year?",
+       "Fängst du zu Neujahr etwas Neues an?",
+       "新年有想新做的事吗？"
+      ]
+     ],
+     "again": [
+      [
+       "新しい年に、やってみたいことは、ありますか？",
+       "Anything you want to try in the new year?",
+       "Gibt es etwas, das du im neuen Jahr probieren willst?",
+       "新的一年，有想尝试的事吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、あります",
+        "はい",
+        "あります",
+        "いくつかあります",
+        "決めています",
+        "新しいことをします",
+        "もくひょうがあります"
+       ],
+       "react": [
+        [
+         "新しい年に目標があると、わくわくしますね。",
+         "Goals for a new year are exciting.",
+         "Ziele für ein neues Jahr machen neugierig.",
+         "新年有目标，会很期待。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "ありません",
+        "特にありません",
+        "決めていません",
+        "いつも通りです",
+        "なにもありません",
+        "あまり決めません",
+        "いつも通り"
+       ],
+       "react": [
+        [
+         "いつも通りの年も、すてきですね。",
+         "A usual year is lovely too.",
+         "Ein ganz gewöhnliches Jahr ist auch schön.",
+         "平常的一年，也很好。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、庭の梅が咲くのを、毎年、楽しみにしています。",
+       "Every year I look forward to my plum blossoming.",
+       "Jedes Jahr freue ich mich auf die Pflaumenblüte.",
+       "我每年都期待院子里的梅花开。"
+      ]
+     ],
+     "taken": [
+      [
+       "新しい年の、最初の花です。",
+       "It is the first flower of the new year.",
+       "Es ist die erste Blume des neuen Jahres.",
+       "是新年的第一朵花。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tanjoubi",
+   "level": "A1",
+   "title": [
+    "誕生日",
+    "A birthday",
+    "Ein Geburtstag",
+    "生日"
+   ],
+   "opener": {
+    "examples": [
+     "誕生日は来月です",
+     "もうすぐ誕生日です",
+     "昨日は私の誕生日でした",
+     "誕生日が好きです",
+     "友だちの誕生日です",
+     "たんじょうびはあしたです",
+     "誕生日にケーキを食べます",
+     "誕生日を祝いました"
+    ],
+    "react": [
+     [
+      "誕生日ですね。",
+      "A birthday.",
+      "Ein Geburtstag.",
+      "是生日呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "誕生日",
+      "たんじょうび",
+      "バースデー",
+      "お誕生日",
+      "祝い"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どうやって、祝いますか？",
+       "How do you celebrate?",
+       "Wie feierst du?",
+       "怎么庆祝？"
+      ]
+     ],
+     "again": [
+      [
+       "誕生日の日は、何をして過ごしますか？",
+       "What do you do on your birthday?",
+       "Was machst du an deinem Geburtstag?",
+       "生日那天做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "party",
+       "examples": [
+        "パーティーをします",
+        "友だちと祝います",
+        "みんなで集まります",
+        "家族と祝います",
+        "お祝いをします",
+        "ぱーてぃーです",
+        "みんなで食べます",
+        "ぱーてぃー"
+       ],
+       "react": [
+        [
+         "みんなで祝うと、にぎやかでいいですね。",
+         "Celebrating together is lively and good.",
+         "Gemeinsam zu feiern ist lebhaft und schön.",
+         "大家一起庆祝，热闹又好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "静かに過ごします",
+        "ひとりで過ごします",
+        "家でのんびりします",
+        "特別なことはしません",
+        "いつもと同じです",
+        "しずかです",
+        "ゆっくりします",
+        "いつもと同じ",
+        "しずか"
+       ],
+       "react": [
+        [
+         "静かな誕生日も、すてきですね。",
+         "A quiet birthday is lovely too.",
+         "Ein ruhiger Geburtstag ist auch schön.",
+         "安静的生日，也很好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "meal",
+       "examples": [
+        "おいしいものを食べます",
+        "レストランに行きます",
+        "ごはんを食べに行きます",
+        "ケーキを食べます",
+        "好きな料理を作ります",
+        "ごちそうです",
+        "外食です",
+        "ごちそう"
+       ],
+       "react": [
+        [
+         "誕生日のごちそうは、特別ですよね。",
+         "A birthday meal is special.",
+         "Das Geburtstagsessen ist etwas Besonderes.",
+         "生日的大餐，很特别。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、誕生日の朝に、いつもより、おいしいお茶をいれます。",
+       "On my birthday morning I brew better tea than usual.",
+       "An meinem Geburtstagsmorgen koche ich einen besonders guten Tee.",
+       "我生日的早上，会泡比平时更好喝的茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "自分へのプレゼントです。",
+       "It is a present for myself.",
+       "Es ist ein Geschenk an mich selbst.",
+       "算是送给自己的礼物。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "プレゼントは、もらいますか？",
+       "Do you get presents?",
+       "Bekommst du Geschenke?",
+       "会收到礼物吗？"
+      ]
+     ],
+     "again": [
+      [
+       "誕生日に、何かもらいますか？",
+       "Do you receive anything on your birthday?",
+       "Bekommst du etwas zum Geburtstag?",
+       "生日会收到什么吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、もらいます",
+        "はい",
+        "もらいます",
+        "プレゼントをもらいます",
+        "花をもらいます",
+        "手紙をもらいます",
+        "カードをもらいます"
+       ],
+       "react": [
+        [
+         "もらうと、うれしいですよね。",
+         "Receiving is a joy.",
+         "Etwas zu bekommen ist schön.",
+         "收到，真开心。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "もらいません",
+        "ありません",
+        "あまりもらいません",
+        "メッセージだけです",
+        "言葉だけです",
+        "お祝いの言葉だけです",
+        "メッセージだけ",
+        "言葉だけ",
+        "お祝いの言葉だけ"
+       ],
+       "react": [
+        [
+         "お祝いの言葉だけでも、心に残りますね。",
+         "Even words of congratulation stay in the heart.",
+         "Schon Glückwünsche bleiben im Herzen.",
+         "光是祝福的话，也会留在心里。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、近所の人から、小さなお菓子をもらいます。",
+       "From neighbours I get little sweets.",
+       "Von Nachbarn bekomme ich kleine Süßigkeiten.",
+       "我会收到邻居送的小点心。"
+      ]
+     ],
+     "taken": [
+      [
+       "それが、毎年のうれしい習慣です。",
+       "That is a happy yearly habit.",
+       "Das ist eine schöne Gewohnheit jedes Jahr.",
+       "那是每年让人高兴的习惯。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "友だちの誕生日は、どうしますか？",
+       "What about friends' birthdays?",
+       "Und die Geburtstage von Freunden?",
+       "朋友的生日怎么办？"
+      ]
+     ],
+     "again": [
+      [
+       "友だちの誕生日には、何をしますか？",
+       "What do you do on a friend's birthday?",
+       "Was machst du am Geburtstag eines Freundes?",
+       "朋友生日时做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "gift",
+       "examples": [
+        "プレゼントをあげます",
+        "贈り物をします",
+        "花をあげます",
+        "お菓子をあげます",
+        "カードを書きます",
+        "おくりものです",
+        "小さなものをあげます",
+        "おくりもの"
+       ],
+       "react": [
+        [
+         "相手を思って選ぶのが、楽しいですよね。",
+         "Choosing with the person in mind is fun.",
+         "Etwas für die andere Person auszusuchen macht Freude.",
+         "想着对方挑选，很有乐趣。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "msg",
+       "examples": [
+        "メッセージを送ります",
+        "電話します",
+        "連絡します",
+        "言葉を送ります",
+        "メールします",
+        "めっせーじです",
+        "おめでとうと言います",
+        "めっせーじ"
+       ],
+       "react": [
+        [
+         "言葉を送るのも、うれしい贈り物ですね。",
+         "Sending words is a lovely gift.",
+         "Worte zu schicken ist auch ein schönes Geschenk.",
+         "送上话语，也是很好的礼物。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "meet",
+       "examples": [
+        "会って祝います",
+        "いっしょに食べます",
+        "みんなで集まります",
+        "お祝いをします",
+        "食事に行きます",
+        "あいます",
+        "パーティーに行きます"
+       ],
+       "react": [
+        [
+         "会ってお祝いするのが、いちばんですね。",
+         "Celebrating in person is best.",
+         "Persönlich zu feiern ist das Beste.",
+         "见面庆祝，最好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、友だちの誕生日に、手書きのカードを送ります。",
+       "For a friend's birthday I send a handwritten card.",
+       "Zum Geburtstag einer Freundin schicke ich eine handgeschriebene Karte.",
+       "朋友生日时，我寄手写的卡片。"
+      ]
+     ],
+     "taken": [
+      [
+       "字は下手ですが、気持ちは伝わります。",
+       "My handwriting is poor, but the feeling gets across.",
+       "Meine Schrift ist schlecht, aber das Gefühl kommt an.",
+       "字虽然不好，心意能传达。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matsuri",
+   "level": "A2",
+   "title": [
+    "お祭り",
+    "A festival",
+    "Ein Fest",
+    "庙会"
+   ],
+   "opener": {
+    "examples": [
+     "お祭りに行きました",
+     "お祭りが好きです",
+     "夏のお祭りに行きました",
+     "お祭りで踊りました",
+     "お祭りを見に行きます",
+     "おまつりにいきました",
+     "近所のお祭りが好きです",
+     "お祭りの屋台が好きです"
+    ],
+    "react": [
+     [
+      "お祭りですね。にぎやかそうです。",
+      "A festival, sounds lively.",
+      "Ein Fest, klingt lebhaft.",
+      "是庙会呢，听着很热闹。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "お祭り",
+      "おまつり",
+      "祭り",
+      "屋台",
+      "神輿",
+      "盆踊り",
+      "まつり"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんなお祭りですか？",
+       "What kind of festival?",
+       "Was für ein Fest?",
+       "是什么样的庙会？"
+      ]
+     ],
+     "again": [
+      [
+       "お祭りでは、何をしますか？",
+       "What do you do at a festival?",
+       "Was macht man auf einem Fest?",
+       "在庙会上做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "stall",
+       "examples": [
+        "屋台を回ります",
+        "屋台で食べます",
+        "食べ歩きをします",
+        "食べ物を買います",
+        "かき氷を食べます",
+        "やたいです",
+        "遊びのお店に行きます",
+        "やたい"
+       ],
+       "react": [
+        [
+         "屋台を回るのは、お祭りの楽しみですね。",
+         "Strolling the stalls is a festival joy.",
+         "Das Bummeln an den Ständen ist die Freude am Fest.",
+         "逛摊位，是庙会的乐趣。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dance",
+       "examples": [
+        "踊ります",
+        "音楽を聞きます",
+        "太鼓を聞きます",
+        "行列を見ます",
+        "神輿を見ます",
+        "おどります",
+        "みんなで歌います"
+       ],
+       "react": [
+        [
+         "体を動かすと、お祭りの空気に入れますね。",
+         "Moving the body brings you into the mood.",
+         "Wer sich bewegt, taucht in die Festatmosphäre ein.",
+         "动起来，就融进庙会的气氛了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "watch",
+       "examples": [
+        "見るだけです",
+        "歩くだけです",
+        "人を見ます",
+        "写真を撮ります",
+        "ゆっくり見ます",
+        "ながめます",
+        "友だちと話します",
+        "見るだけ",
+        "歩くだけ"
+       ],
+       "react": [
+        [
+         "見るだけでも、気分が上がりますよね。",
+         "Even just looking lifts the mood.",
+         "Schon das Zuschauen hebt die Stimmung.",
+         "光看看，心情也会好起来。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、遠くから聞こえる太鼓の音が、好きです。",
+       "I like the drum sound heard from afar.",
+       "Ich mag den Trommelklang, der aus der Ferne herüberhallt.",
+       "我喜欢远处传来的鼓声。"
+      ]
+     ],
+     "taken": [
+      [
+       "家の庭から、音だけ聞くこともあります。",
+       "Sometimes I listen only to the sound from my garden.",
+       "Manchmal höre ich nur den Klang von meinem Garten aus.",
+       "有时，我从院子里只听声音。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "夜ですか、昼ですか？",
+       "At night or in the day?",
+       "Nachts oder tagsüber?",
+       "是晚上还是白天？"
+      ]
+     ],
+     "again": [
+      [
+       "お祭りは、昼と夜と、どちらが好きですか？",
+       "Day or night, which do you prefer for a festival?",
+       "Magst du Feste lieber tagsüber oder nachts?",
+       "庙会喜欢白天还是晚上？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "night",
+       "examples": [
+        "夜です",
+        "夜のほうです",
+        "夜が好きです",
+        "暗くなってからです",
+        "ライトがきれいです",
+        "よるです",
+        "夜の屋台です",
+        "夜のほう",
+        "夜が好き",
+        "暗くなってから",
+        "ライトがきれい",
+        "夜の屋台"
+       ],
+       "react": [
+        [
+         "夜の明かりは、きれいですよね。",
+         "Night lights are beautiful.",
+         "Die Lichter in der Nacht sind schön.",
+         "夜晚的灯光，很美。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "day",
+       "examples": [
+        "昼です",
+        "昼のほうです",
+        "昼が好きです",
+        "明るいうちです",
+        "午前中です",
+        "ひるです",
+        "昼の行列です",
+        "昼のほう",
+        "昼が好き",
+        "明るいうち",
+        "午前中",
+        "昼の行列"
+       ],
+       "react": [
+        [
+         "昼の祭りは、明るくて元気ですね。",
+         "A daytime festival is bright and lively.",
+         "Ein Fest bei Tag ist hell und munter.",
+         "白天的庙会，明亮又有活力。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "どちらも好きです",
+        "両方です",
+        "どっちでもです",
+        "一日中です",
+        "どちらもです",
+        "朝から夜までです",
+        "全部です",
+        "どちらも好き",
+        "どっちでも",
+        "一日中",
+        "どちらも",
+        "朝から夜まで"
+       ],
+       "react": [
+        [
+         "一日中楽しめるなんて、元気ですね。",
+         "Enjoying all day, so energetic.",
+         "Den ganzen Tag zu genießen, wie vital.",
+         "玩一整天，真有精神。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、夕方の、日が沈むころの祭りが好きです。",
+       "I like festivals at dusk, when the sun sets.",
+       "Am liebsten mag ich Feste in der Abenddämmerung.",
+       "我喜欢傍晚日落时分的庙会。"
+      ]
+     ],
+     "taken": [
+      [
+       "昼と夜の間の色が、きれいです。",
+       "The colour between day and night is pretty.",
+       "Die Farbe zwischen Tag und Nacht ist schön.",
+       "昼夜之间的颜色，很美。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "だれと行きますか？",
+       "Who do you go with?",
+       "Mit wem gehst du?",
+       "和谁去？"
+      ]
+     ],
+     "again": [
+      [
+       "お祭りには、だれと行きますか？",
+       "Who do you go to festivals with?",
+       "Mit wem gehst du zu Festen?",
+       "庙会和谁去？"
+      ]
+     ],
+     "takes": [
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "家族です",
+        "子どもです",
+        "親です",
+        "家族と行きます",
+        "兄弟です",
+        "かぞくです",
+        "みんなです",
+        "子ども",
+        "かぞく",
+        "みんな"
+       ],
+       "react": [
+        [
+         "家族で行くと、思い出になりますね。",
+         "Going with family makes memories.",
+         "Mit der Familie zu gehen schafft Erinnerungen.",
+         "和家人去，会成回忆。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちです",
+        "友だちと行きます",
+        "仲間です",
+        "同僚です",
+        "恋人です",
+        "ともだちです",
+        "近所の人です",
+        "友だち",
+        "ともだち",
+        "近所の人"
+       ],
+       "react": [
+        [
+         "友だちと歩くと、話が尽きませんね。",
+         "Walking with friends, talk never ends.",
+         "Mit Freunden spazierend hat man immer Gesprächsstoff.",
+         "和朋友走着，话说不完。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人で行きます",
+        "ひとりで見ます",
+        "ひとりが好きです",
+        "だれとも行きません",
+        "自分だけです",
+        "ひとりでぶらぶらします",
+        "ひとり",
+        "ひとりが好き",
+        "自分だけ"
+       ],
+       "react": [
+        [
+         "ひとりで好きなように回るのも、いいですよね。",
+         "Wandering alone as you like is good.",
+         "Allein nach Lust zu bummeln ist auch schön.",
+         "一个人随意逛，也不错。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、近所の人と、行くことが多いです。",
+       "I often go with neighbours.",
+       "Ich gehe oft mit Nachbarn.",
+       "我多半和邻居一起去。"
+      ]
+     ],
+     "taken": [
+      [
+       "知っている顔に会うと、ほっとします。",
+       "Meeting familiar faces is a relief.",
+       "Bekannte Gesichter zu treffen beruhigt.",
+       "遇到熟悉的面孔，就安心。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hanabi",
+   "level": "A2",
+   "title": [
+    "花火",
+    "Fireworks",
+    "Feuerwerk",
+    "烟花"
+   ],
+   "opener": {
+    "examples": [
+     "花火を見ました",
+     "花火が好きです",
+     "夏に花火を見に行きます",
+     "花火大会に行きました",
+     "手持ち花火をしました",
+     "はなびをみました",
+     "花火の音が好きです",
+     "友だちと花火をしました"
+    ],
+    "react": [
+     [
+      "花火ですね。夏の思い出ですね。",
+      "Fireworks, a summer memory.",
+      "Feuerwerk, eine Sommererinnerung.",
+      "烟花呢，是夏天的回忆。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "花火",
+      "はなび",
+      "打ち上げ",
+      "線香花火",
+      "手持ち花火",
+      "花火大会"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どこで見ましたか？",
+       "Where did you watch?",
+       "Wo hast du zugesehen?",
+       "在哪里看的？"
+      ]
+     ],
+     "again": [
+      [
+       "花火は、どこで見ましたか？",
+       "Where did you watch the fireworks?",
+       "Wo hast du das Feuerwerk gesehen?",
+       "烟花在哪里看的？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "crowd",
+       "examples": [
+        "会場です",
+        "大きな会場です",
+        "たくさん人がいる所です",
+        "川のそばです",
+        "海のそばです",
+        "かいじょうです",
+        "近くの会場です",
+        "大きな会場",
+        "たくさん人がいる所",
+        "川のそば",
+        "海のそば",
+        "かいじょう",
+        "近くの会場"
+       ],
+       "react": [
+        [
+         "会場で見ると、音も体に響きますね。",
+         "On site, the sound resonates in the body.",
+         "Vor Ort hallt der Klang im Körper wider.",
+         "在现场看，声音能震到身体。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "家です",
+        "ベランダです",
+        "窓からです",
+        "家の屋上です",
+        "自分の部屋です",
+        "うちです",
+        "庭です",
+        "ベランダ",
+        "窓から",
+        "家の屋上",
+        "自分の部屋"
+       ],
+       "react": [
+        [
+         "家から見える花火は、ぜいたくですね。",
+         "Fireworks seen from home are a luxury.",
+         "Feuerwerk von zu Hause aus zu sehen ist ein Luxus.",
+         "在家就能看到的烟花，是奢侈。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "公園です",
+        "近所の公園です",
+        "広場です",
+        "道です",
+        "小さな会場です",
+        "こうえんです",
+        "友だちの家の前です",
+        "近所の公園",
+        "小さな会場",
+        "こうえん",
+        "友だちの家の前"
+       ],
+       "react": [
+        [
+         "近所の花火は、気楽でいいですね。",
+         "Neighbourhood fireworks are easy and nice.",
+         "Feuerwerk in der Nachbarschaft ist ungezwungen und schön.",
+         "附近的烟花，轻松又好。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、遠くから、小さく見える花火が好きです。",
+       "I like fireworks seen small from far away.",
+       "Ich mag Feuerwerk, das aus der Ferne klein aussieht.",
+       "我喜欢远处看到的小小的烟花。"
+      ]
+     ],
+     "taken": [
+      [
+       "音は、あとから、ゆっくり届きます。",
+       "The sound arrives slowly afterwards.",
+       "Der Ton kommt erst danach, ganz langsam.",
+       "声音，过一会儿才慢慢传来。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "何を着て行きましたか？",
+       "What did you wear?",
+       "Was hast du getragen?",
+       "穿了什么去？"
+      ]
+     ],
+     "again": [
+      [
+       "花火のときは、何を着ますか？",
+       "What do you wear for fireworks?",
+       "Was ziehst du zum Feuerwerk an?",
+       "看烟花时穿什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "yukata",
+       "examples": [
+        "浴衣です",
+        "ゆかたです",
+        "着物です",
+        "浴衣を着ます",
+        "きものです",
+        "浴衣を着て行きました",
+        "下駄です",
+        "ゆかた",
+        "きもの"
+       ],
+       "react": [
+        [
+         "浴衣は、夏の花火に、よく似合いますね。",
+         "A yukata suits summer fireworks well.",
+         "Ein Yukata passt gut zum Sommerfeuerwerk.",
+         "浴衣，和夏天的烟花很配。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "light",
+       "examples": [
+        "軽い服です",
+        "Tシャツです",
+        "半袖です",
+        "涼しい服です",
+        "ふつうの服です",
+        "いつもの服です",
+        "サンダルです",
+        "軽い服",
+        "Tシャツ",
+        "涼しい服",
+        "ふつうの服",
+        "いつもの服",
+        "サンダル"
+       ],
+       "react": [
+        [
+         "涼しい服は、夏の夜に気楽ですね。",
+         "Cool clothes are easy on summer nights.",
+         "Luftige Kleidung ist in Sommernächten bequem.",
+         "凉快的衣服，夏夜里轻松。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "warm",
+       "examples": [
+        "上着です",
+        "長袖です",
+        "羽織りものです",
+        "ジャケットです",
+        "暖かい服です",
+        "うわぎです",
+        "ストールです",
+        "羽織りもの",
+        "ジャケット",
+        "暖かい服",
+        "うわぎ",
+        "ストール"
+       ],
+       "react": [
+        [
+         "夜は、風が冷たいこともありますね。",
+         "Night breezes can be cool.",
+         "Nachts kann der Wind kühl sein.",
+         "夜里风有时会凉。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、浴衣を、年に一回だけ、着ます。",
+       "I wear a yukata only once a year.",
+       "Ich trage nur einmal im Jahr einen Yukata.",
+       "我一年只穿一次浴衣。"
+      ]
+     ],
+     "taken": [
+      [
+       "帯を結ぶと、背筋が伸びます。",
+       "Tying the obi straightens my back.",
+       "Wenn ich den Obi binde, richte ich mich auf.",
+       "系上腰带，背就挺直了。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "手持ち花火も、好きですか？",
+       "Do you like small hand fireworks too?",
+       "Magst du auch Handfeuerwerk?",
+       "也喜欢手持烟花吗？"
+      ]
+     ],
+     "again": [
+      [
+       "小さな花火で、遊んだことはありますか？",
+       "Have you played with small fireworks?",
+       "Hast du mit kleinem Feuerwerk gespielt?",
+       "玩过小烟花吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、あります",
+        "はい",
+        "あります",
+        "よくやりました",
+        "毎年やります",
+        "子どものころやりました",
+        "やったことがあります"
+       ],
+       "react": [
+        [
+         "小さな花火の光は、静かできれいですよね。",
+         "The light of small fireworks is quiet and pretty.",
+         "Das Licht kleiner Feuerwerke ist still und schön.",
+         "小烟花的光，安静又漂亮。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "ありません",
+        "ないです",
+        "やったことがありません",
+        "見るだけです",
+        "あまりやりません",
+        "まだです",
+        "見るだけ"
+       ],
+       "react": [
+        [
+         "今度、ぜひ、やってみてください。",
+         "Do try it sometime.",
+         "Probier es doch einmal.",
+         "下次一定要试试。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、線香花火の、最後の小さな玉が、好きです。",
+       "I like the last small bead of a sparkler.",
+       "Ich mag die letzte kleine Kugel beim Wunderkerzenfeuerwerk.",
+       "我喜欢线香花火最后的小火球。"
+      ]
+     ],
+     "taken": [
+      [
+       "落ちるまで、みんな静かになります。",
+       "Everybody grows quiet until it falls.",
+       "Bis sie fällt, werden alle still.",
+       "直到它落下，大家都会安静。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
