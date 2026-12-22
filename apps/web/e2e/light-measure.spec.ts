@@ -99,7 +99,11 @@ for (const [lang, level] of [['es', 'beginner'], ['fr', 'beginner'], ['ja', 'beg
     await page.waitForTimeout(1500);
     await cdp.send('HeapProfiler.collectGarbage');
     const afterPhraseHeap = (await cdp.send('Performance.getMetrics')).metrics.find((x) => x.name === 'JSHeapUsedSize')!.value;
-    const row = { lang, afterStart, afterLesson, heapBytes: heap, transferStart, transferTotal: transfer, byKind, phrase: { ms: phraseMs, heapOpen: phraseHeap, heapClosed: afterPhraseHeap, transfer: phraseTransfer } };
+    // ADR-0097: a Revise round (the full unit index picks, the pieces it needs are fetched in one batch)
+    await page.evaluate((l) => (location.hash = `#/revise/${l}`), lang);
+    await page.locator('[data-testid="revise-card"], [data-testid="revise-nothing"], [data-testid="needs-internet"]').first().waitFor({ timeout: 60_000 });
+    const afterRevise = await snapshot(page);
+    const row = { lang, afterRevise, afterStart, afterLesson, heapBytes: heap, transferStart, transferTotal: transfer, byKind, phrase: { ms: phraseMs, heapOpen: phraseHeap, heapClosed: afterPhraseHeap, transfer: phraseTransfer } };
     const all = existsSync(OUT!) ? (JSON.parse(readFileSync(OUT!, 'utf8')) as unknown[]) : [];
     writeFileSync(OUT!, JSON.stringify([...all.filter((x) => (x as { lang: string }).lang !== lang), row], null, 1));
   });
