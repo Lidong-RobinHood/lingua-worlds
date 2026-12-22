@@ -20,6 +20,7 @@ test('partner (ES): sound first, help in steps, finish a dialogue offline, axe a
   await expect(page.getByTestId('partner-open')).toBeVisible();
   await expect(page.getByTestId('consent-sheet')).toHaveCount(0);
   await page.getByTestId('partner-open').click();
+  await page.getByTestId('call-situations').click();
   await page.getByTestId(`partner-card-${dialogue.id}`).click();
   await expect(page.getByTestId('partner-intro')).toBeVisible();
   await axe(page);

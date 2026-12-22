@@ -188,7 +188,11 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
     setRead(false);
     setSubsWanted(false);
     setMode('call');
-    talk.restart();
+    setSaid('');
+    setHeard(null);
+    setSec(0);
+    talk.hush();
+    talk.start(); // straight into the next call: a new engine, a new first line
   }
   function typing(v: string) {
     setDraft(v);
@@ -486,7 +490,7 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
           )}
           {dangerBlock}
           {subs.text && !danger && lines.length > 0 && (
-            <button type="button" className="call-bubble" data-testid="call-bubble" aria-label={`${tp('call.said', { name })}: ${bubbleLines.join(' ')}. ${tp('call.tapMeaning')}`} onClick={() => setMeaning((v) => !v)}>
+            <button type="button" className="call-bubble" data-testid="call-bubble" aria-describedby="call-bubble-hint" onClick={() => setMeaning((v) => !v)}>
               {lines.map((_l, k) => (
                 <span key={k} className="tl call-line" lang={tl}>
                   {bubbleLines[k]}
@@ -499,6 +503,11 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
                   </span>
                 ))}
             </button>
+          )}
+          {subs.text && !danger && lines.length > 0 && (
+            <span id="call-bubble-hint" className="sr-only">
+              {tp('call.said', { name })}. {tp('call.tapMeaning')}
+            </span>
           )}
           {showAi && (
             <span className="badge" data-testid="chat-ai-label">

@@ -79,6 +79,9 @@ test('call (ES): before the call, subtitles on a tap, meaning on a second tap, t
   // a voice is heard (the device voice, the one the pack prefers), subtitles are OFF, nothing is suggested
   await expect.poll(async () => (await said(page)).length).toBeGreaterThan(0);
   expect((await said(page))[0]!.voice).toBe('v-es');
+  // from here on the page's time only moves when the test moves it (the wait for help is counted on the page's clock)
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1_000);
+  await page.clock.runFor(1_000); // her speech ends (150 ms) and the wait starts
   await expect(page.getByTestId('call-bubble')).toHaveCount(0);
   await expect(page.getByTestId('call-note-nosound')).toHaveCount(0);
   await expect(page.getByTestId('chat-help')).toHaveCount(0);
@@ -89,15 +92,13 @@ test('call (ES): before the call, subtitles on a tap, meaning on a second tap, t
   await expect(page.getByTestId('chat-meaning')).toHaveCount(0);
   await page.getByTestId('call-bubble').click();
   await expect(page.getByTestId('chat-meaning').first()).toBeVisible();
-  await axe(page);
   await noOverflow(page);
   await shot(page, 'es-subs-320');
   await page.getByTestId('chat-subs').click();
   await expect(page.getByTestId('call-bubble')).toHaveCount(0);
 
   // the help climbs one step at a time after a silence, counted from the end of her speech; typing starts the wait again
-  await page.clock.runFor(300);
-  await page.clock.runFor(9_000);
+  await page.clock.runFor(8_000);
   await expect(page.getByTestId('chat-help')).toHaveCount(0);
   await page.clock.runFor(2_000);
   await expect(page.getByTestId('chat-help')).toHaveAttribute('data-step', '1');
@@ -117,6 +118,7 @@ test('call (ES): before the call, subtitles on a tap, meaning on a second tap, t
   await expect(page.getByTestId('chat-help')).toHaveAttribute('data-step', '3');
   await expect(page.getByTestId('chat-model')).toBeVisible();
   await expect(page.getByTestId('chat-stuck')).toHaveCount(0);
+  await page.clock.resume(); // axe needs the page's timers
   await axe(page);
   await shot(page, 'es-stuck3-320');
 

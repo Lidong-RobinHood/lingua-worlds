@@ -13,10 +13,15 @@ async function toPartnerList(page: Page) {
   await page.getByRole('button', { name: 'Conversation practice' }).click();
   await page.getByTestId('partner-open').click();
 }
+// ADR-0104: the partner's front door is the call screen; free talk is its default, the prepared situations are one row away
 async function openChat(page: Page) {
   await toPartnerList(page);
-  await page.getByTestId('partner-card-chat').click();
-  await expect(page.getByTestId('chat-intro')).toBeVisible();
+  await expect(page.getByTestId('call-screen')).toHaveAttribute('data-phase', 'pre');
+}
+async function startChat(page: Page) {
+  await page.getByTestId('call-start').click();
+  await page.getByTestId('call-type').click();
+  await expect(page.getByTestId('chat-turn')).toBeVisible();
 }
 async function say(page: Page, line: string) {
   await page.getByTestId('chat-input').fill(line);
@@ -41,33 +46,30 @@ async function mockReadyModel(page: Page, replies: string[]) {
 test('chat (ES) with prepared small talk: first card, no key, offline, help in steps, end screen, axe at 320 px', async ({ page, context }) => {
   test.setTimeout(120_000);
   const calls = await mockProviders(page, () => completion('x'));
+  await hideBuiltInAi(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await toPartnerList(page);
-  // "Chat freely" is the first card of the list, with the pack's story guide
-  await expect(page.locator('[data-testid^="partner-card-"]').first()).toHaveAttribute('data-testid', 'partner-card-chat');
-  await expect(page.getByTestId('partner-card-chat')).toContainText('Carmen');
+  // the call with the pack's story guide is the front door; the prepared situations are one quiet row away (no chat card there any more)
+  await expect(page.getByTestId('call-screen')).toHaveAttribute('data-phase', 'pre');
+  await expect(page.getByTestId('call-start')).toContainText('Carmen');
+  await expect(page.getByTestId('call-situations')).toBeVisible();
   await axe(page);
-  await page.getByTestId('partner-card-chat').click();
-  await expect(page.getByTestId('chat-intro')).toBeVisible();
-  // the engine is told in one short line, with a tap for details; the quiet row says how to get a real AI chat
+  // what answers is told behind one quiet row, with the way to get a real AI chat
   await expect(page.getByTestId('chat-engine')).toHaveAttribute('data-source', 'prepared');
-  await expect(page.getByTestId('chat-engine')).toContainText('Prepared small talk');
-  await expect(page.getByTestId('chat-upgrade')).toContainText('Settings › AI');
   await page.getByTestId('chat-details').click();
   await expect(page.getByTestId('chat-details-body')).toContainText('ready-made lines');
+  await expect(page.getByTestId('chat-upgrade')).toContainText('Settings › AI');
   await expect(page.getByTestId('chat-persona')).toHaveText('Carmen');
   await expect(page.getByTestId('consent-sheet')).toHaveCount(0);
   await axe(page);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/chat-intro-320.png` });
-  await page.getByTestId('chat-start').click();
-  await expect(page.getByTestId('chat-turn')).toBeVisible();
+  await startChat(page);
 
   // offline from here on: the chat, its words and its prepared lines are on the device
   await context.setOffline(true);
   await expect(page.getByTestId('chat-help')).toHaveCount(0);
   await expect(page.getByTestId('chat-model')).toHaveCount(0);
-  await page.getByTestId('chat-subs').count().then(async (n) => (n ? page.getByTestId('chat-subs').click() : undefined));
   await expect(page.getByTestId('tap-text').first()).toBeVisible();
   await page.getByTestId('chat-mean').click();
   await expect(page.getByTestId('chat-meaning').first()).toBeVisible();
@@ -94,10 +96,11 @@ test('chat (ES) with prepared small talk: first card, no key, offline, help in s
 
   await page.getByTestId('chat-new-topic').click();
   await expect(page.getByTestId('chat-turn')).toBeVisible();
-  await page.getByTestId('chat-finish').click();
-  const end = page.getByTestId('chat-report');
+  await page.getByTestId('call-hangup').click();
+  const end = page.getByTestId('call-end');
   await expect(end).toBeVisible();
-  await expect(end).toContainText('not saved');
+  await expect(end).toContainText('Nothing from this call was saved');
+  await page.getByTestId('call-read').click();
   await expect(page.getByTestId('chat-transcript')).toContainText('Me gusta la música');
   await expect(end).not.toContainText(/score|streak|%/i);
   await axe(page);
@@ -114,12 +117,13 @@ test('chat (ES) with a ready on-device model: the model writes, a failed reply f
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await openChat(page);
   await expect(page.getByTestId('chat-engine')).toHaveAttribute('data-source', 'local');
-  await expect(page.getByTestId('chat-engine')).toContainText('AI chat on your device');
+  await page.getByTestId('chat-details').click();
+  await expect(page.getByTestId('chat-details-body')).toContainText('AI chat on your device');
   await expect(page.getByTestId('chat-upgrade')).toHaveCount(0);
-  await page.getByTestId('chat-start').click();
+  await startChat(page);
   await say(page, 'Me llamo Pedro');
   await expect(page.getByTestId('chat-ai-label')).toHaveText('AI, may be wrong');
-  await expect(page.getByTestId('chat-turn')).toContainText('Encantada, Pedro. ¿Qué haces hoy?');
+  await expect(page.getByTestId('chat-history')).toContainText('Encantada, Pedro. ¿Qué haces hoy?');
   await page.getByTestId('chat-mean').click();
   await expect(page.getByTestId('chat-meaning').first()).toContainText('No translation for AI lines');
   await axe(page);
@@ -128,8 +132,8 @@ test('chat (ES) with a ready on-device model: the model writes, a failed reply f
   await say(page, 'Me gusta la música');
   await expect(page.getByTestId('chat-fellback')).toBeVisible();
   await expect(page.getByTestId('chat-ai-label')).toHaveCount(0);
-  await page.getByTestId('chat-finish').click();
-  await expect(page.getByTestId('chat-report')).toBeVisible();
+  await page.getByTestId('call-hangup').click();
+  await expect(page.getByTestId('call-end')).toBeVisible();
   // the model chat made no request to any cloud provider
   expect(calls).toEqual([]);
 });
@@ -143,26 +147,9 @@ test('chat (ES): a saved key without consent makes no request; prepared small ta
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await openChat(page);
   await expect(page.getByTestId('chat-engine')).toHaveAttribute('data-source', 'prepared');
-  await page.getByTestId('chat-start').click();
+  await startChat(page);
   await say(page, 'Hola, me gusta el fútbol');
   await expect(page.getByTestId('chat-history')).toContainText('Hola');
   await expect(page.getByTestId('consent-sheet')).toHaveCount(0);
   expect(calls).toEqual([]);
-});
-
-test('chat screenshots at 360x740', async ({ page }) => {
-  test.skip(!SHOTS, 'only with CHAT_SHOTS');
-  test.setTimeout(120_000);
-  await hideBuiltInAi(page);
-  await page.setViewportSize({ width: 360, height: 740 });
-  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
-  await toPartnerList(page);
-  await page.screenshot({ path: `${SHOTS}/list-360.png` });
-  await page.getByTestId('partner-card-chat').click();
-  await page.screenshot({ path: `${SHOTS}/intro-360.png` });
-  await page.getByTestId('chat-start').click();
-  await page.screenshot({ path: `${SHOTS}/start-360.png`, fullPage: true });
-  await say(page, 'Me llamo Pedro y vivo en Berlín');
-  await say(page, 'Me gusta la música');
-  await page.screenshot({ path: `${SHOTS}/turn-360.png`, fullPage: true });
 });
