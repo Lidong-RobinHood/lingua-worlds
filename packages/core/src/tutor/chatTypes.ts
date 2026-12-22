@@ -116,7 +116,7 @@ export interface ChatReading {
   meaning?: string;
 }
 
-export type ChatKind = 'meaning' | 'answer' | 'react' | 'name' | 'place' | 'greet' | 'thanks' | 'feel' | 'yesno' | 'deflect' | 'unclear' | 'bye' | 'start' | 'close' | 'recall' | 'echo';
+export type ChatKind = 'meaning' | 'answer' | 'react' | 'name' | 'place' | 'greet' | 'thanks' | 'feel' | 'yesno' | 'deflect' | 'unclear' | 'bye' | 'start' | 'close' | 'recall' | 'echo' | 'care' | 'danger';
 
 /** One partner turn: one or two complete lines. */
 export interface PartnerTurn {
