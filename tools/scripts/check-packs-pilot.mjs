@@ -3,6 +3,7 @@
 import { pdChecks } from './check-packs-pd.mjs';
 import { cuesChecks, hooksChecks } from './check-packs-hooks.mjs';
 import { cornerChecks } from './check-packs-corner.mjs';
+import { dialogueChecks } from './check-packs-dialogues.mjs';
 import { quizChecks } from './check-packs-quiz.mjs';
 import { journeyChecks } from './check-packs-journey.mjs';
 import { gapShapeCheck } from './check-packs-gaps.mjs';
@@ -127,6 +128,7 @@ export function pilotChecks(id, dir, read) {
   pdChecks(dir, check); // ADR-0050 (Proposed): PD retellings, when the pack ships them
   hooksChecks(dir, check); // ADR-0053 (Proposed): memory hooks, session themes and media corner, when shipped
   cornerChecks(dir, id, check); // ADR-0058 (Proposed): the Library corner, when shipped (both tiers)
+  dialogueChecks(dir, id, check); // ADR-0093: the built-in partner's dialogues, when shipped (both tiers)
   quizChecks(dir, id, check); // ADR-0061: the grammar quiz, when shipped (both tiers)
   cuesChecks(dir, check); // ADR-0059 task cues, when shipped
   journeyChecks(dir, id, check); // ADR-0056 journey data and ADR-0062 story red thread, when shipped (both tiers)

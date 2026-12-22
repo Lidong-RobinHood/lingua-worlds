@@ -34,6 +34,11 @@ if (existsSync(pdFile)) for (const r of JSON.parse(readFileSync(pdFile, 'utf8'))
 // ADR-0058 Library corner articles (written by src/corner/assemble.ts): every sentence is voiced
 const cornerFile = resolve(packDir(pack), 'content/corner/corner.json');
 if (existsSync(cornerFile)) for (const a of (JSON.parse(readFileSync(cornerFile, 'utf8')) as { articles: { paragraphs: T[][] }[] }).articles) for (const x of a.paragraphs.flat()) texts.add(x.text);
+// ADR-0093 built-in partner dialogues (authored, not assembled): partner lines, "say it again" lines and model lines are voiced
+const dlgFile = resolve(packDir(pack), 'content/dialogue/dialogues.json');
+if (existsSync(dlgFile))
+  for (const d of (JSON.parse(readFileSync(dlgFile, 'utf8')) as { dialogues: { nodes: { partner: T; again: T; intents: { model: T }[] }[] }[] }).dialogues)
+    for (const n of d.nodes) for (const x of [n.partner, n.again, ...n.intents.map((i) => i.model)]) texts.add(x.text);
 const jobs = [
   ...[...texts].map((text) => ({ clipHash: clipHash(v, text), text })),
   ...[...own].map(([text, voice]) => ({ clipHash: clipHash(voice, text), text, voice })),

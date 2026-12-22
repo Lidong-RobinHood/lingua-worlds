@@ -106,6 +106,7 @@ export interface LanguagePack {
   transfer: TransferMapsCapability; // §3.11 + §8 (TransferMaps keyed learnerLanguage × this pack)
   scriptAids?: ScriptAids;         // §3.17 (optional; e.g. ja kanji reading families / tracks)
   memoryAids: MemoryAids;          // §3.17
+  dialogues?: { load(): Promise<PackDialogues> }; // §3.19 (optional; built-in partner, ADR-0093)
   exams: ExamFrameworks;           // §3.18
   errors: ErrorTaxonomy;           // §3.12
   tasks: TaskRenderers;            // §3.13 (React renderers live in apps/web, keyed by TaskDef.renderer)
@@ -449,6 +450,9 @@ interface CornerMediaCard { id: string /* <lang>.corner.m.<slug> */; kind: 'yout
 - **Never evidence**: nothing in the corner feeds FSRS, ratings or mastery. Links open only on the learner's tap (`ExternalLinks` port).
 - Checks: Zod schema and cross-checks in core (`@lw/core/corner-schema`: ids, every support language, pack levels, lengths, links, quotes, urls, dates, tips) in each pack's `corner.test.ts`; `pnpm check:packs <id>` (both tiers) checks counts, ids, glosses, phrases, urls, labels and `content/corner/PROVENANCE.md`.
 - Authoring: `tools/content-pipeline/generated/<pack>/corner.json` (format `corner-content@1`, tuples `[tl, en, de, zh]`) → `pnpm content:corner <pack>`; the corner's TL lines are in the token (ja) and glossary builds and in the audio job list (`pnpm audio:render <pack>` re-assembles the corner with clips).
+
+### 3.19 Dialogues for the built-in partner (optional capability `dialogues`; ADR-0093)
+`dialogues: { load(): Promise<PackDialogues> }`, data in `content/dialogue/dialogues.json` (`{ version: 1, dialogues }`; Zod schema `@lw/core/tutor-schema`). A dialogue is a graph of nodes: each node has a `partner` line, an `again` line ("¿Perdón?"), and `intents` (what the learner can say: a meaning per support language, ≥ 6 `accepts` target-language lines, optional `required` word groups of alternatives, a `next` node, and a `model` line with gloss and clip). End nodes have `end: 'goal' | 'close'`. Per pack: ≥ 6 dialogues from the first level up to about B1/N3, set at places of the pack's journey (`placeId`), the longest path 5–8 learner turns, ≥ 2 branch nodes, ≥ 1 `surprise`, every partner / again / model line glossed in every support language, the register right for the place (`register`), `review: 'unreviewed'` until a person approves, `provenance.generator` recorded. A pack with two varieties (Spanish, ADR-0078) accepts both in `accepts`. The pack text capability (`normalise`, optional `segmentWords`, `lemmaCandidates`) is all the engine needs; nothing else is language-specific. Audio: partner, again and model lines are voiced with the pack's voice (same clip hash as every clip); a line without a clip is shown as text. Checks: `dialogueGraph` (reachable, can finish, no cycles, forms match their own intent and no sibling) in the pack's `tutor.test.ts`; `pnpm check:packs <id>` (counts, glosses, forms, review, clips).
 
 ### 3.18 Exam frameworks and placement
 ```ts

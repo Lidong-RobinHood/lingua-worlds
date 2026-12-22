@@ -490,3 +490,19 @@ export const ONRAMP = { units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToke
  */
 export const CITY_OPEN_COUNT = 30;
 export const CITY_RULE_FROM = Date.UTC(2026, 11, 22);
+/** ADR-0093 built-in partner (new constants; no existing default changed, so ENGINE_PARAMS_VERSION stays): intent
+ * matching thresholds on a 0–1 scale (`match` takes the line as that intent, `near` asks "did you mean …?", below it the
+ * line is off-topic), the score of a line that differs from a form only by accents, how close two edits must be to
+ * count as a typo, the key-word path (`keywords` score when every required group is there and the line shares at least
+ * `keywordGram` of the form's character pairs and has at most `extraWords` more words), the margin that separates two
+ * intents; the dialogue hint ladder (`againAt`, `hintAt`, `modelAt` = misses before each rung) and the notes limit of
+ * the end report; phrase finder: results, the per-slice time budget of the lazy index build, rows per page. */
+export const INTENT_MATCH = { match: 0.74, near: 0.55, accents: 0.97, closeEdit: 0.78, keywords: 0.8, keywordGram: 0.3, keywordF1: 0.4, extraWords: 6, margin: 0.05 } as const;
+export const DIALOGUE = { maxNotes: 3, againAt: 1, hintAt: 2, modelAt: 3 } as const;
+/** ADR-0093 addendum (owner 22 Dec 2026: "only suggest a line if I can't keep going, and don't make it too easy"):
+ * nothing is suggested when a turn starts. Help comes in steps 1 (the partner says the line again), 2 (the first word or
+ * two of a possible reply), 3 (a whole line) — only after `afterMs[k-1]` ms without any input, or after k replies the
+ * partner did not understand, or when the learner asks (one step at a time, never straight to 3). `startWords` = how
+ * many words (characters in scripts without spaces: `startChars`) step 2 shows. A line said after step 3 is assisted. */
+export const HELP_STEPS = { afterMs: [10000, 22000, 36000], startWords: 2, startChars: 3 } as const;
+export const PHRASE_FINDER = { results: 3, sliceMs: 8, pageRows: 400, minQueryChars: 2, nearestPool: 40 } as const;

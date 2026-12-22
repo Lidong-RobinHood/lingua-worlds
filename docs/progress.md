@@ -794,3 +794,21 @@ lesson's stamp screen drives the train a little toward it.
 
 ## 2026-12-22 — Cities open after 30 words
 **What changed.** The next city now opens after a fixed count, not by your level estimate. The ticket reads "Tarragona · 12 of 30 words & patterns" with a small bar, the train moves a little after every lesson (also while you are still on the first city's visits), and the city opens exactly when the count reaches 30; the one after that needs 30 more. The count is real: the Spanish (or Japanese, French) words and patterns you have met so far, counted from your first lesson — a beginner reaches the first city in about three 5-minute lessons. The Trip, the story sheet and the place screen no longer say "Opens at A1": a city that is not open yet says "30 more words & patterns" (60 for the second, and so on), never "locked". Nothing is lost: a city you visited stays open, a starting level (self-rating or placement) that already reaches a city has it open from the start and the next one counts a fresh 0 of 30, and a tester's cities that their level had opened before today stay open. After the start your level estimate can no longer open or close anything, which also stops the train on the Journal from sliding back when the estimate dips. The second map (Mexico) follows the same rule along its own line. Details: ADR-0094. **How to try it.** New profile → Español → New to it → Board; do one lesson: the stamp screen drives the train on and the ticket shows "Tarragona · n of 30"; after about three lessons Tarragona opens.
+
+## 2026-12-22 — Built-in language engine
+The app now has its own partner to talk with, and it needs no key, no model and no network (ADR-0093). On Practice →
+Write & talk → Conversation practice the first card is **Talk with your partner**: 18 short talks (6 each for Spanish,
+French and Japanese, from beginner to about B1/N3, set at places of your journey: a fruit stall in Valencia, tickets at
+the Tarragona amphitheatre, a bouillabaisse booking in Marseille, takoyaki in Dotonbori, a yatai in Fukuoka …). You see an
+illustrated person and hear one partner line at a time; the words stay hidden behind "Show subtitles" while it speaks,
+"Meaning" is one tap, and a tap on a word opens the normal word sheet. You answer by typing or dictating. **Nothing is
+suggested when a turn starts.** Only when you are stuck (about 10 seconds with no input, a reply the partner did not
+understand, or the small "I'm stuck" button) help comes in steps: the partner says it again, then the first word or two of
+a possible reply, and only then a whole line; a line said after that is counted as "with help". A talk changes no progress
+and gives no score. Under the same list, **How do I say…?** takes what you want to say in your own language and shows up to
+three real sentences from your course with sound. Measured on the full Spanish pack (25,062 sentences, Node): the lazy
+index takes about 0.7 s in total, in 86 slices of at most 12 ms, and about 16 MB of memory; a lookup takes about 10 ms.
+All dialogue lines are voiced with the existing voices (Spanish Kokoro, French Kokoro, Japanese VOICEVOX); the dialogues
+are marked "unreviewed" until you approve them. **How to try it.** Español → Practice → Write & talk → Conversation
+practice → Talk with your partner → "Fruta en el mercado"; wait a few seconds, or tap "I'm stuck" three times to see the
+three steps; then try "How do I say…?" with "the bill, please".

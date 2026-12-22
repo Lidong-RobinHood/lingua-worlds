@@ -40,6 +40,8 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 | `#/listen/:id`, `#/shadow/:id`, `#/dictation/:id` | Listening, shadowing, dictation (§3.6) |
 | `#/write/:taskId` | Writing coach (§3.7) |
 | `#/talk/:scenarioId` | AI conversation (§3.8) |
+| `#/partner`, `#/partner/:dialogueId?lang=` | Built-in partner: the talks of the language, and one talk (§3.8a) |
+| `#/phrase` | "How do I say…?" (§3.8a) |
 | `#/watch`, `#/watch/:itemId` | Watch Library (§3.9) |
 | `#/capture` | Capture inbox (§3.10) |
 | `#/progress/:lang` | Progress (§3.11) |
@@ -267,6 +269,14 @@ Task card (situation + register target) → editor with accent bar / IME-safe in
 - Bubbles follow the world's bubble skin; text uses the text font; every word tappable for lookup; ruby per message for packs with reading aids.
 - [How would a native say that?] on each learner line; [Finish & get feedback] → report (goal reached, register report lines, corrections, words wanted → capture inbox).
 - Visible "talking to: <provider>" chip; first-use consent sheet (PROMPTS §0.1).
+
+### 3.8a Built-in partner and "How do I say…?" (ADR-0093)
+- Entry: the first card on `#/talk` ("Talk with your partner", works offline, nothing asks for a key or a model) and a second card "How do I say…?" on `#/write` and `#/talk`.
+- A talk: a person-like illustrated partner (hair, face, shoulders; blinks, moves its mouth while the clip plays, turns its head a few degrees towards a touch; reduced motion switches the movement off), the situation and the goal, then one partner line at a time with sound first. While a clip plays the text is behind "Show subtitles"; with no sound the text is shown; "Meaning" is one tap; tap-a-word opens the normal word sheet. The reply goes in a text box (accent bar, the normal speak box for dictation).
+- **Nothing is suggested at the start of a turn** (no reply, no list, no chips). Help in steps only when stuck (≈ 10 s without input, or a reply the partner did not understand, or the small "I'm stuck" button, one step at a time): 1) the partner says it again, 2) the first word or two, 3) a whole line, marked "with help" (not counted as said on one's own); "Move on" only after step 3. "Did you mean this?" appears for a near match.
+- End: the goal, lines said alone / with help, at most three gentle notes. No score, no streak, no red; no review evidence.
+- "How do I say…?": write what you want to say in your own language; up to three real course sentences with sound and tap-a-word; the first use shows "Getting ready: n sentences read…" while the index builds in short slices.
+- 44 px targets, 320 px wide, day and night, en / de / zh; all chunks load lazily and are not in the install precache.
 
 ### 3.9 Watch Library (YouTube and others are a library)
 List of items the learner added (URL + own label + level/topic tags + moments). Item page: [Open in YouTube] (deep link to the app/site, ADR-0012), timestamps "save moment" with notes, mined sentences typed or dictated by the learner (→ capture inbox), input-minutes logger ("I watched ≈ 25 min"; shown on Progress beside the natural-speed minutes, never counted as the floor slot). Seed suggestions from the pack media canon (links only). No embeds, no thumbnails fetched, no API.
