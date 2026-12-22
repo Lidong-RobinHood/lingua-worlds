@@ -1,0 +1,857 @@
+{
+ "version": 1,
+ "topic": "travel",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "maigo",
+   "level": "B1",
+   "title": [
+    "道に迷った",
+    "Getting lost",
+    "Sich verlaufen",
+    "迷路"
+   ],
+   "opener": {
+    "examples": [
+     "道に迷いました",
+     "旅行で迷子になりました",
+     "道がわからなくなりました",
+     "知らない町で迷いました",
+     "地図を見ても分かりませんでした",
+     "駅で出口がわかりませんでした",
+     "道を間違えました",
+     "みちにまよいました"
+    ],
+    "react": [
+     [
+      "知らない町で迷うのは、少し心細いですよね。",
+      "Getting lost in an unknown town is a little unsettling.",
+      "In einer fremden Stadt die Orientierung zu verlieren, ist etwas beklemmend.",
+      "在陌生的城市迷路，会有点不安。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "迷",
+      "まよ",
+      "道を間違え",
+      "道がわから",
+      "みちがわから",
+      "出口がわから",
+      "迷子"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "そのとき、どうしましたか？",
+       "What did you do then?",
+       "Was hast du dann gemacht?",
+       "那时你怎么办的？"
+      ]
+     ],
+     "again": [
+      [
+       "迷ったとき、まず何をしましたか？",
+       "When lost, what did you do first?",
+       "Was hast du zuerst getan?",
+       "迷路的时候，先做了什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "ask",
+       "examples": [
+        "人に聞きました",
+        "お店の人に聞きました",
+        "近くの人に聞きました",
+        "道を聞きました",
+        "駅員さんに聞きました",
+        "ひとにききました",
+        "通りの人に聞きました"
+       ],
+       "react": [
+        [
+         "人に聞くと、思わぬ話も聞けますね。",
+         "Asking people, you may hear unexpected things.",
+         "Wer nachfragt, hört manchmal überraschende Geschichten.",
+         "问人的话，有时还能听到意想不到的事。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "map",
+       "examples": [
+        "地図を見ました",
+        "スマホで調べました",
+        "アプリを使いました",
+        "地図アプリです",
+        "地図を出しました",
+        "スマホを見ました",
+        "ちずをみました",
+        "地図アプリ"
+       ],
+       "react": [
+        [
+         "地図があっても、道は難しいですよね。",
+         "Even with a map, finding the way is hard.",
+         "Selbst mit Karte ist der Weg manchmal schwer.",
+         "就算有地图，找路也不容易。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "歩き続けました",
+        "とにかく歩きました",
+        "戻りました",
+        "そのまま行きました",
+        "ぐるぐる歩きました",
+        "タクシーに乗りました",
+        "あるきつづけました"
+       ],
+       "react": [
+        [
+         "歩いているうちに、見つかることもありますよね。",
+         "Sometimes you find it while walking on.",
+         "Manchmal findet man den Weg im Weitergehen.",
+         "走着走着，有时就找到了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、近くのお店の人に聞きました。",
+       "I asked a person at a nearby shop.",
+       "Ich habe jemanden in einem Laden in der Nähe gefragt.",
+       "我问了附近店里的人。"
+      ]
+     ],
+     "taken": [
+      [
+       "迷ったときの動き方には、その人の性格が出ますね。",
+       "How you act when lost shows your character.",
+       "Wie man sich verhält, wenn man sich verirrt hat, zeigt den Charakter.",
+       "迷路时的做法，能看出一个人的性格。"
+      ],
+      [
+       "落ち着いて動けたのは、えらいです。",
+       "Keeping calm was admirable.",
+       "Ruhig zu bleiben, verdient Anerkennung.",
+       "能冷静行动，很了不起。"
+      ],
+      [
+       "今は笑って話せる思い出になりそうですね。",
+       "It sounds like a story you can now laugh about.",
+       "Das klingt nach einer Geschichte, über die man heute lachen kann.",
+       "听起来现在能笑着说起了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "道を聞くのは、得意ですか？",
+       "Are you good at asking the way?",
+       "Fragst du gern nach dem Weg?",
+       "你擅长问路吗？"
+      ]
+     ],
+     "again": [
+      [
+       "知らない人に道を聞くのは、平気ですか？",
+       "Are you fine with asking strangers?",
+       "Macht es dir nichts aus, Fremde zu fragen?",
+       "向陌生人问路，没问题吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、得意です",
+        "はい",
+        "平気です",
+        "よく聞きます",
+        "聞くのは好きです",
+        "すぐ聞きます",
+        "とくいです",
+        "聞くのは好き",
+        "とくい"
+       ],
+       "react": [
+        [
+         "聞くのが得意だと、旅が楽になりますね。",
+         "If you ask easily, travel is easier.",
+         "Wer gut fragen kann, reist leichter.",
+         "擅长问路，旅行就轻松。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "苦手です",
+        "恥ずかしいです",
+        "聞けません",
+        "あまり聞きません",
+        "自分で探します",
+        "にがてです",
+        "恥ずかしい",
+        "にがて"
+       ],
+       "react": [
+        [
+         "自分で探すのも、旅の面白さですよね。",
+         "Finding it yourself is part of the fun.",
+         "Selbst zu suchen, macht auch den Reiz aus.",
+         "自己找，也是旅行的乐趣。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、聞くのが好きです。いろいろな話が聞けます。",
+       "I like asking. You hear all kinds of stories.",
+       "Ich frage gern. Man hört allerlei Geschichten.",
+       "我喜欢问路，能听到各种各样的话。"
+      ]
+     ],
+     "taken": [
+      [
+       "道を聞くかどうかは、性格と場面によりますね。",
+       "Whether you ask depends on character and situation.",
+       "Ob man fragt, hängt von Charakter und Lage ab.",
+       "问不问路，要看性格和场合。"
+      ],
+      [
+       "聞く人も、答える人も、少し旅の仲間ですね。",
+       "Asker and answerer are a little like travel companions.",
+       "Fragender und Antwortender sind ein bisschen Reisegefährten.",
+       "问路的人和答的人，有点像旅伴。"
+      ],
+      [
+       "道を聞いた経験は、だれにでもありますよね。",
+       "Everyone has asked the way at some time.",
+       "Nach dem Weg gefragt hat jeder schon einmal.",
+       "每个人都有过问路的经历。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "迷ったおかげで、いいことはありましたか？",
+       "Did getting lost bring anything good?",
+       "Hat das Verirren etwas Gutes gebracht?",
+       "因为迷路，有什么好事吗？"
+      ]
+     ],
+     "again": [
+      [
+       "迷ったことで、得をしたことはありますか？",
+       "Did you gain anything from being lost?",
+       "Hat dir das Verirren etwas eingebracht?",
+       "迷路有没有让你有所收获？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "found",
+       "examples": [
+        "お店を見つけました",
+        "カフェを見つけました",
+        "きれいな場所を見つけました",
+        "公園を見つけました",
+        "小さなお店です",
+        "新しい道を見つけました",
+        "みつけました",
+        "小さなお店"
+       ],
+       "react": [
+        [
+         "迷ったから見つかる場所は、特別ですよね。",
+         "A place you find because you got lost is special.",
+         "Ein Ort, den man nur durchs Verirren findet, ist besonders.",
+         "因为迷路才发现的地方，很特别。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "met",
+       "examples": [
+        "人に会いました",
+        "親切な人に会いました",
+        "友だちができました",
+        "話しました",
+        "おもしろい人に出会いました",
+        "ひとにあいました",
+        "お店の人と話しました"
+       ],
+       "react": [
+        [
+         "迷ったおかげで出会いがあるなんて、旅らしいですね。",
+         "Meeting someone thanks to being lost is very travel-like.",
+         "Eine Begegnung dank des Verirrens, das ist typisch Reise.",
+         "因迷路而遇见人，真有旅行的味道。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ありませんでした",
+        "特にありません",
+        "いいえ",
+        "ありません",
+        "大変でした",
+        "なかったです",
+        "時間がかかっただけです",
+        "なかった",
+        "時間がかかっただけ"
+       ],
+       "react": [
+        [
+         "何もなくても、無事に着けたのがいちばんですね。",
+         "Even without anything, arriving safely is best.",
+         "Auch wenn nichts war, ist das sichere Ankommen das Wichtigste.",
+         "什么好事都没有，平安到达就最好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、迷ったおかげで、小さなお寺を見つけました。",
+       "Thanks to getting lost, I found a small temple.",
+       "Dank des Verirrens habe ich einen kleinen Tempel gefunden.",
+       "多亏迷了路，我发现了一座小寺庙。"
+      ]
+     ],
+     "taken": [
+      [
+       "迷った経験は、あとで旅の話になりますね。",
+       "Getting lost becomes a travel story later.",
+       "Verirren wird später zur Reisegeschichte.",
+       "迷路的经历，以后会变成旅行的谈资。"
+      ],
+      [
+       "予定どおりでない旅も、旅の一部ですね。",
+       "A trip that goes off plan is still part of it.",
+       "Auch eine Reise, die vom Plan abweicht, ist Reise.",
+       "不按计划走的旅行，也是旅行的一部分。"
+      ],
+      [
+       "話してくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke fürs Erzählen.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "omiyage",
+   "level": "B1",
+   "title": [
+    "旅のおみやげ",
+    "A souvenir",
+    "Ein Souvenir",
+    "旅行的纪念品"
+   ],
+   "opener": {
+    "examples": [
+     "おみやげを買いました",
+     "旅行でおみやげを買いました",
+     "おみやげを選ぶのが好きです",
+     "おみやげを探しています",
+     "友だちにおみやげを買います",
+     "小さなおみやげを買いました",
+     "お土産を持って帰りました",
+     "おみやげをもらいました"
+    ],
+    "react": [
+     [
+      "おみやげ選びは、旅の最後の楽しみですね。",
+      "Choosing souvenirs is the last pleasure of a trip.",
+      "Souvenirs auszusuchen, ist die letzte Freude einer Reise.",
+      "挑纪念品，是旅行最后的乐趣。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "おみやげ",
+      "お土産",
+      "みやげ",
+      "土産"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "何を選びましたか？",
+       "What did you choose?",
+       "Was hast du ausgesucht?",
+       "选了什么？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなものを選びますか？",
+       "What kind of things do you choose?",
+       "Was suchst du dir aus?",
+       "通常会选什么样的东西？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "sweet",
+       "examples": [
+        "お菓子です",
+        "食べ物です",
+        "お茶です",
+        "地元のお菓子です",
+        "ご当地のものです",
+        "おかしです",
+        "チョコレートです",
+        "お菓子",
+        "食べ物",
+        "地元のお菓子",
+        "ご当地のもの",
+        "おかし",
+        "チョコレート"
+       ],
+       "react": [
+        [
+         "食べ物のおみやげは、みんなで分けられていいですね。",
+         "Edible souvenirs can be shared.",
+         "Essbare Mitbringsel lassen sich teilen.",
+         "食品类的纪念品，可以大家分着吃，很好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "craft",
+       "examples": [
+        "小さな器です",
+        "手作りのものです",
+        "工芸品です",
+        "ハンカチです",
+        "雑貨です",
+        "お皿です",
+        "てづくりです",
+        "小さな器",
+        "手作りのもの",
+        "工芸品",
+        "ハンカチ",
+        "てづくり"
+       ],
+       "react": [
+        [
+         "手作りのものは、長く使えますね。",
+         "Handmade things last long.",
+         "Handgemachtes hält lange.",
+         "手工的东西，能用很久。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "card",
+       "examples": [
+        "絵はがきです",
+        "ポストカードです",
+        "写真です",
+        "小さな置物です",
+        "キーホルダーです",
+        "マグネットです",
+        "えはがきです",
+        "絵はがき",
+        "ポストカード",
+        "小さな置物",
+        "キーホルダー",
+        "マグネット",
+        "えはがき"
+       ],
+       "react": [
+        [
+         "小さなものなら、荷物にならなくて助かりますね。",
+         "Small things do not burden the luggage.",
+         "Kleine Dinge belasten das Gepäck nicht.",
+         "小东西不占行李，很方便。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さな湯のみを選びました。",
+       "I chose a small tea cup.",
+       "Ich habe eine kleine Teetasse ausgesucht.",
+       "我选了一只小茶杯。"
+      ]
+     ],
+     "taken": [
+      [
+       "おみやげには、選んだ人の好みが出ますね。",
+       "Souvenirs show the chooser's taste.",
+       "Mitbringsel zeigen den Geschmack des Auswählenden.",
+       "纪念品，体现着挑选人的喜好。"
+      ],
+      [
+       "選ぶ時間も、旅の楽しい時間ですね。",
+       "The choosing time is a fun part of the trip.",
+       "Auch das Aussuchen gehört zu den schönen Momenten der Reise.",
+       "挑选的时间，也是旅行中愉快的时光。"
+      ],
+      [
+       "聞いていると、お店をのぞきたくなります。",
+       "Listening, I want to peek into shops.",
+       "Beim Zuhören möchte ich in die Läden schauen.",
+       "听着听着，就想去逛逛店了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "だれのために選びますか？",
+       "Who do you choose for?",
+       "Für wen suchst du aus?",
+       "是为谁选的？"
+      ]
+     ],
+     "again": [
+      [
+       "だれに渡しますか？",
+       "Who do you give it to?",
+       "Wem gibst du es?",
+       "要送给谁？"
+      ]
+     ],
+     "takes": [
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "self",
+       "examples": [
+        "自分です",
+        "自分のためです",
+        "自分用です",
+        "自分にです",
+        "自分に買います",
+        "じぶんです",
+        "わたしです",
+        "自分のため",
+        "自分用",
+        "自分に",
+        "じぶん",
+        "わたし"
+       ],
+       "react": [
+        [
+         "自分へのおみやげは、旅のごほうびですね。",
+         "A souvenir for yourself is a trip reward.",
+         "Ein Souvenir für sich selbst ist die Reisebelohnung.",
+         "送给自己的纪念品，是旅行的奖励。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちです",
+        "友だちに渡します",
+        "同僚です",
+        "会社の人です",
+        "近所の人です",
+        "みんなです",
+        "ともだちです",
+        "友だち",
+        "会社の人",
+        "近所の人",
+        "みんな",
+        "ともだち"
+       ],
+       "react": [
+        [
+         "友だちに渡すものは、顔を思い浮かべて選びますよね。",
+         "For friends you choose picturing their faces.",
+         "Für Freunde sucht man mit deren Gesicht vor Augen aus.",
+         "送给朋友的东西，会想着对方的脸来挑。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "家族です",
+        "母です",
+        "両親です",
+        "姉です",
+        "祖母です",
+        "子どもです",
+        "かぞくです",
+        "子ども",
+        "かぞく"
+       ],
+       "react": [
+        [
+         "家族へのおみやげは、旅の話の入り口になりますね。",
+         "A souvenir for family opens up the travel talk.",
+         "Ein Mitbringsel für die Familie ist der Einstieg in die Reisegeschichten.",
+         "给家人的纪念品，是讲旅行故事的开头。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、いつも自分と、近所の人のために選びます。",
+       "I always choose for myself and for neighbours.",
+       "Ich suche immer für mich selbst und für die Nachbarn aus.",
+       "我总是为自己和邻居挑选。"
+      ]
+     ],
+     "taken": [
+      [
+       "渡す相手を思うと、選ぶのも楽しいですね。",
+       "Thinking of the recipient makes choosing fun.",
+       "Wenn man an den Empfänger denkt, macht das Aussuchen Freude.",
+       "想着送的人，挑选也变得开心。"
+      ],
+      [
+       "おみやげは、気持ちを運ぶものですね。",
+       "A souvenir carries a feeling.",
+       "Ein Mitbringsel trägt ein Gefühl.",
+       "纪念品，是传递心意的东西。"
+      ],
+      [
+       "相手の喜ぶ顔が、目に浮かびます。",
+       "I can picture the happy face.",
+       "Ich sehe das erfreute Gesicht vor mir.",
+       "能想象对方高兴的脸。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "旅の思い出になるものは、何だと思いますか？",
+       "What do you think makes a trip memory?",
+       "Was macht für dich eine Reiseerinnerung aus?",
+       "你觉得什么能成为旅行的回忆？"
+      ]
+     ],
+     "again": [
+      [
+       "思い出は、何に残りますか？",
+       "In what do memories remain?",
+       "Woran bleiben Erinnerungen hängen?",
+       "回忆会留在什么上？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "photo",
+       "examples": [
+        "写真です",
+        "写真や動画です",
+        "動画です",
+        "写真を撮ることです",
+        "アルバムです",
+        "しゃしんです",
+        "ビデオです",
+        "写真や動画",
+        "写真を撮ること",
+        "アルバム",
+        "しゃしん",
+        "ビデオ"
+       ],
+       "react": [
+        [
+         "写真は、あとで見返す楽しみがありますね。",
+         "Photos give the joy of looking back.",
+         "Fotos bieten später Freude beim Zurückblicken.",
+         "照片，以后翻看会很开心。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "切符です",
+        "小さな石です",
+        "チケットです",
+        "地図です",
+        "拾ったものです",
+        "貝殻です",
+        "きっぷです",
+        "小さな石",
+        "チケット",
+        "拾ったもの",
+        "きっぷ"
+       ],
+       "react": [
+        [
+         "小さな拾い物は、旅の記憶を呼び戻しますね。",
+         "Small finds bring back memories of a trip.",
+         "Kleine Fundstücke rufen Reiseerinnerungen zurück.",
+         "随手捡的小东西，会唤回旅行的记忆。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "feel",
+       "examples": [
+        "におい、音です",
+        "味です",
+        "人です",
+        "出会いです",
+        "気持ちです",
+        "会話です",
+        "におい",
+        "におい、音",
+        "出会い",
+        "気持ち"
+       ],
+       "react": [
+        [
+         "においや音は、思い出をふっと連れてきますね。",
+         "Smells and sounds bring memories back suddenly.",
+         "Gerüche und Geräusche holen Erinnerungen plötzlich zurück.",
+         "气味和声音，会忽然把回忆带回来。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、切符と、道で拾った小さな石が思い出になります。",
+       "Tickets and a small stone I picked up on a road become my memories.",
+       "Fahrkarten und ein kleiner Stein vom Wegesrand werden zu meinen Erinnerungen.",
+       "车票和路上捡的小石头，对我来说就是回忆。"
+      ]
+     ],
+     "taken": [
+      [
+       "思い出になるものは、人によって全然違いますね。",
+       "What becomes a memory differs completely.",
+       "Was zur Erinnerung wird, ist ganz verschieden.",
+       "能成为回忆的东西，因人而异。"
+      ],
+      [
+       "何でもない物が、思い出の宝物になることもありますね。",
+       "Ordinary things sometimes become treasures of memory.",
+       "Alltägliche Dinge werden manchmal zu Schätzen der Erinnerung.",
+       "很普通的东西，也可能成为回忆的宝物。"
+      ],
+      [
+       "聞いていると、旅の引き出しを開けたくなります。",
+       "Listening, I want to open my drawer of trips.",
+       "Beim Zuhören möchte ich meine Reiseschublade öffnen.",
+       "听着听着，也想打开我的旅行抽屉了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
