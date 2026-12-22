@@ -1,0 +1,1260 @@
+{
+ "version": 1,
+ "topic": "weekend",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "doyoubi",
+   "level": "A1",
+   "title": [
+    "土曜日の予定",
+    "Saturday plans",
+    "Pläne für Samstag",
+    "周六的计划"
+   ],
+   "opener": {
+    "examples": [
+     "今度の土曜日に買い物に行きます",
+     "今度の土曜日は友だちに会います",
+     "今度の土曜日は、映画に行きます",
+     "土曜日に出かける予定です",
+     "今度の土曜日は、公園に行きます",
+     "今度の土曜日に料理をするつもりです",
+     "こんどのどようびはでかけるつもりです",
+     "今度の土曜日は、何もしない予定です",
+     "今度の土曜日に旅行に行きます"
+    ],
+    "react": [
+     [
+      "土曜日の予定があると、一週間の終わりが楽しみですね。",
+      "A Saturday plan makes the end of the week something to look forward to.",
+      "Mit einem Plan für Samstag freut man sich aufs Wochenende.",
+      "有周六的安排，周末就更让人期待。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "土曜",
+      "どよう"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "何時ごろ、出かけますか？",
+       "About when do you leave?",
+       "Wann gehst du ungefähr los?",
+       "大概什么时候出门？"
+      ]
+     ],
+     "again": [
+      [
+       "朝ですか、午後ですか？",
+       "Morning or afternoon?",
+       "Morgens oder nachmittags?",
+       "是早上还是下午？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "am",
+       "examples": [
+        "朝です",
+        "朝早くです",
+        "午前です",
+        "早く出ます",
+        "あさです",
+        "午前中です",
+        "朝早く",
+        "午前中"
+       ],
+       "react": [
+        [
+         "朝の外は、空気がきれいですね。",
+         "The air is fresh outside in the morning.",
+         "Morgens ist die Luft draußen frisch.",
+         "早上外面的空气很清新。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "pm",
+       "examples": [
+        "午後です",
+        "昼ごろです",
+        "お昼のあとです",
+        "ひるすぎです",
+        "ごごです",
+        "昼です",
+        "昼ごろ",
+        "お昼のあと",
+        "ひるすぎ"
+       ],
+       "react": [
+        [
+         "午後なら、ゆっくり支度ができますね。",
+         "In the afternoon you can get ready slowly.",
+         "Nachmittags kann man in Ruhe fertig werden.",
+         "下午出门的话，可以慢慢准备。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "pm2",
+       "examples": [
+        "夜です",
+        "夕方です",
+        "夜に出かけます",
+        "遅く出ます",
+        "ゆうがたです",
+        "晩です",
+        "ゆうがた"
+       ],
+       "react": [
+        [
+         "夕方からの外出は、街の明かりがきれいですね。",
+         "Going out in the evening, the town lights are pretty.",
+         "Abends sind die Lichter der Stadt schön.",
+         "傍晚出门，街上的灯很漂亮。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、朝早く、市場に行きます。",
+       "I go to the market early in the morning.",
+       "Ich gehe früh am Morgen auf den Markt.",
+       "我一大早去市场。"
+      ]
+     ],
+     "taken": [
+      [
+       "出かける時間で、一日の形が決まりますね。",
+       "The time you leave shapes the day.",
+       "Die Abfahrtszeit prägt den ganzen Tag.",
+       "出门的时间，决定了一天的样子。"
+      ],
+      [
+       "時間が分かると、予定が見えてきます。",
+       "Knowing the time, the plan comes into view.",
+       "Mit der Uhrzeit wird der Plan klarer.",
+       "知道时间，计划就清楚了。"
+      ],
+      [
+       "楽しみな日は、時間が早く感じますよね。",
+       "On a day you look forward to, time feels fast.",
+       "An einem Tag, auf den man sich freut, vergeht die Zeit schnell.",
+       "期待的日子，时间感觉过得快。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "だれかと、いっしょですか？",
+       "Are you going with someone?",
+       "Bist du mit jemandem zusammen?",
+       "是和别人一起吗？"
+      ]
+     ],
+     "again": [
+      [
+       "ひとりですか、だれかといっしょですか？",
+       "Alone or with someone?",
+       "Allein oder mit jemandem?",
+       "一个人还是和谁一起？"
+      ]
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人です",
+        "ひとりで行きます",
+        "自分だけです",
+        "一人で出かけます",
+        "はい、ひとりです",
+        "ひとり",
+        "自分だけ"
+       ],
+       "react": [
+        [
+         "ひとりの外出は、自分のペースでいいですね。",
+         "Going alone, you set your own pace.",
+         "Allein unterwegs bestimmt man das eigene Tempo.",
+         "一个人出门，可以按自己的节奏。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちです",
+        "友だちといっしょです",
+        "家族です",
+        "みんなです",
+        "姉と行きます",
+        "友だちと行きます",
+        "ともだちです",
+        "友だち",
+        "友だちといっしょ",
+        "みんな",
+        "ともだち"
+       ],
+       "react": [
+        [
+         "だれかといっしょだと、おしゃべりが楽しいですね。",
+         "With someone, chatting is fun.",
+         "Zu zweit macht das Plaudern Spaß.",
+         "有人同行，聊天也开心。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、いつもひとりです。",
+       "I am always alone.",
+       "Ich bin immer allein.",
+       "我总是一个人。"
+      ]
+     ],
+     "taken": [
+      [
+       "ひとりでも、だれかとでも、外出は外出ですね。",
+       "Alone or with someone, an outing is an outing.",
+       "Allein oder zu zweit, ein Ausflug bleibt ein Ausflug.",
+       "一个人也好，和人一起也好，出门就是出门。"
+      ],
+      [
+       "いっしょの人で、一日の雰囲気が変わりますよね。",
+       "Who you go with changes the day's mood.",
+       "Mit wem man geht, verändert die Stimmung.",
+       "和谁在一起，一天的氛围也不同。"
+      ],
+      [
+       "その様子が、目に浮かびます。",
+       "I can picture it.",
+       "Ich kann es mir vorstellen.",
+       "我能想象那个情景。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "そのあとは、何をしますか？",
+       "What will you do afterwards?",
+       "Was machst du danach?",
+       "那之后做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "帰ってから、何をしますか？",
+       "What will you do once back?",
+       "Was machst du, wenn du zurück bist?",
+       "回来之后做什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "家に帰ります",
+        "帰ります",
+        "家で休みます",
+        "寝ます",
+        "うちに帰ります",
+        "お風呂に入ります",
+        "いえにかえります"
+       ],
+       "react": [
+        [
+         "家に帰ってほっとするのは、いいですね。",
+         "Relaxing at home afterwards is nice.",
+         "Nach Hause zu kommen und aufzuatmen, ist schön.",
+         "回到家松口气，很好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "ごはんを食べます",
+        "食べに行きます",
+        "友だちと食べます",
+        "外で食べます",
+        "晩ごはんです",
+        "お酒を飲みます",
+        "おちゃをのみます",
+        "晩ごはん"
+       ],
+       "react": [
+        [
+         "出かけたあとの食事は、おいしいですよね。",
+         "A meal after going out tastes good.",
+         "Ein Essen nach dem Ausflug schmeckt gut.",
+         "出门之后的一顿饭，特别香。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "テレビを見ます",
+        "映画を見ます",
+        "本を読みます",
+        "電話をします",
+        "まだ決めていません",
+        "音楽を聞きます",
+        "ゲームをします"
+       ],
+       "react": [
+        [
+         "夜は、気楽に過ごしたいですね。",
+         "In the evening, one wants to relax.",
+         "Abends möchte man es sich gemütlich machen.",
+         "晚上，想轻松地度过。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、帰って、お茶をいれます。",
+       "I go home and brew tea.",
+       "Ich gehe heim und brühe Tee auf.",
+       "我回家泡茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "一日の終わりの予定も、大事ですね。",
+       "Plans for the end of the day matter too.",
+       "Auch Pläne für das Tagesende sind wichtig.",
+       "一天结束时的安排，也很重要。"
+      ],
+      [
+       "先のことを考えるのは、楽しいですよね。",
+       "Thinking ahead is fun.",
+       "Vorausdenken macht Freude.",
+       "想着之后的事，也很开心。"
+      ],
+      [
+       "どんな夜になるか、楽しみですね。",
+       "I wonder what kind of evening it will be.",
+       "Ich bin gespannt, was für ein Abend es wird.",
+       "会是个怎样的夜晚，真期待。"
+      ]
+     ]
+    }
+   ],
+   "when": "plan"
+  },
+  {
+   "id": "nichiyou",
+   "level": "A1",
+   "title": [
+    "日曜日",
+    "Sunday",
+    "Der Sonntag",
+    "周日"
+   ],
+   "opener": {
+    "examples": [
+     "日曜日はゆっくりします",
+     "日曜日は家にいます",
+     "日曜日は何もしません",
+     "日曜日は寝ています",
+     "日曜日は静かです",
+     "日曜日はのんびりします",
+     "日曜日は本を読みます",
+     "にちようびはやすみです",
+     "日曜日は好きです"
+    ],
+    "react": [
+     [
+      "日曜日は、ゆっくり流れる日ですね。",
+      "Sunday is a day that flows slowly.",
+      "Der Sonntag ist ein Tag, der langsam fließt.",
+      "周日是慢慢流过的一天。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "日曜",
+      "にちよう"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "朝は、何をしますか？",
+       "What do you do in the morning?",
+       "Was machst du morgens?",
+       "早上做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "朝は、どう過ごしますか？",
+       "How do you spend the morning?",
+       "Wie verbringst du den Morgen?",
+       "早上怎么度过？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "sleep",
+       "examples": [
+        "寝ます",
+        "遅くまで寝ます",
+        "ゆっくり寝ます",
+        "朝寝坊します",
+        "起きません",
+        "ねます",
+        "寝ています"
+       ],
+       "react": [
+        [
+         "日曜日の朝寝坊は、体が喜びますね。",
+         "A Sunday lie-in pleases the body.",
+         "Ausschlafen am Sonntag tut dem Körper gut.",
+         "周日睡懒觉，身体会很高兴。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tea",
+       "examples": [
+        "お茶を飲みます",
+        "コーヒーを飲みます",
+        "朝ごはんを作ります",
+        "ゆっくり食べます",
+        "新聞を読みます",
+        "おちゃです",
+        "朝ごはんです",
+        "おちゃ",
+        "朝ごはん"
+       ],
+       "react": [
+        [
+         "ゆっくりした朝ごはんは、日曜日の楽しみですね。",
+         "A slow breakfast is a Sunday pleasure.",
+         "Ein langes Frühstück ist die Sonntagsfreude.",
+         "慢慢吃的早餐，是周日的乐趣。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "散歩します",
+        "走ります",
+        "運動します",
+        "外に出ます",
+        "買い物に行きます",
+        "庭に出ます",
+        "さんぽです",
+        "さんぽ"
+       ],
+       "react": [
+        [
+         "朝の散歩は、日曜日にぴったりですね。",
+         "A morning walk suits Sunday.",
+         "Ein Morgenspaziergang passt zum Sonntag.",
+         "早晨散步，很适合周日。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、朝、庭の梅を見ます。",
+       "In the morning I look at the plum tree in my garden.",
+       "Morgens schaue ich mir den Pflaumenbaum im Garten an.",
+       "我早上看院子里的梅树。"
+      ]
+     ],
+     "taken": [
+      [
+       "日曜日の朝は、特別な時間ですね。",
+       "Sunday morning is a special time.",
+       "Der Sonntagmorgen ist eine besondere Zeit.",
+       "周日早晨，是特别的时间。"
+      ],
+      [
+       "朝の過ごし方に、その人の日曜日が出ますね。",
+       "How you spend the morning shows your Sunday.",
+       "Wie man den Morgen verbringt, zeigt den eigenen Sonntag.",
+       "早晨怎么过，体现了各人的周日。"
+      ],
+      [
+       "そういう日曜日の朝は、いいですね。",
+       "Such a Sunday morning is good.",
+       "So ein Sonntagmorgen ist schön.",
+       "这样的周日早晨，很好。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "昼は、何を食べますか？",
+       "What do you eat at noon?",
+       "Was isst du mittags?",
+       "中午吃什么？"
+      ]
+     ],
+     "again": [
+      [
+       "お昼のごはんは、何ですか？",
+       "What is your lunch?",
+       "Was ist dein Mittagessen?",
+       "午饭吃什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "cook",
+       "examples": [
+        "自分で作ります",
+        "簡単に作ります",
+        "料理をします",
+        "パスタを作ります",
+        "おにぎりを作ります",
+        "ごはんを作ります",
+        "つくります"
+       ],
+       "react": [
+        [
+         "自分で作ると、休みの日らしいですね。",
+         "Making it yourself feels like a day off.",
+         "Selbst zu kochen, fühlt sich nach Ruhetag an.",
+         "自己做，才有休息日的感觉。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "外で食べます",
+        "店で食べます",
+        "レストランに行きます",
+        "友だちと食べます",
+        "食べに行きます",
+        "ラーメンを食べます",
+        "そとです"
+       ],
+       "react": [
+        [
+         "外で食べると、日曜日が特別になりますね。",
+         "Eating out makes Sunday special.",
+         "Auswärts zu essen, macht den Sonntag besonders.",
+         "在外面吃，周日就变特别了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "simple",
+       "examples": [
+        "パンです",
+        "簡単です",
+        "昼は食べません",
+        "残りものです",
+        "おそばです",
+        "軽く食べます",
+        "カップラーメンです",
+        "残りもの",
+        "おそば",
+        "カップラーメン"
+       ],
+       "react": [
+        [
+         "簡単な昼ごはんも、気楽でいいですね。",
+         "A simple lunch is easy and nice.",
+         "Ein einfaches Mittagessen ist unkompliziert und gut.",
+         "简单的午饭，也轻松愉快。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、昼は、簡単なおそばを食べます。",
+       "At noon I eat simple soba.",
+       "Mittags esse ich einfache Soba.",
+       "我中午吃简单的荞麦面。"
+      ]
+     ],
+     "taken": [
+      [
+       "日曜日の昼ごはんは、気分で決まりますね。",
+       "Sunday lunch depends on mood.",
+       "Das Sonntagsmittagessen hängt von der Laune ab.",
+       "周日午饭，看心情定。"
+      ],
+      [
+       "昼ごはんの話は、おなかがすきますね。",
+       "Talking about lunch makes me hungry.",
+       "Beim Reden über das Mittagessen bekomme ich Hunger.",
+       "聊起午饭，肚子都饿了。"
+      ],
+      [
+       "どれも、いい日曜日の昼ごはんですね。",
+       "Each is a fine Sunday lunch.",
+       "Alles ist ein schönes Sonntagsmittagessen.",
+       "每一种都是不错的周日午饭。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "夕方からは、何をしますか？",
+       "What do you do from the evening on?",
+       "Was machst du ab dem Abend?",
+       "傍晚以后做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "日曜の夕方は、どうですか？",
+       "How are Sunday late afternoons?",
+       "Wie sind die Sonntagabende?",
+       "周日傍晚怎么过？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "tv",
+       "examples": [
+        "テレビを見ます",
+        "映画を見ます",
+        "音楽を聞きます",
+        "ゲームをします",
+        "動画を見ます",
+        "てれびです",
+        "ドラマを見ます",
+        "てれび"
+       ],
+       "react": [
+        [
+         "日曜日の夜に見る番組は、ほっとしますね。",
+         "A show on Sunday evening is soothing.",
+         "Eine Sendung am Sonntagabend beruhigt.",
+         "周日晚上看节目，让人放松。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "本を読みます",
+        "日記を書きます",
+        "手紙を書きます",
+        "勉強します",
+        "ほんです",
+        "編み物をします",
+        "絵をかきます"
+       ],
+       "react": [
+        [
+         "夜に静かに過ごすのも、いいですね。",
+         "A quiet evening is nice too.",
+         "Ein stiller Abend ist auch schön.",
+         "晚上静静度过，也不错。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "early",
+       "examples": [
+        "早く寝ます",
+        "お風呂に入ります",
+        "明日の準備をします",
+        "寝ます",
+        "早めに寝ます",
+        "ねます",
+        "おふろです",
+        "おふろ"
+       ],
+       "react": [
+        [
+         "早めに休むと、月曜日が楽になりますね。",
+         "Resting early makes Monday easier.",
+         "Wer früh ins Bett geht, hat es Montag leichter.",
+         "早点休息，周一就轻松了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、夜、早めにお風呂に入ります。",
+       "In the evening I take an early bath.",
+       "Abends nehme ich früh ein Bad.",
+       "我晚上早点泡澡。"
+      ]
+     ],
+     "taken": [
+      [
+       "日曜日の夜は、一週間の始まりの準備の時間ですね。",
+       "Sunday evening is the time to prepare for the week.",
+       "Der Sonntagabend ist die Zeit der Vorbereitung auf die Woche.",
+       "周日晚上，是为新一周做准备的时间。"
+      ],
+      [
+       "夜の過ごし方は、人それぞれですね。",
+       "Evenings are spent in different ways.",
+       "Abende verbringt man ganz verschieden.",
+       "晚上怎么过，因人而异。"
+      ],
+      [
+       "聞くと、ゆっくりした夜が目に浮かびます。",
+       "Hearing it, I can picture a slow evening.",
+       "Beim Zuhören sehe ich einen ruhigen Abend vor mir.",
+       "听着，一个悠闲的夜晚浮现出来。"
+      ]
+     ]
+    }
+   ],
+   "when": "habit"
+  },
+  {
+   "id": "sanpo",
+   "level": "A1",
+   "title": [
+    "散歩",
+    "A walk",
+    "Ein Spaziergang",
+    "散步"
+   ],
+   "opener": {
+    "examples": [
+     "散歩をします",
+     "毎日、散歩します",
+     "公園を散歩しました",
+     "朝、散歩をします",
+     "犬と散歩します",
+     "川の近くを歩きます",
+     "歩くのが好きです",
+     "さんぽがすきです",
+     "よくあるきます"
+    ],
+    "react": [
+     [
+      "歩くと、町が少しずつ近くなりますね。",
+      "Walking brings a town a little closer.",
+      "Beim Gehen kommt einem die Stadt näher.",
+      "走着走着，城市就变得亲近起来。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "散歩",
+      "歩",
+      "さんぽ",
+      "あるく",
+      "あるい",
+      "あるき"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どこを歩きますか？",
+       "Where do you walk?",
+       "Wo gehst du spazieren?",
+       "在哪里走？"
+      ]
+     ],
+     "again": [
+      [
+       "いつもの道は、どこですか？",
+       "Where is your usual route?",
+       "Wo ist deine übliche Strecke?",
+       "常走的路在哪里？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "river",
+       "examples": [
+        "川です",
+        "川の近くです",
+        "海です",
+        "川のそばです",
+        "川沿いです",
+        "かわです",
+        "海の近くです",
+        "川の近く",
+        "川のそば",
+        "川沿い",
+        "海の近く"
+       ],
+       "react": [
+        [
+         "水の近くは、歩くと気持ちがいいですね。",
+         "Near water, walking feels good.",
+         "Am Wasser zu gehen, tut gut.",
+         "在水边走，心情舒畅。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "park",
+       "examples": [
+        "公園です",
+        "木のある道です",
+        "山です",
+        "森です",
+        "庭です",
+        "こうえんです",
+        "近くの公園です",
+        "木のある道",
+        "こうえん",
+        "近くの公園"
+       ],
+       "react": [
+        [
+         "緑の中を歩くと、気持ちが落ち着きますね。",
+         "Walking among green calms you.",
+         "Im Grünen zu gehen, beruhigt.",
+         "在绿荫里走，心情会安定。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "town",
+       "examples": [
+        "町です",
+        "商店街です",
+        "家の近くです",
+        "駅の近くです",
+        "まちです",
+        "近所です",
+        "いつもの道です",
+        "商店街",
+        "家の近く",
+        "駅の近く",
+        "いつもの道"
+       ],
+       "react": [
+        [
+         "町を歩くと、新しい発見がありますね。",
+         "Walking in town brings new discoveries.",
+         "Beim Gang durch die Stadt entdeckt man Neues.",
+         "在街上走，总有新发现。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、鴨川のそばを歩きます。",
+       "I walk along the Kamo River.",
+       "Ich gehe am Kamo-Fluss entlang.",
+       "我沿着鸭川走。"
+      ]
+     ],
+     "taken": [
+      [
+       "歩く道があると、毎日が楽しくなりますね。",
+       "Having a route makes the days fun.",
+       "Mit einer festen Route macht der Alltag Freude.",
+       "有固定的散步路线，每天就有乐趣。"
+      ],
+      [
+       "場所が分かると、歩いている姿が見えます。",
+       "Knowing the place, I can see you walking.",
+       "Beim Ort sehe ich dich gehen.",
+       "知道了地点，就能看到你走路的样子。"
+      ],
+      [
+       "どこでも、歩けば気分が変わりますね。",
+       "Anywhere, walking changes the mood.",
+       "Überall verändert Gehen die Stimmung.",
+       "不管在哪里，走一走心情就变了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どのくらい歩きますか？",
+       "How long do you walk?",
+       "Wie lange gehst du?",
+       "走多久？"
+      ]
+     ],
+     "again": [
+      [
+       "何分くらい歩きますか？",
+       "About how many minutes?",
+       "Wie viele Minuten ungefähr?",
+       "大概走多少分钟？"
+      ]
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "少しです",
+        "十分です",
+        "三十分です",
+        "短いです",
+        "ちょっとです",
+        "十分くらいです",
+        "すこしです",
+        "三十分",
+        "ちょっと",
+        "十分くらい",
+        "すこし"
+       ],
+       "react": [
+        [
+         "少しでも歩くと、体が目を覚ましますね。",
+         "Even a little walking wakes the body.",
+         "Schon wenig Gehen weckt den Körper.",
+         "哪怕走一点，身体也醒了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "hour",
+       "examples": [
+        "一時間です",
+        "一時間くらいです",
+        "一時間歩きます",
+        "いちじかんです",
+        "一時間ぐらいです",
+        "一時間",
+        "一時間くらい",
+        "いちじかん",
+        "一時間ぐらい"
+       ],
+       "react": [
+        [
+         "一時間も歩くと、いい運動ですね。",
+         "An hour of walking is good exercise.",
+         "Eine Stunde Gehen ist gute Bewegung.",
+         "走一个小时，是很好的运动。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "長いです",
+        "二時間です",
+        "三時間です",
+        "たくさんです",
+        "ずっと歩きます",
+        "一日中です",
+        "一日です",
+        "二時間",
+        "三時間",
+        "たくさん",
+        "一日中"
+       ],
+       "react": [
+        [
+         "長く歩く日は、気持ちも遠くへ行きますね。",
+         "On long walks, the mind travels far.",
+         "Bei langen Wanderungen reist der Geist weit.",
+         "走得久的日子，心也飘得很远。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、毎日、一時間くらい歩きます。",
+       "I walk about an hour every day.",
+       "Ich gehe jeden Tag etwa eine Stunde.",
+       "我每天走一个小时左右。"
+      ]
+     ],
+     "taken": [
+      [
+       "歩く時間は、人それぞれですね。",
+       "Walking times differ.",
+       "Die Gehzeit ist verschieden.",
+       "散步的时间，因人而异。"
+      ],
+      [
+       "時間があるときは、遠くまで行きたいですね。",
+       "With time, you want to go far.",
+       "Hat man Zeit, will man weit gehen.",
+       "有时间的话，想走远一点。"
+      ],
+      [
+       "続けることが、いちばん大事ですね。",
+       "Keeping at it matters most.",
+       "Dranbleiben ist am wichtigsten.",
+       "坚持最重要。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "歩きながら、何を見ますか？",
+       "What do you look at while walking?",
+       "Was siehst du beim Gehen?",
+       "边走边看什么？"
+      ]
+     ],
+     "again": [
+      [
+       "歩いていて、何が好きですか？",
+       "What do you like while walking?",
+       "Was magst du beim Gehen?",
+       "走路时喜欢看什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "nature",
+       "examples": [
+        "花です",
+        "木です",
+        "空です",
+        "鳥です",
+        "川です",
+        "はなです",
+        "山です",
+        "季節の花です",
+        "季節の花"
+       ],
+       "react": [
+        [
+         "季節の花を見ると、時間の流れが分かりますね。",
+         "Seasonal flowers show the passing of time.",
+         "Blumen der Jahreszeit zeigen den Lauf der Zeit.",
+         "看到应季的花，就知道时间在流逝。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "人です",
+        "お店です",
+        "町の人です",
+        "子どもです",
+        "犬です",
+        "ひとです",
+        "家です",
+        "町の人",
+        "子ども"
+       ],
+       "react": [
+        [
+         "人を見るのも、散歩の楽しみですね。",
+         "Watching people is a walking pleasure.",
+         "Menschen zu beobachten, gehört zum Spazierengehen.",
+         "看看路上的人，也是散步的乐趣。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "何も見ません",
+        "考えます",
+        "ぼんやりします",
+        "何もです",
+        "音楽を聞きます",
+        "前を見ます",
+        "なにもです",
+        "なにも"
+       ],
+       "react": [
+        [
+         "何も見なくても、歩くだけで頭が休まりますね。",
+         "Even without looking, walking rests the head.",
+         "Auch ohne hinzusehen, beruhigt das Gehen den Kopf.",
+         "什么都不看，光是走着，头脑也能放松。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、空と、川にいる鳥を見ます。",
+       "I look at the sky and the birds on the river.",
+       "Ich schaue in den Himmel und auf die Vögel am Fluss.",
+       "我看天空和河里的鸟。"
+      ]
+     ],
+     "taken": [
+      [
+       "歩きながら見るものに、その人の目が出ますね。",
+       "What you look at shows your eyes.",
+       "Was man beim Gehen sieht, zeigt den eigenen Blick.",
+       "边走边看的东西，体现了一个人的眼光。"
+      ],
+      [
+       "歩く楽しみは、いろいろありますね。",
+       "There are many pleasures in walking.",
+       "Es gibt viele Freuden beim Gehen.",
+       "散步的乐趣，有很多种。"
+      ],
+      [
+       "聞いていると、いっしょに歩いている気がします。",
+       "Listening, I feel like walking along.",
+       "Beim Zuhören fühle ich mich, als ginge ich mit.",
+       "听着听着，好像和你一起走着。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

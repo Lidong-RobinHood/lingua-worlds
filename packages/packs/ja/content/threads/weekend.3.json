@@ -1,0 +1,861 @@
+{
+ "version": 1,
+ "topic": "weekend",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "kojitabi",
+   "level": "B1",
+   "title": [
+    "週末の小旅行",
+    "A short trip out",
+    "Ein kleiner Ausflug",
+    "周末的小旅行"
+   ],
+   "opener": {
+    "examples": [
+     "先週末、遠くまで出かけました",
+     "日曜日に小旅行をしました",
+     "昨日、電車で出かけました",
+     "昨日、海まで行きました",
+     "昨日、山に行ってきました",
+     "先日、日帰り旅行をしました",
+     "週末、家族と出かけました",
+     "先日、新しい町に行きました",
+     "きのう、ひがえりりょこうをした"
+    ],
+    "react": [
+     [
+      "遠くへの小さな旅は、いい気分転換になりますね。",
+      "A short trip far away is a good change of mood.",
+      "Ein kleiner Ausflug in die Ferne ist eine gute Abwechslung.",
+      "去远一点的地方小旅行，是很好的调剂。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "出かけ",
+      "行って",
+      "日帰り",
+      "小旅行",
+      "行きました",
+      "行ってきました",
+      "でかけ",
+      "ひがえり"
+     ],
+     [
+      "週末",
+      "日曜",
+      "土曜",
+      "昨日",
+      "先週",
+      "しゅうまつ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どうやって行きましたか？",
+       "How did you get there?",
+       "Wie bist du hingekommen?",
+       "是怎么去的？"
+      ]
+     ],
+     "again": [
+      [
+       "交通は、何でしたか？",
+       "What kind of transport was it?",
+       "Welches Verkehrsmittel war es?",
+       "是坐什么去的？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "train",
+       "examples": [
+        "電車です",
+        "電車で行きました",
+        "バスです",
+        "電車とバスです",
+        "列車です",
+        "でんしゃです",
+        "バスで行きました",
+        "電車とバス",
+        "でんしゃ"
+       ],
+       "react": [
+        [
+         "電車の旅は、窓の景色が楽しみですね。",
+         "On a train trip, the window view is a pleasure.",
+         "Bei einer Zugreise ist der Blick aus dem Fenster ein Vergnügen.",
+         "坐电车旅行，窗外的景色让人期待。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "car",
+       "examples": [
+        "車です",
+        "車で行きました",
+        "運転しました",
+        "友だちの車です",
+        "レンタカーです",
+        "くるまです",
+        "家族の車です",
+        "友だちの車",
+        "レンタカー",
+        "くるま",
+        "家族の車"
+       ],
+       "react": [
+        [
+         "車なら、寄り道が自由にできますね。",
+         "By car, you can detour freely.",
+         "Mit dem Auto kann man frei Umwege machen.",
+         "开车的话，可以随意绕路。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "自転車です",
+        "歩きました",
+        "バイクです",
+        "歩いて行きました",
+        "自転車で行きました",
+        "じてんしゃです",
+        "船です",
+        "自転車",
+        "バイク",
+        "じてんしゃ"
+       ],
+       "react": [
+        [
+         "自分の足で行くと、道のりまで思い出になりますね。",
+         "Going under your own power turns the way into memory.",
+         "Wer aus eigener Kraft fährt, behält auch den Weg in Erinnerung.",
+         "靠自己的力气去，连路上都成了回忆。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、おばあちゃんの日記にあった小さな神社まで、電車で行きました。",
+       "I took the train to a small shrine from my grandmother's diary.",
+       "Ich bin mit dem Zug zu einem kleinen Schrein aus dem Tagebuch meiner Großmutter gefahren.",
+       "我坐电车去了奶奶日记里提到的一座小神社。"
+      ]
+     ],
+     "taken": [
+      [
+       "行き方で、旅の雰囲気が変わりますね。",
+       "How you go changes the mood of the trip.",
+       "Wie man fährt, verändert die Stimmung der Reise.",
+       "去的方式不同，旅行的氛围也不同。"
+      ],
+      [
+       "どうやって行くかを考えるのも、旅の楽しみですね。",
+       "Thinking how to get there is part of the fun.",
+       "Sich zu überlegen, wie man hinkommt, gehört zum Reisen.",
+       "考虑怎么去，也是旅行的乐趣。"
+      ],
+      [
+       "そう聞くと、旅の様子が目に浮かびます。",
+       "Hearing that, I can picture the trip.",
+       "Dabei sehe ich die Reise vor mir.",
+       "听你这么一说，旅途的样子浮现出来。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いちばん印象に残ったのは、何ですか？",
+       "What stayed with you most?",
+       "Was ist dir am meisten in Erinnerung geblieben?",
+       "最让你印象深刻的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "特に覚えているのは、何ですか？",
+       "What do you remember especially?",
+       "Woran erinnerst du dich besonders?",
+       "你特别记得什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "view",
+       "examples": [
+        "景色です",
+        "景色がきれいでした",
+        "海です",
+        "山です",
+        "空です",
+        "夕日です",
+        "けしきです",
+        "川です",
+        "けしき"
+       ],
+       "react": [
+        [
+         "景色の記憶は、目を閉じても残りますね。",
+         "Memories of scenery stay even with closed eyes.",
+         "Erinnerungen an Landschaften bleiben auch mit geschlossenen Augen.",
+         "风景的记忆，闭上眼也还在。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "食べ物です",
+        "おいしかったです",
+        "おいしいものを食べました",
+        "ごはんです",
+        "お菓子です",
+        "お茶です",
+        "たべものです",
+        "食べ物",
+        "おいしかった",
+        "ごはん",
+        "お菓子",
+        "たべもの"
+       ],
+       "react": [
+        [
+         "旅先の食べ物は、味まで記憶に残りますね。",
+         "Food on a trip stays in memory, taste and all.",
+         "Das Essen unterwegs bleibt samt Geschmack in Erinnerung.",
+         "旅途中吃的东西，连味道都留在记忆里。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "人です",
+        "出会った人です",
+        "親切な人です",
+        "町の人です",
+        "話した人です",
+        "ひとです",
+        "おばあさんです",
+        "出会った人",
+        "親切な人",
+        "町の人",
+        "話した人",
+        "おばあさん"
+       ],
+       "react": [
+        [
+         "旅先で出会った人は、長く心に残りますね。",
+         "People met on a trip stay long in the heart.",
+         "Menschen, die man unterwegs trifft, bleiben lange im Herzen.",
+         "旅途中遇到的人，会长久留在心里。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、神社の裏にあった、古い石の道です。",
+       "For me it was the old stone path behind the shrine.",
+       "Für mich war es der alte Steinweg hinter dem Schrein.",
+       "对我来说，是神社后面那条老石路。"
+      ]
+     ],
+     "taken": [
+      [
+       "印象に残ることは、あとで分かりますよね。",
+       "What stays with you is clear only later.",
+       "Was hängen bleibt, merkt man erst später.",
+       "印象深的事，往往事后才知道。"
+      ],
+      [
+       "旅の思い出は、小さなことほど長く残りますね。",
+       "The smaller the thing, the longer it stays.",
+       "Je kleiner das Erlebnis, desto länger bleibt es.",
+       "旅行的回忆，越是小事越能留得久。"
+      ],
+      [
+       "いい思い出ができて、うれしいです。",
+       "I am glad you made a good memory.",
+       "Schön, dass du eine gute Erinnerung mitgenommen hast.",
+       "你留下了美好的回忆，我很高兴。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "また行きたいですか？",
+       "Do you want to go again?",
+       "Möchtest du wieder hin?",
+       "还想再去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "もう一度、行ってみたいですか？",
+       "Would you like to go once more?",
+       "Würdest du gern noch einmal hin?",
+       "想再去一次吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、また行きたいです",
+        "はい",
+        "もちろんです",
+        "また行きます",
+        "行きたいです",
+        "ぜひ行きたいです",
+        "いきたいです",
+        "もちろん",
+        "行きたい",
+        "ぜひ行きたい",
+        "いきたい"
+       ],
+       "react": [
+        [
+         "また行きたいと思える場所があるのは、いいですね。",
+         "A place you want to revisit is a good thing.",
+         "Einen Ort, an den man zurückwill, zu haben, ist schön.",
+         "有想再去的地方，很好。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "ほかの場所に行きたいです",
+        "一度で十分です",
+        "いいえ",
+        "わかりません",
+        "ちょっと遠かったです",
+        "別の場所がいいです",
+        "どうでしょう",
+        "ほかの場所に行きたい",
+        "一度で十分",
+        "ちょっと遠かった",
+        "別の場所がいい"
+       ],
+       "react": [
+        [
+         "次は別の場所、というのも楽しいですよね。",
+         "Another place next time is fun too.",
+         "Das nächste Mal woanders hin, ist auch schön.",
+         "下次去别的地方，也很有意思。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、季節を変えて、もう一度行きたいです。",
+       "I would like to go again in another season.",
+       "Ich möchte in einer anderen Jahreszeit noch einmal hin.",
+       "我想换个季节，再去一次。"
+      ]
+     ],
+     "taken": [
+      [
+       "もう一度行くかどうかは、気分しだいですね。",
+       "Whether you go again depends on the mood.",
+       "Ob man wieder hinfährt, hängt von der Stimmung ab.",
+       "会不会再去，看心情。"
+      ],
+      [
+       "行った場所は、次の旅の話の種になりますね。",
+       "A place you visited seeds the next trip's talk.",
+       "Ein besuchter Ort liefert Stoff für die nächste Reise.",
+       "去过的地方，会成为下次旅行的话题。"
+      ],
+      [
+       "どちらにしても、いい旅だったと思います。",
+       "Either way, it sounds like a good trip.",
+       "So oder so klingt es nach einer guten Reise.",
+       "无论如何，听起来都是一次愉快的旅行。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "getsuyoubi",
+   "level": "B1",
+   "title": [
+    "月曜日が来る",
+    "Monday is coming",
+    "Der Montag kommt",
+    "周一要来了"
+   ],
+   "opener": {
+    "examples": [
+     "明日は月曜日です",
+     "もうすぐ月曜日です",
+     "月曜日が嫌です",
+     "月曜日は朝が大変です",
+     "日曜日の夜は、月曜日のことを考えます",
+     "月曜日が楽しみです",
+     "月曜日はいつも忙しいです",
+     "月曜日は苦手です",
+     "げつようびがきます"
+    ],
+    "react": [
+     [
+      "日曜日の夜の月曜日は、少し不思議な存在ですね。",
+      "Monday on a Sunday night is a curious presence.",
+      "Der Montag am Sonntagabend ist etwas Eigentümliches.",
+      "周日夜里想到周一，总觉得有点微妙。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "月曜",
+      "げつよう"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "月曜日が苦手な人は、多いですよね。",
+      "Many people dislike Mondays.",
+      "Viele mögen Montage nicht.",
+      "不喜欢周一的人，很多。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "日曜日の夜は、どんな気持ちですか？",
+       "How do you feel on Sunday night?",
+       "Wie fühlst du dich am Sonntagabend?",
+       "周日夜里是什么心情？"
+      ]
+     ],
+     "again": [
+      [
+       "日曜日の夜は、どうですか？",
+       "How is Sunday night for you?",
+       "Wie ist der Sonntagabend für dich?",
+       "你周日夜里怎么样？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "のんびりです",
+        "落ち着いています",
+        "普通です",
+        "いつもと同じです",
+        "平気です",
+        "ふつうです",
+        "特に何もありません",
+        "のんびり",
+        "いつもと同じ",
+        "ふつう"
+       ],
+       "react": [
+        [
+         "落ち着いて月曜日を迎えられるのは、すてきですね。",
+         "Meeting Monday calmly is lovely.",
+         "Den Montag gelassen zu empfangen, ist schön.",
+         "能平静地迎接周一，很好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "heavy",
+       "examples": [
+        "ちょっと気が重いです",
+        "少し気が重いです",
+        "いやな気持ちです",
+        "そわそわします",
+        "落ち着きません",
+        "気が重いです",
+        "あまり楽しくないです",
+        "ちょっと気が重い",
+        "少し気が重い",
+        "いやな気持ち",
+        "気が重い",
+        "あまり楽しくない"
+       ],
+       "react": [
+        [
+         "気が重いときは、少しだけ早めに寝るといいかもしれませんね。",
+         "When heavy-hearted, going to bed a bit early may help.",
+         "Wenn es drückt, hilft vielleicht ein etwas früheres Zubettgehen.",
+         "心情沉重的时候，稍微早点睡也许会好些。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "楽しみです",
+        "わくわくします",
+        "早く月曜日になってほしいです",
+        "うれしいです",
+        "仕事が楽しみです",
+        "たのしみです",
+        "元気です",
+        "楽しみ",
+        "早く月曜日になってほしい",
+        "うれしい",
+        "仕事が楽しみ",
+        "たのしみ"
+       ],
+       "react": [
+        [
+         "月曜日が楽しみなのは、いい始まりですね。",
+         "Looking forward to Monday is a good start.",
+         "Sich auf den Montag zu freuen, ist ein guter Anfang.",
+         "期待周一，是个好的开始。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、日曜の夜は、少しだけさびしくて、少しだけ楽しみです。",
+       "On Sunday night I feel a little wistful and a little excited.",
+       "Am Sonntagabend bin ich ein wenig wehmütig und ein wenig gespannt.",
+       "我周日夜里有一点点惆怅，也有一点点期待。"
+      ]
+     ],
+     "taken": [
+      [
+       "日曜の夜の気持ちは、人それぞれですね。",
+       "Feelings on Sunday night differ.",
+       "Das Gefühl am Sonntagabend ist verschieden.",
+       "周日夜里的心情，因人而异。"
+      ],
+      [
+       "週の変わり目は、気持ちも切り替わりますね。",
+       "At the turn of the week, feelings shift.",
+       "Am Wochenwechsel wechseln auch die Gefühle.",
+       "每周交替的时候，心情也会转换。"
+      ],
+      [
+       "そういう夜が、ありますよね。",
+       "There are nights like that.",
+       "Solche Abende gibt es.",
+       "是有这样的夜晚呢。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "月曜日の準備を、しておきますか？",
+       "Do you prepare for Monday?",
+       "Bereitest du den Montag vor?",
+       "会提前准备周一吗？"
+      ]
+     ],
+     "again": [
+      [
+       "前の日に、準備をしますか？",
+       "Do you prepare the day before?",
+       "Machst du am Vortag Vorbereitungen?",
+       "前一天会准备吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、準備します",
+        "はい",
+        "服を出しておきます",
+        "かばんを準備します",
+        "お弁当の準備をします",
+        "準備します",
+        "よういします"
+       ],
+       "react": [
+        [
+         "前の日に準備しておくと、朝が楽ですね。",
+         "Preparing the day before makes the morning easier.",
+         "Vorbereitung am Vortag erleichtert den Morgen.",
+         "前一天准备好，早晨就轻松了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "しません",
+        "朝にします",
+        "あまり準備しません",
+        "その場で考えます",
+        "準備はしません",
+        "ぎりぎりです",
+        "ぎりぎり"
+       ],
+       "react": [
+        [
+         "朝にまとめてする人も、いますよね。",
+         "Some people do it all in the morning.",
+         "Manche machen alles erst morgens.",
+         "也有人喜欢早上一起做。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、日曜の夜に、お茶の葉を量っておきます。",
+       "On Sunday night I measure out the tea leaves in advance.",
+       "Am Sonntagabend wiege ich die Teeblätter schon ab.",
+       "我周日夜里先把茶叶称好。"
+      ]
+     ],
+     "taken": [
+      [
+       "準備の仕方は、性格が出ますね。",
+       "How you prepare shows your character.",
+       "Die Art der Vorbereitung zeigt den Charakter.",
+       "准备的方式，能看出性格。"
+      ],
+      [
+       "準備をするかどうかは、その週の予定にもよりますね。",
+       "Whether you prepare depends on the week's plans.",
+       "Ob man vorbereitet, hängt auch von der Woche ab.",
+       "要不要准备，也看那周的安排。"
+      ],
+      [
+       "どちらでも、自分に合う方法がいちばんですよね。",
+       "Either way, the method that suits you is best.",
+       "So oder so ist die Methode, die zu einem passt, die beste.",
+       "无论哪种，适合自己的方法最好。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "月曜日を楽しくするために、何かしますか？",
+       "Do you do something to make Monday nicer?",
+       "Tust du etwas, um den Montag schöner zu machen?",
+       "为了让周一愉快，会做点什么吗？"
+      ]
+     ],
+     "again": [
+      [
+       "月曜日の朝に、楽しみはありますか？",
+       "Is there a pleasure on Monday morning?",
+       "Gibt es am Montagmorgen eine kleine Freude?",
+       "周一早晨有什么小乐趣吗？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "好きな朝ごはんです",
+        "おいしいパンです",
+        "お菓子です",
+        "コーヒーです",
+        "お気に入りのお茶です",
+        "朝ごはんを楽しみます",
+        "すきなあさごはんです",
+        "好きな朝ごはん",
+        "おいしいパン",
+        "お菓子",
+        "コーヒー",
+        "お気に入りのお茶",
+        "すきなあさごはん"
+       ],
+       "react": [
+        [
+         "朝ごはんが楽しみだと、起きるのが楽になりますね。",
+         "Looking forward to breakfast makes waking easier.",
+         "Mit Vorfreude aufs Frühstück fällt das Aufstehen leichter.",
+         "期待早餐，起床就不那么难。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "music",
+       "examples": [
+        "音楽です",
+        "好きな音楽を聞きます",
+        "歩いて行きます",
+        "散歩です",
+        "お気に入りの服です",
+        "楽しい予定です",
+        "おんがくです",
+        "お気に入りの服",
+        "楽しい予定",
+        "おんがく"
+       ],
+       "react": [
+        [
+         "小さな楽しみで、気持ちが軽くなりますね。",
+         "Small pleasures lighten the mood.",
+         "Kleine Freuden machen das Gemüt leichter.",
+         "小小的乐趣，能让心情轻松。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "何もしません",
+        "特にありません",
+        "ありません",
+        "いつも通りです",
+        "しません",
+        "いいえ",
+        "なにもしません",
+        "いつも通り"
+       ],
+       "react": [
+        [
+         "いつも通りでも、毎日が続いていくのはいいことですね。",
+         "Just as usual, with days simply carrying on, is good.",
+         "Auch wenn alles wie immer ist, ist es gut, dass die Tage weitergehen.",
+         "照常过，日子这样一天天过下去，也是好事。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、月曜日の朝は、少しいいお茶をいれます。",
+       "On Monday mornings I brew a slightly nicer tea.",
+       "Montagmorgens brühe ich einen etwas besseren Tee auf.",
+       "我周一早晨会泡一杯稍微好一点的茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "月曜日の楽しみが一つあると、週の始まりが違いますね。",
+       "One Monday pleasure changes the start of the week.",
+       "Eine kleine Montagsfreude verändert den Wochenanfang.",
+       "周一有一件期待的事，一周的开头就不同。"
+      ],
+      [
+       "楽しみの大きさは、小さくても大丈夫ですよね。",
+       "The pleasure can be small and still work.",
+       "Die Freude darf ruhig klein sein.",
+       "乐趣小一点也没关系。"
+      ],
+      [
+       "聞いていると、月曜日が少し好きになりそうです。",
+       "Listening, I might come to like Mondays a bit.",
+       "Beim Zuhören mag ich den Montag vielleicht ein bisschen mehr.",
+       "听着听着，我好像也有点喜欢周一了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
