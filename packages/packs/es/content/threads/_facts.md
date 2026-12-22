@@ -10,3 +10,4 @@
 - Music: pop and her grandmother's old songs; sings while cooking and in the shower; plays no instrument, would like guitar; summer concert in the park with Marta; soft music in the shop; playlists for cleaning, cooking, travelling.
 - Films and books: reads novels at night (crime, a village setting); one episode of a mystery series per night; childhood book of tales with a fox on the cover, read by grandmother; cinema: middle row, salty popcorn; favourite character: a detective with a red umbrella.
 - Plants dry out when she travels; she looks out of the window in the morning with coffee; sits on the balcony with a coffee.
+- The blue cup from Manises was a gift from grandmother Lola on a day trip to Manises; Carmen puts her books out first in a new home; she sleeps well, gets used to motorbikes; soft music and a little reading before sleep.
