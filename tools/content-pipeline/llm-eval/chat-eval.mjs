@@ -20,7 +20,7 @@ let tokens = 0, ms = 0;
 for (const lang of langs) {
   const L = sc[lang];
   let n = 0;
-  for (const [si, s] of L.scenes.entries()) for (const [li, level] of sc.levels.entries()) {
+  for (const s of L.scenes) for (const level of sc.levels) {
     if (n++ >= limit) continue;
     const msgs = [{ role: 'system', content: guideSystem({ guide: L.guide, language: L.language, scene: s.scene, level }) }];
     const turns = [];
