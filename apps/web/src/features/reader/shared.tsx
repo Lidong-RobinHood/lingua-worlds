@@ -36,7 +36,10 @@ export function useReaderTexts(lang: string | undefined, want?: string, list?: {
         { ...(want ? { want } : {}), upTo: list?.upTo ?? 0, ...(list?.through ? { through: list.through } : {}) },
       );
       const n = list ? await s.reader.contextTotal(lang) : undefined;
-      if (live) (setTexts(t), setTotal(n));
+      if (live) {
+        setTexts(t);
+        setTotal(n);
+      }
     })();
     return () => {
       live = false;
