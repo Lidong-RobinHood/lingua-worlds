@@ -480,3 +480,14 @@ export const REWARDS = { comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21
  * `maxTokens` — a part between ; : or commas counts as a clause from `clauseMinTokens` tokens; a listening item fits a
  * beginner with a sentence of ≤ `maxTokens` tokens and options of ≤ `optionChars` characters (else the closest one). */
 export const ONRAMP = { units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToken: 2, scanUnits: 60, clauseMinTokens: 4, optionChars: 24 } as const;
+
+/** ADR-0093 built-in partner (new constants; no existing default changed, so ENGINE_PARAMS_VERSION stays): intent
+ * matching thresholds on a 0–1 scale (`match` takes the line as that intent, `near` asks "did you mean …?", below it the
+ * line is off-topic), the score of a line that differs from a form only by accents, how close two edits must be to
+ * count as a typo, the key-word path (`keywords` score when every required group is there and the line shares at least
+ * `keywordGram` of the form's character pairs and has at most `extraWords` more words), the margin that separates two
+ * intents; the dialogue hint ladder (`againAt`, `hintAt`, `modelAt` = misses before each rung) and the notes limit of
+ * the end report; phrase finder: results, the per-slice time budget of the lazy index build, rows per page. */
+export const INTENT_MATCH = { match: 0.74, near: 0.55, accents: 0.97, closeEdit: 0.78, keywords: 0.8, keywordGram: 0.3, extraWords: 4, margin: 0.05 } as const;
+export const DIALOGUE = { maxNotes: 3, againAt: 1, hintAt: 2, modelAt: 3 } as const;
+export const PHRASE_FINDER = { results: 3, sliceMs: 8, pageRows: 400, minQueryChars: 2, nearestPool: 40 } as const;

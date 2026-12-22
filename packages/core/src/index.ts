@@ -123,3 +123,4 @@ export * from './session/DrillService';
 export * from './session/overrideOffer';
 export * from './session/Listening';
 export * from './model/variety';
+export * from './tutor/types';

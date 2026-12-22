@@ -268,6 +268,7 @@ export interface InputMethod {
 
 import type { CoreErrorGroup, FewShot, Persona, RegisterLevel } from '../prompts/shared';
 import type { SpeechData } from '../ai/SpeechGrading';
+import type { PackDialogues } from '../tutor/types';
 
 /** §3.14 writing task card (UI_SPEC §3.7): situation + register target; `modelAnswer` feeds the offline path. */
 export interface WritingTaskDef {
@@ -401,6 +402,10 @@ export interface LanguagePack {
   quiz?: { load(): Promise<PackQuiz> };
   /** ADR-0072: listening exercises (meaning near misses per sentence, questions per scene), AI-drafted, on demand. */
   listen?: { load(): Promise<PackListen> };
+  /** ADR-0093 (LANGUAGE_PACK_SPEC §3.18): authored branching dialogues for the built-in partner (Talk), loaded on
+   *  demand with the pack download. Every line is authored target language with glosses (and a clip); the engine
+   *  never invents text. Optional. */
+  dialogues?: { load(): Promise<PackDialogues> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */
