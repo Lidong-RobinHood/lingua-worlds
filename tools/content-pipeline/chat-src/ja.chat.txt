@@ -13,7 +13,7 @@
 @cue greet: こんにちは | こんばんは | おはよう | はじめまして | やあ | こんにちわ | どうも
 @cue thanks: ありがとう | どうもありがとう | 感謝
 @cue bye: さようなら | またね | じゃあね | また明日 | また今度 | 失礼します | おやすみ | バイバイ | そろそろ行きます | もう行かなきゃ
-@cue ask: ですか | ますか | でしょうか | 何 | なに | どこ | いつ | 誰 | だれ | どう | どんな | いくつ | どれ | なぜ | どうして
+@cue ask: ですか | ますか | でしょうか | 何 | どこ | 誰 | どんな | いくつ | なぜ | どうして
 @cue back: あなたは | あなたも | そちらは | 春子さんは | 春子さんも | あなたはどうですか
 @cue feelGood: 元気です | 嬉しい | うれしい | 楽しいです | 調子がいい | いい気分 | 幸せ | ハッピー | 元気
 @cue feelBad: 疲れ | つかれ | 眠い | ねむい | 悲しい | かなしい | 具合が悪い | 気分が悪い | 退屈 | 緊張 | お腹がすいた | おなかがすいた | 病気 | ストレス | だるい
@@ -323,7 +323,7 @@
 @topic hobbies try: 夜はドラマを見ます。 // In the evening I watch dramas. // Abends schaue ich Serien. // 我晚上看剧。
 
 @topic weekend title: 週末 // The weekend // Das Wochenende // 周末
-@topic weekend words: 週末 | 土曜 | 日曜 | 金曜 | パーティー | 友達 | 友だち | ともだち | 出かけ | 午後 | 休む | 休み | 予定 | デート | 約束
+@topic weekend words: 週末 | 土曜 | 日曜 | 金曜 | パーティー | 友達に会 | 友だちに会 | ともだちに会 | 友達と遊 | 友だちと遊 | 出かけ | 午後 | 休む | 休み | 予定 | デート | 約束
 @topic weekend open: ところで、今度の週末は何をしますか？ // By the way, what will you do this weekend? // Übrigens, was machst du dieses Wochenende? // 对了，这个周末你做什么？
 @topic weekend ask: 友達に会いますか？ // Will you meet your friends? // Triffst du deine Freunde? // 你会和朋友见面吗？
 @topic weekend ask: 出かけるのと家にいるのと、どちらが好きですか？ // Which do you like better, going out or staying home? // Gehst du lieber aus oder bleibst du zu Hause? // 出门和待在家里，你更喜欢哪个？
@@ -383,7 +383,7 @@
 @topic shopping try: 今日はスーパーに行きます。 // Today I will go to the supermarket. // Heute gehe ich in den Supermarkt. // 今天我去超市。
 
 # ---- care: sad or dangerous news is answered first, before any topic (ADR-0098 addendum); danger is always the first entry
-@care danger cue: 死にたい | しにたい | 死にたく | しにたく | 死んでしまいたい | 消えたい | きえたい | 生きたくない | 生きていたくない | 自殺 | じさつ | 殺される | ころされる | 殺されそう | 殺したい | ころしたい | 自分を傷つ | 傷つけたい | リストカット | 暴力 | 叩かれ | たたかれ | 殴られ | なぐられ | 助けて | たすけて
+@care danger cue: 死にたい | しにたい | 死にたく | しにたく | 死んでしまいたい | 消えたい | きえたい | 生きたくない | 生きていたくない | 自殺 | じさつ | 殺される | ころされる | 殺されそう | 殺したい | ころしたい | 自分を傷つ | 傷つけたい | リストカット | 暴力 | 叩かれ | たたかれ | 殴られ | なぐられ | 助けてください | たすけてください | 助けてほしい
 @care danger line: とてもつらいのですね。今すぐ、信頼できる人に話すか、あなたの国の緊急の電話にかけてください。 // It sounds very hard. Please talk to someone you trust right now, or call the emergency number of your country. // Das klingt sehr schwer. Sprich bitte sofort mit einer Vertrauensperson oder ruf die Notrufnummer deines Landes an. // 你一定很难受。请现在就和你信任的人谈谈，或者拨打你所在国家的紧急电话。
 @care danger line: 本当に心配です。身近な人に相談するか、救急に連絡してください。 // I am really worried. Please talk to someone close to you, or contact the emergency services. // Ich mache mir wirklich Sorgen. Sprich bitte mit jemandem, der dir nahesteht, oder kontaktiere den Notruf. // 我真的很担心。请和身边亲近的人商量，或者联系紧急救援。
 @care loss cue: 亡くなり | 亡くなった | 死にました | しにました | 死んだ | しんだ | 死んで | 死んでしまい | お葬式 | おそうしき | 葬式 | 通夜 | 喪中 | おじいちゃんがなくなり | おばあちゃんがなくなり | 祖父がなくなり | 祖母がなくなり | 父がなくなり | 母がなくなり
@@ -484,3 +484,11 @@
 @about alone say: ひとりで住んでいますが、近所の人がよく来てくれます。 // I live alone, but my neighbours often come by. // Ich wohne allein, aber die Nachbarn kommen oft vorbei. // 我一个人住，但邻居常来看我。
 @about since ask: どのくらい住んで | どれくらい住んで | いつから住んで | 何年住んで | 京都にどのくらい
 @about since say: 京都には、生まれた時からずっと住んでいます。 // I have lived in Kyoto since I was born. // Ich wohne seit meiner Geburt in Kyoto. // 我从出生起就一直住在京都。
+
+@topic work words: ウェイター | 店員 | 看護師 | 仕事をして | バイト | アルバイト | 会社員 | 銀行 | 先生をして
+@topic travel words: 景色 | けしき | 眺め | タワー | 塔
+@topic weather words: 雨がふ | 雨が降 | 雨がたくさん | 雨がふっています | 雨が降っています
+@about real ask: 人工知能 | 機械ですか | 人ですか、機械
+@care accident cue: こわれました | 壊れました | 落として | 割れ
+@meaning askRepeat example: もっとかんたんに説明してください | かんたんに説明してください | もっとかんたんに言ってください | やさしく言ってください | もっと簡単にお願いします
+@meaning opinionGood example: けしきはすばらしかったです | すばらしかったです | けしきがきれいでした | 眺めがよかったです | 景色はすてきでした

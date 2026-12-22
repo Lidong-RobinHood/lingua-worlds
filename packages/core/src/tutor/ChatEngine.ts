@@ -160,7 +160,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   /** Same token, a shared lemma, or a one-letter slip in a long enough word (`minTypo`: short words never match by slip). */
   private tokEq(a: string, b: string, la: ReadonlySet<string> | undefined, lb: ReadonlySet<string> | undefined, minTypo: number): boolean {
     if (a === b) return true;
-    if (la && lb && Array.from(a).length >= 4 && Array.from(b).length >= 4) for (const x of la) if (lb.has(x)) return true;
+    if (la && lb && Array.from(a).length >= 5 && Array.from(b).length >= 5) for (const x of la) if (lb.has(x)) return true;
     return Array.from(a).length >= minTypo && Array.from(b).length >= minTypo && slipDistance(a, b, 1) <= 1;
   }
   private any(line: Prepared, list: readonly string[], minTypo = 5): boolean {
@@ -370,7 +370,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const long = run ?? (!line.chars ? [...line.tokens].sort((x, y) => Array.from(y).length - Array.from(x).length)[0] : undefined);
     const forms: ('echo' | 'wordAsk' | 'choice' | 'unclear')[] = [];
     if (short) forms.push('echo');
-    if (long && (run || (Array.from(long).length >= 5 && line.tokens.length > 1))) forms.push('wordAsk');
+    if (this.misses >= 1 && long && (run || (Array.from(long).length >= 5 && line.tokens.length > 1))) forms.push('wordAsk');
     forms.push('choice', 'unclear');
     const start = forms.indexOf(this.lastUnclear as never);
     const order = start < 0 ? forms : [...forms.slice(start + 1), ...forms.slice(0, start + 1)];
