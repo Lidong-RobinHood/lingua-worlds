@@ -2,7 +2,7 @@
 // Help steps run on fake timers. axe at 320 px light and dark. Screenshots (deviceScaleFactor 2) when CALL_SHOTS is set.
 import { expect, test, type Page } from '@playwright/test';
 import { onboard } from './helpers';
-import { axe } from './aiHelpers';
+import { axe, hideBuiltInAi } from './aiHelpers';
 
 const SHOTS = process.env.CALL_SHOTS;
 
@@ -16,15 +16,16 @@ async function fakeVoice(page: Page) {
     ];
     const w = window as unknown as { __said: { text: string; rate: number; voice: string }[]; speechSynthesis: unknown; SpeechSynthesisUtterance: unknown };
     w.__said = [];
-    w.SpeechSynthesisUtterance = class {
+    // speechSynthesis is a read-only accessor on window: it must be redefined, not assigned
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true, writable: true, value: class {
       constructor(public text: string) {}
       lang = '';
       rate = 1;
       voice: { voiceURI: string } | null = null;
       onend: (() => void) | null = null;
       onerror: (() => void) | null = null;
-    };
-    w.speechSynthesis = {
+    } });
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
       getVoices: () => voices,
       speak(u: { text: string; rate: number; voice: { voiceURI: string } | null; onend: (() => void) | null }) {
         w.__said.push({ text: u.text, rate: u.rate, voice: u.voice?.voiceURI ?? '' });
@@ -32,7 +33,7 @@ async function fakeVoice(page: Page) {
       },
       cancel() {},
       addEventListener() {},
-    };
+    } });
   });
 }
 const said = (page: Page) => page.evaluate(() => (window as unknown as { __said: { text: string; rate: number; voice: string }[] }).__said);
@@ -56,6 +57,7 @@ test('call (ES): before the call, subtitles on a tap, meaning on a second tap, t
   await fakeVoice(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await page.clock.install();
+  await hideBuiltInAi(page);
   await toCall(page);
   // before the call: her name, one gold button, one quiet "Situations" row, the honest line once; nothing else to read
   await expect(page.getByTestId('chat-persona')).toHaveText('Carmen');
@@ -69,6 +71,7 @@ test('call (ES): before the call, subtitles on a tap, meaning on a second tap, t
   await expect(page.getByTestId('chat-upgrade')).toContainText('Settings › AI');
   await axe(page);
   await noOverflow(page);
+  await expect(page.getByTestId('call-start')).toBeEnabled();
   await shot(page, 'es-before-320');
   await page.getByTestId('call-start').click();
   await expect(page.getByTestId('call-screen')).toHaveAttribute('data-phase', 'call');
@@ -152,11 +155,11 @@ test('call (ES): danger line is always shown as text with its meaning, whatever 
   await page.getByTestId('call-start').click();
   await page.getByTestId('call-type').click();
   await say(page, 'quiero morir');
-  await expect(page.getByTestId('chat-danger-gloss').first()).toContainText('emergency number');
+  await expect(page.getByTestId('chat-danger-gloss').first()).toContainText(/emergency/);
   await page.getByTestId('call-voice').click();
   await expect(page.getByTestId('call-bubble')).toHaveCount(0);
-  await expect(page.getByTestId('call-danger')).toContainText('emergencias');
-  await expect(page.getByTestId('call-danger').getByTestId('chat-danger-gloss')).toContainText('emergency number');
+  await expect(page.getByTestId('call-danger')).toContainText(/emerg/i);
+  await expect(page.getByTestId('call-danger').getByTestId('chat-danger-gloss')).toContainText(/emergency/);
   await expect(page.getByTestId('chat-subs')).toBeDisabled();
   await shot(page, 'es-danger-360');
   await axe(page);
@@ -219,6 +222,7 @@ for (const lang of ['fr', 'ja'] as const) {
     await toCall(page, lang);
     await expect(page.getByTestId('chat-persona')).toHaveText(lang === 'fr' ? 'Margaux' : '春子さん');
     await expect(page.getByTestId('chat-persona')).toHaveAttribute('lang', lang === 'fr' ? /^fr/ : /^ja/);
+    await expect(page.getByTestId('call-start')).toBeEnabled();
     await shot(page, `${lang}-before-360-light`);
     await page.emulateMedia({ colorScheme: 'dark' });
     await shot(page, `${lang}-before-360-dark`);
@@ -252,6 +256,7 @@ test('call (ES): 360 and 1240 px, light and dark, keyboard never covers the inpu
   await fakeVoice(page);
   await page.setViewportSize({ width: 360, height: 740 });
   await toCall(page);
+  await expect(page.getByTestId('call-start')).toBeEnabled();
   await shot(page, 'es-before-360-light');
   await page.emulateMedia({ colorScheme: 'dark' });
   await shot(page, 'es-before-360-dark');

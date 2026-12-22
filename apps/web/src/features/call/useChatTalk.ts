@@ -126,19 +126,24 @@ export function useChatTalk(entry: PackEntry, data: PackChat, kit: PackPortrait 
       if (mine !== token.current) return;
       setSpeaking(true);
       try {
+        let played = false;
         if (clip && x.audio) {
           envRef.current = { hash: x.audio.clipHash, env: null };
           void s.clips.envelope?.(lang, x.audio.clipHash).then((env) => {
             if (envRef.current?.hash === x.audio!.clipHash) envRef.current = { hash: x.audio!.clipHash, env };
           });
-          const done = new Promise<void>((ok) => void s.clips.play(lang, x.audio!.clipHash, { rate: slow ? CALL.slowRate : 1, onEnded: ok }).then((played) => (played ? undefined : (setSoundFailed(true), ok()))));
+          const done = new Promise<void>((ok) => void s.clips.play(lang, x.audio!.clipHash, { rate: slow ? CALL.slowRate : 1, onEnded: ok }).then((p) => ((played = p), p ? undefined : ok())));
           // a clip that never reports its end (stalled, stopped by the system) must not hold the talk: wait its length twice at most
           await Promise.race([done, new Promise<void>((ok) => setTimeout(ok, Math.max(4000, ((x.audio!.durMs || 2000) * 2) / (slow ? CALL.slowRate : 1))))]);
-        } else {
+        }
+        if (!played) {
+          // no clip, or the platform could not play it: the device voice; none → the text takes over (subtitles come on by themselves)
           envRef.current = null;
-          const h = await s.tts!.speak(x.text, { lang: tl, ...(voiceId ? { voiceId } : {}), ...(slow ? { rate: CALL.slowRate } : {}) });
-          handle.current = h;
-          await h.done;
+          if (voices.length > 0 && s.tts) {
+            const h = await s.tts.speak(x.text, { lang: tl, ...(voiceId ? { voiceId } : {}), ...(slow ? { rate: CALL.slowRate } : {}) });
+            handle.current = h;
+            await h.done;
+          } else setSoundFailed(true);
         }
       } catch {
         setSoundFailed(true);

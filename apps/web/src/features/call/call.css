@@ -27,7 +27,7 @@
 .call-row:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
 .call-engine { display: flex; flex-direction: column; }
 .call-subs { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); min-height: 8px; }
-.call-bubble { width: 100%; background: var(--c-surface); border: 2px solid var(--call-ink); box-shadow: 0 3px 0 var(--call-ink); color: inherit; font: inherit; border-radius: 20px; padding: var(--s-3) var(--s-4); text-align: center; cursor: pointer; min-height: 44px; display: flex; flex-direction: column; gap: var(--s-1); }
+.call-bubble { flex: none; height: auto; width: 100%; background: var(--c-surface); border: 2px solid var(--call-ink); box-shadow: 0 3px 0 var(--call-ink); color: inherit; font: inherit; border-radius: 20px; padding: var(--s-3) var(--s-4); text-align: center; cursor: pointer; min-height: 44px; display: flex; flex-direction: column; gap: var(--s-1); }
 .call-line { display: block; font-size: 1.15rem; line-height: 1.5; overflow-wrap: anywhere; }
 .call-meaning { display: block; color: var(--c-text-muted); font-size: var(--t-sm); overflow-wrap: anywhere; }
 .call-danger { width: 100%; background: var(--c-surface); border: 2px solid var(--call-ink); border-radius: 18px; padding: var(--s-3) var(--s-4); text-align: center; }
@@ -69,3 +69,8 @@
 .call-keep .tl { margin: 0; font-size: 1.15rem; }
 @media (prefers-reduced-motion: reduce) { .call-screen * { transition: none !important; animation: none !important; } }
 :root[data-motion='reduced'] .call-screen * { transition: none !important; animation: none !important; }
+.call-screen .btn { text-transform: none; letter-spacing: 0; }
+.call-subs > *, .call-me > * { flex: none; } .call-body { flex-shrink: 1; }
+.call-body > * { flex: none; }
+.call-screen[data-phase='call'] .call-stage { height: calc(clamp(180px, 44dvh, 520px) * (1 - var(--kb-open, 0) * 0.55)); }
+.call-keep-title { margin-bottom: var(--s-2); }

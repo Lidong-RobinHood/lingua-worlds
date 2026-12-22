@@ -105,7 +105,7 @@
 
 ## 2026-12-22 — the call portraits (ADR-0104, owner decision)
 - **Guide pictures** `packages/packs/es/portrait/` (`a-ba30d40d43.webp`, `m1-27f18cda07.webp`, `m2-2ef85ac52b.webp`, `ey-192b351727.webp`, `d-84e5b95d96.webp`),
-  `packages/packs/fr/portrait/` (`a-c15e7a85bf.webp`, `d-58d9d43144.webp`) and `packages/packs/ja/portrait/` (`a-e1ee88aed0.webp`, `d-b657d0aa53.webp`):
+  `packages/packs/fr/portrait/` (`a-c15e7a85bf.webp`, `d-58d9d43144.webp`, `m1-4ee38c62ee.webp`, `m2-95da52120e.webp`, `ey-ec850327f6.webp`) and `packages/packs/ja/portrait/` (`a-e1ee88aed0.webp`, `d-b657d0aa53.webp`, `m1-352d4076fe.webp`, `m2-7108014236.webp`, `ey-5bb199615d.webp`):
   the story guides Carmen, Margaux and Haruko as head-and-shoulders illustrations in the app's 1960s travel-poster style, for the call screen.
   Painted for the owner by Claude Code on 2026-12-22 with **FLUX.2 klein 4B** (Apache-2.0, an open image model run locally on the build machine,
   text prompt plus the guide's own earlier picture as reference); the mouth ("slightly open", "open") and blink layers are further frames of
