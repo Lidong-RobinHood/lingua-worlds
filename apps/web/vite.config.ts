@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 import { packClipsPlugin } from './build/packClips';
+import { packThreadsPlugin } from './build/packThreads';
 import { speechModelPlugin } from './build/speechModel';
 import { packChunksPlugin } from './build/packChunks';
 import { hostedVersions, packContentPlugin } from './build/packContent';
@@ -22,14 +23,18 @@ const packChunkIgnores: string[] = [
   'content/**',
   'clips/*/index.json',
   // ADR-0095: the language-model worker is loaded only when a downloaded model is used; ADR-0093/0098: the partner's chunks
+  '**/chat/**', // ADR-0102: the conversation threads are hosted files fetched when a topic comes near
   '**/assets/llmWorker-*.js',
   '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}',
 ]; // the same array object is handed to Workbox: packChunksPlugin adds the language chunks to it later
-const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRevalidate'; options: { cacheName: string; expiration: { maxEntries: number; maxAgeSeconds?: number } } }[] = [
+const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRevalidate' | 'NetworkFirst'; options: { networkTimeoutSeconds?: number; cacheName: string; expiration: { maxEntries: number; maxAgeSeconds?: number } } }[] = [
   // Pre-rendered recordings: a small cache (enough to finish a started lesson and replay recent sentences), oldest dropped first
   // The list of a language's recordings (which exist): fetched with the language's content, then kept and refreshed quietly
   { urlPattern: /\/clips\/[^/]+\/index\.json$/, handler: 'StaleWhileRevalidate', options: { cacheName: LIGHT_CACHES.clipLists, expiration: { maxEntries: 8 } } },
   { urlPattern: /\/assets\/(?:Partner|PartnerList|Chat|HowDoISay|useTPartner|tutor|tutor\.de|tutor\.zh|partner)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
+  // ADR-0102: the conversation threads (index: network first so a new version arrives; topic files carry a content hash in their name)
+  { urlPattern: /\/chat\/[^/]+\/index\.json$/, handler: 'NetworkFirst', options: { cacheName: 'lingua-worlds-threads', networkTimeoutSeconds: 3, expiration: { maxEntries: 4 } } },
+  { urlPattern: /\/chat\/[^/]+\/[^/]+\.[0-9a-f]{10}\.json$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-threads', expiration: { maxEntries: 12 } } },
   { urlPattern: new RegExp(`/assets/(?:${AI_CHUNKS})-[^/]+\\.(?:js|css)$`), handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-ai', expiration: { maxEntries: 30 } } },
   { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: LIGHT_CACHES.clips, expiration: { maxEntries: LIGHT.clipMaxEntries, maxAgeSeconds: LIGHT.clipMaxAgeDays * 86400 } } },
 ];
@@ -41,6 +46,7 @@ export default defineConfig({
     packChunksPlugin(packChunkIgnores, runtimeRules),
     packContentPlugin(packsDir),
     packClipsPlugin(packsDir),
+    packThreadsPlugin(packsDir), // ADR-0102
     speechModelPlugin(fileURLToPath(new URL('../../packs-dist/speech', import.meta.url))),
     VitePWA({
       registerType: 'prompt', // never reload mid-session (CLAUDE.md known traps)

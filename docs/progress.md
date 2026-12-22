@@ -879,3 +879,17 @@ phone-sized Chromium after one lesson: Spanish 84 MB of storage down to 18, Fren
 Spanish memory 96 MB down to 36. How to try it: open the app, do a lesson, then switch to airplane mode and start the next
 lesson; open Practice, "How do I say…?" offline to see the calm line. Details and numbers: ADR-0097. Next: slim the unit
 index (4.5 MB for Spanish), decide whether to add a "Keep more for offline" switch.
+
+## 2026-12-22 — Conversations inside the chat
+The built-in chat can now hold small conversations of three to six exchanges (threads), for example "I am making a paella" leads
+to what is in it, who eats it and where it is cooked, and the partner remembers the answers and picks them up later. They are
+hosted as small files on our own site (60 KB or less each), fetched only when a topic comes near, kept in memory and in one small
+cache, so the phone stores almost nothing and the app size does not change; offline the old small talk goes on. One complete
+topic, food, is written in Spanish, French and Japanese (ten threads each, unreviewed by a native reader). Safety was reworked:
+danger is recognised from word parts (more than 80 wordings and 40 harmless near misses per language) and the chat now ends a
+thread when you ask for another subject. How to try: open Talk, "Chat freely", write "hoy voy a hacer una paella" (Spanish),
+"hier j'ai mangé au restaurant" (French) or "きのうレストランで晩ごはんを食べました" (Japanese). For writers: `pnpm chat:check es`
+(validator), `pnpm chat:try es <file>` (play a conversation); the authoring guide is LANGUAGE_PACK_SPEC §10 and ADR-0102.
+
+## 2026-12-22 — Chat: safer and more coherent
+The chat now catches talk of suicide, self-harm and hopelessness in layers (clear danger gets the care line, softer despair gets a warm line that also names help, and for two turns afterwards there are no questions about towns or food); a first-person strongly negative line that no rule understood gets a neutral caring line, and heavy words (death, killing, illness) never get a cheerful reply. Threads skip a question the learner already answered, treat a short fragment as an answer, no longer read "no, not too expensive" as a plain no, end a negated opening without the positive question, and bridge before the next thread; neutral replies are now very short and natural. How to try: `pnpm chat:try <lang> <file>`; details in ADR-0098 and ADR-0102 item 9. Unreviewed by a native reader.

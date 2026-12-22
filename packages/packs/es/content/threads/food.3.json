@@ -1,0 +1,916 @@
+{
+ "version": 1,
+ "topic": "food",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "comer-mas-sano",
+   "level": "B1",
+   "title": [
+    "Comer más sano",
+    "Eating healthier",
+    "Gesünder essen",
+    "吃得更健康"
+   ],
+   "opener": {
+    "examples": [
+     "quiero comer más sano",
+     "estoy intentando comer mejor",
+     "intento comer menos azúcar",
+     "estoy cuidando lo que como",
+     "quiero comer menos carne",
+     "ahora como más verduras",
+     "he cambiado mi alimentación"
+    ],
+    "react": [
+     [
+      "Cambiar lo que comemos es difícil, pero se puede ir poco a poco.",
+      "Changing what we eat is hard, but it can be done step by step.",
+      "Das Essen umzustellen ist schwer, aber man kann es Schritt für Schritt tun.",
+      "改变饮食不容易，但可以一步一步来。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "sano",
+      "saludable",
+      "azucar",
+      "alimentacion",
+      "dieta",
+      "carne",
+      "verduras",
+      "como",
+      "comer",
+      "comemos"
+     ],
+     [
+      "mas",
+      "menos",
+      "mejor",
+      "cuidando",
+      "cambiado",
+      "intento",
+      "intentando",
+      "quiero"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo que más difícil te resulta cambiar?",
+       "What is hardest for you to change?",
+       "Was fällt dir am schwersten zu ändern?",
+       "你最难改的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te resulta más difícil dejar?",
+       "What do you find hardest to give up?",
+       "Was fällt dir am schwersten aufzugeben?",
+       "你觉得最难戒掉的是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sweets",
+       "examples": [
+        "los dulces",
+        "el azúcar",
+        "el chocolate",
+        "los pasteles",
+        "las galletas",
+        "dejar el dulce",
+        "el helado"
+       ],
+       "react": [
+        [
+         "El dulce es difícil para casi todo el mundo.",
+         "Sweets are hard for almost everybody.",
+         "Süßes ist für fast alle schwer.",
+         "甜食对几乎所有人都很难戒。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fast",
+       "examples": [
+        "la comida rápida",
+        "las hamburguesas",
+        "comer fuera",
+        "la pizza",
+        "los fritos",
+        "la comida basura"
+       ],
+       "react": [
+        [
+         "Comer fuera tienta, y más cuando hay prisa.",
+         "Eating out is tempting, especially in a hurry.",
+         "Auswärts essen verlockt, besonders wenn man es eilig hat.",
+         "在外面吃很诱人，赶时间时更是如此。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "timing",
+       "examples": [
+        "la hora de comer",
+        "la cena tarde",
+        "el horario",
+        "comer a deshoras",
+        "picar entre horas",
+        "no tengo tiempo para cocinar"
+       ],
+       "react": [
+        [
+         "Los horarios mandan más de lo que parece.",
+         "Schedules matter more than they seem.",
+         "Zeiten bestimmen mehr, als man denkt.",
+         "作息的影响比看上去的大。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "A mí se me hace difícil dejar el chocolate.",
+       "I find it hard to give up chocolate.",
+       "Mir fällt es schwer, auf Schokolade zu verzichten.",
+       "我很难戒掉巧克力。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y cómo te va de momento?",
+       "And how is it going so far?",
+       "Und wie läuft es bisher?",
+       "目前进展怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Lo llevas bien o se te hace difícil?",
+       "Are you managing well or is it hard?",
+       "Klappt es gut oder fällt es dir schwer?",
+       "你做得顺利，还是有点难？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "well",
+       "examples": [
+        "muy bien",
+        "bien",
+        "me va bien",
+        "lo llevo bien",
+        "mejor",
+        "estoy contento",
+        "me siento mejor"
+       ],
+       "react": [
+        [
+         "Eso anima, y se nota más cada semana.",
+         "That is encouraging, and you notice it more each week.",
+         "Das ermutigt, und man merkt es jede Woche mehr.",
+         "这很鼓舞人，每周都会更明显。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "hard",
+       "examples": [
+        "regular",
+        "me cuesta",
+        "es difícil",
+        "no es fácil",
+        "a veces fallo",
+        "me cuesta mucho",
+        "un poco mal"
+       ],
+       "react": [
+        [
+         "Fallar un día no estropea el camino.",
+         "Slipping up one day does not ruin the path.",
+         "Ein Ausrutscher ruiniert den Weg nicht.",
+         "一天没做到，并不会毁掉整个过程。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "start",
+       "examples": [
+        "acabo de empezar",
+        "empecé ayer",
+        "hace poco",
+        "esta semana",
+        "llevo poco",
+        "estoy empezando"
+       ],
+       "react": [
+        [
+         "Los primeros días son los más raros.",
+         "The first days are the strangest.",
+         "Die ersten Tage sind die seltsamsten.",
+         "头几天总是最别扭的。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo voy poco a poco, sin agobiarme.",
+       "I go little by little, without stress.",
+       "Ich gehe es Schritt für Schritt an, ohne Stress.",
+       "我一点一点来，不给自己压力。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Hay algún plato sano que te guste de verdad?",
+       "Is there a healthy dish that you really like?",
+       "Gibt es ein gesundes Gericht, das dir wirklich schmeckt?",
+       "有没有哪道健康的菜你真的喜欢？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué plato sano te gusta?",
+       "Which healthy dish do you like?",
+       "Welches gesunde Gericht magst du?",
+       "你喜欢哪道健康的菜？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "salad",
+       "examples": [
+        "ensalada",
+        "las ensaladas",
+        "una buena ensalada",
+        "verduras a la plancha",
+        "crema de verduras"
+       ],
+       "react": [
+        [
+         "Una ensalada bien aliñada puede ser un plato de verdad.",
+         "A well-dressed salad can be a real dish.",
+         "Ein gut angemachter Salat kann ein richtiges Gericht sein.",
+         "调得好的沙拉也能成为一道正菜。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "protein",
+       "examples": [
+        "el pescado",
+        "legumbres",
+        "lentejas",
+        "garbanzos",
+        "pollo a la plancha",
+        "pescado al horno"
+       ],
+       "react": [
+        [
+         "Las legumbres son de lo mejor que tenemos por aquí.",
+         "Pulses are some of the best we have around here.",
+         "Hülsenfrüchte gehören zum Besten, was wir hier haben.",
+         "豆类是我们这里最好的食物之一。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ninguno",
+        "todavía no",
+        "ninguno de verdad",
+        "aún no encuentro uno"
+       ],
+       "react": [
+        [
+         "Entonces toca explorar hasta encontrar uno.",
+         "Then it is time to explore until you find one.",
+         "Dann heißt es ausprobieren, bis du eines findest.",
+         "那就多试试，直到找到一个。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "A mí me encanta el gazpacho.",
+       "I love gazpacho.",
+       "Ich liebe Gazpacho.",
+       "我特别喜欢西班牙冷汤。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plato-de-mi-pais",
+   "level": "A2",
+   "title": [
+    "Un plato de tu país",
+    "A dish from your country",
+    "Ein Gericht aus deinem Land",
+    "你家乡的一道菜"
+   ],
+   "opener": {
+    "examples": [
+     "en mi país se come mucho arroz",
+     "en mi país hay un plato muy famoso",
+     "mi plato favorito es de mi país",
+     "quiero explicarte un plato de mi país",
+     "en mi país comemos sopa",
+     "te hablo de un plato de mi país",
+     "en mi casa se come un plato especial"
+    ],
+    "react": [
+     [
+      "Me encantan los platos de otros países.",
+      "I love dishes from other countries.",
+      "Ich liebe Gerichte aus anderen Ländern.",
+      "我很喜欢别国的菜。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "pais",
+      "tierra"
+     ],
+     [
+      "plato",
+      "comida",
+      "comemos",
+      "come",
+      "cocina",
+      "arroz",
+      "sopa",
+      "platos"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Es un plato de todos los días o de fiesta?",
+       "Is it an everyday dish or one for celebrations?",
+       "Ist es ein Alltagsgericht oder eines für Feste?",
+       "是家常菜，还是节日菜？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Lo coméis siempre o en ocasiones especiales?",
+       "Do you eat it always or on special occasions?",
+       "Esst ihr es immer oder zu besonderen Anlässen?",
+       "你们总吃，还是特别场合才吃？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "daily",
+       "examples": [
+        "de todos los días",
+        "normal",
+        "cada día",
+        "se come siempre",
+        "es normal",
+        "diario",
+        "cotidiano"
+       ],
+       "react": [
+        [
+         "Los platos de cada día cuentan mucho de un país.",
+         "Everyday dishes say a lot about a country.",
+         "Alltagsgerichte erzählen viel über ein Land.",
+         "家常菜很能体现一个国家。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "party",
+       "examples": [
+        "de fiesta",
+        "para celebrar",
+        "de Navidad",
+        "para ocasiones especiales",
+        "en las fiestas",
+        "solo en celebraciones",
+        "de cumpleaños"
+       ],
+       "react": [
+        [
+         "Un plato de fiesta siempre trae historias.",
+         "A festive dish always brings stories.",
+         "Ein Festgericht bringt immer Geschichten mit.",
+         "节日菜总带着故事。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "las dos cosas",
+        "depende",
+        "de ambos",
+        "según la ocasión"
+       ],
+       "react": [
+        [
+         "Qué bien, un plato para cualquier ocasión.",
+         "How nice, a dish for any occasion.",
+         "Schön, ein Gericht für jeden Anlass.",
+         "真好，什么场合都合适。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "En mi caso, el cocido es de domingo.",
+       "In my case, the stew is for Sundays.",
+       "Bei mir gibt es den Eintopf sonntags.",
+       "就我而言，炖菜是周日吃的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Se come caliente o frío?",
+       "Is it eaten hot or cold?",
+       "Isst man es heiß oder kalt?",
+       "是热着吃还是凉着吃？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Es un plato caliente o frío?",
+       "Is it a hot or a cold dish?",
+       "Ist es ein warmes oder ein kaltes Gericht?",
+       "它是热菜还是凉菜？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "hot",
+       "examples": [
+        "caliente",
+        "calentito",
+        "se come caliente",
+        "muy caliente"
+       ],
+       "react": [
+        [
+         "Caliente y recién hecho, seguro que reconforta.",
+         "Hot and freshly made, it surely comforts.",
+         "Heiß und frisch gemacht, das tut bestimmt gut.",
+         "热腾腾刚做好，一定很暖心。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "cold",
+       "examples": [
+        "frío",
+        "se come frío",
+        "fresco",
+        "es una ensalada",
+        "templado"
+       ],
+       "react": [
+        [
+         "Un plato frío es perfecto para el calor.",
+         "A cold dish is perfect for the heat.",
+         "Ein kaltes Gericht ist perfekt für die Hitze.",
+         "凉菜很适合热天。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "feeling",
+      "thing"
+     ],
+     "back": [
+      [
+       "El cocido se come bien caliente.",
+       "The stew is eaten piping hot.",
+       "Der Eintopf wird richtig heiß gegessen.",
+       "炖菜要趁热吃。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Crees que me gustaría?",
+       "Do you think I would like it?",
+       "Glaubst du, es würde mir schmecken?",
+       "你觉得我会喜欢吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Me gustaría a mí?",
+       "Would I like it?",
+       "Würde es mir schmecken?",
+       "我会喜欢吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí, seguro",
+        "creo que sí",
+        "seguro que te gusta",
+        "te encantará"
+       ],
+       "react": [
+        [
+         "Pues me quedo con las ganas de probarlo.",
+         "Then I am left wanting to try it.",
+         "Dann bleibt mir die Lust, es zu probieren.",
+         "那我就期待着能尝一尝。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no sé",
+        "puede que no",
+        "no estoy segura",
+        "quizá no",
+        "a lo mejor no",
+        "tal vez no"
+       ],
+       "react": [
+        [
+         "Seguro que tiene su encanto de todas formas.",
+         "It surely has its charm anyway.",
+         "Es hat sicher trotzdem seinen Reiz.",
+         "不管怎样，它肯定有自己的魅力。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "A mí me gustaría probar el tuyo.",
+       "I would like to try yours.",
+       "Ich würde gern deines probieren.",
+       "我很想尝尝你的。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tarta-de-cumple",
+   "level": "A2",
+   "title": [
+    "Una tarta",
+    "A cake",
+    "Ein Kuchen",
+    "一块蛋糕"
+   ],
+   "opener": {
+    "examples": [
+     "hice una tarta para mi cumpleaños",
+     "voy a hacer una tarta",
+     "horneé un bizcocho",
+     "hoy hice galletas",
+     "me gusta hacer tartas",
+     "preparé un pastel",
+     "quiero hacer un bizcocho para mi madre"
+    ],
+    "react": [
+     [
+      "Hornear en casa huele a fiesta.",
+      "Baking at home smells like a party.",
+      "Backen zu Hause riecht nach Fest.",
+      "在家烘焙，满屋都是节日的香味。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "tarta",
+      "pastel",
+      "bizcocho",
+      "galletas",
+      "cookies",
+      "pasteles",
+      "tartas",
+      "bizcochos"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Para quién es?",
+       "Who is it for?",
+       "Für wen ist er?",
+       "是给谁的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Es para alguien especial?",
+       "Is it for someone special?",
+       "Ist er für jemand Besonderen?",
+       "是给特别的人吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "para mi madre",
+        "para mi hermana",
+        "para mi familia",
+        "para mi abuela",
+        "para mi hijo",
+        "para mi padre"
+       ],
+       "react": [
+        [
+         "A la familia le encanta que se acuerden de ella.",
+         "Family loves it when someone remembers them.",
+         "Die Familie freut sich, wenn man an sie denkt.",
+         "家人最喜欢被惦记。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "para un amigo",
+        "para mi amiga",
+        "para mis amigos",
+        "para mi pareja",
+        "para un compañero"
+       ],
+       "react": [
+        [
+         "Un detalle así une a los amigos.",
+         "A gesture like that brings friends together.",
+         "So eine Geste verbindet Freunde.",
+         "这样的小心意能拉近朋友。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "me",
+       "examples": [
+        "para mí",
+        "para mi cumpleaños",
+        "es para mí",
+        "para mi cumple",
+        "para comérmela yo"
+       ],
+       "react": [
+        [
+         "Una tarta para ti, ¡eso sí que es quererse!",
+         "A cake for yourself, that is real self-care!",
+         "Ein Kuchen für dich selbst, das ist wahre Selbstliebe!",
+         "给自己做蛋糕，这才叫爱自己！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Yo la hago siempre para mi hermana.",
+       "I always make it for my sister.",
+       "Ich mache sie immer für meine Schwester.",
+       "我总是为我姐姐做。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y te salió bien o se quemó?",
+       "And did it turn out well, or did it burn?",
+       "Und ist er gelungen oder angebrannt?",
+       "做得成功，还是烤糊了？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo salió?",
+       "How did it turn out?",
+       "Wie ist er geworden?",
+       "做得怎么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "me salió bien",
+        "salió muy bien",
+        "quedó genial",
+        "está rica",
+        "salió perfecta",
+        "muy buena"
+       ],
+       "react": [
+        [
+         "Una tarta bien hecha es una pequeña victoria.",
+         "A well-made cake is a small victory.",
+         "Ein gelungener Kuchen ist ein kleiner Sieg.",
+         "蛋糕做成了就是个小胜利。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bad",
+       "examples": [
+        "se quemó",
+        "me salió mal",
+        "quedó fatal",
+        "un desastre",
+        "se hundió",
+        "salió dura",
+        "no salió bien"
+       ],
+       "react": [
+        [
+         "No pasa nada, la próxima sale mejor.",
+         "It does not matter, the next one will be better.",
+         "Macht nichts, der nächste wird besser.",
+         "没关系，下次会更好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "notyet",
+       "examples": [
+        "todavía no está lista",
+        "está en el horno",
+        "aún no la he hecho",
+        "la haré mañana",
+        "todavía la estoy haciendo"
+       ],
+       "react": [
+        [
+         "Entonces que huela bien y salga mejor aún.",
+         "Then may it smell good and turn out even better.",
+         "Dann soll er gut duften und noch besser gelingen.",
+         "那就愿它香气扑鼻，做得更好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "A mí a veces se me quema por abajo.",
+       "Mine sometimes burns underneath.",
+       "Mir brennt sie manchmal unten an.",
+       "我的有时候底部会烧焦。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

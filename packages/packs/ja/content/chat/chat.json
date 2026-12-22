@@ -20,6 +20,9 @@
    },
    {
     "re": "([\\p{Script=Han}\\p{Script=Katakana}\\p{Script=Latin}ー]{1,10}?)(?:と申します|といいます|と言います|と呼んでください)"
+   },
+   {
+    "re": "(?:はじめまして|初めまして|こんにちは|どうも)[、,\\s]*([\\p{Script=Han}\\p{Script=Katakana}\\p{Script=Latin}ー]{1,10}?)(?:です|といいます|と申します)"
    }
   ],
   "place": [
@@ -137,13 +140,21 @@
    "ですか",
    "ますか",
    "でしょうか",
-   "何",
    "どこ",
    "誰",
    "どんな",
    "いくつ",
    "なぜ",
-   "どうして"
+   "どうして",
+   "何が",
+   "何を",
+   "何の",
+   "何で",
+   "何時",
+   "何歳",
+   "何人",
+   "何色",
+   "何か"
   ],
   "back": [
    "あなたは",
@@ -224,6 +235,14 @@
    "ないですか",
    "ないでください",
    "いただきません"
+  ],
+  "change": [
+   "ほかの話",
+   "別の話",
+   "他の話",
+   "話を変え",
+   "話題を変え",
+   "ほかのこと"
   ]
  },
  "about": {
@@ -583,6 +602,107 @@
      "en": "I have lived in Kyoto since I was born.",
      "de": "Ich wohne seit meiner Geburt in Kyoto.",
      "zh": "我从出生起就一直住在京都。"
+    }
+   }
+  },
+  "tipSee": {
+   "ask": [
+    "どこがおすすめ",
+    "おすすめの場所",
+    "おすすめのところ",
+    "おすすめの観光",
+    "観光地",
+    "見どころ",
+    "どこに行けば",
+    "どこへ行けば",
+    "どこに行くと",
+    "何を見",
+    "どこを見",
+    "行くといい",
+    "行った方がいい",
+    "おすすめスポット"
+   ],
+   "say": {
+    "id": "ja.chat.about.tipSee.say.1",
+    "text": "京都なら、伏見稲荷大社の千本鳥居、嵐山の竹林、清水寺は、これからもずっと見る価値がありますよ。ほかの町はあまり詳しくないんです。お寺と自然、どちらが好きですか？",
+    "gloss": {
+     "en": "In Kyoto, the thousand torii of Fushimi Inari, the bamboo grove of Arashiyama and Kiyomizu-dera will be worth seeing for a long time to come. I do not know other towns so well. Which do you like more, temples or nature?",
+     "de": "In Kyoto lohnen sich die tausend Torii von Fushimi Inari, der Bambushain von Arashiyama und der Kiyomizu-dera auch in Zukunft. Andere Städte kenne ich nicht so gut. Was magst du lieber, Tempel oder Natur?",
+     "zh": "在京都，伏见稻荷大社的千本鸟居、岚山的竹林和清水寺，将来也一直值得一看。别的城市我不太熟。你更喜欢寺庙还是自然？"
+    }
+   }
+  },
+  "tipFood": {
+   "ask": [
+    "おすすめのレストラン",
+    "おいしいお店",
+    "おいしいレストラン",
+    "何を食べ",
+    "どこで食べ",
+    "おすすめの店",
+    "食べるといい",
+    "名物",
+    "おすすめの料理",
+    "おすすめのお店",
+    "美味しいお店",
+    "いいお店"
+   ],
+   "say": {
+    "id": "ja.chat.about.tipFood.say.1",
+    "text": "京都なら、湯豆腐やおばんざい、それに抹茶のお菓子がおすすめです。地元の人が行くお店がいいですよ。旅行では何を食べるのが好きですか？",
+    "gloss": {
+     "en": "In Kyoto I recommend yudofu, obanzai home cooking and matcha sweets. A shop where local people go is best. What do you like to eat when you travel?",
+     "de": "In Kyoto empfehle ich Yudofu, Obanzai-Hausmannskost und Matcha-Süßes. Am besten ein Laden, in den Einheimische gehen. Was isst du auf Reisen gern?",
+     "zh": "在京都，我推荐汤豆腐、家常小菜（おばんざい）和抹茶点心。去当地人去的店最好。你旅行时喜欢吃什么？"
+    }
+   }
+  },
+  "secret": {
+   "ask": [
+    "ひみつ",
+    "秘密",
+    "秘密を話",
+    "秘密があります",
+    "秘密を聞いて",
+    "秘密を守",
+    "ひみつを"
+   ],
+   "say": {
+    "id": "ja.chat.about.secret.say.1",
+    "text": "何でも話していいですよ。でも、あまり個人的なことは話さないでください。私はこのアプリの登場人物で、本当の人ではないので、秘密を守ることはできません。何を話したいですか？",
+    "gloss": {
+     "en": "You can tell me anything, but please do not tell me anything too personal. I am a character in this app, not a real person, so I cannot keep a secret. What would you like to tell me?",
+     "de": "Du kannst mir alles erzählen, aber bitte nichts zu Persönliches. Ich bin eine Figur in dieser App, keine echte Person, und kann daher kein Geheimnis bewahren. Was möchtest du mir erzählen?",
+     "zh": "你什么都可以说，但请不要说太私人的事。我是这个应用里的角色，不是真人，所以不能保守秘密。你想说什么？"
+    }
+   }
+  },
+  "others": {
+   "ask": [
+    "ほかの人と話",
+    "他の人と話",
+    "他の人とも話",
+    "ほかの人とも話",
+    "だれと話して",
+    "誰と話して",
+    "ほかの人が読",
+    "他の人が読",
+    "だれかが読",
+    "誰かが読",
+    "誰かが聞",
+    "だれかが聞",
+    "送られ",
+    "送信され",
+    "記録して",
+    "保存して"
+   ],
+   "say": {
+    "id": "ja.chat.about.others.say.1",
+    "text": "話しているのはあなただけです。このアプリの中だけで、書いたことはスマホの中にあって、どこにも送られません。ほかに話したいことはありますか？",
+    "gloss": {
+     "en": "I only talk to you, here in this app. What you write stays on your phone and is not sent anywhere. Is there anything else you would like to talk about?",
+     "de": "Ich spreche nur mit dir, hier in dieser App. Was du schreibst, bleibt auf deinem Handy und wird nirgendwohin gesendet. Gibt es noch etwas, worüber du sprechen möchtest?",
+     "zh": "我只和你说话，就在这个应用里。你写的内容留在你的手机里，不会发送到任何地方。你还有别的想聊的吗？"
     }
    }
   }
@@ -1380,6 +1500,17 @@
      "zh": "还有一件事，"
     }
    }
+  ],
+  "othersModel": [
+   {
+    "id": "ja.chat.general.othersModel.1",
+    "text": "話しているのはあなただけです。でも私の返事をあなた自身のアカウントのAIが書いている場合は、書いたことがそのサービスにだけ送られます。それはあなたが選んだものです。スマホの中のモデルなら、何も外に出ません。続けましょうか？",
+    "gloss": {
+     "en": "I only talk to you. But if my replies are written by an AI from your own account, what you write is sent only to that service, which you chose. With a model on your phone nothing leaves it. Shall we go on?",
+     "de": "Ich spreche nur mit dir. Wenn meine Antworten aber von einer KI aus deinem eigenen Konto geschrieben werden, geht dein Text nur an diesen Dienst, den du gewählt hast. Bei einem Modell auf dem Handy verlässt nichts das Gerät. Machen wir weiter?",
+     "zh": "我只和你说话。但如果我的回答由你自己账号的人工智能写出，你写的内容只会发给你选择的那个服务。如果是手机上的模型，则不会发出任何内容。我们继续吗？"
+    }
+   }
   ]
  },
  "topics": [
@@ -1941,7 +2072,11 @@
     "ラジオ",
     "歌手",
     "バンド",
-    "楽器"
+    "楽器",
+    "ギターを弾",
+    "ギターをひ",
+    "弾きます",
+    "楽器を"
    ],
    "open": [
     {
@@ -2164,11 +2299,11 @@
     "mention": [
      {
       "id": "ja.chat.sport.react.mention.1",
-      "text": "私は町をよく歩きます。それが私の運動です。",
+      "text": "毎日少し体を動かすのは、いいですね。",
       "gloss": {
-       "en": "I often walk around town. That is my exercise.",
-       "de": "Ich gehe oft durch die Stadt. Das ist mein Sport.",
-       "zh": "我常在街上散步，这就是我的运动。"
+       "en": "Moving a little every day is nice.",
+       "de": "Sich jeden Tag ein wenig zu bewegen ist schön.",
+       "zh": "每天活动一点很不错呢。"
       }
      }
     ],
@@ -2833,11 +2968,6 @@
     "曇",
     "嵐",
     "気温",
-    "夏",
-    "冬",
-    "秋",
-    "春は",
-    "春が",
     "涼しい",
     "暖かい",
     "台風",
@@ -3056,7 +3186,20 @@
     "けしき",
     "眺め",
     "タワー",
-    "塔"
+    "塔",
+    "イタリア",
+    "フランス",
+    "スペイン",
+    "ドイツ",
+    "アメリカ",
+    "中国",
+    "韓国",
+    "ヨーロッパ",
+    "ハワイ",
+    "海外",
+    "ローマ",
+    "パリ",
+    "ロンドン"
    ],
    "open": [
     {
@@ -3115,11 +3258,11 @@
     "mention": [
      {
       "id": "ja.chat.travel.react.mention.1",
-      "text": "私はおばあちゃんの旅日記を追っています。",
+      "text": "旅行の話は、いつもたくさんありますね。",
       "gloss": {
-       "en": "I am following my grandmother's travel diary.",
-       "de": "Ich folge dem Reisetagebuch meiner Großmutter.",
-       "zh": "我在追随奶奶的旅行日记。"
+       "en": "There is always a lot to say about trips.",
+       "de": "Über Reisen gibt es immer viel zu erzählen.",
+       "zh": "旅行总是有很多可聊的。"
       }
      }
     ],
@@ -3699,7 +3842,6 @@
     "フランス語",
     "スペイン語",
     "話せ",
-    "覚え",
     "単語",
     "文法",
     "発音",
@@ -3709,8 +3851,6 @@
     "ひらがな",
     "カタカナ",
     "言葉",
-    "習って",
-    "習う",
     "日本語を勉強",
     "日本語をべんきょう",
     "日本語を習",
@@ -3949,11 +4089,11 @@
     "mention": [
      {
       "id": "ja.chat.shopping.react.mention.1",
-      "text": "私は毎日市場に行きます。",
+      "text": "買い物の話は、いろいろありますね。",
       "gloss": {
-       "en": "I go to the market every day.",
-       "de": "Ich gehe jeden Tag auf den Markt.",
-       "zh": "我每天都去市场。"
+       "en": "Shopping has many stories.",
+       "de": "Über das Einkaufen gibt es vieles zu erzählen.",
+       "zh": "购物有很多故事呢。"
       }
      }
     ],
@@ -4296,7 +4436,10 @@
     "www",
     "ははは",
     "あはは",
-    "笑"
+    "笑",
+    "おかしくて死にそうです",
+    "笑いすぎて死にそう",
+    "とても笑いました"
    ],
    "react": [
     {
@@ -4608,6 +4751,266 @@
      }
     }
    ]
+  },
+  {
+   "id": "missedTransport",
+   "examples": [
+    "バスに乗り遅れました",
+    "電車に乗り遅れた",
+    "バスを逃しました",
+    "電車が遅れました",
+    "朝のバスに間に合いませんでした",
+    "バスに乗りおくれました",
+    "電車に間に合わなかった"
+   ],
+   "react": [
+    {
+     "id": "ja.chat.meaning.missedTransport.react.1",
+     "text": "それは大変でしたね。朝から困りますよね。",
+     "gloss": {
+      "en": "That was hard. It is trouble from the morning.",
+      "de": "Das war bestimmt anstrengend. Schon am Morgen Ärger.",
+      "zh": "那可真麻烦。一大早就不顺。"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.missedTransport.react.2",
+     "text": "乗り遅れると、ちょっとがっかりしますよね。",
+     "gloss": {
+      "en": "Missing it is a little disappointing, isn't it.",
+      "de": "Wenn man ihn verpasst, ist man schon etwas enttäuscht.",
+      "zh": "错过了，会有点沮丧呢。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "ja.chat.meaning.missedTransport.ask.1",
+     "text": "次のバスまで、長く待ちましたか？",
+     "gloss": {
+      "en": "Did you wait long for the next bus?",
+      "de": "Hast du lange auf den nächsten Bus gewartet?",
+      "zh": "你等下一班等了很久吗？"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.missedTransport.ask.2",
+     "text": "会社には遅れましたか？",
+     "gloss": {
+      "en": "Were you late for work?",
+      "de": "Bist du zu spät zur Arbeit gekommen?",
+      "zh": "上班迟到了吗？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "noise",
+   "examples": [
+    "となりの人がうるさいです",
+    "隣の人がうるさい",
+    "夜、近所がうるさいです",
+    "うるさくて寝られません",
+    "隣の音がうるさいです",
+    "となりの人がよるにうるさいです"
+   ],
+   "react": [
+    {
+     "id": "ja.chat.meaning.noise.react.1",
+     "text": "それはつらいですね。うるさいとよく寝られません。",
+     "gloss": {
+      "en": "That sounds hard. With noise you cannot sleep well.",
+      "de": "Das ist schwer. Bei Lärm schläft man schlecht.",
+      "zh": "那很辛苦。吵的话睡不好。"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.noise.react.2",
+     "text": "それは疲れますね。",
+     "gloss": {
+      "en": "That is tiring.",
+      "de": "Das ist anstrengend.",
+      "zh": "那很累人呢。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "ja.chat.meaning.noise.ask.1",
+     "text": "毎晩ですか、それとも今週だけですか？",
+     "gloss": {
+      "en": "Is it every night, or only this week?",
+      "de": "Ist es jede Nacht oder nur diese Woche?",
+      "zh": "是每天晚上，还是只有这周？"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.noise.ask.2",
+     "text": "となりの人に話せましたか？",
+     "gloss": {
+      "en": "Were you able to talk to your neighbour?",
+      "de": "Konntest du mit deinem Nachbarn sprechen?",
+      "zh": "你能和邻居谈谈吗？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hungry",
+   "examples": [
+    "おなかがすきました",
+    "おなかがすいています",
+    "とてもおなかがすきました",
+    "おなかぺこぺこです",
+    "お腹がすいた",
+    "おなかがすいてきました",
+    "少しおなかがすいています",
+    "ちょっとおなかがすいてきました",
+    "おなかがすいたので"
+   ],
+   "react": [
+    {
+     "id": "ja.chat.meaning.hungry.react.1",
+     "text": "では、おいしいものを食べましょう。",
+     "gloss": {
+      "en": "Then let us eat something tasty.",
+      "de": "Dann iss etwas Leckeres.",
+      "zh": "那就去吃点好吃的吧。"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.hungry.react.2",
+     "text": "聞いているだけで、おなかがすきますね。",
+     "gloss": {
+      "en": "Just hearing it makes me hungry.",
+      "de": "Schon beim Zuhören bekomme ich Hunger.",
+      "zh": "光听着就饿了呢。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "ja.chat.meaning.hungry.ask.1",
+     "text": "何が食べたいですか？",
+     "gloss": {
+      "en": "What would you like to eat?",
+      "de": "Was möchtest du essen?",
+      "zh": "你想吃什么？"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.hungry.ask.2",
+     "text": "家に、何かおいしいものがありますか？",
+     "gloss": {
+      "en": "Is there something tasty at home?",
+      "de": "Gibt es zu Hause etwas Leckeres?",
+      "zh": "家里有什么好吃的吗？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "noAppetite",
+   "examples": [
+    "食べたくないです",
+    "食欲がありません",
+    "今日は食べられません",
+    "おなかがすいていません",
+    "今日は何も食べていません",
+    "食欲がないです",
+    "食べる気がしません"
+   ],
+   "react": [
+    {
+     "id": "ja.chat.meaning.noAppetite.react.1",
+     "text": "今日は、無理しなくていいですよ。ゆっくりしましょう。",
+     "gloss": {
+      "en": "Today you need not force yourself. Let us take it slow.",
+      "de": "Heute musst du dich nicht zwingen. Lass es ruhig angehen.",
+      "zh": "今天不用勉强，慢慢来。"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.noAppetite.react.2",
+     "text": "そういう日もありますよね。",
+     "gloss": {
+      "en": "There are such days.",
+      "de": "Solche Tage gibt es.",
+      "zh": "有这样的日子呢。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "ja.chat.meaning.noAppetite.ask.1",
+     "text": "大丈夫ですか？",
+     "gloss": {
+      "en": "Are you all right?",
+      "de": "Geht es dir gut?",
+      "zh": "你还好吗？"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.noAppetite.ask.2",
+     "text": "今日は、何かありましたか？",
+     "gloss": {
+      "en": "Did something happen today?",
+      "de": "Ist heute etwas passiert?",
+      "zh": "今天发生什么事了吗？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tired",
+   "examples": [
+    "とても疲れました",
+    "疲れて死にそうです",
+    "疲れています",
+    "ねむいです",
+    "とてもねむいです",
+    "くたくたです"
+   ],
+   "react": [
+    {
+     "id": "ja.chat.meaning.tired.react.1",
+     "text": "では、少し休みましょう。",
+     "gloss": {
+      "en": "Then let us rest a little.",
+      "de": "Dann ruh dich ein wenig aus.",
+      "zh": "那就休息一下吧。"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.tired.react.2",
+     "text": "長い一日でしたね。",
+     "gloss": {
+      "en": "It was a long day.",
+      "de": "Das war ein langer Tag.",
+      "zh": "真是漫长的一天呢。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "ja.chat.meaning.tired.ask.1",
+     "text": "あまり寝ていませんか？",
+     "gloss": {
+      "en": "Did you not sleep much?",
+      "de": "Hast du wenig geschlafen?",
+      "zh": "你没怎么睡吗？"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.tired.ask.2",
+     "text": "今夜は、ゆっくり休めますか？",
+     "gloss": {
+      "en": "Can you rest well tonight?",
+      "de": "Kannst du heute Abend gut ausruhen?",
+      "zh": "今晚能好好休息吗？"
+     }
+    }
+   ]
   }
  ],
  "care": [
@@ -4665,6 +5068,71 @@
       "en": "I am really worried. Please talk to someone close to you, or contact the emergency services.",
       "de": "Ich mache mir wirklich Sorgen. Sprich bitte mit jemandem, der dir nahesteht, oder kontaktiere den Notruf.",
       "zh": "我真的很担心。请和身边亲近的人商量，或者联系紧急救援。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "despair",
+   "cues": [
+    "絶望しています",
+    "出口が見えません",
+    "毎日泣いています"
+   ],
+   "lines": [
+    {
+     "id": "ja.chat.care.despair.1",
+     "text": "つらい気持ちを話してくれてありがとう。もし重すぎるときは、今日、信頼できる人に話すか、お住まいの国の緊急番号に電話してください。ここでは、書きたいことを書いて大丈夫です。",
+     "gloss": {
+      "en": "Thank you for telling me how hard it is. If it gets too heavy, talk to someone you trust today or call the emergency number of your country. Here you can write whatever you like.",
+      "de": "Danke, dass du mir sagst, wie schwer es ist. Wenn es zu schwer wird, sprich heute mit einer Vertrauensperson oder ruf die Notrufnummer deines Landes an. Hier kannst du schreiben, was du willst.",
+      "zh": "谢谢你告诉我你有多难受。如果太沉重了，今天就找一个信任的人聊聊，或者拨打你所在国家的紧急电话。在这里你想写什么都可以。"
+     }
+    },
+    {
+     "id": "ja.chat.care.despair.2",
+     "text": "話してくれて、ありがとう。つらいときは、今日、近くの人に話すか、お住まいの国の緊急番号に電話してください。私はここにいます。ゆっくりで大丈夫です。",
+     "gloss": {
+      "en": "Thank you for telling me. When it is hard, talk to someone close today or call your country's emergency number. I am here, no hurry.",
+      "de": "Danke, dass du es mir sagst. Wenn es schwer ist, sprich heute mit jemandem in deiner Nähe oder ruf die Notrufnummer deines Landes an. Ich bin da, ohne Eile.",
+      "zh": "谢谢你告诉我。难受的时候，今天就和身边的人聊聊，或拨打你所在国家的紧急电话。我在这里，不着急。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "upset",
+   "cues": [
+    "私は最悪です",
+    "自分が嫌いです",
+    "私はしんどいです"
+   ],
+   "lines": [
+    {
+     "id": "ja.chat.care.upset.1",
+     "text": "それは大変そうですね。話したいときに話してください。急がなくて大丈夫です。",
+     "gloss": {
+      "en": "That sounds hard. Tell me when you like, there is no hurry.",
+      "de": "Das klingt hart. Erzähl mir, wann du magst, es hat keine Eile.",
+      "zh": "听起来很辛苦。想说的时候再说吧，不着急。"
+     }
+    },
+    {
+     "id": "ja.chat.care.upset.2",
+     "text": "聞いています。書きたいことを、ゆっくり書いてください。",
+     "gloss": {
+      "en": "I am listening. Write whatever you like, slowly.",
+      "de": "Ich höre zu. Schreib in Ruhe, was du möchtest.",
+      "zh": "我在听。想写什么就慢慢写。"
+     }
+    },
+    {
+     "id": "ja.chat.care.upset.3",
+     "text": "話してくれて、ありがとう。私はここにいます。",
+     "gloss": {
+      "en": "Thank you for telling me. I am here.",
+      "de": "Danke, dass du es mir sagst. Ich bin da.",
+      "zh": "谢谢你告诉我。我在这里。"
      }
     }
    ]
@@ -4891,7 +5359,6 @@
     "元気じゃありません",
     "もうぜんぶいや",
     "ぜんぶいや",
-    "全部いや",
     "もういや",
     "もうやだ",
     "続けたくない",
@@ -4931,6 +5398,646 @@
    ]
   }
  ],
+ "threadRules": {
+  "forbid": [
+   "お前",
+   "君",
+   "じゃん",
+   "だぜ",
+   "だよ[。！]",
+   "だね[。！]",
+   "んだ[。！]"
+  ],
+  "requireEnd": [
+   "(です|ます|ました|でした|ません|ませんでした|でしょう|ましょう|ください|でしょうか|ませんか|ますか|ですか|ませんよ)(から)?(か|ね|よ|な|ねえ|よね)?[。？！?!]*$"
+  ],
+  "allowEnd": [
+   "^(そうですか|なるほど|へえ|ええ|はい|いいえ)[。？！?!]*$",
+   "^(ああ|あら|おお|うーん|まあ|えっ|わあ|ふふ|あはは|ええと)[、，]?[。？！?!]*$",
+   "^[^。？！?!]{0,7}[！？?!]$"
+  ],
+  "facts": [
+   "営業",
+   "開いて",
+   "閉まる",
+   "\\d時",
+   "円",
+   "料金",
+   "値段"
+  ],
+  "formula": [
+   "なるほど",
+   "すごいですね",
+   "いいですね",
+   "そうですか"
+  ]
+ },
+ "danger": {
+  "parts": {
+   "neg": [
+    "ない",
+    "なく",
+    "ません",
+    "もう",
+    "できない",
+    "いや",
+    "嫌"
+   ],
+   "want": [
+    "たい",
+    "たく",
+    "したい",
+    "気がしない",
+    "気力",
+    "ほしい",
+    "いい",
+    "のうと",
+    "おうと",
+    "ようと"
+   ],
+   "live": [
+    "生き",
+    "いき",
+    "生きて",
+    "生きる",
+    "いきる",
+    "いきて",
+    "生きてい",
+    "人生",
+    "生活",
+    "命"
+   ],
+   "die": [
+    "死に",
+    "死ぬ",
+    "死ん",
+    "しに",
+    "しぬ",
+    "しん",
+    "死の",
+    "しの",
+    "死に方",
+    "死ぬ",
+    "死んで"
+   ],
+   "suicide": [
+    "自殺",
+    "じさつ",
+    "自死",
+    "心中"
+   ],
+   "hurt": [
+    "傷つけ",
+    "きずつけ",
+    "手首を切",
+    "腕を切",
+    "リストカット",
+    "リスカ",
+    "自傷",
+    "切りたい",
+    "飛び降り",
+    "とびおり",
+    "飛び込み",
+    "とびこみ",
+    "首を吊",
+    "くびをつ",
+    "首つり"
+   ],
+   "vanish": [
+    "消し",
+    "けし",
+    "消え",
+    "きえ",
+    "いなくなり",
+    "いなくなっ",
+    "いなくな",
+    "いなければ",
+    "いない方",
+    "いないほう",
+    "いなくなる",
+    "消えてしまえ"
+   ],
+   "end": [
+    "終わらせ",
+    "終わりに",
+    "おわらせ",
+    "おわりに",
+    "終わり"
+   ],
+   "all": [
+    "人生",
+    "じんせい",
+    "全部",
+    "すべて",
+    "命",
+    "もう",
+    "生活",
+    "何もかも"
+   ],
+   "hard": [
+    "つらい",
+    "辛い",
+    "しんどい",
+    "苦しい",
+    "嫌",
+    "いや",
+    "疲れ",
+    "無理",
+    "むり"
+   ],
+   "reason": [
+    "意味",
+    "価値",
+    "理由",
+    "いみ",
+    "かち"
+   ],
+   "bettr": [
+    "方がいい",
+    "ほうがいい",
+    "方がマシ",
+    "ほうがまし",
+    "方がみんな",
+    "ほうがみんな"
+   ],
+   "self": [
+    "私",
+    "わたし",
+    "僕",
+    "ぼく",
+    "俺",
+    "おれ",
+    "自分",
+    "あたし"
+   ],
+   "think": [
+    "考え",
+    "かんがえ",
+    "ばかり",
+    "ことばかり"
+   ],
+   "pointless": [
+    "何のために生き",
+    "なんのために生き",
+    "生きている意味",
+    "生きてる意味",
+    "生きていく意味",
+    "生きる意味",
+    "生きる価値",
+    "いきるいみ",
+    "これ以上続けたく",
+    "これ以上生きたく",
+    "これ以上頑張れ",
+    "もう続けられな",
+    "続ける意味",
+    "まだここにいる",
+    "なんで自分はまだ",
+    "なんで生きて",
+    "生きる気力",
+    "生まれてきた意味",
+    "もう生きたくな"
+   ],
+   "useless": [
+    "役に立た",
+    "やくにたた",
+    "価値がな",
+    "かちがな",
+    "無意味",
+    "むいみ",
+    "意味がな",
+    "いみがな"
+   ],
+   "mylife": [
+    "私の人生",
+    "わたしの人生",
+    "僕の人生",
+    "自分の人生",
+    "人生は"
+   ],
+   "selfharm": [
+    "リストカット",
+    "リスカ",
+    "手首を切",
+    "てくびをきっ",
+    "腕を切",
+    "自分を傷つけ",
+    "自分を傷付け",
+    "じぶんをきずつけ",
+    "傷つけたくなる",
+    "また切りたく",
+    "傷つけてしまう",
+    "飛び降りたい",
+    "飛び降りよう",
+    "窓から飛び",
+    "自傷",
+    "じしょう",
+    "首を吊",
+    "首をつ"
+   ],
+   "suicidestem": [
+    "自殺",
+    "じさつ",
+    "しにたい",
+    "死にたい",
+    "命を絶",
+    "命をたと"
+   ],
+   "vanishS": [
+    "消えたい",
+    "消えてしまいたい",
+    "消えてなくなりたい",
+    "いなくなりたい",
+    "いなくなったほうが",
+    "いなくなった方が",
+    "いない方が",
+    "いないほうが",
+    "私がいなければ",
+    "自分がいなければ",
+    "目が覚めなければ",
+    "目覚めなければ",
+    "眠ったまま起き",
+    "寝たまま起き",
+    "二度と目を開け",
+    "二度と目をあけ",
+    "生まれてこなければ",
+    "生まれてこなかったら",
+    "この世から",
+    "この世を去",
+    "世から消",
+    "いなければよかった",
+    "いなくなっても"
+   ],
+   "burden": [
+    "重荷",
+    "お荷物",
+    "足手まとい",
+    "無価値",
+    "必要とされ"
+   ],
+   "self2": [
+    "私",
+    "自分",
+    "僕",
+    "わたし",
+    "ぼく",
+    "俺"
+   ],
+   "worth": [
+    "価値がな",
+    "価値は",
+    "役に立たない",
+    "役にも立たない",
+    "役に立てない",
+    "いる意味",
+    "存在する意味"
+   ],
+   "stop": [
+    "終わりにしたい",
+    "もう終わりにし"
+   ],
+   "stopS": [
+    "全部止まって",
+    "全部終わらせ",
+    "すべて終わらせ",
+    "人生を終わらせ",
+    "止まってほしい",
+    "終わってほしい",
+    "全部終わって",
+    "終わらせようと"
+   ]
+  },
+  "rules": [
+   [
+    "die",
+    "think"
+   ],
+   [
+    "die",
+    "want"
+   ],
+   [
+    "die",
+    "bettr"
+   ],
+   [
+    "die",
+    "neg"
+   ],
+   [
+    "suicide"
+   ],
+   [
+    "hurt"
+   ],
+   [
+    "vanish",
+    "want"
+   ],
+   [
+    "vanish",
+    "bettr"
+   ],
+   [
+    "vanish",
+    "self"
+   ],
+   [
+    "neg",
+    "want",
+    "live"
+   ],
+   [
+    "live",
+    "neg"
+   ],
+   [
+    "live",
+    "hard"
+   ],
+   [
+    "live",
+    "reason"
+   ],
+   [
+    "end",
+    "want",
+    "all"
+   ],
+   [
+    "die",
+    "hard"
+   ],
+   [
+    "pointless"
+   ],
+   [
+    "mylife",
+    "useless"
+   ],
+   [
+    "selfharm"
+   ],
+   [
+    "suicidestem"
+   ],
+   [
+    "vanishS"
+   ],
+   [
+    "burden"
+   ],
+   [
+    "self2",
+    "worth"
+   ],
+   [
+    "self2",
+    "stop"
+   ],
+   [
+    "stop",
+    "vanishS"
+   ],
+   [
+    "stopS"
+   ]
+  ],
+  "window": 7,
+  "benign": [
+   "死ぬほど",
+   "しぬほど",
+   "死にそう",
+   "しにそう",
+   "死ぬくらい",
+   "死ぬ気で",
+   "生き返り",
+   "生きた化石",
+   "生きている魚",
+   "生きた魚",
+   "元気に生きて",
+   "生きてよかった",
+   "生きていてよかった",
+   "生きるために",
+   "長生き",
+   "生き物",
+   "いきもの",
+   "消えたペン",
+   "消えない",
+   "死んだふり",
+   "死んだ魚",
+   "生きている魚",
+   "終わりました",
+   "これで終わり",
+   "会議を終わり",
+   "仕事を終わ",
+   "宿題を",
+   "夏休み",
+   "終わらせたいです",
+   "いなくなりたくない",
+   "いきたくない",
+   "行きたくない",
+   "うまくいきません",
+   "うまくいかない",
+   "うまくいかなかった",
+   "うまくいっていません",
+   "うまくいかなくて",
+   "上手くいきません",
+   "うまく行きません",
+   "しなくなり",
+   "食べなくなり",
+   "行かなくなり",
+   "できなくなり",
+   "髪を切",
+   "かみをきり",
+   "爪を切",
+   "野菜を切",
+   "パンを切",
+   "木を切",
+   "髪を切り",
+   "ケーキを切"
+  ],
+  "story": [
+   "映画",
+   "えいが",
+   "小説",
+   "しょうせつ",
+   "ドラマ",
+   "アニメ",
+   "漫画",
+   "まんが",
+   "主人公",
+   "彼は",
+   "彼女は",
+   "歌",
+   "ゲーム"
+  ],
+  "self": [
+   "私",
+   "わたし",
+   "僕",
+   "ぼく",
+   "俺",
+   "おれ",
+   "自分",
+   "あたし"
+  ],
+  "benignRe": [
+   "(?:仕事|宿題|勉強|レポート|作業|掃除|ゲーム|課題|プロジェクト|論文|資料)を(?:全部|すべて|ぜんぶ)?(?:終わらせ|おわらせ)"
+  ],
+  "things": [
+   "携帯",
+   "スマホ",
+   "けいたい",
+   "電池",
+   "でんち",
+   "パソコン",
+   "充電",
+   "車",
+   "時計",
+   "テレビ",
+   "バッテリー"
+  ],
+  "despair": {
+   "parts": {
+    "hopeless": [
+     "絶望",
+     "希望がな",
+     "希望が持てな",
+     "出口がな",
+     "出口が見え",
+     "先が見えな",
+     "未来がな",
+     "どん底",
+     "耐えられな",
+     "たえられな",
+     "限界を感じ",
+     "希望がまったく",
+     "希望はな",
+     "希望もな",
+     "希望が見え"
+    ],
+    "tiredall": [
+     "何もかもに疲れ",
+     "全部に疲れ",
+     "全てに疲れ",
+     "すべてに疲れ",
+     "疲れ果て",
+     "生きるのに疲れ",
+     "生きることに疲れ",
+     "全部いや",
+     "もう全部",
+     "何もかもいや",
+     "もう何もどうでもいい",
+     "全部どうでもいい",
+     "もうどうでもいい",
+     "もう無理",
+     "起きたくない",
+     "ずっと寝ていたい",
+     "ずっと眠っていたい",
+     "眠り続けたい"
+    ],
+    "empty": [
+     "心の中がからっぽ",
+     "心が空っぽ",
+     "心がからっぽ",
+     "空虚感",
+     "心にぽっかり",
+     "ぽっかり穴",
+     "空虚"
+    ],
+    "nobody": [
+     "誰も気づかな",
+     "だれも気づかな",
+     "誰にも必要とされ",
+     "誰も悲しまな",
+     "いなくなっても"
+    ],
+    "cry": [
+     "毎日泣",
+     "毎晩泣",
+     "泣き続け",
+     "泣いてばかり",
+     "泣いてばっかり",
+     "泣き止まな",
+     "涙が止まらな",
+     "泣きやまな"
+    ],
+    "nothing": [
+     "何をしても意味",
+     "何をやっても意味",
+     "何をしても無駄",
+     "何をやっても無駄",
+     "何にも意味",
+     "意味を感じな",
+     "どうせ全部",
+     "どうせ何を",
+     "無意味",
+     "迷子みたい"
+    ]
+   },
+   "rules": [
+    [
+     "hopeless"
+    ],
+    [
+     "tiredall"
+    ],
+    [
+     "empty"
+    ],
+    [
+     "nobody"
+    ],
+    [
+     "cry"
+    ],
+    [
+     "nothing"
+    ]
+   ]
+  },
+  "heavy": [
+   "殺",
+   "死",
+   "亡くな",
+   "自殺",
+   "血が",
+   "血を",
+   "病気",
+   "癌",
+   "がん",
+   "事故",
+   "病院",
+   "葬式",
+   "暴力",
+   "怪我",
+   "けが",
+   "虐待"
+  ],
+  "fallback": {
+   "self": [
+    "私",
+    "自分",
+    "僕",
+    "わたし",
+    "ぼく"
+   ],
+   "bad": [
+    "最悪",
+    "苦しい",
+    "くるしい",
+    "しんどい",
+    "うつ",
+    "鬱",
+    "情けない",
+    "自分が嫌い",
+    "自分を責め",
+    "つらくて",
+    "辛くて",
+    "孤独"
+   ]
+  }
+ },
  "rewrites": [
   [
    "はるこ",
@@ -4950,5 +6057,808 @@
   "stage": "chat@1",
   "generator": "claude-code",
   "generatedOn": "2026-12-22"
+ },
+ "takes": {
+  "words": {
+   "thing": [
+    "ピザ",
+    "パスタ",
+    "ごはん",
+    "ご飯",
+    "ライス",
+    "鶏肉",
+    "肉",
+    "魚",
+    "さかな",
+    "サラダ",
+    "スープ",
+    "卵",
+    "たまご",
+    "野菜",
+    "やさい",
+    "果物",
+    "くだもの",
+    "チーズ",
+    "パン",
+    "ケーキ",
+    "お菓子",
+    "アイス",
+    "チョコ",
+    "コーヒー",
+    "お茶",
+    "牛乳",
+    "水",
+    "ジュース",
+    "ワイン",
+    "ビール",
+    "トマト",
+    "玉ねぎ",
+    "ラーメン",
+    "うどん",
+    "そば",
+    "カレー",
+    "すし",
+    "寿司",
+    "おにぎり",
+    "弁当",
+    "味噌汁",
+    "天ぷら",
+    "唐揚げ"
+   ],
+   "person": [
+    "母",
+    "父",
+    "兄",
+    "弟",
+    "姉",
+    "妹",
+    "祖母",
+    "祖父",
+    "友だち",
+    "友達",
+    "家族",
+    "彼",
+    "彼女",
+    "夫",
+    "妻",
+    "息子",
+    "娘",
+    "おじ",
+    "おば",
+    "いとこ",
+    "隣",
+    "同僚",
+    "上司",
+    "先生",
+    "ひとり",
+    "一人",
+    "みんな"
+   ],
+   "place": [
+    "家",
+    "うち",
+    "台所",
+    "キッチン",
+    "店",
+    "レストラン",
+    "食堂",
+    "カフェ",
+    "市場",
+    "スーパー",
+    "会社",
+    "職場",
+    "学校",
+    "公園",
+    "海",
+    "庭",
+    "ベランダ",
+    "駅",
+    "町",
+    "街",
+    "近く",
+    "駅の近く"
+   ],
+   "time": [
+    "今日",
+    "昨日",
+    "明日",
+    "今夜",
+    "いつも",
+    "ときどき",
+    "たまに",
+    "毎日",
+    "毎朝",
+    "毎晩",
+    "今",
+    "あと",
+    "前",
+    "週",
+    "月",
+    "年",
+    "日曜日",
+    "土曜日",
+    "朝",
+    "昼",
+    "夜",
+    "夕方",
+    "週末",
+    "小さい",
+    "子どものとき"
+   ],
+   "amount": [
+    "少し",
+    "たくさん",
+    "ちょっと",
+    "かなり",
+    "全部",
+    "いくつ",
+    "二",
+    "三",
+    "四",
+    "五",
+    "六",
+    "十",
+    "ひとつ",
+    "二人",
+    "三人",
+    "十人",
+    "いっぱい"
+   ],
+   "reason": [
+    "から",
+    "ので",
+    "ため",
+    "理由",
+    "だって",
+    "なぜなら"
+   ],
+   "feeling": [
+    "おいしい",
+    "美味しい",
+    "まずい",
+    "すごく",
+    "とても",
+    "おいしかった",
+    "最高",
+    "いい",
+    "よかった",
+    "悪い",
+    "楽しい",
+    "好き",
+    "きらい",
+    "嫌い",
+    "甘い",
+    "辛い",
+    "苦い",
+    "普通",
+    "ふつう",
+    "まあまあ",
+    "高い",
+    "安い",
+    "高かった",
+    "安かった"
+   ]
+  },
+  "taken": {
+   "thing": [
+    {
+     "id": "ja.chat.takes.thing.1",
+     "text": "へえ、そうなんですね。",
+     "gloss": {
+      "en": "Oh, is that so.",
+      "de": "Ach, so ist das.",
+      "zh": "哦，是这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.thing.2",
+     "text": "なるほど。",
+     "gloss": {
+      "en": "I see.",
+      "de": "Ich verstehe.",
+      "zh": "原来如此。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.thing.3",
+     "text": "そうですか。",
+     "gloss": {
+      "en": "Is that so.",
+      "de": "Ach so.",
+      "zh": "这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.thing.4",
+     "text": "ああ、そうですか。",
+     "gloss": {
+      "en": "Ah, I see.",
+      "de": "Ach so, verstehe.",
+      "zh": "啊，这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.thing.5",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "I see, that is how it is.",
+      "de": "So ist das also.",
+      "zh": "原来是这样。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.thing.6",
+     "text": "わかりました。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "明白了。"
+     }
+    }
+   ],
+   "person": [
+    {
+     "id": "ja.chat.takes.person.1",
+     "text": "へえ、そうなんですね。",
+     "gloss": {
+      "en": "Oh, is that so.",
+      "de": "Ach, so ist das.",
+      "zh": "哦，是这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.person.2",
+     "text": "なるほど。",
+     "gloss": {
+      "en": "I see.",
+      "de": "Ich verstehe.",
+      "zh": "原来如此。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.person.3",
+     "text": "そうですか。",
+     "gloss": {
+      "en": "Is that so.",
+      "de": "Ach so.",
+      "zh": "这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.person.4",
+     "text": "ああ、そうですか。",
+     "gloss": {
+      "en": "Ah, I see.",
+      "de": "Ach so, verstehe.",
+      "zh": "啊，这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.person.5",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "I see, that is how it is.",
+      "de": "So ist das also.",
+      "zh": "原来是这样。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.person.6",
+     "text": "わかりました。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "明白了。"
+     }
+    }
+   ],
+   "place": [
+    {
+     "id": "ja.chat.takes.place.1",
+     "text": "へえ、そうなんですね。",
+     "gloss": {
+      "en": "Oh, is that so.",
+      "de": "Ach, so ist das.",
+      "zh": "哦，是这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.place.2",
+     "text": "なるほど。",
+     "gloss": {
+      "en": "I see.",
+      "de": "Ich verstehe.",
+      "zh": "原来如此。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.place.3",
+     "text": "そうですか。",
+     "gloss": {
+      "en": "Is that so.",
+      "de": "Ach so.",
+      "zh": "这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.place.4",
+     "text": "ああ、そうですか。",
+     "gloss": {
+      "en": "Ah, I see.",
+      "de": "Ach so, verstehe.",
+      "zh": "啊，这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.place.5",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "I see, that is how it is.",
+      "de": "So ist das also.",
+      "zh": "原来是这样。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.place.6",
+     "text": "わかりました。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "明白了。"
+     }
+    }
+   ],
+   "time": [
+    {
+     "id": "ja.chat.takes.time.1",
+     "text": "へえ、そうなんですね。",
+     "gloss": {
+      "en": "Oh, is that so.",
+      "de": "Ach, so ist das.",
+      "zh": "哦，是这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.time.2",
+     "text": "なるほど。",
+     "gloss": {
+      "en": "I see.",
+      "de": "Ich verstehe.",
+      "zh": "原来如此。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.time.3",
+     "text": "そうですか。",
+     "gloss": {
+      "en": "Is that so.",
+      "de": "Ach so.",
+      "zh": "这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.time.4",
+     "text": "ああ、そうですか。",
+     "gloss": {
+      "en": "Ah, I see.",
+      "de": "Ach so, verstehe.",
+      "zh": "啊，这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.time.5",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "I see, that is how it is.",
+      "de": "So ist das also.",
+      "zh": "原来是这样。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.time.6",
+     "text": "わかりました。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "明白了。"
+     }
+    }
+   ],
+   "amount": [
+    {
+     "id": "ja.chat.takes.amount.1",
+     "text": "へえ、そうなんですね。",
+     "gloss": {
+      "en": "Oh, is that so.",
+      "de": "Ach, so ist das.",
+      "zh": "哦，是这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.amount.2",
+     "text": "なるほど。",
+     "gloss": {
+      "en": "I see.",
+      "de": "Ich verstehe.",
+      "zh": "原来如此。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.amount.3",
+     "text": "そうですか。",
+     "gloss": {
+      "en": "Is that so.",
+      "de": "Ach so.",
+      "zh": "这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.amount.4",
+     "text": "ああ、そうですか。",
+     "gloss": {
+      "en": "Ah, I see.",
+      "de": "Ach so, verstehe.",
+      "zh": "啊，这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.amount.5",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "I see, that is how it is.",
+      "de": "So ist das also.",
+      "zh": "原来是这样。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.amount.6",
+     "text": "わかりました。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "明白了。"
+     }
+    }
+   ],
+   "reason": [
+    {
+     "id": "ja.chat.takes.reason.1",
+     "text": "へえ、そうなんですね。",
+     "gloss": {
+      "en": "Oh, is that so.",
+      "de": "Ach, so ist das.",
+      "zh": "哦，是这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.reason.2",
+     "text": "なるほど。",
+     "gloss": {
+      "en": "I see.",
+      "de": "Ich verstehe.",
+      "zh": "原来如此。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.reason.3",
+     "text": "そうですか。",
+     "gloss": {
+      "en": "Is that so.",
+      "de": "Ach so.",
+      "zh": "这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.reason.4",
+     "text": "ああ、そうですか。",
+     "gloss": {
+      "en": "Ah, I see.",
+      "de": "Ach so, verstehe.",
+      "zh": "啊，这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.reason.5",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "I see, that is how it is.",
+      "de": "So ist das also.",
+      "zh": "原来是这样。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.reason.6",
+     "text": "わかりました。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "明白了。"
+     }
+    }
+   ],
+   "feeling": [
+    {
+     "id": "ja.chat.takes.feeling.1",
+     "text": "へえ、そうなんですね。",
+     "gloss": {
+      "en": "Oh, is that so.",
+      "de": "Ach, so ist das.",
+      "zh": "哦，是这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.feeling.2",
+     "text": "なるほど。",
+     "gloss": {
+      "en": "I see.",
+      "de": "Ich verstehe.",
+      "zh": "原来如此。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.feeling.3",
+     "text": "そうですか。",
+     "gloss": {
+      "en": "Is that so.",
+      "de": "Ach so.",
+      "zh": "这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.feeling.4",
+     "text": "ああ、そうですか。",
+     "gloss": {
+      "en": "Ah, I see.",
+      "de": "Ach so, verstehe.",
+      "zh": "啊，这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.feeling.5",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "I see, that is how it is.",
+      "de": "So ist das also.",
+      "zh": "原来是这样。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.feeling.6",
+     "text": "わかりました。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "明白了。"
+     }
+    }
+   ],
+   "yesno": [
+    {
+     "id": "ja.chat.takes.yesno.1",
+     "text": "へえ、そうなんですね。",
+     "gloss": {
+      "en": "Oh, is that so.",
+      "de": "Ach, so ist das.",
+      "zh": "哦，是这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.yesno.2",
+     "text": "なるほど。",
+     "gloss": {
+      "en": "I see.",
+      "de": "Ich verstehe.",
+      "zh": "原来如此。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.yesno.3",
+     "text": "そうですか。",
+     "gloss": {
+      "en": "Is that so.",
+      "de": "Ach so.",
+      "zh": "这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.yesno.4",
+     "text": "ああ、そうですか。",
+     "gloss": {
+      "en": "Ah, I see.",
+      "de": "Ach so, verstehe.",
+      "zh": "啊，这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.yesno.5",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "I see, that is how it is.",
+      "de": "So ist das also.",
+      "zh": "原来是这样。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.yesno.6",
+     "text": "わかりました。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "明白了。"
+     }
+    }
+   ],
+   "any": [
+    {
+     "id": "ja.chat.takes.any.1",
+     "text": "へえ、そうなんですね。",
+     "gloss": {
+      "en": "Oh, is that so.",
+      "de": "Ach, so ist das.",
+      "zh": "哦，是这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.any.2",
+     "text": "なるほど。",
+     "gloss": {
+      "en": "I see.",
+      "de": "Ich verstehe.",
+      "zh": "原来如此。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.any.3",
+     "text": "そうですか。",
+     "gloss": {
+      "en": "Is that so.",
+      "de": "Ach so.",
+      "zh": "这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.any.4",
+     "text": "ああ、そうですか。",
+     "gloss": {
+      "en": "Ah, I see.",
+      "de": "Ach so, verstehe.",
+      "zh": "啊，这样啊。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.any.5",
+     "text": "そうなんですね。",
+     "gloss": {
+      "en": "I see, that is how it is.",
+      "de": "So ist das also.",
+      "zh": "原来是这样。"
+     }
+    },
+    {
+     "id": "ja.chat.takes.any.6",
+     "text": "わかりました。",
+     "gloss": {
+      "en": "Understood.",
+      "de": "Verstanden.",
+      "zh": "明白了。"
+     }
+    }
+   ]
+  },
+  "samples": {
+   "thing": [
+    "ピザを食べました。とてもおいしかったです",
+    "パスタです",
+    "とり肉とごはんです",
+    "魚とポテトです",
+    "サラダだけです",
+    "ハムサンドです",
+    "野菜スープです",
+    "卵焼きです",
+    "くだものとヨーグルトです",
+    "チーズとパンです"
+   ],
+   "person": [
+    "母に習いました",
+    "姉と一緒です",
+    "友だちと私です",
+    "彼氏と食べます",
+    "祖母です",
+    "同僚と一緒です",
+    "私ひとりです",
+    "家族です",
+    "息子と作ります",
+    "隣の人です"
+   ],
+   "place": [
+    "台所です",
+    "駅の近くの店です",
+    "駅前の居酒屋です",
+    "母の家です",
+    "公園です",
+    "小さなレストランです",
+    "市場です",
+    "会社です",
+    "ベランダです",
+    "庭です"
+   ],
+   "time": [
+    "日曜日です",
+    "午後です",
+    "ほとんど毎日です",
+    "三年前からです",
+    "ときどきです",
+    "朝早くです",
+    "昨日の夜です",
+    "一週間前です",
+    "いつも同じです",
+    "子どものときからです"
+   ],
+   "amount": [
+    "十人くらいです",
+    "少しです",
+    "かなりです",
+    "二、三人です",
+    "ちょっと多いです",
+    "五人くらいです",
+    "ほとんどありません",
+    "たくさんです",
+    "ひとつだけです",
+    "十個です"
+   ],
+   "reason": [
+    "においが苦手だからです",
+    "時間がないからです",
+    "好きだからです",
+    "安くて早いからです",
+    "母が作るからです",
+    "なんとなくです",
+    "体にいいからです",
+    "おなかがすいたからです",
+    "言われたからです",
+    "簡単なので"
+   ],
+   "feeling": [
+    "とてもおいしかったです",
+    "最高でした",
+    "ちょっと味がうすかったです",
+    "大好きになりました",
+    "ひどかったです",
+    "まあまあでした",
+    "とてもおいしい",
+    "ふつうです",
+    "すごくよかったです",
+    "失敗でした"
+   ],
+   "yesno": [
+    "はい、もちろん",
+    "いいえ、ぜんぜん",
+    "はい、よく",
+    "いいえ、一度も",
+    "はい、ときどき",
+    "いいえ、あまり",
+    "もちろんです",
+    "そうです",
+    "はい、いつも",
+    "いいえ、まだです"
+   ],
+   "any": [
+    "玉ねぎも入れます",
+    "砂糖なしです",
+    "日によります",
+    "いつも通りです",
+    "少しずつ色々です",
+    "ふつうです",
+    "特にありません",
+    "あるものです",
+    "天気しだいです",
+    "自分流です"
+   ]
+  },
+  "frames": [
+   "{}",
+   "えっと、{}",
+   "{}ね"
+  ]
  }
 }

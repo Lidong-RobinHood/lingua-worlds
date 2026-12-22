@@ -106,6 +106,34 @@ test('chat (ES) with prepared small talk: first card, no key, offline, help in s
   expect(calls).toEqual([]);
 });
 
+test('chat (ES) threads: hosted topic files come from our own site when a topic comes near, are kept in memory, work offline afterwards', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  const calls = await mockProviders(page, () => completion('x'));
+  const own: string[] = [];
+  page.on('request', (r) => {
+    const u = new URL(r.url());
+    if (u.pathname.includes('/chat/es/')) own.push(u.pathname.split('/chat/es/')[1]!);
+  });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await openChat(page);
+  await page.getByTestId('chat-start').click();
+  await say(page, 'Hoy voy a hacer una paella');
+  // the opener of a thread: her reaction and the thread's first question
+  await expect(page.getByTestId('chat-turn')).toContainText('paella', { timeout: 15_000 });
+  await expect(page.getByTestId('chat-turn')).toContainText('pollo y conejo');
+  expect(own.some((f) => f === 'index.json')).toBe(true);
+  expect(own.some((f) => /^food\.\d\.[0-9a-f]{10}\.json$/.test(f))).toBe(true);
+  // from here on without a network: the topic file is held in memory
+  await context.setOffline(true);
+  await say(page, 'de marisco');
+  await expect(page.getByTestId('chat-turn')).toContainText('mar', { timeout: 8_000 });
+  await expect(page.getByTestId('chat-turn')).toContainText('¿Y con quién');
+  await say(page, 'con mis amigos');
+  await expect(page.getByTestId('chat-turn')).toContainText('fuego de leña');
+  await context.setOffline(false);
+  expect(calls).toEqual([]);
+});
+
 test('chat (ES) with a ready on-device model: the model writes, a failed reply falls back to prepared small talk', async ({ page }) => {
   test.setTimeout(120_000);
   const calls = await mockProviders(page, () => completion('x'));

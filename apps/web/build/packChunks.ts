@@ -9,8 +9,8 @@ const PACK_CONTENT = /\/packages\/packs\/[^/]+\/content\//;
 
 interface RuntimeRule {
   urlPattern: RegExp;
-  handler: 'CacheFirst' | 'StaleWhileRevalidate';
-  options: { cacheName: string; expiration: { maxEntries: number; maxAgeSeconds?: number } };
+  handler: 'CacheFirst' | 'StaleWhileRevalidate' | 'NetworkFirst';
+  options: { networkTimeoutSeconds?: number; cacheName: string; expiration: { maxEntries: number; maxAgeSeconds?: number } };
 }
 
 /** `ignores` and `rules` are the arrays inside the Workbox options; this plugin fills them before VitePWA reads them. */
