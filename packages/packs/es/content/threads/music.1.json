@@ -1,0 +1,1045 @@
+{
+ "version": 1,
+ "topic": "music",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "cancion-favorita",
+   "level": "A1",
+   "title": [
+    "Una canción favorita",
+    "A favourite song",
+    "Ein Lieblingslied",
+    "最喜欢的歌"
+   ],
+   "opener": {
+    "examples": [
+     "tengo una canción favorita",
+     "mi canción favorita es muy antigua",
+     "me gusta una canción de mi país",
+     "mi canción favorita es lenta",
+     "mi canción favorita es alegre",
+     "escucho una canción todos los días",
+     "me encanta una canción de los noventa",
+     "mi canción favorita es en español",
+     "me gusta una canción en inglés",
+     "no tengo canción favorita",
+     "mi canción favorita es de mi infancia"
+    ],
+    "react": [
+     [
+      "Yo tengo una de mi abuela, un bolero que cantaba cocinando.",
+      "I have one from my grandmother, a bolero she sang while cooking.",
+      "Ich habe eins von meiner Oma, einen Bolero, den sie beim Kochen sang.",
+      "我有一首奶奶的，她做饭时唱的波莱罗。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "cancion",
+      "canciones",
+      "favorita",
+      "favorito",
+      "tema",
+      "melodia"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces escuchas de todo un poco.",
+      "Then you listen to a bit of everything.",
+      "Dann hörst du von allem ein bisschen.",
+      "那你什么都听一点。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo que más te llega de esta canción?",
+       "What reaches you most in this song?",
+       "Was berührt dich an diesem Lied am meisten?",
+       "这首歌最打动你的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué es lo que te atrapa?",
+       "What is it that hooks you?",
+       "Was fesselt dich daran?",
+       "是什么让你着迷？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "tune",
+       "examples": [
+        "por la melodía",
+        "la melodía",
+        "la música",
+        "el ritmo",
+        "el ritmo es bueno",
+        "suena bien",
+        "por la música",
+        "es muy bonita"
+       ],
+       "react": [
+        [
+         "Ese ritmo se mete en los pies.",
+         "That rhythm gets into the feet.",
+         "Dieser Rhythmus geht in die Füße.",
+         "那节奏钻进脚里。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "words",
+       "examples": [
+        "por la letra",
+        "la letra",
+        "las palabras",
+        "lo que dice",
+        "porque cuenta una historia",
+        "por lo que dice la letra",
+        "la historia",
+        "por los versos"
+       ],
+       "react": [
+        [
+         "Una letra que dice algo, eso queda.",
+         "Lyrics that say something, those stay.",
+         "Ein Text, der etwas sagt, bleibt.",
+         "有内容的歌词会留下。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "memory",
+       "examples": [
+        "me recuerda a alguien",
+        "me recuerda mi infancia",
+        "me trae recuerdos",
+        "me recuerda a mi familia",
+        "por un recuerdo",
+        "me recuerda un viaje",
+        "me recuerda a mis amigos",
+        "es de mi infancia"
+       ],
+       "react": [
+        [
+         "Las canciones guardan recuerdos mejor que las fotos.",
+         "Songs keep memories better than photos.",
+         "Lieder bewahren Erinnerungen besser als Fotos.",
+         "歌比照片更会保存回忆。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mood",
+       "examples": [
+        "me hace feliz",
+        "me relaja",
+        "me da energía",
+        "me anima",
+        "me hace bailar",
+        "me hace sonreír",
+        "me calma",
+        "me pone de buen humor"
+       ],
+       "react": [
+        [
+         "Una canción que anima, ¡a por ella!",
+         "A song that cheers, go for it!",
+         "Ein Lied, das aufmuntert, los damit!",
+         "让人高兴的歌，来一首！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason"
+     ],
+     "back": [
+      [
+       "A mí me gusta por la melodía, que se queda pegada.",
+       "I like it for the melody, which sticks.",
+       "Mir gefällt sie wegen der Melodie, die hängen bleibt.",
+       "我喜欢它的旋律，听了就忘不掉。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mira.",
+       "Look.",
+       "Schau.",
+       "瞧。"
+      ],
+      [
+       "Una melodía así me tararea sola todo el día.",
+       "A melody like that hums itself all day.",
+       "So eine Melodie summt sich den ganzen Tag von allein.",
+       "这样的旋律我会整天哼。"
+      ],
+      [
+       "Las canciones favoritas casi nunca se eligen: se quedan.",
+       "Favourite songs are almost never chosen: they stay.",
+       "Lieblingslieder sucht man selten aus: Sie bleiben.",
+       "最喜欢的歌很少是挑的，而是留下来的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Qué haces cuando suena?",
+       "What do you do when it plays?",
+       "Was machst du, wenn es läuft?",
+       "它响起时你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cantas, bailas o escuchas?",
+       "Do you sing, dance or listen?",
+       "Singst du, tanzt du oder hörst du zu?",
+       "你是唱、跳还是听？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sing",
+       "examples": [
+        "canto",
+        "canto en voz alta",
+        "la canto",
+        "tarareo",
+        "canto con ella",
+        "canto en la ducha",
+        "canto en el coche",
+        "canto y bailo"
+       ],
+       "react": [
+        [
+         "Cantar en voz alta, ¡así se hace!",
+         "Singing out loud, that is how it is done!",
+         "Laut zu singen, so macht man das!",
+         "大声唱，就该这样！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dance",
+       "examples": [
+        "bailo",
+        "bailo en casa",
+        "bailo un poco",
+        "bailo con ella",
+        "me muevo",
+        "me pongo a bailar",
+        "bailo en la cocina",
+        "bailo sola"
+       ],
+       "react": [
+        [
+         "Bailar en la cocina, qué buen plan.",
+         "Dancing in the kitchen, what a good plan.",
+         "In der Küche zu tanzen, was für ein guter Plan.",
+         "在厨房跳舞，好主意。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "listen",
+       "examples": [
+        "escucho",
+        "la escucho",
+        "me quedo escuchando",
+        "escucho con atención",
+        "cierro los ojos",
+        "escucho en silencio",
+        "me siento",
+        "la escucho tranquilo"
+       ],
+       "react": [
+        [
+         "Escuchar con los ojos cerrados, perfecto.",
+         "Listening with eyes closed, perfect.",
+         "Mit geschlossenen Augen zu hören, perfekt.",
+         "闭着眼听，完美。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "la pongo más alta",
+        "subo el volumen",
+        "se la enseño a mis amigos",
+        "la comparto",
+        "la toco",
+        "la repito",
+        "busco otra parecida",
+        "la pongo otra vez"
+       ],
+       "react": [
+        [
+         "Otra vez, y otra más.",
+         "Again, and once more.",
+         "Noch einmal, und noch eins.",
+         "再来一遍，再来一遍。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo canto, aunque me sé media letra.",
+       "I sing, even though I know half the words.",
+       "Ich singe, obwohl ich nur die Hälfte des Textes kenne.",
+       "我唱，虽然只记得一半歌词。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "¡Ja!",
+       "Ha!",
+       "Ha!",
+       "哈！"
+      ],
+      [
+       "Conmigo, media letra es mía y media inventada.",
+       "With me, half the words are mine and half made up.",
+       "Bei mir ist die Hälfte des Textes von mir, die andere erfunden.",
+       "我唱的一半是歌词，一半是自己编的。"
+      ],
+      [
+       "Con una canción así siempre se mueve algo, aunque sea un pie.",
+       "With a song like that something always moves, even if only a foot.",
+       "Bei so einem Lied bewegt sich immer etwas, und sei es nur ein Fuß.",
+       "这样的歌总会让什么动起来，哪怕只是一只脚。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "musica-trabajando",
+   "level": "A1",
+   "title": [
+    "Música al trabajar",
+    "Music while working",
+    "Musik bei der Arbeit",
+    "工作时听音乐"
+   ],
+   "opener": {
+    "examples": [
+     "escucho música cuando trabajo",
+     "no escucho música en el trabajo",
+     "escucho música cuando estudio",
+     "me gusta trabajar con música",
+     "necesito silencio para trabajar",
+     "pongo música cuando limpio",
+     "escucho música mientras cocino",
+     "con música trabajo mejor",
+     "la música me distrae",
+     "escucho música en el tren",
+     "solo escucho música sin letra"
+    ],
+    "react": [
+     [
+      "Yo en la librería pongo música suave, casi de fondo.",
+      "In the bookshop I play soft music, almost in the background.",
+      "In der Buchhandlung spiele ich leise Musik, fast im Hintergrund.",
+      "我在书店放轻柔的音乐，几乎是背景。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "musica"
+     ],
+     [
+      "trabajo",
+      "trabajar",
+      "estudio",
+      "estudiar",
+      "limpio",
+      "limpiar",
+      "cocino",
+      "cocinar",
+      "silencio",
+      "concentrar"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces trabajas mejor en silencio.",
+      "Then you work better in silence.",
+      "Dann arbeitest du besser in Stille.",
+      "那你在安静中工作得更好。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué música pones?",
+       "What music do you play?",
+       "Welche Musik legst du auf?",
+       "你放什么音乐？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué tipo de música prefieres?",
+       "What kind of music do you prefer?",
+       "Welche Art von Musik magst du lieber?",
+       "你更喜欢哪种音乐？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "música tranquila",
+        "música suave",
+        "música clásica",
+        "música relajante",
+        "música instrumental",
+        "jazz",
+        "música de fondo",
+        "música lenta"
+       ],
+       "react": [
+        [
+         "Suave y de fondo, buena elección.",
+         "Soft and in the background, a good choice.",
+         "Leise und im Hintergrund, gute Wahl.",
+         "轻柔的背景音乐，好选择。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "pop",
+       "examples": [
+        "pop",
+        "música pop",
+        "música rápida",
+        "rock",
+        "música alegre",
+        "música moderna",
+        "música con ritmo",
+        "música animada"
+       ],
+       "react": [
+        [
+         "Con ritmo, el trabajo avanza.",
+         "With rhythm, work moves along.",
+         "Mit Rhythmus geht die Arbeit voran.",
+         "有节奏，工作就推进了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mine",
+       "examples": [
+        "de todo",
+        "lo que me apetezca",
+        "mi lista favorita",
+        "mis canciones favoritas",
+        "una lista",
+        "lo que suena",
+        "música de mi país",
+        "la radio"
+       ],
+       "react": [
+        [
+         "Lo que apetece en cada momento.",
+         "Whatever one feels like at each moment.",
+         "Was man gerade mag.",
+         "想听什么就听什么。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "silence",
+       "examples": [
+        "ninguna",
+        "nada",
+        "prefiero silencio",
+        "el silencio",
+        "no pongo nada",
+        "no escucho nada",
+        "no pongo música",
+        "silencio"
+       ],
+       "react": [
+        [
+         "El silencio también es una música.",
+         "Silence is also a music.",
+         "Stille ist auch eine Musik.",
+         "安静也是一种音乐。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo pongo música sin letra, para no cantar.",
+       "I play music without words, so as not to sing.",
+       "Ich lege Musik ohne Text auf, um nicht zu singen.",
+       "我放没有歌词的音乐，免得跟着唱。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya..",
+       "Yes..",
+       "Ja..",
+       "嗯.."
+      ],
+      [
+       "Con letra me pierdo: escucho y dejo de trabajar.",
+       "With lyrics I get lost: I listen and stop working.",
+       "Mit Text verliere ich mich: Ich höre zu und arbeite nicht mehr.",
+       "有歌词我就走神：光听，不干活。"
+      ],
+      [
+       "Hay quien elige música como quien elige café.",
+       "Some choose music like they choose coffee.",
+       "Manche wählen Musik wie Kaffee.",
+       "有人选音乐就像选咖啡。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Te ayuda a concentrarte?",
+       "Does it help you concentrate?",
+       "Hilft sie dir bei der Konzentration?",
+       "它能帮你集中注意力吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Trabajas mejor con música?",
+       "Do you work better with music?",
+       "Arbeitest du mit Musik besser?",
+       "你有音乐时工作更好吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "mucho",
+        "sí, mucho",
+        "claro",
+        "sí, me ayuda",
+        "me ayuda mucho",
+        "sí, trabajo mejor",
+        "sí, rindo más"
+       ],
+       "react": [
+        [
+         "Un buen truco, entonces.",
+         "A good trick, then.",
+         "Ein guter Trick also.",
+         "那是个好办法。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "no, me distrae",
+        "no, prefiero silencio",
+        "me distrae",
+        "para nada",
+        "no, me desconcentra",
+        "no, me molesta"
+       ],
+       "react": [
+        [
+         "Ya, hay quien necesita silencio.",
+         "Yes, some people need silence.",
+         "Ja, manche brauchen Stille.",
+         "嗯，有人需要安静。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "depends",
+       "examples": [
+        "depende",
+        "a veces",
+        "según la tarea",
+        "según la música",
+        "a veces sí, a veces no",
+        "según el día",
+        "para tareas fáciles",
+        "para tareas largas"
+       ],
+       "react": [
+        [
+         "Según la tarea, ya veo.",
+         "Depending on the task, I see.",
+         "Je nach Aufgabe, ich verstehe.",
+         "看任务而定，明白了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "A mí me ayuda a no pensar en la hora.",
+       "It helps me not to think about the time.",
+       "Mir hilft sie, nicht an die Uhrzeit zu denken.",
+       "它帮我不去想时间。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pues claro.",
+       "Well, of course.",
+       "Na klar.",
+       "当然。"
+      ],
+      [
+       "Lo mío es más bien una compañía que una ayuda.",
+       "Mine is more a company than a help.",
+       "Bei mir ist sie eher Gesellschaft als Hilfe.",
+       "对我来说更像陪伴而不是帮助。"
+      ],
+      [
+       "Para unos es combustible y para otros es ruido.",
+       "For some it is fuel and for others noise.",
+       "Für die einen ist sie Treibstoff, für die anderen Lärm.",
+       "对有些人是燃料，对另一些人是噪音。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cantar",
+   "level": "A1",
+   "title": [
+    "Cantar",
+    "Singing",
+    "Singen",
+    "唱歌"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta cantar",
+     "canto en la ducha",
+     "no canto nunca",
+     "canto en el coche",
+     "canto muy mal",
+     "canto con mis amigos",
+     "canto cuando cocino",
+     "me encanta cantar",
+     "no sé cantar",
+     "canto en voz baja",
+     "canto en el coro"
+    ],
+    "react": [
+     [
+      "Yo canto en la ducha y cocinando, siempre bajito.",
+      "I sing in the shower and when cooking, always softly.",
+      "Ich singe in der Dusche und beim Kochen, immer leise.",
+      "我在淋浴和做饭时唱，总是轻轻地。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "canto",
+      "cantar",
+      "cantas",
+      "cantamos",
+      "voz",
+      "coro",
+      "karaoke"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces eres más de escuchar que de cantar.",
+      "Then you are more a listener than a singer.",
+      "Dann hörst du lieber zu, als zu singen.",
+      "那你更爱听，而不是唱。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Dónde cantas?",
+       "Where do you sing?",
+       "Wo singst du?",
+       "你在哪里唱歌？"
+      ]
+     ],
+     "again": [
+      [
+       "¿En qué sitio te sale mejor?",
+       "In which place does it come out best?",
+       "An welchem Ort klappt es am besten?",
+       "在哪个地方唱得最好？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "shower",
+       "examples": [
+        "en la ducha",
+        "en el baño",
+        "en el cuarto de baño",
+        "mientras me ducho",
+        "en la bañera",
+        "mientras me aseo",
+        "cuando me ducho",
+        "en la ducha, claro"
+       ],
+       "react": [
+        [
+         "El baño es el mejor auditorio.",
+         "The bathroom is the best auditorium.",
+         "Das Bad ist der beste Konzertsaal.",
+         "浴室是最好的音乐厅。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "car",
+       "examples": [
+        "en el coche",
+        "en el autobús",
+        "por la calle",
+        "en la bici",
+        "en el tren",
+        "mientras camino",
+        "caminando",
+        "en el camino"
+       ],
+       "react": [
+        [
+         "Con las ventanillas cerradas, claro.",
+         "With the windows closed, of course.",
+         "Bei geschlossenen Fenstern, natürlich.",
+         "当然是关着车窗唱。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "en casa",
+        "en mi cuarto",
+        "en el salón",
+        "en mi habitación",
+        "en la cocina",
+        "en el balcón",
+        "en el jardín",
+        "en mi casa"
+       ],
+       "react": [
+        [
+         "Casa propia, escenario propio.",
+         "Own house, own stage.",
+         "Eigenes Haus, eigene Bühne.",
+         "自己的家，自己的舞台。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "group",
+       "examples": [
+        "en el coro",
+        "con mis amigos",
+        "en el karaoke",
+        "en un grupo",
+        "con mi familia",
+        "en una fiesta",
+        "en un bar",
+        "en la iglesia"
+       ],
+       "react": [
+        [
+         "Cantar en grupo se oye mejor.",
+         "Singing in a group sounds better.",
+         "Im Chor klingt es besser.",
+         "合唱听起来更好。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Yo canto sobre todo en la cocina, donde nadie me oye.",
+       "I sing mostly in the kitchen, where nobody hears me.",
+       "Ich singe meistens in der Küche, wo mich niemand hört.",
+       "我主要在厨房唱，没人听得见。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya..",
+       "Yes..",
+       "Ja..",
+       "嗯.."
+      ],
+      [
+       "Pilar, mi vecina, me oye, pero no dice nada.",
+       "Pilar, my neighbour, hears me but says nothing.",
+       "Pilar, meine Nachbarin, hört mich, sagt aber nichts.",
+       "邻居皮拉尔听得到，但什么也不说。"
+      ],
+      [
+       "Cada sitio tiene su acústica, y hay baños que son auténticos escenarios.",
+       "Every place has its acoustics, and some bathrooms are real stages.",
+       "Jeder Ort hat seine Akustik, und manche Bäder sind echte Bühnen.",
+       "每个地方有自己的音效，有些浴室就是真舞台。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Cantas bien?",
+       "Do you sing well?",
+       "Singst du gut?",
+       "你唱得好吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te gusta cómo suena tu voz?",
+       "Do you like how your voice sounds?",
+       "Gefällt dir, wie deine Stimme klingt?",
+       "你喜欢自己的声音吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "bastante bien",
+        "bien",
+        "sí, bastante bien",
+        "creo que sí",
+        "me dicen que sí",
+        "sí, canto bien",
+        "no está mal"
+       ],
+       "react": [
+        [
+         "Entonces a cantar en público.",
+         "Then to sing in public.",
+         "Dann also öffentlich singen.",
+         "那就公开唱吧。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bad",
+       "answer": "no",
+       "examples": [
+        "no",
+        "mal",
+        "muy mal",
+        "fatal",
+        "no, canto fatal",
+        "no, nada bien",
+        "regular",
+        "no mucho"
+       ],
+       "react": [
+        [
+         "Lo que importa es el ánimo.",
+         "What matters is the spirit.",
+         "Was zählt, ist der Elan.",
+         "重要的是兴致。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "ok",
+       "examples": [
+        "más o menos",
+        "a veces",
+        "depende",
+        "un poco",
+        "no sé",
+        "ni bien ni mal",
+        "según el día"
+       ],
+       "react": [
+        [
+         "Según el día, como todos.",
+         "Depending on the day, like everyone.",
+         "Je nach Tag, wie alle.",
+         "看日子，大家都一样。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo canto con mucho ánimo y poca afinación.",
+       "I sing with lots of spirit and little tuning.",
+       "Ich singe mit viel Elan und wenig Stimmgefühl.",
+       "我唱得很投入，就是不太准。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pues mira.",
+       "Well, look.",
+       "Na schau.",
+       "你瞧。"
+      ],
+      [
+       "A mí, mientras me lo paso bien, la afinación me da igual.",
+       "As long as I enjoy it, tuning does not matter to me.",
+       "Solange es mir Spaß macht, ist mir die Tonhöhe egal.",
+       "只要唱得开心，准不准我不在乎。"
+      ],
+      [
+       "Casi nadie canta bien en la ducha, pero casi todos cantan mucho.",
+       "Almost nobody sings well in the shower, but almost everyone sings a lot.",
+       "Fast niemand singt in der Dusche gut, aber fast alle singen viel.",
+       "淋浴时几乎没人唱得好，但几乎人人都唱很多。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
