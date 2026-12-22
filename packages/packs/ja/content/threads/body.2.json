@@ -1,0 +1,1315 @@
+{
+ "version": 1,
+ "topic": "body",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "nobi",
+   "level": "A2",
+   "title": [
+    "ストレッチ",
+    "Stretching",
+    "Dehnen",
+    "伸展"
+   ],
+   "opener": {
+    "examples": [
+     "ストレッチをします",
+     "朝、体を伸ばします",
+     "毎日、ストレッチをします",
+     "寝る前に体を伸ばします",
+     "体操をします",
+     "すとれっちをします",
+     "肩を回します",
+     "ラジオ体操をします"
+    ],
+    "react": [
+     [
+      "体を伸ばすと、気持ちいいですよね。",
+      "Stretching feels good.",
+      "Dehnen tut gut.",
+      "伸展一下，很舒服呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "ストレッチ",
+      "伸ばし",
+      "体操",
+      "すとれっち",
+      "肩を回",
+      "のばし",
+      "ラジオ体操"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "伸ばさなくても、深呼吸だけでも気持ちいいですよ。",
+      "Even only deep breaths feel good.",
+      "Auch nur tief durchzuatmen tut gut.",
+      "不伸展，只深呼吸也舒服。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "いつ、しますか？",
+       "When do you do it?",
+       "Wann machst du es?",
+       "什么时候做？"
+      ]
+     ],
+     "again": [
+      [
+       "ストレッチは、いつしますか？",
+       "When do you stretch?",
+       "Wann dehnst du dich?",
+       "什么时候伸展？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "朝です",
+        "朝起きてすぐです",
+        "起きたときです",
+        "朝ごはんの前です",
+        "あさです",
+        "起きたらすぐです",
+        "朝起きてすぐ",
+        "起きたとき",
+        "朝ごはんの前",
+        "起きたらすぐ"
+       ],
+       "react": [
+        [
+         "朝に体を起こすと、一日が始まりますね。",
+         "Waking the body starts the day.",
+         "Den Körper zu wecken lässt den Tag beginnen.",
+         "早晨活动身体，一天就开始了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "night",
+       "examples": [
+        "夜です",
+        "寝る前です",
+        "お風呂のあとです",
+        "夜寝る前です",
+        "よるです",
+        "仕事のあとです",
+        "寝る前",
+        "お風呂のあと",
+        "夜寝る前",
+        "仕事のあと"
+       ],
+       "react": [
+        [
+         "寝る前に伸ばすと、よく眠れそうですね。",
+         "Stretching before bed should help sleep.",
+         "Dehnen vor dem Schlafen hilft sicher beim Einschlafen.",
+         "睡前伸展，应该睡得更好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "break",
+       "examples": [
+        "仕事の合間です",
+        "休憩のときです",
+        "ときどきです",
+        "気づいたときです",
+        "疲れたときです",
+        "座りすぎたときです",
+        "おひるのあとです",
+        "仕事の合間",
+        "休憩のとき",
+        "ときどき",
+        "気づいたとき",
+        "疲れたとき",
+        "座りすぎたとき",
+        "おひるのあと"
+       ],
+       "react": [
+        [
+         "合間に体を伸ばすと、頭もほぐれますね。",
+         "Stretching in breaks loosens the mind too.",
+         "Dehnen in den Pausen lockert auch den Kopf.",
+         "工作间隙伸伸腰，头脑也放松了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、お茶を量ったあと、腕を大きく回します。",
+       "After weighing tea I swing my arms in big circles.",
+       "Nach dem Abwiegen des Tees kreise ich die Arme weit.",
+       "我称完茶叶，会大大地转动手臂。"
+      ]
+     ],
+     "taken": [
+      [
+       "立ちっぱなしのあとは、特に気持ちいいです。",
+       "It feels especially good after standing a long time.",
+       "Nach langem Stehen tut es besonders gut.",
+       "站了很久之后，特别舒服。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どこを伸ばしますか？",
+       "Which part do you stretch?",
+       "Was dehnst du?",
+       "伸展哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "いちばんよく伸ばすところは、どこですか？",
+       "What part do you stretch most?",
+       "Welchen Teil dehnst du am meisten?",
+       "最常伸展哪个部位？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "upper",
+       "examples": [
+        "肩です",
+        "首です",
+        "腕です",
+        "背中です",
+        "腰です",
+        "かたです",
+        "首と肩です",
+        "首と肩"
+       ],
+       "react": [
+        [
+         "肩や首は、気づくとこっていますよね。",
+         "Shoulders and neck get stiff before you know.",
+         "Schultern und Nacken verspannen, ehe man es merkt.",
+         "肩颈不知不觉就僵了呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "lower",
+       "examples": [
+        "足です",
+        "脚です",
+        "ふくらはぎです",
+        "太ももです",
+        "足首です",
+        "あしです",
+        "足の裏です",
+        "ふくらはぎ",
+        "太もも",
+        "足の裏"
+       ],
+       "react": [
+        [
+         "歩く人には、足は大事ですね。",
+         "For walkers, legs matter.",
+         "Für Läufer sind die Beine wichtig.",
+         "对爱走路的人，腿很重要。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "全身です",
+        "全部です",
+        "体全体です",
+        "いろいろです",
+        "決まっていません",
+        "ぜんぶです",
+        "その日によります",
+        "体全体",
+        "いろいろ",
+        "ぜんぶ"
+       ],
+       "react": [
+        [
+         "全身を伸ばすと、気分も広がりますね。",
+         "Stretching everything widens the mood.",
+         "Den ganzen Körper zu dehnen weitet auch die Stimmung.",
+         "全身伸展，心情也舒展开来。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、肩と、手首を伸ばします。",
+       "I stretch shoulders and wrists.",
+       "Ich dehne Schultern und Handgelenke.",
+       "我伸展肩膀和手腕。"
+      ]
+     ],
+     "taken": [
+      [
+       "お茶をいれると、手首をよく使うんです。",
+       "Brewing tea uses the wrists a lot.",
+       "Beim Teekochen benutze ich die Handgelenke viel.",
+       "泡茶很用手腕。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "どのくらい、続けますか？",
+       "How long do you keep going?",
+       "Wie lange machst du es?",
+       "做多久？"
+      ]
+     ],
+     "again": [
+      [
+       "一回に、どのくらいしますか？",
+       "How long each time?",
+       "Wie lange jedes Mal?",
+       "每次做多久？"
+      ]
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "数分です",
+        "五分です",
+        "三分です",
+        "少しだけです",
+        "短いです",
+        "ごふんです",
+        "一分だけです",
+        "少しだけ",
+        "ごふん",
+        "一分だけ"
+       ],
+       "react": [
+        [
+         "短くても、続けると効きますよね。",
+         "Even short, it works if kept up.",
+         "Auch kurz wirkt es, wenn man dranbleibt.",
+         "虽然短，坚持下来也有效。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "十分です",
+        "十五分です",
+        "二十分です",
+        "十分くらいです",
+        "ちょうどいい長さです",
+        "じゅっぷんです",
+        "十分から十五分です",
+        "十五分",
+        "二十分",
+        "十分くらい",
+        "ちょうどいい長さ",
+        "じゅっぷん",
+        "十分から十五分"
+       ],
+       "react": [
+        [
+         "十分あれば、体がだいぶほぐれますね。",
+         "Ten minutes loosen the body quite a lot.",
+         "Zehn Minuten lockern den Körper schon deutlich.",
+         "十分钟，身体就舒展不少。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "三十分です",
+        "一時間です",
+        "長くします",
+        "たっぷりします",
+        "ゆっくりします",
+        "さんじゅっぷんです",
+        "気が済むまでです",
+        "三十分",
+        "一時間",
+        "さんじゅっぷん",
+        "気が済むまで"
+       ],
+       "react": [
+        [
+         "たっぷり伸ばす時間は、ぜいたくですね。",
+         "A long time to stretch is a luxury.",
+         "Viel Zeit zum Dehnen ist ein Luxus.",
+         "有大把时间伸展，真奢侈。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、湯がわくのを待つあいだに、します。",
+       "I do it while waiting for the water to boil.",
+       "Ich mache es, während ich auf das kochende Wasser warte.",
+       "我在等水烧开的时候做。"
+      ]
+     ],
+     "taken": [
+      [
+       "ちょうど三分くらいです。",
+       "It is just about three minutes.",
+       "Es sind genau etwa drei Minuten.",
+       "刚好三分钟左右。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sanpo-no-ato",
+   "level": "A2",
+   "title": [
+    "長い一日のあとの散歩",
+    "A walk after a long day",
+    "Ein Spaziergang nach einem langen Tag",
+    "漫长一天后的散步"
+   ],
+   "opener": {
+    "examples": [
+     "仕事のあとに歩きます",
+     "夜、少し散歩します",
+     "夕方、歩いて帰ります",
+     "一日の終わりに散歩します",
+     "夜の散歩が好きです",
+     "ゆうがたにさんぽします",
+     "忙しい日は、帰りに歩きます",
+     "夕ごはんのあとに歩きます"
+    ],
+    "react": [
+     [
+      "一日の終わりの散歩ですね。",
+      "A walk at the day's end.",
+      "Ein Spaziergang zum Tagesende.",
+      "是一天结束时的散步呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "夜",
+      "夕方",
+      "仕事のあと",
+      "終わりに",
+      "帰り",
+      "ゆうがた",
+      "散歩",
+      "歩き",
+      "歩いて帰"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "歩くと、どんな気分になりますか？",
+       "How do you feel when walking?",
+       "Wie fühlst du dich beim Gehen?",
+       "走路时是什么心情？"
+      ]
+     ],
+     "again": [
+      [
+       "歩いているとき、気持ちはどうですか？",
+       "How are your feelings while walking?",
+       "Wie ist deine Stimmung beim Gehen?",
+       "走的时候心情怎样？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "落ち着きます",
+        "ほっとします",
+        "静かな気持ちです",
+        "心が静まります",
+        "気持ちが楽になります",
+        "おちつきます",
+        "のんびりします",
+        "静かな気持ち"
+       ],
+       "react": [
+        [
+         "歩くと、気持ちが静まりますよね。",
+         "Walking quiets the mind.",
+         "Beim Gehen wird das Gemüt still.",
+         "走路时，心会静下来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fresh",
+       "examples": [
+        "すっきりします",
+        "気分が変わります",
+        "頭が軽くなります",
+        "元気になります",
+        "気持ちいいです",
+        "さっぱりします",
+        "すっきり",
+        "気持ちいい"
+       ],
+       "react": [
+        [
+         "頭がすっきりするのは、うれしいですね。",
+         "A clear head is welcome.",
+         "Ein klarer Kopf ist willkommen.",
+         "头脑清爽，真让人高兴。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "same",
+       "examples": [
+        "あまり変わりません",
+        "ふつうです",
+        "特に何も感じません",
+        "いつも通りです",
+        "眠くなります",
+        "おなかがすきます",
+        "ねむくなります",
+        "ふつう",
+        "いつも通り"
+       ],
+       "react": [
+        [
+         "ただ歩くだけの時間も、いいものですよ。",
+         "Time of just walking is good, too.",
+         "Auch Zeit nur zum Gehen ist gut.",
+         "只是走走的时间，也不错。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、夕方、川の色が変わるのを見ます。",
+       "In the evening I watch the river change colour.",
+       "Abends sehe ich zu, wie der Fluss die Farbe wechselt.",
+       "傍晚，我会看着河水变色。"
+      ]
+     ],
+     "taken": [
+      [
+       "歩いていると、一日の細かいことを忘れます。",
+       "While walking I forget the small things of the day.",
+       "Beim Gehen vergesse ich die Kleinigkeiten des Tages.",
+       "走着走着，一天里的琐事就忘了。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "ひとりで歩きますか？",
+       "Do you walk alone?",
+       "Gehst du allein?",
+       "一个人走吗？"
+      ]
+     ],
+     "again": [
+      [
+       "散歩は、だれかといっしょですか？",
+       "Do you walk with someone?",
+       "Gehst du mit jemandem spazieren?",
+       "散步是和别人一起吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人です",
+        "ひとりで歩きます",
+        "はい",
+        "自分だけです",
+        "ひとりがいいです",
+        "ひとりでです",
+        "ひとり",
+        "自分だけ",
+        "ひとりがいい",
+        "ひとりで"
+       ],
+       "react": [
+        [
+         "ひとりの散歩は、考えごとにぴったりですね。",
+         "A solo walk is perfect for thinking.",
+         "Ein Spaziergang allein ist ideal zum Nachdenken.",
+         "一个人散步，正适合想事情。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "with",
+       "examples": [
+        "いいえ",
+        "友だちとです",
+        "家族とです",
+        "犬とです",
+        "近所の人とです",
+        "いっしょです",
+        "ともだちとです",
+        "友だちと",
+        "家族と",
+        "近所の人と",
+        "いっしょ",
+        "ともだちと"
+       ],
+       "react": [
+        [
+         "話しながら歩くと、時間が早いですね。",
+         "Walking while talking makes time fly.",
+         "Beim Gehen zu reden lässt die Zeit schnell vergehen.",
+         "边走边聊，时间过得快。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、たいていひとりですが、猫に会うことがあります。",
+       "Mostly alone, but sometimes I meet a cat.",
+       "Meist allein, aber manchmal begegne ich einer Katze.",
+       "我多半是一个人，不过有时会遇到猫。"
+      ]
+     ],
+     "taken": [
+      [
+       "道の角で、いつも同じ猫が待っています。",
+       "At a corner the same cat always waits.",
+       "An einer Ecke wartet immer dieselbe Katze.",
+       "路口，总有同一只猫在等着。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "歩いたあと、何をしますか？",
+       "What do you do after walking?",
+       "Was machst du nach dem Spaziergang?",
+       "走完之后做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "帰ってから、最初にすることは何ですか？",
+       "What is the first thing you do after getting home?",
+       "Was ist das Erste, was du nach der Heimkehr tust?",
+       "回家后，最先做的事是什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "drink",
+       "examples": [
+        "お茶を飲みます",
+        "水を飲みます",
+        "冷たいものを飲みます",
+        "コーヒーを飲みます",
+        "飲み物です",
+        "おちゃです",
+        "ビールを飲みます",
+        "飲み物",
+        "おちゃ"
+       ],
+       "react": [
+        [
+         "歩いたあとの一杯は、おいしいですよね。",
+         "A drink after a walk is delicious.",
+         "Ein Getränk nach dem Gehen schmeckt köstlich.",
+         "走完之后的一杯，特别好喝。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bath",
+       "examples": [
+        "お風呂に入ります",
+        "シャワーを浴びます",
+        "おふろです",
+        "足を洗います",
+        "着替えます",
+        "お湯につかります",
+        "シャワーです",
+        "おふろ",
+        "シャワー"
+       ],
+       "react": [
+        [
+         "体をあたためると、ほっとしますね。",
+         "Warming the body brings relief.",
+         "Den Körper zu wärmen entspannt.",
+         "暖暖身子，就放松了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "ごはんを食べます",
+        "夕ごはんです",
+        "何か食べます",
+        "おやつを食べます",
+        "ごはんです",
+        "晩ごはんを作ります",
+        "なにか食べます",
+        "夕ごはん",
+        "ごはん"
+       ],
+       "react": [
+        [
+         "歩いたあとは、おなかがすきますよね。",
+         "After a walk one gets hungry.",
+         "Nach dem Gehen bekommt man Hunger.",
+         "走完之后，肚子会饿。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、縁側で、足を休めます。",
+       "I rest my feet on the veranda.",
+       "Ich lasse meine Füße auf der Veranda ruhen.",
+       "我在檐廊让脚休息。"
+      ]
+     ],
+     "taken": [
+      [
+       "それから、お湯をわかして、お茶をいれます。",
+       "Then I boil water and brew tea.",
+       "Dann koche ich Wasser und mache Tee.",
+       "然后烧水泡茶。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamigata",
+   "level": "A2",
+   "title": [
+    "髪を切る",
+    "A haircut",
+    "Ein Haarschnitt",
+    "剪头发"
+   ],
+   "opener": {
+    "examples": [
+     "髪を切りました",
+     "美容院に行きました",
+     "髪を整えたいです",
+     "髪が伸びました",
+     "髪型を変えました",
+     "かみをきりました",
+     "理容室に行きました",
+     "来週、髪を切ります"
+    ],
+    "react": [
+     [
+      "髪を切ると、気分が変わりますよね。",
+      "A haircut changes the mood.",
+      "Ein neuer Haarschnitt verändert die Stimmung.",
+      "剪了头发，心情会变呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "髪",
+      "美容院",
+      "理容",
+      "髪型",
+      "かみ",
+      "ヘア",
+      "切り"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どのくらいの間隔で切りますか？",
+       "How often do you cut it?",
+       "Wie oft schneidest du sie?",
+       "隔多久剪一次？"
+      ]
+     ],
+     "again": [
+      [
+       "髪は、どのくらいで切りますか？",
+       "How soon do you cut your hair?",
+       "Nach wie langer Zeit schneidest du sie?",
+       "头发多久剪一次？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "examples": [
+        "一か月に一回です",
+        "毎月です",
+        "短いので、よく切ります",
+        "月に一度です",
+        "まめに切ります",
+        "まいつきです",
+        "二、三週間です",
+        "一か月に一回",
+        "月に一度",
+        "まいつき",
+        "二、三週間"
+       ],
+       "react": [
+        [
+         "マメに整えると、いつもさっぱりしていますね。",
+         "Trimming often keeps you neat.",
+         "Wer oft nachschneidet, wirkt immer frisch.",
+         "常常修剪，总是干净利落。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "二、三か月に一回です",
+        "三か月に一回です",
+        "年に数回です",
+        "伸びたら切ります",
+        "季節ごとです",
+        "みっかげつです",
+        "半年に一回です",
+        "二、三か月に一回",
+        "三か月に一回",
+        "年に数回",
+        "季節ごと",
+        "みっかげつ",
+        "半年に一回"
+       ],
+       "react": [
+        [
+         "伸びてきたら、切りどきですよね。",
+         "When it grows, it is time.",
+         "Wenn sie lang wird, ist es Zeit.",
+         "长长了，就是该剪的时候。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "ほとんど切りません",
+        "長く伸ばしています",
+        "めったに切りません",
+        "年に一回です",
+        "切りません",
+        "自分で切ります",
+        "ほとんどです",
+        "年に一回",
+        "ほとんど"
+       ],
+       "react": [
+        [
+         "伸ばしているのも、いいですね。",
+         "Growing it long is nice too.",
+         "Lang wachsen zu lassen ist auch schön.",
+         "留长，也不错。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、髪を、季節の変わり目に整えに行きます。",
+       "I go to have my hair trimmed when the season turns.",
+       "Beim Jahreszeitenwechsel lasse ich meine Haare nachschneiden.",
+       "我在换季的时候去修剪头发。"
+      ]
+     ],
+     "taken": [
+      [
+       "ほんの少し切るだけですが、頭が軽くなります。",
+       "Only a little off, but my head feels lighter.",
+       "Es wird nur wenig abgeschnitten, aber der Kopf fühlt sich leichter an.",
+       "只剪一点点，头就轻松了。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どんな髪型ですか？",
+       "What hairstyle do you have?",
+       "Was für eine Frisur hast du?",
+       "是什么发型？"
+      ]
+     ],
+     "again": [
+      [
+       "髪は、長いですか、短いですか？",
+       "Long or short hair?",
+       "Lange oder kurze Haare?",
+       "头发是长的还是短的？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "短いです",
+        "ショートです",
+        "短めです",
+        "ボブです",
+        "みじかいです",
+        "さっぱりしています",
+        "ショート",
+        "みじかい"
+       ],
+       "react": [
+        [
+         "短いと、洗うのも乾かすのも早いですね。",
+         "Short hair washes and dries fast.",
+         "Kurze Haare sind schnell gewaschen und getrocknet.",
+         "短发的话，洗和干都快。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "中くらいです",
+        "肩くらいです",
+        "ふつうです",
+        "ミディアムです",
+        "あごのあたりです",
+        "かたくらいです",
+        "ちょうどいい長さです",
+        "中くらい",
+        "肩くらい",
+        "ふつう",
+        "ミディアム",
+        "あごのあたり",
+        "かたくらい",
+        "ちょうどいい長さ"
+       ],
+       "react": [
+        [
+         "ほどよい長さですね。",
+         "A comfortable length.",
+         "Eine angenehme Länge.",
+         "长度正合适呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "長いです",
+        "ロングです",
+        "腰まであります",
+        "結んでいます",
+        "ながいです",
+        "伸ばしています",
+        "背中までです",
+        "ロング",
+        "ながい",
+        "背中まで"
+       ],
+       "react": [
+        [
+         "長い髪は、結ぶと楽ですよね。",
+         "Long hair is easy once tied.",
+         "Lange Haare sind gebunden praktisch.",
+         "长发，扎起来就方便。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、髪を、肩のあたりで、ひとつに結んでいます。",
+       "My hair is at shoulder length, tied in one bunch.",
+       "Meine Haare sind schulterlang und zusammengebunden.",
+       "我的头发到肩膀附近，扎成一束。"
+      ]
+     ],
+     "taken": [
+      [
+       "お茶をいれるとき、邪魔にならないからです。",
+       "It does not get in the way while brewing tea.",
+       "So stört sie beim Teekochen nicht.",
+       "因为泡茶时不碍事。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "切ったあとは、気分が変わりますか？",
+       "Does your mood change after cutting?",
+       "Ändert sich die Stimmung nach dem Schnitt?",
+       "剪完后心情会变吗？"
+      ]
+     ],
+     "again": [
+      [
+       "切ったあとは、どんな気持ちですか？",
+       "How do you feel after a haircut?",
+       "Wie fühlst du dich nach dem Haarschnitt?",
+       "剪完后是什么心情？"
+      ]
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "light",
+       "examples": [
+        "軽くなります",
+        "すっきりします",
+        "さっぱりします",
+        "気分が変わります",
+        "うれしいです",
+        "はい",
+        "新しい気分です",
+        "うれしい",
+        "新しい気分"
+       ],
+       "react": [
+        [
+         "頭が軽いと、気持ちも軽くなりますね。",
+         "A light head makes a light mood.",
+         "Ein leichter Kopf macht auch die Stimmung leicht.",
+         "头轻了，心情也轻快。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "same",
+       "examples": [
+        "変わりません",
+        "いつもと同じです",
+        "いいえ",
+        "あまり変わりません",
+        "ふつうです",
+        "特にありません",
+        "気になりません",
+        "いつもと同じ",
+        "ふつう"
+       ],
+       "react": [
+        [
+         "変わらなくても、きれいに整ったなら十分ですね。",
+         "Even unchanged, being neat is enough.",
+         "Auch ohne Veränderung genügt es, gepflegt zu sein.",
+         "没什么变化，整齐了就够了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "worry",
+       "examples": [
+        "慣れません",
+        "変な感じです",
+        "少しどきどきします",
+        "ちょっと恥ずかしいです",
+        "見られたくないです",
+        "なれません",
+        "落ち着きません",
+        "変な感じ",
+        "ちょっと恥ずかしい",
+        "見られたくない"
+       ],
+       "react": [
+        [
+         "見慣れるまで、数日かかりますよね。",
+         "It takes a few days to get used to the sight.",
+         "Bis man sich an den Anblick gewöhnt hat, dauert es ein paar Tage.",
+         "看习惯之前，要几天时间呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、切ったあと、窓に映る自分を、じっと見ます。",
+       "After a haircut I look at myself in the window.",
+       "Nach dem Schneiden betrachte ich mich im Fenster.",
+       "剪完后，我会盯着窗上映出的自己看。"
+      ]
+     ],
+     "taken": [
+      [
+       "そして、少し笑ってしまいます。",
+       "And I end up smiling a little.",
+       "Und ich muss ein bisschen lächeln.",
+       "然后就会忍不住笑一下。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
