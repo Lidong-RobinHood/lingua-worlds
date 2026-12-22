@@ -8,10 +8,10 @@
 // anything missed, or mastery (golden rules 6, 11).
 // ADR-0094 (owner 22 Dec 2026, "cities open after a fixed count"; replaces the level gate of ADR-0091): the main line's
 // cities that are not open from the start open one after another, each after `CITY_OPEN_COUNT` more words and patterns
-// (`PlaceOpening.progress`, counted from the review log, so it only grows). The token drives toward the first closed city
-// by the share of its leg learned so far (capped short of the city until it opens), is at the city exactly when it opens,
-// and is never behind the furthest city opened by the count, so a lesson that adds words moves it on; the ticket gets the
-// leg's honest count ("12 of 30"). A level estimate plays no part: nothing it does can move the token back.
+// (`PlaceOpening.progress`, counted from the review log, so it only grows). The token drives from where the story has it
+// toward the first closed city by the share of its leg met so far (capped short of the city until it opens), is at the
+// city exactly when it opens, and is never behind the furthest city opened by the count, so a lesson that adds words moves
+// it on; the ticket gets the leg's honest count ("12 of 30"). A level estimate plays no part: nothing it does can move the token back.
 import { CITY_OPEN_COUNT } from '../config/defaults';
 import { mainLineStopIds, openPlaces, placeLegs, todayPlace, tripStops, type PlaceOpening, type TripStopState } from './Journey';
 import { plotProgress } from './Plot';
@@ -115,41 +115,46 @@ function railNow(j: RailJourney, plot: PackJourneyPlot | undefined, stamps: read
   // stands behind it, so it only moves forward as stamps are added (a later place visited first counts too)
   const closed = new Set(story ? story.chapters.filter((c) => c.state === 'done').map((c) => c.chapter.stop) : stops.filter((x) => x.kind === 'visited' || (x.kind === 'next' && stamps.some((s) => s.placeId === x.id))).map((x) => x.id));
   const reached = Math.max(0, ...stops.map((x, i) => (closed.has(x.id) ? i : 0)));
-  // ADR-0094: the count's own drive — at the furthest city the count opened, and on the way to the first closed one by
-  // the share of its leg met so far (capped short of it); the token is never behind this, whatever the story says
-  const { floor, toward } = countDrive(j, stops, opening);
-  if (next < 0) return { stops, at: Math.max(reached, floor), ...(nextPlaceId ? { nextPlaceId } : {}), ...(toward ? { toward } : {}) };
+  // ADR-0094: the count's own drive — at the furthest city the count has opened, and on the way to the first closed one
+  // by the share of its leg met so far, from wherever the train stands (never behind it, short of the city until it opens)
+  const { opened, toward, to } = countDrive(j, stops, opening);
+  const drive = (at0: number): number => {
+    const a = Math.max(at0, opened);
+    return toward && to !== undefined && a < to ? a + toward.fraction * (to - a) : a;
+  };
+  const t = toward ? { toward } : {};
+  if (next < 0) return { stops, at: drive(reached), ...(nextPlaceId ? { nextPlaceId } : {}), ...t };
   const step = story?.step;
   if (step && (step.kind === 'start' || step.kind === 'visit') && step.placeId === nextPlaceId) {
     const approach = next - 1 + (step.visit - 1) / step.need;
-    return { stops, at: Math.max(reached, approach, floor), nextPlaceId, next, visit: { n: step.visit, need: step.need }, ...(toward ? { toward } : {}) };
+    return { stops, at: drive(Math.max(reached, approach)), nextPlaceId, next, visit: { n: step.visit, need: step.need }, ...t };
   }
   // no story step for it (no story, every chapter closed, or the next chapter's city is not open yet): today's place
   const here = stamps.some((s) => s.placeId === nextPlaceId);
-  return { stops, at: Math.max(reached, here ? next : next - 1, floor), nextPlaceId, next, ...(toward ? { toward } : {}) };
+  return { stops, at: drive(Math.max(reached, here ? next : next - 1)), nextPlaceId, next, ...t };
 }
 
-/** ADR-0094: where the count alone puts the token (stop units) and the ticket's count toward the first closed city. */
-function countDrive(j: RailJourney, stops: readonly RailStop[], opening: PlaceOpening | undefined): { floor: number; toward?: RailToward } {
-  if (!opening) return { floor: 0 };
+/** ADR-0094: what the count alone says — the furthest city it opened (stop index) and the first city not open yet with
+ *  the ticket's count toward it (and its stop index). */
+function countDrive(j: RailJourney, stops: readonly RailStop[], opening: PlaceOpening | undefined): { opened: number; toward?: RailToward; to?: number } {
+  if (!opening) return { opened: 0 };
   const main = j.places.filter((p) => p.line === undefined);
   const legs = placeLegs(j.places, opening.startLevel);
-  let floor = 0;
+  let opened = 0;
   for (const p of main) {
     const leg = legs.get(p.id) ?? 0;
     const at = stops.findIndex((x) => x.id === p.id);
     if (leg === 0 || at < 1) continue;
     if (opening.progress >= CITY_OPEN_COUNT * leg) {
-      floor = Math.max(floor, at);
+      opened = Math.max(opened, at);
       continue;
     }
     if (stops[at]!.kind !== 'opens') continue; // open by a visit (a tester's earlier stamp), not by the count
     // the first city the count has not opened yet: the train is on its way there
     const learned = Math.min(CITY_OPEN_COUNT - 1, Math.max(0, opening.progress - CITY_OPEN_COUNT * (leg - 1)));
-    const fraction = Math.min(RAIL_GATE_CAP, learned / CITY_OPEN_COUNT);
-    return { floor: Math.max(floor, at - 1 + fraction), toward: { placeId: p.id, learned, total: CITY_OPEN_COUNT, fraction } };
+    return { opened, to: at, toward: { placeId: p.id, learned, total: CITY_OPEN_COUNT, fraction: Math.min(RAIL_GATE_CAP, learned / CITY_OPEN_COUNT) } };
   }
-  return { floor };
+  return { opened };
 }
 
 /**

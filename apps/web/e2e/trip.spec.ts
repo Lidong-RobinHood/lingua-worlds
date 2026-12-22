@@ -2,8 +2,8 @@
 // the stops on one line (departure, then the pack's places: today's trip · visited · open — nothing is locked), a stop
 // opens the place screen, ONE Continue, the station bookshop into the Library, and "Along the line" (the course steps
 // with honest states, a step's sheet with a mixed session and the test-out link). After a visit the stop counts the
-// visit and Me shows the passport (first and last visit). Places above the learner's level show "Opens at <level>"
-// — never buttons, no counts (level + visits, ADR-0062 §5) — and ES has a separate second line on its own map (owner
+// visit and Me shows the passport (first and last visit). Places that are not open yet show "30 more words & patterns"
+// (the k-th city 30 × k after the start, ADR-0094) — never buttons, no visit counts — and ES has a separate second line on its own map (owner
 // decision 9 Dec 2026, ADR-0056 P11); JA and FR show their own places the same way. ES is the proof pack (golden rule 2). Checked at 412 × 839
 // and 412 × 500; axe in day and night.
 // Screenshots for docs/screenshots/journey: SHOTS=1 E2E_PORT=4190 npx playwright test trip --project=chromium
@@ -54,7 +54,7 @@ for (const height of [839, 500]) {
     // the map: one labelled picture with the departure and the place, drawn from the pack's own data
     const map = page.getByTestId('trip-map');
     await expect(map).toBeVisible();
-    await expect(map).toHaveAttribute('aria-label', /Madrid, Valencia \(Today’s trip\), Tarragona \(Opens at A1\), Barcelona \(Opens at A2\), Zaragoza \(Opens at B1\), Córdoba \(Opens at B2\), Seville \(Opens at C1\)$/);
+    await expect(map).toHaveAttribute('aria-label', /Madrid, Valencia \(Today’s trip\), Tarragona \(30 more words & patterns\), Barcelona \(60 more words & patterns\), Zaragoza \(90 more words & patterns\), Córdoba \(120 more words & patterns\), Seville \(150 more words & patterns\)$/);
     await expect(map).not.toHaveAttribute('data-fade'); // every city is written: nothing faded
     const mapBox = (await map.boundingBox())!;
     expect(mapBox.x + mapBox.width).toBeLessThanOrEqual(412);
@@ -69,11 +69,12 @@ for (const height of [839, 500]) {
     await expect(stop).toContainText('Valencia');
     await expect(stop.locator('span[lang^="es"]')).toContainText('Mercado Central');
     await expect(page.locator('[data-testid="trip-stop"][disabled], [data-testid="path-node"][disabled]')).toHaveCount(0);
-    // level + visits (ADR-0062 §5): the places further along open at their level — calm rows, not buttons, no counts
+    // ADR-0094: the places further along open after 30 more words and patterns each — calm rows, not buttons, no visit counts
     const opens = stops.getByTestId('trip-opens');
     expect(await opens.evaluateAll((els) => els.map((e) => e.querySelector('b')?.textContent))).toEqual(['Tarragona', 'Barcelona', 'Zaragoza', 'Córdoba', 'Sevilla']); // target-language names big (owner 11 Dec 2026)
-    for (const el of await opens.all()) {
-      await expect(el).toContainText('Opens at');
+    for (const [k, el] of (await opens.all()).entries()) {
+      await expect(el).toContainText(`${30 * (k + 1)} more words & patterns`);
+      await expect(el).not.toContainText(/Opens at|level/);
       await expect(el.locator('button, a')).toHaveCount(0);
       await expect(el).not.toContainText(/Visits|locked/i);
     }
@@ -86,7 +87,7 @@ for (const height of [839, 500]) {
     await mx.getByTestId('trip-line-info').click();
     await expect(page.getByTestId('trip-line-info-sheet')).toContainText('A separate line, not joined to this one.');
     await page.getByTestId('trip-line-info-sheet').getByTestId('sheet-close').click();
-    await expect(mx.getByRole('img')).toHaveAttribute('aria-label', /Cancún \(Opens at A2\), Valladolid \(Yucatán\) \(Opens at B1\), Chichén Itzá \(Opens at B1\), Izamal \(Opens at B2\), Mérida \(Yucatán\) \(Opens at B2\)$/);
+    await expect(mx.getByRole('img')).toHaveAttribute('aria-label', /Cancún \(30 more words & patterns\), Valladolid \(Yucatán\) \(60 more words & patterns\), Chichén Itzá \(90 more words & patterns\), Izamal \(120 more words & patterns\), Mérida \(Yucatán\) \(150 more words & patterns\)$/);
     await expect(mx.getByTestId('trip-opens')).toHaveCount(5);
     await expect(map).not.toContainText(/Cancún|Mérida/);
     await expect(page.locator('main')).not.toContainText(/locked —|overdue|streak/i);
@@ -145,7 +146,7 @@ test('after a visit from the Trip tab the stop counts it, and Me shows the passp
 
 // JA and FR show their announced cities the same way (owner choices 9 Dec 2026); no second line there.
 for (const lang of ['ja', 'fr'] as const) {
-  test(`trip map (${lang.toUpperCase()}): the places further along the line open at their level, never buttons`, async ({ page }) => {
+  test(`trip map (${lang.toUpperCase()}): the places further along the line open after 30 more words and patterns each, never buttons`, async ({ page }) => {
     const journey = JSON.parse(readFileSync(new URL(`../../../packages/packs/${lang}/content/journey/journey.json`, import.meta.url), 'utf8')) as { places: { city: { text: string; gloss: { en: string } }; line?: number }[] };
     const laterPlaces = journey.places.filter((p, i) => i > 0 && p.line === undefined);
     const later = laterPlaces.map((p) => p.city.text); // the target-language name is the big one (owner 11 Dec 2026)
@@ -157,40 +158,40 @@ for (const lang of ['ja', 'fr'] as const) {
     await expect(page.getByTestId('trip-stop')).toHaveAttribute('data-state', 'today');
     const opens = page.getByTestId('trip-opens');
     expect(await opens.evaluateAll((els) => els.map((e) => e.querySelector('b')?.textContent))).toEqual(later);
-    for (const el of await opens.all()) {
-      await expect(el).toContainText('Opens at');
+    for (const [k, el] of (await opens.all()).entries()) {
+      await expect(el).toContainText(`${30 * (k + 1)} more words & patterns`);
       await expect(el.locator('[lang]').first()).toHaveAttribute('lang', new RegExp(`^${lang}`));
     }
     await expect(page.locator('[data-testid="trip-opens"] button')).toHaveCount(0);
     await expect(page.getByTestId('trip-upcoming')).toHaveCount(0);
     await expect(page.getByTestId('trip-line')).toHaveCount(0);
-    await expect(page.getByTestId('trip-map')).toHaveAttribute('aria-label', new RegExp(`${laterEn.map((c) => `${c} \\(Opens at [^)]+\\)`).join(', ')}$`));
+    await expect(page.getByTestId('trip-map')).toHaveAttribute('aria-label', new RegExp(`${laterEn.map((c) => `${c} \\(\\d+ more words & patterns\\)`).join(', ')}$`));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.evaluate(() => window.scrollTo(0, 0));
     await bothModes(page, `${lang}-trip-839`);
   });
 }
 
-// Owner decision 9 Dec 2026 (level + visits, ADR-0062 §5): a place whose level a beginner has not reached shows calmly
-// as "Opens at <level>" (level label from the pack's Library levels) — not a button, nothing counted — and its place
-// screen offers no start. Runs on the ES pack's own data once a place there carries opensAt above the beginner seed.
-test('level + visits (ES): a place above the learner’s level shows "Opens at …", calm and not visitable', async ({ page }) => {
+// Owner decision 22 Dec 2026 (cities open after a fixed count, ADR-0094): a place a beginner has not reached shows calmly
+// as "60 more words & patterns" (the k-th city after the start is 30 × k away) — not a button, no visit counts — and its
+// place screen offers no start. Runs on the ES pack's own data.
+test('count + visits (ES): a city not open yet shows how many words & patterns are still to meet, calm and not visitable', async ({ page }) => {
   const pack = (f: string) => JSON.parse(readFileSync(new URL(`../../../packages/packs/es/content/${f}`, import.meta.url), 'utf8'));
-  const journey = pack('journey/journey.json') as { places: { id: string; opensAt?: number }[] };
-  const levels = (pack('library/meta.json') as { levels: { label: string; upTo: number }[] }).levels.sort((a, b) => a.upTo - b.upTo);
-  const later = journey.places.find((p, i) => i > 0 && (p.opensAt ?? 0) >= 25);
-  test.skip(!later, 'the ES pack has no place that opens above the beginner level yet');
-  const label = levels.find((l) => later!.opensAt! <= l.upTo)?.label ?? levels[levels.length - 1]!.label;
+  const journey = pack('journey/journey.json') as { places: { id: string; opensAt?: number; line?: number }[] };
+  const main = journey.places.filter((p) => p.line === undefined);
+  const later = main[2];
+  test.skip(!later || (later.opensAt ?? 0) === 0, 'the ES pack has no second city that opens by a count yet');
   await page.setViewportSize({ width: 412, height: 839 });
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await tab(page, 'Trip');
   const row = page.locator(`[data-testid="trip-opens"][data-place="${later!.id}"]`);
   await expect(row).toBeVisible();
-  await expect(row).toContainText(`Opens at ${label}`);
+  await expect(row).toContainText('60 more words & patterns');
+  await expect(row).not.toContainText(/Opens at|locked/i);
   await expect(row.locator('button')).toHaveCount(0);
   await expect(page.locator(`[data-testid="trip-stop"][data-place="${later!.id}"]`)).toHaveCount(0);
   await bothModes(page);
   await page.goto(`./#/place/es/${encodeURIComponent(later!.id)}?minutes=5&context=home`);
-  await expect(page.getByTestId('place-opens')).toContainText(`opens at ${label}`);
+  await expect(page.getByTestId('place-opens')).toContainText('opens after 60 more words & patterns');
   await expect(page.getByTestId('place-go')).toHaveCount(0);
 });

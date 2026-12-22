@@ -111,7 +111,7 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   const sheet = page.getByTestId('plot-sheet');
   await expect(sheet.getByTestId('plot-line').first()).toHaveAttribute('lang', /^es/);
   await expect(sheet.getByTestId('plot-line').first()).toContainText('Soy Carmen');
-  await expect(sheet.getByTestId('plot-chapter')).toHaveText([/Chapter 1 · Valencia.*You are here · Visits: 1 of 3/, /Chapter 2 · Tarragona.*Opens at A1/, /Chapter 3 · Barcelona.*Opens at A2/, /Chapter 4 · Zaragoza.*Opens at B1/, /Chapter 5 · Córdoba.*Opens at B2/, /Chapter 6 · Seville.*Opens at C1/, /Chapter 1 · Cancún.*Opens at A2/, /Chapter 2 · Valladolid.*Opens at B1/, /Chapter 3 · Chichén Itzá.*Opens at B1/, /Chapter 4 · Izamal.*Opens at B2/, /Chapter 5 · Mérida.*Opens at B2/]);
+  await expect(sheet.getByTestId('plot-chapter')).toHaveText([/Chapter 1 · Valencia.*You are here · Visits: 1 of 3/, /Chapter 2 · Tarragona.*\d+ more words & patterns/, /Chapter 3 · Barcelona.*\d+ more words & patterns/, /Chapter 4 · Zaragoza.*\d+ more words & patterns/, /Chapter 5 · Córdoba.*\d+ more words & patterns/, /Chapter 6 · Seville.*\d+ more words & patterns/, /Chapter 1 · Cancún.*\d+ more words & patterns/, /Chapter 2 · Valladolid.*\d+ more words & patterns/, /Chapter 3 · Chichén Itzá.*\d+ more words & patterns/, /Chapter 4 · Izamal.*\d+ more words & patterns/, /Chapter 5 · Mérida.*\d+ more words & patterns/]);
   await expect(sheet).toContainText('A second journal');
   await bothModes(page);
   await sheet.getByTestId('sheet-close').click();
@@ -127,7 +127,7 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   await expect(page.getByTestId('trip-chapter-info-sheet')).toContainText('2 more visits to Valencia close this chapter; then the clue points to Tarragona.');
   await page.getByTestId('trip-chapter-info-sheet').getByTestId('sheet-close').click();
   await expect(page.getByTestId('trip-stop').getByTestId('trip-stop-chapter')).toHaveText('Chapter 1 · Visits: 1 of 3');
-  await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText('Chapter 2 · Opens at A1');
+  await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText(/^Chapter 2 · \d+ more words & patterns$/);
   await expect(page.getByTestId('trip-thread')).toContainText('A second journal');
   // the story never locks, sets a deadline or counts a miss (the screen's own "Nothing is locked." line aside)
   await expect(page.getByTestId('trip-chapter')).not.toContainText(/lock|deadline|miss|overdue/i);
@@ -157,17 +157,17 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   await bothModes(page, 'es-story-stamp-end');
   await closeStamp(page);
   await expect(card).toHaveAttribute('data-chapter', '2');
-  // level + visits (ADR-0062 §5): Tarragona opens at A1 — the card names the level, or offers the trip once it is open
+  // ADR-0094: Tarragona opens after 30 words & patterns — the card counts toward it, or offers the trip once it is open
   await expect(card.getByRole('heading', { level: 2 })).toContainText('Chapter 2 · Tarragona');
-  // ADR-0091: no "keep practising" — an honest count toward the next city on the card and a bar on the ticket
-  if ((await card.getAttribute('data-step')) === 'level') {
+  // ADR-0091/0094: no "keep practising" — an honest count toward the next city on the card and a bar on the ticket
+  if ((await card.getAttribute('data-step')) === 'count') {
     await expect(card.getByTestId('chapter-next')).toHaveText(/^On the way to Tarragona: \d+ of \d+ words & patterns\.$/);
     const toward = page.getByTestId('ticket-toward');
     await expect(toward).toBeVisible();
     await expect(toward).toContainText('Tarragona');
     const learned = Number(await toward.getAttribute('data-learned'));
     const total = Number(await toward.getAttribute('data-total'));
-    expect(total).toBeGreaterThan(0);
+    expect(total).toBe(30);
     expect(learned).toBeGreaterThanOrEqual(0);
     expect(learned).toBeLessThan(total);
     await expect(card).not.toContainText(/keep practising|locked/i);
@@ -207,7 +207,7 @@ for (const P of [
       await trip.getByTestId('trip-chapter-info').click();
       await expect(page.getByTestId('trip-chapter-info-sheet')).toContainText(`3 more visits to ${P.city} close this chapter; then the clue points to ${P.next}.`);
       await page.getByTestId('trip-chapter-info-sheet').getByTestId('sheet-close').click();
-      await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText(/^Chapter 2 · Opens at /);
+      await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText(/^Chapter 2 · \d+ more words & patterns$/);
       await expect(page.getByTestId('trip-thread')).toHaveCount(0);
       await bothModes(page);
     });

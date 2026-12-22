@@ -126,6 +126,18 @@ lesson exactly as Board does. **Surprise chest:** earned once a day when the rin
 goal is reached; tap to open (lid, sparkles, `chest` sound) → a sheet with one find (a place postcard or a metaphor
 tile, deterministic from the injected Rng, unowned first) and "Keep it". Cosmetic only; never expires; nothing "missed".
 
+**Addendum (ADR-0094, owner 22 Dec 2026), cities open after a fixed count — replaces the level rule of the next-city
+progress below.** The next city is not open until the learner has met 30 more course words and patterns than at the
+start (the k-th city after the last one the starting level opened: 30 × k). The ticket reads "Tarragona · 12 of 30 words &
+patterns" (the count inside the current leg, 0 … 29, and a small bar), the chapter card "On the way to Tarragona: 12 of
+30 words & patterns.", the Trip's rows and the place screen "30 more words & patterns" / "{City} opens after 60 more
+words & patterns" (never a level, never "locked", never "keep practising"). The train moves a little after every lesson
+(also while a chapter still has visits to make), is never on a closed city, and is on it exactly when the count reaches
+30 — the city opens at that moment. A level estimate that moves later neither opens nor closes anything, so the train on
+the Journal and on the stamp screen never slides back. A starting level (self-rating or placement) that already reaches a
+city has it open from the start and the next one counts a fresh 0 of 30; a visited city and, for an existing tester, every
+city their level opened before 22 Dec stay open. The rest of the plot rule (visits per chapter) is unchanged.
+
 **Addendum (ADR-0091, owner 18 Dec 2026), next city progress and a compact Journal.** When the story's next city opens
 at a level not reached yet, the ticket shows a line under "Stop n of N · Visit n": the city (target-language name with
 its reading) · "12 of 292 words & patterns" and a small bar of the same share; the chapter card says "On the way to

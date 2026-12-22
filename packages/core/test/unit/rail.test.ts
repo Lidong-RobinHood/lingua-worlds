@@ -154,13 +154,21 @@ describe('rail toward a city that opens after a fixed count (ADR-0094)', () => {
     expect(railView(j, p, [...st, stamp('b', 4), stamp('b', 5)], DAY, op(0, N)).at).toBe(2);
   });
 
-  it('moves while the chapter is still running: the count is a floor under the visit approach (the train starts at the last open city)', () => {
+  it('moves while the chapter is still running: the count is a floor under the visit approach (it stands at the departure before a first visit)', () => {
     const one = [stamp('a', 1)];
     // a city open for the whole trip (start level 100): the visit-by-visit approach (ADR-0083)
     expect(railView(j, p, one, DAY, op(100, 0)).at).toBeCloseTo(0.5);
-    // the count leaves the chapter's approach behind: the train is where the count has taken it (never back)
-    expect(railView(j, p, one, DAY, op(0, 12)).at).toBeCloseTo(1 + 12 / N);
+    // the count drives the train on from where the story has it (the chapter's approach, 0.5) toward the city: 12 of 30
+    expect(railView(j, p, one, DAY, op(0, 12)).at).toBeCloseTo(0.5 + (12 / N) * (2 - 0.5));
+    expect(railView(j, p, one, DAY, op(0, 0)).at).toBeCloseTo(0.5);
     expect(railView(j, p, one, DAY, op(0, 12)).visit).toEqual({ n: 2, need: 2 });
+  });
+
+  it('a new learner stands at the departure with 0 of 30, and the first lesson already moves the train toward the city', () => {
+    const none = railView(j, p, [], DAY, op(0, 0));
+    expect(none.at).toBe(0);
+    expect(none.toward).toMatchObject({ placeId: 'b', learned: 0, total: N });
+    expect(railView(j, p, [stamp('a', 1)], DAY, op(0, 16)).at).toBeGreaterThan(railView(j, p, [stamp('a', 1)], DAY, op(0, 0)).at);
   });
 
   it('a city open from the start (start level reaches it) has no leg; the next one counts from there, fresh at 0', () => {

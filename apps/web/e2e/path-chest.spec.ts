@@ -90,9 +90,12 @@ test('ES: the train drives on along the rail after a visit, and "Board" starts t
   const moment = page.getByTestId('stamp-moment');
   await moment.waitFor();
   const hop = moment.getByTestId('stamp-rail');
-  // the first of three visits to chapter 1's place moves the train a third of the way — and it drives there along the
+  // ADR-0094: the first lesson moves the train on — a third of the way to chapter 1's place by its visit and further by the
+  // words and patterns met toward the next city (0 of 30 before, some of 30 after) — and it drives there along the
   // drawn line (its middle stays on the line, it only goes forward, up the screen), then stands still at the new place
-  await expect(hop).toHaveAttribute('data-at', '0.33');
+  const atAfter = await hop.getAttribute('data-at');
+  expect(Number(atAfter)).toBeGreaterThan(0.33);
+  expect(Number(atAfter)).toBeLessThan(2);
   await expect(hop).toHaveAttribute('data-hop', '');
   const train = hop.getByTestId('rail-train');
   expect(await train.evaluate((el) => getComputedStyle(el).animationName)).toBe('rail-drive');
@@ -138,7 +141,7 @@ test('ES: the train drives on along the rail after a visit, and "Board" starts t
   await page.getByTestId('leave-sheet').getByRole('button', { name: 'End for now' }).click();
   await page.getByTestId('journal').waitFor();
   // the Journal's rail keeps the new position (derived from the stamps, never stored)
-  await expect(page.getByTestId('rail')).toHaveAttribute('data-at', '0.33');
+  await expect(page.getByTestId('rail')).toHaveAttribute('data-at', atAfter!);
   await expect(page.getByTestId('rail')).not.toHaveAttribute('data-hop', /.*/);
   await namesClear(page, page.getByTestId('rail'));
   // and at a phone of 320 px
