@@ -176,17 +176,26 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const c = this.data.cues;
     const name = this.capture(raw, c.name);
     const place = this.capture(raw, c.place);
-    const hits: { id: string; word: string; n: number }[] = [];
+    const hits: { id: string; word: string; n: number; pos: number; ex: number }[] = [];
+    const low = raw.toLowerCase();
     for (const t of this.data.topics) {
       let n = 0;
       let word = '';
-      for (const w of t.words) if (this.phrase(line, w, true, 7)) {
+      let pos = Number.MAX_SAFE_INTEGER;
+      let ex = 0;
+      for (const w of t.words)
+        if (this.phrase(line, w, true, 7)) {
           n += 1;
           word ||= w;
+          const at = low.indexOf(w.toLowerCase());
+          if (at >= 0) {
+            pos = Math.min(pos, at);
+            ex += 1;
+          }
         }
-      if (n) hits.push({ id: t.id, word, n });
+      if (n) hits.push({ id: t.id, word, n, pos, ex });
     }
-    hits.sort((a, b) => b.n - a.n);
+    hits.sort((a, b) => b.n - a.n || b.ex - a.ex || a.pos - b.pos);
     const mood: ChatMood = this.any(line, c.dislike) ? 'dislike' : this.any(line, c.like) ? 'like' : this.any(line, c.plan) ? 'plan' : this.any(line, c.past) ? 'past' : 'mention';
     const asks = ABOUT_KEYS.filter((k) => this.data.about[k].ask.some((ph) => this.phrase(line, ph, false, 99)) && !(k === 'name' && name) && !(k === 'from' && place));
     const question = /[?？]/.test(raw) || (!name && !place && c.ask.some((ph) => (NO_SPACE_SCRIPT.test(ph) || this.prep(ph).tokens.length > 1 ? this.phrase(line, ph) : this.startsWith(line, [ph]))));
