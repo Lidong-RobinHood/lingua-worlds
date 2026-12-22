@@ -4,7 +4,7 @@
 // explanation in the app language; TL text carries its lang; axe clean; no red, no score colours.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, tab } from './helpers';
+import { dump, onboard, tab, openPracticeMore } from './helpers';
 
 const PACKS = [
   { lang: 'es', level: 'beginner', name: 'español', bcp47: 'es-ES' },
@@ -55,10 +55,12 @@ for (const height of [839, 500])
       await onboard(page, { packs: [{ id: p.lang, role: 'study', level: p.level }] });
       // before any grammar is met the quiz says so calmly
       await tab(page, 'Practice');
+  await openPracticeMore(page);
       await page.getByTestId('practice-quiz').click();
       await expect(page.getByTestId('quiz-empty')).toBeVisible();
       await seedGrammar(page, p.lang);
       await page.getByRole('button', { name: 'Back', exact: true }).click();
+      await openPracticeMore(page);
       await page.getByRole('button', { name: `Grammar quiz · ${p.name}` }).click();
       await page.getByTestId('quiz-item').waitFor();
       const types = new Set<string>();

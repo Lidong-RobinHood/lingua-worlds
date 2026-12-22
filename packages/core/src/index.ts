@@ -35,6 +35,7 @@ export * from './engine/EveningMorning';
 export * from './engine/MiniPlacement';
 export * from './engine/ProgressSummary';
 export * from './library/Library';
+export * from './library/Shelf';
 export * from './session/EpisodePlanner';
 export * from './session/CommuteService';
 export * from './backup/tables';

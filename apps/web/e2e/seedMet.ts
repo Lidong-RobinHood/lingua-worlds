@@ -46,3 +46,23 @@ export async function seedMet(page: Page, lang: string, o: { count?: number; ago
   await putRows(page, db, 'cards', picked.map(card));
   return picked;
 }
+
+/**
+ * Test-only (ADR-0101): `count` easiest words learned for the Library shelf: each has a review event (so its status is
+ * "learning") and every third has a second one 8 days earlier (so it is "mastered"), plus the card.
+ */
+export async function seedLearned(page: Page, lang: string, count: number): Promise<string[]> {
+  const db = `lingua-worlds:lang-${lang}`;
+  const profileId = ((await dump(page, 'lingua-worlds:core', 'profiles')) as { id: string }[])[0]!.id;
+  await expect.poll(async () => (await dump(page, db, 'c_units')).length, { timeout: 15_000 }).toBeGreaterThan(0);
+  const units = ((await dump(page, db, 'c_units')) as SeedUnit[]).filter((u) => u.kind === 'lexeme').sort((a, b) => a.difficulty - b.difficulty).slice(0, count);
+  const now = Date.now();
+  const day = (ts: number) => new Date(ts).toISOString().slice(0, 10);
+  const events = units.flatMap((u, k) =>
+    (k % 3 === 0 ? [now - 20 * DAY, now - 12 * DAY] : [now - 12 * DAY]).map((ts, j) => ({ id: `seed-${u.id}-${j}`, profileId, lang, ts, dayKey: day(ts), deviceId: 'seed', kind: 'review', unitId: u.id, facet: 'R', taskType: 'seed-cloze', mode: 'strict', correct: true, confidence: 'sure', evidenceWeight: 1, masteryEligible: true, rating: 3, schedulerVersion: 'seed', contextId: `${u.id}#${j + 1}` })),
+  );
+  const card = (u: SeedUnit) => ({ profileId, unitId: u.id, facet: 'R', status: 'active', state: 2, due: now - 8 * DAY, stability: 4, difficulty: 5, elapsedDays: 12, scheduledDays: 4, reps: 2, lapses: 0, learningSteps: 0, lastReview: now - 12 * DAY, introducedAt: now - 20 * DAY, schedulerVersion: 'seed', paramsGroup: 'default', lapseRescueOffered: 0, updatedAt: now });
+  await putRows(page, db, 'reviewLog', events);
+  await putRows(page, db, 'cards', units.map(card));
+  return units.map((u) => u.id);
+}

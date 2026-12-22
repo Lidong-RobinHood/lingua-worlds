@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, tab } from './helpers';
+import { correctAnswer, dump, onboard, tab, openPracticeMore } from './helpers';
 
 const PACKS = [
   { lang: 'es', level: 'beginner', name: 'español' },
@@ -101,11 +101,13 @@ for (const height of [839, 500])
       await page.setViewportSize({ width: 412, height });
       await onboard(page, { packs: [{ id: p.lang, role: 'study', level: p.level }] });
       await tab(page, 'Practice');
+  await openPracticeMore(page);
       await page.getByTestId('practice-mistakes').click();
       await expect(page.getByTestId('mistakes-empty')).toBeVisible();
       await axe(page);
       const { missed, units } = await seed(page, p.lang);
       await page.getByRole('button', { name: 'Back', exact: true }).click();
+      await openPracticeMore(page);
       await page.getByRole('button', { name: `Your mistakes · ${p.name}` }).click();
       const groups = page.getByTestId('mistake-group');
       await expect(groups).toHaveCount(3);
@@ -145,6 +147,7 @@ for (const height of [839, 500])
       const levels = levelsOf(p.lang);
       const label = levels.find((l) => units.some((u) => u.kind === 'grammar' && levelOf(u.difficulty, levels) === l.label))!.label;
       await tab(page, 'Library');
+      await page.getByTestId('shelf-levels').click();
       await page.getByTestId(`lib-level-${label}`).click();
       const actions = page.getByTestId('level-actions');
       await expect(actions).toHaveAttribute('data-level', label);
@@ -172,6 +175,7 @@ for (const height of [839, 500])
 
       // Practice → Practise by level reaches the same actions for every level
       await tab(page, 'Practice');
+  await openPracticeMore(page);
       await page.getByTestId('practice-levels').click();
       await expect(page.getByTestId('level-actions')).toHaveCount(levels.length);
       await axe(page);

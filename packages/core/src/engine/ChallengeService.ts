@@ -73,6 +73,15 @@ export function unitsInScope<T extends ChallengeUnit>(units: readonly T[], s: Ch
   });
 }
 
+/**
+ * ADR-0101 (Practice review B6): the sentences a level test must not use. A context lists the units it features; one of
+ * them above the top of the tested band (`max`) makes the whole sentence too hard for that level (a beginner level opened
+ * with a news sentence about the economy). Contexts of units unknown to `difficultyOf` count as fine.
+ */
+export function contextsAboveBand(contexts: readonly { id: string; unitIds: readonly string[] }[], difficultyOf: (unitId: string) => number | undefined, max: number): string[] {
+  return contexts.filter((c) => c.unitIds.some((u) => (difficultyOf(u) ?? 0) > max)).map((c) => c.id);
+}
+
 const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
 /**
