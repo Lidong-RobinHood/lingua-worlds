@@ -7,3 +7,6 @@ export * from './SentenceIndex';
 export * from './LineCoach';
 export { prepare, bigrams, dice, type DiffPart } from './textTools';
 export * from './HelpSteps';
+export * from './PartnerRunner';
+export * from './chatTypes';
+export * from './ChatEngine';

@@ -1,0 +1,3935 @@
+{
+ "version": 1,
+ "persona": {
+  "id": "es.guide.carmen",
+  "name": "Carmen",
+  "role": {
+   "en": "your host in Valencia, who shops at the market every morning",
+   "de": "deine Gastgeberin in Valencia, die jeden Morgen auf dem Markt einkauft",
+   "zh": "你在瓦伦西亚的房东，她每天早上都去市场买东西"
+  }
+ },
+ "firstTopic": "intro",
+ "cues": {
+  "name": [
+   {
+    "re": "(?:[Mm]e llamo|[Mm]i nombre es|[Mm]e dicen|[Mm]i nombre:)\\s+([\\p{L}'’-]+(?:\\s\\p{Lu}[\\p{L}'’-]+)?)"
+   },
+   {
+    "re": "\\b[Ss]oy\\s+(\\p{Lu}[\\p{L}'’-]+)"
+   }
+  ],
+  "place": [
+   {
+    "re": "(?:[Vv]ivo en|[Vv]ivimos en|[Ss]oy de|[Vv]engo de|[Nn]ací en|[Vv]ivo cerca de|[Ee]stoy en|[Yy]o vivo en)\\s+(\\p{Lu}[\\p{L}'’.-]*(?:\\s(?:de |del |la |el )?\\p{Lu}[\\p{L}'’-]*)?)"
+   }
+  ],
+  "like": [
+   "me gusta",
+   "me gustan",
+   "me encanta",
+   "me encantan",
+   "adoro",
+   "amo",
+   "me fascina",
+   "me fascinan",
+   "prefiero",
+   "mi favorito",
+   "mi favorita",
+   "disfruto",
+   "quiero",
+   "tengo ganas de"
+  ],
+  "dislike": [
+   "no me gusta",
+   "no me gustan",
+   "odio",
+   "detesto",
+   "no me encanta",
+   "no me encantan",
+   "no soporto",
+   "no me interesa",
+   "no quiero",
+   "no me gusta nada"
+  ],
+  "plan": [
+   "voy a",
+   "vamos a",
+   "mañana",
+   "pasado mañana",
+   "la próxima semana",
+   "el próximo",
+   "pienso",
+   "esta noche",
+   "este fin de semana",
+   "después",
+   "luego",
+   "el año que viene",
+   "pronto"
+  ],
+  "past": [
+   "ayer",
+   "anoche",
+   "la semana pasada",
+   "el año pasado",
+   "el sábado pasado",
+   "fui",
+   "comí",
+   "fue",
+   "hice",
+   "estuve",
+   "compré",
+   "visité",
+   "cuando era",
+   "antes",
+   "el mes pasado"
+  ],
+  "yes": [
+   "sí",
+   "claro",
+   "por supuesto",
+   "vale",
+   "bueno",
+   "también",
+   "ok",
+   "correcto",
+   "exacto",
+   "desde luego",
+   "claro que sí"
+  ],
+  "no": [
+   "no",
+   "nunca",
+   "para nada",
+   "tampoco",
+   "claro que no",
+   "todavía no"
+  ],
+  "greet": [
+   "hola",
+   "buenos días",
+   "buenas tardes",
+   "buenas noches",
+   "buenas",
+   "qué tal",
+   "cómo estás",
+   "hey",
+   "saludos",
+   "cómo andas"
+  ],
+  "thanks": [
+   "gracias",
+   "muchas gracias",
+   "mil gracias",
+   "muy amable"
+  ],
+  "bye": [
+   "adiós",
+   "hasta luego",
+   "hasta pronto",
+   "hasta mañana",
+   "chao",
+   "chau",
+   "nos vemos",
+   "me voy",
+   "tengo que irme",
+   "tengo que irme ya"
+  ],
+  "ask": [
+   "qué",
+   "cómo",
+   "dónde",
+   "cuándo",
+   "por qué",
+   "cuál",
+   "cuáles",
+   "quién",
+   "cuánto",
+   "cuántos",
+   "cuántas",
+   "te gusta",
+   "te gustan",
+   "tienes",
+   "eres",
+   "vives",
+   "puedes",
+   "hablas",
+   "quieres",
+   "has",
+   "estás",
+   "trabajas",
+   "haces",
+   "cuéntame",
+   "dime"
+  ],
+  "back": [
+   "y tú",
+   "y a ti",
+   "y usted",
+   "y contigo",
+   "tú qué",
+   "y tú qué",
+   "y para ti"
+  ],
+  "feelGood": [
+   "estoy bien",
+   "estoy muy bien",
+   "estoy feliz",
+   "estoy contento",
+   "estoy contenta",
+   "estoy genial",
+   "estoy emocionado",
+   "estoy emocionada",
+   "me siento bien",
+   "todo bien",
+   "muy bien",
+   "estoy tranquilo",
+   "estoy tranquila"
+  ],
+  "feelBad": [
+   "estoy cansado",
+   "estoy cansada",
+   "estoy mal",
+   "estoy triste",
+   "estoy enfermo",
+   "estoy enferma",
+   "tengo sueño",
+   "estoy aburrido",
+   "estoy aburrida",
+   "estoy estresado",
+   "estoy estresada",
+   "me siento mal",
+   "no estoy bien",
+   "estoy nervioso",
+   "estoy nerviosa",
+   "tengo hambre",
+   "tengo frío",
+   "tengo calor"
+  ],
+  "dunno": [
+   "no sé",
+   "no lo sé",
+   "no entiendo",
+   "no comprendo",
+   "no sé qué decir",
+   "no tengo idea",
+   "ni idea"
+  ]
+ },
+ "about": {
+  "name": {
+   "ask": [
+    "cómo te llamas",
+    "cuál es tu nombre",
+    "cómo te llaman",
+    "tu nombre"
+   ],
+   "say": {
+    "id": "es.chat.about.name.say.1",
+    "text": "Me llamo Carmen.",
+    "gloss": {
+     "en": "My name is Carmen.",
+     "de": "Ich heiße Carmen.",
+     "zh": "我叫卡门。"
+    }
+   }
+  },
+  "age": {
+   "ask": [
+    "cuántos años tienes",
+    "qué edad tienes",
+    "cuál es tu edad",
+    "tu edad"
+   ],
+   "say": {
+    "id": "es.chat.about.age.say.1",
+    "text": "Tengo treinta y dos años.",
+    "gloss": {
+     "en": "I am thirty-two years old.",
+     "de": "Ich bin zweiunddreißig Jahre alt.",
+     "zh": "我三十二岁。"
+    }
+   }
+  },
+  "from": {
+   "ask": [
+    "de dónde eres",
+    "de donde eres",
+    "de dónde vienes",
+    "eres de"
+   ],
+   "say": {
+    "id": "es.chat.about.from.say.1",
+    "text": "Soy de Valencia, una ciudad junto al mar.",
+    "gloss": {
+     "en": "I am from Valencia, a city by the sea.",
+     "de": "Ich komme aus Valencia, einer Stadt am Meer.",
+     "zh": "我来自瓦伦西亚，一座海边的城市。"
+    }
+   }
+  },
+  "live": {
+   "ask": [
+    "dónde vives",
+    "dónde resides",
+    "en qué ciudad vives",
+    "vives en"
+   ],
+   "say": {
+    "id": "es.chat.about.live.say.1",
+    "text": "Vivo en Valencia, en un piso pequeño cerca del mercado.",
+    "gloss": {
+     "en": "I live in Valencia, in a small flat near the market.",
+     "de": "Ich wohne in Valencia, in einer kleinen Wohnung nahe dem Markt.",
+     "zh": "我住在瓦伦西亚，市场附近的一个小公寓。"
+    }
+   }
+  },
+  "how": {
+   "ask": [
+    "cómo estás",
+    "qué tal estás",
+    "cómo te va",
+    "cómo te sientes",
+    "qué tal tu día"
+   ],
+   "say": {
+    "id": "es.chat.about.how.say.1",
+    "text": "Estoy muy bien, gracias. Hoy hace sol.",
+    "gloss": {
+     "en": "I am very well, thanks. It is sunny today.",
+     "de": "Mir geht es sehr gut, danke. Heute scheint die Sonne.",
+     "zh": "我很好，谢谢。今天出太阳了。"
+    }
+   }
+  },
+  "job": {
+   "ask": [
+    "a qué te dedicas",
+    "en qué trabajas",
+    "cuál es tu trabajo",
+    "qué haces en tu trabajo",
+    "trabajas en"
+   ],
+   "say": {
+    "id": "es.chat.about.job.say.1",
+    "text": "Trabajo en una pequeña tienda de libros y también cuido mi casa.",
+    "gloss": {
+     "en": "I work in a small bookshop and I also look after my home.",
+     "de": "Ich arbeite in einer kleinen Buchhandlung und kümmere mich auch um mein Haus.",
+     "zh": "我在一家小书店工作，也照顾我的家。"
+    }
+   }
+  },
+  "like": {
+   "ask": [
+    "qué te gusta",
+    "qué cosas te gustan",
+    "qué es lo que te gusta",
+    "cuál es tu favorito"
+   ],
+   "say": {
+    "id": "es.chat.about.like.say.1",
+    "text": "Me gusta el mercado, la música y viajar.",
+    "gloss": {
+     "en": "I like the market, music and travelling.",
+     "de": "Ich mag den Markt, Musik und Reisen.",
+     "zh": "我喜欢市场、音乐和旅行。"
+    }
+   }
+  },
+  "family": {
+   "ask": [
+    "tienes familia",
+    "tienes hermanos",
+    "tienes hijos",
+    "cómo es tu familia",
+    "hablas de tu familia"
+   ],
+   "say": {
+    "id": "es.chat.about.family.say.1",
+    "text": "Tengo una familia grande. Mi abuela Lola era mi persona favorita.",
+    "gloss": {
+     "en": "I have a big family. My grandmother Lola was my favourite person.",
+     "de": "Ich habe eine große Familie. Meine Oma Lola war mein Lieblingsmensch.",
+     "zh": "我有一个大家庭。我的奶奶洛拉是我最喜欢的人。"
+    }
+   }
+  },
+  "pet": {
+   "ask": [
+    "tienes mascota",
+    "tienes un perro",
+    "tienes un gato",
+    "tienes mascotas"
+   ],
+   "say": {
+    "id": "es.chat.about.pet.say.1",
+    "text": "No tengo mascotas, pero mi vecina tiene un gato muy simpático.",
+    "gloss": {
+     "en": "I have no pets, but my neighbour has a very nice cat.",
+     "de": "Ich habe keine Haustiere, aber meine Nachbarin hat eine sehr nette Katze.",
+     "zh": "我没有宠物，但我的邻居有一只很可爱的猫。"
+    }
+   }
+  },
+  "hobby": {
+   "ask": [
+    "qué haces en tu tiempo libre",
+    "cuál es tu pasatiempo",
+    "tus pasatiempos",
+    "qué te gusta hacer",
+    "qué haces los fines de semana"
+   ],
+   "say": {
+    "id": "es.chat.about.hobby.say.1",
+    "text": "En mi tiempo libre leo, paseo por el mercado y sigo el cuaderno de mi abuela.",
+    "gloss": {
+     "en": "In my free time I read, walk around the market and follow my grandmother's notebook.",
+     "de": "In meiner Freizeit lese ich, bummele über den Markt und folge dem Heft meiner Oma.",
+     "zh": "空闲时我读书、逛市场，还跟着奶奶的笔记本旅行。"
+    }
+   }
+  },
+  "food": {
+   "ask": [
+    "cuál es tu comida favorita",
+    "qué te gusta comer",
+    "qué comes",
+    "tu comida favorita"
+   ],
+   "say": {
+    "id": "es.chat.about.food.say.1",
+    "text": "Mi comida favorita es la paella de los domingos.",
+    "gloss": {
+     "en": "My favourite food is the Sunday paella.",
+     "de": "Mein Lieblingsessen ist die Paella am Sonntag.",
+     "zh": "我最喜欢的食物是周日的西班牙海鲜饭。"
+    }
+   }
+  },
+  "weekend": {
+   "ask": [
+    "qué vas a hacer este fin de semana",
+    "qué haces este fin de semana",
+    "tienes planes",
+    "qué planes tienes"
+   ],
+   "say": {
+    "id": "es.chat.about.weekend.say.1",
+    "text": "Este fin de semana voy a buscar un lugar del cuaderno de mi abuela.",
+    "gloss": {
+     "en": "This weekend I am going to look for a place from my grandmother's notebook.",
+     "de": "Dieses Wochenende suche ich einen Ort aus dem Heft meiner Oma.",
+     "zh": "这个周末我要去找奶奶笔记本里的一个地方。"
+    }
+   }
+  },
+  "language": {
+   "ask": [
+    "qué idiomas hablas",
+    "hablas inglés",
+    "hablas otros idiomas",
+    "qué idioma hablas"
+   ],
+   "say": {
+    "id": "es.chat.about.language.say.1",
+    "text": "Hablo español y un poco de inglés.",
+    "gloss": {
+     "en": "I speak Spanish and a little English.",
+     "de": "Ich spreche Spanisch und ein bisschen Englisch.",
+     "zh": "我说西班牙语，还会一点英语。"
+    }
+   }
+  }
+ },
+ "general": {
+  "start": [
+   {
+    "id": "es.chat.general.start.1",
+    "text": "¡Hola! Soy Carmen.",
+    "gloss": {
+     "en": "Hello! I am Carmen.",
+     "de": "Hallo! Ich bin Carmen.",
+     "zh": "你好！我是卡门。"
+    }
+   },
+   {
+    "id": "es.chat.general.start.2",
+    "text": "¡Buenas! Me llamo Carmen.",
+    "gloss": {
+     "en": "Hi! My name is Carmen.",
+     "de": "Hallo! Ich heiße Carmen.",
+     "zh": "你好！我叫卡门。"
+    }
+   }
+  ],
+  "greet": [
+   {
+    "id": "es.chat.general.greet.1",
+    "text": "¡Hola otra vez! Me alegro de charlar contigo.",
+    "gloss": {
+     "en": "Hello again! I am glad to chat with you.",
+     "de": "Hallo nochmal! Ich freue mich, mit dir zu plaudern.",
+     "zh": "又见面啦！很高兴和你聊天。"
+    }
+   },
+   {
+    "id": "es.chat.general.greet.2",
+    "text": "¡Qué bien verte! ¿De qué hablamos?",
+    "gloss": {
+     "en": "Nice to see you! What shall we talk about?",
+     "de": "Schön, dich zu sehen! Worüber sprechen wir?",
+     "zh": "见到你真好！我们聊点什么？"
+    }
+   }
+  ],
+  "thanks": [
+   {
+    "id": "es.chat.general.thanks.1",
+    "text": "¡De nada!",
+    "gloss": {
+     "en": "You are welcome!",
+     "de": "Gern geschehen!",
+     "zh": "不客气！"
+    }
+   },
+   {
+    "id": "es.chat.general.thanks.2",
+    "text": "Un placer. ¿Seguimos charlando?",
+    "gloss": {
+     "en": "My pleasure. Shall we keep chatting?",
+     "de": "Gern. Sollen wir weiterplaudern?",
+     "zh": "很乐意。我们继续聊吧？"
+    }
+   }
+  ],
+  "bye": [
+   {
+    "id": "es.chat.general.bye.1",
+    "text": "¡Hasta pronto! Ha sido un placer charlar contigo.",
+    "gloss": {
+     "en": "See you soon! It was a pleasure to chat with you.",
+     "de": "Bis bald! Es war schön, mit dir zu plaudern.",
+     "zh": "回头见！和你聊天很愉快。"
+    }
+   },
+   {
+    "id": "es.chat.general.bye.2",
+    "text": "¡Adiós! Que tengas un buen día.",
+    "gloss": {
+     "en": "Goodbye! Have a nice day.",
+     "de": "Tschüss! Hab einen schönen Tag.",
+     "zh": "再见！祝你今天愉快。"
+    }
+   }
+  ],
+  "feelGood": [
+   {
+    "id": "es.chat.general.feelGood.1",
+    "text": "¡Qué bien! Me alegro mucho.",
+    "gloss": {
+     "en": "Great! I am very glad.",
+     "de": "Wie schön! Das freut mich sehr.",
+     "zh": "太好了！我很高兴。"
+    }
+   },
+   {
+    "id": "es.chat.general.feelGood.2",
+    "text": "¡Me alegro! Un buen día es un buen día.",
+    "gloss": {
+     "en": "I am glad! A good day is a good day.",
+     "de": "Das freut mich! Ein guter Tag ist ein guter Tag.",
+     "zh": "太好了！好日子就是好日子。"
+    }
+   }
+  ],
+  "feelBad": [
+   {
+    "id": "es.chat.general.feelBad.1",
+    "text": "Vaya, lo siento. Descansa un poco, ¿vale?",
+    "gloss": {
+     "en": "Oh, I am sorry. Rest a little, okay?",
+     "de": "Oje, das tut mir leid. Ruh dich ein bisschen aus, ja?",
+     "zh": "哎呀，真遗憾。休息一会儿，好吗？"
+    }
+   },
+   {
+    "id": "es.chat.general.feelBad.2",
+    "text": "Ánimo, mañana será mejor.",
+    "gloss": {
+     "en": "Cheer up, tomorrow will be better.",
+     "de": "Kopf hoch, morgen wird es besser.",
+     "zh": "加油，明天会更好。"
+    }
+   }
+  ],
+  "yes": [
+   {
+    "id": "es.chat.general.yes.1",
+    "text": "¡Perfecto!",
+    "gloss": {
+     "en": "Perfect!",
+     "de": "Perfekt!",
+     "zh": "太好了！"
+    }
+   },
+   {
+    "id": "es.chat.general.yes.2",
+    "text": "Muy bien, me alegro.",
+    "gloss": {
+     "en": "Very good, I am glad.",
+     "de": "Sehr gut, das freut mich.",
+     "zh": "很好，我很高兴。"
+    }
+   },
+   {
+    "id": "es.chat.general.yes.3",
+    "text": "¡Claro que sí!",
+    "gloss": {
+     "en": "Of course!",
+     "de": "Natürlich!",
+     "zh": "当然！"
+    }
+   }
+  ],
+  "no": [
+   {
+    "id": "es.chat.general.no.1",
+    "text": "Vale, no pasa nada.",
+    "gloss": {
+     "en": "Okay, no problem.",
+     "de": "Okay, kein Problem.",
+     "zh": "好的，没关系。"
+    }
+   },
+   {
+    "id": "es.chat.general.no.2",
+    "text": "Ah, entiendo.",
+    "gloss": {
+     "en": "Ah, I understand.",
+     "de": "Ach so, ich verstehe.",
+     "zh": "啊，我明白了。"
+    }
+   },
+   {
+    "id": "es.chat.general.no.3",
+    "text": "Es normal, a veces pasa.",
+    "gloss": {
+     "en": "That is normal, it happens sometimes.",
+     "de": "Das ist normal, das passiert manchmal.",
+     "zh": "很正常，有时就是这样。"
+    }
+   }
+  ],
+  "nameKnown": [
+   {
+    "id": "es.chat.general.nameKnown.1",
+    "text": "¡Encantada, {name}!",
+    "gloss": {
+     "en": "Nice to meet you, {name}!",
+     "de": "Freut mich, {name}!",
+     "zh": "很高兴认识你，{name}！"
+    }
+   },
+   {
+    "id": "es.chat.general.nameKnown.2",
+    "text": "Mucho gusto, {name}.",
+    "gloss": {
+     "en": "Pleased to meet you, {name}.",
+     "de": "Sehr angenehm, {name}.",
+     "zh": "幸会，{name}。"
+    }
+   }
+  ],
+  "placeKnown": [
+   {
+    "id": "es.chat.general.placeKnown.1",
+    "text": "¿Cómo es {place}?",
+    "gloss": {
+     "en": "What is {place} like?",
+     "de": "Wie ist {place}?",
+     "zh": "{place}是什么样的？"
+    }
+   },
+   {
+    "id": "es.chat.general.placeKnown.2",
+    "text": "¿Te gusta vivir en {place}?",
+    "gloss": {
+     "en": "Do you like living in {place}?",
+     "de": "Wohnst du gern in {place}?",
+     "zh": "你喜欢住在{place}吗？"
+    }
+   }
+  ],
+  "unclear": [
+   {
+    "id": "es.chat.general.unclear.1",
+    "text": "No entiendo bien. ¿Puedes decirlo con palabras más simples?",
+    "gloss": {
+     "en": "I do not understand well. Can you say it with simpler words?",
+     "de": "Ich verstehe es nicht gut. Kannst du es mit einfacheren Wörtern sagen?",
+     "zh": "我没太听懂。你能用更简单的话说吗？"
+    }
+   },
+   {
+    "id": "es.chat.general.unclear.2",
+    "text": "Perdona, no lo he entendido. ¿Lo dices de otra manera?",
+    "gloss": {
+     "en": "Sorry, I did not get it. Can you say it another way?",
+     "de": "Entschuldige, das habe ich nicht verstanden. Sagst du es anders?",
+     "zh": "抱歉，我没听懂。你能换个说法吗？"
+    }
+   },
+   {
+    "id": "es.chat.general.unclear.3",
+    "text": "Esa frase es difícil para mí. ¿Puedes hacerla más corta?",
+    "gloss": {
+     "en": "That sentence is hard for me. Can you make it shorter?",
+     "de": "Dieser Satz ist schwer für mich. Kannst du ihn kürzer machen?",
+     "zh": "这句话对我来说有点难。你能说得短一点吗？"
+    }
+   },
+   {
+    "id": "es.chat.general.unclear.4",
+    "text": "Hmm, no sé qué quieres decir. ¿Me lo explicas con otras palabras?",
+    "gloss": {
+     "en": "Hmm, I do not know what you mean. Can you explain it with other words?",
+     "de": "Hmm, ich weiß nicht, was du meinst. Erklärst du es mit anderen Wörtern?",
+     "zh": "嗯，我不知道你是什么意思。你能用别的词解释一下吗？"
+    }
+   }
+  ],
+  "echo": [
+   {
+    "id": "es.chat.general.echo.1",
+    "text": "Dices «{word}», pero no entiendo bien. ¿Puedes decir una frase corta?",
+    "gloss": {
+     "en": "You say «{word}», but I do not understand well. Can you say a short sentence?",
+     "de": "Du sagst «{word}», aber ich verstehe es nicht gut. Kannst du einen kurzen Satz sagen?",
+     "zh": "你说「{word}」，但我没太明白。你能说一个短句吗？"
+    }
+   },
+   {
+    "id": "es.chat.general.echo.2",
+    "text": "«{word}»… no estoy segura. ¿Me lo dices en una frase?",
+    "gloss": {
+     "en": "«{word}»… I am not sure. Can you tell me in a sentence?",
+     "de": "«{word}»… ich bin nicht sicher. Sagst du es mir in einem Satz?",
+     "zh": "「{word}」……我不确定。你能用一句话告诉我吗？"
+    }
+   }
+  ],
+  "deflect": [
+   {
+    "id": "es.chat.general.deflect.1",
+    "text": "Esa pregunta es difícil para mí. ¿Hablamos de otra cosa?",
+    "gloss": {
+     "en": "That question is hard for me. Shall we talk about something else?",
+     "de": "Diese Frage ist schwer für mich. Sprechen wir über etwas anderes?",
+     "zh": "这个问题对我来说有点难。我们聊点别的吧？"
+    }
+   },
+   {
+    "id": "es.chat.general.deflect.2",
+    "text": "No sé qué responder a eso. ¿Y tú, qué haces hoy?",
+    "gloss": {
+     "en": "I do not know what to answer to that. And you, what are you doing today?",
+     "de": "Darauf weiß ich nichts zu sagen. Und du, was machst du heute?",
+     "zh": "这个我不知道怎么回答。你今天做什么呢？"
+    }
+   },
+   {
+    "id": "es.chat.general.deflect.3",
+    "text": "Eso no lo sé, lo siento. ¿Qué quieres contarme tú?",
+    "gloss": {
+     "en": "I do not know that, sorry. What do you want to tell me?",
+     "de": "Das weiß ich nicht, tut mir leid. Was möchtest du mir erzählen?",
+     "zh": "这个我不知道，抱歉。你想告诉我什么呢？"
+    }
+   }
+  ],
+  "dunno": [
+   {
+    "id": "es.chat.general.dunno.1",
+    "text": "No pasa nada. Podemos hablar de algo más fácil. ¿Qué comes normalmente por la mañana?",
+    "gloss": {
+     "en": "No problem. We can talk about something easier. What do you usually eat in the morning?",
+     "de": "Kein Problem. Wir können über etwas Leichteres sprechen. Was isst du normalerweise morgens?",
+     "zh": "没关系。我们可以聊点更容易的。你早上通常吃什么？"
+    }
+   },
+   {
+    "id": "es.chat.general.dunno.2",
+    "text": "Tranquilo, sin prisa. ¿Quieres que hablemos de tu día?",
+    "gloss": {
+     "en": "Take it easy, no rush. Do you want us to talk about your day?",
+     "de": "Ganz ruhig, kein Stress. Möchtest du, dass wir über deinen Tag sprechen?",
+     "zh": "别着急，慢慢来。你想聊聊你的一天吗？"
+    }
+   }
+  ],
+  "bridge": [
+   {
+    "id": "es.chat.general.bridge.1",
+    "text": "Cambiemos un poco de tema.",
+    "gloss": {
+     "en": "Let us change the subject a little.",
+     "de": "Wechseln wir ein bisschen das Thema.",
+     "zh": "我们换个话题吧。"
+    }
+   },
+   {
+    "id": "es.chat.general.bridge.2",
+    "text": "Vamos a hablar de otra cosa.",
+    "gloss": {
+     "en": "Let us talk about something else.",
+     "de": "Reden wir über etwas anderes.",
+     "zh": "我们聊点别的吧。"
+    }
+   },
+   {
+    "id": "es.chat.general.bridge.3",
+    "text": "Pasemos a otro tema, ¿vale?",
+    "gloss": {
+     "en": "Let us move on to another topic, okay?",
+     "de": "Gehen wir zu einem anderen Thema über, ja?",
+     "zh": "我们换一个话题，好吗？"
+    }
+   }
+  ],
+  "bridgeName": [
+   {
+    "id": "es.chat.general.bridgeName.1",
+    "text": "{name}, cambiemos de tema, ¿vale?",
+    "gloss": {
+     "en": "{name}, let us change the subject, okay?",
+     "de": "{name}, wechseln wir das Thema, ja?",
+     "zh": "{name}，我们换个话题，好吗？"
+    }
+   },
+   {
+    "id": "es.chat.general.bridgeName.2",
+    "text": "Oye, {name}, hablemos de otra cosa.",
+    "gloss": {
+     "en": "Hey, {name}, let us talk about something else.",
+     "de": "Hör mal, {name}, reden wir über etwas anderes.",
+     "zh": "嘿，{name}，我们聊点别的吧。"
+    }
+   }
+  ],
+  "close": [
+   {
+    "id": "es.chat.general.close.1",
+    "text": "Hemos hablado mucho. ¡Gracias por la charla!",
+    "gloss": {
+     "en": "We have talked a lot. Thanks for the chat!",
+     "de": "Wir haben viel geredet. Danke für das Gespräch!",
+     "zh": "我们聊了很多。谢谢你的陪伴！"
+    }
+   },
+   {
+    "id": "es.chat.general.close.2",
+    "text": "¡Qué buena charla! Ahora tengo que ir al mercado.",
+    "gloss": {
+     "en": "What a good chat! Now I have to go to the market.",
+     "de": "Was für ein gutes Gespräch! Jetzt muss ich zum Markt.",
+     "zh": "聊得真开心！现在我得去市场了。"
+    }
+   }
+  ],
+  "already": [
+   {
+    "id": "es.chat.general.already.1",
+    "text": "Eso ya te lo he dicho antes, ¿recuerdas?",
+    "gloss": {
+     "en": "I have told you that already, remember?",
+     "de": "Das habe ich dir schon gesagt, erinnerst du dich?",
+     "zh": "这个我刚才已经告诉你了，还记得吗？"
+    }
+   },
+   {
+    "id": "es.chat.general.already.2",
+    "text": "Ya te lo conté. ¿Y tú qué me cuentas?",
+    "gloss": {
+     "en": "I already told you. And what do you tell me?",
+     "de": "Das habe ich dir schon erzählt. Und was erzählst du mir?",
+     "zh": "我已经告诉过你了。你有什么要告诉我的？"
+    }
+   }
+  ],
+  "ack": [
+   {
+    "id": "es.chat.general.ack.1",
+    "text": "¡Qué interesante!",
+    "gloss": {
+     "en": "How interesting!",
+     "de": "Wie interessant!",
+     "zh": "真有意思！"
+    }
+   },
+   {
+    "id": "es.chat.general.ack.2",
+    "text": "Ah, vale, entiendo.",
+    "gloss": {
+     "en": "Ah, okay, I understand.",
+     "de": "Ach so, okay.",
+     "zh": "啊，好的，我明白了。"
+    }
+   },
+   {
+    "id": "es.chat.general.ack.3",
+    "text": "Muy bien.",
+    "gloss": {
+     "en": "Very good.",
+     "de": "Sehr gut.",
+     "zh": "很好。"
+    }
+   },
+   {
+    "id": "es.chat.general.ack.4",
+    "text": "Me gusta oír eso.",
+    "gloss": {
+     "en": "I like to hear that.",
+     "de": "Das höre ich gern.",
+     "zh": "我很喜欢听到这个。"
+    }
+   },
+   {
+    "id": "es.chat.general.ack.5",
+    "text": "¡Vaya, qué bien!",
+    "gloss": {
+     "en": "Wow, nice!",
+     "de": "Na so was, wie schön!",
+     "zh": "哇，真好！"
+    }
+   }
+  ],
+  "tries": [
+   {
+    "id": "es.chat.general.tries.1",
+    "text": "Me gusta la música.",
+    "gloss": {
+     "en": "I like music.",
+     "de": "Ich mag Musik.",
+     "zh": "我喜欢音乐。"
+    }
+   },
+   {
+    "id": "es.chat.general.tries.2",
+    "text": "Estoy bien, gracias.",
+    "gloss": {
+     "en": "I am fine, thanks.",
+     "de": "Mir geht es gut, danke.",
+     "zh": "我很好，谢谢。"
+    }
+   },
+   {
+    "id": "es.chat.general.tries.3",
+    "text": "Hoy voy a descansar.",
+    "gloss": {
+     "en": "Today I am going to rest.",
+     "de": "Heute werde ich mich ausruhen.",
+     "zh": "今天我要休息。"
+    }
+   },
+   {
+    "id": "es.chat.general.tries.4",
+    "text": "Quiero hablar de comida.",
+    "gloss": {
+     "en": "I want to talk about food.",
+     "de": "Ich möchte über Essen sprechen.",
+     "zh": "我想聊聊食物。"
+    }
+   }
+  ]
+ },
+ "topics": [
+  {
+   "id": "intro",
+   "title": {
+    "en": "Getting to know each other",
+    "de": "Sich kennenlernen",
+    "zh": "互相认识"
+   },
+   "words": [
+    "nombre",
+    "llamo",
+    "ciudad",
+    "país",
+    "pueblo",
+    "vivo",
+    "años",
+    "edad",
+    "nacionalidad",
+    "español",
+    "española",
+    "alemán",
+    "alemana",
+    "francés",
+    "chino",
+    "japonés",
+    "inglés",
+    "americano",
+    "mexicano"
+   ],
+   "open": [
+    {
+     "id": "es.chat.intro.open.1",
+     "text": "¿Cómo te llamas y de dónde eres?",
+     "gloss": {
+      "en": "What is your name and where are you from?",
+      "de": "Wie heißt du und woher kommst du?",
+      "zh": "你叫什么名字，来自哪里？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.intro.ask.1",
+     "text": "¿Dónde vives ahora?",
+     "gloss": {
+      "en": "Where do you live now?",
+      "de": "Wo wohnst du jetzt?",
+      "zh": "你现在住在哪里？"
+     }
+    },
+    {
+     "id": "es.chat.intro.ask.2",
+     "text": "¿Qué te gusta de tu ciudad?",
+     "gloss": {
+      "en": "What do you like about your city?",
+      "de": "Was gefällt dir an deiner Stadt?",
+      "zh": "你喜欢你的城市什么？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.intro.react.like.1",
+      "text": "¡Qué bien! Es importante querer el lugar donde vives.",
+      "gloss": {
+       "en": "Great! It is important to love the place where you live.",
+       "de": "Schön! Es ist wichtig, den Ort zu mögen, an dem man wohnt.",
+       "zh": "真好！喜欢自己住的地方很重要。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.intro.react.dislike.1",
+      "text": "Vaya, a veces una ciudad cansa.",
+      "gloss": {
+       "en": "Oh, sometimes a city wears you out.",
+       "de": "Oje, manchmal ermüdet eine Stadt.",
+       "zh": "哎呀，有时候城市会让人累。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.intro.react.mention.1",
+      "text": "Ah, así que hablas de tu casa y de tu país.",
+      "gloss": {
+       "en": "Ah, so you are talking about your home and your country.",
+       "de": "Ach, du sprichst also von deinem Zuhause und deinem Land.",
+       "zh": "啊，你在说你的家和你的国家。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.intro.react.plan.1",
+      "text": "¡Qué buen plan!",
+      "gloss": {
+       "en": "What a good plan!",
+       "de": "Was für ein guter Plan!",
+       "zh": "好计划！"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.intro.react.past.1",
+      "text": "Ah, qué bien. Los recuerdos son bonitos.",
+      "gloss": {
+       "en": "Ah, nice. Memories are lovely.",
+       "de": "Ach, schön. Erinnerungen sind etwas Schönes.",
+       "zh": "啊，真好。回忆很美好。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.intro.mine.1",
+     "text": "Yo soy de Valencia y me encanta mi ciudad.",
+     "gloss": {
+      "en": "I am from Valencia and I love my city.",
+      "de": "Ich komme aus Valencia und liebe meine Stadt.",
+      "zh": "我来自瓦伦西亚，我很爱我的城市。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.intro.recall.1",
+     "text": "Antes me dijiste de dónde eres. ¿Cómo es tu ciudad?",
+     "gloss": {
+      "en": "Before, you told me where you are from. What is your city like?",
+      "de": "Vorhin hast du mir gesagt, woher du kommst. Wie ist deine Stadt?",
+      "zh": "你之前告诉过我你来自哪里。你的城市是什么样的？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.intro.try.1",
+     "text": "Me llamo Ana y soy de Alemania.",
+     "gloss": {
+      "en": "My name is Ana and I am from Germany.",
+      "de": "Ich heiße Ana und komme aus Deutschland.",
+      "zh": "我叫安娜，来自德国。"
+     }
+    },
+    {
+     "id": "es.chat.intro.try.2",
+     "text": "Vivo en una ciudad grande.",
+     "gloss": {
+      "en": "I live in a big city.",
+      "de": "Ich wohne in einer großen Stadt.",
+      "zh": "我住在一个大城市。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "title": {
+    "en": "Food",
+    "de": "Essen",
+    "zh": "食物"
+   },
+   "words": [
+    "comida",
+    "comer",
+    "comes",
+    "como",
+    "naranja",
+    "naranjas",
+    "manzana",
+    "manzanas",
+    "pan",
+    "pizza",
+    "paella",
+    "tortilla",
+    "pasta",
+    "arroz",
+    "carne",
+    "pescado",
+    "fruta",
+    "frutas",
+    "verdura",
+    "verduras",
+    "queso",
+    "chocolate",
+    "helado",
+    "desayuno",
+    "cena",
+    "almuerzo",
+    "sopa",
+    "ensalada",
+    "pollo",
+    "patatas",
+    "papas",
+    "tapas",
+    "postre",
+    "hambre",
+    "cocinar",
+    "cocino"
+   ],
+   "open": [
+    {
+     "id": "es.chat.food.open.1",
+     "text": "Por cierto, ¿qué te gusta comer?",
+     "gloss": {
+      "en": "By the way, what do you like to eat?",
+      "de": "Übrigens, was isst du gern?",
+      "zh": "对了，你喜欢吃什么？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.food.ask.1",
+     "text": "¿Cuál es tu comida favorita?",
+     "gloss": {
+      "en": "What is your favourite food?",
+      "de": "Was ist dein Lieblingsessen?",
+      "zh": "你最喜欢的食物是什么？"
+     }
+    },
+    {
+     "id": "es.chat.food.ask.2",
+     "text": "¿Qué desayunas normalmente?",
+     "gloss": {
+      "en": "What do you usually have for breakfast?",
+      "de": "Was frühstückst du normalerweise?",
+      "zh": "你早餐通常吃什么？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.food.react.like.1",
+      "text": "¡Qué rico! A mí también me gusta comer bien.",
+      "gloss": {
+       "en": "How tasty! I like eating well too.",
+       "de": "Wie lecker! Ich esse auch gern gut.",
+       "zh": "真好吃！我也喜欢好好吃饭。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.food.react.dislike.1",
+      "text": "Vaya, no a todo el mundo le gusta todo.",
+      "gloss": {
+       "en": "Oh, not everybody likes everything.",
+       "de": "Oje, nicht jeder mag alles.",
+       "zh": "哎呀，不是每个人都喜欢所有东西。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.food.react.mention.1",
+      "text": "Ah, hablas de comida. Eso siempre me da hambre.",
+      "gloss": {
+       "en": "Ah, you are talking about food. That always makes me hungry.",
+       "de": "Ach, du sprichst über Essen. Davon bekomme ich immer Hunger.",
+       "zh": "啊，你在说食物。一说我就饿了。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.food.react.plan.1",
+      "text": "¡Qué buena idea! Seguro que estará rico.",
+      "gloss": {
+       "en": "What a good idea! It will surely be tasty.",
+       "de": "Was für eine gute Idee! Bestimmt schmeckt es gut.",
+       "zh": "好主意！一定很好吃。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.food.react.past.1",
+      "text": "¡Qué rico suena! Seguro que fue una buena comida.",
+      "gloss": {
+       "en": "That sounds tasty! It surely was a good meal.",
+       "de": "Das klingt lecker! Das war bestimmt ein gutes Essen.",
+       "zh": "听起来真好吃！一定是顿美餐。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.food.mine.1",
+     "text": "Yo como paella los domingos con mi familia.",
+     "gloss": {
+      "en": "I eat paella on Sundays with my family.",
+      "de": "Ich esse sonntags Paella mit meiner Familie.",
+      "zh": "我周日和家人一起吃西班牙海鲜饭。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.food.recall.1",
+     "text": "Antes dijiste que te gusta la comida. ¿Cocinas tú también?",
+     "gloss": {
+      "en": "Before, you said you like food. Do you cook too?",
+      "de": "Vorhin hast du gesagt, dass du Essen magst. Kochst du auch?",
+      "zh": "你之前说你喜欢美食。你自己也做饭吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.food.try.1",
+     "text": "Me gustan las naranjas.",
+     "gloss": {
+      "en": "I like oranges.",
+      "de": "Ich mag Orangen.",
+      "zh": "我喜欢橙子。"
+     }
+    },
+    {
+     "id": "es.chat.food.try.2",
+     "text": "Hoy voy a comer pasta.",
+     "gloss": {
+      "en": "Today I am going to eat pasta.",
+      "de": "Heute esse ich Pasta.",
+      "zh": "今天我要吃意大利面。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drinks",
+   "title": {
+    "en": "Drinks",
+    "de": "Getränke",
+    "zh": "饮料"
+   },
+   "words": [
+    "café",
+    "cafe",
+    "té",
+    "agua",
+    "cerveza",
+    "vino",
+    "zumo",
+    "jugo",
+    "leche",
+    "refresco",
+    "bebo",
+    "beber",
+    "bebida",
+    "bebidas",
+    "chocolate caliente",
+    "limonada",
+    "cola"
+   ],
+   "open": [
+    {
+     "id": "es.chat.drinks.open.1",
+     "text": "Oye, ¿qué te gusta beber por la mañana?",
+     "gloss": {
+      "en": "Hey, what do you like to drink in the morning?",
+      "de": "Sag mal, was trinkst du gern am Morgen?",
+      "zh": "嘿，你早上喜欢喝什么？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.drinks.ask.1",
+     "text": "¿Prefieres el café o el té?",
+     "gloss": {
+      "en": "Do you prefer coffee or tea?",
+      "de": "Magst du lieber Kaffee oder Tee?",
+      "zh": "你更喜欢咖啡还是茶？"
+     }
+    },
+    {
+     "id": "es.chat.drinks.ask.2",
+     "text": "¿Cuántas veces al día bebes agua?",
+     "gloss": {
+      "en": "How many times a day do you drink water?",
+      "de": "Wie oft am Tag trinkst du Wasser?",
+      "zh": "你一天喝几次水？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.drinks.react.like.1",
+      "text": "¡Qué bien! Una buena bebida cambia el día.",
+      "gloss": {
+       "en": "Great! A good drink changes the day.",
+       "de": "Schön! Ein gutes Getränk verändert den Tag.",
+       "zh": "真好！一杯好饮料能改变一天。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.drinks.react.dislike.1",
+      "text": "Vale, entonces mejor otra cosa.",
+      "gloss": {
+       "en": "Okay, then something else is better.",
+       "de": "Okay, dann lieber etwas anderes.",
+       "zh": "好吧，那还是换点别的。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.drinks.react.mention.1",
+      "text": "Ah, hablas de bebidas. Ahora tengo sed.",
+      "gloss": {
+       "en": "Ah, you are talking about drinks. Now I am thirsty.",
+       "de": "Ach, du sprichst über Getränke. Jetzt habe ich Durst.",
+       "zh": "啊，你在说饮料。我现在渴了。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.drinks.react.plan.1",
+      "text": "¡Buena idea! Yo también voy a tomar algo.",
+      "gloss": {
+       "en": "Good idea! I am going to have something too.",
+       "de": "Gute Idee! Ich nehme auch etwas.",
+       "zh": "好主意！我也要喝点什么。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.drinks.react.past.1",
+      "text": "Ah, suena bien. Una buena bebida siempre ayuda.",
+      "gloss": {
+       "en": "Ah, sounds good. A good drink always helps.",
+       "de": "Ach, das klingt gut. Ein gutes Getränk hilft immer.",
+       "zh": "啊，听起来不错。一杯好饮料总是有帮助。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.drinks.mine.1",
+     "text": "Yo tomo un café con leche cada mañana en el mercado.",
+     "gloss": {
+      "en": "I have a coffee with milk every morning at the market.",
+      "de": "Ich trinke jeden Morgen auf dem Markt einen Milchkaffee.",
+      "zh": "我每天早上在市场喝一杯拿铁。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.drinks.recall.1",
+     "text": "Antes dijiste que te gustan las bebidas. ¿Qué bebes hoy?",
+     "gloss": {
+      "en": "Before, you said you like drinks. What are you drinking today?",
+      "de": "Vorhin hast du gesagt, dass du Getränke magst. Was trinkst du heute?",
+      "zh": "你之前说你喜欢饮料。你今天喝什么？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.drinks.try.1",
+     "text": "Me gusta el té.",
+     "gloss": {
+      "en": "I like tea.",
+      "de": "Ich mag Tee.",
+      "zh": "我喜欢茶。"
+     }
+    },
+    {
+     "id": "es.chat.drinks.try.2",
+     "text": "Por la mañana bebo café.",
+     "gloss": {
+      "en": "In the morning I drink coffee.",
+      "de": "Morgens trinke ich Kaffee.",
+      "zh": "我早上喝咖啡。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "title": {
+    "en": "Music",
+    "de": "Musik",
+    "zh": "音乐"
+   },
+   "words": [
+    "música",
+    "musica",
+    "canción",
+    "cancion",
+    "canciones",
+    "cantar",
+    "canto",
+    "guitarra",
+    "concierto",
+    "conciertos",
+    "rock",
+    "pop",
+    "bailar",
+    "baile",
+    "piano",
+    "radio",
+    "cantante",
+    "escuchar música"
+   ],
+   "open": [
+    {
+     "id": "es.chat.music.open.1",
+     "text": "Por cierto, ¿te gusta la música?",
+     "gloss": {
+      "en": "By the way, do you like music?",
+      "de": "Übrigens, magst du Musik?",
+      "zh": "对了，你喜欢音乐吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.music.ask.1",
+     "text": "¿Qué música escuchas más?",
+     "gloss": {
+      "en": "What music do you listen to most?",
+      "de": "Welche Musik hörst du am meisten?",
+      "zh": "你最常听什么音乐？"
+     }
+    },
+    {
+     "id": "es.chat.music.ask.2",
+     "text": "¿Cantas o tocas algún instrumento?",
+     "gloss": {
+      "en": "Do you sing or play an instrument?",
+      "de": "Singst du oder spielst du ein Instrument?",
+      "zh": "你唱歌或者演奏乐器吗？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.music.react.like.1",
+      "text": "¡Qué bien! La música hace los días más bonitos.",
+      "gloss": {
+       "en": "Great! Music makes days more beautiful.",
+       "de": "Schön! Musik macht die Tage schöner.",
+       "zh": "真好！音乐让日子更美好。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.music.react.dislike.1",
+      "text": "Vaya, a veces el ruido cansa.",
+      "gloss": {
+       "en": "Oh, sometimes noise is tiring.",
+       "de": "Oje, manchmal ist Lärm anstrengend.",
+       "zh": "哎呀，有时候噪音确实累人。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.music.react.mention.1",
+      "text": "Ah, hablas de música. Es uno de mis temas favoritos.",
+      "gloss": {
+       "en": "Ah, you are talking about music. It is one of my favourite topics.",
+       "de": "Ach, du sprichst über Musik. Das ist eines meiner Lieblingsthemen.",
+       "zh": "啊，你在说音乐。这是我最喜欢的话题之一。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.music.react.plan.1",
+      "text": "¡Qué plan tan bonito! Disfruta mucho.",
+      "gloss": {
+       "en": "What a lovely plan! Enjoy it a lot.",
+       "de": "Was für ein schöner Plan! Viel Spaß dabei.",
+       "zh": "多好的计划！好好享受。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.music.react.past.1",
+      "text": "¡Qué bonito recuerdo! La música siempre vuelve.",
+      "gloss": {
+       "en": "What a lovely memory! Music always comes back.",
+       "de": "Was für eine schöne Erinnerung! Musik kommt immer wieder.",
+       "zh": "多美的回忆！音乐总会回来。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.music.mine.1",
+     "text": "A mí me gusta escuchar guitarra española por la tarde.",
+     "gloss": {
+      "en": "I like to listen to Spanish guitar in the afternoon.",
+      "de": "Ich höre nachmittags gern spanische Gitarre.",
+      "zh": "我喜欢下午听西班牙吉他。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.music.recall.1",
+     "text": "Antes dijiste que te gusta la música. ¿Has escuchado algo bonito hoy?",
+     "gloss": {
+      "en": "Before, you said you like music. Have you listened to something nice today?",
+      "de": "Vorhin hast du gesagt, dass du Musik magst. Hast du heute etwas Schönes gehört?",
+      "zh": "你之前说你喜欢音乐。今天听到什么好听的了吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.music.try.1",
+     "text": "Me encanta el rock.",
+     "gloss": {
+      "en": "I love rock.",
+      "de": "Ich liebe Rock.",
+      "zh": "我喜欢摇滚。"
+     }
+    },
+    {
+     "id": "es.chat.music.try.2",
+     "text": "Escucho música todos los días.",
+     "gloss": {
+      "en": "I listen to music every day.",
+      "de": "Ich höre jeden Tag Musik.",
+      "zh": "我每天都听音乐。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "title": {
+    "en": "Sport",
+    "de": "Sport",
+    "zh": "运动"
+   },
+   "words": [
+    "deporte",
+    "deportes",
+    "fútbol",
+    "futbol",
+    "correr",
+    "corro",
+    "nadar",
+    "natación",
+    "tenis",
+    "baloncesto",
+    "gimnasio",
+    "bicicleta",
+    "caminar",
+    "camino",
+    "partido",
+    "equipo",
+    "yoga",
+    "entrenar",
+    "ejercicio",
+    "senderismo"
+   ],
+   "open": [
+    {
+     "id": "es.chat.sport.open.1",
+     "text": "Oye, ¿haces deporte?",
+     "gloss": {
+      "en": "Hey, do you do sport?",
+      "de": "Sag mal, machst du Sport?",
+      "zh": "嘿，你做运动吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.sport.ask.1",
+     "text": "¿Qué deporte te gusta más?",
+     "gloss": {
+      "en": "Which sport do you like most?",
+      "de": "Welchen Sport magst du am liebsten?",
+      "zh": "你最喜欢哪种运动？"
+     }
+    },
+    {
+     "id": "es.chat.sport.ask.2",
+     "text": "¿Prefieres hacer deporte solo o con amigos?",
+     "gloss": {
+      "en": "Do you prefer to do sport alone or with friends?",
+      "de": "Machst du lieber allein oder mit Freunden Sport?",
+      "zh": "你更喜欢一个人运动还是和朋友一起？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.sport.react.like.1",
+      "text": "¡Qué bien! El deporte es bueno para todo.",
+      "gloss": {
+       "en": "Great! Sport is good for everything.",
+       "de": "Schön! Sport ist für alles gut.",
+       "zh": "真好！运动对什么都有好处。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.sport.react.dislike.1",
+      "text": "Vaya, no pasa nada. Pasear también cuenta.",
+      "gloss": {
+       "en": "Oh, no problem. Walking counts too.",
+       "de": "Oje, kein Problem. Spazieren zählt auch.",
+       "zh": "哎呀，没关系。散步也算。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.sport.react.mention.1",
+      "text": "Ah, hablas de deporte. Yo camino mucho por la ciudad.",
+      "gloss": {
+       "en": "Ah, you are talking about sport. I walk a lot around the city.",
+       "de": "Ach, du sprichst über Sport. Ich gehe viel durch die Stadt.",
+       "zh": "啊，你在说运动。我在城里走很多路。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.sport.react.plan.1",
+      "text": "¡Genial! Seguro que te sentirás bien después.",
+      "gloss": {
+       "en": "Great! You will surely feel good afterwards.",
+       "de": "Super! Danach fühlst du dich bestimmt gut.",
+       "zh": "太棒了！之后你一定会感觉很好。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.sport.react.past.1",
+      "text": "¡Qué bien! Hacer deporte siempre se nota.",
+      "gloss": {
+       "en": "Nice! You can always tell when you have done sport.",
+       "de": "Schön! Man merkt es immer, wenn man Sport gemacht hat.",
+       "zh": "真好！做了运动总是看得出来。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.sport.mine.1",
+     "text": "Yo camino una hora cada día, sobre todo por la playa.",
+     "gloss": {
+      "en": "I walk an hour every day, mostly along the beach.",
+      "de": "Ich gehe jeden Tag eine Stunde, vor allem am Strand.",
+      "zh": "我每天走一个小时，多半沿着海滩。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.sport.recall.1",
+     "text": "Antes dijiste que te gusta el deporte. ¿Has hecho algo esta semana?",
+     "gloss": {
+      "en": "Before, you said you like sport. Have you done something this week?",
+      "de": "Vorhin hast du gesagt, dass du Sport magst. Hast du diese Woche etwas gemacht?",
+      "zh": "你之前说你喜欢运动。这周你运动了吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.sport.try.1",
+     "text": "Me gusta correr por la mañana.",
+     "gloss": {
+      "en": "I like running in the morning.",
+      "de": "Ich laufe gern am Morgen.",
+      "zh": "我喜欢早上跑步。"
+     }
+    },
+    {
+     "id": "es.chat.sport.try.2",
+     "text": "Juego al fútbol con mis amigos.",
+     "gloss": {
+      "en": "I play football with my friends.",
+      "de": "Ich spiele mit meinen Freunden Fußball.",
+      "zh": "我和朋友踢足球。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "title": {
+    "en": "Family",
+    "de": "Familie",
+    "zh": "家人"
+   },
+   "words": [
+    "familia",
+    "madre",
+    "padre",
+    "hermano",
+    "hermana",
+    "hermanos",
+    "hijo",
+    "hija",
+    "hijos",
+    "abuela",
+    "abuelo",
+    "mamá",
+    "papá",
+    "mama",
+    "papa",
+    "primo",
+    "prima",
+    "tío",
+    "tía",
+    "esposo",
+    "esposa",
+    "marido",
+    "mujer",
+    "novio",
+    "novia",
+    "padres",
+    "niños",
+    "bebé"
+   ],
+   "open": [
+    {
+     "id": "es.chat.family.open.1",
+     "text": "Por cierto, ¿cómo es tu familia?",
+     "gloss": {
+      "en": "By the way, what is your family like?",
+      "de": "Übrigens, wie ist deine Familie?",
+      "zh": "对了，你的家人是什么样的？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.family.ask.1",
+     "text": "¿Tienes hermanos o hermanas?",
+     "gloss": {
+      "en": "Do you have brothers or sisters?",
+      "de": "Hast du Brüder oder Schwestern?",
+      "zh": "你有兄弟姐妹吗？"
+     }
+    },
+    {
+     "id": "es.chat.family.ask.2",
+     "text": "¿Con quién vives?",
+     "gloss": {
+      "en": "Who do you live with?",
+      "de": "Mit wem wohnst du zusammen?",
+      "zh": "你和谁住在一起？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.family.react.like.1",
+      "text": "¡Qué bonito! La familia es muy importante.",
+      "gloss": {
+       "en": "How lovely! Family is very important.",
+       "de": "Wie schön! Familie ist sehr wichtig.",
+       "zh": "真好！家人很重要。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.family.react.dislike.1",
+      "text": "Vaya, a veces la familia es complicada.",
+      "gloss": {
+       "en": "Oh, sometimes family is complicated.",
+       "de": "Oje, manchmal ist Familie kompliziert.",
+       "zh": "哎呀，有时候家庭关系很复杂。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.family.react.mention.1",
+      "text": "Ah, hablas de tu familia. Me gusta oír eso.",
+      "gloss": {
+       "en": "Ah, you are talking about your family. I like to hear that.",
+       "de": "Ach, du sprichst über deine Familie. Das höre ich gern.",
+       "zh": "啊，你在说你的家人。我很喜欢听。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.family.react.plan.1",
+      "text": "¡Qué ilusión! Pasar tiempo en familia es genial.",
+      "gloss": {
+       "en": "How exciting! Spending time with family is great.",
+       "de": "Wie schön! Zeit mit der Familie zu verbringen ist toll.",
+       "zh": "真期待！和家人共度时光很棒。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.family.react.past.1",
+      "text": "Qué bonito. Los recuerdos de familia son un tesoro.",
+      "gloss": {
+       "en": "How nice. Family memories are a treasure.",
+       "de": "Wie schön. Familienerinnerungen sind ein Schatz.",
+       "zh": "真好。家庭回忆是一份珍宝。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.family.mine.1",
+     "text": "Yo tengo una prima en México. Se llama Lucía y viaja mucho.",
+     "gloss": {
+      "en": "I have a cousin in Mexico. Her name is Lucía and she travels a lot.",
+      "de": "Ich habe eine Cousine in Mexiko. Sie heißt Lucía und reist viel.",
+      "zh": "我在墨西哥有个表妹，叫露西娅，她经常旅行。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.family.recall.1",
+     "text": "Antes hablaste de tu familia. ¿Cuándo los ves?",
+     "gloss": {
+      "en": "Before, you talked about your family. When do you see them?",
+      "de": "Vorhin hast du von deiner Familie gesprochen. Wann siehst du sie?",
+      "zh": "你之前提到了你的家人。你什么时候见他们？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.family.try.1",
+     "text": "Tengo una hermana y un hermano.",
+     "gloss": {
+      "en": "I have a sister and a brother.",
+      "de": "Ich habe eine Schwester und einen Bruder.",
+      "zh": "我有一个姐姐和一个弟弟。"
+     }
+    },
+    {
+     "id": "es.chat.family.try.2",
+     "text": "Mi familia es muy grande.",
+     "gloss": {
+      "en": "My family is very big.",
+      "de": "Meine Familie ist sehr groß.",
+      "zh": "我家人很多。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pets",
+   "title": {
+    "en": "Pets",
+    "de": "Haustiere",
+    "zh": "宠物"
+   },
+   "words": [
+    "perro",
+    "perros",
+    "gato",
+    "gatos",
+    "mascota",
+    "mascotas",
+    "pájaro",
+    "pez",
+    "peces",
+    "conejo",
+    "caballo",
+    "animal",
+    "animales",
+    "cachorro",
+    "gatito"
+   ],
+   "open": [
+    {
+     "id": "es.chat.pets.open.1",
+     "text": "Oye, ¿tienes alguna mascota?",
+     "gloss": {
+      "en": "Hey, do you have a pet?",
+      "de": "Sag mal, hast du ein Haustier?",
+      "zh": "嘿，你有宠物吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.pets.ask.1",
+     "text": "¿Prefieres los perros o los gatos?",
+     "gloss": {
+      "en": "Do you prefer dogs or cats?",
+      "de": "Magst du lieber Hunde oder Katzen?",
+      "zh": "你更喜欢狗还是猫？"
+     }
+    },
+    {
+     "id": "es.chat.pets.ask.2",
+     "text": "¿Cómo se llama tu animal favorito?",
+     "gloss": {
+      "en": "What is your favourite animal called?",
+      "de": "Wie heißt dein Lieblingstier?",
+      "zh": "你最喜欢的动物叫什么？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.pets.react.like.1",
+      "text": "¡Qué bien! Los animales hacen felices a las personas.",
+      "gloss": {
+       "en": "Great! Animals make people happy.",
+       "de": "Schön! Tiere machen Menschen glücklich.",
+       "zh": "真好！动物让人快乐。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.pets.react.dislike.1",
+      "text": "Vale, no todos quieren animales en casa.",
+      "gloss": {
+       "en": "Okay, not everybody wants animals at home.",
+       "de": "Okay, nicht jeder will Tiere im Haus.",
+       "zh": "好吧，不是每个人都想在家养动物。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.pets.react.mention.1",
+      "text": "Ah, hablas de animales. ¡Me encantan!",
+      "gloss": {
+       "en": "Ah, you are talking about animals. I love them!",
+       "de": "Ach, du sprichst über Tiere. Ich liebe sie!",
+       "zh": "啊，你在说动物。我太喜欢它们了！"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.pets.react.plan.1",
+      "text": "¡Qué ilusión! Un animal en casa es una gran compañía.",
+      "gloss": {
+       "en": "How exciting! An animal at home is great company.",
+       "de": "Wie schön! Ein Tier im Haus ist eine tolle Gesellschaft.",
+       "zh": "真期待！家里有只动物是很好的陪伴。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.pets.react.past.1",
+      "text": "Ah, qué bonito recuerdo.",
+      "gloss": {
+       "en": "Ah, what a lovely memory.",
+       "de": "Ach, was für eine schöne Erinnerung.",
+       "zh": "啊，多美的回忆。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.pets.mine.1",
+     "text": "Yo no tengo, pero me gusta el gato de mi vecina.",
+     "gloss": {
+      "en": "I do not have one, but I like my neighbour's cat.",
+      "de": "Ich habe keins, aber ich mag die Katze meiner Nachbarin.",
+      "zh": "我没有，但我喜欢邻居的猫。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.pets.recall.1",
+     "text": "Antes dijiste que te gustan los animales. ¿Tienes una foto?",
+     "gloss": {
+      "en": "Before, you said you like animals. Do you have a photo?",
+      "de": "Vorhin hast du gesagt, dass du Tiere magst. Hast du ein Foto?",
+      "zh": "你之前说你喜欢动物。你有照片吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.pets.try.1",
+     "text": "Tengo un perro grande.",
+     "gloss": {
+      "en": "I have a big dog.",
+      "de": "Ich habe einen großen Hund.",
+      "zh": "我有一只大狗。"
+     }
+    },
+    {
+     "id": "es.chat.pets.try.2",
+     "text": "Me gustan los gatos.",
+     "gloss": {
+      "en": "I like cats.",
+      "de": "Ich mag Katzen.",
+      "zh": "我喜欢猫。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "title": {
+    "en": "Work and studies",
+    "de": "Arbeit und Studium",
+    "zh": "工作和学习"
+   },
+   "words": [
+    "trabajo",
+    "trabajar",
+    "trabajas",
+    "trabajo en",
+    "estudiar",
+    "estudio",
+    "estudias",
+    "universidad",
+    "escuela",
+    "colegio",
+    "clase",
+    "clases",
+    "profesor",
+    "profesora",
+    "oficina",
+    "estudiante",
+    "jefe",
+    "jefa",
+    "empresa",
+    "examen",
+    "deberes",
+    "médico",
+    "ingeniero",
+    "maestro",
+    "maestra"
+   ],
+   "open": [
+    {
+     "id": "es.chat.work.open.1",
+     "text": "Oye, ¿a qué te dedicas?",
+     "gloss": {
+      "en": "Hey, what do you do for a living?",
+      "de": "Sag mal, was machst du beruflich?",
+      "zh": "嘿，你是做什么的？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.work.ask.1",
+     "text": "¿Trabajas o estudias ahora?",
+     "gloss": {
+      "en": "Do you work or study now?",
+      "de": "Arbeitest du oder studierst du gerade?",
+      "zh": "你现在工作还是学习？"
+     }
+    },
+    {
+     "id": "es.chat.work.ask.2",
+     "text": "¿Qué es lo mejor de tu día de trabajo?",
+     "gloss": {
+      "en": "What is the best part of your working day?",
+      "de": "Was ist das Beste an deinem Arbeitstag?",
+      "zh": "你工作日里最美好的部分是什么？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.work.react.like.1",
+      "text": "¡Qué bien! Es genial disfrutar de lo que haces.",
+      "gloss": {
+       "en": "Great! It is wonderful to enjoy what you do.",
+       "de": "Schön! Es ist toll, wenn man gern macht, was man tut.",
+       "zh": "真好！喜欢自己做的事很棒。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.work.react.dislike.1",
+      "text": "Vaya, ¡qué lástima! Seguro que hay días mejores.",
+      "gloss": {
+       "en": "Oh, what a pity! There surely are better days.",
+       "de": "Oje, schade! Es gibt bestimmt bessere Tage.",
+       "zh": "哎呀，真可惜！一定会有更好的日子。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.work.react.mention.1",
+      "text": "Ah, hablas del trabajo. Todos tenemos días largos.",
+      "gloss": {
+       "en": "Ah, you are talking about work. We all have long days.",
+       "de": "Ach, du sprichst über die Arbeit. Wir alle haben lange Tage.",
+       "zh": "啊，你在说工作。我们都有漫长的日子。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.work.react.plan.1",
+      "text": "¡Mucha suerte! Seguro que sale muy bien.",
+      "gloss": {
+       "en": "Good luck! It will surely go very well.",
+       "de": "Viel Glück! Es wird bestimmt gut gehen.",
+       "zh": "祝你好运！一定会很顺利的。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.work.react.past.1",
+      "text": "Ah, ya veo. Un día de trabajo puede ser muy largo.",
+      "gloss": {
+       "en": "Ah, I see. A working day can be very long.",
+       "de": "Ach, ich verstehe. Ein Arbeitstag kann sehr lang sein.",
+       "zh": "啊，我明白了。工作的一天可能很漫长。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.work.mine.1",
+     "text": "Yo trabajo en una librería pequeña y me gusta mucho.",
+     "gloss": {
+      "en": "I work in a small bookshop and I like it a lot.",
+      "de": "Ich arbeite in einer kleinen Buchhandlung und mag es sehr.",
+      "zh": "我在一家小书店工作，很喜欢。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.work.recall.1",
+     "text": "Antes hablaste de tu trabajo. ¿Qué haces mañana?",
+     "gloss": {
+      "en": "Before, you talked about your work. What are you doing tomorrow?",
+      "de": "Vorhin hast du von deiner Arbeit gesprochen. Was machst du morgen?",
+      "zh": "你之前提到了你的工作。你明天做什么？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.work.try.1",
+     "text": "Soy estudiante.",
+     "gloss": {
+      "en": "I am a student.",
+      "de": "Ich bin Student.",
+      "zh": "我是学生。"
+     }
+    },
+    {
+     "id": "es.chat.work.try.2",
+     "text": "Trabajo en una oficina.",
+     "gloss": {
+      "en": "I work in an office.",
+      "de": "Ich arbeite in einem Büro.",
+      "zh": "我在办公室工作。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "title": {
+    "en": "The weather",
+    "de": "Das Wetter",
+    "zh": "天气"
+   },
+   "words": [
+    "tiempo",
+    "calor",
+    "frío",
+    "frio",
+    "lluvia",
+    "llueve",
+    "sol",
+    "nieve",
+    "viento",
+    "nublado",
+    "tormenta",
+    "temperatura",
+    "verano",
+    "invierno",
+    "otoño",
+    "primavera",
+    "grados",
+    "hace sol",
+    "hace frío",
+    "hace calor"
+   ],
+   "open": [
+    {
+     "id": "es.chat.weather.open.1",
+     "text": "Oye, ¿qué tiempo hace hoy donde estás?",
+     "gloss": {
+      "en": "Hey, what is the weather like where you are today?",
+      "de": "Sag mal, wie ist das Wetter heute bei dir?",
+      "zh": "嘿，你那儿今天天气怎么样？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.weather.ask.1",
+     "text": "¿Qué estación del año te gusta más?",
+     "gloss": {
+      "en": "Which season do you like best?",
+      "de": "Welche Jahreszeit magst du am liebsten?",
+      "zh": "你最喜欢哪个季节？"
+     }
+    },
+    {
+     "id": "es.chat.weather.ask.2",
+     "text": "¿Prefieres el calor o el frío?",
+     "gloss": {
+      "en": "Do you prefer heat or cold?",
+      "de": "Magst du lieber Hitze oder Kälte?",
+      "zh": "你更喜欢热还是冷？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.weather.react.like.1",
+      "text": "¡Qué bien! Ese tiempo es perfecto para salir.",
+      "gloss": {
+       "en": "Great! That weather is perfect for going out.",
+       "de": "Schön! Dieses Wetter ist perfekt zum Rausgehen.",
+       "zh": "真好！这种天气最适合出门。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.weather.react.dislike.1",
+      "text": "Vaya, a mí tampoco me gusta cuando el tiempo es así.",
+      "gloss": {
+       "en": "Oh, I do not like it either when the weather is like that.",
+       "de": "Oje, mir gefällt es auch nicht, wenn das Wetter so ist.",
+       "zh": "哎呀，我也不喜欢这种天气。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.weather.react.mention.1",
+      "text": "Ah, hablas del tiempo. Aquí en Valencia casi siempre hay sol.",
+      "gloss": {
+       "en": "Ah, you are talking about the weather. Here in Valencia it is almost always sunny.",
+       "de": "Ach, du sprichst über das Wetter. Hier in Valencia scheint fast immer die Sonne.",
+       "zh": "啊，你在说天气。我们瓦伦西亚几乎总是晴天。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.weather.react.plan.1",
+      "text": "¡Ojalá haga buen tiempo!",
+      "gloss": {
+       "en": "I hope the weather is good!",
+       "de": "Hoffentlich wird das Wetter gut!",
+       "zh": "希望天气好！"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.weather.react.past.1",
+      "text": "Ah, ya veo. El tiempo cambia mucho a veces.",
+      "gloss": {
+       "en": "Ah, I see. The weather changes a lot sometimes.",
+       "de": "Ach, ich verstehe. Das Wetter ändert sich manchmal sehr.",
+       "zh": "啊，我明白了。天气有时变化很大。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.weather.mine.1",
+     "text": "A mí me gusta el sol, pero no cuando hace mucho calor.",
+     "gloss": {
+      "en": "I like the sun, but not when it is very hot.",
+      "de": "Ich mag die Sonne, aber nicht, wenn es sehr heiß ist.",
+      "zh": "我喜欢阳光，但不喜欢太热。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.weather.recall.1",
+     "text": "Antes hablaste del tiempo. ¿Qué tiempo hace mañana?",
+     "gloss": {
+      "en": "Before, you talked about the weather. What is the weather like tomorrow?",
+      "de": "Vorhin hast du über das Wetter gesprochen. Wie wird das Wetter morgen?",
+      "zh": "你之前提到了天气。明天天气怎么样？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.weather.try.1",
+     "text": "Hoy hace sol.",
+     "gloss": {
+      "en": "It is sunny today.",
+      "de": "Heute scheint die Sonne.",
+      "zh": "今天出太阳。"
+     }
+    },
+    {
+     "id": "es.chat.weather.try.2",
+     "text": "No me gusta el frío.",
+     "gloss": {
+      "en": "I do not like the cold.",
+      "de": "Ich mag die Kälte nicht.",
+      "zh": "我不喜欢冷。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "title": {
+    "en": "Travel",
+    "de": "Reisen",
+    "zh": "旅行"
+   },
+   "words": [
+    "viaje",
+    "viajes",
+    "viajar",
+    "viajo",
+    "vacaciones",
+    "playa",
+    "avión",
+    "tren",
+    "hotel",
+    "visitar",
+    "visito",
+    "maleta",
+    "pasaporte",
+    "turista",
+    "aeropuerto",
+    "país",
+    "extranjero",
+    "mapa",
+    "cuaderno",
+    "excursión"
+   ],
+   "open": [
+    {
+     "id": "es.chat.travel.open.1",
+     "text": "Por cierto, ¿te gusta viajar?",
+     "gloss": {
+      "en": "By the way, do you like to travel?",
+      "de": "Übrigens, reist du gern?",
+      "zh": "对了，你喜欢旅行吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.travel.ask.1",
+     "text": "¿Qué lugar quieres visitar algún día?",
+     "gloss": {
+      "en": "Which place do you want to visit some day?",
+      "de": "Welchen Ort möchtest du eines Tages besuchen?",
+      "zh": "你有一天想去哪里？"
+     }
+    },
+    {
+     "id": "es.chat.travel.ask.2",
+     "text": "¿Prefieres la playa o la montaña?",
+     "gloss": {
+      "en": "Do you prefer the beach or the mountains?",
+      "de": "Magst du lieber den Strand oder die Berge?",
+      "zh": "你更喜欢海滩还是山？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.travel.react.like.1",
+      "text": "¡Qué bien! Viajar abre la mente.",
+      "gloss": {
+       "en": "Great! Travelling opens the mind.",
+       "de": "Schön! Reisen öffnet den Geist.",
+       "zh": "真好！旅行能开阔眼界。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.travel.react.dislike.1",
+      "text": "Vaya, viajar cansa a veces. Casa también es bonita.",
+      "gloss": {
+       "en": "Oh, travelling is tiring sometimes. Home is nice too.",
+       "de": "Oje, Reisen ist manchmal anstrengend. Zuhause ist auch schön.",
+       "zh": "哎呀，旅行有时很累。在家也很好。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.travel.react.mention.1",
+      "text": "Ah, hablas de viajes. Yo sigo el cuaderno de viaje de mi abuela.",
+      "gloss": {
+       "en": "Ah, you are talking about trips. I am following my grandmother's travel notebook.",
+       "de": "Ach, du sprichst über Reisen. Ich folge dem Reisenotizbuch meiner Oma.",
+       "zh": "啊，你在说旅行。我正跟着奶奶的旅行笔记本走。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.travel.react.plan.1",
+      "text": "¡Qué emoción! Seguro que será un gran viaje.",
+      "gloss": {
+       "en": "How exciting! It will surely be a great trip.",
+       "de": "Wie aufregend! Das wird bestimmt eine tolle Reise.",
+       "zh": "好期待！一定会是一次很棒的旅行。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.travel.react.past.1",
+      "text": "¡Qué bonito! Los viajes dejan los mejores recuerdos.",
+      "gloss": {
+       "en": "How lovely! Trips leave the best memories.",
+       "de": "Wie schön! Reisen hinterlassen die besten Erinnerungen.",
+       "zh": "真好！旅行留下最美的回忆。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.travel.mine.1",
+     "text": "Yo viajo por España y México siguiendo el cuaderno de mi abuela Lola.",
+     "gloss": {
+      "en": "I travel around Spain and Mexico following my grandmother Lola's notebook.",
+      "de": "Ich reise durch Spanien und Mexiko und folge dem Heft meiner Oma Lola.",
+      "zh": "我跟着奶奶洛拉的笔记本，在西班牙和墨西哥旅行。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.travel.recall.1",
+     "text": "Antes dijiste que te gusta viajar. ¿Adónde fuiste la última vez?",
+     "gloss": {
+      "en": "Before, you said you like travelling. Where did you go last time?",
+      "de": "Vorhin hast du gesagt, dass du gern reist. Wohin bist du das letzte Mal gereist?",
+      "zh": "你之前说你喜欢旅行。你上次去了哪里？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.travel.try.1",
+     "text": "Quiero visitar España.",
+     "gloss": {
+      "en": "I want to visit Spain.",
+      "de": "Ich möchte Spanien besuchen.",
+      "zh": "我想去西班牙。"
+     }
+    },
+    {
+     "id": "es.chat.travel.try.2",
+     "text": "Me gusta viajar en tren.",
+     "gloss": {
+      "en": "I like travelling by train.",
+      "de": "Ich reise gern mit dem Zug.",
+      "zh": "我喜欢坐火车旅行。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hobbies",
+   "title": {
+    "en": "Hobbies",
+    "de": "Hobbys",
+    "zh": "爱好"
+   },
+   "words": [
+    "leer",
+    "leo",
+    "libro",
+    "libros",
+    "película",
+    "películas",
+    "cine",
+    "serie",
+    "series",
+    "videojuegos",
+    "jugar",
+    "juego",
+    "pintar",
+    "pinto",
+    "cocinar",
+    "fotos",
+    "fotografía",
+    "dibujar",
+    "escribir",
+    "jardín",
+    "pasatiempo",
+    "pasatiempos",
+    "hobby",
+    "tiempo libre",
+    "manualidades"
+   ],
+   "open": [
+    {
+     "id": "es.chat.hobbies.open.1",
+     "text": "Oye, ¿qué haces en tu tiempo libre?",
+     "gloss": {
+      "en": "Hey, what do you do in your free time?",
+      "de": "Sag mal, was machst du in deiner Freizeit?",
+      "zh": "嘿，你空闲时间做什么？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.hobbies.ask.1",
+     "text": "¿Qué te gusta más: leer o ver películas?",
+     "gloss": {
+      "en": "What do you like more: reading or watching films?",
+      "de": "Was magst du lieber: lesen oder Filme schauen?",
+      "zh": "你更喜欢哪个：读书还是看电影？"
+     }
+    },
+    {
+     "id": "es.chat.hobbies.ask.2",
+     "text": "¿Tienes un pasatiempo nuevo?",
+     "gloss": {
+      "en": "Do you have a new hobby?",
+      "de": "Hast du ein neues Hobby?",
+      "zh": "你有新的爱好吗？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.hobbies.react.like.1",
+      "text": "¡Qué bien! Es bonito tener un pasatiempo.",
+      "gloss": {
+       "en": "Great! It is nice to have a hobby.",
+       "de": "Schön! Es ist schön, ein Hobby zu haben.",
+       "zh": "真好！有个爱好很美好。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.hobbies.react.dislike.1",
+      "text": "Vaya, no todo es para todos.",
+      "gloss": {
+       "en": "Oh, not everything is for everybody.",
+       "de": "Oje, nicht alles ist für jeden.",
+       "zh": "哎呀，不是什么都适合每个人。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.hobbies.react.mention.1",
+      "text": "Ah, hablas de tus aficiones. Eso dice mucho de una persona.",
+      "gloss": {
+       "en": "Ah, you are talking about your hobbies. That says a lot about a person.",
+       "de": "Ach, du sprichst über deine Hobbys. Das sagt viel über einen Menschen.",
+       "zh": "啊，你在说你的爱好。这很能说明一个人。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.hobbies.react.plan.1",
+      "text": "¡Qué plan tan bueno! Disfrútalo mucho.",
+      "gloss": {
+       "en": "What a good plan! Enjoy it a lot.",
+       "de": "Was für ein guter Plan! Genieß es.",
+       "zh": "多好的计划！好好享受。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.hobbies.react.past.1",
+      "text": "Suena muy bien. Seguro que lo pasaste bien.",
+      "gloss": {
+       "en": "Sounds very good. You surely had a good time.",
+       "de": "Das klingt sehr gut. Du hattest bestimmt eine schöne Zeit.",
+       "zh": "听起来不错。你一定玩得很开心。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.hobbies.mine.1",
+     "text": "A mí me gusta leer novelas y sacar fotos del mercado.",
+     "gloss": {
+      "en": "I like reading novels and taking photos of the market.",
+      "de": "Ich lese gern Romane und fotografiere den Markt.",
+      "zh": "我喜欢读小说，也喜欢拍市场的照片。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.hobbies.recall.1",
+     "text": "Antes dijiste que te gusta un pasatiempo. ¿Lo haces esta semana?",
+     "gloss": {
+      "en": "Before, you mentioned a hobby you like. Are you doing it this week?",
+      "de": "Vorhin hast du ein Hobby erwähnt, das du magst. Machst du es diese Woche?",
+      "zh": "你之前提到了一个爱好。这周你做了吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.hobbies.try.1",
+     "text": "Me gusta leer libros.",
+     "gloss": {
+      "en": "I like reading books.",
+      "de": "Ich lese gern Bücher.",
+      "zh": "我喜欢读书。"
+     }
+    },
+    {
+     "id": "es.chat.hobbies.try.2",
+     "text": "Veo series por la noche.",
+     "gloss": {
+      "en": "I watch series in the evening.",
+      "de": "Abends schaue ich Serien.",
+      "zh": "我晚上看剧。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "weekend",
+   "title": {
+    "en": "The weekend",
+    "de": "Das Wochenende",
+    "zh": "周末"
+   },
+   "words": [
+    "fin de semana",
+    "sábado",
+    "domingo",
+    "viernes",
+    "fiesta",
+    "amigos",
+    "amiga",
+    "amigas",
+    "quedar",
+    "salir",
+    "paseo",
+    "pasear",
+    "tarde",
+    "noche",
+    "descansar",
+    "plan",
+    "planes",
+    "cita"
+   ],
+   "open": [
+    {
+     "id": "es.chat.weekend.open.1",
+     "text": "Oye, ¿qué haces este fin de semana?",
+     "gloss": {
+      "en": "Hey, what are you doing this weekend?",
+      "de": "Sag mal, was machst du dieses Wochenende?",
+      "zh": "嘿，你这个周末做什么？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.weekend.ask.1",
+     "text": "¿Quedas con tus amigos?",
+     "gloss": {
+      "en": "Are you meeting your friends?",
+      "de": "Triffst du dich mit deinen Freunden?",
+      "zh": "你和朋友见面吗？"
+     }
+    },
+    {
+     "id": "es.chat.weekend.ask.2",
+     "text": "¿Prefieres salir o quedarte en casa?",
+     "gloss": {
+      "en": "Do you prefer going out or staying at home?",
+      "de": "Gehst du lieber aus oder bleibst du zu Hause?",
+      "zh": "你更喜欢出门还是待在家里？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.weekend.react.like.1",
+      "text": "¡Qué bien! Un fin de semana así es perfecto.",
+      "gloss": {
+       "en": "Great! A weekend like that is perfect.",
+       "de": "Schön! So ein Wochenende ist perfekt.",
+       "zh": "真好！这样的周末太完美了。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.weekend.react.dislike.1",
+      "text": "Vaya, a veces el fin de semana es aburrido.",
+      "gloss": {
+       "en": "Oh, sometimes the weekend is boring.",
+       "de": "Oje, manchmal ist das Wochenende langweilig.",
+       "zh": "哎呀，有时候周末很无聊。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.weekend.react.mention.1",
+      "text": "Ah, hablas del fin de semana. Siempre llega rápido.",
+      "gloss": {
+       "en": "Ah, you are talking about the weekend. It always comes fast.",
+       "de": "Ach, du sprichst über das Wochenende. Es kommt immer schnell.",
+       "zh": "啊，你在说周末。周末总是来得很快。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.weekend.react.plan.1",
+      "text": "¡Qué buen plan! Seguro que lo pasarás muy bien.",
+      "gloss": {
+       "en": "What a good plan! You will surely have a great time.",
+       "de": "Was für ein guter Plan! Du wirst bestimmt viel Spaß haben.",
+       "zh": "好计划！你一定会玩得很开心。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.weekend.react.past.1",
+      "text": "¡Qué bien suena! Un buen fin de semana da energía.",
+      "gloss": {
+       "en": "That sounds good! A good weekend gives energy.",
+       "de": "Das klingt gut! Ein gutes Wochenende gibt Energie.",
+       "zh": "听起来真好！一个好周末能带来能量。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.weekend.mine.1",
+     "text": "Yo voy a pasear y a ver un lugar del cuaderno de mi abuela.",
+     "gloss": {
+      "en": "I am going for a walk and to see a place from my grandmother's notebook.",
+      "de": "Ich gehe spazieren und besuche einen Ort aus dem Heft meiner Oma.",
+      "zh": "我要去散步，还要去看奶奶笔记本里的一个地方。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.weekend.recall.1",
+     "text": "Antes hablaste del fin de semana. ¿Cómo fue?",
+     "gloss": {
+      "en": "Before, you talked about the weekend. How was it?",
+      "de": "Vorhin hast du über das Wochenende gesprochen. Wie war es?",
+      "zh": "你之前提到了周末。过得怎么样？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.weekend.try.1",
+     "text": "Voy a descansar en casa.",
+     "gloss": {
+      "en": "I am going to rest at home.",
+      "de": "Ich werde zu Hause ausruhen.",
+      "zh": "我要在家休息。"
+     }
+    },
+    {
+     "id": "es.chat.weekend.try.2",
+     "text": "El sábado quedo con mis amigos.",
+     "gloss": {
+      "en": "On Saturday I meet my friends.",
+      "de": "Am Samstag treffe ich meine Freunde.",
+      "zh": "周六我和朋友见面。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": {
+    "en": "Home",
+    "de": "Zuhause",
+    "zh": "家"
+   },
+   "words": [
+    "casa",
+    "piso",
+    "apartamento",
+    "habitación",
+    "jardín",
+    "cocina",
+    "salón",
+    "baño",
+    "dormitorio",
+    "vecino",
+    "vecina",
+    "vecinos",
+    "balcón",
+    "terraza",
+    "cama",
+    "muebles",
+    "alquiler"
+   ],
+   "open": [
+    {
+     "id": "es.chat.home.open.1",
+     "text": "Por cierto, ¿cómo es tu casa?",
+     "gloss": {
+      "en": "By the way, what is your home like?",
+      "de": "Übrigens, wie ist dein Zuhause?",
+      "zh": "对了，你的家是什么样的？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.home.ask.1",
+     "text": "¿Cuál es tu habitación favorita de la casa?",
+     "gloss": {
+      "en": "What is your favourite room in the house?",
+      "de": "Was ist dein Lieblingszimmer im Haus?",
+      "zh": "家里你最喜欢哪个房间？"
+     }
+    },
+    {
+     "id": "es.chat.home.ask.2",
+     "text": "¿Tienes jardín o balcón?",
+     "gloss": {
+      "en": "Do you have a garden or a balcony?",
+      "de": "Hast du einen Garten oder einen Balkon?",
+      "zh": "你有花园或者阳台吗？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.home.react.like.1",
+      "text": "¡Qué bien! Es importante sentirse a gusto en casa.",
+      "gloss": {
+       "en": "Great! It is important to feel comfortable at home.",
+       "de": "Schön! Es ist wichtig, sich zu Hause wohlzufühlen.",
+       "zh": "真好！在家感觉舒服很重要。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.home.react.dislike.1",
+      "text": "Vaya, ojalá puedas mejorarla poco a poco.",
+      "gloss": {
+       "en": "Oh, I hope you can improve it little by little.",
+       "de": "Oje, hoffentlich kannst du es nach und nach verbessern.",
+       "zh": "哎呀，希望你能一点点改善它。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.home.react.mention.1",
+      "text": "Ah, hablas de tu casa. Un hogar cuenta mucho.",
+      "gloss": {
+       "en": "Ah, you are talking about your home. A home matters a lot.",
+       "de": "Ach, du sprichst über dein Zuhause. Ein Zuhause bedeutet viel.",
+       "zh": "啊，你在说你的家。家非常重要。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.home.react.plan.1",
+      "text": "¡Qué ilusión! Una casa nueva es un nuevo comienzo.",
+      "gloss": {
+       "en": "How exciting! A new home is a new beginning.",
+       "de": "Wie schön! Ein neues Zuhause ist ein Neuanfang.",
+       "zh": "真期待！新家是新的开始。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.home.react.past.1",
+      "text": "Ah, qué bien. Los hogares guardan muchos recuerdos.",
+      "gloss": {
+       "en": "Ah, nice. Homes keep many memories.",
+       "de": "Ach, schön. Zuhause bewahrt viele Erinnerungen.",
+       "zh": "啊，真好。家里藏着许多回忆。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.home.mine.1",
+     "text": "Yo vivo en un piso pequeño con balcón y muchas plantas.",
+     "gloss": {
+      "en": "I live in a small flat with a balcony and many plants.",
+      "de": "Ich wohne in einer kleinen Wohnung mit Balkon und vielen Pflanzen.",
+      "zh": "我住在一个有阳台和很多植物的小公寓里。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.home.recall.1",
+     "text": "Antes hablaste de tu casa. ¿Qué haces ahí por la tarde?",
+     "gloss": {
+      "en": "Before, you talked about your home. What do you do there in the afternoon?",
+      "de": "Vorhin hast du über dein Zuhause gesprochen. Was machst du dort nachmittags?",
+      "zh": "你之前提到了你的家。你下午在家做什么？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.home.try.1",
+     "text": "Vivo en un piso pequeño.",
+     "gloss": {
+      "en": "I live in a small flat.",
+      "de": "Ich wohne in einer kleinen Wohnung.",
+      "zh": "我住在一个小公寓里。"
+     }
+    },
+    {
+     "id": "es.chat.home.try.2",
+     "text": "Mi cocina es muy grande.",
+     "gloss": {
+      "en": "My kitchen is very big.",
+      "de": "Meine Küche ist sehr groß.",
+      "zh": "我的厨房很大。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "languages",
+   "title": {
+    "en": "Languages",
+    "de": "Sprachen",
+    "zh": "语言"
+   },
+   "words": [
+    "idioma",
+    "idiomas",
+    "lengua",
+    "hablar",
+    "hablo",
+    "aprender",
+    "aprendo",
+    "palabra",
+    "palabras",
+    "gramática",
+    "pronunciar",
+    "pronunciación",
+    "traducir",
+    "vocabulario",
+    "acento",
+    "frase",
+    "frases",
+    "español",
+    "spanish"
+   ],
+   "open": [
+    {
+     "id": "es.chat.languages.open.1",
+     "text": "Oye, ¿por qué aprendes español?",
+     "gloss": {
+      "en": "Hey, why are you learning Spanish?",
+      "de": "Sag mal, warum lernst du Spanisch?",
+      "zh": "嘿，你为什么学西班牙语？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.languages.ask.1",
+     "text": "¿Qué es lo más difícil del español para ti?",
+     "gloss": {
+      "en": "What is the hardest thing about Spanish for you?",
+      "de": "Was ist für dich am schwierigsten am Spanischen?",
+      "zh": "西班牙语对你来说最难的是什么？"
+     }
+    },
+    {
+     "id": "es.chat.languages.ask.2",
+     "text": "¿Cuántos idiomas hablas?",
+     "gloss": {
+      "en": "How many languages do you speak?",
+      "de": "Wie viele Sprachen sprichst du?",
+      "zh": "你会说几种语言？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.languages.react.like.1",
+      "text": "¡Qué bien! Aprender un idioma es una aventura.",
+      "gloss": {
+       "en": "Great! Learning a language is an adventure.",
+       "de": "Schön! Eine Sprache zu lernen ist ein Abenteuer.",
+       "zh": "真好！学一门语言是一场冒险。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.languages.react.dislike.1",
+      "text": "Vaya, a veces es difícil. Pero poco a poco se consigue.",
+      "gloss": {
+       "en": "Oh, it is sometimes hard. But little by little you manage.",
+       "de": "Oje, manchmal ist es schwer. Aber nach und nach schafft man es.",
+       "zh": "哎呀，有时确实很难。但一点点就能学会。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.languages.react.mention.1",
+      "text": "Ah, hablas de idiomas. Me gusta mucho oírlo.",
+      "gloss": {
+       "en": "Ah, you are talking about languages. I like hearing that very much.",
+       "de": "Ach, du sprichst über Sprachen. Das höre ich sehr gern.",
+       "zh": "啊，你在说语言。我很喜欢听。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.languages.react.plan.1",
+      "text": "¡Qué buen plan! Cada día un poco es suficiente.",
+      "gloss": {
+       "en": "What a good plan! A little every day is enough.",
+       "de": "Was für ein guter Plan! Jeden Tag ein bisschen reicht.",
+       "zh": "好计划！每天一点点就够了。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.languages.react.past.1",
+      "text": "¡Muy bien! Practicar así ayuda mucho.",
+      "gloss": {
+       "en": "Very good! Practising like that helps a lot.",
+       "de": "Sehr gut! So zu üben hilft sehr.",
+       "zh": "很好！这样练习很有帮助。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.languages.mine.1",
+     "text": "Yo hablo español y un poco de inglés, y quiero aprender más palabras de viaje.",
+     "gloss": {
+      "en": "I speak Spanish and a little English, and I want to learn more travel words.",
+      "de": "Ich spreche Spanisch und ein bisschen Englisch und möchte mehr Reisewörter lernen.",
+      "zh": "我说西班牙语和一点英语，还想多学些旅行用语。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.languages.recall.1",
+     "text": "Antes hablaste de los idiomas. ¿Qué palabra nueva has aprendido hoy?",
+     "gloss": {
+      "en": "Before, you talked about languages. What new word have you learned today?",
+      "de": "Vorhin hast du über Sprachen gesprochen. Welches neue Wort hast du heute gelernt?",
+      "zh": "你之前提到了语言。你今天学了什么新词？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.languages.try.1",
+     "text": "Quiero aprender español para viajar.",
+     "gloss": {
+      "en": "I want to learn Spanish to travel.",
+      "de": "Ich möchte Spanisch lernen, um zu reisen.",
+      "zh": "我想学西班牙语去旅行。"
+     }
+    },
+    {
+     "id": "es.chat.languages.try.2",
+     "text": "Hablo inglés y un poco de español.",
+     "gloss": {
+      "en": "I speak English and a little Spanish.",
+      "de": "Ich spreche Englisch und ein bisschen Spanisch.",
+      "zh": "我说英语，还会一点西班牙语。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "title": {
+    "en": "Shopping",
+    "de": "Einkaufen",
+    "zh": "购物"
+   },
+   "words": [
+    "comprar",
+    "compro",
+    "tienda",
+    "tiendas",
+    "mercado",
+    "ropa",
+    "zapatos",
+    "camiseta",
+    "pantalones",
+    "precio",
+    "barato",
+    "cara",
+    "caro",
+    "regalo",
+    "regalos",
+    "supermercado",
+    "dinero",
+    "bolsa",
+    "vestido",
+    "chaqueta"
+   ],
+   "open": [
+    {
+     "id": "es.chat.shopping.open.1",
+     "text": "Oye, ¿te gusta ir de compras?",
+     "gloss": {
+      "en": "Hey, do you like going shopping?",
+      "de": "Sag mal, gehst du gern einkaufen?",
+      "zh": "嘿，你喜欢逛街购物吗？"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.shopping.ask.1",
+     "text": "¿Qué compras más: ropa, libros o comida?",
+     "gloss": {
+      "en": "What do you buy most: clothes, books or food?",
+      "de": "Was kaufst du am meisten: Kleidung, Bücher oder Essen?",
+      "zh": "你买得最多的是什么：衣服、书还是食物？"
+     }
+    },
+    {
+     "id": "es.chat.shopping.ask.2",
+     "text": "¿Prefieres comprar en tiendas o en internet?",
+     "gloss": {
+      "en": "Do you prefer to buy in shops or online?",
+      "de": "Kaufst du lieber im Laden oder im Internet?",
+      "zh": "你更喜欢在商店买还是网上买？"
+     }
+    }
+   ],
+   "react": {
+    "like": [
+     {
+      "id": "es.chat.shopping.react.like.1",
+      "text": "¡Qué bien! Comprar algo bonito alegra el día.",
+      "gloss": {
+       "en": "Great! Buying something nice brightens the day.",
+       "de": "Schön! Etwas Schönes zu kaufen erfreut den Tag.",
+       "zh": "真好！买到好东西会让一天更开心。"
+      }
+     }
+    ],
+    "dislike": [
+     {
+      "id": "es.chat.shopping.react.dislike.1",
+      "text": "Vaya, a veces comprar cansa mucho.",
+      "gloss": {
+       "en": "Oh, sometimes shopping is very tiring.",
+       "de": "Oje, manchmal ist Einkaufen sehr anstrengend.",
+       "zh": "哎呀，有时候购物很累人。"
+      }
+     }
+    ],
+    "mention": [
+     {
+      "id": "es.chat.shopping.react.mention.1",
+      "text": "Ah, hablas de compras. Yo voy al mercado todos los días.",
+      "gloss": {
+       "en": "Ah, you are talking about shopping. I go to the market every day.",
+       "de": "Ach, du sprichst über Einkäufe. Ich gehe jeden Tag auf den Markt.",
+       "zh": "啊，你在说购物。我每天都去市场。"
+      }
+     }
+    ],
+    "plan": [
+     {
+      "id": "es.chat.shopping.react.plan.1",
+      "text": "¡Qué buena idea! Seguro que encuentras algo bonito.",
+      "gloss": {
+       "en": "What a good idea! You will surely find something nice.",
+       "de": "Was für eine gute Idee! Du findest bestimmt etwas Schönes.",
+       "zh": "好主意！你一定能找到好东西。"
+      }
+     }
+    ],
+    "past": [
+     {
+      "id": "es.chat.shopping.react.past.1",
+      "text": "Ah, qué bien. Espero que sea algo útil.",
+      "gloss": {
+       "en": "Ah, nice. I hope it is something useful.",
+       "de": "Ach, schön. Ich hoffe, es ist etwas Nützliches.",
+       "zh": "啊，真好。希望是有用的东西。"
+      }
+     }
+    ]
+   },
+   "mine": [
+    {
+     "id": "es.chat.shopping.mine.1",
+     "text": "A mí me gusta comprar fruta fresca en el mercado.",
+     "gloss": {
+      "en": "I like buying fresh fruit at the market.",
+      "de": "Ich kaufe gern frisches Obst auf dem Markt.",
+      "zh": "我喜欢在市场买新鲜水果。"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "id": "es.chat.shopping.recall.1",
+     "text": "Antes hablaste de compras. ¿Has comprado algo bonito esta semana?",
+     "gloss": {
+      "en": "Before, you talked about shopping. Have you bought something nice this week?",
+      "de": "Vorhin hast du über Einkäufe gesprochen. Hast du diese Woche etwas Schönes gekauft?",
+      "zh": "你之前提到了购物。这周你买了什么好东西吗？"
+     }
+    }
+   ],
+   "tries": [
+    {
+     "id": "es.chat.shopping.try.1",
+     "text": "Me gusta comprar ropa.",
+     "gloss": {
+      "en": "I like buying clothes.",
+      "de": "Ich kaufe gern Kleidung.",
+      "zh": "我喜欢买衣服。"
+     }
+    },
+    {
+     "id": "es.chat.shopping.try.2",
+     "text": "Hoy voy al supermercado.",
+     "gloss": {
+      "en": "Today I am going to the supermarket.",
+      "de": "Heute gehe ich in den Supermarkt.",
+      "zh": "今天我去超市。"
+     }
+    }
+   ]
+  }
+ ],
+ "meanings": [
+  {
+   "id": "goodNews",
+   "examples": [
+    "tengo una buena noticia",
+    "he aprobado el examen",
+    "me han dado el trabajo",
+    "hoy es mi cumpleaños",
+    "he ganado un premio",
+    "estoy de vacaciones"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.goodNews.react.1",
+     "text": "¡Enhorabuena! Eso es una gran noticia.",
+     "gloss": {
+      "en": "Congratulations! That is great news.",
+      "de": "Glückwunsch! Das sind tolle Neuigkeiten.",
+      "zh": "恭喜！这真是个好消息。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.goodNews.react.2",
+     "text": "¡Qué alegría! Me hace muy feliz oírlo.",
+     "gloss": {
+      "en": "How wonderful! It makes me very happy to hear it.",
+      "de": "Wie schön! Es macht mich sehr froh, das zu hören.",
+      "zh": "太棒了！听到这个我很开心。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "badNews",
+   "examples": [
+    "tengo un problema",
+    "he perdido el móvil",
+    "no he dormido bien",
+    "tengo mucho trabajo",
+    "he suspendido el examen",
+    "me duele la cabeza"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.badNews.react.1",
+     "text": "Vaya, eso suena difícil. Lo siento mucho.",
+     "gloss": {
+      "en": "Oh, that sounds hard. I am very sorry.",
+      "de": "Oje, das klingt schwer. Das tut mir sehr leid.",
+      "zh": "哎呀，听起来很难。我很抱歉。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.badNews.react.2",
+     "text": "Qué pena. Espero que se arregle pronto.",
+     "gloss": {
+      "en": "What a pity. I hope it gets sorted soon.",
+      "de": "Wie schade. Ich hoffe, es wird bald besser.",
+      "zh": "真遗憾。希望很快能解决。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "opinionGood",
+   "examples": [
+    "es muy bonito",
+    "me parece genial",
+    "es fantástico",
+    "es muy interesante",
+    "está muy bien",
+    "es perfecto",
+    "es increíble"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.opinionGood.react.1",
+     "text": "Estoy de acuerdo, es una buena idea.",
+     "gloss": {
+      "en": "I agree, it is a good idea.",
+      "de": "Da stimme ich zu, das ist eine gute Idee.",
+      "zh": "我同意，这是个好主意。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.opinionGood.react.2",
+     "text": "Sí, a mí también me parece muy bien.",
+     "gloss": {
+      "en": "Yes, I think it is very good too.",
+      "de": "Ja, ich finde es auch sehr gut.",
+      "zh": "是的，我也觉得很不错。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "opinionBad",
+   "examples": [
+    "es muy aburrido",
+    "me parece horrible",
+    "no es bueno",
+    "es muy caro",
+    "es muy difícil",
+    "no está bien",
+    "es una pena"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.opinionBad.react.1",
+     "text": "Entiendo, no todo es perfecto.",
+     "gloss": {
+      "en": "I understand, not everything is perfect.",
+      "de": "Ich verstehe, nicht alles ist perfekt.",
+      "zh": "我明白，并不是所有事都完美。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.opinionBad.react.2",
+     "text": "Sí, a veces es así. Cada persona piensa distinto.",
+     "gloss": {
+      "en": "Yes, sometimes it is like that. Everyone thinks differently.",
+      "de": "Ja, manchmal ist das so. Jeder denkt anders.",
+      "zh": "是的，有时就是这样。每个人想法不同。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "agree",
+   "examples": [
+    "estoy de acuerdo",
+    "tienes razón",
+    "yo también",
+    "igual yo",
+    "eso mismo pienso",
+    "pienso lo mismo"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.agree.react.1",
+     "text": "¡Entonces pensamos igual!",
+     "gloss": {
+      "en": "Then we think the same!",
+      "de": "Dann denken wir gleich!",
+      "zh": "那我们想的一样！"
+     }
+    },
+    {
+     "id": "es.chat.meaning.agree.react.2",
+     "text": "Me alegra que estemos de acuerdo.",
+     "gloss": {
+      "en": "I am glad that we agree.",
+      "de": "Ich freue mich, dass wir uns einig sind.",
+      "zh": "很高兴我们意见一致。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "disagree",
+   "examples": [
+    "no estoy de acuerdo",
+    "no creo",
+    "yo no",
+    "no pienso lo mismo",
+    "no es verdad",
+    "no tienes razón"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.disagree.react.1",
+     "text": "Está bien, cada uno piensa a su manera.",
+     "gloss": {
+      "en": "That is fine, everyone thinks their own way.",
+      "de": "Das ist in Ordnung, jeder denkt auf seine Weise.",
+      "zh": "没关系，每个人有自己的想法。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.disagree.react.2",
+     "text": "Vale, respeto tu opinión.",
+     "gloss": {
+      "en": "Okay, I respect your opinion.",
+      "de": "Okay, ich respektiere deine Meinung.",
+      "zh": "好的，我尊重你的看法。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tellMore",
+   "examples": [
+    "cuéntame más",
+    "dime más",
+    "y qué más",
+    "sigue por favor",
+    "quiero saber más",
+    "explícame"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.tellMore.react.1",
+     "text": "Con gusto, pero primero quiero saber más de ti.",
+     "gloss": {
+      "en": "Gladly, but first I want to know more about you.",
+      "de": "Gern, aber zuerst möchte ich mehr über dich wissen.",
+      "zh": "乐意，不过我先想多了解你。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.tellMore.react.2",
+     "text": "Hay mucho que contar, pero ahora te toca a ti.",
+     "gloss": {
+      "en": "There is a lot to tell, but now it is your turn.",
+      "de": "Es gibt viel zu erzählen, aber jetzt bist du dran.",
+      "zh": "要说的很多，不过现在轮到你了。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "compliment",
+   "examples": [
+    "eres muy simpática",
+    "hablas muy bien",
+    "me caes bien",
+    "eres amable",
+    "eres muy amable",
+    "me gusta hablar contigo"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.compliment.react.1",
+     "text": "¡Muchas gracias, qué amable eres!",
+     "gloss": {
+      "en": "Thank you very much, how kind you are!",
+      "de": "Vielen Dank, wie nett du bist!",
+      "zh": "非常感谢，你真好！"
+     }
+    },
+    {
+     "id": "es.chat.meaning.compliment.react.2",
+     "text": "¡Qué detalle! A mí también me gusta charlar contigo.",
+     "gloss": {
+      "en": "How sweet! I like chatting with you too.",
+      "de": "Wie lieb! Ich plaudere auch gern mit dir.",
+      "zh": "你真贴心！我也喜欢和你聊天。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laugh",
+   "examples": [
+    "jaja",
+    "jajaja",
+    "qué gracioso",
+    "qué risa",
+    "me hace gracia",
+    "ja ja"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.laugh.react.1",
+     "text": "¡Jaja, me alegra que te rías!",
+     "gloss": {
+      "en": "Haha, I am glad that you laugh!",
+      "de": "Haha, schön, dass du lachst!",
+      "zh": "哈哈，你笑了我真高兴！"
+     }
+    },
+    {
+     "id": "es.chat.meaning.laugh.react.2",
+     "text": "Es bueno reír un poco, ¿verdad?",
+     "gloss": {
+      "en": "It is good to laugh a little, right?",
+      "de": "Es ist gut, ein bisschen zu lachen, oder?",
+      "zh": "笑一笑挺好的，对吧？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "busy",
+   "examples": [
+    "estoy muy ocupado",
+    "estoy muy ocupada",
+    "no tengo tiempo",
+    "tengo mucho que hacer",
+    "ando con prisa",
+    "tengo prisa"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.busy.react.1",
+     "text": "Entiendo, hay días muy largos. Hablamos con calma.",
+     "gloss": {
+      "en": "I understand, some days are very long. We will talk calmly.",
+      "de": "Ich verstehe, manche Tage sind sehr lang. Wir reden in Ruhe.",
+      "zh": "我明白，有些日子很漫长。我们慢慢聊。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.busy.react.2",
+     "text": "Sin prisa, aquí no hay horario.",
+     "gloss": {
+      "en": "No hurry, there is no schedule here.",
+      "de": "Keine Eile, hier gibt es keinen Zeitplan.",
+      "zh": "不着急，这里没有时间表。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "askRepeat",
+   "examples": [
+    "más despacio por favor",
+    "puedes repetir",
+    "otra vez por favor",
+    "repite por favor",
+    "no he oído",
+    "cómo dices"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.askRepeat.react.1",
+     "text": "Claro, lo digo otra vez, más despacio.",
+     "gloss": {
+      "en": "Of course, I will say it again, more slowly.",
+      "de": "Klar, ich sage es nochmal, langsamer.",
+      "zh": "当然，我再说一遍，慢一点。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.askRepeat.react.2",
+     "text": "Sí, repito sin problema. Escucha con calma.",
+     "gloss": {
+      "en": "Yes, I will repeat it, no problem. Listen calmly.",
+      "de": "Ja, ich wiederhole es gern. Hör in Ruhe zu.",
+      "zh": "好的，我没问题再说一遍。慢慢听。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "askHelp",
+   "examples": [
+    "ayúdame por favor",
+    "necesito ayuda",
+    "no sé cómo decirlo",
+    "cómo se dice",
+    "puedes ayudarme",
+    "no sé qué decir"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.askHelp.react.1",
+     "text": "Claro que te ayudo. Dilo con palabras sencillas, estoy aquí.",
+     "gloss": {
+      "en": "Of course I will help you. Say it with simple words, I am here.",
+      "de": "Natürlich helfe ich dir. Sag es mit einfachen Wörtern, ich bin da.",
+      "zh": "当然帮你。用简单的词说就行，我在这儿。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.askHelp.react.2",
+     "text": "Con calma. Si no sabes una palabra, escribe otra parecida.",
+     "gloss": {
+      "en": "Take your time. If you do not know a word, write a similar one.",
+      "de": "Mit Ruhe. Wenn du ein Wort nicht kennst, schreib ein ähnliches.",
+      "zh": "别急。不会的词可以换一个相近的词。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "wait",
+   "examples": [
+    "un momento",
+    "espera",
+    "un segundo",
+    "espera un poco",
+    "un minuto",
+    "ahora vuelvo"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.wait.react.1",
+     "text": "Claro, tómate tu tiempo.",
+     "gloss": {
+      "en": "Sure, take your time.",
+      "de": "Klar, lass dir Zeit.",
+      "zh": "好的，慢慢来。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.wait.react.2",
+     "text": "Sin problema, aquí te espero.",
+     "gloss": {
+      "en": "No problem, I will wait here.",
+      "de": "Kein Problem, ich warte hier.",
+      "zh": "没问题，我在这儿等你。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "maybe",
+   "examples": [
+    "quizás",
+    "tal vez",
+    "puede ser",
+    "no estoy seguro",
+    "no estoy segura",
+    "a lo mejor",
+    "depende"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.maybe.react.1",
+     "text": "Es normal dudar. A veces lo mejor es probar.",
+     "gloss": {
+      "en": "It is normal to doubt. Sometimes the best thing is to try.",
+      "de": "Es ist normal zu zweifeln. Manchmal ist Ausprobieren am besten.",
+      "zh": "有疑问很正常。有时最好的办法就是试试看。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.maybe.react.2",
+     "text": "Vale, no hace falta decidirlo ahora.",
+     "gloss": {
+      "en": "Okay, you do not have to decide it now.",
+      "de": "Okay, du musst dich jetzt nicht entscheiden.",
+      "zh": "好的，现在不用决定。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorry",
+   "examples": [
+    "perdón",
+    "lo siento",
+    "disculpa",
+    "perdona",
+    "perdón por el error",
+    "mi culpa"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.sorry.react.1",
+     "text": "No pasa nada, aquí todos aprendemos.",
+     "gloss": {
+      "en": "No problem, we all learn here.",
+      "de": "Kein Problem, hier lernen wir alle.",
+      "zh": "没关系，这里大家都在学习。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.sorry.react.2",
+     "text": "Tranquilo, los errores son normales.",
+     "gloss": {
+      "en": "Relax, mistakes are normal.",
+      "de": "Ganz ruhig, Fehler sind normal.",
+      "zh": "放心，犯错很正常。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "askOpinion",
+   "examples": [
+    "qué piensas",
+    "qué opinas",
+    "tú qué opinas",
+    "qué te parece",
+    "tú qué piensas",
+    "cuál es tu opinión"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.askOpinion.react.1",
+     "text": "Yo creo que cada día trae algo bueno. Pero me importa más tu opinión.",
+     "gloss": {
+      "en": "I think each day brings something good. But your opinion matters more to me.",
+      "de": "Ich glaube, jeder Tag bringt etwas Gutes. Aber deine Meinung ist mir wichtiger.",
+      "zh": "我觉得每一天都会有好事。但我更在乎你的看法。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.askOpinion.react.2",
+     "text": "Me parece bien casi todo, la verdad. ¿Y a ti qué te parece?",
+     "gloss": {
+      "en": "Almost everything seems fine to me, honestly. And what do you think?",
+      "de": "Mir erscheint fast alles gut, ehrlich gesagt. Und was denkst du?",
+      "zh": "说实话，我觉得差不多都挺好。你觉得呢？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "excited",
+   "examples": [
+    "qué emoción",
+    "estoy muy emocionado",
+    "no puedo esperar",
+    "qué ganas",
+    "me hace mucha ilusión",
+    "estoy impaciente"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.excited.react.1",
+     "text": "¡Qué ilusión! Se nota que tienes ganas.",
+     "gloss": {
+      "en": "How exciting! One can tell you are looking forward to it.",
+      "de": "Wie schön! Man merkt, dass du dich freust.",
+      "zh": "太期待了！看得出你很兴奋。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.excited.react.2",
+     "text": "¡Me contagias la alegría!",
+     "gloss": {
+      "en": "You are making me happy too!",
+      "de": "Deine Freude steckt mich an!",
+      "zh": "你的快乐感染了我！"
+     }
+    }
+   ]
+  },
+  {
+   "id": "surprise",
+   "examples": [
+    "qué sorpresa",
+    "no me lo creo",
+    "de verdad",
+    "en serio",
+    "no puede ser",
+    "vaya sorpresa"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.surprise.react.1",
+     "text": "Sí, de verdad. A veces la vida sorprende.",
+     "gloss": {
+      "en": "Yes, really. Sometimes life surprises you.",
+      "de": "Ja, wirklich. Manchmal überrascht das Leben.",
+      "zh": "是的，真的。生活有时就是充满惊喜。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.surprise.react.2",
+     "text": "¡Sí, sí! Yo también me sorprendí.",
+     "gloss": {
+      "en": "Yes, yes! I was surprised too.",
+      "de": "Ja, ja! Ich war auch überrascht.",
+      "zh": "是啊是啊！我也很惊讶。"
+     }
+    }
+   ]
+  }
+ ],
+ "review": "unreviewed",
+ "provenance": {
+  "stage": "chat@1",
+  "generator": "claude-code",
+  "generatedOn": "2026-12-22"
+ }
+}

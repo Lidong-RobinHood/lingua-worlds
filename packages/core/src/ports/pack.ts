@@ -269,6 +269,7 @@ export interface InputMethod {
 import type { CoreErrorGroup, FewShot, Persona, RegisterLevel } from '../prompts/shared';
 import type { SpeechData } from '../ai/SpeechGrading';
 import type { PackDialogues } from '../tutor/types';
+import type { PackChat } from '../tutor/chatTypes';
 
 /** §3.14 writing task card (UI_SPEC §3.7): situation + register target; `modelAnswer` feeds the offline path. */
 export interface WritingTaskDef {
@@ -406,6 +407,10 @@ export interface LanguagePack {
    *  demand with the pack download. Every line is authored target language with glosses (and a clip); the engine
    *  never invents text. Optional. */
   dialogues?: { load(): Promise<PackDialogues> };
+  /** ADR-0098 (LANGUAGE_PACK_SPEC §3.19): the data of the built-in small talk ("Chat freely"): persona = the pack's story guide, a fact
+   *  sheet, about 15 topics with word forms and prepared lines, general meanings with example lines. Loaded on demand (a hosted
+   *  static file, not precached). Optional; a pack without it has no built-in free chat. */
+  chat?: { load(): Promise<PackChat> };
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */
