@@ -1,0 +1,872 @@
+{
+ "version": 1,
+ "topic": "music",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "chanson-preferee",
+   "level": "A1",
+   "title": [
+    "Une chanson",
+    "A song",
+    "Ein Lied",
+    "一首歌"
+   ],
+   "opener": {
+    "examples": [
+     "j'adore cette chanson",
+     "ma chanson préférée est française",
+     "j'écoute une chanson en boucle",
+     "j'aime la musique",
+     "j'écoute de la musique tous les jours",
+     "j'ai une chanson préférée",
+     "j'aime cette chanson",
+     "je réécoute toujours la même chanson",
+     "j'ai découvert une chanson"
+    ],
+    "react": [
+     [
+      "Ah, laquelle !",
+      "Ah, which one!",
+      "Ah, welches!",
+      "啊，是哪一首！"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "On ne peut pas aimer toutes les chansons, heureusement.",
+      "You cannot like all songs, luckily.",
+      "Man kann nicht alle Lieder mögen, zum Glück.",
+      "没法喜欢所有的歌，这倒是好事。"
+     ]
+    ],
+    "keys": [
+     [
+      "chanson",
+      "chansons",
+      "musique",
+      "morceau"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu l’écoutes souvent ?",
+       "Do you listen to it often?",
+       "Hörst du es oft?",
+       "你经常听吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu la réécoutes souvent, cette chanson ?",
+       "Do you listen to that song again often?",
+       "Hörst du dieses Lied oft wieder?",
+       "这首歌你常常重听吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "examples": [
+        "oui",
+        "souvent",
+        "très souvent",
+        "tous les jours",
+        "en boucle",
+        "tout le temps",
+        "chaque jour",
+        "oui, tous les jours",
+        "oui, en boucle",
+        "sans arrêt",
+        "oui, souvent",
+        "presque tous les jours"
+       ],
+       "react": [
+        [
+         "En boucle, ça veut dire que c’est la bonne.",
+         "On repeat means it is the one.",
+         "In Dauerschleife heißt, es ist das richtige.",
+         "单曲循环，说明就是它了。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "seldom",
+       "examples": [
+        "non",
+        "rarement",
+        "parfois",
+        "de temps en temps",
+        "pas souvent",
+        "peu",
+        "une fois par semaine",
+        "quand j'y pense",
+        "de temps à autre",
+        "pas tous les jours",
+        "seulement le soir",
+        "rarement, mais je l'aime"
+       ],
+       "react": [
+        [
+         "Tu la gardes pour certains jours, ah ouais.",
+         "You keep it for certain days, I see.",
+         "Du hebst sie dir für bestimmte Tage auf, ach so.",
+         "留着特定的日子才听，原来如此。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je réécoute la même chanson toute une semaine.",
+       "I listen to the same song all week.",
+       "Ich höre dasselbe Lied eine ganze Woche lang.",
+       "我会把同一首歌听上整整一周。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, un refrain, et je sens la cuisine de Jeanne.",
+       "One chorus and I smell Jeanne’s kitchen.",
+       "Ein Refrain, und ich rieche Jeannes Küche.",
+       "一段副歌，我就闻到珍妮的厨房。"
+      ],
+      [
+       "Je note, je l’entends presque d’ici.",
+       "I note it, I almost hear it from here.",
+       "Das merke ich mir, ich höre es fast von hier.",
+       "我记下了，仿佛已经听见了。"
+      ],
+      [
+       "Moi, la mienne, je la chante en faisant la vaisselle.",
+       "Mine, I sing while doing the dishes.",
+       "Meins singe ich beim Abwasch.",
+       "我的那首，洗碗时就唱。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Elle te rappelle quelque chose ?",
+       "Does it remind you of something?",
+       "Erinnert es dich an etwas?",
+       "它让你想起什么吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Cette chanson, elle évoque un souvenir ?",
+       "Does that song evoke a memory?",
+       "Weckt dieses Lied eine Erinnerung?",
+       "这首歌让你想起什么往事吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, un voyage",
+        "oui, un été",
+        "oui, une personne",
+        "oui, un moment",
+        "oui, mon enfance",
+        "oui, des vacances",
+        "oui, un ami",
+        "oui, une fête",
+        "oui, un souvenir",
+        "oui, un film"
+       ],
+       "react": [
+        [
+         "Ah, tu as ton souvenir.",
+         "Ah, you have your memory.",
+         "Ah, du hast deine Erinnerung.",
+         "啊，你有你的回忆。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "rien de spécial",
+        "pas vraiment",
+        "non, juste le plaisir",
+        "non, juste la musique",
+        "juste la mélodie",
+        "non, j'aime la mélodie",
+        "j'aime juste la mélodie",
+        "non, c'est tout",
+        "non, je ne sais pas"
+       ],
+       "react": [
+        [
+         "Juste le plaisir.",
+         "Just the pleasure.",
+         "Nur die Freude.",
+         "只为喜欢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Oui, un été chez ma grand-mère, avec la radio dans la cuisine.",
+       "Yes, a summer at my grandmother’s, with the radio in the kitchen.",
+       "Ja, einen Sommer bei meiner Oma, mit dem Radio in der Küche.",
+       "想起，是在奶奶家过的一个夏天，厨房里放着收音机。"
+      ]
+     ],
+     "taken": [
+      [
+       "Les souvenirs arrivent parfois par un seul refrain.",
+       "Memories sometimes arrive with a single chorus.",
+       "Erinnerungen kommen manchmal mit einem einzigen Refrain.",
+       "回忆有时只靠一句副歌就涌来了。"
+      ],
+      [
+       "Moi, celle de Jeanne, elle la fredonnait en cuisine.",
+       "Mine is the one Jeanne hummed in the kitchen.",
+       "Meins ist das, das Jeanne in der Küche summte.",
+       "我的那首是珍妮在厨房哼的。"
+      ],
+      [
+       "Une chanson, ça raconte plus que les paroles.",
+       "A song tells more than the words.",
+       "Ein Lied erzählt mehr als die Worte.",
+       "一首歌，讲述的比歌词多。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jouer-instrument",
+   "level": "A2",
+   "title": [
+    "Un instrument",
+    "An instrument",
+    "Ein Instrument",
+    "一件乐器"
+   ],
+   "opener": {
+    "examples": [
+     "je joue de la guitare",
+     "je joue du piano",
+     "je joue du violon",
+     "je joue un peu de flûte",
+     "je joue de la batterie",
+     "je joue d'un instrument",
+     "je joue de la trompette",
+     "je joue du saxophone",
+     "je joue de l'accordéon",
+     "je joue de la musique"
+    ],
+    "react": [
+     [
+      "Ah, tu joues !",
+      "Ah, you play!",
+      "Ah, du spielst!",
+      "啊，你会演奏！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "joue",
+      "jouer",
+      "guitare",
+      "piano",
+      "violon",
+      "flûte",
+      "flute",
+      "batterie",
+      "instrument",
+      "trompette",
+      "saxophone",
+      "accordéon"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Depuis combien de temps tu en joues ?",
+       "For how long have you played it?",
+       "Seit wann spielst du es?",
+       "你弹了多久了？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu joues depuis longtemps ?",
+       "Have you played for a long time?",
+       "Spielst du schon lange?",
+       "你弹很久了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "long",
+       "examples": [
+        "depuis longtemps",
+        "depuis dix ans",
+        "depuis vingt ans",
+        "depuis l'enfance",
+        "depuis petit",
+        "depuis petite",
+        "depuis toujours",
+        "depuis quinze ans",
+        "depuis mon enfance",
+        "depuis plus de dix ans",
+        "depuis des années",
+        "depuis très longtemps"
+       ],
+       "react": [
+        [
+         "Des années ! Bravo.",
+         "Years! Well done.",
+         "Jahre! Bravo.",
+         "好些年了！厉害。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "short",
+       "examples": [
+        "depuis peu",
+        "depuis un an",
+        "depuis quelques mois",
+        "depuis six mois",
+        "depuis deux ans",
+        "depuis trois ans",
+        "depuis très peu de temps",
+        "depuis un mois",
+        "depuis l'année dernière",
+        "récemment",
+        "pas longtemps",
+        "depuis quelques semaines"
+       ],
+       "react": [
+        [
+         "Tu débutes, alors.",
+         "You are a beginner, then.",
+         "Du fängst also an.",
+         "那你是刚开始。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, je gratte la guitare depuis dix ans, mais mal.",
+       "I have been strumming the guitar for ten years, but badly.",
+       "Ich zupfe seit zehn Jahren Gitarre, aber schlecht.",
+       "我拨吉他拨了十年，不过拨得不好。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le temps de pratique se sent à la main.",
+       "Practice time is felt in the hand.",
+       "Die Übungszeit spürt man in der Hand.",
+       "练习了多久，手上是感觉得到的。"
+      ],
+      [
+       "Je note, ça aide à imaginer le son.",
+       "I note it, it helps imagine the sound.",
+       "Das merke ich mir, es hilft, sich den Klang vorzustellen.",
+       "我记下了，这样我能想象那个声音。"
+      ],
+      [
+       "Moi, la guitare, j’ai gratté dix ans sans progresser.",
+       "Me, guitar: ten years of strumming without getting better.",
+       "Ich kratze seit zehn Jahren Gitarre, ohne besser zu werden.",
+       "我弹了十年吉他，没什么长进。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu joues seul ou avec d’autres ?",
+       "Do you play alone or with others?",
+       "Spielst du allein oder mit anderen?",
+       "你一个人弹，还是和别人一起？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as des gens avec qui jouer ?",
+       "Do you have people to play with?",
+       "Hast du Leute, mit denen du spielst?",
+       "你有人可以一起演奏吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "seul",
+        "seule",
+        "tout seul",
+        "toute seule",
+        "pour moi",
+        "chez moi",
+        "pour moi-même",
+        "tout seul chez moi",
+        "toute seule chez moi",
+        "je joue seul",
+        "je joue seule",
+        "pour personne"
+       ],
+       "react": [
+        [
+         "Ça compte autant.",
+         "It counts just as much.",
+         "Das zählt genauso.",
+         "一样算数。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "others",
+       "examples": [
+        "avec d'autres",
+        "avec des amis",
+        "avec mon groupe",
+        "dans un groupe",
+        "avec ma famille",
+        "avec mon père",
+        "avec mes copains",
+        "en groupe",
+        "dans un orchestre",
+        "avec un ami",
+        "avec mon frère",
+        "dans une chorale"
+       ],
+       "react": [
+        [
+         "À plusieurs, ça doit être joyeux.",
+         "Together, it must be fun.",
+         "Zusammen macht es bestimmt Spaß.",
+         "一起弹，想必很热闹。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Seule, dans ma cuisine, pour personne.",
+       "Alone, in my kitchen, for nobody.",
+       "Allein, in meiner Küche, für niemanden.",
+       "一个人，在厨房里，不为谁弹。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, la guitare, je la joue seule dans ma cuisine.",
+       "Me, I play guitar alone in my kitchen.",
+       "Ich spiele Gitarre allein in meiner Küche.",
+       "我一个人在厨房弹吉他。"
+      ],
+      [
+       "Inès a ri quand je lui ai joué un morceau, ha.",
+       "Inès laughed when I played her a piece, ha.",
+       "Inès hat gelacht, als ich ihr ein Stück vorspielte, ha.",
+       "我给伊内丝弹了一段，她笑了，哈。"
+      ],
+      [
+       "Moi, j’aimerais apprendre le piano, un jour.",
+       "I would like to learn the piano one day.",
+       "Ich würde gern eines Tages Klavier lernen.",
+       "我想有一天学钢琴。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-concert",
+   "level": "A2",
+   "title": [
+    "Un concert",
+    "A concert",
+    "Ein Konzert",
+    "音乐会"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai vu un concert hier soir",
+     "je vais à un concert",
+     "samedi j'ai un concert",
+     "j'ai assisté à un concert",
+     "j'adore les concerts",
+     "hier j'étais à un concert",
+     "on va au concert demain",
+     "je suis allé voir un groupe",
+     "je vais voir mon groupe préféré en concert"
+    ],
+    "react": [
+     [
+      "Ah, un concert !",
+      "Ah, a concert!",
+      "Ah, ein Konzert!",
+      "啊，音乐会！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "concert",
+      "concerts",
+      "festival"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "C’était dans une grande salle ou une petite ?",
+       "Was it in a big hall or a small one?",
+       "War es in einem großen Saal oder einem kleinen?",
+       "是在大厅还是小场地？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y avait beaucoup de monde ?",
+       "Were there many people?",
+       "Waren viele Leute da?",
+       "人多吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "big",
+       "examples": [
+        "grande",
+        "une grande salle",
+        "un stade",
+        "beaucoup de monde",
+        "des milliers de personnes",
+        "un grand stade",
+        "grande salle",
+        "énorme",
+        "très grande",
+        "beaucoup de gens",
+        "une salle immense",
+        "un festival"
+       ],
+       "react": [
+        [
+         "Ça vibre !",
+         "It vibrates!",
+         "Das vibriert!",
+         "震撼！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "petite",
+        "une petite salle",
+        "un petit café",
+        "un bar",
+        "un petit bar",
+        "pas beaucoup de monde",
+        "petite salle",
+        "un petit endroit",
+        "un club",
+        "une petite scène",
+        "intime",
+        "dans un café"
+       ],
+       "react": [
+        [
+         "Une petite salle, on est tout près.",
+         "A small hall, you are right up close.",
+         "Ein kleiner Saal, man ist ganz nah dran.",
+         "小场地，离得很近。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "outdoor",
+       "examples": [
+        "dehors",
+        "en plein air",
+        "dans un parc",
+        "sur une place",
+        "dans la rue",
+        "un concert en plein air",
+        "au bord de la rivière",
+        "dans un jardin",
+        "en extérieur",
+        "sur la plage",
+        "dans un théâtre en plein air",
+        "un festival en plein air"
+       ],
+       "react": [
+        [
+         "Sous le ciel.",
+         "Under the sky.",
+         "Unter freiem Himmel.",
+         "在天空下。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, j’aime les petites salles, où l’on voit les doigts du guitariste.",
+       "I like small halls, where you see the guitarist’s fingers.",
+       "Ich mag kleine Säle, in denen man die Finger des Gitarristen sieht.",
+       "我喜欢小场地，能看见吉他手的手指。"
+      ]
+     ],
+     "taken": [
+      [
+       "L’endroit fait presque la moitié du concert.",
+       "The place makes almost half of the concert.",
+       "Der Ort macht fast die Hälfte des Konzerts aus.",
+       "场地几乎就占了音乐会的一半。"
+      ],
+      [
+       "Je me fais une idée de l’ambiance.",
+       "I get an idea of the atmosphere.",
+       "Ich bekomme eine Vorstellung von der Stimmung.",
+       "我大概想得出那种氛围。"
+      ],
+      [
+       "On se souvient plus d’une salle que d’un titre, parfois.",
+       "One sometimes remembers a hall more than a title.",
+       "Manchmal erinnert man sich mehr an einen Saal als an einen Titel.",
+       "有时候，记住的是场地，而不是曲目。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu as chanté avec les autres ?",
+       "Did you sing along with the others?",
+       "Hast du mit den anderen mitgesungen?",
+       "你有跟着一起唱吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tout le monde chantait avec le groupe ?",
+       "Was everyone singing along with the band?",
+       "Hat jeder mit der Band mitgesungen?",
+       "大家都跟着乐队一起唱吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, très fort",
+        "oui, tout le monde",
+        "on a tous chanté",
+        "oui, tout le temps",
+        "oui, à tue-tête",
+        "oui, bien sûr",
+        "oui, un peu",
+        "oui, les refrains",
+        "oui, on chantait ensemble",
+        "oui, comme tout le monde"
+       ],
+       "react": [
+        [
+         "Tout le monde chante, c’est le meilleur.",
+         "Everybody sings, that is the best.",
+         "Alle singen, das ist das Beste.",
+         "大家一起唱，最棒了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, j'écoutais",
+        "j'écoutais",
+        "j'écoutais seulement",
+        "je ne connaissais pas les paroles",
+        "je ne connais pas les paroles",
+        "non, je regardais",
+        "je regardais",
+        "non, je préfère écouter",
+        "non, je danse",
+        "je dansais"
+       ],
+       "react": [
+        [
+         "Tu en profitais à ta façon.",
+         "You enjoyed it your way.",
+         "Du hast es auf deine Art genossen.",
+         "你按自己的方式享受了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Oui, tout bas, pour ne pas gêner.",
+       "Yes, very softly, so as not to disturb.",
+       "Ja, ganz leise, um nicht zu stören.",
+       "唱了，很小声，免得打扰别人。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, aux concerts, je chante tout bas.",
+       "At concerts I sing very softly.",
+       "Bei Konzerten singe ich ganz leise.",
+       "听演唱会我小声跟唱。"
+      ],
+      [
+       "Moi, après un concert, j’ai les oreilles qui sifflent un peu.",
+       "After a concert my ears ring a little.",
+       "Nach einem Konzert klingeln mir ein wenig die Ohren.",
+       "听完演唱会，我耳朵还嗡嗡的。"
+      ],
+      [
+       "Moi, j’aime voir les doigts du guitariste.",
+       "I like to see the guitarist’s fingers.",
+       "Ich sehe gern die Finger des Gitarristen.",
+       "我喜欢看吉他手的手指。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
