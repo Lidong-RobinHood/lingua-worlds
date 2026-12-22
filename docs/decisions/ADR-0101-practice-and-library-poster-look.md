@@ -61,6 +61,21 @@
    search covers words and grammar, the play button says Listen and plays the sentence it shows). The old list keeps its own rows.
 9. **Strings** en/de/zh in `i18n/shelf*.ts`, loaded with the tab (`loadShelfCatalog`, not in the start-up catalog).
 
+10. **Review against the preview (owner, 22 Dec 2026).** Library: the shelf is 216 px high with books 150 to 190 px tall (by size) and
+    52 px wide, names vertical at 15 px bold and never cut (an e2e measures every spine in en and de at 320 px); the open book steps
+    forward; name, "1 of 40 learned" and ⓘ sit on one line; the Words | Grammar switch shares a row with Search; at 360 × 740 at least
+    three rows of chips show above the tab bar. Topic names are one short beginner title per topic in en, de and zh (at most 12
+    characters in en and de, 6 in zh; test), in the pack's `domains.json` with a `rank` that sets the shelf order: books with words
+    the learner already met first, then everyday topics a traveller needs, grammar-like word groups last (so the first visit never
+    opens "Little words"). Grammar chips show the form itself (`grammarChip`: placeholders N1, V-te, X become 〜 or …, "~" becomes 〜;
+    where the curriculum's form is an English description the part that occurs in the point's own example sentence is shown); the
+    plain meaning and the example sentence appear on tap; a test over all three libraries forbids N1/N2/V/Adj notation in a chip.
+    Practice: the title and the five dots share one line (`Screen` got an optional `aside` slot; the deck portals its dots into it);
+    the deck is tighter so the whole first card, "I don't know" included, fits 320 px (checked for the 8-piece card at 320 × 640);
+    "Listen" opens the player on the learner's own audio place and episode length (setting `home`), the player's defaults when
+    there is none. Reading aids on the Japanese marked-meaning card are not missing: ADR-0073 turns furigana off from N3 up and the
+    pack's learners are N2, so the card shows none until the learner picks "always" (verified: six ruby words appear then).
+
 ## Consequences
 - New lazy code only in the Practice and Library chunks, no new dependency, no network call, no new stored data.
 - Choices made where the spec was silent (owner may overrule): Practice's title is "Revise" (as in the preview), the dots sit under

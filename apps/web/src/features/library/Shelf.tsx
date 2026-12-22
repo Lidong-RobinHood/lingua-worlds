@@ -132,7 +132,6 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
     setPicked(p);
     setSaid(undefined);
     s.clips.stop();
-    sayRef.current?.scrollIntoView?.({ block: 'nearest' });
     const g = p.kind === 'grammar' ? gram.get(p.id) : undefined;
     const w = p.kind === 'word' ? words.get(p.id) : undefined;
     try {
@@ -148,6 +147,10 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
       setSaid(null);
     }
   };
+  // the sentence panel comes into view once it has its content (it sits under the chips, above the tab bar)
+  useEffect(() => {
+    if (said !== undefined) sayRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [said]);
   const replay = () => said?.clip && void s.clips.play(lang, said.clip);
 
   const chip = (e: { kind: 'word' | 'grammar'; id: string }, key?: string) => {
