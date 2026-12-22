@@ -53,7 +53,7 @@ export interface RawThread {
   /** [target-language title, ...glosses]: shown in reports only */
   title: RawLine;
   /** the learner starts the thread with a statement */
-  opener: { examples: string[]; keys?: string[][]; react: RawLine[]; /** when the learner's line is negated ("I do not cook much"); default: the pack's neutral line */ reactNeg?: RawLine[]; next: string };
+  opener: { examples: string[]; keys?: string[][]; react: RawLine[]; /** when the learner's line is negated ("I do not cook much"); default: the pack's neutral line */ reactNeg?: RawLine[]; /** where a negated opening goes on (default: no thread, a new subject) */ negNext?: string; next: string };
   /** the tense of the opening statement: past | plan | habit | any (default). A thread never starts from a line of another tense. */
   when?: 'past' | 'plan' | 'habit' | 'any';
   first: string;
@@ -99,7 +99,7 @@ export interface Thread {
   topic: string;
   level: ThreadLevel;
   title: Record<string, string>;
-  opener: { examples: string[]; keys?: string[][]; react: ChatLine[]; reactNeg: ChatLine[]; next: string };
+  opener: { examples: string[]; keys?: string[][]; react: ChatLine[]; reactNeg: ChatLine[]; negNext?: string; next: string };
   when: 'past' | 'plan' | 'habit' | 'any';
   first: string;
   start: ChatLine[];
@@ -155,7 +155,7 @@ export function expandThreadFile(raw: RawThreadFile, file: string, lang: string,
       topic: raw.topic,
       level: t.level,
       title,
-      opener: { examples: t.opener.examples, ...(t.opener.keys ? { keys: t.opener.keys } : {}), react: lines(t.opener.react, 'open'), reactNeg: lines(t.opener.reactNeg ?? [], 'openNeg'), next: t.opener.next },
+      opener: { examples: t.opener.examples, ...(t.opener.keys ? { keys: t.opener.keys } : {}), react: lines(t.opener.react, 'open'), reactNeg: lines(t.opener.reactNeg ?? [], 'openNeg'), ...(t.opener.negNext ? { negNext: t.opener.negNext } : {}), next: t.opener.next },
       when: t.when ?? 'any',
       first: t.first,
       start: lines(t.start ?? [], 'start'),

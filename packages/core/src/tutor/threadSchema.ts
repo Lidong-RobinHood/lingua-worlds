@@ -36,7 +36,7 @@ const threadSchema = z
     id: slug,
     level: z.enum(['A1', 'A2', 'B1']),
     title: line,
-    opener: z.object({ examples: z.array(z.string().min(1).max(160)).min(5), keys: keys.optional(), react: lines(1), reactNeg: lines(1).optional(), next: z.string().regex(/^[a-z0-9-]+$/) }).strict(),
+    opener: z.object({ examples: z.array(z.string().min(1).max(160)).min(5), keys: keys.optional(), react: lines(1), reactNeg: lines(1).optional(), negNext: z.string().regex(/^[a-z0-9-]+$/).optional(), next: z.string().regex(/^[a-z0-9-]+$/) }).strict(),
     when: z.enum(['past', 'plan', 'habit', 'any']).optional(),
     first: slug,
     start: lines(1).max(2).optional(),
