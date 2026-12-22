@@ -1,0 +1,1107 @@
+{
+ "version": 1,
+ "topic": "home",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "mi-cuarto",
+   "level": "A2",
+   "title": [
+    "Mi habitación",
+    "My room",
+    "Mein Zimmer",
+    "我的房间"
+   ],
+   "opener": {
+    "examples": [
+     "mi habitación es pequeña",
+     "mi cuarto es grande",
+     "en mi cuarto tengo muchos libros",
+     "mi habitación tiene una cama grande",
+     "mi dormitorio es muy luminoso",
+     "mi cuarto está desordenado",
+     "mi habitación tiene las paredes azules",
+     "en mi habitación tengo un escritorio",
+     "me gusta mi cuarto",
+     "paso mucho tiempo en mi habitación",
+     "mi recámara es chica"
+    ],
+    "react": [
+     [
+      "Mi dormitorio es pequeño, pero cabe una estantería entera.",
+      "My bedroom is small, but a whole bookshelf fits.",
+      "Mein Schlafzimmer ist klein, aber ein ganzes Regal passt hinein.",
+      "我的卧室很小，但能放下一整个书架。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "habitacion",
+      "cuarto",
+      "dormitorio",
+      "recamara"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Un cuarto se puede cambiar con muy poco.",
+      "A room can be changed with very little.",
+      "Ein Zimmer lässt sich mit wenig verändern.",
+      "房间只需一点小改动就能变样。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo primero que se ve al entrar?",
+       "What is the first thing you see when you come in?",
+       "Was sieht man als Erstes, wenn man hereinkommt?",
+       "一进门首先看到什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué hay justo al abrir la puerta?",
+       "What is there right when you open the door?",
+       "Was ist gleich da, wenn man die Tür öffnet?",
+       "一开门就看到什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "bed",
+       "examples": [
+        "la cama",
+        "una cama grande",
+        "mi cama",
+        "el armario",
+        "el sofá",
+        "la mesilla",
+        "un sillón",
+        "el espejo"
+       ],
+       "react": [
+        [
+         "Una cama a la vista, qué tentación.",
+         "A bed in plain sight, what a temptation.",
+         "Ein Bett in Sichtweite, was für eine Versuchung.",
+         "床就在眼前，真是诱惑。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "desk",
+       "examples": [
+        "el escritorio",
+        "mi mesa",
+        "el ordenador",
+        "la mesa de trabajo",
+        "los libros",
+        "la estantería",
+        "la silla",
+        "un escritorio con muchos papeles"
+       ],
+       "react": [
+        [
+         "Con una mesa de trabajo, el cuarto tiene algo que hacer.",
+         "With a desk, the room has something to do.",
+         "Mit einem Schreibtisch hat das Zimmer etwas zu tun.",
+         "有张书桌，房间就有事可做。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "window",
+       "examples": [
+        "la ventana",
+        "una ventana grande",
+        "el balcón",
+        "la luz",
+        "las cortinas",
+        "la pared",
+        "un póster",
+        "los cuadros"
+       ],
+       "react": [
+        [
+         "Una ventana grande mejora cualquier cuarto.",
+         "A big window improves any room.",
+         "Ein großes Fenster verbessert jedes Zimmer.",
+         "大窗户让任何房间都更好。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "En mi cuarto se ve primero la ventana y la cama.",
+       "In my room you first see the window and the bed.",
+       "In meinem Zimmer sieht man zuerst das Fenster und das Bett.",
+       "我的房间一进去先看到窗户和床。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Un cuarto se presenta con lo primero que enseña.",
+       "A room introduces itself with the first thing it shows.",
+       "Ein Zimmer stellt sich mit dem vor, was es zuerst zeigt.",
+       "房间会用最先看到的东西介绍自己。"
+      ],
+      [
+       "Ya me imagino cómo entra la luz.",
+       "I can already imagine how the light comes in.",
+       "Ich kann mir schon vorstellen, wie das Licht hereinfällt.",
+       "我已经能想象光线怎么照进来了。"
+      ],
+      [
+       "Eso dice mucho de quien lo habita.",
+       "That says a lot about who lives there.",
+       "Das sagt viel über den, der dort wohnt.",
+       "这很能说明住在里面的人。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Lo tienes ordenado?",
+       "Do you keep it tidy?",
+       "Hältst du es ordentlich?",
+       "你把它收拾得整齐吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Está ordenado o hecho un lío?",
+       "Is it tidy or a mess?",
+       "Ist es ordentlich oder ein Chaos?",
+       "整齐还是乱成一团？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "tidy",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "muy ordenado",
+        "todo en su sitio",
+        "sí, lo ordeno cada día",
+        "casi siempre",
+        "sí, bastante",
+        "está ordenado"
+       ],
+       "react": [
+        [
+         "Un cuarto en orden ayuda a pensar.",
+         "A tidy room helps you think.",
+         "Ein ordentliches Zimmer hilft beim Denken.",
+         "整齐的房间有助于思考。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "mess",
+       "answer": "no",
+       "examples": [
+        "no",
+        "es un lío",
+        "hecho un desastre",
+        "no, qué va",
+        "un desastre",
+        "desordenado",
+        "es un caos",
+        "no mucho"
+       ],
+       "react": [
+        [
+         "Un caos con orden secreto, seguro.",
+         "A chaos with a secret order, surely.",
+         "Ein Chaos mit geheimer Ordnung, bestimmt.",
+         "肯定是有秘密秩序的混乱。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Mi cuarto está ordenado, pero con libros por todas partes.",
+       "My room is tidy, but with books everywhere.",
+       "Mein Zimmer ist ordentlich, aber mit Büchern überall.",
+       "我的房间整齐，不过到处都是书。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Todos tenemos un desorden con nombre propio.",
+       "We all have a mess with a name of its own.",
+       "Jeder hat ein Chaos mit eigenem Namen.",
+       "我们每个人都有专属的乱。"
+      ],
+      [
+       "Un poco de lío también es vida.",
+       "A bit of mess is life too.",
+       "Ein bisschen Chaos ist auch Leben.",
+       "一点点乱也是生活。"
+      ],
+      [
+       "Lo importante es encontrar las cosas.",
+       "The important thing is finding your things.",
+       "Wichtig ist, dass man seine Sachen findet.",
+       "重要的是能找到东西。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Qué cambiarías de tu cuarto?",
+       "What would you change in your room?",
+       "Was würdest du in deinem Zimmer ändern?",
+       "你想改变房间的什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te gustaría cambiar?",
+       "What would you like to change?",
+       "Was würdest du gern ändern?",
+       "你想改什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "colour",
+       "examples": [
+        "el color de las paredes",
+        "pintarlo",
+        "pintar las paredes",
+        "el color",
+        "una pared azul",
+        "las cortinas",
+        "cambiar los colores",
+        "más color"
+       ],
+       "react": [
+        [
+         "Un color nuevo cambia el humor de un cuarto.",
+         "A new colour changes a room's mood.",
+         "Eine neue Farbe verändert die Stimmung eines Zimmers.",
+         "新颜色能改变房间的气氛。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "space",
+       "examples": [
+        "más espacio",
+        "una cama más grande",
+        "más grande",
+        "el tamaño",
+        "quiero más sitio",
+        "ampliarlo",
+        "un armario más grande",
+        "una mesa más grande"
+       ],
+       "react": [
+        [
+         "Con más sitio, entran más cosas, y más líos.",
+         "With more room, more things fit, and more mess.",
+         "Mit mehr Platz passt mehr hinein, und mehr Chaos.",
+         "地方大了，东西多了，乱也多了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "nada, me gusta así",
+        "no cambiaría nada",
+        "está bien así",
+        "todo",
+        "no sé",
+        "la ventana",
+        "poca cosa"
+       ],
+       "react": [
+        [
+         "Un cuarto que gusta tal como está, eso es un tesoro.",
+         "A room you like as it is, that is a treasure.",
+         "Ein Zimmer, das man so mag, wie es ist, ist ein Schatz.",
+         "一个让你喜欢的房间就是宝藏。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "A mí me gustaría pintar las paredes de otro color.",
+       "I would like to paint the walls another colour.",
+       "Ich würde die Wände gern in einer anderen Farbe streichen.",
+       "我想把墙刷成另一种颜色。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Siempre hay algo que se puede mover.",
+       "There is always something that can be moved.",
+       "Es gibt immer etwas, das man verrücken kann.",
+       "总有些东西可以挪一挪。"
+      ],
+      [
+       "Un cambio pequeño da otra cara al cuarto.",
+       "A small change gives the room another face.",
+       "Eine kleine Änderung gibt dem Zimmer ein anderes Gesicht.",
+       "小小的改变就能让房间换个样子。"
+      ],
+      [
+       "Soñar con el cuarto ya es empezar.",
+       "Dreaming of the room is already a start.",
+       "Vom Zimmer zu träumen ist schon ein Anfang.",
+       "光是想想房间就已经是开始了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vecinos",
+   "level": "A2",
+   "title": [
+    "Los vecinos",
+    "The neighbours",
+    "Die Nachbarn",
+    "邻居"
+   ],
+   "opener": {
+    "examples": [
+     "mi vecino es muy simpático",
+     "tengo una vecina mayor",
+     "hablo con mis vecinos",
+     "no conozco a mis vecinos",
+     "mi vecina tiene un gato",
+     "mi vecino toca la guitarra",
+     "mis vecinos son jóvenes",
+     "saludo a mi vecina cada mañana",
+     "vivo cerca de mis vecinos",
+     "mi vecina me trae tomates",
+     "tengo unos vecinos muy amables"
+    ],
+    "react": [
+     [
+      "Mi vecina Pilar tiene un gato y me cuenta las novedades del edificio.",
+      "My neighbour Pilar has a cat and tells me the news of the building.",
+      "Meine Nachbarin Pilar hat eine Katze und erzählt mir die Neuigkeiten des Hauses.",
+      "我邻居皮拉尔养了只猫，还跟我讲楼里的新鲜事。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "vecino",
+      "vecina",
+      "vecinos",
+      "vecinas"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "En una ciudad grande es fácil no conocerse.",
+      "In a big city it is easy not to know each other.",
+      "In einer großen Stadt kennt man sich leicht nicht.",
+      "在大城市里，很容易互不相识。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Os cruzáis a menudo en la escalera?",
+       "Do you often bump into each other on the stairs?",
+       "Begegnet ihr euch oft im Treppenhaus?",
+       "你们常在楼梯上碰到吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Os veis mucho en el edificio?",
+       "Do you see each other much in the building?",
+       "Seht ihr euch viel im Haus?",
+       "你们在楼里常见面吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "casi cada día",
+        "todos los días",
+        "muy a menudo",
+        "siempre",
+        "sí, bastante",
+        "cada mañana"
+       ],
+       "react": [
+        [
+         "Con tanto cruce, algo se cuentan seguro.",
+         "With so many meetings, they surely tell each other something.",
+         "Bei so vielen Begegnungen erzählt man sich bestimmt etwas.",
+         "碰得这么勤，肯定会说点什么。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "seldom",
+       "answer": "no",
+       "examples": [
+        "no",
+        "casi nunca",
+        "no mucho",
+        "poco",
+        "nunca",
+        "muy poco",
+        "casi no los veo",
+        "apenas"
+       ],
+       "react": [
+        [
+         "Cada uno vive a su ritmo y se respeta.",
+         "Each lives at their own pace and respects the other.",
+         "Jeder lebt in seinem Rhythmus und respektiert den anderen.",
+         "各过各的节奏，彼此尊重。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "A mí mi vecina me para siempre en la escalera.",
+       "My neighbour always stops me on the stairs.",
+       "Meine Nachbarin hält mich immer im Treppenhaus an.",
+       "我的邻居总在楼梯上拦住我。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "En un edificio todo se oye y todo se sabe.",
+       "In a building everything is heard and known.",
+       "In einem Haus hört man alles und weiß alles.",
+       "一栋楼里什么都听得见，什么都知道。"
+      ],
+      [
+       "Las escaleras son el sitio de las noticias.",
+       "The stairs are the place of news.",
+       "Das Treppenhaus ist der Ort der Neuigkeiten.",
+       "楼梯是传消息的地方。"
+      ],
+      [
+       "Cada edificio tiene su manera de convivir.",
+       "Every building has its way of living together.",
+       "Jedes Haus hat seine Art des Zusammenlebens.",
+       "每栋楼有自己的相处方式。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿De qué habláis cuando os veis?",
+       "What do you talk about when you meet?",
+       "Worüber sprecht ihr, wenn ihr euch seht?",
+       "你们见面时聊什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué os decís al cruzaros?",
+       "What do you say to each other in passing?",
+       "Was sagt ihr euch im Vorbeigehen?",
+       "擦肩而过时你们说什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "weather",
+       "examples": [
+        "del tiempo",
+        "del calor",
+        "de la lluvia",
+        "de qué tal estamos",
+        "hablamos del tiempo",
+        "del frío",
+        "del día",
+        "del tiempo, siempre"
+       ],
+       "react": [
+        [
+         "El tiempo es el tema que nunca falla.",
+         "The weather is the topic that never fails.",
+         "Das Wetter ist das Thema, das nie versagt.",
+         "天气是永远不会冷场的话题。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "building",
+       "examples": [
+        "del edificio",
+        "de la comunidad",
+        "del barrio",
+        "de las obras",
+        "de las noticias del barrio",
+        "de los demás vecinos",
+        "del ascensor",
+        "de la escalera"
+       ],
+       "react": [
+        [
+         "Quien sabe del edificio sabe de la vida.",
+         "Whoever knows the building knows life.",
+         "Wer das Haus kennt, kennt das Leben.",
+         "了解楼里的事，就了解生活。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "hello",
+       "examples": [
+        "de nada",
+        "solo hola",
+        "nos saludamos",
+        "buenos días",
+        "solo saludamos",
+        "nada",
+        "poco",
+        "solo un saludo"
+       ],
+       "react": [
+        [
+         "Un saludo sincero también cuenta como conversación.",
+         "A sincere greeting counts as conversation too.",
+         "Ein ehrlicher Gruß zählt auch als Gespräch.",
+         "真诚的问候也算聊天。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Mi vecina y yo hablamos del tiempo y de su gato.",
+       "My neighbour and I talk about the weather and her cat.",
+       "Meine Nachbarin und ich reden über das Wetter und ihre Katze.",
+       "我和邻居聊天气，聊她的猫。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "De cosas pequeñas se hace una buena vecindad.",
+       "Good neighbourhood is made of small things.",
+       "Aus kleinen Dingen entsteht gute Nachbarschaft.",
+       "好邻里是由小事堆起来的。"
+      ],
+      [
+       "Con una conversación breve basta.",
+       "A short chat is enough.",
+       "Ein kurzes Gespräch genügt.",
+       "简短聊几句就够了。"
+      ],
+      [
+       "Siempre queda algo para la próxima vez.",
+       "There is always something left for next time.",
+       "Es bleibt immer etwas für das nächste Mal.",
+       "总会留点话题给下一次。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Les has pedido alguna vez algo prestado?",
+       "Have you ever borrowed something from them?",
+       "Hast du dir schon einmal etwas von ihnen geliehen?",
+       "你向他们借过东西吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Alguna vez te han prestado algo?",
+       "Did they ever lend you something?",
+       "Haben sie dir schon einmal etwas geliehen?",
+       "他们借给过你东西吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, sal",
+        "sí, una vez",
+        "claro",
+        "sí, azúcar",
+        "sí, huevos",
+        "muchas veces",
+        "sí, aceite"
+       ],
+       "react": [
+        [
+         "Quien presta hoy, pide mañana.",
+         "Whoever lends today asks tomorrow.",
+         "Wer heute leiht, bittet morgen.",
+         "今天借出去的人，明天就会去借。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "nunca",
+        "no, nunca",
+        "todavía no",
+        "no, no me atrevo",
+        "casi nunca",
+        "no hace falta",
+        "no, qué va"
+       ],
+       "react": [
+        [
+         "Pedir es más difícil que dar, a veces.",
+         "Asking is sometimes harder than giving.",
+         "Bitten fällt manchmal schwerer als Geben.",
+         "有时候开口求人比给人更难。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo le he pedido azúcar a mi vecina más de una vez.",
+       "I have asked my neighbour for sugar more than once.",
+       "Ich habe meine Nachbarin mehr als einmal um Zucker gebeten.",
+       "我不止一次向邻居借过糖。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Siempre hay algo que falta justo a la hora de cocinar.",
+       "Something is always missing right when you cook.",
+       "Immer fehlt etwas genau beim Kochen.",
+       "做饭的时候总缺点什么。"
+      ],
+      [
+       "Un vecino a mano es como una despensa.",
+       "A neighbour at hand is like a pantry.",
+       "Ein Nachbar in der Nähe ist wie eine Speisekammer.",
+       "邻居在手边就像一间储藏室。"
+      ],
+      [
+       "Pedir y devolver también crea vínculos.",
+       "Asking and returning also builds bonds.",
+       "Bitten und Zurückgeben schafft auch Verbindungen.",
+       "借与还也会拉近关系。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limpiar-casa",
+   "level": "A2",
+   "when": "habit",
+   "title": [
+    "Ordenar y limpiar",
+    "Tidying and cleaning",
+    "Aufräumen und Putzen",
+    "整理和打扫"
+   ],
+   "opener": {
+    "examples": [
+     "ordeno mi casa los sábados",
+     "hoy limpio la casa",
+     "limpio los fines de semana",
+     "me gusta tener la casa ordenada",
+     "hoy toca limpiar",
+     "hago la limpieza los domingos",
+     "hoy he ordenado mi cuarto",
+     "odio limpiar",
+     "limpio un poco cada día",
+     "mi casa está siempre ordenada",
+     "hoy toca fregar"
+    ],
+    "react": [
+     [
+      "Yo limpio los sábados, con la música bien alta.",
+      "I clean on Saturdays, with the music loud.",
+      "Ich putze samstags, mit lauter Musik.",
+      "我周六打扫，音乐开得很大声。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "limpio",
+      "limpiar",
+      "ordeno",
+      "ordenar",
+      "limpieza",
+      "ordenada",
+      "ordenado",
+      "fregar",
+      "barrer",
+      "aspirar"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Una casa vivida tiene su encanto.",
+      "A lived-in home has its charm.",
+      "Ein bewohntes Haus hat seinen Charme.",
+      "有生活气息的家自有它的魅力。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo que menos te gusta limpiar?",
+       "What do you like cleaning least?",
+       "Was putzt du am wenigsten gern?",
+       "你最不喜欢打扫什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te da más pereza?",
+       "What makes you feel laziest?",
+       "Wozu hast du am wenigsten Lust?",
+       "你最懒得做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "bath",
+       "examples": [
+        "el baño",
+        "limpiar el baño",
+        "fregar el baño",
+        "los baños",
+        "el váter",
+        "la ducha",
+        "el lavabo",
+        "la bañera"
+       ],
+       "react": [
+        [
+         "El baño nunca gana popularidad.",
+         "The bathroom never wins any popularity contest.",
+         "Das Bad gewinnt nie einen Beliebtheitspreis.",
+         "浴室从来不受欢迎。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "floor",
+       "examples": [
+        "el suelo",
+        "fregar el suelo",
+        "barrer",
+        "aspirar",
+        "pasar la fregona",
+        "la fregona",
+        "el polvo",
+        "quitar el polvo"
+       ],
+       "react": [
+        [
+         "Un suelo limpio da una alegría inmediata.",
+         "A clean floor gives instant joy.",
+         "Ein sauberer Boden bringt sofort Freude.",
+         "干净的地板马上让人高兴。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "kitchen",
+       "examples": [
+        "la cocina",
+        "los platos",
+        "fregar los platos",
+        "el horno",
+        "la nevera",
+        "lavar los platos",
+        "limpiar la cocina",
+        "la sartén"
+       ],
+       "react": [
+        [
+         "Los platos siempre vuelven, como los lunes.",
+         "Dishes always come back, like Mondays.",
+         "Das Geschirr kommt immer wieder, wie die Montage.",
+         "盘子总会回来，就像周一。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "A mí lo que menos me gusta es limpiar los cristales.",
+       "What I like least is cleaning windows.",
+       "Am wenigsten mag ich Fenster putzen.",
+       "我最不爱擦玻璃。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Siempre hay una tarea que se queda para el final.",
+       "There is always one chore left for last.",
+       "Es gibt immer eine Aufgabe, die bis zum Schluss bleibt.",
+       "总有一项活儿留到最后。"
+      ],
+      [
+       "Eso lo piensa casi todo el mundo.",
+       "Almost everybody thinks that.",
+       "Das denken fast alle.",
+       "几乎人人都这么想。"
+      ],
+      [
+       "Con otra cosa por medio se hace más corto.",
+       "With something else in between it gets shorter.",
+       "Mit etwas anderem dazwischen wird es kürzer.",
+       "中间加点别的事就显得短了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Pones música mientras limpias?",
+       "Do you put on music while you clean?",
+       "Machst du beim Putzen Musik an?",
+       "你打扫时放音乐吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Limpias con música?",
+       "Do you clean with music?",
+       "Putzt du mit Musik?",
+       "你边听音乐边打扫吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "claro",
+        "sí, la radio",
+        "sí, mucha música",
+        "cantando",
+        "con los cascos",
+        "sí, a todo volumen"
+       ],
+       "react": [
+        [
+         "Con música el trapo baila solo.",
+         "With music the cloth dances by itself.",
+         "Mit Musik tanzt der Lappen von allein.",
+         "有音乐，抹布自己就会跳舞。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no, prefiero silencio",
+        "en silencio",
+        "no me gusta",
+        "no, con la tele",
+        "casi nunca",
+        "no, me concentro mejor",
+        "la tele"
+       ],
+       "react": [
+        [
+         "El silencio también tiene su ritmo.",
+         "Silence has its rhythm too.",
+         "Auch die Stille hat ihren Rhythmus.",
+         "安静也有它的节奏。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo pongo canciones antiguas y canto mientras limpio.",
+       "I put on old songs and sing while I clean.",
+       "Ich lege alte Lieder auf und singe beim Putzen.",
+       "我放老歌，边打扫边唱。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "La música hace la tarea más corta.",
+       "Music makes the chore shorter.",
+       "Musik macht die Aufgabe kürzer.",
+       "音乐让活儿显得短。"
+      ],
+      [
+       "Cada uno tiene su banda sonora.",
+       "Everyone has their soundtrack.",
+       "Jeder hat seinen Soundtrack.",
+       "每个人都有自己的配乐。"
+      ],
+      [
+       "Hay quien limpia mejor en silencio.",
+       "Some people clean better in silence.",
+       "Manche putzen besser in Stille.",
+       "有人安静时打扫得更好。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
