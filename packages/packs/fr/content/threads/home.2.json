@@ -1,0 +1,865 @@
+{
+ "version": 1,
+ "topic": "home",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "le-voisin",
+   "level": "A2",
+   "title": [
+    "Un voisin ou une voisine",
+    "A neighbour",
+    "Ein Nachbar oder eine Nachbarin",
+    "邻居"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai un voisin sympa",
+     "ma voisine est gentille",
+     "mon voisin fait du bruit",
+     "je parle souvent avec ma voisine",
+     "mon voisin a un chien",
+     "j'ai une voisine très âgée",
+     "mes voisins sont adorables",
+     "je connais bien mes voisins",
+     "ma voisine m'a apporté un gâteau",
+     "j'ai un nouveau voisin"
+    ],
+    "react": [
+     [
+      "Les voisins, on les entend souvent avant de les voir.",
+      "Neighbours, you often hear them before you see them.",
+      "Nachbarn hört man oft, bevor man sie sieht.",
+      "邻居，常常是先听见声音，再见到人。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Le bruit des voisins, ça use vite la patience.",
+      "Neighbours’ noise wears out patience fast.",
+      "Der Lärm der Nachbarn zehrt schnell an der Geduld.",
+      "邻居的噪音，很快就把耐心磨光了。"
+     ]
+    ],
+    "keys": [
+     [
+      "voisin",
+      "voisine",
+      "voisins",
+      "voisines"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu lui parles souvent, sur le palier ?",
+       "Do you talk to him often, on the landing?",
+       "Sprichst du oft mit ihm, auf dem Flur?",
+       "你常在楼道里和他说话吗？"
+      ]
+     ],
+     "again": [
+      [
+       "On se croise souvent, dans l’escalier ?",
+       "Do you often meet on the stairs?",
+       "Begegnet man sich oft im Treppenhaus?",
+       "你们常在楼梯上碰到吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "examples": [
+        "oui",
+        "souvent",
+        "oui, souvent",
+        "tous les jours",
+        "presque tous les jours",
+        "oui, tout le temps",
+        "on se parle beaucoup",
+        "chaque jour",
+        "oui, on discute souvent",
+        "oui, sur le palier"
+       ],
+       "react": [
+        [
+         "Les conversations d’escalier, on en apprend beaucoup.",
+         "You learn a lot from chats on the stairs.",
+         "Bei Gesprächen im Treppenhaus erfährt man viel.",
+         "楼梯间的闲聊，能听到不少事。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "seldom",
+       "examples": [
+        "non",
+        "pas souvent",
+        "rarement",
+        "un peu",
+        "seulement bonjour",
+        "on se dit bonjour",
+        "presque jamais",
+        "non, jamais",
+        "juste bonjour",
+        "on ne se parle pas"
+       ],
+       "react": [
+        [
+         "Chacun chez soi, c’est aussi une façon de s’entendre.",
+         "Each at home is also a way of getting along.",
+         "Jeder für sich ist auch eine Art, miteinander auszukommen.",
+         "各过各的，也是一种相处之道。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je parle avec Odette presque tous les jours, sur le palier.",
+       "I talk with Odette almost every day, on the landing.",
+       "Ich spreche fast jeden Tag mit Odette, auf dem Flur.",
+       "我几乎每天都在楼道里和奥黛特聊几句。"
+      ]
+     ],
+     "taken": [
+      [
+       "Les murs fins en disent long sur les voisins.",
+       "Thin walls say a lot about neighbours.",
+       "Dünne Wände verraten viel über Nachbarn.",
+       "薄墙会让人对邻居知道不少。"
+      ],
+      [
+       "Chaque immeuble a son petit monde.",
+       "Every building has its little world.",
+       "Jedes Haus hat seine kleine Welt.",
+       "每栋楼都有自己的小世界。"
+      ],
+      [
+       "J’entends presque le bruit de l’escalier.",
+       "I can almost hear the sound of the stairs.",
+       "Ich höre fast das Geräusch des Treppenhauses.",
+       "我几乎听得到楼梯间的声音。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Il ou elle t’a déjà rendu un service ?",
+       "Has he or she ever done you a favour?",
+       "Hat er oder sie dir schon mal einen Gefallen getan?",
+       "他或她帮过你什么忙吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu lui as déjà demandé un petit service ?",
+       "Have you ever asked a little favour?",
+       "Hast du schon mal um einen kleinen Gefallen gebeten?",
+       "你有没有找他或她帮过小忙？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, une fois",
+        "oui, souvent",
+        "oui, plusieurs fois",
+        "il m'a aidé",
+        "elle m'a aidé",
+        "oui, un colis",
+        "oui, les clés",
+        "oui, elle garde mes clés",
+        "il m'a prêté des outils"
+       ],
+       "react": [
+        [
+         "Rendre service, c’est la base d’un bon voisinage.",
+         "Doing favours is the basis of good neighbourliness.",
+         "Gefallen sind die Grundlage guter Nachbarschaft.",
+         "互相帮忙，是好邻里关系的基础。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "jamais",
+        "pas encore",
+        "non, jamais",
+        "je ne demande jamais",
+        "non, pas encore",
+        "pas besoin",
+        "je préfère me débrouiller",
+        "non, je n'ai pas osé"
+       ],
+       "react": [
+        [
+         "On ne sait jamais, un jour ça peut servir.",
+         "You never know, one day it may help.",
+         "Man weiß nie, eines Tages kann es nützlich sein.",
+         "说不定哪天就用得上。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Odette arrose mes plantes quand je pars en voyage.",
+       "Odette waters my plants when I go travelling.",
+       "Odette gießt meine Pflanzen, wenn ich verreise.",
+       "我出门旅行时，奥黛特会帮我浇花。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un petit service, c’est souvent un colis ou une clé.",
+       "A little favour is often a parcel or a key.",
+       "Ein kleiner Gefallen ist oft ein Paket oder ein Schlüssel.",
+       "小忙往往是代收包裹或保管钥匙。"
+      ],
+      [
+       "Entre voisins, ça se passe sans grands mots.",
+       "Between neighbours it happens without big words.",
+       "Unter Nachbarn geht das ohne große Worte.",
+       "邻居之间，常常不用多说什么。"
+      ],
+      [
+       "Je comprends, chacun garde son quant-à-soi.",
+       "I understand, everyone keeps to themselves.",
+       "Ich verstehe, jeder wahrt seine Distanz.",
+       "明白，每个人都保持自己的分寸。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-balcon",
+   "level": "A2",
+   "title": [
+    "Le balcon ou le jardin",
+    "The balcony or the garden",
+    "Der Balkon oder der Garten",
+    "阳台或花园"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai un balcon",
+     "j'ai un jardin",
+     "j'ai des plantes sur mon balcon",
+     "dans mon jardin il y a des fleurs",
+     "mon balcon est petit",
+     "j'aimerais avoir un jardin",
+     "j'aime mon balcon",
+     "je prends mon café sur le balcon",
+     "j'ai une terrasse"
+    ],
+    "react": [
+     [
+      "Un bout de dehors à la maison, c’est un luxe.",
+      "A bit of outdoors at home is a luxury.",
+      "Ein Stück Draußen zu Hause ist ein Luxus.",
+      "家里有一小块户外空间，真是难得。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Sans balcon, la fenêtre devient le jardin.",
+      "Without a balcony, the window becomes the garden.",
+      "Ohne Balkon wird das Fenster zum Garten.",
+      "没有阳台，窗台就成了花园。"
+     ]
+    ],
+    "keys": [
+     [
+      "balcon",
+      "jardin",
+      "terrasse",
+      "balcons",
+      "jardins"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu y mets, ou tu y mettrais ?",
+       "What do you put there, or would you put there?",
+       "Was stellst du dorthin, oder würdest du hinstellen?",
+       "你在那里放什么，或者想放什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu y as mis quoi, ou tu voudrais y mettre quoi ?",
+       "What did you put there, or what would you want to put?",
+       "Was hast du dort hingestellt, oder was möchtest du hinstellen?",
+       "你在那里放了什么，或者想放什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "plants",
+       "examples": [
+        "des fleurs",
+        "des plantes",
+        "des herbes",
+        "du basilic",
+        "de la menthe",
+        "des tomates",
+        "un arbre",
+        "des géraniums",
+        "des rosiers",
+        "un citronnier",
+        "des fraises"
+       ],
+       "react": [
+        [
+         "Les plantes poussent mieux quand on leur parle.",
+         "Plants grow better when you talk to them.",
+         "Pflanzen wachsen besser, wenn man mit ihnen spricht.",
+         "跟植物说说话，它们长得更好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "furniture",
+       "examples": [
+        "une table",
+        "des chaises",
+        "un fauteuil",
+        "un hamac",
+        "un barbecue",
+        "un banc",
+        "une petite table",
+        "deux chaises",
+        "un transat",
+        "des coussins"
+       ],
+       "react": [
+        [
+         "Une chaise dehors, et la pause devient un voyage.",
+         "A chair outside and the break becomes a trip.",
+         "Ein Stuhl draußen, und die Pause wird zur Reise.",
+         "往外面摆张椅子，歇一会儿就像去旅行。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "rien",
+        "pas grand-chose",
+        "rien pour l'instant",
+        "je ne sais pas encore",
+        "rien du tout",
+        "il est vide",
+        "il est vide pour l'instant",
+        "j'y mets rien",
+        "pas encore"
+       ],
+       "react": [
+        [
+         "Un espace vide, ça laisse de la place aux idées.",
+         "An empty space leaves room for ideas.",
+         "Ein leerer Raum lässt Platz für Ideen.",
+         "空着的地方，反而给想法留出余地。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Sur mon balcon, j’ai du basilic, de la menthe et du thym.",
+       "On my balcony I have basil, mint and thyme.",
+       "Auf meinem Balkon habe ich Basilikum, Minze und Thymian.",
+       "我的阳台上种着罗勒、薄荷和百里香。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un balcon se remplit petit à petit.",
+       "A balcony fills up little by little.",
+       "Ein Balkon füllt sich nach und nach.",
+       "阳台是一点一点被填满的。"
+      ],
+      [
+       "Je me vois bien assise sur ton balcon.",
+       "I can well see myself sitting on your balcony.",
+       "Ich sehe mich gut auf deinem Balkon sitzen.",
+       "我能想象自己坐在你的阳台上。"
+      ],
+      [
+       "Dehors, on a toujours une idée de plus.",
+       "Outside you always get one more idea.",
+       "Draußen hat man immer eine Idee mehr.",
+       "到了外面，总会多一个主意。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu y passes du temps quand il fait beau ?",
+       "Do you spend time there when the weather is nice?",
+       "Verbringst du dort Zeit, wenn das Wetter schön ist?",
+       "天气好的时候你会在那里待着吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu t’y installes quand il y a du soleil ?",
+       "Do you settle in there when it is sunny?",
+       "Machst du es dir dort bequem, wenn die Sonne scheint?",
+       "有太阳的时候你会坐在那里吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "oui, tout le temps",
+        "oui, le soir",
+        "le matin",
+        "oui, le matin",
+        "oui, chaque jour",
+        "oui, je lis dehors",
+        "oui, j'y mange",
+        "oui, j'y reste longtemps"
+       ],
+       "react": [
+        [
+         "Un café au soleil, ça change la journée.",
+         "A coffee in the sun changes the day.",
+         "Ein Kaffee in der Sonne verändert den Tag.",
+         "在阳光下喝杯咖啡，一天都不一样了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "rarement",
+        "non, pas souvent",
+        "non, je préfère l'intérieur",
+        "non, il fait trop chaud",
+        "non, jamais",
+        "peu",
+        "non, il y a trop de bruit"
+       ],
+       "react": [
+        [
+         "Alors le dehors reste un joli décor à regarder.",
+         "Then the outside stays a nice scene to look at.",
+         "Dann bleibt draußen ein schöner Anblick.",
+         "那外面就留着当风景看。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "J’y bois mon café dès que le soleil arrive.",
+       "I drink my coffee there as soon as the sun comes.",
+       "Ich trinke dort meinen Kaffee, sobald die Sonne kommt.",
+       "太阳一出来，我就在那儿喝咖啡。"
+      ]
+     ],
+     "taken": [
+      [
+       "On prend vite l’habitude de son petit coin.",
+       "One quickly gets used to one’s little corner.",
+       "An sein Eckchen gewöhnt man sich schnell.",
+       "人很快就会习惯自己的小角落。"
+      ],
+      [
+       "Le soleil fait la moitié du travail.",
+       "The sun does half the work.",
+       "Die Sonne macht die Hälfte der Arbeit.",
+       "太阳帮了一半的忙。"
+      ],
+      [
+       "J’aime bien l’idée d’un endroit comme ça.",
+       "I like the idea of a place like that.",
+       "Die Idee eines solchen Ortes gefällt mir.",
+       "我喜欢那样一个地方的想法。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-rangement",
+   "level": "A2",
+   "title": [
+    "Ranger la maison",
+    "Tidying up",
+    "Aufräumen",
+    "整理屋子"
+   ],
+   "opener": {
+    "examples": [
+     "je range ma maison",
+     "je fais du rangement",
+     "je dois ranger mon appartement",
+     "j'aime ranger",
+     "je range tout le dimanche",
+     "j'ai beaucoup de choses à ranger",
+     "je trie mes affaires",
+     "mon appartement est en désordre",
+     "je fais le ménage ce week-end"
+    ],
+    "react": [
+     [
+      "Ranger, c’est drôle, on retrouve toujours quelque chose d’oublié.",
+      "Tidying is funny, you always find something forgotten.",
+      "Aufräumen ist lustig, man findet immer etwas Vergessenes.",
+      "整理很有意思，总会翻出被忘记的东西。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Ranger, ça se remet toujours à demain.",
+      "Tidying always gets put off until tomorrow.",
+      "Aufräumen verschiebt man immer auf morgen.",
+      "整理这件事，总是被拖到明天。"
+     ]
+    ],
+    "keys": [
+     [
+      "ranger",
+      "range",
+      "rangement",
+      "ménage",
+      "menage",
+      "trie",
+      "désordre",
+      "desordre"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu commences toujours par la même pièce ?",
+       "Do you always start with the same room?",
+       "Fängst du immer mit demselben Zimmer an?",
+       "你总是从同一个房间开始吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu ranges toujours dans le même ordre ?",
+       "Do you always tidy in the same order?",
+       "Räumst du immer in derselben Reihenfolge auf?",
+       "你总是按同样的顺序整理吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "same",
+       "examples": [
+        "oui",
+        "toujours",
+        "oui, toujours la même",
+        "oui, la cuisine",
+        "oui, d'abord la chambre",
+        "toujours dans le même ordre",
+        "la cuisine",
+        "la chambre d'abord",
+        "oui, par le salon",
+        "oui, toujours pareil"
+       ],
+       "react": [
+        [
+         "Un ordre fixe, ça évite de se perdre dans le rangement.",
+         "A fixed order avoids getting lost in the tidying.",
+         "Eine feste Reihenfolge verhindert, dass man sich beim Aufräumen verliert.",
+         "固定的顺序，能避免整理时乱了套。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "different",
+       "examples": [
+        "non",
+        "ça dépend",
+        "je change",
+        "je ne sais pas",
+        "non, pas toujours",
+        "ça dépend du jour",
+        "où il y a le plus de désordre",
+        "là où ça me gêne",
+        "au hasard",
+        "non, au hasard"
+       ],
+       "react": [
+        [
+         "On range là où ça gêne le plus, c’est logique.",
+         "You tidy where it bothers most, that is logical.",
+         "Man räumt dort auf, wo es am meisten stört, das ist logisch.",
+         "哪里最碍眼就先收哪里，很有道理。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, je commence toujours par la cuisine, puis le salon.",
+       "I always start with the kitchen, then the living room.",
+       "Ich fange immer mit der Küche an, dann das Wohnzimmer.",
+       "我总是先收拾厨房，然后是客厅。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chacun a sa méthode, et elle marche pour lui.",
+       "Everyone has a method, and it works for them.",
+       "Jeder hat seine Methode, und sie funktioniert für ihn.",
+       "每个人都有自己的办法，对他自己有用就行。"
+      ],
+      [
+       "Je vois la pile de choses d’ici.",
+       "I can see the pile of things from here.",
+       "Ich sehe den Stapel schon vor mir.",
+       "我已经能看到那一堆东西了。"
+      ],
+      [
+       "Un peu de désordre, ça fait aussi une maison vivante.",
+       "A bit of mess also makes a lively home.",
+       "Etwas Unordnung macht ein Haus auch lebendig.",
+       "有点乱，也让家显得有生气。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu mets de la musique pour t’aider ?",
+       "Do you put music on to help you?",
+       "Machst du Musik an, damit es leichter geht?",
+       "你会放点音乐帮自己吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu écoutes quelque chose en rangeant ?",
+       "Do you listen to something while tidying?",
+       "Hörst du beim Aufräumen etwas?",
+       "整理的时候你会听点什么吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "oui",
+        "de la musique",
+        "oui, toujours",
+        "la radio",
+        "un podcast",
+        "des chansons",
+        "oui, du rock",
+        "du jazz",
+        "je chante",
+        "oui, de la musique pop",
+        "un livre audio"
+       ],
+       "react": [
+        [
+         "Avec de la musique, le temps passe plus vite.",
+         "With music, time passes faster.",
+         "Mit Musik vergeht die Zeit schneller.",
+         "有音乐，时间过得更快。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "silence",
+       "examples": [
+        "non",
+        "le silence",
+        "non, rien",
+        "je préfère le silence",
+        "rien",
+        "j'écoute rien",
+        "non, jamais",
+        "non, je me concentre",
+        "non, pas de musique",
+        "non, j'aime le calme"
+       ],
+       "react": [
+        [
+         "Le silence aide à penser à autre chose.",
+         "Silence helps you think about something else.",
+         "Stille hilft, an etwas anderes zu denken.",
+         "安静能让人想点别的事。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, je mets de la chanson française et je chante faux.",
+       "I put on French songs and sing out of tune.",
+       "Ich lege französische Chansons auf und singe falsch.",
+       "我放法语老歌，还唱得跑调。"
+      ]
+     ],
+     "taken": [
+      [
+       "On range toujours plus vite en bonne compagnie.",
+       "One tidies faster in good company.",
+       "In guter Gesellschaft räumt man schneller auf.",
+       "有伴的话，整理起来快得多。"
+      ],
+      [
+       "Chacun trouve sa petite astuce.",
+       "Everyone finds their little trick.",
+       "Jeder findet seinen kleinen Trick.",
+       "每个人都有自己的小窍门。"
+      ],
+      [
+       "Je note, ça peut servir un jour.",
+       "I note that, it may be useful one day.",
+       "Das merke ich mir, es kann eines Tages nützlich sein.",
+       "我记下了，说不定哪天有用。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
