@@ -1,5 +1,5 @@
 // What the platform hands to the composition root (compose.ts) and, from there, to the AI composition (aiCompose.ts).
-import type { ClipPlayer, EpisodePlayer, Clock, Http, FilePort, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS, ExternalLinks } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, Http, FilePort, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS, ExternalLinks, ContentRemote } from '@lw/core';
 import type { DexieRepos } from '@lw/providers';
 import type { Services } from '../state/services';
 
