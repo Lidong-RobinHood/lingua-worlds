@@ -1,0 +1,842 @@
+{
+ "version": 1,
+ "topic": "weather",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "kuni-no-tenki",
+   "level": "B1",
+   "title": [
+    "故郷の天気",
+    "The weather at home",
+    "Das Wetter zu Hause",
+    "家乡的天气"
+   ],
+   "opener": {
+    "examples": [
+     "私の国の天気を話したいです",
+     "故郷の天気は日本と違います",
+     "私の国は雨が少ないです",
+     "私の国は冬が長いです",
+     "私の国は一年中暑いです",
+     "私の国は、日本と天気が違います",
+     "故郷は夏が涼しいです",
+     "私の国の天気は変わりやすいです"
+    ],
+    "react": [
+     [
+      "お国の天気、気になります。",
+      "I am curious about your country's weather.",
+      "Das Wetter in deinem Land interessiert mich.",
+      "你们国家的天气，我很好奇。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "国の天気",
+      "故郷の天気",
+      "私の国は",
+      "故郷は",
+      "くにのてんき",
+      "国は雨",
+      "国は冬",
+      "国は夏",
+      "国は暑"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "季節は、はっきり分かれていますか？",
+       "Are the seasons clearly separate?",
+       "Sind die Jahreszeiten klar getrennt?",
+       "季节分得很清楚吗？"
+      ]
+     ],
+     "again": [
+      [
+       "季節は、いくつありますか？",
+       "How many seasons are there?",
+       "Wie viele Jahreszeiten gibt es?",
+       "有几个季节？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "four",
+       "examples": [
+        "四つあります",
+        "春夏秋冬があります",
+        "はっきりしています",
+        "四季があります",
+        "はい、四つです",
+        "分かれています",
+        "よんきがあります"
+       ],
+       "react": [
+        [
+         "日本と同じですね。季節の変わり目を楽しめますね。",
+         "Like Japan. You can enjoy the turn of the seasons.",
+         "Wie in Japan, man kann den Wechsel der Jahreszeiten genießen.",
+         "和日本一样呢，能欣赏季节更替。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "two",
+       "examples": [
+        "二つです",
+        "雨季と乾季です",
+        "夏と冬です",
+        "暑い季節と涼しい季節です",
+        "雨の季節があります",
+        "ふたつです",
+        "乾季と雨季です",
+        "雨季と乾季",
+        "夏と冬",
+        "暑い季節と涼しい季節",
+        "ふたつ",
+        "乾季と雨季"
+       ],
+       "react": [
+        [
+         "雨季と乾季があるんですね。生活のリズムも違いそうです。",
+         "Rainy and dry seasons. Life's rhythm must differ.",
+         "Regen- und Trockenzeit, da ist wohl auch der Lebensrhythmus anders.",
+         "有雨季和旱季呢，生活节奏应该也不同。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "one",
+       "examples": [
+        "ほとんど同じです",
+        "あまり変わりません",
+        "一年中暑いです",
+        "一年中同じです",
+        "季節はありません",
+        "いつも同じです",
+        "一年中涼しいです",
+        "ほとんど同じ",
+        "一年中暑い",
+        "一年中同じ",
+        "いつも同じ",
+        "一年中涼しい"
+       ],
+       "react": [
+        [
+         "一年中同じ気候なのは、不思議な感じがしますね。",
+         "A climate that stays the same all year sounds strange.",
+         "Das ganze Jahr dasselbe Klima, das klingt seltsam.",
+         "一年到头都一样的气候，感觉很神奇。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私のいとこの町は、雨の季節と乾いた季節がありました。",
+       "My cousin's town had a rainy season and a dry season.",
+       "In der Stadt meiner Cousine gab es Regen- und Trockenzeit.",
+       "我表亲的小镇，有雨季和旱季。"
+      ]
+     ],
+     "taken": [
+      [
+       "いとこは、雨が降る時間まで、だいたい分かると言っていました。",
+       "My cousin said she could almost tell the time the rain would fall.",
+       "Meine Cousine sagte, sie wisse fast genau, wann der Regen kommt.",
+       "表亲说，她差不多能知道雨什么时候下。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "日本の天気で、驚いたことは、ありますか？",
+       "Has anything about Japan's weather surprised you?",
+       "Hat dich am Wetter in Japan etwas überrascht?",
+       "日本的天气有让你吃惊的地方吗？"
+      ]
+     ],
+     "again": [
+      [
+       "日本の天気は、どうですか？",
+       "How is the weather in Japan?",
+       "Wie findest du das Wetter in Japan?",
+       "你觉得日本的天气怎么样？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "humid",
+       "examples": [
+        "湿気です",
+        "夏が蒸し暑いです",
+        "じめじめしています",
+        "梅雨です",
+        "湿度が高いです",
+        "むしむしします",
+        "つゆです",
+        "夏が蒸し暑い",
+        "湿度が高い"
+       ],
+       "react": [
+        [
+         "日本の湿気は、慣れるまで大変ですよね。",
+         "Japan's humidity is hard until you get used to it.",
+         "Die Feuchtigkeit in Japan ist anfangs anstrengend.",
+         "日本的湿气，习惯之前确实不容易。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "change",
+       "examples": [
+        "天気が変わりやすいです",
+        "急に雨が降ります",
+        "季節の変化です",
+        "四季がはっきりしています",
+        "寒暖差です",
+        "一日で変わります",
+        "きせつです",
+        "天気が変わりやすい",
+        "季節の変化",
+        "寒暖差",
+        "きせつ"
+       ],
+       "react": [
+        [
+         "日本の天気は、気まぐれですよね。",
+         "The weather in Japan is capricious.",
+         "Das Wetter in Japan ist launisch.",
+         "日本的天气，确实善变。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "特にありません",
+        "ありません",
+        "同じです",
+        "驚きません",
+        "いいえ",
+        "慣れました",
+        "あまり違いません"
+       ],
+       "react": [
+        [
+         "慣れているなら、心強いですね。",
+         "If you are used to it, that is reassuring.",
+         "Wenn du dich schon daran gewöhnt hast, ist das beruhigend.",
+         "已经习惯的话，就放心多了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、日本の梅雨が、いちばん不思議だと思います。",
+       "I think Japan's rainy season is the strangest.",
+       "Ich finde die Regenzeit in Japan am merkwürdigsten.",
+       "我觉得日本的梅雨最不可思议。"
+      ]
+     ],
+     "taken": [
+      [
+       "毎日、空が同じ色で、洗濯物がなかなか乾きません。",
+       "Every day the sky has the same colour, and the laundry hardly dries.",
+       "Der Himmel hat jeden Tag dieselbe Farbe, und die Wäsche trocknet kaum.",
+       "每天天空都是同样的颜色，衣服很难晾干。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "天気の話は、日常でよくしますか？",
+       "Do you talk about the weather often in daily life?",
+       "Sprichst du im Alltag oft übers Wetter?",
+       "日常里常聊天气吗？"
+      ]
+     ],
+     "again": [
+      [
+       "天気の話を、よくしますか？",
+       "Do you often talk about the weather?",
+       "Redest du oft über das Wetter?",
+       "你常聊天气吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、よくします",
+        "はい",
+        "よく話します",
+        "あいさつのように話します",
+        "毎日話します",
+        "よく言います",
+        "します"
+       ],
+       "react": [
+        [
+         "天気の話は、あいさつの代わりになりますよね。",
+         "Weather talk can stand in for a greeting.",
+         "Wettergespräche ersetzen oft die Begrüßung.",
+         "聊天气，几乎可以代替打招呼。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あまりしません",
+        "あまり話しません",
+        "しません",
+        "ほとんど話しません",
+        "別の話をします",
+        "めったにしません"
+       ],
+       "react": [
+        [
+         "別の話題があるんですね。聞いてみたいです。",
+         "You have other topics. I would like to hear them.",
+         "Ihr habt andere Themen, die würde ich gern hören.",
+         "你们聊别的话题呢，我想听听。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、市場で、お店の人と、天気の話から始めます。",
+       "At the market I start with the weather when I talk to shopkeepers.",
+       "Auf dem Markt beginne ich Gespräche mit Händlern über das Wetter.",
+       "我在市场，会从天气聊起。"
+      ]
+     ],
+     "taken": [
+      [
+       "「今日は涼しいですね」の一言で、笑顔になります。",
+       "A single \"cool today, isn't it\" brings a smile.",
+       "Ein „Heute ist es kühl, nicht?“ zaubert ein Lächeln.",
+       "一句“今天真凉快啊”，就能换来笑容。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "atatakai-hi",
+   "level": "B1",
+   "title": [
+    "暖かくなった日",
+    "The first warm day",
+    "Der erste warme Tag",
+    "变暖和的一天"
+   ],
+   "opener": {
+    "examples": [
+     "やっと暖かくなりました",
+     "春が来ました",
+     "今日は暖かい日でした",
+     "暖かくなってきました",
+     "春になりました",
+     "やっとはるになりました",
+     "暖かい日が増えました",
+     "桜が咲きました"
+    ],
+    "react": [
+     [
+      "春の気配ですね。",
+      "A sign of spring.",
+      "Ein Hauch von Frühling.",
+      "有春天的气息呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "暖かく",
+      "あたたかく",
+      "春",
+      "はる",
+      "春らしい",
+      "桜",
+      "さくら"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "暖かいと、まず何をしたくなりますか？",
+       "What do you feel like doing first when it is warm?",
+       "Was möchtest du als Erstes tun, wenn es warm ist?",
+       "变暖和了，最先想做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "暖かい日は、何をしたいですか？",
+       "What do you want to do on a warm day?",
+       "Was möchtest du an einem warmen Tag tun?",
+       "暖和的日子想做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "out",
+       "examples": [
+        "外に出たいです",
+        "散歩したいです",
+        "公園に行きたいです",
+        "歩きたいです",
+        "出かけたいです",
+        "ピクニックをしたいです",
+        "さんぽです",
+        "外に出たい",
+        "散歩したい",
+        "公園に行きたい",
+        "歩きたい",
+        "出かけたい",
+        "ピクニックをしたい",
+        "さんぽ"
+       ],
+       "react": [
+        [
+         "暖かい日は、足が自然に外へ向きますね。",
+         "On warm days your feet turn outside by themselves.",
+         "An warmen Tagen zieht es die Füße nach draußen.",
+         "暖和的日子，脚自然就往外走了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "window",
+       "examples": [
+        "窓を開けたいです",
+        "洗濯したいです",
+        "掃除したいです",
+        "布団を干したいです",
+        "部屋の空気を入れ替えたいです",
+        "まどをあけます",
+        "服を替えたいです",
+        "窓を開けたい",
+        "洗濯したい",
+        "掃除したい",
+        "布団を干したい",
+        "部屋の空気を入れ替えたい",
+        "服を替えたい"
+       ],
+       "react": [
+        [
+         "窓を開けると、春の空気が入ってきますね。",
+         "Opening windows lets the spring air in.",
+         "Beim Fensteröffnen kommt die Frühlingsluft herein.",
+         "开窗，春天的空气就进来了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "ゆっくりしたいです",
+        "寝たいです",
+        "昼寝がしたいです",
+        "何もしたくないです",
+        "日なたぼっこをしたいです",
+        "ひなたぼっこです",
+        "のんびりしたいです",
+        "ゆっくりしたい",
+        "寝たい",
+        "昼寝がしたい",
+        "何もしたくない",
+        "日なたぼっこをしたい",
+        "ひなたぼっこ",
+        "のんびりしたい"
+       ],
+       "react": [
+        [
+         "日なたでのんびりは、ぜいたくですね。",
+         "Lazing in the sun is a luxury.",
+         "In der Sonne zu faulenzen ist ein Luxus.",
+         "晒着太阳悠闲，是种奢侈。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、暖かい日は、梅の木の下で、お茶を飲みます。",
+       "On warm days I drink tea under the plum tree.",
+       "An warmen Tagen trinke ich Tee unter dem Pflaumenbaum.",
+       "暖和的日子，我在梅树下喝茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "花が咲く前の、つぼみの色も好きです。",
+       "I also like the colour of the buds before they bloom.",
+       "Auch die Farbe der Knospen vor der Blüte mag ich.",
+       "开花之前，花苞的颜色我也喜欢。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "春になって、変わることは、ありますか？",
+       "Does anything change when spring comes?",
+       "Ändert sich etwas, wenn der Frühling kommt?",
+       "到了春天，有什么变化吗？"
+      ]
+     ],
+     "again": [
+      [
+       "春になると、何が変わりますか？",
+       "What changes when spring comes?",
+       "Was ändert sich im Frühling?",
+       "春天一到，有什么会变？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "clothes",
+       "examples": [
+        "服が軽くなります",
+        "コートをしまいます",
+        "薄着になります",
+        "上着がいらなくなります",
+        "服装が変わります",
+        "ふくがかるくなります",
+        "色の明るい服を着ます"
+       ],
+       "react": [
+        [
+         "服が軽くなると、気分も軽くなりますね。",
+         "Lighter clothes, lighter mood.",
+         "Leichtere Kleidung, leichtere Stimmung.",
+         "衣服轻了，心情也轻快了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "mood",
+       "examples": [
+        "気分がいいです",
+        "元気になります",
+        "うれしくなります",
+        "明るくなります",
+        "朝が楽です",
+        "きぶんがいいです",
+        "よく眠れます",
+        "気分がいい",
+        "朝が楽",
+        "きぶんがいい"
+       ],
+       "react": [
+        [
+         "気分が明るくなるのは、いいですね。",
+         "A brighter mood is good.",
+         "Eine hellere Stimmung ist schön.",
+         "心情明朗起来，真好。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "town",
+       "examples": [
+        "町が明るくなります",
+        "花が咲きます",
+        "人が増えます",
+        "外が賑やかになります",
+        "鳥が鳴きます",
+        "緑が増えます",
+        "まちがにぎやかです",
+        "まちがにぎやか"
+       ],
+       "react": [
+        [
+         "町に春が来る様子は、歩くと分かりますね。",
+         "You notice spring arriving in town as you walk.",
+         "Beim Gehen merkt man, wie der Frühling in die Stadt kommt.",
+         "走在街上，就能看出春天来了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、朝、鳥の声が増えるのに気づきます。",
+       "In the morning I notice more bird voices.",
+       "Morgens merke ich, dass mehr Vögel singen.",
+       "早上，我会发现鸟叫声变多了。"
+      ]
+     ],
+     "taken": [
+      [
+       "梅の木にも、小さな鳥が来るようになります。",
+       "Small birds begin to visit my plum tree too.",
+       "Auch zu meinem Pflaumenbaum kommen kleine Vögel.",
+       "小鸟也开始来梅树上了。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "暖かい春は、お好きですか？",
+       "Do you like the warm spring?",
+       "Magst du den warmen Frühling?",
+       "你喜欢温暖的春天吗？"
+      ]
+     ],
+     "again": [
+      [
+       "春という季節は、どうですか？",
+       "How do you find spring?",
+       "Wie findest du den Frühling?",
+       "你觉得春天怎么样？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、好きです",
+        "はい",
+        "大好きです",
+        "好きです",
+        "いちばん好きです",
+        "とても好きです",
+        "すきです",
+        "大好き",
+        "いちばん好き",
+        "とても好き"
+       ],
+       "react": [
+        [
+         "春が好きな人は、多いですよね。",
+         "Many people love spring.",
+         "Viele Menschen lieben den Frühling.",
+         "喜欢春天的人很多呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "so",
+       "examples": [
+        "まあまあです",
+        "ふつうです",
+        "どちらでもありません",
+        "あまり好きではありません",
+        "花粉が苦手です",
+        "眠くなります",
+        "ねむくなります",
+        "まあまあ",
+        "ふつう",
+        "花粉が苦手"
+       ],
+       "react": [
+        [
+         "春は、体が少し戸惑う季節でもありますよね。",
+         "Spring also unsettles the body a little.",
+         "Der Frühling bringt den Körper auch ein wenig durcheinander.",
+         "春天也是身体有点不适应的季节呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "梅が咲くと、毎年、少しうれしくなります。",
+       "When the plum blooms, I feel a little happy every year.",
+       "Wenn der Pflaumenbaum blüht, freue ich mich jedes Jahr ein bisschen.",
+       "梅花一开，我每年都会有点开心。"
+      ]
+     ],
+     "taken": [
+      [
+       "梅の香りが、窓から入ってきます。",
+       "The scent of plum blossom drifts in through the window.",
+       "Der Duft der Pflaumenblüte weht durchs Fenster herein.",
+       "梅花的香味，从窗口飘进来。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  }
+ ]
+}
