@@ -1,0 +1,1209 @@
+{
+ "version": 1,
+ "topic": "family",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "sofubo",
+   "level": "A2",
+   "title": [
+    "祖父母",
+    "Grandparents",
+    "Großeltern",
+    "祖父母"
+   ],
+   "opener": {
+    "examples": [
+     "祖母に会いました",
+     "おばあちゃんは元気です",
+     "祖父と祖母が大好きです",
+     "おじいちゃんの家に行きます",
+     "祖父母と住んでいます",
+     "おじいちゃんは釣りが好きです",
+     "祖母の家によく行きます",
+     "おばあちゃんに電話しました",
+     "そふがいます"
+    ],
+    "react": [
+     [
+      "おじいさんやおばあさんの話は、あたたかいですね。",
+      "Stories about grandparents feel warm.",
+      "Geschichten von Großeltern sind herzlich.",
+      "说起爷爷奶奶，总让人觉得温暖。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "祖母",
+      "祖父",
+      "おばあちゃん",
+      "おじいちゃん",
+      "祖父母",
+      "そぼ",
+      "そふ",
+      "おばあさん",
+      "おじいさん"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どこに住んでいますか？",
+       "Where do they live?",
+       "Wo wohnen sie?",
+       "他们住在哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "祖父母は、どこに住んでいますか？",
+       "Where do your grandparents live?",
+       "Wo wohnen deine Großeltern?",
+       "你的祖父母住在哪里？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "near",
+       "examples": [
+        "近くです",
+        "歩いて行けます",
+        "同じ町です",
+        "近いです",
+        "隣の町です",
+        "ちかくです"
+       ],
+       "react": [
+        [
+         "近くに住んでいると、すぐ会いに行けますね。",
+         "If they live near, you can visit soon.",
+         "Wenn sie nah wohnen, ist der Besuch schnell gemacht.",
+         "住得近，随时可以去看望。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "far",
+       "examples": [
+        "遠いです",
+        "田舎です",
+        "いなかです",
+        "外国です",
+        "北のほうです",
+        "遠くです",
+        "電車で三時間です"
+       ],
+       "react": [
+        [
+         "遠くても、会いに行く道が楽しみになりますね。",
+         "Even far away, the trip itself is something to look forward to.",
+         "Auch wenn es weit ist, freut man sich auf die Reise.",
+         "虽然远，可路上也让人期待。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "together",
+       "examples": [
+        "いっしょに住んでいます",
+        "同じ家です",
+        "うちです",
+        "一緒に住んでいます",
+        "同じ家に住んでいます"
+       ],
+       "react": [
+        [
+         "同じ家だと、毎日あいさつができますね。",
+         "In the same house you greet each other daily.",
+         "Im selben Haus kann man sich täglich begrüßen.",
+         "住在同一个家，每天都能打招呼。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私のおばあちゃんは、同じ町に住んでいました。",
+       "My grandmother lived in the same town.",
+       "Meine Großmutter wohnte in derselben Stadt.",
+       "我奶奶以前住在同一个城里。"
+      ]
+     ],
+     "taken": [
+      [
+       "住む場所が分かると、様子が目に浮かびます。",
+       "Knowing where they live, I can picture it.",
+       "Wenn ich den Ort kenne, sehe ich es vor mir.",
+       "知道住在哪里，情景就浮现出来了。"
+      ],
+      [
+       "場所によって、会い方も変わりますね。",
+       "The way you meet changes with the place.",
+       "Je nach Ort ändert sich die Art des Treffens.",
+       "地点不同，见面的方式也不同。"
+      ],
+      [
+       "会いに行く道も、大切な時間ですね。",
+       "The way there is precious time too.",
+       "Auch der Weg dorthin ist kostbare Zeit.",
+       "去见他们的路上，也是宝贵的时间。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いっしょに、何をしますか？",
+       "What do you do together?",
+       "Was macht ihr zusammen?",
+       "你们一起做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "会ったとき、何をしますか？",
+       "What do you do when you meet?",
+       "Was macht ihr, wenn ihr euch trefft?",
+       "见面时做什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "eat",
+       "examples": [
+        "お茶を飲みます",
+        "ごはんを食べます",
+        "料理をします",
+        "話します",
+        "おしゃべりです",
+        "お菓子を食べます"
+       ],
+       "react": [
+        [
+         "お茶を飲みながら話すのは、いい時間ですね。",
+         "Talking over tea is good time.",
+         "Beim Tee zu plaudern ist eine gute Zeit.",
+         "边喝茶边聊天，是美好的时光。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "散歩します",
+        "出かけます",
+        "買い物に行きます",
+        "庭仕事です",
+        "畑を手伝います",
+        "いっしょに歩きます"
+       ],
+       "react": [
+        [
+         "いっしょに歩くと、話が自然に出てきますね。",
+         "Walking together, the talk comes by itself.",
+         "Beim gemeinsamen Gehen kommt das Gespräch von allein.",
+         "一起走路，话题自然就来了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "game",
+       "examples": [
+        "ゲームをします",
+        "将棋をします",
+        "トランプです",
+        "テレビを見ます",
+        "囲碁です",
+        "カードで遊びます"
+       ],
+       "react": [
+        [
+         "遊びのあとは、笑い声が残りそうですね。",
+         "After games, laughter probably lingers.",
+         "Nach dem Spielen bleibt wohl Gelächter im Raum.",
+         "玩过之后，笑声大概还留在屋里。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、おばあちゃんと縁側でお茶を飲みました。",
+       "I drank tea with my grandmother on the veranda.",
+       "Ich habe mit meiner Großmutter auf der Veranda Tee getrunken.",
+       "我和奶奶在走廊上喝过茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "一緒にいる時間は、特別ですね。",
+       "Time together is special.",
+       "Zeit miteinander ist besonders.",
+       "在一起的时间很特别。"
+      ],
+      [
+       "その時間が、目に浮かびます。",
+       "I can picture that time.",
+       "Ich kann mir diese Zeit vorstellen.",
+       "我能想象那段时光。"
+      ],
+      [
+       "特別なことをしなくても、一緒にいるだけで十分ですよね。",
+       "Even without anything special, being together is enough.",
+       "Auch ohne etwas Besonderes reicht das Beisammensein.",
+       "不做什么特别的事，在一起就够了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "何か教えてもらいましたか？",
+       "Did they teach you something?",
+       "Haben sie dir etwas beigebracht?",
+       "他们教过你什么吗？"
+      ]
+     ],
+     "again": [
+      [
+       "祖父母から、何を習いましたか？",
+       "What did you learn from them?",
+       "Was hast du von ihnen gelernt?",
+       "你从他们那里学到了什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "cook",
+       "examples": [
+        "料理を習いました",
+        "お菓子の作り方です",
+        "ごはんの炊き方です",
+        "りょうりです",
+        "料理です",
+        "漬物です"
+       ],
+       "react": [
+        [
+         "手で覚えた料理は、一生忘れませんね。",
+         "A dish learned by hand is never forgotten.",
+         "Ein Gericht, das man mit den Händen lernt, vergisst man nie.",
+         "用手学会的菜，一辈子都忘不了。"
+        ]
+       ],
+       "next": "@end",
+       "facts": [
+        "oba-teach"
+       ]
+      },
+      {
+       "id": "craft",
+       "examples": [
+        "編み物です",
+        "裁縫です",
+        "釣りです",
+        "歌です",
+        "手芸を習いました",
+        "畑の仕事です"
+       ],
+       "react": [
+        [
+         "手で覚えることは、体に残りますね。",
+         "What you learn by hand stays in the body.",
+         "Was man mit den Händen lernt, bleibt im Körper.",
+         "用手学的东西，会留在身体里。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "yes",
+       "examples": [
+        "はい",
+        "はい、教わりました",
+        "たくさん教わりました",
+        "あります",
+        "もちろんです"
+       ],
+       "react": [
+        [
+         "教わったことは、あとで役に立ちますね。",
+         "What you were taught comes in handy later.",
+         "Was man beigebracht bekam, hilft später.",
+         "学到的东西，以后会派上用场。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "特にありません",
+        "何も習っていません",
+        "いいえ",
+        "ありません",
+        "まだです",
+        "あまり"
+       ],
+       "react": [
+        [
+         "教えてもらわなくても、そばで見て覚えたことがあるかもしれませんね。",
+         "Perhaps you picked up things just by watching.",
+         "Vielleicht hast du dir etwas beim Zuschauen abgeschaut.",
+         "也许没人教，但在一旁看着也学到了东西。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、おばあちゃんにお茶のいれ方を教えてもらいました。",
+       "My grandmother taught me how to brew tea.",
+       "Meine Großmutter hat mir beigebracht, wie man Tee aufbrüht.",
+       "奶奶教过我怎么泡茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "教わったことは、それぞれ違いますね。",
+       "What each of us learned differs.",
+       "Was man gelernt hat, ist verschieden.",
+       "每个人学到的东西都不一样。"
+      ],
+      [
+       "聞いて、少し元気が出ました。",
+       "Hearing this cheered me up a little.",
+       "Das zu hören, hat mich ein bisschen aufgemuntert.",
+       "听了之后，我也有点精神了。"
+      ],
+      [
+       "教え方にも、人柄が出ますね。",
+       "The way of teaching shows character too.",
+       "Auch die Art des Lehrens zeigt den Charakter.",
+       "教的方式，也能看出一个人的性格。"
+      ]
+     ]
+    }
+   ],
+   "recall": [
+    [
+     "oba-teach",
+     "そういえば、教えてもらった料理は、今も作りますか？",
+     "By the way, do you still make the dish you were taught?",
+     "Übrigens, machst du das Gericht, das sie dir beigebracht haben, noch heute?",
+     "对了，教你的那道菜，现在还做吗？"
+    ]
+   ]
+  },
+  {
+   "id": "itoko",
+   "level": "A2",
+   "title": [
+    "いとこ",
+    "Cousins",
+    "Cousins und Cousinen",
+    "表兄弟姐妹"
+   ],
+   "opener": {
+    "examples": [
+     "いとこがいます",
+     "いとこに会いました",
+     "いとこと遊びました",
+     "いとこは私と同じ年です",
+     "いとこが来ます",
+     "いとこがたくさんいます",
+     "今度、いとこに会います",
+     "いとこと仲がいいです",
+     "いとこはいません"
+    ],
+    "react": [
+     [
+      "いとこは、きょうだいと友だちの間のようですね。",
+      "Cousins are somewhere between siblings and friends.",
+      "Cousins und Cousinen sind so etwas zwischen Geschwistern und Freunden.",
+      "表兄弟姐妹，像是兄弟姐妹和朋友的中间。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "いとこ",
+      "従兄弟",
+      "従姉妹",
+      "イトコ"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "いとこがいなくても、友だちが近くにいますよね。",
+      "Even without cousins, friends can be close.",
+      "Auch ohne Cousins können Freunde nah sein.",
+      "没有表兄弟姐妹，也可以有身边的朋友。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "いとこは、何人いますか？",
+       "How many cousins do you have?",
+       "Wie viele Cousins hast du?",
+       "你有几个表兄弟姐妹？"
+      ]
+     ],
+     "again": [
+      [
+       "いとこは、全部で何人ですか？",
+       "How many cousins in all?",
+       "Wie viele Cousins insgesamt?",
+       "表亲一共几个人？"
+      ]
+     ],
+     "takes": [
+      "amount"
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "一人です",
+        "二人です",
+        "三人です",
+        "少しです",
+        "ふたりです",
+        "ひとりだけです"
+       ],
+       "react": [
+        [
+         "少ないと、特別に仲よくなれますね。",
+         "With few, you can get especially close.",
+         "Bei wenigen wird man besonders vertraut.",
+         "人少的话，可以特别亲近。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "たくさんです",
+        "十人です",
+        "五人います",
+        "大勢です",
+        "十人以上です",
+        "六人です"
+       ],
+       "react": [
+        [
+         "大勢いると、集まりがにぎやかでしょうね。",
+         "With so many, gatherings must be lively.",
+         "Mit so vielen sind die Treffen bestimmt lebhaft.",
+         "人多的话，聚会一定很热闹。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "いません",
+        "いないです",
+        "ひとりもいません",
+        "いとこはいません",
+        "ゼロです"
+       ],
+       "react": [
+        [
+         "それなら、友だちがいとこのような存在かもしれませんね。",
+         "Then friends may be like cousins.",
+         "Dann sind vielleicht Freunde wie Cousins.",
+         "那么，朋友说不定就像表亲一样。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私には、いとこが三人います。",
+       "I have three cousins.",
+       "Ich habe drei Cousins.",
+       "我有三个表兄弟姐妹。"
+      ]
+     ],
+     "taken": [
+      [
+       "数が分かると、集まりが想像できます。",
+       "Knowing the number, I can imagine the gatherings.",
+       "Wenn ich die Zahl kenne, kann ich mir die Treffen vorstellen.",
+       "知道人数，就能想象聚会的样子。"
+      ],
+      [
+       "親戚の数は、家によって違いますね。",
+       "The number of relatives differs by family.",
+       "Die Zahl der Verwandten ist von Familie zu Familie verschieden.",
+       "各家亲戚的人数都不一样。"
+      ],
+      [
+       "いとこは、昔の自分を知っている人ですね。",
+       "Cousins know the old you.",
+       "Cousins kennen das frühere Ich.",
+       "表亲是了解过去的你的人。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "年は、近いですか？",
+       "Are you close in age?",
+       "Seid ihr im gleichen Alter?",
+       "你们年纪相近吗？"
+      ]
+     ],
+     "again": [
+      [
+       "同じくらいの年ですか？",
+       "About the same age?",
+       "Ungefähr gleich alt?",
+       "年纪差不多吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "close",
+       "examples": [
+        "はい、同じ年です",
+        "はい",
+        "近いです",
+        "同じくらいです",
+        "ひとつ違いです",
+        "同い年です"
+       ],
+       "react": [
+        [
+         "年が近いと、話が合いますね。",
+         "When ages are close, you share topics.",
+         "Bei ähnlichem Alter hat man viel Gesprächsstoff.",
+         "年纪相近，话题就合得来。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "far",
+       "examples": [
+        "いいえ",
+        "ぜんぜん違います",
+        "ずっと年上です",
+        "とても年下です",
+        "離れています",
+        "あまり近くないです"
+       ],
+       "react": [
+        [
+         "年が離れていると、お兄さんやお姉さんのようですね。",
+         "With an age gap, it is like an older sibling.",
+         "Mit großem Altersunterschied ist es wie ein älteres Geschwister.",
+         "年纪相差大，就像哥哥姐姐一样。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、一つ年上のいとこと、いちばん仲がいいです。",
+       "I am closest to the cousin one year older.",
+       "Mit dem einen Jahr älteren Cousin verstehe ich mich am besten.",
+       "我和大一岁的表姐最要好。"
+      ]
+     ],
+     "taken": [
+      [
+       "年の差は、遊び方に出ますね。",
+       "The age gap shows in how you play.",
+       "Der Altersunterschied zeigt sich beim Spielen.",
+       "年纪差距，会体现在玩的方式上。"
+      ],
+      [
+       "小さいときの年の差は、大きいですよね。",
+       "An age gap matters a lot when young.",
+       "Als Kind zählt ein Altersunterschied viel.",
+       "小时候，年纪差一点也很明显。"
+      ],
+      [
+       "大人になると、年の差は気にならなくなりますね。",
+       "As adults, the gap matters less.",
+       "Als Erwachsene spielt der Unterschied kaum noch eine Rolle.",
+       "长大以后，年纪差就不太在意了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "いつ会いますか？",
+       "When do you meet?",
+       "Wann trefft ihr euch?",
+       "什么时候见面？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなときに会いますか？",
+       "On what occasions do you meet?",
+       "Zu welchen Gelegenheiten trefft ihr euch?",
+       "在什么时候见面？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "newyear",
+       "examples": [
+        "お正月です",
+        "お盆です",
+        "お正月に会います",
+        "年末です",
+        "お祭りです",
+        "お盆のときです"
+       ],
+       "react": [
+        [
+         "お正月に集まるのは、定番ですね。",
+         "Meeting at New Year is a classic.",
+         "Sich an Neujahr zu treffen, ist ein Klassiker.",
+         "新年聚在一起，是定番。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "summer",
+       "examples": [
+        "夏休みです",
+        "夏です",
+        "休みのときです",
+        "春です",
+        "連休です",
+        "みんなの休みが合うときです"
+       ],
+       "react": [
+        [
+         "休みが合うときに集まるのが、いちばんですね。",
+         "Meeting when holidays match is the best way.",
+         "Sich zu treffen, wenn alle frei haben, ist am besten.",
+         "趁假期凑得上的时候聚，最合适。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "ほとんど会いません",
+        "めったに会いません",
+        "ほとんどありません",
+        "年に一度です",
+        "あまり会いません",
+        "会いません"
+       ],
+       "react": [
+        [
+         "会えなくても、元気ならそれで十分ですね。",
+         "Even if you rarely meet, knowing they are well is enough.",
+         "Auch wenn man sich selten sieht, reicht es, dass es allen gut geht.",
+         "即使见不到，只要都好就够了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、お正月に会います。みんなでお雑煮を食べます。",
+       "We meet at New Year and eat ozoni together.",
+       "Wir treffen uns an Neujahr und essen zusammen Ozoni.",
+       "我们过年时见面，一起吃杂煮。"
+      ]
+     ],
+     "taken": [
+      [
+       "会う時期は、家ごとに決まりがありますね。",
+       "Every family has its own time to meet.",
+       "Jede Familie hat ihre eigene Zeit zum Treffen.",
+       "各家都有固定的聚会时间。"
+      ],
+      [
+       "会う日が楽しみになりますね。",
+       "You start looking forward to the day.",
+       "Man freut sich auf den Tag.",
+       "会让人期待见面的那一天。"
+      ],
+      [
+       "日にちが合うと、それだけでうれしいですよね。",
+       "Just matching the dates is already nice.",
+       "Schon wenn die Termine passen, freut man sich.",
+       "光是日子凑得上，就很开心了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shashin",
+   "level": "A2",
+   "title": [
+    "家族の写真",
+    "A family photo",
+    "Ein Familienfoto",
+    "家人的照片"
+   ],
+   "opener": {
+    "examples": [
+     "家族の写真を見ました",
+     "古い家族写真があります",
+     "家族写真を撮りました",
+     "家族のアルバムを見ました",
+     "みんなの写真を撮ります",
+     "母の古い写真を見つけました",
+     "祖母の若いときの写真があります",
+     "家族の写真が好きです"
+    ],
+    "react": [
+     [
+      "写真には、そのときの空気が残りますね。",
+      "A photo keeps the air of the moment.",
+      "Ein Foto bewahrt die Stimmung des Moments.",
+      "照片里留着当时的空气。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "写真",
+      "アルバム",
+      "しゃしん"
+     ],
+     [
+      "家族",
+      "かぞく",
+      "祖母",
+      "祖父",
+      "母",
+      "父",
+      "兄",
+      "姉",
+      "弟",
+      "妹",
+      "みんな",
+      "古い",
+      "昔"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "いつの写真ですか？",
+       "From when is the photo?",
+       "Aus welcher Zeit ist das Foto?",
+       "是什么时候的照片？"
+      ]
+     ],
+     "again": [
+      [
+       "それは、いつごろの写真ですか？",
+       "About when was it taken?",
+       "Wann ungefähr wurde es aufgenommen?",
+       "大概是什么时候拍的？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "old",
+       "examples": [
+        "子どものときです",
+        "昔です",
+        "古い写真です",
+        "十年前です",
+        "むかしです",
+        "小さいときです"
+       ],
+       "react": [
+        [
+         "古い写真は、見るたびに発見がありますね。",
+         "Old photos give you a find each time.",
+         "Auf alten Fotos entdeckt man jedes Mal etwas.",
+         "旧照片每次看都有新发现。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "new",
+       "examples": [
+        "最近です",
+        "去年です",
+        "この前です",
+        "先週です",
+        "今年です",
+        "この間です"
+       ],
+       "react": [
+        [
+         "新しい写真も、すぐに思い出になりますね。",
+         "New photos soon become memories too.",
+         "Auch neue Fotos werden bald zu Erinnerungen.",
+         "新照片也很快会变成回忆。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の写真は、子どものときのものです。",
+       "Mine is from when I was a child.",
+       "Meins ist aus meiner Kindheit.",
+       "我的是小时候的照片。"
+      ]
+     ],
+     "taken": [
+      [
+       "時間がたった写真は、味が出ますね。",
+       "A photo with years behind it gains character.",
+       "Ein Foto mit Jahren dahinter bekommt Charakter.",
+       "过了些年的照片，更有味道。"
+      ],
+      [
+       "いつの写真かで、見え方が変わりますね。",
+       "How you see it depends on when it was taken.",
+       "Wie man es sieht, hängt davon ab, wann es entstand.",
+       "拍摄的时间不同，看起来也不同。"
+      ],
+      [
+       "日付が書いてあると、あとで助かりますよね。",
+       "A date written on it helps later.",
+       "Ein Datum darauf hilft später.",
+       "写上日期，之后会很方便。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "みんな、笑っていますか？",
+       "Is everyone smiling?",
+       "Lächeln alle?",
+       "大家都在笑吗？"
+      ]
+     ],
+     "again": [
+      [
+       "みんな、いい顔ですか？",
+       "Does everyone look good?",
+       "Sehen alle gut aus?",
+       "大家的表情好吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "smile",
+       "examples": [
+        "はい、みんな笑っています",
+        "はい",
+        "笑っています",
+        "みんな笑顔です",
+        "いい顔です",
+        "はい、笑っています"
+       ],
+       "react": [
+        [
+         "笑顔の写真は、見ているこちらも楽しくなりますね。",
+         "A photo of smiles cheers up the viewer.",
+         "Ein Foto voller Lächeln macht auch den Betrachter froh.",
+         "笑脸的照片，让看的人也开心。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "serious",
+       "examples": [
+        "いいえ",
+        "まじめな顔です",
+        "だれも笑っていません",
+        "変な顔です",
+        "目をつぶっています",
+        "ひとりだけ笑っていません"
+       ],
+       "react": [
+        [
+         "まじめな顔の写真も、味がありますね。",
+         "A serious-faced photo has charm too.",
+         "Auch ein ernstes Foto hat seinen Reiz.",
+         "一本正经的照片，也有味道。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私の写真は、祖母だけが笑っています。",
+       "In mine, only my grandmother is smiling.",
+       "In meinem lächelt nur meine Großmutter.",
+       "我的照片里，只有奶奶在笑。"
+      ]
+     ],
+     "taken": [
+      [
+       "写真の顔は、あとから見ると面白いですね。",
+       "Faces in photos are funny to see later.",
+       "Gesichter auf Fotos sind später lustig anzusehen.",
+       "照片里的表情，过后看很有趣。"
+      ],
+      [
+       "顔の様子で、その日が思い出せますね。",
+       "The faces help you recall the day.",
+       "An den Gesichtern erinnert man sich an den Tag.",
+       "从表情能想起那一天。"
+      ],
+      [
+       "集合写真は、全員そろうのが難しいですよね。",
+       "In group photos, getting everyone right is hard.",
+       "Bei Gruppenfotos ist es schwer, dass alle gut aussehen.",
+       "合影要让每个人都拍得好，不容易。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "どこで撮りましたか？",
+       "Where was it taken?",
+       "Wo wurde es aufgenommen?",
+       "在哪里拍的？"
+      ]
+     ],
+     "again": [
+      [
+       "その写真は、どこで撮りましたか？",
+       "Where did you take that photo?",
+       "Wo habt ihr das Foto gemacht?",
+       "这张照片是在哪里拍的？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "家です",
+        "庭です",
+        "うちの前です",
+        "台所です",
+        "家の中です",
+        "実家です"
+       ],
+       "react": [
+        [
+         "家で撮った写真は、普段の顔が写りますね。",
+         "Photos at home catch everyday faces.",
+         "Fotos zu Hause zeigen die Alltagsgesichter.",
+         "在家里拍的照片，拍出了平常的样子。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "trip",
+       "examples": [
+        "旅行です",
+        "海です",
+        "山です",
+        "旅行で撮りました",
+        "公園です",
+        "お寺の前です"
+       ],
+       "react": [
+        [
+         "旅先の写真は、景色まで思い出に入りますね。",
+         "Trip photos bring the scenery into the memory.",
+         "Reisefotos nehmen die Landschaft in die Erinnerung auf.",
+         "旅途中的照片，连风景都成了回忆。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "shop",
+       "examples": [
+        "レストランです",
+        "店の前です",
+        "学校です",
+        "駅です",
+        "お店です",
+        "お祭りです"
+       ],
+       "react": [
+        [
+         "場所が分かると、写真の話が広がりますね。",
+         "Knowing the place widens the story.",
+         "Wenn man den Ort kennt, wird die Geschichte größer.",
+         "知道了地点，照片的故事就丰富了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私の写真は、錦市場の前で撮りました。",
+       "Mine was taken in front of Nishiki Market.",
+       "Meins entstand vor dem Nishiki-Markt.",
+       "我的照片是在锦市场前拍的。"
+      ]
+     ],
+     "taken": [
+      [
+       "撮った場所を聞くと、風景が見えてきます。",
+       "Hearing the place, I can see the scene.",
+       "Bei der Ortsangabe sehe ich die Landschaft vor mir.",
+       "听到拍摄的地点，景色就浮现了。"
+      ],
+      [
+       "どこで撮るかで、写真の雰囲気も変わりますね。",
+       "Where you shoot changes the mood.",
+       "Der Ort verändert die Stimmung des Fotos.",
+       "拍摄地点不同，氛围也不同。"
+      ],
+      [
+       "いつか、その場所にも行ってみたいです。",
+       "Some day I would like to go there too.",
+       "Eines Tages möchte ich auch an diesen Ort.",
+       "我也想有一天去那个地方看看。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1167 @@
+{
+ "version": 1,
+ "topic": "family",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "jikka",
+   "level": "A2",
+   "title": [
+    "実家に帰る",
+    "Visiting home",
+    "Nach Hause fahren",
+    "回老家"
+   ],
+   "opener": {
+    "examples": [
+     "来週、実家に帰ります",
+     "週末に両親の家に行きます",
+     "田舎に帰る予定です",
+     "家族に会いに行く予定です",
+     "明日、おばあちゃんの家に行きます",
+     "もうすぐ実家に帰る予定です",
+     "お正月に家に帰る予定です",
+     "今度の休みに実家へ帰ります"
+    ],
+    "react": [
+     [
+      "家に帰る前は、少しわくわくしますね。",
+      "Before going home you feel a little excited.",
+      "Vor der Heimfahrt ist man ein bisschen aufgeregt.",
+      "回家之前，心里会有点期待。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "実家",
+      "田舎",
+      "いなか",
+      "家族",
+      "両親",
+      "祖母",
+      "祖父",
+      "おばあちゃん",
+      "おじいちゃん",
+      "母",
+      "父",
+      "じっか"
+     ],
+     [
+      "帰",
+      "行き",
+      "会い",
+      "訪",
+      "いき",
+      "かえ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どのくらい、いますか？",
+       "How long will you stay?",
+       "Wie lange bleibst du?",
+       "会待多久？"
+      ]
+     ],
+     "again": [
+      [
+       "何日くらい泊まりますか？",
+       "About how many days will you stay?",
+       "Wie viele Tage bleibst du ungefähr?",
+       "大概住几天？"
+      ]
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "一日だけです",
+        "日帰りです",
+        "一泊です",
+        "二日です",
+        "少しだけです",
+        "すぐ帰ります"
+       ],
+       "react": [
+        [
+         "短い時間でも、顔を見るのは大切ですね。",
+         "Even a short time, seeing faces matters.",
+         "Auch kurz ist es wichtig, die Gesichter zu sehen.",
+         "时间虽短，见上一面也很重要。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "一週間です",
+        "長くいます",
+        "ずっとです",
+        "三日です",
+        "数日です",
+        "しばらくいます"
+       ],
+       "react": [
+        [
+         "長くいると、ゆっくり休めそうですね。",
+         "Staying long, you can rest well.",
+         "Bei einem langen Aufenthalt kann man sich gut erholen.",
+         "待得久，可以好好休息了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、いつも二日だけ泊まります。",
+       "I always stay just two days.",
+       "Ich bleibe immer nur zwei Tage.",
+       "我总是只住两天。"
+      ]
+     ],
+     "taken": [
+      [
+       "滞在の長さは、予定しだいですね。",
+       "How long you stay depends on plans.",
+       "Wie lange man bleibt, hängt von den Plänen ab.",
+       "住多久，要看安排。"
+      ],
+      [
+       "時間があるときは、のんびりしたいですね。",
+       "With time, you want to take it easy.",
+       "Wenn man Zeit hat, möchte man es ruhig angehen.",
+       "有时间的话，想悠闲一点。"
+      ],
+      [
+       "帰るときは、いつも荷物が増えますよね。",
+       "When leaving, the luggage always grows.",
+       "Beim Heimfahren wird das Gepäck immer mehr.",
+       "回去的时候，行李总是变多。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "何をする予定ですか？",
+       "What are you planning to do?",
+       "Was hast du vor?",
+       "打算做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "家では、何をしますか？",
+       "What will you do at home?",
+       "Was machst du zu Hause?",
+       "在家里做什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "eat",
+       "examples": [
+        "ごはんを食べます",
+        "母の料理を食べます",
+        "おいしいものを食べます",
+        "料理を作ります",
+        "みんなで食べます",
+        "お茶を飲みます"
+       ],
+       "react": [
+        [
+         "家のごはんは、いちばん安心しますね。",
+         "Home cooking is the most reassuring.",
+         "Das Essen zu Hause beruhigt am meisten.",
+         "家里的饭最让人安心。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "ゆっくり休みます",
+        "寝ます",
+        "のんびりします",
+        "何もしません",
+        "休みます",
+        "ごろごろします"
+       ],
+       "react": [
+        [
+         "何もしない時間も、大切ですよね。",
+         "Doing nothing is important too.",
+         "Auch Zeit ohne Pläne ist wichtig.",
+         "什么都不做的时间也很重要。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "help",
+       "examples": [
+        "手伝います",
+        "そうじをします",
+        "庭の仕事をします",
+        "家の手伝いです",
+        "掃除です",
+        "片づけです"
+       ],
+       "react": [
+        [
+         "帰ると、やることがありますよね。",
+         "There is always something to do when you return.",
+         "Wenn man heimkommt, gibt es immer etwas zu tun.",
+         "回去之后，总有事情要做。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、母と台所に立って、いっしょに作ります。",
+       "I stand in the kitchen with my mother and cook together.",
+       "Ich stehe mit meiner Mutter in der Küche und wir kochen zusammen.",
+       "我和妈妈一起站在厨房做饭。"
+      ]
+     ],
+     "taken": [
+      [
+       "家での過ごし方は、人それぞれですね。",
+       "Ways of spending time at home differ.",
+       "Wie man zu Hause die Zeit verbringt, ist verschieden.",
+       "在家怎么过，因人而异。"
+      ],
+      [
+       "聞いているだけで、ほっとします。",
+       "Just hearing it puts me at ease.",
+       "Schon beim Zuhören werde ich ruhig.",
+       "光是听着，就觉得安心。"
+      ],
+      [
+       "家に帰ると、時間の流れが変わりますね。",
+       "At home, the flow of time changes.",
+       "Zu Hause verändert sich der Lauf der Zeit.",
+       "回到家，时间的流速都变了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "お土産は、何を持っていきますか？",
+       "What souvenir will you bring?",
+       "Was nimmst du als Mitbringsel mit?",
+       "带什么礼物回去？"
+      ]
+     ],
+     "again": [
+      [
+       "家族に、何を持っていきますか？",
+       "What will you bring for the family?",
+       "Was bringst du der Familie mit?",
+       "给家人带点什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "sweets",
+       "examples": [
+        "お菓子です",
+        "おかしです",
+        "果物です",
+        "お茶です",
+        "ケーキです",
+        "パンです",
+        "和菓子です"
+       ],
+       "react": [
+        [
+         "おみやげがあると、玄関が明るくなりますね。",
+         "A gift brightens the entrance.",
+         "Ein Mitbringsel macht den Eingang freundlich.",
+         "带了礼物，门口都亮堂起来了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "yes",
+       "examples": [
+        "はい",
+        "持っていきます",
+        "はい、持っていきます",
+        "あります",
+        "もう買いました"
+       ],
+       "react": [
+        [
+         "もう用意してあるなんて、準備がいいですね。",
+         "Already prepared, you are well organised.",
+         "Schon besorgt, gut vorbereitet.",
+         "已经准备好了，真周到。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "手ぶらです",
+        "まだ決めていません",
+        "ありません",
+        "いいえ",
+        "特にありません",
+        "何もありません"
+       ],
+       "react": [
+        [
+         "手ぶらで帰れるのは、家族だからですね。",
+         "Coming empty-handed is a family privilege.",
+         "Mit leeren Händen heimzukommen, geht nur bei der Familie.",
+         "空着手回去，也是因为是家人。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、お茶と和菓子を持っていきます。",
+       "I bring tea and Japanese sweets.",
+       "Ich bringe Tee und japanische Süßigkeiten mit.",
+       "我带茶和和果子。"
+      ]
+     ],
+     "taken": [
+      [
+       "おみやげ選びも、楽しみの一つですね。",
+       "Choosing a gift is part of the fun.",
+       "Das Aussuchen des Mitbringsels gehört zur Vorfreude.",
+       "挑礼物也是乐趣之一。"
+      ],
+      [
+       "相手の顔を思い浮かべると、選びやすいですね。",
+       "Picturing the faces makes choosing easier.",
+       "Wenn man sich die Gesichter vorstellt, wählt man leichter.",
+       "想着对方的脸，就容易挑了。"
+      ],
+      [
+       "渡す瞬間が、いちばん楽しいですよね。",
+       "The moment of handing it over is the best.",
+       "Der Moment des Überreichens ist am schönsten.",
+       "递出去的那一刻最开心。"
+      ]
+     ]
+    }
+   ],
+   "when": "plan"
+  },
+  {
+   "id": "niteiru",
+   "level": "B1",
+   "title": [
+    "似ているところ",
+    "Who I look like",
+    "Wem ich ähnle",
+    "长得像谁"
+   ],
+   "opener": {
+    "examples": [
+     "母に似ています",
+     "父親似です",
+     "姉によく似ていると言われます",
+     "私は祖母に似ていると思います",
+     "弟とそっくりです",
+     "顔は母で、性格は父です",
+     "よく父に似ていると言われます",
+     "家族に似ているところがあります"
+    ],
+    "react": [
+     [
+      "似ていると言われるのは、不思議な気持ちですよね。",
+      "Being told you look alike is a curious feeling.",
+      "Wenn man sagt, man sehe jemandem ähnlich, ist das ein seltsames Gefühl.",
+      "被人说长得像，心里会有种奇妙的感觉。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "似",
+      "にて",
+      "そっくり",
+      "にてい"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんなところが似ていますか？",
+       "In what way are you alike?",
+       "Worin ähnelt ihr euch?",
+       "哪里像呢？"
+      ]
+     ],
+     "again": [
+      [
+       "どこがいちばん似ていますか？",
+       "What is most alike?",
+       "Was ist am ähnlichsten?",
+       "哪里最像？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "face",
+       "examples": [
+        "顔です",
+        "目です",
+        "笑った顔です",
+        "鼻です",
+        "かおです",
+        "顔が似ています"
+       ],
+       "react": [
+        [
+         "顔が似ていると、写真を見るたびに笑ってしまいますね。",
+         "With a similar face, photos may make you smile.",
+         "Bei ähnlichen Gesichtern muss man beim Foto lächeln.",
+         "脸像的话，看照片总会忍不住笑。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "habit",
+       "examples": [
+        "声です",
+        "話し方です",
+        "歩き方です",
+        "くせです",
+        "笑い方です",
+        "声が似ています"
+       ],
+       "react": [
+        [
+         "声や話し方が似ていると、電話で間違えられそうですね。",
+         "With a similar voice, you might be mistaken on the phone.",
+         "Bei ähnlicher Stimme verwechselt man euch am Telefon.",
+         "声音像的话，接电话时容易被认错。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "character",
+       "examples": [
+        "性格です",
+        "せいかくです",
+        "頑固なところです",
+        "のんびりなところです",
+        "まじめなところです",
+        "考え方です"
+       ],
+       "react": [
+        [
+         "性格が似ていると、言わなくても分かり合えそうですね。",
+         "With similar characters, you probably understand without words.",
+         "Bei ähnlichem Charakter versteht man sich wohl ohne Worte.",
+         "性格像的话，不用说也能互相理解。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、笑い方が母にそっくりだと言われます。",
+       "People say my way of laughing is just like my mother's.",
+       "Man sagt, ich lache genau wie meine Mutter.",
+       "别人说我笑起来和妈妈一模一样。"
+      ]
+     ],
+     "taken": [
+      [
+       "家族は、体のどこかが似ていますね。",
+       "Families look alike somewhere.",
+       "In Familien ähnelt man sich irgendwo.",
+       "一家人总有哪里是相似的。"
+      ],
+      [
+       "似ているところは、自分では気づきにくいですよね。",
+       "You rarely notice likeness in yourself.",
+       "Ähnlichkeiten an sich selbst bemerkt man kaum.",
+       "自己很难发现和家人相似的地方。"
+      ],
+      [
+       "似ている点を聞くと、その人が見えてきます。",
+       "Hearing the likeness, I begin to see the person.",
+       "Bei der Ähnlichkeit sehe ich den Menschen vor mir.",
+       "听了相似之处，就能想象那个人了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "それを言われると、うれしいですか？",
+       "Does it make you happy to hear that?",
+       "Freust du dich, wenn du das hörst?",
+       "被这么说，你会开心吗？"
+      ]
+     ],
+     "again": [
+      [
+       "言われて、どんな気持ちになりますか？",
+       "How do you feel when told?",
+       "Wie fühlst du dich dabei?",
+       "被这么说，你是什么心情？"
+      ]
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "happy",
+       "examples": [
+        "うれしいです",
+        "はい",
+        "ちょっとうれしいです",
+        "はい、うれしいです",
+        "うれしい",
+        "誇らしいです"
+       ],
+       "react": [
+        [
+         "似ていると言われて喜べるのは、いい関係ですね。",
+         "Being glad to hear it shows a good relationship.",
+         "Sich darüber zu freuen, zeigt eine gute Beziehung.",
+         "听到这话会高兴，说明关系很好。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "ちょっと複雑です",
+        "微妙です",
+        "いいえ",
+        "あまりうれしくありません",
+        "うれしくないです",
+        "場合によります"
+       ],
+       "react": [
+        [
+         "複雑な気持ちになるのも、分かる気がします。",
+         "I can understand mixed feelings.",
+         "Gemischte Gefühle kann ich verstehen.",
+         "心情复杂，我也能理解。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、少しうれしくて、少しくすぐったいです。",
+       "I feel a little happy and a little ticklish inside.",
+       "Ich freue mich ein bisschen und fühle mich ein bisschen verlegen.",
+       "我有点高兴，又有点不好意思。"
+      ]
+     ],
+     "taken": [
+      [
+       "その気持ちは、言われた相手によって変わりますね。",
+       "The feeling changes with who says it.",
+       "Das Gefühl hängt davon ab, wer es sagt.",
+       "这种心情，会因说话的人而不同。"
+      ],
+      [
+       "気持ちは、一つの言葉では言えませんね。",
+       "A feeling cannot be put in one word.",
+       "Ein Gefühl lässt sich nicht in ein Wort fassen.",
+       "心情很难用一个词说清楚。"
+      ],
+      [
+       "正直に話してくれて、うれしいです。",
+       "I am glad you told me honestly.",
+       "Ich freue mich, dass du ehrlich bist.",
+       "你坦率地告诉我，我很高兴。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "自分で気づくのは、どんなときですか？",
+       "When do you notice it yourself?",
+       "Wann merkst du es selbst?",
+       "你自己什么时候会注意到？"
+      ]
+     ],
+     "again": [
+      [
+       "自分で気づくのは、いつですか？",
+       "When do you notice it?",
+       "Wann fällt es dir selbst auf?",
+       "你自己是什么时候发现的？"
+      ]
+     ],
+     "takes": [
+      "time",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "mirror",
+       "examples": [
+        "鏡を見たときです",
+        "かがみです",
+        "写真を見たときです",
+        "写真です",
+        "鏡の前です",
+        "自分の顔を見たときです"
+       ],
+       "react": [
+        [
+         "鏡を見て、ふと家族の顔が出てくるんですね。",
+         "In the mirror, a family face suddenly appears.",
+         "Im Spiegel taucht plötzlich ein Familiengesicht auf.",
+         "照镜子时，忽然冒出家人的脸。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "act",
+       "examples": [
+        "同じことをしたときです",
+        "同じ言葉を言ったときです",
+        "同じくせに気づいたときです",
+        "声を聞いたときです",
+        "同じことを言ったときです",
+        "同じ動きをしたときです"
+       ],
+       "react": [
+        [
+         "同じ言葉を言ったときの驚きは、大きいですよね。",
+         "The surprise of saying the same words is big.",
+         "Die Überraschung, dieselben Worte zu sagen, ist groß.",
+         "说出同样的话时，会吓一跳。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "said",
+       "examples": [
+        "言われたときです",
+        "友だちに言われたときです",
+        "人に言われたときです",
+        "会社の人です",
+        "みんなに言われます",
+        "言われるまで気づきません"
+       ],
+       "react": [
+        [
+         "人に言われて初めて分かることも、ありますよね。",
+         "Some things you learn only when others say them.",
+         "Manches erfährt man erst, wenn andere es sagen.",
+         "有些事，要别人说了才知道。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、お茶をいれる手が祖母にそっくりだと気づきます。",
+       "When I brew tea, I notice my hands are just like my grandmother's.",
+       "Wenn ich Tee aufbrühe, merke ich, dass meine Hände genau wie die meiner Großmutter sind.",
+       "我泡茶时，发现自己的手和奶奶一模一样。"
+      ]
+     ],
+     "taken": [
+      [
+       "気づくきっかけは、毎日の中にありますね。",
+       "The moment you notice lies in daily life.",
+       "Der Anlass dazu liegt im Alltag.",
+       "发现的契机，就在日常生活里。"
+      ],
+      [
+       "そういう瞬間は、あとで思い出になりますね。",
+       "Moments like that become memories.",
+       "Solche Momente werden später zur Erinnerung.",
+       "这样的瞬间，以后会变成回忆。"
+      ],
+      [
+       "気づいたときの顔を、見てみたいです。",
+       "I would like to see your face at that moment.",
+       "Dein Gesicht in dem Moment würde ich gern sehen.",
+       "真想看看你发现时的表情。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dentou",
+   "level": "B1",
+   "title": [
+    "家族の習慣",
+    "A family tradition",
+    "Eine Familientradition",
+    "家里的习惯"
+   ],
+   "opener": {
+    "examples": [
+     "毎年、家族で温泉に行きます",
+     "お正月には、家族みんなで集まります",
+     "毎週日曜日は、家族でごはんを食べます",
+     "うちには、家族の決まりがあります",
+     "毎年、夏に家族で旅行します",
+     "毎年、親戚が集まります",
+     "家族の習慣があります",
+     "わが家には伝統があります"
+    ],
+    "react": [
+     [
+      "毎年続いていることは、家の宝物ですね。",
+      "Something that goes on every year is a treasure of the home.",
+      "Was jedes Jahr weitergeht, ist ein Schatz der Familie.",
+      "每年都做的事，是一个家的宝物。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "毎年",
+      "毎週",
+      "毎月",
+      "いつも",
+      "決まり",
+      "伝統",
+      "習慣",
+      "恒例",
+      "わが家",
+      "うちには"
+     ],
+     [
+      "家族",
+      "かぞく",
+      "みんな",
+      "親戚",
+      "うち",
+      "実家",
+      "わが家"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "それは、いつからですか？",
+       "Since when has it been like that?",
+       "Seit wann ist das so?",
+       "从什么时候开始的？"
+      ]
+     ],
+     "again": [
+      [
+       "いつごろから続いていますか？",
+       "Since about when has it gone on?",
+       "Seit wann geht das so?",
+       "大概是从什么时候开始的？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "long",
+       "examples": [
+        "子どものころからです",
+        "ずっと前からです",
+        "生まれたときからです",
+        "昔からです",
+        "祖父の代からです",
+        "私が小さいころからです"
+       ],
+       "react": [
+        [
+         "子どものころからなら、体に染みついていますね。",
+         "Since childhood, it is part of you.",
+         "Seit der Kindheit steckt es einem im Blut.",
+         "从小就有的话，已经融进身体里了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "recent",
+       "examples": [
+        "去年からです",
+        "最近です",
+        "数年前からです",
+        "大人になってからです",
+        "三年前からです",
+        "今年からです"
+       ],
+       "react": [
+        [
+         "最近始めたことが続くのは、いい流れですね。",
+         "When something recently started continues, that is a good flow.",
+         "Wenn etwas Neues bleibt, ist das ein guter Lauf.",
+         "最近开始的事能坚持下去，是个好兆头。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の家は、祖母の代から続いています。",
+       "In my family, it goes back to my grandmother's time.",
+       "Bei uns geht es auf die Zeit meiner Großmutter zurück.",
+       "我家是从奶奶那一辈传下来的。"
+      ]
+     ],
+     "taken": [
+      [
+       "続いている年数は、家の歴史ですね。",
+       "The years it has lasted are the family's history.",
+       "Die Jahre sind die Geschichte der Familie.",
+       "延续的年数，就是一个家的历史。"
+      ],
+      [
+       "いつ始まったかを知ると、大切さが増しますね。",
+       "Knowing when it began makes it more precious.",
+       "Wer weiß, wann es anfing, schätzt es mehr.",
+       "知道从何时开始，就更觉得珍贵。"
+      ],
+      [
+       "はじまりの話は、よく家族で語られますよね。",
+       "Origin stories are often told in families.",
+       "Geschichten vom Anfang werden in Familien oft erzählt.",
+       "起源的故事，常在家里被人讲起。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "これからも、続けたいですか？",
+       "Do you want to keep it going?",
+       "Willst du es weiterführen?",
+       "以后也想继续吗？"
+      ]
+     ],
+     "again": [
+      [
+       "あなたも、続けたいと思いますか？",
+       "Do you want to continue it too?",
+       "Möchtest du es auch fortführen?",
+       "你也想继续下去吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、続けたいです",
+        "もちろんです",
+        "続けます",
+        "はい",
+        "できれば続けたいです",
+        "ずっと続けたいです"
+       ],
+       "react": [
+        [
+         "次の世代に渡せたら、すてきですね。",
+         "Passing it on to the next generation would be lovely.",
+         "Es an die nächste Generation weiterzugeben, wäre schön.",
+         "能传给下一代的话，就太好了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "unsure",
+       "examples": [
+        "どうでしょう",
+        "あまり",
+        "わかりません",
+        "忙しくて難しいです",
+        "少し大変です",
+        "まだ分かりません"
+       ],
+       "react": [
+        [
+         "形が変わっても、続いていくこともありますよね。",
+         "Even if its form changes, it can go on.",
+         "Auch wenn sich die Form ändert, kann es weitergehen.",
+         "形式变了，也可能继续下去。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さくても、続けられたらいいと思います。",
+       "I would like to keep it going, even in a small way.",
+       "Ich würde es gern fortführen, wenn auch im Kleinen.",
+       "哪怕规模小一点，我也希望能继续。"
+      ]
+     ],
+     "taken": [
+      [
+       "続けるかどうかは、家の事情にもよりますね。",
+       "Whether it continues depends on the family's situation.",
+       "Ob es weitergeht, hängt auch von der Familie ab.",
+       "是否继续，也要看家里的情况。"
+      ],
+      [
+       "続け方は、時代に合わせて変わっていきますね。",
+       "The way of continuing changes with the times.",
+       "Wie man es fortführt, ändert sich mit der Zeit.",
+       "继续的方式，会随时代改变。"
+      ],
+      [
+       "気持ちを聞かせてくれて、ありがとうございます。",
+       "Thank you for telling me how you feel.",
+       "Danke, dass du mir sagst, wie du dazu stehst.",
+       "谢谢你告诉我你的想法。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "いちばん好きなところは、何ですか？",
+       "What do you like best about it?",
+       "Was gefällt dir daran am besten?",
+       "你最喜欢哪一点？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなところが好きですか？",
+       "What do you like about it?",
+       "Was magst du daran?",
+       "喜欢它的哪里？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "食べ物です",
+        "みんなで食べるところです",
+        "料理です",
+        "ごちそうです",
+        "おいしいものです",
+        "お菓子です"
+       ],
+       "react": [
+        [
+         "みんなで食べる食事は、特別においしいですよね。",
+         "A meal eaten together tastes extra good.",
+         "Ein gemeinsames Essen schmeckt besonders gut.",
+         "大家一起吃的饭，格外好吃。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "みんなに会えるところです",
+        "家族が集まるところです",
+        "話すことです",
+        "みんなの顔を見ることです",
+        "親戚に会えるところです",
+        "笑い声です"
+       ],
+       "react": [
+        [
+         "みんなが集まる日は、家に音が増えますね。",
+         "On gathering days, the house gets noisier.",
+         "An Treffen-Tagen wird es lauter im Haus.",
+         "大家聚在一起的日子，家里声音就多了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "ゆっくりできるところです",
+        "静かな時間です",
+        "のんびりできるところです",
+        "落ち着くところです",
+        "ほっとするところです",
+        "何もしなくていいところです"
+       ],
+       "react": [
+        [
+         "ほっとできる時間があるのは、うらやましいです。",
+         "A time to unwind is something to envy.",
+         "Eine Zeit zum Entspannen ist beneidenswert.",
+         "有能让人放松的时间，真令人羡慕。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、みんなで同じ机を囲むところが好きです。",
+       "I like sitting around the same table together.",
+       "Ich mag es, wenn alle um denselben Tisch sitzen.",
+       "我喜欢大家围着同一张桌子的那一刻。"
+      ]
+     ],
+     "taken": [
+      [
+       "好きなところが分かると、その家が見えてきます。",
+       "Knowing what you like, I begin to see the family.",
+       "Wenn ich weiß, was dir gefällt, sehe ich die Familie vor mir.",
+       "知道你喜欢什么，就能看到那个家的样子。"
+      ],
+      [
+       "大切にしている点は、人によって違いますね。",
+       "What people treasure differs.",
+       "Was man schätzt, ist verschieden.",
+       "每个人看重的点都不同。"
+      ],
+      [
+       "小さな習慣ほど、あとで心に残りますよね。",
+       "The smaller the habit, the more it stays in the heart.",
+       "Je kleiner die Gewohnheit, desto länger bleibt sie im Herzen.",
+       "越是小小的习惯，越会留在心里。"
+      ]
+     ]
+    }
+   ],
+   "when": "habit"
+  }
+ ]
+}
