@@ -9,8 +9,9 @@
    (960 x 540, at most 160 KB), hosted at `pictures/<lang>/<file>`. Optional pack data: a pack without pictures works as before.
 2. It is shown in three spots: the window of the place screen, the window strip of a lesson at that place, and the end of a lesson, where the
    stamp lands on the postcard. Only pictures, no new text and no new control; decoration for screen readers (the window keeps its label).
+   The guide's small round head (story, tips, greetings) is the painted face too: a crop of the call portrait, over the drawn head.
 3. The drawn scene stays underneath. The poster fades in when it has arrived and is simply absent offline or on an error; nothing moves.
-4. Never in the start-up files or the precache. The last 8 posters stay in `lingua-worlds-pictures` (about 0.7 MB).
+4. Never in the start-up files or the precache. The last 10 pictures stay in `lingua-worlds-pictures` (about 0.7 MB).
 5. The pictures show the real sight, simplified. Known liberties: Avignon's bridge crosses the whole river, faint hills behind Chichen Itza.
    No lettering, no real persons. Hiroshima shows the Peace Park quietly.
 

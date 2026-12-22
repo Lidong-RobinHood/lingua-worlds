@@ -15,6 +15,7 @@ import { TapLine } from '../reader/TapWords';
 import { useWordLookup } from '../reader/useWordLookup';
 import { WordSheet } from '../reader/WordSheetLazy';
 import { useJourney } from './context';
+import { posterUrl } from './posterUrl';
 
 export interface SceneLine {
   id: string;
@@ -54,7 +55,7 @@ export default function PlotScene({ lang, heading, lines, clue, stop, testId = '
   return (
     <section className="j-scene" data-testid={testId} aria-label={heading}>
       <div className="j-scene-who">
-        <GuidePortrait parts={guide.portrait} size={44} />
+        <GuidePortrait parts={guide.portrait} size={44} picture={posterUrl(s, lang, guide)} />
         <p className="j-label">{heading}</p>
       </div>
       <div className="j-scene-lines">

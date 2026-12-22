@@ -4,6 +4,7 @@
 import { useId, type ReactNode } from 'react';
 import type { GuidePortrait as PortraitParts } from '@lw/core';
 import { Icon, type IconName } from '../Icon';
+import { Poster } from './Scene';
 
 export interface TicketStop {
   /** Name in the reader's language (shown small under the target-language name when it differs). */
@@ -111,8 +112,17 @@ const HAIR_BACK: Record<PortraitParts['hair'], string> = {
   wavy: 'M18 27a14 14 0 0 1 28 0v13q2 3-1 5t-3-2-3 1V30H24v15q-1-3-3-1t-3 2-1-5z',
 };
 
-/** The guide's portrait in a round frame, built from the pack's portrait parts (no photo, no real person). */
-export function GuidePortrait({ parts, size = 56 }: { parts: PortraitParts; size?: number }) {
+/** The guide's portrait in a round frame: the painted head (ADR-0106) over the one drawn from the pack's portrait parts, which stays when the picture cannot load (no photo, no real person). */
+export function GuidePortrait({ parts, size = 56, picture }: { parts: PortraitParts; size?: number; /** address of the painted head */ picture?: string | undefined }) {
+  if (!picture) return <DrawnPortrait parts={parts} size={size} />;
+  return (
+    <span className="j-head" style={{ width: size, height: size }} aria-hidden="true">
+      <DrawnPortrait parts={parts} size={size} />
+      <Poster key={picture} src={picture} testId="guide-picture" />
+    </span>
+  );
+}
+function DrawnPortrait({ parts, size }: { parts: PortraitParts; size: number }) {
   const id = useId();
   return (
     <svg className="j-portrait" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">

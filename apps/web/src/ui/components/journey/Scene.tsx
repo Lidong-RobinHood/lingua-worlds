@@ -15,14 +15,14 @@ export function SceneArt({ scene, people = true, className = '' }: { scene: Pack
 }
 
 /** ADR-0106: a painted poster from the app's own site. Invisible until it has arrived; never there offline (what is drawn below it stays). */
-export function Poster({ src, onReady }: { src: string; onReady?: () => void }) {
+export function Poster({ src, onReady, testId = 'poster' }: { src: string; onReady?: () => void; testId?: string }) {
   const [state, setState] = useState<'wait' | 'ready' | 'none'>('wait');
   if (state === 'none') return null;
   return (
     <img
       className="j-poster"
       data-ready={state === 'ready' || undefined}
-      data-testid="poster"
+      data-testid={testId}
       src={src}
       alt=""
       decoding="async"

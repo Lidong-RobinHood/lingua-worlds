@@ -2,5 +2,5 @@
 import type { PackPlace } from '@lw/core';
 import type { Services } from '../../state/services';
 
-export const posterUrl = (_s: Services, lang: string, place: Pick<PackPlace, 'picture'> | undefined): string | undefined =>
-  place?.picture && `./pictures/${lang}/${place.picture}`;
+export const posterUrl = (_s: Services, lang: string, of: Pick<PackPlace, 'picture'> | undefined): string | undefined =>
+  of?.picture && `./pictures/${lang}/${of.picture}`;
