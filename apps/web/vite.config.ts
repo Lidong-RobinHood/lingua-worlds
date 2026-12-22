@@ -14,7 +14,13 @@ const base = process.env.VITE_BASE ?? './';
 const packsDir = fileURLToPath(new URL('../../packages/packs', import.meta.url));
 
 // ADR-0097: filled by packChunksPlugin while the bundle is generated, read when the service worker is written
-const packChunkIgnores: string[] = ['content/**', 'clips/*/index.json'];
+const packChunkIgnores: string[] = [
+  'content/**',
+  'clips/*/index.json',
+  // ADR-0095: the language-model worker is loaded only when a downloaded model is used; ADR-0093/0098: the partner's chunks
+  '**/assets/llmWorker-*.js',
+  '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}',
+]; // the same array object is handed to Workbox: packChunksPlugin adds the language chunks to it later
 const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRevalidate'; options: { cacheName: string; expiration: { maxEntries: number; maxAgeSeconds?: number } } }[] = [
   // Pre-rendered recordings: a small cache (enough to finish a started lesson and replay recent sentences), oldest dropped first
   // The list of a language's recordings (which exist): fetched with the language's content, then kept and refreshed quietly
@@ -64,7 +70,7 @@ export default defineConfig({
         // ADR-0095: the language-model worker (transformers.js, ~0.5 MB) is loaded only when a downloaded model is used; never precached.
         // ADR-0093/0098: the partner's chunks (screens, engine, strings) stay out of the install precache (budget); the Talk list
         // fetches them when it opens, so they are cached (small cache) for offline use from then on.
-        globIgnores: [...packChunkIgnores, '**/assets/llmWorker-*.js', '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}'],
+        globIgnores: packChunkIgnores, // (the very array packChunksPlugin fills, so no spread)
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         runtimeCaching: runtimeRules,
       },
